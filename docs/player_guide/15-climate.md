@@ -1,15 +1,16 @@
 # Climate and pollution
 
 Burning coal and oil warms the world in this mod, and so, to a lesser degree, do
-farms, mines, cement and cars. Every country's emissions
-add to one global total, the total sets a global temperature anomaly, and the
-anomaly drives penalties that every country shares. The Global Warming journal
-entry tracks it and holds the climate policies you can adopt. The Global Warming
-game rule (on by default) controls all of this; with it off, the world never
-warms. State pollution, the Environmental Movement and the pollution scandal
-event work under either setting. The emissions lines in production method
-tooltips and the phaseout mandate also remain active with the rule off; capture
-still costs goods.
+farms, mines, cement and cars. Every country's emissions add to one global
+total, the total sets a global temperature anomaly, and the anomaly drives
+penalties that every country shares. The Global Warming journal entry tracks it
+and holds the climate policies you can adopt. The Global Warming game rule (on
+by default) controls all of this; with it off, the world never warms.
+
+State pollution, the Environmental Movement and the pollution scandal event work
+under either setting. The emissions lines in production method tooltips and the
+phaseout mandate also remain active with the rule off; capture still costs
+goods.
 
 ## How emissions become warming
 
@@ -18,10 +19,12 @@ contribute their production methods' greenhouse gases, with source capture and
 synthetic-fuel credits subtracted. The country's own industrial reductions cut
 what remains. Households add their heating, estimated from population and
 average standard of living, the fuel their cars burn, and what peasants' own
-farming gives off. Direct Air Capture at Carbon Conversion
-Works subtracts atmospheric removal. Buildings count where they stand, including
-foreign-owned sites. Markets sum their members; every country's net annual
-contribution adds once to the world's cumulative total and sets warming.
+farming gives off. Direct Air Capture at Carbon Conversion Works subtracts
+atmospheric removal.
+
+Buildings count where they stand, including foreign-owned sites. Markets sum
+their members; every country's net annual contribution adds once to the world's
+cumulative total and sets warming.
 
 Exporting synthetic fuels can make the producing market's figure negative:
 the fuel's production credit counts there, while burning it counts in the
@@ -61,11 +64,12 @@ Coal Mines burn some of their own coal. Their Atmospheric Engine Pump,
 Condensing Engine Pump and Steam Donkey methods take that coal off the mine's
 output instead of listing it as an input, so the methods show no coal cost but
 still show the emissions: 2.00 and 3.00 a level for the two pumps and 0.60 for
-the Steam Donkey, at full staffing and base throughput. A Graphite Mine buys the
-same coal for these methods, so it lists it as an input and shows the same
-emissions. An Iron Mine shows the same 2.00 and 3.00 for these pumps; its Steam
-Donkey, which lists 4 coal as an input, shows 0.80. Oil-fired methods in every
-mine list their oil as an input and show it as usual.
+the Steam Donkey, at full staffing and base throughput.
+
+A Graphite Mine buys the same coal for these methods, so it lists it as an input
+and shows the same emissions. An Iron Mine shows the same 2.00 and 3.00 for
+these pumps; its Steam Donkey, which lists 4 coal as an input, shows 0.80.
+Oil-fired methods in every mine list their oil as an input and show it as usual.
 
 Two more sources belong to households. Each car used in a state, by its people
 or its buildings, adds 0.07 for its fuel. Your industrial policy cut applies to
@@ -74,11 +78,15 @@ three quarters. A million peasants add 1.50 from their own animals and fields.
 No policy cuts that; it falls as peasants find other work.
 
 Household heating demand follows the buy packages at each state's average
-standard of living, with fossil heating weighted by the coal, oil, wood, fabric and
-electricity available in the market. Peasants contribute only 5% of the
-purchased heating estimate. Green Building Codes cuts the estimated household fossil footprint by
-60%, Renewable Investment by 25%, and Fossil-Fuel Divestment by 15%. These cuts
-add together: all three eliminate household fossil-heating emissions. All three policies affect your own households, and only their heating. Industrial emissions still depend on production methods and capture.
+standard of living, with fossil heating weighted by the coal, oil, wood, fabric
+and electricity available in the market. Peasants contribute only 5% of the
+purchased heating estimate.
+
+Green Building Codes cuts the estimated household fossil footprint by 60%,
+Renewable Investment by 25%, and Fossil-Fuel Divestment by 15%. These cuts add
+together: all three eliminate household fossil-heating emissions. All three
+policies affect your own households, and only their heating. Industrial
+emissions still depend on production methods and capture.
 
 Fuel-input discounts reduce goods costs; the custom emissions figure follows
 the recipe and its staffing and throughput. Public Transit's oil discount has
@@ -102,27 +110,31 @@ it does not undo what is already there.
 
 Industrial policy reductions come from each country's Carbon Tax, Renewable
 Investment, Emission Standards, Ministry of the Environment (−5% per level),
-Environmental Sustainability principle (−5% to −25% by tier) and a few event
-and United Nations outcomes, such as Climate Summit Leadership. Some event
-choices, the Environmental Grandfather Clause amendment and the Directed Credit
-to Heavy Industry banking policy raise industrial emissions instead, by 5% to
-10% each. A market member's own ministry reduces its own states' emissions.
-All of these add together, and the cuts stop at complete elimination. Atmospheric
-removal retains its full credit and can take a country or market below zero.
+Environmental Sustainability principle (−5% to −25% by tier) and a few event and
+United Nations outcomes, such as Climate Summit Leadership.
 
-Carbon Conversion Works unlock with Carbon Capture and Storage in era 10,
-after Clean Energy Technologies. Their Direct Air Capture method removes CO₂
-from the atmosphere without producing goods to sell. At full staffing and base
-throughput, each level removes 42 a year in the dashboard's units and uses
-1,200 electricity, plus engines, steel, chemicals and electronic components.
-Removal and synthetic-fuel credits follow staffing and throughput. Subsidize the works to keep them
-staffed; a fossil-powered grid adds emissions from the electricity they use.
-Genetic Engineering in era 11 unlocks their Synthetic Coal alternative, which
-produces fuel while capturing carbon. Both methods use the same electricity,
-nearly all of what a level costs to run, and electricity is priced state by
-state, so when you pick the works to build, the list of states shows each
-one's electricity price where other buildings show productivity; the column
-can't be sorted.
+Some event choices, the Environmental Grandfather Clause amendment and the
+Directed Credit to Heavy Industry banking policy raise industrial emissions
+instead, by 5% to 10% each. A market member's own ministry reduces its own
+states' emissions. All of these add together, and the cuts stop at complete
+elimination. Atmospheric removal retains its full credit and can take a country
+or market below zero.
+
+Carbon Conversion Works unlock with Carbon Capture and Storage in era 10, after
+Clean Energy Technologies. Their Direct Air Capture method removes CO₂ from the
+atmosphere without producing goods to sell. At full staffing and base
+throughput, each level removes 42 a year in the dashboard's units and uses 1,200
+electricity, plus engines, steel, chemicals and electronic components.
+
+Removal and synthetic-fuel credits follow staffing and throughput. Subsidize the
+works to keep them staffed; a fossil-powered grid adds emissions from the
+electricity they use. Genetic Engineering in era 11 unlocks their Synthetic Coal
+alternative, which produces fuel while capturing carbon.
+
+Both methods use the same electricity, nearly all of what a level costs to run,
+and electricity is priced state by state, so when you pick the works to build,
+the list of states shows each one's electricity price where other buildings show
+productivity; the column can't be sorted.
 
 ## Capturing carbon at the source
 
@@ -147,47 +159,53 @@ The tooltips show the reduction and goods cost. Capturing a fossil power
 plant's emissions can make it unprofitable, so subsidies may be needed.
 
 Changing a group's method to one that burns a different amount of coal or oil
-can reset your capture choice. Under Managed Fossil Phaseout,
-eligible sources must use at least the middle tier. The Capture Standard
-climate policy ([Climate policies](#climate-policies)) sets a floor of your
-choice for every eligible source in the country. Without either, select the
-tier yourself; the AI generally prefers the cheaper option without capture.
-A method with no eligible fuel use has Capture Not Applicable and stays valid
-under the mandate.
+can reset your capture choice. Under Managed Fossil Phaseout, eligible sources
+must use at least the middle tier.
+
+The Capture Standard climate policy ([Climate policies](#climate-policies)) sets
+a floor of your choice for every eligible source in the country. Without either,
+select the tier yourself; the AI generally prefers the cheaper option without
+capture. A method with no eligible fuel use has Capture Not Applicable and stays
+valid under the mandate.
 
 Transport exhaust, fishing and whaling fleets, dispersed agricultural and
 logging machinery, mobile mine excavators and street lighting have no source
-capture. Oil and coal used as plastics, textile and other chemical feedstock,
-oil held at refineries and depots, and Synthetic Fuel Works, whose fuel output
-already counts against their emissions, are also exempt. These consumers still
-show emissions and contribute to the industrial climate total. Where only part
-of the fuel counts as burned, as in Chemical Plants, capture and its cost follow
-that part.
+capture.
+
+Oil and coal used as plastics, textile and other chemical feedstock, oil held at
+refineries and depots, and Synthetic Fuel Works, whose fuel output already
+counts against their emissions, are also exempt. These consumers still show
+emissions and contribute to the industrial climate total. Where only part of the
+fuel counts as burned, as in Chemical Plants, capture and its cost follow that
+part.
 
 ## The Global Warming journal entry
 
 With the Global Warming rule on, the entry is listed, grayed out, for every
-country from the start of the game, with a line saying that it opens once the world has warmed by 0.1 °C and its
-climate policies at 0.5 °C. It activates for everyone once the anomaly reaches
-0.1 °C and then stays active: it never completes and never goes away, even if
-the world cools again. It also activates early for a country that adopts Fossil
-Expansion Moratorium or Managed Fossil Phaseout, with the Global Warming rule on
-or off ([The fossil transition](#the-fossil-transition)). The temperature bar at its top runs to 4 °C, but the
-penalties keep growing past that.
+country from the start of the game, with a line saying that it opens once the
+world has warmed by 0.1 °C and its climate policies at 0.5 °C.
+
+The entry activates for everyone once the anomaly reaches 0.1 °C and then stays
+active: it never completes and never goes away, even if the world cools again.
+It also activates early for a country that adopts Fossil Expansion Moratorium or
+Managed Fossil Phaseout, with the Global Warming rule on or off ([The fossil
+transition](#the-fossil-transition)). The temperature bar at its top runs to 4
+°C, but the penalties keep growing past that.
 
 The same panels appear as a Climate tab in the Market panel, and a change made
 in one shows in the other. It is grayed until the journal entry is active; hover
 it for what is still missing. The tab ends with an Open Journal Entry button.
 
-The tab is on the Market panel for every market. On your own market, whether
-you lead it or joined it, it is the journal entry. On another market, a line
-names the market's leader, and the parts about the market show that market: in
-the overview, the leader's role and any Emissions Reduction treaty that
-binds it, the market's emissions and carbon captured, and its share and
-emissions-cut pies; below, the leader's Mitigation Policies, with every Adopt and
-Repeal grayed, since only that leader can change them. The temperature, Top
-Emitters, the history charts and the Help page stay your own view.
-Use it to check what a market you want to bind with an Emissions Reduction
+The tab is on the Market panel for every market. On your own market, whether you
+lead it or joined it, it is the journal entry.
+
+On another market, a line names the market's leader, and the parts about the
+market show that market: in the overview, the leader's role and any Emissions
+Reduction treaty that binds it, the market's emissions and carbon captured, and
+its share and emissions-cut pies; below, the leader's Mitigation Policies, with
+every Adopt and Repeal grayed, since only that leader can change them. The
+temperature, Top Emitters, the history charts and the Help page stay your own
+view. Use it to check what a market you want to bind with an Emissions Reduction
 treaty emits and which policies it already runs.
 
 The anomaly sets the warming tier, which the entry shows as a thermometer icon
@@ -225,29 +243,32 @@ the top of the entry shows how much worse droughts and heatwaves are today;
 hover it for every line and the multiplier.
 
 What warming does to people and harvests follows each state's own [local
-climate](08-states.md#local-climate). Warming makes the hottest days hotter,
-and where they pass what the body can bear, a state takes Extreme Heat: more
-deaths, a lower standard of living and poorer farms, worse with each degree.
-No technology eases it, since air conditioning cools rooms, not fields or
-streets. At +2 °C a state such as Delhi takes about +7% mortality, −1.2
-standard of living and −17% farm output, and Georgia about +5% mortality and
-−11% farm output, while London and Bavaria take nothing. A cold state gains
-instead: its winters thaw, so the cold that holds back its farms and building
-eases. Warming also moves each state's comfort: hot states lose more migration
-pull to heat, and cold states less to cold. A country whose people live mostly
-in hot, humid places feels warming first and hardest, and has the most reason to
-adopt Climate Adaptation early.
+climate](08-states.md#local-climate). Warming makes the hottest days hotter, and
+where they pass what the body can bear, a state takes Extreme Heat: more deaths,
+a lower standard of living and poorer farms, worse with each degree. No
+technology eases it, since air conditioning cools rooms, not fields or streets.
+
+At +2 °C a state such as Delhi takes about +7% mortality, −1.2 standard of
+living and −17% farm output, and Georgia about +5% mortality and −11% farm
+output, while London and Bavaria take nothing. A cold state gains instead: its
+winters thaw, so the cold that holds back its farms and building eases. Warming
+also moves each state's comfort: hot states lose more migration pull to heat,
+and cold states less to cold.
+
+A country whose people live mostly in hot, humid places feels warming first and
+hardest, and has the most reason to adopt Climate Adaptation early.
 
 A country's farms, towns and trades are also built for the climate they know.
 Each country is adapted to some temperature, and each year it closes 5% of the
 gap between that and the warming it feels, or 10% under Climate Adaptation.
-While a gap remains it carries Climate Dislocation: for each degree of gap,
-−4% throughput in every building, −15% farm and plantation output, and −5%
-construction and infrastructure, counting at most 2 °C. Steady warming holds the
-gap near 0.6 °C without Climate Adaptation and 0.3 °C with it. A sudden change,
-such as the aerosols ending or a nuclear war's dust, opens a wide gap that takes decades to close, and a
-sudden cooling costs as much as a sudden warming. The Climate Dislocation box on
-the dashboard gives yours.
+While a gap remains it carries Climate Dislocation: for each degree of gap, −4%
+throughput in every building, −15% farm and plantation output, and −5%
+construction and infrastructure, counting at most 2 °C.
+
+Steady warming holds the gap near 0.6 °C without Climate Adaptation and 0.3 °C
+with it. A sudden change, such as the aerosols ending or a nuclear war's dust,
+opens a wide gap that takes decades to close, and a sudden cooling costs as much
+as a sudden warming. The Climate Dislocation box on the dashboard gives yours.
 
 ## The climate dashboard
 
@@ -268,16 +289,17 @@ warmer or cooler, your adaptation rate and every line); and Market, Leader or
 Member, which says whether you set fossil-fuel tariffs. A Treaty box, Bound
 with repeals locked, joins them while an Emissions Reduction treaty binds you.
 
-Below them is the Temperature bar, from 0 to 4 °C, with a headline such as
-"1.61 → 1.81 °C (+0.02/yr)": the anomaly now, the anomaly in ten years if every
-year warms as much as the last, and last year's change. The bar shows the same
-projection. While the world warms, the solid fill ends at today's reading and a
-red stretch runs on to the projection: red is warming to come. While it cools,
-the solid fill ends at the projection and a green stretch runs on to today's
-reading: green is warming set to be lost. A thin line marks where the next tier
-begins; hover it for the tier and how many years away it is at last year's
-rate. Until the first yearly figures arrive in January, the headline shows the
-anomaly with "(no rate yet)".
+Below them is the Temperature bar, from 0 to 4 °C, with a headline such as "1.61
+→ 1.81 °C (+0.02/yr)": the anomaly now, the anomaly in ten years if every year
+warms as much as the last, and last year's change.
+
+The bar shows the ten-year projection too. While the world warms, the solid fill
+ends at today's reading and a red stretch runs on to the projection: red is
+warming to come. While it cools, the solid fill ends at the projection and a
+green stretch runs on to today's reading: green is warming set to be lost. A
+thin line marks where the next tier begins; hover it for the tier and how many
+years away it is at last year's rate. Until the first yearly figures arrive in
+January, the headline shows the anomaly with "(no rate yet)".
 
 Under the bar, a table gives the year's figures: Our Market's Emissions, Carbon
 Captured, World Emissions and Warming Last Year. While aerosols mask any warming,
@@ -288,18 +310,21 @@ They update each January; before the first January of a game, a line says when
 they arrive.
 
 Two pies close the overview. Our Share is your market's share of world
-emissions. Shares are of what the emitting countries release, before any
-carbon capture, so they still rank the emitters once the world captures more
-than it emits. Emissions Cut is how far your country's remaining industrial
-emissions are cut, by its policies, the Ministry of the Environment and every
-other source together; hover it for how many of the twelve policies you run. The cut changes the moment a policy is adopted or repealed.
+emissions. Shares are of what the emitting countries release, before any carbon
+capture, so they still rank the emitters once the world captures more than it
+emits.
 
-| Section | Starts | Shows |
-|---|---|---|
-| Mitigation Policies | Open | Twelve policies: market-wide Fossil-Fuel Tariffs first, then eleven National policies (the Capture Standard's three tiers each have a row). Each row has an icon, its name and effect tooltip, an active check, and Adopt or Repeal. Grayed controls explain the warming, authority, technology, treaty, market ownership and customs conditions. Adoption Around the World counts countries using each policy; the tariff row counts market leaders. |
-| Top Emitters | Open | The five countries emitting most, largest first, including market members. Each row shows its flag, annual emissions, share of world emissions and national cumulative total. A treaty icon marks a bound country; your row says "Our country". Hover for its industrial reduction and market context, or "+N more countries" for the next 25. Show More lengthens the list to the 25 largest. Figures update each January; rankings update monthly. |
-| Fossil Transition | Open | Your Resource Transition law, what is left of your coal mines, oil rigs and power plants with a retirement control for each, and what could replace them. See [The fossil transition](#the-fossil-transition). Shown on your own market only. |
-| History | Open | Charts of global temperature and of your market's share of world emissions, one bar a year, up to 100 years. Both step once a year, when the emissions figures update. |
+Emissions Cut is how far your country's remaining industrial emissions are cut,
+by its policies, the Ministry of the Environment and every other source
+together; hover it for how many of the twelve policies you run. The cut changes
+the moment a policy is adopted or repealed.
+
+| Section | Shows |
+|---|---|
+| Mitigation Policies | Twelve policies: market-wide Fossil-Fuel Tariffs first, then eleven National policies (the Capture Standard's three tiers each have a row). Each row has an icon, its name and effect tooltip, an active check, and Adopt or Repeal. Grayed controls explain the warming, authority, technology, treaty, market ownership and customs conditions. Adoption Around the World counts countries using each policy; the tariff row counts market leaders. |
+| Top Emitters | The five countries emitting most, largest first, including market members. Each row shows its flag, annual emissions, share of world emissions and national cumulative total. A treaty icon marks a bound country; your row says "Our country". Hover for its industrial reduction and market context, or "+N more countries" for the next 25. Show More lengthens the list to the 25 largest. Figures update each January; rankings update monthly. |
+| Fossil Transition | Your Resource Transition law, what is left of your coal mines, oil rigs and power plants with a retirement control for each, and what could replace them. See [The fossil transition](#the-fossil-transition). Shown on your own market only. |
+| History | Charts of global temperature and of your market's share of world emissions, one bar a year, up to 100 years. Both step once a year, when the emissions figures update. |
 
 The Help page explains warming, the warming penalty, emissions, the mitigation
 policies and geoengineering, then the fossil transition. With the Global Warming
@@ -343,11 +368,12 @@ more authority than that cost.
 Fossil-Fuel Tariffs raises coal and oil import and export tariffs and costs 100
 Authority. It adds 2.5 percentage points at Low, 5 at High and 10 at Maximum.
 The leader's native tariff levels stay as chosen; a good on No Tariffs or
-Subventions still collects none. Repeal removes only the rate increase. It can coexist with legislated
-customs. Losing market control ends the former leader's policy. Tariffs can
-change trade and fuel costs; they grant no automatic emissions reduction and
-also apply to traded synthetic coal and oil, which use the same goods as fossil
-fuels.
+Subventions still collects none. Repeal removes only the rate increase. It can
+coexist with legislated customs.
+
+Losing market control ends the former leader's policy. Tariffs can change trade
+and fuel costs; they grant no automatic emissions reduction and also apply to
+traded synthetic coal and oil, which use the same goods as fossil fuels.
 
 | Policy | Scope | Authority | Effects |
 |---|---|---|---|
@@ -385,10 +411,11 @@ Movement](#the-environmental-movement)). Climate Adaptation and Reforestation
 Subsidies soften warming's harm at home whatever other countries do.
 
 Private actors take sides on the policies: an Environmental Movement
-organization gains Favor from most of them and Grievance from Aerosol
-Injection, and fossil-fuel firms gain Grievance from the Carbon Tax, Fossil-Fuel
-Divestment, Emission Standards and Fossil-Fuel Tariffs. Each policy's tooltip
-names who is for and against it (see [Favor](03-economy.md#favor), "Policies in force").
+organization gains Grievance from Aerosol Injection and Favor from all the
+others, and fossil-fuel firms gain Grievance from the Carbon Tax, Fossil-Fuel
+Divestment, Emission Standards, the Capture Standard and Fossil-Fuel Tariffs.
+Each policy's tooltip names who is for and against it (see [Policies in
+force](03-economy.md#policies-in-force)).
 
 Your industrial policies, household measures and capture work whether you lead
 your market or are a member. Tariffs are a separate choice for leaders: they can
@@ -401,11 +428,14 @@ Stratospheric Aerosol Injection hides warming instead of preventing it. Aircraft
 keep a haze of sulfate aerosols in the stratosphere, and the haze masks part of
 the warming for every country in the world. The countries running it together
 mask 1 °C for each fifth of world GDP among them, at most 2 °C and never more
-than the warming there is. The mask builds up over a year or two, about two
-thirds of the way in the first year. The temperature the entry shows, the
-Climate Warming modifier, the tiers and the warming events all read the warming
-less the mask. Emissions keep accumulating underneath, and the recovery events
-wait for the warming beneath the haze to fall, not the masked reading.
+than the warming there is.
+
+The mask builds up over a year or two, about two thirds of the way in the first
+year. The temperature the entry shows, the Climate Warming modifier, the tiers
+and the warming events all read the warming less the mask.
+
+Emissions keep accumulating underneath, and the recovery events wait for the
+warming beneath the haze to fall, not the masked reading.
 
 When no country runs it any more, the mask fades as fast as it built: two thirds
 of the hidden warming returns within a year, nearly all within three. The
@@ -456,12 +486,13 @@ but counts against Climate Adaptation and Reforestation Subsidies;
 Fossil-Fuel Divestment, the Carbon Tax and Fossil-Fuel Tariffs, and mildly
 against Renewable Investment, Public Transit, Emission Standards and the
 Capture Standard;
-- the gap Climate Dislocation leaves, for Climate Adaptation alone.
+- the gap Climate Dislocation leaves, for Climate Adaptation alone;
 - under the Private Actors rule, your private actors' stances, up to 10 points
-either way on every policy: the Environmental organization pushes for the
-policies it supports, fossil-fuel firms against the Carbon Tax, Divestment,
-Emission Standards, the Capture Standard and Fossil-Fuel Tariffs, each weighted by its power or
-strength (see [Favor](03-economy.md#favor), "Policies in force").
+  either way on every policy: the Environmental organization pushes for the
+  policies it supports, fossil-fuel firms against the Carbon Tax, Divestment,
+  Emission Standards, the Capture Standard and Fossil-Fuel Tariffs, each
+  weighted by its power or strength (see [Policies in
+  force](03-economy.md#policies-in-force)).
 
 Aerosol Injection turns most of them around: laissez-faire, industrialists in
 government and fuel exports count for it, since it asks nothing of industry, and
@@ -471,30 +502,38 @@ The AI adopts a policy once the will reaches the threshold, if it has the
 authority and the policy's technology; for Carbon Removal Support it also needs
 a Carbon Conversion Works. It repeals a policy only once the will falls more
 than 15 points below the threshold, or while its authority is negative, and it
-also drops Carbon Removal Support when it has no works. It takes on Renewable
-Investment or Carbon Removal Support only while its debt is under a quarter of
-its credit limit, and drops either past half or in default. It climbs the Capture
-Standard one tier at a time: Tier I at a will of 55, II at 70 and III at 85,
-each needing its technology, and steps down a tier when the will falls 15 below
-the tier it holds. Because capture is paid at home and helps everyone, a country
-also weighs its own stake: up to 10 points against for a negligible emitter, up
-to 10 for one making a tenth or more of the world's emissions, and 15 more while
-an emissions treaty binds it. The equipment's cost counts against it too: 4
-points for each 1% of GDP the first tier would take, at most 30, so a poor
-country that burns much coal and oil usually holds back. It doesn't start Aerosol
-Injection in default or once the haze is as thick as it can get, and stops it in
-default. Between the two it leaves the policy alone, so an election doesn't flip
-policies back and forth.
+also drops Carbon Removal Support when it has no works. Between the two marks it
+leaves a policy alone, so an election doesn't flip policies back and forth.
+
+The AI takes on Renewable Investment or Carbon Removal Support only while its
+debt is under a quarter of its credit limit, and drops either past half or in
+default.
+
+The AI climbs the Capture Standard one tier at a time: Tier I at a will of 55,
+II at 70 and III at 85, each needing its technology, and steps down a tier when
+the will falls 15 below the tier it holds. Because capture is paid at home and
+helps everyone, a country also weighs its own stake: up to 10 points against for
+a negligible emitter, up to 10 for one making a tenth or more of the world's
+emissions, and 15 more while an emissions treaty binds it.
+
+The capture equipment's cost counts against the standard too: 4 points for each
+1% of GDP the first tier would take, at most 30, so a poor country that burns
+much coal and oil usually holds back.
+
+The AI doesn't start Aerosol Injection in default or once the haze is as thick
+as it can get, and stops it in default.
 
 A restless Environmental Movement moves the AI too. Once the movement's activism
 passes 50%, the AI adds up to 30 points, the full 30 at 75%, to one of the seven
 policies the movement asks for ([The Environmental
-Movement](#the-environmental-movement)): the one it is nearest to adopting anyway
-and can afford now. It does this at most once a year, so each answer has time to calm
-the movement before the next. It keeps each of those policies while the
-movement would be that restless again without it, and Renewable Investment only
-while it can still afford the running cost. While the movement lasts, it lets
-at most one of the seven lapse a year, unless it is short of authority.
+Movement](#the-environmental-movement)): the one it is nearest to adopting
+anyway and can afford now.
+
+The AI does this at most once a year, so each answer has time to calm the
+movement before the next. It keeps each of those policies while the movement
+would be that restless again without it, and Renewable Investment only while it
+can still afford the running cost. While the movement lasts, it lets at most one
+of the seven lapse a year, unless it is short of authority.
 
 | Policy | Threshold |
 |---|---|
@@ -575,11 +614,12 @@ what could take their place:
 None of this is a requirement: you can retire capacity you can't yet replace and
 import the difference, burn less, or accept shortages. The transition earns no
 emission cut of its own. Your market's emissions come from the coal and oil its
-buildings and households burn, wherever it was mined. Closing a mine cuts only
-the fuel that mine burned itself, plus whatever the market then burns less.
-Power plants are safest to retire once clean generation is
-most of your fleet, and mines and rigs once your market makes more of the fuel
-than it burns.
+buildings and households burn, wherever it was mined.
+
+Closing a mine cuts only the fuel that mine burned itself, plus whatever the
+market then burns less. Power plants are safest to retire once clean generation
+is most of your fleet, and mines and rigs once your market makes more of the
+fuel than it burns.
 
 The AI considers the moratorium on the same will as Fossil-Fuel Divestment
 ([How the AI adopts climate policy](#how-the-ai-adopts-climate-policy)), and
@@ -592,18 +632,19 @@ electricity.
 
 ## The Emissions Reduction treaty article
 
-Emissions Reduction forces its source country to maintain seven
-national policies: Carbon Tax, Renewable Investment, Emission Standards,
-Reforestation, Public Transit, Fossil-Fuel Divestment and Green Building Codes.
-It appears past 0.1 °C and can be signed from 0.5 °C with Intergovernmental
-Organizations, including against a market member. The source must have
-researched the technologies those policies need: Clean Energy Technologies,
-Pollution Control and Modern Urban Planning. Below 1.0 °C it still forces
-Fossil-Fuel Divestment. It can be a war goal, Enforce Emissions Reduction, or a
-requested or offered treaty article. Climate Adaptation, Carbon Removal Support
-and Fossil-Fuel Tariffs are not forced; the first and last remain freely
-revocable, while the existing treaty lock also bars repealing removal support
-if the bound country chooses to adopt it.
+Emissions Reduction forces its source country to maintain seven national
+policies: Carbon Tax, Renewable Investment, Emission Standards, Reforestation,
+Public Transit, Fossil-Fuel Divestment and Green Building Codes. It appears past
+0.1 °C and can be signed from 0.5 °C with Intergovernmental Organizations,
+including against a market member. The source must have researched the
+technologies those policies need: Clean Energy Technologies, Pollution Control
+and Modern Urban Planning. Below 1.0 °C it still forces Fossil-Fuel Divestment.
+
+The article can be a war goal, Enforce Emissions Reduction, or a requested or
+offered treaty article. Climate Adaptation, Carbon Removal Support and
+Fossil-Fuel Tariffs are not forced; the first and last remain freely revocable,
+while the existing treaty lock also bars repealing removal support if the bound
+country chooses to adopt it.
 
 Only the source country's policies change. It also suffers −20% power plant
 throughput, −10% Coal Mine and oil extraction throughput and −2 Industrialists
@@ -616,20 +657,23 @@ policy freezes the treaty. See [Diplomacy](09-diplomacy.md) and
 
 Two kinds of event come with warming. Threshold events fire once for every
 country as the world crosses 0.5, 1, 2, 3 and 4 °C, and recovery events once if
-it falls back below a mark it had passed. Each month every country also has a
-small chance of one recurring event whose conditions it meets. Most need a level
-of warming, and one, a pollution scandal at large coal mines or oil rigs, fires
-even with the Global Warming rule off, and less often than the others. Their
-choices trade money, authority and interest group approval against radicals,
-mortality and throughput, and four have an extra option for a Ministry of the
-Environment or of Consumer Protection funded to level 3. The Tide Comes In can
-leave you with Coastal Flooding or Coastal Population Relocation; while either
-lasts, a Settlement Authority on Managed Retreat can move people off your coasts
-([Resettlement programs](08-states.md#resettlement-programs)). Termination Shock
-tells a country that its climate has quickly become much warmer than it is
-adapted to, as when the aerosols stop
-([Aerosol Injection](#aerosol-injection)). Both lists are in
-[Climate event list](19-appendix-events.md#climate-event-list).
+it falls back below a mark it had passed.
+
+Each month every country also has a small chance of one recurring event whose
+conditions it meets. Most need a level of warming, and one, a pollution scandal
+at large coal mines or oil rigs, fires even with the Global Warming rule off,
+and less often than the others. Their choices trade money, authority and
+interest group approval against radicals, mortality and throughput, and four
+have an extra option for a Ministry of the Environment or of Consumer Protection
+funded to level 3.
+
+The Tide Comes In can leave you with Coastal Flooding or Coastal Population
+Relocation; while either lasts, a Settlement Authority on Managed Retreat can
+move people off your coasts ([Resettlement
+programs](08-states.md#resettlement-programs)). Termination Shock tells a
+country that its climate has quickly become much warmer than it is adapted to,
+as when the aerosols stop ([Aerosol Injection](#aerosol-injection)). Both lists
+are in [Climate event list](19-appendix-events.md#climate-event-list).
 
 ## State pollution
 
@@ -637,7 +681,7 @@ Pollution works as in the base game: a state region's buildings generate
 pollution, and the region's pollution impact moves a little each day toward a
 level set by that generation and the region's arable land. The mod changes how
 much of a state's generation counts, adds pollution-control production methods
-and makes heavy pollution hurt more.
+and changes what heavy pollution costs.
 
 ### Generated pollution cuts
 
@@ -681,7 +725,7 @@ method that does nothing, a basic one and an advanced one:
 |---|---|---|---|
 | Tailings and Wastewater Management | Mines | Settling Ponds, −5 | Tailings Treatment, −10 |
 | Facility Emission Standards | Tooling Workshops, Arms Industries, Munition Plants | Ventilation Systems, −5 | Green Assembly, −10 |
-| Industrial Synthesis Scrubbing | Fertilizer Plants | Basic Fume Scrubbers, −10 | Closed-Loop Synthesis, −15 |
+| Industrial Synthesis Scrubbing | Chemical Plants | Basic Fume Scrubbers, −10 | Closed-Loop Synthesis, −15 |
 | Precision Environmental Management | Rye, Wheat, Rice, Maize and Millet Farms | Improved Crop Rotation, −5 | Precision Agriculture, −10 |
 | Effluent Filtration | Paper Mills | Waste Fiber Recovery, −3 | Effluent Filtration, −5 |
 | Fume Ventilation | Glassworks | Fume Extraction, −5 | Closed-Loop Recycling, −10 |
@@ -698,20 +742,22 @@ carbon at the source](#capturing-carbon-at-the-source)).
 
 ### Heavy pollution
 
-Heavy pollution hurts more than in the base game. As a state region's pollution
-impact rises toward 100%, the mod adds up to +5% mortality, −3 standard of
-living and −5% workforce ratio on top of the base game's penalty. It also cuts
-tourism output by up to 200%, so a region at half its maximum pollution has no
-tourism left.
+Heavy pollution kills fewer people than in the base game but lowers living
+standards more. As a state region's pollution impact rises toward 100%,
+mortality rises by up to 25%, half the base game's figure, and standard of
+living falls by up to 6, twice the base game's. The mod also takes up to 5% off
+the workforce ratio. It cuts tourism output by up to 200%, so a region at half
+its maximum pollution has no tourism left.
 
 Pollution impact also damps each state's own generation, adding up to −90% to
 its Generated Pollution modifier: −45% at 50% impact and −90% at 100%. Pollution
-health protections don't weaken it. The
-dirtier a region gets, the less each extra unit of pollution adds, so its impact
-settles lower than it would in the base game. With no other cuts, generation
-that would hold a region at 50% impact in the base game holds it near 34%,
-generation that would just reach 100% holds it near 53%, and it takes ten times
-that much to reach 100%.
+health protections don't weaken it.
+
+The dirtier a region gets, the less each extra unit of pollution adds, so its
+impact settles lower than it would in the base game. With no other cuts,
+generation that would hold a region at 50% impact in the base game holds it near
+34%, generation that would just reach 100% holds it near 53%, and it takes ten
+times that much to reach 100%.
 
 This keeps a dirty region responsive to cleanup. In the base game, a region that
 generates several times what it takes to reach 100% stays at 100% until its
@@ -724,18 +770,22 @@ recalculated monthly, and impact moves toward its new level a little each day.
 
 The Environmental Movement is a political movement that forms once you research
 Pollution Control, if you have not established the Ministry of the Environment.
-Its support comes from polluted states, from professionals and literate middle-class
-pops, and from warming, rising at 0.5, 1.0, 1.5 and 2 °C; the Environmental
-Movement technology doubles it, and Genetic Engineering adds a quarter more.
+Its support comes from polluted states, from professionals and literate
+middle-class pops, and from warming, rising at 0.5, 1.0, 1.5 and 2 °C; the
+Environmental Movement technology doubles it, and Genetic Engineering adds a
+quarter more.
+
 Seven climate policies move its radicalism by 10 points: Carbon Tax, Renewable
 Investment, Climate Adaptation, Emission Standards, Reforestation Subsidies,
 Public Transit and Fossil-Fuel Divestment. Each one in force lowers it, and each
 one you could adopt but haven't raises it. Carbon Removal Support only lowers
 it, by 5 points, Aerosol Injection in force raises it by 10, and Green Building
 Codes and Fossil-Fuel Tariffs don't count.
+
 Each unfunded level of the ministry raises it by 5 points. Without the ministry,
 the levels your technologies would add count as unfunded, so a missing ministry
 costs nothing until the Environmental Movement technology. It disbands once the
 Ministry of the Environment is established and funded to its maximum. Its
 support, and its activism once it passes 50%, push AI countries toward climate
-policies ([How the AI adopts climate policy](#how-the-ai-adopts-climate-policy)).
+policies ([How the AI adopts climate
+policy](#how-the-ai-adopts-climate-policy)).
