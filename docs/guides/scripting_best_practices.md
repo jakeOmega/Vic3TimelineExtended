@@ -6359,6 +6359,11 @@ and treat a pact that vanished as broken **by choice** only when it could stand 
 (`un_teeth_embargo_busted`). The phase-5 review caught UN embargoes that would all have broken
 by themselves and been booked as sanctions busting.
 
+**A pact made by script has no `forced_duration`, so the AI may end it at once** (2026 start, eighth test game: six of 14 scripted
+embargoes gone in two months; the saves show `forced_duration=12` only on embargoes made in play). Vanilla's embargo `will_break` is
+true whenever relations are above hostile (-80), so an AI holder keeps a scripted one only if the pair is hostile or the action's
+`will_break` is told to spare it (`companions/modern_start_2026/common/diplomatic_actions/te_modern_start_embargo.txt`).
+
 ## To Stop a Country Starting Plays Without Ending Its Pacts, Use the Scripted Rules
 
 `country_disallow_aggressive_plays_bool` does more than its name. Vanilla's alliance, defensive pact, investment rights,
@@ -7359,6 +7364,21 @@ A journal entry whose conditions hold after history opens before `on_game_starte
 shut belongs in history. China, made recognized in that on_action, still had Earning Recognition in 1950 (Jake's save, read
 December 28, 2026): the entry has no outcome for a country recognized any other way. And a variable history sets on
 `every_country` is missing on each country founded later (India, Israel): set it in their first month too.
+
+## A late start's government and Spanish monarch from history don't last the first weeks
+
+Seen in saves of the 2026 start (2026-12-25, PR 3057). Parties form at load and pull their members out of the government that
+history set with `ruling`; the AI then reforms what is left within weeks, and the prime minister goes with it. Put the interest
+groups back about ten days in (`te_late_start_seat_cabinets`, `te_modern_start_seat_governments`). Vanilla's `law_monarchy` also
+gives Spain `modifier_regency` and `je_spain_provisional_government` when it is activated after 1836.1.1, which removes the king
+(`te_modern_start_no_regency`). And `abdicate_monarch` lets the AI retire a monarch of 75 or more.
+
+## A character past the age of death drawn for them dies within weeks
+
+`CHARACTER_LIFE_EXPECTANCY_BASE_YEARS` (vanilla 75, spread 5, cut at three spreads) is the mean of one draw per character, moved
+by about 15 years per point of `character_health_add` above 1 and 30 below. It isn't a yearly risk: anyone created older than their
+draw is dead almost at once. A year into the 2026 start 59 of its 90 people over 70 were gone. Give old people that a start or an event
+creates extra health by age (`te_modern_start_long_lives`), or raise the define in a companion.
 
 ## A character's day of natural death is drawn when he is made; `set_character_immortal = yes` holds it off
 

@@ -1,0 +1,200 @@
+tag,cpi_2025,inflation,expected,rate,peg,sources,note
+ALB,2.3,,,2.5,,imf_weo_2026_10;wp_rates,
+AUS,3.8,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+BEL,2.2,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+BOS,3.2,,,2,GER,imf_weo_2026_10;wp_fixed,Rate as in the country it follows
+BUL,3.5,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+BYE,6.8,,,9.75,,imf_weo_2026_10;edb_outlook_2025,
+CPV,3.3,,,1.5,GER,imf_weo_2026_10;wp_rates;wp_fixed,
+CRO,3.8,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+CZE,2,,,3.5,,imf_weo_2026_10;hdfc_rates_2025,
+DEN,1.8,,,1.6,GER,imf_weo_2026_10;hdfc_rates_2025,"Tied to the euro within a narrow band, from memory"
+EST,4,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+FIN,1.7,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+FRA,0.8,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+GBR,3.4,,,3.75,,imf_weo_2026_10;hdfc_rates_2025,
+GER,2.3,,,2,,imf_weo_2026_10;hdfc_rates_2025,The euro’s deposit rate
+GRE,2.9,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+HUN,3.3,,,6.5,,imf_weo_2026_10;hdfc_rates_2025,
+ICL,4.5,,,7.25,,imf_weo_2026_10;te_iceland_2025,
+IRE,2.7,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+ITA,1.2,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+KAZ,12.3,,,18,,imf_weo_2026_10;hdfc_rates_2025,
+KOS,5.3,,,2,GER,imf_weo_2026_10;hdfc_rates_2025,Uses the euro itself. Peg from memory
+KYR,9.4,,,11,,imf_weo_2026_10;edb_outlook_2025,
+LAT,3.4,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+LIT,2.5,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+LUX,3.2,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+MKD,4.1,,,5.35,GER,imf_weo_2026_10;geofactbook_rates,Held close to the euro in practice. Peg from memory
+MLT,2.5,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+MOL,6.8,,,5,,imf_weo_2026_10;wikiwand_rates,Cut to 5 in December 2025
+MON,4,,,2,GER,imf_weo_2026_10;hdfc_rates_2025,Uses the euro itself. Peg from memory
+NET,2.7,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+NOR,3.2,,,4,,imf_weo_2026_10;hdfc_rates_2025,
+POL,2.4,,,4,,imf_weo_2026_10;hdfc_rates_2025,
+POR,0,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+ROM,9.7,,,6.5,,imf_weo_2026_10;globalsov_2026,
+RUS,5.6,,,16,,imf_weo_2026_10;hdfc_rates_2025,
+SER,2.8,,,5.75,,imf_weo_2026_10;wp_rates,
+SLO,2.6,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+SLV,4.1,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+SPA,3,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+SWE,2.5,,,1.75,,imf_weo_2026_10;hdfc_rates_2025,
+SWI,0.1,,,0,,imf_weo_2026_10;hdfc_rates_2025,
+TJI,3.5,,,7.75,,imf_weo_2026_10;wikiwand_rates,As of mid-2025
+TRC,3.2,,,3.75,USA,imf_weo_2026_10;wp_fixed,Rate as in the country it follows. Official rate
+UKR,8,,,15.5,,imf_weo_2026_10;hdfc_rates_2025,
+UZB,7.3,,,14,,imf_weo_2026_10;wp_rates,
+ABK,5.6,,,16,RUS,imf_weo_2026_10;wp_fixed,Uses the ruble: Russia’s figure. Rate as in the country it follows. Uses the ruble itself
+ABU,1.3,,,3.65,USA,imf_weo_2026_10;hdfc_rates_2025;wp_fixed,
+AFG,7.6,5.7,,6,,imf_weo_2026_10;wp_rates;wb_afghanistan_2026,
+ALD,1.7,,,2.75,,imf_weo_2026_10;wikiwand_rates,"Before the cut of January 7, 2026"
+ARA,0.5,,,4.25,USA,imf_weo_2026_10;hdfc_rates_2025;wp_fixed,
+ARM,3.3,,,6.5,,imf_weo_2026_10;geofactbook_rates,
+AZB,5.2,,,6.75,,imf_weo_2026_10;wikiwand_rates,Before the cut to 6.5 of February 2026
+BHN,0.5,,,5.25,USA,imf_weo_2026_10;hdfc_rates_2025;wp_fixed,
+BHU,3.4,,,5.25,BHT,imf_weo_2026_10;wp_fixed,Rate as in the country it follows
+CYP,0.1,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+DJI,0.7,,,3.75,USA,imf_weo_2026_10;wp_fixed,Rate as in the country it follows
+EGY,14.9,12.3,,20,,imf_weo_2026_10;hdfc_rates_2025;cairoscene_2025,
+EOT,1.3,,,5.75,USA,imf_weo_2026_10;wp_rates;wp_fixed,
+GEO,4,,,8,,imf_weo_2026_10;wikiwand_rates,
+HOU,0,,,2,,,"A guess: the Sanaa government keeps a currency of its own, steady against the dollar. No rate found: two points above prices, from 2 to 20"
+IRQ,-1.2,,,5.5,USA,imf_weo_2026_10;asiaref_rates,Official rate. Peg from memory
+ISR,2.6,,,4.25,,imf_weo_2026_10;hdfc_rates_2025,
+KUW,2.3,,,3.5,,imf_weo_2026_10;hdfc_rates_2025,
+LBE,2,,,4,,imf_weo_2026_10,"Libya's figure. No rate found: two points above prices, from 2 to 20"
+LBY,2,,,4,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+LEB,12.2,,,20,USA,imf_weo_2026_10;hdfc_rates_2025;wp_fixed,"Held at 89,500 a dollar since 2023"
+MAL,0.4,,,3.25,GER,imf_weo_2026_10;businessfront_2025;wp_fixed,
+MOR,-0.3,,,2.25,GER,imf_weo_2026_10;hdfc_rates_2025,"A basket, three fifths of it euros. Peg from memory"
+MRT,4.1,,,6,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+NEP,2.6,,,4.25,BHT,imf_weo_2026_10;asiaref_rates;wp_fixed,
+NER,-9.4,,,3.25,GER,imf_weo_2026_10;businessfront_2025;wp_fixed,
+OMA,0.6,,,4.25,USA,imf_weo_2026_10;hdfc_rates_2025;wp_fixed,
+PAK,3.2,5.6,,10.5,,imf_weo_2026_10;globalsov_2026;tribune_2025,
+PAL,-42.9,,,2,,imf_weo_2026_10,"The IMF's -42.9 is Gaza's prices falling back in the truce, not a slump: held at the lowest. No rate found: two points above prices, from 2 to 20"
+PER,71.8,52.6,,23,,imf_weo_2026_10;wp_rates;presstv_2025,The official rate
+QTR,2,,,4.35,USA,imf_weo_2026_10;hdfc_rates_2025;wp_fixed,
+RSF,68.2,,,20,,imf_weo_2026_10,"Sudan's figure. No rate found: two points above prices, from 2 to 20"
+SAH,1.7,,,4,,imf_weo_2026_10,"Algeria's figure. No rate found: two points above prices, from 2 to 20"
+SDF,10,,,12,,,"A guess: the pound steadied in 2025. No rate found: two points above prices, from 2 to 20"
+SDS,27.6,,,13,,imf_weo_2026_10;wp_rates,
+SUD,68.2,,,20,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+SYE,20.2,,,20,,imf_weo_2026_10,"Yemen's figure. The year's average, for want of a December figure. No rate found: two points above prices, from 2 to 20"
+SYR,10,,,12,,,"A guess: the pound steadied in 2025. No rate found: two points above prices, from 2 to 20"
+TCD,-5.7,,,4.75,GER,imf_weo_2026_10;ecofin_beac_2025;wp_fixed,
+TNC,30.9,,,38,TUR,imf_weo_2026_10,Uses the lira: Turkey’s figure. Rate as in the country it follows. Uses the lira itself. Peg from memory
+TUN,4.9,,,7.5,,imf_weo_2026_10;geofactbook_rates,
+TUR,30.9,,,38,,imf_weo_2026_10;hdfc_rates_2025,
+YEM,20.2,,,27,,imf_weo_2026_10;wp_rates,"The year's average, for want of a December figure. As the Aden central bank had it"
+AFC,2.3,,,4,,imf_weo_2026_10,"DR Congo's figure. No rate found: two points above prices, from 2 to 20"
+AGO,15.7,,,18.5,,imf_weo_2026_10;businessfront_2025,
+BEN,1.4,,,3.25,GER,imf_weo_2026_10;businessfront_2025;wp_fixed,
+BRD,15.3,,,17,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+BST,2.2,,,6.5,SAF,imf_weo_2026_10;wp_rates;wp_fixed,
+BUG,3.1,,,9.75,,imf_weo_2026_10;businessfront_2025,
+CAF,-0.5,,,4.75,GER,imf_weo_2026_10;ecofin_beac_2025;wp_fixed,
+CIV,0.1,,,3.25,GER,imf_weo_2026_10;businessfront_2025;wp_fixed,
+CMO,1.6,,,2,GER,imf_weo_2026_10;wp_fixed,Rate as in the country it follows
+CMR,3.9,,,4.75,GER,imf_weo_2026_10;ecofin_beac_2025;wp_fixed,
+COG,-1,,,4.75,GER,imf_weo_2026_10;ecofin_beac_2025;wp_fixed,
+ETH,13.9,9.7,,15,,imf_weo_2026_10;businessfront_2025;newsquawk_2025,
+GAB,1.6,,,4.75,GER,imf_weo_2026_10;ecofin_beac_2025;wp_fixed,
+GHA,5.4,,,18,,imf_weo_2026_10;businessfront_2025,
+GIN,3.9,,,6,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+GMB,6.6,,,17,,imf_weo_2026_10;wikiwand_rates,As of mid-2025
+GNB,-2.8,,,3.25,GER,imf_weo_2026_10;businessfront_2025;wp_fixed,
+GNQ,2.1,,,4.75,GER,imf_weo_2026_10;ecofin_beac_2025;wp_fixed,
+KEN,4.5,,,9,,imf_weo_2026_10;businessfront_2025,
+KON,2.3,,,17.5,,imf_weo_2026_10;fa_bcc_2026,"Cut to 15 on January 9, 2026"
+LIB,4,,,17.25,,imf_weo_2026_10;wikiwand_rates,As of mid-2025
+MAD,7.2,,,12,,imf_weo_2026_10;wikiwand_rates,As of mid-2025
+MOS,-2.2,,,3.25,GER,imf_weo_2026_10;businessfront_2025;wp_fixed,
+MOZ,3.2,,,9.5,,imf_weo_2026_10;bm_2025,
+MWI,26,,,26,,imf_weo_2026_10;wikiwand_rates,
+NIG,15.2,,,27,,imf_weo_2026_10;hdfc_rates_2025,
+NMB,3.2,,,6.5,SAF,imf_weo_2026_10;bon_2025;wp_fixed,
+RWD,8,,,6.75,,imf_weo_2026_10;geofactbook_rates,
+SAF,3.6,,,6.75,,imf_weo_2026_10;hdfc_rates_2025,
+SEN,2.8,,,3.25,GER,imf_weo_2026_10;businessfront_2025;wp_fixed,
+SIL,4.3,,,16.75,,imf_weo_2026_10;geofactbook_rates,
+SOL,5,,,7,,,"A guess. No rate found: two points above prices, from 2 to 20"
+SOM,5.2,,,7,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+STP,10.3,,,2,GER,imf_weo_2026_10;wp_fixed,Rate as in the country it follows
+SWZ,2.3,,,6.75,SAF,imf_weo_2026_10;wp_rates;wp_fixed,
+TGO,0,,,3.25,GER,imf_weo_2026_10;businessfront_2025;wp_fixed,
+TSW,3.9,,,3.5,,imf_weo_2026_10;te_botswana_2025,
+TZA,3.6,,,5.75,,imf_weo_2026_10;businessfront_2025,
+ZIM,15,,,35,,imf_weo_2026_10;businessday_2026,
+ZMB,11.2,,,14.25,,imf_weo_2026_10;boz_2025,
+ARG,31.5,,,29,,imf_weo_2026_10;hdfc_rates_2025,
+ATG,3.1,,,3,USA,imf_weo_2026_10;wp_rates;wp_fixed,
+BAH,2.3,,,4,USA,imf_weo_2026_10;wp_rates;wp_fixed,
+BLZ,0.4,,,3.75,USA,imf_weo_2026_10;wp_fixed,Rate as in the country it follows
+BOL,20.4,,,3.26,,imf_weo_2026_10;geofactbook_rates,
+BRB,1.6,,,2,USA,imf_weo_2026_10;wp_rates;wp_fixed,
+BRZ,4.3,,,15,,imf_weo_2026_10;hdfc_rates_2025,
+CAN,2.2,,,2.25,,imf_weo_2026_10;hdfc_rates_2025,
+CHL,3.4,,,4.5,,imf_weo_2026_10;hdfc_rates_2025,
+CLM,5.1,,,9.25,,imf_weo_2026_10;hdfc_rates_2025,
+COS,-1.2,,,3.25,,imf_weo_2026_10;tico_2025,
+DMA,0.7,,,3,USA,imf_weo_2026_10;wp_rates;wp_fixed,
+DOM,5,,,5.25,,imf_weo_2026_10;hdfc_rates_2025,
+ECU,1.9,,,3.75,dollars,imf_weo_2026_10;wp_substitution,Rate as in the country it follows
+ELS,0.9,,,3.75,dollars,imf_weo_2026_10;wp_substitution,Rate as in the country it follows
+GRD,0.6,,,3,USA,imf_weo_2026_10;wp_rates;wp_fixed,
+GUA,1.7,,,4,,imf_weo_2026_10;wp_rates,
+GUY,2.5,,,4,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+HAI,31.9,25,,20,,imf_weo_2026_10;ihsi_2025,"No rate found: two points above prices, from 2 to 20"
+HON,5,,,5.75,,imf_weo_2026_10;wp_rates,
+JAM,4.5,,,5.75,,imf_weo_2026_10;geofactbook_rates,
+KNA,0.9,,,3,USA,imf_weo_2026_10;wp_rates;wp_fixed,
+LCA,-0.2,,,3,USA,imf_weo_2026_10;wp_rates;wp_fixed,
+MEX,3.7,,,7,,imf_weo_2026_10;hdfc_rates_2025,
+NIC,2.7,,,6,,imf_weo_2026_10;wp_rates,
+PEU,1.5,,,4.25,,imf_weo_2026_10;hdfc_rates_2025,
+PNM,0.4,,,3.75,dollars,imf_weo_2026_10;wp_substitution,Rate as in the country it follows
+PRG,3.1,,,6,,imf_weo_2026_10;wikiwand_rates,
+SRN,11.4,,,10,,imf_weo_2026_10;wp_rates,
+TTO,0.4,,,3.5,,imf_weo_2026_10;hdfc_rates_2025,
+URU,3.7,,,7.5,,imf_weo_2026_10;fe_uruguay_2025,
+USA,2.8,,,3.75,,imf_weo_2026_10;hdfc_rates_2025,Upper end of the range
+VCT,0.5,,,3,USA,imf_weo_2026_10;wp_rates;wp_fixed,
+VNZ,475.3,,,58.91,,imf_weo_2026_10;wp_rates,"475% in fact, more than the main mod counts. As of January 4, 2026"
+ARK,21.1,,,20,,imf_weo_2026_10,"Myanmar's figure. No rate found: two points above prices, from 2 to 20"
+AST,3.7,,,3.6,,imf_weo_2026_10;hdfc_rates_2025,
+BGD,8.5,,,10,,imf_weo_2026_10;geofactbook_rates,
+BHT,3.1,1.3,,5.25,,imf_weo_2026_10;hdfc_rates_2025;ddnews_2025,
+BRU,-0.7,,,1.25,SGP,imf_weo_2026_10;wp_fixed,Rate as in the country it follows
+BUR,21.1,,,20,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+CEY,2.1,,,7.75,,imf_weo_2026_10;geofactbook_rates,
+FJI,0,,,0.25,,imf_weo_2026_10;wp_rates,
+IDN,2.9,,,4.75,,imf_weo_2026_10;hdfc_rates_2025,
+MCR,2.8,,,3.75,dollars,imf_weo_2026_10;wp_substitution,Rate as in the country it follows
+MHL,1.9,,,3.75,dollars,imf_weo_2026_10,Rate as in the country it follows. Peg from memory
+MLD,0.3,,,3.75,USA,imf_weo_2026_10,Rate as in the country it follows. Peg from memory
+MLY,1.6,,,2.75,,imf_weo_2026_10;hdfc_rates_2025,
+MUS,4.5,,,4.5,,imf_weo_2026_10;geofactbook_rates,
+NRU,4.1,,,3.6,AST,imf_weo_2026_10;wp_substitution,Rate as in the country it follows. Uses the Australian dollar itself
+NZL,3.1,,,2.25,,imf_weo_2026_10;hdfc_rates_2025,
+PHI,1.8,,,4.5,,imf_weo_2026_10;hdfc_rates_2025,
+PPU,4.1,,,5,,imf_weo_2026_10;wp_rates,
+SGP,1.2,,,1.25,,imf_weo_2026_10,"No policy rate, as the bank steers the currency instead: about what banks charged each other, from memory"
+SLB,-1.4,,,2,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+SYC,-0.2,,,1.75,,imf_weo_2026_10;wp_rates,
+TLS,1,,,3.75,dollars,imf_weo_2026_10,Rate as in the country it follows. Peg from memory
+TNG,1,,,3,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+TVL,5.8,,,3.6,AST,imf_weo_2026_10;wp_fixed,Rate as in the country it follows. Uses the Australian dollar itself
+UWS,0.9,,,3,,imf_weo_2026_10,"Trades in yuan: China’s figure. No rate found: two points above prices, from 2 to 20"
+VNT,0.8,,,3,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+WSM,1.5,,,4,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+CAM,1.2,,,3,,imf_weo_2026_10,"No rate found: two points above prices, from 2 to 20"
+CHI,0.9,,,3,,imf_weo_2026_10;hdfc_rates_2025,One-year loan prime rate
+JAP,2.5,,,0.75,,imf_weo_2026_10;hdfc_rates_2025,
+LAO,5.6,,,9.25,,imf_weo_2026_10;wikiwand_rates,As of mid-2025
+MGL,7.5,,,12,,imf_weo_2026_10;geofactbook_rates,
+SIA,-0.3,,,1.25,,imf_weo_2026_10;hdfc_rates_2025,
+SKO,2.3,,,2.5,,imf_weo_2026_10;hdfc_rates_2025,
+TWN,1.3,,,2,,imf_weo_2026_10;hdfc_rates_2025,
+VNM,3.5,,,4.5,,imf_weo_2026_10;hdfc_rates_2025,

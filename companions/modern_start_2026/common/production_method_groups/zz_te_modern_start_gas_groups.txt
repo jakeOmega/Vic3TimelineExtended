@@ -1,0 +1,6 @@
+﻿# Natural gas (common/production_methods/te_modern_start_gas_methods.txt)
+INJECT:pmg_carbon_capture_base_building_power_plant = {
+	production_methods = {
+		pm_te_modern_start_natural_gas
+	}
+}

@@ -1,0 +1,16 @@
+key,title,url
+owid_uhc,"Our World in Data, from the WHO: universal health coverage index, 2023",https://ourworldindata.org/grapher/universal-health-coverage-index
+owid_public_health,"Our World in Data, from the World Bank: public healthcare spending as a share of GDP",https://ourworldindata.org/grapher/public-healthcare-spending-share-gdp
+owid_social_cover,"Our World in Data, from the ILO: share covered by at least one social protection benefit",https://ourworldindata.org/grapher/share-covered-by-one-social-protection-benefit
+owid_rule_of_law,"Our World in Data, from V-Dem: rule of law index, 2025",https://ourworldindata.org/grapher/rule-of-law-index
+owid_territory,"Our World in Data, from V-Dem: share of territory the government controls, 2025",https://ourworldindata.org/grapher/percentage-of-territory-controlled-by-government
+owid_homicide,"Our World in Data, from the UNODC: homicide rate",https://ourworldindata.org/grapher/homicide-rate-unodc
+owid_labor_rights,"Our World in Data, from the ILO: compliance with labor rights, 0 the best and 10 the worst",https://ourworldindata.org/grapher/level-of-national-compliance-with-labor-rights
+owid_work_deaths,"Our World in Data, from the ILO: fatal injuries at work for each 100,000 employees",https://ourworldindata.org/grapher/fatal-occupational-injuries-among-employees
+owid_military,"Our World in Data, from SIPRI: military spending as a share of GDP",https://ourworldindata.org/grapher/military-spending-as-a-share-of-gdp-sipri
+owid_goods,"Our World in Data, from the UN: share of the world's exports of goods",https://ourworldindata.org/grapher/share-of-global-merchandise-exports
+owid_services,"Our World in Data, from the UN: share of the world's exports of services",https://ourworldindata.org/grapher/share-of-global-services-exports
+owid_research,"Our World in Data, from UNESCO: research and development as a share of GDP",https://ourworldindata.org/grapher/research-spending-gdp
+owid_refugees,"Our World in Data, from the UNHCR: refugees by country of asylum",https://ourworldindata.org/grapher/refugee-population-by-country-or-territory-of-asylum
+owid_expression,"Our World in Data, from V-Dem: freedom of expression index, 2025",https://ourworldindata.org/grapher/freedom-of-expression-index
+wp_posts,"Wikipedia, from the Lowy Institute: Global Diplomacy Index 2024, embassies and consulates of 65 countries",https://en.wikipedia.org/wiki/List_of_countries_by_number_of_diplomatic_missions

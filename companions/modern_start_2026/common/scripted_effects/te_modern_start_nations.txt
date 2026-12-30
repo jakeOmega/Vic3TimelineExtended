@@ -1,0 +1,324 @@
+﻿# The 2026 start: governments, laws and leaders.
+# No scope. Runs once while history loads, at the end of common/history/extra_history.txt
+te_modern_start_nations_setup = {
+	debug_log = "TE_MODERN_START setup nations"
+	te_modern_start_no_regency = yes
+}
+
+# No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
+te_modern_start_nations_opening = {
+	debug_log = "TE_MODERN_START opening nations"
+	te_modern_start_no_regency = yes
+	# As it forms the parties, before any script of ours runs, the game seats other governments and rulers than history gave.
+	# The groups have joined their parties of 2026 by now (te_modern_start_opening)
+	te_modern_start_hold_felipe = yes
+	te_modern_start_seat_governments = yes
+	te_modern_start_restore_rulers = yes
+	# The AI has none of them abdicate (common/character_interactions)
+	every_country = { ruler ?= { set_variable = te_modern_start_ruler } }
+	te_modern_start_long_lives = yes
+	set_global_variable = te_modern_start_nations_opened
+	te_modern_start_power_on = yes
+	c:USA ?= {
+		trigger_event = { id = te_modern_start_nations.3 days = 1 }
+		trigger_event = { id = te_modern_start_nations.4 days = 3 }
+		# The methods that need electricity. The game takes them out of use where a state has none, so they are tried as the game opens and again. Until they ran, the mines and
+		# steelworks of the ninth test game made about a fifth of what they should, and the world's output doubled as they came on
+		trigger_event = { id = te_modern_start_nations.9 days = 1 }
+		trigger_event = { id = te_modern_start_nations.8 days = 1 }
+		trigger_event = { id = te_modern_start_nations.8 days = 2 }
+		trigger_event = { id = te_modern_start_nations.8 days = 3 }
+		trigger_event = { id = te_modern_start_nations.8 days = 4 }
+		trigger_event = { id = te_modern_start_nations.8 days = 8 }
+		trigger_event = { id = te_modern_start_nations.8 days = 15 }
+		trigger_event = { id = te_modern_start_nations.1 days = 9 }
+		trigger_event = { id = te_modern_start_nations.2 days = 11 }
+		# Leaders elected in 2025 take office. Honduras's did on January 27, but waits here for the count of rulers on February 1
+		trigger_event = { id = te_modern_start_nations.5 days = 32 }
+		trigger_event = { id = te_modern_start_nations.6 days = 53 }
+		trigger_event = { id = te_modern_start_nations.7 days = 69 }
+		# Two who were elected in the first weeks of 2026
+		trigger_event = { id = te_modern_start_nations.11 days = 67 }
+		trigger_event = { id = te_modern_start_nations.12 days = 127 }
+	}
+	if = {
+		limit = {
+			c:USA ?= { ruler ?= { has_template = te_modern_start_USA_donald_trump } }
+			c:BHT ?= { ruler ?= { has_template = te_modern_start_BHT_narendra_modi } }
+			c:CHI ?= { ruler ?= { has_template = te_modern_start_CHI_jinping_xi } }
+			c:ARA ?= { ruler ?= { has_template = te_modern_start_ARA_king_salman } }
+			c:GBR ?= { ruler ?= { has_template = te_modern_start_GBR_king_charles_iii } }
+			c:SPA ?= {
+				ruler ?= { has_template = te_modern_start_SPA_king_felipe_vi }
+				has_gov_regency = no
+			}
+			c:PER ?= { ruler ?= { has_template = te_modern_start_PER_ali_khamenei } }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_leaders date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_leaders (one of the United States, India, China, Saudi Arabia, the United Kingdom, Spain and Iran is not led by the person in data/leaders, or Spain has a regent)"
+	}
+}
+
+# No scope. Vanilla takes any monarchy that Spain gains after 1836 for one without a king, and starts a regency and a search for
+# one. Felipe VI was gone within two days
+te_modern_start_no_regency = {
+	c:SPA ?= {
+		if = {
+			limit = { has_modifier = modifier_regency }
+			remove_modifier = modifier_regency
+			debug_log = "TE_MODERN_START the regency in Spain is over"
+		}
+	}
+}
+
+# No scope, as the campaign opens and before the governments are seated. Until the first tick Spain still has the government of that
+# regency, whose ruler is the leader of whichever group governs. Seating the unions made Pedro Sánchez head of state in the fifth
+# test game, and Felipe VI, who had no other post, retired (his save entry says so), where
+# no search for the country's characters finds him.
+# A second role keeps him until te_modern_start_release_felipe
+te_modern_start_hold_felipe = {
+	c:SPA ?= {
+		random_scope_character = {
+			limit = {
+				has_template = te_modern_start_SPA_king_felipe_vi
+				NOT = { has_role = character_role_politician }
+			}
+			add_character_role = character_role_politician
+			debug_log = "TE_MODERN_START Felipe VI held"
+		}
+	}
+}
+
+# No scope, a day in, before the rulers are put back: he is made again if he is gone all the same. A player's too, unless they
+# changed the government
+te_modern_start_find_felipe = {
+	c:SPA ?= {
+		if = {
+			limit = {
+				te_modern_start_may_restore = yes
+				NOT = { any_scope_character = { has_template = te_modern_start_SPA_king_felipe_vi } }
+			}
+			create_character = {
+				template = te_modern_start_SPA_king_felipe_vi
+				on_created = { set_variable = te_modern_start_ruler }
+			}
+			debug_log = "TE_MODERN_START Felipe VI made again"
+		}
+	}
+}
+
+# No scope, eleven days in
+te_modern_start_release_felipe = {
+	c:SPA ?= {
+		ruler ?= {
+			if = {
+				limit = {
+					has_template = te_modern_start_SPA_king_felipe_vi
+					has_role = character_role_politician
+				}
+				remove_character_role = character_role_politician
+			}
+		}
+	}
+}
+
+# No scope. As parties form, the game takes their members out of the governments of data/nations and seats others: in the fourth
+# test game the Democrats governed the United States on January 2. This puts each country's government back as the campaign opens,
+# again a day in, because parties disband and form on the first tick, and the AI's a last time nine days in. A player's is left alone
+# once they have changed it, and after the first day. The ruler's own group is seated even where it is marginal
+te_modern_start_seat_governments = {
+	every_country = {
+		limit = { has_variable_list = te_modern_start_government }
+		if = {
+			limit = {
+				te_modern_start_may_restore = yes
+				is_revolutionary = no
+				any_interest_group = {
+					is_in_government = no
+					te_modern_start_is_minister = yes
+					te_modern_start_can_be_seated = yes
+				}
+			}
+			debug_log = "TE_MODERN_START government put back: [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			every_interest_group = {
+				limit = {
+					is_in_government = no
+					te_modern_start_is_minister = yes
+					te_modern_start_can_be_seated = yes
+				}
+				add_ruling_interest_group = yes
+			}
+			# A party governs whole, so the partners of those who belong stay
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					te_modern_start_is_minister = no
+					NOT = {
+						party ?= {
+							any_member = { te_modern_start_is_minister = yes }
+						}
+					}
+				}
+				remove_ruling_interest_group = yes
+			}
+			# Laws that the other government had begun
+			if = {
+				limit = { enacting_any_law = yes }
+				cancel_enactment = yes
+			}
+		}
+	}
+}
+
+# No scope. How many countries lack a group of their government of January 1, as te_modern_start_governments_lost, with a line in the log
+# for each ($WHEN$ is a word for it). A player's own choice does not count
+te_modern_start_count_governments = {
+	set_global_variable = { name = te_modern_start_governments_lost value = 0 }
+	every_country = {
+		limit = {
+			has_variable_list = te_modern_start_government
+			NOT = { has_variable = te_modern_start_own_government }
+			any_interest_group = {
+				is_in_government = no
+				te_modern_start_is_minister = yes
+				te_modern_start_can_be_seated = yes
+			}
+		}
+		change_global_variable = { name = te_modern_start_governments_lost add = 1 }
+		debug_log = "TE_MODERN_START government lost $WHEN$: [THIS.GetCountry.GetTagName]"
+	}
+}
+
+# No scope, once a game, three days in: did the governments put back after the first day last? The first day itself always costs
+# some of them (22 in the fifth test game), as the game disbands and forms parties on its first tick
+te_modern_start_check_governments = {
+	te_modern_start_count_governments = { WHEN = later }
+	if = {
+		limit = { global_var:te_modern_start_governments_lost <= 5 }
+		debug_log = "TE_SELF_CHECK OK modern_start_governments lost=[GetGlobalVariable('te_modern_start_governments_lost').GetValue|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_governments lost=[GetGlobalVariable('te_modern_start_governments_lost').GetValue|0] (the game still changes governments after the first day: the lines before this one name the countries, and nothing seats them again before January 10)"
+	}
+}
+
+# No scope, nine days in, after the last time
+te_modern_start_forget_governments = {
+	every_country = {
+		limit = { has_variable_list = te_modern_start_government }
+		clear_variable_list = te_modern_start_government
+		remove_variable = te_modern_start_own_government
+	}
+}
+
+# No scope, once, as the campaign opens. A drawn age of death that is already past means death within weeks, so the oldest get the
+# health to pass it: they die at about 88 (from 75), 92 (from 80), 95 (from 85) or 99 (from 90) instead of 84
+te_modern_start_long_lives = {
+	set_global_variable = { name = te_modern_start_elders value = 0 }
+	every_country = {
+		every_scope_character = {
+			limit = {
+				age >= 75
+				NOT = { has_modifier = te_modern_start_long_life }
+			}
+			if = {
+				limit = { age >= 90 }
+				add_modifier = { name = te_modern_start_long_life multiplier = 4 }
+			}
+			else_if = {
+				limit = { age >= 85 }
+				add_modifier = { name = te_modern_start_long_life multiplier = 3 }
+			}
+			else_if = {
+				limit = { age >= 80 }
+				add_modifier = { name = te_modern_start_long_life multiplier = 2 }
+			}
+			else = {
+				add_modifier = { name = te_modern_start_long_life }
+			}
+			change_global_variable = { name = te_modern_start_elders add = 1 }
+		}
+	}
+}
+
+# No scope. Once a game, on April 1: are the people who were 75 or more on January 1 still there? One in ten may be gone
+te_modern_start_check_elders = {
+	set_global_variable = { name = te_modern_start_elders_left value = 0 }
+	every_country = {
+		every_scope_character = {
+			limit = { has_modifier = te_modern_start_long_life }
+			change_global_variable = { name = te_modern_start_elders_left add = 1 }
+		}
+	}
+	if = {
+		limit = {
+			global_var:te_modern_start_elders > 0
+			global_var:te_modern_start_elders_left >= {
+				value = global_var:te_modern_start_elders
+				multiply = 0.9
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_elders were=[GetGlobalVariable('te_modern_start_elders').GetValue|0] left=[GetGlobalVariable('te_modern_start_elders_left').GetValue|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_elders were=[GetGlobalVariable('te_modern_start_elders').GetValue|0] left=[GetGlobalVariable('te_modern_start_elders_left').GetValue|0] (people of 75 and more die or retire too fast: raise te_modern_start_long_life, or the define does nothing)"
+	}
+}
+
+# No scope. Every month: a player who takes over a country may change its government, and a prime minister whose government is settled stays:
+# when another group joined Israel's ruling party in the fifth test game, the post went to the leader of its strongest group.
+# Once a game, a month in: prints the rulers and the laws that the game did not keep
+te_modern_start_nations_month = {
+	every_country = {
+		limit = {
+			is_player = yes
+			has_modifier = te_modern_start_settled_government
+		}
+		remove_modifier = te_modern_start_settled_government
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_modern_start_nations_month_done }
+			game_date >= 2026.1.15
+		}
+		set_global_variable = { name = te_modern_start_nations_month_done value = 1 }
+		set_global_variable = { name = te_modern_start_rulers_lost value = 0 }
+		te_modern_start_log_rulers = yes
+		# One or two of 202 may die in a month
+		if = {
+			limit = { global_var:te_modern_start_rulers_lost <= 3 }
+			debug_log = "TE_SELF_CHECK OK modern_start_rulers_kept lost=[GetGlobalVariable('te_modern_start_rulers_lost').GetValue|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_rulers_kept lost=[GetGlobalVariable('te_modern_start_rulers_lost').GetValue|0] (more rulers of January 1 are gone than deaths explain: the TE_LATE_START ruler lines name them)"
+		}
+		te_modern_start_log_laws = yes
+		te_modern_start_check_parties = yes
+	}
+	# After the check, which would otherwise count nobody who has just been put back
+	if = {
+		limit = {
+			has_global_variable = te_modern_start_governments_settled
+			game_date < 2028.2.1
+		}
+		te_modern_start_restore_rulers = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_modern_start_elders_checked }
+			game_date >= 2026.4.1
+		}
+		set_global_variable = te_modern_start_elders_checked
+		te_modern_start_check_elders = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_modern_start_handovers_checked }
+			game_date >= 2026.6.1
+		}
+		set_global_variable = te_modern_start_handovers_checked
+		te_modern_start_check_handovers = yes
+	}
+}

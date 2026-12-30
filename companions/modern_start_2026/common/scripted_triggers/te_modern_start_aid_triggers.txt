@@ -1,0 +1,12 @@
+﻿# No scope: does a treaty send money from FROM to TO?
+te_modern_start_sends_aid = {
+	$FROM$ ?= {
+		any_scope_treaty = {
+			binds = $TO$
+			any_scope_article = {
+				has_type = money_transfer
+				source_country = $FROM$
+			}
+		}
+	}
+}

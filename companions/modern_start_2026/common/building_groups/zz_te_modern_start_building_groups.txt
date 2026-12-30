@@ -1,0 +1,12 @@
+﻿# Whoever has no job takes up a plot at once. A building may hire a tenth of its places a week, and the campaign opens with
+# subsistence farms empty: in the fifteenth test game 59% of India's workers had no work on January 1 and 41% in February.
+# This holds for the whole campaign, but only for subsistence farms and pastures, which hire only people out of work.
+INJECT:bg_subsistence_agriculture = {
+	min_hiring_rate = 0.5
+	max_hiring_rate = 1
+}
+
+INJECT:bg_subsistence_ranching = {
+	min_hiring_rate = 0.5
+	max_hiring_rate = 1
+}
