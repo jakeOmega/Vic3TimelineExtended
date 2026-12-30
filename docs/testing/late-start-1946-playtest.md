@@ -273,6 +273,20 @@ the highest) played the fixes of December 27 and 28. 276 self-checks OK; the one
 For the next long game, against M: Gibraltar near 25,000 in 1955 (`late_start_small_places_later`), Britain's stability bar (19 from 1950, no jump when its citizenship law changes, 0 about 1957), Corsica still French in 1961, `late_start_no_old_kings`, and
 a country's GDP in the quarter after it passes Collectivized Agriculture (expect a fall of about a tenth, not a third).
 
+**The short game N** (December 30, 2026: the starting air wings and rebellions, with the air war, Rebellions, Proxy Warfare and International Organizations all on; January 1946 to
+June 1, 1947, on the laptop) was closed early on Jake's choice, because the laptop's memory kept filling up. No crash. A month took 7 to 14 minutes with no RAM left, so its
+pace says nothing about the mod. A test mod made the Soviet Union attack Turkey in June 1946. 196 self-checks OK, two BROKEN: `delayed_state_event` (expected) and `late_start_air_wings`.
+
+- **Air wings:** all 13 countries had their bases and wings. A third to two fifths were supplied in February, while the bases hired, and 0.87 (America), 0.93 (Soviet Union), 0.95
+  (Britain) and 0.53 (France) in April. The check looked in February; it now looks in April. America kept its 30 bases, though the AI wanted three fewer. Only Italy built more (2 to 4).
+- **The bombing war:** the AI Soviet Union bombed Turkey, which had no Air Base, every month from the July report on: 12 states hit at most, 106,504 dead, Turkey's GDP from 21 to 8 million. It turned all its
+  interceptors into bombers and wanted 97 more bases, but built none; its gold fell from 34 to 4 million. Turkey gave in by itself in March 1947 and lost Kars and Erzurum. The air
+  war's entry closed by May 1, damage healed about a tenth a month, and Erzurum got a garrison of 2. Kars needed none. Britain, asked by the test setup, stayed out.
+- **Rebellions:** all three began on February 1, 1946 (`late_start_rebellions` OK) and ended in July at their sixth monthly step, still holding 17 to 28 of the ground. The log doesn't say why;
+  the timing fits six months of activism under 40%. Changed the same day, unplayed: `late_start_rebellions_last`. No other rebellion began, and nobody armed one.
+- **Organizations:** one founded, by America with 20 Latin American countries in 1947. None called anybody into a war.
+- **Not reached:** NATO, 1948, and a bombing war between equals.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72
@@ -332,6 +346,9 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_war_damage` | As the campaign opens, the Ruhr, Hiroshima's state and Nagasaki's still have the damage set in history | It is set again on the spot. If `late_start_war_damage_fades` is OK after that, only the message matters |
 | `late_start_war_damage_fades` | A month in, the Ruhr has fallen from 42 points of devastation to about 39 | At 0, the game cleared it after the start: call `te_late_start_war_damage` ten days in. Still at 42, no decay: look for battles or a modifier on `state_devastation_decay_mult` |
 | `late_start_split_land` | Two days in, British Madras, which it shares with French Pondicherry, has nearly 700 units of land, not 450 | The main mod's `minor_events_timelineextended.1` (PR 3050); see its own check, `arable_shared_region` |
+| `late_start_air_wings` | In April 1946 the United States and the Soviet Union have their Air Bases, a wing for each, and at least half of them supplied. Silent with the air war off | The `TE_LATE_START air` lines give bases, wings and supply by country. No bases: `create_building` as the campaign opens; call `te_late_start_air_wings` from `te_late_start.20` instead. Bases without supply: no people or aeroplanes there |
+| `late_start_rebellions` | In February 1946 Eastern Galicia, Lithuania and Lesser Poland are in rebellion. Silent with Rebellions off | `create_political_movement` made nothing, or the engine disbanded the movement within a month: create it in the same effect that starts the rebellion |
+| `late_start_rebellions_last` | In October 1946 all three are still being fought. In the test game of December 30, 2026 they had ended in July | `TE_REB why=` just before each end: 2 is low activism, so `te_reb_calm` didn't hold; 3 is a movement that is gone |
 | `late_start_small_places` | In January 1948 the Bonin Islands have under 5,000 people and Gibraltar under 30,000 | `te_late_start_few_newcomers`: a quota of -1 doesn't stop people moving in, or something adds to it. Lower `state_migration_pull_mult` there as well |
 | `late_start_small_places_later` | In January 1955 Gibraltar has under 30,000 people and French Guiana under 45,000 (62,028 and about 95,000 in the long game M) | `te_dg_rf_in` on the state in a save: refugees, so `te_demog_rf_quota` doesn't read the state's quota. None there but `te_dg_net_migration` high: another line raises the quota above -1 |
 | `late_start_ages` | A month in, the census has about 65 Soviet men to 100 women aged 20 to 59, and about 99 American (silent with the census off) | The companion's `te_demog_start_ring.txt` did not replace the main mod's: check the load order, and that the deployed main mod has the file on its own |

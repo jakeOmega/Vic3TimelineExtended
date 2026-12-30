@@ -325,3 +325,197 @@ te_late_start_social_revolution = {
 		c:$TAG$ = { add_journal_entry = { type = je_social_revolution } }
 	}
 }
+
+# ---- The air war (data/air_wings.csv, te_late_start_air_wings) ----
+
+# Country scope, that of TAG: LEVELS of Air Bases stand in STATE from the first day
+te_late_start_air_base = {
+	s:$STATE$.region_state:$TAG$ ?= {
+		if = {
+			limit = { NOT = { has_building = building_air_base } }
+			create_building = {
+				building = building_air_base
+				add_ownership = { country = { country = c:$TAG$ levels = $LEVELS$ } }
+				reserves = 1
+				activate_production_methods = { $CREW$ pm_air_base_fuel_oil } # REVIEWED 2026-12-30: a create_building parameter, as gm_effects.txt uses it
+			}
+		}
+	}
+}
+
+# Country scope: a wing for every base, already formed, and the missions they trained for. Without te_aw_b the main mod's first
+# month (te_aw_form_wings) would begin at no wings and form them all in the spring. All flew on propellers: a country with
+# jets rearms over its first two years. The AI goes over to the main mod's own split of missions by itself
+te_late_start_wings_stand = {
+	set_variable = { name = te_aw_b value = $BOMBERS$ }
+	set_variable = { name = te_aw_i value = $INTERCEPTORS$ }
+	set_variable = { name = te_aw_gain value = 0 }
+	set_variable = { name = te_aw_forming value = 0 }
+	set_variable = { name = te_aw_tech value = 0 }
+	te_aw_set_split = { ALL = 1 IND = $INDUSTRY$ RAIL = $RAILWAYS$ CITY = 0 }
+}
+
+# Any scope, in April 1946: the bases have their people and the wings are still there. Not in February, when the bases are
+# still hiring: a third of them were supplied then in the test game, and nine tenths of the Soviet ones in April
+te_late_start_check_air_wings = {
+	if = {
+		limit = {
+			te_air_war_on = yes
+			c:USA ?= {
+				te_aw_levels >= 25
+				te_aw_wings_now >= 25
+				te_aw_supply_share >= 0.5
+			}
+			c:RUS ?= {
+				te_aw_levels >= 30
+				te_aw_wings_now >= 30
+				te_aw_supply_share >= 0.5
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_air_wings"
+	}
+	else_if = {
+		limit = { te_air_war_on = yes }
+		debug_log = "TE_SELF_CHECK BROKEN late_start_air_wings (the United States should have 30 Air Bases and the Soviet Union 40, each with its wing and at least half of them supplied: te_late_start_air_base built nothing as the campaign opened, or the bases found no people or goods. The lines TE_LATE_START air have the figures)"
+	}
+	every_country = {
+		limit = { has_variable = te_aw_b }
+		debug_log = "TE_LATE_START air [THIS.GetCountry.GetTagName] bases=[THIS.GetCountry.MakeScope.ScriptValue('te_aw_levels')|0] wings=[THIS.GetCountry.MakeScope.ScriptValue('te_aw_wings_now')|2] supplied=[THIS.GetCountry.MakeScope.ScriptValue('te_aw_supplied')|2]"
+	}
+}
+
+# ---- Rebellions already under way ----
+# Only with the main mod's Rebellions on (te_reb_on). docs/systems_method.md, "Rebellions", has the sources and the figures
+
+# Any scope, as the campaign opens: the movements the rebels come from
+te_late_start_rebel_movements = {
+	if = {
+		limit = { te_reb_on = yes }
+		te_late_start_rebel_people = { TAG = RUS CULTURE = ukrainian }
+		te_late_start_rebel_people = { TAG = RUS CULTURE = lithuanian }
+		c:POL ?= {
+			if = {
+				limit = {
+					NOT = {
+						any_political_movement = { is_political_movement_type = movement_cultural_majority }
+					}
+				}
+				create_political_movement = { type = movement_cultural_majority }
+			}
+		}
+		te_late_start_told_by_events = yes
+	}
+}
+
+te_late_start_rebel_people = {
+	c:$TAG$ ?= {
+		if = {
+			limit = {
+				NOT = {
+					any_political_movement = {
+						is_political_movement_type = movement_cultural_minority
+						culture ?= cu:$CULTURE$
+					}
+				}
+			}
+			create_political_movement = { type = movement_cultural_minority culture = cu:$CULTURE$ }
+		}
+	}
+}
+
+# Any scope. The wars and risings that events of this start tell: the main mod's rebellions begin none of their own in the same
+# land before the events have had their time
+te_late_start_told_by_events = {
+	c:GRE ?= {
+		every_scope_state = { set_variable = { name = te_reb_quiet days = 1825 } }	# te_ecw, the war in the mountains
+	}
+	te_late_start_told_here = { STATE = STATE_PALESTINE DAYS = 1095 }	# te_meaf46
+	te_late_start_told_here = { STATE = STATE_LUZON DAYS = 1095 }	# te_ls_indep, the Huks
+	te_late_start_told_here = { STATE = STATE_HYDERABAD DAYS = 1460 }	# te_asia46, Telangana
+	te_late_start_told_here = { STATE = STATE_TENASSERIM DAYS = 1825 }	# te_ls_indep, the Karen
+	te_late_start_told_here = { STATE = STATE_MALAYA DAYS = 5475 }	# te_asia46, the Emergency
+	te_late_start_told_here = { STATE = STATE_KENYA DAYS = 5475 }	# te_meaf46, Mau Mau
+	te_late_start_told_here = { STATE = STATE_RIFT_VALLEY DAYS = 5475 }
+	te_late_start_told_here = { STATE = STATE_ALGIERS DAYS = 6205 }	# te_meaf46, the war to 1962
+	te_late_start_told_here = { STATE = STATE_ORAN DAYS = 6205 }
+	te_late_start_told_here = { STATE = STATE_CONSTANTINE DAYS = 6205 }
+}
+
+te_late_start_told_here = {
+	s:$STATE$ = {
+		every_scope_state = { set_variable = { name = te_reb_quiet days = $DAYS$ } }
+	}
+}
+
+# Any scope, once, in February 1946, when the movements have their people
+te_late_start_rebellions_begin = {
+	te_late_start_rebellion_of = { TAG = RUS CULTURE = ukrainian STATE = STATE_EAST_GALICIA HELD = 35 ANGER = 30 CALM = -24 }
+	te_late_start_rebellion_of = { TAG = RUS CULTURE = lithuanian STATE = STATE_LITHUANIA HELD = 35 ANGER = 30 CALM = -24 }
+	# What was left of the Home Army, for Poland and not for a people within it
+	c:POL ?= {
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = movement_cultural_majority
+				NOT = { has_variable = te_reb_seat }
+			}
+			save_scope_as = te_reb_mv
+			te_late_start_rebellion_here = { TAG = POL STATE = STATE_LESSER_POLAND HELD = 25 ANGER = 24 CALM = -12 }
+		}
+	}
+	if = {
+		limit = {
+			any_state = { count >= 3 has_variable = te_reb_held }
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_rebellions"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_rebellions (Eastern Galicia, Lithuania and Lesser Poland should be in rebellion: create_political_movement made no movement as the campaign opened, or it was gone within a month)"
+	}
+}
+
+# Any scope, in October 1946: they are still being fought
+te_late_start_check_rebellions_last = {
+	if = {
+		limit = {
+			te_reb_on = yes
+			s:STATE_EAST_GALICIA.region_state:RUS ?= { has_variable = te_reb_held }
+			s:STATE_LITHUANIA.region_state:RUS ?= { has_variable = te_reb_held }
+			s:STATE_LESSER_POLAND.region_state:POL ?= { has_variable = te_reb_held }
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_rebellions_last"
+	}
+	else_if = {
+		limit = { te_reb_on = yes }
+		debug_log = "TE_SELF_CHECK BROKEN late_start_rebellions_last (Eastern Galicia, Lithuania and Lesser Poland should still be in rebellion: the TE_REB why= lines say how one ended. 2 is six months of low activism, which te_reb_calm in te_late_start_rebellion_here should put off; 3 is a movement that is gone)"
+	}
+}
+
+te_late_start_rebellion_of = {
+	c:$TAG$ ?= {
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = movement_cultural_minority
+				culture ?= cu:$CULTURE$
+				NOT = { has_variable = te_reb_seat }
+			}
+			save_scope_as = te_reb_mv
+			te_late_start_rebellion_here = { TAG = $TAG$ STATE = $STATE$ HELD = $HELD$ ANGER = $ANGER$ CALM = $CALM$ }
+		}
+	}
+}
+
+# Political movement scope, saved as te_reb_mv: it holds the ground already. ANGER is its activism on top of what the game finds
+# for it, in hundredths. It wears off by 3 a year, as what the main mod's own events do to a movement. A new movement's
+# activism climbs only about 4 points a month, and six months under 40% send its people home: all three rebellions ended that
+# way in July in the test game. CALM is where that count starts, so -24 gives them 24 months more
+te_late_start_rebellion_here = {
+	s:$STATE$.region_state:$TAG$ ?= {
+		if = {
+			limit = { NOT = { has_variable = te_reb_in } }
+			te_reb_start = { HELD = $HELD$ }
+			set_variable = { name = te_reb_act_event value = $ANGER$ }
+			set_variable = { name = te_reb_calm value = $CALM$ }
+			te_reb_stir = yes
+		}
+	}
+}
