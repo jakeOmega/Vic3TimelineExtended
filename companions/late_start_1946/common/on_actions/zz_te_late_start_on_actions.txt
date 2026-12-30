@@ -244,6 +244,8 @@ te_late_start_selfcheck_start = {
 		c:GUS ?= {
 			te_ls_watch_germany = yes
 			te_ls_no_army = yes
+			# What build_economy.py's traders() gives the zone for the goods it lacks and has to spare
+			te_late_start_trading_houses = { STATE = STATE_BAVARIA TAG = GUS LEVELS = 16 }
 		}
 		c:GUK ?= { te_ls_no_army = yes }
 		c:GFR ?= { te_ls_no_army = yes }
@@ -353,6 +355,7 @@ te_late_start_selfcheck_month = {
 			te_late_start_log_laws = yes
 			te_late_start_log_barracks = { WHEN = month }
 			te_late_start_check_ties = yes
+			te_ls_check_zone_market = { WHEN = first_month }
 			te_late_start_check_war_damage_fades = yes
 			if = {
 				limit = {

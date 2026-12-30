@@ -538,6 +538,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Money.** `TE_LATE_START money` lines come with each census, and `build_money.py game <every debug.log>` lists them.
   Hungary has a new currency and about 5% inflation from August 1946. The bank cycle stays near 50 until 1948. Pegs with
   high inflation, such as Mexico, Ecuador and Morocco, may break early.
+- **The American zone's market.** `late_start_american_zone_market_first_month` (January 1946) and `_second_year` (March 1947) should be OK, with only
+  Bremen cut off. If the world figure is 0, the transit treaty does nothing for a subject: take the treaty out and keep the market. In May 1949
+  West Germany should trade through Hamburg. If its centers stand half empty, lower the 14 in `te_ls_statute_begins`.
 - **The loan.** Offered in the eighteenth game, where Congress refused it (2 in 22). As the US, `event te_late_start.26`, then as Britain `te_late_start.27`: Britain's debt falls by about 9% of
   its GDP and America's gold by the same sum. `event te_late_start.30` as the Netherlands ties its rate to America's.
 - **Newfoundland.** As Canada, `event te_late_start.19`: the first option takes it in as an incorporated state. The second,
