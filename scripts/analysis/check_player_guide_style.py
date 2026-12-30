@@ -154,9 +154,6 @@ ALL_RULES = [
     "script-key", "mod-path", "raw-html", "leading-comment", "inline-image",
     "long-paragraph", "outside-link",
 ]
-# Printed, but not failed by --strict. long-paragraph is here until the chapters
-# written before the limit are split.
-NOTE_RULES = {"long-paragraph"}
 
 
 @dataclass(frozen=True)
@@ -221,7 +218,10 @@ def _paragraphs(lines: list[str], skip: set[int]):
             if number not in skip and _TABLE_ROW.match(line):
                 yield [(number, line)]
             continue
-        if block and _LIST_ITEM.match(line):
+        # A line that wraps to start "36. The warheads" stays in its paragraph:
+        # only a bullet or "1." starts a list without a blank line before it.
+        item = _LIST_ITEM.match(line)
+        if block and item and (_LIST_ITEM.match(block[0][1]) or item.group(0).strip() in ("-", "*", "+", "1.", "1)")):
             yield block
             block = []
         block.append((number, line))
@@ -463,7 +463,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("files", nargs="*", type=Path,
                         help="guide files to check (default: every chapter, and the 1946 and 2026 starts' guides)")
-    parser.add_argument("--strict", action="store_true", help="exit 1 when anything but a note is found")
+    parser.add_argument("--strict", action="store_true", help="exit 1 when anything is found")
     parser.add_argument("--stats", action="store_true", help="print the word count of each chapter")
     args = parser.parse_args(argv)
 
@@ -479,7 +479,7 @@ def main(argv: list[str] | None = None) -> int:
         findings += lint_guide(others)
 
     for finding in sorted(findings, key=lambda f: (str(f.path), f.line, f.rule)):
-        print(finding.format() + (" (note)" if finding.rule in NOTE_RULES else ""))
+        print(finding.format())
     if args.stats:
         total = 0
         for path in paths:
@@ -487,10 +487,8 @@ def main(argv: list[str] | None = None) -> int:
             total += count
             print("{:>7,}  {}".format(count, path.name))
         print("{:>7,}  total".format(total))
-    failing = [f for f in findings if f.rule not in NOTE_RULES]
-    print(str(len(failing)) + " finding(s) and " + str(len(findings) - len(failing)) + " note(s) in "
-          + str(len(paths)) + " file(s)", file=sys.stderr)
-    return 1 if (args.strict and failing) else 0
+    print(str(len(findings)) + " finding(s) in " + str(len(paths)) + " file(s)", file=sys.stderr)
+    return 1 if (args.strict and findings) else 0
 
 
 if __name__ == "__main__":
