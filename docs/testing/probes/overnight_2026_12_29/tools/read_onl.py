@@ -8,7 +8,7 @@ def num(s):
     except ValueError: return 0.0
 for path in sys.argv[1:]:
     print("==", path)
-    garlost, D = C(), []
+    garlost, D, orgl = C(), [], []
     vict, att, last, was = collections.defaultdict(list), C(), None, None     # AWM and AWE print before the month's AWV
     year, W, AW, AO, ORG, HIT, tag = 0, [], collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list), C(), C()
     reb, joined, broken, bad, dlc, wars, foes = [], C(), [], C(), 0, collections.defaultdict(list), C()
@@ -17,6 +17,7 @@ for path in sys.argv[1:]:
         if "Could not find item in store backend" in l: dlc += 1
         if "TE_SELF_CHECK BROKEN" in l: broken.append(l[l.index("TE_SELF"):].strip()[:220])
         if "TE_REB start" in l or "TE_REB end" in l or "TE_REB census" in l: reb.append(l[l.index("TE_REB"):].strip()[:260])
+        if "TE_ORGANIZATIONS census" in l or "TE_ORGANIZATIONS war" in l: orgl.append(l[l.index("TE_ORG"):].strip()[17:])
         if "TE_GAR lost" in l: garlost[l.split("owner=")[1].split(" had=")[0]] += 1
         if "TE_ORGANIZATIONS " in l: joined[l.split("TE_ORGANIZATIONS ")[1].split()[0]] += 1
         if "TE_ONL " not in l: continue
@@ -62,5 +63,8 @@ for path in sys.argv[1:]:
                 d, b, when = r[n - 1]
                 print("  BOMBED %s month %d (%s): industry lost %s%%, railways %s%%, defense %s, interceptors %s, attackers' bombers %.0f, GDP %s" % (t, n, when, d["ind"], d["rail"], d["defense"], d["interceptors"], b, d["gdp"]))
     print("  aimed at:", dict(foes)); print("  organizations:", dict(joined))
+    fm = [num(x.split("fellow_members=")[1].split()[0]) for x in orgl if "fellow_members=" in x]
+    print("  wars on members: %d; five or more fellows in it: %d, ten or more: %d, most: %s" % (len(fm), sum(x >= 5 for x in fm), sum(x >= 10 for x in fm), max(fm, default=0)))
+    print("\n".join("    " + x for x in orgl))
     print("  rebellions: %d starts, %d ends" % (sum("TE_REB start" in x for x in reb), sum("TE_REB end" in x for x in reb))); print("\n".join("    " + x for x in reb))
     print("  BROKEN self-checks:"); print("\n".join("    " + x for x in broken))

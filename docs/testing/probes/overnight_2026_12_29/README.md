@@ -1,7 +1,7 @@
 # Overnight AI run on pickle, night of 2026-12-29
 
 Start only when Jake is done for the night (the coordinator says so) and Modern Day's 15-minute game, if any, is over.
-Build: `main` with the air war (PR 3274), Rebellions and Proxy Warfare on by default. Check all three on the checkout first:
+Build: `main` from 9891187b (PR 3281: organizations on by default) or later, with the air war (PR 3274), Rebellions and Proxy Warfare on by default. Check all three on the checkout first:
 `te_air_war_rule` default enabled, `te_reb_on` and `te_proxy_war_on` read `NOT = { has_game_rule = te_rebellions_disabled }` (PR 3275), so older saves run them too, `te_occ_on` still `always = no`.
 
 Jake's last lobby rules (read 23:55Z 12-29) already have organizations, the air war and Nationalization on, custom religions allowed,
