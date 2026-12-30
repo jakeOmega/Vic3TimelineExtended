@@ -2,7 +2,8 @@
 
 What to look at when somebody first loads a 1.8.0 save (tag commit `6a0b02ba6`) on a newer build. The comparison
 behind it was made offline against `main` at `20f4a8ea4`, and again at `7672c3310` on 2026-12-29 with the same result;
-nobody had loaded such a save by then. If the next release is cut from a later commit, compare from that commit on.
+nobody had loaded such a save by then. On 2026-12-29 a 2014 save from about 1.8.0 (not proven to be exactly that build)
+loaded at `e0c8acb8a` and ran over four months without a crash. If the next release is cut from a later commit, compare from that commit on.
 
 ## What the comparison found
 
@@ -39,8 +40,10 @@ Load a 1.8.0 save, preferably from after 1950 with treaties, a power bloc and a 
    force afterwards. Unknown: whether the engine keeps an article that lacks an input its type now requires.
 2. **No army is cut by an old disarmament.** `debug.log` has no `army_limit_ai_cut` line for a country whose only
    disarmament dates from 1.8.0, and its battalions stay.
-3. **The retired Migration Controls institution.** A country that had it keeps its migration law, and the institution
-   is gone from the list or at least costs nothing in the Budget Breakdown.
+3. **The retired Migration Controls institution.** A country that had it keeps its migration law. The institution stays
+   in the list at level 1 (53 countries in a 2014 save, 2026-12-29). Since 2026-12-30 it is made free
+   (`country_institution_cost_institution_migration_controls_mult = -1` in `base_values`) and has no row in the Budget
+   Breakdown. Hover it in the institutions list: its bureaucracy cost should read 0.
 4. **Company headquarters with a Build Works under way.** The works' input changed from a flat figure to a multiple of
    the headquarters' method. Until the firm's next monthly refresh the old copy is read as a multiple, so construction
    goods may be bought far over need for up to a month. After that month the purchase is back to normal (about 8 to 35 a week, by the works' size and the country's

@@ -336,11 +336,15 @@ def row_tooltip(side, key):
     return f"te_budget_chart_{key}_tt"
 
 
+# Kept only for saves that still hold it, at no cost (extra_modifiers.txt, base_values): it gets no row and no share.
+RETIRED_INSTITUTIONS = {"institution_migration_controls"}
+
+
 def institutions():
     keys = set(json.loads((ROOT / "vanilla_parsed/common/institutions.json").read_text()))
     for path in (ROOT / "common/institutions").glob("*.txt"):
         keys.update(re.findall(r"^(?:INJECT:|REPLACE:)?(institution_\w+)\s*=", path.read_text(encoding="utf-8-sig"), re.M))
-    return sorted(keys)
+    return sorted(keys - RETIRED_INSTITUTIONS)
 
 
 def categories(side):
