@@ -191,6 +191,14 @@
   "en": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
   "ja": "どの制度も負担しない政府行政のコスト。未使用の容量と、制度の外で使われた行政力にあたります。"
  },
+ "te_budget_chart_air_bases": {
+  "en": "Air Bases",
+  "ja": "空軍基地"
+ },
+ "te_budget_chart_air_bases_tt": {
+  "en": "The wages and goods of Air Bases, which form and keep the air wings of the strategic air war.",
+  "ja": "戦略航空戦の航空団を編成し、維持する空軍基地の賃金と商品です。"
+ },
  "te_budget_chart_army": {
   "en": "Army",
   "ja": "陸軍"

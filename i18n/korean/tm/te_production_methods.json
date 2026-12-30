@@ -168,8 +168,44 @@
   "ko": "AI 최적화 운영"
  },
  "pm_air_base": {
-  "en": "Air Base Operations",
-  "ko": "공군 기지 운영"
+  "en": "Propeller Aircraft Crews",
+  "ko": "프로펠러기 승무원"
+ },
+ "pm_air_base_aerospace": {
+  "en": "Spaceplane Crews",
+  "ko": "우주비행기 승무원"
+ },
+ "pm_air_base_fuel_antimatter": {
+  "en": "Antimatter Engines",
+  "ko": "반물질 엔진"
+ },
+ "pm_air_base_fuel_hydrogen": {
+  "en": "Hydrogen Fuel",
+  "ko": "수소 연료"
+ },
+ "pm_air_base_fuel_microfusion": {
+  "en": "Microfusion Engines",
+  "ko": "초소형 핵융합 엔진"
+ },
+ "pm_air_base_fuel_oil": {
+  "en": "Aviation Fuel",
+  "ko": "항공 연료"
+ },
+ "pm_air_base_jets": {
+  "en": "Jet Aircraft Crews",
+  "ko": "제트기 승무원"
+ },
+ "pm_air_base_orbital": {
+  "en": "Orbital Strike Craft Crews",
+  "ko": "궤도 타격기 승무원"
+ },
+ "pm_air_base_stealth": {
+  "en": "Stealth Aircraft Crews",
+  "ko": "스텔스기 승무원"
+ },
+ "pm_air_base_supersonic": {
+  "en": "Supersonic Aircraft Crews",
+  "ko": "초음속기 승무원"
  },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
@@ -9492,8 +9528,8 @@
   "ko": "첨단 소재 제조 시설"
  },
  "pmg_base_building_air_base": {
-  "en": "Base",
-  "ko": "기본"
+  "en": "Crews",
+  "ko": "승무원"
  },
  "pmg_base_building_antimatter_engine": {
   "en": "Antimatter Engine",
@@ -10306,6 +10342,10 @@
  "pmg_franco_belge_raismes_works": {
   "en": "Franco-Belge Raismes Works",
   "ko": "프랑코-벨주 렘 공장"
+ },
+ "pmg_fuel_building_air_base": {
+  "en": "Fuel",
+  "ko": "연료"
  },
  "pmg_fundicao_ipanema_sorocaba_foundry": {
   "en": "Fundição Ipanema Sorocaba Foundry",

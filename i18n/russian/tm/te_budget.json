@@ -191,6 +191,14 @@
   "en": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
   "ru": "Расходы «Правительственной администрации», которые не берёт на себя ни один институт: неиспользованные мощности и бюрократия, использованная вне институтов."
  },
+ "te_budget_chart_air_bases": {
+  "en": "Air Bases",
+  "ru": "Авиабазы"
+ },
+ "te_budget_chart_air_bases_tt": {
+  "en": "The wages and goods of Air Bases, which form and keep the air wings of the strategic air war.",
+  "ru": "Зарплаты и товары авиабаз, которые формируют и содержат авиакрылья стратегической воздушной войны."
+ },
  "te_budget_chart_army": {
   "en": "Army",
   "ru": "Армия"

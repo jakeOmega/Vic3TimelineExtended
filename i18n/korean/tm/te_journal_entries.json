@@ -10751,21 +10751,29 @@
   "en": "The Air War",
   "ko": "항공전"
  },
+ "je_te_air_war_bombing": {
+  "en": "We are bombing [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "ko": "우리는 [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName](을)를 폭격하고 있습니다."
+ },
  "je_te_air_war_home": {
-  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
-  "ko": "우리 항공기는 #v 본토 방위#!에 묶어 두고 있습니다. 우리 폭격기는 [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]에 도달할 수 있습니다."
+  "en": "We are not bombing anyone. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "ko": "우리는 아무도 폭격하지 않습니다. 우리 폭격기는 [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]에 도달할 수 있습니다."
  },
  "je_te_air_war_invalid_conclusion_desc": {
-  "en": "The bombers have stopped flying.",
-  "ko": "폭격기의 비행이 멈췄습니다."
+  "en": "The war is over, or bombers no longer reach anyone in it.",
+  "ko": "전쟁이 끝났거나, 폭격기가 더 이상 전쟁 중인 누구에게도 도달하지 못합니다."
  },
  "je_te_air_war_no_reach": {
-  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
-  "ko": "우리 폭격기가 어느 적에게도 도달할 수 없어, 항공기는 #v 본토 방위#!에 묶어 둡니다."
+  "en": "Our bombers can't reach any enemy.",
+  "ko": "우리 폭격기가 어느 적에게도 도달할 수 없습니다."
+ },
+ "je_te_air_war_no_wings": {
+  "en": "We have no [concept_te_aw_wing] of our own. Only our Military Bases, and the wings of neighbors who fight beside us, defend our states.",
+  "ko": "우리에게는 자체 [concept_te_aw_wing]이 없습니다. 우리 주는 우리 군사 기지와 함께 싸우는 이웃 국가의 비행단만이 지킵니다."
  },
  "je_te_air_war_reason": {
-  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
-  "ko": "이 전쟁이 벌어지는 곳은 이제 전선만이 아니다. 폭격기는 군대 위를 지나 그 뒤의 공장, 철도, 도시를 타격할 수 있다. 각국 정부는 [concept_te_aw_campaign]을 시작할지, 항공기를 본토 방위에 남겨 둘지 결정해야 한다."
+  "en": "Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide how many of its [concept_te_aw_wing] will bomb an enemy, and how many will stay home to meet the enemy's.\\n\\nTheir missions are set in the Military panel's $te_military_tab_air_war$ tab.",
+  "ko": "폭격기는 군대 위를 지나 그 뒤의 공장, 철도, 도시를 타격할 수 있다. 각국 정부는 [concept_te_aw_wing] 가운데 몇 개를 적을 폭격하는 데 보내고 몇 개를 적의 공습에 맞서 본토에 남길지 결정해야 한다.\\n\\n임무는 군사 패널의 $te_military_tab_air_war$ 탭에서 정합니다."
  },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",

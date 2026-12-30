@@ -191,6 +191,14 @@
   "en": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
   "es": "Coste de la Administración gubernamental que no asume ninguna institución: la capacidad sin usar y la burocracia que se usa fuera de las instituciones."
  },
+ "te_budget_chart_air_bases": {
+  "en": "Air Bases",
+  "es": "Bases aéreas"
+ },
+ "te_budget_chart_air_bases_tt": {
+  "en": "The wages and goods of Air Bases, which form and keep the air wings of the strategic air war.",
+  "es": "Los sueldos y bienes de las bases aéreas, que forman y mantienen las alas aéreas de la guerra aérea estratégica."
+ },
  "te_budget_chart_army": {
   "en": "Army",
   "es": "Ejército"

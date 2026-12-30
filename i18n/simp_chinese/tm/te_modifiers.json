@@ -1939,6 +1939,14 @@
   "en": "Bonus to your [concept_subjugation_strength] when leading a Trade League and the target's [concept_economic_dependence] on you is at least #b Reliant#! (level 3 of 5).",
   "zh": "领导贸易联盟且目标对你的[concept_economic_dependence]至少达到#b 依赖#!（5级中的第3级）时，你的[concept_subjugation_strength]获得的加成。"
  },
+ "country_te_aw_effectiveness_mult": {
+  "en": "Wing Effectiveness",
+  "zh": "联队效能"
+ },
+ "country_te_aw_effectiveness_mult_desc": {
+  "en": "How much each of our [concept_te_aw_wing] counts for",
+  "zh": "我方每支[concept_te_aw_wing]发挥多大作用"
+ },
  "country_te_mon_adopter_credit_standing_add": {
   "en": "Adopters’ [concept_banking_credit_standing]",
   "zh": "采用国的[concept_banking_credit_standing]"
@@ -6999,13 +7007,21 @@
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
   "zh": "该地区的$building_space_forces_base$所培训的人员，用于为所有者的舰队配备船员、充当海军陆战队作战，以及为其殖民地的人员模块配备人手：每点舰队实力需要#v 100#!，每个陆战营或每个模块等级需要#v 1,000#!。即使地区被占领，他们也照常计入，因为他们已经在轨道上了。"
  },
+ "state_te_aw_aircraft_add": {
+  "en": "[concept_te_aw_effectiveness] from Aircraft",
+  "zh": "来自飞机的[concept_te_aw_effectiveness]"
+ },
+ "state_te_aw_aircraft_add_desc": {
+  "en": "What these aircraft add to the country's [concept_te_aw_effectiveness] once its wings have rearmed, which takes two years",
+  "zh": "联队完成换装后这些飞机为该国[concept_te_aw_effectiveness]增加的数值，换装需要两年"
+ },
  "state_te_aw_base_add": {
-  "en": "Aircraft Battalions Served",
-  "zh": "可服务的飞机营数"
+  "en": "Air Wings Supplied",
+  "zh": "可供应的航空联队"
  },
  "state_te_aw_base_add_desc": {
-  "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
-  "zh": "该地区的$building_air_base$在[concept_te_aw_campaign]中可为多少个营的飞机提供服务"
+  "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
+  "zh": "该地区的$building_air_base$能为多少[concept_te_aw_wing]提供补给。其生产方式所列商品可维持一支联队待命。组建中或执行空袭的联队需购买更多。"
  },
  "state_te_resistance_add": {
   "en": "[concept_te_resistance] under Occupation",

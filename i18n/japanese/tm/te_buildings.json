@@ -24,8 +24,8 @@
   "ja": "空軍基地"
  },
  "building_air_base_desc": {
-  "en": "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength.",
-  "ja": "空襲に飛ぶ搭乗員と、航空機の運用を支える人員のための滑走路、格納庫、宿舎です。人員の配置されたレベルごとに、[concept_te_aw_campaign]に参加する航空機を#v 5#!大隊まで支援します。基地のない航空機は、半分の戦力で空襲します。"
+  "en": "Runways, hangars and workshops for our [concept_te_aw_wing]. Each level forms one wing in three months, and keeps it supplied with aircraft, fuel and ammunition. Bombers fly from the states that have one, so a base near an enemy reaches more of its states.",
+  "ja": "我が国の[concept_te_aw_wing]のための滑走路、格納庫、整備場です。各レベルは3か月で航空団を1個編成し、航空機、燃料、弾薬を供給し続けます。爆撃機は基地のある州から出撃するため、敵に近い基地ほど、敵のより多くの州に到達します。"
  },
  "building_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",

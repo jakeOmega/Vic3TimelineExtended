@@ -13027,6 +13027,14 @@
   "en": "Bombing Campaign",
   "ja": "爆撃作戦"
  },
+ "concept_te_aw_effectiveness": {
+  "en": "Wing Effectiveness",
+  "ja": "航空団の戦闘効率"
+ },
+ "concept_te_aw_wing": {
+  "en": "Air Wings",
+  "ja": "航空団"
+ },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
   "ja": "軍の支持"
@@ -28667,6 +28675,10 @@
   "en": "Nuclear Terror",
   "ja": "核の恐怖"
  },
+ "nuclear_tactical_strike_air_bases_tt": {
+  "en": "Each $building_air_base$ in the state loses half its levels.",
+  "ja": "州内の各$building_air_base$は、レベルが半分失われる。"
+ },
  "nuclear_tactical_strike_installations_tt": {
   "en": "Each naval fortification and military base in the state loses half its levels.",
   "ja": "州内の海軍要塞と軍事基地は、それぞれレベルが半分失われる。"
@@ -34940,48 +34952,424 @@
   "ja": "ロボット税"
  },
  "te_aw_ai_base_cap_tt": {
-  "en": "An AI country builds Air Bases only while its aircraft need more of them, and only out of default.",
-  "ja": "AI国家は、航空機にさらに空軍基地が必要な間に限り、かつ債務不履行でない場合にのみ、空軍基地を建設します。"
+  "en": "An AI country builds Air Bases only as its army calls for them, and only out of a budget surplus, or in a war out of its reserves.",
+  "ja": "AI国家は、陸軍が必要とする場合にのみ、予算の黒字から、戦時には備蓄から、空軍基地を建設します。"
+ },
+ "te_aw_aircraft_modifier": {
+  "en": "Modern Aircraft",
+  "ja": "近代的な航空機"
+ },
+ "te_aw_auto_off_tt": {
+  "en": "Our bombers stay on their present enemy until we choose another or it is out of reach. Wings with nothing left to hit there still go on to a second enemy.",
+  "ja": "別の敵を選ぶか射程外になるまで、爆撃機は現在の敵を攻撃し続けます。そこに攻撃目標がなくなった航空団は、第2の敵へ向かいます。"
+ },
+ "te_aw_auto_on_tt": {
+  "en": "Each month our bombers aim at the enemy in reach whom their raids would hurt most, with our present missions. They change target only for one that is better by #v 25%#!, so they may take turns between two like enemies.",
+  "ja": "毎月、爆撃機は現在の任務で空襲が最も打撃となる射程内の敵を狙います。目標を変えるのは#v 25%#!以上優れた敵がある場合だけなので、似た2つの敵を交互に攻撃することがあります。"
+ },
+ "te_aw_bases_count_line": {
+  "en": "Levels: [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]",
+  "ja": "レベル：[Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]"
+ },
+ "te_aw_buys_advanced_materials_modifier": {
+  "en": "Advanced Materials for the Wings",
+  "ja": "航空団向けの先端素材"
+ },
+ "te_aw_buys_aeroplanes_modifier": {
+  "en": "Aeroplanes for the Wings",
+  "ja": "航空団向けの飛行機"
+ },
+ "te_aw_buys_ammunition_modifier": {
+  "en": "Ammunition for the Wings",
+  "ja": "航空団向けの弾薬"
+ },
+ "te_aw_buys_antimatter_modifier": {
+  "en": "Antimatter for the Wings",
+  "ja": "航空団向けの反物質"
+ },
+ "te_aw_buys_electricity_modifier": {
+  "en": "Electricity for the Wings",
+  "ja": "航空団向けの電力"
+ },
+ "te_aw_buys_oil_modifier": {
+  "en": "Aviation Fuel for the Wings",
+  "ja": "航空団向けの航空燃料"
+ },
+ "te_aw_buys_radios_modifier": {
+  "en": "Radios for the Wings",
+  "ja": "航空団向けの無線機"
  },
  "te_aw_cities_allowed_tt": {
   "en": "None of $law_limited_war$, $law_humanitarian_regulations$ or $law_war_crimes_forbidden$ is in force",
   "ja": "$law_limited_war$、$law_humanitarian_regulations$、$law_war_crimes_forbidden$のいずれも効力を持たない"
  },
  "te_aw_cities_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nRaids on cities kill civilians, and lower a state's [concept_sol] and taxes. They wear down the enemy's [concept_war_support] at first. After eight months they strengthen it instead.\\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "ja": "毎月、爆撃機が注力度と同じ数（最大3）の州を空襲します。\\n都市への空襲は民間人を殺し、州の[concept_sol]と税収を下げます。当初は敵の[concept_war_support]を削りますが、8か月を過ぎると逆に高めます。\\n我が国は毎月#R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#!の[concept_infamy]を得ます。$united_nations$が空襲を非難することがあります。\\n現在の注力度では、毎月#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!の費用がかかります。兵舎は損失を補うためにより多くの$aeroplanes$も購入し、兵士と士官の一部が死亡します。"
+  "en": "#header $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_3')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_3')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nA raid kills up to #R 0.3%#! of a state's people.\\nDamaged cities lower a state's [concept_sol] by up to #G 4#! and its tax collection by up to #G 25%#!.\\nThe raids leave [concept_devastation] behind.\\nFactories take #v 30%#! of the damage.\\nThe enemy loses [concept_war_support], by 67% less after a year than at first.\\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\\nThis mission returns to 0% after each war.",
+  "ja": "#header $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\nこの任務の爆撃機：#v [GetPlayer.MakeScope.ScriptValue('te_aw_on_3')|1]#!\\n弾薬と燃料（基本価格）：毎週#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_3')|K]#!\\n\\n戦時には、毎月、射程内で最も価値の高い州から、州の人口100万ごとに航空団1個を割り当て、航空団がなくなるまで空襲します。\\n\\n1回の空襲で州の人口の最大#R 0.3%#!が死亡します。\\n都市への被害は州の[concept_sol]を最大#G 4#!、税収を最大#G 25%#!下げます。\\n空襲は[concept_devastation]を残します。\\n工場は被害の#v 30%#!を受けます。\\n敵は[concept_war_support]を失いますが、1年後の減少は当初より67%小さくなります。\\n我が国は毎月#R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#!の[concept_infamy]を得ます。$united_nations$が空襲を非難することがあります。\\nこの任務は戦争が終わるたびに0%に戻ります。"
  },
  "te_aw_city_damage_modifier": {
   "en": "Bombed Cities",
   "ja": "爆撃された都市"
  },
+ "te_aw_col_after": {
+  "en": "After",
+  "ja": "実行後"
+ },
+ "te_aw_col_damage": {
+  "en": "Damage",
+  "ja": "被害"
+ },
+ "te_aw_col_fuel": {
+  "en": "Fuel",
+  "ja": "燃料"
+ },
+ "te_aw_col_levels": {
+  "en": "Levels",
+  "ja": "レベル"
+ },
+ "te_aw_col_state": {
+  "en": "State",
+  "ja": "州"
+ },
+ "te_aw_col_wings": {
+  "en": "Wings",
+  "ja": "航空団"
+ },
+ "te_aw_doctrine_label": {
+  "en": "Doctrine",
+  "ja": "ドクトリン"
+ },
+ "te_aw_doctrine_multirole": {
+  "en": "Multirole",
+  "ja": "多用途"
+ },
+ "te_aw_doctrine_multirole_does": {
+  "en": "All wings change role in a month",
+  "ja": "全航空団が1か月で任務変更"
+ },
+ "te_aw_doctrine_multirole_goods": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_p_multi_goods')|0]% more goods",
+  "ja": "商品[Country.MakeScope.ScriptValue('te_aw_p_multi_goods')|0]%増"
+ },
+ "te_aw_doctrine_multirole_tt": {
+  "en": "Our wings begin to train for both roles. After a year, all of them can change role in a month.\\nFrom today, wings buy #R 40%#! more goods, or #R 15%#! more once we have $jet_engine_technology$.\\n[concept_te_aw_effectiveness] falls by #R 25%#!, and recovers over the year.\\nWe can't change doctrine again until then.",
+  "ja": "航空団は両方の任務の訓練を始めます。1年後には、全航空団が1か月で任務を変更できます。\\n今日から、航空団の商品購入は#R 40%#!増えます。$jet_engine_technology$があれば#R 15%#!増です。\\n[concept_te_aw_effectiveness]は#R 25%#!下がり、1年かけて回復します。\\nそれまで、再びドクトリンを変更することはできません。"
+ },
+ "te_aw_doctrine_specialized": {
+  "en": "Specialized",
+  "ja": "専門特化"
+ },
+ "te_aw_doctrine_specialized_does": {
+  "en": "8% of wings change role a month",
+  "ja": "毎月8%の航空団が任務変更"
+ },
+ "te_aw_doctrine_specialized_goods": {
+  "en": "No extra goods",
+  "ja": "追加の商品なし"
+ },
+ "te_aw_doctrine_specialized_tt": {
+  "en": "Our wings begin to train for one role each. They no longer buy extra goods, but only 8% of them can change role each month.\\n[concept_te_aw_effectiveness] falls by #R 25%#!, and recovers over the year.\\nWe can't change doctrine again until then.",
+  "ja": "航空団はそれぞれ1つの任務の訓練を始めます。追加の商品は購入しなくなりますが、毎月任務を変更できるのは8%だけです。\\n[concept_te_aw_effectiveness]は#R 25%#!下がり、1年かけて回復します。\\nそれまで、再びドクトリンを変更することはできません。"
+ },
+ "te_aw_enemy_defense": {
+  "en": "Air defense: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|0]#!",
+  "ja": "防空：#v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|0]#!"
+ },
+ "te_aw_enemy_defense_tt": {
+  "en": "What the enemy's interceptors, Military Bases, allies and Radar add up to, as of this month",
+  "ja": "今月時点の敵の迎撃機、軍事基地、同盟国、レーダーの合計です"
+ },
+ "te_aw_enemy_name": {
+  "en": "This month's target: #v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!",
+  "ja": "今月の目標：#v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!"
+ },
+ "te_aw_enemy_name_tt": {
+  "en": "All our bombers raid this enemy first, however many countries or wars we are fighting. Wings with nothing left to hit there go on to a second enemy in the same month. Everyone who bombs it in the same month counts as one force against its air defense.",
+  "ja": "何か国と、いくつの戦争を戦っていても、全爆撃機はまずこの敵を空襲します。そこに攻撃目標がなくなった航空団は、同じ月に第2の敵へ向かいます。同じ月にこの敵を爆撃する国はすべて、敵の防空に対して1つの戦力として数えられます。"
+ },
+ "te_aw_entry_bombing": {
+  "en": "Bombing #v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!",
+  "ja": "#v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!を爆撃中"
+ },
+ "te_aw_entry_hurt": {
+  "en": "States hit: #R [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]#!",
+  "ja": "被弾した州：#R [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]#!"
+ },
+ "te_aw_entry_through": {
+  "en": "Through: #v [Country.MakeScope.ScriptValue('te_aw_p_through_mid')|0]%#!",
+  "ja": "突破率：#v [Country.MakeScope.ScriptValue('te_aw_p_through_mid')|0]%#!"
+ },
+ "te_aw_has_bases_tt": {
+  "en": "We have an $building_air_base$",
+  "ja": "$building_air_base$を持っている"
+ },
  "te_aw_home_button_tt": {
-  "en": "The raids stop. All our aircraft defend our states, and each counts #G 25%#! more.\\nOur aircraft fight at full strength in battles again.",
-  "ja": "空襲は中止されます。すべての航空機が我が国の州を守り、それぞれの戦力は#G 25%#!増しで数えられます。\\n航空機は会戦で再び全戦力で戦います。"
+  "en": "#header $te_aw_order_home$#!\\n$TOOLTIP_DELIMITER$\\nInterceptors: #v [GetPlayer.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\n\\nEvery wing without another mission stays home to meet the enemy's bombers.",
+  "ja": "#header $te_aw_order_home$#!\\n$TOOLTIP_DELIMITER$\\n迎撃機：#v [GetPlayer.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\n\\n他の任務のない航空団は、すべて本土に残って敵の爆撃機を迎え撃ちます。"
+ },
+ "te_aw_home_has_wings_tt": {
+  "en": "$te_aw_order_home$ has wings left to give",
+  "ja": "$te_aw_order_home$に割り振れる航空団が残っている"
+ },
+ "te_aw_how_cost": {
+  "en": "Every raid loses wings on both sides, and more bombers fall to a stronger defense. The people who fly a lost wing die with it, and its base forms another. Better aircraft raise Wing Effectiveness, so that fewer wings do the same work.",
+  "ja": "空襲のたびに双方が航空団を失い、防衛が強いほど多くの爆撃機が撃墜されます。失われた航空団を飛ばす人々は航空団とともに死亡し、基地は新たな航空団を編成します。より優れた航空機は航空団の戦闘効率を高め、少ない航空団で同じ働きができるようになります。"
+ },
+ "te_aw_how_defense": {
+  "en": "Each wing is a bomber or an interceptor. More bombers do more damage, but leave fewer wings to stop the enemy's. Wings change role over a year, or in a month under Multirole. Military Bases, Radar and the interceptors of neighboring allies also defend us.",
+  "ja": "各航空団は爆撃機か迎撃機です。爆撃機が多いほど被害は大きくなりますが、敵を阻止する航空団は少なくなります。航空団の任務変更には1年かかり、多用途では1か月です。軍事基地、レーダー、隣接する同盟国の迎撃機も我が国を守ります。"
+ },
+ "te_aw_how_header": {
+  "en": "How the Air War Works",
+  "ja": "航空戦の仕組み"
+ },
+ "te_aw_how_orders": {
+  "en": "Our wings divide between four missions. Raids on industry lower a state's manufacturing, raids on railways its infrastructure, and raids on cities its taxes and Standard of Living. The rest stay home and stop the enemy's bombers. Whatever falls on a city also leaves devastation, most of all in raids on cities. Only raids on cities cost infamy, and some Rules of War laws forbid them. They also lower the enemy's War Support.",
+  "ja": "航空団は4つの任務に分かれます。工業への空襲は州の製造業を、鉄道への空襲はインフラを、都市への空襲は税収と生活水準を下げます。残りは本土に残り、敵の爆撃機を阻止します。都市に落ちた爆弾はいずれも荒廃を残し、特に都市への空襲で顕著です。悪名を得るのは都市への空襲だけで、戦争のルールの一部の法律はこれを禁じます。都市への空襲は敵の戦争支持率も下げます。"
+ },
+ "te_aw_how_raids": {
+  "en": "At war, all our bombers raid one enemy a month, even in several wars at once. Wings with nothing left to hit there go on to a second enemy, if at least half of them would get through. Everyone who bombs that enemy counts as one force against its defense. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left. A state's damage can't pass the share of bombers that gets through.",
+  "ja": "戦時には、複数の戦争を戦っていても、全爆撃機は毎月1つの敵を空襲します。そこに攻撃目標がなくなった航空団は、少なくとも半数が突破できる場合、第2の敵へ向かいます。その敵を爆撃する国はすべて、敵の防衛に対して1つの戦力として数えられます。射程内で最も価値の高い州から、州の人口100万ごとに航空団1個を割り当て、航空団がなくなるまで次の州へ進みます。州の被害は、突破する爆撃機の割合を超えることはありません。"
+ },
+ "te_aw_how_sub_cost": {
+  "en": "Losses",
+  "ja": "損失"
+ },
+ "te_aw_how_sub_defense": {
+  "en": "Bombers and Interceptors",
+  "ja": "爆撃機と迎撃機"
+ },
+ "te_aw_how_sub_orders": {
+  "en": "Missions",
+  "ja": "任務"
+ },
+ "te_aw_how_sub_raids": {
+  "en": "Raids",
+  "ja": "空襲"
+ },
+ "te_aw_how_sub_wings": {
+  "en": "Air Wings",
+  "ja": "航空団"
+ },
+ "te_aw_how_wings": {
+  "en": "Each level of an $building_air_base$ forms one Air Wing in three months, out of aeroplanes, radios, ammunition, fuel and people. It then keeps the wing supplied. A base that runs short forms its wings more slowly, and wings that go without waste away over two years. Bases train the crews of our newest aircraft by themselves. Aircraft in armies are not part of this.",
+  "ja": "$building_air_base$の各レベルは、飛行機、無線機、弾薬、燃料、人員を使い、3か月で航空団を1個編成します。その後は航空団への補給を続けます。補給が不足する基地は航空団の編成が遅くなり、補給を欠いた航空団は2年かけて消耗していきます。基地は最新の航空機の搭乗員を自動的に訓練します。陸軍の航空機は含まれません。"
+ },
+ "te_aw_hurt_by": {
+  "en": "Bombed by #v [Country.MakeScope.Var('te_aw_by').GetCountry.GetName]#!",
+  "ja": "#v [Country.MakeScope.Var('te_aw_by').GetCountry.GetName]#!の爆撃を受けた"
+ },
+ "te_aw_hurt_count_line": {
+  "en": "States: [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]",
+  "ja": "州：[Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]"
+ },
+ "te_aw_hurt_dead": {
+  "en": "Killed: #R [Country.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!",
+  "ja": "死者：#R [Country.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!"
+ },
+ "te_aw_hurt_more_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_p_hurt_more')|0] more",
+  "ja": "他[Country.MakeScope.ScriptValue('te_aw_p_hurt_more')|0]件"
+ },
+ "te_aw_hurt_support": {
+  "en": "#R [Country.MakeScope.ScriptValue('te_aw_terror_support')|1] a week#!",
+  "ja": "#R 毎週[Country.MakeScope.ScriptValue('te_aw_terror_support')|1]#!"
+ },
+ "te_aw_hurt_support_tt": {
+  "en": "What the damage to our cities does to our [concept_war_support]. It fades by 67% over a year of raids, and falls as the cities are repaired.",
+  "ja": "都市への被害が我が国の[concept_war_support]に与える影響です。1年間の空襲で67%薄れ、都市が修復されると小さくなります。"
+ },
+ "te_aw_in_reach_tt": {
+  "en": "Our bombers can reach an enemy",
+  "ja": "爆撃機が敵に到達できる"
  },
  "te_aw_industry_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged industry lowers the [concept_throughput] of a state's manufacturing, by up to #G 50%#!. Some bombs fall on the city around it.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "ja": "毎月、爆撃機が注力度と同じ数（最大3）の州を空襲します。\\n工業への被害は州の製造業の[concept_throughput]を最大#G 50%#!下げます。一部の爆弾は周囲の市街に落ちます。\\n現在の注力度では、毎月#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!の費用がかかります。兵舎は損失を補うためにより多くの$aeroplanes$も購入し、兵士と士官の一部が死亡します。"
+  "en": "#header $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_1')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_1')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nDamaged industry lowers the [concept_throughput] of a state's manufacturing, by up to #G 100%#!.\\nThe city around it takes #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#! of the damage.\\nThis costs no [concept_infamy].",
+  "ja": "#header $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\nこの任務の爆撃機：#v [GetPlayer.MakeScope.ScriptValue('te_aw_on_1')|1]#!\\n弾薬と燃料（基本価格）：毎週#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_1')|K]#!\\n\\n戦時には、毎月、射程内で最も価値の高い州から、州の人口100万ごとに航空団1個を割り当て、航空団がなくなるまで空襲します。\\n\\n工業への被害は州の製造業の[concept_throughput]を最大#G 100%#!下げます。\\n周囲の市街は被害の#v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#!を受けます。\\nこれに[concept_infamy]は伴いません。"
  },
  "te_aw_industry_damage_modifier": {
   "en": "Bombed Industry",
   "ja": "爆撃された工業"
  },
  "te_aw_less_button_tt": {
-  "en": "We raid one state fewer each month and send #v 33%#! less of our [concept_te_aw_strength]. More aircraft stay to defend our own states, and aircraft in battle regain #G 20%#! of their [concept_offense] and [concept_defense].",
-  "ja": "毎月空襲する州が1つ減り、送り出す[concept_te_aw_strength]が#v 33%#!分少なくなります。より多くの航空機が自国の州の防衛に残り、会戦中の航空機は[concept_offense]と[concept_defense]の#G 20%#!を取り戻します。"
+  "en": "This mission gives back 5% of our wings to $te_aw_order_home$. Hold Shift for 25%.\\nThe wings change role at the pace of our doctrine.",
+  "ja": "この任務は航空団の5%を$te_aw_order_home$に戻します。Shiftキーを押しながらだと25%です。\\n航空団の任務変更は、ドクトリンの速さで進みます。"
+ },
+ "te_aw_mission_has_wings_tt": {
+  "en": "This mission has wings to give back",
+  "ja": "この任務に戻せる航空団がある"
+ },
+ "te_aw_missions_label": {
+  "en": "Missions",
+  "ja": "任務"
  },
  "te_aw_more_button_tt": {
-  "en": "We raid one more state each month and send another #v 33%#! of our [concept_te_aw_strength]. Fewer aircraft stay to defend our own states, and aircraft in battle lose another #R 20%#! of their [concept_offense] and [concept_defense].",
-  "ja": "毎月空襲する州が1つ増え、[concept_te_aw_strength]をさらに#v 33%#!分送り出します。自国の州の防衛に残る航空機は減り、会戦中の航空機は[concept_offense]と[concept_defense]をさらに#R 20%#!失います。"
+  "en": "This mission takes 5% more of our wings from $te_aw_order_home$. Hold Shift for 25%.\\nThe wings change role at the pace of our doctrine.",
+  "ja": "この任務は航空団の5%を$te_aw_order_home$から引き抜きます。Shiftキーを押しながらだと25%です。\\n航空団の任務変更は、ドクトリンの速さで進みます。"
+ },
+ "te_aw_next_count_line": {
+  "en": "States: [Country.MakeScope.ScriptValue('te_aw_next_count_shown')|0]",
+  "ja": "州：[Country.MakeScope.ScriptValue('te_aw_next_count_shown')|0]"
+ },
+ "te_aw_next_enemy": {
+  "en": "Next Enemy",
+  "ja": "次の敵"
  },
  "te_aw_next_enemy_button_tt": {
-  "en": "We aim at the next enemy in reach, in order of [concept_gdp]. After the smallest comes the largest again.",
-  "ja": "到達できる次の敵を[concept_gdp]の順に狙います。最も小さい敵の次は、再び最も大きい敵になります。"
+  "en": "We aim at the next enemy in reach, in order of [concept_gdp]. After the smallest comes the largest again.\\nThis turns $te_aw_auto$ off.",
+  "ja": "到達できる次の敵を[concept_gdp]の順に狙います。最も小さい敵の次は、再び最も大きい敵になります。\\nこれにより$te_aw_auto$はオフになります。"
+ },
+ "te_aw_next_more_1_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_1')|0] more",
+  "ja": "他[Country.MakeScope.ScriptValue('te_aw_next_more_1')|0]件"
+ },
+ "te_aw_next_more_2_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_2')|0] more",
+  "ja": "他[Country.MakeScope.ScriptValue('te_aw_next_more_2')|0]件"
+ },
+ "te_aw_next_more_3_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_3')|0] more",
+  "ja": "他[Country.MakeScope.ScriptValue('te_aw_next_more_3')|0]件"
+ },
+ "te_aw_next_wings_line": {
+  "en": "Bombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|0]#!",
+  "ja": "爆撃機：#v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|0]#!"
+ },
+ "te_aw_no_base_line": {
+  "en": "Our first [concept_te_aw_wing] need an #v $building_air_base$#!. The government can build one in any state that is not demilitarized.",
+  "ja": "最初の[concept_te_aw_wing]には#v $building_air_base$#!が必要です。政府は非武装化されていないどの州にも建設できます。"
+ },
+ "te_aw_no_dmz_tt": {
+  "en": "The state is not in a Demilitarized Zone",
+  "ja": "州が非武装地帯内にない"
+ },
+ "te_aw_not_retraining_tt": {
+  "en": "Our wings are not still retraining after our last change of doctrine",
+  "ja": "前回のドクトリン変更後の再訓練が終わっている"
+ },
+ "te_aw_open_tab": {
+  "en": "Open the Air War Tab",
+  "ja": "航空戦タブを開く"
+ },
+ "te_aw_order_cities": {
+  "en": "Cities",
+  "ja": "都市"
+ },
+ "te_aw_order_cities_does": {
+  "en": "Taxes −25%",
+  "ja": "税収−25%"
+ },
+ "te_aw_order_cities_infamy": {
+  "en": "#R Infamy#!",
+  "ja": "#R 悪名#!"
+ },
+ "te_aw_order_home": {
+  "en": "Home Defense",
+  "ja": "本土防衛"
+ },
+ "te_aw_order_home_does": {
+  "en": "The rest of our wings",
+  "ja": "残りの航空団"
+ },
+ "te_aw_order_industry": {
+  "en": "Industry",
+  "ja": "工業"
+ },
+ "te_aw_order_industry_does": {
+  "en": "Throughput −100%",
+  "ja": "生産量−100%"
+ },
+ "te_aw_order_rail": {
+  "en": "Railways",
+  "ja": "鉄道"
+ },
+ "te_aw_order_rail_does": {
+  "en": "Infrastr. −80%",
+  "ja": "インフラ−80%"
+ },
+ "te_aw_other_doctrine_tt": {
+  "en": "This is not our doctrine already",
+  "ja": "これはまだ我々のドクトリンではない"
+ },
+ "te_aw_other_enemy_tt": {
+  "en": "Our bombers can reach more than one enemy",
+  "ja": "爆撃機が複数の敵に到達できる"
+ },
+ "te_aw_others_line": {
+  "en": "Other enemies in reach, not bombed: #v [Country.MakeScope.ScriptValue('te_aw_p_others')|0]#!",
+  "ja": "爆撃していない射程内のその他の敵：#v [Country.MakeScope.ScriptValue('te_aw_p_others')|0]#!"
+ },
+ "te_aw_ov_dead_label": {
+  "en": "Killed by Raids",
+  "ja": "空襲による死者"
+ },
+ "te_aw_ov_dead_tt": {
+  "en": "The people of our states whom raids have killed in this war",
+  "ja": "この戦争で空襲により死亡した我が国の州の人々"
+ },
+ "te_aw_ov_dead_war": {
+  "en": "This war",
+  "ja": "この戦争"
+ },
+ "te_aw_ov_defense_label": {
+  "en": "Air Defense",
+  "ja": "防空"
+ },
+ "te_aw_ov_defense_stops": {
+  "en": "Stops [Country.MakeScope.ScriptValue('te_aw_p_stopped')|0]% of raids",
+  "ja": "空襲の[Country.MakeScope.ScriptValue('te_aw_p_stopped')|0]%を阻止"
+ },
+ "te_aw_ov_defense_tt": {
+  "en": "#header $te_aw_ov_defense_label$#!\\n$TOOLTIP_DELIMITER$\\nInterceptors: #v [Country.MakeScope.ScriptValue('te_aw_home_points')|+=1]#!\\nMilitary Bases: #v [Country.MakeScope.ScriptValue('te_aw_p_ground_now')|+=1]#!\\nAllies' interceptors, at half strength: #v [Country.MakeScope.ScriptValue('te_aw_p_ally_now')|+=1]#!\\n$radar$, 25% more: #v [Country.MakeScope.ScriptValue('te_aw_p_radar')|+=1]#!\\n\\nThe more bombers the enemy sends against this defense, the larger the share that gets through.",
+  "ja": "#header $te_aw_ov_defense_label$#!\\n$TOOLTIP_DELIMITER$\\n迎撃機：#v [Country.MakeScope.ScriptValue('te_aw_home_points')|+=1]#!\\n軍事基地：#v [Country.MakeScope.ScriptValue('te_aw_p_ground_now')|+=1]#!\\n同盟国の迎撃機（半分の戦力）：#v [Country.MakeScope.ScriptValue('te_aw_p_ally_now')|+=1]#!\\n$radar$（25%増）：#v [Country.MakeScope.ScriptValue('te_aw_p_radar')|+=1]#!\\n\\nこの防衛に対して敵が送る爆撃機が多いほど、突破する割合は大きくなります。"
+ },
+ "te_aw_ov_defense_wings": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|0] interceptors",
+  "ja": "迎撃機[Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|0]個"
+ },
+ "te_aw_ov_effect_tt": {
+  "en": "#header [concept_te_aw_effectiveness]#!\\n$TOOLTIP_DELIMITER$\\nBase: #v 100%#!\\nOur aircraft: #v [Country.MakeScope.ScriptValue('te_aw_p_tech_shown')|+=0]%#!\\nOther effects: #v [Country.MakeScope.ScriptValue('te_aw_p_other')|+=0]%#!\\n\\nOnce every wing has rearmed, our aircraft give #v [Country.MakeScope.ScriptValue('te_aw_p_tech_target')|+=0]%#!.",
+  "ja": "#header [concept_te_aw_effectiveness]#!\\n$TOOLTIP_DELIMITER$\\n基本：#v 100%#!\\n我が国の航空機：#v [Country.MakeScope.ScriptValue('te_aw_p_tech_shown')|+=0]%#!\\nその他の効果：#v [Country.MakeScope.ScriptValue('te_aw_p_other')|+=0]%#!\\n\\n全航空団の再装備が終われば、我が国の航空機は#v [Country.MakeScope.ScriptValue('te_aw_p_tech_target')|+=0]%#!をもたらします。"
+ },
+ "te_aw_ov_supply_cost": {
+  "en": "@money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K] a week",
+  "ja": "毎週@money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K]"
+ },
+ "te_aw_ov_supply_label": {
+  "en": "Supplied",
+  "ja": "補給"
+ },
+ "te_aw_ov_supply_tt": {
+  "en": "#header $te_aw_ov_supply_label$#!\\n$TOOLTIP_DELIMITER$\\nOur Air Bases have #v [Country.MakeScope.ScriptValue('te_aw_p_supply_shown')|0]%#! of the people and goods they need. New wings form more slowly without them, and wings that go without waste away over two years.\\n\\nThe goods our wings buy are worth about #R @money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K]#! a week at base prices.",
+  "ja": "#header $te_aw_ov_supply_label$#!\\n$TOOLTIP_DELIMITER$\\n我が国の空軍基地は、必要な人員と商品の#v [Country.MakeScope.ScriptValue('te_aw_p_supply_shown')|0]%#!を確保しています。不足すると新しい航空団の編成が遅くなり、補給を欠いた航空団は2年かけて消耗します。\\n\\n航空団が購入する商品は、基本価格で毎週約#R @money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K]#!です。"
+ },
+ "te_aw_ov_wings_forming": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_forming_shown')|1] forming",
+  "ja": "[Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]個編成中"
+ },
+ "te_aw_ov_wings_full": {
+  "en": "None forming",
+  "ja": "編成中なし"
+ },
+ "te_aw_ov_wings_no_base": {
+  "en": "No Air Bases",
+  "ja": "空軍基地なし"
+ },
+ "te_aw_ov_wings_none": {
+  "en": "#v None#!",
+  "ja": "#v なし#!"
+ },
+ "te_aw_ov_wings_tt": {
+  "en": "#header [concept_te_aw_wing]#!\\n$TOOLTIP_DELIMITER$\\nBombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!\\nInterceptors: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\nForming: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!\\n$building_air_base$ levels: #v [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!\\n\\nEach level forms one wing in three months. The levels are counted once a month.",
+  "ja": "#header [concept_te_aw_wing]#!\\n$TOOLTIP_DELIMITER$\\n爆撃機：#v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!\\n迎撃機：#v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\n編成中：#v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!\\n$building_air_base$のレベル：#v [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!\\n\\n各レベルは3か月で航空団を1個編成します。レベルは毎月1回数えます。"
+ },
+ "te_aw_ov_wings_word": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_aw_wings_now')|0] of [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]個中[Country.MakeScope.ScriptValue('te_aw_wings_now')|0]個#!"
  },
  "te_aw_rail_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged railways lower a state's [concept_infrastructure], by up to #G 60%#!. Some bombs fall on the towns along the line.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "ja": "毎月、爆撃機が注力度と同じ数（最大3）の州を空襲します。\\n鉄道への被害は州の[concept_infrastructure]を最大#G 60%#!下げます。一部の爆弾は沿線の町に落ちます。\\n現在の注力度では、毎月#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!の費用がかかります。兵舎は損失を補うためにより多くの$aeroplanes$も購入し、兵士と士官の一部が死亡します。"
+  "en": "#header $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_2')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_2')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nDamaged railways lower a state's [concept_infrastructure], by up to #G 80%#!, and the [concept_throughput] of its railways by up to #G 50%#!.\\nThe towns along the line take #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#! of the damage.\\nThis costs no [concept_infamy].",
+  "ja": "#header $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\nこの任務の爆撃機：#v [GetPlayer.MakeScope.ScriptValue('te_aw_on_2')|1]#!\\n弾薬と燃料（基本価格）：毎週#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_2')|K]#!\\n\\n戦時には、毎月、射程内で最も価値の高い州から、州の人口100万ごとに航空団1個を割り当て、航空団がなくなるまで空襲します。\\n\\n鉄道への被害は州の[concept_infrastructure]を最大#G 80%#!、鉄道の[concept_throughput]を最大#G 50%#!下げます。\\n沿線の町は被害の#v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#!を受けます。\\nこれに[concept_infamy]は伴いません。"
  },
  "te_aw_rail_damage_modifier": {
   "en": "Bombed Railways",
@@ -34990,6 +35378,206 @@
  "te_aw_retaliate_tt": {
   "en": "Our bombers begin raiding the enemy's cities each month",
   "ja": "我が軍の爆撃機が毎月、敵の都市への空襲を開始する"
+ },
+ "te_aw_retraining_left": {
+  "en": "Retraining: #v [Country.MakeScope.ScriptValue('te_aw_retrain_shown')|0] months#!",
+  "ja": "再訓練：#v [Country.MakeScope.ScriptValue('te_aw_retrain_shown')|0]か月#!"
+ },
+ "te_aw_retraining_left_tt": {
+  "en": "Until our wings have learned the new doctrine, 8% of them can change role a month, and we can't change doctrine again.",
+  "ja": "航空団が新しいドクトリンを習得するまで、毎月任務を変更できるのは8%で、再びドクトリンを変更することはできません。"
+ },
+ "te_aw_retraining_modifier": {
+  "en": "Retraining the Air Wings",
+  "ja": "航空団の再訓練"
+ },
+ "te_aw_row_hurt_tt": {
+  "en": "#header [State.GetName]#!\\n$TOOLTIP_DELIMITER$\\nIndustry damage: #R [State.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\nRailway damage: #R [State.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\nCity damage: #R [State.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!\\n\\nManufacturing [concept_throughput]: #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!\\n[concept_infrastructure]: #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!\\nRailway [concept_throughput]: #R −[State.MakeScope.ScriptValue('te_aw_row_railway')|0]%#!\\nTax collection: #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!\\n[concept_sol]: #R −[State.MakeScope.ScriptValue('te_aw_row_sol')|1]#!\\n\\nA state repairs 4% of its damage a month at war, and 10% in peace.",
+  "ja": "#header [State.GetName]#!\\n$TOOLTIP_DELIMITER$\\n工業の被害：#R [State.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\n鉄道の被害：#R [State.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\n都市の被害：#R [State.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!\\n\\n製造業の[concept_throughput]：#R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!\\n[concept_infrastructure]：#R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!\\n鉄道の[concept_throughput]：#R −[State.MakeScope.ScriptValue('te_aw_row_railway')|0]%#!\\n税収：#R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!\\n[concept_sol]：#R −[State.MakeScope.ScriptValue('te_aw_row_sol')|1]#!\\n\\n州の被害は、戦時には毎月4%、平時には10%修復されます。"
+ },
+ "te_aw_row_infra_line": {
+  "en": "Infrastr. #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!",
+  "ja": "インフラ#R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!"
+ },
+ "te_aw_row_output_line": {
+  "en": "Throughput #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!",
+  "ja": "生産量#R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!"
+ },
+ "te_aw_row_raid_1_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_1')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_1')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_1')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "ja": "#header [State.GetName]：$te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\n人口：#v [State.GetPopulationSize|Kv]#!\\n派遣する航空団：#v [State.MakeScope.ScriptValue('te_aw_next_wings_1')|1]#!\\n全力の空襲に必要な航空団：#v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\n到達度：#v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\n現在の被害：#v [State.MakeScope.ScriptValue('te_aw_row_before_1')|0]%#!\\nこの空襲：#G +[State.MakeScope.ScriptValue('te_aw_row_adds_1')|0]%#!\\n被害の上限：#v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\n州の被害は、戦時には毎月4%修復されます。"
+ },
+ "te_aw_row_raid_2_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_2')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_2')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_2')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "ja": "#header [State.GetName]：$te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\n人口：#v [State.GetPopulationSize|Kv]#!\\n派遣する航空団：#v [State.MakeScope.ScriptValue('te_aw_next_wings_2')|1]#!\\n全力の空襲に必要な航空団：#v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\n到達度：#v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\n現在の被害：#v [State.MakeScope.ScriptValue('te_aw_row_before_2')|0]%#!\\nこの空襲：#G +[State.MakeScope.ScriptValue('te_aw_row_adds_2')|0]%#!\\n被害の上限：#v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\n州の被害は、戦時には毎月4%修復されます。"
+ },
+ "te_aw_row_raid_3_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_3')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_3')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_3')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "ja": "#header [State.GetName]：$te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\n人口：#v [State.GetPopulationSize|Kv]#!\\n派遣する航空団：#v [State.MakeScope.ScriptValue('te_aw_next_wings_3')|1]#!\\n全力の空襲に必要な航空団：#v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\n到達度：#v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\n現在の被害：#v [State.MakeScope.ScriptValue('te_aw_row_before_3')|0]%#!\\nこの空襲：#G +[State.MakeScope.ScriptValue('te_aw_row_adds_3')|0]%#!\\n被害の上限：#v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\n州の被害は、戦時には毎月4%修復されます。"
+ },
+ "te_aw_row_taxes_line": {
+  "en": "Taxes #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!",
+  "ja": "税収#R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!"
+ },
+ "te_aw_second_name": {
+  "en": "Then on to #v [Country.MakeScope.Var('te_aw_second').GetCountry.GetName]#!",
+  "ja": "続いて#v [Country.MakeScope.Var('te_aw_second').GetCountry.GetName]#!へ"
+ },
+ "te_aw_second_tt": {
+  "en": "#header Spare Wings#!\\n$TOOLTIP_DELIMITER$\\nWings that go on: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|1]#!\\nGetting through: #v [Country.MakeScope.ScriptValue('te_aw_p_through_2_shown')|0]%#!\\n\\nThese wings have nothing left to hit in our main target, so they fly on to the other enemy they would hurt most, on the same missions. They go only if at least #v 50%#! of them would get through. The second raid loses wings only to that enemy's air defense.",
+  "ja": "#header 余剰の航空団#!\\n$TOOLTIP_DELIMITER$\\n次へ向かう航空団：#v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|1]#!\\n突破率：#v [Country.MakeScope.ScriptValue('te_aw_p_through_2_shown')|0]%#!\\n\\nこれらの航空団は主目標に攻撃目標がなくなったため、同じ任務で最も打撃を与えられる別の敵へ向かいます。少なくとも#v 50%#!が突破できる場合にのみ向かいます。2回目の空襲で失う航空団は、その敵の防空によるものだけです。"
+ },
+ "te_aw_second_wings": {
+  "en": "Spare wings: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|0]#!",
+  "ja": "余剰の航空団：#v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|0]#!"
+ },
+ "te_aw_section_bases": {
+  "en": "Air Bases",
+  "ja": "空軍基地"
+ },
+ "te_aw_section_hurt": {
+  "en": "Raids on Us",
+  "ja": "我が国への空襲"
+ },
+ "te_aw_section_next": {
+  "en": "Next Raid",
+  "ja": "次の空襲"
+ },
+ "te_aw_section_orders": {
+  "en": "Orders",
+  "ja": "命令"
+ },
+ "te_aw_section_war": {
+  "en": "This War",
+  "ja": "この戦争"
+ },
+ "te_aw_section_wings": {
+  "en": "Our Wings",
+  "ja": "我が国の航空団"
+ },
+ "te_aw_share_defense_label": {
+  "en": "Our air defense",
+  "ja": "我が国の防空"
+ },
+ "te_aw_share_defense_tt": {
+  "en": "What our interceptors, Military Bases, allies and Radar add up to",
+  "ja": "我が国の迎撃機、軍事基地、同盟国、レーダーの合計です"
+ },
+ "te_aw_share_label": {
+  "en": "Wings that bomb, in all",
+  "ja": "爆撃する航空団の合計"
+ },
+ "te_aw_share_lost_label": {
+  "en": "Wings lost a month",
+  "ja": "毎月失う航空団"
+ },
+ "te_aw_share_lost_tt": {
+  "en": "A raid loses 2% of the bombers, and more against a stronger defense, up to 50%. The 300 people who fly a lost wing die with it.",
+  "ja": "空襲では爆撃機の2%を失い、防衛が強いほど増え、最大50%になります。失われた航空団を飛ばす300人は航空団とともに死亡します。"
+ },
+ "te_aw_share_through_label": {
+  "en": "Bombers through",
+  "ja": "爆撃機の突破"
+ },
+ "te_aw_share_through_tt": {
+  "en": "#header Bombers through#!\\n$TOOLTIP_DELIMITER$\\nOur bombers' strength: #v [Country.MakeScope.ScriptValue('te_aw_p_sent_mid')|1]#!\\nOthers who bomb the same enemy: #v [Country.MakeScope.ScriptValue('te_aw_with_now')|1]#!\\nThe enemy's air defense: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|1]#!\\n\\nThe share is the bombers' strength, ours and the others', over all three together. Damage to a state can't pass it. Our strength is the bomber wings times their [concept_te_aw_effectiveness].\\nAll missions fly as one force.",
+  "ja": "#header 爆撃機の突破#!\\n$TOOLTIP_DELIMITER$\\n我が国の爆撃機の戦力：#v [Country.MakeScope.ScriptValue('te_aw_p_sent_mid')|1]#!\\n同じ敵を爆撃する他国：#v [Country.MakeScope.ScriptValue('te_aw_with_now')|1]#!\\n敵の防空：#v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|1]#!\\n\\n突破率は、我が国と他国の爆撃機の戦力を、この3つの合計で割った値です。州の被害はこれを超えることはありません。我が国の戦力は、爆撃機の航空団の数に[concept_te_aw_effectiveness]を掛けたものです。\\nすべての任務は1つの戦力として飛びます。"
+ },
+ "te_aw_share_tt": {
+  "en": "The share of our wings on all three missions together. The table compares it with 25% less and 25% more, once our wings have changed role. All missions fly as one force, so splitting them doesn't weaken it.",
+  "ja": "3つの任務すべてを合わせた、航空団の割合です。表では、航空団の任務変更後の、25%少ない場合と25%多い場合を比較します。すべての任務は1つの戦力として飛ぶため、分散しても弱くなりません。"
+ },
+ "te_aw_status_no_reach": {
+  "en": "Status: #v No enemy in reach#!",
+  "ja": "状態：#v 射程内に敵なし#!"
+ },
+ "te_aw_status_no_reach_tt": {
+  "en": "No enemy state is in range of an $building_air_base$ on our side. Bombers reach the base's own [concept_strategic_region], the states next to the base's state or across a sea from it, and the regions those states lie in. A base in an occupied state can't launch them.",
+  "ja": "味方側の$building_air_base$の射程内に敵の州がありません。爆撃機は、基地のある[concept_strategic_region]、基地の州に隣接する州や海を挟んだ州、およびそれらの州がある地域に到達します。占領された州の基地からは出撃できません。"
+ },
+ "te_aw_status_peace": {
+  "en": "Status: #v At peace#!",
+  "ja": "状態：#v 平時#!"
+ },
+ "te_aw_tab_met_tt": {
+  "en": "#b Not open yet#!\\nThe Air War opens with the next month.",
+  "ja": "#b まだ開放されていません#!\\n航空戦は来月に開放されます。"
+ },
+ "te_aw_tab_unlock_tt": {
+  "en": "We have an $building_air_base$, or an enemy's bombers reach us",
+  "ja": "$building_air_base$を持っているか、敵の爆撃機が我が国に到達できる"
+ },
+ "te_aw_tech_none": {
+  "en": "No bonus yet",
+  "ja": "まだボーナスなし"
+ },
+ "te_aw_war_col_ours": {
+  "en": "#b Ours#!",
+  "ja": "#b 我が国#!"
+ },
+ "te_aw_war_col_theirs": {
+  "en": "#b Theirs#!",
+  "ja": "#b 敵国#!"
+ },
+ "te_aw_war_crew": {
+  "en": "Aircrew killed",
+  "ja": "戦死した搭乗員"
+ },
+ "te_aw_war_crew_tt": {
+  "en": "The 300 people who fly a wing die with it, and are counted once a whole wing is gone.",
+  "ja": "航空団を飛ばす300人は航空団とともに死亡し、1個の航空団が丸ごと失われた時点で数えます。"
+ },
+ "te_aw_war_dead": {
+  "en": "Civilians killed",
+  "ja": "民間人の死者"
+ },
+ "te_aw_war_dead_tt": {
+  "en": "Ours: the people of our states whom raids have killed in this war.\\nTheirs: the people whom our own raids have killed.",
+  "ja": "我が国：この戦争で空襲により死亡した我が国の州の人々。\\n敵国：我が軍の空襲により死亡した人々。"
+ },
+ "te_aw_war_ind": {
+  "en": "Manufacturing lost",
+  "ja": "失われた製造業"
+ },
+ "te_aw_war_ind_tt": {
+  "en": "The manufacturing [concept_throughput] that bomb damage takes now, as an average over all the factories of the country.\\nTheirs: only states our own raids have hit, against all the countries we have bombed.",
+  "ja": "爆撃の被害により現在失われている製造業の[concept_throughput]です。国内の全工場の平均です。\\n敵国：我が軍の空襲を受けた州のみを、爆撃したすべての国を対象に数えます。"
+ },
+ "te_aw_war_lost": {
+  "en": "Wings lost",
+  "ja": "失った航空団"
+ },
+ "te_aw_war_lost_tt": {
+  "en": "Ours: bombers and interceptors lost in this war.\\nTheirs: interceptors our bombers shot down, and enemy bombers lost over our states.",
+  "ja": "我が国：この戦争で失った爆撃機と迎撃機。\\n敵国：我が軍の爆撃機が撃墜した迎撃機と、我が国の州の上空で失われた敵の爆撃機。"
+ },
+ "te_aw_war_rail": {
+  "en": "Infrastructure lost",
+  "ja": "失われたインフラ"
+ },
+ "te_aw_war_rail_tt": {
+  "en": "The [concept_infrastructure] that bomb damage takes now, as an average over the whole country.\\nTheirs: only states our own raids have hit, against all the countries we have bombed.",
+  "ja": "爆撃の被害により現在失われている[concept_infrastructure]です。国全体の平均です。\\n敵国：我が軍の空襲を受けた州のみを、爆撃したすべての国を対象に数えます。"
+ },
+ "te_aw_war_states": {
+  "en": "States damaged",
+  "ja": "被害を受けた州"
+ },
+ "te_aw_war_states_tt": {
+  "en": "States that still have bomb damage.\\nTheirs: only states our own raids have hit.",
+  "ja": "爆撃の被害がまだ残っている州。\\n敵国：我が軍の空襲を受けた州のみ。"
+ },
+ "te_aw_wings_bombers": {
+  "en": "Bombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!",
+  "ja": "爆撃機：#v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!"
+ },
+ "te_aw_wings_forming": {
+  "en": "Forming: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!",
+  "ja": "編成中：#v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!"
+ },
+ "te_aw_wings_interceptors": {
+  "en": "Interceptors: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!",
+  "ja": "迎撃機：#v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!"
  },
  "te_backstop_provider_needs_bank_tt": {
   "en": "The provider has a national bank and is not a command economy",
@@ -44428,20 +45016,124 @@
   "ja": "現在の姿勢は#v 報復#!です。"
  },
  "te_io_acts_1": {
-  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
-  "ja": "この国は[concept_diplomatic_maneuvers]が#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!となり、同国が加盟国を攻撃した場合、加盟国はより進んで応じます。"
+  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
+  "ja": "同国の[concept_diplomatic_maneuvers]は#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_5')|0]#!となり、同国が加盟国を攻撃した場合、加盟国はより進んで応じます。"
  },
  "te_io_acts_2": {
-  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage].",
-  "ja": "加盟国は同国の商品を締め出し、同国の[concept_trade_advantage]は#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!となります。"
+  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|0]%#! [concept_trade_advantage].",
+  "ja": "加盟国は同国の商品を締め出し、同国の[concept_trade_advantage]は#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|0]%#!となります。"
  },
  "te_io_acts_3": {
-  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige].",
-  "ja": "同国の行為は非難され、[concept_prestige]が#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!となります。"
+  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|0]%#! [concept_prestige].",
+  "ja": "同国の行為は非難され、[concept_prestige]が#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|0]%#!となります。"
  },
  "te_io_answer_tt": {
   "en": "We join the diplomatic play on the side of [SCOPE.sCountry('te_io_target').GetName], or its war if one has begun, and our relations with it improve by #positive_value 15#!.",
   "ja": "[SCOPE.sCountry('te_io_target').GetName]の側で外交戦に参加します。すでに戦争が始まっていれば戦争に参加します。同国との関係は#positive_value 15#!改善します。"
+ },
+ "te_io_ask_agrees_tt": {
+  "en": "It would agree. Its reasons are shown in its diplomatic actions",
+  "ja": "同意する見込みです。理由は外交アクションに表示されます"
+ },
+ "te_io_ask_ai_base": {
+  "en": "from giving its vote away",
+  "ja": "票を譲ることへの抵抗から"
+ },
+ "te_io_ask_ai_obligation": {
+  "en": "from the [concept_obligation] [SCOPE.sCountry('actor').GetName] would owe us",
+  "ja": "[SCOPE.sCountry('actor').GetName]が我が国に負う[concept_obligation]から"
+ },
+ "te_io_ask_ai_relations": {
+  "en": "from our [concept_relations] with [SCOPE.sCountry('actor').GetName]",
+  "ja": "我が国と[SCOPE.sCountry('actor').GetName]との[concept_relations]から"
+ },
+ "te_io_ask_ai_rivalry": {
+  "en": "from [SCOPE.sCountry('actor').GetName] being our [concept_rivalry]",
+  "ja": "[SCOPE.sCountry('actor').GetName]が我が国の[concept_rivalry]であることから"
+ },
+ "te_io_ask_ai_tt": {
+  "en": "It is not ruled by a player. A player is asked from its diplomatic actions",
+  "ja": "この国はプレイヤーが統治していない。プレイヤーには外交アクションで要請される"
+ },
+ "te_io_ask_ai_view": {
+  "en": "from what we think of the motion",
+  "ja": "我が国の動議への考えから"
+ },
+ "te_io_ask_fresh_tt": {
+  "en": "Nobody has asked it for its vote on this motion yet",
+  "ja": "この動議について、まだ誰もこの国に投票を求めていない"
+ },
+ "te_io_ask_no_debt_tt": {
+  "en": "We don't owe it an [concept_obligation] already",
+  "ja": "我が国はまだこの国に[concept_obligation]を負っていない"
+ },
+ "te_io_ask_open_tt": {
+  "en": "We both have a vote on the motion, and it has not voted yet",
+  "ja": "双方が動議の投票権を持ち、この国がまだ投票していない"
+ },
+ "te_io_ask_struck_against_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] votes against the motion [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]. We owe it an [concept_obligation]",
+  "ja": "[SCOPE.sCountry('target_country').GetName]が次の動議に反対票を投じます：[ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]。我が国は同国に[concept_obligation]を負います"
+ },
+ "te_io_ask_struck_for_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] votes for the motion [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]. We owe it an [concept_obligation]",
+  "ja": "[SCOPE.sCountry('target_country').GetName]が次の動議に賛成票を投じます：[ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]。我が国は同国に[concept_obligation]を負います"
+ },
+ "te_io_ask_vote_against_action": {
+  "en": "Ask for a Vote Against",
+  "ja": "反対票を要請"
+ },
+ "te_io_ask_vote_against_action_action_name": {
+  "en": "A request for a vote against a motion",
+  "ja": "動議への反対票の要請"
+ },
+ "te_io_ask_vote_against_action_action_propose_name": {
+  "en": "Ask for Its Vote",
+  "ja": "投票を要請"
+ },
+ "te_io_ask_vote_for_action": {
+  "en": "Ask for a Vote For",
+  "ja": "賛成票を要請"
+ },
+ "te_io_ask_vote_for_action_action_name": {
+  "en": "A request for a vote for a motion",
+  "ja": "動議への賛成票の要請"
+ },
+ "te_io_ask_vote_for_action_action_propose_name": {
+  "en": "Ask for Its Vote",
+  "ja": "投票を要請"
+ },
+ "te_io_ask_wants": {
+  "en": ", which wants to change",
+  "ja": "、同国が求める規則の変更"
+ },
+ "te_io_ask_what_0": {
+  "en": "before the members",
+  "ja": "加盟国に提出中の案件"
+ },
+ "te_io_ask_what_1": {
+  "en": "to admit [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]の加盟承認"
+ },
+ "te_io_ask_what_4": {
+  "en": "to expel [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]の追放"
+ },
+ "te_io_ask_what_5": {
+  "en": "to act against [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]への対抗措置"
+ },
+ "te_io_ask_what_6": {
+  "en": "to change",
+  "ja": "規則の変更"
+ },
+ "te_io_ask_what_7": {
+  "en": "to embargo [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]への禁輸"
+ },
+ "te_io_ask_what_8": {
+  "en": "to lift the embargo on [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]への禁輸の解除"
  },
  "te_io_binds_0": {
   "en": "It asks nothing of its members when one of them is attacked.",
@@ -44454,6 +45146,70 @@
  "te_io_binds_2": {
   "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years.",
   "ja": "他の加盟国の防衛に加わらない加盟国は、大きく好意を失い、5年間[concept_prestige]が#negative_value -10%#!となります。"
+ },
+ "te_io_binds_3": {
+  "en": "A member that stays out of another's defense loses much goodwill.",
+  "ja": "他の加盟国の防衛に加わらない加盟国は、大きく好意を失います。"
+ },
+ "te_io_binds_4": {
+  "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years, and is put to a vote on expelling it.",
+  "ja": "他の加盟国の防衛に加わらない加盟国は、大きく好意を失い、5年間[concept_prestige]が#negative_value -10%#!となり、追放の投票にかけられます。"
+ },
+ "te_io_binds_5": {
+  "en": "A member may stay out of another's defense freely.",
+  "ja": "加盟国は、他の加盟国の防衛に自由に加わらないことができます。"
+ },
+ "te_io_body_1": {
+  "en": "Council",
+  "ja": "評議会"
+ },
+ "te_io_body_10": {
+  "en": "Conference",
+  "ja": "協議会"
+ },
+ "te_io_body_11": {
+  "en": "Forum",
+  "ja": "フォーラム"
+ },
+ "te_io_body_12": {
+  "en": "Group",
+  "ja": "グループ"
+ },
+ "te_io_body_13": {
+  "en": "Treaty Organization",
+  "ja": "条約機構"
+ },
+ "te_io_body_2": {
+  "en": "Union",
+  "ja": "連合"
+ },
+ "te_io_body_3": {
+  "en": "League",
+  "ja": "連盟"
+ },
+ "te_io_body_4": {
+  "en": "Community",
+  "ja": "共同体"
+ },
+ "te_io_body_5": {
+  "en": "Association",
+  "ja": "協会"
+ },
+ "te_io_body_6": {
+  "en": "Organization",
+  "ja": "機構"
+ },
+ "te_io_body_7": {
+  "en": "Commonwealth",
+  "ja": "連邦"
+ },
+ "te_io_body_8": {
+  "en": "Alliance",
+  "ja": "同盟"
+ },
+ "te_io_body_9": {
+  "en": "Pact",
+  "ja": "協定"
  },
  "te_io_btn_act": {
   "en": "Act Against",
@@ -44468,8 +45224,8 @@
   "ja": "提案"
  },
  "te_io_btn_admit_tt": {
-  "en": "Moves that the members admit this country.",
-  "ja": "この国の加盟を認める動議を出します。"
+  "en": "Moves that the members admit this country. Where the rules want no vote, it joins at once.",
+  "ja": "加盟国にこの国の加盟を認める動議を出します。規則が投票を求めない場合は、直ちに加盟します。"
  },
  "te_io_btn_against": {
   "en": "Vote Against",
@@ -44484,8 +45240,32 @@
   "ja": "加盟申請"
  },
  "te_io_btn_apply_tt": {
-  "en": "Asks the members to admit us. They vote, each by its relations with us.",
-  "ja": "加盟国に我が国の加盟を求めます。各国は我が国との関係に応じて投票します。"
+  "en": "Asks for a seat. Where it is open to us we have one at once. Otherwise the members vote, each by its relations with us.",
+  "ja": "議席を求めます。我が国に開かれている場合は直ちに議席を得ます。そうでない場合は、加盟国が我が国との関係に応じて投票します。"
+ },
+ "te_io_btn_ask_against": {
+  "en": "Against",
+  "ja": "反対"
+ },
+ "te_io_btn_ask_against_tt": {
+  "en": "Asks this member to vote against the motion. It votes at once, and we owe it an [concept_obligation].",
+  "ja": "この加盟国に動議への反対票を求めます。直ちに投票し、我が国は同国に[concept_obligation]を負います。"
+ },
+ "te_io_btn_ask_for": {
+  "en": "Ask For",
+  "ja": "賛成を要請"
+ },
+ "te_io_btn_ask_for_tt": {
+  "en": "Asks this member to vote for the motion. It votes at once, and we owe it an [concept_obligation].",
+  "ja": "この加盟国に動議への賛成票を求めます。直ちに投票し、我が国は同国に[concept_obligation]を負います。"
+ },
+ "te_io_btn_embargo": {
+  "en": "Embargo",
+  "ja": "禁輸"
+ },
+ "te_io_btn_embargo_tt": {
+  "en": "Moves that the members lay an [concept_embargo] on this country together. Relations of each member that votes for it fall by #negative_value 30#! with that country, and its embargo begins at once if they are then Poor or worse. While it lasts, the member's seat takes less [concept_influence], by half of what the embargo costs. Members that vote against stay out and lose #negative_value 10#! relations with each that takes part.",
+  "ja": "加盟国が共同でこの国に[concept_embargo]を科す動議を出します。賛成票を投じた各加盟国は同国との関係が#negative_value 30#!下がり、その時点で関係が険悪以下であれば直ちに禁輸が始まります。禁輸が続く間、その加盟国の議席にかかる[concept_influence]は、禁輸の費用の半分だけ減ります。反対票を投じた加盟国は参加せず、参加する各国との関係が#negative_value 10#!下がります。"
  },
  "te_io_btn_expel": {
   "en": "Expel",
@@ -44508,16 +45288,36 @@
   "ja": "設立する"
  },
  "te_io_btn_found_tt": {
-  "en": "Founds the organization with the countries listed as members. One that won't sit with another on the list stays out.",
-  "ja": "一覧にある国々を加盟国として機構を設立します。一覧の別の国と同席したくない国は参加しません。"
+  "en": "Founds the organization with the willing countries you haven't left out as members. One that won't sit with another on the list stays out.",
+  "ja": "除外していない参加希望国を加盟国として機構を設立します。一覧の別の国と同席したくない国は参加しません。"
+ },
+ "te_io_btn_invite": {
+  "en": "Ask It to Join",
+  "ja": "加盟を打診"
+ },
+ "te_io_btn_invite_tt": {
+  "en": "Counts this country among the first members, or leaves it out. A country left out can still join later.",
+  "ja": "この国を創設加盟国に含めるか除外します。除外した国も後で加盟できます。"
  },
  "te_io_btn_leave": {
   "en": "Leave",
   "ja": "脱退"
  },
+ "te_io_btn_leave_out": {
+  "en": "Leave Out",
+  "ja": "除外"
+ },
  "te_io_btn_leave_tt": {
-  "en": "We give up our place at once, and every member thinks a little less of us (#negative_value -10#! relations).",
-  "ja": "直ちに加盟国の地位を放棄します。すべての加盟国からの評価が少し下がります（関係#negative_value -10#!）。"
+  "en": "We give up our place at once, at the price the rule on leaving sets.",
+  "ja": "脱退の規則が定める代償を払い、直ちに加盟国の地位を放棄します。"
+ },
+ "te_io_btn_lift": {
+  "en": "Lift Embargo",
+  "ja": "禁輸を解除"
+ },
+ "te_io_btn_lift_tt": {
+  "en": "Moves that the members lift their embargo. A majority is always enough. Embargoes that members laid for themselves stay.",
+  "ja": "加盟国が禁輸を解除する動議を出します。常に過半数で足ります。加盟国が独自に科した禁輸は残ります。"
  },
  "te_io_btn_new": {
   "en": "Found an Organization",
@@ -44527,17 +45327,93 @@
   "en": "Choose a purpose and whom it is for, and see who would come.",
   "ja": "目的と対象を選び、参加する国を確認します。"
  },
+ "te_io_country_item_tt": {
+  "en": "#header [ScriptContainer.GetCustom('te_io_name')]#!\\nOpens its page: its members, rules and votes.",
+  "ja": "#header [ScriptContainer.GetCustom('te_io_name')]#!\\nそのページ（加盟国、規則、投票）を開きます。"
+ },
  "te_io_draft_gives": {
-  "en": "[ScriptContainer.GetCustom('te_io_offers_t')] It is for [ScriptContainer.GetCustom('te_io_for_t')].",
-  "ja": "[ScriptContainer.GetCustom('te_io_offers_t')]対象は[ScriptContainer.GetCustom('te_io_for_t')]です。"
+  "en": "[ScriptContainer.GetCustom('te_io_offers_1_t')][ScriptContainer.GetCustom('te_io_offers_2_t')][ScriptContainer.GetCustom('te_io_offers_3_t')]It is for [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$.",
+  "ja": "[ScriptContainer.GetCustom('te_io_offers_1_t')][ScriptContainer.GetCustom('te_io_offers_2_t')][ScriptContainer.GetCustom('te_io_offers_3_t')]対象は[ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$です。"
  },
  "te_io_draft_willing": {
   "en": "Would join us today: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!",
   "ja": "今なら参加する国：#v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!"
  },
  "te_io_draft_willing_tt": {
-  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing. Players are asked once it is founded.",
-  "ja": "#header 参加する国#!\\n対象となる国のうち、我が国との関係、必要性、他の加盟状況から参加に前向きな国です。少なくとも2か国の意欲が必要です。プレイヤーには設立後に打診されます。"
+  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing and asked. Players are asked once it is founded.",
+  "ja": "#header 参加する国#!\\n対象となる国のうち、我が国との関係、必要性、他の加盟状況から参加に前向きな国です。少なくとも2か国が参加を望み、打診される必要があります。プレイヤーには設立後に打診されます。"
+ },
+ "te_io_eb_many": {
+  "en": ": one does with [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag] and others, listed on the page",
+  "ja": "：[GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag]などとの間に禁輸があります（ページに一覧表示）"
+ },
+ "te_io_eb_one": {
+  "en": ": one does with [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag]",
+  "ja": "：[GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag]との間に禁輸があります"
+ },
+ "te_io_emblem_10_tt": {
+  "en": "Amphora",
+  "ja": "アンフォラ"
+ },
+ "te_io_emblem_11_tt": {
+  "en": "Atom",
+  "ja": "原子"
+ },
+ "te_io_emblem_12_tt": {
+  "en": "Poppy",
+  "ja": "ケシ"
+ },
+ "te_io_emblem_13_tt": {
+  "en": "Quill",
+  "ja": "羽ペン"
+ },
+ "te_io_emblem_14_tt": {
+  "en": "Ballot Box",
+  "ja": "投票箱"
+ },
+ "te_io_emblem_15_tt": {
+  "en": "Planet",
+  "ja": "惑星"
+ },
+ "te_io_emblem_16_tt": {
+  "en": "Globe",
+  "ja": "地球儀"
+ },
+ "te_io_emblem_1_tt": {
+  "en": "Swords",
+  "ja": "剣"
+ },
+ "te_io_emblem_2_tt": {
+  "en": "Scales",
+  "ja": "天秤"
+ },
+ "te_io_emblem_3_tt": {
+  "en": "Dove",
+  "ja": "鳩"
+ },
+ "te_io_emblem_4_tt": {
+  "en": "Anchor",
+  "ja": "錨"
+ },
+ "te_io_emblem_5_tt": {
+  "en": "Helmet",
+  "ja": "兜"
+ },
+ "te_io_emblem_6_tt": {
+  "en": "Flag",
+  "ja": "旗"
+ },
+ "te_io_emblem_7_tt": {
+  "en": "Coins",
+  "ja": "硬貨"
+ },
+ "te_io_emblem_8_tt": {
+  "en": "Granary",
+  "ja": "穀倉"
+ },
+ "te_io_emblem_9_tt": {
+  "en": "Leaf",
+  "ja": "葉"
  },
  "te_io_ev_nm_110": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
@@ -44554,6 +45430,26 @@
  "te_io_ev_nm_310": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Council",
   "ja": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]評議会"
+ },
+ "te_io_ev_nq_1": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_adj_t')][GetPlayer.GetCustom('te_io_ev_body_t')]"
+ },
+ "te_io_ev_nq_3": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_adj_t')][GetPlayer.GetCustom('te_io_ev_word_t')][GetPlayer.GetCustom('te_io_ev_body_t')]"
+ },
+ "te_io_ev_nq_2": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_of_t')]",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_of_t')]の[GetPlayer.GetCustom('te_io_ev_body_t')]"
+ },
+ "te_io_ev_nq_4": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_states_t')] States",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_states_t')]諸国の[GetPlayer.GetCustom('te_io_ev_body_t')]"
+ },
+ "te_io_ev_people": {
+  "en": "$te_io_ev_culture$ Peoples",
+  "ja": "$te_io_ev_culture$諸民族"
  },
  "te_io_ev_what_0": {
   "en": "on a motion",
@@ -44579,6 +45475,18 @@
   "en": "to act against [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
   "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]への対抗措置の動議"
  },
+ "te_io_ev_what_6": {
+  "en": "to change",
+  "ja": "規則を変更する動議"
+ },
+ "te_io_ev_what_7": {
+  "en": "to embargo [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]に禁輸を科す動議"
+ },
+ "te_io_ev_what_8": {
+  "en": "to lift the embargo on [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]への禁輸を解除する動議"
+ },
  "te_io_for_any": {
   "en": "any country",
   "ja": "すべての国"
@@ -44590,6 +45498,14 @@
  "te_io_for_heritage": {
   "en": "countries that share a heritage with [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]",
   "ja": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]と系統を共有する国々"
+ },
+ "te_io_for_named": {
+  "en": "the countries its charter names",
+  "ja": "憲章に名を挙げた国々"
+ },
+ "te_io_for_regions": {
+  "en": "countries in",
+  "ja": "次の地域の国々："
  },
  "te_io_for_unaligned": {
   "en": "countries outside any [concept_power_bloc]",
@@ -44603,45 +45519,153 @@
   "en": "What is it for?",
   "ja": "何を目的にするか"
  },
+ "te_io_found_regions": {
+  "en": "Continents and Their Parts",
+  "ja": "大陸とその一部"
+ },
  "te_io_found_title": {
   "en": "Found an Organization",
   "ja": "機構を設立する"
  },
  "te_io_gives_1": {
-  "en": "Each member's units defend at #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#! and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
-  "ja": "各加盟国の部隊は防御力が#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#!となり、[concept_diplomatic_maneuvers]が#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!されます。加盟国が攻撃されると、他の加盟国は共に立つことを求められます。"
+  "en": "Each member's units gain experience #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! faster and train #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! faster, and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
+  "ja": "各加盟国の部隊は経験の獲得が#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#!速くなり、訓練が#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#!速くなり、[concept_diplomatic_maneuvers]が#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]#!となります。加盟国が攻撃されると、他の加盟国は共に立つことを求められます。"
  },
  "te_io_gives_2": {
-  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! trade capacity.",
-  "ja": "各加盟国は[concept_trade_advantage]が#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!、貿易キャパシティが#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!となります。"
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#! trade capacity.",
+  "ja": "各加盟国は[concept_trade_advantage]が#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#!、貿易キャパシティが#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#!となります。"
  },
  "te_io_gives_3": {
-  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! faster. Members grow friendlier every year.",
-  "ja": "各加盟国は[concept_prestige]が#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!となり、[concept_infamy]の減少が#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#!速くなり、関係の改善が#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!速くなります。加盟国どうしは毎年友好を深めます。"
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|1]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_5')|1]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_10')|1]%#! faster. Members grow friendlier every year.",
+  "ja": "各加盟国は[concept_prestige]が#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|1]%#!となり、[concept_infamy]の減少が#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_5')|1]%#!速くなり、関係の改善が#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_10')|1]%#!速くなります。加盟国どうしは毎年友好を深めます。"
  },
  "te_io_item_line": {
   "en": "[ScriptContainer.GetCustom('te_io_kind_t')], [ScriptContainer.GetVariableValue('te_io_n')|0] members",
   "ja": "[ScriptContainer.GetCustom('te_io_kind_t')]、加盟[ScriptContainer.GetVariableValue('te_io_n')|0]か国"
  },
+ "te_io_join_fixed_tt": {
+  "en": "We become a member. The seat takes #negative_value [SCOPE.ScriptValue('te_io_price')|0]#! [concept_influence] for as long as we stay.",
+  "ja": "加盟国になります。加盟を続ける限り、議席に#negative_value [SCOPE.ScriptValue('te_io_price')|0]#!の[concept_influence]がかかります。"
+ },
  "te_io_join_tt": {
-  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade, #negative_value 50#! for consultation, and twice that from a great power.",
-  "ja": "加盟国になります。加盟を続ける限り、議席に[concept_influence]がかかります。防衛は#negative_value 100#!（4か国目以降の加盟国1か国ごとに5追加）、貿易は#negative_value 75#!、協議は#negative_value 50#!で、列強はその2倍です。"
+  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade and 25 more for each 100% of strength past the first, and #negative_value 50#! for consultation and 1 more for every 2 members past the tenth, up to 75. A major power pays twice that, and a great power four times. An organization with several purposes takes the sum.",
+  "ja": "加盟国になります。加盟を続ける限り、議席に[concept_influence]がかかります。防衛は#negative_value 100#!（4か国目以降の加盟国1か国ごとに5追加）、貿易は#negative_value 75#!（最初の100%を超える強度100%ごとに25追加）、協議は#negative_value 50#!（10か国目以降の加盟国2か国ごとに1追加、最大75）です。大国はその2倍、列強は4倍を支払います。複数の目的を持つ機構は、その合計になります。"
  },
  "te_io_kind_1": {
   "en": "Defense",
   "ja": "防衛"
  },
+ "te_io_kind_12": {
+  "en": "Defense and Trade",
+  "ja": "防衛と貿易"
+ },
+ "te_io_kind_123": {
+  "en": "Defense, Trade and Consultation",
+  "ja": "防衛・貿易・協議"
+ },
+ "te_io_kind_13": {
+  "en": "Defense and Consultation",
+  "ja": "防衛と協議"
+ },
  "te_io_kind_2": {
   "en": "Trade",
-  "ja": "取引"
+  "ja": "貿易"
+ },
+ "te_io_kind_23": {
+  "en": "Trade and Consultation",
+  "ja": "貿易と協議"
  },
  "te_io_kind_3": {
   "en": "Consultation",
   "ja": "協議"
  },
+ "te_io_lean_1": {
+  "en": "#positive_value Firmly for#!",
+  "ja": "#positive_value 強く賛成#!"
+ },
+ "te_io_lean_2": {
+  "en": "#positive_value Leans for#!",
+  "ja": "#positive_value 賛成寄り#!"
+ },
+ "te_io_lean_3": {
+  "en": "Undecided",
+  "ja": "未定"
+ },
+ "te_io_lean_4": {
+  "en": "#negative_value Leans against#!",
+  "ja": "#negative_value 反対寄り#!"
+ },
+ "te_io_lean_5": {
+  "en": "#negative_value Firmly against#!",
+  "ja": "#negative_value 強く反対#!"
+ },
+ "te_io_lean_base_admit": {
+  "en": "\\n• Newcomers are welcome: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "ja": "\\n• 新規加盟の歓迎：[ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_base_lift": {
+  "en": "\\n• How long the embargo has stood: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "ja": "\\n• 禁輸が続いている期間：[ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_base_wary": {
+  "en": "\\n• Wariness of such a step: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "ja": "\\n• このような措置への警戒：[ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_cost_admit": {
+  "en": "\\n• Little [concept_influence] left, and a bigger defense takes more: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "ja": "\\n• 残りの[concept_influence]が少なく、防衛の拡大でさらに必要：[ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_cost_charter": {
+  "en": "\\n• What the rule asks of it: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "ja": "\\n• 規則が同国に求める負担：[ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_cost_embargo": {
+  "en": "\\n• Too little [concept_influence] for its half of an [concept_embargo]: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "ja": "\\n• [concept_embargo]の半分を負担する[concept_influence]が不足：[ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_need_charter": {
+  "en": "\\n• What it gets from the organization: [ScriptContainer.GetVariableValue('te_io_l2')|+0]",
+  "ja": "\\n• 機構から得られるもの：[ScriptContainer.GetVariableValue('te_io_l2')|+0]"
+ },
+ "te_io_lean_need_rule": {
+  "en": "\\n• What the new rule does for it: [ScriptContainer.GetVariableValue('te_io_l2')|+0]",
+  "ja": "\\n• 新しい規則が同国にもたらすもの：[ScriptContainer.GetVariableValue('te_io_l2')|+0]"
+ },
+ "te_io_lean_parts": {
+  "en": "\\n\\nHow it leans on the motion: [ScriptContainer.GetVariableValue('te_io_rl')|+0]. 10 or more leans for, -10 or less against.[ScriptContainer.GetCustom('te_io_lean_1_t')][ScriptContainer.GetCustom('te_io_lean_2_t')][ScriptContainer.GetCustom('te_io_lean_3_t')][ScriptContainer.GetCustom('te_io_lean_4_t')][ScriptContainer.GetCustom('te_io_lean_5_t')]",
+  "ja": "\\n\\n動議への傾き：[ScriptContainer.GetVariableValue('te_io_rl')|+0]。10以上は賛成寄り、-10以下は反対寄りです。[ScriptContainer.GetCustom('te_io_lean_1_t')][ScriptContainer.GetCustom('te_io_lean_2_t')][ScriptContainer.GetCustom('te_io_lean_3_t')][ScriptContainer.GetCustom('te_io_lean_4_t')][ScriptContainer.GetCustom('te_io_lean_5_t')]"
+ },
+ "te_io_lean_rel_members": {
+  "en": "\\n• Its relations with the other members: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "ja": "\\n• 他の加盟国との関係：[ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_rel_mover": {
+  "en": "\\n• Its relations with whoever proposed it: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "ja": "\\n• 提案国との関係：[ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_rel_subject": {
+  "en": "\\n• Its relations with [ScriptContainer.MakeScope.Var('te_io_lw').GetCountry.GetNameNoFlag]: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "ja": "\\n• [ScriptContainer.MakeScope.Var('te_io_lw').GetCountry.GetNameNoFlag]との関係：[ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_ties_act": {
+  "en": "\\n• Rivalry, alliance or a shared bloc with that country: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "ja": "\\n• その国とのライバル関係、同盟、共通の勢力ブロック：[ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_admit": {
+  "en": "\\n• War or rivalry with that country, or the organization not being meant for it: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "ja": "\\n• その国との戦争やライバル関係、または機構がその国を対象としていないこと：[ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_embargo": {
+  "en": "\\n• Rivalry, alliance or a shared bloc with that country, or a trade deal an [concept_embargo] would end: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "ja": "\\n• その国とのライバル関係、同盟、共通の勢力ブロック、または[concept_embargo]で終わる貿易上の取り決め：[ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_expel": {
+  "en": "\\n• That country is at war with a member, or stayed out of a call: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "ja": "\\n• その国が加盟国と交戦中、または参戦要請に応じなかったこと：[ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
  "te_io_mod_charter": {
-  "en": "Deeper Charters",
-  "ja": "深化した憲章"
+  "en": "Shared Authority",
+  "ja": "権限の共有"
  },
  "te_io_mod_con": {
   "en": "Standing Consultation",
@@ -44654,6 +45678,18 @@
  "te_io_mod_inf": {
   "en": "Seats in Organizations",
   "ja": "国際機構の議席"
+ },
+ "te_io_mod_peace": {
+  "en": "Pledged to Peace",
+  "ja": "不戦の誓約"
+ },
+ "te_io_mod_tin": {
+  "en": "Tariffs Forgone on Imports",
+  "ja": "輸入関税の放棄"
+ },
+ "te_io_mod_tout": {
+  "en": "Tariffs Forgone on Exports",
+  "ja": "輸出関税の放棄"
  },
  "te_io_mod_trd": {
   "en": "Common Trade",
@@ -44691,13 +45727,53 @@
   "en": "Motion: act against [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
   "ja": "動議：[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]への対抗措置"
  },
+ "te_io_motion_6": {
+  "en": "Motion: change",
+  "ja": "動議：規則の変更"
+ },
+ "te_io_motion_7": {
+  "en": "Motion: embargo [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "ja": "動議：[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]への禁輸"
+ },
+ "te_io_motion_8": {
+  "en": "Motion: lift the embargo on [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "ja": "動議：[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]への禁輸の解除"
+ },
+ "te_io_name_body": {
+  "en": "Body",
+  "ja": "組織の種類"
+ },
+ "te_io_name_form": {
+  "en": "Form",
+  "ja": "形式"
+ },
+ "te_io_name_place": {
+  "en": "Place",
+  "ja": "地域"
+ },
+ "te_io_name_usual": {
+  "en": "By Itself",
+  "ja": "自動命名"
+ },
+ "te_io_name_usual_tt": {
+  "en": "#header By Itself#!\\nThe usual name for what it does and whom it is for.",
+  "ja": "#header 自動命名#!\\n活動内容と対象に応じた通常の名称です。"
+ },
  "te_io_nation_row_tt": {
   "en": "#header $te_io_title$#!\\nHow many this country is a member of. Each membership takes [concept_influence], whatever bloc the country is in.",
   "ja": "#header $te_io_title$#!\\nこの国が加盟している機構の数です。どの勢力ブロックに属していても、加盟ごとに[concept_influence]がかかります。"
  },
+ "te_io_need_door": {
+  "en": "Its rules let countries apply",
+  "ja": "規則により加盟申請ができる"
+ },
  "te_io_need_fit": {
   "en": "The organization would be meant for us too",
   "ja": "機構の対象に我が国も含まれる"
+ },
+ "te_io_need_founder": {
+  "en": "We may bring countries in: only the founder can where it invites, and nobody can where it is closed",
+  "ja": "我が国は国を加えられる（招待制では創設国のみ、閉鎖的な場合はどの国も加えられない）"
  },
  "te_io_need_free": {
   "en": "The members are acting against nobody yet",
@@ -44711,6 +45787,14 @@
   "en": "We have the [concept_influence] for a seat",
   "ja": "議席に必要な[concept_influence]がある"
  },
+ "te_io_need_its_seat": {
+  "en": "The country didn't come in with its overlord",
+  "ja": "この国は宗主国と共に加盟したのではない"
+ },
+ "te_io_need_may_sit": {
+  "en": "Its rule on subjects lets us sit",
+  "ja": "従属国の規則により我が国は参加できる"
+ },
  "te_io_need_member": {
   "en": "We are a member",
   "ja": "加盟国である"
@@ -44718,6 +45802,14 @@
  "te_io_need_members": {
   "en": "At least two countries would join",
   "ja": "少なくとも2か国が参加する"
+ },
+ "te_io_need_no_embargo": {
+  "en": "No [concept_embargo] stands between us and a member[GetPlayer.GetCustom('te_io_eb_t')]",
+  "ja": "我が国と加盟国との間に[concept_embargo]がない[GetPlayer.GetCustom('te_io_eb_t')]"
+ },
+ "te_io_need_no_joint": {
+  "en": "The members embargo nobody together yet",
+  "ja": "加盟国はまだ共同の禁輸を行っていない"
  },
  "te_io_need_other": {
   "en": "The country is not our own",
@@ -44727,9 +45819,25 @@
   "en": "We are not a member",
   "ja": "加盟国ではない"
  },
+ "te_io_need_own_seat": {
+  "en": "We don't sit there with our overlord, which votes, leaves and proposes for us",
+  "ja": "投票、脱退、提案を代行する宗主国と共には、そこに参加していない"
+ },
+ "te_io_need_proposer": {
+  "en": "We may propose: any member can, or only the one with the most [concept_prestige]",
+  "ja": "我が国は提案できる（どの加盟国でも、または[concept_prestige]が最も高い国のみが提案可能）"
+ },
  "te_io_need_settled": {
   "en": "The [concept_influence] for a seat we took in the last three days has been counted",
   "ja": "過去3日以内に獲得した議席の[concept_influence]が反映されている"
+ },
+ "te_io_need_share_more_tech": {
+  "en": "We have [GetTechnology('intergovernmental_organizations').GetName]",
+  "ja": "[GetTechnology('intergovernmental_organizations').GetName]を研究済み"
+ },
+ "te_io_need_share_tech": {
+  "en": "We have [GetTechnology('multilateral_alliances').GetName] or [GetTechnology('international_exchange_standards').GetName]",
+  "ja": "[GetTechnology('multilateral_alliances').GetName]または[GetTechnology('international_exchange_standards').GetName]を研究済み"
  },
  "te_io_need_sovereign": {
   "en": "We conduct our own foreign policy",
@@ -44738,6 +45846,10 @@
  "te_io_need_tech": {
   "en": "We have the technology for this purpose: [GetTechnology('international_exchange_standards').GetName] for trade, [GetTechnology('multilateral_alliances').GetName] for defense and consultation",
   "ja": "この目的に必要な技術を持っている：貿易は[GetTechnology('international_exchange_standards').GetName]、防衛と協議は[GetTechnology('multilateral_alliances').GetName]"
+ },
+ "te_io_need_unbound": {
+  "en": "No organization we are in clashes with this one: where they share a purpose, neither wants to be our only one for it. If it is for defense, we haven't promised $te_neutrality$",
+  "ja": "加盟中の機構がこの機構と競合しない（目的が共通する場合、どちらもその目的の唯一の機構になりたがらない）。防衛目的の場合、$te_neutrality$を約束していない"
  },
  "te_io_need_vote": {
   "en": "A motion waits for our vote",
@@ -44771,6 +45883,82 @@
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
   "ja": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]条約機構"
  },
+ "te_io_nm_111": {
+  "en": "Western European Treaty Organization",
+  "ja": "西ヨーロッパ条約機構"
+ },
+ "te_io_nm_112": {
+  "en": "Central European Treaty Organization",
+  "ja": "中央ヨーロッパ条約機構"
+ },
+ "te_io_nm_113": {
+  "en": "Southern European Treaty Organization",
+  "ja": "南ヨーロッパ条約機構"
+ },
+ "te_io_nm_114": {
+  "en": "Northern European Treaty Organization",
+  "ja": "北ヨーロッパ条約機構"
+ },
+ "te_io_nm_115": {
+  "en": "Balkan Treaty Organization",
+  "ja": "バルカン条約機構"
+ },
+ "te_io_nm_116": {
+  "en": "Eastern European Treaty Organization",
+  "ja": "東ヨーロッパ条約機構"
+ },
+ "te_io_nm_121": {
+  "en": "North American Treaty Organization",
+  "ja": "北アメリカ条約機構"
+ },
+ "te_io_nm_122": {
+  "en": "Central American Treaty Organization",
+  "ja": "中央アメリカ条約機構"
+ },
+ "te_io_nm_123": {
+  "en": "South American Treaty Organization",
+  "ja": "南アメリカ条約機構"
+ },
+ "te_io_nm_131": {
+  "en": "North African Treaty Organization",
+  "ja": "北アフリカ条約機構"
+ },
+ "te_io_nm_132": {
+  "en": "West African Treaty Organization",
+  "ja": "西アフリカ条約機構"
+ },
+ "te_io_nm_133": {
+  "en": "Central African Treaty Organization",
+  "ja": "中央アフリカ条約機構"
+ },
+ "te_io_nm_134": {
+  "en": "East African Treaty Organization",
+  "ja": "東アフリカ条約機構"
+ },
+ "te_io_nm_135": {
+  "en": "Southern African Treaty Organization",
+  "ja": "南部アフリカ条約機構"
+ },
+ "te_io_nm_141": {
+  "en": "Middle Eastern Treaty Organization",
+  "ja": "中東条約機構"
+ },
+ "te_io_nm_142": {
+  "en": "Central Asian Treaty Organization",
+  "ja": "中央アジア条約機構"
+ },
+ "te_io_nm_143": {
+  "en": "South Asian Treaty Organization",
+  "ja": "南アジア条約機構"
+ },
+ "te_io_nm_144": {
+  "en": "East Asian Treaty Organization",
+  "ja": "東アジア条約機構"
+ },
+ "te_io_nm_145": {
+  "en": "Southeast Asian Treaty Organization",
+  "ja": "東南アジア条約機構"
+ },
  "te_io_nm_201": {
   "en": "European Economic Community",
   "ja": "欧州経済共同体"
@@ -44794,6 +45982,82 @@
  "te_io_nm_210": {
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
   "ja": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]貿易連合"
+ },
+ "te_io_nm_211": {
+  "en": "Western European Economic Community",
+  "ja": "西ヨーロッパ経済共同体"
+ },
+ "te_io_nm_212": {
+  "en": "Central European Economic Community",
+  "ja": "中央ヨーロッパ経済共同体"
+ },
+ "te_io_nm_213": {
+  "en": "Southern European Economic Community",
+  "ja": "南ヨーロッパ経済共同体"
+ },
+ "te_io_nm_214": {
+  "en": "Northern European Economic Community",
+  "ja": "北ヨーロッパ経済共同体"
+ },
+ "te_io_nm_215": {
+  "en": "Balkan Economic Community",
+  "ja": "バルカン経済共同体"
+ },
+ "te_io_nm_216": {
+  "en": "Eastern European Economic Community",
+  "ja": "東ヨーロッパ経済共同体"
+ },
+ "te_io_nm_221": {
+  "en": "North American Economic Community",
+  "ja": "北アメリカ経済共同体"
+ },
+ "te_io_nm_222": {
+  "en": "Central American Economic Community",
+  "ja": "中央アメリカ経済共同体"
+ },
+ "te_io_nm_223": {
+  "en": "South American Economic Community",
+  "ja": "南アメリカ経済共同体"
+ },
+ "te_io_nm_231": {
+  "en": "North African Economic Community",
+  "ja": "北アフリカ経済共同体"
+ },
+ "te_io_nm_232": {
+  "en": "West African Economic Community",
+  "ja": "西アフリカ経済共同体"
+ },
+ "te_io_nm_233": {
+  "en": "Central African Economic Community",
+  "ja": "中央アフリカ経済共同体"
+ },
+ "te_io_nm_234": {
+  "en": "East African Economic Community",
+  "ja": "東アフリカ経済共同体"
+ },
+ "te_io_nm_235": {
+  "en": "Southern African Economic Community",
+  "ja": "南部アフリカ経済共同体"
+ },
+ "te_io_nm_241": {
+  "en": "Middle Eastern Economic Community",
+  "ja": "中東経済共同体"
+ },
+ "te_io_nm_242": {
+  "en": "Central Asian Economic Community",
+  "ja": "中央アジア経済共同体"
+ },
+ "te_io_nm_243": {
+  "en": "South Asian Economic Community",
+  "ja": "南アジア経済共同体"
+ },
+ "te_io_nm_244": {
+  "en": "East Asian Economic Community",
+  "ja": "東アジア経済共同体"
+ },
+ "te_io_nm_245": {
+  "en": "Southeast Asian Economic Community",
+  "ja": "東南アジア経済共同体"
  },
  "te_io_nm_301": {
   "en": "European Congress",
@@ -44831,9 +46095,129 @@
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Council",
   "ja": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]評議会"
  },
+ "te_io_nm_311": {
+  "en": "Western European Congress",
+  "ja": "西ヨーロッパ会議"
+ },
+ "te_io_nm_312": {
+  "en": "Central European Congress",
+  "ja": "中央ヨーロッパ会議"
+ },
+ "te_io_nm_313": {
+  "en": "Southern European Congress",
+  "ja": "南ヨーロッパ会議"
+ },
+ "te_io_nm_314": {
+  "en": "Northern European Congress",
+  "ja": "北ヨーロッパ会議"
+ },
+ "te_io_nm_315": {
+  "en": "Balkan Congress",
+  "ja": "バルカン会議"
+ },
+ "te_io_nm_316": {
+  "en": "Eastern European Congress",
+  "ja": "東ヨーロッパ会議"
+ },
+ "te_io_nm_321": {
+  "en": "North American Congress",
+  "ja": "北アメリカ会議"
+ },
+ "te_io_nm_322": {
+  "en": "Central American Congress",
+  "ja": "中央アメリカ会議"
+ },
+ "te_io_nm_323": {
+  "en": "South American Congress",
+  "ja": "南アメリカ会議"
+ },
+ "te_io_nm_331": {
+  "en": "North African Congress",
+  "ja": "北アフリカ会議"
+ },
+ "te_io_nm_332": {
+  "en": "West African Congress",
+  "ja": "西アフリカ会議"
+ },
+ "te_io_nm_333": {
+  "en": "Central African Congress",
+  "ja": "中央アフリカ会議"
+ },
+ "te_io_nm_334": {
+  "en": "East African Congress",
+  "ja": "東アフリカ会議"
+ },
+ "te_io_nm_335": {
+  "en": "Southern African Congress",
+  "ja": "南部アフリカ会議"
+ },
+ "te_io_nm_341": {
+  "en": "Middle Eastern Congress",
+  "ja": "中東会議"
+ },
+ "te_io_nm_342": {
+  "en": "Central Asian Congress",
+  "ja": "中央アジア会議"
+ },
+ "te_io_nm_343": {
+  "en": "South Asian Congress",
+  "ja": "南アジア会議"
+ },
+ "te_io_nm_344": {
+  "en": "East Asian Congress",
+  "ja": "東アジア会議"
+ },
+ "te_io_nm_345": {
+  "en": "Southeast Asian Congress",
+  "ja": "東南アジア会議"
+ },
+ "te_io_nm_901": {
+  "en": "NATO",
+  "ja": "NATO"
+ },
+ "te_io_nm_902": {
+  "en": "CSTO",
+  "ja": "CSTO"
+ },
+ "te_io_nm_903": {
+  "en": "ASEAN",
+  "ja": "ASEAN"
+ },
+ "te_io_nm_904": {
+  "en": "African Union",
+  "ja": "アフリカ連合"
+ },
+ "te_io_nm_905": {
+  "en": "BRICS",
+  "ja": "BRICS"
+ },
+ "te_io_nm_906": {
+  "en": "Gulf Cooperation Council",
+  "ja": "湾岸協力会議"
+ },
+ "te_io_nm_907": {
+  "en": "Alliance of Sahel States",
+  "ja": "サヘル諸国同盟"
+ },
+ "te_io_nq_1": {
+  "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
+  "ja": "[ScriptContainer.GetCustom('te_io_adj_t')][ScriptContainer.GetCustom('te_io_body_t')]"
+ },
+ "te_io_nq_3": {
+  "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_word_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
+  "ja": "[ScriptContainer.GetCustom('te_io_adj_t')][ScriptContainer.GetCustom('te_io_word_t')][ScriptContainer.GetCustom('te_io_body_t')]"
+ },
+ "te_io_nq_2": {
+  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_of_t')]",
+  "ja": "[ScriptContainer.GetCustom('te_io_of_t')]の[ScriptContainer.GetCustom('te_io_body_t')]"
+ },
+ "te_io_nq_4": {
+  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_states_t')] States",
+  "ja": "[ScriptContainer.GetCustom('te_io_states_t')]諸国の[ScriptContainer.GetCustom('te_io_body_t')]"
+ },
  "te_io_offers_1": {
-  "en": "Members' units defend better, and when one is attacked the others are asked to stand with it.",
-  "ja": "加盟国の部隊は防御力が高まり、一国が攻撃されると他の加盟国は共に立つことを求められます。"
+  "en": "Members train together, so their units train and gain experience faster, and when one is attacked the others are asked to stand with it.",
+  "ja": "加盟国は合同で訓練するため、部隊の訓練と経験の獲得が速くなり、1か国が攻撃されると他の加盟国は共に立つことを求められます。"
  },
  "te_io_offers_2": {
   "en": "Members trade at an advantage, a larger one the more of the world's economy they make up.",
@@ -44848,32 +46232,84 @@
   "ja": "#header $te_io_title$#!\\n防衛、貿易、協議のための世界の機構です。加盟、投票、設立ができます。"
  },
  "te_io_page_acts": {
-  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_t')]",
-  "ja": "[ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName]に対する対抗措置はあと#v [ScriptContainer.GetVariableValue('te_io_am')|0]#!か月続きます。[ScriptContainer.GetCustom('te_io_acts_t')]"
+  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_1_t')][ScriptContainer.GetCustom('te_io_acts_2_t')][ScriptContainer.GetCustom('te_io_acts_3_t')]",
+  "ja": "[ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName]に対する対抗措置はあと#v [ScriptContainer.GetVariableValue('te_io_am')|0]#!か月続きます。[ScriptContainer.GetCustom('te_io_acts_1_t')][ScriptContainer.GetCustom('te_io_acts_2_t')][ScriptContainer.GetCustom('te_io_acts_3_t')]"
+ },
+ "te_io_page_embargo": {
+  "en": "An [concept_embargo] stands between us and #v [GetPlayer.MakeScope.Var('te_io_ec').GetValue|0]#! of the members:",
+  "ja": "我が国と加盟国のうち#v [GetPlayer.MakeScope.Var('te_io_ec').GetValue|0]#!か国との間に[concept_embargo]があります："
+ },
+ "te_io_page_embargo_tt": {
+  "en": "#header [concept_embargo]#!\\nLaid by us or by them. A country can't join while an embargo stands between it and a member.",
+  "ja": "#header [concept_embargo]#!\\n我が国または相手が科したものです。加盟国との間に禁輸がある国は加盟できません。"
  },
  "te_io_page_gives_tt": {
-  "en": "#header What It Gives#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\nA country in several organizations for the same purpose has only the best one's bonus. A seat takes #negative_value 100#! [concept_influence] for defense and 5 more for each member past the third, #negative_value 75#! for trade and #negative_value 50#! for consultation, twice that from a great power.",
-  "ja": "#header 得られるもの#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\n同じ目的の機構に複数加盟している国は、最も良いボーナスだけを受けます。議席には[concept_influence]がかかります。防衛は#negative_value 100#!（4か国目以降の加盟国1か国ごとに5追加）、貿易は#negative_value 75#!、協議は#negative_value 50#!で、列強はその2倍です。"
+  "en": "#header What It Gives#!\\nA country in several organizations for the same purpose has only the best one's bonus. [ScriptContainer.GetCustom('te_io_seat_t')]",
+  "ja": "#header 得られるもの#!\\n同じ目的の機構に複数加盟している国は、最も良いボーナスだけを受けます。[ScriptContainer.GetCustom('te_io_seat_t')]"
+ },
+ "te_io_page_joint": {
+  "en": "Embargo on [ScriptContainer.MakeScope.Var('te_io_jt').GetCountry.GetNameNoFlag] for #v [ScriptContainer.GetVariableValue('te_io_jm')|0]#! months, kept up by #v [ScriptContainer.MakeScope.ScriptValue('te_io_joint_count')|0]#! members.",
+  "ja": "[ScriptContainer.MakeScope.Var('te_io_jt').GetCountry.GetNameNoFlag]への禁輸は#v [ScriptContainer.GetVariableValue('te_io_jm')|0]#!か月続いており、#v [ScriptContainer.MakeScope.ScriptValue('te_io_joint_count')|0]#!か国の加盟国が維持しています。"
+ },
+ "te_io_page_joint_tt": {
+  "en": "#header Their Embargo#!\\nEach member that voted for it keeps up an [concept_embargo], and its seat takes less [concept_influence] by half of what that costs. For us that is #positive_value [GetPlayer.MakeScope.ScriptValue('te_io_joint_cover')|0]#!. A member that drops its embargo loses #negative_value 10#! relations with each that keeps it up. The members can vote to lift it, and the longer it has stood the readier they are.",
+  "ja": "#header 共同の禁輸#!\\n賛成した各加盟国は[concept_embargo]を維持し、その議席にかかる[concept_influence]は禁輸の費用の半分だけ減ります。我が国の場合は#positive_value [GetPlayer.MakeScope.ScriptValue('te_io_joint_cover')|0]#!です。禁輸をやめる加盟国は、維持している各国との関係が#negative_value 10#!下がります。加盟国は投票で解除でき、禁輸が長く続くほど解除に前向きになります。"
+ },
+ "te_io_page_lean": {
+  "en": "How they lean: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "ja": "各国の傾向：賛成#v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!、反対#v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!、未定#v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!。[ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_page_lean_tt": {
+  "en": "#header How They Lean#!\\nVotes cast count as cast, and members ruled by players count as undecided. The other members vote in the motion's last month. Until then their minds can change with their relations, wars and finances. Hover a member to see what moves it.",
+  "ja": "#header 各国の傾向#!\\n投じられた票はそのまま数え、プレイヤーが統治する加盟国は未定として数えます。他の加盟国は動議の最後の月に投票します。それまでは、関係、戦争、財政に応じて考えが変わることがあります。加盟国にカーソルを合わせると、何が影響しているかを確認できます。"
  },
  "te_io_page_line": {
-  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp].",
-  "ja": "[ScriptContainer.GetCustom('te_io_kind_t')]、対象は[ScriptContainer.GetCustom('te_io_for_t')]。[ScriptContainer.GetVariableValue('te_io_y0')|0]年に[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]が設立。加盟[ScriptContainer.GetVariableValue('te_io_n')|0]か国で世界の[concept_gdp]の[ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]%を占めます。"
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp]. [ScriptContainer.GetCustom('te_io_with_t')]",
+  "ja": "[ScriptContainer.GetCustom('te_io_kind_t')]（対象：[ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$）。[ScriptContainer.GetVariableValue('te_io_y0')|0]年に[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]が設立。加盟[ScriptContainer.GetVariableValue('te_io_n')|0]か国で世界の[concept_gdp]の[ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]%を占めます。[ScriptContainer.GetCustom('te_io_with_t')]"
+ },
+ "te_io_page_motion_rule": {
+  "en": "[ScriptContainer.GetCustom('te_io_motion_t')][ScriptContainer.GetCustom('te_io_rule_t')]. Now: #v [ScriptContainer.GetCustom('te_io_was_t')]#!.[ScriptContainer.GetCustom('te_io_gain_t')]",
+  "ja": "[ScriptContainer.GetCustom('te_io_motion_t')][ScriptContainer.GetCustom('te_io_rule_t')]。現在：#v [ScriptContainer.GetCustom('te_io_was_t')]#!。[ScriptContainer.GetCustom('te_io_gain_t')]"
+ },
+ "te_io_page_strength": {
+  "en": "Strength: #v [ScriptContainer.MakeScope.ScriptValue('te_io_show_strength')|0]%#!. [ScriptContainer.GetCustom('te_io_binds_t')]",
+  "ja": "強度：#v [ScriptContainer.MakeScope.ScriptValue('te_io_show_strength')|0]%#!。[ScriptContainer.GetCustom('te_io_binds_t')]"
+ },
+ "te_io_page_strength_tt": {
+  "en": "#header Strength#!\\nThe rules set it, from 50% to 300%, and the bonuses grow with it. Rules that bind the members tighter add to it. Each choice of a rule says how much. For trade, a stronger organization's seat also costs more.[ScriptContainer.GetCustom('te_io_hold_t')]",
+  "ja": "#header 強度#!\\n規則によって50%から300%の範囲で定まり、ボーナスもそれに応じて増えます。加盟国をより強く縛る規則は強度を高めます。規則の各選択肢にその値が示されます。貿易では、強い機構ほど議席の費用も高くなります。[ScriptContainer.GetCustom('te_io_hold_t')]"
  },
  "te_io_page_votes": {
-  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
-  "ja": "賛成：#v [ScriptContainer.GetVariableValue('te_io_y')|0]#!　反対：#v [ScriptContainer.GetVariableValue('te_io_x')|0]#!　残り月数：#v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
+  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   For needed so far: #v [ScriptContainer.GetCustom('te_io_needed_t')]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
+  "ja": "賛成：#v [ScriptContainer.GetVariableValue('te_io_y')|0]#!　反対：#v [ScriptContainer.GetVariableValue('te_io_x')|0]#!　現時点で必要な賛成：#v [ScriptContainer.GetCustom('te_io_needed_t')]#!　残り月数：#v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
  },
  "te_io_page_votes_tt": {
-  "en": "#header The Vote#!\\nEach member has one vote. Admitting a country and loosening the charter take more votes for than against. Deepening the charter, expelling a member and acting against a country take two votes for each one against.",
-  "ja": "#header 投票#!\\n各加盟国は1票を持ちます。加盟の承認と憲章の緩和には、賛成が反対を上回る必要があります。憲章の深化、加盟国の除名、国への対抗措置には、反対1票につき賛成2票が必要です。"
+  "en": "#header The Vote#!\\nThe rules say what each member's vote weighs and how many a motion needs. Only votes cast count: a member that doesn't vote is on neither side. So the votes for needed start low and grow with each vote against.",
+  "ja": "#header 投票#!\\n各加盟国の票の重みと、動議に必要な票数は規則で定まります。数えるのは投じられた票だけで、投票しない加盟国はどちらの側にも入りません。そのため、必要な賛成票は最初は少なく、反対票が増えるごとに多くなります。"
+ },
+ "te_io_past_carried": {
+  "en": "#positive_value Carried#!",
+  "ja": "#positive_value 可決#!"
+ },
+ "te_io_past_failed": {
+  "en": "#negative_value Failed#!",
+  "ja": "#negative_value 否決#!"
+ },
+ "te_io_past_result": {
+  "en": "[ScriptContainer.GetCustom('te_io_past_t')], [ScriptContainer.GetVariableValue('te_io_y')|0] to [ScriptContainer.GetVariableValue('te_io_x')|0]",
+  "ja": "[ScriptContainer.GetCustom('te_io_past_t')]、賛成[ScriptContainer.GetVariableValue('te_io_y')|0]・反対[ScriptContainer.GetVariableValue('te_io_x')|0]"
+ },
+ "te_io_past_tt": {
+  "en": "#header Past Motions#!\\nThe last five the members settled, and the flags of those who voted against. A country remembers a vote about itself: its relations improve by #positive_value 5#! with each member that voted its way, and fall by #negative_value 5#! with each that didn't.",
+  "ja": "#header 過去の動議#!\\n加盟国が決着させた直近5件と、反対票を投じた国の旗です。国は自国に関する投票を覚えています。自国に有利に投票した各加盟国との関係は#positive_value 5#!改善し、そうしなかった各国との関係は#negative_value 5#!下がります。"
  },
  "te_io_pick_for_1": {
   "en": "Our Part of the World",
   "ja": "我が地域"
  },
  "te_io_pick_for_1_tt": {
-  "en": "#header Our Part of the World#!\\nCountries whose capital is on the same continent as ours. The Americas count as one.",
-  "ja": "#header 我が地域#!\\n首都が我が国と同じ大陸にある国々。南北アメリカは1つの大陸とみなします。"
+  "en": "#header Our Part of the World#!\\nCountries whose capital is on our continent, or on any other we add below. The Americas count as one.",
+  "ja": "#header 我が地域#!\\n首都が我が国の大陸にあるか、下で追加する他の大陸にある国々です。南北アメリカは1つの大陸とみなします。"
  },
  "te_io_pick_for_2": {
   "en": "Our Heritage",
@@ -44919,25 +46355,737 @@
   "en": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\nA seat takes #negative_value 50#! [concept_influence], and twice that from a great power.",
   "ja": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\n議席には#negative_value 50#!の[concept_influence]が必要で、列強からはその2倍が必要です。"
  },
+ "te_io_pick_region_1": {
+  "en": "Europe",
+  "ja": "ヨーロッパ"
+ },
+ "te_io_pick_region_11": {
+  "en": "Western Europe",
+  "ja": "西ヨーロッパ"
+ },
+ "te_io_pick_region_11_tt": {
+  "en": "#header $te_io_pick_region_11$#!\\nBritain, Ireland, northern France, the Low Countries and the Rhineland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_11$#!\\nブリテン、アイルランド、北フランス、低地諸国、ラインラント。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_12": {
+  "en": "Central Europe",
+  "ja": "中央ヨーロッパ"
+ },
+ "te_io_pick_region_12_tt": {
+  "en": "#header $te_io_pick_region_12$#!\\nGermany east of the Rhine, Austria, Bohemia and Switzerland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_12$#!\\nライン川以東のドイツ、オーストリア、ボヘミア、スイス。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_13": {
+  "en": "Southern Europe",
+  "ja": "南ヨーロッパ"
+ },
+ "te_io_pick_region_13_tt": {
+  "en": "#header $te_io_pick_region_13$#!\\nIberia, Italy and southern France. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_13$#!\\nイベリア、イタリア、南フランス。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_14": {
+  "en": "Northern Europe",
+  "ja": "北ヨーロッパ"
+ },
+ "te_io_pick_region_14_tt": {
+  "en": "#header $te_io_pick_region_14$#!\\nScandinavia, Finland, Iceland and Greenland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_14$#!\\nスカンディナヴィア、フィンランド、アイスランド、グリーンランド。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_15": {
+  "en": "The Balkans",
+  "ja": "バルカン半島"
+ },
+ "te_io_pick_region_15_tt": {
+  "en": "#header $te_io_pick_region_15$#!\\nGreece, Serbia, Bulgaria, Romania and Hungary, with their neighbors and Constantinople. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_15$#!\\nギリシャ、セルビア、ブルガリア、ルーマニア、ハンガリーと、その周辺国およびコンスタンティノープル。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_16": {
+  "en": "Eastern Europe",
+  "ja": "東ヨーロッパ"
+ },
+ "te_io_pick_region_16_tt": {
+  "en": "#header $te_io_pick_region_16$#!\\nPoland, the Baltic coast, Ukraine and Russia west of Siberia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_16$#!\\nポーランド、バルト海沿岸、ウクライナ、シベリア以西のロシア。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_1_tt": {
+  "en": "#header $te_io_pick_region_1$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "ja": "#header $te_io_pick_region_1$#!\\nこの地域に首都を持つ国を対象にするかを選びます。全域を対象にします。一部に絞る場合は、その部分を押してください。自国の大陸は、自国が属する部分に絞れます。"
+ },
+ "te_io_pick_region_2": {
+  "en": "The Americas",
+  "ja": "南北アメリカ"
+ },
+ "te_io_pick_region_21": {
+  "en": "North America",
+  "ja": "北アメリカ"
+ },
+ "te_io_pick_region_21_tt": {
+  "en": "#header $te_io_pick_region_21$#!\\nCanada and the United States. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_21$#!\\nカナダとアメリカ合衆国。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_22": {
+  "en": "Central America",
+  "ja": "中央アメリカ"
+ },
+ "te_io_pick_region_22_tt": {
+  "en": "#header $te_io_pick_region_22$#!\\nMexico, Central America and the Caribbean. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_22$#!\\nメキシコ、中央アメリカ、カリブ海。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_23": {
+  "en": "South America",
+  "ja": "南アメリカ"
+ },
+ "te_io_pick_region_23_tt": {
+  "en": "#header $te_io_pick_region_23$#!\\nEverything from Colombia to Patagonia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_23$#!\\nコロンビアからパタゴニアまでの全域。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_2_tt": {
+  "en": "#header $te_io_pick_region_2$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "ja": "#header $te_io_pick_region_2$#!\\nこの地域に首都を持つ国を対象にするかを選びます。全域を対象にします。一部に絞る場合は、その部分を押してください。自国の大陸は、自国が属する部分に絞れます。"
+ },
+ "te_io_pick_region_3": {
+  "en": "Africa",
+  "ja": "アフリカ"
+ },
+ "te_io_pick_region_31": {
+  "en": "North Africa",
+  "ja": "北アフリカ"
+ },
+ "te_io_pick_region_31_tt": {
+  "en": "#header $te_io_pick_region_31$#!\\nEgypt, Sudan and the coast west to Morocco, with the Sahara. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_31$#!\\nエジプト、スーダン、モロッコまでの西の沿岸とサハラ。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_32": {
+  "en": "West Africa",
+  "ja": "西アフリカ"
+ },
+ "te_io_pick_region_32_tt": {
+  "en": "#header $te_io_pick_region_32$#!\\nSenegal to Nigeria, with Mali and Niger. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_32$#!\\nセネガルからナイジェリアまでと、マリ、ニジェール。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_33": {
+  "en": "Central Africa",
+  "ja": "中央アフリカ"
+ },
+ "te_io_pick_region_33_tt": {
+  "en": "#header $te_io_pick_region_33$#!\\nThe Congo, Angola, Cameroon and Chad. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_33$#!\\nコンゴ、アンゴラ、カメルーン、チャド。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_34": {
+  "en": "East Africa",
+  "ja": "東アフリカ"
+ },
+ "te_io_pick_region_34_tt": {
+  "en": "#header $te_io_pick_region_34$#!\\nEthiopia and Somaliland to Mozambique, with Zambia and Madagascar. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_34$#!\\nエチオピアとソマリランドからモザンビークまでと、ザンビア、マダガスカル。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_35": {
+  "en": "Southern Africa",
+  "ja": "南部アフリカ"
+ },
+ "te_io_pick_region_35_tt": {
+  "en": "#header $te_io_pick_region_35$#!\\nSouth Africa, Namibia and Botswana. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_35$#!\\n南アフリカ、ナミビア、ボツワナ。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_3_tt": {
+  "en": "#header $te_io_pick_region_3$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "ja": "#header $te_io_pick_region_3$#!\\nこの地域に首都を持つ国を対象にするかを選びます。全域を対象にします。一部に絞る場合は、その部分を押してください。自国の大陸は、自国が属する部分に絞れます。"
+ },
+ "te_io_pick_region_4": {
+  "en": "Asia",
+  "ja": "アジア"
+ },
+ "te_io_pick_region_41": {
+  "en": "The Middle East",
+  "ja": "中東"
+ },
+ "te_io_pick_region_41_tt": {
+  "en": "#header $te_io_pick_region_41$#!\\nAnatolia, Arabia, Mesopotamia, Persia and the Caucasus. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_41$#!\\nアナトリア、アラビア、メソポタミア、ペルシア、コーカサス。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_42": {
+  "en": "Central Asia",
+  "ja": "中央アジア"
+ },
+ "te_io_pick_region_42_tt": {
+  "en": "#header $te_io_pick_region_42$#!\\nTurkestan, Afghanistan and Siberia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_42$#!\\nトルキスタン、アフガニスタン、シベリア。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_43": {
+  "en": "South Asia",
+  "ja": "南アジア"
+ },
+ "te_io_pick_region_43_tt": {
+  "en": "#header $te_io_pick_region_43$#!\\nIndia, Ceylon, Nepal and Baluchistan. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_43$#!\\nインド、セイロン、ネパール、バルチスタン。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_44": {
+  "en": "East Asia",
+  "ja": "東アジア"
+ },
+ "te_io_pick_region_44_tt": {
+  "en": "#header $te_io_pick_region_44$#!\\nChina, Mongolia, Tibet, Korea and Japan. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_44$#!\\n中国、モンゴル、チベット、朝鮮、日本。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_45": {
+  "en": "Southeast Asia",
+  "ja": "東南アジア"
+ },
+ "te_io_pick_region_45_tt": {
+  "en": "#header $te_io_pick_region_45$#!\\nBurma to Indochina, the East Indies and the Philippines. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ja": "#header $te_io_pick_region_45$#!\\nビルマからインドシナまで、東インド諸島、フィリピン。この地域に首都を持つ国を対象にするかを選びます。大陸全体を選んでいる場合は、この部分に絞ります。自国が属する部分は常に含まれます。"
+ },
+ "te_io_pick_region_4_tt": {
+  "en": "#header $te_io_pick_region_4$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "ja": "#header $te_io_pick_region_4$#!\\nこの地域に首都を持つ国を対象にするかを選びます。全域を対象にします。一部に絞る場合は、その部分を押してください。自国の大陸は、自国が属する部分に絞れます。"
+ },
+ "te_io_pick_region_5": {
+  "en": "Oceania",
+  "ja": "オセアニア"
+ },
+ "te_io_pick_region_5_tt": {
+  "en": "#header $te_io_pick_region_5$#!\\nWhether it is for countries whose capital is there.",
+  "ja": "#header $te_io_pick_region_5$#!\\nこの地域に首都を持つ国を対象にするかを選びます。"
+ },
+ "te_io_place_1": {
+  "en": "Our Country",
+  "ja": "我が国"
+ },
+ "te_io_place_2": {
+  "en": "Our Capital",
+  "ja": "我が国の首都"
+ },
+ "te_io_place_3": {
+  "en": "Our Region",
+  "ja": "我が地域"
+ },
+ "te_io_place_4": {
+  "en": "Our Culture",
+  "ja": "我が国の文化"
+ },
+ "te_io_place_5": {
+  "en": "The World",
+  "ja": "世界"
+ },
+ "te_io_prop_line": {
+  "en": "Proposed: #v [ScriptContainer.GetCustom('te_io_prop_t')]#!",
+  "ja": "提案名：#v [ScriptContainer.GetCustom('te_io_prop_t')]#!"
+ },
  "te_io_refuse_bound_tt": {
-  "en": "The charter binds us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
-  "ja": "憲章は我が国を拘束しています。[SCOPE.sCountry('te_io_target').GetName]との関係が#negative_value 25#!悪化し、5年間[concept_prestige]が#negative_value -10%#!となります。"
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
+  "ja": "規則は我が国を拘束しています。[SCOPE.sCountry('te_io_target').GetName]との関係が#negative_value 25#!悪化し、5年間[concept_prestige]が#negative_value -10%#!となります。"
+ },
+ "te_io_refuse_free_tt": {
+  "en": "The rules leave the choice to us, and it costs nothing.",
+  "ja": "規則は判断を我が国に委ねており、代償はありません。"
+ },
+ "te_io_refuse_much_tt": {
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!.",
+  "ja": "規則は我が国を拘束しています。[SCOPE.sCountry('te_io_target').GetName]との関係が#negative_value 25#!悪化します。"
  },
  "te_io_refuse_tt": {
   "en": "Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 5#!.",
   "ja": "[SCOPE.sCountry('te_io_target').GetName]との関係が#negative_value 5#!悪化します。"
+ },
+ "te_io_refuse_vote_tt": {
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, we have #negative_value -10%#! [concept_prestige] for five years, and the members vote on expelling us.",
+  "ja": "規則は我が国を拘束しています。[SCOPE.sCountry('te_io_target').GetName]との関係が#negative_value 25#!悪化し、5年間[concept_prestige]が#negative_value -10%#!となり、加盟国が我が国の追放を投票します。"
+ },
+ "te_io_region_1": {
+  "en": " Europe",
+  "ja": "ヨーロッパ"
+ },
+ "te_io_region_11": {
+  "en": " Western Europe",
+  "ja": "西ヨーロッパ"
+ },
+ "te_io_region_11_and": {
+  "en": " and Western Europe",
+  "ja": "と西ヨーロッパ"
+ },
+ "te_io_region_11_more": {
+  "en": ", Western Europe",
+  "ja": "、西ヨーロッパ"
+ },
+ "te_io_region_12": {
+  "en": " Central Europe",
+  "ja": "中央ヨーロッパ"
+ },
+ "te_io_region_12_and": {
+  "en": " and Central Europe",
+  "ja": "と中央ヨーロッパ"
+ },
+ "te_io_region_12_more": {
+  "en": ", Central Europe",
+  "ja": "、中央ヨーロッパ"
+ },
+ "te_io_region_13": {
+  "en": " Southern Europe",
+  "ja": "南ヨーロッパ"
+ },
+ "te_io_region_13_and": {
+  "en": " and Southern Europe",
+  "ja": "と南ヨーロッパ"
+ },
+ "te_io_region_13_more": {
+  "en": ", Southern Europe",
+  "ja": "、南ヨーロッパ"
+ },
+ "te_io_region_14": {
+  "en": " Northern Europe",
+  "ja": "北ヨーロッパ"
+ },
+ "te_io_region_14_and": {
+  "en": " and Northern Europe",
+  "ja": "と北ヨーロッパ"
+ },
+ "te_io_region_14_more": {
+  "en": ", Northern Europe",
+  "ja": "、北ヨーロッパ"
+ },
+ "te_io_region_15": {
+  "en": " the Balkans",
+  "ja": "バルカン"
+ },
+ "te_io_region_15_and": {
+  "en": " and the Balkans",
+  "ja": "とバルカン"
+ },
+ "te_io_region_15_more": {
+  "en": ", the Balkans",
+  "ja": "、バルカン"
+ },
+ "te_io_region_16": {
+  "en": " Eastern Europe",
+  "ja": "東ヨーロッパ"
+ },
+ "te_io_region_16_and": {
+  "en": " and Eastern Europe",
+  "ja": "と東ヨーロッパ"
+ },
+ "te_io_region_16_more": {
+  "en": ", Eastern Europe",
+  "ja": "、東ヨーロッパ"
+ },
+ "te_io_region_2": {
+  "en": " the Americas",
+  "ja": "南北アメリカ"
+ },
+ "te_io_region_21": {
+  "en": " North America",
+  "ja": "北アメリカ"
+ },
+ "te_io_region_21_and": {
+  "en": " and North America",
+  "ja": "と北アメリカ"
+ },
+ "te_io_region_21_more": {
+  "en": ", North America",
+  "ja": "、北アメリカ"
+ },
+ "te_io_region_22": {
+  "en": " Central America",
+  "ja": "中央アメリカ"
+ },
+ "te_io_region_22_and": {
+  "en": " and Central America",
+  "ja": "と中央アメリカ"
+ },
+ "te_io_region_22_more": {
+  "en": ", Central America",
+  "ja": "、中央アメリカ"
+ },
+ "te_io_region_23": {
+  "en": " South America",
+  "ja": "南アメリカ"
+ },
+ "te_io_region_23_and": {
+  "en": " and South America",
+  "ja": "と南アメリカ"
+ },
+ "te_io_region_23_more": {
+  "en": ", South America",
+  "ja": "、南アメリカ"
+ },
+ "te_io_region_2_and": {
+  "en": " and the Americas",
+  "ja": "と南北アメリカ"
+ },
+ "te_io_region_2_more": {
+  "en": ", the Americas",
+  "ja": "、南北アメリカ"
+ },
+ "te_io_region_3": {
+  "en": " Africa",
+  "ja": "アフリカ"
+ },
+ "te_io_region_31": {
+  "en": " North Africa",
+  "ja": "北アフリカ"
+ },
+ "te_io_region_31_and": {
+  "en": " and North Africa",
+  "ja": "と北アフリカ"
+ },
+ "te_io_region_31_more": {
+  "en": ", North Africa",
+  "ja": "、北アフリカ"
+ },
+ "te_io_region_32": {
+  "en": " West Africa",
+  "ja": "西アフリカ"
+ },
+ "te_io_region_32_and": {
+  "en": " and West Africa",
+  "ja": "と西アフリカ"
+ },
+ "te_io_region_32_more": {
+  "en": ", West Africa",
+  "ja": "、西アフリカ"
+ },
+ "te_io_region_33": {
+  "en": " Central Africa",
+  "ja": "中央アフリカ"
+ },
+ "te_io_region_33_and": {
+  "en": " and Central Africa",
+  "ja": "と中央アフリカ"
+ },
+ "te_io_region_33_more": {
+  "en": ", Central Africa",
+  "ja": "、中央アフリカ"
+ },
+ "te_io_region_34": {
+  "en": " East Africa",
+  "ja": "東アフリカ"
+ },
+ "te_io_region_34_and": {
+  "en": " and East Africa",
+  "ja": "と東アフリカ"
+ },
+ "te_io_region_34_more": {
+  "en": ", East Africa",
+  "ja": "、東アフリカ"
+ },
+ "te_io_region_35": {
+  "en": " Southern Africa",
+  "ja": "南部アフリカ"
+ },
+ "te_io_region_35_and": {
+  "en": " and Southern Africa",
+  "ja": "と南部アフリカ"
+ },
+ "te_io_region_35_more": {
+  "en": ", Southern Africa",
+  "ja": "、南部アフリカ"
+ },
+ "te_io_region_3_and": {
+  "en": " and Africa",
+  "ja": "とアフリカ"
+ },
+ "te_io_region_3_more": {
+  "en": ", Africa",
+  "ja": "、アフリカ"
+ },
+ "te_io_region_4": {
+  "en": " Asia",
+  "ja": "アジア"
+ },
+ "te_io_region_41": {
+  "en": " the Middle East",
+  "ja": "中東"
+ },
+ "te_io_region_41_and": {
+  "en": " and the Middle East",
+  "ja": "と中東"
+ },
+ "te_io_region_41_more": {
+  "en": ", the Middle East",
+  "ja": "、中東"
+ },
+ "te_io_region_42": {
+  "en": " Central Asia",
+  "ja": "中央アジア"
+ },
+ "te_io_region_42_and": {
+  "en": " and Central Asia",
+  "ja": "と中央アジア"
+ },
+ "te_io_region_42_more": {
+  "en": ", Central Asia",
+  "ja": "、中央アジア"
+ },
+ "te_io_region_43": {
+  "en": " South Asia",
+  "ja": "南アジア"
+ },
+ "te_io_region_43_and": {
+  "en": " and South Asia",
+  "ja": "と南アジア"
+ },
+ "te_io_region_43_more": {
+  "en": ", South Asia",
+  "ja": "、南アジア"
+ },
+ "te_io_region_44": {
+  "en": " East Asia",
+  "ja": "東アジア"
+ },
+ "te_io_region_44_and": {
+  "en": " and East Asia",
+  "ja": "と東アジア"
+ },
+ "te_io_region_44_more": {
+  "en": ", East Asia",
+  "ja": "、東アジア"
+ },
+ "te_io_region_45": {
+  "en": " Southeast Asia",
+  "ja": "東南アジア"
+ },
+ "te_io_region_45_and": {
+  "en": " and Southeast Asia",
+  "ja": "と東南アジア"
+ },
+ "te_io_region_45_more": {
+  "en": ", Southeast Asia",
+  "ja": "、東南アジア"
+ },
+ "te_io_region_4_and": {
+  "en": " and Asia",
+  "ja": "とアジア"
+ },
+ "te_io_region_4_more": {
+  "en": ", Asia",
+  "ja": "、アジア"
+ },
+ "te_io_region_5": {
+  "en": " Oceania",
+  "ja": "オセアニア"
+ },
+ "te_io_region_5_and": {
+  "en": " and Oceania",
+  "ja": "とオセアニア"
+ },
+ "te_io_region_adj_1": {
+  "en": "European",
+  "ja": "ヨーロッパ"
+ },
+ "te_io_region_adj_11": {
+  "en": "Western European",
+  "ja": "西ヨーロッパ"
+ },
+ "te_io_region_adj_12": {
+  "en": "Central European",
+  "ja": "中央ヨーロッパ"
+ },
+ "te_io_region_adj_13": {
+  "en": "Southern European",
+  "ja": "南ヨーロッパ"
+ },
+ "te_io_region_adj_14": {
+  "en": "Northern European",
+  "ja": "北ヨーロッパ"
+ },
+ "te_io_region_adj_15": {
+  "en": "Balkan",
+  "ja": "バルカン"
+ },
+ "te_io_region_adj_16": {
+  "en": "Eastern European",
+  "ja": "東ヨーロッパ"
+ },
+ "te_io_region_adj_2": {
+  "en": "American",
+  "ja": "南北アメリカ"
+ },
+ "te_io_region_adj_21": {
+  "en": "North American",
+  "ja": "北アメリカ"
+ },
+ "te_io_region_adj_22": {
+  "en": "Central American",
+  "ja": "中央アメリカ"
+ },
+ "te_io_region_adj_23": {
+  "en": "South American",
+  "ja": "南アメリカ"
+ },
+ "te_io_region_adj_3": {
+  "en": "African",
+  "ja": "アフリカ"
+ },
+ "te_io_region_adj_31": {
+  "en": "North African",
+  "ja": "北アフリカ"
+ },
+ "te_io_region_adj_32": {
+  "en": "West African",
+  "ja": "西アフリカ"
+ },
+ "te_io_region_adj_33": {
+  "en": "Central African",
+  "ja": "中央アフリカ"
+ },
+ "te_io_region_adj_34": {
+  "en": "East African",
+  "ja": "東アフリカ"
+ },
+ "te_io_region_adj_35": {
+  "en": "Southern African",
+  "ja": "南部アフリカ"
+ },
+ "te_io_region_adj_4": {
+  "en": "Asian",
+  "ja": "アジア"
+ },
+ "te_io_region_adj_41": {
+  "en": "Middle Eastern",
+  "ja": "中東"
+ },
+ "te_io_region_adj_42": {
+  "en": "Central Asian",
+  "ja": "中央アジア"
+ },
+ "te_io_region_adj_43": {
+  "en": "South Asian",
+  "ja": "南アジア"
+ },
+ "te_io_region_adj_44": {
+  "en": "East Asian",
+  "ja": "東アジア"
+ },
+ "te_io_region_adj_45": {
+  "en": "Southeast Asian",
+  "ja": "東南アジア"
+ },
+ "te_io_region_adj_5": {
+  "en": "Pacific",
+  "ja": "太平洋"
+ },
+ "te_io_region_of_1": {
+  "en": "Europe",
+  "ja": "ヨーロッパ"
+ },
+ "te_io_region_of_11": {
+  "en": "Western Europe",
+  "ja": "西ヨーロッパ"
+ },
+ "te_io_region_of_12": {
+  "en": "Central Europe",
+  "ja": "中央ヨーロッパ"
+ },
+ "te_io_region_of_13": {
+  "en": "Southern Europe",
+  "ja": "南ヨーロッパ"
+ },
+ "te_io_region_of_14": {
+  "en": "Northern Europe",
+  "ja": "北ヨーロッパ"
+ },
+ "te_io_region_of_15": {
+  "en": "the Balkans",
+  "ja": "バルカン"
+ },
+ "te_io_region_of_16": {
+  "en": "Eastern Europe",
+  "ja": "東ヨーロッパ"
+ },
+ "te_io_region_of_2": {
+  "en": "the Americas",
+  "ja": "南北アメリカ"
+ },
+ "te_io_region_of_21": {
+  "en": "North America",
+  "ja": "北アメリカ"
+ },
+ "te_io_region_of_22": {
+  "en": "Central America",
+  "ja": "中央アメリカ"
+ },
+ "te_io_region_of_23": {
+  "en": "South America",
+  "ja": "南アメリカ"
+ },
+ "te_io_region_of_3": {
+  "en": "Africa",
+  "ja": "アフリカ"
+ },
+ "te_io_region_of_31": {
+  "en": "North Africa",
+  "ja": "北アフリカ"
+ },
+ "te_io_region_of_32": {
+  "en": "West Africa",
+  "ja": "西アフリカ"
+ },
+ "te_io_region_of_33": {
+  "en": "Central Africa",
+  "ja": "中央アフリカ"
+ },
+ "te_io_region_of_34": {
+  "en": "East Africa",
+  "ja": "東アフリカ"
+ },
+ "te_io_region_of_35": {
+  "en": "Southern Africa",
+  "ja": "南部アフリカ"
+ },
+ "te_io_region_of_4": {
+  "en": "Asia",
+  "ja": "アジア"
+ },
+ "te_io_region_of_41": {
+  "en": "the Middle East",
+  "ja": "中東"
+ },
+ "te_io_region_of_42": {
+  "en": "Central Asia",
+  "ja": "中央アジア"
+ },
+ "te_io_region_of_43": {
+  "en": "South Asia",
+  "ja": "南アジア"
+ },
+ "te_io_region_of_44": {
+  "en": "East Asia",
+  "ja": "東アジア"
+ },
+ "te_io_region_of_45": {
+  "en": "Southeast Asia",
+  "ja": "東南アジア"
+ },
+ "te_io_region_of_5": {
+  "en": "the Pacific",
+  "ja": "太平洋"
+ },
+ "te_io_row_at": {
+  "en": "At $te_io_join_at_n$ it would join.",
+  "ja": "$te_io_join_at_n$に達すると参加します。"
+ },
+ "te_io_row_at_first": {
+  "en": "It would join beside the others listed, unless this falls below 0.",
+  "ja": "この値が0を下回らなければ、一覧の他の国と共に参加します。"
  },
  "te_io_row_member_tt": {
   "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
   "ja": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nこの国の残留意欲：[ScriptContainer.GetVariableValue('te_io_rs')|0]。0を下回ると脱退する可能性があります。\\n• 加盟国との関係：[ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• 機構がこの国向けのものか：[ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• この国が必要とするもの：[ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• この国を遠ざけるもの：[ScriptContainer.GetVariableValue('te_io_r4')|+0]"
  },
  "te_io_row_odds_tt": {
-  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.",
-  "ja": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nある加盟国がこの国をライバル視しているか、交戦中です。"
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.[ScriptContainer.GetCustom('te_io_would_t')]",
+  "ja": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nある加盟国がこの国をライバル視しているか、交戦中です。[ScriptContainer.GetCustom('te_io_would_t')]"
+ },
+ "te_io_row_stay": {
+  "en": "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
+  "ja": "残留意欲：#v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
+ },
+ "te_io_row_stay_why": {
+  "en": "How much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.$te_io_why_all$",
+  "ja": "残留したい度合い：[ScriptContainer.GetVariableValue('te_io_rs')|0]。0を下回ると脱退することがあります。$te_io_why_all$"
  },
  "te_io_row_tt": {
-  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. At $te_io_join_at_n$ it would join.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
-  "ja": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nこの国の加盟意欲：[ScriptContainer.GetVariableValue('te_io_rs')|0]。$te_io_join_at_n$で参加します。\\n• 加盟国との関係：[ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• 機構の対象かどうか：[ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• 必要性：[ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• 参加を妨げる要因：[ScriptContainer.GetVariableValue('te_io_r4')|+0]"
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. [ScriptContainer.GetCustom('te_io_row_at_t')]$te_io_why_all$[ScriptContainer.GetCustom('te_io_would_t')]",
+  "ja": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nこの国の加盟意欲：[ScriptContainer.GetVariableValue('te_io_rs')|0]。[ScriptContainer.GetCustom('te_io_row_at_t')]$te_io_why_all$[ScriptContainer.GetCustom('te_io_would_t')]"
  },
  "te_io_row_view": {
   "en": "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
@@ -44947,9 +47095,261 @@
   "en": "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
   "ja": "残留意欲：#v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
  },
+ "te_io_row_with": {
+  "en": "With its overlord",
+  "ja": "宗主国と共に"
+ },
+ "te_io_row_with_why": {
+  "en": "It came in with its overlord and leaves with it. It has no vote and pays nothing.",
+  "ja": "宗主国と共に加盟し、共に脱退します。投票権はなく、何も支払いません。"
+ },
+ "te_io_rule_10_1": {
+  "en": " $te_io_u_10$ to $te_io_u_10_1$",
+  "ja": "（「$te_io_u_10$」を「$te_io_u_10_1$」に）"
+ },
+ "te_io_rule_10_2": {
+  "en": " $te_io_u_10$ to $te_io_u_10_2$",
+  "ja": "（「$te_io_u_10$」を「$te_io_u_10_2$」に）"
+ },
+ "te_io_rule_10_3": {
+  "en": " $te_io_u_10$ to $te_io_u_10_3$",
+  "ja": "（「$te_io_u_10$」を「$te_io_u_10_3$」に）"
+ },
+ "te_io_rule_11_1": {
+  "en": " $te_io_u_11$ to $te_io_u_11_1$",
+  "ja": "（「$te_io_u_11$」を「$te_io_u_11_1$」に）"
+ },
+ "te_io_rule_11_2": {
+  "en": " $te_io_u_11$ to $te_io_u_11_2$",
+  "ja": "（「$te_io_u_11$」を「$te_io_u_11_2$」に）"
+ },
+ "te_io_rule_11_3": {
+  "en": " $te_io_u_11$ to $te_io_u_11_3$",
+  "ja": "（「$te_io_u_11$」を「$te_io_u_11_3$」に）"
+ },
+ "te_io_rule_12_1": {
+  "en": " $te_io_u_12$ to $te_io_u_12_1$",
+  "ja": "（「$te_io_u_12$」を「$te_io_u_12_1$」に）"
+ },
+ "te_io_rule_12_2": {
+  "en": " $te_io_u_12$ to $te_io_u_12_2$",
+  "ja": "（「$te_io_u_12$」を「$te_io_u_12_2$」に）"
+ },
+ "te_io_rule_12_3": {
+  "en": " $te_io_u_12$ to $te_io_u_12_3$",
+  "ja": "（「$te_io_u_12$」を「$te_io_u_12_3$」に）"
+ },
+ "te_io_rule_13_1": {
+  "en": " $te_io_u_13$ to $te_io_u_13_1$",
+  "ja": "（「$te_io_u_13$」を「$te_io_u_13_1$」に）"
+ },
+ "te_io_rule_13_2": {
+  "en": " $te_io_u_13$ to $te_io_u_13_2$",
+  "ja": "（「$te_io_u_13$」を「$te_io_u_13_2$」に）"
+ },
+ "te_io_rule_13_3": {
+  "en": " $te_io_u_13$ to $te_io_u_13_3$",
+  "ja": "（「$te_io_u_13$」を「$te_io_u_13_3$」に）"
+ },
+ "te_io_rule_14_1": {
+  "en": " $te_io_u_14$ to $te_io_u_14_1$",
+  "ja": "（「$te_io_u_14$」を「$te_io_u_14_1$」に）"
+ },
+ "te_io_rule_14_2": {
+  "en": " $te_io_u_14$ to $te_io_u_14_2$",
+  "ja": "（「$te_io_u_14$」を「$te_io_u_14_2$」に）"
+ },
+ "te_io_rule_14_3": {
+  "en": " $te_io_u_14$ to $te_io_u_14_3$",
+  "ja": "（「$te_io_u_14$」を「$te_io_u_14_3$」に）"
+ },
+ "te_io_rule_1_1": {
+  "en": " $te_io_u_1$ to $te_io_u_1_1$",
+  "ja": "（「$te_io_u_1$」を「$te_io_u_1_1$」に）"
+ },
+ "te_io_rule_1_2": {
+  "en": " $te_io_u_1$ to $te_io_u_1_2$",
+  "ja": "（「$te_io_u_1$」を「$te_io_u_1_2$」に）"
+ },
+ "te_io_rule_1_3": {
+  "en": " $te_io_u_1$ to $te_io_u_1_3$",
+  "ja": "（「$te_io_u_1$」を「$te_io_u_1_3$」に）"
+ },
+ "te_io_rule_1_4": {
+  "en": " $te_io_u_1$ to $te_io_u_1_4$",
+  "ja": "（「$te_io_u_1$」を「$te_io_u_1_4$」に）"
+ },
+ "te_io_rule_1_5": {
+  "en": " $te_io_u_1$ to $te_io_u_1_5$",
+  "ja": "（「$te_io_u_1$」を「$te_io_u_1_5$」に）"
+ },
+ "te_io_rule_1_6": {
+  "en": " $te_io_u_1$ to $te_io_u_1_6$",
+  "ja": "（「$te_io_u_1$」を「$te_io_u_1_6$」に）"
+ },
+ "te_io_rule_2_1": {
+  "en": " $te_io_u_2$ to $te_io_u_2_1$",
+  "ja": "（「$te_io_u_2$」を「$te_io_u_2_1$」に）"
+ },
+ "te_io_rule_2_2": {
+  "en": " $te_io_u_2$ to $te_io_u_2_2$",
+  "ja": "（「$te_io_u_2$」を「$te_io_u_2_2$」に）"
+ },
+ "te_io_rule_2_3": {
+  "en": " $te_io_u_2$ to $te_io_u_2_3$",
+  "ja": "（「$te_io_u_2$」を「$te_io_u_2_3$」に）"
+ },
+ "te_io_rule_3_1": {
+  "en": " $te_io_u_3$ to $te_io_u_3_1$",
+  "ja": "（「$te_io_u_3$」を「$te_io_u_3_1$」に）"
+ },
+ "te_io_rule_3_2": {
+  "en": " $te_io_u_3$ to $te_io_u_3_2$",
+  "ja": "（「$te_io_u_3$」を「$te_io_u_3_2$」に）"
+ },
+ "te_io_rule_3_3": {
+  "en": " $te_io_u_3$ to $te_io_u_3_3$",
+  "ja": "（「$te_io_u_3$」を「$te_io_u_3_3$」に）"
+ },
+ "te_io_rule_3_4": {
+  "en": " $te_io_u_3$ to $te_io_u_3_4$",
+  "ja": "（「$te_io_u_3$」を「$te_io_u_3_4$」に）"
+ },
+ "te_io_rule_3_5": {
+  "en": " $te_io_u_3$ to $te_io_u_3_5$",
+  "ja": "（「$te_io_u_3$」を「$te_io_u_3_5$」に）"
+ },
+ "te_io_rule_4_1": {
+  "en": " $te_io_u_4$ to $te_io_u_4_1$",
+  "ja": "（「$te_io_u_4$」を「$te_io_u_4_1$」に）"
+ },
+ "te_io_rule_4_2": {
+  "en": " $te_io_u_4$ to $te_io_u_4_2$",
+  "ja": "（「$te_io_u_4$」を「$te_io_u_4_2$」に）"
+ },
+ "te_io_rule_4_3": {
+  "en": " $te_io_u_4$ to $te_io_u_4_3$",
+  "ja": "（「$te_io_u_4$」を「$te_io_u_4_3$」に）"
+ },
+ "te_io_rule_5_1": {
+  "en": " $te_io_u_5$ to $te_io_u_5_1$",
+  "ja": "（「$te_io_u_5$」を「$te_io_u_5_1$」に）"
+ },
+ "te_io_rule_5_2": {
+  "en": " $te_io_u_5$ to $te_io_u_5_2$",
+  "ja": "（「$te_io_u_5$」を「$te_io_u_5_2$」に）"
+ },
+ "te_io_rule_5_3": {
+  "en": " $te_io_u_5$ to $te_io_u_5_3$",
+  "ja": "（「$te_io_u_5$」を「$te_io_u_5_3$」に）"
+ },
+ "te_io_rule_5_4": {
+  "en": " $te_io_u_5$ to $te_io_u_5_4$",
+  "ja": "（「$te_io_u_5$」を「$te_io_u_5_4$」に）"
+ },
+ "te_io_rule_5_5": {
+  "en": " $te_io_u_5$ to $te_io_u_5_5$",
+  "ja": "（「$te_io_u_5$」を「$te_io_u_5_5$」に）"
+ },
+ "te_io_rule_6_1": {
+  "en": " $te_io_u_6$ to $te_io_u_6_1$",
+  "ja": "（「$te_io_u_6$」を「$te_io_u_6_1$」に）"
+ },
+ "te_io_rule_6_2": {
+  "en": " $te_io_u_6$ to $te_io_u_6_2$",
+  "ja": "（「$te_io_u_6$」を「$te_io_u_6_2$」に）"
+ },
+ "te_io_rule_6_3": {
+  "en": " $te_io_u_6$ to $te_io_u_6_3$",
+  "ja": "（「$te_io_u_6$」を「$te_io_u_6_3$」に）"
+ },
+ "te_io_rule_6_4": {
+  "en": " $te_io_u_6$ to $te_io_u_6_4$",
+  "ja": "（「$te_io_u_6$」を「$te_io_u_6_4$」に）"
+ },
+ "te_io_rule_7_1": {
+  "en": " $te_io_u_7$ to $te_io_u_7_1$",
+  "ja": "（「$te_io_u_7$」を「$te_io_u_7_1$」に）"
+ },
+ "te_io_rule_7_2": {
+  "en": " $te_io_u_7$ to $te_io_u_7_2$",
+  "ja": "（「$te_io_u_7$」を「$te_io_u_7_2$」に）"
+ },
+ "te_io_rule_7_3": {
+  "en": " $te_io_u_7$ to $te_io_u_7_3$",
+  "ja": "（「$te_io_u_7$」を「$te_io_u_7_3$」に）"
+ },
+ "te_io_rule_8_1": {
+  "en": " $te_io_u_8$ to $te_io_u_8_1$",
+  "ja": "（「$te_io_u_8$」を「$te_io_u_8_1$」に）"
+ },
+ "te_io_rule_8_2": {
+  "en": " $te_io_u_8$ to $te_io_u_8_2$",
+  "ja": "（「$te_io_u_8$」を「$te_io_u_8_2$」に）"
+ },
+ "te_io_rule_9_1": {
+  "en": " $te_io_u_9$ to $te_io_u_9_1$",
+  "ja": "（「$te_io_u_9$」を「$te_io_u_9_1$」に）"
+ },
+ "te_io_rule_9_2": {
+  "en": " $te_io_u_9$ to $te_io_u_9_2$",
+  "ja": "（「$te_io_u_9$」を「$te_io_u_9_2$」に）"
+ },
+ "te_io_rule_9_3": {
+  "en": " $te_io_u_9$ to $te_io_u_9_3$",
+  "ja": "（「$te_io_u_9$」を「$te_io_u_9_3$」に）"
+ },
+ "te_io_rule_9_4": {
+  "en": " $te_io_u_9$ to $te_io_u_9_4$",
+  "ja": "（「$te_io_u_9$」を「$te_io_u_9_4$」に）"
+ },
+ "te_io_rule_some": {
+  "en": " a rule",
+  "ja": "（規則）"
+ },
+ "te_io_rules_close": {
+  "en": "Hide Rules",
+  "ja": "規則を隠す"
+ },
+ "te_io_rules_note": {
+  "en": "The members can change a rule by a motion that counts as a big decision. Choosing another option moves it.",
+  "ja": "加盟国は、重大な決定として扱われる動議で規則を変更できます。別の選択肢を選ぶと、その動議を出します。"
+ },
+ "te_io_rules_open": {
+  "en": "Show Rules",
+  "ja": "規則を表示"
+ },
+ "te_io_seat_1": {
+  "en": "A seat takes #negative_value 100#! [concept_influence] and 5 more for each member past the third. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "ja": "議席には#negative_value 100#!の[concept_influence]がかかり、4か国目以降の加盟国1か国ごとに5追加されます。大国はその2倍、列強は4倍を支払います。$te_io_seat_more$"
+ },
+ "te_io_seat_2": {
+  "en": "A seat takes #negative_value 75#! [concept_influence] and 25 more for each 100% of strength past the first. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "ja": "議席には#negative_value 75#!の[concept_influence]がかかり、最初の100%を超える強度100%ごとに25追加されます。大国はその2倍、列強は4倍を支払います。$te_io_seat_more$"
+ },
+ "te_io_seat_3": {
+  "en": "A seat takes #negative_value 50#! [concept_influence] and 1 more for every 2 members past the tenth, up to 75. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "ja": "議席には#negative_value 50#!の[concept_influence]がかかり、10か国目以降の加盟国2か国ごとに1追加され、最大75です。大国はその2倍、列強は4倍を支払います。$te_io_seat_more$"
+ },
+ "te_io_seat_fixed": {
+  "en": "A seat takes #negative_value [ScriptContainer.GetVariableValue('te_io_sp')|0]#! [concept_influence] from every member, whatever its rank.",
+  "ja": "議席には、ランクにかかわらず全加盟国に#negative_value [ScriptContainer.GetVariableValue('te_io_sp')|0]#!の[concept_influence]がかかります。"
+ },
+ "te_io_seat_many": {
+  "en": "A seat takes the sum of what each purpose takes: from us, #negative_value [ScriptContainer.GetVariableValue('te_io_pq')|0]#! [concept_influence].",
+  "ja": "議席には各目的の費用の合計がかかります。我が国の場合は#negative_value [ScriptContainer.GetVariableValue('te_io_pq')|0]#!の[concept_influence]です。"
+ },
+ "te_io_seat_more": {
+  "en": "A new seat costs 50% more for each seat we already have for the same purpose. Once taken, they share the rise: with two, each costs 25% more.",
+  "ja": "同じ目的の議席をすでに持つごとに、新しい議席の費用は50%増えます。取得後は増加分を分け合い、2つの場合はそれぞれ25%高くなります。"
+ },
  "te_io_sec_members": {
   "en": "Members",
   "ja": "加盟国"
+ },
+ "te_io_sec_name": {
+  "en": "Name and Emblem",
+  "ja": "名称と紋章"
  },
  "te_io_sec_odds": {
   "en": "At Odds with Members",
@@ -44963,13 +47363,561 @@
   "en": "Could Join",
   "ja": "加盟可能な国"
  },
+ "te_io_sec_past": {
+  "en": "Past Motions",
+  "ja": "過去の動議"
+ },
+ "te_io_sec_rules": {
+  "en": "Rules",
+  "ja": "規則"
+ },
  "te_io_sec_world": {
   "en": "All Organizations",
   "ja": "すべての機構"
  },
+ "te_io_show_all_members": {
+  "en": "Show All (#v [ScriptContainer.GetVariableValue('te_io_na')|0]#!)",
+  "ja": "すべて表示（#v [ScriptContainer.GetVariableValue('te_io_na')|0]#!）"
+ },
+ "te_io_show_all_odds": {
+  "en": "Show All (#v [GetPlayer.MakeScope.Var('te_io_nh').GetValue|0]#!)",
+  "ja": "すべて表示（#v [GetPlayer.MakeScope.Var('te_io_nh').GetValue|0]#!）"
+ },
+ "te_io_show_all_outside": {
+  "en": "Show All (#v [GetPlayer.MakeScope.Var('te_io_nc').GetValue|0]#!)",
+  "ja": "すべて表示（#v [GetPlayer.MakeScope.Var('te_io_nc').GetValue|0]#!）"
+ },
+ "te_io_show_fewer": {
+  "en": "Show Fewer",
+  "ja": "表示を減らす"
+ },
  "te_io_stay_tt": {
   "en": "Nothing changes. We can still apply later, in the $te_io_title$ window.",
   "ja": "何も変わりません。後で$te_io_title$ウィンドウから加盟を申請することもできます。"
+ },
+ "te_io_u_1": {
+  "en": "Admission",
+  "ja": "加盟承認"
+ },
+ "te_io_u_10": {
+  "en": "Other Memberships",
+  "ja": "他の機構への加盟"
+ },
+ "te_io_u_10_1": {
+  "en": "Allowed",
+  "ja": "許可"
+ },
+ "te_io_u_10_1_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_1$#!\\nMembers can join any other, unless that one forbids it. For defense, it takes away #negative_value 25%#! strength.",
+  "ja": "#header $te_io_u_10$：$te_io_u_10_1$#!\\n加盟国は、相手が禁じない限り他のどの機構にも加盟できます。防衛では、強度が#negative_value 25%#!下がります。"
+ },
+ "te_io_u_10_2": {
+  "en": "No Other Defense",
+  "ja": "他の防衛は不可"
+ },
+ "te_io_u_10_2_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_2$#!\\nMembers can't join another organization for defense. They can share its other purposes.",
+  "ja": "#header $te_io_u_10$：$te_io_u_10_2$#!\\n加盟国は別の防衛機構に加盟できません。その他の目的は共有できます。"
+ },
+ "te_io_u_10_3": {
+  "en": "None Alike",
+  "ja": "同目的は不可"
+ },
+ "te_io_u_10_3_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_3$#!\\nMembers can't join another organization for any purpose this one has. Adds #positive_value 25%#! strength.",
+  "ja": "#header $te_io_u_10$：$te_io_u_10_3$#!\\n加盟国は、この機構と同じ目的を持つ別の機構に加盟できません。強度が#positive_value 25%#!上がります。"
+ },
+ "te_io_u_10_tt": {
+  "en": "#header $te_io_u_10$#!\\nWhether a member can also be in another organization for the same purpose. Only the best bonus counts, and a new seat costs 50% more for each one held. A change puts nobody out: whoever is in both already keeps both.",
+  "ja": "#header $te_io_u_10$#!\\n加盟国が同じ目的の別の機構にも加盟できるかどうかです。最も良いボーナスだけが適用され、すでに持つ議席1つごとに新しい議席の費用は50%増えます。変更しても誰も追放されず、すでに両方に加盟している国はそのままです。"
+ },
+ "te_io_u_11": {
+  "en": "Shared Authority",
+  "ja": "権限の共有"
+ },
+ "te_io_u_11_1": {
+  "en": "None",
+  "ja": "なし"
+ },
+ "te_io_u_11_1_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_1$#!\\nMembers keep all of theirs.",
+  "ja": "#header $te_io_u_11$：$te_io_u_11_1$#!\\n加盟国は自らの権限をすべて保持します。"
+ },
+ "te_io_u_11_2": {
+  "en": "25 Each",
+  "ja": "各25"
+ },
+ "te_io_u_11_2_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_2$#!\\nTakes #negative_value 25#! [concept_authority] from every member. Adds #positive_value 50%#! strength.",
+  "ja": "#header $te_io_u_11$：$te_io_u_11_2$#!\\n全加盟国から#negative_value 25#!の[concept_authority]を取ります。強度が#positive_value 50%#!上がります。"
+ },
+ "te_io_u_11_3": {
+  "en": "50 Each",
+  "ja": "各50"
+ },
+ "te_io_u_11_3_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_3$#!\\nTakes #negative_value 50#! [concept_authority] from every member. Adds #positive_value 100%#! strength.",
+  "ja": "#header $te_io_u_11$：$te_io_u_11_3$#!\\n全加盟国から#negative_value 50#!の[concept_authority]を取ります。強度が#positive_value 100%#!上がります。"
+ },
+ "te_io_u_11_tt": {
+  "en": "#header $te_io_u_11$#!\\nThe [concept_authority] each member hands over. At 50, members in trade or consultation count as aligned for a regional union.",
+  "ja": "#header $te_io_u_11$#!\\n各加盟国が引き渡す[concept_authority]です。50では、貿易または協議の加盟国は、地域統合の陣営一致とみなされます。"
+ },
+ "te_io_u_12": {
+  "en": "Tariffs",
+  "ja": "関税"
+ },
+ "te_io_u_12_1": {
+  "en": "Each Its Own",
+  "ja": "各国で決定"
+ },
+ "te_io_u_12_1_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_1$#!\\nMembers set what their laws allow.",
+  "ja": "#header $te_io_u_12$：$te_io_u_12_1$#!\\n加盟国は自国の法律が認める範囲で税率を定めます。"
+ },
+ "te_io_u_12_2": {
+  "en": "Halved",
+  "ja": "半減"
+ },
+ "te_io_u_12_2_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_2$#!\\nMembers collect half of what their trade law allows. Adds #positive_value 25%#! strength.",
+  "ja": "#header $te_io_u_12$：$te_io_u_12_2$#!\\n加盟国は貿易法が認める関税の半分を徴収します。強度が#positive_value 25%#!上がります。"
+ },
+ "te_io_u_12_3": {
+  "en": "None",
+  "ja": "なし"
+ },
+ "te_io_u_12_3_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_3$#!\\nMembers give up all the tariffs their trade law allows. Adds #positive_value 50%#! strength.",
+  "ja": "#header $te_io_u_12$：$te_io_u_12_3$#!\\n加盟国は貿易法が認めるすべての関税を放棄します。強度が#positive_value 50%#!上がります。"
+ },
+ "te_io_u_12_tt": {
+  "en": "#header $te_io_u_12$#!\\nThe highest tariffs a member may collect, from anyone. A member's highest rates fall by themselves, whatever levels it has set. Free traders give up nothing.",
+  "ja": "#header $te_io_u_12$#!\\n加盟国がどの国に対しても徴収できる関税の上限です。加盟国の最高税率は、設定した水準にかかわらず自動的に下がります。自由貿易国は何も失いません。"
+ },
+ "te_io_u_13": {
+  "en": "Keeping the Peace",
+  "ja": "平和の維持"
+ },
+ "te_io_u_13_1": {
+  "en": "Not Asked",
+  "ja": "求めない"
+ },
+ "te_io_u_13_1_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_1$#!\\nMembers gain as much as anyone.",
+  "ja": "#header $te_io_u_13$：$te_io_u_13_1$#!\\n加盟国は他の国と同じだけ得ます。"
+ },
+ "te_io_u_13_2": {
+  "en": "15% Infamy",
+  "ja": "悪名15%"
+ },
+ "te_io_u_13_2_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_2$#!\\nMembers gain #negative_value 15%#! more [concept_infamy]. Adds #positive_value 25%#! strength.",
+  "ja": "#header $te_io_u_13$：$te_io_u_13_2$#!\\n加盟国は[concept_infamy]を#negative_value 15%#!多く得ます。強度が#positive_value 25%#!上がります。"
+ },
+ "te_io_u_13_3": {
+  "en": "30% Infamy",
+  "ja": "悪名30%"
+ },
+ "te_io_u_13_3_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_3$#!\\nMembers gain #negative_value 30%#! more [concept_infamy]. Adds #positive_value 50%#! strength.",
+  "ja": "#header $te_io_u_13$：$te_io_u_13_3$#!\\n加盟国は[concept_infamy]を#negative_value 30%#!多く得ます。強度が#positive_value 50%#!上がります。"
+ },
+ "te_io_u_13_tt": {
+  "en": "#header $te_io_u_13$#!\\nHow much more [concept_infamy] members gain from what they do.",
+  "ja": "#header $te_io_u_13$#!\\n加盟国が自らの行動で得る[concept_infamy]がどれだけ増えるかです。"
+ },
+ "te_io_u_14": {
+  "en": "Embargoing a Member",
+  "ja": "加盟国への禁輸"
+ },
+ "te_io_u_14_1": {
+  "en": "Nothing",
+  "ja": "何もなし"
+ },
+ "te_io_u_14_1_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_1$#!\\nMembers may embargo each other and stay.",
+  "ja": "#header $te_io_u_14$：$te_io_u_14_1$#!\\n加盟国は互いに禁輸を科しても残れます。"
+ },
+ "te_io_u_14_2": {
+  "en": "Expulsion Vote",
+  "ja": "追放投票"
+ },
+ "te_io_u_14_2_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_2$#!\\nThe others vote on expelling it, once for each embargo. Adds #positive_value 25%#! strength.",
+  "ja": "#header $te_io_u_14$：$te_io_u_14_2$#!\\n他の加盟国は、禁輸1件につき1回、追放の投票を行います。強度が#positive_value 25%#!上がります。"
+ },
+ "te_io_u_14_3": {
+  "en": "Lose the Seat",
+  "ja": "議席喪失"
+ },
+ "te_io_u_14_3_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_3$#!\\nIt loses its seat within a month or so. Adds #positive_value 50%#! strength.",
+  "ja": "#header $te_io_u_14$：$te_io_u_14_3$#!\\n1か月ほどで議席を失います。強度が#positive_value 50%#!上がります。"
+ },
+ "te_io_u_14_tt": {
+  "en": "#header $te_io_u_14$#!\\nWhat happens to a member that lays an embargo on another, or already has one.",
+  "ja": "#header $te_io_u_14$#!\\n他の加盟国に禁輸を科した、またはすでに科している加盟国に何が起こるかです。"
+ },
+ "te_io_u_1_1": {
+  "en": "Open",
+  "ja": "開放"
+ },
+ "te_io_u_1_1_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_1$#!\\nAny country it is for takes a seat when it asks. Others need more votes for than against. Countries are less willing to join the more there are that they dislike and it lets in.",
+  "ja": "#header $te_io_u_1$：$te_io_u_1_1$#!\\n対象となる国は、求めれば議席を得ます。それ以外の国は、賛成が反対を上回る必要があります。参加を認められる国に嫌いな国が多いほど、各国は加盟に消極的になります。"
+ },
+ "te_io_u_1_2": {
+  "en": "Majority",
+  "ja": "過半数"
+ },
+ "te_io_u_1_2_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_2$#!\\nA new member needs more votes for than against.",
+  "ja": "#header $te_io_u_1$：$te_io_u_1_2$#!\\n新規加盟には、賛成が反対を上回る必要があります。"
+ },
+ "te_io_u_1_3": {
+  "en": "Two for Each Against",
+  "ja": "反対の2倍"
+ },
+ "te_io_u_1_3_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_3$#!\\nA new member needs two votes for each one against. Countries are a little readier to join the more there are to keep out.",
+  "ja": "#header $te_io_u_1$：$te_io_u_1_3$#!\\n新規加盟には、反対1票につき賛成2票が必要です。締め出せる国が多いほど、各国はやや加盟に前向きになります。"
+ },
+ "te_io_u_1_4": {
+  "en": "All Agree",
+  "ja": "全会一致"
+ },
+ "te_io_u_1_4_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_4$#!\\nOne vote against keeps a country out. Hard to grow later, but countries are readier to join the more there are that they dislike and can keep out.",
+  "ja": "#header $te_io_u_1$：$te_io_u_1_4$#!\\n反対が1票でもあれば加盟できません。後の拡大は難しくなりますが、締め出せる嫌いな国が多いほど、各国は加盟に前向きになります。"
+ },
+ "te_io_u_1_5": {
+  "en": "Founder Invites",
+  "ja": "創設国の招待"
+ },
+ "te_io_u_1_5_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_5$#!\\nOnly the founder brings countries in, and needs no vote. The others have no say, so they are less willing to join the more there are that they dislike and it could let in.",
+  "ja": "#header $te_io_u_1$：$te_io_u_1_5$#!\\n創設国だけが投票なしで国を加えます。他の加盟国には発言権がないため、加えられうる嫌いな国が多いほど、各国は加盟に消極的になります。"
+ },
+ "te_io_u_1_6": {
+  "en": "Closed",
+  "ja": "閉鎖"
+ },
+ "te_io_u_1_6_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_6$#!\\nNobody joins once it is founded. Countries are readier to join the more there are that they dislike and it keeps out.",
+  "ja": "#header $te_io_u_1$：$te_io_u_1_6$#!\\n設立後は誰も加盟できません。締め出せる嫌いな国が多いほど、各国は加盟に前向きになります。"
+ },
+ "te_io_u_1_tt": {
+  "en": "#header $te_io_u_1$#!\\nHow a country gets a seat once the organization is founded.",
+  "ja": "#header $te_io_u_1$#!\\n機構の設立後に、国が議席を得る方法です。"
+ },
+ "te_io_u_2": {
+  "en": "Big Decisions",
+  "ja": "重大な決定"
+ },
+ "te_io_u_2_1": {
+  "en": "Majority",
+  "ja": "過半数"
+ },
+ "te_io_u_2_1_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_1$#!\\nMore votes for than against.",
+  "ja": "#header $te_io_u_2$：$te_io_u_2_1$#!\\n賛成が反対を上回る必要があります。"
+ },
+ "te_io_u_2_2": {
+  "en": "Two for Each Against",
+  "ja": "反対の2倍"
+ },
+ "te_io_u_2_2_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_2$#!\\nTwo votes for each one against.",
+  "ja": "#header $te_io_u_2$：$te_io_u_2_2$#!\\n反対1票につき賛成2票が必要です。"
+ },
+ "te_io_u_2_3": {
+  "en": "All Agree",
+  "ja": "全会一致"
+ },
+ "te_io_u_2_3_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_3$#!\\nOne vote against stops it. Countries are a little readier to join.",
+  "ja": "#header $te_io_u_2$：$te_io_u_2_3$#!\\n反対が1票でもあれば否決されます。各国はやや加盟に前向きになります。"
+ },
+ "te_io_u_2_tt": {
+  "en": "#header $te_io_u_2$#!\\nThe votes it takes to expel a member, act against a country or change a rule. A change that takes strength away always needs just more votes for than against.",
+  "ja": "#header $te_io_u_2$#!\\n加盟国の追放、国への対抗措置、規則の変更に必要な票数です。強度を下げる変更には、常に賛成が反対を上回るだけで足ります。"
+ },
+ "te_io_u_3": {
+  "en": "Weight of a Vote",
+  "ja": "票の重み"
+ },
+ "te_io_u_3_1": {
+  "en": "One Each",
+  "ja": "1国1票"
+ },
+ "te_io_u_3_1_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_1$#!\\nEvery member has one vote.",
+  "ja": "#header $te_io_u_3$：$te_io_u_3_1$#!\\n全加盟国が1票を持ちます。"
+ },
+ "te_io_u_3_2": {
+  "en": "By Rank",
+  "ja": "ランク別"
+ },
+ "te_io_u_3_2_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_2$#!\\nA great power has 4 votes, a major power 3, a minor power 2 and any other country 1.",
+  "ja": "#header $te_io_u_3$：$te_io_u_3_2$#!\\n列強は4票、大国は3票、非主要国は2票、その他の国は1票を持ちます。"
+ },
+ "te_io_u_3_3": {
+  "en": "By Population",
+  "ja": "人口比"
+ },
+ "te_io_u_3_3_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_3$#!\\nAbout 100 votes are shared out by population, at least one each.",
+  "ja": "#header $te_io_u_3$：$te_io_u_3_3$#!\\n約100票を人口に応じて分配し、各国は最低1票を持ちます。"
+ },
+ "te_io_u_3_4": {
+  "en": "By GDP",
+  "ja": "GDP比"
+ },
+ "te_io_u_3_4_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_4$#!\\nAbout 100 votes are shared out by [concept_gdp], at least one each.",
+  "ja": "#header $te_io_u_3$：$te_io_u_3_4$#!\\n約100票を[concept_gdp]に応じて分配し、各国は最低1票を持ちます。"
+ },
+ "te_io_u_3_5": {
+  "en": "Leader Decides",
+  "ja": "指導国が決定"
+ },
+ "te_io_u_3_5_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_5$#!\\nOnly the member with the most [concept_prestige] has a vote.",
+  "ja": "#header $te_io_u_3$：$te_io_u_3_5$#!\\n[concept_prestige]が最も高い加盟国だけが票を持ちます。"
+ },
+ "te_io_u_3_tt": {
+  "en": "#header $te_io_u_3$#!\\nHow much each member's vote counts. A country that would have little say is much less willing to join.",
+  "ja": "#header $te_io_u_3$#!\\n各加盟国の票の重みです。発言権がほとんどない国は、加盟にかなり消極的になります。"
+ },
+ "te_io_u_4": {
+  "en": "When Members Are Called",
+  "ja": "参戦要請の条件"
+ },
+ "te_io_u_4_1": {
+  "en": "Any Attack",
+  "ja": "あらゆる攻撃"
+ },
+ "te_io_u_4_1_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_1$#!\\nAny [concept_diplomatic_play] against a member.",
+  "ja": "#header $te_io_u_4$：$te_io_u_4_1$#!\\n加盟国に対するあらゆる[concept_diplomatic_play]です。"
+ },
+ "te_io_u_4_2": {
+  "en": "Land or Independence",
+  "ja": "領土か独立"
+ },
+ "te_io_u_4_2_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_2$#!\\nOnly where the attacker demands land from a member, or its independence. Countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "ja": "#header $te_io_u_4$：$te_io_u_4_2$#!\\n攻撃側が加盟国の領土か独立を要求する場合のみです。各国はやや加盟に前向きになります。強度が#negative_value 25%#!下がります。"
+ },
+ "te_io_u_4_3": {
+  "en": "Home Soil Occupied",
+  "ja": "本土の占領"
+ },
+ "te_io_u_4_3_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_3$#!\\nOnly once the attacker holds half of an incorporated state of the member's. In an organization for one part of the world, the state must be there. Countries are readier to join. Takes away #negative_value 50%#! strength.",
+  "ja": "#header $te_io_u_4$：$te_io_u_4_3$#!\\n攻撃側が加盟国の編入州の半分を押さえた場合のみです。世界の一地域の機構では、その州が地域内にある必要があります。各国は加盟に前向きになります。強度が#negative_value 50%#!下がります。"
+ },
+ "te_io_u_4_tt": {
+  "en": "#header $te_io_u_4$#!\\nWhich attacks on a member the others are asked to answer.",
+  "ja": "#header $te_io_u_4$#!\\n加盟国へのどの攻撃に、他の加盟国が応じるよう求められるかです。"
+ },
+ "te_io_u_5": {
+  "en": "Staying Out of a Call",
+  "ja": "参戦要請の拒否"
+ },
+ "te_io_u_5_1": {
+  "en": "Free",
+  "ja": "自由"
+ },
+ "te_io_u_5_1_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_1$#!\\nIt costs nothing. Members answer less often, and countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "ja": "#header $te_io_u_5$：$te_io_u_5_1$#!\\n代償はありません。加盟国が応じる頻度は下がり、各国はやや加盟に前向きになります。強度が#negative_value 25%#!下がります。"
+ },
+ "te_io_u_5_2": {
+  "en": "Relations",
+  "ja": "関係悪化"
+ },
+ "te_io_u_5_2_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_2$#!\\nA member that stays out loses #negative_value 25#! relations with the one attacked. Adds #positive_value 10%#! strength.",
+  "ja": "#header $te_io_u_5$：$te_io_u_5_2$#!\\n参戦しない加盟国は、攻撃された国との関係が#negative_value 25#!下がります。強度が#positive_value 10%#!上がります。"
+ },
+ "te_io_u_5_3": {
+  "en": "And Prestige",
+  "ja": "威信も低下"
+ },
+ "te_io_u_5_3_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_3$#!\\nIt also loses #negative_value 10%#! of its [concept_prestige] for five years. Members answer more often, and countries are less willing to join. Adds #positive_value 25%#! strength.",
+  "ja": "#header $te_io_u_5$：$te_io_u_5_3$#!\\nさらに5年間、[concept_prestige]を#negative_value 10%#!失います。加盟国は応じやすくなり、各国は加盟に消極的になります。強度が#positive_value 25%#!上がります。"
+ },
+ "te_io_u_5_4": {
+  "en": "And a Vote",
+  "ja": "投票も実施"
+ },
+ "te_io_u_5_4_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_4$#!\\nIt loses both, and the members vote on expelling it. Members answer most often, and countries are much less willing to join. Adds #positive_value 50%#! strength.",
+  "ja": "#header $te_io_u_5$：$te_io_u_5_4$#!\\n両方を失い、加盟国が追放の投票を行います。加盟国は最も応じやすくなり、各国は加盟にかなり消極的になります。強度が#positive_value 50%#!上がります。"
+ },
+ "te_io_u_5_5": {
+  "en": "A Little",
+  "ja": "軽微"
+ },
+ "te_io_u_5_5_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_5$#!\\nA member that stays out loses #negative_value 5#! relations with the one attacked.",
+  "ja": "#header $te_io_u_5$：$te_io_u_5_5$#!\\n参戦しない加盟国は、攻撃された国との関係が#negative_value 5#!下がります。"
+ },
+ "te_io_u_5_tt": {
+  "en": "#header $te_io_u_5$#!\\nWhat it costs a member not to answer a call.",
+  "ja": "#header $te_io_u_5$#!\\n参戦要請に応じない加盟国が払う代償です。"
+ },
+ "te_io_u_6": {
+  "en": "Attacking a Member",
+  "ja": "加盟国への攻撃"
+ },
+ "te_io_u_6_1": {
+  "en": "Nothing",
+  "ja": "何もなし"
+ },
+ "te_io_u_6_1_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_1$#!\\nNothing happens to a member that starts a [concept_diplomatic_play] against another.",
+  "ja": "#header $te_io_u_6$：$te_io_u_6_1$#!\\n他の加盟国に[concept_diplomatic_play]を仕掛けた加盟国には何も起こりません。"
+ },
+ "te_io_u_6_2": {
+  "en": "Lose the Seat",
+  "ja": "議席喪失"
+ },
+ "te_io_u_6_2_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_2$#!\\nIt loses its seat at once. Adds #positive_value 25%#! strength.",
+  "ja": "#header $te_io_u_6$：$te_io_u_6_2$#!\\n直ちに議席を失います。強度が#positive_value 25%#!上がります。"
+ },
+ "te_io_u_6_3": {
+  "en": "Infamy",
+  "ja": "悪名"
+ },
+ "te_io_u_6_3_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_3$#!\\nIt keeps its seat and gains #negative_value 10#! [concept_infamy]. Adds #positive_value 25%#! strength.",
+  "ja": "#header $te_io_u_6$：$te_io_u_6_3$#!\\n議席は保ちますが、[concept_infamy]を#negative_value 10#!得ます。強度が#positive_value 25%#!上がります。"
+ },
+ "te_io_u_6_4": {
+  "en": "Both",
+  "ja": "両方"
+ },
+ "te_io_u_6_4_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_4$#!\\nIt loses its seat, and gains #negative_value 10#! [concept_infamy]. Adds #positive_value 50%#! strength.",
+  "ja": "#header $te_io_u_6$：$te_io_u_6_4$#!\\n議席を失い、[concept_infamy]を#negative_value 10#!得ます。強度が#positive_value 50%#!上がります。"
+ },
+ "te_io_u_6_tt": {
+  "en": "#header $te_io_u_6$#!\\nWhat a member that attacks another pays.",
+  "ja": "#header $te_io_u_6$#!\\n他の加盟国を攻撃した加盟国が払う代償です。"
+ },
+ "te_io_u_7": {
+  "en": "Leaving",
+  "ja": "脱退"
+ },
+ "te_io_u_7_1": {
+  "en": "Free",
+  "ja": "自由"
+ },
+ "te_io_u_7_1_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_1$#!\\nIt costs nothing. Countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "ja": "#header $te_io_u_7$：$te_io_u_7_1$#!\\n代償はありません。各国はやや加盟に前向きになります。強度が#negative_value 25%#!下がります。"
+ },
+ "te_io_u_7_2": {
+  "en": "Relations",
+  "ja": "関係悪化"
+ },
+ "te_io_u_7_2_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_2$#!\\nA member that leaves loses #negative_value 10#! relations with each of the others.",
+  "ja": "#header $te_io_u_7$：$te_io_u_7_2$#!\\n脱退する加盟国は、他の各国との関係が#negative_value 10#!下がります。"
+ },
+ "te_io_u_7_3": {
+  "en": "And Infamy",
+  "ja": "悪名も増加"
+ },
+ "te_io_u_7_3_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_3$#!\\nIt also gains #negative_value 5#! [concept_infamy]. Members are less likely to leave, and countries less willing to join. Adds #positive_value 25%#! strength.",
+  "ja": "#header $te_io_u_7$：$te_io_u_7_3$#!\\nさらに[concept_infamy]を#negative_value 5#!得ます。加盟国は脱退しにくくなり、各国は加盟に消極的になります。強度が#positive_value 25%#!上がります。"
+ },
+ "te_io_u_7_tt": {
+  "en": "#header $te_io_u_7$#!\\nWhat a member that gives up its seat pays. The expelled lose 10 relations with each member whatever this says.",
+  "ja": "#header $te_io_u_7$#!\\n議席を放棄する加盟国が払う代償です。追放された国は、この規則にかかわらず各加盟国との関係が10下がります。"
+ },
+ "te_io_u_8": {
+  "en": "Who Proposes",
+  "ja": "提案権"
+ },
+ "te_io_u_8_1": {
+  "en": "Any Member",
+  "ja": "どの加盟国でも"
+ },
+ "te_io_u_8_1_tt": {
+  "en": "#header $te_io_u_8$: $te_io_u_8_1$#!\\nEvery member can put a motion to the vote.",
+  "ja": "#header $te_io_u_8$：$te_io_u_8_1$#!\\n全加盟国が動議を投票にかけられます。"
+ },
+ "te_io_u_8_2": {
+  "en": "Leader Only",
+  "ja": "指導国のみ"
+ },
+ "te_io_u_8_2_tt": {
+  "en": "#header $te_io_u_8$: $te_io_u_8_2$#!\\nOnly the member with the most [concept_prestige] can. Other countries are a little less willing to join.",
+  "ja": "#header $te_io_u_8$：$te_io_u_8_2$#!\\n[concept_prestige]が最も高い加盟国だけが提案できます。他の国はやや加盟に消極的になります。"
+ },
+ "te_io_u_8_tt": {
+  "en": "#header $te_io_u_8$#!\\nWho can put a motion to the members. A country can always apply for itself where applying is allowed.",
+  "ja": "#header $te_io_u_8$#!\\n加盟国に動議を提出できる国です。加盟申請が認められている場合、国はいつでも自ら申請できます。"
+ },
+ "te_io_u_9": {
+  "en": "Subjects",
+  "ja": "従属国"
+ },
+ "te_io_u_9_1": {
+  "en": "None",
+  "ja": "不可"
+ },
+ "te_io_u_9_1_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_1$#!\\nNo subject can be a member. A member that becomes one loses its seat.",
+  "ja": "#header $te_io_u_9$：$te_io_u_9_1$#!\\n従属国は加盟できません。従属国になった加盟国は議席を失います。"
+ },
+ "te_io_u_9_2": {
+  "en": "Self-Governing",
+  "ja": "自治的な国"
+ },
+ "te_io_u_9_2_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_2$#!\\nDominions, protectorates and tributaries can join like any other country. Other subjects can't.",
+  "ja": "#header $te_io_u_9$：$te_io_u_9_2$#!\\n自治領、保護国、朝貢国は、他の国と同じように加盟できます。他の従属国はできません。"
+ },
+ "te_io_u_9_3": {
+  "en": "Any",
+  "ja": "すべて"
+ },
+ "te_io_u_9_3_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_3$#!\\nAny subject can join, with a vote of its own and at the usual price.",
+  "ja": "#header $te_io_u_9$：$te_io_u_9_3$#!\\nどの従属国も、独自の票を持ち、通常の費用で加盟できます。"
+ },
+ "te_io_u_9_4": {
+  "en": "With Overlord",
+  "ja": "宗主国と共に"
+ },
+ "te_io_u_9_4_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_4$#!\\nAny subject can join, and a member's subjects come in with it at once. They have the bonus and no vote, and they leave when it does. It pays #negative_value 5#! [concept_influence] for each, twice that as a major power and four times as a great one. Countries with subjects are readier to join.",
+  "ja": "#header $te_io_u_9$：$te_io_u_9_4$#!\\nどの従属国も加盟でき、加盟国の従属国は直ちに共に加わります。ボーナスを得ますが投票権はなく、宗主国が脱退すれば脱退します。宗主国は従属国ごとに#negative_value 5#!の[concept_influence]を支払い、大国は2倍、列強は4倍です。従属国を持つ国は加盟に前向きになります。"
+ },
+ "te_io_u_9_tt": {
+  "en": "#header $te_io_u_9$#!\\nWhether another country's subjects can be members.",
+  "ja": "#header $te_io_u_9$#!\\n他国の従属国が加盟できるかどうかです。"
+ },
+ "te_io_verdict_1": {
+  "en": "It would likely carry.",
+  "ja": "可決される見込みです。"
+ },
+ "te_io_verdict_2": {
+  "en": "It could go either way.",
+  "ja": "どちらに転ぶか分かりません。"
+ },
+ "te_io_verdict_3": {
+  "en": "It would likely fail.",
+  "ja": "否決される見込みです。"
  },
  "te_io_voted_against": {
   "en": "#negative_value Against#!",
@@ -44982,6 +47930,194 @@
  "te_io_voted_not": {
   "en": "Not yet",
   "ja": "未開始"
+ },
+ "te_io_votes_none": {
+  "en": "none against",
+  "ja": "反対なし"
+ },
+ "te_io_why_asks": {
+  "en": "\\n• What its rules ask in authority, tariffs and restraint: [ScriptContainer.GetVariableValue('te_io_why_asks')|+0]",
+  "ja": "\\n• 規則が権力、関税、自制の面で求めるもの：[ScriptContainer.GetVariableValue('te_io_why_asks')|+0]"
+ },
+ "te_io_why_bloc": {
+  "en": "\\n• The leader of another [concept_power_bloc] is a member: [ScriptContainer.GetVariableValue('te_io_why_bloc')|+0]",
+  "ja": "\\n• 別の[concept_power_bloc]の指導国が加盟している：[ScriptContainer.GetVariableValue('te_io_why_bloc')|+0]"
+ },
+ "te_io_why_calls": {
+  "en": "\\n• Members are called to fewer wars: [ScriptContainer.GetVariableValue('te_io_why_calls')|+0]",
+  "ja": "\\n• 加盟国が参戦を求められる戦争が減る：[ScriptContainer.GetVariableValue('te_io_why_calls')|+0]"
+ },
+ "te_io_why_clash": {
+  "en": "\\n• It is neutral, or sits in another for the same purpose and one of the two allows no second: [ScriptContainer.GetVariableValue('te_io_why_clash')|+0]",
+  "ja": "\\n• 中立であるか、同じ目的の別の機構に参加していて、いずれかが重複を認めない：[ScriptContainer.GetVariableValue('te_io_why_clash')|+0]"
+ },
+ "te_io_why_council": {
+  "en": "\\n• A say in a council: [ScriptContainer.GetVariableValue('te_io_why_council')|+0]",
+  "ja": "\\n• 評議会での発言権：[ScriptContainer.GetVariableValue('te_io_why_council')|+0]"
+ },
+ "te_io_why_door": {
+  "en": "\\n• The rule on admission can keep out [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag], which it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "ja": "\\n• 加盟承認の規則で、嫌っている[ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag]を締め出せる：[ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_many": {
+  "en": "\\n• The rule on admission can keep out [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_door')|0] more it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "ja": "\\n• 加盟承認の規則で、嫌っている[ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag]と他[ScriptContainer.GetVariableValue('te_io_fn_door')|0]か国を締め出せる：[ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_open": {
+  "en": "\\n• It would have no say over letting in [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag], which it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "ja": "\\n• 嫌っている[ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag]の加盟承認に発言権がない：[ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_open_many": {
+  "en": "\\n• It would have no say over letting in [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_door')|0] more it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "ja": "\\n• 嫌っている[ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag]と他[ScriptContainer.GetVariableValue('te_io_fn_door')|0]か国の加盟承認に発言権がない：[ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_duty": {
+  "en": "\\n• What staying out of a call costs: [ScriptContainer.GetVariableValue('te_io_why_duty')|+0]",
+  "ja": "\\n• 参戦要請を拒んだ場合の代償：[ScriptContainer.GetVariableValue('te_io_why_duty')|+0]"
+ },
+ "te_io_why_embargo": {
+  "en": "\\n• An [concept_embargo] between it and [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag], a member: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]",
+  "ja": "\\n• 同国と加盟国の[ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag]との間に[concept_embargo]がある：[ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]"
+ },
+ "te_io_why_embargo_many": {
+  "en": "\\n• An [concept_embargo] between it and [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag], and [ScriptContainer.GetVariableValue('te_io_fn_embargo')|0] more members: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]",
+  "ja": "\\n• 同国と[ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag]および他[ScriptContainer.GetVariableValue('te_io_fn_embargo')|0]か国の加盟国との間に[concept_embargo]がある：[ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]"
+ },
+ "te_io_why_fit": {
+  "en": "\\n• It is a country the organization is for: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]",
+  "ja": "\\n• 機構の対象となる国：[ScriptContainer.GetVariableValue('te_io_why_fit')|+0]"
+ },
+ "te_io_why_fit_not": {
+  "en": "\\n• It isn't a country the organization is for: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]",
+  "ja": "\\n• 機構の対象ではない国：[ScriptContainer.GetVariableValue('te_io_why_fit')|+0]"
+ },
+ "te_io_why_influence": {
+  "en": "\\n• It is short of [concept_influence] for a seat, or took one elsewhere this month: [ScriptContainer.GetVariableValue('te_io_why_influence')|+0]",
+  "ja": "\\n• 議席に必要な[concept_influence]が不足しているか、今月すでに別の議席を得た：[ScriptContainer.GetVariableValue('te_io_why_influence')|+0]"
+ },
+ "te_io_why_isolation": {
+  "en": "\\n• Its law of [GetLawType('law_isolationism').GetName]: [ScriptContainer.GetVariableValue('te_io_why_isolation')|+0]",
+  "ja": "\\n• 法律「[GetLawType('law_isolationism').GetName]」：[ScriptContainer.GetVariableValue('te_io_why_isolation')|+0]"
+ },
+ "te_io_why_leader": {
+  "en": "\\n• Only the leading member can propose: [ScriptContainer.GetVariableValue('te_io_why_leader')|+0]",
+  "ja": "\\n• 指導国だけが提案できる：[ScriptContainer.GetVariableValue('te_io_why_leader')|+0]"
+ },
+ "te_io_why_leave": {
+  "en": "\\n• Leaving costs nothing: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "ja": "\\n• 脱退に代償がない：[ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_leave_dear": {
+  "en": "\\n• Leaving would cost it relations and [concept_infamy]: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "ja": "\\n• 脱退すると関係と[concept_infamy]の面で代償を払う：[ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_leave_not": {
+  "en": "\\n• Leaving later would cost it relations and [concept_infamy]: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "ja": "\\n• 後で脱退すると関係と[concept_infamy]の面で代償を払う：[ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_market": {
+  "en": "\\n• The members' share of the world's [concept_gdp]: [ScriptContainer.GetVariableValue('te_io_why_market')|+0]",
+  "ja": "\\n• 世界の[concept_gdp]に占める加盟国の割合：[ScriptContainer.GetVariableValue('te_io_why_market')|+0]"
+ },
+ "te_io_why_other": {
+  "en": "\\n• It sits in another organization for the same purpose that does as much for it: [ScriptContainer.GetVariableValue('te_io_why_other')|+0]",
+  "ja": "\\n• 同じ目的で同等に役立つ別の機構に参加している：[ScriptContainer.GetVariableValue('te_io_why_other')|+0]"
+ },
+ "te_io_why_rel": {
+  "en": "\\n• Its average relations with the members, halved: [ScriptContainer.GetVariableValue('te_io_why_rel')|+0]",
+  "ja": "\\n• 加盟国との平均関係（半分）：[ScriptContainer.GetVariableValue('te_io_why_rel')|+0]"
+ },
+ "te_io_why_rival": {
+  "en": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag], a member, is its rival: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]",
+  "ja": "\\n• 加盟国の[ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag]がライバル：[ScriptContainer.GetVariableValue('te_io_why_rival')|+0]"
+ },
+ "te_io_why_rival_many": {
+  "en": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_rival')|0] more members are its rivals: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]",
+  "ja": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag]と他[ScriptContainer.GetVariableValue('te_io_fn_rival')|0]か国の加盟国がライバル：[ScriptContainer.GetVariableValue('te_io_why_rival')|+0]"
+ },
+ "te_io_why_say": {
+  "en": "\\n• Its votes would outweigh most: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]",
+  "ja": "\\n• 同国の票がほとんどの国を上回る：[ScriptContainer.GetVariableValue('te_io_why_say')|+0]"
+ },
+ "te_io_why_say_not": {
+  "en": "\\n• Its votes would count for little: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]",
+  "ja": "\\n• 同国の票はあまり重みがない：[ScriptContainer.GetVariableValue('te_io_why_say')|+0]"
+ },
+ "te_io_why_shared": {
+  "en": "\\n• A member stands against its rival [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag] too: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]",
+  "ja": "\\n• ある加盟国も、同国のライバルの[ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag]と対立している：[ScriptContainer.GetVariableValue('te_io_why_shared')|+0]"
+ },
+ "te_io_why_shared_many": {
+  "en": "\\n• Members stand against its rivals too, [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_shared')|0] more: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]",
+  "ja": "\\n• 加盟国も同国のライバル（[ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag]と他[ScriptContainer.GetVariableValue('te_io_fn_shared')|0]か国）と対立している：[ScriptContainer.GetVariableValue('te_io_why_shared')|+0]"
+ },
+ "te_io_why_strength": {
+  "en": "\\n• How strong its rules make it: [ScriptContainer.GetVariableValue('te_io_why_strength')|+0]",
+  "ja": "\\n• 規則がもたらす強度：[ScriptContainer.GetVariableValue('te_io_why_strength')|+0]"
+ },
+ "te_io_why_subjects": {
+  "en": "\\n• Its subjects come in with it: [ScriptContainer.GetVariableValue('te_io_why_subjects')|+0]",
+  "ja": "\\n• 従属国が共に加盟する：[ScriptContainer.GetVariableValue('te_io_why_subjects')|+0]"
+ },
+ "te_io_why_veto": {
+  "en": "\\n• Big decisions need its consent: [ScriptContainer.GetVariableValue('te_io_why_veto')|+0]",
+  "ja": "\\n• 重大な決定に同国の同意が必要：[ScriptContainer.GetVariableValue('te_io_why_veto')|+0]"
+ },
+ "te_io_why_war": {
+  "en": "\\n• It is at war with [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag], a member: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]",
+  "ja": "\\n• 加盟国の[ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag]と交戦中：[ScriptContainer.GetVariableValue('te_io_why_war')|+0]"
+ },
+ "te_io_why_war_many": {
+  "en": "\\n• It is at war with [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_war')|0] more members: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]",
+  "ja": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag]と他[ScriptContainer.GetVariableValue('te_io_fn_war')|0]か国の加盟国と交戦中：[ScriptContainer.GetVariableValue('te_io_why_war')|+0]"
+ },
+ "te_io_why_worst": {
+  "en": "\\n• It must be ready to defend even [ScriptContainer.MakeScope.Var('te_io_fw_worst').GetCountry.GetNameNoFlag], the member it likes least: [ScriptContainer.GetVariableValue('te_io_why_worst')|+0]",
+  "ja": "\\n• 最も嫌っている加盟国の[ScriptContainer.MakeScope.Var('te_io_fw_worst').GetCountry.GetNameNoFlag]さえ防衛する覚悟が必要：[ScriptContainer.GetVariableValue('te_io_why_worst')|+0]"
+ },
+ "te_io_with_many": {
+  "en": "[ScriptContainer.GetVariableValue('te_io_sn')|0] subjects sit with their overlords.",
+  "ja": "[ScriptContainer.GetVariableValue('te_io_sn')|0]か国の従属国が宗主国と共に参加しています。"
+ },
+ "te_io_with_one": {
+  "en": "One subject sits with its overlord.",
+  "ja": "1か国の従属国が宗主国と共に参加しています。"
+ },
+ "te_io_word_1": {
+  "en": "Defense",
+  "ja": "防衛"
+ },
+ "te_io_word_2": {
+  "en": "Economic",
+  "ja": "経済"
+ },
+ "te_io_word_3": {
+  "en": "Cooperation",
+  "ja": "協力"
+ },
+ "te_io_world_adj": {
+  "en": "World",
+  "ja": "世界"
+ },
+ "te_io_world_of": {
+  "en": "Nations",
+  "ja": "諸国"
+ },
+ "te_io_world_states": {
+  "en": "Sovereign",
+  "ja": "主権"
+ },
+ "te_io_would_1": {
+  "en": "\\n\\nIf we proposed it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "ja": "\\n\\n今提案した場合：賛成#v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!、反対#v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!、未定#v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!。[ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_would_4": {
+  "en": "\\n\\nIf we moved to expel it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "ja": "\\n\\n今追放の動議を出した場合：賛成#v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!、反対#v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!、未定#v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!。[ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_would_5": {
+  "en": "\\n\\nIf we moved to act against it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "ja": "\\n\\n今対抗措置の動議を出した場合：賛成#v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!、反対#v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!、未定#v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!。[ScriptContainer.GetCustom('te_io_verdict_t')]"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -45022,6 +48158,10 @@
  "te_je_see_through_tt": {
   "en": "#b See Through#!\\nFades this page so the map behind it shows, the journal entry's own map included: an entry's map shows only while its page is open. The page stays faded as you pick maps in the Map Room. Click again to bring the page back. Closing the page does too. The faded page still takes clicks.",
   "ja": "#b 透過#!\\nこのページを薄くして、背後のマップを見えるようにします。ジャーナル記事自身のマップも含みます。記事のマップはそのページを開いている間だけ表示されます。地図室でマップを選んでいる間も、ページは薄いままです。もう一度クリックするとページが元に戻ります。ページを閉じても元に戻ります。薄くなったページでもクリックは受け付けます。"
+ },
+ "te_jmap_air_war_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Bomber Range, each state colored by how much of its damage a raid by your bombers would do there. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "ja": "#b 地図に表示#!\\n地図室を「爆撃機の航続範囲」で開き、自国の爆撃機が空襲した場合に与えられる被害の割合に応じて各州を塗り分けます。地図はそのページを開いている間に表示されます。ページ左上の目のアイコンでページを薄くすると、地図全体が見えます。"
  },
  "te_jmap_area_bloc_none_tt": {
   "en": "#b $concept_power_bloc$#!\\nYou are in no [concept_power_bloc], so there is none to draw the maps over.",
@@ -45418,6 +48558,10 @@
  "te_jmap_pick_bloc_status": {
   "en": "Bloc Status",
   "ja": "ブロックの状況"
+ },
+ "te_jmap_pick_bomber_range": {
+  "en": "Bomber Range",
+  "ja": "爆撃機の航続範囲"
  },
  "te_jmap_pick_building_harshness": {
   "en": "Building Harshness",
@@ -49322,6 +52466,10 @@
  "te_military_tab_air_war_locked_tt": {
   "en": "#b $te_military_tab_air_war$#!\\nNot open yet. It opens once:\\n",
   "ja": "#b $te_military_tab_air_war$#!\\nまだ開放されていません。次の条件を満たすと開放されます：\\n"
+ },
+ "te_military_tab_air_war_tt": {
+  "en": "Your air wings, their missions, the next raid, and what bombing has cost both sides.",
+  "ja": "航空団、その任務、次の空襲、そして爆撃で双方が払った代償。"
  },
  "te_military_tab_covert": {
   "en": "Covert",

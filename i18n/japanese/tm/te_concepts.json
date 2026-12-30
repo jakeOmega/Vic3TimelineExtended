@@ -4448,8 +4448,16 @@
   "ja": "軍のクーデターとは、軍が独自の理由で起こす[concept_coup]です。誰が起こせるか、どう進むかはゲーム本体のルールで決まります。指揮官には忠誠が25未満であることと、国の[concept_coup_resistance]に対して十分な[concept_coup_strength]が必要です。\\n\\n軍が理由を持つのは次の場合です：\\n• 過去5年以内に戦争に敗れた（[concept_te_new_government]がある場合を除く）\\n• 革命が勃発まで半ばに達している\\n• 軍が反乱と2年間戦っている\\n• 国が債務不履行状態である\\n• 国内で外国の体制変更工作が全面的に稼働している\\n\\nそれぞれの理由により、該当する指揮官が行動を起こす確率が毎月5%加わり、最大15%になります。クーデターが終わった後の5年間、その国は安全です。"
  },
  "concept_te_aw_campaign_desc": {
-  "en": "A Bombing Campaign sends a country's aircraft over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach, one for each step of effort. A raid does more damage the more bombers get through, and less to a very populous state. The enemy's aircraft, Radar and Military Bases stop bombers. A Missile Defense System halves the damage in its state.\\n\\nBombers reach a state that borders our side's land, and every state in a [concept_strategic_region] where our side holds land. A raid does 70% of its damage in the other states of a bordering region. States farther away need $jet_engine_technology$.\\n\\nAn $building_air_base$ serves the raids. Aircraft without one fly at half strength. Each month, lost aircraft kill soldiers and officers in the states with a base.\\n\\nDamage repairs itself by 10% a month, or 20% in peace. Better targeting technology makes raids hit harder and kill fewer civilians.",
-  "ja": "爆撃作戦では、国の航空機が前線を越え、交戦中の敵の州へ送られます。\\n\\n空襲は毎月1回行われます。射程内で最も価値の高い州を、注力度1段階につき1つ攻撃します。突破した爆撃機が多いほど空襲の被害は大きくなり、人口の非常に多い州では小さくなります。敵の航空機、レーダー、軍事基地は爆撃機を阻止します。ミサイル防衛システムは、その州の被害を半減させます。\\n\\n爆撃機は、味方側の領土に接する州と、味方側が土地を持つ[concept_strategic_region]のすべての州に到達します。隣接する地域のその他の州では、空襲の被害は70%になります。より遠い州には$jet_engine_technology$が必要です。\\n\\n$building_air_base$が空襲を支えます。基地のない航空機は、半分の戦力で飛びます。毎月、失われた航空機の分、基地のある州で兵士と士官が死亡します。\\n\\n被害は毎月10%、平時には20%ずつ自然に回復します。照準技術が向上すると、空襲の打撃は増し、民間人の死者は減ります。"
+  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A Missile Defense System halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and railways doesn't.",
+  "ja": "爆撃作戦では、国の[concept_te_aw_wing]が前線を越え、交戦中の敵の州へ送られます。\\n\\n空襲は毎月1回行われます。射程内で最も価値の高い州から、州の人口100万ごとに航空団1個を割り当て、航空団がなくなるまで次の州へ進みます。\\n\\n迎撃機、軍事基地、レーダーは爆撃機を阻止します。州の被害は、突破する爆撃機の割合を超えることはありません。ミサイル防衛システムは、その州の被害を半減させます。\\n\\n爆撃機は、我が国と味方側の国の$building_air_base$がある州から出撃します。基地のある[concept_strategic_region]、基地の州に隣接する州、海を挟んだ州には、全力の被害を与えます。その方法で到達した地域のその他の州では、空襲の被害は70%になります。より遠い州には$jet_engine_technology$が必要で、後の世代の航空機や燃料を持つ航空団ほど大きな被害を与えます。\\n\\n都市への爆撃は[concept_infamy]を伴います。工業と鉄道への爆撃は伴いません。"
+ },
+ "concept_te_aw_effectiveness_desc": {
+  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA change of air doctrine lowers it for a year.",
+  "ja": "航空団の戦闘効率は、国の[concept_te_aw_wing]の価値を測る指標です。200%では、1個の航空団が2個分の爆撃、迎撃、州の防空を行います。\\n\\n次の技術はこれを高め、それぞれ前の技術の効果を置き換えます。$jet_engine_technology$は50%、$supersonic_aircraft$は75%、$stealth_technology$は150%、$space_militarization$は250%、$orbital_weapon_platforms$は400%です。航空団は2年かけて再装備し、ボーナスの半分だけ多くの飛行機を購入します。軍事基地の防空にも同じボーナスが適用されます。\\n\\n航空ドクトリンを変更すると、1年間低下します。"
+ },
+ "concept_te_aw_wing_desc": {
+  "en": "An Air Wing is a force of aircraft and the people who fly and serve them. Each level of an $building_air_base$ forms one in three months and then keeps it. Aircraft in armies are not part of it.\\n\\nA wing is either a bomber or an interceptor wing. Bombers fly the raids of a [concept_te_aw_campaign], and interceptors meet the enemy's. A neighbor's interceptors help an ally in the same war at half strength.\\n\\nThe wings lost on raids grow with the defense they meet, from 2% to 50% a month. The 300 people who fly a lost wing die with it, and its base forms another.",
+  "ja": "航空団とは、航空機と、それを飛ばし整備する人々からなる部隊です。$building_air_base$の各レベルは3か月で1個を編成し、その後も維持します。陸軍の航空機は含まれません。\\n\\n航空団は爆撃機または迎撃機の航空団のいずれかです。爆撃機は[concept_te_aw_campaign]の空襲に飛び、迎撃機は敵の爆撃機を迎え撃ちます。隣国の迎撃機は、同じ戦争の味方を半分の戦力で支援します。\\n\\n空襲で失われる航空団は、遭遇する防衛が強いほど増え、毎月2%から50%になります。失われた航空団を飛ばす300人は航空団とともに死亡し、基地は新たな航空団を編成します。"
  },
  "concept_te_backing_army_desc": {
   "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
@@ -14535,6 +14543,42 @@
   "en": "The owners of our robots and AI pay for the work they do, in proportion to our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!.",
   "ja": "ロボットとAIの所有者は、現在#v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!である自動化の割合に応じて、それらが行う仕事の分を負担します。"
  },
+ "te_aw_aircraft_modifier_desc": {
+  "en": "Better aircraft make each of our air wings count for more.",
+  "ja": "より優れた航空機により、各航空団の戦力がより大きく数えられます。"
+ },
+ "te_aw_auto": {
+  "en": "Auto: pick the best target",
+  "ja": "自動：最適な目標を選択"
+ },
+ "te_aw_buys_advanced_materials_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more advanced materials than wings standing by.",
+  "ja": "編成中または空襲中の航空団は、待機中の航空団よりも多くの先端素材を必要とします。"
+ },
+ "te_aw_buys_aeroplanes_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more aeroplanes than wings standing by.",
+  "ja": "編成中または空襲中の航空団は、待機中の航空団よりも多くの飛行機を必要とします。"
+ },
+ "te_aw_buys_ammunition_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more ammunition than wings standing by.",
+  "ja": "編成中または空襲中の航空団は、待機中の航空団よりも多くの弾薬を必要とします。"
+ },
+ "te_aw_buys_antimatter_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more antimatter than wings standing by.",
+  "ja": "編成中または空襲中の航空団は、待機中の航空団よりも多くの反物質を必要とします。"
+ },
+ "te_aw_buys_electricity_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more electricity than wings standing by.",
+  "ja": "編成中または空襲中の航空団は、待機中の航空団よりも多くの電力を必要とします。"
+ },
+ "te_aw_buys_oil_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more fuel than wings standing by.",
+  "ja": "編成中または空襲中の航空団は、待機中の航空団よりも多くの燃料を必要とします。"
+ },
+ "te_aw_buys_radios_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more radios than wings standing by.",
+  "ja": "編成中または空襲中の航空団は、待機中の航空団よりも多くの無線機を必要とします。"
+ },
  "te_aw_city_damage_modifier_desc": {
   "en": "Whole streets here have burned, and many families have lost their homes.",
   "ja": "ここでは通り一帯が焼け落ち、多くの家族が家を失いました。"
@@ -14546,6 +14590,10 @@
  "te_aw_rail_damage_modifier_desc": {
   "en": "Bridges and rail yards here have been hit, and trains wait for the line to be mended.",
   "ja": "ここの橋や操車場は攻撃を受け、列車は線路の修復を待っています。"
+ },
+ "te_aw_retraining_modifier_desc": {
+  "en": "Our crews are learning a new doctrine, and it will be a year before they fly as well as they did.",
+  "ja": "搭乗員は新しいドクトリンを習得中で、以前のように飛べるようになるには1年かかります。"
  },
  "te_cede_colony": {
   "en": "Cede Colony",
@@ -15355,13 +15403,57 @@
   "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
   "ja": "目的を同じくする国々は、どの勢力ブロックに属していても、常設の機構を作って結びつくことができます。左側で選んでそのページを読むか、新たに設立しましょう。"
  },
+ "te_io_ask_vote_against_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote against the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "ja": "国際機構の加盟国に、提出中の動議に反対票を投じるよう求めます。応じれば、その国は直ちに投票し、我が国は同国に[concept_obligation]を負います。"
+ },
+ "te_io_ask_vote_against_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote against the motion",
+  "ja": "[TARGET_COUNTRY.GetName]に動議への反対票を求める"
+ },
+ "te_io_ask_vote_against_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote against a motion",
+  "ja": "加盟国に動議への反対票を求める"
+ },
+ "te_io_ask_vote_against_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote against a motion",
+  "ja": "[COUNTRY.GetName]が[TARGET_COUNTRY.GetName]に動議への反対票を求める"
+ },
+ "te_io_ask_vote_for_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote for the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "ja": "国際機構の加盟国に、提出中の動議に賛成票を投じるよう求めます。応じれば、その国は直ちに投票し、我が国は同国に[concept_obligation]を負います。"
+ },
+ "te_io_ask_vote_for_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote for the motion",
+  "ja": "[TARGET_COUNTRY.GetName]に動議への賛成票を求める"
+ },
+ "te_io_ask_vote_for_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote for a motion",
+  "ja": "加盟国に動議への賛成票を求める"
+ },
+ "te_io_ask_vote_for_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote for a motion",
+  "ja": "[COUNTRY.GetName]が[TARGET_COUNTRY.GetName]に動議への賛成票を求める"
+ },
  "te_io_forsaken": {
   "en": "Refused a Defense Call",
   "ja": "防衛の要請を拒否"
  },
+ "te_io_gain": {
+  "en": " Strength: [ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%.",
+  "ja": " 強度：[ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%。"
+ },
+ "te_io_hold": {
+  "en": "\\nIts founding members stay until [ScriptContainer.GetVariableValue('te_io_hy')|0]. Players may leave sooner.",
+  "ja": "\\n創設加盟国は[ScriptContainer.GetVariableValue('te_io_hy')|0]年まで残ります。プレイヤーはより早く脱退できます。"
+ },
  "te_io_none": {
   "en": "There are none yet.",
   "ja": "まだ一つもありません。"
+ },
+ "te_io_people": {
+  "en": "$te_io_culture$ Peoples",
+  "ja": "$te_io_culture$諸民族"
  },
  "te_io_soon": {
   "en": "The first organizations can be founded from next month.",
@@ -15402,6 +15494,10 @@
  "te_jmap_pick_bloc_status_desc": {
   "en": "Color each state of a regional bloc under $te_pa_system_name$ by what its bloc has won or done, in these colors:\\n• Non-Compliance: crimson\\n• A Revenue Clawback: violet\\n• A fiscal compact: amber\\n• Fiscal Autonomy: gold\\n• A Special Economic Zone: teal\\n• A member with none of these: pale blue\\nStripes in a second status's color mark a state with two. A state in no bloc is pale.",
   "ja": "$te_pa_system_name$の下にある地域ブロックの各州を、ブロックが得たもの、行ったことで、次の色に色分けします。\\n• 不服従：深紅\\n• 収益の回収：紫\\n• 財政協定：琥珀色\\n• 財政自治：金色\\n• 経済特区：青緑\\n• いずれにも該当しない加盟州：淡い青\\n2つの状態に該当する州には、2つ目の状態の色の縞模様を付けます。ブロックのない州は淡い色です。"
+ },
+ "te_jmap_pick_bomber_range_desc": {
+  "en": "Color each state by how much of its damage a raid by your bombers would do there, pale to deep orange, on a fixed scale from 0% to 100%. It works in peace too, so you can see what a war would bring into range. Your own states are blue, and a state out of range is pale.\\nBombers fly from states with an $building_air_base$, yours and those of countries fighting beside you. Dark stripes mark those states, and pink stripes mark states damaged by bombing.",
+  "ja": "自国の爆撃機が空襲した場合に各州で与えられる被害の割合に応じて、0%から100%の固定の尺度で、薄い色から濃いオレンジ色に州を塗り分けます。平時でも機能するため、戦争で何が射程内に入るかを確認できます。自国の州は青、射程外の州は薄い色です。\\n爆撃機は、$building_air_base$のある州から出撃します。自国と味方として戦う国の基地です。濃い縞はそうした州を示し、ピンクの縞は爆撃で被害を受けた州を示します。"
  },
  "te_jmap_pick_building_harshness_desc": {
   "en": "Color each state by how much its [concept_local_climate] slows [concept_construction] and weakens [concept_infrastructure], in percent, after the relief its owner's technologies give: the state panel's Building row. Hard frost and scarce water both count. Worked out once a year.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_lo')|0]%#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_hi')|0]%#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_building_harshness_colors', 'te_jmap_color_in_force_none' )]",

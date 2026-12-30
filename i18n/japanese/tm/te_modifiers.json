@@ -1939,6 +1939,14 @@
   "en": "Bonus to your [concept_subjugation_strength] when leading a Trade League and the target's [concept_economic_dependence] on you is at least #b Reliant#! (level 3 of 5).",
   "ja": "貿易同盟を率い、標的の自らへの[concept_economic_dependence]が少なくとも#b 依存的#!（5段階中のレベル3）である場合の[concept_subjugation_strength]へのボーナス。"
  },
+ "country_te_aw_effectiveness_mult": {
+  "en": "Wing Effectiveness",
+  "ja": "航空団の戦闘効率"
+ },
+ "country_te_aw_effectiveness_mult_desc": {
+  "en": "How much each of our [concept_te_aw_wing] counts for",
+  "ja": "各[concept_te_aw_wing]の戦力がどれだけに数えられるか"
+ },
  "country_te_mon_adopter_credit_standing_add": {
   "en": "Adopters’ [concept_banking_credit_standing]",
   "ja": "採用国の[concept_banking_credit_standing]"
@@ -6999,13 +7007,21 @@
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
   "ja": "この州の$building_space_forces_base$が、所有国の艦隊の乗員、海兵隊としての戦闘、植民地の人員モジュールの要員として訓練する人々：艦隊戦力1ポイントには#v 100#!、海兵大隊または1モジュールレベルには#v 1,000#!が必要。州が占領されている間も数えられる。すでに軌道上にいるからだ。"
  },
+ "state_te_aw_aircraft_add": {
+  "en": "[concept_te_aw_effectiveness] from Aircraft",
+  "ja": "航空機による[concept_te_aw_effectiveness]"
+ },
+ "state_te_aw_aircraft_add_desc": {
+  "en": "What these aircraft add to the country's [concept_te_aw_effectiveness] once its wings have rearmed, which takes two years",
+  "ja": "航空団の再装備（2年かかる）が終わった後に、これらの航空機が国の[concept_te_aw_effectiveness]に加える値"
+ },
  "state_te_aw_base_add": {
-  "en": "Aircraft Battalions Served",
-  "ja": "支援可能な航空大隊数"
+  "en": "Air Wings Supplied",
+  "ja": "補給できる航空団"
  },
  "state_te_aw_base_add_desc": {
-  "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
-  "ja": "この州の$building_air_base$が[concept_te_aw_campaign]で支援できる航空機の大隊数"
+  "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
+  "ja": "この州の$building_air_base$が補給できる[concept_te_aw_wing]の数です。方式に記載された商品で、待機中の航空団1個を維持します。編成中または空襲中の航空団は、より多く購入します。"
  },
  "state_te_resistance_add": {
   "en": "[concept_te_resistance] under Occupation",

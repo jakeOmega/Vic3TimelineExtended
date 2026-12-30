@@ -516,8 +516,8 @@
   "de": "Luftkrieg aktiviert"
  },
  "setting_te_air_war_enabled_desc": {
-  "en": "Countries at war can send bombers against an enemy's industry, railways or cities, and must defend against theirs. The raids damage states, kill people and change how long a country is willing to fight. This is new and has not been played much.",
-  "de": "Länder im Krieg können Bomber gegen die Industrie, die Eisenbahnen oder die Städte eines Feindes schicken und müssen sich gegen dessen Bomber verteidigen. Die Angriffe beschädigen Staaten, töten Menschen und verändern, wie lange ein Land zu kämpfen bereit ist. Dies ist neu und wurde noch wenig gespielt."
+  "en": "Air Bases form air wings, which bomb an enemy's industry, railways or cities, or intercept its bombers. The raids damage states, kill people and change how long a country is willing to fight.",
+  "de": "Luftstützpunkte stellen Luftgeschwader auf, die die Industrie, die Eisenbahnen oder die Städte eines Feindes bombardieren oder seine Bomber abfangen. Die Angriffe beschädigen Staaten, töten Menschen und verändern, wie lange ein Land zu kämpfen bereit ist."
  },
  "setting_te_batch_investment_disabled": {
   "en": "Batched Investment Disabled",
@@ -596,8 +596,8 @@
   "de": "Organisationen aktiviert"
  },
  "setting_te_organizations_enabled_desc": {
-  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much.",
-  "de": "Länder können ständige Organisationen für Verteidigung, Handel oder Beratung gründen und ihnen beitreten, mehreren zugleich und gleich welchem Block sie angehören. Die Mitglieder stimmen darüber ab, wer beitritt, wie eng sie gebunden sind und gegen wen sie vorgehen. Dies ist neu und wurde noch wenig gespielt."
+  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against.",
+  "de": "Länder können ständige Organisationen für Verteidigung, Handel oder Beratung gründen und ihnen beitreten, mehreren zugleich und gleich welchem Block sie angehören. Die Mitglieder stimmen darüber ab, wer beitritt, wie eng sie gebunden sind und gegen wen sie vorgehen."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

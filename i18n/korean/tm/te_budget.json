@@ -191,6 +191,14 @@
   "en": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
   "ko": "정부 행정 청사 비용 중 어떤 기관에도 배정되지 않는 몫입니다. 사용하지 않은 역량과 기관 밖에서 사용한 행정력이 해당합니다."
  },
+ "te_budget_chart_air_bases": {
+  "en": "Air Bases",
+  "ko": "공군 기지"
+ },
+ "te_budget_chart_air_bases_tt": {
+  "en": "The wages and goods of Air Bases, which form and keep the air wings of the strategic air war.",
+  "ko": "전략 항공전의 비행단을 편성하고 유지하는 공군 기지의 임금과 상품입니다."
+ },
  "te_budget_chart_army": {
   "en": "Army",
   "ko": "육군"

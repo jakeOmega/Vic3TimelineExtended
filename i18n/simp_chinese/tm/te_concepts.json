@@ -4448,8 +4448,16 @@
   "zh": "军队政变是军队出于自身原因发动的[concept_coup]。谁能发动政变、政变如何进行，由原版游戏的规则决定：指挥官的忠诚度须低于25，其[concept_coup_strength]须足以对抗该国的[concept_coup_resistance]。\\n\\n出现以下情况时，军队就有了理由：\\n• 该国在过去5年内输掉过战争，除非它有[concept_te_new_government]\\n• 一场革命的爆发进程过半\\n• 军队与叛军作战已达2年\\n• 该国处于债务违约状态\\n• 外国在该国的政权更迭行动已全面展开\\n\\n每个理由使这样的指挥官每月有5%的几率动手，合计至多15%。一场政变结束后，该国在5年内是安全的。"
  },
  "concept_te_aw_campaign_desc": {
-  "en": "A Bombing Campaign sends a country's aircraft over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach, one for each step of effort. A raid does more damage the more bombers get through, and less to a very populous state. The enemy's aircraft, Radar and Military Bases stop bombers. A Missile Defense System halves the damage in its state.\\n\\nBombers reach a state that borders our side's land, and every state in a [concept_strategic_region] where our side holds land. A raid does 70% of its damage in the other states of a bordering region. States farther away need $jet_engine_technology$.\\n\\nAn $building_air_base$ serves the raids. Aircraft without one fly at half strength. Each month, lost aircraft kill soldiers and officers in the states with a base.\\n\\nDamage repairs itself by 10% a month, or 20% in peace. Better targeting technology makes raids hit harder and kill fewer civilians.",
-  "zh": "轰炸行动派一国的飞机越过前线，打击与之交战的敌国地区。\\n\\n空袭每月进行一次，打击航程内价值最高的地区，投入力度每一级对应一个地区。突防的轰炸机越多，空袭造成的破坏越大；人口极稠密的地区受损较轻。敌方的飞机、雷达和军事基地会拦阻轰炸机。导弹防御系统使其所在地区受到的破坏减半。\\n\\n轰炸机能够到达与我方领土接壤的地区，以及我方持有领土的[concept_strategic_region]内的每个地区。在接壤区域的其他地区，空袭造成70%的破坏。更远的地区需要$jet_engine_technology$。\\n\\n$building_air_base$为空袭提供服务。没有基地的飞机以一半的实力飞行。每个月，损失的飞机会使设有基地的地区中的士兵和军官丧生。\\n\\n破坏每月自行修复10%，和平时期为20%。更好的瞄准技术使空袭打击更猛，且平民死亡更少。"
+  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A Missile Defense System halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and railways doesn't.",
+  "zh": "轰炸行动派一国的[concept_te_aw_wing]越过前线，打击与之交战的敌国地区。\\n\\n空袭每月进行一次。它们优先打击航程内价值最高的地区，地区内每百万人出动一支联队，然后依次打击下一个，直到没有可用的联队。\\n\\n拦截机、军事基地和雷达会拦阻轰炸机。地区所受破坏不会超过突防轰炸机所占的比例。导弹防御系统使其所在地区受到的破坏减半。\\n\\n轰炸机从建有$building_air_base$的地区起飞，包括我方和并肩作战国家的基地。在基地所在的[concept_strategic_region]、与基地所在地区相邻的地区以及隔海相望的地区，空袭造成全部破坏。在以这种方式到达的区域内的其他地区，空袭造成70%的破坏。更远的地区需要$jet_engine_technology$，且使用更新式飞机或燃料的联队会使其受损更重。\\n\\n轰炸城市会带来[concept_infamy]。轰炸工业和铁路则不会。"
+ },
+ "concept_te_aw_effectiveness_desc": {
+  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA change of air doctrine lowers it for a year.",
+  "zh": "联队效能衡量一国[concept_te_aw_wing]的战力。效能为200%时，一支联队的轰炸、拦截和掩护地区能力相当于两支。\\n\\n以下科技可提高效能，后者取代前者：$jet_engine_technology$提高50%，$supersonic_aircraft$提高75%，$stealth_technology$提高150%，$space_militarization$提高250%，$orbital_weapon_platforms$提高400%。联队在两年内换装，所购飞机数量按加成的一半增加。军事基地在防空方面获得相同加成。\\n\\n更改航空学说会使效能降低一年。"
+ },
+ "concept_te_aw_wing_desc": {
+  "en": "An Air Wing is a force of aircraft and the people who fly and serve them. Each level of an $building_air_base$ forms one in three months and then keeps it. Aircraft in armies are not part of it.\\n\\nA wing is either a bomber or an interceptor wing. Bombers fly the raids of a [concept_te_aw_campaign], and interceptors meet the enemy's. A neighbor's interceptors help an ally in the same war at half strength.\\n\\nThe wings lost on raids grow with the defense they meet, from 2% to 50% a month. The 300 people who fly a lost wing die with it, and its base forms another.",
+  "zh": "航空联队是由飞机以及飞行和保障人员组成的部队。$building_air_base$的每一级在三个月内组建一支联队，并持续维持。陆军中的飞机不属于航空联队。\\n\\n每支联队要么是轰炸联队，要么是拦截联队。轰炸机执行[concept_te_aw_campaign]的空袭，拦截机迎击敌方的空袭。邻国的拦截机以一半的实力支援同一场战争中的盟友。\\n\\n空袭中损失的联队数随所遇防御而增加，每月从2%到50%不等。驾驶损失联队的300人随之丧生，其基地会另组一支。"
  },
  "concept_te_backing_army_desc": {
   "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
@@ -14535,6 +14543,42 @@
   "en": "The owners of our robots and AI pay for the work they do, in proportion to our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!.",
   "zh": "我们的机器人和人工智能的所有者按其所做的工作纳税，税额与我们的自动化占比（目前为#v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!）成比例。"
  },
+ "te_aw_aircraft_modifier_desc": {
+  "en": "Better aircraft make each of our air wings count for more.",
+  "zh": "更好的飞机让我方每支航空联队发挥更大作用。"
+ },
+ "te_aw_auto": {
+  "en": "Auto: pick the best target",
+  "zh": "自动：选择最佳目标"
+ },
+ "te_aw_buys_advanced_materials_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more advanced materials than wings standing by.",
+  "zh": "组建中或执行空袭的联队比待命的联队需要更多先进材料。"
+ },
+ "te_aw_buys_aeroplanes_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more aeroplanes than wings standing by.",
+  "zh": "组建中或执行空袭的联队比待命的联队需要更多飞机。"
+ },
+ "te_aw_buys_ammunition_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more ammunition than wings standing by.",
+  "zh": "组建中或执行空袭的联队比待命的联队需要更多弹药。"
+ },
+ "te_aw_buys_antimatter_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more antimatter than wings standing by.",
+  "zh": "组建中或执行空袭的联队比待命的联队需要更多反物质。"
+ },
+ "te_aw_buys_electricity_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more electricity than wings standing by.",
+  "zh": "组建中或执行空袭的联队比待命的联队需要更多电力。"
+ },
+ "te_aw_buys_oil_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more fuel than wings standing by.",
+  "zh": "组建中或执行空袭的联队比待命的联队需要更多燃料。"
+ },
+ "te_aw_buys_radios_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more radios than wings standing by.",
+  "zh": "组建中或执行空袭的联队比待命的联队需要更多无线电设备。"
+ },
  "te_aw_city_damage_modifier_desc": {
   "en": "Whole streets here have burned, and many families have lost their homes.",
   "zh": "这里整条整条的街道被烧毁，许多家庭失去了家园。"
@@ -14546,6 +14590,10 @@
  "te_aw_rail_damage_modifier_desc": {
   "en": "Bridges and rail yards here have been hit, and trains wait for the line to be mended.",
   "zh": "这里的桥梁和铁路货场遭到打击，列车等待线路修复。"
+ },
+ "te_aw_retraining_modifier_desc": {
+  "en": "Our crews are learning a new doctrine, and it will be a year before they fly as well as they did.",
+  "zh": "我方机组正在学习新的学说，要一年后才能恢复原有的飞行水平。"
  },
  "te_cede_colony": {
   "en": "Cede Colony",
@@ -15355,13 +15403,57 @@
   "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
   "zh": "志同道合的国家无论身处哪个集团，都可以在一个常设组织中结盟共事。在左侧选择一个查看其页面，或创建一个新组织。"
  },
+ "te_io_ask_vote_against_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote against the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "zh": "请求某国际组织的成员同伴对其面前的动议投反对票。如果它同意，它会立即投票，我们欠它一项[concept_obligation]。"
+ },
+ "te_io_ask_vote_against_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote against the motion",
+  "zh": "我们请求[TARGET_COUNTRY.GetName]对该动议投反对票"
+ },
+ "te_io_ask_vote_against_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote against a motion",
+  "zh": "请求成员同伴对某项动议投反对票"
+ },
+ "te_io_ask_vote_against_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote against a motion",
+  "zh": "[COUNTRY.GetName]请求[TARGET_COUNTRY.GetName]对某项动议投反对票"
+ },
+ "te_io_ask_vote_for_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote for the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "zh": "请求某国际组织的成员同伴对其面前的动议投赞成票。如果它同意，它会立即投票，我们欠它一项[concept_obligation]。"
+ },
+ "te_io_ask_vote_for_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote for the motion",
+  "zh": "我们请求[TARGET_COUNTRY.GetName]对该动议投赞成票"
+ },
+ "te_io_ask_vote_for_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote for a motion",
+  "zh": "请求成员同伴对某项动议投赞成票"
+ },
+ "te_io_ask_vote_for_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote for a motion",
+  "zh": "[COUNTRY.GetName]请求[TARGET_COUNTRY.GetName]对某项动议投赞成票"
+ },
  "te_io_forsaken": {
   "en": "Refused a Defense Call",
   "zh": "拒绝防务召集"
  },
+ "te_io_gain": {
+  "en": " Strength: [ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%.",
+  "zh": "强度：[ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%。"
+ },
+ "te_io_hold": {
+  "en": "\\nIts founding members stay until [ScriptContainer.GetVariableValue('te_io_hy')|0]. Players may leave sooner.",
+  "zh": "\\n其创始成员须留任至[ScriptContainer.GetVariableValue('te_io_hy')|0]年。玩家可以提前退出。"
+ },
  "te_io_none": {
   "en": "There are none yet.",
   "zh": "目前还没有任何组织。"
+ },
+ "te_io_people": {
+  "en": "$te_io_culture$ Peoples",
+  "zh": "$te_io_culture$民族"
  },
  "te_io_soon": {
   "en": "The first organizations can be founded from next month.",
@@ -15402,6 +15494,10 @@
  "te_jmap_pick_bloc_status_desc": {
   "en": "Color each state of a regional bloc under $te_pa_system_name$ by what its bloc has won or done, in these colors:\\n• Non-Compliance: crimson\\n• A Revenue Clawback: violet\\n• A fiscal compact: amber\\n• Fiscal Autonomy: gold\\n• A Special Economic Zone: teal\\n• A member with none of these: pale blue\\nStripes in a second status's color mark a state with two. A state in no bloc is pale.",
   "zh": "按地区集团在$te_pa_system_name$下赢得或所做之事，为地区集团所属的各地区着色，色彩如下：\\n• 不合规：深红\\n• 收入追缴：紫罗兰\\n• 财政协定：琥珀\\n• 财政自主：金\\n• 经济特区：青绿\\n• 以上皆无的成员：淡蓝\\n以第二种状态的颜色加条纹，表示同时具有两种状态的地区。不属于任何集团的地区为淡色。"
+ },
+ "te_jmap_pick_bomber_range_desc": {
+  "en": "Color each state by how much of its damage a raid by your bombers would do there, pale to deep orange, on a fixed scale from 0% to 100%. It works in peace too, so you can see what a war would bring into range. Your own states are blue, and a state out of range is pale.\\nBombers fly from states with an $building_air_base$, yours and those of countries fighting beside you. Dark stripes mark those states, and pink stripes mark states damaged by bombing.",
+  "zh": "按我方轰炸机空袭各地区可造成的破坏比例给地区上色，从浅橙到深橙，采用从0%到100%的固定刻度。和平时期同样适用，可借此了解开战后哪些地区会进入航程。己方地区为蓝色，航程外地区颜色浅淡。\\n轰炸机从建有$building_air_base$的地区起飞，包括己方和并肩作战国家的基地。深色条纹标示这些地区，粉色条纹标示遭轰炸受损的地区。"
  },
  "te_jmap_pick_building_harshness_desc": {
   "en": "Color each state by how much its [concept_local_climate] slows [concept_construction] and weakens [concept_infrastructure], in percent, after the relief its owner's technologies give: the state panel's Building row. Hard frost and scarce water both count. Worked out once a year.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_lo')|0]%#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_hi')|0]%#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_building_harshness_colors', 'te_jmap_color_in_force_none' )]",

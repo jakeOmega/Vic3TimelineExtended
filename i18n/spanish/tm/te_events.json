@@ -23624,16 +23624,16 @@
   "es": "Que vuelvan nuestros propios bombarderos."
  },
  "te_aw.1.b_tt": {
-  "en": "Our raids stop, and all our aircraft move to $TE_AW_HOME_BUTTON$",
-  "es": "Nuestras incursiones cesan, y todos nuestros aviones pasan a $TE_AW_HOME_BUTTON$"
+  "en": "Our raids stop, and our bombers begin to retrain as interceptors",
+  "es": "Nuestras incursiones cesan, y nuestros bombarderos empiezan a reconvertirse en interceptores"
  },
  "te_aw.1.c": {
   "en": "Ask the people to carry on.",
   "es": "Pidamos al pueblo que siga adelante."
  },
  "te_aw.1.d": {
-  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. Some of our own aircraft and guns answered, too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
-  "es": "Los bombarderos de [SCOPE.sCountry('te_aw_a').GetName] han pasado por encima de nuestros ejércitos y han golpeado muy por detrás de ellos. Algunos de nuestros aviones y cañones respondieron, demasiado tarde para detener la incursión. Vendrán más, y la gente pregunta al gobierno adónde debe ir cuando suenen las sirenas."
+  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. The alarm was given too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
+  "es": "Los bombarderos de [SCOPE.sCountry('te_aw_a').GetName] han pasado por encima de nuestros ejércitos y han golpeado muy por detrás de ellos. La alarma se dio demasiado tarde para detener la incursión. Vendrán más, y la gente pregunta al gobierno adónde debe ir cuando suenen las sirenas."
  },
  "te_aw.1.f": {
   "en": "The warden's report ran to four pages. It listed the streets that were closed, the wells that were safe, and the school where families could sleep until something better was found. At the bottom, under Remarks, the warden had written that the sirens began after the first bombs fell. Nobody had told the man who worked them that the telephone line ran past the rail yard. A bicycle has been requested, with a boy to ride it, and a second line that goes the long way round.",

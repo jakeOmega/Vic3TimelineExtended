@@ -10755,21 +10755,29 @@
   "en": "The Air War",
   "ja": "航空戦"
  },
+ "je_te_air_war_bombing": {
+  "en": "We are bombing [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]を爆撃中です。"
+ },
  "je_te_air_war_home": {
-  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
-  "ja": "我が国の航空機は#v 本土防空#!に充てられています。我が軍の爆撃機は[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]に到達できます。"
+  "en": "We are not bombing anyone. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "ja": "どの国も爆撃していません。我が軍の爆撃機は[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]に到達できます。"
  },
  "je_te_air_war_invalid_conclusion_desc": {
-  "en": "The bombers have stopped flying.",
-  "ja": "爆撃機は飛ぶのをやめました。"
+  "en": "The war is over, or bombers no longer reach anyone in it.",
+  "ja": "戦争が終わったか、爆撃機がもはやどの交戦国にも到達できません。"
  },
  "je_te_air_war_no_reach": {
-  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
-  "ja": "我が軍の爆撃機はどの敵にも到達できないため、航空機は#v 本土防空#!に充てられています。"
+  "en": "Our bombers can't reach any enemy.",
+  "ja": "我が軍の爆撃機はどの敵にも到達できません。"
+ },
+ "je_te_air_war_no_wings": {
+  "en": "We have no [concept_te_aw_wing] of our own. Only our Military Bases, and the wings of neighbors who fight beside us, defend our states.",
+  "ja": "我が国には自前の[concept_te_aw_wing]がありません。州を守るのは軍事基地と、共に戦う隣国の航空団だけです。"
  },
  "je_te_air_war_reason": {
-  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
-  "ja": "この戦争が戦われる場所は、もはや前線だけではありません。爆撃機は陸軍の頭上を越え、後方の工場、鉄道、都市を攻撃できます。各国政府は、[concept_te_aw_campaign]を始めるか、航空機を本土防空に残すかを決めなければなりません。"
+  "en": "Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide how many of its [concept_te_aw_wing] will bomb an enemy, and how many will stay home to meet the enemy's.\\n\\nTheir missions are set in the Military panel's $te_military_tab_air_war$ tab.",
+  "ja": "爆撃機は陸軍の頭上を越え、後方の工場、鉄道、都市を攻撃できます。各国政府は、[concept_te_aw_wing]のうち何個で敵を爆撃し、何個を敵の爆撃機を迎え撃つために残すかを決めなければなりません。\\n\\n任務は軍事パネルの$te_military_tab_air_war$タブで設定します。"
  },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",

@@ -10855,21 +10855,29 @@
   "en": "The Air War",
   "es": "La guerra aérea"
  },
+ "je_te_air_war_bombing": {
+  "en": "We are bombing [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "es": "Estamos bombardeando [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]."
+ },
  "je_te_air_war_home": {
-  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
-  "es": "Nuestros aviones se reservan para la #v Defensa nacional#!. Nuestros bombarderos podrían alcanzar [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]."
+  "en": "We are not bombing anyone. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "es": "No estamos bombardeando a nadie. Nuestros bombarderos podrían alcanzar [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]."
  },
  "je_te_air_war_invalid_conclusion_desc": {
-  "en": "The bombers have stopped flying.",
-  "es": "Los bombarderos han dejado de volar."
+  "en": "The war is over, or bombers no longer reach anyone in it.",
+  "es": "La guerra ha terminado, o los bombarderos ya no alcanzan a nadie en ella."
  },
  "je_te_air_war_no_reach": {
-  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
-  "es": "Nuestros bombarderos no pueden alcanzar a ningún enemigo, así que nuestros aviones se reservan para la #v Defensa nacional#!."
+  "en": "Our bombers can't reach any enemy.",
+  "es": "Nuestros bombarderos no pueden alcanzar a ningún enemigo."
+ },
+ "je_te_air_war_no_wings": {
+  "en": "We have no [concept_te_aw_wing] of our own. Only our Military Bases, and the wings of neighbors who fight beside us, defend our states.",
+  "es": "No tenemos [concept_te_aw_wing|l] propias. Solo nuestras bases militares y las alas de los vecinos que luchan a nuestro lado defienden nuestros estados."
  },
  "je_te_air_war_reason": {
-  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
-  "es": "El frente ya no es el único lugar donde se libra esta guerra. Los bombarderos pueden pasar por encima de los ejércitos y golpear las fábricas, los ferrocarriles y las ciudades que hay detrás. Cada gobierno debe decidir si inicia una [concept_te_aw_campaign|l] o reserva sus aviones para la defensa nacional."
+  "en": "Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide how many of its [concept_te_aw_wing] will bomb an enemy, and how many will stay home to meet the enemy's.\\n\\nTheir missions are set in the Military panel's $te_military_tab_air_war$ tab.",
+  "es": "Los bombarderos pueden pasar por encima de los ejércitos y golpear las fábricas, los ferrocarriles y las ciudades que hay detrás. Cada gobierno debe decidir cuántas de sus [concept_te_aw_wing|l] bombardearán a un enemigo y cuántas se quedarán para hacer frente a las del enemigo.\\n\\nSus misiones se fijan en la pestaña $te_military_tab_air_war$ del panel Ejército."
  },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",

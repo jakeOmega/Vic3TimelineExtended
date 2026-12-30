@@ -168,8 +168,44 @@
   "zh": "AI优化运营"
  },
  "pm_air_base": {
-  "en": "Air Base Operations",
-  "zh": "空军基地运营"
+  "en": "Propeller Aircraft Crews",
+  "zh": "螺旋桨飞机机组"
+ },
+ "pm_air_base_aerospace": {
+  "en": "Spaceplane Crews",
+  "zh": "空天飞机机组"
+ },
+ "pm_air_base_fuel_antimatter": {
+  "en": "Antimatter Engines",
+  "zh": "反物质发动机"
+ },
+ "pm_air_base_fuel_hydrogen": {
+  "en": "Hydrogen Fuel",
+  "zh": "氢燃料"
+ },
+ "pm_air_base_fuel_microfusion": {
+  "en": "Microfusion Engines",
+  "zh": "微型聚变发动机"
+ },
+ "pm_air_base_fuel_oil": {
+  "en": "Aviation Fuel",
+  "zh": "航空燃料"
+ },
+ "pm_air_base_jets": {
+  "en": "Jet Aircraft Crews",
+  "zh": "喷气式飞机机组"
+ },
+ "pm_air_base_orbital": {
+  "en": "Orbital Strike Craft Crews",
+  "zh": "轨道攻击机机组"
+ },
+ "pm_air_base_stealth": {
+  "en": "Stealth Aircraft Crews",
+  "zh": "隐身飞机机组"
+ },
+ "pm_air_base_supersonic": {
+  "en": "Supersonic Aircraft Crews",
+  "zh": "超音速飞机机组"
  },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
@@ -9492,8 +9528,8 @@
   "zh": "先进材料制造厂"
  },
  "pmg_base_building_air_base": {
-  "en": "Base",
-  "zh": "基地"
+  "en": "Crews",
+  "zh": "机组"
  },
  "pmg_base_building_antimatter_engine": {
   "en": "Antimatter Engine",
@@ -10306,6 +10342,10 @@
  "pmg_franco_belge_raismes_works": {
   "en": "Franco-Belge Raismes Works",
   "zh": "法比雷姆工厂"
+ },
+ "pmg_fuel_building_air_base": {
+  "en": "Fuel",
+  "zh": "燃料"
  },
  "pmg_fundicao_ipanema_sorocaba_foundry": {
   "en": "Fundição Ipanema Sorocaba Foundry",

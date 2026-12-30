@@ -3244,12 +3244,20 @@
   "ko": "회원국 소집"
  },
  "notification_te_io_msg_carried_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted [GetPlayer.GetCustom('te_io_ev_what')].",
-  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.GetCustom('te_io_ev_what')] 가결했습니다."
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')] 가결했습니다."
  },
  "notification_te_io_msg_carried_name": {
   "en": "Motion Carried",
   "ko": "안건 가결"
+ },
+ "notification_te_io_msg_embargo_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to embargo us. Every member that voted for it takes part.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 우리에 대한 통상 금지를 의결했습니다. 찬성한 모든 회원국이 참여합니다."
+ },
+ "notification_te_io_msg_embargo_name": {
+  "en": "Embargoed by an Organization",
+  "ko": "국제 기구의 통상 금지"
  },
  "notification_te_io_msg_ended_desc": {
   "en": "We are the last member of the [GetPlayer.GetCustom('te_io_ev_name')], and it is no more.",
@@ -3268,8 +3276,8 @@
   "ko": "침략 행위로 제명"
  },
  "notification_te_io_msg_failed_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')].",
-  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.GetCustom('te_io_ev_what')] 부결했습니다."
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')] 부결했습니다."
  },
  "notification_te_io_msg_failed_name": {
   "en": "Motion Defeated",
@@ -3282,6 +3290,22 @@
  "notification_te_io_msg_founded_name": {
   "en": "Organization Founded",
   "ko": "기구 창설"
+ },
+ "notification_te_io_msg_joined_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken a seat in the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName](이)가 [GetPlayer.GetCustom('te_io_ev_name')]에 회원국으로 가입했습니다."
+ },
+ "notification_te_io_msg_joined_name": {
+  "en": "New Member",
+  "ko": "신규 회원국"
+ },
+ "notification_te_io_msg_turned_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for our embargo on a fellow member.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 동료 회원국에 대한 통상 금지를 이유로 우리를 제명했습니다."
+ },
+ "notification_te_io_msg_turned_name": {
+  "en": "Expelled for an Embargo",
+  "ko": "통상 금지로 제명"
  },
  "notification_te_law_replaced_notice_desc": {
   "en": "One of our laws could no longer stand with our other laws or with what we have researched. [SCOPE.sLaw('te_law_sweep_new_law').GetName] has taken its place.",

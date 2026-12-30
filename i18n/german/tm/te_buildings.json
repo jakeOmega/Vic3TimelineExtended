@@ -32,8 +32,8 @@
   "de": "Luftstützpunkt"
  },
  "building_air_base_desc": {
-  "en": "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength.",
-  "de": "Startbahnen, Hangars und Unterkünfte für die Besatzungen, die unsere Angriffe fliegen, und für die Leute, die ihre Flugzeuge in der Luft halten. Jede besetzte Stufe versorgt #v 5#! Flugzeugbataillone in einer [concept_te_aw_campaign]. Flugzeuge ohne Stützpunkt greifen mit halber Stärke an."
+  "en": "Runways, hangars and workshops for our [concept_te_aw_wing]. Each level forms one wing in three months, and keeps it supplied with aircraft, fuel and ammunition. Bombers fly from the states that have one, so a base near an enemy reaches more of its states.",
+  "de": "Startbahnen, Hangars und Werkstätten für unsere [concept_te_aw_wing]. Jede Stufe stellt in drei Monaten ein Geschwader auf und versorgt es mit Flugzeugen, Treibstoff und Munition. Bomber starten aus den Staaten, die einen solchen Stützpunkt haben, sodass ein Stützpunkt nahe einem Feind mehr seiner Staaten erreicht."
  },
  "building_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",

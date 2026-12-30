@@ -13051,6 +13051,14 @@
   "en": "Bombing Campaign",
   "es": "Campaña de bombardeo"
  },
+ "concept_te_aw_effectiveness": {
+  "en": "Wing Effectiveness",
+  "es": "Eficacia de las alas"
+ },
+ "concept_te_aw_wing": {
+  "en": "Air Wings",
+  "es": "Alas aéreas"
+ },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
   "es": "Apoyo en el ejército"
@@ -28783,6 +28791,10 @@
   "en": "Nuclear Terror",
   "es": "Terror nuclear"
  },
+ "nuclear_tactical_strike_air_bases_tt": {
+  "en": "Each $building_air_base$ in the state loses half its levels.",
+  "es": "Cada $building_air_base$ del estado pierde la mitad de sus niveles."
+ },
  "nuclear_tactical_strike_installations_tt": {
   "en": "Each naval fortification and military base in the state loses half its levels.",
   "es": "Cada fortificación naval y cada base militar del estado pierde la mitad de sus niveles."
@@ -35056,48 +35068,424 @@
   "es": "Impuesto sobre los robots"
  },
  "te_aw_ai_base_cap_tt": {
-  "en": "An AI country builds Air Bases only while its aircraft need more of them, and only out of default.",
-  "es": "Un país controlado por la IA solo construye bases aéreas mientras sus aviones necesiten más, y solo si no está en suspensión de pagos."
+  "en": "An AI country builds Air Bases only as its army calls for them, and only out of a budget surplus, or in a war out of its reserves.",
+  "es": "Un país controlado por la IA solo construye bases aéreas cuando su ejército las pide, y solo con un superávit presupuestario o, en guerra, con sus reservas."
+ },
+ "te_aw_aircraft_modifier": {
+  "en": "Modern Aircraft",
+  "es": "Aviones modernos"
+ },
+ "te_aw_auto_off_tt": {
+  "en": "Our bombers stay on their present enemy until we choose another or it is out of reach. Wings with nothing left to hit there still go on to a second enemy.",
+  "es": "Nuestros bombarderos siguen contra su enemigo actual hasta que elijamos otro o quede fuera de alcance. Las alas sin nada que golpear allí pasan igualmente a un segundo enemigo."
+ },
+ "te_aw_auto_on_tt": {
+  "en": "Each month our bombers aim at the enemy in reach whom their raids would hurt most, with our present missions. They change target only for one that is better by #v 25%#!, so they may take turns between two like enemies.",
+  "es": "Cada mes nuestros bombarderos apuntan al enemigo a su alcance al que más dañarían sus incursiones, con nuestras misiones actuales. Solo cambian de objetivo por uno que sea un #v 25%#! mejor, así que pueden turnarse entre dos enemigos parecidos."
+ },
+ "te_aw_bases_count_line": {
+  "en": "Levels: [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]",
+  "es": "Niveles: [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]"
+ },
+ "te_aw_buys_advanced_materials_modifier": {
+  "en": "Advanced Materials for the Wings",
+  "es": "Materiales avanzados para las alas"
+ },
+ "te_aw_buys_aeroplanes_modifier": {
+  "en": "Aeroplanes for the Wings",
+  "es": "Aviones para las alas"
+ },
+ "te_aw_buys_ammunition_modifier": {
+  "en": "Ammunition for the Wings",
+  "es": "Munición para las alas"
+ },
+ "te_aw_buys_antimatter_modifier": {
+  "en": "Antimatter for the Wings",
+  "es": "Antimateria para las alas"
+ },
+ "te_aw_buys_electricity_modifier": {
+  "en": "Electricity for the Wings",
+  "es": "Electricidad para las alas"
+ },
+ "te_aw_buys_oil_modifier": {
+  "en": "Aviation Fuel for the Wings",
+  "es": "Combustible de aviación para las alas"
+ },
+ "te_aw_buys_radios_modifier": {
+  "en": "Radios for the Wings",
+  "es": "Radios para las alas"
  },
  "te_aw_cities_allowed_tt": {
   "en": "None of $law_limited_war$, $law_humanitarian_regulations$ or $law_war_crimes_forbidden$ is in force",
   "es": "Ninguna de estas leyes está en vigor: $law_limited_war$, $law_humanitarian_regulations$ o $law_war_crimes_forbidden$"
  },
  "te_aw_cities_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nRaids on cities kill civilians, and lower a state's [concept_sol] and taxes. They wear down the enemy's [concept_war_support] at first. After eight months they strengthen it instead.\\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "es": "Cada mes nuestros bombarderos atacan tantos estados como nuestro nivel de esfuerzo, hasta tres.\\nLas incursiones contra ciudades matan civiles y reducen el [concept_sol|l] y los impuestos de un estado. Al principio desgastan el [concept_war_support|l] del enemigo. Pasados ocho meses, en cambio, lo refuerzan.\\nGanamos #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! de [concept_infamy|l] al mes. Las $united_nations$ pueden reprocharnos las incursiones.\\nCon nuestro esfuerzo actual cuesta #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! al mes. Nuestros cuarteles también compran más $aeroplanes$ para reponer las pérdidas, y mueren algunos de nuestros soldados y oficiales."
+  "en": "#header $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_3')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_3')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nA raid kills up to #R 0.3%#! of a state's people.\\nDamaged cities lower a state's [concept_sol] by up to #G 4#! and its tax collection by up to #G 25%#!.\\nThe raids leave [concept_devastation] behind.\\nFactories take #v 30%#! of the damage.\\nThe enemy loses [concept_war_support], by 67% less after a year than at first.\\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\\nThis mission returns to 0% after each war.",
+  "es": "#header $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\nBombarderos en esta misión: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_3')|1]#!\\nMunición y combustible, a precios base: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_3')|K]#! a la semana\\n\\nEn guerra, golpean cada mes los estados más valiosos a su alcance, con un ala por cada millón de personas de un estado, hasta que no quedan alas.\\n\\nUna incursión mata hasta un #R 0,3%#! de la población de un estado.\\nLas ciudades dañadas reducen el [concept_sol|l] de un estado hasta en #G 4#! y su recaudación de impuestos hasta en un #G 25%#!.\\nLas incursiones dejan [concept_devastation|l].\\nLas fábricas reciben el #v 30%#! del daño.\\nEl enemigo pierde [concept_war_support|l], un 67% menos después de un año que al principio.\\nGanamos #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! de [concept_infamy|l] al mes. Las $united_nations$ pueden reprocharnos las incursiones.\\nEsta misión vuelve al 0% después de cada guerra."
  },
  "te_aw_city_damage_modifier": {
   "en": "Bombed Cities",
   "es": "Ciudades bombardeadas"
  },
+ "te_aw_col_after": {
+  "en": "After",
+  "es": "Después"
+ },
+ "te_aw_col_damage": {
+  "en": "Damage",
+  "es": "Daño"
+ },
+ "te_aw_col_fuel": {
+  "en": "Fuel",
+  "es": "Combustible"
+ },
+ "te_aw_col_levels": {
+  "en": "Levels",
+  "es": "Niveles"
+ },
+ "te_aw_col_state": {
+  "en": "State",
+  "es": "Estado"
+ },
+ "te_aw_col_wings": {
+  "en": "Wings",
+  "es": "Alas"
+ },
+ "te_aw_doctrine_label": {
+  "en": "Doctrine",
+  "es": "Doctrina"
+ },
+ "te_aw_doctrine_multirole": {
+  "en": "Multirole",
+  "es": "Polivalente"
+ },
+ "te_aw_doctrine_multirole_does": {
+  "en": "All wings change role in a month",
+  "es": "Todas las alas cambian de función en un mes"
+ },
+ "te_aw_doctrine_multirole_goods": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_p_multi_goods')|0]% more goods",
+  "es": "[Country.MakeScope.ScriptValue('te_aw_p_multi_goods')|0]% más de bienes"
+ },
+ "te_aw_doctrine_multirole_tt": {
+  "en": "Our wings begin to train for both roles. After a year, all of them can change role in a month.\\nFrom today, wings buy #R 40%#! more goods, or #R 15%#! more once we have $jet_engine_technology$.\\n[concept_te_aw_effectiveness] falls by #R 25%#!, and recovers over the year.\\nWe can't change doctrine again until then.",
+  "es": "Nuestras alas empiezan a entrenarse para ambas funciones. Al cabo de un año, todas pueden cambiar de función en un mes.\\nDesde hoy, las alas compran un #R 40%#! más de bienes, o un #R 15%#! más una vez que tengamos $jet_engine_technology$.\\nLa [concept_te_aw_effectiveness|l] cae un #R 25%#! y se recupera a lo largo del año.\\nHasta entonces no podemos volver a cambiar de doctrina."
+ },
+ "te_aw_doctrine_specialized": {
+  "en": "Specialized",
+  "es": "Especializada"
+ },
+ "te_aw_doctrine_specialized_does": {
+  "en": "8% of wings change role a month",
+  "es": "El 8% de las alas cambia de función al mes"
+ },
+ "te_aw_doctrine_specialized_goods": {
+  "en": "No extra goods",
+  "es": "Sin bienes adicionales"
+ },
+ "te_aw_doctrine_specialized_tt": {
+  "en": "Our wings begin to train for one role each. They no longer buy extra goods, but only 8% of them can change role each month.\\n[concept_te_aw_effectiveness] falls by #R 25%#!, and recovers over the year.\\nWe can't change doctrine again until then.",
+  "es": "Nuestras alas empiezan a entrenarse para una sola función cada una. Dejan de comprar bienes adicionales, pero solo el 8% de ellas puede cambiar de función cada mes.\\nLa [concept_te_aw_effectiveness|l] cae un #R 25%#! y se recupera a lo largo del año.\\nHasta entonces no podemos volver a cambiar de doctrina."
+ },
+ "te_aw_enemy_defense": {
+  "en": "Air defense: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|0]#!",
+  "es": "Defensa antiaérea: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|0]#!"
+ },
+ "te_aw_enemy_defense_tt": {
+  "en": "What the enemy's interceptors, Military Bases, allies and Radar add up to, as of this month",
+  "es": "Lo que suman los interceptores, las bases militares, los aliados y el radar del enemigo este mes"
+ },
+ "te_aw_enemy_name": {
+  "en": "This month's target: #v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!",
+  "es": "Objetivo de este mes: #v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!"
+ },
+ "te_aw_enemy_name_tt": {
+  "en": "All our bombers raid this enemy first, however many countries or wars we are fighting. Wings with nothing left to hit there go on to a second enemy in the same month. Everyone who bombs it in the same month counts as one force against its air defense.",
+  "es": "Todos nuestros bombarderos atacan primero a este enemigo, sea cual sea el número de países o guerras en que luchemos. Las alas sin nada que golpear allí pasan a un segundo enemigo en el mismo mes. Todos los que lo bombardean en el mismo mes cuentan como una sola fuerza frente a su defensa antiaérea."
+ },
+ "te_aw_entry_bombing": {
+  "en": "Bombing #v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!",
+  "es": "Bombardeando #v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!"
+ },
+ "te_aw_entry_hurt": {
+  "en": "States hit: #R [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]#!",
+  "es": "Estados golpeados: #R [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]#!"
+ },
+ "te_aw_entry_through": {
+  "en": "Through: #v [Country.MakeScope.ScriptValue('te_aw_p_through_mid')|0]%#!",
+  "es": "Pasan: #v [Country.MakeScope.ScriptValue('te_aw_p_through_mid')|0]%#!"
+ },
+ "te_aw_has_bases_tt": {
+  "en": "We have an $building_air_base$",
+  "es": "Tenemos una $building_air_base$"
+ },
  "te_aw_home_button_tt": {
-  "en": "The raids stop. All our aircraft defend our states, and each counts #G 25%#! more.\\nOur aircraft fight at full strength in battles again.",
-  "es": "Las incursiones cesan. Todos nuestros aviones defienden nuestros estados, y cada uno cuenta un #G 25%#! más.\\nNuestros aviones vuelven a combatir con toda su fuerza en las batallas."
+  "en": "#header $te_aw_order_home$#!\\n$TOOLTIP_DELIMITER$\\nInterceptors: #v [GetPlayer.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\n\\nEvery wing without another mission stays home to meet the enemy's bombers.",
+  "es": "#header $te_aw_order_home$#!\\n$TOOLTIP_DELIMITER$\\nInterceptores: #v [GetPlayer.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\n\\nToda ala sin otra misión se queda para hacer frente a los bombarderos del enemigo."
+ },
+ "te_aw_home_has_wings_tt": {
+  "en": "$te_aw_order_home$ has wings left to give",
+  "es": "$te_aw_order_home$ tiene alas que asignar"
+ },
+ "te_aw_how_cost": {
+  "en": "Every raid loses wings on both sides, and more bombers fall to a stronger defense. The people who fly a lost wing die with it, and its base forms another. Better aircraft raise Wing Effectiveness, so that fewer wings do the same work.",
+  "es": "Toda incursión hace perder alas a ambos bandos, y caen más bombarderos ante una defensa más fuerte. Las personas que vuelan en un ala perdida mueren con ella, y su base forma otra. Los mejores aviones aumentan la Eficacia de las alas, de modo que menos alas hacen el mismo trabajo."
+ },
+ "te_aw_how_defense": {
+  "en": "Each wing is a bomber or an interceptor. More bombers do more damage, but leave fewer wings to stop the enemy's. Wings change role over a year, or in a month under Multirole. Military Bases, Radar and the interceptors of neighboring allies also defend us.",
+  "es": "Cada ala es de bombarderos o de interceptores. Más bombarderos causan más daño, pero dejan menos alas para detener a las del enemigo. Las alas cambian de función a lo largo de un año, o en un mes con la doctrina Polivalente. Las bases militares, el radar y los interceptores de los aliados vecinos también nos defienden."
+ },
+ "te_aw_how_header": {
+  "en": "How the Air War Works",
+  "es": "Cómo funciona la guerra aérea"
+ },
+ "te_aw_how_orders": {
+  "en": "Our wings divide between four missions. Raids on industry lower a state's manufacturing, raids on railways its infrastructure, and raids on cities its taxes and Standard of Living. The rest stay home and stop the enemy's bombers. Whatever falls on a city also leaves devastation, most of all in raids on cities. Only raids on cities cost infamy, and some Rules of War laws forbid them. They also lower the enemy's War Support.",
+  "es": "Nuestras alas se reparten entre cuatro misiones. Las incursiones contra la industria reducen las manufacturas de un estado; las que van contra los ferrocarriles, sus infraestructuras; y las que van contra las ciudades, sus impuestos y su nivel de vida. El resto se queda y detiene a los bombarderos del enemigo. Todo lo que cae sobre una ciudad deja además devastación, sobre todo en las incursiones contra ciudades. Solo estas cuestan infamia, y algunas leyes de Reglas de guerra las prohíben. También reducen el respaldo a la guerra del enemigo."
+ },
+ "te_aw_how_raids": {
+  "en": "At war, all our bombers raid one enemy a month, even in several wars at once. Wings with nothing left to hit there go on to a second enemy, if at least half of them would get through. Everyone who bombs that enemy counts as one force against its defense. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left. A state's damage can't pass the share of bombers that gets through.",
+  "es": "En guerra, todos nuestros bombarderos atacan a un enemigo al mes, incluso en varias guerras a la vez. Las alas sin nada que golpear allí pasan a un segundo enemigo, si al menos la mitad de ellas lograría pasar. Todos los que bombardean a ese enemigo cuentan como una sola fuerza frente a su defensa. Golpean primero los estados más valiosos a su alcance, con un ala por cada millón de personas que viven en ellos, y pasan al siguiente hasta que no quedan alas. El daño de un estado no puede superar la proporción de bombarderos que logra pasar."
+ },
+ "te_aw_how_sub_cost": {
+  "en": "Losses",
+  "es": "Pérdidas"
+ },
+ "te_aw_how_sub_defense": {
+  "en": "Bombers and Interceptors",
+  "es": "Bombarderos e interceptores"
+ },
+ "te_aw_how_sub_orders": {
+  "en": "Missions",
+  "es": "Misiones"
+ },
+ "te_aw_how_sub_raids": {
+  "en": "Raids",
+  "es": "Incursiones"
+ },
+ "te_aw_how_sub_wings": {
+  "en": "Air Wings",
+  "es": "Alas aéreas"
+ },
+ "te_aw_how_wings": {
+  "en": "Each level of an $building_air_base$ forms one Air Wing in three months, out of aeroplanes, radios, ammunition, fuel and people. It then keeps the wing supplied. A base that runs short forms its wings more slowly, and wings that go without waste away over two years. Bases train the crews of our newest aircraft by themselves. Aircraft in armies are not part of this.",
+  "es": "Cada nivel de una $building_air_base$ forma un ala aérea en tres meses, con aviones, radios, munición, combustible y personal. Luego la mantiene abastecida. Una base a la que le falta algo forma sus alas más despacio, y las alas que se quedan sin suministros se desgastan en dos años. Las bases entrenan por sí solas a las tripulaciones de nuestros aviones más nuevos. Los aviones de los ejércitos no forman parte de esto."
+ },
+ "te_aw_hurt_by": {
+  "en": "Bombed by #v [Country.MakeScope.Var('te_aw_by').GetCountry.GetName]#!",
+  "es": "Bombardeados por #v [Country.MakeScope.Var('te_aw_by').GetCountry.GetName]#!"
+ },
+ "te_aw_hurt_count_line": {
+  "en": "States: [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]",
+  "es": "Estados: [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]"
+ },
+ "te_aw_hurt_dead": {
+  "en": "Killed: #R [Country.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!",
+  "es": "Muertos: #R [Country.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!"
+ },
+ "te_aw_hurt_more_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_p_hurt_more')|0] more",
+  "es": "Y [Country.MakeScope.ScriptValue('te_aw_p_hurt_more')|0] más"
+ },
+ "te_aw_hurt_support": {
+  "en": "#R [Country.MakeScope.ScriptValue('te_aw_terror_support')|1] a week#!",
+  "es": "#R [Country.MakeScope.ScriptValue('te_aw_terror_support')|1] a la semana#!"
+ },
+ "te_aw_hurt_support_tt": {
+  "en": "What the damage to our cities does to our [concept_war_support]. It fades by 67% over a year of raids, and falls as the cities are repaired.",
+  "es": "Lo que el daño a nuestras ciudades hace a nuestro [concept_war_support|l]. Se atenúa un 67% a lo largo de un año de incursiones y disminuye a medida que se reparan las ciudades."
+ },
+ "te_aw_in_reach_tt": {
+  "en": "Our bombers can reach an enemy",
+  "es": "Nuestros bombarderos pueden alcanzar a un enemigo"
  },
  "te_aw_industry_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged industry lowers the [concept_throughput] of a state's manufacturing, by up to #G 50%#!. Some bombs fall on the city around it.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "es": "Cada mes nuestros bombarderos atacan tantos estados como nuestro nivel de esfuerzo, hasta tres.\\nLa industria dañada reduce el [concept_throughput|l] de las manufacturas de un estado, hasta un #G 50%#!. Algunas bombas caen sobre la ciudad que la rodea.\\nCon nuestro esfuerzo actual cuesta #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! al mes. Nuestros cuarteles también compran más $aeroplanes$ para reponer las pérdidas, y mueren algunos de nuestros soldados y oficiales."
+  "en": "#header $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_1')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_1')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nDamaged industry lowers the [concept_throughput] of a state's manufacturing, by up to #G 100%#!.\\nThe city around it takes #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#! of the damage.\\nThis costs no [concept_infamy].",
+  "es": "#header $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\nBombarderos en esta misión: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_1')|1]#!\\nMunición y combustible, a precios base: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_1')|K]#! a la semana\\n\\nEn guerra, golpean cada mes los estados más valiosos a su alcance, con un ala por cada millón de personas de un estado, hasta que no quedan alas.\\n\\nLa industria dañada reduce el [concept_throughput|l] de las manufacturas de un estado, hasta un #G 100%#!.\\nLa ciudad que la rodea recibe el #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#! del daño.\\nEsto no cuesta [concept_infamy|l]."
  },
  "te_aw_industry_damage_modifier": {
   "en": "Bombed Industry",
   "es": "Industria bombardeada"
  },
  "te_aw_less_button_tt": {
-  "en": "We raid one state fewer each month and send #v 33%#! less of our [concept_te_aw_strength]. More aircraft stay to defend our own states, and aircraft in battle regain #G 20%#! of their [concept_offense] and [concept_defense].",
-  "es": "Atacamos un estado menos cada mes y enviamos un #v 33%#! menos de nuestra [concept_te_aw_strength|l]. Quedan más aviones para defender nuestros estados, y los aviones en batalla recuperan un #G 20%#! de su [concept_offense|l] y su [concept_defense|l]."
+  "en": "This mission gives back 5% of our wings to $te_aw_order_home$. Hold Shift for 25%.\\nThe wings change role at the pace of our doctrine.",
+  "es": "Esta misión devuelve el 5% de nuestras alas a $te_aw_order_home$. Mantén Mayús para el 25%.\\nLas alas cambian de función al ritmo de nuestra doctrina."
+ },
+ "te_aw_mission_has_wings_tt": {
+  "en": "This mission has wings to give back",
+  "es": "Esta misión tiene alas que devolver"
+ },
+ "te_aw_missions_label": {
+  "en": "Missions",
+  "es": "Misiones"
  },
  "te_aw_more_button_tt": {
-  "en": "We raid one more state each month and send another #v 33%#! of our [concept_te_aw_strength]. Fewer aircraft stay to defend our own states, and aircraft in battle lose another #R 20%#! of their [concept_offense] and [concept_defense].",
-  "es": "Atacamos un estado más cada mes y enviamos otro #v 33%#! de nuestra [concept_te_aw_strength|l]. Quedan menos aviones para defender nuestros estados, y los aviones en batalla pierden otro #R 20%#! de su [concept_offense|l] y su [concept_defense|l]."
+  "en": "This mission takes 5% more of our wings from $te_aw_order_home$. Hold Shift for 25%.\\nThe wings change role at the pace of our doctrine.",
+  "es": "Esta misión toma un 5% más de nuestras alas de $te_aw_order_home$. Mantén Mayús para el 25%.\\nLas alas cambian de función al ritmo de nuestra doctrina."
+ },
+ "te_aw_next_count_line": {
+  "en": "States: [Country.MakeScope.ScriptValue('te_aw_next_count_shown')|0]",
+  "es": "Estados: [Country.MakeScope.ScriptValue('te_aw_next_count_shown')|0]"
+ },
+ "te_aw_next_enemy": {
+  "en": "Next Enemy",
+  "es": "Siguiente enemigo"
  },
  "te_aw_next_enemy_button_tt": {
-  "en": "We aim at the next enemy in reach, in order of [concept_gdp]. After the smallest comes the largest again.",
-  "es": "Apuntamos al siguiente enemigo a nuestro alcance, por orden de [concept_gdp|l]. Tras el más pequeño vuelve a venir el más grande."
+  "en": "We aim at the next enemy in reach, in order of [concept_gdp]. After the smallest comes the largest again.\\nThis turns $te_aw_auto$ off.",
+  "es": "Apuntamos al siguiente enemigo a nuestro alcance, por orden de [concept_gdp|l]. Tras el más pequeño vuelve a venir el más grande.\\nEsto desactiva $te_aw_auto$."
+ },
+ "te_aw_next_more_1_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_1')|0] more",
+  "es": "Y [Country.MakeScope.ScriptValue('te_aw_next_more_1')|0] más"
+ },
+ "te_aw_next_more_2_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_2')|0] more",
+  "es": "Y [Country.MakeScope.ScriptValue('te_aw_next_more_2')|0] más"
+ },
+ "te_aw_next_more_3_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_3')|0] more",
+  "es": "Y [Country.MakeScope.ScriptValue('te_aw_next_more_3')|0] más"
+ },
+ "te_aw_next_wings_line": {
+  "en": "Bombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|0]#!",
+  "es": "Bombarderos: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|0]#!"
+ },
+ "te_aw_no_base_line": {
+  "en": "Our first [concept_te_aw_wing] need an #v $building_air_base$#!. The government can build one in any state that is not demilitarized.",
+  "es": "Nuestras primeras [concept_te_aw_wing|l] necesitan una #v $building_air_base$#!. El gobierno puede construir una en cualquier estado que no esté desmilitarizado."
+ },
+ "te_aw_no_dmz_tt": {
+  "en": "The state is not in a Demilitarized Zone",
+  "es": "El estado no está en una zona desmilitarizada"
+ },
+ "te_aw_not_retraining_tt": {
+  "en": "Our wings are not still retraining after our last change of doctrine",
+  "es": "Nuestras alas ya no se están reconvirtiendo tras nuestro último cambio de doctrina"
+ },
+ "te_aw_open_tab": {
+  "en": "Open the Air War Tab",
+  "es": "Abrir la pestaña Guerra aérea"
+ },
+ "te_aw_order_cities": {
+  "en": "Cities",
+  "es": "Ciudades"
+ },
+ "te_aw_order_cities_does": {
+  "en": "Taxes −25%",
+  "es": "Impuestos −25%"
+ },
+ "te_aw_order_cities_infamy": {
+  "en": "#R Infamy#!",
+  "es": "#R Infamia#!"
+ },
+ "te_aw_order_home": {
+  "en": "Home Defense",
+  "es": "Defensa nacional"
+ },
+ "te_aw_order_home_does": {
+  "en": "The rest of our wings",
+  "es": "El resto de nuestras alas"
+ },
+ "te_aw_order_industry": {
+  "en": "Industry",
+  "es": "Industria"
+ },
+ "te_aw_order_industry_does": {
+  "en": "Throughput −100%",
+  "es": "Rendimiento −100%"
+ },
+ "te_aw_order_rail": {
+  "en": "Railways",
+  "es": "Ferrocarriles"
+ },
+ "te_aw_order_rail_does": {
+  "en": "Infrastr. −80%",
+  "es": "Infraestr. −80%"
+ },
+ "te_aw_other_doctrine_tt": {
+  "en": "This is not our doctrine already",
+  "es": "Esta no es ya nuestra doctrina"
+ },
+ "te_aw_other_enemy_tt": {
+  "en": "Our bombers can reach more than one enemy",
+  "es": "Nuestros bombarderos pueden alcanzar a más de un enemigo"
+ },
+ "te_aw_others_line": {
+  "en": "Other enemies in reach, not bombed: #v [Country.MakeScope.ScriptValue('te_aw_p_others')|0]#!",
+  "es": "Otros enemigos al alcance, sin bombardear: #v [Country.MakeScope.ScriptValue('te_aw_p_others')|0]#!"
+ },
+ "te_aw_ov_dead_label": {
+  "en": "Killed by Raids",
+  "es": "Muertos por incursiones"
+ },
+ "te_aw_ov_dead_tt": {
+  "en": "The people of our states whom raids have killed in this war",
+  "es": "Las personas de nuestros estados que las incursiones han matado en esta guerra"
+ },
+ "te_aw_ov_dead_war": {
+  "en": "This war",
+  "es": "Esta guerra"
+ },
+ "te_aw_ov_defense_label": {
+  "en": "Air Defense",
+  "es": "Defensa antiaérea"
+ },
+ "te_aw_ov_defense_stops": {
+  "en": "Stops [Country.MakeScope.ScriptValue('te_aw_p_stopped')|0]% of raids",
+  "es": "Detiene el [Country.MakeScope.ScriptValue('te_aw_p_stopped')|0]% de las incursiones"
+ },
+ "te_aw_ov_defense_tt": {
+  "en": "#header $te_aw_ov_defense_label$#!\\n$TOOLTIP_DELIMITER$\\nInterceptors: #v [Country.MakeScope.ScriptValue('te_aw_home_points')|+=1]#!\\nMilitary Bases: #v [Country.MakeScope.ScriptValue('te_aw_p_ground_now')|+=1]#!\\nAllies' interceptors, at half strength: #v [Country.MakeScope.ScriptValue('te_aw_p_ally_now')|+=1]#!\\n$radar$, 25% more: #v [Country.MakeScope.ScriptValue('te_aw_p_radar')|+=1]#!\\n\\nThe more bombers the enemy sends against this defense, the larger the share that gets through.",
+  "es": "#header $te_aw_ov_defense_label$#!\\n$TOOLTIP_DELIMITER$\\nInterceptores: #v [Country.MakeScope.ScriptValue('te_aw_home_points')|+=1]#!\\nBases militares: #v [Country.MakeScope.ScriptValue('te_aw_p_ground_now')|+=1]#!\\nInterceptores aliados, a la mitad de su fuerza: #v [Country.MakeScope.ScriptValue('te_aw_p_ally_now')|+=1]#!\\n$radar$, un 25% más: #v [Country.MakeScope.ScriptValue('te_aw_p_radar')|+=1]#!\\n\\nCuantos más bombarderos envíe el enemigo contra esta defensa, mayor será la proporción que logre pasar."
+ },
+ "te_aw_ov_defense_wings": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|0] interceptors",
+  "es": "[Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|0] interceptores"
+ },
+ "te_aw_ov_effect_tt": {
+  "en": "#header [concept_te_aw_effectiveness]#!\\n$TOOLTIP_DELIMITER$\\nBase: #v 100%#!\\nOur aircraft: #v [Country.MakeScope.ScriptValue('te_aw_p_tech_shown')|+=0]%#!\\nOther effects: #v [Country.MakeScope.ScriptValue('te_aw_p_other')|+=0]%#!\\n\\nOnce every wing has rearmed, our aircraft give #v [Country.MakeScope.ScriptValue('te_aw_p_tech_target')|+=0]%#!.",
+  "es": "#header [concept_te_aw_effectiveness]#!\\n$TOOLTIP_DELIMITER$\\nBase: #v 100%#!\\nNuestros aviones: #v [Country.MakeScope.ScriptValue('te_aw_p_tech_shown')|+=0]%#!\\nOtros efectos: #v [Country.MakeScope.ScriptValue('te_aw_p_other')|+=0]%#!\\n\\nCuando todas las alas se hayan rearmado, nuestros aviones darán un #v [Country.MakeScope.ScriptValue('te_aw_p_tech_target')|+=0]%#!."
+ },
+ "te_aw_ov_supply_cost": {
+  "en": "@money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K] a week",
+  "es": "@money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K] a la semana"
+ },
+ "te_aw_ov_supply_label": {
+  "en": "Supplied",
+  "es": "Suministro"
+ },
+ "te_aw_ov_supply_tt": {
+  "en": "#header $te_aw_ov_supply_label$#!\\n$TOOLTIP_DELIMITER$\\nOur Air Bases have #v [Country.MakeScope.ScriptValue('te_aw_p_supply_shown')|0]%#! of the people and goods they need. New wings form more slowly without them, and wings that go without waste away over two years.\\n\\nThe goods our wings buy are worth about #R @money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K]#! a week at base prices.",
+  "es": "#header $te_aw_ov_supply_label$#!\\n$TOOLTIP_DELIMITER$\\nNuestras bases aéreas tienen el #v [Country.MakeScope.ScriptValue('te_aw_p_supply_shown')|0]%#! del personal y los bienes que necesitan. Sin ellos, las alas nuevas se forman más despacio, y las alas que se quedan sin suministros se desgastan en dos años.\\n\\nLos bienes que compran nuestras alas valen unos #R @money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K]#! a la semana a precios base."
+ },
+ "te_aw_ov_wings_forming": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_forming_shown')|1] forming",
+  "es": "[Country.MakeScope.ScriptValue('te_aw_forming_shown')|1] en formación"
+ },
+ "te_aw_ov_wings_full": {
+  "en": "None forming",
+  "es": "Ninguna en formación"
+ },
+ "te_aw_ov_wings_no_base": {
+  "en": "No Air Bases",
+  "es": "Sin bases aéreas"
+ },
+ "te_aw_ov_wings_none": {
+  "en": "#v None#!",
+  "es": "#v Ninguna#!"
+ },
+ "te_aw_ov_wings_tt": {
+  "en": "#header [concept_te_aw_wing]#!\\n$TOOLTIP_DELIMITER$\\nBombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!\\nInterceptors: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\nForming: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!\\n$building_air_base$ levels: #v [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!\\n\\nEach level forms one wing in three months. The levels are counted once a month.",
+  "es": "#header [concept_te_aw_wing]#!\\n$TOOLTIP_DELIMITER$\\nBombarderos: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!\\nInterceptores: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\nEn formación: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!\\nNiveles de $building_air_base$: #v [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!\\n\\nCada nivel forma un ala en tres meses. Los niveles se cuentan una vez al mes."
+ },
+ "te_aw_ov_wings_word": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_aw_wings_now')|0] of [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!",
+  "es": "#v [Country.MakeScope.ScriptValue('te_aw_wings_now')|0] de [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!"
  },
  "te_aw_rail_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged railways lower a state's [concept_infrastructure], by up to #G 60%#!. Some bombs fall on the towns along the line.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "es": "Cada mes nuestros bombarderos atacan tantos estados como nuestro nivel de esfuerzo, hasta tres.\\nLos ferrocarriles dañados reducen las [concept_infrastructure|l] de un estado, hasta un #G 60%#!. Algunas bombas caen sobre los pueblos que hay junto a la línea.\\nCon nuestro esfuerzo actual cuesta #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! al mes. Nuestros cuarteles también compran más $aeroplanes$ para reponer las pérdidas, y mueren algunos de nuestros soldados y oficiales."
+  "en": "#header $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_2')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_2')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nDamaged railways lower a state's [concept_infrastructure], by up to #G 80%#!, and the [concept_throughput] of its railways by up to #G 50%#!.\\nThe towns along the line take #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#! of the damage.\\nThis costs no [concept_infamy].",
+  "es": "#header $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\nBombarderos en esta misión: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_2')|1]#!\\nMunición y combustible, a precios base: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_2')|K]#! a la semana\\n\\nEn guerra, golpean cada mes los estados más valiosos a su alcance, con un ala por cada millón de personas de un estado, hasta que no quedan alas.\\n\\nLos ferrocarriles dañados reducen las [concept_infrastructure|l] de un estado, hasta un #G 80%#!, y el [concept_throughput|l] de sus ferrocarriles hasta un #G 50%#!.\\nLos pueblos junto a la línea reciben el #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#! del daño.\\nEsto no cuesta [concept_infamy|l]."
  },
  "te_aw_rail_damage_modifier": {
   "en": "Bombed Railways",
@@ -35106,6 +35494,206 @@
  "te_aw_retaliate_tt": {
   "en": "Our bombers begin raiding the enemy's cities each month",
   "es": "Nuestros bombarderos empiezan a atacar cada mes las ciudades del enemigo"
+ },
+ "te_aw_retraining_left": {
+  "en": "Retraining: #v [Country.MakeScope.ScriptValue('te_aw_retrain_shown')|0] months#!",
+  "es": "Reconversión: #v [Country.MakeScope.ScriptValue('te_aw_retrain_shown')|0] meses#!"
+ },
+ "te_aw_retraining_left_tt": {
+  "en": "Until our wings have learned the new doctrine, 8% of them can change role a month, and we can't change doctrine again.",
+  "es": "Hasta que nuestras alas aprendan la nueva doctrina, el 8% de ellas puede cambiar de función al mes, y no podemos volver a cambiar de doctrina."
+ },
+ "te_aw_retraining_modifier": {
+  "en": "Retraining the Air Wings",
+  "es": "Reconversión de las alas aéreas"
+ },
+ "te_aw_row_hurt_tt": {
+  "en": "#header [State.GetName]#!\\n$TOOLTIP_DELIMITER$\\nIndustry damage: #R [State.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\nRailway damage: #R [State.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\nCity damage: #R [State.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!\\n\\nManufacturing [concept_throughput]: #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!\\n[concept_infrastructure]: #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!\\nRailway [concept_throughput]: #R −[State.MakeScope.ScriptValue('te_aw_row_railway')|0]%#!\\nTax collection: #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!\\n[concept_sol]: #R −[State.MakeScope.ScriptValue('te_aw_row_sol')|1]#!\\n\\nA state repairs 4% of its damage a month at war, and 10% in peace.",
+  "es": "#header [State.GetName]#!\\n$TOOLTIP_DELIMITER$\\nDaño a la industria: #R [State.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\nDaño a los ferrocarriles: #R [State.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\nDaño a las ciudades: #R [State.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!\\n\\n[concept_throughput] de las manufacturas: #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!\\n[concept_infrastructure]: #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!\\n[concept_throughput] de los ferrocarriles: #R −[State.MakeScope.ScriptValue('te_aw_row_railway')|0]%#!\\nRecaudación de impuestos: #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!\\n[concept_sol]: #R −[State.MakeScope.ScriptValue('te_aw_row_sol')|1]#!\\n\\nUn estado repara el 4% de sus daños al mes en guerra, y el 10% en paz."
+ },
+ "te_aw_row_infra_line": {
+  "en": "Infrastr. #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!",
+  "es": "Infraestr. #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!"
+ },
+ "te_aw_row_output_line": {
+  "en": "Throughput #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!",
+  "es": "Rendimiento #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!"
+ },
+ "te_aw_row_raid_1_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_1')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_1')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_1')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "es": "#header [State.GetName]: $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\nPoblación: #v [State.GetPopulationSize|Kv]#!\\nAlas enviadas: #v [State.MakeScope.ScriptValue('te_aw_next_wings_1')|1]#!\\nAlas para una incursión completa: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nAlcance: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDaño actual: #v [State.MakeScope.ScriptValue('te_aw_row_before_1')|0]%#!\\nEsta incursión: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_1')|0]%#!\\nMáximo que puede sufrir: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nUn estado repara el 4% de sus daños al mes en guerra."
+ },
+ "te_aw_row_raid_2_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_2')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_2')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_2')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "es": "#header [State.GetName]: $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\nPoblación: #v [State.GetPopulationSize|Kv]#!\\nAlas enviadas: #v [State.MakeScope.ScriptValue('te_aw_next_wings_2')|1]#!\\nAlas para una incursión completa: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nAlcance: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDaño actual: #v [State.MakeScope.ScriptValue('te_aw_row_before_2')|0]%#!\\nEsta incursión: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_2')|0]%#!\\nMáximo que puede sufrir: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nUn estado repara el 4% de sus daños al mes en guerra."
+ },
+ "te_aw_row_raid_3_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_3')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_3')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_3')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "es": "#header [State.GetName]: $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\nPoblación: #v [State.GetPopulationSize|Kv]#!\\nAlas enviadas: #v [State.MakeScope.ScriptValue('te_aw_next_wings_3')|1]#!\\nAlas para una incursión completa: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nAlcance: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDaño actual: #v [State.MakeScope.ScriptValue('te_aw_row_before_3')|0]%#!\\nEsta incursión: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_3')|0]%#!\\nMáximo que puede sufrir: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nUn estado repara el 4% de sus daños al mes en guerra."
+ },
+ "te_aw_row_taxes_line": {
+  "en": "Taxes #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!",
+  "es": "Impuestos #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!"
+ },
+ "te_aw_second_name": {
+  "en": "Then on to #v [Country.MakeScope.Var('te_aw_second').GetCountry.GetName]#!",
+  "es": "Luego, a por #v [Country.MakeScope.Var('te_aw_second').GetCountry.GetName]#!"
+ },
+ "te_aw_second_tt": {
+  "en": "#header Spare Wings#!\\n$TOOLTIP_DELIMITER$\\nWings that go on: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|1]#!\\nGetting through: #v [Country.MakeScope.ScriptValue('te_aw_p_through_2_shown')|0]%#!\\n\\nThese wings have nothing left to hit in our main target, so they fly on to the other enemy they would hurt most, on the same missions. They go only if at least #v 50%#! of them would get through. The second raid loses wings only to that enemy's air defense.",
+  "es": "#header Alas sobrantes#!\\n$TOOLTIP_DELIMITER$\\nAlas que continúan: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|1]#!\\nLogran pasar: #v [Country.MakeScope.ScriptValue('te_aw_p_through_2_shown')|0]%#!\\n\\nA estas alas no les queda nada que golpear en nuestro objetivo principal, así que vuelan hacia el otro enemigo al que más dañarían, con las mismas misiones. Solo van si al menos el #v 50%#! de ellas lograría pasar. La segunda incursión solo pierde alas ante la defensa antiaérea de ese enemigo."
+ },
+ "te_aw_second_wings": {
+  "en": "Spare wings: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|0]#!",
+  "es": "Alas sobrantes: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|0]#!"
+ },
+ "te_aw_section_bases": {
+  "en": "Air Bases",
+  "es": "Bases aéreas"
+ },
+ "te_aw_section_hurt": {
+  "en": "Raids on Us",
+  "es": "Incursiones contra nosotros"
+ },
+ "te_aw_section_next": {
+  "en": "Next Raid",
+  "es": "Próxima incursión"
+ },
+ "te_aw_section_orders": {
+  "en": "Orders",
+  "es": "Órdenes"
+ },
+ "te_aw_section_war": {
+  "en": "This War",
+  "es": "Esta guerra"
+ },
+ "te_aw_section_wings": {
+  "en": "Our Wings",
+  "es": "Nuestras alas"
+ },
+ "te_aw_share_defense_label": {
+  "en": "Our air defense",
+  "es": "Nuestra defensa antiaérea"
+ },
+ "te_aw_share_defense_tt": {
+  "en": "What our interceptors, Military Bases, allies and Radar add up to",
+  "es": "Lo que suman nuestros interceptores, bases militares, aliados y radar"
+ },
+ "te_aw_share_label": {
+  "en": "Wings that bomb, in all",
+  "es": "Alas que bombardean, en total"
+ },
+ "te_aw_share_lost_label": {
+  "en": "Wings lost a month",
+  "es": "Alas perdidas al mes"
+ },
+ "te_aw_share_lost_tt": {
+  "en": "A raid loses 2% of the bombers, and more against a stronger defense, up to 50%. The 300 people who fly a lost wing die with it.",
+  "es": "Una incursión pierde el 2% de los bombarderos, y más ante una defensa más fuerte, hasta el 50%. Las 300 personas que vuelan en un ala perdida mueren con ella."
+ },
+ "te_aw_share_through_label": {
+  "en": "Bombers through",
+  "es": "Bombarderos que pasan"
+ },
+ "te_aw_share_through_tt": {
+  "en": "#header Bombers through#!\\n$TOOLTIP_DELIMITER$\\nOur bombers' strength: #v [Country.MakeScope.ScriptValue('te_aw_p_sent_mid')|1]#!\\nOthers who bomb the same enemy: #v [Country.MakeScope.ScriptValue('te_aw_with_now')|1]#!\\nThe enemy's air defense: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|1]#!\\n\\nThe share is the bombers' strength, ours and the others', over all three together. Damage to a state can't pass it. Our strength is the bomber wings times their [concept_te_aw_effectiveness].\\nAll missions fly as one force.",
+  "es": "#header Bombarderos que pasan#!\\n$TOOLTIP_DELIMITER$\\nFuerza de nuestros bombarderos: #v [Country.MakeScope.ScriptValue('te_aw_p_sent_mid')|1]#!\\nOtros que bombardean al mismo enemigo: #v [Country.MakeScope.ScriptValue('te_aw_with_now')|1]#!\\nDefensa antiaérea del enemigo: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|1]#!\\n\\nLa proporción es la fuerza de los bombarderos, la nuestra y la de los demás, entre las tres cifras juntas. El daño a un estado no puede superarla. Nuestra fuerza son las alas de bombarderos multiplicadas por su [concept_te_aw_effectiveness|l].\\nTodas las misiones vuelan como una sola fuerza."
+ },
+ "te_aw_share_tt": {
+  "en": "The share of our wings on all three missions together. The table compares it with 25% less and 25% more, once our wings have changed role. All missions fly as one force, so splitting them doesn't weaken it.",
+  "es": "La proporción de nuestras alas en las tres misiones juntas. La tabla la compara con un 25% menos y un 25% más, una vez que nuestras alas hayan cambiado de función. Todas las misiones vuelan como una sola fuerza, así que repartirlas no la debilita."
+ },
+ "te_aw_status_no_reach": {
+  "en": "Status: #v No enemy in reach#!",
+  "es": "Situación: #v Ningún enemigo al alcance#!"
+ },
+ "te_aw_status_no_reach_tt": {
+  "en": "No enemy state is in range of an $building_air_base$ on our side. Bombers reach the base's own [concept_strategic_region], the states next to the base's state or across a sea from it, and the regions those states lie in. A base in an occupied state can't launch them.",
+  "es": "Ningún estado enemigo está al alcance de una $building_air_base$ de nuestro bando. Los bombarderos llegan a la [concept_strategic_region|l] de la propia base, a los estados contiguos al estado de la base o al otro lado de un mar desde él, y a las regiones donde están esos estados. Una base en un estado ocupado no puede lanzarlos."
+ },
+ "te_aw_status_peace": {
+  "en": "Status: #v At peace#!",
+  "es": "Situación: #v En paz#!"
+ },
+ "te_aw_tab_met_tt": {
+  "en": "#b Not open yet#!\\nThe Air War opens with the next month.",
+  "es": "#b Aún no disponible#!\\nLa guerra aérea se abre el mes que viene."
+ },
+ "te_aw_tab_unlock_tt": {
+  "en": "We have an $building_air_base$, or an enemy's bombers reach us",
+  "es": "Tenemos una $building_air_base$, o los bombarderos de un enemigo nos alcanzan"
+ },
+ "te_aw_tech_none": {
+  "en": "No bonus yet",
+  "es": "Todavía sin bonificación"
+ },
+ "te_aw_war_col_ours": {
+  "en": "#b Ours#!",
+  "es": "#b Nuestros#!"
+ },
+ "te_aw_war_col_theirs": {
+  "en": "#b Theirs#!",
+  "es": "#b Suyos#!"
+ },
+ "te_aw_war_crew": {
+  "en": "Aircrew killed",
+  "es": "Tripulantes muertos"
+ },
+ "te_aw_war_crew_tt": {
+  "en": "The 300 people who fly a wing die with it, and are counted once a whole wing is gone.",
+  "es": "Las 300 personas que vuelan en un ala mueren con ella, y se cuentan cuando desaparece un ala entera."
+ },
+ "te_aw_war_dead": {
+  "en": "Civilians killed",
+  "es": "Civiles muertos"
+ },
+ "te_aw_war_dead_tt": {
+  "en": "Ours: the people of our states whom raids have killed in this war.\\nTheirs: the people whom our own raids have killed.",
+  "es": "Nuestros: las personas de nuestros estados que las incursiones han matado en esta guerra.\\nSuyos: las personas que han matado nuestras propias incursiones."
+ },
+ "te_aw_war_ind": {
+  "en": "Manufacturing lost",
+  "es": "Manufacturas perdidas"
+ },
+ "te_aw_war_ind_tt": {
+  "en": "The manufacturing [concept_throughput] that bomb damage takes now, as an average over all the factories of the country.\\nTheirs: only states our own raids have hit, against all the countries we have bombed.",
+  "es": "El [concept_throughput|l] manufacturero que quita ahora el daño de las bombas, como promedio de todas las fábricas del país.\\nSuyos: solo los estados que han golpeado nuestras propias incursiones, contra todos los países que hemos bombardeado."
+ },
+ "te_aw_war_lost": {
+  "en": "Wings lost",
+  "es": "Alas perdidas"
+ },
+ "te_aw_war_lost_tt": {
+  "en": "Ours: bombers and interceptors lost in this war.\\nTheirs: interceptors our bombers shot down, and enemy bombers lost over our states.",
+  "es": "Nuestros: bombarderos e interceptores perdidos en esta guerra.\\nSuyos: interceptores derribados por nuestros bombarderos y bombarderos enemigos perdidos sobre nuestros estados."
+ },
+ "te_aw_war_rail": {
+  "en": "Infrastructure lost",
+  "es": "Infraestructura perdida"
+ },
+ "te_aw_war_rail_tt": {
+  "en": "The [concept_infrastructure] that bomb damage takes now, as an average over the whole country.\\nTheirs: only states our own raids have hit, against all the countries we have bombed.",
+  "es": "Las [concept_infrastructure|l] que quita ahora el daño de las bombas, como promedio de todo el país.\\nSuyos: solo los estados que han golpeado nuestras propias incursiones, contra todos los países que hemos bombardeado."
+ },
+ "te_aw_war_states": {
+  "en": "States damaged",
+  "es": "Estados dañados"
+ },
+ "te_aw_war_states_tt": {
+  "en": "States that still have bomb damage.\\nTheirs: only states our own raids have hit.",
+  "es": "Estados que aún tienen daños por bombas.\\nSuyos: solo los estados que han golpeado nuestras propias incursiones."
+ },
+ "te_aw_wings_bombers": {
+  "en": "Bombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!",
+  "es": "Bombarderos: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!"
+ },
+ "te_aw_wings_forming": {
+  "en": "Forming: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!",
+  "es": "En formación: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!"
+ },
+ "te_aw_wings_interceptors": {
+  "en": "Interceptors: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!",
+  "es": "Interceptores: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!"
  },
  "te_backstop_provider_needs_bank_tt": {
   "en": "The provider has a national bank and is not a command economy",
@@ -44560,20 +45148,124 @@
   "es": "Nuestra postura actual es #v Represalias#!."
  },
  "te_io_acts_1": {
-  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
-  "es": "Tiene #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! de [concept_diplomatic_maneuvers|l], y los miembros están más dispuestos a responder cuando ataca a uno de ellos."
+  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
+  "es": "Tiene #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_5')|0]#! de [concept_diplomatic_maneuvers|l], y los miembros están más dispuestos a responder cuando ataca a uno de ellos."
  },
  "te_io_acts_2": {
-  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage].",
-  "es": "Los miembros cierran el paso a sus bienes: tiene #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! de [concept_trade_advantage|l]."
+  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|0]%#! [concept_trade_advantage].",
+  "es": "Los miembros cierran el paso a sus bienes: tiene #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|0]%#! de [concept_trade_advantage|l]."
  },
  "te_io_acts_3": {
-  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige].",
-  "es": "Se condena su conducta: tiene #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! de [concept_prestige|l]."
+  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|0]%#! [concept_prestige].",
+  "es": "Se condena su conducta: tiene #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|0]%#! de [concept_prestige|l]."
  },
  "te_io_answer_tt": {
   "en": "We join the diplomatic play on the side of [SCOPE.sCountry('te_io_target').GetName], or its war if one has begun, and our relations with it improve by #positive_value 15#!.",
   "es": "Nos sumamos a la jugada diplomática del lado de [SCOPE.sCountry('te_io_target').GetName], o a su guerra si ya ha empezado, y nuestras relaciones con ese país mejoran en #positive_value 15#!."
+ },
+ "te_io_ask_agrees_tt": {
+  "en": "It would agree. Its reasons are shown in its diplomatic actions",
+  "es": "Aceptaría. Sus razones se muestran en sus acciones diplomáticas"
+ },
+ "te_io_ask_ai_base": {
+  "en": "from giving its vote away",
+  "es": "por regalar su voto"
+ },
+ "te_io_ask_ai_obligation": {
+  "en": "from the [concept_obligation] [SCOPE.sCountry('actor').GetName] would owe us",
+  "es": "por la [concept_obligation|l] que [SCOPE.sCountry('actor').GetName] nos debería"
+ },
+ "te_io_ask_ai_relations": {
+  "en": "from our [concept_relations] with [SCOPE.sCountry('actor').GetName]",
+  "es": "por nuestras [concept_relations|l] con [SCOPE.sCountry('actor').GetName]"
+ },
+ "te_io_ask_ai_rivalry": {
+  "en": "from [SCOPE.sCountry('actor').GetName] being our [concept_rivalry]",
+  "es": "porque [SCOPE.sCountry('actor').GetName] es nuestra [concept_rivalry|l]"
+ },
+ "te_io_ask_ai_tt": {
+  "en": "It is not ruled by a player. A player is asked from its diplomatic actions",
+  "es": "No lo gobierna un jugador. A un jugador se le pregunta desde sus acciones diplomáticas"
+ },
+ "te_io_ask_ai_view": {
+  "en": "from what we think of the motion",
+  "es": "por lo que pensamos de la moción"
+ },
+ "te_io_ask_fresh_tt": {
+  "en": "Nobody has asked it for its vote on this motion yet",
+  "es": "Nadie le ha pedido todavía su voto en esta moción"
+ },
+ "te_io_ask_no_debt_tt": {
+  "en": "We don't owe it an [concept_obligation] already",
+  "es": "No le debemos ya una [concept_obligation|l]"
+ },
+ "te_io_ask_open_tt": {
+  "en": "We both have a vote on the motion, and it has not voted yet",
+  "es": "Ambos tenemos voto en la moción, y aún no ha votado"
+ },
+ "te_io_ask_struck_against_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] votes against the motion [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]. We owe it an [concept_obligation]",
+  "es": "[SCOPE.sCountry('target_country').GetName] vota en contra de la moción [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]. Le debemos una [concept_obligation|l]"
+ },
+ "te_io_ask_struck_for_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] votes for the motion [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]. We owe it an [concept_obligation]",
+  "es": "[SCOPE.sCountry('target_country').GetName] vota a favor de la moción [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]. Le debemos una [concept_obligation|l]"
+ },
+ "te_io_ask_vote_against_action": {
+  "en": "Ask for a Vote Against",
+  "es": "Pedir un voto en contra"
+ },
+ "te_io_ask_vote_against_action_action_name": {
+  "en": "A request for a vote against a motion",
+  "es": "Una petición de voto en contra de una moción"
+ },
+ "te_io_ask_vote_against_action_action_propose_name": {
+  "en": "Ask for Its Vote",
+  "es": "Pedir su voto"
+ },
+ "te_io_ask_vote_for_action": {
+  "en": "Ask for a Vote For",
+  "es": "Pedir un voto a favor"
+ },
+ "te_io_ask_vote_for_action_action_name": {
+  "en": "A request for a vote for a motion",
+  "es": "Una petición de voto a favor de una moción"
+ },
+ "te_io_ask_vote_for_action_action_propose_name": {
+  "en": "Ask for Its Vote",
+  "es": "Pedir su voto"
+ },
+ "te_io_ask_wants": {
+  "en": ", which wants to change",
+  "es": ", que quiere cambiar"
+ },
+ "te_io_ask_what_0": {
+  "en": "before the members",
+  "es": "ante los miembros"
+ },
+ "te_io_ask_what_1": {
+  "en": "to admit [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "es": "para admitir a [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]"
+ },
+ "te_io_ask_what_4": {
+  "en": "to expel [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "es": "para expulsar a [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]"
+ },
+ "te_io_ask_what_5": {
+  "en": "to act against [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "es": "para actuar contra [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]"
+ },
+ "te_io_ask_what_6": {
+  "en": "to change",
+  "es": "para cambiar"
+ },
+ "te_io_ask_what_7": {
+  "en": "to embargo [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "es": "para embargar a [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]"
+ },
+ "te_io_ask_what_8": {
+  "en": "to lift the embargo on [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "es": "para levantar el embargo a [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]"
  },
  "te_io_binds_0": {
   "en": "It asks nothing of its members when one of them is attacked.",
@@ -44586,6 +45278,70 @@
  "te_io_binds_2": {
   "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years.",
   "es": "Un miembro que se mantiene al margen de la defensa de otro pierde mucha buena voluntad, y tiene #negative_value -10%#! de [concept_prestige|l] durante cinco años."
+ },
+ "te_io_binds_3": {
+  "en": "A member that stays out of another's defense loses much goodwill.",
+  "es": "Un miembro que se mantiene al margen de la defensa de otro pierde mucha buena voluntad."
+ },
+ "te_io_binds_4": {
+  "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years, and is put to a vote on expelling it.",
+  "es": "Un miembro que se mantiene al margen de la defensa de otro pierde mucha buena voluntad, tiene #negative_value -10%#! de [concept_prestige|l] durante cinco años y se somete a votación su expulsión."
+ },
+ "te_io_binds_5": {
+  "en": "A member may stay out of another's defense freely.",
+  "es": "Un miembro puede mantenerse al margen de la defensa de otro libremente."
+ },
+ "te_io_body_1": {
+  "en": "Council",
+  "es": "Consejo"
+ },
+ "te_io_body_10": {
+  "en": "Conference",
+  "es": "Conferencia"
+ },
+ "te_io_body_11": {
+  "en": "Forum",
+  "es": "Foro"
+ },
+ "te_io_body_12": {
+  "en": "Group",
+  "es": "Grupo"
+ },
+ "te_io_body_13": {
+  "en": "Treaty Organization",
+  "es": "Organización del Tratado"
+ },
+ "te_io_body_2": {
+  "en": "Union",
+  "es": "Unión"
+ },
+ "te_io_body_3": {
+  "en": "League",
+  "es": "Liga"
+ },
+ "te_io_body_4": {
+  "en": "Community",
+  "es": "Comunidad"
+ },
+ "te_io_body_5": {
+  "en": "Association",
+  "es": "Asociación"
+ },
+ "te_io_body_6": {
+  "en": "Organization",
+  "es": "Organización"
+ },
+ "te_io_body_7": {
+  "en": "Commonwealth",
+  "es": "Mancomunidad"
+ },
+ "te_io_body_8": {
+  "en": "Alliance",
+  "es": "Alianza"
+ },
+ "te_io_body_9": {
+  "en": "Pact",
+  "es": "Pacto"
  },
  "te_io_btn_act": {
   "en": "Act Against",
@@ -44600,8 +45356,8 @@
   "es": "Proponer"
  },
  "te_io_btn_admit_tt": {
-  "en": "Moves that the members admit this country.",
-  "es": "Propone que los miembros admitan a este país."
+  "en": "Moves that the members admit this country. Where the rules want no vote, it joins at once.",
+  "es": "Propone que los miembros admitan a este país. Donde las reglas no exijan votación, ingresa de inmediato."
  },
  "te_io_btn_against": {
   "en": "Vote Against",
@@ -44616,8 +45372,32 @@
   "es": "Solicitar"
  },
  "te_io_btn_apply_tt": {
-  "en": "Asks the members to admit us. They vote, each by its relations with us.",
-  "es": "Pide a los miembros que nos admitan. Votan, cada uno según sus relaciones con nosotros."
+  "en": "Asks for a seat. Where it is open to us we have one at once. Otherwise the members vote, each by its relations with us.",
+  "es": "Solicita un puesto. Donde esté abierto para nosotros, lo tenemos de inmediato. Si no, los miembros votan, cada uno según sus relaciones con nosotros."
+ },
+ "te_io_btn_ask_against": {
+  "en": "Against",
+  "es": "En contra"
+ },
+ "te_io_btn_ask_against_tt": {
+  "en": "Asks this member to vote against the motion. It votes at once, and we owe it an [concept_obligation].",
+  "es": "Pide a este miembro que vote en contra de la moción. Vota de inmediato y le debemos una [concept_obligation|l]."
+ },
+ "te_io_btn_ask_for": {
+  "en": "Ask For",
+  "es": "Pedir a favor"
+ },
+ "te_io_btn_ask_for_tt": {
+  "en": "Asks this member to vote for the motion. It votes at once, and we owe it an [concept_obligation].",
+  "es": "Pide a este miembro que vote a favor de la moción. Vota de inmediato y le debemos una [concept_obligation|l]."
+ },
+ "te_io_btn_embargo": {
+  "en": "Embargo",
+  "es": "Embargar"
+ },
+ "te_io_btn_embargo_tt": {
+  "en": "Moves that the members lay an [concept_embargo] on this country together. Relations of each member that votes for it fall by #negative_value 30#! with that country, and its embargo begins at once if they are then Poor or worse. While it lasts, the member's seat takes less [concept_influence], by half of what the embargo costs. Members that vote against stay out and lose #negative_value 10#! relations with each that takes part.",
+  "es": "Propone que los miembros impongan juntos un [concept_embargo|l] a este país. Las relaciones de cada miembro que vote a favor bajan #negative_value 30#! con ese país, y su embargo comienza de inmediato si entonces son Malas o peores. Mientras dure, el puesto del miembro consume menos [concept_influence|l], en la mitad de lo que cuesta el embargo. Los miembros que voten en contra quedan fuera y pierden #negative_value 10#! de relaciones con cada uno que participe."
  },
  "te_io_btn_expel": {
   "en": "Expel",
@@ -44640,16 +45420,36 @@
   "es": "Fundarla"
  },
  "te_io_btn_found_tt": {
-  "en": "Founds the organization with the countries listed as members. One that won't sit with another on the list stays out.",
-  "es": "Funda la organización con los países de la lista como miembros. El que no quiera sentarse con otro de la lista se queda fuera."
+  "en": "Founds the organization with the willing countries you haven't left out as members. One that won't sit with another on the list stays out.",
+  "es": "Funda la organización con los países dispuestos que no hayas dejado fuera como miembros. El que no quiera sentarse con otro de la lista se queda fuera."
+ },
+ "te_io_btn_invite": {
+  "en": "Ask It to Join",
+  "es": "Pedirle que se una"
+ },
+ "te_io_btn_invite_tt": {
+  "en": "Counts this country among the first members, or leaves it out. A country left out can still join later.",
+  "es": "Cuenta a este país entre los primeros miembros, o lo deja fuera. Un país dejado fuera puede unirse más tarde."
  },
  "te_io_btn_leave": {
   "en": "Leave",
   "es": "Abandonar"
  },
+ "te_io_btn_leave_out": {
+  "en": "Leave Out",
+  "es": "Dejar fuera"
+ },
  "te_io_btn_leave_tt": {
-  "en": "We give up our place at once, and every member thinks a little less of us (#negative_value -10#! relations).",
-  "es": "Renunciamos a nuestro puesto de inmediato, y cada miembro nos tiene en algo menos de estima (#negative_value -10#! de relaciones)."
+  "en": "We give up our place at once, at the price the rule on leaving sets.",
+  "es": "Renunciamos a nuestro puesto de inmediato, al precio que fija la regla de salida."
+ },
+ "te_io_btn_lift": {
+  "en": "Lift Embargo",
+  "es": "Levantar embargo"
+ },
+ "te_io_btn_lift_tt": {
+  "en": "Moves that the members lift their embargo. A majority is always enough. Embargoes that members laid for themselves stay.",
+  "es": "Propone que los miembros levanten su embargo. Basta siempre con una mayoría. Los embargos que los miembros impusieron por su cuenta se mantienen."
  },
  "te_io_btn_new": {
   "en": "Found an Organization",
@@ -44659,17 +45459,93 @@
   "en": "Choose a purpose and whom it is for, and see who would come.",
   "es": "Elige un propósito y a quién va dirigida, y mira quién vendría."
  },
+ "te_io_country_item_tt": {
+  "en": "#header [ScriptContainer.GetCustom('te_io_name')]#!\\nOpens its page: its members, rules and votes.",
+  "es": "#header [ScriptContainer.GetCustom('te_io_name')]#!\\nAbre su página: sus miembros, reglas y votaciones."
+ },
  "te_io_draft_gives": {
-  "en": "[ScriptContainer.GetCustom('te_io_offers_t')] It is for [ScriptContainer.GetCustom('te_io_for_t')].",
-  "es": "[ScriptContainer.GetCustom('te_io_offers_t')] Es para [ScriptContainer.GetCustom('te_io_for_t')]."
+  "en": "[ScriptContainer.GetCustom('te_io_offers_1_t')][ScriptContainer.GetCustom('te_io_offers_2_t')][ScriptContainer.GetCustom('te_io_offers_3_t')]It is for [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$.",
+  "es": "[ScriptContainer.GetCustom('te_io_offers_1_t')][ScriptContainer.GetCustom('te_io_offers_2_t')][ScriptContainer.GetCustom('te_io_offers_3_t')]Es para [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$."
  },
  "te_io_draft_willing": {
   "en": "Would join us today: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!",
   "es": "Se unirían hoy: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!"
  },
  "te_io_draft_willing_tt": {
-  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing. Players are asked once it is founded.",
-  "es": "#header Se unirían#!\\nPaíses a los que va dirigida cuyas relaciones con nosotros, necesidades y demás adhesiones invitan a unirse. Al menos dos deben estar dispuestos. A los jugadores se les pregunta una vez fundada."
+  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing and asked. Players are asked once it is founded.",
+  "es": "#header Se unirían#!\\nPaíses a los que va dirigida cuyas relaciones con nosotros, necesidades y demás adhesiones invitan a unirse. Al menos dos deben estar dispuestos y haber sido invitados. A los jugadores se les pregunta una vez fundada."
+ },
+ "te_io_eb_many": {
+  "en": ": one does with [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag] and others, listed on the page",
+  "es": ": uno lo tiene con [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag] y otros, enumerados en la página"
+ },
+ "te_io_eb_one": {
+  "en": ": one does with [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag]",
+  "es": ": uno lo tiene con [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag]"
+ },
+ "te_io_emblem_10_tt": {
+  "en": "Amphora",
+  "es": "Ánfora"
+ },
+ "te_io_emblem_11_tt": {
+  "en": "Atom",
+  "es": "Átomo"
+ },
+ "te_io_emblem_12_tt": {
+  "en": "Poppy",
+  "es": "Amapola"
+ },
+ "te_io_emblem_13_tt": {
+  "en": "Quill",
+  "es": "Pluma"
+ },
+ "te_io_emblem_14_tt": {
+  "en": "Ballot Box",
+  "es": "Urna"
+ },
+ "te_io_emblem_15_tt": {
+  "en": "Planet",
+  "es": "Planeta"
+ },
+ "te_io_emblem_16_tt": {
+  "en": "Globe",
+  "es": "Globo terráqueo"
+ },
+ "te_io_emblem_1_tt": {
+  "en": "Swords",
+  "es": "Espadas"
+ },
+ "te_io_emblem_2_tt": {
+  "en": "Scales",
+  "es": "Balanza"
+ },
+ "te_io_emblem_3_tt": {
+  "en": "Dove",
+  "es": "Paloma"
+ },
+ "te_io_emblem_4_tt": {
+  "en": "Anchor",
+  "es": "Ancla"
+ },
+ "te_io_emblem_5_tt": {
+  "en": "Helmet",
+  "es": "Yelmo"
+ },
+ "te_io_emblem_6_tt": {
+  "en": "Flag",
+  "es": "Bandera"
+ },
+ "te_io_emblem_7_tt": {
+  "en": "Coins",
+  "es": "Monedas"
+ },
+ "te_io_emblem_8_tt": {
+  "en": "Granary",
+  "es": "Granero"
+ },
+ "te_io_emblem_9_tt": {
+  "en": "Leaf",
+  "es": "Hoja"
  },
  "te_io_ev_nm_110": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
@@ -44686,6 +45562,26 @@
  "te_io_ev_nm_310": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Council",
   "es": "Consejo [GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]"
+ },
+ "te_io_ev_nq_1": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
+  "es": "[GetPlayer.GetCustom('te_io_ev_body_t')] de [GetPlayer.GetCustom('te_io_ev_of_t')]"
+ },
+ "te_io_ev_nq_3": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
+  "es": "[GetPlayer.GetCustom('te_io_ev_body_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] de [GetPlayer.GetCustom('te_io_ev_of_t')]"
+ },
+ "te_io_ev_nq_2": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_of_t')]",
+  "es": "[GetPlayer.GetCustom('te_io_ev_body_t')] de [GetPlayer.GetCustom('te_io_ev_of_t')]"
+ },
+ "te_io_ev_nq_4": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_states_t')] States",
+  "es": "[GetPlayer.GetCustom('te_io_ev_body_t')] de Estados de ámbito [GetPlayer.GetCustom('te_io_ev_states_t')]"
+ },
+ "te_io_ev_people": {
+  "en": "$te_io_ev_culture$ Peoples",
+  "es": "Pueblos de cultura $te_io_ev_culture$"
  },
  "te_io_ev_what_0": {
   "en": "on a motion",
@@ -44711,6 +45607,18 @@
   "en": "to act against [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
   "es": "actuar contra [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]"
  },
+ "te_io_ev_what_6": {
+  "en": "to change",
+  "es": "cambiar"
+ },
+ "te_io_ev_what_7": {
+  "en": "to embargo [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "es": "embargar a [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]"
+ },
+ "te_io_ev_what_8": {
+  "en": "to lift the embargo on [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "es": "levantar el embargo a [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]"
+ },
  "te_io_for_any": {
   "en": "any country",
   "es": "cualquier país"
@@ -44722,6 +45630,14 @@
  "te_io_for_heritage": {
   "en": "countries that share a heritage with [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]",
   "es": "países que comparten una herencia con [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]"
+ },
+ "te_io_for_named": {
+  "en": "the countries its charter names",
+  "es": "los países que nombra su carta"
+ },
+ "te_io_for_regions": {
+  "en": "countries in",
+  "es": "países de estas regiones:"
  },
  "te_io_for_unaligned": {
   "en": "countries outside any [concept_power_bloc]",
@@ -44735,45 +45651,153 @@
   "en": "What is it for?",
   "es": "¿Para qué es?"
  },
+ "te_io_found_regions": {
+  "en": "Continents and Their Parts",
+  "es": "Continentes y sus partes"
+ },
  "te_io_found_title": {
   "en": "Found an Organization",
   "es": "Fundar una organización"
  },
  "te_io_gives_1": {
-  "en": "Each member's units defend at #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#! and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
-  "es": "Las unidades de cada miembro defienden con un #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#! más, y este tiene #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! de [concept_diplomatic_maneuvers|l]. Cuando un miembro es atacado, se pide a los demás que se pongan de su lado."
+  "en": "Each member's units gain experience #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! faster and train #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! faster, and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
+  "es": "Las unidades de cada miembro ganan experiencia un #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! más rápido y se entrenan un #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! más rápido, y este tiene #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]#! de [concept_diplomatic_maneuvers|l]. Cuando un miembro es atacado, se pide a los demás que se pongan de su lado."
  },
  "te_io_gives_2": {
-  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! trade capacity.",
-  "es": "Cada miembro tiene #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! de [concept_trade_advantage|l] y #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! de capacidad comercial."
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#! trade capacity.",
+  "es": "Cada miembro tiene #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#! de [concept_trade_advantage|l] y #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#! de capacidad comercial."
  },
  "te_io_gives_3": {
-  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! faster. Members grow friendlier every year.",
-  "es": "Cada miembro tiene #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! de [concept_prestige|l], su [concept_infamy|l] se desvanece un #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! más rápido y sus relaciones mejoran un #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! más rápido. Los miembros se vuelven más amistosos cada año."
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|1]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_5')|1]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_10')|1]%#! faster. Members grow friendlier every year.",
+  "es": "Cada miembro tiene #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|1]%#! de [concept_prestige|l], su [concept_infamy|l] se desvanece un #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_5')|1]%#! más rápido y sus relaciones mejoran un #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_10')|1]%#! más rápido. Los miembros se vuelven más amistosos cada año."
  },
  "te_io_item_line": {
   "en": "[ScriptContainer.GetCustom('te_io_kind_t')], [ScriptContainer.GetVariableValue('te_io_n')|0] members",
   "es": "[ScriptContainer.GetCustom('te_io_kind_t')], [ScriptContainer.GetVariableValue('te_io_n')|0] miembros"
  },
+ "te_io_join_fixed_tt": {
+  "en": "We become a member. The seat takes #negative_value [SCOPE.ScriptValue('te_io_price')|0]#! [concept_influence] for as long as we stay.",
+  "es": "Pasamos a ser miembros. El puesto consume #negative_value [SCOPE.ScriptValue('te_io_price')|0]#! de [concept_influence|l] mientras permanezcamos."
+ },
  "te_io_join_tt": {
-  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade, #negative_value 50#! for consultation, and twice that from a great power.",
-  "es": "Pasamos a ser miembros. El puesto consume [concept_influence|l] mientras permanezcamos: #negative_value 100#! en defensa y 5 más por cada miembro a partir del tercero, #negative_value 75#! en comercio, #negative_value 50#! en consulta, y el doble para una gran potencia."
+  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade and 25 more for each 100% of strength past the first, and #negative_value 50#! for consultation and 1 more for every 2 members past the tenth, up to 75. A major power pays twice that, and a great power four times. An organization with several purposes takes the sum.",
+  "es": "Pasamos a ser miembros. El puesto consume [concept_influence|l] mientras permanezcamos: #negative_value 100#! en defensa y 5 más por cada miembro a partir del tercero, #negative_value 75#! en comercio y 25 más por cada 100% de fuerza a partir del primero, y #negative_value 50#! en consulta y 1 más por cada 2 miembros a partir del décimo, hasta 75. Una potencia importante paga el doble, y una gran potencia, el cuádruple. Una organización con varios propósitos toma la suma."
  },
  "te_io_kind_1": {
   "en": "Defense",
   "es": "Defensa"
  },
+ "te_io_kind_12": {
+  "en": "Defense and Trade",
+  "es": "Defensa y comercio"
+ },
+ "te_io_kind_123": {
+  "en": "Defense, Trade and Consultation",
+  "es": "Defensa, comercio y consulta"
+ },
+ "te_io_kind_13": {
+  "en": "Defense and Consultation",
+  "es": "Defensa y consulta"
+ },
  "te_io_kind_2": {
   "en": "Trade",
-  "es": "Intercambio"
+  "es": "Comercio"
+ },
+ "te_io_kind_23": {
+  "en": "Trade and Consultation",
+  "es": "Comercio y consulta"
  },
  "te_io_kind_3": {
   "en": "Consultation",
   "es": "Consulta"
  },
+ "te_io_lean_1": {
+  "en": "#positive_value Firmly for#!",
+  "es": "#positive_value Claramente a favor#!"
+ },
+ "te_io_lean_2": {
+  "en": "#positive_value Leans for#!",
+  "es": "#positive_value Se inclina a favor#!"
+ },
+ "te_io_lean_3": {
+  "en": "Undecided",
+  "es": "Indeciso"
+ },
+ "te_io_lean_4": {
+  "en": "#negative_value Leans against#!",
+  "es": "#negative_value Se inclina en contra#!"
+ },
+ "te_io_lean_5": {
+  "en": "#negative_value Firmly against#!",
+  "es": "#negative_value Claramente en contra#!"
+ },
+ "te_io_lean_base_admit": {
+  "en": "\\n• Newcomers are welcome: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "es": "\\n• Los recién llegados son bienvenidos: [ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_base_lift": {
+  "en": "\\n• How long the embargo has stood: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "es": "\\n• Cuánto lleva en vigor el embargo: [ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_base_wary": {
+  "en": "\\n• Wariness of such a step: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "es": "\\n• Recelo ante un paso así: [ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_cost_admit": {
+  "en": "\\n• Little [concept_influence] left, and a bigger defense takes more: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "es": "\\n• Le queda poca [concept_influence|l], y una defensa mayor consume más: [ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_cost_charter": {
+  "en": "\\n• What the rule asks of it: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "es": "\\n• Lo que la regla le exige: [ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_cost_embargo": {
+  "en": "\\n• Too little [concept_influence] for its half of an [concept_embargo]: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "es": "\\n• Poca [concept_influence|l] para su mitad de un [concept_embargo|l]: [ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_need_charter": {
+  "en": "\\n• What it gets from the organization: [ScriptContainer.GetVariableValue('te_io_l2')|+0]",
+  "es": "\\n• Lo que obtiene de la organización: [ScriptContainer.GetVariableValue('te_io_l2')|+0]"
+ },
+ "te_io_lean_need_rule": {
+  "en": "\\n• What the new rule does for it: [ScriptContainer.GetVariableValue('te_io_l2')|+0]",
+  "es": "\\n• Lo que la nueva regla hace por él: [ScriptContainer.GetVariableValue('te_io_l2')|+0]"
+ },
+ "te_io_lean_parts": {
+  "en": "\\n\\nHow it leans on the motion: [ScriptContainer.GetVariableValue('te_io_rl')|+0]. 10 or more leans for, -10 or less against.[ScriptContainer.GetCustom('te_io_lean_1_t')][ScriptContainer.GetCustom('te_io_lean_2_t')][ScriptContainer.GetCustom('te_io_lean_3_t')][ScriptContainer.GetCustom('te_io_lean_4_t')][ScriptContainer.GetCustom('te_io_lean_5_t')]",
+  "es": "\\n\\nSu inclinación sobre la moción: [ScriptContainer.GetVariableValue('te_io_rl')|+0]. 10 o más se inclina a favor, -10 o menos en contra.[ScriptContainer.GetCustom('te_io_lean_1_t')][ScriptContainer.GetCustom('te_io_lean_2_t')][ScriptContainer.GetCustom('te_io_lean_3_t')][ScriptContainer.GetCustom('te_io_lean_4_t')][ScriptContainer.GetCustom('te_io_lean_5_t')]"
+ },
+ "te_io_lean_rel_members": {
+  "en": "\\n• Its relations with the other members: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "es": "\\n• Sus relaciones con los demás miembros: [ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_rel_mover": {
+  "en": "\\n• Its relations with whoever proposed it: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "es": "\\n• Sus relaciones con quien la propuso: [ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_rel_subject": {
+  "en": "\\n• Its relations with [ScriptContainer.MakeScope.Var('te_io_lw').GetCountry.GetNameNoFlag]: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "es": "\\n• Sus relaciones con [ScriptContainer.MakeScope.Var('te_io_lw').GetCountry.GetNameNoFlag]: [ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_ties_act": {
+  "en": "\\n• Rivalry, alliance or a shared bloc with that country: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "es": "\\n• Rivalidad, alianza o bloque compartido con ese país: [ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_admit": {
+  "en": "\\n• War or rivalry with that country, or the organization not being meant for it: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "es": "\\n• Guerra o rivalidad con ese país, o que la organización no esté pensada para él: [ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_embargo": {
+  "en": "\\n• Rivalry, alliance or a shared bloc with that country, or a trade deal an [concept_embargo] would end: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "es": "\\n• Rivalidad, alianza o bloque compartido con ese país, o un acuerdo comercial que un [concept_embargo|l] pondría fin: [ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_expel": {
+  "en": "\\n• That country is at war with a member, or stayed out of a call: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "es": "\\n• Ese país está en guerra con un miembro, o no acudió a una llamada: [ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
  "te_io_mod_charter": {
-  "en": "Deeper Charters",
-  "es": "Cartas profundizadas"
+  "en": "Shared Authority",
+  "es": "Autoridad compartida"
  },
  "te_io_mod_con": {
   "en": "Standing Consultation",
@@ -44786,6 +45810,18 @@
  "te_io_mod_inf": {
   "en": "Seats in Organizations",
   "es": "Puestos en organizaciones"
+ },
+ "te_io_mod_peace": {
+  "en": "Pledged to Peace",
+  "es": "Comprometidos con la paz"
+ },
+ "te_io_mod_tin": {
+  "en": "Tariffs Forgone on Imports",
+  "es": "Aranceles de importación renunciados"
+ },
+ "te_io_mod_tout": {
+  "en": "Tariffs Forgone on Exports",
+  "es": "Aranceles de exportación renunciados"
  },
  "te_io_mod_trd": {
   "en": "Common Trade",
@@ -44823,13 +45859,53 @@
   "en": "Motion: act against [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
   "es": "Moción: actuar contra [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]"
  },
+ "te_io_motion_6": {
+  "en": "Motion: change",
+  "es": "Moción: cambiar"
+ },
+ "te_io_motion_7": {
+  "en": "Motion: embargo [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "es": "Moción: embargar a [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]"
+ },
+ "te_io_motion_8": {
+  "en": "Motion: lift the embargo on [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "es": "Moción: levantar el embargo a [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]"
+ },
+ "te_io_name_body": {
+  "en": "Body",
+  "es": "Órgano"
+ },
+ "te_io_name_form": {
+  "en": "Form",
+  "es": "Forma"
+ },
+ "te_io_name_place": {
+  "en": "Place",
+  "es": "Lugar"
+ },
+ "te_io_name_usual": {
+  "en": "By Itself",
+  "es": "Automático"
+ },
+ "te_io_name_usual_tt": {
+  "en": "#header By Itself#!\\nThe usual name for what it does and whom it is for.",
+  "es": "#header Automático#!\\nEl nombre habitual para lo que hace y para quién es."
+ },
  "te_io_nation_row_tt": {
   "en": "#header $te_io_title$#!\\nHow many this country is a member of. Each membership takes [concept_influence], whatever bloc the country is in.",
   "es": "#header $te_io_title$#!\\nDe cuántas es miembro este país. Cada adhesión consume [concept_influence|l], sea cual sea el bloque del país."
  },
+ "te_io_need_door": {
+  "en": "Its rules let countries apply",
+  "es": "Sus reglas permiten a los países solicitar el ingreso"
+ },
  "te_io_need_fit": {
   "en": "The organization would be meant for us too",
   "es": "La organización estaría pensada también para nosotros"
+ },
+ "te_io_need_founder": {
+  "en": "We may bring countries in: only the founder can where it invites, and nobody can where it is closed",
+  "es": "Podemos traer países: solo el fundador puede donde él invita, y nadie donde está cerrada"
  },
  "te_io_need_free": {
   "en": "The members are acting against nobody yet",
@@ -44843,6 +45919,14 @@
   "en": "We have the [concept_influence] for a seat",
   "es": "Tenemos la [concept_influence|l] necesaria para un puesto"
  },
+ "te_io_need_its_seat": {
+  "en": "The country didn't come in with its overlord",
+  "es": "El país no entró con su soberano"
+ },
+ "te_io_need_may_sit": {
+  "en": "Its rule on subjects lets us sit",
+  "es": "Su regla sobre los súbditos nos permite participar"
+ },
  "te_io_need_member": {
   "en": "We are a member",
   "es": "Somos miembros"
@@ -44850,6 +45934,14 @@
  "te_io_need_members": {
   "en": "At least two countries would join",
   "es": "Se unirían al menos dos países"
+ },
+ "te_io_need_no_embargo": {
+  "en": "No [concept_embargo] stands between us and a member[GetPlayer.GetCustom('te_io_eb_t')]",
+  "es": "No hay ningún [concept_embargo|l] entre nosotros y un miembro[GetPlayer.GetCustom('te_io_eb_t')]"
+ },
+ "te_io_need_no_joint": {
+  "en": "The members embargo nobody together yet",
+  "es": "Los miembros todavía no embargan a nadie juntos"
  },
  "te_io_need_other": {
   "en": "The country is not our own",
@@ -44859,9 +45951,25 @@
   "en": "We are not a member",
   "es": "No somos miembros"
  },
+ "te_io_need_own_seat": {
+  "en": "We don't sit there with our overlord, which votes, leaves and proposes for us",
+  "es": "No participamos allí con nuestro soberano, que vota, sale y propone por nosotros"
+ },
+ "te_io_need_proposer": {
+  "en": "We may propose: any member can, or only the one with the most [concept_prestige]",
+  "es": "Podemos proponer: cualquier miembro puede, o solo el que más [concept_prestige|l] tenga"
+ },
  "te_io_need_settled": {
   "en": "The [concept_influence] for a seat we took in the last three days has been counted",
   "es": "Ya se ha contado la [concept_influence|l] de cualquier puesto que hayamos ocupado en los últimos tres días"
+ },
+ "te_io_need_share_more_tech": {
+  "en": "We have [GetTechnology('intergovernmental_organizations').GetName]",
+  "es": "Tenemos [GetTechnology('intergovernmental_organizations').GetName]"
+ },
+ "te_io_need_share_tech": {
+  "en": "We have [GetTechnology('multilateral_alliances').GetName] or [GetTechnology('international_exchange_standards').GetName]",
+  "es": "Tenemos [GetTechnology('multilateral_alliances').GetName] o [GetTechnology('international_exchange_standards').GetName]"
  },
  "te_io_need_sovereign": {
   "en": "We conduct our own foreign policy",
@@ -44870,6 +45978,10 @@
  "te_io_need_tech": {
   "en": "We have the technology for this purpose: [GetTechnology('international_exchange_standards').GetName] for trade, [GetTechnology('multilateral_alliances').GetName] for defense and consultation",
   "es": "Tenemos la tecnología para este propósito: [GetTechnology('international_exchange_standards').GetName] para comercio, [GetTechnology('multilateral_alliances').GetName] para defensa y consulta"
+ },
+ "te_io_need_unbound": {
+  "en": "No organization we are in clashes with this one: where they share a purpose, neither wants to be our only one for it. If it is for defense, we haven't promised $te_neutrality$",
+  "es": "Ninguna organización en la que estamos choca con esta: donde comparten un propósito, ninguna quiere ser la única que tengamos para él. Si es de defensa, no hemos prometido $te_neutrality$"
  },
  "te_io_need_vote": {
   "en": "A motion waits for our vote",
@@ -44903,6 +46015,82 @@
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
   "es": "Organización del Tratado [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]"
  },
+ "te_io_nm_111": {
+  "en": "Western European Treaty Organization",
+  "es": "Organización del Tratado de Europa Occidental"
+ },
+ "te_io_nm_112": {
+  "en": "Central European Treaty Organization",
+  "es": "Organización del Tratado de Europa Central"
+ },
+ "te_io_nm_113": {
+  "en": "Southern European Treaty Organization",
+  "es": "Organización del Tratado de Europa Meridional"
+ },
+ "te_io_nm_114": {
+  "en": "Northern European Treaty Organization",
+  "es": "Organización del Tratado de Europa Septentrional"
+ },
+ "te_io_nm_115": {
+  "en": "Balkan Treaty Organization",
+  "es": "Organización del Tratado de los Balcanes"
+ },
+ "te_io_nm_116": {
+  "en": "Eastern European Treaty Organization",
+  "es": "Organización del Tratado de Europa Oriental"
+ },
+ "te_io_nm_121": {
+  "en": "North American Treaty Organization",
+  "es": "Organización del Tratado de Norteamérica"
+ },
+ "te_io_nm_122": {
+  "en": "Central American Treaty Organization",
+  "es": "Organización del Tratado de Centroamérica"
+ },
+ "te_io_nm_123": {
+  "en": "South American Treaty Organization",
+  "es": "Organización del Tratado de Sudamérica"
+ },
+ "te_io_nm_131": {
+  "en": "North African Treaty Organization",
+  "es": "Organización del Tratado del Norte de África"
+ },
+ "te_io_nm_132": {
+  "en": "West African Treaty Organization",
+  "es": "Organización del Tratado de África Occidental"
+ },
+ "te_io_nm_133": {
+  "en": "Central African Treaty Organization",
+  "es": "Organización del Tratado de África Central"
+ },
+ "te_io_nm_134": {
+  "en": "East African Treaty Organization",
+  "es": "Organización del Tratado de África Oriental"
+ },
+ "te_io_nm_135": {
+  "en": "Southern African Treaty Organization",
+  "es": "Organización del Tratado del Sur de África"
+ },
+ "te_io_nm_141": {
+  "en": "Middle Eastern Treaty Organization",
+  "es": "Organización del Tratado de Oriente Medio"
+ },
+ "te_io_nm_142": {
+  "en": "Central Asian Treaty Organization",
+  "es": "Organización del Tratado de Asia Central"
+ },
+ "te_io_nm_143": {
+  "en": "South Asian Treaty Organization",
+  "es": "Organización del Tratado de Asia del Sur"
+ },
+ "te_io_nm_144": {
+  "en": "East Asian Treaty Organization",
+  "es": "Organización del Tratado de Asia Oriental"
+ },
+ "te_io_nm_145": {
+  "en": "Southeast Asian Treaty Organization",
+  "es": "Organización del Tratado del Sudeste Asiático"
+ },
  "te_io_nm_201": {
   "en": "European Economic Community",
   "es": "Comunidad Económica Europea"
@@ -44926,6 +46114,82 @@
  "te_io_nm_210": {
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
   "es": "Consorcio Comercial [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]"
+ },
+ "te_io_nm_211": {
+  "en": "Western European Economic Community",
+  "es": "Comunidad Económica de Europa Occidental"
+ },
+ "te_io_nm_212": {
+  "en": "Central European Economic Community",
+  "es": "Comunidad Económica de Europa Central"
+ },
+ "te_io_nm_213": {
+  "en": "Southern European Economic Community",
+  "es": "Comunidad Económica de Europa Meridional"
+ },
+ "te_io_nm_214": {
+  "en": "Northern European Economic Community",
+  "es": "Comunidad Económica de Europa Septentrional"
+ },
+ "te_io_nm_215": {
+  "en": "Balkan Economic Community",
+  "es": "Comunidad Económica de los Balcanes"
+ },
+ "te_io_nm_216": {
+  "en": "Eastern European Economic Community",
+  "es": "Comunidad Económica de Europa Oriental"
+ },
+ "te_io_nm_221": {
+  "en": "North American Economic Community",
+  "es": "Comunidad Económica de Norteamérica"
+ },
+ "te_io_nm_222": {
+  "en": "Central American Economic Community",
+  "es": "Comunidad Económica de Centroamérica"
+ },
+ "te_io_nm_223": {
+  "en": "South American Economic Community",
+  "es": "Comunidad Económica de Sudamérica"
+ },
+ "te_io_nm_231": {
+  "en": "North African Economic Community",
+  "es": "Comunidad Económica del Norte de África"
+ },
+ "te_io_nm_232": {
+  "en": "West African Economic Community",
+  "es": "Comunidad Económica de África Occidental"
+ },
+ "te_io_nm_233": {
+  "en": "Central African Economic Community",
+  "es": "Comunidad Económica de África Central"
+ },
+ "te_io_nm_234": {
+  "en": "East African Economic Community",
+  "es": "Comunidad Económica de África Oriental"
+ },
+ "te_io_nm_235": {
+  "en": "Southern African Economic Community",
+  "es": "Comunidad Económica del Sur de África"
+ },
+ "te_io_nm_241": {
+  "en": "Middle Eastern Economic Community",
+  "es": "Comunidad Económica de Oriente Medio"
+ },
+ "te_io_nm_242": {
+  "en": "Central Asian Economic Community",
+  "es": "Comunidad Económica de Asia Central"
+ },
+ "te_io_nm_243": {
+  "en": "South Asian Economic Community",
+  "es": "Comunidad Económica de Asia del Sur"
+ },
+ "te_io_nm_244": {
+  "en": "East Asian Economic Community",
+  "es": "Comunidad Económica de Asia Oriental"
+ },
+ "te_io_nm_245": {
+  "en": "Southeast Asian Economic Community",
+  "es": "Comunidad Económica del Sudeste Asiático"
  },
  "te_io_nm_301": {
   "en": "European Congress",
@@ -44963,9 +46227,129 @@
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Council",
   "es": "Consejo [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]"
  },
+ "te_io_nm_311": {
+  "en": "Western European Congress",
+  "es": "Congreso de Europa Occidental"
+ },
+ "te_io_nm_312": {
+  "en": "Central European Congress",
+  "es": "Congreso de Europa Central"
+ },
+ "te_io_nm_313": {
+  "en": "Southern European Congress",
+  "es": "Congreso de Europa Meridional"
+ },
+ "te_io_nm_314": {
+  "en": "Northern European Congress",
+  "es": "Congreso de Europa Septentrional"
+ },
+ "te_io_nm_315": {
+  "en": "Balkan Congress",
+  "es": "Congreso de los Balcanes"
+ },
+ "te_io_nm_316": {
+  "en": "Eastern European Congress",
+  "es": "Congreso de Europa Oriental"
+ },
+ "te_io_nm_321": {
+  "en": "North American Congress",
+  "es": "Congreso de Norteamérica"
+ },
+ "te_io_nm_322": {
+  "en": "Central American Congress",
+  "es": "Congreso de Centroamérica"
+ },
+ "te_io_nm_323": {
+  "en": "South American Congress",
+  "es": "Congreso de Sudamérica"
+ },
+ "te_io_nm_331": {
+  "en": "North African Congress",
+  "es": "Congreso del Norte de África"
+ },
+ "te_io_nm_332": {
+  "en": "West African Congress",
+  "es": "Congreso de África Occidental"
+ },
+ "te_io_nm_333": {
+  "en": "Central African Congress",
+  "es": "Congreso de África Central"
+ },
+ "te_io_nm_334": {
+  "en": "East African Congress",
+  "es": "Congreso de África Oriental"
+ },
+ "te_io_nm_335": {
+  "en": "Southern African Congress",
+  "es": "Congreso del Sur de África"
+ },
+ "te_io_nm_341": {
+  "en": "Middle Eastern Congress",
+  "es": "Congreso de Oriente Medio"
+ },
+ "te_io_nm_342": {
+  "en": "Central Asian Congress",
+  "es": "Congreso de Asia Central"
+ },
+ "te_io_nm_343": {
+  "en": "South Asian Congress",
+  "es": "Congreso de Asia del Sur"
+ },
+ "te_io_nm_344": {
+  "en": "East Asian Congress",
+  "es": "Congreso de Asia Oriental"
+ },
+ "te_io_nm_345": {
+  "en": "Southeast Asian Congress",
+  "es": "Congreso del Sudeste Asiático"
+ },
+ "te_io_nm_901": {
+  "en": "NATO",
+  "es": "OTAN"
+ },
+ "te_io_nm_902": {
+  "en": "CSTO",
+  "es": "OTSC"
+ },
+ "te_io_nm_903": {
+  "en": "ASEAN",
+  "es": "ASEAN"
+ },
+ "te_io_nm_904": {
+  "en": "African Union",
+  "es": "Unión Africana"
+ },
+ "te_io_nm_905": {
+  "en": "BRICS",
+  "es": "BRICS"
+ },
+ "te_io_nm_906": {
+  "en": "Gulf Cooperation Council",
+  "es": "Consejo de Cooperación del Golfo"
+ },
+ "te_io_nm_907": {
+  "en": "Alliance of Sahel States",
+  "es": "Alianza de Estados del Sahel"
+ },
+ "te_io_nq_1": {
+  "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
+  "es": "[ScriptContainer.GetCustom('te_io_body_t')] de [ScriptContainer.GetCustom('te_io_of_t')]"
+ },
+ "te_io_nq_3": {
+  "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_word_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
+  "es": "[ScriptContainer.GetCustom('te_io_body_t')] [ScriptContainer.GetCustom('te_io_word_t')] de [ScriptContainer.GetCustom('te_io_of_t')]"
+ },
+ "te_io_nq_2": {
+  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_of_t')]",
+  "es": "[ScriptContainer.GetCustom('te_io_body_t')] de [ScriptContainer.GetCustom('te_io_of_t')]"
+ },
+ "te_io_nq_4": {
+  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_states_t')] States",
+  "es": "[ScriptContainer.GetCustom('te_io_body_t')] de Estados de ámbito [ScriptContainer.GetCustom('te_io_states_t')]"
+ },
  "te_io_offers_1": {
-  "en": "Members' units defend better, and when one is attacked the others are asked to stand with it.",
-  "es": "Las unidades de los miembros defienden mejor, y cuando uno es atacado se pide a los demás que se pongan de su lado."
+  "en": "Members train together, so their units train and gain experience faster, and when one is attacked the others are asked to stand with it.",
+  "es": "Los miembros se entrenan juntos, así que sus unidades se entrenan y ganan experiencia más rápido, y cuando uno es atacado se pide a los demás que se pongan de su lado."
  },
  "te_io_offers_2": {
   "en": "Members trade at an advantage, a larger one the more of the world's economy they make up.",
@@ -44980,32 +46364,84 @@
   "es": "#header $te_io_title$#!\\nLas organizaciones mundiales de defensa, comercio y consulta: únete, vota o funda una."
  },
  "te_io_page_acts": {
-  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_t')]",
-  "es": "Actúan contra [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] durante #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! meses más. [ScriptContainer.GetCustom('te_io_acts_t')]"
+  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_1_t')][ScriptContainer.GetCustom('te_io_acts_2_t')][ScriptContainer.GetCustom('te_io_acts_3_t')]",
+  "es": "Actúan contra [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] durante #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! meses más. [ScriptContainer.GetCustom('te_io_acts_1_t')][ScriptContainer.GetCustom('te_io_acts_2_t')][ScriptContainer.GetCustom('te_io_acts_3_t')]"
+ },
+ "te_io_page_embargo": {
+  "en": "An [concept_embargo] stands between us and #v [GetPlayer.MakeScope.Var('te_io_ec').GetValue|0]#! of the members:",
+  "es": "Hay un [concept_embargo|l] entre nosotros y #v [GetPlayer.MakeScope.Var('te_io_ec').GetValue|0]#! de los miembros:"
+ },
+ "te_io_page_embargo_tt": {
+  "en": "#header [concept_embargo]#!\\nLaid by us or by them. A country can't join while an embargo stands between it and a member.",
+  "es": "#header [concept_embargo]#!\\nImpuesto por nosotros o por ellos. Un país no puede unirse mientras haya un embargo entre él y un miembro."
  },
  "te_io_page_gives_tt": {
-  "en": "#header What It Gives#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\nA country in several organizations for the same purpose has only the best one's bonus. A seat takes #negative_value 100#! [concept_influence] for defense and 5 more for each member past the third, #negative_value 75#! for trade and #negative_value 50#! for consultation, twice that from a great power.",
-  "es": "#header Qué ofrece#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\nUn país que esté en varias organizaciones con el mismo propósito solo tiene la bonificación de la mejor. Un puesto consume #negative_value 100#! de [concept_influence|l] en defensa y 5 más por cada miembro a partir del tercero, #negative_value 75#! en comercio y #negative_value 50#! en consulta, el doble para una gran potencia."
+  "en": "#header What It Gives#!\\nA country in several organizations for the same purpose has only the best one's bonus. [ScriptContainer.GetCustom('te_io_seat_t')]",
+  "es": "#header Qué ofrece#!\\nUn país que esté en varias organizaciones con el mismo propósito solo tiene la bonificación de la mejor. [ScriptContainer.GetCustom('te_io_seat_t')]"
+ },
+ "te_io_page_joint": {
+  "en": "Embargo on [ScriptContainer.MakeScope.Var('te_io_jt').GetCountry.GetNameNoFlag] for #v [ScriptContainer.GetVariableValue('te_io_jm')|0]#! months, kept up by #v [ScriptContainer.MakeScope.ScriptValue('te_io_joint_count')|0]#! members.",
+  "es": "Embargo a [ScriptContainer.MakeScope.Var('te_io_jt').GetCountry.GetNameNoFlag] desde hace #v [ScriptContainer.GetVariableValue('te_io_jm')|0]#! meses, mantenido por #v [ScriptContainer.MakeScope.ScriptValue('te_io_joint_count')|0]#! miembros."
+ },
+ "te_io_page_joint_tt": {
+  "en": "#header Their Embargo#!\\nEach member that voted for it keeps up an [concept_embargo], and its seat takes less [concept_influence] by half of what that costs. For us that is #positive_value [GetPlayer.MakeScope.ScriptValue('te_io_joint_cover')|0]#!. A member that drops its embargo loses #negative_value 10#! relations with each that keeps it up. The members can vote to lift it, and the longer it has stood the readier they are.",
+  "es": "#header Su embargo#!\\nCada miembro que votó a favor mantiene un [concept_embargo|l], y su puesto consume menos [concept_influence|l] en la mitad de lo que cuesta. Para nosotros son #positive_value [GetPlayer.MakeScope.ScriptValue('te_io_joint_cover')|0]#!. Un miembro que abandona su embargo pierde #negative_value 10#! de relaciones con cada uno que lo mantiene. Los miembros pueden votar levantarlo, y cuanto más tiempo lleve, más dispuestos estarán."
+ },
+ "te_io_page_lean": {
+  "en": "How they lean: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "es": "Cómo se inclinan: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! a favor, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! en contra, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! indecisos. [ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_page_lean_tt": {
+  "en": "#header How They Lean#!\\nVotes cast count as cast, and members ruled by players count as undecided. The other members vote in the motion's last month. Until then their minds can change with their relations, wars and finances. Hover a member to see what moves it.",
+  "es": "#header Cómo se inclinan#!\\nLos votos emitidos cuentan tal como se emitieron, y los miembros gobernados por jugadores cuentan como indecisos. Los demás miembros votan en el último mes de la moción. Hasta entonces pueden cambiar de opinión según sus relaciones, guerras y finanzas. Pasa el cursor sobre un miembro para ver qué le mueve."
  },
  "te_io_page_line": {
-  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp].",
-  "es": "[ScriptContainer.GetCustom('te_io_kind_t')], para [ScriptContainer.GetCustom('te_io_for_t')]. Fundada en [ScriptContainer.GetVariableValue('te_io_y0')|0] por [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Sus [ScriptContainer.GetVariableValue('te_io_n')|0] miembros suman el [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% del [concept_gdp|l] mundial."
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp]. [ScriptContainer.GetCustom('te_io_with_t')]",
+  "es": "[ScriptContainer.GetCustom('te_io_kind_t')], para [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$. Fundada en [ScriptContainer.GetVariableValue('te_io_y0')|0] por [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Sus [ScriptContainer.GetVariableValue('te_io_n')|0] miembros suman el [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% del [concept_gdp|l] mundial. [ScriptContainer.GetCustom('te_io_with_t')]"
+ },
+ "te_io_page_motion_rule": {
+  "en": "[ScriptContainer.GetCustom('te_io_motion_t')][ScriptContainer.GetCustom('te_io_rule_t')]. Now: #v [ScriptContainer.GetCustom('te_io_was_t')]#!.[ScriptContainer.GetCustom('te_io_gain_t')]",
+  "es": "[ScriptContainer.GetCustom('te_io_motion_t')][ScriptContainer.GetCustom('te_io_rule_t')]. Ahora: #v [ScriptContainer.GetCustom('te_io_was_t')]#!.[ScriptContainer.GetCustom('te_io_gain_t')]"
+ },
+ "te_io_page_strength": {
+  "en": "Strength: #v [ScriptContainer.MakeScope.ScriptValue('te_io_show_strength')|0]%#!. [ScriptContainer.GetCustom('te_io_binds_t')]",
+  "es": "Fuerza: #v [ScriptContainer.MakeScope.ScriptValue('te_io_show_strength')|0]%#!. [ScriptContainer.GetCustom('te_io_binds_t')]"
+ },
+ "te_io_page_strength_tt": {
+  "en": "#header Strength#!\\nThe rules set it, from 50% to 300%, and the bonuses grow with it. Rules that bind the members tighter add to it. Each choice of a rule says how much. For trade, a stronger organization's seat also costs more.[ScriptContainer.GetCustom('te_io_hold_t')]",
+  "es": "#header Fuerza#!\\nLa fijan las reglas, del 50% al 300%, y las bonificaciones crecen con ella. Las reglas que vinculan más estrechamente a los miembros la aumentan. Cada opción de una regla indica cuánto. En comercio, el puesto de una organización más fuerte también cuesta más.[ScriptContainer.GetCustom('te_io_hold_t')]"
  },
  "te_io_page_votes": {
-  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
-  "es": "A favor: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   En contra: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   Meses restantes: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
+  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   For needed so far: #v [ScriptContainer.GetCustom('te_io_needed_t')]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
+  "es": "A favor: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   En contra: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   Votos a favor necesarios por ahora: #v [ScriptContainer.GetCustom('te_io_needed_t')]#!   Meses restantes: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
  },
  "te_io_page_votes_tt": {
-  "en": "#header The Vote#!\\nEach member has one vote. Admitting a country and loosening the charter take more votes for than against. Deepening the charter, expelling a member and acting against a country take two votes for each one against.",
-  "es": "#header La votación#!\\nCada miembro tiene un voto. Admitir a un país y relajar la carta requieren más votos a favor que en contra. Profundizar la carta, expulsar a un miembro y actuar contra un país requieren dos votos a favor por cada uno en contra."
+  "en": "#header The Vote#!\\nThe rules say what each member's vote weighs and how many a motion needs. Only votes cast count: a member that doesn't vote is on neither side. So the votes for needed start low and grow with each vote against.",
+  "es": "#header La votación#!\\nLas reglas dicen cuánto pesa el voto de cada miembro y cuántos necesita una moción. Solo cuentan los votos emitidos: un miembro que no vota no está en ningún bando. Así que los votos a favor necesarios empiezan bajos y crecen con cada voto en contra."
+ },
+ "te_io_past_carried": {
+  "en": "#positive_value Carried#!",
+  "es": "#positive_value Aprobada#!"
+ },
+ "te_io_past_failed": {
+  "en": "#negative_value Failed#!",
+  "es": "#negative_value Rechazada#!"
+ },
+ "te_io_past_result": {
+  "en": "[ScriptContainer.GetCustom('te_io_past_t')], [ScriptContainer.GetVariableValue('te_io_y')|0] to [ScriptContainer.GetVariableValue('te_io_x')|0]",
+  "es": "[ScriptContainer.GetCustom('te_io_past_t')], [ScriptContainer.GetVariableValue('te_io_y')|0] a [ScriptContainer.GetVariableValue('te_io_x')|0]"
+ },
+ "te_io_past_tt": {
+  "en": "#header Past Motions#!\\nThe last five the members settled, and the flags of those who voted against. A country remembers a vote about itself: its relations improve by #positive_value 5#! with each member that voted its way, and fall by #negative_value 5#! with each that didn't.",
+  "es": "#header Mociones anteriores#!\\nLas cinco últimas que resolvieron los miembros, y las banderas de quienes votaron en contra. Un país recuerda un voto sobre sí mismo: sus relaciones mejoran #positive_value 5#! con cada miembro que votó como quería, y bajan #negative_value 5#! con cada uno que no."
  },
  "te_io_pick_for_1": {
   "en": "Our Part of the World",
   "es": "Nuestra parte del mundo"
  },
  "te_io_pick_for_1_tt": {
-  "en": "#header Our Part of the World#!\\nCountries whose capital is on the same continent as ours. The Americas count as one.",
-  "es": "#header Nuestra parte del mundo#!\\nPaíses cuya capital está en el mismo continente que la nuestra. Las Américas cuentan como uno."
+  "en": "#header Our Part of the World#!\\nCountries whose capital is on our continent, or on any other we add below. The Americas count as one.",
+  "es": "#header Nuestra parte del mundo#!\\nPaíses cuya capital está en nuestro continente, o en cualquier otro que añadamos abajo. Las Américas cuentan como uno."
  },
  "te_io_pick_for_2": {
   "en": "Our Heritage",
@@ -45051,25 +46487,737 @@
   "en": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\nA seat takes #negative_value 50#! [concept_influence], and twice that from a great power.",
   "es": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\nUn puesto requiere #negative_value 50#! de [concept_influence|l], y el doble si es de una gran potencia."
  },
+ "te_io_pick_region_1": {
+  "en": "Europe",
+  "es": "Europa"
+ },
+ "te_io_pick_region_11": {
+  "en": "Western Europe",
+  "es": "Europa Occidental"
+ },
+ "te_io_pick_region_11_tt": {
+  "en": "#header $te_io_pick_region_11$#!\\nBritain, Ireland, northern France, the Low Countries and the Rhineland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_11$#!\\nGran Bretaña, Irlanda, el norte de Francia, los Países Bajos y Renania. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_12": {
+  "en": "Central Europe",
+  "es": "Europa Central"
+ },
+ "te_io_pick_region_12_tt": {
+  "en": "#header $te_io_pick_region_12$#!\\nGermany east of the Rhine, Austria, Bohemia and Switzerland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_12$#!\\nAlemania al este del Rin, Austria, Bohemia y Suiza. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_13": {
+  "en": "Southern Europe",
+  "es": "Europa Meridional"
+ },
+ "te_io_pick_region_13_tt": {
+  "en": "#header $te_io_pick_region_13$#!\\nIberia, Italy and southern France. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_13$#!\\nLa península ibérica, Italia y el sur de Francia. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_14": {
+  "en": "Northern Europe",
+  "es": "Europa Septentrional"
+ },
+ "te_io_pick_region_14_tt": {
+  "en": "#header $te_io_pick_region_14$#!\\nScandinavia, Finland, Iceland and Greenland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_14$#!\\nEscandinavia, Finlandia, Islandia y Groenlandia. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_15": {
+  "en": "The Balkans",
+  "es": "Los Balcanes"
+ },
+ "te_io_pick_region_15_tt": {
+  "en": "#header $te_io_pick_region_15$#!\\nGreece, Serbia, Bulgaria, Romania and Hungary, with their neighbors and Constantinople. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_15$#!\\nGrecia, Serbia, Bulgaria, Rumanía y Hungría, con sus vecinos y Constantinopla. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_16": {
+  "en": "Eastern Europe",
+  "es": "Europa Oriental"
+ },
+ "te_io_pick_region_16_tt": {
+  "en": "#header $te_io_pick_region_16$#!\\nPoland, the Baltic coast, Ukraine and Russia west of Siberia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_16$#!\\nPolonia, la costa báltica, Ucrania y Rusia al oeste de Siberia. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_1_tt": {
+  "en": "#header $te_io_pick_region_1$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "es": "#header $te_io_pick_region_1$#!\\nSi es para países cuya capital está allí. Entera: pulsa una de sus partes para menos. Nuestro continente puede limitarse a nuestra propia parte."
+ },
+ "te_io_pick_region_2": {
+  "en": "The Americas",
+  "es": "Las Américas"
+ },
+ "te_io_pick_region_21": {
+  "en": "North America",
+  "es": "Norteamérica"
+ },
+ "te_io_pick_region_21_tt": {
+  "en": "#header $te_io_pick_region_21$#!\\nCanada and the United States. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_21$#!\\nCanadá y Estados Unidos. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_22": {
+  "en": "Central America",
+  "es": "Centroamérica"
+ },
+ "te_io_pick_region_22_tt": {
+  "en": "#header $te_io_pick_region_22$#!\\nMexico, Central America and the Caribbean. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_22$#!\\nMéxico, Centroamérica y el Caribe. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_23": {
+  "en": "South America",
+  "es": "Sudamérica"
+ },
+ "te_io_pick_region_23_tt": {
+  "en": "#header $te_io_pick_region_23$#!\\nEverything from Colombia to Patagonia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_23$#!\\nTodo, desde Colombia hasta la Patagonia. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_2_tt": {
+  "en": "#header $te_io_pick_region_2$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "es": "#header $te_io_pick_region_2$#!\\nSi es para países cuya capital está allí. Entera: pulsa una de sus partes para menos. Nuestro continente puede limitarse a nuestra propia parte."
+ },
+ "te_io_pick_region_3": {
+  "en": "Africa",
+  "es": "África"
+ },
+ "te_io_pick_region_31": {
+  "en": "North Africa",
+  "es": "Norte de África"
+ },
+ "te_io_pick_region_31_tt": {
+  "en": "#header $te_io_pick_region_31$#!\\nEgypt, Sudan and the coast west to Morocco, with the Sahara. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_31$#!\\nEgipto, Sudán y la costa hacia el oeste hasta Marruecos, con el Sáhara. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_32": {
+  "en": "West Africa",
+  "es": "África Occidental"
+ },
+ "te_io_pick_region_32_tt": {
+  "en": "#header $te_io_pick_region_32$#!\\nSenegal to Nigeria, with Mali and Niger. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_32$#!\\nDe Senegal a Nigeria, con Malí y Níger. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_33": {
+  "en": "Central Africa",
+  "es": "África Central"
+ },
+ "te_io_pick_region_33_tt": {
+  "en": "#header $te_io_pick_region_33$#!\\nThe Congo, Angola, Cameroon and Chad. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_33$#!\\nEl Congo, Angola, Camerún y Chad. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_34": {
+  "en": "East Africa",
+  "es": "África Oriental"
+ },
+ "te_io_pick_region_34_tt": {
+  "en": "#header $te_io_pick_region_34$#!\\nEthiopia and Somaliland to Mozambique, with Zambia and Madagascar. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_34$#!\\nDe Etiopía y Somalilandia a Mozambique, con Zambia y Madagascar. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_35": {
+  "en": "Southern Africa",
+  "es": "Sur de África"
+ },
+ "te_io_pick_region_35_tt": {
+  "en": "#header $te_io_pick_region_35$#!\\nSouth Africa, Namibia and Botswana. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_35$#!\\nSudáfrica, Namibia y Botsuana. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_3_tt": {
+  "en": "#header $te_io_pick_region_3$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "es": "#header $te_io_pick_region_3$#!\\nSi es para países cuya capital está allí. Entera: pulsa una de sus partes para menos. Nuestro continente puede limitarse a nuestra propia parte."
+ },
+ "te_io_pick_region_4": {
+  "en": "Asia",
+  "es": "Asia"
+ },
+ "te_io_pick_region_41": {
+  "en": "The Middle East",
+  "es": "Oriente Medio"
+ },
+ "te_io_pick_region_41_tt": {
+  "en": "#header $te_io_pick_region_41$#!\\nAnatolia, Arabia, Mesopotamia, Persia and the Caucasus. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_41$#!\\nAnatolia, Arabia, Mesopotamia, Persia y el Cáucaso. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_42": {
+  "en": "Central Asia",
+  "es": "Asia Central"
+ },
+ "te_io_pick_region_42_tt": {
+  "en": "#header $te_io_pick_region_42$#!\\nTurkestan, Afghanistan and Siberia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_42$#!\\nTurquestán, Afganistán y Siberia. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_43": {
+  "en": "South Asia",
+  "es": "Asia del Sur"
+ },
+ "te_io_pick_region_43_tt": {
+  "en": "#header $te_io_pick_region_43$#!\\nIndia, Ceylon, Nepal and Baluchistan. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_43$#!\\nLa India, Ceilán, Nepal y Baluchistán. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_44": {
+  "en": "East Asia",
+  "es": "Asia Oriental"
+ },
+ "te_io_pick_region_44_tt": {
+  "en": "#header $te_io_pick_region_44$#!\\nChina, Mongolia, Tibet, Korea and Japan. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_44$#!\\nChina, Mongolia, el Tíbet, Corea y Japón. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_45": {
+  "en": "Southeast Asia",
+  "es": "Sudeste Asiático"
+ },
+ "te_io_pick_region_45_tt": {
+  "en": "#header $te_io_pick_region_45$#!\\nBurma to Indochina, the East Indies and the Philippines. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "es": "#header $te_io_pick_region_45$#!\\nDe Birmania a Indochina, las Indias Orientales y Filipinas. Si es para países cuya capital está allí. Donde se eligió el continente entero, esto lo limita a la parte. Nuestra propia parte siempre está incluida."
+ },
+ "te_io_pick_region_4_tt": {
+  "en": "#header $te_io_pick_region_4$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "es": "#header $te_io_pick_region_4$#!\\nSi es para países cuya capital está allí. Entera: pulsa una de sus partes para menos. Nuestro continente puede limitarse a nuestra propia parte."
+ },
+ "te_io_pick_region_5": {
+  "en": "Oceania",
+  "es": "Oceanía"
+ },
+ "te_io_pick_region_5_tt": {
+  "en": "#header $te_io_pick_region_5$#!\\nWhether it is for countries whose capital is there.",
+  "es": "#header $te_io_pick_region_5$#!\\nSi es para países cuya capital está allí."
+ },
+ "te_io_place_1": {
+  "en": "Our Country",
+  "es": "Nuestro país"
+ },
+ "te_io_place_2": {
+  "en": "Our Capital",
+  "es": "Nuestra capital"
+ },
+ "te_io_place_3": {
+  "en": "Our Region",
+  "es": "Nuestra región"
+ },
+ "te_io_place_4": {
+  "en": "Our Culture",
+  "es": "Nuestra cultura"
+ },
+ "te_io_place_5": {
+  "en": "The World",
+  "es": "El mundo"
+ },
+ "te_io_prop_line": {
+  "en": "Proposed: #v [ScriptContainer.GetCustom('te_io_prop_t')]#!",
+  "es": "Propuesto: #v [ScriptContainer.GetCustom('te_io_prop_t')]#!"
+ },
  "te_io_refuse_bound_tt": {
-  "en": "The charter binds us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
-  "es": "La carta nos obliga. Nuestras relaciones con [SCOPE.sCountry('te_io_target').GetName] bajan #negative_value 25#!, y tenemos #negative_value -10%#! de [concept_prestige|l] durante cinco años."
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
+  "es": "Las reglas nos obligan. Nuestras relaciones con [SCOPE.sCountry('te_io_target').GetName] bajan #negative_value 25#!, y tenemos #negative_value -10%#! de [concept_prestige|l] durante cinco años."
+ },
+ "te_io_refuse_free_tt": {
+  "en": "The rules leave the choice to us, and it costs nothing.",
+  "es": "Las reglas nos dejan la elección, y no cuesta nada."
+ },
+ "te_io_refuse_much_tt": {
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!.",
+  "es": "Las reglas nos obligan. Nuestras relaciones con [SCOPE.sCountry('te_io_target').GetName] bajan #negative_value 25#!."
  },
  "te_io_refuse_tt": {
   "en": "Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 5#!.",
   "es": "Nuestras relaciones con [SCOPE.sCountry('te_io_target').GetName] bajan #negative_value 5#!."
+ },
+ "te_io_refuse_vote_tt": {
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, we have #negative_value -10%#! [concept_prestige] for five years, and the members vote on expelling us.",
+  "es": "Las reglas nos obligan. Nuestras relaciones con [SCOPE.sCountry('te_io_target').GetName] bajan #negative_value 25#!, tenemos #negative_value -10%#! de [concept_prestige|l] durante cinco años y los miembros votan nuestra expulsión."
+ },
+ "te_io_region_1": {
+  "en": " Europe",
+  "es": " Europa"
+ },
+ "te_io_region_11": {
+  "en": " Western Europe",
+  "es": " Europa Occidental"
+ },
+ "te_io_region_11_and": {
+  "en": " and Western Europe",
+  "es": " y Europa Occidental"
+ },
+ "te_io_region_11_more": {
+  "en": ", Western Europe",
+  "es": ", Europa Occidental"
+ },
+ "te_io_region_12": {
+  "en": " Central Europe",
+  "es": " Europa Central"
+ },
+ "te_io_region_12_and": {
+  "en": " and Central Europe",
+  "es": " y Europa Central"
+ },
+ "te_io_region_12_more": {
+  "en": ", Central Europe",
+  "es": ", Europa Central"
+ },
+ "te_io_region_13": {
+  "en": " Southern Europe",
+  "es": " Europa Meridional"
+ },
+ "te_io_region_13_and": {
+  "en": " and Southern Europe",
+  "es": " y Europa Meridional"
+ },
+ "te_io_region_13_more": {
+  "en": ", Southern Europe",
+  "es": ", Europa Meridional"
+ },
+ "te_io_region_14": {
+  "en": " Northern Europe",
+  "es": " Europa Septentrional"
+ },
+ "te_io_region_14_and": {
+  "en": " and Northern Europe",
+  "es": " y Europa Septentrional"
+ },
+ "te_io_region_14_more": {
+  "en": ", Northern Europe",
+  "es": ", Europa Septentrional"
+ },
+ "te_io_region_15": {
+  "en": " the Balkans",
+  "es": " los Balcanes"
+ },
+ "te_io_region_15_and": {
+  "en": " and the Balkans",
+  "es": " y los Balcanes"
+ },
+ "te_io_region_15_more": {
+  "en": ", the Balkans",
+  "es": ", los Balcanes"
+ },
+ "te_io_region_16": {
+  "en": " Eastern Europe",
+  "es": " Europa Oriental"
+ },
+ "te_io_region_16_and": {
+  "en": " and Eastern Europe",
+  "es": " y Europa Oriental"
+ },
+ "te_io_region_16_more": {
+  "en": ", Eastern Europe",
+  "es": ", Europa Oriental"
+ },
+ "te_io_region_2": {
+  "en": " the Americas",
+  "es": " las Américas"
+ },
+ "te_io_region_21": {
+  "en": " North America",
+  "es": " Norteamérica"
+ },
+ "te_io_region_21_and": {
+  "en": " and North America",
+  "es": " y Norteamérica"
+ },
+ "te_io_region_21_more": {
+  "en": ", North America",
+  "es": ", Norteamérica"
+ },
+ "te_io_region_22": {
+  "en": " Central America",
+  "es": " Centroamérica"
+ },
+ "te_io_region_22_and": {
+  "en": " and Central America",
+  "es": " y Centroamérica"
+ },
+ "te_io_region_22_more": {
+  "en": ", Central America",
+  "es": ", Centroamérica"
+ },
+ "te_io_region_23": {
+  "en": " South America",
+  "es": " Sudamérica"
+ },
+ "te_io_region_23_and": {
+  "en": " and South America",
+  "es": " y Sudamérica"
+ },
+ "te_io_region_23_more": {
+  "en": ", South America",
+  "es": ", Sudamérica"
+ },
+ "te_io_region_2_and": {
+  "en": " and the Americas",
+  "es": " y las Américas"
+ },
+ "te_io_region_2_more": {
+  "en": ", the Americas",
+  "es": ", las Américas"
+ },
+ "te_io_region_3": {
+  "en": " Africa",
+  "es": " África"
+ },
+ "te_io_region_31": {
+  "en": " North Africa",
+  "es": " el Norte de África"
+ },
+ "te_io_region_31_and": {
+  "en": " and North Africa",
+  "es": " y el Norte de África"
+ },
+ "te_io_region_31_more": {
+  "en": ", North Africa",
+  "es": ", el Norte de África"
+ },
+ "te_io_region_32": {
+  "en": " West Africa",
+  "es": " África Occidental"
+ },
+ "te_io_region_32_and": {
+  "en": " and West Africa",
+  "es": " y África Occidental"
+ },
+ "te_io_region_32_more": {
+  "en": ", West Africa",
+  "es": ", África Occidental"
+ },
+ "te_io_region_33": {
+  "en": " Central Africa",
+  "es": " África Central"
+ },
+ "te_io_region_33_and": {
+  "en": " and Central Africa",
+  "es": " y África Central"
+ },
+ "te_io_region_33_more": {
+  "en": ", Central Africa",
+  "es": ", África Central"
+ },
+ "te_io_region_34": {
+  "en": " East Africa",
+  "es": " África Oriental"
+ },
+ "te_io_region_34_and": {
+  "en": " and East Africa",
+  "es": " y África Oriental"
+ },
+ "te_io_region_34_more": {
+  "en": ", East Africa",
+  "es": ", África Oriental"
+ },
+ "te_io_region_35": {
+  "en": " Southern Africa",
+  "es": " el Sur de África"
+ },
+ "te_io_region_35_and": {
+  "en": " and Southern Africa",
+  "es": " y el Sur de África"
+ },
+ "te_io_region_35_more": {
+  "en": ", Southern Africa",
+  "es": ", el Sur de África"
+ },
+ "te_io_region_3_and": {
+  "en": " and Africa",
+  "es": " y África"
+ },
+ "te_io_region_3_more": {
+  "en": ", Africa",
+  "es": ", África"
+ },
+ "te_io_region_4": {
+  "en": " Asia",
+  "es": " Asia"
+ },
+ "te_io_region_41": {
+  "en": " the Middle East",
+  "es": " Oriente Medio"
+ },
+ "te_io_region_41_and": {
+  "en": " and the Middle East",
+  "es": " y Oriente Medio"
+ },
+ "te_io_region_41_more": {
+  "en": ", the Middle East",
+  "es": ", Oriente Medio"
+ },
+ "te_io_region_42": {
+  "en": " Central Asia",
+  "es": " Asia Central"
+ },
+ "te_io_region_42_and": {
+  "en": " and Central Asia",
+  "es": " y Asia Central"
+ },
+ "te_io_region_42_more": {
+  "en": ", Central Asia",
+  "es": ", Asia Central"
+ },
+ "te_io_region_43": {
+  "en": " South Asia",
+  "es": " Asia del Sur"
+ },
+ "te_io_region_43_and": {
+  "en": " and South Asia",
+  "es": " y Asia del Sur"
+ },
+ "te_io_region_43_more": {
+  "en": ", South Asia",
+  "es": ", Asia del Sur"
+ },
+ "te_io_region_44": {
+  "en": " East Asia",
+  "es": " Asia Oriental"
+ },
+ "te_io_region_44_and": {
+  "en": " and East Asia",
+  "es": " y Asia Oriental"
+ },
+ "te_io_region_44_more": {
+  "en": ", East Asia",
+  "es": ", Asia Oriental"
+ },
+ "te_io_region_45": {
+  "en": " Southeast Asia",
+  "es": " el Sudeste Asiático"
+ },
+ "te_io_region_45_and": {
+  "en": " and Southeast Asia",
+  "es": " y el Sudeste Asiático"
+ },
+ "te_io_region_45_more": {
+  "en": ", Southeast Asia",
+  "es": ", el Sudeste Asiático"
+ },
+ "te_io_region_4_and": {
+  "en": " and Asia",
+  "es": " y Asia"
+ },
+ "te_io_region_4_more": {
+  "en": ", Asia",
+  "es": ", Asia"
+ },
+ "te_io_region_5": {
+  "en": " Oceania",
+  "es": " Oceanía"
+ },
+ "te_io_region_5_and": {
+  "en": " and Oceania",
+  "es": " y Oceanía"
+ },
+ "te_io_region_adj_1": {
+  "en": "European",
+  "es": "de Europa"
+ },
+ "te_io_region_adj_11": {
+  "en": "Western European",
+  "es": "de Europa Occidental"
+ },
+ "te_io_region_adj_12": {
+  "en": "Central European",
+  "es": "de Europa Central"
+ },
+ "te_io_region_adj_13": {
+  "en": "Southern European",
+  "es": "de Europa Meridional"
+ },
+ "te_io_region_adj_14": {
+  "en": "Northern European",
+  "es": "de Europa Septentrional"
+ },
+ "te_io_region_adj_15": {
+  "en": "Balkan",
+  "es": "de los Balcanes"
+ },
+ "te_io_region_adj_16": {
+  "en": "Eastern European",
+  "es": "de Europa Oriental"
+ },
+ "te_io_region_adj_2": {
+  "en": "American",
+  "es": "de América"
+ },
+ "te_io_region_adj_21": {
+  "en": "North American",
+  "es": "de Norteamérica"
+ },
+ "te_io_region_adj_22": {
+  "en": "Central American",
+  "es": "de Centroamérica"
+ },
+ "te_io_region_adj_23": {
+  "en": "South American",
+  "es": "de Sudamérica"
+ },
+ "te_io_region_adj_3": {
+  "en": "African",
+  "es": "de África"
+ },
+ "te_io_region_adj_31": {
+  "en": "North African",
+  "es": "del Norte de África"
+ },
+ "te_io_region_adj_32": {
+  "en": "West African",
+  "es": "de África Occidental"
+ },
+ "te_io_region_adj_33": {
+  "en": "Central African",
+  "es": "de África Central"
+ },
+ "te_io_region_adj_34": {
+  "en": "East African",
+  "es": "de África Oriental"
+ },
+ "te_io_region_adj_35": {
+  "en": "Southern African",
+  "es": "del Sur de África"
+ },
+ "te_io_region_adj_4": {
+  "en": "Asian",
+  "es": "de Asia"
+ },
+ "te_io_region_adj_41": {
+  "en": "Middle Eastern",
+  "es": "de Oriente Medio"
+ },
+ "te_io_region_adj_42": {
+  "en": "Central Asian",
+  "es": "de Asia Central"
+ },
+ "te_io_region_adj_43": {
+  "en": "South Asian",
+  "es": "de Asia del Sur"
+ },
+ "te_io_region_adj_44": {
+  "en": "East Asian",
+  "es": "de Asia Oriental"
+ },
+ "te_io_region_adj_45": {
+  "en": "Southeast Asian",
+  "es": "del Sudeste Asiático"
+ },
+ "te_io_region_adj_5": {
+  "en": "Pacific",
+  "es": "del Pacífico"
+ },
+ "te_io_region_of_1": {
+  "en": "Europe",
+  "es": "Europa"
+ },
+ "te_io_region_of_11": {
+  "en": "Western Europe",
+  "es": "Europa Occidental"
+ },
+ "te_io_region_of_12": {
+  "en": "Central Europe",
+  "es": "Europa Central"
+ },
+ "te_io_region_of_13": {
+  "en": "Southern Europe",
+  "es": "Europa Meridional"
+ },
+ "te_io_region_of_14": {
+  "en": "Northern Europe",
+  "es": "Europa Septentrional"
+ },
+ "te_io_region_of_15": {
+  "en": "the Balkans",
+  "es": "los Balcanes"
+ },
+ "te_io_region_of_16": {
+  "en": "Eastern Europe",
+  "es": "Europa Oriental"
+ },
+ "te_io_region_of_2": {
+  "en": "the Americas",
+  "es": "las Américas"
+ },
+ "te_io_region_of_21": {
+  "en": "North America",
+  "es": "Norteamérica"
+ },
+ "te_io_region_of_22": {
+  "en": "Central America",
+  "es": "Centroamérica"
+ },
+ "te_io_region_of_23": {
+  "en": "South America",
+  "es": "Sudamérica"
+ },
+ "te_io_region_of_3": {
+  "en": "Africa",
+  "es": "África"
+ },
+ "te_io_region_of_31": {
+  "en": "North Africa",
+  "es": "la región del Norte de África"
+ },
+ "te_io_region_of_32": {
+  "en": "West Africa",
+  "es": "África Occidental"
+ },
+ "te_io_region_of_33": {
+  "en": "Central Africa",
+  "es": "África Central"
+ },
+ "te_io_region_of_34": {
+  "en": "East Africa",
+  "es": "África Oriental"
+ },
+ "te_io_region_of_35": {
+  "en": "Southern Africa",
+  "es": "la región del Sur de África"
+ },
+ "te_io_region_of_4": {
+  "en": "Asia",
+  "es": "Asia"
+ },
+ "te_io_region_of_41": {
+  "en": "the Middle East",
+  "es": "Oriente Medio"
+ },
+ "te_io_region_of_42": {
+  "en": "Central Asia",
+  "es": "Asia Central"
+ },
+ "te_io_region_of_43": {
+  "en": "South Asia",
+  "es": "Asia del Sur"
+ },
+ "te_io_region_of_44": {
+  "en": "East Asia",
+  "es": "Asia Oriental"
+ },
+ "te_io_region_of_45": {
+  "en": "Southeast Asia",
+  "es": "la región del Sudeste Asiático"
+ },
+ "te_io_region_of_5": {
+  "en": "the Pacific",
+  "es": "la región del Pacífico"
+ },
+ "te_io_row_at": {
+  "en": "At $te_io_join_at_n$ it would join.",
+  "es": "Con $te_io_join_at_n$ se uniría."
+ },
+ "te_io_row_at_first": {
+  "en": "It would join beside the others listed, unless this falls below 0.",
+  "es": "Se uniría junto a los demás de la lista, salvo que esto baje de 0."
  },
  "te_io_row_member_tt": {
   "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
   "es": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nCuánto desea quedarse: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Por debajo de 0 puede marcharse.\\n• Relaciones con los miembros: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Si la organización está pensada para él: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• Lo que necesita: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• Lo que lo mantiene alejado: [ScriptContainer.GetVariableValue('te_io_r4')|+0]"
  },
  "te_io_row_odds_tt": {
-  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.",
-  "es": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nUn miembro lo tiene como rival o está en guerra con él."
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.[ScriptContainer.GetCustom('te_io_would_t')]",
+  "es": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nUn miembro lo tiene como rival o está en guerra con él.[ScriptContainer.GetCustom('te_io_would_t')]"
+ },
+ "te_io_row_stay": {
+  "en": "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
+  "es": "Quiere quedarse: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
+ },
+ "te_io_row_stay_why": {
+  "en": "How much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.$te_io_why_all$",
+  "es": "Cuánto quiere quedarse: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Por debajo de 0 puede salir.$te_io_why_all$"
  },
  "te_io_row_tt": {
-  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. At $te_io_join_at_n$ it would join.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
-  "es": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nCuánto desea un puesto aquí: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Con $te_io_join_at_n$ se uniría.\\n• Relaciones con los miembros: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Si la organización está pensada para él: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• Lo que necesita: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• Lo que lo mantiene alejado: [ScriptContainer.GetVariableValue('te_io_r4')|+0]"
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. [ScriptContainer.GetCustom('te_io_row_at_t')]$te_io_why_all$[ScriptContainer.GetCustom('te_io_would_t')]",
+  "es": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nCuánto desea un puesto aquí: [ScriptContainer.GetVariableValue('te_io_rs')|0]. [ScriptContainer.GetCustom('te_io_row_at_t')]$te_io_why_all$[ScriptContainer.GetCustom('te_io_would_t')]"
  },
  "te_io_row_view": {
   "en": "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
@@ -45079,9 +47227,261 @@
   "en": "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
   "es": "Quiere quedarse: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
  },
+ "te_io_row_with": {
+  "en": "With its overlord",
+  "es": "Con su soberano"
+ },
+ "te_io_row_with_why": {
+  "en": "It came in with its overlord and leaves with it. It has no vote and pays nothing.",
+  "es": "Entró con su soberano y sale con él. No tiene voto y no paga nada."
+ },
+ "te_io_rule_10_1": {
+  "en": " $te_io_u_10$ to $te_io_u_10_1$",
+  "es": " $te_io_u_10$ a $te_io_u_10_1$"
+ },
+ "te_io_rule_10_2": {
+  "en": " $te_io_u_10$ to $te_io_u_10_2$",
+  "es": " $te_io_u_10$ a $te_io_u_10_2$"
+ },
+ "te_io_rule_10_3": {
+  "en": " $te_io_u_10$ to $te_io_u_10_3$",
+  "es": " $te_io_u_10$ a $te_io_u_10_3$"
+ },
+ "te_io_rule_11_1": {
+  "en": " $te_io_u_11$ to $te_io_u_11_1$",
+  "es": " $te_io_u_11$ a $te_io_u_11_1$"
+ },
+ "te_io_rule_11_2": {
+  "en": " $te_io_u_11$ to $te_io_u_11_2$",
+  "es": " $te_io_u_11$ a $te_io_u_11_2$"
+ },
+ "te_io_rule_11_3": {
+  "en": " $te_io_u_11$ to $te_io_u_11_3$",
+  "es": " $te_io_u_11$ a $te_io_u_11_3$"
+ },
+ "te_io_rule_12_1": {
+  "en": " $te_io_u_12$ to $te_io_u_12_1$",
+  "es": " $te_io_u_12$ a $te_io_u_12_1$"
+ },
+ "te_io_rule_12_2": {
+  "en": " $te_io_u_12$ to $te_io_u_12_2$",
+  "es": " $te_io_u_12$ a $te_io_u_12_2$"
+ },
+ "te_io_rule_12_3": {
+  "en": " $te_io_u_12$ to $te_io_u_12_3$",
+  "es": " $te_io_u_12$ a $te_io_u_12_3$"
+ },
+ "te_io_rule_13_1": {
+  "en": " $te_io_u_13$ to $te_io_u_13_1$",
+  "es": " $te_io_u_13$ a $te_io_u_13_1$"
+ },
+ "te_io_rule_13_2": {
+  "en": " $te_io_u_13$ to $te_io_u_13_2$",
+  "es": " $te_io_u_13$ a $te_io_u_13_2$"
+ },
+ "te_io_rule_13_3": {
+  "en": " $te_io_u_13$ to $te_io_u_13_3$",
+  "es": " $te_io_u_13$ a $te_io_u_13_3$"
+ },
+ "te_io_rule_14_1": {
+  "en": " $te_io_u_14$ to $te_io_u_14_1$",
+  "es": " $te_io_u_14$ a $te_io_u_14_1$"
+ },
+ "te_io_rule_14_2": {
+  "en": " $te_io_u_14$ to $te_io_u_14_2$",
+  "es": " $te_io_u_14$ a $te_io_u_14_2$"
+ },
+ "te_io_rule_14_3": {
+  "en": " $te_io_u_14$ to $te_io_u_14_3$",
+  "es": " $te_io_u_14$ a $te_io_u_14_3$"
+ },
+ "te_io_rule_1_1": {
+  "en": " $te_io_u_1$ to $te_io_u_1_1$",
+  "es": " $te_io_u_1$ a $te_io_u_1_1$"
+ },
+ "te_io_rule_1_2": {
+  "en": " $te_io_u_1$ to $te_io_u_1_2$",
+  "es": " $te_io_u_1$ a $te_io_u_1_2$"
+ },
+ "te_io_rule_1_3": {
+  "en": " $te_io_u_1$ to $te_io_u_1_3$",
+  "es": " $te_io_u_1$ a $te_io_u_1_3$"
+ },
+ "te_io_rule_1_4": {
+  "en": " $te_io_u_1$ to $te_io_u_1_4$",
+  "es": " $te_io_u_1$ a $te_io_u_1_4$"
+ },
+ "te_io_rule_1_5": {
+  "en": " $te_io_u_1$ to $te_io_u_1_5$",
+  "es": " $te_io_u_1$ a $te_io_u_1_5$"
+ },
+ "te_io_rule_1_6": {
+  "en": " $te_io_u_1$ to $te_io_u_1_6$",
+  "es": " $te_io_u_1$ a $te_io_u_1_6$"
+ },
+ "te_io_rule_2_1": {
+  "en": " $te_io_u_2$ to $te_io_u_2_1$",
+  "es": " $te_io_u_2$ a $te_io_u_2_1$"
+ },
+ "te_io_rule_2_2": {
+  "en": " $te_io_u_2$ to $te_io_u_2_2$",
+  "es": " $te_io_u_2$ a $te_io_u_2_2$"
+ },
+ "te_io_rule_2_3": {
+  "en": " $te_io_u_2$ to $te_io_u_2_3$",
+  "es": " $te_io_u_2$ a $te_io_u_2_3$"
+ },
+ "te_io_rule_3_1": {
+  "en": " $te_io_u_3$ to $te_io_u_3_1$",
+  "es": " $te_io_u_3$ a $te_io_u_3_1$"
+ },
+ "te_io_rule_3_2": {
+  "en": " $te_io_u_3$ to $te_io_u_3_2$",
+  "es": " $te_io_u_3$ a $te_io_u_3_2$"
+ },
+ "te_io_rule_3_3": {
+  "en": " $te_io_u_3$ to $te_io_u_3_3$",
+  "es": " $te_io_u_3$ a $te_io_u_3_3$"
+ },
+ "te_io_rule_3_4": {
+  "en": " $te_io_u_3$ to $te_io_u_3_4$",
+  "es": " $te_io_u_3$ a $te_io_u_3_4$"
+ },
+ "te_io_rule_3_5": {
+  "en": " $te_io_u_3$ to $te_io_u_3_5$",
+  "es": " $te_io_u_3$ a $te_io_u_3_5$"
+ },
+ "te_io_rule_4_1": {
+  "en": " $te_io_u_4$ to $te_io_u_4_1$",
+  "es": " $te_io_u_4$ a $te_io_u_4_1$"
+ },
+ "te_io_rule_4_2": {
+  "en": " $te_io_u_4$ to $te_io_u_4_2$",
+  "es": " $te_io_u_4$ a $te_io_u_4_2$"
+ },
+ "te_io_rule_4_3": {
+  "en": " $te_io_u_4$ to $te_io_u_4_3$",
+  "es": " $te_io_u_4$ a $te_io_u_4_3$"
+ },
+ "te_io_rule_5_1": {
+  "en": " $te_io_u_5$ to $te_io_u_5_1$",
+  "es": " $te_io_u_5$ a $te_io_u_5_1$"
+ },
+ "te_io_rule_5_2": {
+  "en": " $te_io_u_5$ to $te_io_u_5_2$",
+  "es": " $te_io_u_5$ a $te_io_u_5_2$"
+ },
+ "te_io_rule_5_3": {
+  "en": " $te_io_u_5$ to $te_io_u_5_3$",
+  "es": " $te_io_u_5$ a $te_io_u_5_3$"
+ },
+ "te_io_rule_5_4": {
+  "en": " $te_io_u_5$ to $te_io_u_5_4$",
+  "es": " $te_io_u_5$ a $te_io_u_5_4$"
+ },
+ "te_io_rule_5_5": {
+  "en": " $te_io_u_5$ to $te_io_u_5_5$",
+  "es": " $te_io_u_5$ a $te_io_u_5_5$"
+ },
+ "te_io_rule_6_1": {
+  "en": " $te_io_u_6$ to $te_io_u_6_1$",
+  "es": " $te_io_u_6$ a $te_io_u_6_1$"
+ },
+ "te_io_rule_6_2": {
+  "en": " $te_io_u_6$ to $te_io_u_6_2$",
+  "es": " $te_io_u_6$ a $te_io_u_6_2$"
+ },
+ "te_io_rule_6_3": {
+  "en": " $te_io_u_6$ to $te_io_u_6_3$",
+  "es": " $te_io_u_6$ a $te_io_u_6_3$"
+ },
+ "te_io_rule_6_4": {
+  "en": " $te_io_u_6$ to $te_io_u_6_4$",
+  "es": " $te_io_u_6$ a $te_io_u_6_4$"
+ },
+ "te_io_rule_7_1": {
+  "en": " $te_io_u_7$ to $te_io_u_7_1$",
+  "es": " $te_io_u_7$ a $te_io_u_7_1$"
+ },
+ "te_io_rule_7_2": {
+  "en": " $te_io_u_7$ to $te_io_u_7_2$",
+  "es": " $te_io_u_7$ a $te_io_u_7_2$"
+ },
+ "te_io_rule_7_3": {
+  "en": " $te_io_u_7$ to $te_io_u_7_3$",
+  "es": " $te_io_u_7$ a $te_io_u_7_3$"
+ },
+ "te_io_rule_8_1": {
+  "en": " $te_io_u_8$ to $te_io_u_8_1$",
+  "es": " $te_io_u_8$ a $te_io_u_8_1$"
+ },
+ "te_io_rule_8_2": {
+  "en": " $te_io_u_8$ to $te_io_u_8_2$",
+  "es": " $te_io_u_8$ a $te_io_u_8_2$"
+ },
+ "te_io_rule_9_1": {
+  "en": " $te_io_u_9$ to $te_io_u_9_1$",
+  "es": " $te_io_u_9$ a $te_io_u_9_1$"
+ },
+ "te_io_rule_9_2": {
+  "en": " $te_io_u_9$ to $te_io_u_9_2$",
+  "es": " $te_io_u_9$ a $te_io_u_9_2$"
+ },
+ "te_io_rule_9_3": {
+  "en": " $te_io_u_9$ to $te_io_u_9_3$",
+  "es": " $te_io_u_9$ a $te_io_u_9_3$"
+ },
+ "te_io_rule_9_4": {
+  "en": " $te_io_u_9$ to $te_io_u_9_4$",
+  "es": " $te_io_u_9$ a $te_io_u_9_4$"
+ },
+ "te_io_rule_some": {
+  "en": " a rule",
+  "es": " una regla"
+ },
+ "te_io_rules_close": {
+  "en": "Hide Rules",
+  "es": "Ocultar reglas"
+ },
+ "te_io_rules_note": {
+  "en": "The members can change a rule by a motion that counts as a big decision. Choosing another option moves it.",
+  "es": "Los miembros pueden cambiar una regla mediante una moción que cuenta como decisión importante. Elegir otra opción la propone."
+ },
+ "te_io_rules_open": {
+  "en": "Show Rules",
+  "es": "Mostrar reglas"
+ },
+ "te_io_seat_1": {
+  "en": "A seat takes #negative_value 100#! [concept_influence] and 5 more for each member past the third. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "es": "Un puesto consume #negative_value 100#! de [concept_influence|l] y 5 más por cada miembro más allá del tercero. Una potencia importante paga el doble, y una gran potencia, el cuádruple. $te_io_seat_more$"
+ },
+ "te_io_seat_2": {
+  "en": "A seat takes #negative_value 75#! [concept_influence] and 25 more for each 100% of strength past the first. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "es": "Un puesto consume #negative_value 75#! de [concept_influence|l] y 25 más por cada 100% de fuerza a partir del primero. Una potencia importante paga el doble, y una gran potencia, el cuádruple. $te_io_seat_more$"
+ },
+ "te_io_seat_3": {
+  "en": "A seat takes #negative_value 50#! [concept_influence] and 1 more for every 2 members past the tenth, up to 75. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "es": "Un puesto consume #negative_value 50#! de [concept_influence|l] y 1 más por cada 2 miembros a partir del décimo, hasta 75. Una potencia importante paga el doble, y una gran potencia, el cuádruple. $te_io_seat_more$"
+ },
+ "te_io_seat_fixed": {
+  "en": "A seat takes #negative_value [ScriptContainer.GetVariableValue('te_io_sp')|0]#! [concept_influence] from every member, whatever its rank.",
+  "es": "Un puesto consume #negative_value [ScriptContainer.GetVariableValue('te_io_sp')|0]#! de [concept_influence|l] a cada miembro, sea cual sea su rango."
+ },
+ "te_io_seat_many": {
+  "en": "A seat takes the sum of what each purpose takes: from us, #negative_value [ScriptContainer.GetVariableValue('te_io_pq')|0]#! [concept_influence].",
+  "es": "Un puesto consume la suma de lo que toma cada propósito: a nosotros, #negative_value [ScriptContainer.GetVariableValue('te_io_pq')|0]#! de [concept_influence|l]."
+ },
+ "te_io_seat_more": {
+  "en": "A new seat costs 50% more for each seat we already have for the same purpose. Once taken, they share the rise: with two, each costs 25% more.",
+  "es": "Un puesto nuevo cuesta un 50% más por cada puesto que ya tengamos con el mismo propósito. Una vez ocupado, se reparten el recargo: con dos, cada uno cuesta un 25% más."
+ },
  "te_io_sec_members": {
   "en": "Members",
   "es": "Miembros"
+ },
+ "te_io_sec_name": {
+  "en": "Name and Emblem",
+  "es": "Nombre y emblema"
  },
  "te_io_sec_odds": {
   "en": "At Odds with Members",
@@ -45095,13 +47495,561 @@
   "en": "Could Join",
   "es": "Podrían unirse"
  },
+ "te_io_sec_past": {
+  "en": "Past Motions",
+  "es": "Mociones anteriores"
+ },
+ "te_io_sec_rules": {
+  "en": "Rules",
+  "es": "Reglas"
+ },
  "te_io_sec_world": {
   "en": "All Organizations",
   "es": "Todas las organizaciones"
  },
+ "te_io_show_all_members": {
+  "en": "Show All (#v [ScriptContainer.GetVariableValue('te_io_na')|0]#!)",
+  "es": "Mostrar todos (#v [ScriptContainer.GetVariableValue('te_io_na')|0]#!)"
+ },
+ "te_io_show_all_odds": {
+  "en": "Show All (#v [GetPlayer.MakeScope.Var('te_io_nh').GetValue|0]#!)",
+  "es": "Mostrar todos (#v [GetPlayer.MakeScope.Var('te_io_nh').GetValue|0]#!)"
+ },
+ "te_io_show_all_outside": {
+  "en": "Show All (#v [GetPlayer.MakeScope.Var('te_io_nc').GetValue|0]#!)",
+  "es": "Mostrar todos (#v [GetPlayer.MakeScope.Var('te_io_nc').GetValue|0]#!)"
+ },
+ "te_io_show_fewer": {
+  "en": "Show Fewer",
+  "es": "Mostrar menos"
+ },
  "te_io_stay_tt": {
   "en": "Nothing changes. We can still apply later, in the $te_io_title$ window.",
   "es": "Nada cambia. Aún podremos solicitar el ingreso más tarde, en la ventana de $te_io_title$."
+ },
+ "te_io_u_1": {
+  "en": "Admission",
+  "es": "Admisión"
+ },
+ "te_io_u_10": {
+  "en": "Other Memberships",
+  "es": "Otras adhesiones"
+ },
+ "te_io_u_10_1": {
+  "en": "Allowed",
+  "es": "Permitidas"
+ },
+ "te_io_u_10_1_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_1$#!\\nMembers can join any other, unless that one forbids it. For defense, it takes away #negative_value 25%#! strength.",
+  "es": "#header $te_io_u_10$: $te_io_u_10_1$#!\\nLos miembros pueden unirse a cualquier otra, salvo que aquella lo prohíba. En defensa, resta #negative_value 25%#! de fuerza."
+ },
+ "te_io_u_10_2": {
+  "en": "No Other Defense",
+  "es": "Ninguna otra defensa"
+ },
+ "te_io_u_10_2_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_2$#!\\nMembers can't join another organization for defense. They can share its other purposes.",
+  "es": "#header $te_io_u_10$: $te_io_u_10_2$#!\\nLos miembros no pueden unirse a otra organización de defensa. Sí pueden compartir sus otros propósitos."
+ },
+ "te_io_u_10_3": {
+  "en": "None Alike",
+  "es": "Ninguna similar"
+ },
+ "te_io_u_10_3_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_3$#!\\nMembers can't join another organization for any purpose this one has. Adds #positive_value 25%#! strength.",
+  "es": "#header $te_io_u_10$: $te_io_u_10_3$#!\\nLos miembros no pueden unirse a otra organización con ningún propósito que esta tenga. Suma #positive_value 25%#! de fuerza."
+ },
+ "te_io_u_10_tt": {
+  "en": "#header $te_io_u_10$#!\\nWhether a member can also be in another organization for the same purpose. Only the best bonus counts, and a new seat costs 50% more for each one held. A change puts nobody out: whoever is in both already keeps both.",
+  "es": "#header $te_io_u_10$#!\\nSi un miembro puede estar además en otra organización con el mismo propósito. Solo cuenta la mejor bonificación, y un puesto nuevo cuesta un 50% más por cada uno que se tenga. Un cambio no expulsa a nadie: quien ya esté en ambas las conserva."
+ },
+ "te_io_u_11": {
+  "en": "Shared Authority",
+  "es": "Autoridad compartida"
+ },
+ "te_io_u_11_1": {
+  "en": "None",
+  "es": "Ninguna"
+ },
+ "te_io_u_11_1_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_1$#!\\nMembers keep all of theirs.",
+  "es": "#header $te_io_u_11$: $te_io_u_11_1$#!\\nLos miembros conservan toda la suya."
+ },
+ "te_io_u_11_2": {
+  "en": "25 Each",
+  "es": "25 cada uno"
+ },
+ "te_io_u_11_2_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_2$#!\\nTakes #negative_value 25#! [concept_authority] from every member. Adds #positive_value 50%#! strength.",
+  "es": "#header $te_io_u_11$: $te_io_u_11_2$#!\\nQuita #negative_value 25#! de [concept_authority|l] a cada miembro. Suma #positive_value 50%#! de fuerza."
+ },
+ "te_io_u_11_3": {
+  "en": "50 Each",
+  "es": "50 cada uno"
+ },
+ "te_io_u_11_3_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_3$#!\\nTakes #negative_value 50#! [concept_authority] from every member. Adds #positive_value 100%#! strength.",
+  "es": "#header $te_io_u_11$: $te_io_u_11_3$#!\\nQuita #negative_value 50#! de [concept_authority|l] a cada miembro. Suma #positive_value 100%#! de fuerza."
+ },
+ "te_io_u_11_tt": {
+  "en": "#header $te_io_u_11$#!\\nThe [concept_authority] each member hands over. At 50, members in trade or consultation count as aligned for a regional union.",
+  "es": "#header $te_io_u_11$#!\\nLa [concept_authority|l] que cede cada miembro. Con 50, los miembros de comercio o consulta cuentan como alineados para una unión regional."
+ },
+ "te_io_u_12": {
+  "en": "Tariffs",
+  "es": "Aranceles"
+ },
+ "te_io_u_12_1": {
+  "en": "Each Its Own",
+  "es": "Cada uno los suyos"
+ },
+ "te_io_u_12_1_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_1$#!\\nMembers set what their laws allow.",
+  "es": "#header $te_io_u_12$: $te_io_u_12_1$#!\\nLos miembros fijan lo que permiten sus leyes."
+ },
+ "te_io_u_12_2": {
+  "en": "Halved",
+  "es": "A la mitad"
+ },
+ "te_io_u_12_2_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_2$#!\\nMembers collect half of what their trade law allows. Adds #positive_value 25%#! strength.",
+  "es": "#header $te_io_u_12$: $te_io_u_12_2$#!\\nLos miembros cobran la mitad de lo que permite su ley de comercio. Suma #positive_value 25%#! de fuerza."
+ },
+ "te_io_u_12_3": {
+  "en": "None",
+  "es": "Ninguno"
+ },
+ "te_io_u_12_3_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_3$#!\\nMembers give up all the tariffs their trade law allows. Adds #positive_value 50%#! strength.",
+  "es": "#header $te_io_u_12$: $te_io_u_12_3$#!\\nLos miembros renuncian a todos los aranceles que permite su ley de comercio. Suma #positive_value 50%#! de fuerza."
+ },
+ "te_io_u_12_tt": {
+  "en": "#header $te_io_u_12$#!\\nThe highest tariffs a member may collect, from anyone. A member's highest rates fall by themselves, whatever levels it has set. Free traders give up nothing.",
+  "es": "#header $te_io_u_12$#!\\nLos aranceles más altos que puede cobrar un miembro, a cualquiera. Los tipos más altos de un miembro bajan solos, sean cuales sean los niveles que haya fijado. Los librecambistas no renuncian a nada."
+ },
+ "te_io_u_13": {
+  "en": "Keeping the Peace",
+  "es": "Mantener la paz"
+ },
+ "te_io_u_13_1": {
+  "en": "Not Asked",
+  "es": "No se exige"
+ },
+ "te_io_u_13_1_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_1$#!\\nMembers gain as much as anyone.",
+  "es": "#header $te_io_u_13$: $te_io_u_13_1$#!\\nLos miembros ganan tanta como cualquiera."
+ },
+ "te_io_u_13_2": {
+  "en": "15% Infamy",
+  "es": "15% de infamia"
+ },
+ "te_io_u_13_2_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_2$#!\\nMembers gain #negative_value 15%#! more [concept_infamy]. Adds #positive_value 25%#! strength.",
+  "es": "#header $te_io_u_13$: $te_io_u_13_2$#!\\nLos miembros ganan #negative_value 15%#! más de [concept_infamy|l]. Suma #positive_value 25%#! de fuerza."
+ },
+ "te_io_u_13_3": {
+  "en": "30% Infamy",
+  "es": "30% de infamia"
+ },
+ "te_io_u_13_3_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_3$#!\\nMembers gain #negative_value 30%#! more [concept_infamy]. Adds #positive_value 50%#! strength.",
+  "es": "#header $te_io_u_13$: $te_io_u_13_3$#!\\nLos miembros ganan #negative_value 30%#! más de [concept_infamy|l]. Suma #positive_value 50%#! de fuerza."
+ },
+ "te_io_u_13_tt": {
+  "en": "#header $te_io_u_13$#!\\nHow much more [concept_infamy] members gain from what they do.",
+  "es": "#header $te_io_u_13$#!\\nCuánta más [concept_infamy|l] ganan los miembros por lo que hacen."
+ },
+ "te_io_u_14": {
+  "en": "Embargoing a Member",
+  "es": "Embargar a un miembro"
+ },
+ "te_io_u_14_1": {
+  "en": "Nothing",
+  "es": "Nada"
+ },
+ "te_io_u_14_1_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_1$#!\\nMembers may embargo each other and stay.",
+  "es": "#header $te_io_u_14$: $te_io_u_14_1$#!\\nLos miembros pueden embargarse entre sí y permanecer."
+ },
+ "te_io_u_14_2": {
+  "en": "Expulsion Vote",
+  "es": "Voto de expulsión"
+ },
+ "te_io_u_14_2_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_2$#!\\nThe others vote on expelling it, once for each embargo. Adds #positive_value 25%#! strength.",
+  "es": "#header $te_io_u_14$: $te_io_u_14_2$#!\\nLos demás votan su expulsión, una vez por cada embargo. Suma #positive_value 25%#! de fuerza."
+ },
+ "te_io_u_14_3": {
+  "en": "Lose the Seat",
+  "es": "Pierde el puesto"
+ },
+ "te_io_u_14_3_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_3$#!\\nIt loses its seat within a month or so. Adds #positive_value 50%#! strength.",
+  "es": "#header $te_io_u_14$: $te_io_u_14_3$#!\\nPierde su puesto en un mes más o menos. Suma #positive_value 50%#! de fuerza."
+ },
+ "te_io_u_14_tt": {
+  "en": "#header $te_io_u_14$#!\\nWhat happens to a member that lays an embargo on another, or already has one.",
+  "es": "#header $te_io_u_14$#!\\nQué le pasa a un miembro que impone un embargo a otro, o que ya lo tiene."
+ },
+ "te_io_u_1_1": {
+  "en": "Open",
+  "es": "Abierta"
+ },
+ "te_io_u_1_1_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_1$#!\\nAny country it is for takes a seat when it asks. Others need more votes for than against. Countries are less willing to join the more there are that they dislike and it lets in.",
+  "es": "#header $te_io_u_1$: $te_io_u_1_1$#!\\nTodo país al que va dirigida ocupa un puesto cuando lo pide. Los demás necesitan más votos a favor que en contra. Los países están menos dispuestos a unirse cuantos más haya que les desagraden y que deje entrar."
+ },
+ "te_io_u_1_2": {
+  "en": "Majority",
+  "es": "Mayoría"
+ },
+ "te_io_u_1_2_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_2$#!\\nA new member needs more votes for than against.",
+  "es": "#header $te_io_u_1$: $te_io_u_1_2$#!\\nUn miembro nuevo necesita más votos a favor que en contra."
+ },
+ "te_io_u_1_3": {
+  "en": "Two for Each Against",
+  "es": "Dos por cada uno en contra"
+ },
+ "te_io_u_1_3_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_3$#!\\nA new member needs two votes for each one against. Countries are a little readier to join the more there are to keep out.",
+  "es": "#header $te_io_u_1$: $te_io_u_1_3$#!\\nUn miembro nuevo necesita dos votos a favor por cada uno en contra. Los países están algo más dispuestos a unirse cuantos más haya que dejar fuera."
+ },
+ "te_io_u_1_4": {
+  "en": "All Agree",
+  "es": "Unanimidad"
+ },
+ "te_io_u_1_4_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_4$#!\\nOne vote against keeps a country out. Hard to grow later, but countries are readier to join the more there are that they dislike and can keep out.",
+  "es": "#header $te_io_u_1$: $te_io_u_1_4$#!\\nUn solo voto en contra deja fuera a un país. Es difícil crecer después, pero los países están más dispuestos a unirse cuantos más haya que les desagraden y puedan dejar fuera."
+ },
+ "te_io_u_1_5": {
+  "en": "Founder Invites",
+  "es": "Invita el fundador"
+ },
+ "te_io_u_1_5_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_5$#!\\nOnly the founder brings countries in, and needs no vote. The others have no say, so they are less willing to join the more there are that they dislike and it could let in.",
+  "es": "#header $te_io_u_1$: $te_io_u_1_5$#!\\nSolo el fundador trae países, y no necesita votación. Los demás no tienen voz, así que están menos dispuestos a unirse cuantos más haya que les desagraden y que él pudiera admitir."
+ },
+ "te_io_u_1_6": {
+  "en": "Closed",
+  "es": "Cerrada"
+ },
+ "te_io_u_1_6_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_6$#!\\nNobody joins once it is founded. Countries are readier to join the more there are that they dislike and it keeps out.",
+  "es": "#header $te_io_u_1$: $te_io_u_1_6$#!\\nNadie se une una vez fundada. Los países están más dispuestos a unirse cuantos más haya que les desagraden y que deje fuera."
+ },
+ "te_io_u_1_tt": {
+  "en": "#header $te_io_u_1$#!\\nHow a country gets a seat once the organization is founded.",
+  "es": "#header $te_io_u_1$#!\\nCómo obtiene un país un puesto una vez fundada la organización."
+ },
+ "te_io_u_2": {
+  "en": "Big Decisions",
+  "es": "Grandes decisiones"
+ },
+ "te_io_u_2_1": {
+  "en": "Majority",
+  "es": "Mayoría"
+ },
+ "te_io_u_2_1_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_1$#!\\nMore votes for than against.",
+  "es": "#header $te_io_u_2$: $te_io_u_2_1$#!\\nMás votos a favor que en contra."
+ },
+ "te_io_u_2_2": {
+  "en": "Two for Each Against",
+  "es": "Dos por cada uno en contra"
+ },
+ "te_io_u_2_2_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_2$#!\\nTwo votes for each one against.",
+  "es": "#header $te_io_u_2$: $te_io_u_2_2$#!\\nDos votos a favor por cada uno en contra."
+ },
+ "te_io_u_2_3": {
+  "en": "All Agree",
+  "es": "Unanimidad"
+ },
+ "te_io_u_2_3_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_3$#!\\nOne vote against stops it. Countries are a little readier to join.",
+  "es": "#header $te_io_u_2$: $te_io_u_2_3$#!\\nUn solo voto en contra lo impide. Los países están algo más dispuestos a unirse."
+ },
+ "te_io_u_2_tt": {
+  "en": "#header $te_io_u_2$#!\\nThe votes it takes to expel a member, act against a country or change a rule. A change that takes strength away always needs just more votes for than against.",
+  "es": "#header $te_io_u_2$#!\\nLos votos que hacen falta para expulsar a un miembro, actuar contra un país o cambiar una regla. Un cambio que quite fuerza siempre necesita solo más votos a favor que en contra."
+ },
+ "te_io_u_3": {
+  "en": "Weight of a Vote",
+  "es": "Peso del voto"
+ },
+ "te_io_u_3_1": {
+  "en": "One Each",
+  "es": "Uno cada uno"
+ },
+ "te_io_u_3_1_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_1$#!\\nEvery member has one vote.",
+  "es": "#header $te_io_u_3$: $te_io_u_3_1$#!\\nCada miembro tiene un voto."
+ },
+ "te_io_u_3_2": {
+  "en": "By Rank",
+  "es": "Por rango"
+ },
+ "te_io_u_3_2_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_2$#!\\nA great power has 4 votes, a major power 3, a minor power 2 and any other country 1.",
+  "es": "#header $te_io_u_3$: $te_io_u_3_2$#!\\nUna gran potencia tiene 4 votos, una potencia importante 3, una potencia menor 2 y cualquier otro país 1."
+ },
+ "te_io_u_3_3": {
+  "en": "By Population",
+  "es": "Por población"
+ },
+ "te_io_u_3_3_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_3$#!\\nAbout 100 votes are shared out by population, at least one each.",
+  "es": "#header $te_io_u_3$: $te_io_u_3_3$#!\\nSe reparten unos 100 votos según la población, con al menos uno cada uno."
+ },
+ "te_io_u_3_4": {
+  "en": "By GDP",
+  "es": "Por PIB"
+ },
+ "te_io_u_3_4_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_4$#!\\nAbout 100 votes are shared out by [concept_gdp], at least one each.",
+  "es": "#header $te_io_u_3$: $te_io_u_3_4$#!\\nSe reparten unos 100 votos según el [concept_gdp|l], con al menos uno cada uno."
+ },
+ "te_io_u_3_5": {
+  "en": "Leader Decides",
+  "es": "Decide el líder"
+ },
+ "te_io_u_3_5_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_5$#!\\nOnly the member with the most [concept_prestige] has a vote.",
+  "es": "#header $te_io_u_3$: $te_io_u_3_5$#!\\nSolo vota el miembro con más [concept_prestige|l]."
+ },
+ "te_io_u_3_tt": {
+  "en": "#header $te_io_u_3$#!\\nHow much each member's vote counts. A country that would have little say is much less willing to join.",
+  "es": "#header $te_io_u_3$#!\\nCuánto cuenta el voto de cada miembro. Un país que tendría poca voz está mucho menos dispuesto a unirse."
+ },
+ "te_io_u_4": {
+  "en": "When Members Are Called",
+  "es": "Cuándo se llama a los miembros"
+ },
+ "te_io_u_4_1": {
+  "en": "Any Attack",
+  "es": "Cualquier ataque"
+ },
+ "te_io_u_4_1_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_1$#!\\nAny [concept_diplomatic_play] against a member.",
+  "es": "#header $te_io_u_4$: $te_io_u_4_1$#!\\nCualquier [concept_diplomatic_play|l] contra un miembro."
+ },
+ "te_io_u_4_2": {
+  "en": "Land or Independence",
+  "es": "Tierras o independencia"
+ },
+ "te_io_u_4_2_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_2$#!\\nOnly where the attacker demands land from a member, or its independence. Countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "es": "#header $te_io_u_4$: $te_io_u_4_2$#!\\nSolo cuando el atacante exige tierras a un miembro, o su independencia. Los países están algo más dispuestos a unirse. Resta #negative_value 25%#! de fuerza."
+ },
+ "te_io_u_4_3": {
+  "en": "Home Soil Occupied",
+  "es": "Suelo propio ocupado"
+ },
+ "te_io_u_4_3_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_3$#!\\nOnly once the attacker holds half of an incorporated state of the member's. In an organization for one part of the world, the state must be there. Countries are readier to join. Takes away #negative_value 50%#! strength.",
+  "es": "#header $te_io_u_4$: $te_io_u_4_3$#!\\nSolo cuando el atacante ocupa la mitad de un estado incorporado del miembro. En una organización para una parte del mundo, el estado debe estar allí. Los países están más dispuestos a unirse. Resta #negative_value 50%#! de fuerza."
+ },
+ "te_io_u_4_tt": {
+  "en": "#header $te_io_u_4$#!\\nWhich attacks on a member the others are asked to answer.",
+  "es": "#header $te_io_u_4$#!\\nA qué ataques contra un miembro se pide a los demás que respondan."
+ },
+ "te_io_u_5": {
+  "en": "Staying Out of a Call",
+  "es": "No acudir a una llamada"
+ },
+ "te_io_u_5_1": {
+  "en": "Free",
+  "es": "Libre"
+ },
+ "te_io_u_5_1_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_1$#!\\nIt costs nothing. Members answer less often, and countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "es": "#header $te_io_u_5$: $te_io_u_5_1$#!\\nNo cuesta nada. Los miembros responden con menos frecuencia, y los países están algo más dispuestos a unirse. Resta #negative_value 25%#! de fuerza."
+ },
+ "te_io_u_5_2": {
+  "en": "Relations",
+  "es": "Relaciones"
+ },
+ "te_io_u_5_2_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_2$#!\\nA member that stays out loses #negative_value 25#! relations with the one attacked. Adds #positive_value 10%#! strength.",
+  "es": "#header $te_io_u_5$: $te_io_u_5_2$#!\\nUn miembro que se mantiene al margen pierde #negative_value 25#! de relaciones con el atacado. Suma #positive_value 10%#! de fuerza."
+ },
+ "te_io_u_5_3": {
+  "en": "And Prestige",
+  "es": "Y prestigio"
+ },
+ "te_io_u_5_3_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_3$#!\\nIt also loses #negative_value 10%#! of its [concept_prestige] for five years. Members answer more often, and countries are less willing to join. Adds #positive_value 25%#! strength.",
+  "es": "#header $te_io_u_5$: $te_io_u_5_3$#!\\nPierde además un #negative_value 10%#! de su [concept_prestige|l] durante cinco años. Los miembros responden con más frecuencia, y los países están menos dispuestos a unirse. Suma #positive_value 25%#! de fuerza."
+ },
+ "te_io_u_5_4": {
+  "en": "And a Vote",
+  "es": "Y una votación"
+ },
+ "te_io_u_5_4_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_4$#!\\nIt loses both, and the members vote on expelling it. Members answer most often, and countries are much less willing to join. Adds #positive_value 50%#! strength.",
+  "es": "#header $te_io_u_5$: $te_io_u_5_4$#!\\nPierde ambas cosas, y los miembros votan su expulsión. Los miembros responden con la mayor frecuencia, y los países están mucho menos dispuestos a unirse. Suma #positive_value 50%#! de fuerza."
+ },
+ "te_io_u_5_5": {
+  "en": "A Little",
+  "es": "Un poco"
+ },
+ "te_io_u_5_5_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_5$#!\\nA member that stays out loses #negative_value 5#! relations with the one attacked.",
+  "es": "#header $te_io_u_5$: $te_io_u_5_5$#!\\nUn miembro que se mantiene al margen pierde #negative_value 5#! de relaciones con el atacado."
+ },
+ "te_io_u_5_tt": {
+  "en": "#header $te_io_u_5$#!\\nWhat it costs a member not to answer a call.",
+  "es": "#header $te_io_u_5$#!\\nLo que le cuesta a un miembro no responder a una llamada."
+ },
+ "te_io_u_6": {
+  "en": "Attacking a Member",
+  "es": "Atacar a un miembro"
+ },
+ "te_io_u_6_1": {
+  "en": "Nothing",
+  "es": "Nada"
+ },
+ "te_io_u_6_1_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_1$#!\\nNothing happens to a member that starts a [concept_diplomatic_play] against another.",
+  "es": "#header $te_io_u_6$: $te_io_u_6_1$#!\\nNo le pasa nada a un miembro que inicia una [concept_diplomatic_play|l] contra otro."
+ },
+ "te_io_u_6_2": {
+  "en": "Lose the Seat",
+  "es": "Pierde el puesto"
+ },
+ "te_io_u_6_2_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_2$#!\\nIt loses its seat at once. Adds #positive_value 25%#! strength.",
+  "es": "#header $te_io_u_6$: $te_io_u_6_2$#!\\nPierde su puesto de inmediato. Suma #positive_value 25%#! de fuerza."
+ },
+ "te_io_u_6_3": {
+  "en": "Infamy",
+  "es": "Infamia"
+ },
+ "te_io_u_6_3_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_3$#!\\nIt keeps its seat and gains #negative_value 10#! [concept_infamy]. Adds #positive_value 25%#! strength.",
+  "es": "#header $te_io_u_6$: $te_io_u_6_3$#!\\nConserva su puesto y gana #negative_value 10#! de [concept_infamy|l]. Suma #positive_value 25%#! de fuerza."
+ },
+ "te_io_u_6_4": {
+  "en": "Both",
+  "es": "Ambas cosas"
+ },
+ "te_io_u_6_4_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_4$#!\\nIt loses its seat, and gains #negative_value 10#! [concept_infamy]. Adds #positive_value 50%#! strength.",
+  "es": "#header $te_io_u_6$: $te_io_u_6_4$#!\\nPierde su puesto y gana #negative_value 10#! de [concept_infamy|l]. Suma #positive_value 50%#! de fuerza."
+ },
+ "te_io_u_6_tt": {
+  "en": "#header $te_io_u_6$#!\\nWhat a member that attacks another pays.",
+  "es": "#header $te_io_u_6$#!\\nLo que paga un miembro que ataca a otro."
+ },
+ "te_io_u_7": {
+  "en": "Leaving",
+  "es": "Salida"
+ },
+ "te_io_u_7_1": {
+  "en": "Free",
+  "es": "Libre"
+ },
+ "te_io_u_7_1_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_1$#!\\nIt costs nothing. Countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "es": "#header $te_io_u_7$: $te_io_u_7_1$#!\\nNo cuesta nada. Los países están algo más dispuestos a unirse. Resta #negative_value 25%#! de fuerza."
+ },
+ "te_io_u_7_2": {
+  "en": "Relations",
+  "es": "Relaciones"
+ },
+ "te_io_u_7_2_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_2$#!\\nA member that leaves loses #negative_value 10#! relations with each of the others.",
+  "es": "#header $te_io_u_7$: $te_io_u_7_2$#!\\nUn miembro que sale pierde #negative_value 10#! de relaciones con cada uno de los demás."
+ },
+ "te_io_u_7_3": {
+  "en": "And Infamy",
+  "es": "Y infamia"
+ },
+ "te_io_u_7_3_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_3$#!\\nIt also gains #negative_value 5#! [concept_infamy]. Members are less likely to leave, and countries less willing to join. Adds #positive_value 25%#! strength.",
+  "es": "#header $te_io_u_7$: $te_io_u_7_3$#!\\nGana además #negative_value 5#! de [concept_infamy|l]. Es menos probable que los miembros salgan, y los países están menos dispuestos a unirse. Suma #positive_value 25%#! de fuerza."
+ },
+ "te_io_u_7_tt": {
+  "en": "#header $te_io_u_7$#!\\nWhat a member that gives up its seat pays. The expelled lose 10 relations with each member whatever this says.",
+  "es": "#header $te_io_u_7$#!\\nLo que paga un miembro que renuncia a su puesto. Los expulsados pierden 10 de relaciones con cada miembro, diga lo que diga esto."
+ },
+ "te_io_u_8": {
+  "en": "Who Proposes",
+  "es": "Quién propone"
+ },
+ "te_io_u_8_1": {
+  "en": "Any Member",
+  "es": "Cualquier miembro"
+ },
+ "te_io_u_8_1_tt": {
+  "en": "#header $te_io_u_8$: $te_io_u_8_1$#!\\nEvery member can put a motion to the vote.",
+  "es": "#header $te_io_u_8$: $te_io_u_8_1$#!\\nCada miembro puede someter una moción a votación."
+ },
+ "te_io_u_8_2": {
+  "en": "Leader Only",
+  "es": "Solo el líder"
+ },
+ "te_io_u_8_2_tt": {
+  "en": "#header $te_io_u_8$: $te_io_u_8_2$#!\\nOnly the member with the most [concept_prestige] can. Other countries are a little less willing to join.",
+  "es": "#header $te_io_u_8$: $te_io_u_8_2$#!\\nSolo puede hacerlo el miembro con más [concept_prestige|l]. Los demás países están algo menos dispuestos a unirse."
+ },
+ "te_io_u_8_tt": {
+  "en": "#header $te_io_u_8$#!\\nWho can put a motion to the members. A country can always apply for itself where applying is allowed.",
+  "es": "#header $te_io_u_8$#!\\nQuién puede someter una moción a los miembros. Un país siempre puede solicitar el ingreso por sí mismo donde esté permitido."
+ },
+ "te_io_u_9": {
+  "en": "Subjects",
+  "es": "Súbditos"
+ },
+ "te_io_u_9_1": {
+  "en": "None",
+  "es": "Ninguno"
+ },
+ "te_io_u_9_1_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_1$#!\\nNo subject can be a member. A member that becomes one loses its seat.",
+  "es": "#header $te_io_u_9$: $te_io_u_9_1$#!\\nNingún súbdito puede ser miembro. Un miembro que pase a serlo pierde su puesto."
+ },
+ "te_io_u_9_2": {
+  "en": "Self-Governing",
+  "es": "Autónomos"
+ },
+ "te_io_u_9_2_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_2$#!\\nDominions, protectorates and tributaries can join like any other country. Other subjects can't.",
+  "es": "#header $te_io_u_9$: $te_io_u_9_2$#!\\nLos dominios, protectorados y tributarios pueden unirse como cualquier otro país. Los demás súbditos, no."
+ },
+ "te_io_u_9_3": {
+  "en": "Any",
+  "es": "Cualquiera"
+ },
+ "te_io_u_9_3_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_3$#!\\nAny subject can join, with a vote of its own and at the usual price.",
+  "es": "#header $te_io_u_9$: $te_io_u_9_3$#!\\nCualquier súbdito puede unirse, con voto propio y al precio habitual."
+ },
+ "te_io_u_9_4": {
+  "en": "With Overlord",
+  "es": "Con el soberano"
+ },
+ "te_io_u_9_4_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_4$#!\\nAny subject can join, and a member's subjects come in with it at once. They have the bonus and no vote, and they leave when it does. It pays #negative_value 5#! [concept_influence] for each, twice that as a major power and four times as a great one. Countries with subjects are readier to join.",
+  "es": "#header $te_io_u_9$: $te_io_u_9_4$#!\\nCualquier súbdito puede unirse, y los súbditos de un miembro entran con él de inmediato. Tienen la bonificación y no votan, y salen cuando él sale. Paga #negative_value 5#! de [concept_influence|l] por cada uno, el doble como potencia importante y el cuádruple como gran potencia. Los países con súbditos están más dispuestos a unirse."
+ },
+ "te_io_u_9_tt": {
+  "en": "#header $te_io_u_9$#!\\nWhether another country's subjects can be members.",
+  "es": "#header $te_io_u_9$#!\\nSi los súbditos de otro país pueden ser miembros."
+ },
+ "te_io_verdict_1": {
+  "en": "It would likely carry.",
+  "es": "Probablemente se aprobaría."
+ },
+ "te_io_verdict_2": {
+  "en": "It could go either way.",
+  "es": "Podría salir de cualquier modo."
+ },
+ "te_io_verdict_3": {
+  "en": "It would likely fail.",
+  "es": "Probablemente se rechazaría."
  },
  "te_io_voted_against": {
   "en": "#negative_value Against#!",
@@ -45114,6 +48062,194 @@
  "te_io_voted_not": {
   "en": "Not yet",
   "es": "Aún no"
+ },
+ "te_io_votes_none": {
+  "en": "none against",
+  "es": "ninguno en contra"
+ },
+ "te_io_why_asks": {
+  "en": "\\n• What its rules ask in authority, tariffs and restraint: [ScriptContainer.GetVariableValue('te_io_why_asks')|+0]",
+  "es": "\\n• Lo que sus reglas piden en autoridad, aranceles y contención: [ScriptContainer.GetVariableValue('te_io_why_asks')|+0]"
+ },
+ "te_io_why_bloc": {
+  "en": "\\n• The leader of another [concept_power_bloc] is a member: [ScriptContainer.GetVariableValue('te_io_why_bloc')|+0]",
+  "es": "\\n• El líder de otro [concept_power_bloc|l] es miembro: [ScriptContainer.GetVariableValue('te_io_why_bloc')|+0]"
+ },
+ "te_io_why_calls": {
+  "en": "\\n• Members are called to fewer wars: [ScriptContainer.GetVariableValue('te_io_why_calls')|+0]",
+  "es": "\\n• A los miembros se les llama a menos guerras: [ScriptContainer.GetVariableValue('te_io_why_calls')|+0]"
+ },
+ "te_io_why_clash": {
+  "en": "\\n• It is neutral, or sits in another for the same purpose and one of the two allows no second: [ScriptContainer.GetVariableValue('te_io_why_clash')|+0]",
+  "es": "\\n• Es neutral, o está en otra con el mismo propósito y una de las dos no admite una segunda: [ScriptContainer.GetVariableValue('te_io_why_clash')|+0]"
+ },
+ "te_io_why_council": {
+  "en": "\\n• A say in a council: [ScriptContainer.GetVariableValue('te_io_why_council')|+0]",
+  "es": "\\n• Voz en un consejo: [ScriptContainer.GetVariableValue('te_io_why_council')|+0]"
+ },
+ "te_io_why_door": {
+  "en": "\\n• The rule on admission can keep out [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag], which it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "es": "\\n• La regla de admisión puede dejar fuera a [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag], que le desagrada: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_many": {
+  "en": "\\n• The rule on admission can keep out [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_door')|0] more it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "es": "\\n• La regla de admisión puede dejar fuera a [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] y a [ScriptContainer.GetVariableValue('te_io_fn_door')|0] más que le desagradan: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_open": {
+  "en": "\\n• It would have no say over letting in [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag], which it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "es": "\\n• No tendría voz para admitir a [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag], que le desagrada: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_open_many": {
+  "en": "\\n• It would have no say over letting in [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_door')|0] more it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "es": "\\n• No tendría voz para admitir a [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] y a [ScriptContainer.GetVariableValue('te_io_fn_door')|0] más que le desagradan: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_duty": {
+  "en": "\\n• What staying out of a call costs: [ScriptContainer.GetVariableValue('te_io_why_duty')|+0]",
+  "es": "\\n• Lo que cuesta no acudir a una llamada: [ScriptContainer.GetVariableValue('te_io_why_duty')|+0]"
+ },
+ "te_io_why_embargo": {
+  "en": "\\n• An [concept_embargo] between it and [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag], a member: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]",
+  "es": "\\n• Un [concept_embargo|l] entre él y [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag], miembro: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]"
+ },
+ "te_io_why_embargo_many": {
+  "en": "\\n• An [concept_embargo] between it and [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag], and [ScriptContainer.GetVariableValue('te_io_fn_embargo')|0] more members: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]",
+  "es": "\\n• Un [concept_embargo|l] entre él y [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag] y [ScriptContainer.GetVariableValue('te_io_fn_embargo')|0] miembros más: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]"
+ },
+ "te_io_why_fit": {
+  "en": "\\n• It is a country the organization is for: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]",
+  "es": "\\n• Es un país para el que es la organización: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]"
+ },
+ "te_io_why_fit_not": {
+  "en": "\\n• It isn't a country the organization is for: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]",
+  "es": "\\n• No es un país para el que sea la organización: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]"
+ },
+ "te_io_why_influence": {
+  "en": "\\n• It is short of [concept_influence] for a seat, or took one elsewhere this month: [ScriptContainer.GetVariableValue('te_io_why_influence')|+0]",
+  "es": "\\n• Le falta [concept_influence|l] para un puesto, o ha ocupado uno en otra este mes: [ScriptContainer.GetVariableValue('te_io_why_influence')|+0]"
+ },
+ "te_io_why_isolation": {
+  "en": "\\n• Its law of [GetLawType('law_isolationism').GetName]: [ScriptContainer.GetVariableValue('te_io_why_isolation')|+0]",
+  "es": "\\n• Su ley de [GetLawType('law_isolationism').GetName]: [ScriptContainer.GetVariableValue('te_io_why_isolation')|+0]"
+ },
+ "te_io_why_leader": {
+  "en": "\\n• Only the leading member can propose: [ScriptContainer.GetVariableValue('te_io_why_leader')|+0]",
+  "es": "\\n• Solo puede proponer el miembro principal: [ScriptContainer.GetVariableValue('te_io_why_leader')|+0]"
+ },
+ "te_io_why_leave": {
+  "en": "\\n• Leaving costs nothing: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "es": "\\n• Salir no cuesta nada: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_leave_dear": {
+  "en": "\\n• Leaving would cost it relations and [concept_infamy]: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "es": "\\n• Salir le costaría relaciones e [concept_infamy|l]: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_leave_not": {
+  "en": "\\n• Leaving later would cost it relations and [concept_infamy]: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "es": "\\n• Salir más tarde le costaría relaciones e [concept_infamy|l]: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_market": {
+  "en": "\\n• The members' share of the world's [concept_gdp]: [ScriptContainer.GetVariableValue('te_io_why_market')|+0]",
+  "es": "\\n• La parte del [concept_gdp|l] mundial de los miembros: [ScriptContainer.GetVariableValue('te_io_why_market')|+0]"
+ },
+ "te_io_why_other": {
+  "en": "\\n• It sits in another organization for the same purpose that does as much for it: [ScriptContainer.GetVariableValue('te_io_why_other')|+0]",
+  "es": "\\n• Está en otra organización con el mismo propósito que le aporta lo mismo: [ScriptContainer.GetVariableValue('te_io_why_other')|+0]"
+ },
+ "te_io_why_rel": {
+  "en": "\\n• Its average relations with the members, halved: [ScriptContainer.GetVariableValue('te_io_why_rel')|+0]",
+  "es": "\\n• Sus relaciones medias con los miembros, a la mitad: [ScriptContainer.GetVariableValue('te_io_why_rel')|+0]"
+ },
+ "te_io_why_rival": {
+  "en": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag], a member, is its rival: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]",
+  "es": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag], miembro, es su rival: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]"
+ },
+ "te_io_why_rival_many": {
+  "en": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_rival')|0] more members are its rivals: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]",
+  "es": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag] y [ScriptContainer.GetVariableValue('te_io_fn_rival')|0] miembros más son sus rivales: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]"
+ },
+ "te_io_why_say": {
+  "en": "\\n• Its votes would outweigh most: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]",
+  "es": "\\n• Sus votos pesarían más que la mayoría: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]"
+ },
+ "te_io_why_say_not": {
+  "en": "\\n• Its votes would count for little: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]",
+  "es": "\\n• Sus votos contarían poco: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]"
+ },
+ "te_io_why_shared": {
+  "en": "\\n• A member stands against its rival [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag] too: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]",
+  "es": "\\n• Un miembro también se opone a su rival [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag]: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]"
+ },
+ "te_io_why_shared_many": {
+  "en": "\\n• Members stand against its rivals too, [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_shared')|0] more: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]",
+  "es": "\\n• Hay miembros que también se oponen a sus rivales, [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag] y [ScriptContainer.GetVariableValue('te_io_fn_shared')|0] más: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]"
+ },
+ "te_io_why_strength": {
+  "en": "\\n• How strong its rules make it: [ScriptContainer.GetVariableValue('te_io_why_strength')|+0]",
+  "es": "\\n• La fuerza que le dan sus reglas: [ScriptContainer.GetVariableValue('te_io_why_strength')|+0]"
+ },
+ "te_io_why_subjects": {
+  "en": "\\n• Its subjects come in with it: [ScriptContainer.GetVariableValue('te_io_why_subjects')|+0]",
+  "es": "\\n• Sus súbditos entran con él: [ScriptContainer.GetVariableValue('te_io_why_subjects')|+0]"
+ },
+ "te_io_why_veto": {
+  "en": "\\n• Big decisions need its consent: [ScriptContainer.GetVariableValue('te_io_why_veto')|+0]",
+  "es": "\\n• Las grandes decisiones necesitan su consentimiento: [ScriptContainer.GetVariableValue('te_io_why_veto')|+0]"
+ },
+ "te_io_why_war": {
+  "en": "\\n• It is at war with [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag], a member: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]",
+  "es": "\\n• Está en guerra con [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag], miembro: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]"
+ },
+ "te_io_why_war_many": {
+  "en": "\\n• It is at war with [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_war')|0] more members: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]",
+  "es": "\\n• Está en guerra con [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag] y [ScriptContainer.GetVariableValue('te_io_fn_war')|0] miembros más: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]"
+ },
+ "te_io_why_worst": {
+  "en": "\\n• It must be ready to defend even [ScriptContainer.MakeScope.Var('te_io_fw_worst').GetCountry.GetNameNoFlag], the member it likes least: [ScriptContainer.GetVariableValue('te_io_why_worst')|+0]",
+  "es": "\\n• Debe estar dispuesto a defender incluso a [ScriptContainer.MakeScope.Var('te_io_fw_worst').GetCountry.GetNameNoFlag], el miembro que menos le gusta: [ScriptContainer.GetVariableValue('te_io_why_worst')|+0]"
+ },
+ "te_io_with_many": {
+  "en": "[ScriptContainer.GetVariableValue('te_io_sn')|0] subjects sit with their overlords.",
+  "es": "Súbditos que participan con sus soberanos: [ScriptContainer.GetVariableValue('te_io_sn')|0]."
+ },
+ "te_io_with_one": {
+  "en": "One subject sits with its overlord.",
+  "es": "Un súbdito participa con su soberano."
+ },
+ "te_io_word_1": {
+  "en": "Defense",
+  "es": "de Defensa"
+ },
+ "te_io_word_2": {
+  "en": "Economic",
+  "es": "de Economía"
+ },
+ "te_io_word_3": {
+  "en": "Cooperation",
+  "es": "de Cooperación"
+ },
+ "te_io_world_adj": {
+  "en": "World",
+  "es": "del Mundo"
+ },
+ "te_io_world_of": {
+  "en": "Nations",
+  "es": "Naciones"
+ },
+ "te_io_world_states": {
+  "en": "Sovereign",
+  "es": "mundial"
+ },
+ "te_io_would_1": {
+  "en": "\\n\\nIf we proposed it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "es": "\\n\\nSi la propusiéramos ahora: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! a favor, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! en contra, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! indecisos. [ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_would_4": {
+  "en": "\\n\\nIf we moved to expel it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "es": "\\n\\nSi propusiéramos expulsarlo ahora: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! a favor, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! en contra, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! indecisos. [ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_would_5": {
+  "en": "\\n\\nIf we moved to act against it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "es": "\\n\\nSi propusiéramos actuar contra él ahora: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! a favor, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! en contra, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! indecisos. [ScriptContainer.GetCustom('te_io_verdict_t')]"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -45154,6 +48290,10 @@
  "te_je_see_through_tt": {
   "en": "#b See Through#!\\nFades this page so the map behind it shows, the journal entry's own map included: an entry's map shows only while its page is open. The page stays faded as you pick maps in the Map Room. Click again to bring the page back. Closing the page does too. The faded page still takes clicks.",
   "es": "#b Ver a través#!\\nDifumina esta página para que se vea el mapa de detrás, incluido el mapa de la propia anotación en el diario: el mapa de una anotación solo se ve mientras su página está abierta. La página sigue difuminada mientras eliges mapas en la Sala de mapas. Haz clic de nuevo para recuperar la página. Cerrarla también lo hace. La página difuminada sigue admitiendo clics."
+ },
+ "te_jmap_air_war_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Bomber Range, each state colored by how much of its damage a raid by your bombers would do there. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "es": "#b Mostrar en el mapa#!\\nAbre la Sala de mapas en Alcance de bombarderos, con cada estado coloreado según cuánto de su daño causaría allí una incursión de tus bombarderos. El mapa se muestra mientras su página esté abierta. El ojo de la esquina superior izquierda de la página la atenúa, para que se vea todo el mapa."
  },
  "te_jmap_area_bloc_none_tt": {
   "en": "#b $concept_power_bloc$#!\\nYou are in no [concept_power_bloc], so there is none to draw the maps over.",
@@ -45550,6 +48690,10 @@
  "te_jmap_pick_bloc_status": {
   "en": "Bloc Status",
   "es": "Situación del bloque"
+ },
+ "te_jmap_pick_bomber_range": {
+  "en": "Bomber Range",
+  "es": "Alcance de bombarderos"
  },
  "te_jmap_pick_building_harshness": {
   "en": "Building Harshness",
@@ -49454,6 +52598,10 @@
  "te_military_tab_air_war_locked_tt": {
   "en": "#b $te_military_tab_air_war$#!\\nNot open yet. It opens once:\\n",
   "es": "#b $te_military_tab_air_war$#!\\nAún no disponible. Se abre cuando:\\n"
+ },
+ "te_military_tab_air_war_tt": {
+  "en": "Your air wings, their missions, the next raid, and what bombing has cost both sides.",
+  "es": "Tus alas aéreas, sus misiones, la próxima incursión y lo que los bombardeos han costado a ambos bandos."
  },
  "te_military_tab_covert": {
   "en": "Covert",

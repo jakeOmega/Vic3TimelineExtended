@@ -1939,6 +1939,14 @@
   "en": "Bonus to your [concept_subjugation_strength] when leading a Trade League and the target's [concept_economic_dependence] on you is at least #b Reliant#! (level 3 of 5).",
   "ko": "무역 연맹을 이끌고 대상의 우리에 대한 [concept_economic_dependence]가 #b 의존적#!(5단계 중 3단계) 이상일 때 [concept_subjugation_strength]에 대한 보너스입니다."
  },
+ "country_te_aw_effectiveness_mult": {
+  "en": "Wing Effectiveness",
+  "ko": "비행단 전투 효율"
+ },
+ "country_te_aw_effectiveness_mult_desc": {
+  "en": "How much each of our [concept_te_aw_wing] counts for",
+  "ko": "우리 [concept_te_aw_wing] 하나하나의 가치"
+ },
  "country_te_mon_adopter_credit_standing_add": {
   "en": "Adopters’ [concept_banking_credit_standing]",
   "ko": "도입국의 [concept_banking_credit_standing]"
@@ -6999,13 +7007,21 @@
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
   "ko": "이 주의 $building_space_forces_base$에서 소유국 함대의 승무원, 함대의 해병, 식민지 인력 모듈의 직원이 되도록 훈련하는 사람입니다. 선단 전력 1포인트에는 #v 100#!명, 해병 대대나 모듈 레벨 하나에는 #v 1,000#!명이 필요합니다. 이미 궤도에 있으므로 주가 점령되어도 계산됩니다."
  },
+ "state_te_aw_aircraft_add": {
+  "en": "[concept_te_aw_effectiveness] from Aircraft",
+  "ko": "항공기의 [concept_te_aw_effectiveness]"
+ },
+ "state_te_aw_aircraft_add_desc": {
+  "en": "What these aircraft add to the country's [concept_te_aw_effectiveness] once its wings have rearmed, which takes two years",
+  "ko": "이 항공기가 비행단 재무장 후 국가의 [concept_te_aw_effectiveness]에 더하는 값이며, 재무장에는 2년이 걸립니다"
+ },
  "state_te_aw_base_add": {
-  "en": "Aircraft Battalions Served",
-  "ko": "지원 항공기 대대"
+  "en": "Air Wings Supplied",
+  "ko": "보급 가능 비행단"
  },
  "state_te_aw_base_add_desc": {
-  "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
-  "ko": "[concept_te_aw_campaign]에서 이 주의 $building_air_base$가 지원할 수 있는 항공기 대대 수"
+  "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
+  "ko": "이 주의 $building_air_base$가 보급할 수 있는 [concept_te_aw_wing] 수입니다. 생산 방식에 표시된 상품은 비행단 하나를 대기 상태로 유지합니다. 편성 중이거나 공습하는 비행단은 더 많이 사들입니다."
  },
  "state_te_resistance_add": {
   "en": "[concept_te_resistance] under Occupation",

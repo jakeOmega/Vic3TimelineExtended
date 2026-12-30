@@ -1939,6 +1939,14 @@
   "en": "Bonus to your [concept_subjugation_strength] when leading a Trade League and the target's [concept_economic_dependence] on you is at least #b Reliant#! (level 3 of 5).",
   "de": "Bonus auf Ihre [concept_subjugation_strength], wenn Sie eine Handelsliga anführen und die [concept_economic_dependence] des Ziels von Ihnen mindestens #b Abhängig#! ist (Stufe 3 von 5)."
  },
+ "country_te_aw_effectiveness_mult": {
+  "en": "Wing Effectiveness",
+  "de": "Geschwadereffektivität"
+ },
+ "country_te_aw_effectiveness_mult_desc": {
+  "en": "How much each of our [concept_te_aw_wing] counts for",
+  "de": "Wie viel jedes unserer [concept_te_aw_wing] zählt"
+ },
  "country_te_mon_adopter_credit_standing_add": {
   "en": "Adopters’ [concept_banking_credit_standing]",
   "de": "[concept_banking_credit_standing] der Teilnehmerländer"
@@ -6999,13 +7007,21 @@
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
   "de": "Menschen, die die $building_space_forces_base$ dieses Staates ausbildet, um die Flotten seines Besitzers zu bemannen, als seine Marineinfanterie zu kämpfen und die Personalmodule seiner Kolonien zu besetzen: Ein Punkt Flottenstärke braucht #v 100#!, ein Marineinfanteriebataillon oder eine Modulstufe #v 1.000#!. Sie zählen auch, solange der Staat besetzt ist, da sie bereits im Orbit sind."
  },
+ "state_te_aw_aircraft_add": {
+  "en": "[concept_te_aw_effectiveness] from Aircraft",
+  "de": "[concept_te_aw_effectiveness] durch Flugzeuge"
+ },
+ "state_te_aw_aircraft_add_desc": {
+  "en": "What these aircraft add to the country's [concept_te_aw_effectiveness] once its wings have rearmed, which takes two years",
+  "de": "Was diese Flugzeuge zur [concept_te_aw_effectiveness] des Landes beitragen, sobald seine Geschwader umgerüstet haben, was zwei Jahre dauert"
+ },
  "state_te_aw_base_add": {
-  "en": "Aircraft Battalions Served",
-  "de": "Versorgte Flugzeugbataillone"
+  "en": "Air Wings Supplied",
+  "de": "Versorgte Luftgeschwader"
  },
  "state_te_aw_base_add_desc": {
-  "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
-  "de": "Wie viele Flugzeugbataillone der $building_air_base$ dieses Staates in einer [concept_te_aw_campaign] versorgen kann"
+  "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
+  "de": "Wie viele [concept_te_aw_wing] der $building_air_base$ dieses Staates versorgen kann. Die Waren, die seine Methoden aufführen, halten ein Geschwader in Bereitschaft. Geschwader, die aufgestellt werden oder angreifen, kaufen mehr."
  },
  "state_te_resistance_add": {
   "en": "[concept_te_resistance] under Occupation",
