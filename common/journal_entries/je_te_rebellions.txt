@@ -10,7 +10,7 @@
 # variable the pulse clears and the switch, so the entry never outlives either.
 # ============================================================================
 je_te_rebellions = {
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/event_icons/je_te_rebellions.dds"
 
 	group = je_group_te_systems
 

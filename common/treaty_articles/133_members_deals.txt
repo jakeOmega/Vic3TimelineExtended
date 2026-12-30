@@ -13,7 +13,7 @@
 # Trade Privileges at half the price. Historical: the most-favored-nation clause every member of the
 # General Agreement on Tariffs and Trade (1947) owed the others.
 te_favored_nation = {
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/trade_agreement_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_favored_nation.dds"
 	kind = directed
 	cost = 25
 
@@ -228,7 +228,7 @@ te_favored_nation = {
 # Investment Rights at less than half the price, and with no interest needed in the region. Historical:
 # the right of establishment in the Treaty of Rome (1957).
 te_freedom_of_establishment = {
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_freedom_of_establishment.dds"
 	kind = directed
 	cost = 10
 
@@ -454,7 +454,7 @@ te_freedom_of_establishment = {
 # Military Access at less than half the price. Historical: the Status of Forces Agreement of the
 # North Atlantic Treaty (1951).
 te_status_of_forces = {
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/military_access_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_status_of_forces.dds"
 	kind = directed
 	cost = 10
 
@@ -630,7 +630,7 @@ te_status_of_forces = {
 # The source sends the forces, and the target can call it to its defense. Unlike vanilla's, the
 # source need only match the target's rank, so one great power can stand guard in another.
 te_stationed_forces = {
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/guarantee_independence_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_stationed_forces.dds"
 	kind = directed
 	cost = 10
 

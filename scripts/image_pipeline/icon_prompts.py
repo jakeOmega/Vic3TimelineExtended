@@ -1008,10 +1008,10 @@ ICONS: dict[str, dict[str, dict]] = {
         "demilitarized_zone": {"subject": "an upturned steel army helmet with red poppies growing out of it", "seed": 1},
         "forced_disarmament": {"subject": "a heap of rifles and steel helmets bound together by a padlocked chain", "seed": 0},
         # On vanilla's Non-Colonization Agreement icon until rendered.
-        "te_renunciation_of_war": {"subject": "a steel sword thrust into its scabbard and tied shut with a knotted white ribbon, an olive branch lying across it", "seed": None},
+        "te_renunciation_of_war": {"subject": "a steel sword thrust into its scabbard and tied shut with a knotted white ribbon, an olive branch lying across it", "seed": 0},
         # Organizations' articles, each on a neighbor's icon until rendered.
-        "te_neutrality": {"subject": "a round stone boundary post between two crossed-out flags on short poles, a white dove resting on it", "seed": None},
-        "te_support_for_entry": {"subject": "a hand holding open a tall oak door, a paper ballot in its fingers", "seed": None},
+        "te_neutrality": {"subject": "a round stone boundary post between two crossed-out flags on short poles, a white dove resting on it", "seed": 2},
+        "te_support_for_entry": {"subject": "a hand holding open a tall oak door, a paper ballot in its fingers", "seed": 1},
         "cultural_exchange_program": {"subject": "two hands passing a small painted vase between them", "seed": 1},
         "enforce_emissions_reduction": {"subject": "a factory chimney with a big green cork stopper in its top", "seed": 0},
         "nuclear_guarantee": {"subject": "a large open steel umbrella with a yellow-and-black radiation trefoil painted on its canopy", "seed": 0},
@@ -1047,10 +1047,10 @@ ICONS: dict[str, dict[str, dict]] = {
         # Reparations (#1671), on vanilla's Money Transfer coins until now: a sum paid once to settle a
         # wrong, so payment and settlement in one group. Bars, not coins (coins come stamped with $).
         "te_reparations": {"subject": "a small open wooden strongbox full of plain unmarked gold bars, a folded parchment sealed with red wax leaning against its front", "seed": 0},
-        "te_freedom_of_establishment": {"subject": "a small shop front with a striped red and cream awning standing on an open brown leather suitcase", "seed": None},
-        "te_stationed_forces": {"subject": "an olive green canvas army tent with a dark green steel helmet resting on a wooden crate in front of it", "seed": None},
-        "te_status_of_forces": {"subject": "a dark green steel army helmet beside a brown wooden judge's gavel on its round block", "seed": None},
-        "te_favored_nation": {"subject": "a wooden cargo crate tied with a broad blue ribbon, a big gold star-shaped medal pinned to its front", "seed": None},
+        "te_freedom_of_establishment": {"subject": "a small shop front with a striped red and cream awning standing on an open brown leather suitcase", "seed": 1},
+        "te_stationed_forces": {"subject": "an olive green canvas army tent with a dark green steel helmet resting on a wooden crate in front of it", "seed": 2},
+        "te_status_of_forces": {"subject": "a dark green steel army helmet beside a brown wooden judge's gavel on its round block", "seed": 2},
+        "te_favored_nation": {"subject": "a wooden cargo crate tied with a broad blue ribbon, a big gold star-shaped medal pinned to its front", "seed": 2},
     },
     "diplomatic_action": {
         # Mod-added diplomatic actions on a borrowed icon. Three have a better
@@ -1117,10 +1117,10 @@ ICONS: dict[str, dict[str, dict]] = {
         "force_cultural_adoption": {"use": "gfx/interface/icons/diplomatic_action_icons/force_culture.dds"},  # the culture crest; the borrowed one was religion's
         # Research Commons (#1865), on vanilla's Knowledge Sharing until now: cuts a rival's technology spread.
         "te_rc_technology_embargo": {"subject": "a brass laboratory microscope wrapped tightly in a heavy dark iron chain fastened by a big closed padlock", "seed": 0},
-        "te_px_offer_action": {"subject": "an open wooden crate packed with straw, three brown rifles sticking up out of it", "seed": None},
+        "te_px_offer_action": {"subject": "an open wooden crate packed with straw, three brown rifles sticking up out of it", "seed": 2},
         "te_px_arms_action": {"use": "gfx/interface/icons/diplomatic_action_icons/te_px_offer_action.dds"},
-        "te_px_rebels_action": {"subject": "a raised clenched fist gripping a brown rifle, a red cloth band tied around the wrist", "seed": None},
-        "te_io_ask_vote_for_action": {"subject": "an open hand held out palm up beneath a round green voting token", "seed": None},
+        "te_px_rebels_action": {"subject": "a raised clenched fist gripping a brown rifle, a red cloth band tied around the wrist", "seed": 0},
+        "te_io_ask_vote_for_action": {"subject": "an open hand held out palm up beneath a round green voting token", "seed": 0},
         "te_io_ask_vote_against_action": {"subject": "an open hand held out palm up beneath a square red voting tile", "seed": None},
     },
     "building": {
@@ -1298,7 +1298,7 @@ ICONS: dict[str, dict[str, dict]] = {
         # Grand Monuments sites (#1058), on the finished monument's icon until now, as the megaproject
         # sites were before batch 2.
         "building_grand_monument_site": {"subject": "a grand monument under construction: a half-built stone column wrapped in wooden scaffolding with a timber crane beside it, blocks of cut stone stacked on an unfinished paved plaza, loosely hand-painted with visible brush strokes", "seed": 2},
-        "building_garrison": {"subject": "a small town garrison: a walled brick guardhouse with a wooden watchtower and a striped barrier across its gate, two olive green trucks and sandbags in the yard, low town roofs close around it, loosely hand-painted with visible brush strokes", "seed": None},
+        "building_garrison": {"subject": "a small town garrison: a walled brick guardhouse with a wooden watchtower and a striped barrier across its gate, two olive green trucks and sandbags in the yard, low town roofs close around it, loosely hand-painted with visible brush strokes", "seed": 2},
     },
     "production_building": {
         "building_bauxite_mine": {"subject": "an open-pit bauxite mine with red earth terraces, a conveyor belt and a wooden ore shed", "seed": 2,
@@ -1476,7 +1476,7 @@ ICONS: dict[str, dict[str, dict]] = {
         # Demographics (#894), on Emergency Relief's icon until now.
         # Round 1's bags read as luggage: nothing said medicine.
         "decree_medical_outreach": {"subject": "a black leather doctor's bag with a silver stethoscope draped over it and a big red map pin stuck upright into its top", "seed": 2},
-        "decree_te_arm_guerrillas": {"subject": "a brown rifle and a leather bandolier of brass cartridges leaning on a mossy tree stump", "seed": None},
+        "decree_te_arm_guerrillas": {"subject": "a brown rifle and a leather bandolier of brass cartridges leaning on a mossy tree stump", "seed": 0},
     },
     # The four mod-added laws still on another law's icon.
     "law": {
@@ -1909,9 +1909,9 @@ ICONS: dict[str, dict[str, dict]] = {
         # Legislated tax code: s1 stamped a coin with $ and s3 with a rouble sign.
         "je_tax_code": {"subject": "a thick open ledger book with a red wax seal on its page and a short stack of gold coins beside it", "seed": 2},
         "je_research_commons": {"subject": "a polished brass laboratory microscope beside a round-bottomed glass flask of glowing green liquid", "seed": 2},
-        "je_te_air_war": {"subject": "a big dark green four-engined propeller bomber seen from the front, dropping two black bombs beneath it", "seed": None},
-        "je_te_rebellions": {"subject": "a street barricade of stacked wooden crates and cart wheels with a plain red flag flying from its top", "seed": None},
-        "je_te_resistance": {"subject": "a rolled brown wool blanket and an old rifle crossed over a black beret, a small red scarf tied to the barrel", "seed": None},
+        "je_te_air_war": {"subject": "a big dark green four-engined propeller bomber seen from the front, dropping two black bombs beneath it", "seed": 2},
+        "je_te_rebellions": {"subject": "a street barricade of stacked wooden crates and cart wheels with a plain red flag flying from its top", "seed": 0},
+        "je_te_resistance": {"subject": "a rolled brown wool blanket and an old rifle crossed over a black beret, a small red scarf tied to the barrel", "seed": 1},
         "je_te_occupation": {"use": "gfx/interface/icons/event_icons/je_te_resistance.dds"},
     },
     # The Space Race milestones, in order, over the shared backdrop. Silhouettes
