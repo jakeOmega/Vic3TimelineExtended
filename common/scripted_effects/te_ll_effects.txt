@@ -321,6 +321,7 @@ te_sh_hand_back = {
 			multiply = -1
 		}
 		scope:te_sh_c = { add_treasury = scope:te_sh_d.var:te_sh_due }
+		debug_log = "TE_SH handed back [THIS.Var('te_sh_due').GetValue|0] from [THIS.GetCountry.GetTagName] to [SCOPE.sCountry('te_sh_c').GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 
@@ -411,6 +412,7 @@ te_sh_sign = {
 			}
 		}
 		set_variable = te_sh_signed
+		debug_log = "TE_SH signed $GOOD$ [THIS.Var('te_sh_order').GetValue|0] (was [THIS.Var('te_sh_now').GetValue|0]) from [THIS.GetCountry.GetTagName] to [SCOPE.sCountry('te_sh_c').GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	remove_variable = te_sh_sending
 }
