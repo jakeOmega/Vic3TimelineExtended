@@ -9,6 +9,7 @@ def num(s):
 for path in sys.argv[1:]:
     print("==", path)
     garlost, D = C(), []
+    vict, att, last, was = collections.defaultdict(list), C(), None, None     # AWM and AWE print before the month's AWV
     year, W, AW, AO, ORG, HIT, tag = 0, [], collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list), C(), C()
     reb, joined, broken, bad, dlc, wars, foes = [], C(), [], C(), 0, collections.defaultdict(list), C()
     per = collections.defaultdict(lambda: collections.defaultdict(list))
@@ -26,9 +27,15 @@ for path in sys.argv[1:]:
         elif kind == "AO": AO[year].append(d)
         elif kind == "ORG": ORG[year].append(d)
         elif kind == "HIT": HIT[year] += 1
-        elif kind == "AWM": wars[d["t"]].append(d)
-        elif kind == "AWE": foes[d["enemy"]] += 1
-        elif kind in ("GAR", "INS", "POS", "ARMS", "ARMREB"): per[year][kind].append(d)
+        elif kind == "AWM":
+            if was == "AWV": att.clear()
+            wars[d["t"]].append(d); last = d
+        elif kind == "AWE":
+            foes[d["enemy"]] += 1
+            if last: att[d["enemy"]] += num(last.get("bombers", "0"))
+        elif kind == "AWV": vict[d["t"]].append((d, att[d["t"]], l.split("date=")[1].strip().rstrip('"')))
+        if kind.startswith("AW") and len(kind) == 3: was = kind
+        if kind in ("GAR", "INS", "POS", "ARMS", "ARMREB"): per[year][kind].append(d)
     print("lines by kind:", dict(tag)); print("DLC lookups failed:", dlc)
     for d in W: print("  W", " ".join("%s=%s" % x for x in d.items()))
     for d in D: print("  DEBT", " ".join("%s=%s" % x for x in d.items()))
@@ -49,6 +56,11 @@ for path in sys.argv[1:]:
         p = per[y]; print("  LAND %d: garrison levels %d in %d countries, occupied states resisting %d in %d, postures %s, arming governments %d, rebels %d" % (
             y, sum(num(d["levels"]) for d in p["GAR"]), len(p["GAR"]), sum(num(d["states"]) for d in p["INS"]), len(p["INS"]), dict(C(d["posture"] for d in p["POS"])), len(p["ARMS"]), len(p["ARMREB"])))
     for t, r in wars.items(): print("  BOMBER WAR %s: %d months, most states hit %d, wings lost %s, civilians killed %s, GDP %s to %s" % (t, len(r), max(num(d["hits"]) for d in r), r[-1]["lost"], r[-1]["killed"], r[0]["gdp"], r[-1]["gdp"]))
+    for t, r in vict.items():       # gaps between two campaigns are not split: read the dates
+        for n in sorted({1, 3, 6, 12, 24, len(r)}):
+            if n <= len(r):
+                d, b, when = r[n - 1]
+                print("  BOMBED %s month %d (%s): industry lost %s%%, railways %s%%, defense %s, interceptors %s, attackers' bombers %.0f, GDP %s" % (t, n, when, d["ind"], d["rail"], d["defense"], d["interceptors"], b, d["gdp"]))
     print("  aimed at:", dict(foes)); print("  organizations:", dict(joined))
     print("  rebellions: %d starts, %d ends" % (sum("TE_REB start" in x for x in reb), sum("TE_REB end" in x for x in reb))); print("\n".join("    " + x for x in reb))
     print("  BROKEN self-checks:"); print("\n".join("    " + x for x in broken))

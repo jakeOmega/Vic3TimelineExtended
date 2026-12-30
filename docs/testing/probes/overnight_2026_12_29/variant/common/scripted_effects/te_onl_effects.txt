@@ -7,10 +7,14 @@ te_onl_month = {
 	}
 	every_country = {
 		limit = { has_variable = te_aw_war }
-		debug_log = "TE_ONL AWM t=[THIS.GetCountry.GetTagName] hits=[THIS.ScriptValue('te_onl_hits')|0] lost=[THIS.ScriptValue('te_onl_lost')|2] killed=[THIS.ScriptValue('te_onl_kdead')|0] gdp=[THIS.ScriptValue('te_aip_gdp')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_ONL AWM t=[THIS.GetCountry.GetTagName] hits=[THIS.ScriptValue('te_onl_hits')|0] bombers=[THIS.ScriptValue('te_aw_bomber_wings')|1] lost=[THIS.ScriptValue('te_onl_lost')|2] killed=[THIS.ScriptValue('te_onl_kdead')|0] gdp=[THIS.ScriptValue('te_aip_gdp')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		var:te_aw_enemy ?= {
 			debug_log = "TE_ONL AWE enemy=[THIS.GetCountry.GetTagName]"
 		}
+	}
+	every_country = {
+		limit = { has_variable = te_aw_by }
+		debug_log = "TE_ONL AWV t=[THIS.GetCountry.GetTagName] ind=[THIS.ScriptValue('te_aw_w_ind_measure')|1] rail=[THIS.ScriptValue('te_aw_w_rail_measure')|1] defense=[THIS.ScriptValue('te_aw_defense_now')|1] interceptors=[THIS.ScriptValue('te_aw_interceptor_wings')|1] gdp=[THIS.ScriptValue('te_aip_gdp')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 te_onl_year = {
