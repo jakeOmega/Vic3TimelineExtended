@@ -70,6 +70,9 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
   founded the first.
 - **The emblem** (`te_io_em`, 1 to 16) is art of the United Nations panel. Its default is the first purpose's: swords, scales, dove, globe.
 
+**Purpose 5 is the Catholic Church's** ([catholic_church.md](catholic_church.md)): one body, which nobody founds. Name 501, emblem 17
+and basis 7 are its own. A purpose countries can found starts at 6.
+
 ### Adding a purpose
 
 Give it the next free number. `NewPurposeTest` lists the purposes and fails for each place that leaves one out:
