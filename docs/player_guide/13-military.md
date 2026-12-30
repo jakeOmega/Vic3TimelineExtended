@@ -333,10 +333,9 @@ that casualties cost.
 
 ## Strategic air war
 
-This system is experimental and off by default; switch on the Strategic Air War
-game rule to play with it. Aircraft in your armies take no part in it: they
-support battles. The air war is fought by air wings from Air Bases, a government
-building from Bombing Aircraft.
+The strategic air war is fought by air wings from Air Bases, a government
+building from Bombing Aircraft. Aircraft in your armies take no part in it: they
+support battles. The Strategic Air War game rule switches it off.
 
 Each level of an Air Base forms one wing in three months, out of aeroplanes,
 radios, ammunition, fuel and people, and then keeps it supplied. A base short of

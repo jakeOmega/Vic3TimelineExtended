@@ -4,7 +4,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 A country forms air wings at its Air Bases out of aeroplanes, fuel, ammunition and people. They bomb an enemy's industry,
 railways or cities, or intercept its bombers. Aircraft in armies are close air support and take no part. Behind the
-`te_air_war_rule` game rule, off by default until it has been played; every reader goes through `te_air_war_on`.
+`te_air_war_rule` game rule, on by default (owner, 2026-12-29); every reader goes through `te_air_war_on`.
 Redesigned 2026-12-28 with the owner, who commented on the design before it was built.
 
 Files: `te_air_war_*` in `common/scripted_effects/` (its header lists every variable), `scripted_triggers/`,

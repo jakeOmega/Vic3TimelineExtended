@@ -133,7 +133,7 @@
  setting_te_air_war_disabled:0 "Air War Disabled"
  setting_te_air_war_disabled_desc:0 "Aircraft only fight in battles. Turned off mid-game, every campaign ends within a month and bombed states recover."
  setting_te_air_war_enabled:0 "Air War Enabled"
- setting_te_air_war_enabled_desc:0 "Air Bases form air wings, which bomb an enemy's industry, railways or cities, or intercept its bombers. The raids damage states, kill people and change how long a country is willing to fight. This is experimental and untested."
+ setting_te_air_war_enabled_desc:0 "Air Bases form air wings, which bomb an enemy's industry, railways or cities, or intercept its bombers. The raids damage states, kill people and change how long a country is willing to fight."
  setting_te_batch_investment_disabled:0 "Batched Investment Disabled"
  setting_te_batch_investment_disabled_desc:0 "Investors always queue one building level at a time, as in the base game. In a very large late-game economy each week then takes longer to work out. Turned off mid-game, it applies at once."
  setting_te_batch_investment_enabled:0 "Batched Investment Enabled"
