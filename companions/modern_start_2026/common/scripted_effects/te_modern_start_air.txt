@@ -23,7 +23,8 @@ te_modern_start_air_base = {
 	}
 }
 
-# The five variables te_aw_form_wings sets for a country with none. Set together, or it would start the wings at 0
+# The five variables te_aw_form_wings sets for a country with none. Set together, or it would start the wings at 0.
+# The main mod's monthly pulse picks each base's crews by technology
 te_modern_start_air_wings = {
 	c:$TAG$ ?= {
 		set_variable = { name = te_aw_b value = $BOMBERS$ }
@@ -31,7 +32,6 @@ te_modern_start_air_wings = {
 		set_variable = { name = te_aw_gain value = 0 }
 		set_variable = { name = te_aw_forming value = 0 }
 		set_variable = { name = te_aw_tech value = te_aw_tech_target }
-		te_aw_set_crews = yes
 	}
 }
 
