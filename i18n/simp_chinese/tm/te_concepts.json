@@ -16363,6 +16363,10 @@
   "en": "While a singer of note lives in a country, it has #P +5%#! $state_loyalists_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
   "zh": "一位知名歌手居住在一国时，该国获得#P +5%#! $state_loyalists_from_political_movements_mult$。这是在每位同类[concept_te_luminary]所提供加成之外的加成。"
  },
+ "te_month_may": {
+  "en": "May",
+  "zh": "5月"
+ },
  "te_neutrality": {
   "en": "Neutrality",
   "zh": "中立"
