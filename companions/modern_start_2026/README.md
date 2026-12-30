@@ -5,6 +5,9 @@ playable and tested over the first year, not polished yet. [docs/player_guide.md
 still rough, and [docs/workshop_description.md](docs/workshop_description.md) is the draft of its Workshop page. This file is for
 whoever works on it.
 
+`scripts/deploy.sh --apply` writes both mods, this one to `Vic3TimelineExtended_2026Start` beside the main mod's folder: the two have to
+come from the same commit. `python3 companions/modern_start_2026/tools/build_mod.py OUT` writes this one alone to the mod folder `OUT`.
+
 What is in it:
 
 - **Map:** 202 countries by who controlled the land that day, with claims ([docs/map_method.md](docs/map_method.md)).
