@@ -658,11 +658,15 @@ class PanelTests(unittest.TestCase):
                 ("te_aw_row_output", "te_aw_industry_damage_modifier", "building_group_bg_manufacturing_throughput_add", 100),
                 ("te_aw_row_infra", "te_aw_rail_damage_modifier", "state_infrastructure_mult", 100),
                 ("te_aw_row_railway", "te_aw_rail_damage_modifier", "building_railway_throughput_add", 100),
+                ("te_aw_row_power", "te_aw_rail_damage_modifier", "building_group_bg_power_throughput_add", 100),
                 ("te_aw_row_taxes", "te_aw_city_damage_modifier", "state_tax_collection_mult", 100),
                 ("te_aw_row_sol", "te_aw_city_damage_modifier", "state_standard_of_living_add", 1)):
             with self.subTest(row=row):
                 shown = float(re.search(r"multiply = ([\d.]+)", _block(VALUES, row))[1])
                 self.assertAlmostEqual(shown, -_modifier(modifier)[line] * unit)
+        lines = float(re.search(r"multiply = ([\d.]+)", _block(VALUES, "te_aw_row_lines"))[1])
+        cut = re.search(r"^te_grid_bomb_cut = ([\d.]+)", _read("common/script_values/power_grid_values.txt"), re.M)
+        self.assertAlmostEqual(lines, float(cut[1]) * 100)
         self.assertIn("100%", _text("te_aw_order_industry_does"))
         self.assertIn("80%", _text("te_aw_order_rail_does"))
         self.assertIn("25%", _text("te_aw_order_cities_does"))

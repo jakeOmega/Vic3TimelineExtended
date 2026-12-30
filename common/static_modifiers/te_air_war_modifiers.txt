@@ -11,6 +11,8 @@ te_aw_rail_damage_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
 	state_infrastructure_mult = -0.8
 	building_railway_throughput_add = -0.5
+	# every power plant: bg_clean_power is bg_power's child. The grid's lines: te_grid_lines_value
+	building_group_bg_power_throughput_add = -0.5
 }
 
 te_aw_city_damage_modifier = {

@@ -3195,3 +3195,21 @@ te_reb_spread_notice = {
 	notification_type = feed
 	color = bad
 }
+te_grid_cut_rebels_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+te_grid_cut_sabotage_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = feed
+	color = bad
+}
+te_grid_cut_weather_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/harvest_conditions.dds"
+	notification_type = feed
+	color = bad
+}

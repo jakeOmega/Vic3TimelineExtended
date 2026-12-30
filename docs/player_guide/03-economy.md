@@ -627,6 +627,17 @@ receiving market, at the border, takes the import in: it buys the import and
 sells it into its market at the same price, which costs it nothing and keeps
 the market from running short of Grid Power.
 
+A state's lines can fail. Bombing [infrastructure](13-military.md#strategic-air-war)
+cuts what they carry by up to 80%, sent or received, and what its power plants
+make by up to half. Three things take a state off its grid altogether, its
+undersea cable included:
+
+| Cause | Chance a month | Lasts |
+|---|---|---|
+| A rebellion with more than 40 Ground Held | Up to 20% at 100, for one of its states; strong garrisons lower it to a quarter | Three months |
+| Infrastructure Sabotage | 10% to 40%, by the operation's strength, for the state it strikes | Three months |
+| A heatwave or extreme winds, on a grid short of power | Half the share of demand the grid can't meet, at most 25% | One month |
+
 The state panel shows a Power Grid tile on a state with a station: whether its
 station is sending or receiving, the grid's hub (its largest producer, which
 names the grid), the Electricity the station moves a week (its hover gives the

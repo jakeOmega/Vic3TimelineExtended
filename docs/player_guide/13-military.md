@@ -350,7 +350,7 @@ steps of 5%.
 |---|---|
 | Home Defense | None. Every wing without another mission stays home and intercepts bombers. |
 | Industry | A state's manufacturing loses 100% throughput. |
-| Railways | A state loses 80% of its infrastructure, and its railways 50% throughput. |
+| Infrastructure | A state loses 80% of its infrastructure, and its railways and power plants 50% throughput. Its lines carry 80% less power to and from its [grid](03-economy.md#power-grids). States that make much Electricity are hit first. |
 | Cities | A state loses 4 standard of living and 25% of its taxes. Raids kill civilians, leave devastation, lower the enemy's war support and cost infamy. |
 
 The split stays in peace, so your raids start with the first month of a war.
