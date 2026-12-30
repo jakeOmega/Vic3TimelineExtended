@@ -115,6 +115,7 @@ te_io_mod_pact = {
 te_io_mod_gift = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
 }
 # Condemned by the Church.
 te_io_mod_xfth = {

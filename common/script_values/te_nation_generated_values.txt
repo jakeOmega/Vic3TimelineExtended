@@ -497,10 +497,6 @@ te_nation_src_organizations_count = {
 		add = 1
 	}
 	if = {
-		limit = { has_modifier = te_io_mod_gift }
-		add = 1
-	}
-	if = {
 		limit = { has_modifier = te_io_mod_grace }
 		add = 1
 	}

@@ -145,6 +145,7 @@ te_io_row_sgui = {
 	saved_scopes = { op te_io_c te_io_rw }
 
 	is_shown = {
+		exists = scope:op
 		exists = scope:te_io_c
 		exists = scope:te_io_rw
 		scope:te_io_rw.var:te_io_ro ?= {

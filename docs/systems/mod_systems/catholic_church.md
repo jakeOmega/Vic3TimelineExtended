@@ -52,7 +52,8 @@ stops the day the Papal States fall; it stays for a country without a Standing.
 - **Concordat** (`te_io_ch_co`, the year it was signed): a button on the Church's page, not a treaty article, because the pope may hold no country to
   sign with. It needs State Religion or Religious Schools and takes 50 authority. It binds for ten years. Giving up both laws ends it and
   costs 20, ending it early 15.
-- **Missions** (`te_io_ch_gf`): a thousandth of GDP a year, until stopped.
+- **Missions** (`te_io_ch_gf`): a thousandth of GDP a year, until stopped. In the budget's Breakdown
+  it is part of Cultural Hegemony's spending.
 - **The AI** signs where its Standing is below 45 or it holds Rome, with 100 authority free (2% a month), and gives to the missions with two years'
   cost in reserve (1% a month), stopping when its reserves run out.
 - **Modifiers are sized in `te_io_events.7`**, a hidden event of the country's own, because `add_modifier` reads its multiplier
