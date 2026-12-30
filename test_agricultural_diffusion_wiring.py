@@ -307,6 +307,33 @@ class TechListTests(unittest.TestCase):
         self.assertEqual(backfilled, TECHS)
 
 
+class LaterStartTests(unittest.TestCase):
+    def test_what_history_gives_is_no_world_first(self):
+        # History's technologies fire on_acquired_technology too, so the 1946
+        # start greeted America as the pioneer of petrochemicals on day one.
+        effects = _read(EFFECTS)
+        dispatch = _inner(_block(effects, "agdiff_dispatch_if_first"), "if")
+        quiet = _inner(dispatch, "if")
+        self.assertRegex(_inner(quiet, "limit"), r"te_past_start_date\s*=\s*no")
+        self.assertIn("agdiff_known_from_start = { TECH = $TECH$ }", quiet)
+        self.assertNotIn("agdiff_on_$TECH$_researched", quiet)
+        self.assertIn("agdiff_on_$TECH$_researched", _inner(dispatch, "else"))
+
+    def test_the_land_comes_without_event_or_title(self):
+        known = _block(_read(EFFECTS), "agdiff_known_from_start")
+        self.assertIn("name = world_first_$TECH$", known)
+        everyone = _inner(known, "every_country")
+        self.assertRegex(_inner(everyone, "limit"), r"is_country_type\s*=\s*recognized")
+        self.assertRegex(everyone, r"add_modifier\s*=\s*\{\s*name\s*=\s*agdiff_\$TECH\$\s*\}")
+        for word in ("trigger_event", "is_world_first", "agdiff_first_mover"):
+            self.assertNotIn(word, known)
+
+    def test_cultural_hegemony_counts_no_first_of_historys(self):
+        body = _block(_read(ROOT / "common/on_actions/cultural_hegemony_on_actions.txt"),
+                      "cultural_hegemony_tech_first_on_action")
+        self.assertRegex(_inner(body, "trigger"), r"te_past_start_date\s*=\s*yes")
+
+
 class FirstMoverTests(unittest.TestCase):
     def setUp(self):
         self.effects = _read(EFFECTS)

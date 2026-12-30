@@ -173,8 +173,11 @@ ch_yearly_pulse_on_action = {
 cultural_hegemony_tech_first_on_action = {
 	# A Research Commons grant is not a discovery (te_rc_grant sets te_rc_granting
 	# around add_technology_researched; power_blocs.md § Research Commons).
+	# Nor is a technology that history gives: the first country in the files
+	# would lead the world in every one it holds.
 	trigger = {
 		NOT = { has_variable = te_rc_granting }
+		te_past_start_date = yes
 	}
 	effect = {
 		if = {

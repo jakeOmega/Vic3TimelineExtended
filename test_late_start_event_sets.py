@@ -293,10 +293,19 @@ class DayOneTest(unittest.TestCase):
         retired = read(MOD / "common/journal_entries/te_late_start_retired_entries.txt")
         for entry in ("je_ukraine_cultural_renaissance", "je_belarus_cultural_renaissance", "je_spanish_anarchism", "je_communism_1",
                       "je_the_red_scare", "je_scotland_yard", "je_romanticism", "je_realism", "je_camera", "je_film",
-                      "je_liberalism_1", "je_corn_laws", "je_south_american_national_identity_emergence"):
+                      "je_liberalism_1", "je_corn_laws", "je_south_american_national_identity_emergence",
+                      "je_urbanization_events_2"):
             body = retired.split(f"\nREPLACE:{entry} = {{")[1].split("\n}")[0]
             for block in ("is_shown_when_inactive", "possible"):
                 self.assertRegex(body, block + r" = \{\s*always = no\s*\}", entry)
+
+    def test_old_harvests_have_no_pioneer(self):
+        """Jake, 2026-12-30: America was the first country with petrochemicals on day one. The main mod gives the land without
+        the event for a technology that history hands out, so its check needs both technologies to be history's."""
+        self.assertRegex(self.countries["USA"], r"add_era_researched = era_6\n")
+        self.assertIn("te_late_start_old_harvests = yes", read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt"))
+        triggers = read(MOD / "common/scripted_triggers/te_start_date_triggers.txt")
+        self.assertRegex(triggers, r"\nte_past_start_date = \{\s*game_date > 1946\.1\.1\s*\}")
 
     def test_francos_spain_flies_red_and_yellow(self):
         """Vanilla flies the Falange's flag over any Spain with the Corporate State, at priority 750."""
