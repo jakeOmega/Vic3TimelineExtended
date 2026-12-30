@@ -359,6 +359,19 @@ te_io_ask_sgui = {
 	}
 }
 
+# A button that opens the window: the page is drawn anew, since it is otherwise as old as the last month or click.
+te_io_open_sgui = {
+	scope = country
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	effect = {
+		te_io_window = yes
+	}
+}
+
 # Shows te_io_o in the window.
 te_io_view_sgui = {
 	scope = country
