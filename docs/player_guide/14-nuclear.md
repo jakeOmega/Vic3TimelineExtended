@@ -5,21 +5,25 @@ weapons program that turns research into warheads. Holding warheads brings a
 posture to choose (when you would use them, how ready they stand and who may
 launch), a standing bill, the risk of accidents, and crises in which you
 threaten others or are threatened. Strikes, civil wars that split an arsenal,
-and warheads that go missing follow from the same system. From the world's first
-warhead, the [nuclear taboo](#the-nuclear-taboo), a single score for the whole
-world, sets what each nuclear act costs and can make holding the bomb a burden.
-The Nuclear Weapons game rule controls it and is on by default; with it off the
-technologies remain, but no program, stockpile, taboo or nuclear events exist.
+and warheads that go missing follow from the same system.
+
+From the world's first warhead, the [nuclear taboo](#the-nuclear-taboo), a
+single score for the whole world, sets what each nuclear act costs and can make
+holding the bomb a burden.
+
+The Nuclear Weapons game rule controls the system and is on by default; with it
+off the technologies remain, but no program, stockpile, taboo or nuclear events
+exist.
 
 ## The Nuclear Weapons journal entry
 
-Everything happens in one journal entry, **Nuclear Weapons**. Before the world's
-first warhead, it is active for any country with a working program; a country
-with the technology but not the standing to build sees it inactive, with a
-status line saying what it lacks.
-Once the first warhead exists, the entry is active for every country except
-decentralized ones, whether or not it has the technology. An active entry has
-no status line: the overview at its top says the same at a glance.
+Everything happens in one journal entry, **Nuclear Weapons**. Before the
+world's first warhead, it is active for any country with a working program; a
+country with the technology but not the standing to build sees it inactive,
+with a status line saying what it lacks. Once the first warhead exists, the
+entry is active for every country except decentralized ones, whether or not it
+has the technology. An active entry has no status line: the overview at its top
+says the same at a glance.
 
 The same panels appear as a Nuclear tab in the Military panel, and a change made
 in one shows in the other. The tab is grayed until the journal entry is active;
@@ -30,9 +34,9 @@ From the world's first warhead, another country's National Info has a Nuclear
 tab with what the world knows of it: its warheads as the world estimates them
 (none known before its first test), the nuclear guarantees it gives and holds,
 its doctrine, launch authority and delivery legs once the world believes it
-armed, any crisis it is in, World Crises, the nuclear taboo's score and history, and Nuclear
-Powers. Its true count, program, readiness, forces and reputation, and every
-button, are only on your own.
+armed, any crisis it is in, World Crises, the nuclear taboo's score and
+history, and Nuclear Powers. Its true count, program, readiness, forces and
+reputation, and every button, are only on your own.
 
 ![The Nuclear tab of the Military panel for an armed country: the overview (the program, warheads, doctrine, readiness, launch authority, credibility and the taboo bar), The Program with what its funding builds, Nuclear Posture, and the start of Forces.](images/nuclear_tab_armed.png)
 
@@ -49,10 +53,9 @@ The Program sits directly above the entry's progress bar, which is progress
 toward your next warhead. The other sections follow below the bar. Every
 section starts open. The "?" at the right of the tab's header, and at the top
 of the journal entry, opens the Help page, How Nuclear Weapons Work, with one
-heading per topic.
-Doctrine, readiness and launch authority
-each open their choices from a Change button beside their row, and Disavow our
-strikes is a switch of its own.
+heading per topic. Doctrine, readiness and launch authority each open their
+choices from a Change button beside their row, and Disavow our strikes is a
+switch of its own.
 
 | Section | Shown when | What it holds |
 |---|---|---|
@@ -85,12 +88,15 @@ You need the Nuclear Weapons technology and one of these:
 
 A Nuclear Disarmament article ends the program, and so does renouncing the bomb
 by dismantling your arsenal (see [Reducing or giving up an
-arsenal](#reducing-or-giving-up-an-arsenal)). A United Nations member without
-a bomb can't run one while the UN is at its Strong tier or higher and the IAEA
-exists (see [UN authority tiers](10-united-nations.md#un-authority-tiers)). A
-Nuclear Program Freeze holds funding at zero, and so does an arsenal ceiling,
-your own, a Nuclear Arms Limitation treaty's or the UN Prohibition Treaty's,
-while you hold at least that many warheads and funding builds warheads. Losing the rank that qualified you zeroes funding the same week.
+arsenal](#reducing-or-giving-up-an-arsenal)).
+
+A United Nations member without a bomb can't run one while the UN is at its
+Strong tier or higher and the IAEA exists (see [UN authority
+tiers](10-united-nations.md#un-authority-tiers)). A Nuclear Program Freeze
+holds funding at zero, and so does an arsenal ceiling, your own, a Nuclear Arms
+Limitation treaty's or the UN Prohibition Treaty's, while you hold at least
+that many warheads and funding builds warheads. Losing the rank that qualified
+you zeroes funding the same week.
 
 Intercontinental Ballistic Missiles and Advanced Submarine Technology don't
 put missiles or submarines in the field. Each opens a project that your
@@ -115,19 +121,23 @@ chooses what funding builds: Warheads, ICBMs or Submarines. Choosing is free at
 any time, and a project keeps its progress while you build something else. Each
 row gives its progress and the months it needs at current funding, or what
 holds it; the Warheads row says when your ceiling holds them, whatever is in
-focus. A grayed Choose button lists what a project lacks. Hover the ICBMs or
-Submarines row for what fielding the leg would change: the share of your
-warheads exposed to a first strike, what the leg reaches and, for ICBMs, the
-launch authorities it opens and the ICBM Force's attack and counterforce
-figures. The hover then gives your survivability target and the countries in
-reach now and with the leg, the submarines' upkeep at sea, and the warheads you
-would not build in the months the project takes. Without a coastal state the
-Submarines row gives none of these, since boats would stay in port. ICBMs need
-the Intercontinental Ballistic Missiles technology. Submarines need Advanced
-Submarine Technology, Guided Missiles and a coastal state. When a project
-reaches 100 its leg is fielded and the focus returns to warheads. A fielded leg
-stays until a Nuclear Disarmament article or a completed dismantling takes it
-away, and submarines lapse while you hold no coastal state, returning with one.
+focus. A grayed Choose button lists what a project lacks.
+
+Hover the ICBMs or Submarines row for what fielding the leg would change: the
+share of your warheads exposed to a first strike, what the leg reaches and, for
+ICBMs, the launch authorities it opens and the ICBM Force's attack and
+counterforce figures. The hover then gives your survivability target and the
+countries in reach now and with the leg, the submarines' upkeep at sea, and the
+warheads you would not build in the months the project takes. Without a coastal
+state the Submarines row gives none of these, since boats would stay in port.
+
+ICBMs need the Intercontinental Ballistic Missiles technology. Submarines need
+Advanced Submarine Technology, Guided Missiles and a coastal state.
+
+When a project reaches 100 its leg is fielded and the focus returns to
+warheads. A fielded leg stays until a Nuclear Disarmament article or a
+completed dismantling takes it away, and submarines lapse while you hold no
+coastal state, returning with one.
 
 An arsenal ceiling holds warheads only, so a project runs at a ceiling, and the
 hold comes back when it is done. A freeze, a disarmament treaty, dismantling or
@@ -143,13 +153,15 @@ National Info has a Delivery cell: its legs, and whether they reach every
 country, every coast or only as far as its bombers. What a program is
 developing stays its own until it fields.
 
-A Nuclear Program Aid article doubles the rate or more, covert sabotage slows it, United
-Nations inspections slow it (by a quarter at the UN's middle tier of
+A Nuclear Program Aid article doubles the rate or more, covert sabotage slows
+it, United Nations inspections slow it (by a quarter at the UN's middle tier of
 enforcement, more at the higher tiers), and after any nuclear use every funded
-program gets +25%, fading over five years (The Bomb Has Been Used). These apply to a project as well. Events can
-bring a laboratory accident, a discovery with civilian uses, or anti-nuclear
-protests. Most of the accident's and the discovery's choices cost 5 to 25 points
-of progress toward the first device, never taking it below zero.
+program gets +25%, fading over five years (The Bomb Has Been Used). These apply
+to a project as well.
+
+Events can bring a laboratory accident, a discovery with civilian uses, or
+anti-nuclear protests. Most of the accident's and the discovery's choices cost
+5 to 25 points of progress toward the first device, never taking it below zero.
 
 ### The first device and the world's reaction
 
@@ -161,19 +173,22 @@ leverage generation (+25%) and resistance. Once the taboo rises above 40, The
 Burden of the Bomb eats into that prestige and leverage generation (see [What
 the nuclear taboo costs](#what-the-nuclear-taboo-costs)).
 
-A later program is noticed at 75 progress on its first device: the great powers,
-its rivals and its neighbors get "A Bomb Nearly Built". A nuclear power
+A later program is noticed at 75 progress on its first device: the great
+powers, its rivals and its neighbors get "A Bomb Nearly Built". A nuclear power
 can answer with a public ultimatum, or with a public denunciation where no
-crisis can be opened. When another country already threatens it over the
-bomb, a nuclear power can [back that demand](#backing-another-countrys-demand)
-instead. A country with a program of its own can crash it or stay
-the course. Anyone can push for a non-proliferation treaty, accept the new
-reality, or, with the Covert Warfare rule off, sponsor sabotage. Once the
-Non-Proliferation Treaty is in force, a UN member pushing for it refers the
-program to the General Assembly instead: the first referral adds 20 to the
-proliferator's case strength, or 30 if it signed the treaty (see [Grounds for
-UN censure](10-united-nations.md#grounds-for-un-censure)). Several answers
-shave progress off the proliferator.
+crisis can be opened.
+
+When another country already threatens the proliferator over the bomb, a
+nuclear power can [back that demand](#backing-another-countrys-demand) instead.
+A country with a program of its own can crash it or stay the course. Anyone can
+push for a non-proliferation treaty, accept the new reality, or, with the
+Covert Warfare rule off, sponsor sabotage.
+
+Once the Non-Proliferation Treaty is in force, a UN member pushing for it
+refers the program to the General Assembly instead: the first referral adds 20
+to the proliferator's case strength, or 30 if it signed the treaty (see
+[Grounds for UN censure](10-united-nations.md#grounds-for-un-censure)). Several
+answers shave progress off the proliferator.
 
 Accepting the new reality is an accommodation: +25 relations with the
 proliferator, and −15 with every country that opposes its program (its rivals,
@@ -229,9 +244,9 @@ closes 2% of the gap to the target a month, so half the gap closes in about 34
 months at level 1, 17 at level 2 and 11 at level 3; the Hardening tooltip gives
 this month's change, and its buttons the change at the new level.
 
-A crisis counts survivability at your present readiness: all of it at High Alert, nine tenths at Heightened, four
-fifths at Routine and half at Recessed. The Survivability tooltip shows the
-figure that counts now.
+A crisis counts survivability at your present readiness: all of it at High
+Alert, nine tenths at Heightened, four fifths at Routine and half at Recessed.
+The Survivability tooltip shows the figure that counts now.
 
 Each part of your forces shields a share of what a first strike could still
 reach, so each adds less the more is already protected, and nothing reaches
@@ -248,49 +263,58 @@ reach, so each adds less the more is already protected, and nothing reaches
 Without submarines, the other four make 64.
 
 Precision Guided Munitions do two things to a rival's forces. Each Forces
-warhead that lands destroys half a warhead more (see
-[Salvos and the Strike section](#salvos-and-the-strike-section)), and a
-country with missiles in silos counts them at 85% exposed instead of 70%
-against whoever has the technology. A full force with missile defense then
-leaves about 22% exposed instead of 18%, and one without submarines about 43%
-instead of 36%. When a rival researches it, your silos protect you less
-against that rival, which is the case for going to sea.
+warhead that lands destroys half a warhead more (see [Salvos and the Strike
+section](#salvos-and-the-strike-section)), and a country with missiles in silos
+counts them at 85% exposed instead of 70% against whoever has the technology. A
+full force with missile defense then leaves about 22% exposed instead of 18%,
+and one without submarines about 43% instead of 36%. When a rival researches
+it, your silos protect you less against that rival, which is the case for going
+to sea.
 
 What decides how hard you are to coerce is how many warheads you would have
 left if your main rival spent its whole arsenal, as far as you know it, on
 yours: First-strike survivors, in the Forces section. Your main rival is your
 crisis opponent if it is armed, otherwise the armed rival, enemy or hostile
-country believed to hold the most warheads. Its hover shows how many
-of your warheads are within reach; what the rival could destroy, its warheads at
-the world's estimate times its counterforce ratio, with the ratio's parts; how
-far its Precision Guided Munitions multiply your silos' exposure, when they do;
-and the share your launch authority would get away first. The row follows any
-change to your posture the same day. Three survivors make a full answer, and a
-crisis weighs threats against you by them. Below 50, survivability also makes a
-crisis more dangerous and a launch less likely to be halted. The Launch credit
-row below gives the share your launch authority gets away; hover it for what the
-authority gives and what your safeguards take.
+country believed to hold the most warheads.
+
+The row's hover shows how many of your warheads are within reach; what the
+rival could destroy, its warheads at the world's estimate times its
+counterforce ratio, with the ratio's parts; how far its Precision Guided
+Munitions multiply your silos' exposure, when they do; and the share your
+launch authority would get away first. The row follows any change to your
+posture the same day.
+
+Three survivors make a full answer, and a crisis weighs threats against you by
+them. Below 50, survivability also makes a crisis more dangerous and a launch
+less likely to be halted.
+
+The Launch credit row below gives the share your launch authority gets away;
+hover it for what the authority gives and what your safeguards take.
 
 A figure about another country rests on what the world can see of it: its
 estimated arsenal, its doctrine, launch authority, technology and delivery, and
 its readiness while it is in a crisis with you. Its true count, hardening and
-safeguards are hidden. Such a figure takes the worst case for you, forces as
-secure as its technology allows, and says so: "at least" on what a strike
-destroys, "up to" on what it would keep, or a range, whose other end is a force
-left unhardened with safeguards at their highest. Hover the qualifier or the
-range for what it assumes. What a rival's full strike would destroy of yours
-counts your own forces as they are against the world's estimate of its arsenal:
-it reads "about", since a rival holding more than the estimate would destroy
-more.
+safeguards are hidden.
+
+Such a figure takes the worst case for you, forces as secure as its technology
+allows, and says so: "at least" on what a strike destroys, "up to" on what it
+would keep, or a range, whose other end is a force left unhardened with
+safeguards at their highest. Hover the qualifier or the range for what it
+assumes.
+
+What a rival's full strike would destroy of yours counts your own forces as
+they are against the world's estimate of its arsenal: it reads "about", since a
+rival holding more than the estimate would destroy more.
 
 ### Missile Fields
 
 Once your program has fielded ICBMs, its missiles stand in Missile Fields:
-silos built level by level in your own states, from the Missile Field card on
-a state's Overview. Each level holds 10 missiles and a state takes up to 5. A
+silos built level by level in your own states, from the Missile Field card on a
+state's Overview. Each level holds 10 missiles and a state takes up to 5. A
 level costs 0.5% of GDP and takes a year to build, and then about 0.05% of GDP
 a year to keep. Both double in a state outside your capital's strategic region
 with fewer than 500,000 people (each counts half). Dismantling a level is free.
+
 When your ICBMs are first fielded you get one free level per 10 warheads (at
 least one), which Build Level places wherever you choose, ready at once and at
 no cost; the card shows how many are left. Until the first stands, the ICBMs
@@ -324,7 +348,8 @@ Technology defends every state. A Military Base defends its own state only, by
 Defense. A Ground-to-Orbit Battery defends its own state by +5%, whichever
 method it runs, and a state holds one at most. AI planners aim fewer strikes at
 defended states. Military bases in general are in [Military and
-war](13-military.md), and the batteries in [The space race](16-space.md#holding-earth-orbit).
+war](13-military.md), and the batteries in [The space
+race](16-space.md#holding-earth-orbit).
 
 The section's Counterforce ratio row gives how many of an enemy's warheads each
 of yours destroys when it lands on their forces (see [Salvos and the Strike
@@ -340,35 +365,35 @@ or a host holds one. Military access doesn't extend it: to fly from another
 country's soil, base your weapons there. A large neighbor can be only partly in
 reach: its far provinces and its colonies are out of reach unless one of these
 rules covers them.
-Missile submarines at sea add every coastal state while you hold a
-coast of your own; without one they stay fielded and return to service when you
-regain a coast. A war goal
-between you and a country counts as being next to it, so a war can bring its
-states into reach; range matters most in peacetime crises and against your
-enemies' distant allies. No strike, salvo or answer can
-hit a state out of reach, a Leadership salvo needs the capital in reach, and a
-threat against a country with no state in reach is a bluff. The Forces
-section's Reach row counts the countries with a state in reach and lists them
-on hover; with ICBMs fielded it reads Every country. The Map Room's
+
+Missile submarines at sea add every coastal state while you hold a coast of
+your own; without one they stay fielded and return to service when you regain a
+coast.
+
+A war goal between you and a country counts as being next to it, so a war can
+bring its states into reach; range matters most in peacetime crises and against
+your enemies' distant allies. No strike, salvo or answer can hit a state out of
+reach, a Leadership salvo needs the capital in reach, and a threat against a
+country with no state in reach is a bluff.
+
+The Forces section's Reach row counts the countries with a state in reach and
+lists them on hover; with ICBMs fielded it reads Every country. The Map Room's
 [Nuclear Reach](01-introduction.md) map shows the same reach state by state,
 each leg in its own color, and a state's hover says why your bombers reach it.
-
-In a game saved before the delivery projects, every country that had
-researched Intercontinental Ballistic Missiles keeps its missiles as fielded,
-and every one with Advanced Submarine Technology and a coast keeps its
-submarines, from the first month. A country that gave its arsenal up keeps
-neither.
 
 A Nuclear Basing treaty article stations your weapons in another country. Your
 reach then extends from its states as from your own, and your arsenal covers it
 as a ready guarantor does in a crisis, with the right to answer a strike on it.
-An armed country next to the host loses 10 survivability against you. About one
-in three of your bomber crashes and silo explosions happens in the host, which
-then chooses to order your weapons out (ending the whole treaty that holds the
-article, with no penalty for breaking it even while it binds), to protest (−30 relations) or
-to say nothing (+10 relations, and −3 legitimacy fading over two and a half
-years). A country struck from a host next door may have no reach back to you,
-and then no answer at all. An AI country counts the article at no more than +10
+An armed country next to the host loses 10 survivability against you.
+
+About one in three of your bomber crashes and silo explosions happens in the
+host, which then chooses to order your weapons out (ending the whole treaty
+that holds the article, with no penalty for breaking it even while it binds),
+to protest (−30 relations) or to say nothing (+10 relations, and −3 legitimacy
+fading over two and a half years).
+
+A country struck from a host next door may have no reach back to you, and then
+no answer at all. An AI country counts the article at no more than +10
 acceptance, as host or as guest, so a deployment pays for little else in a
 treaty.
 
@@ -397,17 +422,20 @@ once every two years, and the first choice is free.
 
 Losing means a quarter of your land occupied, a quarter of your GDP in
 blockaded states, heavy pressure from the enemy side (occupation, blockade and
-recent battles together, at half the scale or more), or under 35% of battles won
-after five significant battles. A war goal on your states that nobody is
-advancing or contesting counts as a threat only while you are losing. Adopting Compellence or Warfighting costs infamy equal
-to a tenth of the [nuclear taboo](#what-the-nuclear-taboo-costs) (5 at a taboo of
-50) and 10 relations with every rival. Leaving No First Use is a **repudiation**: −20
+recent battles together, at half the scale or more), or under 35% of battles
+won after five significant battles. A war goal on your states that nobody is
+advancing or contesting counts as a threat only while you are losing.
+
+Adopting Compellence or Warfighting costs infamy equal to a tenth of the
+[nuclear taboo](#what-the-nuclear-taboo-costs) (5 at a taboo of 50) and 10
+relations with every rival. Leaving No First Use is a **repudiation**: −20
 credibility, +10 infamy, a ten-year Broken Nuclear Pledge modifier, and your
-restraint-minded interest groups disapprove. While the No-First-Strike Pledge
-amendment is on your laws (see [Amendments to the mod's
-laws](06-politics.md#amendments-to-the-mods-laws)), your doctrine is held at No
-First Use, and leaving it strikes the amendment. An AI country keeps the
-amendment unless a militarist government takes power, which may repeal it.
+restraint-minded interest groups disapprove.
+
+While the No-First-Strike Pledge amendment is on your laws (see [Amendments to
+the mod's laws](06-politics.md#amendments-to-the-mods-laws)), your doctrine is
+held at No First Use, and leaving it strikes the amendment. An AI country keeps
+the amendment unless a militarist government takes power, which may repeal it.
 
 A launch your government never ordered (Launch on Warning, a commander cut off
 from the capital, or Automatic Retaliation misreading an accident) breaks the
@@ -430,11 +458,11 @@ Readiness moves one step every two weeks toward the level you order.
 | High Alert | +10% strike success and +5 play maneuvers; strain builds every month, and with it accidents and false warnings |
 
 Higher readiness also makes your forces harder to catch in a first strike, so a
-crisis counts more of your [survivability](#survivability-reliability-and-crew-strain).
-The readiness options are a table: the deterrent's weekly upkeep and the
-survivability a crisis would count at each level. Each level's tooltip also
-gives how many of your warheads a full strike by your main rival would destroy
-at that level.
+crisis counts more of your
+[survivability](#survivability-reliability-and-crew-strain). The readiness
+options are a table: the deterrent's weekly upkeep and the survivability a
+crisis would count at each level. Each level's tooltip also gives how many of
+your warheads a full strike by your main rival would destroy at that level.
 
 Struck while Recessed, you can order the warheads mated; "Our Forces Are Ready"
 offers the answer when they reach Routine, if the war goes on. A stand-down
@@ -476,26 +504,28 @@ higher, against now.
 For an AI government, which sometimes gives the launch order on a false
 warning, Delegation with full safeguards is about as risky as Central
 Authorization with none, and makes it harder to coerce. Under Central
-Authorization your own country launches only when you give the order. Hardening is the slow, costly, safe way
-to the same end, and a faster launch authority saves less the more secure your
-forces are: against a full first strike at High Alert, Launch on Warning saves
-36 points of your force with bombers and Radar, 25 with silos as well, and
-about 13 with submarines too.
+Authorization your own country launches only when you give the order.
+
+Hardening is the slow, costly, safe way to the same end, and a faster launch
+authority saves less the more secure your forces are: against a full first
+strike at High Alert, Launch on Warning saves 36 points of your force with
+bombers and Radar, 25 with silos as well, and about 13 with submarines too.
 
 The Forces section's Chance of a halt row is the chance that someone in the
-chain halts a launch begun under delegation or launch on warning, or an accident
-that Automatic Retaliation reads as an attack. Under Central Authorization it
-reads "not delegated". It starts from 53 plus half your command reliability
-and rises by 25 points at peace with no crisis and by 10 in a Warning or
-Confrontation, since a sudden attack makes little sense then; an Acute crisis
-or a war gives no such benefit of the doubt. It also rises 20 when the
-suspected attacker's warheads are in storage and 10 while crisis talks are
-open, and falls 5 when the suspect is at High Alert and up to 10 when your own
-forces could not ride out a strike. Nothing makes it certain: it is at most 97%
-at peace, 92% in a Warning or Confrontation and 85% in an Acute crisis or a
-war. Automatic
-Retaliation never answers a retaliation, and answers a given attacker at most
-once in six months.
+chain halts a launch begun under delegation or launch on warning, or an
+accident that Automatic Retaliation reads as an attack. Under Central
+Authorization it reads "not delegated". It starts from 53 plus half your
+command reliability and rises by 25 points at peace with no crisis and by 10 in
+a Warning or Confrontation, since a sudden attack makes little sense then; an
+Acute crisis or a war gives no such benefit of the doubt.
+
+It also rises 20 when the suspected attacker's warheads are in storage and 10
+while crisis talks are open, and falls 5 when the suspect is at High Alert and
+up to 10 when your own forces could not ride out a strike.
+
+Nothing makes a halt certain: it is at most 97% at peace, 92% in a Warning or
+Confrontation and 85% in an Acute crisis or a war. Automatic Retaliation never
+answers a retaliation, and answers a given attacker at most once in six months.
 
 ### How interest groups judge your posture
 
@@ -503,15 +533,17 @@ The At Home section has a small table for each interest group with a view. It
 names the group and how it judges you (militarist, restraint, officers or
 business, some of them mild, hawkish or restrained); hover the word for what
 that view likes and dislikes. Then comes the approval your posture adds, and a
-row for each term behind it: Doctrine, Readiness, Launch authority, Crew strain,
-The arsenal itself, and Alerts and crises. Hover a row for what the group
-objects to or wants. A group's approval moves by at most 2 either way (1 for a
-mild view), so when its rows add up to more, a last row, Held to the cap, shows
-what was cut (Doctrine +2 and Readiness +1 give an approval of +2, with −1 held
-to the cap). The approval appears in the group's breakdown as Nuclear Posture:
-Enthusiastic (+2), Approving (+1), Uneasy (−1) or Opposed (−2). Opinions are
-reviewed monthly, and doctrine and readiness count only once a doctrine has
-stood for six months.
+row for each term behind it: Doctrine, Readiness, Launch authority, Crew
+strain, The arsenal itself, and Alerts and crises. Hover a row for what the
+group objects to or wants.
+
+A group's approval moves by at most 2 either way (1 for a mild view), so when
+its rows add up to more, a last row, Held to the cap, shows what was cut
+(Doctrine +2 and Readiness +1 give an approval of +2, with −1 held to the cap).
+The approval appears in the group's breakdown as Nuclear Posture: Enthusiastic
+(+2), Approving (+1), Uneasy (−1) or Opposed (−2). Opinions are reviewed
+monthly, and doctrine and readiness count only once a doctrine has stood for
+six months.
 
 | Group | Wants | Dislikes |
 |---|---|---|
@@ -552,13 +584,14 @@ else needs a Nuclear Guarantee treaty article, or to host your weapons under
 need an alliance, a defensive pact or a Guarantee Independence of the country,
 already in force or in the same treaty, or a shared power bloc, and more
 warheads than the world believes it has (none, if it has never tested). A
-guarantee already in force stays if these lapse. Either cover spares the country
-the war-support drain of facing a nuclear-armed enemy without the bomb, weighs
-your arsenal in any crisis against it, lets you open a crisis against any
-country at war with it or leading a diplomatic play against it (a conventional
-war or play is enough), and lets you retaliate for a strike on it under any
-doctrine. You are asked to answer when it is threatened or struck (see
-[Guarantors called in](#guarantors-called-in)).
+guarantee already in force stays if these lapse.
+
+Either cover spares the country the war-support drain of facing a nuclear-armed
+enemy without the bomb, weighs your arsenal in any crisis against it, lets you
+open a crisis against any country at war with it or leading a diplomatic play
+against it (a conventional war or play is enough), and lets you retaliate for a
+strike on it under any doctrine. You are asked to answer when it is threatened
+or struck (see [Guarantors called in](#guarantors-called-in)).
 
 Withdraw Nuclear Umbrella is a diplomatic action on a direct subject: +10
 liberty desire and −20 relations at once, then +0.1 liberty desire a week until
@@ -618,14 +651,17 @@ concede.
 Only conceding binds the target. Cutting its program's funding to zero, setting
 its own arsenal ceiling, standing its forces down, pulling a deployment back,
 ending an operation or tearing a battlestation site down without conceding
-doesn't end the crisis, because it could undo each of them a week later. A
-claim that disappears, struck down by the UN court or lost with the state, ends
-the crisis with no winner. The ten-year bars end if the two go to war. The AI
-threatens over forces next to it, claims and caught operations only against a
-rival, and over a battlestation only as a great power against a country it is
-hostile to; over any of the four only when nothing weightier divides you and its
-doctrine makes the threat more than a bluff. An AI won't concede forces next to
-you when that would end a treaty holding its alliance or defensive pact.
+doesn't end the crisis, because it could undo each of them a week later.
+
+A claim that disappears, struck down by the UN court or lost with the state,
+ends the crisis with no winner. The ten-year bars end if the two go to war.
+
+The AI threatens over forces next to it, claims and caught operations only
+against a rival, and over a battlestation only as a great power against a
+country it is hostile to; over any of the four only when nothing weightier
+divides you and its doctrine makes the threat more than a bluff. An AI won't
+concede forces next to you when that would end a treaty holding its alliance or
+defensive pact.
 
 When a program's ten-year freeze runs out, an alert at the top of the screen
 tells both sides, for up to six months. The country that was frozen sees a green
@@ -635,14 +671,16 @@ The country that forced the freeze sees a yellow one.
 ### Backing another country's demand
 
 A country already in a crisis can't be threatened by a second one, but a
-nuclear power can back the threat that was made. Press Back threat on the crisis's row
-in World Crises (or, when the threat is over a bomb, the option in "A Bomb
-Nearly Built"). You need warheads and a quarrel of your own with the target,
-one of the disputes in the table above, or a place against it in a war or a diplomatic
-play. You must not protect the target, rule it or answer to it, fight the
-issuer, or have a non-use pledge with the target. You can back one demand at a
-time, and a demand you have withdrawn from can't be backed again. The grayed
-button's tooltip says which of these fails.
+nuclear power can back the threat that was made. Press Back threat on the
+crisis's row in World Crises (or, when the threat is over a bomb, the option in
+"A Bomb Nearly Built"). You need warheads and a quarrel of your own with the
+target, one of the disputes in the table above, or a place against it in a war
+or a diplomatic play.
+
+You must not protect the target, rule it or answer to it, fight the issuer, or
+have a non-use pledge with the target. You can back one demand at a time, and a
+demand you have withdrawn from can't be backed again. The grayed button's
+tooltip says which of these fails.
 
 | | Effect |
 |---|---|
@@ -657,15 +695,18 @@ A backer is not a party to the crisis: it gets no deadline, no moves and no
 concession of its own, and its backing adds nothing to the danger. Backing ends
 at no cost if you lose your warheads, turn against the issuer, come to protect,
 rule or answer to the target, or pledge non-use toward it. The issuer and the
-target hear when you back the demand, the issuer when you withdraw, and you when
-your backing lapses or the crisis ends. An armed guarantor who stands by the
-target outweighs any number of backers, or matches them while its warheads are
-in storage. The AI backs the demands made of its rivals and of countries it is
-hostile to, and the demands of its allies, defensive-pact partners and bloc
-partners, while its relations with the target are below Cordial and with the
-issuer above Poor. It never backs a bluff or a demand on its own ally, and a
-cautious ruler stays out of an Acute crisis. It withdraws when a cautious
-ruler's crisis turns Acute, or when those relations cross Cordial or Poor.
+target hear when you back the demand, the issuer when you withdraw, and you
+when your backing lapses or the crisis ends.
+
+An armed guarantor who stands by the target outweighs any number of backers, or
+matches them while its warheads are in storage. The AI backs the demands made
+of its rivals and of countries it is hostile to, and the demands of its allies,
+defensive-pact partners and bloc partners, while its relations with the target
+are below Cordial and with the issuer above Poor.
+
+The AI never backs a bluff or a demand on its own ally, and a cautious ruler
+stays out of an Acute crisis. It withdraws when a cautious ruler's crisis turns
+Acute, or when those relations cross Cordial or Poor.
 
 ### Crisis stages, danger and pressure
 
@@ -683,7 +724,30 @@ us when you are the target), each a word over the figure. Pressure reads Firm
 below 50, Wavering from 50, Yielding from 70 and Breaking from 85.
 
 - Danger (0–100) rises with the stage, time, publicity, readiness, poor command reliability, counter-threats, exercises and a vulnerable force on either side (up to +10 at survivability 0), and falls with open talks. It is lower when the target has no arsenal and no armed protector. High danger makes incidents likelier.
-- Pressure on the target (0–100) is what makes an AI target concede. The issuer's credibility, the danger, a threat that can be carried out, the issuer's exercises and alerts, and other powers [backing the demand](#backing-another-countrys-demand) raise it. The target's ability to answer in kind (up to −25, for three warheads that would survive the issuer's whole arsenal) and an armed protector behind it lower it, as does a threat from an issuer the armed target could disarm first (up to −15), counting the issuer's warheads at the world's estimate and its forces as secure as its technology allows. So do the demands at stake: an annexation −30, a subjugation −20, each goal that takes a state or a subject −10 and each lesser goal −4, at most −40; the AI won't back with a nuclear threat a demand so large that it alone keeps an AI target from conceding. In a war, the goals the target would give up by conceding lower it too, on half that scale: an annexation −15, a subjugation −10, each goal that takes a state or a subject −5 and each lesser goal −2, at most −20, and half that while it is losing the war. The course of the war, the target ruler's temperament and the nuclear taboo shift it either way: up to +8 where the taboo is near 0 and threats are believed, down to −8 near 100 where nobody believes them, with the doubt halved for a public ultimatum. When first threatened, an AI target concedes only rarely below 40. Pressed again later, it never concedes below 50, does so about half the time from 70, and two times in three from 85.
+- Pressure on the target (0–100) is what makes an AI target concede. The issuer's credibility, the danger, a threat that can be carried out, the issuer's exercises and alerts, and other powers [backing the demand](#backing-another-countrys-demand) raise it.
+
+The target's ability to answer in kind (up to −25, for three warheads that
+would survive the issuer's whole arsenal) and an armed protector behind it
+lower it, as does a threat from an issuer the armed target could disarm first
+(up to −15), counting the issuer's warheads at the world's estimate and its
+forces as secure as its technology allows.
+
+The demands at stake lower the pressure too: an annexation −30, a subjugation
+−20, each goal that takes a state or a subject −10 and each lesser goal −4, at
+most −40; the AI won't back with a nuclear threat a demand so large that it
+alone keeps an AI target from conceding. In a war, the goals the target would
+give up by conceding lower it too, on half that scale: an annexation −15, a
+subjugation −10, each goal that takes a state or a subject −5 and each lesser
+goal −2, at most −20, and half that while it is losing the war.
+
+The course of the war, the target ruler's temperament and the nuclear taboo
+shift it either way: up to +8 where the taboo is near 0 and threats are
+believed, down to −8 near 100 where nobody believes them, with the doubt halved
+for a public ultimatum.
+
+When first threatened, an AI target concedes only rarely below 40. Pressed
+again later, it never concedes below 50, does so about half the time from 70,
+and two times in three from 85.
 
 Under the pressure's two parts that count warheads, its tooltip gives the
 warheads behind them. The target's that would survive the issuer's whole arsenal
@@ -723,11 +787,10 @@ Crisis section.
 At the deadline the issuer chooses: six more weeks (−3 credibility), hold firm
 (the crisis turns Acute, forces go to High Alert, six more weeks), offer a
 stand-down, offer a trade where one is open, let the deadline lapse (which
-counts as backing down), or, at war
-with the target and with every strike gate open, carry out the threat. A play
-under a public ultimatum that turns into a war brings "They Chose War": strike,
-fight conventionally (−10 credibility, militarists disapprove) or offer a
-stand-down.
+counts as backing down), or, at war with the target and with every strike gate
+open, carry out the threat. A play under a public ultimatum that turns into a
+war brings "They Chose War": strike, fight conventionally (−10 credibility,
+militarists disapprove) or offer a stand-down.
 
 ### Credibility, bluffs and crisis outcomes
 
@@ -759,10 +822,9 @@ A public bluff that ends in a climb-down or runs out its year costs 5 more
 credibility. The modifiers last five years. A crisis also ends when its war or
 play ends, when nuclear weapons are used between the two, when a treaty halts
 the program it is about, when the country on alert no longer holds warheads, or
-when no claim it is about is left.
-A non-use pledge from a stand-down blocks strikes on that partner until one side
-uses Repudiate Non-Use Pledge (−15 credibility, +5 infamy, −30 relations and a
-Broken Nuclear Pledge).
+when no claim it is about is left. A non-use pledge from a stand-down blocks
+strikes on that partner until one side uses Repudiate Non-Use Pledge (−15
+credibility, +5 infamy, −30 relations and a Broken Nuclear Pledge).
 
 ### Guarantors called in
 
@@ -806,14 +868,13 @@ Strike section of the journal entry.
 | Rules of War that forbid it | Humanitarian Regulations, Limited War | Limited War |
 
 A strike ordered through these actions or a crisis event also needs your
-doctrine to allow it, no non-use pledge with the target, and forces that are not
-Recessed. The law's tooltip lists its ban as Strategic Nuclear Strikes Forbidden
-or Tactical Nuclear Strikes Forbidden, and the ban lifts once you or a country
-you cover has been struck, or when an enemy's war goal would annex or subjugate
-you. Give the
-launch order, the government's answer to an unconfirmed early warning, passes
-the same tests; only launches nobody ordered skip them (see [Nuclear incidents
-and accidents](#nuclear-incidents-and-accidents)).
+doctrine to allow it, no non-use pledge with the target, and forces that are
+not Recessed. The law's tooltip lists its ban as Strategic Nuclear Strikes
+Forbidden or Tactical Nuclear Strikes Forbidden, and the ban lifts once you or
+a country you cover has been struck, or when an enemy's war goal would annex or
+subjugate you. Give the launch order, the government's answer to an unconfirmed
+early warning, passes the same tests; only launches nobody ordered skip them
+(see [Nuclear incidents and accidents](#nuclear-incidents-and-accidents)).
 
 ### What a nuclear strike does
 
@@ -822,63 +883,65 @@ and leaves Nuclear Strike Aftermath for two and a half years (decaying): −50%
 infrastructure, −3 standard of living, +25% mortality and −50% throughput. The
 victim loses 12.5 war support and 50 relations with you. A first use also costs
 you infamy equal to the [nuclear taboo](#what-the-nuclear-taboo-costs) and
-relations with every other country; an answer to a strike on you or on a country
-you cover costs neither. The action's confirmation, and a salvo's Launch Order,
-name the figures. A strike
-that fails costs 5 infamy.
+relations with every other country; an answer to a strike on you or on a
+country you cover costs neither. The action's confirmation, and a salvo's
+Launch Order, name the figures. A strike that fails costs 5 infamy.
 
-A strategic strike that lands also destroys part of the state's urban buildings:
-its industry, power plants, arts academies, tourism, ports, railways, highways,
-airports, networks, government administration and universities. Each loses the
-same share of its levels: half the state's metropolitan share
-([the urban pattern](08-states.md#the-urban-pattern-and-a-planned-capital)),
-from 5% in a state of market towns to 40% in a metropolis, or a quarter outside
-the Full Demographics setting. The strike action's confirmation gives the share. The struck
-country's government takes every level still standing in those buildings into
-state ownership, whoever held the shares before; foreign investors who held
-some are told, and a country under Laissez-Faire sells the buildings off again
-over time. Farms, mines, plantations, ranches, the urban center, financial
+A strategic strike that lands also destroys part of the state's urban
+buildings: its industry, power plants, arts academies, tourism, ports,
+railways, highways, airports, networks, government administration and
+universities. Each loses the same share of its levels: half the state's
+metropolitan share ([the urban
+pattern](08-states.md#the-urban-pattern-and-a-planned-capital)), from 5% in a
+state of market towns to 40% in a metropolis, or a quarter outside the Full
+Demographics setting.
+
+The strike action's confirmation gives the share. The struck country's
+government takes every level still standing in those buildings into state
+ownership, whoever held the shares before; foreign investors who held some are
+told, and a country under Laissez-Faire sells the buildings off again over
+time. Farms, mines, plantations, ranches, the urban center, financial
 districts, company headquarters and military buildings are spared. The strike's
 popup gives the levels destroyed and the levels taken over. A Forces salvo's
 warheads and a tactical strike destroy none of these buildings.
 
-Fallout from a strategic strike, a city strike or a Forces salvo's warhead alike,
-settles on every state bordering the struck one, whoever owns it: it kills 1% of
-the state's people and leaves Nuclear Fallout for a year (decaying): +5%
-mortality, −1 standard of living and −15% farm throughput. A country that owns
-one of those states and is neither you nor your target loses 15 relations with
-you. The smoke and dust also cool the whole world for a year or two, about a
-degree for every twenty cities at the peak, which costs every country through
-[Climate Dislocation](15-climate.md#the-climate-warming-modifier) while the Global Warming
-setting is on. A tactical strike spreads no fallout.
+Fallout from a strategic strike, a city strike or a Forces salvo's warhead
+alike, settles on every state bordering the struck one, whoever owns it: it
+kills 1% of the state's people and leaves Nuclear Fallout for a year
+(decaying): +5% mortality, −1 standard of living and −15% farm throughput. A
+country that owns one of those states and is neither you nor your target loses
+15 relations with you.
+
+The smoke and dust also cool the whole world for a year or two, about a degree
+for every twenty cities at the peak, which costs every country through [Climate
+Dislocation](15-climate.md#the-climate-warming-modifier) while the Global
+Warming setting is on. A tactical strike spreads no fallout.
 
 A tactical strike that lands kills half the soldiers and officers in the state
 and a few civilians, and stops unit training there for a while. As a first use
-it costs infamy equal to four tenths of the taboo, and relations with every other
-country; as an answer it costs neither. A tactical strike that fails costs no
-infamy.
-It halves every Naval Fortification and Military Base in the state, an odd level
-lost on a coin flip, so a level-1 site is destroyed half the time; what survives
-keeps its production methods. Barracks, conscription centers and the other naval
-buildings survive.
+it costs infamy equal to four tenths of the taboo, and relations with every
+other country; as an answer it costs neither. A tactical strike that fails
+costs no infamy. It halves every Naval Fortification and Military Base in the
+state, an odd level lost on a coin flip, so a level-1 site is destroyed half
+the time; what survives keeps its production methods. Barracks, conscription
+centers and the other naval buildings survive.
 
 Both sides get a notification of the result. Every use ends any crisis between
 the two countries. One that lands also speeds up the world's funded programs
-and knocks the nuclear taboo down. The United
-Nations records it against you, and after a first strike or a tactical strike
-its court may indict your ruler (see
-[Grounds for UN censure](10-united-nations.md#grounds-for-un-censure)).
+and knocks the nuclear taboo down. The United Nations records it against you,
+and after a first strike or a tactical strike its court may indict your ruler
+(see [Grounds for UN censure](10-united-nations.md#grounds-for-un-censure)).
 
 ### Salvos and the Strike section
 
 The Strike section appears below Nuclear Crisis while you hold warheads and are
 at war with a country your weapons [reach](#range-and-nuclear-basing), or in a
-[nuclear exchange before war](#a-nuclear-exchange-before-war) with it. Pick the target with the buttons
-beside its name, then a mission and the number of warheads (up to the warheads
-you hold, at most 25), and press Order. A Launch Order event asks you to confirm:
-Give the order fires the salvo, and Stand the crews down, its default, fires
-nothing. The order needs everything a single strike needs, and a command that is
-not cut off.
+[nuclear exchange before war](#a-nuclear-exchange-before-war) with it. Pick the
+target with the buttons beside its name, then a mission and the number of
+warheads (up to the warheads you hold, at most 25), and press Order. A Launch
+Order event asks you to confirm: Give the order fires the salvo, and Stand the
+crews down, its default, fires nothing. The order needs everything a single
+strike needs, and a command that is not cut off.
 
 | Mission | Aimed at | What each warhead that lands does |
 |---|---|---|
@@ -901,15 +964,16 @@ are ranges from the world's view of it (see [Survivability, reliability and crew
 strain](#survivability-reliability-and-crew-strain)).
 
 Each Forces warhead that lands destroys one of the enemy's warheads, or one and
-a half with ICBMs fielded or Precision Guided Munitions,
-and two with both. It can only reach the warheads the enemy's survivability
-leaves exposed. A share of those gets away first: a quarter under Conditional
-Delegation and 60% under Launch on Warning, each 5 points fewer per safeguards
-level. A fraction of a warhead is destroyed or not by chance. Under Launch on
-Warning up to three of the warheads that got away may answer at once, before
-your warheads land, if a launch is open to the enemy; the rest stay for its
-choice. A single warhead can't disarm a large arsenal, and a hardened one keeps
-most of its warheads whatever lands.
+a half with ICBMs fielded or Precision Guided Munitions, and two with both. It
+can only reach the warheads the enemy's survivability leaves exposed.
+
+A share of those gets away first: a quarter under Conditional Delegation and
+60% under Launch on Warning, each 5 points fewer per safeguards level. A
+fraction of a warhead is destroyed or not by chance. Under Launch on Warning up
+to three of the warheads that got away may answer at once, before your warheads
+land, if a launch is open to the enemy; the rest stay for its choice. A single
+warhead can't disarm a large arsenal, and a hardened one keeps most of its
+warheads whatever lands.
 
 Warheads that land on the command of a nuclear power under Central
 Authorization can cut it off: those on its capital, from any salvo, and every
@@ -929,15 +993,17 @@ twice as many land. Command Redundancy starts at 1 and adds:
 A power with 20 warheads, both technologies, survivability 50 and command
 reliability 72 has about 11: a full salvo of 25 cuts it off about 82% of the
 time, 15 warheads about half the time, and 10 never. One with 50 warheads at
-survivability 80, reliability 98 and three Command Center levels has
-about 24, and 25 warheads cut it off less than one time in ten. Sabotaging its
-communications first wears its reliability down. A country cut off can't order
-a launch, or change its launch authority, for two to four weeks. The salvo's event, "A Nuclear Salvo from …", offers "Our
-command is cut off" in place of absorbing the blow or answering it, and so does
-any strike that lands before command returns. Once the command is restored, a
+survivability 80, reliability 98 and three Command Center levels has about 24,
+and 25 warheads cut it off less than one time in ten. Sabotaging its
+communications first wears its reliability down.
+
+A country cut off can't order a launch, or change its launch authority, for two
+to four weeks. The salvo's event, "A Nuclear Salvo from …", offers "Our command
+is cut off" in place of absorbing the blow or answering it, and so does any
+strike that lands before command returns. Once the command is restored, a
 "Command Restored" event asks how to answer, if the war or exchange is still on
-and the victim did not accept a claim that the salvo was unauthorized. The other
-launch authorities can't be cut off.
+and the victim did not accept a claim that the salvo was unauthorized. The
+other launch authorities can't be cut off.
 
 However many warheads it fires, a salvo is one use of nuclear weapons, recorded
 once. Its record at the United Nations, its infamy, the world's loss of goodwill
@@ -949,41 +1015,49 @@ salvo was unauthorized counts every warhead that landed.
 ### Claiming a strike was unauthorized
 
 When a strategic first strike lands, the launcher may tell the victim that the
-launch was unauthorized. After a launch nobody ordered (Launch on Warning acting
-on a false warning, a cut-off commander, Automatic Retaliation misreading an
-accident), it says so, truthfully. Your own deliberate first strikes carry the
-same claim while Disavow our strikes is on, in the Nuclear Posture section. Its
-tooltip gives the chance your main rival would believe the claim after a single
-warhead (20 points less after a larger strike) and the price of a lie found out.
-The AI makes it falsely about one time in seven after a single warhead on a country
-believed armed, and after a salvo only when one warhead landed (twice as
-often under an aggressive ruler, less under an honorable or direct one, more
-under a ruthless one or a grifter, half as often once the taboo is 50).
+launch was unauthorized. After a launch nobody ordered (Launch on Warning
+acting on a false warning, a cut-off commander, Automatic Retaliation
+misreading an accident), it says so, truthfully. Your own deliberate first
+strikes carry the same claim while Disavow our strikes is on, in the Nuclear
+Posture section. Its tooltip gives the chance your main rival would believe the
+claim after a single warhead (20 points less after a larger strike) and the
+price of a lie found out.
+
+The AI makes the claim falsely about one time in seven after a single warhead
+on a country believed armed, and after a salvo only when one warhead landed
+(twice as often under an aggressive ruler, less under an honorable or direct
+one, more under a ruthless one or a grifter, half as often once the taboo is
+50).
 
 The struck country's event ("The Bomb Falls on …", or "A Nuclear Salvo from …")
 shows the claim, with a choice to accept it: hold back the answer and demand
-reparations, which the launcher may pay or
-refuse. The choice comes once a strike, and not while Automatic Retaliation has
-the answer in hand. Paying settles the strike, so the victim can't also open a
-crisis over it. An AI believes a claim more readily when relations are good and only
-one warhead landed, less from an opponent in an Acute crisis, and much less
-from a country already caught lying. Six to eighteen months later (sooner with
-a covert network in the launcher) the truth comes out. A lie exposed costs the
-launcher 20 credibility, infamy and 50 relations with the victim, and makes its
-next claim far harder to believe. A true claim the victim refused to believe
-lets it make amends.
+reparations, which the launcher may pay or refuse. The choice comes once a
+strike, and not while Automatic Retaliation has the answer in hand. Paying
+settles the strike, so the victim can't also open a crisis over it.
+
+An AI believes a claim more readily when relations are good and only one
+warhead landed, less from an opponent in an Acute crisis, and much less from a
+country already caught lying.
+
+Six to eighteen months later (sooner with a covert network in the launcher) the
+truth comes out. A lie exposed costs the launcher 20 credibility, infamy and 50
+relations with the victim, and makes its next claim far harder to believe. A
+true claim the victim refused to believe lets it make amends.
 
 ### Retaliation and Automatic Retaliation
 
-The victim of a strategic strike gets "The Bomb Falls on …" with its answer: condemn
-the attack, retaliate with one warhead, or launch a full retaliation of three if
-it holds more than two. Retaliation costs no infamy, counts for less with the
-United Nations than a first strike, knocks the nuclear taboo down half as far,
-and the attacker may answer it in turn. A Nuclear Weapon Industrial Strike you
-order in answer to one on you or on a country you cover counts the same way: no
-infamy, and retaliation for the taboo and the United Nations. A Tactical Nuclear
-Strike in answer costs no infamy and counts as an answer for the taboo, but the
-United Nations records it as it does any tactical strike.
+The victim of a strategic strike gets "The Bomb Falls on …" with its answer:
+condemn the attack, retaliate with one warhead, or launch a full retaliation of
+three if it holds more than two. Retaliation costs no infamy, counts for less
+with the United Nations than a first strike, knocks the nuclear taboo down half
+as far, and the attacker may answer it in turn.
+
+A Nuclear Weapon Industrial Strike you order in answer to one on you or on a
+country you cover counts the same way: no infamy, and retaliation for the taboo
+and the United Nations. A Tactical Nuclear Strike in answer costs no infamy and
+counts as an answer for the taboo, but the United Nations records it as it does
+any tactical strike.
+
 Under Automatic Retaliation the answer is made for you; while Recessed you can
 only mate the warheads and answer when they are ready.
 
@@ -1006,12 +1080,15 @@ adds 0.5% at danger 25–49, 3.5% at 50–74 and 8.5% at 75–100, before the sa
 modifiers. A war with an enemy believed armed adds the same as danger 50–74, or
 as 75–100 when either side holds goals on the other's incorporated states, is
 losing, or has been struck; alongside a crisis the higher applies. Heightened
-takes six tenths of that addition and Routine one quarter. This crisis exposure
-only ever produces a misreading (a false warning, a mistaken exercise or a
-commander cut off), never a weapons accident, so it needs one of those to be
-possible: none is at Recessed, and at Routine only a cut-off commander under
-delegation or launch on warning is. In a war outside a crisis, a false warning
-that your government had to decide on is followed by ten weeks without another.
+takes six tenths of that addition and Routine one quarter.
+
+This crisis exposure only ever produces a misreading (a false warning, a
+mistaken exercise or a commander cut off), never a weapons accident, so it
+needs one of those to be possible: none is at Recessed, and at Routine only a
+cut-off commander under delegation or launch on warning is. In a war outside a
+crisis, a false warning that your government had to decide on is followed by
+ten weeks without another.
+
 Meaningful exposure is capped at 35% per country per week. The Nuclear Posture
 section's incident exposure reads Extreme in a dangerous crisis. Two High Alert
 countries at danger 75 or higher, with reliability 60, no strain and
@@ -1049,44 +1126,49 @@ When the government decides on a false warning, Give the launch order needs a
 war with the suspected attacker or an Acute crisis against it, and every test
 for a deliberate strike except the doctrine, which only No First Use blocks. If
 the warning was false, the launch is a first use, unless the suspect has
-already struck you: then it counts as an answer. The event gives how many of
-your warheads would survive to answer if the strike is real and you hold, and
-what a launch costs if the warning is false: a first strike's infamy and
-relations, and 30 credibility and 10 infamy more under No First Use, or, against
-a country that has struck you, that it costs neither. Central Authorization cannot
-launch without this decision. Launch on Warning and
-isolated delegated commanders can fire without it, including at peace.
+already struck you: then it counts as an answer.
+
+The event gives how many of your warheads would survive to answer if the strike
+is real and you hold, and what a launch costs if the warning is false: a first
+strike's infamy and relations, and 30 credibility and 10 infamy more under No
+First Use, or, against a country that has struck you, that it costs neither.
+
+Central Authorization cannot launch without this decision. Launch on Warning
+and isolated delegated commanders can fire without it, including at peace.
 Automatic Retaliation can misread a bomber crash or silo explosion as an attack
-during war, an Acute crisis or High Alert against a plausible attacker.
-Nothing launches from Recessed.
+during war, an Acute crisis or High Alert against a plausible attacker. Nothing
+launches from Recessed.
 
 ### A nuclear exchange before war
 
 A mistaken launch can strike a country you are at peace with. The victim can
 answer with nuclear weapons under any doctrine, including No First Use, while
-that exchange remains open. This permission belongs to the two countries in
-the exchange; it does not open ordinary peacetime strike actions. The normal
+that exchange remains open. This permission belongs to the two countries in the
+exchange; it does not open ordinary peacetime strike actions. The normal
 stockpile, disarmament, pledge and assembled-force requirements still apply to
-an ordered response. An unauthorized first use breaches your pledges and pays
-the usual consequences, but it does not end No First Use or strike the
-No-First-Strike Pledge amendment: your government never chose to. It decides
-afterwards (see [Nuclear doctrine](#nuclear-doctrine)).
+an ordered response.
+
+An unauthorized first use breaches your pledges and pays the usual
+consequences, but it does not end No First Use or strike the No-First-Strike
+Pledge amendment: your government never chose to. It decides afterwards (see
+[Nuclear doctrine](#nuclear-doctrine)).
 
 While the exchange is open, a red Nuclear Exchange Under Way alert at the top
 of the screen names the other country, on both sides. After at least seven days
 without another launch, the next weekly review asks the government that
 launched first what it will offer. Full terms are reparations, launch authority
 returned to Central Authorization and a loss of prestige; the other choices are
-a plain stand-down and war. The struck country then answers the offer. If it
-accepts, the exchange ends without a conventional war, a five-year truce binds
-the two countries, and any terms are carried out. If either refuses, a
-conventional war starts, with the refusing country as initiator, and either
-side may still answer the strike with nuclear weapons until the war is under
-way. If no war has begun two weeks after the refusal, the exchange ends and
-both governments are told. Another launch cancels any offer and starts the
-quiet period again. An old offer cannot settle a renewed exchange. A recalled
-order is now a fallback for an invalid launch context, rather than the
-automatic result of being at peace.
+a plain stand-down and war.
+
+The struck country then answers the offer. If it accepts, the exchange ends
+without a conventional war, a five-year truce binds the two countries, and any
+terms are carried out. If either refuses, a conventional war starts, with the
+refusing country as initiator, and either side may still answer the strike with
+nuclear weapons until the war is under way. If no war has begun two weeks after
+the refusal, the exchange ends and both governments are told.
+
+Another launch cancels any offer and starts the quiet period again. An old
+offer cannot settle a renewed exchange.
 
 An AI government that launched by mistake usually offers at least a stand-down,
 and is readier to offer full terms after striking several states. One that was
@@ -1113,18 +1195,22 @@ authorizes it only where it would order any other first strike.
 
 Warheads outlive the government that built them. When an armed country is
 annexed by war, diplomacy or a formable nation, its arsenal passes to whoever
-holds the most populous state in its old capital's region, and a human recipient
-gets "The Arsenal Changes Hands". Every such transfer loses some warheads on the
-way: 7% with no safeguards, 2 points less per safeguards level (1% at level 3).
-Conditional Delegation or Launch on Warning adds 3 points, and the loss doubles
-if the holder was at war. **Secured custody** halves the loss. You have it while
-a foreign custodian helps you in a civil war, for twenty years after opening
-your depots to inspectors over a stolen warhead, while a Nuclear Security
-Assistance article is in force, or as a party to the United Nations' Convention
-on the Physical Protection of Nuclear Material. Missing warheads become [loose
-warheads](#loose-warheads). Warheads that change hands, or that rebels seize,
-arrive without missiles or submarines: the new holder delivers them with its
-own fielded legs, or by bomber.
+holds the most populous state in its old capital's region, and a human
+recipient gets "The Arsenal Changes Hands". Every such transfer loses some
+warheads on the way: 7% with no safeguards, 2 points less per safeguards level
+(1% at level 3). Conditional Delegation or Launch on Warning adds 3 points, and
+the loss doubles if the holder was at war.
+
+**Secured custody** halves the loss. You have it while a foreign custodian
+helps you in a civil war, for twenty years after opening your depots to
+inspectors over a stolen warhead, while a Nuclear Security Assistance article
+is in force, or as a party to the United Nations' Convention on the Physical
+Protection of Nuclear Material. Missing warheads become [loose
+warheads](#loose-warheads).
+
+Warheads that change hands, or that rebels seize, arrive without missiles or
+submarines: the new holder delivers them with its own fielded legs, or by
+bomber.
 
 ### Who Holds the Button?
 
@@ -1141,21 +1227,20 @@ radicals that your speech and policing laws shrink or enlarge.
 
 ### When a revolution wins or loses
 
-A winning revolution takes the state's arsenal, less the warheads lost, as a new
-regime: it keeps the old doctrine, investments, warhead progress, fielded
-legs and project progress, restarts at
-50 credibility, and is not bound by the old government's pledges. If the
-government wins, the rebels' warheads come back. A winning secession keeps what
-it seized; a crushed one returns it.
+A winning revolution takes the state's arsenal, less the warheads lost, as a
+new regime: it keeps the old doctrine, investments, warhead progress, fielded
+legs and project progress, restarts at 50 credibility, and is not bound by the
+old government's pledges. If the government wins, the rebels' warheads come
+back. A winning secession keeps what it seized; a crushed one returns it.
 
 ### Deny Them the Bomb
 
 A government losing a revolution while armed (by the test above: occupied,
-blockaded or beaten in battle) is asked once per civil war, "Deny Them the Bomb". Taking the
-warheads apart in haste loses some on the way; an accepted foreign custodian can
-take them apart with none lost; or you keep them, and a winning revolution
-inherits them. A secession never asks this, because its winner does not take the
-government's arsenal.
+blockaded or beaten in battle) is asked once per civil war, "Deny Them the
+Bomb". Taking the warheads apart in haste loses some on the way; an accepted
+foreign custodian can take them apart with none lost; or you keep them, and a
+winning revolution inherits them. A secession never asks this, because its
+winner does not take the government's arsenal.
 
 ### Foreign powers and a divided arsenal
 
@@ -1185,14 +1270,16 @@ counts those from your arsenal.
 
 Once warheads are loose, a plot can come up in the yearly terror events of a
 country with the Terrorism and Antiterrorism technology and at least 10%
-radicals, a war, or a movement at 50% activism or more. It is real with a
-20% chance per loose warhead in the world (at most 80%), using another country's
+radicals, a war, or a movement at 50% activism or more. It is real with a 20%
+chance per loose warhead in the world (at most 80%), using another country's
 lost warheads. Your security services seize it first with a 10% chance, plus 5%
-per Ministry of Intelligence and Security level and 15% with the Nuclear Weapons
-technology (at most 75%). Otherwise it destroys a city in one of your populous
-states, as a strategic strike does, though it destroys between a tenth and all
-of the share of buildings a missile's warhead would. Once a device surfaces
-anywhere, no other can for a year.
+per Ministry of Intelligence and Security level and 15% with the Nuclear
+Weapons technology (at most 75%).
+
+Otherwise it destroys a city in one of your populous states, as a strategic
+strike does, though it destroys between a tenth and all of the share of
+buildings a missile's warhead would. Once a device surfaces anywhere, no other
+can for a year.
 
 With the Private Actors rule on, a plot needs someone to carry it: an Armed
 Vanguard organization or an Armed Criminal Network in the country struck. A
@@ -1335,14 +1422,16 @@ you launch. The taboo also moves the pressure a threat puts on its target (see
 A first use knocks the taboo down at once, but it doesn't make your next one
 cheaper. It makes you a **taboo-breaker** for a year: your first uses cost the
 infamy and relations of the taboo as it stood before your first one, or of
-today's taboo if that is higher. Each further first use starts the year again. A
-salvo counts as one use, so several warheads fired together still cost less than
-the same warheads launched one at a time (see [Salvos and the Strike
-section](#salvos-and-the-strike-section)). While the taboo you are judged by is
-above today's, a Taboo-breaker row in the taboo section shows it and the days
-left, and a strike's confirmation names it. An answer to a strike neither makes
-you a taboo-breaker nor extends the year. Other countries pay the taboo they
-find, so a country that strikes after you pays the lower figure.
+today's taboo if that is higher. Each further first use starts the year again.
+A salvo counts as one use, so several warheads fired together still cost less
+than the same warheads launched one at a time (see [Salvos and the Strike
+section](#salvos-and-the-strike-section)).
+
+While the taboo you are judged by is above today's, a Taboo-breaker row in the
+taboo section shows it and the days left, and a strike's confirmation names it.
+An answer to a strike neither makes you a taboo-breaker nor extends the year.
+Other countries pay the taboo they find, so a country that strikes after you
+pays the lower figure.
 
 Above a taboo of 40, holding warheads is a burden in itself. Your burden, a
 percentage the Burden of our arsenal row shows on hover, grows with the taboo,
@@ -1361,49 +1450,57 @@ ceiling stepper, Lift the arsenal ceiling with its Lift button, Dismantle the
 arsenal with Begin, and Halt the dismantling with Halt.
 
 The **arsenal ceiling** is the most warheads you will hold. The minus button
-sets one below your stock, or lowers the one you have, by 1 warhead up to 10, by
-5 up to 50 and by 25 above that, and the plus button raises it by the same
+sets one below your stock, or lowers the one you have, by 1 warhead up to 10,
+by 5 up to 50 and by 25 above that, and the plus button raises it by the same
 steps. Each button's tooltip gives the burden of the bomb and the weekly upkeep
-at the new ceiling, against now. It goes no lower than 1; below that you dismantle. Warheads above the
-ceiling are taken apart, a tenth of the excess a month and at least one, and
-each strengthens the taboo a little. While you hold at least as many warheads as
-the ceiling, Program Held stops your program: funding goes to zero and can't
-be raised, and the overview's program icon reads At Ceiling ("Development is
-held at our arsenal ceiling." on hover). Raising the ceiling above your stock,
-or lifting it, costs nothing and releases the program at once, unless a treaty's
-ceiling still holds you.
+at the new ceiling, against now. It goes no lower than 1; below that you
+dismantle.
+
+Warheads above the ceiling are taken apart, a tenth of the excess a month and
+at least one, and each strengthens the taboo a little.
+
+While you hold at least as many warheads as the ceiling, Program Held stops
+your program: funding goes to zero and can't be raised, and the overview's
+program icon reads At Ceiling ("Development is held at our arsenal ceiling." on
+hover). Raising the ceiling above your stock, or lifting it, costs nothing and
+releases the program at once, unless a treaty's ceiling still holds you.
 
 Dismantle the Arsenal needs warheads, peace, no nuclear crisis and no civil
 war. It takes 12 months, one more for every 10 warheads above 20, and at most
-36. The warheads go at an even pace over that time.
-Until it ends, your readiness is ordered down to Recessed and can't be raised,
-and the program is held. Recessed forces can't launch, so once there you can't
-answer a strike. A war doesn't stop the dismantling; a civil war of your own
-pauses it, and it resumes where it left off once every such war is over. Halt
-the dismantling at any time: what is taken apart stays gone, your credibility
-falls by 10 and the taboo weakens. If the arsenal goes another way meanwhile (a
-disarmament treaty, or taking the warheads apart in a civil war), the
-dismantling ends without its rewards.
+36 months in all. The warheads go at an even pace over that time. Until it
+ends, your readiness is ordered down to Recessed and can't be raised, and the
+program is held. Recessed forces can't launch, so once there you can't answer a
+strike.
 
-When the last warhead goes, your missiles and submarines go with it, along
-with any project's progress, and "The Last Warhead" fires. Its option gives The Bomb
+A war doesn't stop the dismantling; a civil war of your own pauses it, and it
+resumes where it left off once every such war is over. Halt the dismantling at
+any time: what is taken apart stays gone, your credibility falls by 10 and the
+taboo weakens. If the arsenal goes another way meanwhile (a disarmament treaty,
+or taking the warheads apart in a civil war), the dismantling ends without its
+rewards.
+
+When the last warhead goes, your missiles and submarines go with it, along with
+any project's progress, and "The Last Warhead" fires. Its option gives The Bomb
 Renounced, a prestige bonus of up to +20% in proportion to the taboo (+10% at
-50) that fades over 20 years, and raises relations with every country by a fifth
-of the taboo (+10 at 50). Restraint-minded interest groups approve and hawks
-disapprove. You lose Nuclear Power and take Renounced the Bomb: you count as a
-disarmed country, so no program can run, and the overview's program icon reads
-Renounced ("We gave up the bomb of our own accord." on hover). Only Dismantle
-the Arsenal brings these rewards and Renounced the Bomb; every path counts
-toward the taboo.
+50) that fades over 20 years, and raises relations with every country by a
+fifth of the taboo (+10 at 50). Restraint-minded interest groups approve and
+hawks disapprove.
 
-Resume the Nuclear Program is a decision you can take while you hold
-Renounced the Bomb. It ends the renunciation and The Bomb Renounced, and costs
-infamy of a tenth of the taboo and relations with every country of a fifth of
-it. It gives back no warheads and no missiles or submarines. A great power, a major power with Intercontinental
-Ballistic Missiles or a country receiving Nuclear Program Aid can then run a
-program again; a country without the rank for one is warned that resuming only
-ends its renunciation. Once any country that gave up an arsenal, by whatever
-path, holds a warhead again, the taboo books a breakout against it.
+You lose Nuclear Power and take Renounced the Bomb: you count as a disarmed
+country, so no program can run, and the overview's program icon reads Renounced
+("We gave up the bomb of our own accord." on hover). Only Dismantle the Arsenal
+brings these rewards and Renounced the Bomb; every path counts toward the
+taboo.
+
+Resume the Nuclear Program is a decision you can take while you hold Renounced
+the Bomb. It ends the renunciation and The Bomb Renounced, and costs infamy of
+a tenth of the taboo and relations with every country of a fifth of it. It
+gives back no warheads and no missiles or submarines. A great power, a major
+power with Intercontinental Ballistic Missiles or a country receiving Nuclear
+Program Aid can then run a program again; a country without the rank for one is
+warned that resuming only ends its renunciation. Once any country that gave up
+an arsenal, by whatever path, holds a warhead again, the taboo books a breakout
+against it.
 
 ### The Nuclear Arms Limitation treaty
 
@@ -1417,14 +1514,16 @@ larger of the two arsenals (at least 5). While the treaty is in force:
 - Each country it binds adds to the taboo's Restraint part, once however many such treaties it has, weighted by rank.
 
 Leaving costs nothing directly, but it weakens the taboo. When a treaty ends,
-whoever ends it, or is renegotiated to a higher ceiling, each party whose lowest
-treaty ceiling rises or disappears is booked a walk-out. No walk-out is booked
-while another such treaty holds the party to the same ceiling or a lower one,
-or when the partner no longer exists. Your own arsenal ceiling never covers a
-walk-out. An AI party accepts more readily as the taboo rises above 50 and as
-its arsenal burdens it, is very reluctant under a militarist government, and
-resists a ceiling that stops it building the arsenal it wants or cuts it deeper
-than the other party.
+whoever ends it, or is renegotiated to a higher ceiling, each party whose
+lowest treaty ceiling rises or disappears is booked a walk-out. No walk-out is
+booked while another such treaty holds the party to the same ceiling or a lower
+one, or when the partner no longer exists. Your own arsenal ceiling never
+covers a walk-out.
+
+An AI party accepts more readily as the taboo rises above 50 and as its arsenal
+burdens it, is very reluctant under a militarist government, and resists a
+ceiling that stops it building the arsenal it wants or cuts it deeper than the
+other party.
 
 ### The United Nations and the taboo
 
@@ -1439,12 +1538,13 @@ in force, a member without warheads can table the Treaty on the Prohibition of
 Nuclear Weapons. A party that holds warheads is held to an arsenal ceiling: the
 warheads it had in its first month as a party, a fifth fewer every five years,
 none after 25. The schedule stops while the UN is Moribund. Warheads above it
-are taken apart, each one raising the taboo, and the Nuclear Weapons entry reads
-"Held to N by the UN ban". A party without warheads may build none. An armed
-member is bound only by its own ballot: one that cast none, or joins the UN
-later, is not bound, and leaving the UN while bound
-counts as walking out of an arms-control treaty. Nuclear powers vote against it
-and refuse to ratify it.
+are taken apart, each one raising the taboo, and the Nuclear Weapons entry
+reads "Held to N by the UN ban". A party without warheads may build none.
+
+An armed member is bound only by its own ballot: one that cast none, or joins
+the UN later, is not bound, and leaving the UN while bound counts as walking
+out of an arms-control treaty. Nuclear powers vote against it and refuse to
+ratify it.
 
 When the docket takes up a nuclear strike, its appeal can table a condemnation
 even while the condemnation topic is on its five-year cooldown, provided the
@@ -1516,15 +1616,141 @@ strike first again, and how often to threaten, by the taboo it is judged by as
 a [taboo-breaker](#what-the-nuclear-taboo-costs), so its own use doesn't loosen
 its restraint.
 
-- It funds its program toward a target stockpile that grows with rank, innovation, war and a rival that seems to hold more, and shrinks as the taboo rises: about a third larger at 0 than at 40, and half the size at 100. A war and a rival that seems bigger can carry it past that target, but never past twice it (at most 50 warheads): there it stops funding warheads until its arsenal falls below, but keeps funding a project. From a taboo of 70, an AI at peace that faces no plausible attacker is far slower to fund a program.
-- From its first device it chooses what its funding builds at each posture review. It builds range first when its bombers reach none of the countries it must deter (its rivals, war enemies, crisis opponent and armed antagonistic countries), and warheads while it holds fewer than half the stockpile it wants, unless an arsenal ceiling holds its warheads, when it builds delivery instead. It goes to sea when fewer than three of its warheads would survive its main rival or that rival's precision weapons threaten its silos, and builds range when some of those countries are out of bomber reach. Range is submarines when every such country out of reach has a coast and submarines are open to it, otherwise ICBMs. An AI whose enemies are all within bomber reach builds warheads.
-- It reviews its posture every six months and when a crisis opens. Most AIs keep Existential Deterrence; cautious rulers and democracies lean to No First Use, and militarist regimes (fascist, or with a jingoist ruler or a powerful Armed Forces in government) to Compellence or Warfighting. Above a taboo of 50, No First Use gains favor; below 30, Compellence and Warfighting tempt any ruler who is not cautious; from 70 they, and Flexible First Use, lose favor.
-- It sets its safeguards from one level: one more for a cautious ruler, a restraint-minded government and Delegation or Launch on Warning, one less for a militarist regime or Warfighting and in a budget deficit. It moves to Automatic Retaliation, Launch on Warning (if militarist) or Delegation only when fewer than three of its warheads would survive its main rival and hardening could not change that, and back to Central once that passes.
-- It goes to High Alert in a war with an armed enemy, and in an Acute crisis when its armed opponent is at Heightened or higher or fewer than three of its warheads would survive short of High Alert; otherwise to Heightened in any war or Confrontation, and to Recessed only at peace with nothing to deter and nobody to protect, and then only under a cautious ruler, No First Use or a default.
-- It strikes first only when its doctrine allows and its survival is at stake, or when it is losing (Flexible), was defied (Compellence) or is at war (Warfighting) against an enemy with no arsenal and no armed protector. Its survival is at stake when an enemy means to annex or subjugate it and is not losing the war to it. An aggressive ruler losing under Flexible First Use strikes whether or not the enemy can answer; a cautious one strikes first only for survival, unless the taboo is below 30. From a taboo of 30, it strikes an enemy that could answer, with its own arsenal or an armed protector's, first only to destroy that arsenal, which only a fledgling one of a warhead or two allows, or when it is losing a war for its survival, and then a tenth as readily; a tactical strike or a crisis threat carried out never destroys an arsenal, so it takes those only as that last resort. From a taboo of 70, any AI strikes first only when its survival is at stake, whatever its doctrine. The lower the taboo, the more readily it takes a strike it is allowed, and that includes carrying out a crisis threat: under Warfighting below a taboo of 25 it does so about twice as readily. It is a fifth as likely to carry out a threat against an insurgency, a revolutionary or secessionist state. It keeps a warhead in reserve unless its survival is at stake, waits six months between first uses, and strikes its own rebels only with 40% of its land occupied under Outlawed Dissent or a Secret Police. None of this holds back retaliation.
-- When it strikes, it may fire a salvo instead of one warhead. It aims at the capital of an enemy under Central Authorization when its spare warheads, times the chance each lands there, outnumber the enemy's redundancy as the world sees it (its warheads at the world's estimate, its survivability as high as its technology allows); at the forces of an enemy believed armed under Flexible First Use, Compellence or Warfighting, or under any doctrine when it strikes only to destroy the enemy's arsenal; and otherwise at one city. It keeps a third of its warheads, at least one, in reserve. A Forces salvo is sized to destroy the arsenal the world believes the enemy holds, with more warheads when it strikes only to destroy it, so that those expected to get through cover it; a Leadership salvo to land twice the enemy's redundancy on its command.
-- It warns countries that threaten a protégé or its survival, and countries that struck it or a country it covers outside a war, and a great power warns a rival that is building a bomb. Coercive warnings need a hawkish doctrine or regime and a target that can't answer. It never makes a public bluff. The lower the taboo, the more often it threatens: about twice as often at 0 as at 35, and a third as often at 100, except in defense of a country it covers, its survival or its core territory, or over a nuclear strike. From a taboo of 70 it issues a public ultimatum only in defense of a country it covers, its survival or its core territory, and otherwise warns privately.
-- At each posture review it also weighs its arsenal. While its arsenal burdens it and it holds more than half again the stockpile it wants, it sets a ceiling at what it wants; it lifts that ceiling once it wants more, and in a war lifts any ceiling below what it wants. When the burden reaches 30% or the taboo 70, it may begin dismantling, a one-in-five chance each review, provided it is at peace, outside any nuclear crisis or civil war, faces no plausible attacker, has neither a militarist government nor an aggressive ruler, and is covered by a guarantee or umbrella or is not a great power. It halts a dismantling only when an armed enemy at war with it means to annex or subjugate it and is not losing the war to it. A renouncer takes Resume the Nuclear Program only with the standing to run a program, below a taboo of 50, and when an armed country is at war with it or is a rival antagonistic toward it.
-- An armed AI proposes Nuclear Arms Limitation when the taboo is 50 or more or its arsenal burdens it, at a ceiling of three quarters of the larger arsenal.
-- It usually declines to answer for a protégé that struck first, never withdraws a nuclear umbrella, and demands disarmament or a program freeze from rivals and hostile countries. It makes either demand, in a treaty or as a war goal in a diplomatic play, only of a country with something to stop: a program, the rank of a major power or higher, or, for disarmament, an arsenal the world knows of. It presses hardest against a known arsenal or a program being funded. It accepts a Nuclear Disarmament demand more readily when the taboo is above 50 or its own arsenal burdens it.
-- It offers Nuclear Program Aid only to a country that has researched the Nuclear Weapons technology.
+### How the AI builds its arsenal
+
+The AI funds its program toward a target stockpile that grows with rank,
+innovation, war and a rival that seems to hold more, and shrinks as the taboo
+rises: about a third larger at 0 than at 40, and half the size at 100.
+
+A war and a rival that seems bigger can carry it past that target, but never
+past twice it (at most 50 warheads): there it stops funding warheads until its
+arsenal falls below, but keeps funding a project. From a taboo of 70, an AI at
+peace that faces no plausible attacker is far slower to fund a program.
+
+From its first device the AI chooses what its funding builds at each posture
+review. It builds range first when its bombers reach none of the countries it
+must deter (its rivals, war enemies, crisis opponent and armed antagonistic
+countries), and warheads while it holds fewer than half the stockpile it wants,
+unless an arsenal ceiling holds its warheads, when it builds delivery instead.
+
+The AI goes to sea when fewer than three of its warheads would survive its main
+rival or that rival's precision weapons threaten its silos, and builds range
+when some of those countries are out of bomber reach. Range is submarines when
+every such country out of reach has a coast and submarines are open to it,
+otherwise ICBMs. An AI whose enemies are all within bomber reach builds
+warheads.
+
+### How the AI sets its posture
+
+The AI reviews its posture every six months and when a crisis opens. Most AIs
+keep Existential Deterrence; cautious rulers and democracies lean to No First
+Use, and militarist regimes (fascist, or with a jingoist ruler or a powerful
+Armed Forces in government) to Compellence or Warfighting.
+
+Above a taboo of 50, No First Use gains favor; below 30, Compellence and
+Warfighting tempt any ruler who is not cautious; from 70 they, and Flexible
+First Use, lose favor.
+
+The AI sets its safeguards from one level: one more for a cautious ruler, a
+restraint-minded government and Delegation or Launch on Warning, one less for a
+militarist regime or Warfighting and in a budget deficit.
+
+The AI moves to Automatic Retaliation, Launch on Warning (if militarist) or
+Delegation only when fewer than three of its warheads would survive its main
+rival and hardening could not change that, and back to Central once that
+passes.
+
+The AI goes to High Alert in a war with an armed enemy, and in an Acute crisis
+when its armed opponent is at Heightened or higher or fewer than three of its
+warheads would survive short of High Alert; otherwise to Heightened in any war
+or Confrontation, and to Recessed only at peace with nothing to deter and
+nobody to protect, and then only under a cautious ruler, No First Use or a
+default.
+
+### When the AI strikes
+
+The AI strikes first only when its doctrine allows and its survival is at
+stake, or when it is losing (Flexible), was defied (Compellence) or is at war
+(Warfighting) against an enemy with no arsenal and no armed protector. Its
+survival is at stake when an enemy means to annex or subjugate it and is not
+losing the war to it. An aggressive ruler losing under Flexible First Use
+strikes whether or not the enemy can answer; a cautious one strikes first only
+for survival, unless the taboo is below 30.
+
+From a taboo of 30, the AI strikes an enemy that could answer, with its own
+arsenal or an armed protector's, first only to destroy that arsenal, which only
+a fledgling one of a warhead or two allows, or when it is losing a war for its
+survival, and then a tenth as readily; a tactical strike or a crisis threat
+carried out never destroys an arsenal, so it takes those only as that last
+resort. From a taboo of 70, any AI strikes first only when its survival is at
+stake, whatever its doctrine.
+
+The lower the taboo, the more readily the AI takes a strike it is allowed, and
+that includes carrying out a crisis threat: under Warfighting below a taboo of
+25 it does so about twice as readily. It is a fifth as likely to carry out a
+threat against an insurgency, a revolutionary or secessionist state.
+
+The AI keeps a warhead in reserve unless its survival is at stake, waits six
+months between first uses, and strikes its own rebels only with 40% of its land
+occupied under Outlawed Dissent or a Secret Police. None of this holds back
+retaliation.
+
+When the AI strikes, it may fire a salvo instead of one warhead. It aims at the
+capital of an enemy under Central Authorization when its spare warheads, times
+the chance each lands there, outnumber the enemy's redundancy as the world sees
+it (its warheads at the world's estimate, its survivability as high as its
+technology allows); at the forces of an enemy believed armed under Flexible
+First Use, Compellence or Warfighting, or under any doctrine when it strikes
+only to destroy the enemy's arsenal; and otherwise at one city.
+
+The AI keeps a third of its warheads, at least one, in reserve. A Forces salvo
+is sized to destroy the arsenal the world believes the enemy holds, with more
+warheads when it strikes only to destroy it, so that those expected to get
+through cover it; a Leadership salvo to land twice the enemy's redundancy on
+its command.
+
+### AI threats, treaties and disarmament
+
+The AI warns countries that threaten a protégé or its survival, and countries
+that struck it or a country it covers outside a war, and a great power warns a
+rival that is building a bomb. Coercive warnings need a hawkish doctrine or
+regime and a target that can't answer. It never makes a public bluff.
+
+The lower the taboo, the more often the AI threatens: about twice as often at 0
+as at 35, and a third as often at 100, except in defense of a country it
+covers, its survival or its core territory, or over a nuclear strike. From a
+taboo of 70 it issues a public ultimatum only in defense of a country it
+covers, its survival or its core territory, and otherwise warns privately.
+
+At each posture review the AI also weighs its arsenal. While its arsenal
+burdens it and it holds more than half again the stockpile it wants, it sets a
+ceiling at what it wants; it lifts that ceiling once it wants more, and in a
+war lifts any ceiling below what it wants.
+
+When the burden of its arsenal reaches 30% or the taboo 70, it may begin
+dismantling, a one-in-five chance each review, provided it is at peace, outside
+any nuclear crisis or civil war, faces no plausible attacker, has neither a
+militarist government nor an aggressive ruler, and is covered by a guarantee or
+umbrella or is not a great power.
+
+The AI halts a dismantling only when an armed enemy at war with it means to
+annex or subjugate it and is not losing the war to it. A renouncer takes Resume
+the Nuclear Program only with the standing to run a program, below a taboo of
+50, and when an armed country is at war with it or is a rival antagonistic
+toward it.
+
+An armed AI proposes Nuclear Arms Limitation when the taboo is 50 or more or
+its arsenal burdens it, at a ceiling of three quarters of the larger arsenal.
+
+The AI usually declines to answer for a protégé that struck first, never
+withdraws a nuclear umbrella, and demands disarmament or a program freeze from
+rivals and hostile countries. It makes either demand, in a treaty or as a war
+goal in a diplomatic play, only of a country with something to stop: a program,
+the rank of a major power or higher, or, for disarmament, an arsenal the world
+knows of. It presses hardest against a known arsenal or a program being funded.
+
+The AI accepts a Nuclear Disarmament demand more readily when the taboo is
+above 50 or its own arsenal burdens it.
+
+The AI offers Nuclear Program Aid only to a country that has researched the
+Nuclear Weapons technology.

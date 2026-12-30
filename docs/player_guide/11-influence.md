@@ -623,10 +623,11 @@ You launch operations from the Covert Operations group of another country's
 diplomatic actions, which appears once the journal entry is active. Each is
 listed as "Covert: ..." with the operation's name, which is also its name on
 your rows.
-Everything else is on the Covert tab
-of the Military panel, which shows the journal entry's own panels: a change made
-in one shows in the other. The tab is grayed until the journal entry is active;
-hover it for what is still missing. It ends with an Open Journal Entry button.
+
+Everything else is on the Covert tab of the Military panel, which shows the
+journal entry's own panels: a change made in one shows in the other. The tab is
+grayed until the journal entry is active; hover it for what is still missing.
+It ends with an Open Journal Entry button.
 
 ![The Covert tab of the Military panel: the overview (Fortress, Funding 2, Veteran, Spy Caught; three of nine operation slots in use; Capacity and Tradecraft), the Operations section with three operation rows, and the start of Funding.](images/covert_tab.png)
 
@@ -661,9 +662,10 @@ The sections below are open by default:
 | Counterintelligence | Open | Unused slots redirected, your funding bonus, the risk your funding adds to foreign operations against you, and your economic, military and ideological defense, each with its breakdown on hover; the standing order for caught foreign operations (Ask, Expose most, Expose, Watch or Watch most; click to change it); then Last Caught while an exposure stands. |
 | Known Foreign Operations | Open, while you are watching an operation | A row for each foreign operation you caught and let run: its sponsor's flag and name, the operation, the months you have watched it and an Expose button. |
 
-The "?" at the right of the tab's header, and at the top of the journal entry, opens the Help page, How Covert Warfare Works. It explains operations,
-funding, detection, networks, Tradecraft, counterintelligence, watching and
-intelligence standing.
+The "?" at the right of the tab's header, and at the top of the journal entry,
+opens the Help page, How Covert Warfare Works. It explains operations, funding,
+detection, networks, Tradecraft, counterintelligence, watching and intelligence
+standing.
 
 ### Intelligence capacity and operation slots
 
@@ -694,33 +696,37 @@ more of each type with Mainframe Computers, with Cyber Warfare and with a
 [Veteran](#tradecraft) agency.
 
 Under the Private Actors rule, Domestic Investigations of your own firms,
-organizations or criminal networks also fill slots, one for each level of
-their priority, as an operation does. They show under your operations, where you can raise or
-lower each one's priority, call it off, or start one on any of your actors with
-Add an Investigation (see [Domestic
+organizations or criminal networks also fill slots, one for each level of their
+priority, as an operation does. They show under your operations, where you can
+raise or lower each one's priority, call it off, or start one on any of your
+actors with Add an Investigation (see [Domestic
 investigation](03-economy.md#domestic-investigation)).
 
 ### Covert funding levels
 
 The Level stepper in the Funding section sets what the agency spends. Every
 operation needs funding of at least 1, so stepping down to 0 ends them all; the
-step's tooltip warns you first. The weekly cost grows with your GDP, the funding
-level and the number of operations (weighted by priority, plus a base share paid
-even with nothing running). The section's Funding Levels table shows what each
-level costs you a week at your current operations, with your level's row shaded
-gold. A raise is paid for at least 30 days: cut funding again sooner and the
-weekly cost stays at the higher level until 30 days after the raise, while
-stealth and capacity follow the new level. A line under the stepper
-says so while it lasts.
+step's tooltip warns you first.
+
+The weekly cost grows with your GDP, the funding level and the number of
+operations (weighted by priority, plus a base share paid even with nothing
+running). The section's Funding Levels table shows what each level costs you a
+week at your current operations, with your level's row shaded gold. A raise is
+paid for at least 30 days: cut funding again sooner and the weekly cost stays
+at the higher level until 30 days after the raise, while stealth and capacity
+follow the new level. A line under the stepper says so while it lasts.
 
 Funding from level 2 up gives Funding Stealth, points off every operation's
 Detection Risk, and counterintelligence capacity. It also adds points to the
-Detection Risk of every foreign operation against you. The part of your
-funding that the operator matches cancels out against the operator's Funding
-Stealth, so two services funded at the same level leave each other's risk at
-the base. Where your funding is higher than the operator's, your lead counts
-at half. The table gives the most your funding adds, against an operator at
-your level or higher. Against an operator at 0 or 1, it adds half as much.
+Detection Risk of every foreign operation against you.
+
+The part of your funding that the operator matches cancels out against the
+operator's Funding Stealth, so two services funded at the same level leave each
+other's risk at the base. Where your funding is higher than the operator's,
+your lead counts at half. The table gives the most your funding adds, against
+an operator at your level or higher. Against an operator at 0 or 1, it adds
+half as much.
+
 Funding also strengthens your [Domestic
 Investigations](03-economy.md#domestic-investigation), a tenth for each level
 above 1, and at 0 they work at half strength.
@@ -745,11 +751,12 @@ country needs a free slot, room under the per-type limit, no operation of the
 same type already running against that target, funding of at least 1, a target
 that is not decentralized, no truce with it, no promise from a nuclear crisis
 to run none against it for ten years (see [Nuclear
-weapons](14-nuclear.md#opening-a-nuclear-crisis)), and no Intelligence Sharing Pact
-binding it (see [The Intelligence Sharing Pact's defense
-shield](09-diplomacy.md#the-intelligence-sharing-pacts-defense-shield)). Good
-relations don't stop any of them: you can run an operation against a friend, and
-pay for it if it is exposed (see [Detection and
+weapons](14-nuclear.md#opening-a-nuclear-crisis)), and no Intelligence Sharing
+Pact binding it (see [The Intelligence Sharing Pact's defense
+shield](09-diplomacy.md#the-intelligence-sharing-pacts-defense-shield)).
+
+Good relations don't stop any of them: you can run an operation against a
+friend, and pay for it if it is exposed (see [Detection and
 exposure](#detection-and-exposure)).
 
 A **friend** is a country with which you have cordial relations plus an
@@ -794,15 +801,17 @@ and a major power 50% more, and you need the influence available to
 launch it. Like the base game's Fund Lobbies, every operation builds you up to
 1,000 Involvement in each strategic region where the target is local.
 
-You can also fund or undermine a particular organization from its own row:
-open another country's Private Actors tab in its National Info and press the
-covert icon at the end of an organization's row. Organizations Abroad lists
-that country's organizations with Fund and Undermine on each, and says which
-your operations already back or work against. Fund or Undermine starts the
-operation on that organization, under the same requirements as from the
-diplomacy lens; where yours of that kind already runs in the country, it turns
-the operation to the new organization and it starts over. The same list opens
-from Choose Organization on the operation's row in the Covert tab.
+You can also fund or undermine a particular organization from its own row: open
+another country's Private Actors tab in its National Info and press the covert
+icon at the end of an organization's row.
+
+Organizations Abroad lists that country's organizations with Fund and Undermine
+on each, and says which your operations already back or work against. Fund or
+Undermine starts the operation on that organization, under the same
+requirements as from the diplomacy lens; where yours of that kind already runs
+in the country, it turns the operation to the new organization and it starts
+over. The same list opens from Choose Organization on the operation's row in
+the Covert tab.
 
 Counterintelligence Support is open: it is never rolled for detection and never
 exposed, needs no technology, and an Intelligence Sharing Pact with the target
@@ -811,15 +820,16 @@ if the friendship does. It uses a slot and upkeep like any operation but gives
 you nothing back beyond that Involvement. Its defense adds to the target's own
 (see [Covert defense](#covert-defense)).
 
-If you run several Space Program Espionage operations, their bonuses come
-from the strongest and don't add up. Stolen technology does add up: each
-Industrial or Military Espionage operation steals from its own target.
-Election Interference cuts electoral confidence by 5% once establishing and 10% once fully operational, half that against a
-country hosting UN [electoral observers](10-united-nations.md#electoral-observers),
-which also catch it more often. Bubble pressure is
-explained in [Banking and monetary policy](04-banking.md), nuclear programs and
-loose warheads in [Nuclear weapons](14-nuclear.md), and milestones, colonies and
-their autonomy in [The space race](16-space.md).
+If you run several Space Program Espionage operations, their bonuses come from
+the strongest and don't add up. Stolen technology does add up: each Industrial
+or Military Espionage operation steals from its own target. Election
+Interference cuts electoral confidence by 5% once establishing and 10% once
+fully operational, half that against a country hosting UN [electoral
+observers](10-united-nations.md#electoral-observers), which also catch it more
+often. Bubble pressure is explained in [Banking and monetary
+policy](04-banking.md), nuclear programs and loose warheads in [Nuclear
+weapons](14-nuclear.md), and milestones, colonies and their autonomy in [The
+space race](16-space.md).
 
 #### Stealing technology
 
@@ -870,9 +880,9 @@ Priority 3 needs an Established agency; a fully operational operation at
 priority 3 works at four times base strength. A click changes detection risk at
 once, in either direction, but the effects only at the start of the next month.
 Raising priority raises upkeep within a few days; lowering it cuts upkeep only
-when the effects fall. Cultivate Assets stays at priority 1. Election Interference's cut
-to electoral confidence and Regime Change's push on a coup are fixed and don't
-scale with priority.
+when the effects fall. Cultivate Assets stays at priority 1. Election
+Interference's cut to electoral confidence and Regime Change's push on a coup
+are fixed and don't scale with priority.
 
 ### Agent networks
 
@@ -889,17 +899,19 @@ A strong network gives new operations there a head start of up to five months
 (strength ÷ 20) and takes up to 5 points off their detection risk. It also adds
 up to 10 points (strength ÷ 10) to the detection risk of every operation that
 country runs against you, because your agents inside its service hear of them;
-hover the network's name for how many points. From strength 50 it reports the
-target's intelligence capacity and technology count beside yours, and from 75
-how many covert operations the target runs against you: the only way to learn
-of operations your counterintelligence has not caught, though it never says
-which. Each network's line shows its strength as a number and a bar, with an
-arrow for growing, decaying or at full strength, and under Report the word
-None, Partial or Full; hover the Report heading for what the report shows at 50
-and at 75. In the space race, the same two tiers
-narrow your estimate of that country's progress on a milestone from ±25% of the
-goal to ±10% and ±5% (see [The space milestone
-panel](16-space.md#the-space-milestone-panel)).
+hover the network's name for how many points.
+
+From strength 50 a network reports the target's intelligence capacity and
+technology count beside yours, and from 75 how many covert operations the
+target runs against you: the only way to learn of operations your
+counterintelligence has not caught, though it never says which.
+
+Each network's line shows its strength as a number and a bar, with an arrow for
+growing, decaying or at full strength, and under Report the word None, Partial
+or Full; hover the Report heading for what the report shows at 50 and at 75. In
+the space race, the same two tiers narrow your estimate of that country's
+progress on a milestone from ±25% of the goal to ±10% and ±5% (see [The space
+milestone panel](16-space.md#the-space-milestone-panel)).
 
 ### Tradecraft
 
@@ -929,34 +941,40 @@ networks grow 15% faster. Falling below a tier never ends a running operation.
 Each operation against another country has its own monthly Detection Risk,
 shown on its row (hover it for how it is made up). It starts at 10%, falls with
 your Funding Stealth and your network in the target, and rises with priority,
-with the target's own funding (the part you match cancels your stealth, and
-the target's lead over you counts at half), with the target's counterintelligence (its capacity plus its defense
-against that kind of operation, compared to yours; up to +20 points) and with
-any network the target holds inside your country (up to +10 points). Then the
-Efficiency Factor scales the sum. It compares your Covert Operation Efficiency,
-which technologies, laws and the Ministry of Intelligence and Security give,
-with the target's own: at the same efficiency it is ×1, a lead of yours
-lowers it to as little as ×0.2, and a lead of the target's raises it to as
-much as ×1.5. The risk stays within a range of 0.1% to 50%. Two services at
-the same efficiency and the same funding level catch an operation at about
-10% a month, about ten months on average, whatever the level. Against a
-target at 5, an operator at 3 is caught at about 16%.
+with the target's own funding (the part you match cancels your stealth, and the
+target's lead over you counts at half), with the target's counterintelligence
+(its capacity plus its defense against that kind of operation, compared to
+yours; up to +20 points) and with any network the target holds inside your
+country (up to +10 points).
+
+Then the Efficiency Factor scales the sum. It compares your Covert Operation
+Efficiency, which technologies, laws and the Ministry of Intelligence and
+Security give, with the target's own: at the same efficiency it is ×1, a lead
+of yours lowers it to as little as ×0.2, and a lead of the target's raises it
+to as much as ×1.5. The risk stays within a range of 0.1% to 50%.
+
+Two services at the same efficiency and the same funding level catch an
+operation at about 10% a month, about ten months on average, whatever the
+level. Against a target at 5, an operator at 3 is caught at about 16%.
+
 The Operations section lists the base risk, your Funding Stealth and your
 Covert Operation Efficiency above the rows, and each row's hover gives its
-Efficiency Factor. Each operation rolls
-separately, so three at 10% give about a 27% monthly chance of a catch, but at
-most one is caught a month. While any of your operations against another
-country runs at 20% or more, a yellow Covert Operation at Risk alert shows at
-the top of the screen, with how many do.
+Efficiency Factor. Each operation rolls separately, so three at 10% give about
+a 27% monthly chance of a catch, but at most one is caught a month.
+
+While any of your operations against another country runs at 20% or more, a
+yellow Covert Operation at Risk alert shows at the top of the screen, with how
+many do.
 
 A caught operation goes to its target first, which can [expose it or let it
 run](#what-the-target-learns). An exposed operation ends in the Operation
 Compromised event, which also costs its network 25 and costs you Tradecraft.
 Recalling your operatives and apologizing takes the full infamy and half the
-relations damage. Denying everything takes
-half the infamy and the full relations damage, and the target gains Heightened
-Vigilance (+25 to all three of its covert defenses, decaying over five years). At
-the establishing phase the costs are:
+relations damage.
+
+Denying everything takes half the infamy and the full relations damage, and the
+target gains Heightened Vigilance (+25 to all three of its covert defenses,
+decaying over five years). At the establishing phase the costs are:
 
 | Exposure tier | Operations | Recall and apologize | Deny everything |
 |---|---|---|---|
@@ -973,14 +991,16 @@ government also costs 10 relations with every country in the target's power
 bloc and every treaty ally of the target, and the United Nations records it
 (see [The United Nations](10-united-nations.md)).
 
-Spying on a friend costs more. The relations damage is 50% larger, and
-at home the political lobby that favors that friend loses appeasement and your
+Spying on a friend costs more. The relations damage is 50% larger, and at home
+the political lobby that favors that friend loses appeasement and your
 government loses legitimacy (Caught Spying on a Friend), fading over about two
-and a half years. Each is 3, 5 or 8 points by exposure tier (routine espionage,
-interference, attempt on a government; wartime sabotage exposed before the war
-pays the highest) if you recall your operatives and apologize, and 2, 3 or 4 if
-you deny everything. The operation's phase doesn't change them. With no lobby
-that favors the friend, only the legitimacy is lost. Hover the options for the
+and a half years.
+
+Each is 3, 5 or 8 points by exposure tier (routine espionage, interference,
+attempt on a government; wartime sabotage exposed before the war pays the
+highest) if you recall your operatives and apologize, and 2, 3 or 4 if you deny
+everything. The operation's phase doesn't change them. With no lobby that
+favors the friend, only the legitimacy is lost. Hover the options for the
 figures.
 
 ### What the target learns
@@ -1012,23 +1032,25 @@ in one group, Counterintelligence, which Message Settings can mute.
 Exposing makes the operation public: you answer for it as described under
 [Detection and exposure](#detection-and-exposure), and the operation ends. It
 also turns the exposing country's public against the interest groups at home
-that are friendly to you. Every group in a political lobby that favors your
-country loses 5, 10 or 15% political strength (Foreign Ties Discredited) by
-exposure tier, or 7.5, 15 or 22.5% if you were its friend, fading over about two
-and a half years. That follows every exposure that costs anything, whoever
-chose it.
+that are friendly to you.
+
+Every group in a political lobby that favors your country loses 5, 10 or 15%
+political strength (Foreign Ties Discredited) by exposure tier, or 7.5, 15 or
+22.5% if you were its friend, fading over about two and a half years. That
+follows every exposure that costs anything, whoever chose it.
 
 If the country lets the operation run, you are not told, and it keeps working
 against that country at full strength. In return its network inside yours stops
-decaying and grows each month, by 4 to 8 depending on the operation's
-priority (more with Tradecraft, more slowly above half strength), and the
-operation is not caught again. The country can expose it whenever it likes from
-Known Foreign Operations, a section of its Covert Warfare journal entry and
-Covert tab that lists each operation it watches with your flag and name and the
-months watched. The exposure goes out at once; while another exposure of your
-operations is still open, the button is grayed until you have answered for it.
-When you expose from there yourself, the follow-up is shoring up your
-counterintelligence.
+decaying and grows each month, by 4 to 8 depending on the operation's priority
+(more with Tradecraft, more slowly above half strength), and the operation is
+not caught again.
+
+The country can expose it whenever it likes from Known Foreign Operations, a
+section of its Covert Warfare journal entry and Covert tab that lists each
+operation it watches with your flag and name and the months watched. The
+exposure goes out at once; while another exposure of your operations is still
+open, the button is grayed until you have answered for it. When you expose from
+there yourself, the follow-up is shoring up your counterintelligence.
 
 A country that exposed your operation without choosing a follow-up (one without
 a Covert Warfare journal entry, or an AI) gets the Foreign Interference Detected
@@ -1038,12 +1060,14 @@ That event fires at most once every two years per country.
 When you are the target, the Spy Caught icon and the Last Caught line in the
 Counterintelligence section show the latest operation exposed against you, and
 who ran it, for ten years, and Known Foreign Operations names the sponsor of
-each operation you watch. Outside these two sections and the events A Foreign
-Operation Uncovered and Foreign Interference Detected and the notifications that
-follow an exposure, nothing names the country behind an operation. You can also see an operation's effects among your own
-modifiers, get an unsigned Election Interference Detected notification with
-each confidence hit, and count the operations against you through a strong
-network of your own.
+each operation you watch.
+
+Outside these two sections and the events A Foreign Operation Uncovered and
+Foreign Interference Detected and the notifications that follow an exposure,
+nothing names the country behind an operation. You can also see an operation's
+effects among your own modifiers, get an unsigned Election Interference
+Detected notification with each confidence hit, and count the operations
+against you through a strong network of your own.
 
 Watching pays when the operation does little harm to you and the sponsor's
 service is worth learning: one watched operation takes your network inside the
@@ -1056,17 +1080,27 @@ Each unused slot becomes Domestic Intelligence Focus: +2 intelligence capacity,
 more separatism and coup resistance, calmer movements and better colonial
 garrisons. Your funding adds points to the Detection Risk of every foreign
 operation against you (up to +19 at level 5; see [Covert funding
-levels](#covert-funding-levels)). You also have three covert defenses, economic, military and
-ideological, each added to your capacity against operations of its kind. Strict
-IP Protection, Central Bank Independence and State Monopoly (Frontier AI
-Control) raise economic defense and Publicly Funded Elections ideological
-defense, by 10 each; Minimal IP Protection, Unregulated Banking, Private Labs, Open
-Weights and No Campaign Finance Laws lower them. A friend's Counterintelligence
-Support raises all three at once, by 8 each at base strength and up to 32 fully
-operational at priority 3. Against an agency of about 100 capacity, 10 points
-of defense add about 1.5 points to its Detection Risk. The Intelligence Sharing
-Pact treaty article adds intelligence capacity and lends the weaker partner part
-of the stronger one's covert defenses.
+levels](#covert-funding-levels)).
+
+You also have three covert defenses, economic, military and ideological, each
+added to your capacity against operations of its kind. Strict IP Protection,
+Central Bank Independence and State Monopoly (Frontier AI Control) raise
+economic defense by 10, and Publicly Funded Elections ideological defense
+by 10. National Licensing (Frontier AI Control) raises economic defense by 5, and
+State-Controlled Internet both by 5. Minimal IP Protection, Private Labs and
+Open Weights lower economic defense by 10; Unregulated Banking and Unregulated
+Internet lower it by 5, and Unregulated Internet and No Campaign Finance Laws
+lower ideological defense by 5.
+
+The Technology Controls [principle](09-diplomacy.md#new-principle-groups)
+raises members' economic and military defense by 5 a tier. A friend's
+Counterintelligence Support raises all three at once, by 8 each at base
+strength and up to 32 fully operational at priority 3.
+
+Against an agency of about 100 capacity, 10 points of defense add about 1.5
+points to its Detection Risk. The Intelligence Sharing Pact treaty article adds
+intelligence capacity and lends the weaker partner part of the stronger one's
+covert defenses.
 
 ### When operations end
 
@@ -1088,49 +1122,63 @@ The Shadow War and The Spy Who Was Caught stand in for the operations; see
 
 ### How the AI runs covert operations
 
-AI countries set their funding each month. A great power holds level 3 at
-peace and level 5 at war; a major power holds level 2 at peace and level 3 at
-war. A lesser country funds nothing while idle and level 1 while it runs an
-operation, or level 2 if it holds a peopled colony or runs a nuclear program.
-For five years after an operation is exposed on its soil, an AI funds one level
-higher, and at least level 2. An AI that is bankrupt, or borrowing with
-bankruptcy under half a year away, drops to level 1 to keep its operations
-alive, or to none. They launch rarely. Peacetime operations come
-mostly from major and great powers, aimed at rivals or countries they feel
-antagonistic or domineering toward; espionage goes to countries with technology
-to steal or ahead in space, and a funded AI at war or in a play uses the wartime
-operations. An AI that holds a colony or runs a space milestone incites autonomy
-in the colonies of countries that are not its friends, and sabotages them only
-when the colony's holder is its rival or at war with it. An AI with fleets of
-its own surveys the colony defenses of a rival or an enemy. Upkeep grows with the
-operator's GDP, not the target's, so an AI leaves a country with less than a
-tenth of its GDP alone unless its gold reserves are at least half full and its
-budget is in surplus. Espionage, Nuclear Program Sabotage, Secure Loose
-Material and the colony operations ignore the target's size, and so does a
-wartime operation against a country the AI is losing to. The AI
-raises priority to 2 against rivals and to 3 when a great power is at war with
-the target. Once launched, an operation stays until it is fully operational,
-unless it is exposed or something it needs goes. After that the AI calls it off
-only when its reason has gone: no rivalry either way, no hostile attitude and
-relations above poor, or no space milestone of its own under way (for the colony
+AI countries set their funding each month. A great power holds level 3 at peace
+and level 5 at war; a major power holds level 2 at peace and level 3 at war. A
+lesser country funds nothing while idle and level 1 while it runs an operation,
+or level 2 if it holds a peopled colony or runs a nuclear program. For five
+years after an operation is exposed on its soil, an AI funds one level higher,
+and at least level 2. An AI that is bankrupt, or borrowing with bankruptcy
+under half a year away, drops to level 1 to keep its operations alive, or to
+none.
+
+AI countries launch operations rarely. Peacetime ones come mostly from major
+and great powers, aimed at rivals or countries they feel antagonistic or
+domineering toward; espionage goes to countries with technology to steal or
+ahead in space, and a funded AI at war or in a play uses the wartime
+operations.
+
+An AI that holds a colony or runs a space milestone incites autonomy in the
+colonies of countries that are not its friends, and sabotages them only when
+the colony's holder is its rival or at war with it. An AI with fleets of its
+own surveys the colony defenses of a rival or an enemy.
+
+Upkeep grows with the operator's GDP, not the target's, so an AI leaves a
+country with less than a tenth of its GDP alone unless its gold reserves are at
+least half full and its budget is in surplus. Espionage, Nuclear Program
+Sabotage, Secure Loose Material and the colony operations ignore the target's
+size, and so does a wartime operation against a country the AI is losing to.
+
+The AI raises priority to 2 against rivals and to 3 when a great power is at
+war with the target.
+
+Once launched, an operation stays until it is fully operational, unless it is
+exposed or something it needs goes. After that the AI calls it off only when
+its reason has gone: no rivalry either way, no hostile attitude and relations
+above poor, or no space milestone of its own under way (for the colony
 operations, no milestone and no colony of its own; for the defenses survey, no
-fleets of its own, or peace and no hostility), or when its influence runs
-into deficit. It launches an operation that uses influence only
-while it holds 300 or more, and against a country funded two or more levels
-above its own only in about one month in five. It stops Cultivate Assets once its network reaches
-75. It needs Seasoned Tradecraft for Regime Change, Nuclear Program Sabotage
+fleets of its own, or peace and no hostility), or when its influence runs into
+deficit.
+
+The AI launches an operation that uses influence only while it holds 300 or
+more, and against a country funded two or more levels above its own only in
+about one month in five. It stops Cultivate Assets once its network
+reaches 75. It needs Seasoned Tradecraft for Regime Change, Nuclear Program Sabotage
 and Sabotage Colony, as you do, so it rarely launches them.
 
-The AI doesn't start Election Interference, Financial Subversion, Infrastructure
-Sabotage, Communications Disruption, Ideological Subversion, Destabilization or
-any colony operation against a friend, and calls off Election Interference, Financial Subversion,
-Ideological Subversion and Destabilization once they are fully operational and
-the target has become a friend. Its other operations have no friend test: it
-still spies on friends, and pays when it is exposed. An AI with a Covert Warfare
-journal entry that catches an operation lets it run 6 times in 10 (15% for an
-attempt on a government; 20 points more when the sponsor is a friend), but only
-1 in 10 once its network inside the sponsor reaches 75. It then exposes each
-operation it watches by a monthly chance that grows with that network: 25% once
-it reaches 75. An AI that funds its service and whose agency is stronger than
-that of a friend in a bloc it leads, or of its subject or ally, offers that
-friend Counterintelligence Support, one at a time.
+The AI doesn't start Election Interference, Financial Subversion,
+Infrastructure Sabotage, Communications Disruption, Ideological Subversion,
+Destabilization or any colony operation against a friend, and calls off
+Election Interference, Financial Subversion, Ideological Subversion and
+Destabilization once they are fully operational and the target has become a
+friend. Its other operations have no friend test: it still spies on friends,
+and pays when it is exposed.
+
+An AI with a Covert Warfare journal entry that catches an operation lets it run
+6 times in 10 (15% for an attempt on a government; 20 points more when the
+sponsor is a friend), but only 1 in 10 once its network inside the sponsor
+reaches 75. It then exposes each operation it watches by a monthly chance that
+grows with that network: 25% once it reaches 75.
+
+An AI that funds its service and whose agency is stronger than that of a friend
+in a bloc it leads, or of its subject or ally, offers that friend
+Counterintelligence Support, one at a time.
