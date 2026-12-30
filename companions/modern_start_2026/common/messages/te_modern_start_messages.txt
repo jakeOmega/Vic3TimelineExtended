@@ -1,0 +1,21 @@
+﻿# The 2026 start: answers over the Essequibo that come with no event of their own (te_dispute.2 and 7)
+te_dispute_offer_refused = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_dispute_terms_refused = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_dispute_terms_accepted = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}

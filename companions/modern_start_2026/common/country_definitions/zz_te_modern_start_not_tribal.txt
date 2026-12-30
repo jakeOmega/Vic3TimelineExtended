@@ -1,0 +1,74 @@
+﻿# Countries of 2026 that vanilla defines as decentralized nations. Left so, the game keeps them out of every_country, and the first
+# test game had 193 countries in place of 202. Vanilla's definitions but for the type, and Micronesia's capital.
+
+REPLACE:FJI = { # Fiji
+	color = { 159 173 219 }
+	country_type = recognized
+	tier = principality
+	cultures = { melanesian hindustani }
+	capital = STATE_FIJI
+}
+
+REPLACE:MCR = { # Micronesia
+	color = { 248 218 99 }
+	country_type = recognized
+	tier = principality
+	cultures = { micronesian }
+	capital = STATE_WEST_MICRONESIA
+}
+
+REPLACE:MOS = { # Burkina Faso
+	color = { 27 128 45 }
+	country_type = recognized
+	tier = principality
+	cultures = { mossi mande fulbe senufo }
+	capital = STATE_VOLTA
+}
+
+REPLACE:NRU = { # Nauru
+	color = { 231 131 17 }
+	country_type = recognized
+	tier = principality
+	cultures = { micronesian }
+	capital = STATE_NAURU
+}
+
+REPLACE:PPU = { # Papua New Guinea
+	color = { 81 97 170 }
+	country_type = recognized
+	tier = principality
+	cultures = { melanesian }
+	capital = STATE_EASTERN_NEW_GUINEA
+}
+
+REPLACE:SAH = { # Sahrawi
+	color = { 220 202 96 }
+	country_type = recognized
+	tier = principality
+	cultures = { bidan maghrebi }
+	capital = STATE_WEST_SAHARA
+}
+
+REPLACE:TNG = { # Tonga
+	color = { 69 38 162 }
+	country_type = recognized
+	tier = principality
+	cultures = { polynesian }
+	capital = STATE_TONGA
+}
+
+REPLACE:TSW = { # Botswana
+	color = { 117 170 219 }
+	country_type = recognized
+	tier = principality
+	cultures = { tswana shona }
+	capital = STATE_BOTSWANA
+}
+
+REPLACE:VNT = { # Vanuatu
+	color = { 37 214 50 }
+	country_type = recognized
+	tier = principality
+	cultures = { melanesian }
+	capital = STATE_VANUATU
+}

@@ -1,0 +1,1467 @@
+﻿namespace = te_dispute
+
+# Disputes already in motion on January 1, 2026 (docs/disputes_method.md): Venezuela's claim on Guyana 1 to 7, the Nile dam 10
+# to 14, Armenia and Azerbaijan's treaty 20 to 25, southern Yemen 30 to 32, the Moon 40 to 43, Bougainville 50 to 52. common/on_actions/zz_te_modern_start_disputes_on_actions.txt sends the first of
+# each. No event names a living person or says what one did.
+
+# Guyana, May 2026: the World Court hears the case
+te_dispute.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.1.t
+	desc = te_dispute.1.d
+	flavor = te_dispute.1.f
+
+	event_image = { texture = "gfx/event_pictures/international_court_chamber.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:GUY ?= this
+		exists = c:VNZ
+		NOT = { has_war_with = c:VNZ }
+	}
+
+	option = {
+		name = te_dispute.1.a
+		default_option = yes
+		add_modifier = { name = te_dispute_court_case months = 24 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_dispute.1.b
+		add_modifier = { name = te_dispute_river_posts months = 36 }
+		if = {
+			limit = { exists = c:VNZ }
+			change_relations = { country = c:VNZ value = -15 }
+		}
+		if = {
+			limit = { exists = c:BRZ }
+			change_relations = { country = c:BRZ value = 10 }
+		}
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_dispute.1.c
+		custom_tooltip = {
+			text = te_dispute_tt_offer
+			c:VNZ ?= { trigger_event = { id = te_dispute.2 days = 7 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:VNZ }
+			change_relations = { country = c:VNZ value = 10 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Venezuela: Guyana offers a settlement before the Court rules
+te_dispute.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.2.t
+	desc = te_dispute.2.d
+	flavor = te_dispute.2.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:VNZ ?= this
+		exists = c:GUY
+		NOT = { has_war_with = c:GUY }
+	}
+
+	option = {
+		name = te_dispute.2.a
+		default_option = yes
+		add_modifier = { name = te_dispute_claim_kept months = 24 }
+		if = {
+			limit = { exists = c:GUY }
+			c:GUY = { post_notification = te_dispute_offer_refused }
+			change_relations = { country = c:GUY value = -10 }
+		}
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_dispute.2.b
+		custom_tooltip = {
+			text = te_dispute_tt_settled_vnz
+			te_dispute_settle_essequibo = yes
+			c:GUY ?= { trigger_event = { id = te_dispute.6 days = 6 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_claim_sold months = 60 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Venezuela: the Court upholds the award of 1899
+te_dispute.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.3.t
+	desc = te_dispute.3.d
+	flavor = te_dispute.3.f
+
+	event_image = { texture = "gfx/event_pictures/international_court_chamber.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:VNZ ?= this
+		exists = c:GUY
+		NOT = { has_war_with = c:GUY }
+	}
+
+	option = {
+		name = te_dispute.3.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_dispute_tt_refuse
+			c:GUY ?= { trigger_event = { id = te_dispute.5 days = 6 popup = yes } }
+		}
+		add_modifier = { name = un_court_defiance_modifier days = normal_modifier_time is_decaying = yes }
+		add_modifier = { name = te_dispute_ruling_refused months = 60 }
+		if = {
+			limit = { exists = c:GUY }
+			change_relations = { country = c:GUY value = -15 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_dispute.3.b
+		custom_tooltip = {
+			text = te_dispute_tt_accept
+			s:STATE_GUAYANA = { remove_claim = c:VNZ }
+			c:GUY ?= { trigger_event = { id = te_dispute.6 days = 6 popup = yes } }
+		}
+		add_modifier = { name = un_court_compliance_modifier days = normal_modifier_time is_decaying = yes }
+		add_modifier = { name = te_dispute_ruling_accepted months = 60 }
+		if = {
+			limit = { exists = c:GUY }
+			change_relations = { country = c:GUY value = 40 }
+		}
+		if = {
+			limit = { exists = c:BRZ }
+			change_relations = { country = c:BRZ value = 15 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_dispute.3.c
+		custom_tooltip = {
+			text = te_dispute_tt_troops
+			c:GUY ?= { add_modifier = { name = te_dispute_troops_opposite months = 36 } }
+			c:GUY ?= { trigger_event = { id = te_dispute.5 days = 6 popup = yes } }
+		}
+		add_modifier = { name = un_court_defiance_modifier days = normal_modifier_time is_decaying = yes }
+		add_modifier = { name = te_dispute_troops_east months = 36 }
+		if = {
+			limit = { exists = c:GUY }
+			change_relations = { country = c:GUY value = -40 }
+		}
+		if = {
+			limit = { exists = c:BRZ }
+			change_relations = { country = c:BRZ value = -20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# Venezuela: the Court finds the award void
+te_dispute.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.4.t
+	desc = te_dispute.4.d
+	flavor = te_dispute.4.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:VNZ ?= this
+		exists = c:GUY
+		NOT = { has_war_with = c:GUY }
+	}
+
+	option = {
+		name = te_dispute.4.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_dispute_tt_propose
+			c:GUY ?= { trigger_event = { id = te_dispute.7 days = 6 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_award_void months = 36 }
+		if = {
+			limit = { exists = c:GUY }
+			change_relations = { country = c:GUY value = 10 }
+		}
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_dispute.4.b
+		custom_tooltip = {
+			text = te_dispute_tt_claim_all
+			c:GUY ?= { trigger_event = { id = te_dispute.5 days = 6 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_ruling_refused months = 60 }
+		if = {
+			limit = { exists = c:GUY }
+			change_relations = { country = c:GUY value = -25 }
+		}
+		ai_chance = { base = 8 }
+	}
+}
+
+# Guyana: Venezuela will not settle
+te_dispute.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_dispute.5.d_void
+				trigger = { global_var:te_dispute_essequibo ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_dispute.5.d_upheld
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_dispute.5.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [3 calls] holds when queued; cancels if a country went in the days between
+		c:GUY ?= this
+		exists = c:VNZ
+		NOT = { has_war_with = c:VNZ }
+	}
+
+	option = {
+		name = te_dispute.5.a
+		default_option = yes
+		add_modifier = { name = te_dispute_friends_called months = 36 }
+		if = {
+			limit = { exists = c:BRZ }
+			change_relations = { country = c:BRZ value = 20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_dispute.5.b
+		add_treasury = { value = sv_treasury_event_medium }
+		if = {
+			limit = { exists = c:VNZ }
+			change_relations = { country = c:VNZ value = -20 }
+		}
+		ai_chance = { base = 8 }
+	}
+}
+
+# Guyana: Venezuela accepts the ruling
+te_dispute.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.6.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_dispute.6.d_settled
+				trigger = { global_var:te_dispute_essequibo ?= 3 }
+			}
+			triggered_desc = {
+				desc = te_dispute.6.d_accepted
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_dispute.6.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if a country went in the days between
+		c:GUY ?= this
+		exists = c:VNZ
+		NOT = { has_war_with = c:VNZ }
+	}
+
+	option = {
+		name = te_dispute.6.a
+		default_option = yes
+		add_modifier = { name = te_dispute_border_settled months = 60 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_dispute.6.b
+		add_treasury = { value = sv_treasury_event_small multiply = -1 }
+		add_modifier = { name = te_dispute_roads_west months = 60 }
+		if = {
+			limit = { exists = c:VNZ }
+			change_relations = { country = c:VNZ value = 15 }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Guyana: the award is void, and Venezuela proposes terms
+te_dispute.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.7.t
+	desc = te_dispute.7.d
+	flavor = te_dispute.7.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:GUY ?= this
+		exists = c:VNZ
+		NOT = { has_war_with = c:VNZ }
+	}
+
+	option = {
+		name = te_dispute.7.a
+		default_option = yes
+		add_modifier = { name = te_dispute_land_held months = 60 }
+		if = {
+			limit = { exists = c:VNZ }
+			c:VNZ = { post_notification = te_dispute_terms_refused }
+			change_relations = { country = c:VNZ value = -20 }
+		}
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_dispute.7.b
+		custom_tooltip = {
+			text = te_dispute_tt_settled_guy
+			te_dispute_settle_essequibo = yes
+			c:VNZ ?= { post_notification = te_dispute_terms_accepted }
+		}
+		add_modifier = { name = te_dispute_terms_taken months = 60 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Ethiopia, June 2026: a rule for dry years
+te_dispute.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.10.t
+	desc = te_dispute.10.d
+	flavor = te_dispute.10.f
+
+	event_image = { texture = "gfx/event_pictures/international_development_project.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:ETH ?= this
+		exists = c:EGY
+		NOT = { has_war_with = c:EGY }
+	}
+
+	option = {
+		name = te_dispute.10.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_dispute_tt_nile_free
+			set_global_variable = { name = te_dispute_nile value = 1 }
+			c:EGY ?= { trigger_event = { id = te_dispute.11 days = 6 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_dam_unbound months = 60 }
+		if = {
+			limit = { exists = c:EGY }
+			change_relations = { country = c:EGY value = -15 }
+		}
+		if = {
+			limit = { exists = c:SUD }
+			change_relations = { country = c:SUD value = -5 }
+		}
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_dispute.10.b
+		custom_tooltip = {
+			text = te_dispute_tt_nile_data
+			set_global_variable = { name = te_dispute_nile value = 2 }
+			c:EGY ?= { trigger_event = { id = te_dispute.11 days = 6 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_flow_data months = 60 }
+		if = {
+			limit = { exists = c:SUD }
+			change_relations = { country = c:SUD value = 15 }
+		}
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_dispute.10.c
+		te_dispute_sign_nile_rule = yes
+		ai_chance = { base = 2 }
+	}
+}
+
+# Egypt: Ethiopia's answer
+te_dispute.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_dispute.11.d_data
+				trigger = { global_var:te_dispute_nile ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_dispute.11.d_free
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_dispute.11.f
+
+	event_image = { texture = "gfx/event_pictures/un_assembly_hall_vote.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if a country went in the days between
+		c:EGY ?= this
+		exists = c:ETH
+		NOT = { has_war_with = c:ETH }
+	}
+
+	option = {
+		name = te_dispute.11.a
+		default_option = yes
+		add_modifier = { name = te_dispute_nile_council months = 36 }
+		if = {
+			limit = { exists = c:ETH }
+			change_relations = { country = c:ETH value = -10 }
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_dispute.11.b
+		add_treasury = { value = sv_treasury_event_medium multiply = -1 }
+		add_modifier = { name = te_dispute_own_water months = 120 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_dispute.11.c
+		custom_tooltip = {
+			text = te_dispute_tt_nile_ring
+			c:ETH ?= { add_modifier = { name = te_dispute_ringed months = 60 } }
+		}
+		add_modifier = { name = te_dispute_nile_friends months = 60 }
+		if = {
+			limit = { exists = c:ETH }
+			change_relations = { country = c:ETH value = -40 }
+		}
+		if = {
+			limit = { exists = c:ERI }
+			change_relations = { country = c:ERI value = 30 }
+		}
+		if = {
+			limit = { exists = c:SOM }
+			change_relations = { country = c:SOM value = 30 }
+		}
+		if = {
+			limit = { exists = c:SUD }
+			change_relations = { country = c:SUD value = 10 }
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+# Egypt: the rule is signed
+te_dispute.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.12.t
+	desc = te_dispute.12.d
+	flavor = te_dispute.12.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:EGY ?= this
+		exists = c:ETH
+		NOT = { has_war_with = c:ETH }
+	}
+
+	option = {
+		name = te_dispute.12.a
+		default_option = yes
+		if = {
+			limit = { exists = c:ETH }
+			change_relations = { country = c:ETH value = 5 }
+		}
+		add_modifier = { name = te_dispute_nile_calm months = 24 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_dispute.12.b
+		add_treasury = { value = sv_treasury_event_small multiply = -1 }
+		if = {
+			limit = { exists = c:ETH }
+			change_relations = { country = c:ETH value = 25 }
+		}
+		ai_chance = { base = 8 }
+	}
+}
+
+# Ethiopia: the first dry year
+te_dispute.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.13.t
+	desc = te_dispute.13.d
+	flavor = te_dispute.13.f
+
+	event_image = { texture = "gfx/event_pictures/drought_devastation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:ETH ?= this
+		exists = c:EGY
+		NOT = { has_war_with = c:EGY }
+	}
+
+	option = {
+		name = te_dispute.13.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_dispute_tt_keep_water
+			set_global_variable = { name = te_dispute_nile value = 4 }
+			c:EGY ?= { trigger_event = { id = te_dispute.14 days = 10 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_turbines_first months = 24 }
+		if = {
+			limit = { exists = c:EGY }
+			change_relations = { country = c:EGY value = -30 }
+		}
+		if = {
+			limit = { exists = c:SUD }
+			change_relations = { country = c:SUD value = -20 }
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_dispute.13.b
+		te_dispute_sign_nile_rule = yes
+		add_modifier = { name = te_dispute_dim_lights months = 18 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Egypt: low water at Aswan
+te_dispute.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.14.t
+	desc = te_dispute.14.d
+	flavor = te_dispute.14.f
+
+	event_image = { texture = "gfx/event_pictures/water_scarcity_queue.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:EGY ?= this
+		exists = c:ETH
+		NOT = { has_war_with = c:ETH }
+	}
+
+	option = {
+		name = te_dispute.14.a
+		default_option = yes
+		add_modifier = { name = te_dispute_rice_cut months = 18 }
+		add_radicals = { value = 0.02 pop_type = farmers }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_dispute.14.b
+		add_modifier = { name = te_dispute_reserve_drawn months = 48 }
+		ai_chance = { base = 8 }
+	}
+}
+
+# Armenia, July 2026: Azerbaijan's condition
+te_dispute.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.20.t
+	desc = te_dispute.20.d
+	flavor = te_dispute.20.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:ARM ?= this
+		exists = c:AZB
+		NOT = { has_war_with = c:AZB }
+	}
+
+	option = {
+		name = te_dispute.20.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_dispute_tt_vote
+			te_dispute_hold_referendum = yes
+		}
+		add_modifier = { name = te_dispute_campaign months = 12 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_dispute.20.b
+		custom_tooltip = {
+			text = te_dispute_tt_ask_baku
+			c:AZB ?= { trigger_event = { id = te_dispute.23 days = 7 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:AZB }
+			change_relations = { country = c:AZB value = 5 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_dispute.20.c
+		add_modifier = { name = te_dispute_constitution_kept months = 36 }
+		if = {
+			limit = { exists = c:AZB }
+			change_relations = { country = c:AZB value = -15 }
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+# Armenia, 2027: the new constitution passes
+te_dispute.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.21.t
+	desc = te_dispute.21.d
+	flavor = te_dispute.21.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:ARM ?= this
+		exists = c:AZB
+		NOT = { has_war_with = c:AZB }
+	}
+
+	option = {
+		name = te_dispute.21.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_dispute_tt_ask_baku
+			c:AZB ?= { trigger_event = { id = te_dispute.23 days = 7 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_new_constitution months = 36 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_dispute.21.b
+		custom_tooltip = {
+			text = te_dispute_tt_offer_road
+			set_global_variable = te_dispute_road_offered
+			c:AZB ?= { trigger_event = { id = te_dispute.23 days = 7 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:AZB }
+			change_relations = { country = c:AZB value = 15 }
+		}
+		ai_chance = { base = 8 }
+	}
+}
+
+# Armenia, 2027: the new constitution fails
+te_dispute.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.22.t
+	desc = te_dispute.22.d
+	flavor = te_dispute.22.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if a country went in the days between
+		c:ARM ?= this
+		exists = c:AZB
+		NOT = { has_war_with = c:AZB }
+	}
+
+	option = {
+		name = te_dispute.22.a
+		default_option = yes
+		add_modifier = { name = te_dispute_vote_lost months = 24 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_dispute.22.b
+		custom_tooltip = {
+			text = te_dispute_tt_ask_baku
+			c:AZB ?= { trigger_event = { id = te_dispute.23 days = 7 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_vote_ignored months = 24 }
+		if = {
+			limit = { exists = c:AZB }
+			change_relations = { country = c:AZB value = 5 }
+		}
+		ai_chance = { base = 6 }
+	}
+}
+
+# Azerbaijan: sign the treaty?
+te_dispute.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.23.t
+	desc = te_dispute.23.d
+	flavor = te_dispute.23.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [4 calls] holds when queued; cancels if a country went in the days between
+		c:AZB ?= this
+		exists = c:ARM
+		NOT = { has_war_with = c:ARM }
+	}
+
+	option = {
+		name = te_dispute.23.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_dispute_tt_signed
+			te_dispute_sign_peace = yes
+			c:ARM ?= { trigger_event = { id = te_dispute.24 days = 6 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_open_border months = 120 }
+		if = {
+			limit = { exists = c:ARM }
+			change_relations = { country = c:ARM value = 50 }
+		}
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_global_variable = te_dispute_amended }
+				add = 16
+			}
+			modifier = {
+				trigger = { has_global_variable = te_dispute_road_offered }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_dispute.23.b
+		trigger = { NOT = { has_global_variable = te_dispute_amended } }
+		custom_tooltip = {
+			text = te_dispute_tt_hold
+			c:ARM ?= { trigger_event = { id = te_dispute.25 days = 6 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_condition_held months = 36 }
+		if = {
+			limit = { exists = c:ARM }
+			change_relations = { country = c:ARM value = -10 }
+		}
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_dispute.23.c
+		custom_tooltip = {
+			text = te_dispute_tt_demand_road
+			set_global_variable = te_dispute_road_demanded
+			c:ARM ?= { trigger_event = { id = te_dispute.25 days = 6 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_road_demanded months = 36 }
+		if = {
+			limit = { exists = c:ARM }
+			change_relations = { country = c:ARM value = -40 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# Armenia: Azerbaijan has signed
+te_dispute.24 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.24.t
+	desc = te_dispute.24.d
+	flavor = te_dispute.24.f
+
+	event_image = { texture = "gfx/event_pictures/detente_summit_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:ARM ?= this
+		exists = c:AZB
+		NOT = { has_war_with = c:AZB }
+	}
+
+	option = {
+		name = te_dispute.24.a
+		default_option = yes
+		add_modifier = { name = te_dispute_open_border months = 120 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_dispute.24.b
+		add_treasury = { value = sv_treasury_event_medium multiply = -1 }
+		add_modifier = { name = te_dispute_open_border months = 120 }
+		add_modifier = { name = te_dispute_rail_work months = 60 }
+		ai_chance = { base = 8 }
+	}
+}
+
+# Armenia: Azerbaijan has not signed
+te_dispute.25 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.25.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_dispute.25.d_road
+				trigger = { has_global_variable = te_dispute_road_demanded }
+			}
+			triggered_desc = {
+				desc = te_dispute.25.d_wait
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_dispute.25.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if a country went in the days between
+		c:ARM ?= this
+		exists = c:AZB
+		NOT = { has_war_with = c:AZB }
+	}
+
+	option = {
+		name = te_dispute.25.a
+		default_option = yes
+		add_modifier = { name = te_dispute_border_guard months = 36 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_dispute.25.b
+		custom_tooltip = {
+			text = te_dispute_tt_road_given
+			te_dispute_grant_road = yes
+		}
+		add_modifier = { name = te_dispute_road_conceded months = 60 }
+		if = {
+			limit = { exists = c:AZB }
+			change_relations = { country = c:AZB value = 35 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# Yemen's government, January 2026: the south
+te_dispute.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.30.t
+	desc = te_dispute.30.d
+	flavor = te_dispute.30.f
+
+	event_image = { texture = "gfx/event_pictures/proxy_war_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:YEM ?= this
+		exists = c:SYE
+		NOT = { has_war_with = c:SYE }
+	}
+
+	option = {
+		name = te_dispute.30.a
+		default_option = yes
+		add_modifier = { name = te_dispute_riyadh_talks months = 24 }
+		if = {
+			limit = { exists = c:SYE }
+			change_relations = { country = c:SYE value = 10 }
+		}
+		if = {
+			limit = { exists = c:ARA }
+			change_relations = { country = c:ARA value = 10 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_dispute.30.b
+		custom_tooltip = {
+			text = te_dispute_tt_march
+			c:SYE ?= { trigger_event = { id = te_dispute.31 days = 2 popup = yes } }
+		}
+		add_modifier = { name = te_dispute_southern_campaign months = 12 }
+		if = {
+			limit = { exists = c:SYE }
+			change_relations = { country = c:SYE value = -40 }
+		}
+		if = {
+			limit = { exists = c:ARA }
+			change_relations = { country = c:ARA value = 15 }
+		}
+		if = {
+			limit = { exists = c:ABU }
+			change_relations = { country = c:ABU value = -20 }
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# South Yemen: the government marches
+te_dispute.31 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.31.t
+	desc = te_dispute.31.d
+	flavor = te_dispute.31.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:SYE ?= this
+		exists = c:YEM
+		NOT = { has_war_with = c:YEM }
+	}
+
+	option = {
+		name = te_dispute.31.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_dispute_tt_yemen_war
+			te_dispute_yemen_war = yes
+		}
+		if = {
+			limit = { exists = c:YEM }
+			change_relations = { country = c:YEM value = -20 }
+		}
+		add_modifier = { name = te_dispute_southern_front months = 12 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_dispute.31.b
+		custom_tooltip = {
+			text = te_dispute_tt_dissolve
+			te_dispute_yemen_joins = yes
+		}
+		ai_chance = {
+			base = 8
+			modifier = {
+				trigger = { army_power_projection < c:YEM.army_power_projection }
+				add = 10
+			}
+		}
+	}
+}
+
+# Yemen's government: the south has come back
+te_dispute.32 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.32.t
+	desc = te_dispute.32.d
+	flavor = te_dispute.32.f
+
+	event_image = { texture = "gfx/event_pictures/regime_change_occupation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:YEM ?= this
+	}
+
+	option = {
+		name = te_dispute.32.a
+		default_option = yes
+		add_modifier = { name = te_dispute_southern_autonomy months = 60 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_dispute.32.b
+		add_radicals = { value = 0.05 }
+		add_modifier = { name = te_dispute_one_command months = 60 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# The United States, April 2026: a crew has flown around the Moon
+te_dispute.40 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.40.t
+	desc = te_dispute.40.d
+	flavor = te_dispute.40.f
+
+	event_image = { texture = "gfx/event_pictures/rocket_ascending_sky.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:USA ?= this
+		exists = c:CHI
+		NOT = { has_war_with = c:CHI }
+	}
+
+	option = {
+		name = te_dispute.40.a
+		default_option = yes
+		add_modifier = { name = te_dispute_steady_moon months = 60 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_dispute.40.b
+		add_treasury = { value = sv_treasury_event_small multiply = -1 }
+		add_modifier = { name = te_dispute_moon_push months = 60 }
+		if = {
+			limit = { exists = c:CHI }
+			change_relations = { country = c:CHI value = -10 }
+		}
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_dispute.40.c
+		add_modifier = { name = te_dispute_moon_shared months = 60 }
+		if = {
+			limit = { exists = c:CHI }
+			change_relations = { country = c:CHI value = 20 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# China, May 2026: a landing by 2030
+te_dispute.41 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.41.t
+	desc = te_dispute.41.d
+	flavor = te_dispute.41.f
+
+	event_image = { texture = "gfx/event_pictures/astronaut_candidate_training.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:CHI ?= this
+		exists = c:USA
+		NOT = { has_war_with = c:USA }
+	}
+
+	option = {
+		name = te_dispute.41.a
+		default_option = yes
+		add_modifier = { name = te_dispute_steady_moon months = 60 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_dispute.41.b
+		add_treasury = { value = sv_treasury_event_small multiply = -1 }
+		add_modifier = { name = te_dispute_moon_push months = 60 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_dispute.41.c
+		add_modifier = { name = te_dispute_moon_shared months = 60 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		if = {
+			limit = { exists = c:PAK }
+			change_relations = { country = c:PAK value = 15 }
+		}
+		if = {
+			limit = { exists = c:BRZ }
+			change_relations = { country = c:BRZ value = 10 }
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+# The United States: China has landed on the Moon
+te_dispute.42 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.42.t
+	desc = te_dispute.42.d
+	flavor = te_dispute.42.f
+
+	event_image = { texture = "gfx/event_pictures/rival_space_achievement.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:USA ?= this
+		exists = c:CHI
+		NOT = { has_war_with = c:CHI }
+	}
+
+	option = {
+		name = te_dispute.42.a
+		default_option = yes
+		if = {
+			limit = { exists = c:CHI }
+			change_relations = { country = c:CHI value = 20 }
+		}
+		add_modifier = { name = te_dispute_good_sport months = 36 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_dispute.42.b
+		add_treasury = { value = sv_treasury_event_medium multiply = -1 }
+		add_modifier = { name = te_dispute_second_push months = 60 }
+		if = {
+			limit = { exists = c:CHI }
+			change_relations = { country = c:CHI value = -10 }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# China: the Americans are back on the Moon, to stay
+te_dispute.43 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.43.t
+	desc = te_dispute.43.d
+	flavor = te_dispute.43.f
+
+	event_image = { texture = "gfx/event_pictures/lunar_base_dome.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:CHI ?= this
+		exists = c:USA
+		NOT = { has_war_with = c:USA }
+	}
+
+	option = {
+		name = te_dispute.43.a
+		default_option = yes
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		add_modifier = { name = te_dispute_good_sport months = 36 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_dispute.43.b
+		add_treasury = { value = sv_treasury_event_medium multiply = -1 }
+		add_modifier = { name = te_dispute_second_push months = 60 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Papua New Guinea, December 2026: the vote on Bougainville
+te_dispute.50 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.50.t
+	desc = te_dispute.50.d
+	flavor = te_dispute.50.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:PPU ?= this
+	}
+
+	option = {
+		name = te_dispute.50.a
+		default_option = yes
+		if = {
+			limit = { exists = s:STATE_BOUGAINVILLE.region_state:PPU }
+			s:STATE_BOUGAINVILLE.region_state:PPU = { add_radicals_in_state = { value = 0.15 } }
+		}
+		add_modifier = { name = te_dispute_unity_vote months = 36 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_dispute.50.b
+		custom_tooltip = {
+			text = te_dispute_tt_boug_plan
+			set_global_variable = te_dispute_bougainville_promised
+		}
+		add_modifier = { name = te_dispute_bougainville_plan months = 60 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_dispute.50.c
+		custom_tooltip = {
+			text = te_dispute_tt_boug_free
+			te_dispute_free_bougainville = yes
+		}
+		add_modifier = { name = te_dispute_island_gone months = 60 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Papua New Guinea, September 2027: Bougainville governs itself
+te_dispute.51 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.51.t
+	desc = te_dispute.51.d
+	flavor = te_dispute.51.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:PPU ?= this
+	}
+
+	option = {
+		name = te_dispute.51.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_dispute_tt_boug_allow
+			set_global_variable = te_dispute_bougainville_promised
+		}
+		add_modifier = { name = te_dispute_self_government months = 36 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_dispute.51.b
+		if = {
+			limit = { exists = s:STATE_BOUGAINVILLE.region_state:PPU }
+			s:STATE_BOUGAINVILLE.region_state:PPU = { add_radicals_in_state = { value = 0.25 } }
+		}
+		add_modifier = { name = te_dispute_police_sent months = 36 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Papua New Guinea, September 2030: independence day
+te_dispute.52 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_dispute.52.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_dispute.52.d_promised
+				trigger = { has_global_variable = te_dispute_bougainville_promised }
+			}
+			triggered_desc = {
+				desc = te_dispute.52.d_refused
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_dispute.52.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if a country went in the days between
+		c:PPU ?= this
+	}
+
+	option = {
+		name = te_dispute.52.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_dispute_tt_boug_free
+			te_dispute_free_bougainville = yes
+		}
+		add_modifier = { name = te_dispute_island_gone months = 60 }
+		ai_chance = {
+			base = 6
+			modifier = {
+				trigger = { has_global_variable = te_dispute_bougainville_promised }
+				add = 12
+			}
+		}
+	}
+
+	option = {
+		name = te_dispute.52.b
+		if = {
+			limit = { exists = s:STATE_BOUGAINVILLE.region_state:PPU }
+			s:STATE_BOUGAINVILLE.region_state:PPU = { add_radicals_in_state = { value = 0.4 } }
+		}
+		add_modifier = { name = te_dispute_island_held months = 60 }
+		ai_chance = { base = 8 }
+	}
+}

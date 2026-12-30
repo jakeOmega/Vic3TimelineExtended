@@ -1,0 +1,4 @@
+﻿# Country scope, for the log: authority left after what is spent
+te_modern_start_authority_left = {
+	value = authority
+}

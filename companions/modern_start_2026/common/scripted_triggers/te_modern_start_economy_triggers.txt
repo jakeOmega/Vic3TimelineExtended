@@ -1,0 +1,6 @@
+﻿# Country scope: our currency follows TAG's
+te_modern_start_tied_to = {
+	te_mon_is_anchored = yes
+	exists = c:$TAG$
+	var:te_mon_anchor = c:$TAG$
+}

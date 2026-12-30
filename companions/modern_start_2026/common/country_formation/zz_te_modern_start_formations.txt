@@ -1,0 +1,165 @@
+﻿# Unifications the main mod's te_ai_may_found_unions doesn't reach and the AI could go for as 2026 opens. Scandinavia had
+# swallowed Sweden, Norway and Finland within a month in a 1946 test game. Kazakhstan alone has 44% of the states
+# Turkestan needs 40% of. The AI leaves them alone until te_ai_may_found_unions says yes; a player may form them at any time.
+# Each is vanilla's entry (game 1.15.3) with only ai_will_do changed.
+
+REPLACE:SCA = {
+	geographic_region = geographic_region_scandinavia
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_scandinavia
+	leadership_play = dp_leadership_scandinavia
+
+	required_states_fraction = 0.7
+
+	# Vanilla: always yes
+	ai_will_do = { te_ai_may_found_unions = yes }
+
+	possible = {
+		is_in_geographic_region = geographic_region_scandinavia
+		OR = {
+			country_has_primary_culture = cu:swedish
+			country_has_primary_culture = cu:danish
+			country_has_primary_culture = cu:norwegian
+			country_has_primary_culture = cu:icelandic
+		}
+	}
+
+	max_num_formation_candidates = 3
+
+	can_be_formation_candidate = {
+		country_rank >= rank_value:minor_power
+		any_country_in_scandinavia = {
+			has_technology_researched = pan-nationalism
+			percent = 1
+		}
+	}
+}
+
+REPLACE:YUG = {
+	geographic_region = geographic_region_yugoslavia
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_yugoslavia
+	leadership_play = dp_leadership_yugoslavia
+
+	required_states_fraction = 0.75
+
+	# Vanilla: always yes
+	ai_will_do = { te_ai_may_found_unions = yes }
+
+	potential = {
+		NOR = {
+			c:AUS ?= this
+			c:KUK ?= this
+		}
+		trigger_if = {
+			limit = {
+				c:BUL ?= this
+			}
+			has_variable = bul_pursued_greater_yugoslavism
+		}
+		trigger_else = {
+			always = yes
+		}
+	}
+
+	possible = {
+		NOR = { # Not Danubian State or HRE
+			c:AUS ?= this
+			c:KUK ?= this
+			c:HRE ?= this
+		}
+		has_technology_researched = pan-nationalism
+		trigger_if = {
+			limit = {
+				c:BUL ?= this
+			}
+			custom_tooltip = {
+				text = bulgaria_pursued_greater_yugoslavism_tt
+				has_variable = bul_pursued_greater_yugoslavism
+			}
+		}
+	}
+
+	max_num_formation_candidates = 3 # For the odd Croatia, Serbia and Bulgaria FFA
+	can_be_formation_candidate = {
+		country_rank >= rank_value:major_power
+		NOR = { # Not Danubian State or HRE
+			c:AUS ?= this
+			c:KUK ?= this
+			c:HRE ?= this
+		}
+		trigger_if = {
+			limit = {
+				c:BUL ?= this
+			}
+			custom_tooltip = {
+				text = bulgaria_pursued_greater_yugoslavism_tt
+				has_variable = bul_pursued_greater_yugoslavism
+			}
+		}
+	}
+
+	can_be_unification_target = {
+		is_in_geographic_region = geographic_region_balkans
+		NAND = { # United States of Greater Austria
+			OR = {
+				country_has_primary_culture = cu:slovene
+				country_has_primary_culture = cu:croat
+				country_has_primary_culture = cu:serb
+			}
+			OR = {  # Not Danubian State or HRE
+				has_journal_entry = je_danubian_federation
+				c:KUK ?= this
+				c:HRE ?= this
+			}
+		}
+		trigger_if = {
+			limit = {
+				c:BUL ?= this
+			}
+			custom_tooltip = {
+				text = bulgaria_pursued_greater_yugoslavism_tt
+				has_variable = bul_pursued_greater_yugoslavism
+			}
+		}
+		trigger_else = {
+			always = yes
+		}
+	}
+
+	should_target_state_in_unification_play = {}
+}
+
+REPLACE:TRH = {
+	states = {
+		STATE_FERGANA
+		STATE_UZBEKIA
+		STATE_KIRGHIZIA
+		STATE_KHIVA
+		STATE_MERZ
+		STATE_BALKH
+		STATE_TAJIKISTAN
+		STATE_TURKMENIA
+		STATE_SYRDARYA
+		STATE_JETISY
+		STATE_TIANSHAN
+		STATE_DZUNGARIA
+		STATE_SEMIRECHE
+		STATE_AKMOLINSK
+		STATE_AKTOBE
+		STATE_URALSK
+	}
+
+	required_states_fraction = 0.4
+
+	# Vanilla: always yes
+	ai_will_do = { te_ai_may_found_unions = yes }
+
+	possible = {
+		has_technology_researched = pan-nationalism
+	}
+}

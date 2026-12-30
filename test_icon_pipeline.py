@@ -297,6 +297,7 @@ class LensCopyTests(unittest.TestCase):
         (d / "a.txt").write_bytes(b"\xef\xbb\xbf" + (
             "shown = {\n\tgroups = { general }\n}\n"
             "hidden = {\n\tshow_in_lens = no # comment\n\tpact = { show_in_lens = no }\n}\n"
+            "asks = {\n\trequires_approval = yes\n\tshow_in_lens = no\n}\n"
             "nested_only = {\n\tpact = {\n\t\tshow_in_lens = no\n\t}\n}\n").encode("utf-8"))
         icons = root / "gfx" / "interface" / "icons" / "diplomatic_action_icons"
         icons.mkdir(parents=True)

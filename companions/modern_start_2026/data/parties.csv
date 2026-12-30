@@ -1,0 +1,156 @@
+tag,party,name,groups,sources,note
+USA,conservative,Republican Party,petty_bourgeoisie;industrialists;rural_folk;devout;landowners,wp_us_congress,
+USA,liberal,Democratic Party,trade_unions;intelligentsia,wp_us_congress;roper_2024,53% of union households voted for Harris in 2024
+USA,free_trade,Libertarian Party,,wp_us_congress,
+USA,green,Green Party,,wp_us_congress,
+USA,technocratic,Forward Party,,wp_us_congress,Founded in 2021
+USA,socialist,Party for Socialism and Liberation,,wp_us_congress,
+USA,communist,Communist Party USA,,wp_us_congress,
+CHI,communist,Chinese Communist Party,trade_unions;intelligentsia,wp_china_npc,The only party that may govern
+BHT,conservative,Bharatiya Janata Party,petty_bourgeoisie;industrialists;trade_unions;landowners;devout,wp_lok_sabha;theprint_bms;theprint_lokniti,"Unions: the BMS, India's largest federation, is its ally"
+BHT,liberal,Indian National Congress,intelligentsia;rural_folk,wp_lok_sabha;theprint_lokniti,It gained most among farmers and in villages in 2024
+BHT,socialist,Samajwadi Party,,wp_lok_sabha,
+BHT,communist,Communist Party of India (Marxist),,wp_lok_sabha,
+BHT,radical,All India Trinamool Congress,,wp_lok_sabha,
+BHT,populist,Aam Aadmi Party,,wp_lok_sabha,
+BHT,agrarian,Rashtriya Lok Dal,,wp_lok_sabha,The farmers of western Uttar Pradesh
+BHT,religious,Shiromani Akali Dal,,wp_lok_sabha,The Sikh party of Punjab
+RUS,conservative,United Russia,industrialists;intelligentsia,wp_duma,Our laws make Russia a one-party state: the others are only names
+RUS,communist,Communist Party of the Russian Federation,,wp_duma,
+RUS,populist,Liberal Democratic Party of Russia,,wp_duma,
+RUS,socialist,A Just Russia,,wp_duma,
+RUS,liberal,New People,,wp_duma,
+JAP,conservative,Liberal Democratic Party,petty_bourgeoisie;industrialists;rural_folk;landowners,wp_japan_diet,"Governs alone, with the votes of the Innovation Party"
+JAP,liberal,Constitutional Democratic Party,trade_unions;intelligentsia,wp_japan_diet,"Unions: many in Rengo, the largest federation, back it"
+JAP,free_trade,Japan Innovation Party,,wp_japan_diet,
+JAP,religious,Komeito,devout,wp_japan_diet,Left the government in October 2025
+JAP,populist,Sanseito,,wp_japan_diet,
+JAP,radical,Reiwa Shinsengumi,,wp_japan_diet,
+JAP,technocratic,Team Mirai,,wp_japan_diet,Founded in 2025
+JAP,communist,Japanese Communist Party,,wp_japan_diet,
+JAP,socialist,Social Democratic Party,,wp_japan_diet,
+GER,conservative,Christian Democratic Union,intelligentsia;industrialists;landowners;devout;rural_folk,wp_bundestag,With the CSU of Bavaria. Merz leads the intelligentsia
+GER,socialist,Social Democratic Party,trade_unions,wp_bundestag,Governs with the CDU
+GER,populist,Alternative for Germany,petty_bourgeoisie,wp_bundestag,The largest opposition party
+GER,green,Alliance 90/The Greens,,wp_bundestag,
+GER,radical,The Left,,wp_bundestag,
+GER,liberal,Free Democratic Party,,wp_bundestag,No seats since February 2025
+GER,technocratic,Volt Germany,,wp_bundestag,Seats only in the European Parliament
+FRA,liberal,Renaissance,intelligentsia;petty_bourgeoisie;industrialists,wp_france_assembly,With its allies MoDem and Horizons
+FRA,conservative,The Republicans,landowners;devout,wp_france_assembly,"Outside the government, but lets it stand"
+FRA,populist,National Rally,rural_folk,wp_france_assembly,
+FRA,socialist,Socialist Party,trade_unions,wp_france_assembly;ipsos_fr_2024,57% of manual workers voted for the National Rally in 2024; the unions stand on the left
+FRA,radical,La France Insoumise,,wp_france_assembly,
+FRA,green,The Ecologists,,wp_france_assembly,
+FRA,communist,French Communist Party,,wp_france_assembly,
+GBR,socialist,Labour Party,trade_unions;intelligentsia,wp_uk_commons,
+GBR,conservative,Conservative Party,industrialists;landowners;rural_folk;devout,wp_uk_commons,
+GBR,populist,Reform UK,petty_bourgeoisie,wp_uk_commons;yougov_2026,"Eight seats, but first among the middle occupations by January 2026"
+GBR,liberal,Liberal Democrats,,wp_uk_commons,
+GBR,green,Green Party,,wp_uk_commons,
+GBR,radical,Scottish National Party,,wp_uk_commons,
+GBR,communist,Communist Party of Britain,,wp_uk_commons,
+BRZ,socialist,Workers' Party,trade_unions;intelligentsia;rural_folk,wp_brazil_deputies,
+BRZ,conservative,Liberal Party,petty_bourgeoisie;landowners,wp_brazil_deputies,"Bolsonaro's party, the largest in the opposition"
+BRZ,liberal,Brazilian Democratic Movement,industrialists,wp_brazil_deputies,"Governs with the Workers' Party, as does the PSD"
+BRZ,religious,Republicans,devout,wp_brazil_deputies,Close to the Universal Church
+BRZ,agrarian,Progressistas,,wp_brazil_deputies,
+BRZ,free_trade,Novo,,wp_brazil_deputies,
+BRZ,radical,Socialism and Liberty Party,,wp_brazil_deputies,
+BRZ,green,Green Party,,wp_brazil_deputies,
+BRZ,communist,Communist Party of Brazil,,wp_brazil_deputies,
+UKR,liberal,Servant of the People,intelligentsia;petty_bourgeoisie;trade_unions;industrialists;rural_folk,wp_ukraine_rada;lb_volynets,"A majority on its own since 2019. The free unions' leader sits for Batkivshchyna, which has too few seats for the whole group"
+UKR,conservative,European Solidarity,devout;landowners,wp_ukraine_rada,
+UKR,populist,Batkivshchyna,,wp_ukraine_rada,
+UKR,free_trade,Holos,,wp_ukraine_rada,
+NIG,liberal,All Progressives Congress,trade_unions;industrialists;rural_folk;landowners,wp_nigeria_house,
+NIG,conservative,People's Democratic Party,petty_bourgeoisie;devout,wp_nigeria_house,
+NIG,socialist,Labour Party,intelligentsia,wp_nigeria_house,"Obi's party of 2023, strongest among the young and educated"
+NIG,radical,African Democratic Congress,,wp_nigeria_house,Most of the opposition joined it in 2025
+IDN,conservative,Gerindra,petty_bourgeoisie;trade_unions;landowners,wp_indonesia_dpr;setkab_unions,The heads of the union federations back Prabowo
+IDN,liberal,Golkar,industrialists,wp_indonesia_dpr,Governs with Gerindra
+IDN,religious,National Awakening Party,devout;rural_folk,wp_indonesia_dpr,The party of Nahdlatul Ulama. Governs with Gerindra
+IDN,socialist,Indonesian Democratic Party of Struggle,intelligentsia,wp_indonesia_dpr,
+IDN,radical,Labour Party,,wp_indonesia_dpr,No seats
+CAN,liberal,Liberal Party,intelligentsia;trade_unions,wp_canada_commons;tyee_unions,"Unions: several back the New Democrats, who hold seven seats, but members are only slightly likelier than others to vote for them"
+CAN,conservative,Conservative Party,petty_bourgeoisie;industrialists;rural_folk;landowners;devout,wp_canada_commons,
+CAN,socialist,New Democratic Party,,wp_canada_commons,
+CAN,radical,Bloc Québécois,,wp_canada_commons,
+CAN,green,Green Party,,wp_canada_commons,
+CAN,populist,People's Party,,wp_canada_commons,
+CAN,communist,Communist Party of Canada,,wp_canada_commons,
+AST,socialist,Labor Party,trade_unions;intelligentsia,wp_australia_house,
+AST,liberal,Liberal Party,petty_bourgeoisie;industrialists;devout,wp_australia_house,
+AST,agrarian,National Party,rural_folk;landowners,wp_australia_house,
+AST,green,Greens,,wp_australia_house,
+AST,populist,One Nation,,wp_australia_house,
+IRE,conservative,Fianna Fáil,intelligentsia;rural_folk;devout,wp_ireland_dail,
+IRE,liberal,Fine Gael,industrialists;landowners;petty_bourgeoisie,wp_ireland_dail,"Governs with Fianna Fáil. President Connolly, an independent, leads the middle classes, who did not all vote for the left"
+IRE,radical,Sinn Féin,trade_unions,wp_ireland_dail,The largest opposition party. Labour has too few seats for the whole group
+IRE,socialist,Labour Party,,wp_ireland_dail,
+IRE,green,Green Party,,wp_ireland_dail,
+IRE,religious,Aontú,,wp_ireland_dail,
+IRE,populist,Independent Ireland,,wp_ireland_dail,
+IRE,communist,People Before Profit,,wp_ireland_dail,
+NZL,conservative,National Party,industrialists;petty_bourgeoisie;rural_folk;landowners;devout,wp_nz_parliament,Governs with ACT and New Zealand First
+NZL,socialist,Labour Party,trade_unions;intelligentsia,wp_nz_parliament,
+NZL,free_trade,ACT New Zealand,,wp_nz_parliament,
+NZL,populist,New Zealand First,,wp_nz_parliament,
+NZL,green,Green Party,,wp_nz_parliament,
+NZL,radical,Te Pāti Māori,,wp_nz_parliament,
+SKO,liberal,Democratic Party,intelligentsia;petty_bourgeoisie;trade_unions,wp_korea_assembly;asiae_fktu,Unions: the FKTU signed a pact with Lee in May 2025
+SKO,conservative,People Power Party,industrialists;landowners;devout;rural_folk,wp_korea_assembly,
+SKO,radical,Rebuilding Korea Party,,wp_korea_assembly,
+SKO,socialist,Progressive Party,,wp_korea_assembly,
+SKO,free_trade,Reform Party,,wp_korea_assembly,
+TWN,liberal,Democratic Progressive Party,intelligentsia;petty_bourgeoisie;rural_folk,wp_taiwan_yuan,
+TWN,conservative,Kuomintang,trade_unions;industrialists;landowners;devout,wp_taiwan_yuan,"More seats than the government. No source settles the unions, so they go where the seats are"
+TWN,technocratic,Taiwan People's Party,,wp_taiwan_yuan,
+TWN,green,Green Party Taiwan,,wp_taiwan_yuan,
+TWN,socialist,Taiwan Statebuilding Party,,wp_taiwan_yuan,
+TWN,radical,New Power Party,,wp_taiwan_yuan,
+PAK,conservative,Muslim League (N),industrialists;petty_bourgeoisie,wp_pakistan_assembly,
+PAK,socialist,Pakistan Peoples Party,trade_unions;landowners,wp_pakistan_assembly,"President Zardari's party. In the majority, without ministers"
+PAK,radical,Tehreek-e-Insaf,intelligentsia;rural_folk,wp_pakistan_assembly;gallup_pk_2024,"Khan's party, whose members had to sit as independents. Strongest among graduates"
+PAK,religious,Jamiat Ulema-e-Islam (F),devout,wp_pakistan_assembly,
+PAK,liberal,Muttahida Qaumi Movement,,wp_pakistan_assembly,
+PER,conservative,Principlists,,wp_iran_majlis,"A current, not a party. No vote decides who governs, so there are only names"
+PER,liberal,Reformists,,wp_iran_majlis,"A current, not a party"
+PER,religious,Combatant Clergy Association,,wp_iran_majlis,
+ISR,conservative,Likud,petty_bourgeoisie;trade_unions;landowners,wp_knesset;jpost_voters,Unions: 46% of its voters earn less than the average; Labor has four seats
+ISR,religious,Shas,devout,wp_knesset,"In the majority, without ministers since July 2025"
+ISR,liberal,Yesh Atid,industrialists;intelligentsia,wp_knesset;jpost_voters,45% of its voters earn more than the average
+ISR,socialist,The Democrats,rural_folk,wp_knesset,"Labor and Meretz, merged in 2024. The kibbutzim"
+ISR,populist,Otzma Yehudit,,wp_knesset,Governs with Likud
+ISR,military,Blue and White,,wp_knesset,
+ISR,communist,Hadash,,wp_knesset,
+ISR,radical,Ra'am,,wp_knesset,
+ISR,free_trade,Yisrael Beiteinu,,wp_knesset,
+TUR,conservative,Justice and Development Party,petty_bourgeoisie;industrialists;devout,wp_turkey_assembly,Our laws make Turkey a one-party state: the others are only names
+TUR,socialist,Republican People's Party,,wp_turkey_assembly,
+TUR,populist,Nationalist Movement Party,,wp_turkey_assembly,
+TUR,radical,DEM Party,,wp_turkey_assembly,
+TUR,liberal,Good Party,,wp_turkey_assembly,
+TUR,religious,New Welfare Party,,wp_turkey_assembly,
+TUR,communist,Workers' Party of Turkey,,wp_turkey_assembly,
+POL,liberal,Civic Coalition,intelligentsia;industrialists,wp_poland_sejm,
+POL,conservative,Law and Justice,petty_bourgeoisie;trade_unions;devout;landowners,wp_poland_sejm;nfp_solidarity,Unions: Solidarity endorsed Nawrocki; the Left has too few seats for the whole group
+POL,agrarian,Polish People's Party,rural_folk,wp_poland_sejm,"Governs with the Civic Coalition, though most farmers vote for Law and Justice"
+POL,socialist,The Left,,wp_poland_sejm,Governs with the Civic Coalition
+POL,technocratic,Poland 2050,,wp_poland_sejm,Governs with the Civic Coalition
+POL,populist,Confederation,,wp_poland_sejm,
+POL,radical,Razem,,wp_poland_sejm,
+MEX,socialist,Morena,trade_unions;intelligentsia;rural_folk,wp_mexico_deputies,
+MEX,conservative,National Action Party,petty_bourgeoisie;industrialists;devout;landowners,wp_mexico_deputies,
+MEX,radical,Institutional Revolutionary Party,,wp_mexico_deputies,
+MEX,liberal,Citizens' Movement,,wp_mexico_deputies,
+MEX,green,Ecologist Green Party,,wp_mexico_deputies,Governs with Morena
+MEX,communist,Labor Party,,wp_mexico_deputies,Governs with Morena
+SAF,socialist,African National Congress,trade_unions;intelligentsia;rural_folk,wp_south_africa_assembly,Unions: COSATU is its ally
+SAF,liberal,Democratic Alliance,industrialists;petty_bourgeoisie;landowners,wp_south_africa_assembly,Governs with the ANC since June 2024
+SAF,conservative,Inkatha Freedom Party,,wp_south_africa_assembly,Governs with the ANC
+SAF,populist,uMkhonto weSizwe Party,,wp_south_africa_assembly,
+SAF,radical,Economic Freedom Fighters,,wp_south_africa_assembly,
+SAF,religious,African Christian Democratic Party,devout,wp_south_africa_assembly,
+SAF,agrarian,Freedom Front Plus,,wp_south_africa_assembly,Governs with the ANC
+SAF,communist,South African Communist Party,,wp_south_africa_assembly,Allied with the ANC

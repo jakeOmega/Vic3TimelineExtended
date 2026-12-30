@@ -1,0 +1,29 @@
+﻿# The 2026 start: starts the rebellions already under way, and checks. Hidden
+namespace = te_modern_start_rebellions
+
+te_modern_start_rebellions.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_rebellions_movements = yes
+	}
+}
+
+te_modern_start_rebellions.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_rebellions_begin = yes
+	}
+}
+
+te_modern_start_rebellions.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_rebellions_check = yes
+	}
+}

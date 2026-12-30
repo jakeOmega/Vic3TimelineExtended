@@ -1,0 +1,195 @@
+﻿# The 2026 start: population, ages and cultures.
+
+# Country scope. Adds a primary culture, unless vanilla's definition of the country gave it already
+te_modern_start_primary_culture = {
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:$CULTURE$ } }
+		add_primary_culture = cu:$CULTURE$
+	}
+}
+
+# No scope. Runs once while history loads, at the end of common/history/extra_history.txt
+te_modern_start_people_setup = {
+	debug_log = "TE_MODERN_START setup people"
+	# Countries whose tag vanilla defines for the peoples who ruled there in 1836. Those with a tag of this mod's own have their
+	# cultures in data/countries. This runs after the culture merges, so it names what they made: Chinese, not Yue
+	# American and Afro-American, now that segregation is over
+	c:USA ?= {
+		te_modern_start_primary_culture = { CULTURE = cm_american }
+		te_modern_start_primary_culture = { CULTURE = afro_american }
+	}
+	# Every people of Brazil
+	c:BRZ ?= {
+		te_modern_start_primary_culture = { CULTURE = brazilian }
+		te_modern_start_primary_culture = { CULTURE = afro_brazilian }
+	}
+	c:CUB ?= {
+		te_modern_start_primary_culture = { CULTURE = caribeno }
+		te_modern_start_primary_culture = { CULTURE = afro_caribeno }
+	}
+	c:DOM ?= {
+		te_modern_start_primary_culture = { CULTURE = caribeno }
+		te_modern_start_primary_culture = { CULTURE = afro_caribeno }
+	}
+	# The plurinational state of 2009
+	c:BOL ?= {
+		te_modern_start_primary_culture = { CULTURE = bolivian }
+		te_modern_start_primary_culture = { CULTURE = quechua }
+		te_modern_start_primary_culture = { CULTURE = aimara }
+		te_modern_start_primary_culture = { CULTURE = guarani }
+	}
+	c:IDN ?= {
+		te_modern_start_primary_culture = { CULTURE = javan }
+		te_modern_start_primary_culture = { CULTURE = moluccan }
+		te_modern_start_primary_culture = { CULTURE = malay }
+		te_modern_start_primary_culture = { CULTURE = sumatran }
+		te_modern_start_primary_culture = { CULTURE = batak }
+		te_modern_start_primary_culture = { CULTURE = balinese }
+		te_modern_start_primary_culture = { CULTURE = bornean }
+		te_modern_start_primary_culture = { CULTURE = dayak }
+	}
+	# The peoples of its scheduled languages with a state of their own
+	c:BHT ?= {
+		te_modern_start_primary_culture = { CULTURE = hindustani }
+		te_modern_start_primary_culture = { CULTURE = bihari }
+		te_modern_start_primary_culture = { CULTURE = bengali }
+		te_modern_start_primary_culture = { CULTURE = marathi }
+		te_modern_start_primary_culture = { CULTURE = telegu }
+		te_modern_start_primary_culture = { CULTURE = tamil }
+		te_modern_start_primary_culture = { CULTURE = gujarati }
+		te_modern_start_primary_culture = { CULTURE = kannada }
+		te_modern_start_primary_culture = { CULTURE = rajput }
+		te_modern_start_primary_culture = { CULTURE = malayalam }
+		te_modern_start_primary_culture = { CULTURE = oriya }
+		te_modern_start_primary_culture = { CULTURE = panjabi }
+		te_modern_start_primary_culture = { CULTURE = assamese }
+	}
+	# The four provinces' peoples, and Urdu's
+	c:PAK ?= {
+		te_modern_start_primary_culture = { CULTURE = panjabi }
+		te_modern_start_primary_culture = { CULTURE = pashtun }
+		te_modern_start_primary_culture = { CULTURE = sindi }
+		te_modern_start_primary_culture = { CULTURE = baluchi }
+		te_modern_start_primary_culture = { CULTURE = hindustani }
+	}
+	c:AFG ?= {
+		te_modern_start_primary_culture = { CULTURE = pashtun }
+		te_modern_start_primary_culture = { CULTURE = tajik }
+		te_modern_start_primary_culture = { CULTURE = hazara }
+		te_modern_start_primary_culture = { CULTURE = uzbek }
+	}
+	# The constitution of 2005 names Arabs and Kurds
+	c:IRQ ?= {
+		te_modern_start_primary_culture = { CULTURE = mashriqi }
+		te_modern_start_primary_culture = { CULTURE = kurdish }
+	}
+	# The founding peoples of the federation
+	c:ETH ?= {
+		te_modern_start_primary_culture = { CULTURE = oromo }
+		te_modern_start_primary_culture = { CULTURE = amhara }
+		te_modern_start_primary_culture = { CULTURE = sidama }
+		te_modern_start_primary_culture = { CULTURE = somali }
+		te_modern_start_primary_culture = { CULTURE = tigray }
+		te_modern_start_primary_culture = { CULTURE = afar }
+	}
+	c:KON ?= {
+		te_modern_start_primary_culture = { CULTURE = luba }
+		te_modern_start_primary_culture = { CULTURE = bakongo }
+		te_modern_start_primary_culture = { CULTURE = mongo }
+		te_modern_start_primary_culture = { CULTURE = lacustrine_bantu }
+		te_modern_start_primary_culture = { CULTURE = lunda }
+		te_modern_start_primary_culture = { CULTURE = fluvian_bantu }
+	}
+	# Uganda, whose tag is vanilla's Buganda
+	c:BUG ?= {
+		te_modern_start_primary_culture = { CULTURE = lacustrine_bantu }
+		te_modern_start_primary_culture = { CULTURE = baganda }
+		te_modern_start_primary_culture = { CULTURE = luo }
+		te_modern_start_primary_culture = { CULTURE = nilotic }
+		te_modern_start_primary_culture = { CULTURE = azande }
+	}
+	# Indigenous Liberians, ruled by the settlers' descendants until 1980
+	c:LIB ?= {
+		te_modern_start_primary_culture = { CULTURE = mande }
+		te_modern_start_primary_culture = { CULTURE = bassa }
+		te_modern_start_primary_culture = { CULTURE = kru }
+		te_modern_start_primary_culture = { CULTURE = kissi }
+	}
+	c:MAL ?= {
+		te_modern_start_primary_culture = { CULTURE = bambara }
+		te_modern_start_primary_culture = { CULTURE = senufo }
+		te_modern_start_primary_culture = { CULTURE = fulbe }
+		te_modern_start_primary_culture = { CULTURE = mande }
+		te_modern_start_primary_culture = { CULTURE = songhai }
+		te_modern_start_primary_culture = { CULTURE = tuareg }
+	}
+	c:ZIM ?= {
+		te_modern_start_primary_culture = { CULTURE = shona }
+		te_modern_start_primary_culture = { CULTURE = nguni }
+	}
+	c:SUD ?= {
+		te_modern_start_primary_culture = { CULTURE = sudanese }
+		te_modern_start_primary_culture = { CULTURE = beja }
+		te_modern_start_primary_culture = { CULTURE = nuba }
+		te_modern_start_primary_culture = { CULTURE = fur }
+	}
+	# The three constituent peoples
+	c:BOS ?= {
+		te_modern_start_primary_culture = { CULTURE = bosniak }
+		te_modern_start_primary_culture = { CULTURE = serb }
+		te_modern_start_primary_culture = { CULTURE = croat }
+	}
+	c:SPA ?= {
+		te_modern_start_primary_culture = { CULTURE = spanish }
+		te_modern_start_primary_culture = { CULTURE = catalan }
+		te_modern_start_primary_culture = { CULTURE = galician }
+		te_modern_start_primary_culture = { CULTURE = basque }
+		te_modern_start_primary_culture = { CULTURE = asturleonese }
+	}
+	c:BEL ?= {
+		te_modern_start_primary_culture = { CULTURE = flemish }
+		te_modern_start_primary_culture = { CULTURE = wallonian }
+	}
+	c:SWI ?= {
+		te_modern_start_primary_culture = { CULTURE = alemannic }
+		te_modern_start_primary_culture = { CULTURE = francoprovencal }
+		te_modern_start_primary_culture = { CULTURE = cm_italian }
+	}
+	# The Treaty of Waitangi's two parties
+	c:NZL ?= {
+		te_modern_start_primary_culture = { CULTURE = british }
+		te_modern_start_primary_culture = { CULTURE = maori }
+	}
+	c:CAN ?= {
+		te_modern_start_primary_culture = { CULTURE = anglo_canadian }
+		te_modern_start_primary_culture = { CULTURE = franco_canadian }
+	}
+}
+
+# No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
+te_modern_start_people_opening = {
+	debug_log = "TE_MODERN_START opening people"
+	if = {
+		limit = {
+			c:BUG ?= { country_has_primary_culture = cu:lacustrine_bantu }
+			c:PAK ?= { country_has_primary_culture = cu:panjabi }
+			c:BHT ?= { country_has_primary_culture = cu:bihari }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_primary_cultures date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_primary_cultures (Uganda, Pakistan or India lacks a people that te_modern_start_people_setup gives it: move the additions to te_modern_start_people_opening)"
+	}
+	# Australia had 5.1 million people on Christmas Island in the first draft, and Britain 640,000 in the Chagos
+	if = {
+		limit = {
+			c:AST ?= { any_scope_state = { state_region = s:STATE_EAST_JAVA state_population < 20000 } }
+			c:GBR ?= { any_scope_state = { state_region = s:STATE_CEYLON state_population < 20000 } }
+			c:USA ?= { any_scope_state = { state_region = s:STATE_CALIFORNIA state_population > 36000000 } }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_state_people date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_state_people (Christmas Island or the Chagos has more than 20,000 people, or California fewer than 36 million: run build_economy.py)"
+	}
+}

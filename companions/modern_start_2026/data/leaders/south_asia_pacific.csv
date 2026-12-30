@@ -1,0 +1,62 @@
+tag,first,last,roles,born,female,culture,religion,interest_group,ideology,traits,home,sources,note
+ARK,Twan Mrat,Naing,ruler,1978.11.7,,burmese,,armed_forces,authoritarian,basic_political_operator,ARAKAN,rulers_org;wp_state_leaders;wikidata,Commander of the Arakan Army. Wikidata Q23760967
+AST,Sam,Mostyn,ruler,1965.9.13,yes,australian,,landowners,moderate,basic_political_operator;basic_entrepreneur,NEW_SOUTH_WALES,rulers_org;wp_state_leaders;wikidata,Governor-general. Wikidata Q105100733
+AST,Anthony,Albanese,ig_leader,1963.3.2,,australian,,trade_unions,reformer,expert_political_operator,NEW_SOUTH_WALES,rulers_org;wp_state_leaders;wikidata,Head of government since 2022. Wikidata Q335697
+AST,David,Johnston,admiral,1962.7.1,,australian,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q16730377. Only the year of birth is known
+BGD,Muhammad,Yunus,ruler;ig_leader,1940.6.28,,bengali,,intelligentsia,moderate,basic_political_operator;basic_entrepreneur,EAST_BENGAL,rulers_org;wp_state_leaders;wikidata,Chief adviser of the interim government until February 2026. Wikidata Q43969
+BGD,Mohammed,Shahabuddin,ig_leader,1949.12.10,,bengali,,petty_bourgeoisie,moderate,basic_political_operator;master_bureaucrat,EAST_BENGAL,rulers_org;wp_state_leaders;wikidata,Head of state since 2023. Wikidata Q116763154
+BGD,Waker,uz-Zaman,general,1966.9.16,,bengali,,armed_forces,moderate,,,wp_chiefs;wikidata,Chief of the army staff. Wikidata Q104596552
+BHT,Narendra,Modi,ruler;ig_leader,1950.9.17,,gujarati,hindu,petty_bourgeoisie,traditionalist,experienced_political_operator,GUJARAT,rulers_org;wp_state_leaders;wikidata,Head of government since 2014. Bharatiya Janata Party. Wikidata Q1058
+BHT,Droupadi,Murmu,ig_leader,1958.6.20,yes,oriya,,industrialists,traditionalist,experienced_political_operator,ORISSA,rulers_org;wp_state_leaders;wikidata,Head of state since 2022. Bharatiya Janata Party. Wikidata Q19901232
+BHT,Anil,Chauhan,general,1961.5.18,,hindustani,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q44662523
+BRU,Sultan,Hassanal Bolkiah,ruler,1946.7.15,,dayak,sunni,landowners,royalist,expert_political_operator,NORTH_BORNEO,rulers_org;wp_state_leaders;wikidata,Monarch since 1967. Wikidata Q57327. Religion: Wikidata
+BRU,Crown Prince,Al-Muhtadee Billah,heir,1974.2.17,,dayak,sunni,landowners,moderate,,NORTH_BORNEO,wp_heirs;wikidata,Heir to the throne. Wikidata Q431442. Religion: Wikidata
+BRU,Haszaimi,Bol Hassan,general,1965.7.1,,malay,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q114800528. No published birth date: 60 years old by the rule
+BUR,Min Aung,Hlaing,ruler,1956.7.3,,burmese,,armed_forces,authoritarian,basic_political_operator,MANDALAY,rulers_org;wp_state_leaders;wikidata,Acting president and chairman of the State Security and Peace Commission. Wikidata Q3462649
+BUR,Nyo,Saw,ig_leader,1965.7.1,,burmese,,petty_bourgeoisie,moderate,basic_political_operator,,rulers_org;wp_state_leaders;wikidata,Head of government. Wikidata Q19709959. No published birth date: 60 years old by the rule
+CEY,Anura Kumara,Dissanayake,ruler;ig_leader,1968.11.24,,sinhala,,trade_unions,reformer,experienced_political_operator,CEYLON,rulers_org;wp_state_leaders;wikidata,President since 2024. National People's Power. Wikidata Q4777855
+CEY,Harini,Amarasuriya,ig_leader,1970.3.6,yes,sinhala,,intelligentsia,moderate,basic_political_operator;erudite,CEYLON,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. Wikidata Q98298397
+CEY,Lasantha,Rodrigo,general,1965.7.1,,sinhala,,armed_forces,moderate,,,army_lk_rodrigo;wikidata,Commander of the army. Wikidata Q132015555. No published birth date: 60 years old by the rule
+FJI,Sitiveni,Rabuka,ruler;ig_leader,1948.9.13,,melanesian,,industrialists,market_liberal,expert_political_operator;experienced_diplomat,FIJI,rulers_org;wp_state_leaders;wikidata;wp_party,Head of government since 2022. People's Alliance. Wikidata Q981549
+FJI,Ratu Naiqama,Lalabalavu,ig_leader,1953.12.23,,melanesian,,petty_bourgeoisie,traditionalist,basic_political_operator,,rulers_org;wp_state_leaders;wikidata,Head of state. Social Democratic Liberal Party. Wikidata Q6959729
+FJI,Jone,Kalouniwai,general,1968.7.7,,melanesian,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q110303465
+IDN,Prabowo,Subianto,ruler;ig_leader,1951.10.17,,javan,,petty_bourgeoisie,traditionalist,basic_political_operator;basic_entrepreneur,WEST_JAVA,rulers_org;wp_state_leaders;wikidata,President since 2024. Great Indonesia Movement Party. Wikidata Q2107268
+IDN,Agus,Subiyanto,general,1967.8.5,,javan,,armed_forces,moderate,,WEST_JAVA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q56399696
+MCR,Wesley,Simina,ruler;ig_leader,1961.9.10,,micronesian,,intelligentsia,moderate,experienced_political_operator,,rulers_org;wp_state_leaders;wikidata,President since 2023. Wikidata Q7984081
+MHL,Hilda,Heine,ruler;ig_leader,1951.4.6,yes,micronesian,,intelligentsia,moderate,experienced_political_operator,EAST_MICRONESIA,rulers_org;wp_state_leaders;wikidata,President since 2024. Wikidata Q20090884
+MLD,Mohamed,Muizzu,ruler;ig_leader,1978.6.15,,sinhala,,industrialists,market_liberal,experienced_political_operator;engineer,CEYLON,rulers_org;wp_state_leaders;wikidata,President since 2023. People's National Congress. Wikidata Q116293030
+MLD,Ibrahim,Hilmy,general,1969.7.1,,sinhala,,armed_forces,moderate,,CEYLON,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q130293638. Only the year of birth is known
+MLY,Sultan,Ibrahim Iskandar,ruler,1958.11.22,,malay,,landowners,royalist,basic_political_operator,MALAYA,rulers_org;wp_state_leaders;wikidata,Monarch since 2024. Wikidata Q2657043
+MLY,Anwar,Ibrahim,ig_leader,1947.8.10,,malay,,intelligentsia,liberal_leader,expert_political_operator,MALAYA,rulers_org;wp_state_leaders;wikidata,Head of government since 2022. People's Justice Party. Wikidata Q299574
+MLY,Zulhelmy,Ithnain,admiral,1968.1.2,,malay,,armed_forces,moderate,,MALAYA,wp_chiefs;wikidata,Head of the armed forces (acting). Wikidata Q130270544
+MUS,Navin,Ramgoolam,ruler;ig_leader,1947.7.14,,bihari,,trade_unions,reformer,expert_political_operator;experienced_diplomat,INDIAN_OCEAN_TERRITORY,rulers_org;wp_state_leaders;wikidata,Head of government. Labour Party. Wikidata Q57836
+MUS,Dharam,Gokhool,ig_leader,1949.10.25,,bihari,,intelligentsia,reformer,basic_political_operator;master_bureaucrat,INDIAN_OCEAN_TERRITORY,rulers_org;wp_state_leaders;wikidata,Head of state since 2024. Labour Party. Wikidata Q131403499
+NRU,David,Adeang,ruler;ig_leader,1969.11.24,,melanesian,,industrialists,market_liberal,experienced_political_operator,NAURU,rulers_org;wp_state_leaders;wikidata,President since 2023. Nauru First. Wikidata Q58096
+NZL,Dame Cindy,Kiro,ruler,1958.7.2,yes,australian,,landowners,moderate,experienced_political_operator;erudite,NORTH_ISLAND,rulers_org;wp_state_leaders;wikidata,Governor-general. Wikidata Q17180701
+NZL,Christopher,Luxon,ig_leader,1970.7.19,,australian,,industrialists,market_liberal,basic_political_operator;basic_entrepreneur,SOUTH_ISLAND,rulers_org;wp_state_leaders;wikidata,Head of government since 2023. Wikidata Q74370310
+NZL,Tony,Davies,general,1965.7.1,,australian,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q124454592. No published birth date: 60 years old by the rule
+PHI,Ferdinand,Marcos Jr.,ruler;ig_leader,1957.9.13,,tagalog,,industrialists,market_liberal,expert_political_operator,LUZON,rulers_org;wp_state_leaders;wikidata;wp_party,President since 2022. Partido Federal ng Pilipinas. Wikidata Q983324
+PHI,Romeo,Brawner,general,1968.3.18,,tagalog,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q110015817
+PPU,Sir Bob,Dadae,ruler,1961.3.8,,melanesian,,landowners,moderate,basic_political_operator,EASTERN_NEW_GUINEA,rulers_org;wp_state_leaders;wikidata,Governor-general. Wikidata Q28647870
+PPU,James,Marape,ig_leader,1971.4.24,,melanesian,,trade_unions,reformer,experienced_political_operator,EASTERN_NEW_GUINEA,rulers_org;wp_state_leaders;wikidata,Head of government since 2019. Wikidata Q6138903
+PPU,Philip,Polewara,admiral,1965.7.1,,melanesian,,armed_forces,moderate,,,png_polewara,Head of the armed forces since June 2024. No published birth date: 60 years old by the rule
+SGP,Wong,Lawrence,ruler;ig_leader,1972.12.18,,min,,industrialists,market_liberal,experienced_political_operator,MALAYA,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. People's Action Party. Wikidata Q6504758
+SGP,Tharman,Shanmugaratnam,ig_leader,1957.1.22,,tamil,,petty_bourgeoisie,market_liberal,experienced_political_operator,MALAYA,rulers_org;wp_state_leaders;wikidata,Head of state since 2023. People's Action Party. Wikidata Q983752
+SGP,Aaron,Beng,admiral,1981.7.1,,min,,armed_forces,moderate,,MALAYA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q105647501. Only the year of birth is known
+SLB,Sir David,Tiva Kapu,ruler,1965.7.1,,melanesian,,landowners,moderate,basic_political_operator,SOLOMON_ISLANDS,rulers_org;wp_state_leaders;wikidata,Governor-general. Wikidata Q126719605. No published birth date: 60 years old by the rule
+SLB,Jeremiah,Manele,ig_leader,1968.4.15,,melanesian,,intelligentsia,moderate,experienced_political_operator;experienced_diplomat,,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. Wikidata Q6180897. Only the month of birth is known
+SYC,Patrick,Herminie,ruler;ig_leader,1963.9.22,,afro_antillean,,trade_unions,reformer,basic_political_operator,INDIAN_OCEAN_TERRITORY,rulers_org;wp_state_leaders;wikidata,President since 2025. United Seychelles Party. Wikidata Q16190544
+TLS,José,Ramos-Horta,ruler;ig_leader,1949.12.26,,moluccan,,intelligentsia,moderate,expert_political_operator;experienced_diplomat,SUNDA_ISLANDS,rulers_org;wp_state_leaders;wikidata,President since 2022. Wikidata Q11665
+TLS,Xanana,Gusmão,ig_leader,1946.6.20,,moluccan,,trade_unions,reformer,experienced_political_operator,SUNDA_ISLANDS,rulers_org;wp_state_leaders;wikidata,Head of government since 2023. National Congress for Timorese Reconstruction. Wikidata Q11509
+TLS,Falur Rate,Laek,general,1955.7.9,,moluccan,,armed_forces,moderate,,SUNDA_ISLANDS,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q18421274
+TNG,King,Tupou VI,ruler,1959.7.12,,polynesian,,landowners,royalist,experienced_political_operator,,rulers_org;wp_state_leaders;wikidata,Monarch since 2012. Wikidata Q208497
+TNG,Fatafehi,Fakafanua,ig_leader,1985.3.20,,polynesian,,intelligentsia,moderate,experienced_political_operator,,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Wikidata Q5437258
+TNG,Crown Prince,Tupoutoʻa ʻUlukalala,heir,1985.9.17,,polynesian,,landowners,moderate,,,wp_heirs;wikidata,Heir to the throne. Wikidata Q1583552
+TNG,Tupou Tongapoʻuli,Aleamotuʻa,general,1966.7.1,,polynesian,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q25701935. Only the year of birth is known
+TVL,Sir Tofiga Vaevalu,Falani,ruler,1965.7.1,,micronesian,,landowners,moderate,basic_political_operator,,rulers_org;wp_state_leaders;wikidata,Governor-general. Wikidata Q108906680. No published birth date: 60 years old by the rule
+TVL,Feleti,Teo,ig_leader,1962.10.9,,micronesian,,intelligentsia,moderate,basic_political_operator;basic_diplomat,EAST_MICRONESIA,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. Wikidata Q5441662
+UWS,Youxiang,Bao,ruler,1949.9.14,,shan,,armed_forces,authoritarian,basic_political_operator,,rulers_org;wp_state_leaders;wikidata,Leader of the United Wa State Party. Wikidata Q8925134
+VNT,Jotham,Napat,ruler;ig_leader,1972.8.7,,melanesian,,intelligentsia,moderate,basic_political_operator,,rulers_org;wp_state_leaders;wikidata,Head of government. Wikidata Q115252004
+VNT,Nikenike,Vurobaravu,ig_leader,1951.12.3,,melanesian,,trade_unions,reformer,basic_political_operator;basic_diplomat,VANUATU,rulers_org;wp_state_leaders;wikidata,Head of state since 2022. Vanua'aku Pati. Wikidata Q113239716
+WSM,Laʻauli Leuatea,Schmidt,ruler;ig_leader,1966.4.14,,polynesian,,intelligentsia,moderate,experienced_political_operator,,rulers_org;wp_state_leaders;wikidata,Head of government. Faʻatuatua i le Atua Samoa ua Tasi. Wikidata Q16734600
+WSM,Tuimalealiʻifano Vaʻaletoa,Sualauvi II,ig_leader,1947.4.29,,polynesian,,petty_bourgeoisie,moderate,basic_political_operator,TONGA,rulers_org;wp_state_leaders;wikidata,Head of state since 2017. Wikidata Q32014514

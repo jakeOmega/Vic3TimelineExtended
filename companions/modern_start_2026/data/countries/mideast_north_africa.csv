@@ -1,0 +1,8 @@
+tag,name,adjective,type,tier,cultures,capital,color,sources,note
+QTR,Qatar,Qatari,recognized,city_state,bedouin,ABU_DHABI,42 77 140,,
+TNC,Northern Cyprus,Northern Cypriot,unrecognized,city_state,turkish,CYPRUS,143 170 94,,
+RSF,Sudan (Nyala government),Sudanese,unrecognized,kingdom,sudanese fur nuba,DARFUR,200 85 192,,
+HOU,Yemen (Sanaa government),Yemeni,unrecognized,principality,yemenite,YEMEN,69 229 193,,
+SYE,South Yemen,South Yemeni,unrecognized,kingdom,yemenite bedouin,YEMEN,140 107 77,,
+SDF,North and East Syria,North-East Syrian,unrecognized,principality,mashriqi kurdish bedouin assyrian,DEIR_EZ_ZOR,91 72 170,,
+LBE,Libya (Benghazi government),Libyan,unrecognized,kingdom,maghrebi bedouin berber,LIBYA,74 200 60,,

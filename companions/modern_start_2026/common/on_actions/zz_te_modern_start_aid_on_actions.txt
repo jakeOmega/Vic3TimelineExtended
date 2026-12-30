@@ -1,0 +1,25 @@
+﻿# The money Ukraine's partners send: is it still coming in February, July and December 2026?
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_aid_month
+	}
+}
+
+te_modern_start_aid_month = {
+	trigger = {
+		game_date >= 2026.2.1
+		game_date < 2026.12.15
+		exists = c:UKR
+		OR = {
+			game_date < 2026.2.15
+			AND = {
+				game_date >= 2026.7.1
+				game_date < 2026.7.15
+			}
+			game_date >= 2026.12.1
+		}
+	}
+	effect = {
+		te_modern_start_aid_check = yes
+	}
+}

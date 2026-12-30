@@ -1,0 +1,77 @@
+﻿# The European Union: 27 members, led by Germany as the largest economy. A shared market and currency need a bloc; NATO is
+# treaties, because a country can join only one bloc.
+POWER_BLOCS = {
+	c:GER ?= {
+		create_power_bloc = {
+			name = te_modern_start_eu
+			map_color = { 0 51 153 }
+			founding_date = 1993.11.1 # the Maastricht Treaty
+			identity = identity_trade_league
+			principle = principle_internal_trade_1
+			member = c:FRA
+			member = c:AUS
+			member = c:BEL
+			member = c:BUL
+			member = c:CRO
+			member = c:CYP
+			member = c:CZE
+			member = c:DEN
+			member = c:EST
+			member = c:FIN
+			member = c:GRE
+			member = c:HUN
+			member = c:IRE
+			member = c:ITA
+			member = c:LAT
+			member = c:LIT
+			member = c:LUX
+			member = c:MLT
+			member = c:NET
+			member = c:POL
+			member = c:POR
+			member = c:ROM
+			member = c:SLV
+			member = c:SLO
+			member = c:SPA
+			member = c:SWE
+		}
+		if = {
+			limit = { has_dlc_feature = power_bloc_features }
+			power_bloc = { add_principle = principle_monetary_union_2 }
+		}
+		add_modifier = { name = te_modern_start_eu_leader days = 7305 }
+		# In the second test game Spain and Cyprus left on the first day, and 17 members had by April: a trade league lets a
+		# member go once the bloc's hold on it is 30 or less, a new bloc has none, and 26 members cost it 26 cohesion.
+		# The most hold a bloc can have on a country is 1,000
+		power_bloc ?= {
+			add_cohesion_number = 40
+			add_modifier = { name = te_modern_start_eu_treaties days = 7305 }
+			add_leverage = { target = c:FRA value = 400 }
+			add_leverage = { target = c:AUS value = 400 }
+			add_leverage = { target = c:BEL value = 400 }
+			add_leverage = { target = c:BUL value = 400 }
+			add_leverage = { target = c:CRO value = 400 }
+			add_leverage = { target = c:CYP value = 400 }
+			add_leverage = { target = c:CZE value = 400 }
+			add_leverage = { target = c:DEN value = 400 }
+			add_leverage = { target = c:EST value = 400 }
+			add_leverage = { target = c:FIN value = 400 }
+			add_leverage = { target = c:GRE value = 400 }
+			add_leverage = { target = c:HUN value = 400 }
+			add_leverage = { target = c:IRE value = 400 }
+			add_leverage = { target = c:ITA value = 400 }
+			add_leverage = { target = c:LAT value = 400 }
+			add_leverage = { target = c:LIT value = 400 }
+			add_leverage = { target = c:LUX value = 400 }
+			add_leverage = { target = c:MLT value = 400 }
+			add_leverage = { target = c:NET value = 400 }
+			add_leverage = { target = c:POL value = 400 }
+			add_leverage = { target = c:POR value = 400 }
+			add_leverage = { target = c:ROM value = 400 }
+			add_leverage = { target = c:SLV value = 400 }
+			add_leverage = { target = c:SLO value = 400 }
+			add_leverage = { target = c:SPA value = 400 }
+			add_leverage = { target = c:SWE value = 400 }
+		}
+	}
+}

@@ -1,0 +1,42 @@
+﻿# The scientists, artists, stars and astronauts of January 1, 2026
+# (common/scripted_effects/te_modern_start_luminaries.txt), and their self-check
+
+on_game_started_after_lobby = {
+	on_actions = {
+		te_modern_start_luminaries_opening
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_luminaries_month
+	}
+}
+
+te_modern_start_luminaries_opening = {
+	effect = {
+		if = {
+			limit = { te_lum_on = yes }
+			te_modern_start_place_luminaries = yes
+		}
+	}
+}
+
+te_modern_start_luminaries_month = {
+	effect = {
+		if = {
+			limit = { te_lum_on = yes }
+			te_modern_start_luminaries_stay = yes
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_modern_start_luminaries_done }
+					game_date >= 2026.1.15
+				}
+				set_global_variable = { name = te_modern_start_luminaries_done value = 1 }
+				# Again: literacy and living standards read 0 as the campaign opens, so each country's chance of births did too
+				te_lum_world_year = yes
+				te_modern_start_selfcheck_luminaries = yes
+			}
+		}
+	}
+}

@@ -6290,9 +6290,9 @@ Vanilla names the target `scope:target_country` in every AI block (600+ uses in 
 
 ## Every New Diplomatic Action Needs a Lens-Toolbar Icon
 
-The engine loads `gfx/interface/icons/lens_toolbar_icons/<action_key>.dds` for every diplomatic action without `show_in_lens = no`, whatever `texture =` says. A missing file does not hide the action. It shows up as `VFSOpen Error: gfx/interface/icons/lens_toolbar_icons/<action_key>.dds not found` in `debug.log` every session, and the button draws with no icon. Ship a DDS with the action: a copy of the nearest existing icon is enough. `test_diplomatic_action_lens_icons.py` checks every mod action against git's index, so it runs in CI without `gfx/` (Administer Seabed Claims shipped without one; added 2026-10-17). The covert operations do this (`test_covert_op_registry.py` checks it when `gfx/` is checked out), as do the three nuclear-crisis actions (`test_nuclear_deterrence.py`), whose 100×100 icons are downscaled from the 1024×1024 `nuke_diplo_action.dds` so the repository does not carry two more 4 MB copies. For an action whose icon comes from the FLUX pipeline (`scripts/image_pipeline/generate_icons.py`), `--stage write` keeps the lens copy byte-identical to the action icon, which is what vanilla ships. It skips actions with `show_in_lens = no`. Wiring a new `texture =` without it leaves the old lens file showing: #535 did exactly that, and every covert operation kept its thumbs-down placeholder in the lens bar while the country menu showed the new art.
+The engine loads `gfx/interface/icons/lens_toolbar_icons/<action_key>.dds` for every diplomatic action without `show_in_lens = no`, whatever `texture =` says. A missing file does not hide the action. It shows up as `VFSOpen Error: gfx/interface/icons/lens_toolbar_icons/<action_key>.dds not found` in `debug.log` every session, and the button draws with no icon. Ship a DDS with the action: a copy of the nearest existing icon is enough. `test_diplomatic_action_lens_icons.py` checks every mod action against git's index, so it runs in CI without `gfx/` (Administer Seabed Claims shipped without one; added 2026-10-17). The covert operations do this (`test_covert_op_registry.py` checks it when `gfx/` is checked out), as do the three nuclear-crisis actions (`test_nuclear_deterrence.py`), whose 100×100 icons are downscaled from the 1024×1024 `nuke_diplo_action.dds` so the repository does not carry two more 4 MB copies. For an action whose icon comes from the FLUX pipeline (`scripts/image_pipeline/generate_icons.py`), `--stage write` keeps the lens copy byte-identical to the action icon, which is what vanilla ships. It skips actions with `show_in_lens = no`, unless they ask for approval. Wiring a new `texture =` without it leaves the old lens file showing: #535 did exactly that, and every covert operation kept its thumbs-down placeholder in the lens bar while the country menu showed the new art.
 
-`show_in_lens = no` keeps an action off the lens bar but does not stop every lookup: `voluntary_union`, which has it, still logged `VFSOpen Error: …/lens_toolbar_icons/voluntary_union.dds not found` once in a session (2026-10-05) while `voluntary_union_decentralized` did not. When one shows up, give the action the byte copy anyway.
+`show_in_lens = no` keeps an action off the lens bar but does not stop every lookup: `voluntary_union`, which has it, still logged `VFSOpen Error: …/lens_toolbar_icons/voluntary_union.dds not found` once in a session (2026-10-05) while `voluntary_union_decentralized` did not. When one shows up, give the action the byte copy anyway. **An action with `requires_approval = yes` always needs it**: the envelope that asks a player for approval draws `lens_toolbar_icons/<action_key>.dds`, not `texture =` (vanilla's `proposal_types` give these a dynamic texture), and a missing one is a pink face. Ask for a Vote shipped that way (2026-12-30). With `can_use_obligations = yes`, vanilla ships `<action_key>_obligation.dds` beside it. `test_diplomatic_action_lens_icons.py` holds the first.
 
 ## An Approach-to-Target Model Never Reaches an Absorbing Boundary — Give the Step a Floor There
 
@@ -6358,6 +6358,11 @@ and treat a pact that vanished as broken **by choice** only when it could stand 
 `forced_duration` (12 months for the embargo, during which the holder cannot break it) is over
 (`un_teeth_embargo_busted`). The phase-5 review caught UN embargoes that would all have broken
 by themselves and been booked as sanctions busting.
+
+**A pact made by script has no `forced_duration`, so the AI may end it at once** (2026 start, eighth test game: six of 14 scripted
+embargoes gone in two months; the saves show `forced_duration=12` only on embargoes made in play). Vanilla's embargo `will_break` is
+true whenever relations are above hostile (-80), so an AI holder keeps a scripted one only if the pair is hostile or the action's
+`will_break` is told to spare it (`companions/modern_start_2026/common/diplomatic_actions/te_modern_start_embargo.txt`).
 
 ## To Stop a Country Starting Plays Without Ending Its Pacts, Use the Scripted Rules
 
@@ -7359,6 +7364,21 @@ A journal entry whose conditions hold after history opens before `on_game_starte
 shut belongs in history. China, made recognized in that on_action, still had Earning Recognition in 1950 (Jake's save, read
 December 28, 2026): the entry has no outcome for a country recognized any other way. And a variable history sets on
 `every_country` is missing on each country founded later (India, Israel): set it in their first month too.
+
+## A late start's government and Spanish monarch from history don't last the first weeks
+
+Seen in saves of the 2026 start (2026-12-25, PR 3057). Parties form at load and pull their members out of the government that
+history set with `ruling`; the AI then reforms what is left within weeks, and the prime minister goes with it. Put the interest
+groups back about ten days in (`te_late_start_seat_cabinets`, `te_modern_start_seat_governments`). Vanilla's `law_monarchy` also
+gives Spain `modifier_regency` and `je_spain_provisional_government` when it is activated after 1836.1.1, which removes the king
+(`te_modern_start_no_regency`). And `abdicate_monarch` lets the AI retire a monarch of 75 or more.
+
+## A character past the age of death drawn for them dies within weeks
+
+`CHARACTER_LIFE_EXPECTANCY_BASE_YEARS` (vanilla 75, spread 5, cut at three spreads) is the mean of one draw per character, moved
+by about 15 years per point of `character_health_add` above 1 and 30 below. It isn't a yearly risk: anyone created older than their
+draw is dead almost at once. A year into the 2026 start 59 of its 90 people over 70 were gone. Give old people that a start or an event
+creates extra health by age (`te_modern_start_long_lives`), or raise the define in a companion.
 
 ## A character's day of natural death is drawn when he is made; `set_character_immortal = yes` holds it off
 

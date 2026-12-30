@@ -1,0 +1,55 @@
+tag,tonnes,sources,note
+CHI,380,usgs_2026_gold,"2025, estimated by the USGS"
+RUS,310,usgs_2026_gold,"2025, estimated by the USGS"
+AST,280,usgs_2026_gold,"2025, estimated by the USGS"
+CAN,200,usgs_2026_gold,"2025, estimated by the USGS"
+USA,160,usgs_2026_gold,"2025, estimated by the USGS"
+GHA,150,usgs_2026_gold,"2025, estimated by the USGS"
+MEX,140,usgs_2026_gold,"2025, estimated by the USGS"
+KAZ,130,usgs_2026_gold,"2025, estimated by the USGS"
+UZB,130,usgs_2026_gold,"2025, estimated by the USGS"
+PEU,110,usgs_2026_gold,"2025, estimated by the USGS"
+IDN,90,usgs_2026_gold,"2025, estimated by the USGS"
+SAF,90,usgs_2026_gold,"2025, estimated by the USGS"
+BRZ,80,usgs_2026_gold,"2025, estimated by the USGS"
+GIN,72.7,wmd_gold_2024,2024
+TZA,61.7,wmd_gold_2024,2024
+MOS,61,wmd_gold_2024,2024
+MAL,60.8,wmd_gold_2024,2024
+CIV,59.1,wmd_gold_2024,2024
+CLM,56.7,wmd_gold_2024,2024
+PPU,47,wmd_gold_2024,2024
+ARG,39.9,wmd_gold_2024,2024
+ZIM,38.5,wmd_gold_2024,2024
+CHL,37.7,wmd_gold_2024,2024
+SUD,35,wmd_gold_2024,"2024: Sudan's 64.4 as reported, split about evenly between the two governments. The shares are an estimate, and much gold is smuggled out uncounted"
+TUR,31.7,wmd_gold_2024,2024
+RSF,29,wmd_gold_2024,"2024: Sudan's 64.4 as reported, split about evenly between the two governments. The shares are an estimate, and much gold is smuggled out uncounted"
+PHI,28.9,wmd_gold_2024,2024
+KON,27.9,wmd_gold_2024,2024. The Congo River Alliance's mines and what is smuggled through Rwanda are not in it
+KYR,26.5,wmd_gold_2024,2024
+BOL,21.5,wmd_gold_2024,2024
+MRT,20.3,wmd_gold_2024,2024
+ETH,19.1,wmd_gold_2024,2024
+DOM,18.6,wmd_gold_2024,2024
+ECU,17.8,wmd_gold_2024,2024
+ARA,16.5,wmd_gold_2024,2024
+SRN,16,wmd_gold_2024,2024
+EGY,15.8,wmd_gold_2024,2024
+LIB,13.8,wmd_gold_2024,2024
+GUY,13.5,wmd_gold_2024,2024
+MGL,12.6,wmd_gold_2024,2024
+NIC,12.5,wmd_gold_2024,2024
+SEN,11,wmd_gold_2024,2024
+TJI,10.9,wmd_gold_2024,2024
+NMB,10.1,wmd_gold_2024,2024
+NKO,10,wmd_gold_2024,2024
+VNZ,9,wmd_gold_2024,2024
+FIN,8.4,wmd_gold_2024,2024
+BUL,8.2,wmd_gold_2024,2024
+LAO,8.2,wmd_gold_2024,2024
+SER,7.9,wmd_gold_2024,2024
+PER,7.8,wmd_gold_2024,2024
+SWE,7.5,wmd_gold_2024,2024
+NZL,6.6,wmd_gold_2024,2024
+GEO,5,wmd_gold_2024,2024
