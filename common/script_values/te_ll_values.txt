@@ -1,0 +1,139 @@
+﻿# ============================================================================
+# LEND-LEASE AND ARMS SHIPMENTS - values
+# docs/systems/mod_systems/lend_lease.md. Every number is a first proposal.
+# ============================================================================
+
+# A donor lends to at most this many countries.
+te_ll_clients_max = 3
+# A client gets at most this share of what its market uses of each good.
+te_sh_share = 0.33
+# A donor parts with at most this share of what its market makes of each good, over all its clients.
+te_sh_made_share = 0.2
+# What Lend-Lease sends in a year is worth at most this share of the donor's GDP, over all its clients.
+te_ll_budget_rate = 0.01
+# Weeks in a country's monthly pulse, which comes every 30 days.
+te_sh_weeks = 4.286
+# The least a treaty moves (goods_transfer's quantity_min_value).
+te_sh_least = 10
+# A shipment grows once the wanted amount passes the next step by the first, and shrinks under the second.
+te_sh_grow = 1.1
+te_sh_shrink = 0.9
+# An AI in debt past this lends to nobody, and ends what it has.
+te_ll_ai_debt_ceiling = 0.5
+
+# SCOPE: country, the donor.
+te_ll_clients_now = {
+	value = 0
+	save_temporary_scope_as = te_ll_t_counted
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = te_lend_lease
+				source_country = scope:te_ll_t_counted
+			}
+			add = 1
+		}
+	}
+}
+
+# SCOPE: the donor. A month's worth of goods for one Lend-Lease client.
+te_ll_budget_month = {
+	value = gdp
+	multiply = te_ll_budget_rate
+	divide = 12
+	divide = {
+		value = te_ll_clients_now
+		min = 1
+	}
+}
+
+# SCOPE: a country fighting the world war; ROOT, the donor. Whom the button signs with first: the largest economy, and a
+# country of no opposed ideology before one that is.
+te_ll_client_order = {
+	value = gdp
+	if = {
+		limit = { NOT = { country_has_opposed_ideology = { TARGET = ROOT } } }
+		multiply = 10
+	}
+}
+
+# SCOPE: the donor. The step a wanted amount reaches: ten doubled as often as it fits, since create_treaty takes a
+# literal. Read from var:te_sh_try. te_sh_sign_good has a branch for each step (test_lend_lease.py).
+te_sh_step = {
+	value = 0
+	if = {
+		limit = { var:te_sh_try >= 10 }
+		value = 10
+	}
+	if = {
+		limit = { var:te_sh_try >= 20 }
+		value = 20
+	}
+	if = {
+		limit = { var:te_sh_try >= 40 }
+		value = 40
+	}
+	if = {
+		limit = { var:te_sh_try >= 80 }
+		value = 80
+	}
+	if = {
+		limit = { var:te_sh_try >= 160 }
+		value = 160
+	}
+	if = {
+		limit = { var:te_sh_try >= 320 }
+		value = 320
+	}
+	if = {
+		limit = { var:te_sh_try >= 640 }
+		value = 640
+	}
+	if = {
+		limit = { var:te_sh_try >= 1280 }
+		value = 1280
+	}
+	if = {
+		limit = { var:te_sh_try >= 2560 }
+		value = 2560
+	}
+	if = {
+		limit = { var:te_sh_try >= 5120 }
+		value = 5120
+	}
+	if = {
+		limit = { var:te_sh_try >= 10240 }
+		value = 10240
+	}
+}
+
+# SCOPE: the donor, in te_sh_review: under this a shipment is too large.
+te_sh_shrink_line = {
+	value = var:te_sh_now
+	multiply = te_sh_shrink
+}
+
+# SCOPE: the donor, in te_sh_plan: the share of the wanted goods its budget covers.
+te_sh_affordable = {
+	value = var:te_sh_budget
+	divide = {
+		value = var:te_sh_bill
+		min = 1
+	}
+	max = 1
+}
+
+# SCOPE: a backer that sends arms; scope:te_sh_c, its client. The goods are worth at most the month's payment, which
+# hands back what they fetch (te_px_month), and a backer of less than full weight sends its share of them.
+te_sh_px_budget = {
+	value = te_px_pay_full
+	max = {
+		value = scope:te_sh_c.gdp
+		multiply = te_px_pay_client_cap
+	}
+	min = 0
+}
+te_sh_px_part = {
+	value = var:te_px_weight
+	max = 1
+}

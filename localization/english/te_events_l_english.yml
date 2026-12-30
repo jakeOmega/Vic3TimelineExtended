@@ -7442,6 +7442,17 @@
  te_legislature_events.4.t:0 "The Long Debate"
 
 #
+# TE_LL
+#
+ te_ll.2.a:0 "Send all you can spare."
+ te_ll.2.a_tt:0 "We sign a treaty with $te_lend_lease$."
+ te_ll.2.b:0 "We will arm ourselves."
+ te_ll.2.b_tt:0 "We sign no treaty and receive no weapons."
+ te_ll.2.d:0 "[SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] will not join the war, but it offers to supply our army with weapons until the war is over. We would not have to pay for them. While the agreement lasts, [SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] gains influence over us."
+ te_ll.2.f:0 "The crates came with a printed inventory, and the quartermaster checked every line of it. At the bottom was a space marked \"Returned.\"\n\n\"What do I write here?\"\n\n\"Nothing yet.\"\n\n\"They want the shells back?\"\n\n\"They want us to sign that we were asked.\""
+ te_ll.2.t:0 "Arms on Loan"
+
+#
 # TE_LN
 #
  te_ln.1.a:0 "Give them five more years."
@@ -9319,6 +9330,7 @@
  world_war_events.2.t:0 "Shots at the Frontier"
  world_war_events.20.a:0 "Enter the war against the aggressors."
  world_war_events.20.b:0 "Provide material support only."
+ world_war_events.20.b_tt:0 "Sign $te_lend_lease$ with [SCOPE.sCountry('ww_main_defender').GetNameNoFormatting] and up to two countries on its side, if they are on terms with us and goods can reach them."
  world_war_events.20.c:0 "Maintain our neutrality."
  world_war_events.20.d:0 "A world war is being fought, and we are not in it. [SCOPE.sCountry('ww_main_aggressor').GetName] and its side are at war with [SCOPE.sCountry('ww_main_defender').GetName] and its own, and both sides want what we can give: our army, or our factories and our credit. We must decide whether to go to war against [SCOPE.sCountry('ww_main_aggressor').GetName], help without fighting, or stay out."
  world_war_events.20.d_no_side:0 "A world war is being fought, and we are not in it. Both sides want what we can give: our army, or our factories and our credit. While no great power of the defending side is at war with one of the aggressors, there is no front for us to join, but we can still decide whether to help without fighting or to stay out."

@@ -612,8 +612,7 @@ SHOTS = {
                     "Missile Defense Battery selected"),
     "gathering_storm": dict(
         out=IMG + "gathering_storm.png", used_by=[G + "13-military.md"], status="placeholder",
-        placeholder="The Gathering Storm journal entry at high tension, with the Begin Rearmament and Provide "
-                    "Lend-Lease buttons"),
+        placeholder="The Gathering Storm journal entry at high tension, with the Begin Rearmament button"),
     "nuclear_crisis": dict(
         out=IMG + "nuclear_crisis.png", used_by=[G + "14-nuclear.md"], status="placeholder",
         placeholder="the Nuclear Crisis section during a Confrontation, with the pressure breakdown tooltip open"),

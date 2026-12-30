@@ -1,0 +1,48 @@
+﻿namespace = te_ll
+
+# Lend-Lease and arms shipments (docs/systems/mod_systems/lend_lease.md).
+#
+# te_ll.1   hidden: a donor signs the shipments that are missing (te_sh_call)
+# te_ll.2   to a player fighting the world war: an AI power offers Lend-Lease
+
+te_ll.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		remove_variable = te_sh_soon
+		te_sh_fill = yes
+	}
+}
+
+te_ll.2 = {
+	type = country_event
+	placement = scope:te_ll_donor
+
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	title = te_ll.2.t
+	desc = te_ll.2.d
+	flavor = te_ll.2.f
+
+	duration = 3
+
+	option = {
+		name = te_ll.2.a
+		default_option = yes
+		change_relations = { country = scope:te_ll_donor value = 10 }
+		custom_tooltip = {
+			text = te_ll.2.a_tt
+			te_ll_sign = yes
+		}
+	}
+
+	option = {
+		name = te_ll.2.b
+		change_relations = { country = scope:te_ll_donor value = -10 }
+		custom_tooltip = te_ll.2.b_tt
+	}
+}

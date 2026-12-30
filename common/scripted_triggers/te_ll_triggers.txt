@@ -1,0 +1,135 @@
+﻿# ============================================================================
+# LEND-LEASE AND ARMS SHIPMENTS - triggers
+# docs/systems/mod_systems/lend_lease.md
+# ============================================================================
+
+# Scope: country. A belligerent of the world war, still fighting the other side.
+te_ll_can_be_client = {
+	te_world_war_on = yes
+	is_country_alive = yes
+	ww_is_fighting_world_war = yes
+	NOT = { has_variable = ww_peace_concluded }
+}
+
+# Scope: country, the donor. It may lend to $CLIENT$. A line for each condition.
+te_ll_may_lend = {
+	custom_tooltip = {
+		text = te_ll_client_fights_tt
+		$CLIENT$ = { te_ll_can_be_client = yes }
+	}
+	custom_tooltip = {
+		text = WW_REQ_MAJOR_POWER_TT
+		country_rank >= rank_value:major_power
+	}
+	custom_tooltip = {
+		text = te_px_need_solvent_tt
+		in_default = no
+	}
+	te_px_outside_war_of = { CLIENT = $CLIENT$ }
+	te_px_no_friend_against = { CLIENT = $CLIENT$ }
+}
+
+# Scope: country, the donor. It lends to $CLIENT$ already.
+te_ll_lends_to = {
+	$CLIENT$ = { save_temporary_scope_as = te_ll_t_client }
+	any_scope_treaty = {
+		binds = scope:te_ll_t_client
+		any_scope_article = {
+			has_type = te_lend_lease
+			target_country = scope:te_ll_t_client
+		}
+	}
+}
+
+# Scope: country, the donor. $CLIENT$ fights a belligerent that is our rival or holds the opposed ideology.
+te_ll_has_stake_with = {
+	save_temporary_scope_as = te_ll_t_donor
+	$CLIENT$ = {
+		any_enemy_in_war = {
+			country_is_ww_belligerent = yes
+			OR = {
+				country_has_opposed_ideology = { TARGET = scope:te_ll_t_donor }
+				scope:te_ll_t_donor = { has_diplomatic_pact = { who = prev type = rivalry } }
+			}
+		}
+	}
+}
+
+# Scope: country, the donor. $CLIENT$ would take our help: neither side's rival, and relations no worse than cold.
+te_ll_on_terms_with = {
+	NOT = { has_diplomatic_pact = { who = $CLIENT$ type = rivalry } }
+	$CLIENT$.relations:root > relations_threshold:hostile
+}
+
+# Scope: country, the donor, which is ROOT. The entry's button and world_war_events.20 could sign with $CLIENT$.
+te_ll_suitable = {
+	te_ll_may_lend = { CLIENT = $CLIENT$ }
+	te_ll_has_stake_with = { CLIENT = $CLIENT$ }
+	te_ll_on_terms_with = { CLIENT = $CLIENT$ }
+	NOT = { te_ll_lends_to = { CLIENT = $CLIENT$ } }
+}
+
+# Scope: country, ROOT, the donor.
+te_ll_has_suitable_client = {
+	any_country = {
+		te_ll_can_be_client = yes
+		save_temporary_scope_as = te_ll_t_any
+		ROOT = { te_ll_suitable = { CLIENT = scope:te_ll_t_any } }
+	}
+}
+
+# Scope: country, the donor. Goods could go to scope:te_sh_c. These are goods_transfer's own conditions, asked here because
+# can_create_treaty takes no goods input (it fails to load, 2026-12-30), so nobody else would say no before create_treaty.
+te_sh_could_ship = {
+	is_country_alive = yes
+	has_technology_researched = international_trade
+	is_junior_in_customs_union = no
+	scope:te_sh_c = {
+		is_country_alive = yes
+		is_junior_in_customs_union = no
+	}
+	NOT = { market = scope:te_sh_c.market }
+	is_market_reachable_for_trade = scope:te_sh_c.market
+	OR = {
+		market = { is_adjacent_to_market = scope:te_sh_c.market }
+		AND = {
+			any_scope_state = { has_port_state = yes }
+			scope:te_sh_c = {
+				any_scope_state = { has_port_state = yes }
+			}
+		}
+	}
+	OR = {
+		supply_network_strength >= 0.75
+		is_adjacent_to_country = scope:te_sh_c
+	}
+}
+
+# Scope: treaty; scope:te_sh_d, the donor. A shipment of its own that nothing stands behind any more: its client is not
+# on the donor's list (te_sh_list).
+te_sh_is_orphan = {
+	any_scope_article = {
+		has_type = te_arms_shipment
+		source_country = scope:te_sh_d
+		target_country = {
+			save_temporary_scope_as = te_sh_t_to
+			scope:te_sh_d = {
+				NOT = { is_target_in_variable_list = { name = te_sh_to target = scope:te_sh_t_to } }
+			}
+		}
+	}
+}
+
+# Scope: treaty; scope:te_sh_d and scope:te_sh_c. The shipment of one good from one to the other.
+te_sh_is_shipment_of = {
+	any_scope_article = {
+		has_type = te_arms_shipment
+		source_country = scope:te_sh_d
+		target_country = scope:te_sh_c
+	}
+	any_scope_article = {
+		has_type = goods_transfer
+		source_country = scope:te_sh_d
+		input_goods = g:$GOOD$
+	}
+}
