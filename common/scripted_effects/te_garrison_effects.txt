@@ -114,7 +114,7 @@ te_gar_take_note = {
 			NOT = { var:te_gar_was ?= scope:te_gar_us }
 		}
 		remove_variable = te_gar_was
-		debug_log = "TE_GAR taken state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_GAR taken state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_gar_ask = { WHY = war SHARE = 1 }
 		if = {
 			limit = { has_variable = te_gar_was_arms }
@@ -246,7 +246,7 @@ te_gar_check_arms = {
 	if = {
 		limit = { NOT = { has_global_variable = te_gar_arms_checked } }
 		set_global_variable = te_gar_arms_checked
-		debug_log = "TE_SELF_CHECK $WORD$ gar_arms_hold state=[THIS.GetState.GetName] arms=[THIS.GetState.MakeScope.Var('te_gar_armed').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SELF_CHECK $WORD$ gar_arms_hold state=[THIS.GetState.GetNameNoFormatting] arms=[THIS.GetState.MakeScope.Var('te_gar_armed').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 
@@ -272,10 +272,10 @@ te_gar_check = {
 		set_global_variable = te_$NAME$_checked
 		if = {
 			limit = { te_gar_levels = var:te_gar_set_to }
-			debug_log = "TE_SELF_CHECK OK $NAME$ state=[THIS.GetState.GetName] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] soldiers=[THIS.GetState.MakeScope.ScriptValue('te_gar_soldiers')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK OK $NAME$ state=[THIS.GetState.GetNameNoFormatting] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] soldiers=[THIS.GetState.MakeScope.ScriptValue('te_gar_soldiers')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN $NAME$ state=[THIS.GetState.GetName] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] asked=[THIS.GetState.MakeScope.Var('te_gar_set_to').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN $NAME$ state=[THIS.GetState.GetNameNoFormatting] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] asked=[THIS.GetState.MakeScope.Var('te_gar_set_to').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }
@@ -302,7 +302,7 @@ te_gar_keep_check = {
 		if = {
 			limit = { te_gar_levels < var:te_gar_had }
 			change_global_variable = { name = te_gar_kept_lost add = 1 }
-			debug_log = "TE_GAR lost state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] had=[THIS.GetState.MakeScope.Var('te_gar_had').GetValue|0] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_GAR lost state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] had=[THIS.GetState.MakeScope.Var('te_gar_had').GetValue|0] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		if = {
 			limit = { global_var:te_gar_kept_months >= 200 }

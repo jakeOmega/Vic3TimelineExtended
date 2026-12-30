@@ -1176,7 +1176,7 @@ te_ins_watch_month = {
 				limit = { te_ins_st_taken >= te_ins_rises_from }
 				set_variable = { name = te_ins_rise days = te_ins_rise_days }
 			}
-			debug_log = "TE_INS taken state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] resistance=[THIS.GetState.MakeScope.ScriptValue('te_ins_st_taken')|0] rifles=[THIS.GetState.MakeScope.ScriptValue('te_ins_st_rifles')|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_INS taken state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] resistance=[THIS.GetState.MakeScope.ScriptValue('te_ins_st_taken')|0] rifles=[THIS.GetState.MakeScope.ScriptValue('te_ins_st_rifles')|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		remove_variable = te_ins_s
 		remove_variable = te_ins_s_by
