@@ -387,6 +387,10 @@
   "en": "Automated Loading and Unloading",
   "ja": "自動荷役"
  },
+ "pm_automated_loading_and_unloading_principle_transport_3": {
+  "en": "Joint Automated Loading and Unloading",
+  "ja": "共同自動荷役"
+ },
  "pm_automated_mechanical_harvesters": {
   "en": "Automated Mechanical Harvesters",
   "ja": "自動機械式収穫機"
@@ -442,6 +446,10 @@
  "pm_autonomous_trains": {
   "en": "Autonomous Trains",
   "ja": "自動運転列車"
+ },
+ "pm_autonomous_trains_principle_transport_3": {
+  "en": "Joint Autonomous Trains",
+  "ja": "共同自律走行列車"
  },
  "pm_axiom_space_hq": {
   "en": "Axiom Station Operations",
@@ -5003,6 +5011,10 @@
   "en": "Centralized Traffic Control",
   "ja": "集中交通制御"
  },
+ "pm_centralized_traffic_control_principle_transport_3": {
+  "en": "Joint Centralized Traffic Control",
+  "ja": "共同列車集中制御"
+ },
  "pm_cfr_bucharest_railway_works": {
   "en": "CFR Bucharest Railway Works",
   "ja": "CFRブカレスト鉄道工場"
@@ -5162,6 +5174,10 @@
  "pm_containerized_cargo": {
   "en": "Containerized Cargo",
   "ja": "コンテナ貨物"
+ },
+ "pm_containerized_cargo_principle_transport_3": {
+  "en": "Joint Containerized Cargo",
+  "ja": "共同コンテナ貨物"
  },
  "pm_continuous_bleaching": {
   "en": "Continuous Bleaching",
@@ -5723,9 +5739,41 @@
   "en": "Galician Borysław Oil Field",
   "ja": "ガリツィア・ボリスワフ油田"
  },
+ "pm_garrison": {
+  "en": "Garrison Duty",
+  "ja": "守備任務"
+ },
+ "pm_garrison_armored": {
+  "en": "Armored Infantry",
+  "ja": "装甲歩兵"
+ },
  "pm_garrison_duty": {
   "en": "Garrison Duty",
   "ja": "守備任務"
+ },
+ "pm_garrison_line": {
+  "en": "Line Infantry",
+  "ja": "戦列歩兵"
+ },
+ "pm_garrison_mechanized": {
+  "en": "Mechanized Infantry",
+  "ja": "機械化歩兵"
+ },
+ "pm_garrison_robotic": {
+  "en": "Robotic Soldiers",
+  "ja": "ロボット兵"
+ },
+ "pm_garrison_skirmish": {
+  "en": "Skirmish Infantry",
+  "ja": "散兵"
+ },
+ "pm_garrison_squad": {
+  "en": "Squad Infantry",
+  "ja": "分隊"
+ },
+ "pm_garrison_trench": {
+  "en": "Trench Infantry",
+  "ja": "塹壕歩兵"
  },
  "pm_gas_turbine_engines": {
   "en": "Gas Turbine Engines",
@@ -9059,6 +9107,10 @@
   "en": "Vactrain Freight",
   "ja": "真空列車貨物"
  },
+ "pm_vactrain_freight_principle_transport_3": {
+  "en": "Joint Vactrain Freight",
+  "ja": "共同真空列車貨物"
+ },
  "pm_vactrains": {
   "en": "Vactrains",
   "ja": "真空列車"
@@ -9474,6 +9526,10 @@
  "pmg_base_building_fusion_power": {
   "en": "Fusion Power",
   "ja": "核融合発電"
+ },
+ "pmg_base_building_garrison": {
+  "en": "Base",
+  "ja": "基本"
  },
  "pmg_base_building_highway": {
   "en": "Highway",

@@ -171,6 +171,12 @@ class AirBaseTests(unittest.TestCase):
         self.assertGreater(limit, max(map(float, ordering)))
         self.assertIn("has_variable = te_aw_closed", _block(triggers, "te_aw_ai_can_afford_base"))
 
+    def test_the_ai_sends_every_wing_only_while_nobody_bombs_it(self):
+        """Under Total War it was left with no interceptors, whoever raided it (test game, 2026-12-30)."""
+        choose = _block(EFFECTS, "te_aw_ai_choose")
+        self.assertIn("te_aw_raid_on_us <= 0", choose[:choose.index("name = te_aw_all value = 100")])
+        self.assertIn("name = te_aw_all value = 65", choose)
+
     def test_the_engine_leaves_the_ai_its_bases(self):
         """It took down more than half of Turkey's in three months to save money (test game, 2026-12-30)."""
         building = _read("common/buildings/05_zz_te_air_base.txt")

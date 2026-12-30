@@ -31,13 +31,69 @@
   "en": "Banking Panic",
   "ko": "은행 패닉"
  },
+ "alert_ch_slot_empty_action": {
+  "en": "$ch_sp_picker_title$ window",
+  "ko": "$ch_sp_picker_title$ 창"
+ },
+ "alert_ch_slot_empty_desc": {
+  "en": "We have [concept_ch_specialty] slots open with nothing in them: #v [GetPlayer.MakeScope.ScriptValue('ch_slots_free')|0]#!. An empty slot wins no [concept_ch_prize].",
+  "ko": "비어 있는 [concept_ch_specialty] 칸이 있습니다: #v [GetPlayer.MakeScope.ScriptValue('ch_slots_free')|0]#!. 빈 칸은 [concept_ch_prize]을 얻지 못합니다."
+ },
+ "alert_ch_slot_empty_hint": {
+  "en": "The $ch_sp_picker_title$ window lists every specialty with what it would win for us. A new choice takes years to establish, so an early one pays sooner.",
+  "ko": "$ch_sp_picker_title$ 창은 모든 전문 분야와 각 분야가 우리에게 가져다줄 것을 보여 줍니다. 새 선택이 정착하려면 몇 년이 걸리므로, 일찍 고를수록 더 빨리 성과가 납니다."
+ },
+ "alert_ch_slot_empty_name": {
+  "en": "Empty Specialty Slot",
+  "ko": "빈 전문 분야 칸"
+ },
+ "alert_ch_soft_power_falling_desc": {
+  "en": "Our [Concept('concept_ch_institute','Cultural Institutes')] cost more [concept_ch_soft_power] than we earn. We earn #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_gross')|1]#! a month and their upkeep is #v [GetPlayer.MakeScope.ScriptValue('ch_institute_upkeep')|1]#!. We hold #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!, and once that is gone we go into debt.",
+  "ko": "우리의 [Concept('concept_ch_institute','문화원')]에 드는 [concept_ch_soft_power]가 수입보다 많습니다. 매월 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_gross')|1]#!을 벌고 유지비는 #v [GetPlayer.MakeScope.ScriptValue('ch_institute_upkeep')|1]#!입니다. #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!을 보유하고 있으며, 이것이 바닥나면 빚을 지게 됩니다."
+ },
+ "alert_ch_soft_power_falling_hint": {
+  "en": "Closing an institute, from its host's diplomatic actions, lowers the upkeep of all the others. This alert is checked each month, so it can stay for a few weeks after one closes.",
+  "ko": "주재국의 외교 행동에서 문화원을 폐쇄하면 나머지 모든 문화원의 유지비가 낮아집니다. 이 경고는 매월 확인하므로, 폐쇄한 뒤에도 몇 주 동안 남아 있을 수 있습니다."
+ },
+ "alert_ch_soft_power_falling_name": {
+  "en": "Soft Power Falling",
+  "ko": "소프트 파워 감소 중"
+ },
+ "alert_ch_soft_power_full_action": {
+  "en": "$je_ch_widget_softpower_header$ section on the $te_window_tab_cultural_hegemony$ tab of the $te_systems_window_title$ window",
+  "ko": "$te_systems_window_title$ 창의 $te_window_tab_cultural_hegemony$ 탭에 있는 $je_ch_widget_softpower_header$ 부분"
+ },
+ "alert_ch_soft_power_full_desc": {
+  "en": "We hold #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#! [concept_ch_soft_power] we can store, and we earn #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_display')|1]#! a month. Income that does not fit is lost.",
+  "ko": "저장할 수 있는 [concept_ch_soft_power] #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#! 중 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!을 보유하고 있으며, 매월 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_display')|1]#!을 법니다. 넘치는 수입은 사라집니다."
+ },
+ "alert_ch_soft_power_full_hint": {
+  "en": "The $je_ch_widget_softpower_header$ section has the acts for our own country and our power bloc. Acts aimed at another country are among its diplomatic actions. This alert goes once the stock has room for a month's income.",
+  "ko": "$je_ch_widget_softpower_header$ 부분에는 우리 국가와 세력 블록을 위한 활동이 있습니다. 다른 국가를 대상으로 하는 활동은 해당국의 외교 행동에 있습니다. 비축분에 한 달 수입이 들어갈 공간이 생기면 이 경고는 사라집니다."
+ },
+ "alert_ch_soft_power_full_name": {
+  "en": "Soft Power Full",
+  "ko": "소프트 파워 가득 참"
+ },
+ "alert_ch_soft_power_in_debt_desc": {
+  "en": "Our [concept_ch_soft_power] is #R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!. While we are in debt, we gain more infamy, it decays more slowly, and our relations improve more slowly. The penalty is now at #R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_percent')|0]%#! of its full size.",
+  "ko": "우리의 [concept_ch_soft_power]는 #R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!입니다. 빚이 있는 동안에는 악명이 더 늘고, 더 느리게 줄며, 관계가 더 느리게 개선됩니다. 지금 불이익은 최대 크기의 #R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_percent')|0]%#!입니다."
+ },
+ "alert_ch_soft_power_in_debt_hint": {
+  "en": "The penalty is at its full size at a debt of #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_limit')|0]#!, a year of our income before upkeep. If the debt still grows there, our newest [Concept('concept_ch_institute','Cultural Institute')] closes each month. This alert goes once the stock is back to zero.",
+  "ko": "빚이 유지비를 빼기 전 1년 치 수입인 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_limit')|0]#!에 이르면 불이익이 최대가 됩니다. 그 상태에서도 빚이 늘면 매월 가장 최근에 연 [Concept('concept_ch_institute','문화원')]이 폐쇄됩니다. 비축분이 0으로 돌아오면 이 경고는 사라집니다."
+ },
+ "alert_ch_soft_power_in_debt_name": {
+  "en": "Soft Power in Debt",
+  "ko": "소프트 파워 부채"
+ },
  "alert_colonial_empire_falling_action": {
   "en": "$te_window_tab_colonial_empire$ tab of the $te_systems_window_title$ window",
   "ko": "$te_systems_window_title$ 창의 $te_window_tab_colonial_empire$ 탭"
  },
  "alert_colonial_empire_falling_desc": {
-  "en": "[concept_colonial_stability] is #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!, under #v 30#!, and its projected change this month is #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!. At this rate it reads #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#! in a year. Below #v 40#! a colony with severely unaccepted people may declare independence, and at #v 0#! the empire collapses: up to three of our territories declare independence, two months apart.",
-  "ko": "[concept_colonial_stability]가 #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!로 #v 30#! 미만이며, 이번 달 예상 변화는 #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!입니다. 이 속도라면 1년 뒤에는 #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#!이 됩니다. #v 40#! 미만에서는 수용도가 심각하게 낮은 사람들이 있는 식민지가 독립을 선언할 수 있고, #v 0#!에서는 제국이 붕괴합니다. 우리 영토 중 최대 세 곳이 두 달 간격으로 독립을 선언합니다."
+  "en": "[concept_colonial_stability] is #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!, under #v 30#!, and its projected change this month is #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!. At this rate it reads #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#! in a year. Below #v 40#! a colony with severely unaccepted people may declare independence, and at #v 0#! the empire collapses: up to three of our territories declare independence, two months apart, then one every three months for as long as stability would still be falling.",
+  "ko": "[concept_colonial_stability]가 #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!로 #v 30#! 미만이며, 이번 달 예상 변화는 #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!입니다. 이 속도라면 1년 뒤에는 #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#!이 됩니다. #v 40#! 미만에서는 수용도가 심각하게 낮은 사람들이 있는 식민지가 독립을 선언할 수 있고, #v 0#!에서는 제국이 붕괴합니다. 우리 영토 중 최대 세 곳이 두 달 간격으로 독립을 선언하고, 그 뒤에도 안정도가 계속 떨어질 동안 석 달마다 하나씩 선언합니다."
  },
  "alert_colonial_empire_falling_hint": {
   "en": "Why Stability Is Moving, in the $je_colonial_empire$ entry of the Journal and on the Colonial Empire tab of the Timeline Extended window, lists what moves the bar each month. Each level of a colonial program adds 33% of the program's full value to the bar.",
@@ -94,6 +150,34 @@
  "alert_nd_exchange_alert_name": {
   "en": "Nuclear Exchange Under Way",
   "ko": "핵 공방 진행 중"
+ },
+ "alert_nd_freeze_over_ours_action": {
+  "en": "Military Panel",
+  "ko": "군사 패널"
+ },
+ "alert_nd_freeze_over_ours_desc": {
+  "en": "The ten-year freeze on our nuclear weapons program, which we accepted in a nuclear crisis, has ended. The program still has no funding.",
+  "ko": "우리가 핵 위기에서 받아들인 핵 개발 계획 10년 동결이 끝났습니다. 계획에는 아직 자금이 없습니다."
+ },
+ "alert_nd_freeze_over_ours_hint": {
+  "en": "We can fund the program again under $je_nuclear_program_widget_programme_header$, in the $te_military_tab_nuclear$ tab of the Military panel. This alert goes when we do, or six months after the freeze ends.",
+  "ko": "군사 패널의 $te_military_tab_nuclear$ 탭에 있는 $je_nuclear_program_widget_programme_header$에서 계획에 다시 자금을 댈 수 있습니다. 자금을 대면, 또는 동결이 끝난 지 6개월이 지나면 이 경고는 사라집니다."
+ },
+ "alert_nd_freeze_over_ours_name": {
+  "en": "Our Nuclear Freeze Has Ended",
+  "ko": "우리의 핵 동결 종료"
+ },
+ "alert_nd_freeze_over_theirs_action": {
+  "en": "Military Panel",
+  "ko": "군사 패널"
+ },
+ "alert_nd_freeze_over_theirs_hint": {
+  "en": "A rival or hostile country that funds its program again can be threatened over it once more, as long as the world believes it has no warheads. This alert goes six months after the freeze ends.",
+  "ko": "계획에 다시 자금을 대는 경쟁국이나 적대국은, 세계가 그 국가에 핵탄두가 없다고 믿는 한 다시 위협할 수 있습니다. 이 경고는 동결이 끝난 지 6개월 뒤에 사라집니다."
+ },
+ "alert_nd_freeze_over_theirs_name": {
+  "en": "A Nuclear Freeze Has Ended",
+  "ko": "핵 동결 종료"
  },
  "alert_nd_high_alert_held_action": {
   "en": "Military Panel",
@@ -210,6 +294,22 @@
  "alert_sr_rival_may_lead_name": {
   "en": "A Rival May Lead the Race",
   "ko": "경쟁국이 앞설 수 있음"
+ },
+ "alert_te_infantry_short_alert_action": {
+  "en": "Military Formation Panel",
+  "ko": "군사 대형 패널"
+ },
+ "alert_te_infantry_short_alert_desc": {
+  "en": "Under #v [GetPlayer.MakeScope.ScriptValue('te_infantry_minimum_pct')|0]%#! of the battalions in [SCOPE.GetRootScope.GetMilitaryFormation.GetName] are [GetCombatUnitGroup('combat_unit_group_infantry').GetName] or [GetCombatUnitGroup('combat_unit_group_marines').GetName], so its general takes a penalty.",
+  "ko": "[SCOPE.GetRootScope.GetMilitaryFormation.GetName]의 대대 중 [GetCombatUnitGroup('combat_unit_group_infantry').GetName] 또는 [GetCombatUnitGroup('combat_unit_group_marines').GetName]의 비율이 #v [GetPlayer.MakeScope.ScriptValue('te_infantry_minimum_pct')|0]%#! 미만이어서, 지휘하는 장군이 불이익을 받습니다."
+ },
+ "alert_te_infantry_short_alert_hint": {
+  "en": "Recruit [GetCombatUnitGroup('combat_unit_group_infantry').GetName] or [GetCombatUnitGroup('combat_unit_group_marines').GetName], or move other battalions out. The penalty is updated every month.",
+  "ko": "[GetCombatUnitGroup('combat_unit_group_infantry').GetName] 또는 [GetCombatUnitGroup('combat_unit_group_marines').GetName](을)를 모집하거나 다른 대대를 내보내십시오. 불이익은 매월 갱신됩니다."
+ },
+ "alert_te_infantry_short_alert_name": {
+  "en": "Too Little Infantry: [SCOPE.GetRootScope.GetMilitaryFormation.GetName]",
+  "ko": "보병 부족: [SCOPE.GetRootScope.GetMilitaryFormation.GetName]"
  },
  "alert_te_io_vote_open_action": {
   "en": "$te_io_title$ window",
@@ -355,6 +455,22 @@
   "en": "Banking Panic Unanswered",
   "ko": "대응 없는 금융 공황"
  },
+ "ch_slot_empty_setting_name": {
+  "en": "Empty Specialty Slot",
+  "ko": "빈 전문 분야 칸"
+ },
+ "ch_soft_power_falling_setting_name": {
+  "en": "Soft Power Falling",
+  "ko": "소프트 파워 감소 중"
+ },
+ "ch_soft_power_full_setting_name": {
+  "en": "Soft Power Full",
+  "ko": "소프트 파워 가득 참"
+ },
+ "ch_soft_power_in_debt_setting_name": {
+  "en": "Soft Power in Debt",
+  "ko": "소프트 파워 부채"
+ },
  "colonial_empire_falling_setting_name": {
   "en": "Colonial Stability Falling",
   "ko": "식민지 안정도 하락"
@@ -374,6 +490,14 @@
  "nd_exchange_alert_setting_name": {
   "en": "Nuclear Exchange Under Way",
   "ko": "핵 공방 진행 중"
+ },
+ "nd_freeze_over_ours_setting_name": {
+  "en": "Our Nuclear Freeze Has Ended",
+  "ko": "우리의 핵 동결 종료"
+ },
+ "nd_freeze_over_theirs_setting_name": {
+  "en": "Another Country's Nuclear Freeze Has Ended",
+  "ko": "다른 국가의 핵 동결 종료"
  },
  "nd_high_alert_held_setting_name": {
   "en": "Nuclear Forces Held at High Alert",
@@ -410,6 +534,46 @@
  "notification_banking_overdraft_lift_notice_name": {
   "en": "Intervention Budget Overdrawn",
   "ko": "개입 예산 초과 인출"
+ },
+ "notification_ch_cover_blown_desc": {
+  "en": "[SCOPE.sCountry('ch_cover_host').GetName] has found a covert operation behind our Cultural Institute there. The institute is closed.",
+  "ko": "[SCOPE.sCountry('ch_cover_host').GetName](이)가 그곳의 우리 문화원 뒤에서 비밀 작전을 발견했습니다. 문화원은 폐쇄되었습니다."
+ },
+ "notification_ch_cover_blown_host_desc": {
+  "en": "We have closed the Cultural Institute of [SCOPE.sCountry('ch_cover_owner').GetName]. It was hiding a covert operation.",
+  "ko": "[SCOPE.sCountry('ch_cover_owner').GetName]의 문화원을 폐쇄했습니다. 그곳은 비밀 작전을 숨기고 있었습니다."
+ },
+ "notification_ch_cover_blown_host_name": {
+  "en": "A Foreign Institute Closed",
+  "ko": "외국 문화원 폐쇄"
+ },
+ "notification_ch_cover_blown_name": {
+  "en": "Our Institute Is Exposed",
+  "ko": "우리 문화원 발각"
+ },
+ "notification_ch_institute_unpaid_desc": {
+  "en": "We can no longer pay for all our [Concept('concept_ch_institute','Cultural Institutes')], so the newest, in [SCOPE.sCountry('ch_unpaid_host').GetName], has closed. If our [concept_ch_soft_power] debt still grows, another will close next month.",
+  "ko": "우리의 모든 [Concept('concept_ch_institute','문화원')] 비용을 더는 댈 수 없어, [SCOPE.sCountry('ch_unpaid_host').GetName]에 있는 가장 최근의 문화원이 폐쇄되었습니다. [concept_ch_soft_power] 빚이 계속 늘면 다음 달에 하나가 더 폐쇄됩니다."
+ },
+ "notification_ch_institute_unpaid_name": {
+  "en": "An Institute We Couldn't Pay For",
+  "ko": "비용을 대지 못한 문화원"
+ },
+ "notification_ch_mediation_offered_desc": {
+  "en": "[SCOPE.sCountry('ch_mediator').GetName] has stepped in between us and [SCOPE.sCountry('ch_mediated_a').GetName]. Both countries will lose war support each week while its mediators work.",
+  "ko": "[SCOPE.sCountry('ch_mediator').GetName](이)가 우리와 [SCOPE.sCountry('ch_mediated_a').GetName] 사이에 개입했습니다. 중재자들이 일하는 동안 양국은 매주 전쟁 지지를 잃습니다."
+ },
+ "notification_ch_mediation_offered_name": {
+  "en": "Mediation Offered",
+  "ko": "중재 제안 받음"
+ },
+ "notification_ch_mediation_peace_desc": {
+  "en": "[SCOPE.sCountry('ch_mediated_a').GetName] and [SCOPE.sCountry('ch_mediated_b').GetName] have made peace while our mediators were at the table.",
+  "ko": "우리 중재자들이 협상 자리에 있는 동안 [SCOPE.sCountry('ch_mediated_a').GetName](와)과 [SCOPE.sCountry('ch_mediated_b').GetName](이)가 화평했습니다."
+ },
+ "notification_ch_mediation_peace_name": {
+  "en": "A Peace We Brokered",
+  "ko": "우리가 주선한 평화"
  },
  "notification_ch_we_games_revived_desc": {
   "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the Olympic Games and will host the first ones in two years. They will be held every four years after that.",
@@ -778,6 +942,14 @@
  "notification_decol_truce_proposal_declined_notice_name": {
   "en": "Truce Refused",
   "ko": "휴전 거절"
+ },
+ "notification_decol_wave_stopped_notice_desc": {
+  "en": "Our colonial empire has stopped falling apart. Our [concept_colonial_stability] would no longer fall, so the territories we still hold stay with us for now.",
+  "ko": "우리 식민 제국의 붕괴가 멈췄습니다. [concept_colonial_stability]가 더 이상 떨어지지 않게 되어, 아직 보유한 영토는 당분간 우리 곁에 남습니다."
+ },
+ "notification_decol_wave_stopped_notice_name": {
+  "en": "The Collapse Stops",
+  "ko": "붕괴 중단"
  },
  "notification_espionage_agent_quietly_exposed_desc": {
   "en": "One of our intelligence operatives has been quietly returned via a prisoner exchange with [SCOPE.sCountry('espionage_catcher').GetName]. Our network in the region is compromised.",
@@ -3047,6 +3219,14 @@
   "en": "Sex Education Ended",
   "ko": "성교육 종료"
  },
+ "notification_te_gar_taken_notice_desc": {
+  "en": "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel.",
+  "ko": "우리가 전쟁으로 차지한 [SCOPE.sState('te_gar_taken').GetName]의 사람들은 우리를 원치 않습니다. [concept_te_reb_garrison]이 없으면 반란을 일으킬 수 있습니다."
+ },
+ "notification_te_gar_taken_notice_name": {
+  "en": "Conquered Land Needs a Garrison",
+  "ko": "정복지에 필요한 주둔군"
+ },
  "notification_te_io_msg_against_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
   "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 5년 동안 우리를 제재하기로 의결했습니다."
@@ -3780,8 +3960,8 @@
   "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]에 대한 공약의 기한 도래"
  },
  "notification_te_pa_pv_counter_note_desc": {
-  "en": "Our privileges have made the organization of the [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] entitled, and its Demand runs against what the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] wants. The [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] turns toward revolt, and stays more radical while the organization is past the line.",
-  "ko": "우리의 특권 때문에 [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] 조직이 기득권화되었으며, 그 요구는 [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]의 바람과 상충합니다. [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName](은)는 반란 쪽으로 기울며, 해당 조직이 기준선을 넘어 있는 동안 더 급진적인 상태를 유지합니다."
+  "en": "Our privileges have made the organization of the [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] feel entitled, and its Demand runs against what the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] wants. The [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] turns toward revolt, and stays more radical while the organization keeps its privileges.",
+  "ko": "우리의 특권 때문에 [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] 조직이 기득권 의식을 갖게 되었으며, 그 요구는 [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]의 바람과 상충합니다. [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName](은)는 반란 쪽으로 기울며, 해당 조직이 특권을 유지하는 동안 더 급진적인 상태를 유지합니다."
  },
  "notification_te_pa_pv_counter_note_name": {
   "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Turned Toward Revolt",
@@ -3867,6 +4047,70 @@
   "en": "Our Enemy Is Being Armed",
   "ko": "적국에 대한 무기 지원"
  },
+ "notification_te_px_offer_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has refused our arms.",
+  "ko": "[SCOPE.sCountry('te_px_c').GetName](이)가 우리의 무기를 거절했습니다."
+ },
+ "notification_te_px_offer_refused_notice_name": {
+  "en": "Our Arms Were Refused",
+  "ko": "거절당한 우리의 무기"
+ },
+ "notification_te_px_offer_taken_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has accepted our arms. We send them while its war lasts.",
+  "ko": "[SCOPE.sCountry('te_px_c').GetName](이)가 우리의 무기를 받아들였습니다. 그 전쟁이 이어지는 동안 무기를 보냅니다."
+ },
+ "notification_te_px_offer_taken_notice_name": {
+  "en": "Our Arms Were Accepted",
+  "ko": "수락된 우리의 무기"
+ },
+ "notification_te_px_patron_war_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName], whose rebellion we armed, is fighting [SCOPE.sCountry('te_px_origin').GetName] for its independence. We can go on arming it with $te_px_offer_action$, in the diplomatic actions.",
+  "ko": "우리가 반란을 무장시켰던 [SCOPE.sCountry('te_px_rebels').GetName](이)가 독립을 위해 [SCOPE.sCountry('te_px_origin').GetName]와(과) 싸우고 있습니다. 외교 행동의 $te_px_offer_action$(으)로 무장 지원을 계속할 수 있습니다."
+ },
+ "notification_te_px_patron_war_notice_name": {
+  "en": "The Rebels We Armed Are at War",
+  "ko": "우리가 무장시킨 반군의 전쟁"
+ },
+ "notification_te_px_rebels_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to the rebels in [SCOPE.sState('te_px_rb_seat').GetName].",
+  "ko": "[SCOPE.sCountry('te_px_backer').GetName](이)가 [SCOPE.sState('te_px_rb_seat').GetName]의 반군에게 무기와 자금을 보내고 있습니다."
+ },
+ "notification_te_px_rebels_armed_notice_name": {
+  "en": "Our Rebels Are Being Armed",
+  "ko": "무장하는 우리 반군"
+ },
+ "notification_te_px_rebels_dropped_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped arming our rebels, as we demanded.",
+  "ko": "우리의 요구대로 [SCOPE.sCountry('te_px_backer').GetName](이)가 우리 반군에 대한 무장 지원을 중단했습니다."
+ },
+ "notification_te_px_rebels_dropped_notice_name": {
+  "en": "The Rebels Lose a Backer",
+  "ko": "후원국을 잃은 반군"
+ },
+ "notification_te_px_rebels_kept_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming our rebels.",
+  "ko": "[SCOPE.sCountry('te_px_backer').GetName](은)는 우리 반군에 대한 무장 지원을 계속할 것입니다."
+ },
+ "notification_te_px_rebels_kept_notice_name": {
+  "en": "Our Demand Was Refused",
+  "ko": "거부된 우리의 요구"
+ },
+ "notification_te_px_rebels_over_notice_desc": {
+  "en": "The rebels in [SCOPE.sCountry('te_px_rb_t').GetName] are no longer fighting. The arms we sent are still there.",
+  "ko": "[SCOPE.sCountry('te_px_rb_t').GetName]의 반군은 더는 싸우지 않습니다. 우리가 보낸 무기는 그대로 남아 있습니다."
+ },
+ "notification_te_px_rebels_over_notice_name": {
+  "en": "The Rebellion We Armed Is Over",
+  "ko": "우리가 무장시킨 반란의 종결"
+ },
+ "notification_te_px_stake_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName] is at war with the government of [SCOPE.sCountry('te_px_origin').GetName]. We can send weapons to either side with $te_px_offer_action$, in the diplomatic actions.",
+  "ko": "[SCOPE.sCountry('te_px_rebels').GetName](이)가 [SCOPE.sCountry('te_px_origin').GetName] 정부와 전쟁 중입니다. 외교 행동의 $te_px_offer_action$(으)로 어느 쪽에든 무기를 보낼 수 있습니다."
+ },
+ "notification_te_px_stake_notice_name": {
+  "en": "Civil War Abroad",
+  "ko": "해외의 내전"
+ },
  "notification_te_reb_spread_notice_desc": {
   "en": "The rebellion that began in [SCOPE.sState('te_reb_seat').GetName] has reached [SCOPE.sState('te_reb_spread_to').GetName].",
   "ko": "[SCOPE.sState('te_reb_seat').GetName]에서 시작된 반란이 [SCOPE.sState('te_reb_spread_to').GetName]까지 번졌습니다."
@@ -3874,6 +4118,14 @@
  "notification_te_reb_spread_notice_name": {
   "en": "The Rebellion Spreads",
   "ko": "반란 확산"
+ },
+ "notification_te_reb_start_notice_desc": {
+  "en": "The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] has taken up arms in [SCOPE.sState('te_reb_seat').GetName]. We are holding the towns. The answer can be changed in the journal.",
+  "ko": "[SCOPE.sPoliticalMovement('te_reb_mv').GetName](이)가 [SCOPE.sState('te_reb_seat').GetName]에서 무기를 들었습니다. 우리는 도시를 지키고 있습니다. 대응은 일지에서 바꿀 수 있습니다."
+ },
+ "notification_te_reb_start_notice_name": {
+  "en": "A Rebellion Begins",
+  "ko": "반란의 시작"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
@@ -4454,6 +4706,10 @@
  "sr_rival_may_lead_setting_name": {
   "en": "Space Race Rival May Lead",
   "ko": "우주 경쟁국의 선두 가능성"
+ },
+ "te_infantry_short_alert_setting_name": {
+  "en": "Too Little Infantry",
+  "ko": "보병 부족"
  },
  "te_io_vote_open_setting_name": {
   "en": "Vote Open",

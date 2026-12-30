@@ -572,8 +572,8 @@
   "ko": "사치와 탐욕 (불만)"
  },
  "SELECT_TRAIT_MARKET_LIBERAL_UNHAPPY_DESC": {
-  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_market_liberal_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_unhappy_desc$\\n\\n#b $state_upper_strata_expected_sol_add$: #!#r +3#!",
-  "ko": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]에게 $ig_trait_custom_religion_market_liberal_unhappy$ #b 불만 #![concept_interest_group_trait]이 부여됩니다\\n$ig_trait_custom_religion_market_liberal_unhappy_desc$\\n\\n#b $state_upper_strata_expected_sol_add$: #!#r +3#!"
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_market_liberal_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_unhappy_desc$\\n\\n#b $country_sol_expectations_target_add$: #!#r +1#!",
+  "ko": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]에게 $ig_trait_custom_religion_market_liberal_unhappy$ #b 불만 #![concept_interest_group_trait]이 부여됩니다\\n$ig_trait_custom_religion_market_liberal_unhappy_desc$\\n\\n#b $country_sol_expectations_target_add$: #!#r +1#!"
  },
  "SELECT_TRAIT_SOCIAL_DEMOCRAT_HAPPY": {
   "en": "Secular Service (happy)",
@@ -588,16 +588,16 @@
   "ko": "사회적 화합 (충성)"
  },
  "SELECT_TRAIT_SOCIAL_DEMOCRAT_LOYAL_DESC": {
-  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_social_democrat_loyal$ #b loyal #![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_loyal_desc$\\n\\n#b $state_lower_strata_expected_sol_add$: #!#g -1#!\\n #b $country_bureaucracy_investment_cost_factor_mult$: #!#g -10%#!",
-  "ko": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]에게 $ig_trait_custom_religion_social_democrat_loyal$ #b 충성 #![concept_interest_group_trait]이 부여됩니다\\n$ig_trait_custom_religion_social_democrat_loyal_desc$\\n\\n#b $state_lower_strata_expected_sol_add$: #!#g -1#!\\n #b $country_bureaucracy_investment_cost_factor_mult$: #!#g -10%#!"
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_social_democrat_loyal$ #b loyal #![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_loyal_desc$\\n\\n#b $country_sol_expectations_target_add$: #!#g -0.5#!\\n #b $country_bureaucracy_investment_cost_factor_mult$: #!#g -10%#!",
+  "ko": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]에게 $ig_trait_custom_religion_social_democrat_loyal$ #b 충성 #![concept_interest_group_trait]이 부여됩니다\\n$ig_trait_custom_religion_social_democrat_loyal_desc$\\n\\n#b $country_sol_expectations_target_add$: #!#g -0.5#!\\n #b $country_bureaucracy_investment_cost_factor_mult$: #!#g -10%#!"
  },
  "SELECT_TRAIT_SOCIAL_DEMOCRAT_UNHAPPY": {
   "en": "Inequality and Injustice (unhappy)",
   "ko": "불평등과 불의 (불만)"
  },
  "SELECT_TRAIT_SOCIAL_DEMOCRAT_UNHAPPY_DESC": {
-  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_social_democrat_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_unhappy_desc$\\n\\n#b $state_radicals_from_political_movements_mult$: #!#r +10%#!",
-  "ko": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]에게 $ig_trait_custom_religion_social_democrat_unhappy$ #b 불만 #![concept_interest_group_trait]이 부여됩니다\\n$ig_trait_custom_religion_social_democrat_unhappy_desc$\\n\\n#b $state_radicals_from_political_movements_mult$: #!#r +10%#!"
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_social_democrat_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_unhappy_desc$\\n\\n#b $country_loyalism_increases_full_acceptance_mult$: #!#r -10%#!",
+  "ko": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]에게 $ig_trait_custom_religion_social_democrat_unhappy$ #b 불만 #![concept_interest_group_trait]이 부여됩니다\\n$ig_trait_custom_religion_social_democrat_unhappy_desc$\\n\\n#b $country_loyalism_increases_full_acceptance_mult$: #!#r -10%#!"
  },
  "SELECT_TRAIT_THEOCRATIC_HAPPY": {
   "en": "Ecumenism (happy)",
@@ -628,8 +628,8 @@
   "ko": "통합과 순응 (만족)"
  },
  "SELECT_TRAIT_TOTALITARIAN_HAPPY_DESC": {
-  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_totalitarian_happy$ #b happy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_happy_desc$\\n\\n#b $political_movement_radicalism_mult$: #!#g -10%#!",
-  "ko": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]에게 $ig_trait_custom_religion_totalitarian_happy$ #b 만족 #![concept_interest_group_trait]이 부여됩니다\\n$ig_trait_custom_religion_totalitarian_happy_desc$\\n\\n#b $political_movement_radicalism_mult$: #!#g -10%#!"
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_totalitarian_happy$ #b happy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_happy_desc$\\n\\n#b $political_movement_radicalism_from_enactment_disapproval_mult$: #!#g -15%#!",
+  "ko": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]에게 $ig_trait_custom_religion_totalitarian_happy$ #b 만족 #![concept_interest_group_trait]이 부여됩니다\\n$ig_trait_custom_religion_totalitarian_happy_desc$\\n\\n#b $political_movement_radicalism_from_enactment_disapproval_mult$: #!#g -15%#!"
  },
  "SELECT_TRAIT_TOTALITARIAN_LOYAL": {
   "en": "Order and Obedience (loyal)",

@@ -75,6 +75,14 @@
   "en": "[Concept('concept_cultural_pull_share','Share')]",
   "es": "[Concept('concept_cultural_pull_share','Cuota')]"
  },
+ "je_ch_campaign_world_colonial": {
+  "en": "Campaigns on colonialism: #v [Country.MakeScope.ScriptValue('ch_campaign_colonial_on')|0]#!. Every colonial empire's stability moves by [Country.MakeScope.ScriptValue('ch_campaign_colonial_effect')|+=2] a month.",
+  "es": "Campañas sobre el colonialismo: #v [Country.MakeScope.ScriptValue('ch_campaign_colonial_on')|0]#!. La estabilidad de todos los imperios coloniales cambia [Country.MakeScope.ScriptValue('ch_campaign_colonial_effect')|+=2] al mes."
+ },
+ "je_ch_campaign_world_nuclear": {
+  "en": "Campaigns on the bomb: #v [Country.MakeScope.ScriptValue('ch_campaign_nuclear_on')|0]#!. The target of the [concept_nuclear_taboo] moves by [Country.MakeScope.ScriptValue('ch_campaign_nuclear_effect')|+=1].",
+  "es": "Campañas sobre la bomba: #v [Country.MakeScope.ScriptValue('ch_campaign_nuclear_on')|0]#!. El objetivo del [concept_nuclear_taboo|l] cambia [Country.MakeScope.ScriptValue('ch_campaign_nuclear_effect')|+=1]."
+ },
  "je_ch_how_benchmark": {
   "en": "A country with this journal entry whose share trails that of its [concept_ch_benchmark_power] by more than a few points carries the [concept_foreign_cultural_benchmark]: its people measure their government against that power's, and [concept_legitimacy] falls. The wider the gap, the larger the loss. The world's leader never carries it. While we do, the overview shows it. The loss is multiplied by that power's [concept_ch_reach] into the country, which a shared language raises most.",
   "es": "Un país con esta anotación en el diario cuya cuota se quede más de unos pocos puntos por detrás de la de su [concept_ch_benchmark_power|l] arrastra el [concept_foreign_cultural_benchmark|l]: su población compara a su gobierno con el de esa potencia y la [concept_legitimacy|l] cae. Cuanto mayor es la brecha, mayor es la pérdida. El líder mundial nunca lo arrastra. Mientras nosotros lo arrastremos, la vista general lo muestra. La pérdida se multiplica por el [concept_ch_reach|l] de esa potencia en el país, que una lengua compartida aumenta más que nada."
@@ -134,6 +142,14 @@
  "je_ch_how_sub_share": {
   "en": "Cultural Share and Tiers",
   "es": "Cuota cultural y niveles"
+ },
+ "je_ch_lingua_franca": {
+  "en": "[concept_ch_lingua_franca]: #v [GetGlobalVariable('ch_lf_holder').GetCountry.GetCustom('ch_language_name')]#!, strength #v [Country.MakeScope.ScriptValue('ch_lf_progress_display')|1]#! of #v 30#!, [Country.MakeScope.ScriptValue('ch_lf_year_display')|+=1] a year",
+  "es": "[concept_ch_lingua_franca]: #v [GetGlobalVariable('ch_lf_holder').GetCountry.GetCustom('ch_language_name')]#!, fuerza #v [Country.MakeScope.ScriptValue('ch_lf_progress_display')|1]#! de #v 30#!, [Country.MakeScope.ScriptValue('ch_lf_year_display')|+=1] al año"
+ },
+ "je_ch_lingua_franca_tt": {
+  "en": "#title [concept_ch_lingua_franca]#!\\nHeld through [GetGlobalVariable('ch_lf_holder').GetCountry.GetName]. It adds #v [Country.MakeScope.ScriptValue('ch_lf_reach_display')|+=2]#! [concept_ch_reach] to every cultural power that speaks it.\\nThe strength rises while the leading cultural power speaks it and falls while that power does not. The Soft Power act Spread the Language changes the pace.",
+  "es": "#title [concept_ch_lingua_franca]#!\\nSu titular es [GetGlobalVariable('ch_lf_holder').GetCountry.GetName]. Suma #v [Country.MakeScope.ScriptValue('ch_lf_reach_display')|+=2]#! de [concept_ch_reach|l] a toda potencia cultural que la habla.\\nLa fuerza sube mientras la principal potencia cultural la habla y baja cuando esa potencia no la habla. El acto de Poder blando Difundir la lengua cambia el ritmo."
  },
  "je_ch_ov_benchmark_label": {
   "en": "#R Benchmark#!",
@@ -336,8 +352,8 @@
   "es": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizaciones respaldadas ahora: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequiere la regla de Agentes privados. Mientras está en marcha, cuesta cada semana el dinero de un paso de financiación y:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]"
  },
  "je_ch_softpower_abroad_note": {
-  "en": "#lore Charm Offensive, Champion a Movement, Scholarships and Court a Bloc Member are launched from the target country's diplomatic actions. One of each runs at a time, for five years.#!",
-  "es": "#lore Ofensiva de encanto, Apoyar un movimiento, Becas y Cortejar a un miembro de bloque se lanzan desde las acciones diplomáticas del país objetivo. Solo una de cada una funciona a la vez, durante cinco años.#!"
+  "en": "#lore Charm Offensive, Champion a Movement, Scholarships, Court a Bloc Member, Offer Mediation and Institute as Cover are launched from the target country's diplomatic actions. One of each runs at a time, for five years.#!",
+  "es": "#lore Ofensiva de encanto, Apoyar un movimiento, Becas, Cortejar a un miembro de bloque, Ofrecer mediación e Instituto como tapadera se lanzan desde las acciones diplomáticas del país objetivo. Solo una de cada funciona a la vez, durante cinco años.#!"
  },
  "je_ch_softpower_act_accord": {
   "en": "Cultural Accord",
@@ -347,6 +363,46 @@
   "en": "#title Cultural Accord#!\\nThe [concept_power_bloc] gains #v 1#! [concept_power_bloc_mandate] at once, while it holds fewer than #v 5#!.\\nOnly the bloc's leader can sign one, and the next waits ten years.\\nCosts #v 400#! [concept_ch_soft_power].",
   "es": "#title Acuerdo cultural#!\\nEl [concept_power_bloc|l] obtiene #v 1#! [concept_power_bloc_mandate|l] de inmediato, mientras tenga menos de #v 5#!.\\nSolo el líder del bloque puede firmar uno, y el siguiente espera diez años.\\nCuesta #v 400#! de [concept_ch_soft_power|l]."
  },
+ "je_ch_softpower_act_campaign_1": {
+  "en": "Against Colonialism",
+  "es": "Contra el colonialismo"
+ },
+ "je_ch_softpower_act_campaign_1_tt": {
+  "en": "#title World Campaign: Against Colonialism#!\\nFor five years. Every colonial empire's stability would move by #v [Country.MakeScope.ScriptValue('ch_campaign_ours_colonial')|+=2]#! a month on this country's share of world culture alone, its own included if it holds one.\\nCampaigns add up across countries, and the opposite cause subtracts. One cause at a time.\\nCosts #v 250#! [concept_ch_soft_power].",
+  "es": "#title Campaña mundial: Contra el colonialismo#!\\nDurante cinco años. La estabilidad de todos los imperios coloniales cambiaría #v [Country.MakeScope.ScriptValue('ch_campaign_ours_colonial')|+=2]#! al mes solo por la cuota de la cultura mundial de este país, incluido el suyo propio si tiene uno.\\nLas campañas se suman entre países, y la causa contraria resta. Una sola causa a la vez.\\nCuesta #v 250#! de [concept_ch_soft_power|l]."
+ },
+ "je_ch_softpower_act_campaign_2": {
+  "en": "In Defense of Empire",
+  "es": "En defensa del imperio"
+ },
+ "je_ch_softpower_act_campaign_2_tt": {
+  "en": "#title World Campaign: In Defense of Empire#!\\nFor five years. Every colonial empire's stability would move by #v [Country.MakeScope.ScriptValue('ch_campaign_ours_colonial_for')|+=2]#! a month on this country's share of world culture alone.\\nCampaigns add up across countries, and the opposite cause subtracts. One cause at a time.\\nCosts #v 250#! [concept_ch_soft_power].",
+  "es": "#title Campaña mundial: En defensa del imperio#!\\nDurante cinco años. La estabilidad de todos los imperios coloniales cambiaría #v [Country.MakeScope.ScriptValue('ch_campaign_ours_colonial_for')|+=2]#! al mes solo por la cuota de la cultura mundial de este país.\\nLas campañas se suman entre países, y la causa contraria resta. Una sola causa a la vez.\\nCuesta #v 250#! de [concept_ch_soft_power|l]."
+ },
+ "je_ch_softpower_act_campaign_3": {
+  "en": "Ban the Bomb",
+  "es": "Prohibir la bomba"
+ },
+ "je_ch_softpower_act_campaign_3_tt": {
+  "en": "#title World Campaign: Ban the Bomb#!\\nFor five years. The target of the [concept_nuclear_taboo] would move by #v [Country.MakeScope.ScriptValue('ch_campaign_ours_nuclear')|+=1]#! on this country's share of world culture alone.\\nCampaigns add up across countries, and the opposite cause subtracts. One cause at a time.\\nCosts #v 250#! [concept_ch_soft_power].",
+  "es": "#title Campaña mundial: Prohibir la bomba#!\\nDurante cinco años. El objetivo del [concept_nuclear_taboo|l] cambiaría #v [Country.MakeScope.ScriptValue('ch_campaign_ours_nuclear')|+=1]#! solo por la cuota de la cultura mundial de este país.\\nLas campañas se suman entre países, y la causa contraria resta. Una sola causa a la vez.\\nCuesta #v 250#! de [concept_ch_soft_power|l]."
+ },
+ "je_ch_softpower_act_campaign_4": {
+  "en": "The Bomb Keeps the Peace",
+  "es": "La bomba mantiene la paz"
+ },
+ "je_ch_softpower_act_campaign_4_tt": {
+  "en": "#title World Campaign: The Bomb Keeps the Peace#!\\nFor five years. The target of the [concept_nuclear_taboo] would move by #v [Country.MakeScope.ScriptValue('ch_campaign_ours_nuclear_for')|+=1]#! on this country's share of world culture alone.\\nCampaigns add up across countries, and the opposite cause subtracts. One cause at a time.\\nCosts #v 250#! [concept_ch_soft_power].",
+  "es": "#title Campaña mundial: La bomba mantiene la paz#!\\nDurante cinco años. El objetivo del [concept_nuclear_taboo|l] cambiaría #v [Country.MakeScope.ScriptValue('ch_campaign_ours_nuclear_for')|+=1]#! solo por la cuota de la cultura mundial de este país.\\nLas campañas se suman entre países, y la causa contraria resta. Una sola causa a la vez.\\nCuesta #v 250#! de [concept_ch_soft_power|l]."
+ },
+ "je_ch_softpower_act_conversation": {
+  "en": "National Conversation",
+  "es": "Debate nacional"
+ },
+ "je_ch_softpower_act_conversation_tt": {
+  "en": "#title National Conversation#!\\nThe law being enacted gains #v 5%#! [concept_enactment_success], and #v 3%#! more for each other country among the five leading cultural powers that already has it. Now that makes #G +[Country.MakeScope.ScriptValue('ch_conversation_bonus_display')|0]%#!.\\nIt ends with that enactment, and the next waits five years.\\nCosts #v 200#! [concept_ch_soft_power].",
+  "es": "#title Debate nacional#!\\nLa ley que se está promulgando gana #v 5%#! de [concept_enactment_success|l], y #v 3%#! más por cada otro país de entre las cinco principales potencias culturales que ya la tenga. Ahora eso suma #G +[Country.MakeScope.ScriptValue('ch_conversation_bonus_display')|0]%#!.\\nTermina con esa promulgación, y el siguiente debe esperar cinco años.\\nCuesta #v 200#! de [concept_ch_soft_power|l]."
+ },
  "je_ch_softpower_act_festival": {
   "en": "Bloc Cultural Festival",
   "es": "Festival cultural del bloque"
@@ -354,6 +410,14 @@
  "je_ch_softpower_act_festival_tt": {
   "en": "#title Bloc Cultural Festival#!\\nFor five years, on the [concept_power_bloc]:\\n[GetStaticModifier('ch_bloc_festival').GetDesc]\\nFor two years, in the capital:\\n[GetStaticModifier('ch_festival_capital').GetDesc]\\nAny member of a bloc can hold one. Another member's festival restarts the five years rather than adding to them.\\nCosts #v 200#! [concept_ch_soft_power].",
   "es": "#title Festival cultural del bloque#!\\nDurante cinco años, en el [concept_power_bloc|l]:\\n[GetStaticModifier('ch_bloc_festival').GetDesc]\\nDurante dos años, en la capital:\\n[GetStaticModifier('ch_festival_capital').GetDesc]\\nCualquier miembro de un bloque puede celebrar uno. El festival de otro miembro reinicia los cinco años en lugar de sumarse a ellos.\\nCuesta #v 200#! de [concept_ch_soft_power|l]."
+ },
+ "je_ch_softpower_act_language": {
+  "en": "Spread the Language",
+  "es": "Difundir la lengua"
+ },
+ "je_ch_softpower_act_language_tt": {
+  "en": "#title Spread the Language#!\\nFor five years, a speaker of the [concept_ch_lingua_franca] adds #G +1#! to its strength each year while the leading cultural power speaks it too, and stops it weakening while that power does not.\\nA speaker of the leading power's language, while the world still speaks another, makes the old Lingua Franca fade twice as fast instead.\\nSeveral campaigns for one language count as one.\\nCosts #v 250#! [concept_ch_soft_power].",
+  "es": "#title Difundir la lengua#!\\nDurante cinco años, un hablante de la [concept_ch_lingua_franca|l] añade #G +1#! a su fuerza cada año mientras la principal potencia cultural también la hable, e impide que se debilite mientras esa potencia no la hable.\\nUn hablante de la lengua de la potencia líder, mientras el mundo aún hable otra, hace en cambio que la antigua Lengua franca se apague el doble de rápido.\\nVarias campañas por una misma lengua cuentan como una.\\nCuesta #v 250#! de [concept_ch_soft_power|l]."
  },
  "je_ch_softpower_act_rally": {
   "en": "Rally the Assembly",
@@ -379,41 +443,81 @@
   "en": "#title Cultural Renaissance#!\\nFor five years the [concept_foreign_cultural_benchmark] costs half the legitimacy, and [concept_ch_establishment] rises twice as fast.\\nCosts #v 250#! [concept_ch_soft_power].",
   "es": "#title Renacimiento cultural#!\\nDurante cinco años el [concept_foreign_cultural_benchmark|l] cuesta la mitad de legitimidad, y la [concept_ch_establishment|l] sube el doble de rápido.\\nCuesta #v 250#! de [concept_ch_soft_power|l]."
  },
+ "je_ch_softpower_act_treasure": {
+  "en": "Name a World Treasure",
+  "es": "Nombrar un tesoro mundial"
+ },
+ "je_ch_softpower_act_treasure_tt": {
+  "en": "#title Name a World Treasure#!\\nThe state with the country's finest monuments, of those not named yet, becomes home to a World Treasure for good:\\n[GetStaticModifier('ch_world_treasure').GetDesc]\\nEach adds #G +[Country.MakeScope.ScriptValue('ch_treasure_pull_display')|1]#! to cultural pull, a figure that grows with world culture, under Monuments. Whoever holds the state holds the treasure.\\nIt holds #v [Country.MakeScope.ScriptValue('ch_treasure_count')|0]#!. The next waits ten years.\\nCosts #v 250#! [concept_ch_soft_power].",
+  "es": "#title Nombrar un tesoro mundial#!\\nEl estado con los mejores monumentos del país, entre los aún no nombrados, pasa a albergar para siempre un Tesoro mundial:\\n[GetStaticModifier('ch_world_treasure').GetDesc]\\nCada uno añade #G +[Country.MakeScope.ScriptValue('ch_treasure_pull_display')|1]#! al atractivo cultural, una cifra que crece con la cultura mundial, en Monumentos. Quien posee el estado posee el tesoro.\\nTiene #v [Country.MakeScope.ScriptValue('ch_treasure_count')|0]#!. El siguiente debe esperar diez años.\\nCuesta #v 250#! de [concept_ch_soft_power|l]."
+ },
  "je_ch_softpower_institutes": {
-  "en": "[Country.GetCustom('te_cultural_institute_name')]s abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
-  "es": "Sedes del [Country.GetCustom('te_cultural_institute_name')] en el extranjero: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! de #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!"
+  "en": "[Country.GetCustom('te_cultural_institute_name')]s abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! (#v [Country.MakeScope.ScriptValue('ch_institute_free')|0]#! without upkeep), upkeep #v [Country.MakeScope.ScriptValue('ch_institute_upkeep')|1]#! a month",
+  "es": "Sedes del [Country.GetCustom('te_cultural_institute_name')] en el extranjero: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! (#v [Country.MakeScope.ScriptValue('ch_institute_free')|0]#! sin mantenimiento), mantenimiento de #v [Country.MakeScope.ScriptValue('ch_institute_upkeep')|1]#! al mes"
  },
  "je_ch_softpower_institutes_tt": {
-  "en": "#title [Concept('concept_ch_institute','Cultural Institutes')]#!\\nOpen one from another country's diplomatic actions. Each takes 50 [concept_influence] while it stands and adds 3% to the Pull Multiplier.\\nThe [GetLawType('law_ministry_of_culture').GetName] allows two, and its institution one more at each of levels 3 and 5.",
-  "es": "#title [Concept('concept_ch_institute','Institutos culturales')]#!\\nAbre uno desde las acciones diplomáticas de otro país. Cada uno ocupa 50 de [concept_influence|l] mientras exista y añade un 3% al multiplicador de atractivo.\\nCon [GetLawType('law_ministry_of_culture').GetName] se permiten dos, y su institución permite uno más en cada uno de los niveles 3 y 5."
+  "en": "#title [Concept('concept_ch_institute','Cultural Institutes')]#!\\nOpen one from another country's diplomatic actions. Each takes 50 [concept_influence] while it stands and adds 3% to the Pull Multiplier.\\nThe country can keep #v [Country.MakeScope.ScriptValue('ch_institute_free')|0]#! without upkeep: two with the [GetLawType('law_ministry_of_culture').GetName], three at level 3 of its institution and four at level 5. Each institute beyond those makes every institute cost #v 0.5#! more [concept_ch_soft_power] a month.\\nNow all of them together cost #v [Country.MakeScope.ScriptValue('ch_institute_upkeep')|1]#! a month. With one more, they would cost #v [Country.MakeScope.ScriptValue('ch_institute_upkeep_next')|1]#!.\\nUpkeep can take the stock into debt.",
+  "es": "#title [Concept('concept_ch_institute','Institutos culturales')]#!\\nAbre uno desde las acciones diplomáticas de otro país. Cada uno ocupa 50 de [concept_influence|l] mientras exista y añade un 3% al Multiplicador de atractivo.\\nEl país puede mantener #v [Country.MakeScope.ScriptValue('ch_institute_free')|0]#! sin mantenimiento: dos con el [GetLawType('law_ministry_of_culture').GetName], tres con el nivel 3 de su institución y cuatro con el nivel 5. Cada instituto que supere esa cifra hace que cada instituto cueste #v 0,5#! más de [concept_ch_soft_power|l] al mes.\\nAhora todos juntos cuestan #v [Country.MakeScope.ScriptValue('ch_institute_upkeep')|1]#! al mes. Con uno más, costarían #v [Country.MakeScope.ScriptValue('ch_institute_upkeep_next')|1]#!.\\nEl mantenimiento puede endeudar la reserva."
  },
  "je_ch_softpower_no_ministry": {
   "en": "Without [GetLawType('law_ministry_of_culture').GetName], monthly income is halved and no [Concept('concept_ch_institute','Cultural Institutes')] can be opened.",
   "es": "Sin [GetLawType('law_ministry_of_culture').GetName], los ingresos mensuales se reducen a la mitad y no se pueden abrir [Concept('concept_ch_institute','Institutos culturales')]."
  },
  "je_ch_softpower_running_champion": {
-  "en": "Champion a Movement: [Country.MakeScope.Var('ch_act_champion_target').GetCountry.GetName]",
-  "es": "Apoyar a un movimiento: [Country.MakeScope.Var('ch_act_champion_target').GetCountry.GetName]"
+  "en": "Champion a Movement: [Country.MakeScope.Var('ch_act_champion_target').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_champion_months_left'), '(CFixedPoint)0' ), 'ch_act_left_champion', 'te_tt_blank' )]",
+  "es": "Apoyar un movimiento: [Country.MakeScope.Var('ch_act_champion_target').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_champion_months_left'), '(CFixedPoint)0' ), 'ch_act_left_champion', 'te_tt_blank' )]"
  },
  "je_ch_softpower_running_charm": {
-  "en": "Charm Offensive: [Country.MakeScope.Var('ch_act_charm_target').GetCountry.GetName]",
-  "es": "Ofensiva de encanto: [Country.MakeScope.Var('ch_act_charm_target').GetCountry.GetName]"
+  "en": "Charm Offensive: [Country.MakeScope.Var('ch_act_charm_target').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_charm_months_left'), '(CFixedPoint)0' ), 'ch_act_left_charm', 'te_tt_blank' )]",
+  "es": "Ofensiva de encanto: [Country.MakeScope.Var('ch_act_charm_target').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_charm_months_left'), '(CFixedPoint)0' ), 'ch_act_left_charm', 'te_tt_blank' )]"
  },
  "je_ch_softpower_running_court": {
-  "en": "Court a Bloc Member: [Country.MakeScope.Var('ch_act_court_target').GetCountry.GetName]",
-  "es": "Cortejar a un miembro de bloque: [Country.MakeScope.Var('ch_act_court_target').GetCountry.GetName]"
+  "en": "Court a Bloc Member: [Country.MakeScope.Var('ch_act_court_target').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_court_months_left'), '(CFixedPoint)0' ), 'ch_act_left_court', 'te_tt_blank' )]",
+  "es": "Cortejar a un miembro de bloque: [Country.MakeScope.Var('ch_act_court_target').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_court_months_left'), '(CFixedPoint)0' ), 'ch_act_left_court', 'te_tt_blank' )]"
+ },
+ "je_ch_softpower_running_cover": {
+  "en": "Institute as Cover: [Country.MakeScope.Var('ch_act_cover_target').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_cover_months_left'), '(CFixedPoint)0' ), 'ch_act_left_cover', 'te_tt_blank' )]",
+  "es": "Instituto como tapadera: [Country.MakeScope.Var('ch_act_cover_target').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_cover_months_left'), '(CFixedPoint)0' ), 'ch_act_left_cover', 'te_tt_blank' )]"
+ },
+ "je_ch_softpower_running_mediation": {
+  "en": "Mediating between [Country.MakeScope.Var('ch_act_mediation_target').GetCountry.GetName] and [Country.MakeScope.Var('ch_mediation_foe').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_mediation_months_left'), '(CFixedPoint)0' ), 'ch_act_left_mediation', 'te_tt_blank' )]",
+  "es": "Mediación entre [Country.MakeScope.Var('ch_act_mediation_target').GetCountry.GetName] y [Country.MakeScope.Var('ch_mediation_foe').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_mediation_months_left'), '(CFixedPoint)0' ), 'ch_act_left_mediation', 'te_tt_blank' )]"
  },
  "je_ch_softpower_running_scholarships": {
-  "en": "Scholarships: [Country.MakeScope.Var('ch_act_scholarships_target').GetCountry.GetName]",
-  "es": "Becas: [Country.MakeScope.Var('ch_act_scholarships_target').GetCountry.GetName]"
+  "en": "Scholarships: [Country.MakeScope.Var('ch_act_scholarships_target').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_scholarships_months_left'), '(CFixedPoint)0' ), 'ch_act_left_scholarships', 'te_tt_blank' )]",
+  "es": "Becas: [Country.MakeScope.Var('ch_act_scholarships_target').GetCountry.GetName] [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_scholarships_months_left'), '(CFixedPoint)0' ), 'ch_act_left_scholarships', 'te_tt_blank' )]"
  },
  "je_ch_softpower_stock": {
   "en": "[concept_ch_soft_power]: #v [Country.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#!, #v [Country.MakeScope.ScriptValue('ch_soft_power_income_display')|+=1]#! a month",
   "es": "[concept_ch_soft_power]: #v [Country.MakeScope.ScriptValue('ch_soft_power_display')|0]#! de #v [Country.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#!, #v [Country.MakeScope.ScriptValue('ch_soft_power_income_display')|+=1]#! al mes"
  },
  "je_ch_softpower_stock_tt": {
-  "en": "#title [concept_ch_soft_power]#!\\nMonthly income is 2 plus the cultural share in points. Art, Tourism and Digital Culture each add up to 1 while chosen as a [concept_ch_specialty], by their [concept_ch_fit]. A [concept_ch_signature] doubles it. Infamy above 25 halves it. Without [GetLawType('law_ministry_of_culture').GetName], the income is halved, but the stock's limit is not.\\nThe stock holds three years of income at the full rate, and at least 100. A full stock earns nothing.",
-  "es": "#title [concept_ch_soft_power]#!\\nLos ingresos mensuales son 2 más la cuota cultural en puntos. Arte, Turismo y Cultura digital suman cada uno hasta 1 mientras se eligen como [concept_ch_specialty|l], según su [concept_ch_fit|l]. Un [concept_ch_signature|l] los duplica. Una infamia superior a 25 los reduce a la mitad. Sin [GetLawType('law_ministry_of_culture').GetName], los ingresos se reducen a la mitad, pero el límite de la reserva no.\\nLa reserva admite tres años de ingresos a pleno rendimiento, y como mínimo 100. Una reserva llena no gana nada."
+  "en": "#title [concept_ch_soft_power]#!\\nIncome: #v [Country.MakeScope.ScriptValue('ch_soft_power_income_gross')|+=1]#!\\n[Concept('concept_ch_institute','Cultural Institutes')]: #v -[Country.MakeScope.ScriptValue('ch_institute_upkeep')|1]#!\\nEach month: #v [Country.MakeScope.ScriptValue('ch_soft_power_income')|+=1]#!\\n\\nThe stock holds three years of income before upkeep, and at least 100. Upkeep can take it below zero, into debt.\\nThe debt's penalty is at #v [Country.MakeScope.ScriptValue('ch_soft_power_debt_percent')|0]%#! of its full size, which it reaches at a debt of #v [Country.MakeScope.ScriptValue('ch_soft_power_debt_limit')|0]#!.",
+  "es": "#title [concept_ch_soft_power]#!\\nIngresos: #v [Country.MakeScope.ScriptValue('ch_soft_power_income_gross')|+=1]#!\\n[Concept('concept_ch_institute','Institutos culturales')]: #v -[Country.MakeScope.ScriptValue('ch_institute_upkeep')|1]#!\\nCada mes: #v [Country.MakeScope.ScriptValue('ch_soft_power_income')|+=1]#!\\n\\nLa reserva admite tres años de ingresos antes del mantenimiento, y como mínimo 100. El mantenimiento puede dejarla por debajo de cero, en deuda.\\nLa penalización por deuda está al #v [Country.MakeScope.ScriptValue('ch_soft_power_debt_percent')|0]%#! de su tamaño total, que alcanza con una deuda de #v [Country.MakeScope.ScriptValue('ch_soft_power_debt_limit')|0]#!."
+ },
+ "je_ch_softpower_sub_abroad": {
+  "en": "In Other Countries",
+  "es": "En otros países"
+ },
+ "je_ch_softpower_sub_bloc": {
+  "en": "In the Power Bloc",
+  "es": "En el bloque de poder"
+ },
+ "je_ch_softpower_sub_campaign": {
+  "en": "World Campaign",
+  "es": "Campaña mundial"
+ },
+ "je_ch_softpower_sub_home": {
+  "en": "At Home",
+  "es": "En casa"
+ },
+ "je_ch_softpower_sub_world": {
+  "en": "Before the World",
+  "es": "Ante el mundo"
+ },
+ "je_ch_softpower_waiting_mediation": {
+  "en": "Offer Mediation: the next can begin in #v [Country.MakeScope.ScriptValue('ch_act_mediation_months_left')|0]#! months",
+  "es": "Ofrecer mediación: la siguiente podrá empezar en #v [Country.MakeScope.ScriptValue('ch_act_mediation_months_left')|0]#! meses"
  },
  "je_ch_sp_no_ministry": {
   "en": "Without [GetLawType('law_ministry_of_culture').GetName], [concept_ch_establishment] rises at half speed.",
@@ -787,6 +891,54 @@
   "en": "Colonial Empire",
   "es": "Imperio colonial"
  },
+ "je_colonial_empire_acceptance_counts": {
+  "en": "Lowering stability: #v [Country.MakeScope.ScriptValue('colonial_empire_disp_acceptance_lowering')|0]#!, raising it: #v [Country.MakeScope.ScriptValue('colonial_empire_disp_acceptance_raising')|0]#!",
+  "es": "Reducen la estabilidad: #v [Country.MakeScope.ScriptValue('colonial_empire_disp_acceptance_lowering')|0]#!, la aumentan: #v [Country.MakeScope.ScriptValue('colonial_empire_disp_acceptance_raising')|0]#!"
+ },
+ "je_colonial_empire_acceptance_effect": {
+  "en": "[State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]/mo",
+  "es": "[State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]/mes"
+ },
+ "je_colonial_empire_acceptance_head_effect": {
+  "en": "Monthly",
+  "es": "Mensual"
+ },
+ "je_colonial_empire_acceptance_head_effect_tt": {
+  "en": "What the state adds to or takes from [concept_colonial_stability] each month, before the monthly limit. A colony takes away more the more of its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, counting up to #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full_people')|D]#! of them, and the further below that they are on average. What an overseas state adds is the same whatever its size.",
+  "es": "Lo que el estado suma o resta a la [concept_colonial_stability|l] cada mes, antes del límite mensual. Una colonia resta más cuantos más de sus habitantes estén aceptados por debajo de #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, contando como máximo #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full_people')|D]#! de ellos, y cuanto más por debajo estén de media. Lo que suma un estado de ultramar es igual sea cual sea su tamaño."
+ },
+ "je_colonial_empire_acceptance_head_name": {
+  "en": "State",
+  "es": "Estado"
+ },
+ "je_colonial_empire_acceptance_head_name_tt": {
+  "en": "The states are in order of their least accepted people, the lowest [concept_acceptance] first.",
+  "es": "Los estados están ordenados según sus habitantes menos aceptados, primero la [concept_acceptance|l] más baja."
+ },
+ "je_colonial_empire_acceptance_head_people": {
+  "en": "Least Accepted",
+  "es": "Menos aceptados"
+ },
+ "je_colonial_empire_acceptance_head_people_tt": {
+  "en": "The least accepted people in the state, and their [concept_acceptance].",
+  "es": "Los habitantes menos aceptados del estado y su [concept_acceptance|l]."
+ },
+ "je_colonial_empire_acceptance_header": {
+  "en": "Acceptance by State",
+  "es": "Aceptación por estado"
+ },
+ "je_colonial_empire_acceptance_header_tt": {
+  "en": "#header Acceptance by State#!\\nEvery state behind the Colonial [concept_acceptance] row. A colony lowers stability by how many of its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, and how far below. A colony where this comes to almost nothing is not listed. A colony whose own ministers govern it on a promised date does not count. An overseas state raises stability while all of its people are accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more. A state between the two does neither and is not listed. Updated monthly.",
+  "es": "#header Aceptación por estado#!\\nTodos los estados detrás de la fila [concept_acceptance] colonial. Una colonia reduce la estabilidad según cuántos de sus habitantes estén aceptados por debajo de #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, y cuánto por debajo. Una colonia en la que esto equivale a casi nada no aparece. Una colonia gobernada por sus propios ministros con una fecha prometida no cuenta. Un estado de ultramar aumenta la estabilidad mientras todos sus habitantes estén aceptados con #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! o más. Un estado entre ambos casos no hace ni una cosa ni otra y no aparece. Se actualiza cada mes."
+ },
+ "je_colonial_empire_acceptance_row_lowering_tt": {
+  "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\n#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_unaccepted')|D]#! people here are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This shrinks as their acceptance rises, and stops once nobody here is below that line.",
+  "es": "#header [State.GetName]#!\\nLos habitantes menos aceptados de aquí son #v $je_colonial_empire_acceptance_people$#!, con una [concept_acceptance|l] de #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\n#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_unaccepted')|D]#! personas de aquí están aceptadas por debajo de #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, así que el estado cambia la [concept_colonial_stability|l] en #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! al mes. Este efecto se reduce a medida que sube su aceptación y cesa cuando nadie aquí esté por debajo de ese umbral."
+ },
+ "je_colonial_empire_acceptance_row_raising_tt": {
+  "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nEveryone here is accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This stops if anybody here falls below that line.",
+  "es": "#header [State.GetName]#!\\nLos habitantes menos aceptados de aquí son #v $je_colonial_empire_acceptance_people$#!, con una [concept_acceptance|l] de #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nTodos aquí están aceptados con #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! o más, así que el estado cambia la [concept_colonial_stability|l] en #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! al mes. Esto cesa si alguien de aquí cae por debajo de ese umbral."
+ },
  "je_colonial_empire_act_civilizing_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded when we adopted the #b Civilizing Mission Compact#!",
   "es": "La $concept_journal_entry$ concluyó cuando adoptamos el #b Pacto de la misión civilizadora#!"
@@ -887,6 +1039,14 @@
   "en": "Release",
   "es": "Liberar"
  },
+ "je_colonial_empire_btn_show_less": {
+  "en": "Show Less",
+  "es": "Mostrar menos"
+ },
+ "je_colonial_empire_btn_show_more": {
+  "en": "Show More",
+  "es": "Mostrar más"
+ },
  "je_colonial_empire_collapse_tt": {
   "en": "The Colonial Stability bar reaches #R 0#!",
   "es": "La barra de Estabilidad colonial llega a #R 0#!"
@@ -927,6 +1087,14 @@
   "en": "Colonies with a severely unaccepted population drain stability. Overseas states where everyone is well accepted add to it.",
   "es": "Las colonias con población gravemente no aceptada drenan la estabilidad. Los estados de ultramar donde todos están bien aceptados la aumentan."
  },
+ "je_colonial_empire_drift_acceptance_tt_ours": {
+  "en": "$je_colonial_empire_drift_acceptance_tt_theirs$ $je_colonial_empire_acceptance_header$, under this table, lists them.",
+  "es": "$je_colonial_empire_drift_acceptance_tt_theirs$ $je_colonial_empire_acceptance_header$, bajo esta tabla, los enumera."
+ },
+ "je_colonial_empire_drift_acceptance_tt_theirs": {
+  "en": "Colonies drain stability by how many unaccepted people they have, and how unaccepted those are. Overseas states where everyone is well accepted add to it.",
+  "es": "Las colonias drenan la estabilidad según cuántas personas no aceptadas tengan y lo poco aceptadas que estén. Los estados de ultramar donde todos están bien aceptados la aumentan."
+ },
  "je_colonial_empire_drift_actors": {
   "en": "Private actors",
   "es": "Agentes privados"
@@ -934,6 +1102,14 @@
  "je_colonial_empire_drift_actors_tt": {
   "en": "#header Private actors#!\\nUnder the Private Actors rule, read each quarter. National organizations whose people's homeland takes in a colony drain stability by their stage and strength, at most #v 1#! a month together. Organizations whose cause backs the empire, and firms based in a colony, add to it by strength and Market Power, at most #v 0.5#! together. Each one's page under Private Actors shows its part.",
   "es": "#header Agentes privados#!\\nCon la regla de Agentes privados, se lee cada trimestre. Las organizaciones nacionales cuya patria del pueblo incluye una colonia drenan la estabilidad según su fase y su fuerza, como máximo #v 1#! al mes entre todas. Las organizaciones cuya causa respalda al imperio y las empresas con sede en una colonia la aumentan según su fuerza y su Poder de mercado, como máximo #v 0,5#! entre todas. La página de cada una, en Agentes privados, muestra su parte."
+ },
+ "je_colonial_empire_drift_campaigns": {
+  "en": "World campaigns",
+  "es": "Campañas mundiales"
+ },
+ "je_colonial_empire_drift_campaigns_tt": {
+  "en": "#header World campaigns#!\\nCountries can spend [concept_ch_soft_power] on a World Campaign against colonialism or in its defense. Each counts by its share of world culture, the two sides subtract, and the result moves every colonial empire alike, at most #v 0.75#! a month either way.\\nCampaigning now: #v [Country.MakeScope.ScriptValue('ch_campaign_colonial_on')|0]#!.",
+  "es": "#header Campañas mundiales#!\\nLos países pueden gastar [concept_ch_soft_power|l] en una Campaña mundial contra el colonialismo o en su defensa. Cada una cuenta según su cuota de la cultura mundial, los dos bandos se restan y el resultado mueve por igual a todos los imperios coloniales, como máximo #v 0,75#! al mes en cualquier sentido.\\nEn campaña ahora: #v [Country.MakeScope.ScriptValue('ch_campaign_colonial_on')|0]#!."
  },
  "je_colonial_empire_drift_cap": {
   "en": "Monthly limit",
@@ -1040,8 +1216,8 @@
   "es": "La $concept_journal_entry$ concluyó con nuestro imperio #b asegurado#!"
  },
  "je_colonial_empire_fail_tt": {
-  "en": "The entry fails when the Colonial Stability bar reaches #R 0#!, and the colonial system collapses. Up to three colonial territories declare independence, the most restless first, two months apart. Each declaration can be conceded, negotiated or fought. Each territory that goes takes the connected lands that are its people's [concept_homeland]. Our colonial subjects' [concept_liberty_desire] surges, and this journal cannot return for ten years. Unless years of development or assimilation programs let us negotiate the withdrawal, the collapse also costs [concept_prestige] and [concept_sol] for years.",
-  "es": "La anotación fracasa cuando la barra de Estabilidad colonial llega a #R 0#!, y el sistema colonial se derrumba. Hasta tres territorios coloniales declaran la independencia, los más inquietos primero, con dos meses de diferencia. Cada declaración puede concederse, negociarse o combatirse. Cada territorio que se va se lleva las tierras contiguas que son la [concept_homeland|l] de su pueblo. El [concept_liberty_desire|l] de nuestros súbditos coloniales se dispara y esta anotación en el diario no puede volver durante diez años. A menos que años de programas de desarrollo o asimilación nos permitan negociar la retirada, el derrumbe también cuesta [concept_prestige|l] y [concept_sol|l] durante años."
+  "en": "The entry fails when the Colonial Stability bar reaches #R 0#!, and the colonial system collapses. Up to three colonial territories declare independence, the most restless first, two months apart. We can let each one go, negotiate, or fight to keep it, with up to three such wars at once. One more then declares every three months for as long as our stability would still be falling without the colonial programs. Each territory that goes takes the connected lands that are its people's [concept_homeland]. Our colonial subjects' [concept_liberty_desire] surges, and this journal cannot return for ten years. Unless years of development or assimilation programs let us negotiate the withdrawal, the collapse also costs [concept_prestige] and [concept_sol] for years.",
+  "es": "La anotación fracasa cuando la barra de Estabilidad colonial llega a #R 0#!, y el sistema colonial se derrumba. Hasta tres territorios coloniales declaran la independencia, los más inquietos primero, con dos meses de diferencia. Podemos dejar marchar a cada uno, negociar o combatir para conservarlo, con un máximo de tres guerras así a la vez. Después se declara uno más cada tres meses mientras nuestra estabilidad siguiera cayendo sin los programas coloniales. Cada territorio que se va se lleva las tierras contiguas que son la [concept_homeland|l] de su pueblo. El [concept_liberty_desire|l] de nuestros súbditos coloniales se dispara y esta anotación en el diario no puede volver durante diez años. A menos que años de programas de desarrollo o asimilación nos permitan negociar la retirada, el derrumbe también cuesta [concept_prestige|l] y [concept_sol|l] durante años."
  },
  "je_colonial_empire_garrison_led_tt": {
   "en": "Military Garrison has run at least as long as each other program, and more than 24 months (months, weighted by program level: Garrison #v [ROOT.GetCountry.MakeScope.ScriptValue('colonial_garrison_months_value')|1]#!, Investment #v [ROOT.GetCountry.MakeScope.ScriptValue('colonial_invest_months_value')|1]#!, Assimilation #v [ROOT.GetCountry.MakeScope.ScriptValue('colonial_assimilate_months_value')|1]#!)",
@@ -1184,8 +1360,8 @@
   "es": "Cómo funciona el imperio colonial"
  },
  "je_colonial_empire_how_moves": {
-  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by how many severely unaccepted people they have, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
-  "es": "Nuestro [concept_prestige|l] frente al del primer país llena la barra o la drena. Las leyes, algunas tecnologías, los eventos recientes y los grupos de interés poderosos también suman o restan. La guerra, la revolución, la [concept_turmoil|l] y la [concept_colonial_overreach|l] drenan la barra. Las colonias la drenan según cuántas personas gravemente no aceptadas tengan, y los estados de ultramar donde todos están bien aceptados la aumentan. La evaluación mensual cuenta la sobreextensión, la presión de las grandes potencias y la aceptación. Los demás grupos cambian en cuanto cambia su causa. La barra de cada fila bajo Por qué se mueve la estabilidad abarca el rango habitual de ese término, y la cifra que figura a su lado es exacta."
+  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by how many unaccepted people they have and how unaccepted those are, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
+  "es": "Nuestro [concept_prestige|l] frente al del primer país llena la barra o la drena. Las leyes, algunas tecnologías, los eventos recientes y los grupos de interés poderosos también suman o restan. La guerra, la revolución, la [concept_turmoil|l] y la [concept_colonial_overreach|l] drenan la barra. Las colonias la drenan según cuántas personas no aceptadas tengan y lo poco aceptadas que estén, y los estados de ultramar donde todos están bien aceptados la aumentan. La evaluación mensual cuenta la sobreextensión, la presión de las grandes potencias y la aceptación. Los demás grupos cambian en cuanto cambia su causa. La barra de cada fila bajo Por qué se mueve la estabilidad abarca el rango habitual de ese término, y la cifra que figura a su lado es exacta."
  },
  "je_colonial_empire_how_pressure": {
   "en": "Each [concept_great_power] may condemn colonialism, back the colonial powers or stay out. Each power counts in proportion to its [concept_prestige] against ours, from 25% of a peer's weight up to double. When the condemning powers hold 33% of the prestige of all great powers and ourselves, we face diplomatic isolation. At 67%, an international consensus forms against us. Each is a further monthly loss, and they stack. Support adds to stability every month but does not count against these thresholds.",
@@ -1248,8 +1424,8 @@
   "es": "La Inversión en desarrollo colonial o la Asimilación cultural lleva activa más tiempo que la Guarnición militar, y una de las dos lleva más de 24 meses (meses, ponderados por el nivel del programa: Guarnición #v [ROOT.GetCountry.MakeScope.ScriptValue('colonial_garrison_months_value')|1]#!, Inversión #v [ROOT.GetCountry.MakeScope.ScriptValue('colonial_invest_months_value')|1]#!, Asimilación #v [ROOT.GetCountry.MakeScope.ScriptValue('colonial_assimilate_months_value')|1]#!)"
  },
  "je_colonial_empire_negotiated_tt": {
-  "en": "Up to three colonial territories declare independence, two months apart, each to be conceded, negotiated or fought, and the empire keeps its ties to those it lets go.",
-  "es": "Hasta tres territorios coloniales declaran la independencia, con dos meses de diferencia, y cada declaración puede concederse, negociarse o combatirse; el imperio conserva sus vínculos con los que deja marchar."
+  "en": "Up to three colonial territories declare independence, two months apart, and we can let each one go, negotiate, or fight to keep it, with up to three such wars at once. One more then declares every three months for as long as our stability would still be falling without the colonial programs. The empire keeps its ties to those it lets go.",
+  "es": "Hasta tres territorios coloniales declaran la independencia, con dos meses de diferencia, y podemos dejar marchar a cada uno, negociar o combatir para conservarlo, con un máximo de tres guerras así a la vez. Después se declara uno más cada tres meses mientras nuestra estabilidad siguiera cayendo sin los programas coloniales. El imperio conserva sus vínculos con los que deja marchar."
  },
  "je_colonial_empire_no_path_tt": {
   "en": "No program has run more than 24 months (months, weighted by program level: Garrison #v [ROOT.GetCountry.MakeScope.ScriptValue('colonial_garrison_months_value')|1]#!, Investment #v [ROOT.GetCountry.MakeScope.ScriptValue('colonial_invest_months_value')|1]#!, Assimilation #v [ROOT.GetCountry.MakeScope.ScriptValue('colonial_assimilate_months_value')|1]#!)",
@@ -1622,6 +1798,10 @@
  "je_colonial_empire_programmes_header": {
   "en": "Colonial Programs",
   "es": "Programas coloniales"
+ },
+ "je_colonial_empire_readout_collapse_goes_on": {
+  "en": "Territories are still leaving, one every three months. This stops once [concept_colonial_stability] would no longer fall. It would now change by #v [Country.MakeScope.ScriptValue('decol_wave_disp_drift')|=+2]#! a month.",
+  "es": "Los territorios siguen marchándose, uno cada tres meses. Esto cesa cuando la [concept_colonial_stability|l] ya no vaya a bajar. Ahora cambiaría #v [Country.MakeScope.ScriptValue('decol_wave_disp_drift')|=+2]#! al mes."
  },
  "je_colonial_empire_readout_collapsed_ours": {
   "en": "Our colonial system collapsed, and its journal entry cannot return for ten years. Our stance on colonialism and the colonial powers stay here.",
@@ -2044,16 +2224,16 @@
   "es": "Termina cuando todos los territorios coloniales aptos han sido liberados voluntariamente —no queda ningún estado de ultramar ni súbdito colonial— mientras la barra de Estabilidad colonial sigue por encima de cero. La anotación puede volver a empezar un año después, una vez que tengamos una colonia o un súbdito colonial."
  },
  "je_colonial_empire_war_backers_tt": {
-  "en": "Great powers arming them: #v [State.MakeScope.ScriptValue('decol_iw_disp_backers')|0]#!. Each one's arms make them fight harder, up to three.",
-  "es": "Grandes potencias que los arman: #v [State.MakeScope.ScriptValue('decol_iw_disp_backers')|0]#!. Las armas de cada una los hacen luchar con más fuerza, hasta tres."
+  "en": "Countries arming them: #v [State.MakeScope.ScriptValue('decol_iw_disp_backers')|0]#!. Each one's arms make them fight harder, and each adds less than the last.",
+  "es": "Países que los arman: #v [State.MakeScope.ScriptValue('decol_iw_disp_backers')|0]#!. Las armas de cada uno los hacen luchar con más fuerza, y cada uno suma menos que el anterior."
  },
  "je_colonial_empire_war_head_backers": {
   "en": "Backers",
   "es": "Apoyos"
  },
  "je_colonial_empire_war_head_backers_tt": {
-  "en": "Great powers arming them. Up to three count.",
-  "es": "Grandes potencias que los arman. Cuentan hasta tres."
+  "en": "Countries arming them.",
+  "es": "Países que los arman."
  },
  "je_colonial_empire_war_head_months": {
   "en": "Months",
@@ -2308,8 +2488,8 @@
   "es": "#bold Temperatura global:#! #v [ROOT.GetCountry.MakeScope.ScriptValue('temperature_anomaly_display')|2]#! °C - [ROOT.GetCountry.GetCustom('gw_severity_short')]"
  },
  "je_global_warming_reason_climate": {
-  "en": "Global Warming is the long-term rise in Earth's average surface temperature driven by the burning of coal and oil. Its consequences - crop failures, coastal flooding, mass displacement, and surging mortality - threaten every nation on Earth.",
-  "es": "El calentamiento global es el aumento a largo plazo de la temperatura media de la superficie terrestre provocado por la quema de carbón y petróleo. Sus consecuencias —malas cosechas, inundaciones costeras, desplazamientos masivos y una mortalidad en aumento— amenazan a todas las naciones de la Tierra."
+  "en": "Global Warming is the long-term rise in Earth's average surface temperature, driven above all by the burning of coal and oil. Its consequences - crop failures, coastal flooding, mass displacement, and surging mortality - threaten every nation on Earth.",
+  "es": "El calentamiento global es el aumento a largo plazo de la temperatura media de la superficie terrestre, provocado sobre todo por la quema de carbón y petróleo. Sus consecuencias —malas cosechas, inundaciones costeras, desplazamientos masivos y una mortalidad en aumento— amenazan a todas las naciones de la Tierra."
  },
  "je_global_warming_reason_transition": {
   "en": "The Global Warming game rule is off. The world does not warm, and no climate penalties, policies or events apply. This entry is open because we hold [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName] (or held one). Its [concept_fossil_transition] section shows what is left of our coal mines, oil rigs and power plants, and runs their retirement.",
@@ -2888,8 +3068,8 @@
   "es": "Nuestra [concept_intelligence_capacity|l] #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#! frente a la suya, #R [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#!, más #R [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#! de [concept_target_defenses|l]. El desglose completo llegará con la próxima revisión mensual de nuestro servicio."
  },
  "je_iw_op_row_det_table": {
-  "en": "#bold [concept_operation_detection]: [ScriptContainer.GetVariableValue('iw_detect')|1]% a month#!\\nBase: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#! points\\nTheir counterintelligence: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  their [concept_intelligence_capacity] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! and [concept_target_defenses] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, against our #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\nTheir network inside our service: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\nOur network there: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\nTheir [concept_covert_funding]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  Matched funding cancels out. Their lead counts at half.\\nPriority: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  our #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#! against their #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore The points add up, then efficiency scales them. The risk stays between [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]% and [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% a month.#!",
-  "es": "#bold [concept_operation_detection]: [ScriptContainer.GetVariableValue('iw_detect')|1]% al mes#!\\nBase: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#! puntos\\nSu contrainteligencia: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  su [concept_intelligence_capacity|l] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! y sus [concept_target_defenses|l] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, frente a nuestros #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\nSu red dentro de nuestro servicio: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\nNuestra red allí: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\nSu [concept_covert_funding]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  La financiación igualada se anula. Su ventaja cuenta a la mitad.\\nPrioridad: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  el nuestro, #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#!, frente al suyo, #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore Los puntos se suman y luego la eficiencia los escala. El riesgo se mantiene entre el [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]% y el [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% al mes.#!"
+  "en": "#bold [concept_operation_detection]: [ScriptContainer.GetVariableValue('iw_detect')|1]% a month#!\\nBase: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#! points\\nTheir counterintelligence: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  their [concept_intelligence_capacity] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! and [concept_target_defenses] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, against our #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\nTheir network inside our service: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\nOur network there: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\nOur Cultural Institute as cover: #G -[ScriptContainer.GetVariableValue('iw_det_cover')|0]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\nTheir [concept_covert_funding]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  Matched funding cancels out. Their lead counts at half.\\nPriority: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  our #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#! against their #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore The points add up, then efficiency scales them. The risk stays between [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]% and [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% a month.#!",
+  "es": "#bold [concept_operation_detection]: [ScriptContainer.GetVariableValue('iw_detect')|1]% al mes#!\\nBase: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#! puntos\\nSu contrainteligencia: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  su [concept_intelligence_capacity|l] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! y sus [concept_target_defenses|l] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, frente a nuestros #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\nSu red dentro de nuestro servicio: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\nNuestra red allí: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\nNuestro Instituto cultural como tapadera: #G -[ScriptContainer.GetVariableValue('iw_det_cover')|0]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\nSu [concept_covert_funding|l]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  La financiación igualada se anula. Su ventaja cuenta a la mitad.\\nPrioridad: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  el nuestro, #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#!, frente al suyo, #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore Los puntos se suman y luego la eficiencia los escala. El riesgo se mantiene entre el [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]% y el [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% al mes.#!"
  },
  "je_iw_op_row_detection": {
   "en": "[concept_operation_detection]: #R [ScriptContainer.GetVariableValue('iw_detect')|1]%#! a month",
@@ -10675,81 +10855,21 @@
   "en": "The Air War",
   "es": "La guerra aérea"
  },
- "je_te_air_war_bases_short": {
-  "en": "Our $building_air_base$ levels are too few, or short of people. Our raids fly at #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! of full strength.",
-  "es": "Los niveles de nuestra $building_air_base$ son demasiado pocos, o les falta personal. Nuestras incursiones vuelan al #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! de su fuerza plena."
- },
- "je_te_air_war_cities": {
-  "en": "We are bombing the #v cities#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
-  "es": "Estamos bombardeando las #v ciudades#! de [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] con un nivel de esfuerzo de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! sobre 3."
- },
- "je_te_air_war_crews": {
-  "en": "#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#! of our own people have died on raids in this war.",
-  "es": "#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#! de los nuestros han muerto en incursiones durante esta guerra."
- },
- "je_te_air_war_forces": {
-  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. The enemy met us with a defense of #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! of our bombers got through.",
-  "es": "Nuestra [concept_te_aw_strength|l] es de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. El enemigo nos hizo frente con una defensa de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, y el #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! de nuestros bombarderos logró pasar."
- },
- "je_te_air_war_hit_1": {
-  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!.",
-  "es": "Las incursiones del mes pasado golpearon #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!."
- },
- "je_te_air_war_hit_2": {
-  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!.",
-  "es": "Las incursiones del mes pasado golpearon #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! y #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!."
- },
- "je_te_air_war_hit_3": {
-  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!.",
-  "es": "Las incursiones del mes pasado golpearon #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! y #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!."
- },
  "je_te_air_war_home": {
   "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
   "es": "Nuestros aviones se reservan para la #v Defensa nacional#!. Nuestros bombarderos podrían alcanzar [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]."
- },
- "je_te_air_war_industry": {
-  "en": "We are bombing the #v industry#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
-  "es": "Estamos bombardeando la #v industria#! de [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] con un nivel de esfuerzo de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! sobre 3."
  },
  "je_te_air_war_invalid_conclusion_desc": {
   "en": "The bombers have stopped flying.",
   "es": "Los bombarderos han dejado de volar."
  },
- "je_te_air_war_no_bombers": {
-  "en": "We have too few aircraft to bomb anyone. Military Bases, Radar and any aircraft we have defend our states.",
-  "es": "Tenemos demasiado pocos aviones para bombardear a nadie. Las bases militares, el radar y los aviones que tengamos defienden nuestros estados."
- },
  "je_te_air_war_no_reach": {
   "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
   "es": "Nuestros bombarderos no pueden alcanzar a ningún enemigo, así que nuestros aviones se reservan para la #v Defensa nacional#!."
  },
- "je_te_air_war_raided": {
-  "en": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] is bombing us. The raids of this war have killed #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#! of our people.",
-  "es": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] nos está bombardeando. Las incursiones de esta guerra han matado a #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#! de los nuestros."
- },
- "je_te_air_war_rail": {
-  "en": "We are bombing the #v railways#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
-  "es": "Estamos bombardeando los #v ferrocarriles#! de [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] con un nivel de esfuerzo de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! sobre 3."
- },
  "je_te_air_war_reason": {
   "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
   "es": "El frente ya no es el único lugar donde se libra esta guerra. Los bombarderos pueden pasar por encima de los ejércitos y golpear las fábricas, los ferrocarriles y las ciudades que hay detrás. Cada gobierno debe decidir si inicia una [concept_te_aw_campaign|l] o reserva sus aviones para la defensa nacional."
- },
- "je_te_air_war_strength": {
-  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!.",
-  "es": "Nuestra [concept_te_aw_strength|l] es de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!."
- },
- "je_te_air_war_terror_down": {
-  "en": "The damage to our cities is lowering our [concept_war_support].",
-  "es": "Los daños en nuestras ciudades están reduciendo nuestro [concept_war_support|l]."
- },
- "je_te_air_war_terror_up": {
-  "en": "Our people have grown used to the raids and angry at the enemy. The damage to our cities now raises our [concept_war_support].",
-  "es": "Nuestro pueblo se ha acostumbrado a las incursiones y está furioso con el enemigo. Los daños en nuestras ciudades ahora aumentan nuestro [concept_war_support|l]."
- },
- "je_te_air_war_threat": {
-  "en": "The bombers of [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] can reach us.",
-  "es": "Los bombarderos de [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] pueden alcanzarnos."
  },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",
@@ -10883,6 +11003,18 @@
   "en": "We have replaced the laws of the settlement on who governs or who votes, so the new government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted.",
   "es": "Hemos sustituido las leyes del ordenamiento de posguerra sobre quién gobierna o quién vota, así que el nuevo gobierno pierde #R 4#! puntos al mes. Está arraigado en un #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#!."
  },
+ "je_te_occ_land_fc_falls": {
+  "en": "If the occupier left today, the new government would #R fall or be fought#!: the old laws could come back, or its opponents take up arms.",
+  "es": "Si el ocupante se fuera hoy, el nuevo gobierno #R caería o sería combatido#!: podrían volver las antiguas leyes, o sus opositores tomar las armas."
+ },
+ "je_te_occ_land_fc_open": {
+  "en": "If the occupier left today, the new government would #v stay, with little behind it#!.",
+  "es": "Si el ocupante se fuera hoy, el nuevo gobierno #v seguiría en pie, con poco que lo respalde#!."
+ },
+ "je_te_occ_land_fc_stands": {
+  "en": "If the occupier left today, the new government would #G stand#!.",
+  "es": "Si el ocupante se fuera hoy, el nuevo gobierno #G se mantendría#!."
+ },
  "je_te_occ_land_holds": {
   "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.",
   "es": "El nuevo gobierno está arraigado en un #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#!, y gana #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#! puntos al mes. Con un #v 75%#! se mantiene cuando se vaya el ocupante, y por debajo del #v 40%#! pocos lo defenderán."
@@ -10895,6 +11027,22 @@
   "en": "A foreign army is in our country, and our government was made by it. How far our people accept that is Consent. The higher it is, the faster the new government takes root.",
   "es": "Hay un ejército extranjero en nuestro país, y nuestro gobierno fue creado por él. El Consentimiento es hasta qué punto nuestro pueblo lo acepta. Cuanto mayor es, más deprisa echa raíces el nuevo gobierno."
  },
+ "je_te_occ_land_rebels": {
+  "en": "A [concept_te_rebellion] here holds #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_held')|0]#! of 100 ground and takes #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! points a month from the new government. The occupier's army fights it beside ours.",
+  "es": "Una [concept_te_rebellion|l] aquí domina #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_held')|0]#! de 100 de terreno y le resta #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! puntos al mes al nuevo gobierno. El ejército del ocupante la combate junto al nuestro."
+ },
+ "je_te_occ_land_stance_0": {
+  "en": "We are waiting it out.",
+  "es": "Estamos esperando a que pase."
+ },
+ "je_te_occ_land_stance_1": {
+  "en": "We are cooperating. The occupier names a day once the new government would stand by itself.",
+  "es": "Estamos cooperando. El ocupante fija un día en cuanto el nuevo gobierno pueda sostenerse solo."
+ },
+ "je_te_occ_land_stance_2": {
+  "en": "We are obstructing. The occupier pays more, and will leave sooner than ten years.",
+  "es": "Estamos obstruyendo. El ocupante paga más y se irá antes de diez años."
+ },
  "je_te_occ_land_status": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] occupies our country and has not said when it will leave. It leaves after #v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#! months at the latest, and has been here for #v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#!.",
   "es": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] ocupa nuestro país y no ha dicho cuándo se irá. Se irá al cabo de #v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#! meses como muy tarde, y lleva aquí #v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#!."
@@ -10904,8 +11052,8 @@
   "es": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] ocupa nuestro país y se irá dentro de #v [ROOT.GetCountry.MakeScope.Var('te_occ_left').GetValue|0]#! meses."
  },
  "je_te_occ_land_terms": {
-  "en": "Consent is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]",
-  "es": "El Consentimiento avanza hacia #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!.\\n• Ocupación: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• [concept_legitimacy] del gobierno: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• El rumbo: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• Se ha fijado el día de la retirada: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• Rencor por la guerra: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• Años de ocupación: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]"
+  "en": "Consent is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• Our stance: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_stance')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]",
+  "es": "El Consentimiento avanza hacia #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!.\\n• Ocupación: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• [concept_legitimacy] del gobierno: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• El rumbo: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• Nuestra postura: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_stance')|+=0]\\n• Se ha fijado el día de la retirada: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• Rencor por la guerra: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• Años de ocupación: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]"
  },
  "je_te_occ_power": {
   "en": "The Countries We Occupy",
@@ -10919,6 +11067,18 @@
   "en": "We leave in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#! months.",
   "es": "Nos vamos dentro de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#! meses."
  },
+ "je_te_occ_power_fc_falls": {
+  "en": "If we left today, the government we made would #R fall or be fought#!: the old laws could come back, or its opponents take up arms.",
+  "es": "Si nos fuéramos hoy, el gobierno que hemos creado #R caería o sería combatido#!: podrían volver las antiguas leyes, o sus opositores tomar las armas."
+ },
+ "je_te_occ_power_fc_open": {
+  "en": "If we left today, the government we made would #v stay, with little behind it#!.",
+  "es": "Si nos fuéramos hoy, el gobierno que hemos creado #v seguiría en pie, con poco que lo respalde#!."
+ },
+ "je_te_occ_power_fc_stands": {
+  "en": "If we left today, the government we made would #G stand#!.",
+  "es": "Si nos fuéramos hoy, el gobierno que hemos creado #G se mantendría#!."
+ },
  "je_te_occ_power_invalid_conclusion_desc": {
   "en": "We occupy nobody.",
   "es": "No ocupamos a nadie."
@@ -10930,6 +11090,18 @@
  "je_te_occ_power_reason": {
   "en": "We changed the government of a beaten country and stayed. A government that its people accept takes root and will stand when we leave. Few will defend one that they don't accept.",
   "es": "Cambiamos el gobierno de un país vencido y nos quedamos. Un gobierno que su pueblo acepta echa raíces y se mantendrá cuando nos vayamos. Pocos defenderán uno que no acepten."
+ },
+ "je_te_occ_power_rebels": {
+  "en": "A [concept_te_rebellion] there takes #R [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! points a month from that government. A part of our army fights it.",
+  "es": "Una [concept_te_rebellion|l] allí le resta #R [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! puntos al mes a ese gobierno. Una parte de nuestro ejército la combate."
+ },
+ "je_te_occ_power_stance_1": {
+  "en": "Its government cooperates with us.",
+  "es": "Su gobierno coopera con nosotros."
+ },
+ "je_te_occ_power_stance_2": {
+  "en": "Its government obstructs us. The garrison costs #R 50%#! more, and we will have to leave sooner than after ten years.",
+  "es": "Su gobierno nos obstruye. La guarnición cuesta un #R 50%#! más, y tendremos que irnos antes de que pasen diez años."
  },
  "je_te_occ_power_status_hold": {
   "en": "We hold [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName] and leave its economy alone.",
@@ -10948,36 +11120,68 @@
   "es": "Hemos prometido reconstruir [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName], pero estamos en [concept_default|l] y no pagamos nada."
  },
  "je_te_occ_power_terms": {
-  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.\\n\\nConsent is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! and moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]",
-  "es": "El nuevo gobierno está arraigado en un #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#!, y gana #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! puntos al mes. Con un #v 75%#! se mantiene cuando se vaya el ocupante, y por debajo del #v 40%#! pocos lo defenderán.\\n\\nEl Consentimiento es de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! y avanza hacia #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!.\\n• Ocupación: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• [concept_legitimacy] del gobierno: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• El rumbo: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• Se ha fijado el día de la retirada: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Rencor por la guerra: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Años de ocupación: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]"
+  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.\\n\\nConsent is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! and moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• Its stance: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_stance')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]",
+  "es": "El nuevo gobierno está arraigado en un #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#!, y gana #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! puntos al mes. Con un #v 75%#! se mantiene cuando se vaya el ocupante, y por debajo del #v 40%#! pocos lo defenderán.\\n\\nEl Consentimiento es de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! y avanza hacia #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!.\\n• Ocupación: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• [concept_legitimacy] del gobierno: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• El rumbo: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• Su postura: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_stance')|+=0]\\n• Se ha fijado el día de la retirada: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Rencor por la guerra: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Años de ocupación: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]"
  },
  "je_te_occupation": {
-  "en": "Occupied Land",
-  "es": "Territorio ocupado"
+  "en": "Resistance to Occupation",
+  "es": "Resistencia a la ocupación"
+ },
+ "je_te_occupation_armed": {
+  "en": "Other countries are sending [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] arms, which land on its coasts and borders and spread inland. They raise Resistance in the states we hold there by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_a_arms')|0]#! on average.",
+  "es": "Otros países están enviando armas a [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName], que llegan a sus costas y fronteras y se extienden tierra adentro. Aumentan la Resistencia en los estados que controlamos allí en #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_a_arms')|0]#! de media."
+ },
+ "je_te_occupation_by_law": {
+  "en": "Our [concept_law] in the group $lawgroup_rules_of_war$ sets it until we choose one.",
+  "es": "La fija nuestra [concept_law|l] del grupo $lawgroup_rules_of_war$ hasta que elijamos una."
+ },
+ "je_te_occupation_chosen": {
+  "en": "We chose it, and it stands in later wars until we change it.",
+  "es": "La hemos elegido nosotros y se mantiene en guerras posteriores hasta que la cambiemos."
  },
  "je_te_occupation_costs": {
-  "en": "Resistance is highest in [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName], at #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_worst_level')|0]#!. It changes our weekly [concept_war_support] in that war by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|2]#!, and our armies use more supplies and recover morale more slowly.\\nStates we take from a country in which Resistance is 40 or more stay bitter for five years, with less tax and worse effects from [concept_turmoil].",
-  "es": "La Resistencia es mayor en [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName], con #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_worst_level')|0]#!. Cambia nuestro [concept_war_support|l] semanal en esa guerra en #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|2]#!, y nuestros ejércitos consumen más suministros y recuperan la moral más despacio.\\nLos estados que arrebatemos a un país en el que la Resistencia sea de 40 o más seguirán resentidos durante cinco años, con menos impuestos y peores efectos de la [concept_turmoil|l]."
+  "en": "[concept_te_resistance] in [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_level')|0]#!, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_target')|0]#!\\n• [concept_war_support] in that war: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|+=2]#! a week\\n• Supplies our armies use: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_supply')|=-%1]\\n• Morale our armies recover: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_morale')|+=%1]#!\\nThese are in full once half of that country's people live under occupation. A state taken in the peace is harder to keep the more it resisted.",
+  "es": "[concept_te_resistance] en [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_level')|0]#!, tiende hacia #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_target')|0]#!\\n• [concept_war_support] en esa guerra: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|+=2]#! por semana\\n• Suministros que consumen nuestros ejércitos: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_supply')|=-%1]\\n• Moral que recuperan nuestros ejércitos: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_morale')|+=%1]#!\\nEstos efectos son completos cuando la mitad de la población de ese país vive bajo ocupación. Un estado tomado en la paz es más difícil de conservar cuanto más haya resistido."
  },
  "je_te_occupation_invalid_conclusion_desc": {
   "en": "We no longer hold land whose people resist us.",
   "es": "Ya no ocupamos tierras cuyo pueblo se nos resista."
  },
+ "je_te_occupation_over": {
+  "en": "The war is over, and so is what the occupation cost us. This entry closes within a few days.",
+  "es": "La guerra ha terminado, y con ella lo que nos costaba la ocupación. Esta anotación se cierra en unos días."
+ },
+ "je_te_occupation_police": {
+  "en": "Military police: garrisons at home can spare #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_men')|D]#! of the #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! soldiers it takes to police the land we hold. At full strength they lower where Resistance is heading by #v 30#!, now by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_points_shown')|0]#!. About #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_dead')|D]#! of them die each month.",
+  "es": "Policía militar: las guarniciones de casa pueden prescindir de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_men')|D]#! de los #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! soldados que hacen falta para vigilar el territorio que controlamos. Con todos sus efectivos reducen el nivel al que tiende la Resistencia en #v 30#!, ahora en #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_points_shown')|0]#!. Cada mes mueren unos #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_dead')|D]#! de ellos."
+ },
  "je_te_occupation_reason": {
   "en": "We hold land whose people have not stopped fighting. Trains arrive late or not at all, and the garrison commanders ask every week what they are allowed to do about it.",
   "es": "Ocupamos una tierra cuyo pueblo no ha dejado de luchar. Los trenes llegan tarde o no llegan, y los comandantes de las guarniciones preguntan cada semana qué se les permite hacer al respecto."
  },
- "je_te_occupation_status_garrison": {
-  "en": "Our posture is #v Garrison#!. Our soldiers hold the towns and the railways, and Resistance takes its own course.",
-  "es": "Nuestra postura es #v Guarnición#!. Nuestros soldados controlan las ciudades y los ferrocarriles, y la Resistencia sigue su curso."
+ "je_te_occupation_status_front": {
+  "en": "Our posture is #v Front First#!, which costs nothing.",
+  "es": "Nuestra postura es #v Primero el frente#!, que no cuesta nada."
+ },
+ "je_te_occupation_status_harsh": {
+  "en": "Our posture is #v Harsh When Provoked#!, which costs #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month now.",
+  "es": "Nuestra postura es #v Dureza ante la provocación#!, que ahora cuesta #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! de [concept_infamy|l] al mes."
+ },
+ "je_te_occupation_status_neglected": {
+  "en": "Our posture is #v Win Over the Neglected#!, which costs #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority].",
+  "es": "Nuestra postura es #v Ganarse a los olvidados#!, que cuesta #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! al mes y #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! de [concept_authority|l]."
  },
  "je_te_occupation_status_pacification": {
-  "en": "Our posture is #v Pacification#!. We spend #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! a month and 100 [concept_authority] on food, police and public works in the occupied land.",
-  "es": "Nuestra postura es #v Pacificación#!. Gastamos #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! al mes y 100 de [concept_authority|l] en alimentos, policía y obras públicas en el territorio ocupado."
+  "en": "Our posture is #v Pacification#!, which costs #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]. Their government pays the money out to the people.",
+  "es": "Nuestra postura es #v Pacificación#!, que cuesta #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! al mes y #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! de [concept_authority|l]. Su gobierno reparte el dinero entre la población."
  },
  "je_te_occupation_status_reprisals": {
-  "en": "Our posture is #v Reprisals#!. We punish whole districts for each attack, which costs us #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] a month.",
-  "es": "Nuestra postura es #v Represalias#!. Castigamos distritos enteros por cada atentado, lo que nos cuesta #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! de [concept_infamy|l] al mes."
+  "en": "Our posture is #v Reprisals#!, which costs #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month.",
+  "es": "Nuestra postura es #v Represalias#!, que cuesta #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! de [concept_infamy|l] al mes."
+ },
+ "je_te_occupation_unpaid": {
+  "en": "We are in default, so no relief is sent and the states we hold are left alone.",
+  "es": "Estamos en suspensión de pagos, así que no se envía ayuda y los estados que controlamos quedan sin intervención."
  },
  "je_te_one_party": {
   "en": "The Party Leadership",
@@ -11303,9 +11507,17 @@
   "en": "The fighting is over. The [concept_te_reb_campaign] fades each month, and this entry closes when it reaches zero.",
   "es": "Los combates han terminado. La [concept_te_reb_campaign|l] se desvanece cada mes, y esta anotación se cierra cuando llega a cero."
  },
+ "je_te_rebellions_status_garrisons": {
+  "en": "No one is fighting. Some of our land is held by soldiers, because its people rebelled or because we took it in a war.",
+  "es": "No hay combates. Los soldados controlan parte de nuestro territorio, porque su población se rebeló o porque lo tomamos en una guerra."
+ },
  "je_te_resistance": {
   "en": "The Resistance",
   "es": "La Resistencia"
+ },
+ "je_te_resistance_clear": {
+  "en": "No enemy holds a state of ours at present. If one is occupied, its people resist.",
+  "es": "Actualmente ningún enemigo controla un estado nuestro. Si alguno es ocupado, su población resiste."
  },
  "je_te_resistance_invalid_conclusion_desc": {
   "en": "The occupation is over.",
@@ -11316,16 +11528,16 @@
   "es": "Soldados extranjeros ocupan parte de nuestro país, y la gente de allí los combate sin uniforme. Los ferrocarriles se cortan de noche, las patrullas desaparecen y el ocupante necesita cada mes más soldados para mantener las mismas ciudades."
  },
  "je_te_resistance_status": {
-  "en": "Resistance wears down the enemy who occupies us. Without a People's War, it doesn't help our own army.",
-  "es": "La Resistencia desgasta al enemigo que nos ocupa. Sin una Guerra popular, no ayuda a nuestro propio ejército."
+  "en": "Enemies hold #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! of our people. [concept_te_resistance] in the states they hold is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! on average, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\n• Provinces we lose in a defeat: #G [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_lost_shown')|%0]#!\\n• Defense of our own land: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_defense_shown')|%0]#!\\n• [concept_war_support]: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fighting_on')|2]#! a week\\nThis is in full once half of our people live under occupation.",
+  "es": "Los enemigos controlan al #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! de nuestra población. La [concept_te_resistance|l] en los estados que controlan es de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! de media y tiende hacia #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\n• Provincias que perdemos en una derrota: #G [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_lost_shown')|%0]#!\\n• Defensa de nuestra propia tierra: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_defense_shown')|%0]#!\\n• [concept_war_support]: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fighting_on')|2]#! por semana\\nEstos efectos son completos cuando la mitad de nuestra población vive bajo ocupación."
  },
- "je_te_resistance_status_peoples_war": {
-  "en": "We are fighting a #v People's War#!. The higher Resistance is, the fewer provinces we lose in a defeat and the better our armies defend our own land.",
-  "es": "Estamos librando una #v Guerra popular#!. Cuanto mayor es la Resistencia, menos provincias perdemos en una derrota y mejor defienden nuestros ejércitos nuestra propia tierra."
+ "je_te_resistance_status_colony": {
+  "en": "Enemies hold #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! of our people. [concept_te_resistance] in the states they hold is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! on average, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\nIt costs them supplies, morale and [concept_war_support]. Our own army fights as $decol_iw_fighters_modifier$ gives it, occupied or not.",
+  "es": "Los enemigos controlan al #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! de nuestra población. La [concept_te_resistance|l] en los estados que controlan es de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! de media y tiende hacia #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\nLes cuesta suministros, moral y [concept_war_support|l]. Nuestro propio ejército lucha como le permite $decol_iw_fighters_modifier$, esté ocupado o no."
  },
  "je_te_resistance_terms": {
-  "en": "Resistance is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. It rises by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] a month and falls by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Occupied land: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• The larger army of [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Foreign Arms: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• Our government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• The occupier's posture: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nA People's War multiplies the first four by 1.5. Past reprisals keep Resistance from falling below [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0].",
-  "es": "La Resistencia tiende hacia #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. Sube como máximo [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] al mes y baja como máximo [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Territorio ocupado: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• El mayor ejército de [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Armas extranjeras: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• La [concept_legitimacy|l] de nuestro gobierno: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• La postura del ocupante: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nUna Guerra popular multiplica los cuatro primeros por 1,5. Las represalias pasadas impiden que la Resistencia baje de [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0]."
+  "en": "Each state in the list has its own Resistance. The $decree_te_arm_guerrillas$ [concept_decree] raises it. Occupied states pay up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 20%#! worse. When the war ends, the rifles stay in the villages for ten years, whoever has the state.",
+  "es": "Cada estado de la lista tiene su propia Resistencia. El [concept_decree|l] $decree_te_arm_guerrillas$ la aumenta. Los estados ocupados pagan hasta un #R 10%#! menos de impuestos, y los efectos de la [concept_turmoil|l] allí son hasta un #R 20%#! peores. Cuando termina la guerra, los fusiles se quedan en las aldeas durante diez años, tenga quien tenga el estado."
  },
  "je_te_superpowers": {
   "en": "Superpower Rivalry",
@@ -14924,8 +15136,8 @@
   "es": "      #lore defendió sus programas de desarrollo en ultramar frente a una resolución sobre la descolonización#!"
  },
  "je_un_led_reason_113": {
-  "en": "      #lore in response to: $un_events.13.t$#!",
-  "es": "      #lore en respuesta a: $un_events.13.t$#!"
+  "en": "      #lore in response to a clash of ideologies at the United Nations#!",
+  "es": "      #lore en respuesta a un choque de ideologías en las Naciones Unidas#!"
  },
  "je_un_led_reason_114": {
   "en": "      #lore in response to: $un_events.14.t$#!",

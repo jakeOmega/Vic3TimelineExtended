@@ -635,6 +635,14 @@
   "en": "Galician Borysław Oil Field",
   "de": "Galizisches Ölfeld Borysław"
  },
+ "building_garrison": {
+  "en": "Garrison",
+  "de": "Garnison"
+ },
+ "building_garrison_desc": {
+  "en": "Soldiers quartered among people who do not want us there. We pay their wages and supply their weapons, food and clothes, and most of them are hired in the state itself.\\n\\nEach level holds #v 1,000#! soldiers and officers. A [concept_te_reb_garrison] makes a [concept_te_rebellion] less likely, and helps the army reach the rebels if one begins.",
+  "de": "Soldaten, die unter Menschen einquartiert sind, die uns dort nicht haben wollen. Wir zahlen ihren Sold und stellen Waffen, Verpflegung und Kleidung, und die meisten werden im Staat selbst angeworben.\\n\\nJede Stufe umfasst #v 1.000#! Soldaten und Offiziere. Eine [concept_te_reb_garrison] macht eine [concept_te_rebellion] weniger wahrscheinlich und hilft der Armee, die Rebellen zu erreichen, falls eine beginnt."
+ },
  "building_gavrilovic_petrinja_meatworks": {
   "en": "Gavrilović Petrinja Meatworks",
   "de": "Gavrilović-Fleischwerk Petrinja"

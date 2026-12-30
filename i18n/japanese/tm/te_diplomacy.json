@@ -51,6 +51,10 @@
   "en": "Raises our cultural pull, makes our other acts in the host country cheaper, and slowly improves relations.",
   "ja": "我が国の文化的引力を高め、受入国での我が国の他の行為の費用を下げ、関係をゆっくりと改善します。"
  },
+ "ch_institute_effect_subject_tt": {
+  "en": "• As they are our subject, their [concept_liberty_desire] falls by #G 0.05#! a week",
+  "ja": "• 相手は我が国の従属国のため、その[concept_liberty_desire]が週に#G 0.05#!低下します"
+ },
  "colonial_collapse_subject_unrest_modifier": {
   "en": "Imperial Collapse Aftershock",
   "ja": "帝国崩壊の余波"
@@ -286,6 +290,10 @@
  "foreign_terror_diplomacy_modifier_desc": {
   "en": "Quiet intelligence-sharing agreements help prevent future attacks while maintaining diplomatic channels.",
   "ja": "水面下の情報共有協定が、外交ルートを保ちつつ将来のテロ攻撃の防止に役立っています。"
+ },
+ "heir_ed_b_diplo_tt": {
+  "en": "$HE_ENABLE_DIPLO_FOCUS$, in an average month",
+  "ja": "平均的な月で$HE_ENABLE_DIPLO_FOCUS$"
  },
  "humanitarian_aid_pact_desc": {
   "en": "Gives money to the poor in another country, increasing influence and relations.",
@@ -575,9 +583,65 @@
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
   "ja": "#b [THIS.GetState.GetName]#!\\nあなたの爆撃機の射程内：従属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!が、同じ戦略的重要地域#v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!に州を持っています。"
  },
+ "te_neutral_no_pact_tt": {
+  "en": "Neither country has promised $te_neutrality$ to a third one",
+  "ja": "どちらの国も、第三国に$te_neutrality$を約束していない"
+ },
  "te_px_arms_action_pact_desc": {
   "en": "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName].",
   "ja": "[SCOPE.sCountry('country').GetName]が[SCOPE.sCountry('target_country').GetName]に武器を送っています。"
+ },
+ "te_px_need_enemy_pact_tt": {
+  "en": "No enemy of the target has a [concept_defensive_pact] with us",
+  "ja": "対象国の敵が、いずれも我が国と[concept_defensive_pact]を結んでいない"
+ },
+ "te_px_need_enemy_subject_tt": {
+  "en": "No enemy of the target is our subject or overlord",
+  "ja": "対象国の敵が、いずれも我が国の従属国でも宗主国でもない"
+ },
+ "te_px_need_not_subject_tt": {
+  "en": "We are not a subject of the target",
+  "ja": "我が国が対象国の従属国でない"
+ },
+ "te_px_need_target_pact_tt": {
+  "en": "The target has no [concept_defensive_pact] with us",
+  "ja": "対象国が我が国と[concept_defensive_pact]を結んでいない"
+ },
+ "te_px_need_target_subject_tt": {
+  "en": "The target is not our subject or overlord",
+  "ja": "対象国が我が国の従属国でも宗主国でもない"
+ },
+ "te_px_offer_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our arms.",
+  "ja": "[TARGET_COUNTRY.GetName]が我が国の武器を受け入れました。"
+ },
+ "te_px_offer_action_proposal_accepted_name": {
+  "en": "Arms Accepted",
+  "ja": "武器供与の受諾"
+ },
+ "te_px_offer_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused our arms.",
+  "ja": "[TARGET_COUNTRY.GetName]が我が国の武器を拒否しました。"
+ },
+ "te_px_offer_action_proposal_declined_name": {
+  "en": "Arms Refused",
+  "ja": "武器供与の拒否"
+ },
+ "te_px_offer_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers us arms and money for our war.",
+  "ja": "[INITIATOR_COUNTRY.GetName]が、我が国の戦争のために武器と資金の提供を申し出ています。"
+ },
+ "te_px_offer_action_proposal_notification_effects_desc": {
+  "en": "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "ja": "受け入れると、我が軍は外国の兵器で戦い、我が国の[concept_treasury]は毎月資金を受け取ります。武器と資金は戦争が続く間供与され、いつでも返上できます。戦争終結時に我々がなお敵から独立を保っていれば、[INITIATOR_COUNTRY.GetName]との関係が改善し、[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]か月分の武器供与を受けた後は、同国に[concept_obligation]を負います。"
+ },
+ "te_px_offer_action_proposal_notification_name": {
+  "en": "Arms Offered",
+  "ja": "武器供与の申し出"
+ },
+ "te_px_rebels_action_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] is arming rebels in [SCOPE.sCountry('target_country').GetName].",
+  "ja": "[SCOPE.sCountry('country').GetName]が[SCOPE.sCountry('target_country').GetName]の反乱軍に武器を供与しています。"
  },
  "te_rc_technology_embargo_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",

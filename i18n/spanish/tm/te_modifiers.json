@@ -95,6 +95,14 @@
   "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "es": "Se suma, en puntos, a la probabilidad del gobierno de ganar su demanda contra el cártel de una empresa cuando la ley antimonopolio en vigor lo prohíbe. Cuenta íntegramente sea cual sea la [concept_judicial_independence|l], y la probabilidad se mantiene entre 5% y 95%."
  },
+ "country_ch_institutes_free_add": {
+  "en": "[Concept('concept_ch_institute','Cultural Institutes')] without Upkeep",
+  "es": "[Concept('concept_ch_institute','Institutos culturales')] sin mantenimiento"
+ },
+ "country_ch_institutes_free_add_desc": {
+  "en": "How many [Concept('concept_ch_institute','Cultural Institutes')] the nation can keep without paying [concept_ch_soft_power] for them. Only whole ones count, so 2.5 allows two.",
+  "es": "Cuántos [Concept('concept_ch_institute','Institutos culturales')] puede mantener la nación sin pagar [concept_ch_soft_power|l] por ellos. Solo cuentan los completos, así que 2,5 permite dos."
+ },
  "country_ch_soft_power_income_add": {
   "en": "Monthly [concept_ch_soft_power]",
   "es": "[concept_ch_soft_power] mensual"
@@ -608,8 +616,8 @@
   "es": "Emisiones de gases de efecto invernadero de los hogares"
  },
  "country_household_greenhouse_gas_emissions_mult_desc": {
-  "en": "Changes the household fossil-heating contribution to climate emissions. Reductions stack and are capped at complete elimination.",
-  "es": "Cambia la contribución de la calefacción doméstica de combustibles fósiles a las emisiones climáticas. Las reducciones se acumulan y tienen como tope la eliminación completa."
+  "en": "Changes what households' fossil heating adds to climate emissions. Reductions stack and are capped at complete elimination. The fuel in their cars and the fields and animals of peasants are not affected.",
+  "es": "Cambia lo que la calefacción con combustibles fósiles de los hogares añade a las emisiones climáticas. Las reducciones se acumulan y tienen como tope la eliminación completa. No afecta al combustible de sus coches ni a los campos y animales de los campesinos."
  },
  "country_ideology_resistance_mult": {
   "en": "Ideology Resistance",
@@ -6324,8 +6332,8 @@
   "es": "Emisiones de gases de efecto invernadero"
  },
  "state_greenhouse_gas_emissions_add_desc": {
-  "en": "Greenhouse gas emissions from the fuel this location's buildings burn, less carbon capture and synthetic-fuel credits. National and market totals also count household heating, apply each state owner's policy reductions and subtract atmospheric carbon removal.",
-  "es": "Emisiones de gases de efecto invernadero del combustible que queman los edificios de este lugar, menos los créditos por captura de carbono y por combustibles sintéticos. Los totales nacionales y del mercado también cuentan la calefacción doméstica, aplican las reducciones por políticas del propietario de cada estado y restan la retirada de carbono atmosférico."
+  "en": "Greenhouse gas emissions from the coal and oil this location's buildings burn, less carbon capture and synthetic-fuel credits. Where coal or oil is the raw material of a product, only the share that burns counts. National and market totals add process emissions and households, apply each state owner's policy reductions and subtract atmospheric carbon removal.",
+  "es": "Emisiones de gases de efecto invernadero del carbón y el petróleo que queman los edificios de este lugar, menos los créditos por captura de carbono y por combustibles sintéticos. Donde el carbón o el petróleo son la materia prima de un producto, solo cuenta la parte que se quema. Los totales nacionales y del mercado añaden las emisiones de proceso y los hogares, aplican las reducciones por políticas del propietario de cada estado y restan la retirada de carbono atmosférico."
  },
  "state_harvest_condition_financial_panic_duration_mult": {
   "en": "[GetHarvestConditionType('financial_panic').GetName] [concept_harvest_condition] Duration",
@@ -6687,6 +6695,14 @@
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_transhumanist_name$.",
   "es": "Aumento o disminución de la proporción de [Concept('concept_pop', 'colectivos')] atraídos hacia $movement_transhumanist_name$."
  },
+ "state_process_emissions_add": {
+  "en": "Process Emissions",
+  "es": "Emisiones de proceso"
+ },
+ "state_process_emissions_add_desc": {
+  "en": "Greenhouse gases that no fuel is burned for: methane from cattle, rice paddies, coal mines and oil wells, nitrous oxide from fertilized fields, and the carbon that cement gives off as it is made. Carbon capture can't reach them, but the country's own industrial policy reductions do.",
+  "es": "Gases de efecto invernadero para los que no se quema ningún combustible: metano del ganado, los arrozales, las minas de carbón y los pozos de petróleo, óxido nitroso de los campos abonados y el carbono que desprende el cemento al fabricarse. La captura de carbono no los alcanza, pero sí las reducciones de política industrial del propio país."
+ },
  "state_public_health_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Salud pública[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -6990,6 +7006,14 @@
  "state_te_aw_base_add_desc": {
   "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
   "es": "Cuántos batallones de aviones puede atender la $building_air_base$ de este estado en una [concept_te_aw_campaign|l]"
+ },
+ "state_te_resistance_add": {
+  "en": "[concept_te_resistance] under Occupation",
+  "es": "[concept_te_resistance] bajo ocupación"
+ },
+ "state_te_resistance_add_desc": {
+  "en": "Points added to where a state's Resistance is heading while an enemy holds it.",
+  "es": "Puntos que se suman al nivel al que tiende la Resistencia de un estado mientras un enemigo lo controla."
  },
  "state_urban_fertility_relief_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",

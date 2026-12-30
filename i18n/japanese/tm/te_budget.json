@@ -240,16 +240,16 @@
   "ja": "収入と支出の合計には、投資プールの移動を含みません。割合には正の金額だけを数えます。払い戻しは符号と割合ゼロのまま一覧に残るため、グループを展開しても全体は変わらず、費用と払い戻しが相殺されるグループも展開できます。その他の収入とその他の支出は、一覧の行を予算の合計に合わせて調整するもので、一時的な流れや未分類の項目を含みます。"
  },
  "te_budget_chart_how_civil": {
-  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program: its weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
-  "ja": "大学、港、その他の民間施設は、宇宙計画を除いて「その他の民間施設」にとどまります。宇宙計画の週あたりの運営赤字、つまり賃金と打ち上げ能力は、宇宙開発競争の一部として「計画費用」に表示され、行政の配分後に民間の合計が保持する額を上限とします。建設資材には、民間の建設に資金を出す投資プールの移動を含みません。"
+  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program and Air Bases. The Space Program's weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, and that of Air Bases under Military. Both are capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
+  "ja": "大学、港、その他の民間施設は、宇宙計画と空軍基地を除いて「その他の民間施設」にとどまります。宇宙計画の週あたりの運営赤字、つまり賃金と打ち上げ能力は、宇宙開発競争の一部として「計画費用」に表示され、空軍基地の運営赤字は軍事に表示されます。どちらも、行政の配分後に民間の合計が保持する額を上限とします。建設資材には、民間の建設に資金を出す投資プールの移動を含みません。"
  },
  "te_budget_chart_how_journal": {
   "en": "Banking, Covert Actions, Cultural Hegemony, the United Nations and other systems have rows of their own, each listing the sources applied now, with their multipliers and any decay. Their amounts are taken out of Additional Expenses or Income once, and only the unattributed remainder stays there. One-time treasury payments and costs in other resources are outside the weekly budget.",
   "ja": "銀行業、秘密工作、文化的覇権、国際連合などの制度には専用の行があり、現在適用されている要因が、その乗数や減衰とともに一覧表示されます。これらの金額は追加支出または追加収入から一度だけ差し引かれ、帰属先のない残りだけがそこに残ります。一回限りの国庫への支払いや、他の資源でのコストは週あたり予算の対象外です。"
  },
  "te_budget_chart_how_military": {
-  "en": "Military includes army and navy wages, goods, slave upkeep, warship construction and warship maintenance; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration are already in the branch forecast and are not added again. Navy also includes warship construction and maintenance. Weekly operating balances can differ from wage forecasts, and Other Military Costs reconciles the difference.",
-  "ja": "軍事には、陸軍と海軍の賃金、商品、奴隷維持費、軍艦の建造と維持が含まれます。輸送は補給艦と港の接続を扱います。各部門の賃金は、予測合計から商品を引いたものです。資材と支援は、その商品に、兵站センターと海軍要塞の運営赤字の全体（賃金、商品、奴隷維持費の合計）を加えたものです。兵舎、徴兵、海軍司令部はすでに各部門の予測に含まれており、重ねて加算されません。海軍には軍艦の建造と維持も含まれます。週あたりの運営収支は賃金の予測と異なることがあり、その他の軍事コストがその差を調整します。"
+  "en": "Military includes army and navy wages, goods, slave upkeep, warship construction and warship maintenance, and Air Bases, whose weekly operating deficit is their wages and goods; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration are already in the branch forecast and are not added again. Navy also includes warship construction and maintenance. Weekly operating balances can differ from wage forecasts, and Other Military Costs reconciles the difference.",
+  "ja": "軍事には、陸軍と海軍の賃金、商品、奴隷維持費、軍艦の建造と維持、そして空軍基地が含まれます。空軍基地の週あたりの運営赤字は、その賃金と商品です。輸送は補給艦と港の接続を扱います。各部門の賃金は、予測合計から商品を引いたものです。資材と支援は、その商品に、兵站センターと海軍要塞の運営赤字の全体（賃金、商品、奴隷維持費の合計）を加えたものです。兵舎、徴兵、海軍司令部はすでに各部門の予測に含まれており、重ねて加算されません。海軍には軍艦の建造と維持も含まれます。週あたりの運営収支は賃金の予測と異なることがあり、その他の軍事コストがその差を調整します。"
  },
  "te_budget_chart_how_sub_admin": {
   "en": "Administration",
@@ -388,8 +388,8 @@
   "ja": "その他の軍事コスト"
  },
  "te_budget_chart_military_adjustment_tt": {
-  "en": "The difference between the military total and its army and navy parts, from weekly balances that differ from wage forecasts.",
-  "ja": "週あたり収支が賃金の予測と異なるために生じる、軍事の合計と陸海軍の各部分との差。"
+  "en": "The difference between the military total and its army, navy and air base parts, from weekly balances that differ from wage forecasts.",
+  "ja": "週あたり収支が賃金の予測と異なるために生じる、軍事の合計と陸軍、海軍、空軍基地の各部分との差。"
  },
  "te_budget_chart_navy": {
   "en": "Navy",

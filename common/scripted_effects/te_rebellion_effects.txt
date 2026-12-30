@@ -166,7 +166,7 @@ te_reb_start = {
 	te_reb_read_movement = yes
 	te_reb_stir = yes
 	scope:te_reb_us = { te_reb_draw_list = yes }
-	debug_log = "TE_REB start state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	debug_log = "TE_REB start state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # Scope: country; safe to run twice.
@@ -306,7 +306,7 @@ te_reb_seat_month = {
 	else_if = {
 		limit = { var:te_reb_mv = { te_reb_in_civil_war = yes } }
 		# te_reb_on_uprising should have closed it as the war began
-		debug_log = "TE_SELF_CHECK BROKEN reb_civil_war_handover seat=[THIS.GetState.GetName] (its movement's war has begun and the seat still holds the record: on_revolution_start and on_secession_start did not match it) date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SELF_CHECK BROKEN reb_civil_war_handover seat=[THIS.GetState.GetNameNoFormatting] (its movement's war has begun and the seat still holds the record: on_revolution_start and on_secession_start did not match it) date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_reb_clear = yes
 	}
 	else_if = {
@@ -754,6 +754,9 @@ te_reb_beaten = {
 
 # $WHY$: 1 beaten, 2 its people went home, 3 its movement is gone. Scope: seat.
 te_reb_ends = {
+	# the end's own line (te_reb_clear) follows; an end with no line before it was a civil war,
+	# a lost seat or the switch going off
+	debug_log = "TE_REB why=$WHY$ (1 beaten, 2 went home, 3 its movement is gone) state=[THIS.GetState.GetNameNoFormatting] held=[THIS.GetState.MakeScope.Var('te_reb_held').GetValue|1] months=[THIS.GetState.MakeScope.Var('te_reb_months').GetValue|0]"
 	owner = {
 		save_scope_value_as = { name = te_reb_why value = $WHY$ }
 		trigger_event = { id = te_reb.8 }
@@ -781,7 +784,7 @@ te_reb_clear = {
 		}
 		te_reb_draw_list = yes
 	}
-	debug_log = "TE_REB end state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	debug_log = "TE_REB end state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # $WHO$ has had a rebellion of this kind: no other for five years. Read from the seat: a
@@ -905,7 +908,7 @@ te_reb_on_uprising = {
 te_reb_joins_uprising = {
 	if = {
 		limit = { var:te_reb_mv ?= { te_reb_in_civil_war = yes } }
-		debug_log = "TE_SELF_CHECK OK reb_civil_war_handover seat=[THIS.GetState.GetName] held=[THIS.GetState.MakeScope.Var('te_reb_held').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SELF_CHECK OK reb_civil_war_handover seat=[THIS.GetState.GetNameNoFormatting] held=[THIS.GetState.MakeScope.Var('te_reb_held').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_reb_hand_to_rebels = { WHO = scope:target HELD = var:te_reb_held }
 		te_px_rb_follow = yes
 		save_scope_as = te_reb_seat

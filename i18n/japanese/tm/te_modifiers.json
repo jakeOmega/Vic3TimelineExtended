@@ -95,6 +95,14 @@
   "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "ja": "有効な独占禁止法が会社のカルテルを禁じている場合に、政府がそのカルテルに対する訴訟に勝つ確率に、ポイント単位で加算される。[concept_judicial_independence]にかかわらず全額が適用され、確率は5%から95%の間に収まる。"
  },
+ "country_ch_institutes_free_add": {
+  "en": "[Concept('concept_ch_institute','Cultural Institutes')] without Upkeep",
+  "ja": "維持費のかからない[Concept('concept_ch_institute','文化機関')]"
+ },
+ "country_ch_institutes_free_add_desc": {
+  "en": "How many [Concept('concept_ch_institute','Cultural Institutes')] the nation can keep without paying [concept_ch_soft_power] for them. Only whole ones count, so 2.5 allows two.",
+  "ja": "[concept_ch_soft_power]を払わずに国が持てる[Concept('concept_ch_institute','文化機関')]の数です。整数分のみ数えるため、2.5の場合は2つまでです。"
+ },
  "country_ch_soft_power_income_add": {
   "en": "Monthly [concept_ch_soft_power]",
   "ja": "月ごとの[concept_ch_soft_power]"
@@ -608,8 +616,8 @@
   "ja": "家庭の温室効果ガス排出"
  },
  "country_household_greenhouse_gas_emissions_mult_desc": {
-  "en": "Changes the household fossil-heating contribution to climate emissions. Reductions stack and are capped at complete elimination.",
-  "ja": "家庭の化石燃料暖房が気候に関わる排出に与える寄与を変更する。削減は重複して適用され、完全な排除が上限となる。"
+  "en": "Changes what households' fossil heating adds to climate emissions. Reductions stack and are capped at complete elimination. The fuel in their cars and the fields and animals of peasants are not affected.",
+  "ja": "家庭の化石燃料暖房が気候に関わる排出に与える寄与を変更します。削減は重複して適用され、完全な排除が上限となります。自動車の燃料や百姓の農地と家畜には影響しません。"
  },
  "country_ideology_resistance_mult": {
   "en": "Ideology Resistance",
@@ -1297,7 +1305,7 @@
  },
  "country_pa_action_backlash_mult_desc": {
   "en": "How much more or less backlash there is when the state moves against a firm or an organization: the [concept_approval] it loses with their backers and the [Concept('concept_radical','radicals')] it makes. An inquiry, an audit, a suit, a levy and an imposed liability all count.",
-  "ja": "国家が会社や組織に対して措置を取る際の反発の増減。支持者からの[concept_approval]の低下と、生まれる[Concept('concept_radical','急進派')]に影響する。調査、監査、訴訟、課徴金、責任の賦課はすべて対象となる。"
+  "ja": "国家が会社や組織に対して措置を取る際の反発の増減。支持者からの[concept_approval]の低下と、生まれる[Concept('concept_radical','急進派')]に影響する。調査、監査、訴訟、課徴金、負担措置の賦課はすべて対象となる。"
  },
  "country_participant_diplomatic_play_escalation_weekly_add": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined",
@@ -6324,8 +6332,8 @@
   "ja": "温室効果ガス排出"
  },
  "state_greenhouse_gas_emissions_add_desc": {
-  "en": "Greenhouse gas emissions from the fuel this location's buildings burn, less carbon capture and synthetic-fuel credits. National and market totals also count household heating, apply each state owner's policy reductions and subtract atmospheric carbon removal.",
-  "ja": "この場所の施設が燃やす燃料からの温室効果ガス排出から、炭素回収と合成燃料のクレジットを差し引いたもの。国と市場の合計は、家庭の暖房も数え、各州の所有者の政策による削減を適用し、大気中の炭素除去を差し引く。"
+  "en": "Greenhouse gas emissions from the coal and oil this location's buildings burn, less carbon capture and synthetic-fuel credits. Where coal or oil is the raw material of a product, only the share that burns counts. National and market totals add process emissions and households, apply each state owner's policy reductions and subtract atmospheric carbon removal.",
+  "ja": "この場所の施設が燃やす石炭と石油による温室効果ガス排出から、炭素回収と合成燃料のクレジットを差し引いたもの。石炭や石油が製品の原料の場合は、燃える分だけを数えます。国と市場の合計は、工程排出と家庭分を加え、各州の所有者の政策による削減を適用し、大気中の炭素除去を差し引きます。"
  },
  "state_harvest_condition_financial_panic_duration_mult": {
   "en": "[GetHarvestConditionType('financial_panic').GetName] [concept_harvest_condition] Duration",
@@ -6687,6 +6695,14 @@
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_transhumanist_name$.",
   "ja": "$movement_transhumanist_name$に引き付けられる[Concept('concept_pop', 'POP')]の割合の増減。"
  },
+ "state_process_emissions_add": {
+  "en": "Process Emissions",
+  "ja": "工程排出"
+ },
+ "state_process_emissions_add_desc": {
+  "en": "Greenhouse gases that no fuel is burned for: methane from cattle, rice paddies, coal mines and oil wells, nitrous oxide from fertilized fields, and the carbon that cement gives off as it is made. Carbon capture can't reach them, but the country's own industrial policy reductions do.",
+  "ja": "燃料を燃やさずに出る温室効果ガス：畜牛、水田、炭鉱、油井からのメタン、施肥した農地からの亜酸化窒素、セメントの製造時に出る炭素。炭素回収は及びませんが、国独自の産業政策による削減は適用されます。"
+ },
  "state_public_health_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]公衆衛生[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -6990,6 +7006,14 @@
  "state_te_aw_base_add_desc": {
   "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
   "ja": "この州の$building_air_base$が[concept_te_aw_campaign]で支援できる航空機の大隊数"
+ },
+ "state_te_resistance_add": {
+  "en": "[concept_te_resistance] under Occupation",
+  "ja": "占領下の[concept_te_resistance]"
+ },
+ "state_te_resistance_add_desc": {
+  "en": "Points added to where a state's Resistance is heading while an enemy holds it.",
+  "ja": "敵が州を押さえている間、その州のレジスタンスの向かう値に加算されるポイントです。"
  },
  "state_urban_fertility_relief_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",

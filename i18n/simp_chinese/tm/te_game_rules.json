@@ -83,10 +83,6 @@
   "en": "Batched Private Investment",
   "zh": "批量民间投资"
  },
- "rule_te_frontier_ai_rule": {
-  "en": "Frontier AI Race",
-  "zh": "前沿人工智能竞赛"
- },
  "rule_te_luminaries_rule": {
   "en": "Luminaries",
   "zh": "名家"
@@ -99,13 +95,13 @@
   "en": "International Organizations",
   "zh": "国际组织"
  },
- "rule_te_political_violence_rule": {
-  "en": "Political Violence",
-  "zh": "政治暴力"
- },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
   "zh": "国家集团原则栏位"
+ },
+ "rule_te_rebellions_rule": {
+  "en": "Rebellions and Proxy Warfare",
+  "zh": "叛乱与代理人战争"
  },
  "rule_te_small_economy_construction_rule": {
   "en": "Small-Economy Construction",
@@ -555,22 +551,6 @@
   "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
   "zh": "每年，国家都会统计有多少与其主流文化不同的外来者迁入并定居。这种摩擦会提高对文化多数派和法西斯运动的支持，以及其组织的激进程度。激进的情绪和艰难时世同样会提高这种支持。"
  },
- "setting_te_frontier_ai_disabled": {
-  "en": "Frontier AI Race Disabled",
-  "zh": "禁用前沿人工智能竞赛"
- },
- "setting_te_frontier_ai_disabled_desc": {
-  "en": "The Frontier AI Race [concept_journal_entry] is disabled. AI technologies and the $lawgroup_frontier_ai_control$ laws keep their ordinary effects. Turned off mid-game, the entry closes and its bonuses and damage go with it.",
-  "zh": "前沿人工智能竞赛[concept_journal_entry]被禁用。人工智能科技和$lawgroup_frontier_ai_control$法律保留其原有效果。若在游戏中途关闭，该条目结束，其加成与损害也随之消失。"
- },
- "setting_te_frontier_ai_enabled": {
-  "en": "Frontier AI Race Enabled",
-  "zh": "启用前沿人工智能竞赛"
- },
- "setting_te_frontier_ai_enabled_desc": {
-  "en": "From $ai_agents$ on, every country has a [concept_journal_entry] that weighs how capable its AI systems are against how well it can control them. A capable system out of control can damage a country badly for years.",
-  "zh": "自$ai_agents$起，每个国家都会获得一个[concept_journal_entry]，权衡其人工智能系统的能力与对它们的控制力。能力强大而失控的系统会给国家造成长达数年的严重损害。"
- },
  "setting_te_luminaries_disabled": {
   "en": "Luminaries Disabled",
   "zh": "名家：禁用"
@@ -600,8 +580,8 @@
   "zh": "扩展国有化"
  },
  "setting_te_nationalization_enabled_desc": {
-  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. Untested.",
-  "zh": "当外国人拥有一国经济的很大部分时，该国获得一个[concept_journal_entry]。它可以向某个业主国政府发出通知、听取答复，再以全价、部分价款或分文不付收归财产。未获足额付款的业主国可能提出索赔、组织抵制或以战争相威胁。未经测试。"
+  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner not paid in full may claim, boycott or threaten war. The Nationalize button costs more. Untested.",
+  "zh": "当外国人拥有一国经济的很大部分时，该国获得一个[concept_journal_entry]。它可以向某个业主国政府发出通知、听取答复，再以全价、部分价款或分文不付收归财产。未获足额付款的业主国可能提出索赔、组织抵制或以战争相威胁。“国有化”按钮费用更高。未经测试。"
  },
  "setting_te_organizations_disabled": {
   "en": "Organizations Disabled",
@@ -618,22 +598,6 @@
  "setting_te_organizations_enabled_desc": {
   "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much.",
   "zh": "各国可以创建并加入用于防务、贸易或协商的常设组织，可同时加入多个，且不论身处哪个集团。成员就谁能加入、约束有多紧以及对谁采取行动进行表决。这是新功能，尚未经过多少游玩测试。"
- },
- "setting_te_political_violence_disabled": {
-  "en": "Political Violence Disabled",
-  "zh": "禁用政治暴力"
- },
- "setting_te_political_violence_disabled_desc": {
-  "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
-  "zh": "政治暴力[concept_journal_entry]及其袭击和事件均被禁用。极端组织及其自身的袭击保留。若在游戏中途关闭，该条目结束，其修正也随之移除。"
- },
- "setting_te_political_violence_enabled": {
-  "en": "Political Violence Enabled",
-  "zh": "启用政治暴力"
- },
- "setting_te_political_violence_enabled_desc": {
-  "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
-  "zh": "一旦某国的极端团体转入地下或拿起武器，一个[concept_journal_entry]便会追踪小团体发动袭击的可能性以及民众的恐惧程度，由政府选择如何应对。"
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",
@@ -666,6 +630,22 @@
  "setting_te_private_actors_enabled_desc": {
   "en": "Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
   "zh": "每家公司都成为拥有自身目标的企业，目标每年根据其市场、法律和工人状况确定。AI国家的企业行动方式相同。在进行中的游戏里关闭后，企业会停止运作，重新开启时再恢复。"
+ },
+ "setting_te_rebellions_disabled": {
+  "en": "Rebellions Disabled",
+  "zh": "禁用叛乱"
+ },
+ "setting_te_rebellions_disabled_desc": {
+  "en": "No rebellions, garrisons, resistance under occupation or arms for other countries' wars. Turned off mid-game, they end within a month, and garrisons already built stay until you take them down.",
+  "zh": "没有叛乱、驻军、占领下的抵抗，也不能为他国的战争输送武器。若在游戏中途关闭，它们会在一个月内结束，已建成的驻军会一直保留，直到你拆除。"
+ },
+ "setting_te_rebellions_enabled": {
+  "en": "Rebellions Enabled",
+  "zh": "启用叛乱"
+ },
+ "setting_te_rebellions_enabled_desc": {
+  "en": "An angry political movement can start a rebellion in the countryside, conquered or rebellious land needs garrisons, occupied states resist, and countries can send arms to a war or a rebellion they stay out of.",
+  "zh": "愤怒的政治运动可以在乡村发动叛乱，征服或叛乱过的土地需要驻军，被占领地区会抵抗，各国可以向自己不参与的战争或叛乱输送武器。"
  },
  "setting_te_small_economy_construction_disabled": {
   "en": "Full Cost for Every Country",

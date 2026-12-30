@@ -2259,6 +2259,22 @@
   "en": "Customs officers, censors and police are stretched along the border to keep a neighbor's political example out.",
   "ko": "이웃 나라의 정치적 선례가 들어오지 못하도록 세관원, 검열관, 경찰이 국경을 따라 빠듯하게 배치되어 있습니다."
  },
+ "ch_institute_cover_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has sent more staff to its Cultural Institute in [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 문화원에 직원을 더 보냈습니다."
+ },
+ "ch_institute_cover_action_desc": {
+  "en": "Institute as Cover is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to hide our covert operations in a country behind our [Concept('concept_ch_institute','Cultural Institute')] there. One caught there closes the institute.",
+  "ko": "위장용 문화원은 문화 패권 시스템의 [concept_diplomatic_action]입니다. [concept_ch_soft_power]를 써서 어느 국가에 있는 우리 [Concept('concept_ch_institute','문화원')]을 우리 비밀 작전의 은신처로 삼습니다. 그곳에서 작전이 발각되면 문화원은 폐쇄됩니다."
+ },
+ "ch_institute_loyalty": {
+  "en": "Cultural Institute of the Overlord",
+  "ko": "지배국의 문화원"
+ },
+ "ch_institute_loyalty_desc": {
+  "en": "Our overlord runs a [Concept('concept_ch_institute','Cultural Institute')] here. Its classes, films and visiting lecturers have made friends among us, so fewer of us want to break away.",
+  "ko": "우리의 지배국이 이곳에서 [Concept('concept_ch_institute','문화원')]을 운영합니다. 그곳의 수업과 영화, 초빙 강사들이 우리 가운데 친구를 만들어, 떨어져 나가려는 이가 줄었습니다."
+ },
  "ch_institutes_standing": {
   "en": "Cultural Institutes Abroad",
   "ko": "해외 문화원"
@@ -2383,6 +2399,10 @@
   "en": "State censors are controlling the narrative, limiting foreign cultural influence at the cost of some authority and cultural relevance.",
   "ko": "국가 검열관이 담론을 통제하여, 권위와 문화적 영향력을 다소 희생하고 외국 문화의 영향을 제한합니다."
  },
+ "ch_national_conversation": {
+  "en": "National Conversation",
+  "ko": "국민적 대화"
+ },
  "ch_nationalist_rally_ig_desc": {
   "en": "The [concept_interest_group] draws strength from a surge of nationalist sentiment against foreign cultural influence.",
   "ko": "이 [concept_interest_group]은 외국 문화의 영향에 맞선 민족주의 정서의 고조에서 힘을 얻습니다."
@@ -2394,6 +2414,18 @@
  "ch_non_aligned_stance_desc": {
   "en": "We have refused to choose between the leading cultural powers, and our people take pride in it.",
   "ko": "우리는 선도 문화 강국들 사이에서 선택하기를 거부했으며, 국민은 이를 자랑스러워합니다."
+ },
+ "ch_offer_mediation_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has offered to mediate in the war of [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 전쟁을 중재하겠다고 제안했습니다."
+ },
+ "ch_offer_mediation_action_desc": {
+  "en": "Offer Mediation is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to step into a war we are not fighting, and wears down the [concept_war_support] of both sides until they make peace.",
+  "ko": "중재 제안은 문화 패권 시스템의 [concept_diplomatic_action]입니다. [concept_ch_soft_power]를 써서 우리가 싸우지 않는 전쟁에 개입하며, 양측이 화평할 때까지 양쪽의 [concept_war_support]를 깎아내립니다."
+ },
+ "ch_peacemaker": {
+  "en": "Peacemaker",
+  "ko": "평화의 중재자"
  },
  "ch_rally_assembly": {
   "en": "Rallying the Assembly",
@@ -2519,6 +2551,10 @@
   "en": "Home of Laureates",
   "ko": "수상자들의 고국"
  },
+ "ch_spv_treasures": {
+  "en": "Treasures of the Ancients",
+  "ko": "고대의 보물"
+ },
  "ch_state_propaganda": {
   "en": "State Propaganda",
   "ko": "국가 선전"
@@ -2603,13 +2639,17 @@
   "en": "Active state-sponsored projection of our culture abroad — touring exhibitions, foreign cultural centers, sponsored translations — drawing international attention, migration, and prestige while it runs.",
   "ko": "순회 전시회, 해외 문화 센터, 번역 후원 등 국가가 후원하여 우리 문화를 적극적으로 해외에 알리며, 진행되는 동안 국제적 관심과 이민, 위신을 끌어들입니다."
  },
+ "ch_world_treasure": {
+  "en": "World Treasure",
+  "ko": "세계의 보물"
+ },
  "character_role_te_artist_desc": {
   "en": "A [concept_te_luminary] of the arts. They raise the $building_group_bg_arts_throughput_add$ of the country they live in.",
   "ko": "예술 분야의 [concept_te_luminary]입니다. 거주하는 국가의 $building_group_bg_arts_throughput_add$을 높입니다."
  },
  "character_role_te_pioneer_desc": {
-  "en": "A [concept_te_luminary] made by a great deed: an expedition, a flight or a mission to space. They raise the [concept_prestige] of the country they live in, and their fame fades over ten years.",
-  "ko": "탐험이나 비행, 우주 임무 같은 위업으로 탄생한 [concept_te_luminary]입니다. 거주하는 국가의 [concept_prestige]을 높이며, 명성은 10년에 걸쳐 희미해집니다."
+  "en": "A [concept_te_luminary] made by a great deed: an expedition, a flight or a mission to space. They raise the [concept_prestige] of the country they live in, by less as the years pass.",
+  "ko": "탐험이나 비행, 우주 임무 같은 위업으로 탄생한 [concept_te_luminary]입니다. 거주하는 국가의 [concept_prestige]을 높이며, 해가 갈수록 그 효과는 줄어듭니다."
  },
  "character_role_te_scientist_desc": {
   "en": "A [concept_te_luminary] of the sciences. They raise the $country_tech_research_speed_mult$ of the country they live in.",
@@ -2886,6 +2926,10 @@
  "colonial_assimilation_disruption_modifier_desc": {
   "en": "The colonial power that rules here is running its $colonial_cultural_assimilation_modifier$, and forced conversion keeps people from skilled work. This lasts while the program runs.",
   "ko": "이곳을 지배하는 식민 권력이 $colonial_cultural_assimilation_modifier$ 정책을 시행하고 있으며, 강제 개종 때문에 사람들이 숙련 노동에서 멀어집니다. 이 상태는 해당 프로그램이 시행되는 동안 지속됩니다."
+ },
+ "colonial_campaigns_tt": {
+  "en": "World Campaigns for and against colonialism",
+  "ko": "식민주의 찬반 세계 캠페인"
  },
  "colonial_crackdown_modifier": {
   "en": "Colonial Crackdown",
@@ -3268,12 +3312,12 @@
   "ko": "문화원"
  },
  "concept_ch_institute_desc": {
-  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism.",
-  "ko": "한 국가가 자국의 외교 행동으로 다른 국가에 여는 문화원입니다. 유지되는 동안 [concept_influence] 50을 차지하며 다음을 제공합니다.\\n• 주재국에 대한 [concept_ch_reach] +0.4\\n• 개설국의 흡인력 배율 3%\\n• 서서히 개선되는 관계\\n• 그곳에서 개설국의 다른 [concept_ch_soft_power] 활동 비용 25% 감소\\n\\n[GetLawType('law_ministry_of_culture').GetName] 법이 있는 국가만 열거나 유지할 수 있습니다. 두 나라가 전쟁을 하거나, 주재국이 문화 보호주의를 제정하면 폐쇄됩니다."
+  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n• 0.05 less [concept_liberty_desire] a week, if the host is the opener's direct subject\\n\\nTwo have no upkeep, three at level 3 of the Ministry's institution, and four at level 5. Each institute beyond those makes every institute cost 0.5 more [concept_ch_soft_power] a month. Upkeep can take the stock into debt, which raises infamy gained and slows its decay. At a debt of a year's income, the newest institute closes.\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism.",
+  "ko": "한 국가가 자국의 외교 행동으로 다른 국가에 여는 문화원입니다. 유지되는 동안 [concept_influence] 50을 차지하며 다음을 제공합니다.\\n• 주재국에 대한 [concept_ch_reach] +0.4\\n• 개설국의 흡인력 배율 3%\\n• 서서히 개선되는 관계\\n• 그곳에서 개설국의 다른 [concept_ch_soft_power] 활동 비용 25% 감소\\n• 주재국이 개설국의 직접 종속국이면 [concept_liberty_desire]이 매주 0.05 감소\\n\\n2곳은 유지비가 없고, 문화부 기관이 3단계이면 3곳, 5단계이면 4곳까지 유지비가 없습니다. 이를 넘는 문화원이 하나 늘 때마다 모든 문화원의 비용이 매월 [concept_ch_soft_power] 0.5만큼 늘어납니다. 유지비 때문에 비축분이 빚을 질 수 있으며, 빚이 있으면 얻는 악명이 늘고 악명 감소가 느려집니다. 빚이 1년 치 수입에 이르면 가장 최근에 연 문화원이 폐쇄됩니다.\\n\\n[GetLawType('law_ministry_of_culture').GetName] 법이 있는 국가만 열거나 유지할 수 있습니다. 두 나라가 전쟁을 하거나, 주재국이 문화 보호주의를 제정하면 폐쇄됩니다."
  },
  "concept_ch_lingua_franca_desc": {
-  "en": "The Lingua Franca is the language the world has learned from its leading cultural power. It adds to the [concept_ch_reach] of every power that speaks it, in every country.\\n\\nIts strength rises by 1 point each year while the leading cultural power speaks it, up to 30 points. Each point adds 0.01 Reach. While a power of another language leads, the strength falls by 0.5 points each year. At zero, the new leader's language takes its place.",
-  "ko": "공용어는 세계가 선도 문화 강국으로부터 배운 언어입니다. 그 언어를 쓰는 모든 강국의 모든 국가에 대한 [concept_ch_reach]을 높입니다.\\n\\n선도 문화 강국이 이 언어를 쓰는 동안 매년 1포인트씩 강해져 최대 30포인트가 됩니다. 1포인트마다 파급력이 0.01 늘어납니다. 다른 언어의 강국이 선도하는 동안에는 매년 0.5포인트씩 약해집니다. 0이 되면 새 선도국의 언어가 그 자리를 차지합니다."
+  "en": "The Lingua Franca is the language the world has learned from its leading cultural power. It adds to the [concept_ch_reach] of every power that speaks it, in every country.\\n\\nIts strength rises by 1 point each year while the leading cultural power speaks it, up to 30 points. Each point adds 0.01 Reach. While a power of another language leads, the strength falls by 0.5 points each year. At zero, the new leader's language takes its place.\\n\\nThe [concept_ch_soft_power] act Spread the Language speeds the rise, holds off the fall, or hastens it for a leader whose language is still waiting.",
+  "ko": "공용어는 세계가 선도 문화 강국으로부터 배운 언어입니다. 그 언어를 쓰는 모든 강국의 모든 국가에 대한 [concept_ch_reach]을 높입니다.\\n\\n선도 문화 강국이 이 언어를 쓰는 동안 매년 1포인트씩 강해져 최대 30포인트가 됩니다. 1포인트마다 파급력이 0.01 늘어납니다. 다른 언어의 강국이 선도하는 동안에는 매년 0.5포인트씩 약해집니다. 0이 되면 새 선도국의 언어가 그 자리를 차지합니다.\\n\\n[concept_ch_soft_power] 활동인 언어 보급은 상승을 앞당기고 하락을 늦추며, 자국 언어가 아직 차례를 기다리는 선도국에게는 하락을 재촉합니다."
  },
  "concept_ch_megaprojects": {
   "en": "Megaprojects",
@@ -3336,8 +3380,8 @@
   "ko": "국가는 하나를 제외한 모든 칸을 포기하고 그 [concept_ch_specialty]를 대표 분야로 삼을 수 있습니다. 그러면 문화 점유율이 2% 미만인 동안 규모가 세계의 최소 5%로 계산되며, 10%에 이르면 이 효과가 완전히 사라집니다.\\n\\n대표 분야는 선도 강국의 경로를 따라 퍼집니다.\\n• 선도국이 해당 국가에 [concept_ch_reach]을 지니지 않으면 몫이 절반이 됩니다\\n• [concept_foreign_cultural_benchmark]가 25% 더 강하게 적용됩니다\\n• 문화 보호주의와 함께 유지할 수 없습니다"
  },
  "concept_ch_soft_power_desc": {
-  "en": "Soft Power is a stock that a country earns each month. The income is 2, plus its share of world [concept_cultural_pull] in points. Without the [GetLawType('law_ministry_of_culture').GetName], the income is halved.\\n\\nIt pays for acts abroad and at home, such as a Charm Offensive, Scholarships or a Cultural Renaissance, and for opening a [Concept('concept_ch_institute','Cultural Institute')]. The stock holds three years of income at the full rate. A full stock earns nothing.",
-  "ko": "소프트 파워는 국가가 매월 벌어들이는 비축분입니다. 수입은 2에 세계 [concept_cultural_pull] 점유율(포인트)을 더한 값입니다. [GetLawType('law_ministry_of_culture').GetName] 법이 없으면 수입이 절반이 됩니다.\\n\\n이 비축분은 매력 공세, 장학금, 문화 르네상스 같은 국내외 활동과 [Concept('concept_ch_institute','문화원')] 개설에 씁니다. 최대 속도 기준 3년 치 수입까지 쌓입니다. 가득 차면 더 벌지 못합니다."
+  "en": "Soft Power is a stock that a country earns each month. The income is 2, plus its share of world [concept_cultural_pull] in points. These change the income:\\n• Art, Tourism and Digital Culture each add up to 1 while chosen as a [concept_ch_specialty], by their [concept_ch_fit]\\n• A [concept_ch_signature] doubles it\\n• Infamy above 25 halves it\\n• Without the [GetLawType('law_ministry_of_culture').GetName], it is halved\\n\\nIt pays for acts abroad and at home, such as a Charm Offensive, a Cultural Renaissance or a World Campaign, and for opening a [Concept('concept_ch_institute','Cultural Institute')]. The stock holds three years of income at the full rate. A full stock earns nothing.\\n\\nThe upkeep of many institutes can take the stock into debt. The debt brings a penalty, which grows until the debt is a year's income before upkeep:\\n• Infamy gained is doubled\\n• Infamy decays 50% more slowly\\n• Relations improve 50% more slowly\\n\\nIf the debt still grows there, the newest institute closes each month.",
+  "ko": "소프트 파워는 국가가 매월 벌어들이는 비축분입니다. 수입은 2에 세계 [concept_cultural_pull] 점유율(포인트)을 더한 값입니다. 다음이 수입을 바꿉니다.\\n• 예술, 관광, 디지털 문화는 [concept_ch_specialty]로 선택한 동안 [concept_ch_fit]에 따라 각각 최대 1을 더함\\n• [concept_ch_signature]는 이를 두 배로 함\\n• 악명이 25를 넘으면 절반이 됨\\n• [GetLawType('law_ministry_of_culture').GetName] 법이 없으면 절반이 됨\\n\\n이 비축분은 매력 공세, 문화 르네상스, 세계 캠페인 같은 국내외 활동과 [Concept('concept_ch_institute','문화원')] 개설에 씁니다. 최대 속도 기준 3년 치 수입까지 쌓입니다. 가득 차면 더 벌지 못합니다.\\n\\n문화원이 많으면 유지비 때문에 비축분이 빚을 질 수 있습니다. 빚에는 불이익이 따르며, 빚이 유지비를 빼기 전의 1년 치 수입에 이를 때까지 커집니다.\\n• 얻는 악명이 두 배가 됨\\n• 악명 감소가 50% 느려짐\\n• 관계 개선이 50% 느려짐\\n\\n그 상태에서도 빚이 늘어나면 매월 가장 최근에 연 문화원이 폐쇄됩니다."
  },
  "concept_ch_sol": {
   "en": "Standard of Living",
@@ -3362,6 +3406,114 @@
  "concept_ch_specialty_desc": {
   "en": "A field a country chooses to be known for, such as Art, Finance or Cinema. A country fills its slots from eighteen. Each chosen specialty wins a cut of that field's [concept_ch_prize] as raw [concept_cultural_pull], and gives a modifier scaled by [concept_ch_fit].",
   "ko": "예술, 금융, 영화처럼 국가가 이름을 알리기로 선택한 분야입니다. 국가는 18개 분야 가운데에서 칸을 채웁니다. 선택한 각 전문 분야는 해당 분야의 [concept_ch_prize] 가운데 몫을 원점수 [concept_cultural_pull]으로 얻고, [concept_ch_fit]에 비례하는 변화 요인을 줍니다."
+ },
+ "concept_ch_spv_beacon_of_liberty_desc": {
+  "en": "This form of $ch_sp_ideology$ takes the place of the ordinary one while the country meets its condition: it is a republic with Universal Suffrage, and the Statue of Liberty stands in it. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_beacon_of_liberty_modifier').GetDesc]",
+  "ko": "$ch_sp_ideology$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 보통선거권이 있는 공화국이며, 자유의 여신상이 세워져 있어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_beacon_of_liberty_modifier').GetDesc]"
+ },
+ "concept_ch_spv_carnival_republic_desc": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: it has Right of Assembly or Protected Speech, and at least 20% of its arts and tourism building levels are in Rio de Janeiro, Louisiana or Venetia. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_carnival_republic_modifier').GetDesc]",
+  "ko": "$ch_sp_music$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 집회의 자유 또는 표현 보장이 있고, 예술 및 관광 건물 단계의 20% 이상이 히우 지 자네이루, 루이지애나 또는 베네치아에 있어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_carnival_republic_modifier').GetDesc]"
+ },
+ "concept_ch_spv_classical_revival_desc": {
+  "en": "This form of $ch_sp_language$ takes the place of the ordinary one while the country meets its condition: it has revived a classical language in its language reform. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_classical_revival_modifier').GetDesc]",
+  "ko": "$ch_sp_language$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 언어 개혁에서 고전어를 되살렸어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_classical_revival_modifier').GetDesc]"
+ },
+ "concept_ch_spv_coffeehouse_desc": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: its capital is in Austria, Eastern Thrace or Lower Egypt, and it has Right of Assembly or Protected Speech. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_coffeehouse_modifier').GetDesc]",
+  "ko": "$ch_sp_cuisine$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 수도가 오스트리아, 트라키아 동부 또는 하 이집트에 있고, 집회의 자유 또는 표현 보장이 있어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_coffeehouse_modifier').GetDesc]"
+ },
+ "concept_ch_spv_cosmonauts_smile_desc": {
+  "en": "This form of $ch_sp_space$ takes the place of the ordinary one while the country meets its condition: it has a Command Economy, was the first country in orbit, and won one more Space Race first. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_cosmonauts_smile_modifier').GetDesc]",
+  "ko": "$ch_sp_space$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 통제경제이고, 최초로 궤도에 오른 국가이며, 우주 경쟁의 최초 달성을 하나 더 거두었어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_cosmonauts_smile_modifier').GetDesc]"
+ },
+ "concept_ch_spv_discreet_banking_desc": {
+  "en": "This form of $ch_sp_finance$ takes the place of the ordinary one while the country meets its condition: it has fewer than 15 million people, is in no [concept_power_bloc], has started or joined no war for thirty years, and has the most financial districts of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_discreet_banking_modifier').GetDesc]",
+  "ko": "$ch_sp_finance$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 인구가 1,500만 명 미만이고, 어떤 [concept_power_bloc]에도 속하지 않으며, 30년 동안 전쟁을 일으키거나 참전한 적이 없고, 그러한 국가 중 금융가가 가장 많아야 합니다. $ch_spv_one_holder$ [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_discreet_banking_modifier').GetDesc]"
+ },
+ "concept_ch_spv_fast_food_empire_desc": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it knows Pop Culture, has Laissez-Faire or Free Trade, has a prosperous company that makes groceries, and makes the most groceries of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_fast_food_empire_modifier').GetDesc]",
+  "ko": "$ch_sp_cuisine$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 대중문화를 알고, 자유방임주의 또는 자유무역을 채택했으며, 식료품을 만드는 번영한 기업이 있고, 그러한 국가 중 식료품을 가장 많이 생산해야 합니다. $ch_spv_one_holder$ [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_fast_food_empire_modifier').GetDesc]"
+ },
+ "concept_ch_spv_free_port_desc": {
+  "en": "This form of $ch_sp_commerce$ takes the place of the ordinary one while the country meets its condition: it has Free Trade, fewer than 10 million people, and the most trade centers of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_free_port_modifier').GetDesc]",
+  "ko": "$ch_sp_commerce$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 자유무역을 채택했고, 인구가 1,000만 명 미만이며, 그러한 국가 중 무역소가 가장 많아야 합니다. $ch_spv_one_holder$ [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_free_port_modifier').GetDesc]"
+ },
+ "concept_ch_spv_happiest_place_desc": {
+  "en": "This form of $ch_sp_cinema$ takes the place of the ordinary one while the country meets its condition: Disney World stands in it. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_happiest_place_modifier').GetDesc]",
+  "ko": "$ch_sp_cinema$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 디즈니 월드가 세워져 있어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_happiest_place_modifier').GetDesc]"
+ },
+ "concept_ch_spv_haute_couture_desc": {
+  "en": "This form of $ch_sp_fashion$ takes the place of the ordinary one while the country meets its condition: it has a company that makes the prestige good Haute Couture. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_haute_couture_modifier').GetDesc]",
+  "ko": "$ch_sp_fashion$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 고품격 상품인 오뜨 꾸뛰르를 만드는 기업이 있어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_haute_couture_modifier').GetDesc]"
+ },
+ "concept_ch_spv_heroes_of_labor_desc": {
+  "en": "This form of $ch_sp_industry$ takes the place of the ordinary one while the country meets its condition: it has a Command Economy or Cooperative Ownership, and makes the most steel of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_heroes_of_labor_modifier').GetDesc]",
+  "ko": "$ch_sp_industry$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 통제경제 또는 협동 소유를 채택했고, 그러한 국가 중 강철을 가장 많이 생산해야 합니다. $ch_spv_one_holder$ [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_heroes_of_labor_modifier').GetDesc]"
+ },
+ "concept_ch_spv_holy_places_desc": {
+  "en": "This form of $ch_sp_faith$ takes the place of the ordinary one while the country meets its condition: it has a Muslim state religion and holds Hedjaz. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_holy_places_modifier').GetDesc]",
+  "ko": "$ch_sp_faith$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 국교가 이슬람이며 헤자즈를 보유해야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_holy_places_modifier').GetDesc]"
+ },
+ "concept_ch_spv_holy_see_desc": {
+  "en": "This form of $ch_sp_faith$ takes the place of the ordinary one while the country meets its condition: it is a Catholic theocracy that holds Lazio and its Vatican City. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_holy_see_modifier').GetDesc]",
+  "ko": "$ch_sp_faith$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 라치오와 그곳의 바티칸 시를 보유한 천주교 신정 국가여야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_holy_see_modifier').GetDesc]"
+ },
+ "concept_ch_spv_home_of_the_console_desc": {
+  "en": "This form of $ch_sp_digital$ takes the place of the ordinary one while the country meets its condition: Nintendo or Sony is one of its companies and prosperous, and it is among the five largest software makers in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_home_of_the_console_modifier').GetDesc]",
+  "ko": "$ch_sp_digital$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 닌텐도나 소니가 자국 기업 중 하나로서 번영하고 있고, 세계 5대 소프트웨어 생산국에 들어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_home_of_the_console_modifier').GetDesc]"
+ },
+ "concept_ch_spv_hosts_of_the_games_desc": {
+  "en": "This form of $ch_sp_sport$ takes the place of the ordinary one while the country meets its condition: it has hosted more Olympic Games and World Cups together than any other country, and at least three. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_hosts_of_the_games_modifier').GetDesc]",
+  "ko": "$ch_sp_sport$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 올림픽 경기와 월드컵을 합쳐 다른 어느 국가보다 많이, 최소 세 번 개최했어야 합니다. $ch_spv_one_holder$ [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_hosts_of_the_games_modifier').GetDesc]"
+ },
+ "concept_ch_spv_land_of_opportunity_desc": {
+  "en": "This form of $ch_sp_prosperity$ takes the place of the ordinary one while the country meets its condition: it has No Migration Controls and Homesteading, and gains the most people by migration of all such countries (counted by the Demographics census). $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_land_of_opportunity_modifier').GetDesc]",
+  "ko": "$ch_sp_prosperity$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 이주 통제 철폐와 공유지 불하를 시행하고, 그러한 국가 중 이주로 얻는 인구가 가장 많아야 합니다(인구통계 인구조사 기준). $ch_spv_one_holder$ [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_land_of_opportunity_modifier').GetDesc]"
+ },
+ "concept_ch_spv_laureates_desc": {
+  "en": "This form of $ch_sp_science$ takes the place of the ordinary one while the country meets its condition: it has accepted three World Prizes for its scientists. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_laureates_modifier').GetDesc]",
+  "ko": "$ch_sp_science$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 자국 과학자들의 세계상을 세 번 수락했어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_laureates_modifier').GetDesc]"
+ },
+ "concept_ch_spv_new_revelation_desc": {
+  "en": "This form of $ch_sp_faith$ takes the place of the ordinary one while the country meets its condition: it founded its own religion and still keeps it as the state religion. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_new_revelation_modifier').GetDesc]",
+  "ko": "$ch_sp_faith$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 자체 종교를 창시했고 지금도 그것을 국교로 유지해야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_new_revelation_modifier').GetDesc]"
+ },
+ "concept_ch_spv_new_tongue_desc": {
+  "en": "This form of $ch_sp_language$ takes the place of the ordinary one while the country meets its condition: it has adopted a constructed language in its language reform. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_new_tongue_modifier').GetDesc]",
+  "ko": "$ch_sp_language$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 언어 개혁에서 인공어를 채택했어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_new_tongue_modifier').GetDesc]"
+ },
+ "concept_ch_spv_opera_season_desc": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: it holds La Scala, the Teatro di San Carlo, or two Grand Monuments built as opera houses. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_opera_season_modifier').GetDesc]",
+  "ko": "$ch_sp_music$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 라 스칼라나 산 카를로 극장, 또는 오페라 극장으로 지은 대기념물 2개를 보유해야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_opera_season_modifier').GetDesc]"
+ },
+ "concept_ch_spv_pilgrim_road_desc": {
+  "en": "This form of $ch_sp_tourism$ takes the place of the ordinary one while the country meets its condition: it holds the holy place of its state religion. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_pilgrim_road_modifier').GetDesc]",
+  "ko": "$ch_sp_tourism$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 국교의 성지를 보유해야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_pilgrim_road_modifier').GetDesc]"
+ },
+ "concept_ch_spv_porcelain_road_desc": {
+  "en": "This form of $ch_sp_fashion$ takes the place of the ordinary one while the country meets its condition: it has a company that makes Canton Porcelain, Meissen Porcelain or Satsuma Ware, and makes the most porcelain of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_porcelain_road_modifier').GetDesc]",
+  "ko": "$ch_sp_fashion$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 광둥 도자기, 마이센 도자기 또는 사쓰마 집기를 만드는 기업이 있고, 그러한 국가 중 도자기를 가장 많이 생산해야 합니다. $ch_spv_one_holder$ [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_porcelain_road_modifier').GetDesc]"
+ },
+ "concept_ch_spv_songs_of_the_diaspora_desc": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: at least three African diaspora or Caribbean cultures have full acceptance in it, and it has the most people of those cultures of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_songs_of_the_diaspora_modifier').GetDesc]",
+  "ko": "$ch_sp_music$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 아프리카 이주민 또는 카리브 문화 최소 3개가 완전 수용을 받고 있고, 그러한 국가 중 그 문화의 인구가 가장 많아야 합니다. $ch_spv_one_holder$ [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_songs_of_the_diaspora_modifier').GetDesc]"
+ },
+ "concept_ch_spv_spice_table_desc": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a Sanskrit or Arabic heritage and one of the three largest grocery outputs in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_spice_table_modifier').GetDesc]",
+  "ko": "$ch_sp_cuisine$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 산스크리트 또는 아랍 명맥이 있고, 식료품 생산량이 세계 3위 안에 들어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_spice_table_modifier').GetDesc]"
+ },
+ "concept_ch_spv_tea_ceremony_desc": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a company that makes Assam Tea or China Tea, or a Chinese, Japanese or Korean heritage and one of the three largest tea outputs in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_tea_ceremony_modifier').GetDesc]",
+  "ko": "$ch_sp_cuisine$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 아삼 홍차나 중국 차를 만드는 기업이 있거나, 중국, 일본 또는 한국 명맥이 있으면서 차 생산량이 세계 3위 안에 들어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_tea_ceremony_modifier').GetDesc]"
+ },
+ "concept_ch_spv_treasures_desc": {
+  "en": "This form of $ch_sp_art$ takes the place of the ordinary one while the country meets its condition: it has more ancient monuments (built by the year 500) standing in its incorporated states than any other country, and at least three. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_treasures_modifier').GetDesc]",
+  "ko": "$ch_sp_art$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 편입 주에 서 있는 고대 기념물(500년까지 지어진 것)이 다른 어느 국가보다 많고, 최소 3개여야 합니다. $ch_spv_one_holder$ [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_treasures_modifier').GetDesc]"
+ },
+ "concept_ch_spv_wine_country_desc": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a company that makes Champagne, Port Wine or Sherry, or makes the most wine in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_wine_country_modifier').GetDesc]",
+  "ko": "$ch_sp_cuisine$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 샴페인, 포트 와인 또는 셰리를 만드는 기업이 있거나, 세계에서 포도주를 가장 많이 생산해야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_wine_country_modifier').GetDesc]"
  },
  "concept_ch_tech_leadership_desc": {
   "en": "[concept_cultural_pull] from being first in the world to research technologies. When a country researches a technology that no other country has yet discovered, it earns +2 tech leadership points (capped at 30). These points decay by 10% each year, so sustained technological innovation is needed to maintain this bonus. Part of [concept_cultural_pull_components].",
@@ -3660,8 +3812,8 @@
   "ko": "$building_grand_monument$의 웅장함은 건설될 때 그 단계가 지닌 가치에 지난 햇수를 더한 값입니다. 기념물이 주는 모든 것은 웅장함에 따라 단계적으로 늘어납니다. 각 단계는 이전 단계보다 더 많은 웅장함이 필요하며, 한 단계 안에서도 점수 하나하나가 반영됩니다.\\n\\n효과는 다음과 같이 늘어납니다:\\n• 해당 주의 효과와 위신은 5, 10, 15, 20 등의 단계로 늘어납니다. 각 단계는 5, 15, 30, 50, 75에서 채워집니다. 주의 효과는 30단계에서 멈춥니다. 위신은 멈추지 않습니다.\\n• 문화적 흡인력은 10, 20, 30 등의 단계로 끝없이 늘어납니다.\\n• 정통성은 이전 단계보다 두 배의 웅장함이 필요한 단계로 늘어납니다. 각 단계는 10, 30, 70, 150 등에서 채워지며 최대 8단계입니다.\\n• 그 밖의 국가 효과와 이해 집단 찬성은 이전 단계보다 두 배의 웅장함이 필요한 단계로 늘어납니다. 각 단계는 5, 15, 35, 75, 155 등에서 채워지며 최대 8단계입니다.\\n\\n국가 효과는 우리 모든 기념물의 웅장함을 합산합니다. 지역 효과는 각 기념물 자체의 웅장함을 따집니다."
  },
  "concept_greenhouse_gas_emissions_desc": {
-  "en": "Greenhouse gas emissions are the climate-warming gases from buildings and from estimated household fossil heating. Coal and oil production methods show emissions scaled by staffing and throughput.\\n\\nThree things adjust the figure:\\n• Source capture and synthetic-fuel credits reduce industrial emissions before the country's own policy cut.\\n• Direct Air Capture subtracts atmospheric removal afterward.\\n• Household policies can eliminate the household component.\\n\\nFuel-input discounts reduce costs rather than this recipe-derived figure. Standalone military and ship fuel is outside it. Annual net emissions accumulate into one world total, which determines [concept_temperature_anomaly].",
-  "ko": "온실가스 배출은 건물과 추정된 가정용 화석 난방에서 나오는 기후 온난화 가스입니다. 석탄과 석유 생산 방식은 인력 충원과 처리율에 비례한 배출을 표시합니다.\\n\\n세 가지가 수치를 조정합니다:\\n• 배출원 포집과 합성 연료 크레딧은 국가의 정책 감축에 앞서 산업 배출을 줄입니다.\\n• 대기 직접 포집은 그 후에 대기 중 제거량을 뺍니다.\\n• 가정 정책은 가정 부문을 없앨 수 있습니다.\\n\\n연료 투입 할인은 이 제조식 기반 수치가 아니라 비용을 줄입니다. 독립적인 군용 및 선박 연료는 포함되지 않습니다. 연간 순배출량은 하나의 세계 합계로 누적되며, 이것이 [concept_temperature_anomaly]를 결정합니다."
+  "en": "Greenhouse gas emissions are the climate-warming gases from buildings and households. Coal and oil production methods show what they burn, scaled by staffing and throughput. Where coal or oil is the raw material, as in chemicals, plastics and synthetic rubber, only 10% or 20% of it burns. Livestock, rice, fertilized fields, coal mines, oil wells and concrete construction show process emissions, which need no fuel. Households add estimated fossil heating, the fuel for the cars used in each state, and peasants' own farming.\\n\\nFour things adjust the figure:\\n• Source capture and synthetic-fuel credits reduce the emissions from burning before the country's own policy cut. They don't touch process emissions.\\n• Direct Air Capture subtracts atmospheric removal afterward.\\n• Household policies can eliminate the heating.\\n• Researching $electric_vehicles$ cuts the fuel for cars by 25%, and $fusion_batteries$ by 75%.\\n\\nFuel-input discounts reduce costs rather than this recipe-derived figure. Standalone military and ship fuel is outside it. Annual net emissions accumulate into one world total, which determines [concept_temperature_anomaly].",
+  "ko": "온실가스 배출은 건물과 가정에서 나오는 기후 온난화 가스입니다. 석탄과 석유 생산 방식은 인력 충원과 처리율에 비례해 태우는 양을 표시합니다. 화학, 플라스틱, 합성 고무처럼 석탄이나 석유가 원료인 곳에서는 그중 10% 또는 20%만 연소됩니다. 목축, 벼, 비료를 준 농지, 석탄 광산, 유정, 콘크리트 건설은 연료가 필요 없는 공정 배출을 표시합니다. 가정은 추정된 화석 난방, 각 주에서 쓰는 자동차 연료, 소작농의 농사를 더합니다.\\n\\n네 가지가 수치를 조정합니다.\\n• 배출원 포집과 합성 연료 크레딧은 국가의 정책 감축에 앞서 연소 배출을 줄입니다. 공정 배출에는 영향이 없습니다.\\n• 대기 직접 포집은 그 후에 대기 중 제거량을 뺍니다.\\n• 가정 정책은 난방을 없앨 수 있습니다.\\n• $electric_vehicles$ 연구는 자동차 연료를 25%, $fusion_batteries$ 연구는 75% 줄입니다.\\n\\n연료 투입 할인은 이 제조식 기반 수치가 아니라 비용을 줄입니다. 독립적인 군용 및 선박 연료는 포함되지 않습니다. 연간 순배출량은 하나의 세계 합계로 누적되며, 이것이 [concept_temperature_anomaly]를 결정합니다."
  },
  "concept_health_care_access_desc": {
   "en": "Health care access is the share of a state's people who can reach a doctor, a nurse or a hospital, from 0% to 100%. Medicine saves lives only as far as it reaches. A treatment that prevents half the deaths from infection prevents 20% of them where access is 40%.\\n\\nAccess comes from these sources:\\n• Markets and charity give 40% everywhere.\\n• A health law adds more with each level of the $institution_health_system$, in incorporated states.\\n• Access reaches at most 80% under $law_charitable_health_system$ or $law_no_health_system$, 90% under $law_private_health_insurance$ and 100% under $law_public_health_insurance$.\\n\\nA change reaches a state over years, a share of it at each yearly count. The census on the Demographics tab uses this figure.",
@@ -4299,10 +4451,6 @@
   "en": "A Bombing Campaign sends a country's aircraft over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach, one for each step of effort. A raid does more damage the more bombers get through, and less to a very populous state. The enemy's aircraft, Radar and Military Bases stop bombers. A Missile Defense System halves the damage in its state.\\n\\nBombers reach a state that borders our side's land, and every state in a [concept_strategic_region] where our side holds land. A raid does 70% of its damage in the other states of a bordering region. States farther away need $jet_engine_technology$.\\n\\nAn $building_air_base$ serves the raids. Aircraft without one fly at half strength. Each month, lost aircraft kill soldiers and officers in the states with a base.\\n\\nDamage repairs itself by 10% a month, or 20% in peace. Better targeting technology makes raids hit harder and kill fewer civilians.",
   "ko": "폭격 작전은 국가의 항공기를 전선 너머로 보내, 전쟁 중인 적의 주를 공격합니다.\\n\\n공습은 한 달에 한 번 이루어집니다. 사정권 안에서 가장 가치 있는 주를 투입 강도 1단계마다 하나씩 타격합니다. 방어를 뚫는 폭격기가 많을수록 공습의 피해가 크고, 인구가 매우 많은 주에는 피해가 적습니다. 적의 항공기, 레이더, 군사 기지는 폭격기를 저지합니다. 미사일 방어 체계는 해당 주의 피해를 절반으로 줄입니다.\\n\\n폭격기는 우리 편의 영토와 국경을 맞댄 주와, 우리 편이 영토를 가진 [concept_strategic_region]의 모든 주에 도달합니다. 인접한 지역의 다른 주에서는 공습이 70%의 피해를 줍니다. 더 먼 주에 도달하려면 $jet_engine_technology$이 필요합니다.\\n\\n$building_air_base$가 공습을 지원합니다. 기지가 없는 항공기는 절반의 전력으로 비행합니다. 매달 항공기가 손실되면 기지가 있는 주의 군인과 장교가 목숨을 잃습니다.\\n\\n피해는 매달 10%씩, 평시에는 20%씩 저절로 복구됩니다. 조준 기술이 발전할수록 공습의 타격은 커지고 민간인 사망은 줄어듭니다."
  },
- "concept_te_aw_strength_desc": {
-  "en": "Air Strength measures how many aircraft a country's armies have, and how modern they are.\\n\\nA battalion of $combat_unit_type_bomber_aircraft$ counts 1. Later aircraft count for more, in proportion to their [concept_offense].",
-  "ko": "항공 전력은 국가의 군대가 보유한 항공기의 수와 그 현대화 정도를 나타냅니다.\\n\\n$combat_unit_type_bomber_aircraft$ 대대 하나는 1로 계산합니다. 이후의 항공기는 [concept_offense]에 비례해 더 크게 계산합니다."
- },
  "concept_te_backing_army_desc": {
   "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
   "ko": "군부의 지지는 지휘관 가운데 얼마나 많은 이가 지도자를 위해 병력을 움직일지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!를 향해 움직입니다. 이 수치는 지휘관들의 평균 충성도 #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!에서 시작해 다음을 더합니다:\\n• 지휘관 출신 지도자: +10\\n• 최근 3년 이내의 공개 재판: +10\\n• 최근 3년 이내의 전쟁 승리: +10\\n• 최근 3년 이내의 전쟁 패배: -20\\n• 그 외에, 최근 3년 이내에 얻은 인구보다 잃은 인구가 많은 정전 협정: -10\\n• 기관 전체 숙청: +15\\n• 군부를 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5\\n\\n50을 넘는 20포인트마다 쿠데타 저항력이 1 증가하고, 50에 못 미치는 20포인트마다 1 감소합니다."
@@ -4395,13 +4543,17 @@
   "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
   "ko": "매력도는 국가가 특정 [concept_te_luminary]에게 얼마나 잘 맞는지를 0에서 100까지 나타냅니다. 40에서 시작합니다.\\n\\n다음이 매력도를 높입니다: 해당 분야에서의 국가 역량, 높은 평균 [concept_sol], 공유하는 언어, 거주하는 국가와의 유대. 해당 문화에 대한 낮은 수용도, 표현의 자유 제한, 전쟁은 매력도를 낮춥니다.\\n\\n스타에게는 해당 분야와 [concept_sol]이 더 크게, 표현의 자유가 더 작게 반영됩니다. $law_proportional_taxation$와 $law_graduated_taxation$는 스타를 멀어지게 합니다. 선구자에게는 고국과의 유대가 두 배로 반영되며 비교할 분야가 없습니다.\\n\\n[concept_te_world_prize]을 받으면 해당 인물에 대한 다른 모든 국가의 매력도가 오릅니다.\\n\\n거장은 때때로 공개 입장을 표명합니다. 거주하는 국가가 어떻게 응답했는지를 10년 동안 기억합니다.\\n\\n이민법에 따라 들어갈 수 없는 국가에는 끌리지 않습니다."
  },
+ "concept_te_lum_room_desc": {
+  "en": "Room is how many scientists, artists and stars a country has before more of the same kind count for less. Each kind has its own. It grows with the number of literate people, counted once a year:\\n#v 1#! at 1 million\\n#v 2#! at 5 million\\n#v 3#! at 25 million\\n#v 4#! at 100 million\\n#v 5#! at 250 million\\n\\nEach [concept_te_luminary] past it makes the next of their kind #N 25%#! less likely to appear, and the country's strength in their field #N 25%#! less appealing to them. Pioneers need no room.",
+  "ko": "정원은 같은 종류의 인재가 늘어 가치가 떨어지기 전까지 국가가 보유할 수 있는 과학자, 예술가, 스타의 수입니다. 종류마다 따로 있습니다. 식자 인구에 따라 늘어나며 1년에 한 번 계산합니다.\\n100만 명일 때 #v 1#!\\n500만 명일 때 #v 2#!\\n2,500만 명일 때 #v 3#!\\n1억 명일 때 #v 4#!\\n2억 5,000만 명일 때 #v 5#!\\n\\n정원을 넘는 [concept_te_luminary] 한 명마다 같은 종류의 다음 거장이 나타날 확률이 #N 25%#! 낮아지고, 그들에게 그 분야에서 국가가 지닌 강점의 매력도 #N 25%#! 낮아집니다. 선구자는 정원이 필요 없습니다."
+ },
  "concept_te_luminary": {
   "en": "Luminary",
   "ko": "거장"
  },
  "concept_te_luminary_desc": {
-  "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
-  "ko": "거장은 이름을 떨친 과학자, 예술가, 스타 또는 선구자입니다. 과학자는 거주하는 국가에 $country_tech_research_speed_mult$ #P +5%#!를, 예술가는 $building_group_bg_arts_throughput_add$ #P +5%#!를 줍니다. [concept_te_world_prize]을 받으면 이 효과가 두 배가 됩니다. 스타는 $country_mass_migration_attraction_mult$ #P +3%#!와 $country_cultural_pull_mult$ #P +3%#!를 줍니다. 선구자는 [concept_prestige] #P +5%#!를 주며 이는 10년에 걸쳐 #P +1%#!까지 희미해지고, 우주비행사는 $country_space_race_progress_mult$ #P +3%#!도 줍니다.\\n\\n과학자와 예술가는 학교가 좋은 국가에 더 자주 나타납니다. 영화 스타, 가수, 운동선수는 국가가 $film$ 기술을 갖춘 뒤에 나타나며, 많은 사람이 잘사는 곳에서 더 자주 나타납니다. 운동선수는 10년 뒤 은퇴합니다. 선구자는 탐험, 비행, 유인 우주 임무 같은 위업으로 탄생합니다. 다른 국가의 [concept_te_lum_appeal]가 1년 동안 본국보다 계속 높으면 거장은 해외로 이주합니다. 한 국가에 온 지 처음 2년 동안은 떠날 움직임을 보이지 않습니다. 타임라인 확장 창의 국가 탭에는 우리 거장과 이들을 붙잡을 수 있는 방법이 나열됩니다."
+  "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$. Each has a trait for their field, which adds a smaller bonus.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
+  "ko": "거장은 이름을 떨친 과학자, 예술가, 스타 또는 선구자입니다. 과학자는 거주하는 국가에 $country_tech_research_speed_mult$ #P +5%#!를, 예술가는 $building_group_bg_arts_throughput_add$ #P +5%#!를 줍니다. [concept_te_world_prize]을 받으면 이 효과가 두 배가 됩니다. 스타는 $country_mass_migration_attraction_mult$ #P +3%#!와 $country_cultural_pull_mult$ #P +3%#!를 줍니다. 선구자는 [concept_prestige] #P +5%#!를 주며 이는 10년에 걸쳐 #P +1%#!까지 희미해지고, 우주비행사는 $country_space_race_progress_mult$ #P +3%#!도 줍니다. 각 거장에게는 분야별 특성이 있어 작은 보너스가 더해집니다.\\n\\n과학자와 예술가는 학교가 좋은 국가에 더 자주 나타납니다. 영화 스타, 가수, 운동선수는 국가가 $film$ 기술을 갖춘 뒤에 나타나며, 많은 사람이 잘사는 곳에서 더 자주 나타납니다. 운동선수는 10년 뒤 은퇴합니다. 선구자는 탐험, 비행, 유인 우주 임무 같은 위업으로 탄생합니다. 다른 국가의 [concept_te_lum_appeal]가 1년 동안 본국보다 계속 높으면 거장은 해외로 이주합니다. 한 국가에 온 지 처음 2년 동안은 떠날 움직임을 보이지 않습니다. Timeline Extended 창의 국가 탭에는 우리 거장과 이들을 붙잡을 수 있는 방법이 나열됩니다."
  },
  "concept_te_new_government_desc": {
   "en": "A government is new for 5 years after a coup, a revolution or a secession brings it to power. A coup that leaves a monarch on the throne counts only if it ended the vote. While a government is new, other countries can refuse it. A country that does nothing accepts it.\\n\\nEach refusal costs the government [concept_legitimacy]:\\n• A great power: 3\\n• A major power: 2\\n• Any other country: 1, and 3 for all of them together\\n\\nThe total is 10 at most. Each half of a people divided by a cease-fire line can be refused for as long as the line lasts, and then the total is 5 at most unless its government is new. Our own government loses #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#! now.\\n\\nA refused government can ask to be accepted after a year. If the other country agrees, it is owed an [concept_obligation].",
@@ -4692,12 +4844,12 @@
   "ko": "부인 가능 자산은 범죄 조직망과의 거래입니다. 조직망의 밀수꾼들이 국가 정보기관의 해외 심부름을 맡습니다. 인맥이 연간 #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_dna_conn')|0]#! 늘고 노출도가 #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_dna_ex')|0]#! 낮아집니다. 정보부가 필요하며, 정보부가 사라지면 효력을 잃습니다.\\n\\n범죄 조직망을 위한 비중 1의 특권으로, 항상 은밀합니다. 유지비는 권위 #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_dna_up_auth')|0]#!입니다."
  },
  "concept_te_pa_pv_entitled_desc": {
-  "en": "An actor is Entitled once its [concept_te_pa_pv_entr] times its size reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!. An Entitled actor treats its privileges as its due. Size compares a firm's share of the country's buildings with #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_firm')|%0]#!, or an organization's support with #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_org')|%0]#!, from half to double.\\n\\nAn Entitled firm petitions for a law even when a movement would rise against it, and presses for it #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! harder. Refusing its petition or revoking a privilege also raises its [concept_te_pa_grievance] by half its Entrenchment.\\n\\nAn Entitled organization moves its Demand to the far end of what its movement wants. In talks it refuses any counter that drops the Demand. Every movement opposing the Demand grows more radical, the more so as the organization's Entrenchment rises.",
-  "ko": "행위자는 [concept_te_pa_pv_entr]에 규모를 곱한 값이 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!에 도달하면 기득권화됨 상태가 됩니다. 기득권화된 행위자는 특권을 당연한 권리로 여깁니다. 규모는 회사의 국내 건물 점유율을 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_firm')|%0]#!와, 조직의 지지율을 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_org')|%0]#!와 비교하며, 절반에서 두 배까지의 값을 가집니다.\\n\\n기득권화된 회사는 운동이 들고일어날 상황에서도 법을 청원하며, 그 법을 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! 더 강하게 압박합니다. 청원을 거절하거나 특권을 철회하면 [concept_te_pa_grievance]도 기득권화의 절반만큼 커집니다.\\n\\n기득권화된 조직은 요구를 자신의 운동이 원하는 가장 극단적인 지점으로 옮깁니다. 협상에서는 요구를 포기하는 어떤 역제안도 거부합니다. 요구에 반대하는 모든 운동은 더 급진화하며, 조직의 기득권화가 높아질수록 더 심해집니다."
+  "en": "Entitlement is how far an actor treats its privileges as its due. It is the actor's [concept_te_pa_pv_entr], less #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ent_liab')|%0]#! of its [Concept('concept_te_pa_pv_liability','liabilities')]' weight, times its size (half to double), and is full at #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ent_full')|0]#!.\\n\\nIn proportion to it, a firm presses for its law up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! harder. A refused petition or a revoked privilege adds up to half its Entrenchment in [concept_te_pa_grievance]. A movement needs more support to stop its petition, from #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_mv_support')|%0]#! up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_brave_most')|%0]#!.\\n\\nAn organization is less willing to drop its Demand in talks, and movements that oppose the Demand grow more radical. From #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|%0]#!, its Demand moves to the far end of what its movement wants.",
+  "ko": "기득권 의식은 행위자가 특권을 얼마나 당연한 권리로 여기는지를 나타냅니다. 행위자의 [concept_te_pa_pv_entr]에서 [Concept('concept_te_pa_pv_liability','책무')] 비중의 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ent_liab')|%0]#!를 뺀 값에 규모(절반에서 두 배)를 곱한 값이며, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ent_full')|0]#!에서 가득 찹니다.\\n\\n이에 비례해 회사는 법을 최대 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! 더 강하게 압박합니다. 청원을 거절하거나 특권을 철회하면 [concept_te_pa_grievance]이 기득권화의 최대 절반만큼 커집니다. 운동이 회사의 청원을 막으려면 더 많은 지지가 필요하며, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_mv_support')|%0]#!에서 최대 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_brave_most')|%0]#!까지 올라갑니다.\\n\\n조직은 협상에서 요구를 포기하려는 뜻이 줄어들고, 요구에 반대하는 운동은 더 급진화합니다. #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|%0]#!부터는 요구가 자신의 운동이 원하는 가장 극단적인 지점으로 옮겨 갑니다."
  },
  "concept_te_pa_pv_entr_desc": {
-  "en": "Entrenchment measures how firmly embedded an actor's [concept_te_pa_pv_privilege]s have become. Each privilege adds its weight times its [concept_te_pa_pv_tenure].\\n\\nEntrenchment has these effects:\\n• The Favor the actor settles at rises from #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#!, and an actor below it climbs faster.\\n• Each point makes the actor's requests cost #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#! more.\\n• Revoking a privilege costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#! more for each point from the actor's other privileges.\\n• A firm's [concept_te_pa_boldness] rises by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!, faster at higher levels.\\n• An organization's [concept_te_pa_open_body] ceiling rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! for each point, and its [concept_te_pa_connections] by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! a year.\\n\\nOnce Entrenchment multiplied by the actor's size reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!, the actor is [concept_te_pa_pv_entitled].",
-  "ko": "기득권화는 행위자의 [concept_te_pa_pv_privilege]이 얼마나 깊이 뿌리내렸는지를 나타냅니다. 각 특권은 비중에 [concept_te_pa_pv_tenure]을 곱한 만큼을 더합니다.\\n\\n기득권화는 다음 효과를 냅니다:\\n• 행위자의 호의가 안착하는 수준이 #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#!에서 최대 #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#!까지 오르고, 그보다 낮은 행위자는 더 빨리 올라갑니다.\\n• 포인트마다 행위자의 요청 비용이 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#! 늘어납니다.\\n• 특권 철회 비용은 행위자의 다른 특권에서 나온 포인트마다 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#! 늘어납니다.\\n• 회사의 [concept_te_pa_boldness]이 최대 #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!까지 오르며, 수치가 높을수록 더 빨리 오릅니다.\\n• 조직의 [concept_te_pa_open_body] 상한이 포인트마다 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! 높아지고, [concept_te_pa_connections]이 연간 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! 늘어납니다.\\n\\n기득권화에 행위자의 규모를 곱한 값이 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!에 도달하면 행위자는 [concept_te_pa_pv_entitled] 상태가 됩니다."
+  "en": "Entrenchment measures how firmly embedded an actor's [concept_te_pa_pv_privilege]s have become. Each privilege adds its weight times its [concept_te_pa_pv_tenure].\\n\\nEntrenchment has these effects:\\n• The Favor the actor settles at rises from #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#!, and an actor below it climbs faster.\\n• Each point makes the actor's requests cost #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#! more.\\n• Revoking a privilege costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#! more for each point from the actor's other privileges.\\n• A firm's [concept_te_pa_boldness] rises by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!, faster at higher levels.\\n• An organization's [concept_te_pa_open_body] ceiling rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! for each point, and its [concept_te_pa_connections] by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! a year.\\n\\nEntrenchment is also the source of the actor's [concept_te_pa_pv_entitled].",
+  "ko": "기득권화는 행위자의 [concept_te_pa_pv_privilege]이 얼마나 깊이 뿌리내렸는지를 나타냅니다. 각 특권은 비중에 [concept_te_pa_pv_tenure]을 곱한 만큼을 더합니다.\\n\\n기득권화는 다음 효과를 냅니다:\\n• 행위자의 호의가 안착하는 수준이 #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#!에서 최대 #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#!까지 오르고, 그보다 낮은 행위자는 더 빨리 올라갑니다.\\n• 포인트마다 행위자의 요청 비용이 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#! 늘어납니다.\\n• 특권 철회 비용은 행위자의 다른 특권에서 나온 포인트마다 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#! 늘어납니다.\\n• 회사의 [concept_te_pa_boldness]이 최대 #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!까지 오르며, 수치가 높을수록 더 빨리 오릅니다.\\n• 조직의 [concept_te_pa_open_body] 상한이 포인트마다 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! 높아지고, [concept_te_pa_connections]이 연간 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! 늘어납니다.\\n\\n기득권화는 행위자의 [concept_te_pa_pv_entitled]의 원천이기도 합니다."
  },
  "concept_te_pa_pv_excl_desc": {
   "en": "Exclusive Representation makes one organization the body the state deals with for its interest group. Its [Concept('concept_te_pa_open_body','open body')]'s ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_ceiling')|0]#! higher, its dues #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_dues_mult')|%0]#! of what they were, and its [Concept('concept_te_pa_militancy','militancy')] #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#! lower. The group's other organizations have ceilings #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_rival_ceiling')|0]#! lower and can't be recognized.\\n\\nA [concept_te_pa_pv_privilege] of weight 2, for a recognized organization alone in its group. Its upkeep is authority.",
@@ -5067,9 +5219,13 @@
   "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
   "ko": "장기 작전은 [concept_te_rebellion]과의 싸움이 국내에서 정부에 치르게 하는 대가이며, 0에서 18까지입니다. 1포인트마다 [concept_legitimacy]이 1 감소하고 평화 운동에 끌리는 사람이 4% 늘어납니다.\\n\\n토벌대나 경비 마을을 쓰면 3에서 시작하며, 계속하는 해마다 2씩 올라 12까지 오릅니다. 우리가 싸우는 반란이 해외에 있으면 50% 더 높습니다. 그만두면 매달 0.6씩 사그라듭니다."
  },
+ "concept_te_reb_garrison_desc": {
+  "en": "A garrison is soldiers quartered in a state to keep it from rebelling. It is a building, $building_garrison$, and we pay for its people and supplies.\\n\\nA state needs one after it has rebelled, or after we took it in a war. A full garrison is 10 soldiers for every 1,000 [concept_te_unwilling_people] there. The need falls over twenty years to 20% of what it was. The rest lasts until fewer than 10,000 are unwilling.\\n\\nGarrisons take up the newest infantry weapons we know by themselves. Better weapons cost more to supply, and each soldier holds more people: 1.5 times as many with Squad Infantry's, twice with Armored Infantry's and four times with Robotic Soldiers'. The people are harder to hold in the same way, by the weapons their country had when we took the state, or ours when it last rebelled. So equals always need 10 soldiers for every 1,000, a far more advanced country needs fewer, and a less advanced one needs more.\\n\\nWith a full garrison, a [concept_te_rebellion] is 70% less likely. With none, it is up to 60% more likely, it starts at lower [Concept('concept_activism','Activism')], and it holds more ground from the start. A garrison in any other state also makes a [concept_te_rebellion] less likely there.",
+  "ko": "주둔군은 반란을 막기 위해 주에 배치한 병사들입니다. $building_garrison$ 건물의 형태이며, 인력과 보급품 비용은 우리가 냅니다.\\n\\n주가 반란을 일으켰거나 우리가 전쟁으로 차지한 후에는 주둔군이 필요합니다. 완전한 주둔군은 그곳의 [concept_te_unwilling_people] 1,000명당 병사 10명입니다. 필요량은 20년에 걸쳐 원래의 20%까지 줄어듭니다. 남은 필요량은 비협조 인구가 10,000명 미만이 될 때까지 유지됩니다.\\n\\n주둔군은 우리가 아는 최신 보병 무기를 스스로 채택합니다. 더 좋은 무기는 보급 비용이 더 들지만 병사 한 명이 더 많은 사람을 억누릅니다. 보병 분대의 무기는 1.5배, 장갑 보병의 무기는 두 배, 로봇 병사의 무기는 네 배입니다. 사람들 역시 같은 방식으로 억누르기 어려워지며, 기준은 우리가 그 주를 차지했을 때 상대국이 갖고 있던 무기, 또는 마지막으로 반란을 일으켰을 때 우리가 갖고 있던 무기입니다. 따라서 대등한 상대라면 항상 1,000명당 병사 10명이 필요하고, 훨씬 앞선 국가는 더 적게, 뒤처진 국가는 더 많이 필요합니다.\\n\\n완전한 주둔군이 있으면 [concept_te_rebellion]의 가능성이 70% 낮아집니다. 주둔군이 없으면 가능성이 최대 60% 높아지고, 더 낮은 [Concept('concept_activism','운동 참여 활동')]에서 시작되며, 처음부터 더 넓은 지역을 장악합니다. 다른 주의 주둔군도 그곳의 [concept_te_rebellion] 가능성을 낮춥니다."
+ },
  "concept_te_reb_ground_desc": {
-  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
-  "ko": "장악 지역은 [concept_te_rebellion]이 농촌 지역을 얼마나 장악했는지를 나타내며, 0에서 100까지입니다. 매달 최대 2.5씩 오르고 최대 1.5씩 내립니다.\\n\\n운동의 [Concept('concept_activism','운동 참여 활동')], 무기, 험한 지형, 해외의 지원이 이를 높입니다. 정부의 대응은 이를 낮추며, 3년째 이후에는 시간도 이를 낮춥니다.\\n\\n반란이 일어난 주는 건설과 생산이 줄고, 이주해 오는 사람도 줄어듭니다. 40이 되면 이웃 주로 번질 수 있습니다. 반군이 장악한 지역이 넓을수록 운동의 [Concept('concept_activism','운동 참여 활동')]이 최대 15%까지 높아집니다.\\n\\n1년 이상 이어진 반란은 장악 지역이 3개월 동안 10 이하이면 군대가 진압한 것이 됩니다."
+  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5. Help from abroad slows the fall by up to 1.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
+  "ko": "장악 지역은 [concept_te_rebellion]이 농촌 지역을 얼마나 장악했는지를 나타내며, 0에서 100까지입니다. 매달 최대 2.5씩 오르고 최대 1.5씩 내립니다. 해외의 지원은 하락을 최대 1까지 늦춥니다.\\n\\n운동의 [Concept('concept_activism','운동 참여 활동')], 무기, 험한 지형, 해외의 지원이 이를 높입니다. 정부의 대응은 이를 낮추며, 3년째 이후에는 시간도 이를 낮춥니다.\\n\\n반란이 일어난 주는 건설과 생산이 줄고, 이주해 오는 사람도 줄어듭니다. 40이 되면 이웃 주로 번질 수 있습니다. 반군이 장악한 지역이 넓을수록 운동의 [Concept('concept_activism','운동 참여 활동')]이 최대 15%까지 높아집니다.\\n\\n1년 이상 이어진 반란은 장악 지역이 3개월 동안 10 이하이면 군대가 진압한 것이 됩니다."
  },
  "concept_te_reb_reach_desc": {
   "en": "The Army's Reach is how much of a [concept_te_rebellion]'s countryside our soldiers can hold, from 30% to 100%. Columns and Guarded Villages work in proportion to it.\\n\\nIt compares the size of our army with the number of people in all states that are in rebellion. A war elsewhere cuts it by 50%.",
@@ -5080,12 +5236,24 @@
   "ko": "반란"
  },
  "concept_te_rebellion_desc": {
-  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
-  "ko": "반란은 [concept_political_movement]이 싸울 만큼 분노했지만 아직 [concept_civil_war]을 일으킬 만큼 강하지 않을 때 하는 행동입니다. 운동에 속한 사람들은 자신들이 사는 주의 농촌에서 무기를 듭니다.\\n\\n운동은 [Concept('concept_activism','운동 참여 활동')]이 65% 이상이면 반란을 일으킬 수 있습니다. 조직이 있는 운동은 50%부터 가능하지만, 그 조직이 무장 [concept_te_pa_org_stage]에 도달한 경우에만 그렇습니다.\\n\\n반란의 정도는 [concept_te_reb_ground]으로 측정합니다. 반란은 군대가 진압하거나, 사람들이 진정하거나, [concept_civil_war]이 될 때까지 이어집니다."
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 60% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "ko": "반란은 [concept_political_movement]이 싸울 만큼 분노했지만 아직 [concept_civil_war]을 일으킬 만큼 강하지 않을 때 하는 행동입니다. 운동에 속한 사람들은 자신들이 사는 주의 농촌에서 무기를 듭니다.\\n\\n운동은 [Concept('concept_activism','운동 참여 활동')]이 60% 이상이면 반란을 일으킬 수 있습니다. 조직이 있는 운동은 50%부터 가능하지만, 그 조직이 무장 [concept_te_pa_org_stage]에 도달한 경우에만 그렇습니다.\\n\\n반란의 정도는 [concept_te_reb_ground]으로 측정합니다. 반란은 군대가 진압하거나, 사람들이 진정하거나, [concept_civil_war]이 될 때까지 이어집니다."
+ },
+ "concept_te_resistance": {
+  "en": "Resistance",
+  "ko": "저항"
+ },
+ "concept_te_resistance_desc": {
+  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its posture and its military police lower it.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
+  "ko": "저항은 한 주의 사람들이 그곳을 점령한 적과 얼마나 거세게 싸우는지를 나타내며, 0에서 100까지입니다. 적이 주의 절반을 차지하면 점령된 것으로 봅니다. 국가의 저항은 점령된 주들의 평균입니다.\\n\\n점령당한 국가의 국민, 산과 숲, 더 강한 점령국, 정통성 있는 정부, $law_national_militia$, $decree_te_arm_guerrillas$ [concept_decree], 다른 국가가 보낸 무기가 이를 높입니다. 외국의 무기는 해안과 보낸 국가의 국경에 도착하며, 매달 최대 3포인트씩 내륙으로 퍼집니다. 그곳에 사는 점령국의 국민, 점령국의 태세, 점령국의 헌병은 이를 낮춥니다.\\n\\n저항은 점령당한 국가가 국토를 방어하는 데 도움이 됩니다. 점령국은 [concept_war_support], 보급품, 사기를 잃습니다. 강화로 빼앗은 주는 저항이 거셌을수록 더 큰 [concept_te_reb_garrison]이 필요합니다. 40부터는 5년 동안 앙금이 남아 세금을 덜 내고, 그곳의 [concept_turmoil]이 더 큰 해를 끼칩니다. 60부터는 1년 안에 반란을 일으킬 수 있습니다."
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
   "ko": "대립도는 두 초강대국의 사이가 얼마나 나쁜지를 0에서 100까지로 나타냅니다. 두 초강대국은 서로 적대적인 가장 강력한 세력 블록 대표국입니다.\\n\\n대립도는 매달 1씩 목표 수준을 향해 움직입니다. 목표 수준은 25에서 시작합니다. 두 나라의 관계도 3포인트마다 1 내려가고, 0보다 낮은 3포인트마다 1 올라갑니다. 대립하는 이념은 15를 더합니다. 핵무기 불사용 공약은 5를, 군비 제한 조약은 10을 뺍니다.\\n\\n두 나라 사이의 전쟁은 매달 2씩 높입니다. 그 밖에 서로에게 하는 다음 행동은 대립도를 즉시 높입니다:\\n  두 나라 사이의 핵 위기: 15\\n  상대 블록 구성국과의 전쟁: 10\\n  상대 우방의 적에게 무기 제공: 8\\n  발각된 비밀 작전: 5\\n\\n대립도가 높으면 두 나라는 위상이 늘고, 군용품이 비싸지며, 영향력이 줄어듭니다. 40 미만이면 정통성을 얻고 악명이 더 빨리 줄어듭니다. 30 이하이면 데탕트 상태입니다."
+ },
+ "concept_te_unwilling_people_desc": {
+  "en": "Unwilling people are those in a state who do not want us there. They decide how large a [concept_te_reb_garrison] it needs.\\n\\nEveryone we accept too little counts, in part: someone whose [concept_acceptance] is 0 counts whole, at 30 by half, and at 60 or more not at all. For twenty years after a state rebels, its [Concept('concept_radical', 'radicals')] count instead if there are more of them.\\n\\nThe number falls as people assimilate or convert, and when our laws accept more cultures and religions. Once fewer than 10,000 are left in a state, it no longer needs a garrison.",
+  "ko": "비협조 인구는 주에서 우리를 원치 않는 사람들입니다. 이 수가 그곳에 필요한 [concept_te_reb_garrison]의 규모를 정합니다.\\n\\n우리가 충분히 수용하지 않는 사람은 모두 일부가 계산됩니다. [concept_acceptance]가 0인 사람은 온전히, 30이면 절반이, 60 이상이면 전혀 계산되지 않습니다. 주가 반란을 일으킨 후 20년 동안은 [Concept('concept_radical', '급진파')]가 더 많으면 그 수를 대신 계산합니다.\\n\\n이 수는 사람들이 융화되거나 개종할 때, 그리고 우리 법이 더 많은 문화와 종교를 수용할 때 줄어듭니다. 주에 남은 수가 10,000명 미만이 되면 더는 주둔군이 필요하지 않습니다."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -5886,6 +6054,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool_desc": {
   "en": "We may not order a tactical nuclear strike unless we or a country we protect have been struck, or we face annexation or subjugation in a war we are fighting.",
   "ko": "우리 또는 우리가 보호하는 국가가 공격을 받았거나, 우리가 싸우는 전쟁에서 병합이나 종속에 직면하지 않는 한 전술 핵 공격을 명령할 수 없습니다."
+ },
+ "country_te_neutral_bool_desc": {
+  "en": "Joins no alliance, no [concept_defensive_pact] and no organization for defense.",
+  "ko": "어떤 동맹에도, [concept_defensive_pact]에도, 방위 기구에도 가입하지 않습니다."
  },
  "country_te_renounced_plays_bool_desc": {
   "en": "Can't start a [concept_diplomatic_play], except for independence from an [concept_overlord], or join the side that started one, unless its overlord did.",
@@ -14363,25 +14535,13 @@
   "en": "The owners of our robots and AI pay for the work they do, in proportion to our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!.",
   "ko": "로봇과 AI의 소유자는 자동화 비중에 비례하여 그 노동의 대가를 냅니다. 현재 비중은 #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!입니다."
  },
- "te_aw_away_modifier_desc": {
-  "en": "Aircraft sent against enemy cities and factories can't support our armies.",
-  "ko": "적의 도시와 공장으로 보낸 항공기는 우리 육군을 지원할 수 없습니다."
- },
  "te_aw_city_damage_modifier_desc": {
   "en": "Whole streets here have burned, and many families have lost their homes.",
   "ko": "이곳에서는 거리 전체가 불탔고, 많은 가족이 집을 잃었습니다."
  },
- "te_aw_control_bar_desc": {
-  "en": "Our Air Strength as a share of ours and the enemy's together",
-  "ko": "우리와 적의 항공 전력을 합친 것 중 우리의 비중"
- },
  "te_aw_industry_damage_modifier_desc": {
   "en": "Factories here work under broken roofs and stop whenever the sirens sound.",
   "ko": "이곳의 공장은 부서진 지붕 아래에서 일하며, 사이렌이 울릴 때마다 작업을 멈춥니다."
- },
- "te_aw_losses_modifier_desc": {
-  "en": "Bombers that don't come back must be replaced.",
-  "ko": "돌아오지 못한 폭격기는 새로 채워야 합니다."
  },
  "te_aw_rail_damage_modifier_desc": {
   "en": "Bridges and rail yards here have been hit, and trains wait for the line to be mended.",
@@ -14722,6 +14882,10 @@
  "te_cred_dl_receiver_2_desc": {
   "en": "Our [concept_power_bloc]'s richer members lend to us, and we build faster for it.",
   "ko": "우리 [concept_power_bloc]의 부유한 회원국들이 우리에게 돈을 빌려주어 건설이 빨라집니다."
+ },
+ "te_crim_auto": {
+  "en": "Crackdown: #v automatic#!",
+  "ko": "단속: #v 자동#!"
  },
  "te_crim_courts_cowed_desc": {
   "en": "A judge was killed and the case against his killers was dropped. No one expects the courts to stand up to a criminal network now.",
@@ -15079,6 +15243,38 @@
   "en": "Our superintelligence answers any country that asks.",
   "ko": "우리의 초지능은 묻는 국가라면 어디든 답해 줍니다."
  },
+ "te_favored_nation": {
+  "en": "Most Favored Nation",
+  "ko": "최혜국 대우"
+ },
+ "te_favored_nation_article_short_desc": {
+  "en": "[TARGET_COUNTRY.GetNameNoFormatting] receives $concept_trade_privileges$ from [SOURCE_COUNTRY.GetNameNoFormatting] as a fellow member",
+  "ko": "[TARGET_COUNTRY.GetNameNoFormatting](이)가 동료 회원국으로서 [SOURCE_COUNTRY.GetNameNoFormatting](으)로부터 $concept_trade_privileges$을(를) 받음"
+ },
+ "te_favored_nation_desc": {
+  "en": "What one member of a trade organization owes another: terms as good as any it gives.",
+  "ko": "무역 기구의 한 회원국이 다른 회원국에 지는 의무: 누구에게 주는 것만큼 좋은 조건."
+ },
+ "te_favored_nation_effects_desc": {
+  "en": "• The same as $trade_privilege$, for half the [concept_influence].\\n• Only between two members of a trade organization. It ends if either leaves.",
+  "ko": "• [concept_influence]이 절반만 드는 $trade_privilege$와 같음.\\n• 무역 기구의 두 회원국 사이에서만 가능. 한쪽이 탈퇴하면 종료됨."
+ },
+ "te_freedom_of_establishment": {
+  "en": "Freedom of Establishment",
+  "ko": "설립의 자유"
+ },
+ "te_freedom_of_establishment_article_short_desc": {
+  "en": "Allows [TARGET_COUNTRY.GetNameNoFormatting] to build in [SOURCE_COUNTRY.GetNameNoFormatting] as a fellow member",
+  "ko": "[TARGET_COUNTRY.GetNameNoFormatting](이)가 동료 회원국으로서 [SOURCE_COUNTRY.GetNameNoFormatting]에 건설할 수 있도록 허용"
+ },
+ "te_freedom_of_establishment_desc": {
+  "en": "The right to set up a business in a partner country as if it were one's own.",
+  "ko": "상대국에서 자국처럼 사업체를 세울 수 있는 권리."
+ },
+ "te_freedom_of_establishment_effects_desc": {
+  "en": "• The same as $foreign_investment_rights$, for less than half the [concept_influence] and with no [concept_interest] needed in the region.\\n• Only between two members of a trade organization. It ends if either leaves.",
+  "ko": "• $foreign_investment_rights$와 같으나 [concept_influence]이 절반 미만이며 해당 지역에 [concept_interest]가 필요 없음.\\n• 무역 기구의 두 회원국 사이에서만 가능. 한쪽이 탈퇴하면 종료됨."
+ },
  "te_fric_friction": {
   "en": "Cultural Friction",
   "ko": "문화적 마찰"
@@ -15128,28 +15324,32 @@
   "ko": "이곳 사람들은 우리가 땅을 점령했을 때 우리와 싸웠습니다. 강화로 이 주를 얻었지만, 이들은 이를 받아들이지 않았습니다."
  },
  "te_ins_occupation_bar_desc": {
-  "en": "The highest Resistance in any country we occupy",
-  "ko": "우리가 점령한 국가 중 가장 높은 레지스탕스"
+  "en": "The average in the country that costs us most",
+  "ko": "우리에게 가장 큰 대가를 치르게 하는 국가의 평균"
  },
  "te_ins_pacification_modifier_desc": {
   "en": "We are governing occupied land as well as our own.",
   "ko": "우리 땅과 함께 점령지도 통치하고 있습니다."
  },
- "te_ins_peoples_war_cost_modifier_desc": {
-  "en": "Every village has rifles, and the tax collector is no longer the only one with armed men.",
-  "ko": "마을마다 소총이 있고, 무장한 사람을 거느린 것은 이제 세금 징수원만이 아닙니다."
- },
  "te_ins_peoples_war_modifier_desc": {
   "en": "Fighters in the occupied land hold up the enemy's advance and guide our own armies.",
   "ko": "점령지의 투사들이 적의 진격을 가로막고 우리 군대를 안내합니다."
  },
+ "te_ins_relief_modifier_desc": {
+  "en": "The occupier sends money, and our government pays it out here.",
+  "ko": "점령국이 자금을 보내고, 우리 정부가 이곳에서 지급합니다."
+ },
  "te_ins_resistance_bar_desc": {
-  "en": "How strongly occupied land fights the occupier",
-  "ko": "점령지가 점령자에 맞서 싸우는 강도"
+  "en": "The average of our occupied states, by their people",
+  "ko": "우리의 점령된 주들의 평균, 인구 기준"
  },
  "te_ins_strain_modifier_desc": {
   "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
   "ko": "점령지에서 우리 보급 열차가 공격받고 병사들이 쉴 틈이 없습니다."
+ },
+ "te_ins_unrest_modifier_desc": {
+  "en": "People here have rifles, and they no longer pay every tax.",
+  "ko": "이곳 사람들은 총을 지녔고, 더는 모든 세금을 내지 않습니다."
  },
  "te_io_about": {
   "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
@@ -15255,6 +15455,10 @@
   "en": "Color each state by its [concept_inheritance_concentration]. The midpoint is 50: property is dispersed below it and concentrated above.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_wc_lo')|0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_wc_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_dynastic_wealth_colors', 'te_jmap_color_in_force_mid' )]",
   "ko": "각 주를 [concept_inheritance_concentration]으로 칠합니다. 중간점은 50이며, 그 아래는 재산이 분산되고 위는 집중된 상태입니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_wc_lo')|0]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_wc_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_dynastic_wealth_colors', 'te_jmap_color_in_force_mid' )]"
  },
+ "te_jmap_pick_elections_desc": {
+  "en": "Color each of our states by its leading [concept_party], paler where the race is close, with each party's share on its hover.\\nDuring a campaign it is a forecast, worked out again each month. After the [concept_election] it keeps the result until the next campaign.\\nThe shares are an estimate from the state's people, our voting laws, the strength of the [Concept('concept_interest_group', '$concept_interest_groups|q$')] there and the parties' [concept_momentum]. An unincorporated state does not vote and is pale.",
+  "ko": "우리 주를 각각 선두 [concept_party]의 색으로 칠합니다. 접전일수록 옅어지며, 마우스를 올리면 각 정당의 지지율이 표시됩니다.\\n선거 운동 중에는 예측치이며 매월 다시 계산됩니다. [concept_election] 뒤에는 다음 선거 운동까지 결과를 유지합니다.\\n지지율은 주의 인구, 우리의 투표 법, 그곳 [Concept('concept_interest_group', '$concept_interest_groups|q$')]의 세력, 정당의 [concept_momentum]로 추정한 값입니다. 비편입 주는 투표하지 않으므로 옅게 표시됩니다."
+ },
  "te_jmap_pick_emissions_desc": {
   "en": "Color each state by its share of the world's greenhouse gas emissions last year. A state's emissions are counted once a year.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_gw_room_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_gw_room_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_emissions_colors', 'te_jmap_color_in_force_gw' )]",
   "ko": "각 주를 지난해 세계 온실가스 배출에서 차지한 비중으로 칠합니다. 주의 배출량은 1년에 한 번 집계합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_gw_room_lo')|%1]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_gw_room_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_emissions_colors', 'te_jmap_color_in_force_gw' )]"
@@ -15290,6 +15494,10 @@
  "te_jmap_pick_firm_leads_desc": {
   "en": "Color each of your states by the firm with the most holdings there under $te_pa_system_name$: its headquarters, its seat, a regional headquarters, each laboratory, company town and foundation. The six firms leading the most states each have a color of their own, and a state led by any other firm is gray-brown. A foreign firm's concession shows on the Concessions map.",
   "ko": "우리 각 주를 $te_pa_system_name$에서 그 주에 가장 많은 거점을 둔 회사로 칠합니다. 본사, 본거지, 지역 본부, 각 연구소, 기업 도시, 재단을 셉니다. 가장 많은 주를 선점한 여섯 회사는 저마다 고유한 색을 가지며, 그 밖의 회사가 앞서는 주는 회갈색입니다. 외국 회사의 이권은 이권 지도에 표시됩니다."
+ },
+ "te_jmap_pick_garrisons_desc": {
+  "en": "Color each state that needs a [concept_te_reb_garrison] by how much of it stands: red with none of its soldiers, cream with half, blue with all of them. Below half, a rebellion is more likely. A state with a garrison it does not need is green, and every other state is pale.",
+  "ko": "[concept_te_reb_garrison]이 필요한 각 주를 주둔군이 갖춰진 정도에 따라 색칠합니다. 병사가 전혀 없으면 빨간색, 절반이면 크림색, 모두 있으면 파란색입니다. 절반 미만이면 반란 가능성이 높아집니다. 필요 없는 주둔군이 있는 주는 녹색이고, 그 밖의 모든 주는 옅은 색입니다."
  },
  "te_jmap_pick_gdp_desc": {
   "en": "Color each state by its [concept_gdp], a year's output of its economy, read as the game runs.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K] to @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]",
@@ -15334,6 +15542,10 @@
  "te_jmap_pick_leading_cause_desc": {
   "en": "Color each state by what killed most of its people last year, in the colors of the Causes of Death chart:\\n• Infection: blue\\n• Chronic illness: orange\\n• Accidents: green\\n• Work: gold\\n• Childbirth: pink\\n• Killed by events: lavender\\n• War: red\\nThe color is full where that cause took 90% of the deaths or more, and fades to pale at 30%. Stripes in a second cause's color mark a state where the runner-up took at least half as many deaths as the leader.",
   "ko": "각 주를 지난해 주민의 가장 큰 사망 원인으로, 사망 원인 도표의 색에 맞춰 칠합니다.\\n• 감염병: 파란색\\n• 만성 질환: 주황색\\n• 사고: 초록색\\n• 산업 재해: 금색\\n• 출산: 분홍색\\n• 사건에 의한 사망: 연보라색\\n• 전쟁: 빨간색\\n해당 원인이 사망의 90% 이상이면 색이 가장 짙고, 30%에서는 옅어집니다. 두 번째 원인의 색으로 된 줄무늬는 2위 원인의 사망자가 1위의 절반 이상인 주를 뜻합니다."
+ },
+ "te_jmap_pick_leading_parties_desc": {
+  "en": "Color each country by its strongest [concept_party], the one whose [Concept('concept_interest_group', '$concept_interest_groups|q$')] together have the most [concept_clout]. A country without elections, or without parties, is pale.",
+  "ko": "각 국가를 가장 강한 [concept_party]의 색으로 칠합니다. 소속 [Concept('concept_interest_group', '$concept_interest_groups|q$')]의 [concept_clout]을 합쳐 가장 큰 정당입니다. 선거나 정당이 없는 국가는 옅게 표시됩니다."
  },
  "te_jmap_pick_life_expectancy_desc": {
   "en": "Color each state by its life expectancy at birth in the last census, in years.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_e0_lo')|0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_e0_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_life_expectancy_colors', 'te_jmap_color_in_force' )]",
@@ -15387,6 +15599,10 @@
   "en": "Color each state where an organization under $te_pa_system_name$ keeps a local in its own country: the Union red, a Reform league teal, whichever local is the stronger. The color is pale at strength 5 and full at 100. Stripes in the other color mark a state with both. A local's Militant stage isn't shown.",
   "ko": "$te_pa_system_name$의 조직이 자국에 지부를 둔 각 주를 칠합니다. 노동조합은 빨간색, 개혁 연맹은 청록색이며, 지부가 더 강한 쪽의 색입니다. 색은 장악력 5에서 옅고 100에서 가장 짙습니다. 다른 색의 줄무늬는 둘 다 있는 주를 뜻합니다. 지부의 투쟁 단계는 표시되지 않습니다."
  },
+ "te_jmap_pick_organizations_desc": {
+  "en": "Color one organization. Its members are deep green, subjects that came in with a member pale green, and the country it acts against red. Amber stripes mark a country it is voting to admit, to expel or to act against. The map button on an organization's page in the Organizations window chooses it. This button is unavailable until one is chosen.",
+  "ko": "기구 하나를 색칠합니다. 회원국은 진한 녹색, 회원국과 함께 들어온 종속국은 옅은 녹색, 기구가 조치를 취하는 대상국은 빨간색입니다. 호박색 줄무늬는 가입, 제명 또는 제재를 표결 중인 국가를 표시합니다. 기구 창의 기구 페이지에 있는 지도 버튼으로 선택합니다. 선택하기 전까지 이 버튼은 사용할 수 없습니다."
+ },
  "te_jmap_pick_ownership_desc": {
   "en": "Color each state by who holds most of its capital, the levels of the buildings that earn for an owner: private owners gold, their own workers green, the state red. The color is full where one holds them all and pale at 40%. Subsistence farms, government buildings and the ownership buildings (financial districts, manor houses, company headquarters) are left out. Counted once a year.",
   "ko": "각 주를 자본, 즉 소유주에게 수익을 주는 건물의 레벨을 가장 많이 보유한 주체로 칠합니다. 민간 소유주는 금색, 자체 노동자는 초록색, 국가는 빨간색입니다. 한 주체가 전부 보유하면 색이 가장 짙고 40%에서는 옅습니다. 자경 농장, 정부 건물, 소유권 건물(금융가, 저택, 기업 본사)은 제외합니다. 1년에 한 번 집계합니다."
@@ -15422,6 +15638,10 @@
  "te_jmap_pick_radicals_loyalists_desc": {
   "en": "Color each state by the share of its people who are [Concept('concept_loyalist', 'loyalists')] less the share who are [Concept('concept_radical', 'radicals')], read as the game runs. Radicals drive turmoil. Loyalists hold a state steady. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]",
   "ko": "각 주를 주민 중 [Concept('concept_loyalist', '충성파')] 비율에서 [Concept('concept_radical', '급진파')] 비율을 뺀 값으로 칠하며, 게임이 진행되는 대로 읽습니다. 급진파는 갈등을 키우고 충성파는 주를 안정시킵니다. 중간점은 0입니다. 모든 주가 한쪽에 있으면 중간점의 색은 가장 가까운 주를 나타냅니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]"
+ },
+ "te_jmap_pick_rebellions_desc": {
+  "en": "Color each state in a [concept_te_rebellion] by its [concept_te_reb_ground], pale khaki to dark brown-red, on a fixed scale from 0 to 100. A state without a rebellion is pale.\\nBlue stripes mark a rebellion that another country arms openly. In your own country they mark any help from abroad.",
+  "ko": "[concept_te_rebellion] 중인 각 주를 [concept_te_reb_ground]에 따라 옅은 카키색에서 짙은 적갈색까지 색칠하며, 척도는 0에서 100까지로 고정됩니다. 반란이 없는 주는 옅은 색입니다.\\n파란 줄무늬는 다른 국가가 공개적으로 무장시키는 반란을 표시합니다. 자국에서는 해외의 모든 지원을 표시합니다."
  },
  "te_jmap_pick_refugees_desc": {
   "en": "Color each state by the refugees it took in from abroad less those who fled abroad from it, per 1,000 people at its last yearly census. Hunger, war and unrest drive people out. The midpoint is as many arriving as leaving.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_lo')|1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_hi')|1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_refugees_colors', 'te_jmap_color_in_force_mid' )]",
@@ -15971,6 +16191,102 @@
   "en": "The film stars, singers and athletes who live here are known abroad.",
   "ko": "이곳에 사는 영화 스타, 가수, 운동선수는 해외에도 이름이 알려져 있습니다."
  },
+ "te_lum_trait_astronaut_desc": {
+  "en": "While an astronaut lives in a country, it has #P +3%#! $country_space_race_progress_mult$. This is on top of the [concept_prestige] every pioneer gives.",
+  "ko": "우주비행사가 국가에 거주하는 동안 $country_space_race_progress_mult$이(가) #P +3%#! 늘어납니다. 모든 선구자가 주는 [concept_prestige]에 더해집니다."
+ },
+ "te_lum_trait_athlete_desc": {
+  "en": "While an athlete of note lives in a country, it has #P +1#! $country_legitimacy_base_add$. This is on top of what every [concept_te_luminary] of their kind gives.",
+  "ko": "이름난 운동선수가 국가에 거주하는 동안 $country_legitimacy_base_add$에 #P +1#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지는 것입니다."
+ },
+ "te_lum_trait_aviator_desc": {
+  "en": "While an aviator of note lives in a country, it has #P +5%#! $building_aerospace_industry_throughput_add$. This is on top of what every [concept_te_luminary] of their kind gives.",
+  "ko": "이름난 비행사가 국가에 거주하는 동안 $building_aerospace_industry_throughput_add$에 #P +5%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지는 것입니다."
+ },
+ "te_lum_trait_biologist_desc": {
+  "en": "While a biologist of note lives in a country, it has #P +3%#! $building_group_bg_agriculture_throughput_add$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 생물학자가 국가에 거주하는 동안 $building_group_bg_agriculture_throughput_add$에 #P +3%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_chemist_desc": {
+  "en": "While a chemist of note lives in a country, it has #P +5%#! $building_chemical_plant_throughput_add$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 화학자가 국가에 거주하는 동안 $building_chemical_plant_throughput_add$에 #P +5%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_composer_desc": {
+  "en": "While a composer of note lives in a country, it has #P +2%#! $country_influence_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 작곡가가 국가에 거주하는 동안 $country_influence_mult$에 #P +2%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_engineer_desc": {
+  "en": "While an engineer of note lives in a country, it has #P +2%#! $state_construction_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 공학자가 국가에 거주하는 동안 $state_construction_mult$에 #P +2%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_explorer_desc": {
+  "en": "While an explorer of note lives in a country, it has #P +5%#! $state_colony_growth_speed_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
+  "ko": "이름난 탐험가가 국가에 거주하는 동안 $state_colony_growth_speed_mult$에 #P +5%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지는 것입니다."
+ },
+ "te_lum_trait_filmmaker_desc": {
+  "en": "While a filmmaker of note lives in a country, it has #P +3%#! $country_cultural_pull_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 영화감독가 국가에 거주하는 동안 $country_cultural_pull_mult$에 #P +3%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_filmstar_desc": {
+  "en": "While a film star of note lives in a country, it has #P +5%#! $country_leverage_generation_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
+  "ko": "이름난 영화 스타가 국가에 거주하는 동안 $country_leverage_generation_mult$에 #P +5%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지는 것입니다."
+ },
+ "te_lum_trait_mathematician_desc": {
+  "en": "While a mathematician of note lives in a country, it has #P +3%#! $country_bureaucracy_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 수학자가 국가에 거주하는 동안 $country_bureaucracy_mult$에 #P +3%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_novelist_desc": {
+  "en": "While a novelist of note lives in a country, it has #P +5%#! $country_society_tech_research_speed_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 소설가가 국가에 거주하는 동안 $country_society_tech_research_speed_mult$에 #P +5%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_painter_desc": {
+  "en": "While a painter of note lives in a country, it has #P +2%#! $country_prestige_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 화가가 국가에 거주하는 동안 $country_prestige_mult$에 #P +2%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_physician_desc": {
+  "en": "While a physician of note lives in a country, it has #P -1%#! $state_mortality_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 의사가 국가에 거주하는 동안 $state_mortality_mult$에 #P -1%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_physicist_desc": {
+  "en": "While a physicist of note lives in a country, it has #P +5%#! $country_production_tech_research_speed_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 물리학자가 국가에 거주하는 동안 $country_production_tech_research_speed_mult$에 #P +5%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_playwright_desc": {
+  "en": "While a playwright of note lives in a country, it has #P -5%#! $state_radicals_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 극작가가 국가에 거주하는 동안 $state_radicals_from_political_movements_mult$에 #P -5%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_poet_desc": {
+  "en": "While a poet of note lives in a country, it has #P +5%#! $state_assimilation_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 시인가 국가에 거주하는 동안 $state_assimilation_mult$에 #P +5%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_sculptor_desc": {
+  "en": "While a sculptor of note lives in a country, it has #P +5%#! $building_tourism_industry_throughput_add$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "ko": "이름난 조각가가 국가에 거주하는 동안 $building_tourism_industry_throughput_add$에 #P +5%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지며, [concept_te_world_prize]을 받으면 두 배가 됩니다."
+ },
+ "te_lum_trait_singer_desc": {
+  "en": "While a singer of note lives in a country, it has #P +5%#! $state_loyalists_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
+  "ko": "이름난 가수가 국가에 거주하는 동안 $state_loyalists_from_political_movements_mult$에 #P +5%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지는 것입니다."
+ },
+ "te_neutrality": {
+  "en": "Neutrality",
+  "ko": "중립"
+ },
+ "te_neutrality_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will join no alliance against [TARGET_COUNTRY.GetNameNoFormatting] or anyone else",
+  "ko": "[SOURCE_COUNTRY.GetNameNoFormatting](은)는 [TARGET_COUNTRY.GetNameNoFormatting](이)나 다른 누구를 겨냥한 동맹에도 가입하지 않음"
+ },
+ "te_neutrality_desc": {
+  "en": "A promise to stand between the powers and with none of them. The country keeps its army and its trade, and gives up its allies.",
+  "ko": "강대국들 사이에 서되 누구의 편에도 서지 않겠다는 약속. 국가는 군대와 무역을 유지하는 대신 동맹국을 포기합니다."
+ },
+ "te_neutrality_effects_desc": {
+  "en": "• $te_neutrality_tt$\\n• It can still have a [concept_defensive_pact] with the target country, unless it has promised neutrality to someone else too. Anyone can guarantee its independence.\\n• Demanded in a war, it ends the alliances and [Concept('concept_defensive_pact','$concept_defensive_pacts|q$')] it rules out, and the source country's seats in organizations for defense.\\n• Breaking the treaty within its [concept_binding_period] costs the source country 10 to 50 relations and 5 to 20 [concept_infamy], more the longer it had left.",
+  "ko": "• $te_neutrality_tt$\\n• 다른 국가에도 중립을 약속하지 않았다면 대상국과는 여전히 [concept_defensive_pact]을 맺을 수 있습니다. 누구든 그 독립을 보장할 수 있습니다.\\n• 전쟁에서 요구하면, 금지되는 동맹과 [Concept('concept_defensive_pact','$concept_defensive_pacts|q$')]이 끝나고 원천국의 방위 기구 의석도 사라집니다.\\n• [concept_binding_period] 안에 조약을 파기하면 원천국은 관계 10~50 하락과 [concept_infamy] 5~20의 대가를 치르며, 남은 기간이 길수록 더 큽니다."
+ },
+ "te_neutrality_tt": {
+  "en": "The source country can't be in an alliance, a [concept_defensive_pact] or an organization for defense while the treaty stands",
+  "ko": "조약이 유지되는 동안 원천국은 동맹, [concept_defensive_pact], 방위 기구에 속할 수 없음"
+ },
  "te_nz_boycott": {
   "en": "Foreign Boycott",
   "ko": "외국의 불매 운동"
@@ -15982,6 +16298,10 @@
  "te_nz_boycott_kept_desc": {
   "en": "Our diplomats are asking other governments not to buy from a country that took our investors' property.",
   "ko": "우리 외교관들이 우리 투자자의 재산을 빼앗은 나라에서 물건을 사지 말라고 다른 정부들에 요청하고 있습니다."
+ },
+ "te_nz_button_price_desc": {
+  "en": "We pay foreign owners outside our [concept_power_bloc] what their buildings would cost to build now, leaving out $construction_cost_scaling$.",
+  "ko": "우리 [concept_power_bloc] 밖의 외국 소유주에게 $construction_cost_scaling$를 제외하고 지금 그 건물을 짓는 데 드는 비용을 지급합니다."
  },
  "te_nz_investor_distrust_desc": {
   "en": "Lenders abroad remember that our government took foreign property.",
@@ -15995,6 +16315,10 @@
   "en": "How strongly we want it back",
   "ko": "우리가 그것을 되찾기를 얼마나 강하게 원하는지"
  },
+ "te_occ_cooperates_modifier_desc": {
+  "en": "The government carries out what the occupier asks, and its opponents say so in public.",
+  "ko": "정부가 점령국의 요구를 이행하며, 반대 세력은 이를 공공연히 말합니다."
+ },
  "te_occ_duty_modifier_desc": {
   "en": "Our officers and officials are running another country.",
   "ko": "우리 장교와 관리들이 다른 나라를 운영하고 있습니다."
@@ -16002,6 +16326,10 @@
  "te_occ_land_bar_desc": {
   "en": "How far our people accept the new order",
   "ko": "우리 국민이 새로운 질서를 받아들이는 정도"
+ },
+ "te_occ_obstructs_modifier_desc": {
+  "en": "The government loses the occupier's papers and forgets its orders, and people think better of it.",
+  "ko": "정부가 점령국의 서류를 잃어버리고 명령을 잊어버리며, 국민은 이를 좋게 봅니다."
  },
  "te_occ_occupied_modifier_desc": {
   "en": "A foreign army is in the country, and its commander has the last word on foreign affairs.",
@@ -16359,6 +16687,22 @@
   "en": "Party commissars in every unit school the troops, and through them their families, in loyalty to the government. Scales with the share of your regular battalions trained under $pm_political_commissars$.",
   "ko": "모든 부대의 당 위원들이 병사와, 병사를 통해 그 가족에게 정부에 대한 충성을 가르칩니다. $pm_political_commissars$에서 훈련한 정규군 대대의 비율에 비례합니다."
  },
+ "te_pop_intro": {
+  "en": "Choose how we hear of each of these. With a notification or nothing, the event takes its usual course, and the same actions stay open to us in the panels and menus.",
+  "ko": "각각의 소식을 어떻게 받을지 고르십시오. 알림을 선택하거나 아무것도 받지 않으면 사건은 평소대로 진행되며, 패널과 메뉴에서 같은 행동을 계속 할 수 있습니다."
+ },
+ "te_pop_none": {
+  "en": "Nothing",
+  "ko": "없음"
+ },
+ "te_pop_notice": {
+  "en": "Notification",
+  "ko": "알림"
+ },
+ "te_pop_title": {
+  "en": "Popups",
+  "ko": "팝업"
+ },
  "te_prc_ceilings_modifier_desc": {
   "en": "The government has set the highest price that common goods may be sold for.",
   "ko": "정부가 생활필수품을 팔 수 있는 최고 가격을 정했습니다."
@@ -16404,8 +16748,8 @@
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 전쟁을 위해 무기와 자금을 보내고 있습니다."
  },
  "te_px_arms_action_desc": {
-  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. Everyone can see who is sending them. A country can arm only one other country at a time.",
-  "ko": "전쟁에 참여하지 않고 전쟁 중인 국가를 무장시킵니다. 전쟁이 이어지는 동안 지원받는 국가의 육군은 외국산 무기로 싸우고, 그 [concept_treasury]는 매달 우리 국고에서 자금을 받습니다. 누가 지원하는지는 모두가 볼 수 있습니다. 한 국가는 한 번에 다른 한 국가만 무장시킬 수 있습니다."
+  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ko": "전쟁에 참여하지 않고 전쟁 중인 국가를 무장시킵니다. 전쟁이 이어지는 동안 지원받는 국가의 육군은 외국산 무기로 싸우고, 그 [concept_treasury]는 매달 우리 국고에서 자금을 받습니다. 그 국가가 점령당한 경우, 무기는 그곳의 [concept_te_resistance]도 높입니다. 누가 지원하는지는 모두가 볼 수 있습니다. 한 국가는 한 번에 다른 한 국가 또는 [concept_te_rebellion]만 무장시킬 수 있습니다."
  },
  "te_px_arms_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] sends arms to [TARGET_COUNTRY.GetName]",
@@ -16426,6 +16770,54 @@
  "te_px_foreign_arms_modifier_desc": {
   "en": "Countries outside our war are sending us weapons, ammunition and instructors.",
   "ko": "우리 전쟁 밖의 국가들이 무기와 탄약, 교관을 보내고 있습니다."
+ },
+ "te_px_offer_action_desc": {
+  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ko": "전쟁에 참여하지 않고 전쟁 중인 국가에 무기 지원을 제안합니다. 상대가 수락하면 전쟁이 이어지는 동안 그 육군은 외국산 무기로 싸우고, 그 [concept_treasury]는 매달 우리 국고에서 자금을 받습니다. 그 국가가 점령당한 경우, 무기는 그곳의 [concept_te_resistance]도 높입니다. 누가 지원하는지는 모두가 볼 수 있습니다. 한 국가는 한 번에 다른 한 국가 또는 [concept_te_rebellion]만 무장시킬 수 있습니다."
+ },
+ "te_px_offer_action_effect_desc_first": {
+  "en": "We offer arms to [TARGET_COUNTRY.GetName]",
+  "ko": "우리가 [TARGET_COUNTRY.GetName]에 무기 지원을 제안함"
+ },
+ "te_px_offer_action_effect_desc_global": {
+  "en": "Offers arms to a country at war",
+  "ko": "전쟁 중인 국가에 무기 지원을 제안함"
+ },
+ "te_px_offer_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] offers arms to [TARGET_COUNTRY.GetName]",
+  "ko": "[COUNTRY.GetName] 정부가 [TARGET_COUNTRY.GetName]에 무기 지원을 제안함"
+ },
+ "te_px_rebels_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in our country.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리나라 반군에 대한 무장 지원을 중단했습니다."
+ },
+ "te_px_rebels_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in our country.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리나라 반군에게 무기와 자금을 보내고 있습니다."
+ },
+ "te_px_rebels_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 반군에 대한 무장 지원을 중단했습니다."
+ },
+ "te_px_rebels_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 반군에게 무기와 자금을 보내고 있습니다."
+ },
+ "te_px_rebels_action_desc": {
+  "en": "Arm a [concept_te_rebellion] in another country. If the country has two, the arms go to the one that holds more ground. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ko": "다른 국가의 [concept_te_rebellion]을 무장시킵니다. 그 국가에 반란이 두 건이면 장악 지역이 더 넓은 쪽에 무기가 갑니다. 누가 지원하는지는 모두가 볼 수 있습니다. 한 국가는 한 번에 다른 한 국가 또는 [concept_te_rebellion]만 무장시킬 수 있습니다."
+ },
+ "te_px_rebels_action_effect_desc_first": {
+  "en": "[COUNTRY.GetAdjectiveNoFlag] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "ko": "[COUNTRY.GetAdjectiveNoFlag] 정부가 [TARGET_COUNTRY.GetName]의 반군을 무장시킴"
+ },
+ "te_px_rebels_action_effect_desc_global": {
+  "en": "Arms rebels in another country",
+  "ko": "다른 국가의 반군을 무장시킴"
+ },
+ "te_px_rebels_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "ko": "[COUNTRY.GetName] 정부가 [TARGET_COUNTRY.GetName]의 반군을 무장시킴"
  },
  "te_px_yielded_modifier_desc": {
   "en": "We stopped arming a country at war because its enemy told us to.",
@@ -16476,8 +16868,8 @@
   "ko": "정부가 국법을 거부한 지역 블록에 법을 집행하고 있습니다. 주 방위대가 강한 블록을 상대할수록 비용이 큽니다."
  },
  "te_rb_entitled_caucus_desc": {
-  "en": "An Entitled regional bloc's members in the legislature vote down the government's reforms. The stronger its Caucus, the harder a reform is to pass.",
-  "ko": "기득권화된 지역 블록 소속 의원들이 정부의 개혁에 반대표를 던집니다. 의원단이 강할수록 개혁을 통과시키기 어렵습니다."
+  "en": "A regional bloc's members in the legislature vote down the government's reforms. The stronger its Caucus and the higher its Entitlement, the harder a reform is to pass.",
+  "ko": "의회에 있는 지역 블록 소속 의원들이 정부의 개혁에 반대표를 던집니다. 의원단이 강하고 기득권 의식이 높을수록 개혁을 통과시키기 어렵습니다."
  },
  "te_rb_fiscal_compact_desc": {
   "en": "This state's regional bloc has a fiscal compact with the capital, and the region keeps part of its taxes.",
@@ -17030,6 +17422,54 @@
  "te_spr_went_over_desc": {
   "en": "We had declared ourselves non-aligned, and we gave it up.",
   "ko": "우리는 비동맹을 선언했다가 포기했습니다."
+ },
+ "te_stationed_forces": {
+  "en": "Stationed Forces",
+  "ko": "주둔군"
+ },
+ "te_stationed_forces_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] keeps soldiers in [TARGET_COUNTRY.GetNameNoFormatting] and defends it as a fellow member",
+  "ko": "[SOURCE_COUNTRY.GetNameNoFormatting](이)가 [TARGET_COUNTRY.GetNameNoFormatting]에 군인을 주둔시키며 동료 회원국으로서 방어함"
+ },
+ "te_stationed_forces_desc": {
+  "en": "Our garrison abroad is small, but whoever attacks there attacks us too.",
+  "ko": "우리의 해외 주둔군은 작지만, 그곳을 공격하는 자는 우리도 공격하는 것입니다."
+ },
+ "te_stationed_forces_effects_desc": {
+  "en": "• The same as $guarantee_independence$, for 80% less [concept_influence].\\n• Between countries of the same [concept_rank] too.\\n• Only between two members of a defense organization. It ends if either leaves.",
+  "ko": "• $guarantee_independence$과 같으나 [concept_influence]이 80% 적게 듦.\\n• 같은 [concept_rank]의 국가 사이에도 가능.\\n• 방위 기구의 두 회원국 사이에서만 가능. 한쪽이 탈퇴하면 종료됨."
+ },
+ "te_status_of_forces": {
+  "en": "Status of Forces Agreement",
+  "ko": "주둔군 지위 협정"
+ },
+ "te_status_of_forces_article_short_desc": {
+  "en": "[TARGET_COUNTRY.GetNameNoFormatting] can march $concept_armies$ through [SOURCE_COUNTRY.GetNameNoFormatting] as a fellow member",
+  "ko": "[TARGET_COUNTRY.GetNameNoFormatting](이)가 동료 회원국으로서 [SOURCE_COUNTRY.GetNameNoFormatting]을(를) 지나 $concept_armies$을 행군시킬 수 있음"
+ },
+ "te_status_of_forces_desc": {
+  "en": "Settled terms for an ally's soldiers on our soil: where they may go, and whose courts they answer to.",
+  "ko": "우리 땅에 있는 동맹군 병사에 관해 정해 둔 조건: 어디에 갈 수 있고, 누구의 법정에 서는가."
+ },
+ "te_status_of_forces_effects_desc": {
+  "en": "• The same as $military_access$, for less than half the [concept_influence].\\n• Only between two members of a defense organization. It ends if either leaves.",
+  "ko": "• $military_access$과 같으나 [concept_influence]이 절반 미만으로 듦.\\n• 방위 기구의 두 회원국 사이에서만 가능. 한쪽이 탈퇴하면 종료됨."
+ },
+ "te_support_for_entry": {
+  "en": "Support for Entry",
+  "ko": "가입 지지"
+ },
+ "te_support_for_entry_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will vote for the entry of [TARGET_COUNTRY.GetNameNoFormatting] into its organizations",
+  "ko": "[SOURCE_COUNTRY.GetNameNoFormatting](이)가 [TARGET_COUNTRY.GetNameNoFormatting]의 자국 소속 기구 가입에 찬성표를 던짐"
+ },
+ "te_support_for_entry_desc": {
+  "en": "A promise to back a country that wants to join an international organization. A member can sell its support or give it to a friend, and the votes needed to get in can be gathered before the country asks.",
+  "ko": "국제 기구에 가입하려는 국가를 지지하겠다는 약속입니다. 회원국은 지지를 팔거나 우방에게 줄 수 있으며, 해당 국가는 가입을 신청하기 전에 필요한 표를 모을 수 있습니다."
+ },
+ "te_support_for_entry_effects_desc": {
+  "en": "• $te_support_for_entry_tt$\\n• Improves relations over time (at most +20).\\n• Ends once the target country sits in every organization where the source country could vote for it, or if the two go to war.",
+  "ko": "• $te_support_for_entry_tt$\\n• 시간이 지나면서 관계가 개선됩니다(최대 +20).\\n• 제공국이 찬성표를 던질 수 있는 모든 기구에 대상국이 가입하거나 두 국가가 전쟁을 벌이면 종료됩니다."
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",
