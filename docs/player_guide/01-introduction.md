@@ -20,7 +20,9 @@ tabs hold the mod's tabs in the Budget, Market, Population, Society, Diplomacy,
 Military and Politics panels, the same as there, so every system is in one place. Full Screen, at
 the window's top right, spreads it across the screen, each tab in columns; Side Panel, at its top
 left there, brings it back to the width of the other panels. The tab you chose
-stays chosen when you switch. Map Room, beside it, opens the Map Room (below).
+stays chosen when you switch. Map Room, beside it, opens the Map Room (below). Popups, next to that,
+sets whether two events, Whose War Is It? and The Rising, come as a popup, as a
+notification or not at all.
 
 Each system has a Help page that explains how it works, with a heading for
 each topic. The "?" opens it: at the right of the tab's header, and at the top
@@ -46,7 +48,7 @@ while its game rule is on; a group with none of its maps to show is hidden.
 | Classes | Every pop type, from Aristocrats to Soldiers and the mod's Spacers |
 | Economy | GDP, GDP per Capita, Unemployment, Vacant Jobs, Gini Coefficient, Dynastic Wealth, Ownership, Company HQs, Investment, Trade Capacity, Infrastructure, Market Access, Concessions, Firm Holdings, Leading Firms, Power Grids, Grid Flows |
 | Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Locals by Stage, Illicit Activity, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
-| Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Agent Networks |
+| Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Agent Networks, Resistance, Rebellions, Garrisons |
 | Climate | Base Comfort, Current Comfort, Comfort Change, Building Harshness, Farming Harshness, Farming Change, Extreme Heat, Emissions |
 | Land and Environment | Tourism Appeal, Pollution, Ocean Basins, Grandeur |
 
@@ -169,6 +171,9 @@ Underground orange and Armed red.
 Illicit Activity colors each state a criminal network works by the strength of
 its rackets, striped orange where a task force has located it. It never shows
 the officials a network has bought.
+Resistance colors each occupied state by its Resistance, striped where foreign
+arms have reached it, Rebellions each rebel state by its Ground Held, and
+Garrisons each state that needs one by how much of it stands.
 Refugees, under the Full census, shows where people fled abroad last year in
 rust and where they were taken in in blue. The Skills maps show each state's
 level in one of the census's six skills, to compare states for a university or
@@ -346,7 +351,7 @@ theme or the year.
 
 ### Game rules
 
-The mod adds thirty-one game rules to the game setup screen. Each one turns a
+The mod adds thirty-two game rules to the game setup screen. Each one turns a
 system on or off, and a few offer a reduced version of the system. You choose
 them when you start a campaign, and outside Ironman you can change them later.
 
@@ -401,6 +406,7 @@ turn a default system off.
 | Small-Economy Construction | Full Cost for Every Country | Experimental. Construction and construction maintenance cost a small economy less, rising to the full price at a GDP of 10 million. *Half the Cost*, *A Fifth of the Cost* and *A Tenth of the Cost for Small Economies* set the price with almost no GDP. Switched in a running game, on, off or to another strength, it reaches each country within a year. | [Economy and construction](03-economy.md) |
 | Private Actors | Private Actors Enabled | Every company becomes a firm with an aim of its own: each year it reads its markets, the laws and its workers, picks one of eight goals and keeps Funds, Connections and Standing. You are told when one of your firms starts failing or reaches Market Power 40, see them put money behind their side of your laws and into research, pay for their workers' welfare or break their strikes, open concessions abroad that can win you an interest in a region, and answer the petitions they bring, a failing firm's plea for rescue and a call to protect a concession abroad among them; a firm you order out of a concession may defy you or turn to another power. AI countries' firms play the same way. Switched off in a running game, the firms stop, and pick up where they were when it is switched back on. | [Private actors](03-economy.md#private-actors) |
 | Cultural Friction | Cultural Friction Enabled | A yearly measure of how strongly your primary cultures resent newcomers unlike them. It raises support for the cultural majority and fascist movements and the militancy of their organizations, and can bring on the nativist backlash event. A radical mood and hard times raise that support too. *Disabled*: none of it. Turned off in a running game, it ends within a year. | [Social movements](07-social-movements.md#cultural-friction) |
+| Rebellions and Proxy Warfare | Rebellions Enabled | Rebellions by angry movements, garrisons for conquered and rebellious land, Resistance in occupied states, and arms for wars and rebellions you stay out of. *Disabled*: none of it. Turned off in a running game, it ends within a month, and garrisons already built stay until you take them down. | [Government, laws and characters](06-politics.md#rebellions), [Military and war](13-military.md#arming-other-countries-wars) |
 | Luminaries | Luminaries Enabled | Named scientists, artists, stars and pioneers who help the country they live in and can move abroad. *Disabled*: none appear. Turned off in a running game, those who exist return to private life within a month. | [Cultural hegemony and covert warfare](11-influence.md#luminaries) |
 | Batched Private Investment | Batched Investment Enabled | A late-game speed measure. *Enabled*: once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once. *Disabled*: one level at a time, as in the base game, and each late-game week takes longer to work out. Switched in a running game, it applies at once. | [Economy and construction](03-economy.md#excess-private-construction) |
 | Global Commons | Enabled | *Enabled*: seabed licenses that cap the Deep-Sea Mine, which only governments build, the Law of the Sea's seabed terms at the UN, Antarctic research stations and the Antarctic Treaty. *Disabled*: the Deep-Sea Mine has no cap, and private investors build it too. | [The extended timeline](02-timeline.md#seabed-licenses) |
@@ -561,14 +567,14 @@ The chapters follow the game's own areas rather than the order systems appear.
 | [Economy and construction](03-economy.md) | The construction market, construction costs, living-standard expectations, transport goods, the Strategic Reserve and wartime demand for munitions. |
 | [Banking and monetary policy](04-banking.md) | The banking cycle, crashes and contagion, the policy rate, inflation, exchange rates and international monetary arrangements. |
 | [Taxation (experimental)](05-tax-code.md) | The Legislated Tax Code rule: the Light Tax Code's rates within your taxation law; drafting tax bills, winning interest groups over, promises, passed bills and legislated customs. |
-| [Government, laws and characters](06-politics.md) | New laws and law groups, ministries, political movements and parties, elections, heir education, custom religions and state collapse. |
+| [Government, laws and characters](06-politics.md) | New laws and law groups, ministries, political movements and parties, rebellions and garrisons, elections, heir education, custom religions and state collapse. |
 | [Social movements](07-social-movements.md) | The movement journal entries, from civil rights to post-scarcity, and the movements carried by events. |
 | [States and population](08-states.md) | Migration crowding, dynamic homelands, cultural acceptance, culture merges, tourism, world city rankings and internal resettlement. |
 | [Diplomacy](09-diplomacy.md) | New treaty articles, diplomatic play escalation, irredentism and reunification, power blocs and formable countries. |
 | [The United Nations](10-united-nations.md) | Founding the UN, its authority, the Security Council, votes, resolutions, conventions and missions. |
 | [Cultural hegemony and covert warfare](11-influence.md) | Soft power and intelligence operations. |
 | [Colonial empires and decolonization](12-decolonization.md) | Colonial stability, independence and what follows it. |
-| [Military and war](13-military.md) | Combined arms, new units and ships, military bases and the World War journal entry. |
+| [Military and war](13-military.md) | Combined arms, new units and ships, military bases, arms for other countries' wars, resistance under occupation and the World War journal entry. |
 | [Nuclear weapons](14-nuclear.md) | Building a bomb, doctrine and posture, crises, strikes, the nuclear taboo and disarmament. |
 | [Climate and pollution](15-climate.md) | Emissions, warming, climate policy and state pollution. |
 | [The space race](16-space.md) | The milestones from suborbital flight to colonizing the solar system. |
