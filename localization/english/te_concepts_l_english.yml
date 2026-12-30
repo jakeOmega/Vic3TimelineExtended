@@ -4028,6 +4028,7 @@
  te_io_forsaken:0 "Refused a Defense Call"
  te_io_gain:0 " Strength: [ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%."
  te_io_hold:0 "\nIts founding members stay until [ScriptContainer.GetVariableValue('te_io_hy')|0]. Players may leave sooner."
+ te_io_kinds:0 "[ScriptContainer.GetCustom('te_io_kind_1_t')][ScriptContainer.GetCustom('te_io_kind_2_t')][ScriptContainer.GetCustom('te_io_kind_3_t')][ScriptContainer.GetCustom('te_io_kind_4_t')]"
  te_io_none:0 "There are none yet."
  te_io_people:0 "$te_io_culture$ Peoples"
  te_io_soon:0 "The first organizations can be founded from next month."
