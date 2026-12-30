@@ -754,6 +754,9 @@ te_reb_beaten = {
 
 # $WHY$: 1 beaten, 2 its people went home, 3 its movement is gone. Scope: seat.
 te_reb_ends = {
+	# the end's own line (te_reb_clear) follows; an end with no line before it was a civil war,
+	# a lost seat or the switch going off
+	debug_log = "TE_REB why=$WHY$ (1 beaten, 2 went home, 3 its movement is gone) state=[THIS.GetState.GetName] held=[THIS.GetState.MakeScope.Var('te_reb_held').GetValue|1] months=[THIS.GetState.MakeScope.Var('te_reb_months').GetValue|0]"
 	owner = {
 		save_scope_value_as = { name = te_reb_why value = $WHY$ }
 		trigger_event = { id = te_reb.8 }
