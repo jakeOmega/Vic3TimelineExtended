@@ -1,8 +1,9 @@
 ﻿# =================================================================
 # Vanilla's four articles that fellow members have a version of their own for
-# (133_members_deals.txt), copied whole from the 1.15 game, with two changes in each: it isn't
-# offered while the source already grants the target the members' version (visible), and it
-# ends if both ever stand (the last requirement_to_maintain). A second `visible` can't be
+# (133_members_deals.txt), copied whole from the 1.15 game, with three changes in each: it isn't
+# offered while the source already grants the target the members' version (visible), it can't share a
+# draft with it (mutual_exclusions, which the game asks only of the article being added, so both
+# must name each other), and it ends if both ever stand (the last requirement_to_maintain). A second `visible` can't be
 # INJECTed, so these are REPLACEs. After a patch, copy vanilla's again: vanilla_override_audit
 # names what the copies lack, and test_neutrality_and_members_deals.py what else differs.
 # =================================================================
@@ -30,6 +31,10 @@ REPLACE:trade_privilege = {
 
 	maintenance_paid_by = target_country
 	usage_limit = once_per_side
+
+	mutual_exclusions = {
+		te_favored_nation
+	}
 
 	unlocked_by_technologies = {
 		international_relations
@@ -513,6 +518,10 @@ REPLACE:foreign_investment_rights = {
 
 	maintenance_paid_by = target_country
 	usage_limit = once_per_side
+
+	mutual_exclusions = {
+		te_freedom_of_establishment
+	}
 
 	unlocked_by_technologies = {
 		stock_exchange
@@ -1111,6 +1120,10 @@ REPLACE:military_access = {
 	maintenance_paid_by = target_country
 	usage_limit = once_per_side
 
+	mutual_exclusions = {
+		te_status_of_forces
+	}
+
 	unlocked_by_technologies = {
 		international_relations
 	}
@@ -1445,6 +1458,7 @@ REPLACE:guarantee_independence = {
 		defensive_pact
 		establish_protectorate
 		establish_tributary
+		te_stationed_forces
 	}
 
 	unlocked_by_technologies = {
