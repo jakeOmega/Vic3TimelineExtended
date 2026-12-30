@@ -4212,6 +4212,13 @@ BUILDINGS = {
 			force_resource_discovery = building_gold_field
 			force_resource_depletion = building_gold_field
 			force_resource_depletion = building_gold_field
+			while = {
+				count = 9
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 7 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
@@ -13465,6 +13472,13 @@ BUILDINGS = {
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
+			while = {
+				count = 24
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 7 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
@@ -22913,6 +22927,13 @@ BUILDINGS = {
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
+			while = {
+				count = 9
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 8 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
@@ -25969,6 +25990,13 @@ BUILDINGS = {
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
+			while = {
+				count = 24
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 7 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
@@ -31036,6 +31064,13 @@ BUILDINGS = {
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
+			while = {
+				count = 4
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 8 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {

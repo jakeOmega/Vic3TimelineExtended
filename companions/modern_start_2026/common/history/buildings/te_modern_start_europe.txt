@@ -454,6 +454,13 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
+			while = {
+				count = 9
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 7 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_cotton_plantation"
 				add_ownership = {
@@ -9912,6 +9919,13 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
+			while = {
+				count = 9
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 7 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
@@ -11232,6 +11246,13 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
+			while = {
+				count = 47
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 11 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
@@ -12036,6 +12057,13 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
+			while = {
+				count = 29
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 7 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
@@ -14576,6 +14604,13 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
+			while = {
+				count = 29
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 7 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
@@ -22094,6 +22129,13 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
+			while = {
+				count = 8
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 10 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
@@ -40740,6 +40782,13 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
+			while = {
+				count = 39
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 8 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
@@ -42760,6 +42809,13 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
+			while = {
+				count = 29
+				if = {
+					limit = { state_region = { remaining_undepleted = { type = building_oil_rig amount >= 7 } } }
+					force_resource_depletion = building_oil_rig
+				}
+			}
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {

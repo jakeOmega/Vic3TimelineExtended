@@ -35,6 +35,22 @@ te_modern_start_opening = {
 		}
 		if = {
 			limit = {
+				s:STATE_ELBE = {
+					remaining_undepleted = { type = building_oil_rig amount >= 1 }
+					NOT = { remaining_undepleted = { type = building_oil_rig amount >= 7 } }
+				}
+				s:STATE_FRIESLAND = {
+					remaining_undepleted = { type = building_oil_rig amount >= 1 }
+					NOT = { remaining_undepleted = { type = building_oil_rig amount >= 7 } }
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_old_fields date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_old_fields (the oil fields of Elbe and Friesland should have room for 2 to 6 rigs each, not the 60 of 1836: force_resource_depletion in history/buildings did too little or too much)"
+		}
+		if = {
+			limit = {
 				exists = c:TWN
 				exists = c:SDS
 				exists = c:RSF
