@@ -477,12 +477,12 @@ types te_aw_widget_types
 				blockoverride "third_line" {
 					te_banking_ov_word = {
 						position = { 78 46 }
-						visible = "[And( GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_forming_now'), '(CFixedPoint)0.05' ) )]"
+						visible = "[And( GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_forming_shown'), '(CFixedPoint)0.05' ) )]"
 						text = "te_aw_ov_wings_forming"
 					}
 					te_banking_ov_word = {
 						position = { 78 46 }
-						visible = "[And( GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_forming_now'), '(CFixedPoint)0.05' ) ) )]"
+						visible = "[And( GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_forming_shown'), '(CFixedPoint)0.05' ) ) )]"
 						text = "te_aw_ov_wings_full"
 					}
 					te_banking_ov_word = {
