@@ -276,4 +276,6 @@ te_io_mod_rce3 = {
 te_io_rc_relief = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_mortality_mult = -0.3
+	# Causes of Death: counted under infection and hunger, as other aid is (DEATH_CAUSE_TAGS)
+	state_death_cause_inf_mult = -0.3
 }
