@@ -593,7 +593,7 @@ belligerents at once: countries that fight your rival or an opposed ideology and
 are on terms with you, the largest economies first. The Industrialists approve.
 
 - Small arms, ammunition, artillery, tanks and aeroplanes leave your market for
-theirs. A country gets up to a third of what its market uses of each, and you
+theirs. A country gets about a third of what its market uses of each at most, and you
 part with at most a fifth of what yours makes. The amounts change with the war,
 a month at a time.
 - You pay for the goods at home and the country you help gets them free, up to 1%

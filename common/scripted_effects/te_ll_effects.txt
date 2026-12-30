@@ -184,6 +184,20 @@ te_sh_want = {
 				}
 			}
 			multiply = var:te_sh_part
+		}
+	}
+	# A small army still gets the least a treaty moves, where its share comes to half of that
+	if = {
+		limit = {
+			var:te_sh_want_$GOOD$ < te_sh_least
+			var:te_sh_want_$GOOD$ >= te_sh_half_least
+		}
+		set_variable = { name = te_sh_want_$GOOD$ value = te_sh_least }
+	}
+	set_variable = {
+		name = te_sh_want_$GOOD$
+		value = {
+			value = var:te_sh_want_$GOOD$
 			max = {
 				value = var:te_sh_now
 				scope:te_sh_c = {
@@ -321,7 +335,7 @@ te_sh_hand_back = {
 			multiply = -1
 		}
 		scope:te_sh_c = { add_treasury = scope:te_sh_d.var:te_sh_due }
-		debug_log = "TE_SH handed back [THIS.Var('te_sh_due').GetValue|0] from [THIS.GetCountry.GetTagName] to [SCOPE.sCountry('te_sh_c').GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SH handed back [THIS.Var('te_sh_due').GetValue|0] from [THIS.GetCountry.GetTagName] to [SCOPE.sCountry('te_sh_c').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 
@@ -370,7 +384,7 @@ te_sh_good = {
 }
 
 # The one place that makes a goods treaty. The variable lets te_arms_shipment be drafted. can_create_treaty asks about the
-# mark alone: it takes no goods input, so te_sh_could_ship and te_sh_good ask goods_transfer's conditions, and te_sh_want
+# mark alone, with a binding period, without which it is never true: it takes no goods input, so te_sh_could_ship and te_sh_good ask goods_transfer's conditions, and te_sh_want
 # keeps to the markets' caps, which create_treaty doesn't. Its quantity takes a variable. Scope: scope:te_sh_d; scope:te_sh_c.
 te_sh_sign = {
 	set_variable = { name = te_sh_sending value = scope:te_sh_c }
@@ -380,6 +394,7 @@ te_sh_sign = {
 				first_country = scope:te_sh_d
 				second_country = scope:te_sh_c
 				is_draft = no
+				binding_period = { months = 1 }
 				articles_to_create = {
 					{
 						article = te_arms_shipment
@@ -412,7 +427,10 @@ te_sh_sign = {
 			}
 		}
 		set_variable = te_sh_signed
-		debug_log = "TE_SH signed $GOOD$ [THIS.Var('te_sh_order').GetValue|0] (was [THIS.Var('te_sh_now').GetValue|0]) from [THIS.GetCountry.GetTagName] to [SCOPE.sCountry('te_sh_c').GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SH signed $GOOD$ [THIS.Var('te_sh_order').GetValue|0] (was [THIS.Var('te_sh_now').GetValue|0]) from [THIS.GetCountry.GetTagName] to [SCOPE.sCountry('te_sh_c').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SH refused by the engine $GOOD$ from [THIS.GetCountry.GetTagName] to [SCOPE.sCountry('te_sh_c').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	remove_variable = te_sh_sending
 }
@@ -543,6 +561,7 @@ te_ll_sign = {
 				first_country = scope:te_ll_donor
 				second_country = scope:te_ll_client
 				is_draft = no
+				binding_period = { months = 1 }
 				articles_to_create = {
 					{
 						article = te_lend_lease
@@ -569,7 +588,7 @@ te_ll_sign = {
 		scope:te_ll_donor = { te_sh_call = yes }
 	}
 	else = {
-		debug_log = "TE_LL lend-lease refused by the engine donor=[SCOPE.sCountry('te_ll_donor').GetTagName] client=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_LL lend-lease refused by the engine donor=[SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] client=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 

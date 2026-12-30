@@ -15,6 +15,8 @@ te_ll_budget_rate = 0.01
 te_sh_weeks = 4.286
 # The least a treaty moves (goods_transfer's quantity_min_value).
 te_sh_least = 10
+# A share of at least this is sent as the least.
+te_sh_half_least = 5
 # A shipment is replaced once the wanted amount is over this many times its own, or under.
 te_sh_grow = 1.25
 te_sh_shrink = 0.8

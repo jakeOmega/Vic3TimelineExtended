@@ -136,4 +136,8 @@ every_scope_treaty = {
 	}
 	debug_log = "TE_QA_LL a Lend-Lease agreement of ours stands"
 }
+if = {
+	limit = { has_variable = te_px_weight }
+	debug_log = "TE_QA_LL send arms weight=[THIS.Var('te_px_weight').GetValue|2]"
+}
 debug_log = "TE_QA_LL look done"

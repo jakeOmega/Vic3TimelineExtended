@@ -33,6 +33,7 @@ back the 10 influence `goods_transfer` costs, and keeps the AI from leaving it. 
 - **How much.** A third of what the client's market uses of small arms, ammunition, artillery, tanks and aeroplanes, limited by both markets' caps
   and by a fifth of what the donor's market makes, over all its clients. The five together are worth at most the budget: 1% of the donor's GDP a
   year for Lend-Lease, over all its clients, and the month's payment for Send Arms.
+- **A small army.** A treaty moves at least 10. A share of 5 to 10 is sent as 10, so most small clients still get rifles; under 5, nothing.
 - **Asked by hand.** `can_create_treaty` takes no goods input, and `create_treaty` signs an order far over the caps, so `te_sh_could_ship`,
   `te_sh_want` and `te_sh_good` ask `goods_transfer`'s conditions.
 - **When.** The donor's monthly pulse (`te_sh_month`) hands back the money, then signs, resizes or ends each shipment. One is replaced only when the

@@ -30,3 +30,9 @@ Before it: what `../lend_lease_2026_12_30/README.md` says under **Before**.
 6. `run-setup ll2_peace`, `advance 35`, `run-setup ll2_look`. Wanted: no agreement, no shipments to A, those to B still there.
 7. Send every `TE_QA_LL`, `TE_SH`, `TE_LL` and `TE_SELF_CHECK` line, and the `error.log` lines of step 1 again for the whole run.
 8. `stop`. Remove the variant folder.
+
+## Results
+
+**First run (laptop, 2026-12-30, at dadcb30a).** No load errors. Nothing was signed: `can_create_treaty` is never true without a `binding_period`, and
+both checks lacked one (tested live on four articles). The arms pact with Brazil itself was made. Brazil's market used 20 to 25 small arms, so a
+third came to under the 10 a treaty moves; a share of 5 or more is now sent as 10. Memory peaked at 50.6 GB.

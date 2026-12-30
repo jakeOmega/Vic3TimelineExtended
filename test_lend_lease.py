@@ -42,8 +42,8 @@ class Shipments(unittest.TestCase):
         self.assertEqual(EFFECTS.count("article = goods_transfer"), 1)
         self.assertIn("article = goods_transfer", _block(EFFECTS, "te_sh_sign"))
 
-    def test_can_create_treaty_is_asked_no_goods(self):
-        """The trigger rejects a goods input at load and then never passes (laptop, 2026-12-30)."""
+    def test_can_create_treaty_is_asked_what_it_can_answer(self):
+        """The trigger rejects a goods input at load, and never passes without a binding period (laptop, 2026-12-30)."""
         for path in sorted(ROOT.glob("common/**/*.txt")) + sorted(ROOT.glob("events/*.txt")):
             text = path.read_text(encoding="utf-8-sig")
             for m in re.finditer(r"\bcan_create_treaty = \{", text):
@@ -54,6 +54,7 @@ class Shipments(unittest.TestCase):
                     if not depth:
                         break
                 self.assertNotRegex(text[m.start():end], r"\bgoods = ", f"{path.name}")
+                self.assertIn("binding_period = {", text[m.start():end], f"{path.name}")
 
     def test_a_shipment_of_the_wanted_size_stays(self):
         grow = float(re.search(r"te_sh_grow = ([\d.]+)", VALUES).group(1))
