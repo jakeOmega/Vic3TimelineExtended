@@ -55,7 +55,7 @@ def _text(key):
 
 class TeardownTests(unittest.TestCase):
     def test_every_way_in_reads_the_rule(self):
-        self.assertIn("te_air_war_enabled", _block(TRIGGERS, "te_air_war_on"))
+        self.assertIn("NOT = { has_game_rule = te_air_war_disabled }", _block(TRIGGERS, "te_air_war_on"))
         for name in ("te_aw_runs", "te_aw_stands"):
             with self.subTest(trigger=name):
                 self.assertIn("te_air_war_on = yes", _block(TRIGGERS, name))

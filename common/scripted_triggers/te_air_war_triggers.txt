@@ -3,9 +3,10 @@
 # ============================================================================
 
 # Scope: any. THE SWITCH, the Strategic Air War game rule (te_air_war_rule), on
-# by default. Written against the enabled setting, as te_pa_on is.
+# by default. Written against the disabled setting, so a save from before the rule
+# (1.8.0) runs the system, as te_luminaries' trigger is.
 te_air_war_on = {
-	has_game_rule = te_air_war_enabled
+	NOT = { has_game_rule = te_air_war_disabled }
 }
 
 # Scope: country. It has air wings of its own to send.
