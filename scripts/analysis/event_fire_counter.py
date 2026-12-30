@@ -5,6 +5,8 @@
     .venv/bin/python scripts/analysis/event_fire_counter.py instrument --vanilla /path/to/game --out <folder>
     # 2. run a game with the counter mod last in the playset, then
     .venv/bin/python scripts/analysis/event_fire_counter.py tabulate <debug.log or a capture> --out report.md
+    #    or, to read what each country's player would have met, with its text:
+    .venv/bin/python scripts/analysis/event_fire_counter.py read <debug.log or a capture> --out reading.md
     # 3. take it out again
     .venv/bin/python scripts/analysis/event_fire_counter.py remove --out <folder>
 
@@ -39,6 +41,11 @@ The instrument
   bytes of log; `debug.log` keeps six generations of 512 KB, so a long run must be
   copied as it goes: a `game_qa fixture` run already does (`fixture_debug.log`), and
   `follow` does it for a game the owner launches.
+* **A start mod** (`--start 1946`) stacks on the main mod as in the playset: its files win, and its events log
+  `side=s`. With it, journal entries log too, `TE_EFJ side= id= tag= date=`, as they open, and hidden events of the
+  counter mod's own log what every country's player would find on a few dates, `TE_EFS` (`event_fire_snapshot.py`).
+* **`--mod` is a deployed copy, not the repo**: the deploy step writes about 1,100 scripted effects into their
+  callers, so an event file copied from the repo calls effects the game does not have. `instrument` refuses the repo.
 * `--plain` logs only the tag and the id, with no accessor: the fallback if the game
   drops the full line.
 
@@ -55,18 +62,22 @@ import re
 import sys
 import time
 from collections import Counter, defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
 TAG = "TE_EFC"
+JOURNAL_TAG = "TE_EFJ"          # a journal entry opened
+SNAPSHOT_TAG = "TE_EFS"         # event_fire_snapshot.py: what a country's player would find on a date
+LINE_TAGS = (TAG, JOURNAL_TAG, SNAPSHOT_TAG)
 MANIFEST = "te_event_counter_manifest.json"
 METADATA = ".metadata/metadata.json"
 MOD_NAME = "TE event counter (dev instrument, never ship)"
 BOM = "\ufeff"
-SIDES = {"v": "vanilla", "m": "mod"}
+SIDES = {"v": "vanilla", "m": "mod", "s": "start mod"}
+JOURNAL_DIR = "common/journal_entries"
 COUNTRY_FILTERS = {
     "all": None,
     "players": "is_player = yes",
@@ -90,18 +101,24 @@ _EVENT_ID = re.compile(r"^[\w\-]+\.\d+$")     # a namespace can start with a dig
 
 @dataclass
 class EventSpan:
-    """One top-level event block of a file, by character position."""
+    """One top-level event (or journal entry) block of a file, by character position."""
     id: str
     open_end: int                   # just past the event's own `{`
     type: str = ""
     hidden: bool = False
     category: str = ""
     immediate_end: int | None = None  # just past the `{` of its first top-level `immediate`
+    context: str = ""                 # a journal entry's own `context`
+    group: str = ""                   # and its `group`
+    involved_end: int | None = None   # just past the `{` of its `immediate_all_involved`
 
 
-def scan_events(text: str) -> list[EventSpan]:
-    """Every top-level `<namespace>.<n> = { ... }` block of an event file. Comments and quoted strings are
-    skipped, so a brace or an `immediate` inside one is not seen."""
+_JOURNAL_NAME = re.compile(r"^(?:(?:TRY_)?(?:INJECT|REPLACE)(?:_OR_CREATE)?:)?[A-Za-z]\w*$")
+
+
+def scan_events(text: str, name: re.Pattern = _EVENT_ID) -> list[EventSpan]:
+    """Every top-level `<namespace>.<n> = { ... }` block of an event file, or every top-level block whose name fits
+    `name`. Comments and quoted strings are skipped, so a brace or an `immediate` inside one is not seen."""
     tokens = [(m.group(), m.start(), m.end()) for m in _SCAN.finditer(text) if not m.group().startswith("#")]
     events: list[EventSpan] = []
     current: EventSpan | None = None
@@ -117,19 +134,23 @@ def scan_events(text: str) -> list[EventSpan]:
             continue
         follows = [t for t, _s, _e in tokens[i + 1:i + 3]]
         if depth == 0:
-            if follows == ["=", "{"] and _EVENT_ID.match(tok):
+            if follows == ["=", "{"] and name.match(tok):
                 current = EventSpan(id=tok, open_end=tokens[i + 2][2])
                 events.append(current)
         elif depth == 1 and current is not None and follows[:1] == ["="] and len(follows) == 2:
             value = follows[1]
             if tok == "immediate" and value == "{" and current.immediate_end is None:
                 current.immediate_end = tokens[i + 2][2]
+            elif tok == "immediate_all_involved" and value == "{" and current.involved_end is None:
+                current.involved_end = tokens[i + 2][2]
             elif tok == "hidden":
                 current.hidden = value == "yes"
             elif tok == "type" and value != "{":
                 current.type = value
             elif tok == "category" and value != "{":
                 current.category = value
+            elif tok in ("context", "group") and value != "{":
+                setattr(current, tok, value)
     return events
 
 
@@ -152,16 +173,16 @@ def log_effect(event: EventSpan, side: str, countries: str = "all", plain: bool 
 
 
 def instrument_text(text: str, side: str, countries: str = "all", plain: bool = False, date: bool = True,
-                    include_hidden: bool = False, vanilla_ids: frozenset = frozenset()
+                    include_hidden: bool = False, side_of: dict | None = None
                     ) -> tuple[str, list[tuple[EventSpan, str]], list[str]]:
     """`text` with one logging line in each visible event. Returns the new text, the instrumented events each
-    with its side, and the pieces inserted, in order. The side of an event is the tree that defines its id:
-    one whose id is in `vanilla_ids` is vanilla's even in a mod file, which is why the side is written per event."""
+    with its side, and the pieces inserted, in order. The side of an event is the first tree that
+    defines its id (`side_of`): vanilla's stays vanilla's in a mod file, which is why the side is written per event."""
     out, done, inserted, at = [], [], [], 0
     for event in scan_events(text):
         if event.hidden and not include_hidden:
             continue
-        event_side = "v" if event.id in vanilla_ids else side
+        event_side = (side_of or {}).get(event.id, side)
         effect = log_effect(event, event_side, countries, plain, date)
         if event.immediate_end is not None:
             pos, piece = event.immediate_end, " " + effect
@@ -173,6 +194,55 @@ def instrument_text(text: str, side: str, countries: str = "all", plain: bool = 
         at = pos
     out.append(text[at:])
     return "".join(out), done, inserted
+
+
+def scan_journal(text: str) -> list[EventSpan]:
+    """Every journal entry a file defines, by its bare name. An `INJECT:` is left out: it adds to an entry whose own
+    definition is instrumented where it stands."""
+    out = []
+    for entry in scan_events(text, _JOURNAL_NAME):
+        directive, _colon, bare = entry.id.rpartition(":")
+        if "INJECT" not in directive:
+            entry.id = bare
+            out.append(entry)
+    return out
+
+
+def journal_groups(text: str) -> set[str]:
+    """The journal entry groups of a file whose entries no country owns (`context = none`)."""
+    return {g.id for g in scan_journal(text) if g.context == "none"}
+
+
+def instrument_journal(text: str, side: str, unowned_groups: frozenset = frozenset(), plain: bool = False,
+                       date: bool = True) -> tuple[str, list[EventSpan], list[str]]:
+    """`text` with a logging line in each journal entry's `immediate`, which runs when the entry opens. One no country
+    owns (`context = none`) logs its opening as `tag=?`, and each country it involves from `immediate_all_involved`."""
+    def line(entry: EventSpan, owned: bool) -> str:
+        parts = ["%s side=%s id=%s" % (JOURNAL_TAG, side, entry.id)]
+        if not plain:
+            parts.append("tag=%s" % (TAG_ACCESSOR if owned else "?"))
+            if date:
+                parts.append("date=%s" % DATE_ACCESSOR)
+        return 'debug_log = "%s"' % " ".join(parts)
+
+    pieces, done = [], []
+    for entry in scan_journal(text):
+        unowned = (entry.context or ("none" if entry.group in unowned_groups else "")) == "none"
+        blocks = [("immediate", entry.immediate_end, not unowned)]
+        if unowned:
+            blocks.append(("immediate_all_involved", entry.involved_end, True))
+        for key, end, owned in blocks:
+            effect = line(entry, owned)
+            pieces.append((end, " " + effect) if end is not None else
+                          (entry.open_end, " %s = { %s }" % (key, effect)))
+        done.append(entry)
+    out, at = [], 0
+    pieces.sort(key=lambda p: p[0])     # stable: two new blocks after one brace stay in order
+    for pos, piece in pieces:
+        out += [text[at:pos], piece]
+        at = pos
+    out.append(text[at:])
+    return "".join(out), done, [piece for _pos, piece in pieces]
 
 
 def strip_instrumentation(text: str, inserted: list[str]) -> str:
@@ -218,17 +288,18 @@ def _inside(path: Path, parent: Path) -> bool:
         return False
 
 
-def event_files(root: Path) -> list[Path]:
-    """The `.txt` files under `root/events`, relative to `root`, sorted."""
-    base = root / "events"
+def event_files(root: Path, sub: str = "events") -> list[Path]:
+    """The `.txt` files under `root/events` (or another folder of it), relative to `root`, sorted."""
+    base = root / sub
     if not base.is_dir():
         return []
     return sorted(p.relative_to(root) for p in base.rglob("*.txt") if p.is_file())
 
 
-def check_out_folder(out: Path, vanilla: Path | None, mod: Path | None) -> None:
+def check_out_folder(out: Path, vanilla: Path | None, mod: Path | None, starts: tuple = ()) -> None:
     """Refuse a folder inside either source tree or the repo, and one that is somebody else's mod."""
-    for tree, what in ((REPO_ROOT, "the repo checkout"), (mod, "the mod's tree"), (vanilla, "the game's files")):
+    for tree, what in ((REPO_ROOT, "the repo checkout"), (mod, "the mod's tree"), (vanilla, "the game's files"),
+                       *((start, "a start mod's tree") for start in starts)):
         if tree is not None and _inside(out, tree):
             raise Refused("%s is inside %s: the copies must live in a folder of their own" % (out, what))
     if out.exists() and not (out / MANIFEST).is_file() and any(out.iterdir()):
@@ -242,8 +313,8 @@ def metadata_text(game_version: str) -> str:
         "id": "",
         "version": "0.0.1",
         "supported_game_version": game_version,
-        "short_description": "Development instrument: copies of every event file with one debug_log line per "
-                             "visible event (scripts/analysis/event_fire_counter.py). Load it last. Never ship.",
+        "short_description": "Development instrument: copies of the event and journal entry files with one debug_log "
+                             "line each (scripts/analysis/event_fire_counter.py). Load it last. Never ship.",
         "tags": ["Utilities"],
         "relationships": [],
         "game_custom_data": {"multiplayer_synchronized": True},
@@ -261,29 +332,64 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def layered(trees: list[tuple[str, Path]], sub: str) -> list[tuple[Path, str, Path]]:
+    """`(relative path, side, root)` of the files the game reads from `sub`: the last tree's where several hold one."""
+    held: dict[Path, tuple[str, Path]] = {}
+    for side, root in trees:
+        held.update((rel, (side, root)) for rel in event_files(root, sub))
+    return [(rel, *held[rel]) for rel in sorted(held)]
+
+
+def check_flattened(mod: Path) -> None:
+    """Refuse the repo itself as the main mod: a deploy writes about 1,100 scripted effects into their callers, so an
+    event file copied from the repo would call effects the game does not have."""
+    if (mod / "scripts" / "flatten_scripted_effects.py").is_file():
+        raise Refused("%s is the repo, not a deployed copy: its event files call scripted effects the deploy step "
+                      "writes away. Give --mod the folder scripts/deploy.sh wrote" % mod)
+
+
 def instrument(vanilla: Path, mod: Path, out: Path, countries: str = "all", plain: bool = False,
-               date: bool = True, include_hidden: bool = False) -> dict:
-    """Write the counter mod into `out` and return its manifest. `vanilla` is the game's `game/` folder, `mod`
-    the mod's root. A file both trees hold is taken from the mod, as the game does."""
-    check_out_folder(out, vanilla, mod)
+               date: bool = True, include_hidden: bool = False, starts: tuple = (), journal: bool = False,
+               snapshots: list[str] | None = None) -> dict:
+    """Write the counter mod into `out` and return its manifest. `vanilla` is the game's `game/` folder, `mod` the
+    deployed mod's root, `starts` the start mods loaded after it, in order. A file several trees hold is taken from
+    the last, as the game does. `journal` logs journal entries as they open; `snapshots`, a list of dates (it may be
+    empty), adds event_fire_snapshot.py's lists, the first right after the game starts."""
+    starts = tuple(Path(s) for s in starts)
+    check_out_folder(out, vanilla, mod, starts)
+    check_flattened(mod)
     if not event_files(vanilla):
         raise Refused("no event files under %s/events: --vanilla is the game's game/ folder" % vanilla)
+    for start in starts:
+        if not (start / METADATA).is_file():
+            raise Refused("%s has no %s: --start is a start mod's deployed folder" % (start, METADATA))
     if (out / MANIFEST).is_file():
         remove(out)
-    mod_files = set(event_files(mod))
-    sources = [(rel, "v", vanilla) for rel in event_files(vanilla) if rel not in mod_files]
-    sources += [(rel, "m", mod) for rel in sorted(mod_files)]
-    vanilla_ids: set[str] = set()
-    for rel in event_files(vanilla):
-        vanilla_ids.update(e.id for e in scan_events(read_text(vanilla / rel)[0]))
+    trees = [("v", vanilla), ("m", mod), *(("s", start) for start in starts)]
+    side_of: dict[str, str] = {}        # event id -> the first tree that defines it
+    for side, root in trees:
+        for rel in event_files(root):
+            for event in scan_events(read_text(root / rel)[0]):
+                side_of.setdefault(event.id, side)
     files, planned = {}, []
     counts: Counter = Counter()
     types: Counter = Counter()
-    for rel, file_side, root in sources:
+
+    def plan(rel: Path, side: str, root: Path, text: str, new_text: str, entries: int, inserted: list) -> None:
+        if strip_instrumentation(new_text, inserted) != text:
+            raise Refused("%s: taking the added lines out does not give the source back; nothing written" % rel)
+        for brace in "{}":
+            if new_text.count(brace) - text.count(brace) != sum(p.count(brace) for p in inserted):
+                raise Refused("%s: brace count is off; nothing written" % rel)
+        planned.append((rel, new_text))
+        files[rel.as_posix()] = {"side": side, "root": str(root), "sha256": _sha(root / rel), "events": entries,
+                                 "instrumented": len(inserted)}
+
+    for rel, file_side, root in layered(trees, "events"):
         text, _had_bom = read_text(root / rel)
         events = scan_events(text)
         new_text, done, inserted_all = instrument_text(text, file_side, countries, plain, date, include_hidden,
-                                                       frozenset(vanilla_ids))
+                                                       side_of=side_of)
         counts["hidden_" + file_side] += len(events) - len(done)
         for event, side in done:
             counts["events_" + side] += 1
@@ -291,17 +397,27 @@ def instrument(vanilla: Path, mod: Path, out: Path, countries: str = "all", plai
             types[event.type or "country_event"] += 1
             if not plain and event.type not in COUNTRY_TYPES and event.type not in OWNER_SCOPED:
                 counts["no_country"] += 1
-        if strip_instrumentation(new_text, inserted_all) != text:
-            raise Refused("%s: taking the added lines out does not give the source back; nothing written" % rel)
-        for brace in "{}":
-            if new_text.count(brace) - text.count(brace) != sum(p.count(brace) for p in inserted_all):
-                raise Refused("%s: brace count is off; nothing written" % rel)
-        planned.append((rel, new_text))
-        files[rel.as_posix()] = {"side": file_side, "sha256": _sha(root / rel), "events": len(events),
-                                 "instrumented": len(inserted_all)}
+        plan(rel, file_side, root, text, new_text, len(events), inserted_all)
         counts["files_" + file_side] += 1
+    if journal:
+        unowned = frozenset().union(*(journal_groups(read_text(root / rel)[0])
+                                      for rel, _side, root in layered(trees, "common/journal_entry_groups")))
+        for rel, file_side, root in layered(trees, JOURNAL_DIR):
+            text, _had_bom = read_text(root / rel)
+            new_text, entries, inserted_all = instrument_journal(text, file_side, unowned, plain, date)
+            if not entries:
+                continue
+            counts["journal_" + file_side] += len(entries)
+            plan(rel, file_side, root, text, new_text, len(entries), inserted_all)
+    own, snapshot = {}, None
+    if snapshots is not None:
+        from event_fire_snapshot import build     # late: only this option needs it
+        from event_fire_trees import Trees
+        own, snapshot = build(Trees(trees), snapshots)
     for rel, new_text in planned:
         write_text(out / rel, new_text)
+    for rel, text in own.items():
+        write_text(out / rel, text)
     meta = out / METADATA
     meta.parent.mkdir(parents=True, exist_ok=True)
     meta.write_text(metadata_text(game_version_of(mod)), encoding="utf-8")
@@ -310,9 +426,13 @@ def instrument(vanilla: Path, mod: Path, out: Path, countries: str = "all", plai
         "tag": TAG,
         "vanilla": str(vanilla),
         "mod": str(mod),
-        "options": {"countries": countries, "plain": plain, "date": date, "include_hidden": include_hidden},
+        "starts": [str(s) for s in starts],
+        "options": {"countries": countries, "plain": plain, "date": date, "include_hidden": include_hidden,
+                    "journal": journal},
         "counts": dict(sorted(counts.items())),
         "types": dict(sorted(types.items())),
+        "snapshot": snapshot,
+        "own_files": sorted(own),
         "files": files,
     }
     (out / MANIFEST).write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
@@ -336,7 +456,7 @@ def remove(out: Path) -> int:
         if _inside(path, out) and path.is_file():
             path.unlink()
             gone += 1
-    for extra in (METADATA, MANIFEST):
+    for extra in (*manifest.get("own_files", []), METADATA, MANIFEST):
         if (out / extra).is_file():
             (out / extra).unlink()
     for folder in sorted((p for p in out.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
@@ -347,18 +467,19 @@ def remove(out: Path) -> int:
     return gone
 
 
-def status(out: Path, vanilla: Path | None = None, mod: Path | None = None) -> dict:
+def status(out: Path) -> dict:
     """Which sources changed, went or appeared since the copies were made."""
     manifest = load_manifest(out)
-    roots = {"v": vanilla or Path(manifest["vanilla"]), "m": mod or Path(manifest["mod"])}
+    trees = [("v", Path(manifest["vanilla"])), ("m", Path(manifest["mod"])),
+             *(("s", Path(s)) for s in manifest.get("starts", []))]
     changed, missing = [], []
     for rel, info in manifest["files"].items():
-        src = roots[info["side"]] / rel
+        src = Path(info["root"]) / rel
         if not src.is_file():
             missing.append(rel)
         elif _sha(src) != info["sha256"]:
             changed.append(rel)
-    now = {p.as_posix() for root in roots.values() for p in event_files(root)}
+    now = {rel.as_posix() for rel, _side, _root in layered(trees, "events")}
     new = sorted(now - set(manifest["files"]))
     return {"files": len(manifest["files"]), "changed": changed, "missing": missing, "new": new,
             "stale": bool(changed or missing or new), "options": manifest["options"]}
@@ -368,7 +489,9 @@ def status(out: Path, vanilla: Path | None = None, mod: Path | None = None) -> d
 # Reading the log
 # --------------------------------------------------------------------------
 
-_FIRE = re.compile(TAG + r" side=([vm]) id=(\S+)(?: tag=(.*?))?(?: date=(.*?))?\s*$")
+_FIRE = re.compile(TAG + r" side=([vms]) id=(\S+)(?: tag=(.*?))?(?: date=(.*?))?\s*$")
+_JOURNAL = re.compile(JOURNAL_TAG + r" side=([vms]) id=(\S+)(?: tag=(.*?))?(?: date=(.*?))?\s*$")
+_SNAPSHOT = re.compile(SNAPSHOT_TAG + r" kind=(\w+) id=(\S+) tag=(.*?) date=(.*?)\s*$")
 _YEAR = re.compile(r"(?<!\d)(\d{4})(?!\d)")
 _GENERATION = re.compile(r"^debug(?:\.(\d+))?\.log$")
 DATA_ERROR = "Data error in loc string"
@@ -381,11 +504,23 @@ class Fire:
     id: str
     tag: str        # "" when the line carries none
     year: int | None
+    date: str = ""  # as the log prints it
+
+
+@dataclass
+class Found:
+    """One line of a snapshot: `id` is `open`, `listed`, a `decision` or in the `pool` of a country on a date."""
+    kind: str
+    id: str
+    tag: str
+    date: str
 
 
 @dataclass
 class LogRead:
     fires: list = field(default_factory=list)
+    journal: list = field(default_factory=list)     # Fire, one per journal entry opened
+    found: list = field(default_factory=list)       # Found, the snapshots' lines
     lines: int = 0
     data_errors: int = 0    # the game could not render a counter line
     gaps: int = 0           # a follower's "lines lost in rotation" marker
@@ -399,13 +534,13 @@ def year_of(date_text: str) -> int | None:
     return int(found[-1] if not re.match(r"^\s*\d{4}\.", date_text or "") else found[0]) if found else None
 
 
-def parse_line(line: str) -> Fire | None:
-    m = _FIRE.search(line)
+def parse_line(line: str, pattern: re.Pattern = _FIRE) -> Fire | None:
+    m = pattern.search(line)
     if not m or DATA_ERROR in line:
         return None
     side, eid, tag, date = m.groups()
     tag = (tag or "").strip()
-    return Fire(side, eid, "" if tag == "?" else tag, year_of(date) if date else None)
+    return Fire(side, eid, "" if tag == "?" else tag, year_of(date) if date else None, (date or "").strip())
 
 
 def read_lines(lines, into: LogRead | None = None) -> LogRead:
@@ -415,10 +550,20 @@ def read_lines(lines, into: LogRead | None = None) -> LogRead:
         if GAP_MARKER in line:
             read.gaps += 1
             continue
-        if TAG not in line:
+        if not any(tag in line for tag in LINE_TAGS):
             continue
         if DATA_ERROR in line:
             read.data_errors += 1
+            continue
+        if SNAPSHOT_TAG in line:
+            m = _SNAPSHOT.search(line)
+            if m:
+                read.found.append(Found(*(part.strip() for part in m.groups())))
+            continue
+        if JOURNAL_TAG in line:
+            opened = parse_line(line, _JOURNAL)
+            if opened is not None:
+                read.journal.append(opened)
             continue
         fire = parse_line(line)
         if fire is None:
@@ -461,7 +606,7 @@ def follow(logs_dir: Path, capture: Path, polls: int | None = None, interval: fl
     try:
         with open(capture, "a", encoding="utf-8") as f:
             while polls is None or done < polls:
-                kept = [line for line in follower.poll() if TAG in line or GAP_MARKER in line]
+                kept = [line for line in follower.poll() if GAP_MARKER in line or any(tag in line for tag in LINE_TAGS)]
                 if kept:
                     f.write("\n".join(kept) + "\n")
                     f.flush()
@@ -515,17 +660,20 @@ def _table(header: list[str], rows: list[list]) -> list[str]:
 def tabulate(read: LogRead, step: int = 25, edges: list[int] | None = None, tags: list[str] | None = None,
              top: int = 20) -> str:
     """The report, as Markdown."""
-    fires = read.fires
+    # A start mod's events are ours as the main mod's are: they count on the mod's side.
+    own = sum(f.side == "s" for f in read.fires)
+    fires = [replace(f, side="m") if f.side == "s" else f for f in read.fires]
     out = ["# Event fire count", ""]
     by_side = Counter(f.side for f in fires)
-    out += ["%d log lines read, %d event fires: %d vanilla, %d mod (mod share %s)." % (
-        read.lines, len(fires), by_side["v"], by_side["m"], _share(by_side["m"], by_side["v"])), ""]
+    out += ["%d log lines read, %d event fires: %d vanilla, %d mod (mod share %s)%s." % (
+        read.lines, len(fires), by_side["v"], by_side["m"], _share(by_side["m"], by_side["v"]),
+        ", %d of them a start mod's" % own if own else ""), ""]
     problems = []
     if not fires:
         problems.append("No `%s` line: the counter mod was not loaded, loaded before the mod, or the game ran "
                         "without it. Check the playset order and `error.log`." % TAG)
     else:
-        for side in "vm":
+        for side in "vm":       # not "s": a start mod is optional
             if not by_side[side]:
                 problems.append("No %s event fired: that tree's copies were not the files the game ran." % SIDES[side])
     if read.data_errors:
@@ -641,6 +789,25 @@ def _default_vanilla() -> Path:
     return Path(path_constants.base_game_path) / "game"
 
 
+def _default_mod() -> Path:
+    import path_constants
+    return Path(path_constants.mod_deploy_target)
+
+
+def start_folder(name: str, mod: Path) -> Path:
+    """`1946` -> the folder scripts/deploy.sh writes that start into, beside the main mod's; else a folder as given."""
+    return mod.parent / ("%s_%sStart" % (mod.name, name)) if re.fullmatch(r"\d{4}", name) else Path(name)
+
+
+def snapshot_dates(args) -> list[str] | None:
+    if args.snapshots == "none":
+        return None
+    if args.snapshots is not None:
+        return [d.strip() for d in args.snapshots.split(",") if d.strip()]
+    year = next((y for s in args.start for y in re.findall(r"(?:19|20)\d\d", Path(s).name)), None)
+    return ["%s.%d" % (year, month) for month in (4, 7, 10, 12)] if year else [] if args.start else None
+
+
 def _default_out() -> Path:
     import path_constants
     return Path(path_constants.mod_deploy_target).parent / "te_event_counter"
@@ -649,6 +816,27 @@ def _default_out() -> Path:
 def _default_logs() -> Path:
     import path_constants
     return Path(path_constants.game_logs_path)
+
+
+def _read(args) -> int:
+    from event_fire_players import Players      # late: only this verb needs them
+    from event_fire_reading import Reading
+    from event_fire_trees import Trees
+    if args.vanilla:
+        mod = Path(args.mod) if args.mod else _default_mod()
+        named = [("v", args.vanilla), ("m", mod), *(("s", start_folder(s, mod)) for s in args.start)]
+    else:
+        manifest = load_manifest(Path(args.counter) if args.counter else _default_out())
+        named = [("v", manifest["vanilla"]), ("m", manifest["mod"]), *(("s", s) for s in manifest.get("starts", []))]
+    trees = Trees([(side, Path(root)) for side, root in named])
+    read = read_sources([Path(s) for s in args.sources] or [_default_logs()])
+    text = Reading(trees, read, None if args.no_players else Players(trees)).markdown()
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+        print("written: %s" % args.out)
+    else:
+        print(text, end="")
+    return 0
 
 
 def main(argv=None) -> int:
@@ -660,7 +848,16 @@ def main(argv=None) -> int:
 
     p = sub.add_parser("instrument", help="write the counter mod: instrumented copies of every event file")
     p.add_argument("--vanilla", help="the game's game/ folder (default: path_constants.base_game_path + /game)")
-    p.add_argument("--mod", default=str(REPO_ROOT), help="the mod's root (default: this checkout)")
+    p.add_argument("--mod", help="the main mod's deployed folder (default: path_constants.mod_deploy_target). Not the "
+                                 "repo: the deploy step writes scripted effects into their callers")
+    p.add_argument("--start", action="append", default=[], metavar="1946|2026|FOLDER",
+                   help="a start mod loaded after the main mod: its year, for the folder scripts/deploy.sh wrote "
+                        "beside the main mod's, or a folder. Also logs journal entries and takes snapshots, as "
+                        "--journal and --snapshots do")
+    p.add_argument("--journal", action="store_true", help="log journal entries as they open too")
+    p.add_argument("--snapshots", metavar="DATES", help="log what each country's player would find open, listed or "
+                   "possible: right after the game starts, and in the months given (1946.4,1946.7). \"none\" for "
+                   "no snapshot at all. Default with --start: April, July, October and December of its first year")
     p.add_argument("--out", help=out_help)
     p.add_argument("--countries", choices=sorted(COUNTRY_FILTERS), default="all",
                    help="whose fires are logged: all (default), players, or ranked (major powers and up)")
@@ -691,18 +888,41 @@ def main(argv=None) -> int:
     p.add_argument("--top", type=int, default=20, help="namespaces listed per side (default 20)")
     p.add_argument("--out", help="write the report here instead of printing it")
 
+    p = sub.add_parser("read", help="turn a log into a reading list: what each country got or could have got, with "
+                                    "its English text, and what only a human player can get")
+    p.add_argument("sources", nargs="*", help="log files or logs folders, oldest first (default: the game's logs)")
+    p.add_argument("--counter", help="the counter mod's folder the game ran with: its manifest names the trees "
+                                     "(default: as --out of the other verbs)")
+    p.add_argument("--vanilla", help="read these trees instead of the manifest's: the game's game/ folder")
+    p.add_argument("--mod", help="the main mod's folder, with --vanilla")
+    p.add_argument("--start", action="append", default=[], help="a start mod's folder, with --vanilla")
+    p.add_argument("--no-players", action="store_true", help="leave out the player-only list (half a minute)")
+    p.add_argument("--out", help="write the list here instead of printing it")
+
     args = ap.parse_args(argv)
     try:
         if args.verb == "instrument":
             out = Path(args.out) if args.out else _default_out()
             vanilla = Path(args.vanilla) if args.vanilla else _default_vanilla()
-            manifest = instrument(vanilla, Path(args.mod), out, countries=args.countries, plain=args.plain,
-                                  date=not args.no_date, include_hidden=args.include_hidden)
+            mod = Path(args.mod) if args.mod else _default_mod()
+            starts = tuple(start_folder(s, mod) for s in args.start)
+            manifest = instrument(vanilla, mod, out, countries=args.countries, plain=args.plain,
+                                  date=not args.no_date, include_hidden=args.include_hidden, starts=starts,
+                                  journal=args.journal or bool(starts), snapshots=snapshot_dates(args))
             c = manifest["counts"]
             print("%s: %d vanilla and %d mod event files; %d vanilla and %d mod events instrumented "
                   "(%d given an immediate), %d hidden left alone" % (
                       out, c.get("files_v", 0), c.get("files_m", 0), c.get("events_v", 0), c.get("events_m", 0),
                       c.get("immediate_added", 0), c.get("hidden_v", 0) + c.get("hidden_m", 0)))
+            if starts:
+                print("start mods: %d event files, %d events" % (c.get("files_s", 0), c.get("events_s", 0)))
+            if manifest["options"]["journal"]:
+                print("journal entries logged as they open: %d vanilla, %d mod, %d start mod" % (
+                    c.get("journal_v", 0), c.get("journal_m", 0), c.get("journal_s", 0)))
+            if manifest["snapshot"]:
+                print("snapshots: %d checks a country, at the start%s; %d things left out (see %s)" % (
+                    manifest["snapshot"]["checks"], "".join(", " + d for d in manifest["snapshot"]["dates"]),
+                    len(manifest["snapshot"]["left_out"]), MANIFEST))
             if c.get("no_country"):
                 print("%d events of a type with no known country link log `tag=?`: %s" % (
                     c["no_country"], ", ".join(t for t in manifest["types"]
@@ -723,6 +943,8 @@ def main(argv=None) -> int:
             copied = follow(logs, Path(args.capture), interval=args.interval, out=sys.stdout)
             print("%d lines copied" % copied)
             return 0
+        if args.verb == "read":
+            return _read(args)
         sources = [Path(s) for s in args.sources] or [_default_logs()]
         missing = [str(s) for s in sources if not s.exists()]
         if missing:

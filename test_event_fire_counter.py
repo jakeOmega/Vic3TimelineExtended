@@ -9,6 +9,9 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "analysis"))
 import event_fire_counter as C  # noqa: E402
+import event_fire_players  # noqa: E402
+import event_fire_snapshot  # noqa: E402
+import event_fire_trees  # noqa: E402
 from paradox_file_parser import ParadoxFileParser  # noqa: E402
 
 BOM = b"\xef\xbb\xbf"
@@ -125,7 +128,7 @@ class InstrumentTest(Trees):
             self.assertEqual(sorted(parsed), sorted(source))
             self.assertGreater(len(parsed), 1)
             text, _bom = C.read_text(src_root / rel)
-            new, _done, inserted = C.instrument_text(text, "m", vanilla_ids=frozenset({"a.1", "a.3", "1848.1", "s.1"}))
+            new, _done, inserted = C.instrument_text(text, "m", side_of=dict.fromkeys(("a.1", "a.3", "1848.1", "s.1"), "v"))
             self.assertEqual(C.strip_instrumentation(new, inserted), text)
         a1 = str(parse(self.out / "events/a.txt")["a.1"])
         self.assertIn("debug_log", a1)
@@ -186,6 +189,121 @@ class InstrumentTest(Trees):
         self.assertEqual(C.main(["status", "--out", str(self.out)]), 0)
         self.assertEqual(C.main(["remove", "--out", str(self.out)]), 0)
         self.assertFalse(self.out.exists())
+
+
+# A start mod on top: its own event, a stub that retires one of vanilla's, a retired and an injected journal entry.
+WORLD = {
+    "events/b.txt": ("namespace = b\nb.1 = { type = country_event title = b.1.t desc = { first_valid = { triggered_desc = { "
+                     "desc = b.1.d } } } option = { name = b.1.a } trigger = { is_player = yes has_law = x } }\n"
+                     "b.2 = { type = country_event trigger = { scope:friend = { } } }\n"
+                     "b.3 = { type = country_event trigger = { scope:journal_entry = { x = y } } }\n"
+                     "b.4 = { type = country_event title = b.4.t }\nb.5 = { type = country_event }\n"),
+    "common/on_actions/c.txt": ("on_yearly_pulse_country = { on_actions = { deep } random_events = { 10 = b.2 0 = 0 } }\n"
+                                "deep = { trigger = { is_at_war = no } random_events = { 5 = b.1 } }\n"),
+    "common/journal_entries/j.txt": (
+        "je_old = { group = g_owned is_shown_when_inactive = { exists = c:GBR } immediate = { set_variable = q } }\n"
+        "je_world = { group = g_world }\n"
+        "je_quest = { group = g_owned on_monthly_pulse = { random_events = { 1 = b.3 } } }\n"
+        "je_gone = { group = g_owned is_shown_when_inactive = { always = yes } }\n"),
+    "common/journal_entry_groups/g.txt": "g_owned = { context = country }\ng_world = { context = none }\n",
+    "common/decisions/d.txt": "found_club = { is_shown = { is_ai = no } when_taken = { trigger_event = b.4 } }\n",
+    "common/scripted_effects/e.txt": ("tell = { if = { limit = { is_ai = yes } add_x = 1 } else = { trigger_event = { "
+                                      "id = b.5 } } }\n"),
+    "localization/english/l_english.yml": ('l_english:\n b.1.t:0 "The $WHO$ Ball"\n WHO: "Winter"\n b.1.d: "They \\n danced."'
+                                           '\n b.1.a: "Fine."\n je_old: "The Old Quest"\n b.4.t: "A Club"\n'),
+}
+START = {
+    "events/00_start.txt": "namespace = a\na.1 = { type = country_event hidden = yes trigger = { always = no } }\n"
+                           "st.1 = { type = country_event }\n",
+    "common/journal_entries/zz.txt": ("REPLACE:je_gone = { group = g_owned is_shown_when_inactive = { always = no } }\n"
+                                      "INJECT:je_old = { immediate = { set_variable = r } }\n"),
+    ".metadata/metadata.json": '{"name": "s", "supported_game_version": "1.15.3"}',
+}
+
+
+class StartModTest(Trees):
+    def setUp(self):
+        super().setUp()
+        build(self.vanilla, WORLD)
+        self.start = build(self.mod.parent / "mod_1946Start", START)
+        self.trees = event_fire_trees.Trees([("v", self.vanilla), ("m", self.mod), ("s", self.start)])
+
+    def run_cli(self, *extra):
+        return C.main(["instrument", "--vanilla", str(self.vanilla), "--mod", str(self.mod), "--start", "1946",
+                       "--out", str(self.out), *extra])
+
+    def test_a_start_mod_stacks_last(self):
+        self.assertEqual(self.run_cli(), 0)
+        manifest = C.load_manifest(self.out)
+        self.assertEqual(manifest["starts"], [str(self.start)])
+        self.assertEqual(manifest["snapshot"]["dates"], ["1946.4.1", "1946.7.1", "1946.10.1", "1946.12.1"])
+        stub = self.text("events/00_start.txt")
+        self.assertIn("a.1 = { type = country_event hidden = yes trigger", stub)     # a retired event logs nothing
+        self.assertIn("TE_EFC side=s id=st.1 tag=", stub)
+        self.assertFalse(C.status(self.out)["stale"])
+        C.remove(self.out)
+        self.assertFalse(self.out.exists())
+        self.assertTrue(self.trees.events["a.1"].hidden)            # the file the game reads last holds the id
+
+    def test_the_repo_is_refused(self):
+        build(self.mod, {"scripts/flatten_scripted_effects.py": "\n"})
+        self.assertEqual(self.run_cli(), 2)
+        self.assertFalse(self.out.exists())
+
+    def test_journal_entries_log_as_they_open(self):
+        self.run_cli()
+        text = self.text("common/journal_entries/j.txt")
+        self.assertIn('immediate = { debug_log = "TE_EFJ side=v id=je_old tag=[THIS.GetCountry.GetTagName] date=', text)
+        self.assertIn("je_world = { immediate = { debug_log = \"TE_EFJ side=v id=je_world tag=? date=", text)
+        self.assertIn("immediate_all_involved = { debug_log = \"TE_EFJ side=v id=je_world tag=[THIS", text)
+        replaced = self.text("common/journal_entries/zz.txt")
+        self.assertIn('side=s id=je_gone ', replaced)
+        self.assertIn("INJECT:je_old = { immediate = { set_variable = r } }", replaced)    # the base entry logs it
+
+    def test_snapshot(self):
+        files, summary = event_fire_snapshot.build(self.trees, ["1946.12"])
+        text = " ".join(files[event_fire_snapshot.EVENTS_FILE].split())
+        self.assertIn("limit = { has_inactive_journal_entry = je_old exists = c:GBR } debug_log = \"TE_EFS kind=listed "
+                      "id=je_old tag=[THIS.GetCountry.GetTagName]", text)
+        self.assertIn("has_inactive_journal_entry = je_gone always = no", text)            # the start mod's version
+        self.assertIn("limit = { is_involved_in_journal_entry = je_world }", text)
+        self.assertIn("limit = { always = yes } debug_log = \"TE_EFS kind=decision id=found_club", text)
+        # The on-action's own trigger and the event's, with the player test taken as true.
+        self.assertIn("limit = { OR = { AND = { is_at_war = no } } always = yes has_law = x } debug_log = \"TE_EFS "
+                      "kind=pool id=b.1 ", text)
+        self.assertIn("je:je_quest ?= { save_scope_as = journal_entry } if = { limit = { scope:journal_entry = {", text)
+        self.assertEqual(summary["left_out"], {"b.2 from a pulse": "reads scope:friend"})
+        self.assertIn("game_date >= 1946.12.1 game_date < 1947.1.1",
+                      " ".join(files[event_fire_snapshot.ON_ACTIONS_FILE].split()))
+        self.run_cli()
+        parsed = parse(self.out / event_fire_snapshot.EVENTS_FILE)
+        self.assertEqual(sorted(parsed), ["namespace", "te_efc_snapshot.1"])
+
+    def test_what_only_a_player_gets(self):
+        # b.1 by its trigger, b.4 by a decision with no ai_chance, b.5 by the else of an AI test.
+        self.assertEqual(event_fire_players.Players(self.trees).events(), ["b.1", "b.4", "b.5"])
+
+    def test_reading(self):
+        self.run_cli()
+        log = self.mod.parent / "run.log"
+        log.write_text("\n".join([
+            fire("v", "b.1", "USA", "March 9, 1946"), fire("v", "b.1", "GBR", "January 3, 1946"),
+            fire("s", "st.1", "GBR", "January 4, 1946"),
+            "x: TE_EFJ side=v id=je_old tag=GBR date=January 2, 1946",
+            "x: TE_EFS kind=listed id=je_old tag=FRA date=January 2, 1946",
+            "x: TE_EFS kind=pool id=b.3 tag=FRA date=April 2, 1946"]) + "\n")
+        out = self.mod.parent / "reading.md"
+        self.assertEqual(C.main(["read", str(log), "--counter", str(self.out), "--out", str(out)]), 0)
+        text = out.read_text()
+        self.assertIn("- **The Winter Ball** `b.1` (vanilla): GBR Jan 3, USA Mar 9\n  - They   danced.\n"
+                      "  - Options: Fine.", text)
+        self.assertIn("**The Old Quest** `je_old` (vanilla): opened for GBR Jan 2", text)
+        self.assertIn("`je_old` (vanilla): FRA (Jan)", text)
+        self.assertIn("`b.3` (vanilla): FRA (Apr)", text)
+        self.assertIn("**A Club** `b.4` (vanilla): sent by decision found_club", text)
+        self.assertIn("- **GBR**: Jan 2 journal: The Old Quest `je_old`; Jan 3 The Winter Ball `b.1`; Jan 4", text)
+        report = C.tabulate(C.read_sources([log]))
+        self.assertIn("3 event fires: 2 vanilla, 1 mod (mod share 33%), 1 of them a start mod's.", report)
 
 
 def fire(side, eid, tag, date, where="events/x.txt:12"):
