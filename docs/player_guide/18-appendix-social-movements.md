@@ -52,11 +52,11 @@ The bar's level sets a phase, applied as a modifier on the journal entry:
 | Policy | Support per month | While active |
 |---|---|---|
 | Grassroots Organizing | +0.2 | +5% enactment success chance, +10% radicals from political movements |
-| Federal Protection | +0.3 | +5 acceptance, −5% Bureaucracy, −5% Authority, +25% enactment speed for Multicultural |
+| Federal Protection | +0.3 | +5 acceptance, −5% Bureaucracy, −5% Authority, +25% enactment speed for Universal Citizenship |
 | Gradualist Accommodation | +0.1 | −5% turmoil penalties, +2 acceptance |
 | Cooptation / Token Reform | +0.15 for 12 months | −10% turmoil penalties, +3 acceptance, +5% legitimacy penalty from ideological incoherence |
 | Suppression / Crackdown | −0.6 | +5% Authority, +10% turmoil penalties |
-| Segregationist Consolidation | −0.9 | +10% Authority, +30% radicals from political movements, −10 acceptance, −25% enactment speed for Multicultural |
+| Segregationist Consolidation | −0.9 | +10% Authority, +30% radicals from political movements, −10 acceptance, −25% enactment speed for Universal Citizenship |
 
 Acceptance figures apply to every people that isn't yours, in its homeland or
 outside it.
@@ -124,8 +124,8 @@ you side with tradition, modernize, or seek a theological compromise.
 ## Religious revival event list
 
 Each revival event is tied to a technology. State Atheism blocks all but Bread
-and Justice (titled Faith in the Underground there) and The Faithful Hand, which then tell of underground
-faith.
+and Justice (titled Faith in the Underground there) and The Faithful Hand, which
+then tell of underground faith.
 
 | Event | Technology (era) | Embracing it grants, for 20 years |
 |---|---|---|
@@ -179,10 +179,10 @@ Militancy rises with:
 It falls with more loyalists than radicals among your people, by the same
 measure (95% loyalists and no radicals take 33 points off), its group in
 government, its movement wanting no further law (−15), recognition (−15),
-patronage appointments (−15), a
-deal with you, Favor, and a recent defeat or conviction. An organization that wins its movement's
-revolution comes back Moderate, its Grievance and any conviction cleared; one
-that loses is driven underground.
+patronage appointments (−15), a deal with you, Favor, and a recent defeat or
+conviction. An organization that wins its movement's revolution comes back
+Moderate, its Grievance and any conviction cleared; one that loses is driven
+underground.
 
 ### What a Union's acts do
 
@@ -191,7 +191,7 @@ that loses is driven underground.
 | Rally | Moderate, Militant | A year of extra attraction for its movement |
 | Campaign | Moderate | Campaign money for its interest group, or that group's party during an election |
 | Drive | Moderate to Underground | Pressure on the firm's company town |
-| Strike | Militant, or in secret when Underground | Six months at the firm's seat: up to 7.5% less throughput in that state, the firm's Labor Peace rises, and your Strike journal entry moves closer to a general strike |
+| Strike | Militant, or in secret when Underground | Six months at the firm's seat: up to 7.5% less throughput in that state, 8.75% where the Union has a local, the firm's Labor Peace rises, and your Strike journal entry moves closer to a general strike |
 | Boycott | Militant | The firm loses Standing and Connections |
 | Assassinate | Armed | Tried first at a year's turn, with a 10% chance, at most once in five years, at the firm's head (never a head of state or an heir). It succeeds at 50%, less 5 for each level of Home Affairs and 15 under a secret police law, scaled by the wing's strength (as given for a wing of 50, at most 1.5 times that for a stronger one); a failure exposes the wing |
 | Sabotage | Armed, with Dynamite | The firm's strongest holding loses 15, and the buildings of its seat's state produce 10% less for a year, both for a wing of 50 and up to 1.5 times that for a stronger one |
@@ -225,8 +225,8 @@ random, whichever organization marches:
 
 **An attempt on the head of state or the heir.** One in twenty of an Armed
 anarchist, nihilist, dynastic or National organization's assassination attempts
-aims at your ruler, and one in twenty at your heir where you have one. Its chance is 30 for a
-wing of 50 (up to 45 for a stronger one), then:
+aims at your ruler, and one in twenty at your heir where you have one. Its
+chance is 30 for a wing of 50 (up to 45 for a stronger one), then:
 
 - No Police +5; Dedicated Police −10; Militarized Police −20.
 - −5 for each level of Home Affairs.
@@ -353,10 +353,11 @@ years, or 10 under Publicly Funded Elections.
 ### Talks over terms
 
 The Union states up to three asks, largest first: the ban lifted, its Demand's
-pledge (never a law barred by your No), recognition, an amnesty for its convicted leaders, and the Restrained
-posture dropped. Each round you accept them all, drop one, or break off. A drop
-costs 10 Favor, or counts further against acceptance if its Favor is short, and
-each drop makes it likelier to refuse; breaking off costs a point of Grievance
-and 5 outrage. A month after a drop it answers: accepted, it lays down its arms
-with the asks you kept and a five-year amnesty pledge; refused, you answer
-again, and after two refused counteroffers it walks away.
+pledge (never a law barred by your No), recognition, an amnesty for its
+convicted leaders, and the Restrained posture dropped. Each round you accept
+them all, drop one, or break off. A drop costs 10 Favor, or counts further
+against acceptance if its Favor is short, and each drop makes it likelier to
+refuse; breaking off costs a point of Grievance and 5 outrage. A month after a
+drop it answers: accepted, it lays down its arms with the asks you kept and a
+five-year amnesty pledge; refused, you answer again, and after two refused
+counteroffers it walks away.

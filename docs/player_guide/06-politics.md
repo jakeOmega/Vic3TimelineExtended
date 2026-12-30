@@ -22,11 +22,13 @@ Council Republic, Corporate State or Collective Governance. The base game checks
 this only when you enact a law. The mod checks again whenever a law changes and
 once a month: a law left without what it needs, or beside a law that rules it
 out, is replaced at once by the nearest law in its group that you can hold. Each
-replacement can set off more, but the law you enacted stays. Its tooltip doesn't
-list these replacements, so before you change your Governance Principles or
-Economic System, check which of your laws depend on them. An anarchist Council
-Republic that enacts a Presidential Republic loses Cooperative Ownership, and
-with it Anarchy, Collectivized Agriculture and Possession by Use.
+replacement can set off more, but the law you enacted stays.
+
+Its tooltip doesn't list these replacements, so before you change your
+Governance Principles or Economic System, check which of your laws depend on
+them. An anarchist Council Republic that enacts a Presidential Republic loses
+Cooperative Ownership, and with it Anarchy, Collectivized Agriculture and
+Possession by Use.
 
 ### Rights and society laws
 
@@ -56,14 +58,14 @@ This guide, like the game, uses the new names:
 Minority Rights pairs with Citizenship: most rungs need a compatible Citizenship
 law. Violent Hostility needs Ancestral, Cultural, Racialized or Confessional
 Citizenship, and Affirmative Action needs any Citizenship law but Ancestral,
-Racialized or Confessional and the Civil Rights Movement technology. Violent Hostility turns on violence against
-minorities, and the harsh end lets primary-culture homelands form more easily
-but wrecks colonial stability. Affirmative Action raises minimum local
-acceptance by 20, pulls migrants and steadies colonies, but institutions cost
-20% more bureaucracy. It also raises acceptance by 15 for pops that share no
-heritage with you and by 5 for those that share only a heritage group. With
-Social Justice Movements (era 9), which adds 5 to both, heritage stops
-mattering to acceptance.
+Racialized or Confessional and the Civil Rights Movement technology. Violent
+Hostility turns on violence against minorities, and the harsh end lets
+primary-culture homelands form more easily but wrecks colonial stability.
+Affirmative Action raises minimum local acceptance by 20, pulls migrants and
+steadies colonies, but institutions cost 20% more bureaucracy. It also raises
+acceptance by 15 for pops that share no heritage with you and by 5 for those
+that share only a heritage group. With Social Justice Movements (era 9), which
+adds 5 to both, heritage stops mattering to acceptance.
 
 Universal Citizenship needs the Ministry of Refugee Affairs, which in turn rules
 out Closed Borders. Adopting Closed Borders abolishes the ministry at once, and
@@ -75,11 +77,14 @@ acceptance instead of 100 and every other culture at 40; the state religion adds
 40, and an unrelated faith takes 20. Your Church and State law's figures come on
 top. Foreigners of your faith are full citizens, and your own people of another
 faith aren't, even in their homeland: under State Religion, a primary culture's
-pops of an unrelated faith fall to about 10. It suits a country whose conquered or arriving peoples
-share its religion. Few want it: theocrat, Carlist, Miguelist and integralist
-leaders and their movements, and the churches of the Papal States, Montenegro
-and Oman. The Devout otherwise disapprove, as do the Landowners, Rural Folk and
-Petite Bourgeoisie, and liberals and socialists oppose it hardest. Total Separation and State Atheism rule it out.
+pops of an unrelated faith fall to about 10. It suits a country whose conquered
+or arriving peoples share its religion.
+
+Few want it: theocrat, Carlist, Miguelist and integralist leaders and their
+movements, and the churches of the Papal States, Montenegro and Oman. The Devout
+otherwise disapprove, as do the Landowners, Rural Folk and Petite Bourgeoisie,
+and liberals and socialists oppose it hardest. Total Separation and State
+Atheism rule it out.
 
 Service and Proprietary Citizenship judge a pop by its profession. Both start
 from Assimilatory Citizenship's acceptance and then hold each class above or
@@ -87,25 +92,27 @@ below a line, your own people included. Under Service Citizenship, soldiers and
 officers of any culture stand at 80 or more and everyone else at 79 or less, one
 short of full acceptance. Under Proprietary Citizenship, aristocrats and
 capitalists stand at 80 or more, the middle class at 60 or more and the lower
-class at 59 or less. How much a worker loses at 59 depends on Minority Rights: a
-good deal under Discrimination, almost nothing under Protection. A pop that
-leaves the army or loses its property loses the standing with it. Neither law
-works with Violent Hostility or Ghettoization, which move to Discrimination when
-you enact one, nor with the enforced or codified caste system or Japan's Edo
-system.
+class at 59 or less.
+
+How much a worker loses at 59 depends on Minority Rights: a good deal under
+Discrimination, almost nothing under Protection. A pop that leaves the army or
+loses its property loses the standing with it. Neither law works with Violent
+Hostility or Ghettoization, which move to Discrimination when you enact one, nor
+with the enforced or codified caste system or Japan's Edo system.
 
 State-Led Language Reform starts a chain of choices. On enactment an event asks
 whether to revive a classical language, build a constructed one or simplify the
 existing tongue. Revival offers the classical language that fits your primary
 culture or state religion (Latin for Romance speakers, Sanskrit for Indo-Aryan
 ones and so on, 22 in all), each with a small bonus of its own. A country with a
-Turkic, Sinitic, Korean or Vietic primary culture, or one that has spent ten years
-under Civic Monolingualism, can also adopt a national script: cheaper schools,
-better access to education and faster assimilation, resented by the Devout. Later
-events ask
-whether an academy or an advisory panel governs the standard, and whether
-minority languages are protected. Each answer becomes an amendment on the law;
-repeal one and its event can fire again.
+Turkic, Sinitic, Korean or Vietic primary culture, or one that has spent ten
+years under Civic Monolingualism, can also adopt a national script: cheaper
+schools, better access to education and faster assimilation, resented by the
+Devout.
+
+Later events ask whether an academy or an advisory panel governs the standard,
+and whether minority languages are protected. Each answer becomes an amendment
+on the law; repeal one and its event can fire again.
 
 Three Human Augmentation laws need another law as well: Medical Augmentation
 Only needs Charity Hospitals, Private Health Insurance or Public Health
@@ -147,44 +154,49 @@ Licensed Modification settles as well as Morphological Freedom does.
 Clade Citizenship can't be enacted under Ban on Genetic Modification, and that
 law can't be enacted under it. The safety it gives works through the
 Demographics census: with aging slowed or ended, deaths at work and from
-accidents and violence are most of what still kills people. It also takes
-heritage out of acceptance. Each month it raises the acceptance from a shared
-heritage trait, a shared heritage trait group and no shared heritage to the
-highest of the three, so your Citizenship law's heritage figures rank no pop
-above another (language, religion and homeland still count). Every pop gets at
-least what a shared heritage trait gives, 60 under Racialized Citizenship, and
-pops with no shared heritage at least Morphological Freedom's 10 more than
-your Citizenship law gives them. The Devout, the Rural Folk and most groups
-that only tolerate Licensed Modification strongly oppose it. The groups that
-strongly support Morphological Freedom are content with either law, so the
-push from Morphological Freedom to Clade Citizenship comes from transhumanist
-leaders, the Transhumanist movement, and technocratic, positivist,
-meritocratic and modernizer leaders.
+accidents and violence are most of what still kills people.
 
-Prescribed Form, also from Morphological Freedom, is the state's answer: it
-sets a standard body and requires it, so no one can be told apart by looks.
-Each month it raises the three heritage figures to the highest of them, as
-Clade Citizenship does but with nothing added. Under the inclusive Citizenship
-laws that changes little; under Racialized Citizenship every pop gets the 60 a
-shared heritage trait gives. The law also gives 400 authority, raises the
-bureaucracy each state's population costs (about 9% more at era 12), adds 200%
-to assimilation, and takes 25% off Cultural Pull from Art and 50% off migration
-pull. Enacting it ends the morphological freedom debate as a failure. The
-fascist and ethno-nationalist ideologies strongly support it and the statist
-ones support it; the Devout and every group that values self-expression oppose
-it.
+It also takes heritage out of acceptance. Each month it raises the acceptance
+from a shared heritage trait, a shared heritage trait group and no shared
+heritage to the highest of the three, so your Citizenship law's heritage figures
+rank no pop above another (language, religion and homeland still count). Every
+pop gets at least what a shared heritage trait gives, 60 under Racialized
+Citizenship, and pops with no shared heritage at least Morphological Freedom's
+10 more than your Citizenship law gives them.
 
-Under the Hybrid Cultures and None settings of the Assimilation Across
-Heritages rule, the group also decides whether pops of another heritage group
-can join your majority culture: never under Natural Form, at half the usual
-rate under Licensed Modification, and at the full rate under Morphological
-Freedom, Clade Citizenship and Prescribed Form, each law's own assimilation
-figure applying on top. The New Tongue, a form of the Language cultural
-specialty, adds up to a quarter of the usual rate under any of them. Neighboring peoples that share a homeland you hold
-with one of your primary cultures, such as Greeks under Turkey, need no such
-law. Under Unrestricted this changes nothing. Ancestral
-Citizenship stops it under every law. See [Assimilation across
-heritage groups](08-states.md#assimilation-across-heritage-groups).
+The Devout, the Rural Folk and most groups that only tolerate Licensed
+Modification strongly oppose it. The groups that strongly support Morphological
+Freedom are content with either law, so the push from Morphological Freedom to
+Clade Citizenship comes from transhumanist leaders, the Transhumanist movement,
+and technocratic, positivist, meritocratic and modernizer leaders.
+
+Prescribed Form, also from Morphological Freedom, is the state's answer: it sets
+a standard body and requires it, so no one can be told apart by looks. Each
+month it raises the three heritage figures to the highest of them, as Clade
+Citizenship does but with nothing added. Under the inclusive Citizenship laws
+that changes little; under Racialized Citizenship every pop gets the 60 a shared
+heritage trait gives.
+
+The law also gives 400 authority, raises the bureaucracy each state's population
+costs (about 9% more at era 12), adds 200% to assimilation, and takes 25% off
+Cultural Pull from Art and 50% off migration pull. Enacting it ends the
+morphological freedom debate as a failure. The fascist and ethno-nationalist
+ideologies strongly support it and the statist ones support it; the Devout and
+every group that values self-expression oppose it.
+
+Under the Hybrid Cultures and None settings of the Assimilation Across Heritages
+rule, the group also decides whether pops of another heritage group can join
+your majority culture: never under Natural Form, at half the usual rate under
+Licensed Modification, and at the full rate under Morphological Freedom, Clade
+Citizenship and Prescribed Form, each law's own assimilation figure applying on
+top. The New Tongue, a form of the Language cultural specialty, adds up to a
+quarter of the usual rate under any of them.
+
+Neighboring peoples that share a homeland you hold with one of your primary
+cultures, such as Greeks under Turkey, need no such law. Under Unrestricted this
+changes nothing. Ancestral Citizenship stops it under every law.
+See [Assimilation across heritage
+groups](08-states.md#assimilation-across-heritage-groups).
 
 ### Laws on state power and information
 
@@ -202,53 +214,63 @@ heritage groups](08-states.md#assimilation-across-heritage-groups).
 In State Power, Unitary State gives 200 authority and faster incorporation.
 Federal System makes decrees 25% cheaper and calms movements but lowers tax
 capacity by 10%. Devolved Administration cuts the bureaucracy cost of
-institutions by 20%, slows assimilation and resists separatism and coups.
-Both slow [culture merges](08-states.md#culture-merges), Federal System by 20%
-and Devolved Administration by 40%.
-Traditional Vassalage strengthens the aristocrats and costs authority. With
-Private Actors on, the State Power law also sets how much of your **Regional
-Diversity**'s effect you take, its drag above 50 or its cohesion below: all of
-it under Unitary State, half under Federal System, 35% under Devolved
-Administration, where cooperative regional blocs can relieve most of a drag,
-and none under Traditional Vassalage (see [Regional
+institutions by 20%, slows assimilation and resists separatism and coups. Both
+slow [culture merges](08-states.md#culture-merges), Federal System by 20% and
+Devolved Administration by 40%. Traditional Vassalage strengthens the
+aristocrats and costs authority.
+
+With Private Actors on, the State Power law also sets how much of your
+**Regional Diversity**'s effect you take, its drag above 50 or its cohesion
+below: all of it under Unitary State, half under Federal System, 35% under
+Devolved Administration and none under Traditional Vassalage. Under the middle
+two, cooperative regional blocs can relieve most of a drag (see [Regional
 blocs](03-economy.md#regional-blocs)).
 
 In Judiciary, each law sets a ceiling for **Judicial Independence**, a score
 from 0 to 100: 10 for Executive Tribunals, 40 for Religious Courts, 60 for
 Algorithmic Jurisprudence, 70 for Statutory Courts and 100 for Constitutional
-Review and Judicial Supremacy, halved under Autocracy, Single-Party State and
-Algorithmic Governance. Each year the score rises toward the ceiling by its
-growth and falls 10 above it. Every court law gives a growth of 4; a free press,
-a voting law, Guaranteed Liberties and a literate public add to it, while
-censorship, a secret police and war take from it. Below zero growth the score
-falls even under its ceiling. At 100 it gives +10 legitimacy, half a point off credit
-standing, 10% more Capitalist investment and calmer losers of law changes.
+Review and Judicial Supremacy, halved under Autocracy or its variants,
+Single-Party State and Algorithmic Governance. Each year the score rises toward
+the ceiling by its growth and falls 10 above it. Every court law gives a growth
+of 4; a free press, a voting law, Guaranteed Liberties and a literate public add
+to it, while censorship, a secret police and war take from it. Below zero growth
+the score falls even under its ceiling.
+
+At 100 it gives +10 legitimacy, half a point off the interest rate your credit
+standing sets, 10% more Capitalist investment and calmer losers of law changes.
+
 Executive Tribunals give authority and override capacity. Statutory Courts give
 an elected government legitimacy from votes and an unelected one authority.
 Constitutional Review and Judicial Supremacy cost override capacity and lower
 the enactment success of the constitutional law groups by 10% and 15%, and
-Judicial Supremacy that of the rights laws too; each law's tooltip lists what
-it does. Cutting the courts to a ceiling 20 or more below the score raises your
-risk premium and costs legitimacy for five years, and from a gap of 40 lawyers
-take to the streets. Religious Courts need an established religion. The
-[National Politics tab](01-introduction.md#the-national-politics-tab) of the
-Politics panel shows the score heading for its ceiling, and what the courts give
-you now.
+Judicial Supremacy that of the rights laws too; each law's tooltip lists what it
+does.
+
+Cutting the courts to a ceiling 20 or more below the score raises your risk
+premium and costs legitimacy for five years, and from a gap of 40 lawyers take
+to the streets. Religious Courts need an established religion. The [National
+Politics tab](01-introduction.md#the-national-politics-tab) of the Politics
+panel shows the score heading for its ceiling, and what the courts give you now.
 
 Under Constitutional Review and Judicial Supremacy a law you force through goes
-to the courts once it passes (see [Forceful Legislation](#forceful-legislation)),
-and they rule six months later. They strike it down if Judicial Independence is
-at least 90 when you only expedited it, 60 when you pushed it forward
-decisively, or 30 when you forced it through, and otherwise uphold it. A tax bill you force through the tax code goes to them too, struck down at 80. The courts also take up cases of their own: a law passed by an ordinary vote
+to the courts once it passes (see [Forceful
+Legislation](#forceful-legislation)), and they rule six months later. They
+strike it down if Judicial Independence is at least 90 when you only expedited
+it, 60 when you pushed it forward decisively, or 30 when you forced it through,
+and otherwise uphold it. A tax bill you force through the tax code goes to them
+too, struck down at 80.
+
+The courts also take up cases of their own: a law passed by an ordinary vote
 that cuts rights (free speech, citizenship, women's rights, slavery, minority,
 LGBTQ or privacy rights, or leaving Guaranteed Liberties) goes to them when
 Judicial Independence is at least 50, at most once every five years, and they
-strike it down at 70. Against a ruling you can comply, which puts the
-old law back and earns legitimacy and 5 points of the score; defy the court,
-which costs 20 points and raises your risk premium for five years; or pack it,
-which costs 15 points and authority, and leaves a court that challenges nothing
-for ten years. A year after packing you may turn the courts into Statutory
-Courts.
+strike it down at 70.
+
+Against a ruling you can comply, which puts the old law back and earns
+legitimacy and 5 points of the score; defy the court, which costs 20 points and
+raises your risk premium for five years; or pack it, which costs 15 points and
+authority, and leaves a court that challenges nothing for ten years. A year
+after packing you may turn the courts into Statutory Courts.
 
 Seven amendments change what the courts do (see [Amendments to the mod's
 laws](#amendments-to-the-mods-laws)), and landmark cases come once each when the
@@ -306,9 +328,9 @@ Bedouin), Pashtunwali (Pashtun) or Adyghe Khabze (Circassian). Armies then lose 
 less morale and gain experience only 10% faster, and conquest makes 5% fewer
 radicals. The amendment comes and goes by itself.
 
-Patriotic, Militarist, Fascist and Vanguardist groups and Jingoist leaders favor Total War,
-Traditionalists and Theocrats Traditional Rules of War, Reformers and the Pious
-War Crimes Forbidden, Liberals, Market Liberals and Humanitarians both
+Patriotic, Militarist, Fascist and Vanguardist groups and Jingoist leaders favor
+Total War, Traditionalists and Theocrats Traditional Rules of War, Reformers and
+the Pious War Crimes Forbidden, Liberals, Market Liberals and Humanitarians both
 Humanitarian Regulations and Limited War, and Pacifists and Anarchists Limited
 War.
 
@@ -326,11 +348,13 @@ Each law also carries an infamy standing, charged once when the law takes
 effect: Total War +25, Traditional Rules of War 0, War Crimes Forbidden −10,
 Humanitarian Regulations −15 and Limited War −20. Moving to a looser law adds
 the full difference between the two standings to your infamy. Moving to a
-stricter law takes off 90% of it, rounded down. So moving from Traditional
-Rules of War to Total War adds 25 infamy, moving back takes 22 off, and moving
-from Total War to Limited War takes 40 off. A move there and back costs you 1
-to 5 infamy. Infamy can't fall below 0, so a cut made while you have little
-infamy is partly lost. The enactment preview shows the change.
+stricter law takes off 90% of it, rounded down.
+
+So moving from Traditional Rules of War to Total War adds 25 infamy, moving back
+takes 22 off, and moving from Total War to Limited War takes 40 off. A move
+there and back costs you 1 to 5 infamy. Infamy can't fall below 0, so a cut made
+while you have little infamy is partly lost. The enactment preview shows the
+change.
 
 A change of law takes the usual enactment time, so moving to Total War when a
 war breaks out costs months and holds up your other laws. The AI moves to Total
@@ -356,15 +380,17 @@ policy](04-banking.md).
 
 Every country starts with Unrestricted Automation. Industrial Robotics (era 8)
 unlocks the other three laws, along with Robotic Assembly Lines, the first of
-the methods they act on. Two of them scale with your automated share: the part of your
-building levels that run a robotic or AI-managed production method, out of all
-levels of the buildings that have one. The tooltips of the law group and of
-those two laws show the share, counted once a month. The methods are factory
-automation from robotic assembly up and the AI-managed tier, AI-managed power
-plants and networks, Fully Automated Content Creation, Automated Labs, the
-automated Deep-Sea Mine, robot and drone services in Urban Centers, Autonomous
-Logistics in Trade Centers, self-driving trains, highways and harvesters, and
-Robotic Barns on ranches. Each one says Robotic or AI-Managed in its tooltip.
+the methods they act on. Two of them scale with your automated share: the part
+of your building levels that run a robotic or AI-managed production method, out
+of all levels of the buildings that have one. The tooltips of the law group and
+of those two laws show the share, counted once a month.
+
+The methods are factory automation from robotic assembly up and the AI-managed
+tier, AI-managed power plants and networks, Fully Automated Content Creation,
+Automated Labs, the automated Deep-Sea Mine, robot and drone services in Urban
+Centers, Autonomous Logistics in Trade Centers, self-driving trains, highways
+and harvesters, and Robotic Barns on ranches. Each one says Robotic or
+AI-Managed in its tooltip.
 
 | Law | At an automated share of 100% | You pay |
 |---|---|---|
@@ -379,18 +405,21 @@ Under the quotas, buildings on a withdrawn method change to one still allowed.
 The Trade Unions back Human Labor Quotas and the Industrialists Unrestricted
 Automation.
 
-Displaced Workers is the cost of automating while people need work. Each
-month, the building levels that switched to a robotic or AI-managed method
-join a pool of displaced workers, as points of your automated share. A switch
-counts in full at 10% unemployment and in proportion below it, so a country
-short of workers barely pays. New buildings and conquered states displace
-nobody. Each month about 6% of the pool finds other work, 8% under Public
-Schools and 7% under the other schools laws, and 2 points more for each of a
-retraining program, Worker Board Seats and a wage pact. A pool of 10 points gives −3 Trade Unions approval
-and +10% radicals from movements, and a larger pool more, up to three times as
-much. Robot Tax halves what each switch adds, and under the Dividend or the
-quotas a switch adds nothing, while workers already displaced drain away at
-the usual pace. The Displaced Workers card on the [National Politics
+Displaced Workers is the cost of automating while people need work. Each month,
+the building levels that switched to a robotic or AI-managed method join a pool
+of displaced workers, as points of your automated share. A switch counts in full
+at 10% unemployment and in proportion below it, so a country short of workers
+barely pays. New buildings and conquered states displace nobody.
+
+Each month about 6% of the pool finds other work, 8% under Public Schools and 7%
+under the other schools laws, and 2 points more for each of a retraining
+program, Adult Education, Worker Board Seats and a wage pact. A pool of 10
+points gives −3 Trade Unions approval and +10% radicals from movements, and a
+larger pool more, up to three times as much.
+
+Robot Tax halves what each switch adds, and under the Dividend or the quotas a
+switch adds nothing, while workers already displaced drain away at the usual
+pace. The Displaced Workers card on the [National Politics
 tab](01-introduction.md#the-national-politics-tab) shows the pool, the rise so
 far this year and what moves it.
 
@@ -439,13 +468,12 @@ instead.
 ### Who staffs the administration
 
 Three Bureaucracy laws decide who does the work of your Government
-Administrations in ways this chapter covers: the mod's Contracted
-Administration and Automated Bureaucracy, and the base game's Communal
-Administration, which the mod opens to more governments. Each replaces
-Professional Bureaucrats there with its own staffing. The mod's two also hold
-the bureaucrats' political strength below what the other administrations give
-them.
-Automated Bureaucracy is covered further in [Machine administration and machine
+Administrations in ways this chapter covers: the mod's Contracted Administration
+and Automated Bureaucracy, and the base game's Communal Administration, which
+the mod opens to more governments. Each replaces Professional Bureaucrats there
+with its own staffing. The mod's two also hold the bureaucrats' political
+strength below what the other administrations give them. Automated Bureaucracy
+is covered further in [Machine administration and machine
 rule](#machine-administration-and-machine-rule).
 
 | | Contracted Administration | Communal Administration | Automated Bureaucracy |
@@ -461,8 +489,8 @@ Government Administration level employs half the bureaucrats and buys Services
 from its state in their place, so the switch saves money where wages are high,
 and the bureaucrats it frees can take other jobs. Services are a local good: in
 a state whose Urban Centers make few of them, the price rises and the saving
-shrinks or disappears, and a shortage cuts the building's output. Contracts also run over
-budget, so every institution costs more bureaucracy.
+shrinks or disappears, and a shortage cuts the building's output. Contracts also
+run over budget, so every institution costs more bureaucracy.
 
 Communal Administration is the bureaucracy for a council republic or an
 anarchist society. Two thirds of its representatives work as clerks, who earn
@@ -500,16 +528,21 @@ enact no other Bureaucracy law. It dissolves your parties and makes a republic
 an Algorithmic Directorate, or an Algorithmic Commons under [Collective
 Governance](#collective-governance). A theocracy, or a republic that founded the
 Church of the Sacred Machine, becomes a Machine Oracle; a monarchy keeps its own
-government type and succession, and its crown halves both the Algorithmic Mandate
-and the extra radicals and loyalists described below (Crown and Algorithm). Laws pass 50% faster, research runs 10%
-faster, decrees cost a quarter less and you can run two more companies. It has
-no clout or votes to draw legitimacy from, so it gives 70 legitimacy flat and
-the rest comes from results: the Algorithmic Mandate adds legitimacy while
+government type and succession, and its crown halves both the Algorithmic
+Mandate and the extra radicals and loyalists described below (Crown and
+Algorithm).
+
+Laws pass 50% faster, research runs 10% faster, decrees cost a quarter less and
+you can run two more companies.
+
+It has no clout or votes to draw legitimacy from, so it gives 70 legitimacy flat
+and the rest comes from results: the Algorithmic Mandate adds legitimacy while
 living standards run ahead of what people expect and takes it away while they
 fall behind, up to 40 either way, and it shrinks as expectations catch up.
+
 Taxes, your head of state's interest group and timed modifiers count as usual,
-so with a steady standard of living you sit near 70 plus those, a boom takes
-you to or near 100 even under heavier taxes, and a deep slump drops you toward
+so with a steady standard of living you sit near 70 plus those, a boom takes you
+to or near 100 even under heavier taxes, and a deep slump drops you toward
 Unstable Government. Radicals and loyalists from changes in living standards
 double as well, so a falling standard of living turns on you fast.
 
@@ -540,25 +573,28 @@ better-off. Guards break strikes, which costs the Trade Unions strength and
 feeds the Labor Movement, and a force that answers to its clients is harder
 to turn on the legislature (see [Forceful Legislation](#forceful-legislation)).
 
-Only Corpocrat leaders, and a custom religion's Corporate Rule, favor Private
-Policing. Market liberals and plutocrats are indifferent. Socialists, social
-democrats, radicals, humanitarians, egalitarians, paternalists, patriots,
-jingoists, fascists, integralists and authoritarians oppose it, and
-anarchists and communists strongly oppose it. The AI enacts it only under a
-Corpocrat ruler. A country that loses its market economy or becomes a Council
-Republic moves to Dedicated Police Force, keeping its Ministry's investment.
+Only Corpocrat leaders, the pro-slavery movements and a custom religion's
+Corporate Rule favor Private Policing. Market liberals and plutocrats are
+indifferent. Socialists, social democrats, radicals, humanitarians,
+egalitarians, paternalists, patriots, jingoists, fascists, integralists and
+authoritarians oppose it, and anarchists and communists strongly oppose it. The
+AI enacts it only under a Corpocrat ruler. A country that loses its market
+economy or becomes a Council Republic moves to Dedicated Police Force, keeping
+its Ministry's investment.
 
-Two amendments adjust a police law without replacing it (see [Amendments to
-the mod's laws](#amendments-to-the-mods-laws)). Corporate Security Powers gives
+Two amendments adjust a police law without replacing it (see [Amendments to the
+mod's laws](#amendments-to-the-mods-laws)). Corporate Security Powers gives
 companies police powers in their own mines, mills and company towns beside a
 public force, from Corporate Charters on. Interest groups take the same stance
 on it as on Private Policing, so until Corpocrats appear (Mutual Funds) it
-depends on the Industrialists, who sponsor it whatever their leader; the Guards at the Mill
-Gate event offers it during the debate. Civilian Oversight sets up review boards for
-complaints against police officers and licensed firms, from the Civil Rights
-Movement technology on, and interest groups judge it as they judge Guaranteed
-Liberties; the Who Watches the Watchmen event offers it during the debate. It
-pays most where many pops are Second-Rate Citizens or face Open Prejudice.
+depends on the Industrialists, who sponsor it whatever their leader; the Guards
+at the Mill Gate event offers it during the debate.
+
+Civilian Oversight sets up review boards for complaints against police officers
+and licensed firms, from the Civil Rights Movement technology on, and interest
+groups judge it as they judge Guaranteed Liberties; the Who Watches the Watchmen
+event offers it during the debate. It pays most where many pops are Second-Rate
+Citizens or face Open Prejudice.
 
 ### Who inherits
 
@@ -584,57 +620,59 @@ as Universal Heir and moves to Possession by Use if it now has Cooperative
 Ownership, else to Forced Heirship if you have Egalitarianism, else to
 Customary Inheritance; Possession by Use falls the same way.
 
-**Dynastic Wealth** measures, from 0 to 100, how much of your wealth sits
-in great family fortunes that pass down whole. It is not the Gini coefficient,
+**Dynastic Wealth** measures, from 0 to 100, how much of your wealth sits in
+great family fortunes that pass down whole. It is not the Gini coefficient,
 which measures how unequally this year's income is spread: a country can have
-very unequal incomes and few great fortunes, or the reverse. Each state keeps its own score, which moves 3% of the
-way to its own target each year, and your country's figure is the states'
-average, weighted by where property is held. A state's target starts at 50, and
-the law (the table above) and its amendments move it, together at most 50 either
-way. Land tenure, who owns the state's capital, how unequal
-incomes are, how large its fortunes are, taxes on wealth, your economic laws,
-whether health care, schooling and ideas are provided or sold, and your slavery
-law move it from there. Financial Districts and company headquarters employ
-their owners as a fixed partnership plus a few more a level, so the larger a
-district or company grows, the fewer people own each level and the richer each
-one is. Scale of Fortunes compares the property each owner in a state's
-districts and private headquarters holds with the world's figure at the start
-of the game: +4 for each doubling, at most +10, and −4 for each halving, at
-most −5.
-Laissez-Faire (+10), Extraction Economy (+5), Freedom of Contract and Guilds and
-Chartered Monopolies (+5) raise it; Interventionism, Antitrust Enforcement and
-Regulated Utilities (−5 each) lower it. Private Health Insurance, Private
-Schools, Terakoya and Traditional IP Protection (+5 each) and Strict IP
-Protection (+10) raise it; Public Health Insurance and Public Schools (−5 each)
-lower it. Colonial Slavery, Legacy Slavery and Debt Slavery (+10 each) and
-Slave Trade (+5) raise it too, whatever the number of slaves; an open trade keeps
-slaves cheap and ownership wide. Each inheritance, land, tax,
-economic, health, school, IP and slavery law that moves it lists its part among
-its modifiers, and so does each inheritance amendment. Once your banking cycle has
-started, the return on capital against growth moves it too: twice the gap
-between your policy rate less inflation and your economy's growth over about
-five years, at most 5 either way. War losses, a lost war that
-cost you a war goal, a winning revolution of the left, a banking crash, a
-hyperinflation crisis and land reform knock scores down at once. The
-hyperinflation crisis takes 5 each time it fires and 5 more if you reform the
-currency. Land reform is Peasant Proprietorship or
-Collectivized Agriculture replacing Serfdom or Tenant Farmers, and takes up to 10
-from a farming state. A banking cycle's Frenzy raises every score by 5, once a
-cycle. When the state-owned share of a state's capital rises 10 points or more
-in a year, whether the state takes buildings over or builds faster than private
-owners do, the state loses half a point for each point, up to 10; when the share
-falls as far, it gains the same. Devastation lowers a state's score every year
-it lasts. A new law therefore takes
-about a generation to show: a country that abolishes entail still has great
-houses twenty years later.
+very unequal incomes and few great fortunes, or the reverse.
 
-Your country's figure sets the political weight of great fortunes and how
-fast speculation builds. Above 50, Great Family Fortunes strengthens the
-Aristocrats and Capitalists and adds bubble pressure to the banking cycle, by
-20% and 0.3 a month at 80; below 50, Dispersed Wealth weakens both and takes
-bubble pressure off, by 20% and 0.4 a month at 20. Concentrated wealth grows faster but crashes more often; dispersed
-wealth grows slower but steadier. Each state's own score does the rest in that
-state:
+Each state keeps its own score, which moves 3% of the way to its own target each
+year, and your country's figure is the states' average, weighted by where
+property is held. A new law therefore takes about a generation to show: a
+country that abolishes entail still has great houses twenty years later.
+
+A state's target starts at 50. The inheritance law (the table above) and its
+amendments move it by at most 50 either way together, and these laws move it
+too, each listing its part among its modifiers:
+
+| Laws | Raise the target | Lower the target |
+|---|---|---|
+| Economic System | Laissez-Faire +10, Extraction Economy +5 | Interventionism −5 |
+| Antitrust & Market Structure | Freedom of Contract +5, Guilds and Chartered Monopolies +5 | Antitrust Enforcement −5, Regulated Utilities −5 |
+| Health and schools | Private Health Insurance +5, Private Schools +5, Terakoya +5 | Public Health Insurance −5, Public Schools −5 |
+| Intellectual property | Strict IP Protection +10, Traditional IP Protection +5 | None |
+| Slavery | Colonial, Legacy and Debt Slavery +10 each, Slave Trade +5, whatever the number of slaves | None |
+
+Land tenure, taxes on wealth, who owns the state's capital, how unequal incomes
+are and how large its fortunes are also count. Financial Districts and company
+headquarters employ their owners as a fixed partnership plus a few more a level,
+so the larger a district or company grows, the fewer people own each level and
+the richer each one is. Scale of Fortunes compares the property each owner in a
+state's districts and private headquarters holds with the world's figure at the
+start of the game: +4 for each doubling, at most +10, and −4 for each halving,
+at most −5.
+
+Once your banking cycle has started, the return on capital against growth moves
+the target as well: twice the gap between your policy rate less inflation and
+your economy's growth over about five years, at most 5 either way.
+
+Some events move the score itself at once:
+
+| Event | Change |
+|---|---|
+| War losses, a lost war that cost you a war goal, a winning revolution of the left or a banking crash | Down |
+| A hyperinflation crisis | −5 each time it fires, and −5 more if you reform the currency |
+| Land reform: Peasant Proprietorship or Collectivized Agriculture replaces Serfdom or Tenant Farmers | Up to −10 in a farming state |
+| A banking cycle's Frenzy | +5 in every state, once a cycle |
+| The state-owned share of a state's capital rises 10 points or more in a year, by takeovers or by building faster than private owners | Half a point down for each point, at most −10; the same gain when the share falls as far |
+| Devastation | Down every year it lasts |
+
+Your country's figure sets the political weight of great fortunes and how fast
+speculation builds. Above 50, Great Family Fortunes strengthens the Aristocrats
+and Capitalists and adds bubble pressure to the banking cycle, by 20% and 0.3 a
+month at 80; below 50, Dispersed Wealth weakens both and takes bubble pressure
+off, by 20% and 0.4 a month at 20. Concentrated wealth grows faster but crashes
+more often; dispersed wealth grows slower but steadier. Each state's own score
+does the rest in that state:
 
 | A state's score | Modifier | Effect at 80 (or 20) |
 |---|---|---|
@@ -645,26 +683,28 @@ state:
 Every effect starts at 50 and grows with the distance from it, so a state at 65
 gets half the table's figure. Past 80 or 20 it keeps growing: the concentrated
 side to two thirds more at 100, the dispersed side, more slowly, to a third more
-at 0. A state's modifiers update with its yearly count, so a war loss or an event
-that moves the scores reaches them within a year. A capital full of Financial
-Districts can carry Concentrated Property while your country as a whole sits
-below 50. The Inheritance group's description shows the score and where it is
-heading, and the Wealth section of the [Demographics tab](08-states.md#demographics)
-shows what sets the target. A state's Dynastic Wealth tile, on the state
-panel, shows its own score and the modifiers it carries from it and from the
-inheritance law. With the census off (the rule's Disabled setting)
-the tab is gone, but Dynastic Wealth and all
-its effects still run and the group's description still shows the score.
+at 0. A state's modifiers update with its yearly count, so a war loss or an
+event that moves the scores reaches them within a year. A capital full of
+Financial Districts can carry Concentrated Property while your country as a
+whole sits below 50.
+
+The Inheritance group's description shows the score and where it is heading, and
+the Wealth section of the [Demographics tab](08-states.md#demographics) shows
+what sets the target. A state's Dynastic Wealth tile, on the state panel, shows
+its own score and the modifiers it carries from it and from the inheritance law.
+With the census off (the rule's Disabled setting) the tab is gone, but Dynastic
+Wealth and all its effects still run and the group's description still shows the
+score.
 
 The farming effects follow the share of Peasants and Farmers in each state.
-Under Forced Heirship, smallholders have fewer children so the farm is not
-split again, and stay on their plots; under Primogeniture & Entail families
-are large and the younger sons leave the land. Industrial states are hardly
-touched, so the effect fades as you urbanize. Under the Demographics rule's Full
-setting the census carries the birth effects instead: Forced Heirship's through
-family limitation and Primogeniture's through late marriage (see
-[Reading the figures](08-states.md#reading-the-figures)). States update once a year, so a
-new law takes up to a year to reach them.
+Under Forced Heirship, smallholders have fewer children so the farm is not split
+again, and stay on their plots; under Primogeniture & Entail families are large
+and the younger sons leave the land. Industrial states are hardly touched, so
+the effect fades as you urbanize. Under the Demographics rule's Full setting the
+census carries the birth effects instead: Forced Heirship's through family
+limitation and Primogeniture's through late marriage (see [Reading the
+figures](08-states.md#reading-the-figures)). States update once a year, so a new
+law takes up to a year to reach them.
 
 Four amendments adjust the inheritance laws (see [Amendments to the mod's
 laws](#amendments-to-the-mods-laws)). Estate Duties and the Birthright
@@ -675,15 +715,15 @@ the land. A law's amendments leave with it. When you enact another law with
 private estates, the debate events offer to carry an estate duty, the
 Endowment or the farm rule over.
 
-Once you have held a law for 20 years, its generation event can come, at
-most once every 25 years: The Cadet Sons under Primogeniture & Entail, The Last
-Division under Forced Heirship (one answer attaches Undivided Farm Succession)
-The Founder's Will under Freedom of Testation, The Hidden Estates under State
-as Universal Heir and The Empty Holding under Possession by Use. The Great
-Estates for Sale comes after 15 years of an estate duty, and The First Cohort
-once, five years after you attach the Birthright Endowment. At most one of
-them comes in a year. Their answers move the score, a pop group or a modifier
-for up to ten years.
+Once you have held a law for 20 years, its generation event can come, at most
+once every 25 years: The Cadet Sons under Primogeniture & Entail, The Last
+Division under Forced Heirship (one answer attaches Undivided Farm Succession),
+The Founder's Will under Freedom of Testation, The Hidden Estates under State as
+Universal Heir and The Empty Holding under Possession by Use. The Great Estates
+for Sale comes after 15 years of an estate duty, and The First Cohort once, five
+years after you attach the Birthright Endowment. At most one of them comes in a
+year. Their answers move the score, a pop group or a modifier for up to ten
+years.
 
 With Biological Immortality, Posthumous Title asks whether a
 person can outlive their estate. Recognizing continuity of title freezes
@@ -719,20 +759,24 @@ bypass the legislature, if your authority income covers the cheapest option.
 What it allows depends on your **Legislative Override Capacity**, summed from
 your laws, your institutions and a few technologies and power bloc principles.
 The [Nation tab](01-introduction.md#the-nation-tab) shows it with every source.
+
 Among the laws, Autocracy and Single-Party State give 3, Algorithmic Governance
 2 and Unitary State 1; Universal Suffrage, Liquid Democracy, Anarchy and
-Traditional Vassalage take away 3, and Guaranteed Liberties, Devolved Administration and Communal
-Administration 2. Among the courts, Executive Tribunals give 1 and Algorithmic
-Jurisprudence 2 under Algorithmic Governance; Constitutional Review takes away
-2 and Judicial Supremacy 3.
+Traditional Vassalage take away 3, and Guaranteed Liberties, Devolved
+Administration and Communal Administration 2. Among the courts, Executive
+Tribunals give 1 and Algorithmic Jurisprudence 2 under Algorithmic Governance;
+Constitutional Review takes away 2 and Judicial Supremacy 3.
+
 Establishing the Ministry of Thought Control adds 2, and the ministries of
-Propaganda and of Intelligence and Security 1 each. The Policing laws count
-too, from −0.5 for No Police and Private Policing to +1 for a Militarized
-Police Force, and the Civilian Oversight amendment takes away 0.5. Each level of
+Propaganda and of Intelligence and Security 1 each. The Policing laws count too,
+from −0.5 for No Police and Private Policing to +1 for a Militarized Police
+Force, and the Civilian Oversight amendment takes away 0.5. Each level of
 investment adds a fraction more: 0.4 in Thought Control, 0.2 in Propaganda and
 0.1 in the Ministry of Public Safety, the base game's Law Enforcement
-institution under its new name. Below 0, the event never appears, and each
-stronger option also needs authority income above its own cost.
+institution under its new name.
+
+Below 0, the event never appears, and each stronger option also needs authority
+income above its own cost.
 
 <!-- screenshot: the Forceful Legislation event with all three bypass options available -->
 
@@ -742,10 +786,11 @@ stronger option also needs authority income above its own cost.
 | Push the law forward decisively | 2 | 500 | +25 amenability, +15% success, half the stalls, one more setback allowed, 20% faster | Opposition −3 approval, −5 legitimacy, movements radicalize more, capacity −2 |
 | Force the law through, consequences be damned | 4 | 750 | +50 amenability, +25% success, three quarters fewer stalls, two more setbacks, 35% faster, jumps one enactment phase | Opposition −5 approval, −10 legitimacy, more radicals, some upper-strata radicals at once, capacity −3 |
 
-Each option also lowers Judicial Independence by 5, 10 or 20. That loss
-doesn't fade: the score climbs back at its usual yearly growth. Under Constitutional
+Each option also lowers Judicial Independence by 5, 10 or 20. That loss doesn't
+fade: the score climbs back at its usual yearly growth. Under Constitutional
 Review or Judicial Supremacy the law then goes to the courts, which may strike
-it down (see [Laws on state power and information](#laws-on-state-power-and-information)).
+it down (see [Laws on state power and
+information](#laws-on-state-power-and-information)).
 
 The authority cost fades out over five years too. More capacity makes it
 cheaper: a few percent off from 2 (about 9% at 4), then 20% at 5 and half at 8.
@@ -779,23 +824,25 @@ included, from 5 levels to 9.
 | Ministry of Religion | Mass Media | State Religion (or a variant) or Freedom of Conscience | +20% conversion, clergy political strength, acceptance of the state religion |
 | Ministry of International Aid | Intergovernmental Organizations | | Strengthens the Ministry of Foreign Affairs, which also costs more; +0.15 UN Authority Target a level (see [What counts toward Policy](10-united-nations.md#what-counts-toward-policy)) |
 
-Ministries take another name where it fits. The Ministry of War becomes
-the Ministry of Defense once you have Combined Arms, and a Department of War or
-of Defense in a presidential republic. The National Bank is a State Bank under
+Ministries take another name where it fits. The Ministry of War becomes the
+Ministry of Defense once you have Combined Arms, and a Department of War or of
+Defense in a presidential republic. The National Bank is a State Bank under
 State-Owned Banking, and otherwise the Bank of England, the Bank of France, the
 Bank of Japan, or in America the Bank of the United States (the Federal Reserve
-from 1913). Labor, Intelligence and Security, and Propaganda follow the form of
-government: a council republic has a People's Commissariat of Labor, a
-Committee for State Security and a Department of Agitation and Propaganda; a
-corporate state a Ministry of Corporations, a Directorate of State Security and
-a Ministry of Popular Culture; a presidential republic a Department of Labor
-and a National Intelligence Agency. Propaganda is the Ministry of Guidance in a
-theocracy and the Ministry of Information in a parliamentary or presidential
-republic. The other ministries do the same by government, faith or country: a
-council republic's Ministry of Science is an Academy of Sciences, an Orthodox
-monarchy's Ministry of Religion a Holy Synod, and Britain's Ministry of Foreign
-Affairs the Foreign Office. The laws keep their names, and a name changes no
-figure.
+from 1913).
+
+Labor, Intelligence and Security, and Propaganda follow the form of government:
+a council republic has a People's Commissariat of Labor, a Committee for State
+Security and a Department of Agitation and Propaganda; a corporate state a
+Ministry of Corporations, a Directorate of State Security and a Ministry of
+Popular Culture; a presidential republic a Department of Labor and a National
+Intelligence Agency. Propaganda is the Ministry of Guidance in a theocracy and
+the Ministry of Information in a parliamentary or presidential republic.
+
+The other ministries do the same by government, faith or country: a council
+republic's Ministry of Science is an Academy of Sciences, an Orthodox monarchy's
+Ministry of Religion a Holy Synod, and Britain's Ministry of Foreign Affairs the
+Foreign Office. The laws keep their names, and a name changes no figure.
 
 The Environmental Movement radicalizes while your Ministry of the Environment is
 funded below its cap, or missing once you have researched the Environmental
@@ -809,14 +856,16 @@ Interest groups sponsor amendments to the mod's laws as they do for base-game
 laws, and every one of them also comes with an event or another way into the
 game: most are offered by enactment events as the price of passage, and most can
 also be asked for later, on a law already in force (see [Amendment
-petitions](#amendment-petitions)). Eleven
-amendments attach to base-game laws: the Spoils System, Corporate Security
-Powers, Civilian Oversight, First Past the Post, Worker Board Seats, the three
-on citizenship (Naturalization by Residence, Citizenship Through Service and
-Citizenship by Investment) and the three on schools (Tuition-Free Higher
-Education, Guaranteed Places and Adult Education). Under the Legislated Tax Code rule's legislated
-settings the tax rates are amendments to the Legislated Tax Code law, and only tax
-bills change them (see [Taxation (experimental)](05-tax-code.md)).
+petitions](#amendment-petitions)).
+
+Eleven amendments attach to base-game laws: the Spoils System, Corporate
+Security Powers, Civilian Oversight, First Past the Post, Worker Board Seats,
+the three on citizenship (Naturalization by Residence, Citizenship Through
+Service and Citizenship by Investment) and the three on schools (Tuition-Free
+Higher Education, Guaranteed Places and Adult Education). Under the Legislated
+Tax Code rule's legislated settings the tax rates are amendments to the
+Legislated Tax Code law, and only tax bills change them (see [Taxation
+(experimental)](05-tax-code.md)).
 
 | Amendment | Attaches to | Effect |
 |---|---|---|
@@ -850,10 +899,10 @@ bills change them (see [Taxation (experimental)](05-tax-code.md)).
 | Undivided Farm Succession | Forced Heirship, Customary Inheritance | Dynastic Wealth target +10; ends Forced Heirship's farming effects, and in farming states the siblings who don't inherit leave the land. Judged as Peasant Proprietorship; the Rural Folk sponsor it, and the One Heir to the Farm event offers it |
 | Suspension of Habeas Corpus | Statutory Courts, Constitutional Review | Suppression 25% cheaper; Judicial Independence ceiling −20%; −5 legitimacy. Only at war, and it lapses when the war ends. Judged as Secret Police; the Armed Forces ask for it |
 | Judicial Elections | Statutory Courts, Constitutional Review | +5 legitimacy; Judicial Independence ceiling −20. Under an elected government. Judged as Universal Suffrage; offered while either law is enacted |
-| Mixed Commercial Courts | Religious Courts, Executive Tribunals | Half a point off credit standing; ceiling +10; Devout −5% political strength. Judged as Free Trade; the Industrialists or Petite Bourgeoisie ask for it |
+| Mixed Commercial Courts | Religious Courts, Executive Tribunals | Borrowing costs half a point less; ceiling +10; Devout −5% political strength. Judged as Free Trade; the Industrialists or Petite Bourgeoisie ask for it |
 | Jury Trials | Statutory Courts, Constitutional Review | Ceiling +10; +3 legitimacy; suppression 10% costlier. Judged as Guaranteed Liberties; offered while either law is enacted |
 | Military Tribunals for Civilians | Executive Tribunals, Statutory Courts | Suppression 15% cheaper; Armed Forces +10% political strength; ceiling −20%. Judged as Outlawed Dissent; the Armed Forces ask for it in unrest |
-| People's Tribunals | Executive Tribunals under a Single-Party State | Suppression 20% cheaper; movements give 10% more loyalists; half a point on credit standing. It lapses without the Single-Party State. Judged as Single-Party State |
+| People's Tribunals | Executive Tribunals under a Single-Party State | Suppression 20% cheaper; movements give 10% more loyalists; borrowing costs half a point more. It lapses without the Single-Party State. Judged as Single-Party State |
 | Human-in-the-Loop Appeals | Algorithmic Jurisprudence | +5 legitimacy; ceiling +10; local administration costs 5% more; ends the override a captured court gives under Algorithmic Governance. Judged as Strong Privacy Rights; offered while the law is enacted |
 | Tuition-Free Higher Education | Religious Schools, Public Schools | Universities +15% throughput; Wealth Concentration target −5; Schools cost 15% more bureaucracy, and some of the young start work later. From Civil Rights Movement. Judged as Public Schools |
 | Guaranteed Places | Religious, Private or Public Schools, alongside Compulsory Secondary Education | 20% more Letters, Science and Mechanics training; people start work a year later; Schools cost 30% more. From Knowledge Economy, with Demographics on Full. Judged as Compulsory Secondary Education, and it ends with that law |
@@ -867,17 +916,18 @@ one you already hold, and the tradition no longer makes Anarchy harder to enact.
 ### Amendment petitions
 
 Once a law has passed, an interest group can still ask you to amend it when your
-situation gives it a case: the Armed Forces want the Military Necessity Clause in
-wartime, the Industrialists the National Champion Exemption in a recession.
-Attaching the amendment pleases the petitioners and angers its opponents, and you
-can't repeal it for five years; refusing angers the petitioners. Each petition
-has a yearly chance of 2.5% to 25% while you qualify, and after any petition no
-other comes for five years. The three schools amendments don't wait for a roll:
-each is offered once as soon as you have its technology and a law that takes it,
-and again after you change your schools law. If you refuse, it comes back only as
-a petition. [Amendment petition
-list](20-appendix-reference-lists.md#amendment-petition-list) gives each one,
-what brings it on and its chance.
+situation gives it a case: the Armed Forces want the Military Necessity Clause
+in wartime, the Industrialists the National Champion Exemption in a recession.
+Attaching the amendment pleases the petitioners and angers its opponents, and
+you can't repeal it for five years; refusing angers the petitioners. Each
+petition has a yearly chance of 2.5% to 25% while you qualify, and after any
+petition no other comes for five years.
+
+The three schools amendments don't wait for a roll: each is offered once as soon
+as you have its technology and a law that takes it, and again after you change
+your schools law. If you refuse, it comes back only as a petition. [Amendment
+petition list](20-appendix-reference-lists.md#amendment-petition-list) gives
+each one, what brings it on and its chance.
 
 ### Sunset clauses
 
@@ -901,12 +951,13 @@ pollution and emissions cancel one level of the new ministry's reductions.
 Collective Governance is a governance principle in which nobody holds supreme
 executive power: a body of equals governs, and its chair is first among equals.
 It unlocks with Political Agitation and needs one of these Distribution of Power
-laws: Landed Voting, Wealth Voting, Census Suffrage, Universal Suffrage,
-Liquid Democracy, Single-Party State, Technocracy, Oligarchy, Organic
-Regulation, Anarchy or Algorithmic Governance. Cooperative Ownership, which Anarchy needs, is open to
-it as to a Council Republic. Under it you have 15% less authority and laws pass 10% more slowly, but broad
-coalitions earn more legitimacy and ideological incoherence costs less. The
-chair's interest group gets no head-of-state legitimacy bonus.
+laws: Landed Voting, Wealth Voting, Census Suffrage, Universal Suffrage, Liquid
+Democracy, Single-Party State, Technocracy, Oligarchy, Organic Regulation,
+Anarchy or Algorithmic Governance. Cooperative Ownership, which Anarchy needs,
+is open to it as to a Council Republic. Under it you have 15% less authority and
+laws pass 10% more slowly, but broad coalitions earn more legitimacy and
+ideological incoherence costs less. The chair's interest group gets no
+head-of-state legitimacy bonus.
 
 What the body is depends on your Distribution of Power, expressed as an
 amendment the game attaches and swaps whenever that law changes. You can't
@@ -945,7 +996,7 @@ its conditions and ruler title.
 
 ## Ideologies, parties and movements
 
-The mod adds ideologies, three parties and four political movements, and gives
+The mod adds ideologies, three parties and seven political movements, and gives
 many base-game ideologies stances on the new law groups. Every ideology with a
 view on a law group also states one on each law the mod adds to that group, so a
 group that dislikes the current law doesn't back a new law it has no view on.
@@ -990,15 +1041,16 @@ else about the party.
 
 The First Past the Post amendment gives each seat to whoever tops the poll, so a
 vote for a small party is wasted. While it is on your voting law, the two
-parties whose members hold the most clout are big tents: +10 affiliation, less
-1 for each group joining ahead, and the base game's party-size limit (about
-three groups to a party) doesn't apply to them. Every other party gets −20. So
-every interest group joins one of the two unless it dislikes both, taking the
-one it fits better, and groups with no preference split between them. A third
-party forms only around a group that fits it strongly. The party affiliation
-tooltips show these lines. The two are re-ranked every month, so a party that
-gains clout can take a major party's place at the next campaign. Until two
-parties exist the amendment does nothing to parties.
+parties whose members hold the most clout are big tents: +10 affiliation, less 1
+for each group joining ahead, and the base game's party-size limit (about three
+groups to a party) doesn't apply to them. Every other party gets −20. So every
+interest group joins one of the two unless it dislikes both, taking the one it
+fits better, and groups with no preference split between them.
+
+A third party forms only around a group that fits it strongly. The party
+affiliation tooltips show these lines. The two are re-ranked every month, so a
+party that gains clout can take a major party's place at the next campaign.
+Until two parties exist the amendment does nothing to parties.
 
 Each major party is a broad coalition, so the government loses 25% less
 legitimacy to disagreement inside it, and 5 legitimacy for the voters left
@@ -1011,10 +1063,11 @@ change of voting law brings the Counting the Votes event, asking whether to keep
 it. Keeping it puts it on the new law; declining adopts proportional
 representation, and a later change of voting law won't bring it back. If you
 move to a law without elections, the question comes when elections return, and
-the same holds for a revolution that wins on a new voting law. Once two parties
-hold most of the clout, other countries can adopt it through The Winner Takes
-All event while a voting law is enacted, or the Two Parties Are Enough
-petition. You can repeal it when legitimacy is high enough, as with other
+the same holds for a revolution that wins on a new voting law.
+
+Once two parties hold most of the clout, other countries can adopt it through
+The Winner Takes All event while a voting law is enacted, or the Two Parties Are
+Enough petition. You can repeal it when legitimacy is high enough, as with other
 amendments; the AI keeps it.
 
 ### New political movements
@@ -1044,13 +1097,16 @@ glance](07-social-movements.md#movement-journal-entries-at-a-glance).
 ## Rebellions
 
 A political movement that is angry enough to fight, but not strong enough for a
-civil war, can start a rebellion in the countryside where its people live.
-Peoples, faiths, national causes, farmers and the radical left and right do so;
-reform movements don't. The movement needs 60% Activism, or 50% and an
-organization at the [Armed stage](07-social-movements.md#militancy-and-the-four-stages).
-An organization that isn't Armed keeps its movement from rebelling. Each half
-year is one chance, higher with more Activism and in mountains and forests. A
-country has at most two rebellions at a time.
+civil war, can start a rebellion in the countryside where its people live,
+unless the Rebellions and Proxy Warfare game rule is off. Peoples, faiths,
+national causes, farmers and the radical left and right do so; reform movements
+don't.
+
+The movement needs 60% Activism, or 50% and an organization at the [Armed
+stage](07-social-movements.md#militancy-and-the-four-stages). An organization
+that isn't Armed keeps its movement from rebelling. Each half year is one
+chance, higher with more Activism and in mountains and forests. A country has at
+most two rebellions at a time.
 
 The Rebellion journal entry shows the **Ground Held** by each, from 0 to 100, and
 where it is heading. Activism, the organization's armed wing, hard ground and
@@ -1328,7 +1384,8 @@ state fails:
 - Every state loses its barracks, naval administrations, naval fortifications,
 naval logistics centers, military bases, ports, railways, universities and
 government administrations.
-- Every institution and ministry is abolished.
+- Every institution and ministry is abolished, and your migration law becomes No
+  Migration Controls.
 - You get Failed State for ten years, fading as it goes: no resistance to
 foreign leverage, the governing interest groups lose half their attraction, and
 subsistence farms produce twice as much.
@@ -1341,7 +1398,7 @@ again. Decentralized countries are exempt.
 
 ## New decrees
 
-The mod adds 16 decrees, one of them only under the Demographics rule's Full
+The mod adds 17 decrees, one of them only under the Demographics rule's Full
 setting. They cost authority like the base game's, 100 unless noted,
 scaled by your rank.
 
@@ -1362,6 +1419,7 @@ scaled by your rank.
 | Promote Tourism | | Tourism industry +50% throughput |
 | Encourage Emigration | Social Media | −50% migration pull |
 | Subsidize Immigration | Public Works Programs | +50% migration pull, welfare payments |
+| Arm Guerrillas | The Rebellions and Proxy Warfare game rule | +15 resistance when an enemy occupies the state; see [Resistance in occupied land](13-military.md#resistance-in-occupied-land) |
 | Resettlement Recruitment Drive | A Settlement Authority | Resettlement draws settlers here first; see [States and population](08-states.md) |
 
 War Propaganda works only while you are at war, and its +5 is multiplied by the
@@ -1371,20 +1429,22 @@ adds 1 war support a month. Issue it in your most populous state.
 ## After a revolution
 
 When a revolution wins, the winner carries on as the same nation and keeps what
-the old government built. UN membership, seat and programs, the central bank's
-gold and monetary settings, the banking cycle's position, nuclear arsenals,
-space-race rewards and milestone progress, the arable-land bonuses from
-farming breakthroughs, and under the Legislated Tax Code rule the tax code with
-its passed bills and promises (under the Light Tax Code, its rates), and the
-national climate policies in force all carry over. So do UN sanctions on the
-nation. A Civil
-Rights Movement, Human
-Augmentation Debate, Morphological Freedom Debate or Mental Health Crisis
-journal entry you already finished
-does not start over. Some things are still lost: policies switched on from
-journal-entry buttons, such as banking tools, have to be switched on again, and
-history charts start empty. The colonial empire is the
-exception: the winner keeps the colonial programs you were running while the
-Colonial Empire entry is open, Colonial Empire Solidified and the path rewards
-of a finished empire, and the Imperial Federation and Mandate System modifiers
-(see [Colonial empires and decolonization](12-decolonization.md)).
+the old government built. It keeps UN membership, seat and programs, the central
+bank's gold and monetary settings, the banking cycle's position, nuclear
+arsenals, space-race rewards and milestone progress, the arable-land bonuses
+from farming breakthroughs, and under the Legislated Tax Code rule the tax code
+with its passed bills and promises (under the Light Tax Code, its rates), and
+the national climate policies in force. UN sanctions on the nation carry over
+too. A Civil Rights Movement, Human Augmentation Debate, Morphological Freedom
+Debate or Mental Health Crisis journal entry you already finished does not start
+over.
+
+Some things are still lost: policies switched on from journal-entry buttons,
+such as banking tools, have to be switched on again, and history charts start
+empty.
+
+The colonial empire is the exception: the winner keeps the colonial programs you
+were running while the Colonial Empire entry is open, Colonial Empire Solidified
+and the path rewards of a finished empire, and the Imperial Federation and
+Mandate System modifiers (see [Colonial empires and
+decolonization](12-decolonization.md)).
