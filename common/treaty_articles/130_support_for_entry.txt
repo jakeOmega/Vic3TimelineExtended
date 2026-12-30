@@ -11,7 +11,6 @@
 # (te_io_founder_pledged).
 # =================================================================
 te_support_for_entry = {  # REVIEWED 2026-12-28 (involvement): a promise about a vote, which gives neither side a presence in the other
-	# Borrowed until its own is rendered.
 	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_support_for_entry.dds"
 	kind = directed
 	cost = 50

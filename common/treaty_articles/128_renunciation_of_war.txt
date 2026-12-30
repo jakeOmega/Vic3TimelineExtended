@@ -13,7 +13,6 @@
 # embargoes, whose requirement_to_maintain reads it.
 # =================================================================
 te_renunciation_of_war = {  # REVIEWED 2026-12-25 (involvement): an imposed restriction, like forced_disarmament and vanilla's law commitment, which build none
-	# Borrowed until its own is rendered (icon_prompts.py).
 	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_renunciation_of_war.dds"
 	kind = directed
 	cost = 150
