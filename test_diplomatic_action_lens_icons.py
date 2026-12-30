@@ -1,10 +1,12 @@
-"""Every mod diplomatic action shown in the lens bar ships its lens icon.
+"""Every mod diplomatic action shown in the lens bar, or proposed to a player, ships its lens icon.
 
 The engine loads gfx/interface/icons/lens_toolbar_icons/<action>.dds for every
 diplomatic action without `show_in_lens = no`, whatever `texture =` says
 (scripting_best_practices.md, the lens toolbar note). A missing file logs a
 VFSOpen error each session and the lens button draws with no icon:
-Administer Seabed Claims shipped that way (2026-10-17). CI checks out without
+Administer Seabed Claims shipped that way (2026-10-17). A request that needs approval
+draws the same file on its envelope, whether or not the lens bar shows the action: Ask
+for a Vote came as a pink face (the owner's game, 2026-12-30). CI checks out without
 gfx/, so a texture counts when git tracks it.
 """
 import re
@@ -30,7 +32,7 @@ def tracked(path: str) -> bool:
 
 
 def lens_actions() -> dict[str, str]:
-    """Top-level action keys without show_in_lens = no -> their file."""
+    """Top-level action keys without show_in_lens = no, or that ask for approval -> their file."""
     found = {}
     for path in sorted(ACTIONS.glob("*.txt")):
         depth = 0
@@ -46,7 +48,9 @@ def lens_actions() -> dict[str, str]:
                 body.append(line)
             depth += line.count("{") - line.count("}")
             if key and depth == 0:
-                if not re.search(r"\bshow_in_lens\s*=\s*no\b", "\n".join(body)):
+                text = "\n".join(body)
+                if (not re.search(r"\bshow_in_lens\s*=\s*no\b", text)
+                        or re.search(r"\brequires_approval\s*=\s*yes\b", text)):
                     found[key] = path.name
                 key = None
     return found
@@ -57,6 +61,7 @@ class LensIconTest(unittest.TestCase):
         actions = lens_actions()
         self.assertIn("te_seabed_administer_claims", actions)
         self.assertIn("covert_cultivate_assets_action", actions)
+        self.assertIn("te_io_ask_vote_for_action", actions)  # off the lens bar, but it asks
 
     def test_every_lens_action_has_its_icon(self):
         for action, source in lens_actions().items():

@@ -195,9 +195,11 @@ def _code(line: str) -> str:
 
 
 def hidden_from_lens(cat: str, root: Path = MOD_ROOT) -> set[str]:
-    """Keys whose block sets `show_in_lens = no` at depth 1."""
+    """Keys whose block sets `show_in_lens = no` at depth 1, but for those that ask for
+    approval: the request's envelope draws the lens icon."""
     spec = CATEGORIES[cat]
     hidden: set[str] = set()
+    asking: set[str] = set()
     for path in sorted((root / spec["entity_dir"]).rglob("*.txt")):
         key, depth = None, 0
         for line in path.read_text(encoding="utf-8-sig", errors="replace").split("\n"):
@@ -207,8 +209,10 @@ def hidden_from_lens(cat: str, root: Path = MOD_ROOT) -> set[str]:
                 key = m.group(1) if m else None
             elif depth == 1 and key and re.match(r"\s*show_in_lens\s*=\s*no\b", code):
                 hidden.add(key)
+            elif depth == 1 and key and re.match(r"\s*requires_approval\s*=\s*yes\b", code):
+                asking.add(key)
             depth += code.count("{") - code.count("}")
-    return hidden
+    return hidden - asking
 
 
 def sync_lens_copies(cat: str, only: set[str], root: Path = MOD_ROOT, dry_run: bool = False) -> list[str]:
