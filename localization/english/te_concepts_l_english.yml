@@ -3783,7 +3783,7 @@
  te_arms_shipment:0 "Arms Shipment"
  te_arms_shipment_article_short_desc:0 "[SOURCE_COUNTRY.GetNameNoFormatting] ships arms to [TARGET_COUNTRY.GetNameNoFormatting]"
  te_arms_shipment_desc:0 "Weapons sent under $te_lend_lease$ or $te_px_arms_action$."
- te_arms_shipment_effects_desc:0 "• The source country gets back the [concept_influence] that the goods transfer costs.\n• The shipment is made, changed and ended by $te_lend_lease$ or $te_px_arms_action$. A shipment canceled by itself is sent again a month later."
+ te_arms_shipment_effects_desc:0 "• The source country gets back 10 [concept_influence] of what the goods transfer costs.\n• The shipment is made, changed and ended by $te_lend_lease$ or $te_px_arms_action$. A shipment canceled by itself is sent again a month later."
  te_asat_strike_action_action_notification_desc:0 "[INITIATOR_COUNTRY.GetName] has destroyed our satellites with interceptor missiles. Our orbital network is disrupted until replacements are up."
  te_asat_strike_action_action_notification_third_party_desc:0 "[INITIATOR_COUNTRY.GetName] has destroyed the satellites of [TARGET_COUNTRY.GetName] with interceptor missiles. The debris is a hazard to every country in orbit."
  te_asat_strike_action_desc:0 "Destroy their satellites with interceptor missiles. Their forces and their space program lose their eyes and links in orbit for a year, but the debris stays up for everyone, us included, and the world will hold it against us."

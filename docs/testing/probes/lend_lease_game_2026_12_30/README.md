@@ -46,8 +46,9 @@ the client list, empty until Brazil was added, was read before it existed. Both 
 (`TE_SH ended`). Not run in game since. The diplomacy panel listed the treaties; their text was not read. Memory peaked at 50.9 GB: make the
 variant smaller before another run on the laptop.
 
-## Next run: the fix alone, about 20 minutes
+## The fix alone
 
-First have the laptop's installed mod brought to 1.9.0 or a later `main` (a deploy there needs the owner's yes), so that the variant holds only this
-branch's files. Then steps 1 and 2, one try at step 3 (the agreement's text), and step 6. Wanted in step 6: the agreement and Spain's shipments gone,
-Brazil's 10 small arms still there. If they aren't, the `TE_SH ended` line says why.
+**Third run (laptop, 2026-12-30, at 2588675c on 1.9.0; steps 1 to 3 and 6, then 35 more days).** No load errors. The same three shipments were signed.
+After the peace the agreement and Spain's two shipments ended; Brazil's 10 small arms went on, a month later too. The treaty text reads without raw
+keys; it said the source gets back what `goods_transfer` costs, which is 15 for Britain against 10 given back, and now says 10. With OneDrive, Discord
+and Spotify closed, memory went from 12.5 GB to a peak of 48.2 GB; a first try with them open passed 51 GB while loading and was stopped.

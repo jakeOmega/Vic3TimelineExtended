@@ -28,7 +28,7 @@ score. An AI past half its debt limit ends its agreements.
 ## The shipments
 
 One treaty for each good and client: vanilla's `goods_transfer`, and `te_arms_shipment` beside it, which marks the treaty as script's own, hands
-back the 10 influence `goods_transfer` costs, and keeps the AI from leaving it. Only script can make the mark (`te_sh_sending`).
+back 10 influence, `goods_transfer`'s cost before lobbies move it, and keeps the AI from leaving it. Only script can make the mark (`te_sh_sending`).
 
 - **How much.** A third of what the client's market uses of small arms, ammunition, artillery, tanks and aeroplanes, limited by both markets' caps
   and by a fifth of what the donor's market makes, over all its clients. The five together are worth at most the budget: 1% of the donor's GDP a
@@ -56,6 +56,6 @@ price as `te_sh_price` works it out; the client's held neither. Influence: each 
 not 10 (a lobby's clout moves an article's cost by up to half), so the mark's 10 is about right on average.
 
 The systems themselves ran the same day (`docs/testing/probes/lend_lease_game_2026_12_30/`): the agreement, shipments by both systems, the money handed
-back and the end with the world war all worked. A small Send Arms shipment ended when the Lend-Lease agreement did, which it shouldn't have; the two
-likely causes are changed, and that has not been seen in game. Each signing, end and hand-back logs a `TE_SH` line. Self-check `arms_shipment`; list in
+back and the end with the world war all worked. A small Send Arms shipment ended when the Lend-Lease agreement did; since the fix it goes on (third
+run, on 1.9.0). An agreement that ends in the middle of a month leaves the donor that month's receipts. Each signing, end and hand-back logs a `TE_SH` line. Self-check `arms_shipment`; list in
 `docs/testing/lend-lease-playtest.md`.
