@@ -402,8 +402,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Party rule in the Communist states** (from December 28, unplayed). `TE_LATE_START single-party rule ended in` and
   `Cooperative Ownership in` date the change in the Soviet Union, Yugoslavia, Communist China, Mongolia and Albania. In an AI game
   neither should come for the Soviet Union before 1956 in most games. `party appoints` lines name the new leaders: none at all by 1950
-  means that `on_new_interest_group_leader` doesn't fire. A Soviet `Cooperative Ownership` line under a Vanguardist means that
-  the injected `ai_will_do` isn't read. Do the Soviet interest groups, happier with their laws now, still leave some unrest?
+  means that `on_new_interest_group_leader` doesn't fire. A Soviet `Cooperative Ownership` line under a Vanguardist means that the
+  injected `ai_will_do` isn't read, and so does a Soviet `free speech in` line under one (from December 30). Do the Soviet
+  interest groups, happier with their laws now, still leave some unrest?
 - **Yugoslavia's merge** (from December 28, unplayed). It is worked out at about 38 to 44 years, with "Memories of the War" on
   Yugoslavia from the start. After a Yugoslav civil war, does the winner still have the modifier, at about the strength the
   loser's had reached?

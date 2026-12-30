@@ -134,7 +134,8 @@ te_late_start_party_appoints = {
 	}
 }
 
-# Dates the end of single-party rule and of the planned economy in the five council republics of 1946, once each
+# Dates the end of single-party rule, of the planned economy and of the ban on free speech in the five council republics of
+# 1946, once each
 te_late_start_party_rule_ends = {
 	effect = {
 		every_country = {
@@ -162,6 +163,17 @@ te_late_start_party_rule_ends = {
 				}
 				set_variable = te_late_start_left_the_plan
 				debug_log = "TE_LATE_START Cooperative Ownership in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = te_late_start_freed_speech }
+					OR = {
+						has_law_or_variant = law_type:law_protected_speech
+						has_law_or_variant = law_type:law_right_of_assembly
+					}
+				}
+				set_variable = te_late_start_freed_speech
+				debug_log = "TE_LATE_START free speech in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 	}

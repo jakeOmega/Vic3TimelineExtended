@@ -7,3 +7,17 @@ INJECT:law_cooperative_ownership = {
 		NOT = { te_late_start_keeps_the_plan = yes }
 	}
 }
+
+# In the owner's game of December 30, 2026 Stalin's AI began Protected Speech in May 1950. State and Revolution had given it
+# vanilla's confrontation agenda, which listens to the trade unions alone, and they want free speech. Vanguardists have no
+# view on it. Censorship stays open to the AI.
+INJECT:law_protected_speech = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}
+INJECT:law_right_of_assembly = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}

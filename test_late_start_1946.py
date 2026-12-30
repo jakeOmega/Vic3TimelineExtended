@@ -1656,6 +1656,8 @@ class PartyRuleTest(unittest.TestCase):
     """Communist parties in power want to rule alone (docs/nations_method.md, "Communist parties in power")."""
 
     COOPERATIVES = "law_cooperative_ownership"
+    VETOED = {COOPERATIVES: "te_late_start_keeps_the_plan", "law_protected_speech": "te_late_start_party_is_firm",
+              "law_right_of_assembly": "te_late_start_party_is_firm"}
 
     @staticmethod
     def leaders() -> list[dict[str, str]]:
@@ -1682,10 +1684,24 @@ class PartyRuleTest(unittest.TestCase):
     def test_the_veto_replaces_no_other(self):
         """INJECT would take the place of an ai_will_do that vanilla or the main mod has."""
         laws = json.loads((REPO / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8"))
-        self.assertNotIn("ai_will_do", laws[self.COOPERATIVES][1])
-        for path in (REPO / "common/laws").glob("*.txt"):
-            held = re.search(rf"^(?:\w+:)?{self.COOPERATIVES} = \{{.*?^\}}", path.read_text(encoding="utf-8-sig"), re.S | re.M)
-            self.assertNotIn("ai_will_do", held[0] if held else "", path.name)
+        ours = (MOD / "common/laws/zz_te_late_start_laws.txt").read_text(encoding="utf-8-sig")
+        texts = {path.name: path.read_text(encoding="utf-8-sig") for path in (REPO / "common/laws").glob("*.txt")}
+        self.assertEqual(set(self.VETOED), set(re.findall(r"^INJECT:(\w+) = \{", ours, re.M)))
+        for law, trigger in self.VETOED.items():
+            with self.subTest(law):
+                self.assertIn(f"INJECT:{law} = {{\n\tai_will_do = {{\n\t\tNOT = {{ {trigger} = yes }}\n", ours)
+                self.assertNotIn("ai_will_do", laws[law][1])
+                for name, text in texts.items():
+                    for held in re.findall(rf"^(?:\w+:)?{law} = \{{.*?^\}}", text, re.S | re.M):
+                        self.assertNotIn("ai_will_do", held, name)
+
+    def test_vanilla_still_has_the_views_that_free_speech(self):
+        """The unions want it, the Nomenklatura doesn't, and a Vanguardist has no view that would stop the AI."""
+        ideologies = json.loads((REPO / "vanilla_parsed/common/ideologies.json").read_text(encoding="utf-8"))
+        speech = {name: ideologies[f"ideology_{name}"][1].get("lawgroup_free_speech") for name in ("egalitarian", "managerial", "vanguardist")}
+        self.assertEqual("strongly_approve", speech["egalitarian"][1]["law_protected_speech"][1])
+        self.assertEqual("strongly_disapprove", speech["managerial"][1]["law_protected_speech"][1])
+        self.assertIsNone(speech["vanguardist"])
 
     def test_an_heir_keeps_his_own_views(self):
         """The party's rule for new leaders runs as he takes the group, so the mark comes first."""
