@@ -66,7 +66,8 @@ The founder first (`te_io_rch`), with +15 prestige. A host that is at war or has
 
 ## The AI
 
-A country at peace that is no great power and not under Total War may found it (`te_io_rc_ai_would`). As the mover it proposes the next
+A country at peace that is no great power and not under Total War may found it (`te_io_rc_ai_would`). One outsider with Modern Nursing asks for a
+seat each month while nothing is before the members (`te_io_rc_welcome`). As the mover it proposes the next
 convention when it keeps it. It never moves to expel a member for bad relations here.
 
 ## Tuning

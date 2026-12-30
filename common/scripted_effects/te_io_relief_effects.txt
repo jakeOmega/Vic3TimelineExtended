@@ -73,6 +73,39 @@ te_io_rc_month = {
 			change_variable = { name = te_io_rcg add = -1 }
 		}
 		else = { te_io_rc_look = yes }
+		te_io_rc_welcome = yes
+	}
+}
+# Some AI country outside asks for a seat as modern nursing reaches it: te_io_ai_move alone would take decades to fill it.
+te_io_rc_welcome = {
+	if = {
+		limit = { te_io_idle = yes }
+		random_country = {
+			limit = {
+				is_player = no
+				has_technology_researched = modern_nursing
+				te_io_may_sit = yes
+				te_io_outsider = yes
+			}
+			save_scope_as = te_io_rc_new
+		}
+		if = {
+			limit = {
+				scope:te_io_rc_new ?= {
+					te_io_may_sit = yes
+					te_io_outsider = yes
+				}
+			}
+			scope:te_io_rc_new = {
+				save_scope_as = te_io_c
+				save_scope_as = te_io_subj
+				save_scope_as = te_io_mover
+				if = {
+					limit = { te_io_stance >= te_io_join_at }
+					te_io_ask_in = yes
+				}
+			}
+		}
 	}
 }
 # A host that is at war or has left hands the seat on to the member that suits it best. With all of them at war it stays empty.
@@ -206,7 +239,13 @@ te_io_rc_send = {
 	every_in_list = {
 		variable = te_io_m
 		limit = { te_io_rc_gives = yes }
-		change_relations = { country = scope:te_io_rc_to value = te_io_rc_giving }
+		if = {
+			limit = { te_io_rc_giving >= 2 }
+			change_relations = { country = scope:te_io_rc_to value = 2 }
+		}
+		else = {
+			change_relations = { country = scope:te_io_rc_to value = 1 }
+		}
 	}
 	scope:te_io_rc_to = {
 		set_variable = { name = te_io_v_rcm value = scope:te_io_o.var:te_io_rcm }

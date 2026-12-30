@@ -130,7 +130,7 @@ class WordsTest(unittest.TestCase):
         self.assertIn(f"+{figure('te_io_mod_rch', 'country_prestige_add'):g}#!", line)
         self.assertEqual((number("te_io_rc_months"), number("te_io_rc_gap"), number("te_io_rc_grace")), (12, 6, 5))
         self.assertIn("days = 1095", EFFECTS)
-        self.assertIn(f"{figure('te_io_mod_rcs', 'country_prestige_mult') * 100:g}%", convs)
+        self.assertIn(f"costs it #negative_value {-figure('te_io_mod_rcs', 'country_prestige_mult') * 100:g}%", convs)
         self.assertIn(f"+{figure('te_io_mod_rct', 'country_infamy_generation_mult') * 100:g}%", convs)
         self.assertIn(f"+{(number('te_io_rc_bombs') - 1) * 100:g}%", convs)
         for button, times in (("share", 1), ("double", 2)):
