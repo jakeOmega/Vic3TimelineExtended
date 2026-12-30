@@ -958,3 +958,19 @@ REPLACE:je_south_american_national_identity_emergence = {
 		always = no
 	}
 }
+
+# "Going from small houses and scattered farmlands": it asks for town centers of level 5 in three states out of four, which about
+# 35 countries have as the campaign opens and many more nearly have, so Winds of Change came for Virginia in the first week
+# (Jake, 2026-12-30). From Farms to Factories (je_urbanization_events_1) still tells the story for countries of peasants.
+REPLACE:je_urbanization_events_2 = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
