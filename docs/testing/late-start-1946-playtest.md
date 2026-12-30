@@ -387,6 +387,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_kashmir_line` | After a line is drawn Pakistan holds a part of Kashmir | `set_owner_of_provinces` in `te_asia46_kashmir_draw_line` |
 | `late_start_kashmir_war` | An ordered attack over Kashmir became a war. Silent in most games | As for `late_start_korea_war` |
 | `late_start_malaya_independent` | `create_country` made `MLY` | `te_asia46_new_malaya` |
+| `late_start_un_seats` | In June 1946 America, Britain, France, the Soviet Union and China hold the five permanent seats. In the owner's game of December 30, 2026 Britain's AI had founded the UN in January and France and China had none | `te_late_start_united_nations`; `founder=` names the headquarters' host, which should be `USA` |
 | `late_start_amer46_mccarthy`, `late_start_amer46_mccarthy_gone` | The month after his speech in Wheeling (February 1950 or later) McCarthy is an agitator who can't lead an interest group; one to two months after he leaves he is nowhere. No line if fear stayed under 30 or the president answered him | `companions/late_start_1946/docs/americas_home_method.md`, "Self-checks and log lines" |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month

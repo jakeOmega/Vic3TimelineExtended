@@ -35,7 +35,7 @@
 # words in the je_un_tier_* and concept loc keys; change both.
 #
 # Scope: everything below reads globals only and evaluates in any scope,
-# except un_prestige_order_value (country).
+# except un_prestige_order_value and un_seat_order_value (country).
 # ============================================================================
 
 # ---- Tuning ----------------------------------------------------------------
@@ -312,6 +312,18 @@ un_crisis_rescue_gain = {
 # UN power share is built from. Scope: country
 un_prestige_order_value = {
 	value = prestige
+}
+
+# Order key for an open permanent seat (un_permanent_seat_candidate): prestige,
+# with every great power ahead of any major power. The two overlap for a while
+# where a country's rank lags its prestige, as in the first weeks of a game.
+# Scope: country
+un_seat_order_value = {
+	value = prestige
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		add = 1000000
+	}
 }
 
 # Months left in a founding conference, for the status line.

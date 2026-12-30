@@ -8,36 +8,64 @@
 # (un_found_organisation). Every other seat is filled by prestige, never by the
 # order countries joined in: after the signing period, and whenever a seat
 # falls vacant later, un_seat_monthly_update gives it to the great-power member
-# with the most prestige that holds none (un_permanent_seat_candidate). A 2/3
-# expulsion vote fills the seat it vacates the same way, at once (un_vote.2).
-# A seat is lost by leaving the UN, by sustained sub-GP rank (10+ years), by
-# 2/3 expulsion, or when the holder's representation is suspended (§0.8,
+# with the most prestige that holds none, and where no great power stands for
+# it, to the major power with the most (un_permanent_seat_candidate; owner,
+# 2026-12-30). A 2/3 expulsion vote fills the seat it vacates the same way, at
+# once (un_vote.2). A seat is lost by leaving the UN, by sustained sub-GP rank
+# (10+ years, un_permanent_member_eligibility_lost), by 2/3 expulsion, or when the holder's representation is suspended (§0.8,
 # un_representation_monthly_update). The helpers are in
 # common/scripted_effects/un_seat_effects.txt.
 is_un_permanent_member = {
 	je:je_united_nations ?= { has_modifier = un_permanent_member_modifier }
 }
 
-# Whether THIS country has been below great-power rank long enough to lose its
-# permanent seat. Tracked by var:un_permanent_subgp_months (incremented on the
-# monthly pulse while sub-GP, reset to 0 on regaining GP). 120 months = 10 yrs.
-un_permanent_member_eligibility_lost = {
-	is_un_permanent_member = yes
-	NOT = { country_rank >= rank_value:great_power }
+# Whether THIS country has held its permanent seat for ten years on end without
+# being a great power. Tracked by var:un_permanent_subgp_months (incremented on
+# the monthly pulse while sub-GP, reset to 0 on regaining GP). 120 = 10 yrs.
+un_permanent_member_overdue = {
 	has_variable = un_permanent_subgp_months
 	var:un_permanent_subgp_months >= 120
+	is_un_permanent_member = yes
+	NOT = { country_rank >= rank_value:great_power }
 }
 
-# Whether THIS country may take a permanent seat that is open: a great-power
-# member of the UN, not a subject, holding no seat already. A member whose seat
+# Whether THIS country loses its permanent seat for want of rank, once those ten
+# years are up: at once if it is not even a major power, which may not take a
+# seat either. A major power keeps the seat until a great power without one
+# stands for it and no other seat is open; then the overdue major power with the
+# least prestige makes way, so one newcomer never unseats two.
+un_permanent_member_eligibility_lost = {
+	un_permanent_member_overdue = yes
+	OR = {
+		NOT = { country_rank >= rank_value:major_power }
+		AND = {
+			un_permanent_seats_vacant <= 0
+			any_country = {
+				country_rank >= rank_value:great_power
+				un_permanent_seat_candidate = yes
+			}
+			NOT = {
+				any_country = {
+					NOT = { this = prev }
+					un_permanent_member_overdue = yes
+					prestige < prev.prestige
+				}
+			}
+		}
+	}
+}
+
+# Whether THIS country may take a permanent seat that is open: a great-power or
+# major-power member of the UN, not a subject, holding no seat already. A member whose seat
 # was voted away carries un_withdrawal_penalty_modifier for ten years and is not
 # handed it straight back; a country that walked out carries the same modifier,
 # but is no longer a member anyway.
-# Candidates are ranked by un_prestige_order_value (un_seat_fill_one).
+# Candidates are ranked by un_seat_order_value (un_seat_fill_one): every great
+# power comes before any major power, and prestige decides within each rank.
 un_permanent_seat_candidate = {
 	je:je_united_nations ?= { has_modifier = un_member_modifier }
 	NOT = { is_un_permanent_member = yes }
-	country_rank >= rank_value:great_power
+	country_rank >= rank_value:major_power
 	is_subject = no
 	NOT = { has_modifier = un_withdrawal_penalty_modifier }
 	# Article 19 (redesign phase 5): a member two years in arrears on its
@@ -48,8 +76,8 @@ un_permanent_seat_candidate = {
 	NOT = { un_representation_suspended = yes }
 }
 
-# Whether THIS country is next in line for a permanent seat: the candidate with
-# the most prestige, which is who a carried motion to expel seats at once
+# Whether THIS country is next in line for a permanent seat: the first candidate
+# by un_seat_order_value, which is who a carried motion to expel seats at once
 # (un_vote.2) and the monthly fill seats first. A motion's proposer that is
 # next in line would take the seat it moves to strip: the AI weighs that when
 # it tables one (un_propose_expulsion_button), and the members lean against
@@ -61,7 +89,7 @@ un_expulsion_next_in_line = {
 		any_country = {
 			NOT = { this = prev }
 			un_permanent_seat_candidate = yes
-			prestige > prev.prestige
+			un_seat_order_value > prev.un_seat_order_value
 		}
 	}
 }
