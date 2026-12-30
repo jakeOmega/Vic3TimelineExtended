@@ -125,25 +125,7 @@ GLOBAL = {
 	# The main mod would place the landmarks of 1836 under their owners of 1836; phase 3 places those of 2026
 	set_global_variable = gm_landmarks_seeded
 	set_global_variable = gm_landmarks_seeded_2
-	# The Red Scare waits for this, which only researching the technology in play would set
-	set_global_variable = labour_movement_researched
-	every_country = {
-		set_variable = completed_romanticism_je
-		set_variable = realism_je_done
-		set_variable = camera_je_done
-		set_variable = film_je_done
-		set_variable = liberalism_1_done
-		set_variable = corn_laws_abolished
-		set_variable = nihilist_movement_dissolved
-		set_variable = completed_culture_genesis
-		set_variable = opium_wars_start_var
-		set_variable = national_anthem_var
-		set_variable = duels_banned
-		set_variable = oscar_wilde_var
-		# Vanilla's rise of communism (je_communism_1), closed for 20 years. In the second test game it opened for Russia on the
-		# first day, with an agitator and an event
-		set_variable = { name = communism_1_done days = 7305 }
-	}
+	every_country = { te_modern_start_old_business = yes }
 	c:RUS ?= {
 		set_variable = russian_revolution_concluded
 		set_variable = rlit_arc_abandoned
@@ -159,17 +141,18 @@ GLOBAL = {
 	c:NOR ?= { set_variable = national_romanticism }
 	c:SWE ?= { set_variable = national_romanticism }
 	c:SPA ?= {
-		set_variable = against_iberian_unification
 		set_variable = spanish_africa_2_fired
 		set_variable = spanish_africa_3_fired
 		set_variable = spanish_africa_4_fired
 	}
 	# No kings left to restore: closes the royalist movements
 	c:FRA ?= { set_variable = monarchy_stamped_out_var }
-	c:POR ?= {
-		set_variable = monarchy_stamped_out_var
-		set_variable = against_iberian_unification
-	}
+	c:POR ?= { set_variable = monarchy_stamped_out_var }
+	# The Status of the Vernacular: Breton, Occitan, Catalan and Basque against the schools of the 19th century
+	c:FRA ?= { set_variable = je_vernacular_policy_var }
+	c:SPA ?= { set_variable = je_vernacular_policy_var }
+	# Vanilla has the earthquake of 1863 in the first year of any campaign
+	c:PHI ?= { set_variable = manila_cathedral_earthquake }
 	# Lets India ask for the Koh-i-Noor back
 	c:GBR ?= { set_variable = koh_i_noor }
 	c:GRE ?= {
@@ -183,6 +166,26 @@ GLOBAL = {
 	}
 	s:STATE_WEST_VIRGINIA = {
 		set_variable = { name = usa_state_flag_block value = yes }
+	}
+	# What each State-Led Language Reform was. Without it the yearly pool asks, as if the reform began now (extra_law_events.25). Whether
+	# academies and minorities come into it is still to be decided (extra_law_events.26 and .27).
+	# Simplified characters, from 1956
+	c:CHI ?= {
+		active_law:lawgroup_language_policy ?= {
+			add_amendment = { type = amendment_langreform_simplification sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+		}
+	}
+	# Everybody taught the Latin script from 1945
+	c:VNM ?= {
+		active_law:lawgroup_language_policy ?= {
+			add_amendment = { type = amendment_langreform_national_script sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+		}
+	}
+	# The spelling by sound of 1975
+	c:LAO ?= {
+		active_law:lawgroup_language_policy ?= {
+			add_amendment = { type = amendment_langreform_simplification sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+		}
 	}
 	# Culture merges complete before the start: data/merged_cultures.csv, which the tools give the people, leaders and
 	# homelands by. Then the main mod's monthly upkeep, so that no country opens with a primary culture nobody has: the
