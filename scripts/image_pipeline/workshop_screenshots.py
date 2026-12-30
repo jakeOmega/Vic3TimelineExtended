@@ -30,6 +30,7 @@ caption; a callout without one is a spec error.
 Usage:
     python3 scripts/image_pipeline/workshop_screenshots.py --src <screenshot dir>
     python3 scripts/image_pipeline/workshop_screenshots.py --src <dir> 04_united_nations --preview
+    python3 scripts/image_pipeline/workshop_screenshots.py --src <dir> '1946_*'
     python3 scripts/image_pipeline/workshop_screenshots.py --list
 
 --src is the folder holding the original screenshots, under the file names the
@@ -46,11 +47,12 @@ The fonts are the game's own EB Garamond (SIL OFL), read from the install
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import math
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 MOD_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -58,7 +60,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from workshop_screenshot_specs import SPECS, validate  # noqa: E402
 
 DEFAULT_OUT = MOD_ROOT / "build" / "workshop_screenshots"
-SIZE_LIMIT = 1_900_000  # bytes; Steam takes 2 MB, kept with a margin
+# Bytes. The Workshop page takes 2 MB; Valve's ISteamUGC::AddItemPreviewFile page says "under 1MB" (read
+# 2026-12-30), so a spec can set `limit` to fit both.
+SIZE_LIMIT = 1_900_000
 MAX_WIDTH = 2560
 SS = 2  # the overlay is drawn at twice the size and scaled down, for smooth edges
 
@@ -115,7 +119,7 @@ def reading_order(callouts):
 class Canvas:
     """The screenshot on a canvas with the header above it and an optional caption column."""
 
-    def __init__(self, spec, shot: Image.Image):
+    def __init__(self, spec, shot: Image.Image, backdrop: Image.Image | None = None):
         self.spec = spec
         im = shot.convert("RGB")
         if "crop" in spec:
@@ -132,9 +136,28 @@ class Canvas:
         self.W, self.H = im.width + 2 * self.margin + self.col_w, im.height + self.band_h
         self.ox, self.oy = self.margin, self.band_h
         self.base = Image.new("RGB", (self.W, self.H), COLUMN)
+        if backdrop is not None:
+            self.base.paste(self.backdrop(backdrop, (self.W, im.height)), (0, self.oy))
+            self.drop_shadow(im.size)
         self.base.paste(im, (self.ox, self.oy))
+        if backdrop is not None:
+            ImageDraw.Draw(self.base).rectangle(
+                [self.ox - 3, self.oy, self.ox + im.width + 2, self.H + 3], outline=(150, 118, 66), width=3)
         self.ov = Image.new("RGBA", (self.W * SS, self.H * SS), (0, 0, 0, 0))
         self.d = ImageDraw.Draw(self.ov)
+
+    @staticmethod
+    def backdrop(picture, size):
+        """The picture cropped to fill the size, blurred and darkened so the shot stands out."""
+        picture = ImageOps.fit(picture.convert("RGB"), size, Image.LANCZOS)
+        picture = picture.filter(ImageFilter.GaussianBlur(size[0] / 400))
+        return ImageEnhance.Brightness(ImageEnhance.Color(picture).enhance(0.75)).enhance(0.5)
+
+    def drop_shadow(self, size):
+        shade = Image.new("L", self.base.size, 0)
+        ImageDraw.Draw(shade).rectangle(
+            [self.ox - 14, self.oy, self.ox + size[0] + 14, self.H], fill=200)
+        self.base.paste((0, 0, 0), (0, 0), shade.filter(ImageFilter.GaussianBlur(22)))
 
     def c(self, x, y):
         """Source-screenshot pixels to canvas pixels."""
@@ -330,8 +353,8 @@ def stack_column(cv, spec, col):
             y += it["h"] + g
 
 
-def render(spec, shot: Image.Image) -> Image.Image:
-    cv = Canvas(spec, shot)
+def render(spec, shot: Image.Image, backdrop: Image.Image | None = None) -> Image.Image:
+    cv = Canvas(spec, shot, backdrop)
     cv.band()
     u = cv.u
     callouts = reading_order(spec.get("callouts", []))
@@ -406,7 +429,7 @@ def game_font_dir() -> Path:
 def main(argv=None) -> int:
     global FONT_DIR
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[1], formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("names", nargs="*", help="specs to render (default: all)")
+    ap.add_argument("names", nargs="*", help="specs to render, wildcards allowed (default: all)")
     ap.add_argument("--src", type=Path, help="folder holding the original screenshots")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help=f"output folder (default: {DEFAULT_OUT.relative_to(MOD_ROOT)})")
     ap.add_argument("--fonts", type=Path, help="folder with EBGaramond-*.ttf (default: the game install's)")
@@ -418,7 +441,8 @@ def main(argv=None) -> int:
         for name, spec in SPECS.items():
             print(f"{name}: {spec['src']}")
         return 0
-    unknown = [n for n in args.names if n not in SPECS]
+    unknown = [n for n in args.names if not fnmatch.filter(SPECS, n)]
+    names = [s for s in SPECS if any(fnmatch.fnmatch(s, n) for n in args.names)] if args.names else list(SPECS)
     if unknown:
         ap.error("no such spec: " + ", ".join(unknown) + " (see --list)")
     if args.src is None:
@@ -433,15 +457,16 @@ def main(argv=None) -> int:
         print(f"EB Garamond not found in {FONT_DIR}; pass --fonts", file=sys.stderr)
         return 1
     args.out.mkdir(parents=True, exist_ok=True)
-    for name in args.names or list(SPECS):
+    for name in names:
         spec = SPECS[name]
-        src = args.src / spec["src"]
-        if not src.is_file():
-            print(f"{name}: missing screenshot {src}", file=sys.stderr)
+        files = [args.src / spec[k] for k in ("src", "backdrop") if k in spec]
+        missing = [f for f in files if not f.is_file()]
+        if missing:
+            print(f"{name}: missing screenshot {missing[0]}", file=sys.stderr)
             return 1
-        img = render(spec, Image.open(src))
+        img = render(spec, *(Image.open(f) for f in files))
         out = args.out / f"{name}.jpg"
-        q, size = export(img, out)
+        q, size = export(img, out, spec.get("limit", SIZE_LIMIT))
         if args.preview:
             img.resize((640, round(img.height * 640 / img.width)), Image.LANCZOS).save(
                 args.out / f"{name}_640.jpg", quality=90)
