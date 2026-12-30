@@ -1,0 +1,43 @@
+    548   Error: Event target link 'market' returned an invalid object
+    317   Error: untyped trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+    100   Error: Event target link 'leader' returned an unset scope
+     64   Error: Event target link 'market_capital' returned an invalid object
+     44   Error: has_journal_entry trigger [ Wrong scope for trigger: character, expected country ]
+     40   Error: Could not get leader of interest group 'Industrialists' in country 'Mecklenburg-Strelitz'
+     38   Error: Event target link 'capital' returned an invalid object
+     27   Error: remove_character_role effect [ Attempting to remove role that character does not have ]
+     17   Error: add_journal_entry effect [ Country 'Fang' cannot have events/journal entries due to 'has_events = no' ]
+     17   Error: Event target link 'scope' returned an unset scope
+     12   Error: Could not get leader of interest group 'Sunni Ulema' in country 'Dirwali Uprising'
+     11   Error: Could not get leader of interest group 'Industrialists' in country 'Dirwali Uprising'
+     11   Error: Could not get leader of interest group 'Armed Forces' in country 'Dirwali Uprising'
+      9   Error: add_modifier effect [ Wrong scope for effect: none, expected country, building, character, institution, interest_group, journal_entry, political_movement, power_bloc, state ]
+      8   Error: Undefined event target 'supporting_ig'
+      7   Error: Could not get leader of interest group 'Trade Unions' in country 'Dirwali Uprising'
+      7   Error: Could not get leader of interest group 'Rural Folk' in country 'Dirwali Uprising'
+      7   Error: Could not get leader of interest group 'Petite Bourgeoisie' in country 'Dirwali Uprising'
+      6   Error: Undefined event target 'agitator_scope_2'
+      5   Error: Could not get leader of interest group 'Rural Folk' in country 'Circassia'
+      4   Error: add_journal_entry effect [ Country 'Noongar' cannot have events/journal entries due to 'has_events = no' ]
+      3   Error: play_as effect [ Failed to switch player to new country in play_as effect - no player for scoped country ]
+      3   Error: change_variable effect [ Variable not of the 'value' scope type. Type: empty ]
+      2   Error: add_journal_entry effect [ Country 'Pama' cannot have events/journal entries due to 'has_events = no' ]
+      2   Error: Undefined event target 'sapporo_partner_country_scope'
+      1   Error: show_as_tooltip effect [ Scoped object is not valid. Type: Military Formation (4294967295) ]
+      1   Error: save_scope_as effect [ Scoped object is not valid. Type: State Region  (-1) ]
+      1   Error: religion effect [ Wrong scope for effect: none, expected country, character, country_definition, culture, political_movement, pop ]
+      1   Error: enactment_setback_count trigger [ Scope country is not currently enacting a law ]
+      1   Error: enactment_phase trigger [ Scope country is not currently enacting a law ]
+      1   Error: current_cohesion_number trigger [ Wrong scope for trigger: country, expected power_bloc ]
+      1   Error: create_political_lobby effect [ Attempting to create lobby that already exists ]
+      1   Error: create_military_formation effect [ Failed to create army formation for Russian-American Company ]
+      1   Error: create_military_formation effect [ Cannot find land HQ for Russian-American Company in region_pacific_coast ]
+      1   Error: create_incident effect [ Trying to create a diplomatic incident targeted to an invalid country. 'Aggressor 'Great Britain' (1)' ]
+      1   Error: create_diplomatic_catalyst effect [ Wrong scope for effect: none, expected country ]
+      1   Error: change_relations effect [ Trying to change relations between the same country ''Hyderabad' (130)' ]
+      1   Error: change_appeasement effect [ Appeasement change failed, check that 'appeasement_special_events_negative' is a valid appeasement reason for political lobby 'lobby_pro_overlord' ]
+      1   Error: change_appeasement effect [ Appeasement change failed, check that 'appeasement_special_events_negative' is a valid appeasement reason for political lobby 'lobby_anti_overlord' ]
+      1   Error: add_lobby_member effect [ Attempting to add interest group that is already member of lobby to lobby ]
+      1   Error: Undefined event target 'govnas'
+      1   Error: Event target link 'state_region' returned an invalid object
+      1   Error: Event target link 'commander_military_formation' returned an invalid object

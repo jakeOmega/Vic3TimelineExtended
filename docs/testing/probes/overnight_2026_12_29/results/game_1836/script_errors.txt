@@ -1,0 +1,34 @@
+== files present in our mod (new or overriding base files)
+23 common/scripted_effects/te_resistance_effects.txt:107 | Script location: common/scripted_effects/te_resistance_effects.txt:107
+23 common/on_actions/te_resistance_on_actions.txt:22 | common/on_actions/te_resistance_on_actions.txt:22
+2 common/on_actions/te_pa_on_actions.txt:14 | common/on_actions/te_pa_on_actions.txt:14
+1 events/00_te_formation_overrides.txt:25 | [02:50:12][jomini_eventmanager.cpp:440]: Duplicated event ID 'formation.17' found. New Location: 'events/00_te_formation_overrides.txt:25', Previous Location: 'events/misc_unifications.txt:1087'
+1 common/script_values/te_pa_debug_values.txt:152 | Script location: common/script_values/te_pa_debug_values.txt:152
+1 common/script_values/te_pa_debug_values.txt:153 | Script location: common/script_values/te_pa_debug_values.txt:153
+== base game files
+487 events/trade_route_events.txt:29
+111 common/journal_entries/00_corn_laws.txt:22
+36 common/naval_battle_conditions/00_naval_battle_conditions.txt:210
+33 common/scripted_triggers/00_ai_triggers.txt:1351
+24 events/psychology_events.txt:27
+24 events/pm_events.txt:317
+24 common/scripted_triggers/00_scripted_triggers.txt:1781
+19 events/iberia_events/iberian_union_events.txt:27
+18 events/soi_events/00_lobbies_events_04.txt:883
+18 events/soi_events/00_lobbies_events_04.txt:1372
+14 common/scripted_effects/00_scripted_effects.txt:17
+14 events/royal_wedding.txt:201
+13 common/journal_entries/05_great_eastern_crisis.txt:33
+13 common/scripted_effects/00_scripted_effects.txt:18
+12 events/royal_wedding.txt:178
+== lines with no file
+1327 [jomini_script_system.cpp:N]: Script system error!
+1327 
+548 vent target link 'market' returned an invalid object
+422 [country.cpp:N]: Failed to approximate weeks left in construction queue: The
+407 [country.cpp:N]: Failed to approximate weeks left in construction queues: The
+340 [pdx_data_factory.cpp:N]: Invalid promote 'NAVAL_BATTLE'(N) for 'NAVAL_BATTLE
+340 [pdx_data_localize.cpp:N]: Data error in loc string 'BATTLE_SHIPS_BREAKDOWN_HE
+317 ntyped trigger [ Scoped object of type 'country' is not valid (Country  (N
+317 ocation: <unknown>:N
+120 [hq.cpp:N]: Failed to find a travel position for HQ 'North Africa' (N): no co

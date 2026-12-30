@@ -1,0 +1,155 @@
+== game_1836
+lines by kind: {}
+DLC lookups failed: 0
+  garrisons the AI took down (state-months), by owner: {}
+  aimed at: {}
+  organizations: {'not_founded': 1}
+  wars on members: 0; five or more fellows in it: 0, ten or more: 0, most: 0
+
+  rebellions: 67 starts, 56 ends
+    TE_REB census armed=0 ready=0 ready_without_a_state=0 rising=0 date=January 2, 1836
+    TE_REB census_stopped (all/by this alone) kind=0/0 wing=0/0 activism=0/0 rest=0/0 date=January 2, 1836
+    TE_REB start state=Saxe-Coburg-Gotha owner=Saxe-Coburg-Gotha date=December 27, 1837
+    TE_REB start state=Oklahoma owner=Indian Territory date=June 30, 1838
+    TE_REB end state=Saxe-Coburg-Gotha owner=Saxe-Coburg-Gotha date=December 22, 1838
+    TE_REB start state=Hohenzollern owner=Hohenzollern date=January 13, 1839
+    TE_REB start state=Abruzzo owner=Two Sicilies date=January 6, 1840
+    TE_REB end state=Hohenzollern owner=Hohenzollern date=January 8, 1840
+    TE_REB end state=Abruzzo owner=Two Sicilies date=January 1, 1841
+    TE_REB census armed=7 ready=3 ready_without_a_state=1 rising=1 date=January 2, 1841
+    TE_REB census_stopped (all/by this alone) kind=0/0 wing=2/0 activism=4/3 rest=1/0 date=January 2, 1841
+    TE_REB end state=Oklahoma owner=Indian Territory date=April 16, 1841
+    TE_REB start state=Gonder owner=Gonder date=May 20, 1842
+    TE_REB start state=Schwarzburg owner=Schwarzburg date=May 28, 1843
+    TE_REB end state=Gonder owner=Gonder date=December 11, 1843
+    TE_REB start state=Chitrali Kashmir owner=Chitral date=December 20, 1843
+    TE_REB start state=Schaumburg-Lippe owner=Schaumburg-Lippe date=December 21, 1843
+    TE_REB end state=Schwarzburg owner=Schwarzburg date=February 22, 1844
+    TE_REB start state=Südtirol owner=Austria date=December 8, 1844
+    TE_REB end state=Chitrali Kashmir owner=Chitral date=October 11, 1845
+    TE_REB start state=Eastern Serbia owner=Serbia date=December 8, 1845
+    TE_REB census armed=20 ready=2 ready_without_a_state=0 rising=3 date=January 2, 1846
+    TE_REB census_stopped (all/by this alone) kind=0/0 wing=13/2 activism=17/7 rest=1/0 date=January 2, 1846
+    TE_REB end state=Schaumburg-Lippe owner=Schaumburg-Lippe date=January 10, 1846
+    TE_REB end state=Südtirol owner=Austria date=June 1, 1846
+    TE_REB start state=Karadağ owner=Ottoman Empire date=June 4, 1846
+    TE_REB end state=Eastern Serbia owner=Serbia date=June 6, 1846
+    TE_REB start state=Mecklenburg-Strelitz owner=Mecklenburg-Strelitz date=June 8, 1846
+    TE_REB start state=East Karelia owner=Russia date=November 19, 1849
+    TE_REB census armed=40 ready=2 ready_without_a_state=1 rising=1 date=January 2, 1851
+    TE_REB census_stopped (all/by this alone) kind=0/0 wing=25/2 activism=36/13 rest=1/1 date=January 2, 1851
+    TE_REB end state=East Karelia owner=Russia date=April 13, 1851
+    TE_REB start state=Tōkai owner=Tokugawa Shogunate date=October 25, 1851
+    TE_REB start state=Waldeck owner=Waldeck date=November 8, 1851
+    TE_REB end state=Waldeck owner=Waldeck date=November 3, 1852
+    TE_REB start state=Saxe-Meiningen owner=Saxe-Meiningen date=April 10, 1853
+    TE_REB end state=Saxe-Meiningen owner=Saxe-Meiningen date=April 5, 1854
+    TE_REB start state=Braunschweig owner=Hanover date=April 8, 1855
+    TE_REB census armed=55 ready=3 ready_without_a_state=2 rising=2 date=January 2, 1856
+    TE_REB census_stopped (all/by this alone) kind=1/0 wing=29/0 activism=50/23 rest=2/0 date=January 2, 1856
+    TE_REB end state=Braunschweig owner=Hanover date=January 3, 1856
+    TE_REB start state=Puerto Rico owner=Puerto Rico date=April 21, 1856
+    TE_REB start state=Dharampur owner=Dharampur date=October 17, 1856
+    TE_REB start state=Oldenburg owner=Oldenburg date=March 22, 1857
+    TE_REB end state=Dharampur owner=Dharampur date=April 15, 1857
+    TE_REB start state=Modena owner=Modena date=April 16, 1857
+    TE_REB start state=Liberia owner=Liberia date=March 18, 1858
+    TE_REB end state=Modena owner=Modena date=April 11, 1858
+    TE_REB end state=Puerto Rico owner=Puerto Rico date=July 10, 1858
+    TE_REB end state=Oldenburg owner=Oldenburg date=May 11, 1859
+    TE_REB end state=Liberia owner=Liberia date=June 11, 1859
+    TE_REB start state=Saxe-Weimar owner=Saxe-Weimar date=March 5, 1860
+    TE_REB start state=Mecklenburg owner=Mecklenburg date=March 9, 1860
+    TE_REB census armed=80 ready=4 ready_without_a_state=1 rising=2 date=January 2, 1861
+    TE_REB census_stopped (all/by this alone) kind=2/1 wing=52/2 activism=70/23 rest=4/1 date=January 2, 1861
+    TE_REB start state=Lippe owner=Lippe date=March 27, 1861
+    TE_REB start state=Khairpur owner=Khairpur date=January 16, 1862
+    TE_REB end state=Saxe-Weimar owner=Saxe-Weimar date=April 24, 1862
+    TE_REB end state=Mecklenburg owner=Mecklenburg date=July 27, 1862
+    TE_REB start state=Nicaragua owner=Nicaragua date=November 30, 1862
+    TE_REB end state=Khairpur owner=Khairpur date=January 11, 1863
+    TE_REB end state=Nicaragua owner=Nicaragua date=August 27, 1863
+    TE_REB end state=Lippe owner=Lippe date=December 12, 1863
+    TE_REB start state=Louisiana owner=United States of America date=August 29, 1864
+    TE_REB start state=Lucca owner=Lucca date=February 6, 1865
+    TE_REB start state=Afghan Baluchistan owner=Afghanistan date=February 6, 1865
+    TE_REB start state=New South Welsh Northern Territory owner=New South Wales date=February 21, 1865
+    TE_REB end state=Louisiana owner=United States of America date=August 24, 1865
+    TE_REB census armed=92 ready=4 ready_without_a_state=1 rising=3 date=January 2, 1866
+    TE_REB census_stopped (all/by this alone) kind=9/4 wing=64/5 activism=75/20 rest=2/0 date=January 2, 1866
+    TE_REB start state=Belgian Gelre owner=Belgium date=February 4, 1866
+    TE_REB start state=Tōkai owner=Empire of Japan date=March 13, 1866
+    TE_REB end state=Afghan Baluchistan owner=Afghanistan date=May 2, 1866
+    TE_REB start state=Makran owner=Makran date=August 9, 1866
+    TE_REB end state=New South Welsh Northern Territory owner=New South Wales date=October 14, 1866
+    TE_REB end state=Belgian Gelre owner=Belgium date=January 30, 1867
+    TE_REB start state=Albania owner=Ottoman Empire date=February 19, 1867
+    TE_REB start state=Schaumburg-Lippe owner=Schaumburg-Lippe date=February 19, 1868
+    TE_REB end state=Makran owner=Makran date=April 1, 1868
+    TE_REB end state=Albania owner=Ottoman Empire date=June 14, 1868
+    TE_REB end state=Schaumburg-Lippe owner=Schaumburg-Lippe date=February 14, 1869
+    TE_REB end state=Tōkai owner=Empire of Japan date=April 27, 1869
+    TE_REB start state=Oldenburg owner=Oldenburg date=July 20, 1869
+    TE_REB start state=Saxe-Coburg-Gotha owner=Saxe-Coburg-Gotha date=July 20, 1869
+    TE_REB end state=Lucca owner=Lucca date=December 13, 1869
+    TE_REB end state=Oldenburg owner=Oldenburg date=September 13, 1870
+    TE_REB census armed=104 ready=2 ready_without_a_state=1 rising=1 date=January 2, 1871
+    TE_REB census_stopped (all/by this alone) kind=12/3 wing=65/4 activism=91/31 rest=3/1 date=January 2, 1871
+    TE_REB end state=Saxe-Coburg-Gotha owner=Saxe-Coburg-Gotha date=April 11, 1871
+    TE_REB start state=Hohenzollern owner=Hohenzollern date=January 28, 1872
+    TE_REB start state=Northern Norway owner=Denmark date=July 9, 1872
+    TE_REB end state=Northern Norway owner=Denmark date=April 5, 1873
+    TE_REB end state=Hohenzollern owner=Hohenzollern date=April 23, 1873
+    TE_REB start state=Aceh owner=Aceh date=July 25, 1873
+    TE_REB start state=Bukharan Tajikistan owner=Bukhara date=January 2, 1875
+    TE_REB start state=Dharampur owner=Dharampur date=January 15, 1875
+    TE_REB start state=Saxe-Meiningen owner=Saxe-Meiningen date=January 24, 1875
+    TE_REB end state=Bukharan Tajikistan owner=Bukhara date=December 28, 1875
+    TE_REB census armed=113 ready=3 ready_without_a_state=2 rising=3 date=January 2, 1876
+    TE_REB census_stopped (all/by this alone) kind=10/0 wing=85/3 activism=98/24 rest=7/3 date=January 2, 1876
+    TE_REB end state=Dharampur owner=Dharampur date=April 10, 1876
+    TE_REB start state=Oldenburg owner=Oldenburg date=June 15, 1876
+    TE_REB start state=Philippolis owner=Philippolis date=June 22, 1876
+    TE_REB start state=Franken owner=Bavaria date=June 28, 1876
+    TE_REB start state=Bali owner=Bali date=July 9, 1876
+    TE_REB end state=Saxe-Meiningen owner=Saxe-Meiningen date=December 15, 1876
+    TE_REB end state=Aceh owner=Aceh date=April 6, 1877
+    TE_REB end state=Oldenburg owner=Oldenburg date=July 10, 1877
+    TE_REB start state=Bremen owner=Bremen date=December 18, 1877
+    TE_REB start state=Gotland owner=Sweden date=June 6, 1878
+    TE_REB end state=Bremen owner=Bremen date=December 13, 1878
+    TE_REB start state=Tidore Western New Guinea owner=Tidore date=December 21, 1878
+    TE_REB end state=Philippolis owner=Philippolis date=April 8, 1879
+    TE_REB end state=Gotland owner=Sweden date=June 1, 1879
+    TE_REB end state=Tidore Western New Guinea owner=Tidore date=December 16, 1879
+    TE_REB start state=Alsace-Lorraine owner=French Empire date=December 17, 1879
+    TE_REB start state=Hohenzollern owner=Hohenzollern date=December 19, 1879
+    TE_REB end state=Bali owner=Bali date=July 19, 1880
+    TE_REB census armed=136 ready=3 ready_without_a_state=1 rising=2 date=January 2, 1881
+    TE_REB census_stopped (all/by this alone) kind=18/3 wing=93/5 activism=115/31 rest=9/4 date=January 2, 1881
+    TE_REB end state=Alsace-Lorraine owner=French Empire date=May 11, 1881
+    TE_REB start state=Banjar owner=Banjar date=June 7, 1881
+    TE_REB start state=Alaska owner=United States of America date=December 2, 1881
+    TE_REB end state=Banjar owner=Banjar date=June 2, 1882
+    TE_REB start state=Schaumburg-Lippe owner=Schaumburg-Lippe date=June 9, 1882
+    TE_REB start state=Blue Nile owner=Egypt date=November 17, 1882
+    TE_REB end state=Alaska owner=United States of America date=November 27, 1882
+    TE_REB end state=Blue Nile owner=Egypt date=January 16, 1883
+    TE_REB start state=Provence owner=Italy date=May 31, 1883
+    TE_REB end state=Schaumburg-Lippe owner=Schaumburg-Lippe date=June 4, 1883
+    TE_REB start state=Buton owner=Buton date=June 4, 1883
+    TE_REB end state=Hohenzollern owner=Hohenzollern date=September 30, 1883
+    TE_REB start state=Champasakan Cambodia owner=Champasak date=November 19, 1883
+    TE_REB start state=Kansas owner=United States of America date=November 22, 1883
+    TE_REB end state=Buton owner=Buton date=December 31, 1883
+    TE_REB start state=East India Pashtunistan owner=Dominion of India date=May 22, 1884
+    TE_REB end state=Provence owner=Italy date=June 25, 1884
+    TE_REB start state=British Senegalese Togo owner=British Senegal date=November 5, 1884
+    TE_REB start state=Luang Prabang owner=Luang Prabang date=November 15, 1884
+    TE_REB end state=Kansas owner=United States of America date=February 15, 1885
+    TE_REB start state=North Borneo owner=Netherlands date=May 26, 1885
+    TE_REB start state=Cauca owner=New Granada date=October 29, 1885
+    TE_REB start state=Antioquia owner=New Granada date=October 29, 1885
+  BROKEN self-checks:
+    TE_SELF_CHECK BROKEN delayed_state_event (a state event triggered with days = 7 never ran, as in every game since 2026-11-08: expected, and nothing to do, since te_demog_events.4 and monument_events.30 and .31 already wa
+    TE_SELF_CHECK BROKEN construction_site_unstaffed country=KAF weeks=8 stalls=1 (an AI country buying construction has had no Construction Site with a crew at eight weekly sizings running; stalls counts the countries since

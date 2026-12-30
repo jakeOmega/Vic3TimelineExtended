@@ -1,0 +1,199 @@
+[02:50:36] TE_SELF_CHECK OK ce_fill_front country=Great Britain (the separation fill's front list joined a state beside the capital) date=January 1, 1836
+[02:50:36] TE_SELF_CHECK OK ce_bloc_fill subject=Kishi Zhuz overlord= (the separation fill walked into the overlord's state beside the subject's capital) date=January 1, 1836
+[02:50:36] TE_SELF_CHECK OK decentralized_law_baseline (no decentralized nation holds any of the five placeholder laws after history: the history baseline reached them)
+[02:50:36] TE_SELF_CHECK OK primate_state_flag tag=GBR city=Home Counties self=1 states=1 date=January 1, 1836
+[02:51:03] TE_SELF_CHECK OK monument_piece_rejoins (the Parthenon's marbles read as a piece of the Parthenon in Attica)
+[02:51:03] TE_SELF_CHECK OK monument_artifact_stands_apart (the Luxor Obelisk reads as apart from the Obelisks of Karnak)
+[02:51:04] TE_SELF_CHECK OK ch_art_market country=HDY got=140505 own=140505 caller=55229 (ch_art_market_gdp read at the census in another market's country is that market's GDP) date=January 2, 1836
+[02:51:04] TE_SELF_CHECK OK ch_board_rows ranked=99 (the board store lists the leader's row with its capital) date=January 2, 1836
+[02:51:04] TE_SELF_CHECK OK covert_can_research_current held=37 can_research=37 (can_research holds for every country's current production or military research whose prerequisites it holds) date=January 2, 1836
+[02:51:04] TE_SELF_CHECK OK pop_workforce_read wf_engine=0.250 date=January 2, 1836
+[02:51:04] TE_SELF_CHECK OK price_base pop=993364316 median=0.3223 pop_ratio=0.97 median_ratio=1.09 world_factor=1.00 (the price level's 1836 constants match a new game) date=January 2, 1836
+[02:51:04] TE_SELF_CHECK OK law_available open=6 untech=0 country=LUC (law_is_available reads a law's unlocking technology) date=January 2, 1836
+[02:51:04] TE_SELF_CHECK OK cartel_co_bonus read=0.072 low=-0.001 high=0.100 country=LUC (outside the top ten with no other line: the company throughput bonus read is base_values' 0.1, the antitrust law's term and prestige_ranking's part, so the cut is sized by the bonus the companies give) date=January 2, 1836
+[02:51:04] TE_SELF_CHECK OK rb_inputs_ready country=VNZ waited=0 (the census's people and class counts were there at the first refresh) date=January 2, 1836
+[02:51:04] TE_SELF_CHECK OK gm_occupation_read (a state at peace counts 96 provinces and its owner holds half of them, so an occupier can be found)
+[02:51:04] TE_SELF_CHECK OK judiciary_enacting_law_scope country=United States of America
+[02:51:05] TE_SELF_CHECK OK fptp_major_parties (two largest of parties=3 marked; second's clout=0.34)
+[02:51:05] TE_SELF_CHECK START conscription_term_read term=0.011 before=-0.100 (the verdict follows in a week; none means the state changed hands first) date=January 4, 1836
+[02:51:05] TE_SELF_CHECK OK metro_world_market_hub hubs=243 port_states=243 hubs_without_port=90 ports_not_hub=90 states_not_hub=913 countries=291 first=Corsica date=January 4, 1836
+[02:51:06] TE_SELF_CHECK OK delayed_trigger_queue_probe country=LUC (a delayed event whose trigger was false when queued and true when due was dropped) date=January 5, 1836
+[02:51:06] TE_SELF_CHECK OK delayed_trigger_fire_probe country=LUC (a delayed event whose trigger was true when queued and false when due did not run: the trigger is read again when due) date=January 5, 1836
+[02:51:06] TE_SELF_CHECK OK workforce_ratio_scale wf_engine=0.256 per_people=0.255 per_dependents=0.203 (near per_people: the engine's ratio is workforce over people, as the census's rates in the game's units assume) date=January 5, 1836
+[02:51:07] TE_SELF_CHECK OK crim_terms country=OLD opp=16.7 (trade 3.6 ban 0.0 un 0.0 urb 0.1 unemp 0.0 coast 8.0 mr 0.0) enf=6.8 (police 5.0 security 0.0 courts 0.3 institution 1.5) net=9.8 (the terms read: urban share 0.00) date=January 6, 1836
+[02:51:08] TE_SELF_CHECK START naval_crew_read (the verdict line follows; none after this one means the engine dropped the templated line)
+[02:51:08] TE_SELF_CHECK OK naval_crew_read country=SWE need=10950 sailors=15000 date=January 7, 1836 (total_crew_needed reads for a country whose ships have crews; the Naval Administration trim can size its keep from it)
+[02:51:08] TE_SELF_CHECK START primogeniture_scaled expected=0.0683 (the verdict follows in a week; none means the state changed hands first) date=January 7, 1836
+[02:51:09] TE_SELF_CHECK OK famine_reserves_absorbed absorbed=-0.200 walk=-0.200 country=-0.200 (powerful Landowners: the trait's -0.1 doubled reads -0.2) state=Malabar date=January 9, 1836
+[02:51:09] TE_SELF_CHECK OK workforce_lines_net remainder=0.000 date=January 9, 1836
+[02:51:09] TE_SELF_CHECK OK od_movement_ideology (has_core_ideology on a political movement reads true for one of its type's ideologies and false for the labor ideology; the Demand's fallback reads the ideology the movement holds) date=January 9, 1836
+[02:51:09] TE_SELF_CHECK OK rb_ring_fill country=BRZ (the capital anchors bloc 1 at ring 0 and its land neighbours read ring 1 or less) date=January 9, 1836
+[02:51:09] TE_SELF_CHECK OK rb_culture_key country=BRZ (bloc 1's stored culture has people in its anchor) date=January 9, 1836
+[02:51:09] TE_SELF_CHECK OK rb_kin_traits country=BRZ (bloc 1's culture shares its own heritage and language traits, its faith its own heritage trait, and the faith list holds it) date=January 9, 1836
+[02:51:09] TE_SELF_CHECK OK rb_religion_key country=BRZ (a state of bloc 1 holds its stored faith at a sizable share, read by the trigger the heritage term uses) date=January 9, 1836
+[02:51:09] TE_SELF_CHECK OK rb_heritage_shares country=BRZ people=0.54 faith=0.99 (bloc 1's culture and its anchor's largest faith read a share of its people) date=January 9, 1836
+[02:51:09] TE_SELF_CHECK OK rb_ig_share country=BRZ (the groups' national shares sum to 0.5 or more) date=January 9, 1836
+[02:51:09] TE_SELF_CHECK OK working_conditions_read read=0.100 expected=0.100 scale=1.00 state=Schwarzburg (the read carries the table at the building's scale: the walk's group reads count working conditions once) date=January 10, 1836
+[02:51:10] TE_SELF_CHECK OK conscription_term_read added=0.011 expected=0.011 date=January 11, 1836
+[02:51:12] TE_SELF_CHECK OK te_nz_button country=Nassau owner=Austria rate=2.052 raised=2.052 date=January 13, 1836 (logged once a game)
+[02:51:12] TE_SELF_CHECK OK ma_hooks_read turns=20 dues=20 support=20 axis=14 first_dues=2 first_support=0.108 (a movement actor's dues, support and voice read) date=January 13, 1836
+[02:51:13] TE_SELF_CHECK OK primogeniture_scaled added=0.0683 expected=0.0683 date=January 14, 1836
+[02:51:14] TE_SELF_CHECK OK construction_site_crew country=PRU (a Construction Site cut at one laborer of ten is fully staffed and no more at a later weekly pass: the state's employee modifier cut its jobs)
+[02:51:15] TE_SELF_CHECK BROKEN delayed_state_event (a state event triggered with days = 7 never ran, as in every game since 2026-11-08: expected, and nothing to do, since te_demog_events.4 and monument_events.30 and .31 already wait on country events; an OK would mean a patch fixed the path) date=January 16, 1836
+[02:51:17] TE_SELF_CHECK OK te_pm_retooling_engine_off: ten buildings, each a day after a production-method change somebody chose, carry no pm_retooling
+[02:51:19] TE_SELF_CHECK OK hc_rate_inputs state_assimilation=-0.500 country_part=-0.500 status_mult=0.000 yearly_rate=0.0120 full_acceptance_may_assimilate=1 date=January 21, 1836
+[02:51:19] TE_SELF_CHECK START cm_census_yearly year=1836 (the verdict follows at the next census, a year on; a START with no verdict after that means the calendar-year guard never lets a second census through)
+[02:51:20] TE_SELF_CHECK OK fl_neighbours_read foreign=11 own=0 (own above 0: the iterator returns the country's own states too, which the step leaves out) date=January 21, 1836
+[02:51:20] TE_SELF_CHECK OK neighbouring_state_reads land=1 strait=1 (strait=1: the practices spread across straits too, so the harness's replay takes demographics_adjacency's straits; strait=0: islands spread only through their own conditions) date=January 21, 1836
+[02:51:23] TE_SELF_CHECK OK owners_read pops=1222 capitalists=800 aristocrats=0 occupancy=0.94 country=PRU (a pop's workplace compares equal to its headquarters, so the owners' kinds are read there) date=January 25, 1836
+[02:51:26] TE_SELF_CHECK OK construction_site_delivery country=USA bought=48.1 delivered=48.2 ratio=1.00 crewed_levels=1
+[02:51:27] TE_SELF_CHECK OK pa_rows_sort country=GBR (the firms' roster is stored highest first) date=January 30, 1836
+[02:51:29] TE_SELF_CHECK OK decol_top_prestige top=687 (no country has more prestige than the figure colonial stability is measured against) date=February 1, 1836
+[02:51:29] TE_SELF_CHECK OK archaeology_site_region (a site's stored state region finds its states)
+[02:51:29] TE_SELF_CHECK OK gm_world_base (world GDP 410361310 is within a tenth of the 1836 constant 404100000)
+[02:51:29] TE_SELF_CHECK OK monument_least_grandeur state=Transjordan least=15.00 expected=15.00 primary=25.00 (the least grand monument here reads right, so Clear Away shows on it)
+[02:51:30] TE_SELF_CHECK OK cm_definition_inject date=February 1, 1836 (GER's definition lists North German and cm_german)
+[02:51:30] TE_SELF_CHECK OK cm_own_family date=February 1, 1836 (cm_canadian reads language_group_cm_canadian and not Germanic; Anglo-Canadian does not read the minted family)
+[02:51:30] TE_SELF_CHECK OK hq_found states=6 date=February 1, 1836 (the store found company headquarters by building group)
+[02:51:30] TE_SELF_CHECK OK hq_profit states=6 nonzero=6 date=February 1, 1836
+[02:51:30] TE_SELF_CHECK OK range_count states=1147 cut=4 low=0.050 high=2.239 date=February 1, 1836
+[02:51:30] TE_SELF_CHECK OK rank_walk states=1147 seen=1147 out_of_order=0 date=February 1, 1836
+[02:51:30] TE_SELF_CHECK OK market_access short=8 short_below_1=8 above_0=1152 above_1=0 date=February 1, 1836
+[02:51:30] TE_SELF_CHECK OK pollution_amount polluted=83 read=83 disagree=0 above_255=0 date=February 1, 1836
+[02:51:30] TE_SELF_CHECK OK available_jobs understaffed=807 read=779 disagree=0 date=February 1, 1836
+[02:51:30] TE_SELF_CHECK OK below_expected_sol below_expected=73 read=73 above_1=0 date=February 1, 1836
+[02:51:33] TE_SELF_CHECK OK state_card_list state=Ecuador owner=ECU lines=1 read=1 (a state's variable list of script containers parented to it holds the Private Actors card's lines a month on; whether the state view draws them is the play-test's item) date=February 5, 1836
+[02:51:34] TE_SELF_CHECK START measure_country_types before=0.0000 (the verdict follows in a week; none means the state changed hands first) date=February 7, 1836
+[02:51:35] TE_SELF_CHECK OK te_lum_move (a luminary who left lives in the new country and kept the role) date=February 8, 1836
+[02:51:38] TE_SELF_CHECK OK org_local_modifier country=BRZ mult=0.10 radicals=0.252>0.242 support=0.000>0.020 (a local's state modifier moves both sums by its lines times its multiplier) date=February 12, 1836
+[02:51:39] TE_SELF_CHECK OK measure_country_types added=0.0500 expected=0.0500 date=February 14, 1836
+[02:51:43] TE_SELF_CHECK OK banking_entry_everywhere (every country under the rule holds je_banking_cycle, none added by the safety net) date=February 20, 1836
+[02:51:50] TE_SELF_CHECK OK gm_education_reaches_states (Public Education's modifier on the journal entry reached the capital: its education access rose by 0.026, the steps give 0.026)
+[02:51:51] TE_SELF_CHECK OK org_slot_key slot=1 type=40 people=1 (the people stored from the movement's own link compare equal to it: its slot is found again at its attach) date=March 4, 1836
+[02:51:52] TE_SELF_CHECK OK funds_retained sum=143.30 before=73574 after=73430 fell=143.30 (the sum a firm keeps back leaves the investment pool as it is kept) date=March 6, 1836
+[02:51:52] TE_SELF_CHECK OK strength_bought quarters=20 bought=3 unpaid=12 over=0 world_factor=1.00 first: budget=11 reserve=372 funds=5 price=117 (firms buy points from half their income at their home's prices, #2747) date=March 6, 1836
+[02:52:01] TE_SELF_CHECK OK unemployment_share_read state=Calabria conv=0.035 exact=0.035 read=0.008 per_people=0.008 wf_share=0.249 prev_wf_share=0.249 workforce=221144 (the engine's figure is the idle workforce over all the state's people, so te_state_unemployment_share is the share of the workforce the mod's readers mean) date=March 22, 1836
+[02:52:01] TE_SELF_CHECK OK org_two_slots slot=2 type=12 (a second movement of one slot type in one country took a slot of its own beside the first's) date=March 23, 1836
+[02:52:04] TE_SELF_CHECK OK wage_share level=9 occupancy=1.00 earnings=5.05 weekly_profit=2090.00 jobs=7000 value_added=318656 profit=108680 share=0.658 country=FRA (earnings is before wages, and the three read as values in a building's scope) date=March 27, 1836
+[02:52:04] TE_SELF_CHECK OK firm_research tech=nitroglycerin amount=250 scale=share share_ladder=0->2 points_ladder=0->0 (add_technology_progress from a firm's turn lands at once, and has_technology_progress reads its progress >= Y with Y as a share of the technology's cost, 1 researched) date=March 27, 1836
+[02:52:20] TE_SELF_CHECK OK crim_ban_read country=CHI banned=1 (a country banning opium reads its bans) date=April 24, 1836
+[02:52:27] TE_SELF_CHECK OK dp_esc_pause now=12 mark=5 days=7 week=0 date=May 7, 1836 (a play kept its mark and the escalation ladder read it: days is the engine's rise since the last tick, 7 a week unpaused)
+[02:52:30] TE_SELF_CHECK OK construction_capital_site_kept weeks=5000 lost=0 (no AI capital was without its Construction Site at three weekly pulses running; lost counts single weeks)
+[02:52:37] TE_SELF_CHECK OK ownership_partners (a Privately Owned Financial District hires a partnership: capitalists=400 at level=5, expected 400)
+[02:52:37] TE_SELF_CHECK OK ownership_assets (a parent group counts its children's levels: bg_manufacturing=2 bg_light_industry=2; the building owns 5 levels at level=5)
+[02:53:02] TE_SELF_CHECK OK org_gov_stance sum=2 law=139 (the governing groups' summed stance on a Demand's law reads 1 or more where a governing group stands above neutral on it and none below: the bands' limits read law_stance on each group) date=July 5, 1836
+[02:53:51] TE_SELF_CHECK OK une_supermajority_fail_wide country=TUR (a bloc leader with three or more other great powers outside its bloc fails the share gate, as the count it replaced does) date=September 27, 1836
+[02:54:30] TE_SELF_CHECK OK friction_flow_bounded state=Russian-American Company owner=ALK flow=681 residual=2158 weighted_share=0.792 (the weighted flow is within the state's net arrivals; a negative flow is no failure) date=December 3, 1836
+[02:54:43] TE_SELF_CHECK OK state_picture_size state=Home Counties owner=GBR size=3 city_people=2278119 state_people=2791732
+[02:54:47] TE_SELF_CHECK OK te_lum_home (every luminary has a home state) date=January 1, 1837
+[02:54:47] TE_SELF_CHECK OK te_lum_1836 (the real luminaries of 1836 are here, at their own ages) date=January 1, 1837
+[02:54:51] TE_SELF_CHECK OK cause_deaths_estimate state=French Oran fit=0.966 deaths=1353 childbirth=11 war=0 killed=0 slices=1353 (the estimate over last count's bands matches the sweep's deaths, and the slices add up) date=January 4, 1837
+[02:54:58] TE_SELF_CHECK OK cause_tags_read state=Antofagasta on_top=0.111 tags=0.111 devastation=0.059 (the engine scales each tag with the line beside it: the tags add up to the lines on top) date=January 17, 1837
+[02:54:58] TE_SELF_CHECK OK harvest_tags_read state=Antofagasta on_top=0.111 tags=0.111 accidents=0.052 devastation=0.059 (an earthquake or a tsunami here: the INJECTed tag adds to vanilla's block and scales with the intensity, so the tags add up to the lines on top) date=January 17, 1837
+[02:54:59] TE_SELF_CHECK OK ledger_size power=0.699 size=0.699 (a saved scope value reaches the ledger entry) date=January 20, 1837
+[02:55:00] TE_SELF_CHECK OK construction_slack_read country=OZH slack=0.863 fresh=0.805 peasants=0.863 fresh_peasants=0.805 walked_wf=104064 fresh_wf=105483 target=0.000 factor=0.000 gdppc=0.26 gdp_part=0.000 (the states' stored counts sum to the country's slack, so the scaling reads the slack it means) date=January 21, 1837
+[02:55:00] TE_SELF_CHECK OK cm_census_yearly first=1836 now=1837 gap=1 date=January 21, 1837 (the second census came one calendar year after the first: the year guard works)
+[02:55:03] TE_SELF_CHECK OK ins_province_read country=Kandahar held=0.81 date=January 26, 1837
+[02:55:46] TE_SELF_CHECK OK gar_order_builds state=Antofagasta levels=1 soldiers=400 date=April 3, 1837
+[02:55:47] TE_SELF_CHECK OK gar_arms_hold state=Amazonas arms=1.10 date=April 4, 1837
+[02:55:55] TE_SELF_CHECK OK cartel_rents type=349 want=-0.012 country=0.000>-0.012 seat_has=1 seat=0.000>-0.012 country=PRU (the cartels' cut on a building type, a country modifier at the cut in points the quarter summed, cuts that type's throughput by the cut, in the country's sum and at a building) date=April 20, 1837
+[02:56:02] TE_SELF_CHECK OK confessional_primary country=Papal States below=50 above=59 (a primary-culture pop of another faith is accepted below what a flat 100 allows) date=May 1, 1837
+[02:56:03] TE_SELF_CHECK OK law_sweep_unbuilt_country country=Mecklenburg-Strelitz tag=MST law= (the first law put in place this game in a country with a ruler: the check ran; a BROKEN line, if any, is the answer) date=May 3, 1837
+[02:56:22] TE_SELF_CHECK OK row_standing_on_creation path=other country=D00 standing=0 (a country made mid-game ran its first Rules of War law's on_activate with no standing, and was charged nothing for it) date=June 1, 1837
+[02:56:28] TE_SELF_CHECK OK org_joins_uprising joined=22049 war_read=22049 link=1 (1 the movement's civil_war, 2 the country's civil war's political_movement: an organization joined its movement's uprising within a month of the war) date=June 6, 1837
+[02:56:30] TE_SELF_CHECK OK ma_mirror_round_trip fields=87 of=87 funds=15.46 funds_was=15.46 turns=2 turns_was=2 months=1 stamp=22049 now=22049 (a disbanded movement's record came back whole, its stamp moved by the months away) date=June 9, 1837
+[02:56:40] TE_SELF_CHECK OK firm_size readings=2 above_zero=2 main=0 top_share_per_mille=6.00 top_cap=6 early=1 world_factor=1.11 (a firm's size reads its headquarters' profit; early=1: the top share sat in the East India Company's band, so the read is at the panel's scale) date=June 24, 1837
+[02:56:42] TE_SELF_CHECK OK ce_civil_war_read rebels=Fergana Uprising (the country these rebels rose against reads a civil war of its own through civil_war_origin_country, as the civil-war layer's pointer says) date=June 28, 1837
+[02:56:49] TE_SELF_CHECK OK row_standing_on_creation path=revolution country=SHW standing=0 (a country made mid-game ran its first Rules of War law's on_activate with no standing, and was charged nothing for it) date=July 6, 1837
+[02:56:49] TE_SELF_CHECK OK org_cw_type via=1 vanilla_var=1 built=1 (the type that rose was kept on the uprising at the revolution's start, te_cw_type: via=1 read as vanilla reads it, via=2 only the copy of civil_war_type_var) date=July 6, 1837
+[02:56:49] TE_SELF_CHECK OK org_war_reads_started (a joined organization's civil war still reads begun, civil_war_progress >= 1, a month or more after the join) date=July 6, 1837
+[02:57:56] TE_SELF_CHECK OK resettle_moves_booked state=Florida arrived=6569 residual=45150 rest=38581 people=124404 (the walk's counted arrivals are in the state's population change: the rest is the engine's own migration, or the year's months before a continued save's counters began) date=October 17, 1837
+[02:57:59] TE_SELF_CHECK START friction_support_read state=Aleppo want=0.084 (the verdict follows in a week; none means the state changed hands first) date=October 21, 1837
+[02:57:59] TE_SELF_CHECK OK rights_overlord_basis via=1 own=0 code=2 host= overlord= home= state=Croatia (a subject's top overlord holds a foreign_investment_rights article granting the home, found by a walk of its treaties; te_pa_cn_rights_via_overlord reads it and the state's legal basis is 2, Investment Rights through its overlord) date=October 22, 1837
+[02:58:03] TE_SELF_CHECK OK friction_support_read state=Aleppo read=0.084 want=0.084 (the state sums the four modifiers' support lines at their multipliers) date=October 28, 1837
+[02:58:06] TE_SELF_CHECK INFO law_sweep_new_country country=Honduras tag=HON law= (a law was put in place in a country with no ruler yet whose Governance Principles is set: a new country judged against laws it holds, as designed; the outcome is for the owner to judge, docs/testing/law-consistency-playtest.md) date=November 1, 1837
+[02:58:17] TE_SELF_CHECK OK momentum_from_pulse want=0.165 momentum=1.337>1.503 month=1.503 in_government=0 country=FRA (add_momentum from a pulse moves the party's momentum) date=November 17, 1837
+[02:58:18] TE_SELF_CHECK OK construction_site_surplus country=MEX (a Construction Site cut while it held more laborers than the cut left jobs for is fully staffed and no more at a weekly pass: the engine let the surplus go)
+[02:58:48] TE_SELF_CHECK OK refugee_hosts wanted_k=140.7 moved_k=139.1 (people fleeing states in serious trouble find countries that take them) date=January 1, 1838
+[02:58:59] TE_SELF_CHECK OK workforce_pull_births engine=0.280 engine_before=0.257 moved=0.0233 predicted=0.0172 ratio=1.35 set_before=0.672 births_per_1000=42.3 aim=0.291 since=1837 (the engine's figure moved by about what its births predict: W's lead closes about half of a gap a year) date=January 13, 1838
+[02:59:12] TE_SELF_CHECK OK ce_civil_war_over country=North Sumatra (a secession that won: the country it left no longer reads a civil war of its own, so the Colonial Empire's civil-war hold lifts) date=February 1, 1838
+[02:59:39] TE_SELF_CHECK NO_VERDICT refugee_flight_left state=Cundinamarca sent=6024 rest=15803 people=523990 (the refugees counted out don't show in the state's population, or as many immigrants came: the next state is read, BROKEN at three; see docs/testing/demographics-playtest.md) date=March 14, 1838
+[02:59:41] TE_SELF_CHECK OK cartel_sector cartels=5 hq=5 read=5 over=0 first: held=5 home=7 ladder=6 share=0.71 (a cartel's headquarters found at its quarter and its asset count of the firm's types read, each type held to the country's levels; over counts those past their levels at home, which levels abroad explain, #2289) date=March 16, 1838
+[03:00:22] TE_SELF_CHECK OK arable_shared_region gap=0.00 base_before=375.00 added=34.00 date=May 17, 1838
+[03:00:50] TE_SELF_CHECK OK law_tooltip number=6 want=6 for=1/1 against=0/0 shown=1 country=BEL (a saved law matches the law table by its type, and the tooltip's counts are the Politics section's) date=June 24, 1838
+[03:00:52] TE_SELF_CHECK OK refugee_flight_left state=Indian Assam sent=5421 rest=-8370 people=546140 (the refugees counted out are in the state's population change) date=June 27, 1838
+[03:01:42] TE_SELF_CHECK OK hc_community_lift delta_before=-44.41 same_effect_read=0.00 after_30_days=0.00 date=September 1, 1838 (same_effect_read near 0: a read sees an add made earlier in the same effect)
+[03:01:42] TE_SELF_CHECK START hired_carriers (the verdict line follows; none after this one means the engine dropped the templated line)
+[03:01:42] TE_SELF_CHECK OK hired_carriers kept=20/20 staffed=1 date=September 1, 1838 (AI Trade Centers moved onto Hired Carriers were still on it a year later; staffed= are at least half staffed, all were under a quarter before)
+[03:01:52] TE_SELF_CHECK START family_limitation_scaled before=0.0000 line=0.0217 (the verdict follows in a week; none means the capital changed hands first) date=September 13, 1838
+[03:01:55] TE_SELF_CHECK OK pa_ties_ranked n=2 (a firm the Politics section names as a group's largest patron has that group among its Political Ties: ordered_interest_group reads the firm's records through te_pa_gen_tie_pu) date=September 17, 1838
+[03:01:58] TE_SELF_CHECK OK family_limitation_scaled added=0.0216 expected=0.0217 date=September 20, 1838
+[03:02:18] TE_SELF_CHECK OK type_power firms=20 read=20 moved=0 fell=0 rose=0 (each building type's Hold x Reach was read on its own good) date=October 17, 1838
+[03:02:18] TE_SELF_CHECK OK power_parts firms=20 own_read=20 over_market=0 shared=0 held_over=0 sum_low=0 share_flat=0 adv_read=20 first: own=3 held=3 market=7 tariff=0.00 world=0.42 advantage=0.59 raw_advantage=0.136 (a headquarters' owned levels, held by type to its market's and shared out, its market's levels and the export advantage read; over_market counts types held to the market) date=October 17, 1838
+[03:02:18] TE_SELF_CHECK OK hold_in_market firms=20 in_over=0 inv_short=0 in_read=20 outside=2 first: own=3 in_market=3.0 investors=5 date=October 17, 1838
+[03:02:18] TE_SELF_CHECK OK firm_hq firms=20 found=20 hq_is_seat=6 capital=3 (a firm's own headquarters, building_<type key>, is found; the seat stays the levels pick) date=October 17, 1838
+[03:02:18] TE_SELF_CHECK OK firm_share firms=20 between=14 zero=0 full=6 (a firm with levels reads a share above 0 and below 1) date=October 17, 1838
+[03:02:18] TE_SELF_CHECK OK firm_executive firms=20 executive=20 with_trait=18 one_ideology=20 (every company has an executive whose traits and ideology read) date=October 17, 1838
+[03:02:18] TE_SELF_CHECK OK firm_price_read firms=20 off_base=20 (a firm's output price reads through its owner's market) date=October 17, 1838
+[03:02:18] TE_SELF_CHECK OK law_pick_chance firms=20 named=15 laws=70 at_floor=28 outside=0 named_chance=0.114-0.772 (the law pick reads its laws' chances and names a law with backing) date=October 17, 1838
+[03:02:18] TE_SELF_CHECK OK law_pick_factor firms=20 same=0 draw=-0.048 to 0.046 (te_pa_law_pick_factor's fixed_range rolls within its spread, either way, afresh at each read) date=October 17, 1838
+[03:02:35] TE_SELF_CHECK OK rb_floor_counts country=RUS (a bloc under the floor counted a refresh toward dissolving) date=November 14, 1838
+[03:03:23] TE_SELF_CHECK OK px_pact_on_rebels backer=Khalsa Raj date=January 20, 1839
+[03:05:05] TE_SELF_CHECK OK gar_ai_keeps months=200 lost=0
+[03:05:22] TE_SELF_CHECK OK rights_treaty article=1 host= home= months=0 (after an AI government signed investment rights for a firm's pledge, the host holds the foreign_investment_rights article with the home: create_treaty from a pulse makes the treaty in force without the host's acceptance; months=0 read at once) date=July 19, 1839
+[03:07:49] TE_SELF_CHECK OK rb_no_orphans country=CHI blocs=4 (every state with a slot names a live bloc, every bloc holds a state) date=March 5, 1840
+[03:08:57] TE_SELF_CHECK OK workforce_ig_trait_type read=0.014 expected=0.014 remainder=0.000 date=June 14, 1840
+[03:11:07] TE_SELF_CHECK OK te_lum_role_kept (a luminary four years on is alive and holds the role) date=January 1, 1841
+[03:12:54] TE_SELF_CHECK OK org_victims_by_standing state=Blue Nile victims=529287->526651 spared=639297->639297 (culture and religion together kill the victim pairs alone) date=June 15, 1841
+[03:12:54] TE_SELF_CHECK OK org_flight_abroad state=Blue Nile movable=504528 fled=15137 need=12613 (move_partial_pop moved the victims abroad) date=June 15, 1841
+[03:15:12] TE_SELF_CHECK OK workforce_follows_target engine=0.285 engine_at_landing=0.257 aim=0.287 to_aim=0.030 engine_moved=0.028 needed=0.015 set=0.301 lead=0.013 w=0.014 w_at_landing=0.000 since=1837 (the engine covered at least half of its move to the census's aim) date=January 13, 1842
+[03:18:38] TE_SELF_CHECK OK pa_works_place level=0->1 (a firm's works placed one level it owns) date=November 26, 1842
+[03:19:47] TE_SELF_CHECK OK contagion_roll_scope country=AUS open=1 (the event was alone, and a cascade target's own crash replaced the inherited scope)
+[03:22:24] TE_SELF_CHECK OK rb_split_moves country=RUS before=37 after=12 (an oversized bloc's far region left it) date=October 20, 1843
+[03:29:50] TE_SELF_CHECK OK concession_draw want=0.020 armed_want=0.020 before=0.000 after=0.020 mult=0.10 type=177 levels=0 state=Bayern owner=BAV (a state modifier's building group construction efficiency at the multiplier var:te_pa_st_cn_mult<N> reaches the state's sum, and modifier: reads it in state scope; after-before equal to want says nothing else moved it; TE_PA_INFO concession_draw_levels follows a year after arming) date=August 3, 1845
+[03:29:53] TE_SELF_CHECK OK state_holds_company slot=1 (a state variable set to a company reads back as that company a quarter on) date=August 8, 1845
+[03:29:53] TE_SELF_CHECK OK fix_inv_add tier=5 asked=12 added=0 (the first add of Involvement at Pervasive, 4, or Hegemonic, 5, where an add could pass the engine's 10,000: held to the room the tier leaves, 1,000 at Pervasive and none at Hegemonic) date=August 8, 1845
+[03:31:09] TE_SELF_CHECK OK cn_privilege_cost levels_read=untested want=2.6 before=0.0 after=2.6 owned=0 of=2 levels=0 country=BAV (Concession Subsidies' country_expenses_add = 1 at the multiplier var:te_pa_cn_priv_wk reaches the host's budget and its Breakdown mirror. No slot read any owned level, so this tests nothing of levels_owned_by_country(scope:te_pa_home): a TE_PA_INFO cn_privilege_cost_levels line follows when a slot first does) date=November 30, 1845
+[03:35:50] TE_SELF_CHECK OK reb_civil_war_handover seat=Mecklenburg-Strelitz held=40 date=December 26, 1846
+[03:37:35] TE_SELF_CHECK OK ma_revolution born=22098 want=22098 (a revolution's winner took the nation's record, not its own war-time one) date=May 11, 1847
+[03:38:29] TE_SELF_CHECK OK delayed_trigger_queue_check country=PER queued_gap=0 due_gap=30 (a delayed event whose trigger was false when queued and true when due was dropped) date=July 25, 1847
+[03:43:34] TE_SELF_CHECK OK cm_untouched_stripped country=AFG date=September 29, 1848 (a merged culture this country had no claim to was taken off its primary cultures and stayed off)
+[03:46:21] TE_SELF_CHECK OK reb_civil_war_handover seat=Serb Uprising held=50 date=May 20, 1849
+[03:47:38] TE_SELF_CHECK OK contagion_one_open country=GBR turned_away=1 (a wave reached this country while its contagion event was on its way or open, was turned away, and the event closed alone)
+[03:48:46] TE_SELF_CHECK OK workforce_amendment_type read=0.007 expected=0.007 laws_only=0.000 date=December 14, 1849
+[03:49:29] TE_SELF_CHECK OK monument_merge_kept (a monument whose state merged into another part of its region stands again from its shadow: 5 levels recorded, 1 finished buildings in the region; it is jantar_mantar in Alwar)
+[03:54:55] TE_SELF_CHECK OK favor_invest_pull want=1000 read=1000 type=25 state=West Switzerland (the state pulse writes Invest Here's pull for the firm's building groups) date=May 27, 1851
+[03:59:05] TE_SELF_CHECK OK state_throughput_reach want=0.010 here=0.250>0.260 other_has=0 other=0.000>0.000 (a state modifier's building throughput reaches that state's buildings of the type and no others) date=June 16, 1852
+[04:01:23] TE_SELF_CHECK OK charter_monopoly held=1 any=1 country=FRA (add_company_monopoly = bt:<type> gives the company the engine's monopoly on its main building type) date=January 1, 1853
+[04:04:15] TE_SELF_CHECK OK favor_market_goods articles=1 one=1 none=0 many=0 country=FRA (each promise of no tariffs to us reads exactly one good: input_goods = g:<good> names its good) date=August 29, 1853
+[04:09:40] TE_SELF_CHECK OK law_progress same=0 passed=1 phase=2>0 setbacks=0>0 with_setback=0 country=RUS (add_law_progress from a pulse leaves the enactment sound; watch the law panel's bar move ten points) date=October 25, 1854
+[04:10:29] TE_SELF_CHECK OK treaty_ai_withdraw donor=AUS recipient=PRU lines_before=1 lines_after=0 date=December 24, 1854
+[04:13:28] TE_SELF_CHECK START ai_build_pass (the verdict line follows; none after this one means the engine dropped the templated line)
+[04:13:28] TE_SELF_CHECK OK ai_build_pass built=26 lost=0 waiting=10 unread=0 built/lost uni=26/0 rail=0/0 power=0/0 road=0/0 air=0/0 down uni/adm/rail/power/road/air=1/0/0/0/0/0 date=August 1, 1855 (what the pass queued for governments in debt or under 0.02 reserves was built)
+[04:18:40] TE_SELF_CHECK OK reb_civil_war_handover seat=Tōkai held=57 date=November 11, 1856
+[04:18:52] TE_SELF_CHECK OK decol_backstab_scopes (a subject left its overlord's play, and both arrived as scopes) date=November 25, 1856
+[04:23:49] TE_SELF_CHECK OK cm_census_sane merge=german part=south_german home=15136139 sphere_pops=4253794 held=0.281 largest_holder=4253794 date=January 25, 1858 (the census read back what it wrote: the world's homeland pops, the hold between 0 and 1, and a count written inside owner = { })
+[04:23:49] TE_SELF_CHECK OK cm_acceptance_scale merge=german part=south_german acceptance_at_least=100 need=80 date=January 25, 1858 (the candidate's average acceptance of its own primary culture reaches the value the gates open at: the 0-100 scale holds)
+[04:24:53] TE_SELF_CHECK OK org_took_power stage=1 (the winning type was read off var:te_cw_type and its organization came back Moderate) date=April 22, 1858
+[04:25:26] TE_SELF_CHECK OK gar_order_cuts state=Fergana levels=1 soldiers=950 date=June 7, 1858
+[04:26:35] TE_SELF_CHECK OK malaria_trait_read state=Dutch Ivory Coast listed=1 trait_read=1 level=1 (the owner has quinine) date=September 8, 1858
+[04:38:29] TE_SELF_CHECK OK force_subject_infamy country=RUS (Subjugate read the target's country_infamy_value above 0 in a diplomatic action) date=May 12, 1861
+[04:38:31] TE_SELF_CHECK OK state_holds_company_gone resolves=0 (a state variable holding a disbanded company no longer resolves, so a ?= read on it fails cleanly) date=May 15, 1861
+[04:39:42] TE_SELF_CHECK START firm_revolution winner_firms=1 loser_firms=0 (the verdict follows at the winner's next monthly pulse) date=August 22, 1861
+[04:40:04] TE_SELF_CHECK OK firm_revolution companies=1 with_record=1 kept_turns=1 loser_firms=0 (the winner's firms keep their records) date=September 20, 1861
+[04:40:52] TE_SELF_CHECK BROKEN construction_site_unstaffed country=KAF weeks=8 stalls=1 (an AI country buying construction has had no Construction Site with a crew at eight weekly sizings running; stalls counts the countries since the last such line)
+[04:46:57] TE_SELF_CHECK OK scaling_live (je_strategic_reserve's declared sales income reaches the country: modifier=382.11 value=382.11)
+[05:07:36] TE_SELF_CHECK OK cm_rate_inputs part=flemish literacy=0.68 urbanization=0.34 speed=0.00 rate=0.0315 date=December 6, 1867 (the starter's base-case pop converts a share a year between 0 and the 0.5 cap; the pace target assumes a developed state reads about 0.4 urbanization and a rate near 0.048)
+[05:13:52] TE_SELF_CHECK OK law_camp_chance_enacting readings=5 above=5 (an enactment under way does not hide another law's chance) date=April 17, 1869
+[05:19:16] TE_SELF_CHECK OK org_pan_religious_forms home=1 abroad=42 (the first pan-religious movement's faith is 10% of its country and of two other countries or more: the selection's walk over every country reads the religion as root) date=June 23, 1870
+[05:27:38] TE_SELF_CHECK OK cm_conversion_merges_pops before=2 after_first=6 before_second=5 after_second=6 first_pass=+4 second_pass=+1 part_first=13 part_second=10 merge_predicts=6 split_predicts=9 kept=3 date=April 2, 1872 (after_second is nearer what a merge predicts than what a split predicts, before_second + first_pass scaled by the part's growth: the second pass merged what it converted into the result pops the first pass made, remaking only those lost over the year)
+[05:30:59] TE_SELF_CHECK OK te_nz_price country=Denmark owner=Sweden levels=10 points=3900 ratio=0.951 rate=2.858 worth=5301812 date=December 16, 1872 (logged once a game)
+[05:41:54] TE_SELF_CHECK OK org_slots_largest smallest=0.036 largest_unslotted=0.000 (after the first displacement no movement without a slot beats the smallest slotted one by both margins) date=March 2, 1875
+[05:49:57] TE_SELF_CHECK OK reb_civil_war_handover seat=Franken held=26 date=October 22, 1876
+[05:53:03] TE_SELF_CHECK START ai_power_lights (the verdict line follows; none after this one means the engine dropped the templated line)
+[05:53:03] TE_SELF_CHECK OK ai_power_lights switches=20 levels=468 cohort=20 judged=18 undone=5 reverts=8 date=June 1, 1877 (the AI leaves a quarter or more of the pass's switches on for 180 days)
+[05:58:51] TE_SELF_CHECK OK law_camp_chance campaigns=10 above=10 outside=0 advance=0.051-0.358 stall=0.000-0.477 last_law=16 (the quoted chance calls store numbers) date=July 12, 1878
+[06:20:11] TE_SELF_CHECK START ai_power_pass (the verdict line follows; none after this one means the engine dropped the templated line)
+[06:20:11] TE_SELF_CHECK OK ai_power_pass batches=48 levels=49 cohort=36 cohort_built=35 cohort_lost=2 decided=36 built=35 lost=2 date=January 1, 1883 (the plants the pass queues get built)
+[06:25:01] TE_SELF_CHECK OK reb_civil_war_handover seat=Champasak held=25 date=December 17, 1883
+[06:31:00] TE_SELF_CHECK OK reb_civil_war_handover seat=Dirwali Uprising held=12.4 date=February 17, 1885
