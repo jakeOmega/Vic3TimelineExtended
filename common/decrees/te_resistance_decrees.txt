@@ -5,7 +5,7 @@
 # state. Only in a war or with one coming: the engine looks at state_trigger weekly and ends the decree, for the AI
 # too, which never withdraws one itself.
 decree_te_arm_guerrillas = {
-	texture = "gfx/interface/icons/decree/decree_war_propaganda.dds"
+	texture = "gfx/interface/icons/decree/decree_te_arm_guerrillas.dds"
 	modifier = {
 		state_te_resistance_add = 15
 	}
