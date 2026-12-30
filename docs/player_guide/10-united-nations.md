@@ -236,14 +236,16 @@ with no agencies.
 
 The Security Council has five permanent seats. The founder takes one. The other
 four stay open for a twelve-month signing period, then go to the great-power
-members with the most prestige, never to whoever joined first. A seat that falls
-vacant later is filled the same way the next month. The overview shows the
+members with the most prestige, never to whoever joined first. A seat no great
+power stands for goes to the major power with the most prestige. A seat that
+falls vacant later is filled the same way the next month. The overview shows the
 permanent members' flags; hover Security Council for the candidates in line.
 
 A seat brings leverage generation, +250 Authority, prestige, influence and
 slower escalation in diplomatic plays. It is lost by leaving the UN, by ten
 continuous years below great-power rank, by a motion to expel, or by suspended
-representation. A member two years behind on its dues cannot be seated.
+representation. After those ten years a major power still keeps its seat until a
+great power without one stands for it. A member two years behind on its dues cannot be seated.
 
 ### Vetoes in the Security Council
 
@@ -279,16 +281,17 @@ of the members with a vote and cannot be vetoed. If it carries you lose the seat
 and 5 standing, stay a member, carry Estranged from the United Nations for ten
 years, and lose your standing benefits for five.
 
-Each veto outside Moribund also adds 5 to your **veto record**, which fades by 5% a year. A
-motion to expel is weighed on its own case, not the case that decides
-condemnations and sanctions: your veto record, −10 for Exemplary standing or −5
-for Respected (+5 for Poor, +10 for Disgraced), and −5 each for hosting the
-headquarters, running the development program, and running the peacekeeping
-program or serving in a mission (−10 at most). Every other member adds that
-case to its lean, and the habit of consensus does not apply. The seat goes to
-the great power with the most prestige that holds none, which can be the
-proposer; members lean 5 against a proposer that would take it. Once you have
-vetoed, Our Record shows your veto record and the case for expelling you.
+Each veto outside Moribund also adds 5 to your **veto record**, which fades by
+5% a year. A motion to expel is weighed on its own case, not the case that
+decides condemnations and sanctions: your veto record, −10 for Exemplary
+standing or −5 for Respected (+5 for Poor, +10 for Disgraced), and −5 each for
+hosting the headquarters, running the development program, and running the
+peacekeeping program or serving in a mission (−10 at most).
+
+Every other member adds that case to its lean, and the habit of consensus does
+not apply. The seat goes to the next member in line, which can be the proposer;
+members lean 5 against a proposer that would take it. Once you have vetoed, Our Record shows your veto record and the case
+for expelling you.
 
 ## Resolutions in the General Assembly
 
