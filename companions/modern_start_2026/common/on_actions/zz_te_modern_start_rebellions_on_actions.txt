@@ -1,0 +1,37 @@
+﻿# The 2026 start: rebellions already under way. They begin on January 11, when the opening's own changes to governments and parties are done
+on_game_started_after_lobby = {
+	on_actions = {
+		te_modern_start_rebellions_opening
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_rebellions_month
+	}
+}
+
+te_modern_start_rebellions_opening = {
+	effect = {
+		if = {
+			limit = { te_reb_on = yes }
+			c:RUS ?= {
+				trigger_event = { id = te_modern_start_rebellions.1 days = 10 }
+				trigger_event = { id = te_modern_start_rebellions.2 days = 11 }
+				trigger_event = { id = te_modern_start_rebellions.3 days = 40 }
+			}
+		}
+	}
+}
+
+te_modern_start_rebellions_month = {
+	effect = {
+		if = {
+			limit = {
+				te_reb_on = yes
+				game_date < 2028.1.1
+			}
+			te_modern_start_rebellions_keep = yes
+		}
+	}
+}
