@@ -1,6 +1,6 @@
 # Strategic air war play-test checklist
 
-`docs/systems/mod_systems/air_war.md`. Off by default: turn on *Strategic Air War* in the game rules.
+`docs/systems/mod_systems/air_war.md`. On by default since 2026-12-29 (the *Strategic Air War* game rule); a save from before may hold it off.
 In-game checks do not gate a merge.
 
 ## Self-checks

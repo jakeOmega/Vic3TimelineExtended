@@ -115,7 +115,7 @@ te_may_be_given_leadership = {
 
 # Any scope. Does the campaign start with international organizations (docs/systems/mod_systems/organizations.md)? A yes
 # runs that system whatever its game rule says. NATO, the Commonwealth and the Coal and Steel Community are built here
-# without it, so it is the player's choice, as in the main mod.
+# without it, so the rule decides, as in the main mod: on unless the player turns it off.
 te_start_runs_organizations = {
 	always = no
 }

@@ -1,8 +1,10 @@
 # International Organizations play-test checklist
 
 What only the game can show of international organizations (2026-12-25,
-[`organizations.md`](../systems/mod_systems/organizations.md)). None of it gates a merge: the game rule is off by default.
-Switch **International Organizations** on in the game rules first. Search `debug.log` for `te_io`.
+[`organizations.md`](../systems/mod_systems/organizations.md)). None of it gates a merge. On by default
+since 2026-12-30. Search `debug.log` for `te_io` and
+`TE_ORGANIZATIONS`: `census` gives each organization's purpose, basis and size every January, and `war` how many countries are in
+a war against a member and how many of those are its fellow members.
 
 ## Played so far
 

@@ -3,12 +3,12 @@
 # (docs/systems/mod_systems/organizations.md)
 # ============================================================================
 
-# The system's one switch. Off by default, so it is read as the enabled
-# setting: a game begun before the rule existed doesn't run it. A companion mod whose
+# The system's one switch, on since 2026-12-30 (the owner). Read against the disabled
+# setting, so a game begun before the rule existed runs it too. A companion mod whose
 # start has organizations turns it on whatever the rule says.
 te_io_on = {
 	OR = {
-		has_game_rule = te_organizations_enabled
+		NOT = { has_game_rule = te_organizations_disabled }
 		te_start_runs_organizations = yes
 	}
 }
