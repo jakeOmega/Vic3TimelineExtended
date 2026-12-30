@@ -407,7 +407,10 @@ payments.
 A state is occupied once enemies hold half of it, and its people then resist,
 from 0 to 100. The occupied nation's own people, mountains and forests, a stronger
 occupier, a legitimate government, National Militia and foreign arms raise it.
-The occupier's own people living there lower it.
+The occupier's own people living there lower it. So does its culture, by up to 15:
+its cultural share times its [Reach](11-influence.md#legitimacy-pressure-on-trailing-countries) into the
+country, and 5 more for a Cultural Institute it kept there until the war. Bombing
+its cities and reprisals use that goodwill up.
 
 The occupied country sees it in The Resistance journal entry. It loses fewer
 provinces, defends its own land better and keeps up its war support by itself,

@@ -18,6 +18,7 @@ ch_soft_power_monthly = {
 			set_variable = { name = ch_soft_power value = 0 }
 		}
 		set_variable = { name = ch_institute_upkeep_now value = ch_institute_upkeep }
+		ch_institute_note_war_hosts = yes
 		if = {
 			limit = { ch_soft_power_income < 0 }
 			change_variable = { name = ch_soft_power add = ch_soft_power_income }
@@ -209,6 +210,66 @@ ch_soft_power_close_newest = {
 		limit = { exists = scope:ch_unpaid_host }
 		remove_diplomatic_pact = { country = scope:ch_unpaid_host type = ch_cultural_institute_action }
 		post_notification = ch_institute_unpaid
+	}
+}
+
+# The hosts of our institutes, and those we have gone to war with since: a war closes an institute, and
+# Resistance asks whether one stood there until then (te_ins_had_institute). The list is written again each
+# month, so a host drops out once neither is true. Scope: country (the owner).
+ch_institute_note_war_hosts = {
+	if = {
+		limit = {
+			OR = {
+				has_variable_list = ch_institute_hosts
+				has_variable_list = ch_institute_war_hosts
+			}
+		}
+		save_temporary_scope_as = ch_institute_owner
+		if = {
+			limit = { has_variable_list = ch_institute_war_hosts_old }
+			clear_variable_list = ch_institute_war_hosts_old
+		}
+		if = {
+			limit = { has_variable_list = ch_institute_war_hosts }
+			every_in_list = {
+				variable = ch_institute_war_hosts
+				limit = {
+					exists = this
+					ch_institute_of_owner_here = no
+					has_war_with = scope:ch_institute_owner
+				}
+				save_temporary_scope_as = ch_institute_kept
+				scope:ch_institute_owner = {
+					add_to_variable_list = { name = ch_institute_war_hosts_old target = scope:ch_institute_kept }
+				}
+			}
+			clear_variable_list = ch_institute_war_hosts
+		}
+		if = {
+			limit = { has_variable_list = ch_institute_hosts }
+			every_in_list = {
+				variable = ch_institute_hosts
+				limit = {
+					exists = this
+					ch_institute_of_owner_here = yes
+				}
+				save_temporary_scope_as = ch_institute_kept
+				scope:ch_institute_owner = {
+					add_to_variable_list = { name = ch_institute_war_hosts target = scope:ch_institute_kept }
+				}
+			}
+		}
+		if = {
+			limit = { has_variable_list = ch_institute_war_hosts_old }
+			every_in_list = {
+				variable = ch_institute_war_hosts_old
+				save_temporary_scope_as = ch_institute_kept
+				scope:ch_institute_owner = {
+					add_to_variable_list = { name = ch_institute_war_hosts target = scope:ch_institute_kept }
+				}
+			}
+			clear_variable_list = ch_institute_war_hosts_old
+		}
 	}
 }
 

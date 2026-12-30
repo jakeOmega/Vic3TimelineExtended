@@ -92,6 +92,7 @@ changes hands forgets. A state taken back fades by 3 a month and counts for noth
 | `land`, it is occupied | 25 |
 | `people`, the occupied nation's primary cultures | up to 20 by share |
 | `kin`, the occupier's | down to -40 by share |
+| `culture`, the occupier's (Cultural Hegemony) | down to -15, and with `kin` to -40 |
 | `ground`, Rebellions' cover | 0, 5, 10 or 15 |
 | `army`, the occupier's larger army | 0 at equal armies, 20 at four to one |
 | `arms`, foreign arms that have reached it | 0 to 30 |
@@ -115,6 +116,10 @@ changes hands forgets. A state taken back fades by 3 a month and counts for noth
 - **What it costs the occupier** (`te_ins_refresh_occupier`): -0.5 war support a week x the weight of the country that costs it most in that
   war, flat, so a small country can tire a large one; supply use +25% and morale recovery -15% x its burden, each country's Resistance x
   its people over the occupier's (0.25 to 1) x how much of it is held, summed to at most 1.
+- **The occupier's culture** (2026-12-30): its share of the world's culture in percent (`ch_total`) x its reach into the occupied country
+  (`ch_reach_from_src`), 15 at most. War closes a Cultural Institute, so its owner's month lists the hosts it has gone to war with
+  (`ch_institute_war_hosts`); one kept until the war still adds its 0.4 reach, and 5 points of its own. City damage in the state uses it up
+  (none left at half) and so do reprisals (none left once they have raised the lowest level by 15, in 18 months). Nothing with Cultural Hegemony off.
 - **Foreign arms spread inland** (`te_ins_spread_arms`): 20 x Send Arms' multiplier, 30 at most, at once on a coast and in a state beside a
   sender (the capital, for a country with neither), then up to 3 points a month into every other state until it has what its best supplied
   neighbor had last month. The occupier's own people's share comes off both the pace and the most a state can hold. They fall 3 a month
