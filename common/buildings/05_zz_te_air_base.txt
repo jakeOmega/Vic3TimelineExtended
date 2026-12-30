@@ -36,6 +36,18 @@ building_air_base = {
 		always = no
 	}
 
+	# Without this the AI sheds bases to save money and orders them again: Turkey's twenty levels
+	# were nine after three months (test game, 2026-12-30). It may still drop those it has no use
+	# for. Scope: the state (05_zz_te_garrison.txt has the rule).
+	can_downsize = {
+		hidden_trigger = {
+			OR = {
+				owner = { is_player = yes }
+				owner = { te_aw_ai_may_shed_base = yes }
+			}
+		}
+	}
+
 	# The engine's builder passes over most of what ai_value asks for, so an AI country also
 	# orders its bases itself (te_aw_ai_order_bases).
 	ai_value = {
