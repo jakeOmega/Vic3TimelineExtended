@@ -41,9 +41,10 @@ are about to change.
 - **The audits don't read this folder.** Copy `common/`, `events/` and `localization/` over a scratch copy of the repository and run
   `scripts/run_audits.py` there. `mod_structure`, `orphaned_event`, `modifier_name`, `vanilla_override` and two `te_dg_frontier` lines of
   `dangling_name` fail by design; read those for anything new.
-- **Something added to history can greet the player as news.** `activate_law` and `force_resource_discovery` fire the hooks of play
+- **Something added to history can greet the player as news.** `activate_law`, `force_resource_discovery` and technologies fire the hooks of play
   (`docs/guides/scripting_best_practices.md`, "The start date is `te_past_start_date`"). `DayOneTest` in
-  `test_late_start_event_sets.py` says which counterpart a new council republic, language reform or oil field lacks.
+  `test_late_start_event_sets.py` says which counterpart a new council republic, language reform or oil field lacks. So can a journal
+  entry whose goal the country has already met: it opens and completes at once (Winds of Change).
 - **A new country needs a flag** in `common/flag_definitions/te_late_start_flags.txt`, or the game draws a random one and logs nothing.
   `test_late_start_event_sets.py` fails on one without.
 - **Every change shows only in a new campaign**, and both mods must come from the same commit (`scripts/deploy.sh` writes both).

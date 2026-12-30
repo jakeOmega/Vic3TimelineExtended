@@ -28,13 +28,35 @@
 # The wrapper effect name agdiff_on_$TECH$_researched is built via parse-time
 # text substitution — same mechanism agdiff_handle_tech_acquired_effect uses
 # for $EVENT$.
+#
+# History's technologies fire on_acquired_technology too, before the first day
+# is over. A later start (companions/late_start_1946, modern_start_2026) hands
+# out several of the five there, and nobody discovers those: the world has the
+# land already, without an event or a pioneer.
 agdiff_dispatch_if_first = {
 	if = {
 		limit = {
 			has_technology_researched = $TECH$
 			NOT = { has_global_variable = world_first_$TECH$ }
 		}
-		agdiff_on_$TECH$_researched = yes
+		if = {
+			limit = { te_past_start_date = no }
+			agdiff_known_from_start = { TECH = $TECH$ }
+		}
+		else = {
+			agdiff_on_$TECH$_researched = yes
+		}
+	}
+}
+
+# The same countries get the same land as from the broadcast below
+# (recognized ones, the holder included). first_$TECH$_country stays unset:
+# only the events name the pioneer.
+agdiff_known_from_start = {
+	set_global_variable = { name = world_first_$TECH$ value = yes }
+	every_country = {
+		limit = { is_country_type = recognized }
+		add_modifier = { name = agdiff_$TECH$ }
 	}
 }
 
