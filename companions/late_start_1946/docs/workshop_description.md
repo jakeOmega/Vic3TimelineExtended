@@ -1,6 +1,7 @@
 # Workshop page of the 1946 start
 
-No page exists yet. This is a draft for one, for the owner to change. The owner wants it out as an alpha or beta, "flagged as not
+The page exists since December 30, 2026: https://steamcommunity.com/sharedfiles/filedetails/?id=3866692071. This is its text, with the owner's
+edits of that day. The owner wants it out as an alpha or beta, "flagged as not
 polished yet", ideally together with the main mod's next release (December 29, 2026). The draft says alpha, because hardly anybody
 has played it by hand and nothing after February 1961 is tested. For a beta, change the word in the title (step 2), the first line and
 the heading "What to expect from an alpha", and in the opening of the player guide.
@@ -46,7 +47,7 @@ This is a companion to Vic3TimelineExtended. Enable both and a new campaign open
 [h1]The first ten years[/h1]
 About 400 events and two dozen journal entries bring up the questions governments faced, each with more than one answer: the Marshall Plan, the Berlin blockade, NATO, the partition of India, Palestine, the Chinese civil war, Korea, Vietnam, the Suez base, Algeria and many more.
 
-The setup is historical and the play is free. An event checks that its people and countries are still there, and the AI doesn't always choose what happened, so no two campaigns run quite alike. After that the main mod's systems carry the game: the United Nations, decolonization, nuclear weapons, banking, the space race and the rest.
+The setup is historical but afterward is dynamic. An event checks that its people and countries are still there, and the AI usually, but not always, chooses what happened, so no two campaigns run quite alike. After that the main mod's systems carry the game: the United Nations, decolonization, nuclear weapons, banking, the space race and the rest.
 
 [h1]What to expect from an alpha[/h1]
 More than thirty-five test games have run without a crash, but the game's AI played nearly all of them. Most of the long ones stopped in 1956 and the longest in 1961, so later decades are untested from this start. Known problems:
@@ -75,5 +76,5 @@ The [url=https://github.com/jakeOmega/Vic3TimelineExtended/blob/1.9.0/companions
 [h1]Feedback and AI-generated content[/h1]
 Report bugs here or on the [url=https://github.com/jakeOmega/Vic3TimelineExtended/issues]issue tracker[/url]. Say that you played the 1946 start, which country, and the date in the game. A save or [i]error.log[/i] and [i]debug.log[/i] help a lot. If you know a country's history well and something is wrong on day one, a source is very welcome.
 
-This mod was made with a lot of help from AI, including its event text, translations and much of the historical research. Its event pictures come from the main mod, and some of those are AI-generated.
+This mod was made with help from AI, including its event text, translations, and historical research. Its event pictures come from the main mod, and some of those are AI-generated.
 ```
