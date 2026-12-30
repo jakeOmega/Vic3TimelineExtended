@@ -7,6 +7,10 @@ script writes a copy of each English file for the ten other languages, with the 
 Usage, from anywhere in the repository:
     python3 companions/modern_start_2026/tools/build_mod.py OUT          # OUT becomes the mod folder
     python3 companions/modern_start_2026/tools/build_mod.py --tar FILE   # a .tar.gz holding modern_start_2026/
+    python3 companions/modern_start_2026/tools/build_mod.py OUT --into FOLDER   # what deploy.sh runs, see below
+
+scripts/deploy.sh ships this mod too: it writes OUT in build/ and copies that to FOLDER, beside the main mod's folder.
+With --into, a FOLDER that holds something else is refused before anything is written.
 
 An OUT that already holds this mod is brought up to date, and files that are gone from the source are removed from it.
 Any other folder that isn't empty is refused.
@@ -44,15 +48,26 @@ def _name(folder: str) -> str | None:
         return None
 
 
+def _title(folder: str) -> str | None:
+    """The mod's name without its state: "(Alpha)" replaced "(test)", and a folder written before that is still ours."""
+    name = _name(folder)
+    return name and name.split(" (")[0]
+
+
 def _files(root: str) -> list[str]:
     return [os.path.relpath(os.path.join(folder, name), root)
             for folder, _, names in os.walk(root) for name in names]
 
 
+def check_ours(out: str) -> None:
+    """Refuse a folder that holds something other than this mod."""
+    if os.path.isdir(out) and os.listdir(out) and _title(out) != _title(MOD):
+        raise BuildError(f"{out} is not empty and holds something other than this mod")
+
+
 def build(out: str) -> int:
     """Make `out` the mod folder. Returns how many files it holds."""
-    if os.path.isdir(out) and os.listdir(out) and _name(out) != _name(MOD):
-        raise BuildError(f"{out} is not empty and holds something other than this mod")
+    check_ours(out)
     planned = set()
     for top in SHIPPED:
         for rel in _files(os.path.join(MOD, top)):
@@ -78,8 +93,11 @@ def main(argv: list[str] | None = None) -> int:
     where = parser.add_mutually_exclusive_group(required=True)
     where.add_argument("out", nargs="?", help="the mod folder to write")
     where.add_argument("--tar", metavar="FILE", help="write a .tar.gz instead")
+    parser.add_argument("--into", metavar="FOLDER", help="where OUT is copied next: refuse if it isn't this mod's")
     args = parser.parse_args(argv)
     try:
+        if args.into:
+            check_ours(args.into)
         if args.tar:
             with tempfile.TemporaryDirectory() as folder:
                 staged = os.path.join(folder, "modern_start_2026")
