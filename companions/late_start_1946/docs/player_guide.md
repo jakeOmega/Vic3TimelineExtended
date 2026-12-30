@@ -58,7 +58,8 @@ The map shows who controlled the land, not who claimed it.
 
 - Germany is four countries: the American Zone, the British Zone, the French Zone
   and the Soviet Zone, each a subject of the power that occupies it. Berlin is in
-  the Soviet Zone.
+  the Soviet Zone. The American Zone has a market of its own and trades abroad
+  through the British Zone, because its port, Bremen, has no land route to the rest.
 - Korea is two: North Korea under the Soviet Union and South Korea under the
   United States. Japan is an American puppet.
 - China is two: China, under the Nationalists, and Communist China. A truce holds
