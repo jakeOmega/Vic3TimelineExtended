@@ -670,8 +670,8 @@ class ResortTextTest(unittest.TestCase):
         economy = _read("docs/player_guide/03-economy.md")
         self.assertRegex(economy, r"\| 0\.2 \| [^\n]*Resort Colonies")
         space = _read("docs/player_guide/16-space.md")
-        ai = space[space.index("queues one module a year at each colony"):]
-        ai = ai[:ai.index("\n\n")]
+        ai = space.split("#### What the AI builds at its colonies\n", 1)[1]
+        ai = ai[:ai.index("\n#")]
         self.assertTrue("Off-World Resort" in ai, "the AI's module plan leaves out the Off-World Resort")
         self.assertFalse("the rest of the Kuiper Belt" in space, "Proteus is a moon of Neptune")
 
