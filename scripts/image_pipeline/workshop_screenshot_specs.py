@@ -318,6 +318,14 @@ SPECS['2026_03_china_pyramid'] = dict(
              body='Fewer than half as many children under 5 as people aged 35 to 39', **{'from': 'l'}, to='r'),
     ])
 
+# The same chart in neutral words and without callouts: the owner worried (2026-12-30) that "China Grows Old" reads as
+# criticism to players in China. Plain margins, no flag behind it.
+SPECS['2026_03_china_pyramid_neutral'] = dict(
+    src='2026_china_pyramid.png', crop=(0, 0, 843, 1134), margin=400, u=1.0,
+    limit=START_LIMIT,
+    title='A Nation, Age by Age', subtitle="China's people by age and sex in 2026",
+    brand='2026 Start', callouts=[])
+
 SPECS['2026_04_venezuela'] = dict(
     src='2026_venezuela.png', crop=(30, 82, 1640, 1003), u=0.85, limit=START_LIMIT,
     title='Hyperinflation in Venezuela', subtitle='prices rising by 81% a year at the start',
