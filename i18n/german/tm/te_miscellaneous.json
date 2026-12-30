@@ -29996,8 +29996,8 @@
   "de": "@red_cross! Kohle aus Strom braucht [GetTechnology('genetic_engineering').GetName]"
  },
  "rt_synth_coal_ready": {
-  "en": "@check! Coal from electricity: [GetTechnology('genetic_engineering').GetName] researched",
-  "de": "@check! Kohle aus Strom: [GetTechnology('genetic_engineering').GetName] erforscht"
+  "en": "@green_checkmark! Coal from electricity: [GetTechnology('genetic_engineering').GetName] researched",
+  "de": "@green_checkmark! Kohle aus Strom: [GetTechnology('genetic_engineering').GetName] erforscht"
  },
  "rt_synth_label": {
   "en": "Synthetic Fuel Plants",
@@ -30008,8 +30008,8 @@
   "de": "@red_cross! Öl aus Getreide und Strom braucht [GetTechnology('synthetic_biology').GetName]"
  },
  "rt_synth_oil_ready": {
-  "en": "@check! Oil from grain and electricity: [GetTechnology('synthetic_biology').GetName] researched",
-  "de": "@check! Öl aus Getreide und Strom: [GetTechnology('synthetic_biology').GetName] erforscht"
+  "en": "@green_checkmark! Oil from grain and electricity: [GetTechnology('synthetic_biology').GetName] researched",
+  "de": "@green_checkmark! Öl aus Getreide und Strom: [GetTechnology('synthetic_biology').GetName] erforscht"
  },
  "rt_synth_tt": {
   "en": "Our $building_synthetics_plant_oil$ and $building_synthetics_plant_coal$ buildings have #v [Country.MakeScope.ScriptValue('rt_disp_levels_synthetics')|0]#! levels. They can make oil and coal without a mine or a rig, and they draw carbon back out. With [GetTechnology('carbon_capture_and_storage').GetName], $building_synthetics_plant_coal$ also offers a method that removes carbon without making fuel. This method needs subsidies.\\n[SelectLocalization( GetScriptedGui('rt_synth_oil_tech_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'rt_synth_oil_ready', 'rt_synth_oil_not_ready' )]\\n[SelectLocalization( GetScriptedGui('rt_synth_coal_tech_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'rt_synth_coal_ready', 'rt_synth_coal_not_ready' )]",
