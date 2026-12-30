@@ -51,7 +51,7 @@ Older systems that players can turn on in the game rules menu. They are released
 | Custom religion | Founding a religion of your own, rebuilt 2026-12-22 (#2896, #2919, #2921) | `custom_religions_allowed_rule` | Too "gamey" to be on for now (owner, 2026-12-25). The rebuilt version is unplayed ([play-test](../testing/custom-religion-playtest.md)) |
 | [Small-economy construction](mod_systems/construction.md) | Cheaper construction for small economies, at three strengths | `te_small_economy_construction_rule` | New in 2026-11 and not play-tested (the rule's own comment) |
 
-Four rules run but have a further setting that isn't the default: Early Unlock for the United Nations, Cultural Hegemony and Covert Warfare ([play-test](../testing/early-unlock-rules-playtest.md)), and Hybrid Cultures under Assimilation Across Heritages.
+Three rules run but have a further setting that isn't the default: Early Unlock for the United Nations, Cultural Hegemony and Covert Warfare ([play-test](../testing/early-unlock-rules-playtest.md)).
 
 ## Options a player turns on in a panel
 
