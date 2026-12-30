@@ -771,3 +771,289 @@ REPLACE:je_reform_or_revolution = {
 		always = no
 	}
 }
+
+# Spain's search for a king in 1868 to 1870. Only vanilla's law_monarchy adds it, and that law passes for a moment in every country as
+# the game loads (french_pretenders.7 in the retired events). It ends at once and unseen, with the regency the law brings.
+REPLACE:je_spain_provisional_government = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_historical_content
+
+	activation_description = {
+		always = yes
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			always = yes
+		}
+		effect = {
+			remove_regency_modifier = yes
+		}
+	}
+}
+
+# The national revivals of the 19th century, with their poets and secret societies. Any country with an agitated Ukrainian or
+# Byelorussian people could open them.
+REPLACE:je_ukraine_cultural_renaissance = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_global_international_situations
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_belarus_cultural_renaissance = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_global_international_situations
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The First International's Spanish members of the 1870s.
+REPLACE:je_spanish_anarchism = {
+	icon = "gfx/interface/icons/invention_icons/anarchy.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The first Communist movements, news in 1848. A country that becomes a council republic still gets State and Revolution, from its law
+# (communism.2). Its flag would close it too, but makes Communist leaders likelier everywhere.
+REPLACE:je_communism_1 = {
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	group = je_group_socialism
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The scare of 1919, with its White émigrés. It ran in 90 countries by the end of 2026 in the twenty-fifth test game.
+REPLACE:je_the_red_scare = {
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	group = je_group_crises
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The founding of Scotland Yard, for any country with a police force: 112 on the first day.
+REPLACE:je_scotland_yard = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Winds of Change, "going from small houses and scattered farmlands". It asks for large towns in three states out of four, so 182
+# countries opened with it. From Farms to Factories (je_urbanization_events_1) still tells the story for countries of peasants.
+REPLACE:je_urbanization_events_2 = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Arts and causes of the 19th century. te_modern_start_old_business sets what each one waits for, but a country founded later has
+# that only from its first month's end, and these can open before.
+REPLACE:je_romanticism = {
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_realism = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_camera = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_film = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_liberalism_1 = {
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_corn_laws = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_south_american_national_identity_emergence = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Settlers from a troubled Europe, called to Argentina, Brazil and Colombia on the first day.
+REPLACE:je_south_america_migration = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_foreign_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The same for Mexico.
+REPLACE:je_central_america_migration = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_foreign_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# "Bolívar's dream", still in living memory. Colombia opened with it. The country itself can still be formed.
+REPLACE:je_gran_colombia = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_foreign_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The United Provinces again. Argentina opened with it. The country itself can still be formed.
+REPLACE:je_la_plata = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_foreign_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Asks Spain whether to begin a cathedral begun in 1882, and to build it from the first stone. It can come back once the start places
+# the landmarks of 2026.
+REPLACE:je_sagrada_familia = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
