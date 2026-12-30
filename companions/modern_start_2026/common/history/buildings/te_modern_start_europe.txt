@@ -454,7 +454,6 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
-			change_resource_potential = { type = building_oil_rig amount = -18 }
 			create_building = {
 				building = "building_cotton_plantation"
 				add_ownership = {
@@ -9913,7 +9912,6 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
-			change_resource_potential = { type = building_oil_rig amount = -18 }
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
@@ -11234,7 +11232,6 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
-			change_resource_potential = { type = building_oil_rig amount = -94 }
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
@@ -12039,7 +12036,6 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
-			change_resource_potential = { type = building_oil_rig amount = -58 }
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
@@ -14580,7 +14576,6 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
-			change_resource_potential = { type = building_oil_rig amount = -58 }
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
@@ -22099,7 +22094,6 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
-			change_resource_potential = { type = building_oil_rig amount = -15 }
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
@@ -40746,7 +40740,6 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
-			change_resource_potential = { type = building_oil_rig amount = -77 }
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
@@ -42767,7 +42760,6 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
-			change_resource_potential = { type = building_oil_rig amount = -58 }
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {

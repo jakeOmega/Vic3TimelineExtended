@@ -5,7 +5,6 @@ Three tables of what each country took out of the ground. Sources are in `data/s
 | Table | Unit | Year | Used by |
 |---|---|---|---|
 | `data/oil.csv` | thousand barrels a day of crude and lease condensate | 2025 | `build_economy.py`, 19 oil for each thousand |
-| `data/old_fields.csv` | million barrels of proven reserves, the countries with under 1,000 | not dated | `build_economy.py`, which leaves their fields room for half as many rigs again |
 | `data/gold.csv` | tonnes mined | 2025 where the USGS has it, otherwise 2024 | `build_economy.py`, one mine for each ten tonnes |
 | `data/minerals.csv` | thousand tonnes | 2025, coal 2024 | `build_economy.py`, for where the world's mines are |
 

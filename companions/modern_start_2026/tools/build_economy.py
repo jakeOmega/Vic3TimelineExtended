@@ -199,7 +199,6 @@ MILLS = 0.06                # with this part of its industrial workers: cotton w
                             # the software of the twenty-second game's plan left China half the mills it had
 BULLION = 10                # the tonnes of gold a year for which a country gets a mine, so that the Rand's have room
 BARREL = 19                 # the oil that stands for a thousand barrels a day, so that the world's wells about cover its use
-OLD_FIELD = 1.5             # the room a nearly empty oil field has, for each rig in it
 
 
 def body(entry):
@@ -1086,24 +1085,6 @@ def wells() -> dict[str, float]:
 
 
 @cache
-def nearly_empty() -> set[str]:
-    """The countries with under a billion barrels still in the ground, from data/old_fields.csv."""
-    return {r["tag"] for r in build_map.read_table(DATA / "old_fields.csv")}
-
-
-def use_up(zone: Territory, state: str, sites: list[Site]) -> list[str]:
-    """What is gone from an old oil field. The map has the oil of 1836, and finding a field opens all of it: in a test game
-    Germany and the Netherlands went from one rig to 60 each. So half as many rigs again as stand there are left. The game's own
-    way to use a deposit up, force_resource_depletion, does nothing to oil. A state shared with another country is left alone."""
-    building = "building_oil_rig"
-    rigs = sum(b.levels for b in sites if b.building == building)
-    if not rigs or zone.owner not in nearly_empty() or zone.share[state] < 0.95:
-        return []
-    left, room = math.ceil(rigs * OLD_FIELD), regions()[state]["caps"][building]
-    return [f"\t\t\tchange_resource_potential = {{ type = {building} amount = {int(left - room)} }}"] if room >= left + 5 else []
-
-
-@cache
 def measured() -> dict[str, float]:
     """{country: how much more or less to build than its income asks}, from its share of the world's output in the last
     test game over its share of the plan's, a month in and half a year in, and the factor that game's files were built with
@@ -1918,7 +1899,6 @@ def outputs() -> dict[Path, str]:
                 # The game digs up gold fields before mines: find them all, then use up two or more at a time
                 lines += ["\t\t\tforce_resource_discovery = building_gold_field"] * 4
                 lines += ["\t\t\tforce_resource_depletion = building_gold_field"] * math.ceil(mines / 2)
-            lines += use_up(zone, s, sites[s])
             for b in sites[s]:
                 lines += ["\t\t\tcreate_building = {", f'\t\t\t\tbuilding = "{b.building}"', "\t\t\t\tadd_ownership = {"]
                 lines += [f"\t\t\t\t\t{line}" for line in owner_lines(b, tag, s, zone.laws, center[tag])]
