@@ -309,7 +309,15 @@ def render(group: str) -> str:
                   if t in known and technologies()[t][0] not in eras]
         if row["tag"] == "JAP":     # vanilla starts it with the samurai order, whose laws bar half of the modern ones
             lines.append("\t\tset_social_hierarchy = default_social_hierarchy")
-        lines += [f"\t\tactivate_law = law_type:{law}" for law in nation_laws(row).values()]
+        for law in nation_laws(row).values():
+            # History runs what a law does when passed. Each mark is one vanilla's own script reads, set only for that moment, so a
+            # revolution or a fallen king during the game still brings its event and entry. te_modern_start_settled_revolutions does the rest
+            mark = {"law_council_republic": "rcw_russian_faction", "law_presidential_republic": "monarchy_stamped_out_var",
+                    "law_parliamentary_republic": "monarchy_stamped_out_var",
+                    "law_corporate_state": "monarchy_stamped_out_var"}.get(law)
+            lines += [f"\t\tset_variable = {mark}"] if mark else []
+            lines.append(f"\t\tactivate_law = law_type:{law}")
+            lines += [f"\t\tremove_variable = {mark}"] if mark else []
         if "law_state_atheism" not in nation_laws(row).values():        # that law sets its own
             lines.append(f"\t\tset_state_religion = rel:{state_religions()[row['tag']]}")
         if row["election"]:
