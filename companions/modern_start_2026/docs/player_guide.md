@@ -16,7 +16,8 @@ main mod's own systems carry the game, and the [main guide](../../../docs/player
 You need Victoria 3 version 1.15 and both mods: Vic3TimelineExtended and the 2026 start. The two are made to match, so use a copy of
 the main mod that came with or after your copy of the 2026 start. Version 1.8.0 of the main mod is too old.
 
-1. In the launcher, add both mods to one playset and enable them. The 2026 start is listed as Vic3TimelineExtended - 2026 Start.
+1. In the launcher, add both mods to one playset and enable them. The 2026 start is listed as
+   Vic3TimelineExtended - 2026 Start (Alpha).
 2. Put the 2026 start **after** Vic3TimelineExtended in the load order. The main guide tells you to load Vic3TimelineExtended last.
    With this start, it comes second to last.
 3. Leave the 1946 start off. Only one start can be on at a time.
