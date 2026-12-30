@@ -61071,6 +61071,10 @@
   "en": "sees the government keep its pledge: [ScriptContainer.GetCustom('te_pa_od_law_c')] is in force",
   "ko": "정부가 공약을 지켜 [ScriptContainer.GetCustom('te_pa_od_law_c')](이)가 시행 중임"
  },
+ "te_pa_ledger_verb_390_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
+  "ko": "정부의 [ScriptContainer.GetCustom('te_pa_od_law_c')] 공약이 지켜진 것으로 여김: 현행법을 적어도 그만큼 좋아함"
+ },
  "te_pa_ledger_verb_391": {
   "en": "has the government's pledge to enact [ScriptContainer.GetCustom('te_pa_od_law_c')] broken",
   "ko": "[ScriptContainer.GetCustom('te_pa_od_law_c')] 제정에 대한 정부의 공약이 파기됨"
@@ -61658,6 +61662,10 @@
  "te_pa_ledger_verb_529": {
   "en": "is put under [concept_te_pa_pv_thr] by the government",
   "ko": "정부의 [concept_te_pa_pv_thr] 대상이 됨"
+ },
+ "te_pa_ledger_verb_52_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
+  "ko": "정부의 [ScriptContainer.GetCustom('te_pa_ledger_law')] 공약이 지켜진 것으로 여김: 현행법을 적어도 그만큼 좋아함"
  },
  "te_pa_ledger_verb_53": {
   "en": "sees the government keep its pledge on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] for five years",
@@ -65496,8 +65504,8 @@
   "ko": "투자권"
  },
  "te_pa_pje_reason_law": {
-  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
-  "ko": "국내의 한 민간 행위자가 낸 청원을 받아들여, 요청받은 법을 제정하겠다고 [concept_te_pa_pledge]을 했습니다. 공약을 지키면 그 행위자의 호의를 얻습니다. 어기면 청원을 거절한 것으로 간주됩니다."
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition. Another law it likes at least as much, brought in since, also keeps the pledge.",
+  "ko": "국내의 한 민간 행위자가 낸 청원을 받아들여, 요청받은 법을 제정하겠다고 [concept_te_pa_pledge]을 했습니다. 공약을 지키면 그 행위자의 호의를 얻습니다. 어기면 청원을 거절한 것으로 간주됩니다. 그 뒤에 시행된 다른 법이라도 청원자가 적어도 그만큼 좋아하면 공약은 지켜집니다."
  },
  "te_pa_pje_reason_protect": {
   "en": "We took up a petition from one of our companies and made a [concept_te_pa_pledge] to protect its concession abroad. A $corporate_concessions$ treaty that names the company keeps the concession from being expelled or driven out. Keeping the pledge earns the company's Favor. Breaking it lowers our prestige and every company's Connections.",

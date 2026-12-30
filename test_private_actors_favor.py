@@ -306,8 +306,9 @@ class EarnTest(unittest.TestCase):
         payers = {name for name, body in effects.items() if "te_pa_fv_petition_paid = {" in body}
         self.assertEqual(payers, {"te_pa_fv_pledge_kept", "te_pa_fv_relief_end_105", "te_pa_fv_back_kept",
                                   "te_pa_rights_keep", "te_pa_fv_charter_asked", "te_pa_answer_suit_grant"})
-        # a law pledge pays only with its law in force; the keep's hooks sit before the pledge is dropped
-        self.assertIn("te_pa_gen_law_n_in_force = { VAR = te_pa_tf_law }", effects["te_pa_fv_pledge_kept"])
+        # a law pledge pays only where the law pledge's rule keeps it (its law, or one the firm likes as well: the call
+        # just below); the keep's hooks sit before the pledge is dropped
+        self.assertIn("var:te_pa_pl_kind ?= 1", effects["te_pa_fv_pledge_kept"])
         law_monthly = flat(block(POLITICS_EFFECTS, "te_pa_pledge_law_monthly"))
         # kept once, through the law pledge's rule (in force); the journal entry's mark sits between
         self.assertEqual(law_monthly.count("te_pa_fv_pledge_kept = yes te_pa_pje_end = { KIND = 1 HOW = 1 } "

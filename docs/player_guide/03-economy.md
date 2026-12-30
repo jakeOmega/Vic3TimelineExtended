@@ -1875,10 +1875,11 @@ most, and the event names them.
 Taking it up is a pledge. A tariff is set at once and must stay there for five
 years, unless you have already moved it as far as the firm asked, when nothing
 is set or pledged; a law must be in force within five years, and while you enact
-it the firm speeds it once a year at no cost. An enactment still under way at
-the deadline is waited for: the pledge is kept if it passes and broken if it
-fails. This is vanilla's rule for an interest group's petition, and an
-organization's pledge keeps it too. At the next election campaign the firm puts
+it the firm speeds it once a year at no cost. Another law you bring in instead
+keeps the pledge too, if the firm likes it at least as much. An enactment of the
+pledged law still under way at the deadline is waited for: the pledge is kept if
+it passes and broken if it fails. An organization's pledge follows the same
+rules. At the next election campaign the firm puts
 money behind your governing party.
 
 Each pledge, for a law, investment rights or protection abroad, gets its own

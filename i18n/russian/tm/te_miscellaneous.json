@@ -65700,8 +65700,8 @@
   "ru": "Права на инвестиции"
  },
  "te_pa_pje_reason_law": {
-  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
-  "ru": "Мы приняли к рассмотрению петицию одного из частных акторов страны и дали [concept_te_pa_pledge|l] принять закон, которого он просил. Выполнение обязательства приносит его Расположение. Нарушение засчитывается как отказ в петиции."
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition. Another law it likes at least as much, brought in since, also keeps the pledge.",
+  "ru": "Мы приняли к рассмотрению петицию одного из частных акторов страны и дали [concept_te_pa_pledge|l] принять закон, которого он просил. Выполнение обязательства приносит его Расположение. Нарушение засчитывается как отказ в петиции. Обязательство выполнит и другой закон, введённый с тех пор, если он нравится просителю не меньше."
  },
  "te_pa_pje_reason_protect": {
   "en": "We took up a petition from one of our companies and made a [concept_te_pa_pledge] to protect its concession abroad. A $corporate_concessions$ treaty that names the company keeps the concession from being expelled or driven out. Keeping the pledge earns the company's Favor. Breaking it lowers our prestige and every company's Connections.",
@@ -79626,5 +79626,13 @@
  "te_pa_pje_due_line_6": {
   "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
   "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!"
+ },
+ "te_pa_ledger_verb_52_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
+  "ru": "считает обязательство правительства по закону «[ScriptContainer.GetCustom('te_pa_ledger_law')]» выполненным: действующий закон нравится не меньше"
+ },
+ "te_pa_ledger_verb_390_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
+  "ru": "считает обязательство правительства по закону «[ScriptContainer.GetCustom('te_pa_od_law_c')]» выполненным: действующий закон нравится не меньше"
  }
 }
