@@ -21,6 +21,7 @@ te_io_act_sgui = {
 		trigger_if = {
 			limit = { scope:op = 3 }
 			te_io_outsider = yes
+			scope:te_io_o = { te_io_is_church = no }
 		}
 		trigger_else_if = {
 			limit = { scope:op = 8 }
@@ -35,6 +36,7 @@ te_io_act_sgui = {
 		trigger_else_if = {
 			limit = { scope:op >= 4 }
 			te_io_is_member = yes
+			scope:te_io_o = { te_io_is_church = no }
 		}
 	}
 
@@ -166,6 +168,7 @@ te_io_row_sgui = {
 	saved_scopes = { op te_io_c te_io_rw }
 
 	is_shown = {
+		exists = scope:op
 		exists = scope:te_io_c
 		exists = scope:te_io_rw
 		scope:te_io_rw.var:te_io_ro ?= {
@@ -178,6 +181,11 @@ te_io_row_sgui = {
 			trigger_if = {
 				limit = { scope:op ?= 3 }
 				te_io_opposes = yes
+			}
+			# The Church neither admits nor expels.
+			trigger_if = {
+				limit = { scope:op <= 2 }
+				te_io_is_church = no
 			}
 		}
 	}
@@ -364,6 +372,19 @@ te_io_ask_sgui = {
 			}
 			root = { te_io_window = yes }
 		}
+	}
+}
+
+# A button that opens the window: the page is drawn anew, since it is otherwise as old as the last month or click.
+te_io_open_sgui = {
+	scope = country
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	effect = {
+		te_io_window = yes
 	}
 }
 

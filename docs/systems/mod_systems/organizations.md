@@ -71,6 +71,9 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
   founded the first.
 - **The emblem** (`te_io_em`, 1 to 16) is art of the United Nations panel. Its default is the first purpose's: swords, scales, dove, globe.
 
+**Purpose 5 is the Catholic Church's** ([catholic_church.md](catholic_church.md)): one body, which nobody founds. Name 501, emblem 17
+and basis 7 are its own. A purpose countries can found starts at 6.
+
 ### Adding a purpose
 
 Give it the next free number. `NewPurposeTest` lists the purposes and fails for each place that leaves one out:
@@ -177,7 +180,7 @@ proposal, not yet seen in game.
 
 - **The chair** (rule 8, choices 3 and 4) is `te_io_ch`, with `te_io_cm` months left (`te_io_chair_month`). Rotating, it passes each year to the member with the most
   prestige that hasn't had its turn (`te_io_cd`), and starts over once all have. Elected, the three members with the most prestige stand, the one in the chair among them;
-  members vote with the weight rule 3 gives them, the AI for the candidate it likes best, and a player is asked by `te_io_events.7` a month before. Until the first
+  members vote with the weight rule 3 gives them, the AI for the candidate it likes best, and a player is asked by `te_io_events.11` a month before. Until the first
   election, and when a chair is gone, the leading member holds it for two months.
 - **Only the chair proposes** (`te_io_proposes`), and its vote breaks a tie where a majority decides (`te_io_majority`). An AI chair also puts a motion for a member it has relations of 20
   or better with and that owes it no obligation yet; that member then owes it one (`te_io_lends_to`, `te_io_chair_debt`), so nobody is shut out. A player in the

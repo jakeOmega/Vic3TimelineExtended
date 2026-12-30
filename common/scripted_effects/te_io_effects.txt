@@ -5,7 +5,7 @@
 # THE STORE. Global te_io_store, a container whose list te_io_all holds every
 # organization.
 # AN ORGANIZATION is a container tagged te_io_org, with
-#   te_io_k    purpose: 1 defense, 2 trade, 3 consultation, 4 standards; te_io_k_1 to te_io_k_4
+#   te_io_k    purpose: 1 defense, 2 trade, 3 consultation, 4 standards, 5 the Catholic Church's; te_io_k_1 to te_io_k_4
 #              mark those it has besides (te_io_does). Adding one: organizations.md
 #   te_io_b    who it is for: 1 a region, 2 a heritage, 3 a former empire, 4
 #              countries outside any bloc, 5 anyone, 6 those named in te_io_l
@@ -133,16 +133,23 @@ te_io_store_make = {
 # From te_io_month_on_action. Scope: none.
 te_io_month = {
 	te_io_store_make = yes
+	te_io_ch_make = yes
 	global_var:te_io_store = {
 		if = {
 			limit = { has_variable_list = te_io_all }
 			every_in_list = {
 				variable = te_io_all
 				save_scope_as = te_io_o
-				te_io_prune = yes
 				if = {
-					limit = { var:te_io_n < 2 }
-					add_to_temporary_list = te_io_doomed
+					limit = { te_io_is_church = yes }
+					te_io_ch_sync = yes
+				}
+				else = {
+					te_io_prune = yes
+					if = {
+						limit = { var:te_io_n < 2 }
+						add_to_temporary_list = te_io_doomed
+					}
 				}
 			}
 			every_in_list = {
@@ -156,7 +163,11 @@ te_io_month = {
 			every_in_list = {
 				variable = te_io_all
 				save_scope_as = te_io_o
-				te_io_org_month = yes
+				if = {
+					limit = { te_io_is_church = yes }
+					te_io_ch_month = yes
+				}
+				else = { te_io_org_month = yes }
 			}
 		}
 	}
@@ -211,32 +222,7 @@ te_io_org_month = {
 	te_io_chair_month = yes
 	if = {
 		limit = { var:te_io_mt > 0 }
-		change_variable = { name = te_io_ml add = -1 }
-		# A promise signed since the motion was opened counts too.
-		if = {
-			limit = {
-				var:te_io_mt = 1
-				var:te_io_mw ?= { is_country_alive = yes }
-			}
-			var:te_io_mw = { save_scope_as = te_io_subj }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit above tests it
-			te_io_pledges_cast = yes
-		}
-		if = {
-			limit = {
-				has_variable = te_io_mo
-				var:te_io_ml <= 1  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
-			}
-			# The country it is about may be gone: then the motion lapses at its close.
-			if = {
-				limit = { var:te_io_mw ?= { is_country_alive = yes } }
-				var:te_io_mw = { save_scope_as = te_io_subj }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit above tests it
-				te_io_ballot = yes
-			}
-			else = {
-				set_variable = { name = te_io_ml value = 0 }
-			}
-		}
-		te_io_motion_check = yes
+		te_io_motion_month = yes
 	}
 	else_if = {
 		limit = {
@@ -1444,6 +1430,7 @@ te_io_refresh = {
 	set_variable = { name = te_io_v_xdef value = 0 }
 	set_variable = { name = te_io_v_xtrd value = 0 }
 	set_variable = { name = te_io_v_xcon value = 0 }
+	set_variable = { name = te_io_v_xfth value = 0 }
 	te_io_forget = { N = def }
 	te_io_forget = { N = trd }
 	te_io_forget = { N = con }
@@ -1494,6 +1481,14 @@ te_io_refresh = {
 						te_io_worst = { N = xcon K = 3 }
 					}
 				}
+				# The Church condemns its own members too.
+				if = {
+					limit = {
+						te_io_is_church = yes
+						var:te_io_ad ?= scope:te_io_c
+					}
+					scope:te_io_c = { te_io_worst = { N = xfth K = 5 } }
+				}
 			}
 		}
 	}
@@ -1529,12 +1524,14 @@ te_io_refresh = {
 	te_io_apply = { N = xdef }
 	te_io_apply = { N = xtrd }
 	te_io_apply = { N = xcon }
+	te_io_apply = { N = xfth }
 	if = {
 		limit = {
 			var:te_io_v_seat <= 0
 			var:te_io_v_xdef <= 0
 			var:te_io_v_xtrd <= 0
 			var:te_io_v_xcon <= 0
+			var:te_io_v_xfth <= 0
 		}
 		remove_variable = te_io_v_seat
 	}
@@ -1951,6 +1948,7 @@ te_io_motion_close = {
 							var:te_io_mt = 7  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
 						}
 						te_io_is_member = yes
+						te_io_is_church = no
 					}
 					AND = {
 						var:te_io_mt = 1  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
@@ -2267,6 +2265,36 @@ te_io_row_forecast_fill = {
 	scope:te_io_o = { te_io_forecast_clear = yes }
 }
 
+# A month of the motion before the members. Scope: organization, saved as te_io_o.
+te_io_motion_month = {
+	change_variable = { name = te_io_ml add = -1 }
+	# A promise signed since the motion was opened counts too.
+	if = {
+		limit = {
+			var:te_io_mt = 1
+			var:te_io_mw ?= { is_country_alive = yes }
+		}
+		var:te_io_mw = { save_scope_as = te_io_subj }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit above tests it
+		te_io_pledges_cast = yes
+	}
+	if = {
+		limit = {
+			has_variable = te_io_mo
+			var:te_io_ml <= 1  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
+		}
+		# The country it is about may be gone: then the motion lapses at its close.
+		if = {
+			limit = { var:te_io_mw ?= { is_country_alive = yes } }
+			var:te_io_mw = { save_scope_as = te_io_subj }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit above tests it
+			te_io_ballot = yes
+		}
+		else = {
+			set_variable = { name = te_io_ml value = 0 }
+		}
+	}
+	te_io_motion_check = yes
+}
+
 # ---- standards --------------------------------------------------------------
 # A union for standards adopts one of each kind for good, each some member's own. Its owner is
 # honored for it; the others pay in bureaucracy while they change over, and so does whoever
@@ -2370,6 +2398,7 @@ te_io_act_start = {
 	set_variable = { name = te_io_am value = te_io_act_months }
 	every_in_list = {
 		variable = te_io_m
+		limit = { NOT = { this = scope:te_io_c } }
 		change_relations = { country = scope:te_io_c value = -15 }
 	}
 	scope:te_io_c = {
@@ -3414,6 +3443,7 @@ te_io_teardown = {
 		destroy_container = yes
 	}
 	remove_global_variable = te_io_store
+	te_io_ch_teardown = yes
 	every_country = {
 		limit = { has_variable = te_io_v_seat }
 		te_io_refresh = yes
@@ -3646,6 +3676,7 @@ te_io_show = {
 			}
 			every_country = {
 				limit = {
+					scope:te_io_o = { te_io_is_church = no }
 					is_player = no
 					te_io_may_sit = yes
 					te_io_fits = yes
@@ -3676,8 +3707,11 @@ te_io_show = {
 			every_country = {
 				limit = {
 					is_subject = no
-					te_io_outsider = yes
 					te_io_threat = yes
+					OR = {
+						te_io_outsider = yes
+						scope:te_io_o = { te_io_is_church = yes }
+					}
 				}
 				save_scope_as = te_io_c
 				scope:te_io_pl = {
@@ -3715,7 +3749,10 @@ te_io_embargoes = {
 	}
 	every_in_list = {
 		variable = te_io_m
-		limit = { te_io_embargo_with = { C = te_io_pl } }
+		limit = {
+			scope:te_io_o = { te_io_is_church = no }
+			te_io_embargo_with = { C = te_io_pl }
+		}
 		save_scope_as = te_io_c
 		scope:te_io_pl = {
 			add_to_variable_list = { name = te_io_eb target = scope:te_io_c }
@@ -3758,7 +3795,10 @@ te_io_rows_members = {
 		save_scope_as = te_io_c
 		te_io_row = { L = te_io_rm }
 		if = {
-			limit = { te_io_brought = no }
+			limit = {
+				te_io_brought = no
+				scope:te_io_o = { te_io_is_church = no }
+			}
 			te_io_row_forecast = { M = 4 }
 		}
 	}
@@ -3924,33 +3964,51 @@ te_io_row = {
 			}
 			# te_io_stance is their sum; asked again it would walk the members twice.
 			set_variable = { name = te_io_rs value = 0 }
-			te_io_why = { N = rel V = te_io_st_rel }
-			te_io_why = { N = fit V = te_io_st_fit }
-			te_io_why = { N = shared V = te_io_why_shared }
-			te_io_why = { N = rival V = te_io_why_rival }
-			te_io_why = { N = market V = te_io_why_market }
-			te_io_why = { N = council V = te_io_why_council }
-			te_io_why = { N = standards V = te_io_why_standards }
-			te_io_why = { N = other V = te_io_why_other }
-			te_io_why = { N = clash V = te_io_why_clash }
-			te_io_why = { N = influence V = te_io_why_influence }
-			te_io_why = { N = war V = te_io_why_war }
-			te_io_why = { N = embargo V = te_io_why_embargo }
-			te_io_why = { N = isolation V = te_io_why_isolation }
-			te_io_why = { N = bloc V = te_io_why_bloc }
-			te_io_why = { N = worst V = te_io_why_worst }
-			te_io_why = { N = say V = te_io_why_say }
-			te_io_why = { N = door V = te_io_why_door }
-			te_io_why = { N = veto V = te_io_why_veto }
-			te_io_why = { N = leader V = te_io_why_leader }
-			te_io_why = { N = calls V = te_io_why_calls }
-			te_io_why = { N = duty V = te_io_why_duty }
-			te_io_why = { N = leave V = te_io_why_leave }
-			te_io_why = { N = subjects V = te_io_why_subjects }
-			te_io_why = { N = strength V = te_io_why_strength }
-			te_io_why = { N = asks V = te_io_why_asks }
-			te_io_why = { N = dues V = te_io_why_dues }
-			te_io_why_names = yes
+			if = {
+				limit = { scope:te_io_o = { te_io_is_church = yes } }
+				if = {
+					limit = { scope:te_io_c = { has_variable = te_io_ch_st } }
+					te_io_why = { N = chbase V = te_io_why_chbase }
+					te_io_why = { N = chstate V = te_io_why_chstate }
+					te_io_why = { N = chschool V = te_io_why_chschool }
+					te_io_why = { N = chlead V = te_io_why_chlead }
+					te_io_why = { N = chrome V = te_io_why_chrome }
+					te_io_why = { N = chblame V = te_io_why_chblame }
+					te_io_why = { N = chad V = te_io_why_chad }
+					te_io_why = { N = chgift V = te_io_why_chgift }
+					te_io_why = { N = chpact V = te_io_why_chpact }
+					set_variable = { name = te_io_rs value = scope:te_io_c.var:te_io_ch_st }
+				}
+			}
+			else = {
+				te_io_why = { N = rel V = te_io_st_rel }
+				te_io_why = { N = fit V = te_io_st_fit }
+				te_io_why = { N = shared V = te_io_why_shared }
+				te_io_why = { N = rival V = te_io_why_rival }
+				te_io_why = { N = market V = te_io_why_market }
+				te_io_why = { N = council V = te_io_why_council }
+				te_io_why = { N = standards V = te_io_why_standards }
+				te_io_why = { N = other V = te_io_why_other }
+				te_io_why = { N = clash V = te_io_why_clash }
+				te_io_why = { N = influence V = te_io_why_influence }
+				te_io_why = { N = war V = te_io_why_war }
+				te_io_why = { N = embargo V = te_io_why_embargo }
+				te_io_why = { N = isolation V = te_io_why_isolation }
+				te_io_why = { N = bloc V = te_io_why_bloc }
+				te_io_why = { N = worst V = te_io_why_worst }
+				te_io_why = { N = say V = te_io_why_say }
+				te_io_why = { N = door V = te_io_why_door }
+				te_io_why = { N = veto V = te_io_why_veto }
+				te_io_why = { N = leader V = te_io_why_leader }
+				te_io_why = { N = calls V = te_io_why_calls }
+				te_io_why = { N = duty V = te_io_why_duty }
+				te_io_why = { N = leave V = te_io_why_leave }
+				te_io_why = { N = subjects V = te_io_why_subjects }
+				te_io_why = { N = strength V = te_io_why_strength }
+				te_io_why = { N = asks V = te_io_why_asks }
+				te_io_why = { N = dues V = te_io_why_dues }
+				te_io_why_names = yes
+			}
 			# 0 has not voted, 1 for, 2 against, 3 nothing to vote on.
 			set_variable = { name = te_io_rv value = 0 }
 			if = {
@@ -3988,7 +4046,10 @@ te_io_row = {
 				scope:te_io_o.var:te_io_mw ?= { is_country_alive = yes }
 				NOT = {
 					AND = {
-						scope:te_io_o.var:te_io_mt = 4
+						OR = {
+							scope:te_io_o.var:te_io_mt = 4
+							scope:te_io_o.var:te_io_mt = 5
+						}
 						scope:te_io_o.var:te_io_mw = scope:te_io_c  # REVIEWED 2026-12-28 (tooltip_walk_new): the line above tests it
 					}
 				}

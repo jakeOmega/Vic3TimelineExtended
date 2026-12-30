@@ -1,0 +1,433 @@
+﻿# ============================================================================
+# THE CATHOLIC CHURCH: effects
+# (docs/systems/mod_systems/catholic_church.md)
+# ============================================================================
+# An organization like the others (te_io_effects.txt), with purpose 5, and one of a kind: its members are
+# the countries whose state religion is Catholic, its votes go by believers, nobody applies, leaves or is
+# expelled, and a seat takes nothing. global_var:te_io_church is it.
+#
+# On a country:
+#   te_io_ch_st   its Standing with Rome, 0 to 100, and te_io_ch_sn what is held against it
+#   te_io_ch_mn   another faith's, with a tenth of its people Catholic; te_io_ch_n thousands of Catholics
+#   te_io_ch_co   the year it signed its concordat; te_io_ch_gf it supports the missions
+#   te_io_ch_ag   it attacked a Catholic country, for two years
+# On the Church: te_io_ad and te_io_am, whom it has condemned and for how long, as elsewhere.
+# global_var:te_io_ch_lead is the pope's country, while he has one.
+# ============================================================================
+
+# Scope: none. Once, in the first month with the rule on.
+te_io_ch_make = {
+	if = {
+		limit = {
+			has_global_variable = te_io_store
+			NOT = { has_global_variable = te_io_church }
+		}
+		create_container = {
+			tags = { te_io_org }
+			save_scope_as = te_io_o
+		}
+		scope:te_io_o ?= {
+			set_variable = { name = te_io_k value = 5 }
+			set_variable = { name = te_io_b value = 7 }
+			set_variable = { name = te_io_rg value = 1 }
+			set_variable = { name = te_io_nm value = 501 }
+			set_variable = { name = te_io_em value = 17 }
+			set_variable = { name = te_io_sp value = 0 }
+			set_variable = { name = te_io_am value = 0 }
+			set_variable = { name = te_io_mt value = 0 }
+			set_variable = { name = te_io_ml value = 0 }
+			set_variable = { name = te_io_mc value = 0 }
+			set_variable = { name = te_io_mx value = 1 }
+			set_variable = { name = te_io_y value = 0 }
+			set_variable = { name = te_io_x value = 0 }
+			set_variable = { name = te_io_y0 value = 33 }
+			set_variable = { name = te_io_u_1 value = 6 }
+			set_variable = { name = te_io_u_2 value = 1 }
+			set_variable = { name = te_io_u_3 value = 3 }
+			set_variable = { name = te_io_u_4 value = 1 }
+			set_variable = { name = te_io_u_5 value = 1 }
+			set_variable = { name = te_io_u_6 value = 1 }
+			set_variable = { name = te_io_u_7 value = 1 }
+			set_variable = { name = te_io_u_8 value = 1 }
+			set_variable = { name = te_io_u_9 value = 3 }
+			set_variable = { name = te_io_u_10 value = 1 }
+			set_variable = { name = te_io_u_11 value = 1 }
+			set_variable = { name = te_io_u_12 value = 1 }
+			set_variable = { name = te_io_u_13 value = 1 }
+			set_variable = { name = te_io_u_14 value = 1 }
+			set_variable = { name = te_io_u_15 value = 1 }
+			set_variable = { name = te_io_u_16 value = 1 }
+			set_global_variable = { name = te_io_church value = scope:te_io_o }
+			te_io_ch_census = yes
+			te_io_ch_sync = yes
+			global_var:te_io_store = {
+				add_to_variable_list = { name = te_io_all target = scope:te_io_o }
+			}
+			debug_log = "TE_ORGANIZATIONS church_made members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# Who has enough Catholics to count, and how many: once a year. Scope: none.
+te_io_ch_census = {
+	every_country = {
+		limit = { NOT = { is_country_type = decentralized } }
+		if = {
+			limit = { te_io_ch_faithful = yes }
+			set_variable = { name = te_io_ch_n value = te_io_ch_flock }
+			te_io_var_forget = { N = te_io_ch_mn }
+		}
+		else_if = {
+			limit = { te_io_ch_minority = yes }
+			set_variable = { name = te_io_ch_mn value = 1 }
+		}
+		else = { te_io_var_forget = { N = te_io_ch_mn } }
+	}
+}
+
+# The members are whoever is Catholic now. Scope: the Church, saved as te_io_o.
+te_io_ch_sync = {
+	if = {
+		limit = { has_variable_list = te_io_m }
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				is_country_alive = yes
+				te_io_ch_faithful = no
+			}
+			trigger_event = { id = te_io_events.4 }
+		}
+		clear_variable_list = te_io_m
+	}
+	every_country = {
+		limit = { te_io_ch_faithful = yes }
+		save_scope_as = te_io_c
+		scope:te_io_o = {
+			add_to_variable_list = { name = te_io_m target = scope:te_io_c }
+		}
+		if = {
+			limit = { NOT = { has_variable = te_io_v_seat } }
+			set_variable = { name = te_io_v_seat value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = te_io_ch_n } }
+			set_variable = { name = te_io_ch_n value = te_io_ch_flock }
+		}
+		if = {
+			limit = { NOT = { has_variable = te_io_ch_st } }
+			set_variable = { name = te_io_ch_st value = te_io_ch_target }
+		}
+	}
+	te_io_count = yes
+	# The pope's country, if he has one. te_io_f stays the last there was, or the first of the members.
+	if = {
+		limit = { has_global_variable = te_io_ch_lead }
+		remove_global_variable = te_io_ch_lead
+	}
+	if = {
+		limit = {
+			has_variable_list = te_io_m
+			any_in_list = { variable = te_io_m te_io_ch_leads = yes }
+		}
+		random_in_list = {
+			variable = te_io_m
+			limit = { te_io_ch_leads = yes }
+			save_scope_as = te_io_ch_pope
+		}
+		set_global_variable = { name = te_io_ch_lead value = scope:te_io_ch_pope }
+		set_variable = { name = te_io_f value = scope:te_io_ch_pope }
+	}
+	else_if = {
+		limit = {
+			has_variable_list = te_io_m
+			NOT = { var:te_io_f ?= { is_country_alive = yes } }
+		}
+		set_variable = { name = te_io_f value = var:te_io_ld }
+	}
+}
+
+# In place of te_io_org_month. Scope: the Church, saved as te_io_o.
+te_io_ch_month = {
+	if = {
+		limit = { var:te_io_am > 0 }
+		change_variable = { name = te_io_am add = -1 }
+		if = {
+			limit = {
+				OR = {
+					var:te_io_am <= 0
+					NOT = { var:te_io_ad ?= { is_country_alive = yes } }
+				}
+			}
+			te_io_act_end = yes
+		}
+	}
+	if = {
+		limit = { var:te_io_mt > 0 }
+		te_io_motion_month = yes
+	}
+	else_if = {
+		limit = { var:te_io_mc > 0 }
+		change_variable = { name = te_io_mc add = -1 }
+	}
+	else_if = {
+		limit = {
+			has_variable_list = te_io_m
+			var:te_io_am <= 0
+		}
+		te_io_ch_ai_move = yes
+	}
+	# Everyone with a Standing has its month: te_io_events.7.
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = te_io_ch_st
+				te_io_ch_concerned = yes
+			}
+		}
+		trigger_event = { id = te_io_events.7 }
+	}
+}
+
+# An AI member with no love for whoever attacked a Catholic country moves to condemn it.
+# Scope: the Church, idle, saved as te_io_o.
+te_io_ch_ai_move = {
+	random_country = {
+		limit = { has_variable = te_io_ch_ag }
+		save_scope_as = te_io_subj
+	}
+	if = {
+		limit = { scope:te_io_subj ?= { has_variable = te_io_ch_ag } }
+		random_in_list = {
+			variable = te_io_m
+			limit = {
+				is_player = no
+				NOT = { this = scope:te_io_subj }
+				"relations(scope:te_io_subj)" < 0
+			}
+			save_scope_as = te_io_mover
+		}
+		if = {
+			limit = {
+				exists = scope:te_io_mover
+				any_in_list = { variable = te_io_m this = scope:te_io_mover }
+			}
+			random = {
+				chance = 25
+				te_io_motion = { M = 5 }
+			}
+		}
+	}
+}
+
+# scope:te_io_att has opened a play against scope:te_io_target, a Catholic country perhaps. Scope: none.
+te_io_ch_attack_note = {
+	if = {
+		limit = {
+			has_global_variable = te_io_church
+			scope:te_io_target = { te_io_ch_faithful = yes }
+		}
+		scope:te_io_att = {
+			set_variable = { name = te_io_ch_ag value = 1 days = 730 }
+			te_io_ch_blame = { V = 15 }
+		}
+	}
+}
+# $V$ held against the country, to 40 in all. Scope: country.
+te_io_ch_blame = {
+	if = {
+		limit = { has_variable = te_io_ch_st }
+		if = {
+			limit = { NOT = { has_variable = te_io_ch_sn } }
+			set_variable = { name = te_io_ch_sn value = 0 }
+		}
+		change_variable = { name = te_io_ch_sn add = $V$ }
+		clamp_variable = { name = te_io_ch_sn min = 0 max = 40 }
+	}
+}
+
+# ---- a country's month ----------------------------------------------------------
+# Only from te_io_events.7, whose ROOT is the country (te_io_apply). Scope: country.
+te_io_ch_country_month = {
+	if = {
+		limit = {
+			te_io_on = yes
+			has_global_variable = te_io_church
+			te_io_ch_concerned = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = te_io_ch_st } }
+			set_variable = { name = te_io_ch_st value = te_io_ch_target }
+		}
+		if = {
+			limit = { has_variable = te_io_ch_sn }
+			change_variable = { name = te_io_ch_sn add = -0.25 }
+			if = {
+				limit = { var:te_io_ch_sn <= 0 }
+				remove_variable = te_io_ch_sn
+			}
+		}
+		# A concordat ends with what it promised.
+		if = {
+			limit = {
+				has_variable = te_io_ch_co
+				te_io_ch_keeps = no
+			}
+			te_io_ch_unsign = yes
+			te_io_ch_blame = { V = 20 }
+			if = {
+				limit = { is_player = yes }
+				post_notification = te_io_msg_concordat
+			}
+		}
+		if = {
+			limit = { is_player = no }
+			te_io_ch_ai_month = yes
+		}
+		if = {
+			limit = { var:te_io_ch_st < te_io_ch_target }
+			change_variable = { name = te_io_ch_st add = 1 }
+			if = {
+				limit = { var:te_io_ch_st > te_io_ch_target }
+				set_variable = { name = te_io_ch_st value = te_io_ch_target }
+			}
+		}
+		else_if = {
+			limit = { var:te_io_ch_st > te_io_ch_target }
+			change_variable = { name = te_io_ch_st add = -1 }
+			if = {
+				limit = { var:te_io_ch_st < te_io_ch_target }
+				set_variable = { name = te_io_ch_st value = te_io_ch_target }
+			}
+		}
+		te_io_ch_refresh = yes
+	}
+	else = { te_io_ch_forget = yes }
+}
+# Puts its modifiers right. ROOT = this country.
+te_io_ch_refresh = {
+	set_variable = { name = te_io_v_grace value = te_io_ch_grace }
+	set_variable = { name = te_io_v_gall value = te_io_ch_gall }
+	set_variable = { name = te_io_v_pact value = 0 }
+	set_variable = { name = te_io_v_gift value = 0 }
+	if = {
+		limit = { has_variable = te_io_ch_co }
+		set_variable = { name = te_io_v_pact value = 1 }
+	}
+	if = {
+		limit = { has_variable = te_io_ch_gf }
+		set_variable = { name = te_io_v_gift value = te_io_ch_gift_cost }
+	}
+	te_io_apply = { N = grace }
+	te_io_apply = { N = gall }
+	te_io_apply = { N = pact }
+	te_io_apply = { N = gift }
+}
+# No Standing any more: nothing of it is left. Scope: country.
+te_io_ch_forget = {
+	te_io_ch_drop = { N = grace }
+	te_io_ch_drop = { N = gall }
+	te_io_ch_drop = { N = pact }
+	te_io_ch_drop = { N = gift }
+	te_io_var_forget = { N = te_io_ch_st }
+	te_io_var_forget = { N = te_io_ch_sn }
+	te_io_var_forget = { N = te_io_ch_co }
+	te_io_var_forget = { N = te_io_ch_gf }
+	te_io_var_forget = { N = te_io_ch_ag }
+	te_io_var_forget = { N = te_io_ch_mn }
+	te_io_var_forget = { N = te_io_ch_n }
+}
+te_io_ch_drop = {
+	if = {
+		limit = { has_modifier = te_io_mod_$N$ }
+		remove_modifier = te_io_mod_$N$
+	}
+	te_io_var_forget = { N = te_io_v_$N$ }
+	te_io_var_forget = { N = te_io_a_$N$ }
+}
+
+# ---- the concordat and the missions ----------------------------------------------
+te_io_ch_sign = {
+	set_variable = { name = te_io_ch_co value = year }
+	debug_log = "TE_ORGANIZATIONS concordat country=[THIS.GetCountry.GetNameNoFormatting] standing=[THIS.Var('te_io_ch_st').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+te_io_ch_unsign = { te_io_var_forget = { N = te_io_ch_co } }
+# Ended by the country itself: held against it while the ten years last.
+te_io_ch_renounce = {
+	if = {
+		limit = { te_io_ch_bound = yes }
+		te_io_ch_blame = { V = 15 }
+	}
+	te_io_ch_unsign = yes
+}
+# An AI country settles with Rome where its Standing is low or it holds the city, and gives to the missions while it can
+# well afford it. Scope: country.
+te_io_ch_ai_month = {
+	if = {
+		limit = {
+			NOT = { has_variable = te_io_ch_co }
+			te_io_ch_can_sign = yes
+			authority >= 100
+			OR = {
+				var:te_io_ch_st < 45
+				te_io_ch_holds_rome = yes
+			}
+		}
+		random = {
+			chance = 2
+			te_io_ch_sign = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = te_io_ch_co
+			te_io_ch_bound = no
+			authority < 0
+		}
+		random = {
+			chance = 10
+			te_io_ch_unsign = yes
+		}
+	}
+	if = {
+		limit = {
+			has_variable = te_io_ch_gf
+			gold_reserves <= 0
+		}
+		remove_variable = te_io_ch_gf
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_io_ch_gf }
+			var:te_io_ch_st < 70
+			te_io_ch_faithful = yes
+			gold_reserves > te_io_ch_ai_reserve
+		}
+		random = {
+			chance = 1
+			set_variable = { name = te_io_ch_gf value = 1 }
+		}
+	}
+}
+
+# ---- the rule switched off -------------------------------------------------------
+# te_io_teardown destroys the container with the rest. Scope: none.
+te_io_ch_teardown = {
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = te_io_ch_st
+				has_variable = te_io_ch_ag
+				has_variable = te_io_ch_mn
+			}
+		}
+		te_io_ch_forget = yes
+	}
+	if = {
+		limit = { has_global_variable = te_io_ch_lead }
+		remove_global_variable = te_io_ch_lead
+	}
+	if = {
+		limit = { has_global_variable = te_io_church }
+		remove_global_variable = te_io_church
+	}
+}

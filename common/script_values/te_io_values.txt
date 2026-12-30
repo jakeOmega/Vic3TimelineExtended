@@ -222,6 +222,8 @@ te_io_power_4 = {
 	round = yes
 	divide = 10
 }
+# The Church condemns at one strength.
+te_io_power_5 = { value = 1 }
 te_io_standards = {
 	value = 0
 	if = { limit = { has_variable = te_io_sd_1 } add = 1 }
@@ -856,6 +858,10 @@ te_io_raw = {
 			limit = { country_rank >= rank_value:minor_power }
 			value = 2
 		}
+	}
+	else_if = {
+		limit = { scope:te_io_o = { te_io_is_church = yes } }
+		value = te_io_ch_raw
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_u_3 = 3 }
@@ -1527,6 +1533,15 @@ te_io_op_need = {
 			add = 20
 		}
 	}
+	# It attacked a Catholic country.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 5
+			scope:te_io_o = { te_io_is_church = yes }
+			scope:te_io_subj = { has_variable = te_io_ch_ag }
+		}
+		add = 30
+	}
 	# A standard is worth keeping for the trade it opens: that of the largest economy among them the most.
 	else_if = {
 		limit = {
@@ -2017,6 +2032,7 @@ te_io_mult_peace = { value = var:te_io_v_peace }
 te_io_mult_xdef = { value = var:te_io_v_xdef }
 te_io_mult_xtrd = { value = var:te_io_v_xtrd }
 te_io_mult_xcon = { value = var:te_io_v_xcon }
+te_io_mult_xfth = { value = var:te_io_v_xfth }
 
 # ---- the window -------------------------------------------------------------
 # Scope: country. How many it sits in; whether the Nation tab names them (a

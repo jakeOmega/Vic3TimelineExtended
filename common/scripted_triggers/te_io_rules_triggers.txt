@@ -24,7 +24,7 @@ te_io_chair_waits = {
 		}
 	}
 }
-# Candidate $N$ of the election te_io_events.7 asks about still stands. Scope: the player.
+# Candidate $N$ of the election te_io_events.11 asks about still stands. Scope: the player.
 te_io_chair_choice = {
 	scope:te_io_o ?= {
 		has_tag = te_io_org

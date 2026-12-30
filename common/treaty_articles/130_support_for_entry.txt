@@ -33,7 +33,7 @@ te_support_for_entry = {  # REVIEWED 2026-12-28 (involvement): a promise about a
 	# ROOT is the member, scope:other_country the one that wants in.
 	visible = {
 		te_io_on = yes
-		has_variable = te_io_v_seat
+		te_io_has_door = yes
 	}
 
 	possible = {

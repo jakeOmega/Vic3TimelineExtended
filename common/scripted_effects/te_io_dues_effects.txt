@@ -131,7 +131,10 @@ te_io_fund_return = {
 # Scope: the organization shown, saved as te_io_o.
 te_io_dues_show = {
 	if = {
-		limit = { var:te_io_u_15 >= 2 }  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+		limit = {
+			te_io_is_church = no
+			var:te_io_u_15 >= 2  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+		}
 		te_io_dues_reckon = yes
 		set_variable = { name = te_io_dy value = 0 }
 		set_variable = { name = te_io_dz value = 0 }

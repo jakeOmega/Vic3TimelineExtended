@@ -106,12 +106,18 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 30. Standards unions (2026-12-30): in an observer game from 1836 the AI has founded at least one by about 1880 and no more than four stand, and
     adopts a first standard within a few years (`debug.log`: `TE_ORGANIZATIONS standard_adopted`). If every motion fails, lower the -25 of `te_io_op_base`.
 31. A member that joins one with three standards has -15% bureaucracy for two years, not -5% (three copies of one timed modifier).
-32. Dues for poorer members (2026-12-30): what the page says you pay a year matches twelve months of the treasury, and the sums of all members'
+32. The Catholic Church (2026-12-30), a new 1836 game run by the AI for 20 years: `debug.log` has one `TE_ORGANIZATIONS church_made` with some thirty members
+    (44 on 2026-12-30) and a few `concordat` lines a decade, not one from every country. Italy signs one within some years of taking Rome.
+33. As a Catholic country: legitimacy and Devout approval in their own breakdowns match the Church page's hover, once each after a year.
+34. A country that turns to State Atheism, and one whose organizations rule is switched off mid-game: within a month no Standing,
+    concordat or missions modifier is left on it.
+35. A play against a Catholic country: the attacker is listed on the Church's page, and once condemned the modifier is on it, also where it is a member.
+36. Dues for poorer members (2026-12-30): what the page says you pay a year matches twelve months of the treasury, and the sums of all members'
     payments and receipts come out even (console: read `te_io_dp` and `te_io_dq`, and one poor member's treasury across a month's pulse).
-33. The fund for members under attack: `te_io_fu` falls by what an attacked member gets, stops rising at five years of dues, and comes back to the members when
+37. The fund for members under attack: `te_io_fu` falls by what an attacked member gets, stops rising at five years of dues, and comes back to the members when
     the dues are voted down and when the organization ends.
-34. The chair: a year apart, `debug.log` shows `TE_ORGANIZATIONS chair` with another country each time and none twice before all have had a turn. When the country in the chair is
+38. The chair: a year apart, `debug.log` shows `TE_ORGANIZATIONS chair` with another country each time and none twice before all have had a turn. When the country in the chair is
     annexed or has a revolution, somebody holds it within a month.
-35. Vetoes in an observer game: `TE_ORGANIZATIONS veto` appears now and then. If most big decisions die of one, lower the 1.5 in `te_io_veto_chance`.
-36. AI founders' sets: over an observer game not all new organizations have the same rules, and some with dues still find members. If those with dues empty out,
+39. Vetoes in an observer game: `TE_ORGANIZATIONS veto` appears now and then. If most big decisions die of one, lower the 1.5 in `te_io_veto_chance`.
+40. AI founders' sets: over an observer game not all new organizations have the same rules, and some with dues still find members. If those with dues empty out,
     lower the 12 in `te_io_dues_view` and its copy.

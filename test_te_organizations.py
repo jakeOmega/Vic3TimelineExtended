@@ -38,7 +38,7 @@ VANILLA_PLAYS = json.loads(read("vanilla_parsed/common/diplomatic_plays.json"))
 def loc():
     out = {}
     for path in (ROOT / "localization/english").glob("te_*_l_english.yml"):
-        for m in re.finditer(r'^ ([\w.]+):\d* "(.*)"\s*$', path.read_text(encoding="utf-8-sig"), re.M):
+        for m in re.finditer(r'^ ([\w.]+):\d* "(.*)"\s*(?:# REVIEWED.*)?$', path.read_text(encoding="utf-8-sig"), re.M):
             out[m.group(1)] = m.group(2)
     return out
 
@@ -115,7 +115,8 @@ class SwitchTest(unittest.TestCase):
                 if "te_io_" in text:
                     calls |= {(path.name, x) for x in re.findall(r"\b(te_io_\w+) = yes", re.sub(r"#[^\n]*", "", text))}
         self.assertEqual({c for c in calls if c[0] != "te_nation_generated_effects.txt"},
-                         {("130_support_for_entry.txt", "te_io_on"), ("133_members_deals.txt", "te_io_on"),
+                         {("130_support_for_entry.txt", "te_io_on"), ("130_support_for_entry.txt", "te_io_has_door"),
+                          ("133_members_deals.txt", "te_io_on"),
                           ("te_members_deals_triggers.txt", "te_io_on"),
                           ("te_neutrality_effects.txt", "te_io_seat_empty"),
                           ("te_civil_war_on_actions.txt", "te_io_repair_after_civil_war"),
@@ -126,7 +127,7 @@ class SwitchTest(unittest.TestCase):
 
 
 class ModifierTest(unittest.TestCase):
-    PARTS = ("def", "trd", "con", "inf", "charter", "tin", "tout", "peace", "xdef", "xtrd", "xcon", "std")
+    PARTS = ("def", "trd", "con", "inf", "charter", "tin", "tout", "peace", "xdef", "xtrd", "xcon", "xfth", "std")
 
     def test_each_part_has_its_modifier_its_multiplier_and_its_call(self):
         refresh = block(EFFECTS, "te_io_refresh")
@@ -137,7 +138,7 @@ class ModifierTest(unittest.TestCase):
                 self.assertIn(f"set_variable = {{ name = te_io_v_{part} value = 0 }}", refresh)
                 self.assertIn(f"te_io_apply = {{ N = {part} }}", refresh)
                 self.assertIn(f"te_io_mod_{part}", LOC)
-        self.assertEqual(set(re.findall(r"^te_io_mod_(\w+) =", MODIFIERS, re.M)), set(self.PARTS))
+        self.assertEqual(set(re.findall(r"^te_io_mod_(\w+) =", MODIFIERS, re.M)), set(self.PARTS) | {"grace", "gall", "pact", "gift"})
 
     def test_the_windows_figures_are_the_modifiers(self):
         def figure(part, field):
@@ -224,7 +225,7 @@ class WordsTest(unittest.TestCase):
         world's standards, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in PURPOSES for rg in PLACES} | {100 * k + 10 for k in PURPOSES}
-        want |= {306, 307, 308, 409} | set(range(901, 908)) | {1000}
+        want |= {306, 307, 308, 409, 501} | set(range(901, 908)) | {1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
 
@@ -244,7 +245,7 @@ class WordsTest(unittest.TestCase):
                 self.assertNotIn("ScriptContainer", LOC[key], key)
 
     def test_every_message_sent_is_defined_and_worded(self):
-        sent = set(re.findall(r"MSG = (te_io_msg_\w+)", EFFECTS))
+        sent = set(re.findall(r"MSG = (te_io_msg_\w+)", EFFECTS)) | {"te_io_msg_concordat"}  # te_io_church_effects.txt
         self.assertEqual(sent, set(re.findall(r"^(te_io_msg_\w+) =", MESSAGES, re.M)))
         for name in sent:
             for part in ("name", "desc", "tooltip"):
@@ -544,7 +545,7 @@ class NamesTest(unittest.TestCase):
         self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 46), *range(51, 67)})
         emblem = GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")]
         art = re.findall(r"texture = \"(gfx/[^\"]+)\"", emblem)
-        self.assertEqual(len(set(art)), 16)
+        self.assertEqual(len(set(art)), 17)  # the last is the Catholic Church's, vanilla's, and no founder's
 
     @unittest.skipUnless((ROOT / "gfx/interface/icons").is_dir(), "checkout has no gfx/ (CI's main job)")
     def test_every_emblem_has_its_art(self):
@@ -686,7 +687,8 @@ class ReasonsTest(unittest.TestCase):
     """A row's hover names each reason a country wants in or out (the owner, 2026-12-28)."""
 
     def reasons(self):
-        return re.findall(r"te_io_why = \{ N = (\w+) V = (\w+) \}", block(EFFECTS, "te_io_row"))
+        """Those of a stance; the Church's own (N = ch...) are test_te_io_church.py's."""
+        return [x for x in re.findall(r"te_io_why = \{ N = (\w+) V = (\w+) \}", block(EFFECTS, "te_io_row")) if not x[0].startswith("ch")]
 
     def test_the_hover_adds_up_to_the_stance(self):
         found = set()
@@ -801,7 +803,7 @@ class VotesTest(unittest.TestCase):
                                  r"set_variable = \{ name = te_io_mo value = 1 \}\s*te_io_ask_all = yes\s*\}\s*else = \{\s*te_io_ballot = yes")
         # Nothing closes early while they wait, and they vote before the months run out.
         self.assertRegex(block(EFFECTS, "te_io_motion_check"), r"NOR = \{\s*has_variable = te_io_mo")
-        self.assertRegex(block(EFFECTS, "te_io_org_month"), r"has_variable = te_io_mo\s*var:te_io_ml <= 1")
+        self.assertRegex(block(EFFECTS, "te_io_motion_month"), r"has_variable = te_io_mo\s*var:te_io_ml <= 1")
         self.assertIn("remove_variable = te_io_mo", block(EFFECTS, "te_io_ballot"))
         self.assertIn("remove_variable = te_io_mo", block(EFFECTS, "te_io_motion_end"))
 
@@ -830,7 +832,7 @@ class VotesTest(unittest.TestCase):
             self.assertIn("te_io_list_empty = { L = te_io_hl }", block(EFFECTS, name), name)
 
     def test_nobody_votes_on_their_own_expulsion(self):
-        self.assertRegex(block(TRIGGERS, "te_io_waits"), r"var:te_io_mt = 4 \}\s*NOT = \{ var:te_io_mw = scope:\$C\$ \}")
+        self.assertRegex(block(TRIGGERS, "te_io_waits"), r"var:te_io_mt = 4\s*var:te_io_mt = 5\s*\}\s*\}\s*NOT = \{ var:te_io_mw = scope:\$C\$ \}")
 
 
 class TiesTest(unittest.TestCase):
@@ -971,7 +973,7 @@ class PromisedVotesTest(unittest.TestCase):
         opened = block(EFFECTS, "te_io_motion_open")
         self.assertLess(opened.index("te_io_pledges_cast = yes"), opened.index("te_io_ballot = yes"))
         self.assertLess(opened.index("te_io_pledges_cast = yes"), opened.index("te_io_motion_check = yes"))
-        month = block(EFFECTS, "te_io_org_month")
+        month = block(EFFECTS, "te_io_motion_month")
         self.assertLess(month.index("te_io_pledges_cast = yes"), month.index("te_io_ballot = yes"))
         self.assertNotIn("is_player", block(EFFECTS, "te_io_pledges_cast"))
         self.assertIn("te_io_pledged = { C = te_io_subj }", block(EFFECTS, "te_io_forecast"))
@@ -1245,6 +1247,15 @@ class VetoTest(unittest.TestCase):
         holds = block(TRIGGERS, "te_io_veto_holds")
         self.assertIn("var:te_io_mt > 1", holds)
         self.assertIn("te_io_undoes = no", holds)
+
+    def test_the_church_keeps_its_charter(self):
+        """No dues, no chair and no veto, and the founding page can't found it, so the sets never reach it."""
+        made = {int(n): int(v) for n, v in re.findall(r"te_io_u_(\d+) value = (\d)", block(code("common/scripted_effects/te_io_church_effects.txt"), "te_io_ch_make"))}
+        self.assertEqual(set(made), set(RULES))
+        self.assertEqual((made[2], made[8], made[15], made[16]), (1, 1, 1, 1))
+        self.assertIn("te_io_is_church = no", block(EFFECTS, "te_io_dues_show"))
+        for name in ("te_io_dues_month", "te_io_chair_month"):
+            self.assertNotIn(name, block(code("common/scripted_effects/te_io_church_effects.txt"), "te_io_ch_month"))
 
     def test_two_for_each_against_as_before(self):
         self.assertRegex(block(VALUES, "te_io_mul_for"), r"var:te_io_u_2 = 2\s*var:te_io_u_2 = 4\s*\}\s*\}\s*value = 2")

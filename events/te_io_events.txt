@@ -11,8 +11,8 @@
 # .5  hidden: draws the window again after .1, whose tooltip would walk it
 # .6  hidden: the day after an attack, when its demand can be read, asks again which
 #     organizations answer it (te_io_call_again); the monthly pulse does the same later
-# .7  an election for the chair is a month away: whom we back
-# .1, .2 and .7 go to players alone, from te_io_activate, te_io_call and te_io_chair_call
+# .11  an election for the chair is a month away: whom we back
+# .1, .2 and .11 go to players alone, from te_io_activate, te_io_call and te_io_chair_call
 # (common/scripted_effects/te_io_effects.txt and te_io_chair_effects.txt). The AI decides in the effect.
 # ============================================================================
 
@@ -220,14 +220,30 @@ te_io_events.6 = {
 	immediate = { te_io_call_again = yes }
 }
 
-# scope:te_io_o elects its chair in a month, from scope:te_io_cv1 to scope:te_io_cv3.
+# A month of the country's Standing with Rome: ROOT must be the country (te_io_apply).
 te_io_events.7 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_ch_country_month = yes }
+}
+
+# A button on the Church's page was pressed: the modifiers alone, without a month's step.
+te_io_events.8 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_ch_refresh = yes }
+}
+
+# scope:te_io_o elects its chair in a month, from scope:te_io_cv1 to scope:te_io_cv3.
+te_io_events.11 = {
 	type = country_event
 	placement = root
 
-	title = te_io_events.7.t
-	desc = te_io_events.7.d
-	flavor = te_io_events.7.f
+	title = te_io_events.11.t
+	desc = te_io_events.11.d
+	flavor = te_io_events.11.f
 
 	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -235,7 +251,7 @@ te_io_events.7 = {
 	duration = 1
 
 	option = {
-		name = te_io_events.7.a
+		name = te_io_events.11.a
 		trigger = { te_io_chair_choice = { N = 1 } }
 		custom_tooltip = te_io_back_tt
 		hidden_effect = {
@@ -247,7 +263,7 @@ te_io_events.7 = {
 	}
 
 	option = {
-		name = te_io_events.7.b
+		name = te_io_events.11.b
 		trigger = { te_io_chair_choice = { N = 2 } }
 		custom_tooltip = te_io_back_tt
 		hidden_effect = {
@@ -259,7 +275,7 @@ te_io_events.7 = {
 	}
 
 	option = {
-		name = te_io_events.7.c
+		name = te_io_events.11.c
 		trigger = { te_io_chair_choice = { N = 3 } }
 		custom_tooltip = te_io_back_tt
 		hidden_effect = {
@@ -272,7 +288,7 @@ te_io_events.7 = {
 
 	option = {
 		# REVIEWED 2026-12-30 (no_effect_option): leaving it to the others is the choice, and the tooltip says so
-		name = te_io_events.7.e
+		name = te_io_events.11.e
 		default_option = yes
 		custom_tooltip = te_io_back_none_tt
 	}

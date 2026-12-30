@@ -115,6 +115,10 @@ te_io_fits = {
 			is_target_in_variable_list = { name = te_io_l target = scope:te_io_tc }
 		}
 	}
+	trigger_else_if = {
+		limit = { scope:te_io_o.var:te_io_b = 7 }
+		te_io_ch_faithful = yes
+	}
 	trigger_else = {
 		always = yes
 	}
@@ -704,6 +708,7 @@ te_io_can_support = {
 		any_in_list = {
 			variable = te_io_all
 			has_variable = te_io_u_9
+			te_io_is_church = no
 			save_temporary_scope_as = te_io_o
 			is_target_in_variable_list = { name = te_io_m target = scope:te_io_tg }
 			NOT = { te_io_sits_under = { C = te_io_tg } }
@@ -713,10 +718,19 @@ te_io_can_support = {
 	}
 }
 
+# It sits in an organization others can enter: any but the Church. Scope: country.
+te_io_has_door = {
+	has_variable_list = te_io_in
+	any_in_list = {
+		variable = te_io_in
+		te_io_is_church = no
+	}
+}
 # scope:source_country sits in the organization with a vote, and scope:target_country could but doesn't.
 # Scope: organization, saved as te_io_o.
 te_io_support_reaches = {
 	has_variable = te_io_u_9
+	te_io_is_church = no
 	is_target_in_variable_list = { name = te_io_m target = scope:source_country }
 	NOT = { te_io_sits_under = { C = source_country } }
 	NOT = { is_target_in_variable_list = { name = te_io_m target = scope:target_country } }
@@ -852,15 +866,22 @@ te_io_seat_clear = {
 	NOT = { any_rivaling_country = { te_io_outsider = no } }
 }
 
-# A member of scope:te_io_o has the country in scope as a rival, or is at war with it.
+# A member of scope:te_io_o has the country in scope as a rival, or is at war with it. For the
+# Church, it attacked a Catholic country in the last two years (te_io_ch_ag).
 te_io_threat = {
-	save_temporary_scope_as = te_io_tc
-	scope:te_io_o = {
-		any_in_list = {
-			variable = te_io_m
-			OR = {
-				has_diplomatic_pact = { who = scope:te_io_tc type = rivalry }
-				has_war_with = scope:te_io_tc
+	trigger_if = {
+		limit = { scope:te_io_o = { te_io_is_church = yes } }
+		has_variable = te_io_ch_ag
+	}
+	trigger_else = {
+		save_temporary_scope_as = te_io_tc
+		scope:te_io_o = {
+			any_in_list = {
+				variable = te_io_m
+				OR = {
+					has_diplomatic_pact = { who = scope:te_io_tc type = rivalry }
+					has_war_with = scope:te_io_tc
+				}
 			}
 		}
 	}
@@ -1170,7 +1191,12 @@ te_io_waits = {
 	var:te_io_mt > 0  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 	is_target_in_variable_list = { name = te_io_m target = scope:$C$ }
 	trigger_if = {
-		limit = { var:te_io_mt = 4 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+		limit = {
+			OR = {
+				var:te_io_mt = 4  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 5  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+			}
+		}
 		NOT = { var:te_io_mw = scope:$C$ }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 	}
 	trigger_if = {
@@ -1257,6 +1283,7 @@ te_io_opposes = {
 		te_io_does = { K = 1 }
 		te_io_does = { K = 2 }
 		te_io_does = { K = 3 }
+		te_io_does = { K = 5 }
 	}
 }
 # One for trade or defense can lay one. Scope: organization.

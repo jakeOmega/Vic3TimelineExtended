@@ -198,7 +198,7 @@ te_io_chair_call = {
 			is_player = yes
 			te_io_brought = no
 		}
-		trigger_event = { id = te_io_events.7 }
+		trigger_event = { id = te_io_events.11 }
 	}
 }
 # scope:te_io_cn is the next candidate by number. Scope: organization.
