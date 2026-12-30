@@ -5668,14 +5668,19 @@ def _numbers_by_group(rows) -> dict:
     return out
 
 
+def _od_grouped(plan: Plan) -> list:
+    """(number, law key, its law group) of ORG_DEMAND_LAWS, those the data defines."""
+    groups = plan.od_groups or {}
+    return [(n, key, groups[key]) for n, key, _law in org_demand_laws(plan) if groups.get(key)]
+
+
 def render_pledge_from_effects(plan: Plan) -> str:
     """The law in force when a pledge was given, as a law type, so that only a law brought in since can keep it."""
     out = []
     for name, rows, scope, what in (
         ("te_pa_gen_law_n_from", [(law.index, law.group) for law in plan.laws], "a company", "the law table's"),
-        ("te_pa_gen_od_from", [(n, plan.od_groups[key]) for n, key, _law in org_demand_laws(plan)],
-         "a political movement, an organization",
-         "ORG_DEMAND_LAWS'"),
+        ("te_pa_gen_od_from", [(n, group) for n, _key, group in _od_grouped(plan)],
+         "a political movement, an organization", "ORG_DEMAND_LAWS'"),
     ):
         lines = _comment(f"Scope: {scope}. Its variable TO takes the law in force in the "
                          f"group of the law numbered by its variable VAR ({what} number), as a law type.")
@@ -5692,8 +5697,8 @@ def render_pledge_from_effects(plan: Plan) -> str:
 
 
 def render_pledge_as_good_org(plan: Plan) -> str:
-    laws = org_demand_laws(plan)
-    listed = {key: n for n, key, _law in laws}
+    laws = _od_grouped(plan)
+    listed = {key: n for n, key, _group in laws}
 
     def types(movements) -> str:
         return "OR = { " + " ".join(f"is_political_movement_type = {m}" for m in movements) + " }"
@@ -5724,8 +5729,8 @@ def render_pledge_as_good_org(plan: Plan) -> str:
             f"or farther its way.")
         lines += [f"{name} = {{", "\tOR = {", *ladder, "\t\tAND = {",
                   f"\t\t\tNOT = {{ AND = {{ {way} OR = {{ {rungs_n} }} }} }}", "\t\t\tOR = {"]
-        for n, key, _law in laws:
-            like = (f" law_stance = {{ law = owner.active_law:{plan.od_groups[key]}.type value > neutral }}" if liked else "")
+        for n, key, group in laws:
+            like = (f" law_stance = {{ law = owner.active_law:{group}.type value > neutral }}" if liked else "")
             lines.append(f"\t\t\t\tAND = {{ var:$VAR$ ?= {n} owner = {{ NOT = {{ has_law = law_type:{key} }} }} NOT = {{ "
                          f"law_enactment_stance = {{ law = law_type:{key} value > neutral }} }}{like} }}")
         lines += ["\t\t\t}", "\t\t}", "\t}", "}"]
