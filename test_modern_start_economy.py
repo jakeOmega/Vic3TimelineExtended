@@ -74,6 +74,34 @@ class ResourcesTest(EconomyTest):
         self.assertAlmostEqual(85, sum(float(r["kbd"]) for r in table("oil.csv")) / 1000, delta=2)
         self.assertAlmostEqual(3300, sum(float(r["tonnes"]) for r in table("gold.csv")), delta=300)
 
+    def test_old_oil_fields_keep_little_room(self):
+        # Finding a field opens all the map has: Germany went from 1 rig to 60 in a test game
+        rows = table("old_fields.csv")
+        pumps = {r["tag"] for r in table("oil.csv")}
+        known = {r["key"] for r in table("sources/resources.csv")}
+        for r in rows:
+            self.assertIn(r["tag"], pumps, r)
+            self.assertLess(0, float(r["million_barrels"]), r)
+            self.assertLess(float(r["million_barrels"]), 1000, r)
+            self.assertIn(r["sources"], known, r)
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
+        states = {m[1]: m[2] for m in re.finditer(r"^\ts:STATE_(\w+) = \{\n(.*?)^\t\}", text, re.M | re.S)}
+        drained = {s for s, block in states.items() if "change_resource_potential = { type = building_oil_rig" in block}
+        self.assertLessEqual({"ELBE", "FRIESLAND", "WEST_GALICIA", "WALLACHIA", "EAST_GALICIA"}, drained)
+        self.assertFalse(drained & {"TEXAS", "NEJD", "SURGUT", "ZULIA", "WESTERN_NORWAY"}, "these have plenty left")
+        land = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD.parents[1] / "map_data/state_regions").glob("*.txt"))
+        caps = {m[1]: int(m[2]) for m in re.finditer(
+            r"^STATE_(\w+) = \{(?:(?!^\}).)*?type = \"?building_oil_rig\"?\s+undiscovered_amount = (\d+)", land, re.M | re.S)}
+        for s in drained:
+            block = states[s]
+            rigs = sum(int(n) for part in re.findall(r'building = "building_oil_rig".*?reserves = 1', block, re.S)
+                       for n in re.findall(r"levels = (\d+)", part))
+            gone, left = map(int, re.search(r"type = building_oil_rig amount = -(\d+) \}\s+change_resource_potential = "
+                                            r"\{ type = building_oil_rig amount = (\d+) \}", block).groups())
+            self.assertEqual(caps[s], gone, f"{s}: the whole field goes, and one of the right size takes its place")
+            self.assertGreaterEqual(left, rigs, f"{s}: there must be room for the rigs that stand")
+            self.assertLessEqual(left, 1.5 * rigs + 1, s)
+
 
 class IndustryTest(EconomyTest):
     # What the world makes, from the same sources or their own totals (docs/industry_method.md), and how far off the rows may be

@@ -4212,6 +4212,8 @@ BUILDINGS = {
 			force_resource_discovery = building_gold_field
 			force_resource_depletion = building_gold_field
 			force_resource_depletion = building_gold_field
+			change_resource_potential = { type = building_oil_rig amount = -20 }
+			change_resource_potential = { type = building_oil_rig amount = 2 }
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
@@ -13465,6 +13467,8 @@ BUILDINGS = {
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
+			change_resource_potential = { type = building_oil_rig amount = -50 }
+			change_resource_potential = { type = building_oil_rig amount = 2 }
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
@@ -22913,6 +22917,8 @@ BUILDINGS = {
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
+			change_resource_potential = { type = building_oil_rig amount = -20 }
+			change_resource_potential = { type = building_oil_rig amount = 3 }
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
@@ -25969,6 +25975,8 @@ BUILDINGS = {
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
+			change_resource_potential = { type = building_oil_rig amount = -50 }
+			change_resource_potential = { type = building_oil_rig amount = 2 }
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
@@ -31036,6 +31044,8 @@ BUILDINGS = {
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
+			change_resource_potential = { type = building_oil_rig amount = -10 }
+			change_resource_potential = { type = building_oil_rig amount = 3 }
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
