@@ -222,7 +222,7 @@ te_io_mod_rcw = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	unit_recovery_rate_add = 0.03
 }
-# Its captured soldiers are treated by the second, times the same.
+# For keeping the second as well: its soldiers are no longer lost to the enemy's camps.
 te_io_mod_rcp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_war_support_battles_decrease_mult = -0.1

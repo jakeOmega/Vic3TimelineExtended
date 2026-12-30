@@ -13448,7 +13448,7 @@
  te_io_gives_5_s:0 "$te_io_gives_5$ "
  te_io_gives_6:0 "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_6_3')|1]#! [concept_legitimacy], and the rival cause's laws are #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_6_10')|0]%#! less likely to pass there. More members make both larger."
  te_io_gives_6_s:0 "$te_io_gives_6$ "
- te_io_gives_7:0 "For each convention a member keeps, its units recover #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_7_3')|1]%#! faster. Keeping two also means it loses #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_7_10')|0]%#! less war support in battles. More members make both larger."
+ te_io_gives_7:0 "For each convention a member keeps, its units recover #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_7_3')|1]%#! faster. Keeping two also means it loses #positive_value 10%#! less war support in battles. More members make the first larger."
  te_io_gives_7_s:0 "$te_io_gives_7$ "
  te_io_item_line:0 "[ScriptContainer.GetCustom('te_io_kind_t')], [ScriptContainer.GetVariableValue('te_io_n')|0] members"
  te_io_item_name:0 "[ScriptContainer.GetCustom('te_io_name')]"

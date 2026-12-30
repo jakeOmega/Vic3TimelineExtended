@@ -364,7 +364,7 @@ te_io_rc_seat = {
 		}
 		if = {
 			limit = { te_io_rc_kept >= 2 }
-			set_variable = { name = te_io_v_rcp value = scope:te_io_o.te_io_power_7 }
+			set_variable = { name = te_io_v_rcp value = 1 }
 		}
 		if = {
 			limit = { scope:te_io_o = { var:te_io_rch ?= scope:te_io_c } }

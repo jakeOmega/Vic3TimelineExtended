@@ -137,6 +137,7 @@ class WordsTest(unittest.TestCase):
             self.assertIn(f"+{figure('te_io_mod_rcg', 'country_prestige_mult') * 100 * times:g}%", LOC[f"te_io_rc_btn_{button}_tt"])
         self.assertAlmostEqual(figure("te_io_mod_rcw", "unit_recovery_rate_add") * 100, 3)
         self.assertAlmostEqual(figure("te_io_mod_rcp", "country_war_support_battles_decrease_mult") * 100, -10)
+        self.assertIn("10%#! less war support", LOC["te_io_gives_7"])
 
     def test_a_member_pays_for_bombing_cities(self):
         self.assertIn("limit = { te_io_rc_member = yes } multiply = te_io_rc_bombs", flat(block(AIR_VALUES, "te_aw_cities_infamy")))

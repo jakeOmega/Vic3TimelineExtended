@@ -118,3 +118,8 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     law (`campaign_won`) or five years are up. If the AI campaigns without pause, lower the +15 of `te_io_lg_view` or the weight in `te_io_ai_move`.
 38. A member that passes the rival's law, and the winner of a revolution that does: the seat, the legitimacy and the year it joined are gone in a month.
 39. The organizations rule switched off mid-game: within a month no country has a World Tide modifier left.
+40. The Red Cross (2026-12-30), AI game from about 1860: it is founded within some years of Modern Nursing, and `debug.log` has `TE_ORGANIZATIONS appeal` lines
+    with `met` above 0. If `met` is nearly always 1 or below 0.1, change `te_io_rc_need`.
+41. An appeal for a player's country: the struck states show Red Cross Relief at the figure on the page, and it is gone two months after the appeal ends.
+42. The host goes to war: next month another member has the 15 prestige and the old host doesn't. A member that turns to Total War in a war is voted on once a year.
+43. The page with 60 or more members: it opens and scrolls without a stutter (every outsider is a possible member, more than any organization before it).

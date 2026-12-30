@@ -245,10 +245,6 @@ te_io_show_7_3 = {
 	value = te_io_power_7
 	multiply = 3
 }
-te_io_show_7_10 = {
-	value = te_io_power_7
-	multiply = 10
-}
 # What we would pay a week: a share and double, 0 without an appeal. Scope: country, with scope:te_io_o its page's organization.
 te_io_rc_share_now = {
 	value = 0
