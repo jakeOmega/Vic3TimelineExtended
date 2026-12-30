@@ -69,7 +69,7 @@ Burkina Faso, Nigeria, Ethiopia and Colombia. Until 2028 they don't go home by t
 
 - **The European Union** is a power bloc of 27 members led by Germany, its largest economy. Its treaties hold it together for twenty
   years. The euro members adopt the shared currency in February 2026.
-- **NATO, the CSTO, ASEAN and the African Union** are [international organizations](../../../docs/systems/mod_systems/organizations.md),
+- **NATO, the CSTO, ASEAN and the African Union** are [international organizations](../../../docs/player_guide/09-diplomacy.md#international-organizations),
   so a country can sit in one and in a power bloc too. The AI's founding members stay until 2036. You may leave at any time.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
