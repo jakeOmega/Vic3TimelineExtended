@@ -110,4 +110,5 @@ to end them, attacks someone they guarantee or strikes them in peacetime.
 - China's build-up will not happen by itself, because AI arsenals above the main mod's cap do not grow.
 - Against the untuned economy of the first tests, military goods take a large share of output in North Korea, Eritrea, western
   Libya, Israel, Taiwan and the RSF's territory. That is for the economy tuning to settle.
-- The game has no air forces of its own: aircraft are units in armies.
+- Aircraft are units in armies. The main mod's air wings come on top of them where its air war is on
+  ([air_forces_method.md](air_forces_method.md)).
