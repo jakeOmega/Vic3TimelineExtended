@@ -18,7 +18,7 @@ RUNNING_DEFAULTS = {
     "free_market_construction_no_retooling",
     "demographics_full",
     "te_principle_slots_eight",
-    "assimilation_cultures_unrestricted",
+    "assimilation_cultures_hybrid",
 }
 
 
