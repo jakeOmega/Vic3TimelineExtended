@@ -293,3 +293,32 @@ SPECS['1946_04_soviet_pyramid'] = dict(
         dict(box=(45, 1078, 822, 1146), at=(912, 960), w=470, title='The missing births',
              body='Far fewer children under 5 than aged 5 to 9', **{'from': 'l'}, to='r'),
     ])
+
+# The 2026 start's set, in the same folder. Two sources were retouched before drawing (the untouched ones end in
+# _original): the "Paused" marker over the Baltic, and the corner of a tooltip beside China's youngest bar.
+SPECS['2026_01_europe'] = dict(
+    src='2026_europe.png', crop=(130, 0, 3160, 1900), scale=0.8, u=1.15, limit=START_LIMIT,
+    title='January 1, 2026', subtitle='202 countries as they stood that day',
+    brand='2026 Start', callouts=[])
+
+SPECS['2026_02_ukraine'] = dict(
+    src='2026_ukraine_air_war.png', crop=(78, 120, 3218, 1866), scale=0.8, u=1.15, limit=START_LIMIT,
+    title='The War in Ukraine', subtitle='under way as the campaign opens, on the ground and in the air',
+    brand='2026 Start', callouts=[])
+
+SPECS['2026_03_china_pyramid'] = dict(
+    src='2026_china_pyramid.png', backdrop='2026_china_flag.png', crop=(0, 0, 843, 1134), margin=560, u=1.0,
+    limit=START_LIMIT,
+    title='China Grows Old', subtitle='its people by age and sex in 2026',
+    brand='2026 Start',
+    callouts=[
+        dict(box=(55, 686, 780, 976), at=(-515, 690), w=470, title='More men',
+             body='107 men for every 100 women aged 20 to 59', to='l'),
+        dict(box=(100, 1100, 775, 1127), at=(890, 870), w=470, title='Few births',
+             body='Fewer than half as many children under 5 as people aged 35 to 39', **{'from': 'l'}, to='r'),
+    ])
+
+SPECS['2026_04_venezuela'] = dict(
+    src='2026_venezuela.png', crop=(30, 82, 1640, 1003), u=0.85, limit=START_LIMIT,
+    title='Hyperinflation in Venezuela', subtitle='prices rising by 81% a year at the start',
+    brand='2026 Start', callouts=[])
