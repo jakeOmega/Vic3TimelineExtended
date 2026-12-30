@@ -65748,8 +65748,8 @@
   "es": "derechos de inversión"
  },
  "te_pa_pje_reason_law": {
-  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
-  "es": "Atendimos una petición de uno de los agentes privados del país y adquirimos un [concept_te_pa_pledge|l] de promulgar la ley que pedía. Cumplir el compromiso nos granjea su Favor. Romperlo cuenta como un rechazo de la petición."
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition. Another law it likes at least as much, brought in since, also keeps the pledge.",
+  "es": "Atendimos una petición de uno de los agentes privados del país y adquirimos un [concept_te_pa_pledge|l] de promulgar la ley que pedía. Cumplir el compromiso nos granjea su Favor. Romperlo cuenta como un rechazo de la petición. También cumple el compromiso otra ley introducida desde entonces que le guste al menos tanto."
  },
  "te_pa_pje_reason_protect": {
   "en": "We took up a petition from one of our companies and made a [concept_te_pa_pledge] to protect its concession abroad. A $corporate_concessions$ treaty that names the company keeps the concession from being expelled or driven out. Keeping the pledge earns the company's Favor. Breaking it lowers our prestige and every company's Connections.",
@@ -79682,5 +79682,13 @@
  "te_pa_pje_due_line_6": {
   "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
   "es": "\\n\\nPlazo: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] de [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!"
+ },
+ "te_pa_ledger_verb_52_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
+  "es": "da por cumplido el compromiso del gobierno sobre [ScriptContainer.GetCustom('te_pa_ledger_law')]: la ley ahora en vigor le gusta al menos tanto"
+ },
+ "te_pa_ledger_verb_390_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
+  "es": "da por cumplido el compromiso del gobierno sobre [ScriptContainer.GetCustom('te_pa_od_law_c')]: la ley ahora en vigor le gusta al menos tanto"
  }
 }

@@ -5624,7 +5624,113 @@ def render_politics_triggers(plan: Plan) -> str:
     ]
     for law in plan.laws:
         lines.append(f"\t\tAND = {{ var:$VAR$ ?= {law.index} has_law = law_type:{law.key} }}")
-    return _block(lines + ["\t}", "}"])
+    return _block(lines + ["\t}", "}"]) + "\n" + render_pledge_as_good_firm(plan)
+
+
+# The law pledges' other way to be kept (Jake, 2026-12-30: pledged Census Suffrage to the Liberal Union, was moved to
+# Universal Suffrage by an event, and faced a broken pledge: "it would make sense to succeed or at least dismiss without
+# failure a pledge if the current law is at least as good as the promised law"). The holder's own stance judges, never an
+# order of the laws. te_pa_politics_triggers.txt's rule (te_pa_law_pledge_kept, te_pa_law_pledge_moot) reads these.
+def render_pledge_as_good_firm(plan: Plan) -> str:
+    by_group: dict[str, list] = {}
+    for law in plan.laws:
+        by_group.setdefault(law.group, []).append(law)
+    out = []
+    for name, liked, what in (
+        ("te_pa_gen_law_n_as_good", False, "at least as high as on the numbered one"),
+        ("te_pa_gen_law_n_as_good_liked", True, "at least as high as on the numbered one, and above 0"),
+    ):
+        lines = _comment(
+            f"Scope: a company; VAR names its variable holding a law's number (the law table's), a law its government "
+            f"pledged. Another law of the group is in force and the firm's stance on it is {what}. A trade policy's "
+            f"stance is the firm's on moving to it from the policy in force, so there the numbered policy's own says it: "
+            f"{'below 0' if liked else 'not above 0'}. A law in force outside the table, on which a firm has no stance, "
+            f"never counts.")
+        lines += [f"{name} = {{", "\tOR = {"]
+        for group, laws in by_group.items():
+            for law in laws:
+                if group == "lawgroup_trade_policy":
+                    lines.append(f"\t\tAND = {{ var:$VAR$ ?= {law.index} owner = {{ NOT = {{ has_law = law_type:{law.key} }} }} "
+                                 f"{_side(law)} {'<' if liked else '<='} 0 }}")
+                    continue
+                cases = [f"AND = {{ owner = {{ has_law = law_type:{other.key} }} {_side(other)} >= {_side(law)}"
+                         f"{f' {_side(other)} > 0' if liked else ''} }}" for other in laws if other is not law]
+                if cases:
+                    lines += [f"\t\tAND = {{ var:$VAR$ ?= {law.index} OR = {{", *(f"\t\t\t\t{c}" for c in cases), "\t\t\t} }"]
+        out.append(_block(lines + ["\t}", "}"]))
+    return "\n".join(out)
+
+
+def _numbers_by_group(rows) -> dict:
+    out: dict[str, list[int]] = {}
+    for n, group in rows:
+        out.setdefault(group, []).append(n)
+    return out
+
+
+def render_pledge_from_effects(plan: Plan) -> str:
+    """The law in force when a pledge was given, as a law type, so that only a law brought in since can keep it."""
+    out = []
+    for name, rows, scope, what in (
+        ("te_pa_gen_law_n_from", [(law.index, law.group) for law in plan.laws], "a company", "the law table's"),
+        ("te_pa_gen_od_from", [(n, plan.od_groups[key]) for n, key, _law in org_demand_laws(plan)],
+         "a political movement, an organization",
+         "ORG_DEMAND_LAWS'"),
+    ):
+        lines = _comment(f"Scope: {scope}. Its variable TO takes the law in force in the "
+                         f"group of the law numbered by its variable VAR ({what} number), as a law type.")
+        lines.append(f"{name} = {{")
+        for i, (group, numbers) in enumerate(_numbers_by_group(rows).items()):
+            tests = " ".join(f"var:$VAR$ ?= {n}" for n in numbers)
+            tests = f"OR = {{ {tests} }}" if len(numbers) > 1 else tests
+            law = f"owner.active_law:{group}"
+            lines += [f"\t{'else_if' if i else 'if'} = {{", f"\t\tlimit = {{ {tests} exists = {law} }}",
+                      f"\t\tset_variable = {{ name = $TO$ value = {law}.type }}", "\t}"]
+        lines.append("}")
+        out.append(_block(lines))
+    return "\n".join(out)
+
+
+def render_pledge_as_good_org(plan: Plan) -> str:
+    laws = org_demand_laws(plan)
+    listed = {key: n for n, key, _law in laws}
+
+    def types(movements) -> str:
+        return "OR = { " + " ".join(f"is_political_movement_type = {m}" for m in movements) + " }"
+
+    ladder = []
+    for movements, widens in ((cfg.ORG_DEMAND_WIDENS, True), (cfg.ORG_DEMAND_NARROWS, False)):
+        cases = []
+        for rungs in cfg.ORG_DEMAND_LADDERS.values():
+            for r, rung in enumerate(rungs):
+                far = [key for rung2 in (rungs[r:] if widens else rungs[:r + 1]) for key in rung2]
+                for key in rung:
+                    others = [k for k in far if k != key]
+                    if key in listed and others:
+                        has = " ".join(f"has_law = law_type:{k}" for k in others)
+                        cases.append(f"\t\t\t\tAND = {{ var:$VAR$ ?= {listed[key]} owner = {{ OR = {{ {has} }} }} }}")
+        ladder += ["\t\tAND = {", f"\t\t\t{types(movements)}", "\t\t\tOR = {", *cases, "\t\t\t}", "\t\t}"]
+    rungs_n = " ".join(f"var:$VAR$ ?= {listed[key]}" for rungs in cfg.ORG_DEMAND_LADDERS.values() for rung in rungs
+                       for key in rung if key in listed)
+    way = types((*cfg.ORG_DEMAND_WIDENS, *cfg.ORG_DEMAND_NARROWS))
+    out = []
+    for name, liked in (("te_pa_gen_od_as_good", False), ("te_pa_gen_od_as_good_liked", True)):
+        lines = _comment(
+            f"Scope: a political movement, an organization; VAR names a record field holding a law's number "
+            f"(ORG_DEMAND_LAWS), a law its government pledged. Another law of the group is in force, and its movement "
+            f"does not stand for moving from it to the numbered one: it likes the law in force as well or better"
+            f"{', and approves of it (above neutral)' if liked else ''}. On a breadth ladder (ORG_DEMAND_LADDERS) a type "
+            f"with a way of its own is judged by the rung instead, as its Demand is: any law on the numbered law's rung "
+            f"or farther its way.")
+        lines += [f"{name} = {{", "\tOR = {", *ladder, "\t\tAND = {",
+                  f"\t\t\tNOT = {{ AND = {{ {way} OR = {{ {rungs_n} }} }} }}", "\t\t\tOR = {"]
+        for n, key, _law in laws:
+            like = (f" law_stance = {{ law = owner.active_law:{plan.od_groups[key]}.type value > neutral }}" if liked else "")
+            lines.append(f"\t\t\t\tAND = {{ var:$VAR$ ?= {n} owner = {{ NOT = {{ has_law = law_type:{key} }} }} NOT = {{ "
+                         f"law_enactment_stance = {{ law = law_type:{key} value > neutral }} }}{like} }}")
+        lines += ["\t\t\t}", "\t\t}", "\t}", "}"]
+        out.append(_block(lines))
+    return "\n".join(out)
 
 
 # ---------------------------------------------------------------------------
@@ -6326,6 +6432,7 @@ def render_effects(plan: Plan) -> str:
         render_tip_effects(plan),
         PETITION_PREAMBLE + render_petition_effects(plan),
         render_say_no(plan)[0],
+        render_pledge_from_effects(plan),
         TECH_PREAMBLE + render_research(plan),
         LAB_PREAMBLE + render_lab_effects(plan),
         RELIEF_PREAMBLE + render_relief_effects(plan),
@@ -6425,6 +6532,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_ma_triggers(plan))
     parts.append(render_org_triggers(plan))
     parts.append(render_org_demand(plan)[1])
+    parts.append(render_pledge_as_good_org(plan))
     parts.append(render_org_demand_best(plan)[1])
     parts.append(render_lc_triggers(plan))
     parts.append(render_pv_triggers(plan))
