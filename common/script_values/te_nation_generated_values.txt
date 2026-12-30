@@ -505,6 +505,22 @@ te_nation_src_organizations_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_lg1 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg2 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg3 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg4 }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_io_mod_pact }
 		add = 1
 	}
@@ -514,6 +530,22 @@ te_nation_src_organizations_count = {
 	}
 	if = {
 		limit = { has_modifier = te_io_mod_std }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_t1 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_t2 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_t3 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_t4 }
 		add = 1
 	}
 	if = {
@@ -538,6 +570,22 @@ te_nation_src_organizations_count = {
 	}
 	if = {
 		limit = { has_modifier = te_io_mod_xfth }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg1 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg2 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg3 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg4 }
 		add = 1
 	}
 	if = {
@@ -1694,6 +1742,22 @@ te_nation_types_governance_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_lg1 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg2 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg3 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg4 }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_io_mod_pact }
 		add = 1
 	}
@@ -2231,6 +2295,22 @@ te_nation_group_legitimacy_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_lg1 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg2 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg3 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg4 }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_judicial_independence }
 		add = 1
 	}
@@ -2265,6 +2345,22 @@ te_nation_type_country_legitimacy_base_add_count = {
 	}
 	if = {
 		limit = { has_modifier = te_io_mod_grace }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg1 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg2 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg3 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_lg4 }
 		add = 1
 	}
 	if = {
@@ -5480,6 +5576,22 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_xlg1 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg2 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg3 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg4 }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_lum_field_composer }
 		add = 1
 	}
@@ -5737,6 +5849,22 @@ te_nation_group_standing_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_xlg1 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg2 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg3 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg4 }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_lum_field_composer }
 		add = 1
 	}
@@ -5956,6 +6084,22 @@ te_nation_type_country_prestige_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = te_io_mod_xfth }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg1 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg2 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg3 }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xlg4 }
 		add = 1
 	}
 	if = {

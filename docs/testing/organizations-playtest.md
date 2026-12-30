@@ -112,3 +112,9 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 34. A country that turns to State Atheism, and one whose organizations rule is switched off mid-game: within a month no Standing,
     concordat or missions modifier is left on it.
 35. A play against a Catholic country: the attacker is listed on the Church's page, and once condemned the modifier is on it, also where it is a member.
+36. Leagues for a Cause (2026-12-30), a new 1836 game run by the AI for 20 years: the Holy Alliance is on the list in February with three members, and
+    `debug.log` has a yearly `TE_ORGANIZATIONS cause=` line for each league. The AI has founded one or two more, and not one of every cause within a year.
+37. A campaign: the target's enactment and movement support show the modifier, each member's budget the dues, and both are gone the month it takes the
+    law (`campaign_won`) or five years are up. If the AI campaigns without pause, lower the +15 of `te_io_lg_view` or the weight in `te_io_ai_move`.
+38. A member that passes the rival's law, and the winner of a revolution that does: the seat, the legitimacy and the year it joined are gone in a month.
+39. The organizations rule switched off mid-game: within a month no country has a World Tide modifier left.

@@ -123,3 +123,95 @@ te_io_mod_xfth = {
 	country_prestige_mult = -0.05
 	country_war_support_battles_decrease_mult = 0.2
 }
+
+# ---- leagues for a cause (te_io_league_effects.txt): 1 the old order, 2 the republic, 3 a godly state, 4 separation ----
+# A member's, times the league's strength (te_io_power_6): its law sits firmer, and its rival's comes harder.
+te_io_mod_lg1 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
+	country_enactment_success_chance_law_presidential_republic_add = -0.1
+	country_enactment_success_chance_law_parliamentary_republic_add = -0.1
+}
+te_io_mod_lg2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
+	country_enactment_success_chance_law_monarchy_add = -0.1
+}
+te_io_mod_lg3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
+	country_enactment_success_chance_law_freedom_of_conscience_add = -0.1
+	country_enactment_success_chance_law_total_separation_add = -0.1
+}
+te_io_mod_lg4 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
+	country_enactment_success_chance_law_theocracy_add = -0.1
+	country_enactment_success_chance_law_state_religion_add = -0.1
+	country_enactment_success_chance_law_religious_schools_add = -0.1
+}
+# A league campaigns in us, times its push (te_io_lg_push).
+te_io_mod_xlg1 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+	state_pop_support_movement_royalist_absolutist_mult = 0.25
+	state_pop_support_movement_royalist_constitutional_mult = 0.25
+	state_pop_support_movement_reactionary_mult = 0.25
+	country_enactment_success_chance_law_monarchy_add = 0.1
+}
+te_io_mod_xlg2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+	state_pop_support_movement_radical_mult = 0.25
+	state_pop_support_movement_liberal_mult = 0.25
+	country_enactment_success_chance_law_presidential_republic_add = 0.1
+	country_enactment_success_chance_law_parliamentary_republic_add = 0.1
+}
+te_io_mod_xlg3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+	state_pop_support_movement_religious_majority_mult = 0.25
+	country_enactment_success_chance_law_theocracy_add = 0.1
+	country_enactment_success_chance_law_state_religion_add = 0.1
+	country_enactment_success_chance_law_religious_schools_add = 0.1
+}
+te_io_mod_xlg4 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+	state_pop_support_movement_positivist_mult = 0.25
+	state_pop_support_movement_religious_minority_mult = 0.25
+	country_enactment_success_chance_law_freedom_of_conscience_add = 0.1
+	country_enactment_success_chance_law_total_separation_add = 0.1
+}
+# Our part of our leagues' campaigns: pounds a week.
+te_io_mod_lgc = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
+}
+# The tide: how much of the world has each cause's law, a point for each 5% (te_io_lg_tide).
+te_io_mod_t1 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_monarchy_add = 0.01
+}
+te_io_mod_t2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_presidential_republic_add = 0.01
+	country_enactment_success_chance_law_parliamentary_republic_add = 0.01
+}
+te_io_mod_t3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_theocracy_add = 0.01
+	country_enactment_success_chance_law_state_religion_add = 0.01
+	country_enactment_success_chance_law_religious_schools_add = 0.01
+}
+te_io_mod_t4 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_freedom_of_conscience_add = 0.01
+	country_enactment_success_chance_law_total_separation_add = 0.01
+}
+# A member of a league that won its cause, for ten years: once, twice or three times by how long it sat.
+te_io_lg_victor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+}
