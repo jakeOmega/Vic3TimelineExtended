@@ -1,8 +1,8 @@
 # Play-test: loading a save from release 1.8.0 (2026-12-25)
 
 What to look at when somebody first loads a 1.8.0 save (tag commit `6a0b02ba6`) on a newer build. The comparison
-behind it was made offline against `main` at `20f4a8ea4`; nobody had loaded such a save by then. If the next release is
-cut from a later commit, compare from that commit on.
+behind it was made offline against `main` at `20f4a8ea4`, and again at `7672c3310` on 2026-12-29 with the same result;
+nobody had loaded such a save by then. If the next release is cut from a later commit, compare from that commit on.
 
 ## What the comparison found
 
@@ -15,8 +15,8 @@ cut from a later commit, compare from that commit on.
 - **New journal entries reach old saves.** An entry that activates by itself never appears in a save older than it
   (`scripting_best_practices.md`). The three new ones of that kind, the Frontier AI Race, Political Violence and
   One-Party Leadership, each have the `te_entry_net` monthly net; the others are added by effect.
-- **New game rules** are read so that a save without them gets the default: Luminaries, the Frontier AI Race and
-  Political Violence on, Nationalization and Organizations off.
+- **New game rules** are read so that a save without them gets the default: Luminaries, and
+  Rebellions and Proxy Warfare on, Nationalization and Organizations off.
 - **Numbers stored in saves** (Private Actors' laws and movements, the solar sites) kept their meaning: new rows were
   appended.
 - **Variables that only a new game's setup or an entry's start would write:** none found. A founding of a religion
@@ -55,6 +55,9 @@ Load a 1.8.0 save, preferably from after 1950 with treaties, a power bloc and a 
    state's first hand-out. Over the first year no country's building employment drops sharply.
 8. **Laws that changed by themselves.** Compare the player's laws before and after two months. Only a combination the
    mod calls inconsistent (`te_fix_inconsistent_laws`) should have moved.
+9. **The systems this release switches on reach the save.** With Bombing Aircraft known, the Air Base is in the build
+   menu. Send Arms is among the diplomatic actions toward a country at war. No state conquered before the update asks for
+   a garrison, and the journal gets a Rebellions entry only once a movement rises or a new conquest needs one.
 
 Expected, not faults: the Cultural Hegemony history chart shows no Corpocratic share before the update, and the
 migration laws keep their old order in the list.
