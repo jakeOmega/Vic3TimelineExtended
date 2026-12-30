@@ -378,10 +378,11 @@ occupation doesn't decide it. One side has to give up or the two have to agree.
 Vietnam wins back war support every month while less than a quarter of its land is
 occupied, or three fifths if it fights from the hills.
 
-After a year of war, either can Propose a Conference, once a year. After a year and a half France may set up a State of Vietnam under the
-former emperor, after two years the Communist powers may arm Hanoi, and from the
-third year the United States may pay part of the French bill. After four years, or
-sooner if its war support falls to 25, France is asked whether to go on.
+After a year of war, either can Propose a Conference, once a year. After a year
+and a half France may set up a State of Vietnam under the former emperor, after
+two years the Communist powers may arm Hanoi, and from the third year the United
+States may pay part of the French bill. After four years, or sooner if its war
+support falls to 25, France is asked whether to go on.
 
 At a conference France can offer everything north of the 17th parallel, leave
 altogether, or walk out. If Vietnam is divided, the south decides two years later
