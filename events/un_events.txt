@@ -250,6 +250,8 @@ un_events.2 = {
 		exists = scope:condemned_country
 		NOT = { this = scope:condemned_country }
 		NOT = { has_global_variable = un_vote_active }
+		# Never an appeal with nothing to answer but "It is not our quarrel".
+		un_docket_appeal_can_act = yes
 	}
 
 	immediate = {
@@ -260,20 +262,7 @@ un_events.2 = {
 	# Option A: Table a condemnation — if the accused's record gives grounds
 	option = {
 		name = un_events.2.a
-		trigger = {
-			scope:condemned_country = { un_case_supports = { TOPIC = condemn } }
-			# The nuclear taboo: a nuclear use can always be brought to a vote,
-			# cooldown or not, so the Assembly's verdict on it is never skipped
-			# (un_vote.2, nd_taboo_verdict). un_dkt_cause was set on the accused
-			# by the take-up that sent this event.
-			custom_tooltip = {
-				text = nd_taboo_tt_condemn_open
-				OR = {
-					NOT = { un_resolution_topic_on_cooldown = { TOPIC = condemn } }
-					scope:condemned_country = { un_docket_cause_is = { CAUSE = 1 } }
-				}
-			}
-		}
+		trigger = { un_docket_appeal_may_condemn = yes }
 		ai_chance = {
 			base = 10
 			modifier = {
@@ -303,15 +292,7 @@ un_events.2 = {
 	# Option B: Call for sanctions — heavier grounds, and a major power to lead them
 	option = {
 		name = un_events.2.b
-		trigger = {
-			country_rank >= rank_value:major_power
-			NOT = { has_modifier = un_sanctions_enforcer_modifier }
-			NOT = { un_resolution_topic_on_cooldown = { TOPIC = sanctions } }
-			scope:condemned_country = {
-				un_case_supports = { TOPIC = sanctions }
-				NOT = { has_variable = un_sanctions_target_on }
-			}
-		}
+		trigger = { un_docket_appeal_may_sanction = yes }
 		ai_chance = {
 			base = 4
 			modifier = {
@@ -336,13 +317,7 @@ un_events.2 = {
 	# Option C: Ask for peacekeepers on our own soil — the attacked member only
 	option = {
 		name = un_events.2.c
-		trigger = {
-			scope:un_dkt_victim ?= ROOT
-			scope:condemned_country = { un_docket_cause_is = { CAUSE = 2 } }
-			NOT = { un_resolution_topic_on_cooldown = { TOPIC = peacekeeping_request } }
-			NOT = { has_modifier = un_peacekeeping_welcomed_modifier }
-			NOT = { has_modifier = un_request_cooldown }
-		}
+		trigger = { un_docket_appeal_may_ask_peacekeepers = yes }
 		ai_chance = {
 			base = 6
 		}
@@ -352,13 +327,7 @@ un_events.2 = {
 	# Option D: Bring a case before the World Court — no grounds needed, no vote
 	option = {
 		name = un_events.2.court
-		trigger = {
-			scope:condemned_country = {
-				je:je_united_nations ?= { has_modifier = un_member_modifier }
-				NOT = { has_modifier = un_court_compliance_modifier }
-				NOT = { has_modifier = un_court_defiance_modifier }
-			}
-		}
+		trigger = { un_docket_appeal_may_sue = yes }
 		ai_chance = {
 			base = 3
 			modifier = {

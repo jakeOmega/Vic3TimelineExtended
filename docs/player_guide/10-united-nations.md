@@ -542,7 +542,9 @@ situation and offers it to the countries it concerns. Roughly from gravest down:
 
 An appeal lets the wronged party table a condemnation or sanctions, ask for
 peacekeepers, take the accused to the World Court, or pass the matter to a
-member with a stake, never one on the accused's side. An appeal over a nuclear
+member with a stake, never one on the accused's side. It only reaches a country
+that can do at least one of these: a weak case against a country outside the UN
+may be offered to nobody. An appeal over a nuclear
 strike can table a condemnation even while that topic is on its five-year
 cooldown, as long as the striker's case gives grounds. That vote is the
 Assembly's verdict on the use: a condemnation that carries strengthens the
