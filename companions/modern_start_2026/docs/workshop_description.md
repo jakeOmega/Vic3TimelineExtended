@@ -5,14 +5,14 @@ A draft for the owner to change. Nothing is uploaded. Before the first upload:
 1. Release the main mod first, from a commit later than 1.8.0: the 2026 start needs its ore deposits and organizations.
 2. Play one clean test game on that main mod, with all expansions, and bring "Known problems" up to date from it.
 3. Write the mod folder with `tools/build_mod.py`, which adds `thumbnail.png` and a copy of the text for every language.
-4. On the page, set Vic3TimelineExtended as a required item, and fill in the two links below.
+4. On the page, set Vic3TimelineExtended as a required item. The guide's link points at the tag 1.9.0 and works once that tag is pushed. Move it with each release.
 
 Steam takes up to 8,000 characters. `test_modern_start_release.py` checks the length and the game version.
 
 ```bbcode
 [b]ALPHA: playable, but not polished yet. Expect rough edges, and changes from one update to the next.[/b]
 
-[b]Victoria 3: 1.15.3. Needs [url=LINK TO THE MAIN MOD]Vic3TimelineExtended[/url], loaded before this mod.[/b]
+[b]Victoria 3: 1.15.3. Needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3721261891]Vic3TimelineExtended[/url], loaded before this mod.[/b]
 
 [i]Start on January 1, 2026, in the world as it stood that day, and play on to 2136.[/i]
 
@@ -52,5 +52,5 @@ The setup follows the real world and the play is free. Six stories pick up from 
 [*]The map shows who held the land on one day. It takes no side in any dispute.
 [/list]
 
-Reports are welcome: which country, which month, and what looked wrong. The [url=LINK TO THE GUIDE]player guide[/url] has the details.
+Reports are welcome: which country, which month, and what looked wrong. The [url=https://github.com/jakeOmega/Vic3TimelineExtended/blob/1.9.0/companions/modern_start_2026/docs/player_guide.md]player guide[/url] has the details.
 ```
