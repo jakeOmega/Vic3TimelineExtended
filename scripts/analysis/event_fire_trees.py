@@ -187,6 +187,11 @@ class Trees:
 
     # ---- the pools ---------------------------------------------------------
 
+    def gates(self, name: str) -> list:
+        """The triggers of an on-action. The game joins the blocks of one name, so a trigger in any of them holds for
+        what every other block lists: the start mods close a vanilla pool with a second block, `always = no`."""
+        return [t for block in self.on_actions[name] if (t := rate.get(block, "trigger"))]
+
     def _reach(self, block: list, gates: list, seen: frozenset, found: list) -> None:
         for key, _op, val in block:
             if key not in POOL_KEYS or not isinstance(val, list):
@@ -198,9 +203,9 @@ class Trees:
                     if EVENT_ID.match(name):
                         found.append((name, gates))
                     elif name in self.on_actions and name not in seen:
+                        inside = gates + self.gates(name)
                         for inner in self.on_actions[name]:
-                            own = rate.get(inner, "trigger")
-                            self._reach(inner, gates + ([own] if own else []), seen | {name}, found)
+                            self._reach(inner, inside, seen | {name}, found)
 
     @cached_property
     def pools(self) -> dict[tuple[str, str], PoolEvent]:
@@ -217,8 +222,7 @@ class Trees:
             if COUNTRY_PULSE.match(name):
                 for block in blocks:
                     found: list = []
-                    own = rate.get(block, "trigger")
-                    self._reach(block, [own] if own else [], frozenset({name}), found)
+                    self._reach(block, self.gates(name), frozenset({name}), found)
                     add(found, "")
         for name, entry in self.journal.items():
             if name in self.contextless:

@@ -279,6 +279,13 @@ class StartModTest(Trees):
         parsed = parse(self.out / event_fire_snapshot.EVENTS_FILE)
         self.assertEqual(sorted(parsed), ["namespace", "te_efc_snapshot.1"])
 
+    def test_a_second_block_closes_a_pool(self):
+        # The game joins the blocks of one name: a start's `always = no` holds for the events vanilla's block lists.
+        build(self.start, {"common/on_actions/zz.txt": "deep = { trigger = { always = no } }\n"})
+        trees = event_fire_trees.Trees(self.trees.trees)
+        text = " ".join(event_fire_snapshot.build(trees, [])[0][event_fire_snapshot.EVENTS_FILE].split())
+        self.assertIn("OR = { AND = { is_at_war = no always = no } }", text)
+
     def test_what_only_a_player_gets(self):
         # b.1 by its trigger, b.4 by a decision with no ai_chance, b.5 by the else of an AI test.
         self.assertEqual(event_fire_players.Players(self.trees).events(), ["b.1", "b.4", "b.5"])

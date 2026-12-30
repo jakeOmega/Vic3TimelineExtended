@@ -103,8 +103,9 @@ class Players:
         for name, entry in effects.items():
             go(entry.block, ("effect", name), False)
         for name, blocks in trees.on_actions.items():
+            gated = any(self.asks(trigger) for trigger in trees.gates(name))
             for block in blocks:
-                go(block, ("on_action", name), self.asks(rate.get(block, "trigger")))
+                go(block, ("on_action", name), gated)
         for name, entry in trees.journal.items():
             go(entry.block, ("journal", name), False)
         done = {"scripted_effects", "on_actions", "journal_entries", "scripted_triggers"}
