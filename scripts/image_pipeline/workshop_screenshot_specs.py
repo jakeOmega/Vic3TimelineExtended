@@ -14,12 +14,14 @@ Image keys:
     column         width of a caption column added at the right
     margin         blank canvas added at each side, so a narrow panel shot is wide enough
                    for its header without a caption column
+    backdrop       another screenshot in --src, blurred and darkened behind the margins
     column_region  (x0, y0, x1, y1): stack the captions over an empty part of the shot instead
     gap            space between stacked captions (default 26, times u)
     callouts       list of callouts, below; may be empty (the header alone). Two or more
                    captions are numbered top to bottom when rendered; a lone one has no number
     stats          list of headline cards: at, w, big, lines, big_size, line_size
     brand          the small corner label (default "Timeline Extended"; None hides it)
+    limit          the JPEG's size limit in bytes (default workshop_screenshots.SIZE_LIMIT)
 
 Callout keys:
     box            (x0, y0, x1, y1): frame this, with its number at a corner
@@ -68,7 +70,7 @@ checks the figures here against it; recount the others before reusing one.
 """
 
 IMAGE_KEYS = {"src", "title", "subtitle", "u", "scale", "crop", "column", "margin",
-              "column_region", "gap", "callouts", "stats", "brand"}
+              "column_region", "gap", "callouts", "stats", "brand", "backdrop", "limit"}
 CALLOUT_KEYS = {"box", "pt", "title", "body", "pad", "badge_at", "badge", "at", "w", "y",
                 "arrow", "from", "to"}
 STAT_KEYS = {"at", "w", "big", "lines", "big_size", "line_size"}
@@ -254,3 +256,40 @@ SPECS['c2_fleets'] = dict(
     src='ws_c2_fleets.png', u=1.0,
     title='Space Fleets', subtitle='warships, carriers and marines between the planets',
     callouts=[])
+
+
+# The start mods' own Workshop pages. A name's prefix is its start ('1946_*' renders one set), and the corner label
+# names it. The sources are the owner's (2026-12-30), kept in the project's shared folder
+# (/mnt/project-files/workshop-images/src), not in the repo; 1946_europe_map.png is 1946_europe.png cropped as below.
+# The limit is the lower of Steam's two figures (see SIZE_LIMIT), so these fit however they are uploaded.
+START_LIMIT = 990_000
+
+# The country panel is cut off: it listed 1836 journal entries ("Emperor and Autocrat") that the start doesn't use.
+SPECS['1946_01_europe'] = dict(
+    src='1946_europe.png', crop=(0, 0, 3214, 1985), scale=0.75, u=1.15, limit=START_LIMIT,
+    title='January 1, 1946', subtitle='Germany in four zones, and Europe between two powers',
+    brand='1946 Start', callouts=[])
+
+# 480 events, 57 of them hidden (2026-12-30); the page says "about 400" too.
+SPECS['1946_02_events'] = dict(
+    src='1946_philippines.png', crop=(70, 22, 1986, 1312), u=1.0, limit=START_LIMIT,
+    title='About 400 New Events', subtitle='independence, partition, occupation and the Cold War',
+    brand='1946 Start', callouts=[])
+
+SPECS['1946_03_two_powers'] = dict(
+    src='1946_two_powers.png', backdrop='1946_europe_map.png', margin=460, u=1.0, limit=START_LIMIT,
+    title='Two Powers', subtitle='hold talks, show your strength, or drift toward a break',
+    brand='1946 Start', callouts=[])
+
+# The captions stand in the margins (negative x is left of the shot). The last lines are cropped: a note on the chart.
+SPECS['1946_04_soviet_pyramid'] = dict(
+    src='1946_soviet_pyramid.png', backdrop='1946_europe_map.png', crop=(0, 0, 865, 1152), margin=560, u=1.0,
+    limit=START_LIMIT,
+    title='A Generation Lost', subtitle='the Soviet Union by age and sex in 1946',
+    brand='1946 Start',
+    callouts=[
+        dict(box=(205, 702, 740, 996), at=(-515, 690), w=470, title='The war dead',
+             body='65 men for every 100 women aged 20 to 59', to='l'),
+        dict(box=(45, 1078, 822, 1146), at=(912, 960), w=470, title='The missing births',
+             body='Far fewer children under 5 than aged 5 to 9', **{'from': 'l'}, to='r'),
+    ])
