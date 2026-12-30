@@ -9,8 +9,8 @@
 # modifiers that need a line to work on. A raid's advanced materials or antimatter
 # are a line too, which the pulse turns off while nothing raids.
 #
-# One crew for each step of te_aw_tech_target. Its aeroplanes are 4 x (1 + half the
-# step's bonus), te_aw_plane_goods_full; te_aw_bill_aeroplanes takes off what wings
+# One crew for each step of te_aw_tech_target. Its aeroplanes are the step's in
+# te_aw_plane_goods_full; te_aw_bill_aeroplanes takes off what wings
 # still rearming don't buy yet. state_te_aw_aircraft_add shows the bonus, and the
 # wings get it from te_aw_rearm: test_air_war.py holds the two together.
 #
@@ -30,7 +30,7 @@ pm_air_base = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 4
+			goods_input_aeroplanes_add = 10
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 2
 		}
@@ -59,7 +59,7 @@ pm_air_base_jets = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 5
+			goods_input_aeroplanes_add = 29
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 2
 		}
@@ -91,7 +91,7 @@ pm_air_base_supersonic = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 5.5
+			goods_input_aeroplanes_add = 54
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 2
 		}
@@ -123,7 +123,7 @@ pm_air_base_stealth = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 7
+			goods_input_aeroplanes_add = 91
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 2
 		}
@@ -155,7 +155,7 @@ pm_air_base_aerospace = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 9
+			goods_input_aeroplanes_add = 235
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 2
 		}
@@ -187,7 +187,7 @@ pm_air_base_orbital = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 12
+			goods_input_aeroplanes_add = 422
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 2
 		}

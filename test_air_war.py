@@ -225,6 +225,39 @@ class AirBaseTests(unittest.TestCase):
         stored = set(re.findall(r"set_variable = \{ name = te_aw_m_(\w+) ", EFFECTS))
         self.assertEqual(stored, set(re.findall(r"BILL = (\w+) \}", EFFECTS)))
 
+    # The aeroplanes of a standing wing, by the step's bonus (owner, 2026-12-30).
+    PLANES = {0: 10, 0.5: 29, 0.75: 54, 1.5: 91, 2.5: 235, 4: 422}
+
+    def planes(self, name, source, bonus):
+        """te_aw_plane_goods, walked as the engine would."""
+        body = _block(VALUES, name)
+        self.assertIn(f"value = {source}", body)
+        for floor, less, slope, base in re.findall(
+                r"limit = \{ \w+ > ([\d.]+) \}\s+value = \w+\s+subtract = ([\d.]+)\s+multiply = ([\d.]+)\s+add = ([\d.]+)", body):
+            self.assertEqual(floor, less)
+            if bonus > float(floor):
+                return (bonus - float(less)) * float(slope) + float(base)
+        slope, base = re.search(r"value = \w+\s+multiply = ([\d.]+)\s+add = ([\d.]+)", body).groups()
+        return bonus * float(slope) + float(base)
+
+    def test_the_aeroplanes_follow_the_army(self):
+        for name, source in (("te_aw_plane_goods", "te_aw_tech_now"), ("te_aw_plane_goods_full", "te_aw_tech_target")):
+            for bonus, planes in self.PLANES.items():
+                self.assertAlmostEqual(self.planes(name, source, bonus), planes, delta=0.01)
+            steps = [self.planes(name, source, i / 20) for i in range(81)]
+            self.assertEqual(steps, sorted(steps))
+
+    def test_the_costs_the_doc_lists(self):
+        def line(name):
+            planes, rest = re.search(r"value = (\d+)\s+multiply = te_aw_plane_goods\s+add = (\d+)", _block(VALUES, name)).groups()
+            return lambda n: int(planes) * n + int(rest)
+        standing, raid, forming = line("te_aw_wing_price"), line("te_aw_raid_price"), line("te_aw_cost_week")
+        doc = _read("docs/systems/mod_systems/air_war.md")
+        for planes in self.PLANES.values():
+            row = [standing(planes), standing(planes) + raid(planes), round(forming(planes) * 13, -3)]
+            with self.subTest(planes=planes):
+                self.assertIn("| " + " | ".join(f"£{n:,}" for n in row) + " |", doc)
+
     def test_a_crew_for_each_step_of_the_technology(self):
         """Its bonus and its aeroplanes are the ladder's, and script sends each technology to its crew."""
         ladder = re.findall(r"has_technology_researched = (\w+) \}\s+value = ([\d.]+)", _block(VALUES, "te_aw_tech_target"))
@@ -237,7 +270,7 @@ class AirBaseTests(unittest.TestCase):
         for (_, bonus), (_, crew) in zip(ladder, crews):
             with self.subTest(crew=crew):
                 self.assertIn(f"state_te_aw_aircraft_add = {bonus}\n", _block(METHODS, crew))
-                self.assertEqual(self.goods(crew), {"aeroplanes": 4 * (1 + float(bonus) / 2), "ammunition": 2, "radios": 2})
+                self.assertEqual(self.goods(crew), {"aeroplanes": self.PLANES[float(bonus)], "ammunition": 2, "radios": 2})
         self.assertIn("divide = te_aw_plane_goods_full", _block(VALUES, "te_aw_bill_aeroplanes"))
 
     def test_the_player_cannot_pick_a_crew(self):
@@ -255,13 +288,15 @@ class AirBaseTests(unittest.TestCase):
     def test_what_a_wing_buys(self):
         """The design's figures a week: forming, standing by, flying raids."""
         crew = self.goods("pm_air_base")
-        self.assertEqual(crew, {"aeroplanes": 4, "ammunition": 2, "radios": 2})
+        self.assertEqual(crew, {"aeroplanes": 10, "ammunition": 2, "radios": 2})
         self.assertEqual([self.goods(f"pm_air_base_fuel_{f}") for f in self.FUELS],
                          [{"oil": 4}, {"electricity": 6}, {"electricity": 10, "advanced_materials": 0.1},
                           {"electricity": 5, "antimatter": 0.1}])
         forming = {n: float(re.search(r"multiply = ([\d.]+)", _block(VALUES, f"te_aw_bill_{n}"))[1])
                    for n in ("aeroplanes", "ammunition", "radios")}
         self.assertEqual({n: f * crew[n] for n, f in forming.items()}, {"aeroplanes": 40, "ammunition": 10, "radios": 10})
+        planes = float(re.search(r"te_aw_part_raiding\s+multiply = ([\d.]+)", _block(VALUES, "te_aw_bill_aeroplanes"))[1])
+        self.assertEqual(planes * crew["aeroplanes"], 5)
         raid = float(re.search(r"te_aw_part_raiding\s+multiply = ([\d.]+)", _block(VALUES, "te_aw_bill_ammunition"))[1])
         self.assertEqual(raid * crew["ammunition"], 25)
         for fuel, bill, standing, raiding in (("oil", "oil", 4, 29), ("hydrogen", "hydrogen", 6, 40),

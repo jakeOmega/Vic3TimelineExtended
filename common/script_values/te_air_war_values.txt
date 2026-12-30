@@ -727,17 +727,75 @@ te_aw_doctrine_goods = {
 		}
 	}
 }
-# Better aircraft cost more: half their effectiveness.
+# The aeroplanes a standing wing buys a week, by its effectiveness bonus: 10, then 29 with jets, 54, 91, 235
+# and 422, straight between them while it rearms. It costs what two to five battalions of its day do (owner,
+# 2026-12-30: a large air force was cheap beside a modest army; air_war.md, What a Wing Costs).
 te_aw_plane_goods = {
 	value = te_aw_tech_now
-	divide = 2
-	add = 1
+	multiply = 38
+	add = 10
+	if = {
+		limit = { te_aw_tech_now > 2.5 }
+		value = te_aw_tech_now
+		subtract = 2.5
+		multiply = 124.667
+		add = 235
+	}
+	else_if = {
+		limit = { te_aw_tech_now > 1.5 }
+		value = te_aw_tech_now
+		subtract = 1.5
+		multiply = 144
+		add = 91
+	}
+	else_if = {
+		limit = { te_aw_tech_now > 0.75 }
+		value = te_aw_tech_now
+		subtract = 0.75
+		multiply = 49.333
+		add = 54
+	}
+	else_if = {
+		limit = { te_aw_tech_now > 0.5 }
+		value = te_aw_tech_now
+		subtract = 0.5
+		multiply = 100
+		add = 29
+	}
 }
 # The same once every wing has rearmed, which is what the crew's method lists.
 te_aw_plane_goods_full = {
 	value = te_aw_tech_target
-	divide = 2
-	add = 1
+	multiply = 38
+	add = 10
+	if = {
+		limit = { te_aw_tech_target > 2.5 }
+		value = te_aw_tech_target
+		subtract = 2.5
+		multiply = 124.667
+		add = 235
+	}
+	else_if = {
+		limit = { te_aw_tech_target > 1.5 }
+		value = te_aw_tech_target
+		subtract = 1.5
+		multiply = 144
+		add = 91
+	}
+	else_if = {
+		limit = { te_aw_tech_target > 0.75 }
+		value = te_aw_tech_target
+		subtract = 0.75
+		multiply = 49.333
+		add = 54
+	}
+	else_if = {
+		limit = { te_aw_tech_target > 0.5 }
+		value = te_aw_tech_target
+		subtract = 0.5
+		multiply = 100
+		add = 29
+	}
 }
 te_aw_part_forming = {
 	value = te_aw_forming_now
@@ -767,11 +825,15 @@ te_aw_part_raiding = {
 		max = 1
 	}
 }
-# 40 aeroplanes forming, 4 standing by.
+# Four times as many forming as standing by, and half as many again on raids.
 te_aw_bill_aeroplanes = {
 	value = te_aw_part_forming
-	multiply = 10
+	multiply = 4
 	add = te_aw_part_standing
+	add = {
+		value = te_aw_part_raiding
+		multiply = 0.5
+	}
 	multiply = te_aw_plane_goods
 	divide = te_aw_plane_goods_full
 	multiply = te_aw_doctrine_goods
@@ -839,17 +901,19 @@ te_aw_bill_rare = {
 }
 # The same at base prices, in money a week, burning oil.
 te_aw_wing_price = {
-	value = 640
+	value = 160
 	multiply = te_aw_plane_goods
 	add = 420
 	multiply = te_aw_doctrine_goods
 }
 te_aw_raid_price = {
-	value = 2250
+	value = 80
+	multiply = te_aw_plane_goods
+	add = 2250
 	multiply = te_aw_doctrine_goods
 }
 te_aw_cost_week = {
-	value = 6400
+	value = 640
 	multiply = te_aw_plane_goods
 	add = 1700
 	multiply = te_aw_doctrine_goods
@@ -1668,7 +1732,7 @@ te_aw_ai_bases_wanted = {
 	subtract = te_aw_levels_queued
 }
 # What its bases and wings would cost a week with one level more, built, waiting and
-# staffed, against a tenth of what it spends on its forces.
+# staffed, against a quarter of what it spends on its forces, or a third at war with an enemy in reach.
 te_aw_ai_cost_next = {
 	value = te_aw_levels_queued
 	add = 1
@@ -1695,7 +1759,7 @@ te_aw_ai_build_price = {
 	}
 	multiply = construction_cost_medium
 	add = {
-		value = 6400
+		value = 640
 		multiply = te_aw_plane_goods
 		add = 1700
 		multiply = 12
@@ -1738,7 +1802,7 @@ te_aw_ai_reserve_price = {
 	add = te_aw_ai_build_price
 }
 te_aw_ai_cost_multirole = {
-	value = 640
+	value = 160
 	multiply = te_aw_plane_goods
 	add = 420
 	multiply = 1.15
@@ -1746,7 +1810,13 @@ te_aw_ai_cost_multirole = {
 }
 te_aw_ai_budget = {
 	value = military_expenses
-	divide = 10
+	if = {
+		limit = { te_aw_ai_needs_wings = yes }
+		divide = 3
+	}
+	else = {
+		divide = 4
+	}
 }
 # The levels it may have waiting to be built: two, or four at war with an enemy in reach.
 te_aw_ai_waiting_max = {
