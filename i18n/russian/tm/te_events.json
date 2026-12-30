@@ -5448,8 +5448,8 @@
   "ru": "Велите им послать армию."
  },
  "decolonization_events.406.c_slots_tt": {
-  "en": "[SCOPE.sCountry('decol_iw_subject').GetName] is fighting fewer than three wars of independence",
-  "ru": "Страна [SCOPE.sCountry('decol_iw_subject').GetName] ведёт менее трёх войн за независимость"
+  "en": "[SCOPE.sCountry('decol_iw_subject').GetName] is fighting fewer than three wars of independence, the most it can fight at once",
+  "ru": "Страна [SCOPE.sCountry('decol_iw_subject').GetName] ведёт менее трёх войн за независимость — это предел одновременных войн для неё"
  },
  "decolonization_events.406.c_tt": {
   "en": "[SCOPE.sCountry('decol_iw_subject').GetName] fights. The rebels form a nation with the territory, and some three weeks later [SCOPE.sCountry('decol_iw_subject').GetName] is at war to take it back. Each month of the war drains [SCOPE.sCountry('decol_iw_subject').GetName]'s [concept_colonial_stability].",
@@ -5740,24 +5740,24 @@
   "ru": "При законе $law_neocolonialism$ передача идёт на условиях, сохраняющих там наши фирмы и рынки. Стоит #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! [Concept('concept_authority', 'авторитета')], расход снижается в течение года."
  },
  "decolonization_events.70.b_tt": {
-  "en": "Its declared government is our partner at the table: the new nation starts on friendlier terms with us, and the empire steadies for longer. It costs #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! [concept_authority], easing over a year.",
-  "ru": "Объявленное ими правительство становится нашим партнёром за столом переговоров: новая нация начинает с более дружественных к нам условий, а империя дольше сохраняет устойчивость. Стоит #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! [Concept('concept_authority', 'авторитета')], расход снижается в течение года."
+  "en": "Its declared government is our partner at the table: the new nation starts on friendlier terms with us. It costs #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! [concept_authority], easing over a year.",
+  "ru": "Объявленное ими правительство становится нашим партнёром за столом переговоров: новая нация начинает с более дружественных к нам условий. Стоит #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! [Concept('concept_authority', 'авторитета')], расход снижается в течение года."
  },
  "decolonization_events.70.c": {
   "en": "This is our soil. Send the army.",
   "ru": "Это наша земля. Послать армию."
  },
+ "decolonization_events.70.c_collapse_tt": {
+  "en": "While our empire is collapsing, the war also makes it likelier that more territories leave.",
+  "ru": "Пока наша империя рушится, война также повышает вероятность ухода новых территорий."
+ },
  "decolonization_events.70.c_slots_tt": {
-  "en": "We are fighting fewer than three wars of independence",
-  "ru": "Мы ведём менее трёх войн за независимость"
+  "en": "We are fighting fewer than three wars of independence, the most we can fight at once. Once one ends, we can fight for the next territory to declare",
+  "ru": "Мы ведём менее трёх войн за независимость — это предел одновременных войн для нас. Когда одна из них закончится, мы сможем сражаться за следующую объявившую независимость территорию"
  },
  "decolonization_events.70.c_tt": {
   "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. The next day they open a [concept_diplomatic_play] against us, and some three weeks later we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
   "ru": "#header Война за независимость#!\\nПовстанцы образуют государство вместе с территорией и каждой нашей соседней областью, где живёт их народ. На следующий день они начинают против нас [Concept('concept_diplomatic_play', 'дипломатическую игру')], а примерно три недели спустя мы оказываемся в состоянии войны за возвращение этих земель. Захват их земли не завершает войну: они должны капитулировать, иначе мир оставит их свободными. Каждый месяц она подрывает [Concept('concept_colonial_stability', 'колониальную стабильность')], наша [concept_legitimacy|l] падает тем сильнее, чем дольше длится война, а великие державы занимают чью-либо сторону. Победа вернёт нам территорию и принесёт десять лет спокойствия. Поражение — и она уходит на худших условиях."
- },
- "decolonization_events.70.c_wave_tt": {
-  "en": "Our empire has just collapsed: we cannot hold its territories by force",
-  "ru": "Наша империя только что рухнула: мы не можем удерживать её территории силой"
  },
  "decolonization_events.70.d": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
@@ -5874,6 +5874,14 @@
  "decolonization_events.74.f": {
   "en": "\\\"Your government condemned colonial rule before the whole world,\\\" the envoy from [SCOPE.sCountry('decol_iw_gp_rebels').GetName] told the officer of our foreign service who received him. \\\"We have come to ask for what follows from that. Our fighters have one rifle for every three of them, and they take the rest from the dead.\\\"\\n\\n\\\"A condemnation costs us a cooler welcome in [SCOPE.sCountry('decol_iw_gp_metropole').GetName]'s capital. Rifles cost us a quarrel with them that our traders will pay for, and perhaps a war if a shipment is caught. I am not refusing you. I am telling you what the government will be weighing tonight.\\\"\\n\\n\\\"Then tell the government this as well. Every month without arms, we lose villages we will have to take back later, at a higher price in lives.\\\"\\n\\n\\\"The government meets after dark. Wait at your residence, and I will bring you its answer myself.\\\"",
   "ru": "«Ваше правительство осудило колониальное господство перед всем миром, — сказал посланник страны [SCOPE.sCountry('decol_iw_gp_rebels').GetName] офицеру нашей дипломатической службы, принявшему его. — Мы пришли просить того, что из этого следует. На троих наших бойцов у нас одна винтовка, остальные они берут у мёртвых».\\n\\n«Осуждение стоит нам более холодного приёма в столице страны [SCOPE.sCountry('decol_iw_gp_metropole').GetName]. Винтовки обойдутся ссорой с ними, за которую заплатят наши торговцы, а если груз перехватят, то, быть может, и войной. Я вам не отказываю. Я говорю, что правительство будет взвешивать сегодня вечером».\\n\\n«Тогда скажите правительству и вот что. Каждый месяц без оружия мы теряем деревни, которые потом придётся отбивать, и платить за это придётся больше жизнями».\\n\\n«Правительство соберётся после наступления темноты. Ждите в своей резиденции, я сам принесу вам ответ»."
+ },
+ "decolonization_events.74.f_arms_tt": {
+  "en": "#header $te_px_arms_action$#!\\nWith ours, their Foreign Arms give #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! offense and defense, up from #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. Arms count by the sender's [concept_gdp] against [SCOPE.sCountry('decol_iw_gp_metropole').GetName]'s, up to ×4, and half where supplies can't reach. Ours count #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. We can stop at any time.",
+  "ru": "#header $te_px_arms_action$#!\\nС нашим оружием их «Иностранное оружие» даёт #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! к атаке и защите вместо нынешних #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. Оружие засчитывается по отношению [Concept('concept_gdp','ВВП')] отправителя к ВВП страны [SCOPE.sCountry('decol_iw_gp_metropole').GetName], не более ×4, и вдвое меньше там, куда не доходят поставки. Наше засчитывается с весом #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Мы можем прекратить поставки в любой момент."
+ },
+ "decolonization_events.74.f_turn_tt": {
+  "en": "If the rebels win and their politics later turn against ours, they may one day turn against us.",
+  "ru": "Если повстанцы победят, а затем их политика повернётся против нашей, однажды они могут выступить против нас."
  },
  "decolonization_events.74.t": {
   "en": "War in [SCOPE.sState('decol_iw_note_state').GetName]",
@@ -16996,8 +17004,8 @@
   "ru": "Страна [SCOPE.sCountry('attacking_country').GetName] нанесла тактический [Concept('concept_nuclear_strike','ядерный удар')] по области [SCOPE.sState('target_state').GetName]."
  },
  "nuclear_weapon_events.5.d_installations": {
-  "en": "A tactical [concept_nuclear_strike] has been launched on [SCOPE.sState('target_state').GetName] by [SCOPE.sCountry('attacking_country').GetName]! The blast destroyed #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#! levels of our naval fortifications and military bases there.",
-  "ru": "Страна [SCOPE.sCountry('attacking_country').GetName] нанесла тактический [Concept('concept_nuclear_strike','ядерный удар')] по области [SCOPE.sState('target_state').GetName]! Взрыв уничтожил там наши морские укрепления и военные базы; уничтожено уровней: #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#!."
+  "en": "A tactical [concept_nuclear_strike] has been launched on [SCOPE.sState('target_state').GetName] by [SCOPE.sCountry('attacking_country').GetName]! The blast destroyed #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#! levels of our military installations there.",
+  "ru": "Страна [SCOPE.sCountry('attacking_country').GetName] нанесла тактический [Concept('concept_nuclear_strike','ядерный удар')] по области [SCOPE.sState('target_state').GetName]! Взрыв уничтожил там наши военные объекты; уничтожено уровней: #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#!."
  },
  "nuclear_weapon_events.5.f": {
   "en": "The first medical team reached the army's positions in [SCOPE.sState('target_state').GetName] before the fires were out. Nearest the blast nothing was standing. Further out, soldiers sat along the road with their hands wrapped in whatever cloth they had, and townspeople were coming up the same road from the other side. The team's officer set up her tables where two roads met at the edge of the [concept_devastation]. \\\"Burns here, the sick over there, and the dead along the wall,\\\" she told the orderlies, and they began. By evening the count stood at #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_killed_population').GetValue]#!, soldiers and townspeople together, and she had sent back for more stretchers.",
@@ -23616,16 +23624,16 @@
   "ru": "Отозвать наши бомбардировщики домой."
  },
  "te_aw.1.b_tt": {
-  "en": "Our raids stop, and all our aircraft move to $TE_AW_HOME_BUTTON$",
-  "ru": "Наши налёты прекращаются, и все наши самолёты переходят в режим «$TE_AW_HOME_BUTTON$»"
+  "en": "Our raids stop, and our bombers begin to retrain as interceptors",
+  "ru": "Наши налёты прекращаются, и наши бомбардировщики начинают переучиваться на перехватчики"
  },
  "te_aw.1.c": {
   "en": "Ask the people to carry on.",
   "ru": "Попросить народ держаться."
  },
  "te_aw.1.d": {
-  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. Some of our own aircraft and guns answered, too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
-  "ru": "Бомбардировщики страны [SCOPE.sCountry('te_aw_a').GetName] прошли над нашими армиями и нанесли удар далеко в тылу. Часть наших самолётов и орудий ответила, но слишком поздно, чтобы остановить налёт. Будут и другие, и люди спрашивают у правительства, куда им идти, когда завоют сирены."
+  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. The alarm was given too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
+  "ru": "Бомбардировщики страны [SCOPE.sCountry('te_aw_a').GetName] прошли над нашими армиями и нанесли удар далеко в тылу. Тревогу объявили слишком поздно, чтобы остановить налёт. Будут и другие, и люди спрашивают у правительства, куда им идти, когда завоют сирены."
  },
  "te_aw.1.f": {
   "en": "The warden's report ran to four pages. It listed the streets that were closed, the wells that were safe, and the school where families could sleep until something better was found. At the bottom, under Remarks, the warden had written that the sirens began after the first bombs fell. Nobody had told the man who worked them that the telephone line ran past the rail yard. A bicycle has been requested, with a boy to ride it, and a second line that goes the long way round.",
@@ -23673,19 +23681,19 @@
  },
  "te_cc.1.d": {
   "en": "[SCOPE.sCountry('te_cc_debtor').GetName] has defaulted. It is a member of our [concept_power_bloc], and its creditors lent to it on the strength of our name as well as its own: under the [concept_consortium_guarantee] we stand behind its debts. They came to us this morning. Paying them costs us @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#!, and puts its finances in our receivership until they recover, on terms we set. If we refuse, our guarantee of every other member lapses with it.",
-  "ru": "Страна [SCOPE.sCountry('te_cc_debtor').GetName] объявила дефолт. Она — член нашего [Concept('concept_power_bloc','силового блока')], и её кредиторы давали ей в долг, полагаясь и на наше имя, и на её собственное: по [Concept('concept_consortium_guarantee','гарантии консорциума')] мы отвечаем по её долгам. Сегодня утром они пришли к нам. Выплата им обойдётся нам в @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#! и поставит её финансы под наше внешнее управление, пока они не восстановятся, на условиях, которые мы определим. Если мы откажемся, наша гарантия всем остальным членам утратит силу вместе с этой."
+  "ru": "Страна [SCOPE.sCountry('te_cc_debtor').GetName] объявила дефолт. Она — член нашего [Concept('concept_power_bloc','блока государств')], и её кредиторы давали ей в долг, полагаясь и на наше имя, и на её собственное: по [Concept('concept_consortium_guarantee','гарантии консорциума')] мы отвечаем по её долгам. Сегодня утром они пришли к нам. Выплата им обойдётся нам в @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#! и поставит её финансы под наше внешнее управление, пока они не восстановятся, на условиях, которые мы определим. Если мы откажемся, наша гарантия всем остальным членам утратит силу вместе с этой."
  },
  "te_cc.1.d_plain": {
   "en": "[SCOPE.sCountry('te_cc_debtor').GetName] has defaulted. It is a member of our [concept_power_bloc], and its creditors lent to it on the strength of our name as well as its own: under the [concept_consortium_guarantee] we stand behind its debts. They came to us this morning. Paying them costs us @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#!. If we refuse, our guarantee of every other member lapses with it.",
-  "ru": "Страна [SCOPE.sCountry('te_cc_debtor').GetName] объявила дефолт. Она — член нашего [Concept('concept_power_bloc','силового блока')], и её кредиторы давали ей в долг, полагаясь и на наше имя, и на её собственное: по [Concept('concept_consortium_guarantee','гарантии консорциума')] мы отвечаем по её долгам. Сегодня утром они пришли к нам. Выплата им обойдётся нам в @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#!. Если мы откажемся, наша гарантия всем остальным членам утратит силу вместе с этой."
+  "ru": "Страна [SCOPE.sCountry('te_cc_debtor').GetName] объявила дефолт. Она — член нашего [Concept('concept_power_bloc','блока государств')], и её кредиторы давали ей в долг, полагаясь и на наше имя, и на её собственное: по [Concept('concept_consortium_guarantee','гарантии консорциума')] мы отвечаем по её долгам. Сегодня утром они пришли к нам. Выплата им обойдётся нам в @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#!. Если мы откажемся, наша гарантия всем остальным членам утратит силу вместе с этой."
  },
  "te_cc.1.d_receivership": {
   "en": "[SCOPE.sCountry('te_cc_debtor').GetName] has defaulted. It is a member of our [concept_power_bloc], and its creditors lent to it on the strength of our name as well as its own: under the [concept_consortium_guarantee] we stand behind its debts. They came to us this morning. Paying them costs us @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#!, and puts its finances in our receivership until they recover. If we refuse, our guarantee of every other member lapses with it.",
-  "ru": "Страна [SCOPE.sCountry('te_cc_debtor').GetName] объявила дефолт. Она — член нашего [Concept('concept_power_bloc','силового блока')], и её кредиторы давали ей в долг, полагаясь и на наше имя, и на её собственное: по [Concept('concept_consortium_guarantee','гарантии консорциума')] мы отвечаем по её долгам. Сегодня утром они пришли к нам. Выплата им обойдётся нам в @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#! и поставит её финансы под наше внешнее управление, пока они не восстановятся. Если мы откажемся, наша гарантия всем остальным членам утратит силу вместе с этой."
+  "ru": "Страна [SCOPE.sCountry('te_cc_debtor').GetName] объявила дефолт. Она — член нашего [Concept('concept_power_bloc','блока государств')], и её кредиторы давали ей в долг, полагаясь и на наше имя, и на её собственное: по [Concept('concept_consortium_guarantee','гарантии консорциума')] мы отвечаем по её долгам. Сегодня утром они пришли к нам. Выплата им обойдётся нам в @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#! и поставит её финансы под наше внешнее управление, пока они не восстановятся. Если мы откажемся, наша гарантия всем остальным членам утратит силу вместе с этой."
  },
  "te_cc.1.d_terms": {
   "en": "[SCOPE.sCountry('te_cc_debtor').GetName] has defaulted. It is a member of our [concept_power_bloc], and its creditors lent to it on the strength of our name as well as its own: under the [concept_consortium_guarantee] we stand behind its debts. They came to us this morning. Paying them costs us @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#!, and lets us ask terms of it in return. If we refuse, our guarantee of every other member lapses with it.",
-  "ru": "Страна [SCOPE.sCountry('te_cc_debtor').GetName] объявила дефолт. Она — член нашего [Concept('concept_power_bloc','силового блока')], и её кредиторы давали ей в долг, полагаясь и на наше имя, и на её собственное: по [Concept('concept_consortium_guarantee','гарантии консорциума')] мы отвечаем по её долгам. Сегодня утром они пришли к нам. Выплата им обойдётся нам в @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#! и позволит нам потребовать от неё условий взамен. Если мы откажемся, наша гарантия всем остальным членам утратит силу вместе с этой."
+  "ru": "Страна [SCOPE.sCountry('te_cc_debtor').GetName] объявила дефолт. Она — член нашего [Concept('concept_power_bloc','блока государств')], и её кредиторы давали ей в долг, полагаясь и на наше имя, и на её собственное: по [Concept('concept_consortium_guarantee','гарантии консорциума')] мы отвечаем по её долгам. Сегодня утром они пришли к нам. Выплата им обойдётся нам в @money!#v [SCOPE.sCountry('te_cc_debtor').MakeScope.ScriptValue('te_mon_lolr_honour_cost')|D]#! и позволит нам потребовать от неё условий взамен. Если мы откажемся, наша гарантия всем остальным членам утратит силу вместе с этой."
  },
  "te_cc.1.e": {
   "en": "Pay, if it sells its state enterprises.",
@@ -23733,7 +23741,7 @@
  },
  "te_cc.2.d": {
   "en": "[SCOPE.sCountry('te_cc_creditor').GetName], the leader of our [concept_power_bloc], will pay our creditors @money!#v [ROOT.GetCountry.MakeScope.Var('te_cred_offer_cost').GetValue|D]#! if we accept its terms. If we refuse, we stay in [concept_default], and for ten years no consortium will stand behind our debts.",
-  "ru": "Страна [SCOPE.sCountry('te_cc_creditor').GetName], лидер нашего [Concept('concept_power_bloc','силового блока')], выплатит нашим кредиторам @money!#v [ROOT.GetCountry.MakeScope.Var('te_cred_offer_cost').GetValue|D]#!, если мы примем её условия. Если мы откажемся, мы останемся в [Concept('concept_default','дефолте')], и десять лет ни один консорциум не будет отвечать по нашим долгам."
+  "ru": "Страна [SCOPE.sCountry('te_cc_creditor').GetName], лидер нашего [Concept('concept_power_bloc','блока государств')], выплатит нашим кредиторам @money!#v [ROOT.GetCountry.MakeScope.Var('te_cred_offer_cost').GetValue|D]#!, если мы примем её условия. Если мы откажемся, мы останемся в [Concept('concept_default','дефолте')], и десять лет ни один консорциум не будет отвечать по нашим долгам."
  },
  "te_cc.2.f": {
   "en": "\\\"The terms came in a folder with our bloc's seal on it, and I read them aloud to the delegation in the order they were written. The payment comes first, and it is the whole of what we owe this year. The conditions follow, and they run to several pages. Nobody at the table asked for a second reading. Our creditors' agents are waiting in the next room for whatever we decide.\\\"",
@@ -23765,7 +23773,7 @@
  },
  "te_cc.3.d_refused": {
   "en": "[SCOPE.sCountry('te_cc_debtor').GetName] has refused our terms. It stays in [concept_default], and nothing has been paid. For ten years it cannot count on our guarantee, and it may leave our [concept_power_bloc] when it chooses.",
-  "ru": "Страна [SCOPE.sCountry('te_cc_debtor').GetName] отклонила наши условия. Она остаётся в [Concept('concept_default','дефолте')], и ничего не выплачено. Десять лет она не может рассчитывать на нашу гарантию, а выйти из нашего [Concept('concept_power_bloc','силового блока')] вправе когда пожелает."
+  "ru": "Страна [SCOPE.sCountry('te_cc_debtor').GetName] отклонила наши условия. Она остаётся в [Concept('concept_default','дефолте')], и ничего не выплачено. Десять лет она не может рассчитывать на нашу гарантию, а выйти из нашего [Concept('concept_power_bloc','блока государств')] вправе когда пожелает."
  },
  "te_cc.3.f": {
   "en": "Notes from the treasury's foreign desk, for the government's file on the rescue.\\n• The debtor's answer arrived in writing, signed by its treasury.\\n• Its creditors were told the same day.\\n• The desk has kept a copy of the terms as offered.\\n• The bloc's other members have asked for one.",
@@ -23789,7 +23797,7 @@
  },
  "te_cc.4.d": {
   "en": "[SCOPE.sCountry('te_cc_creditor').GetName], the leader of our [concept_power_bloc], has refused to pay our creditors. We remain in [concept_default], and our creditors have been told to look to us alone.",
-  "ru": "Страна [SCOPE.sCountry('te_cc_creditor').GetName], лидер нашего [Concept('concept_power_bloc','силового блока')], отказалась платить нашим кредиторам. Мы остаёмся в [Concept('concept_default','дефолте')], а нашим кредиторам велели обращаться только к нам."
+  "ru": "Страна [SCOPE.sCountry('te_cc_creditor').GetName], лидер нашего [Concept('concept_power_bloc','блока государств')], отказалась платить нашим кредиторам. Мы остаёмся в [Concept('concept_default','дефолте')], а нашим кредиторам велели обращаться только к нам."
  },
  "te_cc.4.f": {
   "en": "The delegation came back from [SCOPE.sCountry('te_cc_creditor').GetName] on the evening train with its papers unsigned. Its head went straight to the treasury and sat with the accounts until late. In the morning the treasury asked every department for a list of what could be cut, and by the end of the week the lists were on its desk.",
@@ -24373,11 +24381,11 @@
  },
  "te_culture_merge.2.d": {
   "en": "[SCOPE.sCountry('te_cm_ev_starter').GetName] has begun to merge [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_names')] into [SCOPE.sCulture('te_cm_ev_result').GetName]. We are outside its sphere, neither its subject nor in a power bloc it leads, so while that holds, the merge converts none of our pops as it runs. Once [SCOPE.sCulture('te_cm_ev_result').GetName] holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture, in every country, switches at once, and wherever that culture is a primary culture, [SCOPE.sCulture('te_cm_ev_result').GetName] becomes one too.",
-  "ru": "Страна [SCOPE.sCountry('te_cm_ev_starter').GetName] начала слияние культур [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_names')] в культуру [SCOPE.sCulture('te_cm_ev_result').GetName]. Мы вне её сферы: мы не её зависимое государство и не состоим в возглавляемом ею силовом блоке, поэтому, пока это так, слияние в ходе своего течения не обращает ни одной нашей группы населения. Как только культура [SCOPE.sCulture('te_cm_ev_result').GetName] займёт [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] родины какой-либо культуры, все оставшиеся группы населения этой культуры во всех странах перейдут сразу, а там, где эта культура является основной, основной станет и культура [SCOPE.sCulture('te_cm_ev_result').GetName]."
+  "ru": "Страна [SCOPE.sCountry('te_cm_ev_starter').GetName] начала слияние культур [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_names')] в культуру [SCOPE.sCulture('te_cm_ev_result').GetName]. Мы вне её сферы: мы не её зависимое государство и не состоим в возглавляемом ею блоке государств, поэтому, пока это так, слияние в ходе своего течения не обращает ни одной нашей группы населения. Как только культура [SCOPE.sCulture('te_cm_ev_result').GetName] займёт [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] родины какой-либо культуры, все оставшиеся группы населения этой культуры во всех странах перейдут сразу, а там, где эта культура является основной, основной станет и культура [SCOPE.sCulture('te_cm_ev_result').GetName]."
  },
  "te_culture_merge.2.d_sphere": {
   "en": "[SCOPE.sCountry('te_cm_ev_starter').GetName] has begun to merge [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_names')] into [SCOPE.sCulture('te_cm_ev_result').GetName]. As its subject or a member of the power bloc it leads, we are within its sphere: once a culture has joined the merge, a share of our pops of it may take up [SCOPE.sCulture('te_cm_ev_result').GetName] each year, at half the pace our own literacy, urbanization and $country_culture_merge_speed_mult$ would give them, and where that culture is one of our primary cultures, [SCOPE.sCulture('te_cm_ev_result').GetName] becomes one too. Once [SCOPE.sCulture('te_cm_ev_result').GetName] holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture, in every country, switches at once.",
-  "ru": "Страна [SCOPE.sCountry('te_cm_ev_starter').GetName] начала слияние культур [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_names')] в культуру [SCOPE.sCulture('te_cm_ev_result').GetName]. Как её зависимое государство или член возглавляемого ею силового блока мы находимся в её сфере: после того как культура вошла в слияние, часть наших групп населения этой культуры может ежегодно переходить в культуру [SCOPE.sCulture('te_cm_ev_result').GetName] вдвое медленнее, чем дали бы им наша грамотность, урбанизация и показатель «$country_culture_merge_speed_mult$», а там, где эта культура является одной из наших основных, основной станет и культура [SCOPE.sCulture('te_cm_ev_result').GetName]. Как только культура [SCOPE.sCulture('te_cm_ev_result').GetName] займёт [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] родины какой-либо культуры, все оставшиеся группы населения этой культуры во всех странах перейдут сразу."
+  "ru": "Страна [SCOPE.sCountry('te_cm_ev_starter').GetName] начала слияние культур [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_names')] в культуру [SCOPE.sCulture('te_cm_ev_result').GetName]. Как её зависимое государство или член возглавляемого ею блока государств мы находимся в её сфере: после того как культура вошла в слияние, часть наших групп населения этой культуры может ежегодно переходить в культуру [SCOPE.sCulture('te_cm_ev_result').GetName] вдвое медленнее, чем дали бы им наша грамотность, урбанизация и показатель «$country_culture_merge_speed_mult$», а там, где эта культура является одной из наших основных, основной станет и культура [SCOPE.sCulture('te_cm_ev_result').GetName]. Как только культура [SCOPE.sCulture('te_cm_ev_result').GetName] займёт [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] родины какой-либо культуры, все оставшиеся группы населения этой культуры во всех странах перейдут сразу."
  },
  "te_culture_merge.2.f": {
   "en": "Remarks heard around the country after word came that [SCOPE.sCountry('te_cm_ev_starter').GetName] had begun its merge.\\n\\n\\\"My father gave the old name whenever he was asked, until the day he died. My children answer to whichever name the person asking them uses.\\\"\\n\\n\\\"[SCOPE.sCountry('te_cm_ev_starter').GetName] can decide what its own people are called. I would like to know who asked it to decide for ours.\\\"\\n\\n\\\"I have cousins in [SCOPE.sCountry('te_cm_ev_starter').GetName]. They write that the schools there have begun teaching the children that they are [SCOPE.sCulture('te_cm_ev_result').GetName], and that the older people still talk the way they always did.\\\"",
@@ -26557,7 +26565,7 @@
  },
  "te_debug_pb.1.d": {
   "en": "Test controls for power bloc principle slots and mandates. Technology slots: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pb_tech_principle_slots')|0]#!. The bloc's slots: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pb_bloc_principle_slot_cap')|0]#!.\\n\\nMandates: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_debug_pb_mandates_by_trigger')|0]#! by the trigger, #v [ROOT.GetCountry.MakeScope.ScriptValue('te_debug_pb_mandates_by_link')|0]#! by the value link (the two should match). Before the last Add or Remove: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_debug_pb_mandates_before_view')|0]#!. Add and Remove report after a day: unpause, and this console reopens with the result below. They are hidden while fast mandates are on.",
-  "ru": "Тестовые элементы управления слотами принципов силового блока и мандатами. Слотов технологий: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pb_tech_principle_slots')|0]#!. Слотов блока: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pb_bloc_principle_slot_cap')|0]#!.\\n\\nМандатов: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_debug_pb_mandates_by_trigger')|0]#! по условию, #v [ROOT.GetCountry.MakeScope.ScriptValue('te_debug_pb_mandates_by_link')|0]#! по связи значений (эти два числа должны совпадать). До последнего добавления или снятия: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_debug_pb_mandates_before_view')|0]#!. Добавление и снятие сообщают результат через день: снимите паузу, и эта консоль откроется снова с результатом ниже. Пока включены быстрые мандаты, они скрыты."
+  "ru": "Тестовые элементы управления слотами принципов блока государств и мандатами. Слотов технологий: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pb_tech_principle_slots')|0]#!. Слотов блока: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pb_bloc_principle_slot_cap')|0]#!.\\n\\nМандатов: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_debug_pb_mandates_by_trigger')|0]#! по условию, #v [ROOT.GetCountry.MakeScope.ScriptValue('te_debug_pb_mandates_by_link')|0]#! по связи значений (эти два числа должны совпадать). До последнего добавления или снятия: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_debug_pb_mandates_before_view')|0]#!. Добавление и снятие сообщают результат через день: снимите паузу, и эта консоль откроется снова с результатом ниже. Пока включены быстрые мандаты, они скрыты."
  },
  "te_debug_pb.1.e": {
   "en": "One fewer technology slot",
@@ -26617,7 +26625,7 @@
  },
  "te_debug_pb.1.t": {
   "en": "Power Bloc Test Console",
-  "ru": "Тестовая консоль силового блока"
+  "ru": "Тестовая консоль блока государств"
  },
  "te_debug_resettlement.1.a": {
   "en": "Found a Settlement Authority in our emptiest frontier",
@@ -29320,16 +29328,16 @@
   "ru": "Поблагодарить ([SCOPE.sCharacter('te_lum_c').GetLastName]) и отказаться."
  },
  "te_lum_stand_events.8.d": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the explorer, has asked us to pay for another expedition. The route is drawn and the crew have been asked. The newspapers still know the name, but it has been some years since they printed it on the front page.",
-  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], исследователь, просит нас оплатить новую экспедицию. Маршрут проложен, команда приглашена. Газеты всё ещё помнят это имя, но прошло уже несколько лет с тех пор, как оно было на первой полосе."
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the explorer, has asked us to pay for another expedition. The route is drawn and the crew have been asked. The newspapers still know the name, but it has been some years since they printed it on the front page. Another success would bring the country more [concept_prestige].",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], исследователь, просит нас оплатить новую экспедицию. Маршрут проложен, команда приглашена. Газеты всё ещё помнят это имя, но прошло уже несколько лет с тех пор, как оно было на первой полосе. Новый успех принёс бы стране больше [Concept('concept_prestige','престижа')]."
  },
  "te_lum_stand_events.8.d_fly": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the aviator, has asked us to pay for a new machine and a record attempt in it. The route is drawn and two mechanics have been hired on credit. The newspapers still know the name, but it has been some years since they printed it on the front page.",
-  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], авиатор, просит нас оплатить новую машину и попытку поставить на ней рекорд. Маршрут проложен, два механика наняты в долг. Газеты всё ещё помнят это имя, но прошло уже несколько лет с тех пор, как оно было на первой полосе."
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the aviator, has asked us to pay for a new machine and a record attempt in it. The route is drawn and two mechanics have been hired on credit. The newspapers still know the name, but it has been some years since they printed it on the front page. Another success would bring the country more [concept_prestige].",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], авиатор, просит нас оплатить новую машину и попытку поставить на ней рекорд. Маршрут проложен, два механика наняты в долг. Газеты всё ещё помнят это имя, но прошло уже несколько лет с тех пор, как оно было на первой полосе. Новый успех принёс бы стране больше [Concept('concept_prestige','престижа')]."
  },
  "te_lum_stand_events.8.d_space": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the astronaut, has asked us to pay for the next mission and has offered to train its crew. The proposal runs to forty pages, most of them costs. The newspapers still know the name, but it has been some years since they printed it on the front page.",
-  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], астронавт, просит нас оплатить следующую миссию и предлагает подготовить её экипаж. Предложение занимает сорок страниц, в основном это расходы. Газеты всё ещё помнят это имя, но прошло уже несколько лет с тех пор, как оно было на первой полосе."
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the astronaut, has asked us to pay for the next mission and has offered to train its crew. The proposal runs to forty pages, most of them costs. The newspapers still know the name, but it has been some years since they printed it on the front page. Another success would bring the country more [concept_prestige].",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], астронавт, просит нас оплатить следующую миссию и предлагает подготовить её экипаж. Предложение занимает сорок страниц, в основном это расходы. Газеты всё ещё помнят это имя, но прошло уже несколько лет с тех пор, как оно было на первой полосе. Новый успех принёс бы стране больше [Concept('concept_prestige','престижа')]."
  },
  "te_lum_stand_events.8.f": {
   "en": "\\\"People ask me at dinners what it was like, and I tell them, and I have noticed that I now tell it the same way every time. I don't think I remember it anymore. I remember telling it.\\n\\nI am fit. The doctor has put that in writing and I have attached it. I am not asking for a pension or a statue, and I would ask you not to offer me either. I would like to go again while I still can.\\\"",
@@ -29620,12 +29628,12 @@
   "ru": "Заплатим, сколько это стоит."
  },
  "te_nationalization.3.b_agreed_tt": {
-  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. [SCOPE.sCountry('te_nz_who').GetName] has agreed to this, so it costs us no [concept_infamy] and no [concept_relations], and any treaty that grants its investors [concept_foreign_investment_rights] ends by consent.",
-  "ru": "Мы забираем все уровни (#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!), которыми здесь владеет страна [SCOPE.sCountry('te_nz_who').GetName]. Они требуют от нас [Concept('concept_bureaucracy','бюрократии')], как и все уровни в категории «[concept_nationally_owned]».\\nМы выплачиваем #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! за пять лет. Страна [SCOPE.sCountry('te_nz_who').GetName] на это согласилась, поэтому это не стоит нам ни [Concept('concept_infamy','дурной славы')], ни ухудшения [Concept('concept_relations','отношений')], а любой договор, дающий её инвесторам [Concept('concept_foreign_investment_rights','права на зарубежные инвестиции')], прекращается по согласию."
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years: what these levels cost to build at the price of construction when we gave notice, leaving out $construction_cost_scaling$, plus #v 15%#! interest. [SCOPE.sCountry('te_nz_who').GetName] has agreed to this, so it costs us no [concept_infamy] and no [concept_relations], and any treaty that grants its investors [concept_foreign_investment_rights] ends by consent.",
+  "ru": "Мы забираем все уровни (#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!), которыми здесь владеет страна [SCOPE.sCountry('te_nz_who').GetName]. Они требуют от нас [Concept('concept_bureaucracy','бюрократии')], как и все уровни в категории «[concept_nationally_owned]».\\nМы выплачиваем #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! за пять лет: то, во что обошлось бы строительство этих уровней по цене строительства на момент нашего уведомления, без учёта параметра «$construction_cost_scaling$», плюс #v 15%#! процентов. Страна [SCOPE.sCountry('te_nz_who').GetName] на это согласилась, поэтому это не стоит нам ни [Concept('concept_infamy','дурной славы')], ни ухудшения [Concept('concept_relations','отношений')], а любой договор, дающий её инвесторам [Concept('concept_foreign_investment_rights','права на зарубежные инвестиции')], прекращается по согласию."
  },
  "te_nationalization.3.b_tt": {
-  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. Our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Nobody has a claim against us.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
-  "ru": "Мы забираем все уровни (#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!), которыми здесь владеет страна [SCOPE.sCountry('te_nz_who').GetName]. Они требуют от нас [Concept('concept_bureaucracy','бюрократии')], как и все уровни в категории «[concept_nationally_owned]».\\nМы выплачиваем #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! за пять лет. Наши [concept_relations|l] ухудшаются на #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Никто не имеет к нам претензий.\\nДоговор, дающий её инвесторам [Concept('concept_foreign_investment_rights','права на зарубежные инвестиции')], прекращается целиком, вместе с остальными статьями. Расторжение каждого стоит нам ещё #R 5#! [Concept('concept_infamy','дурной славы')]."
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years: what these levels cost to build at the price of construction when we gave notice, leaving out $construction_cost_scaling$, plus #v 15%#! interest. Our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Nobody has a claim against us.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "ru": "Мы забираем все уровни (#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!), которыми здесь владеет страна [SCOPE.sCountry('te_nz_who').GetName]. Они требуют от нас [Concept('concept_bureaucracy','бюрократии')], как и все уровни в категории «[concept_nationally_owned]».\\nМы выплачиваем #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! за пять лет: то, во что обошлось бы строительство этих уровней по цене строительства на момент нашего уведомления, без учёта параметра «$construction_cost_scaling$», плюс #v 15%#! процентов. Наши [concept_relations|l] ухудшаются на #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Никто не имеет к нам претензий.\\nДоговор, дающий её инвесторам [Concept('concept_foreign_investment_rights','права на зарубежные инвестиции')], прекращается целиком, вместе с остальными статьями. Расторжение каждого стоит нам ещё #R 5#! [Concept('concept_infamy','дурной славы')]."
  },
  "te_nationalization.3.c": {
   "en": "A third is fair, after all they have taken out.",
@@ -29722,6 +29730,14 @@
  "te_occ.4.a": {
   "en": "We govern ourselves again.",
   "ru": "Мы снова сами себе хозяева."
+ },
+ "te_occ.4.b": {
+  "en": "The government stays. Let them come and argue.",
+  "ru": "Правительство остаётся. Пусть приходят и спорят."
+ },
+ "te_occ.4.c": {
+  "en": "Bring back the old constitution.",
+  "ru": "Вернуть старую конституцию."
  },
  "te_occ.4.d_falls": {
   "en": "The last soldiers of the occupation have left our country. The government that was made under them has lost the only people who defended it. Its officials are being called collaborators to their faces, and several have resigned.",
@@ -30345,7 +30361,7 @@
  },
  "te_pa.160.d_reach_leads": {
   "en": "\\n\\n[concept_te_pa_reach_sheltered]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] leads a [concept_power_bloc] we are not in.",
-  "ru": "\\n\\n[concept_te_pa_reach_sheltered]: страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] возглавляет [Concept('concept_power_bloc','силовой блок')], в который мы не входим."
+  "ru": "\\n\\n[concept_te_pa_reach_sheltered]: страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] возглавляет [Concept('concept_power_bloc','блок государств')], в который мы не входим."
  },
  "te_pa.160.d_reach_outranks": {
   "en": "\\n\\n[concept_te_pa_reach_outranks]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] ranks above us.",
@@ -30361,11 +30377,11 @@
  },
  "te_pa.160.d_reach_sheltered": {
   "en": "\\n\\n[concept_te_pa_reach_sheltered]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] belongs to the [concept_power_bloc] of [SCOPE.sCountry('te_pa_rp_grantor').GetPowerBloc.GetLeader.GetName], which ranks with us or above us, and we are not in it.",
-  "ru": "\\n\\n[concept_te_pa_reach_sheltered]: страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] входит в [Concept('concept_power_bloc','силовой блок')] страны [SCOPE.sCountry('te_pa_rp_grantor').GetPowerBloc.GetLeader.GetName], равной нам по рангу или выше, а мы в него не входим."
+  "ru": "\\n\\n[concept_te_pa_reach_sheltered]: страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] входит в [Concept('concept_power_bloc','блок государств')] страны [SCOPE.sCountry('te_pa_rp_grantor').GetPowerBloc.GetLeader.GetName], равной нам по рангу или выше, а мы в него не входим."
  },
  "te_pa.160.d_reach_within": {
   "en": "\\n\\n[concept_te_pa_reach_within]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] ranks below us, no power bloc or great power shelters it, and we hold an [concept_interest] in its capital's region.",
-  "ru": "\\n\\n[concept_te_pa_reach_within]: страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] ниже нас по рангу, её не прикрывает ни силовой блок, ни великая держава, и у нас есть [Concept('concept_interest','интерес')] в регионе её столицы."
+  "ru": "\\n\\n[concept_te_pa_reach_within]: страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] ниже нас по рангу, её не прикрывает ни блок государств, ни великая держава, и у нас есть [Concept('concept_interest','интерес')] в регионе её столицы."
  },
  "te_pa.160.d_via": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to obtain investment rights in [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] so that it can open a concession in [SCOPE.sState('te_pa_mv_target').GetName]. [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] is a subject of [SCOPE.sCountry('te_pa_rp_grantor').GetName] and cannot sign the treaty itself: [SCOPE.sCountry('te_pa_rp_grantor').GetName] grants investment rights for it, and its grant covers [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]. When the company asked, we held no legal basis there for one: no investment rights treaty with [SCOPE.sCountry('te_pa_rp_grantor').GetName], no $corporate_concessions$ article naming the company, and neither [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] nor [SCOPE.sCountry('te_pa_rp_grantor').GetName] was our subject. If we take the petition up, we pledge to hold such a basis within [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] years.",
@@ -31085,35 +31101,35 @@
  },
  "te_pb_summit.2.d_ambassadors": {
   "en": "[SCOPE.sCountry('te_pb_summit_leader').GetName] convened a summit of our [concept_power_bloc] as a conference of ambassadors. For ten years every member's diplomats, ours included, coordinate their work with the others'. The delegations left on better terms with one another than they arrived.",
-  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','силового блока')] в форме конференции послов. В течение десяти лет дипломаты каждого члена, и наши в том числе, координируют свою работу с остальными. Делегации разъехались в лучших отношениях друг с другом, чем приехали."
+  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','блока государств')] в форме конференции послов. В течение десяти лет дипломаты каждого члена, и наши в том числе, координируют свою работу с остальными. Делегации разъехались в лучших отношениях друг с другом, чем приехали."
  },
  "te_pb_summit.2.d_congress": {
   "en": "[SCOPE.sCountry('te_pb_summit_leader').GetName] convened a summit of our [concept_power_bloc] as a congress of the movement that governs its members. The congress agreed a common program, and for ten years every member, ours included, will endorse the reforms in it.",
-  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','силового блока')] в форме съезда движения, правящего в его членах. Съезд принял общую программу, и в течение десяти лет каждый член, и наша страна в том числе, будет поддерживать содержащиеся в ней реформы."
+  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','блока государств')] в форме съезда движения, правящего в его членах. Съезд принял общую программу, и в течение десяти лет каждый член, и наша страна в том числе, будет поддерживать содержащиеся в ней реформы."
  },
  "te_pb_summit.2.d_council": {
   "en": "[SCOPE.sCountry('te_pb_summit_leader').GetName] convened a summit of our [concept_power_bloc] and called a council of the bloc's faith. The council set out a common teaching, which goes out in every member, ours included, for ten years.",
-  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','силового блока')] и собрала собор веры блока. Собор изложил общее учение, которое в течение десяти лет распространяется в каждом члене, и в нашей стране в том числе."
+  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','блока государств')] и собрала собор веры блока. Собор изложил общее учение, которое в течение десяти лет распространяется в каждом члене, и в нашей стране в том числе."
  },
  "te_pb_summit.2.d_culture": {
   "en": "[SCOPE.sCountry('te_pb_summit_leader').GetName] convened a summit of our [concept_power_bloc] as a congress of the letters and arts its members share. Its program of exhibitions and exchanges runs in every member, ours included, for ten years. The delegations left on better terms with one another than they arrived.",
-  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','силового блока')] в форме конгресса словесности и искусств, общих для его членов. Его программа выставок и обменов действует в течение десяти лет в каждом члене, и в нашей стране в том числе. Делегации разъехались в лучших отношениях друг с другом, чем приехали."
+  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','блока государств')] в форме конгресса словесности и искусств, общих для его членов. Его программа выставок и обменов действует в течение десяти лет в каждом члене, и в нашей стране в том числе. Делегации разъехались в лучших отношениях друг с другом, чем приехали."
  },
  "te_pb_summit.2.d_customs_members": {
   "en": "[SCOPE.sCountry('te_pb_summit_leader').GetName] convened a summit of our [concept_power_bloc] and had the members bring their tariffs and customs procedures into line. For ten years our customs houses follow the bloc's common code, as every member's do.",
-  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','силового блока')] и добилась от членов приведения пошлин и таможенных процедур к единому порядку. В течение десяти лет наши таможни следуют общему кодексу блока, как и таможни каждого члена."
+  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','блока государств')] и добилась от членов приведения пошлин и таможенных процедур к единому порядку. В течение десяти лет наши таможни следуют общему кодексу блока, как и таможни каждого члена."
  },
  "te_pb_summit.2.d_debt_conference": {
   "en": "[SCOPE.sCountry('te_pb_summit_leader').GetName] convened a summit of our [concept_power_bloc] as a conference on its members' debts. The members agreed to coordinate their borrowing, and for ten years every member, ours included, borrows a little more cheaply for it. The delegations left on better terms with one another than they arrived.",
-  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','силового блока')] в виде конференции по долгам его членов. Члены договорились согласовывать свои заимствования, и десять лет каждый член, включая нас, занимает чуть дешевле. Делегации разъехались в лучших отношениях друг с другом, чем приехали."
+  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','блока государств')] в виде конференции по долгам его членов. Члены договорились согласовывать свои заимствования, и десять лет каждый член, включая нас, занимает чуть дешевле. Делегации разъехались в лучших отношениях друг с другом, чем приехали."
  },
  "te_pb_summit.2.d_drills": {
   "en": "[SCOPE.sCountry('te_pb_summit_leader').GetName] convened a summit of our [concept_power_bloc] and put joint exercises first on its agenda. For ten years every member's army, ours included, will train beside the others under a common program. The delegations left on better terms with one another than they arrived.",
-  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','силового блока')] и поставила совместные учения первым пунктом повестки. В течение десяти лет армия каждого члена, и наша в том числе, будет обучаться бок о бок с остальными по общей программе. Делегации разъехались в лучших отношениях друг с другом, чем приехали."
+  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','блока государств')] и поставила совместные учения первым пунктом повестки. В течение десяти лет армия каждого члена, и наша в том числе, будет обучаться бок о бок с остальными по общей программе. Делегации разъехались в лучших отношениях друг с другом, чем приехали."
  },
  "te_pb_summit.2.d_science": {
   "en": "[SCOPE.sCountry('te_pb_summit_leader').GetName] convened a summit of our [concept_power_bloc] as a scientific congress. The congress set a common program of research, and for ten years every member's laboratories, ours included, work to it.",
-  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','силового блока')] в виде научного конгресса. Конгресс задал общую программу исследований, и десять лет лаборатории каждого члена, включая наши, работают по ней."
+  "ru": "Страна [SCOPE.sCountry('te_pb_summit_leader').GetName] созвала саммит нашего [Concept('concept_power_bloc','блока государств')] в виде научного конгресса. Конгресс задал общую программу исследований, и десять лет лаборатории каждого члена, включая наши, работают по ней."
  },
  "te_pb_summit.2.f": {
   "en": "From our delegation at the summit, to the government. The host set the agenda before we arrived, and the draft communiqué was on the table at the first session. We secured two changes of wording in the third paragraph and none of substance. Every delegation has signed. The text follows by the next courier, with our notes on what it commits us to and from what date.",
@@ -31267,6 +31283,14 @@
   "en": "The Suspension Lapses",
   "ru": "Приостановка истекает"
  },
+ "te_pop_event": {
+  "en": "Popup",
+  "ru": "Всплывающее окно"
+ },
+ "te_pop_event_tt": {
+  "en": "The event opens, and we choose an answer.",
+  "ru": "Событие открывается, и мы выбираем ответ."
+ },
  "te_prc.1.a": {
   "en": "Search the storerooms, and take the worst of them to court.",
   "ru": "Обыскать склады и отдать злостных нарушителей под суд."
@@ -31327,13 +31351,21 @@
   "en": "Give both envoys dinner and nothing else.",
   "ru": "Накормить обоих посланников ужином — и только."
  },
+ "te_px.1.c_colony_tt": {
+  "en": "We stay out of the war. We can still arm the rebels later through the $te_px_offer_action$ [concept_diplomatic_action].",
+  "ru": "Мы остаёмся в стороне от войны. Позже мы всё ещё сможем вооружить мятежников через [Concept('concept_diplomatic_action','дипломатическое действие')] «$te_px_offer_action$»."
+ },
  "te_px.1.c_tt": {
-  "en": "We stay out of the war. We can still send arms to either side later through the $te_px_arms_action$ [concept_diplomatic_action].",
-  "ru": "Мы остаёмся в стороне от войны. Позже мы всё ещё сможем поставлять оружие любой из сторон через [Concept('concept_diplomatic_action','дипломатическое действие')] «$te_px_arms_action$»."
+  "en": "We stay out of the war. We can still send arms to either side later through the $te_px_offer_action$ [concept_diplomatic_action].",
+  "ru": "Мы остаёмся в стороне от войны. Позже мы всё ещё сможем поставлять оружие любой из сторон через [Concept('concept_diplomatic_action','дипломатическое действие')] «$te_px_offer_action$»."
  },
  "te_px.1.d": {
   "en": "[SCOPE.sCountry('te_px_rebels').GetName] has risen against the government of [SCOPE.sCountry('te_px_origin').GetName], and the two are at war. Both sides have sent envoys to us. Each asks for weapons and money, and each says the other is already buying abroad. We can supply one of them without sending a single soldier, but there will be no hiding whose crates they are.",
   "ru": "Повстанцы, страна [SCOPE.sCountry('te_px_rebels').GetName], подняли восстание против правительства страны [SCOPE.sCountry('te_px_origin').GetName], и теперь обе стороны воюют. Обе прислали к нам посланников. Каждая просит оружие и деньги, и каждая утверждает, что другая уже закупается за границей. Мы можем снабдить одну из них, не послав ни одного солдата, но скрыть, чьи это ящики, не удастся."
+ },
+ "te_px.1.d_colony": {
+  "en": "The rebellion we armed has become a war. [SCOPE.sCountry('te_px_rebels').GetName] has declared its independence from [SCOPE.sCountry('te_px_origin').GetName], and the two are fighting. Both sides have sent envoys to us, and each asks for weapons and money. But the empire's soldiers have already found our crates in the hills, and its envoy does not expect much.",
+  "ru": "Мятеж, который мы вооружали, перерос в войну. Страна [SCOPE.sCountry('te_px_rebels').GetName] провозгласила независимость от страны [SCOPE.sCountry('te_px_origin').GetName], и теперь они воюют. Обе стороны прислали к нам посланников, и каждый просит оружие и деньги. Но солдаты империи уже нашли в холмах наши ящики, и её посланник мало на что надеется."
  },
  "te_px.1.f": {
   "en": "The two envoys had been given rooms at opposite ends of the same corridor, and the clerk who carried the papers between them kept a list of what each had asked for.\\n\\nThe government's envoy wanted rifle ammunition, boots and a loan. The envoy from [SCOPE.sCountry('te_px_rebels').GetName] wanted rifle ammunition, boots and a loan, and medical stores.\\n\\n\\\"Did you tell him that the other one asked for the same things?\\\" the head of section said.\\n\\n\\\"He asked me what the other one had asked for. I said I carried the papers and did not read them.\\\"\\n\\nThe head of section laid the two lists side by side and began to add up the cost of one of them.",
@@ -31396,12 +31428,100 @@
   "ru": "Правительство страны [SCOPE.sCountry('te_px_e').GetName] потребовало, чтобы мы прекратили вооружать страну [SCOPE.sCountry('te_px_c').GetName]. Требование выдвинуто публично, и другие державы ждут нашего ответа."
  },
  "te_px.3.f": {
-  "en": "The note from [SCOPE.sCountry('te_px_e').GetName] was one page long. The ambassador read it aloud, then handed it over.\\n\\n\\\"You will see that there is no date by which we expect an answer,\\\" the ambassador said.\\n\\n\\\"I noticed. What should I tell my government that means?\\\"\\n\\n\\\"That we expect one before the next shipment leaves.\\\"\\n\\n\\\"And if a shipment has already left?\\\"\\n\\n\\\"Then I would advise your government to call it back.\\\"\\n\\nThe official wrote down the last sentence as it was spoken, read it back, and asked whether it could be quoted. The ambassador said that it could.",
-  "ru": "Нота страны [SCOPE.sCountry('te_px_e').GetName] умещалась на одной странице. Посол зачитал её вслух и передал нам.\\n\\n«Вы увидите, что срок, к которому мы ждём ответа, не указан», — сказал посол.\\n\\n«Я заметил. Что это, по-вашему, мне следует передать правительству?»\\n\\n«Что мы ждём ответа прежде, чем отправится следующая партия».\\n\\n«А если партия уже отправилась?»\\n\\n«Тогда я посоветовал бы вашему правительству её отозвать».\\n\\nЧиновник записал последнюю фразу дословно, прочёл вслух и спросил, можно ли её цитировать. Посол ответил, что можно."
+  "en": "The ambassador of [SCOPE.sCountry('te_px_e').GetName], to the foreign ministry:\\n\\n\\\"I will read you the note, and then I will leave it with you. It is one page long. You will see that it gives no date by which we expect an answer. That is deliberate, because we do not wish to be thought to threaten anyone. But we know when your last shipment sailed, and we can guess when the next one will. If it leaves before you have answered, my government will take that as the answer. If one has already left, you can still call it back. You may quote every word of this.\\\"",
+  "ru": "Посол страны [SCOPE.sCountry('te_px_e').GetName] — министерству иностранных дел:\\n\\n«Я зачитаю вам ноту, а затем оставлю её вам. Она умещается на одной странице. Вы увидите, что в ней не указан срок, к которому мы ждём ответа. Это сделано намеренно: мы не желаем, чтобы нас сочли угрожающими кому-либо. Но мы знаем, когда отплыла ваша последняя партия, и догадываемся, когда отплывёт следующая. Если она уйдёт прежде, чем вы ответите, моё правительство сочтёт это ответом. Если партия уже отправилась, вы ещё можете её отозвать. Вы можете цитировать здесь каждое слово»."
  },
  "te_px.3.t": {
   "en": "Told to Stop",
   "ru": "Велено прекратить"
+ },
+ "te_px.4.a": {
+  "en": "Protest, and publish the list.",
+  "ru": "Заявить протест и опубликовать список."
+ },
+ "te_px.4.b": {
+  "en": "Tell them to stop.",
+  "ru": "Потребовать, чтобы они прекратили."
+ },
+ "te_px.4.b_tt": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] must answer in public. If it gives in, the arms stop and it loses some [concept_prestige]. If it refuses, our relations fall by 30 and we lose 3% [concept_prestige] for a year, but the rebels look like a foreign government's soldiers, and their movement's [Concept('concept_activism','Activism')] falls by #G 4%#!.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] должна будет ответить публично. Если она уступит, поставки оружия прекратятся, а она потеряет часть [Concept('concept_prestige','престижа')]. Если откажется, наши отношения ухудшатся на 30 и мы на год потеряем 3% [Concept('concept_prestige','престижа')], зато мятежники будут выглядеть солдатами иностранного правительства, и [Concept('concept_activism','активизм')] их движения снизится на #G 4%#!."
+ },
+ "te_px.4.c": {
+  "en": "Close the roads they come by.",
+  "ru": "Перекрыть дороги, по которым идёт оружие."
+ },
+ "te_px.4.c_tt": {
+  "en": "For a year, only [GetPlayer.MakeScope.ScriptValue('te_px_hunted_factor')|%0] of the arms sent to rebels in our country arrive, whoever sends them. The patrols cost us #R £[GetPlayer.MakeScope.ScriptValue('te_px_hunt_monthly')|K]#! a month while there is a rebellion.",
+  "ru": "В течение года до мятежников в нашей стране будет доходить лишь [GetPlayer.MakeScope.ScriptValue('te_px_hunted_factor')|%0] присланного оружия, кто бы его ни присылал. Пока идёт мятеж, патрули обходятся нам в #R £[GetPlayer.MakeScope.ScriptValue('te_px_hunt_monthly')|K]#! в месяц."
+ },
+ "te_px.4.d": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is arming the rebels in [SCOPE.sState('te_px_rb_seat').GetName]. Our soldiers have found crates with its makers' marks in two camps, and the rebels there were paid in its money. Its government does not deny it. The army asks what we mean to do.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] вооружает мятежников в области [SCOPE.sState('te_px_rb_seat').GetName]. Наши солдаты нашли в двух лагерях ящики с клеймами её производителей, а здешним мятежникам платили её деньгами. Её правительство этого не отрицает. Армия спрашивает, что мы намерены делать."
+ },
+ "te_px.4.f": {
+  "en": "To the government, from the commander in [SCOPE.sState('te_px_rb_seat').GetName]. I enclose a list of what we took from the second camp. Forty rifles, new, still in the packing grease. Eleven boxes of cartridges. Boots in three sizes. A ledger with a column for names and a column for sums paid, the last entry eight days old. The prisoners say that the next delivery was expected this month, and they do not know the route. I ask for enough men to watch the roads, or for the deliveries to be stopped where they start.",
+  "ru": "Правительству от командующего в области [SCOPE.sState('te_px_rb_seat').GetName]. Прилагаю список того, что мы взяли во втором лагере. Сорок новых винтовок, ещё в заводской смазке. Одиннадцать ящиков патронов. Сапоги трёх размеров. Книга учёта с графой для имён и графой для выплаченных сумм, последняя запись — восьмидневной давности. Пленные говорят, что следующую поставку ждали в этом месяце, а маршрута они не знают. Прошу дать достаточно людей, чтобы следить за дорогами, или пресечь поставки там, откуда они начинаются."
+ },
+ "te_px.4.t": {
+  "en": "Crates in the Hills",
+  "ru": "Ящики в холмах"
+ },
+ "te_px.5.a": {
+  "en": "Stop the deliveries.",
+  "ru": "Прекратить поставки."
+ },
+ "te_px.5.a_tt": {
+  "en": "We stop arming the rebels in [SCOPE.sCountry('te_px_rb_t').GetName] and can arm nobody for a year.",
+  "ru": "Мы прекращаем вооружать мятежников в стране [SCOPE.sCountry('te_px_rb_t').GetName] и год не сможем никого вооружать."
+ },
+ "te_px.5.b": {
+  "en": "The people there have a right to defend themselves.",
+  "ru": "Тамошние люди вправе защищать себя."
+ },
+ "te_px.5.b_tt": {
+  "en": "The arms go on. The rebels look like our soldiers, and their movement's [Concept('concept_activism','Activism')] falls by #R 4%#!.",
+  "ru": "Поставки продолжаются. Мятежники выглядят нашими солдатами, и [Concept('concept_activism','активизм')] их движения снижается на #R 4%#!."
+ },
+ "te_px.5.d": {
+  "en": "The government of [SCOPE.sCountry('te_px_rb_t').GetName] has demanded that we stop arming its rebels. It has made the demand in public and shown the newspapers what it found.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_px_rb_t').GetName] потребовало, чтобы мы прекратили вооружать его мятежников. Требование выдвинуто публично, а найденное показано газетам."
+ },
+ "te_px.5.f": {
+  "en": "Remarks heard in the ministries, on the morning after the demand:\\n\\n\\\"Thirty-nine rifles, still in their grease. They photographed the numbers on every one of them.\\\"\\n\\n\\\"My brother works at the port. He says the next crates are packed, and nobody has told him whether to load them.\\\"\\n\\n\\\"If we stop now, what do we say to the people in the hills? They were counting on us for the winter.\\\"\\n\\n\\\"I would like to know who thought that nobody would read the makers' marks.\\\"",
+  "ru": "Реплики, услышанные в министерствах наутро после требования:\\n\\n«Тридцать девять винтовок, ещё в смазке. Они сфотографировали номера на каждой».\\n\\n«Мой брат работает в порту. Говорит, следующие ящики упакованы, а грузить их или нет, ему никто не сказал».\\n\\n«Если мы сейчас остановимся, что мы скажем людям в холмах? Они рассчитывали на нас зимой».\\n\\n«Хотел бы я знать, кто решил, что клейма производителей никто не прочтёт»."
+ },
+ "te_px.5.t": {
+  "en": "A Demand About the Rebels",
+  "ru": "Требование о мятежниках"
+ },
+ "te_px.6.a": {
+  "en": "Take them. We can settle up when we have won.",
+  "ru": "Взять. Рассчитаемся, когда победим."
+ },
+ "te_px.6.a_tt": {
+  "en": "Our army fights with Foreign Arms, and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [SCOPE.sCountry('te_px_backer').GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "ru": "Наша армия сражается с модификатором «Иностранное оружие», а наша [concept_treasury|l] каждый месяц получает деньги. Оружие и деньги будут поступать, пока идёт наша война, и мы можем отослать их обратно в любое время. Если по окончании войны мы останемся независимы от врага, наши отношения со страной [SCOPE.sCountry('te_px_backer').GetName] улучшатся, а после [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] мес. поставок мы будем иметь перед ней [concept_obligation|l]."
+ },
+ "te_px.6.b": {
+  "en": "We will win this with what we have.",
+  "ru": "Мы победим тем, что у нас есть."
+ },
+ "te_px.6.b_tt": {
+  "en": "We refuse the arms, and owe nothing. No other country offers us arms of its own accord for a year.",
+  "ru": "Мы отказываемся от оружия и никому ничего не должны. В течение года ни одна другая страна не предложит нам оружие по собственной воле."
+ },
+ "te_px.6.d": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has offered to arm us. It would send weapons and money for as long as this war lasts, and it does not hide that it expects to be remembered for it. Its envoy is waiting for our answer.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] предлагает вооружить нас. Она будет присылать оружие и деньги, пока идёт эта война, и не скрывает, что ждёт, что этого не забудут. Её посланник ждёт нашего ответа."
+ },
+ "te_px.6.f": {
+  "en": "Annex to the offer. Rifles, 12,000, with bayonets. Cartridges, 4 million. Field guns, 24, with teams for half of them. Boots, 20,000 pairs, sizes to be agreed. A first payment on acceptance, and one on the first of each month. Delivery at a port of your choosing, within five weeks.\\n\\nPrice: none stated.\\n\\nThe last line has been underlined twice in pencil, and somebody at the ministry has written beside it: ask what they want.",
+  "ru": "Приложение к предложению. Винтовки, 12 000, со штыками. Патроны, 4 млн. Полевые орудия, 24, с упряжками для половины из них. Сапоги, 20 000 пар, размеры по согласованию. Первый платёж при согласии и по платежу первого числа каждого месяца. Доставка в порт по вашему выбору в течение пяти недель.\\n\\nЦена: не указана.\\n\\nПоследняя строка дважды подчёркнута карандашом, и кто-то в министерстве приписал рядом: спросить, чего они хотят."
+ },
+ "te_px.6.t": {
+  "en": "An Offer of Arms",
+  "ru": "Предложение оружия"
  },
  "te_reb.1.a": {
   "en": "Hold the towns and wait.",
@@ -31654,6 +31774,18 @@
  "te_reb.8.t": {
   "en": "It Is Over",
   "ru": "Всё кончено"
+ },
+ "te_reb_fc_event_columns": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!.",
+  "ru": "Через два года мы ожидаем показатель «[concept_te_reb_ground]» около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#! и [Concept('concept_activism','активизм')] около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!."
+ },
+ "te_reb_fc_event_hold": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!.",
+  "ru": "Через два года мы ожидаем показатель «[concept_te_reb_ground]» около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#! и [Concept('concept_activism','активизм')] около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!."
+ },
+ "te_reb_fc_event_relief": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!.",
+  "ru": "Через два года мы ожидаем показатель «[concept_te_reb_ground]» около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#! и [Concept('concept_activism','активизм')] около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!."
  },
  "te_schooling_events.1.a": {
   "en": "The state will pay for those who can do the work.",
@@ -32189,7 +32321,7 @@
  },
  "te_union.2.d_left_bloc": {
   "en": "We are no longer in the power bloc of [ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetName], and its common currency went with our membership. Our money is our own again from today, and its exchange rate has fallen at once to where it would have floated. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
-  "ru": "Мы больше не входим в силовой блок страны [ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetName], и её общая валюта ушла вместе с нашим членством. С сегодняшнего дня наши деньги снова принадлежат нам, а их обменный курс сразу упал до уровня, на котором держался бы при плавающем курсе. Кредиторы, державшие наш долг в прежней валюте, получат платёж в новой и снизили нам за это оценку."
+  "ru": "Мы больше не входим в блок государств страны [ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetName], и её общая валюта ушла вместе с нашим членством. С сегодняшнего дня наши деньги снова принадлежат нам, а их обменный курс сразу упал до уровня, на котором держался бы при плавающем курсе. Кредиторы, державшие наш долг в прежней валюте, получат платёж в новой и снизили нам за это оценку."
  },
  "te_union.2.f": {
   "en": "Notice to depositors, posted at the counters this morning. Accounts held in the common currency are converted today into our own, at the rate printed below. Whatever you hold in the common currency outside this bank can be exchanged here until the end of the month and not after. Foreign bills falling due are payable in the currency they name. Tomorrow's rate will be posted when the exchange opens.",
@@ -35929,7 +36061,7 @@
  },
  "world_war_events.3.d": {
   "en": "[SCOPE.sCountry('crisis_aggressor').GetName] has opened a diplomatic play against [SCOPE.sCountry('crisis_victim').GetName], a smaller country that shares our power bloc or that we are bound by treaty to defend, and is pressing it for concessions. [SCOPE.sCountry('crisis_victim').GetName]'s envoys have asked us what our commitments are worth. We must decide whether to stand by it, and how openly.",
-  "ru": "Страна [SCOPE.sCountry('crisis_aggressor').GetName] начала дипломатическую игру против страны [SCOPE.sCountry('crisis_victim').GetName], меньшей страны, которая входит в наш силовой блок или которую мы обязаны защищать по договору, и добивается от неё уступок. Посланники страны [SCOPE.sCountry('crisis_victim').GetName] спросили нас, чего стоят наши обязательства. Нам нужно решить, поддержим ли мы её и насколько открыто."
+  "ru": "Страна [SCOPE.sCountry('crisis_aggressor').GetName] начала дипломатическую игру против страны [SCOPE.sCountry('crisis_victim').GetName], меньшей страны, которая входит в наш блок государств или которую мы обязаны защищать по договору, и добивается от неё уступок. Посланники страны [SCOPE.sCountry('crisis_victim').GetName] спросили нас, чего стоят наши обязательства. Нам нужно решить, поддержим ли мы её и насколько открыто."
  },
  "world_war_events.3.f": {
   "en": "\\\"Ambassador, the government has read your note. It wants to hear from you what [SCOPE.sCountry('crisis_victim').GetName] needs from us.\\\"\\n\\n\\\"A public statement that you will stand with us if it comes to war. Nothing less will make them stop. Private assurances have been given before, and in [SCOPE.sCountry('crisis_aggressor').GetName] they were read as permission.\\\"\\n\\n\\\"A public statement commits us before we know how far they mean to go.\\\"\\n\\n\\\"That is why it works. If you keep your choices open, so will they, and it is our border they will cross while you decide.\\\"\\n\\n\\\"Then I will be plain about what I can do. I will put what you have said to the government tonight, with my own advice that it answer you within the week, and I will send for you as soon as there is a reply.\\\"",

@@ -1,7 +1,7 @@
-# Empires, spies, rockets and expected living standards
+# Empires, spies, rockets, expected living standards, air wings and rebellions
 
-Where four of the main mod's systems start in 1946. The script is `common/scripted_effects/te_late_start_systems.txt`,
-sent from `common/on_actions/zz_te_late_start_on_actions.txt`. Played since the seventh test game.
+Where six of the main mod's systems start in 1946. The script is `common/scripted_effects/te_late_start_systems.txt`,
+sent from `common/on_actions/zz_te_late_start_on_actions.txt`. The first four have been played since the seventh test game.
 
 An entry opens some days into the game, so what belongs to an entry waits for the first monthly pulse that finds it,
 and a variable on the country keeps it to once.
@@ -150,6 +150,54 @@ merge to the last switch, with Slovenes in the merge or not:
 | Both federal laws gone in 1950 and a third level | 24 to 27 |
 | Devolved Administration instead of Federal System | 48 to 55 |
 
+## Air wings
+
+Every Air Base has a wing that is already formed (`data/air_wings.csv`, written by `build_people.py` into
+`te_late_start_air_wings.txt`). It runs as the campaign opens and only with the main mod's air war on. One wing stands for
+5,000 people, the scale of a battalion in `data/forces/`, or about a hundred fighters or forty heavy bombers. As there, the
+strength is what a country was coming down to by the end of 1946, not what the war had left standing on the first day.
+
+| Country | Wings | Bombing | Basis |
+|---|---|---|---|
+| Soviet Union | 40 | 40% | Three air armies of Long-Range Aviation [11], and air defense, which had 3,200 fighters at the end of the war [12] |
+| United States | 30 | 55% | 52 groups in August 1946, down from 109 at Christmas and 218 before [13]. Strategic Air Command had nine groups of heavy bombers [14] |
+| Britain | 18 | 50% | Estimate: Bomber Command and Fighter Command about even |
+| France | 6 | 20% | Estimate |
+| Sweden | 4 | 25% | Over 800 aircraft in 1945 [15]. How they count is an estimate |
+| Switzerland | 3 | none | Estimate |
+| Australia, Canada, Czechoslovakia, Italy | 2 each | 50%, 25%, 25%, none | Estimates |
+| Belgium, Finland, Netherlands | 1 each | none | Estimates. The treaty of 1947 left Finland 60 aircraft and no bombers [16] |
+
+- **Only countries with Bombing Aircraft have them**, since an Air Base needs it. China, Turkey, Spain, Poland, Yugoslavia,
+  Argentina and Brazil had air forces too, but lack the technology here. The German zones, Austria and Japan have it and get none.
+- **Everybody starts on propellers.** The United States and Britain have Jet Engine Technology, so their wings rearm over the first two years.
+- **The split of missions holds for a player.** An AI country goes over to the main mod's 35% bombers within months.
+- **The aircraft in the armies stay.** Those are close support, which takes no part in the air war. So some airmen count twice.
+- **The aircraft factories weren't resized.** The wings use about 500 aeroplanes a week, against about 6,500 for the armies.
+
+## Rebellions
+
+The main mod's Rebellions begin where a movement grows angry enough. Three were being fought already on January 1, 1946, and no
+event of this start tells them, so in February `te_late_start_rebellions_begin` starts them.
+
+| Where | Movement | Ground Held | Basis |
+|---|---|---|---|
+| Eastern Galicia, Soviet Union | Ukrainians | 35 | The Insurgent Army was down to 5,000 to 10,000 fighters in 1946 [17] |
+| Lithuania, Soviet Union | Lithuanians | 35 | An estimated 30,000 armed people in the forests at the end of 1945 [18] |
+| Lesser Poland, Poland | Poles against their government | 25 | What was left of the Home Army, in what many historians call close to a civil war [19] |
+
+Ground Held is an estimate throughout. Each movement also gets activism (30%, 30% and 24%, wearing off by 3% a year). That alone
+didn't hold them: a new movement's activism climbs slowly, and in the test game of December 30, 2026 all three went home in July 1946,
+after six months under 40%. That count now starts at -24 for the two Soviet ones and -12 for Poland's (`te_reb_calm`), so low activism
+ends them after 30 and 18 months at the earliest. The army can beat them sooner, from about March 1947 in Poland and autumn 1947 in the
+Soviet Union.
+
+Left out as too small for a state to hold: Latvia and Estonia, Romania, the Križari in Yugoslavia and the maquis in Spain.
+
+**Land whose war the events tell** has a rest from the main mod's rebellions (`te_late_start_told_by_events`), so that nothing is
+told twice: Greece to 1951, Palestine and Luzon to 1949, Hyderabad to 1950, Tenasserim to 1951, Malaya and Kenya to 1961 and
+Algeria to 1963. Kashmir is fought between two countries, which Rebellions doesn't touch.
+
 ## Sources
 
 1. Wikipedia, Elizabeth Bentley: https://en.wikipedia.org/wiki/Elizabeth_Bentley
@@ -162,3 +210,12 @@ merge to the last switch, with Slovenes in the merge or not:
 8. Wikipedia, German influence on Soviet rocketry: https://en.wikipedia.org/wiki/German_influence_on_Soviet_rocketry
 9. Incomes: Maddison Project Database 2020: https://github.com/owid/owid-datasets/tree/master/datasets/Maddison%20Project%20Database%202020%20(Bolt%20and%20van%20Zanden%20(2020))
 10. Hawaii's vote of 1940, two in three for statehood: Densho Encyclopedia, https://encyclopedia.densho.org/Hawai'i%20statehood/
+11. Wikipedia, Soviet Long Range Aviation: https://en.wikipedia.org/wiki/Soviet_Long_Range_Aviation
+12. Russian Wikipedia, Войска ПВО СССР: https://ru.wikipedia.org/wiki/Войска_ПВО_СССР
+13. The Army Air Forces in World War II, volume VII, chapter 17: https://www.ibiblio.org/hyperwar/AAF/VII/AAF-VII-17.html
+14. The Development of Strategic Air Command, 1946-1986: https://www.generalstaff.org/WW3/Docs/AIR/SAC_40th/SAC_40th_History.htm
+15. Wikipedia, Swedish Air Force: https://en.wikipedia.org/wiki/Swedish_Air_Force
+16. Wikipedia, Finnish Air Force: https://en.wikipedia.org/wiki/Finnish_Air_Force
+17. Wikipedia, Ukrainian Insurgent Army: https://en.wikipedia.org/wiki/Ukrainian_Insurgent_Army
+18. Wikipedia, Lithuanian partisans: https://en.wikipedia.org/wiki/Lithuanian_partisans
+19. Wikipedia, Anti-communist resistance in Poland: https://en.wikipedia.org/wiki/Anti-communist_resistance_in_Poland_(1944%E2%80%931953)

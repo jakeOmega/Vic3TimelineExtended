@@ -47,7 +47,8 @@ def entries(path, names):
 
 VALUES = entries("common/script_values/extra_script_values.txt", [
     "te_region_arable_land_added", "te_region_arable_land_total", "te_region_arable_land_base",
-    "te_region_arable_land_parts", "te_state_arable_land_added", "state_arable_land_add_script_value",
+    "te_region_arable_land_parts", "te_state_arable_land_added", "te_state_arable_land_wanted",
+    "state_arable_land_add_script_value",
     "te_arable_land_due_value", "te_arable_land_removal_slack", "arable_land_base"])
 EVENTS = entries("events/minor_events.txt", ["minor_events_timelineextended.1", "minor_events_timelineextended.11"])
 IMMEDIATE = {name: dict((k, v) for k, _, v in body)["immediate"] for name, body in EVENTS.items()}

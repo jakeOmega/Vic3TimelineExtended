@@ -32,8 +32,8 @@
   "de": "Luftstützpunkt"
  },
  "building_air_base_desc": {
-  "en": "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength.",
-  "de": "Startbahnen, Hangars und Unterkünfte für die Besatzungen, die unsere Angriffe fliegen, und für die Leute, die ihre Flugzeuge in der Luft halten. Jede besetzte Stufe versorgt #v 5#! Flugzeugbataillone in einer [concept_te_aw_campaign]. Flugzeuge ohne Stützpunkt greifen mit halber Stärke an."
+  "en": "Runways, hangars and workshops for our [concept_te_aw_wing]. Each level forms one wing in three months, and keeps it supplied with aircraft, fuel and ammunition. Bombers fly from the states that have one, so a base near an enemy reaches more of its states.",
+  "de": "Startbahnen, Hangars und Werkstätten für unsere [concept_te_aw_wing]. Jede Stufe stellt in drei Monaten ein Geschwader auf und versorgt es mit Flugzeugen, Treibstoff und Munition. Bomber starten aus den Staaten, die einen solchen Stützpunkt haben, sodass ein Stützpunkt nahe einem Feind mehr seiner Staaten erreicht."
  },
  "building_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
@@ -634,6 +634,14 @@
  "building_galician_boryslaw_oil_field": {
   "en": "Galician Borysław Oil Field",
   "de": "Galizisches Ölfeld Borysław"
+ },
+ "building_garrison": {
+  "en": "Garrison",
+  "de": "Garnison"
+ },
+ "building_garrison_desc": {
+  "en": "Soldiers quartered among people who do not want us there. We pay their wages and supply their weapons, food and clothes, and most of them are hired in the state itself.\\n\\nEach level holds #v 1,000#! soldiers and officers. A [concept_te_reb_garrison] makes a [concept_te_rebellion] less likely, and helps the army reach the rebels if one begins.",
+  "de": "Soldaten, die unter Menschen einquartiert sind, die uns dort nicht haben wollen. Wir zahlen ihren Sold und stellen Waffen, Verpflegung und Kleidung, und die meisten werden im Staat selbst angeworben.\\n\\nJede Stufe umfasst #v 1.000#! Soldaten und Offiziere. Eine [concept_te_reb_garrison] macht eine [concept_te_rebellion] weniger wahrscheinlich und hilft der Armee, die Rebellen zu erreichen, falls eine beginnt."
  },
  "building_gavrilovic_petrinja_meatworks": {
   "en": "Gavrilović Petrinja Meatworks",

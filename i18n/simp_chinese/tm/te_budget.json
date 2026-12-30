@@ -191,6 +191,14 @@
   "en": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
   "zh": "政府行政机构的成本中没有被任何机构分走的部分：闲置产能，以及机构之外使用的行政力。"
  },
+ "te_budget_chart_air_bases": {
+  "en": "Air Bases",
+  "zh": "空军基地"
+ },
+ "te_budget_chart_air_bases_tt": {
+  "en": "The wages and goods of Air Bases, which form and keep the air wings of the strategic air war.",
+  "zh": "空军基地的工资与商品。空军基地组建并维持战略空战中的航空联队。"
+ },
  "te_budget_chart_army": {
   "en": "Army",
   "zh": "陆军"
@@ -240,16 +248,16 @@
   "zh": "收入和支出总额不含投资池划转。占比只计正数金额：退款会带着符号和零占比留在列表中，因此展开某一组不会改变总数，成本与退款相互抵消的组也仍可展开。其他收入和其他支出把所列各行与预算总额对齐，包括临时流量和未分类项目。"
  },
  "te_budget_chart_how_civil": {
-  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program: its weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
-  "zh": "大学、港口和其他民用建筑归入其他民用建筑，太空计划除外：其每周运营赤字、工资和发射能力，作为太空竞赛的一部分列入计划成本，上限为扣除行政后民用总额所余的数额。建造商品不含为私人建设提供资金的投资池划转。"
+  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program and Air Bases. The Space Program's weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, and that of Air Bases under Military. Both are capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
+  "zh": "大学、港口和其他民用建筑归入其他民用建筑，太空计划和空军基地除外。太空计划的每周运营赤字、工资和发射能力，作为太空竞赛的一部分列入计划成本，空军基地的则列入军事。两者的上限均为扣除行政后民用总额所余的数额。建造商品不含为私人建设提供资金的投资池划转。"
  },
  "te_budget_chart_how_journal": {
   "en": "Banking, Covert Actions, Cultural Hegemony, the United Nations and other systems have rows of their own, each listing the sources applied now, with their multipliers and any decay. Their amounts are taken out of Additional Expenses or Income once, and only the unattributed remainder stays there. One-time treasury payments and costs in other resources are outside the weekly budget.",
   "zh": "银行业、秘密行动、文化霸权、联合国和其他系统各有自己的行，每行列出当前生效的来源及其乘数和衰减。它们的金额只从额外支出或收入中扣除一次，只有无法归属的余额留在原处。一次性国库支付和其他资源的成本不属于每周预算。"
  },
  "te_budget_chart_how_military": {
-  "en": "Military includes army and navy wages, goods, slave upkeep, warship construction and warship maintenance; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration are already in the branch forecast and are not added again. Navy also includes warship construction and maintenance. Weekly operating balances can differ from wage forecasts, and Other Military Costs reconciles the difference.",
-  "zh": "军事包括陆军和海军的工资、商品、奴隶维护费、战舰建造和战舰维护；航运涵盖补给船和港口连接。各军种的工资等于其预测总额减去其商品。物资与支援等于其商品，加上后勤中心和海防要塞的全部运营赤字，即它们的工资、商品和奴隶维护费之和。兵营、征兵和海军部门已包含在军种预测中，不会重复计入。海军还包括战舰建造和维护。每周运营收支可能与工资预测不同，其他军事成本用来补上这一差额。"
+  "en": "Military includes army and navy wages, goods, slave upkeep, warship construction and warship maintenance, and Air Bases, whose weekly operating deficit is their wages and goods; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration are already in the branch forecast and are not added again. Navy also includes warship construction and maintenance. Weekly operating balances can differ from wage forecasts, and Other Military Costs reconciles the difference.",
+  "zh": "军事包括陆军和海军的工资、商品、奴隶维护费、战舰建造和战舰维护，以及空军基地，其每周运营赤字即工资和商品；航运涵盖补给船和港口连接。各军种的工资等于其预测总额减去其商品。物资与支援等于其商品，加上后勤中心和海防要塞的全部运营赤字，即它们的工资、商品和奴隶维护费之和。兵营、征兵和海军部门已包含在军种预测中，不会重复计入。海军还包括战舰建造和维护。每周运营收支可能与工资预测不同，其他军事成本用来补上这一差额。"
  },
  "te_budget_chart_how_sub_admin": {
   "en": "Administration",
@@ -286,10 +294,6 @@
  "te_budget_chart_institution_home_affairs_tt": {
   "en": "#b $institution_home_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
   "zh": "#b $institution_home_affairs$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D]。"
- },
- "te_budget_chart_institution_migration_controls_tt": {
-  "en": "#b $institution_migration_controls$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_migration_controls')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_migration_controls')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "zh": "#b $institution_migration_controls$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_migration_controls')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_migration_controls')|D]。"
  },
  "te_budget_chart_institution_ministry_of_commerce_tt": {
   "en": "#b $institution_ministry_of_commerce$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
@@ -388,8 +392,8 @@
   "zh": "其他军事成本"
  },
  "te_budget_chart_military_adjustment_tt": {
-  "en": "The difference between the military total and its army and navy parts, from weekly balances that differ from wage forecasts.",
-  "zh": "军事总额与其陆军、海军部分之差，源自与工资预测不同的每周收支。"
+  "en": "The difference between the military total and its army, navy and air base parts, from weekly balances that differ from wage forecasts.",
+  "zh": "军事总额与其陆军、海军和空军基地部分之差，源自与工资预测不同的每周收支。"
  },
  "te_budget_chart_navy": {
   "en": "Navy",

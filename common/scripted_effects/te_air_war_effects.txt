@@ -2120,6 +2120,8 @@ te_aw_ai_choose = {
 				is_losing_war_against = { ENEMY = scope:te_aw_e }
 				has_law = law_type:law_total_war
 			}
+			# Bombed itself, it keeps interceptors at home (the Soviet Union had 0.03, test game, 2026-12-30).
+			te_aw_raid_on_us <= 0
 			gold_reserves > te_aw_ai_reserve
 		}
 		set_local_variable = { name = te_aw_all value = 100 }

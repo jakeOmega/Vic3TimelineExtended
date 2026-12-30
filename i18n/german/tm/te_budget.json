@@ -191,6 +191,14 @@
   "en": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
   "de": "Kosten der Regierungsverwaltung, die keine Institution übernimmt: ungenutzte Kapazität und außerhalb von Institutionen verbrauchte Bürokratie."
  },
+ "te_budget_chart_air_bases": {
+  "en": "Air Bases",
+  "de": "Luftstützpunkte"
+ },
+ "te_budget_chart_air_bases_tt": {
+  "en": "The wages and goods of Air Bases, which form and keep the air wings of the strategic air war.",
+  "de": "Die Löhne und Waren der Luftstützpunkte, die die Luftgeschwader des strategischen Luftkriegs aufstellen und unterhalten."
+ },
  "te_budget_chart_army": {
   "en": "Army",
   "de": "Armee"
@@ -240,16 +248,16 @@
   "de": "Die Summen von Einnahmen und Ausgaben lassen die Investitionsfonds-Übertragung außen vor. Ein Anteil zählt nur positive Beträge: Eine Erstattung bleibt mit ihrem Vorzeichen und einem Anteil von null in der Liste, sodass das Aufklappen einer Gruppe das Ganze nie verändert und eine Gruppe, deren Kosten und Erstattungen sich aufheben, trotzdem aufgeklappt werden kann. Übrige Einnahmen und Übrige Ausgaben gleichen die aufgeführten Zeilen mit den Summen des Etats ab, einschließlich befristeter Flüsse und nicht kategorisierter Posten."
  },
  "te_budget_chart_how_civil": {
-  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program: its weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
-  "de": "Universitäten, Häfen und andere Zivilgebäude bleiben unter Übrige Zivilgebäude, mit Ausnahme des Raumfahrtprogramms: Sein wöchentliches Betriebsdefizit aus Gehältern und Startkapazität erscheint unter Programmkosten als Teil des Wettlaufs ins All, begrenzt auf das, was die zivile Summe nach der Verwaltung enthält. Bauwaren schließt die Investitionsfonds-Übertragung aus, die den Privatbau finanziert."
+  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program and Air Bases. The Space Program's weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, and that of Air Bases under Military. Both are capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
+  "de": "Universitäten, Häfen und andere Zivilgebäude bleiben unter Übrige Zivilgebäude, mit Ausnahme des Raumfahrtprogramms und der Luftstützpunkte. Das wöchentliche Betriebsdefizit des Raumfahrtprogramms aus Gehältern und Startkapazität erscheint unter Programmkosten als Teil des Wettlaufs ins All, das der Luftstützpunkte unter Militär. Beide sind auf das begrenzt, was die zivile Summe nach der Verwaltung enthält. Bauwaren schließt die Investitionsfonds-Übertragung aus, die den Privatbau finanziert."
  },
  "te_budget_chart_how_journal": {
   "en": "Banking, Covert Actions, Cultural Hegemony, the United Nations and other systems have rows of their own, each listing the sources applied now, with their multipliers and any decay. Their amounts are taken out of Additional Expenses or Income once, and only the unattributed remainder stays there. One-time treasury payments and costs in other resources are outside the weekly budget.",
   "de": "Bankwesen, Verdeckte Aktionen, Kulturelle Hegemonie, die Vereinten Nationen und weitere Systeme haben eigene Zeilen, die jeweils die derzeit angewandten Quellen mit ihren Multiplikatoren und einem etwaigen Abklingen auflisten. Ihre Beträge werden einmal aus den Zusätzlichen Ausgaben oder dem Zusätzlichen Einkommen herausgenommen, und nur der nicht zugeordnete Rest bleibt dort. Einmalige Zahlungen aus der Landeskasse und Kosten in anderen Ressourcen liegen außerhalb des wöchentlichen Etats."
  },
  "te_budget_chart_how_military": {
-  "en": "Military includes army and navy wages, goods, slave upkeep, warship construction and warship maintenance; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration are already in the branch forecast and are not added again. Navy also includes warship construction and maintenance. Weekly operating balances can differ from wage forecasts, and Other Military Costs reconciles the difference.",
-  "de": "Das Militär umfasst die Gehälter, Waren und den Sklavenunterhalt von Armee und Marine sowie Kriegsschiffbau und -unterhalt; Schifffahrt deckt Versorgungsschiffe und Hafenverbindungen ab. Die Gehälter jeder Teilstreitkraft ergeben sich aus ihrer prognostizierten Summe abzüglich ihrer Waren. Material und Unterstützung ist ihre Warenzufuhr plus das gesamte Betriebsdefizit von Logistikzentren und Marinebefestigungen, also deren Gehälter, Waren und Sklavenunterhalt zusammen. Kasernen, Einberufung und Marineverwaltung sind bereits in der Prognose der Teilstreitkraft enthalten und werden nicht erneut hinzugerechnet. Die Marine umfasst außerdem Kriegsschiffbau und -unterhalt. Die wöchentlichen Betriebssalden können von den Gehaltsprognosen abweichen; Übrige Militärkosten gleichen die Differenz aus."
+  "en": "Military includes army and navy wages, goods, slave upkeep, warship construction and warship maintenance, and Air Bases, whose weekly operating deficit is their wages and goods; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration are already in the branch forecast and are not added again. Navy also includes warship construction and maintenance. Weekly operating balances can differ from wage forecasts, and Other Military Costs reconciles the difference.",
+  "de": "Das Militär umfasst die Gehälter, Waren und den Sklavenunterhalt von Armee und Marine, Kriegsschiffbau und -unterhalt sowie Luftstützpunkte, deren wöchentliches Betriebsdefizit aus ihren Gehältern und Waren besteht; Schifffahrt deckt Versorgungsschiffe und Hafenverbindungen ab. Die Gehälter jeder Teilstreitkraft ergeben sich aus ihrer prognostizierten Summe abzüglich ihrer Waren. Material und Unterstützung ist ihre Warenzufuhr plus das gesamte Betriebsdefizit von Logistikzentren und Marinebefestigungen, also deren Gehälter, Waren und Sklavenunterhalt zusammen. Kasernen, Einberufung und Marineverwaltung sind bereits in der Prognose der Teilstreitkraft enthalten und werden nicht erneut hinzugerechnet. Die Marine umfasst außerdem Kriegsschiffbau und -unterhalt. Die wöchentlichen Betriebssalden können von den Gehaltsprognosen abweichen; Übrige Militärkosten gleichen die Differenz aus."
  },
  "te_budget_chart_how_sub_admin": {
   "en": "Administration",
@@ -286,10 +294,6 @@
  "te_budget_chart_institution_home_affairs_tt": {
   "en": "#b $institution_home_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
   "de": "#b $institution_home_affairs$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
- },
- "te_budget_chart_institution_migration_controls_tt": {
-  "en": "#b $institution_migration_controls$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_migration_controls')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_migration_controls')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_migration_controls$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_migration_controls')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_migration_controls')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_commerce_tt": {
   "en": "#b $institution_ministry_of_commerce$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
@@ -388,8 +392,8 @@
   "de": "Übrige Militärkosten"
  },
  "te_budget_chart_military_adjustment_tt": {
-  "en": "The difference between the military total and its army and navy parts, from weekly balances that differ from wage forecasts.",
-  "de": "Die Differenz zwischen der Militärsumme und ihren Teilen für Armee und Marine, entstanden durch wöchentliche Salden, die von den Gehaltsprognosen abweichen."
+  "en": "The difference between the military total and its army, navy and air base parts, from weekly balances that differ from wage forecasts.",
+  "de": "Die Differenz zwischen der Militärsumme und ihren Teilen für Armee, Marine und Luftstützpunkte, entstanden durch wöchentliche Salden, die von den Gehaltsprognosen abweichen."
  },
  "te_budget_chart_navy": {
   "en": "Navy",

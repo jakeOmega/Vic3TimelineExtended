@@ -95,6 +95,14 @@
   "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "ru": "Добавляется в пунктах к шансу правительства выиграть иск против картеля компании там, где действующий антимонопольный закон запрещает этот картель. Учитывается полностью независимо от [Concept('concept_judicial_independence','независимости судов')], а шанс остаётся между 5% и 95%."
  },
+ "country_ch_institutes_free_add": {
+  "en": "[Concept('concept_ch_institute','Cultural Institutes')] without Upkeep",
+  "ru": "[Concept('concept_ch_institute','Культурные институты')] без содержания"
+ },
+ "country_ch_institutes_free_add_desc": {
+  "en": "How many [Concept('concept_ch_institute','Cultural Institutes')] the nation can keep without paying [concept_ch_soft_power] for them. Only whole ones count, so 2.5 allows two.",
+  "ru": "Сколько [Concept('concept_ch_institute','культурных институтов')] страна может держать, не платя за них [Concept('concept_ch_soft_power','мягкой силой')]. Учитываются только целые, так что 2,5 позволяет два."
+ },
  "country_ch_soft_power_income_add": {
   "en": "Monthly [concept_ch_soft_power]",
   "ru": "[concept_ch_soft_power] в месяц"
@@ -608,8 +616,8 @@
   "ru": "Парниковые выбросы домохозяйств"
  },
  "country_household_greenhouse_gas_emissions_mult_desc": {
-  "en": "Changes the household fossil-heating contribution to climate emissions. Reductions stack and are capped at complete elimination.",
-  "ru": "Изменяет вклад отопления жилищ ископаемым топливом в климатические выбросы. Сокращения складываются и ограничены полным устранением."
+  "en": "Changes what households' fossil heating adds to climate emissions. Reductions stack and are capped at complete elimination. The fuel in their cars and the fields and animals of peasants are not affected.",
+  "ru": "Изменяет вклад отопления жилищ ископаемым топливом в климатические выбросы. Сокращения складываются и ограничены полным устранением. Топливо в автомобилях домохозяйств, а также поля и скот крестьян не затрагиваются."
  },
  "country_ideology_resistance_mult": {
   "en": "Ideology Resistance",
@@ -1073,7 +1081,7 @@
  },
  "country_legislative_override_capacity_add_desc": {
   "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition. At 4 or more, the regime can force laws through outright.\\n\\nEach point also trims the [concept_authority] cost. The trim is modest below +5 (about -3% at +2 and -9% at +4) and steep beyond it (about -20% at +5, -50% at +8 and -75% at +16).\\n\\nForcing a law temporarily depletes capacity, which recovers over about five years. Capacity above a threshold therefore acts as a buffer that lets the regime act again sooner and at higher tiers.\\n\\nAuthoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda) and certain power bloc principles raise capacity. Democratic suffrage, decentralization, feudal arrangements and protected liberties lower it.",
-  "ru": "Насколько легко этот режим может обойти обычный законодательный процесс. При 2 и более режим может решительно проталкивать законы вопреки противодействию [Concept('concept_interest_group','групп интересов')]. При 4 и более режим может принимать законы напрямую.\\n\\nКаждый пункт также снижает затраты [Concept('concept_authority','авторитета')]. Снижение умеренное ниже +5 (около −3% при +2 и −9% при +4) и крутое выше (около −20% при +5, −50% при +8 и −75% при +16).\\n\\nПринуждение закона временно истощает потенциал, который восстанавливается около пяти лет. Поэтому потенциал выше порога служит запасом, позволяющим режиму действовать снова раньше и на более высоких уровнях.\\n\\nПотенциал повышают авторитарное управление, подавляющие политики, централизованные государственные структуры, технологии слежки, государственные институты (полиция, контроль мысли, пропаганда) и некоторые принципы силового блока. Понижают его демократическое избирательное право, децентрализация, феодальные порядки и защищённые свободы."
+  "ru": "Насколько легко этот режим может обойти обычный законодательный процесс. При 2 и более режим может решительно проталкивать законы вопреки противодействию [Concept('concept_interest_group','групп интересов')]. При 4 и более режим может принимать законы напрямую.\\n\\nКаждый пункт также снижает затраты [Concept('concept_authority','авторитета')]. Снижение умеренное ниже +5 (около −3% при +2 и −9% при +4) и крутое выше (около −20% при +5, −50% при +8 и −75% при +16).\\n\\nПринуждение закона временно истощает потенциал, который восстанавливается около пяти лет. Поэтому потенциал выше порога служит запасом, позволяющим режиму действовать снова раньше и на более высоких уровнях.\\n\\nПотенциал повышают авторитарное управление, подавляющие политики, централизованные государственные структуры, технологии слежки, государственные институты (полиция, контроль мысли, пропаганда) и некоторые принципы блока государств. Понижают его демократическое избирательное право, децентрализация, феодальные порядки и защищённые свободы."
  },
  "country_legitimacy_from_votes_if_elected_add": {
   "en": "[concept_legitimacy] from Votes, with an Elected Government",
@@ -1089,7 +1097,7 @@
  },
  "country_leverage_threshold_change_add_desc": {
   "en": "A change in the [concept_power_bloc_leverage] threshold for a [concept_power_bloc_leader] to invite a country to their [concept_power_bloc].",
-  "ru": "Изменение порога [Concept('concept_power_bloc_leverage','рычагов влияния')], при котором [Concept('concept_power_bloc_leader','лидер силового блока')] может пригласить страну в свой [Concept('concept_power_bloc','силовой блок')]."
+  "ru": "Изменение порога [Concept('concept_power_bloc_leverage','рычагов влияния')], при котором [Concept('concept_power_bloc_leader','лидер блока государств')] может пригласить страну в свой [Concept('concept_power_bloc','блок государств')]."
  },
  "country_longevity_care_price_fall_mult": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Price Fall[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -1889,7 +1897,7 @@
  },
  "country_subjugation_ideological_strength_add_desc": {
   "en": "Bonus to your [concept_subjugation_strength] when leading an Ideological Union and the target shares your governance [concept_power_bloc_principle] (the same Power Structure law).",
-  "ru": "Бонус к вашей [Concept('concept_subjugation_strength','силе подчинения')], когда вы возглавляете Идеологический союз, а цель разделяет ваш управленческий [Concept('concept_power_bloc_principle','принцип силового блока')] (тот же закон «Структура власти»)."
+  "ru": "Бонус к вашей [Concept('concept_subjugation_strength','силе подчинения')], когда вы возглавляете Идеологический союз, а цель разделяет ваш управленческий [Concept('concept_power_bloc_principle','принцип блока государств')] (тот же закон «Структура власти»)."
  },
  "country_subjugation_military_strength_add": {
   "en": "Subjugation Strength (Military)",
@@ -1930,6 +1938,14 @@
  "country_subjugation_trade_strength_add_desc": {
   "en": "Bonus to your [concept_subjugation_strength] when leading a Trade League and the target's [concept_economic_dependence] on you is at least #b Reliant#! (level 3 of 5).",
   "ru": "Бонус к вашей [Concept('concept_subjugation_strength','силе подчинения')], когда вы возглавляете Торговую лигу, а [Concept('concept_economic_dependence','экономическая зависимость')] цели от вас не ниже уровня #b «Зависимая»#! (3-й из 5)."
+ },
+ "country_te_aw_effectiveness_mult": {
+  "en": "Wing Effectiveness",
+  "ru": "Эффективность авиакрыльев"
+ },
+ "country_te_aw_effectiveness_mult_desc": {
+  "en": "How much each of our [concept_te_aw_wing] counts for",
+  "ru": "Сколько значит каждое из наших [Concept('concept_te_aw_wing','авиакрыльев')]"
  },
  "country_te_mon_adopter_credit_standing_add": {
   "en": "Adopters’ [concept_banking_credit_standing]",
@@ -2137,7 +2153,7 @@
  },
  "country_te_pb_principle_slots_add_desc": {
   "en": "Adds this many [concept_power_bloc_principle] slots to a [concept_power_bloc] this country leads, up to #v 8#! in all. The $rule_te_principle_slots_rule$ game rule's $setting_te_principle_slots_four$ setting turns these slots off.",
-  "ru": "Добавляет [Concept('concept_power_bloc','силовому блоку')], который возглавляет эта страна, столько ячеек [Concept('concept_power_bloc_principle','принципов')], всего до #v 8#!. Настройка «$setting_te_principle_slots_four$» правила «$rule_te_principle_slots_rule$» отключает эти ячейки."
+  "ru": "Добавляет [Concept('concept_power_bloc','блоку государств')], который возглавляет эта страна, столько ячеек [Concept('concept_power_bloc_principle','принципов')], всего до #v 8#!. Настройка «$setting_te_principle_slots_four$» правила «$rule_te_principle_slots_rule$» отключает эти ячейки."
  },
  "country_te_rb_bloc_relief_max_mult": {
   "en": "Relief from Cooperative Blocs",
@@ -6324,8 +6340,8 @@
   "ru": "Выбросы парниковых газов"
  },
  "state_greenhouse_gas_emissions_add_desc": {
-  "en": "Greenhouse gas emissions from the fuel this location's buildings burn, less carbon capture and synthetic-fuel credits. National and market totals also count household heating, apply each state owner's policy reductions and subtract atmospheric carbon removal.",
-  "ru": "Выбросы парниковых газов от топлива, сжигаемого зданиями в этом месте, за вычетом улавливания углерода и кредитов за синтетическое топливо. В национальные и рыночные итоги также входит бытовое отопление, применяются сокращения по политике каждого владельца области и вычитается удаление углерода из атмосферы."
+  "en": "Greenhouse gas emissions from the coal and oil this location's buildings burn, less carbon capture and synthetic-fuel credits. Where coal or oil is the raw material of a product, only the share that burns counts. National and market totals add process emissions and households, apply each state owner's policy reductions and subtract atmospheric carbon removal.",
+  "ru": "Выбросы парниковых газов от угля и нефти, которые сжигают здания в этом месте, за вычетом улавливания углерода и кредитов за синтетическое топливо. Там, где уголь или нефть служат сырьём для продукта, учитывается только сжигаемая доля. В национальные и рыночные итоги добавляются технологические выбросы и домохозяйства, применяются сокращения по политике каждого владельца области и вычитается удаление углерода из атмосферы."
  },
  "state_harvest_condition_financial_panic_duration_mult": {
   "en": "[GetHarvestConditionType('financial_panic').GetName] [concept_harvest_condition] Duration",
@@ -6405,7 +6421,7 @@
  },
  "state_health_care_access_add_desc": {
   "en": "How many people can reach a doctor, a nurse or a hospital. Medicine saves lives only as far as it reaches. Markets and charity give some access everywhere, a health law adds more with each level of its institution, and a [concept_power_bloc]'s Healthcare principle a little more with each level. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Сколько людей могут добраться до врача, медсестры или больницы. Медицина спасает жизни лишь настолько, насколько она доступна. Рынки и благотворительность дают некоторый доступ везде, закон о здравоохранении добавляет больше с каждым уровнем своего института, а принцип «Здравоохранение» [Concept('concept_power_bloc','силового блока')] добавляет ещё немного с каждым уровнем. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "ru": "Сколько людей могут добраться до врача, медсестры или больницы. Медицина спасает жизни лишь настолько, насколько она доступна. Рынки и благотворительность дают некоторый доступ везде, закон о здравоохранении добавляет больше с каждым уровнем своего института, а принцип «Здравоохранение» [Concept('concept_power_bloc','блока государств')] добавляет ещё немного с каждым уровнем. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_homeland_change_speed_mult": {
   "en": "[concept_homeland] Change Speed",
@@ -6549,7 +6565,7 @@
  },
  "state_medical_diffusion_add_desc": {
   "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. The base is 10% everywhere. Communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Как быстро новая медицина достигает каждой области: доля разрыва между её [Concept('concept_health_care_access','доступом к здравоохранению')] и лечением и тем уровнем, к которому они идут, которая закрывается при каждом ежегодном подсчёте. Базовое значение — 10% везде. Связь, медицинское образование, Всемирная организация здравоохранения и принцип «Здравоохранение» [Concept('concept_power_bloc','силового блока')] добавляют больше. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "ru": "Как быстро новая медицина достигает каждой области: доля разрыва между её [Concept('concept_health_care_access','доступом к здравоохранению')] и лечением и тем уровнем, к которому они идут, которая закрывается при каждом ежегодном подсчёте. Базовое значение — 10% везде. Связь, медицинское образование, Всемирная организация здравоохранения и принцип «Здравоохранение» [Concept('concept_power_bloc','блока государств')] добавляют больше. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_medicine_reach_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -6686,6 +6702,14 @@
  "state_pop_support_movement_transhumanist_mult_desc": {
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_transhumanist_name$.",
   "ru": "Увеличение или уменьшение доли [Concept('concept_pop', 'групп населения')], привлечённых движением «$movement_transhumanist_name$»."
+ },
+ "state_process_emissions_add": {
+  "en": "Process Emissions",
+  "ru": "Технологические выбросы"
+ },
+ "state_process_emissions_add_desc": {
+  "en": "Greenhouse gases that no fuel is burned for: methane from cattle, rice paddies, coal mines and oil wells, nitrous oxide from fertilized fields, and the carbon that cement gives off as it is made. Carbon capture can't reach them, but the country's own industrial policy reductions do.",
+  "ru": "Парниковые газы, ради которых не сжигают топливо: метан от скота, рисовых полей, угольных шахт и нефтяных скважин, закись азота с удобренных полей и углерод, который выделяет цемент при производстве. Улавливание углерода до них не дотягивается, а вот собственные сокращения страны по промышленной политике — дотягиваются."
  },
  "state_public_health_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -6983,13 +7007,29 @@
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
   "ru": "Люди, которых обучает здание «$building_space_forces_base$» этой области, чтобы укомплектовывать флоты её владельца, сражаться в качестве его морпехов и обслуживать модули личного состава его колоний: пункту силы флота нужно #v 100#!, батальону морпехов или уровню модуля — #v 1 000#!. Они учитываются и пока область оккупирована, ведь они уже на орбите."
  },
+ "state_te_aw_aircraft_add": {
+  "en": "[concept_te_aw_effectiveness] from Aircraft",
+  "ru": "[concept_te_aw_effectiveness] от самолётов"
+ },
+ "state_te_aw_aircraft_add_desc": {
+  "en": "What these aircraft add to the country's [concept_te_aw_effectiveness] once its wings have rearmed, which takes two years",
+  "ru": "Что эти самолёты добавляют к [Concept('concept_te_aw_effectiveness','эффективности авиакрыльев')] страны после перевооружения крыльев, занимающего два года"
+ },
  "state_te_aw_base_add": {
-  "en": "Aircraft Battalions Served",
-  "ru": "Обслуживаемые батальоны авиации"
+  "en": "Air Wings Supplied",
+  "ru": "Снабжаемые авиакрылья"
  },
  "state_te_aw_base_add_desc": {
-  "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
-  "ru": "Сколько батальонов самолётов может обслуживать $building_air_base$ этой области в [Concept('concept_te_aw_campaign','кампании бомбардировок')]"
+  "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
+  "ru": "Сколько [Concept('concept_te_aw_wing','авиакрыльев')] может снабжать $building_air_base$ этой области. Товары из списка его методов содержат одно крыло в ожидании. Крылья, которые формируются или совершают налёты, закупают больше."
+ },
+ "state_te_resistance_add": {
+  "en": "[concept_te_resistance] under Occupation",
+  "ru": "[concept_te_resistance] в оккупации"
+ },
+ "state_te_resistance_add_desc": {
+  "en": "Points added to where a state's Resistance is heading while an enemy holds it.",
+  "ru": "Пункты, прибавляемые к уровню, к которому стремится Сопротивление области, пока её удерживает враг."
  },
  "state_urban_fertility_relief_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",

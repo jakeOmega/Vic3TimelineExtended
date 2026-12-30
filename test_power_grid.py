@@ -252,6 +252,9 @@ class MethodTest(unittest.TestCase):
         self.assertIn("set_variable = te_grid_staffed", flow)
         conservation = _code(_top_level(_read(EFFECTS), "te_grid_conservation_selfcheck_effect"))
         self.assertIn("te_grid_station_staffed_throughout = no", conservation)
+        # A station short of an input moves less than its order for a month by
+        # design, so a grid with one isn't judged (180 against 238, 2026-12-30).
+        self.assertIn("building_has_goods_shortage = yes", conservation)
 
 
 class FlowModifierTest(unittest.TestCase):
@@ -1531,6 +1534,7 @@ class ThroughputTest(unittest.TestCase):
         check = _top_level(self.effects, "te_grid_throughput_selfcheck_effect")
         self.assertIn("TE_SELF_CHECK OK grid_throughput", check)
         self.assertIn("TE_SELF_CHECK BROKEN grid_throughput", check)
+        self.assertIn("building_has_goods_shortage = no", check)
         self.assertIn("te_grid_station_staffed_throughout = yes", check)
         self.assertIn("var:te_grid_command >= 100", check)
         gate_lo = float(re.search(r"var:te_grid_throughput <= (-[\d.]+)", check).group(1))

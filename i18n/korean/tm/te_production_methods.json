@@ -168,8 +168,44 @@
   "ko": "AI 최적화 운영"
  },
  "pm_air_base": {
-  "en": "Air Base Operations",
-  "ko": "공군 기지 운영"
+  "en": "Propeller Aircraft Crews",
+  "ko": "프로펠러기 승무원"
+ },
+ "pm_air_base_aerospace": {
+  "en": "Spaceplane Crews",
+  "ko": "우주비행기 승무원"
+ },
+ "pm_air_base_fuel_antimatter": {
+  "en": "Antimatter Engines",
+  "ko": "반물질 엔진"
+ },
+ "pm_air_base_fuel_hydrogen": {
+  "en": "Hydrogen Fuel",
+  "ko": "수소 연료"
+ },
+ "pm_air_base_fuel_microfusion": {
+  "en": "Microfusion Engines",
+  "ko": "초소형 핵융합 엔진"
+ },
+ "pm_air_base_fuel_oil": {
+  "en": "Aviation Fuel",
+  "ko": "항공 연료"
+ },
+ "pm_air_base_jets": {
+  "en": "Jet Aircraft Crews",
+  "ko": "제트기 승무원"
+ },
+ "pm_air_base_orbital": {
+  "en": "Orbital Strike Craft Crews",
+  "ko": "궤도 타격기 승무원"
+ },
+ "pm_air_base_stealth": {
+  "en": "Stealth Aircraft Crews",
+  "ko": "스텔스기 승무원"
+ },
+ "pm_air_base_supersonic": {
+  "en": "Supersonic Aircraft Crews",
+  "ko": "초음속기 승무원"
  },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
@@ -387,6 +423,10 @@
   "en": "Automated Loading and Unloading",
   "ko": "자동 하역"
  },
+ "pm_automated_loading_and_unloading_principle_transport_3": {
+  "en": "Joint Automated Loading and Unloading",
+  "ko": "공동 자동 하역"
+ },
  "pm_automated_mechanical_harvesters": {
   "en": "Automated Mechanical Harvesters",
   "ko": "자동화 기계식 수확기"
@@ -442,6 +482,10 @@
  "pm_autonomous_trains": {
   "en": "Autonomous Trains",
   "ko": "자율 주행 열차"
+ },
+ "pm_autonomous_trains_principle_transport_3": {
+  "en": "Joint Autonomous Trains",
+  "ko": "공동 자율 주행 열차"
  },
  "pm_axiom_space_hq": {
   "en": "Axiom Station Operations",
@@ -5003,6 +5047,10 @@
   "en": "Centralized Traffic Control",
   "ko": "열차 집중 제어"
  },
+ "pm_centralized_traffic_control_principle_transport_3": {
+  "en": "Joint Centralized Traffic Control",
+  "ko": "공동 열차 집중 제어"
+ },
  "pm_cfr_bucharest_railway_works": {
   "en": "CFR Bucharest Railway Works",
   "ko": "CFR 부쿠레슈티 철도 공장"
@@ -5162,6 +5210,10 @@
  "pm_containerized_cargo": {
   "en": "Containerized Cargo",
   "ko": "컨테이너 화물"
+ },
+ "pm_containerized_cargo_principle_transport_3": {
+  "en": "Joint Containerized Cargo",
+  "ko": "공동 컨테이너 화물"
  },
  "pm_continuous_bleaching": {
   "en": "Continuous Bleaching",
@@ -5723,9 +5775,41 @@
   "en": "Galician Borysław Oil Field",
   "ko": "갈리치아 보리스와프 유전"
  },
+ "pm_garrison": {
+  "en": "Garrison Duty",
+  "ko": "주둔 근무"
+ },
+ "pm_garrison_armored": {
+  "en": "Armored Infantry",
+  "ko": "장갑 보병"
+ },
  "pm_garrison_duty": {
   "en": "Garrison Duty",
   "ko": "주둔 근무"
+ },
+ "pm_garrison_line": {
+  "en": "Line Infantry",
+  "ko": "전열 보병"
+ },
+ "pm_garrison_mechanized": {
+  "en": "Mechanized Infantry",
+  "ko": "기계화 보병"
+ },
+ "pm_garrison_robotic": {
+  "en": "Robotic Soldiers",
+  "ko": "로봇 병사"
+ },
+ "pm_garrison_skirmish": {
+  "en": "Skirmish Infantry",
+  "ko": "척후 보병"
+ },
+ "pm_garrison_squad": {
+  "en": "Squad Infantry",
+  "ko": "보병 분대"
+ },
+ "pm_garrison_trench": {
+  "en": "Trench Infantry",
+  "ko": "참호 보병"
  },
  "pm_gas_turbine_engines": {
   "en": "Gas Turbine Engines",
@@ -9059,6 +9143,10 @@
   "en": "Vactrain Freight",
   "ko": "진공 열차 화물"
  },
+ "pm_vactrain_freight_principle_transport_3": {
+  "en": "Joint Vactrain Freight",
+  "ko": "공동 진공 열차 화물"
+ },
  "pm_vactrains": {
   "en": "Vactrains",
   "ko": "진공 열차"
@@ -9440,8 +9528,8 @@
   "ko": "첨단 소재 제조 시설"
  },
  "pmg_base_building_air_base": {
-  "en": "Base",
-  "ko": "기본"
+  "en": "Crews",
+  "ko": "승무원"
  },
  "pmg_base_building_antimatter_engine": {
   "en": "Antimatter Engine",
@@ -9474,6 +9562,10 @@
  "pmg_base_building_fusion_power": {
   "en": "Fusion Power",
   "ko": "핵융합 발전"
+ },
+ "pmg_base_building_garrison": {
+  "en": "Base",
+  "ko": "기본값"
  },
  "pmg_base_building_highway": {
   "en": "Highway",
@@ -10250,6 +10342,10 @@
  "pmg_franco_belge_raismes_works": {
   "en": "Franco-Belge Raismes Works",
   "ko": "프랑코-벨주 렘 공장"
+ },
+ "pmg_fuel_building_air_base": {
+  "en": "Fuel",
+  "ko": "연료"
  },
  "pmg_fundicao_ipanema_sorocaba_foundry": {
   "en": "Fundição Ipanema Sorocaba Foundry",

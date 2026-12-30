@@ -184,7 +184,7 @@ Orders are chosen each month in `te_aw_ai_choose`, never by the buttons. Home De
 20% would get through, or when a stronger enemy is bombing it. Cities only under Total War, and then only when it is
 losing or bombed itself: half its bombers, with half on industry. Once the war is two years old, half on railways and half on
 industry. Otherwise three quarters on industry and a quarter on railways. It sends all its wings when losing or
-under Total War, 35% when short of half a year's raids in gold, and 65% otherwise.
+under Total War with nobody bombing it (2026-12-30: with raiders about, that left no interceptors at all), 35% when short of half a year's raids in gold, and 65% otherwise.
 
 It wants a wing for every ten battalions in peace and every four at war with an enemy in reach of either side, out of
 default and while they cost no more than a tenth of its military spending (`te_aw_may_build_base`). It also has to afford

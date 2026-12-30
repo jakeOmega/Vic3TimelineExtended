@@ -236,6 +236,8 @@ Several of the main mod's systems open with a history behind them.
 | Space race | The United States, the Soviet Union and Britain have a head start on guided rockets |
 | State and Revolution | The Soviet Union, Mongolia, Yugoslavia, Albania and Communist China have the entry from the first day; the last three have Social Revolution too |
 | Culture merges | The American, German, Italian and French merges are complete. Yugoslavia's takes about 40 years under its starting laws: Memories of the War slow it by 60%, fading until 1976, and Federal System and Multilingual Federalism by 55% |
+| Air War | Thirteen countries have Air Bases with their wings already formed: 40 wings in the Soviet Union, 30 in the United States, 18 in Britain and six or fewer elsewhere. American and British wings take two years to change over to jets |
+| Rebellions | From February 1946 the Soviet Union faces one in Eastern Galicia and one in Lithuania, and Poland one in Lesser Poland. Until the wars that this start's own events tell are over, no others begin in Greece, Palestine, Luzon, Hyderabad, Tenasserim, Malaya, Kenya and Algeria |
 | Companies | More than eighty companies stand in about 40 countries, and each of those countries has a slot free |
 
 The base game's journal entries and events about the nineteenth century are

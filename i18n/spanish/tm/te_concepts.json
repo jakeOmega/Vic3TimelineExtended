@@ -2259,6 +2259,22 @@
   "en": "Customs officers, censors and police are stretched along the border to keep a neighbor's political example out.",
   "es": "Aduaneros, censores y policías se despliegan a lo largo de la frontera para mantener fuera el ejemplo político de un vecino."
  },
+ "ch_institute_cover_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has sent more staff to its Cultural Institute in [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] ha enviado más personal a su Instituto cultural en [TARGET_COUNTRY.GetName]."
+ },
+ "ch_institute_cover_action_desc": {
+  "en": "Institute as Cover is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to hide our covert operations in a country behind our [Concept('concept_ch_institute','Cultural Institute')] there. One caught there closes the institute.",
+  "es": "Instituto como tapadera es una [concept_diplomatic_action|l] del sistema de Hegemonía cultural. Gasta [concept_ch_soft_power|l] para ocultar nuestras operaciones encubiertas en un país tras nuestro [Concept('concept_ch_institute','Instituto cultural')] allí. Si se descubre alguna allí, el instituto se cierra."
+ },
+ "ch_institute_loyalty": {
+  "en": "Cultural Institute of the Overlord",
+  "es": "Instituto cultural del soberano"
+ },
+ "ch_institute_loyalty_desc": {
+  "en": "Our overlord runs a [Concept('concept_ch_institute','Cultural Institute')] here. Its classes, films and visiting lecturers have made friends among us, so fewer of us want to break away.",
+  "es": "Nuestro soberano mantiene aquí un [Concept('concept_ch_institute','Instituto cultural')]. Sus clases, películas y conferenciantes invitados nos han granjeado amigos entre nosotros, así que somos menos los que queremos separarnos."
+ },
  "ch_institutes_standing": {
   "en": "Cultural Institutes Abroad",
   "es": "Institutos culturales en el extranjero"
@@ -2383,6 +2399,10 @@
   "en": "State censors are controlling the narrative, limiting foreign cultural influence at the cost of some authority and cultural relevance.",
   "es": "Los censores del estado controlan el relato y limitan la influencia cultural extranjera a costa de cierta autoridad y relevancia cultural."
  },
+ "ch_national_conversation": {
+  "en": "National Conversation",
+  "es": "Debate nacional"
+ },
  "ch_nationalist_rally_ig_desc": {
   "en": "The [concept_interest_group] draws strength from a surge of nationalist sentiment against foreign cultural influence.",
   "es": "El [concept_interest_group|l] cobra fuerza de una oleada de sentimiento nacionalista contra la influencia cultural extranjera."
@@ -2394,6 +2414,18 @@
  "ch_non_aligned_stance_desc": {
   "en": "We have refused to choose between the leading cultural powers, and our people take pride in it.",
   "es": "Nos hemos negado a elegir entre las principales potencias culturales, y nuestro pueblo se enorgullece de ello."
+ },
+ "ch_offer_mediation_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has offered to mediate in the war of [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] se ha ofrecido a mediar en la guerra de [TARGET_COUNTRY.GetName]."
+ },
+ "ch_offer_mediation_action_desc": {
+  "en": "Offer Mediation is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to step into a war we are not fighting, and wears down the [concept_war_support] of both sides until they make peace.",
+  "es": "Ofrecer mediación es una [concept_diplomatic_action|l] del sistema de Hegemonía cultural. Gasta [concept_ch_soft_power|l] para intervenir en una guerra en la que no combatimos, y desgasta el [concept_war_support|l] de ambos bandos hasta que hagan la paz."
+ },
+ "ch_peacemaker": {
+  "en": "Peacemaker",
+  "es": "Pacificador"
  },
  "ch_rally_assembly": {
   "en": "Rallying the Assembly",
@@ -2519,6 +2551,10 @@
   "en": "Home of Laureates",
   "es": "Cuna de laureados"
  },
+ "ch_spv_treasures": {
+  "en": "Treasures of the Ancients",
+  "es": "Tesoros de los antiguos"
+ },
  "ch_state_propaganda": {
   "en": "State Propaganda",
   "es": "Propaganda estatal"
@@ -2603,13 +2639,17 @@
   "en": "Active state-sponsored projection of our culture abroad — touring exhibitions, foreign cultural centers, sponsored translations — drawing international attention, migration, and prestige while it runs.",
   "es": "Proyección activa de nuestra cultura en el extranjero patrocinada por el estado (exposiciones itinerantes, centros culturales en el extranjero, traducciones patrocinadas), que atrae atención internacional, migración y prestigio mientras dure."
  },
+ "ch_world_treasure": {
+  "en": "World Treasure",
+  "es": "Tesoro mundial"
+ },
  "character_role_te_artist_desc": {
   "en": "A [concept_te_luminary] of the arts. They raise the $building_group_bg_arts_throughput_add$ of the country they live in.",
   "es": "Una [concept_te_luminary|l] de las artes. Aumenta el $building_group_bg_arts_throughput_add$ del país en el que vive."
  },
  "character_role_te_pioneer_desc": {
-  "en": "A [concept_te_luminary] made by a great deed: an expedition, a flight or a mission to space. They raise the [concept_prestige] of the country they live in, and their fame fades over ten years.",
-  "es": "Una [concept_te_luminary|l] nacida de una gran hazaña: una expedición, un vuelo o una misión al espacio. Aumenta el [concept_prestige|l] del país en el que vive, y su fama se desvanece a lo largo de diez años."
+  "en": "A [concept_te_luminary] made by a great deed: an expedition, a flight or a mission to space. They raise the [concept_prestige] of the country they live in, by less as the years pass.",
+  "es": "Una [concept_te_luminary|l] nacida de una gran hazaña: una expedición, un vuelo o una misión al espacio. Aumenta el [concept_prestige|l] del país en el que vive, cada vez menos a medida que pasan los años."
  },
  "character_role_te_scientist_desc": {
   "en": "A [concept_te_luminary] of the sciences. They raise the $country_tech_research_speed_mult$ of the country they live in.",
@@ -2890,6 +2930,10 @@
  "colonial_assimilation_disruption_modifier_desc": {
   "en": "The colonial power that rules here is running its $colonial_cultural_assimilation_modifier$, and forced conversion keeps people from skilled work. This lasts while the program runs.",
   "es": "La potencia colonial que gobierna aquí aplica su programa «$colonial_cultural_assimilation_modifier$», y la conversión forzosa aparta a la gente del trabajo cualificado. Dura mientras el programa siga en marcha."
+ },
+ "colonial_campaigns_tt": {
+  "en": "World Campaigns for and against colonialism",
+  "es": "Campañas mundiales a favor y en contra del colonialismo"
  },
  "colonial_crackdown_modifier": {
   "en": "Colonial Crackdown",
@@ -3272,12 +3316,12 @@
   "es": "Instituto cultural"
  },
  "concept_ch_institute_desc": {
-  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism.",
-  "es": "Un instituto que un país abre en otro, desde las acciones diplomáticas de ese país. Mientras existe, consume 50 de [concept_influence|l] y otorga:\\n• +0,4 de [concept_ch_reach|l] en el anfitrión\\n• 3% al Multiplicador de atractivo de quien lo abre\\n• Mejora lenta de las relaciones\\n• 25% de descuento en los demás actos de [concept_ch_soft_power|l] de quien lo abre allí\\n\\nSolo un país con el [GetLawType('law_ministry_of_culture').GetName] puede abrirlo o mantenerlo. Se cierra si los dos países entran en guerra, o si el anfitrión promulga Proteccionismo cultural."
+  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n• 0.05 less [concept_liberty_desire] a week, if the host is the opener's direct subject\\n\\nTwo have no upkeep, three at level 3 of the Ministry's institution, and four at level 5. Each institute beyond those makes every institute cost 0.5 more [concept_ch_soft_power] a month. Upkeep can take the stock into debt, which raises infamy gained and slows its decay. At a debt of a year's income, the newest institute closes.\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism.",
+  "es": "Un instituto que un país abre en otro, desde las acciones diplomáticas de ese país. Mientras existe, consume 50 de [concept_influence|l] y otorga:\\n• +0,4 de [concept_ch_reach|l] en el anfitrión\\n• 3% al Multiplicador de atractivo de quien lo abre\\n• Mejora lenta de las relaciones\\n• 25% de descuento en los demás actos de [concept_ch_soft_power|l] de quien lo abre allí\\n• 0,05 menos de [concept_liberty_desire|l] por semana, si el anfitrión es súbdito directo de quien lo abre\\n\\nDos no tienen mantenimiento; son tres con el nivel 3 de la institución del Ministerio y cuatro con el nivel 5. Cada instituto que supere esa cifra hace que cada instituto cueste 0,5 más de [concept_ch_soft_power|l] al mes. El mantenimiento puede endeudar la reserva, lo que aumenta la infamia ganada y ralentiza su reducción. Con una deuda equivalente a un año de ingresos, el instituto más reciente se cierra.\\n\\nSolo un país con el [GetLawType('law_ministry_of_culture').GetName] puede abrirlo o mantenerlo. Se cierra si los dos países entran en guerra, o si el anfitrión promulga Proteccionismo cultural."
  },
  "concept_ch_lingua_franca_desc": {
-  "en": "The Lingua Franca is the language the world has learned from its leading cultural power. It adds to the [concept_ch_reach] of every power that speaks it, in every country.\\n\\nIts strength rises by 1 point each year while the leading cultural power speaks it, up to 30 points. Each point adds 0.01 Reach. While a power of another language leads, the strength falls by 0.5 points each year. At zero, the new leader's language takes its place.",
-  "es": "La Lengua franca es la lengua que el mundo ha aprendido de su principal potencia cultural. Suma al [concept_ch_reach|l] de toda potencia que la habla, en todos los países.\\n\\nSu fuerza sube 1 punto cada año mientras la principal potencia cultural la habla, hasta 30 puntos. Cada punto suma 0,01 de Alcance. Mientras lidera una potencia de otra lengua, la fuerza baja 0,5 puntos cada año. Al llegar a cero, la lengua del nuevo líder ocupa su lugar."
+  "en": "The Lingua Franca is the language the world has learned from its leading cultural power. It adds to the [concept_ch_reach] of every power that speaks it, in every country.\\n\\nIts strength rises by 1 point each year while the leading cultural power speaks it, up to 30 points. Each point adds 0.01 Reach. While a power of another language leads, the strength falls by 0.5 points each year. At zero, the new leader's language takes its place.\\n\\nThe [concept_ch_soft_power] act Spread the Language speeds the rise, holds off the fall, or hastens it for a leader whose language is still waiting.",
+  "es": "La Lengua franca es la lengua que el mundo ha aprendido de su principal potencia cultural. Suma al [concept_ch_reach|l] de toda potencia que la habla, en todos los países.\\n\\nSu fuerza sube 1 punto cada año mientras la principal potencia cultural la habla, hasta 30 puntos. Cada punto suma 0,01 de Alcance. Mientras lidera una potencia de otra lengua, la fuerza baja 0,5 puntos cada año. Al llegar a cero, la lengua del nuevo líder ocupa su lugar.\\n\\nEl acto de [concept_ch_soft_power|l] Difundir la lengua acelera la subida, frena la caída o la precipita para un líder cuya lengua aún espera."
  },
  "concept_ch_megaprojects": {
   "en": "Megaprojects",
@@ -3340,8 +3384,8 @@
   "es": "Un país puede renunciar a todas las casillas menos una y hacer de esa [concept_ch_specialty|l] su Sello distintivo. Su escala cuenta entonces como al menos el 5% de la mundial mientras su cuota cultural sea inferior al 2%, y se reduce hasta nada al 10%.\\n\\nUn Sello distintivo viaja por los canales de la potencia líder:\\n• Su parte se reduce a la mitad donde el líder no tiene [concept_ch_reach|l] en el país\\n• El [concept_foreign_cultural_benchmark|l] pega un 25% más fuerte\\n• No puede coexistir con el Proteccionismo cultural"
  },
  "concept_ch_soft_power_desc": {
-  "en": "Soft Power is a stock that a country earns each month. The income is 2, plus its share of world [concept_cultural_pull] in points. Without the [GetLawType('law_ministry_of_culture').GetName], the income is halved.\\n\\nIt pays for acts abroad and at home, such as a Charm Offensive, Scholarships or a Cultural Renaissance, and for opening a [Concept('concept_ch_institute','Cultural Institute')]. The stock holds three years of income at the full rate. A full stock earns nothing.",
-  "es": "El Poder blando es una reserva que un país gana cada mes. Los ingresos son 2, más su cuota del [concept_cultural_pull|l] mundial en puntos. Sin el [GetLawType('law_ministry_of_culture').GetName], los ingresos se reducen a la mitad.\\n\\nPaga actos en el exterior y en casa, como una Ofensiva de encanto, Becas o un Renacimiento cultural, y la apertura de un [Concept('concept_ch_institute','Instituto cultural')]. La reserva admite tres años de ingresos a la tasa completa. Una reserva llena no gana nada."
+  "en": "Soft Power is a stock that a country earns each month. The income is 2, plus its share of world [concept_cultural_pull] in points. These change the income:\\n• Art, Tourism and Digital Culture each add up to 1 while chosen as a [concept_ch_specialty], by their [concept_ch_fit]\\n• A [concept_ch_signature] doubles it\\n• Infamy above 25 halves it\\n• Without the [GetLawType('law_ministry_of_culture').GetName], it is halved\\n\\nIt pays for acts abroad and at home, such as a Charm Offensive, a Cultural Renaissance or a World Campaign, and for opening a [Concept('concept_ch_institute','Cultural Institute')]. The stock holds three years of income at the full rate. A full stock earns nothing.\\n\\nThe upkeep of many institutes can take the stock into debt. The debt brings a penalty, which grows until the debt is a year's income before upkeep:\\n• Infamy gained is doubled\\n• Infamy decays 50% more slowly\\n• Relations improve 50% more slowly\\n\\nIf the debt still grows there, the newest institute closes each month.",
+  "es": "El Poder blando es una reserva que un país gana cada mes. Los ingresos son 2, más su cuota del [concept_cultural_pull|l] mundial en puntos. Estos factores cambian los ingresos:\\n• Arte, Turismo y Cultura digital suman cada uno hasta 1 mientras se eligen como [concept_ch_specialty|l], según su [concept_ch_fit|l]\\n• Un [concept_ch_signature|l] lo duplica\\n• Una infamia superior a 25 los reduce a la mitad\\n• Sin el [GetLawType('law_ministry_of_culture').GetName], se reducen a la mitad\\n\\nPaga actos en el exterior y en casa, como una Ofensiva de encanto, un Renacimiento cultural o una Campaña mundial, y la apertura de un [Concept('concept_ch_institute','Instituto cultural')]. La reserva admite tres años de ingresos a la tasa completa. Una reserva llena no gana nada.\\n\\nEl mantenimiento de muchos institutos puede endeudar la reserva. La deuda conlleva una penalización, que crece hasta que la deuda equivale a un año de ingresos antes del mantenimiento:\\n• La infamia ganada se duplica\\n• La infamia se reduce un 50% más despacio\\n• Las relaciones mejoran un 50% más despacio\\n\\nSi la deuda sigue creciendo en ese punto, cada mes se cierra el instituto más reciente."
  },
  "concept_ch_sol": {
   "en": "Standard of Living",
@@ -3366,6 +3410,114 @@
  "concept_ch_specialty_desc": {
   "en": "A field a country chooses to be known for, such as Art, Finance or Cinema. A country fills its slots from eighteen. Each chosen specialty wins a cut of that field's [concept_ch_prize] as raw [concept_cultural_pull], and gives a modifier scaled by [concept_ch_fit].",
   "es": "Un campo por el que un país elige ser conocido, como el Arte, las Finanzas o el Cine. Un país ocupa sus casillas eligiendo entre dieciocho. Cada especialidad elegida gana una parte del [concept_ch_prize|l] de ese campo como [concept_cultural_pull|l] bruto, y otorga un modificador escalado por la [concept_ch_fit|l]."
+ },
+ "concept_ch_spv_beacon_of_liberty_desc": {
+  "en": "This form of $ch_sp_ideology$ takes the place of the ordinary one while the country meets its condition: it is a republic with Universal Suffrage, and the Statue of Liberty stands in it. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_beacon_of_liberty_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_ideology$ sustituye a la ordinaria mientras el país cumpla su condición: es una república con Sufragio universal y en él se alza la Estatua de la Libertad. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_beacon_of_liberty_modifier').GetDesc]"
+ },
+ "concept_ch_spv_carnival_republic_desc": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: it has Right of Assembly or Protected Speech, and at least 20% of its arts and tourism building levels are in Rio de Janeiro, Louisiana or Venetia. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_carnival_republic_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_music$ sustituye a la ordinaria mientras el país cumpla su condición: tiene Derecho de reunión o Expresión protegida, y al menos el 20% de sus niveles de edificios de arte y turismo están en Río de Janeiro, Luisiana o Véneto. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_carnival_republic_modifier').GetDesc]"
+ },
+ "concept_ch_spv_classical_revival_desc": {
+  "en": "This form of $ch_sp_language$ takes the place of the ordinary one while the country meets its condition: it has revived a classical language in its language reform. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_classical_revival_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_language$ sustituye a la ordinaria mientras el país cumpla su condición: ha recuperado una lengua clásica en su reforma lingüística. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_classical_revival_modifier').GetDesc]"
+ },
+ "concept_ch_spv_coffeehouse_desc": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: its capital is in Austria, Eastern Thrace or Lower Egypt, and it has Right of Assembly or Protected Speech. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_coffeehouse_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_cuisine$ sustituye a la ordinaria mientras el país cumpla su condición: su capital está en Austria, Tracia Oriental o el Bajo Egipto, y tiene Derecho de reunión o Expresión protegida. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_coffeehouse_modifier').GetDesc]"
+ },
+ "concept_ch_spv_cosmonauts_smile_desc": {
+  "en": "This form of $ch_sp_space$ takes the place of the ordinary one while the country meets its condition: it has a Command Economy, was the first country in orbit, and won one more Space Race first. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_cosmonauts_smile_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_space$ sustituye a la ordinaria mientras el país cumpla su condición: tiene Economía planificada, fue el primer país en ponerse en órbita y se adelantó en otro hito de la Carrera espacial. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_cosmonauts_smile_modifier').GetDesc]"
+ },
+ "concept_ch_spv_discreet_banking_desc": {
+  "en": "This form of $ch_sp_finance$ takes the place of the ordinary one while the country meets its condition: it has fewer than 15 million people, is in no [concept_power_bloc], has started or joined no war for thirty years, and has the most financial districts of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_discreet_banking_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_finance$ sustituye a la ordinaria mientras el país cumpla su condición: tiene menos de 15 millones de habitantes, no está en ningún [concept_power_bloc|l], no ha iniciado ni se ha unido a ninguna guerra en treinta años, y es el que más distritos financieros tiene de todos esos países. $ch_spv_one_holder$ Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_discreet_banking_modifier').GetDesc]"
+ },
+ "concept_ch_spv_fast_food_empire_desc": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it knows Pop Culture, has Laissez-Faire or Free Trade, has a prosperous company that makes groceries, and makes the most groceries of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_fast_food_empire_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_cuisine$ sustituye a la ordinaria mientras el país cumpla su condición: conoce la Cultura pop, tiene Laissez faire o Libre comercio, cuenta con una compañía próspera que produce ultramarinos, y es el que más ultramarinos produce de todos esos países. $ch_spv_one_holder$ Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_fast_food_empire_modifier').GetDesc]"
+ },
+ "concept_ch_spv_free_port_desc": {
+  "en": "This form of $ch_sp_commerce$ takes the place of the ordinary one while the country meets its condition: it has Free Trade, fewer than 10 million people, and the most trade centers of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_free_port_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_commerce$ sustituye a la ordinaria mientras el país cumpla su condición: tiene Libre comercio, menos de 10 millones de habitantes y el mayor número de centros de comercio de todos esos países. $ch_spv_one_holder$ Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_free_port_modifier').GetDesc]"
+ },
+ "concept_ch_spv_happiest_place_desc": {
+  "en": "This form of $ch_sp_cinema$ takes the place of the ordinary one while the country meets its condition: Disney World stands in it. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_happiest_place_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_cinema$ sustituye a la ordinaria mientras el país cumpla su condición: Disney World se encuentra en él. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_happiest_place_modifier').GetDesc]"
+ },
+ "concept_ch_spv_haute_couture_desc": {
+  "en": "This form of $ch_sp_fashion$ takes the place of the ordinary one while the country meets its condition: it has a company that makes the prestige good Haute Couture. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_haute_couture_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_fashion$ sustituye a la ordinaria mientras el país cumpla su condición: tiene una compañía que produce el bien de prestigio Alta costura. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_haute_couture_modifier').GetDesc]"
+ },
+ "concept_ch_spv_heroes_of_labor_desc": {
+  "en": "This form of $ch_sp_industry$ takes the place of the ordinary one while the country meets its condition: it has a Command Economy or Cooperative Ownership, and makes the most steel of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_heroes_of_labor_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_industry$ sustituye a la ordinaria mientras el país cumpla su condición: tiene Economía planificada o Propiedad cooperativa, y es el que más acero produce de todos esos países. $ch_spv_one_holder$ Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_heroes_of_labor_modifier').GetDesc]"
+ },
+ "concept_ch_spv_holy_places_desc": {
+  "en": "This form of $ch_sp_faith$ takes the place of the ordinary one while the country meets its condition: it has a Muslim state religion and holds Hedjaz. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_holy_places_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_faith$ sustituye a la ordinaria mientras el país cumpla su condición: tiene una religión del Estado musulmana y posee el Hiyaz. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_holy_places_modifier').GetDesc]"
+ },
+ "concept_ch_spv_holy_see_desc": {
+  "en": "This form of $ch_sp_faith$ takes the place of the ordinary one while the country meets its condition: it is a Catholic theocracy that holds Lazio and its Vatican City. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_holy_see_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_faith$ sustituye a la ordinaria mientras el país cumpla su condición: es una teocracia católica que posee el Lacio y su Ciudad de Vaticano. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_holy_see_modifier').GetDesc]"
+ },
+ "concept_ch_spv_home_of_the_console_desc": {
+  "en": "This form of $ch_sp_digital$ takes the place of the ordinary one while the country meets its condition: Nintendo or Sony is one of its companies and prosperous, and it is among the five largest software makers in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_home_of_the_console_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_digital$ sustituye a la ordinaria mientras el país cumpla su condición: Nintendo o Sony es una de sus compañías y prospera, y se cuenta entre los cinco mayores productores de software del mundo. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_home_of_the_console_modifier').GetDesc]"
+ },
+ "concept_ch_spv_hosts_of_the_games_desc": {
+  "en": "This form of $ch_sp_sport$ takes the place of the ordinary one while the country meets its condition: it has hosted more Olympic Games and World Cups together than any other country, and at least three. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_hosts_of_the_games_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_sport$ sustituye a la ordinaria mientras el país cumpla su condición: ha organizado más Juegos Olímpicos y Mundiales de fútbol, sumados, que ningún otro país, y al menos tres. $ch_spv_one_holder$ Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_hosts_of_the_games_modifier').GetDesc]"
+ },
+ "concept_ch_spv_land_of_opportunity_desc": {
+  "en": "This form of $ch_sp_prosperity$ takes the place of the ordinary one while the country meets its condition: it has No Migration Controls and Homesteading, and gains the most people by migration of all such countries (counted by the Demographics census). $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_land_of_opportunity_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_prosperity$ sustituye a la ordinaria mientras el país cumpla su condición: tiene Sin controles de migración y Asentamiento agrícola, y es el que más población gana por migración de todos esos países (según el censo de Demografía). $ch_spv_one_holder$ Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_land_of_opportunity_modifier').GetDesc]"
+ },
+ "concept_ch_spv_laureates_desc": {
+  "en": "This form of $ch_sp_science$ takes the place of the ordinary one while the country meets its condition: it has accepted three World Prizes for its scientists. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_laureates_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_science$ sustituye a la ordinaria mientras el país cumpla su condición: ha aceptado tres Premios Mundiales para sus científicos. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_laureates_modifier').GetDesc]"
+ },
+ "concept_ch_spv_new_revelation_desc": {
+  "en": "This form of $ch_sp_faith$ takes the place of the ordinary one while the country meets its condition: it founded its own religion and still keeps it as the state religion. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_new_revelation_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_faith$ sustituye a la ordinaria mientras el país cumpla su condición: fundó su propia religión y aún la mantiene como religión del Estado. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_new_revelation_modifier').GetDesc]"
+ },
+ "concept_ch_spv_new_tongue_desc": {
+  "en": "This form of $ch_sp_language$ takes the place of the ordinary one while the country meets its condition: it has adopted a constructed language in its language reform. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_new_tongue_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_language$ sustituye a la ordinaria mientras el país cumpla su condición: ha adoptado una lengua construida en su reforma lingüística. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_new_tongue_modifier').GetDesc]"
+ },
+ "concept_ch_spv_opera_season_desc": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: it holds La Scala, the Teatro di San Carlo, or two Grand Monuments built as opera houses. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_opera_season_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_music$ sustituye a la ordinaria mientras el país cumpla su condición: posee La Scala, el Teatro di San Carlo o dos Grandes monumentos construidos como teatros de ópera. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_opera_season_modifier').GetDesc]"
+ },
+ "concept_ch_spv_pilgrim_road_desc": {
+  "en": "This form of $ch_sp_tourism$ takes the place of the ordinary one while the country meets its condition: it holds the holy place of its state religion. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_pilgrim_road_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_tourism$ sustituye a la ordinaria mientras el país cumpla su condición: posee el lugar santo de su religión del Estado. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_pilgrim_road_modifier').GetDesc]"
+ },
+ "concept_ch_spv_porcelain_road_desc": {
+  "en": "This form of $ch_sp_fashion$ takes the place of the ordinary one while the country meets its condition: it has a company that makes Canton Porcelain, Meissen Porcelain or Satsuma Ware, and makes the most porcelain of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_porcelain_road_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_fashion$ sustituye a la ordinaria mientras el país cumpla su condición: cuenta con una compañía que produce Porcelana cantonesa, Porcelana de Meissen o Porcelana de Satsuma, y es el que más porcelana produce de todos esos países. $ch_spv_one_holder$ Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_porcelain_road_modifier').GetDesc]"
+ },
+ "concept_ch_spv_songs_of_the_diaspora_desc": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: at least three African diaspora or Caribbean cultures have full acceptance in it, and it has the most people of those cultures of all such countries. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_songs_of_the_diaspora_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_music$ sustituye a la ordinaria mientras el país cumpla su condición: al menos tres culturas africanas de diáspora o caribeñas tienen aceptación total en él, y es el que más personas de esas culturas tiene de todos esos países. $ch_spv_one_holder$ Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_songs_of_the_diaspora_modifier').GetDesc]"
+ },
+ "concept_ch_spv_spice_table_desc": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a Sanskrit or Arabic heritage and one of the three largest grocery outputs in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_spice_table_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_cuisine$ sustituye a la ordinaria mientras el país cumpla su condición: tiene una herencia sánscrita o árabe y una de las tres mayores producciones de ultramarinos del mundo. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_spice_table_modifier').GetDesc]"
+ },
+ "concept_ch_spv_tea_ceremony_desc": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a company that makes Assam Tea or China Tea, or a Chinese, Japanese or Korean heritage and one of the three largest tea outputs in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_tea_ceremony_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_cuisine$ sustituye a la ordinaria mientras el país cumpla su condición: tiene una compañía que produce Té Assam o Té de China, o una herencia china, japonesa o coreana y una de las tres mayores producciones de té del mundo. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_tea_ceremony_modifier').GetDesc]"
+ },
+ "concept_ch_spv_treasures_desc": {
+  "en": "This form of $ch_sp_art$ takes the place of the ordinary one while the country meets its condition: it has more ancient monuments (built by the year 500) standing in its incorporated states than any other country, and at least three. $ch_spv_one_holder$ It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_treasures_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_art$ sustituye a la ordinaria mientras el país cumpla su condición: tiene en sus estados incorporados más monumentos antiguos (construidos antes del año 500) que ningún otro país, y al menos tres. $ch_spv_one_holder$ Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_treasures_modifier').GetDesc]"
+ },
+ "concept_ch_spv_wine_country_desc": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a company that makes Champagne, Port Wine or Sherry, or makes the most wine in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_wine_country_modifier').GetDesc]",
+  "es": "Esta forma de $ch_sp_cuisine$ sustituye a la ordinaria mientras el país cumpla su condición: tiene una compañía que produce Champán, Oporto o Jerez, o es el que más vino produce en el mundo. Conserva el mismo [concept_ch_prize|l] y la misma [concept_ch_establishment|l].\\n\\nCon [concept_ch_fit|l] plena:\\n[GetStaticModifier('ch_spv_wine_country_modifier').GetDesc]"
  },
  "concept_ch_tech_leadership_desc": {
   "en": "[concept_cultural_pull] from being first in the world to research technologies. When a country researches a technology that no other country has yet discovered, it earns +2 tech leadership points (capped at 30). These points decay by 10% each year, so sustained technological innovation is needed to maintain this bonus. Part of [concept_cultural_pull_components].",
@@ -3664,8 +3816,8 @@
   "es": "La grandeza de un $building_grand_monument$ es lo que valían sus niveles cuando se construyeron, más sus años. Todo lo que da un monumento crece con la grandeza por escalones. Cada escalón requiere más grandeza que el anterior, y dentro de un escalón cada punto cuenta.\\n\\nLos efectos crecen así:\\n• Sus efectos en su propio estado, y el prestigio, crecen en escalones de 5, 10, 15, 20 y así sucesivamente. Los escalones se completan en 5, 15, 30, 50 y 75. Los efectos de un estado se detienen en 30 escalones. El prestigio nunca se detiene.\\n• El atractivo cultural crece en escalones de 10, 20, 30 y así sucesivamente, sin fin.\\n• La legitimidad crece en escalones que requieren cada uno el doble de grandeza que el anterior. Los escalones se completan en 10, 30, 70, 150 y así sucesivamente, hasta 8 escalones.\\n• Los demás efectos nacionales y la aprobación de los grupos de interés crecen en escalones que requieren cada uno el doble de grandeza que el anterior. Los escalones se completan en 5, 15, 35, 75, 155 y así sucesivamente, hasta 8 escalones.\\n\\nLos efectos nacionales suman la grandeza de todos nuestros monumentos. Los efectos locales cuentan la grandeza de cada monumento por separado."
  },
  "concept_greenhouse_gas_emissions_desc": {
-  "en": "Greenhouse gas emissions are the climate-warming gases from buildings and from estimated household fossil heating. Coal and oil production methods show emissions scaled by staffing and throughput.\\n\\nThree things adjust the figure:\\n• Source capture and synthetic-fuel credits reduce industrial emissions before the country's own policy cut.\\n• Direct Air Capture subtracts atmospheric removal afterward.\\n• Household policies can eliminate the household component.\\n\\nFuel-input discounts reduce costs rather than this recipe-derived figure. Standalone military and ship fuel is outside it. Annual net emissions accumulate into one world total, which determines [concept_temperature_anomaly].",
-  "es": "Las emisiones de gases de efecto invernadero son los gases que calientan el clima, procedentes de los edificios y de una estimación de la calefacción doméstica con combustibles fósiles. Los métodos de producción de carbón y petróleo muestran emisiones proporcionales a la plantilla y al rendimiento.\\n\\nTres cosas ajustan la cifra:\\n• La captura en la fuente y los créditos de combustible sintético reducen las emisiones industriales antes del recorte de la propia política del país.\\n• La Captura directa del aire resta después la retirada atmosférica.\\n• Las políticas para los hogares pueden eliminar el componente de los hogares.\\n\\nLos descuentos en los insumos de combustible reducen los costes, no esta cifra derivada de la receta de producción. El combustible militar y naval que se consume por separado queda fuera. Las emisiones netas anuales se acumulan en un único total mundial, que determina la [concept_temperature_anomaly|l]."
+  "en": "Greenhouse gas emissions are the climate-warming gases from buildings and households. Coal and oil production methods show what they burn, scaled by staffing and throughput. Where coal or oil is the raw material, as in chemicals, plastics and synthetic rubber, only 10% or 20% of it burns. Livestock, rice, fertilized fields, coal mines, oil wells and concrete construction show process emissions, which need no fuel. Households add estimated fossil heating, the fuel for the cars used in each state, and peasants' own farming.\\n\\nFour things adjust the figure:\\n• Source capture and synthetic-fuel credits reduce the emissions from burning before the country's own policy cut. They don't touch process emissions.\\n• Direct Air Capture subtracts atmospheric removal afterward.\\n• Household policies can eliminate the heating.\\n• Researching $electric_vehicles$ cuts the fuel for cars by 25%, and $fusion_batteries$ by 75%.\\n\\nFuel-input discounts reduce costs rather than this recipe-derived figure. Standalone military and ship fuel is outside it. Annual net emissions accumulate into one world total, which determines [concept_temperature_anomaly].",
+  "es": "Las emisiones de gases de efecto invernadero son los gases que calientan el clima, procedentes de los edificios y los hogares. Los métodos de producción de carbón y petróleo muestran lo que queman, en proporción a la plantilla y al rendimiento. Donde el carbón o el petróleo son la materia prima, como en los productos químicos, los plásticos y el caucho sintético, solo se quema el 10% o el 20%. La ganadería, el arroz, los campos abonados, las minas de carbón, los pozos de petróleo y la construcción con hormigón muestran emisiones de proceso, que no necesitan combustible. Los hogares añaden una estimación de la calefacción con combustibles fósiles, el combustible de los coches usados en cada estado y la agricultura de los propios campesinos.\\n\\nCuatro cosas ajustan la cifra:\\n• La captura en la fuente y los créditos de combustible sintético reducen las emisiones de la combustión antes del recorte de la propia política del país. No afectan a las emisiones de proceso.\\n• La Captura directa del aire resta después la retirada atmosférica.\\n• Las políticas para los hogares pueden eliminar la calefacción.\\n• Investigar $electric_vehicles$ reduce el combustible de los coches en un 25%, y $fusion_batteries$, en un 75%.\\n\\nLos descuentos en los insumos de combustible reducen los costes, no esta cifra derivada de la receta de producción. El combustible militar y naval que se consume por separado queda fuera. Las emisiones netas anuales se acumulan en un único total mundial, que determina la [concept_temperature_anomaly|l]."
  },
  "concept_health_care_access_desc": {
   "en": "Health care access is the share of a state's people who can reach a doctor, a nurse or a hospital, from 0% to 100%. Medicine saves lives only as far as it reaches. A treatment that prevents half the deaths from infection prevents 20% of them where access is 40%.\\n\\nAccess comes from these sources:\\n• Markets and charity give 40% everywhere.\\n• A health law adds more with each level of the $institution_health_system$, in incorporated states.\\n• Access reaches at most 80% under $law_charitable_health_system$ or $law_no_health_system$, 90% under $law_private_health_insurance$ and 100% under $law_public_health_insurance$.\\n\\nA change reaches a state over years, a share of it at each yearly count. The census on the Demographics tab uses this figure.",
@@ -4300,12 +4452,16 @@
   "es": "Un golpe del ejército es un [concept_coup|l] que el ejército inicia por un motivo propio. Las reglas del juego base deciden quién puede iniciarlo y cómo se desarrolla: un comandante necesita una lealtad inferior a 25 y suficiente [concept_coup_strength|l] frente a la [concept_coup_resistance|l] del país.\\n\\nEl ejército tiene un motivo cuando:\\n• El país ha perdido una guerra en los últimos 5 años, salvo que tenga un [concept_te_new_government|l]\\n• Una revolución está a medio camino de estallar\\n• El ejército lleva 2 años combatiendo una rebelión\\n• El país está en suspensión de pagos\\n• Una operación extranjera de cambio de régimen en el país está plenamente operativa\\n\\nCada motivo da a un comandante así una probabilidad del 5% al mes de actuar, hasta un 15%. Un país está a salvo durante 5 años después de que termine un golpe de Estado."
  },
  "concept_te_aw_campaign_desc": {
-  "en": "A Bombing Campaign sends a country's aircraft over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach, one for each step of effort. A raid does more damage the more bombers get through, and less to a very populous state. The enemy's aircraft, Radar and Military Bases stop bombers. A Missile Defense System halves the damage in its state.\\n\\nBombers reach a state that borders our side's land, and every state in a [concept_strategic_region] where our side holds land. A raid does 70% of its damage in the other states of a bordering region. States farther away need $jet_engine_technology$.\\n\\nAn $building_air_base$ serves the raids. Aircraft without one fly at half strength. Each month, lost aircraft kill soldiers and officers in the states with a base.\\n\\nDamage repairs itself by 10% a month, or 20% in peace. Better targeting technology makes raids hit harder and kill fewer civilians.",
-  "es": "Una campaña de bombardeo envía los aviones de un país más allá del frente, contra los estados de un enemigo con el que está en guerra.\\n\\nLas incursiones se realizan una vez al mes. Golpean los estados más valiosos a su alcance, uno por cada nivel de esfuerzo. Una incursión causa más daño cuantos más bombarderos logran pasar, y menos en un estado muy poblado. Los aviones del enemigo, el radar y las bases militares detienen a los bombarderos. Un sistema de defensa antimisiles reduce a la mitad los daños en su estado.\\n\\nLos bombarderos llegan a todo estado que limite con tierras de nuestro bando, y a todos los estados de una [concept_strategic_region|l] donde nuestro bando tenga territorio. Una incursión causa el 70% de sus daños en los demás estados de una región limítrofe. Los estados más lejanos requieren $jet_engine_technology$.\\n\\nUna $building_air_base$ atiende las incursiones. Los aviones que no tienen ninguna vuelan con la mitad de su fuerza. Cada mes, los aviones perdidos matan soldados y oficiales en los estados con base.\\n\\nLos daños se reparan solos un 10% al mes, o un 20% en tiempos de paz. Una mejor tecnología de puntería hace que las incursiones golpeen más fuerte y maten a menos civiles."
+  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A Missile Defense System halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and railways doesn't.",
+  "es": "Una campaña de bombardeo envía las [concept_te_aw_wing|l] de un país más allá del frente, contra los estados de un enemigo con el que está en guerra.\\n\\nLas incursiones se realizan una vez al mes. Golpean primero los estados más valiosos a su alcance, con un ala por cada millón de personas que viven en ellos, y pasan al siguiente hasta que no quedan alas.\\n\\nLos interceptores, las bases militares y el radar detienen a los bombarderos. El daño de un estado no puede superar la proporción de bombarderos que logra pasar. Un sistema de defensa antimisiles reduce a la mitad los daños en su estado.\\n\\nLos bombarderos despegan de los estados con una $building_air_base$, nuestros y de los países que luchan en nuestro bando. Causan todo su daño en la [concept_strategic_region|l] de la propia base, en los estados contiguos al estado de la base y al otro lado de un mar desde él. Una incursión causa el 70% de sus daños en los demás estados de una región a la que llegan de ese modo. Los estados más lejanos requieren $jet_engine_technology$ y sufren más daño de las alas con aviones o combustibles posteriores.\\n\\nBombardear ciudades cuesta [concept_infamy|l]. Bombardear la industria y los ferrocarriles, no."
  },
- "concept_te_aw_strength_desc": {
-  "en": "Air Strength measures how many aircraft a country's armies have, and how modern they are.\\n\\nA battalion of $combat_unit_type_bomber_aircraft$ counts 1. Later aircraft count for more, in proportion to their [concept_offense].",
-  "es": "La potencia aérea mide cuántos aviones tienen los ejércitos de un país y lo modernos que son.\\n\\nUn batallón de $combat_unit_type_bomber_aircraft$ cuenta como 1. Los aviones posteriores cuentan más, en proporción a su [concept_offense|l]."
+ "concept_te_aw_effectiveness_desc": {
+  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA change of air doctrine lowers it for a year.",
+  "es": "La Eficacia de las alas mide cuánto valen las [concept_te_aw_wing|l] de un país. Con un 200%, un ala bombardea, intercepta y cubre estados como lo harían dos.\\n\\nEstas tecnologías la aumentan, y cada una sustituye a la anterior: $jet_engine_technology$ en un 50%, $supersonic_aircraft$ en un 75%, $stealth_technology$ en un 150%, $space_militarization$ en un 250% y $orbital_weapon_platforms$ en un 400%. Las alas se rearman durante dos años y compran más aviones, en la mitad de la bonificación. Las bases militares obtienen la misma bonificación en defensa antiaérea.\\n\\nUn cambio de doctrina aérea la reduce durante un año."
+ },
+ "concept_te_aw_wing_desc": {
+  "en": "An Air Wing is a force of aircraft and the people who fly and serve them. Each level of an $building_air_base$ forms one in three months and then keeps it. Aircraft in armies are not part of it.\\n\\nA wing is either a bomber or an interceptor wing. Bombers fly the raids of a [concept_te_aw_campaign], and interceptors meet the enemy's. A neighbor's interceptors help an ally in the same war at half strength.\\n\\nThe wings lost on raids grow with the defense they meet, from 2% to 50% a month. The 300 people who fly a lost wing die with it, and its base forms another.",
+  "es": "Un ala aérea es una fuerza de aviones y de las personas que los pilotan y atienden. Cada nivel de una $building_air_base$ forma una en tres meses y luego la mantiene. Los aviones de los ejércitos no forman parte de ella.\\n\\nUn ala es de bombarderos o de interceptores. Los bombarderos realizan las incursiones de una [concept_te_aw_campaign|l], y los interceptores se enfrentan a las del enemigo. Los interceptores de un vecino ayudan a un aliado en la misma guerra con la mitad de su fuerza.\\n\\nLas alas que se pierden en las incursiones aumentan con la defensa a la que se enfrentan, del 2% al 50% al mes. Las 300 personas que vuelan en un ala perdida mueren con ella, y su base forma otra."
  },
  "concept_te_backing_army_desc": {
   "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
@@ -4399,13 +4555,17 @@
   "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
   "es": "El atractivo es cuánto le conviene un país a una [concept_te_luminary|l], de 0 a 100. Empieza en 40.\\n\\nLo aumentan: la fuerza del país en su campo, un [concept_sol|l] medio alto, un idioma compartido y los vínculos con el país en el que vive. La escasa aceptación de su cultura, los límites a la libertad de expresión y la guerra lo reducen.\\n\\nPara una estrella, su campo y el [concept_sol|l] cuentan más, y la libertad de expresión, menos. $law_proportional_taxation$ y $law_graduated_taxation$ ahuyentan a las estrellas. Para un pionero, los vínculos con el hogar cuentan el doble y no hay campo que comparar.\\n\\nGanar el [concept_te_world_prize] eleva el atractivo que todos los demás países tienen para ella.\\n\\nLas eminencias a veces adoptan una postura pública. Recuerdan durante diez años cómo respondió el país en el que viven.\\n\\nUn país al que no puede entrar por su ley de migración no la tienta."
  },
+ "concept_te_lum_room_desc": {
+  "en": "Room is how many scientists, artists and stars a country has before more of the same kind count for less. Each kind has its own. It grows with the number of literate people, counted once a year:\\n#v 1#! at 1 million\\n#v 2#! at 5 million\\n#v 3#! at 25 million\\n#v 4#! at 100 million\\n#v 5#! at 250 million\\n\\nEach [concept_te_luminary] past it makes the next of their kind #N 25%#! less likely to appear, and the country's strength in their field #N 25%#! less appealing to them. Pioneers need no room.",
+  "es": "El cupo es cuántos científicos, artistas y estrellas tiene un país antes de que los demás del mismo tipo cuenten menos. Cada tipo tiene el suyo. Crece con el número de personas alfabetizadas, que se cuenta una vez al año:\\n#v 1#! con 1 millón\\n#v 2#! con 5 millones\\n#v 3#! con 25 millones\\n#v 4#! con 100 millones\\n#v 5#! con 250 millones\\n\\nCada [concept_te_luminary|l] que lo supere hace que la siguiente de su tipo tenga un #N 25%#! menos de probabilidades de aparecer, y que la fuerza del país en su campo le resulte un #N 25%#! menos atractiva. Los pioneros no necesitan cupo."
+ },
  "concept_te_luminary": {
   "en": "Luminary",
   "es": "Eminencia"
  },
  "concept_te_luminary_desc": {
-  "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
-  "es": "Una eminencia es un científico, un artista, una estrella o un pionero que se ha hecho un nombre. Un científico otorga #P +5%#! de $country_tech_research_speed_mult$ al país en el que vive, y un artista, #P +5%#! de $building_group_bg_arts_throughput_add$. Ganar el [concept_te_world_prize] duplica esto. Una estrella otorga #P +3%#! de $country_mass_migration_attraction_mult$ y #P +3%#! de $country_cultural_pull_mult$. Un pionero otorga #P +5%#! de [concept_prestige|l], que se reduce hasta #P +1%#! a lo largo de diez años, y un astronauta además #P +3%#! de $country_space_race_progress_mult$.\\n\\nLos científicos y los artistas aparecen más a menudo en países con buenas escuelas. Las estrellas de cine, los cantantes y los atletas aparecen cuando un país tiene $film$, con más frecuencia donde mucha gente vive bien. Un atleta se retira a los diez años. Una gran hazaña crea un pionero: una expedición, un vuelo o una misión tripulada al espacio. Una eminencia se traslada al extranjero cuando el [concept_te_lum_appeal|l] de otro país supera al del suyo durante un año. No empiezan a marcharse en sus primeros dos años en un país. La pestaña Nación de la ventana Timeline Extended muestra las nuestras y qué las retendría."
+  "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$. Each has a trait for their field, which adds a smaller bonus.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
+  "es": "Una eminencia es un científico, un artista, una estrella o un pionero que se ha hecho un nombre. Un científico otorga #P +5%#! de $country_tech_research_speed_mult$ al país en el que vive, y un artista, #P +5%#! de $building_group_bg_arts_throughput_add$. Ganar el [concept_te_world_prize] duplica esto. Una estrella otorga #P +3%#! de $country_mass_migration_attraction_mult$ y #P +3%#! de $country_cultural_pull_mult$. Un pionero otorga #P +5%#! de [concept_prestige|l], que se reduce hasta #P +1%#! a lo largo de diez años, y un astronauta además #P +3%#! de $country_space_race_progress_mult$. Cada uno tiene un rasgo propio de su campo, que añade una bonificación menor.\\n\\nLos científicos y los artistas aparecen más a menudo en países con buenas escuelas. Las estrellas de cine, los cantantes y los atletas aparecen cuando un país tiene $film$, con más frecuencia donde mucha gente vive bien. Un atleta se retira a los diez años. Una gran hazaña crea un pionero: una expedición, un vuelo o una misión tripulada al espacio. Una eminencia se traslada al extranjero cuando el [concept_te_lum_appeal|l] de otro país supera al del suyo durante un año. No empiezan a marcharse en sus primeros dos años en un país. La pestaña Nación de la ventana Timeline Extended muestra las nuestras y qué las retendría."
  },
  "concept_te_new_government_desc": {
   "en": "A government is new for 5 years after a coup, a revolution or a secession brings it to power. A coup that leaves a monarch on the throne counts only if it ended the vote. While a government is new, other countries can refuse it. A country that does nothing accepts it.\\n\\nEach refusal costs the government [concept_legitimacy]:\\n• A great power: 3\\n• A major power: 2\\n• Any other country: 1, and 3 for all of them together\\n\\nThe total is 10 at most. Each half of a people divided by a cease-fire line can be refused for as long as the line lasts, and then the total is 5 at most unless its government is new. Our own government loses #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#! now.\\n\\nA refused government can ask to be accepted after a year. If the other country agrees, it is owed an [concept_obligation].",
@@ -4696,12 +4856,12 @@
   "es": "El Activo negable es un pacto con una red criminal. Sus contrabandistas hacen recados en el extranjero para el servicio de inteligencia del país. Sus Contactos aumentan #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_dna_conn')|0]#! al año y su Exposición es #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_dna_ex')|0]#! menor. Necesita el Ministerio de Inteligencia y caduca cuando este desaparece.\\n\\nUn privilegio de peso 1, para una red criminal, siempre encubierto. Su mantenimiento es de #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_dna_up_auth')|0]#! de autoridad."
  },
  "concept_te_pa_pv_entitled_desc": {
-  "en": "An actor is Entitled once its [concept_te_pa_pv_entr] times its size reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!. An Entitled actor treats its privileges as its due. Size compares a firm's share of the country's buildings with #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_firm')|%0]#!, or an organization's support with #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_org')|%0]#!, from half to double.\\n\\nAn Entitled firm petitions for a law even when a movement would rise against it, and presses for it #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! harder. Refusing its petition or revoking a privilege also raises its [concept_te_pa_grievance] by half its Entrenchment.\\n\\nAn Entitled organization moves its Demand to the far end of what its movement wants. In talks it refuses any counter that drops the Demand. Every movement opposing the Demand grows more radical, the more so as the organization's Entrenchment rises.",
-  "es": "Un agente se considera con derechos adquiridos cuando su [concept_te_pa_pv_entr|l] multiplicado por su tamaño llega a #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!. Un agente con derechos adquiridos trata sus privilegios como algo que se le debe. El tamaño compara la proporción de edificios del país que posee una empresa con #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_firm')|%0]#!, o el apoyo de una organización con #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_org')|%0]#!, de la mitad al doble.\\n\\nUna empresa con derechos adquiridos pide una ley incluso cuando un movimiento se alzaría contra ella, y presiona a su favor #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! más. Rechazar su petición o revocar un privilegio también aumenta su [concept_te_pa_grievance|l] en la mitad de su Afianzamiento.\\n\\nUna organización con derechos adquiridos traslada su demanda al extremo de lo que quiere su movimiento. En las negociaciones rechaza cualquier contraoferta que descarte la demanda. Todo movimiento que se opone a la demanda se radicaliza, y más cuanto mayor es el Afianzamiento de la organización."
+  "en": "Entitlement is how far an actor treats its privileges as its due. It is the actor's [concept_te_pa_pv_entr], less #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ent_liab')|%0]#! of its [Concept('concept_te_pa_pv_liability','liabilities')]' weight, times its size (half to double), and is full at #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ent_full')|0]#!.\\n\\nIn proportion to it, a firm presses for its law up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! harder. A refused petition or a revoked privilege adds up to half its Entrenchment in [concept_te_pa_grievance]. A movement needs more support to stop its petition, from #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_mv_support')|%0]#! up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_brave_most')|%0]#!.\\n\\nAn organization is less willing to drop its Demand in talks, and movements that oppose the Demand grow more radical. From #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|%0]#!, its Demand moves to the far end of what its movement wants.",
+  "es": "La sensación de derecho adquirido es hasta qué punto un agente trata sus privilegios como algo que se le debe. Es el [concept_te_pa_pv_entr|l] del agente, menos el #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ent_liab')|%0]#! del peso de sus [Concept('concept_te_pa_pv_liability','restricciones')], multiplicado por su tamaño (de la mitad al doble), y es total a partir de #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ent_full')|0]#!.\\n\\nEn proporción a ella, una empresa presiona a favor de su ley hasta un #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! más. Una petición rechazada o un privilegio revocado suman hasta la mitad de su Afianzamiento al [concept_te_pa_grievance|l]. Un movimiento necesita más apoyo para detener su petición, desde el #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_mv_support')|%0]#! hasta el #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_brave_most')|%0]#!.\\n\\nUna organización está menos dispuesta a renunciar a su demanda en las negociaciones, y los movimientos que se oponen a la demanda se radicalizan más. A partir del #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|%0]#!, su demanda se traslada al extremo de lo que quiere su movimiento."
  },
  "concept_te_pa_pv_entr_desc": {
-  "en": "Entrenchment measures how firmly embedded an actor's [concept_te_pa_pv_privilege]s have become. Each privilege adds its weight times its [concept_te_pa_pv_tenure].\\n\\nEntrenchment has these effects:\\n• The Favor the actor settles at rises from #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#!, and an actor below it climbs faster.\\n• Each point makes the actor's requests cost #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#! more.\\n• Revoking a privilege costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#! more for each point from the actor's other privileges.\\n• A firm's [concept_te_pa_boldness] rises by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!, faster at higher levels.\\n• An organization's [concept_te_pa_open_body] ceiling rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! for each point, and its [concept_te_pa_connections] by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! a year.\\n\\nOnce Entrenchment multiplied by the actor's size reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!, the actor is [concept_te_pa_pv_entitled].",
-  "es": "El Afianzamiento mide lo arraigados que están los [Concept('concept_te_pa_pv_privilege','privilegios')] de un agente. Cada privilegio suma su peso multiplicado por su [concept_te_pa_pv_tenure|l].\\n\\nEl Afianzamiento tiene estos efectos:\\n• El Favor en el que se estabiliza el agente sube desde #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! hasta #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#! como máximo, y un agente por debajo de ese nivel sube más rápido.\\n• Cada punto hace que las solicitudes del agente cuesten #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#! más.\\n• Revocar un privilegio cuesta #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#! más por cada punto procedente de los demás privilegios del agente.\\n• La [concept_te_pa_boldness|l] de una empresa sube hasta #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!, más rápido en los niveles altos.\\n• El techo del [concept_te_pa_open_body|l] de una organización sube #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! por cada punto, y sus [concept_te_pa_connections|l] #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! al año.\\n\\nCuando el Afianzamiento multiplicado por el tamaño del agente llega a #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!, el agente se considera con [concept_te_pa_pv_entitled|l]."
+  "en": "Entrenchment measures how firmly embedded an actor's [concept_te_pa_pv_privilege]s have become. Each privilege adds its weight times its [concept_te_pa_pv_tenure].\\n\\nEntrenchment has these effects:\\n• The Favor the actor settles at rises from #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#!, and an actor below it climbs faster.\\n• Each point makes the actor's requests cost #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#! more.\\n• Revoking a privilege costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#! more for each point from the actor's other privileges.\\n• A firm's [concept_te_pa_boldness] rises by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!, faster at higher levels.\\n• An organization's [concept_te_pa_open_body] ceiling rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! for each point, and its [concept_te_pa_connections] by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! a year.\\n\\nEntrenchment is also the source of the actor's [concept_te_pa_pv_entitled].",
+  "es": "El Afianzamiento mide lo arraigados que están los [Concept('concept_te_pa_pv_privilege','privilegios')] de un agente. Cada privilegio suma su peso multiplicado por su [concept_te_pa_pv_tenure|l].\\n\\nEl Afianzamiento tiene estos efectos:\\n• El Favor en el que se estabiliza el agente sube desde #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! hasta #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#! como máximo, y un agente por debajo de ese nivel sube más rápido.\\n• Cada punto hace que las solicitudes del agente cuesten #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#! más.\\n• Revocar un privilegio cuesta #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#! más por cada punto procedente de los demás privilegios del agente.\\n• La [concept_te_pa_boldness|l] de una empresa sube hasta #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!, más rápido en los niveles altos.\\n• El techo del [concept_te_pa_open_body|l] de una organización sube #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! por cada punto, y sus [concept_te_pa_connections|l] #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! al año.\\n\\nEl Afianzamiento es también el origen de la [concept_te_pa_pv_entitled|l] del agente."
  },
  "concept_te_pa_pv_excl_desc": {
   "en": "Exclusive Representation makes one organization the body the state deals with for its interest group. Its [Concept('concept_te_pa_open_body','open body')]'s ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_ceiling')|0]#! higher, its dues #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_dues_mult')|%0]#! of what they were, and its [Concept('concept_te_pa_militancy','militancy')] #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#! lower. The group's other organizations have ceilings #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_rival_ceiling')|0]#! lower and can't be recognized.\\n\\nA [concept_te_pa_pv_privilege] of weight 2, for a recognized organization alone in its group. Its upkeep is authority.",
@@ -5071,9 +5231,13 @@
   "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
   "es": "Una campaña larga es lo que le cuesta en casa a un gobierno combatir una [concept_te_rebellion|l], de 0 a 18. Cada punto reduce la [concept_legitimacy|l] en 1 y atrae un 4% más de gente al movimiento pacifista.\\n\\nEmpieza en 3 cuando usamos Columnas o Aldeas vigiladas, y aumenta en 2 por cada año que sigamos, hasta 12. Es un 50% mayor cuando una rebelión que combatimos está en ultramar. Disminuye 0,6 al mes cuando paramos."
  },
+ "concept_te_reb_garrison_desc": {
+  "en": "A garrison is soldiers quartered in a state to keep it from rebelling. It is a building, $building_garrison$, and we pay for its people and supplies.\\n\\nA state needs one after it has rebelled, or after we took it in a war. A full garrison is 10 soldiers for every 1,000 [concept_te_unwilling_people] there. The need falls over twenty years to 20% of what it was. The rest lasts until fewer than 10,000 are unwilling.\\n\\nGarrisons take up the newest infantry weapons we know by themselves. Better weapons cost more to supply, and each soldier holds more people: 1.5 times as many with Squad Infantry's, twice with Armored Infantry's and four times with Robotic Soldiers'. The people are harder to hold in the same way, by the weapons their country had when we took the state, or ours when it last rebelled. So equals always need 10 soldiers for every 1,000, a far more advanced country needs fewer, and a less advanced one needs more.\\n\\nWith a full garrison, a [concept_te_rebellion] is 70% less likely. With none, it is up to 60% more likely, it starts at lower [Concept('concept_activism','Activism')], and it holds more ground from the start. A garrison in any other state also makes a [concept_te_rebellion] less likely there.",
+  "es": "Una guarnición son soldados acuartelados en un estado para impedir que se rebele. Es un edificio, $building_garrison$, y pagamos a su gente y sus suministros.\\n\\nUn estado la necesita después de haberse rebelado, o después de que lo hayamos tomado en una guerra. Una guarnición completa son 10 soldados por cada 1 000 [Concept('concept_te_unwilling_people','personas reacias')] que haya allí. La necesidad baja en veinte años hasta el 20% de lo que era. El resto dura hasta que las personas reacias sean menos de 10 000.\\n\\nLas guarniciones adoptan por sí solas las armas de infantería más modernas que conocemos. Las mejores armas cuesta más abastecerlas, y cada soldado contiene a más gente: 1,5 veces más con las de Infantería en pelotones, el doble con las de Infantería blindada y el cuádruple con las de Soldados robóticos. La gente es igual de difícil de contener, según las armas que tenía su país cuando tomamos el estado, o las nuestras cuando se rebeló por última vez. Así, entre iguales siempre hacen falta 10 soldados por cada 1 000, un país mucho más avanzado necesita menos y uno menos avanzado, más.\\n\\nCon una guarnición completa, una [concept_te_rebellion|l] es un 70% menos probable. Sin ninguna, es hasta un 60% más probable, empieza con menor [Concept('concept_activism','Activismo')|l] y domina más terreno desde el principio. Una guarnición en cualquier otro estado también hace menos probable una [concept_te_rebellion|l] allí."
+ },
  "concept_te_reb_ground_desc": {
-  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
-  "es": "El terreno controlado es la parte del campo que domina una [concept_te_rebellion|l], de 0 a 100. Sube como máximo 2,5 al mes y baja como máximo 1,5.\\n\\nLo aumentan el [Concept('concept_activism','Activismo')|l] del movimiento, sus armas, el terreno difícil y la ayuda extranjera. La respuesta del gobierno lo reduce, y también el paso del tiempo a partir del tercer año.\\n\\nLos estados en rebelión construyen y producen menos, y se muda menos gente a ellos. Al llegar a 40 puede extenderse a un estado vecino. Cuanto más terreno controlan sus rebeldes, mayor es el [Concept('concept_activism','Activismo')|l] del movimiento, hasta un 15%.\\n\\nEl ejército habrá derrotado una rebelión de un año o más cuando su terreno controlado haya estado en 10 o menos durante tres meses."
+  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5. Help from abroad slows the fall by up to 1.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
+  "es": "El terreno controlado es la parte del campo que domina una [concept_te_rebellion|l], de 0 a 100. Sube como máximo 2,5 al mes y baja como máximo 1,5. La ayuda extranjera frena la bajada hasta en 1.\\n\\nLo aumentan el [Concept('concept_activism','Activismo')|l] del movimiento, sus armas, el terreno difícil y la ayuda extranjera. La respuesta del gobierno lo reduce, y también el paso del tiempo a partir del tercer año.\\n\\nLos estados en rebelión construyen y producen menos, y se muda menos gente a ellos. Al llegar a 40 puede extenderse a un estado vecino. Cuanto más terreno controlan sus rebeldes, mayor es el [Concept('concept_activism','Activismo')|l] del movimiento, hasta un 15%.\\n\\nEl ejército habrá derrotado una rebelión de un año o más cuando su terreno controlado haya estado en 10 o menos durante tres meses."
  },
  "concept_te_reb_reach_desc": {
   "en": "The Army's Reach is how much of a [concept_te_rebellion]'s countryside our soldiers can hold, from 30% to 100%. Columns and Guarded Villages work in proportion to it.\\n\\nIt compares the size of our army with the number of people in all states that are in rebellion. A war elsewhere cuts it by 50%.",
@@ -5084,12 +5248,24 @@
   "es": "Rebelión"
  },
  "concept_te_rebellion_desc": {
-  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
-  "es": "Una rebelión es lo que hace un [concept_political_movement|l] cuando está lo bastante enfadado para luchar pero aún no es lo bastante fuerte para una [concept_civil_war|l]. Su gente toma las armas en el campo, en los estados donde vive.\\n\\nUn movimiento puede rebelarse a partir de un 65% de [Concept('concept_activism','Activismo')|l]. Si tiene una organización, puede hacerlo a partir del 50%, pero solo cuando esa organización haya alcanzado la [concept_te_pa_org_stage|l] «Armada».\\n\\nLa rebelión se mide por el [concept_te_reb_ground|l]. Dura hasta que el ejército la derrota, su gente se calma o se convierte en una [concept_civil_war|l]."
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 60% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "es": "Una rebelión es lo que hace un [concept_political_movement|l] cuando está lo bastante enfadado para luchar pero aún no es lo bastante fuerte para una [concept_civil_war|l]. Su gente toma las armas en el campo, en los estados donde vive.\\n\\nUn movimiento puede rebelarse a partir de un 60% de [Concept('concept_activism','Activismo')|l]. Si tiene una organización, puede hacerlo a partir del 50%, pero solo cuando esa organización haya alcanzado la [concept_te_pa_org_stage|l] «Armada».\\n\\nLa rebelión se mide por el [concept_te_reb_ground|l]. Dura hasta que el ejército la derrota, su gente se calma o se convierte en una [concept_civil_war|l]."
+ },
+ "concept_te_resistance": {
+  "en": "Resistance",
+  "es": "Resistencia"
+ },
+ "concept_te_resistance_desc": {
+  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its posture and its military police lower it.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
+  "es": "La resistencia es la fuerza con la que la población de un estado combate a un enemigo que lo ocupa, de 0 a 100. Un estado está ocupado cuando los enemigos controlan la mitad de él. La Resistencia de un país es la media de sus estados ocupados.\\n\\nLa aumentan la población propia de la nación ocupada, las montañas y los bosques, un ocupante más fuerte, un gobierno legítimo, $law_national_militia$, el [concept_decree|l] $decree_te_arm_guerrillas$ y las armas enviadas por otros países. Las armas extranjeras llegan a las costas y a las fronteras de quienes las envían, y se extienden tierra adentro hasta 3 puntos al mes. La reducen la población propia del ocupante que vive allí, su postura y su policía militar.\\n\\nAyuda al país ocupado a defender su tierra. Al ocupante le cuesta [concept_war_support|l], suministros y moral. Un estado tomado en la paz necesita una [concept_te_reb_garrison|l] mayor cuanto más haya resistido. A partir de 40 sigue resentido durante cinco años: paga menos impuestos y la [concept_turmoil|l] allí causa más daño. A partir de 60 puede rebelarse en menos de un año."
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
   "es": "La Tirantez mide lo mal que se llevan las dos superpotencias, de 0 a 100. Las dos son los líderes hostiles más fuertes de los bloques de poder.\\n\\nLa Tirantez se desplaza 1 al mes hacia un nivel. El nivel empieza en 25. Baja 1 por cada 3 puntos de relaciones entre las dos, y sube 1 por cada 3 puntos por debajo de 0. Las ideologías opuestas suman 15. Un compromiso de no usar armas nucleares resta 5, y un tratado de limitación de armamentos, 10.\\n\\nUna guerra entre las dos la aumenta 2 al mes. Lo demás que se hagan la una a la otra aumenta la Tirantez de inmediato:\\n  Una crisis nuclear entre ellas: 15\\n  Guerra con un miembro del bloque de la otra: 10\\n  Armas para un enemigo de los amigos de la otra: 8\\n  Una operación encubierta descubierta: 5\\n\\nUna Tirantez alta aporta a las dos más potestad, bienes militares más caros y menos influencia. Por debajo de 40, ganan legitimidad y pierden infamia más deprisa. Con 30 o menos están en distensión."
+ },
+ "concept_te_unwilling_people_desc": {
+  "en": "Unwilling people are those in a state who do not want us there. They decide how large a [concept_te_reb_garrison] it needs.\\n\\nEveryone we accept too little counts, in part: someone whose [concept_acceptance] is 0 counts whole, at 30 by half, and at 60 or more not at all. For twenty years after a state rebels, its [Concept('concept_radical', 'radicals')] count instead if there are more of them.\\n\\nThe number falls as people assimilate or convert, and when our laws accept more cultures and religions. Once fewer than 10,000 are left in a state, it no longer needs a garrison.",
+  "es": "Las personas reacias son las de un estado que no nos quieren allí. Determinan lo grande que tiene que ser su [concept_te_reb_garrison|l].\\n\\nCuenta, en parte, toda persona a la que aceptamos demasiado poco: alguien con 0 de [concept_acceptance|l] cuenta entero, con 30 cuenta la mitad, y con 60 o más no cuenta. Durante veinte años después de que un estado se rebele, cuentan en su lugar sus [Concept('concept_radical', 'radicales')] si son más.\\n\\nLa cifra baja a medida que la gente se asimila o se convierte, y cuando nuestras leyes aceptan más culturas y religiones. Cuando en un estado quedan menos de 10 000, deja de necesitar una guarnición."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -5890,6 +6066,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool_desc": {
   "en": "We may not order a tactical nuclear strike unless we or a country we protect have been struck, or we face annexation or subjugation in a war we are fighting.",
   "es": "No podemos ordenar un ataque nuclear táctico a menos que nosotros o un país que protegemos hayan sido atacados, o que nos enfrentemos a la anexión o al sometimiento en una guerra que estamos librando."
+ },
+ "country_te_neutral_bool_desc": {
+  "en": "Joins no alliance, no [concept_defensive_pact] and no organization for defense.",
+  "es": "No se une a ninguna alianza, [concept_defensive_pact|l] ni organización de defensa."
  },
  "country_te_renounced_plays_bool_desc": {
   "en": "Can't start a [concept_diplomatic_play], except for independence from an [concept_overlord], or join the side that started one, unless its overlord did.",
@@ -14367,29 +14547,57 @@
   "en": "The owners of our robots and AI pay for the work they do, in proportion to our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!.",
   "es": "Los propietarios de nuestros robots y nuestra IA pagan por el trabajo que realizan, en proporción a nuestra parte automatizada, ahora #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!."
  },
- "te_aw_away_modifier_desc": {
-  "en": "Aircraft sent against enemy cities and factories can't support our armies.",
-  "es": "Los aviones enviados contra las ciudades y fábricas del enemigo no pueden apoyar a nuestros ejércitos."
+ "te_aw_aircraft_modifier_desc": {
+  "en": "Better aircraft make each of our air wings count for more.",
+  "es": "Con mejores aviones, cada una de nuestras alas aéreas cuenta más."
+ },
+ "te_aw_auto": {
+  "en": "Auto: pick the best target",
+  "es": "Auto: elegir el mejor objetivo"
+ },
+ "te_aw_buys_advanced_materials_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more advanced materials than wings standing by.",
+  "es": "Las alas en formación o en incursión necesitan más materiales avanzados que las que esperan."
+ },
+ "te_aw_buys_aeroplanes_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more aeroplanes than wings standing by.",
+  "es": "Las alas en formación o en incursión necesitan más aviones que las que esperan."
+ },
+ "te_aw_buys_ammunition_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more ammunition than wings standing by.",
+  "es": "Las alas en formación o en incursión necesitan más munición que las que esperan."
+ },
+ "te_aw_buys_antimatter_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more antimatter than wings standing by.",
+  "es": "Las alas en formación o en incursión necesitan más antimateria que las que esperan."
+ },
+ "te_aw_buys_electricity_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more electricity than wings standing by.",
+  "es": "Las alas en formación o en incursión necesitan más electricidad que las que esperan."
+ },
+ "te_aw_buys_oil_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more fuel than wings standing by.",
+  "es": "Las alas en formación o en incursión necesitan más combustible que las que esperan."
+ },
+ "te_aw_buys_radios_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more radios than wings standing by.",
+  "es": "Las alas en formación o en incursión necesitan más radios que las que esperan."
  },
  "te_aw_city_damage_modifier_desc": {
   "en": "Whole streets here have burned, and many families have lost their homes.",
   "es": "Aquí han ardido calles enteras, y muchas familias han perdido sus hogares."
  },
- "te_aw_control_bar_desc": {
-  "en": "Our Air Strength as a share of ours and the enemy's together",
-  "es": "Nuestra potencia aérea como parte de la nuestra y la del enemigo juntas"
- },
  "te_aw_industry_damage_modifier_desc": {
   "en": "Factories here work under broken roofs and stop whenever the sirens sound.",
   "es": "Aquí las fábricas trabajan bajo techos rotos y se detienen cada vez que suenan las sirenas."
  },
- "te_aw_losses_modifier_desc": {
-  "en": "Bombers that don't come back must be replaced.",
-  "es": "Los bombarderos que no regresan deben ser sustituidos."
- },
  "te_aw_rail_damage_modifier_desc": {
   "en": "Bridges and rail yards here have been hit, and trains wait for the line to be mended.",
   "es": "Aquí han sido alcanzados puentes y estaciones de clasificación, y los trenes esperan a que se repare la línea."
+ },
+ "te_aw_retraining_modifier_desc": {
+  "en": "Our crews are learning a new doctrine, and it will be a year before they fly as well as they did.",
+  "es": "Nuestras tripulaciones están aprendiendo una nueva doctrina, y pasará un año antes de que vuelen tan bien como antes."
  },
  "te_cede_colony": {
   "en": "Cede Colony",
@@ -14726,6 +14934,10 @@
  "te_cred_dl_receiver_2_desc": {
   "en": "Our [concept_power_bloc]'s richer members lend to us, and we build faster for it.",
   "es": "Los miembros más ricos de nuestro [concept_power_bloc|l] nos prestan, y por ello construimos más rápido."
+ },
+ "te_crim_auto": {
+  "en": "Crackdown: #v automatic#!",
+  "es": "Represión: #v automática#!"
  },
  "te_crim_courts_cowed_desc": {
   "en": "A judge was killed and the case against his killers was dropped. No one expects the courts to stand up to a criminal network now.",
@@ -15083,6 +15295,38 @@
   "en": "Our superintelligence answers any country that asks.",
   "es": "Nuestra superinteligencia responde a cualquier país que se lo pida."
  },
+ "te_favored_nation": {
+  "en": "Most Favored Nation",
+  "es": "Nación más favorecida"
+ },
+ "te_favored_nation_article_short_desc": {
+  "en": "[TARGET_COUNTRY.GetNameNoFormatting] receives $concept_trade_privileges$ from [SOURCE_COUNTRY.GetNameNoFormatting] as a fellow member",
+  "es": "[TARGET_COUNTRY.GetNameNoFormatting] recibe $concept_trade_privileges$ de [SOURCE_COUNTRY.GetNameNoFormatting] como miembro de la misma organización"
+ },
+ "te_favored_nation_desc": {
+  "en": "What one member of a trade organization owes another: terms as good as any it gives.",
+  "es": "Lo que un miembro de una organización comercial debe a otro: condiciones tan buenas como las mejores que conceda."
+ },
+ "te_favored_nation_effects_desc": {
+  "en": "• The same as $trade_privilege$, for half the [concept_influence].\\n• Only between two members of a trade organization. It ends if either leaves.",
+  "es": "• Lo mismo que $trade_privilege$, por la mitad de [concept_influence|l].\\n• Solo entre dos miembros de una organización comercial. Termina si cualquiera de los dos la abandona."
+ },
+ "te_freedom_of_establishment": {
+  "en": "Freedom of Establishment",
+  "es": "Libertad de establecimiento"
+ },
+ "te_freedom_of_establishment_article_short_desc": {
+  "en": "Allows [TARGET_COUNTRY.GetNameNoFormatting] to build in [SOURCE_COUNTRY.GetNameNoFormatting] as a fellow member",
+  "es": "Permite a [TARGET_COUNTRY.GetNameNoFormatting] construir en [SOURCE_COUNTRY.GetNameNoFormatting] como miembro de la misma organización"
+ },
+ "te_freedom_of_establishment_desc": {
+  "en": "The right to set up a business in a partner country as if it were one's own.",
+  "es": "El derecho a montar un negocio en un país socio como si fuera el propio."
+ },
+ "te_freedom_of_establishment_effects_desc": {
+  "en": "• The same as $foreign_investment_rights$, for less than half the [concept_influence] and with no [concept_interest] needed in the region.\\n• Only between two members of a trade organization. It ends if either leaves.",
+  "es": "• Lo mismo que $foreign_investment_rights$, por menos de la mitad de [concept_influence|l] y sin necesitar un [concept_interest|l] en la región.\\n• Solo entre dos miembros de una organización comercial. Termina si cualquiera de los dos la abandona."
+ },
  "te_fric_friction": {
   "en": "Cultural Friction",
   "es": "Fricción cultural"
@@ -15132,40 +15376,88 @@
   "es": "La gente de aquí nos combatió mientras ocupábamos su tierra. La paz nos entregó el estado, y no la han aceptado."
  },
  "te_ins_occupation_bar_desc": {
-  "en": "The highest Resistance in any country we occupy",
-  "es": "La Resistencia más alta de cualquier país que ocupamos"
+  "en": "The average in the country that costs us most",
+  "es": "La media del país que más nos cuesta"
  },
  "te_ins_pacification_modifier_desc": {
   "en": "We are governing occupied land as well as our own.",
   "es": "Gobernamos el territorio ocupado tan bien como el nuestro."
  },
- "te_ins_peoples_war_cost_modifier_desc": {
-  "en": "Every village has rifles, and the tax collector is no longer the only one with armed men.",
-  "es": "Cada aldea tiene fusiles, y el recaudador de impuestos ya no es el único con hombres armados."
- },
  "te_ins_peoples_war_modifier_desc": {
   "en": "Fighters in the occupied land hold up the enemy's advance and guide our own armies.",
   "es": "Combatientes en el territorio ocupado frenan el avance del enemigo y guían a nuestros propios ejércitos."
  },
+ "te_ins_relief_modifier_desc": {
+  "en": "The occupier sends money, and our government pays it out here.",
+  "es": "El ocupante envía dinero y nuestro gobierno lo reparte aquí."
+ },
  "te_ins_resistance_bar_desc": {
-  "en": "How strongly occupied land fights the occupier",
-  "es": "Con cuánta fuerza combate el territorio ocupado al ocupante"
+  "en": "The average of our occupied states, by their people",
+  "es": "La media de nuestros estados ocupados, según su población"
  },
  "te_ins_strain_modifier_desc": {
   "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
   "es": "En la tierra que ocupamos atacan nuestros convoyes de suministros y nuestros soldados no tienen descanso."
  },
+ "te_ins_unrest_modifier_desc": {
+  "en": "People here have rifles, and they no longer pay every tax.",
+  "es": "La gente de aquí tiene fusiles y ya no paga todos los impuestos."
+ },
  "te_io_about": {
   "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
   "es": "Los países que comparten un propósito pueden comprometerse con él en una organización permanente, sea cual sea el bloque de cada uno. Elige una a la izquierda para leer su página, o funda una nueva."
+ },
+ "te_io_ask_vote_against_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote against the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "es": "Pide a otro miembro de una organización internacional que vote en contra de la moción que está ante ella. Si acepta, vota de inmediato y le debemos una [concept_obligation|l]."
+ },
+ "te_io_ask_vote_against_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote against the motion",
+  "es": "Pedimos a [TARGET_COUNTRY.GetName] que vote en contra de la moción"
+ },
+ "te_io_ask_vote_against_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote against a motion",
+  "es": "Pide a otro miembro que vote en contra de una moción"
+ },
+ "te_io_ask_vote_against_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote against a motion",
+  "es": "[COUNTRY.GetName] pide a [TARGET_COUNTRY.GetName] que vote en contra de una moción"
+ },
+ "te_io_ask_vote_for_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote for the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "es": "Pide a otro miembro de una organización internacional que vote a favor de la moción que está ante ella. Si acepta, vota de inmediato y le debemos una [concept_obligation|l]."
+ },
+ "te_io_ask_vote_for_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote for the motion",
+  "es": "Pedimos a [TARGET_COUNTRY.GetName] que vote a favor de la moción"
+ },
+ "te_io_ask_vote_for_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote for a motion",
+  "es": "Pide a otro miembro que vote a favor de una moción"
+ },
+ "te_io_ask_vote_for_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote for a motion",
+  "es": "[COUNTRY.GetName] pide a [TARGET_COUNTRY.GetName] que vote a favor de una moción"
  },
  "te_io_forsaken": {
   "en": "Refused a Defense Call",
   "es": "Rechazó una llamada a la defensa"
  },
+ "te_io_gain": {
+  "en": " Strength: [ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%.",
+  "es": " Fuerza: [ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%."
+ },
+ "te_io_hold": {
+  "en": "\\nIts founding members stay until [ScriptContainer.GetVariableValue('te_io_hy')|0]. Players may leave sooner.",
+  "es": "\\nSus miembros fundadores permanecen hasta [ScriptContainer.GetVariableValue('te_io_hy')|0]. Los jugadores pueden salir antes."
+ },
  "te_io_none": {
   "en": "There are none yet.",
   "es": "Todavía no hay ninguna."
+ },
+ "te_io_people": {
+  "en": "$te_io_culture$ Peoples",
+  "es": "Pueblos de cultura $te_io_culture$"
  },
  "te_io_soon": {
   "en": "The first organizations can be founded from next month.",
@@ -15206,6 +15498,10 @@
  "te_jmap_pick_bloc_status_desc": {
   "en": "Color each state of a regional bloc under $te_pa_system_name$ by what its bloc has won or done, in these colors:\\n• Non-Compliance: crimson\\n• A Revenue Clawback: violet\\n• A fiscal compact: amber\\n• Fiscal Autonomy: gold\\n• A Special Economic Zone: teal\\n• A member with none of these: pale blue\\nStripes in a second status's color mark a state with two. A state in no bloc is pale.",
   "es": "Colorea cada estado de un bloque regional bajo $te_pa_system_name$ según lo que su bloque ha ganado o hecho, con estos colores:\\n• Incumplimiento: carmesí\\n• Una Recuperación de ingresos: violeta\\n• Un pacto fiscal: ámbar\\n• Autonomía fiscal: dorado\\n• Una Zona económica especial: verde azulado\\n• Un miembro sin ninguno de ellos: azul pálido\\nLas franjas con el color de un segundo estado marcan un estado con dos. Un estado sin bloque aparece pálido."
+ },
+ "te_jmap_pick_bomber_range_desc": {
+  "en": "Color each state by how much of its damage a raid by your bombers would do there, pale to deep orange, on a fixed scale from 0% to 100%. It works in peace too, so you can see what a war would bring into range. Your own states are blue, and a state out of range is pale.\\nBombers fly from states with an $building_air_base$, yours and those of countries fighting beside you. Dark stripes mark those states, and pink stripes mark states damaged by bombing.",
+  "es": "Colorea cada estado según cuánto de su daño causaría allí una incursión de tus bombarderos, de pálido a naranja intenso, en una escala fija del 0% al 100%. También funciona en paz, así que puedes ver qué pondría a tu alcance una guerra. Tus propios estados son azules, y un estado fuera de alcance es pálido.\\nLos bombarderos despegan de los estados con una $building_air_base$, tuyos y de los países que luchan a tu lado. Las franjas oscuras señalan esos estados, y las franjas rosas los dañados por bombardeos."
  },
  "te_jmap_pick_building_harshness_desc": {
   "en": "Color each state by how much its [concept_local_climate] slows [concept_construction] and weakens [concept_infrastructure], in percent, after the relief its owner's technologies give: the state panel's Building row. Hard frost and scarce water both count. Worked out once a year.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_lo')|0]%#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_hi')|0]%#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_building_harshness_colors', 'te_jmap_color_in_force_none' )]",
@@ -15259,6 +15555,10 @@
   "en": "Color each state by its [concept_inheritance_concentration]. The midpoint is 50: property is dispersed below it and concentrated above.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_wc_lo')|0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_wc_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_dynastic_wealth_colors', 'te_jmap_color_in_force_mid' )]",
   "es": "Colorea cada estado según su [concept_inheritance_concentration|l]. El punto medio es 50: por debajo, la propiedad está dispersa y, por encima, concentrada.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: de #v [GetPlayer.MakeScope.ScriptValue('te_jmap_wc_lo')|0]#! a #v [GetPlayer.MakeScope.ScriptValue('te_jmap_wc_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_dynastic_wealth_colors', 'te_jmap_color_in_force_mid' )]"
  },
+ "te_jmap_pick_elections_desc": {
+  "en": "Color each of our states by its leading [concept_party], paler where the race is close, with each party's share on its hover.\\nDuring a campaign it is a forecast, worked out again each month. After the [concept_election] it keeps the result until the next campaign.\\nThe shares are an estimate from the state's people, our voting laws, the strength of the [Concept('concept_interest_group', '$concept_interest_groups|q$')] there and the parties' [concept_momentum]. An unincorporated state does not vote and is pale.",
+  "es": "Colorea cada uno de nuestros estados según su [concept_party|l] líder, más pálido donde la contienda está reñida, con la cuota de cada partido al pasar el cursor.\\nDurante una campaña es un pronóstico, recalculado cada mes. Tras las [concept_election|l] conserva el resultado hasta la siguiente campaña.\\nLas cuotas son una estimación a partir de los habitantes del estado, nuestras leyes electorales, la fuerza de los [Concept('concept_interest_group', '$concept_interest_groups|q$')|l] allí y el [concept_momentum|l] de los partidos. Un estado no incorporado no vota y aparece pálido."
+ },
  "te_jmap_pick_emissions_desc": {
   "en": "Color each state by its share of the world's greenhouse gas emissions last year. A state's emissions are counted once a year.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_gw_room_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_gw_room_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_emissions_colors', 'te_jmap_color_in_force_gw' )]",
   "es": "Colorea cada estado según su parte de las emisiones mundiales de gases de efecto invernadero el año pasado. Las emisiones de un estado se cuentan una vez al año.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: de #v [GetPlayer.MakeScope.ScriptValue('te_jmap_gw_room_lo')|%1]#! a #v [GetPlayer.MakeScope.ScriptValue('te_jmap_gw_room_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_emissions_colors', 'te_jmap_color_in_force_gw' )]"
@@ -15294,6 +15594,10 @@
  "te_jmap_pick_firm_leads_desc": {
   "en": "Color each of your states by the firm with the most holdings there under $te_pa_system_name$: its headquarters, its seat, a regional headquarters, each laboratory, company town and foundation. The six firms leading the most states each have a color of their own, and a state led by any other firm is gray-brown. A foreign firm's concession shows on the Concessions map.",
   "es": "Colorea cada uno de tus estados según la empresa con más posiciones allí bajo $te_pa_system_name$: su sede central, su sede, una sede regional, cada laboratorio, poblado de empresa y fundación. Las seis empresas que lideran más estados tienen cada una su propio color, y un estado liderado por cualquier otra empresa es gris pardo. La concesión de una empresa extranjera aparece en el mapa de Concesiones."
+ },
+ "te_jmap_pick_garrisons_desc": {
+  "en": "Color each state that needs a [concept_te_reb_garrison] by how much of it stands: red with none of its soldiers, cream with half, blue with all of them. Below half, a rebellion is more likely. A state with a garrison it does not need is green, and every other state is pale.",
+  "es": "Colorear cada estado que necesita una [concept_te_reb_garrison|l] según la parte de ella que está en pie: rojo sin ninguno de sus soldados, crema con la mitad, azul con todos. Por debajo de la mitad, es más probable una rebelión. Un estado con una guarnición que no necesita aparece en verde, y todos los demás en un tono pálido."
  },
  "te_jmap_pick_gdp_desc": {
   "en": "Color each state by its [concept_gdp], a year's output of its economy, read as the game runs.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K] to @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]",
@@ -15338,6 +15642,10 @@
  "te_jmap_pick_leading_cause_desc": {
   "en": "Color each state by what killed most of its people last year, in the colors of the Causes of Death chart:\\n• Infection: blue\\n• Chronic illness: orange\\n• Accidents: green\\n• Work: gold\\n• Childbirth: pink\\n• Killed by events: lavender\\n• War: red\\nThe color is full where that cause took 90% of the deaths or more, and fades to pale at 30%. Stripes in a second cause's color mark a state where the runner-up took at least half as many deaths as the leader.",
   "es": "Colorea cada estado según lo que mató a más gente el año pasado, con los colores del gráfico Causas de muerte:\\n• Infección: azul\\n• Enfermedad crónica: naranja\\n• Accidentes: verde\\n• Trabajo: dorado\\n• Parto: rosa\\n• Muertos por eventos: lavanda\\n• Guerra: rojo\\nEl color es pleno donde esa causa se llevó el 90% de las muertes o más, y se aclara hasta quedar pálido al 30%. Las franjas del color de una segunda causa marcan un estado donde la segunda causa se cobró al menos la mitad de muertes que la principal."
+ },
+ "te_jmap_pick_leading_parties_desc": {
+  "en": "Color each country by its strongest [concept_party], the one whose [Concept('concept_interest_group', '$concept_interest_groups|q$')] together have the most [concept_clout]. A country without elections, or without parties, is pale.",
+  "es": "Colorea cada país según su [concept_party|l] más fuerte, aquel cuyos [Concept('concept_interest_group', '$concept_interest_groups|q$')|l] juntos tienen más [concept_clout|l]. Un país sin elecciones, o sin partidos, aparece pálido."
  },
  "te_jmap_pick_life_expectancy_desc": {
   "en": "Color each state by its life expectancy at birth in the last census, in years.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_e0_lo')|0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_e0_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_life_expectancy_colors', 'te_jmap_color_in_force' )]",
@@ -15391,6 +15699,10 @@
   "en": "Color each state where an organization under $te_pa_system_name$ keeps a local in its own country: the Union red, a Reform league teal, whichever local is the stronger. The color is pale at strength 5 and full at 100. Stripes in the other color mark a state with both. A local's Militant stage isn't shown.",
   "es": "Colorea cada estado donde una organización bajo $te_pa_system_name$ tiene una sección local en su propio país: el sindicato en rojo y una liga reformista en verde azulado, la que sea más fuerte. El color es pálido con fuerza 5 y pleno con 100. Las franjas del otro color marcan un estado con ambas. No se muestra la fase Militante de una sección local."
  },
+ "te_jmap_pick_organizations_desc": {
+  "en": "Color one organization. Its members are deep green, subjects that came in with a member pale green, and the country it acts against red. Amber stripes mark a country it is voting to admit, to expel or to act against. The map button on an organization's page in the Organizations window chooses it. This button is unavailable until one is chosen.",
+  "es": "Colorea una organización. Sus miembros aparecen en verde oscuro; los súbditos que entraron con un miembro, en verde pálido, y el país contra el que actúa, en rojo. Las franjas ámbar señalan un país sobre el que está votando para admitirlo, expulsarlo o actuar contra él. El botón de mapa de la página de una organización en la ventana Organizaciones la elige. Este botón no está disponible hasta que se elija una."
+ },
  "te_jmap_pick_ownership_desc": {
   "en": "Color each state by who holds most of its capital, the levels of the buildings that earn for an owner: private owners gold, their own workers green, the state red. The color is full where one holds them all and pale at 40%. Subsistence farms, government buildings and the ownership buildings (financial districts, manor houses, company headquarters) are left out. Counted once a year.",
   "es": "Colorea cada estado según quién posee la mayor parte de su capital, los niveles de los edificios que dan ingresos a un propietario: propietarios privados en dorado, sus propios trabajadores en verde, el Estado en rojo. El color es pleno donde uno solo los posee todos y pálido en el 40%. Se excluyen las granjas de subsistencia, los edificios gubernamentales y los edificios de propiedad (distritos financieros, casas señoriales, sedes de compañías). Se cuenta una vez al año."
@@ -15426,6 +15738,10 @@
  "te_jmap_pick_radicals_loyalists_desc": {
   "en": "Color each state by the share of its people who are [Concept('concept_loyalist', 'loyalists')] less the share who are [Concept('concept_radical', 'radicals')], read as the game runs. Radicals drive turmoil. Loyalists hold a state steady. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]",
   "es": "Colorea cada estado según la proporción de su población que son [Concept('concept_loyalist', 'lealistas')] menos la que son [Concept('concept_radical', 'radicales')], leída a medida que avanza la partida. Los radicales alimentan la agitación. Los lealistas mantienen estable un estado. El punto medio es ninguno. Donde todos los estados están a un lado, el color del punto medio marca el más cercano.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: de #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#! a #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]"
+ },
+ "te_jmap_pick_rebellions_desc": {
+  "en": "Color each state in a [concept_te_rebellion] by its [concept_te_reb_ground], pale khaki to dark brown-red, on a fixed scale from 0 to 100. A state without a rebellion is pale.\\nBlue stripes mark a rebellion that another country arms openly. In your own country they mark any help from abroad.",
+  "es": "Colorear cada estado en [concept_te_rebellion|l] según su [concept_te_reb_ground|l], de un caqui pálido a un rojo pardo oscuro, en una escala fija de 0 a 100. Un estado sin rebelión aparece en un tono pálido.\\nLas rayas azules señalan una rebelión que otro país arma abiertamente. En tu propio país señalan cualquier ayuda extranjera."
  },
  "te_jmap_pick_refugees_desc": {
   "en": "Color each state by the refugees it took in from abroad less those who fled abroad from it, per 1,000 people at its last yearly census. Hunger, war and unrest drive people out. The midpoint is as many arriving as leaving.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_lo')|1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_hi')|1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_refugees_colors', 'te_jmap_color_in_force_mid' )]",
@@ -15975,6 +16291,102 @@
   "en": "The film stars, singers and athletes who live here are known abroad.",
   "es": "Las estrellas de cine, los cantantes y los atletas que viven aquí son conocidos en el extranjero."
  },
+ "te_lum_trait_astronaut_desc": {
+  "en": "While an astronaut lives in a country, it has #P +3%#! $country_space_race_progress_mult$. This is on top of the [concept_prestige] every pioneer gives.",
+  "es": "Mientras un astronauta vive en un país, este tiene #P +3%#! de $country_space_race_progress_mult$. Se suma al [concept_prestige|l] que otorga todo pionero."
+ },
+ "te_lum_trait_athlete_desc": {
+  "en": "While an athlete of note lives in a country, it has #P +1#! $country_legitimacy_base_add$. This is on top of what every [concept_te_luminary] of their kind gives.",
+  "es": "Mientras un atleta destacado vive en un país, este tiene #P +1#! de $country_legitimacy_base_add$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo."
+ },
+ "te_lum_trait_aviator_desc": {
+  "en": "While an aviator of note lives in a country, it has #P +5%#! $building_aerospace_industry_throughput_add$. This is on top of what every [concept_te_luminary] of their kind gives.",
+  "es": "Mientras un aviador destacado vive en un país, este tiene #P +5%#! de $building_aerospace_industry_throughput_add$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo."
+ },
+ "te_lum_trait_biologist_desc": {
+  "en": "While a biologist of note lives in a country, it has #P +3%#! $building_group_bg_agriculture_throughput_add$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un biólogo destacado vive en un país, este tiene #P +3%#! de $building_group_bg_agriculture_throughput_add$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_chemist_desc": {
+  "en": "While a chemist of note lives in a country, it has #P +5%#! $building_chemical_plant_throughput_add$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un químico destacado vive en un país, este tiene #P +5%#! de $building_chemical_plant_throughput_add$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_composer_desc": {
+  "en": "While a composer of note lives in a country, it has #P +2%#! $country_influence_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un compositor destacado vive en un país, este tiene #P +2%#! de $country_influence_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_engineer_desc": {
+  "en": "While an engineer of note lives in a country, it has #P +2%#! $state_construction_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un ingeniero destacado vive en un país, este tiene #P +2%#! de $state_construction_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_explorer_desc": {
+  "en": "While an explorer of note lives in a country, it has #P +5%#! $state_colony_growth_speed_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
+  "es": "Mientras un explorador destacado vive en un país, este tiene #P +5%#! de $state_colony_growth_speed_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo."
+ },
+ "te_lum_trait_filmmaker_desc": {
+  "en": "While a filmmaker of note lives in a country, it has #P +3%#! $country_cultural_pull_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un cineasta destacado vive en un país, este tiene #P +3%#! de $country_cultural_pull_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_filmstar_desc": {
+  "en": "While a film star of note lives in a country, it has #P +5%#! $country_leverage_generation_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
+  "es": "Mientras una estrella de cine destacada vive en un país, este tiene #P +5%#! de $country_leverage_generation_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo."
+ },
+ "te_lum_trait_mathematician_desc": {
+  "en": "While a mathematician of note lives in a country, it has #P +3%#! $country_bureaucracy_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un matemático destacado vive en un país, este tiene #P +3%#! de $country_bureaucracy_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_novelist_desc": {
+  "en": "While a novelist of note lives in a country, it has #P +5%#! $country_society_tech_research_speed_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un novelista destacado vive en un país, este tiene #P +5%#! de $country_society_tech_research_speed_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_painter_desc": {
+  "en": "While a painter of note lives in a country, it has #P +2%#! $country_prestige_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un pintor destacado vive en un país, este tiene #P +2%#! de $country_prestige_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_physician_desc": {
+  "en": "While a physician of note lives in a country, it has #P -1%#! $state_mortality_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un médico destacado vive en un país, este tiene #P -1%#! de $state_mortality_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_physicist_desc": {
+  "en": "While a physicist of note lives in a country, it has #P +5%#! $country_production_tech_research_speed_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un físico destacado vive en un país, este tiene #P +5%#! de $country_production_tech_research_speed_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_playwright_desc": {
+  "en": "While a playwright of note lives in a country, it has #P -5%#! $state_radicals_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un dramaturgo destacado vive en un país, este tiene #P -5%#! de $state_radicals_from_political_movements_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_poet_desc": {
+  "en": "While a poet of note lives in a country, it has #P +5%#! $state_assimilation_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un poeta destacado vive en un país, este tiene #P +5%#! de $state_assimilation_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_sculptor_desc": {
+  "en": "While a sculptor of note lives in a country, it has #P +5%#! $building_tourism_industry_throughput_add$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it.",
+  "es": "Mientras un escultor destacado vive en un país, este tiene #P +5%#! de $building_tourism_industry_throughput_add$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo, y ganar el [concept_te_world_prize] lo duplica."
+ },
+ "te_lum_trait_singer_desc": {
+  "en": "While a singer of note lives in a country, it has #P +5%#! $state_loyalists_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
+  "es": "Mientras un cantante destacado vive en un país, este tiene #P +5%#! de $state_loyalists_from_political_movements_mult$. Se suma a lo que otorga toda [concept_te_luminary|l] de su tipo."
+ },
+ "te_neutrality": {
+  "en": "Neutrality",
+  "es": "Neutralidad"
+ },
+ "te_neutrality_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will join no alliance against [TARGET_COUNTRY.GetNameNoFormatting] or anyone else",
+  "es": "[SOURCE_COUNTRY.GetNameNoFormatting] no entrará en ninguna alianza contra [TARGET_COUNTRY.GetNameNoFormatting] ni contra nadie"
+ },
+ "te_neutrality_desc": {
+  "en": "A promise to stand between the powers and with none of them. The country keeps its army and its trade, and gives up its allies.",
+  "es": "La promesa de estar entre las potencias y con ninguna de ellas. El país conserva su ejército y su comercio, y renuncia a sus aliados."
+ },
+ "te_neutrality_effects_desc": {
+  "en": "• $te_neutrality_tt$\\n• It can still have a [concept_defensive_pact] with the target country, unless it has promised neutrality to someone else too. Anyone can guarantee its independence.\\n• Demanded in a war, it ends the alliances and [Concept('concept_defensive_pact','$concept_defensive_pacts|q$')] it rules out, and the source country's seats in organizations for defense.\\n• Breaking the treaty within its [concept_binding_period] costs the source country 10 to 50 relations and 5 to 20 [concept_infamy], more the longer it had left.",
+  "es": "• $te_neutrality_tt$\\n• Aún puede tener un [concept_defensive_pact|l] con el país objetivo, salvo que también haya prometido neutralidad a otro. Cualquiera puede garantizar su independencia.\\n• Exigida en una guerra, pone fin a las alianzas y los [Concept('concept_defensive_pact','$concept_defensive_pacts|q$')|l] que excluye, y a los escaños del país de origen en las organizaciones de defensa.\\n• Romper el tratado durante su [concept_binding_period|l] cuesta al país de origen de 10 a 50 de relaciones y de 5 a 20 de [concept_infamy|l], más cuanto más tiempo le quedara."
+ },
+ "te_neutrality_tt": {
+  "en": "The source country can't be in an alliance, a [concept_defensive_pact] or an organization for defense while the treaty stands",
+  "es": "El país de origen no puede estar en una alianza, un [concept_defensive_pact|l] ni una organización de defensa mientras esté en vigor el tratado"
+ },
  "te_nz_boycott": {
   "en": "Foreign Boycott",
   "es": "Boicot extranjero"
@@ -15986,6 +16398,10 @@
  "te_nz_boycott_kept_desc": {
   "en": "Our diplomats are asking other governments not to buy from a country that took our investors' property.",
   "es": "Nuestros diplomáticos piden a otros gobiernos que no compren a un país que se quedó con los bienes de nuestros inversores."
+ },
+ "te_nz_button_price_desc": {
+  "en": "We pay foreign owners outside our [concept_power_bloc] what their buildings would cost to build now, leaving out $construction_cost_scaling$.",
+  "es": "Pagamos a los propietarios extranjeros ajenos a nuestro [concept_power_bloc|l] lo que costaría construir sus edificios ahora, sin contar el $construction_cost_scaling$."
  },
  "te_nz_investor_distrust_desc": {
   "en": "Lenders abroad remember that our government took foreign property.",
@@ -15999,6 +16415,10 @@
   "en": "How strongly we want it back",
   "es": "Cuánto queremos recuperarla"
  },
+ "te_occ_cooperates_modifier_desc": {
+  "en": "The government carries out what the occupier asks, and its opponents say so in public.",
+  "es": "El gobierno cumple lo que pide el ocupante, y sus opositores lo dicen en público."
+ },
  "te_occ_duty_modifier_desc": {
   "en": "Our officers and officials are running another country.",
   "es": "Nuestros oficiales y funcionarios están dirigiendo otro país."
@@ -16006,6 +16426,10 @@
  "te_occ_land_bar_desc": {
   "en": "How far our people accept the new order",
   "es": "Hasta qué punto nuestro pueblo acepta el nuevo orden"
+ },
+ "te_occ_obstructs_modifier_desc": {
+  "en": "The government loses the occupier's papers and forgets its orders, and people think better of it.",
+  "es": "El gobierno extravía los papeles del ocupante y olvida sus órdenes, y la gente lo tiene en mejor concepto."
  },
  "te_occ_occupied_modifier_desc": {
   "en": "A foreign army is in the country, and its commander has the last word on foreign affairs.",
@@ -16363,6 +16787,22 @@
   "en": "Party commissars in every unit school the troops, and through them their families, in loyalty to the government. Scales with the share of your regular battalions trained under $pm_political_commissars$.",
   "es": "Los comisarios del partido en cada unidad adoctrinan a la tropa, y a través de ella a sus familias, en la lealtad al gobierno. Escala con la proporción de tus batallones regulares entrenados con $pm_political_commissars$."
  },
+ "te_pop_intro": {
+  "en": "Choose how we hear of each of these. With a notification or nothing, the event takes its usual course, and the same actions stay open to us in the panels and menus.",
+  "es": "Elige cómo nos enteramos de cada uno de estos asuntos. Con una notificación o sin nada, el evento sigue su curso habitual, y las mismas acciones siguen a nuestro alcance en los paneles y menús."
+ },
+ "te_pop_none": {
+  "en": "Nothing",
+  "es": "Nada"
+ },
+ "te_pop_notice": {
+  "en": "Notification",
+  "es": "Notificación"
+ },
+ "te_pop_title": {
+  "en": "Popups",
+  "es": "Ventanas emergentes"
+ },
  "te_prc_ceilings_modifier_desc": {
   "en": "The government has set the highest price that common goods may be sold for.",
   "es": "El gobierno ha fijado el precio máximo al que se pueden vender los bienes corrientes."
@@ -16408,8 +16848,8 @@
   "es": "[INITIATOR_COUNTRY.GetName] está enviando armas y dinero a [TARGET_COUNTRY.GetName] para su guerra."
  },
  "te_px_arms_action_desc": {
-  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. Everyone can see who is sending them. A country can arm only one other country at a time.",
-  "es": "Armar a un país en guerra sin sumarse a ella. Mientras dure la guerra, el ejército del país armado lucha con Armas extranjeras y su [concept_treasury|l] recibe dinero del nuestro cada mes. Todo el mundo puede ver quién las envía. Un país solo puede armar a otro país a la vez."
+  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "es": "Armar a un país en guerra sin sumarse a ella. Mientras dure la guerra, el ejército del país armado lucha con Armas extranjeras y su [concept_treasury|l] recibe dinero del nuestro cada mes. Si está ocupado, las armas también aumentan su [concept_te_resistance|l]. Todo el mundo puede ver quién las envía. Un país solo puede armar a otro país o [concept_te_rebellion|l] a la vez."
  },
  "te_px_arms_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] sends arms to [TARGET_COUNTRY.GetName]",
@@ -16430,6 +16870,54 @@
  "te_px_foreign_arms_modifier_desc": {
   "en": "Countries outside our war are sending us weapons, ammunition and instructors.",
   "es": "Países ajenos a nuestra guerra nos envían armas, munición e instructores."
+ },
+ "te_px_offer_action_desc": {
+  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "es": "Ofrecer armas a un país en guerra, sin sumarse a ella. Si acepta, su ejército lucha con Armas extranjeras mientras dure la guerra y su [concept_treasury|l] recibe dinero del nuestro cada mes. Si está ocupado, las armas también aumentan su [concept_te_resistance|l]. Todo el mundo puede ver quién las envía. Un país solo puede armar a otro país o [concept_te_rebellion|l] a la vez."
+ },
+ "te_px_offer_action_effect_desc_first": {
+  "en": "We offer arms to [TARGET_COUNTRY.GetName]",
+  "es": "Ofrecemos armas a [TARGET_COUNTRY.GetName]"
+ },
+ "te_px_offer_action_effect_desc_global": {
+  "en": "Offers arms to a country at war",
+  "es": "Ofrece armas a un país en guerra"
+ },
+ "te_px_offer_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] offers arms to [TARGET_COUNTRY.GetName]",
+  "es": "[COUNTRY.GetName] ofrece armas a [TARGET_COUNTRY.GetName]"
+ },
+ "te_px_rebels_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in our country.",
+  "es": "[INITIATOR_COUNTRY.GetName] ha dejado de armar a los rebeldes de nuestro país."
+ },
+ "te_px_rebels_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in our country.",
+  "es": "[INITIATOR_COUNTRY.GetName] está enviando armas y dinero a los rebeldes de nuestro país."
+ },
+ "te_px_rebels_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] ha dejado de armar a los rebeldes de [TARGET_COUNTRY.GetName]."
+ },
+ "te_px_rebels_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] está enviando armas y dinero a los rebeldes de [TARGET_COUNTRY.GetName]."
+ },
+ "te_px_rebels_action_desc": {
+  "en": "Arm a [concept_te_rebellion] in another country. If the country has two, the arms go to the one that holds more ground. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "es": "Armar una [concept_te_rebellion|l] en otro país. Si el país tiene dos, las armas van a la que controla más terreno. Todo el mundo puede ver quién las envía. Un país solo puede armar a otro país o [concept_te_rebellion|l] a la vez."
+ },
+ "te_px_rebels_action_effect_desc_first": {
+  "en": "[COUNTRY.GetAdjectiveNoFlag] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "es": "El gobierno [COUNTRY.GetAdjectiveNoFlag] arma a los rebeldes de [TARGET_COUNTRY.GetName]"
+ },
+ "te_px_rebels_action_effect_desc_global": {
+  "en": "Arms rebels in another country",
+  "es": "Arma a los rebeldes de otro país"
+ },
+ "te_px_rebels_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "es": "[COUNTRY.GetName] arma a los rebeldes de [TARGET_COUNTRY.GetName]"
  },
  "te_px_yielded_modifier_desc": {
   "en": "We stopped arming a country at war because its enemy told us to.",
@@ -16480,8 +16968,8 @@
   "es": "El gobierno está imponiendo la ley nacional a un bloque regional que la rechazó. El coste es mayor contra un bloque con una Guardia estatal fuerte."
  },
  "te_rb_entitled_caucus_desc": {
-  "en": "An Entitled regional bloc's members in the legislature vote down the government's reforms. The stronger its Caucus, the harder a reform is to pass.",
-  "es": "Los miembros de un bloque regional con derechos adquiridos en el legislativo votan en contra de las reformas del gobierno. Cuanto más fuerte es su Bancada regional, más difícil es aprobar una reforma."
+  "en": "A regional bloc's members in the legislature vote down the government's reforms. The stronger its Caucus and the higher its Entitlement, the harder a reform is to pass.",
+  "es": "Los miembros de un bloque regional en el legislativo votan en contra de las reformas del gobierno. Cuanto más fuerte es su Bancada regional y mayor su sensación de derecho adquirido, más difícil es aprobar una reforma."
  },
  "te_rb_fiscal_compact_desc": {
   "en": "This state's regional bloc has a fiscal compact with the capital, and the region keeps part of its taxes.",
@@ -17034,6 +17522,54 @@
  "te_spr_went_over_desc": {
   "en": "We had declared ourselves non-aligned, and we gave it up.",
   "es": "Nos habíamos declarado no alineados, y lo abandonamos."
+ },
+ "te_stationed_forces": {
+  "en": "Stationed Forces",
+  "es": "Fuerzas destacadas"
+ },
+ "te_stationed_forces_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] keeps soldiers in [TARGET_COUNTRY.GetNameNoFormatting] and defends it as a fellow member",
+  "es": "[SOURCE_COUNTRY.GetNameNoFormatting] mantiene soldados en [TARGET_COUNTRY.GetNameNoFormatting] y lo defiende como miembro de la misma organización"
+ },
+ "te_stationed_forces_desc": {
+  "en": "Our garrison abroad is small, but whoever attacks there attacks us too.",
+  "es": "Nuestra guarnición en el extranjero es pequeña, pero quien ataque allí nos ataca también a nosotros."
+ },
+ "te_stationed_forces_effects_desc": {
+  "en": "• The same as $guarantee_independence$, for 80% less [concept_influence].\\n• Between countries of the same [concept_rank] too.\\n• Only between two members of a defense organization. It ends if either leaves.",
+  "es": "• Lo mismo que $guarantee_independence$, por un 80% menos de [concept_influence|l].\\n• También entre países del mismo [concept_rank|l].\\n• Solo entre dos miembros de una organización de defensa. Termina si cualquiera de los dos la abandona."
+ },
+ "te_status_of_forces": {
+  "en": "Status of Forces Agreement",
+  "es": "Acuerdo sobre el estatuto de las fuerzas"
+ },
+ "te_status_of_forces_article_short_desc": {
+  "en": "[TARGET_COUNTRY.GetNameNoFormatting] can march $concept_armies$ through [SOURCE_COUNTRY.GetNameNoFormatting] as a fellow member",
+  "es": "[TARGET_COUNTRY.GetNameNoFormatting] puede hacer pasar $concept_armies$ por [SOURCE_COUNTRY.GetNameNoFormatting] como miembro de la misma organización"
+ },
+ "te_status_of_forces_desc": {
+  "en": "Settled terms for an ally's soldiers on our soil: where they may go, and whose courts they answer to.",
+  "es": "Condiciones pactadas para los soldados de un aliado en nuestro territorio: adónde pueden ir y ante qué tribunales responden."
+ },
+ "te_status_of_forces_effects_desc": {
+  "en": "• The same as $military_access$, for less than half the [concept_influence].\\n• Only between two members of a defense organization. It ends if either leaves.",
+  "es": "• Lo mismo que $military_access$, por menos de la mitad de [concept_influence|l].\\n• Solo entre dos miembros de una organización de defensa. Termina si cualquiera de los dos la abandona."
+ },
+ "te_support_for_entry": {
+  "en": "Support for Entry",
+  "es": "Apoyo al ingreso"
+ },
+ "te_support_for_entry_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will vote for the entry of [TARGET_COUNTRY.GetNameNoFormatting] into its organizations",
+  "es": "[SOURCE_COUNTRY.GetNameNoFormatting] votará a favor del ingreso de [TARGET_COUNTRY.GetNameNoFormatting] en sus organizaciones"
+ },
+ "te_support_for_entry_desc": {
+  "en": "A promise to back a country that wants to join an international organization. A member can sell its support or give it to a friend, and the votes needed to get in can be gathered before the country asks.",
+  "es": "La promesa de respaldar a un país que quiere ingresar en una organización internacional. Un miembro puede vender su apoyo o dárselo a un amigo, y los votos necesarios para entrar pueden reunirse antes de que el país lo pida."
+ },
+ "te_support_for_entry_effects_desc": {
+  "en": "• $te_support_for_entry_tt$\\n• Improves relations over time (at most +20).\\n• Ends once the target country sits in every organization where the source country could vote for it, or if the two go to war.",
+  "es": "• $te_support_for_entry_tt$\\n• Mejora las relaciones con el tiempo (como máximo +20).\\n• Termina cuando el país objetivo esté en todas las organizaciones en las que el país de origen podía votar por él, o si ambos entran en guerra."
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",

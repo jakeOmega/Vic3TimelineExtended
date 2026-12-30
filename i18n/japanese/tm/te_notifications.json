@@ -31,13 +31,69 @@
   "en": "Banking Panic",
   "ja": "銀行パニック"
  },
+ "alert_ch_slot_empty_action": {
+  "en": "$ch_sp_picker_title$ window",
+  "ja": "$ch_sp_picker_title$ウィンドウ"
+ },
+ "alert_ch_slot_empty_desc": {
+  "en": "We have [concept_ch_specialty] slots open with nothing in them: #v [GetPlayer.MakeScope.ScriptValue('ch_slots_free')|0]#!. An empty slot wins no [concept_ch_prize].",
+  "ja": "何も入っていない[concept_ch_specialty]の枠があります：#v [GetPlayer.MakeScope.ScriptValue('ch_slots_free')|0]#!。空の枠は[concept_ch_prize]を獲得しません。"
+ },
+ "alert_ch_slot_empty_hint": {
+  "en": "The $ch_sp_picker_title$ window lists every specialty with what it would win for us. A new choice takes years to establish, so an early one pays sooner.",
+  "ja": "$ch_sp_picker_title$ウィンドウには、すべての得意分野と、それぞれの獲得見込みが一覧表示されます。新しい選択は定着に何年もかかるため、早く選ぶほど早く実を結びます。"
+ },
+ "alert_ch_slot_empty_name": {
+  "en": "Empty Specialty Slot",
+  "ja": "得意分野の空き枠"
+ },
+ "alert_ch_soft_power_falling_desc": {
+  "en": "Our [Concept('concept_ch_institute','Cultural Institutes')] cost more [concept_ch_soft_power] than we earn. We earn #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_gross')|1]#! a month and their upkeep is #v [GetPlayer.MakeScope.ScriptValue('ch_institute_upkeep')|1]#!. We hold #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!, and once that is gone we go into debt.",
+  "ja": "我が国の[Concept('concept_ch_institute','文化機関')]にかかる[concept_ch_soft_power]が、収入を上回っています。収入は月に#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_gross')|1]#!、維持費は#v [GetPlayer.MakeScope.ScriptValue('ch_institute_upkeep')|1]#!です。蓄えは#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!で、使い切ると赤字になります。"
+ },
+ "alert_ch_soft_power_falling_hint": {
+  "en": "Closing an institute, from its host's diplomatic actions, lowers the upkeep of all the others. This alert is checked each month, so it can stay for a few weeks after one closes.",
+  "ja": "受入国の外交アクションから機関を1つ閉鎖すると、他のすべての機関の維持費が下がります。この警告は毎月確認されるため、閉鎖後も数週間残ることがあります。"
+ },
+ "alert_ch_soft_power_falling_name": {
+  "en": "Soft Power Falling",
+  "ja": "ソフトパワーの減少"
+ },
+ "alert_ch_soft_power_full_action": {
+  "en": "$je_ch_widget_softpower_header$ section on the $te_window_tab_cultural_hegemony$ tab of the $te_systems_window_title$ window",
+  "ja": "$te_systems_window_title$ウィンドウの$te_window_tab_cultural_hegemony$タブにある$je_ch_widget_softpower_header$欄"
+ },
+ "alert_ch_soft_power_full_desc": {
+  "en": "We hold #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#! [concept_ch_soft_power] we can store, and we earn #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_display')|1]#! a month. Income that does not fit is lost.",
+  "ja": "蓄えられる[concept_ch_soft_power]の上限#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#!のうち#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!を保有しており、月に#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_display')|1]#!を得ています。入りきらない収入は失われます。"
+ },
+ "alert_ch_soft_power_full_hint": {
+  "en": "The $je_ch_widget_softpower_header$ section has the acts for our own country and our power bloc. Acts aimed at another country are among its diplomatic actions. This alert goes once the stock has room for a month's income.",
+  "ja": "$je_ch_widget_softpower_header$欄には、自国と勢力ブロック向けの施策があります。他国を対象とする施策は、その国の外交アクションにあります。蓄えに1か月分の収入の余裕ができると、この警告は消えます。"
+ },
+ "alert_ch_soft_power_full_name": {
+  "en": "Soft Power Full",
+  "ja": "ソフトパワー満杯"
+ },
+ "alert_ch_soft_power_in_debt_desc": {
+  "en": "Our [concept_ch_soft_power] is #R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!. While we are in debt, we gain more infamy, it decays more slowly, and our relations improve more slowly. The penalty is now at #R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_percent')|0]%#! of its full size.",
+  "ja": "我が国の[concept_ch_soft_power]は#R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!です。赤字の間は、悪名の獲得が増え、減少が遅くなり、関係の改善も遅くなります。現在のペナルティは最大の#R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_percent')|0]%#!です。"
+ },
+ "alert_ch_soft_power_in_debt_hint": {
+  "en": "The penalty is at its full size at a debt of #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_limit')|0]#!, a year of our income before upkeep. If the debt still grows there, our newest [Concept('concept_ch_institute','Cultural Institute')] closes each month. This alert goes once the stock is back to zero.",
+  "ja": "ペナルティは、赤字が維持費を引く前の収入1年分の#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_limit')|0]#!に達すると最大になります。その状態で赤字がなお増える場合は、毎月、最も新しい[Concept('concept_ch_institute','文化機関')]が閉鎖されます。蓄えがゼロに戻ると、この警告は消えます。"
+ },
+ "alert_ch_soft_power_in_debt_name": {
+  "en": "Soft Power in Debt",
+  "ja": "ソフトパワーの赤字"
+ },
  "alert_colonial_empire_falling_action": {
   "en": "$te_window_tab_colonial_empire$ tab of the $te_systems_window_title$ window",
   "ja": "$te_systems_window_title$ウィンドウの$te_window_tab_colonial_empire$タブ"
  },
  "alert_colonial_empire_falling_desc": {
-  "en": "[concept_colonial_stability] is #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!, under #v 30#!, and its projected change this month is #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!. At this rate it reads #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#! in a year. Below #v 40#! a colony with severely unaccepted people may declare independence, and at #v 0#! the empire collapses: up to three of our territories declare independence, two months apart.",
-  "ja": "[concept_colonial_stability]は#v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!で、#v 30#!を下回っており、今月の予測変化は#v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!。この調子では、1年後に#v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#!になる。#v 40#!を下回ると、深刻に受容されていない人々のいる植民地が独立を宣言することがあり、#v 0#!では帝国が崩壊する：最大3つの領土が、2か月ごとに独立を宣言する。"
+  "en": "[concept_colonial_stability] is #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!, under #v 30#!, and its projected change this month is #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!. At this rate it reads #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#! in a year. Below #v 40#! a colony with severely unaccepted people may declare independence, and at #v 0#! the empire collapses: up to three of our territories declare independence, two months apart, then one every three months for as long as stability would still be falling.",
+  "ja": "[concept_colonial_stability]は#v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!で、#v 30#!を下回っており、今月の予測変化は#v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!です。この調子では、1年後に#v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#!になります。#v 40#!を下回ると、深刻に受容されていない人々のいる植民地が独立を宣言することがあり、#v 0#!では帝国が崩壊します：最大3つの領土が2か月ごとに独立を宣言し、その後は安定がなお低下する状態が続くかぎり、3か月ごとに1つが宣言します。"
  },
  "alert_colonial_empire_falling_hint": {
   "en": "Why Stability Is Moving, in the $je_colonial_empire$ entry of the Journal and on the Colonial Empire tab of the Timeline Extended window, lists what moves the bar each month. Each level of a colonial program adds 33% of the program's full value to the bar.",
@@ -106,6 +162,34 @@
  "alert_nd_exchange_alert_name": {
   "en": "Nuclear Exchange Under Way",
   "ja": "核の応酬が進行中"
+ },
+ "alert_nd_freeze_over_ours_action": {
+  "en": "Military Panel",
+  "ja": "軍事パネル"
+ },
+ "alert_nd_freeze_over_ours_desc": {
+  "en": "The ten-year freeze on our nuclear weapons program, which we accepted in a nuclear crisis, has ended. The program still has no funding.",
+  "ja": "核危機で受け入れた、我が国の核兵器開発計画の10年間の凍結が終了しました。計画にはまだ資金がありません。"
+ },
+ "alert_nd_freeze_over_ours_hint": {
+  "en": "We can fund the program again under $je_nuclear_program_widget_programme_header$, in the $te_military_tab_nuclear$ tab of the Military panel. This alert goes when we do, or six months after the freeze ends.",
+  "ja": "軍事パネルの$te_military_tab_nuclear$タブの$je_nuclear_program_widget_programme_header$で、再び計画に資金を投じられます。資金を投じるか、凍結終了から6か月が経つと、この警告は消えます。"
+ },
+ "alert_nd_freeze_over_ours_name": {
+  "en": "Our Nuclear Freeze Has Ended",
+  "ja": "我が国の核凍結が終了"
+ },
+ "alert_nd_freeze_over_theirs_action": {
+  "en": "Military Panel",
+  "ja": "軍事パネル"
+ },
+ "alert_nd_freeze_over_theirs_hint": {
+  "en": "A rival or hostile country that funds its program again can be threatened over it once more, as long as the world believes it has no warheads. This alert goes six months after the freeze ends.",
+  "ja": "競合国や敵対国が再び計画に資金を投じた場合、世界がその国に核弾頭がないと考えているかぎり、もう一度脅すことができます。凍結終了から6か月で、この警告は消えます。"
+ },
+ "alert_nd_freeze_over_theirs_name": {
+  "en": "A Nuclear Freeze Has Ended",
+  "ja": "核凍結が終了"
  },
  "alert_nd_high_alert_held_action": {
   "en": "Military Panel",
@@ -222,6 +306,22 @@
  "alert_sr_rival_may_lead_name": {
   "en": "A Rival May Lead the Race",
   "ja": "ライバルが先行する恐れ"
+ },
+ "alert_te_infantry_short_alert_action": {
+  "en": "Military Formation Panel",
+  "ja": "軍の編隊パネル"
+ },
+ "alert_te_infantry_short_alert_desc": {
+  "en": "Under #v [GetPlayer.MakeScope.ScriptValue('te_infantry_minimum_pct')|0]%#! of the battalions in [SCOPE.GetRootScope.GetMilitaryFormation.GetName] are [GetCombatUnitGroup('combat_unit_group_infantry').GetName] or [GetCombatUnitGroup('combat_unit_group_marines').GetName], so its general takes a penalty.",
+  "ja": "[SCOPE.GetRootScope.GetMilitaryFormation.GetName]の大隊のうち、[GetCombatUnitGroup('combat_unit_group_infantry').GetName]または[GetCombatUnitGroup('combat_unit_group_marines').GetName]は#v [GetPlayer.MakeScope.ScriptValue('te_infantry_minimum_pct')|0]%#!未満のため、将軍がペナルティを受けています。"
+ },
+ "alert_te_infantry_short_alert_hint": {
+  "en": "Recruit [GetCombatUnitGroup('combat_unit_group_infantry').GetName] or [GetCombatUnitGroup('combat_unit_group_marines').GetName], or move other battalions out. The penalty is updated every month.",
+  "ja": "[GetCombatUnitGroup('combat_unit_group_infantry').GetName]または[GetCombatUnitGroup('combat_unit_group_marines').GetName]を採用するか、他の大隊を外してください。ペナルティは毎月更新されます。"
+ },
+ "alert_te_infantry_short_alert_name": {
+  "en": "Too Little Infantry: [SCOPE.GetRootScope.GetMilitaryFormation.GetName]",
+  "ja": "歩兵不足：[SCOPE.GetRootScope.GetMilitaryFormation.GetName]"
  },
  "alert_te_io_vote_open_action": {
   "en": "$te_io_title$ window",
@@ -387,6 +487,22 @@
   "en": "Banking Panic Unanswered",
   "ja": "対応のない銀行恐慌"
  },
+ "ch_slot_empty_setting_name": {
+  "en": "Empty Specialty Slot",
+  "ja": "得意分野の空き枠"
+ },
+ "ch_soft_power_falling_setting_name": {
+  "en": "Soft Power Falling",
+  "ja": "ソフトパワーの減少"
+ },
+ "ch_soft_power_full_setting_name": {
+  "en": "Soft Power Full",
+  "ja": "ソフトパワー満杯"
+ },
+ "ch_soft_power_in_debt_setting_name": {
+  "en": "Soft Power in Debt",
+  "ja": "ソフトパワーの赤字"
+ },
  "colonial_empire_falling_setting_name": {
   "en": "Colonial Stability Falling",
   "ja": "植民地の安定が低下中"
@@ -406,6 +522,14 @@
  "nd_exchange_alert_setting_name": {
   "en": "Nuclear Exchange Under Way",
   "ja": "核の応酬が進行中"
+ },
+ "nd_freeze_over_ours_setting_name": {
+  "en": "Our Nuclear Freeze Has Ended",
+  "ja": "我が国の核凍結が終了"
+ },
+ "nd_freeze_over_theirs_setting_name": {
+  "en": "Another Country's Nuclear Freeze Has Ended",
+  "ja": "他国の核凍結が終了"
  },
  "nd_high_alert_held_setting_name": {
   "en": "Nuclear Forces Held at High Alert",
@@ -442,6 +566,46 @@
  "notification_banking_overdraft_lift_notice_name": {
   "en": "Intervention Budget Overdrawn",
   "ja": "介入予算の超過"
+ },
+ "notification_ch_cover_blown_desc": {
+  "en": "[SCOPE.sCountry('ch_cover_host').GetName] has found a covert operation behind our Cultural Institute there. The institute is closed.",
+  "ja": "[SCOPE.sCountry('ch_cover_host').GetName]が、同国にある我が国の文化機関の陰で行っていた秘密工作を発見しました。機関は閉鎖されました。"
+ },
+ "notification_ch_cover_blown_host_desc": {
+  "en": "We have closed the Cultural Institute of [SCOPE.sCountry('ch_cover_owner').GetName]. It was hiding a covert operation.",
+  "ja": "我々は[SCOPE.sCountry('ch_cover_owner').GetName]の文化機関を閉鎖しました。秘密工作を隠していたのです。"
+ },
+ "notification_ch_cover_blown_host_name": {
+  "en": "A Foreign Institute Closed",
+  "ja": "外国の機関を閉鎖"
+ },
+ "notification_ch_cover_blown_name": {
+  "en": "Our Institute Is Exposed",
+  "ja": "我が国の機関が露見"
+ },
+ "notification_ch_institute_unpaid_desc": {
+  "en": "We can no longer pay for all our [Concept('concept_ch_institute','Cultural Institutes')], so the newest, in [SCOPE.sCountry('ch_unpaid_host').GetName], has closed. If our [concept_ch_soft_power] debt still grows, another will close next month.",
+  "ja": "すべての[Concept('concept_ch_institute','文化機関')]の費用を払えなくなったため、[SCOPE.sCountry('ch_unpaid_host').GetName]にある最も新しい機関が閉鎖されました。[concept_ch_soft_power]の赤字がなお増える場合は、来月もう1つ閉鎖されます。"
+ },
+ "notification_ch_institute_unpaid_name": {
+  "en": "An Institute We Couldn't Pay For",
+  "ja": "払いきれなかった機関"
+ },
+ "notification_ch_mediation_offered_desc": {
+  "en": "[SCOPE.sCountry('ch_mediator').GetName] has stepped in between us and [SCOPE.sCountry('ch_mediated_a').GetName]. Both countries will lose war support each week while its mediators work.",
+  "ja": "[SCOPE.sCountry('ch_mediator').GetName]が、我が国と[SCOPE.sCountry('ch_mediated_a').GetName]の間に仲介に入りました。調停者が活動している間、両国は毎週戦争支持率を失います。"
+ },
+ "notification_ch_mediation_offered_name": {
+  "en": "Mediation Offered",
+  "ja": "仲介の申し出あり"
+ },
+ "notification_ch_mediation_peace_desc": {
+  "en": "[SCOPE.sCountry('ch_mediated_a').GetName] and [SCOPE.sCountry('ch_mediated_b').GetName] have made peace while our mediators were at the table.",
+  "ja": "我が国の調停者が交渉の席にいる間に、[SCOPE.sCountry('ch_mediated_a').GetName]と[SCOPE.sCountry('ch_mediated_b').GetName]が和平しました。"
+ },
+ "notification_ch_mediation_peace_name": {
+  "en": "A Peace We Brokered",
+  "ja": "我々が仲介した和平"
  },
  "notification_ch_we_games_revived_desc": {
   "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the Olympic Games and will host the first ones in two years. They will be held every four years after that.",
@@ -810,6 +974,14 @@
  "notification_decol_truce_proposal_declined_notice_name": {
   "en": "Truce Refused",
   "ja": "停戦協定の拒否"
+ },
+ "notification_decol_wave_stopped_notice_desc": {
+  "en": "Our colonial empire has stopped falling apart. Our [concept_colonial_stability] would no longer fall, so the territories we still hold stay with us for now.",
+  "ja": "我が国の植民地帝国の崩壊は止まりました。[concept_colonial_stability]はもう低下しないため、まだ保持している領土は当面我が国にとどまります。"
+ },
+ "notification_decol_wave_stopped_notice_name": {
+  "en": "The Collapse Stops",
+  "ja": "崩壊の停止"
  },
  "notification_espionage_agent_quietly_exposed_desc": {
   "en": "One of our intelligence operatives has been quietly returned via a prisoner exchange with [SCOPE.sCountry('espionage_catcher').GetName]. Our network in the region is compromised.",
@@ -3079,6 +3251,14 @@
   "en": "Sex Education Ended",
   "ja": "性教育の終了"
  },
+ "notification_te_gar_taken_notice_desc": {
+  "en": "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel.",
+  "ja": "戦争で獲得した[SCOPE.sState('te_gar_taken').GetName]の住民は、我々を歓迎していません。[concept_te_reb_garrison]がなければ、反乱を起こすおそれがあります。"
+ },
+ "notification_te_gar_taken_notice_name": {
+  "en": "Conquered Land Needs a Garrison",
+  "ja": "征服地に駐屯軍が必要"
+ },
  "notification_te_io_msg_against_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
   "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は、我が国に対して5年間の対抗措置をとることを決定しました。"
@@ -3096,12 +3276,20 @@
   "ja": "加盟国への要請"
  },
  "notification_te_io_msg_carried_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted [GetPlayer.GetCustom('te_io_ev_what')].",
-  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は[GetPlayer.GetCustom('te_io_ev_what')]を可決しました。"
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は[GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')]を可決しました。"
  },
  "notification_te_io_msg_carried_name": {
   "en": "Motion Carried",
   "ja": "動議の可決"
+ },
+ "notification_te_io_msg_embargo_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to embargo us. Every member that voted for it takes part.",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は我が国への禁輸を可決しました。賛成した全加盟国が参加します。"
+ },
+ "notification_te_io_msg_embargo_name": {
+  "en": "Embargoed by an Organization",
+  "ja": "国際機構による禁輸"
  },
  "notification_te_io_msg_ended_desc": {
   "en": "We are the last member of the [GetPlayer.GetCustom('te_io_ev_name')], and it is no more.",
@@ -3120,8 +3308,8 @@
   "ja": "侵略行為による除名"
  },
  "notification_te_io_msg_failed_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')].",
-  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は[GetPlayer.GetCustom('te_io_ev_what')]を否決しました。"
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は[GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')]を否決しました。"
  },
  "notification_te_io_msg_failed_name": {
   "en": "Motion Defeated",
@@ -3134,6 +3322,22 @@
  "notification_te_io_msg_founded_name": {
   "en": "Organization Founded",
   "ja": "機構の設立"
+ },
+ "notification_te_io_msg_joined_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken a seat in the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]が[GetPlayer.GetCustom('te_io_ev_name')]に議席を得ました。"
+ },
+ "notification_te_io_msg_joined_name": {
+  "en": "New Member",
+  "ja": "新規加盟国"
+ },
+ "notification_te_io_msg_turned_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for our embargo on a fellow member.",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は、加盟国への禁輸を理由に我が国を追放しました。"
+ },
+ "notification_te_io_msg_turned_name": {
+  "en": "Expelled for an Embargo",
+  "ja": "禁輸による追放"
  },
  "notification_te_law_replaced_notice_desc": {
   "en": "One of our laws could no longer stand with our other laws or with what we have researched. [SCOPE.sLaw('te_law_sweep_new_law').GetName] has taken its place.",
@@ -3812,8 +4016,8 @@
   "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]への公約の期限"
  },
  "notification_te_pa_pv_counter_note_desc": {
-  "en": "Our privileges have made the organization of the [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] entitled, and its Demand runs against what the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] wants. The [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] turns toward revolt, and stays more radical while the organization is past the line.",
-  "ja": "我が国の特権により、[SCOPE.sPoliticalMovement('te_pa_note_by').GetName]の組織が受給資格ありとなり、その要求は[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]の望みと対立しています。[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]は反乱へと傾き、組織が一線を越えている間はより急進的なままです。"
+  "en": "Our privileges have made the organization of the [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] feel entitled, and its Demand runs against what the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] wants. The [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] turns toward revolt, and stays more radical while the organization keeps its privileges.",
+  "ja": "我が国の特権により、[SCOPE.sPoliticalMovement('te_pa_note_by').GetName]の組織は特権を当然視するようになり、その要求は[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]の望みと対立しています。[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]は反乱へと傾き、組織が特権を保っている間はより急進的なままです。"
  },
  "notification_te_pa_pv_counter_note_name": {
   "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Turned Toward Revolt",
@@ -3821,7 +4025,7 @@
  },
  "notification_te_pa_pv_neg_short_desc": {
   "en": "Our Favor with [SCOPE.sCompany('te_pa_note_firm').GetName] won't cover another year of the liability it accepted. At the next charge we must enforce it against the firm's will or let it lapse.",
-  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]に対する我が国への好意は、会社が受け入れた責任をもう1年分まかなうには足りません。次の請求時に、会社の意に反して履行させるか、失効させるかを選ばなければなりません。"
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]に対する我が国への好意は、会社が受け入れた負担措置をもう1年分まかなうには足りません。次の請求時に、会社の意に反して履行させるか、失効させるかを選ばなければなりません。"
  },
  "notification_te_pa_pv_neg_short_name": {
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Favor Running Short",
@@ -3899,6 +4103,70 @@
   "en": "Our Enemy Is Being Armed",
   "ja": "敵が武器を供与されている"
  },
+ "notification_te_px_offer_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has refused our arms.",
+  "ja": "[SCOPE.sCountry('te_px_c').GetName]が我が国の武器を拒否しました。"
+ },
+ "notification_te_px_offer_refused_notice_name": {
+  "en": "Our Arms Were Refused",
+  "ja": "武器供与が拒否された"
+ },
+ "notification_te_px_offer_taken_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has accepted our arms. We send them while its war lasts.",
+  "ja": "[SCOPE.sCountry('te_px_c').GetName]が我が国の武器を受け入れました。同国の戦争が続く間、武器を送ります。"
+ },
+ "notification_te_px_offer_taken_notice_name": {
+  "en": "Our Arms Were Accepted",
+  "ja": "武器供与が受け入れられた"
+ },
+ "notification_te_px_patron_war_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName], whose rebellion we armed, is fighting [SCOPE.sCountry('te_px_origin').GetName] for its independence. We can go on arming it with $te_px_offer_action$, in the diplomatic actions.",
+  "ja": "我々が反乱に武器を与えた[SCOPE.sCountry('te_px_rebels').GetName]が、独立を求めて[SCOPE.sCountry('te_px_origin').GetName]と戦っています。外交アクションの$te_px_offer_action$で、引き続き武器を与えることができます。"
+ },
+ "notification_te_px_patron_war_notice_name": {
+  "en": "The Rebels We Armed Are at War",
+  "ja": "武器を与えた反乱軍が戦争中"
+ },
+ "notification_te_px_rebels_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to the rebels in [SCOPE.sState('te_px_rb_seat').GetName].",
+  "ja": "[SCOPE.sCountry('te_px_backer').GetName]が[SCOPE.sState('te_px_rb_seat').GetName]の反乱軍に武器と資金を送っています。"
+ },
+ "notification_te_px_rebels_armed_notice_name": {
+  "en": "Our Rebels Are Being Armed",
+  "ja": "我が国の反乱軍に武器が渡っている"
+ },
+ "notification_te_px_rebels_dropped_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped arming our rebels, as we demanded.",
+  "ja": "我々の要求どおり、[SCOPE.sCountry('te_px_backer').GetName]が我が国の反乱軍への武器供与を停止しました。"
+ },
+ "notification_te_px_rebels_dropped_notice_name": {
+  "en": "The Rebels Lose a Backer",
+  "ja": "反乱軍が支援国を失う"
+ },
+ "notification_te_px_rebels_kept_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming our rebels.",
+  "ja": "[SCOPE.sCountry('te_px_backer').GetName]は我が国の反乱軍への武器供与を続けます。"
+ },
+ "notification_te_px_rebels_kept_notice_name": {
+  "en": "Our Demand Was Refused",
+  "ja": "我々の要求が拒否された"
+ },
+ "notification_te_px_rebels_over_notice_desc": {
+  "en": "The rebels in [SCOPE.sCountry('te_px_rb_t').GetName] are no longer fighting. The arms we sent are still there.",
+  "ja": "[SCOPE.sCountry('te_px_rb_t').GetName]の反乱軍は戦いをやめました。我々が送った武器はまだ現地にあります。"
+ },
+ "notification_te_px_rebels_over_notice_name": {
+  "en": "The Rebellion We Armed Is Over",
+  "ja": "武器を与えた反乱の終結"
+ },
+ "notification_te_px_stake_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName] is at war with the government of [SCOPE.sCountry('te_px_origin').GetName]. We can send weapons to either side with $te_px_offer_action$, in the diplomatic actions.",
+  "ja": "[SCOPE.sCountry('te_px_rebels').GetName]は[SCOPE.sCountry('te_px_origin').GetName]政府と交戦中です。外交アクションの$te_px_offer_action$で、どちらの側にも武器を送ることができます。"
+ },
+ "notification_te_px_stake_notice_name": {
+  "en": "Civil War Abroad",
+  "ja": "他国の内戦"
+ },
  "notification_te_reb_spread_notice_desc": {
   "en": "The rebellion that began in [SCOPE.sState('te_reb_seat').GetName] has reached [SCOPE.sState('te_reb_spread_to').GetName].",
   "ja": "[SCOPE.sState('te_reb_seat').GetName]で始まった反乱が、[SCOPE.sState('te_reb_spread_to').GetName]に広がりました。"
@@ -3906,6 +4174,14 @@
  "notification_te_reb_spread_notice_name": {
   "en": "The Rebellion Spreads",
   "ja": "反乱の拡大"
+ },
+ "notification_te_reb_start_notice_desc": {
+  "en": "The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] has taken up arms in [SCOPE.sState('te_reb_seat').GetName]. We are holding the towns. The answer can be changed in the journal.",
+  "ja": "[SCOPE.sPoliticalMovement('te_reb_mv').GetName]が[SCOPE.sState('te_reb_seat').GetName]で武器を取りました。我々は町を確保しています。対応はジャーナルで変更できます。"
+ },
+ "notification_te_reb_start_notice_name": {
+  "en": "A Rebellion Begins",
+  "ja": "反乱の勃発"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
@@ -4486,6 +4762,10 @@
  "sr_rival_may_lead_setting_name": {
   "en": "Space Race Rival May Lead",
   "ja": "宇宙開発競争のライバルが首位に立つ恐れ"
+ },
+ "te_infantry_short_alert_setting_name": {
+  "en": "Too Little Infantry",
+  "ja": "歩兵不足"
  },
  "te_io_vote_open_setting_name": {
   "en": "Vote Open",

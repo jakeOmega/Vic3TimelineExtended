@@ -6607,6 +6607,9 @@ When a generator numbers its rows by position (Solar System Colonization's `gen_
 ### An Institution No Law Grants Logs an Error at Load
 
 An `institution_*` type must be named by some law's `institution = ` line, or the game logs `No Laws unlock this Institution! Institution: <name>` (institution_type.cpp) when it loads (seen 2026-12-22, when the Migration Controls institution was retired but kept for old saves). To retire one, move the line to a law no country can enact. `test_ai_institution_laws.py` checks that every institution has a law.
+A save keeps the retired institution at level 1, and a level's bureaucracy grows with the population whatever its
+modifiers say, so also set its `country_institution_cost_<key>_mult = -1` in `INJECT:base_values` and add it to
+`RETIRED_INSTITUTIONS` in `gen_budget_breakdown.py`.
 
 ### 1.15: military reach, losing a war, institution and formal names (#1447–#1452)
 
@@ -7260,6 +7263,11 @@ inside a script value's iterator (`occupation_values.txt`, `01_power_bloc_values
 nothing because the iterator sits at the value's root or under a saved scope, whose type the check doesn't know, or the
 `if` tests something any scope takes (`exists`, `ROOT = { }`). The mod's `te_pa_fv_gov_top_hostile` is that unflagged
 shape too, and reads right.
+
+A `modifier:` read is typed the same way: `state_region = { every_scope_state = { add = { value = arable_land multiply =
+modifier:state_arable_land_mult } } }` logged `Invalid scope types for event target link, link: modifier` on every
+launch (2026-12-29), though the sum was right (a region with 80 base land was given 252, which a refused read can't
+give). Put the state's part in a script value of its own and `add` that by name.
 
 ## A Company's Profit Is Its Headquarters' `weekly_profit`, Summed With Its Regional Headquarters'
 

@@ -123,6 +123,18 @@
   "en": "Tax Breaks allows the government to reduce taxes locally, increasing approval.",
   "ja": "税制優遇により、政府は地方の税を引き下げ、支持を高めることができます。"
  },
+ "decree_te_arm_guerrillas": {
+  "en": "Arm Guerrillas",
+  "ja": "ゲリラへの武器供与"
+ },
+ "decree_te_arm_guerrillas_desc": {
+  "en": "Give the villages rifles, before the enemy comes or behind its lines. While an enemy holds the state, its people resist more.\\n\\nThe rifles stay for ten years after the war. If we keep the state, crime, armed organizations and rebels there have more weapons. If we lose it, the new owner finds it harder to hold.",
+  "ja": "敵が来る前、あるいは敵の背後で、村々に小銃を与えます。敵がその州を占領している間、住民はより激しく抵抗します。\\n\\n小銃は戦後10年間残ります。我が国が州を保てば、そこでは犯罪組織、武装組織、反乱者がより多くの武器を持ちます。州を失えば、新しい持ち主は支配を維持しにくくなります。"
+ },
+ "decree_te_arm_guerrillas_war_tt": {
+  "en": "We are at war, or a war is coming",
+  "ja": "戦争中であるか、戦争が迫っている"
+ },
  "decree_trade_reform": {
   "en": "Trade Reform",
   "ja": "貿易改革"

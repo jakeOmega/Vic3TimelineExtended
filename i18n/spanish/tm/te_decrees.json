@@ -123,6 +123,18 @@
   "en": "Tax Breaks allows the government to reduce taxes locally, increasing approval.",
   "es": "Las exenciones fiscales permiten al gobierno reducir los impuestos a nivel local, lo que aumenta la aprobación."
  },
+ "decree_te_arm_guerrillas": {
+  "en": "Arm Guerrillas",
+  "es": "Armar guerrillas"
+ },
+ "decree_te_arm_guerrillas_desc": {
+  "en": "Give the villages rifles, before the enemy comes or behind its lines. While an enemy holds the state, its people resist more.\\n\\nThe rifles stay for ten years after the war. If we keep the state, crime, armed organizations and rebels there have more weapons. If we lose it, the new owner finds it harder to hold.",
+  "es": "Dar fusiles a las aldeas, antes de que llegue el enemigo o tras sus líneas. Mientras un enemigo ocupa el estado, su gente resiste más.\\n\\nLos fusiles se quedan diez años después de la guerra. Si conservamos el estado, la delincuencia, las organizaciones armadas y los rebeldes de allí tienen más armas. Si lo perdemos, al nuevo dueño le costará más retenerlo."
+ },
+ "decree_te_arm_guerrillas_war_tt": {
+  "en": "We are at war, or a war is coming",
+  "es": "Estamos en guerra, o se avecina una"
+ },
  "decree_trade_reform": {
   "en": "Trade Reform",
   "es": "Reforma comercial"

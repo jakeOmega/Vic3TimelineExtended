@@ -835,6 +835,28 @@ class PeopleTest(unittest.TestCase):
     def test_tables_have_no_problems(self):
         self.assertEqual([], self.people.problems())
 
+    def test_a_wing_stands_for_every_air_base(self):
+        text = self.people.air_wing_script()
+        countries = re.findall(r"\n\t\tc:(\w+) \?= \{\n(.*?)\n\t\t\}", text, re.S)
+        self.assertEqual([r["tag"] for r in self.people.air_wings()], [tag for tag, _ in countries])
+        for tag, block in countries:
+            levels = sum(int(n) for n in re.findall(r"LEVELS = (\d+)", block))
+            bombers, interceptors = map(float, re.search(r"BOMBERS = ([\d.]+) INTERCEPTORS = ([\d.]+)", block).groups())
+            self.assertAlmostEqual(levels, bombers + interceptors, msg=tag)
+        self.assertIn("limit = { te_air_war_on = yes }", text)
+        self.assertEqual("pm_air_base_jets", self.people.air_crew("USA"))
+        self.assertEqual("pm_air_base", self.people.air_crew("RUS"))
+
+    def test_mistakes_in_the_air_wings(self):
+        row = {"tag": "FIN", "bases": "UUSIMAA=1", "industry": "0", "railways": "0", "sources": "", "note": ""}
+        for change, said in (({}, None), ({"tag": "CHI"}, "no technology"), ({"bases": "TEXAS=1"}, "holds no land"),
+                             ({"bases": "UUSIMAA=0.5"}, "whole number"), ({"industry": "80", "railways": "40"}, "percentages"),
+                             ({"sources": "nobody"}, "no source")):
+            with unittest.mock.patch.object(self.people, "air_wings", lambda change=change: [row | change]):
+                found = self.people.air_wing_problems()
+            self.assertEqual(said is None, not found, (change, found))
+            self.assertTrue(said is None or any(said in line for line in found), (change, found))
+
     def test_mistakes_in_a_leader(self):
         self.assertEqual([], self.people.leader_problems(self.TRUMAN))
         for column, value, said in (("roles", "king", "no role"), ("born", "1884", "is not a date"), ("culture", "texan", "no culture"),
@@ -1300,6 +1322,27 @@ class SystemsTest(unittest.TestCase):
                  for tag, seen, tech in (("RUS", 3548, 0.5), ("GBR", 3956, 0.5), ("ITA", 627, 0.3))}
         self.assertGreater(after["RUS"], 1.05 * after["GBR"])
         self.assertLess(after["ITA"], 0.9 * 576)  # a major power needs 2.5 times the average, and keeps its rank at 0.9 of that
+
+    def test_rebellions_under_way_have_their_movement_and_land(self):
+        """Each rebel movement is made on day one and seated in February, on land the country holds."""
+        begun = re.findall(r"te_late_start_rebellion_of = \{ TAG = (\w+) CULTURE = (\w+) STATE = STATE_(\w+)", self.effects)
+        made = re.findall(r"te_late_start_rebel_people = \{ TAG = (\w+) CULTURE = (\w+)", self.effects)
+        self.assertEqual([("RUS", "ukrainian"), ("RUS", "lithuanian")], made)
+        self.assertEqual(made, [(tag, culture) for tag, culture, _ in begun])
+        lands = load_tool("build_people").lands()
+        for tag, state in [(tag, state) for tag, _, state in begun] + [("POL", "LESSER_POLAND")]:
+            self.assertIn(state, lands[tag])
+        self.assertIn("te_late_start_rebel_movements = yes", self.pulse)
+        self.assertRegex(self.pulse, r"limit = \{ te_reb_on = yes \}\s+te_late_start_rebellions_begin = yes")
+        # the main mod sends a movement home after six calm months, and these start calm
+        self.assertEqual(["-24", "-24", "-12"], re.findall(r"ANGER = \d+ CALM = (-\d+)", self.effects))
+        main = (REPO / "common/scripted_effects/te_rebellion_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("var:te_reb_calm >= 6", main)
+        self.assertIn("te_late_start_check_rebellions_last = yes", self.pulse)
+        states = {f"STATE_{s}" for held in lands.values() for s in held}
+        told = set(re.findall(r"te_late_start_told_here = \{ STATE = (\w+)", self.effects))
+        self.assertEqual(10, len(told))
+        self.assertEqual(set(), told - states)
 
     def test_the_start_date_file_has_every_trigger_of_the_file_it_replaces(self):
         path = "common/scripted_triggers/te_start_date_triggers.txt"
