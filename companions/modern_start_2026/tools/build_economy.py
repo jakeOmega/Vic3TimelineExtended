@@ -1093,18 +1093,14 @@ def nearly_empty() -> set[str]:
 
 def use_up(zone: Territory, state: str, sites: list[Site]) -> list[str]:
     """What is gone from an old oil field. The map has the oil of 1836, and finding a field opens all of it: in a test game
-    Germany and the Netherlands went from one rig to 60 each. So half as many rigs again as stand there are left, and up to
-    four more, since the game uses up two to five at a time. A state shared with another country is left alone."""
+    Germany and the Netherlands went from one rig to 60 each. So half as many rigs again as stand there are left. The game's own
+    way to use a deposit up, force_resource_depletion, does nothing to oil. A state shared with another country is left alone."""
     building = "building_oil_rig"
     rigs = sum(b.levels for b in sites if b.building == building)
     if not rigs or zone.owner not in nearly_empty() or zone.share[state] < 0.95:
         return []
     left, room = math.ceil(rigs * OLD_FIELD), regions()[state]["caps"][building]
-    if room < left + 5:
-        return []
-    return ["\t\t\twhile = {", f"\t\t\t\tcount = {math.ceil((room - left) / 2)}", "\t\t\t\tif = {",
-            f"\t\t\t\t\tlimit = {{ state_region = {{ remaining_undepleted = {{ type = {building} amount >= {left + 5} }} }} }}",
-            f"\t\t\t\t\tforce_resource_depletion = {building}", "\t\t\t\t}", "\t\t\t}"]
+    return [f"\t\t\tchange_resource_potential = {{ type = {building} amount = {int(left - room)} }}"] if room >= left + 5 else []
 
 
 @cache

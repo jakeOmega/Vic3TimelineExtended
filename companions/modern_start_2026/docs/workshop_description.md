@@ -35,7 +35,7 @@ The setup follows the real world and the play is free. Six stories pick up from 
 [h1]Known problems[/h1]
 [list]
 [*]The world economy grows too fast in the first years, above all the United States, China and Germany.
-[*]Ukraine spends more on the war than its income and its partners' aid cover, so it can run short of money and close its air defenses.
+[*]Ukraine spends more on the war than its income and its partners' aid cover. In the AI's hands it runs out of loans and closes its air defenses within about 15 months.
 [*]Rare earths, lead, sulfur and some other goods are short at the start, so their prices open high.
 [*]China's share of the world's emissions is too low.
 [*]Testing has covered little more than the first year. What the world looks like decades later is unknown.

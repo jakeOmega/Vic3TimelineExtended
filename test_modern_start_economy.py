@@ -86,15 +86,18 @@ class ResourcesTest(EconomyTest):
             self.assertIn(r["sources"], known, r)
         text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
         states = {m[1]: m[2] for m in re.finditer(r"^\ts:STATE_(\w+) = \{\n(.*?)^\t\}", text, re.M | re.S)}
-        drained = {s for s, block in states.items() if "force_resource_depletion = building_oil_rig" in block}
+        drained = {s for s, block in states.items() if "change_resource_potential = { type = building_oil_rig" in block}
         self.assertLessEqual({"ELBE", "FRIESLAND", "WEST_GALICIA", "WALLACHIA", "EAST_GALICIA"}, drained)
         self.assertFalse(drained & {"TEXAS", "NEJD", "SURGUT", "ZULIA", "WESTERN_NORWAY"}, "these have plenty left")
+        land = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD.parents[1] / "map_data/state_regions").glob("*.txt"))
+        caps = {m[1]: int(m[2]) for m in re.finditer(
+            r"^STATE_(\w+) = \{(?:(?!^\}).)*?type = \"?building_oil_rig\"?\s+undiscovered_amount = (\d+)", land, re.M | re.S)}
         for s in drained:
             block = states[s]
             rigs = sum(int(n) for part in re.findall(r'building = "building_oil_rig".*?reserves = 1', block, re.S)
                        for n in re.findall(r"levels = (\d+)", part))
-            left = int(re.search(r"type = building_oil_rig amount >= (\d+)", block)[1]) - 5
-            self.assertGreaterEqual(left, rigs, f"{s}: the last use, of up to five, must leave room for the rigs that stand")
+            left = caps[s] - int(re.search(r"type = building_oil_rig amount = -(\d+)", block)[1])
+            self.assertGreaterEqual(left, rigs, f"{s}: there must be room for the rigs that stand")
             self.assertLessEqual(left, 1.5 * rigs + 1, s)
 
 
