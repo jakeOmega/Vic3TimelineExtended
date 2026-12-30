@@ -270,6 +270,7 @@ types te_alert_clicks {
 	type te_alert_click_organizations = te_alert_click {
 		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_io_vote_open_name' ) ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_io_page' )]"
+		onclick = "[GetScriptedGui('te_io_open_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'organizations' )]"
 	}
 

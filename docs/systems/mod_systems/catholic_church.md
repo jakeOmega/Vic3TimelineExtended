@@ -11,7 +11,7 @@ are taken. `global_var:te_io_church` is it, and `te_io_is_church = yes` asks an 
 
 **Built so far (2026-12-30):** seats by faith, votes by believers, Standing with Rome, concordats, missions and condemning an
 attacker. **Still to come, both agreed by the owner:** popes as characters with conclaves and cardinals, and the questions of the age. Every
-figure is a first proposal, and none of it has been seen in game.
+figure is a first proposal. Seen in game on 2026-12-30 (February 1836): the page, Standing, missions and a concordat. Not yet: condemning.
 
 **Files:** `te_io_church_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`, `scripted_guis`),
 `zz_te_io_church_movements.txt`, the modifiers at the end of `te_io_modifiers.txt`, `te_io_events.7` and `test_te_io_church.py`.

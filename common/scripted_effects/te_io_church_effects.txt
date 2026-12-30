@@ -36,7 +36,7 @@ te_io_ch_make = {
 			set_variable = { name = te_io_am value = 0 }
 			set_variable = { name = te_io_mt value = 0 }
 			set_variable = { name = te_io_ml value = 0 }
-			set_variable = { name = te_io_mc value = 6 }
+			set_variable = { name = te_io_mc value = 0 }
 			set_variable = { name = te_io_mx value = 1 }
 			set_variable = { name = te_io_y value = 0 }
 			set_variable = { name = te_io_x value = 0 }
