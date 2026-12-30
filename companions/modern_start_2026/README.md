@@ -63,9 +63,10 @@ What is in it:
   Turkestan. The AI founds no power blocs before 2036 either, and `common/defines/` keeps members from leaving one over trifles.
   Players may form them at any time.
 - **Opening script:** `common/history/extra_history.txt` replaces the main mod's file of that name and closes vanilla's story
-  content of the 1800s, with `common/journal_entries/`.
+  content of the 1800s, with `common/journal_entries/` and `events/00_te_modern_start_retired_events.txt`
+  ([docs/old_events_method.md](docs/old_events_method.md)).
 
-`common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (seven
+`common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (nine
 as the campaign opens, one in February, three in April 2026) and a census of every country each month of the first year
 (`TE_MODERN_START census`). The forces' own file and event add one line as the campaign opens (the arsenals), one on January 6
 (the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The air forces and the rebellions add one each in
