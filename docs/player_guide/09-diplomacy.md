@@ -724,6 +724,7 @@ first rows: the largest economies, or those that most want in.
 | Defense | Multilateral Alliances | 100 influence, and 5 for each member past the third | Units that train and gain experience faster, and more maneuvers. When a member is the target of a diplomatic play, the others are asked to stand with it |
 | Trade | International Exchange Standards | 75 influence, and 25 for each 100% of strength past the first | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
 | Consultation | Multilateral Alliances | 50 influence, and 1 for every 2 members past the tenth, up to 75 | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
+| Standards | Railways | No influence, but bureaucracy while you change over | Infrastructure and trade capacity, growing with the standards adopted and the members' share of the world's GDP |
 
 A major power pays twice the influence and a great power four times. You can
 belong to several organizations for the same purpose, if their rules allow it.
@@ -830,6 +831,15 @@ or on its row of the page, has it vote your way at once, and you owe it an
 obligation. Each member can be asked once in a vote. To get into an organization,
 sign a treaty with **Support for Entry** with its members first: their votes are then yours
 when the motion opens. Where only the founder invites, the founder's promise is enough to join.
+
+**Standards.** The members of a standards union can keep one railway gauge, telegraph
+code, prime meridian, broadcasting standard and set of network protocols. Each is some
+member's own: once you have the technology for one, press Propose Ours on the
+organization's page. The others weigh their relations with you and the size of your
+economy, and a member with a standard to offer and an economy near yours is
+harder to win over. If yours is adopted you have 5% more prestige for ten years. Every
+other member has 5% less bureaucracy for two years while it changes over. An adopted
+standard stays, and a country that joins later changes over to all of them at once.
 
 **Acting against a country** is what a group can do that you can't do alone. The
 target is an outsider that some member has as a rival or is at war with. For
