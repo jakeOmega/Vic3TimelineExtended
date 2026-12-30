@@ -1,7 +1,7 @@
 ﻿# On Russia while it fights Ukraine, until 2031 at the latest (te_modern_start_air_skies). A country's wings count 1 time, plus its
-# technology's bonus, which is 1.5 for stealth, less this: Russia's come to 0.3. Without it the wings of the AI's Russia would lay
-# waste to nine tenths of Ukraine's manufacturing in a year (docs/air_forces_method.md)
+# technology's bonus, which is 1.5 for stealth, less this: Russia's come to 1.5. With Ukraine's Military Bases
+# alone the raids would still cost it about a fifth of its manufacturing in a year, and with this about a tenth (docs/air_forces_method.md)
 te_modern_start_contested_skies = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
-	country_te_aw_effectiveness_mult = -2.2
+	country_te_aw_effectiveness_mult = -1
 }

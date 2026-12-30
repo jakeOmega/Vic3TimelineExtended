@@ -23,6 +23,19 @@ te_modern_start_air_base = {
 	}
 }
 
+# Ground air defense. The air war counts every level of a country's Military Bases, up to 30 and staffed or not, and a missile battery halves
+# what raids can do to its own state
+te_modern_start_air_defense = {
+	s:STATE_$STATE$.region_state:$TAG$ ?= {
+		create_building = {
+			building = building_military_base
+			add_ownership = { country = { country = c:$TAG$ levels = $LEVELS$ } }
+			reserves = 1
+			activate_production_methods = { "pm_military_base" "pm_earthwork_fortifications" "pm_garrison_duty" "pm_missile_defense_battery" }
+		}
+	}
+}
+
 # The five variables te_aw_form_wings sets for a country with none. Set together, or it would start the wings at 0.
 # The main mod's monthly pulse picks each base's crews by technology
 te_modern_start_air_wings = {
@@ -68,7 +81,14 @@ te_modern_start_air_check = {
 			}
 			c:USA ?= { te_aw_wings_now >= 24 }
 			c:CHI ?= { te_aw_wings_now >= 16 }
-			c:UKR ?= { te_aw_wings_now >= 2 }
+			c:UKR ?= {
+				te_aw_wings_now >= 0.8
+				te_aw_ground_now >= 25
+				any_scope_state = {
+					count >= 9
+					nd_state_has_missile_defense = yes
+				}
+			}
 			c:SUD ?= { te_aw_wings_now >= 0.8 }
 			c:RSF ?= { te_aw_wings_now >= 0.8 }
 		}
@@ -76,6 +96,6 @@ te_modern_start_air_check = {
 	}
 	else_if = {
 		limit = { te_air_war_on = yes }
-		debug_log = "TE_SELF_CHECK BROKEN modern_start_air (Russia should have about 16 wings and its Contested Skies modifier, the United States 27, China 18, Ukraine 3, Sudan and the RSF 1 each: fewer means that the opening didn't build the air bases)"
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_air (Russia should have about 16 wings and its Contested Skies modifier, the United States 27, China 18, Ukraine, Sudan and the RSF 1 each, and Ukraine 30 levels of Military Bases with missile batteries in all its states: fewer means that the opening didn't build the bases)"
 	}
 }

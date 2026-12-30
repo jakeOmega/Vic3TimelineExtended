@@ -33,8 +33,8 @@ What is in it:
 - **Companies:** 85 in `data/companies.csv`, handed their buildings by `build_economy.py` ([docs/companies_method.md](docs/companies_method.md)).
 - **Armies and navies:** `data/forces/`, 168 countries with an army and about 45 with a navy, from published counts
   ([docs/forces_method.md](docs/forces_method.md)). The armies fighting in Ukraine and Sudan start at the front.
-- **Air forces:** 133 wings in 44 countries, one for each 100 combat aircraft (`data/air_forces.csv`), and a modifier that keeps Russia's
-  back while it fights Ukraine. Needs the main mod's Strategic Air War on ([docs/air_forces_method.md](docs/air_forces_method.md)).
+- **Air forces:** 131 wings in 44 countries, one for each 100 combat aircraft (`data/air_forces.csv`), Military Bases for
+  Ukraine's air defense, and a modifier that keeps Russia's aircraft back while the two are at war. Needs the main mod's Strategic Air War on ([docs/air_forces_method.md](docs/air_forces_method.md)).
 - **Rebellions:** nine that were being fought that day, among them Myanmar's, al-Shabaab's and JNIM's. Needs the main mod's
   Rebellions on ([docs/rebellions_method.md](docs/rebellions_method.md)).
 - **Nuclear weapons:** the nine arsenals as SIPRI counts them, with missile fields and submarines

@@ -32,10 +32,16 @@ WORKERS = 1000
 AMMUNITION, RADIOS = 2, 2
 OIL = 4                     # upkeep of a wing that isn't bombing
 
+# The main mod counts 0.4 of a point for each Military Base level in the country, at most 12 points (te_aw_ground_now), so no more than
+# this many levels. A level with a missile battery, all workers in place, by pm_military_base and pm_missile_defense_battery
+MOST_MILITARY = 30
+MILITARY_WORKERS = 325
+MILITARY_GOODS = {"small arms": 5, "ammunition": 5, "electronic components": 5, "explosives": 8}
 
-def bases(row: dict[str, str]) -> list[tuple[str, int]]:
-    """[(state region without STATE_, levels)]"""
-    return [(state, int(levels)) for state, levels in (part.split() for part in build_map.tags(row["bases"]))]
+
+def bases(row: dict[str, str], column: str = "bases") -> list[tuple[str, int]]:
+    """[(state region without STATE_, levels)] of Air Bases, or of Military Bases with column military_bases"""
+    return [(state, int(levels)) for state, levels in (part.split() for part in build_map.tags(row[column]))]
 
 
 def by_rule(row: dict[str, str]) -> int:
@@ -57,9 +63,15 @@ def problems() -> list[str]:
             found.append(f"{tag}: {row['wings']} wings, but its bases come to {sum(n for _, n in placed)}")
         if by_rule(row) != int(row["wings"]) and not row["note"].startswith("estimate"):
             found.append(f"{tag}: {row['wings']} wings where the rule gives {by_rule(row)}, and the note doesn't start with 'estimate'")
-        states = [s for s, _ in placed]
-        found += [f"{tag}: {s} is named twice" for s in sorted({s for s in states if states.count(s) > 1})]
-        found += [f"{tag} holds no part of {s}" for s in states if tag not in {o.rstrip("*") for o in owners.get(s, ())}]
+        military = bases(row, "military_bases")
+        if sum(n for _, n in military) > MOST_MILITARY:
+            found.append(f"{tag}: more than the {MOST_MILITARY} military base levels that count")
+        if military and "estimate" not in row["note"]:
+            found.append(f"{tag} has military bases, and the note doesn't call them an estimate")
+        for kind in (placed, military):
+            states = [s for s, _ in kind]
+            found += [f"{tag}: {s} is named twice" for s in sorted({s for s in states if states.count(s) > 1})]
+            found += [f"{tag} holds no part of {s}" for s in states if tag not in {o.rstrip("*") for o in owners.get(s, ())}]
         found += [f"{tag}: {k} is not in sources/air_forces" for k in cited if k not in keys]
         if not cited:
             found.append(f"{tag} has no source")
@@ -72,6 +84,7 @@ def outputs() -> dict[Path, str]:
     for row in build_map.read_table(TABLE):
         wings = int(row["wings"])
         lines += [f"\tte_modern_start_air_base = {{ TAG = {row['tag']} STATE = {state} LEVELS = {n} }}" for state, n in bases(row)]
+        lines += [f"\tte_modern_start_air_defense = {{ TAG = {row['tag']} STATE = {state} LEVELS = {n} }}" for state, n in bases(row, "military_bases")]
         bombers = round(wings * BOMBERS / 100, 2)
         lines.append(f"\tte_modern_start_air_wings = {{ TAG = {row['tag']} BOMBERS = {bombers:g} INTERCEPTORS = {round(wings - bombers, 2):g} }}")
     return {GAME_FILE: "\n".join([*lines, "}", ""])}
@@ -90,6 +103,10 @@ def report() -> None:
         total = [a + b for a, b in zip(total, line, strict=True)]
         print("{:6}{:6g}{:9g}{:12g}{:12g}{:8g}{:6g}".format(row["tag"], *line))
     print("{:6}{:6g}{:9g}{:12g}{:12g}{:8g}{:6g}".format("all", *total))
+    for row in build_map.read_table(TABLE):
+        if levels := sum(n for _, n in bases(row, "military_bases")):
+            goods = ", ".join(f"{levels * n} {good}" for good, n in MILITARY_GOODS.items())
+            print(f"{row['tag']}: {levels} military base levels, {levels * MILITARY_WORKERS} workers, {goods} a week")
 
 
 def main(argv: list[str]) -> int:

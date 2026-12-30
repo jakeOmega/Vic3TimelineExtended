@@ -72,10 +72,6 @@ te_modern_start_air_forces = {
 	te_modern_start_air_base = { TAG = JAP STATE = KYUSHU LEVELS = 1 }
 	te_modern_start_air_base = { TAG = JAP STATE = RYUKYU_ISLANDS LEVELS = 1 }
 	te_modern_start_air_wings = { TAG = JAP BOMBERS = 1.05 INTERCEPTORS = 1.95 }
-	te_modern_start_air_base = { TAG = UKR STATE = KIEV LEVELS = 1 }
-	te_modern_start_air_base = { TAG = UKR STATE = EAST_GALICIA LEVELS = 1 }
-	te_modern_start_air_base = { TAG = UKR STATE = VOLHYNIA LEVELS = 1 }
-	te_modern_start_air_wings = { TAG = UKR BOMBERS = 1.05 INTERCEPTORS = 1.95 }
 	te_modern_start_air_base = { TAG = NKO STATE = PYONGYANG LEVELS = 2 }
 	te_modern_start_air_wings = { TAG = NKO BOMBERS = 0.7 INTERCEPTORS = 1.3 }
 	te_modern_start_air_base = { TAG = FRA STATE = CHAMPAGNE LEVELS = 1 }
@@ -107,6 +103,19 @@ te_modern_start_air_forces = {
 	te_modern_start_air_wings = { TAG = ABU BOMBERS = 0.35 INTERCEPTORS = 0.65 }
 	te_modern_start_air_base = { TAG = QTR STATE = ABU_DHABI LEVELS = 1 }
 	te_modern_start_air_wings = { TAG = QTR BOMBERS = 0.35 INTERCEPTORS = 0.65 }
+	te_modern_start_air_base = { TAG = UKR STATE = KIEV LEVELS = 1 }
+	te_modern_start_air_defense = { TAG = UKR STATE = KIEV LEVELS = 5 }
+	te_modern_start_air_defense = { TAG = UKR STATE = CHERSON LEVELS = 4 }
+	te_modern_start_air_defense = { TAG = UKR STATE = KHARKOV LEVELS = 4 }
+	te_modern_start_air_defense = { TAG = UKR STATE = CHERNIHIV LEVELS = 3 }
+	te_modern_start_air_defense = { TAG = UKR STATE = EAST_GALICIA LEVELS = 3 }
+	te_modern_start_air_defense = { TAG = UKR STATE = VOLHYNIA LEVELS = 3 }
+	te_modern_start_air_defense = { TAG = UKR STATE = BESSARABIA LEVELS = 2 }
+	te_modern_start_air_defense = { TAG = UKR STATE = BREST LEVELS = 2 }
+	te_modern_start_air_defense = { TAG = UKR STATE = TAURIDA LEVELS = 2 }
+	te_modern_start_air_defense = { TAG = UKR STATE = BUKOVINA LEVELS = 1 }
+	te_modern_start_air_defense = { TAG = UKR STATE = RUTHENIA LEVELS = 1 }
+	te_modern_start_air_wings = { TAG = UKR BOMBERS = 0.35 INTERCEPTORS = 0.65 }
 	te_modern_start_air_base = { TAG = SGP STATE = MALAYA LEVELS = 1 }
 	te_modern_start_air_wings = { TAG = SGP BOMBERS = 0.35 INTERCEPTORS = 0.65 }
 	te_modern_start_air_base = { TAG = SIA STATE = NAKHON_RATCHASIMA LEVELS = 1 }

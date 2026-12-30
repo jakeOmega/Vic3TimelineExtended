@@ -58,8 +58,8 @@ lose heart, so neither war should be over in months. In every war of this start,
 about two years of holding the land to be enforced instead of 20 weeks.
 
 With the main mod's Strategic Air War on, 44 countries open with Air Bases and wings, the United States, China and Russia with the
-most. While Russia fights Ukraine it has the Contested Skies modifier, because Ukraine's air defenses keep its aircraft behind the front: its raids do little, and its
-wings count for little in any other war too.
+most. Ukraine has 30 levels of Military Bases with missile batteries, its air defense. While Russia fights Ukraine its wings also
+count for less, in any other war too (Contested Skies).
 
 With the main mod's Rebellions on, nine are under way from January 11: two in Myanmar and one each in Pakistan, Somalia, Mali,
 Burkina Faso, Nigeria, Ethiopia and Colombia. Until 2028 they don't go home by themselves, whatever you offer. You can beat one from its second year.
