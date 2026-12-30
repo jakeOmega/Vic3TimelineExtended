@@ -798,6 +798,23 @@ te_luminaries_rule = {
 	}
 }
 
+# Rebellions and Proxy Warfare (docs/systems/mod_systems/rebellions.md, garrisons.md, proxy_war.md): one rule for the
+# two, which are played together. On by default. Read only through te_reb_on and te_proxy_war_on, written against the
+# disabled setting, so a game begun before the rule runs them from its next month. Switched off mid-game, each
+# country's next monthly pulse ends its rebellions, garrison needs, arms pacts and Resistance; garrisons already built
+# stay until they are taken down.
+te_rebellions_rule = {
+	default = te_rebellions_enabled
+
+	te_rebellions_enabled = {
+		flag = te_rebellions_enabled
+	}
+
+	te_rebellions_disabled = {
+		flag = te_rebellions_disabled
+	}
+}
+
 # The Frontier AI Race (docs/systems/mod_systems/frontier_ai.md): capability
 # against control from AI Agents on, up to a superintelligence and the crisis of
 # losing one. On by default. Read only through te_fai_on (te_fai_triggers.txt),

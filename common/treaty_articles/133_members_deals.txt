@@ -84,6 +84,10 @@ te_favored_nation = {
 			no_duplicate_treaty_article = { ARTICLE_TYPE = te_favored_nation }
 		}
 		custom_tooltip = {
+			text = te_md_draft_tt
+			NOT = { te_md_drafted = { TYPE = trade_privilege } }
+		}
+		custom_tooltip = {
 			text = te_md_no_privileges_tt
 			scope:source_country = {
 				NOT = { te_md_ordinary_elsewhere = { TYPE = trade_privilege } }
@@ -281,6 +285,10 @@ te_freedom_of_establishment = {
 		custom_tooltip = {
 			text = DUPLICATE_ARTICLE_SAME_INPUTS
 			no_duplicate_treaty_article = { ARTICLE_TYPE = te_freedom_of_establishment }
+		}
+		custom_tooltip = {
+			text = te_md_draft_tt
+			NOT = { te_md_drafted = { TYPE = foreign_investment_rights } }
 		}
 		custom_tooltip = {
 			text = te_md_no_rights_tt
@@ -492,6 +500,10 @@ te_status_of_forces = {
 			no_duplicate_treaty_article = { ARTICLE_TYPE = te_status_of_forces }
 		}
 		custom_tooltip = {
+			text = te_md_draft_tt
+			NOT = { te_md_drafted = { TYPE = military_access } }
+		}
+		custom_tooltip = {
 			text = te_md_no_access_tt
 			scope:source_country = {
 				NOT = { te_md_ordinary_elsewhere = { TYPE = military_access } }
@@ -674,6 +686,13 @@ te_stationed_forces = {
 		custom_tooltip = {
 			text = DUPLICATE_ARTICLE_SAME_INPUTS
 			no_duplicate_treaty_article = { ARTICLE_TYPE = te_stationed_forces }
+		}
+		custom_tooltip = {
+			text = te_md_draft_guard_tt
+			NOR = {
+				te_md_drafted = { TYPE = guarantee_independence }
+				te_md_pact_drafted = yes
+			}
 		}
 		custom_tooltip = {
 			text = te_md_no_guard_tt
