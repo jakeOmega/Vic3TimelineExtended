@@ -34,7 +34,8 @@ The setup follows the real world and the play is free. Six stories pick up from 
 
 [h1]Known problems[/h1]
 [list]
-[*]The world economy grows too fast in the first years.
+[*]The world economy grows too fast in the first years, above all the United States, China and Germany.
+[*]Ukraine gets no aid from its partners, so it runs short of money and closes its air defenses within about a year.
 [*]Rare earths, lead, sulfur and some other goods are short at the start, so their prices open high.
 [*]China's share of the world's emissions is too low.
 [*]Testing has covered little more than the first year. What the world looks like decades later is unknown.
