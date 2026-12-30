@@ -1347,7 +1347,9 @@ class TestUN(unittest.TestCase):
         # not keep a nuclear use from the Assembly's verdict.
         event = block(strip_comments(read(UN_EVENTS)), "un_events.2")
         option_a = event[event.index("name = un_events.2.a"):event.index("name = un_events.2.b")]
-        gate = block(block(option_a, "trigger"), "OR")
+        self.assertIn("trigger = { un_docket_appeal_may_condemn = yes }", option_a)
+        docket = strip_comments(read(ROOT / "common/scripted_triggers/un_docket_triggers.txt"))
+        gate = block(block(docket, "un_docket_appeal_may_condemn"), "OR")
         self.assertIn("NOT = { un_resolution_topic_on_cooldown = { TOPIC = condemn } }", gate)
         self.assertIn("un_docket_cause_is = { CAUSE = 1 }", gate)
         self.assertIn("nd_taboo_tt_condemn_open", loc_keys())

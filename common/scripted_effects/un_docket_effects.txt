@@ -705,11 +705,17 @@ un_docket_take_up_grievance = {
 }
 
 # Offer an appeal (un_events.2) to the aggrieved party, or, if it cannot take
-# it, straight to a member with a stake.
+# it or could do nothing with it (un_docket_appeal_can_act), straight to a
+# member with a stake. With nobody able to act, the item lapses.
 # Scope: any, with scope:condemned_country (and scope:un_dkt_victim) saved
 un_docket_raise_appeal = {
 	if = {
-		limit = { scope:un_dkt_victim ?= { un_docket_can_be_offered = yes } }
+		limit = {
+			scope:un_dkt_victim ?= {
+				un_docket_can_be_offered = yes
+				un_docket_appeal_can_act = yes
+			}
+		}
 		scope:un_dkt_victim = { un_docket_send_offer = { EVENT = un_events.2 } }
 	}
 	else = {

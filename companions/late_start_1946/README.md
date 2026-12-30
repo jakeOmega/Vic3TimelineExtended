@@ -46,6 +46,9 @@ The paragraph about each country on the selection screen is `<TAG>_FLAVOR_TEXT`,
 needs one. `common/dynamic_country_names/te_late_start_vanilla_country_names.txt` mends the names vanilla gets wrong for that
 year: that screen names countries before ranks are worked out, so a name that waits for a rank isn't there yet.
 
+`gui/00_te_late_start_selection_screen.gui` takes the "Unique Journal Entries" list off that screen: vanilla fills it by country tag,
+whatever the year, and offered the Soviet Union the Russian Revolution. It is a copy of vanilla's template without the list.
+
 ## People and buildings
 
 `tools/build_economy.py` turns `data/economy/` into populations and buildings.
