@@ -370,6 +370,74 @@ Under the Specialized doctrine, wings take a year to change between bombing and
 defending. Multirole wings change in a month but buy more goods. Changing
 doctrine lowers your wings' effectiveness for a year.
 
+## Arming other countries' wars
+
+**Send Arms** is a diplomatic action toward a country at war. You must be outside
+that war and no friend of its enemies, and the country has to accept: it
+usually does when the enemy's army is stronger or you are on good terms. It costs
+50 influence and everyone can see it. You can arm one country or one rebellion at
+a time, and the action's tooltip lists each condition that isn't met.
+
+- The country you arm gets Foreign Arms: +10% offense and defense when your GDP
+equals its largest enemy's, and at most +20% however many countries help. The
+arms count half when supplies can't reach it. It also receives 0.05% of your GDP
+each month.
+- Your relations with its largest enemy fall by 6 a month, down to −40. That enemy
+can protest, demand that you stop, or hunt your shipments, which cuts the arms to
+60% for a year. If you break off yourself, you can arm nobody for a year.
+- After the war, a country that is still independent of its enemy is grateful. A
+full year of arms is worth +40 relations, or +15 if your politics are opposed, and
+from six months on it owes you an obligation. The weapons stay whoever wins: the
+capital state and the states beside it collect less tax and suffer more from
+turmoil for ten years.
+
+**Arm the Rebels** does the same for a [rebellion](06-politics.md#rebellions) in
+another country, without asking its government. It raises the Ground Held and
+slows the rebels' losses. The government can protest, demand that you stop or
+close the roads. If the rebellion becomes a civil war, you are asked whether to
+arm the uprising, and the months you paid count toward its gratitude.
+
+A month into another country's civil war, great powers that are its rival or its
+friend, or that armed the rebels before, are asked whom to arm. The AI arms the
+enemies of countries it is hostile to when it is at peace and can afford a year of
+payments.
+
+## Resistance in occupied land
+
+A state is occupied once enemies hold half of it, and its people then resist,
+from 0 to 100. The occupied nation's own people, mountains and forests, a stronger
+occupier, a legitimate government, National Militia and foreign arms raise it.
+The occupier's own people living there lower it.
+
+The occupied country sees it in The Resistance journal entry. It loses fewer
+provinces, defends its own land better and keeps up its war support by itself,
+more so the higher its Resistance and the more of its people are under
+occupation. The **Arm Guerrillas** decree adds 15 in a state for 100 authority,
+before the enemy arrives or behind its lines. Its rifles stay there for ten years
+and trouble whoever holds the state.
+
+The occupier sees Resistance to Occupation. It costs war support, supplies and
+morale recovery, and you choose a posture, which waits six months for the next
+change.
+
+| Posture | Resistance | Cost |
+|---|---|---|
+| Front First | No change | None |
+| Pacification | 25 to 40 lower, most among people their own country neglects | 5% a year of the GDP of the states under it, paid to the occupied government as relief, and up to 100 authority |
+| Reprisals | 35 lower, 5 higher next door, and the lowest level it can reach rises by 5 every six months | Up to 1 infamy a month, or 2 under Humanitarian Regulations or Limited War |
+| Harsh When Provoked | Reprisals only in states from 60, until they are under 40 | As Reprisals, for those states |
+| Win Over the Neglected | Pacification only where half the people are under 60 acceptance in their own country | As Pacification, for those states |
+
+Reprisals suit a war you expect to end soon, and Pacification one that will last
+or land you mean to keep. Spare soldiers from your
+[garrisons](06-politics.md#garrisons-for-unwilling-land) work as military police
+beside any posture, for up to 30 less, and Raise Military Police builds more of
+them.
+
+A state you keep remembers. Its garrison need is half the usual at Resistance 0
+and all of it at 100. From 40 it carries Bitter Peace, less tax and worse turmoil
+fading over five years, and from 60 it is twice as likely to rebel for a year.
+
 ## Ammunition and mobilization
 
 Mobilization quadruples a battalion's ammunition use, even for a diplomatic play
