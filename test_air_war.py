@@ -23,8 +23,9 @@ METHODS = _read("common/production_methods/te_air_base_pms.txt")
 WAR_SUPPORT = _read("common/script_values/zz_te_war_support_injections.txt")
 LOC = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("te_*.yml"))
 DAMAGE = {"te_aw_ind", "te_aw_rail", "te_aw_city"}
+TOLL = "te_aw_toll"
 # Timed, so they go by themselves.
-STATE_VARS = DAMAGE | {"te_aw_rng", "te_aw_seen", "te_aw_nm", "te_aw_nf", "te_aw_ns"}
+STATE_VARS = DAMAGE | {TOLL, "te_aw_rng", "te_aw_seen", "te_aw_nm", "te_aw_nf", "te_aw_ns"}
 MISSION_STATE_VARS = ("te_aw_nw", "te_aw_nb", "te_aw_nd")
 MISSIONS = {1: "industry", 2: "rail", 3: "cities"}
 # From before missions (2026-12-29): read once in an old save, and cleared.
@@ -93,11 +94,11 @@ class TeardownTests(unittest.TestCase):
     def test_a_state_drops_its_damage_with_the_rule(self):
         body = _block(EFFECTS, "te_aw_state_month")
         self.assertIn("te_air_war_on = no", body)
-        for var in DAMAGE:
+        for var in DAMAGE | {TOLL}:
             self.assertIn(f"remove_variable = {var}", body)
 
     def test_the_forecast_on_a_state_runs_out(self):
-        for var in STATE_VARS - DAMAGE | {f"{v}_$KIND$" for v in MISSION_STATE_VARS}:
+        for var in STATE_VARS - DAMAGE - {TOLL} | {f"{v}_$KIND$" for v in MISSION_STATE_VARS}:
             name = re.escape(var) + r"(?![\w$])"
             sites = re.findall(rf"set_variable = \{{\s+name = {name}(.*?)days = \d+", EFFECTS, re.S)
             with self.subTest(variable=var):
@@ -482,6 +483,54 @@ class WarNewsTests(unittest.TestCase):
         body = _block(EFFECTS, "te_aw_war_changed")
         for monthly in ("te_aw_raid", "te_aw_form_wings", "te_aw_count_terror", "te_aw_war_month"):
             self.assertNotIn(monthly, body)
+
+
+class TollTests(unittest.TestCase):
+    """Precise raids on industry killed nobody: each was under the lowest step (owner's game, 2026-12-30)."""
+
+    def deaths(self, hits):
+        steps = [tuple(map(float, m)) for m in re.findall(
+            r"te_aw_d >= ([\d.]+) \}\s+te_aw_kill_share = \{ SHARE = ([\d.]+) \}", _block(EFFECTS, "te_aw_kill_people"))]
+        self.assertEqual(len(steps), 6)
+        full, toll, dead = _value("te_aw_deaths_full"), 0.0, 0.0
+        for hit in hits:
+            toll += hit
+            share = next((s for at, s in steps if toll * full >= at), 0)
+            self.assertLessEqual(share, toll * full)
+            toll -= share / full
+            dead += share
+        return dead
+
+    def test_small_hits_add_up(self):
+        for hits in ([0.0004] * 60, [0.002] * 24, [0.012] + [0.002] * 12, [0.07] * 8, [0.24, 0.24, 0.1]):
+            with self.subTest(hits=hits[:2]):
+                self.assertAlmostEqual(self.deaths(hits), sum(hits) * _value("te_aw_deaths_full"), delta=0.0005 if hits[0] < 0.1 else 0.001)
+
+    def test_the_state_keeps_the_rest(self):
+        self.assertIn("name = te_aw_toll add = local_var:te_aw_d", _block(EFFECTS, "te_aw_kill_people"))
+        self.assertIn("name = te_aw_toll", _block(EFFECTS, "te_aw_kill_share"))
+
+
+class FlowedLineTests(unittest.TestCase):
+    def test_no_line_of_a_panel_is_anchored(self):
+        """A vcenter anchor draws a line lower, over what follows (owner's game, 2026-12-30; gotcha #52)."""
+        gui = _read("gui/journal_entry_widgets/te_political_violence_widget.gui")
+        line = gui[gui.index("type te_ct_line"):gui.index("type te_ct_text")]
+        self.assertNotIn("parentanchor", line)
+        for name in ("air_war", "political_violence", "rebellions", "resistance"):
+            stack = []
+            text = _read(f"gui/journal_entry_widgets/te_{name}_widget.gui")
+            for row in text.splitlines():
+                code = re.sub(r'"[^"]*"', '""', row).split("#")[0]
+                if "te_ct_text = {" in code and "}" not in code:
+                    self.assertFalse(stack and stack[-1], f"{name}: {row.strip()} in a vertical flow")
+                if "direction = vertical" in code and stack:
+                    stack[-1] = True
+                for c in code:
+                    if c == "{":
+                        stack.append("te_aw_panel =" in code or "te_ct_panel =" in code)
+                    elif c == "}":
+                        stack.pop()
 
 
 class MissionTests(unittest.TestCase):

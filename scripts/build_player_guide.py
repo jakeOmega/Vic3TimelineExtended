@@ -168,9 +168,26 @@ def combined_markdown(guide_dir: Path = GUIDE_DIR) -> str:
 
 _TABLE_SEPARATOR = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
 _TYPST_TABLE = re.compile(r"(#table\(\s*columns: )(\d+)(,)")
-# A column whose longest cell is at most this many characters is sized to its
-# content; longer ones share the remaining width in proportion to their text.
-NARROW_COLUMN_CHARS = 30
+# Advance widths of the table font (Libertinus Serif), in hundredths of an em,
+# regular then bold, as Typst measures them. Digits and anything unlisted count
+# as DEFAULT_ADVANCE.
+_ADVANCES = {
+    char: (regular, bold)
+    for regular, bold, chars in (
+        (22, 24, "'.,:;|"), (25, 25, " "), (28, 32, "!()ijl\u2019\u00b0"), (32, 37, "IJ/tf-\"\u2082"),
+        (38, 43, "rs?"), (43, 46, "cz"), (46, 51, "ae\u00e9"), (50, 55, "boqvgkpxySF"),
+        (54, 62, "hnudL+=<>\u2013\u00d7\u2265\u2264"), (55, 61, "EPY"), (60, 67, "BRTZV"),
+        (66, 73, "CKUX%"), (71, 76, "ADGHNOQ&\u00bd\u2014"), (77, 86, "wm"), (89, 97, "MW@"), (113, 115, "\u2192"),
+    )
+    for char in chars
+}
+DEFAULT_ADVANCE = (47, 51)
+TABLE_FONT_PT = 9.5        # template.typ: show table: set text(size: ...)
+CELL_INSET_PT = 12.0       # both sides together; template.typ: set table(inset: ...)
+TEXT_WIDTH_PT = 464.0      # A4 less template.typ's side margins
+_WIDTH_STEP_PT = 4.0
+# The estimate leaves out kerning, so give each column a little slack.
+_WIDTH_SLACK_PT = 3.0
 
 
 def _split_row(line: str) -> list[str]:
@@ -205,31 +222,116 @@ def markdown_tables(markdown: str) -> list[list[list[str]]]:
     return tables
 
 
+def _text_width(text: str, bold: bool) -> float:
+    """Approximate width of ``text`` in points at the table's font size."""
+    style = 1 if bold else 0
+    units = sum(_ADVANCES.get(char, DEFAULT_ADVANCE)[style] for char in text)
+    return units * TABLE_FONT_PT / 100
+
+
+def _word_widths(cell: str, bold: bool) -> list[float]:
+    """Widths of the pieces of a cell that never break across lines."""
+    text = _plain_heading_text(re.sub(r"\\(.)", r"\1", re.sub(r"<!--.*?-->", "", cell)))
+    return [
+        _text_width(piece, bold)
+        for word in text.split()
+        for piece in re.findall(r"[^-]+-*|-+", word)
+    ]
+
+
+def _line_count(words: list[float], width: float) -> int:
+    space = _text_width(" ", False)
+    lines, used = 1, 0.0
+    for word in words:
+        needed = word if used == 0 else used + space + word
+        if used and needed > width:
+            lines += 1
+            used = word
+        else:
+            used = needed
+    return lines
+
+
+def column_widths(rows: list[list[str]]) -> list[float] | None:
+    """Column widths in points that make the table shortest, or None if it fits unwrapped.
+
+    No column is narrower than its longest word, so nothing is hyphenated. The
+    rest of the page width goes, a step at a time, to wherever it saves the most
+    lines: a row is as tall as its tallest cell, so that is what each step
+    weighs, with the lines of the other cells breaking ties.
+    """
+    count = len(rows[0])
+    cells = [
+        [_word_widths(row[c] if c < len(row) else "", bold=(r == 0)) for c in range(count)]
+        for r, row in enumerate(rows)
+    ]
+    space = _text_width(" ", False)
+    pad = CELL_INSET_PT + _WIDTH_SLACK_PT
+    columns = list(zip(*cells))
+    least = [max((max(words, default=0.0) for words in column), default=0.0) + pad for column in columns]
+    most = [
+        max(sum(words) + space * max(0, len(words) - 1) for words in column) + pad
+        for column in columns
+    ]
+    if sum(most) <= TEXT_WIDTH_PT:
+        return None
+    if sum(least) >= TEXT_WIDTH_PT:
+        return [width * TEXT_WIDTH_PT / sum(least) for width in least]
+
+    cache: dict[tuple[int, float], list[int]] = {}
+
+    def lines(column: int, width: float) -> list[int]:
+        key = (column, round(width, 3))
+        if key not in cache:
+            cache[key] = [_line_count(words, width - pad) for words in columns[column]]
+        return cache[key]
+
+    def cost(widths: list[float]) -> float:
+        per_column = [lines(c, w) for c, w in enumerate(widths)]
+        tallest = sum(max(row) for row in zip(*per_column))
+        return tallest + 0.1 * sum(sum(column) for column in per_column)
+
+    # Try a few starting points. From each, move width between columns, coarse
+    # steps first, for as long as the table gets shorter; keep the shortest.
+    spare = TEXT_WIDTH_PT - sum(least)
+    results = []
+    for power in (1.0, 0.5, 0.0):
+        wants = [(m - l) ** power for m, l in zip(most, least)]
+        widths = [l + spare * want / sum(wants) for l, want in zip(least, wants)]
+        best = cost(widths)
+        for step in (_WIDTH_STEP_PT * n for n in (16, 8, 4, 2, 1)):
+            while True:
+                choice = None
+                for giver in range(count):
+                    if widths[giver] - step < least[giver]:
+                        continue
+                    for taker in range(count):
+                        if taker == giver:
+                            continue
+                        trial = list(widths)
+                        trial[giver] -= step
+                        trial[taker] += step
+                        value = cost(trial)
+                        if value < best - 1e-9:
+                            best, choice = value, trial
+                if choice is None:
+                    break
+                widths = choice
+        results.append((best, widths))
+    return min(results, key=lambda result: result[0])[1]
+
+
 def column_spec(rows: list[list[str]]) -> str | None:
     """Typst ``columns:`` value for a table, or None to leave every column auto.
 
-    Typst's auto columns squeeze a long-text column as hard as a short one, so a
-    table of rule names and paragraphs of explanation comes out as four equal
-    slivers. Short columns stay ``auto``; long ones share the rest of the width
-    by their mean text length.
+    Left to itself, Typst squeezes a long-text column as hard as a short one, so
+    a table of rule names and paragraphs of explanation comes out as equal
+    slivers. The widths are fractions, so a table that wraps fills the page.
     """
-    width = len(rows[0])
-    lengths: list[list[int]] = [[] for _ in range(width)]
-    for row in rows:
-        for index, cell in enumerate(row[:width]):
-            lengths[index].append(len(_plain_heading_text(cell)))
-    specs = []
-    for column in lengths:
-        if max(column, default=0) <= NARROW_COLUMN_CHARS:
-            specs.append("auto")
-        else:
-            # Damped, so a column of short phrases isn't starved next to one of
-            # paragraphs: mean length 25 vs 100 gets 1 : 2.8 rather than 1 : 4.
-            mean = sum(column) / len(column)
-            specs.append(str(max(1, round(10 * mean ** 0.75))) + "fr")
-    if all(spec == "auto" for spec in specs):
+    widths = column_widths(rows)
+    if widths is None:
         return None
-    return "(" + ", ".join(specs) + ")"
+    return "(" + ", ".join(str(round(width)) + "fr" for width in widths) + ")"
 
 
 def apply_column_widths(typst_body: str, markdown: str) -> str:

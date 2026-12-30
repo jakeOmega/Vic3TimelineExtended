@@ -1,6 +1,7 @@
 """companions/late_start_1946/tools/build_mod.py: the mod folder it writes has every key in every language."""
 
 import importlib.util
+import json
 import os
 import re
 import sys
@@ -75,6 +76,43 @@ class BuildModTests(unittest.TestCase):
             stage = os.path.join(out, "stage")
             self.assertEqual(build_mod.main([stage, "--into", out]), 1)
             self.assertFalse(os.path.exists(stage))
+
+    def test_a_folder_under_an_earlier_name_is_still_ours(self):
+        with tempfile.TemporaryDirectory() as out:
+            build_mod.build(out)
+            path = os.path.join(out, build_mod.METADATA)
+            for name, ours in (("Vic3TimelineExtended - 1946 Start (test)", True), ("Vic3TimelineExtended", False)):
+                with open(path, "w", encoding="utf-8") as fh:
+                    json.dump({"name": name}, fh)
+                with self.subTest(name):
+                    if ours:
+                        build_mod.check_ours(out)
+                    else:
+                        self.assertRaises(build_mod.BuildError, build_mod.check_ours, out)
+
+
+class WorkshopPageTests(unittest.TestCase):
+    """What the mod is released with: its name, its Workshop page and its player guide."""
+
+    def setUp(self):
+        self.metadata = json.loads(self.read(".metadata/metadata.json"))
+        self.doc = self.read("docs/workshop_description.md")
+
+    @staticmethod
+    def read(path):
+        with open(os.path.join(MOD, path), encoding="utf-8-sig") as fh:
+            return fh.read()
+
+    def test_the_mod_goes_by_one_name(self):
+        self.assertIn(f"- **Title:** {self.metadata['name']}\n", self.doc)
+        self.assertIn(self.metadata["name"] + ".", self.read("docs/player_guide.md"))
+
+    def test_the_page_fits_and_names_the_game_version(self):
+        page = re.search(r"```bbcode\n(.*?)\n```", self.doc, re.S)[1]
+        self.assertLess(len(page) + page.count("\n"), 8000)
+        self.assertIn(self.metadata["supported_game_version"], page)
+        for tag in ("b", "i", "h1", "list", "url"):
+            self.assertEqual(len(re.findall(rf"\[{tag}[=\]]", page)), page.count(f"[/{tag}]"), tag)
 
 
 if __name__ == "__main__":

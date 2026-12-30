@@ -1,6 +1,6 @@
 # Steam Workshop description
 
-The description for the Workshop, ready for the release after 1.8.0 (updated 2026-12-29): Korean in the languages line, thirty formable countries (ten at 1.8.0), the migration laws, and lines for luminaries and world events and the interface themes, and for the strategic air war and for Rebellions with Proxy Warfare and International Organizations, which that release switches on. The lines for the legislature, political violence and the AI race are out again (2026-12-25), since those systems are switched off for that release (`docs/systems/switched_off.md`). Don't paste it before that release is uploaded: 1.8.0 lacks most of this. The seven links still point at the 1.8.0 tag and move with the release. The 1.8.0 text is in git history at that tag. Its text is 1.3.2's (2026-11-14, rewritten around six images) with Victoria 3 1.15.3 in its first line, the Map Room's 119 maps (106 at 1.8.0, and since then Refugees, the six skills, Elections, Leading Parties, Bomber Range, Rebellions, Garrisons and Resistance; Political Violence and Organizations are switched off; 97 at 1.7.0, when the seven that show only with Private Actors on were left out because the rule was off by default; 1.8.0 turns it on and adds two more, Leading Firms and Locals by Stage; counted from `te_journal_map_picks_generated.txt`, 105 picks at 1.7.0 against 93 at 1.6.0), a line under "More ways to shape your country" for Private Actors (a game rule since 1.5.0, off by default and marked experimental until 1.8.0 turned it on and dropped the label; at 1.6.0 its second sentence names the radical and national movements' organizations beside the Union, and at 1.7.0 a third names regional blocs and criminal networks), Simplified Chinese (1.7.0) and Japanese (1.8.0) in the languages line and the seven links at the 1.8.0 tag. What changed from 1.3.1's text is at the end, and that text is in git history at the 1.3.1 tag. Paste the contents of the fenced block below into the Steam Workshop description field. Steam Workshop renders BBCode, not Markdown.
+The description for the Workshop, ready for 1.9.0 (updated 2026-12-29): Korean in the languages line, thirty formable countries (ten at 1.8.0), the migration laws, and lines for luminaries and world events and the interface themes, and for the strategic air war and for Rebellions with Proxy Warfare and International Organizations, which that release switches on. The lines for the legislature, political violence and the AI race are out again (2026-12-25), since those systems are switched off for that release (`docs/systems/switched_off.md`). Don't paste it before that release is uploaded: 1.8.0 lacks most of this. The seven links point at the 1.9.0 tag, so they show nothing before it is pushed. The 1.8.0 text is in git history at that tag. Its text is 1.3.2's (2026-11-14, rewritten around six images) with Victoria 3 1.15.3 in its first line, the Map Room's 119 maps (106 at 1.8.0, and since then Refugees, the six skills, Elections, Leading Parties, Bomber Range, Rebellions, Garrisons and Resistance; Political Violence and Organizations are switched off; 97 at 1.7.0, when the seven that show only with Private Actors on were left out because the rule was off by default; 1.8.0 turns it on and adds two more, Leading Firms and Locals by Stage; counted from `te_journal_map_picks_generated.txt`, 105 picks at 1.7.0 against 93 at 1.6.0), a line under "More ways to shape your country" for Private Actors (a game rule since 1.5.0, off by default and marked experimental until 1.8.0 turned it on and dropped the label; at 1.6.0 its second sentence names the radical and national movements' organizations beside the Union, and at 1.7.0 a third names regional blocs and criminal networks), Simplified Chinese (1.7.0) and Japanese (1.8.0) in the languages line and the seven links at the 1.8.0 tag. What changed from 1.3.1's text is at the end, and that text is in git history at the 1.3.1 tag. Paste the contents of the fenced block below into the Steam Workshop description field. Steam Workshop renders BBCode, not Markdown.
 
 - **Length.** Steam caps a description at 8,000 characters. This one is 6,248 characters, so about 1,750 are free. Measure after an edit: `python3 -c "import sys;t=open(sys.argv[1],encoding='utf-8').read().strip();print(len(t),len(t.encode()),len(t)+t.count(chr(10)))" <file>`.
 - **Player guide link and image links.** Point all seven at the release's tag (`/tree/<version>/docs/player_guide/README.md` and `raw.githubusercontent.com/.../<version>/docs/workshop/<image>.jpg`), not `main`, so they show the guide and the images that shipped. They resolve only once the tag is pushed, so tag before pasting. See `docs/guides/release_checklist.md`.
@@ -19,24 +19,24 @@ Steam shows `[img]URL[/img]` in a description, the URL a direct link to the imag
 ```bbcode
 [b]Updated for Victoria 3: 1.15.3.[/b]
 
-[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.8.0/docs/workshop/desc_hero_ages.jpg[/img]
+[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.9.0/docs/workshop/desc_hero_ages.jpg[/img]
 
 [i]Extend Victoria 3 past 1936 into the modern era and a speculative future. Banking, climate change, the space race, the UN, and decolonization become playable systems woven into the economy, with game rules to tailor your campaign.[/i]
 
-[b]New to the mod?[/b] The [url=https://github.com/jakeOmega/Vic3TimelineExtended/tree/1.8.0/docs/player_guide/README.md]illustrated player guide[/url] explains the mechanics. Read it online by chapter, or download the PDF from the guide page.
+[b]New to the mod?[/b] The [url=https://github.com/jakeOmega/Vic3TimelineExtended/tree/1.9.0/docs/player_guide/README.md]illustrated player guide[/url] explains the mechanics. Read it online by chapter, or download the PDF from the guide page.
 
-[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.8.0/docs/workshop/desc_at_a_glance.jpg[/img]
+[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.9.0/docs/workshop/desc_at_a_glance.jpg[/img]
 [list]
 [*]New goods, production chains, companies, combat units, ship classes, treaty articles, and decrees
 [*]A dashboard for each system, a Map Room of 119 world maps, and new tabs in the Budget, Society, Diplomacy, Military, and Market panels
-[*]English, plus machine-translated German, Spanish, Russian, Simplified Chinese, Japanese and Korean, and a few texts in French, Polish, Portuguese and Turkish; English for the rest
+[*]English, plus machine-translated German, Spanish, Russian, Simplified Chinese, Japanese and Korean, and a few texts in French, Polish, Brazilian Portuguese and Turkish; English for the rest
 [/list]
 
 Nineteen systems run alongside the base game. In the economy: banking and monetary policy, free market construction, power grids, and a legislated tax code. Between nations: the United Nations, the global commons, decolonization, cultural hegemony, covert warfare, nuclear weapons, a modern military, global warming, and the space race. Within them: demographics, healthcare and biotechnology, courts and judiciary, social movements, internal resettlement, and grand monuments and archaeology.
 
-[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.8.0/docs/workshop/desc_systems_1.jpg[/img]
-[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.8.0/docs/workshop/desc_systems_2.jpg[/img]
-[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.8.0/docs/workshop/desc_systems_3.jpg[/img]
+[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.9.0/docs/workshop/desc_systems_1.jpg[/img]
+[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.9.0/docs/workshop/desc_systems_2.jpg[/img]
+[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.9.0/docs/workshop/desc_systems_3.jpg[/img]
 
 [h1]More ways to shape your country[/h1]
 
@@ -58,7 +58,7 @@ Nineteen systems run alongside the base game. In the economy: banking and moneta
 [b]Rulers and Religion[/b] — Heir education, aptitude traits for all adults, and a custom religion creator.
 [b]Private Actors[/b] (on by default) — Companies become firms with goals of their own: cartels, lobbying, petitions, and holdings abroad. Labor, radical, and national movements form organizations that can strike, go underground, or take up arms. Regional blocs and criminal networks press interests of their own.
 
-[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.8.0/docs/workshop/desc_eras.jpg[/img]
+[img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.9.0/docs/workshop/desc_eras.jpg[/img]
 
 [h1]Laws and politics[/h1]
 

@@ -17,10 +17,18 @@ modders. This check keeps it that way, and keeps it readable:
   (*Additionally,*), bold-headed bullet lists, em-dash and bold overuse,
   Title Case headings, emoji and curly quotes.
 
+* **Length** — no paragraph, list item or table cell over ``MAX_WORDS`` words.
+* **Links** — a player guide links only to player guide pages: a player should
+  never land in a design document. ``ALLOWED_SITES`` holds the web pages a
+  guide may send a player to.
+
+The guides of the 1946 and 2026 starts (``companions/*/docs/player_guide.md``)
+are checked for length and links only.
+
 A line can opt out of a rule with an HTML comment at the **end** of the line —
 ``<!-- style: allow ai-vocab -->`` (several rules: ``allow a, b``). GitHub hides
 the comment and pandoc drops it. For paragraph-level rules (``em-dash``,
-``bold-density``) the comment may sit on any line of the paragraph. Never start a
+``bold-density``, ``long-paragraph``) the comment may sit on any line of the paragraph. Never start a
 line with the comment: CommonMark then treats the whole paragraph as an HTML
 block and the rest of that line vanishes from both GitHub and the PDF
 (``leading-comment`` catches that). A comment alone on its own line is fine; the
@@ -46,8 +54,23 @@ from build_player_guide import (  # noqa: E402
     GUIDE_DIR,
     _CROSS_LINK,
     chapter_paths,
+    _split_row,
     github_slug,
     iter_headings,
+)
+
+COMPANION_GUIDES = "companions/*/docs/player_guide.md"
+
+# A paragraph this long is ten lines of the PDF. Aim for 120 words or fewer, so
+# an edit can add a sentence.
+MAX_WORDS = 150
+
+# Web pages a guide may link to: its own source, the place to report a bug, and
+# the Workshop page of a mod it credits.
+ALLOWED_SITES = (
+    "https://github.com/jakeOmega/Vic3TimelineExtended/tree/main/docs/player_guide",
+    "https://github.com/jakeOmega/Vic3TimelineExtended/issues",
+    "https://steamcommunity.com/sharedfiles/filedetails/",
 )
 
 # ── Vocabulary and phrases ──────────────────────────────────────────────────
@@ -129,7 +152,11 @@ ALL_RULES = [
     "em-dash", "bold-density", "emoji", "curly-quote", "title-case-heading", "heading-skip",
     "empty-heading", "chapter-heading", "thematic-break", "duplicate-anchor", "broken-link",
     "script-key", "mod-path", "raw-html", "leading-comment", "inline-image",
+    "long-paragraph", "outside-link",
 ]
+# Printed, but not failed by --strict. long-paragraph is here until the chapters
+# written before the limit are split.
+NOTE_RULES = {"long-paragraph"}
 
 
 @dataclass(frozen=True)
@@ -178,7 +205,7 @@ def _is_title_case(heading: str) -> bool:
 
 
 def _paragraphs(lines: list[str], skip: set[int]):
-    """Yield runs of consecutive prose lines as ``(first_line_number, [lines])``."""
+    """Yield each paragraph, list item or table row as ``[(line_number, line), ...]``."""
     block: list[tuple[int, str]] = []
     for number, line in enumerate(lines, 1):
         breaks = (
@@ -186,19 +213,95 @@ def _paragraphs(lines: list[str], skip: set[int]):
             or not line.strip()
             or _TABLE_ROW.match(line)
             or line.lstrip().startswith("#")
-            or _LIST_ITEM.match(line)
         )
         if breaks:
             if block:
                 yield block
             block = []
-            if number not in skip and line.strip() and (_TABLE_ROW.match(line) or _LIST_ITEM.match(line)):
-                # A table row or list item is its own unit.
+            if number not in skip and _TABLE_ROW.match(line):
                 yield [(number, line)]
             continue
+        if block and _LIST_ITEM.match(line):
+            yield block
+            block = []
         block.append((number, line))
     if block:
         yield block
+
+
+def lint_length(path: Path, text: str) -> list[Finding]:
+    """Paragraphs, list items and table cells over ``MAX_WORDS`` words."""
+    findings: list[Finding] = []
+    lines = text.splitlines()
+    skip = {number for number, _, _ in iter_headings(text)}
+    in_fence = False
+    for number, line in enumerate(lines, 1):
+        fence = bool(re.match(r"^\s*(```|~~~)", line))
+        if fence or in_fence:
+            skip.add(number)
+        in_fence ^= fence
+    for block in _paragraphs(lines, skip):
+        first, opening = block[0]
+        if any("long-paragraph" in _suppressed(line) for _, line in block):
+            continue
+        if _TABLE_ROW.match(opening):
+            kind, pieces = "table cell", _split_row(opening)
+        else:
+            kind = "list item" if _LIST_ITEM.match(opening) else "paragraph"
+            pieces = [" ".join(line for _, line in block)]
+        for piece in pieces:
+            words = word_count(piece)
+            if words > MAX_WORDS:
+                findings.append(Finding(path, first, "long-paragraph",
+                                        kind + " of " + str(words) + " words; split it where the subject changes ("
+                                        + str(MAX_WORDS) + " at most, 120 or fewer to aim for)"))
+    return findings
+
+
+def _guide_page(path: Path) -> bool:
+    """True for a page of a player guide: the chapters, their index, or a companion start's guide."""
+    if path.parent == GUIDE_DIR:
+        return path in chapter_paths(GUIDE_DIR) or path.name == "README.md"
+    return path in companion_paths()
+
+
+def lint_outside_links(path: Path, text: str) -> list[Finding]:
+    """Links to anything but guide pages, their pictures and ``ALLOWED_SITES``."""
+    findings: list[Finding] = []
+    for number, line in enumerate(text.splitlines(), 1):
+        if "outside-link" in _suppressed(line):
+            continue
+        for match in _LINK_TARGET.finditer(_INLINE_CODE.sub("", line)):
+            target = match.group(1)
+            if (target.startswith(("#", "images/")) or target.startswith(ALLOWED_SITES)
+                    or _CROSS_LINK.match("](" + target + ")")):
+                continue
+            if "://" not in target and _guide_page((path.parent / target.split("#")[0]).resolve()):
+                continue
+            findings.append(Finding(path, number, "outside-link",
+                                    "'" + target + "' isn't a player guide page; link to the chapter that covers it"))
+    return findings
+
+
+def companion_paths() -> list[Path]:
+    """The guides of the 1946 and 2026 starts."""
+    return sorted(REPO_ROOT.glob(COMPANION_GUIDES))
+
+
+def lint_companion(path: Path) -> list[Finding]:
+    """Length and links of a companion start's guide, a single file outside the main guide."""
+    text = path.read_text(encoding="utf-8")
+    findings = lint_length(path, text) + lint_outside_links(path, text)
+    for number, line in enumerate(text.splitlines(), 1):
+        for match in _LINK_TARGET.finditer(_INLINE_CODE.sub("", line)):
+            name, _, anchor = match.group(1).partition("#")
+            page = (path.parent / name).resolve() if name else path
+            if "://" in name or not anchor or not _guide_page(page):
+                continue  # no anchor to check, or lint_outside_links has it
+            slugs = {github_slug(h) for _, _, h in iter_headings(page.read_text(encoding="utf-8"))}
+            if anchor not in slugs:
+                findings.append(Finding(path, number, "broken-link", "no heading '#" + anchor + "' in " + page.name))
+    return findings
 
 
 def lint_text(path: Path, text: str) -> list[Finding]:
@@ -303,7 +406,7 @@ def lint_text(path: Path, text: str) -> list[Finding]:
         if bolds > 2 and "bold-density" not in allowed:
             findings.append(Finding(path, first, "bold-density",
                                     str(bolds) + " bold spans in one paragraph; bold at most the term being defined"))
-    return findings
+    return findings + lint_length(path, text) + lint_outside_links(path, text)
 
 
 def lint_guide(paths: list[Path]) -> list[Finding]:
@@ -359,23 +462,24 @@ def word_count(text: str) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("files", nargs="*", type=Path,
-                        help="chapters to check (default: every chapter in docs/player_guide/)")
-    parser.add_argument("--strict", action="store_true", help="exit 1 when anything is found")
+                        help="guide files to check (default: every chapter, and the 1946 and 2026 starts' guides)")
+    parser.add_argument("--strict", action="store_true", help="exit 1 when anything but a note is found")
     parser.add_argument("--stats", action="store_true", help="print the word count of each chapter")
     args = parser.parse_args(argv)
 
-    paths = [p.resolve() for p in args.files] if args.files else chapter_paths(GUIDE_DIR)
-    if args.files:
+    chapters = chapter_paths(GUIDE_DIR)
+    paths = [p.resolve() for p in args.files] if args.files else chapters + companion_paths()
+    companions = [p for p in paths if p in companion_paths()]
+    others = [p for p in paths if p not in companions]
+    findings = [f for path in companions for f in lint_companion(path)]
+    if any(p in chapters for p in others):
         # Cross-file rules need the whole guide; report only the named files.
-        wanted = set(paths)
-        findings = [f for f in lint_guide(chapter_paths(GUIDE_DIR) or paths) if f.path in wanted]
-        if not any(p in chapter_paths(GUIDE_DIR) for p in paths):
-            findings = lint_guide(paths)
+        findings += [f for f in lint_guide(chapters) if f.path in set(others)]
     else:
-        findings = lint_guide(paths)
+        findings += lint_guide(others)
 
     for finding in sorted(findings, key=lambda f: (str(f.path), f.line, f.rule)):
-        print(finding.format())
+        print(finding.format() + (" (note)" if finding.rule in NOTE_RULES else ""))
     if args.stats:
         total = 0
         for path in paths:
@@ -383,8 +487,10 @@ def main(argv: list[str] | None = None) -> int:
             total += count
             print("{:>7,}  {}".format(count, path.name))
         print("{:>7,}  total".format(total))
-    print(str(len(findings)) + " finding(s) in " + str(len(paths)) + " chapter(s)", file=sys.stderr)
-    return 1 if (args.strict and findings) else 0
+    failing = [f for f in findings if f.rule not in NOTE_RULES]
+    print(str(len(failing)) + " finding(s) and " + str(len(findings) - len(failing)) + " note(s) in "
+          + str(len(paths)) + " file(s)", file=sys.stderr)
+    return 1 if (args.strict and failing) else 0
 
 
 if __name__ == "__main__":
