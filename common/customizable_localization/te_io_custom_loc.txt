@@ -427,6 +427,10 @@ te_io_name = {
 		localization_key = te_io_nm_410
 	}
 	text = {
+		trigger = { var:te_io_nm = 501 }
+		localization_key = te_io_nm_501
+	}
+	text = {
 		trigger = { var:te_io_nm = 901 }
 		localization_key = te_io_nm_901
 	}
@@ -892,6 +896,10 @@ te_io_ev_name = {
 		localization_key = te_io_ev_nm_410
 	}
 	text = {
+		trigger = { var:te_io_ev_nm ?= 501 }
+		localization_key = te_io_nm_501
+	}
+	text = {
 		trigger = { var:te_io_ev_nm ?= 901 }
 		localization_key = te_io_nm_901
 	}
@@ -1014,6 +1022,10 @@ te_io_word_t = {
 	text = {
 		trigger = { var:te_io_k ?= 4 }
 		localization_key = te_io_word_4
+	}
+	text = {
+		trigger = { var:te_io_k ?= 5 }
+		localization_key = te_io_word_5
 	}
 }
 te_io_adj_t = {
@@ -1439,6 +1451,10 @@ te_io_ev_word_t = {
 		trigger = { var:te_io_ev_k ?= 4 }
 		localization_key = te_io_word_4
 	}
+	text = {
+		trigger = { var:te_io_ev_k ?= 5 }
+		localization_key = te_io_word_5
+	}
 }
 te_io_ev_adj_t = {
 	type = country
@@ -1795,6 +1811,10 @@ te_io_ev_states_t = {
 te_io_kind_t = {
 	type = container
 	random_valid = no
+	text = {
+		trigger = { te_io_is_church = yes }
+		localization_key = te_io_kind_5
+	}
 	text = {
 		trigger = { always = yes }
 		localization_key = te_io_kinds
@@ -2343,6 +2363,10 @@ te_io_for_t = {
 	type = container
 	random_valid = no
 	text = {
+		trigger = { var:te_io_b = 7 }
+		localization_key = te_io_for_faith
+	}
+	text = {
 		trigger = { var:te_io_b = 1 }
 		localization_key = te_io_for_regions
 	}
@@ -2417,6 +2441,18 @@ te_io_gives_4_t = {
 		localization_key = te_io_motion_0
 	}
 }
+te_io_gives_5_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_does = { K = 5 } }
+		localization_key = te_io_gives_5_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
 
 te_io_offers_1_t = {
 	type = container
@@ -2472,6 +2508,10 @@ te_io_seat_t = {
 	type = container
 	random_valid = no
 	text = {
+		trigger = { te_io_is_church = yes }
+		localization_key = te_io_seat_5
+	}
+	text = {
 		trigger = { has_variable = te_io_sp }
 		localization_key = te_io_seat_fixed
 	}
@@ -2517,6 +2557,10 @@ te_io_hold_t = {
 te_io_binds_t = {
 	type = container
 	random_valid = no
+	text = {
+		trigger = { te_io_is_church = yes }
+		localization_key = te_io_motion_0
+	}
 	text = {
 		trigger = { NOT = { te_io_does = { K = 1 } } }
 		localization_key = te_io_binds_0
@@ -2619,6 +2663,18 @@ te_io_acts_3_t = {
 	text = {
 		trigger = { te_io_does = { K = 3 } }
 		localization_key = te_io_acts_3_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_acts_5_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_does = { K = 5 } }
+		localization_key = te_io_acts_5_s
 	}
 	text = {
 		trigger = { always = yes }
@@ -3082,6 +3138,10 @@ te_io_stay_t = {
 	type = container
 	random_valid = no
 	text = {
+		trigger = { has_variable = te_io_ro var:te_io_ro = { te_io_is_church = yes } }
+		localization_key = te_io_row_standing
+	}
+	text = {
 		trigger = { has_variable = te_io_rb }
 		localization_key = te_io_row_with
 	}
@@ -3093,6 +3153,10 @@ te_io_stay_t = {
 te_io_stay_why_t = {
 	type = container
 	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_ro var:te_io_ro = { te_io_is_church = yes } }
+		localization_key = te_io_row_standing_why
+	}
 	text = {
 		trigger = { has_variable = te_io_rb }
 		localization_key = te_io_row_with_why
@@ -3106,6 +3170,10 @@ te_io_stay_why_t = {
 te_io_with_t = {
 	type = container
 	random_valid = no
+	text = {
+		trigger = { te_io_is_church = yes }
+		localization_key = te_io_motion_0
+	}
 	text = {
 		trigger = { var:te_io_sn ?= 1 }
 		localization_key = te_io_with_one
@@ -3150,6 +3218,10 @@ te_io_lean_2_t = {
 	text = {
 		trigger = { var:te_io_lm = 9 }
 		localization_key = te_io_lean_need_standard
+	}
+	text = {
+		trigger = { var:te_io_lm = 5 var:te_io_ro = { te_io_is_church = yes } }
+		localization_key = te_io_lean_need_faith
 	}
 	text = {
 		trigger = { always = yes }
@@ -3592,6 +3664,342 @@ te_io_kept_5_t = {
 	text = {
 		trigger = { always = yes }
 		localization_key = te_io_kept_none
+	}
+}
+
+# ---- the Catholic Church ----
+# The page's line, and what is said of several organizations for one purpose, are its own.
+te_io_page_line_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_is_church = yes }
+		localization_key = te_io_page_line_faith
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_page_line_other
+	}
+}
+te_io_best_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_is_church = yes }
+		localization_key = te_io_motion_0
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_best_only
+	}
+}
+te_io_odds_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_ro var:te_io_ro = { te_io_is_church = yes } }
+		localization_key = te_io_odds_faith
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_odds_other
+	}
+}
+te_io_ch_pope_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { exists = global_var:te_io_ch_lead }
+		localization_key = te_io_ch_pope
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ch_pope_none
+	}
+}
+# A member's reasons for its Standing with Rome, and the same of the reader's own country.
+te_io_why_chbase_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_chbase }
+		localization_key = te_io_why_chbase
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_chstate_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_chstate }
+		localization_key = te_io_why_chstate
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_chschool_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_chschool }
+		localization_key = te_io_why_chschool
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_chlead_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_chlead }
+		localization_key = te_io_why_chlead
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_chrome_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_chrome }
+		localization_key = te_io_why_chrome
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_chblame_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_chblame }
+		localization_key = te_io_why_chblame
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_chad_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_chad }
+		localization_key = te_io_why_chad
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_chgift_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_chgift }
+		localization_key = te_io_why_chgift
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_chpact_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_chpact }
+		localization_key = te_io_why_chpact
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_our_chbase_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_why_chbase = 0 }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_our_chbase
+	}
+}
+te_io_our_chstate_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_why_chstate = 0 }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_our_chstate
+	}
+}
+te_io_our_chschool_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_why_chschool = 0 }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_our_chschool
+	}
+}
+te_io_our_chlead_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_why_chlead = 0 }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_our_chlead
+	}
+}
+te_io_our_chrome_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_why_chrome = 0 }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_our_chrome
+	}
+}
+te_io_our_chblame_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_why_chblame = 0 }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_our_chblame
+	}
+}
+te_io_our_chad_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_why_chad = 0 }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_our_chad
+	}
+}
+te_io_our_chgift_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_why_chgift = 0 }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_our_chgift
+	}
+}
+te_io_our_chpact_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_why_chpact = 0 }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_our_chpact
+	}
+}
+te_io_ch_ours_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_ch_st }
+		localization_key = te_io_ch_ours
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ch_ours_none
+	}
+}
+te_io_ch_ours_tt_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_ch_st te_io_ch_faithful = yes }
+		localization_key = te_io_ch_ours_tt_member
+	}
+	text = {
+		trigger = { has_variable = te_io_ch_st }
+		localization_key = te_io_ch_ours_tt_minority
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ch_ours_none
+	}
+}
+te_io_ch_radical_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_ch_show_radical > 0 }
+		localization_key = te_io_ch_radical_more
+	}
+	text = {
+		trigger = { te_io_ch_show_radical < 0 }
+		localization_key = te_io_ch_radical_less
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_ch_pact_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_ch_co }
+		localization_key = te_io_ch_pact
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ch_pact_none
+	}
+}
+te_io_ch_end_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_ch_bound = yes }
+		localization_key = te_io_ch_end_bound
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ch_end_free
 	}
 }
 

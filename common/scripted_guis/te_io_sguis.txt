@@ -20,6 +20,7 @@ te_io_act_sgui = {
 		trigger_if = {
 			limit = { scope:op = 3 }
 			te_io_outsider = yes
+			scope:te_io_o = { te_io_is_church = no }
 		}
 		trigger_else_if = {
 			limit = { scope:op = 7 }
@@ -29,6 +30,7 @@ te_io_act_sgui = {
 		trigger_else_if = {
 			limit = { scope:op >= 4 }
 			te_io_is_member = yes
+			scope:te_io_o = { te_io_is_church = no }
 		}
 	}
 
@@ -155,6 +157,11 @@ te_io_row_sgui = {
 			trigger_if = {
 				limit = { scope:op ?= 3 }
 				te_io_opposes = yes
+			}
+			# The Church neither admits nor expels.
+			trigger_if = {
+				limit = { scope:op <= 2 }
+				te_io_is_church = no
 			}
 		}
 	}

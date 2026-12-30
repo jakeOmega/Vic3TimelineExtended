@@ -860,6 +860,32 @@ defense loses 5 relations with it, unless the rules set another price. You
 aren't asked to fight your own ally, bloc partner or subject, or a country you
 have a truce with.
 
+**The Catholic Church** is an organization of its own kind, there from the start of the
+game. Every country whose state religion is Catholic sits in it, and its vote weighs
+as much as the Catholics who live there. It costs no influence, and nobody applies,
+leaves or is expelled.
+
+What matters is your Standing with Rome, from 0 to 100, on the Church's page. A
+country of another faith has one too if a tenth of its people are Catholic. Above 50
+it gives a Catholic country legitimacy and Devout approval, below 50 it takes them
+away, up to 5 and 3 at the ends. It also calms Catholic and monarchist movements, or
+stirs them up. Standing moves by a point a month:
+
+| Raises it | Lowers it |
+|---|---|
+| State Religion and Religious Schools, 10 each, in a Catholic country | Total Separation 15; State Atheism 40; another faith's State Religion 10 |
+| Being the pope's own country, a Catholic theocracy that holds Lazio, 20 | Holding Lazio without being the pope's country or having a concordat, 20 |
+| Good relations with that country, up to 10 | Poor relations with it, up to 10 |
+| Supporting the missions, for 0.1% of GDP a year, 10 | Attacking a Catholic country, 15, fading over five years |
+| A concordat, 10, and never below 50 | Being condemned by the Church, 20 |
+
+A **concordat** takes 50 authority and your promise to keep State Religion or Religious
+Schools. It also settles Rome if you took it, so a united Italy will want one. Ending it within ten
+years costs 15 Standing, and giving up both laws 20.
+
+The members can condemn a country that attacked a Catholic one in the last two years, even
+one of their own. For five years it has less prestige, and lost battles cost it 20% more war support.
+
 Members can also sign cheaper treaties with each other, under names of their own.
 They work like the ordinary ones, and end if either country leaves.
 While one stands, the ordinary treaty isn't offered, and the reverse.

@@ -493,7 +493,23 @@ te_nation_src_organizations_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_gall }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_gift }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_grace }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_io_mod_inf }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_pact }
 		add = 1
 	}
 	if = {
@@ -522,6 +538,10 @@ te_nation_src_organizations_count = {
 	}
 	if = {
 		limit = { has_modifier = te_io_mod_xdef }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xfth }
 		add = 1
 	}
 	if = {
@@ -1670,6 +1690,18 @@ te_nation_types_governance_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_gall }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_grace }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_pact }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_jud_unelected_authority }
 		add = 1
 	}
@@ -1979,6 +2011,10 @@ te_nation_group_authority_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_pact }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_jud_unelected_authority }
 		add = 1
 	}
@@ -2094,6 +2130,10 @@ te_nation_type_country_authority_cost_add_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_pact }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_leg_whip_cost }
 		add = 1
 	}
@@ -2187,6 +2227,14 @@ te_nation_group_legitimacy_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_gall }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_grace }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_judicial_independence }
 		add = 1
 	}
@@ -2213,6 +2261,14 @@ te_nation_type_country_legitimacy_base_add_count = {
 	}
 	if = {
 		limit = { has_modifier = te_demog_ms_crash_campaign }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_gall }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_grace }
 		add = 1
 	}
 	if = {
@@ -2389,6 +2445,14 @@ te_nation_group_interest_groups_count = {
 	}
 	if = {
 		limit = { has_modifier = te_inflation_band_very_high }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_gall }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_grace }
 		add = 1
 	}
 	if = {
@@ -2651,6 +2715,14 @@ te_nation_type_interest_group_ig_devout_approval_add_count = {
 	}
 	if = {
 		limit = { has_modifier = te_demog_um_devout }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_gall }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_grace }
 		add = 1
 	}
 	if = {
@@ -5408,6 +5480,10 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_xfth }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_lum_field_composer }
 		add = 1
 	}
@@ -5661,6 +5737,10 @@ te_nation_group_standing_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_xfth }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_lum_field_composer }
 		add = 1
 	}
@@ -5876,6 +5956,10 @@ te_nation_type_country_prestige_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = te_io_mod_xcon }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_xfth }
 		add = 1
 	}
 	if = {
