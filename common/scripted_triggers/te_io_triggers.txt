@@ -331,22 +331,7 @@ te_io_region_on = {
 	}
 }
 # It serves more than one purpose. Scope: organization.
-te_io_many = {
-	OR = {
-		AND = {
-			te_io_does = { K = 1 }
-			te_io_does = { K = 2 }
-		}
-		AND = {
-			te_io_does = { K = 1 }
-			te_io_does = { K = 3 }
-		}
-		AND = {
-			te_io_does = { K = 2 }
-			te_io_does = { K = 3 }
-		}
-	}
-}
+te_io_many = { te_io_purposes > 1 }
 
 # The organization serves purpose $K$: its first, te_io_k, or one added. Scope: organization.
 te_io_does = {
@@ -370,30 +355,125 @@ te_io_shares_purpose = {
 			te_io_does = { K = 3 }
 			scope:te_io_o = { te_io_does = { K = 3 } }
 		}
+		AND = {
+			te_io_does = { K = 4 }
+			scope:te_io_o = { te_io_does = { K = 4 } }
+		}
 	}
 }
 
 # The technology the chosen purposes take to found. Scope: country.
 te_io_kind_open = {
+	te_io_kind_open_for = { K = 1 }
+	te_io_kind_open_for = { K = 2 }
+	te_io_kind_open_for = { K = 3 }
+	te_io_kind_open_for = { K = 4 }
+}
+te_io_kind_open_for = {
 	trigger_if = {
 		limit = {
 			OR = {
-				var:te_io_pk = 2
-				has_variable = te_io_pk_2
+				var:te_io_pk = $K$
+				has_variable = te_io_pk_$K$
 			}
 		}
-		has_technology_researched = international_exchange_standards
+		te_io_tech_for = { K = $K$ }
 	}
-	trigger_if = {
-		limit = {
-			OR = {
-				NOT = { var:te_io_pk = 2 }
-				has_variable = te_io_pk_1
-				has_variable = te_io_pk_3
-			}
+}
+# It has the technology that founding one for the purpose $K$ takes. Scope: country.
+te_io_tech_for = { te_io_tech_for_$K$ = yes }
+te_io_tech_for_1 = { has_technology_researched = multilateral_alliances }
+te_io_tech_for_2 = { has_technology_researched = international_exchange_standards }
+te_io_tech_for_3 = { has_technology_researched = multilateral_alliances }
+te_io_tech_for_4 = { has_technology_researched = railways }
+
+# ---- standards (te_io_standard_move) ----------------------------------------
+# What a country needs to have a standard of its own of each kind.
+te_io_standard_tech_1 = { has_technology_researched = railways }
+te_io_standard_tech_2 = { has_technology_researched = electric_telegraph }
+te_io_standard_tech_3 = { has_technology_researched = steel_railway_cars }
+te_io_standard_tech_4 = { has_technology_researched = radio }
+te_io_standard_tech_5 = { has_technology_researched = computer_networks }
+# The members have yet to adopt one of kind $S$, and the country has one to offer. Scope: country,
+# with scope:te_io_o.
+te_io_standard_free = {
+	scope:te_io_o = { NOT = { has_variable = te_io_sd_$S$ } }
+	te_io_standard_tech_$S$ = yes
+}
+te_io_standard_any = {
+	OR = {
+		te_io_standard_free = { S = 1 }
+		te_io_standard_free = { S = 2 }
+		te_io_standard_free = { S = 3 }
+		te_io_standard_free = { S = 4 }
+		te_io_standard_free = { S = 5 }
+	}
+}
+# The country has the technology for the standard scope:te_io_std. Scope: country.
+te_io_standard_tech = {
+	OR = {
+		AND = {
+			scope:te_io_std = 1
+			te_io_standard_tech_1 = yes
 		}
-		has_technology_researched = multilateral_alliances
+		AND = {
+			scope:te_io_std = 2
+			te_io_standard_tech_2 = yes
+		}
+		AND = {
+			scope:te_io_std = 3
+			te_io_standard_tech_3 = yes
+		}
+		AND = {
+			scope:te_io_std = 4
+			te_io_standard_tech_4 = yes
+		}
+		AND = {
+			scope:te_io_std = 5
+			te_io_standard_tech_5 = yes
+		}
 	}
+}
+# It has been adopted. Scope: organization.
+te_io_standard_kept = {
+	OR = {
+		AND = {
+			scope:te_io_std = 1
+			has_variable = te_io_sd_1
+		}
+		AND = {
+			scope:te_io_std = 2
+			has_variable = te_io_sd_2
+		}
+		AND = {
+			scope:te_io_std = 3
+			has_variable = te_io_sd_3
+		}
+		AND = {
+			scope:te_io_std = 4
+			has_variable = te_io_sd_4
+		}
+		AND = {
+			scope:te_io_std = 5
+			has_variable = te_io_sd_5
+		}
+	}
+}
+# It has one like the motion's (te_io_ms) to offer, and an economy near enough the other's to
+# want its own adopted. Scope: country, with scope:te_io_o and scope:te_io_subj.
+te_io_standard_vies = {
+	OR = {
+		te_io_standard_vies_for = { S = 1 }
+		te_io_standard_vies_for = { S = 2 }
+		te_io_standard_vies_for = { S = 3 }
+		te_io_standard_vies_for = { S = 4 }
+		te_io_standard_vies_for = { S = 5 }
+	}
+	gdp >= te_io_near_gdp
+}
+te_io_standard_vies_for = {
+	scope:te_io_o.var:te_io_ms ?= $S$
+	te_io_standard_tech_$S$ = yes
 }
 
 # The technology that sharing authority takes, 25 and 50 (rule 11). Scope: country.
@@ -499,6 +579,7 @@ te_io_outdone = {
 		te_io_outdone_in = { K = 1 }
 		te_io_outdone_in = { K = 2 }
 		te_io_outdone_in = { K = 3 }
+		te_io_outdone_in = { K = 4 }
 	}
 }
 te_io_outdone_in = {
@@ -560,8 +641,12 @@ te_io_pick_open = {
 		limit = { var:te_io_pk = 2 }
 		te_io_free_for = { K = 2 }
 	}
-	trigger_else = {
+	trigger_else_if = {
+		limit = { var:te_io_pk = 3 }
 		te_io_free_for = { K = 3 }
+	}
+	trigger_else = {
+		te_io_free_for = { K = 4 }
 	}
 	trigger_if = {
 		limit = { var:te_io_pb = 4 }
@@ -643,7 +728,10 @@ te_io_support_reaches = {
 # The mover of a change to the rules is also whom it is about, and votes.
 # Scope: organization.
 te_io_about_itself = {
-	var:te_io_mt = 6
+	OR = {
+		var:te_io_mt = 6
+		var:te_io_mt = 9
+	}
 }
 
 # scope:te_io_o, a draft, doesn't count the country among the willing, asked or left out. Scope: country.
@@ -1166,6 +1254,14 @@ te_io_in_joint = {
 		is_target_in_variable_list = { name = te_io_je target = scope:te_io_tj }
 	}
 }
+# It has a purpose that acting against a country serves (te_io_worst). Scope: organization.
+te_io_opposes = {
+	OR = {
+		te_io_does = { K = 1 }
+		te_io_does = { K = 2 }
+		te_io_does = { K = 3 }
+	}
+}
 # One for trade or defense can lay one. Scope: organization.
 te_io_joint_kind = {
 	OR = {
@@ -1225,10 +1321,26 @@ te_io_btn_influence = {
 	# would pay for a second.
 	custom_tooltip = {
 		text = te_io_need_settled
-		NOT = { has_variable = te_io_jn }
+		OR = {
+			scope:te_io_o = { te_io_seat_free = yes }
+			NOT = { has_variable = te_io_jn }
+		}
 	}
 	custom_tooltip = {
 		text = te_io_need_influence
+		te_io_can_pay = yes
+	}
+}
+# A seat for standards alone takes no influence (te_io_price). Scope: organization.
+te_io_seat_free = {
+	te_io_opposes = no
+	NOT = { has_variable = te_io_sp }
+	NOT = { var:te_io_u_9 ?= 4 }
+}
+# So it is open to a country short of influence too. Scope: country, with scope:te_io_o.
+te_io_can_pay = {
+	OR = {
+		scope:te_io_o = { te_io_seat_free = yes }
 		influence >= te_io_price
 	}
 }
@@ -1272,6 +1384,7 @@ te_io_name_earned = {
 				var:te_io_nm = 303
 				var:te_io_nm = 306
 				var:te_io_nm = 308
+				var:te_io_nm = 409
 			}
 		}
 		var:te_io_n >= 5

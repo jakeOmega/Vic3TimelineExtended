@@ -28,6 +28,14 @@ te_io_mod_con = {
 	country_improve_relations_speed_mult = 0.1
 }
 
+# The best for standards, times its strength: more with each standard, and with the share of the
+# world's economy that keeps them (te_io_power_4).
+te_io_mod_std = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_infrastructure_mult = 0.02
+	state_trade_capacity_mult = 0.02
+}
+
 # Every seat's influence (te_io_price), so 1 a point.
 te_io_mod_inf = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
@@ -73,4 +81,15 @@ te_io_mod_xcon = {
 te_io_forsaken = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_prestige_mult = -0.1
+}
+
+# Changing over to another country's standard, for two years, one of these for each.
+te_io_changing_over = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.05
+}
+# The country whose own standard an organization has adopted, for ten years.
+te_io_standard_bearer = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
 }
