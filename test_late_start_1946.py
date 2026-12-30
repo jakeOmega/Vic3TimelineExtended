@@ -1621,7 +1621,8 @@ class PartyRuleTest(unittest.TestCase):
 
     COOPERATIVES = "law_cooperative_ownership"
     VETOED = {COOPERATIVES: "te_late_start_keeps_the_plan", "law_protected_speech": "te_late_start_party_is_firm",
-              "law_right_of_assembly": "te_late_start_party_is_firm"}
+              **dict.fromkeys(("law_right_of_assembly", "law_labour_suffrage", "law_universal_suffrage", "law_census_voting",
+                               "law_wealth_voting", "law_landed_voting"), "te_late_start_party_is_firm")}
 
     @staticmethod
     def leaders() -> list[dict[str, str]]:

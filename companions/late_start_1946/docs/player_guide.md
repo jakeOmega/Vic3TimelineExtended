@@ -1134,7 +1134,7 @@ already have the technology for them:
 
 Nor does it take Cooperative Ownership in a Communist one-party state while a Vanguardist rules
 it. Yugoslavia may from June 1950, if it has left the Soviet bloc. Under such a ruler the AI doesn't
-take Protected Speech or Right of Assembly either.
+take Protected Speech, Right of Assembly or a voting law such as Labour Suffrage either.
 
 It may not give its power bloc Market Unification either, which would put all of NATO in one
 market.

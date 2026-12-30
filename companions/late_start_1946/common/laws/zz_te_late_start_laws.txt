@@ -21,3 +21,32 @@ INJECT:law_right_of_assembly = {
 		NOT = { te_late_start_party_is_firm = yes }
 	}
 }
+
+# In the same game Mongolia's AI passed Labour Suffrage by February 1951 and ended single-party rule, though Choibalsan, a
+# Vanguardist, still ruled: a Communist led the Rural Folk, the only group in its government. Command Economy rules out the
+# other four, so they matter only to party states without it.
+INJECT:law_labour_suffrage = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}
+INJECT:law_universal_suffrage = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}
+INJECT:law_census_voting = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}
+INJECT:law_wealth_voting = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}
+INJECT:law_landed_voting = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}

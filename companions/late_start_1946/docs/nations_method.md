@@ -98,8 +98,11 @@ Tito's fall in October 1949 (game C), after his AI passed Labour Suffrage, had t
   took vanilla's confrontation agenda from State and Revolution. That agenda favors the unions alone and counts the Nomenklatura's
   dislike in a law's favor, so on May 24, 1950, under Stalin, it began to enact Protected Speech. Until 1966 the AI takes neither
   that nor Right of Assembly while a Vanguardist rules a one-party state (`te_late_start_party_is_firm`). Censorship stays open to it.
+- In the same game Mongolia's AI ended single-party rule in February 1951. Choibalsan, a Vanguardist, still ruled, but the Rural Folk
+  under a Communist were the whole government, and it passed Labour Suffrage. The same trigger now keeps the AI from the five voting
+  laws. Labour Suffrage is the one that matters: Command Economy rules out the other four.
 
-The way out stays open: a Communist at the head of the unions or the state, Beria's among them, a revolution, or a player. The Red
+The way out stays open: a Communist at the head of the state, Beria among them, a revolution, or a player. The Red
 Army no longer opens with the Tsarist views that vanilla gives Russia's army in any campaign.
 
 **Migration laws decide who grows.** The game sends mass migrations of hundreds of thousands to whichever country takes them. With Border Inspection and Cultural Exclusion nobody is turned away, and in the long game of December 27, 2026 Denmark took in 1.35 million people by 1955 and Chile 1.98 million. So both western profiles have Migration Controls, and Border Inspection is given by name to the countries that did let people in (Britain, France).
