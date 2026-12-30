@@ -99,6 +99,10 @@
   "en": "Power Bloc Principle Slots",
   "ru": "Ячейки принципов блока государств"
  },
+ "rule_te_rebellions_rule": {
+  "en": "Rebellions and Proxy Warfare",
+  "ru": "Мятежи и опосредованные войны"
+ },
  "rule_te_small_economy_construction_rule": {
   "en": "Small-Economy Construction",
   "ru": "Строительство в малых экономиках"
@@ -626,6 +630,22 @@
  "setting_te_private_actors_enabled_desc": {
   "en": "Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
   "ru": "Каждая компания обретает собственную цель, которую ежегодно определяет по своим рынкам, законам и работникам. Компании стран под управлением ИИ действуют так же. Если отключить в идущей игре, компании замирают и возобновляют работу при повторном включении."
+ },
+ "setting_te_rebellions_disabled": {
+  "en": "Rebellions Disabled",
+  "ru": "Мятежи отключены"
+ },
+ "setting_te_rebellions_disabled_desc": {
+  "en": "No rebellions, garrisons, resistance under occupation or arms for other countries' wars. Turned off mid-game, they end within a month, and garrisons already built stay until you take them down.",
+  "ru": "Нет мятежей, гарнизонов, сопротивления в оккупации и поставок оружия в чужие войны. При отключении посреди игры всё это прекращается в течение месяца, а уже построенные гарнизоны остаются, пока вы их не снесёте."
+ },
+ "setting_te_rebellions_enabled": {
+  "en": "Rebellions Enabled",
+  "ru": "Мятежи включены"
+ },
+ "setting_te_rebellions_enabled_desc": {
+  "en": "An angry political movement can start a rebellion in the countryside, conquered or rebellious land needs garrisons, occupied states resist, and countries can send arms to a war or a rebellion they stay out of.",
+  "ru": "Разгневанное политическое движение может поднять мятеж в сельской местности, захваченным или мятежным землям нужны гарнизоны, оккупированные области сопротивляются, а страны могут присылать оружие на войну или мятеж, в которых сами не участвуют."
  },
  "setting_te_small_economy_construction_disabled": {
   "en": "Full Cost for Every Country",

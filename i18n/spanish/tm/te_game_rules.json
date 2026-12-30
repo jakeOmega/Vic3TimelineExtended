@@ -99,6 +99,10 @@
   "en": "Power Bloc Principle Slots",
   "es": "Cupos de principios del bloque de poder"
  },
+ "rule_te_rebellions_rule": {
+  "en": "Rebellions and Proxy Warfare",
+  "es": "Rebeliones y guerra por delegación"
+ },
  "rule_te_small_economy_construction_rule": {
   "en": "Small-Economy Construction",
   "es": "Construcción en economías pequeñas"
@@ -626,6 +630,22 @@
  "setting_te_private_actors_enabled_desc": {
   "en": "Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
   "es": "Cada compañía se convierte en una empresa con un objetivo propio, que se lee cada año a partir de sus mercados, las leyes y sus trabajadores. Las empresas de los países controlados por la IA juegan igual. Si se desactiva en una partida en curso, las empresas se detienen y se reanudan cuando se vuelve a activar."
+ },
+ "setting_te_rebellions_disabled": {
+  "en": "Rebellions Disabled",
+  "es": "Rebeliones desactivadas"
+ },
+ "setting_te_rebellions_disabled_desc": {
+  "en": "No rebellions, garrisons, resistance under occupation or arms for other countries' wars. Turned off mid-game, they end within a month, and garrisons already built stay until you take them down.",
+  "es": "No hay rebeliones, guarniciones, resistencia bajo ocupación ni armas para las guerras de otros países. Si se desactiva en plena partida, terminan en menos de un mes, y las guarniciones ya construidas permanecen hasta que las desmanteles."
+ },
+ "setting_te_rebellions_enabled": {
+  "en": "Rebellions Enabled",
+  "es": "Rebeliones activadas"
+ },
+ "setting_te_rebellions_enabled_desc": {
+  "en": "An angry political movement can start a rebellion in the countryside, conquered or rebellious land needs garrisons, occupied states resist, and countries can send arms to a war or a rebellion they stay out of.",
+  "es": "Un movimiento político enfadado puede iniciar una rebelión en el campo, las tierras conquistadas o rebeldes necesitan guarniciones, los estados ocupados resisten y los países pueden enviar armas a una guerra o una rebelión de la que se mantienen al margen."
  },
  "setting_te_small_economy_construction_disabled": {
   "en": "Full Cost for Every Country",

@@ -10927,6 +10927,10 @@
   "en": "A foreign army is in our country, and our government was made by it. How far our people accept that is Consent. The higher it is, the faster the new government takes root.",
   "ja": "外国の軍隊が我が国におり、我が国の政府はその軍隊によって作られました。人々がそれをどこまで受け入れているかが同意度です。高いほど、新政府は早く定着します。"
  },
+ "je_te_occ_land_rebels": {
+  "en": "A [concept_te_rebellion] here holds #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_held')|0]#! of 100 ground and takes #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! points a month from the new government. The occupier's army fights it beside ours.",
+  "ja": "この国の[concept_te_rebellion]は100のうち#R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_held')|0]#!の地域を支配し、新政府から毎月#R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#!ポイントを奪っています。占領軍は我が軍と共に戦っています。"
+ },
  "je_te_occ_land_stance_0": {
   "en": "We are waiting it out.",
   "ja": "我々は情勢が過ぎるのを待っています。"
@@ -10987,6 +10991,10 @@
   "en": "We changed the government of a beaten country and stayed. A government that its people accept takes root and will stand when we leave. Few will defend one that they don't accept.",
   "ja": "我が国は敗れた国の政府を替え、駐留を続けています。人々が受け入れる政府は定着し、我が国が去っても存続します。受け入れられない政府を守る者はほとんどいません。"
  },
+ "je_te_occ_power_rebels": {
+  "en": "A [concept_te_rebellion] there takes #R [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! points a month from that government. A part of our army fights it.",
+  "ja": "同国の[concept_te_rebellion]は、その政府から毎月#R [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#!ポイントを奪っています。我が軍の一部が戦っています。"
+ },
  "je_te_occ_power_stance_1": {
   "en": "Its government cooperates with us.",
   "ja": "同国の政府は我々に協力しています。"
@@ -11016,28 +11024,64 @@
   "ja": "新政府の定着度は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#!で、毎月#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#!ポイント増えています。#v 75%#!に達していれば占領国が去っても存続し、#v 40%#!未満では守る者はほとんどいません。\\n\\n同意度は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#!で、#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!に向けて変化しています。\\n• 占領：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• 政府の[concept_legitimacy]：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• 方針：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• 同国の姿勢：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_stance')|+=0]\\n• 撤退日が定められている：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• 戦争の遺恨：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• 占領の年数：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]"
  },
  "je_te_occupation": {
-  "en": "Occupied Land",
-  "ja": "占領地"
+  "en": "Resistance to Occupation",
+  "ja": "占領へのレジスタンス"
+ },
+ "je_te_occupation_armed": {
+  "en": "Other countries are sending [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] arms, which land on its coasts and borders and spread inland. They raise Resistance in the states we hold there by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_a_arms')|0]#! on average.",
+  "ja": "他国が[ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]に武器を送っており、武器は同国の海岸と国境に届いて内陸へ広がっています。我々が押さえる州のレジスタンスを、平均#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_a_arms')|0]#!高めています。"
+ },
+ "je_te_occupation_by_law": {
+  "en": "Our [concept_law] in the group $lawgroup_rules_of_war$ sets it until we choose one.",
+  "ja": "我々が姿勢を選ぶまでは、$lawgroup_rules_of_war$の分類の[concept_law]が定めます。"
+ },
+ "je_te_occupation_chosen": {
+  "en": "We chose it, and it stands in later wars until we change it.",
+  "ja": "これは我々が選んだ姿勢で、変更するまで後の戦争でも有効です。"
  },
  "je_te_occupation_costs": {
-  "en": "Resistance is highest in [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName], at #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_worst_level')|0]#!. It changes our weekly [concept_war_support] in that war by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|2]#!, and our armies use more supplies and recover morale more slowly.\\nStates we take from a country in which Resistance is 40 or more stay bitter for five years, with less tax and worse effects from [concept_turmoil].",
-  "ja": "レジスタンスが最も激しいのは[ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]で、#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_worst_level')|0]#!です。その戦争の週間[concept_war_support]は#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|2]#!変化し、我々の軍はより多くの補給を消費し、士気の回復が遅くなります。\\nレジスタンスが40以上の国から獲得した州は、5年間反感を残し、税収が減り、[concept_turmoil]の影響が悪化します。"
+  "en": "[concept_te_resistance] in [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_level')|0]#!, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_target')|0]#!\\n• [concept_war_support] in that war: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|+=2]#! a week\\n• Supplies our armies use: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_supply')|=-%1]\\n• Morale our armies recover: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_morale')|+=%1]#!\\nThese are in full once half of that country's people live under occupation. A state taken in the peace is harder to keep the more it resisted.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]の[concept_te_resistance]：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_level')|0]#!、#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_target')|0]#!へ推移中\\n• その戦争の[concept_war_support]：週に#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|+=2]#!\\n• 我が軍の物資消費：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_supply')|=-%1]\\n• 我が軍の士気回復：#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_morale')|+=%1]#!\\nこれらは、同国の人口の半分が占領下に置かれると完全に適用されます。講和で獲得した州は、抵抗が激しかったほど保持が難しくなります。"
  },
  "je_te_occupation_invalid_conclusion_desc": {
   "en": "We no longer hold land whose people resist us.",
   "ja": "住民が我々に抵抗する土地を、もはや保持していません。"
  },
+ "je_te_occupation_over": {
+  "en": "The war is over, and so is what the occupation cost us. This entry closes within a few days.",
+  "ja": "戦争は終わり、占領の代償もなくなりました。このジャーナル記事は数日以内に終了します。"
+ },
+ "je_te_occupation_police": {
+  "en": "Military police: garrisons at home can spare #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_men')|D]#! of the #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! soldiers it takes to police the land we hold. At full strength they lower where Resistance is heading by #v 30#!, now by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_points_shown')|0]#!. About #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_dead')|D]#! of them die each month.",
+  "ja": "憲兵：国内の駐屯軍は、押さえている土地の治安維持に必要な兵士#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_needed')|D]#!人のうち、#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_men')|D]#!人を割けます。定数がそろうと、レジスタンスの向かう値を#v 30#!引き下げます。現在は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_points_shown')|0]#!です。毎月約#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_dead')|D]#!人が死亡します。"
+ },
  "je_te_occupation_reason": {
   "en": "We hold land whose people have not stopped fighting. Trains arrive late or not at all, and the garrison commanders ask every week what they are allowed to do about it.",
-  "ja": "我々は、住民が戦いをやめていない土地を保持しています。列車は遅れて着くか、まったく着かず、守備隊の指揮官たちは毎週、何をすることが許されるのかと尋ねてきます。"
+  "ja": "我々は、住民が戦いをやめていない土地を保持しています。列車は遅れて着くか、まったく着かず、駐屯軍の指揮官たちは毎週、何をすることが許されるのかと尋ねてきます。"
+ },
+ "je_te_occupation_status_front": {
+  "en": "Our posture is #v Front First#!, which costs nothing.",
+  "ja": "我々の姿勢は#v 前線優先#!で、費用はかかりません。"
+ },
+ "je_te_occupation_status_harsh": {
+  "en": "Our posture is #v Harsh When Provoked#!, which costs #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month now.",
+  "ja": "我々の姿勢は#v 挑発には厳罰#!で、現在は毎月#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#!の[concept_infamy]を被ります。"
+ },
+ "je_te_occupation_status_neglected": {
+  "en": "Our posture is #v Win Over the Neglected#!, which costs #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority].",
+  "ja": "我々の姿勢は#v 見捨てられた民の懐柔#!で、毎月#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#!と#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#!の[concept_authority]がかかります。"
  },
  "je_te_occupation_status_pacification": {
-  "en": "Our posture is #v Pacification#!. We spend #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! a month and 100 [concept_authority] on food, police and public works in the occupied land.",
-  "ja": "我々の姿勢は#v 宣撫#!です。占領地の食料、治安維持、公共事業に、毎月#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#!と100の[concept_authority]を費やします。"
+  "en": "Our posture is #v Pacification#!, which costs #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]. Their government pays the money out to the people.",
+  "ja": "我々の姿勢は#v 宣撫#!で、毎月#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#!と#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#!の[concept_authority]がかかります。資金は現地政府が住民に配ります。"
  },
  "je_te_occupation_status_reprisals": {
-  "en": "Our posture is #v Reprisals#!. We punish whole districts for each attack, which costs us #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] a month.",
-  "ja": "我々の姿勢は#v 報復#!です。襲撃のたびに地区全体を罰するため、毎月#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#!の[concept_infamy]を被ります。"
+  "en": "Our posture is #v Reprisals#!, which costs #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month.",
+  "ja": "我々の姿勢は#v 報復#!で、毎月#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#!の[concept_infamy]を被ります。"
+ },
+ "je_te_occupation_unpaid": {
+  "en": "We are in default, so no relief is sent and the states we hold are left alone.",
+  "ja": "我が国は債務不履行のため、救済は送られず、押さえている州は放置されています。"
  },
  "je_te_one_party": {
   "en": "The Party Leadership",
@@ -11351,9 +11395,17 @@
   "en": "The fighting is over. The [concept_te_reb_campaign] fades each month, and this entry closes when it reaches zero.",
   "ja": "戦闘は終わりました。[concept_te_reb_campaign]は毎月薄れ、ゼロになるとこの記事は閉じられます。"
  },
+ "je_te_rebellions_status_garrisons": {
+  "en": "No one is fighting. Some of our land is held by soldiers, because its people rebelled or because we took it in a war.",
+  "ja": "戦闘は起きていません。住民が反乱を起こしたか、戦争で獲得したために、一部の土地は兵士が押さえています。"
+ },
  "je_te_resistance": {
   "en": "The Resistance",
   "ja": "レジスタンス"
+ },
+ "je_te_resistance_clear": {
+  "en": "No enemy holds a state of ours at present. If one is occupied, its people resist.",
+  "ja": "現在、敵に占領されている我が国の州はありません。占領されれば、住民は抵抗します。"
  },
  "je_te_resistance_invalid_conclusion_desc": {
   "en": "The occupation is over.",
@@ -11364,12 +11416,16 @@
   "ja": "外国の兵士が我が国の一部を占領し、そこの人々は軍服を着ずに彼らと戦っています。夜には鉄道が切断され、巡回隊が行方不明になり、占領者は同じ町を保持するために毎月より多くの兵士を必要としています。"
  },
  "je_te_resistance_status": {
-  "en": "Resistance wears down the enemy who occupies us. Without a People's War, it doesn't help our own army.",
-  "ja": "レジスタンスは、我々を占領する敵を消耗させます。人民戦争でなければ、自軍の助けにはなりません。"
+  "en": "Enemies hold #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! of our people. [concept_te_resistance] in the states they hold is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! on average, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\n• Provinces we lose in a defeat: #G [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_lost_shown')|%0]#!\\n• Defense of our own land: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_defense_shown')|%0]#!\\n• [concept_war_support]: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fighting_on')|2]#! a week\\nThis is in full once half of our people live under occupation.",
+  "ja": "敵は我が国民の#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#!を支配下に置いています。敵が押さえる州の[concept_te_resistance]は平均#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#!で、#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!へ向かっています。\\n• 敗北時に失うプロヴィンス：#G [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_lost_shown')|%0]#!\\n• 自国領土の防衛：#G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_defense_shown')|%0]#!\\n• [concept_war_support]：週に#G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fighting_on')|2]#!\\nこれは、我が国民の半分が占領下に置かれると完全に適用されます。"
+ },
+ "je_te_resistance_status_colony": {
+  "en": "Enemies hold #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! of our people. [concept_te_resistance] in the states they hold is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! on average, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\nIt costs them supplies, morale and [concept_war_support]. Our own army fights as $decol_iw_fighters_modifier$ gives it, occupied or not.",
+  "ja": "敵は我が国民の#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#!を支配下に置いています。敵が押さえる州の[concept_te_resistance]は平均#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#!で、#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!へ向かっています。\\nレジスタンスは敵の物資、士気、[concept_war_support]を削ります。我が軍は、占領の有無にかかわらず、$decol_iw_fighters_modifier$の効果どおりに戦います。"
  },
  "je_te_resistance_terms": {
-  "en": "Resistance is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. It rises by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] a month and falls by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Occupied land: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• The larger army of [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Foreign Arms: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• Our government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• The occupier's posture: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nA People's War multiplies the first four by 1.5. Past reprisals keep Resistance from falling below [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0].",
-  "ja": "レジスタンスは#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!へ向かっています。毎月、最大[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0]上昇し、最大[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0]低下します。\\n• 占領地：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]の大きな軍：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• 外国の兵器：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• 我が政府の[concept_legitimacy]：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• 占領者の姿勢：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\n人民戦争は最初の4つを1.5倍にします。過去の報復により、レジスタンスは[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0]を下回りません。"
+  "en": "Each state in the list has its own Resistance. The $decree_te_arm_guerrillas$ [concept_decree] raises it. Occupied states pay up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 20%#! worse. When the war ends, the rifles stay in the villages for ten years, whoever has the state.",
+  "ja": "一覧の各州には、それぞれのレジスタンスがあります。$decree_te_arm_guerrillas$の[concept_decree]はこれを高めます。占領された州の納税は最大#R 10%#!減り、その州の[concept_turmoil]の影響は最大#R 20%#!悪化します。戦争が終わると、どの国が州を得ても、小銃は10年間村に残ります。"
  },
  "je_te_superpowers": {
   "en": "Superpower Rivalry",

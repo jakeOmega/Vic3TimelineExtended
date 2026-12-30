@@ -611,6 +611,14 @@
   "en": "Galician Borysław Oil Field",
   "zh": "加利西亚鲍里斯拉夫油田"
  },
+ "building_garrison": {
+  "en": "Garrison",
+  "zh": "驻军"
+ },
+ "building_garrison_desc": {
+  "en": "Soldiers quartered among people who do not want us there. We pay their wages and supply their weapons, food and clothes, and most of them are hired in the state itself.\\n\\nEach level holds #v 1,000#! soldiers and officers. A [concept_te_reb_garrison] makes a [concept_te_rebellion] less likely, and helps the army reach the rebels if one begins.",
+  "zh": "士兵驻扎在不欢迎我们的人们中间。我们支付他们的军饷，供给他们武器、食物和衣服，其中大多数就在本地区招募。\\n\\n每级容纳#v 1,000#!名士兵和军官。[concept_te_reb_garrison]会降低[concept_te_rebellion]的可能性，并在叛乱爆发时帮助军队接近叛军。"
+ },
  "building_gavrilovic_petrinja_meatworks": {
   "en": "Gavrilović Petrinja Meatworks",
   "zh": "加夫里洛维奇彼得里尼亚肉联厂"

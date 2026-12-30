@@ -4803,13 +4803,45 @@
   "en": "Share of the [concept_state] taken",
   "zh": "所占[concept_state]的份额"
  },
+ "TE_INS_FRONT_BUTTON": {
+  "en": "Front First",
+  "zh": "前线优先"
+ },
+ "TE_INS_FRONT_BUTTON_DESC": {
+  "en": "Hold the towns and the railways, and leave the villages alone.",
+  "zh": "守住城镇和铁路，不去管村庄。"
+ },
+ "TE_INS_HARSH_BUTTON": {
+  "en": "Harsh When Provoked",
+  "zh": "遇袭严惩"
+ },
+ "TE_INS_HARSH_BUTTON_DESC": {
+  "en": "Leave a state alone until it fights hard, and then take reprisals there.",
+  "zh": "地区不激烈抵抗就不去管它，一旦激烈抵抗，便在当地实施报复。"
+ },
+ "TE_INS_NEGLECTED_BUTTON": {
+  "en": "Win Over the Neglected",
+  "zh": "争取受冷落者"
+ },
+ "TE_INS_NEGLECTED_BUTTON_DESC": {
+  "en": "Send relief only to people their own country treats badly.",
+  "zh": "只向在本国受到亏待的人发放救济。"
+ },
  "TE_INS_PACIFICATION_BUTTON": {
   "en": "Pacification",
   "zh": "绥靖"
  },
  "TE_INS_PACIFICATION_BUTTON_DESC": {
-  "en": "Bring food, police and public works to the occupied land.",
-  "zh": "把食品、警务和公共工程带到占领区。"
+  "en": "Send money for food and public works to the occupied land.",
+  "zh": "向占领区拨款，用于食品和公共工程。"
+ },
+ "TE_INS_POLICE_BUTTON": {
+  "en": "Raise Military Police",
+  "zh": "组建宪兵"
+ },
+ "TE_INS_POLICE_BUTTON_DESC": {
+  "en": "Quarter more soldiers in our quiet states, and send them to the occupied land.",
+  "zh": "在我国平静的地区增驻士兵，并将他们派往占领区。"
  },
  "TE_INS_REPRISALS_BUTTON": {
   "en": "Reprisals",
@@ -5034,6 +5066,26 @@
  "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
   "en": "Return the police to their ordinary size and powers.",
   "zh": "让警方恢复到正常的规模和权力。"
+ },
+ "TE_PX_ACCEPT_ARMED": {
+  "en": "from the arms it already receives",
+  "zh": "因其已经接受的军援"
+ },
+ "TE_PX_ACCEPT_BASE": {
+  "en": "from what it will owe for the arms",
+  "zh": "因接受武器后将欠下的人情"
+ },
+ "TE_PX_ACCEPT_NEED": {
+  "en": "from facing a stronger army",
+  "zh": "因面对更强大的军队"
+ },
+ "TE_PX_ACCEPT_OPPOSED": {
+  "en": "from our opposed politics",
+  "zh": "因我们政治立场对立"
+ },
+ "TE_PX_ACCEPT_RIVAL": {
+  "en": "from our rivalry",
+  "zh": "因我们的宿敌关系"
  },
  "TE_REC_ACCEPT_BASE": {
   "en": "An obligation is worth having",
@@ -13555,6 +13607,10 @@
   "en": "Long Campaign",
   "zh": "长期作战"
  },
+ "concept_te_reb_garrison": {
+  "en": "Garrison",
+  "zh": "驻军"
+ },
  "concept_te_reb_ground": {
   "en": "Ground Held",
   "zh": "控制地盘"
@@ -13566,6 +13622,10 @@
  "concept_te_spr_strain": {
   "en": "Strain",
   "zh": "对立度"
+ },
+ "concept_te_unwilling_people": {
+  "en": "Unwilling People",
+  "zh": "不愿受统治者"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -42859,6 +42919,70 @@
   "en": "The exchange rate is under par. What this country sells abroad is cheap and what it buys is expensive — by one and a quarter per cent for every point of the index.",
   "zh": "汇率低于平价。该国向海外出售的东西便宜，购买的东西昂贵——指数每降一点，影响百分之一又四分之一。"
  },
+ "te_gar_all_label": {
+  "en": "Soldiers in garrisons",
+  "zh": "驻军士兵"
+ },
+ "te_gar_all_tt": {
+  "en": "The soldiers in the states that need a [concept_te_reb_garrison], and how many those states need. The list above shows the worst held, eight at most.",
+  "zh": "需要[concept_te_reb_garrison]的各地区现有的士兵数，以及这些地区所需的人数。上方列表显示驻军最薄弱的地区，至多八个。"
+ },
+ "te_gar_all_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_gar_all_have')|D]#! of #v [Country.MakeScope.ScriptValue('te_gar_all_need')|D]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_gar_all_have')|D]#!/#v [Country.MakeScope.ScriptValue('te_gar_all_need')|D]#!"
+ },
+ "te_gar_order_name": {
+  "en": "Standing Order",
+  "zh": "常设命令"
+ },
+ "te_gar_order_start_tt": {
+  "en": "We build garrisons where they are needed, and take down those we no longer need. A level costs about #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_gar_level_price')|K]#! to raise, and we add at most three a month in a state. The larger cost is the upkeep: wages, weapons, food and clothes, for as long as it stands. Nothing is built while we cannot pay for it.",
+  "zh": "我们在需要的地方建立驻军，并撤除不再需要的驻军。组建一级大约花费#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_gar_level_price')|K]#!，每个地区每月最多增加三级。更大的开支是维持费用：军饷、武器、食物和衣服，只要驻军存在就要支付。无力支付时不会建造任何驻军。"
+ },
+ "te_gar_order_stop_tt": {
+  "en": "The order is on. If we end it, no garrison is built or taken down unless we do it ourselves.",
+  "zh": "命令正在执行。若将其撤销，除非我们亲自动手，否则不会建造或拆除任何驻军。"
+ },
+ "te_gar_order_text": {
+  "en": "Build garrisons where they are needed, and take them down where they are not.",
+  "zh": "在需要的地方建立驻军，在不需要的地方撤除。"
+ },
+ "te_gar_row_arms": {
+  "en": "\\n\\nHow many people a soldier can hold, by weapons:\\nOurs now: #v [State.MakeScope.ScriptValue('te_gar_shown_arms_ours')|2]#!\\nTheirs then: #v [State.MakeScope.ScriptValue('te_gar_arms_theirs')|2]#!\\nSo we need #v [State.MakeScope.ScriptValue('te_gar_arms_ratio')|%0]#! of the soldiers that equal weapons would take.",
+  "zh": "\\n\\n按武器计算，一名士兵能控制多少人：\\n我方现在：#v [State.MakeScope.ScriptValue('te_gar_shown_arms_ours')|2]#!\\n对方当时：#v [State.MakeScope.ScriptValue('te_gar_arms_theirs')|2]#!\\n因此我们所需的士兵是双方武器相当时的#v [State.MakeScope.ScriptValue('te_gar_arms_ratio')|%0]#!。"
+ },
+ "te_gar_row_both": {
+  "en": "\\nThe larger of the two counts.",
+  "zh": "\\n两项中取较大者。"
+ },
+ "te_gar_row_rose": {
+  "en": "\\nRebelled: #v [State.MakeScope.ScriptValue('te_gar_shown_rose')|%0]#!, falling to #v 20%#! over twenty years",
+  "zh": "\\n发生过叛乱：#v [State.MakeScope.ScriptValue('te_gar_shown_rose')|%0]#!，二十年间降至#v 20%#!"
+ },
+ "te_gar_row_soldiers": {
+  "en": "#v [State.MakeScope.ScriptValue('te_gar_soldiers')|D]#! of #v [State.MakeScope.ScriptValue('te_gar_need_shown')|D]#!",
+  "zh": "#v [State.MakeScope.ScriptValue('te_gar_soldiers')|D]#!/#v [State.MakeScope.ScriptValue('te_gar_need_shown')|D]#!"
+ },
+ "te_gar_row_tt": {
+  "en": "#b [State.GetName]#!\\n[concept_te_unwilling_people]: #v [State.MakeScope.Var('te_gar_people').GetValue|D]#!\\n\\nShare of a full garrison needed:[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_war'), '(CFixedPoint)0'), 'te_gar_row_war')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_rose'), '(CFixedPoint)0'), 'te_gar_row_rose')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_both'), '(CFixedPoint)0'), 'te_gar_row_both')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_arms'), '(CFixedPoint)0'), 'te_gar_row_arms')]\\n\\nThe need ends once fewer than 10,000 people are unwilling.\\n\\nChance of a [concept_te_rebellion] here, compared with a state half as well held as it needs: #v [State.MakeScope.ScriptValue('te_gar_chance_mult')|%0]#!",
+  "zh": "#b [State.GetName]#!\\n[concept_te_unwilling_people]：#v [State.MakeScope.Var('te_gar_people').GetValue|D]#!\\n\\n所需驻军占满员驻军的比例：[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_war'), '(CFixedPoint)0'), 'te_gar_row_war')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_rose'), '(CFixedPoint)0'), 'te_gar_row_rose')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_both'), '(CFixedPoint)0'), 'te_gar_row_both')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_arms'), '(CFixedPoint)0'), 'te_gar_row_arms')]\\n\\n不愿受统治者少于10,000人后，便不再需要驻军。\\n\\n与驻军只达所需一半的地区相比，这里发生[concept_te_rebellion]的几率：#v [State.MakeScope.ScriptValue('te_gar_chance_mult')|%0]#!"
+ },
+ "te_gar_row_war": {
+  "en": "\\nTaken in a war: #v [State.MakeScope.ScriptValue('te_gar_shown_war')|%0]#!, falling to #v [State.MakeScope.ScriptValue('te_gar_shown_war_end')|%0]#! over twenty years",
+  "zh": "\\n在战争中夺取：#v [State.MakeScope.ScriptValue('te_gar_shown_war')|%0]#!，二十年间降至#v [State.MakeScope.ScriptValue('te_gar_shown_war_end')|%0]#!"
+ },
+ "te_gar_word_held": {
+  "en": "#G Held#!",
+  "zh": "#G 稳固#!"
+ },
+ "te_gar_word_open": {
+  "en": "#R Exposed#!",
+  "zh": "#R 空虚#!"
+ },
+ "te_gar_word_thin": {
+  "en": "Stretched",
+  "zh": "吃紧"
+ },
  "te_grid_bld_flow": {
   "en": "[State.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K] a week",
   "zh": "每周[State.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K]"
@@ -43971,17 +44095,225 @@
   "en": "Bond fortunes have vanished: every state's [concept_inheritance_concentration] fell by #v 5#! when the crisis broke.",
   "zh": "债券财富已经蒸发：危机爆发时，每个地区的[concept_inheritance_concentration]都下降了#v 5#!。"
  },
+ "te_ins_act_none": {
+  "en": "Left alone",
+  "zh": "无人过问"
+ },
+ "te_ins_bar_arms_ours_1_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]",
+  "zh": "来自[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]的武器"
+ },
+ "te_ins_bar_arms_ours_2_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]",
+  "zh": "来自[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]和[GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]的武器"
+ },
+ "te_ins_bar_arms_ours_3_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName]",
+  "zh": "来自[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]和[GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName]的武器"
+ },
+ "te_ins_bar_arms_ours_many_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName] and others",
+  "zh": "来自[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName]等国的武器"
+ },
+ "te_ins_bar_arms_theirs_1_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]",
+  "zh": "来自[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]的武器"
+ },
+ "te_ins_bar_arms_theirs_2_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]",
+  "zh": "来自[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]和[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]的武器"
+ },
+ "te_ins_bar_arms_theirs_3_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName]",
+  "zh": "来自[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]和[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName]的武器"
+ },
+ "te_ins_bar_arms_theirs_many_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName] and others",
+  "zh": "来自[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName]等国的武器"
+ },
+ "te_ins_bar_arms_tt": {
+  "en": "Arms sent by other countries",
+  "zh": "他国输送的武器"
+ },
+ "te_ins_bar_army_theirs_tt": {
+  "en": "Our larger army",
+  "zh": "我方更庞大的军队"
+ },
+ "te_ins_bar_army_tt": {
+  "en": "The occupier's larger army",
+  "zh": "占领方更庞大的军队"
+ },
+ "te_ins_bar_floor_tt": {
+  "en": "The memory of past reprisals",
+  "zh": "对过往报复的记忆"
+ },
+ "te_ins_bar_ground_tt": {
+  "en": "Mountains, forests and swamps to hide in",
+  "zh": "可供藏身的山地、森林和沼泽"
+ },
+ "te_ins_bar_kin_theirs_tt": {
+  "en": "Our own people living there",
+  "zh": "居住在当地的我国本族人"
+ },
+ "te_ins_bar_kin_tt": {
+  "en": "The occupier's own people living there",
+  "zh": "居住在当地的占领国本族人"
+ },
+ "te_ins_bar_land_tt": {
+  "en": "Land under occupation",
+  "zh": "被占领的土地"
+ },
+ "te_ins_bar_limit_tt": {
+  "en": "The limit on a month: 6 up, 3 down",
+  "zh": "每月变动上限：升6、降3"
+ },
+ "te_ins_bar_near_tt": {
+  "en": "Reprisals in the states beside them",
+  "zh": "邻近地区的报复"
+ },
+ "te_ins_bar_now_tt": {
+  "en": "Its present level",
+  "zh": "当前水平"
+ },
+ "te_ins_bar_people_theirs_tt": {
+  "en": "Their own nation's people",
+  "zh": "其本国本族人民"
+ },
+ "te_ins_bar_people_tt": {
+  "en": "Our own nation's people",
+  "zh": "我国本族人民"
+ },
+ "te_ins_bar_police_theirs_tt": {
+  "en": "Our military police",
+  "zh": "我方宪兵"
+ },
+ "te_ins_bar_police_tt": {
+  "en": "The occupier's military police",
+  "zh": "占领方宪兵"
+ },
+ "te_ins_bar_posture_theirs_tt": {
+  "en": "Our posture",
+  "zh": "我方的方针"
+ },
+ "te_ins_bar_posture_tt": {
+  "en": "The occupier's posture",
+  "zh": "占领方的方针"
+ },
+ "te_ins_bar_standing_theirs_tt": {
+  "en": "Their government's [concept_legitimacy]",
+  "zh": "其政府的[concept_legitimacy]"
+ },
+ "te_ins_bar_standing_tt": {
+  "en": "Our government's [concept_legitimacy]",
+  "zh": "我国政府的[concept_legitimacy]"
+ },
  "te_ins_bitter_peace_modifier": {
   "en": "Bitter Peace",
   "zh": "屈辱和约"
+ },
+ "te_ins_front_button_tt": {
+  "en": "We leave the occupied states alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_front')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "zh": "我们对占领地区不加过问。\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]的抵抗将趋向#v [GetPlayer.MakeScope.ScriptValue('te_ins_if_front')|0]#!。目前为#v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!。"
+ },
+ "te_ins_front_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_front')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_front')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_front')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_front')|+=%1]",
+  "zh": "与之相比：\\n• 抵抗的趋向值：[GetPlayer.MakeScope.ScriptValue('te_ins_d_level_front')|=-0]\\n• [concept_war_support]：达到该值后每周[GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_front')|+=2]\\n• 我军消耗的补给：[GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_front')|=-%1]\\n• 我军恢复的士气：[GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_front')|+=%1]"
+ },
+ "te_ins_front_costs_tt": {
+  "en": "It costs nothing",
+  "zh": "不花费任何代价"
+ },
+ "te_ins_harsh_button_tt": {
+  "en": "A state whose Resistance reaches #v 60#! is put under Reprisals until it is below #v 40#!. The others are left alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_harsh')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "zh": "抵抗达到#v 60#!的地区将遭到报复，直到降至#v 40#!以下。其他地区不加过问。\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]的抵抗将趋向#v [GetPlayer.MakeScope.ScriptValue('te_ins_if_harsh')|0]#!。目前为#v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!。"
+ },
+ "te_ins_harsh_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_harsh')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_harsh')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_harsh')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_harsh')|+=%1]",
+  "zh": "与之相比：\\n• 抵抗的趋向值：[GetPlayer.MakeScope.ScriptValue('te_ins_d_level_harsh')|=-0]\\n• [concept_war_support]：达到该值后每周[GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_harsh')|+=2]\\n• 我军消耗的补给：[GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_harsh')|=-%1]\\n• 我军恢复的士气：[GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_harsh')|+=%1]"
+ },
+ "te_ins_harsh_costs_tt": {
+  "en": "[concept_infamy]: #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_harsh')|2]#! a month at the present Resistance",
+  "zh": "[concept_infamy]：按当前抵抗程度每月#R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_harsh')|2]#!"
+ },
+ "te_ins_how_after": {
+  "en": "A state taken in the peace remembers. It needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years, and from 60 a [concept_te_rebellion] is twice as likely there in the first year.\\n\\nThe rifles stay in the villages for ten years. If their country keeps the state, they arm criminals, organizations and rebels there.",
+  "zh": "在和约中被夺走的地区不会忘记。抵抗越激烈，它需要的[concept_te_reb_garrison]越大。达到40起，它怨愤五年不散；达到60起，第一年内那里发生[concept_te_rebellion]的可能性加倍。\\n\\n步枪在村庄里留存十年。如果原属国保住了该地区，这些步枪会武装当地的罪犯、组织和叛军。"
+ },
+ "te_ins_how_arms": {
+  "en": "Arms sent from abroad reach the coast and the senders' borders at once. From there they spread by up to 3 points a month, until a state has as many as its best-supplied neighbor. If the senders stop, the arms run out.\\n\\nThe $decree_te_arm_guerrillas$ [concept_decree] arms the people of one of our own states, before the enemy comes or after.",
+  "zh": "国外输送的武器会立即运抵海岸和输送国边境。之后它们以每月至多3点的速度扩散，直到一个地区的武器与补给最充足的邻近地区一样多。若输送方停止，武器便会耗尽。\\n\\n$decree_te_arm_guerrillas$[concept_decree]武装我国某一地区的人民，可在敌人到来之前或之后颁布。"
+ },
+ "te_ins_how_costs": {
+  "en": "The average of the occupied states helps their country lose fewer provinces, defend its land and keep fighting. It costs the occupier [concept_war_support], supplies and morale. Both are in full once half of the country's people live under occupation, and smaller in proportion before that.",
+  "zh": "被占领地区的平均抵抗能帮助其所属国家少丧失省份、保卫国土并坚持作战。它使占领方损失[concept_war_support]、补给和士气。该国半数人口处于占领之下时，两方面效果均全额生效，在此之前按比例缩减。"
+ },
+ "te_ins_how_header": {
+  "en": "How Resistance Works",
+  "zh": "抵抗的运作方式"
+ },
+ "te_ins_how_police": {
+  "en": "Soldiers that our garrisons at home can spare serve in the occupied land, whatever our posture. One for every 100 people is full strength. Some of them are killed, more where Resistance is high.",
+  "zh": "无论我们采取何种方针，国内驻军能抽调出的士兵都会在占领区服役。每100人配一名即为满员。他们中有些人会丧生，抵抗越高的地方死得越多。"
+ },
+ "te_ins_how_postures": {
+  "en": "One posture covers every state we occupy, and it can change every six months.\\n\\nFront First leaves the states alone. Pacification sends money, which their government pays out to the people, and works best on people their own country treats badly. Reprisals cost [concept_infamy] and work at once, but people remember them until the war ends.\\n\\nHarsh When Provoked takes reprisals only where Resistance has reached 60. Win Over the Neglected sends relief only to people their own country treats badly.",
+  "zh": "一种方针适用于我们占领的所有地区，每六个月可以更改一次。\\n\\n“前线优先”对各地区不加过问。“绥靖”送去钱款，由当地政府发放给民众，对在本国受到亏待的人效果最好。“报复”要付出[concept_infamy]，立即见效，但人们会记到战争结束。\\n\\n“遇袭严惩”只在抵抗达到60的地区实施报复。“争取受冷落者”只向在本国受到亏待的人发放救济。"
+ },
+ "te_ins_how_states": {
+  "en": "A state is occupied once enemies hold half of it, and its people begin to resist whoever holds the most of it. Each month its [concept_te_resistance] moves toward a figure that adds up its people, its land, the two armies, the occupied government, foreign arms and what the occupier does there, by at most 6 up or 3 down. Hover over a state in the list to see each part.\\n\\nThe occupied nation's own people resist most. The occupier's own people do not resist at all, and they keep the others from hiding weapons.",
+  "zh": "敌人控制一个地区的一半时，该地区即被占领，当地人民开始抵抗控制该地区最多的一方。其[concept_te_resistance]每月趋向一个数值，该数值由当地人民、地形、双方军队、被占领国政府、外国武器以及占领者在当地的作为累加而成，每月至多上升6、下降3。将鼠标悬停在列表中的地区上可查看各项。\\n\\n被占领国本族人抵抗最激烈。占领国本族人完全不抵抗，还会妨碍其他人藏匿武器。"
+ },
+ "te_ins_how_sub_after": {
+  "en": "After the War",
+  "zh": "战争之后"
+ },
+ "te_ins_how_sub_arms": {
+  "en": "Arms",
+  "zh": "武器"
+ },
+ "te_ins_how_sub_costs": {
+  "en": "What It Does",
+  "zh": "作用"
+ },
+ "te_ins_how_sub_police": {
+  "en": "Military Police",
+  "zh": "宪兵"
+ },
+ "te_ins_how_sub_postures": {
+  "en": "The Occupier's Posture",
+  "zh": "占领方的方针"
+ },
+ "te_ins_how_sub_states": {
+  "en": "A State's Resistance",
+  "zh": "地区的抵抗"
+ },
+ "te_ins_neglected_button_tt": {
+  "en": "States where at least half of the people have low [concept_acceptance] in their own country are put under Pacification, which works best on them. The others are left alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_neglected')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "zh": "至少半数人口在本国[concept_acceptance]较低的地区将实行绥靖，绥靖对这些人效果最好。其他地区不加过问。\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]的抵抗将趋向#v [GetPlayer.MakeScope.ScriptValue('te_ins_if_neglected')|0]#!。目前为#v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!。"
+ },
+ "te_ins_neglected_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_neglected')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_neglected')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_neglected')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_neglected')|+=%1]",
+  "zh": "与之相比：\\n• 抵抗的趋向值：[GetPlayer.MakeScope.ScriptValue('te_ins_d_level_neglected')|=-0]\\n• [concept_war_support]：达到该值后每周[GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_neglected')|+=2]\\n• 我军消耗的补给：[GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_neglected')|=-%1]\\n• 我军恢复的士气：[GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_neglected')|+=%1]"
+ },
+ "te_ins_neglected_costs_tt": {
+  "en": "We send #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_neglected')|K]#! a month, which their government pays out to the people in those states. It also uses #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_neglected')|0]#! [concept_authority]",
+  "zh": "我们每月拨款#R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_neglected')|K]#!，由当地政府发放给这些地区的民众。它还占用#R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_neglected')|0]#! [concept_authority]"
  },
  "te_ins_occupation_bar_name": {
   "en": "Resistance We Face",
   "zh": "我方面对的抵抗"
  },
  "te_ins_pacification_button_tt": {
-  "en": "The Resistance we face moves toward a level #G 25#! points lower. We pay #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! each month, and it uses #R 100#! [concept_authority].\\nWe can't change our posture again for six months.",
-  "zh": "我方面对的抵抗向低#G 25#!点的水平靠拢。我们每月支付#R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#!，并占用#R 100#![concept_authority]。\\n六个月内我们无法再次改变态势。"
+  "en": "In every state we occupy, where Resistance is heading falls by #v 25#!, and by up to #v 15#! more where the people have low [concept_acceptance] in their own country.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_pacification')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "zh": "在我们占领的所有地区，抵抗的趋向值降低#v 25#!，在当地人民于本国[concept_acceptance]较低之处最多再降低#v 15#!。\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]的抵抗将趋向#v [GetPlayer.MakeScope.ScriptValue('te_ins_if_pacification')|0]#!。目前为#v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!。"
+ },
+ "te_ins_pacification_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_pacification')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_pacification')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_pacification')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_pacification')|+=%1]",
+  "zh": "与之相比：\\n• 抵抗的趋向值：[GetPlayer.MakeScope.ScriptValue('te_ins_d_level_pacification')|=-0]\\n• [concept_war_support]：达到该值后每周[GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_pacification')|+=2]\\n• 我军消耗的补给：[GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_pacification')|=-%1]\\n• 我军恢复的士气：[GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_pacification')|+=%1]"
+ },
+ "te_ins_pacification_costs_tt": {
+  "en": "We send #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_all')|K]#! a month, which their government pays out to the people in those states. It also uses #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_all')|0]#! [concept_authority]",
+  "zh": "我们每月拨款#R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_all')|K]#!，由当地政府发放给这些地区的民众。它还占用#R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_all')|0]#! [concept_authority]"
  },
  "te_ins_pacification_modifier": {
   "en": "Pacification",
@@ -43991,21 +44323,109 @@
   "en": "People’s War",
   "zh": "人民战争"
  },
+ "te_ins_police_start_tt": {
+  "en": "We build garrisons in our most populous quiet states, up to three levels a month in each, until there is one soldier for every 100 people under our occupation. We need fewer if our weapons are better than theirs, and more if they are worse. That comes to #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! soldiers, and we can send #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_spare')|D]#! now. A level costs about #R @money![GetPlayer.MakeScope.ScriptValue('te_gar_level_price')|K]#! to raise, and then wages, food, clothes and weapons for as long as it stands. After the war they guard what we took until it has its own garrisons, and are then sent home.",
+  "zh": "我们在人口最多的平静地区建立驻军，每个地区每月最多三级，直到我们占领下的每100人有一名士兵。若我们的武器优于对方，所需人数较少；若劣于对方，则较多。合计需要#v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_needed')|D]#!名士兵，目前可派出#v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_spare')|D]#!名。组建一级大约花费#R @money![GetPlayer.MakeScope.ScriptValue('te_gar_level_price')|K]#!，此后只要驻军存在，还需支付军饷、食物、衣服和武器。战后他们守卫我们夺取的土地，直到当地有了自己的驻军，然后遣返回家。"
+ },
+ "te_ins_police_stop_tt": {
+  "en": "The order is on. If we end it, the garrisons it raised are taken down within a month.",
+  "zh": "命令正在执行。若将其撤销，它组建的驻军将在一个月内拆除。"
+ },
+ "te_ins_posture_keep_tt": {
+  "en": "Our law already sets this posture. If we choose it, it stands in later wars too, whatever our law is.",
+  "zh": "我国法律已经规定了这一方针。若我们主动选择它，无论法律如何变化，它在以后的战争中也继续有效。"
+ },
  "te_ins_posture_lock_tt": {
   "en": "We have not changed our posture in the last six months",
   "zh": "我们在过去六个月内未改变过态势"
  },
+ "te_ins_posture_new_tt": {
+  "en": "We have not chosen this posture already",
+  "zh": "我们尚未主动选择过这一方针"
+ },
+ "te_ins_posture_present_tt": {
+  "en": "This is our present posture. Its costs:",
+  "zh": "这是我们当前的方针。其代价："
+ },
+ "te_ins_posture_wait_tt": {
+  "en": "We can't change our posture again for six months.",
+  "zh": "六个月内我们无法再次改变方针。"
+ },
+ "te_ins_relief_modifier": {
+  "en": "Relief From the Occupier",
+  "zh": "占领者的救济"
+ },
  "te_ins_reprisals_button_tt": {
-  "en": "The Resistance we face moves toward a level #G 35#! points lower. We gain #R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] each month: 2 under $law_humanitarian_regulations$ or $law_limited_war$, and 1 under any other law.\\nPeople remember. For every six months of reprisals, the lowest level that Resistance can fall to rises by 5.\\nWe can't change our posture again for six months.",
-  "zh": "我方面对的抵抗向低#G 35#!点的水平靠拢。我们每月获得#R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#![concept_infamy]：在$law_humanitarian_regulations$或$law_limited_war$下为2点，在其他任何法律下为1点。\\n人们不会忘记。报复每持续六个月，抵抗运动所能降到的最低水平就提高5。\\n六个月内我们无法再次改变态势。"
+  "en": "In every state we occupy, where Resistance is heading falls by #v 35#!. In the states beside one under reprisals it rises by #v 5#!, and for every six months of reprisals the lowest level it can fall to rises by #v 5#!, up to 50, until the war ends.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_reprisals')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "zh": "在我们占领的所有地区，抵抗的趋向值降低#v 35#!。在与受报复地区相邻的地区则提高#v 5#!，并且报复每持续六个月，抵抗所能降到的最低水平就提高#v 5#!，至多到50，直到战争结束。\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]的抵抗将趋向#v [GetPlayer.MakeScope.ScriptValue('te_ins_if_reprisals')|0]#!。目前为#v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!。"
+ },
+ "te_ins_reprisals_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_reprisals')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_reprisals')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_reprisals')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_reprisals')|+=%1]",
+  "zh": "与之相比：\\n• 抵抗的趋向值：[GetPlayer.MakeScope.ScriptValue('te_ins_d_level_reprisals')|=-0]\\n• [concept_war_support]：达到该值后每周[GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_reprisals')|+=2]\\n• 我军消耗的补给：[GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_reprisals')|=-%1]\\n• 我军恢复的士气：[GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_reprisals')|+=%1]"
+ },
+ "te_ins_reprisals_costs_tt": {
+  "en": "[concept_infamy]: #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_all')|2]#! a month in all",
+  "zh": "[concept_infamy]：总计每月#R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_all')|2]#!"
  },
  "te_ins_resistance_bar_name": {
   "en": "Resistance",
   "zh": "抵抗"
  },
+ "te_ins_row_after": {
+  "en": "From 40 it stays bitter for five years, and from 60 it may rebel within the year.",
+  "zh": "达到40起，它怨愤五年不散；达到60起，它可能在一年内叛乱。"
+ },
+ "te_ins_row_after_colony": {
+  "en": "From 40 it stays bitter for five years. A colony won back declares no independence for ten.",
+  "zh": "达到40起，它怨愤五年不散。重新夺回的殖民地十年内不会宣布独立。"
+ },
+ "te_ins_row_level": {
+  "en": "#v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#!, toward #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!",
+  "zh": "#v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#!，趋向#v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!"
+ },
+ "te_ins_row_tt": {
+  "en": "#b [State.GetName]#!\\nHeld by [State.MakeScope.Var('te_ins_s_by').GetCountry.GetName]. Resistance is #v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#! and moves toward #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!, by at most 6 up or 3 down a month:\\n• Land under occupation: #v [State.MakeScope.ScriptValue('te_ins_st_land')|0]#!\\n• The occupied nation's own people: #v [State.MakeScope.ScriptValue('te_ins_st_people')|0]#!\\n• The occupier's own people: #v [State.MakeScope.ScriptValue('te_ins_st_kin')|0]#!\\n• Mountains, forests and swamps: #v [State.MakeScope.ScriptValue('te_ins_st_ground')|0]#!\\n• The occupier's larger army: #v [State.MakeScope.ScriptValue('te_ins_st_army')|0]#!\\n• Foreign arms: #v [State.MakeScope.ScriptValue('te_ins_st_arms')|0]#!\\n• The occupied government's [concept_legitimacy]: #v [State.MakeScope.ScriptValue('te_ins_st_standing')|0]#!\\n• $law_national_militia$: #v [State.MakeScope.ScriptValue('te_ins_st_militia')|0]#!\\n• $decree_te_arm_guerrillas$: #v [State.MakeScope.ScriptValue('te_ins_st_decree')|0]#!\\n• Reprisals beside it: #v [State.MakeScope.ScriptValue('te_ins_st_near')|0]#!\\n• Military police: #v [State.MakeScope.ScriptValue('te_ins_st_police')|0]#!\\n• The posture here: #v [State.MakeScope.ScriptValue('te_ins_st_posture')|0]#!\\n• The memory of past reprisals: #v [State.MakeScope.ScriptValue('te_ins_st_held_up')|0]#!\\n\\nIf the peace gives this state to another country now, its garrison there needs #v [State.MakeScope.ScriptValue('te_ins_st_garrison_after')|%0]#! of the usual soldiers. [SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_ins_st_colony'), '(CFixedPoint)1' ), 'te_ins_row_after_colony', 'te_ins_row_after' )] Rifles in the villages: #v [State.MakeScope.ScriptValue('te_ins_st_rifles')|%0]#! of what they can hide.",
+  "zh": "#b [State.GetName]#!\\n由[State.MakeScope.Var('te_ins_s_by').GetCountry.GetName]控制。抵抗程度为#v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#!，趋向#v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!，每月至多上升6、下降3：\\n• 被占领的土地：#v [State.MakeScope.ScriptValue('te_ins_st_land')|0]#!\\n• 被占领国本族人民：#v [State.MakeScope.ScriptValue('te_ins_st_people')|0]#!\\n• 占领国本族人：#v [State.MakeScope.ScriptValue('te_ins_st_kin')|0]#!\\n• 山地、森林和沼泽：#v [State.MakeScope.ScriptValue('te_ins_st_ground')|0]#!\\n• 占领方更庞大的军队：#v [State.MakeScope.ScriptValue('te_ins_st_army')|0]#!\\n• 外国军火：#v [State.MakeScope.ScriptValue('te_ins_st_arms')|0]#!\\n• 被占领国政府的[concept_legitimacy]：#v [State.MakeScope.ScriptValue('te_ins_st_standing')|0]#!\\n• $law_national_militia$：#v [State.MakeScope.ScriptValue('te_ins_st_militia')|0]#!\\n• $decree_te_arm_guerrillas$：#v [State.MakeScope.ScriptValue('te_ins_st_decree')|0]#!\\n• 邻近地区的报复：#v [State.MakeScope.ScriptValue('te_ins_st_near')|0]#!\\n• 宪兵：#v [State.MakeScope.ScriptValue('te_ins_st_police')|0]#!\\n• 此地的方针：#v [State.MakeScope.ScriptValue('te_ins_st_posture')|0]#!\\n• 对过往报复的记忆：#v [State.MakeScope.ScriptValue('te_ins_st_held_up')|0]#!\\n\\n若现在和约将该地区交给另一国，其在当地的驻军需要通常兵力的#v [State.MakeScope.ScriptValue('te_ins_st_garrison_after')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_ins_st_colony'), '(CFixedPoint)1' ), 'te_ins_row_after_colony', 'te_ins_row_after' )]村庄里的步枪：可藏匿数量的#v [State.MakeScope.ScriptValue('te_ins_st_rifles')|%0]#!。"
+ },
+ "te_ins_saves_infamy_tt": {
+  "en": "Reprisals stop costing us #G [GetPlayer.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month",
+  "zh": "报复不再使我们每月付出#G [GetPlayer.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy]"
+ },
+ "te_ins_saves_relief_tt": {
+  "en": "We stop sending relief: #G +@money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #G +[GetPlayer.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]",
+  "zh": "我们停止发放救济：每月#G +@money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_act1')|K]#!以及#G +[GetPlayer.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]"
+ },
+ "te_ins_states_heading": {
+  "en": "Occupied States",
+  "zh": "被占领地区"
+ },
  "te_ins_strain_modifier": {
   "en": "Fighting the Resistance",
   "zh": "与抵抗运动作战"
+ },
+ "te_ins_unrest_modifier": {
+  "en": "Villages in Arms",
+  "zh": "村庄武装"
+ },
+ "te_ins_vs_front_tt": {
+  "en": "Our present posture is #v Front First#!.",
+  "zh": "我们当前的方针是#v 前线优先#!。"
+ },
+ "te_ins_vs_harsh_tt": {
+  "en": "Our present posture is #v Harsh When Provoked#!.",
+  "zh": "我们当前的方针是#v 遇袭严惩#!。"
+ },
+ "te_ins_vs_neglected_tt": {
+  "en": "Our present posture is #v Win Over the Neglected#!.",
+  "zh": "我们当前的方针是#v 争取受冷落者#!。"
+ },
+ "te_ins_vs_pacification_tt": {
+  "en": "Our present posture is #v Pacification#!.",
+  "zh": "我们当前的方针是#v 绥靖#!。"
+ },
+ "te_ins_vs_reprisals_tt": {
+  "en": "Our present posture is #v Reprisals#!.",
+  "zh": "我们当前的方针是#v 报复#!。"
  },
  "te_io_acts_1": {
   "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
@@ -44899,6 +45319,10 @@
   "en": "No firm is chosen. The map button on a firm's page in the $te_pa_system_name$ window chooses one.",
   "zh": "尚未选择企业。在$te_pa_system_name$窗口中点击某家企业页面上的地图按钮即可选择。"
  },
+ "te_jmap_gar_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Garrisons: every state that needs a [concept_te_reb_garrison], by how much of it stands. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "zh": "#b 在地图上显示#!\\n在地图室中打开“驻军”地图：按驻军到位程度显示每个需要[concept_te_reb_garrison]的地区。该页面打开时地图才会显示。页面左上角的眼睛图标可使页面淡出，以便看到整张地图。"
+ },
  "te_jmap_gm_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on grandeur, each state colored by its monuments'. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "zh": "#b 在地图上显示#!\\n在地图室中打开宏伟度地图，每个地区按其奇观的宏伟度着色。地图在其页面打开期间显示。页面左上角的眼睛图标可使页面淡化，从而显示完整的地图。"
@@ -45146,6 +45570,10 @@
  "te_jmap_pick_firm_leads": {
   "en": "Leading Firms",
   "zh": "领先企业"
+ },
+ "te_jmap_pick_garrisons": {
+  "en": "Garrisons",
+  "zh": "驻军"
  },
  "te_jmap_pick_gdp": {
   "en": "GDP",
@@ -46590,6 +47018,10 @@
  "te_jmap_tt_reach_you": {
   "en": "#b [THIS.GetState.GetName]#!\\nYour own state.",
   "zh": "#b [THIS.GetState.GetName]#!\\n你自己的地区。"
+ },
+ "te_jmap_tt_reb": {
+  "en": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.MakeScope.Var('te_reb_in').GetState.MakeScope.Var('te_reb_mv').GetPoliticalMovement.GetName] in rebellion against [THIS.GetState.GetOwner.GetName]\\n[concept_te_reb_ground]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_reb_held')|0]#! of 100",
+  "zh": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.MakeScope.Var('te_reb_in').GetState.MakeScope.Var('te_reb_mv').GetPoliticalMovement.GetName]正在反叛[THIS.GetState.GetOwner.GetName]\\n[concept_te_reb_ground]：#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_reb_held')|0]#!/100"
  },
  "te_jmap_tt_reb_abroad": {
   "en": "The rebels get help from abroad.",
@@ -50698,6 +51130,10 @@
  "te_occ_occupied_modifier": {
   "en": "Under Occupation",
   "zh": "处于占领之下"
+ },
+ "te_occ_opponents_rise_tt": {
+  "en": "A movement that never accepted this government starts a [concept_te_rebellion].",
+  "zh": "一个从未接受这个政府的运动发动了[concept_te_rebellion]。"
  },
  "te_occ_order_falls_modifier": {
   "en": "The New Order Falls",
@@ -68243,6 +68679,10 @@
   "en": "Rebellions at home",
   "zh": "国内叛乱"
  },
+ "te_pop_name_reb_start_tt": {
+  "en": "\\\"$te_reb.1.t$\\\" asks how we answer a new [concept_te_rebellion]. Without the popup we hold the towns. The answer can be changed in the journal entry.",
+  "zh": "“$te_reb.1.t$”询问我们如何应对一场新的[concept_te_rebellion]。不弹出该事件时，我们固守城镇。应对方式可在日志条目中更改。"
+ },
  "te_pop_none_tt": {
   "en": "No popup opens, and no notification is sent.",
   "zh": "不弹出窗口，也不发送通知。"
@@ -68406,6 +68846,122 @@
  "te_px_foreign_arms_modifier": {
   "en": "Foreign Arms",
   "zh": "外国军火"
+ },
+ "te_px_need_enemy_ally_tt": {
+  "en": "No enemy of the target is our ally",
+  "zh": "目标的敌人中没有我们的盟友"
+ },
+ "te_px_need_enemy_bloc_tt": {
+  "en": "No enemy of the target is in our [concept_power_bloc]",
+  "zh": "目标的敌人中没有我方[concept_power_bloc]的成员"
+ },
+ "te_px_need_enemy_organization_tt": {
+  "en": "No enemy of the target is bound to defend us, or we them, by an international organization",
+  "zh": "目标的敌人中没有依国际组织须与我们互相防卫的国家"
+ },
+ "te_px_need_influence_tt": {
+  "en": "We have at least [GetPlayer.MakeScope.ScriptValue('te_px_pact_influence')|0] [concept_influence] to spare",
+  "zh": "我们至少有[GetPlayer.MakeScope.ScriptValue('te_px_pact_influence')|0]点可用的[concept_influence]"
+ },
+ "te_px_need_no_client_tt": {
+  "en": "We are sending arms to no other country",
+  "zh": "我们没有向任何其他国家输送武器"
+ },
+ "te_px_need_no_enemy_tt": {
+  "en": "We are not at war with any of the target's enemies",
+  "zh": "我们没有与目标的任何敌人交战"
+ },
+ "te_px_need_no_rebels_tt": {
+  "en": "We are arming no rebellion",
+  "zh": "我们没有武装任何叛乱"
+ },
+ "te_px_need_no_truce_tt": {
+  "en": "We have no [concept_truce] with the target",
+  "zh": "我们与目标没有[concept_truce]"
+ },
+ "te_px_need_no_war_tt": {
+  "en": "We are not at war with the target",
+  "zh": "我们没有与目标交战"
+ },
+ "te_px_need_not_beside_tt": {
+  "en": "We are not fighting beside the target in a war",
+  "zh": "我们没有在战争中与目标并肩作战"
+ },
+ "te_px_need_not_colonial_tt": {
+  "en": "The target is not a colonial power fighting to keep a colony",
+  "zh": "目标不是为保住殖民地而战的殖民国家"
+ },
+ "te_px_need_solvent_tt": {
+  "en": "We are not in default",
+  "zh": "我们没有债务违约"
+ },
+ "te_px_need_state_tt": {
+  "en": "The target is not a decentralized nation",
+  "zh": "目标不是松散部族"
+ },
+ "te_px_need_target_ally_tt": {
+  "en": "The target is not our ally",
+  "zh": "目标不是我们的盟友"
+ },
+ "te_px_need_target_bloc_tt": {
+  "en": "The target is not in our [concept_power_bloc]",
+  "zh": "目标不在我方[concept_power_bloc]中"
+ },
+ "te_px_need_target_organization_tt": {
+  "en": "No international organization binds the target and us to defend each other",
+  "zh": "没有任何国际组织要求目标与我们互相防卫"
+ },
+ "te_px_need_year_tt": {
+  "en": "We have not broken off sending arms in the last year",
+  "zh": "我们在过去一年内没有中断过武器输送"
+ },
+ "te_px_offer_action_action_propose_name": {
+  "en": "Offer Arms",
+  "zh": "提议提供武器"
+ },
+ "te_px_rebels_action": {
+  "en": "Arm the Rebels",
+  "zh": "武装叛军"
+ },
+ "te_px_rebels_action_action_break_name": {
+  "en": "Stop Arming the Rebels",
+  "zh": "停止武装叛军"
+ },
+ "te_px_rebels_action_action_notification_break_name": {
+  "en": "Arms for Our Rebels Ended",
+  "zh": "对我国叛军的军援终止"
+ },
+ "te_px_rebels_action_action_notification_name": {
+  "en": "Our Rebels Are Armed",
+  "zh": "我国叛军获得武装"
+ },
+ "te_px_rebels_action_action_notification_third_party_break_name": {
+  "en": "Arms for Rebels in [TARGET_COUNTRY.GetName] Ended",
+  "zh": "对[TARGET_COUNTRY.GetName]叛军的军援终止"
+ },
+ "te_px_rebels_action_action_notification_third_party_name": {
+  "en": "Arms for Rebels in [TARGET_COUNTRY.GetName]",
+  "zh": "对[TARGET_COUNTRY.GetName]叛军的军援"
+ },
+ "te_px_rebels_action_action_propose_name": {
+  "en": "Arm the Rebels",
+  "zh": "武装叛军"
+ },
+ "te_px_rebels_effect_after_tt": {
+  "en": "If the rebellion becomes a [concept_civil_war], we are asked whether to go on arming the rebels, and the months we armed them count toward their gratitude.\\nIf it ends in any other way, the arms stay behind. For ten years, the state where it began and the states beside it collect up to #R 10%#! less tax, the effects of [concept_turmoil] there are up to #R 10%#! worse, and a new rebellion there holds more ground.",
+  "zh": "若叛乱演变为[concept_civil_war]，我们会被问及是否继续武装叛军，此前武装他们的月数将计入他们的感激之情。\\n若叛乱以其他任何方式结束，武器就会留在当地。十年内，叛乱起始的地区及其邻近地区缴税最多减少#R 10%#!，当地[concept_turmoil]的效果最多加重#R 10%#!，当地新的叛乱会控制更多地盘。"
+ },
+ "te_px_rebels_effect_them_tt": {
+  "en": "#header Arms for the Rebels#!\\nThe [concept_te_reb_ground] the rebellion is heading for rises by #G [GetPlayer.MakeScope.ScriptValue('te_px_rb_unit')|0]#! when our [concept_gdp] equals the government's. A larger backer adds more and a smaller one less, up to twice as much. If it is losing ground, it loses up to #G 1#! less a month. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the country by land, by a nearby coast, or between two ports.",
+  "zh": "#header 武装叛军#!\\n当我们的[concept_gdp]与该政府相当时，叛乱的[concept_te_reb_ground]趋向值提高#G [GetPlayer.MakeScope.ScriptValue('te_px_rb_unit')|0]#!。支持者越大提高越多，越小提高越少，最多两倍。若叛乱正在丢失地盘，每月少丢失至多#G 1#!。当补给无法经陆路、邻近海岸或两个港口之间运抵该国时，武器按[GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0]计算。"
+ },
+ "te_px_rebels_effect_us_tt": {
+  "en": "Each month we pay up to #R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!, which is [GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2] of our [concept_gdp]. We pay less for a small rebellion.\\nOur relations with the government change by #R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#! each month until they reach [GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0].",
+  "zh": "我们每月至多支付#R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!，即我们[concept_gdp]的[GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2]。叛乱规模小时支付较少。\\n我们与该政府的关系每月变化#R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#!，直到降至[GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0]。"
+ },
+ "te_px_requires_rebels_tt": {
+  "en": "There is a [concept_te_rebellion] in the target country",
+  "zh": "目标国家内有一场[concept_te_rebellion]"
  },
  "te_px_requires_war_tt": {
   "en": "The country receiving arms is at war",
@@ -69679,9 +70235,45 @@
   "en": "Escorted Convoys",
   "zh": "车队护送"
  },
+ "te_reb_fc_columns_tt": {
+  "en": "#b $te_reb_answer_columns$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!\\n\\n$te_reb_fc_note$",
+  "zh": "#b $te_reb_answer_columns$：两年后#!\\n[concept_te_reb_ground]：约#v [State.MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#!\\n[Concept('concept_activism','活跃度')]：约#v [State.MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_hold_tt": {
+  "en": "#b $te_reb_answer_hold$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!\\n\\n$te_reb_fc_note$",
+  "zh": "#b $te_reb_answer_hold$：两年后#!\\n[concept_te_reb_ground]：约#v [State.MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#!\\n[Concept('concept_activism','活跃度')]：约#v [State.MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_note": {
+  "en": "This is an estimate from today's figures. It changes when the army grows, a foreign country helps the rebels or the movement's organization is weakened.",
+  "zh": "这是根据目前数字作出的估计。当军队扩充、外国援助叛军或该运动的组织被削弱时，它会随之改变。"
+ },
+ "te_reb_fc_relief_tt": {
+  "en": "#b $te_reb_answer_relief$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!\\n\\n$te_reb_fc_note$",
+  "zh": "#b $te_reb_answer_relief$：两年后#!\\n[concept_te_reb_ground]：约#v [State.MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#!\\n[Concept('concept_activism','活跃度')]：约#v [State.MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_villages_tt": {
+  "en": "#b $te_reb_answer_villages$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_villages')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_villages')|%0]#!\\n\\n$te_reb_fc_note$",
+  "zh": "#b $te_reb_answer_villages$：两年后#!\\n[concept_te_reb_ground]：约#v [State.MakeScope.ScriptValue('te_reb_fc_held_villages')|0]#!\\n[Concept('concept_activism','活跃度')]：约#v [State.MakeScope.ScriptValue('te_reb_fc_anger_villages')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_word_beaten": {
+  "en": "#G Beaten#!",
+  "zh": "#G 被击败#!"
+ },
+ "te_reb_fc_word_calm": {
+  "en": "#G Calms down#!",
+  "zh": "#G 平息#!"
+ },
+ "te_reb_fc_word_lasts": {
+  "en": "Goes on",
+  "zh": "持续"
+ },
+ "te_reb_fc_word_war": {
+  "en": "#R Risks civil war#!",
+  "zh": "#R 有内战风险#!"
+ },
  "te_reb_ground_tt": {
-  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
-  "zh": "#b [concept_te_reb_ground]#!\\n它正向#v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!移动，每月至多上升2.5、下降1.5。\\n\\n[Concept('concept_activism','活跃度')]：#v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\n其战士：#v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\n险要地形：#v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\n早前战争遗留的武器：#v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]：#v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\n持续超过三年：#v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\n我们的应对：#v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
+  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down. Help from abroad slows the fall by up to 1.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
+  "zh": "#b [concept_te_reb_ground]#!\\n它正向#v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!移动，每月至多上升2.5、下降1.5。外国援助使下降最多减缓1。\\n\\n[Concept('concept_activism','活跃度')]：#v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\n其战士：#v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\n险要地形：#v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\n早前战争遗留的武器：#v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]：#v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\n持续超过三年：#v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\n我们的应对：#v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
  },
  "te_reb_ground_value": {
   "en": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!, toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!",
@@ -69699,6 +70291,10 @@
   "en": "The army has beaten a rebellion of a year or more when its [concept_te_reb_ground] has been 10 or less for three months. Its organization then goes Underground and loses its armed wing for five years.\\n\\nA rebellion also ends when its movement's [Concept('concept_activism','Activism')] has been under 40% for six months, or when an organization that was Armed no longer is.\\n\\nAt 100% [Concept('concept_activism','Activism')] the movement starts a [concept_civil_war]. The more ground its rebels held, the better its soldiers fight.",
   "zh": "持续一年及以上的叛乱，其[concept_te_reb_ground]连续三个月不超过10时，即被军队击败。其组织随后转入地下，五年内失去武装派别。\\n\\n当运动的[Concept('concept_activism','活跃度')]连续六个月低于40%，或原处于武装阶段的组织不再武装时，叛乱也会结束。\\n\\n当[Concept('concept_activism','活跃度')]达到100%时，运动发动[concept_civil_war]。其叛军控制的地盘越大，其士兵作战越强。"
  },
+ "te_reb_how_garrisons": {
+  "en": "A state that rebelled, or that we took in a war, needs a garrison. While the standing order is on, we build garrisons as they are needed, up to three levels a month in each state, and take them down when they are not. The order builds nothing when we have neither reserves nor a surplus.\\n\\nWe can also build one in any other state before there is trouble. The order leaves that one alone.",
+  "zh": "发生过叛乱或被我们在战争中夺取的地区需要驻军。常设命令执行期间，我们按需建立驻军，每个地区每月最多三级，不需要时则撤除。当我们既无储备也无盈余时，该命令不会建造任何驻军。\\n\\n我们也可以在麻烦出现之前在任何其他地区建立驻军。命令不会动这样的驻军。"
+ },
  "te_reb_how_ground": {
   "en": "The rebels' [concept_te_reb_ground] moves each month toward the figure their [Concept('concept_activism','Activism')], their fighters, the ground and help from abroad support, less what our answer takes off. The fighters are the organization's armed wing, so a Sweep or a prosecution weakens the rebellion too.\\n\\nAt 40 it can spread to a neighboring state. After three years the rebels begin to tire.",
   "zh": "叛军的[concept_te_reb_ground]每月向某一数值移动，该数值由其[Concept('concept_activism','活跃度')]、战士、地形和外国援助支撑，再减去我们的应对所抵消的部分。战士即组织的武装派别，因此清剿或起诉也会削弱叛乱。\\n\\n达到40时，叛乱可能蔓延到邻近地区。三年之后叛军开始疲惫。"
@@ -69708,8 +70304,8 @@
   "zh": "叛乱如何运作"
  },
  "te_reb_how_rise": {
-  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 65% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
-  "zh": "当一个[concept_political_movement]的[Concept('concept_activism','活跃度')]至少达到65%时，它可以发动[concept_te_rebellion]。若它有自己的组织，50%即可，但前提是该组织已进入武装阶段。尚未武装的组织会阻止其运动起事。\\n\\n民族和信仰的运动可以叛乱，为土地、革命或国王而战的运动也可以。一个国家同时至多有两场叛乱，起事过的运动须等五年才能再次起事。"
+  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 60% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
+  "zh": "当一个[concept_political_movement]的[Concept('concept_activism','活跃度')]至少达到60%时，它可以发动[concept_te_rebellion]。若它有自己的组织，50%即可，但前提是该组织已进入武装阶段。尚未武装的组织会阻止其运动起事。\\n\\n民族和信仰的运动可以叛乱，为土地、革命或国王而战的运动也可以。一个国家同时至多有两场叛乱，起事过的运动须等五年才能再次起事。"
  },
  "te_reb_how_sub_answers": {
   "en": "Our Answers",
@@ -71818,6 +72414,30 @@
  "te_subjugation_strength_tt_other": {
   "en": "\\n• Other sources: [GetPlayer.MakeScope.ScriptValue('te_subjugation_strength_other')|+2]",
   "zh": "\\n• 其他来源：[GetPlayer.MakeScope.ScriptValue('te_subjugation_strength_other')|+2]"
+ },
+ "te_support_for_entry_ai_gives": {
+  "en": "from giving up our share of the votes",
+  "zh": "因让出我方的票数份额"
+ },
+ "te_support_for_entry_ai_no_use": {
+  "en": "from having no use for its vote",
+  "zh": "因用不上它的投票"
+ },
+ "te_support_for_entry_ai_wants": {
+  "en": "from the share of the votes it has where we want a seat",
+  "zh": "因它在我们谋求席位之处拥有的票数份额"
+ },
+ "te_support_for_entry_peace_tt": {
+  "en": "The two countries are at peace with each other",
+  "zh": "两国彼此处于和平状态"
+ },
+ "te_support_for_entry_seat_tt": {
+  "en": "The source country has a vote in an organization that the target country is not in and could join",
+  "zh": "来源国家在某个组织中拥有投票权，而目标国家不在该组织中且可以加入"
+ },
+ "te_support_for_entry_tt": {
+  "en": "While the treaty stands, the source country's vote is cast for the target country whenever its entry into an organization is put to the vote. If the source country is a founder that alone brings countries in, the target country can join at once",
+  "zh": "条约有效期间，每当目标国家加入某一组织的申请付诸表决，来源国家都投票支持它。若来源国家是仅凭自身就能接纳成员的创始国，目标国家可立即加入"
  },
  "te_swap_already_provided_tt": {
   "en": "The recipient has no other $swap_line$",

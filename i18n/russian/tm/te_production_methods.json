@@ -5739,6 +5739,10 @@
   "en": "Galician Borysław Oil Field",
   "ru": "Галицийское нефтяное месторождение Борислав"
  },
+ "pm_garrison": {
+  "en": "Garrison Duty",
+  "ru": "Гарнизонная служба"
+ },
  "pm_garrison_armored": {
   "en": "Armored Infantry",
   "ru": "Бронепехота"

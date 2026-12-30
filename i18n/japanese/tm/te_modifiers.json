@@ -7007,6 +7007,14 @@
   "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
   "ja": "この州の$building_air_base$が[concept_te_aw_campaign]で支援できる航空機の大隊数"
  },
+ "state_te_resistance_add": {
+  "en": "[concept_te_resistance] under Occupation",
+  "ja": "占領下の[concept_te_resistance]"
+ },
+ "state_te_resistance_add_desc": {
+  "en": "Points added to where a state's Resistance is heading while an enemy holds it.",
+  "ja": "敵が州を押さえている間、その州のレジスタンスの向かう値に加算されるポイントです。"
+ },
  "state_urban_fertility_relief_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]都市部の家族向け住宅[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"

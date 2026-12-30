@@ -3255,6 +3255,14 @@
   "en": "Sex Education Ended",
   "ru": "Прекращено: «Половое просвещение»"
  },
+ "notification_te_gar_taken_notice_desc": {
+  "en": "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel.",
+  "ru": "Жители области [SCOPE.sState('te_gar_taken').GetName], захваченной нами в войне, не хотят видеть нас здесь. Без [Concept('concept_te_reb_garrison','гарнизона')] они могут взбунтоваться."
+ },
+ "notification_te_gar_taken_notice_name": {
+  "en": "Conquered Land Needs a Garrison",
+  "ru": "Захваченной земле нужен гарнизон"
+ },
  "notification_te_io_msg_against_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
   "ru": "Объединение «[GetPlayer.GetCustom('te_io_ev_name')]» проголосовало за то, чтобы пять лет действовать против нас."
@@ -4075,6 +4083,70 @@
   "en": "Our Enemy Is Being Armed",
   "ru": "Нашего врага вооружают"
  },
+ "notification_te_px_offer_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has refused our arms.",
+  "ru": "Страна [SCOPE.sCountry('te_px_c').GetName] отказывается от нашего оружия."
+ },
+ "notification_te_px_offer_refused_notice_name": {
+  "en": "Our Arms Were Refused",
+  "ru": "Наше оружие отвергнуто"
+ },
+ "notification_te_px_offer_taken_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has accepted our arms. We send them while its war lasts.",
+  "ru": "Страна [SCOPE.sCountry('te_px_c').GetName] принимает наше оружие. Мы будем присылать его, пока идёт её война."
+ },
+ "notification_te_px_offer_taken_notice_name": {
+  "en": "Our Arms Were Accepted",
+  "ru": "Наше оружие принято"
+ },
+ "notification_te_px_patron_war_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName], whose rebellion we armed, is fighting [SCOPE.sCountry('te_px_origin').GetName] for its independence. We can go on arming it with $te_px_offer_action$, in the diplomatic actions.",
+  "ru": "Страна [SCOPE.sCountry('te_px_rebels').GetName], чей мятеж мы вооружали, сражается за независимость от страны [SCOPE.sCountry('te_px_origin').GetName]. Мы можем и дальше вооружать её через «$te_px_offer_action$» в дипломатических действиях."
+ },
+ "notification_te_px_patron_war_notice_name": {
+  "en": "The Rebels We Armed Are at War",
+  "ru": "Вооружённые нами мятежники воюют"
+ },
+ "notification_te_px_rebels_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to the rebels in [SCOPE.sState('te_px_rb_seat').GetName].",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] присылает оружие и деньги мятежникам в области [SCOPE.sState('te_px_rb_seat').GetName]."
+ },
+ "notification_te_px_rebels_armed_notice_name": {
+  "en": "Our Rebels Are Being Armed",
+  "ru": "Наших мятежников вооружают"
+ },
+ "notification_te_px_rebels_dropped_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped arming our rebels, as we demanded.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] прекращает вооружать наших мятежников, как мы и требовали."
+ },
+ "notification_te_px_rebels_dropped_notice_name": {
+  "en": "The Rebels Lose a Backer",
+  "ru": "Мятежники лишились покровителя"
+ },
+ "notification_te_px_rebels_kept_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming our rebels.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] продолжит вооружать наших мятежников."
+ },
+ "notification_te_px_rebels_kept_notice_name": {
+  "en": "Our Demand Was Refused",
+  "ru": "Наше требование отвергнуто"
+ },
+ "notification_te_px_rebels_over_notice_desc": {
+  "en": "The rebels in [SCOPE.sCountry('te_px_rb_t').GetName] are no longer fighting. The arms we sent are still there.",
+  "ru": "Мятежники в стране [SCOPE.sCountry('te_px_rb_t').GetName] больше не сражаются. Присланное нами оружие всё ещё там."
+ },
+ "notification_te_px_rebels_over_notice_name": {
+  "en": "The Rebellion We Armed Is Over",
+  "ru": "Вооружённый нами мятеж окончен"
+ },
+ "notification_te_px_stake_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName] is at war with the government of [SCOPE.sCountry('te_px_origin').GetName]. We can send weapons to either side with $te_px_offer_action$, in the diplomatic actions.",
+  "ru": "Страна [SCOPE.sCountry('te_px_rebels').GetName] воюет с правительством страны [SCOPE.sCountry('te_px_origin').GetName]. Мы можем отправить оружие любой из сторон через «$te_px_offer_action$» в дипломатических действиях."
+ },
+ "notification_te_px_stake_notice_name": {
+  "en": "Civil War Abroad",
+  "ru": "Гражданская война за рубежом"
+ },
  "notification_te_reb_spread_notice_desc": {
   "en": "The rebellion that began in [SCOPE.sState('te_reb_seat').GetName] has reached [SCOPE.sState('te_reb_spread_to').GetName].",
   "ru": "Мятеж, начавшийся в области [SCOPE.sState('te_reb_seat').GetName], добрался до области [SCOPE.sState('te_reb_spread_to').GetName]."
@@ -4082,6 +4154,14 @@
  "notification_te_reb_spread_notice_name": {
   "en": "The Rebellion Spreads",
   "ru": "Мятеж ширится"
+ },
+ "notification_te_reb_start_notice_desc": {
+  "en": "The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] has taken up arms in [SCOPE.sState('te_reb_seat').GetName]. We are holding the towns. The answer can be changed in the journal.",
+  "ru": "Движение [SCOPE.sPoliticalMovement('te_reb_mv').GetName] берётся за оружие в области [SCOPE.sState('te_reb_seat').GetName]. Мы удерживаем города. Ответ можно изменить в журнале."
+ },
+ "notification_te_reb_start_notice_name": {
+  "en": "A Rebellion Begins",
+  "ru": "Начинается мятеж"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",

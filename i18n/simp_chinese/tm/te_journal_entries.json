@@ -10927,6 +10927,10 @@
   "en": "A foreign army is in our country, and our government was made by it. How far our people accept that is Consent. The higher it is, the faster the new government takes root.",
   "zh": "一支外国军队驻扎在我国，我国政府由它扶植而成。我国人民对此接受到何种程度，即为认同度。认同度越高，新政府扎根越快。"
  },
+ "je_te_occ_land_rebels": {
+  "en": "A [concept_te_rebellion] here holds #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_held')|0]#! of 100 ground and takes #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! points a month from the new government. The occupier's army fights it beside ours.",
+  "zh": "这里的一场[concept_te_rebellion]控制着100点地盘中的#R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_held')|0]#!点，每月使新政府损失#R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#!点。占领军与我军并肩同它作战。"
+ },
  "je_te_occ_land_stance_0": {
   "en": "We are waiting it out.",
   "zh": "我们正静待其变。"
@@ -10987,6 +10991,10 @@
   "en": "We changed the government of a beaten country and stayed. A government that its people accept takes root and will stand when we leave. Few will defend one that they don't accept.",
   "zh": "我们更换了一个战败国的政府，并留了下来。人民接受的政府会扎根，我们撤离后它能站稳。人民不接受的政府少有人捍卫。"
  },
+ "je_te_occ_power_rebels": {
+  "en": "A [concept_te_rebellion] there takes #R [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! points a month from that government. A part of our army fights it.",
+  "zh": "那里的一场[concept_te_rebellion]每月使该政府损失#R [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#!点。我军一部正在同它作战。"
+ },
  "je_te_occ_power_stance_1": {
   "en": "Its government cooperates with us.",
   "zh": "其政府与我们合作。"
@@ -11016,28 +11024,64 @@
   "zh": "新政府的扎根程度为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#!，每月增加#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#!点。达到#v 75%#!时，占领国撤离后它能站稳；低于#v 40%#!时，少有人会捍卫它。\\n\\n认同度为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#!，正移向#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!。\\n• 占领：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• 政府的[concept_legitimacy]：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• 方针：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• 该国的态度：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_stance')|+=0]\\n• 已宣布撤离日期：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• 战争积怨：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• 占领年数：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]"
  },
  "je_te_occupation": {
-  "en": "Occupied Land",
-  "zh": "被占领土地"
+  "en": "Resistance to Occupation",
+  "zh": "对占领的抵抗"
+ },
+ "je_te_occupation_armed": {
+  "en": "Other countries are sending [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] arms, which land on its coasts and borders and spread inland. They raise Resistance in the states we hold there by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_a_arms')|0]#! on average.",
+  "zh": "其他国家正在向[ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]输送武器，这些武器在其海岸和边境登陆，并向内陆扩散。它们使我们在该国占领地区的抵抗平均提高#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_a_arms')|0]#!。"
+ },
+ "je_te_occupation_by_law": {
+  "en": "Our [concept_law] in the group $lawgroup_rules_of_war$ sets it until we choose one.",
+  "zh": "在我们做出选择之前，由$lawgroup_rules_of_war$类[concept_law]决定。"
+ },
+ "je_te_occupation_chosen": {
+  "en": "We chose it, and it stands in later wars until we change it.",
+  "zh": "这是我们的选择，在我们更改之前，它在以后的战争中继续有效。"
  },
  "je_te_occupation_costs": {
-  "en": "Resistance is highest in [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName], at #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_worst_level')|0]#!. It changes our weekly [concept_war_support] in that war by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|2]#!, and our armies use more supplies and recover morale more slowly.\\nStates we take from a country in which Resistance is 40 or more stay bitter for five years, with less tax and worse effects from [concept_turmoil].",
-  "zh": "[ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]的抵抗最为激烈，达#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_worst_level')|0]#!。它使我们在该战争中的每周[concept_war_support]变化#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|2]#!，我军消耗更多补给，士气恢复得更慢。\\n我们从抵抗程度达40或以上的国家夺取的地区，五年内怨愤不散，税收减少，[concept_turmoil]的负面效果加重。"
+  "en": "[concept_te_resistance] in [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_level')|0]#!, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_target')|0]#!\\n• [concept_war_support] in that war: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|+=2]#! a week\\n• Supplies our armies use: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_supply')|=-%1]\\n• Morale our armies recover: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_morale')|+=%1]#!\\nThese are in full once half of that country's people live under occupation. A state taken in the peace is harder to keep the more it resisted.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]的[concept_te_resistance]：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_level')|0]#!，正趋向#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_target')|0]#!\\n• 该战争中的[concept_war_support]：每周#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|+=2]#!\\n• 我军消耗的补给：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_supply')|=-%1]\\n• 我军恢复的士气：#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_morale')|+=%1]#!\\n该国半数人口处于占领之下时，这些效果全额生效。在和约中夺取的地区，抵抗越激烈越难保有。"
  },
  "je_te_occupation_invalid_conclusion_desc": {
   "en": "We no longer hold land whose people resist us.",
   "zh": "我们不再占有人民抵抗我们的土地。"
  },
+ "je_te_occupation_over": {
+  "en": "The war is over, and so is what the occupation cost us. This entry closes within a few days.",
+  "zh": "战争结束了，占领让我们付出的代价也随之终结。本条目将在几天内关闭。"
+ },
+ "je_te_occupation_police": {
+  "en": "Military police: garrisons at home can spare #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_men')|D]#! of the #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! soldiers it takes to police the land we hold. At full strength they lower where Resistance is heading by #v 30#!, now by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_points_shown')|0]#!. About #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_dead')|D]#! of them die each month.",
+  "zh": "宪兵：要管控我们占领的土地需要#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_needed')|D]#!名士兵，国内驻军能抽调其中#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_men')|D]#!名。满员时他们使抵抗的趋向值降低#v 30#!，目前降低#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_points_shown')|0]#!。其中每月约有#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_dead')|D]#!人丧生。"
+ },
  "je_te_occupation_reason": {
   "en": "We hold land whose people have not stopped fighting. Trains arrive late or not at all, and the garrison commanders ask every week what they are allowed to do about it.",
   "zh": "我们占据着一片土地，当地人民从未停止战斗。列车晚点或根本到不了，驻军指挥官每周都在请示允许他们采取什么行动。"
  },
+ "je_te_occupation_status_front": {
+  "en": "Our posture is #v Front First#!, which costs nothing.",
+  "zh": "我方的占领方针是#v 前线优先#!，不花费任何代价。"
+ },
+ "je_te_occupation_status_harsh": {
+  "en": "Our posture is #v Harsh When Provoked#!, which costs #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month now.",
+  "zh": "我方的占领方针是#v 遇袭严惩#!，目前每月使我们付出#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy]。"
+ },
+ "je_te_occupation_status_neglected": {
+  "en": "Our posture is #v Win Over the Neglected#!, which costs #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority].",
+  "zh": "我方的占领方针是#v 争取受冷落者#!，每月花费#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#!并占用#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]。"
+ },
  "je_te_occupation_status_pacification": {
-  "en": "Our posture is #v Pacification#!. We spend #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! a month and 100 [concept_authority] on food, police and public works in the occupied land.",
-  "zh": "我方的占领方针是#v 绥靖#!。我们每月花费#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#!和100点[concept_authority]，用于占领区的食品、警务和公共工程。"
+  "en": "Our posture is #v Pacification#!, which costs #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]. Their government pays the money out to the people.",
+  "zh": "我方的占领方针是#v 绥靖#!，每月花费#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#!并占用#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]。钱款由当地政府发放给民众。"
  },
  "je_te_occupation_status_reprisals": {
-  "en": "Our posture is #v Reprisals#!. We punish whole districts for each attack, which costs us #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] a month.",
-  "zh": "我方的占领方针是#v 报复#!。每次遇袭我们都惩罚整个区域，这使我们每月付出#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy]。"
+  "en": "Our posture is #v Reprisals#!, which costs #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month.",
+  "zh": "我方的占领方针是#v 报复#!，每月使我们付出#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy]。"
+ },
+ "je_te_occupation_unpaid": {
+  "en": "We are in default, so no relief is sent and the states we hold are left alone.",
+  "zh": "我们正处于债务违约状态，因此不发放任何救济，占领地区无人过问。"
  },
  "je_te_one_party": {
   "en": "The Party Leadership",
@@ -11351,9 +11395,17 @@
   "en": "The fighting is over. The [concept_te_reb_campaign] fades each month, and this entry closes when it reaches zero.",
   "zh": "战斗结束了。[concept_te_reb_campaign]每月消退，归零时本条目结束。"
  },
+ "je_te_rebellions_status_garrisons": {
+  "en": "No one is fighting. Some of our land is held by soldiers, because its people rebelled or because we took it in a war.",
+  "zh": "目前无人作战。我们的部分土地由士兵控制，因为当地人民曾经叛乱，或者因为是我们在战争中夺取的。"
+ },
  "je_te_resistance": {
   "en": "The Resistance",
-  "zh": "抵抗运动"
+  "zh": "抵抗"
+ },
+ "je_te_resistance_clear": {
+  "en": "No enemy holds a state of ours at present. If one is occupied, its people resist.",
+  "zh": "目前没有敌人占据我们的地区。一旦有地区被占领，当地人民就会抵抗。"
  },
  "je_te_resistance_invalid_conclusion_desc": {
   "en": "The occupation is over.",
@@ -11364,12 +11416,16 @@
   "zh": "外国军队占据着我国部分领土，当地人民不穿军装与之战斗。铁路在夜间被切断，巡逻队失踪，占领者守住同样的城镇，每个月都需要投入更多士兵。"
  },
  "je_te_resistance_status": {
-  "en": "Resistance wears down the enemy who occupies us. Without a People's War, it doesn't help our own army.",
-  "zh": "抵抗运动消耗着占领我们的敌人。没有人民战争，它无助于我们自己的军队。"
+  "en": "Enemies hold #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! of our people. [concept_te_resistance] in the states they hold is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! on average, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\n• Provinces we lose in a defeat: #G [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_lost_shown')|%0]#!\\n• Defense of our own land: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_defense_shown')|%0]#!\\n• [concept_war_support]: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fighting_on')|2]#! a week\\nThis is in full once half of our people live under occupation.",
+  "zh": "敌人控制着我们#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#!的人口。其占领地区的[concept_te_resistance]平均为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#!，正趋向#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!。\\n• 战败时我们丧失的省份：#G [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_lost_shown')|%0]#!\\n• 本土防御：#G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_defense_shown')|%0]#!\\n• [concept_war_support]：每周#G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fighting_on')|2]#!\\n我国半数人口处于占领之下时，以上效果全额生效。"
+ },
+ "je_te_resistance_status_colony": {
+  "en": "Enemies hold #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! of our people. [concept_te_resistance] in the states they hold is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! on average, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\nIt costs them supplies, morale and [concept_war_support]. Our own army fights as $decol_iw_fighters_modifier$ gives it, occupied or not.",
+  "zh": "敌人控制着我们#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#!的人口。其占领地区的[concept_te_resistance]平均为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#!，正趋向#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!。\\n它使敌人损失补给、士气和[concept_war_support]。无论是否被占领，我军都按$decol_iw_fighters_modifier$赋予的方式作战。"
  },
  "je_te_resistance_terms": {
-  "en": "Resistance is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. It rises by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] a month and falls by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Occupied land: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• The larger army of [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Foreign Arms: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• Our government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• The occupier's posture: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nA People's War multiplies the first four by 1.5. Past reprisals keep Resistance from falling below [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0].",
-  "zh": "抵抗程度正趋向#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!。每月最多上升[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0]，最多下降[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0]。\\n• 被占领土地：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]兵力更强的军队：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• 外国军火：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• 我国政府的[concept_legitimacy]：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• 占领方的方针：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\n人民战争将前四项乘以1.5。过往的报复使抵抗程度不会低于[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0]。"
+  "en": "Each state in the list has its own Resistance. The $decree_te_arm_guerrillas$ [concept_decree] raises it. Occupied states pay up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 20%#! worse. When the war ends, the rifles stay in the villages for ten years, whoever has the state.",
+  "zh": "列表中的每个地区各有自己的抵抗程度。$decree_te_arm_guerrillas$[concept_decree]会提高它。被占领地区缴税最多减少#R 10%#!，当地[concept_turmoil]的效果最多加重#R 20%#!。战争结束后，无论该地区归谁所有，步枪都会在村庄里留存十年。"
  },
  "je_te_superpowers": {
   "en": "Superpower Rivalry",

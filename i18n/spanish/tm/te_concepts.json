@@ -5223,9 +5223,13 @@
   "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
   "es": "Una campaña larga es lo que le cuesta en casa a un gobierno combatir una [concept_te_rebellion|l], de 0 a 18. Cada punto reduce la [concept_legitimacy|l] en 1 y atrae un 4% más de gente al movimiento pacifista.\\n\\nEmpieza en 3 cuando usamos Columnas o Aldeas vigiladas, y aumenta en 2 por cada año que sigamos, hasta 12. Es un 50% mayor cuando una rebelión que combatimos está en ultramar. Disminuye 0,6 al mes cuando paramos."
  },
+ "concept_te_reb_garrison_desc": {
+  "en": "A garrison is soldiers quartered in a state to keep it from rebelling. It is a building, $building_garrison$, and we pay for its people and supplies.\\n\\nA state needs one after it has rebelled, or after we took it in a war. A full garrison is 10 soldiers for every 1,000 [concept_te_unwilling_people] there. The need falls over twenty years to 20% of what it was. The rest lasts until fewer than 10,000 are unwilling.\\n\\nGarrisons take up the newest infantry weapons we know by themselves. Better weapons cost more to supply, and each soldier holds more people: 1.5 times as many with Squad Infantry's, twice with Armored Infantry's and four times with Robotic Soldiers'. The people are harder to hold in the same way, by the weapons their country had when we took the state, or ours when it last rebelled. So equals always need 10 soldiers for every 1,000, a far more advanced country needs fewer, and a less advanced one needs more.\\n\\nWith a full garrison, a [concept_te_rebellion] is 70% less likely. With none, it is up to 60% more likely, it starts at lower [Concept('concept_activism','Activism')], and it holds more ground from the start. A garrison in any other state also makes a [concept_te_rebellion] less likely there.",
+  "es": "Una guarnición son soldados acuartelados en un estado para impedir que se rebele. Es un edificio, $building_garrison$, y pagamos a su gente y sus suministros.\\n\\nUn estado la necesita después de haberse rebelado, o después de que lo hayamos tomado en una guerra. Una guarnición completa son 10 soldados por cada 1 000 [Concept('concept_te_unwilling_people','personas reacias')] que haya allí. La necesidad baja en veinte años hasta el 20% de lo que era. El resto dura hasta que las personas reacias sean menos de 10 000.\\n\\nLas guarniciones adoptan por sí solas las armas de infantería más modernas que conocemos. Las mejores armas cuesta más abastecerlas, y cada soldado contiene a más gente: 1,5 veces más con las de Infantería en pelotones, el doble con las de Infantería blindada y el cuádruple con las de Soldados robóticos. La gente es igual de difícil de contener, según las armas que tenía su país cuando tomamos el estado, o las nuestras cuando se rebeló por última vez. Así, entre iguales siempre hacen falta 10 soldados por cada 1 000, un país mucho más avanzado necesita menos y uno menos avanzado, más.\\n\\nCon una guarnición completa, una [concept_te_rebellion|l] es un 70% menos probable. Sin ninguna, es hasta un 60% más probable, empieza con menor [Concept('concept_activism','Activismo')|l] y domina más terreno desde el principio. Una guarnición en cualquier otro estado también hace menos probable una [concept_te_rebellion|l] allí."
+ },
  "concept_te_reb_ground_desc": {
-  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
-  "es": "El terreno controlado es la parte del campo que domina una [concept_te_rebellion|l], de 0 a 100. Sube como máximo 2,5 al mes y baja como máximo 1,5.\\n\\nLo aumentan el [Concept('concept_activism','Activismo')|l] del movimiento, sus armas, el terreno difícil y la ayuda extranjera. La respuesta del gobierno lo reduce, y también el paso del tiempo a partir del tercer año.\\n\\nLos estados en rebelión construyen y producen menos, y se muda menos gente a ellos. Al llegar a 40 puede extenderse a un estado vecino. Cuanto más terreno controlan sus rebeldes, mayor es el [Concept('concept_activism','Activismo')|l] del movimiento, hasta un 15%.\\n\\nEl ejército habrá derrotado una rebelión de un año o más cuando su terreno controlado haya estado en 10 o menos durante tres meses."
+  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5. Help from abroad slows the fall by up to 1.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
+  "es": "El terreno controlado es la parte del campo que domina una [concept_te_rebellion|l], de 0 a 100. Sube como máximo 2,5 al mes y baja como máximo 1,5. La ayuda extranjera frena la bajada hasta en 1.\\n\\nLo aumentan el [Concept('concept_activism','Activismo')|l] del movimiento, sus armas, el terreno difícil y la ayuda extranjera. La respuesta del gobierno lo reduce, y también el paso del tiempo a partir del tercer año.\\n\\nLos estados en rebelión construyen y producen menos, y se muda menos gente a ellos. Al llegar a 40 puede extenderse a un estado vecino. Cuanto más terreno controlan sus rebeldes, mayor es el [Concept('concept_activism','Activismo')|l] del movimiento, hasta un 15%.\\n\\nEl ejército habrá derrotado una rebelión de un año o más cuando su terreno controlado haya estado en 10 o menos durante tres meses."
  },
  "concept_te_reb_reach_desc": {
   "en": "The Army's Reach is how much of a [concept_te_rebellion]'s countryside our soldiers can hold, from 30% to 100%. Columns and Guarded Villages work in proportion to it.\\n\\nIt compares the size of our army with the number of people in all states that are in rebellion. A war elsewhere cuts it by 50%.",
@@ -5236,12 +5240,24 @@
   "es": "Rebelión"
  },
  "concept_te_rebellion_desc": {
-  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
-  "es": "Una rebelión es lo que hace un [concept_political_movement|l] cuando está lo bastante enfadado para luchar pero aún no es lo bastante fuerte para una [concept_civil_war|l]. Su gente toma las armas en el campo, en los estados donde vive.\\n\\nUn movimiento puede rebelarse a partir de un 65% de [Concept('concept_activism','Activismo')|l]. Si tiene una organización, puede hacerlo a partir del 50%, pero solo cuando esa organización haya alcanzado la [concept_te_pa_org_stage|l] «Armada».\\n\\nLa rebelión se mide por el [concept_te_reb_ground|l]. Dura hasta que el ejército la derrota, su gente se calma o se convierte en una [concept_civil_war|l]."
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 60% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "es": "Una rebelión es lo que hace un [concept_political_movement|l] cuando está lo bastante enfadado para luchar pero aún no es lo bastante fuerte para una [concept_civil_war|l]. Su gente toma las armas en el campo, en los estados donde vive.\\n\\nUn movimiento puede rebelarse a partir de un 60% de [Concept('concept_activism','Activismo')|l]. Si tiene una organización, puede hacerlo a partir del 50%, pero solo cuando esa organización haya alcanzado la [concept_te_pa_org_stage|l] «Armada».\\n\\nLa rebelión se mide por el [concept_te_reb_ground|l]. Dura hasta que el ejército la derrota, su gente se calma o se convierte en una [concept_civil_war|l]."
+ },
+ "concept_te_resistance": {
+  "en": "Resistance",
+  "es": "Resistencia"
+ },
+ "concept_te_resistance_desc": {
+  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its posture and its military police lower it.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
+  "es": "La resistencia es la fuerza con la que la población de un estado combate a un enemigo que lo ocupa, de 0 a 100. Un estado está ocupado cuando los enemigos controlan la mitad de él. La Resistencia de un país es la media de sus estados ocupados.\\n\\nLa aumentan la población propia de la nación ocupada, las montañas y los bosques, un ocupante más fuerte, un gobierno legítimo, $law_national_militia$, el [concept_decree|l] $decree_te_arm_guerrillas$ y las armas enviadas por otros países. Las armas extranjeras llegan a las costas y a las fronteras de quienes las envían, y se extienden tierra adentro hasta 3 puntos al mes. La reducen la población propia del ocupante que vive allí, su postura y su policía militar.\\n\\nAyuda al país ocupado a defender su tierra. Al ocupante le cuesta [concept_war_support|l], suministros y moral. Un estado tomado en la paz necesita una [concept_te_reb_garrison|l] mayor cuanto más haya resistido. A partir de 40 sigue resentido durante cinco años: paga menos impuestos y la [concept_turmoil|l] allí causa más daño. A partir de 60 puede rebelarse en menos de un año."
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
   "es": "La Tirantez mide lo mal que se llevan las dos superpotencias, de 0 a 100. Las dos son los líderes hostiles más fuertes de los bloques de poder.\\n\\nLa Tirantez se desplaza 1 al mes hacia un nivel. El nivel empieza en 25. Baja 1 por cada 3 puntos de relaciones entre las dos, y sube 1 por cada 3 puntos por debajo de 0. Las ideologías opuestas suman 15. Un compromiso de no usar armas nucleares resta 5, y un tratado de limitación de armamentos, 10.\\n\\nUna guerra entre las dos la aumenta 2 al mes. Lo demás que se hagan la una a la otra aumenta la Tirantez de inmediato:\\n  Una crisis nuclear entre ellas: 15\\n  Guerra con un miembro del bloque de la otra: 10\\n  Armas para un enemigo de los amigos de la otra: 8\\n  Una operación encubierta descubierta: 5\\n\\nUna Tirantez alta aporta a las dos más potestad, bienes militares más caros y menos influencia. Por debajo de 40, ganan legitimidad y pierden infamia más deprisa. Con 30 o menos están en distensión."
+ },
+ "concept_te_unwilling_people_desc": {
+  "en": "Unwilling people are those in a state who do not want us there. They decide how large a [concept_te_reb_garrison] it needs.\\n\\nEveryone we accept too little counts, in part: someone whose [concept_acceptance] is 0 counts whole, at 30 by half, and at 60 or more not at all. For twenty years after a state rebels, its [Concept('concept_radical', 'radicals')] count instead if there are more of them.\\n\\nThe number falls as people assimilate or convert, and when our laws accept more cultures and religions. Once fewer than 10,000 are left in a state, it no longer needs a garrison.",
+  "es": "Las personas reacias son las de un estado que no nos quieren allí. Determinan lo grande que tiene que ser su [concept_te_reb_garrison|l].\\n\\nCuenta, en parte, toda persona a la que aceptamos demasiado poco: alguien con 0 de [concept_acceptance|l] cuenta entero, con 30 cuenta la mitad, y con 60 o más no cuenta. Durante veinte años después de que un estado se rebele, cuentan en su lugar sus [Concept('concept_radical', 'radicales')] si son más.\\n\\nLa cifra baja a medida que la gente se asimila o se convierte, y cuando nuestras leyes aceptan más culturas y religiones. Cuando en un estado quedan menos de 10 000, deja de necesitar una guarnición."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -15312,8 +15328,8 @@
   "es": "La gente de aquí nos combatió mientras ocupábamos su tierra. La paz nos entregó el estado, y no la han aceptado."
  },
  "te_ins_occupation_bar_desc": {
-  "en": "The highest Resistance in any country we occupy",
-  "es": "La Resistencia más alta de cualquier país que ocupamos"
+  "en": "The average in the country that costs us most",
+  "es": "La media del país que más nos cuesta"
  },
  "te_ins_pacification_modifier_desc": {
   "en": "We are governing occupied land as well as our own.",
@@ -15323,13 +15339,21 @@
   "en": "Fighters in the occupied land hold up the enemy's advance and guide our own armies.",
   "es": "Combatientes en el territorio ocupado frenan el avance del enemigo y guían a nuestros propios ejércitos."
  },
+ "te_ins_relief_modifier_desc": {
+  "en": "The occupier sends money, and our government pays it out here.",
+  "es": "El ocupante envía dinero y nuestro gobierno lo reparte aquí."
+ },
  "te_ins_resistance_bar_desc": {
-  "en": "How strongly occupied land fights the occupier",
-  "es": "Con cuánta fuerza combate el territorio ocupado al ocupante"
+  "en": "The average of our occupied states, by their people",
+  "es": "La media de nuestros estados ocupados, según su población"
  },
  "te_ins_strain_modifier_desc": {
   "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
   "es": "En la tierra que ocupamos atacan nuestros convoyes de suministros y nuestros soldados no tienen descanso."
+ },
+ "te_ins_unrest_modifier_desc": {
+  "en": "People here have rifles, and they no longer pay every tax.",
+  "es": "La gente de aquí tiene fusiles y ya no paga todos los impuestos."
  },
  "te_io_about": {
   "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
@@ -15475,6 +15499,10 @@
   "en": "Color each of your states by the firm with the most holdings there under $te_pa_system_name$: its headquarters, its seat, a regional headquarters, each laboratory, company town and foundation. The six firms leading the most states each have a color of their own, and a state led by any other firm is gray-brown. A foreign firm's concession shows on the Concessions map.",
   "es": "Colorea cada uno de tus estados según la empresa con más posiciones allí bajo $te_pa_system_name$: su sede central, su sede, una sede regional, cada laboratorio, poblado de empresa y fundación. Las seis empresas que lideran más estados tienen cada una su propio color, y un estado liderado por cualquier otra empresa es gris pardo. La concesión de una empresa extranjera aparece en el mapa de Concesiones."
  },
+ "te_jmap_pick_garrisons_desc": {
+  "en": "Color each state that needs a [concept_te_reb_garrison] by how much of it stands: red with none of its soldiers, cream with half, blue with all of them. Below half, a rebellion is more likely. A state with a garrison it does not need is green, and every other state is pale.",
+  "es": "Colorear cada estado que necesita una [concept_te_reb_garrison|l] según la parte de ella que está en pie: rojo sin ninguno de sus soldados, crema con la mitad, azul con todos. Por debajo de la mitad, es más probable una rebelión. Un estado con una guarnición que no necesita aparece en verde, y todos los demás en un tono pálido."
+ },
  "te_jmap_pick_gdp_desc": {
   "en": "Color each state by its [concept_gdp], a year's output of its economy, read as the game runs.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K] to @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]",
   "es": "Colorea cada estado según su [concept_gdp], la producción de un año de su economía, leída a medida que avanza la partida.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K] a @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]"
@@ -15614,6 +15642,10 @@
  "te_jmap_pick_radicals_loyalists_desc": {
   "en": "Color each state by the share of its people who are [Concept('concept_loyalist', 'loyalists')] less the share who are [Concept('concept_radical', 'radicals')], read as the game runs. Radicals drive turmoil. Loyalists hold a state steady. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]",
   "es": "Colorea cada estado según la proporción de su población que son [Concept('concept_loyalist', 'lealistas')] menos la que son [Concept('concept_radical', 'radicales')], leída a medida que avanza la partida. Los radicales alimentan la agitación. Los lealistas mantienen estable un estado. El punto medio es ninguno. Donde todos los estados están a un lado, el color del punto medio marca el más cercano.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: de #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#! a #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]"
+ },
+ "te_jmap_pick_rebellions_desc": {
+  "en": "Color each state in a [concept_te_rebellion] by its [concept_te_reb_ground], pale khaki to dark brown-red, on a fixed scale from 0 to 100. A state without a rebellion is pale.\\nBlue stripes mark a rebellion that another country arms openly. In your own country they mark any help from abroad.",
+  "es": "Colorear cada estado en [concept_te_rebellion|l] según su [concept_te_reb_ground|l], de un caqui pálido a un rojo pardo oscuro, en una escala fija de 0 a 100. Un estado sin rebelión aparece en un tono pálido.\\nLas rayas azules señalan una rebelión que otro país arma abiertamente. En tu propio país señalan cualquier ayuda extranjera."
  },
  "te_jmap_pick_refugees_desc": {
   "en": "Color each state by the refugees it took in from abroad less those who fled abroad from it, per 1,000 people at its last yearly census. Hunger, war and unrest drive people out. The midpoint is as many arriving as leaving.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_lo')|1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_hi')|1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_refugees_colors', 'te_jmap_color_in_force_mid' )]",
@@ -16720,8 +16752,8 @@
   "es": "[INITIATOR_COUNTRY.GetName] está enviando armas y dinero a [TARGET_COUNTRY.GetName] para su guerra."
  },
  "te_px_arms_action_desc": {
-  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. Everyone can see who is sending them. A country can arm only one other country at a time.",
-  "es": "Armar a un país en guerra sin sumarse a ella. Mientras dure la guerra, el ejército del país armado lucha con Armas extranjeras y su [concept_treasury|l] recibe dinero del nuestro cada mes. Todo el mundo puede ver quién las envía. Un país solo puede armar a otro país a la vez."
+  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "es": "Armar a un país en guerra sin sumarse a ella. Mientras dure la guerra, el ejército del país armado lucha con Armas extranjeras y su [concept_treasury|l] recibe dinero del nuestro cada mes. Si está ocupado, las armas también aumentan su [concept_te_resistance|l]. Todo el mundo puede ver quién las envía. Un país solo puede armar a otro país o [concept_te_rebellion|l] a la vez."
  },
  "te_px_arms_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] sends arms to [TARGET_COUNTRY.GetName]",
@@ -16742,6 +16774,54 @@
  "te_px_foreign_arms_modifier_desc": {
   "en": "Countries outside our war are sending us weapons, ammunition and instructors.",
   "es": "Países ajenos a nuestra guerra nos envían armas, munición e instructores."
+ },
+ "te_px_offer_action_desc": {
+  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "es": "Ofrecer armas a un país en guerra, sin sumarse a ella. Si acepta, su ejército lucha con Armas extranjeras mientras dure la guerra y su [concept_treasury|l] recibe dinero del nuestro cada mes. Si está ocupado, las armas también aumentan su [concept_te_resistance|l]. Todo el mundo puede ver quién las envía. Un país solo puede armar a otro país o [concept_te_rebellion|l] a la vez."
+ },
+ "te_px_offer_action_effect_desc_first": {
+  "en": "We offer arms to [TARGET_COUNTRY.GetName]",
+  "es": "Ofrecemos armas a [TARGET_COUNTRY.GetName]"
+ },
+ "te_px_offer_action_effect_desc_global": {
+  "en": "Offers arms to a country at war",
+  "es": "Ofrece armas a un país en guerra"
+ },
+ "te_px_offer_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] offers arms to [TARGET_COUNTRY.GetName]",
+  "es": "[COUNTRY.GetName] ofrece armas a [TARGET_COUNTRY.GetName]"
+ },
+ "te_px_rebels_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in our country.",
+  "es": "[INITIATOR_COUNTRY.GetName] ha dejado de armar a los rebeldes de nuestro país."
+ },
+ "te_px_rebels_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in our country.",
+  "es": "[INITIATOR_COUNTRY.GetName] está enviando armas y dinero a los rebeldes de nuestro país."
+ },
+ "te_px_rebels_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] ha dejado de armar a los rebeldes de [TARGET_COUNTRY.GetName]."
+ },
+ "te_px_rebels_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] está enviando armas y dinero a los rebeldes de [TARGET_COUNTRY.GetName]."
+ },
+ "te_px_rebels_action_desc": {
+  "en": "Arm a [concept_te_rebellion] in another country. If the country has two, the arms go to the one that holds more ground. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "es": "Armar una [concept_te_rebellion|l] en otro país. Si el país tiene dos, las armas van a la que controla más terreno. Todo el mundo puede ver quién las envía. Un país solo puede armar a otro país o [concept_te_rebellion|l] a la vez."
+ },
+ "te_px_rebels_action_effect_desc_first": {
+  "en": "[COUNTRY.GetAdjectiveNoFlag] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "es": "El gobierno [COUNTRY.GetAdjectiveNoFlag] arma a los rebeldes de [TARGET_COUNTRY.GetName]"
+ },
+ "te_px_rebels_action_effect_desc_global": {
+  "en": "Arms rebels in another country",
+  "es": "Arma a los rebeldes de otro país"
+ },
+ "te_px_rebels_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "es": "[COUNTRY.GetName] arma a los rebeldes de [TARGET_COUNTRY.GetName]"
  },
  "te_px_yielded_modifier_desc": {
   "en": "We stopped arming a country at war because its enemy told us to.",
@@ -17378,6 +17458,22 @@
  "te_status_of_forces_effects_desc": {
   "en": "• The same as $military_access$, for less than half the [concept_influence].\\n• Only between two members of a defense organization. It ends if either leaves.",
   "es": "• Lo mismo que $military_access$, por menos de la mitad de [concept_influence|l].\\n• Solo entre dos miembros de una organización de defensa. Termina si cualquiera de los dos la abandona."
+ },
+ "te_support_for_entry": {
+  "en": "Support for Entry",
+  "es": "Apoyo al ingreso"
+ },
+ "te_support_for_entry_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will vote for the entry of [TARGET_COUNTRY.GetNameNoFormatting] into its organizations",
+  "es": "[SOURCE_COUNTRY.GetNameNoFormatting] votará a favor del ingreso de [TARGET_COUNTRY.GetNameNoFormatting] en sus organizaciones"
+ },
+ "te_support_for_entry_desc": {
+  "en": "A promise to back a country that wants to join an international organization. A member can sell its support or give it to a friend, and the votes needed to get in can be gathered before the country asks.",
+  "es": "La promesa de respaldar a un país que quiere ingresar en una organización internacional. Un miembro puede vender su apoyo o dárselo a un amigo, y los votos necesarios para entrar pueden reunirse antes de que el país lo pida."
+ },
+ "te_support_for_entry_effects_desc": {
+  "en": "• $te_support_for_entry_tt$\\n• Improves relations over time (at most +20).\\n• Ends once the target country sits in every organization where the source country could vote for it, or if the two go to war.",
+  "es": "• $te_support_for_entry_tt$\\n• Mejora las relaciones con el tiempo (como máximo +20).\\n• Termina cuando el país objetivo esté en todas las organizaciones en las que el país de origen podía votar por él, o si ambos entran en guerra."
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",

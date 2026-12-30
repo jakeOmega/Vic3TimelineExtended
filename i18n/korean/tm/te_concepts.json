@@ -5219,9 +5219,13 @@
   "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
   "ko": "장기 작전은 [concept_te_rebellion]과의 싸움이 국내에서 정부에 치르게 하는 대가이며, 0에서 18까지입니다. 1포인트마다 [concept_legitimacy]이 1 감소하고 평화 운동에 끌리는 사람이 4% 늘어납니다.\\n\\n토벌대나 경비 마을을 쓰면 3에서 시작하며, 계속하는 해마다 2씩 올라 12까지 오릅니다. 우리가 싸우는 반란이 해외에 있으면 50% 더 높습니다. 그만두면 매달 0.6씩 사그라듭니다."
  },
+ "concept_te_reb_garrison_desc": {
+  "en": "A garrison is soldiers quartered in a state to keep it from rebelling. It is a building, $building_garrison$, and we pay for its people and supplies.\\n\\nA state needs one after it has rebelled, or after we took it in a war. A full garrison is 10 soldiers for every 1,000 [concept_te_unwilling_people] there. The need falls over twenty years to 20% of what it was. The rest lasts until fewer than 10,000 are unwilling.\\n\\nGarrisons take up the newest infantry weapons we know by themselves. Better weapons cost more to supply, and each soldier holds more people: 1.5 times as many with Squad Infantry's, twice with Armored Infantry's and four times with Robotic Soldiers'. The people are harder to hold in the same way, by the weapons their country had when we took the state, or ours when it last rebelled. So equals always need 10 soldiers for every 1,000, a far more advanced country needs fewer, and a less advanced one needs more.\\n\\nWith a full garrison, a [concept_te_rebellion] is 70% less likely. With none, it is up to 60% more likely, it starts at lower [Concept('concept_activism','Activism')], and it holds more ground from the start. A garrison in any other state also makes a [concept_te_rebellion] less likely there.",
+  "ko": "주둔군은 반란을 막기 위해 주에 배치한 병사들입니다. $building_garrison$ 건물의 형태이며, 인력과 보급품 비용은 우리가 냅니다.\\n\\n주가 반란을 일으켰거나 우리가 전쟁으로 차지한 후에는 주둔군이 필요합니다. 완전한 주둔군은 그곳의 [concept_te_unwilling_people] 1,000명당 병사 10명입니다. 필요량은 20년에 걸쳐 원래의 20%까지 줄어듭니다. 남은 필요량은 비협조 인구가 10,000명 미만이 될 때까지 유지됩니다.\\n\\n주둔군은 우리가 아는 최신 보병 무기를 스스로 채택합니다. 더 좋은 무기는 보급 비용이 더 들지만 병사 한 명이 더 많은 사람을 억누릅니다. 보병 분대의 무기는 1.5배, 장갑 보병의 무기는 두 배, 로봇 병사의 무기는 네 배입니다. 사람들 역시 같은 방식으로 억누르기 어려워지며, 기준은 우리가 그 주를 차지했을 때 상대국이 갖고 있던 무기, 또는 마지막으로 반란을 일으켰을 때 우리가 갖고 있던 무기입니다. 따라서 대등한 상대라면 항상 1,000명당 병사 10명이 필요하고, 훨씬 앞선 국가는 더 적게, 뒤처진 국가는 더 많이 필요합니다.\\n\\n완전한 주둔군이 있으면 [concept_te_rebellion]의 가능성이 70% 낮아집니다. 주둔군이 없으면 가능성이 최대 60% 높아지고, 더 낮은 [Concept('concept_activism','운동 참여 활동')]에서 시작되며, 처음부터 더 넓은 지역을 장악합니다. 다른 주의 주둔군도 그곳의 [concept_te_rebellion] 가능성을 낮춥니다."
+ },
  "concept_te_reb_ground_desc": {
-  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
-  "ko": "장악 지역은 [concept_te_rebellion]이 농촌 지역을 얼마나 장악했는지를 나타내며, 0에서 100까지입니다. 매달 최대 2.5씩 오르고 최대 1.5씩 내립니다.\\n\\n운동의 [Concept('concept_activism','운동 참여 활동')], 무기, 험한 지형, 해외의 지원이 이를 높입니다. 정부의 대응은 이를 낮추며, 3년째 이후에는 시간도 이를 낮춥니다.\\n\\n반란이 일어난 주는 건설과 생산이 줄고, 이주해 오는 사람도 줄어듭니다. 40이 되면 이웃 주로 번질 수 있습니다. 반군이 장악한 지역이 넓을수록 운동의 [Concept('concept_activism','운동 참여 활동')]이 최대 15%까지 높아집니다.\\n\\n1년 이상 이어진 반란은 장악 지역이 3개월 동안 10 이하이면 군대가 진압한 것이 됩니다."
+  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5. Help from abroad slows the fall by up to 1.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
+  "ko": "장악 지역은 [concept_te_rebellion]이 농촌 지역을 얼마나 장악했는지를 나타내며, 0에서 100까지입니다. 매달 최대 2.5씩 오르고 최대 1.5씩 내립니다. 해외의 지원은 하락을 최대 1까지 늦춥니다.\\n\\n운동의 [Concept('concept_activism','운동 참여 활동')], 무기, 험한 지형, 해외의 지원이 이를 높입니다. 정부의 대응은 이를 낮추며, 3년째 이후에는 시간도 이를 낮춥니다.\\n\\n반란이 일어난 주는 건설과 생산이 줄고, 이주해 오는 사람도 줄어듭니다. 40이 되면 이웃 주로 번질 수 있습니다. 반군이 장악한 지역이 넓을수록 운동의 [Concept('concept_activism','운동 참여 활동')]이 최대 15%까지 높아집니다.\\n\\n1년 이상 이어진 반란은 장악 지역이 3개월 동안 10 이하이면 군대가 진압한 것이 됩니다."
  },
  "concept_te_reb_reach_desc": {
   "en": "The Army's Reach is how much of a [concept_te_rebellion]'s countryside our soldiers can hold, from 30% to 100%. Columns and Guarded Villages work in proportion to it.\\n\\nIt compares the size of our army with the number of people in all states that are in rebellion. A war elsewhere cuts it by 50%.",
@@ -5232,12 +5236,24 @@
   "ko": "반란"
  },
  "concept_te_rebellion_desc": {
-  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
-  "ko": "반란은 [concept_political_movement]이 싸울 만큼 분노했지만 아직 [concept_civil_war]을 일으킬 만큼 강하지 않을 때 하는 행동입니다. 운동에 속한 사람들은 자신들이 사는 주의 농촌에서 무기를 듭니다.\\n\\n운동은 [Concept('concept_activism','운동 참여 활동')]이 65% 이상이면 반란을 일으킬 수 있습니다. 조직이 있는 운동은 50%부터 가능하지만, 그 조직이 무장 [concept_te_pa_org_stage]에 도달한 경우에만 그렇습니다.\\n\\n반란의 정도는 [concept_te_reb_ground]으로 측정합니다. 반란은 군대가 진압하거나, 사람들이 진정하거나, [concept_civil_war]이 될 때까지 이어집니다."
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 60% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "ko": "반란은 [concept_political_movement]이 싸울 만큼 분노했지만 아직 [concept_civil_war]을 일으킬 만큼 강하지 않을 때 하는 행동입니다. 운동에 속한 사람들은 자신들이 사는 주의 농촌에서 무기를 듭니다.\\n\\n운동은 [Concept('concept_activism','운동 참여 활동')]이 60% 이상이면 반란을 일으킬 수 있습니다. 조직이 있는 운동은 50%부터 가능하지만, 그 조직이 무장 [concept_te_pa_org_stage]에 도달한 경우에만 그렇습니다.\\n\\n반란의 정도는 [concept_te_reb_ground]으로 측정합니다. 반란은 군대가 진압하거나, 사람들이 진정하거나, [concept_civil_war]이 될 때까지 이어집니다."
+ },
+ "concept_te_resistance": {
+  "en": "Resistance",
+  "ko": "저항"
+ },
+ "concept_te_resistance_desc": {
+  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its posture and its military police lower it.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
+  "ko": "저항은 한 주의 사람들이 그곳을 점령한 적과 얼마나 거세게 싸우는지를 나타내며, 0에서 100까지입니다. 적이 주의 절반을 차지하면 점령된 것으로 봅니다. 국가의 저항은 점령된 주들의 평균입니다.\\n\\n점령당한 국가의 국민, 산과 숲, 더 강한 점령국, 정통성 있는 정부, $law_national_militia$, $decree_te_arm_guerrillas$ [concept_decree], 다른 국가가 보낸 무기가 이를 높입니다. 외국의 무기는 해안과 보낸 국가의 국경에 도착하며, 매달 최대 3포인트씩 내륙으로 퍼집니다. 그곳에 사는 점령국의 국민, 점령국의 태세, 점령국의 헌병은 이를 낮춥니다.\\n\\n저항은 점령당한 국가가 국토를 방어하는 데 도움이 됩니다. 점령국은 [concept_war_support], 보급품, 사기를 잃습니다. 강화로 빼앗은 주는 저항이 거셌을수록 더 큰 [concept_te_reb_garrison]이 필요합니다. 40부터는 5년 동안 앙금이 남아 세금을 덜 내고, 그곳의 [concept_turmoil]이 더 큰 해를 끼칩니다. 60부터는 1년 안에 반란을 일으킬 수 있습니다."
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
   "ko": "대립도는 두 초강대국의 사이가 얼마나 나쁜지를 0에서 100까지로 나타냅니다. 두 초강대국은 서로 적대적인 가장 강력한 세력 블록 대표국입니다.\\n\\n대립도는 매달 1씩 목표 수준을 향해 움직입니다. 목표 수준은 25에서 시작합니다. 두 나라의 관계도 3포인트마다 1 내려가고, 0보다 낮은 3포인트마다 1 올라갑니다. 대립하는 이념은 15를 더합니다. 핵무기 불사용 공약은 5를, 군비 제한 조약은 10을 뺍니다.\\n\\n두 나라 사이의 전쟁은 매달 2씩 높입니다. 그 밖에 서로에게 하는 다음 행동은 대립도를 즉시 높입니다:\\n  두 나라 사이의 핵 위기: 15\\n  상대 블록 구성국과의 전쟁: 10\\n  상대 우방의 적에게 무기 제공: 8\\n  발각된 비밀 작전: 5\\n\\n대립도가 높으면 두 나라는 위상이 늘고, 군용품이 비싸지며, 영향력이 줄어듭니다. 40 미만이면 정통성을 얻고 악명이 더 빨리 줄어듭니다. 30 이하이면 데탕트 상태입니다."
+ },
+ "concept_te_unwilling_people_desc": {
+  "en": "Unwilling people are those in a state who do not want us there. They decide how large a [concept_te_reb_garrison] it needs.\\n\\nEveryone we accept too little counts, in part: someone whose [concept_acceptance] is 0 counts whole, at 30 by half, and at 60 or more not at all. For twenty years after a state rebels, its [Concept('concept_radical', 'radicals')] count instead if there are more of them.\\n\\nThe number falls as people assimilate or convert, and when our laws accept more cultures and religions. Once fewer than 10,000 are left in a state, it no longer needs a garrison.",
+  "ko": "비협조 인구는 주에서 우리를 원치 않는 사람들입니다. 이 수가 그곳에 필요한 [concept_te_reb_garrison]의 규모를 정합니다.\\n\\n우리가 충분히 수용하지 않는 사람은 모두 일부가 계산됩니다. [concept_acceptance]가 0인 사람은 온전히, 30이면 절반이, 60 이상이면 전혀 계산되지 않습니다. 주가 반란을 일으킨 후 20년 동안은 [Concept('concept_radical', '급진파')]가 더 많으면 그 수를 대신 계산합니다.\\n\\n이 수는 사람들이 융화되거나 개종할 때, 그리고 우리 법이 더 많은 문화와 종교를 수용할 때 줄어듭니다. 주에 남은 수가 10,000명 미만이 되면 더는 주둔군이 필요하지 않습니다."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -15308,8 +15324,8 @@
   "ko": "이곳 사람들은 우리가 땅을 점령했을 때 우리와 싸웠습니다. 강화로 이 주를 얻었지만, 이들은 이를 받아들이지 않았습니다."
  },
  "te_ins_occupation_bar_desc": {
-  "en": "The highest Resistance in any country we occupy",
-  "ko": "우리가 점령한 국가 중 가장 높은 레지스탕스"
+  "en": "The average in the country that costs us most",
+  "ko": "우리에게 가장 큰 대가를 치르게 하는 국가의 평균"
  },
  "te_ins_pacification_modifier_desc": {
   "en": "We are governing occupied land as well as our own.",
@@ -15319,13 +15335,21 @@
   "en": "Fighters in the occupied land hold up the enemy's advance and guide our own armies.",
   "ko": "점령지의 투사들이 적의 진격을 가로막고 우리 군대를 안내합니다."
  },
+ "te_ins_relief_modifier_desc": {
+  "en": "The occupier sends money, and our government pays it out here.",
+  "ko": "점령국이 자금을 보내고, 우리 정부가 이곳에서 지급합니다."
+ },
  "te_ins_resistance_bar_desc": {
-  "en": "How strongly occupied land fights the occupier",
-  "ko": "점령지가 점령자에 맞서 싸우는 강도"
+  "en": "The average of our occupied states, by their people",
+  "ko": "우리의 점령된 주들의 평균, 인구 기준"
  },
  "te_ins_strain_modifier_desc": {
   "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
   "ko": "점령지에서 우리 보급 열차가 공격받고 병사들이 쉴 틈이 없습니다."
+ },
+ "te_ins_unrest_modifier_desc": {
+  "en": "People here have rifles, and they no longer pay every tax.",
+  "ko": "이곳 사람들은 총을 지녔고, 더는 모든 세금을 내지 않습니다."
  },
  "te_io_about": {
   "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
@@ -15471,6 +15495,10 @@
   "en": "Color each of your states by the firm with the most holdings there under $te_pa_system_name$: its headquarters, its seat, a regional headquarters, each laboratory, company town and foundation. The six firms leading the most states each have a color of their own, and a state led by any other firm is gray-brown. A foreign firm's concession shows on the Concessions map.",
   "ko": "우리 각 주를 $te_pa_system_name$에서 그 주에 가장 많은 거점을 둔 회사로 칠합니다. 본사, 본거지, 지역 본부, 각 연구소, 기업 도시, 재단을 셉니다. 가장 많은 주를 선점한 여섯 회사는 저마다 고유한 색을 가지며, 그 밖의 회사가 앞서는 주는 회갈색입니다. 외국 회사의 이권은 이권 지도에 표시됩니다."
  },
+ "te_jmap_pick_garrisons_desc": {
+  "en": "Color each state that needs a [concept_te_reb_garrison] by how much of it stands: red with none of its soldiers, cream with half, blue with all of them. Below half, a rebellion is more likely. A state with a garrison it does not need is green, and every other state is pale.",
+  "ko": "[concept_te_reb_garrison]이 필요한 각 주를 주둔군이 갖춰진 정도에 따라 색칠합니다. 병사가 전혀 없으면 빨간색, 절반이면 크림색, 모두 있으면 파란색입니다. 절반 미만이면 반란 가능성이 높아집니다. 필요 없는 주둔군이 있는 주는 녹색이고, 그 밖의 모든 주는 옅은 색입니다."
+ },
  "te_jmap_pick_gdp_desc": {
   "en": "Color each state by its [concept_gdp], a year's output of its economy, read as the game runs.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K] to @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 [concept_gdp], 즉 그 경제의 1년 생산액으로 칠하며, 게임이 진행되는 대로 읽습니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K]~@money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]"
@@ -15610,6 +15638,10 @@
  "te_jmap_pick_radicals_loyalists_desc": {
   "en": "Color each state by the share of its people who are [Concept('concept_loyalist', 'loyalists')] less the share who are [Concept('concept_radical', 'radicals')], read as the game runs. Radicals drive turmoil. Loyalists hold a state steady. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]",
   "ko": "각 주를 주민 중 [Concept('concept_loyalist', '충성파')] 비율에서 [Concept('concept_radical', '급진파')] 비율을 뺀 값으로 칠하며, 게임이 진행되는 대로 읽습니다. 급진파는 갈등을 키우고 충성파는 주를 안정시킵니다. 중간점은 0입니다. 모든 주가 한쪽에 있으면 중간점의 색은 가장 가까운 주를 나타냅니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]"
+ },
+ "te_jmap_pick_rebellions_desc": {
+  "en": "Color each state in a [concept_te_rebellion] by its [concept_te_reb_ground], pale khaki to dark brown-red, on a fixed scale from 0 to 100. A state without a rebellion is pale.\\nBlue stripes mark a rebellion that another country arms openly. In your own country they mark any help from abroad.",
+  "ko": "[concept_te_rebellion] 중인 각 주를 [concept_te_reb_ground]에 따라 옅은 카키색에서 짙은 적갈색까지 색칠하며, 척도는 0에서 100까지로 고정됩니다. 반란이 없는 주는 옅은 색입니다.\\n파란 줄무늬는 다른 국가가 공개적으로 무장시키는 반란을 표시합니다. 자국에서는 해외의 모든 지원을 표시합니다."
  },
  "te_jmap_pick_refugees_desc": {
   "en": "Color each state by the refugees it took in from abroad less those who fled abroad from it, per 1,000 people at its last yearly census. Hunger, war and unrest drive people out. The midpoint is as many arriving as leaving.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_lo')|1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_hi')|1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_refugees_colors', 'te_jmap_color_in_force_mid' )]",
@@ -16716,8 +16748,8 @@
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 전쟁을 위해 무기와 자금을 보내고 있습니다."
  },
  "te_px_arms_action_desc": {
-  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. Everyone can see who is sending them. A country can arm only one other country at a time.",
-  "ko": "전쟁에 참여하지 않고 전쟁 중인 국가를 무장시킵니다. 전쟁이 이어지는 동안 지원받는 국가의 육군은 외국산 무기로 싸우고, 그 [concept_treasury]는 매달 우리 국고에서 자금을 받습니다. 누가 지원하는지는 모두가 볼 수 있습니다. 한 국가는 한 번에 다른 한 국가만 무장시킬 수 있습니다."
+  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ko": "전쟁에 참여하지 않고 전쟁 중인 국가를 무장시킵니다. 전쟁이 이어지는 동안 지원받는 국가의 육군은 외국산 무기로 싸우고, 그 [concept_treasury]는 매달 우리 국고에서 자금을 받습니다. 그 국가가 점령당한 경우, 무기는 그곳의 [concept_te_resistance]도 높입니다. 누가 지원하는지는 모두가 볼 수 있습니다. 한 국가는 한 번에 다른 한 국가 또는 [concept_te_rebellion]만 무장시킬 수 있습니다."
  },
  "te_px_arms_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] sends arms to [TARGET_COUNTRY.GetName]",
@@ -16738,6 +16770,54 @@
  "te_px_foreign_arms_modifier_desc": {
   "en": "Countries outside our war are sending us weapons, ammunition and instructors.",
   "ko": "우리 전쟁 밖의 국가들이 무기와 탄약, 교관을 보내고 있습니다."
+ },
+ "te_px_offer_action_desc": {
+  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ko": "전쟁에 참여하지 않고 전쟁 중인 국가에 무기 지원을 제안합니다. 상대가 수락하면 전쟁이 이어지는 동안 그 육군은 외국산 무기로 싸우고, 그 [concept_treasury]는 매달 우리 국고에서 자금을 받습니다. 그 국가가 점령당한 경우, 무기는 그곳의 [concept_te_resistance]도 높입니다. 누가 지원하는지는 모두가 볼 수 있습니다. 한 국가는 한 번에 다른 한 국가 또는 [concept_te_rebellion]만 무장시킬 수 있습니다."
+ },
+ "te_px_offer_action_effect_desc_first": {
+  "en": "We offer arms to [TARGET_COUNTRY.GetName]",
+  "ko": "우리가 [TARGET_COUNTRY.GetName]에 무기 지원을 제안함"
+ },
+ "te_px_offer_action_effect_desc_global": {
+  "en": "Offers arms to a country at war",
+  "ko": "전쟁 중인 국가에 무기 지원을 제안함"
+ },
+ "te_px_offer_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] offers arms to [TARGET_COUNTRY.GetName]",
+  "ko": "[COUNTRY.GetName] 정부가 [TARGET_COUNTRY.GetName]에 무기 지원을 제안함"
+ },
+ "te_px_rebels_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in our country.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리나라 반군에 대한 무장 지원을 중단했습니다."
+ },
+ "te_px_rebels_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in our country.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리나라 반군에게 무기와 자금을 보내고 있습니다."
+ },
+ "te_px_rebels_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 반군에 대한 무장 지원을 중단했습니다."
+ },
+ "te_px_rebels_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 반군에게 무기와 자금을 보내고 있습니다."
+ },
+ "te_px_rebels_action_desc": {
+  "en": "Arm a [concept_te_rebellion] in another country. If the country has two, the arms go to the one that holds more ground. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ko": "다른 국가의 [concept_te_rebellion]을 무장시킵니다. 그 국가에 반란이 두 건이면 장악 지역이 더 넓은 쪽에 무기가 갑니다. 누가 지원하는지는 모두가 볼 수 있습니다. 한 국가는 한 번에 다른 한 국가 또는 [concept_te_rebellion]만 무장시킬 수 있습니다."
+ },
+ "te_px_rebels_action_effect_desc_first": {
+  "en": "[COUNTRY.GetAdjectiveNoFlag] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "ko": "[COUNTRY.GetAdjectiveNoFlag] 정부가 [TARGET_COUNTRY.GetName]의 반군을 무장시킴"
+ },
+ "te_px_rebels_action_effect_desc_global": {
+  "en": "Arms rebels in another country",
+  "ko": "다른 국가의 반군을 무장시킴"
+ },
+ "te_px_rebels_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "ko": "[COUNTRY.GetName] 정부가 [TARGET_COUNTRY.GetName]의 반군을 무장시킴"
  },
  "te_px_yielded_modifier_desc": {
   "en": "We stopped arming a country at war because its enemy told us to.",
@@ -17374,6 +17454,22 @@
  "te_status_of_forces_effects_desc": {
   "en": "• The same as $military_access$, for less than half the [concept_influence].\\n• Only between two members of a defense organization. It ends if either leaves.",
   "ko": "• $military_access$과 같으나 [concept_influence]이 절반 미만으로 듦.\\n• 방위 기구의 두 회원국 사이에서만 가능. 한쪽이 탈퇴하면 종료됨."
+ },
+ "te_support_for_entry": {
+  "en": "Support for Entry",
+  "ko": "가입 지지"
+ },
+ "te_support_for_entry_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will vote for the entry of [TARGET_COUNTRY.GetNameNoFormatting] into its organizations",
+  "ko": "[SOURCE_COUNTRY.GetNameNoFormatting](이)가 [TARGET_COUNTRY.GetNameNoFormatting]의 자국 소속 기구 가입에 찬성표를 던짐"
+ },
+ "te_support_for_entry_desc": {
+  "en": "A promise to back a country that wants to join an international organization. A member can sell its support or give it to a friend, and the votes needed to get in can be gathered before the country asks.",
+  "ko": "국제 기구에 가입하려는 국가를 지지하겠다는 약속입니다. 회원국은 지지를 팔거나 우방에게 줄 수 있으며, 해당 국가는 가입을 신청하기 전에 필요한 표를 모을 수 있습니다."
+ },
+ "te_support_for_entry_effects_desc": {
+  "en": "• $te_support_for_entry_tt$\\n• Improves relations over time (at most +20).\\n• Ends once the target country sits in every organization where the source country could vote for it, or if the two go to war.",
+  "ko": "• $te_support_for_entry_tt$\\n• 시간이 지나면서 관계가 개선됩니다(최대 +20).\\n• 제공국이 찬성표를 던질 수 있는 모든 기구에 대상국이 가입하거나 두 국가가 전쟁을 벌이면 종료됩니다."
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",

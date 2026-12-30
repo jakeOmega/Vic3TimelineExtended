@@ -591,6 +591,58 @@
   "en": "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName].",
   "zh": "[SCOPE.sCountry('country').GetName]正在向[SCOPE.sCountry('target_country').GetName]输送武器。"
  },
+ "te_px_need_enemy_pact_tt": {
+  "en": "No enemy of the target has a [concept_defensive_pact] with us",
+  "zh": "目标的敌人中没有与我们订有[concept_defensive_pact]的国家"
+ },
+ "te_px_need_enemy_subject_tt": {
+  "en": "No enemy of the target is our subject or overlord",
+  "zh": "目标的敌人中没有我们的附属国或宗主国"
+ },
+ "te_px_need_not_subject_tt": {
+  "en": "We are not a subject of the target",
+  "zh": "我们不是目标的附属国"
+ },
+ "te_px_need_target_pact_tt": {
+  "en": "The target has no [concept_defensive_pact] with us",
+  "zh": "目标与我们没有[concept_defensive_pact]"
+ },
+ "te_px_need_target_subject_tt": {
+  "en": "The target is not our subject or overlord",
+  "zh": "目标不是我们的附属国或宗主国"
+ },
+ "te_px_offer_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our arms.",
+  "zh": "[TARGET_COUNTRY.GetName]接受了我们的武器。"
+ },
+ "te_px_offer_action_proposal_accepted_name": {
+  "en": "Arms Accepted",
+  "zh": "军援获得接受"
+ },
+ "te_px_offer_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused our arms.",
+  "zh": "[TARGET_COUNTRY.GetName]拒绝了我们的武器。"
+ },
+ "te_px_offer_action_proposal_declined_name": {
+  "en": "Arms Refused",
+  "zh": "军援遭到拒绝"
+ },
+ "te_px_offer_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers us arms and money for our war.",
+  "zh": "[INITIATOR_COUNTRY.GetName]提议为我们的战争提供武器和金钱。"
+ },
+ "te_px_offer_action_proposal_notification_effects_desc": {
+  "en": "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "zh": "若我们接受，我军将以外国军火作战，我们的[concept_treasury]每月收到资金。武器和资金在战争持续期间一直提供，我们可以随时将其退回。若战争结束时我们仍独立于敌国之外，我们与[INITIATOR_COUNTRY.GetName]的关系将改善，并且在接受军援[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]个月之后，我们将欠它一项[concept_obligation]。"
+ },
+ "te_px_offer_action_proposal_notification_name": {
+  "en": "Arms Offered",
+  "zh": "有国家提议提供武器"
+ },
+ "te_px_rebels_action_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] is arming rebels in [SCOPE.sCountry('target_country').GetName].",
+  "zh": "[SCOPE.sCountry('country').GetName]正在武装[SCOPE.sCountry('target_country').GetName]境内的叛军。"
+ },
  "te_rc_technology_embargo_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "zh": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]已对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]实施科技禁运。"

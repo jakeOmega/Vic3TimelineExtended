@@ -591,6 +591,58 @@
   "en": "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName].",
   "ko": "[SCOPE.sCountry('country').GetName](이)가 [SCOPE.sCountry('target_country').GetName]에 무기를 보내고 있습니다."
  },
+ "te_px_need_enemy_pact_tt": {
+  "en": "No enemy of the target has a [concept_defensive_pact] with us",
+  "ko": "대상의 적국 중 우리와 [concept_defensive_pact]을 맺은 국가가 없음"
+ },
+ "te_px_need_enemy_subject_tt": {
+  "en": "No enemy of the target is our subject or overlord",
+  "ko": "대상의 적국 중 우리의 종속국이나 지배국이 없음"
+ },
+ "te_px_need_not_subject_tt": {
+  "en": "We are not a subject of the target",
+  "ko": "우리가 대상의 종속국이 아님"
+ },
+ "te_px_need_target_pact_tt": {
+  "en": "The target has no [concept_defensive_pact] with us",
+  "ko": "대상이 우리와 [concept_defensive_pact]을 맺지 않음"
+ },
+ "te_px_need_target_subject_tt": {
+  "en": "The target is not our subject or overlord",
+  "ko": "대상이 우리의 종속국이나 지배국이 아님"
+ },
+ "te_px_offer_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our arms.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 우리의 무기를 받아들였습니다."
+ },
+ "te_px_offer_action_proposal_accepted_name": {
+  "en": "Arms Accepted",
+  "ko": "무기 지원 수락"
+ },
+ "te_px_offer_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused our arms.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 우리의 무기를 거절했습니다."
+ },
+ "te_px_offer_action_proposal_declined_name": {
+  "en": "Arms Refused",
+  "ko": "무기 지원 거절"
+ },
+ "te_px_offer_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers us arms and money for our war.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리의 전쟁을 위해 무기와 자금을 제안합니다."
+ },
+ "te_px_offer_action_proposal_notification_effects_desc": {
+  "en": "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "ko": "수락하면 우리 육군은 외국산 무기로 싸우고 우리 [concept_treasury]는 매달 자금을 받습니다. 무기와 자금은 우리의 전쟁이 이어지는 동안 지원되며, 언제든 돌려보낼 수 있습니다. 전쟁이 끝날 때 우리가 여전히 적에게서 독립해 있으면 [INITIATOR_COUNTRY.GetName]와(과)의 관계가 개선되고, 무기를 [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]개월 동안 받은 후에는 그 국가에 [concept_obligation]을 지게 됩니다."
+ },
+ "te_px_offer_action_proposal_notification_name": {
+  "en": "Arms Offered",
+  "ko": "무기 지원 제안"
+ },
+ "te_px_rebels_action_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] is arming rebels in [SCOPE.sCountry('target_country').GetName].",
+  "ko": "[SCOPE.sCountry('country').GetName](이)가 [SCOPE.sCountry('target_country').GetName]의 반군을 무장시키고 있습니다."
+ },
  "te_rc_technology_embargo_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName](이)가 [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 기술 금수를 부과했습니다."

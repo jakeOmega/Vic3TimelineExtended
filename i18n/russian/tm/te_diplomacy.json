@@ -591,6 +591,58 @@
   "en": "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName].",
   "ru": "Страна [SCOPE.sCountry('country').GetName] поставляет оружие стране [SCOPE.sCountry('target_country').GetName]."
  },
+ "te_px_need_enemy_pact_tt": {
+  "en": "No enemy of the target has a [concept_defensive_pact] with us",
+  "ru": "Ни у одного врага цели нет с нами [Concept('concept_defensive_pact','оборонительного пакта')]"
+ },
+ "te_px_need_enemy_subject_tt": {
+  "en": "No enemy of the target is our subject or overlord",
+  "ru": "Ни один враг цели не является нашим зависимым государством или сюзереном"
+ },
+ "te_px_need_not_subject_tt": {
+  "en": "We are not a subject of the target",
+  "ru": "Мы не являемся зависимым государством цели"
+ },
+ "te_px_need_target_pact_tt": {
+  "en": "The target has no [concept_defensive_pact] with us",
+  "ru": "У цели нет с нами [Concept('concept_defensive_pact','оборонительного пакта')]"
+ },
+ "te_px_need_target_subject_tt": {
+  "en": "The target is not our subject or overlord",
+  "ru": "Цель не является нашим зависимым государством или сюзереном"
+ },
+ "te_px_offer_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our arms.",
+  "ru": "Страна [TARGET_COUNTRY.GetName] принимает наше оружие."
+ },
+ "te_px_offer_action_proposal_accepted_name": {
+  "en": "Arms Accepted",
+  "ru": "Оружие принято"
+ },
+ "te_px_offer_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused our arms.",
+  "ru": "Страна [TARGET_COUNTRY.GetName] отказывается от нашего оружия."
+ },
+ "te_px_offer_action_proposal_declined_name": {
+  "en": "Arms Refused",
+  "ru": "Оружие отвергнуто"
+ },
+ "te_px_offer_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers us arms and money for our war.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] предлагает нам оружие и деньги для нашей войны."
+ },
+ "te_px_offer_action_proposal_notification_effects_desc": {
+  "en": "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "ru": "Если мы согласимся, наша армия будет сражаться с модификатором «Иностранное оружие», а наша [concept_treasury|l] — каждый месяц получать деньги. Оружие и деньги будут поступать, пока идёт наша война, и мы можем отослать их обратно в любое время. Если по окончании войны мы останемся независимы от врага, наши отношения со страной [INITIATOR_COUNTRY.GetName] улучшатся, а после [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] мес. поставок мы будем иметь перед ней [concept_obligation|l]."
+ },
+ "te_px_offer_action_proposal_notification_name": {
+  "en": "Arms Offered",
+  "ru": "Нам предлагают оружие"
+ },
+ "te_px_rebels_action_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] is arming rebels in [SCOPE.sCountry('target_country').GetName].",
+  "ru": "Страна [SCOPE.sCountry('country').GetName] вооружает мятежников в стране [SCOPE.sCountry('target_country').GetName]."
+ },
  "te_rc_technology_embargo_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "ru": "Страна [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] наложила на страну [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] технологическое эмбарго."

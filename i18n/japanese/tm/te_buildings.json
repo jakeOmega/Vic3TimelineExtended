@@ -611,6 +611,14 @@
   "en": "Galician Borysław Oil Field",
   "ja": "ガリツィア・ボリスワフ油田"
  },
+ "building_garrison": {
+  "en": "Garrison",
+  "ja": "駐屯軍"
+ },
+ "building_garrison_desc": {
+  "en": "Soldiers quartered among people who do not want us there. We pay their wages and supply their weapons, food and clothes, and most of them are hired in the state itself.\\n\\nEach level holds #v 1,000#! soldiers and officers. A [concept_te_reb_garrison] makes a [concept_te_rebellion] less likely, and helps the army reach the rebels if one begins.",
+  "ja": "我々を歓迎しない人々のただ中に宿営する兵士たちです。賃金を払い、武器、食料、衣服を支給するのは我々で、その大半は州内で雇い入れます。\\n\\n1レベルあたり#v 1,000#!人の兵士と士官が所属します。[concept_te_reb_garrison]は[concept_te_rebellion]を起こりにくくし、起きた場合には軍が反乱軍に手を伸ばす助けになります。"
+ },
  "building_gavrilovic_petrinja_meatworks": {
   "en": "Gavrilović Petrinja Meatworks",
   "ja": "ガヴリロヴィッチ・ペトリニャ食肉工場"

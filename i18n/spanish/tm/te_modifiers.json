@@ -7007,6 +7007,14 @@
   "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
   "es": "Cuántos batallones de aviones puede atender la $building_air_base$ de este estado en una [concept_te_aw_campaign|l]"
  },
+ "state_te_resistance_add": {
+  "en": "[concept_te_resistance] under Occupation",
+  "es": "[concept_te_resistance] bajo ocupación"
+ },
+ "state_te_resistance_add_desc": {
+  "en": "Points added to where a state's Resistance is heading while an enemy holds it.",
+  "es": "Puntos que se suman al nivel al que tiende la Resistencia de un estado mientras un enemigo lo controla."
+ },
  "state_urban_fertility_relief_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Vivienda familiar en las ciudades[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"

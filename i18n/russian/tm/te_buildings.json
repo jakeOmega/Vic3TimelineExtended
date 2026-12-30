@@ -611,6 +611,14 @@
   "en": "Galician Borysław Oil Field",
   "ru": "Галицийское нефтяное месторождение Борислав"
  },
+ "building_garrison": {
+  "en": "Garrison",
+  "ru": "Гарнизон"
+ },
+ "building_garrison_desc": {
+  "en": "Soldiers quartered among people who do not want us there. We pay their wages and supply their weapons, food and clothes, and most of them are hired in the state itself.\\n\\nEach level holds #v 1,000#! soldiers and officers. A [concept_te_reb_garrison] makes a [concept_te_rebellion] less likely, and helps the army reach the rebels if one begins.",
+  "ru": "Солдаты, расквартированные среди людей, которые не хотят видеть нас здесь. Мы платим им жалованье и снабжаем их оружием, продовольствием и одеждой, а набирают большинство из них в самой области.\\n\\nКаждый уровень вмещает #v 1 000#! солдат и офицеров. [concept_te_reb_garrison] снижает вероятность [Concept('concept_te_rebellion','мятежа')] и помогает армии добраться до мятежников, если он всё же начнётся."
+ },
  "building_gavrilovic_petrinja_meatworks": {
   "en": "Gavrilović Petrinja Meatworks",
   "ru": "Мясокомбинат Гавриловича в Петрине"

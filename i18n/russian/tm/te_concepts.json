@@ -5219,9 +5219,13 @@
   "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
   "ru": "Долгая кампания — это то, во что подавление [Concept('concept_te_rebellion','мятежа')] обходится правительству внутри страны, от 0 до 18. Каждый пункт снижает [concept_legitimacy|l] на 1 и привлекает на 4% больше людей в движение за мир.\\n\\nОна начинается с 3, когда мы прибегаем к колоннам или охраняемым деревням, и растёт на 2 за каждый следующий год, до 12. Она на 50% выше, когда мятеж, с которым мы боремся, происходит за морем. Когда мы прекращаем, она угасает на 0,6 в месяц."
  },
+ "concept_te_reb_garrison_desc": {
+  "en": "A garrison is soldiers quartered in a state to keep it from rebelling. It is a building, $building_garrison$, and we pay for its people and supplies.\\n\\nA state needs one after it has rebelled, or after we took it in a war. A full garrison is 10 soldiers for every 1,000 [concept_te_unwilling_people] there. The need falls over twenty years to 20% of what it was. The rest lasts until fewer than 10,000 are unwilling.\\n\\nGarrisons take up the newest infantry weapons we know by themselves. Better weapons cost more to supply, and each soldier holds more people: 1.5 times as many with Squad Infantry's, twice with Armored Infantry's and four times with Robotic Soldiers'. The people are harder to hold in the same way, by the weapons their country had when we took the state, or ours when it last rebelled. So equals always need 10 soldiers for every 1,000, a far more advanced country needs fewer, and a less advanced one needs more.\\n\\nWith a full garrison, a [concept_te_rebellion] is 70% less likely. With none, it is up to 60% more likely, it starts at lower [Concept('concept_activism','Activism')], and it holds more ground from the start. A garrison in any other state also makes a [concept_te_rebellion] less likely there.",
+  "ru": "Гарнизон — это солдаты, расквартированные в области, чтобы не дать ей взбунтоваться. Это здание «$building_garrison$», и мы оплачиваем его людей и припасы.\\n\\nОн нужен области после мятежа или после того, как мы захватили её в войне. Полный гарнизон — это 10 солдат на каждые 1 000 [Concept('concept_te_unwilling_people','недовольных жителей')] там. За двадцать лет потребность снижается до 20% от прежней. Остаток сохраняется, пока недовольных не станет меньше 10 000.\\n\\nГарнизоны сами принимают на вооружение самое новое известное нам пехотное оружие. Чем лучше оружие, тем дороже снабжение и тем больше людей удерживает каждый солдат: с оружием «Пехотных отделений» — в 1,5 раза больше, «Бронепехоты» — вдвое, а «Роботов-солдат» — вчетверо. Удерживать самих людей настолько же труднее в зависимости от оружия, которым обладала их страна, когда мы захватили область, или наша, когда область в последний раз бунтовала. Поэтому равным противникам всегда нужно 10 солдат на каждые 1 000, намного более развитой стране требуется меньше, а менее развитой — больше.\\n\\nПри полном гарнизоне вероятность [Concept('concept_te_rebellion','мятежа')] ниже на 70%. Без гарнизона она выше на величину до 60%, мятеж начинается при более низком [Concept('concept_activism','активизме')] и с самого начала удерживает больше территории. Гарнизон в любой другой области тоже снижает вероятность [Concept('concept_te_rebellion','мятежа')] в ней."
+ },
  "concept_te_reb_ground_desc": {
-  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
-  "ru": "Удерживаемая территория показывает, какую часть сельской местности контролирует [concept_te_rebellion|l], от 0 до 100. Она растёт не более чем на 2,5 в месяц и падает не более чем на 1,5.\\n\\n[Concept('concept_activism','Активизм')] движения, его оружие, труднодоступная местность и помощь из-за рубежа увеличивают её. Ответ правительства уменьшает её, равно как и время после третьего года.\\n\\nМятежные области строят и производят меньше, и туда переезжает меньше людей. При 40 мятеж может перекинуться на соседнюю область. Чем больше территории удерживают мятежники, тем выше [Concept('concept_activism','активизм')] движения — вплоть до 15%.\\n\\nАрмия побеждает мятеж, длящийся год или дольше, когда удерживаемая им территория три месяца составляет 10 или меньше."
+  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5. Help from abroad slows the fall by up to 1.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
+  "ru": "Удерживаемая территория показывает, какую часть сельской местности контролирует [concept_te_rebellion|l], от 0 до 100. Она растёт не более чем на 2,5 в месяц и падает не более чем на 1,5. Помощь из-за рубежа замедляет падение на величину до 1.\\n\\n[Concept('concept_activism','Активизм')] движения, его оружие, труднодоступная местность и помощь из-за рубежа увеличивают её. Ответ правительства уменьшает её, равно как и время после третьего года.\\n\\nМятежные области строят и производят меньше, и туда переезжает меньше людей. При 40 мятеж может перекинуться на соседнюю область. Чем больше территории удерживают мятежники, тем выше [Concept('concept_activism','активизм')] движения — вплоть до 15%.\\n\\nАрмия побеждает мятеж, длящийся год или дольше, когда удерживаемая им территория три месяца составляет 10 или меньше."
  },
  "concept_te_reb_reach_desc": {
   "en": "The Army's Reach is how much of a [concept_te_rebellion]'s countryside our soldiers can hold, from 30% to 100%. Columns and Guarded Villages work in proportion to it.\\n\\nIt compares the size of our army with the number of people in all states that are in rebellion. A war elsewhere cuts it by 50%.",
@@ -5232,12 +5236,24 @@
   "ru": "Мятеж"
  },
  "concept_te_rebellion_desc": {
-  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
-  "ru": "Мятеж — это то, к чему прибегает [concept_political_movement|l], когда оно достаточно разгневано, чтобы сражаться, но ещё не настолько сильно, чтобы начать [Concept('concept_civil_war','гражданскую войну')]. Его люди берутся за оружие в сельской местности тех областей, где они живут.\\n\\nДвижение может поднять мятеж при [Concept('concept_activism','активизме')] от 65%. Если у него есть организация, достаточно 50%, но только после того, как эта организация достигла вооружённой [Concept('concept_te_pa_org_stage','стадии организации')].\\n\\nМятеж измеряется показателем «[concept_te_reb_ground]». Он длится, пока армия не разобьёт его, его люди не успокоятся или он не перерастёт в [Concept('concept_civil_war','гражданскую войну')]."
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 60% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "ru": "Мятеж — это то, к чему прибегает [concept_political_movement|l], когда оно достаточно разгневано, чтобы сражаться, но ещё не настолько сильно, чтобы начать [Concept('concept_civil_war','гражданскую войну')]. Его люди берутся за оружие в сельской местности тех областей, где они живут.\\n\\nДвижение может поднять мятеж при [Concept('concept_activism','активизме')] от 60%. Если у него есть организация, достаточно 50%, но только после того, как эта организация достигла вооружённой [Concept('concept_te_pa_org_stage','стадии организации')].\\n\\nМятеж измеряется показателем «[concept_te_reb_ground]». Он длится, пока армия не разобьёт его, его люди не успокоятся или он не перерастёт в [Concept('concept_civil_war','гражданскую войну')]."
+ },
+ "concept_te_resistance": {
+  "en": "Resistance",
+  "ru": "Сопротивление"
+ },
+ "concept_te_resistance_desc": {
+  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its posture and its military police lower it.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
+  "ru": "Сопротивление показывает, насколько упорно жители области борются с занявшим её врагом, от 0 до 100. Область считается оккупированной, когда враги удерживают её половину. Сопротивление страны — это среднее по её оккупированным областям.\\n\\nЕго повышают собственный народ оккупированной нации, горы и леса, более сильный оккупант, легитимное правительство, закон «$law_national_militia$», [concept_decree|l] «$decree_te_arm_guerrillas$» и оружие, присланное другими странами. Иностранное оружие прибывает на побережья и к границам поставщиков и расходится вглубь не более чем на 3 пункта в месяц. Его снижают живущие там соотечественники оккупанта, его позиция и военная полиция.\\n\\nСопротивление помогает оккупированной стране защищать свою землю. Оккупанту оно стоит [Concept('concept_war_support','воинственности')], припасов и боевого духа. Области, отнятой по мирному договору, нужен тем больший [concept_te_reb_garrison|l], чем упорнее она сопротивлялась. Начиная с 40 она пять лет сохраняет озлобление: платит меньше налогов, а [concept_turmoil|l] там вредят сильнее. Начиная с 60 она может взбунтоваться в течение года."
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
   "ru": "Накал показывает, насколько плохо ладят две сверхдержавы, от 0 до 100. Это два самых сильных враждующих лидера блоков государств.\\n\\nНакал меняется на 1 в месяц, стремясь к определённому уровню. Уровень начинается с 25. Он падает на 1 за каждые 3 пункта отношений между двумя сторонами и растёт на 1 за каждые 3 пункта ниже 0. Противоположные идеологии прибавляют 15. Обязательство не применять ядерное оружие отнимает 5, а договор об ограничении вооружений — 10.\\n\\nВойна между ними повышает его на 2 в месяц. Прочие их действия друг против друга повышают Накал сразу:\\n  Ядерный кризис между ними: 15\\n  Война с членом чужого блока: 10\\n  Оружие врагу друзей соперника: 8\\n  Раскрытая тайная операция: 5\\n\\nВысокий Накал даёт обеим сторонам больше рычагов влияния, более дорогие военные товары и меньше влияния. Ниже 40 они получают легитимность и быстрее теряют дурную славу. При 30 и менее между ними разрядка."
+ },
+ "concept_te_unwilling_people_desc": {
+  "en": "Unwilling people are those in a state who do not want us there. They decide how large a [concept_te_reb_garrison] it needs.\\n\\nEveryone we accept too little counts, in part: someone whose [concept_acceptance] is 0 counts whole, at 30 by half, and at 60 or more not at all. For twenty years after a state rebels, its [Concept('concept_radical', 'radicals')] count instead if there are more of them.\\n\\nThe number falls as people assimilate or convert, and when our laws accept more cultures and religions. Once fewer than 10,000 are left in a state, it no longer needs a garrison.",
+  "ru": "Недовольные жители — это те жители области, кто не хочет видеть нас здесь. От них зависит, насколько большой [concept_te_reb_garrison|l] ей нужен.\\n\\nЧастично учитываются все, кого мы принимаем слишком мало: тот, чья [concept_acceptance|l] равна 0, учитывается целиком, при 30 — наполовину, а при 60 и выше — не учитывается вовсе. В течение двадцати лет после мятежа в области вместо этого учитываются её [Concept('concept_radical', 'радикалы')], если их больше.\\n\\nЧисло сокращается по мере того, как люди ассимилируются или меняют веру и когда наши законы принимают больше культур и религий. Когда в области остаётся меньше 10 000 таких жителей, гарнизон ей больше не нужен."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -15308,8 +15324,8 @@
   "ru": "Здешние люди сражались с нами, пока мы занимали их землю. Мир отдал нам эту область, но они с этим не смирились."
  },
  "te_ins_occupation_bar_desc": {
-  "en": "The highest Resistance in any country we occupy",
-  "ru": "Наивысшее сопротивление в любой оккупируемой нами стране"
+  "en": "The average in the country that costs us most",
+  "ru": "Среднее по стране, которая обходится нам дороже всего"
  },
  "te_ins_pacification_modifier_desc": {
   "en": "We are governing occupied land as well as our own.",
@@ -15319,13 +15335,21 @@
   "en": "Fighters in the occupied land hold up the enemy's advance and guide our own armies.",
   "ru": "Бойцы на оккупированной земле задерживают продвижение врага и служат проводниками нашим армиям."
  },
+ "te_ins_relief_modifier_desc": {
+  "en": "The occupier sends money, and our government pays it out here.",
+  "ru": "Оккупант присылает деньги, а наше правительство раздаёт их здесь."
+ },
  "te_ins_resistance_bar_desc": {
-  "en": "How strongly occupied land fights the occupier",
-  "ru": "Насколько упорно оккупированная земля борется с оккупантом"
+  "en": "The average of our occupied states, by their people",
+  "ru": "Среднее по нашим оккупированным областям с учётом их населения"
  },
  "te_ins_strain_modifier_desc": {
   "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
   "ru": "На наши обозы нападают, а наши солдаты не знают покоя на занятой нами земле."
+ },
+ "te_ins_unrest_modifier_desc": {
+  "en": "People here have rifles, and they no longer pay every tax.",
+  "ru": "У здешних людей есть винтовки, и они больше не платят все налоги."
  },
  "te_io_about": {
   "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
@@ -15471,6 +15495,10 @@
   "en": "Color each of your states by the firm with the most holdings there under $te_pa_system_name$: its headquarters, its seat, a regional headquarters, each laboratory, company town and foundation. The six firms leading the most states each have a color of their own, and a state led by any other firm is gray-brown. A foreign firm's concession shows on the Concessions map.",
   "ru": "Окрашивает каждую вашу область по компании, у которой там больше всего владений в рамках «$te_pa_system_name$»: штаб-квартира (главная или региональная), каждая лаборатория, посёлок компании и фонд. Шесть компаний, лидирующих в наибольшем числе областей, получают каждая свой цвет, а область, где лидирует любая другая компания, серо-коричневая. Концессия иностранной компании показана на карте «Концессии»."
  },
+ "te_jmap_pick_garrisons_desc": {
+  "en": "Color each state that needs a [concept_te_reb_garrison] by how much of it stands: red with none of its soldiers, cream with half, blue with all of them. Below half, a rebellion is more likely. A state with a garrison it does not need is green, and every other state is pale.",
+  "ru": "Окрашивает каждую область, которой нужен [concept_te_reb_garrison|l], по тому, насколько он укомплектован: красным — без солдат, кремовым — наполовину, синим — полностью. Ниже половины вероятность мятежа выше. Область с ненужным ей гарнизоном окрашена зелёным, а все остальные — бледные."
+ },
  "te_jmap_pick_gdp_desc": {
   "en": "Color each state by its [concept_gdp], a year's output of its economy, read as the game runs.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K] to @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]",
   "ru": "Раскрасить каждую область по её [concept_gdp] — годовому выпуску её экономики, по данным в ходе игры.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: от @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K] до @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]"
@@ -15610,6 +15638,10 @@
  "te_jmap_pick_radicals_loyalists_desc": {
   "en": "Color each state by the share of its people who are [Concept('concept_loyalist', 'loyalists')] less the share who are [Concept('concept_radical', 'radicals')], read as the game runs. Radicals drive turmoil. Loyalists hold a state steady. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]",
   "ru": "Раскрасить каждую область по доле [Concept('concept_loyalist', 'лоялистов')] среди её жителей за вычетом доли [Concept('concept_radical', 'радикалов')], по данным в ходе игры. Радикалы порождают беспорядки. Лоялисты удерживают область в равновесии. Середина — нуль. Если все области по одну её сторону, цвет середины отмечает ближайшую.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: от #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#! до #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]"
+ },
+ "te_jmap_pick_rebellions_desc": {
+  "en": "Color each state in a [concept_te_rebellion] by its [concept_te_reb_ground], pale khaki to dark brown-red, on a fixed scale from 0 to 100. A state without a rebellion is pale.\\nBlue stripes mark a rebellion that another country arms openly. In your own country they mark any help from abroad.",
+  "ru": "Окрашивает каждую область, охваченную [Concept('concept_te_rebellion','мятежом')], по показателю «[concept_te_reb_ground]», от бледного хаки до тёмного буро-красного, по постоянной шкале от 0 до 100. Область без мятежа бледная.\\nСиние полосы обозначают мятеж, который другая страна открыто вооружает. В вашей собственной стране они обозначают любую помощь из-за рубежа."
  },
  "te_jmap_pick_refugees_desc": {
   "en": "Color each state by the refugees it took in from abroad less those who fled abroad from it, per 1,000 people at its last yearly census. Hunger, war and unrest drive people out. The midpoint is as many arriving as leaving.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_lo')|1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_hi')|1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_refugees_colors', 'te_jmap_color_in_force_mid' )]",
@@ -16716,8 +16748,8 @@
   "ru": "Страна [INITIATOR_COUNTRY.GetName] поставляет оружие и деньги стране [TARGET_COUNTRY.GetName] для её войны."
  },
  "te_px_arms_action_desc": {
-  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. Everyone can see who is sending them. A country can arm only one other country at a time.",
-  "ru": "Вооружить воюющую страну, не вступая в войну. Пока идёт война, армия получателя сражается с модификатором «Иностранное оружие», а его [concept_treasury|l] каждый месяц получает деньги из нашей. Всем видно, кто поставляет. Страна может вооружать только одну другую страну одновременно."
+  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ru": "Вооружить воюющую страну, не вступая в войну. Пока идёт война, армия получателя сражается с модификатором «Иностранное оружие», а его [concept_treasury|l] каждый месяц получает деньги из нашей. Если страна оккупирована, оружие также повышает её [concept_te_resistance|l]. Всем видно, кто поставляет. Страна может вооружать только одну другую страну или [concept_te_rebellion|l] одновременно."
  },
  "te_px_arms_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] sends arms to [TARGET_COUNTRY.GetName]",
@@ -16738,6 +16770,54 @@
  "te_px_foreign_arms_modifier_desc": {
   "en": "Countries outside our war are sending us weapons, ammunition and instructors.",
   "ru": "Страны, не участвующие в нашей войне, присылают нам оружие, боеприпасы и инструкторов."
+ },
+ "te_px_offer_action_desc": {
+  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ru": "Предложить вооружить воюющую страну, не вступая в войну. Если она согласится, пока идёт война, её армия будет сражаться с модификатором «Иностранное оружие», а её [concept_treasury|l] — каждый месяц получать деньги из нашей. Если страна оккупирована, оружие также повышает её [concept_te_resistance|l]. Всем видно, кто поставляет. Страна может вооружать только одну другую страну или [concept_te_rebellion|l] одновременно."
+ },
+ "te_px_offer_action_effect_desc_first": {
+  "en": "We offer arms to [TARGET_COUNTRY.GetName]",
+  "ru": "Мы предлагаем оружие стране [TARGET_COUNTRY.GetName]"
+ },
+ "te_px_offer_action_effect_desc_global": {
+  "en": "Offers arms to a country at war",
+  "ru": "Предлагает оружие воюющей стране"
+ },
+ "te_px_offer_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] offers arms to [TARGET_COUNTRY.GetName]",
+  "ru": "Страна [COUNTRY.GetName] предлагает оружие стране [TARGET_COUNTRY.GetName]"
+ },
+ "te_px_rebels_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in our country.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] больше не вооружает мятежников в нашей стране."
+ },
+ "te_px_rebels_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in our country.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] присылает оружие и деньги мятежникам в нашей стране."
+ },
+ "te_px_rebels_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in [TARGET_COUNTRY.GetName].",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] больше не вооружает мятежников в стране [TARGET_COUNTRY.GetName]."
+ },
+ "te_px_rebels_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in [TARGET_COUNTRY.GetName].",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] присылает оружие и деньги мятежникам в стране [TARGET_COUNTRY.GetName]."
+ },
+ "te_px_rebels_action_desc": {
+  "en": "Arm a [concept_te_rebellion] in another country. If the country has two, the arms go to the one that holds more ground. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ru": "Вооружить [concept_te_rebellion|l] в другой стране. Если мятежей в стране два, оружие достаётся тому, что удерживает больше территории. Всем видно, кто поставляет. Страна может вооружать только одну другую страну или [concept_te_rebellion|l] одновременно."
+ },
+ "te_px_rebels_action_effect_desc_first": {
+  "en": "[COUNTRY.GetAdjectiveNoFlag] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "ru": "[COUNTRY.GetAdjectiveNoFlag] военный экспорт идёт мятежникам в стране [TARGET_COUNTRY.GetName]"
+ },
+ "te_px_rebels_action_effect_desc_global": {
+  "en": "Arms rebels in another country",
+  "ru": "Вооружает мятежников в другой стране"
+ },
+ "te_px_rebels_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "ru": "Страна [COUNTRY.GetName] вооружает мятежников в стране [TARGET_COUNTRY.GetName]"
  },
  "te_px_yielded_modifier_desc": {
   "en": "We stopped arming a country at war because its enemy told us to.",
@@ -17374,6 +17454,22 @@
  "te_status_of_forces_effects_desc": {
   "en": "• The same as $military_access$, for less than half the [concept_influence].\\n• Only between two members of a defense organization. It ends if either leaves.",
   "ru": "• То же, что и «$military_access$», за менее чем половину [Concept('concept_influence','влияния')].\\n• Только между двумя участниками оборонной организации. Прекращается, если любой из них выходит."
+ },
+ "te_support_for_entry": {
+  "en": "Support for Entry",
+  "ru": "Поддержка вступления"
+ },
+ "te_support_for_entry_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will vote for the entry of [TARGET_COUNTRY.GetNameNoFormatting] into its organizations",
+  "ru": "Страна [SOURCE_COUNTRY.GetNameNoFormatting] будет голосовать за вступление страны [TARGET_COUNTRY.GetNameNoFormatting] в свои организации"
+ },
+ "te_support_for_entry_desc": {
+  "en": "A promise to back a country that wants to join an international organization. A member can sell its support or give it to a friend, and the votes needed to get in can be gathered before the country asks.",
+  "ru": "Обещание поддержать страну, желающую вступить в международную организацию. Член организации может продать свою поддержку или подарить её другу, а нужные для вступления голоса можно собрать ещё до того, как страна подаст просьбу."
+ },
+ "te_support_for_entry_effects_desc": {
+  "en": "• $te_support_for_entry_tt$\\n• Improves relations over time (at most +20).\\n• Ends once the target country sits in every organization where the source country could vote for it, or if the two go to war.",
+  "ru": "• $te_support_for_entry_tt$\\n• Со временем улучшает отношения (не более чем на +20).\\n• Прекращается, когда целевая страна состоит во всех организациях, где страна-источник могла за неё голосовать, или если обе страны начинают воевать."
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",
