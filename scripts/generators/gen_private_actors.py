@@ -6712,6 +6712,7 @@ def render_custom_loc(plan: Plan) -> str:
     parts.append(render_org_demand(plan)[2])
     parts.append(render_pv_custom_loc(plan))
     parts.append(render_pje_custom_loc())
+    parts.append(render_pje_due_custom_loc())
     return "\n".join(parts)
 
 
@@ -6739,6 +6740,37 @@ def render_pje_custom_loc() -> str:
                           f"\t\tlocalization_key = {prefix}{key}", "\t}"]
             lines += ["\ttext = {", "\t\tlocalization_key = te_pa_empty", "\t}", "}"]
             out.append(_block(lines))
+    return "\n".join(out)
+
+
+# When a pledge falls due, as a month and a year (te_pa_pledge_due_values.txt). The month is a container each for a slot's
+# journal entry and for the three pledge lines of the pages; the entry's whole line is one more a slot, empty with no
+# deadline to show (a pledge waiting on a war, or one whose end is marked). Vanilla's month names, but for May: a country
+# tag's name (Maya) has taken the key MAY.
+MONTH_KEYS = ("JANUARY", "FEBRUARY", "MARCH", "APRIL", "te_month_may", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER",
+              "NOVEMBER", "DECEMBER")
+PLEDGE_DUE_ROWS = (("te_pa_r_pl_due", "its firm's pledge of a law or a tariff"),
+                   ("te_pa_r_rp_due", "its firm's pledge of investment rights"),
+                   ("te_pa_r_opl_due", "its organization's pledge"))
+
+
+def render_pje_due_custom_loc() -> str:
+    def month(value: str, scope: str, what: str) -> str:
+        lines = [f"# The month {what} falls due ({value}_m, January 0).", f"{value}_month = {{", f"\ttype = {scope}",
+                 "\trandom_valid = no"]
+        for i, key in enumerate(MONTH_KEYS):
+            lines += ["\ttext = {", f"\t\ttrigger = {{ {value}_m = {i} }}", f"\t\tlocalization_key = {key}", "\t}"]
+        return _block(lines + ["\ttext = {", "\t\tlocalization_key = te_pa_empty", "\t}", "}"])
+
+    out = [month(value, "container", f"a row: {what}") for value, what in PLEDGE_DUE_ROWS]
+    for n in range(1, cfg.PLEDGE_JE_SLOTS + 1):
+        out.append(month(f"te_pa_pje_due_{n}", "country", f"the pledge of the journal entry in slot {n}"))
+        out.append(_block([f"# The pledge journal entry in slot {n}: its deadline's line, empty while no clock runs.",
+                           f"te_pa_pje_due_line_{n} = {{", "\ttype = country", "\trandom_valid = no", "\ttext = {",
+                           "\t\ttrigger = {", f"\t\t\tte_pa_pje_due_{n} >= 1",
+                           f"\t\t\tNOT = {{ var:te_pa_pje_phase_{n} ?= 3 }}", "\t\t}",
+                           f"\t\tlocalization_key = te_pa_pje_due_line_{n}", "\t}",
+                           "\ttext = {", "\t\tlocalization_key = te_pa_empty", "\t}", "}"]))
     return "\n".join(out)
 
 

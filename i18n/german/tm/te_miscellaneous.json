@@ -58480,8 +58480,8 @@
   "de": "#b Sparkurs#!\\nDas Ziel des Unternehmens ist Überleben, daher hört es auf, für das zu zahlen, ohne das es auskommen kann. Es gibt jedes Quartal eine Beteiligung auf, in dieser Reihenfolge: Presse, Stiftung, Labor, dann die schwächste [Concept('concept_te_pa_concession','Konzession')]. Jede Beteiligung verfällt unbezahlt in ihrem eigenen Tempo. Das Unternehmen zahlt wieder dafür, sobald Überleben nicht mehr sein Ziel ist oder sobald ein Hilfsprogramm es ihm erlaubt."
  },
  "te_pa_det_rights_pledge": {
-  "en": "The government's pledge: a legal basis in [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] for [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] within #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! months[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reach')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]",
-  "de": "Die Zusage der Regierung: eine Rechtsgrundlage [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetAltName('IN')] für [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] binnen #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! Monaten[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reichweite')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]"
+  "en": "The government's pledge: a legal basis in [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] for [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] by #v [ScriptContainer.GetCustom('te_pa_r_rp_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_rp_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! months left)[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reach')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]",
+  "de": "Die Zusage der Regierung: eine Rechtsgrundlage [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetAltName('IN')] für [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] bis #v [ScriptContainer.GetCustom('te_pa_r_rp_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_rp_due_y')|0]#! (noch #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! Monate)[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reichweite')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]"
  },
  "te_pa_det_score_head": {
   "en": "Score",
@@ -64896,8 +64896,8 @@
   "de": "Wir werden für den Anschlag einer Organisation auf Zivilisten verantwortlich gemacht, auf den wir nicht reagiert haben."
  },
  "te_pa_org_pl_page": {
-  "en": "Pledged: [ScriptContainer.GetCustom('te_pa_od_law_rpl')] in force within #v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! months",
-  "de": "Zugesagt: [ScriptContainer.GetCustom('te_pa_od_law_rpl')] in Kraft innerhalb von #v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! Monaten"
+  "en": "Pledged: [ScriptContainer.GetCustom('te_pa_od_law_rpl')] in force by #v [ScriptContainer.GetCustom('te_pa_r_opl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_opl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! months left)",
+  "de": "Zugesagt: [ScriptContainer.GetCustom('te_pa_od_law_rpl')] in Kraft bis #v [ScriptContainer.GetCustom('te_pa_r_opl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_opl_due_y')|0]#! (noch #v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! Monate)"
  },
  "te_pa_org_pl_page_tt": {
   "en": "#b The government's pledge#!\\nThe government has pledged that this law will be in force by the deadline. Nothing enacts it: the law must be passed as any other. If the government keeps the pledge, the organization's Favor rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_kept_fv')|0]#!. If the government breaks it, the organization's Favor falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_broke_fv')|0]#! and its Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_broke_griev')|0]#!.",
@@ -70556,24 +70556,24 @@
   "de": "#b Eine Petition#!\\nDas Unternehmen hat bei der Regierung eine Petition eingereicht und wartet auf ihre Antwort. Das Petitionsfeld unter der Übersicht nennt, worum es bittet, und auf dem Reiter des Spielers beantworten die dortigen Schaltflächen sie."
  },
  "te_pa_row_pledge_law": {
-  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] in force within #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months",
-  "de": "Zusage der Regierung: [ScriptContainer.GetCustom('te_pa_row_pl_law')] innerhalb von #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! Monaten in Kraft"
+  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] in force by #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "de": "Zusage der Regierung: [ScriptContainer.GetCustom('te_pa_row_pl_law')] bis #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! in Kraft (noch #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! Monate)"
  },
  "te_pa_row_pledge_law_begun": {
   "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] is being enacted, and the firm speeds it at no cost",
   "de": "Zusage der Regierung: [ScriptContainer.GetCustom('te_pa_row_pl_law')] wird verabschiedet, und das Unternehmen beschleunigt dies kostenlos"
  },
  "te_pa_row_pledge_lower": {
-  "en": "The government's pledge: the import tariff on [ScriptContainer.GetCustom('te_pa_row_pl_good')] no higher than [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] for #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! more months",
-  "de": "Zusage der Regierung: Der Einfuhrzoll auf [ScriptContainer.GetCustom('te_pa_row_pl_good')] liegt für weitere #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! Monate nicht höher als [ScriptContainer.GetCustom('te_pa_row_pl_level_name')]"
+  "en": "The government's pledge: the import tariff on [ScriptContainer.GetCustom('te_pa_row_pl_good')] no higher than [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] until #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "de": "Zusage der Regierung: Der Einfuhrzoll auf [ScriptContainer.GetCustom('te_pa_row_pl_good')] liegt bis #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (noch #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! Monate) nicht höher als [ScriptContainer.GetCustom('te_pa_row_pl_level_name')]"
  },
  "te_pa_row_pledge_none": {
   "en": "No pledge from the government",
   "de": "Keine Zusage der Regierung"
  },
  "te_pa_row_pledge_raise": {
-  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] on imports of [ScriptContainer.GetCustom('te_pa_row_pl_good')] for #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! more months",
-  "de": "Zusage der Regierung: [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] auf Einfuhren von [ScriptContainer.GetCustom('te_pa_row_pl_good')] für weitere #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! Monate"
+  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] on imports of [ScriptContainer.GetCustom('te_pa_row_pl_good')] until #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "de": "Zusage der Regierung: [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] auf Einfuhren von [ScriptContainer.GetCustom('te_pa_row_pl_good')] bis #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (noch #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! Monate)"
  },
  "te_pa_row_pledge_tt": {
   "en": "#b A [Concept('concept_te_pa_pledge','Pledge')]#!\\nThe government took up this firm's [Concept('concept_te_pa_petition','petition')]. A pledged law must be being enacted or in force by the deadline, and while it is enacted the firm speeds it once a year at no cost. A pledged tariff must stay where it was set for five years. A pledge broken counts as a refusal: the firm's [Concept('concept_te_pa_grievance','Grievance')] rises by #v 1#! and it loses #v [ScriptContainer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! [Concept('concept_te_pa_connections','Connections')].",
@@ -79838,5 +79838,29 @@
  "youth_mental_health_funding_modifier": {
   "en": "Youth Mental Health Funding",
   "de": "Förderung der psychischen Gesundheit von Jugendlichen"
+ },
+ "te_pa_pje_due_line_1": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!"
+ },
+ "te_pa_pje_due_line_2": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!"
+ },
+ "te_pa_pje_due_line_3": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!"
+ },
+ "te_pa_pje_due_line_4": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!"
+ },
+ "te_pa_pje_due_line_5": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!"
+ },
+ "te_pa_pje_due_line_6": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!"
  }
 }
