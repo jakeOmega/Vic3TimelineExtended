@@ -218,3 +218,19 @@ te_io_events.6 = {
 
 	immediate = { te_io_call_again = yes }
 }
+
+# A month of the country's Standing with Rome: ROOT must be the country (te_io_apply).
+te_io_events.7 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_ch_country_month = yes }
+}
+
+# A button on the Church's page was pressed: the modifiers alone, without a month's step.
+te_io_events.8 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_ch_refresh = yes }
+}

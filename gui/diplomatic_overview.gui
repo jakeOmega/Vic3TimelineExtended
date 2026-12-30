@@ -303,6 +303,7 @@ types diplomatic_panel
 						text = "te_io_title"
 						tooltip = "te_io_open_tt"
 						size = { @panel_width 40 }
+						onclick = "[GetScriptedGui('te_io_open_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetVariableSystem.Set('te_popup', 'organizations')]"
 					}
 				}
