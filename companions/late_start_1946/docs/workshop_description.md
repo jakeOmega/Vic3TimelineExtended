@@ -2,8 +2,8 @@
 
 No page exists yet. This is a draft for one, for the owner to change. The owner wants it out as an alpha or beta, "flagged as not
 polished yet", ideally together with the main mod's next release (December 29, 2026). The draft says alpha, because hardly anybody
-has played it by hand and nothing after February 1961 is tested. For a beta, change the word in the title, the first line and the
-heading "What to expect from an alpha".
+has played it by hand and nothing after February 1961 is tested. For a beta, change the word in the title (step 2), the first line and
+the heading "What to expect from an alpha", and in the opening of the player guide.
 
 - **Title:** Vic3TimelineExtended - 1946 Start (Alpha)
 - **Tag:** Historical
@@ -11,8 +11,8 @@ heading "What to expect from an alpha".
 Before the first upload:
 
 1. Release the main mod first, from a commit that holds this start. Version 1.8.0 doesn't, so the page can't go up against it.
-2. In `.metadata/metadata.json`, change "(test)" in the name to "(Alpha)" and "Early test build" in the short description, and set the
-   version. The player guide's "Switching it on" gives the mod's name and says it isn't on the Workshop: change both.
+2. The name and version are in `.metadata/metadata.json`, and the guide's "Switching it on" gives the name too. If the title changes,
+   change all three (`test_late_start_build.py` compares them). An update raises the version.
 3. Read "Known problems" below against `docs/testing/late-start-1946-playtest.md`, and "Rough edges" in the player guide with it.
 4. Write both mod folders from the tagged commit with `./scripts/deploy.sh --apply --release`. The 1946 start goes to
    `Vic3TimelineExtended_1946Start`, with `thumbnail.png` (the main mod's picture with a ribbon) and every language.
@@ -24,7 +24,7 @@ Before the first upload:
 
 From then on, upload both mods together, always from one commit: a main mod newer than the 1946 start may not match it.
 
-Steam takes up to 8,000 characters. This has about 4,000.
+Steam takes up to 8,000 characters. This has about 4,200. `test_late_start_build.py` checks the length, the tags and the game version.
 
 ```bbcode
 [b]EARLY ALPHA. It runs, but it is not polished yet. Expect rough edges, and please report them.[/b]
@@ -41,6 +41,7 @@ This is a companion to Vic3TimelineExtended. Enable both and a new campaign open
 [*]Governments, laws, technology, leaders, armies, fleets and treaties for about a hundred countries, and the parties of the time in more than seventy
 [*]People, farms and industry sized from historical figures, with war damage, debts, inflation and price controls
 [*]The United States with the only atomic bombs, and a Soviet program under way
+[*]Air wings ready in thirteen countries, and rebellions in Ukraine, Lithuania and Poland from February 1946
 [/list]
 
 [h1]The first ten years[/h1]
@@ -55,6 +56,7 @@ More than thirty-five test games have run without a crash, but the game's AI pla
 [*]Luxembourg and Iceland become far too poor within a few years, and Sweden, Denmark and Finland fall behind the rest of Western Europe
 [*]West Germany and Italy often grow too rich
 [*]Hardly anybody is out of work after 1948, even where many people were
+[*]The air war and the rebellions are new here and have been played only to June 1947. The rebellions may end too early
 [*]Population and industry are estimates in parts of Africa, Vietnam and Manchuria
 [/list]
 Balance and events will change. Changes to the starting setup only show in a new campaign.
@@ -64,7 +66,7 @@ Balance and events will change. Changes to the starting setup only show in a new
 [*]Load it [b]after[/b] Vic3TimelineExtended. If the setup screen says 1836, the order is wrong.
 [*]Keep both mods up to date together. They are made to match.
 [*]Start a new campaign. Don't add this mod to one under way, or remove it from one.
-[*]It replaces the whole starting setup, so it won't work with other mods that change the start date, the starting countries or their populations and buildings.
+[*]It replaces the whole starting setup, so don't enable it with the 2026 start or with other mods that change the start date, the starting countries or their populations and buildings.
 [*]NATO and the other power blocs need the Sphere of Influence expansion.
 [*]In English, and machine-translated into German, Spanish, Russian, Simplified Chinese, Japanese and Korean. Other languages show English.
 [/list]
