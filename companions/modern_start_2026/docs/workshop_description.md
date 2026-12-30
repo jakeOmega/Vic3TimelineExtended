@@ -1,6 +1,7 @@
 # Workshop page of the 2026 start
 
-No page exists yet. This is a draft for one, for the owner to change. Its title and layout follow the 1946 start's page
+The page exists since December 30, 2026: https://steamcommunity.com/sharedfiles/filedetails/?id=3866695317. This is its text, with the owner's
+edits of that day. Its title and layout follow the 1946 start's page
 (`companions/late_start_1946/docs/workshop_description.md`), so change both together. For a beta, change the word in the title (step 2),
 the first line and the heading "What to expect from an alpha", and in the opening of the player guide.
 
@@ -46,7 +47,7 @@ This is a companion to Vic3TimelineExtended. Enable both and a new campaign open
 [h1]The first year[/h1]
 Fifteen countries open with a briefing on where they stand: the United States, China, India, Russia, Ukraine, Germany, France, Britain, Japan, South Korea, Taiwan, Brazil, Iran, Israel and Nigeria. Six stories pick up from that day, such as Venezuela's claim on Guyana, the dam on the Nile and the return to the Moon.
 
-The setup follows the real world and the play is free. After those stories the main mod's systems carry the game: the United Nations, climate change, nuclear weapons, banking, the space race and the rest.
+The setup is historical but afterward is dynamic. After those stories the main mod's systems carry the game: the United Nations, climate change, nuclear weapons, banking, the space race and the rest.
 
 [h1]What to expect from an alpha[/h1]
 The longest test games ran to April 2027 without a crash, but the game's AI played them. Later years are untested from this start. Known problems:
@@ -75,5 +76,5 @@ The [url=https://github.com/jakeOmega/Vic3TimelineExtended/blob/1.9.0/companions
 [h1]Feedback and AI-generated content[/h1]
 Report bugs here or on the [url=https://github.com/jakeOmega/Vic3TimelineExtended/issues]issue tracker[/url]. Say that you played the 2026 start, which country, and the date in the game. A save or [i]error.log[/i] and [i]debug.log[/i] help a lot. If you know a country well and something is wrong on day one, a source is very welcome.
 
-This mod was made with a lot of help from AI, including its event text and much of the research. Its event pictures come from the main mod, and some of those are AI-generated.
+This mod was made with help from AI, including its event text and research. Its event pictures come from the main mod, and some of those are AI-generated.
 ```
