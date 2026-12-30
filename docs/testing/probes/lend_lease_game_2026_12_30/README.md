@@ -45,3 +45,9 @@ small arms, and the pact stood. Two causes fit, and the log can't tell them apar
 the client list, empty until Brazil was added, was read before it existed. Both are changed since, and every end now logs its reason
 (`TE_SH ended`). Not run in game since. The diplomacy panel listed the treaties; their text was not read. Memory peaked at 50.9 GB: make the
 variant smaller before another run on the laptop.
+
+## Next run: the fix alone, about 20 minutes
+
+First have the laptop's installed mod brought to 1.9.0 or a later `main` (a deploy there needs the owner's yes), so that the variant holds only this
+branch's files. Then steps 1 and 2, one try at step 3 (the agreement's text), and step 6. Wanted in step 6: the agreement and Spain's shipments gone,
+Brazil's 10 small arms still there. If they aren't, the `TE_SH ended` line says why.
