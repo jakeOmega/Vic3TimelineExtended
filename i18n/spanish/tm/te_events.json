@@ -5448,8 +5448,8 @@
   "es": "Diles que envíen su ejército."
  },
  "decolonization_events.406.c_slots_tt": {
-  "en": "[SCOPE.sCountry('decol_iw_subject').GetName] is fighting fewer than three wars of independence",
-  "es": "[SCOPE.sCountry('decol_iw_subject').GetName] libra menos de tres guerras de independencia"
+  "en": "[SCOPE.sCountry('decol_iw_subject').GetName] is fighting fewer than three wars of independence, the most it can fight at once",
+  "es": "[SCOPE.sCountry('decol_iw_subject').GetName] libra menos de tres guerras de independencia, el máximo que puede librar a la vez"
  },
  "decolonization_events.406.c_tt": {
   "en": "[SCOPE.sCountry('decol_iw_subject').GetName] fights. The rebels form a nation with the territory, and some three weeks later [SCOPE.sCountry('decol_iw_subject').GetName] is at war to take it back. Each month of the war drains [SCOPE.sCountry('decol_iw_subject').GetName]'s [concept_colonial_stability].",
@@ -5740,24 +5740,24 @@
   "es": "Bajo $law_neocolonialism$ se marcha en términos que mantienen allí a nuestras empresas y nuestros mercados. Cuesta #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! de [concept_authority|l], que se alivian a lo largo de un año."
  },
  "decolonization_events.70.b_tt": {
-  "en": "Its declared government is our partner at the table: the new nation starts on friendlier terms with us, and the empire steadies for longer. It costs #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! [concept_authority], easing over a year.",
-  "es": "Su gobierno proclamado es nuestro socio en la mesa: la nueva nación comienza en términos más amistosos con nosotros, y el imperio se estabiliza por más tiempo. Cuesta #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! de [concept_authority|l], que se alivian a lo largo de un año."
+  "en": "Its declared government is our partner at the table: the new nation starts on friendlier terms with us. It costs #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! [concept_authority], easing over a year.",
+  "es": "Su gobierno proclamado es nuestro socio en la mesa: la nueva nación comienza en términos más amistosos con nosotros. Cuesta #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! de [concept_authority|l], que se alivian a lo largo de un año."
  },
  "decolonization_events.70.c": {
   "en": "This is our soil. Send the army.",
   "es": "Esta es nuestra tierra. Enviemos al ejército."
  },
+ "decolonization_events.70.c_collapse_tt": {
+  "en": "While our empire is collapsing, the war also makes it likelier that more territories leave.",
+  "es": "Mientras nuestro imperio se derrumba, la guerra también hace más probable que se marchen más territorios."
+ },
  "decolonization_events.70.c_slots_tt": {
-  "en": "We are fighting fewer than three wars of independence",
-  "es": "Libramos menos de tres guerras de independencia"
+  "en": "We are fighting fewer than three wars of independence, the most we can fight at once. Once one ends, we can fight for the next territory to declare",
+  "es": "Libramos menos de tres guerras de independencia, el máximo que podemos librar a la vez. Cuando termine una, podremos combatir por el siguiente territorio que se declare"
  },
  "decolonization_events.70.c_tt": {
   "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. The next day they open a [concept_diplomatic_play] against us, and some three weeks later we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
   "es": "#header Una guerra de independencia#!\\nLos rebeldes se constituyen en nación, con el territorio y todos los estados vecinos nuestros donde su pueblo está en casa. Al día siguiente abren una [concept_diplomatic_play|l] contra nosotros, y unas tres semanas después estamos en guerra para recuperarlo. Ocupar su tierra no pone fin a la guerra: deben capitular, o una paz los deja libres. Cada mes desgasta la [concept_colonial_stability|l], nuestra [concept_legitimacy|l] cae cuanto más dura, y las grandes potencias toman partido. Si ganamos, el territorio vuelve a ser nuestro y queda en calma durante diez años. Si perdemos, se marcha en las peores condiciones."
- },
- "decolonization_events.70.c_wave_tt": {
-  "en": "Our empire has just collapsed: we cannot hold its territories by force",
-  "es": "Nuestro imperio acaba de derrumbarse: no podemos mantener sus territorios por la fuerza"
  },
  "decolonization_events.70.d": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
@@ -5874,6 +5874,14 @@
  "decolonization_events.74.f": {
   "en": "\\\"Your government condemned colonial rule before the whole world,\\\" the envoy from [SCOPE.sCountry('decol_iw_gp_rebels').GetName] told the officer of our foreign service who received him. \\\"We have come to ask for what follows from that. Our fighters have one rifle for every three of them, and they take the rest from the dead.\\\"\\n\\n\\\"A condemnation costs us a cooler welcome in [SCOPE.sCountry('decol_iw_gp_metropole').GetName]'s capital. Rifles cost us a quarrel with them that our traders will pay for, and perhaps a war if a shipment is caught. I am not refusing you. I am telling you what the government will be weighing tonight.\\\"\\n\\n\\\"Then tell the government this as well. Every month without arms, we lose villages we will have to take back later, at a higher price in lives.\\\"\\n\\n\\\"The government meets after dark. Wait at your residence, and I will bring you its answer myself.\\\"",
   "es": "«Su gobierno condenó el dominio colonial ante el mundo entero —dijo el enviado de [SCOPE.sCountry('decol_iw_gp_rebels').GetName] al oficial de nuestro servicio exterior que lo recibió—. Hemos venido a pedir lo que se sigue de eso. Nuestros combatientes tienen un fusil por cada tres hombres, y el resto se lo quitan a los muertos.»\\n\\n«Una condena nos cuesta una acogida más fría en la capital de [SCOPE.sCountry('decol_iw_gp_metropole').GetName]. Los fusiles nos costarían una disputa con ellos que pagarán nuestros comerciantes, y quizá una guerra si se intercepta un envío. No les estoy diciendo que no. Les digo lo que el gobierno sopesará esta noche.»\\n\\n«Entonces dígale también esto al gobierno. Cada mes sin armas perdemos aldeas que luego tendremos que recuperar, a un precio más alto en vidas.»\\n\\n«El gobierno se reúne al anochecer. Espere en su residencia y yo mismo le traeré la respuesta.»"
+ },
+ "decolonization_events.74.f_arms_tt": {
+  "en": "#header $te_px_arms_action$#!\\nWith ours, their Foreign Arms give #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! offense and defense, up from #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. Arms count by the sender's [concept_gdp] against [SCOPE.sCountry('decol_iw_gp_metropole').GetName]'s, up to ×4, and half where supplies can't reach. Ours count #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. We can stop at any time.",
+  "es": "#header $te_px_arms_action$#!\\nCon las nuestras, sus Armas extranjeras dan #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! de ataque y defensa, frente a #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. Las armas cuentan según el [concept_gdp|l] de quien las envía frente al de [SCOPE.sCountry('decol_iw_gp_metropole').GetName], hasta ×4, y la mitad donde los suministros no pueden llegar. Las nuestras cuentan #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Podemos parar en cualquier momento."
+ },
+ "decolonization_events.74.f_turn_tt": {
+  "en": "If the rebels win and their politics later turn against ours, they may one day turn against us.",
+  "es": "Si los rebeldes vencen y su política se vuelve más tarde contra la nuestra, algún día pueden volverse contra nosotros."
  },
  "decolonization_events.74.t": {
   "en": "War in [SCOPE.sState('decol_iw_note_state').GetName]",
@@ -16996,8 +17004,8 @@
   "es": "[SCOPE.sCountry('attacking_country').GetName] ha lanzado un [concept_nuclear_strike|l] táctico sobre [SCOPE.sState('target_state').GetName]."
  },
  "nuclear_weapon_events.5.d_installations": {
-  "en": "A tactical [concept_nuclear_strike] has been launched on [SCOPE.sState('target_state').GetName] by [SCOPE.sCountry('attacking_country').GetName]! The blast destroyed #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#! levels of our naval fortifications and military bases there.",
-  "es": "¡[SCOPE.sCountry('attacking_country').GetName] ha lanzado un [concept_nuclear_strike|l] táctico sobre [SCOPE.sState('target_state').GetName]! La explosión destruyó #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#! niveles de nuestras fortificaciones navales y bases militares en la zona."
+  "en": "A tactical [concept_nuclear_strike] has been launched on [SCOPE.sState('target_state').GetName] by [SCOPE.sCountry('attacking_country').GetName]! The blast destroyed #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#! levels of our military installations there.",
+  "es": "¡[SCOPE.sCountry('attacking_country').GetName] ha lanzado un [concept_nuclear_strike|l] táctico sobre [SCOPE.sState('target_state').GetName]! La explosión destruyó #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#! niveles de nuestras instalaciones militares en la zona."
  },
  "nuclear_weapon_events.5.f": {
   "en": "The first medical team reached the army's positions in [SCOPE.sState('target_state').GetName] before the fires were out. Nearest the blast nothing was standing. Further out, soldiers sat along the road with their hands wrapped in whatever cloth they had, and townspeople were coming up the same road from the other side. The team's officer set up her tables where two roads met at the edge of the [concept_devastation]. \\\"Burns here, the sick over there, and the dead along the wall,\\\" she told the orderlies, and they began. By evening the count stood at #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_killed_population').GetValue]#!, soldiers and townspeople together, and she had sent back for more stretchers.",
@@ -23616,16 +23624,16 @@
   "es": "Que vuelvan nuestros propios bombarderos."
  },
  "te_aw.1.b_tt": {
-  "en": "Our raids stop, and all our aircraft move to $TE_AW_HOME_BUTTON$",
-  "es": "Nuestras incursiones cesan, y todos nuestros aviones pasan a $TE_AW_HOME_BUTTON$"
+  "en": "Our raids stop, and our bombers begin to retrain as interceptors",
+  "es": "Nuestras incursiones cesan, y nuestros bombarderos empiezan a reconvertirse en interceptores"
  },
  "te_aw.1.c": {
   "en": "Ask the people to carry on.",
   "es": "Pidamos al pueblo que siga adelante."
  },
  "te_aw.1.d": {
-  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. Some of our own aircraft and guns answered, too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
-  "es": "Los bombarderos de [SCOPE.sCountry('te_aw_a').GetName] han pasado por encima de nuestros ejércitos y han golpeado muy por detrás de ellos. Algunos de nuestros aviones y cañones respondieron, demasiado tarde para detener la incursión. Vendrán más, y la gente pregunta al gobierno adónde debe ir cuando suenen las sirenas."
+  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. The alarm was given too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
+  "es": "Los bombarderos de [SCOPE.sCountry('te_aw_a').GetName] han pasado por encima de nuestros ejércitos y han golpeado muy por detrás de ellos. La alarma se dio demasiado tarde para detener la incursión. Vendrán más, y la gente pregunta al gobierno adónde debe ir cuando suenen las sirenas."
  },
  "te_aw.1.f": {
   "en": "The warden's report ran to four pages. It listed the streets that were closed, the wells that were safe, and the school where families could sleep until something better was found. At the bottom, under Remarks, the warden had written that the sirens began after the first bombs fell. Nobody had told the man who worked them that the telephone line ran past the rail yard. A bicycle has been requested, with a boy to ride it, and a second line that goes the long way round.",
@@ -29320,16 +29328,16 @@
   "es": "Dar las gracias a [SCOPE.sCharacter('te_lum_c').GetLastName] y declinar."
  },
  "te_lum_stand_events.8.d": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the explorer, has asked us to pay for another expedition. The route is drawn and the crew have been asked. The newspapers still know the name, but it has been some years since they printed it on the front page.",
-  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName], explorador, nos ha pedido que paguemos otra expedición. La ruta está trazada y ya se ha consultado a la tripulación. Los periódicos aún reconocen el nombre, pero hace ya unos años que no lo publican en portada."
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the explorer, has asked us to pay for another expedition. The route is drawn and the crew have been asked. The newspapers still know the name, but it has been some years since they printed it on the front page. Another success would bring the country more [concept_prestige].",
+  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName], explorador, nos ha pedido que paguemos otra expedición. La ruta está trazada y ya se ha consultado a la tripulación. Los periódicos aún reconocen el nombre, pero hace ya unos años que no lo publican en portada. Otro éxito daría al país más [concept_prestige|l]."
  },
  "te_lum_stand_events.8.d_fly": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the aviator, has asked us to pay for a new machine and a record attempt in it. The route is drawn and two mechanics have been hired on credit. The newspapers still know the name, but it has been some years since they printed it on the front page.",
-  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName], aviador, nos ha pedido que paguemos un aparato nuevo y un intento de récord con él. La ruta está trazada y se han contratado dos mecánicos a crédito. Los periódicos aún reconocen el nombre, pero hace ya unos años que no lo publican en portada."
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the aviator, has asked us to pay for a new machine and a record attempt in it. The route is drawn and two mechanics have been hired on credit. The newspapers still know the name, but it has been some years since they printed it on the front page. Another success would bring the country more [concept_prestige].",
+  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName], aviador, nos ha pedido que paguemos un aparato nuevo y un intento de récord con él. La ruta está trazada y se han contratado dos mecánicos a crédito. Los periódicos aún reconocen el nombre, pero hace ya unos años que no lo publican en portada. Otro éxito daría al país más [concept_prestige|l]."
  },
  "te_lum_stand_events.8.d_space": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the astronaut, has asked us to pay for the next mission and has offered to train its crew. The proposal runs to forty pages, most of them costs. The newspapers still know the name, but it has been some years since they printed it on the front page.",
-  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName], astronauta, nos ha pedido que paguemos la próxima misión y se ha ofrecido a entrenar a su tripulación. La propuesta ocupa cuarenta páginas, en su mayoría de costes. Los periódicos aún reconocen el nombre, pero hace ya unos años que no lo publican en portada."
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the astronaut, has asked us to pay for the next mission and has offered to train its crew. The proposal runs to forty pages, most of them costs. The newspapers still know the name, but it has been some years since they printed it on the front page. Another success would bring the country more [concept_prestige].",
+  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName], astronauta, nos ha pedido que paguemos la próxima misión y se ha ofrecido a entrenar a su tripulación. La propuesta ocupa cuarenta páginas, en su mayoría de costes. Los periódicos aún reconocen el nombre, pero hace ya unos años que no lo publican en portada. Otro éxito daría al país más [concept_prestige|l]."
  },
  "te_lum_stand_events.8.f": {
   "en": "\\\"People ask me at dinners what it was like, and I tell them, and I have noticed that I now tell it the same way every time. I don't think I remember it anymore. I remember telling it.\\n\\nI am fit. The doctor has put that in writing and I have attached it. I am not asking for a pension or a statue, and I would ask you not to offer me either. I would like to go again while I still can.\\\"",
@@ -29620,12 +29628,12 @@
   "es": "Pagarles lo que vale."
  },
  "te_nationalization.3.b_agreed_tt": {
-  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. [SCOPE.sCountry('te_nz_who').GetName] has agreed to this, so it costs us no [concept_infamy] and no [concept_relations], and any treaty that grants its investors [concept_foreign_investment_rights] ends by consent.",
-  "es": "Nos quedamos con los #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! niveles que [SCOPE.sCountry('te_nz_who').GetName] posee aquí. Nos cuestan [concept_bureaucracy|l] como todos los niveles de [concept_nationally_owned|l].\\nPagamos #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! a lo largo de cinco años. [SCOPE.sCountry('te_nz_who').GetName] lo ha aceptado, así que no nos cuesta [concept_infamy|l] ni [concept_relations|l], y cualquier tratado que conceda a sus inversores [concept_foreign_investment_rights|l] termina por consentimiento."
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years: what these levels cost to build at the price of construction when we gave notice, leaving out $construction_cost_scaling$, plus #v 15%#! interest. [SCOPE.sCountry('te_nz_who').GetName] has agreed to this, so it costs us no [concept_infamy] and no [concept_relations], and any treaty that grants its investors [concept_foreign_investment_rights] ends by consent.",
+  "es": "Nos quedamos con los #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! niveles que [SCOPE.sCountry('te_nz_who').GetName] posee aquí. Nos cuestan [concept_bureaucracy|l] como todos los niveles de [concept_nationally_owned|l].\\nPagamos #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! a lo largo de cinco años: lo que costaba construir estos niveles al precio de la construcción cuando dimos el aviso, sin contar el $construction_cost_scaling$, más un #v 15%#! de interés. [SCOPE.sCountry('te_nz_who').GetName] lo ha aceptado, así que no nos cuesta [concept_infamy|l] ni [concept_relations|l], y cualquier tratado que conceda a sus inversores [concept_foreign_investment_rights|l] termina por consentimiento."
  },
  "te_nationalization.3.b_tt": {
-  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. Our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Nobody has a claim against us.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
-  "es": "Nos quedamos con los #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! niveles que [SCOPE.sCountry('te_nz_who').GetName] posee aquí. Nos cuestan [concept_bureaucracy|l] como todos los niveles de [concept_nationally_owned|l].\\nPagamos #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! a lo largo de cinco años. Nuestras [concept_relations|l] bajan #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Nadie tiene una reclamación contra nosotros.\\nUn tratado que conceda a sus inversores [concept_foreign_investment_rights|l] termina entero, con sus demás artículos. Poner fin a uno nos cuesta #R 5#! más de [concept_infamy|l]."
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years: what these levels cost to build at the price of construction when we gave notice, leaving out $construction_cost_scaling$, plus #v 15%#! interest. Our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Nobody has a claim against us.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "es": "Nos quedamos con los #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! niveles que [SCOPE.sCountry('te_nz_who').GetName] posee aquí. Nos cuestan [concept_bureaucracy|l] como todos los niveles de [concept_nationally_owned|l].\\nPagamos #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! a lo largo de cinco años: lo que costaba construir estos niveles al precio de la construcción cuando dimos el aviso, sin contar el $construction_cost_scaling$, más un #v 15%#! de interés. Nuestras [concept_relations|l] bajan #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Nadie tiene una reclamación contra nosotros.\\nUn tratado que conceda a sus inversores [concept_foreign_investment_rights|l] termina entero, con sus demás artículos. Poner fin a uno nos cuesta #R 5#! más de [concept_infamy|l]."
  },
  "te_nationalization.3.c": {
   "en": "A third is fair, after all they have taken out.",
@@ -29722,6 +29730,14 @@
  "te_occ.4.a": {
   "en": "We govern ourselves again.",
   "es": "Volvemos a gobernarnos."
+ },
+ "te_occ.4.b": {
+  "en": "The government stays. Let them come and argue.",
+  "es": "El gobierno se queda. Que vengan a discutirlo."
+ },
+ "te_occ.4.c": {
+  "en": "Bring back the old constitution.",
+  "es": "Restaurar la antigua constitución."
  },
  "te_occ.4.d_falls": {
   "en": "The last soldiers of the occupation have left our country. The government that was made under them has lost the only people who defended it. Its officials are being called collaborators to their faces, and several have resigned.",
@@ -31267,6 +31283,14 @@
   "en": "The Suspension Lapses",
   "es": "La suspensión caduca"
  },
+ "te_pop_event": {
+  "en": "Popup",
+  "es": "Ventana emergente"
+ },
+ "te_pop_event_tt": {
+  "en": "The event opens, and we choose an answer.",
+  "es": "Se abre el evento y elegimos una respuesta."
+ },
  "te_prc.1.a": {
   "en": "Search the storerooms, and take the worst of them to court.",
   "es": "Registrad los almacenes y llevad a los peores ante los tribunales."
@@ -31327,13 +31351,21 @@
   "en": "Give both envoys dinner and nothing else.",
   "es": "Invitad a cenar a los dos enviados y nada más."
  },
+ "te_px.1.c_colony_tt": {
+  "en": "We stay out of the war. We can still arm the rebels later through the $te_px_offer_action$ [concept_diplomatic_action].",
+  "es": "Nos quedamos fuera de la guerra. Más adelante aún podremos armar a los rebeldes mediante la [concept_diplomatic_action|l] $te_px_offer_action$."
+ },
  "te_px.1.c_tt": {
-  "en": "We stay out of the war. We can still send arms to either side later through the $te_px_arms_action$ [concept_diplomatic_action].",
-  "es": "Nos quedamos fuera de la guerra. Más adelante aún podremos enviar armas a cualquiera de los bandos mediante la [concept_diplomatic_action|l] $te_px_arms_action$."
+  "en": "We stay out of the war. We can still send arms to either side later through the $te_px_offer_action$ [concept_diplomatic_action].",
+  "es": "Nos quedamos fuera de la guerra. Más adelante aún podremos enviar armas a cualquiera de los bandos mediante la [concept_diplomatic_action|l] $te_px_offer_action$."
  },
  "te_px.1.d": {
   "en": "[SCOPE.sCountry('te_px_rebels').GetName] has risen against the government of [SCOPE.sCountry('te_px_origin').GetName], and the two are at war. Both sides have sent envoys to us. Each asks for weapons and money, and each says the other is already buying abroad. We can supply one of them without sending a single soldier, but there will be no hiding whose crates they are.",
   "es": "[SCOPE.sCountry('te_px_rebels').GetName] se ha alzado contra el gobierno de [SCOPE.sCountry('te_px_origin').GetName], y ambos están en guerra. Los dos bandos nos han enviado emisarios. Cada uno pide armas y dinero, y cada uno dice que el otro ya está comprando en el extranjero. Podemos abastecer a uno de ellos sin enviar un solo soldado, pero no habrá forma de ocultar de quién son las cajas."
+ },
+ "te_px.1.d_colony": {
+  "en": "The rebellion we armed has become a war. [SCOPE.sCountry('te_px_rebels').GetName] has declared its independence from [SCOPE.sCountry('te_px_origin').GetName], and the two are fighting. Both sides have sent envoys to us, and each asks for weapons and money. But the empire's soldiers have already found our crates in the hills, and its envoy does not expect much.",
+  "es": "La rebelión que armamos se ha convertido en una guerra. [SCOPE.sCountry('te_px_rebels').GetName] ha declarado su independencia de [SCOPE.sCountry('te_px_origin').GetName], y ambos están luchando. Los dos bandos nos han enviado emisarios, y cada uno pide armas y dinero. Pero los soldados del imperio ya han encontrado nuestras cajas en las colinas, y su emisario no espera gran cosa."
  },
  "te_px.1.f": {
   "en": "The two envoys had been given rooms at opposite ends of the same corridor, and the clerk who carried the papers between them kept a list of what each had asked for.\\n\\nThe government's envoy wanted rifle ammunition, boots and a loan. The envoy from [SCOPE.sCountry('te_px_rebels').GetName] wanted rifle ammunition, boots and a loan, and medical stores.\\n\\n\\\"Did you tell him that the other one asked for the same things?\\\" the head of section said.\\n\\n\\\"He asked me what the other one had asked for. I said I carried the papers and did not read them.\\\"\\n\\nThe head of section laid the two lists side by side and began to add up the cost of one of them.",
@@ -31396,12 +31428,100 @@
   "es": "El gobierno de [SCOPE.sCountry('te_px_e').GetName] ha exigido que dejemos de armar a [SCOPE.sCountry('te_px_c').GetName]. Ha presentado la exigencia en público, y las demás potencias esperan a ver qué respondemos."
  },
  "te_px.3.f": {
-  "en": "The note from [SCOPE.sCountry('te_px_e').GetName] was one page long. The ambassador read it aloud, then handed it over.\\n\\n\\\"You will see that there is no date by which we expect an answer,\\\" the ambassador said.\\n\\n\\\"I noticed. What should I tell my government that means?\\\"\\n\\n\\\"That we expect one before the next shipment leaves.\\\"\\n\\n\\\"And if a shipment has already left?\\\"\\n\\n\\\"Then I would advise your government to call it back.\\\"\\n\\nThe official wrote down the last sentence as it was spoken, read it back, and asked whether it could be quoted. The ambassador said that it could.",
-  "es": "La nota de [SCOPE.sCountry('te_px_e').GetName] ocupaba una página. El embajador la leyó en voz alta y luego la entregó.\\n\\n—Verá que no hay fecha límite para la respuesta —dijo el embajador.\\n\\n—Lo he notado. ¿Qué le digo a mi gobierno que significa eso?\\n\\n—Que esperamos una antes de que salga el próximo envío.\\n\\n—¿Y si ya ha salido un envío?\\n\\n—En ese caso, aconsejaría a su gobierno que lo hiciera volver.\\n\\nEl funcionario anotó la última frase tal como se había dicho, la leyó en voz alta y preguntó si podía citarse. El embajador dijo que sí."
+  "en": "The ambassador of [SCOPE.sCountry('te_px_e').GetName], to the foreign ministry:\\n\\n\\\"I will read you the note, and then I will leave it with you. It is one page long. You will see that it gives no date by which we expect an answer. That is deliberate, because we do not wish to be thought to threaten anyone. But we know when your last shipment sailed, and we can guess when the next one will. If it leaves before you have answered, my government will take that as the answer. If one has already left, you can still call it back. You may quote every word of this.\\\"",
+  "es": "El embajador de [SCOPE.sCountry('te_px_e').GetName], ante el ministerio de Exteriores:\\n\\n«Les leeré la nota y después se la dejaré. Ocupa una página. Verán que no indica ninguna fecha en la que esperemos respuesta. Es deliberado, pues no queremos que se piense que amenazamos a nadie. Pero sabemos cuándo zarpó su último envío y podemos imaginar cuándo saldrá el próximo. Si sale antes de que hayan respondido, mi gobierno lo tomará como su respuesta. Si ya ha salido alguno, aún pueden hacerlo volver. Pueden citar cada palabra de esto»."
  },
  "te_px.3.t": {
   "en": "Told to Stop",
   "es": "Nos mandan parar"
+ },
+ "te_px.4.a": {
+  "en": "Protest, and publish the list.",
+  "es": "Protestad y publicad la lista."
+ },
+ "te_px.4.b": {
+  "en": "Tell them to stop.",
+  "es": "Decidles que paren."
+ },
+ "te_px.4.b_tt": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] must answer in public. If it gives in, the arms stop and it loses some [concept_prestige]. If it refuses, our relations fall by 30 and we lose 3% [concept_prestige] for a year, but the rebels look like a foreign government's soldiers, and their movement's [Concept('concept_activism','Activism')] falls by #G 4%#!.",
+  "es": "[SCOPE.sCountry('te_px_backer').GetName] debe responder en público. Si cede, las armas dejan de llegar y pierde algo de [concept_prestige|l]. Si se niega, nuestras relaciones caen en 30 y perdemos un 3% de [concept_prestige|l] durante un año, pero los rebeldes parecen soldados de un gobierno extranjero y el [Concept('concept_activism','Activismo')|l] de su movimiento baja un #G 4%#!."
+ },
+ "te_px.4.c": {
+  "en": "Close the roads they come by.",
+  "es": "Cerrad los caminos por los que llegan."
+ },
+ "te_px.4.c_tt": {
+  "en": "For a year, only [GetPlayer.MakeScope.ScriptValue('te_px_hunted_factor')|%0] of the arms sent to rebels in our country arrive, whoever sends them. The patrols cost us #R £[GetPlayer.MakeScope.ScriptValue('te_px_hunt_monthly')|K]#! a month while there is a rebellion.",
+  "es": "Durante un año, solo llega el [GetPlayer.MakeScope.ScriptValue('te_px_hunted_factor')|%0] de las armas enviadas a los rebeldes de nuestro país, las envíe quien las envíe. Las patrullas nos cuestan #R £[GetPlayer.MakeScope.ScriptValue('te_px_hunt_monthly')|K]#! al mes mientras haya una rebelión."
+ },
+ "te_px.4.d": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is arming the rebels in [SCOPE.sState('te_px_rb_seat').GetName]. Our soldiers have found crates with its makers' marks in two camps, and the rebels there were paid in its money. Its government does not deny it. The army asks what we mean to do.",
+  "es": "[SCOPE.sCountry('te_px_backer').GetName] está armando a los rebeldes de [SCOPE.sState('te_px_rb_seat').GetName]. Nuestros soldados han encontrado cajas con las marcas de sus fabricantes en dos campamentos, y a los rebeldes de allí se les pagaba con su dinero. Su gobierno no lo niega. El ejército pregunta qué pensamos hacer."
+ },
+ "te_px.4.f": {
+  "en": "To the government, from the commander in [SCOPE.sState('te_px_rb_seat').GetName]. I enclose a list of what we took from the second camp. Forty rifles, new, still in the packing grease. Eleven boxes of cartridges. Boots in three sizes. A ledger with a column for names and a column for sums paid, the last entry eight days old. The prisoners say that the next delivery was expected this month, and they do not know the route. I ask for enough men to watch the roads, or for the deliveries to be stopped where they start.",
+  "es": "Al gobierno, del comandante en [SCOPE.sState('te_px_rb_seat').GetName]. Adjunto una lista de lo que incautamos en el segundo campamento. Cuarenta fusiles, nuevos, aún con la grasa de embalaje. Once cajas de cartuchos. Botas de tres tallas. Un libro de cuentas con una columna para nombres y otra para las sumas pagadas, con la última anotación de hace ocho días. Los prisioneros dicen que la próxima entrega se esperaba este mes y que no conocen la ruta. Pido hombres suficientes para vigilar los caminos, o que las entregas se detengan donde salen."
+ },
+ "te_px.4.t": {
+  "en": "Crates in the Hills",
+  "es": "Cajas en las colinas"
+ },
+ "te_px.5.a": {
+  "en": "Stop the deliveries.",
+  "es": "Detened las entregas."
+ },
+ "te_px.5.a_tt": {
+  "en": "We stop arming the rebels in [SCOPE.sCountry('te_px_rb_t').GetName] and can arm nobody for a year.",
+  "es": "Dejamos de armar a los rebeldes de [SCOPE.sCountry('te_px_rb_t').GetName] y no podemos armar a nadie durante un año."
+ },
+ "te_px.5.b": {
+  "en": "The people there have a right to defend themselves.",
+  "es": "La gente de allí tiene derecho a defenderse."
+ },
+ "te_px.5.b_tt": {
+  "en": "The arms go on. The rebels look like our soldiers, and their movement's [Concept('concept_activism','Activism')] falls by #R 4%#!.",
+  "es": "Las armas siguen llegando. Los rebeldes parecen soldados nuestros y el [Concept('concept_activism','Activismo')|l] de su movimiento baja un #R 4%#!."
+ },
+ "te_px.5.d": {
+  "en": "The government of [SCOPE.sCountry('te_px_rb_t').GetName] has demanded that we stop arming its rebels. It has made the demand in public and shown the newspapers what it found.",
+  "es": "El gobierno de [SCOPE.sCountry('te_px_rb_t').GetName] ha exigido que dejemos de armar a sus rebeldes. Ha presentado la exigencia en público y ha enseñado a los periódicos lo que encontró."
+ },
+ "te_px.5.f": {
+  "en": "Remarks heard in the ministries, on the morning after the demand:\\n\\n\\\"Thirty-nine rifles, still in their grease. They photographed the numbers on every one of them.\\\"\\n\\n\\\"My brother works at the port. He says the next crates are packed, and nobody has told him whether to load them.\\\"\\n\\n\\\"If we stop now, what do we say to the people in the hills? They were counting on us for the winter.\\\"\\n\\n\\\"I would like to know who thought that nobody would read the makers' marks.\\\"",
+  "es": "Comentarios oídos en los ministerios la mañana siguiente a la exigencia:\\n\\n—Treinta y nueve fusiles, aún con la grasa. Han fotografiado el número de cada uno.\\n\\n—Mi hermano trabaja en el puerto. Dice que las próximas cajas están embaladas y que nadie le ha dicho si debe cargarlas.\\n\\n—Si paramos ahora, ¿qué le decimos a la gente de las colinas? Contaban con nosotros para el invierno.\\n\\n—Me gustaría saber quién pensó que nadie leería las marcas de los fabricantes."
+ },
+ "te_px.5.t": {
+  "en": "A Demand About the Rebels",
+  "es": "Una exigencia sobre los rebeldes"
+ },
+ "te_px.6.a": {
+  "en": "Take them. We can settle up when we have won.",
+  "es": "Aceptadlas. Ya ajustaremos cuentas cuando hayamos ganado."
+ },
+ "te_px.6.a_tt": {
+  "en": "Our army fights with Foreign Arms, and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [SCOPE.sCountry('te_px_backer').GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "es": "Nuestro ejército lucha con Armas extranjeras y nuestro [concept_treasury|l] recibe dinero cada mes. Las armas y el dinero duran lo que dure nuestra guerra, y podemos devolverlos en cualquier momento. Si al terminar la guerra seguimos siendo independientes del enemigo, nuestras relaciones con [SCOPE.sCountry('te_px_backer').GetName] mejoran, y tras [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] meses de armas le debemos una [concept_obligation|l]."
+ },
+ "te_px.6.b": {
+  "en": "We will win this with what we have.",
+  "es": "Ganaremos con lo que tenemos."
+ },
+ "te_px.6.b_tt": {
+  "en": "We refuse the arms, and owe nothing. No other country offers us arms of its own accord for a year.",
+  "es": "Rechazamos las armas y no debemos nada. Durante un año, ningún otro país nos ofrece armas por iniciativa propia."
+ },
+ "te_px.6.d": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has offered to arm us. It would send weapons and money for as long as this war lasts, and it does not hide that it expects to be remembered for it. Its envoy is waiting for our answer.",
+  "es": "[SCOPE.sCountry('te_px_backer').GetName] se ha ofrecido a armarnos. Enviaría armas y dinero mientras dure esta guerra, y no oculta que espera que se le recuerde por ello. Su emisario aguarda nuestra respuesta."
+ },
+ "te_px.6.f": {
+  "en": "Annex to the offer. Rifles, 12,000, with bayonets. Cartridges, 4 million. Field guns, 24, with teams for half of them. Boots, 20,000 pairs, sizes to be agreed. A first payment on acceptance, and one on the first of each month. Delivery at a port of your choosing, within five weeks.\\n\\nPrice: none stated.\\n\\nThe last line has been underlined twice in pencil, and somebody at the ministry has written beside it: ask what they want.",
+  "es": "Anexo a la oferta. Fusiles, 12 000, con bayonetas. Cartuchos, 4 millones. Cañones de campaña, 24, con tiros de caballos para la mitad. Botas, 20 000 pares, tallas por acordar. Un primer pago en el momento de la aceptación y otro el primer día de cada mes. Entrega en el puerto que ustedes elijan, en un plazo de cinco semanas.\\n\\nPrecio: no se indica.\\n\\nLa última línea está subrayada dos veces a lápiz, y alguien del ministerio ha escrito al lado: preguntad qué quieren."
+ },
+ "te_px.6.t": {
+  "en": "An Offer of Arms",
+  "es": "Una oferta de armas"
  },
  "te_reb.1.a": {
   "en": "Hold the towns and wait.",
@@ -31654,6 +31774,18 @@
  "te_reb.8.t": {
   "en": "It Is Over",
   "es": "Se acabó"
+ },
+ "te_reb_fc_event_columns": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!.",
+  "es": "Dentro de dos años esperamos un [concept_te_reb_ground|l] de unos #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#! y un [Concept('concept_activism','Activismo')|l] de en torno al #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!."
+ },
+ "te_reb_fc_event_hold": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!.",
+  "es": "Dentro de dos años esperamos un [concept_te_reb_ground|l] de unos #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#! y un [Concept('concept_activism','Activismo')|l] de en torno al #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!."
+ },
+ "te_reb_fc_event_relief": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!.",
+  "es": "Dentro de dos años esperamos un [concept_te_reb_ground|l] de unos #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#! y un [Concept('concept_activism','Activismo')|l] de en torno al #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!."
  },
  "te_schooling_events.1.a": {
   "en": "The state will pay for those who can do the work.",

@@ -1,0 +1,34 @@
+tag,first,last,roles,born,female,culture,religion,interest_group,ideology,traits,home,sources,note
+CAM,Norodom Sihamoni,King,ruler,1953.5.14,,khmer,,landowners,royalist,experienced_political_operator,CAMBODIA,rulers_org;wp_state_leaders;wikidata,Monarch since 2004. Wikidata Q57319
+CAM,Manet,Hun,ig_leader,1977.10.20,,khmer,,industrialists,market_liberal,basic_political_operator,CAMBODIA,rulers_org;wp_state_leaders;wikidata;wp_party,Head of government. Cambodian People's Party. Wikidata Q13024351
+CAM,Pisen,Vong,general,1965.7.1,,khmer,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q105607565. No published birth date: 60 years old by the rule
+CHI,Jinping,Xi,ruler;ig_leader,1953.6.15,,han,atheist,trade_unions,vanguardist,expert_political_operator,BEIJING,rulers_org;wp_state_leaders;wikidata,"General secretary of the Communist Party, and president. Chinese Communist Party. Wikidata Q15031"
+CHI,Qiang,Li,ig_leader,1959.7.23,,han,atheist,intelligentsia,communist_leader,basic_political_operator,ZHEJIANG,rulers_org;wp_state_leaders;wikidata,Head of government since 2023. Chinese Communist Party. Wikidata Q4414390
+CHI,Zhenli,Liu,general,1964.8.15,,han,atheist,armed_forces,moderate,,ZHILI,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q10897586. Only the month of birth is known
+JAP,Naruhito,Emperor,ruler,1960.2.23,,japanese,shinto,landowners,royalist,basic_political_operator,,rulers_org;wp_state_leaders;wikidata,Monarch since 2019. Wikidata Q217096. Religion: Wikidata
+JAP,Sanae,Takaichi,ig_leader,1961.3.7,yes,japanese,,petty_bourgeoisie,traditionalist,expert_political_operator;erudite,KANSAI,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Liberal Democratic Party. Wikidata Q1705028
+JAP,Fumihito,Crown Prince,heir,1965.11.30,,japanese,shinto,landowners,moderate,,,wp_heirs;wikidata,Heir to the throne. Wikidata Q311174. Religion: Wikidata
+JAP,Hiroaki,Uchikura,general,1965.1.11,,japanese,,armed_forces,moderate,,KYUSHU,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q117351806
+LAO,Thongloun,Sisoulith,ruler;ig_leader,1945.11.10,,lao,,trade_unions,vanguardist,experienced_political_operator;experienced_diplomat,LAOS,rulers_org;wp_state_leaders;wikidata,"General secretary of the party, and president. Lao People's Revolutionary Party. Wikidata Q58323"
+LAO,Sonexay,Siphandone,ig_leader,1966.1.26,,lao,,intelligentsia,communist_leader,basic_political_operator;master_bureaucrat,,rulers_org;wp_state_leaders;wikidata,Head of government since 2022. Wikidata Q104914585
+LAO,Saichay,Kommasith,general,1965.7.1,,lao,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+MGL,Ukhnaagiin,Khürelsükh,ruler;ig_leader,1968.6.14,,mongol,,trade_unions,reformer,experienced_political_operator,URGA,rulers_org;wp_state_leaders;wikidata,President since 2021. Mongolian People's Party. Wikidata Q27058418
+MGL,Gombojavyn,Zandanshatar,ig_leader,1970.3.8,,mongol,,intelligentsia,reformer,experienced_political_operator;experienced_diplomat,ULIASTAI,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Mongolian People's Party. Wikidata Q4142905
+MGL,Sünreviin,Ganbyamba,general,1965.7.1,,mongol,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+NKO,Jong Un,Kim,ruler;ig_leader,1984.1.8,,korean,atheist,trade_unions,vanguardist,experienced_political_operator,SARIWON,rulers_org;wp_state_leaders;wikidata,"General secretary of the party, and president of State Affairs. Workers’ Party of Korea. Wikidata Q56226"
+NKO,Thae Song,Pak,ig_leader,1955.9.14,,korean,atheist,intelligentsia,communist_leader,basic_political_operator,PYONGYANG,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. Workers’ Party of Korea. Wikidata Q16905281
+NKO,Yong-gil,Ri,general,1952.7.1,,korean,atheist,armed_forces,moderate,,PYONGYANG,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q12594419. Only the year of birth is known
+SIA,King,Vajiralongkorn,ruler,1952.7.28,,thai,,landowners,royalist,basic_political_operator,BANGKOK,rulers_org;wp_state_leaders;wikidata,Monarch since 2016. Wikidata Q548733
+SIA,Anutin,Charnvirakul,ig_leader,1966.9.13,,thai,,industrialists,market_liberal,experienced_political_operator;engineer,BANGKOK,rulers_org;wp_state_leaders;wikidata,Head of government. Bhumjaithai Party. Wikidata Q16139757
+SIA,Prince,Dipangkorn Rasmijoti,heir,2005.4.29,,thai,,landowners,moderate,,BANGKOK,wp_heirs;wikidata,Heir to the throne. Wikidata Q4272881
+SIA,Ukris,Boontanondha,general,1967.6.13,,thai,,armed_forces,moderate,,NAKHON_RATCHASIMA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q140664518
+SKO,Jae-myung,Lee,ruler;ig_leader,1963.12.8,,korean,,intelligentsia,liberal_leader,experienced_political_operator,YANGHO,rulers_org;wp_state_leaders;wikidata,President since 2025. Democratic Party of Korea. Wikidata Q12612463
+SKO,Min-seok,Kim,ig_leader,1964.5.29,,korean,,petty_bourgeoisie,liberal_leader,expert_political_operator,SEOUL,rulers_org;wp_state_leaders;wikidata,Head of government. Democratic Party of Korea. Wikidata Q12587400
+SKO,Young-seung,Jin,general,1969.3.12,,korean,,armed_forces,moderate,,BUSAN,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q136449341
+TWN,Ching-te,Lai,ruler;ig_leader,1959.10.6,,min,,intelligentsia,liberal_leader,expert_political_operator,FORMOSA,rulers_org;wp_state_leaders;wikidata;wp_party,President since 2024. Democratic Progressive Party. Wikidata Q3847080
+TWN,Jung-tai,Cho,ig_leader,1959.1.22,,min,,petty_bourgeoisie,liberal_leader,expert_political_operator,,rulers_org;wp_state_leaders;wikidata;wp_party,Head of government since 2024. Democratic Progressive Party. Wikidata Q5116472
+TWN,Chia-shu,Mei,admiral,1963.7.1,,min,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q28417369. Only the year of birth is known
+VNM,Lâm,Tô,ruler;ig_leader,1957.7.10,,vietnamese,atheist,trade_unions,vanguardist,basic_political_operator,TONKIN,rulers_org;wp_state_leaders;wikidata,General secretary of the Communist Party. Communist Party of Vietnam. Wikidata Q10831196
+VNM,Minh Chính,Phạm,ig_leader,1958.12.10,,vietnamese,atheist,intelligentsia,communist_leader,basic_political_operator;master_bureaucrat,TONKIN,rulers_org;wp_state_leaders;wikidata,Head of government since 2021. Communist Party of Vietnam. Wikidata Q10806940
+VNM,Cường,Lương,ig_leader,1957.8.15,,vietnamese,atheist,petty_bourgeoisie,communist_leader,basic_political_operator,TONKIN,rulers_org;wp_state_leaders;wikidata,President. Communist Party of Vietnam. Wikidata Q18459548
+VNM,Tân Cương,Nguyễn,general,1966.2.11,,vietnamese,atheist,armed_forces,moderate,,TONKIN,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q20025996

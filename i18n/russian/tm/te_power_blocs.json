@@ -93,7 +93,7 @@
  },
  "power_bloc_can_use_extend_influence_bool_desc": {
   "en": "Can use the Extend Influence [concept_diplomatic_action] to increase the leverage of the [concept_power_bloc] in a [concept_country].",
-  "ru": "Может использовать [concept_diplomatic_action|l] «Расширение влияния», чтобы усилить рычаги влияния [Concept('concept_power_bloc','силового блока')] в [Concept('concept_country','стране')]."
+  "ru": "Может использовать [concept_diplomatic_action|l] «Расширение влияния», чтобы усилить рычаги влияния [Concept('concept_power_bloc','блока государств')] в [Concept('concept_country','стране')]."
  },
  "power_bloc_can_use_join_united_nations_bool": {
   "en": "Leader Can Require UN Membership",
@@ -109,7 +109,7 @@
  },
  "power_bloc_can_use_technology_embargo_bool_desc": {
   "en": "The [concept_power_bloc_leader] can place one [concept_country] outside the [concept_power_bloc] at a time under a $te_rc_technology_embargo$, cutting its [concept_technology_spread].",
-  "ru": "[concept_power_bloc_leader] может подвергнуть действию «$te_rc_technology_embargo$» одну [Concept('concept_country','страну')] вне [Concept('concept_power_bloc','силового блока')] за раз, сократив её [Concept('concept_technology_spread','распространение технологий')]."
+  "ru": "[concept_power_bloc_leader] может подвергнуть действию «$te_rc_technology_embargo$» одну [Concept('concept_country','страну')] вне [Concept('concept_power_bloc','блока государств')] за раз, сократив её [Concept('concept_technology_spread','распространение технологий')]."
  },
  "power_bloc_debt_administration_bool": {
   "en": "Leader Guarantees Member Debts",
@@ -181,7 +181,7 @@
  },
  "power_bloc_technology_controls_bool_desc": {
   "en": "Members can't propose $science_aid$ or $science_aid_2$ to a [concept_country] outside the [concept_power_bloc]. Treaties already signed are not affected.",
-  "ru": "Члены не могут предлагать «$science_aid$» или «$science_aid_2$» [Concept('concept_country','стране')] вне [Concept('concept_power_bloc','силового блока')]. Уже подписанные договоры не затрагиваются."
+  "ru": "Члены не могут предлагать «$science_aid$» или «$science_aid_2$» [Concept('concept_country','стране')] вне [Concept('concept_power_bloc','блока государств')]. Уже подписанные договоры не затрагиваются."
  },
  "principle_group_artistic_expression": {
   "en": "Artistic Expression",
@@ -197,7 +197,7 @@
  },
  "principle_group_conditionality_desc": {
   "en": "The terms on which the [concept_power_bloc] rescues a member that defaults: how much of its government the leader takes over, and for how long.",
-  "ru": "Условия, на которых [Concept('concept_power_bloc','силовой блок')] спасает объявившего дефолт члена: какую часть его управления берёт на себя лидер и на какой срок."
+  "ru": "Условия, на которых [Concept('concept_power_bloc','блок государств')] спасает объявившего дефолт члена: какую часть его управления берёт на себя лидер и на какой срок."
  },
  "principle_group_cultural_plurality": {
   "en": "Cultural Plurality",
@@ -221,7 +221,7 @@
  },
  "principle_group_development_lending_desc": {
   "en": "The [concept_power_bloc]'s richer members lend to its poorer ones: part of their private investment goes to build up the rest of the bloc.",
-  "ru": "Более богатые члены [Concept('concept_power_bloc','силового блока')] кредитуют более бедных: часть их частных инвестиций идёт на развитие остальной части блока."
+  "ru": "Более богатые члены [Concept('concept_power_bloc','блока государств')] кредитуют более бедных: часть их частных инвестиций идёт на развитие остальной части блока."
  },
  "principle_group_education": {
   "en": "Education",

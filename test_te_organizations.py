@@ -72,13 +72,13 @@ def number(text, name):
 
 
 class SwitchTest(unittest.TestCase):
-    """Nothing runs in a game that hasn't asked for it (the owner, 2026-12-25)."""
+    """On by default, in an older save too (the owner, 2026-12-30); switched off, nothing runs."""
 
-    def test_the_rule_is_off_by_default_and_read_as_enabled(self):
+    def test_the_rule_is_on_by_default_and_in_an_older_save(self):
         rule = block(code("common/game_rules/extra_game_rules.txt"), "te_organizations_rule")
-        self.assertIn("default = te_organizations_disabled", rule)
+        self.assertIn("default = te_organizations_enabled", rule)
         self.assertEqual(" ".join(block(TRIGGERS, "te_io_on").split()),
-                         "OR = { has_game_rule = te_organizations_enabled te_start_runs_organizations = yes }")
+                         "OR = { NOT = { has_game_rule = te_organizations_disabled } te_start_runs_organizations = yes }")
 
     def test_neither_start_in_this_repository_overrules_the_rule(self):
         path = "common/scripted_triggers/te_start_date_triggers.txt"
@@ -945,6 +945,20 @@ class FoundingTest(unittest.TestCase):
         text = code("common/scripted_effects/te_io_effects.txt")
         self.assertRegex(block(text, "te_io_activate"), r"te_io_stance >= 0\s*\}\s*te_io_join = yes")
         self.assertRegex(block(text, "te_io_org_month"), r"te_io_stance < 0")
+
+
+class KnownNamesTest(unittest.TestCase):
+    """A real organization's name goes to a group like it (a 1946 game had Poland found the European Economic Community)."""
+
+    def test_each_is_checked_once_the_willing_are_known(self):
+        draft = block(EFFECTS, "te_io_draft")
+        self.assertGreater(draft.index("te_io_name_check = yes"), draft.index("name = te_io_wn add = 1"))
+        earned = block(TRIGGERS, "te_io_name_earned")
+        codes = re.findall(r"var:te_io_nm = (\d+)", earned)
+        self.assertEqual([LOC[f"te_io_nm_{c}"] for c in codes],
+                         ["European Defense Community", "European Economic Community", "Pan-American Union",
+                          "Pan-African Congress", "Arab League", "Non-Aligned Movement"])
+        self.assertIn("var:te_io_n >= 5", earned)
 
 
 class LeastLikedMemberTest(unittest.TestCase):

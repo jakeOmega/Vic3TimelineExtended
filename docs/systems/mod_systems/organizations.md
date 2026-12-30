@@ -13,10 +13,10 @@ purpose and rules.
 bloc follows its leader; here the members vote on who sits with them, how tightly they are bound and whom they act
 against. It is tied into the rest instead of running beside it (§ Ties to Other Systems).
 
-**Off by default.** The game rule `te_organizations_rule` starts disabled (the owner, 2026-12-25: new systems may merge
-behind a default-off rule until they are ready). Everything reads it through `te_io_on`, written against the *enabled*
-setting, so no game runs the system unasked; a companion mod whose start has organizations turns it on whatever the rule
-says (`te_start_runs_organizations`, no in this mod and in the 1946 start). Off, the pulses' triggers fail on the rule and nothing else is evaluated.
+**On by default** since 2026-12-30 (the owner), after the 1946, 2026 and his own test games. The game rule
+`te_organizations_rule` turns it off. Everything reads it through `te_io_on`, written against the *disabled* setting, so a
+save from before the rule (1.8.0) runs the system from its next month; a companion mod whose start has organizations keeps
+it on whatever the rule says (`te_start_runs_organizations`, no in this mod and in the 1946 start). Off, the pulses' triggers fail on the rule and nothing else is evaluated.
 
 **Rules of thumb.** Soft limits, not gates: an outsider may apply to any organization and is only much less welcome, and
 the number of seats is limited by influence, not by a cap. Nothing goes by date: technology opens founding, and the AI
@@ -64,6 +64,9 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
   Organization for defense alone) and a place (`te_io_nl`: country, capital, continent, culture, world). An AI founder builds one
   where no proper name is free. The capital and culture are kept as they were at the founding (`te_io_ns`, `te_io_nu`). No text can reach a
   container by name, so `te_io_ev_copy` gives a notice's reader every part. There is no typed name (the owner, 2026-12-28).
+- **Names the world knows** (European Economic Community, Arab League and four more) take five members and, for the European ones and the
+  Pan-American Union, major powers (`te_io_name_earned`, asked by `te_io_draft` once the willing are known). In a 1946 game Poland had
+  founded the first.
 - **The emblem** (`te_io_em`, 1 to 16) is art of the United Nations panel. Its default is the first purpose's: swords, scales, dove.
 
 **No producers' organization (OPEC).** The first draft had one and the review of 2026-12-25 took it out. An export duty

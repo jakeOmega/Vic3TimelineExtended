@@ -95,6 +95,14 @@
   "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "zh": "在现行反垄断法禁止某企业卡特尔的情况下，为政府对该卡特尔提起诉讼的胜诉概率增加（以点数计）。无论[concept_judicial_independence]如何，该加成都全额生效，且胜诉概率保持在5%至95%之间。"
  },
+ "country_ch_institutes_free_add": {
+  "en": "[Concept('concept_ch_institute','Cultural Institutes')] without Upkeep",
+  "zh": "免维护费的[Concept('concept_ch_institute','文化机构')]"
+ },
+ "country_ch_institutes_free_add_desc": {
+  "en": "How many [Concept('concept_ch_institute','Cultural Institutes')] the nation can keep without paying [concept_ch_soft_power] for them. Only whole ones count, so 2.5 allows two.",
+  "zh": "本国无需为其支付[concept_ch_soft_power]即可维持的[Concept('concept_ch_institute','文化机构')]数量。只计整数部分，因此2.5允许两家。"
+ },
  "country_ch_soft_power_income_add": {
   "en": "Monthly [concept_ch_soft_power]",
   "zh": "每月[concept_ch_soft_power]"
@@ -608,8 +616,8 @@
   "zh": "家庭温室气体排放"
  },
  "country_household_greenhouse_gas_emissions_mult_desc": {
-  "en": "Changes the household fossil-heating contribution to climate emissions. Reductions stack and are capped at complete elimination.",
-  "zh": "改变家庭化石燃料取暖对气候排放的贡献。减排效果可叠加，上限为完全消除。"
+  "en": "Changes what households' fossil heating adds to climate emissions. Reductions stack and are capped at complete elimination. The fuel in their cars and the fields and animals of peasants are not affected.",
+  "zh": "改变家庭化石燃料取暖对气候排放的贡献。减排效果可叠加，上限为完全消除。其汽车燃料以及农民的田地和牲畜不受影响。"
  },
  "country_ideology_resistance_mult": {
   "en": "Ideology Resistance",
@@ -1930,6 +1938,14 @@
  "country_subjugation_trade_strength_add_desc": {
   "en": "Bonus to your [concept_subjugation_strength] when leading a Trade League and the target's [concept_economic_dependence] on you is at least #b Reliant#! (level 3 of 5).",
   "zh": "领导贸易联盟且目标对你的[concept_economic_dependence]至少达到#b 依赖#!（5级中的第3级）时，你的[concept_subjugation_strength]获得的加成。"
+ },
+ "country_te_aw_effectiveness_mult": {
+  "en": "Wing Effectiveness",
+  "zh": "联队效能"
+ },
+ "country_te_aw_effectiveness_mult_desc": {
+  "en": "How much each of our [concept_te_aw_wing] counts for",
+  "zh": "我方每支[concept_te_aw_wing]发挥多大作用"
  },
  "country_te_mon_adopter_credit_standing_add": {
   "en": "Adopters’ [concept_banking_credit_standing]",
@@ -6324,8 +6340,8 @@
   "zh": "温室气体排放"
  },
  "state_greenhouse_gas_emissions_add_desc": {
-  "en": "Greenhouse gas emissions from the fuel this location's buildings burn, less carbon capture and synthetic-fuel credits. National and market totals also count household heating, apply each state owner's policy reductions and subtract atmospheric carbon removal.",
-  "zh": "该地点建筑所燃烧燃料产生的温室气体排放，减去碳捕集和合成燃料抵扣。国家和市场总量还会计入家庭供暖，应用每个地区所有者的政策减排，并扣除大气碳清除。"
+  "en": "Greenhouse gas emissions from the coal and oil this location's buildings burn, less carbon capture and synthetic-fuel credits. Where coal or oil is the raw material of a product, only the share that burns counts. National and market totals add process emissions and households, apply each state owner's policy reductions and subtract atmospheric carbon removal.",
+  "zh": "该地点建筑燃烧煤炭和石油产生的温室气体排放，减去碳捕集和合成燃料抵扣。当煤炭或石油是某产品的原料时，只计算燃烧的部分。国家和市场总量还会计入过程排放和家庭排放，应用每个地区所有者的政策减排，并扣除大气碳清除。"
  },
  "state_harvest_condition_financial_panic_duration_mult": {
   "en": "[GetHarvestConditionType('financial_panic').GetName] [concept_harvest_condition] Duration",
@@ -6687,6 +6703,14 @@
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_transhumanist_name$.",
   "zh": "被$movement_transhumanist_name$吸引的[Concept('concept_pop', '人群')]比例的增减。"
  },
+ "state_process_emissions_add": {
+  "en": "Process Emissions",
+  "zh": "过程排放"
+ },
+ "state_process_emissions_add_desc": {
+  "en": "Greenhouse gases that no fuel is burned for: methane from cattle, rice paddies, coal mines and oil wells, nitrous oxide from fertilized fields, and the carbon that cement gives off as it is made. Carbon capture can't reach them, but the country's own industrial policy reductions do.",
+  "zh": "并非燃烧燃料产生的温室气体：牛群、稻田、煤矿和油井排放的甲烷，施肥农田排放的一氧化二氮，以及水泥生产过程中释放的碳。碳捕集无法处理它们，但本国的工业政策减排可以。"
+ },
  "state_public_health_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]公共卫生[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -6983,13 +7007,29 @@
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
   "zh": "该地区的$building_space_forces_base$所培训的人员，用于为所有者的舰队配备船员、充当海军陆战队作战，以及为其殖民地的人员模块配备人手：每点舰队实力需要#v 100#!，每个陆战营或每个模块等级需要#v 1,000#!。即使地区被占领，他们也照常计入，因为他们已经在轨道上了。"
  },
+ "state_te_aw_aircraft_add": {
+  "en": "[concept_te_aw_effectiveness] from Aircraft",
+  "zh": "来自飞机的[concept_te_aw_effectiveness]"
+ },
+ "state_te_aw_aircraft_add_desc": {
+  "en": "What these aircraft add to the country's [concept_te_aw_effectiveness] once its wings have rearmed, which takes two years",
+  "zh": "联队完成换装后这些飞机为该国[concept_te_aw_effectiveness]增加的数值，换装需要两年"
+ },
  "state_te_aw_base_add": {
-  "en": "Aircraft Battalions Served",
-  "zh": "可服务的飞机营数"
+  "en": "Air Wings Supplied",
+  "zh": "可供应的航空联队"
  },
  "state_te_aw_base_add_desc": {
-  "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
-  "zh": "该地区的$building_air_base$在[concept_te_aw_campaign]中可为多少个营的飞机提供服务"
+  "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
+  "zh": "该地区的$building_air_base$能为多少[concept_te_aw_wing]提供补给。其生产方式所列商品可维持一支联队待命。组建中或执行空袭的联队需购买更多。"
+ },
+ "state_te_resistance_add": {
+  "en": "[concept_te_resistance] under Occupation",
+  "zh": "占领下的[concept_te_resistance]"
+ },
+ "state_te_resistance_add_desc": {
+  "en": "Points added to where a state's Resistance is heading while an enemy holds it.",
+  "zh": "敌人占据一个地区期间，加到该地区抵抗趋向值上的点数。"
  },
  "state_urban_fertility_relief_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",

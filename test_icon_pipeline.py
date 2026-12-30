@@ -271,10 +271,9 @@ class RegistryTests(unittest.TestCase):
         # The Private Actors' law pledges use vanilla's promise icon (event_scales.dds), as vanilla's petitions do.
         self.assertEqual(defined - registered - merges,
                          {"je_nuclear_program", "je_te_map_room", "je_world_climate",
-                           "je_te_resistance", "je_te_occupation", "je_frontier_ai",
+                           "je_frontier_ai",
                            "je_te_cease_fire_line", "je_te_occ_land", "je_te_occ_power", "je_te_foreign_property", "je_te_one_party",
-                           "je_te_rebellions", "je_te_government_loans", "je_te_superpowers",
-                           "je_te_air_war"}
+                           "je_te_government_loans", "je_te_superpowers"}
                          | {"je_te_pa_pledge_%d" % n for n in range(1, PLEDGE_JE_SLOTS + 1)})
         self.assertEqual(registered - defined, set())
 
@@ -297,6 +296,7 @@ class LensCopyTests(unittest.TestCase):
         (d / "a.txt").write_bytes(b"\xef\xbb\xbf" + (
             "shown = {\n\tgroups = { general }\n}\n"
             "hidden = {\n\tshow_in_lens = no # comment\n\tpact = { show_in_lens = no }\n}\n"
+            "asks = {\n\trequires_approval = yes\n\tshow_in_lens = no\n}\n"
             "nested_only = {\n\tpact = {\n\t\tshow_in_lens = no\n\t}\n}\n").encode("utf-8"))
         icons = root / "gfx" / "interface" / "icons" / "diplomatic_action_icons"
         icons.mkdir(parents=True)

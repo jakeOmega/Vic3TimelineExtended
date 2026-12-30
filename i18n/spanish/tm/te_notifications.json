@@ -31,13 +31,69 @@
   "en": "Banking Panic",
   "es": "Pánico bancario"
  },
+ "alert_ch_slot_empty_action": {
+  "en": "$ch_sp_picker_title$ window",
+  "es": "Ventana de $ch_sp_picker_title$"
+ },
+ "alert_ch_slot_empty_desc": {
+  "en": "We have [concept_ch_specialty] slots open with nothing in them: #v [GetPlayer.MakeScope.ScriptValue('ch_slots_free')|0]#!. An empty slot wins no [concept_ch_prize].",
+  "es": "Tenemos huecos de [concept_ch_specialty|l] abiertos sin nada: #v [GetPlayer.MakeScope.ScriptValue('ch_slots_free')|0]#!. Un hueco vacío no gana ningún [concept_ch_prize|l]."
+ },
+ "alert_ch_slot_empty_hint": {
+  "en": "The $ch_sp_picker_title$ window lists every specialty with what it would win for us. A new choice takes years to establish, so an early one pays sooner.",
+  "es": "La ventana $ch_sp_picker_title$ enumera todas las especialidades y lo que ganaríamos con cada una. Una nueva elección tarda años en implantarse, así que una temprana rinde antes."
+ },
+ "alert_ch_slot_empty_name": {
+  "en": "Empty Specialty Slot",
+  "es": "Hueco de especialidad vacío"
+ },
+ "alert_ch_soft_power_falling_desc": {
+  "en": "Our [Concept('concept_ch_institute','Cultural Institutes')] cost more [concept_ch_soft_power] than we earn. We earn #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_gross')|1]#! a month and their upkeep is #v [GetPlayer.MakeScope.ScriptValue('ch_institute_upkeep')|1]#!. We hold #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!, and once that is gone we go into debt.",
+  "es": "Nuestros [Concept('concept_ch_institute','Institutos culturales')] cuestan más [concept_ch_soft_power|l] del que ganamos. Ganamos #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_gross')|1]#! al mes y su mantenimiento es de #v [GetPlayer.MakeScope.ScriptValue('ch_institute_upkeep')|1]#!. Tenemos #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!, y cuando se agote nos endeudaremos."
+ },
+ "alert_ch_soft_power_falling_hint": {
+  "en": "Closing an institute, from its host's diplomatic actions, lowers the upkeep of all the others. This alert is checked each month, so it can stay for a few weeks after one closes.",
+  "es": "Cerrar un instituto, desde las acciones diplomáticas de su anfitrión, reduce el mantenimiento de todos los demás. Esta alerta se comprueba cada mes, así que puede permanecer unas semanas después de que uno se cierre."
+ },
+ "alert_ch_soft_power_falling_name": {
+  "en": "Soft Power Falling",
+  "es": "El Poder blando disminuye"
+ },
+ "alert_ch_soft_power_full_action": {
+  "en": "$je_ch_widget_softpower_header$ section on the $te_window_tab_cultural_hegemony$ tab of the $te_systems_window_title$ window",
+  "es": "Sección $je_ch_widget_softpower_header$ de la pestaña $te_window_tab_cultural_hegemony$ de la ventana $te_systems_window_title$"
+ },
+ "alert_ch_soft_power_full_desc": {
+  "en": "We hold #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#! [concept_ch_soft_power] we can store, and we earn #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_display')|1]#! a month. Income that does not fit is lost.",
+  "es": "Tenemos #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! de los #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#! de [concept_ch_soft_power|l] que podemos almacenar, y ganamos #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_income_display')|1]#! al mes. Los ingresos que no caben se pierden."
+ },
+ "alert_ch_soft_power_full_hint": {
+  "en": "The $je_ch_widget_softpower_header$ section has the acts for our own country and our power bloc. Acts aimed at another country are among its diplomatic actions. This alert goes once the stock has room for a month's income.",
+  "es": "La sección $je_ch_widget_softpower_header$ tiene los actos para nuestro propio país y nuestro bloque de poder. Los actos dirigidos a otro país están entre sus acciones diplomáticas. Esta alerta desaparece cuando la reserva tiene sitio para los ingresos de un mes."
+ },
+ "alert_ch_soft_power_full_name": {
+  "en": "Soft Power Full",
+  "es": "Poder blando lleno"
+ },
+ "alert_ch_soft_power_in_debt_desc": {
+  "en": "Our [concept_ch_soft_power] is #R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!. While we are in debt, we gain more infamy, it decays more slowly, and our relations improve more slowly. The penalty is now at #R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_percent')|0]%#! of its full size.",
+  "es": "Nuestro [concept_ch_soft_power|l] es #R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!. Mientras estemos endeudados, ganamos más infamia, se reduce más despacio y nuestras relaciones mejoran más despacio. La penalización está ahora al #R [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_percent')|0]%#! de su tamaño total."
+ },
+ "alert_ch_soft_power_in_debt_hint": {
+  "en": "The penalty is at its full size at a debt of #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_limit')|0]#!, a year of our income before upkeep. If the debt still grows there, our newest [Concept('concept_ch_institute','Cultural Institute')] closes each month. This alert goes once the stock is back to zero.",
+  "es": "La penalización alcanza su tamaño total con una deuda de #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_debt_limit')|0]#!, un año de nuestros ingresos antes del mantenimiento. Si la deuda sigue creciendo en ese punto, cada mes se cierra nuestro [Concept('concept_ch_institute','Instituto cultural')] más reciente. Esta alerta desaparece cuando la reserva vuelve a cero."
+ },
+ "alert_ch_soft_power_in_debt_name": {
+  "en": "Soft Power in Debt",
+  "es": "Poder blando en deuda"
+ },
  "alert_colonial_empire_falling_action": {
   "en": "$te_window_tab_colonial_empire$ tab of the $te_systems_window_title$ window",
   "es": "Pestaña $te_window_tab_colonial_empire$ de la ventana de $te_systems_window_title$"
  },
  "alert_colonial_empire_falling_desc": {
-  "en": "[concept_colonial_stability] is #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!, under #v 30#!, and its projected change this month is #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!. At this rate it reads #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#! in a year. Below #v 40#! a colony with severely unaccepted people may declare independence, and at #v 0#! the empire collapses: up to three of our territories declare independence, two months apart.",
-  "es": "La [concept_colonial_stability|l] es #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!, inferior a #v 30#!, y su cambio previsto este mes es #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!. A este ritmo marcará #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#! dentro de un año. Por debajo de #v 40#!, una colonia con colectivos gravemente no aceptados puede declarar la independencia, y en #v 0#! el imperio se derrumba: hasta tres de nuestros territorios declaran la independencia, con dos meses de diferencia."
+  "en": "[concept_colonial_stability] is #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!, under #v 30#!, and its projected change this month is #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!. At this rate it reads #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#! in a year. Below #v 40#! a colony with severely unaccepted people may declare independence, and at #v 0#! the empire collapses: up to three of our territories declare independence, two months apart, then one every three months for as long as stability would still be falling.",
+  "es": "La [concept_colonial_stability|l] es #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!, inferior a #v 30#!, y su cambio previsto este mes es #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!. A este ritmo marcará #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#! dentro de un año. Por debajo de #v 40#!, una colonia con colectivos gravemente no aceptados puede declarar la independencia, y en #v 0#! el imperio se derrumba: hasta tres de nuestros territorios declaran la independencia, con dos meses de diferencia, y después uno cada tres meses mientras la estabilidad siguiera cayendo."
  },
  "alert_colonial_empire_falling_hint": {
   "en": "Why Stability Is Moving, in the $je_colonial_empire$ entry of the Journal and on the Colonial Empire tab of the Timeline Extended window, lists what moves the bar each month. Each level of a colonial program adds 33% of the program's full value to the bar.",
@@ -106,6 +162,34 @@
  "alert_nd_exchange_alert_name": {
   "en": "Nuclear Exchange Under Way",
   "es": "Intercambio nuclear en curso"
+ },
+ "alert_nd_freeze_over_ours_action": {
+  "en": "Military Panel",
+  "es": "Panel militar"
+ },
+ "alert_nd_freeze_over_ours_desc": {
+  "en": "The ten-year freeze on our nuclear weapons program, which we accepted in a nuclear crisis, has ended. The program still has no funding.",
+  "es": "La paralización de diez años de nuestro programa de armas nucleares, que aceptamos en una crisis nuclear, ha terminado. El programa sigue sin financiación."
+ },
+ "alert_nd_freeze_over_ours_hint": {
+  "en": "We can fund the program again under $je_nuclear_program_widget_programme_header$, in the $te_military_tab_nuclear$ tab of the Military panel. This alert goes when we do, or six months after the freeze ends.",
+  "es": "Podemos volver a financiar el programa en $je_nuclear_program_widget_programme_header$, en la pestaña $te_military_tab_nuclear$ del panel Ejército. Esta alerta desaparece cuando lo hagamos, o seis meses después de que termine la paralización."
+ },
+ "alert_nd_freeze_over_ours_name": {
+  "en": "Our Nuclear Freeze Has Ended",
+  "es": "Nuestra paralización nuclear ha terminado"
+ },
+ "alert_nd_freeze_over_theirs_action": {
+  "en": "Military Panel",
+  "es": "Panel militar"
+ },
+ "alert_nd_freeze_over_theirs_hint": {
+  "en": "A rival or hostile country that funds its program again can be threatened over it once more, as long as the world believes it has no warheads. This alert goes six months after the freeze ends.",
+  "es": "A un país rival u hostil que vuelva a financiar su programa se le puede amenazar de nuevo por ello, mientras el mundo crea que no tiene ojivas. Esta alerta desaparece seis meses después de que termine la paralización."
+ },
+ "alert_nd_freeze_over_theirs_name": {
+  "en": "A Nuclear Freeze Has Ended",
+  "es": "Una paralización nuclear ha terminado"
  },
  "alert_nd_high_alert_held_action": {
   "en": "Military Panel",
@@ -226,6 +310,22 @@
  "alert_sr_rival_may_lead_name": {
   "en": "A Rival May Lead the Race",
   "es": "Un rival puede liderar la carrera"
+ },
+ "alert_te_infantry_short_alert_action": {
+  "en": "Military Formation Panel",
+  "es": "El panel Formación militar"
+ },
+ "alert_te_infantry_short_alert_desc": {
+  "en": "Under #v [GetPlayer.MakeScope.ScriptValue('te_infantry_minimum_pct')|0]%#! of the battalions in [SCOPE.GetRootScope.GetMilitaryFormation.GetName] are [GetCombatUnitGroup('combat_unit_group_infantry').GetName] or [GetCombatUnitGroup('combat_unit_group_marines').GetName], so its general takes a penalty.",
+  "es": "Menos del #v [GetPlayer.MakeScope.ScriptValue('te_infantry_minimum_pct')|0]%#! de los batallones de [SCOPE.GetRootScope.GetMilitaryFormation.GetName] son [GetCombatUnitGroup('combat_unit_group_infantry').GetName] o [GetCombatUnitGroup('combat_unit_group_marines').GetName], así que su general sufre una penalización."
+ },
+ "alert_te_infantry_short_alert_hint": {
+  "en": "Recruit [GetCombatUnitGroup('combat_unit_group_infantry').GetName] or [GetCombatUnitGroup('combat_unit_group_marines').GetName], or move other battalions out. The penalty is updated every month.",
+  "es": "Recluta [GetCombatUnitGroup('combat_unit_group_infantry').GetName] o [GetCombatUnitGroup('combat_unit_group_marines').GetName], o traslada otros batallones fuera. La penalización se actualiza cada mes."
+ },
+ "alert_te_infantry_short_alert_name": {
+  "en": "Too Little Infantry: [SCOPE.GetRootScope.GetMilitaryFormation.GetName]",
+  "es": "Infantería insuficiente: [SCOPE.GetRootScope.GetMilitaryFormation.GetName]"
  },
  "alert_te_io_vote_open_action": {
   "en": "$te_io_title$ window",
@@ -391,6 +491,22 @@
   "en": "Banking Panic Unanswered",
   "es": "Pánico bancario sin respuesta"
  },
+ "ch_slot_empty_setting_name": {
+  "en": "Empty Specialty Slot",
+  "es": "Hueco de especialidad vacío"
+ },
+ "ch_soft_power_falling_setting_name": {
+  "en": "Soft Power Falling",
+  "es": "El Poder blando disminuye"
+ },
+ "ch_soft_power_full_setting_name": {
+  "en": "Soft Power Full",
+  "es": "Poder blando lleno"
+ },
+ "ch_soft_power_in_debt_setting_name": {
+  "en": "Soft Power in Debt",
+  "es": "Poder blando en deuda"
+ },
  "colonial_empire_falling_setting_name": {
   "en": "Colonial Stability Falling",
   "es": "Estabilidad colonial en descenso"
@@ -410,6 +526,14 @@
  "nd_exchange_alert_setting_name": {
   "en": "Nuclear Exchange Under Way",
   "es": "Intercambio nuclear en curso"
+ },
+ "nd_freeze_over_ours_setting_name": {
+  "en": "Our Nuclear Freeze Has Ended",
+  "es": "Nuestra paralización nuclear ha terminado"
+ },
+ "nd_freeze_over_theirs_setting_name": {
+  "en": "Another Country's Nuclear Freeze Has Ended",
+  "es": "La paralización nuclear de otro país ha terminado"
  },
  "nd_high_alert_held_setting_name": {
   "en": "Nuclear Forces Held at High Alert",
@@ -446,6 +570,46 @@
  "notification_banking_overdraft_lift_notice_name": {
   "en": "Intervention Budget Overdrawn",
   "es": "Presupuesto de intervención en descubierto"
+ },
+ "notification_ch_cover_blown_desc": {
+  "en": "[SCOPE.sCountry('ch_cover_host').GetName] has found a covert operation behind our Cultural Institute there. The institute is closed.",
+  "es": "[SCOPE.sCountry('ch_cover_host').GetName] ha descubierto una operación encubierta tras nuestro Instituto cultural allí. El instituto se ha cerrado."
+ },
+ "notification_ch_cover_blown_host_desc": {
+  "en": "We have closed the Cultural Institute of [SCOPE.sCountry('ch_cover_owner').GetName]. It was hiding a covert operation.",
+  "es": "Hemos cerrado el Instituto cultural de [SCOPE.sCountry('ch_cover_owner').GetName]. Ocultaba una operación encubierta."
+ },
+ "notification_ch_cover_blown_host_name": {
+  "en": "A Foreign Institute Closed",
+  "es": "Un instituto extranjero cerrado"
+ },
+ "notification_ch_cover_blown_name": {
+  "en": "Our Institute Is Exposed",
+  "es": "Nuestro instituto, descubierto"
+ },
+ "notification_ch_institute_unpaid_desc": {
+  "en": "We can no longer pay for all our [Concept('concept_ch_institute','Cultural Institutes')], so the newest, in [SCOPE.sCountry('ch_unpaid_host').GetName], has closed. If our [concept_ch_soft_power] debt still grows, another will close next month.",
+  "es": "Ya no podemos pagar todos nuestros [Concept('concept_ch_institute','Institutos culturales')], así que el más reciente, en [SCOPE.sCountry('ch_unpaid_host').GetName], se ha cerrado. Si nuestra deuda de [concept_ch_soft_power|l] sigue creciendo, el mes que viene se cerrará otro."
+ },
+ "notification_ch_institute_unpaid_name": {
+  "en": "An Institute We Couldn't Pay For",
+  "es": "Un instituto que no pudimos pagar"
+ },
+ "notification_ch_mediation_offered_desc": {
+  "en": "[SCOPE.sCountry('ch_mediator').GetName] has stepped in between us and [SCOPE.sCountry('ch_mediated_a').GetName]. Both countries will lose war support each week while its mediators work.",
+  "es": "[SCOPE.sCountry('ch_mediator').GetName] ha intervenido entre nosotros y [SCOPE.sCountry('ch_mediated_a').GetName]. Ambos países perderán apoyo a la guerra cada semana mientras trabajen sus mediadores."
+ },
+ "notification_ch_mediation_offered_name": {
+  "en": "Mediation Offered",
+  "es": "Mediación ofrecida"
+ },
+ "notification_ch_mediation_peace_desc": {
+  "en": "[SCOPE.sCountry('ch_mediated_a').GetName] and [SCOPE.sCountry('ch_mediated_b').GetName] have made peace while our mediators were at the table.",
+  "es": "[SCOPE.sCountry('ch_mediated_a').GetName] y [SCOPE.sCountry('ch_mediated_b').GetName] han hecho la paz mientras nuestros mediadores estaban en la mesa."
+ },
+ "notification_ch_mediation_peace_name": {
+  "en": "A Peace We Brokered",
+  "es": "Una paz que negociamos"
  },
  "notification_ch_we_games_revived_desc": {
   "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the Olympic Games and will host the first ones in two years. They will be held every four years after that.",
@@ -814,6 +978,14 @@
  "notification_decol_truce_proposal_declined_notice_name": {
   "en": "Truce Refused",
   "es": "Tregua rechazada"
+ },
+ "notification_decol_wave_stopped_notice_desc": {
+  "en": "Our colonial empire has stopped falling apart. Our [concept_colonial_stability] would no longer fall, so the territories we still hold stay with us for now.",
+  "es": "Nuestro imperio colonial ha dejado de desmoronarse. Nuestra [concept_colonial_stability|l] ya no iba a bajar, así que los territorios que aún conservamos se quedan con nosotros por ahora."
+ },
+ "notification_decol_wave_stopped_notice_name": {
+  "en": "The Collapse Stops",
+  "es": "El derrumbe se detiene"
  },
  "notification_espionage_agent_quietly_exposed_desc": {
   "en": "One of our intelligence operatives has been quietly returned via a prisoner exchange with [SCOPE.sCountry('espionage_catcher').GetName]. Our network in the region is compromised.",
@@ -3083,6 +3255,14 @@
   "en": "Sex Education Ended",
   "es": "Fin de la educación sexual"
  },
+ "notification_te_gar_taken_notice_desc": {
+  "en": "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel.",
+  "es": "La gente de [SCOPE.sState('te_gar_taken').GetName], que tomamos en la guerra, no nos quiere allí. Sin una [concept_te_reb_garrison|l], puede rebelarse."
+ },
+ "notification_te_gar_taken_notice_name": {
+  "en": "Conquered Land Needs a Garrison",
+  "es": "Las tierras conquistadas necesitan guarnición"
+ },
  "notification_te_io_msg_against_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
   "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha votado actuar contra nosotros durante cinco años."
@@ -3100,12 +3280,20 @@
   "es": "Se llama a los miembros"
  },
  "notification_te_io_msg_carried_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted [GetPlayer.GetCustom('te_io_ev_what')].",
-  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha aprobado en votación [GetPlayer.GetCustom('te_io_ev_what')]."
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha aprobado en votación [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')]."
  },
  "notification_te_io_msg_carried_name": {
   "en": "Motion Carried",
   "es": "Moción aprobada"
+ },
+ "notification_te_io_msg_embargo_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to embargo us. Every member that voted for it takes part.",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha votado embargarnos. Participan todos los miembros que votaron a favor."
+ },
+ "notification_te_io_msg_embargo_name": {
+  "en": "Embargoed by an Organization",
+  "es": "Embargados por una organización"
  },
  "notification_te_io_msg_ended_desc": {
   "en": "We are the last member of the [GetPlayer.GetCustom('te_io_ev_name')], and it is no more.",
@@ -3124,8 +3312,8 @@
   "es": "Expulsados por agresión"
  },
  "notification_te_io_msg_failed_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')].",
-  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha rechazado en votación [GetPlayer.GetCustom('te_io_ev_what')]."
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha rechazado en votación [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')]."
  },
  "notification_te_io_msg_failed_name": {
   "en": "Motion Defeated",
@@ -3138,6 +3326,22 @@
  "notification_te_io_msg_founded_name": {
   "en": "Organization Founded",
   "es": "Organización fundada"
+ },
+ "notification_te_io_msg_joined_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken a seat in the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "es": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] ha ocupado un puesto en la organización «[GetPlayer.GetCustom('te_io_ev_name')]»."
+ },
+ "notification_te_io_msg_joined_name": {
+  "en": "New Member",
+  "es": "Nuevo miembro"
+ },
+ "notification_te_io_msg_turned_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for our embargo on a fellow member.",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» nos ha expulsado por nuestro embargo a otro miembro."
+ },
+ "notification_te_io_msg_turned_name": {
+  "en": "Expelled for an Embargo",
+  "es": "Expulsados por un embargo"
  },
  "notification_te_law_replaced_notice_desc": {
   "en": "One of our laws could no longer stand with our other laws or with what we have researched. [SCOPE.sLaw('te_law_sweep_new_law').GetName] has taken its place.",
@@ -3816,8 +4020,8 @@
   "es": "Vence un compromiso con [SCOPE.sCompany('te_pa_note_firm').GetName]"
  },
  "notification_te_pa_pv_counter_note_desc": {
-  "en": "Our privileges have made the organization of the [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] entitled, and its Demand runs against what the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] wants. The [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] turns toward revolt, and stays more radical while the organization is past the line.",
-  "es": "Nuestros privilegios han hecho que la organización de [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] se considere con derechos adquiridos, y su Demanda va en contra de lo que quiere [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]. [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] se inclina hacia la revuelta y se mantiene más radical mientras la organización rebase el umbral."
+  "en": "Our privileges have made the organization of the [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] feel entitled, and its Demand runs against what the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] wants. The [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] turns toward revolt, and stays more radical while the organization keeps its privileges.",
+  "es": "Nuestros privilegios han hecho que la organización de [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] se sienta con derechos adquiridos, y su Demanda va en contra de lo que quiere [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]. [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] se inclina hacia la revuelta y se mantiene más radical mientras la organización conserve sus privilegios."
  },
  "notification_te_pa_pv_counter_note_name": {
   "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Turned Toward Revolt",
@@ -3903,6 +4107,70 @@
   "en": "Our Enemy Is Being Armed",
   "es": "Están armando a nuestro enemigo"
  },
+ "notification_te_px_offer_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has refused our arms.",
+  "es": "[SCOPE.sCountry('te_px_c').GetName] ha rechazado nuestras armas."
+ },
+ "notification_te_px_offer_refused_notice_name": {
+  "en": "Our Arms Were Refused",
+  "es": "Nuestras armas han sido rechazadas"
+ },
+ "notification_te_px_offer_taken_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has accepted our arms. We send them while its war lasts.",
+  "es": "[SCOPE.sCountry('te_px_c').GetName] ha aceptado nuestras armas. Las enviamos mientras dure su guerra."
+ },
+ "notification_te_px_offer_taken_notice_name": {
+  "en": "Our Arms Were Accepted",
+  "es": "Nuestras armas han sido aceptadas"
+ },
+ "notification_te_px_patron_war_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName], whose rebellion we armed, is fighting [SCOPE.sCountry('te_px_origin').GetName] for its independence. We can go on arming it with $te_px_offer_action$, in the diplomatic actions.",
+  "es": "[SCOPE.sCountry('te_px_rebels').GetName], cuya rebelión armamos, lucha contra [SCOPE.sCountry('te_px_origin').GetName] por su independencia. Podemos seguir armándolo con $te_px_offer_action$, en las acciones diplomáticas."
+ },
+ "notification_te_px_patron_war_notice_name": {
+  "en": "The Rebels We Armed Are at War",
+  "es": "Los rebeldes que armamos están en guerra"
+ },
+ "notification_te_px_rebels_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to the rebels in [SCOPE.sState('te_px_rb_seat').GetName].",
+  "es": "[SCOPE.sCountry('te_px_backer').GetName] está enviando armas y dinero a los rebeldes de [SCOPE.sState('te_px_rb_seat').GetName]."
+ },
+ "notification_te_px_rebels_armed_notice_name": {
+  "en": "Our Rebels Are Being Armed",
+  "es": "Están armando a nuestros rebeldes"
+ },
+ "notification_te_px_rebels_dropped_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped arming our rebels, as we demanded.",
+  "es": "[SCOPE.sCountry('te_px_backer').GetName] ha dejado de armar a nuestros rebeldes, como exigimos."
+ },
+ "notification_te_px_rebels_dropped_notice_name": {
+  "en": "The Rebels Lose a Backer",
+  "es": "Los rebeldes pierden un apoyo"
+ },
+ "notification_te_px_rebels_kept_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming our rebels.",
+  "es": "[SCOPE.sCountry('te_px_backer').GetName] seguirá armando a nuestros rebeldes."
+ },
+ "notification_te_px_rebels_kept_notice_name": {
+  "en": "Our Demand Was Refused",
+  "es": "Nuestra demanda ha sido rechazada"
+ },
+ "notification_te_px_rebels_over_notice_desc": {
+  "en": "The rebels in [SCOPE.sCountry('te_px_rb_t').GetName] are no longer fighting. The arms we sent are still there.",
+  "es": "Los rebeldes de [SCOPE.sCountry('te_px_rb_t').GetName] ya no luchan. Las armas que enviamos siguen allí."
+ },
+ "notification_te_px_rebels_over_notice_name": {
+  "en": "The Rebellion We Armed Is Over",
+  "es": "La rebelión que armamos ha terminado"
+ },
+ "notification_te_px_stake_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName] is at war with the government of [SCOPE.sCountry('te_px_origin').GetName]. We can send weapons to either side with $te_px_offer_action$, in the diplomatic actions.",
+  "es": "[SCOPE.sCountry('te_px_rebels').GetName] está en guerra con el gobierno de [SCOPE.sCountry('te_px_origin').GetName]. Podemos enviar armas a cualquiera de los bandos con $te_px_offer_action$, en las acciones diplomáticas."
+ },
+ "notification_te_px_stake_notice_name": {
+  "en": "Civil War Abroad",
+  "es": "Guerra civil en el extranjero"
+ },
  "notification_te_reb_spread_notice_desc": {
   "en": "The rebellion that began in [SCOPE.sState('te_reb_seat').GetName] has reached [SCOPE.sState('te_reb_spread_to').GetName].",
   "es": "La rebelión que empezó en [SCOPE.sState('te_reb_seat').GetName] ha llegado a [SCOPE.sState('te_reb_spread_to').GetName]."
@@ -3910,6 +4178,14 @@
  "notification_te_reb_spread_notice_name": {
   "en": "The Rebellion Spreads",
   "es": "La rebelión se extiende"
+ },
+ "notification_te_reb_start_notice_desc": {
+  "en": "The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] has taken up arms in [SCOPE.sState('te_reb_seat').GetName]. We are holding the towns. The answer can be changed in the journal.",
+  "es": "[SCOPE.sPoliticalMovement('te_reb_mv').GetName] ha tomado las armas en [SCOPE.sState('te_reb_seat').GetName]. Mantenemos las ciudades. La respuesta puede cambiarse en el diario."
+ },
+ "notification_te_reb_start_notice_name": {
+  "en": "A Rebellion Begins",
+  "es": "Comienza una rebelión"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
@@ -4490,6 +4766,10 @@
  "sr_rival_may_lead_setting_name": {
   "en": "Space Race Rival May Lead",
   "es": "Un rival de la carrera espacial puede liderar"
+ },
+ "te_infantry_short_alert_setting_name": {
+  "en": "Too Little Infantry",
+  "es": "Infantería insuficiente"
  },
  "te_io_vote_open_setting_name": {
   "en": "Vote Open",

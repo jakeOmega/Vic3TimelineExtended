@@ -1,0 +1,401 @@
+﻿# NATO, as a defense treaty between the United States and each ally, and America's treaties in Asia. Iceland has no army but is a
+# member. Dates are when each came into force
+TREATIES = {
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:GBR
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:CAN
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:FRA
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:BEL
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:NET
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:LUX
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:DEN
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:NOR
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:ICL
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:ITA
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:POR
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:GRE
+		is_draft = no
+		entered_into_force_on = 1952.2.18
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:TUR
+		is_draft = no
+		entered_into_force_on = 1952.2.18
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:GER
+		is_draft = no
+		entered_into_force_on = 1955.5.6
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:SPA
+		is_draft = no
+		entered_into_force_on = 1982.5.30
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:POL
+		is_draft = no
+		entered_into_force_on = 1999.3.12
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:CZE
+		is_draft = no
+		entered_into_force_on = 1999.3.12
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:HUN
+		is_draft = no
+		entered_into_force_on = 1999.3.12
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:EST
+		is_draft = no
+		entered_into_force_on = 2004.3.29
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:LAT
+		is_draft = no
+		entered_into_force_on = 2004.3.29
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:LIT
+		is_draft = no
+		entered_into_force_on = 2004.3.29
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:SLV
+		is_draft = no
+		entered_into_force_on = 2004.3.29
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:SLO
+		is_draft = no
+		entered_into_force_on = 2004.3.29
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:ROM
+		is_draft = no
+		entered_into_force_on = 2004.3.29
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:BUL
+		is_draft = no
+		entered_into_force_on = 2004.3.29
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:ALB
+		is_draft = no
+		entered_into_force_on = 2009.4.1
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:CRO
+		is_draft = no
+		entered_into_force_on = 2009.4.1
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:MON
+		is_draft = no
+		entered_into_force_on = 2017.6.5
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:MKD
+		is_draft = no
+		entered_into_force_on = 2020.3.27
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:FIN
+		is_draft = no
+		entered_into_force_on = 2023.4.4
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_nato
+		first_country = c:USA
+		second_country = c:SWE
+		is_draft = no
+		entered_into_force_on = 2024.3.7
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_security
+		first_country = c:USA
+		second_country = c:JAP
+		is_draft = no
+		entered_into_force_on = 1960.6.23
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_security
+		first_country = c:USA
+		second_country = c:SKO
+		is_draft = no
+		entered_into_force_on = 1954.11.17
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_security
+		first_country = c:USA
+		second_country = c:AST
+		is_draft = no
+		entered_into_force_on = 1952.4.29
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_security
+		first_country = c:USA
+		second_country = c:PHI
+		is_draft = no
+		entered_into_force_on = 1952.8.27
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	# Thailand has no treaty of its own with America: this is the Southeast Asia Treaty of 1954, which outlived its organization
+	create_treaty = {
+		name = te_modern_start_treaty_security
+		first_country = c:USA
+		second_country = c:SIA
+		is_draft = no
+		entered_into_force_on = 1955.2.19
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+}

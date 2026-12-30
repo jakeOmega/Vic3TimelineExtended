@@ -110,6 +110,8 @@ the atomic bombs in Japan is written by hand, in `common/scripted_effects/te_lat
 writes the characters, formations and naval bases (battalions bring their own barracks). `data/ship_names.csv` names the
 big ships and flagships, and `data/ship_designs.csv` holds the design each type of ship starts with.
 [docs/people_method.md](docs/people_method.md) has the rules. Run `build_economy.py` after a change to `data/forces/`, because arms factories are sized to the armies.
+`data/air_wings.csv` holds the Air Bases and their wings, which the same tool writes
+([docs/systems_method.md](docs/systems_method.md), "Air wings").
 `tools/read_fleets.py` lists each country's ships and designs in a save, to see what the AI did with them.
 
 ## Parties
@@ -154,7 +156,7 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
 - `common/character_templates/zz_te_late_start_executives.txt`: the heads of Misr and A. P. Møller, whose last years vanilla
   has swapped.
-- The colonial empires, spy networks, rocket research and expected living standards of 1946, in
+- The colonial empires, spy networks, rocket research, expected living standards and rebellions of 1946, in
   `common/scripted_effects/te_late_start_systems.txt`. [docs/systems_method.md](docs/systems_method.md) has the figures
   and their sources. `common/script_values/te_late_start_expectations.txt` follows `data/prewar_incomes.csv`: change both.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about

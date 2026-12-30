@@ -1,0 +1,143 @@
+﻿# The 2026 start: rebellions under way on January 1, 2026. Which, which not and why: docs/rebellions_method.md
+# Everything here waits for the main mod's Rebellions (te_reb_on). HELD is the Ground Held it opens with
+
+# No scope. Day 10, a day before the rebellions start, so that a new movement exists by then
+te_modern_start_rebellions_movements = {
+	te_modern_start_rebel_movement = { TAG = BUR TYPE = movement_cultural_minority LINK = culture WHO = cu:karen }
+	te_modern_start_rebel_movement = { TAG = BUR TYPE = movement_cultural_minority LINK = culture WHO = cu:shan }
+	te_modern_start_rebel_movement = { TAG = PAK TYPE = movement_religious_majority LINK = religion WHO = rel:sunni }
+	te_modern_start_rebel_movement = { TAG = SOM TYPE = movement_religious_majority LINK = religion WHO = rel:sunni }
+	te_modern_start_rebel_movement = { TAG = MAL TYPE = movement_religious_majority LINK = religion WHO = rel:sunni }
+	te_modern_start_rebel_movement = { TAG = MOS TYPE = movement_religious_majority LINK = religion WHO = rel:sunni }
+	te_modern_start_rebel_movement = { TAG = NIG TYPE = movement_religious_majority LINK = religion WHO = rel:sunni }
+	te_modern_start_rebel_cause = { TAG = ETH TYPE = movement_cultural_majority }
+	te_modern_start_rebel_cause = { TAG = CLM TYPE = movement_socialist }
+}
+
+# No scope. Day 11
+te_modern_start_rebellions_begin = {
+	# The Karen National Union and its allies
+	te_modern_start_rebellion = { TAG = BUR STATE = TENASSERIM HELD = 45 TYPE = movement_cultural_minority LINK = culture WHO = cu:karen }
+	# The armed groups of Shan State
+	te_modern_start_rebellion = { TAG = BUR STATE = SHAN_STATES HELD = 45 TYPE = movement_cultural_minority LINK = culture WHO = cu:shan }
+	# The Pakistani Taliban
+	te_modern_start_rebellion = { TAG = PAK STATE = PASHTUNISTAN HELD = 30 TYPE = movement_religious_majority LINK = religion WHO = rel:sunni }
+	# Al-Shabaab
+	te_modern_start_rebellion = { TAG = SOM STATE = SOMALILAND HELD = 50 TYPE = movement_religious_majority LINK = religion WHO = rel:sunni }
+	# JNIM, in both countries
+	te_modern_start_rebellion = { TAG = MAL STATE = EASTERN_MALI HELD = 45 TYPE = movement_religious_majority LINK = religion WHO = rel:sunni }
+	te_modern_start_rebellion = { TAG = MOS STATE = VOLTA HELD = 50 TYPE = movement_religious_majority LINK = religion WHO = rel:sunni }
+	# Boko Haram and the Islamic State's West Africa Province
+	te_modern_start_rebellion = { TAG = NIG STATE = BORNU HELD = 30 TYPE = movement_religious_majority LINK = religion WHO = rel:sunni }
+	# The Fano militias
+	te_modern_start_rebel_army = { TAG = ETH STATE = GONDER HELD = 40 TYPE = movement_cultural_majority }
+	# The ELN and the FARC's dissidents
+	te_modern_start_rebel_army = { TAG = CLM STATE = CAUCA HELD = 30 TYPE = movement_socialist }
+}
+
+# A people's or a faith's movement. LINK is culture or religion
+te_modern_start_rebel_movement = {
+	c:$TAG$ ?= {
+		if = {
+			limit = {
+				NOT = {
+					any_political_movement = {
+						is_political_movement_type = $TYPE$
+						$LINK$ ?= $WHO$
+					}
+				}
+			}
+			create_political_movement = { type = $TYPE$ $LINK$ = $WHO$ }
+		}
+	}
+}
+
+# A movement with neither
+te_modern_start_rebel_cause = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { NOT = { any_political_movement = { is_political_movement_type = $TYPE$ } } }
+			create_political_movement = { type = $TYPE$ }
+		}
+	}
+}
+
+te_modern_start_rebellion = {
+	c:$TAG$ ?= {
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = $TYPE$
+				$LINK$ ?= $WHO$
+				NOT = { has_variable = te_reb_seat }
+			}
+			save_scope_as = te_reb_mv
+		}
+	}
+	te_modern_start_rebels_rise = { TAG = $TAG$ STATE = $STATE$ HELD = $HELD$ }
+}
+
+te_modern_start_rebel_army = {
+	c:$TAG$ ?= {
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = $TYPE$
+				NOT = { has_variable = te_reb_seat }
+			}
+			save_scope_as = te_reb_mv
+		}
+	}
+	te_modern_start_rebels_rise = { TAG = $TAG$ STATE = $STATE$ HELD = $HELD$ }
+}
+
+# scope:te_reb_mv is the movement, if it was found; gone again afterwards, or the next rebellion could take this one's.
+# A new movement starts without activism and gains at most a hundredth a week. te_reb_act_event, what events did to it, pushes
+# it up by 0.32 from the first day and fades by 0.0025 a month
+te_modern_start_rebels_rise = {
+	if = {
+		limit = { exists = scope:te_reb_mv }
+		s:STATE_$STATE$.region_state:$TAG$ ?= {
+			if = {
+				limit = { te_reb_can_reach = yes }
+				te_reb_start = { HELD = $HELD$ }
+				set_variable = { name = te_reb_act_event value = 32 }
+				te_reb_stir = yes
+				set_variable = te_modern_start_rebels
+			}
+		}
+		clear_saved_scope = te_reb_mv
+	}
+}
+
+# No scope. Each month until 2028. The main mod sends a rebellion home when its movement has been under 0.4 of activism for six months,
+# and a movement that began in January 2026 needs most of a year to get there. A government can still beat it: Ground
+# Held of 10 or less for three months, after its first year
+te_modern_start_rebellions_keep = {
+	every_state = {
+		limit = {
+			has_variable = te_modern_start_rebels
+			te_reb_is_seat = yes
+		}
+		set_variable = { name = te_reb_calm value = 0 }
+	}
+}
+
+# No scope. Day 40
+te_modern_start_rebellions_check = {
+	if = {
+		limit = {
+			te_modern_start_rebels_stand = { TAG = BUR STATE = TENASSERIM }
+			te_modern_start_rebels_stand = { TAG = BUR STATE = SHAN_STATES }
+			te_modern_start_rebels_stand = { TAG = PAK STATE = PASHTUNISTAN }
+			te_modern_start_rebels_stand = { TAG = SOM STATE = SOMALILAND }
+			te_modern_start_rebels_stand = { TAG = MAL STATE = EASTERN_MALI }
+			te_modern_start_rebels_stand = { TAG = MOS STATE = VOLTA }
+			te_modern_start_rebels_stand = { TAG = NIG STATE = BORNU }
+			te_modern_start_rebels_stand = { TAG = ETH STATE = GONDER }
+			te_modern_start_rebels_stand = { TAG = CLM STATE = CAUCA }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_rebellions date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_rebellions (one of the nine rebellions of January 2026 never started or is gone: the TE_REB lines show which ones began)"
+	}
+}

@@ -1,0 +1,9 @@
+﻿# The 2026 start's rebellions, for their self-check
+
+# No scope. A rebellion we started has its seat in this state
+te_modern_start_rebels_stand = {
+	s:STATE_$STATE$.region_state:$TAG$ ?= {
+		te_reb_is_seat = yes
+		has_variable = te_modern_start_rebels
+	}
+}

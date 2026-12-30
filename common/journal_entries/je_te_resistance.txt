@@ -11,7 +11,7 @@
 # switch, so an entry never outlives any of them.
 # ============================================================================
 je_te_resistance = {
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/event_icons/je_te_resistance.dds"
 
 	group = je_group_te_systems
 
@@ -128,7 +128,7 @@ je_te_resistance = {
 }
 
 je_te_occupation = {
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/event_icons/je_te_resistance.dds"
 
 	group = je_group_te_systems
 

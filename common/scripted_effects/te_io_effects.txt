@@ -777,6 +777,7 @@ te_io_draft = {
 				}
 			}
 		}
+		scope:te_io_o = { te_io_name_check = yes }
 	}
 }
 
@@ -972,6 +973,28 @@ te_io_name_pick = {
 			}
 		}
 		te_io_name_build = yes
+	}
+}
+# A name the world knows goes only to a group like the real one (te_io_name_earned): Poland and
+# two neighbors are no European Economic Community. Others get the founder's name, or an AI's own
+# mix. Asked once the willing are known. Scope: organization, a draft.
+te_io_name_check = {
+	if = {
+		limit = { te_io_name_earned = no }
+		set_variable = {
+			name = te_io_nm
+			value = {
+				value = var:te_io_k
+				multiply = 100
+				add = 10
+			}
+		}
+		if = {
+			limit = {
+				scope:te_io_fo = { is_player = no }
+			}
+			te_io_name_build = yes
+		}
 	}
 }
 # The parts a name can be built from, as they fit what it is for, and its emblem: a
@@ -2713,6 +2736,42 @@ te_io_calm = {
 			}
 		}
 	}
+}
+
+# One line a year for each organization, for a long run's log: its first purpose (1 defense, 2
+# trade, 3 consultation), whom it is for, and its size (docs/testing/organizations-playtest.md).
+# Scope: none.
+te_io_census = {
+	global_var:te_io_store = {
+		if = {
+			limit = { has_variable_list = te_io_all }
+			every_in_list = {
+				variable = te_io_all
+				debug_log = "TE_ORGANIZATIONS census founder=[THIS.Var('te_io_f').GetCountry.GetNameNoFormatting] purpose=[THIS.Var('te_io_k').GetValue|0] basis=[THIS.Var('te_io_b').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] since=[THIS.Var('te_io_y0').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}
+# A war has begun against scope:te_io_target, a member of some organization: how many countries
+# are in it, and how many of them sit in its defense organization. Scope: the play.
+te_io_war_note = {
+	set_global_variable = { name = te_io_log_in value = 0 }
+	set_global_variable = { name = te_io_log_beside value = 0 }
+	every_scope_play_involved = {
+		change_global_variable = { name = te_io_log_in add = 1 }
+		if = {
+			limit = {
+				NOT = { this = scope:te_io_target }
+				te_io_defends_with = { TARGET = scope:te_io_target }
+			}
+			change_global_variable = { name = te_io_log_beside add = 1 }
+		}
+	}
+	scope:te_io_target = {
+		debug_log = "TE_ORGANIZATIONS war target=[THIS.GetCountry.GetNameNoFormatting] countries=[GetGlobalVariable('te_io_log_in').GetValue|0] fellow_members=[GetGlobalVariable('te_io_log_beside').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	remove_global_variable = te_io_log_in
+	remove_global_variable = te_io_log_beside
 }
 
 # ---- a member is attacked ---------------------------------------------------

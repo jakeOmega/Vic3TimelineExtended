@@ -43,6 +43,8 @@ UNITS = {
     "aircraft": ("bomber_aircraft",),
     "marines": ("combined_arms_marines", "high_tier_marines", "mid_tier_marines", "low_tier_marines"),
 }
+# The Air Base's crews (common/production_methods/te_air_base_pms.txt) by the technology that brings them, best first
+CREWS = (("jet_engine_technology", "pm_air_base_jets"), ("bombing_aircraft", "pm_air_base"))
 ESCORTS = ("asw_destroyer", "destroyer", "torpedo_boat_destroyer", "torpedo_boat")
 # Ship: (the game's types, best first; how many real ships one of them stands for)
 SHIPS = {
@@ -203,6 +205,49 @@ def ship_name_problems() -> list[str]:
         found += [f"{where}: {n} ships of kind {kind!r} are named, but the fleet has {ship_count(row, kind) if kind in SHIPS else 0}"
                   for kind, n in used.items() if kind not in SHIPS or n > ship_count(row, kind)]
     return found + [f"ship_names: {tag} has {n} flagships" for tag, n in flagships.items() if n > 1]
+
+
+@cache
+def air_wings() -> list[dict[str, str]]:
+    """data/air_wings.csv: a country's Air Bases by state, a wing each, and the part of the wings that bombs."""
+    return build_map.read_table(build_map.DATA / "air_wings.csv")
+
+
+def air_crew(tag: str) -> str | None:
+    return next((method for tech, method in CREWS if tech in nations()[tag][1]), None) if tag in nations() else None
+
+
+def air_wing_problems() -> list[str]:
+    found, keys = [], {s["key"] for group in GROUPS for s in build_map.read_table(build_map.DATA / "sources" / f"{group}.csv")}
+    for row in air_wings():
+        tag, where = row["tag"], f"air_wings: {row['tag']}"
+        if not air_crew(tag):
+            found.append(f"{where} has no technology for an Air Base")
+            continue
+        found += [f"{where} holds no land in {s}" for s in amounts(row["bases"]) if s not in lands()[tag]]
+        found += [f"{where}: {s} needs a whole number of bases" for s, n in amounts(row["bases"]).items() if n < 1 or n % 1]
+        parts = [row["industry"], row["railways"]]
+        if not all(re.fullmatch(r"\d+", p) and int(p) % 5 == 0 for p in parts) or sum(map(int, parts)) > 100:
+            found.append(f"{where}: industry and railways are percentages in steps of 5, 100 together at most")
+        found += [f"{where}: no source {k!r}" for k in build_map.tags(row["sources"]) if k not in keys]
+    tags = [row["tag"] for row in air_wings()]
+    return found + [f"air_wings: two rows for {t}" for t in sorted({t for t in tags if tags.count(t) > 1})]
+
+
+def air_wing_script() -> str:
+    """The Air Bases of 1946 and their wings, standing: none has to be formed first."""
+    lines = [STAMP, "", "# Global scope, as the campaign opens. Script and not history, so that a game with the air war off gets no bases",
+             "te_late_start_air_wings = {", "\tif = {", "\t\tlimit = { te_air_war_on = yes }"]
+    for row in air_wings():
+        tag, bases = row["tag"], {s: int(n) for s, n in amounts(row["bases"]).items()}
+        levels, bombing = sum(bases.values()), int(row["industry"]) + int(row["railways"])
+        bombers = levels * bombing / 100
+        lines += [f"\t\tc:{tag} ?= {{",
+                  *(f"\t\t\tte_late_start_air_base = {{ TAG = {tag} STATE = STATE_{s} LEVELS = {n} CREW = {air_crew(tag)} }}"
+                    for s, n in bases.items()),
+                  f"\t\t\tte_late_start_wings_stand = {{ BOMBERS = {bombers:g} INTERCEPTORS = {levels - bombers:g} "
+                  f"INDUSTRY = {row['industry']} RAILWAYS = {row['railways']} }}", "\t\t}"]
+    return "\n".join([*lines, "\t}", "}", ""])
 
 
 @cache
@@ -380,7 +425,7 @@ def problems() -> list[str]:
     known = {(r["tag"], r["first"], r["last"]) for rows in (*(build_nations.read_rows("leaders", g) for g in GROUPS),
              build_map.read_table(build_map.DATA / "culture" / "luminaries.csv")) for r in rows}
     found += [f"lifespans: no {first} {last} of {tag}" for tag, first, last in lifespans() if (tag, first, last) not in known]
-    return found or [*barracks_problems(), *ship_name_problems(), *design_problems()]
+    return found or [*barracks_problems(), *ship_name_problems(), *design_problems(), *air_wing_problems()]
 
 
 @cache
@@ -556,6 +601,7 @@ def outputs() -> dict[Path, str]:
         lines += ["", f"INJECT:ship_type_{ship} = {{", "\tdefault_modifications = {",
                   *(f"\t\tship_mod_slot_{slot} = {module}" for slot, module in slots.items()), "\t}", "}"]
     found[common / "ship_types" / "zz_te_late_start_designs.txt"] = "\n".join([*lines, ""])
+    found[common / "scripted_effects" / "te_late_start_air_wings.txt"] = air_wing_script()
     if rulers:
         found[common / "scripted_effects" / "te_late_start_checks.txt"] = checks(rulers)
     if names:

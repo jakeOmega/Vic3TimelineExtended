@@ -66,9 +66,13 @@ te_ins_month = {
 	}
 }
 
+# A decentralized country can't hold a journal entry. Its states resist without one.
 te_ins_open_entry = {
 	if = {
-		limit = { NOT = { has_journal_entry = je_te_resistance } }
+		limit = {
+			NOT = { is_country_type = decentralized }
+			NOT = { has_journal_entry = je_te_resistance }
+		}
 		add_journal_entry = { type = je_te_resistance }
 		te_ins_sync_bar_occupied = yes
 	}
@@ -86,7 +90,10 @@ te_ins_start_occupiers = {
 		limit = { te_ins_held_share >= te_ins_shows_share }
 		every_in_list = {
 			variable = te_ins_occupiers
-			limit = { NOT = { has_journal_entry = je_te_occupation } }
+			limit = {
+				NOT = { is_country_type = decentralized }
+				NOT = { has_journal_entry = je_te_occupation }
+			}
 			add_journal_entry = { type = je_te_occupation }
 			te_ins_sync_bar_occupier = yes
 		}
@@ -1176,7 +1183,7 @@ te_ins_watch_month = {
 				limit = { te_ins_st_taken >= te_ins_rises_from }
 				set_variable = { name = te_ins_rise days = te_ins_rise_days }
 			}
-			debug_log = "TE_INS taken state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] resistance=[THIS.GetState.MakeScope.ScriptValue('te_ins_st_taken')|0] rifles=[THIS.GetState.MakeScope.ScriptValue('te_ins_st_rifles')|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_INS taken state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] resistance=[THIS.GetState.MakeScope.ScriptValue('te_ins_st_taken')|0] rifles=[THIS.GetState.MakeScope.ScriptValue('te_ins_st_rifles')|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		remove_variable = te_ins_s
 		remove_variable = te_ins_s_by

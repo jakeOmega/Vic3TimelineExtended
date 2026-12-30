@@ -168,8 +168,44 @@
   "de": "KI-optimierte Abläufe"
  },
  "pm_air_base": {
-  "en": "Air Base Operations",
-  "de": "Luftstützpunktbetrieb"
+  "en": "Propeller Aircraft Crews",
+  "de": "Propellerflugzeug-Besatzungen"
+ },
+ "pm_air_base_aerospace": {
+  "en": "Spaceplane Crews",
+  "de": "Raumflugzeug-Besatzungen"
+ },
+ "pm_air_base_fuel_antimatter": {
+  "en": "Antimatter Engines",
+  "de": "Antimaterietriebwerke"
+ },
+ "pm_air_base_fuel_hydrogen": {
+  "en": "Hydrogen Fuel",
+  "de": "Wasserstofftreibstoff"
+ },
+ "pm_air_base_fuel_microfusion": {
+  "en": "Microfusion Engines",
+  "de": "Mikrofusionstriebwerke"
+ },
+ "pm_air_base_fuel_oil": {
+  "en": "Aviation Fuel",
+  "de": "Flugtreibstoff"
+ },
+ "pm_air_base_jets": {
+  "en": "Jet Aircraft Crews",
+  "de": "Düsenflugzeug-Besatzungen"
+ },
+ "pm_air_base_orbital": {
+  "en": "Orbital Strike Craft Crews",
+  "de": "Orbitalangriffsschiff-Besatzungen"
+ },
+ "pm_air_base_stealth": {
+  "en": "Stealth Aircraft Crews",
+  "de": "Tarnkappenflugzeug-Besatzungen"
+ },
+ "pm_air_base_supersonic": {
+  "en": "Supersonic Aircraft Crews",
+  "de": "Überschallflugzeug-Besatzungen"
  },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
@@ -451,6 +487,10 @@
   "en": "Automated Loading and Unloading",
   "de": "Automatisiertes Be- und Entladen"
  },
+ "pm_automated_loading_and_unloading_principle_transport_3": {
+  "en": "Joint Automated Loading and Unloading",
+  "de": "Gemeinsames automatisiertes Be- und Entladen"
+ },
  "pm_automated_mechanical_harvesters": {
   "en": "Automated Mechanical Harvesters",
   "de": "Automatisierte mechanische Erntemaschinen"
@@ -506,6 +546,10 @@
  "pm_autonomous_trains": {
   "en": "Autonomous Trains",
   "de": "Autonome Züge"
+ },
+ "pm_autonomous_trains_principle_transport_3": {
+  "en": "Joint Autonomous Trains",
+  "de": "Gemeinsame autonome Züge"
  },
  "pm_axiom_space_hq": {
   "en": "Axiom Station Operations",
@@ -5067,6 +5111,10 @@
   "en": "Centralized Traffic Control",
   "de": "Zentralisierte Verkehrssteuerung"
  },
+ "pm_centralized_traffic_control_principle_transport_3": {
+  "en": "Joint Centralized Traffic Control",
+  "de": "Gemeinsame zentralisierte Verkehrssteuerung"
+ },
  "pm_cfr_bucharest_railway_works": {
   "en": "CFR Bucharest Railway Works",
   "de": "CFR-Eisenbahnwerke Bukarest"
@@ -5266,6 +5314,10 @@
  "pm_containerized_cargo": {
   "en": "Containerized Cargo",
   "de": "Containerfracht"
+ },
+ "pm_containerized_cargo_principle_transport_3": {
+  "en": "Joint Containerized Cargo",
+  "de": "Gemeinsame Containerfracht"
  },
  "pm_continuous_bleaching": {
   "en": "Continuous Bleaching",
@@ -5987,9 +6039,41 @@
   "en": "Galician Borysław Oil Field",
   "de": "Galizisches Ölfeld Borysław"
  },
+ "pm_garrison": {
+  "en": "Garrison Duty",
+  "de": "Garnisonsdienst"
+ },
+ "pm_garrison_armored": {
+  "en": "Armored Infantry",
+  "de": "Gepanzerte Infanterie"
+ },
  "pm_garrison_duty": {
   "en": "Garrison Duty",
   "de": "Garnisonsdienst"
+ },
+ "pm_garrison_line": {
+  "en": "Line Infantry",
+  "de": "Linieninfanterie"
+ },
+ "pm_garrison_mechanized": {
+  "en": "Mechanized Infantry",
+  "de": "Mechanisierte Infanterie"
+ },
+ "pm_garrison_robotic": {
+  "en": "Robotic Soldiers",
+  "de": "Robotersoldaten"
+ },
+ "pm_garrison_skirmish": {
+  "en": "Skirmish Infantry",
+  "de": "Plänklerinfanterie"
+ },
+ "pm_garrison_squad": {
+  "en": "Squad Infantry",
+  "de": "Truppinfanterie"
+ },
+ "pm_garrison_trench": {
+  "en": "Trench Infantry",
+  "de": "Grabeninfanterie"
  },
  "pm_gas_turbine_engines": {
   "en": "Gas Turbine Engines",
@@ -9655,6 +9739,10 @@
   "en": "Vactrain Freight",
   "de": "Vakuumzug-Fracht"
  },
+ "pm_vactrain_freight_principle_transport_3": {
+  "en": "Joint Vactrain Freight",
+  "de": "Gemeinsame Vakuumzug-Fracht"
+ },
  "pm_vactrains": {
   "en": "Vactrains",
   "de": "Vakuumzüge"
@@ -10040,8 +10128,8 @@
   "de": "Luft- und Raumfahrtindustrie"
  },
  "pmg_base_building_air_base": {
-  "en": "Base",
-  "de": "Stützpunkt"
+  "en": "Crews",
+  "de": "Besatzungen"
  },
  "pmg_base_building_airport": {
   "en": "Airport",
@@ -10078,6 +10166,10 @@
  "pmg_base_building_fusion_power": {
   "en": "Fusion Power",
   "de": "Fusionsenergie"
+ },
+ "pmg_base_building_garrison": {
+  "en": "Base",
+  "de": "Basis"
  },
  "pmg_base_building_highway": {
   "en": "Highway",
@@ -10894,6 +10986,10 @@
  "pmg_franco_belge_raismes_works": {
   "en": "Franco-Belge Raismes Works",
   "de": "Franco-Belge-Werke Raismes"
+ },
+ "pmg_fuel_building_air_base": {
+  "en": "Fuel",
+  "de": "Treibstoff"
  },
  "pmg_fundicao_ipanema_sorocaba_foundry": {
   "en": "Fundição Ipanema Sorocaba Foundry",

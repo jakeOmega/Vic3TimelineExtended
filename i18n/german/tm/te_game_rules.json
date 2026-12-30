@@ -83,10 +83,6 @@
   "en": "Batched Private Investment",
   "de": "Gebündelte Privatinvestitionen"
  },
- "rule_te_frontier_ai_rule": {
-  "en": "Frontier AI Race",
-  "de": "Wettlauf um Frontier-KI"
- },
  "rule_te_luminaries_rule": {
   "en": "Luminaries",
   "de": "Koryphäen"
@@ -99,13 +95,13 @@
   "en": "International Organizations",
   "de": "Internationale Organisationen"
  },
- "rule_te_political_violence_rule": {
-  "en": "Political Violence",
-  "de": "Politische Gewalt"
- },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
   "de": "Prinzipienplätze des Machtblocks"
+ },
+ "rule_te_rebellions_rule": {
+  "en": "Rebellions and Proxy Warfare",
+  "de": "Rebellionen und Stellvertreterkrieg"
  },
  "rule_te_small_economy_construction_rule": {
   "en": "Small-Economy Construction",
@@ -520,8 +516,8 @@
   "de": "Luftkrieg aktiviert"
  },
  "setting_te_air_war_enabled_desc": {
-  "en": "Countries at war can send bombers against an enemy's industry, railways or cities, and must defend against theirs. The raids damage states, kill people and change how long a country is willing to fight. This is new and has not been played much.",
-  "de": "Länder im Krieg können Bomber gegen die Industrie, die Eisenbahnen oder die Städte eines Feindes schicken und müssen sich gegen dessen Bomber verteidigen. Die Angriffe beschädigen Staaten, töten Menschen und verändern, wie lange ein Land zu kämpfen bereit ist. Dies ist neu und wurde noch wenig gespielt."
+  "en": "Air Bases form air wings, which bomb an enemy's industry, railways or cities, or intercept its bombers. The raids damage states, kill people and change how long a country is willing to fight.",
+  "de": "Luftstützpunkte stellen Luftgeschwader auf, die die Industrie, die Eisenbahnen oder die Städte eines Feindes bombardieren oder seine Bomber abfangen. Die Angriffe beschädigen Staaten, töten Menschen und verändern, wie lange ein Land zu kämpfen bereit ist."
  },
  "setting_te_batch_investment_disabled": {
   "en": "Batched Investment Disabled",
@@ -555,22 +551,6 @@
   "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
   "de": "Jedes Jahr misst ein Land, wie viele Neuankömmlinge, die seinen Hauptkulturen nicht ähneln, ankommen und sich niederlassen. Diese Reibung erhöht die Unterstützung für die Bewegungen der kulturellen Mehrheit und der Faschisten sowie die Militanz ihrer Organisationen. Eine radikale Stimmung und schwere Zeiten erhöhen diese Unterstützung ebenfalls."
  },
- "setting_te_frontier_ai_disabled": {
-  "en": "Frontier AI Race Disabled",
-  "de": "Wettlauf um Frontier-KI deaktiviert"
- },
- "setting_te_frontier_ai_disabled_desc": {
-  "en": "The Frontier AI Race [concept_journal_entry] is disabled. AI technologies and the $lawgroup_frontier_ai_control$ laws keep their ordinary effects. Turned off mid-game, the entry closes and its bonuses and damage go with it.",
-  "de": "Der [concept_journal_entry] Der Wettlauf um Frontier-KI ist deaktiviert. KI-Technologien und die Gesetze der Gruppe $lawgroup_frontier_ai_control$ behalten ihre gewöhnlichen Wirkungen. Wird die Regel mitten im Spiel abgeschaltet, wird der Eintrag geschlossen, und seine Boni und Schäden verschwinden mit ihm."
- },
- "setting_te_frontier_ai_enabled": {
-  "en": "Frontier AI Race Enabled",
-  "de": "Wettlauf um Frontier-KI aktiviert"
- },
- "setting_te_frontier_ai_enabled_desc": {
-  "en": "From $ai_agents$ on, every country has a [concept_journal_entry] that weighs how capable its AI systems are against how well it can control them. A capable system out of control can damage a country badly for years.",
-  "de": "Ab der Technologie $ai_agents$ hat jedes Land einen [concept_journal_entry], der abwägt, wie leistungsfähig seine KI-Systeme sind und wie gut es sie kontrollieren kann. Ein leistungsfähiges System, das außer Kontrolle gerät, kann einem Land jahrelang schweren Schaden zufügen."
- },
  "setting_te_luminaries_disabled": {
   "en": "Luminaries Disabled",
   "de": "Koryphäen deaktiviert"
@@ -600,8 +580,8 @@
   "de": "Erweiterte Verstaatlichung"
  },
  "setting_te_nationalization_enabled_desc": {
-  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. Untested.",
-  "de": "Ein Land, in dem Ausländern ein großer Teil der Wirtschaft gehört, erhält einen [concept_journal_entry]. Es kann der Regierung eines Eigentümers die Verstaatlichung ankündigen, ihre Antwort anhören und das Eigentum zum vollen Preis, zu einem Teil davon oder umsonst übernehmen. Ein nicht voll bezahlter Eigentümer kann eine Forderung geltend machen, einen Boykott organisieren oder mit Krieg drohen. Ungetestet."
+  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner not paid in full may claim, boycott or threaten war. The Nationalize button costs more. Untested.",
+  "de": "Ein Land, in dem Ausländern ein großer Teil der Wirtschaft gehört, erhält einen [concept_journal_entry]. Es kann der Regierung eines Eigentümers die Verstaatlichung ankündigen, ihre Antwort anhören und das Eigentum zum vollen Preis, zu einem Teil davon oder umsonst übernehmen. Ein nicht voll bezahlter Eigentümer kann eine Forderung geltend machen, einen Boykott organisieren oder mit Krieg drohen. Die Schaltfläche zur Verstaatlichung kostet mehr. Ungetestet."
  },
  "setting_te_organizations_disabled": {
   "en": "Organizations Disabled",
@@ -616,24 +596,8 @@
   "de": "Organisationen aktiviert"
  },
  "setting_te_organizations_enabled_desc": {
-  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much.",
-  "de": "Länder können ständige Organisationen für Verteidigung, Handel oder Beratung gründen und ihnen beitreten, mehreren zugleich und gleich welchem Block sie angehören. Die Mitglieder stimmen darüber ab, wer beitritt, wie eng sie gebunden sind und gegen wen sie vorgehen. Dies ist neu und wurde noch wenig gespielt."
- },
- "setting_te_political_violence_disabled": {
-  "en": "Political Violence Disabled",
-  "de": "Politische Gewalt deaktiviert"
- },
- "setting_te_political_violence_disabled_desc": {
-  "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
-  "de": "Der [concept_journal_entry] Politische Gewalt, seine Anschläge und seine Ereignisse sind deaktiviert. Extremistische Organisationen und ihre eigenen Anschläge bleiben. Wird dies im laufenden Spiel abgeschaltet, schließt sich der Eintrag, und seine Modifikatoren verschwinden mit ihm."
- },
- "setting_te_political_violence_enabled": {
-  "en": "Political Violence Enabled",
-  "de": "Politische Gewalt aktiviert"
- },
- "setting_te_political_violence_enabled_desc": {
-  "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
-  "de": "Sobald eine extremistische Gruppe in einem Land untertaucht oder zu den Waffen greift, verfolgt ein [concept_journal_entry], wie wahrscheinlich Anschläge kleiner Gruppen sind und wie verängstigt die Menschen sind, und die Regierung wählt, wie sie darauf antwortet."
+  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against.",
+  "de": "Länder können ständige Organisationen für Verteidigung, Handel oder Beratung gründen und ihnen beitreten, mehreren zugleich und gleich welchem Block sie angehören. Die Mitglieder stimmen darüber ab, wer beitritt, wie eng sie gebunden sind und gegen wen sie vorgehen."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",
@@ -666,6 +630,22 @@
  "setting_te_private_actors_enabled_desc": {
   "en": "Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
   "de": "Jedes Unternehmen wird zu einem Unternehmen mit eigenem Ziel, das jedes Jahr aus seinen Märkten, den Gesetzen und seinen Arbeitern abgelesen wird. Die Unternehmen der KI-Länder spielen genauso. Wird das System in einem laufenden Spiel ausgeschaltet, ruhen die Unternehmen und machen weiter, sobald es wieder eingeschaltet wird."
+ },
+ "setting_te_rebellions_disabled": {
+  "en": "Rebellions Disabled",
+  "de": "Rebellionen deaktiviert"
+ },
+ "setting_te_rebellions_disabled_desc": {
+  "en": "No rebellions, garrisons, resistance under occupation or arms for other countries' wars. Turned off mid-game, they end within a month, and garrisons already built stay until you take them down.",
+  "de": "Keine Rebellionen, Garnisonen, kein Widerstand unter Besatzung und keine Waffen für die Kriege anderer Länder. Wird dies mitten im Spiel abgeschaltet, enden sie innerhalb eines Monats, und bereits gebaute Garnisonen bleiben, bis man sie abreißt."
+ },
+ "setting_te_rebellions_enabled": {
+  "en": "Rebellions Enabled",
+  "de": "Rebellionen aktiviert"
+ },
+ "setting_te_rebellions_enabled_desc": {
+  "en": "An angry political movement can start a rebellion in the countryside, conquered or rebellious land needs garrisons, occupied states resist, and countries can send arms to a war or a rebellion they stay out of.",
+  "de": "Eine zornige Protestbewegung kann auf dem Land eine Rebellion beginnen, erobertes oder aufständisches Land braucht Garnisonen, besetzte Staaten leisten Widerstand, und Länder können Waffen an einen Krieg oder eine Rebellion liefern, aus denen sie sich heraushalten."
  },
  "setting_te_small_economy_construction_disabled": {
   "en": "Full Cost for Every Country",

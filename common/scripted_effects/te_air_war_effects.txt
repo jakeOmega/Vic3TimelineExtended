@@ -523,14 +523,15 @@ te_aw_refresh_bases = {
 	}
 }
 
-# Scope: an Air Base. A line left from another fuel does nothing, as the method has
+# Scope: an Air Base, which holds no variables: the engine reads the multiplier again there, so
+# it names ROOT, the country. A line left from another fuel does nothing, as the method has
 # no such good, and runs out.
 te_aw_buy = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_aw_buys_$GOOD$_modifier }
 	add_modifier = {
 		name = te_aw_buys_$GOOD$_modifier
 		months = 2
-		multiplier = var:te_aw_m_$BILL$
+		multiplier = root.var:te_aw_m_$BILL$
 	}
 }
 
@@ -572,7 +573,8 @@ te_aw_ai_order_bases = {
 	}
 }
 # In severe financial trouble (te_aw_ai_is_broke) for three months, and every three months
-# after while it lasts, the country closes its Air Base in the state that needs one least,
+# after while it lasts, the country closes a quarter of its Air Base levels (te_aw_ai_close_n),
+# in the state that needs them least,
 # and in peace orders none for five years, since a default can wipe its debt and leave it free
 # to build again (owner, 2026-12-29). Their wings go with them (te_aw_form_wings).
 te_aw_ai_close_bases = {
@@ -595,7 +597,24 @@ te_aw_ai_close_bases = {
 				order_by = te_aw_close_rank
 				position = 0
 				check_range_bounds = no
+				# No effect takes off part of a building, so what stays is built again.
+				set_variable = {
+					name = te_aw_left_lv
+					value = {
+						value = b:building_air_base.level
+						subtract = owner.te_aw_ai_close_n
+					}
+				}
 				remove_building = building_air_base
+				if = {
+					limit = { var:te_aw_left_lv >= 1 }
+					extended_timeline_build_specified_building_level = {
+						SPEC_TYPE = building_air_base
+						SPEC_LEVEL = var:te_aw_left_lv
+						SPEC_OWNER = owner
+					}
+				}
+				remove_variable = te_aw_left_lv
 			}
 		}
 	}
@@ -2101,6 +2120,8 @@ te_aw_ai_choose = {
 				is_losing_war_against = { ENEMY = scope:te_aw_e }
 				has_law = law_type:law_total_war
 			}
+			# Bombed itself, it keeps interceptors at home (the Soviet Union had 0.03, test game, 2026-12-30).
+			te_aw_raid_on_us <= 0
 			gold_reserves > te_aw_ai_reserve
 		}
 		set_local_variable = { name = te_aw_all value = 100 }

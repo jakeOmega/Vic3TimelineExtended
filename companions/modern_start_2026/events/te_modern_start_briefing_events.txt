@@ -1,0 +1,839 @@
+﻿# The 2026 start's opening briefings: where the player's country stands on January 1, 2026. One for each of 15 countries and a
+# general one (100). Sent once, to players only, by te_modern_start_briefings_opening; no option does anything. A line about a
+# system shows only where its game rule is on. Sources: docs/briefings_method.md
+namespace = te_briefing
+
+# United States
+te_briefing.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.1.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.1.d
+		}
+		first_valid = {
+			desc = te_briefing.1.d_ties
+		}
+		first_valid = {
+			desc = te_briefing.1.d_debt
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.1.d_nuclear
+				trigger = { has_game_rule = nuclear_weapons_enabled }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.1.d_space
+				trigger = { sr_space_race_on = yes }
+			}
+		}
+		first_valid = {
+			desc = te_briefing.1.d_trade
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/budget_hearing_congress.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:USA ?= this
+	}
+
+	option = {
+		name = te_briefing.1.a
+		default_option = yes
+	}
+}
+
+# China
+te_briefing.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.2.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.2.d
+		}
+		first_valid = {
+			desc = te_briefing.2.d_claims
+		}
+		first_valid = {
+			desc = te_briefing.2.d_ties
+		}
+		first_valid = {
+			desc = te_briefing.2.d_debt
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.2.d_people
+				trigger = { te_demog_cohorts_run = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.2.d_nuclear
+				trigger = { has_game_rule = nuclear_weapons_enabled }
+			}
+		}
+		first_valid = {
+			desc = te_briefing.2.d_trade
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/supply_chain_disruption.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:CHI ?= this
+	}
+
+	option = {
+		name = te_briefing.2.a
+		default_option = yes
+	}
+}
+
+# India
+te_briefing.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.3.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.3.d
+		}
+		first_valid = {
+			desc = te_briefing.3.d_claims
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.3.d_people
+				trigger = { te_demog_cohorts_run = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.3.d_nuclear
+				trigger = { has_game_rule = nuclear_weapons_enabled }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.3.d_space
+				trigger = { sr_space_race_on = yes }
+			}
+		}
+		first_valid = {
+			desc = te_briefing.3.d_trade
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/renewable_energy_installation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:BHT ?= this
+	}
+
+	option = {
+		name = te_briefing.3.a
+		default_option = yes
+	}
+}
+
+# Russia
+te_briefing.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.4.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.4.d
+		}
+		first_valid = {
+			desc = te_briefing.4.d_war
+		}
+		first_valid = {
+			desc = te_briefing.4.d_ties
+		}
+		first_valid = {
+			desc = te_briefing.4.d_sanctions
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.4.d_people
+				trigger = { te_demog_cohorts_run = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.4.d_nuclear
+				trigger = { has_game_rule = nuclear_weapons_enabled }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.4.d_space
+				trigger = { sr_space_race_on = yes }
+			}
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:RUS ?= this
+	}
+
+	option = {
+		name = te_briefing.4.a
+		default_option = yes
+	}
+}
+
+# Ukraine
+te_briefing.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.5.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.5.d
+		}
+		first_valid = {
+			desc = te_briefing.5.d_war
+		}
+		first_valid = {
+			desc = te_briefing.5.d_ties
+		}
+		first_valid = {
+			desc = te_briefing.5.d_debt
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.5.d_people
+				trigger = { te_demog_cohorts_run = yes }
+			}
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:UKR ?= this
+	}
+
+	option = {
+		name = te_briefing.5.a
+		default_option = yes
+	}
+}
+
+# Germany
+te_briefing.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.6.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.6.d
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.6.d_eu
+				trigger = { is_in_power_bloc = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.6.d_euro
+				trigger = {
+					is_in_power_bloc = yes
+					NOT = { has_game_rule = banking_system_disabled }
+				}
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.6.d_people
+				trigger = { te_demog_cohorts_run = yes }
+			}
+		}
+		first_valid = {
+			desc = te_briefing.6.d_ties
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/automation_robots_factory.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:GER ?= this
+	}
+
+	option = {
+		name = te_briefing.6.a
+		default_option = yes
+	}
+}
+
+# France
+te_briefing.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.7.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.7.d
+		}
+		first_valid = {
+			desc = te_briefing.7.d_debt
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.7.d_eu
+				trigger = { is_in_power_bloc = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.7.d_euro
+				trigger = {
+					is_in_power_bloc = yes
+					NOT = { has_game_rule = banking_system_disabled }
+				}
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.7.d_nuclear
+				trigger = { has_game_rule = nuclear_weapons_enabled }
+			}
+		}
+		first_valid = {
+			desc = te_briefing.7.d_ties
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/central_bank_policy.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:FRA ?= this
+	}
+
+	option = {
+		name = te_briefing.7.a
+		default_option = yes
+	}
+}
+
+# United Kingdom
+te_briefing.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.8.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.8.d
+		}
+		first_valid = {
+			desc = te_briefing.8.d_debt
+		}
+		first_valid = {
+			desc = te_briefing.8.d_claims
+		}
+		first_valid = {
+			desc = te_briefing.8.d_ties
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.8.d_nuclear
+				trigger = { has_game_rule = nuclear_weapons_enabled }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.8.d_climate
+				trigger = { has_game_rule = global_warming_enabled }
+			}
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:GBR ?= this
+	}
+
+	option = {
+		name = te_briefing.8.a
+		default_option = yes
+	}
+}
+
+# Japan
+te_briefing.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.9.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.9.d
+		}
+		first_valid = {
+			desc = te_briefing.9.d_vote
+		}
+		first_valid = {
+			desc = te_briefing.9.d_debt
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.9.d_people
+				trigger = { te_demog_cohorts_run = yes }
+			}
+		}
+		first_valid = {
+			desc = te_briefing.9.d_claims
+		}
+		first_valid = {
+			desc = te_briefing.9.d_ties
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/green_industry_factory.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:JAP ?= this
+	}
+
+	option = {
+		name = te_briefing.9.a
+		default_option = yes
+	}
+}
+
+# South Korea
+te_briefing.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.10.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.10.d
+		}
+		first_valid = {
+			desc = te_briefing.10.d_ties
+		}
+		first_valid = {
+			desc = te_briefing.10.d_claims
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.10.d_nuclear
+				trigger = { has_game_rule = nuclear_weapons_enabled }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.10.d_people
+				trigger = { te_demog_cohorts_run = yes }
+			}
+		}
+		first_valid = {
+			desc = te_briefing.10.d_trade
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/tech_innovation_showcase.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:SKO ?= this
+	}
+
+	option = {
+		name = te_briefing.10.a
+		default_option = yes
+	}
+}
+
+# Taiwan
+te_briefing.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.11.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.11.d
+		}
+		first_valid = {
+			desc = te_briefing.11.d_ties
+		}
+		first_valid = {
+			desc = te_briefing.11.d_chips
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.11.d_un
+				trigger = { NOT = { has_game_rule = united_nations_disabled } }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.11.d_people
+				trigger = { te_demog_cohorts_run = yes }
+			}
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/engineering_breakthrough_lab.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:TWN ?= this
+	}
+
+	option = {
+		name = te_briefing.11.a
+		default_option = yes
+	}
+}
+
+# Brazil
+te_briefing.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.12.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.12.d
+		}
+		first_valid = {
+			desc = te_briefing.12.d_vote
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.12.d_rate
+				trigger = { NOT = { has_game_rule = banking_system_disabled } }
+			}
+		}
+		first_valid = {
+			desc = te_briefing.12.d_debt
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.12.d_climate
+				trigger = { has_game_rule = global_warming_enabled }
+			}
+		}
+		first_valid = {
+			desc = te_briefing.12.d_trade
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/deforestation_contrast.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:BRZ ?= this
+	}
+
+	option = {
+		name = te_briefing.12.a
+		default_option = yes
+	}
+}
+
+# Iran
+te_briefing.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.13.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.13.d
+		}
+		first_valid = {
+			desc = te_briefing.13.d_ties
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.13.d_prices
+				trigger = { NOT = { has_game_rule = banking_system_disabled } }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.13.d_nuclear
+				trigger = { has_game_rule = nuclear_weapons_enabled }
+			}
+		}
+		first_valid = {
+			desc = te_briefing.13.d_sanctions
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/water_scarcity_queue.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:PER ?= this
+	}
+
+	option = {
+		name = te_briefing.13.a
+		default_option = yes
+	}
+}
+
+# Israel
+te_briefing.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.14.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.14.d
+		}
+		first_valid = {
+			desc = te_briefing.14.d_vote
+		}
+		first_valid = {
+			desc = te_briefing.14.d_claims
+		}
+		first_valid = {
+			desc = te_briefing.14.d_ties
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.14.d_nuclear
+				trigger = { has_game_rule = nuclear_weapons_enabled }
+			}
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/detente_summit_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:ISR ?= this
+	}
+
+	option = {
+		name = te_briefing.14.a
+		default_option = yes
+	}
+}
+
+# Nigeria
+te_briefing.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.15.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.15.d
+		}
+		first_valid = {
+			desc = te_briefing.15.d_vote
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.15.d_people
+				trigger = { te_demog_cohorts_run = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.15.d_rate
+				trigger = { NOT = { has_game_rule = banking_system_disabled } }
+			}
+		}
+		first_valid = {
+			desc = te_briefing.15.d_oil
+		}
+		first_valid = {
+			desc = te_briefing.15.d_armed
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/foreign_investment_opportunity.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+		c:NIG ?= this
+	}
+
+	option = {
+		name = te_briefing.15.a
+		default_option = yes
+	}
+}
+
+# Every other country
+te_briefing.100 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_briefing.100.t
+	desc = {
+		first_valid = {
+			desc = te_briefing.100.d
+		}
+		first_valid = {
+			desc = te_briefing.100.d_laws
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.100.d_war
+				trigger = { is_at_war = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.100.d_eu
+				trigger = {
+					is_in_power_bloc = yes
+					c:GER ?= { is_in_same_power_bloc = ROOT }
+				}
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.100.d_america
+				trigger = { c:USA ?= { any_scope_treaty = { binds = ROOT any_scope_article = { has_type = defensive_pact } } } }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.100.d_russia
+				trigger = { c:RUS ?= { any_scope_treaty = { binds = ROOT any_scope_article = { has_type = defensive_pact } } } }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.100.d_unseated
+				trigger = {
+					NOT = { has_game_rule = united_nations_disabled }
+					has_variable = un_unrecognized_government
+				}
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.100.d_transit
+				trigger = { any_scope_treaty = { any_scope_article = { has_type = transit_rights target_country = ROOT } } }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.100.d_climate
+				trigger = { has_game_rule = global_warming_enabled }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_briefing.100.d_people
+				trigger = { te_demog_cohorts_run = yes }
+			}
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/media_broadcast_global.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		is_player = yes
+	}
+
+	option = {
+		name = te_briefing.100.a
+		default_option = yes
+	}
+}

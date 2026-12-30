@@ -24,14 +24,6 @@ te_budget_level_institution_home_affairs = {
 	}
 }
 
-te_budget_level_institution_migration_controls = {
-	value = 0
-	if = {
-		limit = { has_institution = institution_migration_controls }
-		institution:institution_migration_controls = { add = investment }
-	}
-}
-
 te_budget_level_institution_ministry_of_commerce = {
 	value = 0
 	if = {
@@ -197,7 +189,6 @@ te_budget_institution_levels = {
 	add = te_budget_level_institution_colonial_affairs
 	add = te_budget_level_institution_health_system
 	add = te_budget_level_institution_home_affairs
-	add = te_budget_level_institution_migration_controls
 	add = te_budget_level_institution_ministry_of_commerce
 	add = te_budget_level_institution_ministry_of_consumer_protection
 	add = te_budget_level_institution_ministry_of_culture
@@ -235,12 +226,6 @@ te_budget_expense_institution_health_system = {
 te_budget_expense_institution_home_affairs = {
 	value = scope:institution_pool
 	multiply = te_budget_level_institution_home_affairs
-	divide = { value = scope:institution_levels min = 1 }
-}
-
-te_budget_expense_institution_migration_controls = {
-	value = scope:institution_pool
-	multiply = te_budget_level_institution_migration_controls
 	divide = { value = scope:institution_levels min = 1 }
 }
 
@@ -369,7 +354,6 @@ te_budget_allocated_institutions = {
 	add = te_budget_expense_institution_colonial_affairs
 	add = te_budget_expense_institution_health_system
 	add = te_budget_expense_institution_home_affairs
-	add = te_budget_expense_institution_migration_controls
 	add = te_budget_expense_institution_ministry_of_commerce
 	add = te_budget_expense_institution_ministry_of_consumer_protection
 	add = te_budget_expense_institution_ministry_of_culture
@@ -2108,7 +2092,6 @@ te_budget_expense_other = {
 	subtract = te_budget_expense_institution_colonial_affairs
 	subtract = te_budget_expense_institution_health_system
 	subtract = te_budget_expense_institution_home_affairs
-	subtract = te_budget_expense_institution_migration_controls
 	subtract = te_budget_expense_institution_ministry_of_commerce
 	subtract = te_budget_expense_institution_ministry_of_consumer_protection
 	subtract = te_budget_expense_institution_ministry_of_culture
@@ -2208,7 +2191,6 @@ te_budget_expense_administration_group = {
 	add = te_budget_expense_institution_colonial_affairs
 	add = te_budget_expense_institution_health_system
 	add = te_budget_expense_institution_home_affairs
-	add = te_budget_expense_institution_migration_controls
 	add = te_budget_expense_institution_ministry_of_commerce
 	add = te_budget_expense_institution_ministry_of_consumer_protection
 	add = te_budget_expense_institution_ministry_of_culture
@@ -2237,7 +2219,6 @@ te_budget_expense_administration_group_positive = {
 	add = te_budget_expense_institution_colonial_affairs_positive
 	add = te_budget_expense_institution_health_system_positive
 	add = te_budget_expense_institution_home_affairs_positive
-	add = te_budget_expense_institution_migration_controls_positive
 	add = te_budget_expense_institution_ministry_of_commerce_positive
 	add = te_budget_expense_institution_ministry_of_consumer_protection_positive
 	add = te_budget_expense_institution_ministry_of_culture_positive
@@ -2266,7 +2247,6 @@ te_budget_expense_administration_group_active = {
 	add = te_budget_expense_institution_colonial_affairs_active
 	add = te_budget_expense_institution_health_system_active
 	add = te_budget_expense_institution_home_affairs_active
-	add = te_budget_expense_institution_migration_controls_active
 	add = te_budget_expense_institution_ministry_of_commerce_active
 	add = te_budget_expense_institution_ministry_of_consumer_protection_active
 	add = te_budget_expense_institution_ministry_of_culture_active
@@ -2297,7 +2277,6 @@ te_budget_expense_administration_group_subtree_rows = {
 		add = te_budget_expense_institution_colonial_affairs_subtree_rows
 		add = te_budget_expense_institution_health_system_subtree_rows
 		add = te_budget_expense_institution_home_affairs_subtree_rows
-		add = te_budget_expense_institution_migration_controls_subtree_rows
 		add = te_budget_expense_institution_ministry_of_commerce_subtree_rows
 		add = te_budget_expense_institution_ministry_of_consumer_protection_subtree_rows
 		add = te_budget_expense_institution_ministry_of_culture_subtree_rows
@@ -2486,52 +2465,6 @@ te_budget_expense_institution_home_affairs_slice = {
 
 te_budget_expense_institution_home_affairs_share = {
 	value = scope:positive_expense_institution_home_affairs
-	divide = { value = scope:positive_total min = 0.001 }
-	min = 0
-	max = 1
-}
-
-te_budget_expense_institution_migration_controls_positive = {
-	value = scope:row_institution_migration_controls
-	min = 0
-}
-
-te_budget_expense_institution_migration_controls_active = {
-	value = 0
-	if = { limit = { NOT = { scope:row_institution_migration_controls = 0 } } value = 1 }
-}
-
-te_budget_expense_institution_migration_controls_subtree_rows = {
-	value = te_budget_expense_institution_migration_controls_active
-}
-
-te_budget_expense_institution_migration_controls_visible = {
-	value = 0
-	if = { limit = { scope:open_administration_group = 1 } value = te_budget_expense_institution_migration_controls_active }
-}
-
-te_budget_expense_institution_migration_controls_cached_amount = {
-	value = scope:row_institution_migration_controls
-}
-
-te_budget_expense_institution_migration_controls_in_slot = {
-	value = 0
-	if = {
-		limit = { scope:active_institution_migration_controls > 0 scope:rank_institution_migration_controls >= scope:row_slot scope:row_slot >= scope:rank_institution_migration_controls }
-		value = 1
-	}
-}
-
-te_budget_expense_institution_migration_controls_slice = {
-	value = 0
-	if = {
-		limit = { scope:open_administration_group = 1 }
-		value = scope:positive_expense_institution_migration_controls
-	}
-}
-
-te_budget_expense_institution_migration_controls_share = {
-	value = scope:positive_expense_institution_migration_controls
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -5476,7 +5409,6 @@ te_budget_expense_institution_colonial_affairs_display_rank = {
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_administration_group } add = scope:subtree_other }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system > scope:row_institution_colonial_affairs } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs > scope:row_institution_colonial_affairs } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls > scope:row_institution_colonial_affairs } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce > scope:row_institution_colonial_affairs } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection > scope:row_institution_colonial_affairs } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture > scope:row_institution_colonial_affairs } add = scope:subtree_institution_ministry_of_culture }
@@ -5521,7 +5453,6 @@ te_budget_expense_institution_health_system_display_rank = {
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_administration_group } add = scope:subtree_other }
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_health_system } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs > scope:row_institution_health_system } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls > scope:row_institution_health_system } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce > scope:row_institution_health_system } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection > scope:row_institution_health_system } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture > scope:row_institution_health_system } add = scope:subtree_institution_ministry_of_culture }
@@ -5566,7 +5497,6 @@ te_budget_expense_institution_home_affairs_display_rank = {
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_administration_group } add = scope:subtree_other }
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_home_affairs } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_home_affairs } add = scope:subtree_institution_health_system }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls > scope:row_institution_home_affairs } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce > scope:row_institution_home_affairs } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection > scope:row_institution_home_affairs } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture > scope:row_institution_home_affairs } add = scope:subtree_institution_ministry_of_culture }
@@ -5591,51 +5521,6 @@ te_budget_expense_institution_home_affairs_display_rank = {
 	}
 }
 
-te_budget_expense_institution_migration_controls_display_rank = {
-	value = 0
-	if = {
-		limit = { scope:open_administration_group = 1 }
-		value = 1
-		if = { limit = { scope:subtree_military > 0 scope:row_military > scope:row_administration_group } add = scope:subtree_military }
-		if = { limit = { scope:subtree_shipping > 0 scope:row_shipping > scope:row_administration_group } add = scope:subtree_shipping }
-		if = { limit = { scope:subtree_programmes > 0 scope:row_programmes > scope:row_administration_group } add = scope:subtree_programmes }
-		if = { limit = { scope:subtree_diplomacy > 0 scope:row_diplomacy > scope:row_administration_group } add = scope:subtree_diplomacy }
-		if = { limit = { scope:subtree_civil > 0 scope:row_civil > scope:row_administration_group } add = scope:subtree_civil }
-		if = { limit = { scope:subtree_construction > 0 scope:row_construction > scope:row_administration_group } add = scope:subtree_construction }
-		if = { limit = { scope:subtree_welfare > 0 scope:row_welfare > scope:row_administration_group } add = scope:subtree_welfare }
-		if = { limit = { scope:subtree_subsidies > 0 scope:row_subsidies > scope:row_administration_group } add = scope:subtree_subsidies }
-		if = { limit = { scope:subtree_subventions > 0 scope:row_subventions > scope:row_administration_group } add = scope:subtree_subventions }
-		if = { limit = { scope:subtree_government_losses > 0 scope:row_government_losses > scope:row_administration_group } add = scope:subtree_government_losses }
-		if = { limit = { scope:subtree_interest > 0 scope:row_interest > scope:row_administration_group } add = scope:subtree_interest }
-		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_administration_group } add = scope:subtree_additional }
-		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_administration_group } add = scope:subtree_other }
-		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_migration_controls } add = scope:subtree_institution_colonial_affairs }
-		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_migration_controls } add = scope:subtree_institution_health_system }
-		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_migration_controls } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_commerce }
-		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_consumer_protection }
-		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_culture }
-		if = { limit = { scope:subtree_institution_ministry_of_foreign_affairs > 0 scope:row_institution_ministry_of_foreign_affairs > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_foreign_affairs }
-		if = { limit = { scope:subtree_institution_ministry_of_intelligence_and_security > 0 scope:row_institution_ministry_of_intelligence_and_security > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_intelligence_and_security }
-		if = { limit = { scope:subtree_institution_ministry_of_international_aid > 0 scope:row_institution_ministry_of_international_aid > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_international_aid }
-		if = { limit = { scope:subtree_institution_ministry_of_labor > 0 scope:row_institution_ministry_of_labor > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_labor }
-		if = { limit = { scope:subtree_institution_ministry_of_propaganda > 0 scope:row_institution_ministry_of_propaganda > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_propaganda }
-		if = { limit = { scope:subtree_institution_ministry_of_refugee_affairs > 0 scope:row_institution_ministry_of_refugee_affairs > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_refugee_affairs }
-		if = { limit = { scope:subtree_institution_ministry_of_religion > 0 scope:row_institution_ministry_of_religion > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_religion }
-		if = { limit = { scope:subtree_institution_ministry_of_science > 0 scope:row_institution_ministry_of_science > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_science }
-		if = { limit = { scope:subtree_institution_ministry_of_the_environment > 0 scope:row_institution_ministry_of_the_environment > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_the_environment }
-		if = { limit = { scope:subtree_institution_ministry_of_thought_control > 0 scope:row_institution_ministry_of_thought_control > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_thought_control }
-		if = { limit = { scope:subtree_institution_ministry_of_urban_planning > 0 scope:row_institution_ministry_of_urban_planning > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_urban_planning }
-		if = { limit = { scope:subtree_institution_ministry_of_war > 0 scope:row_institution_ministry_of_war > scope:row_institution_migration_controls } add = scope:subtree_institution_ministry_of_war }
-		if = { limit = { scope:subtree_institution_national_bank > 0 scope:row_institution_national_bank > scope:row_institution_migration_controls } add = scope:subtree_institution_national_bank }
-		if = { limit = { scope:subtree_institution_police > 0 scope:row_institution_police > scope:row_institution_migration_controls } add = scope:subtree_institution_police }
-		if = { limit = { scope:subtree_institution_schools > 0 scope:row_institution_schools > scope:row_institution_migration_controls } add = scope:subtree_institution_schools }
-		if = { limit = { scope:subtree_institution_social_security > 0 scope:row_institution_social_security > scope:row_institution_migration_controls } add = scope:subtree_institution_social_security }
-		if = { limit = { scope:subtree_institution_workplace_safety > 0 scope:row_institution_workplace_safety > scope:row_institution_migration_controls } add = scope:subtree_institution_workplace_safety }
-		if = { limit = { scope:subtree_administration > 0 scope:row_administration > scope:row_institution_migration_controls } add = scope:subtree_administration }
-	}
-}
-
 te_budget_expense_institution_ministry_of_commerce_display_rank = {
 	value = 0
 	if = {
@@ -5657,7 +5542,6 @@ te_budget_expense_institution_ministry_of_commerce_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_commerce } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_commerce } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_commerce } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_commerce } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection > scope:row_institution_ministry_of_commerce } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture > scope:row_institution_ministry_of_commerce } add = scope:subtree_institution_ministry_of_culture }
 		if = { limit = { scope:subtree_institution_ministry_of_foreign_affairs > 0 scope:row_institution_ministry_of_foreign_affairs > scope:row_institution_ministry_of_commerce } add = scope:subtree_institution_ministry_of_foreign_affairs }
@@ -5702,7 +5586,6 @@ te_budget_expense_institution_ministry_of_consumer_protection_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_consumer_protection } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_consumer_protection } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_consumer_protection } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_consumer_protection } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_consumer_protection } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture > scope:row_institution_ministry_of_consumer_protection } add = scope:subtree_institution_ministry_of_culture }
 		if = { limit = { scope:subtree_institution_ministry_of_foreign_affairs > 0 scope:row_institution_ministry_of_foreign_affairs > scope:row_institution_ministry_of_consumer_protection } add = scope:subtree_institution_ministry_of_foreign_affairs }
@@ -5747,7 +5630,6 @@ te_budget_expense_institution_ministry_of_culture_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_culture } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_culture } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_culture } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_culture } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_culture } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_culture } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_foreign_affairs > 0 scope:row_institution_ministry_of_foreign_affairs > scope:row_institution_ministry_of_culture } add = scope:subtree_institution_ministry_of_foreign_affairs }
@@ -5792,7 +5674,6 @@ te_budget_expense_institution_ministry_of_foreign_affairs_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_foreign_affairs } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_foreign_affairs } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_foreign_affairs } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_foreign_affairs } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_foreign_affairs } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_foreign_affairs } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_foreign_affairs } add = scope:subtree_institution_ministry_of_culture }
@@ -5837,7 +5718,6 @@ te_budget_expense_institution_ministry_of_intelligence_and_security_display_rank
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_intelligence_and_security } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_intelligence_and_security } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_intelligence_and_security } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_intelligence_and_security } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_intelligence_and_security } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_intelligence_and_security } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_intelligence_and_security } add = scope:subtree_institution_ministry_of_culture }
@@ -5882,7 +5762,6 @@ te_budget_expense_institution_ministry_of_international_aid_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_international_aid } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_international_aid } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_international_aid } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_international_aid } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_international_aid } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_international_aid } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_international_aid } add = scope:subtree_institution_ministry_of_culture }
@@ -5927,7 +5806,6 @@ te_budget_expense_institution_ministry_of_labor_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_labor } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_labor } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_labor } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_labor } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_labor } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_labor } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_labor } add = scope:subtree_institution_ministry_of_culture }
@@ -5972,7 +5850,6 @@ te_budget_expense_institution_ministry_of_propaganda_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_propaganda } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_propaganda } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_propaganda } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_propaganda } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_propaganda } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_propaganda } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_propaganda } add = scope:subtree_institution_ministry_of_culture }
@@ -6017,7 +5894,6 @@ te_budget_expense_institution_ministry_of_refugee_affairs_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_refugee_affairs } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_refugee_affairs } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_refugee_affairs } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_refugee_affairs } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_refugee_affairs } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_refugee_affairs } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_refugee_affairs } add = scope:subtree_institution_ministry_of_culture }
@@ -6062,7 +5938,6 @@ te_budget_expense_institution_ministry_of_religion_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_religion } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_religion } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_religion } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_religion } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_religion } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_religion } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_religion } add = scope:subtree_institution_ministry_of_culture }
@@ -6107,7 +5982,6 @@ te_budget_expense_institution_ministry_of_science_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_science } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_science } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_science } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_science } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_science } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_science } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_science } add = scope:subtree_institution_ministry_of_culture }
@@ -6152,7 +6026,6 @@ te_budget_expense_institution_ministry_of_the_environment_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_the_environment } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_the_environment } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_the_environment } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_the_environment } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_the_environment } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_the_environment } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_the_environment } add = scope:subtree_institution_ministry_of_culture }
@@ -6197,7 +6070,6 @@ te_budget_expense_institution_ministry_of_thought_control_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_thought_control } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_thought_control } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_thought_control } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_thought_control } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_thought_control } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_thought_control } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_thought_control } add = scope:subtree_institution_ministry_of_culture }
@@ -6242,7 +6114,6 @@ te_budget_expense_institution_ministry_of_urban_planning_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_urban_planning } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_urban_planning } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_urban_planning } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_urban_planning } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_urban_planning } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_urban_planning } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_urban_planning } add = scope:subtree_institution_ministry_of_culture }
@@ -6287,7 +6158,6 @@ te_budget_expense_institution_ministry_of_war_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_ministry_of_war } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_ministry_of_war } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_ministry_of_war } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_ministry_of_war } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_ministry_of_war } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_ministry_of_war } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_ministry_of_war } add = scope:subtree_institution_ministry_of_culture }
@@ -6332,7 +6202,6 @@ te_budget_expense_institution_national_bank_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_national_bank } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_national_bank } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_national_bank } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_national_bank } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_national_bank } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_national_bank } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_national_bank } add = scope:subtree_institution_ministry_of_culture }
@@ -6377,7 +6246,6 @@ te_budget_expense_institution_police_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_police } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_police } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_police } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_police } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_police } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_police } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_police } add = scope:subtree_institution_ministry_of_culture }
@@ -6422,7 +6290,6 @@ te_budget_expense_institution_schools_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_schools } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_schools } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_schools } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_schools } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_schools } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_schools } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_schools } add = scope:subtree_institution_ministry_of_culture }
@@ -6467,7 +6334,6 @@ te_budget_expense_institution_social_security_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_social_security } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_social_security } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_social_security } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_social_security } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_social_security } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_social_security } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_social_security } add = scope:subtree_institution_ministry_of_culture }
@@ -6512,7 +6378,6 @@ te_budget_expense_institution_workplace_safety_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_institution_workplace_safety } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_institution_workplace_safety } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_institution_workplace_safety } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_institution_workplace_safety } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_institution_workplace_safety } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_institution_workplace_safety } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_institution_workplace_safety } add = scope:subtree_institution_ministry_of_culture }
@@ -6557,7 +6422,6 @@ te_budget_expense_administration_display_rank = {
 		if = { limit = { scope:subtree_institution_colonial_affairs > 0 scope:row_institution_colonial_affairs >= scope:row_administration } add = scope:subtree_institution_colonial_affairs }
 		if = { limit = { scope:subtree_institution_health_system > 0 scope:row_institution_health_system >= scope:row_administration } add = scope:subtree_institution_health_system }
 		if = { limit = { scope:subtree_institution_home_affairs > 0 scope:row_institution_home_affairs >= scope:row_administration } add = scope:subtree_institution_home_affairs }
-		if = { limit = { scope:subtree_institution_migration_controls > 0 scope:row_institution_migration_controls >= scope:row_administration } add = scope:subtree_institution_migration_controls }
 		if = { limit = { scope:subtree_institution_ministry_of_commerce > 0 scope:row_institution_ministry_of_commerce >= scope:row_administration } add = scope:subtree_institution_ministry_of_commerce }
 		if = { limit = { scope:subtree_institution_ministry_of_consumer_protection > 0 scope:row_institution_ministry_of_consumer_protection >= scope:row_administration } add = scope:subtree_institution_ministry_of_consumer_protection }
 		if = { limit = { scope:subtree_institution_ministry_of_culture > 0 scope:row_institution_ministry_of_culture >= scope:row_administration } add = scope:subtree_institution_ministry_of_culture }
@@ -7645,7 +7509,7 @@ te_budget_expense_cum_4 = {
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = te_budget_expense_institution_migration_controls_slice
+	add = te_budget_expense_institution_ministry_of_commerce_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -7656,8 +7520,8 @@ te_budget_expense_cum_5 = {
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
-	add = te_budget_expense_institution_ministry_of_commerce_slice
+	add = scope:positive_expense_institution_ministry_of_commerce
+	add = te_budget_expense_institution_ministry_of_consumer_protection_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -7668,9 +7532,9 @@ te_budget_expense_cum_6 = {
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
-	add = te_budget_expense_institution_ministry_of_consumer_protection_slice
+	add = scope:positive_expense_institution_ministry_of_consumer_protection
+	add = te_budget_expense_institution_ministry_of_culture_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -7681,10 +7545,10 @@ te_budget_expense_cum_7 = {
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
-	add = te_budget_expense_institution_ministry_of_culture_slice
+	add = scope:positive_expense_institution_ministry_of_culture
+	add = te_budget_expense_institution_ministry_of_foreign_affairs_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -7695,22 +7559,6 @@ te_budget_expense_cum_8 = {
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
-	add = scope:positive_expense_institution_ministry_of_commerce
-	add = scope:positive_expense_institution_ministry_of_consumer_protection
-	add = scope:positive_expense_institution_ministry_of_culture
-	add = te_budget_expense_institution_ministry_of_foreign_affairs_slice
-	divide = { value = scope:positive_total min = 0.001 }
-	min = 0
-	max = 1
-}
-
-te_budget_expense_cum_9 = {
-	value = 0
-	add = scope:positive_expense_institution_colonial_affairs
-	add = scope:positive_expense_institution_health_system
-	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7721,12 +7569,11 @@ te_budget_expense_cum_9 = {
 	max = 1
 }
 
-te_budget_expense_cum_10 = {
+te_budget_expense_cum_9 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7738,12 +7585,11 @@ te_budget_expense_cum_10 = {
 	max = 1
 }
 
-te_budget_expense_cum_11 = {
+te_budget_expense_cum_10 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7756,12 +7602,11 @@ te_budget_expense_cum_11 = {
 	max = 1
 }
 
-te_budget_expense_cum_12 = {
+te_budget_expense_cum_11 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7775,12 +7620,11 @@ te_budget_expense_cum_12 = {
 	max = 1
 }
 
-te_budget_expense_cum_13 = {
+te_budget_expense_cum_12 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7795,12 +7639,11 @@ te_budget_expense_cum_13 = {
 	max = 1
 }
 
-te_budget_expense_cum_14 = {
+te_budget_expense_cum_13 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7816,12 +7659,11 @@ te_budget_expense_cum_14 = {
 	max = 1
 }
 
-te_budget_expense_cum_15 = {
+te_budget_expense_cum_14 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7838,12 +7680,11 @@ te_budget_expense_cum_15 = {
 	max = 1
 }
 
-te_budget_expense_cum_16 = {
+te_budget_expense_cum_15 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7861,12 +7702,11 @@ te_budget_expense_cum_16 = {
 	max = 1
 }
 
-te_budget_expense_cum_17 = {
+te_budget_expense_cum_16 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7885,12 +7725,11 @@ te_budget_expense_cum_17 = {
 	max = 1
 }
 
-te_budget_expense_cum_18 = {
+te_budget_expense_cum_17 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7910,12 +7749,11 @@ te_budget_expense_cum_18 = {
 	max = 1
 }
 
-te_budget_expense_cum_19 = {
+te_budget_expense_cum_18 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7936,12 +7774,11 @@ te_budget_expense_cum_19 = {
 	max = 1
 }
 
-te_budget_expense_cum_20 = {
+te_budget_expense_cum_19 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7963,12 +7800,11 @@ te_budget_expense_cum_20 = {
 	max = 1
 }
 
-te_budget_expense_cum_21 = {
+te_budget_expense_cum_20 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -7991,12 +7827,11 @@ te_budget_expense_cum_21 = {
 	max = 1
 }
 
-te_budget_expense_cum_22 = {
+te_budget_expense_cum_21 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -8020,12 +7855,11 @@ te_budget_expense_cum_22 = {
 	max = 1
 }
 
-te_budget_expense_cum_23 = {
+te_budget_expense_cum_22 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -8050,12 +7884,11 @@ te_budget_expense_cum_23 = {
 	max = 1
 }
 
-te_budget_expense_cum_24 = {
+te_budget_expense_cum_23 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -8081,12 +7914,11 @@ te_budget_expense_cum_24 = {
 	max = 1
 }
 
-te_budget_expense_cum_25 = {
+te_budget_expense_cum_24 = {
 	value = 0
 	add = scope:positive_expense_institution_colonial_affairs
 	add = scope:positive_expense_institution_health_system
 	add = scope:positive_expense_institution_home_affairs
-	add = scope:positive_expense_institution_migration_controls
 	add = scope:positive_expense_institution_ministry_of_commerce
 	add = scope:positive_expense_institution_ministry_of_consumer_protection
 	add = scope:positive_expense_institution_ministry_of_culture
@@ -8113,7 +7945,7 @@ te_budget_expense_cum_25 = {
 	max = 1
 }
 
-te_budget_expense_cum_26 = {
+te_budget_expense_cum_25 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = te_budget_expense_military_slice
@@ -8122,7 +7954,7 @@ te_budget_expense_cum_26 = {
 	max = 1
 }
 
-te_budget_expense_cum_27 = {
+te_budget_expense_cum_26 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = te_budget_expense_army_slice
@@ -8131,7 +7963,7 @@ te_budget_expense_cum_27 = {
 	max = 1
 }
 
-te_budget_expense_cum_28 = {
+te_budget_expense_cum_27 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = te_budget_expense_army_wages_slice
@@ -8140,7 +7972,7 @@ te_budget_expense_cum_28 = {
 	max = 1
 }
 
-te_budget_expense_cum_29 = {
+te_budget_expense_cum_28 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_army_wages
@@ -8150,7 +7982,7 @@ te_budget_expense_cum_29 = {
 	max = 1
 }
 
-te_budget_expense_cum_30 = {
+te_budget_expense_cum_29 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_army
@@ -8160,7 +7992,7 @@ te_budget_expense_cum_30 = {
 	max = 1
 }
 
-te_budget_expense_cum_31 = {
+te_budget_expense_cum_30 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_army
@@ -8170,7 +8002,7 @@ te_budget_expense_cum_31 = {
 	max = 1
 }
 
-te_budget_expense_cum_32 = {
+te_budget_expense_cum_31 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_army
@@ -8181,7 +8013,7 @@ te_budget_expense_cum_32 = {
 	max = 1
 }
 
-te_budget_expense_cum_33 = {
+te_budget_expense_cum_32 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_army
@@ -8192,7 +8024,7 @@ te_budget_expense_cum_33 = {
 	max = 1
 }
 
-te_budget_expense_cum_34 = {
+te_budget_expense_cum_33 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_army
@@ -8204,7 +8036,7 @@ te_budget_expense_cum_34 = {
 	max = 1
 }
 
-te_budget_expense_cum_35 = {
+te_budget_expense_cum_34 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8214,7 +8046,7 @@ te_budget_expense_cum_35 = {
 	max = 1
 }
 
-te_budget_expense_cum_36 = {
+te_budget_expense_cum_35 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8224,7 +8056,7 @@ te_budget_expense_cum_36 = {
 	max = 1
 }
 
-te_budget_expense_cum_37 = {
+te_budget_expense_cum_36 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8235,7 +8067,7 @@ te_budget_expense_cum_37 = {
 	max = 1
 }
 
-te_budget_expense_cum_38 = {
+te_budget_expense_cum_37 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8247,7 +8079,7 @@ te_budget_expense_cum_38 = {
 	max = 1
 }
 
-te_budget_expense_cum_39 = {
+te_budget_expense_cum_38 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8258,7 +8090,7 @@ te_budget_expense_cum_39 = {
 	max = 1
 }
 
-te_budget_expense_cum_40 = {
+te_budget_expense_cum_39 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8269,7 +8101,7 @@ te_budget_expense_cum_40 = {
 	max = 1
 }
 
-te_budget_expense_cum_41 = {
+te_budget_expense_cum_40 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8281,7 +8113,7 @@ te_budget_expense_cum_41 = {
 	max = 1
 }
 
-te_budget_expense_cum_42 = {
+te_budget_expense_cum_41 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8294,7 +8126,7 @@ te_budget_expense_cum_42 = {
 	max = 1
 }
 
-te_budget_expense_cum_43 = {
+te_budget_expense_cum_42 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8308,7 +8140,7 @@ te_budget_expense_cum_43 = {
 	max = 1
 }
 
-te_budget_expense_cum_44 = {
+te_budget_expense_cum_43 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8323,7 +8155,7 @@ te_budget_expense_cum_44 = {
 	max = 1
 }
 
-te_budget_expense_cum_45 = {
+te_budget_expense_cum_44 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8339,7 +8171,7 @@ te_budget_expense_cum_45 = {
 	max = 1
 }
 
-te_budget_expense_cum_46 = {
+te_budget_expense_cum_45 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8356,7 +8188,7 @@ te_budget_expense_cum_46 = {
 	max = 1
 }
 
-te_budget_expense_cum_47 = {
+te_budget_expense_cum_46 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8374,7 +8206,7 @@ te_budget_expense_cum_47 = {
 	max = 1
 }
 
-te_budget_expense_cum_48 = {
+te_budget_expense_cum_47 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8393,7 +8225,7 @@ te_budget_expense_cum_48 = {
 	max = 1
 }
 
-te_budget_expense_cum_49 = {
+te_budget_expense_cum_48 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8413,7 +8245,7 @@ te_budget_expense_cum_49 = {
 	max = 1
 }
 
-te_budget_expense_cum_50 = {
+te_budget_expense_cum_49 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8434,7 +8266,7 @@ te_budget_expense_cum_50 = {
 	max = 1
 }
 
-te_budget_expense_cum_51 = {
+te_budget_expense_cum_50 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8456,7 +8288,7 @@ te_budget_expense_cum_51 = {
 	max = 1
 }
 
-te_budget_expense_cum_52 = {
+te_budget_expense_cum_51 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8479,7 +8311,7 @@ te_budget_expense_cum_52 = {
 	max = 1
 }
 
-te_budget_expense_cum_53 = {
+te_budget_expense_cum_52 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8503,7 +8335,7 @@ te_budget_expense_cum_53 = {
 	max = 1
 }
 
-te_budget_expense_cum_54 = {
+te_budget_expense_cum_53 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8515,7 +8347,7 @@ te_budget_expense_cum_54 = {
 	max = 1
 }
 
-te_budget_expense_cum_55 = {
+te_budget_expense_cum_54 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8527,7 +8359,7 @@ te_budget_expense_cum_55 = {
 	max = 1
 }
 
-te_budget_expense_cum_56 = {
+te_budget_expense_cum_55 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8540,7 +8372,7 @@ te_budget_expense_cum_56 = {
 	max = 1
 }
 
-te_budget_expense_cum_57 = {
+te_budget_expense_cum_56 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8553,7 +8385,7 @@ te_budget_expense_cum_57 = {
 	max = 1
 }
 
-te_budget_expense_cum_58 = {
+te_budget_expense_cum_57 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8567,7 +8399,7 @@ te_budget_expense_cum_58 = {
 	max = 1
 }
 
-te_budget_expense_cum_59 = {
+te_budget_expense_cum_58 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8582,7 +8414,7 @@ te_budget_expense_cum_59 = {
 	max = 1
 }
 
-te_budget_expense_cum_60 = {
+te_budget_expense_cum_59 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8598,7 +8430,7 @@ te_budget_expense_cum_60 = {
 	max = 1
 }
 
-te_budget_expense_cum_61 = {
+te_budget_expense_cum_60 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8615,7 +8447,7 @@ te_budget_expense_cum_61 = {
 	max = 1
 }
 
-te_budget_expense_cum_62 = {
+te_budget_expense_cum_61 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8633,7 +8465,7 @@ te_budget_expense_cum_62 = {
 	max = 1
 }
 
-te_budget_expense_cum_63 = {
+te_budget_expense_cum_62 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8652,7 +8484,7 @@ te_budget_expense_cum_63 = {
 	max = 1
 }
 
-te_budget_expense_cum_64 = {
+te_budget_expense_cum_63 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8672,7 +8504,7 @@ te_budget_expense_cum_64 = {
 	max = 1
 }
 
-te_budget_expense_cum_65 = {
+te_budget_expense_cum_64 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military

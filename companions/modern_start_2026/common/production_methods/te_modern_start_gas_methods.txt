@@ -1,0 +1,23 @@
+﻿# Natural gas, a choice beside carbon capture for a modern coal-fired plant. The game has no such good, so it burns coal here, and a
+# little more of it for the dearer fuel, with half the emissions: gas gives off about half as much for the same electricity.
+# In the seventeenth test game the plants that stand for gas captured their carbon instead: the steel, engines and fertilizer that takes,
+# and the electricity, made 71% of them run at a loss by July, and they kept 42% of their staff.
+# The extra coal has to stay cheap: the AI multiplies the score of a method it doesn't use by 0.6, so it keeps to gas or coal, whichever
+# it has. tools/build_economy.py reads this file (GAS)
+pm_te_modern_start_natural_gas = {
+	texture = "gfx/interface/icons/production_method_icons/gas_streetlights.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_urban_planning }
+	unlocking_production_methods = { pm_modern_coal-fired_plant }
+	disallowing_laws = { law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -2.00
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_coal_add = 2
+		}
+	}
+}

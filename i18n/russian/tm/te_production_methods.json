@@ -168,8 +168,44 @@
   "ru": "Операции, оптимизированные ИИ"
  },
  "pm_air_base": {
-  "en": "Air Base Operations",
-  "ru": "Работа авиабазы"
+  "en": "Propeller Aircraft Crews",
+  "ru": "Экипажи винтовой авиации"
+ },
+ "pm_air_base_aerospace": {
+  "en": "Spaceplane Crews",
+  "ru": "Экипажи космопланов"
+ },
+ "pm_air_base_fuel_antimatter": {
+  "en": "Antimatter Engines",
+  "ru": "Двигатели на антиматерии"
+ },
+ "pm_air_base_fuel_hydrogen": {
+  "en": "Hydrogen Fuel",
+  "ru": "Водородное топливо"
+ },
+ "pm_air_base_fuel_microfusion": {
+  "en": "Microfusion Engines",
+  "ru": "Микротермоядерные двигатели"
+ },
+ "pm_air_base_fuel_oil": {
+  "en": "Aviation Fuel",
+  "ru": "Авиатопливо"
+ },
+ "pm_air_base_jets": {
+  "en": "Jet Aircraft Crews",
+  "ru": "Экипажи реактивной авиации"
+ },
+ "pm_air_base_orbital": {
+  "en": "Orbital Strike Craft Crews",
+  "ru": "Экипажи орбитальных ударных аппаратов"
+ },
+ "pm_air_base_stealth": {
+  "en": "Stealth Aircraft Crews",
+  "ru": "Экипажи малозаметной авиации"
+ },
+ "pm_air_base_supersonic": {
+  "en": "Supersonic Aircraft Crews",
+  "ru": "Экипажи сверхзвуковой авиации"
  },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
@@ -387,6 +423,10 @@
   "en": "Automated Loading and Unloading",
   "ru": "Автоматизированная погрузка и разгрузка"
  },
+ "pm_automated_loading_and_unloading_principle_transport_3": {
+  "en": "Joint Automated Loading and Unloading",
+  "ru": "Совместная автоматизированная погрузка и разгрузка"
+ },
  "pm_automated_mechanical_harvesters": {
   "en": "Automated Mechanical Harvesters",
   "ru": "Автоматизированные механические комбайны"
@@ -442,6 +482,10 @@
  "pm_autonomous_trains": {
   "en": "Autonomous Trains",
   "ru": "Автономные поезда"
+ },
+ "pm_autonomous_trains_principle_transport_3": {
+  "en": "Joint Autonomous Trains",
+  "ru": "Совместные автономные поезда"
  },
  "pm_axiom_space_hq": {
   "en": "Axiom Station Operations",
@@ -5003,6 +5047,10 @@
   "en": "Centralized Traffic Control",
   "ru": "Централизованное управление движением"
  },
+ "pm_centralized_traffic_control_principle_transport_3": {
+  "en": "Joint Centralized Traffic Control",
+  "ru": "Совместное централизованное управление движением"
+ },
  "pm_cfr_bucharest_railway_works": {
   "en": "CFR Bucharest Railway Works",
   "ru": "Железнодорожные мастерские CFR в Бухаресте"
@@ -5162,6 +5210,10 @@
  "pm_containerized_cargo": {
   "en": "Containerized Cargo",
   "ru": "Контейнерные грузы"
+ },
+ "pm_containerized_cargo_principle_transport_3": {
+  "en": "Joint Containerized Cargo",
+  "ru": "Совместные контейнерные грузы"
  },
  "pm_continuous_bleaching": {
   "en": "Continuous Bleaching",
@@ -5723,9 +5775,41 @@
   "en": "Galician Borysław Oil Field",
   "ru": "Галицийское нефтяное месторождение Борислав"
  },
+ "pm_garrison": {
+  "en": "Garrison Duty",
+  "ru": "Гарнизонная служба"
+ },
+ "pm_garrison_armored": {
+  "en": "Armored Infantry",
+  "ru": "Бронепехота"
+ },
  "pm_garrison_duty": {
   "en": "Garrison Duty",
   "ru": "Гарнизонная служба"
+ },
+ "pm_garrison_line": {
+  "en": "Line Infantry",
+  "ru": "Линейная пехота"
+ },
+ "pm_garrison_mechanized": {
+  "en": "Mechanized Infantry",
+  "ru": "Механизированная пехота"
+ },
+ "pm_garrison_robotic": {
+  "en": "Robotic Soldiers",
+  "ru": "Роботы-солдаты"
+ },
+ "pm_garrison_skirmish": {
+  "en": "Skirmish Infantry",
+  "ru": "Пехота застрельщиков"
+ },
+ "pm_garrison_squad": {
+  "en": "Squad Infantry",
+  "ru": "Пехотные отделения"
+ },
+ "pm_garrison_trench": {
+  "en": "Trench Infantry",
+  "ru": "Траншейная пехота"
  },
  "pm_gas_turbine_engines": {
   "en": "Gas Turbine Engines",
@@ -9059,6 +9143,10 @@
   "en": "Vactrain Freight",
   "ru": "Грузовые вакуумные поезда"
  },
+ "pm_vactrain_freight_principle_transport_3": {
+  "en": "Joint Vactrain Freight",
+  "ru": "Совместные грузовые вакуумные поезда"
+ },
  "pm_vactrains": {
   "en": "Vactrains",
   "ru": "Вакуумные поезда"
@@ -9440,8 +9528,8 @@
   "ru": "Фабрикатор передовых материалов"
  },
  "pmg_base_building_air_base": {
-  "en": "Base",
-  "ru": "База"
+  "en": "Crews",
+  "ru": "Экипажи"
  },
  "pmg_base_building_antimatter_engine": {
   "en": "Antimatter Engine",
@@ -9474,6 +9562,10 @@
  "pmg_base_building_fusion_power": {
   "en": "Fusion Power",
   "ru": "Термоядерная энергетика"
+ },
+ "pmg_base_building_garrison": {
+  "en": "Base",
+  "ru": "Основа"
  },
  "pmg_base_building_highway": {
   "en": "Highway",
@@ -10251,6 +10343,10 @@
   "en": "Franco-Belge Raismes Works",
   "ru": "Заводы Франко-Бельж в Реме"
  },
+ "pmg_fuel_building_air_base": {
+  "en": "Fuel",
+  "ru": "Топливо"
+ },
  "pmg_fundicao_ipanema_sorocaba_foundry": {
   "en": "Fundição Ipanema Sorocaba Foundry",
   "ru": "Литейный завод Фундисан Ипанема в Сорокабе"
@@ -10961,7 +11057,7 @@
  },
  "pmg_power_bloc_hq": {
   "en": "[concept_power_bloc] Headquarters",
-  "ru": "Штаб-квартира [Concept('concept_power_bloc','силового блока')]"
+  "ru": "Штаб-квартира [Concept('concept_power_bloc','блока государств')]"
  },
  "pmg_precision_environmental_management": {
   "en": "Precision Environmental Management",

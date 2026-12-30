@@ -4,7 +4,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 A country forms air wings at its Air Bases out of aeroplanes, fuel, ammunition and people. They bomb an enemy's industry,
 railways or cities, or intercept its bombers. Aircraft in armies are close air support and take no part. Behind the
-`te_air_war_rule` game rule, off by default until it has been played; every reader goes through `te_air_war_on`.
+`te_air_war_rule` game rule, on by default (owner, 2026-12-29); every reader goes through `te_air_war_on`.
 Redesigned 2026-12-28 with the owner, who commented on the design before it was built.
 
 Files: `te_air_war_*` in `common/scripted_effects/` (its header lists every variable), `scripted_triggers/`,
@@ -184,7 +184,7 @@ Orders are chosen each month in `te_aw_ai_choose`, never by the buttons. Home De
 20% would get through, or when a stronger enemy is bombing it. Cities only under Total War, and then only when it is
 losing or bombed itself: half its bombers, with half on industry. Once the war is two years old, half on railways and half on
 industry. Otherwise three quarters on industry and a quarter on railways. It sends all its wings when losing or
-under Total War, 35% when short of half a year's raids in gold, and 65% otherwise.
+under Total War with nobody bombing it (2026-12-30: with raiders about, that left no interceptors at all), 35% when short of half a year's raids in gold, and 65% otherwise.
 
 It wants a wing for every ten battalions in peace and every four at war with an enemy in reach of either side, out of
 default and while they cost no more than a tenth of its military spending (`te_aw_may_build_base`). It also has to afford
@@ -193,9 +193,10 @@ of its weekly surplus, and their building and first wings within thirteen weeks'
 in reach those are a half, three tenths and 39 weeks, or it pays from its reserves. The upkeep counts goods and
 wages, of finished bases too. A country in
 severe trouble (`te_aw_ai_is_broke`: in default, or three quarters of its credit used and still borrowing, with no enemy in
-reach) closes the bases of one state after three months and every three months after, those worth least first, and in
+reach) closes a quarter of its levels after three months and every three months after, where they are worth least, and in
 peace orders none for five years (`te_aw_ai_close_bases`, owner, 2026-12-29). The engine's builder
-passes over most government buildings, so an AI country orders its bases itself: one level a month with two waiting at
+passes over most government buildings, so an AI country orders its bases itself, and `can_downsize` keeps the engine from
+taking them down to save money unless it has two more than it wants (`te_aw_ai_may_shed_base`, 2026-12-30): one level a month with two waiting at
 most, or two a month with four waiting at war with an enemy in reach (`te_aw_ai_order_bases`, 2026-12-29). It puts them first in
 states next to an enemy or across a sea from one, and in peace next to a rival (`te_aw_base_ai_value`), spread out and
 where there are people to staff them (`te_aw_base_site_rank`). In peace it goes back

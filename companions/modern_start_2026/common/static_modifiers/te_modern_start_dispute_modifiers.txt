@@ -1,0 +1,302 @@
+﻿# The 2026 start's disputes (docs/disputes_method.md). All are timed.
+
+te_dispute_court_case = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_dispute_river_posts = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = 5
+	country_military_goods_cost_mult = 0.1
+}
+
+te_dispute_claim_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_dispute_claim_sold = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_legitimacy_base_add = -8
+	state_trade_capacity_mult = 0.05
+}
+
+te_dispute_ruling_refused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 8
+	country_influence_mult = -0.1
+}
+
+te_dispute_ruling_accepted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = -10
+	country_influence_mult = 0.05
+}
+
+te_dispute_troops_east = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 5
+	country_military_goods_cost_mult = 0.1
+	country_influence_mult = -0.1
+}
+
+te_dispute_troops_opposite = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.1
+	country_legitimacy_base_add = 3
+}
+
+te_dispute_award_void = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_mult = 0.05
+}
+
+te_dispute_friends_called = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_dispute_border_settled = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	country_prestige_mult = 0.05
+}
+
+te_dispute_roads_west = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_infrastructure_mult = 0.1
+}
+
+te_dispute_land_held = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.1
+}
+
+te_dispute_terms_taken = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -8
+}
+
+te_dispute_dam_unbound = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_power_plant_throughput_add = 0.05
+	country_legitimacy_base_add = 5
+}
+
+te_dispute_flow_data = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_dispute_nile_rule = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	building_power_plant_throughput_add = -0.05
+	country_influence_mult = 0.1
+}
+
+te_dispute_nile_rule_egypt = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.03
+}
+
+te_dispute_nile_council = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_dispute_own_water = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.05
+}
+
+te_dispute_nile_friends = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_prestige_mult = 0.05
+	country_military_goods_cost_mult = 0.05
+}
+
+te_dispute_ringed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_influence_mult = -0.1
+}
+
+te_dispute_nile_calm = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 3
+}
+
+te_dispute_turbines_first = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_power_plant_throughput_add = 0.05
+	country_influence_mult = -0.05
+}
+
+te_dispute_dim_lights = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_power_plant_throughput_add = -0.05
+}
+
+te_dispute_rice_cut = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_group_bg_agriculture_throughput_add = -0.1
+}
+
+te_dispute_reserve_drawn = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_group_bg_agriculture_throughput_add = -0.04
+	building_power_plant_throughput_add = -0.05
+}
+
+te_dispute_campaign = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_dispute_constitution_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_dispute_new_constitution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_dispute_vote_lost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -3
+}
+
+te_dispute_vote_ignored = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -8
+}
+
+te_dispute_open_border = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.1
+}
+
+te_dispute_condition_held = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = -0.05
+}
+
+te_dispute_road_demanded = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_prestige_mult = 0.05
+	country_military_goods_cost_mult = 0.05
+	country_influence_mult = -0.05
+}
+
+te_dispute_rail_work = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_infrastructure_mult = 0.1
+}
+
+te_dispute_border_guard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.1
+	country_legitimacy_base_add = 3
+}
+
+te_dispute_road_conceded = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -10
+	state_trade_capacity_mult = 0.05
+}
+
+te_dispute_riyadh_talks = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_dispute_southern_campaign = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = 5
+	country_military_goods_cost_mult = 0.1
+}
+
+te_dispute_southern_front = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = 10
+	country_military_goods_cost_mult = 0.1
+}
+
+te_dispute_southern_autonomy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.05
+}
+
+te_dispute_one_command = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_prestige_mult = 0.1
+	country_military_goods_cost_mult = 0.05
+}
+
+te_dispute_steady_moon = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_space_race_risk_mult = -0.1
+}
+
+te_dispute_moon_push = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_space_race_progress_mult = 0.15
+	country_space_race_risk_mult = 0.1
+}
+
+te_dispute_moon_shared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_space_race_progress_mult = 0.05
+}
+
+te_dispute_good_sport = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_dispute_second_push = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_space_race_progress_mult = 0.2
+}
+
+te_dispute_unity_vote = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_dispute_bougainville_plan = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_legitimacy_base_add = -3
+}
+
+te_dispute_island_gone = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+	country_influence_mult = 0.05
+}
+
+te_dispute_self_government = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = -3
+}
+
+te_dispute_police_sent = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.05
+	country_legitimacy_base_add = 3
+}
+
+te_dispute_island_held = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.1
+	country_influence_mult = -0.1
+	country_legitimacy_base_add = 3
+}

@@ -2,11 +2,11 @@
 # STRATEGIC AIR WAR - triggers (docs/systems/mod_systems/air_war.md)
 # ============================================================================
 
-# Scope: any. THE SWITCH, the Strategic Air War game rule (te_air_war_rule), off
-# by default. Written against the enabled setting, so a game begun before the
-# rule plays as it did.
+# Scope: any. THE SWITCH, the Strategic Air War game rule (te_air_war_rule), on
+# by default. Written against the disabled setting, so a save from before the rule
+# (1.8.0) runs the system, as te_luminaries' trigger is.
 te_air_war_on = {
-	has_game_rule = te_air_war_enabled
+	NOT = { has_game_rule = te_air_war_disabled }
 }
 
 # Scope: country. It has air wings of its own to send.
@@ -211,6 +211,13 @@ te_aw_ai_is_broke = {
 			taking_loans = yes
 		}
 	}
+}
+
+# Scope: country. The engine may take down an AI country's Air Bases to save money while it has
+# two or more past what it wants, so that none is dropped and ordered again in turn. A country
+# in severe trouble closes its own, a few at a time (te_aw_ai_close_bases).
+te_aw_ai_may_shed_base = {
+	te_aw_ai_bases_wanted <= -2
 }
 
 # Scope: country. An AI country that can pay for one more base without going broke or giving

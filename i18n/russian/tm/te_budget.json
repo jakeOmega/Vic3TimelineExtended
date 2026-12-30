@@ -191,6 +191,14 @@
   "en": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
   "ru": "Расходы «Правительственной администрации», которые не берёт на себя ни один институт: неиспользованные мощности и бюрократия, использованная вне институтов."
  },
+ "te_budget_chart_air_bases": {
+  "en": "Air Bases",
+  "ru": "Авиабазы"
+ },
+ "te_budget_chart_air_bases_tt": {
+  "en": "The wages and goods of Air Bases, which form and keep the air wings of the strategic air war.",
+  "ru": "Зарплаты и товары авиабаз, которые формируют и содержат авиакрылья стратегической воздушной войны."
+ },
  "te_budget_chart_army": {
   "en": "Army",
   "ru": "Армия"
@@ -240,16 +248,16 @@
   "ru": "Итоги доходов и расходов не включают перевод в инвестиционный пул. В долю входят только положительные суммы: возврат остаётся в списке со своим знаком и нулевой долей, поэтому раскрытие группы никогда не меняет целое, а группу, чьи затраты и возвраты взаимно погашаются, всё равно можно раскрыть. Статьи «Прочие доходы» и «Прочие расходы» сводят перечисленные строки к итогам бюджета, включая временные потоки и некатегоризированные позиции."
  },
  "te_budget_chart_how_civil": {
-  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program: its weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
-  "ru": "Университеты, порты и прочие гражданские здания остаются в статье «Прочие гражданские здания», кроме «Космической программы»: её еженедельный операционный дефицит, зарплаты и пусковые мощности отражаются в статье «Расходы на программы» как часть «Космической гонки» и ограничены тем, что остаётся от гражданского итога после администрации. «Строительные товары» не включают перевод в инвестиционный пул, который финансирует частное строительство."
+  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program and Air Bases. The Space Program's weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, and that of Air Bases under Military. Both are capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
+  "ru": "Университеты, порты и прочие гражданские здания остаются в статье «Прочие гражданские здания», кроме «Космической программы» и авиабаз. Еженедельный операционный дефицит «Космической программы», её зарплаты и пусковые мощности отражаются в статье «Расходы на программы» как часть «Космической гонки», а дефицит авиабаз — в военных расходах. Оба ограничены тем, что остаётся от гражданского итога после администрации. «Строительные товары» не включают перевод в инвестиционный пул, который финансирует частное строительство."
  },
  "te_budget_chart_how_journal": {
   "en": "Banking, Covert Actions, Cultural Hegemony, the United Nations and other systems have rows of their own, each listing the sources applied now, with their multipliers and any decay. Their amounts are taken out of Additional Expenses or Income once, and only the unattributed remainder stays there. One-time treasury payments and costs in other resources are outside the weekly budget.",
   "ru": "У банковского дела, скрытых операций, культурной гегемонии, Организации Объединённых Наций и других систем есть собственные строки, в каждой из которых перечислены применяемые сейчас источники с их множителями и затуханием. Их суммы однократно вычитаются из дополнительных расходов или доходов, и там остаётся лишь неатрибутированный остаток. Разовые выплаты из казны и затраты в других ресурсах лежат вне недельного бюджета."
  },
  "te_budget_chart_how_military": {
-  "en": "Military includes army and navy wages, goods, slave upkeep, warship construction and warship maintenance; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration are already in the branch forecast and are not added again. Navy also includes warship construction and maintenance. Weekly operating balances can differ from wage forecasts, and Other Military Costs reconciles the difference.",
-  "ru": "Военные расходы включают зарплаты армии и флота, товары, содержание рабов, строительство военных кораблей и их обслуживание; «Перевозки и связи» охватывают суда снабжения и портовые связи. Зарплаты каждого рода войск — это их прогнозный итог за вычетом товаров. «Материалы и поддержка» — это товары плюс весь операционный дефицит логистических центров и морских укреплений, включая их зарплаты, товары и содержание рабов. Казармы, призыв и морское управление уже учтены в прогнозе рода войск и повторно не добавляются. «Флот» также включает строительство и обслуживание военных кораблей. Недельные операционные балансы могут отличаться от прогнозов зарплат, и «Прочие военные расходы» сводят эту разницу."
+  "en": "Military includes army and navy wages, goods, slave upkeep, warship construction and warship maintenance, and Air Bases, whose weekly operating deficit is their wages and goods; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration are already in the branch forecast and are not added again. Navy also includes warship construction and maintenance. Weekly operating balances can differ from wage forecasts, and Other Military Costs reconciles the difference.",
+  "ru": "Военные расходы включают зарплаты армии и флота, товары, содержание рабов, строительство военных кораблей и их обслуживание, а также авиабазы, еженедельный операционный дефицит которых складывается из их зарплат и товаров; «Перевозки и связи» охватывают суда снабжения и портовые связи. Зарплаты каждого рода войск — это их прогнозный итог за вычетом товаров. «Материалы и поддержка» — это товары плюс весь операционный дефицит логистических центров и морских укреплений, включая их зарплаты, товары и содержание рабов. Казармы, призыв и морское управление уже учтены в прогнозе рода войск и повторно не добавляются. «Флот» также включает строительство и обслуживание военных кораблей. Недельные операционные балансы могут отличаться от прогнозов зарплат, и «Прочие военные расходы» сводят эту разницу."
  },
  "te_budget_chart_how_sub_admin": {
   "en": "Administration",
@@ -286,10 +294,6 @@
  "te_budget_chart_institution_home_affairs_tt": {
   "en": "#b $institution_home_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
   "ru": "#b $institution_home_affairs$#!\\nУровень [TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0] из [TopScope.ScriptValue('te_budget_institution_levels')|0] уровней институтов: @money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D] из пула институтов @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
- },
- "te_budget_chart_institution_migration_controls_tt": {
-  "en": "#b $institution_migration_controls$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_migration_controls')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_migration_controls')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ru": "#b $institution_migration_controls$#!\\nУровень [TopScope.ScriptValue('te_budget_level_institution_migration_controls')|0] из [TopScope.ScriptValue('te_budget_institution_levels')|0] уровней институтов: @money![TopScope.ScriptValue('te_budget_expense_institution_migration_controls')|D] из пула институтов @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_commerce_tt": {
   "en": "#b $institution_ministry_of_commerce$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
@@ -388,8 +392,8 @@
   "ru": "Прочие военные расходы"
  },
  "te_budget_chart_military_adjustment_tt": {
-  "en": "The difference between the military total and its army and navy parts, from weekly balances that differ from wage forecasts.",
-  "ru": "Разница между военным итогом и суммой его частей по армии и флоту, возникающая из-за недельных балансов, отличающихся от прогнозов зарплат."
+  "en": "The difference between the military total and its army, navy and air base parts, from weekly balances that differ from wage forecasts.",
+  "ru": "Разница между военным итогом и суммой его частей по армии, флоту и авиабазам, возникающая из-за недельных балансов, отличающихся от прогнозов зарплат."
  },
  "te_budget_chart_navy": {
   "en": "Navy",

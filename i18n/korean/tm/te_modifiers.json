@@ -95,6 +95,14 @@
   "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "ko": "현행 반독점법이 금지하는 회사 카르텔에 대한 소송에서 정부의 승소 확률에 포인트 단위로 더합니다. [concept_judicial_independence]과 관계없이 온전히 반영되며, 확률은 5%에서 95% 사이를 유지합니다."
  },
+ "country_ch_institutes_free_add": {
+  "en": "[Concept('concept_ch_institute','Cultural Institutes')] without Upkeep",
+  "ko": "유지비 없는 [Concept('concept_ch_institute','문화원')]"
+ },
+ "country_ch_institutes_free_add_desc": {
+  "en": "How many [Concept('concept_ch_institute','Cultural Institutes')] the nation can keep without paying [concept_ch_soft_power] for them. Only whole ones count, so 2.5 allows two.",
+  "ko": "[concept_ch_soft_power]를 내지 않고 국가가 둘 수 있는 [Concept('concept_ch_institute','문화원')]의 수입니다. 온전한 수만 계산하므로 2.5이면 2곳을 둘 수 있습니다."
+ },
  "country_ch_soft_power_income_add": {
   "en": "Monthly [concept_ch_soft_power]",
   "ko": "월간 [concept_ch_soft_power]"
@@ -608,8 +616,8 @@
   "ko": "가정 온실가스 배출"
  },
  "country_household_greenhouse_gas_emissions_mult_desc": {
-  "en": "Changes the household fossil-heating contribution to climate emissions. Reductions stack and are capped at complete elimination.",
-  "ko": "가정의 화석 연료 난방이 기후 배출에 차지하는 몫을 바꿉니다. 감축 효과는 중첩되며 완전 제거가 한도입니다."
+  "en": "Changes what households' fossil heating adds to climate emissions. Reductions stack and are capped at complete elimination. The fuel in their cars and the fields and animals of peasants are not affected.",
+  "ko": "가정의 화석 연료 난방이 기후 배출에 더하는 양을 바꿉니다. 감축 효과는 중첩되며 완전 제거가 한도입니다. 자동차 연료와 소작농의 농지 및 가축에는 영향이 없습니다."
  },
  "country_ideology_resistance_mult": {
   "en": "Ideology Resistance",
@@ -1930,6 +1938,14 @@
  "country_subjugation_trade_strength_add_desc": {
   "en": "Bonus to your [concept_subjugation_strength] when leading a Trade League and the target's [concept_economic_dependence] on you is at least #b Reliant#! (level 3 of 5).",
   "ko": "무역 연맹을 이끌고 대상의 우리에 대한 [concept_economic_dependence]가 #b 의존적#!(5단계 중 3단계) 이상일 때 [concept_subjugation_strength]에 대한 보너스입니다."
+ },
+ "country_te_aw_effectiveness_mult": {
+  "en": "Wing Effectiveness",
+  "ko": "비행단 전투 효율"
+ },
+ "country_te_aw_effectiveness_mult_desc": {
+  "en": "How much each of our [concept_te_aw_wing] counts for",
+  "ko": "우리 [concept_te_aw_wing] 하나하나의 가치"
  },
  "country_te_mon_adopter_credit_standing_add": {
   "en": "Adopters’ [concept_banking_credit_standing]",
@@ -6324,8 +6340,8 @@
   "ko": "온실가스 배출"
  },
  "state_greenhouse_gas_emissions_add_desc": {
-  "en": "Greenhouse gas emissions from the fuel this location's buildings burn, less carbon capture and synthetic-fuel credits. National and market totals also count household heating, apply each state owner's policy reductions and subtract atmospheric carbon removal.",
-  "ko": "이 지역 건물이 태우는 연료에서 나오는 온실가스 배출량에서 탄소 포집과 합성 연료 인정분을 뺀 값입니다. 국가와 시장 총량에는 가정 난방도 더해지고, 각 주 소유국의 정책 감축이 적용되며, 대기 탄소 제거분이 빠집니다."
+  "en": "Greenhouse gas emissions from the coal and oil this location's buildings burn, less carbon capture and synthetic-fuel credits. Where coal or oil is the raw material of a product, only the share that burns counts. National and market totals add process emissions and households, apply each state owner's policy reductions and subtract atmospheric carbon removal.",
+  "ko": "이 지역 건물이 태우는 석탄과 석유에서 나오는 온실가스 배출량에서 탄소 포집과 합성 연료 인정분을 뺀 값입니다. 석탄이나 석유가 제품의 원료인 경우에는 연소되는 몫만 계산합니다. 국가와 시장 총량에는 공정 배출과 가정이 더해지고, 각 주 소유국의 정책 감축이 적용되며, 대기 탄소 제거분이 빠집니다."
  },
  "state_harvest_condition_financial_panic_duration_mult": {
   "en": "[GetHarvestConditionType('financial_panic').GetName] [concept_harvest_condition] Duration",
@@ -6687,6 +6703,14 @@
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_transhumanist_name$.",
   "ko": "$movement_transhumanist_name$에 이끌리는 [Concept('concept_pop', '인구층')]의 비율 증감입니다."
  },
+ "state_process_emissions_add": {
+  "en": "Process Emissions",
+  "ko": "공정 배출"
+ },
+ "state_process_emissions_add_desc": {
+  "en": "Greenhouse gases that no fuel is burned for: methane from cattle, rice paddies, coal mines and oil wells, nitrous oxide from fertilized fields, and the carbon that cement gives off as it is made. Carbon capture can't reach them, but the country's own industrial policy reductions do.",
+  "ko": "연료를 태우지 않고 나오는 온실가스입니다. 소, 논, 석탄 광산, 유정의 메탄, 비료를 준 농지의 아산화 질소, 시멘트를 만들 때 나오는 탄소입니다. 탄소 포집은 이에 닿지 않지만, 국가의 산업 정책 감축은 적용됩니다."
+ },
  "state_public_health_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]공중 보건[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -6983,13 +7007,29 @@
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
   "ko": "이 주의 $building_space_forces_base$에서 소유국 함대의 승무원, 함대의 해병, 식민지 인력 모듈의 직원이 되도록 훈련하는 사람입니다. 선단 전력 1포인트에는 #v 100#!명, 해병 대대나 모듈 레벨 하나에는 #v 1,000#!명이 필요합니다. 이미 궤도에 있으므로 주가 점령되어도 계산됩니다."
  },
+ "state_te_aw_aircraft_add": {
+  "en": "[concept_te_aw_effectiveness] from Aircraft",
+  "ko": "항공기의 [concept_te_aw_effectiveness]"
+ },
+ "state_te_aw_aircraft_add_desc": {
+  "en": "What these aircraft add to the country's [concept_te_aw_effectiveness] once its wings have rearmed, which takes two years",
+  "ko": "이 항공기가 비행단 재무장 후 국가의 [concept_te_aw_effectiveness]에 더하는 값이며, 재무장에는 2년이 걸립니다"
+ },
  "state_te_aw_base_add": {
-  "en": "Aircraft Battalions Served",
-  "ko": "지원 항공기 대대"
+  "en": "Air Wings Supplied",
+  "ko": "보급 가능 비행단"
  },
  "state_te_aw_base_add_desc": {
-  "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
-  "ko": "[concept_te_aw_campaign]에서 이 주의 $building_air_base$가 지원할 수 있는 항공기 대대 수"
+  "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
+  "ko": "이 주의 $building_air_base$가 보급할 수 있는 [concept_te_aw_wing] 수입니다. 생산 방식에 표시된 상품은 비행단 하나를 대기 상태로 유지합니다. 편성 중이거나 공습하는 비행단은 더 많이 사들입니다."
+ },
+ "state_te_resistance_add": {
+  "en": "[concept_te_resistance] under Occupation",
+  "ko": "점령하의 [concept_te_resistance]"
+ },
+ "state_te_resistance_add_desc": {
+  "en": "Points added to where a state's Resistance is heading while an enemy holds it.",
+  "ko": "적이 주를 점령하는 동안 저항이 향하는 수준에 더해지는 포인트입니다."
  },
  "state_urban_fertility_relief_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",

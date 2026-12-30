@@ -1,0 +1,360 @@
+﻿# The 2026 start: armed forces and nuclear weapons. Sources and the reasons for each choice: docs/forces_method.md
+
+# No scope. Runs once while history loads, at the end of common/history/extra_history.txt
+te_modern_start_forces_setup = {
+	debug_log = "TE_MODERN_START setup forces"
+	# Warheads in military stockpiles in January 2026, by SIPRI Yearbook 2026, chapter 8. Retired warheads are left out. YEAR is
+	# the first test, for Israel the first weapon. The other columns are judgments: DOCTRINE 1 is no first use, 2 existential
+	# deterrence, 3 flexible response; READINESS 0 is recessed, warheads apart from their missiles and aircraft, and 1 routine;
+	# HARDENING runs from 0 to 3, RELIABILITY from 0 to 100
+	te_modern_start_arsenal = { TAG = USA WARHEADS = 3700 YEAR = 1945 DOCTRINE = 3 READINESS = 1 HARDENING = 3 RELIABILITY = 90 }
+	te_modern_start_arsenal = { TAG = RUS WARHEADS = 4400 YEAR = 1949 DOCTRINE = 3 READINESS = 1 HARDENING = 3 RELIABILITY = 90 }
+	te_modern_start_arsenal = { TAG = GBR WARHEADS = 225 YEAR = 1952 DOCTRINE = 2 READINESS = 1 HARDENING = 2 RELIABILITY = 90 }
+	te_modern_start_arsenal = { TAG = FRA WARHEADS = 290 YEAR = 1960 DOCTRINE = 2 READINESS = 1 HARDENING = 2 RELIABILITY = 90 }
+	te_modern_start_arsenal = { TAG = CHI WARHEADS = 620 YEAR = 1964 DOCTRINE = 1 READINESS = 1 HARDENING = 2 RELIABILITY = 85 }
+	te_modern_start_arsenal = { TAG = BHT WARHEADS = 190 YEAR = 1974 DOCTRINE = 1 READINESS = 0 HARDENING = 1 RELIABILITY = 75 }
+	te_modern_start_arsenal = { TAG = ISR WARHEADS = 90 YEAR = 1967 DOCTRINE = 2 READINESS = 0 HARDENING = 1 RELIABILITY = 85 }
+	te_modern_start_arsenal = { TAG = PAK WARHEADS = 170 YEAR = 1998 DOCTRINE = 3 READINESS = 0 HARDENING = 1 RELIABILITY = 75 }
+	te_modern_start_arsenal = { TAG = NKO WARHEADS = 60 YEAR = 2006 DOCTRINE = 3 READINESS = 0 HARDENING = 1 RELIABILITY = 50 }
+	c:USA ?= { set_variable = { name = is_world_first_nuclear_power value = yes } }
+	set_global_variable = { name = world_first_nuclear_weapon value = yes }
+
+	# Who fields intercontinental missiles and missile submarines, and since when. Without these flags the main mod hands both to
+	# every country with the technology, about 170 of them. Pakistan has neither. Israel's submarines carry cruise missiles at
+	# most, and India's Agni-V counts as intermediate with SIPRI
+	set_global_variable = nd_delivery_migrated
+	set_global_variable = nd_headline_icbms_fielded
+	set_global_variable = nd_headline_subs_fielded
+	c:USA ?= { set_variable = { name = nd_icbms_fielded value = 1959 } }
+	c:RUS ?= { set_variable = { name = nd_icbms_fielded value = 1959 } }
+	c:CHI ?= { set_variable = { name = nd_icbms_fielded value = 1981 } }
+	c:NKO ?= { set_variable = { name = nd_icbms_fielded value = 2017 } }
+	c:USA ?= { set_variable = { name = nd_subs_fielded value = 1960 } }
+	c:RUS ?= { set_variable = { name = nd_subs_fielded value = 1961 } }
+	c:GBR ?= { set_variable = { name = nd_subs_fielded value = 1968 } }
+	c:FRA ?= { set_variable = { name = nd_subs_fielded value = 1971 } }
+	c:CHI ?= { set_variable = { name = nd_subs_fielded value = 2015 } }
+	c:BHT ?= { set_variable = { name = nd_subs_fielded value = 2018 } }
+
+	# Missile fields, ten launchers a level, where the silos and mobile launchers are: 400 American, 324 Russian and 475 Chinese.
+	# How many North Korea has isn't known. More than five levels in a state are more than a country can build in play
+	set_global_variable = { name = nd_mf_seeded value = yes }
+	te_modern_start_missile_field = { TAG = USA STATE = MONTANA LEVELS = 13 }
+	te_modern_start_missile_field = { TAG = USA STATE = NORTH_DAKOTA LEVELS = 13 }
+	te_modern_start_missile_field = { TAG = USA STATE = WYOMING LEVELS = 5 }
+	te_modern_start_missile_field = { TAG = USA STATE = NEBRASKA LEVELS = 5 }
+	te_modern_start_missile_field = { TAG = USA STATE = COLORADO LEVELS = 4 }
+	te_modern_start_missile_field = { TAG = RUS STATE = SARATOV LEVELS = 5 }
+	te_modern_start_missile_field = { TAG = RUS STATE = TOMSK LEVELS = 7 }
+	te_modern_start_missile_field = { TAG = RUS STATE = CHELYABINSK LEVELS = 2 }
+	te_modern_start_missile_field = { TAG = RUS STATE = IRKUTSK LEVELS = 3 }
+	te_modern_start_missile_field = { TAG = RUS STATE = TULA LEVELS = 2 }
+	te_modern_start_missile_field = { TAG = RUS STATE = URAL LEVELS = 3 }
+	te_modern_start_missile_field = { TAG = RUS STATE = YAROSLAVL LEVELS = 4 }
+	te_modern_start_missile_field = { TAG = RUS STATE = KRASNOYARSK LEVELS = 2 }
+	te_modern_start_missile_field = { TAG = RUS STATE = NOVGOROD LEVELS = 2 }
+	te_modern_start_missile_field = { TAG = RUS STATE = CHUVASHIA LEVELS = 3 }
+	te_modern_start_missile_field = { TAG = CHI STATE = DZUNGARIA LEVELS = 12 }
+	te_modern_start_missile_field = { TAG = CHI STATE = GANSU LEVELS = 12 }
+	te_modern_start_missile_field = { TAG = CHI STATE = HINGGAN LEVELS = 9 }
+	te_modern_start_missile_field = { TAG = CHI STATE = HUNAN LEVELS = 2 }
+	te_modern_start_missile_field = { TAG = CHI STATE = XIAN LEVELS = 2 }
+	te_modern_start_missile_field = { TAG = CHI STATE = NINGXIA LEVELS = 2 }
+	te_modern_start_missile_field = { TAG = CHI STATE = BEIJING LEVELS = 1 }
+	te_modern_start_missile_field = { TAG = CHI STATE = SOUTHERN_MANCHURIA LEVELS = 1 }
+	te_modern_start_missile_field = { TAG = CHI STATE = HENAN LEVELS = 2 }
+	te_modern_start_missile_field = { TAG = CHI STATE = WESTERN_HUBEI LEVELS = 1 }
+	te_modern_start_missile_field = { TAG = CHI STATE = SICHUAN LEVELS = 1 }
+	te_modern_start_missile_field = { TAG = CHI STATE = YUNNAN LEVELS = 1 }
+	te_modern_start_missile_field = { TAG = CHI STATE = JIANGXI LEVELS = 1 }
+	te_modern_start_missile_field = { TAG = NKO STATE = PYONGYANG LEVELS = 1 }
+	# Warheads that no missile field holds, for zz_te_modern_start_forces_values.txt
+	c:USA ?= { set_variable = { name = te_modern_start_unfielded value = 3300 } }
+	c:RUS ?= { set_variable = { name = te_modern_start_unfielded value = 4070 } }
+	c:CHI ?= { set_variable = { name = te_modern_start_unfielded value = 150 } }
+	c:NKO ?= { set_variable = { name = te_modern_start_unfielded value = 50 } }
+
+	# Gave up the weapons on their soil: South Africa its own, the others the Soviet Union's
+	c:SAF ?= { set_variable = { name = nd_renounced value = 1991 } }
+	c:KAZ ?= { set_variable = { name = nd_renounced value = 1995 } }
+	c:UKR ?= { set_variable = { name = nd_renounced value = 1996 } }
+	c:BYE ?= { set_variable = { name = nd_renounced value = 1996 } }
+
+	# The armies at war hold the men drafted for it already
+	c:RUS ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
+	c:RUS ?= { add_modifier = { name = te_modern_start_static_front days = 730 } }
+	c:UKR ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
+	c:UKR ?= { add_modifier = { name = te_modern_start_static_front days = 730 } }
+	c:SUD ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
+	c:SUD ?= { add_modifier = { name = te_modern_start_static_front days = 730 } }
+	c:RSF ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
+	c:RSF ?= { add_modifier = { name = te_modern_start_static_front days = 730 } }
+}
+
+te_modern_start_arsenal = {
+	c:$TAG$ ?= {
+		set_variable = { name = nuclear_weapon_stockpile value = $WARHEADS$ }
+		set_variable = { name = te_modern_start_arsenal value = $WARHEADS$ }
+		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
+		set_variable = { name = nuclear_program_first_device_year value = $YEAR$ }
+		set_variable = { name = nd_doctrine value = $DOCTRINE$ }
+		set_variable = { name = nd_doctrine_months value = nd_doctrine_tenure_months }
+		set_variable = { name = nd_readiness value = $READINESS$ }
+		set_variable = { name = nd_readiness_target value = $READINESS$ }
+		set_variable = { name = nd_readiness_months value = 0 }
+		set_variable = { name = nd_readiness_transition value = 0 }
+		set_variable = { name = nd_hardening value = $HARDENING$ }
+		set_variable = { name = nd_reliability value = $RELIABILITY$ }
+		add_modifier = { name = nuclear_power }
+	}
+}
+
+te_modern_start_missile_field = {
+	s:STATE_$STATE$.region_state:$TAG$ ?= {
+		set_variable = { name = nd_mf_levels value = $LEVELS$ }
+		set_variable = { name = nd_mf_owner value = owner }
+	}
+}
+
+# No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
+te_modern_start_forces_opening = {
+	debug_log = "TE_MODERN_START opening forces"
+	# As safe from a first strike as their silos, submarines and shelters can make them
+	every_country = {
+		limit = { has_variable = te_modern_start_arsenal }
+		set_variable = { name = nd_survivability value = nd_survivability_target }
+	}
+	# The AI strikes first with nuclear weapons in no war before 2036, though it may still answer a strike. In the fifth test game
+	# Russia struck on February 1. The main mod counts both variables down by the month: the first shuts the event in which a country
+	# at war with an unarmed one may strike, the second every other first use the AI decides on. The AI also keeps its doctrine of
+	# January 1 for two years, which it otherwise draws anew in the first month. A player's country is held to none of this
+	every_country = {
+		limit = {
+			has_variable = te_modern_start_arsenal
+			is_ai = yes
+		}
+		set_variable = { name = nd_monopoly_window_months value = te_modern_start_no_first_use_months }
+		set_variable = { name = nd_first_use_cooldown value = te_modern_start_no_first_use_months }
+		set_variable = { name = nd_doctrine_months value = 0 }
+	}
+	if = {
+		limit = {
+			c:USA ?= { var:nuclear_weapon_stockpile = 3700 has_modifier = nuclear_power }
+			c:RUS ?= { var:nuclear_weapon_stockpile = 4400 has_modifier = nuclear_power }
+			c:GBR ?= { var:nuclear_weapon_stockpile = 225 has_modifier = nuclear_power }
+			c:FRA ?= { var:nuclear_weapon_stockpile = 290 has_modifier = nuclear_power }
+			c:CHI ?= { var:nuclear_weapon_stockpile = 620 has_modifier = nuclear_power }
+			c:BHT ?= { var:nuclear_weapon_stockpile = 190 has_modifier = nuclear_power }
+			c:ISR ?= { var:nuclear_weapon_stockpile = 90 has_modifier = nuclear_power }
+			c:PAK ?= { var:nuclear_weapon_stockpile = 170 has_modifier = nuclear_power }
+			c:NKO ?= { var:nuclear_weapon_stockpile = 60 has_modifier = nuclear_power }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_arsenals"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_arsenals (a country does not have the warheads te_modern_start_forces_setup gave it)"
+	}
+	# The armies at war stand at the front from the day before (common/history/military_deployments). Two later tries, in case the
+	# fronts were not there yet, and a check
+	c:RUS ?= {
+		trigger_event = { id = te_modern_start_forces.1 days = 1 }
+		trigger_event = { id = te_modern_start_forces.1 days = 3 }
+		trigger_event = { id = te_modern_start_forces.2 days = 5 }
+	}
+}
+
+# No scope. Mobilizes TAG's army of the war (data/forces, column front) and puts it on a front of that war, unless it stands on one
+te_modern_start_to_front = {
+	c:$TAG$ ?= {
+		random_scope_war = {
+			random_scope_front = {
+				save_temporary_scope_as = te_modern_start_front
+				c:$TAG$ = {
+					var:te_modern_start_front_army ?= {
+						if = {
+							limit = { NOT = { is_on_front = yes } }
+							fully_mobilize_army = yes
+							teleport_to_front = scope:te_modern_start_front
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# No scope, monthly. Until the end of 2035 the AI's hold on striking first never falls under a year. It would be lost after a use, even in
+# answer to a strike (the main mod sets nd_first_use_cooldown to 6), and a country that a player leaves to the AI never had it
+te_modern_start_keep_nuclear_hold = {
+	every_country = {
+		limit = {
+			has_variable = te_modern_start_arsenal
+			is_ai = yes
+			OR = {
+				NOT = { has_variable = nd_monopoly_window_months }
+				NOT = { has_variable = nd_first_use_cooldown }
+				AND = { has_variable = nd_monopoly_window_months var:nd_monopoly_window_months < 12 }
+				AND = { has_variable = nd_first_use_cooldown var:nd_first_use_cooldown < 12 }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { AND = { has_variable = nd_monopoly_window_months var:nd_monopoly_window_months >= 12 } }
+			}
+			set_variable = { name = nd_monopoly_window_months value = 12 }
+		}
+		if = {
+			limit = {
+				NOT = { AND = { has_variable = nd_first_use_cooldown var:nd_first_use_cooldown >= 12 } }
+			}
+			set_variable = { name = nd_first_use_cooldown value = 12 }
+		}
+		debug_log = "TE_MODERN_START nuclear hold put back [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# No scope. Once, in April 2026: has the AI kept the arsenals, and has nobody else started one or been handed missiles?
+te_modern_start_forces_check = {
+	if = {
+		limit = {
+			NOT = {
+				any_country = {
+					has_variable = te_modern_start_arsenal
+					var:nuclear_weapon_stockpile < var:te_modern_start_arsenal
+				}
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_arsenals_kept"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_arsenals_kept (a country gave up or used warheads within three months: is nd_taboo_ai_reduce_line_value the companion's?)"
+	}
+	if = {
+		limit = {
+			NOT = {
+				any_country = {
+					OR = {
+						has_variable = nd_has_used
+						AND = {
+							has_variable = te_modern_start_arsenal
+							is_ai = yes
+							NOT = {
+								AND = {
+									has_variable = nd_monopoly_window_months
+									has_variable = nd_first_use_cooldown
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_no_nuclear_use"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_no_nuclear_use (a country has used a nuclear weapon, or an AI country lost the hold on striking first)"
+	}
+	if = {
+		limit = {
+			NOT = {
+				any_country = {
+					NOT = { has_variable = te_modern_start_arsenal }
+					is_ai = yes
+					OR = {
+						has_variable = nd_icbms_fielded
+						has_variable = nd_subs_fielded
+						AND = { has_variable = nuclear_weapon_stockpile var:nuclear_weapon_stockpile > 0 }
+						AND = { has_variable = nuclear_weapons_program_funding var:nuclear_weapons_program_funding > 0 }
+					}
+				}
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_nuclear_nine"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_nuclear_nine (an AI country beyond the nine has warheads, missiles or a funded program)"
+	}
+	if = {
+		limit = {
+			c:USA ?= { nd_mf_capacity = 400 }
+			c:RUS ?= { nd_mf_capacity = 330 }
+			c:CHI ?= { nd_mf_capacity = 470 }
+			c:NKO ?= { nd_mf_capacity = 10 }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_missile_fields"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_missile_fields usa=[SCOPE.ScriptValue('te_modern_start_fields_usa')|0] rus=[SCOPE.ScriptValue('te_modern_start_fields_rus')|0] chi=[SCOPE.ScriptValue('te_modern_start_fields_chi')|0] (400, 330 and 470 expected: fields were lost or the AI built more)"
+	}
+}
+
+# No scope. Once, on the first monthly pulse: the strength of the four armies at war, for te_modern_start_fronts_check. Power
+# projection counts the men in a battalion, which the number of battalions does not
+te_modern_start_fronts_note = {
+	c:RUS ?= { set_variable = { name = te_modern_start_strength value = army_power_projection } }
+	c:UKR ?= { set_variable = { name = te_modern_start_strength value = army_power_projection } }
+	c:SUD ?= { set_variable = { name = te_modern_start_strength value = army_power_projection } }
+	c:RSF ?= { set_variable = { name = te_modern_start_strength value = army_power_projection } }
+}
+
+# No scope, each month until 2028: neither side of the two opening wars is worn down into giving up. In the sixth test game
+# Ukraine gave up in September 2026 from a war support of 42. Below 75, where the game stops counting it toward giving up, the AI gets 20 back.
+# Vanilla's changes, up to 5 a week for a country overrun, can still outweigh that. Players get none
+te_modern_start_fronts_resolve = {
+	te_modern_start_front_resolve = { TAG = RUS ENEMY = UKR }
+	te_modern_start_front_resolve = { TAG = UKR ENEMY = RUS }
+	te_modern_start_front_resolve = { TAG = SUD ENEMY = RSF }
+	te_modern_start_front_resolve = { TAG = RSF ENEMY = SUD }
+}
+
+te_modern_start_front_resolve = {
+	if = {
+		limit = {
+			exists = c:$ENEMY$
+			c:$TAG$ ?= {
+				is_ai = yes
+				has_war_with = c:$ENEMY$
+			}
+		}
+		c:$TAG$ = {
+			every_scope_war = {
+				limit = {
+					is_war_participant = c:$ENEMY$
+					has_war_support = { target = c:$TAG$ value < 75 }
+				}
+				add_war_war_support = {
+					target = c:$TAG$
+					value = 20
+				}
+			}
+		}
+	}
+}
+
+# No scope. Once, in September 2026: are the opening wars still wars, with armies near the size and strength they had and Ukraine's
+# goal in place? The log gives battalions, then strength in percent of the first monthly pulse
+te_modern_start_fronts_check = {
+	if = {
+		limit = {
+			c:UKR ?= {
+				has_war_with = c:RUS
+				war_participant_has_war_goal_of_type_against = { type = return_state target = c:RUS }
+				army_size_including_raised_conscripts >= 90
+				te_modern_start_strength_now >= 50
+			}
+			c:RUS ?= {
+				army_size_including_raised_conscripts < 800
+				te_modern_start_strength_now >= 50
+			}
+			c:SUD ?= {
+				has_war_with = c:RSF
+				te_modern_start_strength_now >= 50
+			}
+			c:RSF ?= { te_modern_start_strength_now >= 50 }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_fronts rus=[SCOPE.ScriptValue('te_modern_start_army_rus')|0]/[SCOPE.ScriptValue('te_modern_start_strength_rus')|0]% ukr=[SCOPE.ScriptValue('te_modern_start_army_ukr')|0]/[SCOPE.ScriptValue('te_modern_start_strength_ukr')|0]% sud=[SCOPE.ScriptValue('te_modern_start_army_sud')|0]/[SCOPE.ScriptValue('te_modern_start_strength_sud')|0]% rsf=[SCOPE.ScriptValue('te_modern_start_army_rsf')|0]/[SCOPE.ScriptValue('te_modern_start_strength_rsf')|0]%"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_fronts rus=[SCOPE.ScriptValue('te_modern_start_army_rus')|0]/[SCOPE.ScriptValue('te_modern_start_strength_rus')|0]% ukr=[SCOPE.ScriptValue('te_modern_start_army_ukr')|0]/[SCOPE.ScriptValue('te_modern_start_strength_ukr')|0]% sud=[SCOPE.ScriptValue('te_modern_start_army_sud')|0]/[SCOPE.ScriptValue('te_modern_start_strength_sud')|0]% rsf=[SCOPE.ScriptValue('te_modern_start_army_rsf')|0]/[SCOPE.ScriptValue('te_modern_start_strength_rsf')|0]% (battalions and strength: a war is over, Ukraine gave up its goal, conscripts swamped the front, or an army melted away: do the defines for lethality load, and is te_modern_start_men_already_called on the four?)"
+	}
+}

@@ -51,6 +51,10 @@
   "en": "Raises our cultural pull, makes our other acts in the host country cheaper, and slowly improves relations.",
   "zh": "提高我方的文化吸引力，降低我方在东道国其他行动的花费，并缓慢改善关系。"
  },
+ "ch_institute_effect_subject_tt": {
+  "en": "• As they are our subject, their [concept_liberty_desire] falls by #G 0.05#! a week",
+  "zh": "• 由于他们是我们的附属国，其[concept_liberty_desire]每周下降#G 0.05#!"
+ },
  "colonial_collapse_subject_unrest_modifier": {
   "en": "Imperial Collapse Aftershock",
   "zh": "帝国崩溃余波"
@@ -286,6 +290,10 @@
  "foreign_terror_diplomacy_modifier_desc": {
   "en": "Quiet intelligence-sharing agreements help prevent future attacks while maintaining diplomatic channels.",
   "zh": "隐秘的情报共享协议有助于防止未来的袭击，同时保持外交渠道畅通。"
+ },
+ "heir_ed_b_diplo_tt": {
+  "en": "$HE_ENABLE_DIPLO_FOCUS$, in an average month",
+  "zh": "平均每月$HE_ENABLE_DIPLO_FOCUS$"
  },
  "humanitarian_aid_pact_desc": {
   "en": "Gives money to the poor in another country, increasing influence and relations.",
@@ -567,6 +575,62 @@
   "en": "Neither country has expelled the other's diplomats over a [Concept('concept_covert_operations', 'covert operation')] within the last year",
   "zh": "过去一年内，两国均未因[Concept('concept_covert_operations', '秘密行动')]驱逐对方的外交官"
  },
+ "te_io_ask_vote_against_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has voted against the motion, as we asked. We owe it an [concept_obligation].",
+  "zh": "[TARGET_COUNTRY.GetName]已应我方请求对该动议投了反对票。我们欠它一项[concept_obligation]。"
+ },
+ "te_io_ask_vote_against_action_proposal_accepted_name": {
+  "en": "A Vote Won",
+  "zh": "争得一票"
+ },
+ "te_io_ask_vote_against_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not vote against the motion for us.",
+  "zh": "[TARGET_COUNTRY.GetName]不会为我们对该动议投反对票。"
+ },
+ "te_io_ask_vote_against_action_proposal_declined_name": {
+  "en": "Our Request Refused",
+  "zh": "请求遭拒"
+ },
+ "te_io_ask_vote_against_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote against a motion before an organization we share. The motion concerns [INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')].",
+  "zh": "[INITIATOR_COUNTRY.GetName]请求我们在一个我们共同加入的组织中对某项动议投反对票。该动议涉及[INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')]。"
+ },
+ "te_io_ask_vote_against_action_proposal_notification_effects_desc": {
+  "en": "If we agree, our vote against it is cast at once and [INITIATOR_COUNTRY.GetName] owes us an [concept_obligation]. If we refuse, nobody asks us again in this vote.",
+  "zh": "如果同意，我们的反对票会立即投出，[INITIATOR_COUNTRY.GetName]欠我们一项[concept_obligation]。如果拒绝，本次表决中不会再有人向我们提出请求。"
+ },
+ "te_io_ask_vote_against_action_proposal_notification_name": {
+  "en": "Asked for Our Vote",
+  "zh": "有国请求我方投票"
+ },
+ "te_io_ask_vote_for_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has voted for the motion, as we asked. We owe it an [concept_obligation].",
+  "zh": "[TARGET_COUNTRY.GetName]已应我方请求对该动议投了赞成票。我们欠它一项[concept_obligation]。"
+ },
+ "te_io_ask_vote_for_action_proposal_accepted_name": {
+  "en": "A Vote Won",
+  "zh": "争得一票"
+ },
+ "te_io_ask_vote_for_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not vote for the motion for us.",
+  "zh": "[TARGET_COUNTRY.GetName]不会为我们对该动议投赞成票。"
+ },
+ "te_io_ask_vote_for_action_proposal_declined_name": {
+  "en": "Our Request Refused",
+  "zh": "请求遭拒"
+ },
+ "te_io_ask_vote_for_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote for a motion before an organization we share. The motion concerns [INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')].",
+  "zh": "[INITIATOR_COUNTRY.GetName]请求我们在一个我们共同加入的组织中对某项动议投赞成票。该动议涉及[INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')]。"
+ },
+ "te_io_ask_vote_for_action_proposal_notification_effects_desc": {
+  "en": "If we agree, our vote for it is cast at once and [INITIATOR_COUNTRY.GetName] owes us an [concept_obligation]. If we refuse, nobody asks us again in this vote.",
+  "zh": "如果同意，我们的赞成票会立即投出，[INITIATOR_COUNTRY.GetName]欠我们一项[concept_obligation]。如果拒绝，本次表决中不会再有人向我们提出请求。"
+ },
+ "te_io_ask_vote_for_action_proposal_notification_name": {
+  "en": "Asked for Our Vote",
+  "zh": "有国请求我方投票"
+ },
  "te_jmap_tt_reach_bombers_subject_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
   "zh": "#b [THIS.GetState.GetName]#!\\n在你的轰炸机航程内：它与你的附属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!相邻。"
@@ -575,9 +639,65 @@
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
   "zh": "#b [THIS.GetState.GetName]#!\\n在你的轰炸机航程内：你的附属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!在其所在战略区域#v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!内拥有一个地区。"
  },
+ "te_neutral_no_pact_tt": {
+  "en": "Neither country has promised $te_neutrality$ to a third one",
+  "zh": "两国都未向第三国承诺$te_neutrality$"
+ },
  "te_px_arms_action_pact_desc": {
   "en": "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName].",
   "zh": "[SCOPE.sCountry('country').GetName]正在向[SCOPE.sCountry('target_country').GetName]输送武器。"
+ },
+ "te_px_need_enemy_pact_tt": {
+  "en": "No enemy of the target has a [concept_defensive_pact] with us",
+  "zh": "目标的敌人中没有与我们订有[concept_defensive_pact]的国家"
+ },
+ "te_px_need_enemy_subject_tt": {
+  "en": "No enemy of the target is our subject or overlord",
+  "zh": "目标的敌人中没有我们的附属国或宗主国"
+ },
+ "te_px_need_not_subject_tt": {
+  "en": "We are not a subject of the target",
+  "zh": "我们不是目标的附属国"
+ },
+ "te_px_need_target_pact_tt": {
+  "en": "The target has no [concept_defensive_pact] with us",
+  "zh": "目标与我们没有[concept_defensive_pact]"
+ },
+ "te_px_need_target_subject_tt": {
+  "en": "The target is not our subject or overlord",
+  "zh": "目标不是我们的附属国或宗主国"
+ },
+ "te_px_offer_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our arms.",
+  "zh": "[TARGET_COUNTRY.GetName]接受了我们的武器。"
+ },
+ "te_px_offer_action_proposal_accepted_name": {
+  "en": "Arms Accepted",
+  "zh": "军援获得接受"
+ },
+ "te_px_offer_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused our arms.",
+  "zh": "[TARGET_COUNTRY.GetName]拒绝了我们的武器。"
+ },
+ "te_px_offer_action_proposal_declined_name": {
+  "en": "Arms Refused",
+  "zh": "军援遭到拒绝"
+ },
+ "te_px_offer_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers us arms and money for our war.",
+  "zh": "[INITIATOR_COUNTRY.GetName]提议为我们的战争提供武器和金钱。"
+ },
+ "te_px_offer_action_proposal_notification_effects_desc": {
+  "en": "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "zh": "若我们接受，我军将以外国军火作战，我们的[concept_treasury]每月收到资金。武器和资金在战争持续期间一直提供，我们可以随时将其退回。若战争结束时我们仍独立于敌国之外，我们与[INITIATOR_COUNTRY.GetName]的关系将改善，并且在接受军援[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]个月之后，我们将欠它一项[concept_obligation]。"
+ },
+ "te_px_offer_action_proposal_notification_name": {
+  "en": "Arms Offered",
+  "zh": "有国家提议提供武器"
+ },
+ "te_px_rebels_action_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] is arming rebels in [SCOPE.sCountry('target_country').GetName].",
+  "zh": "[SCOPE.sCountry('country').GetName]正在武装[SCOPE.sCountry('target_country').GetName]境内的叛军。"
  },
  "te_rc_technology_embargo_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
