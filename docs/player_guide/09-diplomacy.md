@@ -1,13 +1,16 @@
 # Diplomacy
 
-The mod adds 41 treaty articles, extra escalation in diplomatic plays, a war
-goal that takes a strait's shore, events between rival powers, a reunification
-system for divided nations, two more tiers of power bloc principles, ten
-late-game formable countries, and 22 city-states you can release. None of this has a game rule or journal entry of its own: it
-works through the base game's treaty screen, diplomatic plays, power bloc panel,
-formation panel and releasable countries list, though some
-pieces depend on other systems' rules. Much of it opens up in era 6, with
-Decolonization and Intergovernmental Organizations.
+The mod adds more than fifty treaty articles, extra escalation in diplomatic
+plays, a war goal that takes a strait's shore, events between rival powers, a
+reunification system for divided nations, three power bloc identities and two
+more tiers of power bloc principles, international organizations, thirty
+formable countries, and 22 city-states you can release. None of it has a
+journal entry: it works through the base game's treaty screen, diplomatic
+plays, power bloc panel, formation panel and releasable countries list.
+
+Two parts have a game rule of their own, International Organizations and Power
+Bloc Principle Slots, and some pieces depend on other systems' rules. Much of
+it opens up in era 6, with Decolonization and Intergovernmental Organizations.
 
 ## Treaty articles
 
@@ -23,20 +26,24 @@ Cultural Property, Surrender a Monument and the Lease Seabed Claims articles
 cost the conceding country no influence.
 
 Most articles that stay in force also build Involvement, as the base game's
-alliances, investment rights and embassies do. The side that gains a presence
-through the article (the donor of aid, the bloc leader extending its influence,
-the anchor of a currency peg, the power protecting a minority) gains up to a
-fixed amount of Involvement in every strategic region where the other country is
-local, scaled by how much of that region the other country holds. The mutual
-articles build it for both sides. Most give up to 1,000. Extend Influence,
-Request Influence, both currency pegs, Debt Receivership and Nuclear Basing give
-up to 2,000, and the two excavation articles 500. All treaties and pacts
-together add at most 5,000 in a region, the threshold of Pervasive. Articles
-that act once (Seize Company, Return Cultural Property, Population Transfer and
-the like), articles that only restrict the conceding country (Demilitarized
-Zone, Forced Disarmament, Renunciation of War and the like), the seabed leases
-and Reduce Subject Liberty build none. The article's tooltip in the draft gives
-its figure.
+alliances, investment rights and embassies do.
+
+The side that gains a presence through the article (the donor of aid, the bloc
+leader extending its influence, the anchor of a currency peg, the power
+protecting a minority) gains up to a fixed amount of Involvement in every
+strategic region where the other country is local, scaled by how much of that
+region the other country holds. The mutual articles build it for both sides.
+
+Most give up to 1,000. Extend Influence, Request Influence, both currency pegs,
+Debt Receivership and Nuclear Basing give up to 2,000, and UN Mission Support
+and the two excavation articles 500. All treaties and pacts together add at
+most 5,000 in a region, the threshold of Pervasive.
+
+Articles that act once (Seize Company, Return Cultural Property, Population
+Transfer and the like), articles that only restrict the conceding country
+(Demilitarized Zone, Forced Disarmament, Renunciation of War and the like), the
+seabed leases and Reduce Subject Liberty build none. The article's tooltip in
+the draft gives its figure.
 
 As with the base game's alliances and guarantees, the AI asks more for a longer
 treaty: past five years, each further year of a commitment the AI gives or
@@ -54,16 +61,17 @@ Excavation Concession and Excavation Permit take a state. When you add one to a
 draft, the article shows a button with its current choice; click it to pick
 from a list.
 
-The state or company belongs to the conceding country, so only a country
-that owns at least one company can be asked for Seize Company or Disband
-Company; Corporate Concessions instead names a firm of the receiving country,
-the one it licenses. Free Port Concession needs a coastal state, and a
-demilitarized zone can't be the capital. A country can concede each of the four state
-articles to the same partner only once at a time, across all their treaties, so
-a second demilitarized zone against the same country waits until the first
-ends. The company articles can be repeated for different companies, and a
-Corporate Concessions article breaks once the firm it names is gone or belongs
-to another country.
+The state or company belongs to the conceding country, so only a country that
+owns at least one company can be asked for Seize Company or Disband Company;
+Corporate Concessions instead names a firm of the receiving country, the one it
+licenses. Free Port Concession needs a coastal state, and a demilitarized zone
+can't be the capital.
+
+A country can concede each of the four state articles to the same partner only
+once at a time, across all their treaties, so a second demilitarized zone
+against the same country waits until the first ends. The company articles can
+be repeated for different companies, and a Corporate Concessions article breaks
+once the firm it names is gone or belongs to another country.
 
 The four state articles act on the state itself, and only while the conceding
 country owns it under a treaty in force. They end with the treaty, and they
@@ -117,7 +125,7 @@ armed forces.
 | Article | Unlocked by | Enforceable | What it does |
 |---|---|---|---|
 | Demilitarized Zone | International Relations | Yes | No conscription, Barracks, Naval Fortifications or Military Bases in the chosen state; an existing Military Base is dismantled. While it stands the conceding country uses 25 authority and loses 5 prestige. |
-| Forced Disarmament | Intergovernmental Organizations | Yes | Military wages −25%, conscription halved, military industry throughput −25% and −10 prestige. Every Arms Industry, Artillery Foundry, Munition Plant, Naval Administration, Naval Fortification, Naval Logistics Center and Military Base in the conceding country is dismantled. Shipyards and Military Shipyards are spared, but while the article stands the country can build no warships, only supply ships. The draft also sets a battalion limit, from a tenth of its army to all of it. After a year's grace, an army over the limit adds infamy every month of peace, 1 a month at twice the limit and at most 1.5, until infamy reaches 50; downsize barracks to comply. A stricter limit costs more infamy as a war goal. |
+| Forced Disarmament | Intergovernmental Organizations | Yes | Military wages −25%, conscription halved, military industry throughput −25% and −10 prestige. Every Arms Industry, Artillery Foundry, Munition Plant, Naval Administration, Naval Fortification, Naval Logistics Center and Military Base in the conceding country is dismantled. Shipyards and Military Shipyards are spared, but while the article stands the country can build no warships, only supply ships. The draft also sets a [battalion limit](#the-battalion-limit-of-a-forced-disarmament). |
 | Renunciation of War | International Relations | Yes | The conceding country can't start a diplomatic play, except for independence from its overlord, or join the side that started one, unless its overlord did. It keeps its alliances and pacts, and can defend itself and join a defender. Breaking the treaty early costs it 5 to 20 infamy. The AI demands it only of a country that threatens it. |
 | Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: up to +12 intelligence capacity and an intelligence ministry up to 20% stronger and 20% costlier, by [your partners' intelligence capacity](#articles-that-scale-with-your-partners), and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. |
 | Neutrality | International Relations | Yes | The conceding country can't be in an alliance, a defense organization or a defensive pact with anyone but the country it promised. By agreement it must leave its alliances first; a war can end them for it. Anyone can still guarantee its independence. It costs the other side 100 influence, and breaking it early 5 to 20 infamy. |
@@ -142,16 +150,19 @@ gains leverage over it, and relations improve. Where the draft sets an amount,
 the leverage and the relations are the same whatever it is.
 
 An AI donor doesn't pay for aid forever. Once a treaty's binding period is
-over, it may withdraw from a treaty whose aid has done its job (the
-recipient's need in the table below has gone), whose recipient it has fallen
-out with, or that it can no longer afford in influence. It does the same with a
-Swap Line or Lender of Last Resort once the recipient has left its bloc and its
-market. Aid to a member of its own bloc, to a friend or to its subject lasts
-longer, and so does a treaty that also gives the donor something in return. An
-AI never leaves a treaty that holds an alliance or a defensive pact this way,
-and it leaves at most one treaty a year. When you are the recipient, a year
-or more before it can leave you hear of it in "A Donor's Second Thoughts": you
-can pay 0.5% of your GDP for better relations with the donor, or let it decide.
+over, it may withdraw from a treaty whose aid has done its job (the recipient's
+need in the table below has gone), whose recipient it has fallen out with, or
+that it can no longer afford in influence.
+
+It does the same with a Swap Line or Lender of Last Resort once the recipient
+has left its bloc and its market. Aid to a member of its own bloc, to a friend
+or to its subject lasts longer, and so does a treaty that also gives the donor
+something in return. An AI never leaves a treaty that holds an alliance or a
+defensive pact this way, and it leaves at most one treaty a year.
+
+When you are the recipient, a year or more before it can leave you hear of it
+in "A Donor's Second Thoughts": you can pay 0.5% of your GDP for better
+relations with the donor, or let it decide.
 
 | Article | Offered by | What it does |
 |---|---|---|
@@ -174,7 +185,7 @@ The remaining articles belong to systems with chapters of their own.
 | Article | Game rule | Chapter |
 |---|---|---|
 | Currency Peg, Imposed Currency Peg, Swap Line, Lender of Last Resort, Debt Receivership | Banking System set to Enabled | [Banking and monetary policy](04-banking.md) |
-| Nuclear Disarmament, Nuclear Program Freeze, Nuclear Program Aid, Nuclear Guarantee, Nuclear Security Assistance, Nuclear Arms Limitation | Nuclear Weapons | [Nuclear weapons](14-nuclear.md) |
+| Nuclear Disarmament, Nuclear Program Freeze, Nuclear Program Aid, Nuclear Guarantee, Nuclear Security Assistance, Nuclear Arms Limitation, Nuclear Basing | Nuclear Weapons | [Nuclear weapons](14-nuclear.md) |
 | Require UN Membership, UN Mission Support | United Nations | [The United Nations](10-united-nations.md) |
 | Emissions Reduction | Global Warming | [Climate and pollution](15-climate.md) |
 | Lease Pacific, Atlantic, Indian, Arctic and Southern Seabed Claims | Global Commons | [The extended timeline](02-timeline.md#leasing-seabed-claims) |
@@ -182,16 +193,24 @@ The remaining articles belong to systems with chapters of their own.
 | Grid Interconnection Agreement | None | [Economy and construction](03-economy.md#power-grids) |
 | Corporate Concessions | Private Actors | [Economy and construction](03-economy.md#concessions-abroad) |
 
+### The battalion limit of a Forced Disarmament
+
+The draft of a Forced Disarmament sets how many battalions the disarmed country
+may keep, from a tenth of its army to all of it. After a year's grace, an army
+over the limit adds infamy every month of peace: 1 a month at twice the limit,
+at most 1.5, until infamy reaches 50. Downsize barracks to comply. As a war
+goal, a stricter limit costs more infamy.
+
 ### Treaty article events
 
 Some articles have events that can fire in any year the treaty stands.
 Intelligence Sharing Pact, Minority Protection and Cultural Exchange Program
-each have a good and a bad one, such as a foiled plot or a nationalist backlash.
-Joint Military Exercises, Education Aid, Security Aid, Nuclear Disarmament and
-Nuclear Program Freeze have one each, and Population Transfer has one that can
-fire while its disruption lasts. The country that conceded a Free Port, a
-Demilitarized Zone, a Debt Receivership, Corporate Concessions or a dig
-(Archaeological Concession or Excavation Permit) gets one each too, a choice
+each have a good and a bad one, such as a foiled plot or a nationalist
+backlash. Joint Military Exercises, Education Aid, Security Aid, Nuclear
+Disarmament and Nuclear Program Freeze have one each, and Population Transfer
+has one that can fire while its disruption lasts. The country that conceded a
+Free Port, a Demilitarized Zone, a Debt Receivership, Corporate Concessions or
+a dig (Excavation Concession or Excavation Permit) gets one each too, a choice
 between the partner's goodwill and its own interest groups.
 
 ### Dynamic treaty names
@@ -238,8 +257,9 @@ falling below a quarter.
 
 The draft blocks the article when the receiving (demanding) country has
 Universal Citizenship. It also needs at least one community of the receiving
-country's primary cultures inside the conceding country with acceptance below
-60. The transfer then draws on every such pop, well-accepted communities included.
+country's primary cultures inside the conceding country with acceptance
+below 60. The transfer then draws on every such pop, well-accepted communities
+included.
 
 The AI demands a Population Transfer, in a treaty or as a war goal, only when
 it would move at least 100,000 people. You can still demand smaller ones.
@@ -351,7 +371,8 @@ Two events come with a reunification candidate. "The Diaspora Calls" offers a
 claim, cultural ties that make a later union likelier, or a demand that the
 target cede a state or face your diplomatic play. "An Opportunity for Union"
 comes when relations are warm with a candidate that could accept a Voluntary
-Union: one that is independent or your own subject, and of lower rank than you. Their options and costs are in [Irredentist event
+Union: one that is independent or your own subject, and of lower rank than you.
+Their options and costs are in [Irredentist event
 list](19-appendix-events.md#irredentist-event-list).
 
 ### Demands and plays against a subject
@@ -413,20 +434,22 @@ rather than adding to it. Compare tiers by their tooltips, not by summing them.
 ### Principle slots
 
 A bloc can hold up to eight principles instead of four. As in the base game it
-starts with two slots, gains a third at rank 5 or better with five members and a
-fourth at rank 3 or better with ten. On top of those, each of four technologies
-the leader has researched adds a slot: Intergovernmental Organizations (era 6),
-Containerization (era 8), Globalization (era 9) and Universal Digital Identity
-(era 11). The slots are counted, not tied to positions, so a small bloc whose
-leader has two of the technologies fills its third and fourth slots with them.
-A country founding a bloc can spend one more mandate on principles at
-formation for each of the four it has researched.
-The panel shows all eight slots from the start and locks the ones above the
-bloc's count. Hover a locked slot to see the count it needs, the count the bloc
-has, and a tick or a cross for each rank condition and each slot technology.
-The Power Bloc Principle Slots game rule is Up to Eight by default; set to Four,
-the technologies add nothing, a bloc keeps the base game's two to four slots and
-the panel shows four.
+starts with two slots, gains a third at rank 5 or better with five members and
+a fourth at rank 3 or better with ten.
+
+On top of those, each of four technologies the leader has researched adds a
+slot: Intergovernmental Organizations (era 6), Containerization (era 8),
+Globalization (era 9) and Universal Digital Identity (era 11). The slots are
+counted, not tied to positions, so a small bloc whose leader has two of the
+technologies fills its third and fourth slots with them.
+
+A country founding a bloc can spend one more mandate on principles at formation
+for each of the four it has researched. The panel shows all eight slots from
+the start and locks the ones above the bloc's count. Hover a locked slot to see
+the count it needs, the count the bloc has, and a tick or a cross for each rank
+condition and each slot technology. The Power Bloc Principle Slots game rule is
+Up to Eight by default; set to Four, the technologies add nothing, a bloc keeps
+the base game's two to four slots and the panel shows four.
 
 A filled slot stays filled if the count drops, when the bloc loses rank or a
 leader without the technologies takes over, but the bloc can't add a principle
@@ -464,18 +487,21 @@ When a member defaults, its leader chooses: pay the member's creditors on
 terms, or refuse. A rescue puts the member in a debt receivership (once the
 leader has International Exchange Standards) and carries one further term of
 the leader's choosing, or more with the Conditionality principle: its own
-economic, trade and tax laws imposed on the member while the receivership lasts,
-investment rights, or privatization. With Conditionality the investment rights
-come with monopolies for the leader's companies in the member's largest
-industries, and the leader can spend more than one term on them for more
-monopolies. A
-refusal costs a fifth of the bloc's cohesion at once and ends the guarantee of
-every member for five years. The member may refuse the terms in turn: it stays
-in default, loses the guarantee for ten years, and may leave the bloc at once.
-A member in the leader's receivership can't leave. Cohesion rests on the
-leader's share of the bloc's GDP, falls with the leader's debt, members in
-receivership and members with Command Economy, and drops by 50 while the leader
-is in default.
+economic, trade and tax laws imposed on the member while the receivership
+lasts, investment rights, or privatization.
+
+With Conditionality the investment rights come with monopolies for the leader's
+companies in the member's largest industries, and the leader can spend more
+than one term on them for more monopolies.
+
+A refusal costs a fifth of the bloc's cohesion at once and ends the guarantee
+of every member for five years. The member may refuse the terms in turn: it
+stays in default, loses the guarantee for ten years, and may leave the bloc at
+once. A member in the leader's receivership can't leave.
+
+Cohesion rests on the leader's share of the bloc's GDP, falls with the leader's
+debt, members in receivership and members with Command Economy, and drops by 50
+while the leader is in default.
 
 ### The Research Commons identity
 
@@ -483,11 +509,14 @@ A Research Commons pools its members' science in the leader. It opens with
 Intergovernmental Organizations, and founding one needs the Ministry of Science
 law. Members other than the leader research nothing themselves (−1000% research
 speed). Each sends the leader 75% of its weekly innovation, counted after what
-its own programs spend and before its multipliers. The leader's innovation rises
-by what the members send and its innovation cap by a tenth of it. Every member
-is given each technology another member knows, at the leader's monthly review
-and on the day one of them acquires a new one. A newcomer gets them all at the
-first review after it joins, and the bloc gets what the newcomer alone knew.
+its own programs spend and before its multipliers. The leader's innovation
+rises by what the members send and its innovation cap by a tenth of it.
+
+Every member is given each technology another member knows, at the leader's
+monthly review and on the day one of them acquires a new one. A newcomer gets
+them all at the first review after it joins, and the bloc gets what the
+newcomer alone knew.
+
 The Research Commons journal entry shows a member what it sends and what it has
 received, and the leader the pool, the cap rise and its own share.
 
@@ -496,14 +525,15 @@ members send and what its programs spend, as a share of what the whole bloc
 produces, so a leader that closes its universities and lives on the pool loses
 its bloc, while one that spends the pool on its own space or nuclear program
 doesn't. The worst relations between the leader and a member lower it, and so
-does each member. The leader can't abolish its Ministry of Science. A member
-can leave only when the bloc's leverage advantage over it is 10 or less (30 for
-the base game's identities), and a country that leaves keeps what it learned
-but carries Institutes Left Behind: −50% research speed, falling to nothing
-over ten years, and ending at the next monthly review if it joins a Research
-Commons again. The penalty falls only on a country that left a Commons that
-still stands: a bloc that dissolves, changes identity or loses its leader puts
-none on its former members.
+does each member. The leader can't abolish its Ministry of Science.
+
+A member can leave only when the bloc's leverage advantage over it is 10 or
+less (30 for the base game's identities), and a country that leaves keeps what
+it learned but carries Institutes Left Behind: −50% research speed, falling to
+nothing over ten years, and ending at the next monthly review if it joins a
+Research Commons again. The penalty falls only on a country that left a Commons
+that still stands: a bloc that dissolves, changes identity or loses its leader
+puts none on its former members.
 
 ### New principle groups
 
@@ -539,17 +569,17 @@ other.
 
 ### Regime principles
 
-Eight more groups stand for the kind of government the bloc's leader runs,
-where Ideological Truth and Creative Legislature are about unity and passing
-laws. They are primary groups for an Ideological Union, and every other
-identity can adopt them too.
+Nine more groups stand for the kind of government the bloc's leader runs, where
+Ideological Truth and Creative Legislature are about unity and passing laws.
+They are primary groups for an Ideological Union, and every other identity can
+adopt them too.
 
 A bloc can adopt only the group that fits its leader's political model, the
-classification the Cultural Hegemony panel shows (see [Political models of the world](11-influence.md#political-models-of-the-world)). When the
-leader's model changes to another group's, by reform or by revolution, the bloc
-swaps its regime principle for the new group's at the same tier within a month,
-at no cost in mandates. A leader whose model is Mixed / Other keeps the group it
-has.
+classification the Cultural Hegemony panel shows (see [Political models of the
+world](11-influence.md#political-models-of-the-world)). When the leader's model
+changes to another group's, by reform or by revolution, the bloc swaps its
+regime principle for the new group's at the same tier within a month, at no
+cost in mandates. A leader whose model is Mixed / Other keeps the group it has.
 
 | Group | Leader's political model | What it does for members | What it adds for the leader |
 |---|---|---|---|
@@ -574,20 +604,20 @@ to it, and back, by itself.
 
 From tier III every group also adds bloc cohesion, and the leader can impose
 its Governance Principles on members, and at tier V its Distribution of Power,
-rights an Ideological Union already has. National Rebirth and
-Shareholder Compact add Citizenship and Community of the Faithful adds Church and
-State. National Rebirth's support for
-the fascist movement reaches every member, so it pulls members that are not yet
-fascist toward it.
+rights an Ideological Union already has. National Rebirth and Shareholder
+Compact add Citizenship and Community of the Faithful adds Church and State.
+National Rebirth's support for the fascist movement reaches every member, so it
+pulls members that are not yet fascist toward it.
 
 ### Principle tiers IV and V
 
 Every base-game group, from Construction to Maritime Supremacy, gains tiers IV
 and V, and the new groups' last tiers work the same way. Each needs the bloc
-leader to have researched a particular technology, all but one of them from the
-mod's eras. Mass Media opens tier IV of nineteen groups, Combined Arms of the four
-military ones, Globalization tier V of six. The principle's tooltip names its
-technology.
+leader to have researched a particular technology, almost always one from the
+mod's eras. Mass Media opens tier IV of most groups about politics and culture,
+the regime groups included, and Combined Arms that of the four military ones.
+Globalization opens tier V of several economic groups, such as Companies. The
+principle's tooltip names its technology.
 
 ![The Change or Upgrade Companies V window: every principle group laid out in tiers I to V, with Companies V selected and five mandates available.](images/principle_picker_tier_v.png)
 
@@ -652,7 +682,8 @@ Durbar; the effect is the same.
 The religious council takes its name from your state religion: an ecumenical
 council, a synod, the ulama in council, a rabbinical council, a Sangiti, a
 Dharma Sansad, a Sarbat Khalsa, or a plain council of the faith for any other.
-Cultural pull counts only under [Cultural Hegemony](11-influence.md#the-cultural-hegemony-journal-entry).
+Cultural pull counts only under [Cultural
+Hegemony](11-influence.md#the-cultural-hegemony-journal-entry).
 
 An initiative already running isn't offered again until it ends, except Common
 Purpose, whose immediate cohesion can be worth a second mandate. The Open
@@ -668,17 +699,17 @@ bloc has fewer than five members.
 
 ### Other power bloc changes
 
-Example new bloc names include the
-Global Accord for a Diplomatic Framework, the Anglosphere for a cultural bloc
-and the Concert of Arms for a Military Treaty. Any bloc can take the name of a
-historical league or standing body, such as the Congress System or the Central
-Commission, or a name from its founder's capital city, such as the Berlin Pact
-or the League of Vienna. An AI country never gives its bloc one of the base
-game's names that fit any country, such as the Grand Coalition or the United
-Front; it picks from these, its bloc identity's names and those tied to its own
-region, culture or government. You can still choose those names for your own
-bloc, but a bloc that passes to an AI leader loses one when it is renamed for
-its new leader.
+New bloc names include the Global Accord for a Diplomatic Framework, the
+Anglosphere for a cultural bloc and the Concert of Arms for a Military Treaty.
+Any bloc can take the name of a historical league or standing body, such as the
+Congress System or the Central Commission, or a name from its founder's capital
+city, such as the Berlin Pact or the League of Vienna.
+
+An AI country never gives its bloc one of the base game's names that fit any
+country, such as the Grand Coalition or the United Front; it picks from these,
+its bloc identity's names and those tied to its own region, culture or
+government. You can still choose those names for your own bloc, but a bloc that
+passes to an AI leader loses one when it is renamed for its new leader.
 
 Joining a bloc gets easier with technology. In the base game a leader needs a
 Leverage Advantage of 200 over a country to invite it, and the same to accept
@@ -699,25 +730,28 @@ to every identity. It needs a Subjugation Strength of at least 1.0, which means
 roughly that your prestige is twenty times the target's: ten times if your bloc
 is a Sovereign Empire, and about twelve times when your identity's bond applies
 (shared religion, governance principle or culture, economic dependence, or an
-army five times the target's that can get to it). Its infamy is a fifth of what
-annexing the target would cost, up to 25, so the cap decides for all but small
-targets. A Sovereign Empire's figure is halved before the cap, so it reaches 25
-only against larger targets.
+army five times the target's that can get to it).
+
+Its infamy is a fifth of what annexing the target would cost, up to 25, so the
+cap decides for all but small targets. A Sovereign Empire's figure is halved
+before the cap, so it reaches 25 only against larger targets.
 
 ## International organizations
 
 A power bloc is one leader's sphere, and a country can be in only one. An
-international organization is a standing
-group whose members each have one vote, and a country can join several, whatever
-bloc it is in.
+international organization is a standing group whose members each have one
+vote, and a country can join several, whatever bloc it is in. The International
+Organizations game rule turns them off; it is on by default.
 
-The International section of the Nation tab shows how many you belong to, and the
-Diplomacy tab of any country's panel lists the ones it is in. The
-button there, or the one at the foot of the Diplomacy panel's Overview, opens the
-International Organizations window, which lists the world's organizations and
-shows the chosen one's members, its terms, the motion before it, the countries
-that could join and those its members are at odds with. A long list opens on its
-first rows: the largest economies, or those that most want in.
+The International section of the Nation tab shows how many you belong to, and
+the Diplomacy tab of any country's panel lists the ones it is in.
+
+The button there, or the one at the foot of the Diplomacy panel's Overview,
+opens the International Organizations window, which lists the world's
+organizations and shows the chosen one's members, its terms, the motion before
+it, the countries that could join and those its members are at odds with. A
+long list opens on its first rows: the largest economies, or those that most
+want in.
 
 | Purpose | Founding needs | A seat takes | What members get |
 |---|---|---|---|
@@ -732,26 +766,35 @@ mean two groups to stand with. A new seat also costs 50% more for each one you
 already hold for that purpose, and all of them then share the rise: with two,
 each costs 25% more.
 
-**Founding.** Found an Organization asks what the body is for and whom it is
-for. It can have several purposes, and members then get every bonus and pay
-every price. It can be for a region, your heritage, your former empire, the countries outside any bloc, or anyone. The page lists
-the countries that would join today, and you need at least two. A region is your whole
-continent at first. Press one of its parts, such as Western Europe or the Balkans,
-to narrow it, and add any other continents or parts you like; your own part is
-always in. Leave out any
-you don't want as first members; below them, hover the ones that wouldn't come
-to see what they lack. Relations count most. For defense, a country also looks
-at its rivals: one it shares with you draws it in, and one already in the group
-keeps it out. It must also be ready to defend every member, so poor or cool
-relations with the one it likes least count heavily against joining. An AI member
-that comes to dislike one of the others enough may leave. An outsider to the circle can still apply, but the members are
-much less likely to have it. Two countries can't join the same organization
-while one has an embargo on the other. If the embargo comes later, an AI member
-under it soon leaves. An organization's page lists the members an embargo stands
-between you and.
+### Founding an organization
 
-**Rules.** On the founding page you also pick the rules, which the members can
-later change by a vote. Until you choose otherwise, an organization works as
+Found an Organization asks what the body is for and whom it is for. It can have
+several purposes, and members then get every bonus and pay every price. It can
+be for a region, your heritage, your former empire, the countries outside any
+bloc, or anyone. The page lists the countries that would join today, and you
+need at least two.
+
+A region is your whole continent at first. Press one of its parts, such as
+Western Europe or the Balkans, to narrow it, and add any other continents or
+parts you like; your own part is always in.
+
+Leave out any you don't want as first members; below them, hover the ones that
+wouldn't come to see what they lack. Relations count most. For defense, a
+country also looks at its rivals: one it shares with you draws it in, and one
+already in the group keeps it out. A country joining for defense must also be
+ready to defend every member, so poor or cool relations with the one it likes
+least count heavily against joining. An AI member that comes to dislike one of
+the others enough may leave. An outsider to the circle can still apply, but the
+members are much less likely to have it.
+
+Two countries can't join the same organization while one has an embargo on the
+other. If the embargo comes later, an AI member under it soon leaves. An
+organization's page lists the members an embargo stands between you and.
+
+### Rules of an organization
+
+On the founding page you also pick the rules, which the members can later
+change by a vote. Until you choose otherwise, an organization works as
 described below.
 
 | Rule | You can choose |
@@ -772,12 +815,14 @@ described below.
 | Other memberships | Allowed, none for defense (usual for a defense organization), or none for any purpose the organization has. A country already in both keeps both |
 
 Show Rules on an organization's page lists the rules it has, whether or not you
-are in it. Hover one to see what it does. A motion to change a rule names it, with
-the setting it has, the one proposed and the change in strength.
+are in it. Hover one to see what it does. A motion to change a rule names it,
+with the setting it has, the one proposed and the change in strength.
 
-**Strength.** The rules set how strong an organization is, from 50% to 300%, and
-its bonuses grow with it. The usual rules give 100%. Hover a choice to see what
-it adds or takes away.
+### Strength of an organization
+
+The rules set how strong an organization is, from 50% to 300%, and its bonuses
+grow with it. The usual rules give 100%. Hover a choice to see what it adds or
+takes away.
 
 | Rule | Weaker | Stronger |
 |---|---|---|
@@ -791,68 +836,81 @@ it adds or takes away.
 | Tariffs | | Halved +25%, none +50% |
 | Keeping the peace | | 15% infamy +25%, 30% infamy +50% |
 
-The tariff rule lowers a member's highest rates by itself, toward every country.
-A free trader gives nothing up. Sharing
-authority takes the technology for it: Multilateral Alliances or International
-Exchange Standards for 25, Intergovernmental Organizations for 50.
+The tariff rule lowers a member's highest rates by itself, toward every
+country. A free trader gives nothing up. Sharing authority takes the technology
+for it: Multilateral Alliances or International Exchange Standards for 25,
+Intergovernmental Organizations for 50.
 
-Strict rules cost you members. A country with little say under your weighting is
-much less willing to join, and so is one facing a high price for staying out or
-leaving. Admission works both ways: a country is readier to join if the rule can
-keep out countries it dislikes, and less ready if it has no say, because the door is open or the founder alone
-invites. An organization for your part of the world that answers only once home
-soil is occupied doesn't answer for a member's distant colonies.
+Strict rules cost you members. A country with little say under your weighting
+is much less willing to join, and so is one facing a high price for staying out
+or leaving. Admission works both ways: a country is readier to join if the rule
+can keep out countries it dislikes, and less ready if it has no say, because
+the door is open or the founder alone invites. An organization for your part of
+the world that answers only once home soil is occupied doesn't answer for a
+member's distant colonies.
 
 Subjects that come in with their overlord get the bonus but no vote. The overlord
 pays 5 influence for each, doubled for a major power and four times for a great
 one, and they leave when it does.
 
-**Name and emblem.** The page suggests a name. To build your own, pick a form (the
-buttons show the name each gives), a body such as Union or League, and a place:
-your country, capital, region, culture or the world. Then pick one of sixteen
+### Name and emblem
+
+The founding page suggests a name. To build your own, pick a form (the buttons
+show the name each gives), a body such as Union or League, and a place: your
+country, capital, region, culture or the world. Then pick one of sixteen
 emblems.
 
-**Votes.** One motion stands at a time, for up to three months, and an alert
-tells you when your vote is awaited. Admitting a country, or a
-change that makes the organization weaker, needs more votes for than against.
-Expelling a member, acting against a country, embargoing one and any other change
-of a rule need two votes for each one against.
+### Votes in an organization
 
-The other members vote in the motion's last month. Until then the page shows how
-each leans, and hovering a member lists what moves it: relations with the country
-concerned, its needs, wars and rivalries, and the cost. You have that time to
-improve relations with the undecided. Before you propose anything, hover the
-country to see how the vote would go today. A country remembers a vote about itself: 5 better relations with each
-member that voted its way, 5 worse with the rest.
+One motion stands at a time, for up to three months, and an alert tells you
+when your vote is awaited. Admitting a country, or a change that makes the
+organization weaker, needs more votes for than against. Expelling a member,
+acting against a country, embargoing one and any other change of a rule need
+two votes for each one against.
 
-You can also buy votes. **Ask for a Vote**, in a fellow member's diplomatic actions
+The other members vote in the motion's last month. Until then the page shows
+how each leans, and hovering a member lists what moves it: relations with the
+country concerned, its needs, wars and rivalries, and the cost. You have that
+time to improve relations with the undecided. Before you propose anything,
+hover the country to see how the vote would go today.
+
+A country remembers a vote about itself: 5 better relations with each member
+that voted its way, 5 worse with the rest.
+
+You can also buy votes. Ask for a Vote, in a fellow member's diplomatic actions
 or on its row of the page, has it vote your way at once, and you owe it an
-obligation. Each member can be asked once in a vote. To get into an organization,
-sign a treaty with **Support for Entry** with its members first: their votes are then yours
-when the motion opens. Where only the founder invites, the founder's promise is enough to join.
+obligation. Each member can be asked once in a vote. To get into an
+organization, sign a treaty with Support for Entry with its members first:
+their votes are then yours when the motion opens. Where only the founder
+invites, the founder's promise is enough to join.
 
-**Acting against a country** is what a group can do that you can't do alone. The
+### Acting against or embargoing a country
+
+Acting against a country is what a group can do that you can't do alone. The
 target is an outsider that some member has as a rival or is at war with. For
 five years it loses maneuvers and faces members readier to fight it (defense),
-trade advantage (trade) or prestige (consultation), and every member's relations
-with it fall by 15. Weigh that before you vote for it against a friend, and
-expect the same if you make rivals inside a strong organization.
+trade advantage (trade) or prestige (consultation), and every member's
+relations with it fall by 15. Weigh that before you vote for it against a
+friend, and expect the same if you make rivals inside a strong organization.
 
-**Embargoing a country together** is open to trade and defense organizations,
-against the same targets. Each member that votes for it loses 30 relations with the target and
-embargoes it, if relations are then Poor or worse. Its seat costs less influence, by half
-of what the embargo costs. Members that vote against stay out, and lose 10
-relations with each that takes part, as does anyone who drops out later. A
-majority can lift it, and AI members tire of it over the years.
+Embargoing a country together is open to trade and defense organizations,
+against the same targets. Each member that votes for it loses 30 relations with
+the target and embargoes it, if relations are then Poor or worse. Its seat
+costs less influence, by half of what the embargo costs. Members that vote
+against stay out, and lose 10 relations with each that takes part, as does
+anyone who drops out later. A majority can lift it, and AI members tire of it
+over the years.
 
-**Staying out.** In a defense organization, a member that stays out of another's
-defense loses 5 relations with it, unless the rules set another price. You
-aren't asked to fight your own ally, bloc partner or subject, or a country you
-have a truce with.
+### Duties and deals between members
 
-Members can also sign cheaper treaties with each other, under names of their own.
-They work like the ordinary ones, and end if either country leaves.
-While one stands, the ordinary treaty isn't offered, and the reverse.
+In a defense organization, a member that stays out of another's defense loses 5
+relations with it, unless the rules set another price. You aren't asked to
+fight your own ally, bloc partner or subject, or a country you have a truce
+with.
+
+Members can also sign cheaper treaties with each other, under names of their
+own. They work like the ordinary ones, and end if either country leaves. While
+one stands, the ordinary treaty isn't offered, and the reverse.
 
 | Between members | Works like | Influence | Organization for |
 |---|---|---|---|
@@ -862,11 +920,11 @@ While one stands, the ordinary treaty isn't offered, and the reverse.
 | Stationed Forces | Guarantee Independence, between countries of the same rank too | 10, not 50 | Defense |
 
 Fellow members count elsewhere too. They lean toward each other's proposals at
-the [United Nations](10-united-nations.md). Members of a defense organization can sign
-a Nuclear Guarantee or Joint Military Exercises without an alliance. A trade or
-consultation organization that shares 50 authority counts as alignment for the
-[regional unions](#formable-countries), so an economic community can become a
-union without a shared bloc.
+the [United Nations](10-united-nations.md). Members of a defense organization
+can sign a Nuclear Guarantee or Joint Military Exercises without an alliance. A
+trade or consultation organization that shares 50 authority counts as alignment
+for the [regional unions](#formable-countries), so an economic community can
+become a union without a shared bloc.
 
 Where the rules say so, a member that opens a diplomatic play against another
 loses its seat before the others are called, and so does one that goes to war on
@@ -954,19 +1012,20 @@ otherwise. Some names follow the ruler's culture or the country that formed it:
 the Empire of the Great Qing for a China with a Manchu monarch, the Ottoman or
 Safavid Caliphate, or Pax Americana for a United Earth formed by the United
 States. A United Earth with a colony beyond the Moon becomes the Solar
-Federation, or a Solar Empire under a monarchy or fascism. A Caliphate that is no longer officially Islamic, under Total
-Separation, State Atheism or another state religion, takes a secular name: the
-Ottoman Commonwealth, the Sublime Union or the Crescent Federation. A
-religious power bloc founded as Dar al-Islam can be renamed the same way by its
-leader through the Secularize the Bloc's Name decision. Byzantium takes Roman names, and its rulers Byzantine titles: the
-Empire of the Romans under a Basileus, the Politeia of the Romans as a
-republic, the Patriarchate of New Rome under the Ecumenical Patriarch. A
+Federation, or a Solar Empire under a monarchy or fascism. A Caliphate that is
+no longer officially Islamic, under Total Separation, State Atheism or another
+state religion, takes a secular name: the Ottoman Commonwealth, the Sublime
+Union or the Crescent Federation. A religious power bloc founded as Dar
+al-Islam can be renamed the same way by its leader through the Secularize the
+Bloc's Name decision. Byzantium takes Roman names, and its rulers Byzantine
+titles: the Empire of the Romans under a Basileus, the Politeia of the Romans
+as a republic, the Patriarchate of New Rome under the Ecumenical Patriarch. A
 monarchy that loses Constantinople and rules from the lands of a 1204 successor
 state can take its name, such as the Empire of Nicaea or Trebizond, and an
 independent one holding both Constantinople and Rome becomes the Roman Empire.
-For the base game's Country Names on Map rule, which labels countries
-by their formal names, India is the Union of India, Indonesia the State of
-Indonesia, China the State of China, Intermarium the Intermarium Federation and
+For the base game's Country Names on Map rule, which labels countries by their
+formal names, India is the Union of India, Indonesia the State of Indonesia,
+China the State of China, Intermarium the Intermarium Federation and
 Dar-Al-Islam the Union of Dar-Al-Islam; the other unions keep their names.
 
 ### India, Indonesia and Operation Polo <!-- style: allow title-case-heading -->

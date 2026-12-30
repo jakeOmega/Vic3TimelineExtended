@@ -15,22 +15,22 @@ Multilateral Alliances (era 4) instead, as the League of Nations was founded,
 and the entry appears with that technology. Until some country has researched
 Intergovernmental Organizations, its charter can't be reformed (see [UN charter
 reforms](#un-charter-reforms)), so it stays at Established or below; the months
-toward a reform still count. Until then the journal entry, its Timeline
-Extended tab, the UN panels' header and the founding control call it the League
-of Nations; the month the technology arrives it takes the name United Nations,
-and its members are told.
+toward a reform still count.
+
+Until then the journal entry, its Timeline Extended tab, the UN panels' header
+and the founding control call it the League of Nations; the month the
+technology arrives it takes the name United Nations, and its members are told.
 Everything else is unchanged. Switching the rule from early to late leaves a
 founded organization standing.
 
 ## Founding the United Nations
 
 A great power that has researched Intergovernmental Organizations and is not a
-subject can press Found the United Nations, under the overview's grid of
-cells, while no UN exists. Founding uses 500
-influence, fading over five years, and needs that much available. The founder
-becomes the first member, a
-founding member, the headquarters host and the first permanent member of the
-Security Council, and UN Authority starts at 50.
+subject can press Found the United Nations, under the overview's grid of cells,
+while no UN exists. Founding uses 500 influence, fading over five years, and
+needs that much available. The founder becomes the first member, a founding
+member, the headquarters host and the first permanent member of the Security
+Council, and UN Authority starts at 50.
 
 Every other country that conducts its own foreign policy then receives The
 United Nations Charter:
@@ -45,18 +45,19 @@ Signing seats nobody on the Security Council; seats go by prestige (see [The UN
 Security Council](#the-un-security-council)). The host may build one United
 Nations Headquarters, which raises influence, prestige and society research
 speed and adds +1 to the UN Authority Target (see [What counts toward
-Policy](#what-counts-toward-policy)), but adds 10% infamy generation. While the UN is above Moribund, the host's
-covert networks in other members grow 25% faster. If the host leaves or loses
-its representation, the headquarters passes to another member and the old
-building is demolished.
+Policy](#what-counts-toward-policy)), but adds 10% infamy generation. While the
+UN is above Moribund, the host's covert networks in other members grow 25%
+faster. If the host leaves or loses its representation, the headquarters passes
+to another member and the old building is demolished.
 
 ### Joining and leaving the UN
 
 Any country that conducts its own foreign policy may press Join the United
-Nations, under the overview's grid of cells: an independent country, or a dominion, protectorate or tributary.
-Puppets, vassals, colonies, personal unions, crown lands, chartered companies
-and decentralized nations cannot, nor can an uprising while it fights (it can't
-found one either). No technology is needed.
+Nations, under the overview's grid of cells: an independent country, or a
+dominion, protectorate or tributary. Puppets, vassals, colonies, personal
+unions, crown lands, chartered companies and decentralized nations cannot, nor
+can an uprising while it fights (it can't found one either). No technology is
+needed.
 
 Members get UN Membership Privileges at once: +10% relations improvement speed,
 +5 leverage generation, +3% prestige, +3% influence and slower escalation when
@@ -67,13 +68,12 @@ to every convention already in force, and makes you pay [UN
 dues](#un-dues-and-article-19).
 
 Leave the UN, which asks you to confirm, ends your membership, seat, programs
-and conventions.
-It costs 5 [standing](#international-standing) and gives Estranged from the
-United Nations for five years (−25% relations improvement speed, −5% prestige),
-during which you cannot rejoin. Sanctions against you stay in force, and so do
-unpaid dues. Sanctions you enforce lapse the month after you leave. A permanent
-member walking out knocks authority down at once (4 points for a typical great
-power, up to 8).
+and conventions. It costs 5 [standing](#international-standing) and gives
+Estranged from the United Nations for five years (−25% relations improvement
+speed, −5% prestige), during which you cannot rejoin. Sanctions against you
+stay in force, and so do unpaid dues. Sanctions you enforce lapse the month
+after you leave. A permanent member walking out knocks authority down at once
+(4 points for a typical great power, up to 8).
 
 When a revolution wins, the mod carries the nation's membership, seat,
 conventions and any UN sanctions on it over to the winner. The conventions and
@@ -82,17 +82,18 @@ months (see [After a revolution](06-politics.md#after-a-revolution)).
 
 ### Subjects and suspended representation
 
-A member that stops conducting its own foreign policy, for example by being made
-a puppet, keeps its membership but has its **representation suspended**. It
-casts no vote, tables nothing, holds no permanent seat, cannot host the
+A member that stops conducting its own foreign policy, for example by being
+made a puppet, keeps its membership but has its **representation suspended**.
+It casts no vote, tables nothing, holds no permanent seat, cannot host the
 headquarters and runs no UN programs. It pays no dues itself: if its direct
 overlord is a represented member, the overlord is assessed on the subject's GDP
 too, and while the overlord pays, the subject keeps its membership benefits.
+
 Representation returns as soon as the country conducts its own foreign policy
 again, and Conventions Passed in Our Absence then offers it the conventions
 adopted meanwhile, all or none (the nuclear ban only to a member holding no
-warheads). Countries that cannot join are never treated as
-pariahs, and an annexed member's seat simply ends.
+warheads). Countries that cannot join are never treated as pariahs, and an
+annexed member's seat simply ends.
 
 ### The Require UN Membership treaty article
 
@@ -105,9 +106,9 @@ it under Isolationism and refuses it under Total War. See
 
 ## UN Authority
 
-UN Authority runs from 0 to 100 and is the bar at the top of the UN panels. Each month
-it closes a 48th of the gap to a target, at most 1 point, so a change in the
-world shows over years. The target is the sum of eight pillars:
+UN Authority runs from 0 to 100 and is the bar at the top of the UN panels.
+Each month it closes a 48th of the gap to a target, at most 1 point, so a
+change in the world shows over years. The target is the sum of eight pillars:
 
 | Pillar | Range | What moves it |
 |---|---|---|
@@ -124,14 +125,15 @@ Credibility, delivery and the nuclear half of peace and order are kept as
 ledgers: each act adds or subtracts points. Credibility records votes and
 whether the UN is obeyed; delivery records what it gets done, so a failed
 mission takes delivery away. Credibility entries halve every ten years;
-delivery entries and nuclear use halve every four. The delivery ledger holds
-no more than its pillar shows, 0 to 10, so points past +10 are not banked
-for later. Acts by powerful
-countries count for more. Each entry is multiplied by the actor's **weight**,
-its share of world prestige against a typical great power's 10% (×1), up to ×5;
-the Policy row scales each country's modifier the same way. A permanent member walking out and a
-nuclear first strike also knock authority down directly. A new UN starts at 50,
-but with empty ledgers, no champions and no programs its target sits well below
+delivery entries and nuclear use halve every four. The delivery ledger holds no
+more than its pillar shows, 0 to 10, so points past +10 are not banked for
+later. Acts by powerful countries count for more.
+
+Each entry is multiplied by the actor's **weight**, its share of world prestige
+against a typical great power's 10% (×1), up to ×5; the Policy row scales each
+country's modifier the same way. A permanent member walking out and a nuclear
+first strike also knock authority down directly. A new UN starts at 50, but
+with empty ledgers, no champions and no programs its target sits well below
 that, so expect authority to fall in its first years unless great powers
 champion it and run programs.
 
@@ -195,20 +197,21 @@ leave, buy their patience with concessions, or stay and anger them.
 The charter caps the target at 70, so the founding charter allows no more than
 Established. Charter Reform I, Standing Mandate Force and Compulsory
 Jurisdiction, raises the ceiling to 85. Charter Reform II, Veto Restraint and
-the UN Levy, raises it to 100 and restrains the veto: a binding resolution other
-than a charter reform that two thirds of the members with a vote carry is no
-longer stopped by a veto. Each reform also opens new business before the
-Assembly and strengthens the World Development Fund (see [Business the reformed charter opens](#business-the-reformed-charter-opens)).
+the UN Levy, raises it to 100 and restrains the veto: a binding resolution
+other than a charter reform that two thirds of the members with a vote carry is
+no longer stopped by a veto. Each reform also opens new business before the
+Assembly and strengthens the World Development Fund (see [Business the reformed
+charter opens](#business-the-reformed-charter-opens)).
 
 Under the *Early Unlock* rule, no reform can be tabled until some country has
 researched Intergovernmental Organizations.
 
 A reform is ripe once authority has held within 5 points of the ceiling for 24
-months running; Why UN Authority Is Moving counts the months. A member of major-power
-rank may then table it, and the docket may offer it to a great power (The
-Charter Has Been Outgrown). It needs two thirds of all members with a vote, any
-permanent member can veto it outright, and the next reform cannot be tabled for
-five years.
+months running; Why UN Authority Is Moving counts the months. A member of
+major-power rank may then table it, and the docket may offer it to a great
+power (The Charter Has Been Outgrown). It needs two thirds of all members with
+a vote, any permanent member can veto it outright, and the next reform cannot
+be tabled for five years.
 
 ### The UN crisis and dissolution
 
@@ -224,13 +227,15 @@ the UN dissolves.
 Dissolution ends every membership, seat, program, convention, agency, sanctions
 regime, mandate and mission, demolishes the headquarters and writes off unpaid
 dues. Every power bloc gains The UN Has Fallen (+20 cohesion, +20% leverage
-generation, fading over ten years). Twenty years later any great power with
-Intergovernmental Organizations (or Multilateral Alliances, under *Early Unlock*) can convene a founding conference with Convene
-a Conference, in the same place, at the founder's influence cost. The great power with the most prestige, if it is not the
-convener, receives A Founding Conference and may join, stay out or oppose;
-opposing wrecks it and blocks another for ten years. Otherwise the UN is
-refounded after twelve months at authority 25, under the founding charter and
-with no agencies.
+generation, fading over ten years).
+
+Twenty years later any great power with Intergovernmental Organizations (or
+Multilateral Alliances, under *Early Unlock*) can convene a founding conference
+with Convene a Conference, in the same place, at the founder's influence cost.
+The great power with the most prestige, if it is not the convener, receives A
+Founding Conference and may join, stay out or oppose; opposing wrecks it and
+blocks another for ten years. Otherwise the UN is refounded after twelve months
+at authority 25, under the founding charter and with no agencies.
 
 ## The UN Security Council
 
@@ -255,7 +260,7 @@ the resolution, a weaker form applies:
 |---|---|
 | Condemnation of Aggression | A non-binding rebuke. |
 | International Sanctions | Voluntary partial sanctions, with no enforcer. |
-| Request a Peacekeeping Deployment | Observers only: five years of better relations and prestige for the requester, not a mission. |
+| Request a Peacekeeping Deployment | Observers only: five years of faster relations improvement and some prestige for the requester, not a mission. |
 | International Criminal Court | A symbolic censure of the vetoer; no court. |
 | Charter Reform | Blocked outright. |
 | Authorized Military Mandate | Blocked outright. |
@@ -279,57 +284,67 @@ of the members with a vote and cannot be vetoed. If it carries you lose the seat
 and 5 standing, stay a member, carry Estranged from the United Nations for ten
 years, and lose your standing benefits for five.
 
-Each veto outside Moribund also adds 5 to your **veto record**, which fades by 5% a year. A
-motion to expel is weighed on its own case, not the case that decides
-condemnations and sanctions: your veto record, −10 for Exemplary standing or −5
-for Respected (+5 for Poor, +10 for Disgraced), and −5 each for hosting the
-headquarters, running the development program, and running the peacekeeping
-program or serving in a mission (−10 at most). Every other member adds that
-case to its lean, and the habit of consensus does not apply. The seat goes to
-the great power with the most prestige that holds none, which can be the
-proposer; members lean 5 against a proposer that would take it. Once you have
-vetoed, Our Record shows your veto record and the case for expelling you.
+Each veto outside Moribund also adds 5 to your **veto record**, which fades by
+5% a year. A motion to expel is weighed on its own case, not the case that
+decides condemnations and sanctions: your veto record, −10 for Exemplary
+standing or −5 for Respected (+5 for Poor, +10 for Disgraced), and −5 each for
+hosting the headquarters, running the development program, and running the
+peacekeeping program or serving in a mission (−10 at most).
+
+Every other member adds that case to its lean, and the habit of consensus does
+not apply. The seat goes to the great power with the most prestige that holds
+none, which can be the proposer; members lean 5 against a proposer that would
+take it. Once you have vetoed, Our Record shows your veto record and the case
+for expelling you.
 
 ## Resolutions in the General Assembly
 
 The floor takes one resolution at a time, and each is open for a year. The
 proposer's own vote counts in favor. Human members can vote in the chamber at
-any time. Those that haven't voted yet receive a vote event named for the
-resolution (Climate Accord Vote, for example) once, in the ninth month of the session. Its default option, "We will decide
-later.", closes the event without voting, so an event left to time out casts no
-vote. After that, the chamber's buttons are the only way to vote, and a member
-that never uses them abstains. AI members vote late too: each votes in the ninth,
-tenth or eleventh month, drawn at random, by its lean at that time. An AI member
-that still has not voted (one that joined late, for example) votes in the last
-month of the session. After a year, The Count Is In applies the outcome for the
-proposer, and the other members learn it in The Assembly Has Voted (a country a
-verdict names hears its own news instead).
+any time.
+
+Those that haven't voted yet receive a vote event named for the resolution
+(Climate Accord Vote, for example) once, in the ninth month of the session. Its
+default option, "We will decide later.", closes the event without voting, so an
+event left to time out casts no vote. After that, the chamber's buttons are the
+only way to vote, and a member that never uses them abstains.
+
+AI members vote late too: each votes in the ninth, tenth or eleventh month,
+drawn at random, by its lean at that time. An AI member that still has not
+voted (one that joined late, for example) votes in the last month of the
+session. After a year, The Count Is In applies the outcome for the proposer,
+and the other members learn it in The Assembly Has Voted (a country a verdict
+names hears its own news instead).
 
 Most topics pass by **Majority**: the votes in favor outnumber those against.
-Charter reforms, motions to expel and a suspension of credentials need **Two-Thirds**: two thirds of all
-members with a vote, so abstaining counts against them. A vote in favor gives +15 relations with the
-proposer, a vote against −15. On a resolution that accuses a country (a
-condemnation, sanctions, a mandate, a motion to expel, an arms embargo, a
-ceasefire, a suspension of credentials, a referral to the World Court or a
-referendum), voting in favor also
-costs 15 relations with the target and voting against gains 15. When a power
-bloc leader's resolution carries, its bloc gains 3 leverage in each of its other
-members that sits in the Assembly; when it falls, the bloc loses 3.
+Charter reforms, motions to expel and a suspension of credentials need
+**Two-Thirds**: two thirds of all members with a vote, so abstaining counts
+against them. A vote in favor gives +15 relations with the proposer, a vote
+against −15.
+
+On a resolution that accuses a country (a condemnation, sanctions, a mandate, a
+motion to expel, an arms embargo, a ceasefire, a suspension of credentials, a
+referral to the World Court or a referendum), voting in favor also costs 15
+relations with the target and voting against gains 15.
+
+When a power bloc leader's resolution carries, its bloc gains 3 leverage in
+each of its other members that sits in the Assembly; when it falls, the bloc
+loses 3.
 
 ![The General Assembly with a resolution in session: the tally and the passage rule, the vote buttons, what happens if it carries or falls, and the start of Delegations.](images/un_general_assembly.png)
 
 ### General Assembly topics
 
-There are thirty-four topics. Twelve are binding and can be vetoed:
+There are thirty-five topics. Twelve are binding and can be vetoed:
 Condemnation of Aggression, International Sanctions, Lift the Sanctions Against
-Us, Request a Peacekeeping Deployment, the International Criminal Court, Charter
-Reform, Authorized Military Mandate, Refer a Dispute to the World Court, Arms
-Embargo, Establish the Standing UN Force, Binding Ceasefire and Supervised
-Self-Determination Referendum. The other twenty-two are recommendatory. Seventeen
-topics, the ICC among them, are conventions (see [UN conventions and
-agencies](#un-conventions-and-agencies)). Nine open with the charter reforms
-(see [Business the reformed charter opens](#business-the-reformed-charter-opens)).
-The other eight are:
+Us, Request a Peacekeeping Deployment, the International Criminal Court,
+Charter Reform, Authorized Military Mandate, Refer a Dispute to the World
+Court, Arms Embargo, Establish the Standing UN Force, Binding Ceasefire and
+Supervised Self-Determination Referendum. The other twenty-three are
+recommendatory. Eighteen topics, the ICC among them, are conventions (see [UN
+conventions and agencies](#un-conventions-and-agencies)). Nine more are newer
+business, most of it opened by the charter reforms (see [Business the reformed
+charter opens](#business-the-reformed-charter-opens)). The other eight are:
 
 | Topic | Who may table it | If it carries |
 |---|---|---|
@@ -352,14 +367,14 @@ enforcement) from Strong, and Restrained by the United Nations (fewer play
 maneuvers, more infamy) at Supranational.
 
 Members weigh a petition to lift sanctions by how far your case strength has
-fallen below the 50 that supports them, and are slow to lift sanctions that have
-stood less than five years. The members embargoing you vote against it, and so
-does the enforcer while it is still your rival or its relations with you are
-Cold or worse; only then will an AI permanent member veto it. Your allies and
-bloc partners lean for it and your rivals against.
-The Propose a Resolution row names the enforcer and how many months the
-sanctions have stood. A failed petition bars your next motion as any other does,
-so wait until your record has cleared.
+fallen below the 50 that supports them, and are slow to lift sanctions that
+have stood less than five years. The members embargoing you vote against it,
+and so does the enforcer while it is still your rival or its relations with you
+are Cold or worse; only then will an AI permanent member veto it. Your allies
+and bloc partners lean for it and your rivals against. The Propose a Resolution
+row names the enforcer and how many months the sanctions have stood. A failed
+petition bars your next motion as any other does, so wait until your record has
+cleared.
 
 ### Grounds for UN censure
 
@@ -402,8 +417,8 @@ the Recorded Ballot shows every voter's lean and why the members voted as they d
 | The habit of consensus | +10 (0 on a motion to expel) |
 | The case against the target | Half of how far the target's case clears the threshold, −20 to +30; on a motion to expel, the case for expulsion, whole |
 | It is our own censure | −50 (−30 from Strong) |
-| Our ties to the proposer | Alliance +20, same bloc +20, rivalry −30, diplomatic relevance +5, relations up to ±10; −5 on a motion to expel that would seat the proposer |
-| Our ties to the target, on accusing topics | Alliance −60, same bloc −35, rivalry +30, relations up to ±10 |
+| Our ties to the proposer | Alliance +20, same bloc +20, a shared [international organization](09-diplomacy.md#international-organizations) +15, rivalry −30, diplomatic relevance +5, relations up to ±10; −5 on a motion to expel that would seat the proposer |
+| Our ties to the target, on accusing topics | Alliance −60, same bloc −35, a shared international organization −25, rivalry +30, relations up to ±10 |
 | Our own record (glass houses) | −10 with a case of 30, −20 at 50 |
 | The proposer's standing | Exemplary +5, Respected +2, Poor −2, Disgraced −5 |
 | A pledged vote | +100 for, −100 against |
@@ -422,12 +437,13 @@ credentials, refugees and referendums; independence organizations and colonial
 firms about decolonization; environmental organizations and fossil-fuel firms
 about climate. The ballot's tooltip names who is on each side.
 
-An AI member votes in favor when its lean, plus a random −20 to +20, is above
-0. An AI permanent member vetoes a binding resolution at a lean of −30 or below
-(−50 if it vetoed recently, −10 at Moribund), leaving any pledge out of the
-count, and never when it pledged to vote for. A pledge against therefore never
-makes a member veto, and never stops one that would have. Lobbying campaigns do
-count, so a campaign can push a permanent member toward a veto or away from one.
+An AI member votes in favor when its lean, plus a random −20 to +20, is
+above 0. An AI permanent member vetoes a binding resolution at a lean of −30 or
+below (−50 if it vetoed recently, −10 at Moribund), leaving any pledge out of
+the count, and never when it pledged to vote for. A pledge against therefore
+never makes a member veto, and never stops one that would have. Lobbying
+campaigns do count, so a campaign can push a permanent member toward a veto or
+away from one.
 
 ### Reading how the members lean
 
@@ -450,26 +466,35 @@ carry the random −20 to +20, so a close vote can turn on the day it is cast.
 ### Complying with a UN resolution
 
 When a resolution carries, a member that voted against it may accept it or
-refuse, wherever refusing would change something. Refusing a convention (Refuse
-to ratify it) keeps you outside it, with neither its party terms nor its
-benefits, though any term that reaches every country still reaches you.
-Refusing an aid request or a full peacekeeping deployment (Refuse to take part)
-means you contribute nothing; only major powers and above are asked. Refusing a
-decision that accuses another country, such as a condemnation, sanctions or a
-military mandate (Denounce it and stand with the accused), doesn't stop the
-decision but earns you 25 relations with that country. Anything else you only
-acknowledge: a charter reform, a request that asks nothing of your rank, or a
-verdict on yourself, which your ballot already answered.
+refuse, wherever refusing would change something.
+
+Refusing a convention (Refuse to ratify it) keeps you outside it, with neither
+its party terms nor its benefits, though any term that reaches every country
+still reaches you. Refusing an aid request or a full peacekeeping deployment
+(Refuse to take part) means you contribute nothing; only major powers and above
+are asked. Refusing a decision that accuses another country, such as a
+condemnation, sanctions or a military mandate (Denounce it and stand with the
+accused), doesn't stop the decision but earns you 25 relations with that
+country.
+
+Anything else you only acknowledge: a charter reform, a request that asks
+nothing of your rank, or a verdict on yourself, which your ballot already
+answered.
+
 Refusing costs 20 relations with the proposer and 3 infamy, and for a binding
 resolution also 5 standing and 10 case strength. Accepting a binding resolution
 you could have refused earns 2 standing, except a peacekeeping request, whose
-contribution is its own reward. A resolution that a veto blocked or softened
-binds no one, so accepting or refusing it moves no standing or case strength. A
-referral to the World Court and a supervised referendum bind only the country
-they name, which answers in its own event, so accepting or refusing these moves
-no standing or case strength either. A member that voted in favor,
-or did not vote, ratifies a carried convention without being asked, except that
-a member holding warheads that did not vote stays outside the nuclear ban.
+contribution is its own reward.
+
+A resolution that a veto blocked or softened binds no one, so accepting or
+refusing it moves no standing or case strength. A referral to the World Court
+and a supervised referendum bind only the country they name, which answers in
+its own event, so accepting or refusing these moves no standing or case
+strength either.
+
+A member that voted in favor, or did not vote, ratifies a carried convention
+without being asked, except that a member holding warheads that did not vote
+stays outside the nuclear ban.
 
 ### Tabling UN business
 
@@ -479,15 +504,19 @@ Assembly while no resolution is in session. Its heading says how many topics
 are ready, and its first line when your next motion may come. The topics with a
 case come first, under Ready to Table; the rest are under No Case Now,
 collapsed; a convention in force or an institution already founded is not
-listed, only counted. Each row gives the topic, whether it is a Binding
-Resolution (which can be vetoed) or a Recommendatory one, its passage rule and
-its target. "Target: None" means no country gives grounds right now; hover it
-for why. On a topic aimed at a country, Nearest names the candidate with the
-strongest case and the case strength it needs. Hover a topic's name for everything it
-would do, to its target, its proposer, the members and other systems, and for a
-convention the agency it founds and when the docket raises it. On the resolution
-in session, Its Terms after "If it carries" shows the same. A grayed Propose
-button lists in its tooltip what stops you.
+listed, only counted.
+
+Each row gives the topic, whether it is a Binding Resolution (which can be
+vetoed) or a Recommendatory one, its passage rule and its target. "Target:
+None" means no country gives grounds right now; hover it for why. On a topic
+aimed at a country, Nearest names the candidate with the strongest case and the
+case strength it needs.
+
+Hover a topic's name for everything it would do, to its target, its proposer,
+the members and other systems, and for a convention the agency it founds and
+when the docket raises it. On the resolution in session, Its Terms after "If it
+carries" shows the same. A grayed Propose button lists in its tooltip what
+stops you.
 
 Tabling on your own motion uses influence for two years, and you need that much
 available to table:
@@ -498,20 +527,24 @@ available to table:
 | Every other topic and convention | 150 |
 | Request a Peacekeeping Deployment, Request Humanitarian Aid, Request Electoral Observers | None |
 
-Tabling on your own motion also puts UN Request Cooldown on you, during which you can table
-nothing else yourself. It lasts ten years for an ordinary member. A great power
-waits half as long, and [standing](#international-standing) stretches or
-shortens the wait: 15% shorter at Respected, 30% shorter at Exemplary, 25%
-longer at Poor and 50% longer at Disgraced (never under one year). Suspended
-standing benefits count as Neutral. The sponsor mark that also bars a second
-proposal shortens the same way, from five years. A convention or charter reform the docket
-offers you is free, so the docket's offer is the cheap way to bring one to the
-floor. A topic cannot return to the floor for five years after a resolution on
-it closes (ten for a motion to expel), except that an appeal over a nuclear
-strike can table a condemnation despite that cooldown (see [The UN
-docket](#the-un-docket)),
-and mandates have a five-year cooldown per proposer. After every vote the floor is in recess for three months, when
-only human members may table, and you are told when it reopens.
+Tabling on your own motion also puts UN Request Cooldown on you, during which
+you can table nothing else yourself. It lasts ten years for an ordinary member.
+A great power waits half as long, and [standing](#international-standing)
+stretches or shortens the wait: 15% shorter at Respected, 30% shorter at
+Exemplary, 25% longer at Poor and 50% longer at Disgraced (never under one
+year). Suspended standing benefits count as Neutral.
+
+The sponsor mark that also bars a second proposal shortens the same way, from
+five years. A convention or charter reform the docket offers you is free, so
+the docket's offer is the cheap way to bring one to the floor.
+
+A topic cannot return to the floor for five years after a resolution on it
+closes (ten for a motion to expel), except that an appeal over a nuclear strike
+can table a condemnation despite that cooldown (see [The UN
+docket](#the-un-docket)), and mandates have a five-year cooldown per proposer.
+
+After every vote the floor is in recess for three months, when only human
+members may table, and you are told when it reopens.
 
 ### The UN docket
 
@@ -542,24 +575,30 @@ situation and offers it to the countries it concerns. Roughly from gravest down:
 
 An appeal lets the wronged party table a condemnation or sanctions, ask for
 peacekeepers, take the accused to the World Court, or pass the matter to a
-member with a stake, never one on the accused's side. An appeal over a nuclear
-strike can table a condemnation even while that topic is on its five-year
-cooldown, as long as the striker's case gives grounds. That vote is the
-Assembly's verdict on the use: a condemnation that carries strengthens the
-nuclear taboo, and one that fails, or that a veto cuts to a rebuke, weakens it.
-Sanctions or a World Court case over the same strike give no verdict (see [The
-United Nations and the taboo](14-nuclear.md#the-united-nations-and-the-taboo)). Business with no wronged
-party goes first to a human member that qualifies. Every proposer event has
-"Leave it to another delegation", which passes the item on and earns nothing;
-refusing a convention outright costs credibility and bars you from tabling it
-for five years. A major power that refuses a famine appeal while UN authority is
-40 or more loses prestige and relations improvement speed for five years. Sending
-aid to a famine, or a full peacekeeping force to a collapsed state, costs 0.5% of
-GDP a year, fading over five years; a country already running Contribute to
-Peacekeeping pays nothing extra for the force. The force earns leverage,
-prestige and +10% army experience gain, fading over ten years. Observers or a token gesture cost
-a quarter of that. The
-lending facility's loan and conditions are covered in [The UN emergency
+member with a stake, never one on the accused's side.
+
+An appeal over a nuclear strike can table a condemnation even while that topic
+is on its five-year cooldown, as long as the striker's case gives grounds. That
+vote is the Assembly's verdict on the use: a condemnation that carries
+strengthens the nuclear taboo, and one that fails, or that a veto cuts to a
+rebuke, weakens it. Sanctions or a World Court case over the same strike give
+no verdict (see [The United Nations and the
+taboo](14-nuclear.md#the-united-nations-and-the-taboo)).
+
+Business with no wronged party goes first to a human member that qualifies.
+Every proposer event has "Leave it to another delegation", which passes the
+item on and earns nothing; refusing a convention outright costs credibility and
+bars you from tabling it for five years. A major power that refuses a famine
+appeal while UN authority is 40 or more loses prestige and relations
+improvement speed for five years.
+
+Sending aid to a famine, or a full peacekeeping force to a collapsed state,
+costs 0.5% of GDP a year, fading over five years; a country already running
+Contribute to Peacekeeping pays nothing extra for the force. The force earns
+leverage, prestige and +10% army experience gain, fading over ten years.
+Observers or a token gesture cost a quarter of that.
+
+The lending facility's loan and conditions are covered in [The UN emergency
 loan](04-banking.md#the-un-emergency-loan).
 
 A trade dispute goes to the weaker side of an embargo between two members. It
@@ -579,17 +618,21 @@ members vote only in the ninth to eleventh month, you have most of the session
 to work on them.
 
 A campaign is a diplomatic pact, Lobby For the Resolution or Lobby Against the
-Resolution, started from the diplomacy panel or the Delegations rows.
-It uses 100 influence while it runs. Each full month it runs moves the member's
-lean 3 points its way, up to 15, so it needs five months to reach its full
-effect. Campaigns on the same side stack to 20, and campaigns on opposite sides
-cancel out. A campaign ends when the member votes or the resolution closes, and
-you can stop it at any time, which frees the influence and loses what it had
-gained. Each Delegations row carries the member's flag and its band, marked
-(est.) for the Assembly's estimate or (true) for a member you lobby. While you
-lobby a member, its row shows Stop Lobbying in place of its two Lobby buttons, and a campaign you are running never
-starts over. Only AI members can be lobbied, never the resolution's target, and
-you need a vote yourself.
+Resolution, started from the diplomacy panel or the Delegations rows. It uses
+100 influence while it runs. Each full month it runs moves the member's lean 3
+points its way, up to 15, so it needs five months to reach its full effect.
+Campaigns on the same side stack to 20, and campaigns on opposite sides cancel
+out.
+
+A campaign ends when the member votes or the resolution closes, and you can
+stop it at any time, which frees the influence and loses what it had gained.
+Each Delegations row carries the member's flag and its band, marked (est.) for
+the Assembly's estimate or (true) for a member you lobby. While you lobby a
+member, its row shows Stop Lobbying in place of its two Lobby buttons, and a
+campaign you are running never starts over.
+
+Only AI members can be lobbied, never the resolution's target, and you need a
+vote yourself.
 
 Lobby Top Members For and Lobby Top Members Against, above the Delegations rows,
 start campaigns in bulk. One press puts a campaign on each listed member the
@@ -603,11 +646,12 @@ pledge its vote. If it accepts, you owe it an obligation and its lean moves 100
 points your way. A member pledges once per resolution, and the first pledge it
 accepts stands. You can ask each member once per resolution and collect two
 pledges per resolution, and you cannot ask the target or a member that has
-voted. From the Delegations rows (Pledge For or Against) an AI member answers at once; a human member
-answers a request from the diplomacy panel. A kept pledge gives the member +1
-standing and +10 relations with you; a broken one costs it 4 standing and 20
-relations and cancels your obligation. A permanent member that pledged against
-and then vetoes has kept its word.
+voted. From the Delegations rows (Pledge For or Against) an AI member answers
+at once; a human member answers a request from the diplomacy panel.
+
+A kept pledge gives the member +1 standing and +10 relations with you; a broken
+one costs it 4 standing and 20 relations and cancels your obligation. A
+permanent member that pledged against and then vetoes has kept its word.
 
 UN Lobbying Effectiveness makes your campaigns move a member further and faster
 (+25% turns 3 a month up to 15 into 3.75 up to 18.75), and a member weighing your
@@ -619,12 +663,13 @@ those who [fund it](#development-programs-sizes).
 
 ## Business the reformed charter opens
 
-Nine topics beyond the seven above come before the General Assembly. Seven
-wait for a charter reform; the World Food Reserve and the World Development
-Fund need none, and the Fund grows with each reform. The Propose a Resolution list shows the business of the next
-reform before it is adopted, and says which reform each row waits for.
-Charter Reform II's rows only appear once Reform I has carried. The AI tables
-these topics through the journal entry's buttons, as it does the older ones.
+Nine topics beyond the eight above come before the General Assembly. Seven wait
+for a charter reform; the World Food Reserve and the World Development Fund
+need none, and the Fund grows with each reform. The Propose a Resolution list
+shows the business of the next reform before it is adopted, and says which
+reform each row waits for. Charter Reform II's rows only appear once Reform I
+has carried. The AI tables these topics through the journal entry's buttons, as
+it does the older ones.
 
 | Topic | Needs | Binding | Passes by | If it carries |
 |---|---|---|---|---|
@@ -646,8 +691,9 @@ weakly. The charter only goes back to the founding one if the UN dissolves.
 
 Any member with 20 standing or more can refer a state it claims to the World
 Court, if the state's holder is a member that is not its overlord, its subject
-or at war with it, and the state is not the holder's capital. The row picks your best case and shows the odds that the
-court finds for you, between 10% and 90%. Hover them for the terms:
+or at war with it, and the state is not the holder's capital. The row picks
+your best case and shows the odds that the court finds for you, between 10% and
+90%. Hover them for the terms:
 
 | Term | Effect on your odds |
 |---|---|
@@ -673,44 +719,48 @@ only abide by the ruling.
 A holder that is another country's subject still makes this choice itself, but
 it cannot cede the state without its overlord's consent. If it abides, its
 overlord is asked, in a window titled with the subject's name and Accepts the
-Court's Ruling, whether to let the ruling be carried out or forbid it. An overlord that forbids it takes the
-costs of defiance in the holder's place. The holder keeps the state, and the
-ten-year mandate opening is against the holder.
+Court's Ruling, whether to let the ruling be carried out or forbid it. An
+overlord that forbids it takes the costs of defiance in the holder's place. The
+holder keeps the state, and the ten-year mandate opening is against the holder.
 
 If the court finds for the holder, your claim on the region is withdrawn, and
 for twenty years each diplomatic play in which you take a war goal there costs
 you 10 × enforcement extra infamy, once per play. The case is struck off as
 moot, and nothing changes hands, if by the time the court rules or the holder
 answers the holder no longer holds the state, has made it its capital, or
-either party no longer exists. A veto turns the ruling into an advisory opinion: the court still
-rules, nothing changes hands, and a holder it rules against loses 2 standing.
-The AI refers a case only when its odds are 60% or better.
+either party no longer exists. A veto turns the ruling into an advisory
+opinion: the court still rules, nothing changes hands, and a holder it rules
+against loses 2 standing. The AI refers a case only when its odds are 60% or
+better.
 
 ### UN arms embargoes
 
 An Arms Embargo can name a rival of yours, or a country at war with a member,
 whose case strength is 40 or more and that is not your ally, overlord or
-subject. If it carries, the target has a UN Arms
-Embargo for ten years: −30% trade advantage in small arms, ammunition,
-artillery, tanks, aeroplanes, man-o'-wars and ironclads, for imports and
-exports alike, and military goods 5% costlier, all × enforcement. It loses 6
-standing. A vetoed embargo, or one the target voted for itself, or both, is a Voluntary
-UN Arms Embargo at half strength for five years and costs 3 standing. A country
-under an embargo cannot propose one.
+subject. If it carries, the target has a UN Arms Embargo for ten years: −30%
+trade advantage in small arms, ammunition, artillery, tanks, aeroplanes,
+man-o'-wars and ironclads, for imports and exports alike, and military goods 5%
+costlier, all × enforcement. It loses 6 standing. A vetoed embargo, or one the
+target voted for itself, or both, is a Voluntary UN Arms Embargo at half
+strength for five years and costs 3 standing. A country under an embargo cannot
+propose one.
 
 ### Suspension of credentials
 
 The Assembly can reject the credentials of a member whose case strength is 50
 or more and that breaks the Declaration of Human Rights' terms or has a
 defiance record of 10 or more, other than your ally, overlord or subject. A
-permanent member can be named only after Charter Reform II. It needs two thirds of the members with a vote, and no veto
-can stop it. For five years, or until its case strength falls below 30, the
-member is treated like a subject with suspended representation: no vote, no
-tabling, no benefits, no UN programs, no headquarters, and its permanent seat
-is gone for good. Unlike a subject, it still pays its own dues. It loses 8
-standing, or 4 if it voted for its own suspension. If, when the vote closes, the
-member has left the UN or its case strength has fallen below 30, the motion is
-moot and nothing happens to it.
+permanent member can be named only after Charter Reform II. It needs two thirds
+of the members with a vote, and no veto can stop it.
+
+For five years, or until its case strength falls below 30, the member is
+treated like a subject with suspended representation: no vote, no tabling, no
+benefits, no UN programs, no headquarters, and its permanent seat is gone for
+good. Unlike a subject, it still pays its own dues. It loses 8 standing, or 4
+if it voted for its own suspension.
+
+If, when the vote closes, the member has left the UN or its case strength has
+fallen below 30, the motion is moot and nothing happens to it.
 
 ### Binding ceasefires
 
@@ -741,8 +791,9 @@ support. Our Obligations shows an order against you, or against your enemy.
 
 With the Decolonization Resolution in force, a member can ask the Assembly to
 order a referendum in another member's direct subject whose liberty desire is
-50 or more and that no war goal is already freeing; a subject can ask for its own. A veto blocks it. If it carries, the
-overlord receives A Referendum Ordered:
+50 or more and that no war goal is already freeing; a subject can ask for its
+own. A veto blocks it. If it carries, the overlord receives A Referendum
+Ordered:
 
 | Choice | Result |
 |---|---|
@@ -756,30 +807,34 @@ An overlord that voted for the referendum must hold it.
 A major-power member can propose the Standing UN Force once. While it stands it
 serves in every peacekeeping and Stabilization mission as one more contributor,
 and those missions no longer lapse unstaffed or fail when the last contingent
-goes home. It costs a tenth of the UN's budget. At Supranational, a war goal a
-member adds against a country hosting such a mission, in a play it started, is
-struck as soon as it is added, and so is one to free or take one of that
-country's subjects. A goal of the same kind that the member holds
-against another country in that play may be struck with it, and the infamy
-surcharge paid for that goal is given back. Three kinds of goal are not struck
-but pay the doubled surcharge instead: the goal the play opens with, another
-goal of that same kind, and a unification goal. Countries outside the UN, and
-members whose credentials are suspended, pay that surcharge on every such goal.
-Nothing is struck or charged in the play a mandate is used in.
+goes home. It costs a tenth of the UN's budget.
+
+At Supranational, a war goal a member adds against a country hosting such a
+mission, in a play it started, is struck as soon as it is added, and so is one
+to free or take one of that country's subjects. A goal of the same kind that
+the member holds against another country in that play may be struck with it,
+and the infamy surcharge paid for that goal is given back.
+
+Three kinds of goal are not struck but pay the doubled surcharge instead: the
+goal the play opens with, another goal of that same kind, and a unification
+goal. Countries outside the UN, and members whose credentials are suspended,
+pay that surcharge on every such goal. Nothing is struck or charged in the play
+a mandate is used in.
 
 ### Electoral observers
 
 A member that holds elections (a voting law, or Anarchy) and is at peace can
-Request Electoral Observers.
-It is a request: no veto, and it shares the request cooldown. If it carries
-while you are still at peace and holding elections, an Electoral Observer
-Mission goes to your capital, paid from the UN's budget, so
-nobody sends a contingent. At strength 1 it gives you +5 legitimacy and makes
-Election Interference against you easier to catch, and its state −10% turmoil
-effects and −10% radicals from political movements. While it is there, unless
-the UN is Moribund, Election Interference cuts your electoral confidence by
-half as much. It
-succeeds when an election campaign ends while it is there and you still hold
+Request Electoral Observers. It is a request: no veto, and it shares the
+request cooldown. If it carries while you are still at peace and holding
+elections, an Electoral Observer Mission goes to your capital, paid from the
+UN's budget, so nobody sends a contingent.
+
+At strength 1 the mission gives you +5 legitimacy and makes Election
+Interference against you easier to catch, and its state −10% turmoil effects
+and −10% radicals from political movements. While it is there, unless the UN is
+Moribund, Election Interference cuts your electoral confidence by half as much.
+
+It succeeds when an election campaign ends while it is there and you still hold
 its state and your seat (UN delivery and 3 standing for you), fails if you are
 attacked or stop holding elections (which also costs 2 standing), and lapses
 after five years without an election.
@@ -802,30 +857,36 @@ its seat and pays its dues. When no such member is under the charter's share of
 the average, the line rises to that member's figure, so the Fund always pays at
 least one member.
 
-A reform strengthens a Fund that already stands; nobody votes on it again.
-The donations are the [Development Programs](#development-programs-sizes)
-contributions, which open only once the Fund stands, to any member that holds its
-seat, pays its dues and draws no grant. A contributor's money pays the grants, as long as it holds its seat and pays its dues. You receive a grant only with a seat in the
-Assembly and your own dues paid. It goes into your investment pool, or into your treasury if your
-laws allow no investment pool or the Banking System game rule is Disabled. The line
-and the grants are worked out each month. The World Development Fund section of
-the UN panel shows your grant, or why you get none (hover it), and a table of
-your GDP per head, the cutoff, the members' average and what the Fund pays out a
-week; Our Obligations' budget table shows what the Fund and the Standing UN
-Force take. Under them the section lists the members the Fund pays this month, largest
-grant first, with each one's weekly grant and GDP per head: the ten largest, and
-the rest under Show All. Hover the cutoff to see how it was set.
+A reform strengthens a Fund that already stands; nobody votes on it again. The
+donations are the [Development Programs](#development-programs-sizes)
+contributions, which open only once the Fund stands, to any member that holds
+its seat, pays its dues and draws no grant. A contributor's money pays the
+grants, as long as it holds its seat and pays its dues.
+
+You receive a grant only with a seat in the Assembly and your own dues paid. It
+goes into your investment pool, or into your treasury if your laws allow no
+investment pool or the Banking System game rule is Disabled. The line and the
+grants are worked out each month.
+
+The World Development Fund section of the UN panel shows your grant, or why you
+get none (hover it), and a table of your GDP per head, the cutoff, the members'
+average and what the Fund pays out a week; Our Obligations' budget table shows
+what the Fund and the Standing UN Force take.
+
+Under them the section lists the members the Fund pays this month, largest
+grant first, with each one's weekly grant and GDP per head: the ten largest,
+and the rest under Show All. Hover the cutoff to see how it was set.
 
 ### The World Food Reserve and hunger
 
 The World Food Reserve needs no charter reform. While it stands, a member with
 a Strategic Reserve Hub can press Pledge Grain, under the World Food Reserve
-heading in Our Obligations, and Withdraw Our Pledge at any time. When a UN aid mission opens, the Reserve
-takes grain from the pledgers, other than the mission's host, holding at least 500: up to a quarter of each
-one's grain and no more than 2,500 units from any one, 5,000 in all. The
-mission's state gets up to +0.15 food security and −5% mortality for a year,
-scaled by the grain sent. Each pledger drawn on gains 2 standing, and UN
-delivery rises.
+heading in Our Obligations, and Withdraw Our Pledge at any time. When a UN aid
+mission opens, the Reserve takes grain from the pledgers, other than the
+mission's host, holding at least 500: up to a quarter of each one's grain and
+no more than 2,500 units from any one, 5,000 in all. The mission's state gets
+up to +0.15 food security and −5% mortality for a year, scaled by the grain
+sent. Each pledger drawn on gains 2 standing, and UN delivery rises.
 
 Founding the Reserve makes the UN answer for hunger. While it stands, the
 Delivery pillar loses up to 10 points as the share of the members' people
@@ -838,14 +899,17 @@ A convention is a standing regime. When it carries it founds its agency (the
 decolonization declaration founds none), and every member that ratifies it
 carries its member modifier. Its effects are multiplied by the UN's enforcement
 and follow it within a few days. A Moribund UN enforces nothing, so its
-conventions do nothing, but your ratifications stand and the effects return when
-the UN recovers. Most also name winners and losers among the parties. Our Obligations
-lists each convention you are party to, with your terms under it; hover a
-convention for all its terms, or a term for its modifier. An agency's hover in
-the overview says whether it is founded, with its convention's terms one hover
-further, on Its terms. Your terms start within a few
-days of ratifying a convention or joining. They are re-read when the tier
-changes and once a year, and their strength follows enforcement as it moves.
+conventions do nothing, but your ratifications stand and the effects return
+when the UN recovers. Most also name winners and losers among the parties.
+
+Our Obligations lists each convention you are party to, with your terms under
+it; hover a convention for all its terms, or a term for its modifier. An
+agency's hover in the overview says whether it is founded, with its
+convention's terms one hover further, on Its terms.
+
+Your terms start within a few days of ratifying a convention or joining. They
+are re-read when the tier changes and once a year, and their strength follows
+enforcement as it moves.
 
 | Convention (agency) | Can come to the floor with | Parties gain | Winners and losers |
 |---|---|---|---|
@@ -887,25 +951,28 @@ strongly. Public Health Insurance favors quotas; Laissez-Faire opposes them.
 A powerful Landowners group makes a country that voted against the convention
 more likely to refuse ratification.
 
-The overview shows seventeen specialized agencies, each lit once founded.
-Sixteen come from the conventions in the table: WHO, UNESCO, UNHRC, IAEA, UNEP,
-UNHCR, UNOOSA, ITLOS, the ICC, the CPPNM, Cultural Diversity, the TPNW, the
-INCB, the Antarctic Treaty Secretariat, the Office for Disarmament Affairs and
-the Committee on the Peaceful Uses of Outer Space. The seventeenth, the
-International Court of Justice, is founded the first time a
-country accepts a World Court ruling against it, and has no effects of its own.
-An agency's hover leads to its convention's terms (Its terms). Once
-the International Criminal Court convention is in force, the court indicts the
-ruler of a country that ratified it (from Established) or of any country (at
-Supranational) for a nuclear first or tactical strike or an exposed
+The overview shows eighteen specialized agencies, each lit once founded.
+Seventeen come from the conventions in the table: WHO, UNESCO, UNHRC, IAEA,
+UNEP, UNHCR, UNOOSA, ITLOS, the ICC, the CPPNM, Cultural Diversity, the TPNW,
+the INCB, the Antarctic Treaty Secretariat, the Office for Disarmament Affairs,
+the Committee on the Peaceful Uses of Outer Space and the International Seabed
+Authority. The eighteenth, the International Court of Justice, is founded the
+first time a country accepts a World Court ruling against it, and has no
+effects of its own. An agency's hover leads to its convention's terms (Its
+terms).
+
+Once the International Criminal Court convention is in force, the court indicts
+the ruler of a country that ratified it (from Established) or of any country
+(at Supranational) for a nuclear first or tactical strike or an exposed
 regime-change operation, at most once a decade. Handing the ruler over sends
 them into exile, and your heir, if you have one, succeeds them. Defying the
 court costs 5 standing, 10 case strength and credibility, and brings
 International Court Defied (−25% infamy decay, −5% prestige, fading over five
 years, × enforcement); defying a World Court ruling brings the same modifier at
-full strength. A party to the
-Declaration that runs a coercive resettlement program is penalized (see [Costs
-and consequences of
+full strength.
+
+A party to the Declaration that runs a coercive resettlement program is
+penalized (see [Costs and consequences of
 resettlement](08-states.md#costs-and-consequences-of-resettlement)).
 
 ### The Law of the Sea and the seabed
@@ -926,67 +993,82 @@ the seabed policies).
 
 While the seabed is Regulated, a party pays royalties each week: 4% of its
 Deep-Sea Mines' base output value, about 1,500 a level. The money goes to the
-World Development Fund while it stands, otherwise to the UN budget. A party
-that switches to Unilateral Licensing while the convention governs the seabed
-defects: 10 infamy once, 5 standing and 10 case strength. It loses its place in
-the reserved half and pays no royalties. It becomes a party again five years
-after it defected, once it has left Unilateral Licensing for Sponsor
-Contractors or Measured Claims. A member that refused the convention, or a country outside the UN,
-claims in the open half only and pays nothing. Unilateral Licensing costs it
-nothing extra. The AI weighs the seabed terms when it votes on the convention:
-poorer coastal members lean for it, great powers with Deep-Sea Mines against.
+World Development Fund while it stands, otherwise to the UN budget.
+
+A party that switches to Unilateral Licensing while the convention governs the
+seabed defects: 10 infamy once, 5 standing and 10 case strength. It loses its
+place in the reserved half and pays no royalties. It becomes a party again five
+years after it defected, once it has left Unilateral Licensing for Sponsor
+Contractors or Measured Claims. A member that refused the convention, or a
+country outside the UN, claims in the open half only and pays nothing.
+Unilateral Licensing costs it nothing extra.
+
+The AI weighs the seabed terms when it votes on the convention: poorer coastal
+members lean for it, great powers with Deep-Sea Mines against.
 
 ### The Antarctic Treaty and research stations
 
 Any country with Space Exploration can take the decision Open an Antarctic
 Research Station. A station gives +2% research speed and +25 innovation cap for
 a weekly upkeep of a tenth of a percent of GDP a year, never less than 1,000 a
-week. The first station in the world, or one opened by a country with a Norwegian,
-British, Argentine, Chilean, Australian or Japanese primary culture, is a
-Heroic-Age Station instead: +1% research speed, +15 innovation cap and +2%
-prestige. Otherwise a country with ten or more levels of Whaling Stations opens a
+week. The first station in the world, or one opened by a country with a
+Norwegian, British, Argentine, Chilean, Australian or Japanese primary culture,
+is a Heroic-Age Station instead: +1% research speed, +15 innovation cap and +2%
+prestige.
+
+Otherwise a country with ten or more levels of Whaling Stations opens a
 Whalers' Station: +1% research speed, +10 innovation cap and +10% whaling
-throughput. The kind is settled when you open it. A station also adds to your claim weight in the Southern basin, coastline or
-not. The decision Close the Antarctic Research Station ends both. The AI opens a station when
-its weekly surplus covers ten times the upkeep: great and major powers, and
-smaller powers with a coast south of the tropics or a place in the Antarctic Treaty.
+throughput. The kind is settled when you open it. A station also adds to your
+claim weight in the Southern basin, coastline or not. The decision Close the
+Antarctic Research Station ends both.
+
+The AI opens a station when its weekly surplus covers ten times the upkeep:
+great and major powers, and smaller powers with a coast south of the tropics or
+a place in the Antarctic Treaty.
 
 A country's first station puts the Antarctic Treaty on the docket. Its parties
 hold no new Southern seabed licenses; levels built before they ratified keep
 theirs. A party running a station gains +3% research speed (scaled by
 enforcement), and every party adds 0.25 to UN Authority's target, times its
-weight. A party can take the decision Denounce the Antarctic Treaty, for 10
-infamy, 5 standing and 10 case strength. It is then outside the treaty and
-free to claim the Southern seabed; rejoining the UN does not bring it back in,
-but a new treaty does. When two or more great powers outside the treaty hold
-Southern licenses, the treaty lapses for everyone and the Southern basin opens
-to all. The docket does not raise it again while that holds.
+weight.
+
+A party can take the decision Denounce the Antarctic Treaty, for 10 infamy, 5
+standing and 10 case strength. It is then outside the treaty and free to claim
+the Southern seabed; rejoining the UN does not bring it back in, but a new
+treaty does. When two or more great powers outside the treaty hold Southern
+licenses, the treaty lapses for everyone and the Southern basin opens to all.
+The docket does not raise it again while that holds.
 
 ### The anti-satellite moratorium
 
-A destructive anti-satellite strike (see [The space race](16-space.md#the-anti-satellite-strike)) puts
-the Moratorium on Destructive Anti-Satellite Tests on the docket, offered to a
-proposer other than the striker. A party's own strike then costs twice the
-infamy and twice the case strength. Parties gain prestige, and once a year each
-party running a debris-removal method on its Space Program adds 0.25 times its
-weight to the Delivery pillar, as aid delivered does. A country that struck in
-the last two years leans hard against it, and a space power leans for it.
+A destructive anti-satellite strike (see [The space
+race](16-space.md#the-anti-satellite-strike)) puts the Moratorium on
+Destructive Anti-Satellite Tests on the docket, offered to a proposer other
+than the striker. A party's own strike then costs twice the infamy and twice
+the case strength. Parties gain prestige, and once a year each party running a
+debris-removal method on its Space Program adds 0.25 times its weight to the
+Delivery pillar, as aid delivered does. A country that struck in the last two
+years leans hard against it, and a space power leans for it.
 
 ### The outer-space convention
 
 Under the Space Race rule's Full Colonies, where fleets can take and destroy
 colonies (see [Space fleets](16-space.md#space-fleets)), the Convention on the
-Settlement of Outer Space can come to the floor once any country holds a colony.
-The docket offers it to a member that holds a colony when a colony has been
-seized, destroyed or taken from its free settlers, never to the country that did
-it, and as Assembly business; a member holding a colony may also table it from
-the chamber. A party pays twice the infamy and twice the case strength for
-destroying a colony or closing in on a free one, and gains prestige. It forbids
-nothing, so seizing an enemy's colony at war and interdicting one cost a party
-what they cost anyone. A colony holder leans for it, and every member leans
-further for it while a seizure or destruction is on the docket; a power whose
-fleets have just seized or destroyed a colony leans hard against it, and one
-with a large fleet leans a little against it.
+Settlement of Outer Space can come to the floor once any country holds a
+colony. The docket offers it to a member that holds a colony when a colony has
+been seized, destroyed or taken from its free settlers, never to the country
+that did it, and as Assembly business; a member holding a colony may also table
+it from the chamber.
+
+A party pays twice the infamy and twice the case strength for destroying a
+colony or closing in on a free one, and gains prestige. It forbids nothing, so
+seizing an enemy's colony at war and interdicting one cost a party what they
+cost anyone.
+
+A colony holder leans for it, and every member leans further for it while a
+seizure or destruction is on the docket; a power whose fleets have just seized
+or destroyed a colony leans hard against it, and one with a large fleet leans a
+little against it.
 
 ### The seabed conservation convention
 
@@ -995,14 +1077,16 @@ pool fills (see [Seabed licenses](02-timeline.md#seabed-licenses)). When a
 basin's fishing cost first reaches 5%, judged once a year at the sharing, the
 docket offers the Deep Seabed Conservation Convention to a coastal member; a
 coastal member may also table it from the chamber while any basin is over 5%.
+
 From the next sharing, a party has no claim weight in a basin over 5% and no
-floor keeps its unused claims there, so it takes no new licenses in that
-basin. The levels it has built keep their licenses, and it can still claim in
-the other basins. Neither side of a seabed lease or a subject's claims pact
-may be a party in such a basin. Countries outside the convention are not
-bound. A basin that falls back under 5% opens to the parties again. A member
-whose fisheries pay leans for it, and so does one with no licenses; one with
-licenses leans against it.
+floor keeps its unused claims there, so it takes no new licenses in that basin.
+The levels it has built keep their licenses, and it can still claim in the
+other basins. Neither side of a seabed lease or a subject's claims pact may be
+a party in such a basin. Countries outside the convention are not bound.
+
+A basin that falls back under 5% opens to the parties again. A member whose
+fisheries pay leans for it, and so does one with no licenses; one with licenses
+leans against it.
 
 ## UN military mandates
 
@@ -1015,28 +1099,30 @@ stranger, a weaker country before a stronger). Mandates in Force previews it
 under Our Case, with a Propose the Mandate button, and so does the Propose a
 Resolution row.
 
-A carried mandate lasts five years and makes the Authorized Restoration war goal
-available against that country, for that state, at no infamy, in one diplomatic
-play. Enforcing the goal adds delivery and 6 standing. Adding any other demand
-against that country in that play for territory, subjugation (taking one of its
-subjects included), regime change or humiliation abuses the mandate, and so does
-backing down; reparations and
-similar demands are allowed at their normal price. Demands against that country
-in another play or war do not touch the mandate. The mandate covers its own war
-and no other: any other war you begin pays the surcharge, goes on your record
-and can come before the Assembly as usual. Abuse ends the mandate, brings a
-condemnation, costs 12 standing, suspends your standing benefits for ten years
-and adds 20 to your case. From Strong, a holder at war under the mandate loses
-less war support to casualties and defeats.
+A carried mandate lasts five years and makes the Authorized Restoration war
+goal available against that country, for that state, at no infamy, in one
+diplomatic play. Enforcing the goal adds delivery and 6 standing.
+
+Adding any other demand against that country in that play for territory,
+subjugation (taking one of its subjects included), regime change or humiliation
+abuses the mandate, and so does backing down; reparations and similar demands
+are allowed at their normal price. Demands against that country in another play
+or war do not touch the mandate. The mandate covers its own war and no other:
+any other war you begin pays the surcharge, goes on your record and can come
+before the Assembly as usual.
+
+Abuse ends the mandate, brings a condemnation, costs 12 standing, suspends your
+standing benefits for ten years and adds 20 to your case. From Strong, a holder
+at war under the mandate loses less war support to casualties and defeats.
 
 ## UN missions in the field
 
-Missions put the UN's work in one state:
+A mission puts the UN's work in one state.
 
 Hover the name of a mission (on the state panel, in Missions in the Field or in
 a tooltip) for its Peacekeeping Mission, Aid Mission, Stabilization Mission or
-Electoral Observer Mission entry, which sets out how that kind opens, what it does, what its progress
-means and when it succeeds, fails or lapses.
+Electoral Observer Mission entry, which sets out how that kind opens, what it
+does, what its progress means and when it succeeds, fails or lapses.
 
 | Mission | Opened by | Effect on its state | Succeeds when |
 |---|---|---|---|
@@ -1049,28 +1135,32 @@ Effects scale with the UN's enforcement, fall by up to half when members
 withhold dues, and rise with each contributor up to three; the [Standing UN
 Force](#the-standing-un-force) counts as one in every peacekeeping and
 Stabilization mission, and an electoral mission's paid observers count as one.
+
 A mission fails if its host is attacked after it arrived, if every contributor
 leaves a peacekeeping or Stabilization mission while the Standing UN Force does
 not serve in it, if the host expels a Stabilization mission, or if an electoral
 mission's host stops holding elections. It lapses after six months if nobody
 has joined a peacekeeping or Stabilization mission (never while the Standing UN
 Force stands), after five years without an election for an electoral mission,
-or if its host or state is gone. A mission has no time
-limit: one that is not done goes on for as long as it keeps contributors, so a
-member that keeps paying for its contingent can keep it in the field. Time
-works on the AI instead, which grows less willing to send a contingent to a
-mission the longer it has run, and is much less willing to send one to a
-peacekeeping or Stabilization mission its army can't reach. Success adds delivery and gives each
-contributor 3 standing and 15 relations with the host; failure takes
-delivery away. The state panel shows a UN Mission tile, and contributors build
-covert networks in the host faster.
+or if its host or state is gone.
+
+A mission has no time limit: one that is not done goes on for as long as it
+keeps contributors, so a member that keeps paying for its contingent can keep
+it in the field. Time works on the AI instead, which grows less willing to send
+a contingent to a mission the longer it has run, and is much less willing to
+send one to a peacekeeping or Stabilization mission its army can't reach.
+
+Success adds delivery and gives each contributor 3 standing and 15 relations
+with the host; failure takes delivery away. The state panel shows a UN Mission
+tile, and contributors build covert networks in the host faster.
 
 Each row in Missions in the Field shows the mission's progress as a bar, with
 its month and strength beside it, and its contributors' flags, the largest
-economies first. Any major-power member not under sanctions
-can press Send a Contingent on a mission's row, if it is not the host, not at
-war with it and has not left that mission before; a country that can send none
-anywhere sees one line saying why, and electoral missions take no contingents.
+economies first. Any major-power member not under sanctions can press Send a
+Contingent on a mission's row, if it is not the host, not at war with it and
+has not left that mission before; a country that can send none anywhere sees
+one line saying why, and electoral missions take no contingents.
+
 Each mission joined this way costs a quarter of a percent of GDP a year, free
 for peacekeeping and Stabilization if you run the peacekeeping program.
 Withdraw Contingent costs 2 standing and 10 relations with the host, and a
@@ -1079,12 +1169,14 @@ peacekeeping or Stabilization mission left empty fails.
 A member of any rank can pay for a mission instead, with the UN Mission Support
 article (Intergovernmental Organizations) in a treaty with its host: at least
 £500 a week, at most half a percent of the donor's GDP a year. A sum equal to
-the mission's cost (5% a year of the state's share of its country's GDP, at least
-£5,000 a week) adds as much strength as one contributor, and all donors together
-less than two. Money doesn't count as a contributor, so it can't save
-a mission left empty. If the mission succeeds, a donor that paid at least a
-quarter of the cost for a year gains 2 standing and 10 relations with the host.
-The agreement ends with the mission, and electoral missions take no money.
+the mission's cost (5% a year of the state's share of its country's GDP, at
+least £5,000 a week) adds as much strength as one contributor, and all donors
+together less than two.
+
+Money doesn't count as a contributor, so it can't save a mission left empty. If
+the mission succeeds, a donor that paid at least a quarter of the cost for a
+year gains 2 standing and 10 relations with the host. The agreement ends with
+the mission, and electoral missions take no money.
 
 ![The UN Mission tile on a state panel: an aid mission three months in, working at ×1.31 strength, with no progress yet.](images/UN_mission.png)
 
@@ -1107,17 +1199,18 @@ Development Fund section.
 | Arms control | War Crimes Forbidden, Humanitarian Regulations or Limited War | 100 influence, +5% infamy generation | Faster infamy decay, less devastation, cheaper military goods; lower kill rate |
 
 Great powers can also Champion the Order or Undermine the Order, under the
-champions in Why UN Authority Is Moving, each using 500 influence while it holds (as much as leading a power
-bloc), which count +1 or −1 in the commitment pillar. Undermining also drains standing, and after 24 months it
-suspends your standing benefits until you stop. A program or stance that uses
-influence needs that much available to start.
+champions in Why UN Authority Is Moving, each using 500 influence while it
+holds (as much as leading a power bloc), which count +1 or −1 in the commitment
+pillar. Undermining also drains standing, and after 24 months it suspends your
+standing benefits until you stop. A program or stance that uses influence needs
+that much available to start.
 
 ### Development Programs sizes
 
 Fund Development, under your position at the top of the World Development Fund
-section, starts a
-Token contribution. Raise and Reduce move it one size at a time, and Withdraw
-ends it; changing size doesn't restart the 24 months before it earns standing.
+section, starts a Token contribution. Raise and Reduce move it one size at a
+time, and Withdraw ends it; changing size doesn't restart the 24 months before
+it earns standing.
 
 | Size | Cost (share of GDP a year) | Infamy decay | Prestige | Standing a month after 24 months | Lobbying with the Fund's recipients |
 |---|---|---|---|---|---|
@@ -1145,13 +1238,12 @@ top.
 Every member that conducts its own foreign policy pays dues, the share of GDP
 set by the tier, as a weekly expense; that includes a member whose credentials
 the Assembly has rejected. Withhold Our Dues, under the dues in Our
-Obligations, saves the money but costs 3 standing,
-lowers the funding pillar and weakens every mission. Each month you withhold
-while dues are assessed is a month in arrears. After 24 months you lose your
-vote (Article 19): you cast no ballot, table nothing, cannot be given a
-permanent seat, and lose 5 more standing. Pay Our Dues settles everything
-owed at once and restores the vote. Arrears survive leaving and rejoining; only
-a dissolution writes them off.
+Obligations, saves the money but costs 3 standing, lowers the funding pillar
+and weakens every mission. Each month you withhold while dues are assessed is a
+month in arrears. After 24 months you lose your vote (Article 19): you cast no
+ballot, table nothing, cannot be given a permanent seat, and lose 5 more
+standing. Pay Our Dues settles everything owed at once and restores the vote.
+Arrears survive leaving and rejoining; only a dissolution writes them off.
 
 The dues paid are the UN's budget. While they stand, the Standing UN Force takes
 a tenth of it and the World Development Fund 5% after Charter Reform I or a
@@ -1172,18 +1264,22 @@ Authority. It starts at 50 when you join.
 | Disgraced | below 20 | −4 diplomatic reputation, slower infamy decay; no mandates |
 
 Standing also sways votes on your resolutions and sets how soon you may table
-business again (see Tabling UN business). When the docket offers a convention,
-it goes to the strongest member with a claim, ranked by power share and stretched
-the same way: a great power in good standing first, a member with a ruined record
-last. You earn it by delivering:
-programs kept for two years, aid and peacekeepers sent, missions accomplished,
-mandates discharged, binding resolutions accepted at a cost, World Court rulings
-obeyed, referendums held, ceasefire orders heeded within three months and grain
-sent through the World Food Reserve. Gains shrink as standing rises, and voting
-earns none apart from a kept vote pledge. Censure, sanctions, arms embargoes,
-suspended credentials, defiance (of the Assembly, the court, a ceasefire order
-or a referendum), abused mandates, leaving and withheld dues cost it. The World
-Court and the suspension of credentials need 20 standing to table.
+business again (see Tabling UN business).
+
+When the docket offers a convention, it goes to the strongest member with a
+claim, ranked by power share and stretched the same way: a great power in good
+standing first, a member with a ruined record last.
+
+You earn it by delivering: programs kept for two years, aid and peacekeepers
+sent, missions accomplished, mandates discharged, binding resolutions accepted
+at a cost, World Court rulings obeyed, referendums held, ceasefire orders
+heeded within three months and grain sent through the World Food Reserve. Gains
+shrink as standing rises, and voting earns none apart from a kept vote pledge.
+
+Censure, sanctions, arms embargoes, suspended credentials, defiance (of the
+Assembly, the court, a ceasefire order or a referendum), abused mandates,
+leaving and withheld dues cost it. The World Court and the suspension of
+credentials need 20 standing to table.
 
 ## The UN panels
 
@@ -1202,13 +1298,14 @@ row: your membership (with Found, Join or Leave under it), the UN's tier and
 enforcement, the General Assembly (what is in session and how you voted, or
 that your vote is due), your motions (how many topics are ready, or how long
 until you may table again), your dues, your standing, the case against you and,
-while it runs, the crisis. Hover a cell for its detail. Below them are the
-authority bar, solid to the lower of authority and its target and pale to the
-higher (hover it for why the target is where it is), three pies of the members'
-share of the world's countries, GDP and population with the Assembly's
-membership under them, then the Security Council's five flags (hover one for
-the country, click it to open the country), the sixteen agencies, lit once
-founded, and the headquarters.
+while it runs, the crisis. Hover a cell for its detail.
+
+Below them are the authority bar, solid to the lower of authority and its
+target and pale to the higher (hover it for why the target is where it is),
+three pies of the members' share of the world's countries, GDP and population
+with the Assembly's membership under them, then the Security Council's five
+flags (hover one for the country, click it to open the country), the eighteen
+agencies, lit once founded, and the headquarters.
 
 The sections below are open by default when they change month to month, and
 collapsed when they are reference:
@@ -1226,7 +1323,8 @@ collapsed when they are reference:
 | UN Authority History | Open | A chart of authority over time, one bar a year, up to 100 years. |
 | Resolutions on the Record | Collapsed | A row for each closed resolution, its title and how it ended, with the rest of its card on hover; Voting Details adds how each member voted. |
 
-The "?" at the right of the tab's header, and at the top of the journal entry, opens the Help page, How the UN Works. It explains authority, standing,
+The "?" at the right of the tab's header, and at the top of the journal entry,
+opens the Help page, How the UN Works. It explains authority, standing,
 missions, delegations, dues and the record.
 
 ## How the AI uses the UN
@@ -1235,15 +1333,16 @@ AI countries play by the same rules and numbers you do:
 
 - They vote by the same lean and veto rule, in the ninth, tenth or eleventh month
 of the session.
-- A proposer lobbies for its resolution. On a resolution that accuses a country,
-that country, its allies and its bloc leader lobby against it. Each runs up to
-three campaigns at once on AI members close to the line, starts at most one a
-month and only with influence to spare, and asks for pledges now and then,
-humans included. On a resolution that accuses no one, up to two AI members a
-side with a strong stake in the topic (interests of +35, or −35 or less) run one
-campaign each, when they have 300 influence to spare: a nuclear power against
-the prohibition treaty, poor members for a World Development Fund that would
-pay them well. They never run campaigns on human members.
+- A proposer lobbies for its resolution. On a resolution that accuses a
+  country, that country, its allies and its bloc leader lobby against it. Each
+  runs up to three campaigns at once on AI members close to the line, starts at
+  most one a month and only with influence to spare, and asks for pledges now
+  and then, humans included.
+- On a resolution that accuses no one, up to two AI members a side with a
+  strong stake in the topic (interests of +35, or −35 or less) run one campaign
+  each, when they have 300 influence to spare: a nuclear power against the
+  prohibition treaty, poor members for a World Development Fund that would pay
+  them well. They never run campaigns on human members.
 - They table the seventeen non-convention topics through the journal entry's
 buttons when their situation calls for it, and reach conventions only through
 the docket, so a qualifying human is offered convention business first. They
@@ -1253,30 +1352,32 @@ sanctions have stood two years.
 - They pledge grain to the World Food Reserve when they hold 2,000 units or
 more, and withdraw the pledge when famine strikes at home.
 - They join or leave by what a seat is worth to them: their laws and rank, the
-dues against the grant the World Development Fund would pay them (both as a
-share of their GDP, so a poor country that would draw a large grant wants in
-most), what staying out costs at the UN's tier, the aid and peacekeepers only
-members can ask for, and the conventions they would have to keep. A country
-whose case is close to the line neither joins nor leaves, so it doesn't walk
-out and back. Below UN Authority 30 a seat is worth less with every point
-lost, so members leave a failing UN a few at a time as the crisis deepens,
-those with the weakest reasons first.
+  dues against the grant the World Development Fund would pay them (both as a
+  share of their GDP, so a poor country that would draw a large grant wants in
+  most), what staying out costs at the UN's tier, the aid and peacekeepers only
+  members can ask for, and the conventions they would have to keep. A country
+  whose case is close to the line neither joins nor leaves, so it doesn't walk
+  out and back.
+- Below UN Authority 30 a seat is worth less to a member with every point lost,
+  so members leave a failing UN a few at a time as the crisis deepens, those
+  with the weakest reasons first.
 - They stop paying their dues when their treasury defaults or they undermine
 the order. Debt near the ceiling, isolationism and a high levy count against
 paying and can add up to it. A member the Fund pays more than its dues keeps
 paying even in default, and one that has lost its vote under Article 19 pays
 sooner. A healthy member doesn't withhold to save the levy and then pay again.
 - Members whose GDP per head is above the members' average often fund
-Development Programs, usually at Small size. So do members with Humanitarian
-Regulations, champions of the order, members with notorious infamy, and members
-with Fund recipients among their subjects, bloc partners and allies. Only
-Humanitarian Regulations and championing make them give more, a size for each,
-and recipients among their own half a size. A member whose GDP per head is
-below the great powers' average, or that borrows, gives less and often stays at
-Token. Major powers contribute to peacekeeping for the
-same kinds of reasons, more when missions are in the field. They stop either
-one when their treasury fails or their laws turn against it, and stop
-peacekeeping at war; peacekeeping only once its ten years have run.
+  Development Programs, usually at Small size. So do members with Humanitarian
+  Regulations, champions of the order, members with notorious infamy, and
+  members with Fund recipients among their subjects, bloc partners and allies.
+  Only Humanitarian Regulations and championing make them give more, a size for
+  each, and recipients among their own half a size. A member whose GDP per head
+  is below the great powers' average, or that borrows, gives less and often
+  stays at Token.
+- Major powers contribute to peacekeeping for the same kinds of reasons, more
+  when missions are in the field. They stop either program when their treasury
+  fails or their laws turn against it, and stop peacekeeping at war too, though
+  never before its ten years have run.
 - They start a program or stance that uses influence only with 200 influence
 to spare beyond its cost, and give it up when their influence runs into
 deficit.
@@ -1297,18 +1398,23 @@ reaches threshold states, at authority 60 with the IAEA in place the Nuclear
 Program Aid treaty article is forbidden, the TPNW holds its armed parties to a
 falling arsenal ceiling, and the NPT, the CPPNM, the TPNW and the Assembly's
 verdict on a nuclear use move the nuclear taboo ([Nuclear
-weapons](14-nuclear.md)). The
-Climate Accord exists only under the Global Warming rule ([Climate and
+weapons](14-nuclear.md)).
+
+The Climate Accord exists only under the Global Warming rule ([Climate and
 pollution](15-climate.md)). The decolonization declaration presses colonial
 powers and opens supervised referendums ([Colonial empires and
 decolonization](12-decolonization.md)), and the space treaty slows the leader
-([The space race](16-space.md)). Exposed covert operations feed appeals, cases
-and indictments, the headquarters host and mission contributors build networks
-faster, electoral observers halve Election Interference's cut to electoral
-confidence, and the Convention on Cultural Diversity eases the Foreign Cultural
-Benchmark ([Cultural hegemony and covert warfare](11-influence.md)). The same
-convention slows homeland loss ([States and population](08-states.md)). The
-World Food Reserve draws on Strategic Reserves, and the World Development
-Fund pays into the investment pool ([Economy and construction](03-economy.md)). Power blocs gain cohesion when the UN is Moribund or
-gone, and the Multilateral Institutions principle strengthens membership
-benefits ([Diplomacy](09-diplomacy.md)).
+([The space race](16-space.md)).
+
+Exposed covert operations feed appeals, cases and indictments, the headquarters
+host and mission contributors build networks faster, electoral observers halve
+Election Interference's cut to electoral confidence, and the Convention on
+Cultural Diversity eases the Foreign Cultural Benchmark ([Cultural hegemony and
+covert warfare](11-influence.md)). The same convention slows homeland loss
+([States and population](08-states.md)).
+
+The World Food Reserve draws on Strategic Reserves, and the World Development
+Fund pays into the investment pool ([Economy and construction](03-economy.md)).
+Power blocs gain cohesion when the UN is Moribund or gone, and the Multilateral
+Institutions principle strengthens membership benefits
+([Diplomacy](09-diplomacy.md)).
