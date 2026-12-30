@@ -1,12 +1,13 @@
 # The war, each client's market, and every goods treaty root is the source of.
 set_variable = { name = te_qa_net value = net_total_income }
 set_variable = { name = te_qa_cash value = gold_reserves }
-debug_log = "TE_QA_LL donor net=[THIS.Var('te_qa_net').GetValue|1] cash=[THIS.Var('te_qa_cash').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+set_variable = { name = te_qa_inf value = influence }
+debug_log = "TE_QA_LL donor net=[THIS.Var('te_qa_net').GetValue|1] cash=[THIS.Var('te_qa_cash').GetValue|0] influence=[THIS.Var('te_qa_inf').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 every_country = {
 	limit = {
 		OR = {
-			this = c:MEX
-			this = c:TEX
+			global_var:te_qa_a ?= this
+			global_var:te_qa_b ?= this
 		}
 	}
 	set_variable = { name = te_qa_war value = 0 }
@@ -15,11 +16,8 @@ every_country = {
 		set_variable = { name = te_qa_war value = 1 }
 	}
 	set_variable = { name = te_qa_net value = net_total_income }
-	set_variable = { name = te_qa_port value = 0 }
-	if = {
-		limit = { any_scope_state = { has_port_state = yes } }
-		set_variable = { name = te_qa_port value = 1 }
-	}
+	set_variable = { name = te_qa_cash value = gold_reserves }
+	debug_log = "TE_QA_LL client [THIS.GetCountry.GetNameNoFormatting] war=[THIS.Var('te_qa_war').GetValue|0] net=[THIS.Var('te_qa_net').GetValue|1] cash=[THIS.Var('te_qa_cash').GetValue|0]"
 	set_variable = {
 		name = te_qa_use
 		value = {
@@ -48,7 +46,65 @@ every_country = {
 			market ?= { mg:small_arms ?= { add = market_goods_pricier } }
 		}
 	}
-	debug_log = "TE_QA_LL client [THIS.GetCountry.GetNameNoFormatting] war=[THIS.Var('te_qa_war').GetValue|0] port=[THIS.Var('te_qa_port').GetValue|0] net=[THIS.Var('te_qa_net').GetValue|1] rifles used=[THIS.Var('te_qa_use').GetValue|2] by_treaty=[THIS.Var('te_qa_in').GetValue|2] cap=[THIS.Var('te_qa_cap').GetValue|2] over_base=[THIS.Var('te_qa_dear').GetValue|3]"
+	debug_log = "TE_QA_LL   small_arms used=[THIS.Var('te_qa_use').GetValue|2] by_treaty=[THIS.Var('te_qa_in').GetValue|2] cap=[THIS.Var('te_qa_cap').GetValue|2] over_base=[THIS.Var('te_qa_dear').GetValue|3]"
+	set_variable = {
+		name = te_qa_use
+		value = {
+			value = 0
+			market ?= { mg:ammunition ?= { add = market_goods_consumption } }
+		}
+	}
+	set_variable = {
+		name = te_qa_in
+		value = {
+			value = 0
+			market ?= { mg:ammunition ?= { add = treaty_imports } }
+		}
+	}
+	set_variable = {
+		name = te_qa_cap
+		value = {
+			value = 0
+			market ?= { mg:ammunition ?= { add = market_import_cap } }
+		}
+	}
+	set_variable = {
+		name = te_qa_dear
+		value = {
+			value = 0
+			market ?= { mg:ammunition ?= { add = market_goods_pricier } }
+		}
+	}
+	debug_log = "TE_QA_LL   ammunition used=[THIS.Var('te_qa_use').GetValue|2] by_treaty=[THIS.Var('te_qa_in').GetValue|2] cap=[THIS.Var('te_qa_cap').GetValue|2] over_base=[THIS.Var('te_qa_dear').GetValue|3]"
+	set_variable = {
+		name = te_qa_use
+		value = {
+			value = 0
+			market ?= { mg:artillery ?= { add = market_goods_consumption } }
+		}
+	}
+	set_variable = {
+		name = te_qa_in
+		value = {
+			value = 0
+			market ?= { mg:artillery ?= { add = treaty_imports } }
+		}
+	}
+	set_variable = {
+		name = te_qa_cap
+		value = {
+			value = 0
+			market ?= { mg:artillery ?= { add = market_import_cap } }
+		}
+	}
+	set_variable = {
+		name = te_qa_dear
+		value = {
+			value = 0
+			market ?= { mg:artillery ?= { add = market_goods_pricier } }
+		}
+	}
+	debug_log = "TE_QA_LL   artillery used=[THIS.Var('te_qa_use').GetValue|2] by_treaty=[THIS.Var('te_qa_in').GetValue|2] cap=[THIS.Var('te_qa_cap').GetValue|2] over_base=[THIS.Var('te_qa_dear').GetValue|3]"
 }
 every_scope_treaty = {
 	limit = {
@@ -63,8 +119,12 @@ every_scope_treaty = {
 		target_country = {
 			set_variable = { name = te_qa_q value = scope:te_qa_art.input_quantity }
 			set_variable = { name = te_qa_p value = scope:te_qa_art.input_goods.base_price }
-			debug_log = "TE_QA_LL treaty to [THIS.GetCountry.GetNameNoFormatting] quantity=[THIS.Var('te_qa_q').GetValue|2] base_price=[THIS.Var('te_qa_p').GetValue|1]"
+			debug_log = "TE_QA_LL treaty to [THIS.GetCountry.GetNameNoFormatting] quantity=[THIS.Var('te_qa_q').GetValue|2] base_price=[THIS.Var('te_qa_p').GetValue|1] (60 small arms, 50 ammunition, 70 artillery)"
 		}
+	}
+	if = {
+		limit = { any_scope_article = { has_type = te_qa_shipment } }
+		debug_log = "TE_QA_LL   and it holds the mark"
 	}
 }
 debug_log = "TE_QA_LL look done"

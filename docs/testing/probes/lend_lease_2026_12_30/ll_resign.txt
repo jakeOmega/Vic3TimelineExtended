@@ -1,51 +1,32 @@
-# The change of size a monthly pulse makes: leave the old treaty and sign the new one in one effect.
-every_scope_treaty = {
+# Ends A's small arms treaty and signs a larger one in the same effect.
+global_var:te_qa_a = { save_scope_as = te_qa_a }
+global_var:te_qa_b = { save_scope_as = te_qa_b }
+random_scope_treaty = {
 	limit = {
-		binds = c:MEX
 		any_scope_article = {
 			has_type = goods_transfer
 			source_country = root
+			target_country = scope:te_qa_a
+			input_goods = g:small_arms
 		}
 	}
 	withdraw = { country = root }
+	debug_log = "TE_QA_LL resign: withdrew A small_arms"
 }
-if = {
-	limit = {
-		can_create_treaty = {
-			first_country = root
-			second_country = c:MEX
-			is_draft = no
-			articles_to_create = {
-				{
-					article = goods_transfer
-					source_country = root
-					target_country = c:MEX
-					inputs = {
-						{ goods = g:small_arms }
-						{ quantity = 40 }
-					}
-				}
+create_treaty = {
+	first_country = root
+	second_country = scope:te_qa_a
+	is_draft = no
+	articles_to_create = {
+		{
+			article = goods_transfer
+			source_country = root
+			target_country = scope:te_qa_a
+			inputs = {
+				{ goods = g:small_arms }
+				{ quantity = 40 }
 			}
 		}
 	}
-	create_treaty = {
-		first_country = root
-		second_country = c:MEX
-		is_draft = no
-		articles_to_create = {
-			{
-				article = goods_transfer
-				source_country = root
-				target_country = c:MEX
-				inputs = {
-					{ goods = g:small_arms }
-					{ quantity = 40 }
-				}
-			}
-		}
-	}
-	debug_log = "TE_QA_LL resign MEX small_arms 40 sent"
 }
-else = {
-	debug_log = "TE_QA_LL resign MEX small_arms 40 REFUSED"
-}
+debug_log = "TE_QA_LL resign: A small_arms 40"

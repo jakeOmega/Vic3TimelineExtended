@@ -1,6 +1,7 @@
 # Can script send goods to a country at war?
 
-One game on the laptop, about 25 minutes: Great Britain, February 1836, with Mexico and Texas at war. It settles what
+One game on the laptop, about 25 minutes: Great Britain, February 1836, and two countries at war that the first setup
+finds. It settles what
 Lend-Lease with real goods rests on, before that is built:
 
 1. Does `create_treaty` sign a `goods_transfer` in mid-game with a country at war, and do the goods arrive?
@@ -28,14 +29,22 @@ of RAM free and nothing else running in WSL. Read `.claude/skills/game-qa/SKILL.
       --setup ll_prep=$P/ll_prep.txt --setup ll_look=$P/ll_look.txt --setup ll_sign=$P/ll_sign.txt --setup ll_resign=$P/ll_resign.txt
     python3 -m game_qa enter-game
 
-1. `run-setup ll_prep`, `advance 2`, `run-setup ll_look`. Mexico must read `war=1` and `port=1`. If its war is over, stop here and report.
+1. `run-setup ll_prep`. The log names clients A and B, the two largest countries at war that Britain could trade with. No `client A` line:
+   stop here and report. `advance 2`, `run-setup ll_look`: A must read `war=1`. One client is enough; without B, skip what needs it.
 2. `run-setup ll_sign`, `run-setup ll_look`, `advance 14`, `run-setup ll_look`.
-   Wanted: `treaty to Mexico quantity=20`, and `by_treaty=20` after the 14 days. `over ... REFUSED` or a smaller quantity answers 3.
+   Wanted: `treaty to <A> quantity=20`, and `by_treaty=20` after the 14 days. No treaty for 5000 of ammunition, or a smaller one, answers 3.
+   `it holds the mark` and the donor's influence say whether a second article signs beside the goods and gives back their cost.
 3. `view panel:budget`, then `crop --settle --label donor_budget`. Hover the line for treaties or goods and crop its tooltip:
    does Britain show an expense for the rifles, an income, or both?
-4. `tag MEX`, the same view and crop (`client_budget`), then `tag GBR`.
-5. `run-setup ll_resign`, `advance 14`, `run-setup ll_look`. Wanted: one treaty with Mexico for 40, and `by_treaty=40`.
+4. `tag <A's tag>`, the same view and crop (`client_budget`), then `tag GBR`.
+5. `run-setup ll_resign`, `advance 14`, `run-setup ll_look`. Wanted: one small arms treaty with A, for 40, and `by_treaty=40`.
 6. `console "event te_qa_ll_1.1"`, `console "event te_qa_ll_2.1"`, `advance 7`, `run-setup ll_look`. Wanted: 15 of ammunition and 15 of
-   artillery. Anything else means only a literal works.
+   artillery to B. Anything else means only a literal works.
 7. Send every `TE_QA_LL` line of `debug.log`, and every `error.log` line that names `te_qa_ll`, `create_treaty` or `goods_transfer`.
 8. `stop`. Remove the variant folder.
+
+## Results
+
+**First run, 2026-12-30** (main of the laptop's install): stopped at step 1. Mexico and Texas, the clients then named, were at peace in this save.
+It did show that **`can_create_treaty` rejects a `goods` input at load** (`Unexpected token: goods`, then `PostValidate of trigger
+'can_create_treaty' returned false`), where `create_treaty` takes the same lines without an error. The setups no longer ask it.
