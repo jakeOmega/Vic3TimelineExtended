@@ -1882,10 +1882,11 @@ organization's pledge keeps it too. At the next election campaign the firm puts
 money behind your governing party.
 
 Each pledge, for a law, investment rights or protection abroad, gets its own
-journal entry, which names the firm and what you promised and counts the months
-left; its Announce Delay button moves the deadline three years later, once, and
-halves what the pledge earns when kept. The firm's page also shows the pledge,
-and a notification reminds you six months before a law's deadline.
+journal entry, which names the firm, what you promised and the month the pledge
+falls due; its Announce Delay button moves the deadline three years later, once,
+and halves what the pledge earns when kept. The firm's page also shows the
+pledge and its deadline, and a notification reminds you six months before a
+law's deadline.
 
 A pledge broken (the law not in force in time, the tariff moved back, or a trade
 policy under which a raised tariff no longer collects) counts as a No. A No

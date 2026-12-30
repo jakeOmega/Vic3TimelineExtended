@@ -16363,6 +16363,10 @@
   "en": "While a singer of note lives in a country, it has #P +5%#! $state_loyalists_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
   "ru": "Пока в стране живёт выдающийся певец, она получает #P +5%#! $state_loyalists_from_political_movements_mult$. Это сверх того, что даёт каждое [Concept('concept_te_luminary','светило')] того же рода."
  },
+ "te_month_may": {
+  "en": "May",
+  "ru": "Май"
+ },
  "te_neutrality": {
   "en": "Neutrality",
   "ru": "Нейтралитет"

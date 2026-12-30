@@ -16363,6 +16363,10 @@
   "en": "While a singer of note lives in a country, it has #P +5%#! $state_loyalists_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
   "ko": "이름난 가수가 국가에 거주하는 동안 $state_loyalists_from_political_movements_mult$에 #P +5%#!를 줍니다. 같은 종류의 모든 [concept_te_luminary]이 주는 효과에 더해지는 것입니다."
  },
+ "te_month_may": {
+  "en": "May",
+  "ko": "5월"
+ },
  "te_neutrality": {
   "en": "Neutrality",
   "ko": "중립"

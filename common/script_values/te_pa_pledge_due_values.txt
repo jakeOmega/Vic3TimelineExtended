@@ -1,0 +1,153 @@
+﻿# Private Actors: when a pledge falls due, as a date (Jake, 2026-12-30: "for pledges to private actors, I think we should
+# display what the expiration date is"). A pledge's deadline is a month of the mod's clock (te_history_month_index: year ×
+# 12, January 0), and its own month breaks it at the country's first monthly pulse in or after that month, so the date
+# shown is a month and a year. Each figure reads the pledge itself, never a stored copy: it is right the moment Announce
+# Delay moves the deadline, and in a save from before this file. The words are te_pa_gen_custom_loc.txt's
+# (gen_private_actors.render_pje_due_custom_loc). Every one is a plain read: a journal entry's text is evaluated each frame.
+
+# The deadline itself, 0 with none. Company scope: its pledge of a law or a tariff, of investment rights, and of protection
+# for a concession (its current clock). Political movement scope: its organization's.
+te_pa_pl_due_month = { value = 0 if = { limit = { has_variable = te_pa_pl_until } value = var:te_pa_pl_until } }
+te_pa_rp_due_month = { value = 0 if = { limit = { has_variable = te_pa_rp_until } value = var:te_pa_rp_until } }
+te_pa_gp_due_month = { value = 0 if = { limit = { has_variable = te_pa_gp_until } value = var:te_pa_gp_until } }
+te_pa_org_pl_due_month = { value = 0 if = { limit = { has_variable = te_pa_org_pl_until } value = var:te_pa_org_pl_until } }
+
+# Row (container) scope, the firm's and the organization's pages: the pledge of the row's own firm or organization.
+te_pa_r_pl_due = { value = 0 var:te_pa_r_firm ?= { add = te_pa_pl_due_month } }
+te_pa_r_pl_due_m = { value = te_pa_r_pl_due modulo = 12 }
+te_pa_r_pl_due_y = { value = te_pa_r_pl_due subtract = te_pa_r_pl_due_m divide = 12 }
+te_pa_r_rp_due = { value = 0 var:te_pa_r_firm ?= { add = te_pa_rp_due_month } }
+te_pa_r_rp_due_m = { value = te_pa_r_rp_due modulo = 12 }
+te_pa_r_rp_due_y = { value = te_pa_r_rp_due subtract = te_pa_r_rp_due_m divide = 12 }
+te_pa_r_opl_due = { value = 0 var:te_pa_r_firm ?= { add = te_pa_org_pl_due_month } }
+te_pa_r_opl_due_m = { value = te_pa_r_opl_due modulo = 12 }
+te_pa_r_opl_due_y = { value = te_pa_r_opl_due subtract = te_pa_r_opl_due_m divide = 12 }
+
+# Country scope: the pledge the journal entry in slot N tracks (te_pa_pje_<N>, its kind te_pa_pje_kind_<N>; one set a
+# slot of private_actors_config.PLEDGE_JE_SLOTS), its month (January 0) and its year.
+te_pa_pje_due_1 = {
+	value = 0
+	if = {
+		limit = { var:te_pa_pje_kind_1 ?= 1 }
+		var:te_pa_pje_1 ?= { add = te_pa_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_1 ?= 2 }
+		var:te_pa_pje_1 ?= { add = te_pa_org_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_1 ?= 3 }
+		var:te_pa_pje_1 ?= { add = te_pa_rp_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_1 ?= 4 }
+		var:te_pa_pje_1 ?= { add = te_pa_gp_due_month }
+	}
+}
+te_pa_pje_due_1_m = { value = te_pa_pje_due_1 modulo = 12 }
+te_pa_pje_due_1_y = { value = te_pa_pje_due_1 subtract = te_pa_pje_due_1_m divide = 12 }
+te_pa_pje_due_2 = {
+	value = 0
+	if = {
+		limit = { var:te_pa_pje_kind_2 ?= 1 }
+		var:te_pa_pje_2 ?= { add = te_pa_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_2 ?= 2 }
+		var:te_pa_pje_2 ?= { add = te_pa_org_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_2 ?= 3 }
+		var:te_pa_pje_2 ?= { add = te_pa_rp_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_2 ?= 4 }
+		var:te_pa_pje_2 ?= { add = te_pa_gp_due_month }
+	}
+}
+te_pa_pje_due_2_m = { value = te_pa_pje_due_2 modulo = 12 }
+te_pa_pje_due_2_y = { value = te_pa_pje_due_2 subtract = te_pa_pje_due_2_m divide = 12 }
+te_pa_pje_due_3 = {
+	value = 0
+	if = {
+		limit = { var:te_pa_pje_kind_3 ?= 1 }
+		var:te_pa_pje_3 ?= { add = te_pa_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_3 ?= 2 }
+		var:te_pa_pje_3 ?= { add = te_pa_org_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_3 ?= 3 }
+		var:te_pa_pje_3 ?= { add = te_pa_rp_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_3 ?= 4 }
+		var:te_pa_pje_3 ?= { add = te_pa_gp_due_month }
+	}
+}
+te_pa_pje_due_3_m = { value = te_pa_pje_due_3 modulo = 12 }
+te_pa_pje_due_3_y = { value = te_pa_pje_due_3 subtract = te_pa_pje_due_3_m divide = 12 }
+te_pa_pje_due_4 = {
+	value = 0
+	if = {
+		limit = { var:te_pa_pje_kind_4 ?= 1 }
+		var:te_pa_pje_4 ?= { add = te_pa_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_4 ?= 2 }
+		var:te_pa_pje_4 ?= { add = te_pa_org_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_4 ?= 3 }
+		var:te_pa_pje_4 ?= { add = te_pa_rp_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_4 ?= 4 }
+		var:te_pa_pje_4 ?= { add = te_pa_gp_due_month }
+	}
+}
+te_pa_pje_due_4_m = { value = te_pa_pje_due_4 modulo = 12 }
+te_pa_pje_due_4_y = { value = te_pa_pje_due_4 subtract = te_pa_pje_due_4_m divide = 12 }
+te_pa_pje_due_5 = {
+	value = 0
+	if = {
+		limit = { var:te_pa_pje_kind_5 ?= 1 }
+		var:te_pa_pje_5 ?= { add = te_pa_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_5 ?= 2 }
+		var:te_pa_pje_5 ?= { add = te_pa_org_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_5 ?= 3 }
+		var:te_pa_pje_5 ?= { add = te_pa_rp_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_5 ?= 4 }
+		var:te_pa_pje_5 ?= { add = te_pa_gp_due_month }
+	}
+}
+te_pa_pje_due_5_m = { value = te_pa_pje_due_5 modulo = 12 }
+te_pa_pje_due_5_y = { value = te_pa_pje_due_5 subtract = te_pa_pje_due_5_m divide = 12 }
+te_pa_pje_due_6 = {
+	value = 0
+	if = {
+		limit = { var:te_pa_pje_kind_6 ?= 1 }
+		var:te_pa_pje_6 ?= { add = te_pa_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_6 ?= 2 }
+		var:te_pa_pje_6 ?= { add = te_pa_org_pl_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_6 ?= 3 }
+		var:te_pa_pje_6 ?= { add = te_pa_rp_due_month }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_6 ?= 4 }
+		var:te_pa_pje_6 ?= { add = te_pa_gp_due_month }
+	}
+}
+te_pa_pje_due_6_m = { value = te_pa_pje_due_6 modulo = 12 }
+te_pa_pje_due_6_y = { value = te_pa_pje_due_6 subtract = te_pa_pje_due_6_m divide = 12 }

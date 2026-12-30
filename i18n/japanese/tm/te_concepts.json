@@ -16363,6 +16363,10 @@
   "en": "While a singer of note lives in a country, it has #P +5%#! $state_loyalists_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
   "ja": "著名な歌手が住んでいる国は、$state_loyalists_from_political_movements_mult$が#P +5%#!になります。これは、同じ種類の[concept_te_luminary]全員が与える効果に上乗せされます。"
  },
+ "te_month_may": {
+  "en": "May",
+  "ja": "5月"
+ },
  "te_neutrality": {
   "en": "Neutrality",
   "ja": "中立"
