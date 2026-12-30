@@ -1,7 +1,7 @@
 {
 	"name": "Vic3TimelineExtended - 2026 Start (Alpha)",
 	"id": "",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"supported_game_version": "1.15.3",
 	"short_description": "Start on January 1, 2026. Alpha, not polished yet. Load after Vic3TimelineExtended.",
 	"tags": [
