@@ -59,6 +59,9 @@ What is in it:
   Union before 2036 (`te_start_date_triggers.txt`). `common/country_formation/` does the same for Scandinavia, Yugoslavia and
   Turkestan. The AI founds no power blocs before 2036 either, and `common/defines/` keeps members from leaving one over trifles.
   Players may form them at any time.
+- **Country selection screen:** `gui/multiplayer_lobby_types.gui` is vanilla's file without the Unique Journal Entries it lists under
+  a country's description, which are the 1800s' (Russia's Emperor and Autocrat, for one). After a game patch, copy vanilla's
+  new file to `test_fixtures/vanilla_gui/` and take the section out again.
 - **Opening script:** `common/history/extra_history.txt` replaces the main mod's file of that name and closes vanilla's story
   content of the 1800s, with `common/journal_entries/` and `events/00_te_modern_start_retired_events.txt`
   ([docs/old_events_method.md](docs/old_events_method.md)).

@@ -27,7 +27,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(MOD))
 sys.path.insert(0, os.path.join(REPO_ROOT, "scripts", "generators"))
 import gen_non_english_loc as loc  # noqa: E402
 
-SHIPPED = (".metadata", "common", "events", "gfx", "localization")
+SHIPPED = (".metadata", "common", "events", "gfx", "gui", "localization")
 METADATA = os.path.join(".metadata", "metadata.json")
 THUMBNAIL = "thumbnail.png"  # the main mod's, with a ribbon
 
