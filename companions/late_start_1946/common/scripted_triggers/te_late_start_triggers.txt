@@ -243,7 +243,8 @@ te_late_start_party_state = {
 	}
 }
 
-# Country scope: such a party has a Vanguardist at its head, and frees neither speech nor assembly
+# Country scope: such a party has a Vanguardist at its head. Its AI frees neither speech nor assembly and
+# opens no vote to other parties
 te_late_start_party_is_firm = {
 	te_late_start_party_state = yes
 	ruler ?= { has_ideology = ideology:ideology_vanguardist }
