@@ -57,6 +57,8 @@ What is in it:
   ([docs/disputes_method.md](docs/disputes_method.md)).
 - **Opening briefings:** a window on the first day that says where the player's country stands, for 15 countries and a general one
   ([docs/briefings_method.md](docs/briefings_method.md)).
+- **Country selection screen:** a paragraph about each of the 202 countries as it stood that day. A country new to the map needs one
+  ([docs/country_intros_method.md](docs/country_intros_method.md)).
 - **Relations and embargoes:** who was on good or bad terms, and who kept sanctions on whom ([docs/ties_method.md](docs/ties_method.md)).
 - **AI limits:** the AI founds no unions such as Bharat or a Balkan Federation before 2046, and no regional ones such as the Atlantic
   Union before 2036 (`te_start_date_triggers.txt`). `common/country_formation/` does the same for Scandinavia, Yugoslavia and
