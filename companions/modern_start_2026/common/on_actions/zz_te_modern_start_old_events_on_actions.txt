@@ -1,0 +1,17 @@
+﻿# The 2026 start: a country founded or freed during play has none of what history set on every country
+# (common/scripted_effects/te_modern_start_old_events.txt)
+on_monthly_pulse_country = {
+	on_actions = {
+		te_modern_start_new_country
+	}
+}
+
+te_modern_start_new_country = {
+	trigger = {
+		NOT = { has_variable = te_modern_start_old_business_done }
+	}
+	effect = {
+		te_modern_start_old_business = yes
+		te_modern_start_old_armies = yes
+	}
+}

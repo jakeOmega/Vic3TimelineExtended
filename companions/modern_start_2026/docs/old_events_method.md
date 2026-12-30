@@ -1,0 +1,72 @@
+# Events and journal entries from before 2026
+
+Victoria 3's own stories run from 1836 to 1936, and its script asks for a technology, a law or a language more often than for a year.
+So a campaign that opens in 2026 meets many of them at once. This page says which are closed here, how, and which stay.
+
+What fires was read from the saves of test games 10 (January 2 and February 2026) and 25 (December 2026): a save keeps a variable
+`flag=<event id>` for each event a country may have only once, and lists each open journal entry with its date. The titles, texts and
+triggers of about 990 vanilla events that could still fire were then read one by one. The main mod's own events are about our time and
+stay.
+
+## Four ways to close one
+
+| Way | Where | When |
+|---|---|---|
+| Set the flag vanilla sets once the story is over | `common/history/extra_history.txt`, `te_modern_start_old_business` | The first choice, where there is a flag |
+| Close a pool of dated events | `common/on_actions/zz_te_modern_start_on_actions.txt` | The whole pool is about the 19th century |
+| Replace a journal entry with one that never opens | `common/journal_entries/te_modern_start_retired_entries.txt` | It has no flag, or countries founded later would miss the flag |
+| Replace an event with one that never fires | `events/00_te_modern_start_retired_events.txt` | Nothing else closes it. Each logs a "Duplicated event ID" line |
+
+`add_journal_entry` ignores the conditions of a replaced entry, so an entry that an event adds is closed at the event.
+
+A country founded or freed during play has no flags from history. `te_modern_start_new_country` gives it them in its first month.
+
+## What the setup itself set off
+
+As a new game loads, giving a country its laws runs what each law does when it passes in play.
+
+| On the first day | Countries | Now |
+|---|---|---|
+| The Dictatorship of the Proletariat, a Social Revolution and a movement against communism | China, Laos, Vietnam, North Korea, Cuba, Eritrea | A mark around the law holds the event back. They keep State and Revolution, the only way to the Five-Year Plans |
+| Stamp Out Monarchism | 142 republics | A mark around the law. A republic that throws out a king in play still gets it |
+| Divided Monarchists (France), the search for a king (Spain) | 2 | The event waits until the first day is over, and Spain's entry ends unseen |
+| What kind of language reform? | China, Laos, Vietnam | History says which |
+| The caudillos' views and +50% strength for the army | 17 in Latin America | Taken away as the campaign opens, with the Tsarist views of Russia's army |
+
+The marks are written by `tools/build_nations.py`. `modern_start_settled_revolutions` and `modern_start_no_old_kings` check them.
+
+## Closed besides those
+
+Entries the 1946 start had already closed:
+
+- The Metropolitan Police (112 countries on the first day), the Red Scare of 1919 (90 by December)
+- The first Communist movements, romanticism, realism, the camera, film, liberalism and the Corn Laws. Most had only a flag before
+- The Ukrainian and Belarusian revivals, Spain's anarchists of the 1870s, South American national identity
+
+Closed for 2026 only, or found at the same time as in 1946:
+
+- Winds of Change (182 countries)
+- Settlers from a troubled Europe (Argentina, Brazil, Colombia, Mexico)
+- Gran Colombia and the United Provinces of La Plata as living memories. Both countries can still be formed
+- The Sagrada Família, begun from its first stone. It can come back with the landmarks of 2026, which this start doesn't place yet
+- The Status of the Vernacular (France, Spain), One Peninsula (Cape Verde), the Manila earthquake of 1863
+- Events: The Age of Caudillos (15 countries), The Great Train Robbery, Casey Jones, the Molasses Flood, The Devil's Railroad, the Congo's
+  rubber terror, The Most Dangerous Game, The Beardless Hero, The Measure of a Skull, A Hysterical Claim, The Concert Interrupted, the brothel
+  scandal of 1889, and the two about Utopian socialists
+
+## Left open
+
+- **State and Revolution** in the six council republics, for the Five-Year Plans. The AI doesn't start one before 2036.
+- **The Dictatorship of the Proletariat, Stamp Out Monarchism and The New Monarchy** for a revolution or a coronation during play.
+- **The Apparatus** (the rise of a nomenklatura), told as news in council republics.
+- **The Skyscraper Survey**, "taller than ever conceived", in 61 countries by December.
+- **Oil!, Rubber Rush and Gold Rush!** Fields and plantations at work for decades open with a rush in about 70, 63 and 2 states. It makes
+  them produce more for years, so taking it away changes the economy and needs a test game of its own. The 1946 start does it with
+  `te_late_start_old_finds`, a variable of 31 days set before each find.
+
+## To check in a game
+
+- `TE_SELF_CHECK` lines `modern_start_settled_revolutions` and `modern_start_no_old_kings` say OK as the campaign opens.
+- China opens without The Dictatorship of the Proletariat, France without a choice of dynasty.
+- A save of February 2026 has no `flag=caudillo.1`, and no open `je_scotland_yard`, `je_urbanization_events_2` or `je_the_red_scare`.
+- Latin American governments hold: their armies lose a third of the strength vanilla gave them.
