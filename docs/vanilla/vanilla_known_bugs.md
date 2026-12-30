@@ -284,6 +284,15 @@ set_variable effect [ This scope doesn't support variables. Scope: empty ]
 
 `on_country_released_as_company_subject` (line 3847) opens `scope:target` and sets a variable on it, and a Japanese diplomatic-play on_action (line 6727) opens `scope:diplomatic_play`; in some firings the engine sets neither. One or two lines each in the 2026-10-10 and 2026-10-11 runs.
 
+### `common/on_actions/00_code_on_actions.txt:1833` — diplomats expelled by script set off an on_action with no diplomatic action
+- reviewed: mod frame, the mod only calls `set_diplomats_expelled` (Expel their diplomats, covert_warfare.2 option c); the block that fails is vanilla's
+
+```
+untyped effect [ Scoped object is not valid. Type: Diplo action
+```
+
+`on_diplomats_expelled` runs whenever `set_diplomats_expelled` does, with the diplomatic action as its root. Vanilla uses the effect only inside its own Expel Diplomats action; called from an event there is no action, so the root is invalid and the block is dropped. All it holds is the We Are Not Amused achievement. The expulsion itself doesn't depend on it. Two lines for each expulsion, one for each side (2026-12-29, two games).
+
 ### `common/on_actions/00_code_on_actions.txt:5766` — a won secession reads the rebels' capital after they lost it
 - stack: vanilla only
 

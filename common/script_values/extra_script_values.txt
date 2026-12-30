@@ -1938,6 +1938,14 @@ te_state_arable_land_added = {
 	}
 }
 
+# State scope. The state's own land times its owner's multiplier. A value of its own because the load check types a link
+# inside the iterator below against the state region around it, and logs `modifier:` there as an invalid scope
+# (2026-12-29; the sum itself was right).
+te_state_arable_land_wanted = {
+	value = arable_land
+	multiply = modifier:state_arable_land_mult
+}
+
 # State scope. Land this system should add to the state's REGION now: each
 # part's own base land times its own owner's multiplier, summed over the parts,
 # less what is already added. The same answer from every state of the region, so
@@ -1948,10 +1956,7 @@ state_arable_land_add_script_value = {
 	value = 0
 	state_region = {
 		every_scope_state = { # REVIEWED 2026-12-25: one state region's states, a handful
-			add = {
-				value = arable_land
-				multiply = modifier:state_arable_land_mult
-			}
+			add = te_state_arable_land_wanted
 		}
 		multiply = te_region_arable_land_base
 		divide = {
