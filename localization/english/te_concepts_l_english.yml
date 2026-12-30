@@ -3800,6 +3800,7 @@
  te_aw_buys_ammunition_modifier_desc:0 "Wings that are forming or flying raids need more ammunition than wings standing by."
  te_aw_buys_antimatter_modifier_desc:0 "Wings that are forming or flying raids need more antimatter than wings standing by."
  te_aw_buys_electricity_modifier_desc:0 "Wings that are forming or flying raids need more electricity than wings standing by."
+ te_aw_buys_electronic_components_modifier_desc:0 "Wings that are forming or flying raids need more electronic components than wings standing by."
  te_aw_buys_oil_modifier_desc:0 "Wings that are forming or flying raids need more fuel than wings standing by."
  te_aw_buys_radios_modifier_desc:0 "Wings that are forming or flying raids need more radios than wings standing by."
  te_aw_city_damage_modifier_desc:0 "Whole streets here have burned, and many families have lost their homes."

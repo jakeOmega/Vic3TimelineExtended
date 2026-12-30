@@ -10197,6 +10197,7 @@
  te_aw_buys_ammunition_modifier:0 "Ammunition for the Wings"
  te_aw_buys_antimatter_modifier:0 "Antimatter for the Wings"
  te_aw_buys_electricity_modifier:0 "Electricity for the Wings"
+ te_aw_buys_electronic_components_modifier:0 "Electronic Components for the Wings"
  te_aw_buys_oil_modifier:0 "Aviation Fuel for the Wings"
  te_aw_buys_radios_modifier:0 "Radios for the Wings"
  te_aw_cities_allowed_tt:0 "None of $law_limited_war$, $law_humanitarian_regulations$ or $law_war_crimes_forbidden$ is in force"
