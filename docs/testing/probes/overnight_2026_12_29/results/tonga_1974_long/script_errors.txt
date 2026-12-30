@@ -1,0 +1,32 @@
+== files present in our mod (new or overriding base files)
+2 common/ideologies/modified.txt:4092 | Script location: common/ideologies/modified.txt:4092
+2 events/covert_warfare_events.txt:682 | events/covert_warfare_events.txt:682
+1 common/script_values/extra_script_values.txt:1953 | [20:12:11][jomini_eventtarget.cpp:299]: Invalid scope types for event target link, link: modifier at common/script_values/extra_script_values.txt:1953
+1 events/00_te_formation_overrides.txt:25 | [20:12:41][jomini_eventmanager.cpp:440]: Duplicated event ID 'formation.17' found. New Location: 'events/00_te_formation_overrides.txt:25', Previous Location: 'events/misc_unifications.txt:1087'
+== base game files
+2382 common/combat_unit_groups/00_combat_unit_groups.txt:?
+320 common/script_values/00_diplomacy_values.txt:1002
+318 common/journal_entries/00_communism.txt:1165
+160 common/scripted_triggers/00_scripted_triggers.txt:1164
+160 common/script_values/00_diplomacy_values.txt:996
+160 common/scripted_triggers/00_scripted_triggers.txt:1193
+160 common/scripted_triggers/00_scripted_triggers.txt:1194
+46 common/journal_entries/00_fascism.txt:76
+46 common/journal_entries/00_liberalism.txt:83
+46 common/journal_entries/00_liberalism.txt:84
+26 common/journal_entries/00_fascism.txt:262
+15 common/war_goal_types/21_return_state.txt:70
+15 common/war_goal_types/21_return_state.txt:84
+11 common/script_values/00_infamy_values.txt:201
+11 common/script_values/00_infamy_values.txt:214
+== lines with no file
+1096 [jomini_script_system.cpp:N]: Script system error!
+1096 
+480 as_law_or_variant trigger [ Wrong scope for trigger: diplomatic_pact, expected c
+116 [country.cpp:N]: Failed to approximate weeks left in construction queue: The
+106 ailed to fetch variable for 'five_year_plan_drafting_var' due to not being set
+106 vent target link 'var' returned an unset scope
+106 nvalid left side during comparison 'var'
+85 vent target link 'leader' returned an unset scope
+82 ould not get leader of interest group 'Rural Folk' in country 'Bagirmi'
+58 vent target link 'root' returned an invalid object

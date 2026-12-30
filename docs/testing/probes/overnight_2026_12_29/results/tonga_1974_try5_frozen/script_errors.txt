@@ -1,0 +1,32 @@
+== files present in our mod (new or overriding base files)
+4 events/covert_warfare_events.txt:682 | events/covert_warfare_events.txt:682
+3 common/ideologies/modified.txt:4092 | Script location: common/ideologies/modified.txt:4092
+1 common/script_values/extra_script_values.txt:1953 | [20:01:01][jomini_eventtarget.cpp:299]: Invalid scope types for event target link, link: modifier at common/script_values/extra_script_values.txt:1953
+1 events/00_te_formation_overrides.txt:25 | [20:01:29][jomini_eventmanager.cpp:440]: Duplicated event ID 'formation.17' found. New Location: 'events/00_te_formation_overrides.txt:25', Previous Location: 'events/misc_unifications.txt:1087'
+== base game files
+28 common/script_values/00_diplomacy_values.txt:1002
+24 common/journal_entries/00_communism.txt:1165
+15 common/war_goal_types/21_return_state.txt:70
+15 common/war_goal_types/21_return_state.txt:84
+14 common/scripted_triggers/00_scripted_triggers.txt:1164
+14 common/script_values/00_diplomacy_values.txt:996
+14 common/scripted_triggers/00_scripted_triggers.txt:1193
+14 common/scripted_triggers/00_scripted_triggers.txt:1194
+11 common/script_values/00_infamy_values.txt:201
+11 common/script_values/00_infamy_values.txt:214
+11 common/script_values/00_infamy_values.txt:231
+11 common/script_values/00_infamy_values.txt:248
+11 common/script_values/00_infamy_values.txt:268
+4 common/on_actions/00_code_on_actions.txt:1833
+3 common/script_values/00_infamy_values.txt:188
+== lines with no file
+2400 [pdx_persistent_reader.cpp:N]: Error: "Failed to read key reference: : , near
+166 [jomini_script_system.cpp:N]: Script system error!
+166 
+58 vent target link 'root' returned an invalid object
+42 [modifier_type_definition_database.cpp:N]: Modifier type definition country_st_
+42 as_law_or_variant trigger [ Wrong scope for trigger: diplomatic_pact, expected c
+33 [jomini_eventmanager.cpp:N]: Event te_qa.N is orphaned
+22 [modifier_type_definition_database.cpp:N]: Modifier type definition country_can
+20 cope:target_country trigger [ Scoped object of type 'country' is not valid (Coun
+16 [modifier_type_definition_database.cpp:N]: Modifier type definition country_sr_

@@ -1,0 +1,14 @@
+== ottoman_2014 debug.log
+lines by kind: {}
+DLC lookups failed: 0
+  garrisons the AI took down (state-months), by owner: {}
+  aimed at: {}
+  organizations: {}
+  wars on members: 0; five or more fellows in it: 0, ten or more: 0, most: 0
+
+  rebellions: 1 starts, 0 ends
+    TE_REB census armed=132 ready=12 ready_without_a_state=8 rising=0 date=March 1, 2014
+    TE_REB census_stopped (all/by this alone) kind=26/4 wing=90/24 activism=86/24 rest=0/0 date=March 1, 2014
+    TE_REB start state=tooltippable_name tooltip:dw_1919667357,6QEAAA==,EMPTY_STRING,StateTooltip Bahamas!! owner=Bahamas date=March 18, 2014
+  BROKEN self-checks:
+

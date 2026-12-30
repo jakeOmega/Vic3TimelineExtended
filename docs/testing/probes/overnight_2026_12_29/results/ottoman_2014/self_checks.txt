@@ -1,0 +1,8 @@
+TE_SELF_CHECK OK decol_top_prestige top=18655094 (no country has more prestige than the figure colonial stability is measured against) date=March 1, 2014
+TE_SELF_CHECK OK tanks_default_units (an army under half infantry, but over it with Heavy Tanks, has a full organization target)
+TE_SELF_CHECK OK arable_shared_region gap=0.00 base_before=80.00 added=252.00 date=March 14, 2014
+TE_SELF_CHECK OK university_training_throughput before=0.561 after=0.606
+TE_SELF_CHECK OK regime_principle_swap (a month after a swap the bloc holds its leader's regime group; leader model=13)
+TE_SELF_CHECK OK aw_base_goods: North American Union wings 0.37 levels 3 supplied 1.03 multiplier 9.03
+TE_SELF_CHECK START ai_conscript_refresh (the verdict line follows; none after this one means the engine dropped the templated line)
+TE_SELF_CHECK OK ai_conscript_refresh country=NOR before=20 before_stale=18 after=20 after_stale=0 date=July 1, 2014 (three months after its conscription center was removed, the state has one again and none of its battalions is stale: the AI rebuilds in current types)

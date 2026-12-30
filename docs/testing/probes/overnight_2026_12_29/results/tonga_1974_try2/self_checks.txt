@@ -1,0 +1,1 @@
+TE_SELF_CHECK OK ce_reentry country=D06 name=British East Africa ended_before=yes date=April 27, 1974 (the re-entry pass added je_colonial_empire last month to a country whose entry had run and ended, and the entry is running)

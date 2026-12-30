@@ -1,0 +1,480 @@
+## dump 1
+MAIN 76908 ntdll.dll!ZwDelayExecution+14 < ntdll.dll!RtlDelayExecution+34 < KERNELBASE.dll!SwitchToThread+1b < victoria3.exe+237d4c0 < victoria3.exe+3e22d80 < victoria3.exe+282b614 < victoria3.exe+3e22e3e < victoria3.exe+3e22d80 < victoria3.exe+239e919 < victoria3.exe+43ffe7f < victoria3.exe+67fa0f < victoria3.exe+441196c < ntdll.dll!RtlAcquireSRWLockExclusive+4d < ntdll.dll!RtlReleaseSRWLockExclusive+114 < victoria3.exe+23dc937 < victoria3.exe+f9d874 < victoria3.exe+36ace86 < victoria3.exe+68207a < victoria3.exe+6b70bb < victoria3.exe+37a2fa5 < victoria3.exe+379d28c < victoria3.exe+3e6e5ca < user32.dll!PeekMessageW+1df < victoria3.exe+3e22d78 < victoria3.exe+37f9a1d < victoria3.exe+441196c < victoria3.exe+3ca0dee
+78436 ntdll.dll!ZwWaitForAlertByThreadId+14
+59276 ntdll.dll!ZwWaitForAlertByThreadId+14
+83136 ntdll.dll!ZwWaitForAlertByThreadId+14
+90808 ntdll.dll!ZwWaitForSingleObject+14 < mswsock.dll+951a < mswsock.dll+c56b < ws2_32.dll!send+15d < victoria3.exe+441196c < victoria3.exe+2e0b5b9 < victoria3.exe+2e0c172 < victoria3.exe+2e08e4c < victoria3.exe+2e080eb < victoria3.exe+43fd4df < victoria3.exe+43fdee3 < KERNELBASE.dll!GetSystemTimePreciseAsFileTime+10 < victoria3.exe+441447a < victoria3.exe+441084a < victoria3.exe+43fd544 < victoria3.exe+3de0fdb < victoria3.exe+3e5615e < victoria3.exe+67fa0f < victoria3.exe+2f2d25b < victoria3.exe+2f2d8c0 < victoria3.exe+37d2a73 < victoria3.exe+28c0a38 < victoria3.exe+28bddec < victoria3.exe+28bd700 < victoria3.exe+28bd2a7 < victoria3.exe+28c439f < victoria3.exe+28c157b
+90552 ntdll.dll!ZwWaitForAlertByThreadId+14
+74208 ntdll.dll!ZwWaitForAlertByThreadId+14
+89116 ntdll.dll!ZwWaitForAlertByThreadId+14
+80924 ntdll.dll!ZwWaitForAlertByThreadId+14
+81180 ntdll.dll!ZwWaitForAlertByThreadId+14
+90976 ntdll.dll!ZwWaitForAlertByThreadId+14
+2232 ntdll.dll!ZwWaitForAlertByThreadId+14
+44912 ntdll.dll!ZwWaitForAlertByThreadId+14
+88724 ntdll.dll!ZwWaitForAlertByThreadId+14
+19992 ntdll.dll!ZwWaitForAlertByThreadId+14
+80248 ntdll.dll!ZwWaitForAlertByThreadId+14
+86860 ntdll.dll!ZwWaitForAlertByThreadId+14
+50308 ntdll.dll!ZwWaitForAlertByThreadId+14
+72452 ntdll.dll!ZwWaitForAlertByThreadId+14
+77336 ntdll.dll!ZwWaitForAlertByThreadId+14
+88716 ntdll.dll!ZwWaitForAlertByThreadId+14
+50476 ntdll.dll!ZwWaitForAlertByThreadId+14
+40664 ntdll.dll!ZwWaitForAlertByThreadId+14
+90312 ntdll.dll!ZwWaitForAlertByThreadId+14
+67604 ntdll.dll!ZwWaitForAlertByThreadId+14
+68356 ntdll.dll!ZwWaitForAlertByThreadId+14
+90832 ntdll.dll!ZwWaitForAlertByThreadId+14
+82356 ntdll.dll!ZwWaitForAlertByThreadId+14
+63156 ntdll.dll!ZwWaitForAlertByThreadId+14
+27548 victoria3.exe+3e2117a
+70860 ntdll.dll!ZwWaitForAlertByThreadId+14
+80196 ntdll.dll!ZwWaitForAlertByThreadId+14
+84864 ntdll.dll!ZwWaitForAlertByThreadId+14
+38140 ntdll.dll!ZwWaitForAlertByThreadId+14
+54584 ntdll.dll!ZwWaitForAlertByThreadId+14
+22200 ntdll.dll!ZwWaitForAlertByThreadId+14
+61948 ntdll.dll!ZwWaitForAlertByThreadId+14
+37100 ntdll.dll!ZwWaitForAlertByThreadId+14
+62604 ntdll.dll!ZwWaitForMultipleObjects+14
+83592 ntdll.dll!ZwDelayExecution+14
+82460 ntdll.dll!ZwWaitForSingleObject+14 < mswsock.dll+951a < mswsock.dll+ba00 < ws2_32.dll!WSAStartup+7ea < ws2_32.dll!recv+16c < victoria3.exe+2e0ad2b < ntdll.dll+5604b < Windows.Gaming.Input.dll!DllGetClassObject+2dd < ntdll.dll+55591 < ntdll.dll+1c650 < ntdll.dll+31cfb < ntdll.dll+31cfb < ntdll.dll+31cfb < PDXSDK.dll+eba58 < wininet.dll+f7cba < PDXSDK.dll+eb7a6 < msctf.dll+82975 < CoreUIComponents.dll+b9435 < victoria3.exe+71f9 < inputhost.dll+701fa < victoria3.exe+4415396 < victoria3.exe+4415344 < ntdll.dll!RtlTimeToSecondsSince1970+33b < ntdll.dll+12147a < twinapi.appcore.dll+a8efa < wininet.dll+f69dc < ntdll.dll+1b34f
+86220 ntdll.dll!ZwWaitForAlertByThreadId+14
+60432 ntdll.dll!ZwWaitForWorkViaWorkerFactory+14 < ntdll.dll+24d0e < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+88004 ntdll.dll!ZwRemoveIoCompletion+14
+68552 ntdll.dll!ZwWaitForAlertByThreadId+14
+56560 ntdll.dll!ZwWaitForAlertByThreadId+14
+47888 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+967d70 < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86924 ntdll.dll!ZwWaitForMultipleObjects+14 < KERNELBASE.dll!WaitForMultipleObjectsEx+123 < KERNELBASE.dll!WaitForMultipleObjects+11 < nvwgf2umx.dll+152c36 < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78432 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+44356 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+80932 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+85864 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90496 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82440 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74300 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74216 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+54908 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+66812 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+87516 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+72412 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83880 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84880 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+28844 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78612 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+46276 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84176 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90604 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+80316 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+55804 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83384 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81960 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+24372 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+75740 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74576 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+73900 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78624 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+60792 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+8696 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84740 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+38544 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90848 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+59898e < nvwgf2umx.dll+4e3924 < nvwgf2umx.dll+1790a7 < nvwgf2umx.dll+59d57c < nvwgf2umx.dll+59a3fe < nvwgf2umx.dll+59dec1 < nvwgf2umx.dll+58cca0 < nvwgf2umx.dll+598637 < nvwgf2umx.dll+598305 < nvwgf2umx.dll+58cb4d < nvwgf2umx.dll+aa24da < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+51548 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+48940 ntdll.dll!ZwWaitForAlertByThreadId+14
+60200 ntdll.dll!ZwDelayExecution+14
+19724 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < AudioSes.dll+c4bb < fmod.dll+c38c9 < fmod.dll+b7c01 < fmod.dll+c0196 < fmod.dll+c019b < fmod.dll+12fb94 < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+15384 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmodstudio.dll+663f4 < fmodstudio.dll!FMOD_OS_File_Write+11f < fmodstudio.dll+d2954 < KERNELBASE.dll+14e1bf < KERNELBASE.dll+14e317 < KERNELBASE.dll!ReleaseSemaphore+b < fmodstudio.dll!FMOD_OS_File_Write+f1 < fmodstudio.dll+5f01 < fmodstudio.dll+6456 < fmodstudio.dll+645b < fmodstudio.dll+10497c < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+68596 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmodstudio.dll!FMOD_OS_File_Write+11f < fmodstudio.dll+fa3cb < fmodstudio.dll+5f01 < fmodstudio.dll+6456 < fmodstudio.dll+645b < fmodstudio.dll+10497c < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+5604 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmodstudio.dll!FMOD_OS_File_Write+11f < fmodstudio.dll+5255 < fmodstudio.dll+f95ce < fmodstudio.dll+f9145 < fmodstudio.dll!FMOD_OS_File_Write+f1 < fmodstudio.dll+5f01 < fmodstudio.dll+645b < fmodstudio.dll+10497c < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+52756 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83428 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86980 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+54804 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+66468 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83388 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+39864 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79596 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86432 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+70376 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74816 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+8560 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+88700 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86464 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+62456 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82336 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+4256 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+87440 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86992 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+21660 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+73820 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+56156 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81852 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79256 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+75160 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+72592 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+29876 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78352 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+36608 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+29900 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+42088 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83972 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86752 ntdll.dll!ZwWaitForAlertByThreadId+14
+38300 ntdll.dll!ZwWaitForMultipleObjects+14 < KERNELBASE.dll!WaitForMultipleObjectsEx+123 < KERNELBASE.dll!WaitForMultipleObjects+11 < KERNELBASE.dll!ResetEvent+b < nvwgf2umx.dll+9c7207 < nvwgf2umx.dll+aa24d2 < nvwgf2umx.dll+aa24ac < kernel32.dll!FlsGetValue+26 < nvwgf2umx.dll+aa24da < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82416 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+77476 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79532 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+67784 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79776 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+34000 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81848 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+69244 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82668 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+87572 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83760 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+11632 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+85056 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+37472 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+73380 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+67404 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83328 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+14392 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+88584 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84064 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+76428 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83668 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90564 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+54968 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+63860 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84648 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83084 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+70384 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79536 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81524 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+40380 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+44892 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82820 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+69324 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmod.dll+b63b5 < fmod.dll!FMOD_OS_File_Write+40f < fmod.dll+b7be1 < fmod.dll+c0196 < fmod.dll+c019b < fmod.dll+12fb94 < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+34064 ntdll.dll!ZwDelayExecution+14
+79804 ntdll.dll!ZwWaitForWorkViaWorkerFactory+14
+88632 ntdll.dll!ZwWaitForWorkViaWorkerFactory+14
+## dump 2
+MAIN 76908 ntdll.dll!ZwDelayExecution+14 < ntdll.dll!RtlDelayExecution+34 < KERNELBASE.dll!SwitchToThread+1b < victoria3.exe+237d4c0 < victoria3.exe+3e22d80 < victoria3.exe+282b614 < victoria3.exe+3e22e3e < victoria3.exe+3e22d80 < victoria3.exe+239e919 < victoria3.exe+43ffe7f < victoria3.exe+67fa0f < victoria3.exe+441196c < ntdll.dll!RtlAcquireSRWLockExclusive+4d < ntdll.dll!RtlReleaseSRWLockExclusive+114 < victoria3.exe+23dc937 < victoria3.exe+f9d874 < victoria3.exe+36ace86 < victoria3.exe+68207a < victoria3.exe+6b70bb < victoria3.exe+37a2fa5 < victoria3.exe+379d28c < victoria3.exe+3e6e5ca < user32.dll!PeekMessageW+1df < victoria3.exe+3e22d78 < victoria3.exe+37f9a1d < victoria3.exe+441196c < victoria3.exe+3ca0dee
+78436 ntdll.dll!ZwWaitForAlertByThreadId+14
+59276 ntdll.dll!ZwWaitForAlertByThreadId+14
+83136 ntdll.dll!ZwWaitForAlertByThreadId+14
+90808 ntdll.dll!ZwWaitForSingleObject+14 < mswsock.dll+951a < mswsock.dll+c56b < ws2_32.dll!send+15d < victoria3.exe+441196c < victoria3.exe+2e0b5b9 < victoria3.exe+2e0c172 < victoria3.exe+2e08e4c < victoria3.exe+2e080eb < victoria3.exe+43fd4df < victoria3.exe+43fdee3 < KERNELBASE.dll!GetSystemTimePreciseAsFileTime+10 < victoria3.exe+441447a < victoria3.exe+441084a < victoria3.exe+43fd544 < victoria3.exe+3de0fdb < victoria3.exe+3e5615e < victoria3.exe+67fa0f < victoria3.exe+2f2d25b < victoria3.exe+2f2d8c0 < victoria3.exe+37d2a73 < victoria3.exe+28c0a38 < victoria3.exe+28bddec < victoria3.exe+28bd700 < victoria3.exe+28bd2a7 < victoria3.exe+28c439f < victoria3.exe+28c157b
+90552 ntdll.dll!ZwWaitForAlertByThreadId+14
+74208 ntdll.dll!ZwWaitForAlertByThreadId+14
+89116 ntdll.dll!ZwWaitForAlertByThreadId+14
+80924 ntdll.dll!ZwWaitForAlertByThreadId+14
+81180 ntdll.dll!ZwWaitForAlertByThreadId+14
+90976 ntdll.dll!ZwWaitForAlertByThreadId+14
+2232 ntdll.dll!ZwWaitForAlertByThreadId+14
+44912 ntdll.dll!ZwWaitForAlertByThreadId+14
+88724 ntdll.dll!ZwWaitForAlertByThreadId+14
+19992 ntdll.dll!ZwWaitForAlertByThreadId+14
+80248 ntdll.dll!ZwWaitForAlertByThreadId+14
+86860 ntdll.dll!ZwWaitForAlertByThreadId+14
+50308 ntdll.dll!ZwWaitForAlertByThreadId+14
+72452 ntdll.dll!ZwWaitForAlertByThreadId+14
+77336 ntdll.dll!ZwWaitForAlertByThreadId+14
+88716 ntdll.dll!ZwWaitForAlertByThreadId+14
+50476 ntdll.dll!ZwWaitForAlertByThreadId+14
+40664 ntdll.dll!ZwWaitForAlertByThreadId+14
+90312 ntdll.dll!ZwWaitForAlertByThreadId+14
+67604 ntdll.dll!ZwWaitForAlertByThreadId+14
+68356 ntdll.dll!ZwWaitForAlertByThreadId+14
+90832 ntdll.dll!ZwWaitForAlertByThreadId+14
+82356 ntdll.dll!ZwWaitForAlertByThreadId+14
+63156 ntdll.dll!ZwWaitForAlertByThreadId+14
+27548 victoria3.exe+3e21527
+70860 ntdll.dll!ZwWaitForAlertByThreadId+14
+80196 ntdll.dll!ZwWaitForAlertByThreadId+14
+84864 ntdll.dll!ZwWaitForAlertByThreadId+14
+38140 ntdll.dll!ZwWaitForAlertByThreadId+14
+54584 ntdll.dll!ZwWaitForAlertByThreadId+14
+22200 ntdll.dll!ZwWaitForAlertByThreadId+14
+61948 ntdll.dll!ZwWaitForAlertByThreadId+14
+37100 ntdll.dll!ZwWaitForAlertByThreadId+14
+62604 ntdll.dll!ZwWaitForMultipleObjects+14
+83592 ntdll.dll!ZwDelayExecution+14
+82460 ntdll.dll!ZwWaitForSingleObject+14 < mswsock.dll+951a < mswsock.dll+ba00 < ws2_32.dll!WSAStartup+7ea < ws2_32.dll!recv+16c < victoria3.exe+2e0ad2b < ntdll.dll+5604b < Windows.Gaming.Input.dll!DllGetClassObject+2dd < ntdll.dll+55591 < ntdll.dll+1c650 < ntdll.dll+31cfb < ntdll.dll+31cfb < ntdll.dll+31cfb < PDXSDK.dll+eba58 < wininet.dll+f7cba < PDXSDK.dll+eb7a6 < msctf.dll+82975 < CoreUIComponents.dll+b9435 < victoria3.exe+71f9 < inputhost.dll+701fa < victoria3.exe+4415396 < victoria3.exe+4415344 < ntdll.dll!RtlTimeToSecondsSince1970+33b < ntdll.dll+12147a < twinapi.appcore.dll+a8efa < wininet.dll+f69dc < ntdll.dll+1b34f
+86220 ntdll.dll!ZwWaitForAlertByThreadId+14
+60432 ntdll.dll!ZwWaitForWorkViaWorkerFactory+14 < ntdll.dll+24d0e < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+88004 ntdll.dll!ZwRemoveIoCompletion+14
+68552 ntdll.dll!ZwWaitForAlertByThreadId+14
+56560 ntdll.dll!ZwWaitForAlertByThreadId+14
+47888 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+967d70 < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86924 ntdll.dll!ZwWaitForMultipleObjects+14 < KERNELBASE.dll!WaitForMultipleObjectsEx+123 < KERNELBASE.dll!WaitForMultipleObjects+11 < nvwgf2umx.dll+152c36 < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78432 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+44356 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+80932 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+85864 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90496 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82440 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74300 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74216 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+54908 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+66812 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+87516 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+72412 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83880 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84880 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+28844 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78612 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+46276 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84176 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90604 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+80316 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+55804 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83384 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81960 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+24372 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+75740 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74576 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+73900 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78624 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+60792 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+8696 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84740 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+38544 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90848 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+59898e < nvwgf2umx.dll+4e3924 < nvwgf2umx.dll+1790a7 < nvwgf2umx.dll+59d57c < nvwgf2umx.dll+59a3fe < nvwgf2umx.dll+59dec1 < nvwgf2umx.dll+58cca0 < nvwgf2umx.dll+598637 < nvwgf2umx.dll+598305 < nvwgf2umx.dll+58cb4d < nvwgf2umx.dll+aa24da < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+51548 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+48940 ntdll.dll!ZwWaitForAlertByThreadId+14
+60200 ntdll.dll!ZwDelayExecution+14
+19724 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmod.dll+c38c9 < fmod.dll+b7c01 < fmod.dll+c0196 < fmod.dll+c019b < fmod.dll+12fb94 < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+15384 fmod.dll+101977 < KERNELBASE.dll!InitOnceExecuteOnce+21 < fmod.dll+f0a8 < fmod.dll+cbfe3 < fmod.dll+1021fd < fmodstudio.dll+e85bb < fmodstudio.dll+15d67 < fmodstudio.dll+e7b93 < fmodstudio.dll+f8984 < fmod.dll!FMOD_OS_CriticalSection_Enter+17 < fmodstudio.dll+64857 < fmod.dll!?update@System@FMOD@@QEAA?AW4FMOD_RESULT@@XZ+4a < fmodstudio.dll+9bb32 < fmodstudio.dll+1281c < fmodstudio.dll!FMOD_OS_Thread_Destroy+83 < fmodstudio.dll+62ca < fmodstudio.dll+79879 < fmodstudio.dll+588dd < fmod.dll!?getPosition@Channel@FMOD@@QEAA?AW4FMOD_RESULT@@PEAII@Z+12d < fmod.dll!?getDSPClock@ChannelControl@FMOD@@QEAA?AW4FMOD_RESULT@@PEA_K0@Z+119 < fmod.dll!?getDSPClock@ChannelControl@FMOD@@QEAA?AW4FMOD_RESULT@@PEA_K0@Z+119 < fmodstudio.dll!FMOD_OS_CriticalSection_Leave+17 < fmod.dll!?getDSPClock@ChannelControl@FMOD@@QEAA?AW4FMOD_RESULT@@PEA_K0@Z+119 < fmodstudio.dll+d3bf0 < fmodstudio.dll!FMOD_OS_CriticalSection_Leave+17 < fmodstudio.dll+d27bd < fmodstudio.dll+e486e
+68596 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmodstudio.dll!FMOD_OS_File_Write+11f < fmodstudio.dll+fa3cb < fmodstudio.dll+5f01 < fmodstudio.dll+6456 < fmodstudio.dll+645b < fmodstudio.dll+10497c < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+5604 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmodstudio.dll!FMOD_OS_File_Write+11f < fmodstudio.dll+5255 < fmodstudio.dll+f95ce < fmodstudio.dll+f9145 < fmodstudio.dll!FMOD_OS_File_Write+f1 < fmodstudio.dll+5f01 < fmodstudio.dll+645b < fmodstudio.dll+10497c < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+52756 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83428 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86980 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+54804 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+66468 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83388 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+39864 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79596 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86432 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+70376 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74816 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+8560 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+88700 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86464 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+62456 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82336 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+4256 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+87440 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86992 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+21660 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+73820 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+56156 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81852 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79256 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+75160 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+72592 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+29876 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78352 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+36608 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+29900 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+42088 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83972 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86752 ntdll.dll!ZwWaitForAlertByThreadId+14
+38300 ntdll.dll!ZwWaitForMultipleObjects+14 < KERNELBASE.dll!WaitForMultipleObjectsEx+123 < KERNELBASE.dll!WaitForMultipleObjects+11 < KERNELBASE.dll!ResetEvent+b < nvwgf2umx.dll+9c7207 < nvwgf2umx.dll+aa24d2 < nvwgf2umx.dll+aa24ac < kernel32.dll!FlsGetValue+26 < nvwgf2umx.dll+aa24da < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82416 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+77476 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79532 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+67784 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79776 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+34000 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81848 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+69244 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82668 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+87572 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83760 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+11632 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+85056 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+37472 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+73380 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+67404 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83328 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+14392 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+88584 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84064 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+76428 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83668 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90564 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+54968 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+63860 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84648 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83084 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+70384 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79536 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81524 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+40380 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+44892 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82820 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+69324 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmod.dll+b63b5 < fmod.dll!FMOD_OS_File_Write+40f < fmod.dll+b7be1 < fmod.dll+c0196 < fmod.dll+c019b < fmod.dll+12fb94 < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+34064 ntdll.dll!ZwDelayExecution+14
+79804 ntdll.dll!ZwWaitForWorkViaWorkerFactory+14
+88632 ntdll.dll!ZwWaitForWorkViaWorkerFactory+14
+## dump 3
+MAIN 76908 ntdll.dll!ZwDelayExecution+14 < ntdll.dll!RtlDelayExecution+34 < KERNELBASE.dll!SwitchToThread+1b < victoria3.exe+237d4c0 < victoria3.exe+3e22d80 < victoria3.exe+282b614 < victoria3.exe+3e22e3e < victoria3.exe+3e22d80 < victoria3.exe+239e919 < victoria3.exe+43ffe7f < victoria3.exe+67fa0f < victoria3.exe+441196c < ntdll.dll!RtlAcquireSRWLockExclusive+4d < ntdll.dll!RtlReleaseSRWLockExclusive+114 < victoria3.exe+23dc937 < victoria3.exe+f9d874 < victoria3.exe+36ace86 < victoria3.exe+68207a < victoria3.exe+6b70bb < victoria3.exe+37a2fa5 < victoria3.exe+379d28c < victoria3.exe+3e6e5ca < user32.dll!PeekMessageW+1df < victoria3.exe+3e22d78 < victoria3.exe+37f9a1d < victoria3.exe+441196c < victoria3.exe+3ca0dee
+78436 ntdll.dll!ZwWaitForAlertByThreadId+14
+59276 ntdll.dll!ZwWaitForAlertByThreadId+14
+83136 ntdll.dll!ZwWaitForAlertByThreadId+14
+90808 ntdll.dll!ZwWaitForSingleObject+14 < mswsock.dll+951a < mswsock.dll+c56b < ws2_32.dll!send+15d < victoria3.exe+441196c < victoria3.exe+2e0b5b9 < victoria3.exe+2e0c172 < victoria3.exe+2e08e4c < victoria3.exe+2e080eb < victoria3.exe+43fd4df < victoria3.exe+43fdee3 < KERNELBASE.dll!GetSystemTimePreciseAsFileTime+10 < victoria3.exe+441447a < victoria3.exe+441084a < victoria3.exe+43fd544 < victoria3.exe+3de0fdb < victoria3.exe+3e5615e < victoria3.exe+67fa0f < victoria3.exe+2f2d25b < victoria3.exe+2f2d8c0 < victoria3.exe+37d2a73 < victoria3.exe+28c0a38 < victoria3.exe+28bddec < victoria3.exe+28bd700 < victoria3.exe+28bd2a7 < victoria3.exe+28c439f < victoria3.exe+28c157b
+90552 ntdll.dll!ZwWaitForAlertByThreadId+14
+74208 ntdll.dll!ZwWaitForAlertByThreadId+14
+89116 ntdll.dll!ZwWaitForAlertByThreadId+14
+80924 ntdll.dll!ZwWaitForAlertByThreadId+14
+81180 ntdll.dll!ZwWaitForAlertByThreadId+14
+90976 ntdll.dll!ZwWaitForAlertByThreadId+14
+2232 ntdll.dll!ZwWaitForAlertByThreadId+14
+44912 ntdll.dll!ZwWaitForAlertByThreadId+14
+88724 ntdll.dll!ZwWaitForAlertByThreadId+14
+19992 ntdll.dll!ZwWaitForAlertByThreadId+14
+80248 ntdll.dll!ZwWaitForAlertByThreadId+14
+86860 ntdll.dll!ZwWaitForAlertByThreadId+14
+50308 ntdll.dll!ZwWaitForAlertByThreadId+14
+72452 ntdll.dll!ZwWaitForAlertByThreadId+14
+77336 ntdll.dll!ZwWaitForAlertByThreadId+14
+88716 ntdll.dll!ZwWaitForAlertByThreadId+14
+50476 ntdll.dll!ZwWaitForAlertByThreadId+14
+40664 ntdll.dll!ZwWaitForAlertByThreadId+14
+90312 ntdll.dll!ZwWaitForAlertByThreadId+14
+67604 ntdll.dll!ZwWaitForAlertByThreadId+14
+68356 ntdll.dll!ZwWaitForAlertByThreadId+14
+90832 ntdll.dll!ZwWaitForAlertByThreadId+14
+82356 ntdll.dll!ZwWaitForAlertByThreadId+14
+63156 ntdll.dll!ZwWaitForAlertByThreadId+14
+27548 victoria3.exe+3e2105d < victoria3.exe+68207a < victoria3.exe+3e216f6 < victoria3.exe+3e1ff53 < victoria3.exe+3399484 < victoria3.exe+3e2199e < victoria3.exe+3e7aff2 < victoria3.exe+4431ef6 < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+70860 ntdll.dll!ZwWaitForAlertByThreadId+14
+80196 ntdll.dll!ZwWaitForAlertByThreadId+14
+84864 ntdll.dll!ZwWaitForAlertByThreadId+14
+38140 ntdll.dll!ZwWaitForAlertByThreadId+14
+54584 ntdll.dll!ZwWaitForAlertByThreadId+14
+22200 ntdll.dll!ZwWaitForAlertByThreadId+14
+61948 ntdll.dll!ZwWaitForAlertByThreadId+14
+37100 ntdll.dll!ZwWaitForAlertByThreadId+14
+62604 ntdll.dll!ZwWaitForMultipleObjects+14
+83592 ntdll.dll!ZwDelayExecution+14
+82460 ntdll.dll!ZwWaitForSingleObject+14 < mswsock.dll+951a < mswsock.dll+ba00 < ws2_32.dll!WSAStartup+7ea < ws2_32.dll!recv+16c < victoria3.exe+2e0ad2b < ntdll.dll+5604b < Windows.Gaming.Input.dll!DllGetClassObject+2dd < ntdll.dll+55591 < ntdll.dll+1c650 < ntdll.dll+31cfb < ntdll.dll+31cfb < ntdll.dll+31cfb < PDXSDK.dll+eba58 < wininet.dll+f7cba < PDXSDK.dll+eb7a6 < msctf.dll+82975 < CoreUIComponents.dll+b9435 < victoria3.exe+71f9 < inputhost.dll+701fa < victoria3.exe+4415396 < victoria3.exe+4415344 < ntdll.dll!RtlTimeToSecondsSince1970+33b < ntdll.dll+12147a < twinapi.appcore.dll+a8efa < wininet.dll+f69dc < ntdll.dll+1b34f
+86220 ntdll.dll!ZwWaitForAlertByThreadId+14
+60432 ntdll.dll!ZwWaitForWorkViaWorkerFactory+14 < ntdll.dll+24d0e < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+88004 ntdll.dll!ZwRemoveIoCompletion+14
+68552 ntdll.dll!ZwWaitForAlertByThreadId+14
+56560 ntdll.dll!ZwWaitForAlertByThreadId+14
+47888 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+967d70 < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86924 ntdll.dll!ZwWaitForMultipleObjects+14 < KERNELBASE.dll!WaitForMultipleObjectsEx+123 < KERNELBASE.dll!WaitForMultipleObjects+11 < nvwgf2umx.dll+152c36 < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78432 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+44356 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+80932 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+85864 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90496 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82440 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74300 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74216 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+54908 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+66812 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+87516 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+72412 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83880 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84880 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+28844 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78612 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+46276 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84176 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90604 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+80316 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+55804 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83384 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81960 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+24372 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+75740 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74576 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+73900 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78624 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+60792 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+8696 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84740 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+38544 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90848 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+59898e < nvwgf2umx.dll+4e3924 < nvwgf2umx.dll+1790a7 < nvwgf2umx.dll+59d57c < nvwgf2umx.dll+59a3fe < nvwgf2umx.dll+59dec1 < nvwgf2umx.dll+58cca0 < nvwgf2umx.dll+598637 < nvwgf2umx.dll+598305 < nvwgf2umx.dll+58cb4d < nvwgf2umx.dll+aa24da < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+51548 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+48940 ntdll.dll!ZwWaitForAlertByThreadId+14
+60200 ntdll.dll!ZwDelayExecution+14
+19724 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < AudioSes.dll+c4bb < fmod.dll+c38c9 < fmod.dll+b7c01 < fmod.dll+c0196 < fmod.dll+c019b < fmod.dll+12fb94 < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+15384 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmodstudio.dll+663f4 < fmodstudio.dll!FMOD_OS_File_Write+11f < fmodstudio.dll+d2954 < KERNELBASE.dll+14e1bf < KERNELBASE.dll+14e317 < KERNELBASE.dll!ReleaseSemaphore+b < fmodstudio.dll!FMOD_OS_File_Write+f1 < fmodstudio.dll+5f01 < fmodstudio.dll+6456 < fmodstudio.dll+645b < fmodstudio.dll+10497c < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+68596 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmodstudio.dll!FMOD_OS_File_Write+11f < fmodstudio.dll+fa3cb < fmodstudio.dll+5f01 < fmodstudio.dll+6456 < fmodstudio.dll+645b < fmodstudio.dll+10497c < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+5604 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmodstudio.dll!FMOD_OS_File_Write+11f < fmodstudio.dll+5255 < fmodstudio.dll+f95ce < fmodstudio.dll+f9145 < fmodstudio.dll!FMOD_OS_File_Write+f1 < fmodstudio.dll+5f01 < fmodstudio.dll+645b < fmodstudio.dll+10497c < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+52756 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83428 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86980 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+54804 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+66468 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83388 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+39864 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79596 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86432 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+70376 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+74816 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+8560 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+88700 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86464 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+62456 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82336 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+4256 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+87440 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86992 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+21660 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+73820 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+56156 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81852 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79256 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+75160 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+72592 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+29876 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+78352 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+36608 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+29900 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+42088 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83972 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+86752 ntdll.dll!ZwWaitForAlertByThreadId+14
+38300 ntdll.dll!ZwWaitForMultipleObjects+14 < KERNELBASE.dll!WaitForMultipleObjectsEx+123 < KERNELBASE.dll!WaitForMultipleObjects+11 < KERNELBASE.dll!ResetEvent+b < nvwgf2umx.dll+9c7207 < nvwgf2umx.dll+aa24d2 < nvwgf2umx.dll+aa24ac < kernel32.dll!FlsGetValue+26 < nvwgf2umx.dll+aa24da < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82416 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+77476 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79532 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+67784 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79776 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+34000 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81848 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+69244 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82668 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+87572 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83760 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+11632 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+85056 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+37472 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+73380 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+67404 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83328 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+14392 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+88584 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84064 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+76428 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83668 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+90564 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+54968 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+63860 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+84648 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+83084 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+70384 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+79536 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+81524 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+40380 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+44892 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+82820 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < nvwgf2umx.dll+943238 < nvwgf2umx.dll+94315f < nvwgf2umx.dll+eba2aa < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+69324 ntdll.dll!ZwWaitForSingleObject+14 < KERNELBASE.dll!WaitForSingleObjectEx+af < fmod.dll+b63b5 < fmod.dll!FMOD_OS_File_Write+40f < fmod.dll+b7be1 < fmod.dll+c0196 < fmod.dll+c019b < fmod.dll+12fb94 < kernel32.dll!BaseThreadInitThunk+17 < ntdll.dll!RtlUserThreadStart+2c
+34064 ntdll.dll!ZwDelayExecution+14
+79804 ntdll.dll!ZwWaitForWorkViaWorkerFactory+14
+88632 ntdll.dll!ZwWaitForWorkViaWorkerFactory+14

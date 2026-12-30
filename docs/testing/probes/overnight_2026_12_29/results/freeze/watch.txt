@@ -1,0 +1,193 @@
+19:59:52 pid 62800 handle True
+19:59:55 cores 4.69 ok 
+19:59:58 cores 7.13 hung 
+20:00:01 cores 6.45 hung 
+20:00:04 cores 2.59 ok 
+20:00:07 cores 2.57 ok 
+20:00:10 cores 2.82 ok 
+20:00:13 cores 17.32 ok 
+20:00:16 cores 6.92 hung 
+20:00:19 cores 2.79 ok 
+20:00:22 cores 2.78 ok 
+20:00:25 cores 2.78 ok 
+20:00:28 cores 2.81 ok 
+20:00:31 cores 6.32 ok 
+20:00:34 cores 9.19 ok 
+20:00:37 cores 10.70 ok 
+20:00:40 cores 11.24 ok 
+20:00:43 cores 11.51 ok 
+20:00:46 cores 11.96 ok 
+20:00:49 cores 5.59 ok 
+20:00:52 cores 2.93 ok 
+20:00:55 cores 3.10 ok 
+20:00:58 cores 3.21 ok 
+20:01:01 cores 2.69 ok 
+20:01:04 cores 10.57 ok 
+20:01:07 cores 4.00 hung 
+20:01:10 cores 3.98 hung 
+20:01:13 cores 3.99 hung 
+20:01:16 cores 3.95 hung 
+20:01:19 cores 3.94 hung 
+20:01:22 cores 3.98 hung 
+20:01:25 cores 3.99 hung 
+20:01:28 cores 3.72 ok 
+20:01:31 cores 2.82 ok 
+20:01:34 cores 4.08 ok 
+20:01:37 cores 3.49 ok 
+20:01:40 cores 3.57 ok 
+20:01:43 cores 7.73 ok 
+20:01:46 cores 5.00 ok 
+20:01:49 cores 2.13 ok 
+20:01:52 cores 1.34 ok 
+20:01:55 cores 1.35 hung 
+20:01:58 cores 6.37 hung 
+20:02:01 cores 6.19 hung 
+20:02:04 cores 1.31 hung 
+20:02:07 cores 1.00 hung 
+20:02:10 cores 2.62 ok 
+20:02:13 cores 3.09 ok 
+20:02:16 cores 2.85 ok 
+20:02:19 cores 1.98 ok 
+20:02:22 cores 4.60 ok 
+20:02:25 cores 2.74 ok 
+20:02:28 cores 2.35 ok 
+20:02:31 cores 1.92 ok 
+20:02:34 cores 1.83 ok 
+20:02:37 cores 1.92 ok 
+20:02:40 cores 1.84 ok 
+20:02:43 cores 1.72 ok 
+20:02:46 cores 1.63 ok 
+20:02:49 cores 1.80 ok 
+20:02:52 cores 3.69 ok 
+20:02:55 cores 4.53 ok 
+20:02:58 cores 4.52 ok 
+20:03:01 cores 3.07 ok 
+20:03:04 cores 5.90 ok 
+20:03:07 cores 2.25 ok 
+20:03:10 cores 4.06 ok 
+20:03:13 cores 6.09 ok 
+20:03:16 cores 2.48 ok 
+20:03:19 cores 1.78 ok 
+20:03:22 cores 1.89 ok 
+20:03:25 cores 2.06 ok 
+20:03:28 cores 1.68 ok 
+20:03:31 cores 1.80 ok 
+20:03:34 cores 1.61 ok 
+20:03:37 cores 1.63 ok 
+20:03:40 cores 3.64 ok 
+20:03:43 cores 4.57 ok 
+20:03:46 cores 4.72 ok 
+20:03:49 cores 4.08 ok 
+20:03:52 cores 3.01 ok 
+20:03:55 cores 6.07 ok 
+20:03:58 cores 6.38 ok 
+20:04:01 cores 4.94 ok 
+20:04:04 cores 4.03 ok 
+20:04:07 cores 5.01 ok 
+20:04:10 cores 3.95 ok 
+20:04:13 cores 3.94 ok 
+20:04:16 cores 5.70 ok 
+20:04:19 cores 4.62 ok 
+20:04:22 cores 3.02 ok 
+20:04:25 cores 3.53 ok 
+20:04:28 cores 4.68 ok 
+20:04:31 cores 5.07 ok 
+20:04:34 cores 5.33 ok 
+20:04:37 cores 2.67 ok 
+20:04:40 cores 4.74 ok 
+20:04:43 cores 5.27 ok 
+20:04:46 cores 5.44 ok 
+20:04:49 cores 4.09 ok 
+20:04:52 cores 4.10 ok 
+20:04:55 cores 3.09 ok 
+20:04:58 cores 4.53 ok 
+20:05:01 cores 2.88 ok 
+20:05:04 cores 5.38 ok 
+20:05:07 cores 6.16 ok 
+20:05:10 cores 4.99 ok 
+20:05:13 cores 4.19 ok 
+20:05:16 cores 1.69 ok 
+20:05:19 cores 1.87 ok 
+20:05:22 cores 1.67 ok 
+20:05:25 cores 1.76 ok 
+20:05:28 cores 1.73 ok 
+20:05:31 cores 1.80 ok 
+20:05:34 cores 1.91 ok 
+20:05:37 cores 3.04 ok 
+20:05:40 cores 4.21 ok 
+20:05:43 cores 5.41 ok 
+20:05:46 cores 2.69 ok 
+20:05:49 cores 2.06 ok 
+20:05:52 cores 1.73 ok 
+20:05:55 cores 1.61 ok 
+20:05:58 cores 1.49 ok 
+20:06:01 cores 2.06 ok 
+20:06:04 cores 1.68 ok 
+20:06:07 cores 1.50 ok armed
+20:06:10 cores 2.00 ok armed
+20:06:13 cores 3.28 ok armed
+20:06:16 cores 3.79 ok armed
+20:06:19 cores 5.23 ok armed
+20:06:22 cores 4.73 ok armed
+20:06:25 cores 4.39 ok armed
+20:06:28 cores 4.96 ok armed
+20:06:31 cores 3.71 ok armed
+20:06:34 cores 3.50 ok armed
+20:06:37 cores 5.58 ok armed
+20:06:40 cores 4.68 ok armed
+20:06:43 cores 3.47 ok armed
+20:06:46 cores 2.04 ok armed
+20:06:49 cores 1.99 hung armed
+20:06:52 cores 2.02 hung armed
+20:06:55 cores 2.04 hung armed
+20:06:58 cores 2.02 hung armed
+20:07:01 cores 1.98 hung armed
+20:07:04 cores 2.01 hung armed
+20:07:07 cores 1.93 hung armed
+20:07:10 cores 1.94 hung armed
+20:07:13 cores 2.02 hung armed
+20:07:16 cores 1.98 hung armed
+20:07:19 cores 2.01 hung armed
+20:07:22 threads by cores: [(0.98, 27548, 60.6), (0.96, 76908, 380.5), (0.01, 60200, 0.3), (0.01, 15384, 5.1), (0.0, 90976, 39.2), (0.0, 90848, 32.2), (0.0, 90832, 19.1), (0.0, 90808, 25.3), (0.0, 90604, 0.0), (0.0, 90564, 0.1), (0.0, 90552, 54.4), (0.0, 90496, 0.0)]
+20:07:23 dump hang1.dmp 1 0.4s 1112879
+20:07:26 cores 1.88 hung armed
+20:07:29 threads by cores: [(0.99, 76908, 386.8), (0.98, 27548, 66.8), (0.01, 60200, 0.4), (0.01, 34064, 0.3), (0.0, 90976, 39.2), (0.0, 90848, 32.2), (0.0, 90832, 19.1), (0.0, 90808, 25.3), (0.0, 90604, 0.0), (0.0, 90564, 0.1), (0.0, 90552, 54.4), (0.0, 90496, 0.0)]
+20:07:29 dump hang2.dmp 1 0.3s 1142524
+20:07:32 cores 1.93 hung armed
+20:07:35 threads by cores: [(0.98, 27548, 73.0), (0.97, 76908, 392.9), (0.04, 19724, 5.7), (0.01, 15384, 5.2), (0.0, 90976, 39.2), (0.0, 90848, 32.2), (0.0, 90832, 19.1), (0.0, 90808, 25.3), (0.0, 90604, 0.0), (0.0, 90564, 0.1), (0.0, 90552, 54.4), (0.0, 90496, 0.0)]
+20:07:36 dump hang3.dmp 1 0.3s 1112927
+20:07:39 cores 1.93 hung armed
+20:07:42 cores 1.97 hung armed
+20:07:45 cores 2.01 hung armed
+20:07:48 cores 1.99 hung armed
+20:07:51 cores 2.02 hung armed
+20:07:54 cores 2.04 hung armed
+20:07:57 cores 2.03 hung armed
+20:08:00 cores 2.04 hung armed
+20:08:03 cores 2.02 hung armed
+20:08:06 cores 2.04 hung armed
+20:08:09 cores 1.96 hung armed
+20:08:12 cores 2.03 hung armed
+20:08:15 cores 2.04 hung armed
+20:08:18 cores 2.00 hung armed
+20:08:21 cores 2.00 hung armed
+20:08:24 cores 1.98 hung armed
+20:08:27 cores 1.99 hung armed
+20:08:30 cores 1.96 hung armed
+20:08:33 cores 2.00 hung armed
+20:08:36 cores 1.98 hung armed
+20:08:39 cores 1.97 hung armed
+20:08:42 cores 1.97 hung armed
+20:08:45 cores 1.97 hung armed
+20:08:48 cores 1.93 hung armed
+20:08:51 cores 2.00 hung armed
+20:08:54 cores 2.03 hung armed
+20:08:57 cores 2.01 hung armed
+20:09:00 cores 2.02 hung armed
+20:09:03 cores 2.02 hung armed
+20:09:06 cores 2.04 hung armed
+20:09:09 cores 2.00 hung armed
+20:09:12 cores 1.99 hung armed
+20:09:15 cores 2.03 hung armed
+20:09:18 cores 2.03 hung armed
+20:09:21 game ended

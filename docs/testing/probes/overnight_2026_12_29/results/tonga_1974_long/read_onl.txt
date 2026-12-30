@@ -1,0 +1,41 @@
+== tonga_1974_long debug.log
+lines by kind: {'AWM': 12, 'Y': 1, 'W': 1, 'D': 1, 'AW': 24, 'AO': 24, 'GAR': 27, 'INS': 4, 'POS': 5, 'ARMS': 1, 'ARMREB': 1, 'HIT': 13, 'ORG': 10, 'ORGF': 10, 'YEND': 1}
+DLC lookups failed: 0
+  W y=1975 temp100=115 mask100=0 emis=11511 emis_year=343 countries=191 battalions=2712 noarmy=43 defaults=9 atwar=30 rebelled=55
+  DEBT y=1975 half=45 half_gar=2 defaults=9 defaults_gar=1
+  garrisons the AI took down (state-months), by owner: {}
+  GARRISON 1975 RME: 70 levels, 69962 men, supplies about 0.0% of income, net 114788432, debt 0.20, default 0
+  GARRISON 1975 BER: 26 levels, 26000 men, supplies about 9.4% of income, net -71809, debt 0.60, default 0
+  GARRISON 1975 HYD: 22 levels, 22000 men, supplies about 2.2% of income, net 31045, debt 0.22, default 0
+  GARRISON 1975 D10: 18 levels, 18000 men, supplies about 6.4% of income, net -213413, debt 0.37, default 0
+  GARRISON 1975 BGL: 10 levels, 10000 men, supplies about 0.4% of income, net -153411, debt 0.08, default 0
+  AIR 1975: 8 with bases, levels 107 (wanted 65), wings 103, supply under half: ['D93'], over budget: ['ZHO'], in default: [], missions set: 8, at war: 3, closed: 0, states hit 13
+  ORG 1975: 10, members [80, 44, 43, 39, 18, 17, 9, 8, 4, 3], purposes {'3': 4, '2': 4, '1': 2}
+  LAND 1975: garrison levels 221 in 27 countries, occupied states resisting 17 in 4, postures {'1': 3, '3': 1, '2': 1}, arming governments 1, rebels 1
+  BOMBER WAR D93: 12 months, most states hit 0, wings lost 0.00, civilians killed 0, GDP 813310 to 890475
+  aimed at: {}
+  organizations: {'rule_moved': 2, 'joined': 5, 'not_founded': 1, 'census': 10}
+  wars on members: 0; five or more fellows in it: 0, ten or more: 0, most: 0
+    census founder=Holy Roman See purpose=3 basis=5 members=80 since=1952 date=January 1, 1975
+    census founder=Holy Roman See purpose=2 basis=5 members=44 since=1952 date=January 1, 1975
+    census founder=Holy Roman See purpose=1 basis=5 members=39 since=1953 date=January 1, 1975
+    census founder=Netherlands purpose=2 basis=1 members=9 since=1955 date=January 1, 1975
+    census founder=Great Britain purpose=3 basis=1 members=4 since=1959 date=January 1, 1975
+    census founder=Republic of China purpose=3 basis=5 members=18 since=1961 date=January 1, 1975
+    census founder=Dutch East Indies purpose=2 basis=1 members=17 since=1967 date=January 1, 1975
+    census founder=Netherlands purpose=1 basis=5 members=45 since=1967 date=January 1, 1975
+    census founder=Dutch East Indies purpose=3 basis=1 members=3 since=1967 date=January 1, 1975
+    census founder=Great Britain purpose=2 basis=3 members=8 since=1968 date=January 1, 1975
+  rebellions: 6 starts, 4 ends
+    TE_REB end state=tooltippable_name tooltip:dw_1919667357,pAIAAA==,EMPTY_STRING,StateTooltip Bagirmi!! owner=Bagirmi date=April 12, 1974
+    TE_REB end state=tooltippable_name tooltip:dw_1919667357,WwQAAA==,EMPTY_STRING,StateTooltip North Caucasus!! owner=Chechnya date=May 6, 1974
+    TE_REB end state=tooltippable_name tooltip:dw_1919667357,iAQAAA==,EMPTY_STRING,StateTooltip Fiji!! owner=Fiji date=May 7, 1974
+    TE_REB start state=tooltippable_name tooltip:dw_1919667357,6gEAAA==,EMPTY_STRING,StateTooltip Bermuda!! owner=Bermuda date=September 16, 1974
+    TE_REB start state=tooltippable_name tooltip:dw_1919667357,YgIAAQ==,EMPTY_STRING,StateTooltip Tahiti!! owner=Tonga date=September 25, 1974
+    TE_REB start state=tooltippable_name tooltip:dw_1919667357,8AIAAQ==,EMPTY_STRING,StateTooltip Zambia!! owner=Zambia date=October 22, 1974
+    TE_REB start state=tooltippable_name tooltip:dw_1919667357,IgAAAQ==,EMPTY_STRING,StateTooltip Tiris!! owner=Tiris date=October 23, 1974
+    TE_REB start state=tooltippable_name tooltip:dw_1919667357,rAIAAg==,EMPTY_STRING,StateTooltip Equatoria!! owner=Darfur date=April 28, 1975
+    TE_REB end state=tooltippable_name tooltip:dw_1919667357,swIAAQ==,EMPTY_STRING,StateTooltip Kanak Eastern New Guinea!! owner=Kanak date=October 2, 1975
+    TE_REB start state=tooltippable_name tooltip:dw_1919667357,MQIAAA==,EMPTY_STRING,StateTooltip Awadh!! owner=Hindustan date=October 9, 1975
+  BROKEN self-checks:
+

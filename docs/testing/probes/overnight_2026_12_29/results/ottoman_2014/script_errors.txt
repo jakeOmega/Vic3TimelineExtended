@@ -1,0 +1,31 @@
+== files present in our mod (new or overriding base files)
+2 events/covert_warfare_events.txt:682 | events/covert_warfare_events.txt:682
+1 common/script_values/extra_script_values.txt:1953 | [18:45:53][jomini_eventtarget.cpp:299]: Invalid scope types for event target link, link: modifier at common/script_values/extra_script_values.txt:1953
+1 events/00_te_formation_overrides.txt:25 | [18:46:22][jomini_eventmanager.cpp:440]: Duplicated event ID 'formation.17' found. New Location: 'events/00_te_formation_overrides.txt:25', Previous Location: 'events/misc_unifications.txt:1087'
+== base game files
+15 common/journal_entries/00_communism.txt:1165
+10 common/script_values/00_infamy_values.txt:201
+10 common/script_values/00_infamy_values.txt:214
+10 common/script_values/00_infamy_values.txt:231
+10 common/script_values/00_infamy_values.txt:248
+10 common/script_values/00_infamy_values.txt:268
+7 common/script_values/00_infamy_values.txt:188
+7 common/war_goal_types/03_conquer_state.txt:70
+7 common/war_goal_types/03_conquer_state.txt:84
+4 events/psychology_events.txt:27
+4 events/pm_events.txt:317
+4 events/soi_events/00_lobbies_events_04.txt:883
+4 events/soi_events/00_lobbies_events_04.txt:4544
+3 common/war_goal_types/21_return_state.txt:70
+3 common/war_goal_types/21_return_state.txt:84
+== lines with no file
+1201 [pdx_persistent_reader.cpp:N]: Error: "Failed to read key reference: : , near
+137 [jomini_script_system.cpp:N]: Script system error!
+137 
+51 vent target link 'root' returned an invalid object
+42 [modifier_type_definition_database.cpp:N]: Modifier type definition country_st_
+33 [jomini_eventmanager.cpp:N]: Event te_qa.N is orphaned
+22 [modifier_type_definition_database.cpp:N]: Modifier type definition country_can
+22 cope:target_country trigger [ Scoped object of type 'country' is not valid (Coun
+16 [modifier_type_definition_database.cpp:N]: Modifier type definition country_sr_
+16 vent target link 'leader' returned an unset scope
