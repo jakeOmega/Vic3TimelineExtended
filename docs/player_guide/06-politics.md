@@ -193,8 +193,8 @@ top. The New Tongue, a form of the Language cultural specialty, adds up to a
 quarter of the usual rate under any of them.
 
 Neighboring peoples that share a homeland you hold with one of your primary
-cultures, such as Greeks under Turkey, need no such law. Under Unrestricted, the
-default, this changes nothing. Ancestral Citizenship stops it under every law.
+cultures, such as Greeks under Turkey, need no such law. Under Unrestricted this
+changes nothing. Ancestral Citizenship stops it under every law.
 See [Assimilation across heritage
 groups](08-states.md#assimilation-across-heritage-groups).
 
