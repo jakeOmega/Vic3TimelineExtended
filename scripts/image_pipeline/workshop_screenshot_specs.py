@@ -298,7 +298,7 @@ SPECS['1946_04_soviet_pyramid'] = dict(
 # _original): the "Paused" marker over the Baltic, and the corner of a tooltip beside China's youngest bar.
 SPECS['2026_01_europe'] = dict(
     src='2026_europe.png', crop=(130, 0, 3160, 1900), scale=0.8, u=1.15, limit=START_LIMIT,
-    title='January 1, 2026', subtitle='the map as it was held that day, with claims for those who dispute it',
+    title='January 1, 2026', subtitle='202 countries, with borders drawn by who holds the ground',
     brand='2026 Start', callouts=[])
 
 SPECS['2026_02_ukraine'] = dict(
