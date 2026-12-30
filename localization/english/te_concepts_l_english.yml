@@ -4033,6 +4033,7 @@
  te_io_people:0 "$te_io_culture$ Peoples"
  te_io_soon:0 "The first organizations can be founded from next month."
  te_io_title:0 "International Organizations"
+ te_io_vetoed:0 "\nVetoed by [ScriptContainer.MakeScope.Var('te_io_vt').GetCountry.GetNameNoFlag]."
  te_jmap_area:0 "Area"
  te_jmap_color:0 "Color"
  te_jmap_empty:0 ""

@@ -1,0 +1,511 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: the chair, the veto, dues and sets: values
+# (docs/systems/mod_systems/organizations.md)
+# ============================================================================
+
+# How much an AI member must gain by a change to who proposes, the veto or the dues to move it
+# (te_io_ai_order).
+te_io_order_at = 15
+
+# ---- the chair --------------------------------------------------------------
+# How much scope:te_io_c likes the candidate in scope. Itself above all.
+te_io_chair_taste = {
+	value = "relations(scope:te_io_c)"
+	if = {
+		limit = { this = scope:te_io_c }
+		value = 1000
+	}
+}
+# The candidate's votes, with prestige to tell equals apart: votes are whole numbers.
+te_io_chair_tally = {
+	value = prestige
+	divide = 100000
+	max = 0.9
+	add = var:te_io_cw
+}
+# What a member thinks of a rule on who proposes, the one in force and the one a motion would set
+# (te_io_mv): the leader would keep it to itself, and small countries like taking turns. Scope: country,
+# saved as te_io_c, with scope:te_io_o.
+te_io_chair_view = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_u_8 = 2 }
+		value = -15
+		if = {
+			limit = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
+			value = 20
+		}
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_8 = 3 }
+		if = {
+			limit = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
+			value = -10
+		}
+		else_if = {
+			limit = { country_rank < rank_value:major_power }
+			value = 15
+		}
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_8 = 4 }
+		if = {
+			limit = { country_rank >= rank_value:major_power }
+			value = 10
+		}
+	}
+}
+te_io_chair_view_new = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_mv = 2 }
+		value = -15
+		if = {
+			limit = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
+			value = 20
+		}
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mv = 3 }
+		if = {
+			limit = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
+			value = -10
+		}
+		else_if = {
+			limit = { country_rank < rank_value:major_power }
+			value = 15
+		}
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mv = 4 }
+		if = {
+			limit = { country_rank >= rank_value:major_power }
+			value = 10
+		}
+	}
+}
+
+# ---- the veto ---------------------------------------------------------------
+# The same for the votes a big decision takes.
+te_io_veto_view = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_u_2 = 3 }
+		value = 5
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_2 = 4 }
+		value = -5
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			value = 20
+		}
+	}
+}
+te_io_veto_view_new = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_mv = 3 }
+		value = 5
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mv = 4 }
+		value = -5
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			value = 20
+		}
+	}
+}
+# The chance that an AI great power that voted against stops a motion that would carry: the more
+# firmly it is against the more, and 10 less for each good friend that voted for. Scope: country, saved
+# as te_io_c, with scope:te_io_o and scope:te_io_subj.
+te_io_veto_chance = {
+	value = te_io_opinion
+	multiply = -1.5
+	if = {
+		limit = { scope:te_io_o = { has_variable_list = te_io_vy } }
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_vy
+				limit = {
+					NOT = { this = scope:te_io_c }
+					"relations(scope:te_io_c)" >= 50
+				}
+				add = -10
+			}
+		}
+	}
+	min = 0
+	max = 90
+}
+
+# ---- dues -------------------------------------------------------------------
+# The members' GDP in thousands, and per person. Scope: organization, saved as te_io_o.
+te_io_gdp_sum = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_brought = no }
+		add = te_io_gdp_k
+	}
+}
+te_io_gdp_mean = {
+	value = var:te_io_gs
+	divide = {
+		value = 0
+		every_in_list = {
+			variable = te_io_m
+			limit = { te_io_brought = no }
+			add = te_io_people_k
+		}
+		min = 1
+	}
+}
+# In thousands. Scope: country.
+te_io_gdp_k = {
+	value = gdp
+	divide = 1000
+}
+te_io_people_k = {
+	value = total_population
+	divide = 1000
+}
+# Percent of GDP a year. Scope: organization.
+te_io_dues_rate = {
+	value = 0
+	if = {
+		limit = { var:te_io_u_15 ?= 2 }
+		value = 0.1
+	}
+	else_if = {
+		limit = { var:te_io_u_15 ?= 3 }
+		value = 0.25
+	}
+}
+# A member's dues for a month in full, and what is asked of them. Scope: country, with
+# scope:te_io_o.
+te_io_due_full = {
+	value = gdp
+	divide = 1200
+	multiply = scope:te_io_o.te_io_dues_rate
+}
+te_io_due_now = {
+	value = te_io_due_full
+	multiply = scope:te_io_o.var:te_io_dq
+}
+# Scope: organization, saved as te_io_o.
+te_io_dues_sum = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_pays_dues = yes }
+		add = te_io_due_full
+	}
+}
+# How far the country's economy falls short of the members' mean for its people, in thousands.
+# Scope: country, with scope:te_io_o.
+te_io_lag = {
+	value = te_io_people_k
+	multiply = scope:te_io_o.var:te_io_ga
+	subtract = te_io_gdp_k
+	min = 0
+}
+te_io_lag_sum = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_brought = no }
+		add = te_io_lag
+	}
+}
+# A poorer member's part of the month's dues, by its people and how far behind they are, at most
+# 2% of its own GDP a year. Scope: country, with scope:te_io_o.
+te_io_aid_now = {
+	value = te_io_lag
+	divide = {
+		value = scope:te_io_o.var:te_io_dg
+		min = 1
+	}
+	multiply = scope:te_io_o.var:te_io_dp
+	max = te_io_aid_most
+}
+te_io_aid_most = {
+	value = gdp
+	divide = 600
+}
+# The most the fund holds: five years of dues. Scope: organization.
+te_io_fund_most = {
+	value = var:te_io_dp
+	multiply = 60
+}
+te_io_fund_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_fu }
+		value = var:te_io_fu
+	}
+}
+# The part of the month's dues that is asked, 0 to 1. Scope: organization, saved as te_io_o.
+te_io_dues_asked = {
+	value = 0
+	if = {
+		limit = { var:te_io_dp >= 1 }
+		if = {
+			limit = { var:te_io_u_16 = 1 }
+			every_in_list = {
+				variable = te_io_m
+				limit = { te_io_brought = no }
+				add = te_io_aid_now
+			}
+			divide = var:te_io_dp
+		}
+		else_if = {
+			limit = { var:te_io_u_16 = 2 }
+			value = te_io_fund_most
+			subtract = te_io_fund_now
+			divide = var:te_io_dp
+		}
+		else = {
+			value = 1
+		}
+	}
+	min = 0
+	max = 1
+}
+# What the fund pays a member under attack in a month: 5% of its GDP a year, or what is left.
+# Scope: country, with scope:te_io_o.
+te_io_relief_now = {
+	value = gdp
+	divide = 240
+	max = scope:te_io_o.te_io_fund_now
+}
+# Its part of a fund that is given back. Scope: country, with scope:te_io_o.
+te_io_refund_now = {
+	value = te_io_gdp_k
+	divide = {
+		value = scope:te_io_o.var:te_io_gs
+		min = 1
+	}
+	multiply = scope:te_io_o.var:te_io_fu
+}
+
+# What dues are worth to a member, for each use, at the higher rate. Scope: country, saved as
+# te_io_c, with scope:te_io_o.
+# How far it is behind the members' mean, 0 to 1, or ahead of it, below 0.
+te_io_behind = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { var:te_io_ga ?= { this > 0 } } }
+		value = te_io_people_k
+		multiply = scope:te_io_o.var:te_io_ga
+		subtract = te_io_gdp_k
+		divide = {
+			value = te_io_people_k
+			multiply = scope:te_io_o.var:te_io_ga
+			min = 1
+		}
+	}
+}
+# For the poorer members: one of them draws from it. A richer one gives to friends.
+te_io_dues_good_1 = {
+	value = te_io_behind
+	multiply = 80
+	max = 50
+	if = {
+		limit = { te_io_behind <= 0 }
+		value = {
+			value = te_io_st_rel
+			multiply = 0.4
+			min = 0
+			max = 15
+		}
+	}
+}
+# For members under attack: whoever has something to fear, the small above all.
+te_io_dues_good_2 = {
+	value = {
+		value = te_io_st_need
+		multiply = 0.5
+		min = 0
+		max = 15
+	}
+	if = {
+		limit = { country_rank < rank_value:major_power }
+		add = 5
+	}
+	if = {
+		limit = { has_variable = te_io_pa }
+		add = 40
+	}
+}
+# For strength: what it needs of the organization, less by its part of the bill.
+te_io_dues_good_3 = {
+	value = {
+		value = te_io_st_need
+		min = 0
+		max = 30
+	}
+	if = {
+		limit = { scope:te_io_o = { has_variable = te_io_gs } }
+		subtract = {
+			value = te_io_gdp_k
+			divide = {
+				value = scope:te_io_o.var:te_io_gs
+				min = 1
+			}
+			multiply = 20
+		}
+	}
+}
+# The two together, dues and their use, as they stand and as a motion on either would leave
+# them; the lower rate gives and takes 40% of the higher's. Who pays with little say resents it.
+te_io_dues_view = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_u_15 >= 2 }
+		if = {
+			limit = { scope:te_io_o.var:te_io_u_16 = 1 }
+			value = te_io_dues_good_1
+		}
+		else_if = {
+			limit = { scope:te_io_o.var:te_io_u_16 = 2 }
+			value = te_io_dues_good_2
+		}
+		else = {
+			value = te_io_dues_good_3
+		}
+		subtract = 12
+		if = {
+			limit = { te_io_say <= -10 }
+			subtract = 5
+		}
+		if = {
+			limit = { scope:te_io_o.var:te_io_u_15 = 2 }
+			multiply = 0.4
+		}
+	}
+	round = yes
+}
+te_io_dues_view_new = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.te_io_dues_next >= 2 }
+		if = {
+			limit = { scope:te_io_o.te_io_use_next = 1 }
+			value = te_io_dues_good_1
+		}
+		else_if = {
+			limit = { scope:te_io_o.te_io_use_next = 2 }
+			value = te_io_dues_good_2
+		}
+		else = {
+			value = te_io_dues_good_3
+		}
+		subtract = 12
+		if = {
+			limit = { te_io_say <= -10 }
+			subtract = 5
+		}
+		if = {
+			limit = { scope:te_io_o.te_io_dues_next = 2 }
+			multiply = 0.4
+		}
+	}
+	round = yes
+}
+# Rules 15 and 16 once the motion in hand is carried. Scope: organization.
+te_io_dues_next = {
+	value = var:te_io_u_15
+	if = {
+		limit = { var:te_io_mr ?= 15 }
+		value = var:te_io_mv
+	}
+}
+te_io_use_next = {
+	value = var:te_io_u_16
+	if = {
+		limit = { var:te_io_mr ?= 16 }
+		value = var:te_io_mv
+	}
+}
+# What a change to who proposes, the veto or the dues would do for it (te_io_op_need). Dues count
+# double, since they are money.
+te_io_order_need = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_mr = 8 }
+		value = te_io_chair_view_new
+		subtract = te_io_chair_view
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mr = 2 }
+		value = te_io_veto_view_new
+		subtract = te_io_veto_view
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mr >= 15 }
+		value = te_io_dues_view_new
+		subtract = te_io_dues_view
+		multiply = 2
+	}
+}
+
+# ---- the window -------------------------------------------------------------
+# Scope: organization.
+te_io_has_dues = {
+	value = 0
+	if = {
+		limit = { var:te_io_u_15 ?= { this >= 2 } }
+		value = 1
+	}
+}
+te_io_has_chair = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_ch
+			var:te_io_u_8 ?= { this >= 3 }
+		}
+		value = 1
+	}
+}
+te_io_keeps_fund = {
+	value = 0
+	if = {
+		limit = {
+			te_io_has_dues = 1
+			var:te_io_u_16 ?= 2
+		}
+		value = 1
+	}
+}
+# A year of the dues asked of the player that looks, and of what it gets (te_io_dues_show). Scope:
+# organization.
+te_io_show_due = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_dy }
+		value = var:te_io_dy
+	}
+}
+te_io_show_aid = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_dz }
+		value = var:te_io_dz
+	}
+}
+# The set the founding page shows pressed: the one chosen, until a rule is picked by hand. Scope:
+# country.
+te_io_set_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_ps }
+		value = var:te_io_ps
+	}
+	else_if = {
+		limit = { te_io_picks_none = yes }
+		value = 2
+	}
+}
