@@ -222,9 +222,71 @@ un_docket_aid_power = {
 
 # ---- Who may be offered what ---------------------------------------------------------------
 
+# What an appeal (un_events.2) lets its recipient do: the trigger of each option
+# that acts. un_docket_appeal_can_act is any of them, asked before the appeal is
+# offered: a weak case against a country outside the UN used to reach a member
+# with no option but "It is not our quarrel" (1.9.0).
+# Scope of all five: the recipient, with scope:condemned_country (and
+# scope:un_dkt_victim) saved
+un_docket_appeal_can_act = {
+	OR = {
+		un_docket_appeal_may_condemn = yes
+		un_docket_appeal_may_sanction = yes
+		un_docket_appeal_may_ask_peacekeepers = yes
+		un_docket_appeal_may_sue = yes
+	}
+}
+
+# Table a condemnation: the accused's record gives grounds.
+un_docket_appeal_may_condemn = {
+	scope:condemned_country = { un_case_supports = { TOPIC = condemn } }
+	# The nuclear taboo: a nuclear use can always be brought to a vote,
+	# cooldown or not, so the Assembly's verdict on it is never skipped
+	# (un_vote.2, nd_taboo_verdict). un_dkt_cause was set on the accused
+	# by the take-up that sent the event.
+	custom_tooltip = {
+		text = nd_taboo_tt_condemn_open
+		OR = {
+			NOT = { un_resolution_topic_on_cooldown = { TOPIC = condemn } }
+			scope:condemned_country = { un_docket_cause_is = { CAUSE = 1 } }
+		}
+	}
+}
+
+# Call for sanctions: heavier grounds, and a major power to lead them.
+un_docket_appeal_may_sanction = {
+	country_rank >= rank_value:major_power
+	NOT = { has_modifier = un_sanctions_enforcer_modifier }
+	NOT = { un_resolution_topic_on_cooldown = { TOPIC = sanctions } }
+	scope:condemned_country = {
+		un_case_supports = { TOPIC = sanctions }
+		NOT = { has_variable = un_sanctions_target_on }
+	}
+}
+
+# Ask for peacekeepers on our own soil: the attacked member only.
+un_docket_appeal_may_ask_peacekeepers = {
+	scope:un_dkt_victim ?= this
+	scope:condemned_country = { un_docket_cause_is = { CAUSE = 2 } }
+	NOT = { un_resolution_topic_on_cooldown = { TOPIC = peacekeeping_request } }
+	NOT = { has_modifier = un_peacekeeping_welcomed_modifier }
+	NOT = { has_modifier = un_request_cooldown }
+}
+
+# Bring a case before the World Court: no grounds needed, but the accused must
+# be a member that has not just answered one.
+un_docket_appeal_may_sue = {
+	scope:condemned_country = {
+		je:je_united_nations ?= { has_modifier = un_member_modifier }
+		NOT = { has_modifier = un_court_compliance_modifier }
+		NOT = { has_modifier = un_court_defiance_modifier }
+	}
+}
+
 # An appeal (un_events.2) passed on by the aggrieved party goes to a member
 # with a stake: a permanent member, a rival of the accused, or an ally or
-# bloc partner of the aggrieved. Never one on the accused's side.
+# bloc partner of the aggrieved. Never one on the accused's side, or one that
+# could do nothing with it.
 # Scope: the prospective recipient, with scope:condemned_country and
 # scope:un_dkt_victim saved
 un_docket_appeal_second = {
@@ -245,6 +307,7 @@ un_docket_appeal_second = {
 			}
 		}
 	}
+	un_docket_appeal_can_act = yes
 }
 
 # A convention topic is open: not in force (its agency founded, or for
