@@ -45,6 +45,10 @@ te_aw_buys_radios_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	goods_input_radios_mult = 1
 }
+te_aw_buys_electronic_components_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_electronic_components_mult = 1
+}
 te_aw_buys_oil_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	goods_input_oil_mult = 1

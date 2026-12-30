@@ -363,7 +363,9 @@ they support battles. The Strategic Air War game rule switches it off.
 Each level of an Air Base forms one wing in three months, out of aeroplanes,
 radios, ammunition, fuel and people, and then keeps it supplied. A base short of
 people or goods forms its wings more slowly, and wings that go without waste
-away over two years. Better aircraft make every wing count for more.
+away over two years. Better aircraft make every wing count for more, but
+cost more. In any era a wing's goods cost as much as those of two to five
+battalions, and up to two and a half times that while it bombs.
 
 The Military panel's Air War tab opens once you have an Air Base, or once an
 enemy's bombers reach you. There you divide your wings between four missions, in
