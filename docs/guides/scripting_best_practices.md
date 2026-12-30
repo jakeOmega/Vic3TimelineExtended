@@ -7345,6 +7345,10 @@ day. Test `te_past_start_date = yes` (or `te_past_start_months = yes`, two month
 (`companions/late_start_1946`) replaces that file. With the literal date, every 1946 law counted as enacted in play while
 history was still setting the others, and the consistency sweep would have replaced some of them.
 
+Technologies are no different: `add_era_researched` and `add_technology_researched` in history run `on_acquired_technology`
+(vanilla guards its own notification there with `has_game_started = yes`). In the 1946 start America was the world's first
+country with petrochemicals on day one, event and prestige included. A "first in the world" hook tests `te_past_start_date`.
+
 The same goes for `on_law_activated` handlers that send an event: they run once for **every** law history sets, in whatever
 order, so test the law's own `type` too. The language reform hook tested only that the country had the law, and a Soviet
 player in 1946 got the same question eleven times on day one. `force_resource_discovery` in history fires

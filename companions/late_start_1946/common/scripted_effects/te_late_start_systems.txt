@@ -298,6 +298,31 @@ te_late_start_no_old_kings = {
 	}
 }
 
+# No scope, as the campaign opens. The fertilizer and petrochemicals that countries know in 1946 are nobody's discovery: the world
+# has their land from the first day (agdiff_known_from_start in the main mod), and no country is their pioneer.
+te_late_start_old_harvests = {
+	if = {
+		limit = {
+			c:USA ?= {
+				has_modifier = agdiff_nitrogen_fixation
+				has_modifier = agdiff_modern_chemical_processes
+			}
+			NOT = {
+				any_country = {
+					OR = {
+						has_variable = is_world_first_nitrogen_fixation
+						has_variable = is_world_first_modern_chemical_processes
+					}
+				}
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_old_harvests"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_old_harvests (America lacks the arable land of fertilizer or petrochemicals, or a country counts as the first to have them: history's technologies don't reach agdiff_known_from_start)"
+	}
+}
+
 te_late_start_settled_revolution = {
 	if = {
 		limit = {
