@@ -77,6 +77,19 @@ class BuildModTests(unittest.TestCase):
             self.assertEqual(build_mod.main([stage, "--into", out]), 1)
             self.assertFalse(os.path.exists(stage))
 
+    def test_a_folder_under_an_earlier_name_is_still_ours(self):
+        with tempfile.TemporaryDirectory() as out:
+            build_mod.build(out)
+            path = os.path.join(out, build_mod.METADATA)
+            for name, ours in (("Vic3TimelineExtended - 1946 Start (test)", True), ("Vic3TimelineExtended", False)):
+                with open(path, "w", encoding="utf-8") as fh:
+                    json.dump({"name": name}, fh)
+                with self.subTest(name):
+                    if ours:
+                        build_mod.check_ours(out)
+                    else:
+                        self.assertRaises(build_mod.BuildError, build_mod.check_ours, out)
+
 
 class WorkshopPageTests(unittest.TestCase):
     """What the mod is released with: its name, its Workshop page and its player guide."""

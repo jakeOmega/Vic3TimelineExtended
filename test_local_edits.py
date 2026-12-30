@@ -139,36 +139,45 @@ class DeployTest(FolderCase):
         self.assertIn("`gone = yes` is there 0 times", run.stderr)
         self.assertEqual(list(self.target.iterdir()), [])
 
-    def add_the_1946_start(self):
-        """The 1946 start's builder as deploy.sh calls it: a stand-in for all but the refusal."""
-        self.put(self.repo / "companions/late_start_1946/tools/build_mod.py",
-                 "import pathlib, sys\n"
-                 "out, flag, into = sys.argv[1:]\n"
-                 "assert flag == '--into'\n"
-                 "if (pathlib.Path(into) / 'save.v3').exists(): sys.exit('not this mod')\n"
-                 "(pathlib.Path(out) / 'common').mkdir(parents=True, exist_ok=True)\n"
-                 "(pathlib.Path(out) / 'common/s.txt').write_text('start = 1946')\n")
-        return self.target.parent / "TE_1946Start"
+    STARTS = {"1946": "late_start_1946", "2026": "modern_start_2026"}
 
-    def test_the_1946_start_goes_beside_the_main_mod(self):
-        start = self.add_the_1946_start()
+    def add_the_starts(self):
+        """The starts' builders as deploy.sh calls them: stand-ins for all but the refusal. {year: its folder}"""
+        for year, companion in self.STARTS.items():
+            self.put(self.repo / f"companions/{companion}/tools/build_mod.py",
+                     "import pathlib, sys\n"
+                     "out, flag, into = sys.argv[1:]\n"
+                     "assert flag == '--into'\n"
+                     "if (pathlib.Path(into) / 'save.v3').exists(): sys.exit('not this mod')\n"
+                     "(pathlib.Path(out) / 'common').mkdir(parents=True, exist_ok=True)\n"
+                     f"(pathlib.Path(out) / 'common/s.txt').write_text('start = {year}')\n")
+        return {year: self.target.parent / f"TE_{year}Start" for year in self.STARTS}
+
+    def test_the_starts_go_beside_the_main_mod(self):
+        starts = self.add_the_starts()
         run = self.deploy()
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertIn("common/s.txt", run.stdout)
-        self.assertFalse(start.exists())
-        self.put(start / "common/gone.txt", "old")
+        self.assertEqual(run.stdout.count("common/s.txt"), len(starts))
+        for start in starts.values():
+            self.assertFalse(start.exists())
+            self.put(start / "common/gone.txt", "old")
         run = self.deploy("--apply")
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertEqual([path.name for path in (start / "common").iterdir()], ["s.txt"])
+        for year, start in starts.items():
+            self.assertEqual([path.name for path in (start / "common").iterdir()], ["s.txt"])
+            self.assertEqual((start / "common/s.txt").read_text(encoding="utf-8"), f"start = {year}")
         self.assertFalse((self.target / "companions").exists())
 
-    def test_a_folder_in_the_1946_starts_place_stops_the_deploy(self):
-        start = self.add_the_1946_start()
-        self.put(start / "save.v3", "x")
-        run = self.deploy("--apply")
-        self.assertNotEqual(run.returncode, 0)
-        self.assertTrue((start / "save.v3").exists())
-        self.assertEqual(list(self.target.iterdir()), [])
+    def test_a_folder_in_a_starts_place_stops_the_deploy(self):
+        starts = self.add_the_starts()
+        for year, start in starts.items():
+            with self.subTest(year):
+                self.put(start / "save.v3", "x")
+                run = self.deploy("--apply")
+                self.assertNotEqual(run.returncode, 0)
+                self.assertTrue((start / "save.v3").exists())
+                self.assertEqual(list(self.target.iterdir()), [])
+                (start / "save.v3").unlink()
 
 
 if __name__ == "__main__":

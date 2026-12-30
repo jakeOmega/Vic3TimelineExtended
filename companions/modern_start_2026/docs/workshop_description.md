@@ -13,8 +13,8 @@ Before the first upload:
 2. The name and version are in `.metadata/metadata.json`, and the guide's "Switching it on" gives the name too. If the title changes,
    change all three (`test_modern_start_release.py` compares them). An update raises the version.
 3. Read "Known problems" below against the latest test game, and "What is still rough" in the player guide with it.
-4. Write the mod folder from the tagged commit with `tools/build_mod.py`, which adds `thumbnail.png` (the main mod's picture with a
-   ribbon) and a copy of the text for every language.
+4. Write the mod folders from the tagged commit with `./scripts/deploy.sh --apply --release`. The 2026 start goes to
+   `Vic3TimelineExtended_2026Start`, with `thumbnail.png` (the main mod's picture with a ribbon) and every language.
 5. On the page, set Vic3TimelineExtended as a required item. The guide's link points at the tag 1.9.0, the release this is meant to go
    up with, and works once that tag is pushed. Move it with each release.
 6. Add screenshots from the game. Suggested: the world map on January 1, 2026; the European Union; the front in Ukraine; the
