@@ -437,6 +437,9 @@ te_reb_read_movement = {
 	# on this people, 5 more where one of them borders us, and 5 for a covert operation
 	# that funds this organization: never more, since a border would say whose it is.
 	set_variable = { name = te_reb_abroad value = 0 }
+	# this month's only: "Camps Across the Border" (te_reb.5) names the neighbor, who may have stopped since
+	remove_variable = te_reb_camps
+	remove_variable = te_reb_unknown
 	if = {
 		limit = { scope:te_reb_mv = { te_reb_kind_of_people = yes } }
 		if = {

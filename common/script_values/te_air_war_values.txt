@@ -33,6 +33,14 @@ te_aw_forming_now = {
 te_aw_wings_min = 0.5
 
 # One wing a level, occupied states included: the planes are pulled back.
+# As the panel says it. te_aw_forming is what the bases buy for, and stays at the first month's
+# figure until the last wing is done, so the wings already formed come off it here.
+te_aw_forming_shown = {
+	value = te_aw_levels
+	subtract = te_aw_wings_now
+	max = te_aw_forming_now
+	min = 0
+}
 te_aw_levels = {
 	value = 0
 	every_scope_state = {
@@ -1800,6 +1808,13 @@ te_aw_base_site_rank = {
 			multiply = 200
 		}
 	}
+}
+# How many levels a country in severe trouble closes at a time. Whole levels.
+te_aw_ai_close_n = {
+	value = te_aw_levels
+	divide = 4
+	round = yes
+	min = 1
 }
 # Which base a country in trouble closes first: the one worth least to it, and the smaller.
 te_aw_close_rank = {

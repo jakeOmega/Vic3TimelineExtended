@@ -64,6 +64,9 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
   Organization for defense alone) and a place (`te_io_nl`: country, capital, continent, culture, world). An AI founder builds one
   where no proper name is free. The capital and culture are kept as they were at the founding (`te_io_ns`, `te_io_nu`). No text can reach a
   container by name, so `te_io_ev_copy` gives a notice's reader every part. There is no typed name (the owner, 2026-12-28).
+- **Names the world knows** (European Economic Community, Arab League and four more) take five members and, for the European ones and the
+  Pan-American Union, major powers (`te_io_name_earned`, asked by `te_io_draft` once the willing are known). In a 1946 game Poland had
+  founded the first.
 - **The emblem** (`te_io_em`, 1 to 16) is art of the United Nations panel. Its default is the first purpose's: swords, scales, dove.
 
 **No producers' organization (OPEC).** The first draft had one and the review of 2026-12-25 took it out. An export duty

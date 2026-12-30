@@ -286,16 +286,20 @@ te_reb.5 = {
 
 	immediate = {
 		save_scope_as = te_reb_us
-		random_scope_diplomatic_pact = {
-			limit = {
-				is_diplomatic_action_type = support_separatism
-				second_country = root
-				first_country = {
-					country_has_primary_culture = scope:te_reb_mv.culture
-					is_adjacent_to_country = root
+		if = {
+			# only a people has a culture to compare
+			limit = { scope:te_reb_mv ?= { te_reb_kind_of_people = yes } }
+			random_scope_diplomatic_pact = {
+				limit = {
+					is_diplomatic_action_type = support_separatism
+					second_country = root
+					first_country = {
+						country_has_primary_culture = scope:te_reb_mv.culture
+						is_adjacent_to_country = root
+					}
 				}
+				first_country = { save_scope_as = te_reb_host }
 			}
-			first_country = { save_scope_as = te_reb_host }
 		}
 		if = {
 			# one that arms them openly
