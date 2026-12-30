@@ -1,7 +1,7 @@
 ﻿# Overnight log (test only).
 te_onl_war = { value = 0 if = { limit = { is_at_war = yes } value = 1 } }
 te_onl_default = { value = 0 if = { limit = { in_default = yes } value = 1 } }
-te_onl_net = { value = income subtract = expenses }
+te_onl_net = { value = income subtract = total_expenses }
 te_onl_broke = { value = 0 if = { limit = { has_variable = te_aw_broke } value = var:te_aw_broke } }
 te_onl_closed = { value = 0 if = { limit = { has_variable = te_aw_closed } value = 1 } }
 te_onl_hits = { value = 0 if = { limit = { has_variable = te_aw_hits } value = var:te_aw_hits } }
