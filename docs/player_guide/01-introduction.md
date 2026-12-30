@@ -2,285 +2,16 @@
 
 Vic3TimelineExtended carries Victoria 3 past its 1936 end date, through the
 twentieth century and into a speculative future; a campaign now runs to 2136. It
-adds seven eras of technology, new goods and buildings, over a hundred laws, and
+adds eight eras of technology, new goods and buildings, over a hundred laws, and
 a set of systems that run alongside the base game: a banking cycle with monetary
 policy, a construction market, climate change, decolonization, nuclear weapons,
 a United Nations, a space race, cultural and covert competition between powers,
 and social movements. Most of these systems have their own journal entry, and
-most can be switched off with a game rule. The journal lists the systems'
-entries together in a section of their own, Timeline Extended Systems, and the
-social movements in another, Rights and Society.
+most can be switched off with a game rule.
 
-The mod adds one button to the sidebar, under Map List, in every game. It opens
-the Timeline Extended window: first the [Nation tab](#the-nation-tab), then a
-tab each for the space race, your Grand Monuments and your colonial empire, the
-same panels as their journal entries, one for the seabed and one for your
-[power grids](03-economy.md#power-grids). More rows of
-tabs hold the mod's tabs in the Budget, Market, Population, Society, Diplomacy,
-Military and Politics panels, the same as there, so every system is in one place. Full Screen, at
-the window's top right, spreads it across the screen, each tab in columns; Side Panel, at its top
-left there, brings it back to the width of the other panels. The tab you chose
-stays chosen when you switch. Map Room, beside it, opens the Map Room (below). Popups, next to that,
-sets whether two events, Whose War Is It? and The Rising, come as a popup, as a
-notification or not at all.
-
-Each system has a Help page that explains how it works, with a heading for
-each topic. The "?" opens it: at the right of the tab's header, and at the top
-right of the system's journal entry and of a state's Demographics subtab. Press
-Escape or click outside the page to close it.
-
-A tab with a journal entry ends on the entry's modifier icons, the ones its
-journal page shows at the top right, above the Open Journal Entry button. Hover
-an icon for its effects.
-
-The Map Room is a page of world maps with a button for each, in ten
-groups by theme. Click a group's header to open it or close it; every group
-starts closed, and one you open stays open as you switch maps. The census's
-maps show only while the Demographics census runs, and a system's map only
-while its game rule is on; a group with none of its maps to show is hidden.
-
-| Group | Maps |
-|---|---|
-| Population | Population, Population Density, Urban People, Population Growth, Net Migration, Crowding Penalty, City Rank, Refugees |
-| Families and Ages | Birth Rate, Death Rate, Natural Change, Fertility, Family Planning, Median Age, Aged 65 and Over, Sex Balance |
-| Living Conditions | Standard of Living, Wealth, SoL vs Wealth, SoL vs Expected, Below Expected SoL, Literacy, Life Expectancy, Infant Mortality, Leading Cause, Health Care |
-| Skills | Letters, Science, Mechanics, Crafts, Commerce, Command |
-| Classes | Every pop type, from Aristocrats to Soldiers and the mod's Spacers |
-| Economy | GDP, GDP per Capita, Unemployment, Vacant Jobs, Gini Coefficient, Dynastic Wealth, Ownership, Company HQs, Investment, Trade Capacity, Infrastructure, Market Access, Concessions, Firm Holdings, Leading Firms, Power Grids, Grid Flows |
-| Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Locals by Stage, Illicit Activity, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
-| Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Bomber Range, Agent Networks, Resistance, Rebellions, Garrisons |
-| Climate | Base Comfort, Current Comfort, Comfort Change, Building Harshness, Farming Harshness, Farming Change, Extreme Heat, Emissions |
-| Land and Environment | Tourism Appeal, Pollution, Ocean Basins, Grandeur |
-
-Hover a state for its figure. Trade Capacity colors each state by its own
-Trade Capacity, what its Trade Center can carry. Investment colors it by what
-its owners pay into the Investment Pool each week, an estimate from the
-profit of its financial districts, manor houses and company headquarters.
-Population Density colors it by its people per km² of land; where countries
-split a state region, each part takes the region's land in proportion to its
-provinces. A class map colors each state by how many of the class live there, a
-doubling at a time, in the color the state panel's pop chart gives that pop
-type, and leaves a state with none of the class pale; set Map Options' Classes
-row to Share and it colors the class's share of the state's people instead. The
-hover gives both, and the classes are counted once a year.
-
-Standard of Living and Wealth are each state's averages over its people at the
-same yearly count. SoL vs Wealth is the one less the other: what a place adds
-to its people's living standards, or takes from them, beyond what they can
-afford, from pollution, health institutions, laws, rulers, principles and
-events. It is small at the start and grows through the game. SoL vs Expected
-compares the standard of living with the one people expect, the gap that turns
-them radical. Unemployment is the share of a state's workforce without work,
-counted when you pick the map and each month after while it is up.
-Infrastructure is what a state has less what it uses: below the middle it is
-short and loses market access. Radicals/Loyalists is the loyalists' share of
-the people less the radicals'. Literacy, GDP and Population read the game's own
-figures, and a state with no people is pale on the last two.
-
-Market Access is crimson where a state falls short of full access, because it
-uses more infrastructure than it has or is cut off from its market's capital,
-and pale at full access. Pollution is the state region's, 0 to 255, so every
-state of a region shares it; it drives the Pollution Impact the state panel
-shows, and a clean region is pale. Vacant Jobs counts the jobs open in a
-state's buildings, subsistence farms aside, a doubling at a time, and leaves a
-state with none open pale. Below Expected SoL is the share of a state's people
-living below their expected standard of living, the ones who turn radical, and
-Discrimination the share short of Full Acceptance, counted once a year.
-
-A map of figures shows how states differ now, not how the world has moved: its
-colors run from the fifth lowest state in the world to the fifth highest, the
-few beyond each end at its colors' limits, unless Map Options (below) sets
-another area or trim. The button's tooltip gives the range and what it was
-measured over. The range is measured when you pick a map and again each month. A map
-with a meaningful middle keeps it: Fertility's is replacement, Natural
-Change's, Net Migration's, Population Growth's, SoL vs Wealth's, SoL vs
-Expected's, Infrastructure's and Radicals/Loyalists' none, Sex Balance's even and
-the comfort maps' no penalty, cream in each map's own colors, and each side's colors
-run to the world's extreme on that side.
-Where every state is on one side, the colors run over the states there, the
-middle's color at the one nearest it. Agent Networks keeps its fixed scale, 0 to 100, and City Rank its ranks.
-The two comfort maps show what a
-state's Local Climate does to its migration attraction: Base Comfort before any
-technology eases it, Current Comfort after its owner's, in the same colors so
-you can compare them. Crowding Penalty is the cut Migration Crowding makes, and
-Tourism Appeal the state's Base Appeal; it and the comfort maps are gray for a
-game's first month. City Rank shows the world's city ranking that tourism's
-Cities bonus reads: the 20 largest cities amber to crimson, the rest in blue
-that pales as the rank falls. Company HQs colors each state that holds a
-company's headquarters by their weekly profit, sets a loss apart (red in the
-map's own colors), and leaves every other state gray; gold stripes mark a
-company's regional headquarters.
-Ownership colors a state by who holds most of its buildings, private owners
-gold, their own workers green and the state red, paler where the lead is
-narrow. Population Growth counts land changing hands as well as births, deaths
-and migration. Armed Forces counts each state's Soldiers and Officers,
-Fighting-Age Men its men aged 20 to 39, the pool conscription draws on, and
-War Dead its deaths to war and devastation in the last census year. The census
-shares a country's war dead out by where its soldiers are, so War Dead shows
-where the dead came from, not where they fell. Emissions colors a state by its
-share of the world's emissions last year. Nuclear Weapons shows the world's
-nuclear powers as the world sees them, the countries that host your weapons or
-shelter under your umbrella, and, while the world believes you armed, those
-whose independence you guarantee. Bomber Range colors each state by how much of
-its damage a raid by your bombers would do there. Nuclear Reach shows where your weapons can
-strike, by what carries them there: your own states blue, your bombers' reach
-orange, the coasts only your missile submarines reach green, and what only
-your ICBMs reach pink, with the rest pale. Green stripes mark a coast both your
-bombers and your submarines reach. An orange state's hover says why your
-bombers reach it: it is next to you, it lies in a strategic region where you
-hold a state, or it is next to or shares a region with a subject or a host of
-your weapons, named. A pale state's hover says what would reach it. Before your
-first warhead the orange shows where your bombers would
-fly. Your bombers' reach is worked out when you pick the map and each month
-after, and a war that brings a country into reach shows at once. Agent Networks
-shades each country by your network there. Power Grids colors each grid,
-bordering grids apart, with its hub striped white and a station on no grid gray.
-Grid Flows colors each state with a station by what the station does this
-month: blue where it sends power to its grid, orange where it receives it, pale
-where it is on a grid but moves nothing, and gray where it is on no grid. Its
-hover gives the flow, or why the station moves nothing.
-Concessions and Firm Holdings show while Private Actors is on. Firm Holdings
-shows one firm's holdings: its headquarters and seat crimson, its concessions
-blue, laboratories teal, company towns ochre, foundations violet and regional
-headquarters gold, and the rest of its country pale green. A holding is paler
-the weaker it is, and stripes mark a state with two kinds. The map button on a
-firm's page in the Private Actors window chooses the firm and opens the map;
-the Map Room's button shows the last firm chosen and is grayed until then.
-Leading Firms colors each of your states by the firm with the most holdings
-there (headquarters, seat, regional headquarters, laboratories, company towns and
-foundations): the six firms leading the most states each have a color, any
-other firm gray-brown, and the hover names the firm.
-Elections colors each of your states by its leading party, paler where the race
-is close, and its hover gives each party's share. During a campaign it is a
-forecast that changes month by month, and afterwards it keeps the result until the
-next one. The shares are estimates from each state's people and your voting laws,
-so expect them to differ a little from the national result in the politics panel,
-whose Election heading has a button for the map. Leading Parties colors every
-country by the party with the most clout.
-Regional Blocs, also shown while Private Actors is on, colors each of your
-states by its [regional bloc](03-economy.md#regional-blocs), its anchor
-striped white. Bloc Status colors a bloc's states by what the bloc has won or
-done: Non-Compliance, a Revenue Clawback, a fiscal compact, Fiscal Autonomy or a
-Special Economic Zone, with a second striped. Regional Diversity colors each
-state by what sets it most apart from the rest of its country (farming,
-industry, town work, slaves, other cultures or other faiths), fuller the more it
-diverges. Locals colors a state where an organization keeps a local, the
-Union red and a Reform league teal, by the stronger, paler the weaker it is.
-Locals by Stage colors the same states by the furthest stage among the
-organizations holding a local there: Moderate slate, Militant yellow,
-Underground orange and Armed red.
-Illicit Activity colors each state a criminal network works by the strength of
-its rackets, striped orange where a task force has located it. It never shows
-the officials a network has bought.
-Resistance colors each occupied state by its Resistance, striped where foreign
-arms have reached it, Rebellions each rebel state by its Ground Held, and
-Garrisons each state that needs one by how much of it stands.
-Refugees, under the Full census, shows where people fled abroad last year in
-rust and where they were taken in in blue. The Skills maps show each state's
-level in one of the census's six skills, to compare states for a university or
-a skilled industry.
-Cultural Distance, while Cultural Friction is on, is the share of a state's
-people of no primary culture, each counted by how far their culture stands from
-the primary ones.
-
-Building Harshness, Farming Harshness and Extreme Heat show the state panel's
-Local Climate rows: what the climate costs construction and infrastructure,
-farm output, and the points of extreme heat warming has brought, on a fixed
-scale so early warming reads as mild. Farming Change and Comfort Change show
-what the climate's change since 1836 has done, green a gain and red a cost:
-farm output from frost and heat, with the owner's Climate Dislocation cut on
-top, and the comfort that draws or repels migrants, before any technology. The
-Local Climate tile's map button opens Farming Harshness.
-Colonies colors each colony by its empire's colonial stability. Leading Cause
-colors a state by what killed most of its people, in the colors of the Causes
-of Death chart, full where that cause took 90% of the deaths and paler as its
-share falls toward 30%. Stripes in a second cause's color mark a state where
-that cause took at least half as many deaths as the leader. Leading Cause,
-Birth Rate, Death Rate, Natural Change, Net Migration and War Dead need a
-state's first full census year, Standard of Living, Wealth, SoL vs Wealth,
-Discrimination and the class maps its first yearly count, and Population Growth its second, so they
-start gray.
-
-Map Options, below the groups, changes where the Map Room draws its maps,
-how a map of figures measures its range, the scale its colors run on and the
-colors themselves, and whether the class maps count people or shares. Its header
-names whatever is off its default, and the page says so at the top; the Classes
-group's header says By Count or By Share.
-
-| Option | Settings | What it does |
-|---|---|---|
-| Area | World, Continent, Market, Power Bloc, Country | Limits every map to one continent, your market, your power bloc or your own country. States outside turn slate and show no figure, and a map of figures runs its colors over the states inside. |
-| Outliers | Trim 4 Each End, Keep All, Trim 5% | Sets how many states each end of a range leaves out: four, none, or 5% of the states with a figure. |
-| Scale | Map Default, Linear, Logarithmic, Ranked | Sets how the colors run between the range's ends: on the curve drawn for the map, straight, by doublings, or by each state's place in line. |
-| Color | Map Default, Colorblind-Safe, Grayscale | Sets the colors a map of figures is painted in: the map's own, a ramp that stays readable with color blindness, or grays. |
-| Classes | Count, Share | Sets whether a class's button picks its people or its share of the state's people. A class map on the page changes at once; on any other map the buttons are grayed. |
-
-Limit GDP per Capita to Europe and its colors run over Europe's states alone,
-so you see how they differ where the world map shows them all as rich.
-Continent starts on the one your capital stands in,
-and each continent's tooltip lists its strategic regions: the Middle East and
-Siberia count as Asia, Mexico and the Caribbean as North America. Market,
-Power Bloc and Country follow your country, a month behind at most; if you
-leave your bloc, the area goes back to the world. In an area smaller than the
-world, Trim 4 Each End leaves out at most a tenth of the area's states at each
-end. Outliers, Scale and Color do nothing to a map of categories or on a fixed
-scale, such as Leading Cause or City Rank, and their buttons are grayed there.
-The options apply to the Map Room only: a system's own journal entry draws its
-map over the whole world, on its own curve and in its own colors, whatever you
-set here.
-
-Map Default leaves each map on the curve drawn for its figure: straight for
-some, most of the color for the common figures on others, a doubling at a time
-for money and head counts. Linear runs the colors straight instead.
-Logarithmic gives each
-doubling the same share of the color, so low figures spread apart; on a map
-with a meaningful middle it doubles by the distance from the middle on each
-side, and the middle keeps its color. Ranked colors each state by its place in
-line, lowest to highest, with states that share a figure sharing a place, so
-no outlier matters and the Outliers buttons are grayed. A map with a
-meaningful middle ranks each side outward from it. A Ranked map takes its
-places when it is measured, so it can be a month old: Turmoil under Ranked
-moves at the turn of the month, not from week to week.
-
-Colorblind-Safe paints every map of figures from one ramp, pale yellow at the
-low end to brown at the high, which stays readable with red-green or
-blue-yellow color blindness. A map with a meaningful middle runs orange below
-it and purple above, near white at it. A state its map sets apart below its
-scale, such as a company headquarters at a loss, is blue. Grayscale runs light
-gray at the low end to dark gray at the high, with a meaningful middle at the
-middle gray; a state with no figure, with none, or off the scale is striped
-where the other colors leave it gray or pale, since a gray of its own would
-read as a figure, and Company HQs' gold stripes are not drawn.
-
-A map's tooltip follows the options: it says what the map shows, its range
-now, the scale in force and the colors in force, so it tells you which color
-is the low end whatever you have set.
-
-The tabs of ten systems with a map here (Emissions, Nuclear Weapons, Bomber
-Range, Agent Networks, United Nations, Political Models, Ocean Basins, Grandeur,
-Colonies and Power Grids), and Demographics', have a map button left of the
-"?" that opens the Map Room on their map, except that the Global Warming tab's
-opens Extreme Heat. Each skill and the Net Migration figure in the Demographics tab
-have one too. Eight of the ten (all but Ocean Basins and Power Grids) also draw
-the same map in their own journal entry while its page is open. Banking's button
-opens its journal entry,
-which colors every country by the phase of its banking cycle. A journal
-entry's map shows only while its page is open, so the crossed-out eye at the
-top left of every journal page fades the page until you click it again or close
-the page, and the map shows through. The faded page still takes your clicks.
-
-National Info, the base game's Census Data window under a new name, shows
-another country's panels. Open it from the button above Draft a Treaty at the
-foot of that country's panel, on any of its tabs, or for your own country from
-the Population panel. A row of tabs over the
-window holds Pops, the base game's list, then a tab for each of the mod's
-systems a country shows the world, Demographics and the Seabed among them. For another
-country a tab shows its figures and none of its buttons; for your own it is the
-same tab as in the Timeline Extended window, buttons included. A tab is grayed
-where its system isn't running in that country, and the tab you chose stays
-chosen when you open another country's window, where it runs. Another country's
-charts open full size the same way, and an empty chart there says when the
-country keeps no history: only played countries and major powers do.
+The journal lists the systems' entries together in a section of their own,
+Timeline Extended Systems, and the social movements in another, Rights and
+Society.
 
 This guide explains what each system does and how to play it. It assumes you
 know the base game: pops, interest groups, laws, markets, construction and
@@ -302,13 +33,35 @@ game's tooltips show the exact values for your country, and many of the mod's
 journal entries and panels break their numbers down line by line when you hover
 over them.
 
-Many panels chart a system's history month by month or year by year. The round
-button beside a chart's title opens that chart alone, across most of the screen,
-with the same range buttons and hovers. Escape or a click outside closes it.
-
 The Markdown source of this guide is kept in the mod's repository, and the
 [chapters](https://github.com/jakeOmega/Vic3TimelineExtended/tree/main/docs/player_guide)
 can be read there as web pages.
+
+## How the guide is organized
+
+The chapters follow the game's own areas rather than the order systems appear.
+
+| Chapter | Covers |
+|---|---|
+| [The extended timeline](02-timeline.md) | The eight new eras, their technologies, new goods and buildings, company buildings, wonders, megaprojects, Grand Monuments and seabed licenses. |
+| [Economy and construction](03-economy.md) | The construction market, construction costs, living-standard expectations, transport goods, power grids, private actors, the Strategic Reserve and wartime demand for munitions. |
+| [Banking and monetary policy](04-banking.md) | The banking cycle, crashes and contagion, the policy rate, inflation, exchange rates and international monetary arrangements. |
+| [Taxation (experimental)](05-tax-code.md) | The Legislated Tax Code rule: the Light Tax Code's rates within your taxation law; drafting tax bills, winning interest groups over, promises, passed bills and legislated customs. |
+| [Government, laws and characters](06-politics.md) | New laws and law groups, ministries, political movements and parties, rebellions and garrisons, elections, heir education, custom religions and state collapse. |
+| [Social movements](07-social-movements.md) | The movement journal entries, from civil rights to post-scarcity, and the movements carried by events. |
+| [States and population](08-states.md) | Migration crowding, local climate, dynamic homelands, cultural acceptance, culture merges, tourism, world city rankings, the Demographics census and internal resettlement. |
+| [Diplomacy](09-diplomacy.md) | New treaty articles, diplomatic play escalation, irredentism and reunification, power blocs, international organizations and formable countries. |
+| [The United Nations](10-united-nations.md) | Founding the UN, its authority, the Security Council, votes, resolutions, conventions and missions. |
+| [Cultural hegemony and covert warfare](11-influence.md) | Soft Power, World Events, luminaries and intelligence operations. |
+| [Colonial empires and decolonization](12-decolonization.md) | Colonial stability, independence and what follows it. |
+| [Military and war](13-military.md) | Combined arms, new units and ships, military bases, the strategic air war, arms for other countries' wars, resistance under occupation and the World War journal entry. |
+| [Nuclear weapons](14-nuclear.md) | Building a bomb, doctrine and posture, crises, strikes, the nuclear taboo and disarmament. |
+| [Climate and pollution](15-climate.md) | Emissions, warming, climate policy and state pollution. |
+| [The space race](16-space.md) | The milestones from suborbital flight to colonizing the solar system. |
+| [Quick reference](17-reference.md) | When each system appears, the journal entries at a glance, and a glossary. |
+| [Appendix: social movement details](18-appendix-social-movements.md) | The numbers and event lists behind the social movements chapter. |
+| [Appendix: events](19-appendix-events.md) | The event lists behind the chapters, from resettlement to the space race, with when each event fires and what its options do. |
+| [Appendix: reference lists](20-appendix-reference-lists.md) | The longer lists the chapters summarize: wonders, banking tools, government types, culture merges, combat units, ships, ship modifications, mobilization options and military base production methods. |
 
 ## Setting up a game
 
@@ -369,13 +122,14 @@ United Nations itself. A legislated tax code gives way to the base-game taxation
 law closest to it. What you finished stays: completed space milestones,
 monuments already built, a religion already founded. Culture merges and a probe
 already on its way to another star pause instead, and carry on when the rule is
-turned back on. Turned back on, the Banking Cycle, Monuments, Colonial Empire,
-Covert Warfare, Cultural Hegemony and space race entries come back within a
-month or two wherever their conditions are met (Covert Warfare with no
-operations or agent networks). So does the World War entry, unless a world war
-was being fought or winding down when you turned the rule off, and the United
-Nations, which has to be founded anew. The other systems' entries don't return
-in that campaign.
+turned back on.
+
+Turned back on, the Banking Cycle, Monuments, Colonial Empire, Covert Warfare,
+Cultural Hegemony and space race entries come back within a month or two
+wherever their conditions are met (Covert Warfare with no operations or agent
+networks). So does the World War entry, unless a world war was being fought or
+winding down when you turned the rule off, and the United Nations, which has to
+be founded anew. The other systems' entries don't return in that campaign.
 
 The mod is balanced with its default systems on, and switching one off removes
 its costs along with its benefits. A choice whose drawback lives in a disabled
@@ -393,7 +147,7 @@ turn a default system off.
 | Global Warming | Enabled | Greenhouse emissions, rising temperatures, climate events and climate policies. | [Climate and pollution](15-climate.md) |
 | United Nations | Late Unlock | Founding and joining the UN, its votes, resolutions and agencies. *Late Unlock*: a great power founds it with Intergovernmental Organizations. *Early Unlock*: with Multilateral Alliances, and it can't reform its charter until some country has Intergovernmental Organizations. *Disabled*: no UN. | [The United Nations](10-united-nations.md) |
 | Nuclear Weapons | Enabled | Nuclear programs, arsenals, doctrine, crises, strikes and the nuclear taboo. | [Nuclear weapons](14-nuclear.md) |
-| Space Race | Full Colonies | *Races Only*: the space race milestones and their events, with colonies founded the month their fleet leaves and staying with their holder. *Simple Colonies*: as Races Only, and colony fleets travel for months or years and claim their site on arrival, colonies hold settlers sent from Earth and are built up with modules, Extraplanetary Mines work the room the near-Earth asteroids and colonies give, a colony can change hands by the Cede Colony treaty article, sold, given or demanded in a war, and colonies grow restless, can be abandoned or break away, and live on as free colonies. *Full Colonies*: as Simple Colonies, and Space Command builds warships that move between the planets, fight, blockade colonies and seize or destroy them; an enemy fleet in Earth orbit stops your launches until you put up your reserve, and ground-to-orbit batteries fire on it. *Disabled*: no space race. | [The space race](16-space.md) |
+| Space Race | Full Colonies | *Races Only*: the space race milestones and their events, with colonies founded the month their fleet leaves and staying with their holder. *Simple Colonies*: as Races Only, and colony fleets travel for months or years; colonies hold settlers, are built up with modules and give Extraplanetary Mines room; and they can change hands by treaty, break away or be abandoned. *Full Colonies*: as Simple Colonies, and Space Command builds warships that fight between the planets, blockade, seize or destroy colonies, and hold or block Earth orbit. *Disabled*: no space race. | [The space race](16-space.md) |
 | Decolonization | Enabled | Colonial stability, the decolonization journal entry and its events. | [Colonial empires and decolonization](12-decolonization.md) |
 | Cultural Hegemony | Late Unlock | The competition for global cultural influence. *Late Unlock*: the journal entry opens once any country has Mass Media. *Early Unlock*: once any country has the Electric Telegraph; broadcast programs and events still wait for Mass Media. *Disabled*: no hegemony. | [Cultural hegemony and covert warfare](11-influence.md) |
 | Covert Warfare | Late Unlock | Intelligence agencies and covert operations against other countries. *Late Unlock*: the agency opens with Mainframe Computers, a later technology that adds an operation slot, or the Ministry of Intelligence and Security. *Early Unlock*: it opens with Central Archives, with funding and operations limited until then. *Disabled*: no covert operations. | [Cultural hegemony and covert warfare](11-influence.md) |
@@ -426,6 +180,55 @@ The mod removes the base construction that rule scales to GDP, and the Free
 Market Construction rule decides what replaces it ([Economy and
 construction](03-economy.md)).
 
+## The Timeline Extended window
+
+The mod adds one button to the sidebar, under Map List, in every game. It opens
+the Timeline Extended window, which gathers every system in one place:
+
+- the [Nation tab](#the-nation-tab), which it opens on;
+- a tab each for the space race, your Grand Monuments and your colonial empire,
+  the same panels as their journal entries;
+- a tab for the seabed and one for your [power grids](03-economy.md#power-grids);
+- the tabs the mod adds to the Budget, Market, Population, Society, Diplomacy,
+  Military and Politics panels, the same as they are there.
+
+Four buttons run along the window's top. Full Screen spreads it across the
+screen, each tab in columns, and Side Panel brings it back to the width of the
+other panels; the tab you chose stays chosen. Map Room opens the
+[Map Room](#the-map-room). Popups sets whether two events, Whose War Is It? and
+The Rising, come as a popup, as a notification or not at all.
+
+A tab with a journal entry ends on the entry's modifier icons, the ones its
+journal page shows at the top right, above the Open Journal Entry button. Hover
+an icon for its effects.
+
+Many panels chart a system's history month by month or year by year. The round
+button beside a chart's title opens that chart alone, across most of the screen,
+with the same range buttons and hovers. Escape or a click outside closes it.
+
+### Help pages
+
+Each system has a Help page that explains how it works, with a heading for
+each topic. The "?" opens it: at the right of the tab's header, and at the top
+right of the system's journal entry and of a state's Demographics subtab. Press
+Escape or click outside the page to close it.
+
+### National Info
+
+National Info, the base game's Census Data window under a new name, shows
+another country's panels. Open it from the button above Draft a Treaty at the
+foot of that country's panel, on any of its tabs, or for your own country from
+the Population panel. A row of tabs over the window holds Pops, the base game's
+list, then a tab for each of the mod's systems a country shows the world,
+Demographics and the Seabed among them.
+
+For another country a tab shows its figures and none of its buttons; for your
+own it is the same tab as in the Timeline Extended window, buttons included. A
+tab is grayed where its system isn't running in that country, and the tab you
+chose stays chosen when you open another country's window, where it runs. Another
+country's charts open full size the same way, and an empty chart there says when
+the country keeps no history: only played countries and major powers do.
+
 ## Reading the Budget breakdown
 
 The Budget panel's Breakdown tab, also the Timeline Extended window's Budget
@@ -433,6 +236,7 @@ Breakdown tab, shows weekly income and expenses as pie charts and expandable
 lists. Groups start collapsed; click an arrow to see their
 components. Entries are ordered from largest to smallest amount at each level.
 The tab is available under every game-rule setting.
+
 Colors and percentages match across the pies and lists. Hover a tax, tariff,
 welfare or interest amount for the Overview's graph of it, an institution for
 its share of the pool, and Administration for the pool itself. Investment Pool Transfer and the construction it funds are
@@ -481,27 +285,31 @@ Independence and its ceiling, whose details are on the
 option open to you, which also depends on the authority you produce.
 
 Below them are five sections: Governance, Society, Economy, Science and Space,
-and International, with GDP by Good after Economy. Each starts with its scores,
-if it has any. Legislative Override Capacity's figure names every source on
-hover, and the lines on its bar
-mark where Forceful Legislation's options open, at 0, 2 and 4. Once a United
-Nations exists, International starts with your place in it: a member, a
-permanent member, suspended, or outside. Once you have joined it adds your
-International Standing, kept if you leave, and while you are a member your UN
-Dues, with any months in arrears. Unless the International Organizations rule is off,
-it also counts the organizations you belong to; click the line to open them.
+and International, with GDP by Good after Economy and, once your country has
+[luminaries](11-influence.md#luminaries), a section for them after Governance.
+Each starts with its scores, if it has any.
+
+Legislative Override Capacity's figure names every source on hover, and the
+lines on its bar mark where Forceful Legislation's options open, at 0, 2 and 4.
+Once a United Nations exists, International starts with your place in it: a
+member, a permanent member, suspended, or outside. Once you have joined it adds
+your International Standing, kept if you leave, and while you are a member your
+UN Dues, with any months in arrears. Unless the International Organizations rule
+is off, it also counts the organizations you belong to; click the line to open
+them.
 
 Under the scores, each section has a row for each kind of effect the mod's
-permanent effects give your country, grouped under small headings: "Arable
-Land: +45%" under Production, Prestige under Standing Abroad, each interest
-group's approval under Interest Groups. The figure is your country's whole
-total. Hover the row for what the effect does and then every source: the
-technologies, laws, institutions and principles that add to it as well as the
-mod's effects, such as agricultural diffusion, space race milestones,
-demographic policies and the UN conventions you are bound by. A row
-appears once one of those permanent effects adds to it. A state, building or
-interest group row is what your country gives each of them; their own panels add
-their local sources.
+permanent effects give your country, grouped under small headings: "Arable Land:
++45%" under Production, Prestige under Standing Abroad, each interest group's
+approval under Interest Groups. The figure is your country's whole total. Hover
+the row for what the effect does and then every source: the technologies, laws,
+institutions and principles that add to it as well as the mod's effects, such as
+agricultural diffusion, space race milestones, demographic policies and the UN
+conventions you are bound by.
+
+A row appears once one of those permanent effects adds to it. A state, building
+or interest group row is what your country gives each of them; their own panels
+add their local sources.
 
 GDP by Good, after Economy, adds up the state panel's GDP hover over all your
 states: what a week's output of each good is worth across the country, largest
@@ -509,10 +317,12 @@ first, with each good's share and a bar. Ten goods show; Show All lists the
 rest. It is counted once a month, and only for players' countries, so National
 Info shows it for another country only while a player holds it. Each state's
 output is valued at that state's price, so a figure can differ from the sum of
-the state hovers. The total is gross output, so it is larger than a week of
-GDP: GDP counts only the value each building adds, its sales less the cost of
-its inputs, while gross output counts a good again in the price of everything
-made from it. A line under the total gives a week of GDP to compare.
+the state hovers.
+
+The total is gross output, so it is larger than a week of GDP: GDP counts only
+the value each building adds, its sales less the cost of its inputs, while gross
+output counts a good again in the price of everything made from it. A line under
+the total gives a week of GDP to compare.
 
 Where These Come From, collapsed below the sections, lists the permanent effects
 themselves under the section whose systems granted them, and its heading gives
@@ -539,50 +349,312 @@ Extended window and, for any country, in National Info. It gives each of the
 country's national political systems a card: its score and where it is heading,
 what drives it, and what it does now. Boxes at the top sum them up.
 
-The Judiciary card shows [Judicial Independence](06-politics.md#the-mods-new-laws) heading
-for its ceiling, with next year's change, where the ceiling comes from, whether
-the courts can strike down a law you force through, a challenge before them,
-and what the courts give you now. The Nation tab keeps its Judicial Independence
-box. The Cultural Friction card shows your
-[cultural friction](07-social-movements.md#cultural-friction), its three parts
-as bars, the standard-of-living factor, and what it gives: support for the
-cultural majority and fascist movements in each incorporated state, the
-militancy it adds to their organizations under Private Actors, and, from 1,
-nativist unrest. Under Private Actors, the Regional Diversity card shows your
-[Regional Diversity](03-economy.md#regional-blocs) with what each kind of
-difference adds, the states most unlike the rest and why, the drag or cohesion
-each state-power law would make of it, and what it does to you now, with any
-relief your cooperative regional blocs give. From Industrial Robotics, the
-Displaced Workers card shows your automated share, its rise so far this year,
-the workers machines have put out of work, and what moves them:
-unemployment, your [automation law](06-politics.md#automation-policy) and the
-pace at which the displaced find other work.
-
-## How the guide is organized
-
-The chapters follow the game's own areas rather than the order systems appear.
-
-| Chapter | Covers |
+| Card | What it shows |
 |---|---|
-| [The extended timeline](02-timeline.md) | The seven new eras, their technologies, new goods and buildings, company buildings, wonders and megaprojects. |
-| [Economy and construction](03-economy.md) | The construction market, construction costs, living-standard expectations, transport goods, the Strategic Reserve and wartime demand for munitions. |
-| [Banking and monetary policy](04-banking.md) | The banking cycle, crashes and contagion, the policy rate, inflation, exchange rates and international monetary arrangements. |
-| [Taxation (experimental)](05-tax-code.md) | The Legislated Tax Code rule: the Light Tax Code's rates within your taxation law; drafting tax bills, winning interest groups over, promises, passed bills and legislated customs. |
-| [Government, laws and characters](06-politics.md) | New laws and law groups, ministries, political movements and parties, rebellions and garrisons, elections, heir education, custom religions and state collapse. |
-| [Social movements](07-social-movements.md) | The movement journal entries, from civil rights to post-scarcity, and the movements carried by events. |
-| [States and population](08-states.md) | Migration crowding, dynamic homelands, cultural acceptance, culture merges, tourism, world city rankings and internal resettlement. |
-| [Diplomacy](09-diplomacy.md) | New treaty articles, diplomatic play escalation, irredentism and reunification, power blocs and formable countries. |
-| [The United Nations](10-united-nations.md) | Founding the UN, its authority, the Security Council, votes, resolutions, conventions and missions. |
-| [Cultural hegemony and covert warfare](11-influence.md) | Soft power and intelligence operations. |
-| [Colonial empires and decolonization](12-decolonization.md) | Colonial stability, independence and what follows it. |
-| [Military and war](13-military.md) | Combined arms, new units and ships, military bases, arms for other countries' wars, resistance under occupation and the World War journal entry. |
-| [Nuclear weapons](14-nuclear.md) | Building a bomb, doctrine and posture, crises, strikes, the nuclear taboo and disarmament. |
-| [Climate and pollution](15-climate.md) | Emissions, warming, climate policy and state pollution. |
-| [The space race](16-space.md) | The milestones from suborbital flight to colonizing the solar system. |
-| [Quick reference](17-reference.md) | When each system appears, the journal entries at a glance, and a glossary. |
-| [Appendix: social movement details](18-appendix-social-movements.md) | The numbers and event lists behind the social movements chapter. |
-| [Appendix: events](19-appendix-events.md) | The event lists behind the chapters, from resettlement to the space race, with when each event fires and what its options do. |
-| [Appendix: reference lists](20-appendix-reference-lists.md) | The longer lists the chapters summarize: wonders, banking tools, government types, culture merges, combat units, ships, ship modifications, mobilization options and military base production methods. |
+| Judiciary | [Judicial Independence](06-politics.md#the-mods-new-laws) heading for its ceiling, with next year's change, where the ceiling comes from, whether the courts can strike down a law you force through, a challenge before them, and what the courts give you now. The Nation tab keeps its Judicial Independence box. |
+| Cultural Friction | Your [cultural friction](07-social-movements.md#cultural-friction), its three parts as bars, the standard-of-living factor, and what it gives: support for the cultural majority and fascist movements in each incorporated state, the militancy it adds to their organizations under Private Actors, and, from 1, nativist unrest. |
+| Regional Diversity, under Private Actors | Your [Regional Diversity](03-economy.md#regional-blocs) with what each kind of difference adds, the states most unlike the rest and why, the drag or cohesion each state-power law would make of it, and what it does to you now, with any relief your cooperative regional blocs give. |
+| Displaced Workers, from Industrial Robotics | Your automated share, its rise so far this year, the workers machines have put out of work, and what moves them: unemployment, your [automation law](06-politics.md#automation-policy) and the pace at which the displaced find other work. |
+
+## The Map Room
+
+The Map Room is a page of world maps with a button for each, in ten groups by
+theme. Open it from the top of the Timeline Extended window, or from the map
+button on a system's own tab ([below](#map-buttons)). Click a group's header to
+open it or close it; every group starts closed, and one you open stays open as
+you switch maps. The census's maps show only while the Demographics census runs,
+and a system's map only while its game rule is on; a group with none of its maps
+to show is hidden.
+
+| Group | Maps |
+|---|---|
+| Population | Population, Population Density, Urban People, Population Growth, Net Migration, Crowding Penalty, City Rank, Refugees |
+| Families and Ages | Birth Rate, Death Rate, Natural Change, Fertility, Family Planning, Median Age, Aged 65 and Over, Sex Balance |
+| Living Conditions | Standard of Living, Wealth, SoL vs Wealth, SoL vs Expected, Below Expected SoL, Literacy, Life Expectancy, Infant Mortality, Leading Cause, Health Care |
+| Skills | Letters, Science, Mechanics, Crafts, Commerce, Command |
+| Classes | Every pop type, from Aristocrats to Soldiers and the mod's Spacers |
+| Economy | GDP, GDP per Capita, Unemployment, Vacant Jobs, Gini Coefficient, Dynastic Wealth, Ownership, Company HQs, Investment, Trade Capacity, Infrastructure, Market Access, Concessions, Firm Holdings, Leading Firms, Power Grids, Grid Flows |
+| Politics | Turmoil, Radicals/Loyalists, Discrimination, Elections, Leading Parties, Cultural Distance, Locals, Locals by Stage, Illicit Activity, Organizations, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
+| Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Bomber Range, Agent Networks, Resistance, Rebellions, Garrisons |
+| Climate | Base Comfort, Current Comfort, Comfort Change, Building Harshness, Farming Harshness, Farming Change, Extreme Heat, Emissions |
+| Land and Environment | Tourism Appeal, Pollution, Ocean Basins, Grandeur |
+
+Hover a state for its figure, and hover a map's button for what the map shows,
+its range now and its colors. The sections below cover what the names don't tell
+you.
+
+### How a map of figures is colored
+
+A map of figures shows how states differ now, not how the world has moved. Its
+colors run from the fifth lowest state in the world to the fifth highest, and the
+few beyond each end take that end's color. [Map Options](#map-options) can set
+another area or leave out more or fewer states. The range is measured when you
+pick a map and again each month, and the button's tooltip gives it.
+
+A map with a meaningful middle keeps that middle at the same color, and each
+side's colors run to the world's extreme on that side:
+
+- For Fertility the middle is replacement, and for Sex Balance even numbers.
+- For Natural Change, Net Migration, Population Growth, Refugees, SoL vs Wealth,
+  SoL vs Expected, Infrastructure and Radicals/Loyalists it is zero.
+- For the comfort maps it is no penalty, for the change maps no change, and for
+  Dynastic Wealth a score of 50.
+
+Where every state is on one side, the colors run over the states there, with the
+middle's color at the state nearest it. A few maps keep a fixed scale instead,
+such as Agent Networks (0 to 100), Extreme Heat and Resistance. City Rank colors
+by rank.
+
+Some maps start gray. The two comfort maps, Crowding Penalty and Tourism Appeal
+are gray for a game's first month. Standard of Living, Wealth, SoL vs Wealth,
+Discrimination and the class maps wait for a state's first yearly count, and
+Population Growth for its second. Leading Cause, Birth Rate, Death Rate, Natural
+Change, Net Migration and War Dead need a state's first full census year.
+
+### Maps of people and living conditions
+
+Population Density counts people per km² of land; where countries split a state
+region, each part takes the region's land in proportion to its provinces.
+Population Growth counts land changing hands as well as births, deaths and
+migration. Crowding Penalty is the cut
+[Migration Crowding](08-states.md#migration-crowding) makes. City Rank shows the
+ranking that tourism's Cities bonus reads: the 20 largest cities run from amber
+to crimson, the rest are blue and pale as the rank falls. Refugees, under the
+Full census, shows where people fled abroad last year in rust and where they were
+taken in in blue.
+
+Standard of Living and Wealth are each state's averages at the yearly count. SoL
+vs Wealth is the first less the second: what a place adds to its people's living
+standards, or takes from them, beyond what they can afford, from pollution, health
+institutions, laws, rulers, principles and events. It is small at the start and
+grows through the game. SoL vs Expected compares the standard of living with the
+one people expect, the gap that turns them radical, and Below Expected SoL is the
+share of a state's people on the wrong side of it.
+
+Leading Cause colors a state by what killed most of its people, in the colors of
+the Causes of Death chart. The color is full where that cause took 90% of the
+deaths and pales as its share falls toward 30%. Stripes in a second cause's color
+mark a state where that cause took at least half as many deaths as the leader.
+
+The Skills maps show each state's level in one of the census's six skills, to
+compare states for a university or a skilled industry. A class map colors each
+state by how many of the class live there, a doubling at a time, in the color the
+state panel's pop chart gives that pop type. Set Map Options' Classes row to Share
+and it colors the class's share of the state's people instead; the hover gives
+both. The classes are counted once a year.
+
+### Economic maps
+
+Unemployment is the share of a state's workforce without work, and Vacant Jobs
+the jobs open in its buildings, subsistence farms aside. Infrastructure is what a
+state has less what it uses: below the middle it is short and loses market access.
+Market Access is crimson where a state falls short of full access, because it uses
+more infrastructure than it has or is cut off from its market's capital. Trade
+Capacity is what a state's own Trade Center can carry. Investment is what a
+state's owners pay into the Investment Pool each week, an estimate from the profit
+of its financial districts, manor houses and company headquarters.
+
+Ownership colors a state by who holds most of its buildings, private owners gold,
+their own workers green and the state red, paler where the lead is narrow. Company
+HQs colors each state that holds a company's headquarters by their weekly profit
+and sets a loss apart, red in the map's own colors; gold stripes mark a company's
+regional headquarters.
+
+Power Grids colors each grid, bordering grids apart, with its hub striped white
+and a station on no grid gray. Grid Flows colors each state with a station by what
+the station does this month: blue where it sends power to its grid, orange where
+it receives it, pale where it is on a grid but moves nothing, and gray where it is
+on no grid. Its hover gives the flow, or why the station moves nothing.
+
+Three maps show while Private Actors is on:
+
+- Concessions colors your firms' concessions abroad, foreign firms' concessions
+  in your states and other countries' elsewhere, each in its own color.
+- Firm Holdings shows one firm's holdings: its headquarters and seat crimson, its
+  concessions blue, laboratories teal, company towns ochre, foundations violet and
+  regional headquarters gold. A holding is paler the weaker it is, and stripes mark
+  a state with two kinds. The map button on a firm's page in the Private Actors
+  window chooses the firm; the Map Room's own button is grayed until then.
+- Leading Firms colors each of your states by the firm with the most holdings
+  there. The six firms leading the most states each have a color, and any other
+  firm is gray-brown.
+
+### Political maps
+
+Radicals/Loyalists is the loyalists' share of the people less the radicals', and
+Discrimination the share short of Full Acceptance, counted once a year. Cultural
+Distance, while Cultural Friction is on, is the share of a state's people of no
+primary culture, each counted by how far their culture stands from the primary
+ones. Colonies colors each colony by its empire's colonial stability.
+
+Elections colors each of your states by its leading party, paler where the race is
+close, and its hover gives each party's share. During a campaign it is a forecast
+that changes month by month, and afterwards it keeps the result until the next
+one. The shares are estimates from each state's people and your voting laws, so
+expect them to differ a little from the national result in the politics panel,
+whose Election heading has a button for the map. Leading Parties colors every
+country by the party with the most clout.
+
+Organizations shows one international organization: its members green, subjects
+that came in with a member pale green, and the country it acts against red. Amber
+stripes mark a country it is voting to admit, expel or act against. The map button
+on an organization's page chooses it.
+
+These maps show while Private Actors is on:
+
+- Regional Blocs colors each of your states by its
+  [regional bloc](03-economy.md#regional-blocs), its anchor striped white.
+- Bloc Status colors a bloc's states by what the bloc has won or done:
+  Non-Compliance, a Revenue Clawback, a fiscal compact, Fiscal Autonomy or a
+  Special Economic Zone, with a second striped.
+- Regional Diversity colors each state by what sets it most apart from the rest of
+  its country (farming, industry, town work, slaves, other cultures or other
+  faiths), fuller the more it diverges.
+- Locals colors a state where an organization keeps a local, the Union red and a
+  Reform league teal, by the stronger, paler the weaker it is.
+- Locals by Stage colors the same states by the furthest stage among the
+  organizations there: Moderate slate, Militant yellow, Underground orange and
+  Armed red.
+- Illicit Activity colors each state a criminal network works by the strength of
+  its rackets, striped orange where a task force has located it. It never shows
+  the officials a network has bought.
+
+### Military and nuclear maps
+
+Armed Forces counts each state's Soldiers and Officers, and Fighting-Age Men its
+men aged 20 to 39, the pool conscription draws on. War Dead shows a state's deaths
+to war and devastation in the last census year. The census shares a country's war
+dead out by where its soldiers live, so the map shows where the dead came from,
+not where they fell.
+
+Resistance colors each occupied state by its Resistance, striped where foreign
+arms have reached it. Rebellions colors each rebel state by its Ground Held, and
+Garrisons each state that needs one by how much of it stands. Bomber Range colors
+each state by how much of its damage a raid by your bombers would do there. Agent
+Networks shades each country by your network in it.
+
+Nuclear Weapons shows the nuclear powers as the world sees them, the countries
+that host your weapons or shelter under your umbrella, and, while the world
+believes you armed, those whose independence you guarantee.
+
+Nuclear Reach shows where your weapons can strike, by what carries them there:
+
+| Color | What reaches it |
+|---|---|
+| Blue | Your own states |
+| Orange | Your bombers: the state is next to you, lies in a strategic region where you hold a state, or is next to or shares a region with a subject or a host of your weapons |
+| Green | Only your missile submarines, on a coast |
+| Pink | Only your ICBMs |
+| Pale | Nothing you have |
+
+Green stripes mark a coast both your bombers and your submarines reach. The hover
+says why your bombers reach a state, or what would reach a pale one. Before your
+first warhead the orange shows where your bombers would fly. Your bombers' reach is
+worked out when you pick the map and each month after, and a war that brings a
+country into reach shows at once.
+
+### Climate and land maps
+
+The two comfort maps show what a state's
+[Local Climate](08-states.md#local-climate) does to its migration attraction: Base
+Comfort before any technology eases it, Current Comfort after its owner's, in the
+same colors so you can compare them. Building Harshness and Farming Harshness show
+what the climate costs construction and infrastructure, and farm output. Extreme
+Heat shows the points of heat warming has brought, on a fixed scale so early
+warming reads as mild.
+
+Farming Change and Comfort Change show what the climate's change since 1836 has
+done, green a gain and red a cost: farm output from frost and heat, with the
+owner's Climate Dislocation cut on top, and the comfort that draws or repels
+migrants, before any technology.
+
+Emissions colors a state by its share of the world's emissions last year. Pollution
+is the state region's, 0 to 255, so every state of a region shares it; it drives
+the Pollution Impact the state panel shows. Tourism Appeal is a state's Base
+Appeal.
+
+### Map Options
+
+Map Options, below the groups, changes where the Map Room draws its maps, how a
+map of figures measures its range, the scale and colors it uses, and whether the
+class maps count people or shares. Its header names whatever is off its default,
+and a map's tooltip says which options are in force.
+
+| Option | Settings | What it does |
+|---|---|---|
+| Area | World, Continent, Market, Power Bloc, Country | Limits every map to one continent, your market, your power bloc or your own country. States outside turn slate and show no figure, and a map of figures runs its colors over the states inside. |
+| Outliers | Trim 4 Each End, Keep All, Trim 5% | Sets how many states each end of a range leaves out: four, none, or 5% of the states with a figure. |
+| Scale | Map Default, Linear, Logarithmic, Ranked | Sets how the colors run between the range's ends: on the curve drawn for the map, straight, by doublings, or by each state's place in line. |
+| Color | Map Default, Colorblind-Safe, Grayscale | Sets the colors a map of figures is painted in: the map's own, a ramp that stays readable with color blindness, or grays. |
+| Classes | Count, Share | Sets whether a class's button picks its people or its share of the state's people. A class map on the page changes at once; on any other map the buttons are grayed. |
+
+Limit GDP per Capita to Europe and its colors run over Europe's states alone, so
+you see how they differ where the world map shows them all as rich. Continent
+starts on the one your capital stands in, and each continent's tooltip lists its
+strategic regions: the Middle East and Siberia count as Asia, Mexico and the
+Caribbean as North America. Market, Power Bloc and Country follow your country, a
+month behind at most; if you leave your bloc, the area goes back to the world. In
+an area smaller than the world, Trim 4 Each End leaves out at most a tenth of the
+area's states at each end.
+
+Outliers, Scale and Color do nothing to a map of categories or on a fixed scale,
+such as Leading Cause or City Rank, and their buttons are grayed there. The options
+apply to the Map Room only: a system's own journal entry draws its map over the
+whole world, in its own colors, whatever you set here.
+
+#### Map scales
+
+Map Default leaves each map on the curve drawn for its figure: straight for some,
+most of the color for the common figures on others, a doubling at a time for money
+and head counts. Linear runs the colors straight instead. Logarithmic gives each
+doubling the same share of the color, so low figures spread apart. Ranked colors
+each state by its place in line, lowest to highest, with states that share a figure
+sharing a place, so no outlier matters and the Outliers buttons are grayed.
+
+On a map with a meaningful middle, Logarithmic and Ranked work outward from the
+middle on each side, and the middle keeps its color. A Ranked map takes its places
+when it is measured, so it can be a month old.
+
+#### Map colors
+
+Colorblind-Safe paints every map of figures from one ramp, pale yellow at the low
+end to brown at the high, which stays readable with red-green or blue-yellow color
+blindness. A map with a meaningful middle runs orange below it and purple above,
+near white at it. A state its map sets apart below its scale, such as a company
+headquarters at a loss, is blue.
+
+Grayscale runs light gray at the low end to dark gray at the high, with a
+meaningful middle at the middle gray. A state with no figure, with none, or off the
+scale is striped, since a gray of its own would read as a figure. Company HQs' gold
+stripes are not drawn.
+
+### Map buttons
+
+A system's tab has a map button left of the "?" that opens the Map Room on its map:
+
+| Tab | Map it opens |
+|---|---|
+| Global Warming | Extreme Heat |
+| Nuclear Weapons | Nuclear Weapons |
+| Air War | Bomber Range |
+| Covert Warfare | Agent Networks |
+| United Nations | United Nations |
+| Cultural Hegemony | Political Models |
+| Seabed | Ocean Basins |
+| Grand Monuments | Grandeur |
+| Colonial Empire | Colonies |
+| Power Grids | Power Grids |
+
+The Demographics tab's opens Life Expectancy, with the census's other maps a click
+away. Its Net Migration figure has a button to Refugees, and each skill one to its
+own map. The Local Climate tile on the state panel opens Farming
+Harshness. Banking's button opens its journal entry instead, which colors every
+country by the phase of its banking cycle.
+
+Every system in the table but the Seabed and Power Grids also draws a map in its own
+journal entry while its page is open (Emissions, for Global Warming). The journal
+page covers part of the map, so the crossed-out eye at its top left fades it until
+you click it again or close the page. The faded page still takes your clicks.
 
 ## Reporting problems
 

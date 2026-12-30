@@ -155,16 +155,18 @@ groups](06-politics.md#new-laws-in-base-game-law-groups).
 
 ## Culture merge list
 
-The 41 merges from [Culture merges](08-states.md#culture-merges). Tier is the
-tier a merge starts on; a culture marked with another tier joins on that
-tier's conditions. A merge marked existing folds its constituent cultures into a
-culture the game already has. A culture in the last column doesn't join while
-any country has that
-journal entry open, except that Afro-American in American joins once the start
-has waited its 20 years. A core culture's wait also
-holds the merge's start, for at most 20 years. The last column also gives each
-merge's own condition: a nation formed counts for good once you have formed it;
-a law or literacy must keep holding, or the merge pauses.
+The 54 merges from [Culture merges](08-states.md#culture-merges). Tier is the
+tier a merge starts on; a culture marked with another tier joins on that tier's
+conditions. A merge marked existing folds its constituent cultures into a
+culture the game already has. Every tier 3 merge needs the Cross-Family Culture
+Merges rule.
+
+A culture in the last column doesn't join while any country has that journal
+entry open, except that Afro-American in American joins once the start has
+waited its 20 years. A core culture's wait also holds the merge's start, for at
+most 20 years. The last column also gives each merge's own condition: a nation
+formed counts for good once you have formed it; a law or literacy must keep
+holding, or the merge pauses.
 
 | Merge | Core cultures | Optional cultures | Tier | Waits and requirements |
 |---|---|---|---|---|
@@ -206,7 +208,7 @@ a law or literacy must keep holding, or the merge pauses.
 | Belgian | Flemish, Wallonian | none | 3 | The Cross-Family Culture Merges rule. Shares Flemish with Dutch and Wallonian with French: whichever runs first takes it |
 | Swiss | Alemannic, Franco-Provençal | none | 3 | The Cross-Family Culture Merges rule. Shares Alemannic with German: whichever runs first takes it |
 | South African | Zulu (tier 2; Greater Nguni once that merge is complete), Sotho (tier 1), Tswana (tier 1), Boer | Xhosa (tier 1), Nguni (tier 1), Griqua (tier 1b), Khoisan | 3 | The Cross-Family Culture Merges rule |
-| Indic | Hindustani, Bihari (tier 1), Marathi, Gujarati (tier 1b), Rajput (tier 1b), Oriya (tier 1) | Bengali (tier 1), Panjabi, Sindhi, Assamese, Kashmiri, Kho, Nepali, Pahari, Sinhala (tier 1b), Deccani (tier 1b), Pathan (tier 1b) | 2 | The Hindustani merge complete |
+| Indic | Hindustani, Bihari (tier 1), Marathi, Gujarati (tier 1b), Rajput (tier 1b), Oria (tier 1) | Bengali (tier 1), Punjabi, Sindi, Assamese, Kashmiri, Chitrali, Nepali, Pahari, Sinhala (tier 1b), Deccani (tier 1b), Pathan (tier 1b) | 2 | The Hindustani merge complete |
 | Latin American | none: starts on a share (see [Culture merges](08-states.md#starting-a-culture-merge)) | Mexican, Central American, Caribeño, Colombian, Venezuelan, Ecuadorian, North Andean, South Andean, Peruvian, Bolivian, Chilean, Platinean, Argentine, Uruguayan, Paraguayan, Brazilian, Nordestino, Paulista, Amazonic, Sulista, and the Platine, Andean and Gran Colombian cultures | 2 | Half the roster's homeland pops qualifying, a quarter of the Spanish and of the Portuguese speakers' |
 | Pan-Bantu | none: starts on a share | Bakongo, Luba, Lunda, Mongo, Equatorial Bantu, Fluvial Bantu, Swahili, Nyamwezi, Sukuma, Baganda, Kikuyu, Ruanda, Rundi, Lacustrine Bantu, Chewa, Lomwe, Makua, Yao, Nguni, Zulu, Xhosa, Sotho, Tswana, Shona, Sena, Tonga, Herero, Ovimbundu, Kavango Bantu, Tiv, Fang, and the East African and Greater Nguni cultures | 2 | Half the roster's homeland pops qualifying, a quarter of each of the four Bantu heritages'. Shares its cultures with South African: whichever runs first takes them |
 | European | none: starts on a share | French, Occitan, Franco-Provençal, Wallonian, Catalan, Spanish, Portuguese, Galician, Aragonese, Asturleonese, Iberian, North Italian, South Italian, Corsican, Romanian, North German, South German, Eastern German, Alemannic, Dutch, Flemish, English, Scottish, Danish, Swedish, Norwegian, Icelandic, Ashkenazi, Russian, Ukrainian, Byelorussian, Polish, Czech, Slovak, Sorb, Serbian, Croatian, Bosniak, Slovene, Bulgarian, Finnish, Karelian, Estonian, Hungarian, Szekler, Sámi, Mari, Mordvin, Udmurt, Irish, Welsh, Gael, Breton, Latvian, Lithuanian, Georgian, Armenian, Ossetian, Dagestani, Chechen, Abkhazian, Circassian, Albanian, Greek, Maltese, Basque, Chuvash, and the German, Italian, Latin, Scandinavian, East Slavic, Czechoslovak, Yugoslav, Pan-Slavic, Anglophone, Belgian and Swiss cultures | 3 | Half the roster's homeland pops qualifying, a quarter of the Romance, Germanic and Slavic speakers'. Shares cultures with Middle Eastern (Armenian) and Pan-American: whichever runs first takes them |
