@@ -36,18 +36,18 @@ counts: the planes are pulled back (owner). Bases have no size limit.
 
 | Goods a week for each wing | Aeroplanes | Ammunition | Radios | Oil |
 |---|---|---|---|---|
-| Forming | 40 | 10 | 10 | 10 |
+| Forming | 40 | 10 | 8 | 10 |
 | Standing by | 10 | 2 | 2 | 4 |
-| Raiding | 15 | 27 | 2 | 29 |
+| Raiding | 15 | 27 | 3 | 29 |
 
-The aeroplanes are propeller aircraft's; later ones buy more (§ What a Wing Costs). The methods list the standing figures, and `te_aw_refresh_bases` turns each good up or down with a `goods_input_*_mult`
+The figures are propeller aircraft's; later ones buy more, and electronic components too (§ What a Wing Costs). The methods list the standing figures, and `te_aw_refresh_bases` turns each good up or down with a `goods_input_*_mult`
 modifier for the country's mix of wings (`te_aw_bill_*`).
 
 A level employs 1,000: the 300 who fly (200 soldiers, 100 officers) and 700 ground crew, 600 machinists and 100
 engineers, then 400 and 300 from jets and 200 and 500 from stealth aircraft.
 
 **Crews** are one method for each step of `te_aw_tech_target`, listing the step's bonus (`state_te_aw_aircraft_add`, for show)
-and its aeroplanes: 10, then 29, 54, 91, 235 and 422. They are no choice (owner, 2026-12-29: a cheaper crew could be picked again
+and its goods (§ What a Wing Costs). They are no choice (owner, 2026-12-29: a cheaper crew could be picked again
 each month). Each is unlocked by itself alone, so the panel offers only the one in place, and `te_aw_set_crews` moves the
 bases each month, up with a technology or down where a new owner lacks it.
  The oil method's emissions line counts the oil of standing by, not of raids.
@@ -59,30 +59,43 @@ averaged over the bases. The AI keeps the cheapest.
 ## What a Wing Costs
 
 A large air force was cheap beside a modest army (owner, 2026-12-30): an average battalion's goods rise about 70 times
-over the technology tree, and a wing's only doubled. So each step's aeroplanes follow the army. Money a week at base
+over the technology tree, and a wing's only doubled. So each step's goods follow the army. Money a week at base
 prices, oil and Specialized doctrine; the average battalion is half infantry, a quarter artillery and a quarter tanks, the
 newest of each at that step:
 
 | Aircraft | Average battalion | Battalion of army aircraft | Wing standing by | Wing raiding | A new wing, in all |
 |---|---|---|---|---|---|
-| Propeller | £450 | £7,400 | £2,020 | £5,070 | £105,000 |
-| Jet | £1,260 | £13,800 | £5,060 | £9,630 | £263,000 |
-| Supersonic | £3,900 | £13,800 | £9,060 | £15,630 | £471,000 |
-| Stealth | £5,660 | £29,000 | £14,980 | £24,510 | £779,000 |
-| Aerospace | £17,000 | £77,600 | £38,020 | £59,070 | £1,977,000 |
-| Orbital | £33,000 | £137,600 | £67,940 | £103,950 | £3,533,000 |
+| Propeller | £450 | £7,400 | £2,020 | £5,150 | £103,000 |
+| Jet | £1,260 | £13,800 | £5,060 | £9,710 | £261,000 |
+| Supersonic | £3,900 | £13,800 | £9,060 | £15,710 | £469,000 |
+| Stealth | £5,660 | £29,000 | £14,980 | £24,590 | £777,000 |
+| Aerospace | £17,000 | £77,600 | £38,020 | £59,150 | £1,975,000 |
+| Orbital | £33,000 | £137,600 | £67,940 | £104,030 | £3,531,000 |
 
 A wing standing by is so worth two to five average battalions, and half a battalion of the army's own aircraft from
-stealth on. Before, it was £1,060 to £2,340. A forming wing buys four times the aeroplanes of a standing one, a raiding
-one half as many again. The figures come from `te_aw_wing_price`, `te_aw_raid_price` and `te_aw_cost_week`, which
+stealth on. Before, it was £1,060 to £2,340. A forming wing buys four times the kit of a standing one, a raiding
+one half as much again. The figures come from `te_aw_wing_price`, `te_aw_raid_price` and `te_aw_cost_week`, which
 `test_air_war.py` holds to this table.
+
+The cost is split over three goods, as the army's own aircraft split theirs. All in aeroplanes, it would have emptied the
+market: in the 2026 start, on paper, 131 wings would have asked for 11,900 aeroplanes a week of the 17,000 the world makes,
+nearly all of which other buildings buy already. A wing standing by buys:
+
+| Aircraft | Aeroplanes | Radios | Electronic components |
+|---|---|---|---|
+| Propeller | 10 | 2 | 0 |
+| Jet | 14 | 20 | 12 |
+| Supersonic | 18 | 44 | 30 |
+| Stealth | 20 | 84 | 60 |
+| Aerospace | 35 | 222 | 180 |
+| Orbital | 50 | 400 | 346 |
 
 ## Effectiveness
 
 `te_aw_effectiveness` is 1 + `country_te_aw_effectiveness_mult`, and every rule counts wings times it: at +100%, 10 wings
 do as 20 and lose the same share. Anything can add to the modifier. Technology gives +50% (Jet Engine Technology), +75%
 (Supersonic Aircraft), +150% (Stealth Technology), +250% (Space Militarization) or +400% (Orbital Weapon Platforms), each
-replacing the last, climbing over two years (`te_aw_rearm`). Wings then buy more aeroplanes (`te_aw_plane_goods`). Military
+replacing the last, climbing over two years (`te_aw_rearm`). Wings then buy more goods (`te_aw_kit`). Military
 Bases get the technology bonus at the same pace.
 
 ## Doctrine and Roles

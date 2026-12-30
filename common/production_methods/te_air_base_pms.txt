@@ -9,8 +9,9 @@
 # modifiers that need a line to work on. A raid's advanced materials or antimatter
 # are a line too, which the pulse turns off while nothing raids.
 #
-# One crew for each step of te_aw_tech_target. Its aeroplanes are the step's in
-# te_aw_plane_goods_full; te_aw_bill_aeroplanes takes off what wings
+# One crew for each step of te_aw_tech_target. Its aeroplanes, radios and electronic
+# components are worth the step's te_aw_kit_full, split so that air forces don't empty
+# the market for aeroplanes; te_aw_bill_aeroplanes takes off what wings
 # still rearming don't buy yet. state_te_aw_aircraft_add shows the bonus, and the
 # wings get it from te_aw_rearm: test_air_war.py holds the two together.
 #
@@ -49,7 +50,7 @@ pm_air_base = {
 	}
 }
 
-pm_air_base_jets = {
+pm_air_base_jets = { # REVIEWED 2026-12-30 (good_unlock_order): script sets this crew only from Jet Engine Technology on, the same era as electronic components
 	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
 	is_hidden_when_unavailable = yes
 
@@ -59,9 +60,10 @@ pm_air_base_jets = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 29
+			goods_input_aeroplanes_add = 14
 			goods_input_ammunition_add = 2
-			goods_input_radios_add = 2
+			goods_input_radios_add = 20
+			goods_input_electronic_components_add = 12
 		}
 		level_scaled = {
 			building_employment_soldiers_add = 200
@@ -81,7 +83,7 @@ pm_air_base_jets = {
 	}
 }
 
-pm_air_base_supersonic = {
+pm_air_base_supersonic = { # REVIEWED 2026-12-30 (good_unlock_order): script sets this crew only from Jet Engine Technology on, the same era as electronic components
 	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
 	is_hidden_when_unavailable = yes
 
@@ -91,9 +93,10 @@ pm_air_base_supersonic = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 54
+			goods_input_aeroplanes_add = 18
 			goods_input_ammunition_add = 2
-			goods_input_radios_add = 2
+			goods_input_radios_add = 44
+			goods_input_electronic_components_add = 30
 		}
 		level_scaled = {
 			building_employment_soldiers_add = 200
@@ -113,7 +116,7 @@ pm_air_base_supersonic = {
 	}
 }
 
-pm_air_base_stealth = {
+pm_air_base_stealth = { # REVIEWED 2026-12-30 (good_unlock_order): script sets this crew only from Jet Engine Technology on, the same era as electronic components
 	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
 	is_hidden_when_unavailable = yes
 
@@ -123,9 +126,10 @@ pm_air_base_stealth = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 91
+			goods_input_aeroplanes_add = 20
 			goods_input_ammunition_add = 2
-			goods_input_radios_add = 2
+			goods_input_radios_add = 84
+			goods_input_electronic_components_add = 60
 		}
 		level_scaled = {
 			building_employment_soldiers_add = 200
@@ -145,7 +149,7 @@ pm_air_base_stealth = {
 	}
 }
 
-pm_air_base_aerospace = {
+pm_air_base_aerospace = { # REVIEWED 2026-12-30 (good_unlock_order): script sets this crew only from Jet Engine Technology on, the same era as electronic components
 	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
 	is_hidden_when_unavailable = yes
 
@@ -155,9 +159,10 @@ pm_air_base_aerospace = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 235
+			goods_input_aeroplanes_add = 35
 			goods_input_ammunition_add = 2
-			goods_input_radios_add = 2
+			goods_input_radios_add = 222
+			goods_input_electronic_components_add = 180
 		}
 		level_scaled = {
 			building_employment_soldiers_add = 200
@@ -177,7 +182,7 @@ pm_air_base_aerospace = {
 	}
 }
 
-pm_air_base_orbital = {
+pm_air_base_orbital = { # REVIEWED 2026-12-30 (good_unlock_order): script sets this crew only from Jet Engine Technology on, the same era as electronic components
 	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
 	is_hidden_when_unavailable = yes
 
@@ -187,9 +192,10 @@ pm_air_base_orbital = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 422
+			goods_input_aeroplanes_add = 50
 			goods_input_ammunition_add = 2
-			goods_input_radios_add = 2
+			goods_input_radios_add = 400
+			goods_input_electronic_components_add = 346
 		}
 		level_scaled = {
 			building_employment_soldiers_add = 200
