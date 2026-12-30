@@ -7,7 +7,7 @@ Design: `docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.
 ## How to run
 
 - **Deploy** per `docs/guides/git_workflow.md`, "Play-testing unmerged work". Check the playset has no Workshop copy of the mod.
-- **The rule.** `assimilation_cultures_rule`: Unrestricted (the default), Hybrid Cultures or None. It can be changed mid-game from the screen that changes country.
+- **The rule.** `assimilation_cultures_rule`: Hybrid Cultures (the default), Unrestricted or None. It can be changed mid-game from the screen that changes country.
 - **A new game** for Hybrid Cultures: a game begun before the hybrid cultures were added has no object for them and plays as Unrestricted whatever the rule says.
 - **Where to look.** The pass runs once a year for each country, on that country's own yearly pulse, in incorporated states. The United States (Yankee and Dixie, with African-heritage pops), Brazil, and any colonial power with an incorporated colony show it within a few years. Paraguay (Platinean and Guarani primary cultures) is the two-heritage case.
 - **Logs.** Read `debug.log`, not `error.log`, and grep it for `TE_SELF_CHECK`. `debug.log` rolls over at 512 KB: copy the lines out as they appear.
