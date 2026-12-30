@@ -13695,7 +13695,7 @@
  te_io_open_tt:0 "#header $te_io_title$#!\nThe world's organizations for defense, trade, consultation and standards: join, vote, or found one."
  te_io_our_all:0 "[GetPlayer.GetCustom('te_io_our_chbase_t')][GetPlayer.GetCustom('te_io_our_chstate_t')][GetPlayer.GetCustom('te_io_our_chschool_t')][GetPlayer.GetCustom('te_io_our_chlead_t')][GetPlayer.GetCustom('te_io_our_chrome_t')][GetPlayer.GetCustom('te_io_our_chblame_t')][GetPlayer.GetCustom('te_io_our_chad_t')][GetPlayer.GetCustom('te_io_our_chgift_t')][GetPlayer.GetCustom('te_io_our_chpact_t')]"
  te_io_our_chad:0 "\n• The Church has condemned us: [GetPlayer.MakeScope.ScriptValue('te_io_why_chad')|+0]"
- te_io_our_chbase:0 "\n• Where a country of our faith starts: [GetPlayer.MakeScope.ScriptValue('te_io_why_chbase')|+0]"
+ te_io_our_chbase:0 "\n• Where our faith starts: [GetPlayer.MakeScope.ScriptValue('te_io_why_chbase')|+0]"
  te_io_our_chblame:0 "\n• What Rome holds against us, fading by 3 a year: [GetPlayer.MakeScope.ScriptValue('te_io_why_chblame')|+0]"
  te_io_our_chgift:0 "\n• We support the missions: [GetPlayer.MakeScope.ScriptValue('te_io_why_chgift')|+0]"
  te_io_our_chlead:0 "\n• The pope rules us, or our relations with the pope's country: [GetPlayer.MakeScope.ScriptValue('te_io_why_chlead')|+0]"
