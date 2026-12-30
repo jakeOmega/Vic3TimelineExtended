@@ -58040,8 +58040,8 @@
   "ko": "#b 긴축#!\\n회사의 목표가 생존이므로, 없이도 버틸 수 있는 것에는 돈을 내지 않습니다. 분기마다 언론사, 재단, 연구소, 가장 약한 [Concept('concept_te_pa_concession','이권')] 순서로 보유 자산 하나를 버립니다. 각 보유 자산은 비용이 끊긴 동안 고유한 속도로 쇠퇴합니다. 생존이 더는 목표가 아니거나 구호 배급이 허용하면 회사는 다시 비용을 냅니다."
  },
  "te_pa_det_rights_pledge": {
-  "en": "The government's pledge: a legal basis in [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] for [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] within #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! months[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reach')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]",
-  "ko": "정부의 공약: #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#!개월 이내에 [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName](을)를 위한 [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName]의 법적 근거 확보[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','파급력')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]"
+  "en": "The government's pledge: a legal basis in [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] for [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] by #v [ScriptContainer.GetCustom('te_pa_r_rp_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_rp_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! months left)[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reach')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]",
+  "ko": "정부의 공약: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_rp_due_y')|0]년 [ScriptContainer.GetCustom('te_pa_r_rp_due_month')]#!까지(#v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#!개월 남음) [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName](을)를 위한 [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName]의 법적 근거 확보[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','파급력')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]"
  },
  "te_pa_det_score_head": {
   "en": "Score",
@@ -64444,8 +64444,8 @@
   "ko": "우리가 대응하지 않은, 조직의 민간인 공격에 대한 책임이 우리에게 있다고 여겨집니다."
  },
  "te_pa_org_pl_page": {
-  "en": "Pledged: [ScriptContainer.GetCustom('te_pa_od_law_rpl')] in force within #v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! months",
-  "ko": "공약: #v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#!개월 안에 [ScriptContainer.GetCustom('te_pa_od_law_rpl')] 시행"
+  "en": "Pledged: [ScriptContainer.GetCustom('te_pa_od_law_rpl')] in force by #v [ScriptContainer.GetCustom('te_pa_r_opl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_opl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! months left)",
+  "ko": "공약: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_opl_due_y')|0]년 [ScriptContainer.GetCustom('te_pa_r_opl_due_month')]#!까지(#v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#!개월 남음) [ScriptContainer.GetCustom('te_pa_od_law_rpl')] 시행"
  },
  "te_pa_org_pl_page_tt": {
   "en": "#b The government's pledge#!\\nThe government has pledged that this law will be in force by the deadline. Nothing enacts it: the law must be passed as any other. If the government keeps the pledge, the organization's Favor rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_kept_fv')|0]#!. If the government breaks it, the organization's Favor falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_broke_fv')|0]#! and its Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_broke_griev')|0]#!.",
@@ -65438,6 +65438,30 @@
  "te_pa_pje_demand_tt": {
   "en": "A diplomatic play opens against the country the pledge names. Against the country that holds the concession, the play demands a $corporate_concessions$ article that names the company, at half the usual infamy. Against the home of a rival company that drove the concession out, the play is a humiliation.",
   "ko": "공약에 명시된 국가를 상대로 외교전이 시작됩니다. 이권을 보유한 국가를 상대로는, 외교전에서 통상의 악명 절반으로 회사를 명시한 $corporate_concessions$ 조항을 요구합니다. 이권을 몰아낸 경쟁 기업의 본국을 상대로는 외교전이 굴욕을 요구합니다."
+ },
+ "te_pa_pje_due_line_1": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!",
+  "ko": "\\n\\n기한: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]년 [GetPlayer.GetCustom('te_pa_pje_due_1_month')]#!"
+ },
+ "te_pa_pje_due_line_2": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!",
+  "ko": "\\n\\n기한: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]년 [GetPlayer.GetCustom('te_pa_pje_due_2_month')]#!"
+ },
+ "te_pa_pje_due_line_3": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!",
+  "ko": "\\n\\n기한: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]년 [GetPlayer.GetCustom('te_pa_pje_due_3_month')]#!"
+ },
+ "te_pa_pje_due_line_4": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!",
+  "ko": "\\n\\n기한: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]년 [GetPlayer.GetCustom('te_pa_pje_due_4_month')]#!"
+ },
+ "te_pa_pje_due_line_5": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!",
+  "ko": "\\n\\n기한: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]년 [GetPlayer.GetCustom('te_pa_pje_due_5_month')]#!"
+ },
+ "te_pa_pje_due_line_6": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
+  "ko": "\\n\\n기한: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]년 [GetPlayer.GetCustom('te_pa_pje_due_6_month')]#!"
  },
  "te_pa_pje_ext_once_tt": {
   "en": "No delay has been announced for this pledge yet",
@@ -69900,24 +69924,24 @@
   "ko": "#b 청원#!\\n회사가 정부에 청원했고 답을 기다립니다. 개요 아래의 청원 상자에 요청 내용이 있으며, 플레이어의 탭에서는 그 버튼으로 답합니다."
  },
  "te_pa_row_pledge_law": {
-  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] in force within #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months",
-  "ko": "정부의 공약: #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!개월 이내에 [ScriptContainer.GetCustom('te_pa_row_pl_law')] 시행"
+  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] in force by #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "ko": "정부의 공약: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]년 [ScriptContainer.GetCustom('te_pa_r_pl_due_month')]#!까지(#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!개월 남음) [ScriptContainer.GetCustom('te_pa_row_pl_law')] 시행"
  },
  "te_pa_row_pledge_law_begun": {
   "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] is being enacted, and the firm speeds it at no cost",
   "ko": "정부의 공약: [ScriptContainer.GetCustom('te_pa_row_pl_law')](이)가 제정되는 중이며, 회사가 비용 없이 진행을 앞당김"
  },
  "te_pa_row_pledge_lower": {
-  "en": "The government's pledge: the import tariff on [ScriptContainer.GetCustom('te_pa_row_pl_good')] no higher than [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] for #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! more months",
-  "ko": "정부의 공약: 앞으로 #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!개월 동안 [ScriptContainer.GetCustom('te_pa_row_pl_good')] 수입 관세를 [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] 이하로 유지"
+  "en": "The government's pledge: the import tariff on [ScriptContainer.GetCustom('te_pa_row_pl_good')] no higher than [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] until #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "ko": "정부의 공약: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]년 [ScriptContainer.GetCustom('te_pa_r_pl_due_month')]#!까지(#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!개월 남음) [ScriptContainer.GetCustom('te_pa_row_pl_good')] 수입 관세를 [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] 이하로 유지"
  },
  "te_pa_row_pledge_none": {
   "en": "No pledge from the government",
   "ko": "정부의 공약 없음"
  },
  "te_pa_row_pledge_raise": {
-  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] on imports of [ScriptContainer.GetCustom('te_pa_row_pl_good')] for #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! more months",
-  "ko": "정부의 공약: 앞으로 #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!개월 동안 [ScriptContainer.GetCustom('te_pa_row_pl_good')] 수입에 [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] 적용"
+  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] on imports of [ScriptContainer.GetCustom('te_pa_row_pl_good')] until #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "ko": "정부의 공약: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]년 [ScriptContainer.GetCustom('te_pa_r_pl_due_month')]#!까지(#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!개월 남음) [ScriptContainer.GetCustom('te_pa_row_pl_good')] 수입에 [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] 적용"
  },
  "te_pa_row_pledge_tt": {
   "en": "#b A [Concept('concept_te_pa_pledge','Pledge')]#!\\nThe government took up this firm's [Concept('concept_te_pa_petition','petition')]. A pledged law must be being enacted or in force by the deadline, and while it is enacted the firm speeds it once a year at no cost. A pledged tariff must stay where it was set for five years. A pledge broken counts as a refusal: the firm's [Concept('concept_te_pa_grievance','Grievance')] rises by #v 1#! and it loses #v [ScriptContainer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! [Concept('concept_te_pa_connections','Connections')].",

@@ -432,7 +432,9 @@ class ClickTest(unittest.TestCase):
 
     def test_the_organizations_click_opens_a_page_and_not_the_founding_one(self):
         got = [squeeze(x) for x in own_lines(self.bodies["te_alert_click_organizations"], "onclick")]
+        # te_io_open_sgui fills the window at once: without it, it is empty until the next month.
         self.assertEqual(got, ["[GetVariableSystem.Clear('te_io_page')]",
+                               "[GetScriptedGui('te_io_open_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]",
                                "[GetVariableSystem.Set('te_popup','organizations')]"])
 
     def test_the_space_race_views_are_set_as_the_frames_own_buttons_set_them(self):
