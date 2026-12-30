@@ -23624,16 +23624,16 @@
   "ja": "我が軍の爆撃機を呼び戻す。"
  },
  "te_aw.1.b_tt": {
-  "en": "Our raids stop, and all our aircraft move to $TE_AW_HOME_BUTTON$",
-  "ja": "我が軍の空襲は中止され、すべての航空機が$TE_AW_HOME_BUTTON$に回る"
+  "en": "Our raids stop, and our bombers begin to retrain as interceptors",
+  "ja": "我が軍の空襲は中止され、爆撃機は迎撃機への再訓練を始める"
  },
  "te_aw.1.c": {
   "en": "Ask the people to carry on.",
   "ja": "国民に平静を保つよう求める。"
  },
  "te_aw.1.d": {
-  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. Some of our own aircraft and guns answered, too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
-  "ja": "[SCOPE.sCountry('te_aw_a').GetName]の爆撃機が我が陸軍の頭上を越え、その遥か後方を攻撃しました。我が軍の航空機と高射砲の一部が応戦しましたが、空襲を止めるには遅すぎました。今後も攻撃は続くでしょう。サイレンが鳴ったらどこへ避難すればよいのか、国民は政府に尋ねています。"
+  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. The alarm was given too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
+  "ja": "[SCOPE.sCountry('te_aw_a').GetName]の爆撃機が我が陸軍の頭上を越え、その遥か後方を攻撃しました。警報が出るのが遅く、空襲を止められませんでした。今後も攻撃は続くでしょう。サイレンが鳴ったらどこへ避難すればよいのか、国民は政府に尋ねています。"
  },
  "te_aw.1.f": {
   "en": "The warden's report ran to four pages. It listed the streets that were closed, the wells that were safe, and the school where families could sleep until something better was found. At the bottom, under Remarks, the warden had written that the sirens began after the first bombs fell. Nobody had told the man who worked them that the telephone line ran past the rail yard. A bicycle has been requested, with a boy to ride it, and a second line that goes the long way round.",

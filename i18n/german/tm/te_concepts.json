@@ -4452,8 +4452,16 @@
   "de": "Ein Armeeputsch ist ein [concept_coup], den die Armee aus eigenem Antrieb beginnt. Die Regeln des Grundspiels bestimmen, wer ihn beginnen kann und wie er verläuft: Ein Befehlshaber braucht eine Loyalität unter 25 und genügend [Concept('concept_coup_strength','Putschstärke')] gegenüber dem [concept_coup_resistance] des Landes.\\n\\nDie Armee hat einen Grund, wenn:\\n• Das Land in den letzten 5 Jahren einen Krieg verloren hat, sofern es keine [Concept('concept_te_new_government','Neue Regierung')] hat\\n• Eine Revolution auf halbem Weg zum Ausbruch ist\\n• Die Armee seit 2 Jahren gegen einen Aufstand kämpft\\n• Das Land zahlungsunfähig ist\\n• Eine ausländische Regimewechsel-Operation im Land voll einsatzfähig ist\\n\\nJeder Grund gibt einem solchen Befehlshaber eine Chance von 5% pro Monat loszuschlagen, höchstens 15%. Nach dem Ende eines Putsches ist ein Land 5 Jahre lang sicher."
  },
  "concept_te_aw_campaign_desc": {
-  "en": "A Bombing Campaign sends a country's aircraft over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach, one for each step of effort. A raid does more damage the more bombers get through, and less to a very populous state. The enemy's aircraft, Radar and Military Bases stop bombers. A Missile Defense System halves the damage in its state.\\n\\nBombers reach a state that borders our side's land, and every state in a [concept_strategic_region] where our side holds land. A raid does 70% of its damage in the other states of a bordering region. States farther away need $jet_engine_technology$.\\n\\nAn $building_air_base$ serves the raids. Aircraft without one fly at half strength. Each month, lost aircraft kill soldiers and officers in the states with a base.\\n\\nDamage repairs itself by 10% a month, or 20% in peace. Better targeting technology makes raids hit harder and kill fewer civilians.",
-  "de": "Eine Bombenkampagne schickt die Flugzeuge eines Landes über die Front, gegen die Staaten eines Feindes, mit dem es im Krieg ist.\\n\\nDie Angriffe werden einmal im Monat geflogen. Sie treffen die wertvollsten Staaten in Reichweite, je einen pro Stufe der Einsatzstärke. Ein Angriff richtet mehr Schaden an, je mehr Bomber durchkommen, und weniger in einem sehr bevölkerungsreichen Staat. Die Flugzeuge des Feindes, Radar und Militärbasen halten Bomber auf. Ein Raketenabwehrsystem halbiert den Schaden in seinem Staat.\\n\\nBomber erreichen einen Staat, der an Land unserer Seite grenzt, und jeden Staat in einer [concept_strategic_region], in der unsere Seite Land hält. In den anderen Staaten einer angrenzenden Region richtet ein Angriff 70% seines Schadens an. Für weiter entfernte Staaten ist die Technologie $jet_engine_technology$ nötig.\\n\\nEin $building_air_base$ versorgt die Angriffe. Flugzeuge ohne ihn fliegen mit halber Stärke. Jeden Monat töten die Flugzeugverluste Soldaten und Offiziere in den Staaten mit einem Stützpunkt.\\n\\nSchäden beheben sich um 10% pro Monat von selbst, im Frieden um 20%. Bessere Zieltechnik lässt Angriffe härter treffen und weniger Zivilisten töten."
+  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A Missile Defense System halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and railways doesn't.",
+  "de": "Eine Bombenkampagne schickt die [concept_te_aw_wing] eines Landes über die Front, gegen die Staaten eines Feindes, mit dem es im Krieg ist.\\n\\nDie Angriffe werden einmal im Monat geflogen. Sie treffen zuerst die wertvollsten Staaten in Reichweite, mit einem Geschwader je Million Menschen dort, und gehen zum nächsten über, bis keine Geschwader mehr übrig sind.\\n\\nAbfangjäger, Militärbasen und Radar halten Bomber auf. Der Schaden eines Staates kann den Anteil der durchkommenden Bomber nicht übersteigen. Ein Raketenabwehrsystem halbiert den Schaden in seinem Staat.\\n\\nBomber starten aus Staaten mit einem $building_air_base$, unseren und denen der Länder, die auf unserer Seite kämpfen. Vollen Schaden richten sie in der [concept_strategic_region] des Stützpunkts an, in Staaten neben dem Staat des Stützpunkts und jenseits eines Meeres davon. In den anderen Staaten einer so erreichten Region richtet ein Angriff 70% seines Schadens an. Für weiter entfernte Staaten ist die Technologie $jet_engine_technology$ nötig, und sie erleiden mehr Schaden durch Geschwader mit späteren Flugzeugen oder Treibstoffen.\\n\\nDas Bombardieren von Städten kostet [concept_infamy]. Das Bombardieren von Industrie und Eisenbahnen nicht."
+ },
+ "concept_te_aw_effectiveness_desc": {
+  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA change of air doctrine lowers it for a year.",
+  "de": "Die Geschwadereffektivität misst, was die [concept_te_aw_wing] eines Landes wert sind. Bei 200% bombardiert ein Geschwader, fängt ab und deckt Staaten wie zwei.\\n\\nDiese Technologien erhöhen sie, wobei jede die vorherige ersetzt: $jet_engine_technology$ um 50%, $supersonic_aircraft$ um 75%, $stealth_technology$ um 150%, $space_militarization$ um 250% und $orbital_weapon_platforms$ um 400%. Die Geschwader rüsten über zwei Jahre um und kaufen mehr Flugzeuge, um die Hälfte des Bonus. Militärbasen erhalten denselben Bonus in der Luftabwehr.\\n\\nEin Wechsel der Luftdoktrin senkt sie für ein Jahr."
+ },
+ "concept_te_aw_wing_desc": {
+  "en": "An Air Wing is a force of aircraft and the people who fly and serve them. Each level of an $building_air_base$ forms one in three months and then keeps it. Aircraft in armies are not part of it.\\n\\nA wing is either a bomber or an interceptor wing. Bombers fly the raids of a [concept_te_aw_campaign], and interceptors meet the enemy's. A neighbor's interceptors help an ally in the same war at half strength.\\n\\nThe wings lost on raids grow with the defense they meet, from 2% to 50% a month. The 300 people who fly a lost wing die with it, and its base forms another.",
+  "de": "Ein Luftgeschwader ist ein Verband von Flugzeugen und den Menschen, die sie fliegen und warten. Jede Stufe eines $building_air_base$ stellt in drei Monaten eines auf und unterhält es dann. Flugzeuge in Armeen gehören nicht dazu.\\n\\nEin Geschwader ist entweder ein Bomber- oder ein Abfangjägergeschwader. Bomber fliegen die Angriffe einer [concept_te_aw_campaign], Abfangjäger stellen sich denen des Feindes entgegen. Die Abfangjäger eines Nachbarn helfen einem Verbündeten im selben Krieg mit halber Stärke.\\n\\nDie auf Angriffen verlorenen Geschwader nehmen mit der Abwehr zu, auf die sie treffen, von 2% bis 50% im Monat. Die 300 Menschen, die ein verlorenes Geschwader fliegen, sterben mit ihm, und sein Stützpunkt stellt ein neues auf."
  },
  "concept_te_backing_army_desc": {
   "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
@@ -14539,6 +14547,42 @@
   "en": "The owners of our robots and AI pay for the work they do, in proportion to our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!.",
   "de": "Die Eigentümer unserer Roboter und KI zahlen für die Arbeit, die diese leisten, im Verhältnis zu unserem Automatisierungsanteil, derzeit #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!."
  },
+ "te_aw_aircraft_modifier_desc": {
+  "en": "Better aircraft make each of our air wings count for more.",
+  "de": "Bessere Flugzeuge lassen jedes unserer Luftgeschwader mehr zählen."
+ },
+ "te_aw_auto": {
+  "en": "Auto: pick the best target",
+  "de": "Auto: das beste Ziel wählen"
+ },
+ "te_aw_buys_advanced_materials_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more advanced materials than wings standing by.",
+  "de": "Geschwader, die aufgestellt werden oder Angriffe fliegen, brauchen mehr Hochentwickelte Materialien als Geschwader in Bereitschaft."
+ },
+ "te_aw_buys_aeroplanes_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more aeroplanes than wings standing by.",
+  "de": "Geschwader, die aufgestellt werden oder Angriffe fliegen, brauchen mehr Flugzeuge als Geschwader in Bereitschaft."
+ },
+ "te_aw_buys_ammunition_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more ammunition than wings standing by.",
+  "de": "Geschwader, die aufgestellt werden oder Angriffe fliegen, brauchen mehr Munition als Geschwader in Bereitschaft."
+ },
+ "te_aw_buys_antimatter_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more antimatter than wings standing by.",
+  "de": "Geschwader, die aufgestellt werden oder Angriffe fliegen, brauchen mehr Antimaterie als Geschwader in Bereitschaft."
+ },
+ "te_aw_buys_electricity_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more electricity than wings standing by.",
+  "de": "Geschwader, die aufgestellt werden oder Angriffe fliegen, brauchen mehr Strom als Geschwader in Bereitschaft."
+ },
+ "te_aw_buys_oil_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more fuel than wings standing by.",
+  "de": "Geschwader, die aufgestellt werden oder Angriffe fliegen, brauchen mehr Treibstoff als Geschwader in Bereitschaft."
+ },
+ "te_aw_buys_radios_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more radios than wings standing by.",
+  "de": "Geschwader, die aufgestellt werden oder Angriffe fliegen, brauchen mehr Radios als Geschwader in Bereitschaft."
+ },
  "te_aw_city_damage_modifier_desc": {
   "en": "Whole streets here have burned, and many families have lost their homes.",
   "de": "Ganze Straßenzüge sind hier ausgebrannt, und viele Familien haben ihr Zuhause verloren."
@@ -14550,6 +14594,10 @@
  "te_aw_rail_damage_modifier_desc": {
   "en": "Bridges and rail yards here have been hit, and trains wait for the line to be mended.",
   "de": "Brücken und Rangierbahnhöfe wurden hier getroffen, und die Züge warten darauf, dass die Strecke repariert wird."
+ },
+ "te_aw_retraining_modifier_desc": {
+  "en": "Our crews are learning a new doctrine, and it will be a year before they fly as well as they did.",
+  "de": "Unsere Besatzungen lernen eine neue Doktrin, und es wird ein Jahr dauern, bis sie wieder so gut fliegen wie zuvor."
  },
  "te_cede_colony": {
   "en": "Cede Colony",
@@ -15359,13 +15407,57 @@
   "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
   "de": "Länder mit einem gemeinsamen Ziel können sich in einer ständigen Organisation daran binden, gleich welchem Block sie angehören. Wählen Sie links eine aus, um ihre Seite zu lesen, oder gründen Sie eine neue."
  },
+ "te_io_ask_vote_against_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote against the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "de": "Ein anderes Mitglied einer internationalen Organisation bitten, gegen den vorliegenden Antrag zu stimmen. Stimmt es zu, stimmt es sofort ab, und wir schulden ihm eine [concept_obligation]."
+ },
+ "te_io_ask_vote_against_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote against the motion",
+  "de": "Wir bitten [TARGET_COUNTRY.GetAltName('AKK')], gegen den Antrag zu stimmen"
+ },
+ "te_io_ask_vote_against_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote against a motion",
+  "de": "Bittet ein anderes Mitglied, gegen einen Antrag zu stimmen"
+ },
+ "te_io_ask_vote_against_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote against a motion",
+  "de": "[COUNTRY.GetAltName('NOM')|U] bittet [TARGET_COUNTRY.GetAltName('AKK')], gegen einen Antrag zu stimmen"
+ },
+ "te_io_ask_vote_for_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote for the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "de": "Ein anderes Mitglied einer internationalen Organisation bitten, für den vorliegenden Antrag zu stimmen. Stimmt es zu, stimmt es sofort ab, und wir schulden ihm eine [concept_obligation]."
+ },
+ "te_io_ask_vote_for_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote for the motion",
+  "de": "Wir bitten [TARGET_COUNTRY.GetAltName('AKK')], für den Antrag zu stimmen"
+ },
+ "te_io_ask_vote_for_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote for a motion",
+  "de": "Bittet ein anderes Mitglied, für einen Antrag zu stimmen"
+ },
+ "te_io_ask_vote_for_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote for a motion",
+  "de": "[COUNTRY.GetAltName('NOM')|U] bittet [TARGET_COUNTRY.GetAltName('AKK')], für einen Antrag zu stimmen"
+ },
  "te_io_forsaken": {
   "en": "Refused a Defense Call",
   "de": "Bündnisruf verweigert"
  },
+ "te_io_gain": {
+  "en": " Strength: [ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%.",
+  "de": " Stärke: [ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%."
+ },
+ "te_io_hold": {
+  "en": "\\nIts founding members stay until [ScriptContainer.GetVariableValue('te_io_hy')|0]. Players may leave sooner.",
+  "de": "\\nIhre Gründungsmitglieder bleiben bis [ScriptContainer.GetVariableValue('te_io_hy')|0]. Spieler dürfen früher austreten."
+ },
  "te_io_none": {
   "en": "There are none yet.",
   "de": "Noch gibt es keine."
+ },
+ "te_io_people": {
+  "en": "$te_io_culture$ Peoples",
+  "de": "Völkern der Kultur $te_io_culture$"
  },
  "te_io_soon": {
   "en": "The first organizations can be founded from next month.",
@@ -15406,6 +15498,10 @@
  "te_jmap_pick_bloc_status_desc": {
   "en": "Color each state of a regional bloc under $te_pa_system_name$ by what its bloc has won or done, in these colors:\\n• Non-Compliance: crimson\\n• A Revenue Clawback: violet\\n• A fiscal compact: amber\\n• Fiscal Autonomy: gold\\n• A Special Economic Zone: teal\\n• A member with none of these: pale blue\\nStripes in a second status's color mark a state with two. A state in no bloc is pale.",
   "de": "Färbt jeden Staat eines Regionalblocks unter $te_pa_system_name$ danach, was sein Block gewonnen oder getan hat, in diesen Farben:\\n• Nichtbefolgung: purpur\\n• Eine Einnahmenrückforderung: violett\\n• Ein Fiskalpakt: bernsteinfarben\\n• Finanzautonomie: gold\\n• Eine Sonderwirtschaftszone: türkis\\n• Ein Mitglied ohne eines davon: hellblau\\nStreifen in der Farbe eines zweiten Status kennzeichnen einen Staat mit zwei. Ein Staat ohne Block ist blass."
+ },
+ "te_jmap_pick_bomber_range_desc": {
+  "en": "Color each state by how much of its damage a raid by your bombers would do there, pale to deep orange, on a fixed scale from 0% to 100%. It works in peace too, so you can see what a war would bring into range. Your own states are blue, and a state out of range is pale.\\nBombers fly from states with an $building_air_base$, yours and those of countries fighting beside you. Dark stripes mark those states, and pink stripes mark states damaged by bombing.",
+  "de": "Färbt jeden Staat danach, wie viel seines Schadens ein Angriff Ihrer Bomber dort anrichten würde, von blassem bis tiefem Orange, auf einer festen Skala von 0% bis 100%. Das geht auch im Frieden, sodass Sie sehen können, was ein Krieg in Reichweite brächte. Ihre eigenen Staaten sind blau, ein Staat außer Reichweite ist blass.\\nBomber starten aus Staaten mit einem $building_air_base$, Ihren und denen der Länder, die an Ihrer Seite kämpfen. Dunkle Streifen markieren diese Staaten, rosa Streifen Staaten mit Bombenschäden."
  },
  "te_jmap_pick_building_harshness_desc": {
   "en": "Color each state by how much its [concept_local_climate] slows [concept_construction] and weakens [concept_infrastructure], in percent, after the relief its owner's technologies give: the state panel's Building row. Hard frost and scarce water both count. Worked out once a year.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_lo')|0]%#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_hi')|0]%#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_building_harshness_colors', 'te_jmap_color_in_force_none' )]",

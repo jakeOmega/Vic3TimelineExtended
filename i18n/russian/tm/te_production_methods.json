@@ -168,8 +168,44 @@
   "ru": "Операции, оптимизированные ИИ"
  },
  "pm_air_base": {
-  "en": "Air Base Operations",
-  "ru": "Работа авиабазы"
+  "en": "Propeller Aircraft Crews",
+  "ru": "Экипажи винтовой авиации"
+ },
+ "pm_air_base_aerospace": {
+  "en": "Spaceplane Crews",
+  "ru": "Экипажи космопланов"
+ },
+ "pm_air_base_fuel_antimatter": {
+  "en": "Antimatter Engines",
+  "ru": "Двигатели на антиматерии"
+ },
+ "pm_air_base_fuel_hydrogen": {
+  "en": "Hydrogen Fuel",
+  "ru": "Водородное топливо"
+ },
+ "pm_air_base_fuel_microfusion": {
+  "en": "Microfusion Engines",
+  "ru": "Микротермоядерные двигатели"
+ },
+ "pm_air_base_fuel_oil": {
+  "en": "Aviation Fuel",
+  "ru": "Авиатопливо"
+ },
+ "pm_air_base_jets": {
+  "en": "Jet Aircraft Crews",
+  "ru": "Экипажи реактивной авиации"
+ },
+ "pm_air_base_orbital": {
+  "en": "Orbital Strike Craft Crews",
+  "ru": "Экипажи орбитальных ударных аппаратов"
+ },
+ "pm_air_base_stealth": {
+  "en": "Stealth Aircraft Crews",
+  "ru": "Экипажи малозаметной авиации"
+ },
+ "pm_air_base_supersonic": {
+  "en": "Supersonic Aircraft Crews",
+  "ru": "Экипажи сверхзвуковой авиации"
  },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
@@ -9492,8 +9528,8 @@
   "ru": "Фабрикатор передовых материалов"
  },
  "pmg_base_building_air_base": {
-  "en": "Base",
-  "ru": "База"
+  "en": "Crews",
+  "ru": "Экипажи"
  },
  "pmg_base_building_antimatter_engine": {
   "en": "Antimatter Engine",
@@ -10306,6 +10342,10 @@
  "pmg_franco_belge_raismes_works": {
   "en": "Franco-Belge Raismes Works",
   "ru": "Заводы Франко-Бельж в Реме"
+ },
+ "pmg_fuel_building_air_base": {
+  "en": "Fuel",
+  "ru": "Топливо"
  },
  "pmg_fundicao_ipanema_sorocaba_foundry": {
   "en": "Fundição Ipanema Sorocaba Foundry",

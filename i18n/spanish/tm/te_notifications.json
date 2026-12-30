@@ -3280,12 +3280,20 @@
   "es": "Se llama a los miembros"
  },
  "notification_te_io_msg_carried_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted [GetPlayer.GetCustom('te_io_ev_what')].",
-  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha aprobado en votación [GetPlayer.GetCustom('te_io_ev_what')]."
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha aprobado en votación [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')]."
  },
  "notification_te_io_msg_carried_name": {
   "en": "Motion Carried",
   "es": "Moción aprobada"
+ },
+ "notification_te_io_msg_embargo_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to embargo us. Every member that voted for it takes part.",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha votado embargarnos. Participan todos los miembros que votaron a favor."
+ },
+ "notification_te_io_msg_embargo_name": {
+  "en": "Embargoed by an Organization",
+  "es": "Embargados por una organización"
  },
  "notification_te_io_msg_ended_desc": {
   "en": "We are the last member of the [GetPlayer.GetCustom('te_io_ev_name')], and it is no more.",
@@ -3304,8 +3312,8 @@
   "es": "Expulsados por agresión"
  },
  "notification_te_io_msg_failed_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')].",
-  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha rechazado en votación [GetPlayer.GetCustom('te_io_ev_what')]."
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha rechazado en votación [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')]."
  },
  "notification_te_io_msg_failed_name": {
   "en": "Motion Defeated",
@@ -3318,6 +3326,22 @@
  "notification_te_io_msg_founded_name": {
   "en": "Organization Founded",
   "es": "Organización fundada"
+ },
+ "notification_te_io_msg_joined_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken a seat in the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "es": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] ha ocupado un puesto en la organización «[GetPlayer.GetCustom('te_io_ev_name')]»."
+ },
+ "notification_te_io_msg_joined_name": {
+  "en": "New Member",
+  "es": "Nuevo miembro"
+ },
+ "notification_te_io_msg_turned_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for our embargo on a fellow member.",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» nos ha expulsado por nuestro embargo a otro miembro."
+ },
+ "notification_te_io_msg_turned_name": {
+  "en": "Expelled for an Embargo",
+  "es": "Expulsados por un embargo"
  },
  "notification_te_law_replaced_notice_desc": {
   "en": "One of our laws could no longer stand with our other laws or with what we have researched. [SCOPE.sLaw('te_law_sweep_new_law').GetName] has taken its place.",

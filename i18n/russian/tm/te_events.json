@@ -23624,16 +23624,16 @@
   "ru": "Отозвать наши бомбардировщики домой."
  },
  "te_aw.1.b_tt": {
-  "en": "Our raids stop, and all our aircraft move to $TE_AW_HOME_BUTTON$",
-  "ru": "Наши налёты прекращаются, и все наши самолёты переходят в режим «$TE_AW_HOME_BUTTON$»"
+  "en": "Our raids stop, and our bombers begin to retrain as interceptors",
+  "ru": "Наши налёты прекращаются, и наши бомбардировщики начинают переучиваться на перехватчики"
  },
  "te_aw.1.c": {
   "en": "Ask the people to carry on.",
   "ru": "Попросить народ держаться."
  },
  "te_aw.1.d": {
-  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. Some of our own aircraft and guns answered, too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
-  "ru": "Бомбардировщики страны [SCOPE.sCountry('te_aw_a').GetName] прошли над нашими армиями и нанесли удар далеко в тылу. Часть наших самолётов и орудий ответила, но слишком поздно, чтобы остановить налёт. Будут и другие, и люди спрашивают у правительства, куда им идти, когда завоют сирены."
+  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. The alarm was given too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
+  "ru": "Бомбардировщики страны [SCOPE.sCountry('te_aw_a').GetName] прошли над нашими армиями и нанесли удар далеко в тылу. Тревогу объявили слишком поздно, чтобы остановить налёт. Будут и другие, и люди спрашивают у правительства, куда им идти, когда завоют сирены."
  },
  "te_aw.1.f": {
   "en": "The warden's report ran to four pages. It listed the streets that were closed, the wells that were safe, and the school where families could sleep until something better was found. At the bottom, under Remarks, the warden had written that the sirens began after the first bombs fell. Nobody had told the man who worked them that the telephone line ran past the rail yard. A bicycle has been requested, with a boy to ride it, and a second line that goes the long way round.",

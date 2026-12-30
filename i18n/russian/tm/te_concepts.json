@@ -4448,8 +4448,16 @@
   "ru": "Армейский переворот — это [concept_coup|l], который армия начинает по собственной причине. Кто может его начать и как он проходит, решают правила базовой игры: командиру нужны лояльность ниже 25 и достаточная [Concept('concept_coup_strength','сила переворота')] против [Concept('concept_coup_resistance','устойчивости к переворотам')] страны.\\n\\nПричина у армии есть, когда:\\n• Страна проиграла войну за последние 5 лет, если только в ней не [concept_te_new_government|l]\\n• Революция прошла половину пути к началу\\n• Армия 2 года сражается с мятежом\\n• Страна находится в дефолте\\n• Иностранная операция «Смена режима» в стране вышла на полную мощность\\n\\nКаждая причина даёт такому командиру шанс 5% в месяц выступить, но не более 15%. После окончания переворота страна 5 лет в безопасности."
  },
  "concept_te_aw_campaign_desc": {
-  "en": "A Bombing Campaign sends a country's aircraft over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach, one for each step of effort. A raid does more damage the more bombers get through, and less to a very populous state. The enemy's aircraft, Radar and Military Bases stop bombers. A Missile Defense System halves the damage in its state.\\n\\nBombers reach a state that borders our side's land, and every state in a [concept_strategic_region] where our side holds land. A raid does 70% of its damage in the other states of a bordering region. States farther away need $jet_engine_technology$.\\n\\nAn $building_air_base$ serves the raids. Aircraft without one fly at half strength. Each month, lost aircraft kill soldiers and officers in the states with a base.\\n\\nDamage repairs itself by 10% a month, or 20% in peace. Better targeting technology makes raids hit harder and kill fewer civilians.",
-  "ru": "Кампания бомбардировок посылает самолёты страны за линию фронта, против областей противника, с которым она воюет.\\n\\nНалёты совершаются раз в месяц. Они поражают самые ценные достижимые области, по одной на каждую ступень интенсивности. Налёт наносит тем больше урона, чем больше бомбардировщиков прорывается, и тем меньше, чем населённее область. Бомбардировщиков останавливают самолёты противника, радары и военные базы. Система противоракетной обороны вдвое снижает урон в своей области.\\n\\nБомбардировщики достают до области, граничащей с землёй нашей стороны, и до любой области в [Concept('concept_strategic_region','стратегическом регионе')], где у нашей стороны есть земля. В остальных областях соседнего региона налёт наносит 70% своего урона. Для более дальних областей нужна технология $jet_engine_technology$.\\n\\nНалёты обслуживает $building_air_base$. Самолёты без неё летают вполсилы. Каждый месяц потери самолётов уносят жизни солдат и офицеров в областях с базой.\\n\\nПовреждения устраняются на 10% в месяц, а в мирное время на 20%. Более совершенные технологии наведения делают налёты разрушительнее и уносят меньше жизней мирных жителей."
+  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A Missile Defense System halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and railways doesn't.",
+  "ru": "Кампания бомбардировок посылает [Concept('concept_te_aw_wing','авиакрылья')] страны за линию фронта, против областей противника, с которым она воюет.\\n\\nНалёты совершаются раз в месяц. Сначала они поражают самые ценные достижимые области — по одному авиакрылу на каждый миллион жителей области — и переходят к следующим, пока авиакрылья не закончатся.\\n\\nБомбардировщиков останавливают перехватчики, военные базы и радары. Урон области не может превысить долю прорвавшихся бомбардировщиков. Система противоракетной обороны вдвое снижает урон в своей области.\\n\\nБомбардировщики вылетают из областей, где есть $building_air_base$, — наших и тех стран, что воюют на нашей стороне. Они наносят полный урон в [Concept('concept_strategic_region','стратегическом регионе')] самой базы, в областях, соседних с областью базы, и за морем от неё. В остальных областях регионов, до которых они достают таким образом, налёт наносит 70% своего урона. Для более дальних областей нужна технология $jet_engine_technology$, и они получают больше урона от авиакрыльев с более поздними самолётами или топливом.\\n\\nБомбардировка городов приносит [Concept('concept_infamy','дурную славу')]. Бомбардировка промышленности и железных дорог — нет."
+ },
+ "concept_te_aw_effectiveness_desc": {
+  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA change of air doctrine lowers it for a year.",
+  "ru": "Эффективность авиакрыльев показывает, чего стоят [Concept('concept_te_aw_wing','авиакрылья')] страны. При 200% одно авиакрыло бомбит, перехватывает и прикрывает области как два.\\n\\nЕё повышают следующие технологии, каждая из которых заменяет предыдущую: $jet_engine_technology$ на 50%, $supersonic_aircraft$ на 75%, $stealth_technology$ на 150%, $space_militarization$ на 250% и $orbital_weapon_platforms$ на 400%. Авиакрылья перевооружаются два года и закупают больше самолётов, на половину бонуса. Военные базы получают такой же бонус к противовоздушной обороне.\\n\\nСмена авиационной доктрины снижает её на год."
+ },
+ "concept_te_aw_wing_desc": {
+  "en": "An Air Wing is a force of aircraft and the people who fly and serve them. Each level of an $building_air_base$ forms one in three months and then keeps it. Aircraft in armies are not part of it.\\n\\nA wing is either a bomber or an interceptor wing. Bombers fly the raids of a [concept_te_aw_campaign], and interceptors meet the enemy's. A neighbor's interceptors help an ally in the same war at half strength.\\n\\nThe wings lost on raids grow with the defense they meet, from 2% to 50% a month. The 300 people who fly a lost wing die with it, and its base forms another.",
+  "ru": "Авиакрыло — это соединение самолётов и людей, которые на них летают и их обслуживают. Каждый уровень здания $building_air_base$ за три месяца формирует одно авиакрыло и затем содержит его. Самолёты в армиях в него не входят.\\n\\nАвиакрыло бывает либо бомбардировочным, либо перехватывающим. Бомбардировщики совершают налёты [Concept('concept_te_aw_campaign','кампании бомбардировок')], а перехватчики встречают вражеские. Перехватчики соседа помогают союзнику в той же войне вполсилы.\\n\\nПотери авиакрыльев в налётах растут вместе с обороной, которую они встречают, — от 2% до 50% в месяц. 300 человек, летающих в потерянном крыле, гибнут вместе с ним, а его база формирует новое."
  },
  "concept_te_backing_army_desc": {
   "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
@@ -14535,6 +14543,42 @@
   "en": "The owners of our robots and AI pay for the work they do, in proportion to our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!.",
   "ru": "Владельцы наших роботов и ИИ платят за выполняемую ими работу пропорционально нашей автоматизированной доле, сейчас #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!."
  },
+ "te_aw_aircraft_modifier_desc": {
+  "en": "Better aircraft make each of our air wings count for more.",
+  "ru": "Лучшие самолёты делают каждое из наших авиакрыльев более весомым."
+ },
+ "te_aw_auto": {
+  "en": "Auto: pick the best target",
+  "ru": "Авто: выбрать лучшую цель"
+ },
+ "te_aw_buys_advanced_materials_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more advanced materials than wings standing by.",
+  "ru": "Авиакрыльям, которые формируются или совершают налёты, нужно больше передовых материалов, чем крыльям в ожидании."
+ },
+ "te_aw_buys_aeroplanes_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more aeroplanes than wings standing by.",
+  "ru": "Авиакрыльям, которые формируются или совершают налёты, нужно больше самолётов, чем крыльям в ожидании."
+ },
+ "te_aw_buys_ammunition_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more ammunition than wings standing by.",
+  "ru": "Авиакрыльям, которые формируются или совершают налёты, нужно больше боеприпасов, чем крыльям в ожидании."
+ },
+ "te_aw_buys_antimatter_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more antimatter than wings standing by.",
+  "ru": "Авиакрыльям, которые формируются или совершают налёты, нужно больше антиматерии, чем крыльям в ожидании."
+ },
+ "te_aw_buys_electricity_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more electricity than wings standing by.",
+  "ru": "Авиакрыльям, которые формируются или совершают налёты, нужно больше электроэнергии, чем крыльям в ожидании."
+ },
+ "te_aw_buys_oil_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more fuel than wings standing by.",
+  "ru": "Авиакрыльям, которые формируются или совершают налёты, нужно больше топлива, чем крыльям в ожидании."
+ },
+ "te_aw_buys_radios_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more radios than wings standing by.",
+  "ru": "Авиакрыльям, которые формируются или совершают налёты, нужно больше радиоприёмников, чем крыльям в ожидании."
+ },
  "te_aw_city_damage_modifier_desc": {
   "en": "Whole streets here have burned, and many families have lost their homes.",
   "ru": "Здесь выгорели целые улицы, и многие семьи лишились дома."
@@ -14546,6 +14590,10 @@
  "te_aw_rail_damage_modifier_desc": {
   "en": "Bridges and rail yards here have been hit, and trains wait for the line to be mended.",
   "ru": "Здесь разбиты мосты и сортировочные станции, и поезда ждут, пока починят пути."
+ },
+ "te_aw_retraining_modifier_desc": {
+  "en": "Our crews are learning a new doctrine, and it will be a year before they fly as well as they did.",
+  "ru": "Наши экипажи осваивают новую доктрину, и пройдёт год, прежде чем они будут летать так же хорошо, как раньше."
  },
  "te_cede_colony": {
   "en": "Cede Colony",
@@ -15355,13 +15403,57 @@
   "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
   "ru": "Страны с общими целями могут связать себя постоянной организацией, в каком бы блоке ни состояла каждая. Выберите организацию слева, чтобы открыть её страницу, или основайте новую."
  },
+ "te_io_ask_vote_against_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote against the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "ru": "Попросить другого члена международной организации проголосовать против вынесенного предложения. Если он согласится, то проголосует сразу, а мы будем должны ему [Concept('concept_obligation','обязательство')]."
+ },
+ "te_io_ask_vote_against_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote against the motion",
+  "ru": "Мы просим страну [TARGET_COUNTRY.GetName] проголосовать против предложения"
+ },
+ "te_io_ask_vote_against_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote against a motion",
+  "ru": "Просит другого члена проголосовать против предложения"
+ },
+ "te_io_ask_vote_against_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote against a motion",
+  "ru": "Страна [COUNTRY.GetName] просит страну [TARGET_COUNTRY.GetName] проголосовать против предложения"
+ },
+ "te_io_ask_vote_for_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote for the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "ru": "Попросить другого члена международной организации проголосовать за вынесенное предложение. Если он согласится, то проголосует сразу, а мы будем должны ему [Concept('concept_obligation','обязательство')]."
+ },
+ "te_io_ask_vote_for_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote for the motion",
+  "ru": "Мы просим страну [TARGET_COUNTRY.GetName] проголосовать за предложение"
+ },
+ "te_io_ask_vote_for_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote for a motion",
+  "ru": "Просит другого члена проголосовать за предложение"
+ },
+ "te_io_ask_vote_for_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote for a motion",
+  "ru": "Страна [COUNTRY.GetName] просит страну [TARGET_COUNTRY.GetName] проголосовать за предложение"
+ },
  "te_io_forsaken": {
   "en": "Refused a Defense Call",
   "ru": "Отказ в защите союзнику"
  },
+ "te_io_gain": {
+  "en": " Strength: [ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%.",
+  "ru": " Сила: [ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%."
+ },
+ "te_io_hold": {
+  "en": "\\nIts founding members stay until [ScriptContainer.GetVariableValue('te_io_hy')|0]. Players may leave sooner.",
+  "ru": "\\nОснователи остаются в ней до [ScriptContainer.GetVariableValue('te_io_hy')|0] г. Игроки могут выйти раньше."
+ },
  "te_io_none": {
   "en": "There are none yet.",
   "ru": "Пока их нет."
+ },
+ "te_io_people": {
+  "en": "$te_io_culture$ Peoples",
+  "ru": "народов культуры $te_io_culture$"
  },
  "te_io_soon": {
   "en": "The first organizations can be founded from next month.",
@@ -15402,6 +15494,10 @@
  "te_jmap_pick_bloc_status_desc": {
   "en": "Color each state of a regional bloc under $te_pa_system_name$ by what its bloc has won or done, in these colors:\\n• Non-Compliance: crimson\\n• A Revenue Clawback: violet\\n• A fiscal compact: amber\\n• Fiscal Autonomy: gold\\n• A Special Economic Zone: teal\\n• A member with none of these: pale blue\\nStripes in a second status's color mark a state with two. A state in no bloc is pale.",
   "ru": "Раскрасить каждую область регионального блока в системе «$te_pa_system_name$» по тому, чего добился или что сделал её блок, в таких цветах:\\n• Неисполнение: малиновый\\n• «Изъятие доходов»: фиолетовый\\n• Фискальный пакт: янтарный\\n• «Фискальная автономия»: золотой\\n• «Особая экономическая зона»: бирюзовый\\n• Член, у которого нет ничего из этого: бледно-голубой\\nПолосы цвета второго статуса отмечают область с двумя. Область вне блока бледная."
+ },
+ "te_jmap_pick_bomber_range_desc": {
+  "en": "Color each state by how much of its damage a raid by your bombers would do there, pale to deep orange, on a fixed scale from 0% to 100%. It works in peace too, so you can see what a war would bring into range. Your own states are blue, and a state out of range is pale.\\nBombers fly from states with an $building_air_base$, yours and those of countries fighting beside you. Dark stripes mark those states, and pink stripes mark states damaged by bombing.",
+  "ru": "Окрасить каждую область по тому, какую часть своего урона нанёс бы там налёт ваших бомбардировщиков, — от бледного до насыщенного оранжевого по постоянной шкале от 0% до 100%. Это работает и в мирное время, так что можно увидеть, что окажется в радиусе действия в случае войны. Ваши области окрашены синим, а недосягаемые области — бледным.\\nБомбардировщики вылетают из областей, где есть $building_air_base$, — ваших и тех стран, что воюют вместе с вами. Тёмные полосы отмечают такие области, а розовые — области, пострадавшие от бомбардировок."
  },
  "te_jmap_pick_building_harshness_desc": {
   "en": "Color each state by how much its [concept_local_climate] slows [concept_construction] and weakens [concept_infrastructure], in percent, after the relief its owner's technologies give: the state panel's Building row. Hard frost and scarce water both count. Worked out once a year.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_lo')|0]%#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_hi')|0]%#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_building_harshness_colors', 'te_jmap_color_in_force_none' )]",

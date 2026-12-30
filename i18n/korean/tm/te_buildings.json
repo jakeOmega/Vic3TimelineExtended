@@ -24,8 +24,8 @@
   "ko": "공군 기지"
  },
  "building_air_base_desc": {
-  "en": "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength.",
-  "ko": "우리 공습에 나서는 승무원과 그들의 항공기를 띄우는 인력을 위한 활주로, 격납고, 숙소입니다. 인력이 배치된 단계 하나마다 [concept_te_aw_campaign]에서 항공기 대대 #v 5#!개를 지원합니다. 기지가 없는 항공기는 절반의 전력으로 공습합니다."
+  "en": "Runways, hangars and workshops for our [concept_te_aw_wing]. Each level forms one wing in three months, and keeps it supplied with aircraft, fuel and ammunition. Bombers fly from the states that have one, so a base near an enemy reaches more of its states.",
+  "ko": "우리 [concept_te_aw_wing]을 위한 활주로, 격납고, 정비소입니다. 각 단계는 석 달에 비행단 하나를 편성하고, 항공기와 연료, 탄약을 계속 보급합니다. 폭격기는 기지가 있는 주에서 출격하므로, 적에 가까운 기지일수록 더 많은 적의 주에 도달합니다."
  },
  "building_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",

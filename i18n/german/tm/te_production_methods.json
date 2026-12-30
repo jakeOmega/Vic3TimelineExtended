@@ -168,8 +168,44 @@
   "de": "KI-optimierte Abläufe"
  },
  "pm_air_base": {
-  "en": "Air Base Operations",
-  "de": "Luftstützpunktbetrieb"
+  "en": "Propeller Aircraft Crews",
+  "de": "Propellerflugzeug-Besatzungen"
+ },
+ "pm_air_base_aerospace": {
+  "en": "Spaceplane Crews",
+  "de": "Raumflugzeug-Besatzungen"
+ },
+ "pm_air_base_fuel_antimatter": {
+  "en": "Antimatter Engines",
+  "de": "Antimaterietriebwerke"
+ },
+ "pm_air_base_fuel_hydrogen": {
+  "en": "Hydrogen Fuel",
+  "de": "Wasserstofftreibstoff"
+ },
+ "pm_air_base_fuel_microfusion": {
+  "en": "Microfusion Engines",
+  "de": "Mikrofusionstriebwerke"
+ },
+ "pm_air_base_fuel_oil": {
+  "en": "Aviation Fuel",
+  "de": "Flugtreibstoff"
+ },
+ "pm_air_base_jets": {
+  "en": "Jet Aircraft Crews",
+  "de": "Düsenflugzeug-Besatzungen"
+ },
+ "pm_air_base_orbital": {
+  "en": "Orbital Strike Craft Crews",
+  "de": "Orbitalangriffsschiff-Besatzungen"
+ },
+ "pm_air_base_stealth": {
+  "en": "Stealth Aircraft Crews",
+  "de": "Tarnkappenflugzeug-Besatzungen"
+ },
+ "pm_air_base_supersonic": {
+  "en": "Supersonic Aircraft Crews",
+  "de": "Überschallflugzeug-Besatzungen"
  },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
@@ -10092,8 +10128,8 @@
   "de": "Luft- und Raumfahrtindustrie"
  },
  "pmg_base_building_air_base": {
-  "en": "Base",
-  "de": "Stützpunkt"
+  "en": "Crews",
+  "de": "Besatzungen"
  },
  "pmg_base_building_airport": {
   "en": "Airport",
@@ -10950,6 +10986,10 @@
  "pmg_franco_belge_raismes_works": {
   "en": "Franco-Belge Raismes Works",
   "de": "Franco-Belge-Werke Raismes"
+ },
+ "pmg_fuel_building_air_base": {
+  "en": "Fuel",
+  "de": "Treibstoff"
  },
  "pmg_fundicao_ipanema_sorocaba_foundry": {
   "en": "Fundição Ipanema Sorocaba Foundry",

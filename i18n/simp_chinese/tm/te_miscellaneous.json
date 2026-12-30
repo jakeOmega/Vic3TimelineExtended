@@ -13027,6 +13027,14 @@
   "en": "Bombing Campaign",
   "zh": "轰炸行动"
  },
+ "concept_te_aw_effectiveness": {
+  "en": "Wing Effectiveness",
+  "zh": "联队效能"
+ },
+ "concept_te_aw_wing": {
+  "en": "Air Wings",
+  "zh": "航空联队"
+ },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
   "zh": "军中支持"
@@ -28667,6 +28675,10 @@
   "en": "Nuclear Terror",
   "zh": "核恐怖"
  },
+ "nuclear_tactical_strike_air_bases_tt": {
+  "en": "Each $building_air_base$ in the state loses half its levels.",
+  "zh": "该地区的每个$building_air_base$失去一半等级。"
+ },
  "nuclear_tactical_strike_installations_tt": {
   "en": "Each naval fortification and military base in the state loses half its levels.",
   "zh": "该地区的每座海防要塞和军事基地都会损失一半等级。"
@@ -34940,48 +34952,424 @@
   "zh": "机器人税"
  },
  "te_aw_ai_base_cap_tt": {
-  "en": "An AI country builds Air Bases only while its aircraft need more of them, and only out of default.",
-  "zh": "AI国家仅在其飞机需要更多空军基地时才建造，且仅在未陷入债务违约时建造。"
+  "en": "An AI country builds Air Bases only as its army calls for them, and only out of a budget surplus, or in a war out of its reserves.",
+  "zh": "AI国家仅在其陆军需要时建造空军基地，且仅动用预算盈余，或在战时动用储备。"
+ },
+ "te_aw_aircraft_modifier": {
+  "en": "Modern Aircraft",
+  "zh": "现代化飞机"
+ },
+ "te_aw_auto_off_tt": {
+  "en": "Our bombers stay on their present enemy until we choose another or it is out of reach. Wings with nothing left to hit there still go on to a second enemy.",
+  "zh": "我方轰炸机持续打击当前敌人，直到我们另选目标或该敌人超出航程。在那里已无目标可打的联队仍会转向第二个敌人。"
+ },
+ "te_aw_auto_on_tt": {
+  "en": "Each month our bombers aim at the enemy in reach whom their raids would hurt most, with our present missions. They change target only for one that is better by #v 25%#!, so they may take turns between two like enemies.",
+  "zh": "每个月，我方轰炸机按当前任务瞄准航程内受我方空袭损害最大的敌人。仅当另一目标高出#v 25%#!时才会转换目标，因此两个相近的敌人可能会被轮流打击。"
+ },
+ "te_aw_bases_count_line": {
+  "en": "Levels: [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]",
+  "zh": "等级：[Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]"
+ },
+ "te_aw_buys_advanced_materials_modifier": {
+  "en": "Advanced Materials for the Wings",
+  "zh": "联队用先进材料"
+ },
+ "te_aw_buys_aeroplanes_modifier": {
+  "en": "Aeroplanes for the Wings",
+  "zh": "联队用飞机"
+ },
+ "te_aw_buys_ammunition_modifier": {
+  "en": "Ammunition for the Wings",
+  "zh": "联队用弹药"
+ },
+ "te_aw_buys_antimatter_modifier": {
+  "en": "Antimatter for the Wings",
+  "zh": "联队用反物质"
+ },
+ "te_aw_buys_electricity_modifier": {
+  "en": "Electricity for the Wings",
+  "zh": "联队用电力"
+ },
+ "te_aw_buys_oil_modifier": {
+  "en": "Aviation Fuel for the Wings",
+  "zh": "联队用航空燃料"
+ },
+ "te_aw_buys_radios_modifier": {
+  "en": "Radios for the Wings",
+  "zh": "联队用无线电设备"
  },
  "te_aw_cities_allowed_tt": {
   "en": "None of $law_limited_war$, $law_humanitarian_regulations$ or $law_war_crimes_forbidden$ is in force",
   "zh": "$law_limited_war$、$law_humanitarian_regulations$和$law_war_crimes_forbidden$均未生效"
  },
  "te_aw_cities_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nRaids on cities kill civilians, and lower a state's [concept_sol] and taxes. They wear down the enemy's [concept_war_support] at first. After eight months they strengthen it instead.\\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "zh": "我方轰炸机每月空袭与投入力度相等数量的地区，至多三个。\\n空袭城市会造成平民死亡，并降低地区的[concept_sol]和赋税。起初会削弱敌方的[concept_war_support]，八个月后反而会使其增强。\\n我们每月获得#R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy]。$united_nations$可以就这些空袭追究我们。\\n按目前的投入力度，每月花费#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!。我们的军营还会购买更多$aeroplanes$以弥补损失，部分士兵和军官会丧生。"
+  "en": "#header $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_3')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_3')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nA raid kills up to #R 0.3%#! of a state's people.\\nDamaged cities lower a state's [concept_sol] by up to #G 4#! and its tax collection by up to #G 25%#!.\\nThe raids leave [concept_devastation] behind.\\nFactories take #v 30%#! of the damage.\\nThe enemy loses [concept_war_support], by 67% less after a year than at first.\\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\\nThis mission returns to 0% after each war.",
+  "zh": "#header $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\n执行此任务的轰炸机：#v [GetPlayer.MakeScope.ScriptValue('te_aw_on_3')|1]#!\\n弹药和燃料（按基础价格）：每周#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_3')|K]#!\\n\\n战时它们每月打击航程内价值最高的地区，地区内每百万人出动一支联队，直到没有可用的联队。\\n\\n一次空袭最多造成该地区#R 0.3%#!的人口死亡。\\n受损的城市使地区的[concept_sol]最多降低#G 4#!，税收最多降低#G 25%#!。\\n空袭会留下[concept_devastation]。\\n工厂承受#v 30%#!的破坏。\\n敌方损失[concept_war_support]，一年后损失比起初减少67%。\\n我们每月获得#R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy]。$united_nations$可以就这些空袭追究我们。\\n每场战争结束后此任务归零。"
  },
  "te_aw_city_damage_modifier": {
   "en": "Bombed Cities",
   "zh": "城市遭轰炸"
  },
+ "te_aw_col_after": {
+  "en": "After",
+  "zh": "之后"
+ },
+ "te_aw_col_damage": {
+  "en": "Damage",
+  "zh": "破坏"
+ },
+ "te_aw_col_fuel": {
+  "en": "Fuel",
+  "zh": "燃料"
+ },
+ "te_aw_col_levels": {
+  "en": "Levels",
+  "zh": "等级"
+ },
+ "te_aw_col_state": {
+  "en": "State",
+  "zh": "地区"
+ },
+ "te_aw_col_wings": {
+  "en": "Wings",
+  "zh": "联队"
+ },
+ "te_aw_doctrine_label": {
+  "en": "Doctrine",
+  "zh": "学说"
+ },
+ "te_aw_doctrine_multirole": {
+  "en": "Multirole",
+  "zh": "多用途"
+ },
+ "te_aw_doctrine_multirole_does": {
+  "en": "All wings change role in a month",
+  "zh": "全部联队一个月内可转换角色"
+ },
+ "te_aw_doctrine_multirole_goods": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_p_multi_goods')|0]% more goods",
+  "zh": "商品增加[Country.MakeScope.ScriptValue('te_aw_p_multi_goods')|0]%"
+ },
+ "te_aw_doctrine_multirole_tt": {
+  "en": "Our wings begin to train for both roles. After a year, all of them can change role in a month.\\nFrom today, wings buy #R 40%#! more goods, or #R 15%#! more once we have $jet_engine_technology$.\\n[concept_te_aw_effectiveness] falls by #R 25%#!, and recovers over the year.\\nWe can't change doctrine again until then.",
+  "zh": "我方联队开始为两种角色接受训练。一年后，全部联队都能在一个月内转换角色。\\n从今天起，联队购买的商品增加#R 40%#!，若已拥有$jet_engine_technology$则增加#R 15%#!。\\n[concept_te_aw_effectiveness]下降#R 25%#!，并在一年内恢复。\\n在此之前我们无法再次更改学说。"
+ },
+ "te_aw_doctrine_specialized": {
+  "en": "Specialized",
+  "zh": "专业化"
+ },
+ "te_aw_doctrine_specialized_does": {
+  "en": "8% of wings change role a month",
+  "zh": "每月8%的联队可转换角色"
+ },
+ "te_aw_doctrine_specialized_goods": {
+  "en": "No extra goods",
+  "zh": "无额外商品"
+ },
+ "te_aw_doctrine_specialized_tt": {
+  "en": "Our wings begin to train for one role each. They no longer buy extra goods, but only 8% of them can change role each month.\\n[concept_te_aw_effectiveness] falls by #R 25%#!, and recovers over the year.\\nWe can't change doctrine again until then.",
+  "zh": "我方联队开始各自为一种角色接受训练。它们不再购买额外商品，但每月只有8%能够转换角色。\\n[concept_te_aw_effectiveness]下降#R 25%#!，并在一年内恢复。\\n在此之前我们无法再次更改学说。"
+ },
+ "te_aw_enemy_defense": {
+  "en": "Air defense: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|0]#!",
+  "zh": "防空：#v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|0]#!"
+ },
+ "te_aw_enemy_defense_tt": {
+  "en": "What the enemy's interceptors, Military Bases, allies and Radar add up to, as of this month",
+  "zh": "截至本月，敌方拦截机、军事基地、盟友和雷达的总和"
+ },
+ "te_aw_enemy_name": {
+  "en": "This month's target: #v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!",
+  "zh": "本月目标：#v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!"
+ },
+ "te_aw_enemy_name_tt": {
+  "en": "All our bombers raid this enemy first, however many countries or wars we are fighting. Wings with nothing left to hit there go on to a second enemy in the same month. Everyone who bombs it in the same month counts as one force against its air defense.",
+  "zh": "无论我们在与多少国家交战、打几场战争，全部轰炸机都先空袭该敌人。在那里已无目标可打的联队会在同一个月转向第二个敌人。同一个月轰炸它的所有国家在其防空面前合为一股力量。"
+ },
+ "te_aw_entry_bombing": {
+  "en": "Bombing #v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!",
+  "zh": "正在轰炸#v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!"
+ },
+ "te_aw_entry_hurt": {
+  "en": "States hit: #R [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]#!",
+  "zh": "受击地区：#R [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]#!"
+ },
+ "te_aw_entry_through": {
+  "en": "Through: #v [Country.MakeScope.ScriptValue('te_aw_p_through_mid')|0]%#!",
+  "zh": "突防：#v [Country.MakeScope.ScriptValue('te_aw_p_through_mid')|0]%#!"
+ },
+ "te_aw_has_bases_tt": {
+  "en": "We have an $building_air_base$",
+  "zh": "我们拥有$building_air_base$"
+ },
  "te_aw_home_button_tt": {
-  "en": "The raids stop. All our aircraft defend our states, and each counts #G 25%#! more.\\nOur aircraft fight at full strength in battles again.",
-  "zh": "空袭停止。我们的全部飞机守卫我方地区，且每架的作用提高#G 25%#!。\\n我们的飞机在战斗中恢复全部实力。"
+  "en": "#header $te_aw_order_home$#!\\n$TOOLTIP_DELIMITER$\\nInterceptors: #v [GetPlayer.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\n\\nEvery wing without another mission stays home to meet the enemy's bombers.",
+  "zh": "#header $te_aw_order_home$#!\\n$TOOLTIP_DELIMITER$\\n拦截机：#v [GetPlayer.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\n\\n所有没有其他任务的联队留守本土，迎击敌方轰炸机。"
+ },
+ "te_aw_home_has_wings_tt": {
+  "en": "$te_aw_order_home$ has wings left to give",
+  "zh": "$te_aw_order_home$还有联队可调出"
+ },
+ "te_aw_how_cost": {
+  "en": "Every raid loses wings on both sides, and more bombers fall to a stronger defense. The people who fly a lost wing die with it, and its base forms another. Better aircraft raise Wing Effectiveness, so that fewer wings do the same work.",
+  "zh": "每次空袭双方都会损失联队，防御越强，坠落的轰炸机越多。驾驶损失联队的人员随之丧生，其基地会另组一支。更好的飞机提高联队效能，使较少的联队就能完成同样的任务。"
+ },
+ "te_aw_how_defense": {
+  "en": "Each wing is a bomber or an interceptor. More bombers do more damage, but leave fewer wings to stop the enemy's. Wings change role over a year, or in a month under Multirole. Military Bases, Radar and the interceptors of neighboring allies also defend us.",
+  "zh": "每支联队要么是轰炸联队，要么是拦截联队。轰炸机越多破坏越大，但能拦阻敌机的联队就越少。联队转换角色需要一年，多用途学说下需要一个月。军事基地、雷达和邻近盟友的拦截机也参与保卫我们。"
+ },
+ "te_aw_how_header": {
+  "en": "How the Air War Works",
+  "zh": "空战机制"
+ },
+ "te_aw_how_orders": {
+  "en": "Our wings divide between four missions. Raids on industry lower a state's manufacturing, raids on railways its infrastructure, and raids on cities its taxes and Standard of Living. The rest stay home and stop the enemy's bombers. Whatever falls on a city also leaves devastation, most of all in raids on cities. Only raids on cities cost infamy, and some Rules of War laws forbid them. They also lower the enemy's War Support.",
+  "zh": "我方联队分配到四项任务。空袭工业会削弱地区的制造业，空袭铁路会削弱其基础设施，空袭城市会降低其税收和生活水平。其余联队留守本土，拦阻敌方轰炸机。落在城市上的炸弹还会留下荒废，以轰炸城市时最甚。只有轰炸城市会带来恶名，某些战争规则法律禁止这样做。它还会降低敌方的战争支持度。"
+ },
+ "te_aw_how_raids": {
+  "en": "At war, all our bombers raid one enemy a month, even in several wars at once. Wings with nothing left to hit there go on to a second enemy, if at least half of them would get through. Everyone who bombs that enemy counts as one force against its defense. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left. A state's damage can't pass the share of bombers that gets through.",
+  "zh": "战时，即使同时打几场战争，我方全部轰炸机每月也只空袭一个敌人。在那里已无目标可打的联队，若至少一半能够突防，会转向第二个敌人。轰炸该敌人的所有国家在其防御面前合为一股力量。它们优先打击航程内价值最高的地区，地区内每百万人出动一支联队，然后依次打击下一个，直到没有可用的联队。地区所受破坏不会超过突防轰炸机所占的比例。"
+ },
+ "te_aw_how_sub_cost": {
+  "en": "Losses",
+  "zh": "损失"
+ },
+ "te_aw_how_sub_defense": {
+  "en": "Bombers and Interceptors",
+  "zh": "轰炸机与拦截机"
+ },
+ "te_aw_how_sub_orders": {
+  "en": "Missions",
+  "zh": "任务"
+ },
+ "te_aw_how_sub_raids": {
+  "en": "Raids",
+  "zh": "空袭"
+ },
+ "te_aw_how_sub_wings": {
+  "en": "Air Wings",
+  "zh": "航空联队"
+ },
+ "te_aw_how_wings": {
+  "en": "Each level of an $building_air_base$ forms one Air Wing in three months, out of aeroplanes, radios, ammunition, fuel and people. It then keeps the wing supplied. A base that runs short forms its wings more slowly, and wings that go without waste away over two years. Bases train the crews of our newest aircraft by themselves. Aircraft in armies are not part of this.",
+  "zh": "$building_air_base$的每一级用飞机、无线电设备、弹药、燃料和人员在三个月内组建一支航空联队，此后持续为其供应。补给不足的基地组建联队较慢，得不到供应的联队会在两年内逐渐消亡。基地会自行训练最新式飞机的机组。陆军中的飞机不在此列。"
+ },
+ "te_aw_hurt_by": {
+  "en": "Bombed by #v [Country.MakeScope.Var('te_aw_by').GetCountry.GetName]#!",
+  "zh": "遭#v [Country.MakeScope.Var('te_aw_by').GetCountry.GetName]#!轰炸"
+ },
+ "te_aw_hurt_count_line": {
+  "en": "States: [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]",
+  "zh": "地区：[Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]"
+ },
+ "te_aw_hurt_dead": {
+  "en": "Killed: #R [Country.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!",
+  "zh": "死亡：#R [Country.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!"
+ },
+ "te_aw_hurt_more_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_p_hurt_more')|0] more",
+  "zh": "另有[Country.MakeScope.ScriptValue('te_aw_p_hurt_more')|0]个"
+ },
+ "te_aw_hurt_support": {
+  "en": "#R [Country.MakeScope.ScriptValue('te_aw_terror_support')|1] a week#!",
+  "zh": "#R 每周[Country.MakeScope.ScriptValue('te_aw_terror_support')|1]#!"
+ },
+ "te_aw_hurt_support_tt": {
+  "en": "What the damage to our cities does to our [concept_war_support]. It fades by 67% over a year of raids, and falls as the cities are repaired.",
+  "zh": "城市受损对我方[concept_war_support]的影响。经过一年空袭后它减弱67%，并随城市修复而下降。"
+ },
+ "te_aw_in_reach_tt": {
+  "en": "Our bombers can reach an enemy",
+  "zh": "我方轰炸机能打到敌人"
  },
  "te_aw_industry_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged industry lowers the [concept_throughput] of a state's manufacturing, by up to #G 50%#!. Some bombs fall on the city around it.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "zh": "我方轰炸机每月空袭与投入力度相等数量的地区，至多三个。\\n受损的工业会降低地区制造业的[concept_throughput]，至多#G 50%#!。部分炸弹会落在其周围的城区。\\n按目前的投入力度，每月花费#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!。我们的军营还会购买更多$aeroplanes$以弥补损失，部分士兵和军官会丧生。"
+  "en": "#header $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_1')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_1')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nDamaged industry lowers the [concept_throughput] of a state's manufacturing, by up to #G 100%#!.\\nThe city around it takes #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#! of the damage.\\nThis costs no [concept_infamy].",
+  "zh": "#header $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\n执行此任务的轰炸机：#v [GetPlayer.MakeScope.ScriptValue('te_aw_on_1')|1]#!\\n弹药和燃料（按基础价格）：每周#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_1')|K]#!\\n\\n战时它们每月打击航程内价值最高的地区，地区内每百万人出动一支联队，直到没有可用的联队。\\n\\n受损的工业使地区制造业的[concept_throughput]降低，最多#G 100%#!。\\n周围的城区承受#v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#!的破坏。\\n此任务不会带来[concept_infamy]。"
  },
  "te_aw_industry_damage_modifier": {
   "en": "Bombed Industry",
   "zh": "工业遭轰炸"
  },
  "te_aw_less_button_tt": {
-  "en": "We raid one state fewer each month and send #v 33%#! less of our [concept_te_aw_strength]. More aircraft stay to defend our own states, and aircraft in battle regain #G 20%#! of their [concept_offense] and [concept_defense].",
-  "zh": "我们每月少空袭一个地区，派出的[concept_te_aw_strength]减少#v 33%#!。更多飞机留下守卫我方地区，战斗中的飞机恢复#G 20%#!的[concept_offense]和[concept_defense]。"
+  "en": "This mission gives back 5% of our wings to $te_aw_order_home$. Hold Shift for 25%.\\nThe wings change role at the pace of our doctrine.",
+  "zh": "此任务将我方5%的联队交还给$te_aw_order_home$。按住Shift为25%。\\n联队按学说规定的速度转换角色。"
+ },
+ "te_aw_mission_has_wings_tt": {
+  "en": "This mission has wings to give back",
+  "zh": "此任务有联队可交还"
+ },
+ "te_aw_missions_label": {
+  "en": "Missions",
+  "zh": "任务"
  },
  "te_aw_more_button_tt": {
-  "en": "We raid one more state each month and send another #v 33%#! of our [concept_te_aw_strength]. Fewer aircraft stay to defend our own states, and aircraft in battle lose another #R 20%#! of their [concept_offense] and [concept_defense].",
-  "zh": "我们每月多空袭一个地区，再派出#v 33%#!的[concept_te_aw_strength]。留下守卫我方地区的飞机减少，战斗中的飞机再损失#R 20%#!的[concept_offense]和[concept_defense]。"
+  "en": "This mission takes 5% more of our wings from $te_aw_order_home$. Hold Shift for 25%.\\nThe wings change role at the pace of our doctrine.",
+  "zh": "此任务从$te_aw_order_home$多调用我方5%的联队。按住Shift为25%。\\n联队按学说规定的速度转换角色。"
+ },
+ "te_aw_next_count_line": {
+  "en": "States: [Country.MakeScope.ScriptValue('te_aw_next_count_shown')|0]",
+  "zh": "地区：[Country.MakeScope.ScriptValue('te_aw_next_count_shown')|0]"
+ },
+ "te_aw_next_enemy": {
+  "en": "Next Enemy",
+  "zh": "下一个敌人"
  },
  "te_aw_next_enemy_button_tt": {
-  "en": "We aim at the next enemy in reach, in order of [concept_gdp]. After the smallest comes the largest again.",
-  "zh": "我们按[concept_gdp]顺序瞄准航程内的下一个敌人。轮过最小的之后，又回到最大的。"
+  "en": "We aim at the next enemy in reach, in order of [concept_gdp]. After the smallest comes the largest again.\\nThis turns $te_aw_auto$ off.",
+  "zh": "我们按[concept_gdp]顺序瞄准航程内的下一个敌人。轮过最小的之后，又回到最大的。\\n此操作会关闭$te_aw_auto$。"
+ },
+ "te_aw_next_more_1_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_1')|0] more",
+  "zh": "另有[Country.MakeScope.ScriptValue('te_aw_next_more_1')|0]个"
+ },
+ "te_aw_next_more_2_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_2')|0] more",
+  "zh": "另有[Country.MakeScope.ScriptValue('te_aw_next_more_2')|0]个"
+ },
+ "te_aw_next_more_3_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_3')|0] more",
+  "zh": "另有[Country.MakeScope.ScriptValue('te_aw_next_more_3')|0]个"
+ },
+ "te_aw_next_wings_line": {
+  "en": "Bombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|0]#!",
+  "zh": "轰炸机：#v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|0]#!"
+ },
+ "te_aw_no_base_line": {
+  "en": "Our first [concept_te_aw_wing] need an #v $building_air_base$#!. The government can build one in any state that is not demilitarized.",
+  "zh": "组建首批[concept_te_aw_wing]需要#v $building_air_base$#!。政府可以在任何未非军事化的地区建造。"
+ },
+ "te_aw_no_dmz_tt": {
+  "en": "The state is not in a Demilitarized Zone",
+  "zh": "该地区不在非军事区内"
+ },
+ "te_aw_not_retraining_tt": {
+  "en": "Our wings are not still retraining after our last change of doctrine",
+  "zh": "我方联队已结束上次更改学说后的改训"
+ },
+ "te_aw_open_tab": {
+  "en": "Open the Air War Tab",
+  "zh": "打开空战标签页"
+ },
+ "te_aw_order_cities": {
+  "en": "Cities",
+  "zh": "城市"
+ },
+ "te_aw_order_cities_does": {
+  "en": "Taxes −25%",
+  "zh": "税收−25%"
+ },
+ "te_aw_order_cities_infamy": {
+  "en": "#R Infamy#!",
+  "zh": "#R 恶名#!"
+ },
+ "te_aw_order_home": {
+  "en": "Home Defense",
+  "zh": "本土防御"
+ },
+ "te_aw_order_home_does": {
+  "en": "The rest of our wings",
+  "zh": "其余联队"
+ },
+ "te_aw_order_industry": {
+  "en": "Industry",
+  "zh": "工业"
+ },
+ "te_aw_order_industry_does": {
+  "en": "Throughput −100%",
+  "zh": "吞吐量−100%"
+ },
+ "te_aw_order_rail": {
+  "en": "Railways",
+  "zh": "铁路"
+ },
+ "te_aw_order_rail_does": {
+  "en": "Infrastr. −80%",
+  "zh": "基建−80%"
+ },
+ "te_aw_other_doctrine_tt": {
+  "en": "This is not our doctrine already",
+  "zh": "这尚不是我方现行学说"
+ },
+ "te_aw_other_enemy_tt": {
+  "en": "Our bombers can reach more than one enemy",
+  "zh": "我方轰炸机能打到不止一个敌人"
+ },
+ "te_aw_others_line": {
+  "en": "Other enemies in reach, not bombed: #v [Country.MakeScope.ScriptValue('te_aw_p_others')|0]#!",
+  "zh": "航程内未遭轰炸的其他敌人：#v [Country.MakeScope.ScriptValue('te_aw_p_others')|0]#!"
+ },
+ "te_aw_ov_dead_label": {
+  "en": "Killed by Raids",
+  "zh": "空袭致死"
+ },
+ "te_aw_ov_dead_tt": {
+  "en": "The people of our states whom raids have killed in this war",
+  "zh": "本场战争中我方地区因空袭丧生的人口"
+ },
+ "te_aw_ov_dead_war": {
+  "en": "This war",
+  "zh": "本场战争"
+ },
+ "te_aw_ov_defense_label": {
+  "en": "Air Defense",
+  "zh": "防空"
+ },
+ "te_aw_ov_defense_stops": {
+  "en": "Stops [Country.MakeScope.ScriptValue('te_aw_p_stopped')|0]% of raids",
+  "zh": "拦阻[Country.MakeScope.ScriptValue('te_aw_p_stopped')|0]%的空袭"
+ },
+ "te_aw_ov_defense_tt": {
+  "en": "#header $te_aw_ov_defense_label$#!\\n$TOOLTIP_DELIMITER$\\nInterceptors: #v [Country.MakeScope.ScriptValue('te_aw_home_points')|+=1]#!\\nMilitary Bases: #v [Country.MakeScope.ScriptValue('te_aw_p_ground_now')|+=1]#!\\nAllies' interceptors, at half strength: #v [Country.MakeScope.ScriptValue('te_aw_p_ally_now')|+=1]#!\\n$radar$, 25% more: #v [Country.MakeScope.ScriptValue('te_aw_p_radar')|+=1]#!\\n\\nThe more bombers the enemy sends against this defense, the larger the share that gets through.",
+  "zh": "#header $te_aw_ov_defense_label$#!\\n$TOOLTIP_DELIMITER$\\n拦截机：#v [Country.MakeScope.ScriptValue('te_aw_home_points')|+=1]#!\\n军事基地：#v [Country.MakeScope.ScriptValue('te_aw_p_ground_now')|+=1]#!\\n盟友的拦截机（实力减半）：#v [Country.MakeScope.ScriptValue('te_aw_p_ally_now')|+=1]#!\\n$radar$（增加25%）：#v [Country.MakeScope.ScriptValue('te_aw_p_radar')|+=1]#!\\n\\n敌方派来对付这一防御的轰炸机越多，突防的比例越大。"
+ },
+ "te_aw_ov_defense_wings": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|0] interceptors",
+  "zh": "[Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|0]支拦截联队"
+ },
+ "te_aw_ov_effect_tt": {
+  "en": "#header [concept_te_aw_effectiveness]#!\\n$TOOLTIP_DELIMITER$\\nBase: #v 100%#!\\nOur aircraft: #v [Country.MakeScope.ScriptValue('te_aw_p_tech_shown')|+=0]%#!\\nOther effects: #v [Country.MakeScope.ScriptValue('te_aw_p_other')|+=0]%#!\\n\\nOnce every wing has rearmed, our aircraft give #v [Country.MakeScope.ScriptValue('te_aw_p_tech_target')|+=0]%#!.",
+  "zh": "#header [concept_te_aw_effectiveness]#!\\n$TOOLTIP_DELIMITER$\\n基础：#v 100%#!\\n我方飞机：#v [Country.MakeScope.ScriptValue('te_aw_p_tech_shown')|+=0]%#!\\n其他效果：#v [Country.MakeScope.ScriptValue('te_aw_p_other')|+=0]%#!\\n\\n当每支联队完成换装后，我方飞机将提供#v [Country.MakeScope.ScriptValue('te_aw_p_tech_target')|+=0]%#!。"
+ },
+ "te_aw_ov_supply_cost": {
+  "en": "@money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K] a week",
+  "zh": "每周@money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K]"
+ },
+ "te_aw_ov_supply_label": {
+  "en": "Supplied",
+  "zh": "补给"
+ },
+ "te_aw_ov_supply_tt": {
+  "en": "#header $te_aw_ov_supply_label$#!\\n$TOOLTIP_DELIMITER$\\nOur Air Bases have #v [Country.MakeScope.ScriptValue('te_aw_p_supply_shown')|0]%#! of the people and goods they need. New wings form more slowly without them, and wings that go without waste away over two years.\\n\\nThe goods our wings buy are worth about #R @money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K]#! a week at base prices.",
+  "zh": "#header $te_aw_ov_supply_label$#!\\n$TOOLTIP_DELIMITER$\\n我方空军基地获得了所需人员和商品的#v [Country.MakeScope.ScriptValue('te_aw_p_supply_shown')|0]%#!。缺少这些时新联队组建较慢，得不到供应的联队会在两年内逐渐消亡。\\n\\n我方联队购买的商品按基础价格约合每周#R @money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K]#!。"
+ },
+ "te_aw_ov_wings_forming": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_forming_shown')|1] forming",
+  "zh": "组建中[Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]支"
+ },
+ "te_aw_ov_wings_full": {
+  "en": "None forming",
+  "zh": "无组建中"
+ },
+ "te_aw_ov_wings_no_base": {
+  "en": "No Air Bases",
+  "zh": "没有空军基地"
+ },
+ "te_aw_ov_wings_none": {
+  "en": "#v None#!",
+  "zh": "#v 无#!"
+ },
+ "te_aw_ov_wings_tt": {
+  "en": "#header [concept_te_aw_wing]#!\\n$TOOLTIP_DELIMITER$\\nBombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!\\nInterceptors: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\nForming: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!\\n$building_air_base$ levels: #v [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!\\n\\nEach level forms one wing in three months. The levels are counted once a month.",
+  "zh": "#header [concept_te_aw_wing]#!\\n$TOOLTIP_DELIMITER$\\n轰炸机：#v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!\\n拦截机：#v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\n组建中：#v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!\\n$building_air_base$等级：#v [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!\\n\\n每一级在三个月内组建一支联队。等级每月统计一次。"
+ },
+ "te_aw_ov_wings_word": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_aw_wings_now')|0] of [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_aw_wings_now')|0]/[Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!"
  },
  "te_aw_rail_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged railways lower a state's [concept_infrastructure], by up to #G 60%#!. Some bombs fall on the towns along the line.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "zh": "我方轰炸机每月空袭与投入力度相等数量的地区，至多三个。\\n受损的铁路会降低地区的[concept_infrastructure]，至多#G 60%#!。部分炸弹会落在铁路沿线的城镇。\\n按目前的投入力度，每月花费#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!。我们的军营还会购买更多$aeroplanes$以弥补损失，部分士兵和军官会丧生。"
+  "en": "#header $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_2')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_2')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nDamaged railways lower a state's [concept_infrastructure], by up to #G 80%#!, and the [concept_throughput] of its railways by up to #G 50%#!.\\nThe towns along the line take #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#! of the damage.\\nThis costs no [concept_infamy].",
+  "zh": "#header $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\n执行此任务的轰炸机：#v [GetPlayer.MakeScope.ScriptValue('te_aw_on_2')|1]#!\\n弹药和燃料（按基础价格）：每周#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_2')|K]#!\\n\\n战时它们每月打击航程内价值最高的地区，地区内每百万人出动一支联队，直到没有可用的联队。\\n\\n受损的铁路使地区的[concept_infrastructure]降低，最多#G 80%#!，其铁路的[concept_throughput]降低，最多#G 50%#!。\\n铁路沿线的城镇承受#v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#!的破坏。\\n此任务不会带来[concept_infamy]。"
  },
  "te_aw_rail_damage_modifier": {
   "en": "Bombed Railways",
@@ -34990,6 +35378,206 @@
  "te_aw_retaliate_tt": {
   "en": "Our bombers begin raiding the enemy's cities each month",
   "zh": "我方轰炸机开始每月空袭敌方城市"
+ },
+ "te_aw_retraining_left": {
+  "en": "Retraining: #v [Country.MakeScope.ScriptValue('te_aw_retrain_shown')|0] months#!",
+  "zh": "改训中：#v [Country.MakeScope.ScriptValue('te_aw_retrain_shown')|0]个月#!"
+ },
+ "te_aw_retraining_left_tt": {
+  "en": "Until our wings have learned the new doctrine, 8% of them can change role a month, and we can't change doctrine again.",
+  "zh": "在我方联队掌握新学说之前，每月只有8%能够转换角色，且我们无法再次更改学说。"
+ },
+ "te_aw_retraining_modifier": {
+  "en": "Retraining the Air Wings",
+  "zh": "航空联队改训"
+ },
+ "te_aw_row_hurt_tt": {
+  "en": "#header [State.GetName]#!\\n$TOOLTIP_DELIMITER$\\nIndustry damage: #R [State.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\nRailway damage: #R [State.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\nCity damage: #R [State.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!\\n\\nManufacturing [concept_throughput]: #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!\\n[concept_infrastructure]: #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!\\nRailway [concept_throughput]: #R −[State.MakeScope.ScriptValue('te_aw_row_railway')|0]%#!\\nTax collection: #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!\\n[concept_sol]: #R −[State.MakeScope.ScriptValue('te_aw_row_sol')|1]#!\\n\\nA state repairs 4% of its damage a month at war, and 10% in peace.",
+  "zh": "#header [State.GetName]#!\\n$TOOLTIP_DELIMITER$\\n工业破坏：#R [State.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\n铁路破坏：#R [State.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\n城市破坏：#R [State.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!\\n\\n制造业[concept_throughput]：#R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!\\n[concept_infrastructure]：#R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!\\n铁路[concept_throughput]：#R −[State.MakeScope.ScriptValue('te_aw_row_railway')|0]%#!\\n税收：#R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!\\n[concept_sol]：#R −[State.MakeScope.ScriptValue('te_aw_row_sol')|1]#!\\n\\n地区在战时每月修复4%的破坏，和平时期为10%。"
+ },
+ "te_aw_row_infra_line": {
+  "en": "Infrastr. #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!",
+  "zh": "基建#R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!"
+ },
+ "te_aw_row_output_line": {
+  "en": "Throughput #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!",
+  "zh": "吞吐量#R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!"
+ },
+ "te_aw_row_raid_1_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_1')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_1')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_1')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "zh": "#header [State.GetName]：$te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\n人口：#v [State.GetPopulationSize|Kv]#!\\n出动联队：#v [State.MakeScope.ScriptValue('te_aw_next_wings_1')|1]#!\\n全力空袭所需联队：#v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\n可达程度：#v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\n当前破坏：#v [State.MakeScope.ScriptValue('te_aw_row_before_1')|0]%#!\\n本次空袭：#G +[State.MakeScope.ScriptValue('te_aw_row_adds_1')|0]%#!\\n最多可承受：#v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\n地区在战时每月修复4%的破坏。"
+ },
+ "te_aw_row_raid_2_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_2')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_2')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_2')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "zh": "#header [State.GetName]：$te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\n人口：#v [State.GetPopulationSize|Kv]#!\\n出动联队：#v [State.MakeScope.ScriptValue('te_aw_next_wings_2')|1]#!\\n全力空袭所需联队：#v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\n可达程度：#v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\n当前破坏：#v [State.MakeScope.ScriptValue('te_aw_row_before_2')|0]%#!\\n本次空袭：#G +[State.MakeScope.ScriptValue('te_aw_row_adds_2')|0]%#!\\n最多可承受：#v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\n地区在战时每月修复4%的破坏。"
+ },
+ "te_aw_row_raid_3_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_3')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_3')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_3')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "zh": "#header [State.GetName]：$te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\n人口：#v [State.GetPopulationSize|Kv]#!\\n出动联队：#v [State.MakeScope.ScriptValue('te_aw_next_wings_3')|1]#!\\n全力空袭所需联队：#v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\n可达程度：#v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\n当前破坏：#v [State.MakeScope.ScriptValue('te_aw_row_before_3')|0]%#!\\n本次空袭：#G +[State.MakeScope.ScriptValue('te_aw_row_adds_3')|0]%#!\\n最多可承受：#v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\n地区在战时每月修复4%的破坏。"
+ },
+ "te_aw_row_taxes_line": {
+  "en": "Taxes #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!",
+  "zh": "税收#R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!"
+ },
+ "te_aw_second_name": {
+  "en": "Then on to #v [Country.MakeScope.Var('te_aw_second').GetCountry.GetName]#!",
+  "zh": "随后转向#v [Country.MakeScope.Var('te_aw_second').GetCountry.GetName]#!"
+ },
+ "te_aw_second_tt": {
+  "en": "#header Spare Wings#!\\n$TOOLTIP_DELIMITER$\\nWings that go on: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|1]#!\\nGetting through: #v [Country.MakeScope.ScriptValue('te_aw_p_through_2_shown')|0]%#!\\n\\nThese wings have nothing left to hit in our main target, so they fly on to the other enemy they would hurt most, on the same missions. They go only if at least #v 50%#! of them would get through. The second raid loses wings only to that enemy's air defense.",
+  "zh": "#header 富余联队#!\\n$TOOLTIP_DELIMITER$\\n转场联队：#v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|1]#!\\n突防比例：#v [Country.MakeScope.ScriptValue('te_aw_p_through_2_shown')|0]%#!\\n\\n这些联队在主要目标已无可打击之物，于是按原任务飞向受其打击损害最大的另一个敌人。仅当至少#v 50%#!能够突防时才会出动。第二次空袭只因该敌人的防空而损失联队。"
+ },
+ "te_aw_second_wings": {
+  "en": "Spare wings: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|0]#!",
+  "zh": "富余联队：#v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|0]#!"
+ },
+ "te_aw_section_bases": {
+  "en": "Air Bases",
+  "zh": "空军基地"
+ },
+ "te_aw_section_hurt": {
+  "en": "Raids on Us",
+  "zh": "我方遭袭"
+ },
+ "te_aw_section_next": {
+  "en": "Next Raid",
+  "zh": "下次空袭"
+ },
+ "te_aw_section_orders": {
+  "en": "Orders",
+  "zh": "命令"
+ },
+ "te_aw_section_war": {
+  "en": "This War",
+  "zh": "本场战争"
+ },
+ "te_aw_section_wings": {
+  "en": "Our Wings",
+  "zh": "我方联队"
+ },
+ "te_aw_share_defense_label": {
+  "en": "Our air defense",
+  "zh": "我方防空"
+ },
+ "te_aw_share_defense_tt": {
+  "en": "What our interceptors, Military Bases, allies and Radar add up to",
+  "zh": "我方拦截机、军事基地、盟友和雷达的总和"
+ },
+ "te_aw_share_label": {
+  "en": "Wings that bomb, in all",
+  "zh": "轰炸联队总占比"
+ },
+ "te_aw_share_lost_label": {
+  "en": "Wings lost a month",
+  "zh": "每月损失联队"
+ },
+ "te_aw_share_lost_tt": {
+  "en": "A raid loses 2% of the bombers, and more against a stronger defense, up to 50%. The 300 people who fly a lost wing die with it.",
+  "zh": "一次空袭损失2%的轰炸机，防御越强损失越多，最高50%。驾驶损失联队的300人随之丧生。"
+ },
+ "te_aw_share_through_label": {
+  "en": "Bombers through",
+  "zh": "轰炸机突防"
+ },
+ "te_aw_share_through_tt": {
+  "en": "#header Bombers through#!\\n$TOOLTIP_DELIMITER$\\nOur bombers' strength: #v [Country.MakeScope.ScriptValue('te_aw_p_sent_mid')|1]#!\\nOthers who bomb the same enemy: #v [Country.MakeScope.ScriptValue('te_aw_with_now')|1]#!\\nThe enemy's air defense: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|1]#!\\n\\nThe share is the bombers' strength, ours and the others', over all three together. Damage to a state can't pass it. Our strength is the bomber wings times their [concept_te_aw_effectiveness].\\nAll missions fly as one force.",
+  "zh": "#header 轰炸机突防#!\\n$TOOLTIP_DELIMITER$\\n我方轰炸机实力：#v [Country.MakeScope.ScriptValue('te_aw_p_sent_mid')|1]#!\\n轰炸同一敌人的其他国家：#v [Country.MakeScope.ScriptValue('te_aw_with_now')|1]#!\\n敌方防空：#v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|1]#!\\n\\n突防比例为轰炸机实力（我方加他方）占三者总和的比例。地区所受破坏不会超过它。我方实力等于轰炸联队数乘以其[concept_te_aw_effectiveness]。\\n所有任务合为一股力量出动。"
+ },
+ "te_aw_share_tt": {
+  "en": "The share of our wings on all three missions together. The table compares it with 25% less and 25% more, once our wings have changed role. All missions fly as one force, so splitting them doesn't weaken it.",
+  "zh": "我方投入全部三项任务的联队合计占比。表中将其与联队完成转换角色后减少25%和增加25%的情形作比较。所有任务合为一股力量出动，因此分散任务不会削弱它。"
+ },
+ "te_aw_status_no_reach": {
+  "en": "Status: #v No enemy in reach#!",
+  "zh": "状态：#v 航程内没有敌人#!"
+ },
+ "te_aw_status_no_reach_tt": {
+  "en": "No enemy state is in range of an $building_air_base$ on our side. Bombers reach the base's own [concept_strategic_region], the states next to the base's state or across a sea from it, and the regions those states lie in. A base in an occupied state can't launch them.",
+  "zh": "我方任何$building_air_base$的航程内都没有敌方地区。轰炸机可到达基地所在的[concept_strategic_region]、与基地所在地区相邻或隔海相望的地区，以及这些地区所在的区域。被占领地区的基地无法出动轰炸机。"
+ },
+ "te_aw_status_peace": {
+  "en": "Status: #v At peace#!",
+  "zh": "状态：#v 和平#!"
+ },
+ "te_aw_tab_met_tt": {
+  "en": "#b Not open yet#!\\nThe Air War opens with the next month.",
+  "zh": "#b 尚未开放#!\\n空战将于下个月开放。"
+ },
+ "te_aw_tab_unlock_tt": {
+  "en": "We have an $building_air_base$, or an enemy's bombers reach us",
+  "zh": "我们拥有$building_air_base$，或敌方轰炸机能打到我们"
+ },
+ "te_aw_tech_none": {
+  "en": "No bonus yet",
+  "zh": "尚无加成"
+ },
+ "te_aw_war_col_ours": {
+  "en": "#b Ours#!",
+  "zh": "#b 我方#!"
+ },
+ "te_aw_war_col_theirs": {
+  "en": "#b Theirs#!",
+  "zh": "#b 敌方#!"
+ },
+ "te_aw_war_crew": {
+  "en": "Aircrew killed",
+  "zh": "机组阵亡"
+ },
+ "te_aw_war_crew_tt": {
+  "en": "The 300 people who fly a wing die with it, and are counted once a whole wing is gone.",
+  "zh": "驾驶一支联队的300人随联队一同丧生，整支联队损失后才计入。"
+ },
+ "te_aw_war_dead": {
+  "en": "Civilians killed",
+  "zh": "平民死亡"
+ },
+ "te_aw_war_dead_tt": {
+  "en": "Ours: the people of our states whom raids have killed in this war.\\nTheirs: the people whom our own raids have killed.",
+  "zh": "我方：本场战争中我方地区因空袭丧生的人口。\\n敌方：死于我方空袭的人口。"
+ },
+ "te_aw_war_ind": {
+  "en": "Manufacturing lost",
+  "zh": "制造业损失"
+ },
+ "te_aw_war_ind_tt": {
+  "en": "The manufacturing [concept_throughput] that bomb damage takes now, as an average over all the factories of the country.\\nTheirs: only states our own raids have hit, against all the countries we have bombed.",
+  "zh": "轰炸破坏当前削减的制造业[concept_throughput]，为全国所有工厂的平均值。\\n敌方：仅计我方空袭打击过的地区，涵盖我方轰炸过的所有国家。"
+ },
+ "te_aw_war_lost": {
+  "en": "Wings lost",
+  "zh": "损失联队"
+ },
+ "te_aw_war_lost_tt": {
+  "en": "Ours: bombers and interceptors lost in this war.\\nTheirs: interceptors our bombers shot down, and enemy bombers lost over our states.",
+  "zh": "我方：本场战争中损失的轰炸机和拦截机。\\n敌方：被我方轰炸机击落的拦截机，以及在我方地区上空损失的敌方轰炸机。"
+ },
+ "te_aw_war_rail": {
+  "en": "Infrastructure lost",
+  "zh": "基础设施损失"
+ },
+ "te_aw_war_rail_tt": {
+  "en": "The [concept_infrastructure] that bomb damage takes now, as an average over the whole country.\\nTheirs: only states our own raids have hit, against all the countries we have bombed.",
+  "zh": "轰炸破坏当前削减的[concept_infrastructure]，为全国平均值。\\n敌方：仅计我方空袭打击过的地区，涵盖我方轰炸过的所有国家。"
+ },
+ "te_aw_war_states": {
+  "en": "States damaged",
+  "zh": "受损地区"
+ },
+ "te_aw_war_states_tt": {
+  "en": "States that still have bomb damage.\\nTheirs: only states our own raids have hit.",
+  "zh": "仍有轰炸破坏的地区。\\n敌方：仅计我方空袭打击过的地区。"
+ },
+ "te_aw_wings_bombers": {
+  "en": "Bombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!",
+  "zh": "轰炸机：#v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!"
+ },
+ "te_aw_wings_forming": {
+  "en": "Forming: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!",
+  "zh": "组建中：#v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!"
+ },
+ "te_aw_wings_interceptors": {
+  "en": "Interceptors: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!",
+  "zh": "拦截机：#v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!"
  },
  "te_backstop_provider_needs_bank_tt": {
   "en": "The provider has a national bank and is not a command economy",
@@ -44428,20 +45016,124 @@
   "zh": "我们当前的方针是#v 报复#!。"
  },
  "te_io_acts_1": {
-  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
-  "zh": "该国的[concept_diplomatic_maneuvers]为#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!，当它攻击某个成员时，其他成员更愿意回应。"
+  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
+  "zh": "该国的[concept_diplomatic_maneuvers]为#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_5')|0]#!，当它攻击某个成员时，其他成员更愿意回应。"
  },
  "te_io_acts_2": {
-  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage].",
-  "zh": "成员将其货物拒之门外：该国的[concept_trade_advantage]为#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!。"
+  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|0]%#! [concept_trade_advantage].",
+  "zh": "成员将其货物拒之门外：该国的[concept_trade_advantage]为#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|0]%#!。"
  },
  "te_io_acts_3": {
-  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige].",
-  "zh": "其行径受到谴责：该国的[concept_prestige]为#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!。"
+  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|0]%#! [concept_prestige].",
+  "zh": "其行径受到谴责：该国的[concept_prestige]为#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|0]%#!。"
  },
  "te_io_answer_tt": {
   "en": "We join the diplomatic play on the side of [SCOPE.sCountry('te_io_target').GetName], or its war if one has begun, and our relations with it improve by #positive_value 15#!.",
   "zh": "我们在外交博弈中加入[SCOPE.sCountry('te_io_target').GetName]一方，若战争已经爆发则加入其战争，我们与该国的关系改善#positive_value 15#!。"
+ },
+ "te_io_ask_agrees_tt": {
+  "en": "It would agree. Its reasons are shown in its diplomatic actions",
+  "zh": "它会同意。其理由显示在它的外交行动中"
+ },
+ "te_io_ask_ai_base": {
+  "en": "from giving its vote away",
+  "zh": "出于不愿轻易让出选票"
+ },
+ "te_io_ask_ai_obligation": {
+  "en": "from the [concept_obligation] [SCOPE.sCountry('actor').GetName] would owe us",
+  "zh": "出于[SCOPE.sCountry('actor').GetName]将欠我们的[concept_obligation]"
+ },
+ "te_io_ask_ai_relations": {
+  "en": "from our [concept_relations] with [SCOPE.sCountry('actor').GetName]",
+  "zh": "出于我们与[SCOPE.sCountry('actor').GetName]的[concept_relations]"
+ },
+ "te_io_ask_ai_rivalry": {
+  "en": "from [SCOPE.sCountry('actor').GetName] being our [concept_rivalry]",
+  "zh": "出于[SCOPE.sCountry('actor').GetName]是我们的[concept_rivalry]"
+ },
+ "te_io_ask_ai_tt": {
+  "en": "It is not ruled by a player. A player is asked from its diplomatic actions",
+  "zh": "它不由玩家控制。对玩家的请求通过其外交行动提出"
+ },
+ "te_io_ask_ai_view": {
+  "en": "from what we think of the motion",
+  "zh": "出于我们对该动议的看法"
+ },
+ "te_io_ask_fresh_tt": {
+  "en": "Nobody has asked it for its vote on this motion yet",
+  "zh": "尚无人就此动议请求过它的选票"
+ },
+ "te_io_ask_no_debt_tt": {
+  "en": "We don't owe it an [concept_obligation] already",
+  "zh": "我们尚未欠它[concept_obligation]"
+ },
+ "te_io_ask_open_tt": {
+  "en": "We both have a vote on the motion, and it has not voted yet",
+  "zh": "双方都对该动议有表决权，且它尚未投票"
+ },
+ "te_io_ask_struck_against_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] votes against the motion [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]. We owe it an [concept_obligation]",
+  "zh": "[SCOPE.sCountry('target_country').GetName]对动议投反对票（[ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]）。我们欠它一项[concept_obligation]"
+ },
+ "te_io_ask_struck_for_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] votes for the motion [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]. We owe it an [concept_obligation]",
+  "zh": "[SCOPE.sCountry('target_country').GetName]对动议投赞成票（[ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]）。我们欠它一项[concept_obligation]"
+ },
+ "te_io_ask_vote_against_action": {
+  "en": "Ask for a Vote Against",
+  "zh": "请求投反对票"
+ },
+ "te_io_ask_vote_against_action_action_name": {
+  "en": "A request for a vote against a motion",
+  "zh": "请求对某项动议投反对票"
+ },
+ "te_io_ask_vote_against_action_action_propose_name": {
+  "en": "Ask for Its Vote",
+  "zh": "请求其投票"
+ },
+ "te_io_ask_vote_for_action": {
+  "en": "Ask for a Vote For",
+  "zh": "请求投赞成票"
+ },
+ "te_io_ask_vote_for_action_action_name": {
+  "en": "A request for a vote for a motion",
+  "zh": "请求对某项动议投赞成票"
+ },
+ "te_io_ask_vote_for_action_action_propose_name": {
+  "en": "Ask for Its Vote",
+  "zh": "请求其投票"
+ },
+ "te_io_ask_wants": {
+  "en": ", which wants to change",
+  "zh": "，它希望修改"
+ },
+ "te_io_ask_what_0": {
+  "en": "before the members",
+  "zh": "提交成员表决的事项"
+ },
+ "te_io_ask_what_1": {
+  "en": "to admit [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "zh": "接纳[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]"
+ },
+ "te_io_ask_what_4": {
+  "en": "to expel [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "zh": "开除[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]"
+ },
+ "te_io_ask_what_5": {
+  "en": "to act against [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "zh": "对[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]采取行动"
+ },
+ "te_io_ask_what_6": {
+  "en": "to change",
+  "zh": "修改"
+ },
+ "te_io_ask_what_7": {
+  "en": "to embargo [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "zh": "对[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]实施禁运"
+ },
+ "te_io_ask_what_8": {
+  "en": "to lift the embargo on [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "zh": "解除对[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]的禁运"
  },
  "te_io_binds_0": {
   "en": "It asks nothing of its members when one of them is attacked.",
@@ -44454,6 +45146,70 @@
  "te_io_binds_2": {
   "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years.",
   "zh": "不参与保卫他国的成员会损失大量好感，且[concept_prestige]#negative_value -10%#!，持续五年。"
+ },
+ "te_io_binds_3": {
+  "en": "A member that stays out of another's defense loses much goodwill.",
+  "zh": "不参与保卫其他成员的成员会大失好感。"
+ },
+ "te_io_binds_4": {
+  "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years, and is put to a vote on expelling it.",
+  "zh": "不参与保卫其他成员的成员会大失好感，五年内[concept_prestige]#negative_value -10%#!，并会被提交表决是否开除。"
+ },
+ "te_io_binds_5": {
+  "en": "A member may stay out of another's defense freely.",
+  "zh": "成员可以自由选择不参与保卫其他成员。"
+ },
+ "te_io_body_1": {
+  "en": "Council",
+  "zh": "理事会"
+ },
+ "te_io_body_10": {
+  "en": "Conference",
+  "zh": "会议"
+ },
+ "te_io_body_11": {
+  "en": "Forum",
+  "zh": "论坛"
+ },
+ "te_io_body_12": {
+  "en": "Group",
+  "zh": "集团"
+ },
+ "te_io_body_13": {
+  "en": "Treaty Organization",
+  "zh": "条约组织"
+ },
+ "te_io_body_2": {
+  "en": "Union",
+  "zh": "联盟"
+ },
+ "te_io_body_3": {
+  "en": "League",
+  "zh": "联合会"
+ },
+ "te_io_body_4": {
+  "en": "Community",
+  "zh": "共同体"
+ },
+ "te_io_body_5": {
+  "en": "Association",
+  "zh": "协会"
+ },
+ "te_io_body_6": {
+  "en": "Organization",
+  "zh": "组织"
+ },
+ "te_io_body_7": {
+  "en": "Commonwealth",
+  "zh": "联邦"
+ },
+ "te_io_body_8": {
+  "en": "Alliance",
+  "zh": "同盟"
+ },
+ "te_io_body_9": {
+  "en": "Pact",
+  "zh": "公约"
  },
  "te_io_btn_act": {
   "en": "Act Against",
@@ -44468,8 +45224,8 @@
   "zh": "提议"
  },
  "te_io_btn_admit_tt": {
-  "en": "Moves that the members admit this country.",
-  "zh": "提议成员接纳该国。"
+  "en": "Moves that the members admit this country. Where the rules want no vote, it joins at once.",
+  "zh": "动议让成员接纳该国。若规则无需表决，它会立即加入。"
  },
  "te_io_btn_against": {
   "en": "Vote Against",
@@ -44484,8 +45240,32 @@
   "zh": "申请加入"
  },
  "te_io_btn_apply_tt": {
-  "en": "Asks the members to admit us. They vote, each by its relations with us.",
-  "zh": "请求成员接纳我们。各成员依据与我们的关系投票。"
+  "en": "Asks for a seat. Where it is open to us we have one at once. Otherwise the members vote, each by its relations with us.",
+  "zh": "申请一个席位。若向我们开放，我们立即获得席位。否则由成员表决，各自依据与我们的关系投票。"
+ },
+ "te_io_btn_ask_against": {
+  "en": "Against",
+  "zh": "反对"
+ },
+ "te_io_btn_ask_against_tt": {
+  "en": "Asks this member to vote against the motion. It votes at once, and we owe it an [concept_obligation].",
+  "zh": "请求该成员对动议投反对票。它会立即投票，我们欠它一项[concept_obligation]。"
+ },
+ "te_io_btn_ask_for": {
+  "en": "Ask For",
+  "zh": "请求赞成"
+ },
+ "te_io_btn_ask_for_tt": {
+  "en": "Asks this member to vote for the motion. It votes at once, and we owe it an [concept_obligation].",
+  "zh": "请求该成员对动议投赞成票。它会立即投票，我们欠它一项[concept_obligation]。"
+ },
+ "te_io_btn_embargo": {
+  "en": "Embargo",
+  "zh": "禁运"
+ },
+ "te_io_btn_embargo_tt": {
+  "en": "Moves that the members lay an [concept_embargo] on this country together. Relations of each member that votes for it fall by #negative_value 30#! with that country, and its embargo begins at once if they are then Poor or worse. While it lasts, the member's seat takes less [concept_influence], by half of what the embargo costs. Members that vote against stay out and lose #negative_value 10#! relations with each that takes part.",
+  "zh": "动议让成员共同对该国实施[concept_embargo]。每个投赞成票的成员与该国的关系下降#negative_value 30#!，若此后关系为恶劣或更差，其禁运立即开始。禁运持续期间，该成员的席位占用的[concept_influence]减少，减少额为禁运花费的一半。投反对票的成员不参与，并与每个参与者的关系下降#negative_value 10#!。"
  },
  "te_io_btn_expel": {
   "en": "Expel",
@@ -44508,16 +45288,36 @@
   "zh": "创建"
  },
  "te_io_btn_found_tt": {
-  "en": "Founds the organization with the countries listed as members. One that won't sit with another on the list stays out.",
-  "zh": "与名单所列国家作为成员创建该组织。不愿与名单上另一国同席的国家不会加入。"
+  "en": "Founds the organization with the willing countries you haven't left out as members. One that won't sit with another on the list stays out.",
+  "zh": "以你未剔除且愿意加入的国家为成员创建该组织。不愿与名单上另一国同席的国家不会加入。"
+ },
+ "te_io_btn_invite": {
+  "en": "Ask It to Join",
+  "zh": "邀请加入"
+ },
+ "te_io_btn_invite_tt": {
+  "en": "Counts this country among the first members, or leaves it out. A country left out can still join later.",
+  "zh": "将该国计入首批成员，或将其排除。被排除的国家以后仍可加入。"
  },
  "te_io_btn_leave": {
   "en": "Leave",
   "zh": "退出"
  },
+ "te_io_btn_leave_out": {
+  "en": "Leave Out",
+  "zh": "排除"
+ },
  "te_io_btn_leave_tt": {
-  "en": "We give up our place at once, and every member thinks a little less of us (#negative_value -10#! relations).",
-  "zh": "我们立即放弃席位，每个成员对我们的看法都略有下降（关系#negative_value -10#!）。"
+  "en": "We give up our place at once, at the price the rule on leaving sets.",
+  "zh": "我们立即放弃席位，代价按退出规则确定。"
+ },
+ "te_io_btn_lift": {
+  "en": "Lift Embargo",
+  "zh": "解除禁运"
+ },
+ "te_io_btn_lift_tt": {
+  "en": "Moves that the members lift their embargo. A majority is always enough. Embargoes that members laid for themselves stay.",
+  "zh": "动议让成员解除禁运。简单多数即可。成员自行实施的禁运保持不变。"
  },
  "te_io_btn_new": {
   "en": "Found an Organization",
@@ -44527,17 +45327,93 @@
   "en": "Choose a purpose and whom it is for, and see who would come.",
   "zh": "选择宗旨和面向对象，看看哪些国家会加入。"
  },
+ "te_io_country_item_tt": {
+  "en": "#header [ScriptContainer.GetCustom('te_io_name')]#!\\nOpens its page: its members, rules and votes.",
+  "zh": "#header [ScriptContainer.GetCustom('te_io_name')]#!\\n打开其页面：成员、规则和表决。"
+ },
  "te_io_draft_gives": {
-  "en": "[ScriptContainer.GetCustom('te_io_offers_t')] It is for [ScriptContainer.GetCustom('te_io_for_t')].",
-  "zh": "[ScriptContainer.GetCustom('te_io_offers_t')]它面向[ScriptContainer.GetCustom('te_io_for_t')]。"
+  "en": "[ScriptContainer.GetCustom('te_io_offers_1_t')][ScriptContainer.GetCustom('te_io_offers_2_t')][ScriptContainer.GetCustom('te_io_offers_3_t')]It is for [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$.",
+  "zh": "[ScriptContainer.GetCustom('te_io_offers_1_t')][ScriptContainer.GetCustom('te_io_offers_2_t')][ScriptContainer.GetCustom('te_io_offers_3_t')]它面向[ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$。"
  },
  "te_io_draft_willing": {
   "en": "Would join us today: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!",
   "zh": "现在愿意与我们一起加入的国家：#v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!"
  },
  "te_io_draft_willing_tt": {
-  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing. Players are asked once it is founded.",
-  "zh": "#header 愿意加入#!\\n该组织所面向的国家中，与我们的关系、自身需求及其他成员身份都有利于加入的国家。至少须有两国愿意。玩家会在组织创建后收到询问。"
+  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing and asked. Players are asked once it is founded.",
+  "zh": "#header 愿意加入#!\\n该组织所面向的国家中，与我们的关系、自身需求及其他成员身份都有利于加入的国家。至少须有两国愿意并受邀。玩家会在组织创建后收到询问。"
+ },
+ "te_io_eb_many": {
+  "en": ": one does with [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag] and others, listed on the page",
+  "zh": "：与[GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag]等成员之间有禁运，详见页面列表"
+ },
+ "te_io_eb_one": {
+  "en": ": one does with [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag]",
+  "zh": "：与[GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag]之间有禁运"
+ },
+ "te_io_emblem_10_tt": {
+  "en": "Amphora",
+  "zh": "双耳陶瓶"
+ },
+ "te_io_emblem_11_tt": {
+  "en": "Atom",
+  "zh": "原子"
+ },
+ "te_io_emblem_12_tt": {
+  "en": "Poppy",
+  "zh": "罂粟花"
+ },
+ "te_io_emblem_13_tt": {
+  "en": "Quill",
+  "zh": "羽毛笔"
+ },
+ "te_io_emblem_14_tt": {
+  "en": "Ballot Box",
+  "zh": "投票箱"
+ },
+ "te_io_emblem_15_tt": {
+  "en": "Planet",
+  "zh": "行星"
+ },
+ "te_io_emblem_16_tt": {
+  "en": "Globe",
+  "zh": "地球仪"
+ },
+ "te_io_emblem_1_tt": {
+  "en": "Swords",
+  "zh": "双剑"
+ },
+ "te_io_emblem_2_tt": {
+  "en": "Scales",
+  "zh": "天平"
+ },
+ "te_io_emblem_3_tt": {
+  "en": "Dove",
+  "zh": "鸽子"
+ },
+ "te_io_emblem_4_tt": {
+  "en": "Anchor",
+  "zh": "船锚"
+ },
+ "te_io_emblem_5_tt": {
+  "en": "Helmet",
+  "zh": "头盔"
+ },
+ "te_io_emblem_6_tt": {
+  "en": "Flag",
+  "zh": "旗帜"
+ },
+ "te_io_emblem_7_tt": {
+  "en": "Coins",
+  "zh": "钱币"
+ },
+ "te_io_emblem_8_tt": {
+  "en": "Granary",
+  "zh": "粮仓"
+ },
+ "te_io_emblem_9_tt": {
+  "en": "Leaf",
+  "zh": "树叶"
  },
  "te_io_ev_nm_110": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
@@ -44554,6 +45430,26 @@
  "te_io_ev_nm_310": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Council",
   "zh": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]理事会"
+ },
+ "te_io_ev_nq_1": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_adj_t')][GetPlayer.GetCustom('te_io_ev_body_t')]"
+ },
+ "te_io_ev_nq_3": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_adj_t')][GetPlayer.GetCustom('te_io_ev_word_t')][GetPlayer.GetCustom('te_io_ev_body_t')]"
+ },
+ "te_io_ev_nq_2": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_of_t')]",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_of_t')][GetPlayer.GetCustom('te_io_ev_body_t')]"
+ },
+ "te_io_ev_nq_4": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_states_t')] States",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_states_t')]国家[GetPlayer.GetCustom('te_io_ev_body_t')]"
+ },
+ "te_io_ev_people": {
+  "en": "$te_io_ev_culture$ Peoples",
+  "zh": "$te_io_ev_culture$民族"
  },
  "te_io_ev_what_0": {
   "en": "on a motion",
@@ -44579,6 +45475,18 @@
   "en": "to act against [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
   "zh": "对[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]采取行动"
  },
+ "te_io_ev_what_6": {
+  "en": "to change",
+  "zh": "修改"
+ },
+ "te_io_ev_what_7": {
+  "en": "to embargo [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "zh": "对[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]实施禁运"
+ },
+ "te_io_ev_what_8": {
+  "en": "to lift the embargo on [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "zh": "解除对[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]的禁运"
+ },
  "te_io_for_any": {
   "en": "any country",
   "zh": "任何国家"
@@ -44590,6 +45498,14 @@
  "te_io_for_heritage": {
   "en": "countries that share a heritage with [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]",
   "zh": "与[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]共享传承的国家"
+ },
+ "te_io_for_named": {
+  "en": "the countries its charter names",
+  "zh": "宪章列名的国家"
+ },
+ "te_io_for_regions": {
+  "en": "countries in",
+  "zh": "以下地区的国家："
  },
  "te_io_for_unaligned": {
   "en": "countries outside any [concept_power_bloc]",
@@ -44603,45 +45519,153 @@
   "en": "What is it for?",
   "zh": "宗旨是什么？"
  },
+ "te_io_found_regions": {
+  "en": "Continents and Their Parts",
+  "zh": "各大洲及其分区"
+ },
  "te_io_found_title": {
   "en": "Found an Organization",
   "zh": "创建组织"
  },
  "te_io_gives_1": {
-  "en": "Each member's units defend at #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#! and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
-  "zh": "每个成员的部队防御提高#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#!，且[concept_diplomatic_maneuvers]#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!。当某个成员遭到攻击时，其他成员会被要求与之并肩。"
+  "en": "Each member's units gain experience #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! faster and train #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! faster, and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
+  "zh": "每个成员的部队获得经验的速度加快#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#!，训练速度加快#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#!，且[concept_diplomatic_maneuvers]#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]#!。当某个成员遭到攻击时，其他成员会被要求与之并肩。"
  },
  "te_io_gives_2": {
-  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! trade capacity.",
-  "zh": "每个成员的[concept_trade_advantage]#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!，贸易容量#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!。"
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#! trade capacity.",
+  "zh": "每个成员的[concept_trade_advantage]#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#!，贸易容量#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#!。"
  },
  "te_io_gives_3": {
-  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! faster. Members grow friendlier every year.",
-  "zh": "每个成员的[concept_prestige]#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!，[concept_infamy]消退速度加快#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#!，关系改善速度加快#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!。成员之间每年都更加友好。"
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|1]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_5')|1]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_10')|1]%#! faster. Members grow friendlier every year.",
+  "zh": "每个成员的[concept_prestige]#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|1]%#!，[concept_infamy]消退速度加快#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_5')|1]%#!，关系改善速度加快#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_10')|1]%#!。成员之间每年都更加友好。"
  },
  "te_io_item_line": {
   "en": "[ScriptContainer.GetCustom('te_io_kind_t')], [ScriptContainer.GetVariableValue('te_io_n')|0] members",
   "zh": "[ScriptContainer.GetCustom('te_io_kind_t')]，[ScriptContainer.GetVariableValue('te_io_n')|0]个成员"
  },
+ "te_io_join_fixed_tt": {
+  "en": "We become a member. The seat takes #negative_value [SCOPE.ScriptValue('te_io_price')|0]#! [concept_influence] for as long as we stay.",
+  "zh": "我们成为成员。只要留在其中，席位就占用#negative_value [SCOPE.ScriptValue('te_io_price')|0]#! [concept_influence]。"
+ },
  "te_io_join_tt": {
-  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade, #negative_value 50#! for consultation, and twice that from a great power.",
-  "zh": "我们成为成员。只要留在其中，席位就持续占用[concept_influence]：防务组织为#negative_value 100#!，第三个成员之后每多一个成员再加5；贸易组织为#negative_value 75#!；协商组织为#negative_value 50#!；列强则加倍。"
+  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade and 25 more for each 100% of strength past the first, and #negative_value 50#! for consultation and 1 more for every 2 members past the tenth, up to 75. A major power pays twice that, and a great power four times. An organization with several purposes takes the sum.",
+  "zh": "我们成为成员。只要留在其中，席位就持续占用[concept_influence]：防务组织为#negative_value 100#!，第三个成员之后每多一个成员再加5；贸易组织为#negative_value 75#!，强度超过第一个100%后每多100%再加25；协商组织为#negative_value 50#!，第十个成员之后每多2个成员再加1，至多75。主要政权支付两倍，列强支付四倍。兼有数项宗旨的组织按总和计算。"
  },
  "te_io_kind_1": {
   "en": "Defense",
   "zh": "防务"
  },
+ "te_io_kind_12": {
+  "en": "Defense and Trade",
+  "zh": "防务与贸易"
+ },
+ "te_io_kind_123": {
+  "en": "Defense, Trade and Consultation",
+  "zh": "防务、贸易与协商"
+ },
+ "te_io_kind_13": {
+  "en": "Defense and Consultation",
+  "zh": "防务与协商"
+ },
  "te_io_kind_2": {
   "en": "Trade",
-  "zh": "交换"
+  "zh": "贸易"
+ },
+ "te_io_kind_23": {
+  "en": "Trade and Consultation",
+  "zh": "贸易与协商"
  },
  "te_io_kind_3": {
   "en": "Consultation",
   "zh": "协商"
  },
+ "te_io_lean_1": {
+  "en": "#positive_value Firmly for#!",
+  "zh": "#positive_value 坚决赞成#!"
+ },
+ "te_io_lean_2": {
+  "en": "#positive_value Leans for#!",
+  "zh": "#positive_value 倾向赞成#!"
+ },
+ "te_io_lean_3": {
+  "en": "Undecided",
+  "zh": "未决定"
+ },
+ "te_io_lean_4": {
+  "en": "#negative_value Leans against#!",
+  "zh": "#negative_value 倾向反对#!"
+ },
+ "te_io_lean_5": {
+  "en": "#negative_value Firmly against#!",
+  "zh": "#negative_value 坚决反对#!"
+ },
+ "te_io_lean_base_admit": {
+  "en": "\\n• Newcomers are welcome: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "zh": "\\n• 欢迎新成员：[ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_base_lift": {
+  "en": "\\n• How long the embargo has stood: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "zh": "\\n• 禁运已持续的时间：[ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_base_wary": {
+  "en": "\\n• Wariness of such a step: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "zh": "\\n• 对此类举措的戒心：[ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_cost_admit": {
+  "en": "\\n• Little [concept_influence] left, and a bigger defense takes more: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "zh": "\\n• [concept_influence]所剩无几，而更大的防务组织占用更多：[ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_cost_charter": {
+  "en": "\\n• What the rule asks of it: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "zh": "\\n• 该规则对它的要求：[ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_cost_embargo": {
+  "en": "\\n• Too little [concept_influence] for its half of an [concept_embargo]: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "zh": "\\n• [concept_influence]不足以承担[concept_embargo]的一半：[ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_need_charter": {
+  "en": "\\n• What it gets from the organization: [ScriptContainer.GetVariableValue('te_io_l2')|+0]",
+  "zh": "\\n• 它从该组织获得的好处：[ScriptContainer.GetVariableValue('te_io_l2')|+0]"
+ },
+ "te_io_lean_need_rule": {
+  "en": "\\n• What the new rule does for it: [ScriptContainer.GetVariableValue('te_io_l2')|+0]",
+  "zh": "\\n• 新规则对它的好处：[ScriptContainer.GetVariableValue('te_io_l2')|+0]"
+ },
+ "te_io_lean_parts": {
+  "en": "\\n\\nHow it leans on the motion: [ScriptContainer.GetVariableValue('te_io_rl')|+0]. 10 or more leans for, -10 or less against.[ScriptContainer.GetCustom('te_io_lean_1_t')][ScriptContainer.GetCustom('te_io_lean_2_t')][ScriptContainer.GetCustom('te_io_lean_3_t')][ScriptContainer.GetCustom('te_io_lean_4_t')][ScriptContainer.GetCustom('te_io_lean_5_t')]",
+  "zh": "\\n\\n对该动议的倾向：[ScriptContainer.GetVariableValue('te_io_rl')|+0]。10或以上为倾向赞成，-10或以下为倾向反对。[ScriptContainer.GetCustom('te_io_lean_1_t')][ScriptContainer.GetCustom('te_io_lean_2_t')][ScriptContainer.GetCustom('te_io_lean_3_t')][ScriptContainer.GetCustom('te_io_lean_4_t')][ScriptContainer.GetCustom('te_io_lean_5_t')]"
+ },
+ "te_io_lean_rel_members": {
+  "en": "\\n• Its relations with the other members: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "zh": "\\n• 它与其他成员的关系：[ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_rel_mover": {
+  "en": "\\n• Its relations with whoever proposed it: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "zh": "\\n• 它与提案方的关系：[ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_rel_subject": {
+  "en": "\\n• Its relations with [ScriptContainer.MakeScope.Var('te_io_lw').GetCountry.GetNameNoFlag]: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "zh": "\\n• 它与[ScriptContainer.MakeScope.Var('te_io_lw').GetCountry.GetNameNoFlag]的关系：[ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_ties_act": {
+  "en": "\\n• Rivalry, alliance or a shared bloc with that country: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "zh": "\\n• 与该国的宿敌关系、同盟或共同集团：[ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_admit": {
+  "en": "\\n• War or rivalry with that country, or the organization not being meant for it: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "zh": "\\n• 与该国的战争或宿敌关系，或该组织并非面向它：[ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_embargo": {
+  "en": "\\n• Rivalry, alliance or a shared bloc with that country, or a trade deal an [concept_embargo] would end: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "zh": "\\n• 与该国的宿敌关系、同盟或共同集团，或会因[concept_embargo]终止的贸易协议：[ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_expel": {
+  "en": "\\n• That country is at war with a member, or stayed out of a call: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "zh": "\\n• 该国正与某成员交战，或曾拒绝召集：[ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
  "te_io_mod_charter": {
-  "en": "Deeper Charters",
-  "zh": "深化宪章"
+  "en": "Shared Authority",
+  "zh": "权威共享"
  },
  "te_io_mod_con": {
   "en": "Standing Consultation",
@@ -44654,6 +45678,18 @@
  "te_io_mod_inf": {
   "en": "Seats in Organizations",
   "zh": "组织席位"
+ },
+ "te_io_mod_peace": {
+  "en": "Pledged to Peace",
+  "zh": "和平承诺"
+ },
+ "te_io_mod_tin": {
+  "en": "Tariffs Forgone on Imports",
+  "zh": "放弃的进口关税"
+ },
+ "te_io_mod_tout": {
+  "en": "Tariffs Forgone on Exports",
+  "zh": "放弃的出口关税"
  },
  "te_io_mod_trd": {
   "en": "Common Trade",
@@ -44691,13 +45727,53 @@
   "en": "Motion: act against [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
   "zh": "动议：对[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]采取行动"
  },
+ "te_io_motion_6": {
+  "en": "Motion: change",
+  "zh": "动议：修改"
+ },
+ "te_io_motion_7": {
+  "en": "Motion: embargo [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "zh": "动议：对[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]实施禁运"
+ },
+ "te_io_motion_8": {
+  "en": "Motion: lift the embargo on [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "zh": "动议：解除对[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]的禁运"
+ },
+ "te_io_name_body": {
+  "en": "Body",
+  "zh": "机构类型"
+ },
+ "te_io_name_form": {
+  "en": "Form",
+  "zh": "名称形式"
+ },
+ "te_io_name_place": {
+  "en": "Place",
+  "zh": "地域"
+ },
+ "te_io_name_usual": {
+  "en": "By Itself",
+  "zh": "自动命名"
+ },
+ "te_io_name_usual_tt": {
+  "en": "#header By Itself#!\\nThe usual name for what it does and whom it is for.",
+  "zh": "#header 自动命名#!\\n按其职能和面向对象使用的惯常名称。"
+ },
  "te_io_nation_row_tt": {
   "en": "#header $te_io_title$#!\\nHow many this country is a member of. Each membership takes [concept_influence], whatever bloc the country is in.",
   "zh": "#header $te_io_title$#!\\n该国加入的组织数量。无论该国身处哪个集团，每个成员身份都占用[concept_influence]。"
  },
+ "te_io_need_door": {
+  "en": "Its rules let countries apply",
+  "zh": "其规则允许国家申请"
+ },
  "te_io_need_fit": {
   "en": "The organization would be meant for us too",
   "zh": "该组织也面向我们"
+ },
+ "te_io_need_founder": {
+  "en": "We may bring countries in: only the founder can where it invites, and nobody can where it is closed",
+  "zh": "我们可以吸收国家加入：邀请制下仅创始国可以，封闭制下无人可以"
  },
  "te_io_need_free": {
   "en": "The members are acting against nobody yet",
@@ -44711,6 +45787,14 @@
   "en": "We have the [concept_influence] for a seat",
   "zh": "我们有足够的[concept_influence]占一个席位"
  },
+ "te_io_need_its_seat": {
+  "en": "The country didn't come in with its overlord",
+  "zh": "该国并非随宗主国一起加入"
+ },
+ "te_io_need_may_sit": {
+  "en": "Its rule on subjects lets us sit",
+  "zh": "其附属国规则允许我们加入"
+ },
  "te_io_need_member": {
   "en": "We are a member",
   "zh": "我们是成员"
@@ -44718,6 +45802,14 @@
  "te_io_need_members": {
   "en": "At least two countries would join",
   "zh": "至少有两个国家愿意加入"
+ },
+ "te_io_need_no_embargo": {
+  "en": "No [concept_embargo] stands between us and a member[GetPlayer.GetCustom('te_io_eb_t')]",
+  "zh": "我们与任何成员之间没有[concept_embargo][GetPlayer.GetCustom('te_io_eb_t')]"
+ },
+ "te_io_need_no_joint": {
+  "en": "The members embargo nobody together yet",
+  "zh": "成员目前尚未共同对任何国家实施禁运"
  },
  "te_io_need_other": {
   "en": "The country is not our own",
@@ -44727,9 +45819,25 @@
   "en": "We are not a member",
   "zh": "我们不是成员"
  },
+ "te_io_need_own_seat": {
+  "en": "We don't sit there with our overlord, which votes, leaves and proposes for us",
+  "zh": "我们并非随宗主国加入、由其代为投票、退出和提案"
+ },
+ "te_io_need_proposer": {
+  "en": "We may propose: any member can, or only the one with the most [concept_prestige]",
+  "zh": "我们可以提案：任何成员均可，或仅限[concept_prestige]最高的成员"
+ },
  "te_io_need_settled": {
   "en": "The [concept_influence] for a seat we took in the last three days has been counted",
   "zh": "我们在过去三天内获得的席位所带来的[concept_influence]已计入"
+ },
+ "te_io_need_share_more_tech": {
+  "en": "We have [GetTechnology('intergovernmental_organizations').GetName]",
+  "zh": "我们拥有[GetTechnology('intergovernmental_organizations').GetName]"
+ },
+ "te_io_need_share_tech": {
+  "en": "We have [GetTechnology('multilateral_alliances').GetName] or [GetTechnology('international_exchange_standards').GetName]",
+  "zh": "我们拥有[GetTechnology('multilateral_alliances').GetName]或[GetTechnology('international_exchange_standards').GetName]"
  },
  "te_io_need_sovereign": {
   "en": "We conduct our own foreign policy",
@@ -44738,6 +45846,10 @@
  "te_io_need_tech": {
   "en": "We have the technology for this purpose: [GetTechnology('international_exchange_standards').GetName] for trade, [GetTechnology('multilateral_alliances').GetName] for defense and consultation",
   "zh": "我们拥有这一宗旨所需的科技：贸易需要[GetTechnology('international_exchange_standards').GetName]，防务和协商需要[GetTechnology('multilateral_alliances').GetName]"
+ },
+ "te_io_need_unbound": {
+  "en": "No organization we are in clashes with this one: where they share a purpose, neither wants to be our only one for it. If it is for defense, we haven't promised $te_neutrality$",
+  "zh": "我们加入的组织与此组织没有冲突：宗旨相同时，任何一方都不要求独占。若为防务组织，我们也未承诺$te_neutrality$"
  },
  "te_io_need_vote": {
   "en": "A motion waits for our vote",
@@ -44771,6 +45883,82 @@
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
   "zh": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]条约组织"
  },
+ "te_io_nm_111": {
+  "en": "Western European Treaty Organization",
+  "zh": "西欧条约组织"
+ },
+ "te_io_nm_112": {
+  "en": "Central European Treaty Organization",
+  "zh": "中欧条约组织"
+ },
+ "te_io_nm_113": {
+  "en": "Southern European Treaty Organization",
+  "zh": "南欧条约组织"
+ },
+ "te_io_nm_114": {
+  "en": "Northern European Treaty Organization",
+  "zh": "北欧条约组织"
+ },
+ "te_io_nm_115": {
+  "en": "Balkan Treaty Organization",
+  "zh": "巴尔干条约组织"
+ },
+ "te_io_nm_116": {
+  "en": "Eastern European Treaty Organization",
+  "zh": "东欧条约组织"
+ },
+ "te_io_nm_121": {
+  "en": "North American Treaty Organization",
+  "zh": "北美条约组织"
+ },
+ "te_io_nm_122": {
+  "en": "Central American Treaty Organization",
+  "zh": "中美洲条约组织"
+ },
+ "te_io_nm_123": {
+  "en": "South American Treaty Organization",
+  "zh": "南美条约组织"
+ },
+ "te_io_nm_131": {
+  "en": "North African Treaty Organization",
+  "zh": "北非条约组织"
+ },
+ "te_io_nm_132": {
+  "en": "West African Treaty Organization",
+  "zh": "西非条约组织"
+ },
+ "te_io_nm_133": {
+  "en": "Central African Treaty Organization",
+  "zh": "中非条约组织"
+ },
+ "te_io_nm_134": {
+  "en": "East African Treaty Organization",
+  "zh": "东非条约组织"
+ },
+ "te_io_nm_135": {
+  "en": "Southern African Treaty Organization",
+  "zh": "南部非洲条约组织"
+ },
+ "te_io_nm_141": {
+  "en": "Middle Eastern Treaty Organization",
+  "zh": "中东条约组织"
+ },
+ "te_io_nm_142": {
+  "en": "Central Asian Treaty Organization",
+  "zh": "中亚条约组织"
+ },
+ "te_io_nm_143": {
+  "en": "South Asian Treaty Organization",
+  "zh": "南亚条约组织"
+ },
+ "te_io_nm_144": {
+  "en": "East Asian Treaty Organization",
+  "zh": "东亚条约组织"
+ },
+ "te_io_nm_145": {
+  "en": "Southeast Asian Treaty Organization",
+  "zh": "东南亚条约组织"
+ },
  "te_io_nm_201": {
   "en": "European Economic Community",
   "zh": "欧洲经济共同体"
@@ -44794,6 +45982,82 @@
  "te_io_nm_210": {
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
   "zh": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]贸易协会"
+ },
+ "te_io_nm_211": {
+  "en": "Western European Economic Community",
+  "zh": "西欧经济共同体"
+ },
+ "te_io_nm_212": {
+  "en": "Central European Economic Community",
+  "zh": "中欧经济共同体"
+ },
+ "te_io_nm_213": {
+  "en": "Southern European Economic Community",
+  "zh": "南欧经济共同体"
+ },
+ "te_io_nm_214": {
+  "en": "Northern European Economic Community",
+  "zh": "北欧经济共同体"
+ },
+ "te_io_nm_215": {
+  "en": "Balkan Economic Community",
+  "zh": "巴尔干经济共同体"
+ },
+ "te_io_nm_216": {
+  "en": "Eastern European Economic Community",
+  "zh": "东欧经济共同体"
+ },
+ "te_io_nm_221": {
+  "en": "North American Economic Community",
+  "zh": "北美经济共同体"
+ },
+ "te_io_nm_222": {
+  "en": "Central American Economic Community",
+  "zh": "中美洲经济共同体"
+ },
+ "te_io_nm_223": {
+  "en": "South American Economic Community",
+  "zh": "南美经济共同体"
+ },
+ "te_io_nm_231": {
+  "en": "North African Economic Community",
+  "zh": "北非经济共同体"
+ },
+ "te_io_nm_232": {
+  "en": "West African Economic Community",
+  "zh": "西非经济共同体"
+ },
+ "te_io_nm_233": {
+  "en": "Central African Economic Community",
+  "zh": "中非经济共同体"
+ },
+ "te_io_nm_234": {
+  "en": "East African Economic Community",
+  "zh": "东非经济共同体"
+ },
+ "te_io_nm_235": {
+  "en": "Southern African Economic Community",
+  "zh": "南部非洲经济共同体"
+ },
+ "te_io_nm_241": {
+  "en": "Middle Eastern Economic Community",
+  "zh": "中东经济共同体"
+ },
+ "te_io_nm_242": {
+  "en": "Central Asian Economic Community",
+  "zh": "中亚经济共同体"
+ },
+ "te_io_nm_243": {
+  "en": "South Asian Economic Community",
+  "zh": "南亚经济共同体"
+ },
+ "te_io_nm_244": {
+  "en": "East Asian Economic Community",
+  "zh": "东亚经济共同体"
+ },
+ "te_io_nm_245": {
+  "en": "Southeast Asian Economic Community",
+  "zh": "东南亚经济共同体"
  },
  "te_io_nm_301": {
   "en": "European Congress",
@@ -44831,9 +46095,129 @@
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Council",
   "zh": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]理事会"
  },
+ "te_io_nm_311": {
+  "en": "Western European Congress",
+  "zh": "西欧大会"
+ },
+ "te_io_nm_312": {
+  "en": "Central European Congress",
+  "zh": "中欧大会"
+ },
+ "te_io_nm_313": {
+  "en": "Southern European Congress",
+  "zh": "南欧大会"
+ },
+ "te_io_nm_314": {
+  "en": "Northern European Congress",
+  "zh": "北欧大会"
+ },
+ "te_io_nm_315": {
+  "en": "Balkan Congress",
+  "zh": "巴尔干大会"
+ },
+ "te_io_nm_316": {
+  "en": "Eastern European Congress",
+  "zh": "东欧大会"
+ },
+ "te_io_nm_321": {
+  "en": "North American Congress",
+  "zh": "北美大会"
+ },
+ "te_io_nm_322": {
+  "en": "Central American Congress",
+  "zh": "中美洲大会"
+ },
+ "te_io_nm_323": {
+  "en": "South American Congress",
+  "zh": "南美大会"
+ },
+ "te_io_nm_331": {
+  "en": "North African Congress",
+  "zh": "北非大会"
+ },
+ "te_io_nm_332": {
+  "en": "West African Congress",
+  "zh": "西非大会"
+ },
+ "te_io_nm_333": {
+  "en": "Central African Congress",
+  "zh": "中非大会"
+ },
+ "te_io_nm_334": {
+  "en": "East African Congress",
+  "zh": "东非大会"
+ },
+ "te_io_nm_335": {
+  "en": "Southern African Congress",
+  "zh": "南部非洲大会"
+ },
+ "te_io_nm_341": {
+  "en": "Middle Eastern Congress",
+  "zh": "中东大会"
+ },
+ "te_io_nm_342": {
+  "en": "Central Asian Congress",
+  "zh": "中亚大会"
+ },
+ "te_io_nm_343": {
+  "en": "South Asian Congress",
+  "zh": "南亚大会"
+ },
+ "te_io_nm_344": {
+  "en": "East Asian Congress",
+  "zh": "东亚大会"
+ },
+ "te_io_nm_345": {
+  "en": "Southeast Asian Congress",
+  "zh": "东南亚大会"
+ },
+ "te_io_nm_901": {
+  "en": "NATO",
+  "zh": "北大西洋公约组织"
+ },
+ "te_io_nm_902": {
+  "en": "CSTO",
+  "zh": "集体安全条约组织"
+ },
+ "te_io_nm_903": {
+  "en": "ASEAN",
+  "zh": "东南亚国家联盟"
+ },
+ "te_io_nm_904": {
+  "en": "African Union",
+  "zh": "非洲联盟"
+ },
+ "te_io_nm_905": {
+  "en": "BRICS",
+  "zh": "金砖国家"
+ },
+ "te_io_nm_906": {
+  "en": "Gulf Cooperation Council",
+  "zh": "海湾合作委员会"
+ },
+ "te_io_nm_907": {
+  "en": "Alliance of Sahel States",
+  "zh": "萨赫勒国家联盟"
+ },
+ "te_io_nq_1": {
+  "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
+  "zh": "[ScriptContainer.GetCustom('te_io_adj_t')][ScriptContainer.GetCustom('te_io_body_t')]"
+ },
+ "te_io_nq_3": {
+  "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_word_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
+  "zh": "[ScriptContainer.GetCustom('te_io_adj_t')][ScriptContainer.GetCustom('te_io_word_t')][ScriptContainer.GetCustom('te_io_body_t')]"
+ },
+ "te_io_nq_2": {
+  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_of_t')]",
+  "zh": "[ScriptContainer.GetCustom('te_io_of_t')][ScriptContainer.GetCustom('te_io_body_t')]"
+ },
+ "te_io_nq_4": {
+  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_states_t')] States",
+  "zh": "[ScriptContainer.GetCustom('te_io_states_t')]国家[ScriptContainer.GetCustom('te_io_body_t')]"
+ },
  "te_io_offers_1": {
-  "en": "Members' units defend better, and when one is attacked the others are asked to stand with it.",
-  "zh": "成员部队防御更强，当某个成员遭到攻击时，其他成员会被要求与之并肩。"
+  "en": "Members train together, so their units train and gain experience faster, and when one is attacked the others are asked to stand with it.",
+  "zh": "成员共同训练，部队训练和获得经验更快；当某个成员遭到攻击时，其他成员会被要求与之并肩。"
  },
  "te_io_offers_2": {
   "en": "Members trade at an advantage, a larger one the more of the world's economy they make up.",
@@ -44848,32 +46232,84 @@
   "zh": "#header $te_io_title$#!\\n世界上的防务、贸易和协商组织：加入、投票，或创建一个。"
  },
  "te_io_page_acts": {
-  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_t')]",
-  "zh": "正对[ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName]采取行动，还将持续#v [ScriptContainer.GetVariableValue('te_io_am')|0]#!个月。[ScriptContainer.GetCustom('te_io_acts_t')]"
+  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_1_t')][ScriptContainer.GetCustom('te_io_acts_2_t')][ScriptContainer.GetCustom('te_io_acts_3_t')]",
+  "zh": "正对[ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName]采取行动，还将持续#v [ScriptContainer.GetVariableValue('te_io_am')|0]#!个月。[ScriptContainer.GetCustom('te_io_acts_1_t')][ScriptContainer.GetCustom('te_io_acts_2_t')][ScriptContainer.GetCustom('te_io_acts_3_t')]"
+ },
+ "te_io_page_embargo": {
+  "en": "An [concept_embargo] stands between us and #v [GetPlayer.MakeScope.Var('te_io_ec').GetValue|0]#! of the members:",
+  "zh": "我们与#v [GetPlayer.MakeScope.Var('te_io_ec').GetValue|0]#!个成员之间存在[concept_embargo]："
+ },
+ "te_io_page_embargo_tt": {
+  "en": "#header [concept_embargo]#!\\nLaid by us or by them. A country can't join while an embargo stands between it and a member.",
+  "zh": "#header [concept_embargo]#!\\n由我方或对方实施。一国与某成员之间存在禁运时无法加入。"
  },
  "te_io_page_gives_tt": {
-  "en": "#header What It Gives#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\nA country in several organizations for the same purpose has only the best one's bonus. A seat takes #negative_value 100#! [concept_influence] for defense and 5 more for each member past the third, #negative_value 75#! for trade and #negative_value 50#! for consultation, twice that from a great power.",
-  "zh": "#header 成员收益#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\n加入多个同一宗旨组织的国家只享受其中最好的一项加成。席位占用[concept_influence]：防务组织为#negative_value 100#!，第三个成员之后每多一个成员再加5；贸易组织为#negative_value 75#!，协商组织为#negative_value 50#!，列强则加倍。"
+  "en": "#header What It Gives#!\\nA country in several organizations for the same purpose has only the best one's bonus. [ScriptContainer.GetCustom('te_io_seat_t')]",
+  "zh": "#header 成员收益#!\\n加入多个同一宗旨组织的国家只享受其中最好的一项加成。[ScriptContainer.GetCustom('te_io_seat_t')]"
+ },
+ "te_io_page_joint": {
+  "en": "Embargo on [ScriptContainer.MakeScope.Var('te_io_jt').GetCountry.GetNameNoFlag] for #v [ScriptContainer.GetVariableValue('te_io_jm')|0]#! months, kept up by #v [ScriptContainer.MakeScope.ScriptValue('te_io_joint_count')|0]#! members.",
+  "zh": "对[ScriptContainer.MakeScope.Var('te_io_jt').GetCountry.GetNameNoFlag]实施禁运，已持续#v [ScriptContainer.GetVariableValue('te_io_jm')|0]#!个月，由#v [ScriptContainer.MakeScope.ScriptValue('te_io_joint_count')|0]#!个成员维持。"
+ },
+ "te_io_page_joint_tt": {
+  "en": "#header Their Embargo#!\\nEach member that voted for it keeps up an [concept_embargo], and its seat takes less [concept_influence] by half of what that costs. For us that is #positive_value [GetPlayer.MakeScope.ScriptValue('te_io_joint_cover')|0]#!. A member that drops its embargo loses #negative_value 10#! relations with each that keeps it up. The members can vote to lift it, and the longer it has stood the readier they are.",
+  "zh": "#header 成员的禁运#!\\n每个投赞成票的成员都维持一项[concept_embargo]，其席位占用的[concept_influence]减少，减少额为禁运花费的一半。对我们而言为#positive_value [GetPlayer.MakeScope.ScriptValue('te_io_joint_cover')|0]#!。撤销禁运的成员与每个维持禁运的成员关系下降#negative_value 10#!。成员可以表决解除，禁运持续越久，他们越愿意解除。"
+ },
+ "te_io_page_lean": {
+  "en": "How they lean: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "zh": "各方倾向：#v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!赞成，#v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!反对，#v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!未决定。[ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_page_lean_tt": {
+  "en": "#header How They Lean#!\\nVotes cast count as cast, and members ruled by players count as undecided. The other members vote in the motion's last month. Until then their minds can change with their relations, wars and finances. Hover a member to see what moves it.",
+  "zh": "#header 各方倾向#!\\n已投的票按所投计算，玩家控制的成员算作未决定。其他成员在动议的最后一个月投票。在那之前，它们的主意可能随关系、战争和财政而改变。将鼠标悬停在成员上可查看影响它的因素。"
  },
  "te_io_page_line": {
-  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp].",
-  "zh": "[ScriptContainer.GetCustom('te_io_kind_t')]组织，面向[ScriptContainer.GetCustom('te_io_for_t')]。由[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]于[ScriptContainer.GetVariableValue('te_io_y0')|0]年创建。其[ScriptContainer.GetVariableValue('te_io_n')|0]个成员占全世界[concept_gdp]的[ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]%。"
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp]. [ScriptContainer.GetCustom('te_io_with_t')]",
+  "zh": "[ScriptContainer.GetCustom('te_io_kind_t')]组织，面向[ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$。由[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]于[ScriptContainer.GetVariableValue('te_io_y0')|0]年创建。其[ScriptContainer.GetVariableValue('te_io_n')|0]个成员占全世界[concept_gdp]的[ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]%。[ScriptContainer.GetCustom('te_io_with_t')]"
+ },
+ "te_io_page_motion_rule": {
+  "en": "[ScriptContainer.GetCustom('te_io_motion_t')][ScriptContainer.GetCustom('te_io_rule_t')]. Now: #v [ScriptContainer.GetCustom('te_io_was_t')]#!.[ScriptContainer.GetCustom('te_io_gain_t')]",
+  "zh": "[ScriptContainer.GetCustom('te_io_motion_t')][ScriptContainer.GetCustom('te_io_rule_t')]。现为：#v [ScriptContainer.GetCustom('te_io_was_t')]#!。[ScriptContainer.GetCustom('te_io_gain_t')]"
+ },
+ "te_io_page_strength": {
+  "en": "Strength: #v [ScriptContainer.MakeScope.ScriptValue('te_io_show_strength')|0]%#!. [ScriptContainer.GetCustom('te_io_binds_t')]",
+  "zh": "强度：#v [ScriptContainer.MakeScope.ScriptValue('te_io_show_strength')|0]%#!。[ScriptContainer.GetCustom('te_io_binds_t')]"
+ },
+ "te_io_page_strength_tt": {
+  "en": "#header Strength#!\\nThe rules set it, from 50% to 300%, and the bonuses grow with it. Rules that bind the members tighter add to it. Each choice of a rule says how much. For trade, a stronger organization's seat also costs more.[ScriptContainer.GetCustom('te_io_hold_t')]",
+  "zh": "#header 强度#!\\n由规则决定，从50%到300%，加成随之增长。对成员约束更紧的规则会提高强度，规则的每个选项都注明了幅度。贸易组织越强，其席位花费也越高。[ScriptContainer.GetCustom('te_io_hold_t')]"
  },
  "te_io_page_votes": {
-  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
-  "zh": "赞成：#v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   反对：#v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   剩余月数：#v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
+  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   For needed so far: #v [ScriptContainer.GetCustom('te_io_needed_t')]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
+  "zh": "赞成：#v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   反对：#v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   目前所需赞成：#v [ScriptContainer.GetCustom('te_io_needed_t')]#!   剩余月数：#v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
  },
  "te_io_page_votes_tt": {
-  "en": "#header The Vote#!\\nEach member has one vote. Admitting a country and loosening the charter take more votes for than against. Deepening the charter, expelling a member and acting against a country take two votes for each one against.",
-  "zh": "#header 表决#!\\n每个成员一票。接纳国家和放宽宪章需要赞成票多于反对票。深化宪章、开除成员和对某国采取行动，需要赞成票与反对票之比达到二比一。"
+  "en": "#header The Vote#!\\nThe rules say what each member's vote weighs and how many a motion needs. Only votes cast count: a member that doesn't vote is on neither side. So the votes for needed start low and grow with each vote against.",
+  "zh": "#header 表决#!\\n规则决定每个成员的票有多大分量，以及动议需要多少票。只计已投的票：未投票的成员不算任何一方。因此所需赞成票起初较低，每多一张反对票便随之增加。"
+ },
+ "te_io_past_carried": {
+  "en": "#positive_value Carried#!",
+  "zh": "#positive_value 通过#!"
+ },
+ "te_io_past_failed": {
+  "en": "#negative_value Failed#!",
+  "zh": "#negative_value 否决#!"
+ },
+ "te_io_past_result": {
+  "en": "[ScriptContainer.GetCustom('te_io_past_t')], [ScriptContainer.GetVariableValue('te_io_y')|0] to [ScriptContainer.GetVariableValue('te_io_x')|0]",
+  "zh": "[ScriptContainer.GetCustom('te_io_past_t')]，[ScriptContainer.GetVariableValue('te_io_y')|0]比[ScriptContainer.GetVariableValue('te_io_x')|0]"
+ },
+ "te_io_past_tt": {
+  "en": "#header Past Motions#!\\nThe last five the members settled, and the flags of those who voted against. A country remembers a vote about itself: its relations improve by #positive_value 5#! with each member that voted its way, and fall by #negative_value 5#! with each that didn't.",
+  "zh": "#header 往期动议#!\\n成员最近决定的五项动议，以及投反对票者的旗帜。国家会记住涉及自身的表决：与每个按其意愿投票的成员关系改善#positive_value 5#!，与每个未按其意愿投票的成员关系下降#negative_value 5#!。"
  },
  "te_io_pick_for_1": {
   "en": "Our Part of the World",
   "zh": "我们所在的地区"
  },
  "te_io_pick_for_1_tt": {
-  "en": "#header Our Part of the World#!\\nCountries whose capital is on the same continent as ours. The Americas count as one.",
-  "zh": "#header 我们所在的地区#!\\n首都与我国首都位于同一大洲的国家。南北美洲算作一个大洲。"
+  "en": "#header Our Part of the World#!\\nCountries whose capital is on our continent, or on any other we add below. The Americas count as one.",
+  "zh": "#header 我们所在的地区#!\\n首都位于我国所在大洲，或下方添加的其他大洲的国家。南北美洲算作一个大洲。"
  },
  "te_io_pick_for_2": {
   "en": "Our Heritage",
@@ -44919,25 +46355,737 @@
   "en": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\nA seat takes #negative_value 50#! [concept_influence], and twice that from a great power.",
   "zh": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\n一个席位需要#negative_value 50#! [concept_influence]，列强则需双倍。"
  },
+ "te_io_pick_region_1": {
+  "en": "Europe",
+  "zh": "欧洲"
+ },
+ "te_io_pick_region_11": {
+  "en": "Western Europe",
+  "zh": "西欧"
+ },
+ "te_io_pick_region_11_tt": {
+  "en": "#header $te_io_pick_region_11$#!\\nBritain, Ireland, northern France, the Low Countries and the Rhineland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_11$#!\\n不列颠、爱尔兰、法国北部、低地国家和莱茵兰。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_12": {
+  "en": "Central Europe",
+  "zh": "中欧"
+ },
+ "te_io_pick_region_12_tt": {
+  "en": "#header $te_io_pick_region_12$#!\\nGermany east of the Rhine, Austria, Bohemia and Switzerland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_12$#!\\n莱茵河以东的德意志、奥地利、波希米亚和瑞士。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_13": {
+  "en": "Southern Europe",
+  "zh": "南欧"
+ },
+ "te_io_pick_region_13_tt": {
+  "en": "#header $te_io_pick_region_13$#!\\nIberia, Italy and southern France. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_13$#!\\n伊比利亚、意大利和法国南部。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_14": {
+  "en": "Northern Europe",
+  "zh": "北欧"
+ },
+ "te_io_pick_region_14_tt": {
+  "en": "#header $te_io_pick_region_14$#!\\nScandinavia, Finland, Iceland and Greenland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_14$#!\\n斯堪的纳维亚、芬兰、冰岛和格陵兰。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_15": {
+  "en": "The Balkans",
+  "zh": "巴尔干"
+ },
+ "te_io_pick_region_15_tt": {
+  "en": "#header $te_io_pick_region_15$#!\\nGreece, Serbia, Bulgaria, Romania and Hungary, with their neighbors and Constantinople. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_15$#!\\n希腊、塞尔维亚、保加利亚、罗马尼亚和匈牙利，及其邻国与君士坦丁堡。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_16": {
+  "en": "Eastern Europe",
+  "zh": "东欧"
+ },
+ "te_io_pick_region_16_tt": {
+  "en": "#header $te_io_pick_region_16$#!\\nPoland, the Baltic coast, Ukraine and Russia west of Siberia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_16$#!\\n波兰、波罗的海沿岸、乌克兰和西伯利亚以西的俄国。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_1_tt": {
+  "en": "#header $te_io_pick_region_1$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "zh": "#header $te_io_pick_region_1$#!\\n该组织是否面向首都位于此处的国家。包括整个大洲：点击某一分区可缩小范围。我们所在的大洲可缩小到我们自己的分区。"
+ },
+ "te_io_pick_region_2": {
+  "en": "The Americas",
+  "zh": "美洲"
+ },
+ "te_io_pick_region_21": {
+  "en": "North America",
+  "zh": "北美洲"
+ },
+ "te_io_pick_region_21_tt": {
+  "en": "#header $te_io_pick_region_21$#!\\nCanada and the United States. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_21$#!\\n加拿大和合众国。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_22": {
+  "en": "Central America",
+  "zh": "中美洲"
+ },
+ "te_io_pick_region_22_tt": {
+  "en": "#header $te_io_pick_region_22$#!\\nMexico, Central America and the Caribbean. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_22$#!\\n墨西哥、中美洲和加勒比地区。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_23": {
+  "en": "South America",
+  "zh": "南美洲"
+ },
+ "te_io_pick_region_23_tt": {
+  "en": "#header $te_io_pick_region_23$#!\\nEverything from Colombia to Patagonia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_23$#!\\n从哥伦比亚到巴塔哥尼亚的全部地区。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_2_tt": {
+  "en": "#header $te_io_pick_region_2$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "zh": "#header $te_io_pick_region_2$#!\\n该组织是否面向首都位于此处的国家。包括整个大洲：点击某一分区可缩小范围。我们所在的大洲可缩小到我们自己的分区。"
+ },
+ "te_io_pick_region_3": {
+  "en": "Africa",
+  "zh": "非洲"
+ },
+ "te_io_pick_region_31": {
+  "en": "North Africa",
+  "zh": "北非"
+ },
+ "te_io_pick_region_31_tt": {
+  "en": "#header $te_io_pick_region_31$#!\\nEgypt, Sudan and the coast west to Morocco, with the Sahara. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_31$#!\\n埃及、苏丹和西至摩洛哥的海岸，以及撒哈拉。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_32": {
+  "en": "West Africa",
+  "zh": "西非"
+ },
+ "te_io_pick_region_32_tt": {
+  "en": "#header $te_io_pick_region_32$#!\\nSenegal to Nigeria, with Mali and Niger. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_32$#!\\n从塞内加尔到尼日利亚，以及马里和尼日尔。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_33": {
+  "en": "Central Africa",
+  "zh": "中非"
+ },
+ "te_io_pick_region_33_tt": {
+  "en": "#header $te_io_pick_region_33$#!\\nThe Congo, Angola, Cameroon and Chad. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_33$#!\\n刚果、安哥拉、喀麦隆和乍得。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_34": {
+  "en": "East Africa",
+  "zh": "东非"
+ },
+ "te_io_pick_region_34_tt": {
+  "en": "#header $te_io_pick_region_34$#!\\nEthiopia and Somaliland to Mozambique, with Zambia and Madagascar. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_34$#!\\n从埃塞俄比亚和索马里兰到莫桑比克，以及赞比亚和马达加斯加。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_35": {
+  "en": "Southern Africa",
+  "zh": "南部非洲"
+ },
+ "te_io_pick_region_35_tt": {
+  "en": "#header $te_io_pick_region_35$#!\\nSouth Africa, Namibia and Botswana. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_35$#!\\n南非、纳米比亚和博茨瓦纳。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_3_tt": {
+  "en": "#header $te_io_pick_region_3$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "zh": "#header $te_io_pick_region_3$#!\\n该组织是否面向首都位于此处的国家。包括整个大洲：点击某一分区可缩小范围。我们所在的大洲可缩小到我们自己的分区。"
+ },
+ "te_io_pick_region_4": {
+  "en": "Asia",
+  "zh": "亚洲"
+ },
+ "te_io_pick_region_41": {
+  "en": "The Middle East",
+  "zh": "中东"
+ },
+ "te_io_pick_region_41_tt": {
+  "en": "#header $te_io_pick_region_41$#!\\nAnatolia, Arabia, Mesopotamia, Persia and the Caucasus. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_41$#!\\n安纳托利亚、阿拉伯半岛、美索不达米亚、波斯和高加索。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_42": {
+  "en": "Central Asia",
+  "zh": "中亚"
+ },
+ "te_io_pick_region_42_tt": {
+  "en": "#header $te_io_pick_region_42$#!\\nTurkestan, Afghanistan and Siberia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_42$#!\\n突厥斯坦、阿富汗和西伯利亚。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_43": {
+  "en": "South Asia",
+  "zh": "南亚"
+ },
+ "te_io_pick_region_43_tt": {
+  "en": "#header $te_io_pick_region_43$#!\\nIndia, Ceylon, Nepal and Baluchistan. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_43$#!\\n印度、锡兰、尼泊尔和俾路支。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_44": {
+  "en": "East Asia",
+  "zh": "东亚"
+ },
+ "te_io_pick_region_44_tt": {
+  "en": "#header $te_io_pick_region_44$#!\\nChina, Mongolia, Tibet, Korea and Japan. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_44$#!\\n中国、蒙古、西藏、朝鲜和日本。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_45": {
+  "en": "Southeast Asia",
+  "zh": "东南亚"
+ },
+ "te_io_pick_region_45_tt": {
+  "en": "#header $te_io_pick_region_45$#!\\nBurma to Indochina, the East Indies and the Philippines. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "zh": "#header $te_io_pick_region_45$#!\\n从缅甸到印度支那、东印度和菲律宾。该组织是否面向首都位于此处的国家。若已选整个大洲，此选项将范围缩小到该分区。我们自己所在的分区总是包含在内。"
+ },
+ "te_io_pick_region_4_tt": {
+  "en": "#header $te_io_pick_region_4$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "zh": "#header $te_io_pick_region_4$#!\\n该组织是否面向首都位于此处的国家。包括整个大洲：点击某一分区可缩小范围。我们所在的大洲可缩小到我们自己的分区。"
+ },
+ "te_io_pick_region_5": {
+  "en": "Oceania",
+  "zh": "大洋洲"
+ },
+ "te_io_pick_region_5_tt": {
+  "en": "#header $te_io_pick_region_5$#!\\nWhether it is for countries whose capital is there.",
+  "zh": "#header $te_io_pick_region_5$#!\\n该组织是否面向首都位于此处的国家。"
+ },
+ "te_io_place_1": {
+  "en": "Our Country",
+  "zh": "我国"
+ },
+ "te_io_place_2": {
+  "en": "Our Capital",
+  "zh": "我国首都"
+ },
+ "te_io_place_3": {
+  "en": "Our Region",
+  "zh": "我们所在的地区"
+ },
+ "te_io_place_4": {
+  "en": "Our Culture",
+  "zh": "我国文化"
+ },
+ "te_io_place_5": {
+  "en": "The World",
+  "zh": "世界"
+ },
+ "te_io_prop_line": {
+  "en": "Proposed: #v [ScriptContainer.GetCustom('te_io_prop_t')]#!",
+  "zh": "提案：#v [ScriptContainer.GetCustom('te_io_prop_t')]#!"
+ },
  "te_io_refuse_bound_tt": {
-  "en": "The charter binds us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
-  "zh": "宪章对我们有约束力。我们与[SCOPE.sCountry('te_io_target').GetName]的关系下降#negative_value 25#!，且[concept_prestige]#negative_value -10%#!，持续五年。"
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
+  "zh": "规则对我们有约束力。我们与[SCOPE.sCountry('te_io_target').GetName]的关系下降#negative_value 25#!，且[concept_prestige]#negative_value -10%#!，持续五年。"
+ },
+ "te_io_refuse_free_tt": {
+  "en": "The rules leave the choice to us, and it costs nothing.",
+  "zh": "规则让我们自行抉择，且不需任何代价。"
+ },
+ "te_io_refuse_much_tt": {
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!.",
+  "zh": "规则对我们有约束力。我们与[SCOPE.sCountry('te_io_target').GetName]的关系下降#negative_value 25#!。"
  },
  "te_io_refuse_tt": {
   "en": "Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 5#!.",
   "zh": "我们与[SCOPE.sCountry('te_io_target').GetName]的关系下降#negative_value 5#!。"
+ },
+ "te_io_refuse_vote_tt": {
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, we have #negative_value -10%#! [concept_prestige] for five years, and the members vote on expelling us.",
+  "zh": "规则对我们有约束力。我们与[SCOPE.sCountry('te_io_target').GetName]的关系下降#negative_value 25#!，五年内[concept_prestige]#negative_value -10%#!，且成员将表决是否开除我们。"
+ },
+ "te_io_region_1": {
+  "en": " Europe",
+  "zh": "欧洲"
+ },
+ "te_io_region_11": {
+  "en": " Western Europe",
+  "zh": "西欧"
+ },
+ "te_io_region_11_and": {
+  "en": " and Western Europe",
+  "zh": "和西欧"
+ },
+ "te_io_region_11_more": {
+  "en": ", Western Europe",
+  "zh": "、西欧"
+ },
+ "te_io_region_12": {
+  "en": " Central Europe",
+  "zh": "中欧"
+ },
+ "te_io_region_12_and": {
+  "en": " and Central Europe",
+  "zh": "和中欧"
+ },
+ "te_io_region_12_more": {
+  "en": ", Central Europe",
+  "zh": "、中欧"
+ },
+ "te_io_region_13": {
+  "en": " Southern Europe",
+  "zh": "南欧"
+ },
+ "te_io_region_13_and": {
+  "en": " and Southern Europe",
+  "zh": "和南欧"
+ },
+ "te_io_region_13_more": {
+  "en": ", Southern Europe",
+  "zh": "、南欧"
+ },
+ "te_io_region_14": {
+  "en": " Northern Europe",
+  "zh": "北欧"
+ },
+ "te_io_region_14_and": {
+  "en": " and Northern Europe",
+  "zh": "和北欧"
+ },
+ "te_io_region_14_more": {
+  "en": ", Northern Europe",
+  "zh": "、北欧"
+ },
+ "te_io_region_15": {
+  "en": " the Balkans",
+  "zh": "巴尔干"
+ },
+ "te_io_region_15_and": {
+  "en": " and the Balkans",
+  "zh": "和巴尔干"
+ },
+ "te_io_region_15_more": {
+  "en": ", the Balkans",
+  "zh": "、巴尔干"
+ },
+ "te_io_region_16": {
+  "en": " Eastern Europe",
+  "zh": "东欧"
+ },
+ "te_io_region_16_and": {
+  "en": " and Eastern Europe",
+  "zh": "和东欧"
+ },
+ "te_io_region_16_more": {
+  "en": ", Eastern Europe",
+  "zh": "、东欧"
+ },
+ "te_io_region_2": {
+  "en": " the Americas",
+  "zh": "美洲"
+ },
+ "te_io_region_21": {
+  "en": " North America",
+  "zh": "北美洲"
+ },
+ "te_io_region_21_and": {
+  "en": " and North America",
+  "zh": "和北美洲"
+ },
+ "te_io_region_21_more": {
+  "en": ", North America",
+  "zh": "、北美洲"
+ },
+ "te_io_region_22": {
+  "en": " Central America",
+  "zh": "中美洲"
+ },
+ "te_io_region_22_and": {
+  "en": " and Central America",
+  "zh": "和中美洲"
+ },
+ "te_io_region_22_more": {
+  "en": ", Central America",
+  "zh": "、中美洲"
+ },
+ "te_io_region_23": {
+  "en": " South America",
+  "zh": "南美洲"
+ },
+ "te_io_region_23_and": {
+  "en": " and South America",
+  "zh": "和南美洲"
+ },
+ "te_io_region_23_more": {
+  "en": ", South America",
+  "zh": "、南美洲"
+ },
+ "te_io_region_2_and": {
+  "en": " and the Americas",
+  "zh": "和美洲"
+ },
+ "te_io_region_2_more": {
+  "en": ", the Americas",
+  "zh": "、美洲"
+ },
+ "te_io_region_3": {
+  "en": " Africa",
+  "zh": "非洲"
+ },
+ "te_io_region_31": {
+  "en": " North Africa",
+  "zh": "北非"
+ },
+ "te_io_region_31_and": {
+  "en": " and North Africa",
+  "zh": "和北非"
+ },
+ "te_io_region_31_more": {
+  "en": ", North Africa",
+  "zh": "、北非"
+ },
+ "te_io_region_32": {
+  "en": " West Africa",
+  "zh": "西非"
+ },
+ "te_io_region_32_and": {
+  "en": " and West Africa",
+  "zh": "和西非"
+ },
+ "te_io_region_32_more": {
+  "en": ", West Africa",
+  "zh": "、西非"
+ },
+ "te_io_region_33": {
+  "en": " Central Africa",
+  "zh": "中非"
+ },
+ "te_io_region_33_and": {
+  "en": " and Central Africa",
+  "zh": "和中非"
+ },
+ "te_io_region_33_more": {
+  "en": ", Central Africa",
+  "zh": "、中非"
+ },
+ "te_io_region_34": {
+  "en": " East Africa",
+  "zh": "东非"
+ },
+ "te_io_region_34_and": {
+  "en": " and East Africa",
+  "zh": "和东非"
+ },
+ "te_io_region_34_more": {
+  "en": ", East Africa",
+  "zh": "、东非"
+ },
+ "te_io_region_35": {
+  "en": " Southern Africa",
+  "zh": "南部非洲"
+ },
+ "te_io_region_35_and": {
+  "en": " and Southern Africa",
+  "zh": "和南部非洲"
+ },
+ "te_io_region_35_more": {
+  "en": ", Southern Africa",
+  "zh": "、南部非洲"
+ },
+ "te_io_region_3_and": {
+  "en": " and Africa",
+  "zh": "和非洲"
+ },
+ "te_io_region_3_more": {
+  "en": ", Africa",
+  "zh": "、非洲"
+ },
+ "te_io_region_4": {
+  "en": " Asia",
+  "zh": "亚洲"
+ },
+ "te_io_region_41": {
+  "en": " the Middle East",
+  "zh": "中东"
+ },
+ "te_io_region_41_and": {
+  "en": " and the Middle East",
+  "zh": "和中东"
+ },
+ "te_io_region_41_more": {
+  "en": ", the Middle East",
+  "zh": "、中东"
+ },
+ "te_io_region_42": {
+  "en": " Central Asia",
+  "zh": "中亚"
+ },
+ "te_io_region_42_and": {
+  "en": " and Central Asia",
+  "zh": "和中亚"
+ },
+ "te_io_region_42_more": {
+  "en": ", Central Asia",
+  "zh": "、中亚"
+ },
+ "te_io_region_43": {
+  "en": " South Asia",
+  "zh": "南亚"
+ },
+ "te_io_region_43_and": {
+  "en": " and South Asia",
+  "zh": "和南亚"
+ },
+ "te_io_region_43_more": {
+  "en": ", South Asia",
+  "zh": "、南亚"
+ },
+ "te_io_region_44": {
+  "en": " East Asia",
+  "zh": "东亚"
+ },
+ "te_io_region_44_and": {
+  "en": " and East Asia",
+  "zh": "和东亚"
+ },
+ "te_io_region_44_more": {
+  "en": ", East Asia",
+  "zh": "、东亚"
+ },
+ "te_io_region_45": {
+  "en": " Southeast Asia",
+  "zh": "东南亚"
+ },
+ "te_io_region_45_and": {
+  "en": " and Southeast Asia",
+  "zh": "和东南亚"
+ },
+ "te_io_region_45_more": {
+  "en": ", Southeast Asia",
+  "zh": "、东南亚"
+ },
+ "te_io_region_4_and": {
+  "en": " and Asia",
+  "zh": "和亚洲"
+ },
+ "te_io_region_4_more": {
+  "en": ", Asia",
+  "zh": "、亚洲"
+ },
+ "te_io_region_5": {
+  "en": " Oceania",
+  "zh": "大洋洲"
+ },
+ "te_io_region_5_and": {
+  "en": " and Oceania",
+  "zh": "和大洋洲"
+ },
+ "te_io_region_adj_1": {
+  "en": "European",
+  "zh": "欧洲"
+ },
+ "te_io_region_adj_11": {
+  "en": "Western European",
+  "zh": "西欧"
+ },
+ "te_io_region_adj_12": {
+  "en": "Central European",
+  "zh": "中欧"
+ },
+ "te_io_region_adj_13": {
+  "en": "Southern European",
+  "zh": "南欧"
+ },
+ "te_io_region_adj_14": {
+  "en": "Northern European",
+  "zh": "北欧"
+ },
+ "te_io_region_adj_15": {
+  "en": "Balkan",
+  "zh": "巴尔干"
+ },
+ "te_io_region_adj_16": {
+  "en": "Eastern European",
+  "zh": "东欧"
+ },
+ "te_io_region_adj_2": {
+  "en": "American",
+  "zh": "美洲"
+ },
+ "te_io_region_adj_21": {
+  "en": "North American",
+  "zh": "北美"
+ },
+ "te_io_region_adj_22": {
+  "en": "Central American",
+  "zh": "中美洲"
+ },
+ "te_io_region_adj_23": {
+  "en": "South American",
+  "zh": "南美"
+ },
+ "te_io_region_adj_3": {
+  "en": "African",
+  "zh": "非洲"
+ },
+ "te_io_region_adj_31": {
+  "en": "North African",
+  "zh": "北非"
+ },
+ "te_io_region_adj_32": {
+  "en": "West African",
+  "zh": "西非"
+ },
+ "te_io_region_adj_33": {
+  "en": "Central African",
+  "zh": "中非"
+ },
+ "te_io_region_adj_34": {
+  "en": "East African",
+  "zh": "东非"
+ },
+ "te_io_region_adj_35": {
+  "en": "Southern African",
+  "zh": "南部非洲"
+ },
+ "te_io_region_adj_4": {
+  "en": "Asian",
+  "zh": "亚洲"
+ },
+ "te_io_region_adj_41": {
+  "en": "Middle Eastern",
+  "zh": "中东"
+ },
+ "te_io_region_adj_42": {
+  "en": "Central Asian",
+  "zh": "中亚"
+ },
+ "te_io_region_adj_43": {
+  "en": "South Asian",
+  "zh": "南亚"
+ },
+ "te_io_region_adj_44": {
+  "en": "East Asian",
+  "zh": "东亚"
+ },
+ "te_io_region_adj_45": {
+  "en": "Southeast Asian",
+  "zh": "东南亚"
+ },
+ "te_io_region_adj_5": {
+  "en": "Pacific",
+  "zh": "太平洋"
+ },
+ "te_io_region_of_1": {
+  "en": "Europe",
+  "zh": "欧洲"
+ },
+ "te_io_region_of_11": {
+  "en": "Western Europe",
+  "zh": "西欧"
+ },
+ "te_io_region_of_12": {
+  "en": "Central Europe",
+  "zh": "中欧"
+ },
+ "te_io_region_of_13": {
+  "en": "Southern Europe",
+  "zh": "南欧"
+ },
+ "te_io_region_of_14": {
+  "en": "Northern Europe",
+  "zh": "北欧"
+ },
+ "te_io_region_of_15": {
+  "en": "the Balkans",
+  "zh": "巴尔干"
+ },
+ "te_io_region_of_16": {
+  "en": "Eastern Europe",
+  "zh": "东欧"
+ },
+ "te_io_region_of_2": {
+  "en": "the Americas",
+  "zh": "美洲"
+ },
+ "te_io_region_of_21": {
+  "en": "North America",
+  "zh": "北美洲"
+ },
+ "te_io_region_of_22": {
+  "en": "Central America",
+  "zh": "中美洲"
+ },
+ "te_io_region_of_23": {
+  "en": "South America",
+  "zh": "南美洲"
+ },
+ "te_io_region_of_3": {
+  "en": "Africa",
+  "zh": "非洲"
+ },
+ "te_io_region_of_31": {
+  "en": "North Africa",
+  "zh": "北非"
+ },
+ "te_io_region_of_32": {
+  "en": "West Africa",
+  "zh": "西非"
+ },
+ "te_io_region_of_33": {
+  "en": "Central Africa",
+  "zh": "中非"
+ },
+ "te_io_region_of_34": {
+  "en": "East Africa",
+  "zh": "东非"
+ },
+ "te_io_region_of_35": {
+  "en": "Southern Africa",
+  "zh": "南部非洲"
+ },
+ "te_io_region_of_4": {
+  "en": "Asia",
+  "zh": "亚洲"
+ },
+ "te_io_region_of_41": {
+  "en": "the Middle East",
+  "zh": "中东"
+ },
+ "te_io_region_of_42": {
+  "en": "Central Asia",
+  "zh": "中亚"
+ },
+ "te_io_region_of_43": {
+  "en": "South Asia",
+  "zh": "南亚"
+ },
+ "te_io_region_of_44": {
+  "en": "East Asia",
+  "zh": "东亚"
+ },
+ "te_io_region_of_45": {
+  "en": "Southeast Asia",
+  "zh": "东南亚"
+ },
+ "te_io_region_of_5": {
+  "en": "the Pacific",
+  "zh": "太平洋"
+ },
+ "te_io_row_at": {
+  "en": "At $te_io_join_at_n$ it would join.",
+  "zh": "达到$te_io_join_at_n$时它就会加入。"
+ },
+ "te_io_row_at_first": {
+  "en": "It would join beside the others listed, unless this falls below 0.",
+  "zh": "除非该值降到0以下，否则它会与名单上的其他国家一同加入。"
  },
  "te_io_row_member_tt": {
   "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
   "zh": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n它有多想留下：[ScriptContainer.GetVariableValue('te_io_rs')|0]。低于0时它可能退出。\\n• 与成员的关系：[ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• 组织是否面向它：[ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• 它的需求：[ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• 使它却步的因素：[ScriptContainer.GetVariableValue('te_io_r4')|+0]"
  },
  "te_io_row_odds_tt": {
-  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.",
-  "zh": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n某个成员将其视为宿敌，或正与之交战。"
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.[ScriptContainer.GetCustom('te_io_would_t')]",
+  "zh": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n某个成员将其视为宿敌，或正与之交战。[ScriptContainer.GetCustom('te_io_would_t')]"
+ },
+ "te_io_row_stay": {
+  "en": "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
+  "zh": "留任意愿：#v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
+ },
+ "te_io_row_stay_why": {
+  "en": "How much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.$te_io_why_all$",
+  "zh": "它有多想留下：[ScriptContainer.GetVariableValue('te_io_rs')|0]。低于0时它可能退出。$te_io_why_all$"
  },
  "te_io_row_tt": {
-  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. At $te_io_join_at_n$ it would join.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
-  "zh": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n它有多想在此占一席位：[ScriptContainer.GetVariableValue('te_io_rs')|0]。达到$te_io_join_at_n$时它就会加入。\\n• 与成员的关系：[ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• 组织是否面向它：[ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• 它的需求：[ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• 使它却步的因素：[ScriptContainer.GetVariableValue('te_io_r4')|+0]"
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. [ScriptContainer.GetCustom('te_io_row_at_t')]$te_io_why_all$[ScriptContainer.GetCustom('te_io_would_t')]",
+  "zh": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n它有多想在此占一席位：[ScriptContainer.GetVariableValue('te_io_rs')|0]。[ScriptContainer.GetCustom('te_io_row_at_t')]$te_io_why_all$[ScriptContainer.GetCustom('te_io_would_t')]"
  },
  "te_io_row_view": {
   "en": "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
@@ -44947,9 +47095,261 @@
   "en": "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
   "zh": "留下意愿：#v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
  },
+ "te_io_row_with": {
+  "en": "With its overlord",
+  "zh": "随宗主国"
+ },
+ "te_io_row_with_why": {
+  "en": "It came in with its overlord and leaves with it. It has no vote and pays nothing.",
+  "zh": "它随宗主国加入，也随之退出。它没有表决权，也不付任何代价。"
+ },
+ "te_io_rule_10_1": {
+  "en": " $te_io_u_10$ to $te_io_u_10_1$",
+  "zh": "“$te_io_u_10$”为“$te_io_u_10_1$”"
+ },
+ "te_io_rule_10_2": {
+  "en": " $te_io_u_10$ to $te_io_u_10_2$",
+  "zh": "“$te_io_u_10$”为“$te_io_u_10_2$”"
+ },
+ "te_io_rule_10_3": {
+  "en": " $te_io_u_10$ to $te_io_u_10_3$",
+  "zh": "“$te_io_u_10$”为“$te_io_u_10_3$”"
+ },
+ "te_io_rule_11_1": {
+  "en": " $te_io_u_11$ to $te_io_u_11_1$",
+  "zh": "“$te_io_u_11$”为“$te_io_u_11_1$”"
+ },
+ "te_io_rule_11_2": {
+  "en": " $te_io_u_11$ to $te_io_u_11_2$",
+  "zh": "“$te_io_u_11$”为“$te_io_u_11_2$”"
+ },
+ "te_io_rule_11_3": {
+  "en": " $te_io_u_11$ to $te_io_u_11_3$",
+  "zh": "“$te_io_u_11$”为“$te_io_u_11_3$”"
+ },
+ "te_io_rule_12_1": {
+  "en": " $te_io_u_12$ to $te_io_u_12_1$",
+  "zh": "“$te_io_u_12$”为“$te_io_u_12_1$”"
+ },
+ "te_io_rule_12_2": {
+  "en": " $te_io_u_12$ to $te_io_u_12_2$",
+  "zh": "“$te_io_u_12$”为“$te_io_u_12_2$”"
+ },
+ "te_io_rule_12_3": {
+  "en": " $te_io_u_12$ to $te_io_u_12_3$",
+  "zh": "“$te_io_u_12$”为“$te_io_u_12_3$”"
+ },
+ "te_io_rule_13_1": {
+  "en": " $te_io_u_13$ to $te_io_u_13_1$",
+  "zh": "“$te_io_u_13$”为“$te_io_u_13_1$”"
+ },
+ "te_io_rule_13_2": {
+  "en": " $te_io_u_13$ to $te_io_u_13_2$",
+  "zh": "“$te_io_u_13$”为“$te_io_u_13_2$”"
+ },
+ "te_io_rule_13_3": {
+  "en": " $te_io_u_13$ to $te_io_u_13_3$",
+  "zh": "“$te_io_u_13$”为“$te_io_u_13_3$”"
+ },
+ "te_io_rule_14_1": {
+  "en": " $te_io_u_14$ to $te_io_u_14_1$",
+  "zh": "“$te_io_u_14$”为“$te_io_u_14_1$”"
+ },
+ "te_io_rule_14_2": {
+  "en": " $te_io_u_14$ to $te_io_u_14_2$",
+  "zh": "“$te_io_u_14$”为“$te_io_u_14_2$”"
+ },
+ "te_io_rule_14_3": {
+  "en": " $te_io_u_14$ to $te_io_u_14_3$",
+  "zh": "“$te_io_u_14$”为“$te_io_u_14_3$”"
+ },
+ "te_io_rule_1_1": {
+  "en": " $te_io_u_1$ to $te_io_u_1_1$",
+  "zh": "“$te_io_u_1$”为“$te_io_u_1_1$”"
+ },
+ "te_io_rule_1_2": {
+  "en": " $te_io_u_1$ to $te_io_u_1_2$",
+  "zh": "“$te_io_u_1$”为“$te_io_u_1_2$”"
+ },
+ "te_io_rule_1_3": {
+  "en": " $te_io_u_1$ to $te_io_u_1_3$",
+  "zh": "“$te_io_u_1$”为“$te_io_u_1_3$”"
+ },
+ "te_io_rule_1_4": {
+  "en": " $te_io_u_1$ to $te_io_u_1_4$",
+  "zh": "“$te_io_u_1$”为“$te_io_u_1_4$”"
+ },
+ "te_io_rule_1_5": {
+  "en": " $te_io_u_1$ to $te_io_u_1_5$",
+  "zh": "“$te_io_u_1$”为“$te_io_u_1_5$”"
+ },
+ "te_io_rule_1_6": {
+  "en": " $te_io_u_1$ to $te_io_u_1_6$",
+  "zh": "“$te_io_u_1$”为“$te_io_u_1_6$”"
+ },
+ "te_io_rule_2_1": {
+  "en": " $te_io_u_2$ to $te_io_u_2_1$",
+  "zh": "“$te_io_u_2$”为“$te_io_u_2_1$”"
+ },
+ "te_io_rule_2_2": {
+  "en": " $te_io_u_2$ to $te_io_u_2_2$",
+  "zh": "“$te_io_u_2$”为“$te_io_u_2_2$”"
+ },
+ "te_io_rule_2_3": {
+  "en": " $te_io_u_2$ to $te_io_u_2_3$",
+  "zh": "“$te_io_u_2$”为“$te_io_u_2_3$”"
+ },
+ "te_io_rule_3_1": {
+  "en": " $te_io_u_3$ to $te_io_u_3_1$",
+  "zh": "“$te_io_u_3$”为“$te_io_u_3_1$”"
+ },
+ "te_io_rule_3_2": {
+  "en": " $te_io_u_3$ to $te_io_u_3_2$",
+  "zh": "“$te_io_u_3$”为“$te_io_u_3_2$”"
+ },
+ "te_io_rule_3_3": {
+  "en": " $te_io_u_3$ to $te_io_u_3_3$",
+  "zh": "“$te_io_u_3$”为“$te_io_u_3_3$”"
+ },
+ "te_io_rule_3_4": {
+  "en": " $te_io_u_3$ to $te_io_u_3_4$",
+  "zh": "“$te_io_u_3$”为“$te_io_u_3_4$”"
+ },
+ "te_io_rule_3_5": {
+  "en": " $te_io_u_3$ to $te_io_u_3_5$",
+  "zh": "“$te_io_u_3$”为“$te_io_u_3_5$”"
+ },
+ "te_io_rule_4_1": {
+  "en": " $te_io_u_4$ to $te_io_u_4_1$",
+  "zh": "“$te_io_u_4$”为“$te_io_u_4_1$”"
+ },
+ "te_io_rule_4_2": {
+  "en": " $te_io_u_4$ to $te_io_u_4_2$",
+  "zh": "“$te_io_u_4$”为“$te_io_u_4_2$”"
+ },
+ "te_io_rule_4_3": {
+  "en": " $te_io_u_4$ to $te_io_u_4_3$",
+  "zh": "“$te_io_u_4$”为“$te_io_u_4_3$”"
+ },
+ "te_io_rule_5_1": {
+  "en": " $te_io_u_5$ to $te_io_u_5_1$",
+  "zh": "“$te_io_u_5$”为“$te_io_u_5_1$”"
+ },
+ "te_io_rule_5_2": {
+  "en": " $te_io_u_5$ to $te_io_u_5_2$",
+  "zh": "“$te_io_u_5$”为“$te_io_u_5_2$”"
+ },
+ "te_io_rule_5_3": {
+  "en": " $te_io_u_5$ to $te_io_u_5_3$",
+  "zh": "“$te_io_u_5$”为“$te_io_u_5_3$”"
+ },
+ "te_io_rule_5_4": {
+  "en": " $te_io_u_5$ to $te_io_u_5_4$",
+  "zh": "“$te_io_u_5$”为“$te_io_u_5_4$”"
+ },
+ "te_io_rule_5_5": {
+  "en": " $te_io_u_5$ to $te_io_u_5_5$",
+  "zh": "“$te_io_u_5$”为“$te_io_u_5_5$”"
+ },
+ "te_io_rule_6_1": {
+  "en": " $te_io_u_6$ to $te_io_u_6_1$",
+  "zh": "“$te_io_u_6$”为“$te_io_u_6_1$”"
+ },
+ "te_io_rule_6_2": {
+  "en": " $te_io_u_6$ to $te_io_u_6_2$",
+  "zh": "“$te_io_u_6$”为“$te_io_u_6_2$”"
+ },
+ "te_io_rule_6_3": {
+  "en": " $te_io_u_6$ to $te_io_u_6_3$",
+  "zh": "“$te_io_u_6$”为“$te_io_u_6_3$”"
+ },
+ "te_io_rule_6_4": {
+  "en": " $te_io_u_6$ to $te_io_u_6_4$",
+  "zh": "“$te_io_u_6$”为“$te_io_u_6_4$”"
+ },
+ "te_io_rule_7_1": {
+  "en": " $te_io_u_7$ to $te_io_u_7_1$",
+  "zh": "“$te_io_u_7$”为“$te_io_u_7_1$”"
+ },
+ "te_io_rule_7_2": {
+  "en": " $te_io_u_7$ to $te_io_u_7_2$",
+  "zh": "“$te_io_u_7$”为“$te_io_u_7_2$”"
+ },
+ "te_io_rule_7_3": {
+  "en": " $te_io_u_7$ to $te_io_u_7_3$",
+  "zh": "“$te_io_u_7$”为“$te_io_u_7_3$”"
+ },
+ "te_io_rule_8_1": {
+  "en": " $te_io_u_8$ to $te_io_u_8_1$",
+  "zh": "“$te_io_u_8$”为“$te_io_u_8_1$”"
+ },
+ "te_io_rule_8_2": {
+  "en": " $te_io_u_8$ to $te_io_u_8_2$",
+  "zh": "“$te_io_u_8$”为“$te_io_u_8_2$”"
+ },
+ "te_io_rule_9_1": {
+  "en": " $te_io_u_9$ to $te_io_u_9_1$",
+  "zh": "“$te_io_u_9$”为“$te_io_u_9_1$”"
+ },
+ "te_io_rule_9_2": {
+  "en": " $te_io_u_9$ to $te_io_u_9_2$",
+  "zh": "“$te_io_u_9$”为“$te_io_u_9_2$”"
+ },
+ "te_io_rule_9_3": {
+  "en": " $te_io_u_9$ to $te_io_u_9_3$",
+  "zh": "“$te_io_u_9$”为“$te_io_u_9_3$”"
+ },
+ "te_io_rule_9_4": {
+  "en": " $te_io_u_9$ to $te_io_u_9_4$",
+  "zh": "“$te_io_u_9$”为“$te_io_u_9_4$”"
+ },
+ "te_io_rule_some": {
+  "en": " a rule",
+  "zh": "某项规则"
+ },
+ "te_io_rules_close": {
+  "en": "Hide Rules",
+  "zh": "隐藏规则"
+ },
+ "te_io_rules_note": {
+  "en": "The members can change a rule by a motion that counts as a big decision. Choosing another option moves it.",
+  "zh": "成员可以通过一项属于重大决策的动议修改规则。选择另一选项即提出该动议。"
+ },
+ "te_io_rules_open": {
+  "en": "Show Rules",
+  "zh": "显示规则"
+ },
+ "te_io_seat_1": {
+  "en": "A seat takes #negative_value 100#! [concept_influence] and 5 more for each member past the third. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "zh": "一个席位占用#negative_value 100#! [concept_influence]，第三个成员之后每多一个成员再加5。主要政权支付两倍，列强支付四倍。$te_io_seat_more$"
+ },
+ "te_io_seat_2": {
+  "en": "A seat takes #negative_value 75#! [concept_influence] and 25 more for each 100% of strength past the first. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "zh": "一个席位占用#negative_value 75#! [concept_influence]，强度超过第一个100%后每多100%再加25。主要政权支付两倍，列强支付四倍。$te_io_seat_more$"
+ },
+ "te_io_seat_3": {
+  "en": "A seat takes #negative_value 50#! [concept_influence] and 1 more for every 2 members past the tenth, up to 75. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "zh": "一个席位占用#negative_value 50#! [concept_influence]，第十个成员之后每多2个成员再加1，至多75。主要政权支付两倍，列强支付四倍。$te_io_seat_more$"
+ },
+ "te_io_seat_fixed": {
+  "en": "A seat takes #negative_value [ScriptContainer.GetVariableValue('te_io_sp')|0]#! [concept_influence] from every member, whatever its rank.",
+  "zh": "一个席位向每个成员占用#negative_value [ScriptContainer.GetVariableValue('te_io_sp')|0]#! [concept_influence]，不论其国际地位。"
+ },
+ "te_io_seat_many": {
+  "en": "A seat takes the sum of what each purpose takes: from us, #negative_value [ScriptContainer.GetVariableValue('te_io_pq')|0]#! [concept_influence].",
+  "zh": "一个席位占用各项宗旨花费的总和：对我们为#negative_value [ScriptContainer.GetVariableValue('te_io_pq')|0]#! [concept_influence]。"
+ },
+ "te_io_seat_more": {
+  "en": "A new seat costs 50% more for each seat we already have for the same purpose. Once taken, they share the rise: with two, each costs 25% more.",
+  "zh": "同一宗旨下已持有的每个席位使新席位花费增加50%。取得后，各席位分摊涨幅：持有两个时，每个增加25%。"
+ },
  "te_io_sec_members": {
   "en": "Members",
   "zh": "成员"
+ },
+ "te_io_sec_name": {
+  "en": "Name and Emblem",
+  "zh": "名称与徽记"
  },
  "te_io_sec_odds": {
   "en": "At Odds with Members",
@@ -44963,13 +47363,561 @@
   "en": "Could Join",
   "zh": "可能加入"
  },
+ "te_io_sec_past": {
+  "en": "Past Motions",
+  "zh": "往期动议"
+ },
+ "te_io_sec_rules": {
+  "en": "Rules",
+  "zh": "规则"
+ },
  "te_io_sec_world": {
   "en": "All Organizations",
   "zh": "所有组织"
  },
+ "te_io_show_all_members": {
+  "en": "Show All (#v [ScriptContainer.GetVariableValue('te_io_na')|0]#!)",
+  "zh": "显示所有（#v [ScriptContainer.GetVariableValue('te_io_na')|0]#!）"
+ },
+ "te_io_show_all_odds": {
+  "en": "Show All (#v [GetPlayer.MakeScope.Var('te_io_nh').GetValue|0]#!)",
+  "zh": "显示所有（#v [GetPlayer.MakeScope.Var('te_io_nh').GetValue|0]#!）"
+ },
+ "te_io_show_all_outside": {
+  "en": "Show All (#v [GetPlayer.MakeScope.Var('te_io_nc').GetValue|0]#!)",
+  "zh": "显示所有（#v [GetPlayer.MakeScope.Var('te_io_nc').GetValue|0]#!）"
+ },
+ "te_io_show_fewer": {
+  "en": "Show Fewer",
+  "zh": "显示较少"
+ },
  "te_io_stay_tt": {
   "en": "Nothing changes. We can still apply later, in the $te_io_title$ window.",
   "zh": "一切不变。我们之后仍可在$te_io_title$窗口中申请。"
+ },
+ "te_io_u_1": {
+  "en": "Admission",
+  "zh": "接纳方式"
+ },
+ "te_io_u_10": {
+  "en": "Other Memberships",
+  "zh": "其他成员身份"
+ },
+ "te_io_u_10_1": {
+  "en": "Allowed",
+  "zh": "允许"
+ },
+ "te_io_u_10_1_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_1$#!\\nMembers can join any other, unless that one forbids it. For defense, it takes away #negative_value 25%#! strength.",
+  "zh": "#header $te_io_u_10$：$te_io_u_10_1$#!\\n成员可以加入任何其他组织，除非对方禁止。对防务组织，强度减少#negative_value 25%#!。"
+ },
+ "te_io_u_10_2": {
+  "en": "No Other Defense",
+  "zh": "不得另入防务组织"
+ },
+ "te_io_u_10_2_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_2$#!\\nMembers can't join another organization for defense. They can share its other purposes.",
+  "zh": "#header $te_io_u_10$：$te_io_u_10_2$#!\\n成员不能加入另一个防务组织。其他宗旨可以重叠。"
+ },
+ "te_io_u_10_3": {
+  "en": "None Alike",
+  "zh": "不得重叠"
+ },
+ "te_io_u_10_3_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_3$#!\\nMembers can't join another organization for any purpose this one has. Adds #positive_value 25%#! strength.",
+  "zh": "#header $te_io_u_10$：$te_io_u_10_3$#!\\n成员不能为本组织的任何宗旨加入另一个组织。强度增加#positive_value 25%#!。"
+ },
+ "te_io_u_10_tt": {
+  "en": "#header $te_io_u_10$#!\\nWhether a member can also be in another organization for the same purpose. Only the best bonus counts, and a new seat costs 50% more for each one held. A change puts nobody out: whoever is in both already keeps both.",
+  "zh": "#header $te_io_u_10$#!\\n成员能否同时加入另一个同一宗旨的组织。只计最好的加成，已持有的每个席位使新席位花费增加50%。修改不会迫使任何国家退出：已同时加入两者的保留两个席位。"
+ },
+ "te_io_u_11": {
+  "en": "Shared Authority",
+  "zh": "权威共享"
+ },
+ "te_io_u_11_1": {
+  "en": "None",
+  "zh": "无"
+ },
+ "te_io_u_11_1_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_1$#!\\nMembers keep all of theirs.",
+  "zh": "#header $te_io_u_11$：$te_io_u_11_1$#!\\n成员保留全部权威。"
+ },
+ "te_io_u_11_2": {
+  "en": "25 Each",
+  "zh": "每国25"
+ },
+ "te_io_u_11_2_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_2$#!\\nTakes #negative_value 25#! [concept_authority] from every member. Adds #positive_value 50%#! strength.",
+  "zh": "#header $te_io_u_11$：$te_io_u_11_2$#!\\n每个成员扣除#negative_value 25#! [concept_authority]。强度增加#positive_value 50%#!。"
+ },
+ "te_io_u_11_3": {
+  "en": "50 Each",
+  "zh": "每国50"
+ },
+ "te_io_u_11_3_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_3$#!\\nTakes #negative_value 50#! [concept_authority] from every member. Adds #positive_value 100%#! strength.",
+  "zh": "#header $te_io_u_11$：$te_io_u_11_3$#!\\n每个成员扣除#negative_value 50#! [concept_authority]。强度增加#positive_value 100%#!。"
+ },
+ "te_io_u_11_tt": {
+  "en": "#header $te_io_u_11$#!\\nThe [concept_authority] each member hands over. At 50, members in trade or consultation count as aligned for a regional union.",
+  "zh": "#header $te_io_u_11$#!\\n每个成员交出的[concept_authority]。达到50时，从事贸易或协商的成员在组建地区联盟时视为立场一致。"
+ },
+ "te_io_u_12": {
+  "en": "Tariffs",
+  "zh": "关税"
+ },
+ "te_io_u_12_1": {
+  "en": "Each Its Own",
+  "zh": "各自为政"
+ },
+ "te_io_u_12_1_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_1$#!\\nMembers set what their laws allow.",
+  "zh": "#header $te_io_u_12$：$te_io_u_12_1$#!\\n成员按各自法律允许的水平设定关税。"
+ },
+ "te_io_u_12_2": {
+  "en": "Halved",
+  "zh": "减半"
+ },
+ "te_io_u_12_2_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_2$#!\\nMembers collect half of what their trade law allows. Adds #positive_value 25%#! strength.",
+  "zh": "#header $te_io_u_12$：$te_io_u_12_2$#!\\n成员征收其贸易法律所允许关税的一半。强度增加#positive_value 25%#!。"
+ },
+ "te_io_u_12_3": {
+  "en": "None",
+  "zh": "免除"
+ },
+ "te_io_u_12_3_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_3$#!\\nMembers give up all the tariffs their trade law allows. Adds #positive_value 50%#! strength.",
+  "zh": "#header $te_io_u_12$：$te_io_u_12_3$#!\\n成员放弃其贸易法律所允许的全部关税。强度增加#positive_value 50%#!。"
+ },
+ "te_io_u_12_tt": {
+  "en": "#header $te_io_u_12$#!\\nThe highest tariffs a member may collect, from anyone. A member's highest rates fall by themselves, whatever levels it has set. Free traders give up nothing.",
+  "zh": "#header $te_io_u_12$#!\\n成员对任何国家可征收的最高关税。无论成员设定何种水平，其最高税率都会自动下降。自由贸易国不必放弃任何东西。"
+ },
+ "te_io_u_13": {
+  "en": "Keeping the Peace",
+  "zh": "维护和平"
+ },
+ "te_io_u_13_1": {
+  "en": "Not Asked",
+  "zh": "不作要求"
+ },
+ "te_io_u_13_1_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_1$#!\\nMembers gain as much as anyone.",
+  "zh": "#header $te_io_u_13$：$te_io_u_13_1$#!\\n成员获得的恶名与其他国家相同。"
+ },
+ "te_io_u_13_2": {
+  "en": "15% Infamy",
+  "zh": "恶名15%"
+ },
+ "te_io_u_13_2_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_2$#!\\nMembers gain #negative_value 15%#! more [concept_infamy]. Adds #positive_value 25%#! strength.",
+  "zh": "#header $te_io_u_13$：$te_io_u_13_2$#!\\n成员获得的[concept_infamy]增加#negative_value 15%#!。强度增加#positive_value 25%#!。"
+ },
+ "te_io_u_13_3": {
+  "en": "30% Infamy",
+  "zh": "恶名30%"
+ },
+ "te_io_u_13_3_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_3$#!\\nMembers gain #negative_value 30%#! more [concept_infamy]. Adds #positive_value 50%#! strength.",
+  "zh": "#header $te_io_u_13$：$te_io_u_13_3$#!\\n成员获得的[concept_infamy]增加#negative_value 30%#!。强度增加#positive_value 50%#!。"
+ },
+ "te_io_u_13_tt": {
+  "en": "#header $te_io_u_13$#!\\nHow much more [concept_infamy] members gain from what they do.",
+  "zh": "#header $te_io_u_13$#!\\n成员因自身行为额外获得多少[concept_infamy]。"
+ },
+ "te_io_u_14": {
+  "en": "Embargoing a Member",
+  "zh": "对成员实施禁运"
+ },
+ "te_io_u_14_1": {
+  "en": "Nothing",
+  "zh": "无后果"
+ },
+ "te_io_u_14_1_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_1$#!\\nMembers may embargo each other and stay.",
+  "zh": "#header $te_io_u_14$：$te_io_u_14_1$#!\\n成员可以互相实施禁运并继续留任。"
+ },
+ "te_io_u_14_2": {
+  "en": "Expulsion Vote",
+  "zh": "开除表决"
+ },
+ "te_io_u_14_2_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_2$#!\\nThe others vote on expelling it, once for each embargo. Adds #positive_value 25%#! strength.",
+  "zh": "#header $te_io_u_14$：$te_io_u_14_2$#!\\n其他成员就开除它进行表决，每项禁运一次。强度增加#positive_value 25%#!。"
+ },
+ "te_io_u_14_3": {
+  "en": "Lose the Seat",
+  "zh": "丧失席位"
+ },
+ "te_io_u_14_3_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_3$#!\\nIt loses its seat within a month or so. Adds #positive_value 50%#! strength.",
+  "zh": "#header $te_io_u_14$：$te_io_u_14_3$#!\\n它在约一个月内失去席位。强度增加#positive_value 50%#!。"
+ },
+ "te_io_u_14_tt": {
+  "en": "#header $te_io_u_14$#!\\nWhat happens to a member that lays an embargo on another, or already has one.",
+  "zh": "#header $te_io_u_14$#!\\n对另一成员实施禁运或已在实施禁运的成员会怎样。"
+ },
+ "te_io_u_1_1": {
+  "en": "Open",
+  "zh": "开放"
+ },
+ "te_io_u_1_1_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_1$#!\\nAny country it is for takes a seat when it asks. Others need more votes for than against. Countries are less willing to join the more there are that they dislike and it lets in.",
+  "zh": "#header $te_io_u_1$：$te_io_u_1_1$#!\\n组织所面向的任何国家提出申请即可获得席位。其他国家需要赞成票多于反对票。组织放进来的、自己厌恶的国家越多，各国越不愿加入。"
+ },
+ "te_io_u_1_2": {
+  "en": "Majority",
+  "zh": "多数通过"
+ },
+ "te_io_u_1_2_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_2$#!\\nA new member needs more votes for than against.",
+  "zh": "#header $te_io_u_1$：$te_io_u_1_2$#!\\n新成员需要赞成票多于反对票。"
+ },
+ "te_io_u_1_3": {
+  "en": "Two for Each Against",
+  "zh": "二比一"
+ },
+ "te_io_u_1_3_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_3$#!\\nA new member needs two votes for each one against. Countries are a little readier to join the more there are to keep out.",
+  "zh": "#header $te_io_u_1$：$te_io_u_1_3$#!\\n新成员需要赞成票达到反对票的两倍。可拒之门外的国家越多，各国越愿意加入一些。"
+ },
+ "te_io_u_1_4": {
+  "en": "All Agree",
+  "zh": "全体一致"
+ },
+ "te_io_u_1_4_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_4$#!\\nOne vote against keeps a country out. Hard to grow later, but countries are readier to join the more there are that they dislike and can keep out.",
+  "zh": "#header $te_io_u_1$：$te_io_u_1_4$#!\\n一张反对票即可将一国拒之门外。日后难以扩大，但自己厌恶且能拒之门外的国家越多，各国越愿意加入。"
+ },
+ "te_io_u_1_5": {
+  "en": "Founder Invites",
+  "zh": "创始国邀请"
+ },
+ "te_io_u_1_5_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_5$#!\\nOnly the founder brings countries in, and needs no vote. The others have no say, so they are less willing to join the more there are that they dislike and it could let in.",
+  "zh": "#header $te_io_u_1$：$te_io_u_1_5$#!\\n只有创始国能吸收国家加入，且无需表决。其他成员无权过问，因此创始国可能放进来的、自己厌恶的国家越多，它们越不愿加入。"
+ },
+ "te_io_u_1_6": {
+  "en": "Closed",
+  "zh": "封闭"
+ },
+ "te_io_u_1_6_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_6$#!\\nNobody joins once it is founded. Countries are readier to join the more there are that they dislike and it keeps out.",
+  "zh": "#header $te_io_u_1$：$te_io_u_1_6$#!\\n创立后无人可以加入。组织拒之门外的、自己厌恶的国家越多，各国越愿意加入。"
+ },
+ "te_io_u_1_tt": {
+  "en": "#header $te_io_u_1$#!\\nHow a country gets a seat once the organization is founded.",
+  "zh": "#header $te_io_u_1$#!\\n组织创立后国家如何获得席位。"
+ },
+ "te_io_u_2": {
+  "en": "Big Decisions",
+  "zh": "重大决策"
+ },
+ "te_io_u_2_1": {
+  "en": "Majority",
+  "zh": "多数通过"
+ },
+ "te_io_u_2_1_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_1$#!\\nMore votes for than against.",
+  "zh": "#header $te_io_u_2$：$te_io_u_2_1$#!\\n赞成票多于反对票。"
+ },
+ "te_io_u_2_2": {
+  "en": "Two for Each Against",
+  "zh": "二比一"
+ },
+ "te_io_u_2_2_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_2$#!\\nTwo votes for each one against.",
+  "zh": "#header $te_io_u_2$：$te_io_u_2_2$#!\\n赞成票达到反对票的两倍。"
+ },
+ "te_io_u_2_3": {
+  "en": "All Agree",
+  "zh": "全体一致"
+ },
+ "te_io_u_2_3_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_3$#!\\nOne vote against stops it. Countries are a little readier to join.",
+  "zh": "#header $te_io_u_2$：$te_io_u_2_3$#!\\n一张反对票即可否决。各国稍愿意加入。"
+ },
+ "te_io_u_2_tt": {
+  "en": "#header $te_io_u_2$#!\\nThe votes it takes to expel a member, act against a country or change a rule. A change that takes strength away always needs just more votes for than against.",
+  "zh": "#header $te_io_u_2$#!\\n开除成员、对某国采取行动或修改规则所需的票数。削弱强度的修改始终只需赞成票多于反对票。"
+ },
+ "te_io_u_3": {
+  "en": "Weight of a Vote",
+  "zh": "表决权重"
+ },
+ "te_io_u_3_1": {
+  "en": "One Each",
+  "zh": "一国一票"
+ },
+ "te_io_u_3_1_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_1$#!\\nEvery member has one vote.",
+  "zh": "#header $te_io_u_3$：$te_io_u_3_1$#!\\n每个成员一票。"
+ },
+ "te_io_u_3_2": {
+  "en": "By Rank",
+  "zh": "按国际地位"
+ },
+ "te_io_u_3_2_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_2$#!\\nA great power has 4 votes, a major power 3, a minor power 2 and any other country 1.",
+  "zh": "#header $te_io_u_3$：$te_io_u_3_2$#!\\n列强有4票，主要政权3票，次要政权2票，其他国家1票。"
+ },
+ "te_io_u_3_3": {
+  "en": "By Population",
+  "zh": "按人口"
+ },
+ "te_io_u_3_3_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_3$#!\\nAbout 100 votes are shared out by population, at least one each.",
+  "zh": "#header $te_io_u_3$：$te_io_u_3_3$#!\\n约100票按人口分配，每国至少一票。"
+ },
+ "te_io_u_3_4": {
+  "en": "By GDP",
+  "zh": "按GDP"
+ },
+ "te_io_u_3_4_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_4$#!\\nAbout 100 votes are shared out by [concept_gdp], at least one each.",
+  "zh": "#header $te_io_u_3$：$te_io_u_3_4$#!\\n约100票按[concept_gdp]分配，每国至少一票。"
+ },
+ "te_io_u_3_5": {
+  "en": "Leader Decides",
+  "zh": "领袖决定"
+ },
+ "te_io_u_3_5_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_5$#!\\nOnly the member with the most [concept_prestige] has a vote.",
+  "zh": "#header $te_io_u_3$：$te_io_u_3_5$#!\\n只有[concept_prestige]最高的成员有表决权。"
+ },
+ "te_io_u_3_tt": {
+  "en": "#header $te_io_u_3$#!\\nHow much each member's vote counts. A country that would have little say is much less willing to join.",
+  "zh": "#header $te_io_u_3$#!\\n每个成员的票有多大分量。发言权很小的国家会很不愿意加入。"
+ },
+ "te_io_u_4": {
+  "en": "When Members Are Called",
+  "zh": "召集成员的情形"
+ },
+ "te_io_u_4_1": {
+  "en": "Any Attack",
+  "zh": "任何攻击"
+ },
+ "te_io_u_4_1_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_1$#!\\nAny [concept_diplomatic_play] against a member.",
+  "zh": "#header $te_io_u_4$：$te_io_u_4_1$#!\\n针对成员的任何[concept_diplomatic_play]。"
+ },
+ "te_io_u_4_2": {
+  "en": "Land or Independence",
+  "zh": "领土或独立"
+ },
+ "te_io_u_4_2_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_2$#!\\nOnly where the attacker demands land from a member, or its independence. Countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "zh": "#header $te_io_u_4$：$te_io_u_4_2$#!\\n仅当进攻方向成员索取领土或其独立时。各国稍愿意加入。强度减少#negative_value 25%#!。"
+ },
+ "te_io_u_4_3": {
+  "en": "Home Soil Occupied",
+  "zh": "本土被占领"
+ },
+ "te_io_u_4_3_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_3$#!\\nOnly once the attacker holds half of an incorporated state of the member's. In an organization for one part of the world, the state must be there. Countries are readier to join. Takes away #negative_value 50%#! strength.",
+  "zh": "#header $te_io_u_4$：$te_io_u_4_3$#!\\n仅当进攻方控制了该成员某个已整合地区的一半。面向世界某一部分的组织中，该地区必须位于那里。各国更愿意加入。强度减少#negative_value 50%#!。"
+ },
+ "te_io_u_4_tt": {
+  "en": "#header $te_io_u_4$#!\\nWhich attacks on a member the others are asked to answer.",
+  "zh": "#header $te_io_u_4$#!\\n成员遭到哪些攻击时其他成员会被要求回应。"
+ },
+ "te_io_u_5": {
+  "en": "Staying Out of a Call",
+  "zh": "拒绝召集"
+ },
+ "te_io_u_5_1": {
+  "en": "Free",
+  "zh": "无代价"
+ },
+ "te_io_u_5_1_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_1$#!\\nIt costs nothing. Members answer less often, and countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "zh": "#header $te_io_u_5$：$te_io_u_5_1$#!\\n不需任何代价。成员响应较少，各国稍愿意加入。强度减少#negative_value 25%#!。"
+ },
+ "te_io_u_5_2": {
+  "en": "Relations",
+  "zh": "损失关系"
+ },
+ "te_io_u_5_2_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_2$#!\\nA member that stays out loses #negative_value 25#! relations with the one attacked. Adds #positive_value 10%#! strength.",
+  "zh": "#header $te_io_u_5$：$te_io_u_5_2$#!\\n不参战的成员与遭攻击者的关系下降#negative_value 25#!。强度增加#positive_value 10%#!。"
+ },
+ "te_io_u_5_3": {
+  "en": "And Prestige",
+  "zh": "另损威望"
+ },
+ "te_io_u_5_3_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_3$#!\\nIt also loses #negative_value 10%#! of its [concept_prestige] for five years. Members answer more often, and countries are less willing to join. Adds #positive_value 25%#! strength.",
+  "zh": "#header $te_io_u_5$：$te_io_u_5_3$#!\\n它还会在五年内损失#negative_value 10%#!的[concept_prestige]。成员响应更多，各国较不愿加入。强度增加#positive_value 25%#!。"
+ },
+ "te_io_u_5_4": {
+  "en": "And a Vote",
+  "zh": "另付表决"
+ },
+ "te_io_u_5_4_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_4$#!\\nIt loses both, and the members vote on expelling it. Members answer most often, and countries are much less willing to join. Adds #positive_value 50%#! strength.",
+  "zh": "#header $te_io_u_5$：$te_io_u_5_4$#!\\n两者皆失，且成员表决是否开除它。成员响应最多，各国很不愿加入。强度增加#positive_value 50%#!。"
+ },
+ "te_io_u_5_5": {
+  "en": "A Little",
+  "zh": "轻微"
+ },
+ "te_io_u_5_5_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_5$#!\\nA member that stays out loses #negative_value 5#! relations with the one attacked.",
+  "zh": "#header $te_io_u_5$：$te_io_u_5_5$#!\\n不参战的成员与遭攻击者的关系下降#negative_value 5#!。"
+ },
+ "te_io_u_5_tt": {
+  "en": "#header $te_io_u_5$#!\\nWhat it costs a member not to answer a call.",
+  "zh": "#header $te_io_u_5$#!\\n成员不响应召集要付出什么代价。"
+ },
+ "te_io_u_6": {
+  "en": "Attacking a Member",
+  "zh": "攻击成员"
+ },
+ "te_io_u_6_1": {
+  "en": "Nothing",
+  "zh": "无后果"
+ },
+ "te_io_u_6_1_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_1$#!\\nNothing happens to a member that starts a [concept_diplomatic_play] against another.",
+  "zh": "#header $te_io_u_6$：$te_io_u_6_1$#!\\n对另一成员发起[concept_diplomatic_play]的成员不受任何影响。"
+ },
+ "te_io_u_6_2": {
+  "en": "Lose the Seat",
+  "zh": "丧失席位"
+ },
+ "te_io_u_6_2_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_2$#!\\nIt loses its seat at once. Adds #positive_value 25%#! strength.",
+  "zh": "#header $te_io_u_6$：$te_io_u_6_2$#!\\n它立即失去席位。强度增加#positive_value 25%#!。"
+ },
+ "te_io_u_6_3": {
+  "en": "Infamy",
+  "zh": "恶名"
+ },
+ "te_io_u_6_3_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_3$#!\\nIt keeps its seat and gains #negative_value 10#! [concept_infamy]. Adds #positive_value 25%#! strength.",
+  "zh": "#header $te_io_u_6$：$te_io_u_6_3$#!\\n它保留席位，并获得#negative_value 10#! [concept_infamy]。强度增加#positive_value 25%#!。"
+ },
+ "te_io_u_6_4": {
+  "en": "Both",
+  "zh": "两者并罚"
+ },
+ "te_io_u_6_4_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_4$#!\\nIt loses its seat, and gains #negative_value 10#! [concept_infamy]. Adds #positive_value 50%#! strength.",
+  "zh": "#header $te_io_u_6$：$te_io_u_6_4$#!\\n它失去席位，并获得#negative_value 10#! [concept_infamy]。强度增加#positive_value 50%#!。"
+ },
+ "te_io_u_6_tt": {
+  "en": "#header $te_io_u_6$#!\\nWhat a member that attacks another pays.",
+  "zh": "#header $te_io_u_6$#!\\n攻击另一成员的成员要付出什么代价。"
+ },
+ "te_io_u_7": {
+  "en": "Leaving",
+  "zh": "退出"
+ },
+ "te_io_u_7_1": {
+  "en": "Free",
+  "zh": "无代价"
+ },
+ "te_io_u_7_1_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_1$#!\\nIt costs nothing. Countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "zh": "#header $te_io_u_7$：$te_io_u_7_1$#!\\n不需任何代价。各国稍愿意加入。强度减少#negative_value 25%#!。"
+ },
+ "te_io_u_7_2": {
+  "en": "Relations",
+  "zh": "损失关系"
+ },
+ "te_io_u_7_2_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_2$#!\\nA member that leaves loses #negative_value 10#! relations with each of the others.",
+  "zh": "#header $te_io_u_7$：$te_io_u_7_2$#!\\n退出的成员与其他每个成员的关系下降#negative_value 10#!。"
+ },
+ "te_io_u_7_3": {
+  "en": "And Infamy",
+  "zh": "另加恶名"
+ },
+ "te_io_u_7_3_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_3$#!\\nIt also gains #negative_value 5#! [concept_infamy]. Members are less likely to leave, and countries less willing to join. Adds #positive_value 25%#! strength.",
+  "zh": "#header $te_io_u_7$：$te_io_u_7_3$#!\\n它还获得#negative_value 5#! [concept_infamy]。成员较不会退出，各国较不愿加入。强度增加#positive_value 25%#!。"
+ },
+ "te_io_u_7_tt": {
+  "en": "#header $te_io_u_7$#!\\nWhat a member that gives up its seat pays. The expelled lose 10 relations with each member whatever this says.",
+  "zh": "#header $te_io_u_7$#!\\n放弃席位的成员要付出什么代价。无论此项如何规定，被开除者与每个成员的关系都下降10。"
+ },
+ "te_io_u_8": {
+  "en": "Who Proposes",
+  "zh": "提案权"
+ },
+ "te_io_u_8_1": {
+  "en": "Any Member",
+  "zh": "任何成员"
+ },
+ "te_io_u_8_1_tt": {
+  "en": "#header $te_io_u_8$: $te_io_u_8_1$#!\\nEvery member can put a motion to the vote.",
+  "zh": "#header $te_io_u_8$：$te_io_u_8_1$#!\\n每个成员都可以提交动议付诸表决。"
+ },
+ "te_io_u_8_2": {
+  "en": "Leader Only",
+  "zh": "仅限领袖"
+ },
+ "te_io_u_8_2_tt": {
+  "en": "#header $te_io_u_8$: $te_io_u_8_2$#!\\nOnly the member with the most [concept_prestige] can. Other countries are a little less willing to join.",
+  "zh": "#header $te_io_u_8$：$te_io_u_8_2$#!\\n只有[concept_prestige]最高的成员可以。其他国家稍不愿加入。"
+ },
+ "te_io_u_8_tt": {
+  "en": "#header $te_io_u_8$#!\\nWho can put a motion to the members. A country can always apply for itself where applying is allowed.",
+  "zh": "#header $te_io_u_8$#!\\n谁可以向成员提交动议。允许申请时，国家总是可以为自己提出申请。"
+ },
+ "te_io_u_9": {
+  "en": "Subjects",
+  "zh": "附属国"
+ },
+ "te_io_u_9_1": {
+  "en": "None",
+  "zh": "不得加入"
+ },
+ "te_io_u_9_1_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_1$#!\\nNo subject can be a member. A member that becomes one loses its seat.",
+  "zh": "#header $te_io_u_9$：$te_io_u_9_1$#!\\n任何附属国都不能成为成员。沦为附属国的成员失去席位。"
+ },
+ "te_io_u_9_2": {
+  "en": "Self-Governing",
+  "zh": "限自治附属国"
+ },
+ "te_io_u_9_2_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_2$#!\\nDominions, protectorates and tributaries can join like any other country. Other subjects can't.",
+  "zh": "#header $te_io_u_9$：$te_io_u_9_2$#!\\n自治领、保护国和朝贡国可以像其他国家一样加入。其他附属国不能。"
+ },
+ "te_io_u_9_3": {
+  "en": "Any",
+  "zh": "任何附属国"
+ },
+ "te_io_u_9_3_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_3$#!\\nAny subject can join, with a vote of its own and at the usual price.",
+  "zh": "#header $te_io_u_9$：$te_io_u_9_3$#!\\n任何附属国都可以加入，拥有自己的表决权，按通常代价。"
+ },
+ "te_io_u_9_4": {
+  "en": "With Overlord",
+  "zh": "随宗主国"
+ },
+ "te_io_u_9_4_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_4$#!\\nAny subject can join, and a member's subjects come in with it at once. They have the bonus and no vote, and they leave when it does. It pays #negative_value 5#! [concept_influence] for each, twice that as a major power and four times as a great one. Countries with subjects are readier to join.",
+  "zh": "#header $te_io_u_9$：$te_io_u_9_4$#!\\n任何附属国都可以加入，成员的附属国随其立即加入。它们享受加成但没有表决权，并随宗主国退出。宗主国为每个附属国支付#negative_value 5#! [concept_influence]，主要政权两倍，列强四倍。拥有附属国的国家更愿意加入。"
+ },
+ "te_io_u_9_tt": {
+  "en": "#header $te_io_u_9$#!\\nWhether another country's subjects can be members.",
+  "zh": "#header $te_io_u_9$#!\\n其他国家的附属国能否成为成员。"
+ },
+ "te_io_verdict_1": {
+  "en": "It would likely carry.",
+  "zh": "很可能通过。"
+ },
+ "te_io_verdict_2": {
+  "en": "It could go either way.",
+  "zh": "结果难料。"
+ },
+ "te_io_verdict_3": {
+  "en": "It would likely fail.",
+  "zh": "很可能被否决。"
  },
  "te_io_voted_against": {
   "en": "#negative_value Against#!",
@@ -44982,6 +47930,194 @@
  "te_io_voted_not": {
   "en": "Not yet",
   "zh": "尚未开始"
+ },
+ "te_io_votes_none": {
+  "en": "none against",
+  "zh": "无反对票"
+ },
+ "te_io_why_asks": {
+  "en": "\\n• What its rules ask in authority, tariffs and restraint: [ScriptContainer.GetVariableValue('te_io_why_asks')|+0]",
+  "zh": "\\n• 其规则在权威力、关税和克制方面的要求：[ScriptContainer.GetVariableValue('te_io_why_asks')|+0]"
+ },
+ "te_io_why_bloc": {
+  "en": "\\n• The leader of another [concept_power_bloc] is a member: [ScriptContainer.GetVariableValue('te_io_why_bloc')|+0]",
+  "zh": "\\n• 另一[concept_power_bloc]的领袖是成员：[ScriptContainer.GetVariableValue('te_io_why_bloc')|+0]"
+ },
+ "te_io_why_calls": {
+  "en": "\\n• Members are called to fewer wars: [ScriptContainer.GetVariableValue('te_io_why_calls')|+0]",
+  "zh": "\\n• 成员被召集参加的战争较少：[ScriptContainer.GetVariableValue('te_io_why_calls')|+0]"
+ },
+ "te_io_why_clash": {
+  "en": "\\n• It is neutral, or sits in another for the same purpose and one of the two allows no second: [ScriptContainer.GetVariableValue('te_io_why_clash')|+0]",
+  "zh": "\\n• 它保持中立，或已在另一个同一宗旨的组织中，而两者之一不容许第二个：[ScriptContainer.GetVariableValue('te_io_why_clash')|+0]"
+ },
+ "te_io_why_council": {
+  "en": "\\n• A say in a council: [ScriptContainer.GetVariableValue('te_io_why_council')|+0]",
+  "zh": "\\n• 在理事会中的发言权：[ScriptContainer.GetVariableValue('te_io_why_council')|+0]"
+ },
+ "te_io_why_door": {
+  "en": "\\n• The rule on admission can keep out [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag], which it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "zh": "\\n• 接纳规则可将它厌恶的[ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag]拒之门外：[ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_many": {
+  "en": "\\n• The rule on admission can keep out [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_door')|0] more it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "zh": "\\n• 接纳规则可将它厌恶的[ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag]及另外[ScriptContainer.GetVariableValue('te_io_fn_door')|0]国拒之门外：[ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_open": {
+  "en": "\\n• It would have no say over letting in [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag], which it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "zh": "\\n• 它对是否接纳自己厌恶的[ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag]无权过问：[ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_open_many": {
+  "en": "\\n• It would have no say over letting in [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_door')|0] more it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "zh": "\\n• 它对是否接纳自己厌恶的[ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag]及另外[ScriptContainer.GetVariableValue('te_io_fn_door')|0]国无权过问：[ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_duty": {
+  "en": "\\n• What staying out of a call costs: [ScriptContainer.GetVariableValue('te_io_why_duty')|+0]",
+  "zh": "\\n• 拒绝召集的代价：[ScriptContainer.GetVariableValue('te_io_why_duty')|+0]"
+ },
+ "te_io_why_embargo": {
+  "en": "\\n• An [concept_embargo] between it and [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag], a member: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]",
+  "zh": "\\n• 它与成员[ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag]之间有[concept_embargo]：[ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]"
+ },
+ "te_io_why_embargo_many": {
+  "en": "\\n• An [concept_embargo] between it and [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag], and [ScriptContainer.GetVariableValue('te_io_fn_embargo')|0] more members: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]",
+  "zh": "\\n• 它与[ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag]及另外[ScriptContainer.GetVariableValue('te_io_fn_embargo')|0]个成员之间有[concept_embargo]：[ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]"
+ },
+ "te_io_why_fit": {
+  "en": "\\n• It is a country the organization is for: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]",
+  "zh": "\\n• 它是该组织所面向的国家：[ScriptContainer.GetVariableValue('te_io_why_fit')|+0]"
+ },
+ "te_io_why_fit_not": {
+  "en": "\\n• It isn't a country the organization is for: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]",
+  "zh": "\\n• 它不是该组织所面向的国家：[ScriptContainer.GetVariableValue('te_io_why_fit')|+0]"
+ },
+ "te_io_why_influence": {
+  "en": "\\n• It is short of [concept_influence] for a seat, or took one elsewhere this month: [ScriptContainer.GetVariableValue('te_io_why_influence')|+0]",
+  "zh": "\\n• 它缺少用于席位的[concept_influence]，或本月已在别处取得席位：[ScriptContainer.GetVariableValue('te_io_why_influence')|+0]"
+ },
+ "te_io_why_isolation": {
+  "en": "\\n• Its law of [GetLawType('law_isolationism').GetName]: [ScriptContainer.GetVariableValue('te_io_why_isolation')|+0]",
+  "zh": "\\n• 其[GetLawType('law_isolationism').GetName]法律：[ScriptContainer.GetVariableValue('te_io_why_isolation')|+0]"
+ },
+ "te_io_why_leader": {
+  "en": "\\n• Only the leading member can propose: [ScriptContainer.GetVariableValue('te_io_why_leader')|+0]",
+  "zh": "\\n• 只有领袖成员可以提案：[ScriptContainer.GetVariableValue('te_io_why_leader')|+0]"
+ },
+ "te_io_why_leave": {
+  "en": "\\n• Leaving costs nothing: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "zh": "\\n• 退出不需任何代价：[ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_leave_dear": {
+  "en": "\\n• Leaving would cost it relations and [concept_infamy]: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "zh": "\\n• 退出会使其损失关系并获得[concept_infamy]：[ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_leave_not": {
+  "en": "\\n• Leaving later would cost it relations and [concept_infamy]: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "zh": "\\n• 日后退出会使其损失关系并获得[concept_infamy]：[ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_market": {
+  "en": "\\n• The members' share of the world's [concept_gdp]: [ScriptContainer.GetVariableValue('te_io_why_market')|+0]",
+  "zh": "\\n• 成员占全世界[concept_gdp]的份额：[ScriptContainer.GetVariableValue('te_io_why_market')|+0]"
+ },
+ "te_io_why_other": {
+  "en": "\\n• It sits in another organization for the same purpose that does as much for it: [ScriptContainer.GetVariableValue('te_io_why_other')|+0]",
+  "zh": "\\n• 它已在另一个同一宗旨、对它同样有益的组织中：[ScriptContainer.GetVariableValue('te_io_why_other')|+0]"
+ },
+ "te_io_why_rel": {
+  "en": "\\n• Its average relations with the members, halved: [ScriptContainer.GetVariableValue('te_io_why_rel')|+0]",
+  "zh": "\\n• 它与成员的平均关系（减半计）：[ScriptContainer.GetVariableValue('te_io_why_rel')|+0]"
+ },
+ "te_io_why_rival": {
+  "en": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag], a member, is its rival: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]",
+  "zh": "\\n• 成员[ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag]是它的宿敌：[ScriptContainer.GetVariableValue('te_io_why_rival')|+0]"
+ },
+ "te_io_why_rival_many": {
+  "en": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_rival')|0] more members are its rivals: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]",
+  "zh": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag]及另外[ScriptContainer.GetVariableValue('te_io_fn_rival')|0]个成员是它的宿敌：[ScriptContainer.GetVariableValue('te_io_why_rival')|+0]"
+ },
+ "te_io_why_say": {
+  "en": "\\n• Its votes would outweigh most: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]",
+  "zh": "\\n• 它的票数将超过大多数成员：[ScriptContainer.GetVariableValue('te_io_why_say')|+0]"
+ },
+ "te_io_why_say_not": {
+  "en": "\\n• Its votes would count for little: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]",
+  "zh": "\\n• 它的票无足轻重：[ScriptContainer.GetVariableValue('te_io_why_say')|+0]"
+ },
+ "te_io_why_shared": {
+  "en": "\\n• A member stands against its rival [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag] too: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]",
+  "zh": "\\n• 某成员也与它的宿敌[ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag]对立：[ScriptContainer.GetVariableValue('te_io_why_shared')|+0]"
+ },
+ "te_io_why_shared_many": {
+  "en": "\\n• Members stand against its rivals too, [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_shared')|0] more: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]",
+  "zh": "\\n• 成员也与它的宿敌对立：[ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag]及另外[ScriptContainer.GetVariableValue('te_io_fn_shared')|0]国：[ScriptContainer.GetVariableValue('te_io_why_shared')|+0]"
+ },
+ "te_io_why_strength": {
+  "en": "\\n• How strong its rules make it: [ScriptContainer.GetVariableValue('te_io_why_strength')|+0]",
+  "zh": "\\n• 其规则使组织有多强：[ScriptContainer.GetVariableValue('te_io_why_strength')|+0]"
+ },
+ "te_io_why_subjects": {
+  "en": "\\n• Its subjects come in with it: [ScriptContainer.GetVariableValue('te_io_why_subjects')|+0]",
+  "zh": "\\n• 其附属国随之加入：[ScriptContainer.GetVariableValue('te_io_why_subjects')|+0]"
+ },
+ "te_io_why_veto": {
+  "en": "\\n• Big decisions need its consent: [ScriptContainer.GetVariableValue('te_io_why_veto')|+0]",
+  "zh": "\\n• 重大决策需要它同意：[ScriptContainer.GetVariableValue('te_io_why_veto')|+0]"
+ },
+ "te_io_why_war": {
+  "en": "\\n• It is at war with [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag], a member: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]",
+  "zh": "\\n• 它正与成员[ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag]交战：[ScriptContainer.GetVariableValue('te_io_why_war')|+0]"
+ },
+ "te_io_why_war_many": {
+  "en": "\\n• It is at war with [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_war')|0] more members: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]",
+  "zh": "\\n• 它正与[ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag]及另外[ScriptContainer.GetVariableValue('te_io_fn_war')|0]个成员交战：[ScriptContainer.GetVariableValue('te_io_why_war')|+0]"
+ },
+ "te_io_why_worst": {
+  "en": "\\n• It must be ready to defend even [ScriptContainer.MakeScope.Var('te_io_fw_worst').GetCountry.GetNameNoFlag], the member it likes least: [ScriptContainer.GetVariableValue('te_io_why_worst')|+0]",
+  "zh": "\\n• 它必须愿意保卫哪怕是自己最不喜欢的成员[ScriptContainer.MakeScope.Var('te_io_fw_worst').GetCountry.GetNameNoFlag]：[ScriptContainer.GetVariableValue('te_io_why_worst')|+0]"
+ },
+ "te_io_with_many": {
+  "en": "[ScriptContainer.GetVariableValue('te_io_sn')|0] subjects sit with their overlords.",
+  "zh": "[ScriptContainer.GetVariableValue('te_io_sn')|0]个附属国随其宗主国列席。"
+ },
+ "te_io_with_one": {
+  "en": "One subject sits with its overlord.",
+  "zh": "一个附属国随其宗主国列席。"
+ },
+ "te_io_word_1": {
+  "en": "Defense",
+  "zh": "防务"
+ },
+ "te_io_word_2": {
+  "en": "Economic",
+  "zh": "经济"
+ },
+ "te_io_word_3": {
+  "en": "Cooperation",
+  "zh": "合作"
+ },
+ "te_io_world_adj": {
+  "en": "World",
+  "zh": "世界"
+ },
+ "te_io_world_of": {
+  "en": "Nations",
+  "zh": "各国"
+ },
+ "te_io_world_states": {
+  "en": "Sovereign",
+  "zh": "主权"
+ },
+ "te_io_would_1": {
+  "en": "\\n\\nIf we proposed it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "zh": "\\n\\n如果现在提出：#v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!赞成，#v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!反对，#v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!未决定。[ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_would_4": {
+  "en": "\\n\\nIf we moved to expel it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "zh": "\\n\\n如果现在动议开除它：#v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!赞成，#v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!反对，#v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!未决定。[ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_would_5": {
+  "en": "\\n\\nIf we moved to act against it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "zh": "\\n\\n如果现在动议对它采取行动：#v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!赞成，#v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!反对，#v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!未决定。[ScriptContainer.GetCustom('te_io_verdict_t')]"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -45022,6 +48158,10 @@
  "te_je_see_through_tt": {
   "en": "#b See Through#!\\nFades this page so the map behind it shows, the journal entry's own map included: an entry's map shows only while its page is open. The page stays faded as you pick maps in the Map Room. Click again to bring the page back. Closing the page does too. The faded page still takes clicks.",
   "zh": "#b 透视#!\\n使此页面淡化，以便显示其后的地图，包括日志条目自带的地图：条目的地图只在其页面打开时显示。在地图室中选择地图时，页面保持淡化。再次点击可恢复页面，关闭页面同样可以。淡化的页面仍可点击。"
+ },
+ "te_jmap_air_war_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Bomber Range, each state colored by how much of its damage a raid by your bombers would do there. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "zh": "#b 在地图上显示#!\\n打开地图室并显示轰炸机航程，按我方轰炸机空袭各地区可造成的破坏比例给地区上色。页面打开期间显示地图。页面左上角的眼睛图标可淡化页面，以便看到整幅地图。"
  },
  "te_jmap_area_bloc_none_tt": {
   "en": "#b $concept_power_bloc$#!\\nYou are in no [concept_power_bloc], so there is none to draw the maps over.",
@@ -45418,6 +48558,10 @@
  "te_jmap_pick_bloc_status": {
   "en": "Bloc Status",
   "zh": "集团状态"
+ },
+ "te_jmap_pick_bomber_range": {
+  "en": "Bomber Range",
+  "zh": "轰炸机航程"
  },
  "te_jmap_pick_building_harshness": {
   "en": "Building Harshness",
@@ -49322,6 +52466,10 @@
  "te_military_tab_air_war_locked_tt": {
   "en": "#b $te_military_tab_air_war$#!\\nNot open yet. It opens once:\\n",
   "zh": "#b $te_military_tab_air_war$#!\\n尚未开放。满足以下条件后开放：\\n"
+ },
+ "te_military_tab_air_war_tt": {
+  "en": "Your air wings, their missions, the next raid, and what bombing has cost both sides.",
+  "zh": "你的航空联队、任务、下次空袭，以及轰炸给双方带来的代价。"
  },
  "te_military_tab_covert": {
   "en": "Covert",

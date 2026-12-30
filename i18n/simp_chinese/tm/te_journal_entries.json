@@ -10755,21 +10755,29 @@
   "en": "The Air War",
   "zh": "空中战争"
  },
+ "je_te_air_war_bombing": {
+  "en": "We are bombing [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "zh": "我们正在轰炸[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]。"
+ },
  "je_te_air_war_home": {
-  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
-  "zh": "我们的飞机留作#v 本土防御#!。我方轰炸机能够打到[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]。"
+  "en": "We are not bombing anyone. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "zh": "我们没有轰炸任何国家。我方轰炸机能够打到[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]。"
  },
  "je_te_air_war_invalid_conclusion_desc": {
-  "en": "The bombers have stopped flying.",
-  "zh": "轰炸机已经停飞。"
+  "en": "The war is over, or bombers no longer reach anyone in it.",
+  "zh": "战争已经结束，或者轰炸机已打不到参战的任何一方。"
  },
  "je_te_air_war_no_reach": {
-  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
-  "zh": "我方轰炸机打不到任何敌人，因此我们的飞机留作#v 本土防御#!。"
+  "en": "Our bombers can't reach any enemy.",
+  "zh": "我方轰炸机打不到任何敌人。"
+ },
+ "je_te_air_war_no_wings": {
+  "en": "We have no [concept_te_aw_wing] of our own. Only our Military Bases, and the wings of neighbors who fight beside us, defend our states.",
+  "zh": "我们没有自己的[concept_te_aw_wing]。守卫我方地区的只有军事基地，以及与我们并肩作战的邻国联队。"
  },
  "je_te_air_war_reason": {
-  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
-  "zh": "这场战争不再只在前线进行。轰炸机可以越过军队，打击其后方的工厂、铁路和城市。每个政府都必须决定是发动[concept_te_aw_campaign]，还是把飞机留作本土防御。"
+  "en": "Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide how many of its [concept_te_aw_wing] will bomb an enemy, and how many will stay home to meet the enemy's.\\n\\nTheir missions are set in the Military panel's $te_military_tab_air_war$ tab.",
+  "zh": "轰炸机可以越过军队，打击其后方的工厂、铁路和城市。每个政府都必须决定让多少[concept_te_aw_wing]轰炸敌人，又让多少留守本土迎击敌机。\\n\\n它们的任务在军事面板的$te_military_tab_air_war$标签页中设定。"
  },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",

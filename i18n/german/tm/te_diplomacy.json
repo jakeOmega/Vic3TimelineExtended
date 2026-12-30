@@ -575,6 +575,62 @@
   "en": "Neither country has expelled the other's diplomats over a [Concept('concept_covert_operations', 'covert operation')] within the last year",
   "de": "Keines der beiden Länder hat im letzten Jahr die Diplomaten des anderen wegen einer [Concept('concept_covert_operations', 'verdeckten Operation')] ausgewiesen"
  },
+ "te_io_ask_vote_against_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has voted against the motion, as we asked. We owe it an [concept_obligation].",
+  "de": "[TARGET_COUNTRY.GetAltName('NOM')|U] hat wie erbeten gegen den Antrag gestimmt. Wir schulden dem Land eine [concept_obligation]."
+ },
+ "te_io_ask_vote_against_action_proposal_accepted_name": {
+  "en": "A Vote Won",
+  "de": "Eine Stimme gewonnen"
+ },
+ "te_io_ask_vote_against_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not vote against the motion for us.",
+  "de": "[TARGET_COUNTRY.GetAltName('NOM')|U] wird nicht für uns gegen den Antrag stimmen."
+ },
+ "te_io_ask_vote_against_action_proposal_declined_name": {
+  "en": "Our Request Refused",
+  "de": "Unsere Bitte abgelehnt"
+ },
+ "te_io_ask_vote_against_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote against a motion before an organization we share. The motion concerns [INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')].",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] bittet uns, gegen einen Antrag in einer gemeinsamen Organisation zu stimmen. Der Antrag betrifft [INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetAltNameNoFlag('AKK')][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')]."
+ },
+ "te_io_ask_vote_against_action_proposal_notification_effects_desc": {
+  "en": "If we agree, our vote against it is cast at once and [INITIATOR_COUNTRY.GetName] owes us an [concept_obligation]. If we refuse, nobody asks us again in this vote.",
+  "de": "Stimmen wir zu, wird unsere Stimme dagegen sofort abgegeben, und [INITIATOR_COUNTRY.GetAltName('NOM')] schuldet uns eine [concept_obligation]. Lehnen wir ab, fragt uns in dieser Abstimmung niemand mehr."
+ },
+ "te_io_ask_vote_against_action_proposal_notification_name": {
+  "en": "Asked for Our Vote",
+  "de": "Um unsere Stimme gebeten"
+ },
+ "te_io_ask_vote_for_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has voted for the motion, as we asked. We owe it an [concept_obligation].",
+  "de": "[TARGET_COUNTRY.GetAltName('NOM')|U] hat wie erbeten für den Antrag gestimmt. Wir schulden dem Land eine [concept_obligation]."
+ },
+ "te_io_ask_vote_for_action_proposal_accepted_name": {
+  "en": "A Vote Won",
+  "de": "Eine Stimme gewonnen"
+ },
+ "te_io_ask_vote_for_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not vote for the motion for us.",
+  "de": "[TARGET_COUNTRY.GetAltName('NOM')|U] wird nicht für uns für den Antrag stimmen."
+ },
+ "te_io_ask_vote_for_action_proposal_declined_name": {
+  "en": "Our Request Refused",
+  "de": "Unsere Bitte abgelehnt"
+ },
+ "te_io_ask_vote_for_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote for a motion before an organization we share. The motion concerns [INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')].",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] bittet uns, für einen Antrag in einer gemeinsamen Organisation zu stimmen. Der Antrag betrifft [INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetAltNameNoFlag('AKK')][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')]."
+ },
+ "te_io_ask_vote_for_action_proposal_notification_effects_desc": {
+  "en": "If we agree, our vote for it is cast at once and [INITIATOR_COUNTRY.GetName] owes us an [concept_obligation]. If we refuse, nobody asks us again in this vote.",
+  "de": "Stimmen wir zu, wird unsere Stimme dafür sofort abgegeben, und [INITIATOR_COUNTRY.GetAltName('NOM')] schuldet uns eine [concept_obligation]. Lehnen wir ab, fragt uns in dieser Abstimmung niemand mehr."
+ },
+ "te_io_ask_vote_for_action_proposal_notification_name": {
+  "en": "Asked for Our Vote",
+  "de": "Um unsere Stimme gebeten"
+ },
  "te_jmap_tt_reach_bombers_subject_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
   "de": "#b [THIS.GetState.GetName]#!\\nIn der Reichweite Ihrer Bomber: Er liegt neben Ihrem Klientelland #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!."

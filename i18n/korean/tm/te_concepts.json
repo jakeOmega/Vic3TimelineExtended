@@ -4448,8 +4448,16 @@
   "ko": "군부 쿠데타는 군부가 자체적인 이유로 일으키는 [concept_coup]입니다. 누가 일으킬 수 있고 어떻게 진행되는지는 기본 게임의 규칙에 따릅니다. 지휘관의 충성도가 25 미만이어야 하며, 국가의 [concept_coup_resistance]에 맞설 만큼 충분한 [concept_coup_strength]이 필요합니다.\\n\\n다음의 경우 군부에 명분이 생깁니다:\\n• 최근 5년 이내에 전쟁에서 패배함 ([concept_te_new_government]인 경우 제외)\\n• 혁명의 발발이 절반까지 진행됨\\n• 군대가 2년 동안 반란군과 싸움\\n• 국가가 채무불이행 상태임\\n• 해당 국가에서 외국의 정권 교체 작전이 완전히 가동 중임\\n\\n각 명분은 그러한 지휘관이 매달 5%, 최대 15%의 확률로 움직이게 합니다. 쿠데타가 끝난 뒤 5년 동안 국가는 안전합니다."
  },
  "concept_te_aw_campaign_desc": {
-  "en": "A Bombing Campaign sends a country's aircraft over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach, one for each step of effort. A raid does more damage the more bombers get through, and less to a very populous state. The enemy's aircraft, Radar and Military Bases stop bombers. A Missile Defense System halves the damage in its state.\\n\\nBombers reach a state that borders our side's land, and every state in a [concept_strategic_region] where our side holds land. A raid does 70% of its damage in the other states of a bordering region. States farther away need $jet_engine_technology$.\\n\\nAn $building_air_base$ serves the raids. Aircraft without one fly at half strength. Each month, lost aircraft kill soldiers and officers in the states with a base.\\n\\nDamage repairs itself by 10% a month, or 20% in peace. Better targeting technology makes raids hit harder and kill fewer civilians.",
-  "ko": "폭격 작전은 국가의 항공기를 전선 너머로 보내, 전쟁 중인 적의 주를 공격합니다.\\n\\n공습은 한 달에 한 번 이루어집니다. 사정권 안에서 가장 가치 있는 주를 투입 강도 1단계마다 하나씩 타격합니다. 방어를 뚫는 폭격기가 많을수록 공습의 피해가 크고, 인구가 매우 많은 주에는 피해가 적습니다. 적의 항공기, 레이더, 군사 기지는 폭격기를 저지합니다. 미사일 방어 체계는 해당 주의 피해를 절반으로 줄입니다.\\n\\n폭격기는 우리 편의 영토와 국경을 맞댄 주와, 우리 편이 영토를 가진 [concept_strategic_region]의 모든 주에 도달합니다. 인접한 지역의 다른 주에서는 공습이 70%의 피해를 줍니다. 더 먼 주에 도달하려면 $jet_engine_technology$이 필요합니다.\\n\\n$building_air_base$가 공습을 지원합니다. 기지가 없는 항공기는 절반의 전력으로 비행합니다. 매달 항공기가 손실되면 기지가 있는 주의 군인과 장교가 목숨을 잃습니다.\\n\\n피해는 매달 10%씩, 평시에는 20%씩 저절로 복구됩니다. 조준 기술이 발전할수록 공습의 타격은 커지고 민간인 사망은 줄어듭니다."
+  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A Missile Defense System halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and railways doesn't.",
+  "ko": "폭격 작전은 국가의 [concept_te_aw_wing]을 전선 너머로 보내, 전쟁 중인 적의 주를 공격합니다.\\n\\n공습은 한 달에 한 번 이루어집니다. 사정권 안에서 가장 가치 있는 주부터 인구 100만 명당 비행단 하나씩 타격하고, 비행단이 남지 않을 때까지 다음 주로 넘어갑니다.\\n\\n요격기, 군사 기지, 레이더는 폭격기를 저지합니다. 주의 피해는 방어를 돌파하는 폭격기의 비율을 넘을 수 없습니다. 미사일 방어 체계는 해당 주의 피해를 절반으로 줄입니다.\\n\\n폭격기는 $building_air_base$가 있는 주에서 출격하며, 여기에는 우리 기지와 우리 편에서 싸우는 국가의 기지가 포함됩니다. 기지가 속한 [concept_strategic_region]과 기지의 주에 인접한 주, 그 주에서 바다 건너에 있는 주에서는 온전한 피해를 줍니다. 이런 방식으로 도달하는 지역의 다른 주에서는 공습이 70%의 피해를 줍니다. 더 먼 주에 도달하려면 $jet_engine_technology$이 필요하며, 그런 주는 더 발전한 항공기나 연료를 쓰는 비행단에게 더 큰 피해를 입습니다.\\n\\n도시 폭격은 [concept_infamy]을 올립니다. 공업과 철도 폭격은 그렇지 않습니다."
+ },
+ "concept_te_aw_effectiveness_desc": {
+  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA change of air doctrine lowers it for a year.",
+  "ko": "비행단 전투 효율은 국가의 [concept_te_aw_wing]이 지닌 가치를 나타냅니다. 200%이면 비행단 하나가 두 비행단처럼 폭격하고, 요격하고, 주를 지원합니다.\\n\\n다음 기술들이 효율을 높이며, 각 기술의 효과는 이전 것을 대체합니다. $jet_engine_technology$은 50%, $supersonic_aircraft$ 기술은 75%, $stealth_technology$은 150%, $space_militarization$ 기술은 250%, $orbital_weapon_platforms$ 기술은 400%를 높입니다. 비행단은 2년에 걸쳐 재무장하며, 보너스의 절반만큼 항공기를 더 사들입니다. 군사 기지도 방공에서 같은 보너스를 받습니다.\\n\\n항공 교리를 바꾸면 1년 동안 효율이 낮아집니다."
+ },
+ "concept_te_aw_wing_desc": {
+  "en": "An Air Wing is a force of aircraft and the people who fly and serve them. Each level of an $building_air_base$ forms one in three months and then keeps it. Aircraft in armies are not part of it.\\n\\nA wing is either a bomber or an interceptor wing. Bombers fly the raids of a [concept_te_aw_campaign], and interceptors meet the enemy's. A neighbor's interceptors help an ally in the same war at half strength.\\n\\nThe wings lost on raids grow with the defense they meet, from 2% to 50% a month. The 300 people who fly a lost wing die with it, and its base forms another.",
+  "ko": "비행단은 항공기와 이를 조종하고 정비하는 사람들로 이루어진 부대입니다. $building_air_base$의 각 단계는 석 달에 비행단 하나를 편성하고 이후 유지합니다. 육군에 배속된 항공기는 여기에 포함되지 않습니다.\\n\\n비행단은 폭격기 비행단 또는 요격기 비행단입니다. 폭격기는 [concept_te_aw_campaign]의 공습에 나서고, 요격기는 적의 공습에 맞섭니다. 이웃 국가의 요격기는 같은 전쟁을 치르는 동맹국을 절반의 전력으로 돕습니다.\\n\\n공습에서 잃는 비행단은 맞닥뜨리는 방어가 강할수록 늘어나며, 매달 2%에서 50%까지입니다. 잃은 비행단을 조종하던 300명은 함께 목숨을 잃고, 소속 기지는 새 비행단을 편성합니다."
  },
  "concept_te_backing_army_desc": {
   "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
@@ -14535,6 +14543,42 @@
   "en": "The owners of our robots and AI pay for the work they do, in proportion to our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!.",
   "ko": "로봇과 AI의 소유자는 자동화 비중에 비례하여 그 노동의 대가를 냅니다. 현재 비중은 #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!입니다."
  },
+ "te_aw_aircraft_modifier_desc": {
+  "en": "Better aircraft make each of our air wings count for more.",
+  "ko": "더 나은 항공기는 우리 비행단 하나하나의 가치를 높입니다."
+ },
+ "te_aw_auto": {
+  "en": "Auto: pick the best target",
+  "ko": "자동: 최적의 목표 선택"
+ },
+ "te_aw_buys_advanced_materials_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more advanced materials than wings standing by.",
+  "ko": "편성 중이거나 공습에 나서는 비행단은 대기 중인 비행단보다 첨단 소재가 더 많이 필요합니다."
+ },
+ "te_aw_buys_aeroplanes_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more aeroplanes than wings standing by.",
+  "ko": "편성 중이거나 공습에 나서는 비행단은 대기 중인 비행단보다 항공기가 더 많이 필요합니다."
+ },
+ "te_aw_buys_ammunition_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more ammunition than wings standing by.",
+  "ko": "편성 중이거나 공습에 나서는 비행단은 대기 중인 비행단보다 탄약이 더 많이 필요합니다."
+ },
+ "te_aw_buys_antimatter_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more antimatter than wings standing by.",
+  "ko": "편성 중이거나 공습에 나서는 비행단은 대기 중인 비행단보다 반물질이 더 많이 필요합니다."
+ },
+ "te_aw_buys_electricity_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more electricity than wings standing by.",
+  "ko": "편성 중이거나 공습에 나서는 비행단은 대기 중인 비행단보다 전기가 더 많이 필요합니다."
+ },
+ "te_aw_buys_oil_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more fuel than wings standing by.",
+  "ko": "편성 중이거나 공습에 나서는 비행단은 대기 중인 비행단보다 연료가 더 많이 필요합니다."
+ },
+ "te_aw_buys_radios_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more radios than wings standing by.",
+  "ko": "편성 중이거나 공습에 나서는 비행단은 대기 중인 비행단보다 무전기가 더 많이 필요합니다."
+ },
  "te_aw_city_damage_modifier_desc": {
   "en": "Whole streets here have burned, and many families have lost their homes.",
   "ko": "이곳에서는 거리 전체가 불탔고, 많은 가족이 집을 잃었습니다."
@@ -14546,6 +14590,10 @@
  "te_aw_rail_damage_modifier_desc": {
   "en": "Bridges and rail yards here have been hit, and trains wait for the line to be mended.",
   "ko": "이곳의 교량과 조차장이 타격을 받아, 열차가 선로 복구를 기다립니다."
+ },
+ "te_aw_retraining_modifier_desc": {
+  "en": "Our crews are learning a new doctrine, and it will be a year before they fly as well as they did.",
+  "ko": "우리 승무원들은 새 교리를 익히는 중이며, 예전만큼 비행하려면 1년이 걸립니다."
  },
  "te_cede_colony": {
   "en": "Cede Colony",
@@ -15355,13 +15403,57 @@
   "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
   "ko": "목적을 같이하는 국가들은 각자가 어느 블록에 있든 상설 기구로 서로를 묶을 수 있습니다. 왼쪽에서 하나를 골라 해당 페이지를 읽거나, 새 기구를 창설하십시오."
  },
+ "te_io_ask_vote_against_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote against the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "ko": "국제 기구의 동료 회원국에 앞에 놓인 안건에 반대표를 던져 달라고 요청합니다. 동의하면 즉시 표결하고, 우리는 그 나라에 [concept_obligation]을 지게 됩니다."
+ },
+ "te_io_ask_vote_against_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote against the motion",
+  "ko": "[TARGET_COUNTRY.GetName]에게 안건에 반대표를 던져 달라고 요청합니다"
+ },
+ "te_io_ask_vote_against_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote against a motion",
+  "ko": "동료 회원국에 안건에 반대표를 던져 달라고 요청합니다"
+ },
+ "te_io_ask_vote_against_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote against a motion",
+  "ko": "[COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에게 안건에 반대표를 던져 달라고 요청합니다"
+ },
+ "te_io_ask_vote_for_action_desc": {
+  "en": "Ask a fellow member of an international organization to vote for the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation].",
+  "ko": "국제 기구의 동료 회원국에 앞에 놓인 안건에 찬성표를 던져 달라고 요청합니다. 동의하면 즉시 표결하고, 우리는 그 나라에 [concept_obligation]을 지게 됩니다."
+ },
+ "te_io_ask_vote_for_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to vote for the motion",
+  "ko": "[TARGET_COUNTRY.GetName]에게 안건에 찬성표를 던져 달라고 요청합니다"
+ },
+ "te_io_ask_vote_for_action_effect_desc_global": {
+  "en": "Asks a fellow member to vote for a motion",
+  "ko": "동료 회원국에 안건에 찬성표를 던져 달라고 요청합니다"
+ },
+ "te_io_ask_vote_for_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to vote for a motion",
+  "ko": "[COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에게 안건에 찬성표를 던져 달라고 요청합니다"
+ },
  "te_io_forsaken": {
   "en": "Refused a Defense Call",
   "ko": "방위 요청 거부"
  },
+ "te_io_gain": {
+  "en": " Strength: [ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%.",
+  "ko": " 강도: [ScriptContainer.MakeScope.ScriptValue('te_io_show_gain')|+0]%."
+ },
+ "te_io_hold": {
+  "en": "\\nIts founding members stay until [ScriptContainer.GetVariableValue('te_io_hy')|0]. Players may leave sooner.",
+  "ko": "\\n창설 회원국은 [ScriptContainer.GetVariableValue('te_io_hy')|0]년까지 남습니다. 플레이어는 더 일찍 탈퇴할 수 있습니다."
+ },
  "te_io_none": {
   "en": "There are none yet.",
   "ko": "아직 없습니다."
+ },
+ "te_io_people": {
+  "en": "$te_io_culture$ Peoples",
+  "ko": "$te_io_culture$ 민족"
  },
  "te_io_soon": {
   "en": "The first organizations can be founded from next month.",
@@ -15402,6 +15494,10 @@
  "te_jmap_pick_bloc_status_desc": {
   "en": "Color each state of a regional bloc under $te_pa_system_name$ by what its bloc has won or done, in these colors:\\n• Non-Compliance: crimson\\n• A Revenue Clawback: violet\\n• A fiscal compact: amber\\n• Fiscal Autonomy: gold\\n• A Special Economic Zone: teal\\n• A member with none of these: pale blue\\nStripes in a second status's color mark a state with two. A state in no bloc is pale.",
   "ko": "$te_pa_system_name$에서 지역 블록에 속한 각 주를, 그 블록이 얻어 냈거나 저지른 일에 따라 다음 색으로 칠합니다.\\n• 불이행: 진홍색\\n• 세입 환수: 보라색\\n• 재정 협약: 호박색\\n• 재정 자치: 금색\\n• 경제 특구: 청록색\\n• 해당 사항 없는 회원 주: 연파랑\\n두 번째 상태 색의 줄무늬는 두 가지 상태가 있는 주를 뜻합니다. 블록에 속하지 않은 주는 옅은 색입니다."
+ },
+ "te_jmap_pick_bomber_range_desc": {
+  "en": "Color each state by how much of its damage a raid by your bombers would do there, pale to deep orange, on a fixed scale from 0% to 100%. It works in peace too, so you can see what a war would bring into range. Your own states are blue, and a state out of range is pale.\\nBombers fly from states with an $building_air_base$, yours and those of countries fighting beside you. Dark stripes mark those states, and pink stripes mark states damaged by bombing.",
+  "ko": "우리 폭격기의 공습이 각 주에 줄 수 있는 피해의 정도에 따라 0%에서 100%까지 고정된 척도로 옅은 색에서 짙은 주황색까지 칠합니다. 평시에도 작동하므로, 전쟁이 나면 무엇이 사정권에 들어올지 볼 수 있습니다. 우리 주는 파란색이며, 사정권 밖의 주는 옅은 색입니다.\\n폭격기는 $building_air_base$가 있는 주에서 출격하며, 여기에는 우리 기지와 우리 편에서 함께 싸우는 국가의 기지가 포함됩니다. 그런 주는 어두운 줄무늬로, 폭격 피해를 입은 주는 분홍색 줄무늬로 표시합니다."
  },
  "te_jmap_pick_building_harshness_desc": {
   "en": "Color each state by how much its [concept_local_climate] slows [concept_construction] and weakens [concept_infrastructure], in percent, after the relief its owner's technologies give: the state panel's Building row. Hard frost and scarce water both count. Worked out once a year.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_lo')|0]%#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_works_hi')|0]%#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_building_harshness_colors', 'te_jmap_color_in_force_none' )]",

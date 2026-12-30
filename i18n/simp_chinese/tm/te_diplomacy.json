@@ -575,6 +575,62 @@
   "en": "Neither country has expelled the other's diplomats over a [Concept('concept_covert_operations', 'covert operation')] within the last year",
   "zh": "过去一年内，两国均未因[Concept('concept_covert_operations', '秘密行动')]驱逐对方的外交官"
  },
+ "te_io_ask_vote_against_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has voted against the motion, as we asked. We owe it an [concept_obligation].",
+  "zh": "[TARGET_COUNTRY.GetName]已应我方请求对该动议投了反对票。我们欠它一项[concept_obligation]。"
+ },
+ "te_io_ask_vote_against_action_proposal_accepted_name": {
+  "en": "A Vote Won",
+  "zh": "争得一票"
+ },
+ "te_io_ask_vote_against_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not vote against the motion for us.",
+  "zh": "[TARGET_COUNTRY.GetName]不会为我们对该动议投反对票。"
+ },
+ "te_io_ask_vote_against_action_proposal_declined_name": {
+  "en": "Our Request Refused",
+  "zh": "请求遭拒"
+ },
+ "te_io_ask_vote_against_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote against a motion before an organization we share. The motion concerns [INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')].",
+  "zh": "[INITIATOR_COUNTRY.GetName]请求我们在一个我们共同加入的组织中对某项动议投反对票。该动议涉及[INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')]。"
+ },
+ "te_io_ask_vote_against_action_proposal_notification_effects_desc": {
+  "en": "If we agree, our vote against it is cast at once and [INITIATOR_COUNTRY.GetName] owes us an [concept_obligation]. If we refuse, nobody asks us again in this vote.",
+  "zh": "如果同意，我们的反对票会立即投出，[INITIATOR_COUNTRY.GetName]欠我们一项[concept_obligation]。如果拒绝，本次表决中不会再有人向我们提出请求。"
+ },
+ "te_io_ask_vote_against_action_proposal_notification_name": {
+  "en": "Asked for Our Vote",
+  "zh": "有国请求我方投票"
+ },
+ "te_io_ask_vote_for_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has voted for the motion, as we asked. We owe it an [concept_obligation].",
+  "zh": "[TARGET_COUNTRY.GetName]已应我方请求对该动议投了赞成票。我们欠它一项[concept_obligation]。"
+ },
+ "te_io_ask_vote_for_action_proposal_accepted_name": {
+  "en": "A Vote Won",
+  "zh": "争得一票"
+ },
+ "te_io_ask_vote_for_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not vote for the motion for us.",
+  "zh": "[TARGET_COUNTRY.GetName]不会为我们对该动议投赞成票。"
+ },
+ "te_io_ask_vote_for_action_proposal_declined_name": {
+  "en": "Our Request Refused",
+  "zh": "请求遭拒"
+ },
+ "te_io_ask_vote_for_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote for a motion before an organization we share. The motion concerns [INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')].",
+  "zh": "[INITIATOR_COUNTRY.GetName]请求我们在一个我们共同加入的组织中对某项动议投赞成票。该动议涉及[INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')]。"
+ },
+ "te_io_ask_vote_for_action_proposal_notification_effects_desc": {
+  "en": "If we agree, our vote for it is cast at once and [INITIATOR_COUNTRY.GetName] owes us an [concept_obligation]. If we refuse, nobody asks us again in this vote.",
+  "zh": "如果同意，我们的赞成票会立即投出，[INITIATOR_COUNTRY.GetName]欠我们一项[concept_obligation]。如果拒绝，本次表决中不会再有人向我们提出请求。"
+ },
+ "te_io_ask_vote_for_action_proposal_notification_name": {
+  "en": "Asked for Our Vote",
+  "zh": "有国请求我方投票"
+ },
  "te_jmap_tt_reach_bombers_subject_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
   "zh": "#b [THIS.GetState.GetName]#!\\n在你的轰炸机航程内：它与你的附属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!相邻。"

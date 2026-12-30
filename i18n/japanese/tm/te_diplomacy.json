@@ -575,6 +575,62 @@
   "en": "Neither country has expelled the other's diplomats over a [Concept('concept_covert_operations', 'covert operation')] within the last year",
   "ja": "過去1年以内に、どちらの国も[Concept('concept_covert_operations', '秘密工作')]を理由に相手国の外交官を追放していない"
  },
+ "te_io_ask_vote_against_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has voted against the motion, as we asked. We owe it an [concept_obligation].",
+  "ja": "[TARGET_COUNTRY.GetName]は、我々の求めに応じて動議に反対票を投じました。我が国は同国に[concept_obligation]を負います。"
+ },
+ "te_io_ask_vote_against_action_proposal_accepted_name": {
+  "en": "A Vote Won",
+  "ja": "票の獲得"
+ },
+ "te_io_ask_vote_against_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not vote against the motion for us.",
+  "ja": "[TARGET_COUNTRY.GetName]は、我が国のために動議に反対票を投じません。"
+ },
+ "te_io_ask_vote_against_action_proposal_declined_name": {
+  "en": "Our Request Refused",
+  "ja": "要請の拒否"
+ },
+ "te_io_ask_vote_against_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote against a motion before an organization we share. The motion concerns [INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')].",
+  "ja": "[INITIATOR_COUNTRY.GetName]が、双方が加盟する機構の動議に反対票を投じるよう求めています。動議の対象は[INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')]です。"
+ },
+ "te_io_ask_vote_against_action_proposal_notification_effects_desc": {
+  "en": "If we agree, our vote against it is cast at once and [INITIATOR_COUNTRY.GetName] owes us an [concept_obligation]. If we refuse, nobody asks us again in this vote.",
+  "ja": "同意すれば、直ちに反対票が投じられ、[INITIATOR_COUNTRY.GetName]は我が国に[concept_obligation]を負います。拒否すれば、この投票で再び求められることはありません。"
+ },
+ "te_io_ask_vote_against_action_proposal_notification_name": {
+  "en": "Asked for Our Vote",
+  "ja": "投票の要請"
+ },
+ "te_io_ask_vote_for_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has voted for the motion, as we asked. We owe it an [concept_obligation].",
+  "ja": "[TARGET_COUNTRY.GetName]は、我々の求めに応じて動議に賛成票を投じました。我が国は同国に[concept_obligation]を負います。"
+ },
+ "te_io_ask_vote_for_action_proposal_accepted_name": {
+  "en": "A Vote Won",
+  "ja": "票の獲得"
+ },
+ "te_io_ask_vote_for_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not vote for the motion for us.",
+  "ja": "[TARGET_COUNTRY.GetName]は、我が国のために動議に賛成票を投じません。"
+ },
+ "te_io_ask_vote_for_action_proposal_declined_name": {
+  "en": "Our Request Refused",
+  "ja": "要請の拒否"
+ },
+ "te_io_ask_vote_for_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote for a motion before an organization we share. The motion concerns [INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')].",
+  "ja": "[INITIATOR_COUNTRY.GetName]が、双方が加盟する機構の動議に賛成票を投じるよう求めています。動議の対象は[INITIATOR_COUNTRY.MakeScope.Var('te_io_aqs').GetCountry.GetNameNoFlag][INITIATOR_COUNTRY.GetCustom('te_io_ask_wants_t')][INITIATOR_COUNTRY.GetCustom('te_io_ask_rule_t')]です。"
+ },
+ "te_io_ask_vote_for_action_proposal_notification_effects_desc": {
+  "en": "If we agree, our vote for it is cast at once and [INITIATOR_COUNTRY.GetName] owes us an [concept_obligation]. If we refuse, nobody asks us again in this vote.",
+  "ja": "同意すれば、直ちに賛成票が投じられ、[INITIATOR_COUNTRY.GetName]は我が国に[concept_obligation]を負います。拒否すれば、この投票で再び求められることはありません。"
+ },
+ "te_io_ask_vote_for_action_proposal_notification_name": {
+  "en": "Asked for Our Vote",
+  "ja": "投票の要請"
+ },
  "te_jmap_tt_reach_bombers_subject_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
   "ja": "#b [THIS.GetState.GetName]#!\\nあなたの爆撃機の射程内：従属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!に隣接しています。"

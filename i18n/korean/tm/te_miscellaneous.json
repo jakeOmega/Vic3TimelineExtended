@@ -13027,6 +13027,14 @@
   "en": "Bombing Campaign",
   "ko": "폭격 작전"
  },
+ "concept_te_aw_effectiveness": {
+  "en": "Wing Effectiveness",
+  "ko": "비행단 전투 효율"
+ },
+ "concept_te_aw_wing": {
+  "en": "Air Wings",
+  "ko": "비행단"
+ },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
   "ko": "군부의 지지"
@@ -28667,6 +28675,10 @@
   "en": "Nuclear Terror",
   "ko": "핵 공포"
  },
+ "nuclear_tactical_strike_air_bases_tt": {
+  "en": "Each $building_air_base$ in the state loses half its levels.",
+  "ko": "주의 각 $building_air_base$가 단계의 절반을 잃음"
+ },
  "nuclear_tactical_strike_installations_tt": {
   "en": "Each naval fortification and military base in the state loses half its levels.",
   "ko": "주의 모든 해군 요새와 군사 기지가 단계의 절반을 잃습니다."
@@ -34940,48 +34952,424 @@
   "ko": "로봇세"
  },
  "te_aw_ai_base_cap_tt": {
-  "en": "An AI country builds Air Bases only while its aircraft need more of them, and only out of default.",
-  "ko": "AI 국가는 보유한 항공기에 더 필요하고 채무불이행 상태가 아닐 때만 공군 기지를 건설함"
+  "en": "An AI country builds Air Bases only as its army calls for them, and only out of a budget surplus, or in a war out of its reserves.",
+  "ko": "AI 국가는 육군에 필요할 때만, 그리고 예산 흑자에서 또는 전쟁 중에는 비축금에서만 공군 기지를 건설함"
+ },
+ "te_aw_aircraft_modifier": {
+  "en": "Modern Aircraft",
+  "ko": "현대식 항공기"
+ },
+ "te_aw_auto_off_tt": {
+  "en": "Our bombers stay on their present enemy until we choose another or it is out of reach. Wings with nothing left to hit there still go on to a second enemy.",
+  "ko": "우리 폭격기는 다른 적을 선택하거나 사정권을 벗어날 때까지 현재의 적을 계속 노립니다. 그곳에 더 타격할 것이 없는 비행단은 두 번째 적에게 향합니다."
+ },
+ "te_aw_auto_on_tt": {
+  "en": "Each month our bombers aim at the enemy in reach whom their raids would hurt most, with our present missions. They change target only for one that is better by #v 25%#!, so they may take turns between two like enemies.",
+  "ko": "매달 우리 폭격기가 현재 임무로 공습이 가장 큰 타격을 줄 사정권 안의 적을 노립니다. #v 25%#! 더 나은 목표가 있을 때만 바꾸므로, 비슷한 두 적 사이에서는 번갈아 노릴 수 있습니다."
+ },
+ "te_aw_bases_count_line": {
+  "en": "Levels: [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]",
+  "ko": "단계: [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]"
+ },
+ "te_aw_buys_advanced_materials_modifier": {
+  "en": "Advanced Materials for the Wings",
+  "ko": "비행단용 첨단 소재"
+ },
+ "te_aw_buys_aeroplanes_modifier": {
+  "en": "Aeroplanes for the Wings",
+  "ko": "비행단용 항공기"
+ },
+ "te_aw_buys_ammunition_modifier": {
+  "en": "Ammunition for the Wings",
+  "ko": "비행단용 탄약"
+ },
+ "te_aw_buys_antimatter_modifier": {
+  "en": "Antimatter for the Wings",
+  "ko": "비행단용 반물질"
+ },
+ "te_aw_buys_electricity_modifier": {
+  "en": "Electricity for the Wings",
+  "ko": "비행단용 전기"
+ },
+ "te_aw_buys_oil_modifier": {
+  "en": "Aviation Fuel for the Wings",
+  "ko": "비행단용 항공 연료"
+ },
+ "te_aw_buys_radios_modifier": {
+  "en": "Radios for the Wings",
+  "ko": "비행단용 무전기"
  },
  "te_aw_cities_allowed_tt": {
   "en": "None of $law_limited_war$, $law_humanitarian_regulations$ or $law_war_crimes_forbidden$ is in force",
   "ko": "$law_limited_war$, $law_humanitarian_regulations$, $law_war_crimes_forbidden$ 중 어느 것도 적용 중이 아님"
  },
  "te_aw_cities_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nRaids on cities kill civilians, and lower a state's [concept_sol] and taxes. They wear down the enemy's [concept_war_support] at first. After eight months they strengthen it instead.\\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "ko": "매달 우리 폭격기가 투입 강도만큼의 주를 최대 세 곳까지 공습합니다.\\n도시 공습은 민간인을 죽이고 주의 [concept_sol]과 세금을 낮춥니다. 처음에는 적의 [concept_war_support]를 깎습니다. 여덟 달이 지나면 오히려 높입니다.\\n우리는 매달 [concept_infamy] #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#!(을)를 얻습니다. $united_nations$이 이 공습을 문제 삼을 수 있습니다.\\n현재 투입 강도에서는 매달 #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!의 비용이 듭니다. 병영은 손실을 메우려고 $aeroplanes$를 더 사들이며, 일부 군인과 장교가 목숨을 잃습니다."
+  "en": "#header $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_3')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_3')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nA raid kills up to #R 0.3%#! of a state's people.\\nDamaged cities lower a state's [concept_sol] by up to #G 4#! and its tax collection by up to #G 25%#!.\\nThe raids leave [concept_devastation] behind.\\nFactories take #v 30%#! of the damage.\\nThe enemy loses [concept_war_support], by 67% less after a year than at first.\\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\\nThis mission returns to 0% after each war.",
+  "ko": "#header $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\n이 임무의 폭격기: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_3')|1]#!\\n탄약과 연료(기본 가격 기준): 주당 #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_3')|K]#!\\n\\n전쟁 중에는 매달 사정권 안에서 가장 가치 있는 주를 인구 100만 명당 비행단 하나씩, 비행단이 남지 않을 때까지 타격합니다.\\n\\n공습은 주 인구의 최대 #R 0.3%#!를 죽입니다.\\n도시가 피해를 입으면 주의 [concept_sol]이 최대 #G 4#!, 세금 징수가 최대 #G 25%#! 낮아집니다.\\n공습은 [concept_devastation]를 남깁니다.\\n공장은 피해의 #v 30%#!를 입습니다.\\n적은 [concept_war_support]를 잃으며, 1년 뒤에는 처음보다 67% 적게 잃습니다.\\n우리는 매달 [concept_infamy]을 #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! 얻습니다. $united_nations$에서 이 공습을 문제 삼을 수 있습니다.\\n이 임무는 전쟁이 끝날 때마다 0%로 돌아갑니다."
  },
  "te_aw_city_damage_modifier": {
   "en": "Bombed Cities",
   "ko": "폭격당한 도시"
  },
+ "te_aw_col_after": {
+  "en": "After",
+  "ko": "공습 후"
+ },
+ "te_aw_col_damage": {
+  "en": "Damage",
+  "ko": "피해"
+ },
+ "te_aw_col_fuel": {
+  "en": "Fuel",
+  "ko": "연료"
+ },
+ "te_aw_col_levels": {
+  "en": "Levels",
+  "ko": "단계"
+ },
+ "te_aw_col_state": {
+  "en": "State",
+  "ko": "주"
+ },
+ "te_aw_col_wings": {
+  "en": "Wings",
+  "ko": "비행단"
+ },
+ "te_aw_doctrine_label": {
+  "en": "Doctrine",
+  "ko": "교리"
+ },
+ "te_aw_doctrine_multirole": {
+  "en": "Multirole",
+  "ko": "다목적"
+ },
+ "te_aw_doctrine_multirole_does": {
+  "en": "All wings change role in a month",
+  "ko": "모든 비행단이 한 달이면 역할 전환"
+ },
+ "te_aw_doctrine_multirole_goods": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_p_multi_goods')|0]% more goods",
+  "ko": "상품 [Country.MakeScope.ScriptValue('te_aw_p_multi_goods')|0]% 추가"
+ },
+ "te_aw_doctrine_multirole_tt": {
+  "en": "Our wings begin to train for both roles. After a year, all of them can change role in a month.\\nFrom today, wings buy #R 40%#! more goods, or #R 15%#! more once we have $jet_engine_technology$.\\n[concept_te_aw_effectiveness] falls by #R 25%#!, and recovers over the year.\\nWe can't change doctrine again until then.",
+  "ko": "우리 비행단이 두 역할 모두를 위한 훈련을 시작합니다. 1년 뒤에는 모든 비행단이 한 달이면 역할을 바꿀 수 있습니다.\\n오늘부터 비행단은 상품을 #R 40%#! 더, $jet_engine_technology$을 확보한 뒤에는 #R 15%#! 더 사들입니다.\\n[concept_te_aw_effectiveness]이 #R 25%#! 떨어졌다가 1년에 걸쳐 회복합니다.\\n그때까지는 교리를 다시 바꿀 수 없습니다."
+ },
+ "te_aw_doctrine_specialized": {
+  "en": "Specialized",
+  "ko": "전문화"
+ },
+ "te_aw_doctrine_specialized_does": {
+  "en": "8% of wings change role a month",
+  "ko": "한 달에 비행단의 8%가 역할 전환"
+ },
+ "te_aw_doctrine_specialized_goods": {
+  "en": "No extra goods",
+  "ko": "추가 상품 없음"
+ },
+ "te_aw_doctrine_specialized_tt": {
+  "en": "Our wings begin to train for one role each. They no longer buy extra goods, but only 8% of them can change role each month.\\n[concept_te_aw_effectiveness] falls by #R 25%#!, and recovers over the year.\\nWe can't change doctrine again until then.",
+  "ko": "우리 비행단이 각자 한 가지 역할을 위한 훈련을 시작합니다. 더는 상품을 추가로 사들이지 않지만, 매달 비행단의 8%만 역할을 바꿀 수 있습니다.\\n[concept_te_aw_effectiveness]이 #R 25%#! 떨어졌다가 1년에 걸쳐 회복합니다.\\n그때까지는 교리를 다시 바꿀 수 없습니다."
+ },
+ "te_aw_enemy_defense": {
+  "en": "Air defense: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|0]#!",
+  "ko": "방공: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|0]#!"
+ },
+ "te_aw_enemy_defense_tt": {
+  "en": "What the enemy's interceptors, Military Bases, allies and Radar add up to, as of this month",
+  "ko": "이번 달 기준 적의 요격기, 군사 기지, 동맹국, 레이더를 합한 값"
+ },
+ "te_aw_enemy_name": {
+  "en": "This month's target: #v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!",
+  "ko": "이번 달 목표: #v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!"
+ },
+ "te_aw_enemy_name_tt": {
+  "en": "All our bombers raid this enemy first, however many countries or wars we are fighting. Wings with nothing left to hit there go on to a second enemy in the same month. Everyone who bombs it in the same month counts as one force against its air defense.",
+  "ko": "아무리 많은 국가와 전쟁을 벌이든 우리 폭격기는 모두 이 적을 먼저 공습합니다. 그곳에 더 타격할 것이 없는 비행단은 같은 달에 두 번째 적에게 향합니다. 같은 달에 이 적을 폭격하는 모든 국가는 그 방공에 맞서는 하나의 전력으로 계산됩니다."
+ },
+ "te_aw_entry_bombing": {
+  "en": "Bombing #v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#!",
+  "ko": "#v [Country.MakeScope.Var('te_aw_enemy').GetCountry.GetName]#! 폭격 중"
+ },
+ "te_aw_entry_hurt": {
+  "en": "States hit: #R [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]#!",
+  "ko": "타격한 주: #R [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]#!"
+ },
+ "te_aw_entry_through": {
+  "en": "Through: #v [Country.MakeScope.ScriptValue('te_aw_p_through_mid')|0]%#!",
+  "ko": "돌파: #v [Country.MakeScope.ScriptValue('te_aw_p_through_mid')|0]%#!"
+ },
+ "te_aw_has_bases_tt": {
+  "en": "We have an $building_air_base$",
+  "ko": "$building_air_base$를 보유함"
+ },
  "te_aw_home_button_tt": {
-  "en": "The raids stop. All our aircraft defend our states, and each counts #G 25%#! more.\\nOur aircraft fight at full strength in battles again.",
-  "ko": "공습이 중단됩니다. 모든 항공기가 우리 주를 방어하며, 각 항공기는 #G 25%#! 더 크게 계산됩니다.\\n우리 항공기는 다시 전투에서 최대 전력으로 싸웁니다."
+  "en": "#header $te_aw_order_home$#!\\n$TOOLTIP_DELIMITER$\\nInterceptors: #v [GetPlayer.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\n\\nEvery wing without another mission stays home to meet the enemy's bombers.",
+  "ko": "#header $te_aw_order_home$#!\\n$TOOLTIP_DELIMITER$\\n요격기: #v [GetPlayer.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\n\\n다른 임무가 없는 비행단은 모두 본토에 남아 적의 폭격기에 맞섭니다."
+ },
+ "te_aw_home_has_wings_tt": {
+  "en": "$te_aw_order_home$ has wings left to give",
+  "ko": "$te_aw_order_home$에 내줄 비행단이 남아 있음"
+ },
+ "te_aw_how_cost": {
+  "en": "Every raid loses wings on both sides, and more bombers fall to a stronger defense. The people who fly a lost wing die with it, and its base forms another. Better aircraft raise Wing Effectiveness, so that fewer wings do the same work.",
+  "ko": "공습할 때마다 양측 모두 비행단을 잃으며, 방어가 강할수록 더 많은 폭격기가 격추됩니다. 잃은 비행단을 조종하던 사람들은 함께 목숨을 잃고, 소속 기지는 새 비행단을 편성합니다. 더 나은 항공기는 비행단 전투 효율을 높여 더 적은 비행단으로도 같은 일을 하게 합니다."
+ },
+ "te_aw_how_defense": {
+  "en": "Each wing is a bomber or an interceptor. More bombers do more damage, but leave fewer wings to stop the enemy's. Wings change role over a year, or in a month under Multirole. Military Bases, Radar and the interceptors of neighboring allies also defend us.",
+  "ko": "각 비행단은 폭격기 또는 요격기입니다. 폭격기가 많을수록 더 큰 피해를 주지만, 적의 폭격기를 막을 비행단은 줄어듭니다. 비행단은 1년에 걸쳐, 다목적 교리에서는 한 달이면 역할을 바꿉니다. 군사 기지, 레이더, 이웃 동맹국의 요격기도 우리를 지킵니다."
+ },
+ "te_aw_how_header": {
+  "en": "How the Air War Works",
+  "ko": "항공전 안내"
+ },
+ "te_aw_how_orders": {
+  "en": "Our wings divide between four missions. Raids on industry lower a state's manufacturing, raids on railways its infrastructure, and raids on cities its taxes and Standard of Living. The rest stay home and stop the enemy's bombers. Whatever falls on a city also leaves devastation, most of all in raids on cities. Only raids on cities cost infamy, and some Rules of War laws forbid them. They also lower the enemy's War Support.",
+  "ko": "우리 비행단은 네 가지 임무에 나뉩니다. 공업 공습은 주의 제조업을, 철도 공습은 기반 시설을, 도시 공습은 세금과 생활 수준을 낮춥니다. 나머지는 본토에 남아 적의 폭격기를 막습니다. 도시에 떨어지는 모든 폭탄은 황폐화도 남기며, 특히 도시 공습에서 심합니다. 도시 공습만이 악명을 올리며, 일부 전쟁 규칙 법은 이를 금지합니다. 또한 적의 전쟁 지지를 낮춥니다."
+ },
+ "te_aw_how_raids": {
+  "en": "At war, all our bombers raid one enemy a month, even in several wars at once. Wings with nothing left to hit there go on to a second enemy, if at least half of them would get through. Everyone who bombs that enemy counts as one force against its defense. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left. A state's damage can't pass the share of bombers that gets through.",
+  "ko": "전쟁 중에는 여러 전쟁을 동시에 치르더라도 모든 폭격기가 한 달에 한 적을 공습합니다. 그곳에 더 타격할 것이 없는 비행단은, 절반 이상이 돌파할 수 있다면 두 번째 적에게 향합니다. 그 적을 폭격하는 모든 국가는 그 방어에 맞서는 하나의 전력으로 계산됩니다. 사정권 안에서 가장 가치 있는 주부터 인구 100만 명당 비행단 하나씩 타격하고, 비행단이 남지 않을 때까지 다음 주로 넘어갑니다. 주의 피해는 돌파하는 폭격기의 비율을 넘을 수 없습니다."
+ },
+ "te_aw_how_sub_cost": {
+  "en": "Losses",
+  "ko": "손실"
+ },
+ "te_aw_how_sub_defense": {
+  "en": "Bombers and Interceptors",
+  "ko": "폭격기와 요격기"
+ },
+ "te_aw_how_sub_orders": {
+  "en": "Missions",
+  "ko": "임무"
+ },
+ "te_aw_how_sub_raids": {
+  "en": "Raids",
+  "ko": "공습"
+ },
+ "te_aw_how_sub_wings": {
+  "en": "Air Wings",
+  "ko": "비행단"
+ },
+ "te_aw_how_wings": {
+  "en": "Each level of an $building_air_base$ forms one Air Wing in three months, out of aeroplanes, radios, ammunition, fuel and people. It then keeps the wing supplied. A base that runs short forms its wings more slowly, and wings that go without waste away over two years. Bases train the crews of our newest aircraft by themselves. Aircraft in armies are not part of this.",
+  "ko": "$building_air_base$의 각 단계는 항공기, 무전기, 탄약, 연료, 인력으로 석 달에 비행단 하나를 편성합니다. 이후 비행단에 보급을 이어 갑니다. 보급이 부족한 기지는 비행단 편성이 느려지고, 보급을 받지 못한 비행단은 2년에 걸쳐 쇠퇴합니다. 기지는 최신 항공기의 승무원을 자체적으로 훈련합니다. 육군에 배속된 항공기는 여기에 포함되지 않습니다."
+ },
+ "te_aw_hurt_by": {
+  "en": "Bombed by #v [Country.MakeScope.Var('te_aw_by').GetCountry.GetName]#!",
+  "ko": "#v [Country.MakeScope.Var('te_aw_by').GetCountry.GetName]#!의 폭격을 받음"
+ },
+ "te_aw_hurt_count_line": {
+  "en": "States: [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]",
+  "ko": "주: [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]"
+ },
+ "te_aw_hurt_dead": {
+  "en": "Killed: #R [Country.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!",
+  "ko": "사망: #R [Country.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!"
+ },
+ "te_aw_hurt_more_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_p_hurt_more')|0] more",
+  "ko": "그 외 [Country.MakeScope.ScriptValue('te_aw_p_hurt_more')|0]곳"
+ },
+ "te_aw_hurt_support": {
+  "en": "#R [Country.MakeScope.ScriptValue('te_aw_terror_support')|1] a week#!",
+  "ko": "#R 주당 [Country.MakeScope.ScriptValue('te_aw_terror_support')|1]#!"
+ },
+ "te_aw_hurt_support_tt": {
+  "en": "What the damage to our cities does to our [concept_war_support]. It fades by 67% over a year of raids, and falls as the cities are repaired.",
+  "ko": "우리 도시의 피해가 우리 [concept_war_support]에 미치는 영향입니다. 1년간의 공습에 걸쳐 67% 옅어지며, 도시가 복구되면 줄어듭니다."
+ },
+ "te_aw_in_reach_tt": {
+  "en": "Our bombers can reach an enemy",
+  "ko": "우리 폭격기가 적에게 도달할 수 있음"
  },
  "te_aw_industry_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged industry lowers the [concept_throughput] of a state's manufacturing, by up to #G 50%#!. Some bombs fall on the city around it.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "ko": "매달 우리 폭격기가 투입 강도만큼의 주를 최대 세 곳까지 공습합니다.\\n공업이 피해를 입으면 주의 제조업 [concept_throughput]이 최대 #G 50%#! 낮아집니다. 일부 폭탄은 주변 도시에 떨어집니다.\\n현재 투입 강도에서는 매달 #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!의 비용이 듭니다. 병영은 손실을 메우려고 $aeroplanes$를 더 사들이며, 일부 군인과 장교가 목숨을 잃습니다."
+  "en": "#header $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_1')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_1')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nDamaged industry lowers the [concept_throughput] of a state's manufacturing, by up to #G 100%#!.\\nThe city around it takes #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#! of the damage.\\nThis costs no [concept_infamy].",
+  "ko": "#header $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\n이 임무의 폭격기: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_1')|1]#!\\n탄약과 연료(기본 가격 기준): 주당 #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_1')|K]#!\\n\\n전쟁 중에는 매달 사정권 안에서 가장 가치 있는 주를 인구 100만 명당 비행단 하나씩, 비행단이 남지 않을 때까지 타격합니다.\\n\\n공업이 피해를 입으면 주의 제조업 [concept_throughput]이 최대 #G 100%#! 낮아집니다.\\n주변 도시는 피해의 #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#!를 입습니다.\\n이 임무는 [concept_infamy]을 올리지 않습니다."
  },
  "te_aw_industry_damage_modifier": {
   "en": "Bombed Industry",
   "ko": "폭격당한 공업"
  },
  "te_aw_less_button_tt": {
-  "en": "We raid one state fewer each month and send #v 33%#! less of our [concept_te_aw_strength]. More aircraft stay to defend our own states, and aircraft in battle regain #G 20%#! of their [concept_offense] and [concept_defense].",
-  "ko": "매달 공습하는 주가 하나 줄고, 우리 [concept_te_aw_strength] 중 #v 33%#!를 덜 보냅니다. 더 많은 항공기가 남아 우리 주를 방어하며, 전투 중인 항공기는 [concept_offense]과 [concept_defense]의 #G 20%#!를 되찾습니다."
+  "en": "This mission gives back 5% of our wings to $te_aw_order_home$. Hold Shift for 25%.\\nThe wings change role at the pace of our doctrine.",
+  "ko": "이 임무의 비행단 중 5%를 $te_aw_order_home$에 돌려줍니다. Shift를 누르면 25%입니다.\\n비행단은 교리의 속도에 따라 역할을 바꿉니다."
+ },
+ "te_aw_mission_has_wings_tt": {
+  "en": "This mission has wings to give back",
+  "ko": "이 임무에 돌려줄 비행단이 있음"
+ },
+ "te_aw_missions_label": {
+  "en": "Missions",
+  "ko": "임무"
  },
  "te_aw_more_button_tt": {
-  "en": "We raid one more state each month and send another #v 33%#! of our [concept_te_aw_strength]. Fewer aircraft stay to defend our own states, and aircraft in battle lose another #R 20%#! of their [concept_offense] and [concept_defense].",
-  "ko": "매달 공습하는 주가 하나 늘고, 우리 [concept_te_aw_strength]의 #v 33%#!를 추가로 보냅니다. 우리 주를 방어하는 항공기가 줄어들며, 전투 중인 항공기는 [concept_offense]과 [concept_defense]의 #R 20%#!를 추가로 잃습니다."
+  "en": "This mission takes 5% more of our wings from $te_aw_order_home$. Hold Shift for 25%.\\nThe wings change role at the pace of our doctrine.",
+  "ko": "이 임무는 $te_aw_order_home$에서 비행단의 5%를 더 가져옵니다. Shift를 누르면 25%입니다.\\n비행단은 교리의 속도에 따라 역할을 바꿉니다."
+ },
+ "te_aw_next_count_line": {
+  "en": "States: [Country.MakeScope.ScriptValue('te_aw_next_count_shown')|0]",
+  "ko": "주: [Country.MakeScope.ScriptValue('te_aw_next_count_shown')|0]"
+ },
+ "te_aw_next_enemy": {
+  "en": "Next Enemy",
+  "ko": "다음 적"
  },
  "te_aw_next_enemy_button_tt": {
-  "en": "We aim at the next enemy in reach, in order of [concept_gdp]. After the smallest comes the largest again.",
-  "ko": "[concept_gdp] 순으로 사정권 안의 다음 적을 겨냥합니다. 가장 작은 적 다음에는 다시 가장 큰 적이 됩니다."
+  "en": "We aim at the next enemy in reach, in order of [concept_gdp]. After the smallest comes the largest again.\\nThis turns $te_aw_auto$ off.",
+  "ko": "[concept_gdp] 순으로 사정권 안의 다음 적을 겨냥합니다. 가장 작은 적 다음에는 다시 가장 큰 적이 됩니다.\\n$te_aw_auto$ 설정이 꺼집니다."
+ },
+ "te_aw_next_more_1_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_1')|0] more",
+  "ko": "그 외 [Country.MakeScope.ScriptValue('te_aw_next_more_1')|0]곳"
+ },
+ "te_aw_next_more_2_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_2')|0] more",
+  "ko": "그 외 [Country.MakeScope.ScriptValue('te_aw_next_more_2')|0]곳"
+ },
+ "te_aw_next_more_3_line": {
+  "en": "And [Country.MakeScope.ScriptValue('te_aw_next_more_3')|0] more",
+  "ko": "그 외 [Country.MakeScope.ScriptValue('te_aw_next_more_3')|0]곳"
+ },
+ "te_aw_next_wings_line": {
+  "en": "Bombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|0]#!",
+  "ko": "폭격기: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|0]#!"
+ },
+ "te_aw_no_base_line": {
+  "en": "Our first [concept_te_aw_wing] need an #v $building_air_base$#!. The government can build one in any state that is not demilitarized.",
+  "ko": "첫 [concept_te_aw_wing]에는 #v $building_air_base$#!(이)가 필요합니다. 정부는 비무장 지대가 아닌 어느 주에든 건설할 수 있습니다."
+ },
+ "te_aw_no_dmz_tt": {
+  "en": "The state is not in a Demilitarized Zone",
+  "ko": "해당 주가 비무장 지대에 속하지 않음"
+ },
+ "te_aw_not_retraining_tt": {
+  "en": "Our wings are not still retraining after our last change of doctrine",
+  "ko": "지난번 교리 변경 후의 비행단 재훈련이 끝남"
+ },
+ "te_aw_open_tab": {
+  "en": "Open the Air War Tab",
+  "ko": "항공전 탭 열기"
+ },
+ "te_aw_order_cities": {
+  "en": "Cities",
+  "ko": "도시"
+ },
+ "te_aw_order_cities_does": {
+  "en": "Taxes −25%",
+  "ko": "세금 −25%"
+ },
+ "te_aw_order_cities_infamy": {
+  "en": "#R Infamy#!",
+  "ko": "#R 악명#!"
+ },
+ "te_aw_order_home": {
+  "en": "Home Defense",
+  "ko": "본토 방어"
+ },
+ "te_aw_order_home_does": {
+  "en": "The rest of our wings",
+  "ko": "나머지 비행단"
+ },
+ "te_aw_order_industry": {
+  "en": "Industry",
+  "ko": "공업"
+ },
+ "te_aw_order_industry_does": {
+  "en": "Throughput −100%",
+  "ko": "처리율 −100%"
+ },
+ "te_aw_order_rail": {
+  "en": "Railways",
+  "ko": "철도"
+ },
+ "te_aw_order_rail_does": {
+  "en": "Infrastr. −80%",
+  "ko": "기반 시설 −80%"
+ },
+ "te_aw_other_doctrine_tt": {
+  "en": "This is not our doctrine already",
+  "ko": "이미 우리의 교리가 아님"
+ },
+ "te_aw_other_enemy_tt": {
+  "en": "Our bombers can reach more than one enemy",
+  "ko": "우리 폭격기가 둘 이상의 적에게 도달할 수 있음"
+ },
+ "te_aw_others_line": {
+  "en": "Other enemies in reach, not bombed: #v [Country.MakeScope.ScriptValue('te_aw_p_others')|0]#!",
+  "ko": "폭격하지 않는 사정권 안의 다른 적: #v [Country.MakeScope.ScriptValue('te_aw_p_others')|0]#!"
+ },
+ "te_aw_ov_dead_label": {
+  "en": "Killed by Raids",
+  "ko": "공습 사망자"
+ },
+ "te_aw_ov_dead_tt": {
+  "en": "The people of our states whom raids have killed in this war",
+  "ko": "이번 전쟁에서 공습으로 목숨을 잃은 우리 주의 주민"
+ },
+ "te_aw_ov_dead_war": {
+  "en": "This war",
+  "ko": "이번 전쟁"
+ },
+ "te_aw_ov_defense_label": {
+  "en": "Air Defense",
+  "ko": "방공"
+ },
+ "te_aw_ov_defense_stops": {
+  "en": "Stops [Country.MakeScope.ScriptValue('te_aw_p_stopped')|0]% of raids",
+  "ko": "공습의 [Country.MakeScope.ScriptValue('te_aw_p_stopped')|0]% 저지"
+ },
+ "te_aw_ov_defense_tt": {
+  "en": "#header $te_aw_ov_defense_label$#!\\n$TOOLTIP_DELIMITER$\\nInterceptors: #v [Country.MakeScope.ScriptValue('te_aw_home_points')|+=1]#!\\nMilitary Bases: #v [Country.MakeScope.ScriptValue('te_aw_p_ground_now')|+=1]#!\\nAllies' interceptors, at half strength: #v [Country.MakeScope.ScriptValue('te_aw_p_ally_now')|+=1]#!\\n$radar$, 25% more: #v [Country.MakeScope.ScriptValue('te_aw_p_radar')|+=1]#!\\n\\nThe more bombers the enemy sends against this defense, the larger the share that gets through.",
+  "ko": "#header $te_aw_ov_defense_label$#!\\n$TOOLTIP_DELIMITER$\\n요격기: #v [Country.MakeScope.ScriptValue('te_aw_home_points')|+=1]#!\\n군사 기지: #v [Country.MakeScope.ScriptValue('te_aw_p_ground_now')|+=1]#!\\n동맹국의 요격기(절반 전력): #v [Country.MakeScope.ScriptValue('te_aw_p_ally_now')|+=1]#!\\n$radar$(25% 추가): #v [Country.MakeScope.ScriptValue('te_aw_p_radar')|+=1]#!\\n\\n이 방어에 맞서 적이 폭격기를 많이 보낼수록 돌파하는 비율이 커집니다."
+ },
+ "te_aw_ov_defense_wings": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|0] interceptors",
+  "ko": "요격기 [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|0]개"
+ },
+ "te_aw_ov_effect_tt": {
+  "en": "#header [concept_te_aw_effectiveness]#!\\n$TOOLTIP_DELIMITER$\\nBase: #v 100%#!\\nOur aircraft: #v [Country.MakeScope.ScriptValue('te_aw_p_tech_shown')|+=0]%#!\\nOther effects: #v [Country.MakeScope.ScriptValue('te_aw_p_other')|+=0]%#!\\n\\nOnce every wing has rearmed, our aircraft give #v [Country.MakeScope.ScriptValue('te_aw_p_tech_target')|+=0]%#!.",
+  "ko": "#header [concept_te_aw_effectiveness]#!\\n$TOOLTIP_DELIMITER$\\n기본: #v 100%#!\\n우리 항공기: #v [Country.MakeScope.ScriptValue('te_aw_p_tech_shown')|+=0]%#!\\n기타 효과: #v [Country.MakeScope.ScriptValue('te_aw_p_other')|+=0]%#!\\n\\n모든 비행단이 재무장하면 우리 항공기의 보너스는 #v [Country.MakeScope.ScriptValue('te_aw_p_tech_target')|+=0]%#!가 됩니다."
+ },
+ "te_aw_ov_supply_cost": {
+  "en": "@money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K] a week",
+  "ko": "주당 @money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K]"
+ },
+ "te_aw_ov_supply_label": {
+  "en": "Supplied",
+  "ko": "보급"
+ },
+ "te_aw_ov_supply_tt": {
+  "en": "#header $te_aw_ov_supply_label$#!\\n$TOOLTIP_DELIMITER$\\nOur Air Bases have #v [Country.MakeScope.ScriptValue('te_aw_p_supply_shown')|0]%#! of the people and goods they need. New wings form more slowly without them, and wings that go without waste away over two years.\\n\\nThe goods our wings buy are worth about #R @money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K]#! a week at base prices.",
+  "ko": "#header $te_aw_ov_supply_label$#!\\n$TOOLTIP_DELIMITER$\\n우리 공군 기지는 필요한 인력과 상품의 #v [Country.MakeScope.ScriptValue('te_aw_p_supply_shown')|0]%#!를 확보했습니다. 부족하면 새 비행단 편성이 느려지고, 보급을 받지 못한 비행단은 2년에 걸쳐 쇠퇴합니다.\\n\\n비행단이 사들이는 상품은 기본 가격 기준으로 주당 약 #R @money![Country.MakeScope.ScriptValue('te_aw_cost_week')|K]#!입니다."
+ },
+ "te_aw_ov_wings_forming": {
+  "en": "[Country.MakeScope.ScriptValue('te_aw_forming_shown')|1] forming",
+  "ko": "[Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]개 편성 중"
+ },
+ "te_aw_ov_wings_full": {
+  "en": "None forming",
+  "ko": "편성 중 없음"
+ },
+ "te_aw_ov_wings_no_base": {
+  "en": "No Air Bases",
+  "ko": "공군 기지 없음"
+ },
+ "te_aw_ov_wings_none": {
+  "en": "#v None#!",
+  "ko": "#v 없음#!"
+ },
+ "te_aw_ov_wings_tt": {
+  "en": "#header [concept_te_aw_wing]#!\\n$TOOLTIP_DELIMITER$\\nBombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!\\nInterceptors: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\nForming: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!\\n$building_air_base$ levels: #v [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!\\n\\nEach level forms one wing in three months. The levels are counted once a month.",
+  "ko": "#header [concept_te_aw_wing]#!\\n$TOOLTIP_DELIMITER$\\n폭격기: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!\\n요격기: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!\\n편성 중: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!\\n$building_air_base$ 단계: #v [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!\\n\\n각 단계는 석 달에 비행단 하나를 편성합니다. 단계는 한 달에 한 번 집계합니다."
+ },
+ "te_aw_ov_wings_word": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_aw_wings_now')|0] of [Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!",
+  "ko": "#v [Country.MakeScope.ScriptValue('te_aw_wings_now')|0]/[Country.MakeScope.ScriptValue('te_aw_p_levels_now')|0]#!"
  },
  "te_aw_rail_button_tt": {
-  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged railways lower a state's [concept_infrastructure], by up to #G 60%#!. Some bombs fall on the towns along the line.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
-  "ko": "매달 우리 폭격기가 투입 강도만큼의 주를 최대 세 곳까지 공습합니다.\\n철도가 피해를 입으면 주의 [concept_infrastructure]이 최대 #G 60%#! 낮아집니다. 일부 폭탄은 선로 주변의 마을에 떨어집니다.\\n현재 투입 강도에서는 매달 #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!의 비용이 듭니다. 병영은 손실을 메우려고 $aeroplanes$를 더 사들이며, 일부 군인과 장교가 목숨을 잃습니다."
+  "en": "#header $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_2')|1]#!\\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_2')|K]#! a week\\n\\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\\n\\nDamaged railways lower a state's [concept_infrastructure], by up to #G 80%#!, and the [concept_throughput] of its railways by up to #G 50%#!.\\nThe towns along the line take #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#! of the damage.\\nThis costs no [concept_infamy].",
+  "ko": "#header $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\n이 임무의 폭격기: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_2')|1]#!\\n탄약과 연료(기본 가격 기준): 주당 #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_2')|K]#!\\n\\n전쟁 중에는 매달 사정권 안에서 가장 가치 있는 주를 인구 100만 명당 비행단 하나씩, 비행단이 남지 않을 때까지 타격합니다.\\n\\n철도가 피해를 입으면 주의 [concept_infrastructure]이 최대 #G 80%#!, 철도의 [concept_throughput]이 최대 #G 50%#! 낮아집니다.\\n선로 주변의 마을은 피해의 #v [GetPlayer.MakeScope.ScriptValue('te_aw_p_stray')|0]%#!를 입습니다.\\n이 임무는 [concept_infamy]을 올리지 않습니다."
  },
  "te_aw_rail_damage_modifier": {
   "en": "Bombed Railways",
@@ -34990,6 +35378,206 @@
  "te_aw_retaliate_tt": {
   "en": "Our bombers begin raiding the enemy's cities each month",
   "ko": "우리 폭격기가 매달 적의 도시를 공습하기 시작합니다"
+ },
+ "te_aw_retraining_left": {
+  "en": "Retraining: #v [Country.MakeScope.ScriptValue('te_aw_retrain_shown')|0] months#!",
+  "ko": "재훈련: #v [Country.MakeScope.ScriptValue('te_aw_retrain_shown')|0]개월#!"
+ },
+ "te_aw_retraining_left_tt": {
+  "en": "Until our wings have learned the new doctrine, 8% of them can change role a month, and we can't change doctrine again.",
+  "ko": "비행단이 새 교리를 익힐 때까지는 한 달에 8%만 역할을 바꿀 수 있고, 교리를 다시 바꿀 수 없습니다."
+ },
+ "te_aw_retraining_modifier": {
+  "en": "Retraining the Air Wings",
+  "ko": "비행단 재훈련"
+ },
+ "te_aw_row_hurt_tt": {
+  "en": "#header [State.GetName]#!\\n$TOOLTIP_DELIMITER$\\nIndustry damage: #R [State.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\nRailway damage: #R [State.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\nCity damage: #R [State.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!\\n\\nManufacturing [concept_throughput]: #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!\\n[concept_infrastructure]: #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!\\nRailway [concept_throughput]: #R −[State.MakeScope.ScriptValue('te_aw_row_railway')|0]%#!\\nTax collection: #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!\\n[concept_sol]: #R −[State.MakeScope.ScriptValue('te_aw_row_sol')|1]#!\\n\\nA state repairs 4% of its damage a month at war, and 10% in peace.",
+  "ko": "#header [State.GetName]#!\\n$TOOLTIP_DELIMITER$\\n공업 피해: #R [State.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\n철도 피해: #R [State.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\n도시 피해: #R [State.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!\\n\\n제조업 [concept_throughput]: #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!\\n[concept_infrastructure]: #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!\\n철도 [concept_throughput]: #R −[State.MakeScope.ScriptValue('te_aw_row_railway')|0]%#!\\n세금 징수: #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!\\n[concept_sol]: #R −[State.MakeScope.ScriptValue('te_aw_row_sol')|1]#!\\n\\n주는 전시에는 한 달에 피해의 4%를, 평시에는 10%를 복구합니다."
+ },
+ "te_aw_row_infra_line": {
+  "en": "Infrastr. #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!",
+  "ko": "기반 시설 #R −[State.MakeScope.ScriptValue('te_aw_row_infra')|0]%#!"
+ },
+ "te_aw_row_output_line": {
+  "en": "Throughput #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!",
+  "ko": "처리율 #R −[State.MakeScope.ScriptValue('te_aw_row_output')|0]%#!"
+ },
+ "te_aw_row_raid_1_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_1')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_1')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_1')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "ko": "#header [State.GetName]: $te_aw_order_industry$#!\\n$TOOLTIP_DELIMITER$\\n인구: #v [State.GetPopulationSize|Kv]#!\\n파견 비행단: #v [State.MakeScope.ScriptValue('te_aw_next_wings_1')|1]#!\\n완전한 공습에 필요한 비행단: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\n도달: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\n현재 피해: #v [State.MakeScope.ScriptValue('te_aw_row_before_1')|0]%#!\\n이번 공습: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_1')|0]%#!\\n최대 피해: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\n주는 전시에 한 달에 피해의 4%를 복구합니다."
+ },
+ "te_aw_row_raid_2_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_2')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_2')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_2')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "ko": "#header [State.GetName]: $te_aw_order_rail$#!\\n$TOOLTIP_DELIMITER$\\n인구: #v [State.GetPopulationSize|Kv]#!\\n파견 비행단: #v [State.MakeScope.ScriptValue('te_aw_next_wings_2')|1]#!\\n완전한 공습에 필요한 비행단: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\n도달: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\n현재 피해: #v [State.MakeScope.ScriptValue('te_aw_row_before_2')|0]%#!\\n이번 공습: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_2')|0]%#!\\n최대 피해: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\n주는 전시에 한 달에 피해의 4%를 복구합니다."
+ },
+ "te_aw_row_raid_3_tt": {
+  "en": "#header [State.GetName]: $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\nPopulation: #v [State.GetPopulationSize|Kv]#!\\nWings sent: #v [State.MakeScope.ScriptValue('te_aw_next_wings_3')|1]#!\\nWings for a full raid: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\nReach: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\nDamage now: #v [State.MakeScope.ScriptValue('te_aw_row_before_3')|0]%#!\\nThis raid: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_3')|0]%#!\\nMost it can take: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\nA state repairs 4% of its damage a month at war.",
+  "ko": "#header [State.GetName]: $te_aw_order_cities$#!\\n$TOOLTIP_DELIMITER$\\n인구: #v [State.GetPopulationSize|Kv]#!\\n파견 비행단: #v [State.MakeScope.ScriptValue('te_aw_next_wings_3')|1]#!\\n완전한 공습에 필요한 비행단: #v [State.MakeScope.ScriptValue('te_aw_row_full')|1]#!\\n도달: #v [State.MakeScope.ScriptValue('te_aw_row_reach')|0]%#!\\n현재 피해: #v [State.MakeScope.ScriptValue('te_aw_row_before_3')|0]%#!\\n이번 공습: #G +[State.MakeScope.ScriptValue('te_aw_row_adds_3')|0]%#!\\n최대 피해: #v [State.MakeScope.ScriptValue('te_aw_row_most')|0]%#!\\n\\n주는 전시에 한 달에 피해의 4%를 복구합니다."
+ },
+ "te_aw_row_taxes_line": {
+  "en": "Taxes #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!",
+  "ko": "세금 #R −[State.MakeScope.ScriptValue('te_aw_row_taxes')|0]%#!"
+ },
+ "te_aw_second_name": {
+  "en": "Then on to #v [Country.MakeScope.Var('te_aw_second').GetCountry.GetName]#!",
+  "ko": "다음 목표: #v [Country.MakeScope.Var('te_aw_second').GetCountry.GetName]#!"
+ },
+ "te_aw_second_tt": {
+  "en": "#header Spare Wings#!\\n$TOOLTIP_DELIMITER$\\nWings that go on: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|1]#!\\nGetting through: #v [Country.MakeScope.ScriptValue('te_aw_p_through_2_shown')|0]%#!\\n\\nThese wings have nothing left to hit in our main target, so they fly on to the other enemy they would hurt most, on the same missions. They go only if at least #v 50%#! of them would get through. The second raid loses wings only to that enemy's air defense.",
+  "ko": "#header 남는 비행단#!\\n$TOOLTIP_DELIMITER$\\n넘어가는 비행단: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|1]#!\\n돌파: #v [Country.MakeScope.ScriptValue('te_aw_p_through_2_shown')|0]%#!\\n\\n이 비행단은 주 목표에 더 타격할 것이 없어, 같은 임무로 가장 큰 타격을 줄 다른 적에게 향합니다. 절반인 #v 50%#! 이상이 돌파할 수 있을 때만 갑니다. 두 번째 공습에서는 해당 적의 방공에만 비행단을 잃습니다."
+ },
+ "te_aw_second_wings": {
+  "en": "Spare wings: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|0]#!",
+  "ko": "남는 비행단: #v [Country.MakeScope.ScriptValue('te_aw_p_spare_wings')|0]#!"
+ },
+ "te_aw_section_bases": {
+  "en": "Air Bases",
+  "ko": "공군 기지"
+ },
+ "te_aw_section_hurt": {
+  "en": "Raids on Us",
+  "ko": "우리를 향한 공습"
+ },
+ "te_aw_section_next": {
+  "en": "Next Raid",
+  "ko": "다음 공습"
+ },
+ "te_aw_section_orders": {
+  "en": "Orders",
+  "ko": "명령"
+ },
+ "te_aw_section_war": {
+  "en": "This War",
+  "ko": "이번 전쟁"
+ },
+ "te_aw_section_wings": {
+  "en": "Our Wings",
+  "ko": "우리 비행단"
+ },
+ "te_aw_share_defense_label": {
+  "en": "Our air defense",
+  "ko": "우리 방공"
+ },
+ "te_aw_share_defense_tt": {
+  "en": "What our interceptors, Military Bases, allies and Radar add up to",
+  "ko": "우리 요격기, 군사 기지, 동맹국, 레이더를 합한 값"
+ },
+ "te_aw_share_label": {
+  "en": "Wings that bomb, in all",
+  "ko": "폭격에 나서는 전체 비행단"
+ },
+ "te_aw_share_lost_label": {
+  "en": "Wings lost a month",
+  "ko": "월간 비행단 손실"
+ },
+ "te_aw_share_lost_tt": {
+  "en": "A raid loses 2% of the bombers, and more against a stronger defense, up to 50%. The 300 people who fly a lost wing die with it.",
+  "ko": "공습 한 번에 폭격기의 2%를 잃으며, 방어가 강할수록 최대 50%까지 늘어납니다. 잃은 비행단을 조종하던 300명은 함께 목숨을 잃습니다."
+ },
+ "te_aw_share_through_label": {
+  "en": "Bombers through",
+  "ko": "폭격기 돌파율"
+ },
+ "te_aw_share_through_tt": {
+  "en": "#header Bombers through#!\\n$TOOLTIP_DELIMITER$\\nOur bombers' strength: #v [Country.MakeScope.ScriptValue('te_aw_p_sent_mid')|1]#!\\nOthers who bomb the same enemy: #v [Country.MakeScope.ScriptValue('te_aw_with_now')|1]#!\\nThe enemy's air defense: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|1]#!\\n\\nThe share is the bombers' strength, ours and the others', over all three together. Damage to a state can't pass it. Our strength is the bomber wings times their [concept_te_aw_effectiveness].\\nAll missions fly as one force.",
+  "ko": "#header 폭격기 돌파율#!\\n$TOOLTIP_DELIMITER$\\n우리 폭격기의 전력: #v [Country.MakeScope.ScriptValue('te_aw_p_sent_mid')|1]#!\\n같은 적을 폭격하는 다른 국가: #v [Country.MakeScope.ScriptValue('te_aw_with_now')|1]#!\\n적의 방공: #v [Country.MakeScope.ScriptValue('te_aw_p_foe_now')|1]#!\\n\\n이 비율은 우리와 다른 국가의 폭격기 전력을 세 값 모두의 합으로 나눈 것입니다. 주의 피해는 이를 넘을 수 없습니다. 우리 전력은 폭격기 비행단 수에 [concept_te_aw_effectiveness]을 곱한 값입니다.\\n모든 임무는 하나의 전력으로 비행합니다."
+ },
+ "te_aw_share_tt": {
+  "en": "The share of our wings on all three missions together. The table compares it with 25% less and 25% more, once our wings have changed role. All missions fly as one force, so splitting them doesn't weaken it.",
+  "ko": "세 임무를 모두 합친 우리 비행단의 비율입니다. 표는 비행단이 역할을 바꾼 뒤를 기준으로 25% 적을 때와 25% 많을 때를 비교합니다. 모든 임무는 하나의 전력으로 비행하므로 나누어도 약해지지 않습니다."
+ },
+ "te_aw_status_no_reach": {
+  "en": "Status: #v No enemy in reach#!",
+  "ko": "상태: #v 사정권 안에 적 없음#!"
+ },
+ "te_aw_status_no_reach_tt": {
+  "en": "No enemy state is in range of an $building_air_base$ on our side. Bombers reach the base's own [concept_strategic_region], the states next to the base's state or across a sea from it, and the regions those states lie in. A base in an occupied state can't launch them.",
+  "ko": "우리 편의 $building_air_base$ 사정권에 있는 적의 주가 없습니다. 폭격기는 기지가 속한 [concept_strategic_region], 기지의 주에 인접하거나 바다 건너에 있는 주, 그리고 그 주들이 속한 지역에 도달합니다. 점령된 주의 기지에서는 출격할 수 없습니다."
+ },
+ "te_aw_status_peace": {
+  "en": "Status: #v At peace#!",
+  "ko": "상태: #v 평시#!"
+ },
+ "te_aw_tab_met_tt": {
+  "en": "#b Not open yet#!\\nThe Air War opens with the next month.",
+  "ko": "#b 아직 열리지 않음#!\\n항공전은 다음 달에 열립니다."
+ },
+ "te_aw_tab_unlock_tt": {
+  "en": "We have an $building_air_base$, or an enemy's bombers reach us",
+  "ko": "$building_air_base$를 보유했거나 적의 폭격기가 우리에게 도달함"
+ },
+ "te_aw_tech_none": {
+  "en": "No bonus yet",
+  "ko": "아직 보너스 없음"
+ },
+ "te_aw_war_col_ours": {
+  "en": "#b Ours#!",
+  "ko": "#b 우리#!"
+ },
+ "te_aw_war_col_theirs": {
+  "en": "#b Theirs#!",
+  "ko": "#b 상대#!"
+ },
+ "te_aw_war_crew": {
+  "en": "Aircrew killed",
+  "ko": "전사한 승무원"
+ },
+ "te_aw_war_crew_tt": {
+  "en": "The 300 people who fly a wing die with it, and are counted once a whole wing is gone.",
+  "ko": "비행단을 조종하는 300명은 비행단과 함께 목숨을 잃으며, 비행단 하나가 온전히 사라졌을 때 집계합니다."
+ },
+ "te_aw_war_dead": {
+  "en": "Civilians killed",
+  "ko": "민간인 사망자"
+ },
+ "te_aw_war_dead_tt": {
+  "en": "Ours: the people of our states whom raids have killed in this war.\\nTheirs: the people whom our own raids have killed.",
+  "ko": "우리: 이번 전쟁에서 공습으로 목숨을 잃은 우리 주의 주민.\\n상대: 우리 공습으로 목숨을 잃은 사람."
+ },
+ "te_aw_war_ind": {
+  "en": "Manufacturing lost",
+  "ko": "제조업 손실"
+ },
+ "te_aw_war_ind_tt": {
+  "en": "The manufacturing [concept_throughput] that bomb damage takes now, as an average over all the factories of the country.\\nTheirs: only states our own raids have hit, against all the countries we have bombed.",
+  "ko": "현재 폭격 피해가 앗아 가는 제조업 [concept_throughput]이며, 국가 전체 공장의 평균입니다.\\n상대: 우리가 폭격한 모든 국가에서 우리 공습이 타격한 주만."
+ },
+ "te_aw_war_lost": {
+  "en": "Wings lost",
+  "ko": "비행단 손실"
+ },
+ "te_aw_war_lost_tt": {
+  "en": "Ours: bombers and interceptors lost in this war.\\nTheirs: interceptors our bombers shot down, and enemy bombers lost over our states.",
+  "ko": "우리: 이번 전쟁에서 잃은 폭격기와 요격기.\\n상대: 우리 폭격기가 격추한 요격기와 우리 주 상공에서 잃은 적 폭격기."
+ },
+ "te_aw_war_rail": {
+  "en": "Infrastructure lost",
+  "ko": "기반 시설 손실"
+ },
+ "te_aw_war_rail_tt": {
+  "en": "The [concept_infrastructure] that bomb damage takes now, as an average over the whole country.\\nTheirs: only states our own raids have hit, against all the countries we have bombed.",
+  "ko": "현재 폭격 피해가 앗아 가는 [concept_infrastructure]이며, 국가 전체의 평균입니다.\\n상대: 우리가 폭격한 모든 국가에서 우리 공습이 타격한 주만."
+ },
+ "te_aw_war_states": {
+  "en": "States damaged",
+  "ko": "피해를 입은 주"
+ },
+ "te_aw_war_states_tt": {
+  "en": "States that still have bomb damage.\\nTheirs: only states our own raids have hit.",
+  "ko": "아직 폭격 피해가 남아 있는 주.\\n상대: 우리 공습이 타격한 주만."
+ },
+ "te_aw_wings_bombers": {
+  "en": "Bombers: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!",
+  "ko": "폭격기: #v [Country.MakeScope.ScriptValue('te_aw_bomber_wings')|1]#!"
+ },
+ "te_aw_wings_forming": {
+  "en": "Forming: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!",
+  "ko": "편성 중: #v [Country.MakeScope.ScriptValue('te_aw_forming_shown')|1]#!"
+ },
+ "te_aw_wings_interceptors": {
+  "en": "Interceptors: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!",
+  "ko": "요격기: #v [Country.MakeScope.ScriptValue('te_aw_interceptor_wings')|1]#!"
  },
  "te_backstop_provider_needs_bank_tt": {
   "en": "The provider has a national bank and is not a command economy",
@@ -44428,20 +45016,124 @@
   "ko": "현재 태세는 #v 보복#!입니다."
  },
  "te_io_acts_1": {
-  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
-  "ko": "[concept_diplomatic_maneuvers]이 #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!이며, 회원국을 공격하면 다른 회원국들이 더 쉽게 응합니다."
+  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
+  "ko": "[concept_diplomatic_maneuvers]이 #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_5')|0]#!이며, 회원국을 공격하면 다른 회원국들이 더 쉽게 응합니다."
  },
  "te_io_acts_2": {
-  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage].",
-  "ko": "회원국들이 상품을 막습니다. [concept_trade_advantage]가 #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!입니다."
+  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|0]%#! [concept_trade_advantage].",
+  "ko": "회원국들이 상품을 막습니다. [concept_trade_advantage]가 #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|0]%#!입니다."
  },
  "te_io_acts_3": {
-  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige].",
-  "ko": "그 행위가 규탄받습니다. [concept_prestige]이 #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!입니다."
+  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|0]%#! [concept_prestige].",
+  "ko": "그 행위가 규탄받습니다. [concept_prestige]이 #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|0]%#!입니다."
  },
  "te_io_answer_tt": {
   "en": "We join the diplomatic play on the side of [SCOPE.sCountry('te_io_target').GetName], or its war if one has begun, and our relations with it improve by #positive_value 15#!.",
   "ko": "[SCOPE.sCountry('te_io_target').GetName] 편에서 외교전에, 전쟁이 시작되었으면 전쟁에 참여하며, 해당 국가와의 관계가 #positive_value 15#! 개선됩니다."
+ },
+ "te_io_ask_agrees_tt": {
+  "en": "It would agree. Its reasons are shown in its diplomatic actions",
+  "ko": "동의할 것입니다. 그 이유는 외교 행동에 표시됩니다"
+ },
+ "te_io_ask_ai_base": {
+  "en": "from giving its vote away",
+  "ko": "표를 내주는 것에서"
+ },
+ "te_io_ask_ai_obligation": {
+  "en": "from the [concept_obligation] [SCOPE.sCountry('actor').GetName] would owe us",
+  "ko": "[SCOPE.sCountry('actor').GetName](이)가 우리에게 지게 될 [concept_obligation]에서"
+ },
+ "te_io_ask_ai_relations": {
+  "en": "from our [concept_relations] with [SCOPE.sCountry('actor').GetName]",
+  "ko": "[SCOPE.sCountry('actor').GetName](와)과의 [concept_relations]에서"
+ },
+ "te_io_ask_ai_rivalry": {
+  "en": "from [SCOPE.sCountry('actor').GetName] being our [concept_rivalry]",
+  "ko": "[SCOPE.sCountry('actor').GetName](와)과의 [concept_rivalry]에서"
+ },
+ "te_io_ask_ai_tt": {
+  "en": "It is not ruled by a player. A player is asked from its diplomatic actions",
+  "ko": "해당 국가는 플레이어가 통치하지 않음. 플레이어에게는 외교 행동으로 요청함"
+ },
+ "te_io_ask_ai_view": {
+  "en": "from what we think of the motion",
+  "ko": "안건에 대한 우리의 견해에서"
+ },
+ "te_io_ask_fresh_tt": {
+  "en": "Nobody has asked it for its vote on this motion yet",
+  "ko": "아직 아무도 이 안건에 대한 표를 요청하지 않음"
+ },
+ "te_io_ask_no_debt_tt": {
+  "en": "We don't owe it an [concept_obligation] already",
+  "ko": "이미 [concept_obligation]을 지고 있지 않음"
+ },
+ "te_io_ask_open_tt": {
+  "en": "We both have a vote on the motion, and it has not voted yet",
+  "ko": "양국 모두 안건에 투표권이 있고, 상대는 아직 표결하지 않음"
+ },
+ "te_io_ask_struck_against_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] votes against the motion [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]. We owe it an [concept_obligation]",
+  "ko": "[SCOPE.sCountry('target_country').GetName](이)가 [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')] 안건에 반대표를 던집니다. 우리는 그 나라에 [concept_obligation]을 지게 됩니다"
+ },
+ "te_io_ask_struck_for_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] votes for the motion [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')]. We owe it an [concept_obligation]",
+  "ko": "[SCOPE.sCountry('target_country').GetName](이)가 [ROOT.GetCountry.GetCustom('te_io_ask_what')][ROOT.GetCountry.GetCustom('te_io_ask_rule_t')] 안건에 찬성표를 던집니다. 우리는 그 나라에 [concept_obligation]을 지게 됩니다"
+ },
+ "te_io_ask_vote_against_action": {
+  "en": "Ask for a Vote Against",
+  "ko": "반대표 요청"
+ },
+ "te_io_ask_vote_against_action_action_name": {
+  "en": "A request for a vote against a motion",
+  "ko": "안건 반대표 요청"
+ },
+ "te_io_ask_vote_against_action_action_propose_name": {
+  "en": "Ask for Its Vote",
+  "ko": "표를 요청"
+ },
+ "te_io_ask_vote_for_action": {
+  "en": "Ask for a Vote For",
+  "ko": "찬성표 요청"
+ },
+ "te_io_ask_vote_for_action_action_name": {
+  "en": "A request for a vote for a motion",
+  "ko": "안건 찬성표 요청"
+ },
+ "te_io_ask_vote_for_action_action_propose_name": {
+  "en": "Ask for Its Vote",
+  "ko": "표를 요청"
+ },
+ "te_io_ask_wants": {
+  "en": ", which wants to change",
+  "ko": ", 규칙 변경 희망"
+ },
+ "te_io_ask_what_0": {
+  "en": "before the members",
+  "ko": "계류 중인"
+ },
+ "te_io_ask_what_1": {
+  "en": "to admit [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName] 가입"
+ },
+ "te_io_ask_what_4": {
+  "en": "to expel [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName] 제명"
+ },
+ "te_io_ask_what_5": {
+  "en": "to act against [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName] 제재"
+ },
+ "te_io_ask_what_6": {
+  "en": "to change",
+  "ko": "규칙 변경"
+ },
+ "te_io_ask_what_7": {
+  "en": "to embargo [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName] 통상 금지"
+ },
+ "te_io_ask_what_8": {
+  "en": "to lift the embargo on [ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName]",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_io_aqs').GetCountry.GetName] 통상 금지 해제"
  },
  "te_io_binds_0": {
   "en": "It asks nothing of its members when one of them is attacked.",
@@ -44454,6 +45146,70 @@
  "te_io_binds_2": {
   "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years.",
   "ko": "다른 회원국의 방위에 나서지 않는 회원국은 호의를 크게 잃고, 5년 동안 [concept_prestige]이 #negative_value -10%#!입니다."
+ },
+ "te_io_binds_3": {
+  "en": "A member that stays out of another's defense loses much goodwill.",
+  "ko": "다른 회원국의 방위에 나서지 않는 회원국은 호의를 크게 잃습니다."
+ },
+ "te_io_binds_4": {
+  "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years, and is put to a vote on expelling it.",
+  "ko": "다른 회원국의 방위에 나서지 않는 회원국은 호의를 크게 잃고, 5년 동안 [concept_prestige]이 #negative_value -10%#!이 되며, 제명 여부가 표결에 부쳐집니다."
+ },
+ "te_io_binds_5": {
+  "en": "A member may stay out of another's defense freely.",
+  "ko": "회원국은 다른 회원국의 방위에 자유롭게 불참할 수 있습니다."
+ },
+ "te_io_body_1": {
+  "en": "Council",
+  "ko": "평의회"
+ },
+ "te_io_body_10": {
+  "en": "Conference",
+  "ko": "협의회"
+ },
+ "te_io_body_11": {
+  "en": "Forum",
+  "ko": "포럼"
+ },
+ "te_io_body_12": {
+  "en": "Group",
+  "ko": "그룹"
+ },
+ "te_io_body_13": {
+  "en": "Treaty Organization",
+  "ko": "조약 기구"
+ },
+ "te_io_body_2": {
+  "en": "Union",
+  "ko": "연합"
+ },
+ "te_io_body_3": {
+  "en": "League",
+  "ko": "연맹"
+ },
+ "te_io_body_4": {
+  "en": "Community",
+  "ko": "공동체"
+ },
+ "te_io_body_5": {
+  "en": "Association",
+  "ko": "협회"
+ },
+ "te_io_body_6": {
+  "en": "Organization",
+  "ko": "기구"
+ },
+ "te_io_body_7": {
+  "en": "Commonwealth",
+  "ko": "연방"
+ },
+ "te_io_body_8": {
+  "en": "Alliance",
+  "ko": "동맹"
+ },
+ "te_io_body_9": {
+  "en": "Pact",
+  "ko": "협약"
  },
  "te_io_btn_act": {
   "en": "Act Against",
@@ -44468,8 +45224,8 @@
   "ko": "제안"
  },
  "te_io_btn_admit_tt": {
-  "en": "Moves that the members admit this country.",
-  "ko": "회원국들이 이 국가의 가입을 승인하자는 안건을 냅니다."
+  "en": "Moves that the members admit this country. Where the rules want no vote, it joins at once.",
+  "ko": "회원국들이 이 국가의 가입을 승인하자는 안건을 냅니다. 규칙상 표결이 필요 없으면 즉시 가입합니다."
  },
  "te_io_btn_against": {
   "en": "Vote Against",
@@ -44484,8 +45240,32 @@
   "ko": "가입 신청"
  },
  "te_io_btn_apply_tt": {
-  "en": "Asks the members to admit us. They vote, each by its relations with us.",
-  "ko": "회원국들에 우리의 가입을 요청합니다. 각 회원국은 우리와의 관계에 따라 표결합니다."
+  "en": "Asks for a seat. Where it is open to us we have one at once. Otherwise the members vote, each by its relations with us.",
+  "ko": "회원 자리를 요청합니다. 우리에게 개방되어 있으면 즉시 얻습니다. 그렇지 않으면 회원국들이 우리와의 관계에 따라 표결합니다."
+ },
+ "te_io_btn_ask_against": {
+  "en": "Against",
+  "ko": "반대 요청"
+ },
+ "te_io_btn_ask_against_tt": {
+  "en": "Asks this member to vote against the motion. It votes at once, and we owe it an [concept_obligation].",
+  "ko": "이 회원국에 안건에 반대표를 던져 달라고 요청합니다. 즉시 표결하며, 우리는 그 나라에 [concept_obligation]을 지게 됩니다."
+ },
+ "te_io_btn_ask_for": {
+  "en": "Ask For",
+  "ko": "찬성 요청"
+ },
+ "te_io_btn_ask_for_tt": {
+  "en": "Asks this member to vote for the motion. It votes at once, and we owe it an [concept_obligation].",
+  "ko": "이 회원국에 안건에 찬성표를 던져 달라고 요청합니다. 즉시 표결하며, 우리는 그 나라에 [concept_obligation]을 지게 됩니다."
+ },
+ "te_io_btn_embargo": {
+  "en": "Embargo",
+  "ko": "통상 금지"
+ },
+ "te_io_btn_embargo_tt": {
+  "en": "Moves that the members lay an [concept_embargo] on this country together. Relations of each member that votes for it fall by #negative_value 30#! with that country, and its embargo begins at once if they are then Poor or worse. While it lasts, the member's seat takes less [concept_influence], by half of what the embargo costs. Members that vote against stay out and lose #negative_value 10#! relations with each that takes part.",
+  "ko": "회원국들이 함께 이 국가에 [concept_embargo]를 부과하자는 안건을 냅니다. 찬성한 각 회원국은 해당 국가와의 관계가 #negative_value 30#! 감소하며, 이후 관계가 '나쁨' 이하이면 통상 금지가 즉시 시작됩니다. 통상 금지가 이어지는 동안 그 회원국의 회원 자격은 [concept_influence]을 덜 쓰며, 감소분은 통상 금지 비용의 절반입니다. 반대한 회원국은 참여하지 않으며, 참여하는 각 회원국과의 관계를 #negative_value 10#! 잃습니다."
  },
  "te_io_btn_expel": {
   "en": "Expel",
@@ -44508,16 +45288,36 @@
   "ko": "창설"
  },
  "te_io_btn_found_tt": {
-  "en": "Founds the organization with the countries listed as members. One that won't sit with another on the list stays out.",
-  "ko": "목록의 국가들을 회원국으로 하여 기구를 창설합니다. 목록의 다른 국가와 함께할 수 없는 국가는 빠집니다."
+  "en": "Founds the organization with the willing countries you haven't left out as members. One that won't sit with another on the list stays out.",
+  "ko": "우리가 제외하지 않은, 가입 의사가 있는 국가들을 회원국으로 하여 기구를 창설합니다. 목록의 다른 국가와 함께할 수 없는 국가는 빠집니다."
+ },
+ "te_io_btn_invite": {
+  "en": "Ask It to Join",
+  "ko": "가입 권유"
+ },
+ "te_io_btn_invite_tt": {
+  "en": "Counts this country among the first members, or leaves it out. A country left out can still join later.",
+  "ko": "이 국가를 첫 회원국에 포함하거나 제외합니다. 제외한 국가도 나중에 가입할 수 있습니다."
  },
  "te_io_btn_leave": {
   "en": "Leave",
   "ko": "탈퇴"
  },
+ "te_io_btn_leave_out": {
+  "en": "Leave Out",
+  "ko": "제외"
+ },
  "te_io_btn_leave_tt": {
-  "en": "We give up our place at once, and every member thinks a little less of us (#negative_value -10#! relations).",
-  "ko": "즉시 회원 자격을 포기하며, 모든 회원국이 우리를 조금 낮게 평가합니다(관계 #negative_value -10#!)."
+  "en": "We give up our place at once, at the price the rule on leaving sets.",
+  "ko": "탈퇴 규칙이 정한 대가를 치르고 즉시 회원 자격을 포기합니다."
+ },
+ "te_io_btn_lift": {
+  "en": "Lift Embargo",
+  "ko": "통상 금지 해제"
+ },
+ "te_io_btn_lift_tt": {
+  "en": "Moves that the members lift their embargo. A majority is always enough. Embargoes that members laid for themselves stay.",
+  "ko": "회원국들이 통상 금지를 해제하자는 안건을 냅니다. 과반수면 언제나 충분합니다. 회원국이 독자적으로 부과한 통상 금지는 유지됩니다."
  },
  "te_io_btn_new": {
   "en": "Found an Organization",
@@ -44527,17 +45327,93 @@
   "en": "Choose a purpose and whom it is for, and see who would come.",
   "ko": "목적과 대상을 고르고, 누가 참여할지 확인합니다."
  },
+ "te_io_country_item_tt": {
+  "en": "#header [ScriptContainer.GetCustom('te_io_name')]#!\\nOpens its page: its members, rules and votes.",
+  "ko": "#header [ScriptContainer.GetCustom('te_io_name')]#!\\n회원국, 규칙, 표결이 있는 페이지를 엽니다."
+ },
  "te_io_draft_gives": {
-  "en": "[ScriptContainer.GetCustom('te_io_offers_t')] It is for [ScriptContainer.GetCustom('te_io_for_t')].",
-  "ko": "[ScriptContainer.GetCustom('te_io_offers_t')] 대상은 [ScriptContainer.GetCustom('te_io_for_t')]입니다."
+  "en": "[ScriptContainer.GetCustom('te_io_offers_1_t')][ScriptContainer.GetCustom('te_io_offers_2_t')][ScriptContainer.GetCustom('te_io_offers_3_t')]It is for [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$.",
+  "ko": "[ScriptContainer.GetCustom('te_io_offers_1_t')][ScriptContainer.GetCustom('te_io_offers_2_t')][ScriptContainer.GetCustom('te_io_offers_3_t')]대상: [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$."
  },
  "te_io_draft_willing": {
   "en": "Would join us today: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!",
   "ko": "오늘 가입할 국가: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!"
  },
  "te_io_draft_willing_tt": {
-  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing. Players are asked once it is founded.",
-  "ko": "#header 가입 희망국#!\\n기구의 대상 국가 중 우리와의 관계, 필요, 다른 회원 자격을 따져 가입할 뜻이 있는 국가입니다. 최소 두 나라가 원해야 합니다. 플레이어에게는 창설 후에 묻습니다."
+  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing and asked. Players are asked once it is founded.",
+  "ko": "#header 가입 희망국#!\\n기구의 대상 국가 중 우리와의 관계, 필요, 다른 회원 자격을 따져 가입할 뜻이 있는 국가입니다. 최소 두 나라가 원해서 요청받아야 합니다. 플레이어에게는 창설 후에 묻습니다."
+ },
+ "te_io_eb_many": {
+  "en": ": one does with [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag] and others, listed on the page",
+  "ko": ": 한 회원국이 [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag] 외 여러 나라와 그러함(페이지에 표시)"
+ },
+ "te_io_eb_one": {
+  "en": ": one does with [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag]",
+  "ko": ": 한 회원국이 [GetPlayer.MakeScope.Var('te_io_ef').GetCountry.GetNameNoFlag](와)과 그러함"
+ },
+ "te_io_emblem_10_tt": {
+  "en": "Amphora",
+  "ko": "암포라"
+ },
+ "te_io_emblem_11_tt": {
+  "en": "Atom",
+  "ko": "원자"
+ },
+ "te_io_emblem_12_tt": {
+  "en": "Poppy",
+  "ko": "양귀비"
+ },
+ "te_io_emblem_13_tt": {
+  "en": "Quill",
+  "ko": "깃펜"
+ },
+ "te_io_emblem_14_tt": {
+  "en": "Ballot Box",
+  "ko": "투표함"
+ },
+ "te_io_emblem_15_tt": {
+  "en": "Planet",
+  "ko": "행성"
+ },
+ "te_io_emblem_16_tt": {
+  "en": "Globe",
+  "ko": "지구본"
+ },
+ "te_io_emblem_1_tt": {
+  "en": "Swords",
+  "ko": "검"
+ },
+ "te_io_emblem_2_tt": {
+  "en": "Scales",
+  "ko": "저울"
+ },
+ "te_io_emblem_3_tt": {
+  "en": "Dove",
+  "ko": "비둘기"
+ },
+ "te_io_emblem_4_tt": {
+  "en": "Anchor",
+  "ko": "닻"
+ },
+ "te_io_emblem_5_tt": {
+  "en": "Helmet",
+  "ko": "투구"
+ },
+ "te_io_emblem_6_tt": {
+  "en": "Flag",
+  "ko": "깃발"
+ },
+ "te_io_emblem_7_tt": {
+  "en": "Coins",
+  "ko": "동전"
+ },
+ "te_io_emblem_8_tt": {
+  "en": "Granary",
+  "ko": "곡물 창고"
+ },
+ "te_io_emblem_9_tt": {
+  "en": "Leaf",
+  "ko": "잎"
  },
  "te_io_ev_nm_110": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
@@ -44554,6 +45430,18 @@
  "te_io_ev_nm_310": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Council",
   "ko": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] 이사회"
+ },
+ "te_io_ev_nq_2": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_of_t')]",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_of_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]"
+ },
+ "te_io_ev_nq_4": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_states_t')] States",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_states_t')] 국가 [GetPlayer.GetCustom('te_io_ev_body_t')]"
+ },
+ "te_io_ev_people": {
+  "en": "$te_io_ev_culture$ Peoples",
+  "ko": "$te_io_ev_culture$ 민족"
  },
  "te_io_ev_what_0": {
   "en": "on a motion",
@@ -44579,6 +45467,18 @@
   "en": "to act against [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
   "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]에 대한 제재를"
  },
+ "te_io_ev_what_6": {
+  "en": "to change",
+  "ko": "규칙 변경을"
+ },
+ "te_io_ev_what_7": {
+  "en": "to embargo [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]에 대한 통상 금지를"
+ },
+ "te_io_ev_what_8": {
+  "en": "to lift the embargo on [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]에 대한 통상 금지 해제를"
+ },
  "te_io_for_any": {
   "en": "any country",
   "ko": "모든 국가"
@@ -44590,6 +45490,14 @@
  "te_io_for_heritage": {
   "en": "countries that share a heritage with [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]",
   "ko": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName](와)과 명맥을 공유하는 국가"
+ },
+ "te_io_for_named": {
+  "en": "the countries its charter names",
+  "ko": "헌장에 명시된 국가"
+ },
+ "te_io_for_regions": {
+  "en": "countries in",
+  "ko": "다음 지역의 국가:"
  },
  "te_io_for_unaligned": {
   "en": "countries outside any [concept_power_bloc]",
@@ -44603,45 +45511,153 @@
   "en": "What is it for?",
   "ko": "무엇을 위한 기구입니까?"
  },
+ "te_io_found_regions": {
+  "en": "Continents and Their Parts",
+  "ko": "대륙과 그 지역"
+ },
  "te_io_found_title": {
   "en": "Found an Organization",
   "ko": "기구 창설"
  },
  "te_io_gives_1": {
-  "en": "Each member's units defend at #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#! and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
-  "ko": "각 회원국 부대의 방어력이 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#!이고, [concept_diplomatic_maneuvers]이 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!입니다. 한 회원국이 공격받으면 다른 회원국들은 함께해 달라는 요청을 받습니다."
+  "en": "Each member's units gain experience #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! faster and train #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! faster, and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
+  "ko": "각 회원국 부대가 #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! 더 빨리 경험을 쌓고 #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]%#! 더 빨리 훈련하며, [concept_diplomatic_maneuvers]이 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_1_10')|1]#!입니다. 한 회원국이 공격받으면 다른 회원국들은 함께해 달라는 요청을 받습니다."
  },
  "te_io_gives_2": {
-  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! trade capacity.",
-  "ko": "각 회원국의 [concept_trade_advantage]가 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!, 무역 역량이 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!입니다."
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#! trade capacity.",
+  "ko": "각 회원국의 [concept_trade_advantage]가 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#!, 무역 역량이 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2_10')|1]%#!입니다."
  },
  "te_io_gives_3": {
-  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! faster. Members grow friendlier every year.",
-  "ko": "각 회원국의 [concept_prestige]이 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!이고, [concept_infamy]이 #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! 더 빨리 사라지며, 관계가 #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! 더 빨리 개선됩니다. 회원국은 해마다 서로 더 우호적이 됩니다."
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|1]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_5')|1]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_10')|1]%#! faster. Members grow friendlier every year.",
+  "ko": "각 회원국의 [concept_prestige]이 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3_3')|1]%#!이고, [concept_infamy]이 #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_5')|1]%#! 더 빨리 사라지며, 관계가 #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_3_10')|1]%#! 더 빨리 개선됩니다. 회원국은 해마다 서로 더 우호적이 됩니다."
  },
  "te_io_item_line": {
   "en": "[ScriptContainer.GetCustom('te_io_kind_t')], [ScriptContainer.GetVariableValue('te_io_n')|0] members",
   "ko": "[ScriptContainer.GetCustom('te_io_kind_t')], 회원국 [ScriptContainer.GetVariableValue('te_io_n')|0]개국"
  },
+ "te_io_join_fixed_tt": {
+  "en": "We become a member. The seat takes #negative_value [SCOPE.ScriptValue('te_io_price')|0]#! [concept_influence] for as long as we stay.",
+  "ko": "회원국이 됩니다. 회원 자격을 유지하는 동안 [concept_influence]을 #negative_value [SCOPE.ScriptValue('te_io_price')|0]#! 씁니다."
+ },
  "te_io_join_tt": {
-  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade, #negative_value 50#! for consultation, and twice that from a great power.",
-  "ko": "회원국이 됩니다. 회원 자격을 유지하는 동안 [concept_influence]이 듭니다. 방위 기구는 #negative_value 100#!에 셋째 이후의 회원국마다 5가 더해지고, 무역 기구는 #negative_value 75#!, 협의 기구는 #negative_value 50#!이며, 열강은 두 배를 냅니다."
+  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade and 25 more for each 100% of strength past the first, and #negative_value 50#! for consultation and 1 more for every 2 members past the tenth, up to 75. A major power pays twice that, and a great power four times. An organization with several purposes takes the sum.",
+  "ko": "회원국이 됩니다. 회원 자격을 유지하는 동안 [concept_influence]이 듭니다. 방위 기구는 #negative_value 100#!에 셋째 이후의 회원국마다 5가 더해지고, 무역 기구는 #negative_value 75#!에 첫 100%를 넘는 강도 100%마다 25가 더해지며, 협의 기구는 #negative_value 50#!에 열째 이후의 회원국 2개국마다 1이 더해져 최대 75입니다. 강대국은 두 배, 열강은 네 배를 냅니다. 목적이 여럿인 기구는 합산합니다."
  },
  "te_io_kind_1": {
   "en": "Defense",
   "ko": "방위"
  },
+ "te_io_kind_12": {
+  "en": "Defense and Trade",
+  "ko": "방위 및 무역"
+ },
+ "te_io_kind_123": {
+  "en": "Defense, Trade and Consultation",
+  "ko": "방위, 무역 및 협의"
+ },
+ "te_io_kind_13": {
+  "en": "Defense and Consultation",
+  "ko": "방위 및 협의"
+ },
  "te_io_kind_2": {
   "en": "Trade",
-  "ko": "교환"
+  "ko": "무역"
+ },
+ "te_io_kind_23": {
+  "en": "Trade and Consultation",
+  "ko": "무역 및 협의"
  },
  "te_io_kind_3": {
   "en": "Consultation",
   "ko": "협의"
  },
+ "te_io_lean_1": {
+  "en": "#positive_value Firmly for#!",
+  "ko": "#positive_value 확고한 찬성#!"
+ },
+ "te_io_lean_2": {
+  "en": "#positive_value Leans for#!",
+  "ko": "#positive_value 찬성 기울#!"
+ },
+ "te_io_lean_3": {
+  "en": "Undecided",
+  "ko": "미정"
+ },
+ "te_io_lean_4": {
+  "en": "#negative_value Leans against#!",
+  "ko": "#negative_value 반대 기울#!"
+ },
+ "te_io_lean_5": {
+  "en": "#negative_value Firmly against#!",
+  "ko": "#negative_value 확고한 반대#!"
+ },
+ "te_io_lean_base_admit": {
+  "en": "\\n• Newcomers are welcome: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "ko": "\\n• 신규 회원 환영: [ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_base_lift": {
+  "en": "\\n• How long the embargo has stood: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "ko": "\\n• 통상 금지가 지속된 기간: [ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_base_wary": {
+  "en": "\\n• Wariness of such a step: [ScriptContainer.GetVariableValue('te_io_l5')|+0]",
+  "ko": "\\n• 이런 조치에 대한 경계심: [ScriptContainer.GetVariableValue('te_io_l5')|+0]"
+ },
+ "te_io_lean_cost_admit": {
+  "en": "\\n• Little [concept_influence] left, and a bigger defense takes more: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "ko": "\\n• 남은 [concept_influence]이 적고, 방위 기구가 커질수록 더 듦: [ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_cost_charter": {
+  "en": "\\n• What the rule asks of it: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "ko": "\\n• 규칙이 요구하는 것: [ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_cost_embargo": {
+  "en": "\\n• Too little [concept_influence] for its half of an [concept_embargo]: [ScriptContainer.GetVariableValue('te_io_l4')|+0]",
+  "ko": "\\n• [concept_embargo] 분담분인 절반을 감당할 [concept_influence] 부족: [ScriptContainer.GetVariableValue('te_io_l4')|+0]"
+ },
+ "te_io_lean_need_charter": {
+  "en": "\\n• What it gets from the organization: [ScriptContainer.GetVariableValue('te_io_l2')|+0]",
+  "ko": "\\n• 기구에서 얻는 것: [ScriptContainer.GetVariableValue('te_io_l2')|+0]"
+ },
+ "te_io_lean_need_rule": {
+  "en": "\\n• What the new rule does for it: [ScriptContainer.GetVariableValue('te_io_l2')|+0]",
+  "ko": "\\n• 새 규칙이 주는 이득: [ScriptContainer.GetVariableValue('te_io_l2')|+0]"
+ },
+ "te_io_lean_parts": {
+  "en": "\\n\\nHow it leans on the motion: [ScriptContainer.GetVariableValue('te_io_rl')|+0]. 10 or more leans for, -10 or less against.[ScriptContainer.GetCustom('te_io_lean_1_t')][ScriptContainer.GetCustom('te_io_lean_2_t')][ScriptContainer.GetCustom('te_io_lean_3_t')][ScriptContainer.GetCustom('te_io_lean_4_t')][ScriptContainer.GetCustom('te_io_lean_5_t')]",
+  "ko": "\\n\\n안건에 대한 성향: [ScriptContainer.GetVariableValue('te_io_rl')|+0]. 10 이상은 찬성 쪽, -10 이하는 반대 쪽.[ScriptContainer.GetCustom('te_io_lean_1_t')][ScriptContainer.GetCustom('te_io_lean_2_t')][ScriptContainer.GetCustom('te_io_lean_3_t')][ScriptContainer.GetCustom('te_io_lean_4_t')][ScriptContainer.GetCustom('te_io_lean_5_t')]"
+ },
+ "te_io_lean_rel_members": {
+  "en": "\\n• Its relations with the other members: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "ko": "\\n• 다른 회원국들과의 관계: [ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_rel_mover": {
+  "en": "\\n• Its relations with whoever proposed it: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "ko": "\\n• 발의국과의 관계: [ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_rel_subject": {
+  "en": "\\n• Its relations with [ScriptContainer.MakeScope.Var('te_io_lw').GetCountry.GetNameNoFlag]: [ScriptContainer.GetVariableValue('te_io_l1')|+0]",
+  "ko": "\\n• [ScriptContainer.MakeScope.Var('te_io_lw').GetCountry.GetNameNoFlag](와)과의 관계: [ScriptContainer.GetVariableValue('te_io_l1')|+0]"
+ },
+ "te_io_lean_ties_act": {
+  "en": "\\n• Rivalry, alliance or a shared bloc with that country: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "ko": "\\n• 해당 국가와의 경쟁, 동맹 또는 같은 블록: [ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_admit": {
+  "en": "\\n• War or rivalry with that country, or the organization not being meant for it: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "ko": "\\n• 해당 국가와의 전쟁이나 경쟁, 또는 기구의 대상이 아님: [ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_embargo": {
+  "en": "\\n• Rivalry, alliance or a shared bloc with that country, or a trade deal an [concept_embargo] would end: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "ko": "\\n• 해당 국가와의 경쟁, 동맹 또는 같은 블록, 또는 [concept_embargo]로 끝날 무역 협정: [ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
+ "te_io_lean_ties_expel": {
+  "en": "\\n• That country is at war with a member, or stayed out of a call: [ScriptContainer.GetVariableValue('te_io_l3')|+0]",
+  "ko": "\\n• 해당 국가가 회원국과 전쟁 중이거나 소집에 불응함: [ScriptContainer.GetVariableValue('te_io_l3')|+0]"
+ },
  "te_io_mod_charter": {
-  "en": "Deeper Charters",
-  "ko": "심화된 헌장"
+  "en": "Shared Authority",
+  "ko": "권위 공유"
  },
  "te_io_mod_con": {
   "en": "Standing Consultation",
@@ -44654,6 +45670,18 @@
  "te_io_mod_inf": {
   "en": "Seats in Organizations",
   "ko": "국제 기구 회원 자격"
+ },
+ "te_io_mod_peace": {
+  "en": "Pledged to Peace",
+  "ko": "평화 서약"
+ },
+ "te_io_mod_tin": {
+  "en": "Tariffs Forgone on Imports",
+  "ko": "포기한 수입 관세"
+ },
+ "te_io_mod_tout": {
+  "en": "Tariffs Forgone on Exports",
+  "ko": "포기한 수출 관세"
  },
  "te_io_mod_trd": {
   "en": "Common Trade",
@@ -44691,13 +45719,53 @@
   "en": "Motion: act against [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
   "ko": "안건: [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName] 제재"
  },
+ "te_io_motion_6": {
+  "en": "Motion: change",
+  "ko": "안건: 규칙 변경"
+ },
+ "te_io_motion_7": {
+  "en": "Motion: embargo [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "ko": "안건: [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]에 대한 통상 금지"
+ },
+ "te_io_motion_8": {
+  "en": "Motion: lift the embargo on [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "ko": "안건: [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]에 대한 통상 금지 해제"
+ },
+ "te_io_name_body": {
+  "en": "Body",
+  "ko": "기구 유형"
+ },
+ "te_io_name_form": {
+  "en": "Form",
+  "ko": "형식"
+ },
+ "te_io_name_place": {
+  "en": "Place",
+  "ko": "지역"
+ },
+ "te_io_name_usual": {
+  "en": "By Itself",
+  "ko": "자동"
+ },
+ "te_io_name_usual_tt": {
+  "en": "#header By Itself#!\\nThe usual name for what it does and whom it is for.",
+  "ko": "#header 자동#!\\n하는 일과 대상에 따른 일반적인 이름입니다."
+ },
  "te_io_nation_row_tt": {
   "en": "#header $te_io_title$#!\\nHow many this country is a member of. Each membership takes [concept_influence], whatever bloc the country is in.",
   "ko": "#header $te_io_title$#!\\n이 국가가 회원인 기구의 수입니다. 어느 블록에 있든 회원 자격마다 [concept_influence]이 듭니다."
  },
+ "te_io_need_door": {
+  "en": "Its rules let countries apply",
+  "ko": "규칙상 가입 신청을 받음"
+ },
  "te_io_need_fit": {
   "en": "The organization would be meant for us too",
   "ko": "우리도 그 기구의 대상임"
+ },
+ "te_io_need_founder": {
+  "en": "We may bring countries in: only the founder can where it invites, and nobody can where it is closed",
+  "ko": "우리가 국가를 들일 수 있음: 초청제에서는 창설국만 가능하고, 폐쇄된 곳에서는 아무도 불가"
  },
  "te_io_need_free": {
   "en": "The members are acting against nobody yet",
@@ -44711,6 +45779,14 @@
   "en": "We have the [concept_influence] for a seat",
   "ko": "회원 자격에 필요한 [concept_influence]이 있음"
  },
+ "te_io_need_its_seat": {
+  "en": "The country didn't come in with its overlord",
+  "ko": "해당 국가가 지배국과 함께 들어온 것이 아님"
+ },
+ "te_io_need_may_sit": {
+  "en": "Its rule on subjects lets us sit",
+  "ko": "종속국 규칙상 우리가 참여할 수 있음"
+ },
  "te_io_need_member": {
   "en": "We are a member",
   "ko": "우리가 회원국임"
@@ -44718,6 +45794,14 @@
  "te_io_need_members": {
   "en": "At least two countries would join",
   "ko": "최소 두 나라가 가입하려 함"
+ },
+ "te_io_need_no_embargo": {
+  "en": "No [concept_embargo] stands between us and a member[GetPlayer.GetCustom('te_io_eb_t')]",
+  "ko": "우리와 회원국 사이에 [concept_embargo]가 없음[GetPlayer.GetCustom('te_io_eb_t')]"
+ },
+ "te_io_need_no_joint": {
+  "en": "The members embargo nobody together yet",
+  "ko": "회원국들이 아직 함께 통상 금지를 하는 상대가 없음"
  },
  "te_io_need_other": {
   "en": "The country is not our own",
@@ -44727,9 +45811,25 @@
   "en": "We are not a member",
   "ko": "우리가 회원국이 아님"
  },
+ "te_io_need_own_seat": {
+  "en": "We don't sit there with our overlord, which votes, leaves and proposes for us",
+  "ko": "지배국이 우리를 대신해 표결, 탈퇴, 발의하는 형태로 참여하고 있지 않음"
+ },
+ "te_io_need_proposer": {
+  "en": "We may propose: any member can, or only the one with the most [concept_prestige]",
+  "ko": "우리가 발의할 수 있음: 모든 회원국 또는 [concept_prestige]이 가장 높은 회원국만 가능"
+ },
  "te_io_need_settled": {
   "en": "The [concept_influence] for a seat we took in the last three days has been counted",
   "ko": "최근 3일 이내에 차지한 자리에 대한 [concept_influence]이 계산됨"
+ },
+ "te_io_need_share_more_tech": {
+  "en": "We have [GetTechnology('intergovernmental_organizations').GetName]",
+  "ko": "[GetTechnology('intergovernmental_organizations').GetName] 기술을 보유함"
+ },
+ "te_io_need_share_tech": {
+  "en": "We have [GetTechnology('multilateral_alliances').GetName] or [GetTechnology('international_exchange_standards').GetName]",
+  "ko": "[GetTechnology('multilateral_alliances').GetName] 또는 [GetTechnology('international_exchange_standards').GetName] 기술을 보유함"
  },
  "te_io_need_sovereign": {
   "en": "We conduct our own foreign policy",
@@ -44738,6 +45838,10 @@
  "te_io_need_tech": {
   "en": "We have the technology for this purpose: [GetTechnology('international_exchange_standards').GetName] for trade, [GetTechnology('multilateral_alliances').GetName] for defense and consultation",
   "ko": "이 목적을 위한 기술이 있음: 무역은 [GetTechnology('international_exchange_standards').GetName], 방위와 협의는 [GetTechnology('multilateral_alliances').GetName]"
+ },
+ "te_io_need_unbound": {
+  "en": "No organization we are in clashes with this one: where they share a purpose, neither wants to be our only one for it. If it is for defense, we haven't promised $te_neutrality$",
+  "ko": "우리가 속한 기구 중 이 기구와 충돌하는 곳이 없음: 목적이 겹치는 경우 어느 쪽도 해당 목적의 유일한 기구가 되길 요구하지 않음. 방위 기구라면 $te_neutrality$을 약속하지 않았음"
  },
  "te_io_need_vote": {
   "en": "A motion waits for our vote",
@@ -44771,6 +45875,82 @@
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
   "ko": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] 조약 기구"
  },
+ "te_io_nm_111": {
+  "en": "Western European Treaty Organization",
+  "ko": "서유럽 조약 기구"
+ },
+ "te_io_nm_112": {
+  "en": "Central European Treaty Organization",
+  "ko": "중부 유럽 조약 기구"
+ },
+ "te_io_nm_113": {
+  "en": "Southern European Treaty Organization",
+  "ko": "남유럽 조약 기구"
+ },
+ "te_io_nm_114": {
+  "en": "Northern European Treaty Organization",
+  "ko": "북유럽 조약 기구"
+ },
+ "te_io_nm_115": {
+  "en": "Balkan Treaty Organization",
+  "ko": "발칸 조약 기구"
+ },
+ "te_io_nm_116": {
+  "en": "Eastern European Treaty Organization",
+  "ko": "동유럽 조약 기구"
+ },
+ "te_io_nm_121": {
+  "en": "North American Treaty Organization",
+  "ko": "북아메리카 조약 기구"
+ },
+ "te_io_nm_122": {
+  "en": "Central American Treaty Organization",
+  "ko": "중앙아메리카 조약 기구"
+ },
+ "te_io_nm_123": {
+  "en": "South American Treaty Organization",
+  "ko": "남아메리카 조약 기구"
+ },
+ "te_io_nm_131": {
+  "en": "North African Treaty Organization",
+  "ko": "북아프리카 조약 기구"
+ },
+ "te_io_nm_132": {
+  "en": "West African Treaty Organization",
+  "ko": "서아프리카 조약 기구"
+ },
+ "te_io_nm_133": {
+  "en": "Central African Treaty Organization",
+  "ko": "중앙아프리카 조약 기구"
+ },
+ "te_io_nm_134": {
+  "en": "East African Treaty Organization",
+  "ko": "동아프리카 조약 기구"
+ },
+ "te_io_nm_135": {
+  "en": "Southern African Treaty Organization",
+  "ko": "남부 아프리카 조약 기구"
+ },
+ "te_io_nm_141": {
+  "en": "Middle Eastern Treaty Organization",
+  "ko": "중동 조약 기구"
+ },
+ "te_io_nm_142": {
+  "en": "Central Asian Treaty Organization",
+  "ko": "중앙아시아 조약 기구"
+ },
+ "te_io_nm_143": {
+  "en": "South Asian Treaty Organization",
+  "ko": "남아시아 조약 기구"
+ },
+ "te_io_nm_144": {
+  "en": "East Asian Treaty Organization",
+  "ko": "동아시아 조약 기구"
+ },
+ "te_io_nm_145": {
+  "en": "Southeast Asian Treaty Organization",
+  "ko": "동남아시아 조약 기구"
+ },
  "te_io_nm_201": {
   "en": "European Economic Community",
   "ko": "유럽 경제 공동체"
@@ -44794,6 +45974,82 @@
  "te_io_nm_210": {
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
   "ko": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] 무역 연합"
+ },
+ "te_io_nm_211": {
+  "en": "Western European Economic Community",
+  "ko": "서유럽 경제 공동체"
+ },
+ "te_io_nm_212": {
+  "en": "Central European Economic Community",
+  "ko": "중부 유럽 경제 공동체"
+ },
+ "te_io_nm_213": {
+  "en": "Southern European Economic Community",
+  "ko": "남유럽 경제 공동체"
+ },
+ "te_io_nm_214": {
+  "en": "Northern European Economic Community",
+  "ko": "북유럽 경제 공동체"
+ },
+ "te_io_nm_215": {
+  "en": "Balkan Economic Community",
+  "ko": "발칸 경제 공동체"
+ },
+ "te_io_nm_216": {
+  "en": "Eastern European Economic Community",
+  "ko": "동유럽 경제 공동체"
+ },
+ "te_io_nm_221": {
+  "en": "North American Economic Community",
+  "ko": "북아메리카 경제 공동체"
+ },
+ "te_io_nm_222": {
+  "en": "Central American Economic Community",
+  "ko": "중앙아메리카 경제 공동체"
+ },
+ "te_io_nm_223": {
+  "en": "South American Economic Community",
+  "ko": "남아메리카 경제 공동체"
+ },
+ "te_io_nm_231": {
+  "en": "North African Economic Community",
+  "ko": "북아프리카 경제 공동체"
+ },
+ "te_io_nm_232": {
+  "en": "West African Economic Community",
+  "ko": "서아프리카 경제 공동체"
+ },
+ "te_io_nm_233": {
+  "en": "Central African Economic Community",
+  "ko": "중앙아프리카 경제 공동체"
+ },
+ "te_io_nm_234": {
+  "en": "East African Economic Community",
+  "ko": "동아프리카 경제 공동체"
+ },
+ "te_io_nm_235": {
+  "en": "Southern African Economic Community",
+  "ko": "남부 아프리카 경제 공동체"
+ },
+ "te_io_nm_241": {
+  "en": "Middle Eastern Economic Community",
+  "ko": "중동 경제 공동체"
+ },
+ "te_io_nm_242": {
+  "en": "Central Asian Economic Community",
+  "ko": "중앙아시아 경제 공동체"
+ },
+ "te_io_nm_243": {
+  "en": "South Asian Economic Community",
+  "ko": "남아시아 경제 공동체"
+ },
+ "te_io_nm_244": {
+  "en": "East Asian Economic Community",
+  "ko": "동아시아 경제 공동체"
+ },
+ "te_io_nm_245": {
+  "en": "Southeast Asian Economic Community",
+  "ko": "동남아시아 경제 공동체"
  },
  "te_io_nm_301": {
   "en": "European Congress",
@@ -44831,9 +46087,121 @@
   "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Council",
   "ko": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] 이사회"
  },
+ "te_io_nm_311": {
+  "en": "Western European Congress",
+  "ko": "서유럽 회의"
+ },
+ "te_io_nm_312": {
+  "en": "Central European Congress",
+  "ko": "중부 유럽 회의"
+ },
+ "te_io_nm_313": {
+  "en": "Southern European Congress",
+  "ko": "남유럽 회의"
+ },
+ "te_io_nm_314": {
+  "en": "Northern European Congress",
+  "ko": "북유럽 회의"
+ },
+ "te_io_nm_315": {
+  "en": "Balkan Congress",
+  "ko": "발칸 회의"
+ },
+ "te_io_nm_316": {
+  "en": "Eastern European Congress",
+  "ko": "동유럽 회의"
+ },
+ "te_io_nm_321": {
+  "en": "North American Congress",
+  "ko": "북아메리카 회의"
+ },
+ "te_io_nm_322": {
+  "en": "Central American Congress",
+  "ko": "중앙아메리카 회의"
+ },
+ "te_io_nm_323": {
+  "en": "South American Congress",
+  "ko": "남아메리카 회의"
+ },
+ "te_io_nm_331": {
+  "en": "North African Congress",
+  "ko": "북아프리카 회의"
+ },
+ "te_io_nm_332": {
+  "en": "West African Congress",
+  "ko": "서아프리카 회의"
+ },
+ "te_io_nm_333": {
+  "en": "Central African Congress",
+  "ko": "중앙아프리카 회의"
+ },
+ "te_io_nm_334": {
+  "en": "East African Congress",
+  "ko": "동아프리카 회의"
+ },
+ "te_io_nm_335": {
+  "en": "Southern African Congress",
+  "ko": "남부 아프리카 회의"
+ },
+ "te_io_nm_341": {
+  "en": "Middle Eastern Congress",
+  "ko": "중동 회의"
+ },
+ "te_io_nm_342": {
+  "en": "Central Asian Congress",
+  "ko": "중앙아시아 회의"
+ },
+ "te_io_nm_343": {
+  "en": "South Asian Congress",
+  "ko": "남아시아 회의"
+ },
+ "te_io_nm_344": {
+  "en": "East Asian Congress",
+  "ko": "동아시아 회의"
+ },
+ "te_io_nm_345": {
+  "en": "Southeast Asian Congress",
+  "ko": "동남아시아 회의"
+ },
+ "te_io_nm_901": {
+  "en": "NATO",
+  "ko": "북대서양 조약 기구"
+ },
+ "te_io_nm_902": {
+  "en": "CSTO",
+  "ko": "집단 안보 조약 기구"
+ },
+ "te_io_nm_903": {
+  "en": "ASEAN",
+  "ko": "동남아시아 국가 연합"
+ },
+ "te_io_nm_904": {
+  "en": "African Union",
+  "ko": "아프리카 연합"
+ },
+ "te_io_nm_905": {
+  "en": "BRICS",
+  "ko": "브릭스"
+ },
+ "te_io_nm_906": {
+  "en": "Gulf Cooperation Council",
+  "ko": "걸프 협력 회의"
+ },
+ "te_io_nm_907": {
+  "en": "Alliance of Sahel States",
+  "ko": "사헬 국가 동맹"
+ },
+ "te_io_nq_2": {
+  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_of_t')]",
+  "ko": "[ScriptContainer.GetCustom('te_io_of_t')] [ScriptContainer.GetCustom('te_io_body_t')]"
+ },
+ "te_io_nq_4": {
+  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_states_t')] States",
+  "ko": "[ScriptContainer.GetCustom('te_io_states_t')] 국가 [ScriptContainer.GetCustom('te_io_body_t')]"
+ },
  "te_io_offers_1": {
-  "en": "Members' units defend better, and when one is attacked the others are asked to stand with it.",
-  "ko": "회원국 부대의 방어가 강화되며, 한 회원국이 공격받으면 다른 회원국들은 함께해 달라는 요청을 받습니다."
+  "en": "Members train together, so their units train and gain experience faster, and when one is attacked the others are asked to stand with it.",
+  "ko": "회원국이 함께 훈련하여 부대가 더 빨리 훈련하고 경험을 쌓으며, 한 회원국이 공격받으면 다른 회원국들은 함께해 달라는 요청을 받습니다."
  },
  "te_io_offers_2": {
   "en": "Members trade at an advantage, a larger one the more of the world's economy they make up.",
@@ -44848,32 +46216,84 @@
   "ko": "#header $te_io_title$#!\\n방위, 무역, 협의를 위한 세계의 기구입니다. 가입하거나, 표결하거나, 창설하십시오."
  },
  "te_io_page_acts": {
-  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_t')]",
-  "ko": "앞으로 #v [ScriptContainer.GetVariableValue('te_io_am')|0]#!개월 동안 [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] 제재 중. [ScriptContainer.GetCustom('te_io_acts_t')]"
+  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_1_t')][ScriptContainer.GetCustom('te_io_acts_2_t')][ScriptContainer.GetCustom('te_io_acts_3_t')]",
+  "ko": "앞으로 #v [ScriptContainer.GetVariableValue('te_io_am')|0]#!개월 동안 [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] 제재 중. [ScriptContainer.GetCustom('te_io_acts_1_t')][ScriptContainer.GetCustom('te_io_acts_2_t')][ScriptContainer.GetCustom('te_io_acts_3_t')]"
+ },
+ "te_io_page_embargo": {
+  "en": "An [concept_embargo] stands between us and #v [GetPlayer.MakeScope.Var('te_io_ec').GetValue|0]#! of the members:",
+  "ko": "우리와 회원국 #v [GetPlayer.MakeScope.Var('te_io_ec').GetValue|0]#!개국 사이에 [concept_embargo]가 있습니다:"
+ },
+ "te_io_page_embargo_tt": {
+  "en": "#header [concept_embargo]#!\\nLaid by us or by them. A country can't join while an embargo stands between it and a member.",
+  "ko": "#header [concept_embargo]#!\\n우리 또는 상대가 부과했습니다. 회원국과 통상 금지 관계에 있는 국가는 가입할 수 없습니다."
  },
  "te_io_page_gives_tt": {
-  "en": "#header What It Gives#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\nA country in several organizations for the same purpose has only the best one's bonus. A seat takes #negative_value 100#! [concept_influence] for defense and 5 more for each member past the third, #negative_value 75#! for trade and #negative_value 50#! for consultation, twice that from a great power.",
-  "ko": "#header 제공하는 것#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\n같은 목적의 기구 여러 곳에 속한 국가는 가장 좋은 보너스 하나만 받습니다. 회원 자격에는 [concept_influence]이 듭니다. 방위 기구는 #negative_value 100#!에 셋째 이후의 회원국마다 5가 더해지고, 무역 기구는 #negative_value 75#!, 협의 기구는 #negative_value 50#!이며, 열강은 두 배를 냅니다."
+  "en": "#header What It Gives#!\\nA country in several organizations for the same purpose has only the best one's bonus. [ScriptContainer.GetCustom('te_io_seat_t')]",
+  "ko": "#header 제공하는 것#!\\n같은 목적의 기구 여러 곳에 속한 국가는 가장 좋은 보너스 하나만 받습니다. [ScriptContainer.GetCustom('te_io_seat_t')]"
+ },
+ "te_io_page_joint": {
+  "en": "Embargo on [ScriptContainer.MakeScope.Var('te_io_jt').GetCountry.GetNameNoFlag] for #v [ScriptContainer.GetVariableValue('te_io_jm')|0]#! months, kept up by #v [ScriptContainer.MakeScope.ScriptValue('te_io_joint_count')|0]#! members.",
+  "ko": "[ScriptContainer.MakeScope.Var('te_io_jt').GetCountry.GetNameNoFlag]에 대한 통상 금지: #v [ScriptContainer.GetVariableValue('te_io_jm')|0]#!개월째, 회원국 #v [ScriptContainer.MakeScope.ScriptValue('te_io_joint_count')|0]#!개국이 유지 중."
+ },
+ "te_io_page_joint_tt": {
+  "en": "#header Their Embargo#!\\nEach member that voted for it keeps up an [concept_embargo], and its seat takes less [concept_influence] by half of what that costs. For us that is #positive_value [GetPlayer.MakeScope.ScriptValue('te_io_joint_cover')|0]#!. A member that drops its embargo loses #negative_value 10#! relations with each that keeps it up. The members can vote to lift it, and the longer it has stood the readier they are.",
+  "ko": "#header 회원국의 통상 금지#!\\n찬성한 각 회원국은 [concept_embargo]를 유지하며, 그 회원 자격은 [concept_influence]을 덜 씁니다. 감소분은 통상 금지 비용의 절반입니다. 우리의 감소분은 #positive_value [GetPlayer.MakeScope.ScriptValue('te_io_joint_cover')|0]#!입니다. 통상 금지를 철회하는 회원국은 유지하는 각 회원국과의 관계를 #negative_value 10#! 잃습니다. 회원국은 해제를 표결할 수 있으며, 오래 지속될수록 해제에 더 긍정적입니다."
+ },
+ "te_io_page_lean": {
+  "en": "How they lean: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "ko": "성향: 찬성 #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!, 반대 #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!, 미정 #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!. [ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_page_lean_tt": {
+  "en": "#header How They Lean#!\\nVotes cast count as cast, and members ruled by players count as undecided. The other members vote in the motion's last month. Until then their minds can change with their relations, wars and finances. Hover a member to see what moves it.",
+  "ko": "#header 성향#!\\n이미 던진 표는 그대로 계산되고, 플레이어가 통치하는 회원국은 미정으로 계산됩니다. 다른 회원국은 안건의 마지막 달에 표결합니다. 그때까지는 관계, 전쟁, 재정에 따라 마음이 바뀔 수 있습니다. 회원국에 커서를 올리면 무엇이 영향을 주는지 볼 수 있습니다."
  },
  "te_io_page_line": {
-  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp].",
-  "ko": "[ScriptContainer.GetCustom('te_io_kind_t')] 기구, 대상: [ScriptContainer.GetCustom('te_io_for_t')]. [ScriptContainer.GetVariableValue('te_io_y0')|0]년 창설, 창설국: [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. 회원국 [ScriptContainer.GetVariableValue('te_io_n')|0]개국이 세계 [concept_gdp]의 [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]%를 차지합니다."
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp]. [ScriptContainer.GetCustom('te_io_with_t')]",
+  "ko": "[ScriptContainer.GetCustom('te_io_kind_t')] 기구, 대상: [ScriptContainer.GetCustom('te_io_for_t')]$te_io_for_where$. [ScriptContainer.GetVariableValue('te_io_y0')|0]년 창설, 창설국: [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. 회원국 [ScriptContainer.GetVariableValue('te_io_n')|0]개국이 세계 [concept_gdp]의 [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]%를 차지합니다. [ScriptContainer.GetCustom('te_io_with_t')]"
+ },
+ "te_io_page_motion_rule": {
+  "en": "[ScriptContainer.GetCustom('te_io_motion_t')][ScriptContainer.GetCustom('te_io_rule_t')]. Now: #v [ScriptContainer.GetCustom('te_io_was_t')]#!.[ScriptContainer.GetCustom('te_io_gain_t')]",
+  "ko": "[ScriptContainer.GetCustom('te_io_motion_t')][ScriptContainer.GetCustom('te_io_rule_t')]. 현재: #v [ScriptContainer.GetCustom('te_io_was_t')]#!.[ScriptContainer.GetCustom('te_io_gain_t')]"
+ },
+ "te_io_page_strength": {
+  "en": "Strength: #v [ScriptContainer.MakeScope.ScriptValue('te_io_show_strength')|0]%#!. [ScriptContainer.GetCustom('te_io_binds_t')]",
+  "ko": "강도: #v [ScriptContainer.MakeScope.ScriptValue('te_io_show_strength')|0]%#!. [ScriptContainer.GetCustom('te_io_binds_t')]"
+ },
+ "te_io_page_strength_tt": {
+  "en": "#header Strength#!\\nThe rules set it, from 50% to 300%, and the bonuses grow with it. Rules that bind the members tighter add to it. Each choice of a rule says how much. For trade, a stronger organization's seat also costs more.[ScriptContainer.GetCustom('te_io_hold_t')]",
+  "ko": "#header 강도#!\\n규칙이 50%에서 300% 사이로 정하며, 보너스도 강도에 따라 커집니다. 회원국을 더 긴밀히 묶는 규칙일수록 강도가 올라갑니다. 각 규칙 선택지에 얼마인지 표시됩니다. 무역 기구는 강할수록 회원 자격 비용도 커집니다.[ScriptContainer.GetCustom('te_io_hold_t')]"
  },
  "te_io_page_votes": {
-  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
-  "ko": "찬성: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   반대: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   남은 개월: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
+  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   For needed so far: #v [ScriptContainer.GetCustom('te_io_needed_t')]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
+  "ko": "찬성: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   반대: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   현재 필요한 찬성: #v [ScriptContainer.GetCustom('te_io_needed_t')]#!   남은 개월: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
  },
  "te_io_page_votes_tt": {
-  "en": "#header The Vote#!\\nEach member has one vote. Admitting a country and loosening the charter take more votes for than against. Deepening the charter, expelling a member and acting against a country take two votes for each one against.",
-  "ko": "#header 표결#!\\n각 회원국은 한 표를 가집니다. 가입 승인과 헌장 완화는 찬성이 반대보다 많아야 합니다. 헌장 심화, 회원국 제명, 국가 제재는 반대 한 표당 찬성 두 표가 필요합니다."
+  "en": "#header The Vote#!\\nThe rules say what each member's vote weighs and how many a motion needs. Only votes cast count: a member that doesn't vote is on neither side. So the votes for needed start low and grow with each vote against.",
+  "ko": "#header 표결#!\\n각 회원국 표의 비중과 안건에 필요한 표 수는 규칙이 정합니다. 던진 표만 계산되며, 표결하지 않은 회원국은 어느 쪽도 아닙니다. 그래서 필요한 찬성표는 낮게 시작해 반대표가 나올 때마다 늘어납니다."
+ },
+ "te_io_past_carried": {
+  "en": "#positive_value Carried#!",
+  "ko": "#positive_value 가결#!"
+ },
+ "te_io_past_failed": {
+  "en": "#negative_value Failed#!",
+  "ko": "#negative_value 부결#!"
+ },
+ "te_io_past_result": {
+  "en": "[ScriptContainer.GetCustom('te_io_past_t')], [ScriptContainer.GetVariableValue('te_io_y')|0] to [ScriptContainer.GetVariableValue('te_io_x')|0]",
+  "ko": "[ScriptContainer.GetCustom('te_io_past_t')], [ScriptContainer.GetVariableValue('te_io_y')|0] 대 [ScriptContainer.GetVariableValue('te_io_x')|0]"
+ },
+ "te_io_past_tt": {
+  "en": "#header Past Motions#!\\nThe last five the members settled, and the flags of those who voted against. A country remembers a vote about itself: its relations improve by #positive_value 5#! with each member that voted its way, and fall by #negative_value 5#! with each that didn't.",
+  "ko": "#header 지난 안건#!\\n회원국이 처리한 최근 안건 다섯 건과 반대한 국가의 국기입니다. 국가는 자신에 관한 표결을 기억합니다. 자국 편에 선 각 회원국과의 관계는 #positive_value 5#! 개선되고, 그렇지 않은 회원국과의 관계는 #negative_value 5#! 감소합니다."
  },
  "te_io_pick_for_1": {
   "en": "Our Part of the World",
   "ko": "우리 지역"
  },
  "te_io_pick_for_1_tt": {
-  "en": "#header Our Part of the World#!\\nCountries whose capital is on the same continent as ours. The Americas count as one.",
-  "ko": "#header 우리 지역#!\\n수도가 우리와 같은 대륙에 있는 국가입니다. 아메리카는 하나로 간주합니다."
+  "en": "#header Our Part of the World#!\\nCountries whose capital is on our continent, or on any other we add below. The Americas count as one.",
+  "ko": "#header 우리 지역#!\\n수도가 우리 대륙 또는 아래에서 추가한 대륙에 있는 국가입니다. 아메리카는 하나로 간주합니다."
  },
  "te_io_pick_for_2": {
   "en": "Our Heritage",
@@ -44919,25 +46339,737 @@
   "en": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\nA seat takes #negative_value 50#! [concept_influence], and twice that from a great power.",
   "ko": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\n의석 하나에 [concept_influence] #negative_value 50#!이 들며, 열강은 그 두 배가 듭니다."
  },
+ "te_io_pick_region_1": {
+  "en": "Europe",
+  "ko": "유럽"
+ },
+ "te_io_pick_region_11": {
+  "en": "Western Europe",
+  "ko": "서유럽"
+ },
+ "te_io_pick_region_11_tt": {
+  "en": "#header $te_io_pick_region_11$#!\\nBritain, Ireland, northern France, the Low Countries and the Rhineland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_11$#!\\n브리튼, 아일랜드, 북프랑스, 저지대 국가와 라인란트. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_12": {
+  "en": "Central Europe",
+  "ko": "중부 유럽"
+ },
+ "te_io_pick_region_12_tt": {
+  "en": "#header $te_io_pick_region_12$#!\\nGermany east of the Rhine, Austria, Bohemia and Switzerland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_12$#!\\n라인강 동쪽의 독일, 오스트리아, 보헤미아와 스위스. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_13": {
+  "en": "Southern Europe",
+  "ko": "남유럽"
+ },
+ "te_io_pick_region_13_tt": {
+  "en": "#header $te_io_pick_region_13$#!\\nIberia, Italy and southern France. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_13$#!\\n이베리아, 이탈리아와 남프랑스. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_14": {
+  "en": "Northern Europe",
+  "ko": "북유럽"
+ },
+ "te_io_pick_region_14_tt": {
+  "en": "#header $te_io_pick_region_14$#!\\nScandinavia, Finland, Iceland and Greenland. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_14$#!\\n스칸디나비아, 핀란드, 아이슬란드와 그린란드. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_15": {
+  "en": "The Balkans",
+  "ko": "발칸반도"
+ },
+ "te_io_pick_region_15_tt": {
+  "en": "#header $te_io_pick_region_15$#!\\nGreece, Serbia, Bulgaria, Romania and Hungary, with their neighbors and Constantinople. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_15$#!\\n그리스, 세르비아, 불가리아, 루마니아, 헝가리와 그 이웃, 그리고 콘스탄티노폴리스. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_16": {
+  "en": "Eastern Europe",
+  "ko": "동유럽"
+ },
+ "te_io_pick_region_16_tt": {
+  "en": "#header $te_io_pick_region_16$#!\\nPoland, the Baltic coast, Ukraine and Russia west of Siberia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_16$#!\\n폴란드, 발트해 연안, 우크라이나와 시베리아 서쪽의 러시아. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_1_tt": {
+  "en": "#header $te_io_pick_region_1$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "ko": "#header $te_io_pick_region_1$#!\\n수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 전체가 대상이며, 일부만 원하면 하위 지역을 누릅니다. 우리 대륙은 우리 지역으로 좁힐 수 있습니다."
+ },
+ "te_io_pick_region_2": {
+  "en": "The Americas",
+  "ko": "아메리카"
+ },
+ "te_io_pick_region_21": {
+  "en": "North America",
+  "ko": "북아메리카"
+ },
+ "te_io_pick_region_21_tt": {
+  "en": "#header $te_io_pick_region_21$#!\\nCanada and the United States. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_21$#!\\n캐나다와 미국. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_22": {
+  "en": "Central America",
+  "ko": "중앙아메리카"
+ },
+ "te_io_pick_region_22_tt": {
+  "en": "#header $te_io_pick_region_22$#!\\nMexico, Central America and the Caribbean. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_22$#!\\n멕시코, 중앙아메리카와 카리브해. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_23": {
+  "en": "South America",
+  "ko": "남아메리카"
+ },
+ "te_io_pick_region_23_tt": {
+  "en": "#header $te_io_pick_region_23$#!\\nEverything from Colombia to Patagonia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_23$#!\\n콜롬비아부터 파타고니아까지의 전 지역. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_2_tt": {
+  "en": "#header $te_io_pick_region_2$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "ko": "#header $te_io_pick_region_2$#!\\n수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 전체가 대상이며, 일부만 원하면 하위 지역을 누릅니다. 우리 대륙은 우리 지역으로 좁힐 수 있습니다."
+ },
+ "te_io_pick_region_3": {
+  "en": "Africa",
+  "ko": "아프리카"
+ },
+ "te_io_pick_region_31": {
+  "en": "North Africa",
+  "ko": "북아프리카"
+ },
+ "te_io_pick_region_31_tt": {
+  "en": "#header $te_io_pick_region_31$#!\\nEgypt, Sudan and the coast west to Morocco, with the Sahara. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_31$#!\\n이집트, 수단, 그리고 서쪽으로 모로코까지의 해안과 사하라. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_32": {
+  "en": "West Africa",
+  "ko": "서아프리카"
+ },
+ "te_io_pick_region_32_tt": {
+  "en": "#header $te_io_pick_region_32$#!\\nSenegal to Nigeria, with Mali and Niger. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_32$#!\\n세네갈에서 나이지리아까지, 말리와 니제르 포함. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_33": {
+  "en": "Central Africa",
+  "ko": "중앙아프리카"
+ },
+ "te_io_pick_region_33_tt": {
+  "en": "#header $te_io_pick_region_33$#!\\nThe Congo, Angola, Cameroon and Chad. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_33$#!\\n콩고, 앙골라, 카메룬과 차드. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_34": {
+  "en": "East Africa",
+  "ko": "동아프리카"
+ },
+ "te_io_pick_region_34_tt": {
+  "en": "#header $te_io_pick_region_34$#!\\nEthiopia and Somaliland to Mozambique, with Zambia and Madagascar. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_34$#!\\n에티오피아와 소말릴란드에서 모잠비크까지, 잠비아와 마다가스카르 포함. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_35": {
+  "en": "Southern Africa",
+  "ko": "남부 아프리카"
+ },
+ "te_io_pick_region_35_tt": {
+  "en": "#header $te_io_pick_region_35$#!\\nSouth Africa, Namibia and Botswana. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_35$#!\\n남아프리카 공화국, 나미비아와 보츠와나. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_3_tt": {
+  "en": "#header $te_io_pick_region_3$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "ko": "#header $te_io_pick_region_3$#!\\n수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 전체가 대상이며, 일부만 원하면 하위 지역을 누릅니다. 우리 대륙은 우리 지역으로 좁힐 수 있습니다."
+ },
+ "te_io_pick_region_4": {
+  "en": "Asia",
+  "ko": "아시아"
+ },
+ "te_io_pick_region_41": {
+  "en": "The Middle East",
+  "ko": "중동"
+ },
+ "te_io_pick_region_41_tt": {
+  "en": "#header $te_io_pick_region_41$#!\\nAnatolia, Arabia, Mesopotamia, Persia and the Caucasus. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_41$#!\\n아나톨리아, 아라비아, 메소포타미아, 페르시아와 캅카스. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_42": {
+  "en": "Central Asia",
+  "ko": "중앙아시아"
+ },
+ "te_io_pick_region_42_tt": {
+  "en": "#header $te_io_pick_region_42$#!\\nTurkestan, Afghanistan and Siberia. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_42$#!\\n투르키스탄, 아프가니스탄과 시베리아. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_43": {
+  "en": "South Asia",
+  "ko": "남아시아"
+ },
+ "te_io_pick_region_43_tt": {
+  "en": "#header $te_io_pick_region_43$#!\\nIndia, Ceylon, Nepal and Baluchistan. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_43$#!\\n인도, 실론, 네팔과 발루치스탄. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_44": {
+  "en": "East Asia",
+  "ko": "동아시아"
+ },
+ "te_io_pick_region_44_tt": {
+  "en": "#header $te_io_pick_region_44$#!\\nChina, Mongolia, Tibet, Korea and Japan. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_44$#!\\n중국, 몽골, 티베트, 한국과 일본. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_45": {
+  "en": "Southeast Asia",
+  "ko": "동남아시아"
+ },
+ "te_io_pick_region_45_tt": {
+  "en": "#header $te_io_pick_region_45$#!\\nBurma to Indochina, the East Indies and the Philippines. Whether it is for countries whose capital is there. Where the whole continent was chosen, this narrows it to the part. Our own part is always in.",
+  "ko": "#header $te_io_pick_region_45$#!\\n버마에서 인도차이나까지, 동인도와 필리핀. 수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 대륙 전체를 선택한 경우 이 부분으로 좁힙니다. 우리 지역은 항상 포함됩니다."
+ },
+ "te_io_pick_region_4_tt": {
+  "en": "#header $te_io_pick_region_4$#!\\nWhether it is for countries whose capital is there. All of it: press one of its parts for less. Our own continent can be narrowed to our own part.",
+  "ko": "#header $te_io_pick_region_4$#!\\n수도가 이곳에 있는 국가를 대상으로 할지 정합니다. 전체가 대상이며, 일부만 원하면 하위 지역을 누릅니다. 우리 대륙은 우리 지역으로 좁힐 수 있습니다."
+ },
+ "te_io_pick_region_5": {
+  "en": "Oceania",
+  "ko": "오세아니아"
+ },
+ "te_io_pick_region_5_tt": {
+  "en": "#header $te_io_pick_region_5$#!\\nWhether it is for countries whose capital is there.",
+  "ko": "#header $te_io_pick_region_5$#!\\n수도가 이곳에 있는 국가를 대상으로 할지 정합니다."
+ },
+ "te_io_place_1": {
+  "en": "Our Country",
+  "ko": "우리나라"
+ },
+ "te_io_place_2": {
+  "en": "Our Capital",
+  "ko": "우리 수도"
+ },
+ "te_io_place_3": {
+  "en": "Our Region",
+  "ko": "우리 지역"
+ },
+ "te_io_place_4": {
+  "en": "Our Culture",
+  "ko": "우리 문화"
+ },
+ "te_io_place_5": {
+  "en": "The World",
+  "ko": "세계"
+ },
+ "te_io_prop_line": {
+  "en": "Proposed: #v [ScriptContainer.GetCustom('te_io_prop_t')]#!",
+  "ko": "발의됨: #v [ScriptContainer.GetCustom('te_io_prop_t')]#!"
+ },
  "te_io_refuse_bound_tt": {
-  "en": "The charter binds us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
-  "ko": "헌장이 우리를 구속합니다. [SCOPE.sCountry('te_io_target').GetName](와)과의 관계가 #negative_value 25#! 감소하고, 5년 동안 [concept_prestige]이 #negative_value -10%#!입니다."
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
+  "ko": "규칙이 우리를 구속합니다. [SCOPE.sCountry('te_io_target').GetName](와)과의 관계가 #negative_value 25#! 감소하고, 5년 동안 [concept_prestige]이 #negative_value -10%#!입니다."
+ },
+ "te_io_refuse_free_tt": {
+  "en": "The rules leave the choice to us, and it costs nothing.",
+  "ko": "규칙상 선택은 우리에게 달려 있으며, 대가는 없습니다."
+ },
+ "te_io_refuse_much_tt": {
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!.",
+  "ko": "규칙이 우리를 구속합니다. [SCOPE.sCountry('te_io_target').GetName](와)과의 관계가 #negative_value 25#! 감소합니다."
  },
  "te_io_refuse_tt": {
   "en": "Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 5#!.",
   "ko": "[SCOPE.sCountry('te_io_target').GetName](와)과의 관계가 #negative_value 5#! 감소합니다."
+ },
+ "te_io_refuse_vote_tt": {
+  "en": "The rules bind us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, we have #negative_value -10%#! [concept_prestige] for five years, and the members vote on expelling us.",
+  "ko": "규칙이 우리를 구속합니다. [SCOPE.sCountry('te_io_target').GetName](와)과의 관계가 #negative_value 25#! 감소하고, 5년 동안 [concept_prestige]이 #negative_value -10%#!이며, 회원국들이 우리의 제명을 표결합니다."
+ },
+ "te_io_region_1": {
+  "en": " Europe",
+  "ko": " 유럽"
+ },
+ "te_io_region_11": {
+  "en": " Western Europe",
+  "ko": " 서유럽"
+ },
+ "te_io_region_11_and": {
+  "en": " and Western Europe",
+  "ko": " 및 서유럽"
+ },
+ "te_io_region_11_more": {
+  "en": ", Western Europe",
+  "ko": ", 서유럽"
+ },
+ "te_io_region_12": {
+  "en": " Central Europe",
+  "ko": " 중부 유럽"
+ },
+ "te_io_region_12_and": {
+  "en": " and Central Europe",
+  "ko": " 및 중부 유럽"
+ },
+ "te_io_region_12_more": {
+  "en": ", Central Europe",
+  "ko": ", 중부 유럽"
+ },
+ "te_io_region_13": {
+  "en": " Southern Europe",
+  "ko": " 남유럽"
+ },
+ "te_io_region_13_and": {
+  "en": " and Southern Europe",
+  "ko": " 및 남유럽"
+ },
+ "te_io_region_13_more": {
+  "en": ", Southern Europe",
+  "ko": ", 남유럽"
+ },
+ "te_io_region_14": {
+  "en": " Northern Europe",
+  "ko": " 북유럽"
+ },
+ "te_io_region_14_and": {
+  "en": " and Northern Europe",
+  "ko": " 및 북유럽"
+ },
+ "te_io_region_14_more": {
+  "en": ", Northern Europe",
+  "ko": ", 북유럽"
+ },
+ "te_io_region_15": {
+  "en": " the Balkans",
+  "ko": " 발칸반도"
+ },
+ "te_io_region_15_and": {
+  "en": " and the Balkans",
+  "ko": " 및 발칸반도"
+ },
+ "te_io_region_15_more": {
+  "en": ", the Balkans",
+  "ko": ", 발칸반도"
+ },
+ "te_io_region_16": {
+  "en": " Eastern Europe",
+  "ko": " 동유럽"
+ },
+ "te_io_region_16_and": {
+  "en": " and Eastern Europe",
+  "ko": " 및 동유럽"
+ },
+ "te_io_region_16_more": {
+  "en": ", Eastern Europe",
+  "ko": ", 동유럽"
+ },
+ "te_io_region_2": {
+  "en": " the Americas",
+  "ko": " 아메리카"
+ },
+ "te_io_region_21": {
+  "en": " North America",
+  "ko": " 북아메리카"
+ },
+ "te_io_region_21_and": {
+  "en": " and North America",
+  "ko": " 및 북아메리카"
+ },
+ "te_io_region_21_more": {
+  "en": ", North America",
+  "ko": ", 북아메리카"
+ },
+ "te_io_region_22": {
+  "en": " Central America",
+  "ko": " 중앙아메리카"
+ },
+ "te_io_region_22_and": {
+  "en": " and Central America",
+  "ko": " 및 중앙아메리카"
+ },
+ "te_io_region_22_more": {
+  "en": ", Central America",
+  "ko": ", 중앙아메리카"
+ },
+ "te_io_region_23": {
+  "en": " South America",
+  "ko": " 남아메리카"
+ },
+ "te_io_region_23_and": {
+  "en": " and South America",
+  "ko": " 및 남아메리카"
+ },
+ "te_io_region_23_more": {
+  "en": ", South America",
+  "ko": ", 남아메리카"
+ },
+ "te_io_region_2_and": {
+  "en": " and the Americas",
+  "ko": " 및 아메리카"
+ },
+ "te_io_region_2_more": {
+  "en": ", the Americas",
+  "ko": ", 아메리카"
+ },
+ "te_io_region_3": {
+  "en": " Africa",
+  "ko": " 아프리카"
+ },
+ "te_io_region_31": {
+  "en": " North Africa",
+  "ko": " 북아프리카"
+ },
+ "te_io_region_31_and": {
+  "en": " and North Africa",
+  "ko": " 및 북아프리카"
+ },
+ "te_io_region_31_more": {
+  "en": ", North Africa",
+  "ko": ", 북아프리카"
+ },
+ "te_io_region_32": {
+  "en": " West Africa",
+  "ko": " 서아프리카"
+ },
+ "te_io_region_32_and": {
+  "en": " and West Africa",
+  "ko": " 및 서아프리카"
+ },
+ "te_io_region_32_more": {
+  "en": ", West Africa",
+  "ko": ", 서아프리카"
+ },
+ "te_io_region_33": {
+  "en": " Central Africa",
+  "ko": " 중앙아프리카"
+ },
+ "te_io_region_33_and": {
+  "en": " and Central Africa",
+  "ko": " 및 중앙아프리카"
+ },
+ "te_io_region_33_more": {
+  "en": ", Central Africa",
+  "ko": ", 중앙아프리카"
+ },
+ "te_io_region_34": {
+  "en": " East Africa",
+  "ko": " 동아프리카"
+ },
+ "te_io_region_34_and": {
+  "en": " and East Africa",
+  "ko": " 및 동아프리카"
+ },
+ "te_io_region_34_more": {
+  "en": ", East Africa",
+  "ko": ", 동아프리카"
+ },
+ "te_io_region_35": {
+  "en": " Southern Africa",
+  "ko": " 남부 아프리카"
+ },
+ "te_io_region_35_and": {
+  "en": " and Southern Africa",
+  "ko": " 및 남부 아프리카"
+ },
+ "te_io_region_35_more": {
+  "en": ", Southern Africa",
+  "ko": ", 남부 아프리카"
+ },
+ "te_io_region_3_and": {
+  "en": " and Africa",
+  "ko": " 및 아프리카"
+ },
+ "te_io_region_3_more": {
+  "en": ", Africa",
+  "ko": ", 아프리카"
+ },
+ "te_io_region_4": {
+  "en": " Asia",
+  "ko": " 아시아"
+ },
+ "te_io_region_41": {
+  "en": " the Middle East",
+  "ko": " 중동"
+ },
+ "te_io_region_41_and": {
+  "en": " and the Middle East",
+  "ko": " 및 중동"
+ },
+ "te_io_region_41_more": {
+  "en": ", the Middle East",
+  "ko": ", 중동"
+ },
+ "te_io_region_42": {
+  "en": " Central Asia",
+  "ko": " 중앙아시아"
+ },
+ "te_io_region_42_and": {
+  "en": " and Central Asia",
+  "ko": " 및 중앙아시아"
+ },
+ "te_io_region_42_more": {
+  "en": ", Central Asia",
+  "ko": ", 중앙아시아"
+ },
+ "te_io_region_43": {
+  "en": " South Asia",
+  "ko": " 남아시아"
+ },
+ "te_io_region_43_and": {
+  "en": " and South Asia",
+  "ko": " 및 남아시아"
+ },
+ "te_io_region_43_more": {
+  "en": ", South Asia",
+  "ko": ", 남아시아"
+ },
+ "te_io_region_44": {
+  "en": " East Asia",
+  "ko": " 동아시아"
+ },
+ "te_io_region_44_and": {
+  "en": " and East Asia",
+  "ko": " 및 동아시아"
+ },
+ "te_io_region_44_more": {
+  "en": ", East Asia",
+  "ko": ", 동아시아"
+ },
+ "te_io_region_45": {
+  "en": " Southeast Asia",
+  "ko": " 동남아시아"
+ },
+ "te_io_region_45_and": {
+  "en": " and Southeast Asia",
+  "ko": " 및 동남아시아"
+ },
+ "te_io_region_45_more": {
+  "en": ", Southeast Asia",
+  "ko": ", 동남아시아"
+ },
+ "te_io_region_4_and": {
+  "en": " and Asia",
+  "ko": " 및 아시아"
+ },
+ "te_io_region_4_more": {
+  "en": ", Asia",
+  "ko": ", 아시아"
+ },
+ "te_io_region_5": {
+  "en": " Oceania",
+  "ko": " 오세아니아"
+ },
+ "te_io_region_5_and": {
+  "en": " and Oceania",
+  "ko": " 및 오세아니아"
+ },
+ "te_io_region_adj_1": {
+  "en": "European",
+  "ko": "유럽"
+ },
+ "te_io_region_adj_11": {
+  "en": "Western European",
+  "ko": "서유럽"
+ },
+ "te_io_region_adj_12": {
+  "en": "Central European",
+  "ko": "중부 유럽"
+ },
+ "te_io_region_adj_13": {
+  "en": "Southern European",
+  "ko": "남유럽"
+ },
+ "te_io_region_adj_14": {
+  "en": "Northern European",
+  "ko": "북유럽"
+ },
+ "te_io_region_adj_15": {
+  "en": "Balkan",
+  "ko": "발칸"
+ },
+ "te_io_region_adj_16": {
+  "en": "Eastern European",
+  "ko": "동유럽"
+ },
+ "te_io_region_adj_2": {
+  "en": "American",
+  "ko": "아메리카"
+ },
+ "te_io_region_adj_21": {
+  "en": "North American",
+  "ko": "북아메리카"
+ },
+ "te_io_region_adj_22": {
+  "en": "Central American",
+  "ko": "중앙아메리카"
+ },
+ "te_io_region_adj_23": {
+  "en": "South American",
+  "ko": "남아메리카"
+ },
+ "te_io_region_adj_3": {
+  "en": "African",
+  "ko": "아프리카"
+ },
+ "te_io_region_adj_31": {
+  "en": "North African",
+  "ko": "북아프리카"
+ },
+ "te_io_region_adj_32": {
+  "en": "West African",
+  "ko": "서아프리카"
+ },
+ "te_io_region_adj_33": {
+  "en": "Central African",
+  "ko": "중앙아프리카"
+ },
+ "te_io_region_adj_34": {
+  "en": "East African",
+  "ko": "동아프리카"
+ },
+ "te_io_region_adj_35": {
+  "en": "Southern African",
+  "ko": "남부 아프리카"
+ },
+ "te_io_region_adj_4": {
+  "en": "Asian",
+  "ko": "아시아"
+ },
+ "te_io_region_adj_41": {
+  "en": "Middle Eastern",
+  "ko": "중동"
+ },
+ "te_io_region_adj_42": {
+  "en": "Central Asian",
+  "ko": "중앙아시아"
+ },
+ "te_io_region_adj_43": {
+  "en": "South Asian",
+  "ko": "남아시아"
+ },
+ "te_io_region_adj_44": {
+  "en": "East Asian",
+  "ko": "동아시아"
+ },
+ "te_io_region_adj_45": {
+  "en": "Southeast Asian",
+  "ko": "동남아시아"
+ },
+ "te_io_region_adj_5": {
+  "en": "Pacific",
+  "ko": "태평양"
+ },
+ "te_io_region_of_1": {
+  "en": "Europe",
+  "ko": "유럽"
+ },
+ "te_io_region_of_11": {
+  "en": "Western Europe",
+  "ko": "서유럽"
+ },
+ "te_io_region_of_12": {
+  "en": "Central Europe",
+  "ko": "중부 유럽"
+ },
+ "te_io_region_of_13": {
+  "en": "Southern Europe",
+  "ko": "남유럽"
+ },
+ "te_io_region_of_14": {
+  "en": "Northern Europe",
+  "ko": "북유럽"
+ },
+ "te_io_region_of_15": {
+  "en": "the Balkans",
+  "ko": "발칸반도"
+ },
+ "te_io_region_of_16": {
+  "en": "Eastern Europe",
+  "ko": "동유럽"
+ },
+ "te_io_region_of_2": {
+  "en": "the Americas",
+  "ko": "아메리카"
+ },
+ "te_io_region_of_21": {
+  "en": "North America",
+  "ko": "북아메리카"
+ },
+ "te_io_region_of_22": {
+  "en": "Central America",
+  "ko": "중앙아메리카"
+ },
+ "te_io_region_of_23": {
+  "en": "South America",
+  "ko": "남아메리카"
+ },
+ "te_io_region_of_3": {
+  "en": "Africa",
+  "ko": "아프리카"
+ },
+ "te_io_region_of_31": {
+  "en": "North Africa",
+  "ko": "북아프리카"
+ },
+ "te_io_region_of_32": {
+  "en": "West Africa",
+  "ko": "서아프리카"
+ },
+ "te_io_region_of_33": {
+  "en": "Central Africa",
+  "ko": "중앙아프리카"
+ },
+ "te_io_region_of_34": {
+  "en": "East Africa",
+  "ko": "동아프리카"
+ },
+ "te_io_region_of_35": {
+  "en": "Southern Africa",
+  "ko": "남부 아프리카"
+ },
+ "te_io_region_of_4": {
+  "en": "Asia",
+  "ko": "아시아"
+ },
+ "te_io_region_of_41": {
+  "en": "the Middle East",
+  "ko": "중동"
+ },
+ "te_io_region_of_42": {
+  "en": "Central Asia",
+  "ko": "중앙아시아"
+ },
+ "te_io_region_of_43": {
+  "en": "South Asia",
+  "ko": "남아시아"
+ },
+ "te_io_region_of_44": {
+  "en": "East Asia",
+  "ko": "동아시아"
+ },
+ "te_io_region_of_45": {
+  "en": "Southeast Asia",
+  "ko": "동남아시아"
+ },
+ "te_io_region_of_5": {
+  "en": "the Pacific",
+  "ko": "태평양"
+ },
+ "te_io_row_at": {
+  "en": "At $te_io_join_at_n$ it would join.",
+  "ko": "$te_io_join_at_n$에 도달하면 가입합니다."
+ },
+ "te_io_row_at_first": {
+  "en": "It would join beside the others listed, unless this falls below 0.",
+  "ko": "이 값이 0 아래로 떨어지지 않으면 목록의 다른 국가들과 함께 가입합니다."
  },
  "te_io_row_member_tt": {
   "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
   "ko": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n잔류 의향: [ScriptContainer.GetVariableValue('te_io_rs')|0]. 0 미만이면 탈퇴할 수 있습니다.\\n• 회원국들과의 관계: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• 기구가 이 국가에 맞는지 여부: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• 이 국가에 필요한 것: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• 멀어지게 하는 요인: [ScriptContainer.GetVariableValue('te_io_r4')|+0]"
  },
  "te_io_row_odds_tt": {
-  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.",
-  "ko": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n어느 회원국이 이 국가를 경쟁국으로 두고 있거나, 이 국가와 전쟁 중입니다."
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.[ScriptContainer.GetCustom('te_io_would_t')]",
+  "ko": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n어느 회원국이 이 국가를 경쟁국으로 두고 있거나, 이 국가와 전쟁 중입니다.[ScriptContainer.GetCustom('te_io_would_t')]"
+ },
+ "te_io_row_stay": {
+  "en": "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
+  "ko": "잔류 의사: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
+ },
+ "te_io_row_stay_why": {
+  "en": "How much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.$te_io_why_all$",
+  "ko": "잔류를 원하는 정도: [ScriptContainer.GetVariableValue('te_io_rs')|0]. 0 아래면 탈퇴할 수 있습니다.$te_io_why_all$"
  },
  "te_io_row_tt": {
-  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. At $te_io_join_at_n$ it would join.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
-  "ko": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n이곳의 회원 자격을 원하는 정도: [ScriptContainer.GetVariableValue('te_io_rs')|0]. $te_io_join_at_n$ 이상이면 가입합니다.\\n• 회원국들과의 관계: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• 기구의 대상인지 여부: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• 필요로 하는 것: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• 멀리하게 하는 것: [ScriptContainer.GetVariableValue('te_io_r4')|+0]"
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. [ScriptContainer.GetCustom('te_io_row_at_t')]$te_io_why_all$[ScriptContainer.GetCustom('te_io_would_t')]",
+  "ko": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n이곳의 회원 자격을 원하는 정도: [ScriptContainer.GetVariableValue('te_io_rs')|0]. [ScriptContainer.GetCustom('te_io_row_at_t')]$te_io_why_all$[ScriptContainer.GetCustom('te_io_would_t')]"
  },
  "te_io_row_view": {
   "en": "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
@@ -44947,9 +47079,261 @@
   "en": "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
   "ko": "잔류 의향: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
  },
+ "te_io_row_with": {
+  "en": "With its overlord",
+  "ko": "지배국과 함께"
+ },
+ "te_io_row_with_why": {
+  "en": "It came in with its overlord and leaves with it. It has no vote and pays nothing.",
+  "ko": "지배국과 함께 들어왔으며 함께 나갑니다. 투표권이 없고 비용을 내지 않습니다."
+ },
+ "te_io_rule_10_1": {
+  "en": " $te_io_u_10$ to $te_io_u_10_1$",
+  "ko": " ($te_io_u_10$ → $te_io_u_10_1$)"
+ },
+ "te_io_rule_10_2": {
+  "en": " $te_io_u_10$ to $te_io_u_10_2$",
+  "ko": " ($te_io_u_10$ → $te_io_u_10_2$)"
+ },
+ "te_io_rule_10_3": {
+  "en": " $te_io_u_10$ to $te_io_u_10_3$",
+  "ko": " ($te_io_u_10$ → $te_io_u_10_3$)"
+ },
+ "te_io_rule_11_1": {
+  "en": " $te_io_u_11$ to $te_io_u_11_1$",
+  "ko": " ($te_io_u_11$ → $te_io_u_11_1$)"
+ },
+ "te_io_rule_11_2": {
+  "en": " $te_io_u_11$ to $te_io_u_11_2$",
+  "ko": " ($te_io_u_11$ → $te_io_u_11_2$)"
+ },
+ "te_io_rule_11_3": {
+  "en": " $te_io_u_11$ to $te_io_u_11_3$",
+  "ko": " ($te_io_u_11$ → $te_io_u_11_3$)"
+ },
+ "te_io_rule_12_1": {
+  "en": " $te_io_u_12$ to $te_io_u_12_1$",
+  "ko": " ($te_io_u_12$ → $te_io_u_12_1$)"
+ },
+ "te_io_rule_12_2": {
+  "en": " $te_io_u_12$ to $te_io_u_12_2$",
+  "ko": " ($te_io_u_12$ → $te_io_u_12_2$)"
+ },
+ "te_io_rule_12_3": {
+  "en": " $te_io_u_12$ to $te_io_u_12_3$",
+  "ko": " ($te_io_u_12$ → $te_io_u_12_3$)"
+ },
+ "te_io_rule_13_1": {
+  "en": " $te_io_u_13$ to $te_io_u_13_1$",
+  "ko": " ($te_io_u_13$ → $te_io_u_13_1$)"
+ },
+ "te_io_rule_13_2": {
+  "en": " $te_io_u_13$ to $te_io_u_13_2$",
+  "ko": " ($te_io_u_13$ → $te_io_u_13_2$)"
+ },
+ "te_io_rule_13_3": {
+  "en": " $te_io_u_13$ to $te_io_u_13_3$",
+  "ko": " ($te_io_u_13$ → $te_io_u_13_3$)"
+ },
+ "te_io_rule_14_1": {
+  "en": " $te_io_u_14$ to $te_io_u_14_1$",
+  "ko": " ($te_io_u_14$ → $te_io_u_14_1$)"
+ },
+ "te_io_rule_14_2": {
+  "en": " $te_io_u_14$ to $te_io_u_14_2$",
+  "ko": " ($te_io_u_14$ → $te_io_u_14_2$)"
+ },
+ "te_io_rule_14_3": {
+  "en": " $te_io_u_14$ to $te_io_u_14_3$",
+  "ko": " ($te_io_u_14$ → $te_io_u_14_3$)"
+ },
+ "te_io_rule_1_1": {
+  "en": " $te_io_u_1$ to $te_io_u_1_1$",
+  "ko": " ($te_io_u_1$ → $te_io_u_1_1$)"
+ },
+ "te_io_rule_1_2": {
+  "en": " $te_io_u_1$ to $te_io_u_1_2$",
+  "ko": " ($te_io_u_1$ → $te_io_u_1_2$)"
+ },
+ "te_io_rule_1_3": {
+  "en": " $te_io_u_1$ to $te_io_u_1_3$",
+  "ko": " ($te_io_u_1$ → $te_io_u_1_3$)"
+ },
+ "te_io_rule_1_4": {
+  "en": " $te_io_u_1$ to $te_io_u_1_4$",
+  "ko": " ($te_io_u_1$ → $te_io_u_1_4$)"
+ },
+ "te_io_rule_1_5": {
+  "en": " $te_io_u_1$ to $te_io_u_1_5$",
+  "ko": " ($te_io_u_1$ → $te_io_u_1_5$)"
+ },
+ "te_io_rule_1_6": {
+  "en": " $te_io_u_1$ to $te_io_u_1_6$",
+  "ko": " ($te_io_u_1$ → $te_io_u_1_6$)"
+ },
+ "te_io_rule_2_1": {
+  "en": " $te_io_u_2$ to $te_io_u_2_1$",
+  "ko": " ($te_io_u_2$ → $te_io_u_2_1$)"
+ },
+ "te_io_rule_2_2": {
+  "en": " $te_io_u_2$ to $te_io_u_2_2$",
+  "ko": " ($te_io_u_2$ → $te_io_u_2_2$)"
+ },
+ "te_io_rule_2_3": {
+  "en": " $te_io_u_2$ to $te_io_u_2_3$",
+  "ko": " ($te_io_u_2$ → $te_io_u_2_3$)"
+ },
+ "te_io_rule_3_1": {
+  "en": " $te_io_u_3$ to $te_io_u_3_1$",
+  "ko": " ($te_io_u_3$ → $te_io_u_3_1$)"
+ },
+ "te_io_rule_3_2": {
+  "en": " $te_io_u_3$ to $te_io_u_3_2$",
+  "ko": " ($te_io_u_3$ → $te_io_u_3_2$)"
+ },
+ "te_io_rule_3_3": {
+  "en": " $te_io_u_3$ to $te_io_u_3_3$",
+  "ko": " ($te_io_u_3$ → $te_io_u_3_3$)"
+ },
+ "te_io_rule_3_4": {
+  "en": " $te_io_u_3$ to $te_io_u_3_4$",
+  "ko": " ($te_io_u_3$ → $te_io_u_3_4$)"
+ },
+ "te_io_rule_3_5": {
+  "en": " $te_io_u_3$ to $te_io_u_3_5$",
+  "ko": " ($te_io_u_3$ → $te_io_u_3_5$)"
+ },
+ "te_io_rule_4_1": {
+  "en": " $te_io_u_4$ to $te_io_u_4_1$",
+  "ko": " ($te_io_u_4$ → $te_io_u_4_1$)"
+ },
+ "te_io_rule_4_2": {
+  "en": " $te_io_u_4$ to $te_io_u_4_2$",
+  "ko": " ($te_io_u_4$ → $te_io_u_4_2$)"
+ },
+ "te_io_rule_4_3": {
+  "en": " $te_io_u_4$ to $te_io_u_4_3$",
+  "ko": " ($te_io_u_4$ → $te_io_u_4_3$)"
+ },
+ "te_io_rule_5_1": {
+  "en": " $te_io_u_5$ to $te_io_u_5_1$",
+  "ko": " ($te_io_u_5$ → $te_io_u_5_1$)"
+ },
+ "te_io_rule_5_2": {
+  "en": " $te_io_u_5$ to $te_io_u_5_2$",
+  "ko": " ($te_io_u_5$ → $te_io_u_5_2$)"
+ },
+ "te_io_rule_5_3": {
+  "en": " $te_io_u_5$ to $te_io_u_5_3$",
+  "ko": " ($te_io_u_5$ → $te_io_u_5_3$)"
+ },
+ "te_io_rule_5_4": {
+  "en": " $te_io_u_5$ to $te_io_u_5_4$",
+  "ko": " ($te_io_u_5$ → $te_io_u_5_4$)"
+ },
+ "te_io_rule_5_5": {
+  "en": " $te_io_u_5$ to $te_io_u_5_5$",
+  "ko": " ($te_io_u_5$ → $te_io_u_5_5$)"
+ },
+ "te_io_rule_6_1": {
+  "en": " $te_io_u_6$ to $te_io_u_6_1$",
+  "ko": " ($te_io_u_6$ → $te_io_u_6_1$)"
+ },
+ "te_io_rule_6_2": {
+  "en": " $te_io_u_6$ to $te_io_u_6_2$",
+  "ko": " ($te_io_u_6$ → $te_io_u_6_2$)"
+ },
+ "te_io_rule_6_3": {
+  "en": " $te_io_u_6$ to $te_io_u_6_3$",
+  "ko": " ($te_io_u_6$ → $te_io_u_6_3$)"
+ },
+ "te_io_rule_6_4": {
+  "en": " $te_io_u_6$ to $te_io_u_6_4$",
+  "ko": " ($te_io_u_6$ → $te_io_u_6_4$)"
+ },
+ "te_io_rule_7_1": {
+  "en": " $te_io_u_7$ to $te_io_u_7_1$",
+  "ko": " ($te_io_u_7$ → $te_io_u_7_1$)"
+ },
+ "te_io_rule_7_2": {
+  "en": " $te_io_u_7$ to $te_io_u_7_2$",
+  "ko": " ($te_io_u_7$ → $te_io_u_7_2$)"
+ },
+ "te_io_rule_7_3": {
+  "en": " $te_io_u_7$ to $te_io_u_7_3$",
+  "ko": " ($te_io_u_7$ → $te_io_u_7_3$)"
+ },
+ "te_io_rule_8_1": {
+  "en": " $te_io_u_8$ to $te_io_u_8_1$",
+  "ko": " ($te_io_u_8$ → $te_io_u_8_1$)"
+ },
+ "te_io_rule_8_2": {
+  "en": " $te_io_u_8$ to $te_io_u_8_2$",
+  "ko": " ($te_io_u_8$ → $te_io_u_8_2$)"
+ },
+ "te_io_rule_9_1": {
+  "en": " $te_io_u_9$ to $te_io_u_9_1$",
+  "ko": " ($te_io_u_9$ → $te_io_u_9_1$)"
+ },
+ "te_io_rule_9_2": {
+  "en": " $te_io_u_9$ to $te_io_u_9_2$",
+  "ko": " ($te_io_u_9$ → $te_io_u_9_2$)"
+ },
+ "te_io_rule_9_3": {
+  "en": " $te_io_u_9$ to $te_io_u_9_3$",
+  "ko": " ($te_io_u_9$ → $te_io_u_9_3$)"
+ },
+ "te_io_rule_9_4": {
+  "en": " $te_io_u_9$ to $te_io_u_9_4$",
+  "ko": " ($te_io_u_9$ → $te_io_u_9_4$)"
+ },
+ "te_io_rule_some": {
+  "en": " a rule",
+  "ko": " (규칙 하나)"
+ },
+ "te_io_rules_close": {
+  "en": "Hide Rules",
+  "ko": "규칙 숨기기"
+ },
+ "te_io_rules_note": {
+  "en": "The members can change a rule by a motion that counts as a big decision. Choosing another option moves it.",
+  "ko": "회원국은 중대 결정으로 취급되는 안건으로 규칙을 바꿀 수 있습니다. 다른 선택지를 고르면 발의합니다."
+ },
+ "te_io_rules_open": {
+  "en": "Show Rules",
+  "ko": "규칙 보기"
+ },
+ "te_io_seat_1": {
+  "en": "A seat takes #negative_value 100#! [concept_influence] and 5 more for each member past the third. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "ko": "회원 자격에는 [concept_influence]이 #negative_value 100#! 들고, 셋째 이후의 회원국마다 5가 더해집니다. 강대국은 두 배, 열강은 네 배를 냅니다. $te_io_seat_more$"
+ },
+ "te_io_seat_2": {
+  "en": "A seat takes #negative_value 75#! [concept_influence] and 25 more for each 100% of strength past the first. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "ko": "회원 자격에는 [concept_influence]이 #negative_value 75#! 들고, 첫 100%를 넘는 강도 100%마다 25가 더해집니다. 강대국은 두 배, 열강은 네 배를 냅니다. $te_io_seat_more$"
+ },
+ "te_io_seat_3": {
+  "en": "A seat takes #negative_value 50#! [concept_influence] and 1 more for every 2 members past the tenth, up to 75. A major power pays twice that, and a great power four times. $te_io_seat_more$",
+  "ko": "회원 자격에는 [concept_influence]이 #negative_value 50#! 들고, 열째 이후의 회원국 2개국마다 1이 더해져 최대 75입니다. 강대국은 두 배, 열강은 네 배를 냅니다. $te_io_seat_more$"
+ },
+ "te_io_seat_fixed": {
+  "en": "A seat takes #negative_value [ScriptContainer.GetVariableValue('te_io_sp')|0]#! [concept_influence] from every member, whatever its rank.",
+  "ko": "회원 자격에는 순위와 관계없이 모든 회원국에서 [concept_influence]이 #negative_value [ScriptContainer.GetVariableValue('te_io_sp')|0]#! 듭니다."
+ },
+ "te_io_seat_many": {
+  "en": "A seat takes the sum of what each purpose takes: from us, #negative_value [ScriptContainer.GetVariableValue('te_io_pq')|0]#! [concept_influence].",
+  "ko": "회원 자격 비용은 목적별 비용의 합이며, 우리는 [concept_influence]을 #negative_value [ScriptContainer.GetVariableValue('te_io_pq')|0]#! 씁니다."
+ },
+ "te_io_seat_more": {
+  "en": "A new seat costs 50% more for each seat we already have for the same purpose. Once taken, they share the rise: with two, each costs 25% more.",
+  "ko": "같은 목적의 자리를 이미 보유할 때마다 새 자리의 비용이 50% 늘어납니다. 차지한 뒤에는 증가분을 나눠 내므로, 두 자리면 각각 25% 더 듭니다."
+ },
  "te_io_sec_members": {
   "en": "Members",
   "ko": "회원국"
+ },
+ "te_io_sec_name": {
+  "en": "Name and Emblem",
+  "ko": "이름과 상징"
  },
  "te_io_sec_odds": {
   "en": "At Odds with Members",
@@ -44963,13 +47347,561 @@
   "en": "Could Join",
   "ko": "가입 가능"
  },
+ "te_io_sec_past": {
+  "en": "Past Motions",
+  "ko": "지난 안건"
+ },
+ "te_io_sec_rules": {
+  "en": "Rules",
+  "ko": "규칙"
+ },
  "te_io_sec_world": {
   "en": "All Organizations",
   "ko": "모든 기구"
  },
+ "te_io_show_all_members": {
+  "en": "Show All (#v [ScriptContainer.GetVariableValue('te_io_na')|0]#!)",
+  "ko": "모두 표시 (#v [ScriptContainer.GetVariableValue('te_io_na')|0]#!)"
+ },
+ "te_io_show_all_odds": {
+  "en": "Show All (#v [GetPlayer.MakeScope.Var('te_io_nh').GetValue|0]#!)",
+  "ko": "모두 표시 (#v [GetPlayer.MakeScope.Var('te_io_nh').GetValue|0]#!)"
+ },
+ "te_io_show_all_outside": {
+  "en": "Show All (#v [GetPlayer.MakeScope.Var('te_io_nc').GetValue|0]#!)",
+  "ko": "모두 표시 (#v [GetPlayer.MakeScope.Var('te_io_nc').GetValue|0]#!)"
+ },
+ "te_io_show_fewer": {
+  "en": "Show Fewer",
+  "ko": "간략히 표시"
+ },
  "te_io_stay_tt": {
   "en": "Nothing changes. We can still apply later, in the $te_io_title$ window.",
   "ko": "아무것도 바뀌지 않습니다. 나중에 $te_io_title$ 창에서 가입을 신청할 수 있습니다."
+ },
+ "te_io_u_1": {
+  "en": "Admission",
+  "ko": "가입"
+ },
+ "te_io_u_10": {
+  "en": "Other Memberships",
+  "ko": "타 기구 가입"
+ },
+ "te_io_u_10_1": {
+  "en": "Allowed",
+  "ko": "허용"
+ },
+ "te_io_u_10_1_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_1$#!\\nMembers can join any other, unless that one forbids it. For defense, it takes away #negative_value 25%#! strength.",
+  "ko": "#header $te_io_u_10$: $te_io_u_10_1$#!\\n회원국은 상대가 금지하지 않는 한 다른 어느 기구에도 가입할 수 있습니다. 방위 기구는 강도를 #negative_value 25%#! 잃습니다."
+ },
+ "te_io_u_10_2": {
+  "en": "No Other Defense",
+  "ko": "타 방위 기구 불가"
+ },
+ "te_io_u_10_2_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_2$#!\\nMembers can't join another organization for defense. They can share its other purposes.",
+  "ko": "#header $te_io_u_10$: $te_io_u_10_2$#!\\n회원국은 다른 방위 기구에 가입할 수 없습니다. 기구의 다른 목적은 겹쳐도 됩니다."
+ },
+ "te_io_u_10_3": {
+  "en": "None Alike",
+  "ko": "유사 기구 불가"
+ },
+ "te_io_u_10_3_tt": {
+  "en": "#header $te_io_u_10$: $te_io_u_10_3$#!\\nMembers can't join another organization for any purpose this one has. Adds #positive_value 25%#! strength.",
+  "ko": "#header $te_io_u_10$: $te_io_u_10_3$#!\\n회원국은 이 기구와 목적이 하나라도 겹치는 다른 기구에 가입할 수 없습니다. 강도를 #positive_value 25%#! 더합니다."
+ },
+ "te_io_u_10_tt": {
+  "en": "#header $te_io_u_10$#!\\nWhether a member can also be in another organization for the same purpose. Only the best bonus counts, and a new seat costs 50% more for each one held. A change puts nobody out: whoever is in both already keeps both.",
+  "ko": "#header $te_io_u_10$#!\\n회원국이 같은 목적의 다른 기구에도 속할 수 있는지 정합니다. 가장 좋은 보너스만 적용되며, 새 자리는 이미 보유한 자리마다 비용이 50% 늘어납니다. 규칙이 바뀌어도 아무도 쫓겨나지 않으며, 이미 양쪽에 속한 국가는 둘 다 유지합니다."
+ },
+ "te_io_u_11": {
+  "en": "Shared Authority",
+  "ko": "권위 공유"
+ },
+ "te_io_u_11_1": {
+  "en": "None",
+  "ko": "없음"
+ },
+ "te_io_u_11_1_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_1$#!\\nMembers keep all of theirs.",
+  "ko": "#header $te_io_u_11$: $te_io_u_11_1$#!\\n회원국은 자국의 권위를 모두 유지합니다."
+ },
+ "te_io_u_11_2": {
+  "en": "25 Each",
+  "ko": "각 25"
+ },
+ "te_io_u_11_2_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_2$#!\\nTakes #negative_value 25#! [concept_authority] from every member. Adds #positive_value 50%#! strength.",
+  "ko": "#header $te_io_u_11$: $te_io_u_11_2$#!\\n모든 회원국에서 [concept_authority]를 #negative_value 25#! 가져갑니다. 강도를 #positive_value 50%#! 더합니다."
+ },
+ "te_io_u_11_3": {
+  "en": "50 Each",
+  "ko": "각 50"
+ },
+ "te_io_u_11_3_tt": {
+  "en": "#header $te_io_u_11$: $te_io_u_11_3$#!\\nTakes #negative_value 50#! [concept_authority] from every member. Adds #positive_value 100%#! strength.",
+  "ko": "#header $te_io_u_11$: $te_io_u_11_3$#!\\n모든 회원국에서 [concept_authority]를 #negative_value 50#! 가져갑니다. 강도를 #positive_value 100%#! 더합니다."
+ },
+ "te_io_u_11_tt": {
+  "en": "#header $te_io_u_11$#!\\nThe [concept_authority] each member hands over. At 50, members in trade or consultation count as aligned for a regional union.",
+  "ko": "#header $te_io_u_11$#!\\n각 회원국이 넘겨주는 [concept_authority]입니다. 50이면 무역이나 협의 기구의 회원국은 지역 연합을 위한 같은 진영으로 간주됩니다."
+ },
+ "te_io_u_12": {
+  "en": "Tariffs",
+  "ko": "관세"
+ },
+ "te_io_u_12_1": {
+  "en": "Each Its Own",
+  "ko": "각자 결정"
+ },
+ "te_io_u_12_1_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_1$#!\\nMembers set what their laws allow.",
+  "ko": "#header $te_io_u_12$: $te_io_u_12_1$#!\\n회원국이 자국 법이 허용하는 대로 정합니다."
+ },
+ "te_io_u_12_2": {
+  "en": "Halved",
+  "ko": "절반"
+ },
+ "te_io_u_12_2_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_2$#!\\nMembers collect half of what their trade law allows. Adds #positive_value 25%#! strength.",
+  "ko": "#header $te_io_u_12$: $te_io_u_12_2$#!\\n회원국은 무역법이 허용하는 것의 절반만 징수합니다. 강도를 #positive_value 25%#! 더합니다."
+ },
+ "te_io_u_12_3": {
+  "en": "None",
+  "ko": "없음"
+ },
+ "te_io_u_12_3_tt": {
+  "en": "#header $te_io_u_12$: $te_io_u_12_3$#!\\nMembers give up all the tariffs their trade law allows. Adds #positive_value 50%#! strength.",
+  "ko": "#header $te_io_u_12$: $te_io_u_12_3$#!\\n회원국은 무역법이 허용하는 모든 관세를 포기합니다. 강도를 #positive_value 50%#! 더합니다."
+ },
+ "te_io_u_12_tt": {
+  "en": "#header $te_io_u_12$#!\\nThe highest tariffs a member may collect, from anyone. A member's highest rates fall by themselves, whatever levels it has set. Free traders give up nothing.",
+  "ko": "#header $te_io_u_12$#!\\n회원국이 어느 나라에서든 징수할 수 있는 최고 관세입니다. 어떤 단계를 정해 두었든 회원국의 가장 높은 세율은 저절로 내려갑니다. 자유 무역국은 아무것도 포기하지 않습니다."
+ },
+ "te_io_u_13": {
+  "en": "Keeping the Peace",
+  "ko": "평화 유지"
+ },
+ "te_io_u_13_1": {
+  "en": "Not Asked",
+  "ko": "요구 안 함"
+ },
+ "te_io_u_13_1_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_1$#!\\nMembers gain as much as anyone.",
+  "ko": "#header $te_io_u_13$: $te_io_u_13_1$#!\\n회원국의 악명 증가량은 다른 나라와 같습니다."
+ },
+ "te_io_u_13_2": {
+  "en": "15% Infamy",
+  "ko": "악명 15%"
+ },
+ "te_io_u_13_2_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_2$#!\\nMembers gain #negative_value 15%#! more [concept_infamy]. Adds #positive_value 25%#! strength.",
+  "ko": "#header $te_io_u_13$: $te_io_u_13_2$#!\\n회원국의 [concept_infamy] 증가량이 #negative_value 15%#! 더 많습니다. 강도를 #positive_value 25%#! 더합니다."
+ },
+ "te_io_u_13_3": {
+  "en": "30% Infamy",
+  "ko": "악명 30%"
+ },
+ "te_io_u_13_3_tt": {
+  "en": "#header $te_io_u_13$: $te_io_u_13_3$#!\\nMembers gain #negative_value 30%#! more [concept_infamy]. Adds #positive_value 50%#! strength.",
+  "ko": "#header $te_io_u_13$: $te_io_u_13_3$#!\\n회원국의 [concept_infamy] 증가량이 #negative_value 30%#! 더 많습니다. 강도를 #positive_value 50%#! 더합니다."
+ },
+ "te_io_u_13_tt": {
+  "en": "#header $te_io_u_13$#!\\nHow much more [concept_infamy] members gain from what they do.",
+  "ko": "#header $te_io_u_13$#!\\n회원국이 자신의 행동으로 [concept_infamy]을 얼마나 더 얻는지 정합니다."
+ },
+ "te_io_u_14": {
+  "en": "Embargoing a Member",
+  "ko": "회원국 통상 금지"
+ },
+ "te_io_u_14_1": {
+  "en": "Nothing",
+  "ko": "조치 없음"
+ },
+ "te_io_u_14_1_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_1$#!\\nMembers may embargo each other and stay.",
+  "ko": "#header $te_io_u_14$: $te_io_u_14_1$#!\\n회원국끼리 통상 금지를 해도 잔류합니다."
+ },
+ "te_io_u_14_2": {
+  "en": "Expulsion Vote",
+  "ko": "제명 표결"
+ },
+ "te_io_u_14_2_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_2$#!\\nThe others vote on expelling it, once for each embargo. Adds #positive_value 25%#! strength.",
+  "ko": "#header $te_io_u_14$: $te_io_u_14_2$#!\\n통상 금지마다 한 번씩 다른 회원국들이 제명을 표결합니다. 강도를 #positive_value 25%#! 더합니다."
+ },
+ "te_io_u_14_3": {
+  "en": "Lose the Seat",
+  "ko": "자격 상실"
+ },
+ "te_io_u_14_3_tt": {
+  "en": "#header $te_io_u_14$: $te_io_u_14_3$#!\\nIt loses its seat within a month or so. Adds #positive_value 50%#! strength.",
+  "ko": "#header $te_io_u_14$: $te_io_u_14_3$#!\\n한 달 남짓 안에 회원 자격을 잃습니다. 강도를 #positive_value 50%#! 더합니다."
+ },
+ "te_io_u_14_tt": {
+  "en": "#header $te_io_u_14$#!\\nWhat happens to a member that lays an embargo on another, or already has one.",
+  "ko": "#header $te_io_u_14$#!\\n다른 회원국에 통상 금지를 부과하거나 이미 부과 중인 회원국이 어떻게 되는지 정합니다."
+ },
+ "te_io_u_1_1": {
+  "en": "Open",
+  "ko": "개방"
+ },
+ "te_io_u_1_1_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_1$#!\\nAny country it is for takes a seat when it asks. Others need more votes for than against. Countries are less willing to join the more there are that they dislike and it lets in.",
+  "ko": "#header $te_io_u_1$: $te_io_u_1_1$#!\\n기구의 대상 국가는 요청하면 자리를 얻습니다. 그 밖의 국가는 찬성이 반대보다 많아야 합니다. 자국이 싫어하는데 가입이 허용되는 국가가 많을수록 다른 국가는 가입을 꺼립니다."
+ },
+ "te_io_u_1_2": {
+  "en": "Majority",
+  "ko": "과반수"
+ },
+ "te_io_u_1_2_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_2$#!\\nA new member needs more votes for than against.",
+  "ko": "#header $te_io_u_1$: $te_io_u_1_2$#!\\n새 회원국은 찬성이 반대보다 많아야 합니다."
+ },
+ "te_io_u_1_3": {
+  "en": "Two for Each Against",
+  "ko": "반대의 두 배"
+ },
+ "te_io_u_1_3_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_3$#!\\nA new member needs two votes for each one against. Countries are a little readier to join the more there are to keep out.",
+  "ko": "#header $te_io_u_1$: $te_io_u_1_3$#!\\n새 회원국은 반대 한 표당 찬성 두 표가 필요합니다. 막아야 할 국가가 많을수록 다른 국가는 조금 더 가입하려 합니다."
+ },
+ "te_io_u_1_4": {
+  "en": "All Agree",
+  "ko": "만장일치"
+ },
+ "te_io_u_1_4_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_4$#!\\nOne vote against keeps a country out. Hard to grow later, but countries are readier to join the more there are that they dislike and can keep out.",
+  "ko": "#header $te_io_u_1$: $te_io_u_1_4$#!\\n반대 한 표면 가입이 막힙니다. 나중에 확대하기는 어렵지만, 싫어하면서 막을 수 있는 국가가 많을수록 가입에 더 적극적입니다."
+ },
+ "te_io_u_1_5": {
+  "en": "Founder Invites",
+  "ko": "창설국 초청"
+ },
+ "te_io_u_1_5_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_5$#!\\nOnly the founder brings countries in, and needs no vote. The others have no say, so they are less willing to join the more there are that they dislike and it could let in.",
+  "ko": "#header $te_io_u_1$: $te_io_u_1_5$#!\\n창설국만 국가를 들이며 표결이 필요 없습니다. 다른 회원국은 발언권이 없으므로, 싫어하는데 들어올 수 있는 국가가 많을수록 가입을 꺼립니다."
+ },
+ "te_io_u_1_6": {
+  "en": "Closed",
+  "ko": "폐쇄"
+ },
+ "te_io_u_1_6_tt": {
+  "en": "#header $te_io_u_1$: $te_io_u_1_6$#!\\nNobody joins once it is founded. Countries are readier to join the more there are that they dislike and it keeps out.",
+  "ko": "#header $te_io_u_1$: $te_io_u_1_6$#!\\n창설 후에는 아무도 가입하지 않습니다. 싫어하는데 막을 수 있는 국가가 많을수록 가입에 더 적극적입니다."
+ },
+ "te_io_u_1_tt": {
+  "en": "#header $te_io_u_1$#!\\nHow a country gets a seat once the organization is founded.",
+  "ko": "#header $te_io_u_1$#!\\n기구 창설 후 국가가 자리를 얻는 방법입니다."
+ },
+ "te_io_u_2": {
+  "en": "Big Decisions",
+  "ko": "중대 결정"
+ },
+ "te_io_u_2_1": {
+  "en": "Majority",
+  "ko": "과반수"
+ },
+ "te_io_u_2_1_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_1$#!\\nMore votes for than against.",
+  "ko": "#header $te_io_u_2$: $te_io_u_2_1$#!\\n찬성이 반대보다 많아야 합니다."
+ },
+ "te_io_u_2_2": {
+  "en": "Two for Each Against",
+  "ko": "반대의 두 배"
+ },
+ "te_io_u_2_2_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_2$#!\\nTwo votes for each one against.",
+  "ko": "#header $te_io_u_2$: $te_io_u_2_2$#!\\n반대 한 표당 찬성 두 표가 필요합니다."
+ },
+ "te_io_u_2_3": {
+  "en": "All Agree",
+  "ko": "만장일치"
+ },
+ "te_io_u_2_3_tt": {
+  "en": "#header $te_io_u_2$: $te_io_u_2_3$#!\\nOne vote against stops it. Countries are a little readier to join.",
+  "ko": "#header $te_io_u_2$: $te_io_u_2_3$#!\\n반대 한 표면 부결됩니다. 국가들이 조금 더 가입하려 합니다."
+ },
+ "te_io_u_2_tt": {
+  "en": "#header $te_io_u_2$#!\\nThe votes it takes to expel a member, act against a country or change a rule. A change that takes strength away always needs just more votes for than against.",
+  "ko": "#header $te_io_u_2$#!\\n회원국 제명, 국가 제재, 규칙 변경에 필요한 표입니다. 강도를 낮추는 변경은 언제나 찬성이 반대보다 많기만 하면 됩니다."
+ },
+ "te_io_u_3": {
+  "en": "Weight of a Vote",
+  "ko": "표의 비중"
+ },
+ "te_io_u_3_1": {
+  "en": "One Each",
+  "ko": "1국 1표"
+ },
+ "te_io_u_3_1_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_1$#!\\nEvery member has one vote.",
+  "ko": "#header $te_io_u_3$: $te_io_u_3_1$#!\\n모든 회원국이 한 표를 가집니다."
+ },
+ "te_io_u_3_2": {
+  "en": "By Rank",
+  "ko": "순위별"
+ },
+ "te_io_u_3_2_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_2$#!\\nA great power has 4 votes, a major power 3, a minor power 2 and any other country 1.",
+  "ko": "#header $te_io_u_3$: $te_io_u_3_2$#!\\n열강은 4표, 강대국은 3표, 개발도상국은 2표, 그 밖의 국가는 1표를 가집니다."
+ },
+ "te_io_u_3_3": {
+  "en": "By Population",
+  "ko": "인구별"
+ },
+ "te_io_u_3_3_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_3$#!\\nAbout 100 votes are shared out by population, at least one each.",
+  "ko": "#header $te_io_u_3$: $te_io_u_3_3$#!\\n약 100표를 인구에 따라 나누며, 각국은 최소 한 표를 가집니다."
+ },
+ "te_io_u_3_4": {
+  "en": "By GDP",
+  "ko": "GDP별"
+ },
+ "te_io_u_3_4_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_4$#!\\nAbout 100 votes are shared out by [concept_gdp], at least one each.",
+  "ko": "#header $te_io_u_3$: $te_io_u_3_4$#!\\n약 100표를 [concept_gdp]에 따라 나누며, 각국은 최소 한 표를 가집니다."
+ },
+ "te_io_u_3_5": {
+  "en": "Leader Decides",
+  "ko": "주도국 결정"
+ },
+ "te_io_u_3_5_tt": {
+  "en": "#header $te_io_u_3$: $te_io_u_3_5$#!\\nOnly the member with the most [concept_prestige] has a vote.",
+  "ko": "#header $te_io_u_3$: $te_io_u_3_5$#!\\n[concept_prestige]이 가장 높은 회원국만 투표권이 있습니다."
+ },
+ "te_io_u_3_tt": {
+  "en": "#header $te_io_u_3$#!\\nHow much each member's vote counts. A country that would have little say is much less willing to join.",
+  "ko": "#header $te_io_u_3$#!\\n각 회원국 표의 비중입니다. 발언권이 거의 없는 국가는 가입을 훨씬 꺼립니다."
+ },
+ "te_io_u_4": {
+  "en": "When Members Are Called",
+  "ko": "회원국 소집 조건"
+ },
+ "te_io_u_4_1": {
+  "en": "Any Attack",
+  "ko": "모든 공격"
+ },
+ "te_io_u_4_1_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_1$#!\\nAny [concept_diplomatic_play] against a member.",
+  "ko": "#header $te_io_u_4$: $te_io_u_4_1$#!\\n회원국을 상대로 한 모든 [concept_diplomatic_play]입니다."
+ },
+ "te_io_u_4_2": {
+  "en": "Land or Independence",
+  "ko": "영토나 독립"
+ },
+ "te_io_u_4_2_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_2$#!\\nOnly where the attacker demands land from a member, or its independence. Countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "ko": "#header $te_io_u_4$: $te_io_u_4_2$#!\\n공격국이 회원국의 영토나 독립을 요구할 때만입니다. 국가들이 조금 더 가입하려 합니다. 강도가 #negative_value 25%#! 줄어듭니다."
+ },
+ "te_io_u_4_3": {
+  "en": "Home Soil Occupied",
+  "ko": "본토 점령"
+ },
+ "te_io_u_4_3_tt": {
+  "en": "#header $te_io_u_4$: $te_io_u_4_3$#!\\nOnly once the attacker holds half of an incorporated state of the member's. In an organization for one part of the world, the state must be there. Countries are readier to join. Takes away #negative_value 50%#! strength.",
+  "ko": "#header $te_io_u_4$: $te_io_u_4_3$#!\\n공격국이 회원국의 편입 주 하나의 절반을 점령해야만 합니다. 세계의 한 지역을 위한 기구에서는 그 주가 해당 지역에 있어야 합니다. 국가들이 더 가입하려 합니다. 강도가 #negative_value 50%#! 줄어듭니다."
+ },
+ "te_io_u_4_tt": {
+  "en": "#header $te_io_u_4$#!\\nWhich attacks on a member the others are asked to answer.",
+  "ko": "#header $te_io_u_4$#!\\n회원국에 대한 어떤 공격에 다른 회원국들이 응하도록 요청받는지 정합니다."
+ },
+ "te_io_u_5": {
+  "en": "Staying Out of a Call",
+  "ko": "소집 불응"
+ },
+ "te_io_u_5_1": {
+  "en": "Free",
+  "ko": "자유"
+ },
+ "te_io_u_5_1_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_1$#!\\nIt costs nothing. Members answer less often, and countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "ko": "#header $te_io_u_5$: $te_io_u_5_1$#!\\n대가가 없습니다. 회원국이 덜 자주 응하며, 국가들이 조금 더 가입하려 합니다. 강도가 #negative_value 25%#! 줄어듭니다."
+ },
+ "te_io_u_5_2": {
+  "en": "Relations",
+  "ko": "관계 악화"
+ },
+ "te_io_u_5_2_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_2$#!\\nA member that stays out loses #negative_value 25#! relations with the one attacked. Adds #positive_value 10%#! strength.",
+  "ko": "#header $te_io_u_5$: $te_io_u_5_2$#!\\n불응한 회원국은 공격받은 국가와의 관계를 #negative_value 25#! 잃습니다. 강도를 #positive_value 10%#! 더합니다."
+ },
+ "te_io_u_5_3": {
+  "en": "And Prestige",
+  "ko": "위신까지"
+ },
+ "te_io_u_5_3_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_3$#!\\nIt also loses #negative_value 10%#! of its [concept_prestige] for five years. Members answer more often, and countries are less willing to join. Adds #positive_value 25%#! strength.",
+  "ko": "#header $te_io_u_5$: $te_io_u_5_3$#!\\n5년 동안 [concept_prestige]의 #negative_value 10%#!도 잃습니다. 회원국이 더 자주 응하며, 국가들은 가입을 꺼립니다. 강도를 #positive_value 25%#! 더합니다."
+ },
+ "te_io_u_5_4": {
+  "en": "And a Vote",
+  "ko": "표결까지"
+ },
+ "te_io_u_5_4_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_4$#!\\nIt loses both, and the members vote on expelling it. Members answer most often, and countries are much less willing to join. Adds #positive_value 50%#! strength.",
+  "ko": "#header $te_io_u_5$: $te_io_u_5_4$#!\\n둘 다 잃고, 회원국들이 제명을 표결합니다. 회원국이 가장 자주 응하며, 국가들은 가입을 훨씬 꺼립니다. 강도를 #positive_value 50%#! 더합니다."
+ },
+ "te_io_u_5_5": {
+  "en": "A Little",
+  "ko": "약간"
+ },
+ "te_io_u_5_5_tt": {
+  "en": "#header $te_io_u_5$: $te_io_u_5_5$#!\\nA member that stays out loses #negative_value 5#! relations with the one attacked.",
+  "ko": "#header $te_io_u_5$: $te_io_u_5_5$#!\\n불응한 회원국은 공격받은 국가와의 관계를 #negative_value 5#! 잃습니다."
+ },
+ "te_io_u_5_tt": {
+  "en": "#header $te_io_u_5$#!\\nWhat it costs a member not to answer a call.",
+  "ko": "#header $te_io_u_5$#!\\n소집에 응하지 않는 회원국이 치르는 대가입니다."
+ },
+ "te_io_u_6": {
+  "en": "Attacking a Member",
+  "ko": "회원국 공격"
+ },
+ "te_io_u_6_1": {
+  "en": "Nothing",
+  "ko": "조치 없음"
+ },
+ "te_io_u_6_1_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_1$#!\\nNothing happens to a member that starts a [concept_diplomatic_play] against another.",
+  "ko": "#header $te_io_u_6$: $te_io_u_6_1$#!\\n다른 회원국을 상대로 [concept_diplomatic_play]을 시작한 회원국에게 아무 일도 없습니다."
+ },
+ "te_io_u_6_2": {
+  "en": "Lose the Seat",
+  "ko": "자격 상실"
+ },
+ "te_io_u_6_2_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_2$#!\\nIt loses its seat at once. Adds #positive_value 25%#! strength.",
+  "ko": "#header $te_io_u_6$: $te_io_u_6_2$#!\\n즉시 회원 자격을 잃습니다. 강도를 #positive_value 25%#! 더합니다."
+ },
+ "te_io_u_6_3": {
+  "en": "Infamy",
+  "ko": "악명"
+ },
+ "te_io_u_6_3_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_3$#!\\nIt keeps its seat and gains #negative_value 10#! [concept_infamy]. Adds #positive_value 25%#! strength.",
+  "ko": "#header $te_io_u_6$: $te_io_u_6_3$#!\\n회원 자격은 유지하되 [concept_infamy]을 #negative_value 10#! 얻습니다. 강도를 #positive_value 25%#! 더합니다."
+ },
+ "te_io_u_6_4": {
+  "en": "Both",
+  "ko": "둘 다"
+ },
+ "te_io_u_6_4_tt": {
+  "en": "#header $te_io_u_6$: $te_io_u_6_4$#!\\nIt loses its seat, and gains #negative_value 10#! [concept_infamy]. Adds #positive_value 50%#! strength.",
+  "ko": "#header $te_io_u_6$: $te_io_u_6_4$#!\\n회원 자격을 잃고 [concept_infamy]을 #negative_value 10#! 얻습니다. 강도를 #positive_value 50%#! 더합니다."
+ },
+ "te_io_u_6_tt": {
+  "en": "#header $te_io_u_6$#!\\nWhat a member that attacks another pays.",
+  "ko": "#header $te_io_u_6$#!\\n다른 회원국을 공격하는 회원국이 치르는 대가입니다."
+ },
+ "te_io_u_7": {
+  "en": "Leaving",
+  "ko": "탈퇴"
+ },
+ "te_io_u_7_1": {
+  "en": "Free",
+  "ko": "자유"
+ },
+ "te_io_u_7_1_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_1$#!\\nIt costs nothing. Countries are a little readier to join. Takes away #negative_value 25%#! strength.",
+  "ko": "#header $te_io_u_7$: $te_io_u_7_1$#!\\n대가가 없습니다. 국가들이 조금 더 가입하려 합니다. 강도가 #negative_value 25%#! 줄어듭니다."
+ },
+ "te_io_u_7_2": {
+  "en": "Relations",
+  "ko": "관계 악화"
+ },
+ "te_io_u_7_2_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_2$#!\\nA member that leaves loses #negative_value 10#! relations with each of the others.",
+  "ko": "#header $te_io_u_7$: $te_io_u_7_2$#!\\n탈퇴하는 회원국은 다른 각 회원국과의 관계를 #negative_value 10#! 잃습니다."
+ },
+ "te_io_u_7_3": {
+  "en": "And Infamy",
+  "ko": "악명까지"
+ },
+ "te_io_u_7_3_tt": {
+  "en": "#header $te_io_u_7$: $te_io_u_7_3$#!\\nIt also gains #negative_value 5#! [concept_infamy]. Members are less likely to leave, and countries less willing to join. Adds #positive_value 25%#! strength.",
+  "ko": "#header $te_io_u_7$: $te_io_u_7_3$#!\\n[concept_infamy]도 #negative_value 5#! 얻습니다. 회원국은 탈퇴를 덜 하고, 국가들은 가입을 꺼립니다. 강도를 #positive_value 25%#! 더합니다."
+ },
+ "te_io_u_7_tt": {
+  "en": "#header $te_io_u_7$#!\\nWhat a member that gives up its seat pays. The expelled lose 10 relations with each member whatever this says.",
+  "ko": "#header $te_io_u_7$#!\\n회원 자격을 포기하는 회원국이 치르는 대가입니다. 제명된 국가는 이 규칙과 관계없이 각 회원국과의 관계를 10 잃습니다."
+ },
+ "te_io_u_8": {
+  "en": "Who Proposes",
+  "ko": "발의권"
+ },
+ "te_io_u_8_1": {
+  "en": "Any Member",
+  "ko": "어느 회원국이나"
+ },
+ "te_io_u_8_1_tt": {
+  "en": "#header $te_io_u_8$: $te_io_u_8_1$#!\\nEvery member can put a motion to the vote.",
+  "ko": "#header $te_io_u_8$: $te_io_u_8_1$#!\\n모든 회원국이 안건을 표결에 부칠 수 있습니다."
+ },
+ "te_io_u_8_2": {
+  "en": "Leader Only",
+  "ko": "주도국만"
+ },
+ "te_io_u_8_2_tt": {
+  "en": "#header $te_io_u_8$: $te_io_u_8_2$#!\\nOnly the member with the most [concept_prestige] can. Other countries are a little less willing to join.",
+  "ko": "#header $te_io_u_8$: $te_io_u_8_2$#!\\n[concept_prestige]이 가장 높은 회원국만 발의할 수 있습니다. 다른 국가들이 조금 덜 가입하려 합니다."
+ },
+ "te_io_u_8_tt": {
+  "en": "#header $te_io_u_8$#!\\nWho can put a motion to the members. A country can always apply for itself where applying is allowed.",
+  "ko": "#header $te_io_u_8$#!\\n누가 회원국에 안건을 낼 수 있는지 정합니다. 가입 신청이 허용되면 국가는 언제나 스스로 신청할 수 있습니다."
+ },
+ "te_io_u_9": {
+  "en": "Subjects",
+  "ko": "종속국"
+ },
+ "te_io_u_9_1": {
+  "en": "None",
+  "ko": "불가"
+ },
+ "te_io_u_9_1_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_1$#!\\nNo subject can be a member. A member that becomes one loses its seat.",
+  "ko": "#header $te_io_u_9$: $te_io_u_9_1$#!\\n종속국은 회원이 될 수 없습니다. 종속국이 된 회원국은 회원 자격을 잃습니다."
+ },
+ "te_io_u_9_2": {
+  "en": "Self-Governing",
+  "ko": "자치 종속국"
+ },
+ "te_io_u_9_2_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_2$#!\\nDominions, protectorates and tributaries can join like any other country. Other subjects can't.",
+  "ko": "#header $te_io_u_9$: $te_io_u_9_2$#!\\n자치령, 피보호국, 조공국은 다른 국가처럼 가입할 수 있습니다. 다른 종속국은 불가능합니다."
+ },
+ "te_io_u_9_3": {
+  "en": "Any",
+  "ko": "모두"
+ },
+ "te_io_u_9_3_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_3$#!\\nAny subject can join, with a vote of its own and at the usual price.",
+  "ko": "#header $te_io_u_9$: $te_io_u_9_3$#!\\n모든 종속국이 자체 투표권을 가지고 통상적인 비용으로 가입할 수 있습니다."
+ },
+ "te_io_u_9_4": {
+  "en": "With Overlord",
+  "ko": "지배국과 함께"
+ },
+ "te_io_u_9_4_tt": {
+  "en": "#header $te_io_u_9$: $te_io_u_9_4$#!\\nAny subject can join, and a member's subjects come in with it at once. They have the bonus and no vote, and they leave when it does. It pays #negative_value 5#! [concept_influence] for each, twice that as a major power and four times as a great one. Countries with subjects are readier to join.",
+  "ko": "#header $te_io_u_9$: $te_io_u_9_4$#!\\n모든 종속국이 가입할 수 있고, 회원국의 종속국은 즉시 함께 들어옵니다. 보너스를 받지만 투표권이 없으며, 지배국이 나가면 함께 나갑니다. 지배국은 종속국마다 [concept_influence]을 #negative_value 5#! 내며, 강대국은 두 배, 열강은 네 배를 냅니다. 종속국이 있는 국가들이 더 가입하려 합니다."
+ },
+ "te_io_u_9_tt": {
+  "en": "#header $te_io_u_9$#!\\nWhether another country's subjects can be members.",
+  "ko": "#header $te_io_u_9$#!\\n다른 국가의 종속국이 회원이 될 수 있는지 정합니다."
+ },
+ "te_io_verdict_1": {
+  "en": "It would likely carry.",
+  "ko": "가결될 가능성이 높습니다."
+ },
+ "te_io_verdict_2": {
+  "en": "It could go either way.",
+  "ko": "어느 쪽이든 될 수 있습니다."
+ },
+ "te_io_verdict_3": {
+  "en": "It would likely fail.",
+  "ko": "부결될 가능성이 높습니다."
  },
  "te_io_voted_against": {
   "en": "#negative_value Against#!",
@@ -44982,6 +47914,194 @@
  "te_io_voted_not": {
   "en": "Not yet",
   "ko": "아직 없음"
+ },
+ "te_io_votes_none": {
+  "en": "none against",
+  "ko": "반대 없음"
+ },
+ "te_io_why_asks": {
+  "en": "\\n• What its rules ask in authority, tariffs and restraint: [ScriptContainer.GetVariableValue('te_io_why_asks')|+0]",
+  "ko": "\\n• 규칙이 요구하는 권위, 관세, 자제: [ScriptContainer.GetVariableValue('te_io_why_asks')|+0]"
+ },
+ "te_io_why_bloc": {
+  "en": "\\n• The leader of another [concept_power_bloc] is a member: [ScriptContainer.GetVariableValue('te_io_why_bloc')|+0]",
+  "ko": "\\n• 다른 [concept_power_bloc]의 대표국이 회원국임: [ScriptContainer.GetVariableValue('te_io_why_bloc')|+0]"
+ },
+ "te_io_why_calls": {
+  "en": "\\n• Members are called to fewer wars: [ScriptContainer.GetVariableValue('te_io_why_calls')|+0]",
+  "ko": "\\n• 회원국이 소집되는 전쟁이 더 적음: [ScriptContainer.GetVariableValue('te_io_why_calls')|+0]"
+ },
+ "te_io_why_clash": {
+  "en": "\\n• It is neutral, or sits in another for the same purpose and one of the two allows no second: [ScriptContainer.GetVariableValue('te_io_why_clash')|+0]",
+  "ko": "\\n• 중립국이거나, 같은 목적의 다른 기구에 속해 있고 둘 중 하나가 중복을 허용하지 않음: [ScriptContainer.GetVariableValue('te_io_why_clash')|+0]"
+ },
+ "te_io_why_council": {
+  "en": "\\n• A say in a council: [ScriptContainer.GetVariableValue('te_io_why_council')|+0]",
+  "ko": "\\n• 이사회에서의 발언권: [ScriptContainer.GetVariableValue('te_io_why_council')|+0]"
+ },
+ "te_io_why_door": {
+  "en": "\\n• The rule on admission can keep out [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag], which it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "ko": "\\n• 가입 규칙으로 싫어하는 [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag](을)를 막을 수 있음: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_many": {
+  "en": "\\n• The rule on admission can keep out [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_door')|0] more it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "ko": "\\n• 가입 규칙으로 싫어하는 [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] 외 [ScriptContainer.GetVariableValue('te_io_fn_door')|0]개국을 막을 수 있음: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_open": {
+  "en": "\\n• It would have no say over letting in [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag], which it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "ko": "\\n• 싫어하는 [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag]의 가입에 대해 발언권이 없게 됨: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_door_open_many": {
+  "en": "\\n• It would have no say over letting in [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_door')|0] more it dislikes: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]",
+  "ko": "\\n• 싫어하는 [ScriptContainer.MakeScope.Var('te_io_fw_door').GetCountry.GetNameNoFlag] 외 [ScriptContainer.GetVariableValue('te_io_fn_door')|0]개국의 가입에 대해 발언권이 없게 됨: [ScriptContainer.GetVariableValue('te_io_why_door')|+0]"
+ },
+ "te_io_why_duty": {
+  "en": "\\n• What staying out of a call costs: [ScriptContainer.GetVariableValue('te_io_why_duty')|+0]",
+  "ko": "\\n• 소집 불응의 대가: [ScriptContainer.GetVariableValue('te_io_why_duty')|+0]"
+ },
+ "te_io_why_embargo": {
+  "en": "\\n• An [concept_embargo] between it and [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag], a member: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]",
+  "ko": "\\n• 해당 국가와 회원국 [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag] 사이의 [concept_embargo]: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]"
+ },
+ "te_io_why_embargo_many": {
+  "en": "\\n• An [concept_embargo] between it and [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag], and [ScriptContainer.GetVariableValue('te_io_fn_embargo')|0] more members: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]",
+  "ko": "\\n• 해당 국가와 [ScriptContainer.MakeScope.Var('te_io_fw_embargo').GetCountry.GetNameNoFlag] 및 회원국 [ScriptContainer.GetVariableValue('te_io_fn_embargo')|0]개국 사이의 [concept_embargo]: [ScriptContainer.GetVariableValue('te_io_why_embargo')|+0]"
+ },
+ "te_io_why_fit": {
+  "en": "\\n• It is a country the organization is for: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]",
+  "ko": "\\n• 기구의 대상 국가임: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]"
+ },
+ "te_io_why_fit_not": {
+  "en": "\\n• It isn't a country the organization is for: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]",
+  "ko": "\\n• 기구의 대상 국가가 아님: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]"
+ },
+ "te_io_why_influence": {
+  "en": "\\n• It is short of [concept_influence] for a seat, or took one elsewhere this month: [ScriptContainer.GetVariableValue('te_io_why_influence')|+0]",
+  "ko": "\\n• 회원 자격에 필요한 [concept_influence]이 부족하거나, 이번 달에 다른 곳의 자리를 얻음: [ScriptContainer.GetVariableValue('te_io_why_influence')|+0]"
+ },
+ "te_io_why_isolation": {
+  "en": "\\n• Its law of [GetLawType('law_isolationism').GetName]: [ScriptContainer.GetVariableValue('te_io_why_isolation')|+0]",
+  "ko": "\\n• [GetLawType('law_isolationism').GetName] 법: [ScriptContainer.GetVariableValue('te_io_why_isolation')|+0]"
+ },
+ "te_io_why_leader": {
+  "en": "\\n• Only the leading member can propose: [ScriptContainer.GetVariableValue('te_io_why_leader')|+0]",
+  "ko": "\\n• 주도국만 발의할 수 있음: [ScriptContainer.GetVariableValue('te_io_why_leader')|+0]"
+ },
+ "te_io_why_leave": {
+  "en": "\\n• Leaving costs nothing: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "ko": "\\n• 탈퇴에 대가가 없음: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_leave_dear": {
+  "en": "\\n• Leaving would cost it relations and [concept_infamy]: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "ko": "\\n• 탈퇴하면 관계와 [concept_infamy]의 대가를 치름: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_leave_not": {
+  "en": "\\n• Leaving later would cost it relations and [concept_infamy]: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]",
+  "ko": "\\n• 나중에 탈퇴하면 관계와 [concept_infamy]의 대가를 치름: [ScriptContainer.GetVariableValue('te_io_why_leave')|+0]"
+ },
+ "te_io_why_market": {
+  "en": "\\n• The members' share of the world's [concept_gdp]: [ScriptContainer.GetVariableValue('te_io_why_market')|+0]",
+  "ko": "\\n• 세계 [concept_gdp]에서 회원국이 차지하는 비중: [ScriptContainer.GetVariableValue('te_io_why_market')|+0]"
+ },
+ "te_io_why_other": {
+  "en": "\\n• It sits in another organization for the same purpose that does as much for it: [ScriptContainer.GetVariableValue('te_io_why_other')|+0]",
+  "ko": "\\n• 같은 목적에 그만큼 도움이 되는 다른 기구에 속해 있음: [ScriptContainer.GetVariableValue('te_io_why_other')|+0]"
+ },
+ "te_io_why_rel": {
+  "en": "\\n• Its average relations with the members, halved: [ScriptContainer.GetVariableValue('te_io_why_rel')|+0]",
+  "ko": "\\n• 회원국들과의 평균 관계의 절반: [ScriptContainer.GetVariableValue('te_io_why_rel')|+0]"
+ },
+ "te_io_why_rival": {
+  "en": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag], a member, is its rival: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]",
+  "ko": "\\n• 회원국 [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag](이)가 경쟁국임: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]"
+ },
+ "te_io_why_rival_many": {
+  "en": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_rival')|0] more members are its rivals: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]",
+  "ko": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_rival').GetCountry.GetNameNoFlag] 외 회원국 [ScriptContainer.GetVariableValue('te_io_fn_rival')|0]개국이 경쟁국임: [ScriptContainer.GetVariableValue('te_io_why_rival')|+0]"
+ },
+ "te_io_why_say": {
+  "en": "\\n• Its votes would outweigh most: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]",
+  "ko": "\\n• 보유할 표가 대부분의 표보다 큼: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]"
+ },
+ "te_io_why_say_not": {
+  "en": "\\n• Its votes would count for little: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]",
+  "ko": "\\n• 보유할 표의 영향이 미미함: [ScriptContainer.GetVariableValue('te_io_why_say')|+0]"
+ },
+ "te_io_why_shared": {
+  "en": "\\n• A member stands against its rival [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag] too: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]",
+  "ko": "\\n• 회원국이 경쟁국 [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag]에 함께 맞섬: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]"
+ },
+ "te_io_why_shared_many": {
+  "en": "\\n• Members stand against its rivals too, [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_shared')|0] more: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]",
+  "ko": "\\n• 회원국이 경쟁국에도 함께 맞섬: [ScriptContainer.MakeScope.Var('te_io_fw_shared').GetCountry.GetNameNoFlag] 외 [ScriptContainer.GetVariableValue('te_io_fn_shared')|0]개국: [ScriptContainer.GetVariableValue('te_io_why_shared')|+0]"
+ },
+ "te_io_why_strength": {
+  "en": "\\n• How strong its rules make it: [ScriptContainer.GetVariableValue('te_io_why_strength')|+0]",
+  "ko": "\\n• 규칙으로 인한 기구의 강도: [ScriptContainer.GetVariableValue('te_io_why_strength')|+0]"
+ },
+ "te_io_why_subjects": {
+  "en": "\\n• Its subjects come in with it: [ScriptContainer.GetVariableValue('te_io_why_subjects')|+0]",
+  "ko": "\\n• 종속국이 함께 들어옴: [ScriptContainer.GetVariableValue('te_io_why_subjects')|+0]"
+ },
+ "te_io_why_veto": {
+  "en": "\\n• Big decisions need its consent: [ScriptContainer.GetVariableValue('te_io_why_veto')|+0]",
+  "ko": "\\n• 중대 결정에 동의가 필요함: [ScriptContainer.GetVariableValue('te_io_why_veto')|+0]"
+ },
+ "te_io_why_war": {
+  "en": "\\n• It is at war with [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag], a member: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]",
+  "ko": "\\n• 회원국 [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag](와)과 전쟁 중: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]"
+ },
+ "te_io_why_war_many": {
+  "en": "\\n• It is at war with [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_war')|0] more members: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]",
+  "ko": "\\n• [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag] 외 회원국 [ScriptContainer.GetVariableValue('te_io_fn_war')|0]개국과 전쟁 중: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]"
+ },
+ "te_io_why_worst": {
+  "en": "\\n• It must be ready to defend even [ScriptContainer.MakeScope.Var('te_io_fw_worst').GetCountry.GetNameNoFlag], the member it likes least: [ScriptContainer.GetVariableValue('te_io_why_worst')|+0]",
+  "ko": "\\n• 가장 싫어하는 회원국 [ScriptContainer.MakeScope.Var('te_io_fw_worst').GetCountry.GetNameNoFlag]조차 방어할 준비가 되어야 함: [ScriptContainer.GetVariableValue('te_io_why_worst')|+0]"
+ },
+ "te_io_with_many": {
+  "en": "[ScriptContainer.GetVariableValue('te_io_sn')|0] subjects sit with their overlords.",
+  "ko": "종속국 [ScriptContainer.GetVariableValue('te_io_sn')|0]개국이 지배국과 함께 참여합니다."
+ },
+ "te_io_with_one": {
+  "en": "One subject sits with its overlord.",
+  "ko": "종속국 1개국이 지배국과 함께 참여합니다."
+ },
+ "te_io_word_1": {
+  "en": "Defense",
+  "ko": "방위"
+ },
+ "te_io_word_2": {
+  "en": "Economic",
+  "ko": "경제"
+ },
+ "te_io_word_3": {
+  "en": "Cooperation",
+  "ko": "협력"
+ },
+ "te_io_world_adj": {
+  "en": "World",
+  "ko": "세계"
+ },
+ "te_io_world_of": {
+  "en": "Nations",
+  "ko": "국가"
+ },
+ "te_io_world_states": {
+  "en": "Sovereign",
+  "ko": "주권"
+ },
+ "te_io_would_1": {
+  "en": "\\n\\nIf we proposed it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "ko": "\\n\\n지금 발의하면: 찬성 #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!, 반대 #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!, 미정 #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!. [ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_would_4": {
+  "en": "\\n\\nIf we moved to expel it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "ko": "\\n\\n지금 제명을 발의하면: 찬성 #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!, 반대 #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!, 미정 #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!. [ScriptContainer.GetCustom('te_io_verdict_t')]"
+ },
+ "te_io_would_5": {
+  "en": "\\n\\nIf we moved to act against it now: #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#! for, #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#! against, #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#! undecided. [ScriptContainer.GetCustom('te_io_verdict_t')]",
+  "ko": "\\n\\n지금 제재를 발의하면: 찬성 #v [ScriptContainer.GetVariableValue('te_io_fy')|0]#!, 반대 #v [ScriptContainer.GetVariableValue('te_io_fn')|0]#!, 미정 #v [ScriptContainer.GetVariableValue('te_io_fz')|0]#!. [ScriptContainer.GetCustom('te_io_verdict_t')]"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -45022,6 +48142,10 @@
  "te_je_see_through_tt": {
   "en": "#b See Through#!\\nFades this page so the map behind it shows, the journal entry's own map included: an entry's map shows only while its page is open. The page stays faded as you pick maps in the Map Room. Click again to bring the page back. Closing the page does too. The faded page still takes clicks.",
   "ko": "#b 투시#!\\n이 페이지를 흐리게 만들어 일지 항목 자체의 지도를 포함한 뒤의 지도를 보여줍니다. 일지 항목의 지도는 페이지가 열려 있는 동안에만 표시됩니다. 지도실에서 지도를 고르는 동안 페이지는 흐린 상태를 유지합니다. 다시 클릭하면 페이지가 돌아옵니다. 페이지를 닫아도 돌아옵니다. 흐려진 페이지도 클릭은 받습니다."
+ },
+ "te_jmap_air_war_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Bomber Range, each state colored by how much of its damage a raid by your bombers would do there. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "ko": "#b 지도에 표시#!\\n지도실을 폭격 범위로 열어, 우리 폭격기의 공습이 각 주에 줄 수 있는 피해의 정도에 따라 칠합니다. 지도는 페이지가 열려 있는 동안 표시됩니다. 페이지 왼쪽 위의 눈 아이콘을 누르면 페이지가 흐려져 지도 전체가 보입니다."
  },
  "te_jmap_area_bloc_none_tt": {
   "en": "#b $concept_power_bloc$#!\\nYou are in no [concept_power_bloc], so there is none to draw the maps over.",
@@ -45418,6 +48542,10 @@
  "te_jmap_pick_bloc_status": {
   "en": "Bloc Status",
   "ko": "블록 지위"
+ },
+ "te_jmap_pick_bomber_range": {
+  "en": "Bomber Range",
+  "ko": "폭격 범위"
  },
  "te_jmap_pick_building_harshness": {
   "en": "Building Harshness",
@@ -49322,6 +52450,10 @@
  "te_military_tab_air_war_locked_tt": {
   "en": "#b $te_military_tab_air_war$#!\\nNot open yet. It opens once:\\n",
   "ko": "#b $te_military_tab_air_war$#!\\n아직 열리지 않았습니다. 다음 조건을 충족하면 열립니다:\\n"
+ },
+ "te_military_tab_air_war_tt": {
+  "en": "Your air wings, their missions, the next raid, and what bombing has cost both sides.",
+  "ko": "우리 비행단과 그 임무, 다음 공습, 그리고 폭격이 양측에 입힌 대가입니다."
  },
  "te_military_tab_covert": {
   "en": "Covert",

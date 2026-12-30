@@ -191,6 +191,14 @@
   "en": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
   "zh": "政府行政机构的成本中没有被任何机构分走的部分：闲置产能，以及机构之外使用的行政力。"
  },
+ "te_budget_chart_air_bases": {
+  "en": "Air Bases",
+  "zh": "空军基地"
+ },
+ "te_budget_chart_air_bases_tt": {
+  "en": "The wages and goods of Air Bases, which form and keep the air wings of the strategic air war.",
+  "zh": "空军基地的工资与商品。空军基地组建并维持战略空战中的航空联队。"
+ },
  "te_budget_chart_army": {
   "en": "Army",
   "zh": "陆军"

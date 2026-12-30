@@ -1939,6 +1939,14 @@
   "en": "Bonus to your [concept_subjugation_strength] when leading a Trade League and the target's [concept_economic_dependence] on you is at least #b Reliant#! (level 3 of 5).",
   "ru": "Бонус к вашей [Concept('concept_subjugation_strength','силе подчинения')], когда вы возглавляете Торговую лигу, а [Concept('concept_economic_dependence','экономическая зависимость')] цели от вас не ниже уровня #b «Зависимая»#! (3-й из 5)."
  },
+ "country_te_aw_effectiveness_mult": {
+  "en": "Wing Effectiveness",
+  "ru": "Эффективность авиакрыльев"
+ },
+ "country_te_aw_effectiveness_mult_desc": {
+  "en": "How much each of our [concept_te_aw_wing] counts for",
+  "ru": "Сколько значит каждое из наших [Concept('concept_te_aw_wing','авиакрыльев')]"
+ },
  "country_te_mon_adopter_credit_standing_add": {
   "en": "Adopters’ [concept_banking_credit_standing]",
   "ru": "[concept_banking_credit_standing] принявших валюту стран"
@@ -6999,13 +7007,21 @@
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
   "ru": "Люди, которых обучает здание «$building_space_forces_base$» этой области, чтобы укомплектовывать флоты её владельца, сражаться в качестве его морпехов и обслуживать модули личного состава его колоний: пункту силы флота нужно #v 100#!, батальону морпехов или уровню модуля — #v 1 000#!. Они учитываются и пока область оккупирована, ведь они уже на орбите."
  },
+ "state_te_aw_aircraft_add": {
+  "en": "[concept_te_aw_effectiveness] from Aircraft",
+  "ru": "[concept_te_aw_effectiveness] от самолётов"
+ },
+ "state_te_aw_aircraft_add_desc": {
+  "en": "What these aircraft add to the country's [concept_te_aw_effectiveness] once its wings have rearmed, which takes two years",
+  "ru": "Что эти самолёты добавляют к [Concept('concept_te_aw_effectiveness','эффективности авиакрыльев')] страны после перевооружения крыльев, занимающего два года"
+ },
  "state_te_aw_base_add": {
-  "en": "Aircraft Battalions Served",
-  "ru": "Обслуживаемые батальоны авиации"
+  "en": "Air Wings Supplied",
+  "ru": "Снабжаемые авиакрылья"
  },
  "state_te_aw_base_add_desc": {
-  "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
-  "ru": "Сколько батальонов самолётов может обслуживать $building_air_base$ этой области в [Concept('concept_te_aw_campaign','кампании бомбардировок')]"
+  "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
+  "ru": "Сколько [Concept('concept_te_aw_wing','авиакрыльев')] может снабжать $building_air_base$ этой области. Товары из списка его методов содержат одно крыло в ожидании. Крылья, которые формируются или совершают налёты, закупают больше."
  },
  "state_te_resistance_add": {
   "en": "[concept_te_resistance] under Occupation",

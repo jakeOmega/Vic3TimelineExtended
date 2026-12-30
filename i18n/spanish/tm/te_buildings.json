@@ -24,8 +24,8 @@
   "es": "Base aérea"
  },
  "building_air_base_desc": {
-  "en": "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength.",
-  "es": "Pistas, hangares y alojamientos para las tripulaciones que vuelan en nuestras incursiones y para quienes mantienen sus aviones en el aire. Cada nivel con personal atiende a #v 5#! batallones de aviones en una [concept_te_aw_campaign|l]. Los aviones sin base hacen sus incursiones con la mitad de su fuerza."
+  "en": "Runways, hangars and workshops for our [concept_te_aw_wing]. Each level forms one wing in three months, and keeps it supplied with aircraft, fuel and ammunition. Bombers fly from the states that have one, so a base near an enemy reaches more of its states.",
+  "es": "Pistas, hangares y talleres para nuestras [concept_te_aw_wing|l]. Cada nivel forma un ala en tres meses y la mantiene abastecida de aviones, combustible y munición. Los bombarderos despegan de los estados que tienen una, así que una base cercana a un enemigo alcanza más estados suyos."
  },
  "building_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",

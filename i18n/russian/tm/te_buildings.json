@@ -24,8 +24,8 @@
   "ru": "Авиабаза"
  },
  "building_air_base_desc": {
-  "en": "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength.",
-  "ru": "Взлётные полосы, ангары и жильё для экипажей, летающих в наши налёты, и для людей, которые держат их самолёты в воздухе. Каждый укомплектованный уровень обслуживает #v 5#! батальонов самолётов в [Concept('concept_te_aw_campaign','кампании бомбардировок')]. Самолёты без базы совершают налёты вполсилы."
+  "en": "Runways, hangars and workshops for our [concept_te_aw_wing]. Each level forms one wing in three months, and keeps it supplied with aircraft, fuel and ammunition. Bombers fly from the states that have one, so a base near an enemy reaches more of its states.",
+  "ru": "Взлётные полосы, ангары и мастерские для наших [Concept('concept_te_aw_wing','авиакрыльев')]. Каждый уровень за три месяца формирует одно авиакрыло и снабжает его самолётами, топливом и боеприпасами. Бомбардировщики вылетают из областей, где есть база, поэтому база вблизи противника дотягивается до большего числа его областей."
  },
  "building_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",

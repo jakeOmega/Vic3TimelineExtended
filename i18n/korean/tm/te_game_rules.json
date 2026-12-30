@@ -516,8 +516,8 @@
   "ko": "항공전 활성화"
  },
  "setting_te_air_war_enabled_desc": {
-  "en": "Countries at war can send bombers against an enemy's industry, railways or cities, and must defend against theirs. The raids damage states, kill people and change how long a country is willing to fight. This is new and has not been played much.",
-  "ko": "전쟁 중인 국가는 적의 공업, 철도, 도시에 폭격기를 보낼 수 있으며, 적의 폭격기도 막아야 합니다. 공습은 주에 피해를 주고, 사람을 죽이며, 국가가 싸우려는 의지가 지속되는 기간을 바꿉니다. 새로 추가된 기능이라 아직 많이 플레이해 보지 못했습니다."
+  "en": "Air Bases form air wings, which bomb an enemy's industry, railways or cities, or intercept its bombers. The raids damage states, kill people and change how long a country is willing to fight.",
+  "ko": "공군 기지가 비행단을 편성하며, 비행단은 적의 공업, 철도, 도시를 폭격하거나 적의 폭격기를 요격합니다. 공습은 주에 피해를 주고, 사람을 죽이며, 국가가 싸우려는 의지가 지속되는 기간을 바꿉니다."
  },
  "setting_te_batch_investment_disabled": {
   "en": "Batched Investment Disabled",
@@ -596,8 +596,8 @@
   "ko": "기구 활성화"
  },
  "setting_te_organizations_enabled_desc": {
-  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much.",
-  "ko": "국가들이 방위, 무역, 협의를 위한 상설 기구를 창설하고 가입할 수 있습니다. 어느 블록에 있든 여러 기구에 동시에 들 수 있습니다. 회원국은 누가 가입할지, 얼마나 긴밀히 묶일지, 누구에게 대응할지를 표결합니다. 새 기능이며 많이 시험되지 않았습니다."
+  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against.",
+  "ko": "국가들이 방위, 무역, 협의를 위한 상설 기구를 창설하고 가입할 수 있습니다. 어느 블록에 있든 여러 기구에 동시에 들 수 있습니다. 회원국은 누가 가입할지, 얼마나 긴밀히 묶일지, 누구에게 대응할지를 표결합니다."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",
