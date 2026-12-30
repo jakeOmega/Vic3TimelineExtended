@@ -1855,7 +1855,9 @@ class AuditsTest(unittest.TestCase):
               "common/scripted_triggers/nuclear_taboo_triggers.txt",
               # and what the generated files compare: the mergers' debug switch, and an organization's power
               "common/script_values/te_pa_ma_values.txt",
-              "common/script_values/te_pa_core_values.txt")
+              "common/script_values/te_pa_core_values.txt",
+              # and the months a pledge's due line compares (te_pa_pje_due_line_<N>)
+              "common/script_values/te_pa_pledge_due_values.txt")
 
     @classmethod
     def setUpClass(cls):

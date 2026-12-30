@@ -4265,6 +4265,7 @@
  te_lum_trait_poet_desc:0 "While a poet of note lives in a country, it has #P +5%#! $state_assimilation_mult$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it."
  te_lum_trait_sculptor_desc:0 "While a sculptor of note lives in a country, it has #P +5%#! $building_tourism_industry_throughput_add$. This is on top of what every [concept_te_luminary] of their kind gives, and winning the [concept_te_world_prize] doubles it."
  te_lum_trait_singer_desc:0 "While a singer of note lives in a country, it has #P +5%#! $state_loyalists_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives."
+ te_month_may:0 "May"
  te_neutrality:0 "Neutrality"
  te_neutrality_article_short_desc:0 "[SOURCE_COUNTRY.GetNameNoFormatting] will join no alliance against [TARGET_COUNTRY.GetNameNoFormatting] or anyone else"
  te_neutrality_desc:0 "A promise to stand between the powers and with none of them. The country keeps its army and its trade, and gives up its allies."

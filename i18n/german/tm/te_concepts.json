@@ -16367,6 +16367,10 @@
   "en": "While a singer of note lives in a country, it has #P +5%#! $state_loyalists_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
   "de": "Solange ein bedeutender Sänger in einem Land lebt, hat dieses #P +5%#! $state_loyalists_from_political_movements_mult$. Dies kommt zu dem hinzu, was jede [concept_te_luminary] dieser Art gibt."
  },
+ "te_month_may": {
+  "en": "May",
+  "de": "Mai"
+ },
  "te_neutrality": {
   "en": "Neutrality",
   "de": "Neutralität"

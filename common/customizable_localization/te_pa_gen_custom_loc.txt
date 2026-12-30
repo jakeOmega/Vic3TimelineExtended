@@ -30484,3 +30484,612 @@ te_pa_pje_cause_6 = {
 		localization_key = te_pa_empty
 	}
 }
+
+# The month a row: its firm's pledge of a law or a tariff falls due (te_pa_r_pl_due_m, January 0).
+te_pa_r_pl_due_month = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_pa_r_pl_due_m = 0 }
+		localization_key = JANUARY
+	}
+	text = {
+		trigger = { te_pa_r_pl_due_m = 1 }
+		localization_key = FEBRUARY
+	}
+	text = {
+		trigger = { te_pa_r_pl_due_m = 2 }
+		localization_key = MARCH
+	}
+	text = {
+		trigger = { te_pa_r_pl_due_m = 3 }
+		localization_key = APRIL
+	}
+	text = {
+		trigger = { te_pa_r_pl_due_m = 4 }
+		localization_key = te_month_may
+	}
+	text = {
+		trigger = { te_pa_r_pl_due_m = 5 }
+		localization_key = JUNE
+	}
+	text = {
+		trigger = { te_pa_r_pl_due_m = 6 }
+		localization_key = JULY
+	}
+	text = {
+		trigger = { te_pa_r_pl_due_m = 7 }
+		localization_key = AUGUST
+	}
+	text = {
+		trigger = { te_pa_r_pl_due_m = 8 }
+		localization_key = SEPTEMBER
+	}
+	text = {
+		trigger = { te_pa_r_pl_due_m = 9 }
+		localization_key = OCTOBER
+	}
+	text = {
+		trigger = { te_pa_r_pl_due_m = 10 }
+		localization_key = NOVEMBER
+	}
+	text = {
+		trigger = { te_pa_r_pl_due_m = 11 }
+		localization_key = DECEMBER
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The month a row: its firm's pledge of investment rights falls due (te_pa_r_rp_due_m, January 0).
+te_pa_r_rp_due_month = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_pa_r_rp_due_m = 0 }
+		localization_key = JANUARY
+	}
+	text = {
+		trigger = { te_pa_r_rp_due_m = 1 }
+		localization_key = FEBRUARY
+	}
+	text = {
+		trigger = { te_pa_r_rp_due_m = 2 }
+		localization_key = MARCH
+	}
+	text = {
+		trigger = { te_pa_r_rp_due_m = 3 }
+		localization_key = APRIL
+	}
+	text = {
+		trigger = { te_pa_r_rp_due_m = 4 }
+		localization_key = te_month_may
+	}
+	text = {
+		trigger = { te_pa_r_rp_due_m = 5 }
+		localization_key = JUNE
+	}
+	text = {
+		trigger = { te_pa_r_rp_due_m = 6 }
+		localization_key = JULY
+	}
+	text = {
+		trigger = { te_pa_r_rp_due_m = 7 }
+		localization_key = AUGUST
+	}
+	text = {
+		trigger = { te_pa_r_rp_due_m = 8 }
+		localization_key = SEPTEMBER
+	}
+	text = {
+		trigger = { te_pa_r_rp_due_m = 9 }
+		localization_key = OCTOBER
+	}
+	text = {
+		trigger = { te_pa_r_rp_due_m = 10 }
+		localization_key = NOVEMBER
+	}
+	text = {
+		trigger = { te_pa_r_rp_due_m = 11 }
+		localization_key = DECEMBER
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The month a row: its organization's pledge falls due (te_pa_r_opl_due_m, January 0).
+te_pa_r_opl_due_month = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_pa_r_opl_due_m = 0 }
+		localization_key = JANUARY
+	}
+	text = {
+		trigger = { te_pa_r_opl_due_m = 1 }
+		localization_key = FEBRUARY
+	}
+	text = {
+		trigger = { te_pa_r_opl_due_m = 2 }
+		localization_key = MARCH
+	}
+	text = {
+		trigger = { te_pa_r_opl_due_m = 3 }
+		localization_key = APRIL
+	}
+	text = {
+		trigger = { te_pa_r_opl_due_m = 4 }
+		localization_key = te_month_may
+	}
+	text = {
+		trigger = { te_pa_r_opl_due_m = 5 }
+		localization_key = JUNE
+	}
+	text = {
+		trigger = { te_pa_r_opl_due_m = 6 }
+		localization_key = JULY
+	}
+	text = {
+		trigger = { te_pa_r_opl_due_m = 7 }
+		localization_key = AUGUST
+	}
+	text = {
+		trigger = { te_pa_r_opl_due_m = 8 }
+		localization_key = SEPTEMBER
+	}
+	text = {
+		trigger = { te_pa_r_opl_due_m = 9 }
+		localization_key = OCTOBER
+	}
+	text = {
+		trigger = { te_pa_r_opl_due_m = 10 }
+		localization_key = NOVEMBER
+	}
+	text = {
+		trigger = { te_pa_r_opl_due_m = 11 }
+		localization_key = DECEMBER
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The month the pledge of the journal entry in slot 1 falls due (te_pa_pje_due_1_m, January 0).
+te_pa_pje_due_1_month = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_pje_due_1_m = 0 }
+		localization_key = JANUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_1_m = 1 }
+		localization_key = FEBRUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_1_m = 2 }
+		localization_key = MARCH
+	}
+	text = {
+		trigger = { te_pa_pje_due_1_m = 3 }
+		localization_key = APRIL
+	}
+	text = {
+		trigger = { te_pa_pje_due_1_m = 4 }
+		localization_key = te_month_may
+	}
+	text = {
+		trigger = { te_pa_pje_due_1_m = 5 }
+		localization_key = JUNE
+	}
+	text = {
+		trigger = { te_pa_pje_due_1_m = 6 }
+		localization_key = JULY
+	}
+	text = {
+		trigger = { te_pa_pje_due_1_m = 7 }
+		localization_key = AUGUST
+	}
+	text = {
+		trigger = { te_pa_pje_due_1_m = 8 }
+		localization_key = SEPTEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_1_m = 9 }
+		localization_key = OCTOBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_1_m = 10 }
+		localization_key = NOVEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_1_m = 11 }
+		localization_key = DECEMBER
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The pledge journal entry in slot 1: its deadline's line, empty while no clock runs.
+te_pa_pje_due_line_1 = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_pa_pje_due_1 >= 1
+			NOT = { var:te_pa_pje_phase_1 ?= 3 }
+		}
+		localization_key = te_pa_pje_due_line_1
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The month the pledge of the journal entry in slot 2 falls due (te_pa_pje_due_2_m, January 0).
+te_pa_pje_due_2_month = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_pje_due_2_m = 0 }
+		localization_key = JANUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_2_m = 1 }
+		localization_key = FEBRUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_2_m = 2 }
+		localization_key = MARCH
+	}
+	text = {
+		trigger = { te_pa_pje_due_2_m = 3 }
+		localization_key = APRIL
+	}
+	text = {
+		trigger = { te_pa_pje_due_2_m = 4 }
+		localization_key = te_month_may
+	}
+	text = {
+		trigger = { te_pa_pje_due_2_m = 5 }
+		localization_key = JUNE
+	}
+	text = {
+		trigger = { te_pa_pje_due_2_m = 6 }
+		localization_key = JULY
+	}
+	text = {
+		trigger = { te_pa_pje_due_2_m = 7 }
+		localization_key = AUGUST
+	}
+	text = {
+		trigger = { te_pa_pje_due_2_m = 8 }
+		localization_key = SEPTEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_2_m = 9 }
+		localization_key = OCTOBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_2_m = 10 }
+		localization_key = NOVEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_2_m = 11 }
+		localization_key = DECEMBER
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The pledge journal entry in slot 2: its deadline's line, empty while no clock runs.
+te_pa_pje_due_line_2 = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_pa_pje_due_2 >= 1
+			NOT = { var:te_pa_pje_phase_2 ?= 3 }
+		}
+		localization_key = te_pa_pje_due_line_2
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The month the pledge of the journal entry in slot 3 falls due (te_pa_pje_due_3_m, January 0).
+te_pa_pje_due_3_month = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_pje_due_3_m = 0 }
+		localization_key = JANUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_3_m = 1 }
+		localization_key = FEBRUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_3_m = 2 }
+		localization_key = MARCH
+	}
+	text = {
+		trigger = { te_pa_pje_due_3_m = 3 }
+		localization_key = APRIL
+	}
+	text = {
+		trigger = { te_pa_pje_due_3_m = 4 }
+		localization_key = te_month_may
+	}
+	text = {
+		trigger = { te_pa_pje_due_3_m = 5 }
+		localization_key = JUNE
+	}
+	text = {
+		trigger = { te_pa_pje_due_3_m = 6 }
+		localization_key = JULY
+	}
+	text = {
+		trigger = { te_pa_pje_due_3_m = 7 }
+		localization_key = AUGUST
+	}
+	text = {
+		trigger = { te_pa_pje_due_3_m = 8 }
+		localization_key = SEPTEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_3_m = 9 }
+		localization_key = OCTOBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_3_m = 10 }
+		localization_key = NOVEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_3_m = 11 }
+		localization_key = DECEMBER
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The pledge journal entry in slot 3: its deadline's line, empty while no clock runs.
+te_pa_pje_due_line_3 = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_pa_pje_due_3 >= 1
+			NOT = { var:te_pa_pje_phase_3 ?= 3 }
+		}
+		localization_key = te_pa_pje_due_line_3
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The month the pledge of the journal entry in slot 4 falls due (te_pa_pje_due_4_m, January 0).
+te_pa_pje_due_4_month = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_pje_due_4_m = 0 }
+		localization_key = JANUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_4_m = 1 }
+		localization_key = FEBRUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_4_m = 2 }
+		localization_key = MARCH
+	}
+	text = {
+		trigger = { te_pa_pje_due_4_m = 3 }
+		localization_key = APRIL
+	}
+	text = {
+		trigger = { te_pa_pje_due_4_m = 4 }
+		localization_key = te_month_may
+	}
+	text = {
+		trigger = { te_pa_pje_due_4_m = 5 }
+		localization_key = JUNE
+	}
+	text = {
+		trigger = { te_pa_pje_due_4_m = 6 }
+		localization_key = JULY
+	}
+	text = {
+		trigger = { te_pa_pje_due_4_m = 7 }
+		localization_key = AUGUST
+	}
+	text = {
+		trigger = { te_pa_pje_due_4_m = 8 }
+		localization_key = SEPTEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_4_m = 9 }
+		localization_key = OCTOBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_4_m = 10 }
+		localization_key = NOVEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_4_m = 11 }
+		localization_key = DECEMBER
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The pledge journal entry in slot 4: its deadline's line, empty while no clock runs.
+te_pa_pje_due_line_4 = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_pa_pje_due_4 >= 1
+			NOT = { var:te_pa_pje_phase_4 ?= 3 }
+		}
+		localization_key = te_pa_pje_due_line_4
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The month the pledge of the journal entry in slot 5 falls due (te_pa_pje_due_5_m, January 0).
+te_pa_pje_due_5_month = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_pje_due_5_m = 0 }
+		localization_key = JANUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_5_m = 1 }
+		localization_key = FEBRUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_5_m = 2 }
+		localization_key = MARCH
+	}
+	text = {
+		trigger = { te_pa_pje_due_5_m = 3 }
+		localization_key = APRIL
+	}
+	text = {
+		trigger = { te_pa_pje_due_5_m = 4 }
+		localization_key = te_month_may
+	}
+	text = {
+		trigger = { te_pa_pje_due_5_m = 5 }
+		localization_key = JUNE
+	}
+	text = {
+		trigger = { te_pa_pje_due_5_m = 6 }
+		localization_key = JULY
+	}
+	text = {
+		trigger = { te_pa_pje_due_5_m = 7 }
+		localization_key = AUGUST
+	}
+	text = {
+		trigger = { te_pa_pje_due_5_m = 8 }
+		localization_key = SEPTEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_5_m = 9 }
+		localization_key = OCTOBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_5_m = 10 }
+		localization_key = NOVEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_5_m = 11 }
+		localization_key = DECEMBER
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The pledge journal entry in slot 5: its deadline's line, empty while no clock runs.
+te_pa_pje_due_line_5 = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_pa_pje_due_5 >= 1
+			NOT = { var:te_pa_pje_phase_5 ?= 3 }
+		}
+		localization_key = te_pa_pje_due_line_5
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The month the pledge of the journal entry in slot 6 falls due (te_pa_pje_due_6_m, January 0).
+te_pa_pje_due_6_month = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_pje_due_6_m = 0 }
+		localization_key = JANUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_6_m = 1 }
+		localization_key = FEBRUARY
+	}
+	text = {
+		trigger = { te_pa_pje_due_6_m = 2 }
+		localization_key = MARCH
+	}
+	text = {
+		trigger = { te_pa_pje_due_6_m = 3 }
+		localization_key = APRIL
+	}
+	text = {
+		trigger = { te_pa_pje_due_6_m = 4 }
+		localization_key = te_month_may
+	}
+	text = {
+		trigger = { te_pa_pje_due_6_m = 5 }
+		localization_key = JUNE
+	}
+	text = {
+		trigger = { te_pa_pje_due_6_m = 6 }
+		localization_key = JULY
+	}
+	text = {
+		trigger = { te_pa_pje_due_6_m = 7 }
+		localization_key = AUGUST
+	}
+	text = {
+		trigger = { te_pa_pje_due_6_m = 8 }
+		localization_key = SEPTEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_6_m = 9 }
+		localization_key = OCTOBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_6_m = 10 }
+		localization_key = NOVEMBER
+	}
+	text = {
+		trigger = { te_pa_pje_due_6_m = 11 }
+		localization_key = DECEMBER
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The pledge journal entry in slot 6: its deadline's line, empty while no clock runs.
+te_pa_pje_due_line_6 = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_pa_pje_due_6 >= 1
+			NOT = { var:te_pa_pje_phase_6 ?= 3 }
+		}
+		localization_key = te_pa_pje_due_line_6
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}

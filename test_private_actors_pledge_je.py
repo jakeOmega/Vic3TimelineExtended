@@ -255,6 +255,53 @@ class EntryTest(unittest.TestCase):
                                              "te_pa_pje_lost"))
 
 
+class DueDateTest(unittest.TestCase):
+    """Every pledge shows the month and year it falls due (Jake, 2026-12-30), read from the pledge itself, so it is right
+    at once after Announce Delay."""
+
+    VALUES = ROOT / "common/script_values/te_pa_pledge_due_values.txt"
+    MONTHS = ("JANUARY", "FEBRUARY", "MARCH", "APRIL", "te_month_may", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER",
+              "NOVEMBER", "DECEMBER")
+
+    def test_each_kind_reads_its_own_deadline(self):
+        src = strip_comments(text(self.VALUES))
+        for name, until in (("te_pa_pl_due_month", "te_pa_pl_until"), ("te_pa_rp_due_month", "te_pa_rp_until"),
+                            ("te_pa_gp_due_month", "te_pa_gp_until"), ("te_pa_org_pl_due_month", "te_pa_org_pl_until")):
+            self.assertIn(f"has_variable = {until} }} value = var:{until} }}", block(src, name))
+        for n in SLOTS:
+            body = re.sub(r"\s+", " ", block(src, f"te_pa_pje_due_{n}"))
+            for kind, due in ((1, "te_pa_pl"), (2, "te_pa_org_pl"), (3, "te_pa_rp"), (4, "te_pa_gp")):
+                self.assertIn(f"limit = {{ var:te_pa_pje_kind_{n} ?= {kind} }} var:te_pa_pje_{n} ?= "
+                              f"{{ add = {due}_due_month }}", body)
+        for value in [f"te_pa_pje_due_{n}" for n in SLOTS] + ["te_pa_r_pl_due", "te_pa_r_rp_due", "te_pa_r_opl_due"]:
+            self.assertIn(f"{value}_m = {{ value = {value} modulo = 12 }}", src)
+            self.assertIn(f"{value}_y = {{ value = {value} subtract = {value}_m divide = 12 }}", src)
+            rows = re.findall(rf"trigger = \{{ {value}_m = (\d+) \}}\s*localization_key = (\w+)",
+                              block(text(CUSTOM), f"{value}_month"))
+            self.assertEqual(rows, [(str(i), key) for i, key in enumerate(self.MONTHS)])
+
+    def test_every_text_with_a_clock_shows_it(self):
+        loc = text(ROOT / "localization/english/te_journal_entries_l_english.yml")
+        misc = text(ROOT / "localization/english/te_miscellaneous_l_english.yml")
+        for n in SLOTS:
+            line = f"[ROOT.GetCountry.GetCustom('te_pa_pje_due_line_{n}')]\""
+            for key in ("firm", "firm_begun", "org", "org_begun", "rights", "protect", "protect_avenge"):
+                got = re.search(rf"(?m)^ je_te_pa_pledge_{n}_{key}:0 (.*)$", loc).group(1)
+                self.assertTrue(got.endswith(line), (n, key))
+            # a pledge waiting on a war or a play has no clock
+            self.assertNotIn("_due_", re.search(rf"(?m)^ je_te_pa_pledge_{n}_protect_wait:0 (.*)$", loc).group(1))
+            self.assertIn(f"NOT = {{ var:te_pa_pje_phase_{n} ?= 3 }}", block(text(CUSTOM), f"te_pa_pje_due_line_{n}"))
+            due = re.search(rf"(?m)^ te_pa_pje_due_line_{n}:0 (.*)$", misc).group(1)
+            self.assertIn(f"GetCustom('te_pa_pje_due_{n}_month')", due)
+            self.assertIn(f"ScriptValue('te_pa_pje_due_{n}_y')|0]", due)
+        for key, due in (("te_pa_row_pledge_law", "pl"), ("te_pa_row_pledge_raise", "pl"),
+                         ("te_pa_row_pledge_lower", "pl"), ("te_pa_det_rights_pledge", "rp"),
+                         ("te_pa_org_pl_page", "opl")):
+            got = re.search(rf"(?m)^ {key}:0 (.*)$", misc).group(1)
+            self.assertIn(f"GetCustom('te_pa_r_{due}_due_month')", got, key)
+            self.assertIn(f"ScriptValue('te_pa_r_{due}_due_y')|0]", got, key)
+
+
 class GeneratedKeysTest(unittest.TestCase):
     def test_every_slot_has_its_names(self):
         custom, loc = text(CUSTOM), text(GEN_LOC)
