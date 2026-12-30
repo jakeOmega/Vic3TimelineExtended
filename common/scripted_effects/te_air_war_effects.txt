@@ -487,7 +487,6 @@ te_aw_refresh_bases = {
 	}
 	set_variable = { name = te_aw_m_aeroplanes value = te_aw_bill_aeroplanes }
 	set_variable = { name = te_aw_m_ammunition value = te_aw_bill_ammunition }
-	set_variable = { name = te_aw_m_radios value = te_aw_bill_radios }
 	set_variable = { name = te_aw_m_oil value = te_aw_bill_oil }
 	set_variable = { name = te_aw_m_hydrogen value = te_aw_bill_hydrogen }
 	set_variable = { name = te_aw_m_microfusion value = te_aw_bill_fusion }
@@ -519,7 +518,12 @@ te_aw_refresh_bases = {
 		b:building_air_base = {
 			te_aw_buy = { GOOD = aeroplanes BILL = aeroplanes }
 			te_aw_buy = { GOOD = ammunition BILL = ammunition }
-			te_aw_buy = { GOOD = radios BILL = radios }
+			te_aw_buy = { GOOD = radios BILL = aeroplanes }
+		}
+		# Propeller crews buy none.
+		if = {
+			limit = { root = { te_aw_tech_target > 0 } }
+			b:building_air_base = { te_aw_buy = { GOOD = electronic_components BILL = aeroplanes } }
 		}
 	}
 }
@@ -2283,7 +2287,6 @@ te_aw_end = {
 	remove_variable = te_aw_apart
 	remove_variable = te_aw_m_aeroplanes
 	remove_variable = te_aw_m_ammunition
-	remove_variable = te_aw_m_radios
 	remove_variable = te_aw_m_oil
 	remove_variable = te_aw_m_hydrogen
 	remove_variable = te_aw_m_microfusion
