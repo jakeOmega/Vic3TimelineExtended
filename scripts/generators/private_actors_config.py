@@ -386,6 +386,8 @@ ORG_RECORD_A2B: tuple = (
     "te_pa_putoff_org_recog", "te_pa_putoff_org_terms",
     # the law pledge extended once by its journal entry (te_pa_pledge_je_effects.txt; its keeping pays half)
     "te_pa_org_pl_ext",
+    # the law in force in the pledged law's group when the pledge was given, a law type (te_pa_gen_od_from)
+    "te_pa_org_pl_from",
     "te_pa_org_talks_round", "te_pa_org_talks_a1", "te_pa_org_talks_a2", "te_pa_org_talks_a3",
     "te_pa_org_talks_d1", "te_pa_org_talks_d2", "te_pa_org_talks_pen",
     # its secret campaign money at risk, pounds (§ 21.7; te_pa_org_cm_secret_add, faded at its quarter), and the

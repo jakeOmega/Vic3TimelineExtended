@@ -65928,8 +65928,8 @@
   "de": "Investitionsrechte"
  },
  "te_pa_pje_reason_law": {
-  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
-  "de": "Wir haben die Petition eines der privaten Akteure des Landes aufgegriffen und ihm eine [concept_te_pa_pledge] gegeben, das verlangte Gesetz zu verabschieden. Die Einhaltung der Zusage verschafft uns seine Gunst. Ein Bruch der Zusage gilt als Ablehnung der Petition."
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition. Another law it likes at least as much, brought in since, also keeps the pledge.",
+  "de": "Wir haben die Petition eines der privaten Akteure des Landes aufgegriffen und ihm eine [concept_te_pa_pledge] gegeben, das verlangte Gesetz zu verabschieden. Die Einhaltung der Zusage verschafft uns seine Gunst. Ein Bruch der Zusage gilt als Ablehnung der Petition. Auch ein anderes, seither eingeführtes Gesetz, das ihm mindestens ebenso gut gefällt, hält die Zusage."
  },
  "te_pa_pje_reason_protect": {
   "en": "We took up a petition from one of our companies and made a [concept_te_pa_pledge] to protect its concession abroad. A $corporate_concessions$ treaty that names the company keeps the concession from being expelled or driven out. Keeping the pledge earns the company's Favor. Breaking it lowers our prestige and every company's Connections.",
@@ -79862,5 +79862,13 @@
  "te_pa_pje_due_line_6": {
   "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
   "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!"
+ },
+ "te_pa_ledger_verb_52_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
+  "de": "wertet die Zusage der Regierung zu [ScriptContainer.GetCustom('te_pa_ledger_law')] als gehalten: Das nun geltende Gesetz gefällt mindestens ebenso gut"
+ },
+ "te_pa_ledger_verb_390_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
+  "de": "wertet die Zusage der Regierung zu [ScriptContainer.GetCustom('te_pa_od_law_c')] als gehalten: Das nun geltende Gesetz gefällt mindestens ebenso gut"
  }
 }

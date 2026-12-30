@@ -339,6 +339,13 @@ te_pa_fv_law_settled = {
 						var:te_pa_pl_law <= te_pa_fv_side_done
 					}
 				}
+				# nor a firm whose pledge the law keeps in the pledged one's place
+				NOT = {
+					AND = {
+						var:te_pa_pl_kind ?= 1
+						te_pa_law_pledge_kept_other = { AS_GOOD = te_pa_pl_firm_as_good FROM = te_pa_pl_from }
+					}
+				}
 			}
 			set_variable = { name = te_pa_fv_g value = scope:te_pa_side_home.var:te_pa_fv_lg }
 			if = {
@@ -419,16 +426,13 @@ te_pa_fv_law_settled = {
 # ---------------------------------------------------------------------------
 
 # Company scope (scope:te_pa_home, the pledge's staging te_pa_tf_* set; te_pa_pledge_law_monthly and
-# te_pa_pledge_tariff_monthly, just before te_pa_pledge_drop). A law pledge is kept when its law is in force (an
-# enactment that failed keeps the pledge, which asked only that it begin, but pays nothing); a tariff pledge at its five
+# te_pa_pledge_tariff_monthly, just before te_pa_pledge_drop). A law pledge is kept when its law, or one the firm
+# likes at least as much, is in force (te_pa_law_pledge_kept); a tariff pledge at its five
 # years held. It pays the recorded points, its law's group or its good's slot stamped so nothing pays again for it
 # unasked within the span.
 te_pa_fv_pledge_kept = {
 	if = {
-		limit = {
-			var:te_pa_pl_kind ?= 1
-			scope:te_pa_home = { te_pa_gen_law_n_in_force = { VAR = te_pa_tf_law } }
-		}
+		limit = { var:te_pa_pl_kind ?= 1 }
 		scope:te_pa_home = {
 			set_variable = { name = te_pa_fv_law value = var:te_pa_tf_law }
 			set_variable = { name = te_pa_fv_lg value = te_pa_gen_fv_law_group }

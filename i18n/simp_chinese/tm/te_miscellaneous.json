@@ -65528,8 +65528,8 @@
   "zh": "投资权"
  },
  "te_pa_pje_reason_law": {
-  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
-  "zh": "我们受理了该国一个民间势力的请愿，并作出[concept_te_pa_pledge]，要制定它所要求的法律。兑现承诺可赢得其好感。违背承诺则视为拒绝了请愿。"
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition. Another law it likes at least as much, brought in since, also keeps the pledge.",
+  "zh": "我们受理了该国一个民间势力的请愿，并作出[concept_te_pa_pledge]，要制定它所要求的法律。兑现承诺可赢得其好感。违背承诺则视为拒绝了请愿。此后施行的另一项法律，若其好感不亚于所承诺的法律，同样可履行承诺。"
  },
  "te_pa_pje_reason_protect": {
   "en": "We took up a petition from one of our companies and made a [concept_te_pa_pledge] to protect its concession abroad. A $corporate_concessions$ treaty that names the company keeps the concession from being expelled or driven out. Keeping the pledge earns the company's Favor. Breaking it lowers our prestige and every company's Connections.",
@@ -79418,5 +79418,13 @@
  "te_pa_pje_due_line_6": {
   "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
   "zh": "\\n\\n截止日期：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_6_month')]#!"
+ },
+ "te_pa_ledger_verb_52_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
+  "zh": "认为政府关于[ScriptContainer.GetCustom('te_pa_ledger_law')]的承诺已经履行：对现行法律的好感不亚于所承诺的法律"
+ },
+ "te_pa_ledger_verb_390_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
+  "zh": "认为政府关于[ScriptContainer.GetCustom('te_pa_od_law_c')]的承诺已经履行：对现行法律的好感不亚于所承诺的法律"
  }
 }

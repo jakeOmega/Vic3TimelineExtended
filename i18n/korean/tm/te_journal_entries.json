@@ -11363,6 +11363,10 @@
   "en": "We kept our pledge.",
   "ko": "우리는 공약을 지켰습니다."
  },
+ "je_te_pa_pledge_moot_conclusion_desc": {
+  "en": "The petitioner likes the law in force no less than the one we pledged. The pledge ends, and nothing is owed.",
+  "ko": "청원자는 현행법을 우리가 공약한 법 못지않게 좋아합니다. 공약은 끝나고 더 이상의 의무는 없습니다."
+ },
  "je_te_political_violence": {
   "en": "Political Violence",
   "ko": "정치 폭력"
