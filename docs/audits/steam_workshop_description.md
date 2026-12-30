@@ -2,7 +2,8 @@
 
 The description for the Workshop, ready for 1.9.0 (updated 2026-12-29): Korean in the languages line, thirty formable countries (ten at 1.8.0), the migration laws, and lines for luminaries and world events and the interface themes, and for the strategic air war and for Rebellions with Proxy Warfare and International Organizations, which that release switches on. The lines for the legislature, political violence and the AI race are out again (2026-12-25), since those systems are switched off for that release (`docs/systems/switched_off.md`). Don't paste it before that release is uploaded: 1.8.0 lacks most of this. The seven links point at the 1.9.0 tag, so they show nothing before it is pushed. The 1.8.0 text is in git history at that tag. Its text is 1.3.2's (2026-11-14, rewritten around six images) with Victoria 3 1.15.3 in its first line, the Map Room's 119 maps (106 at 1.8.0, and since then Refugees, the six skills, Elections, Leading Parties, Bomber Range, Rebellions, Garrisons and Resistance; Political Violence and Organizations are switched off; 97 at 1.7.0, when the seven that show only with Private Actors on were left out because the rule was off by default; 1.8.0 turns it on and adds two more, Leading Firms and Locals by Stage; counted from `te_journal_map_picks_generated.txt`, 105 picks at 1.7.0 against 93 at 1.6.0), a line under "More ways to shape your country" for Private Actors (a game rule since 1.5.0, off by default and marked experimental until 1.8.0 turned it on and dropped the label; at 1.6.0 its second sentence names the radical and national movements' organizations beside the Union, and at 1.7.0 a third names regional blocs and criminal networks), Simplified Chinese (1.7.0) and Japanese (1.8.0) in the languages line and the seven links at the 1.8.0 tag. What changed from 1.3.1's text is at the end, and that text is in git history at the 1.3.1 tag. Paste the contents of the fenced block below into the Steam Workshop description field. Steam Workshop renders BBCode, not Markdown.
 
-- **Length.** Steam caps a description at 8,000 characters. This one is 6,248 characters, so about 1,750 are free. Measure after an edit: `python3 -c "import sys;t=open(sys.argv[1],encoding='utf-8').read().strip();print(len(t),len(t.encode()),len(t)+t.count(chr(10)))" <file>`.
+- **Length.** Steam caps a description at 8,000 characters. This one is 6,799 characters, so about 1,200 are free. Measure after an edit: `python3 -c "import sys;t=open(sys.argv[1],encoding='utf-8').read().strip();print(len(t),len(t.encode()),len(t)+t.count(chr(10)))" <file>`.
+- **Links to the two start mods** (added 2026-12-30, after the release, on the owner's word). Their own pages are in `companions/late_start_1946/docs/` and `companions/modern_start_2026/docs/`. A link shows other people nothing while its page is private, so paste after both are public.
 - **Player guide link and image links.** Point all seven at the release's tag (`/tree/<version>/docs/player_guide/README.md` and `raw.githubusercontent.com/.../<version>/docs/workshop/<image>.jpg`), not `main`, so they show the guide and the images that shipped. They resolve only once the tag is pushed, so tag before pasting. See `docs/guides/release_checklist.md`.
 
 ## Images in the description
@@ -60,13 +61,21 @@ Nineteen systems run alongside the base game. In the economy: banking and moneta
 
 [img]https://raw.githubusercontent.com/jakeOmega/Vic3TimelineExtended/1.9.0/docs/workshop/desc_eras.jpg[/img]
 
+[h1]Start in 1946 or 2026[/h1]
+
+Two companion mods, both early alphas, open a new campaign at a later date. Load one of them after this mod.
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3866692071]1946 Start (Alpha)[/url] — the world a few months after the Second World War, with about 400 events for the decade that follows.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3866695317]2026 Start (Alpha)[/url] — 202 countries as they stood on January 1, 2026.
+[/list]
+
 [h1]Laws and politics[/h1]
 
 Legislate minority rights, inheritance, privacy, internet governance, genetic modification, automation, frontier AI, the rules of war, and universal basic income, or entrench two parties with first past the post. Sixteen new ministries run from science and the environment to intelligence and urban planning. New ideologies include environmentalists, anti-colonialists, transhumanists, and corpocrats, alongside Green, Populist, and Technocratic parties.
 
 [h1]Compatibility[/h1]
 
-The mod changes vanilla ideologies, production methods, state-region data, and several interface panels, so mods editing the same content may conflict. Load this mod [b]last[/b]. Major systems can be switched off at game setup, but the baseline technologies, laws, and buildings remain.
+The mod changes vanilla ideologies, production methods, state-region data, and several interface panels, so mods editing the same content may conflict. Load this mod [b]last[/b], with only a start mod after it. Major systems can be switched off at game setup, but the baseline technologies, laws, and buildings remain.
 
 With [b]Kuromi's AI[/b], AI countries subsidize railways, ports and power plants by that mod's rules, not this one's.
 

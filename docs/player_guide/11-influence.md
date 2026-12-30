@@ -13,11 +13,12 @@ Hegemony and Covert Warfare, and both are on by default.
 The game scores every country's cultural pull from the first day of the
 campaign, but the Cultural Hegemony journal entry and everything it does wait
 until some country in the world has researched Mass Media (an era 6 society
-technology) and you have Romanticism. With the game rule set to *Early
-Unlock*, the Electric Telegraph (era 3) takes Mass Media's place. Until then
-the scores run in the background and have no effect. The entry never completes. Before it opens, the
-entry shows only your tier and cultural share; after that, its panels show the
-rest (see [The Cultural Hegemony panels](#the-cultural-hegemony-panels)).
+technology) and you have Romanticism. With the game rule set to *Early Unlock*,
+the Electric Telegraph (era 3) takes Mass Media's place. Until then the scores
+run in the background and have no effect. The entry never completes. Before it
+opens, the entry shows only your tier and cultural share; after that, its panels
+show the rest (see [The Cultural Hegemony
+panels](#the-cultural-hegemony-panels)).
 
 ### The Cultural Hegemony panels
 
@@ -36,31 +37,35 @@ The overview at the top is always shown. Its first row is icons with a word
 beneath: your influence tier (a gray sprig for Negligible, then a lyre that
 gains a laurel wreath and turns bronze, silver and gold up to Hegemon), your
 World Rank, the leading power's political model in its pie color, and a red
-Benchmark icon while you carry the Foreign Cultural Benchmark. Below them are a
-pie of your cultural share (amber for yours, gray for the rest of the world),
-with an arrow for the change since last month, and the flags of the three
-Leading Powers, the leader first. Hover a flag for the country and click it to
-open the country. Hover the other icons for the detail: the tier's full name
-and the share the next tier starts at, the model's share of world culture and
-its push abroad, the benchmark's strength. Last comes Programs, with the
-Ministry of Culture's icon: how many of the four programs are running and your
-funding level against its cap, or No Ministry in red while you lack the law.
-Hover it for each program and the funding cost. Beside it, Hegemony Bonus shows
-whether you carry the Cultural Hegemony modifier and its strength, which is your
-share at the last monthly update; hover it for each of the modifier's effects at
-that strength (see [What cultural dominance gives](#what-cultural-dominance-gives)).
+Benchmark icon while you carry the Foreign Cultural Benchmark.
 
-The sections below all start open:
+Below them are a pie of your cultural share (amber for yours, gray for the rest
+of the world), with an arrow for the change since last month, and the flags of
+the three Leading Powers, the leader first. Hover a flag for the country and
+click it to open the country. Hover the other icons for the detail: the tier's
+full name and the share the next tier starts at, the model's share of world
+culture and its push abroad, the benchmark's strength.
 
-| Section | Starts | Shows |
-|---|---|---|
-| Top Cultural Powers | Open | A table of the ten largest cultural shares at the last recount: rank, flag, country, share, its change since that country's own share at the recount before (with an arrow up or down), and its political model as a colored swatch (hover it for the model). An arrow marks your row; hover a row for that country's pull components. When you are outside the top ten, Our Rank below the table gives your place. |
-| Where Our Pull Comes From | Open | A bar for each component of your pull, with zero in the middle: gains fill to the right in green, penalties to the left in red, each against that component's usual range. Hover a row for the working behind the number and the bar's range. Cultural Pull from Art sits under Art when it is not zero, the Pull Multiplier closes the components, and Raw Score stands under the rule. |
-| Specialties | Open | Six slot tiles: each specialty you chose with what it wins, a Choose tile for each free slot, and a dimmed tile with the technology each locked slot waits for. Click a tile to choose. Under them, World Specialties (see [Specialties](#specialties)). |
-| Soft Power | Open | Your Soft Power stock, your Cultural Institutes abroad, the acts running and the acts on yourself (see [Soft Power](#soft-power)). |
-| Cultural Programs | Open | Program Funding with its − and + buttons (hover the level for where its cap comes from), then a row for each program with Running or Idle and its button (International Cultural Outreach's row reads International Outreach). Hover a program's name for what it gives while it runs, and a button for what is missing and what it would do. While you lack Ministry of Culture Established, a line above the rows says so. |
-| World Events | Open | The World's Fair, the Olympic Games, the World Cup and the World Prize in brief, and the button that opens the World Events window (see [World Events](#world-events)). |
-| Political Models | Open | The pie of the world's political models with its legend by short name and each model's share; hover a model for its full name and the laws that put a country in it. Under it, each model's share of world cultural influence, stacked to 100% in one bar per year, over 5, 20 or 100 years; hover a bar for its date and all fifteen model shares. Every country sees the same history. Existing saves begin collecting at the next cultural recount; up to 100 annual snapshots are kept. |
+Last comes Programs, with the Ministry of Culture's icon: how many of the four
+programs are running and your funding level against its cap, or No Ministry in
+red while you lack the law. Hover it for each program and the funding cost.
+
+Beside it, Hegemony Bonus shows whether you carry the Cultural Hegemony modifier
+and its strength, which is your share at the last monthly update; hover it for
+each of the modifier's effects at that strength (see [What cultural dominance
+gives](#what-cultural-dominance-gives)).
+
+Below it are these sections, all open at the start:
+
+| Section | Shows |
+|---|---|
+| Top Cultural Powers | A table of the ten largest cultural shares at the last recount: rank, flag, country, share, its change since that country's own share at the recount before (with an arrow up or down), and its political model as a colored swatch (hover it for the model). An arrow marks your row; hover a row for that country's pull components. When you are outside the top ten, Our Rank below the table gives your place. |
+| Where Our Pull Comes From | A bar for each component of your pull, with zero in the middle: gains fill to the right in green, penalties to the left in red, each against that component's usual range. Hover a row for the working behind the number and the bar's range. Cultural Pull from Art sits under Art when it is not zero, the Pull Multiplier closes the components, and Raw Score stands under the rule. |
+| Specialties | Six slot tiles: each specialty you chose with what it wins, a Choose tile for each free slot, and a dimmed tile with the technology each locked slot waits for. Click a tile to choose. Under them, World Specialties (see [Specialties](#specialties)). |
+| Soft Power | Your Soft Power stock, your Cultural Institutes abroad, the acts running and the acts on yourself (see [Soft Power](#soft-power)). |
+| Cultural Programs | Program Funding with its − and + buttons (hover the level for where its cap comes from), then a row for each program with Running or Idle and its button (International Cultural Outreach's row reads International Outreach). Hover a program's name for what it gives while it runs, and a button for what is missing and what it would do. While you lack Ministry of Culture Established, a line above the rows says so. |
+| World Events | The World's Fair, the Olympic Games, the World Cup and the World Prize in brief, and the button that opens the World Events window (see [World Events](#world-events)). |
+| Political Models | The pie of the world's political models with its legend by short name and each model's share; hover a model for its full name and the laws that put a country in it. Under it, each model's share of world cultural influence, stacked to 100% in one bar per year, over 5, 20 or 100 years; hover a bar for its date and every model's share. Every country sees the same history, up to 100 years of it. |
 
 In the Timeline Extended window's Full Screen the sections stand in three
 columns: where you stand (the overview, Top Cultural Powers and Where Our Pull
@@ -68,9 +73,10 @@ Comes From) at the left, what you choose (Specialties, Soft Power and Cultural
 Programs) in the middle, and the world stage (World Events and Political
 Models) at the right.
 
-The "?" at the right of the tab's header, and at the top of the journal entry, opens the Help page, How Cultural Hegemony Works. It explains cultural
-share and tiers, the programs, where pull comes from, the top cultural powers,
-political models and the Foreign Cultural Benchmark.
+The "?" at the right of the tab's header, and at the top of the journal entry,
+opens the Help page, How Cultural Hegemony Works. It explains cultural share and
+tiers, the programs, where pull comes from, the top cultural powers, political
+models and the Foreign Cultural Benchmark.
 
 ### Cultural share and influence tiers
 
@@ -113,10 +119,13 @@ The multiplier comes from your rank (great power +25%, major power +10%), laws
 (free trade, open borders and inclusive citizenship raise it; isolationist,
 exclusionary and repressive laws lower it), technologies such as Romanticism,
 Realism, Film and Television, the Ministry of Culture institution, programs and
-events. Your **Audience** adds to it: the share of the world's people, outside
-your country, who live in countries whose primary culture shares your language.
-The bonus reaches +25% when they are a tenth of the world; a country that shares
-only your language group counts a third as much. It is counted at each recount. Wonders, megaprojects and grand monuments are described in [The extended
+events.
+
+Your **Audience** adds to it: the share of the world's people, outside your
+country, who live in countries whose primary culture shares your language. The
+bonus reaches +25% when they are a tenth of the world; a country that shares
+only your language group counts a third as much. It is counted at each recount.
+Wonders, megaprojects and grand monuments are described in [The extended
 timeline](02-timeline.md).
 
 ### What cultural dominance gives
@@ -126,7 +135,7 @@ grows in step with your share:
 
 | Effect | At 10% share | At 25% share |
 |---|---|---|
-| Mass migration attraction | +2.5% | +6% |
+| Mass migration attraction | +2.5% | +6.25% |
 | Tourism output | +5% | +12.5% |
 | Loyalists from high legitimacy | +10% | +25% |
 | Power bloc leverage generation | +5% | +12.5% |
@@ -143,16 +152,21 @@ power**. Of the five leading cultural powers that hold a larger share than you,
 it is the one whose share times its **Reach** into your country is largest, as
 of the last recount. That is usually the hegemon, but a smaller power that
 shares your language can be the benchmark across its own sphere while another
-country leads the world. When your share trails your benchmark power's by more
-than about three points you carry the Foreign Cultural Benchmark modifier: your
-people measure their government against that power's, and legitimacy falls. The
-penalty grows with the gap and with that power's Reach. Reach starts at ×0.6
-and rises with the ties between you: +0.5 for a shared language (+0.2 for a
-shared language group only), +0.1 each for a shared heritage and for following
-its state religion, +0.15 in the same power bloc and +0.25 as its subject. Your
-own Cultural Protectionism takes 0.3 off. With your benchmark power at 30% and
-you at 5%, the benchmark costs about 2 legitimacy with no ties and about 4 with
-a shared language. The hegemon never carries it.
+country leads the world.
+
+When your share trails your benchmark power's by more than about three points
+you carry the Foreign Cultural Benchmark modifier: your people measure their
+government against that power's, and legitimacy falls. The penalty grows with
+the gap and with that power's Reach.
+
+Reach starts at ×0.6 and rises with the ties between you: +0.5 for a shared
+language (+0.2 for a shared language group only), +0.1 each for a shared
+heritage and for following its state religion, +0.15 in the same power bloc and
++0.25 as its subject. A Cultural Institute of that power in your country adds
+0.4 and its Scholarships 0.1, and your own Cultural Protectionism takes 0.3 off.
+With your benchmark power at 30% and you at 5%, the benchmark costs about 2
+legitimacy with no ties and about 4 with a shared language. The hegemon never
+carries it.
 
 The hegemon's language also becomes the world's **Lingua Franca**. It gains a
 point each year while the leading power speaks it, up to 30, and each point
@@ -164,65 +178,60 @@ with its strength and its pace, and the Spread the Language act changes that
 pace. Hover the Benchmark icon for your benchmark power, its share and its
 Reach into your country.
 
-Tier V of the Education
-power bloc principle shrinks the penalty, and so does being a party to the UN
-Convention on Cultural Diversity: a quarter off at Contested, half at
-Established, three quarters at Strong and all of it at Supranational. A
-hegemon that ratifies the convention projects 10% less cultural pull, scaled
-the same way (see [UN conventions and
-agencies](10-united-nations.md#un-conventions-and-agencies)). While you carry it, the overview shows
-a red Benchmark icon; hover it for the current strength. Under the Demographics
-rule's Full setting the same gap also pulls the family size your people want a
-little toward the hegemon's (see [Reading the
-figures](08-states.md#reading-the-figures)).
+Tier V of the Education power bloc principle shrinks the penalty, and so does
+being a party to the UN Convention on Cultural Diversity: a quarter off at
+Contested, half at Established, three quarters at Strong and all of it at
+Supranational. A hegemon that ratifies the convention projects 10% less cultural
+pull, scaled the same way (see [UN conventions and
+agencies](10-united-nations.md#un-conventions-and-agencies)).
+
+While you carry the benchmark, the overview shows a red Benchmark icon; hover it
+for the current strength. Under the Demographics rule's Full setting the same
+gap also pulls the family size your people want a little toward the hegemon's
+(see [Reading the figures](08-states.md#reading-the-figures)).
 
 ### Political models of the world
 
 At each recount the game sorts every country into one of sixteen political
 models by its laws, from Liberal / Progressive Democratic and Constitutional
 Monarchist to Communist / Vanguardist, Technocratic, Developmentalist Junta and
-Mixed / Other. Some tests also ask who runs the government, meaning the
-strongest interest group in it. A Command Economy under a Single-Party State is
-Communist only when that group is Communist or Vanguardist, and any other
-left-wing lead makes it Socialist. Cultural Citizenship, a common starting
-law, makes a Single-Party State Fascist unless that group is left-wing, and
-makes Autocracy Fascist only when that group is Fascist or Ethno-Nationalist.
-Ancestral Citizenship makes a country Fascist under Autocracy or a Single-Party
-State, or when that group is Fascist or Ethno-Nationalist, and not otherwise.
-A left-wing planned economy that keeps Cultural Citizenship is still Communist or
-Socialist, and a monarch who takes absolute power over it is Absolutist
-Monarchist.
-The pie chart shows each model's share of world culture, weighted
+Mixed / Other. The pie chart shows each model's share of world culture, weighted
 by the cultural pull of the countries running it rather than by their number.
-Some countries' versions have a name of their own, such as the Westminster Model
-for an English-speaking constitutional monarchy. The name has no effect.
-Hover a model in the legend for what qualifies. The tests run in a fixed
-order and a country counts as the first model it fits, so a Council Republic
-under Anarchy is Anarchist, not Communist, a monarchy with
-Universal Suffrage is Constitutional Monarchist, not Liberal, and a Single-Party
-State with Ancestral Citizenship and a Command Economy is Fascist, not Communist.
-A monarchy or a republic under Technocracy is Technocratic, but a Council
-Republic, a Corporate State, a Theocracy or a country under Neocameralism is
-not: a Theocracy stays Theocratic, for example.
-A country under Neocameralism is Corpocratic: its state belongs to its
-shareholders. So is a Presidential or Parliamentary Republic with Proprietary
-Citizenship and either Oligarchy or Wealth Voting.
-A Council Republic that holds elections and has no Command Economy is Socialist
-rather than Communist. A republic under Autocracy or a Single-Party State is
-Reactionary / Authoritarian, not Republican, unless its army and police laws make
-it a junta.
+Hover a model in the legend for what qualifies. Some countries' versions have a
+name of their own, such as the Westminster Model for an English-speaking
+constitutional monarchy; the name has no effect.
+
+The tests run in a fixed order and a country counts as the first model it fits.
+So a Council Republic under Anarchy is Anarchist, not Communist; a monarchy with
+Universal Suffrage is Constitutional Monarchist, not Liberal; and a Single-Party
+State with Ancestral Citizenship and a Command Economy is Fascist, not
+Communist.
+
+Some tests also ask who runs the government, meaning the strongest interest
+group in it. The cases that are easy to get wrong are these:
+
+| Model | What decides it |
+|---|---|
+| Communist | A Council Republic, unless it holds elections without a Command Economy, which makes it Socialist. Also a Command Economy under a Single-Party State led by a Communist or Vanguardist group; any other left-wing lead makes it Socialist. |
+| Fascist | Cultural Citizenship, a common starting law, under a Single-Party State unless the left leads it, or under Autocracy only when a Fascist or Ethno-Nationalist group leads. Ancestral Citizenship under Autocracy, a Single-Party State or such a group. |
+| Absolutist Monarchist | A monarchy under Autocracy that isn't Fascist, even one that keeps Cultural Citizenship. |
+| Technocratic | A monarchy or a republic under Technocracy or Algorithmic Governance. A Council Republic, a Corporate State, a Theocracy or a country under Neocameralism keeps its own model. |
+| Corpocratic | Neocameralism, or a Presidential or Parliamentary Republic with Proprietary Citizenship and either Oligarchy or Wealth Voting. |
+| Reactionary / Authoritarian | A republic under Autocracy or a Single-Party State, unless its army and police laws make it a junta. |
 
 The hegemon's model pushes on every country that carries the Foreign Cultural
-Benchmark with the hegemon as its benchmark power (a country measured against
-another power gets a modest, steady push from that power's model instead): the matching political movement there (a liberal movement under a
-liberal hegemon, for example, or a related one if it is absent) grows more
-active and attracts more pops. The push is zero while the model holds less than
-15% of world culture and grows with its share after that; hover the model in
-the overview for its strength. A hegemon with feminist, civil-rights,
-environmental, abolitionist, labor or land-reform laws also feeds those
-movements abroad, and one at peace without Mass Conscription feeds anti-war
-movements. Movements are covered in [Government, laws and
-characters](06-politics.md).
+Benchmark with the hegemon as its benchmark power. The matching political
+movement there (a liberal movement under a liberal hegemon, for example, or a
+related one if it is absent) grows more active and attracts more pops. A country
+measured against another power gets a modest, steady push from that power's
+model instead.
+
+The push is zero while the model holds less than 15% of world culture and grows
+with its share after that; hover the model in the overview for its strength. A
+hegemon with feminist, civil-rights, environmental, abolitionist, labor or
+land-reform laws also feeds those movements abroad, and one at peace without
+Mass Conscription feeds anti-war movements. Movements are covered in
+[Government, laws and characters](06-politics.md).
 
 The Technocratic model has a movement of its own, the Technocratic Movement.
 It is less likely to form than most movements while the model holds little of
@@ -254,13 +263,12 @@ each other: while one runs, the other's button is grayed out.
 
 ### Specialties
 
-You choose what your country is known for, from eighteen fields. The
-Specialties section shows your six slots as tiles. Every country has one slot,
-and Film, Mass Media, Television,
-Wireless Internet and Social Media each open one more; a slot still locked
-shows its technology's icon, dimmed. While an open slot is empty, a green Empty
-Specialty Slot alert shows at the top of the screen, and a click on it opens the
-list to choose from.
+You choose what your country is known for, from eighteen fields. The Specialties
+section shows your six slots as tiles. Every country has one slot, and Film,
+Mass Media, Television, Wireless Internet and Social Media each open one more; a
+slot still locked shows its technology's icon, dimmed. While an open slot is
+empty, a green Empty Specialty Slot alert shows at the top of the screen, and a
+click on it opens the list to choose from.
 
 Each specialty has one world **Prize** of raw cultural pull, worth 3% of the
 world's raw pull before specialties. The countries that chose the specialty
@@ -369,33 +377,35 @@ Eastern Thrace (Orthodox), Gonder (Oriental Orthodox), Hedjaz (Sunni), Baghdad
 
 A small country can declare one chosen specialty its **Signature**. Every other
 specialty leaves its slot, and the Signature's scale counts as at least 5% of
-the world's while your cultural share is under 2%, fading to nothing at 10%.
-It travels on the leading power's channels: its cut is halved where the leader
-has no Reach into your country, the Foreign Cultural Benchmark lands 25%
-harder, and it cannot run beside Cultural Protectionism. Declare it under the
-Choose a Specialty table, which says what your specialties win now; each
-Declare button's tooltip says what the Signature would win, and it reads
-Declare Anyway when that is less. The Signature's tile turns gold, and the
+the world's while your cultural share is under 2%, fading to nothing at 10%. It
+travels on the leading power's channels: its cut is halved where the leader has
+no Reach into your country, the Foreign Cultural Benchmark lands 25% harder, and
+it cannot run beside Cultural Protectionism.
+
+Declare it under the Choose a Specialty table, which says what your specialties
+win now; each Declare button's tooltip says what the Signature would win, and it
+reads Declare Anyway when that is less. The Signature's tile turns gold, and the
 other slots read Held until you end it with its ×.
 
 ### Soft Power
 
 You also earn **Soft Power**, a stock shown in the Soft Power section of the
-panel. Each month it grows by 2 plus your
-cultural share in points, so a country with 10% of world culture earns 12.
-Art, Tourism and Digital Culture each add up to 1 while chosen as a
-specialty, by their Fit. A Signature doubles
-the income, and infamy above 25 halves it. Without the Ministry of Culture you
-earn half as much. The stock holds three years of income at the full rate, with
-or without the Ministry, and at least 100. A full stock earns nothing, so spend it:
-a yellow Soft Power Full alert shows at the top of the screen once the stock has
-no room for another month's income, and a click on it opens this section.
+panel. Each month it grows by 2 plus your cultural share in points, so a country
+with 10% of world culture earns 12. Art, Tourism and Digital Culture each add up
+to 1 while chosen as a specialty, by their Fit. A Signature doubles the income,
+and infamy above 25 halves it. Without the Ministry of Culture you earn half as
+much.
 
-Soft Power pays for acts. Each lasts five years, and you can run one of each
-at a time; the section shows the months left before you can begin it again. Acts aimed at a country are launched from that country's
-diplomatic actions; their cost is the base below divided by your Reach into
-the target (a shared language makes them much cheaper), and 25% less where
-you have a Cultural Institute.
+The stock holds three years of income at the full rate, with or without the
+Ministry, and at least 100. A full stock earns nothing, so spend it: a yellow
+Soft Power Full alert shows at the top of the screen once the stock has no room
+for another month's income, and a click on it opens this section.
+
+Soft Power pays for acts. Each lasts five years, and you can run one of each at
+a time; the section shows the months left before you can begin it again. Acts
+aimed at a country are launched from that country's diplomatic actions; their
+cost is the base below divided by your Reach into the target (a shared language
+makes them much cheaper), and 25% less where you have a Cultural Institute.
 
 | Act | On | Base cost | Effect |
 |---|---|---|---|
@@ -419,49 +429,58 @@ you have a Cultural Institute.
 A **World Campaign** is as strong as your share of world culture, and campaigns
 add up: every country's counts, and the opposite cause subtracts. Against
 colonialism or for the empires, each 10 points of cultural share moves the
-monthly stability of every [colonial empire](12-decolonization.md#what-moves-colonial-stability)
-by 0.2, at most 0.75. On the bomb, each 10 points moves the target of the
-[nuclear taboo](14-nuclear.md#what-moves-the-nuclear-taboo) by 3, at most 10.
-You can serve one cause at a time, and the Soft Power section shows what all
-the campaigns together do now.
+monthly stability of every [colonial
+empire](12-decolonization.md#what-moves-colonial-stability) by 0.2, at most
+0.75. On the bomb, each 10 points moves the target of the [nuclear
+taboo](14-nuclear.md#what-moves-the-nuclear-taboo) by 3, at most 10. You can
+serve one cause at a time, and the Soft Power section shows what all the
+campaigns together do now.
 
-A **Cultural Institute** is opened in another country and stands until you
-close it. Yours may carry a writer's name from your language, such as the Goethe
+A **Cultural Institute** is opened in another country and stands until you close
+it. Yours may carry a writer's name from your language, such as the Goethe
 Institute. Each takes 50 influence while it stands, adds 3% to your Pull
-Multiplier, slowly improves relations with the host, and raises your Reach
-into it by 0.4. In your own direct subject, it also lowers liberty desire by
-0.05 a week. Only a country with the Ministry of Culture can have them. Two
-have no upkeep, and one more at each of levels 3 and 5 of the Ministry's
+Multiplier, slowly improves relations with the host, and raises your Reach into
+it by 0.4. In your own direct subject, it also lowers liberty desire by 0.05 a
+week. Only a country with the Ministry of Culture can have them.
+
+Two have no upkeep, and one more at each of levels 3 and 5 of the Ministry's
 institution. You can open more, but each one past those makes every institute
 cost 0.5 more Soft Power a month: with three free, four institutes cost 2 a
-month in all, five cost 5 and six cost 9. Upkeep can take your
-stock below zero. The debt brings a penalty that grows until you owe a year's
-income before upkeep, where infamy gained is doubled, infamy decays at half
-speed and relations improve at half speed. If the debt still grows there, your
-newest institute closes each month. A yellow Soft Power Falling alert shows
-while upkeep is more than you earn, and a red Soft Power in Debt alert once you
-owe. The host must not be at war with you, have
-poor relations with you, or be running Cultural Protectionism; an institute
-closes if you go to war with the host, it enacts Cultural Protectionism, or you
-repeal the Ministry. Institutes replace the old Cultural
-Institutes program.
+month in all, five cost 5 and six cost 9.
+
+Upkeep can take your stock below zero. The debt brings a penalty that grows
+until you owe a year's income before upkeep, where infamy gained is doubled,
+infamy decays at half speed and relations improve at half speed. If the debt
+still grows there, your newest institute closes each month. A yellow Soft Power
+Falling alert shows while upkeep is more than you earn, and a red Soft Power in
+Debt alert once you owe.
+
+The host must not be at war with you, have poor relations with you, or be
+running Cultural Protectionism; an institute closes if you go to war with the
+host, it enacts Cultural Protectionism, or you repeal the Ministry.
 
 ### World Events
 
-Three recurring events are awarded by bid: the World's Fair every five years
-and the Olympic Games every four once any country knows Mass Media (the Electric
+Three recurring events are awarded by bid: the World's Fair every five years and
+the Olympic Games every four once any country knows Mass Media (the Electric
 Telegraph under the early unlock), and the World Cup every four once any country
-knows Television, two years off the Games. A top-bar alert says when bids are open. The World Events window,
-which the alert and the Cultural Hegemony tab open, takes a modest, serious or
-lavish bid for 100, 250 or 500 Soft Power and shows your chance at each. The
-window also has a ten-year calendar and the past hosts and winners. The host is
-drawn among the bidders: a larger bid, a larger cultural share and Fit in the
-event's specialties (Industry, Science and Art for the Fair; Sport and
-Prosperity for the Games; Sport and Music for the Cup) raise your chance, and
-infamy or having hosted that event in the last twenty years lowers it. A loser
-gets half its bid back. A Fair that falls on its host's hundredth year, under a
-new monarch or in a newly founded capital takes a name of its own, such as the
-Centennial Exposition.
+knows Television, two years off the Games. A top-bar alert says when bids are
+open.
+
+The World Events window, which the alert and the Cultural Hegemony tab open,
+takes a modest, serious or lavish bid for 100, 250 or 500 Soft Power and shows
+your chance at each. The window also has a ten-year calendar and the past hosts
+and winners.
+
+The host is drawn among the bidders: a larger bid, a larger cultural share and
+Fit in the event's specialties (Industry, Science and Art for the Fair; Sport
+and Prosperity for the Games; Sport and Music for the Cup) raise your chance,
+and infamy or having hosted that event in the last twenty years lowers it. A
+loser gets half its bid back.
+
+A Fair that falls on its host's hundredth year, under a new monarch or in a
+newly founded capital takes a name of its own, such as the Centennial
+Exposition.
 
 The Olympic Games can start much earlier. If Greece takes the Revive the Olympic
 Games decision, it founds them and hosts the first two years later, at no cost.
@@ -500,56 +519,61 @@ Soft Power on your best candidate.
 
 A luminary's bonus doubles when they win and you gain +5% prestige for four
 years, though other countries will want them more. A ruler who wins the Peace
-prize brings the same prestige for five years and loses 10 infamy. If the winner is at odds with your government, for
-example under Censorship, their speech also costs 10 legitimacy for four years.
-You can refuse the prize on their behalf to avoid that, which angers the
-Intelligentsia and drives the winner toward the border.
+prize brings the same prestige for five years and loses 10 infamy. If the winner
+is at odds with your government, for example under Censorship, their speech also
+costs 10 legitimacy for four years. You can refuse the prize on their behalf to
+avoid that, which angers the Intelligentsia and drives the winner toward the
+border.
 
 ### Cultural hegemony events
 
 Rising powers get opportunities as their share climbs past 8%, mostly trading
 authority or prestige for pull, research or migration, and two milestones fire
-once, at 10% and at 25% while ranked first. Trailing countries under the
-benchmark get events of their own. Most let you embrace the foreign influence
-(research, relations, often a push toward the hegemon's model) or resist it
-(authority and interest group approval, often at a cost in relations,
-legitimacy or pull). The harshest, Pressure to Conform, can press you to adopt
-one of the hegemon's laws once it holds 25% and your share is a tenth of its
-share or less. Four more events follow the political models. All of them are in
-[Cultural hegemony event list](19-appendix-events.md#cultural-hegemony-event-list).
+once, at 10% and at 25% while ranked first.
+
+Trailing countries under the benchmark get events of their own. Most let you
+embrace the foreign influence (research, relations, often a push toward the
+hegemon's model) or resist it (authority and interest group approval, often at a
+cost in relations, legitimacy or pull). The harshest, Pressure to Conform, can
+press you to adopt one of the hegemon's laws once it holds 25% and your share is
+a tenth of its share or less. Four more events follow the political models. All
+of them are in [Cultural hegemony event
+list](19-appendix-events.md#cultural-hegemony-event-list).
 
 ### How the AI competes for culture
 
 AI countries use the same programs. Those with a share of 10% or more begin
 outreach and launch media campaigns, each only with 200 influence to spare
-beyond its cost, and they end either when their influence runs into deficit.
-An AI raises funding at a share of 10% or more, or below 5%, but only while it
+beyond its cost, and they end either when their influence runs into deficit. An
+AI raises funding at a share of 10% or more, or from 2% to 5%, but only while it
 is out of default, its weekly surplus covers one more step and it has 200
 influence to spare beyond the step's; below 2%, or in an influence deficit, it
-is more likely to cut funding. Small
-countries under the benchmark enact Cultural Protectionism and end media
-campaigns, and drop protectionism once their share passes 10%. The leading
-cultural power sponsors kindred organizations while its weekly surplus covers
-the cost, and stops once it loses first place or goes into default.
+tends to cut funding.
+
+Countries under the benchmark, or with a share below 5%, enact Cultural
+Protectionism; those under the benchmark also end media campaigns. They drop
+protectionism once their share reaches 10%. The leading cultural power sponsors
+kindred organizations while its weekly surplus covers the cost, and stops once
+it loses first place or goes into default.
 
 ## Luminaries
 
-Luminaries are named scientists, artists, stars and pioneers. Each scientist who lives in
-your country gives +5% Technology Research Speed, and each artist +5% throughput
-for arts buildings. Each star gives +3% Mass Migration Attraction and +3%
-Cultural Pull. A pioneer gives +5% prestige, which fades to +1% over ten years.
-Each also has a trait for their field, with a smaller bonus for the country they
-live in: a chemist helps chemical plants, a physician lowers mortality, a poet
-speeds assimilation. While
-you fund a nuclear program, each physicist who isn't a pacifist or a humanitarian
-adds +5% to its progress, up to +10%. The Luminaries section of the Nation tab, in the Timeline
-Extended window, lists yours.
+Luminaries are named scientists, artists, stars and pioneers. Each scientist who
+lives in your country gives +5% Technology Research Speed, and each artist +5%
+throughput for arts buildings. Each star gives +3% Mass Migration Attraction and
++3% Cultural Pull. A pioneer gives +5% prestige, which fades to +1% over ten
+years. Each also has a trait for their field, with a smaller bonus for the
+country they live in: a chemist helps chemical plants, a physician lowers
+mortality, a poet speeds assimilation. While you fund a nuclear program, each
+physicist who isn't a pacifist or a humanitarian adds +5% to its progress, up to
++10%. The Luminaries section of the Nation tab, in the Timeline Extended window,
+lists yours.
 
 A new game starts with 25 real people of 1836, among them Michael Faraday, Frédéric
 Chopin and Katsushika Hokusai. Later ones are invented.
 
-Scientists and artists appear more often in a country with many literate people. Universities bring
-scientists; arts academies and free speech bring artists.
+Scientists and artists appear more often in a country with many literate people.
+Universities bring scientists; arts academies and free speech bring artists.
 
 A country has room for up to five of each kind, by its literate people: one at
 1 million, two at 5 million, three at 25 million, four at 100 million and five at
@@ -559,9 +583,9 @@ country less attractive in their field.
 Stars are film stars, singers and athletes. They appear once you know Film
 (singers once you know Mass Media), more often in a large country where people
 live well, and more often still if Cinema, Music or Sport is among your
-specialties. They have the same room, counted apart from scientists and artists. An athlete
-retires after ten years, and while one lives with you, your bids for the Olympic
-Games and the World Cup weigh 10% more.
+specialties. They have the same room, counted apart from scientists and artists.
+An athlete retires after ten years, and while one lives with you, your bids for
+the Olympic Games and the World Cup weigh 10% more.
 
 Pioneers are made by great deeds. The leader of an expedition that succeeds
 becomes an explorer. The first country to fly gets an aviator, and more appear in
@@ -575,8 +599,9 @@ A luminary compares your country's appeal with every other's. Strength in their
 field, high living standards and a shared language draw them. Weak acceptance of
 their culture, limits on free speech and war put them off. They have ties to the
 country they live in, but once another appeals to them more, they leave within a
-year, though never in their first two years with you. A top-bar alert warns you, and the section lists what would keep each one
-and whether it is enough alone. Closed Borders keeps them in, at half the bonus.
+year, though never in their first two years with you. A top-bar alert warns you,
+and the section lists what would keep each one and whether it is enough alone.
+Closed Borders keeps them in, at half the bonus.
 
 A star weighs living standards and their field more, free speech less, and dislikes
 Proportional and Graduated Taxation. Their field is strongest in a country that has
@@ -589,12 +614,13 @@ Power. You can have two offers open, and one who refuses can't be asked again fo
 five years. AI powers make offers too.
 
 Now and then one speaks up in public. Pacifist and humanitarian scientists
-petition against a nuclear program, jingoists press for one, some lend their name
-to an ugly movement, and a banned writer may be read abroad. In wartime a star may offer to tour the
-front or refuse the draft, and an athlete may refuse to compete when you host the
-Games or the Cup and discriminate against their people. A pioneer whose prestige bonus has half
-faded asks you to pay for another attempt, which brings it back to +5%. How you answer moves
-the program, the movement or the war, and changes how much the luminary wants to stay.
+petition against a nuclear program, jingoists press for one, some lend their
+name to an ugly movement, and a banned writer may be read abroad. In wartime a
+star may offer to tour the front or refuse the draft, and an athlete may refuse
+to compete when you host the Games or the Cup and discriminate against their
+people. A pioneer whose prestige bonus has half faded asks you to pay for
+another attempt, which brings it back to +5%. How you answer moves the program,
+the movement or the war, and changes how much the luminary wants to stay.
 
 ## The Covert Warfare journal entry
 
