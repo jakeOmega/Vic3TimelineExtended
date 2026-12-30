@@ -152,6 +152,10 @@ te_io_row_sgui = {
 				limit = { scope:op ?= 4 }
 				te_io_joint_kind = yes
 			}
+			trigger_if = {
+				limit = { scope:op ?= 3 }
+				te_io_opposes = yes
+			}
 		}
 	}
 
@@ -384,7 +388,89 @@ te_io_more_sgui = {
 	}
 }
 
-# The founding page's choices. op: 1 opens the page; 11 to 13 a purpose, 21 to
+# The page's standards: our own of kind te_io_std (1 to 5) is put to the members. te_io_std: which.
+te_io_standard_sgui = {
+	scope = country
+	saved_scopes = { te_io_std te_io_o }
+
+	is_shown = {
+		exists = scope:te_io_std
+		exists = scope:te_io_o
+		save_temporary_scope_as = te_io_c
+		te_io_is_member = yes
+		scope:te_io_o = { te_io_standard_kept = no }
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_std
+		exists = scope:te_io_o
+		save_temporary_scope_as = te_io_c
+		trigger_if = {
+			limit = { scope:te_io_std = 1 }
+			custom_tooltip = {
+				text = te_io_need_standard_1
+				te_io_standard_tech_1 = yes
+			}
+		}
+		trigger_if = {
+			limit = { scope:te_io_std = 2 }
+			custom_tooltip = {
+				text = te_io_need_standard_2
+				te_io_standard_tech_2 = yes
+			}
+		}
+		trigger_if = {
+			limit = { scope:te_io_std = 3 }
+			custom_tooltip = {
+				text = te_io_need_standard_3
+				te_io_standard_tech_3 = yes
+			}
+		}
+		trigger_if = {
+			limit = { scope:te_io_std = 4 }
+			custom_tooltip = {
+				text = te_io_need_standard_4
+				te_io_standard_tech_4 = yes
+			}
+		}
+		trigger_if = {
+			limit = { scope:te_io_std = 5 }
+			custom_tooltip = {
+				text = te_io_need_standard_5
+				te_io_standard_tech_5 = yes
+			}
+		}
+		te_io_btn_own_seat = yes
+		te_io_btn_idle = yes
+		te_io_btn_may_move = yes
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:te_io_std
+				exists = scope:te_io_o
+			}
+			save_scope_as = te_io_c
+			save_scope_as = te_io_mover
+			if = {
+				limit = {
+					scope:te_io_o = {
+						te_io_idle = yes
+						te_io_standard_kept = no
+					}
+					te_io_standard_tech = yes
+				}
+				te_io_standard_move = yes
+			}
+			root = { te_io_window = yes }
+		}
+	}
+}
+
+# The founding page's choices. op: 1 opens the page; 11 to 14 a purpose, 21 to
 # 25 who it is for, 31 to 35 a continent.
 te_io_pick_sgui = {
 	scope = country
@@ -401,9 +487,21 @@ te_io_pick_sgui = {
 			limit = { exists = scope:op }
 			if = {
 				limit = { te_io_pk_count = 0 }
-				set_variable = { name = te_io_pk_3 value = 1 }
-				set_variable = { name = te_io_pk value = 3 }
-				set_variable = { name = te_io_pb value = 1 }
+				# Until the later purposes can be founded, the one that can.
+				if = {
+					limit = {
+						te_io_share_open = no
+						te_io_tech_for = { K = 4 }
+					}
+					set_variable = { name = te_io_pk_4 value = 1 }
+					set_variable = { name = te_io_pk value = 4 }
+					set_variable = { name = te_io_pb value = 5 }
+				}
+				else = {
+					set_variable = { name = te_io_pk_3 value = 1 }
+					set_variable = { name = te_io_pk value = 3 }
+					set_variable = { name = te_io_pb value = 1 }
+				}
 			}
 			# Another circle or purpose has other countries to ask.
 			if = {
@@ -434,6 +532,10 @@ te_io_pick_sgui = {
 			else_if = {
 				limit = { scope:op = 13 }
 				te_io_pick_kind = { K = 3 }
+			}
+			else_if = {
+				limit = { scope:op = 14 }
+				te_io_pick_kind = { K = 4 }
 			}
 			else_if = {
 				limit = { scope:op = 31 }
