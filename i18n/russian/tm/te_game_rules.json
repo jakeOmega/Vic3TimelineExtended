@@ -83,10 +83,6 @@
   "en": "Batched Private Investment",
   "ru": "Пакетные частные инвестиции"
  },
- "rule_te_frontier_ai_rule": {
-  "en": "Frontier AI Race",
-  "ru": "Гонка передового ИИ"
- },
  "rule_te_luminaries_rule": {
   "en": "Luminaries",
   "ru": "Светила"
@@ -99,13 +95,9 @@
   "en": "International Organizations",
   "ru": "Международные организации"
  },
- "rule_te_political_violence_rule": {
-  "en": "Political Violence",
-  "ru": "Политическое насилие"
- },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
-  "ru": "Ячейки принципов силового блока"
+  "ru": "Ячейки принципов блока государств"
  },
  "rule_te_small_economy_construction_rule": {
   "en": "Small-Economy Construction",
@@ -555,22 +547,6 @@
   "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
   "ru": "Каждый год страна измеряет, сколько приезжих, не похожих на её основные культуры, прибывает и оседает. Это трение повышает поддержку движений культурного большинства и фашистов, а также воинственность их организаций. Радикальное настроение и тяжёлые времена тоже повышают эту поддержку."
  },
- "setting_te_frontier_ai_disabled": {
-  "en": "Frontier AI Race Disabled",
-  "ru": "Гонка передового ИИ отключена"
- },
- "setting_te_frontier_ai_disabled_desc": {
-  "en": "The Frontier AI Race [concept_journal_entry] is disabled. AI technologies and the $lawgroup_frontier_ai_control$ laws keep their ordinary effects. Turned off mid-game, the entry closes and its bonuses and damage go with it.",
-  "ru": "[Concept('concept_journal_entry','Запись в дневнике')] «Гонка передового ИИ» отключена. Технологии ИИ и законы группы «$lawgroup_frontier_ai_control$» сохраняют свои обычные эффекты. При отключении по ходу игры запись закрывается, а её бонусы и ущерб исчезают вместе с ней."
- },
- "setting_te_frontier_ai_enabled": {
-  "en": "Frontier AI Race Enabled",
-  "ru": "Гонка передового ИИ включена"
- },
- "setting_te_frontier_ai_enabled_desc": {
-  "en": "From $ai_agents$ on, every country has a [concept_journal_entry] that weighs how capable its AI systems are against how well it can control them. A capable system out of control can damage a country badly for years.",
-  "ru": "Начиная с технологии «$ai_agents$» у каждой страны есть [Concept('concept_journal_entry','запись в дневнике')], где сопоставляется, насколько способны её системы ИИ и насколько хорошо она может их контролировать. Мощная система, вышедшая из-под контроля, может тяжело вредить стране годами."
- },
  "setting_te_luminaries_disabled": {
   "en": "Luminaries Disabled",
   "ru": "Светила отключены"
@@ -600,8 +576,8 @@
   "ru": "Расширенная национализация"
  },
  "setting_te_nationalization_enabled_desc": {
-  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. Untested.",
-  "ru": "Страна, где иностранцы владеют большой частью экономики, получает [Concept('concept_journal_entry','запись в дневнике')]. Она может уведомить правительство одного из владельцев, выслушать ответ и забрать имущество за полную цену, за часть цены или даром. Владелец, не получивший всей суммы, может выдвинуть претензию, устроить бойкот или пригрозить войной. Не проверено."
+  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner not paid in full may claim, boycott or threaten war. The Nationalize button costs more. Untested.",
+  "ru": "Страна, где иностранцы владеют большой частью экономики, получает [Concept('concept_journal_entry','запись в дневнике')]. Она может уведомить правительство одного из владельцев, выслушать ответ и забрать имущество за полную цену, за часть цены или даром. Владелец, не получивший всей суммы, может выдвинуть претензию, устроить бойкот или пригрозить войной. Кнопка «Национализировать» обходится дороже. Не проверено."
  },
  "setting_te_organizations_disabled": {
   "en": "Organizations Disabled",
@@ -619,29 +595,13 @@
   "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much.",
   "ru": "Страны могут основывать постоянные организации для обороны, торговли или консультаций и вступать в них, причём в несколько сразу и в каком бы блоке ни состояли. Члены голосуют о том, кто вступает, насколько тесно они связаны и против кого действуют. Это новинка, и её мало проверяли в игре."
  },
- "setting_te_political_violence_disabled": {
-  "en": "Political Violence Disabled",
-  "ru": "Политическое насилие отключено"
- },
- "setting_te_political_violence_disabled_desc": {
-  "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
-  "ru": "[Concept('concept_journal_entry','Запись в дневнике')] «Политическое насилие», связанные с ней нападения и события отключены. Экстремистские организации и их собственные нападения остаются. Если отключить это по ходу игры, запись закрывается, а её модификаторы исчезают вместе с ней."
- },
- "setting_te_political_violence_enabled": {
-  "en": "Political Violence Enabled",
-  "ru": "Политическое насилие включено"
- },
- "setting_te_political_violence_enabled_desc": {
-  "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
-  "ru": "Когда экстремистская группа в стране уходит в подполье или берётся за оружие, [Concept('concept_journal_entry','запись в дневнике')] отслеживает, насколько вероятны нападения малых групп и насколько напуганы люди, а правительство выбирает, как на них отвечать."
- },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",
   "ru": "До восьми"
  },
  "setting_te_principle_slots_eight_desc": {
   "en": "A [concept_power_bloc] can hold up to #v 8#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]. On top of the base game's slots from [concept_power_bloc_rank] and members, each of $intergovernmental_organizations$, $containerization$, $globalization$ and $universal_digital_identity$ the leader has researched adds a slot.",
-  "ru": "[Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]: не более #v 8#! в одном [Concept('concept_power_bloc','силовом блоке')]. Сверх слотов базовой игры, которые дают [concept_power_bloc_rank|l] и члены блока, каждая изученная лидером технология — $intergovernmental_organizations$, $containerization$, $globalization$ и $universal_digital_identity$ — добавляет один слот."
+  "ru": "[Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]: не более #v 8#! в одном [Concept('concept_power_bloc','блоке государств')]. Сверх слотов базовой игры, которые дают [concept_power_bloc_rank|l] и члены блока, каждая изученная лидером технология — $intergovernmental_organizations$, $containerization$, $globalization$ и $universal_digital_identity$ — добавляет один слот."
  },
  "setting_te_principle_slots_four": {
   "en": "Four (Base Game)",
@@ -649,7 +609,7 @@
  },
  "setting_te_principle_slots_four_desc": {
   "en": "A [concept_power_bloc] holds up to #v 4#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')], opened by [concept_power_bloc_rank] and members as in the base game. Technologies add no slots.",
-  "ru": "[Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]: не более #v 4#! в одном [Concept('concept_power_bloc','силовом блоке')]; слоты открывают [concept_power_bloc_rank|l] и члены блока, как в базовой игре. Технологии слотов не добавляют."
+  "ru": "[Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]: не более #v 4#! в одном [Concept('concept_power_bloc','блоке государств')]; слоты открывают [concept_power_bloc_rank|l] и члены блока, как в базовой игре. Технологии слотов не добавляют."
  },
  "setting_te_private_actors_disabled": {
   "en": "$te_pa_system_name$ Disabled",

@@ -51,6 +51,10 @@
   "en": "Raises our cultural pull, makes our other acts in the host country cheaper, and slowly improves relations.",
   "de": "Erhöht unsere kulturelle Anziehungskraft, macht unsere anderen Akte im Gastland billiger und verbessert langsam die Beziehungen."
  },
+ "ch_institute_effect_subject_tt": {
+  "en": "• As they are our subject, their [concept_liberty_desire] falls by #G 0.05#! a week",
+  "de": "• Da sie unser Klientelland sind, sinkt ihr [concept_liberty_desire] um #G 0,05#! pro Woche"
+ },
  "colonial_collapse_subject_unrest_modifier": {
   "en": "Imperial Collapse Aftershock",
   "de": "Nachbeben des imperialen Zusammenbruchs"
@@ -286,6 +290,10 @@
  "foreign_terror_diplomacy_modifier_desc": {
   "en": "Quiet intelligence-sharing agreements help prevent future attacks while maintaining diplomatic channels.",
   "de": "Diskrete Abkommen zum Austausch von Geheimdienstinformationen helfen, künftige Anschläge zu verhindern, während diplomatische Kanäle erhalten bleiben."
+ },
+ "heir_ed_b_diplo_tt": {
+  "en": "$HE_ENABLE_DIPLO_FOCUS$, in an average month",
+  "de": "$HE_ENABLE_DIPLO_FOCUS$, in einem durchschnittlichen Monat"
  },
  "humanitarian_aid_pact_desc": {
   "en": "Gives money to the poor in another country, increasing influence and relations.",
@@ -574,6 +582,10 @@
  "te_jmap_tt_reach_bombers_subject_region": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
   "de": "#b [THIS.GetState.GetName]#!\\nIn der Reichweite Ihrer Bomber: Ihr Klientelland #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! hält einen Staat in seiner Strategieregion, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!."
+ },
+ "te_neutral_no_pact_tt": {
+  "en": "Neither country has promised $te_neutrality$ to a third one",
+  "de": "Keines der beiden Länder hat einem dritten $te_neutrality$ versprochen"
  },
  "te_px_arms_action_pact_desc": {
   "en": "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName].",

@@ -61,7 +61,7 @@
  },
  "decree_migration_invalid_tooltip": {
   "en": "In a [concept_power_bloc] allowing forced migration.",
-  "ru": "В [Concept('concept_power_bloc','силовом блоке')], допускающем принудительную миграцию."
+  "ru": "В [Concept('concept_power_bloc','блоке государств')], допускающем принудительную миграцию."
  },
  "decree_natalism_initiative": {
   "en": "Natalism Initiative",
@@ -122,6 +122,18 @@
  "decree_tax_breaks_desc": {
   "en": "Tax Breaks allows the government to reduce taxes locally, increasing approval.",
   "ru": "Налоговые льготы позволяют правительству снижать налоги на местном уровне, повышая одобрение."
+ },
+ "decree_te_arm_guerrillas": {
+  "en": "Arm Guerrillas",
+  "ru": "Вооружить партизан"
+ },
+ "decree_te_arm_guerrillas_desc": {
+  "en": "Give the villages rifles, before the enemy comes or behind its lines. While an enemy holds the state, its people resist more.\\n\\nThe rifles stay for ten years after the war. If we keep the state, crime, armed organizations and rebels there have more weapons. If we lose it, the new owner finds it harder to hold.",
+  "ru": "Раздать деревням винтовки до прихода врага или в его тылу. Пока область занята врагом, её население сопротивляется сильнее.\\n\\nВинтовки остаются на десять лет после войны. Если область останется за нами, у преступников, вооружённых организаций и повстанцев там будет больше оружия. Если мы её потеряем, новому хозяину будет труднее её удержать."
+ },
+ "decree_te_arm_guerrillas_war_tt": {
+  "en": "We are at war, or a war is coming",
+  "ru": "Мы воюем или война приближается"
  },
  "decree_trade_reform": {
   "en": "Trade Reform",

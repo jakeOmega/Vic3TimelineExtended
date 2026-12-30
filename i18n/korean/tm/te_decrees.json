@@ -123,6 +123,18 @@
   "en": "Tax Breaks allows the government to reduce taxes locally, increasing approval.",
   "ko": "세금 감면을 통해 정부는 지역의 세금을 낮추어 찬성을 높일 수 있습니다."
  },
+ "decree_te_arm_guerrillas": {
+  "en": "Arm Guerrillas",
+  "ko": "게릴라 무장"
+ },
+ "decree_te_arm_guerrillas_desc": {
+  "en": "Give the villages rifles, before the enemy comes or behind its lines. While an enemy holds the state, its people resist more.\\n\\nThe rifles stay for ten years after the war. If we keep the state, crime, armed organizations and rebels there have more weapons. If we lose it, the new owner finds it harder to hold.",
+  "ko": "적이 오기 전에 혹은 적의 후방에서 마을에 소총을 나눠 줍니다. 적이 주를 점령하는 동안 그곳 주민의 저항이 거세집니다.\\n\\n소총은 전쟁이 끝난 뒤 10년 동안 남습니다. 우리가 그 주를 지키면, 그곳의 범죄, 무장 조직, 반란군은 더 많은 무기를 갖게 됩니다. 잃으면 새 주인이 그곳을 다스리기 어려워집니다."
+ },
+ "decree_te_arm_guerrillas_war_tt": {
+  "en": "We are at war, or a war is coming",
+  "ko": "우리가 전쟁 중이거나 전쟁이 다가오고 있음"
+ },
  "decree_trade_reform": {
   "en": "Trade Reform",
   "ko": "무역 개혁"

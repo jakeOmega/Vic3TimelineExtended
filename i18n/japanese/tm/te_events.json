@@ -5448,8 +5448,8 @@
   "ja": "軍を送るよう伝える。"
  },
  "decolonization_events.406.c_slots_tt": {
-  "en": "[SCOPE.sCountry('decol_iw_subject').GetName] is fighting fewer than three wars of independence",
-  "ja": "[SCOPE.sCountry('decol_iw_subject').GetName]が戦っている独立戦争が3件未満である"
+  "en": "[SCOPE.sCountry('decol_iw_subject').GetName] is fighting fewer than three wars of independence, the most it can fight at once",
+  "ja": "[SCOPE.sCountry('decol_iw_subject').GetName]が戦っている独立戦争が、同時に戦える上限の3件未満である"
  },
  "decolonization_events.406.c_tt": {
   "en": "[SCOPE.sCountry('decol_iw_subject').GetName] fights. The rebels form a nation with the territory, and some three weeks later [SCOPE.sCountry('decol_iw_subject').GetName] is at war to take it back. Each month of the war drains [SCOPE.sCountry('decol_iw_subject').GetName]'s [concept_colonial_stability].",
@@ -5740,24 +5740,24 @@
   "ja": "$law_neocolonialism$のもとでは、我が国の企業と市場がそこに残る条件で引き渡される。#v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#!の[concept_authority]を要し、1年かけて緩和される。"
  },
  "decolonization_events.70.b_tt": {
-  "en": "Its declared government is our partner at the table: the new nation starts on friendlier terms with us, and the empire steadies for longer. It costs #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! [concept_authority], easing over a year.",
-  "ja": "宣言された政府は交渉の席で我々のパートナーとなり、新国家は我々と友好的な関係でスタートし、帝国は以前よりも長く安定する。#v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#!の[concept_authority]を要し、1年かけて緩和される。"
+  "en": "Its declared government is our partner at the table: the new nation starts on friendlier terms with us. It costs #v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#! [concept_authority], easing over a year.",
+  "ja": "宣言された政府は交渉の席で我々のパートナーとなり、新国家は我々と友好的な関係でスタートする。#v [ROOT.GetCountry.MakeScope.ScriptValue('decol_iw_negotiation_authority')|0]#!の[concept_authority]を要し、1年かけて緩和される。"
  },
  "decolonization_events.70.c": {
   "en": "This is our soil. Send the army.",
   "ja": "ここは我々の土地だ。軍を送れ。"
  },
+ "decolonization_events.70.c_collapse_tt": {
+  "en": "While our empire is collapsing, the war also makes it likelier that more territories leave.",
+  "ja": "帝国が崩壊している間は、この戦争によってさらに多くの領土が離れる可能性も高まる。"
+ },
  "decolonization_events.70.c_slots_tt": {
-  "en": "We are fighting fewer than three wars of independence",
-  "ja": "我々が戦っている独立戦争が3件未満である"
+  "en": "We are fighting fewer than three wars of independence, the most we can fight at once. Once one ends, we can fight for the next territory to declare",
+  "ja": "我々が戦っている独立戦争が、同時に戦える上限の3件未満である。1件が終われば、次に独立を宣言する領土と戦える"
  },
  "decolonization_events.70.c_tt": {
   "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. The next day they open a [concept_diplomatic_play] against us, and some three weeks later we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
   "ja": "#header 独立戦争#!\\n反乱勢力は、その領土と、住民が母国とする我が国の隣接州すべてとともに国家を形成する。翌日、彼らは我々に対して[concept_diplomatic_play]を開始し、約3週間後に我々は領土を奪還するため戦争状態に入る。彼らの土地を占領しても戦争は終わらない。降伏させるか、和平によって彼らが自由になるかのいずれかである。戦争の間、毎月[concept_colonial_stability]が削られ、長引くほど我々の[concept_legitimacy]は低下し、列強は陣営を選ぶ。勝てば領土は再び我々のものとなり、10年間は静穏が保たれる。負ければ、最悪の条件で領土は離れる。"
- },
- "decolonization_events.70.c_wave_tt": {
-  "en": "Our empire has just collapsed: we cannot hold its territories by force",
-  "ja": "我が帝国は崩壊したばかりであり、力ずくで領土を保つことはできない"
  },
  "decolonization_events.70.d": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
@@ -5874,6 +5874,14 @@
  "decolonization_events.74.f": {
   "en": "\\\"Your government condemned colonial rule before the whole world,\\\" the envoy from [SCOPE.sCountry('decol_iw_gp_rebels').GetName] told the officer of our foreign service who received him. \\\"We have come to ask for what follows from that. Our fighters have one rifle for every three of them, and they take the rest from the dead.\\\"\\n\\n\\\"A condemnation costs us a cooler welcome in [SCOPE.sCountry('decol_iw_gp_metropole').GetName]'s capital. Rifles cost us a quarrel with them that our traders will pay for, and perhaps a war if a shipment is caught. I am not refusing you. I am telling you what the government will be weighing tonight.\\\"\\n\\n\\\"Then tell the government this as well. Every month without arms, we lose villages we will have to take back later, at a higher price in lives.\\\"\\n\\n\\\"The government meets after dark. Wait at your residence, and I will bring you its answer myself.\\\"",
   "ja": "「貴国政府は世界に向けて植民地支配を非難した」と[SCOPE.sCountry('decol_iw_gp_rebels').GetName]の特使は、応対した我が外務職の士官に言った。「我々は、その結果として何が続くのかを求めて来た。我が戦闘員は三人に一丁しか銃がなく、残りは戦死者から取っている」\\n\\n「非難の代償は、[SCOPE.sCountry('decol_iw_gp_metropole').GetName]の首都での冷ややかな歓迎で済む。銃となれば、我が国の商人が代償を払うことになる対立を招き、積荷が押さえられれば戦争にもなりかねない。私は貴殿を拒んでいるのではない。今夜、政府が何を比較検討するかをお伝えしているのだ」\\n\\n「ならば政府にこれも伝えてほしい。武器がないまま1か月が過ぎるごとに、我々は後で取り返さなければならない村を失い、その代償は人命でより高くつく」\\n\\n「政府は日没後に会合を開く。宿舎で待たれよ。回答は私自身が届ける」"
+ },
+ "decolonization_events.74.f_arms_tt": {
+  "en": "#header $te_px_arms_action$#!\\nWith ours, their Foreign Arms give #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! offense and defense, up from #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. Arms count by the sender's [concept_gdp] against [SCOPE.sCountry('decol_iw_gp_metropole').GetName]'s, up to ×4, and half where supplies can't reach. Ours count #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. We can stop at any time.",
+  "ja": "#header $te_px_arms_action$#!\\n我が国も加わると、外国からの武器は攻撃力と防御力を#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#!与えます（現在は#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!）。武器は、供給国の[concept_gdp]を[SCOPE.sCountry('decol_iw_gp_metropole').GetName]のそれと比べて数えられ、最大×4で、補給が届かない場所では半分になります。我が国の分は#v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!で数えられます。いつでも中止できます。"
+ },
+ "decolonization_events.74.f_turn_tt": {
+  "en": "If the rebels win and their politics later turn against ours, they may one day turn against us.",
+  "ja": "反乱軍が勝利し、後にその政治が我が国と対立するようになれば、いつか我々に敵対するかもしれない。"
  },
  "decolonization_events.74.t": {
   "en": "War in [SCOPE.sState('decol_iw_note_state').GetName]",
@@ -16996,8 +17004,8 @@
   "ja": "[SCOPE.sCountry('attacking_country').GetName]が[SCOPE.sState('target_state').GetName]に対して戦術[concept_nuclear_strike]を行いました。"
  },
  "nuclear_weapon_events.5.d_installations": {
-  "en": "A tactical [concept_nuclear_strike] has been launched on [SCOPE.sState('target_state').GetName] by [SCOPE.sCountry('attacking_country').GetName]! The blast destroyed #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#! levels of our naval fortifications and military bases there.",
-  "ja": "[SCOPE.sCountry('attacking_country').GetName]が[SCOPE.sState('target_state').GetName]に対して戦術[concept_nuclear_strike]を行いました！爆発により、同地の海軍要塞と軍事基地が#v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#!レベル分破壊されました。"
+  "en": "A tactical [concept_nuclear_strike] has been launched on [SCOPE.sState('target_state').GetName] by [SCOPE.sCountry('attacking_country').GetName]! The blast destroyed #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#! levels of our military installations there.",
+  "ja": "[SCOPE.sCountry('attacking_country').GetName]が[SCOPE.sState('target_state').GetName]に対して戦術[concept_nuclear_strike]を行いました！爆発により、同地の我が国の軍事施設が#v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_levels_destroyed').GetValue|0]#!レベル分破壊されました。"
  },
  "nuclear_weapon_events.5.f": {
   "en": "The first medical team reached the army's positions in [SCOPE.sState('target_state').GetName] before the fires were out. Nearest the blast nothing was standing. Further out, soldiers sat along the road with their hands wrapped in whatever cloth they had, and townspeople were coming up the same road from the other side. The team's officer set up her tables where two roads met at the edge of the [concept_devastation]. \\\"Burns here, the sick over there, and the dead along the wall,\\\" she told the orderlies, and they began. By evening the count stood at #v [SCOPE.sState('target_state').MakeScope.Var('tactical_nuclear_strike_killed_population').GetValue]#!, soldiers and townspeople together, and she had sent back for more stretchers.",
@@ -29320,16 +29328,16 @@
   "ja": "[SCOPE.sCharacter('te_lum_c').GetLastName]に感謝しつつ、断る。"
  },
  "te_lum_stand_events.8.d": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the explorer, has asked us to pay for another expedition. The route is drawn and the crew have been asked. The newspapers still know the name, but it has been some years since they printed it on the front page.",
-  "ja": "探検家の[SCOPE.sCharacter('te_lum_c').GetFullName]が、次の探検の費用を出してほしいと求めています。行程は引かれ、隊員にも声がかけられました。新聞は今もその名を覚えていますが、一面に載ったのは何年も前のことです。"
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the explorer, has asked us to pay for another expedition. The route is drawn and the crew have been asked. The newspapers still know the name, but it has been some years since they printed it on the front page. Another success would bring the country more [concept_prestige].",
+  "ja": "探検家の[SCOPE.sCharacter('te_lum_c').GetFullName]が、次の探検の費用を出してほしいと求めています。行程は引かれ、隊員にも声がかけられました。新聞は今もその名を覚えていますが、一面に載ったのは何年も前のことです。もう一度成功すれば、国はさらに[concept_prestige]を得るでしょう。"
  },
  "te_lum_stand_events.8.d_fly": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the aviator, has asked us to pay for a new machine and a record attempt in it. The route is drawn and two mechanics have been hired on credit. The newspapers still know the name, but it has been some years since they printed it on the front page.",
-  "ja": "飛行家の[SCOPE.sCharacter('te_lum_c').GetFullName]が、新型機と、それによる記録への挑戦の費用を出してほしいと求めています。航路は引かれ、整備士2人が後払いで雇われました。新聞は今もその名を覚えていますが、一面に載ったのは何年も前のことです。"
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the aviator, has asked us to pay for a new machine and a record attempt in it. The route is drawn and two mechanics have been hired on credit. The newspapers still know the name, but it has been some years since they printed it on the front page. Another success would bring the country more [concept_prestige].",
+  "ja": "飛行家の[SCOPE.sCharacter('te_lum_c').GetFullName]が、新型機と、それによる記録への挑戦の費用を出してほしいと求めています。航路は引かれ、整備士2人が後払いで雇われました。新聞は今もその名を覚えていますが、一面に載ったのは何年も前のことです。もう一度成功すれば、国はさらに[concept_prestige]を得るでしょう。"
  },
  "te_lum_stand_events.8.d_space": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the astronaut, has asked us to pay for the next mission and has offered to train its crew. The proposal runs to forty pages, most of them costs. The newspapers still know the name, but it has been some years since they printed it on the front page.",
-  "ja": "宇宙飛行士の[SCOPE.sCharacter('te_lum_c').GetFullName]が、次のミッションの費用を求め、乗組員の訓練を引き受けると申し出ています。提案書は40ページに及び、大半は費用の内訳です。新聞は今もその名を覚えていますが、一面に載ったのは何年も前のことです。"
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the astronaut, has asked us to pay for the next mission and has offered to train its crew. The proposal runs to forty pages, most of them costs. The newspapers still know the name, but it has been some years since they printed it on the front page. Another success would bring the country more [concept_prestige].",
+  "ja": "宇宙飛行士の[SCOPE.sCharacter('te_lum_c').GetFullName]が、次のミッションの費用を求め、乗組員の訓練を引き受けると申し出ています。提案書は40ページに及び、大半は費用の内訳です。新聞は今もその名を覚えていますが、一面に載ったのは何年も前のことです。もう一度成功すれば、国はさらに[concept_prestige]を得るでしょう。"
  },
  "te_lum_stand_events.8.f": {
   "en": "\\\"People ask me at dinners what it was like, and I tell them, and I have noticed that I now tell it the same way every time. I don't think I remember it anymore. I remember telling it.\\n\\nI am fit. The doctor has put that in writing and I have attached it. I am not asking for a pension or a statue, and I would ask you not to offer me either. I would like to go again while I still can.\\\"",
@@ -29620,12 +29628,12 @@
   "ja": "相応の代金を支払う。"
  },
  "te_nationalization.3.b_agreed_tt": {
-  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. [SCOPE.sCountry('te_nz_who').GetName] has agreed to this, so it costs us no [concept_infamy] and no [concept_relations], and any treaty that grants its investors [concept_foreign_investment_rights] ends by consent.",
-  "ja": "[SCOPE.sCountry('te_nz_who').GetName]が当地に所有する#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!レベルをすべて接収します。他の[concept_nationally_owned]レベルと同様に[concept_bureaucracy]がかかります。\\n5年かけて#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#!を支払います。[SCOPE.sCountry('te_nz_who').GetName]はこれに同意しているため、[concept_infamy]も[concept_relations]も失わず、同国の投資家に[concept_foreign_investment_rights]を与える条約は合意により終了します。"
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years: what these levels cost to build at the price of construction when we gave notice, leaving out $construction_cost_scaling$, plus #v 15%#! interest. [SCOPE.sCountry('te_nz_who').GetName] has agreed to this, so it costs us no [concept_infamy] and no [concept_relations], and any treaty that grants its investors [concept_foreign_investment_rights] ends by consent.",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]が当地に所有する#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!レベルをすべて接収します。他の[concept_nationally_owned]レベルと同様に[concept_bureaucracy]がかかります。\\n5年かけて#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#!を支払います：通告した時点の建設価格でこれらのレベルを建設する費用（$construction_cost_scaling$は含みません）に、#v 15%#!の利息を加えた額です。[SCOPE.sCountry('te_nz_who').GetName]はこれに同意しているため、[concept_infamy]も[concept_relations]も失わず、同国の投資家に[concept_foreign_investment_rights]を与える条約は合意により終了します。"
  },
  "te_nationalization.3.b_tt": {
-  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. Our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Nobody has a claim against us.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
-  "ja": "[SCOPE.sCountry('te_nz_who').GetName]が当地に所有する#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!レベルをすべて接収します。他の[concept_nationally_owned]レベルと同様に[concept_bureaucracy]がかかります。\\n5年かけて#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#!を支払います。[concept_relations]は#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!低下します。我が国に対する請求は生じません。\\n同国の投資家に[concept_foreign_investment_rights]を与える条約は、他の条項ごとすべて終了します。条約一つを終了させるごとに、さらに#R 5#!の[concept_infamy]が生じます。"
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years: what these levels cost to build at the price of construction when we gave notice, leaving out $construction_cost_scaling$, plus #v 15%#! interest. Our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Nobody has a claim against us.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]が当地に所有する#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!レベルをすべて接収します。他の[concept_nationally_owned]レベルと同様に[concept_bureaucracy]がかかります。\\n5年かけて#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#!を支払います：通告した時点の建設価格でこれらのレベルを建設する費用（$construction_cost_scaling$は含みません）に、#v 15%#!の利息を加えた額です。[concept_relations]は#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!低下します。我が国に対する請求は生じません。\\n同国の投資家に[concept_foreign_investment_rights]を与える条約は、他の条項ごとすべて終了します。条約一つを終了させるごとに、さらに#R 5#!の[concept_infamy]が生じます。"
  },
  "te_nationalization.3.c": {
   "en": "A third is fair, after all they have taken out.",
@@ -29722,6 +29730,14 @@
  "te_occ.4.a": {
   "en": "We govern ourselves again.",
   "ja": "我々は再び自らを治める。"
+ },
+ "te_occ.4.b": {
+  "en": "The government stays. Let them come and argue.",
+  "ja": "政府は残る。議論したいなら来るがいい。"
+ },
+ "te_occ.4.c": {
+  "en": "Bring back the old constitution.",
+  "ja": "旧憲法を復活させよ。"
  },
  "te_occ.4.d_falls": {
   "en": "The last soldiers of the occupation have left our country. The government that was made under them has lost the only people who defended it. Its officials are being called collaborators to their faces, and several have resigned.",
@@ -31266,6 +31282,14 @@
  "te_peg.3.t": {
   "en": "The Suspension Lapses",
   "ja": "停止の失効"
+ },
+ "te_pop_event": {
+  "en": "Popup",
+  "ja": "ポップアップ"
+ },
+ "te_pop_event_tt": {
+  "en": "The event opens, and we choose an answer.",
+  "ja": "イベントが開き、我々が回答を選びます。"
  },
  "te_prc.1.a": {
   "en": "Search the storerooms, and take the worst of them to court.",
