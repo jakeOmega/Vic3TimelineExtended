@@ -14014,6 +14014,7 @@
  te_io_u_9_4:0 "With Overlord"
  te_io_u_9_4_tt:0 "#header $te_io_u_9$: $te_io_u_9_4$#!\nAny subject can join, and a member's subjects come in with it at once. They have the bonus and no vote, and they leave when it does. It pays #negative_value 5#! [concept_influence] for each, twice that as a major power and four times as a great one. Countries with subjects are readier to join."
  te_io_u_9_tt:0 "#header $te_io_u_9$#!\nWhether another country's subjects can be members."
+ te_io_unites_with_tt:0 "Is a fellow member of a trade or consultation organization whose $te_io_u_11$ is $te_io_u_11_3$"
  te_io_verdict_1:0 "It would likely carry."
  te_io_verdict_2:0 "It could go either way."
  te_io_verdict_3:0 "It would likely fail."
