@@ -1256,3 +1256,36 @@ te_io_rule_is = {
 	scope:te_io_rn = $N$
 	var:te_io_u_$N$ ?= scope:te_io_rc
 }
+
+# The draft may bear its name (te_io_name_check). European Defense Community (101), European
+# Economic Community (201), Pan-American Union (302), Pan-African Congress (303), Arab League (306)
+# and Non-Aligned Movement (308) take five members; the European two also a founder and another
+# member that are major powers, the American one a founder that is. Any other name is free.
+# Scope: organization, a draft.
+te_io_name_earned = {
+	trigger_if = {
+		limit = {
+			OR = {
+				var:te_io_nm = 101
+				var:te_io_nm = 201
+				var:te_io_nm = 302
+				var:te_io_nm = 303
+				var:te_io_nm = 306
+				var:te_io_nm = 308
+			}
+		}
+		var:te_io_n >= 5
+		trigger_if = {
+			limit = { var:te_io_nm <= 302 }
+			var:te_io_f = { country_rank >= rank_value:major_power }
+		}
+		trigger_if = {
+			limit = { var:te_io_nm <= 201 }
+			has_variable_list = te_io_w
+			any_in_list = {
+				variable = te_io_w
+				country_rank >= rank_value:major_power
+			}
+		}
+	}
+}
