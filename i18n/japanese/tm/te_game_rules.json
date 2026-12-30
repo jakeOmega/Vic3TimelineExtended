@@ -99,6 +99,10 @@
   "en": "Power Bloc Principle Slots",
   "ja": "勢力ブロック原則の枠数"
  },
+ "rule_te_rebellions_rule": {
+  "en": "Rebellions and Proxy Warfare",
+  "ja": "反乱と代理戦争"
+ },
  "rule_te_small_economy_construction_rule": {
   "en": "Small-Economy Construction",
   "ja": "小規模経済の建設"
@@ -626,6 +630,22 @@
  "setting_te_private_actors_enabled_desc": {
   "en": "Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
   "ja": "すべての企業が、市場、法律、労働者から毎年読み取られる独自の目的を持つ会社になります。AI国の会社も同じように行動します。ゲーム進行中にオフにすると会社は活動を停止し、再びオンにすると再開します。"
+ },
+ "setting_te_rebellions_disabled": {
+  "en": "Rebellions Disabled",
+  "ja": "反乱無効"
+ },
+ "setting_te_rebellions_disabled_desc": {
+  "en": "No rebellions, garrisons, resistance under occupation or arms for other countries' wars. Turned off mid-game, they end within a month, and garrisons already built stay until you take them down.",
+  "ja": "反乱、駐屯軍、占領下のレジスタンス、他国の戦争への武器供与はありません。ゲーム途中で無効にすると1か月以内に終了し、建設済みの駐屯軍は撤去するまで残ります。"
+ },
+ "setting_te_rebellions_enabled": {
+  "en": "Rebellions Enabled",
+  "ja": "反乱有効"
+ },
+ "setting_te_rebellions_enabled_desc": {
+  "en": "An angry political movement can start a rebellion in the countryside, conquered or rebellious land needs garrisons, occupied states resist, and countries can send arms to a war or a rebellion they stay out of.",
+  "ja": "怒れる政治運動は農村部で反乱を起こすことがあり、征服地や反乱を起こした土地には駐屯軍が必要になり、占領された州は抵抗し、各国は自ら参加しない戦争や反乱に武器を送れます。"
  },
  "setting_te_small_economy_construction_disabled": {
   "en": "Full Cost for Every Country",

@@ -7007,6 +7007,14 @@
   "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
   "ko": "[concept_te_aw_campaign]에서 이 주의 $building_air_base$가 지원할 수 있는 항공기 대대 수"
  },
+ "state_te_resistance_add": {
+  "en": "[concept_te_resistance] under Occupation",
+  "ko": "점령하의 [concept_te_resistance]"
+ },
+ "state_te_resistance_add_desc": {
+  "en": "Points added to where a state's Resistance is heading while an enemy holds it.",
+  "ko": "적이 주를 점령하는 동안 저항이 향하는 수준에 더해지는 포인트입니다."
+ },
  "state_urban_fertility_relief_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]도시의 가족 주택[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"

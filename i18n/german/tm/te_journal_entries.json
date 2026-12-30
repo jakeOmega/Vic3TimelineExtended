@@ -11055,6 +11055,10 @@
   "en": "A foreign army is in our country, and our government was made by it. How far our people accept that is Consent. The higher it is, the faster the new government takes root.",
   "de": "Eine fremde Armee steht in unserem Land, und unsere Regierung wurde von ihr eingesetzt. Wie weit unser Volk das annimmt, ist die Zustimmung. Je höher sie ist, desto schneller fasst die neue Regierung Fuß."
  },
+ "je_te_occ_land_rebels": {
+  "en": "A [concept_te_rebellion] here holds #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_held')|0]#! of 100 ground and takes #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! points a month from the new government. The occupier's army fights it beside ours.",
+  "de": "Eine [concept_te_rebellion] hier hält #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_held')|0]#! von 100 Gebietspunkten und nimmt der neuen Regierung #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! Punkte pro Monat. Die Armee der Besatzungsmacht bekämpft sie an der Seite unserer."
+ },
  "je_te_occ_land_stance_0": {
   "en": "We are waiting it out.",
   "de": "Wir warten ab."
@@ -11115,6 +11119,10 @@
   "en": "We changed the government of a beaten country and stayed. A government that its people accept takes root and will stand when we leave. Few will defend one that they don't accept.",
   "de": "Wir haben die Regierung eines geschlagenen Landes ausgewechselt und sind geblieben. Eine Regierung, die ihr Volk akzeptiert, fasst Fuß und hat Bestand, wenn wir gehen. Eine, die es nicht akzeptiert, werden nur wenige verteidigen."
  },
+ "je_te_occ_power_rebels": {
+  "en": "A [concept_te_rebellion] there takes #R [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! points a month from that government. A part of our army fights it.",
+  "de": "Eine [concept_te_rebellion] dort nimmt dieser Regierung #R [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! Punkte pro Monat. Ein Teil unserer Armee bekämpft sie."
+ },
  "je_te_occ_power_stance_1": {
   "en": "Its government cooperates with us.",
   "de": "Die Regierung dort arbeitet mit uns zusammen."
@@ -11144,28 +11152,64 @@
   "de": "Die neue Regierung ist zu #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! verwurzelt und gewinnt #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! Punkte im Monat. Bei #v 75%#! hat sie Bestand, wenn die Besatzungsmacht abzieht, und unter #v 40%#! werden sie nur wenige verteidigen.\\n\\nDie Zustimmung liegt bei #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! und bewegt sich auf #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#! zu.\\n• Besatzung: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• [concept_legitimacy] der Regierung: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• Der Kurs: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• Ihre Haltung: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_stance')|+=0]\\n• Ein Abzugstermin ist genannt: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Verbitterung aus dem Krieg: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Jahre der Besatzung: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]"
  },
  "je_te_occupation": {
-  "en": "Occupied Land",
-  "de": "Besetzte Gebiete"
+  "en": "Resistance to Occupation",
+  "de": "Widerstand gegen die Besatzung"
+ },
+ "je_te_occupation_armed": {
+  "en": "Other countries are sending [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] arms, which land on its coasts and borders and spread inland. They raise Resistance in the states we hold there by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_a_arms')|0]#! on average.",
+  "de": "Andere Länder schicken [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetAltName('DAT')] Waffen, die an den Küsten und Grenzen landen und sich ins Landesinnere ausbreiten. Sie erhöhen den Widerstand in den Staaten, die wir dort halten, im Durchschnitt um #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_a_arms')|0]#!."
+ },
+ "je_te_occupation_by_law": {
+  "en": "Our [concept_law] in the group $lawgroup_rules_of_war$ sets it until we choose one.",
+  "de": "Unser [concept_law] in der Gruppe $lawgroup_rules_of_war$ legt sie fest, bis wir eine wählen."
+ },
+ "je_te_occupation_chosen": {
+  "en": "We chose it, and it stands in later wars until we change it.",
+  "de": "Wir haben sie gewählt, und sie gilt auch in späteren Kriegen, bis wir sie ändern."
  },
  "je_te_occupation_costs": {
-  "en": "Resistance is highest in [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName], at #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_worst_level')|0]#!. It changes our weekly [concept_war_support] in that war by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|2]#!, and our armies use more supplies and recover morale more slowly.\\nStates we take from a country in which Resistance is 40 or more stay bitter for five years, with less tax and worse effects from [concept_turmoil].",
-  "de": "Der Widerstand ist [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetAltName('IN')] am stärksten, mit #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_worst_level')|0]#!. Er verändert unseren wöchentlichen [concept_war_support] in diesem Krieg um #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|2]#!, und unsere Armeen verbrauchen mehr Nachschub und erholen ihre Moral langsamer.\\nStaaten, die wir einem Land abnehmen, in dem der Widerstand mindestens 40 beträgt, bleiben fünf Jahre lang verbittert, mit weniger Steuern und schlimmeren Auswirkungen durch [concept_turmoil]."
+  "en": "[concept_te_resistance] in [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_level')|0]#!, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_target')|0]#!\\n• [concept_war_support] in that war: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|+=2]#! a week\\n• Supplies our armies use: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_supply')|=-%1]\\n• Morale our armies recover: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_morale')|+=%1]#!\\nThese are in full once half of that country's people live under occupation. A state taken in the peace is harder to keep the more it resisted.",
+  "de": "[concept_te_resistance] [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetAltName('IN')]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_level')|0]#!, bewegt sich auf #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_target')|0]#! zu\\n• [concept_war_support] in diesem Krieg: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|+=2]#! pro Woche\\n• Nachschubverbrauch unserer Armeen: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_supply')|=-%1]\\n• Moralerholung unserer Armeen: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_morale')|+=%1]#!\\nDiese gelten voll, sobald die Hälfte der Bevölkerung dieses Landes unter Besatzung lebt. Ein im Frieden genommener Staat ist umso schwerer zu halten, je mehr er Widerstand geleistet hat."
  },
  "je_te_occupation_invalid_conclusion_desc": {
   "en": "We no longer hold land whose people resist us.",
   "de": "Wir halten kein Land mehr, dessen Bevölkerung sich uns widersetzt."
  },
+ "je_te_occupation_over": {
+  "en": "The war is over, and so is what the occupation cost us. This entry closes within a few days.",
+  "de": "Der Krieg ist vorbei und damit auch das, was uns die Besatzung gekostet hat. Dieser Eintrag wird in wenigen Tagen geschlossen."
+ },
+ "je_te_occupation_police": {
+  "en": "Military police: garrisons at home can spare #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_men')|D]#! of the #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! soldiers it takes to police the land we hold. At full strength they lower where Resistance is heading by #v 30#!, now by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_points_shown')|0]#!. About #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_dead')|D]#! of them die each month.",
+  "de": "Militärpolizei: Die Garnisonen in der Heimat können #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_men')|D]#! der #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! Soldaten entbehren, die nötig sind, um das Land zu überwachen, das wir halten. In voller Stärke senken sie den Zielwert des Widerstands um #v 30#!, derzeit um #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_points_shown')|0]#!. Etwa #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_dead')|D]#! von ihnen sterben pro Monat."
+ },
  "je_te_occupation_reason": {
   "en": "We hold land whose people have not stopped fighting. Trains arrive late or not at all, and the garrison commanders ask every week what they are allowed to do about it.",
   "de": "Wir halten Land, dessen Bevölkerung nicht aufgehört hat zu kämpfen. Züge kommen verspätet oder gar nicht an, und die Garnisonskommandanten fragen jede Woche, was sie dagegen tun dürfen."
  },
+ "je_te_occupation_status_front": {
+  "en": "Our posture is #v Front First#!, which costs nothing.",
+  "de": "Unsere Haltung ist #v Front zuerst#!, was nichts kostet."
+ },
+ "je_te_occupation_status_harsh": {
+  "en": "Our posture is #v Harsh When Provoked#!, which costs #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month now.",
+  "de": "Unsere Haltung ist #v Hart bei Provokation#!, was derzeit #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] pro Monat kostet."
+ },
+ "je_te_occupation_status_neglected": {
+  "en": "Our posture is #v Win Over the Neglected#!, which costs #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority].",
+  "de": "Unsere Haltung ist #v Vernachlässigte gewinnen#!, was #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! pro Monat und #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority] kostet."
+ },
  "je_te_occupation_status_pacification": {
-  "en": "Our posture is #v Pacification#!. We spend #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! a month and 100 [concept_authority] on food, police and public works in the occupied land.",
-  "de": "Unsere Haltung ist #v Befriedung#!. Wir geben #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! pro Monat und 100 [concept_authority] für Nahrung, Polizei und öffentliche Arbeiten in den besetzten Gebieten aus."
+  "en": "Our posture is #v Pacification#!, which costs #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]. Their government pays the money out to the people.",
+  "de": "Unsere Haltung ist #v Befriedung#!, was #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! pro Monat und #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority] kostet. Die Regierung des besetzten Landes zahlt das Geld an die Menschen aus."
  },
  "je_te_occupation_status_reprisals": {
-  "en": "Our posture is #v Reprisals#!. We punish whole districts for each attack, which costs us #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] a month.",
-  "de": "Unsere Haltung ist #v Vergeltung#!. Wir bestrafen für jeden Anschlag ganze Bezirke, was uns #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] pro Monat kostet."
+  "en": "Our posture is #v Reprisals#!, which costs #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month.",
+  "de": "Unsere Haltung ist #v Vergeltung#!, was #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] pro Monat kostet."
+ },
+ "je_te_occupation_unpaid": {
+  "en": "We are in default, so no relief is sent and the states we hold are left alone.",
+  "de": "Wir sind im Zahlungsausfall, daher wird keine Hilfe geschickt, und die Staaten, die wir halten, bleiben sich selbst überlassen."
  },
  "je_te_one_party": {
   "en": "The Party Leadership",
@@ -11491,9 +11535,17 @@
   "en": "The fighting is over. The [concept_te_reb_campaign] fades each month, and this entry closes when it reaches zero.",
   "de": "Die Kämpfe sind vorbei. Der [concept_te_reb_campaign] klingt jeden Monat ab, und dieser Eintrag schließt sich, wenn er bei null ist."
  },
+ "je_te_rebellions_status_garrisons": {
+  "en": "No one is fighting. Some of our land is held by soldiers, because its people rebelled or because we took it in a war.",
+  "de": "Niemand kämpft. Ein Teil unseres Landes wird von Soldaten gehalten, weil seine Bevölkerung rebelliert hat oder weil wir es in einem Krieg genommen haben."
+ },
  "je_te_resistance": {
   "en": "The Resistance",
   "de": "Der Widerstand"
+ },
+ "je_te_resistance_clear": {
+  "en": "No enemy holds a state of ours at present. If one is occupied, its people resist.",
+  "de": "Derzeit hält kein Feind einen unserer Staaten. Wird einer besetzt, leistet seine Bevölkerung Widerstand."
  },
  "je_te_resistance_invalid_conclusion_desc": {
   "en": "The occupation is over.",
@@ -11504,12 +11556,16 @@
   "de": "Fremde Soldaten halten einen Teil unseres Landes, und die Menschen dort bekämpfen sie ohne Uniformen. Nachts werden Bahnstrecken durchtrennt, Patrouillen verschwinden, und der Besatzer braucht jeden Monat mehr Soldaten, um dieselben Städte zu halten."
  },
  "je_te_resistance_status": {
-  "en": "Resistance wears down the enemy who occupies us. Without a People's War, it doesn't help our own army.",
-  "de": "Der Widerstand zermürbt den Feind, der uns besetzt. Ohne Volkskrieg hilft er unserer eigenen Armee nicht."
+  "en": "Enemies hold #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! of our people. [concept_te_resistance] in the states they hold is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! on average, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\n• Provinces we lose in a defeat: #G [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_lost_shown')|%0]#!\\n• Defense of our own land: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_defense_shown')|%0]#!\\n• [concept_war_support]: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fighting_on')|2]#! a week\\nThis is in full once half of our people live under occupation.",
+  "de": "Feinde halten #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! unserer Bevölkerung. Der [concept_te_resistance] in den Staaten, die sie halten, liegt im Durchschnitt bei #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! und bewegt sich auf #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#! zu.\\n• Bei einer Niederlage verlorene Provinzen: #G [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_lost_shown')|%0]#!\\n• Verteidigung des eigenen Landes: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_defense_shown')|%0]#!\\n• [concept_war_support]: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fighting_on')|2]#! pro Woche\\nDies gilt voll, sobald die Hälfte unserer Bevölkerung unter Besatzung lebt."
+ },
+ "je_te_resistance_status_colony": {
+  "en": "Enemies hold #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! of our people. [concept_te_resistance] in the states they hold is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! on average, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\nIt costs them supplies, morale and [concept_war_support]. Our own army fights as $decol_iw_fighters_modifier$ gives it, occupied or not.",
+  "de": "Feinde halten #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! unserer Bevölkerung. Der [concept_te_resistance] in den Staaten, die sie halten, liegt im Durchschnitt bei #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! und bewegt sich auf #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#! zu.\\nEr kostet sie Nachschub, Moral und [Concept('concept_war_support','Kriegswillen')]. Unsere eigene Armee kämpft so, wie es $decol_iw_fighters_modifier$ vorgibt, besetzt oder nicht."
  },
  "je_te_resistance_terms": {
-  "en": "Resistance is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. It rises by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] a month and falls by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Occupied land: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• The larger army of [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Foreign Arms: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• Our government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• The occupier's posture: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nA People's War multiplies the first four by 1.5. Past reprisals keep Resistance from falling below [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0].",
-  "de": "Der Widerstand bewegt sich auf #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#! zu. Er steigt um bis zu [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] pro Monat und sinkt um bis zu [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Besetzte Gebiete: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• Die größere Armee [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetAltName('GEN')]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Ausländische Waffen: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• [concept_legitimacy] unserer Regierung: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• Die Haltung des Besatzers: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nEin Volkskrieg multipliziert die ersten vier mit 1,5. Frühere Vergeltung verhindert, dass der Widerstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0] sinkt."
+  "en": "Each state in the list has its own Resistance. The $decree_te_arm_guerrillas$ [concept_decree] raises it. Occupied states pay up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 20%#! worse. When the war ends, the rifles stay in the villages for ten years, whoever has the state.",
+  "de": "Jeder Staat in der Liste hat seinen eigenen Widerstand. Der [concept_decree] $decree_te_arm_guerrillas$ erhöht ihn. Besetzte Staaten zahlen bis zu #R 10%#! weniger Steuern, und die Auswirkungen von [concept_turmoil] sind dort bis zu #R 20%#! schlimmer. Wenn der Krieg endet, bleiben die Gewehre zehn Jahre lang in den Dörfern, egal wer den Staat besitzt."
  },
  "je_te_superpowers": {
   "en": "Superpower Rivalry",

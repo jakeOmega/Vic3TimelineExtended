@@ -4803,13 +4803,45 @@
   "en": "Share of the [concept_state] taken",
   "ko": "차지한 [concept_state]의 비율"
  },
+ "TE_INS_FRONT_BUTTON": {
+  "en": "Front First",
+  "ko": "전선 우선"
+ },
+ "TE_INS_FRONT_BUTTON_DESC": {
+  "en": "Hold the towns and the railways, and leave the villages alone.",
+  "ko": "도시와 철도를 지키고 마을은 내버려 둡니다."
+ },
+ "TE_INS_HARSH_BUTTON": {
+  "en": "Harsh When Provoked",
+  "ko": "도발 시 강경 대응"
+ },
+ "TE_INS_HARSH_BUTTON_DESC": {
+  "en": "Leave a state alone until it fights hard, and then take reprisals there.",
+  "ko": "주가 거세게 저항할 때까지는 내버려 두다가, 그때 그곳에 보복을 가합니다."
+ },
+ "TE_INS_NEGLECTED_BUTTON": {
+  "en": "Win Over the Neglected",
+  "ko": "소외 계층 포섭"
+ },
+ "TE_INS_NEGLECTED_BUTTON_DESC": {
+  "en": "Send relief only to people their own country treats badly.",
+  "ko": "자국에서 푸대접받는 사람들에게만 구호를 보냅니다."
+ },
  "TE_INS_PACIFICATION_BUTTON": {
   "en": "Pacification",
   "ko": "선무"
  },
  "TE_INS_PACIFICATION_BUTTON_DESC": {
-  "en": "Bring food, police and public works to the occupied land.",
-  "ko": "점령지에 식량, 경찰, 공공사업을 들입니다."
+  "en": "Send money for food and public works to the occupied land.",
+  "ko": "점령지에 식량과 공공사업을 위한 자금을 보냅니다."
+ },
+ "TE_INS_POLICE_BUTTON": {
+  "en": "Raise Military Police",
+  "ko": "헌병 편성"
+ },
+ "TE_INS_POLICE_BUTTON_DESC": {
+  "en": "Quarter more soldiers in our quiet states, and send them to the occupied land.",
+  "ko": "평온한 주에 병사를 더 주둔시켜 점령지로 보냅니다."
  },
  "TE_INS_REPRISALS_BUTTON": {
   "en": "Reprisals",
@@ -5034,6 +5066,26 @@
  "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
   "en": "Return the police to their ordinary size and powers.",
   "ko": "경찰을 평소의 규모와 권한으로 되돌립니다."
+ },
+ "TE_PX_ACCEPT_ARMED": {
+  "en": "from the arms it already receives",
+  "ko": "이미 받고 있는 무기의 영향"
+ },
+ "TE_PX_ACCEPT_BASE": {
+  "en": "from what it will owe for the arms",
+  "ko": "무기를 받고 지게 될 빚의 영향"
+ },
+ "TE_PX_ACCEPT_NEED": {
+  "en": "from facing a stronger army",
+  "ko": "더 강한 군대를 상대하는 영향"
+ },
+ "TE_PX_ACCEPT_OPPOSED": {
+  "en": "from our opposed politics",
+  "ko": "상반된 정치의 영향"
+ },
+ "TE_PX_ACCEPT_RIVAL": {
+  "en": "from our rivalry",
+  "ko": "경쟁 관계의 영향"
  },
  "TE_REC_ACCEPT_BASE": {
   "en": "An obligation is worth having",
@@ -13555,6 +13607,10 @@
   "en": "Long Campaign",
   "ko": "장기 작전"
  },
+ "concept_te_reb_garrison": {
+  "en": "Garrison",
+  "ko": "주둔군"
+ },
  "concept_te_reb_ground": {
   "en": "Ground Held",
   "ko": "장악 지역"
@@ -13566,6 +13622,10 @@
  "concept_te_spr_strain": {
   "en": "Strain",
   "ko": "대립도"
+ },
+ "concept_te_unwilling_people": {
+  "en": "Unwilling People",
+  "ko": "비협조 인구"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -42859,6 +42919,70 @@
   "en": "The exchange rate is under par. What this country sells abroad is cheap and what it buys is expensive — by one and a quarter per cent for every point of the index.",
   "ko": "환율이 액면가를 밑돕니다. 이 국가가 해외에 파는 것은 싸고 사는 것은 비쌉니다. 지수 1포인트당 1.25%씩입니다."
  },
+ "te_gar_all_label": {
+  "en": "Soldiers in garrisons",
+  "ko": "주둔군 병사"
+ },
+ "te_gar_all_tt": {
+  "en": "The soldiers in the states that need a [concept_te_reb_garrison], and how many those states need. The list above shows the worst held, eight at most.",
+  "ko": "[concept_te_reb_garrison]이 필요한 주의 병사 수와 그 주들에 필요한 수입니다. 위 목록은 가장 허술하게 지켜지는 주를 최대 여덟 곳까지 보여 줍니다."
+ },
+ "te_gar_all_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_gar_all_have')|D]#! of #v [Country.MakeScope.ScriptValue('te_gar_all_need')|D]#!",
+  "ko": "#v [Country.MakeScope.ScriptValue('te_gar_all_have')|D]#! / #v [Country.MakeScope.ScriptValue('te_gar_all_need')|D]#!"
+ },
+ "te_gar_order_name": {
+  "en": "Standing Order",
+  "ko": "상시 명령"
+ },
+ "te_gar_order_start_tt": {
+  "en": "We build garrisons where they are needed, and take down those we no longer need. A level costs about #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_gar_level_price')|K]#! to raise, and we add at most three a month in a state. The larger cost is the upkeep: wages, weapons, food and clothes, for as long as it stands. Nothing is built while we cannot pay for it.",
+  "ko": "필요한 곳에 주둔군을 짓고, 더는 필요 없는 주둔군은 철거합니다. 한 레벨을 세우는 데 약 #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_gar_level_price')|K]#!가 들며, 주마다 한 달에 최대 세 레벨을 늘립니다. 더 큰 비용은 유지비입니다. 임금, 무기, 식량, 의복이 주둔군이 있는 동안 계속 듭니다. 비용을 감당할 수 없는 동안에는 아무것도 짓지 않습니다."
+ },
+ "te_gar_order_stop_tt": {
+  "en": "The order is on. If we end it, no garrison is built or taken down unless we do it ourselves.",
+  "ko": "명령이 시행 중입니다. 명령을 끝내면 우리가 직접 하지 않는 한 주둔군을 짓거나 철거하지 않습니다."
+ },
+ "te_gar_order_text": {
+  "en": "Build garrisons where they are needed, and take them down where they are not.",
+  "ko": "필요한 곳에 주둔군을 짓고, 필요 없는 곳에서는 철거합니다."
+ },
+ "te_gar_row_arms": {
+  "en": "\\n\\nHow many people a soldier can hold, by weapons:\\nOurs now: #v [State.MakeScope.ScriptValue('te_gar_shown_arms_ours')|2]#!\\nTheirs then: #v [State.MakeScope.ScriptValue('te_gar_arms_theirs')|2]#!\\nSo we need #v [State.MakeScope.ScriptValue('te_gar_arms_ratio')|%0]#! of the soldiers that equal weapons would take.",
+  "ko": "\\n\\n무기에 따라 병사 한 명이 억누를 수 있는 인원:\\n현재 우리: #v [State.MakeScope.ScriptValue('te_gar_shown_arms_ours')|2]#!\\n당시 상대: #v [State.MakeScope.ScriptValue('te_gar_arms_theirs')|2]#!\\n따라서 무기가 대등할 때 필요한 병사의 #v [State.MakeScope.ScriptValue('te_gar_arms_ratio')|%0]#!가 필요합니다."
+ },
+ "te_gar_row_both": {
+  "en": "\\nThe larger of the two counts.",
+  "ko": "\\n두 값 중 더 큰 값입니다."
+ },
+ "te_gar_row_rose": {
+  "en": "\\nRebelled: #v [State.MakeScope.ScriptValue('te_gar_shown_rose')|%0]#!, falling to #v 20%#! over twenty years",
+  "ko": "\\n반란 발생: #v [State.MakeScope.ScriptValue('te_gar_shown_rose')|%0]#!, 20년에 걸쳐 #v 20%#!까지 감소"
+ },
+ "te_gar_row_soldiers": {
+  "en": "#v [State.MakeScope.ScriptValue('te_gar_soldiers')|D]#! of #v [State.MakeScope.ScriptValue('te_gar_need_shown')|D]#!",
+  "ko": "#v [State.MakeScope.ScriptValue('te_gar_soldiers')|D]#! / #v [State.MakeScope.ScriptValue('te_gar_need_shown')|D]#!"
+ },
+ "te_gar_row_tt": {
+  "en": "#b [State.GetName]#!\\n[concept_te_unwilling_people]: #v [State.MakeScope.Var('te_gar_people').GetValue|D]#!\\n\\nShare of a full garrison needed:[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_war'), '(CFixedPoint)0'), 'te_gar_row_war')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_rose'), '(CFixedPoint)0'), 'te_gar_row_rose')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_both'), '(CFixedPoint)0'), 'te_gar_row_both')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_arms'), '(CFixedPoint)0'), 'te_gar_row_arms')]\\n\\nThe need ends once fewer than 10,000 people are unwilling.\\n\\nChance of a [concept_te_rebellion] here, compared with a state half as well held as it needs: #v [State.MakeScope.ScriptValue('te_gar_chance_mult')|%0]#!",
+  "ko": "#b [State.GetName]#!\\n[concept_te_unwilling_people]: #v [State.MakeScope.Var('te_gar_people').GetValue|D]#!\\n\\n필요한 완전 주둔군 비율:[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_war'), '(CFixedPoint)0'), 'te_gar_row_war')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_rose'), '(CFixedPoint)0'), 'te_gar_row_rose')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_both'), '(CFixedPoint)0'), 'te_gar_row_both')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_arms'), '(CFixedPoint)0'), 'te_gar_row_arms')]\\n\\n비협조 인구가 10,000명 미만이 되면 필요가 사라집니다.\\n\\n필요 병력의 절반을 갖춘 주와 비교한 이곳의 [concept_te_rebellion] 가능성: #v [State.MakeScope.ScriptValue('te_gar_chance_mult')|%0]#!"
+ },
+ "te_gar_row_war": {
+  "en": "\\nTaken in a war: #v [State.MakeScope.ScriptValue('te_gar_shown_war')|%0]#!, falling to #v [State.MakeScope.ScriptValue('te_gar_shown_war_end')|%0]#! over twenty years",
+  "ko": "\\n전쟁으로 점령: #v [State.MakeScope.ScriptValue('te_gar_shown_war')|%0]#!, 20년에 걸쳐 #v [State.MakeScope.ScriptValue('te_gar_shown_war_end')|%0]#!까지 감소"
+ },
+ "te_gar_word_held": {
+  "en": "#G Held#!",
+  "ko": "#G 장악#!"
+ },
+ "te_gar_word_open": {
+  "en": "#R Exposed#!",
+  "ko": "#R 무방비#!"
+ },
+ "te_gar_word_thin": {
+  "en": "Stretched",
+  "ko": "병력 부족"
+ },
  "te_grid_bld_flow": {
   "en": "[State.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K] a week",
   "ko": "주당 [State.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K]"
@@ -43971,17 +44095,225 @@
   "en": "Bond fortunes have vanished: every state's [concept_inheritance_concentration] fell by #v 5#! when the crisis broke.",
   "ko": "채권 재산이 사라졌습니다. 위기가 터지자 모든 주의 [concept_inheritance_concentration]이 #v 5#! 감소했습니다."
  },
+ "te_ins_act_none": {
+  "en": "Left alone",
+  "ko": "방치"
+ },
+ "te_ins_bar_arms_ours_1_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]",
+  "ko": "[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]의 무기"
+ },
+ "te_ins_bar_arms_ours_2_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]",
+  "ko": "[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]의 무기"
+ },
+ "te_ins_bar_arms_ours_3_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName]",
+  "ko": "[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName]의 무기"
+ },
+ "te_ins_bar_arms_ours_many_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName] and others",
+  "ko": "[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName] 등의 무기"
+ },
+ "te_ins_bar_arms_theirs_1_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]",
+  "ko": "[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]의 무기"
+ },
+ "te_ins_bar_arms_theirs_2_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]",
+  "ko": "[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]의 무기"
+ },
+ "te_ins_bar_arms_theirs_3_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName]",
+  "ko": "[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName]의 무기"
+ },
+ "te_ins_bar_arms_theirs_many_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName] and others",
+  "ko": "[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName] 등의 무기"
+ },
+ "te_ins_bar_arms_tt": {
+  "en": "Arms sent by other countries",
+  "ko": "다른 국가가 보낸 무기"
+ },
+ "te_ins_bar_army_theirs_tt": {
+  "en": "Our larger army",
+  "ko": "우리의 더 큰 군대"
+ },
+ "te_ins_bar_army_tt": {
+  "en": "The occupier's larger army",
+  "ko": "점령국의 더 큰 군대"
+ },
+ "te_ins_bar_floor_tt": {
+  "en": "The memory of past reprisals",
+  "ko": "과거 보복의 기억"
+ },
+ "te_ins_bar_ground_tt": {
+  "en": "Mountains, forests and swamps to hide in",
+  "ko": "숨을 수 있는 산, 숲, 늪"
+ },
+ "te_ins_bar_kin_theirs_tt": {
+  "en": "Our own people living there",
+  "ko": "그곳에 사는 우리 국민"
+ },
+ "te_ins_bar_kin_tt": {
+  "en": "The occupier's own people living there",
+  "ko": "그곳에 사는 점령국 국민"
+ },
+ "te_ins_bar_land_tt": {
+  "en": "Land under occupation",
+  "ko": "점령된 영토"
+ },
+ "te_ins_bar_limit_tt": {
+  "en": "The limit on a month: 6 up, 3 down",
+  "ko": "월간 한도: 상승 6, 하락 3"
+ },
+ "te_ins_bar_near_tt": {
+  "en": "Reprisals in the states beside them",
+  "ko": "인접 주의 보복"
+ },
+ "te_ins_bar_now_tt": {
+  "en": "Its present level",
+  "ko": "현재 수준"
+ },
+ "te_ins_bar_people_theirs_tt": {
+  "en": "Their own nation's people",
+  "ko": "상대국 국민"
+ },
+ "te_ins_bar_people_tt": {
+  "en": "Our own nation's people",
+  "ko": "우리 국민"
+ },
+ "te_ins_bar_police_theirs_tt": {
+  "en": "Our military police",
+  "ko": "우리의 헌병"
+ },
+ "te_ins_bar_police_tt": {
+  "en": "The occupier's military police",
+  "ko": "점령국의 헌병"
+ },
+ "te_ins_bar_posture_theirs_tt": {
+  "en": "Our posture",
+  "ko": "우리의 태세"
+ },
+ "te_ins_bar_posture_tt": {
+  "en": "The occupier's posture",
+  "ko": "점령국의 태세"
+ },
+ "te_ins_bar_standing_theirs_tt": {
+  "en": "Their government's [concept_legitimacy]",
+  "ko": "상대국 정부의 [concept_legitimacy]"
+ },
+ "te_ins_bar_standing_tt": {
+  "en": "Our government's [concept_legitimacy]",
+  "ko": "우리 정부의 [concept_legitimacy]"
+ },
  "te_ins_bitter_peace_modifier": {
   "en": "Bitter Peace",
   "ko": "가혹한 강화"
  },
+ "te_ins_front_button_tt": {
+  "en": "We leave the occupied states alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_front')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ko": "점령된 주를 내버려 둡니다.\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]의 저항은 #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_front')|0]#!(을)를 향해 움직이게 됩니다. 현재는 #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!입니다."
+ },
+ "te_ins_front_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_front')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_front')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_front')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_front')|+=%1]",
+  "ko": "이 태세와 비교:\\n• 저항이 향하는 수준: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_front')|=-0]\\n• [concept_war_support]: 그 수준에 도달하면 매주 [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_front')|+=2]\\n• 우리 군대의 보급품 사용량: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_front')|=-%1]\\n• 우리 군대의 사기 회복: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_front')|+=%1]"
+ },
+ "te_ins_front_costs_tt": {
+  "en": "It costs nothing",
+  "ko": "비용이 들지 않음"
+ },
+ "te_ins_harsh_button_tt": {
+  "en": "A state whose Resistance reaches #v 60#! is put under Reprisals until it is below #v 40#!. The others are left alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_harsh')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ko": "저항이 #v 60#!에 이른 주는 #v 40#! 아래로 떨어질 때까지 보복을 받습니다. 다른 주는 내버려 둡니다.\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]의 저항은 #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_harsh')|0]#!(을)를 향해 움직이게 됩니다. 현재는 #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!입니다."
+ },
+ "te_ins_harsh_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_harsh')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_harsh')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_harsh')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_harsh')|+=%1]",
+  "ko": "이 태세와 비교:\\n• 저항이 향하는 수준: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_harsh')|=-0]\\n• [concept_war_support]: 그 수준에 도달하면 매주 [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_harsh')|+=2]\\n• 우리 군대의 보급품 사용량: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_harsh')|=-%1]\\n• 우리 군대의 사기 회복: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_harsh')|+=%1]"
+ },
+ "te_ins_harsh_costs_tt": {
+  "en": "[concept_infamy]: #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_harsh')|2]#! a month at the present Resistance",
+  "ko": "[concept_infamy]: 현재 저항 수준에서 매월 #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_harsh')|2]#!"
+ },
+ "te_ins_how_after": {
+  "en": "A state taken in the peace remembers. It needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years, and from 60 a [concept_te_rebellion] is twice as likely there in the first year.\\n\\nThe rifles stay in the villages for ten years. If their country keeps the state, they arm criminals, organizations and rebels there.",
+  "ko": "강화로 빼앗긴 주는 기억합니다. 저항이 거셌을수록 더 큰 [concept_te_reb_garrison]이 필요합니다. 40부터는 5년 동안 앙금이 남고, 60부터는 첫 1년 동안 그곳의 [concept_te_rebellion] 가능성이 두 배가 됩니다.\\n\\n소총은 10년 동안 마을에 남습니다. 원래 국가가 그 주를 유지하면 소총은 그곳의 범죄자, 조직, 반군을 무장시킵니다."
+ },
+ "te_ins_how_arms": {
+  "en": "Arms sent from abroad reach the coast and the senders' borders at once. From there they spread by up to 3 points a month, until a state has as many as its best-supplied neighbor. If the senders stop, the arms run out.\\n\\nThe $decree_te_arm_guerrillas$ [concept_decree] arms the people of one of our own states, before the enemy comes or after.",
+  "ko": "해외에서 보낸 무기는 해안과 보낸 국가의 국경에 곧바로 도착합니다. 거기서부터 매달 최대 3포인트씩 퍼져, 주는 보급이 가장 좋은 이웃 주만큼 갖게 됩니다. 보내는 국가가 중단하면 무기는 바닥납니다.\\n\\n$decree_te_arm_guerrillas$ [concept_decree]은 적이 오기 전이든 후든 우리 주 한 곳의 사람들을 무장시킵니다."
+ },
+ "te_ins_how_costs": {
+  "en": "The average of the occupied states helps their country lose fewer provinces, defend its land and keep fighting. It costs the occupier [concept_war_support], supplies and morale. Both are in full once half of the country's people live under occupation, and smaller in proportion before that.",
+  "ko": "점령된 주들의 평균은 해당 국가가 프로빈스를 덜 잃고, 국토를 방어하고, 계속 싸우는 데 도움이 됩니다. 점령국은 [concept_war_support], 보급품, 사기를 잃습니다. 국가 인구의 절반이 점령하에 있으면 양쪽 효과가 전부 적용되며, 그 전에는 비례해서 작게 적용됩니다."
+ },
+ "te_ins_how_header": {
+  "en": "How Resistance Works",
+  "ko": "저항의 작동 방식"
+ },
+ "te_ins_how_police": {
+  "en": "Soldiers that our garrisons at home can spare serve in the occupied land, whatever our posture. One for every 100 people is full strength. Some of them are killed, more where Resistance is high.",
+  "ko": "국내 주둔군이 내줄 수 있는 병사는 태세와 상관없이 점령지에서 복무합니다. 인구 100명당 한 명이면 병력이 완전한 것입니다. 일부는 전사하며, 저항이 거센 곳일수록 더 많이 죽습니다."
+ },
+ "te_ins_how_postures": {
+  "en": "One posture covers every state we occupy, and it can change every six months.\\n\\nFront First leaves the states alone. Pacification sends money, which their government pays out to the people, and works best on people their own country treats badly. Reprisals cost [concept_infamy] and work at once, but people remember them until the war ends.\\n\\nHarsh When Provoked takes reprisals only where Resistance has reached 60. Win Over the Neglected sends relief only to people their own country treats badly.",
+  "ko": "하나의 태세가 우리가 점령한 모든 주에 적용되며, 6개월마다 바꿀 수 있습니다.\\n\\n전선 우선은 주를 내버려 둡니다. 선무는 상대국 정부가 국민에게 지급할 자금을 보내며, 자국에서 푸대접받는 사람들에게 가장 효과적입니다. 보복은 [concept_infamy]의 대가를 치르며 즉시 효과를 내지만, 사람들은 전쟁이 끝날 때까지 이를 기억합니다.\\n\\n도발 시 강경 대응은 저항이 60에 이른 곳에만 보복을 가합니다. 소외 계층 포섭은 자국에서 푸대접받는 사람들에게만 구호를 보냅니다."
+ },
+ "te_ins_how_states": {
+  "en": "A state is occupied once enemies hold half of it, and its people begin to resist whoever holds the most of it. Each month its [concept_te_resistance] moves toward a figure that adds up its people, its land, the two armies, the occupied government, foreign arms and what the occupier does there, by at most 6 up or 3 down. Hover over a state in the list to see each part.\\n\\nThe occupied nation's own people resist most. The occupier's own people do not resist at all, and they keep the others from hiding weapons.",
+  "ko": "적이 주의 절반을 차지하면 점령된 것이며, 그곳 사람들은 가장 많은 땅을 차지한 국가에 저항하기 시작합니다. 매달 [concept_te_resistance]은 인구, 지형, 양측 군대, 점령당한 정부, 외국의 무기, 점령국의 행동을 합한 수치를 향해 최대 6씩 오르거나 3씩 내립니다. 목록의 주에 마우스를 올리면 각 항목을 볼 수 있습니다.\\n\\n점령당한 국가의 국민이 가장 거세게 저항합니다. 점령국의 국민은 전혀 저항하지 않으며, 다른 사람들이 무기를 숨기지 못하게 합니다."
+ },
+ "te_ins_how_sub_after": {
+  "en": "After the War",
+  "ko": "전쟁 이후"
+ },
+ "te_ins_how_sub_arms": {
+  "en": "Arms",
+  "ko": "무기"
+ },
+ "te_ins_how_sub_costs": {
+  "en": "What It Does",
+  "ko": "효과"
+ },
+ "te_ins_how_sub_police": {
+  "en": "Military Police",
+  "ko": "헌병"
+ },
+ "te_ins_how_sub_postures": {
+  "en": "The Occupier's Posture",
+  "ko": "점령국의 태세"
+ },
+ "te_ins_how_sub_states": {
+  "en": "A State's Resistance",
+  "ko": "주의 저항"
+ },
+ "te_ins_neglected_button_tt": {
+  "en": "States where at least half of the people have low [concept_acceptance] in their own country are put under Pacification, which works best on them. The others are left alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_neglected')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ko": "인구의 절반 이상이 자국에서 낮은 [concept_acceptance]를 받는 주는 가장 효과가 큰 선무를 받습니다. 다른 주는 내버려 둡니다.\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]의 저항은 #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_neglected')|0]#!(을)를 향해 움직이게 됩니다. 현재는 #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!입니다."
+ },
+ "te_ins_neglected_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_neglected')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_neglected')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_neglected')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_neglected')|+=%1]",
+  "ko": "이 태세와 비교:\\n• 저항이 향하는 수준: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_neglected')|=-0]\\n• [concept_war_support]: 그 수준에 도달하면 매주 [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_neglected')|+=2]\\n• 우리 군대의 보급품 사용량: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_neglected')|=-%1]\\n• 우리 군대의 사기 회복: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_neglected')|+=%1]"
+ },
+ "te_ins_neglected_costs_tt": {
+  "en": "We send #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_neglected')|K]#! a month, which their government pays out to the people in those states. It also uses #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_neglected')|0]#! [concept_authority]",
+  "ko": "매월 #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_neglected')|K]#!를 보내며, 상대국 정부가 이를 해당 주의 사람들에게 지급합니다. 또한 [concept_authority] #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_neglected')|0]#!을 사용합니다"
+ },
  "te_ins_occupation_bar_name": {
   "en": "Resistance We Face",
-  "ko": "우리가 맞선 레지스탕스"
+  "ko": "우리가 맞선 저항"
  },
  "te_ins_pacification_button_tt": {
-  "en": "The Resistance we face moves toward a level #G 25#! points lower. We pay #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! each month, and it uses #R 100#! [concept_authority].\\nWe can't change our posture again for six months.",
-  "ko": "우리가 맞선 레지스탕스가 #G 25#!포인트 낮은 수준을 향해 움직입니다. 매달 #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#!를 지급하며, [concept_authority] #R 100#!을 사용합니다.\\n6개월 동안 태세를 다시 바꿀 수 없습니다."
+  "en": "In every state we occupy, where Resistance is heading falls by #v 25#!, and by up to #v 15#! more where the people have low [concept_acceptance] in their own country.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_pacification')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ko": "우리가 점령한 모든 주에서 저항이 향하는 수준이 #v 25#! 낮아지며, 자국에서 낮은 [concept_acceptance]를 받는 사람들이 있는 곳은 최대 #v 15#! 더 낮아집니다.\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]의 저항은 #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_pacification')|0]#!(을)를 향해 움직이게 됩니다. 현재는 #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!입니다."
+ },
+ "te_ins_pacification_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_pacification')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_pacification')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_pacification')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_pacification')|+=%1]",
+  "ko": "이 태세와 비교:\\n• 저항이 향하는 수준: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_pacification')|=-0]\\n• [concept_war_support]: 그 수준에 도달하면 매주 [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_pacification')|+=2]\\n• 우리 군대의 보급품 사용량: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_pacification')|=-%1]\\n• 우리 군대의 사기 회복: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_pacification')|+=%1]"
+ },
+ "te_ins_pacification_costs_tt": {
+  "en": "We send #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_all')|K]#! a month, which their government pays out to the people in those states. It also uses #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_all')|0]#! [concept_authority]",
+  "ko": "매월 #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_all')|K]#!를 보내며, 상대국 정부가 이를 해당 주의 사람들에게 지급합니다. 또한 [concept_authority] #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_all')|0]#!을 사용합니다"
  },
  "te_ins_pacification_modifier": {
   "en": "Pacification",
@@ -43991,21 +44323,109 @@
   "en": "People’s War",
   "ko": "인민 전쟁"
  },
+ "te_ins_police_start_tt": {
+  "en": "We build garrisons in our most populous quiet states, up to three levels a month in each, until there is one soldier for every 100 people under our occupation. We need fewer if our weapons are better than theirs, and more if they are worse. That comes to #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! soldiers, and we can send #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_spare')|D]#! now. A level costs about #R @money![GetPlayer.MakeScope.ScriptValue('te_gar_level_price')|K]#! to raise, and then wages, food, clothes and weapons for as long as it stands. After the war they guard what we took until it has its own garrisons, and are then sent home.",
+  "ko": "인구가 가장 많은 평온한 주에 주둔군을 짓습니다. 주마다 한 달에 최대 세 레벨이며, 우리가 점령한 인구 100명당 병사 한 명이 될 때까지 짓습니다. 우리 무기가 상대보다 좋으면 필요한 수가 줄고, 나쁘면 늘어납니다. 필요한 병사는 #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_needed')|D]#!명이며, 지금 보낼 수 있는 병사는 #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_spare')|D]#!명입니다. 한 레벨을 세우는 데 약 #R @money![GetPlayer.MakeScope.ScriptValue('te_gar_level_price')|K]#!가 들고, 이후 주둔군이 있는 동안 임금, 식량, 의복, 무기가 듭니다. 전쟁이 끝난 후에는 우리가 차지한 곳에 자체 주둔군이 생길 때까지 그곳을 지키다가 귀환합니다."
+ },
+ "te_ins_police_stop_tt": {
+  "en": "The order is on. If we end it, the garrisons it raised are taken down within a month.",
+  "ko": "명령이 시행 중입니다. 명령을 끝내면 이 명령으로 편성한 주둔군은 한 달 안에 철거됩니다."
+ },
+ "te_ins_posture_keep_tt": {
+  "en": "Our law already sets this posture. If we choose it, it stands in later wars too, whatever our law is.",
+  "ko": "우리 법이 이미 이 태세를 정하고 있습니다. 이 태세를 직접 고르면 법이 어떻든 이후의 전쟁에도 유지됩니다."
+ },
  "te_ins_posture_lock_tt": {
   "en": "We have not changed our posture in the last six months",
   "ko": "지난 6개월 동안 태세를 바꾸지 않았음"
  },
+ "te_ins_posture_new_tt": {
+  "en": "We have not chosen this posture already",
+  "ko": "이 태세를 아직 고르지 않았음"
+ },
+ "te_ins_posture_present_tt": {
+  "en": "This is our present posture. Its costs:",
+  "ko": "현재 태세입니다. 비용:"
+ },
+ "te_ins_posture_wait_tt": {
+  "en": "We can't change our posture again for six months.",
+  "ko": "6개월 동안 태세를 다시 바꿀 수 없습니다."
+ },
+ "te_ins_relief_modifier": {
+  "en": "Relief From the Occupier",
+  "ko": "점령국의 구호"
+ },
  "te_ins_reprisals_button_tt": {
-  "en": "The Resistance we face moves toward a level #G 35#! points lower. We gain #R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] each month: 2 under $law_humanitarian_regulations$ or $law_limited_war$, and 1 under any other law.\\nPeople remember. For every six months of reprisals, the lowest level that Resistance can fall to rises by 5.\\nWe can't change our posture again for six months.",
-  "ko": "우리가 맞선 레지스탕스가 #G 35#!포인트 낮은 수준을 향해 움직입니다. 매달 [concept_infamy]이 #R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! 오릅니다. $law_humanitarian_regulations$ 또는 $law_limited_war$ 법에서는 2, 그 밖의 법에서는 1입니다.\\n사람들은 잊지 않습니다. 보복이 6개월 이어질 때마다 레지스탕스가 내려갈 수 있는 최저 수준이 5씩 오릅니다.\\n6개월 동안 태세를 다시 바꿀 수 없습니다."
+  "en": "In every state we occupy, where Resistance is heading falls by #v 35#!. In the states beside one under reprisals it rises by #v 5#!, and for every six months of reprisals the lowest level it can fall to rises by #v 5#!, up to 50, until the war ends.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_reprisals')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ko": "우리가 점령한 모든 주에서 저항이 향하는 수준이 #v 35#! 낮아집니다. 보복을 받는 주의 인접 주에서는 #v 5#! 오르며, 보복이 6개월 이어질 때마다 저항이 내려갈 수 있는 최저 수준이 #v 5#!씩, 최대 50까지 오르고 전쟁이 끝날 때까지 유지됩니다.\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]의 저항은 #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_reprisals')|0]#!(을)를 향해 움직이게 됩니다. 현재는 #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!입니다."
+ },
+ "te_ins_reprisals_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_reprisals')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_reprisals')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_reprisals')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_reprisals')|+=%1]",
+  "ko": "이 태세와 비교:\\n• 저항이 향하는 수준: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_reprisals')|=-0]\\n• [concept_war_support]: 그 수준에 도달하면 매주 [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_reprisals')|+=2]\\n• 우리 군대의 보급품 사용량: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_reprisals')|=-%1]\\n• 우리 군대의 사기 회복: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_reprisals')|+=%1]"
+ },
+ "te_ins_reprisals_costs_tt": {
+  "en": "[concept_infamy]: #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_all')|2]#! a month in all",
+  "ko": "[concept_infamy]: 매월 총 #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_all')|2]#!"
  },
  "te_ins_resistance_bar_name": {
   "en": "Resistance",
   "ko": "저항"
  },
+ "te_ins_row_after": {
+  "en": "From 40 it stays bitter for five years, and from 60 it may rebel within the year.",
+  "ko": "40부터는 5년 동안 앙금이 남고, 60부터는 1년 안에 반란을 일으킬 수 있습니다."
+ },
+ "te_ins_row_after_colony": {
+  "en": "From 40 it stays bitter for five years. A colony won back declares no independence for ten.",
+  "ko": "40부터는 5년 동안 앙금이 남습니다. 되찾은 식민지는 10년 동안 독립을 선언하지 않습니다."
+ },
+ "te_ins_row_level": {
+  "en": "#v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#!, toward #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!",
+  "ko": "#v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#!, #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!(으)로 이동 중"
+ },
+ "te_ins_row_tt": {
+  "en": "#b [State.GetName]#!\\nHeld by [State.MakeScope.Var('te_ins_s_by').GetCountry.GetName]. Resistance is #v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#! and moves toward #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!, by at most 6 up or 3 down a month:\\n• Land under occupation: #v [State.MakeScope.ScriptValue('te_ins_st_land')|0]#!\\n• The occupied nation's own people: #v [State.MakeScope.ScriptValue('te_ins_st_people')|0]#!\\n• The occupier's own people: #v [State.MakeScope.ScriptValue('te_ins_st_kin')|0]#!\\n• Mountains, forests and swamps: #v [State.MakeScope.ScriptValue('te_ins_st_ground')|0]#!\\n• The occupier's larger army: #v [State.MakeScope.ScriptValue('te_ins_st_army')|0]#!\\n• Foreign arms: #v [State.MakeScope.ScriptValue('te_ins_st_arms')|0]#!\\n• The occupied government's [concept_legitimacy]: #v [State.MakeScope.ScriptValue('te_ins_st_standing')|0]#!\\n• $law_national_militia$: #v [State.MakeScope.ScriptValue('te_ins_st_militia')|0]#!\\n• $decree_te_arm_guerrillas$: #v [State.MakeScope.ScriptValue('te_ins_st_decree')|0]#!\\n• Reprisals beside it: #v [State.MakeScope.ScriptValue('te_ins_st_near')|0]#!\\n• Military police: #v [State.MakeScope.ScriptValue('te_ins_st_police')|0]#!\\n• The posture here: #v [State.MakeScope.ScriptValue('te_ins_st_posture')|0]#!\\n• The memory of past reprisals: #v [State.MakeScope.ScriptValue('te_ins_st_held_up')|0]#!\\n\\nIf the peace gives this state to another country now, its garrison there needs #v [State.MakeScope.ScriptValue('te_ins_st_garrison_after')|%0]#! of the usual soldiers. [SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_ins_st_colony'), '(CFixedPoint)1' ), 'te_ins_row_after_colony', 'te_ins_row_after' )] Rifles in the villages: #v [State.MakeScope.ScriptValue('te_ins_st_rifles')|%0]#! of what they can hide.",
+  "ko": "#b [State.GetName]#!\\n[State.MakeScope.Var('te_ins_s_by').GetCountry.GetName](이)가 점령 중입니다. 저항은 #v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#!이며 #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!(을)를 향해 매달 최대 6씩 오르거나 3씩 내립니다:\\n• 점령된 영토: #v [State.MakeScope.ScriptValue('te_ins_st_land')|0]#!\\n• 점령당한 국가의 국민: #v [State.MakeScope.ScriptValue('te_ins_st_people')|0]#!\\n• 점령국의 국민: #v [State.MakeScope.ScriptValue('te_ins_st_kin')|0]#!\\n• 산, 숲, 늪: #v [State.MakeScope.ScriptValue('te_ins_st_ground')|0]#!\\n• 점령국의 더 큰 군대: #v [State.MakeScope.ScriptValue('te_ins_st_army')|0]#!\\n• 외국의 무기: #v [State.MakeScope.ScriptValue('te_ins_st_arms')|0]#!\\n• 점령당한 정부의 [concept_legitimacy]: #v [State.MakeScope.ScriptValue('te_ins_st_standing')|0]#!\\n• $law_national_militia$: #v [State.MakeScope.ScriptValue('te_ins_st_militia')|0]#!\\n• $decree_te_arm_guerrillas$: #v [State.MakeScope.ScriptValue('te_ins_st_decree')|0]#!\\n• 인접 주의 보복: #v [State.MakeScope.ScriptValue('te_ins_st_near')|0]#!\\n• 헌병: #v [State.MakeScope.ScriptValue('te_ins_st_police')|0]#!\\n• 이곳의 태세: #v [State.MakeScope.ScriptValue('te_ins_st_posture')|0]#!\\n• 과거 보복의 기억: #v [State.MakeScope.ScriptValue('te_ins_st_held_up')|0]#!\\n\\n지금 강화로 이 주가 다른 국가에 넘어가면, 그곳의 주둔군은 평소 병사의 #v [State.MakeScope.ScriptValue('te_ins_st_garrison_after')|%0]#!가 필요합니다. [SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_ins_st_colony'), '(CFixedPoint)1' ), 'te_ins_row_after_colony', 'te_ins_row_after' )] 마을의 소총: 숨길 수 있는 양의 #v [State.MakeScope.ScriptValue('te_ins_st_rifles')|%0]#!."
+ },
+ "te_ins_saves_infamy_tt": {
+  "en": "Reprisals stop costing us #G [GetPlayer.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month",
+  "ko": "보복으로 매월 치르던 [concept_infamy] #G [GetPlayer.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#!의 대가가 사라집니다"
+ },
+ "te_ins_saves_relief_tt": {
+  "en": "We stop sending relief: #G +@money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #G +[GetPlayer.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]",
+  "ko": "구호 송금을 중단합니다: 매월 #G +@money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! 및 [concept_authority] #G +[GetPlayer.MakeScope.ScriptValue('te_ins_authority_act1')|0]#!"
+ },
+ "te_ins_states_heading": {
+  "en": "Occupied States",
+  "ko": "점령된 주"
+ },
  "te_ins_strain_modifier": {
   "en": "Fighting the Resistance",
-  "ko": "레지스탕스와의 싸움"
+  "ko": "저항과의 싸움"
+ },
+ "te_ins_unrest_modifier": {
+  "en": "Villages in Arms",
+  "ko": "무장한 마을"
+ },
+ "te_ins_vs_front_tt": {
+  "en": "Our present posture is #v Front First#!.",
+  "ko": "현재 태세는 #v 전선 우선#!입니다."
+ },
+ "te_ins_vs_harsh_tt": {
+  "en": "Our present posture is #v Harsh When Provoked#!.",
+  "ko": "현재 태세는 #v 도발 시 강경 대응#!입니다."
+ },
+ "te_ins_vs_neglected_tt": {
+  "en": "Our present posture is #v Win Over the Neglected#!.",
+  "ko": "현재 태세는 #v 소외 계층 포섭#!입니다."
+ },
+ "te_ins_vs_pacification_tt": {
+  "en": "Our present posture is #v Pacification#!.",
+  "ko": "현재 태세는 #v 선무#!입니다."
+ },
+ "te_ins_vs_reprisals_tt": {
+  "en": "Our present posture is #v Reprisals#!.",
+  "ko": "현재 태세는 #v 보복#!입니다."
  },
  "te_io_acts_1": {
   "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
@@ -44899,6 +45319,10 @@
   "en": "No firm is chosen. The map button on a firm's page in the $te_pa_system_name$ window chooses one.",
   "ko": "선택한 회사가 없습니다. $te_pa_system_name$ 창의 회사 페이지에 있는 지도 버튼으로 고를 수 있습니다."
  },
+ "te_jmap_gar_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Garrisons: every state that needs a [concept_te_reb_garrison], by how much of it stands. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "ko": "#b 지도에 표시#!\\n지도실의 주둔군 지도를 엽니다. [concept_te_reb_garrison]이 필요한 모든 주를 갖춰진 정도에 따라 보여 줍니다. 지도는 페이지가 열려 있는 동안 표시됩니다. 페이지 왼쪽 위의 눈 모양 버튼을 누르면 페이지가 흐려져 지도 전체가 보입니다."
+ },
  "te_jmap_gm_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on grandeur, each state colored by its monuments'. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "ko": "#b 지도에 표시#!\\n각 주를 기념물의 웅장함에 따라 색칠한 웅장함 지도실을 엽니다. 지도는 페이지가 열려 있는 동안 표시됩니다. 페이지 왼쪽 위의 눈 아이콘을 누르면 페이지가 흐려져 지도 전체가 보입니다."
@@ -45146,6 +45570,10 @@
  "te_jmap_pick_firm_leads": {
   "en": "Leading Firms",
   "ko": "선두 회사"
+ },
+ "te_jmap_pick_garrisons": {
+  "en": "Garrisons",
+  "ko": "주둔군"
  },
  "te_jmap_pick_gdp": {
   "en": "GDP",
@@ -46590,6 +47018,10 @@
  "te_jmap_tt_reach_you": {
   "en": "#b [THIS.GetState.GetName]#!\\nYour own state.",
   "ko": "#b [THIS.GetState.GetName]#!\\n우리 주입니다."
+ },
+ "te_jmap_tt_reb": {
+  "en": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.MakeScope.Var('te_reb_in').GetState.MakeScope.Var('te_reb_mv').GetPoliticalMovement.GetName] in rebellion against [THIS.GetState.GetOwner.GetName]\\n[concept_te_reb_ground]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_reb_held')|0]#! of 100",
+  "ko": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.MakeScope.Var('te_reb_in').GetState.MakeScope.Var('te_reb_mv').GetPoliticalMovement.GetName](이)가 [THIS.GetState.GetOwner.GetName]에 맞서 반란 중\\n[concept_te_reb_ground]: 100 중 #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_reb_held')|0]#!"
  },
  "te_jmap_tt_reb_abroad": {
   "en": "The rebels get help from abroad.",
@@ -50698,6 +51130,10 @@
  "te_occ_occupied_modifier": {
   "en": "Under Occupation",
   "ko": "점령 상태"
+ },
+ "te_occ_opponents_rise_tt": {
+  "en": "A movement that never accepted this government starts a [concept_te_rebellion].",
+  "ko": "이 정부를 결코 받아들이지 않은 운동이 [concept_te_rebellion]을 일으킵니다."
  },
  "te_occ_order_falls_modifier": {
   "en": "The New Order Falls",
@@ -68003,6 +68439,10 @@
   "en": "Rebellions at home",
   "ko": "국내 반란"
  },
+ "te_pop_name_reb_start_tt": {
+  "en": "\\\"$te_reb.1.t$\\\" asks how we answer a new [concept_te_rebellion]. Without the popup we hold the towns. The answer can be changed in the journal entry.",
+  "ko": "\\\"$te_reb.1.t$\\\"에서 새로운 [concept_te_rebellion]에 어떻게 대응할지 묻습니다. 팝업이 없으면 도시를 지킵니다. 대응은 일지 항목에서 바꿀 수 있습니다."
+ },
  "te_pop_none_tt": {
   "en": "No popup opens, and no notification is sent.",
   "ko": "팝업이 열리지 않고 알림도 보내지 않습니다."
@@ -68166,6 +68606,122 @@
  "te_px_foreign_arms_modifier": {
   "en": "Foreign Arms",
   "ko": "외국산 무기"
+ },
+ "te_px_need_enemy_ally_tt": {
+  "en": "No enemy of the target is our ally",
+  "ko": "대상의 적국 중 우리의 동맹국이 없음"
+ },
+ "te_px_need_enemy_bloc_tt": {
+  "en": "No enemy of the target is in our [concept_power_bloc]",
+  "ko": "대상의 적국 중 우리 [concept_power_bloc]에 속한 국가가 없음"
+ },
+ "te_px_need_enemy_organization_tt": {
+  "en": "No enemy of the target is bound to defend us, or we them, by an international organization",
+  "ko": "대상의 적국 중 국제 기구를 통해 우리를 방어하거나 우리가 방어할 의무가 있는 국가가 없음"
+ },
+ "te_px_need_influence_tt": {
+  "en": "We have at least [GetPlayer.MakeScope.ScriptValue('te_px_pact_influence')|0] [concept_influence] to spare",
+  "ko": "여유 [concept_influence]이 최소 [GetPlayer.MakeScope.ScriptValue('te_px_pact_influence')|0] 있음"
+ },
+ "te_px_need_no_client_tt": {
+  "en": "We are sending arms to no other country",
+  "ko": "다른 어떤 국가에도 무기를 보내고 있지 않음"
+ },
+ "te_px_need_no_enemy_tt": {
+  "en": "We are not at war with any of the target's enemies",
+  "ko": "대상의 적국 중 어느 국가와도 전쟁 중이 아님"
+ },
+ "te_px_need_no_rebels_tt": {
+  "en": "We are arming no rebellion",
+  "ko": "어떤 반란도 무장시키고 있지 않음"
+ },
+ "te_px_need_no_truce_tt": {
+  "en": "We have no [concept_truce] with the target",
+  "ko": "대상과 [concept_truce] 중이 아님"
+ },
+ "te_px_need_no_war_tt": {
+  "en": "We are not at war with the target",
+  "ko": "대상과 전쟁 중이 아님"
+ },
+ "te_px_need_not_beside_tt": {
+  "en": "We are not fighting beside the target in a war",
+  "ko": "전쟁에서 대상의 편에 서서 싸우고 있지 않음"
+ },
+ "te_px_need_not_colonial_tt": {
+  "en": "The target is not a colonial power fighting to keep a colony",
+  "ko": "대상이 식민지를 지키려 싸우는 식민 권력이 아님"
+ },
+ "te_px_need_solvent_tt": {
+  "en": "We are not in default",
+  "ko": "우리가 채무불이행 상태가 아님"
+ },
+ "te_px_need_state_tt": {
+  "en": "The target is not a decentralized nation",
+  "ko": "대상이 분권형 국가가 아님"
+ },
+ "te_px_need_target_ally_tt": {
+  "en": "The target is not our ally",
+  "ko": "대상이 우리의 동맹국이 아님"
+ },
+ "te_px_need_target_bloc_tt": {
+  "en": "The target is not in our [concept_power_bloc]",
+  "ko": "대상이 우리 [concept_power_bloc]에 속하지 않음"
+ },
+ "te_px_need_target_organization_tt": {
+  "en": "No international organization binds the target and us to defend each other",
+  "ko": "대상과 우리가 서로 방어할 의무를 지는 국제 기구가 없음"
+ },
+ "te_px_need_year_tt": {
+  "en": "We have not broken off sending arms in the last year",
+  "ko": "지난 1년 동안 무기 지원을 중단한 적이 없음"
+ },
+ "te_px_offer_action_action_propose_name": {
+  "en": "Offer Arms",
+  "ko": "무기 지원 제안"
+ },
+ "te_px_rebels_action": {
+  "en": "Arm the Rebels",
+  "ko": "반군 무장"
+ },
+ "te_px_rebels_action_action_break_name": {
+  "en": "Stop Arming the Rebels",
+  "ko": "반군 무장 지원 중단"
+ },
+ "te_px_rebels_action_action_notification_break_name": {
+  "en": "Arms for Our Rebels Ended",
+  "ko": "우리 반군에 대한 무기 지원 종료"
+ },
+ "te_px_rebels_action_action_notification_name": {
+  "en": "Our Rebels Are Armed",
+  "ko": "무장하는 우리 반군"
+ },
+ "te_px_rebels_action_action_notification_third_party_break_name": {
+  "en": "Arms for Rebels in [TARGET_COUNTRY.GetName] Ended",
+  "ko": "[TARGET_COUNTRY.GetName]의 반군에 대한 무기 지원 종료"
+ },
+ "te_px_rebels_action_action_notification_third_party_name": {
+  "en": "Arms for Rebels in [TARGET_COUNTRY.GetName]",
+  "ko": "[TARGET_COUNTRY.GetName]의 반군에 대한 무기 지원"
+ },
+ "te_px_rebels_action_action_propose_name": {
+  "en": "Arm the Rebels",
+  "ko": "반군 무장"
+ },
+ "te_px_rebels_effect_after_tt": {
+  "en": "If the rebellion becomes a [concept_civil_war], we are asked whether to go on arming the rebels, and the months we armed them count toward their gratitude.\\nIf it ends in any other way, the arms stay behind. For ten years, the state where it began and the states beside it collect up to #R 10%#! less tax, the effects of [concept_turmoil] there are up to #R 10%#! worse, and a new rebellion there holds more ground.",
+  "ko": "반란이 [concept_civil_war]이 되면 반군 무장 지원을 계속할지 묻게 되며, 그동안 무기를 보낸 기간은 반군의 감사에 반영됩니다.\\n다른 방식으로 끝나면 무기는 남습니다. 10년 동안 반란이 시작된 주와 인접 주는 세금을 최대 #R 10%#! 덜 걷고, 그곳의 [concept_turmoil] 효과가 최대 #R 10%#! 더 나빠지며, 그곳의 새 반란은 더 넓은 지역을 장악합니다."
+ },
+ "te_px_rebels_effect_them_tt": {
+  "en": "#header Arms for the Rebels#!\\nThe [concept_te_reb_ground] the rebellion is heading for rises by #G [GetPlayer.MakeScope.ScriptValue('te_px_rb_unit')|0]#! when our [concept_gdp] equals the government's. A larger backer adds more and a smaller one less, up to twice as much. If it is losing ground, it loses up to #G 1#! less a month. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the country by land, by a nearby coast, or between two ports.",
+  "ko": "#header 반군에게 무기를#!\\n우리의 [concept_gdp]가 상대 정부와 같을 때, 반란이 향하는 [concept_te_reb_ground]이 #G [GetPlayer.MakeScope.ScriptValue('te_px_rb_unit')|0]#! 오릅니다. 후원국이 클수록 더 많이, 작을수록 더 적게 더하며, 최대 두 배까지 차이 납니다. 반란이 지역을 잃는 중이면 매달 잃는 양이 최대 #G 1#! 줄어듭니다. 육로, 가까운 해안, 두 항구 사이로도 보급이 닿지 않으면 무기는 [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0]만 계산됩니다."
+ },
+ "te_px_rebels_effect_us_tt": {
+  "en": "Each month we pay up to #R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!, which is [GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2] of our [concept_gdp]. We pay less for a small rebellion.\\nOur relations with the government change by #R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#! each month until they reach [GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0].",
+  "ko": "매월 최대 #R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!를 지급하며, 이는 우리 [concept_gdp]의 [GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2]입니다. 반란이 작으면 덜 냅니다.\\n상대 정부와의 관계는 [GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0]에 이를 때까지 매월 #R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#!씩 변합니다."
+ },
+ "te_px_requires_rebels_tt": {
+  "en": "There is a [concept_te_rebellion] in the target country",
+  "ko": "대상 국가에 [concept_te_rebellion]이 있음"
  },
  "te_px_requires_war_tt": {
   "en": "The country receiving arms is at war",
@@ -69439,9 +69995,45 @@
   "en": "Escorted Convoys",
   "ko": "호위 수송대"
  },
+ "te_reb_fc_columns_tt": {
+  "en": "#b $te_reb_answer_columns$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ko": "#b $te_reb_answer_columns$: 2년 후#!\\n[concept_te_reb_ground]: 약 #v [State.MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#!\\n[Concept('concept_activism','운동 참여 활동')]: 약 #v [State.MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_hold_tt": {
+  "en": "#b $te_reb_answer_hold$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ko": "#b $te_reb_answer_hold$: 2년 후#!\\n[concept_te_reb_ground]: 약 #v [State.MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#!\\n[Concept('concept_activism','운동 참여 활동')]: 약 #v [State.MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_note": {
+  "en": "This is an estimate from today's figures. It changes when the army grows, a foreign country helps the rebels or the movement's organization is weakened.",
+  "ko": "오늘의 수치를 바탕으로 한 추정치입니다. 군대가 늘거나, 외국이 반군을 돕거나, 운동의 조직이 약해지면 달라집니다."
+ },
+ "te_reb_fc_relief_tt": {
+  "en": "#b $te_reb_answer_relief$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ko": "#b $te_reb_answer_relief$: 2년 후#!\\n[concept_te_reb_ground]: 약 #v [State.MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#!\\n[Concept('concept_activism','운동 참여 활동')]: 약 #v [State.MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_villages_tt": {
+  "en": "#b $te_reb_answer_villages$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_villages')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_villages')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ko": "#b $te_reb_answer_villages$: 2년 후#!\\n[concept_te_reb_ground]: 약 #v [State.MakeScope.ScriptValue('te_reb_fc_held_villages')|0]#!\\n[Concept('concept_activism','운동 참여 활동')]: 약 #v [State.MakeScope.ScriptValue('te_reb_fc_anger_villages')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_word_beaten": {
+  "en": "#G Beaten#!",
+  "ko": "#G 진압#!"
+ },
+ "te_reb_fc_word_calm": {
+  "en": "#G Calms down#!",
+  "ko": "#G 진정#!"
+ },
+ "te_reb_fc_word_lasts": {
+  "en": "Goes on",
+  "ko": "지속"
+ },
+ "te_reb_fc_word_war": {
+  "en": "#R Risks civil war#!",
+  "ko": "#R 내전 위험#!"
+ },
  "te_reb_ground_tt": {
-  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
-  "ko": "#b [concept_te_reb_ground]#!\\n#v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!를 향해 움직이며, 매달 최대 2.5씩 오르고 1.5씩 내립니다.\\n\\n[Concept('concept_activism','운동 참여 활동')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\n전투원: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\n험한 지형: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\n이전 전쟁의 무기: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\n3년 넘게 지속: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\n우리의 대응: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
+  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down. Help from abroad slows the fall by up to 1.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
+  "ko": "#b [concept_te_reb_ground]#!\\n#v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!(을)를 향해 움직이며, 매달 최대 2.5씩 오르고 1.5씩 내립니다. 해외의 지원은 하락을 최대 1까지 늦춥니다.\\n\\n[Concept('concept_activism','운동 참여 활동')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\n전투원: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\n험한 지형: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\n이전 전쟁의 무기: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\n3년 넘게 지속: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\n우리의 대응: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
  },
  "te_reb_ground_value": {
   "en": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!, toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!",
@@ -69459,6 +70051,10 @@
   "en": "The army has beaten a rebellion of a year or more when its [concept_te_reb_ground] has been 10 or less for three months. Its organization then goes Underground and loses its armed wing for five years.\\n\\nA rebellion also ends when its movement's [Concept('concept_activism','Activism')] has been under 40% for six months, or when an organization that was Armed no longer is.\\n\\nAt 100% [Concept('concept_activism','Activism')] the movement starts a [concept_civil_war]. The more ground its rebels held, the better its soldiers fight.",
   "ko": "1년 이상 이어진 반란은 [concept_te_reb_ground]이 3개월 동안 10 이하이면 군대가 진압한 것이 됩니다. 그러면 그 조직은 지하로 들어가고 5년 동안 무장 조직을 잃습니다.\\n\\n운동의 [Concept('concept_activism','운동 참여 활동')]이 6개월 동안 40% 미만이거나, 무장 상태였던 조직이 더는 무장 상태가 아닐 때도 반란이 끝납니다.\\n\\n[Concept('concept_activism','운동 참여 활동')]이 100%가 되면 운동은 [concept_civil_war]을 시작합니다. 반군이 장악한 지역이 넓었을수록 그 병사들은 더 잘 싸웁니다."
  },
+ "te_reb_how_garrisons": {
+  "en": "A state that rebelled, or that we took in a war, needs a garrison. While the standing order is on, we build garrisons as they are needed, up to three levels a month in each state, and take them down when they are not. The order builds nothing when we have neither reserves nor a surplus.\\n\\nWe can also build one in any other state before there is trouble. The order leaves that one alone.",
+  "ko": "반란을 일으켰거나 우리가 전쟁으로 차지한 주에는 주둔군이 필요합니다. 상시 명령이 시행 중이면 필요에 따라 주마다 한 달에 최대 세 레벨까지 주둔군을 짓고, 필요 없으면 철거합니다. 준비금도 흑자도 없으면 이 명령은 아무것도 짓지 않습니다.\\n\\n문제가 생기기 전에 다른 주에도 지을 수 있습니다. 상시 명령은 그 주둔군을 건드리지 않습니다."
+ },
  "te_reb_how_ground": {
   "en": "The rebels' [concept_te_reb_ground] moves each month toward the figure their [Concept('concept_activism','Activism')], their fighters, the ground and help from abroad support, less what our answer takes off. The fighters are the organization's armed wing, so a Sweep or a prosecution weakens the rebellion too.\\n\\nAt 40 it can spread to a neighboring state. After three years the rebels begin to tire.",
   "ko": "반군의 [concept_te_reb_ground]은 매달 [Concept('concept_activism','운동 참여 활동')], 전투원, 지형, 해외의 지원이 뒷받침하는 수치에서 우리의 대응이 빼는 만큼을 뺀 값을 향해 움직입니다. 전투원은 조직의 무장 조직이므로, 일제 단속이나 기소는 반란도 약화합니다.\\n\\n40이 되면 이웃 주로 번질 수 있습니다. 3년이 지나면 반군은 지치기 시작합니다."
@@ -69468,8 +70064,8 @@
   "ko": "반란의 작동 방식"
  },
  "te_reb_how_rise": {
-  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 65% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
-  "ko": "[concept_political_movement]은 [Concept('concept_activism','운동 참여 활동')]이 65% 이상이면 [concept_te_rebellion]을 일으킬 수 있습니다. 조직이 있으면 50%로도 충분하지만, 조직이 무장 상태일 때만 그렇습니다. 무장 상태가 아닌 조직은 그 운동의 반란을 막습니다.\\n\\n민족과 신앙의 운동, 그리고 토지, 혁명, 국왕을 위해 싸우는 운동이 반란을 일으킬 수 있습니다. 한 나라에서는 반란이 동시에 최대 두 건이며, 반란을 일으켰던 운동은 5년이 지나야 다시 일으킬 수 있습니다."
+  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 60% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
+  "ko": "[concept_political_movement]은 [Concept('concept_activism','운동 참여 활동')]이 60% 이상이면 [concept_te_rebellion]을 일으킬 수 있습니다. 조직이 있으면 50%로도 충분하지만, 조직이 무장 상태일 때만 그렇습니다. 무장 상태가 아닌 조직은 그 운동의 반란을 막습니다.\\n\\n민족과 신앙의 운동, 그리고 토지, 혁명, 국왕을 위해 싸우는 운동이 반란을 일으킬 수 있습니다. 한 나라에서는 반란이 동시에 최대 두 건이며, 반란을 일으켰던 운동은 5년이 지나야 다시 일으킬 수 있습니다."
  },
  "te_reb_how_sub_answers": {
   "en": "Our Answers",
@@ -71578,6 +72174,30 @@
  "te_subjugation_strength_tt_other": {
   "en": "\\n• Other sources: [GetPlayer.MakeScope.ScriptValue('te_subjugation_strength_other')|+2]",
   "ko": "\\n• 기타 원천: [GetPlayer.MakeScope.ScriptValue('te_subjugation_strength_other')|+2]"
+ },
+ "te_support_for_entry_ai_gives": {
+  "en": "from giving up our share of the votes",
+  "ko": "우리 몫의 표를 내주는 영향"
+ },
+ "te_support_for_entry_ai_no_use": {
+  "en": "from having no use for its vote",
+  "ko": "해당 표가 쓸모없는 영향"
+ },
+ "te_support_for_entry_ai_wants": {
+  "en": "from the share of the votes it has where we want a seat",
+  "ko": "우리가 가입하려는 곳에서 그 국가가 가진 표 비중의 영향"
+ },
+ "te_support_for_entry_peace_tt": {
+  "en": "The two countries are at peace with each other",
+  "ko": "두 국가가 서로 평화 상태임"
+ },
+ "te_support_for_entry_seat_tt": {
+  "en": "The source country has a vote in an organization that the target country is not in and could join",
+  "ko": "제공국이 대상국이 속하지 않았으며 가입할 수 있는 기구에 투표권을 가짐"
+ },
+ "te_support_for_entry_tt": {
+  "en": "While the treaty stands, the source country's vote is cast for the target country whenever its entry into an organization is put to the vote. If the source country is a founder that alone brings countries in, the target country can join at once",
+  "ko": "조약이 유지되는 동안 대상국의 기구 가입이 표결에 부쳐질 때마다 제공국은 대상국에 찬성표를 던집니다. 제공국이 단독으로 국가를 가입시키는 창립국이면 대상국은 즉시 가입할 수 있습니다"
  },
  "te_swap_already_provided_tt": {
   "en": "The recipient has no other $swap_line$",

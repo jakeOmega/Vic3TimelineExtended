@@ -4803,13 +4803,45 @@
   "en": "Share of the [concept_state] taken",
   "ja": "奪取した[concept_state]の割合"
  },
+ "TE_INS_FRONT_BUTTON": {
+  "en": "Front First",
+  "ja": "前線優先"
+ },
+ "TE_INS_FRONT_BUTTON_DESC": {
+  "en": "Hold the towns and the railways, and leave the villages alone.",
+  "ja": "町と鉄道を押さえ、村には手を出しません。"
+ },
+ "TE_INS_HARSH_BUTTON": {
+  "en": "Harsh When Provoked",
+  "ja": "挑発には厳罰"
+ },
+ "TE_INS_HARSH_BUTTON_DESC": {
+  "en": "Leave a state alone until it fights hard, and then take reprisals there.",
+  "ja": "激しく抵抗するまで州を放置し、そうなればその州で報復します。"
+ },
+ "TE_INS_NEGLECTED_BUTTON": {
+  "en": "Win Over the Neglected",
+  "ja": "見捨てられた民の懐柔"
+ },
+ "TE_INS_NEGLECTED_BUTTON_DESC": {
+  "en": "Send relief only to people their own country treats badly.",
+  "ja": "自国にひどい扱いを受けている人々にだけ、救済を送ります。"
+ },
  "TE_INS_PACIFICATION_BUTTON": {
   "en": "Pacification",
   "ja": "宣撫"
  },
  "TE_INS_PACIFICATION_BUTTON_DESC": {
-  "en": "Bring food, police and public works to the occupied land.",
-  "ja": "占領地に食料、治安維持、公共事業をもたらします。"
+  "en": "Send money for food and public works to the occupied land.",
+  "ja": "占領地に食料と公共事業のための資金を送ります。"
+ },
+ "TE_INS_POLICE_BUTTON": {
+  "en": "Raise Military Police",
+  "ja": "憲兵を編成"
+ },
+ "TE_INS_POLICE_BUTTON_DESC": {
+  "en": "Quarter more soldiers in our quiet states, and send them to the occupied land.",
+  "ja": "平穏な州により多くの兵士を駐屯させ、占領地へ送ります。"
  },
  "TE_INS_REPRISALS_BUTTON": {
   "en": "Reprisals",
@@ -5034,6 +5066,26 @@
  "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
   "en": "Return the police to their ordinary size and powers.",
   "ja": "警察を通常の規模と権限に戻します。"
+ },
+ "TE_PX_ACCEPT_ARMED": {
+  "en": "from the arms it already receives",
+  "ja": "すでに受けている武器供与による"
+ },
+ "TE_PX_ACCEPT_BASE": {
+  "en": "from what it will owe for the arms",
+  "ja": "武器の代わりに負う借りによる"
+ },
+ "TE_PX_ACCEPT_NEED": {
+  "en": "from facing a stronger army",
+  "ja": "より強い軍に直面していることによる"
+ },
+ "TE_PX_ACCEPT_OPPOSED": {
+  "en": "from our opposed politics",
+  "ja": "政治的立場の対立による"
+ },
+ "TE_PX_ACCEPT_RIVAL": {
+  "en": "from our rivalry",
+  "ja": "両国の対立関係による"
  },
  "TE_REC_ACCEPT_BASE": {
   "en": "An obligation is worth having",
@@ -13555,6 +13607,10 @@
   "en": "Long Campaign",
   "ja": "長期化する作戦"
  },
+ "concept_te_reb_garrison": {
+  "en": "Garrison",
+  "ja": "駐屯軍"
+ },
  "concept_te_reb_ground": {
   "en": "Ground Held",
   "ja": "支配地域"
@@ -13566,6 +13622,10 @@
  "concept_te_spr_strain": {
   "en": "Strain",
   "ja": "対立度"
+ },
+ "concept_te_unwilling_people": {
+  "en": "Unwilling People",
+  "ja": "反発する住民"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -42859,6 +42919,70 @@
   "en": "The exchange rate is under par. What this country sells abroad is cheap and what it buys is expensive — by one and a quarter per cent for every point of the index.",
   "ja": "為替レートが平価を下回っています。この国が海外で売る物は安く、買う物は高くなります。指数1ポイントにつき1.25%です。"
  },
+ "te_gar_all_label": {
+  "en": "Soldiers in garrisons",
+  "ja": "駐屯軍の兵士"
+ },
+ "te_gar_all_tt": {
+  "en": "The soldiers in the states that need a [concept_te_reb_garrison], and how many those states need. The list above shows the worst held, eight at most.",
+  "ja": "[concept_te_reb_garrison]が必要な州にいる兵士の数と、それらの州が必要とする数です。上の一覧には、充足率の最も低い州が最大8つ表示されます。"
+ },
+ "te_gar_all_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_gar_all_have')|D]#! of #v [Country.MakeScope.ScriptValue('te_gar_all_need')|D]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_gar_all_have')|D]#!／#v [Country.MakeScope.ScriptValue('te_gar_all_need')|D]#!"
+ },
+ "te_gar_order_name": {
+  "en": "Standing Order",
+  "ja": "常設命令"
+ },
+ "te_gar_order_start_tt": {
+  "en": "We build garrisons where they are needed, and take down those we no longer need. A level costs about #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_gar_level_price')|K]#! to raise, and we add at most three a month in a state. The larger cost is the upkeep: wages, weapons, food and clothes, for as long as it stands. Nothing is built while we cannot pay for it.",
+  "ja": "必要な場所に駐屯軍を建設し、不要になったものは撤去します。1レベルの編成費用は約#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_gar_level_price')|K]#!で、1州につき毎月最大3レベルを追加します。より大きな費用は維持費で、存続する限り賃金、武器、食料、衣服がかかります。支払えない間は何も建設しません。"
+ },
+ "te_gar_order_stop_tt": {
+  "en": "The order is on. If we end it, no garrison is built or taken down unless we do it ourselves.",
+  "ja": "命令は有効です。終了すると、自分で操作しない限り、駐屯軍の建設も撤去も行われません。"
+ },
+ "te_gar_order_text": {
+  "en": "Build garrisons where they are needed, and take them down where they are not.",
+  "ja": "必要な場所に駐屯軍を建設し、不要な場所では撤去します。"
+ },
+ "te_gar_row_arms": {
+  "en": "\\n\\nHow many people a soldier can hold, by weapons:\\nOurs now: #v [State.MakeScope.ScriptValue('te_gar_shown_arms_ours')|2]#!\\nTheirs then: #v [State.MakeScope.ScriptValue('te_gar_arms_theirs')|2]#!\\nSo we need #v [State.MakeScope.ScriptValue('te_gar_arms_ratio')|%0]#! of the soldiers that equal weapons would take.",
+  "ja": "\\n\\n兵士1人が押さえられる人数（兵器別）：\\n現在の我が国：#v [State.MakeScope.ScriptValue('te_gar_shown_arms_ours')|2]#!\\n当時の相手：#v [State.MakeScope.ScriptValue('te_gar_arms_theirs')|2]#!\\nしたがって、兵器が互角の場合に必要な兵士の#v [State.MakeScope.ScriptValue('te_gar_arms_ratio')|%0]#!が必要です。"
+ },
+ "te_gar_row_both": {
+  "en": "\\nThe larger of the two counts.",
+  "ja": "\\n2つのうち大きいほうを適用します。"
+ },
+ "te_gar_row_rose": {
+  "en": "\\nRebelled: #v [State.MakeScope.ScriptValue('te_gar_shown_rose')|%0]#!, falling to #v 20%#! over twenty years",
+  "ja": "\\n反乱を起こした：#v [State.MakeScope.ScriptValue('te_gar_shown_rose')|%0]#!、20年かけて#v 20%#!まで低下"
+ },
+ "te_gar_row_soldiers": {
+  "en": "#v [State.MakeScope.ScriptValue('te_gar_soldiers')|D]#! of #v [State.MakeScope.ScriptValue('te_gar_need_shown')|D]#!",
+  "ja": "#v [State.MakeScope.ScriptValue('te_gar_soldiers')|D]#!／#v [State.MakeScope.ScriptValue('te_gar_need_shown')|D]#!"
+ },
+ "te_gar_row_tt": {
+  "en": "#b [State.GetName]#!\\n[concept_te_unwilling_people]: #v [State.MakeScope.Var('te_gar_people').GetValue|D]#!\\n\\nShare of a full garrison needed:[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_war'), '(CFixedPoint)0'), 'te_gar_row_war')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_rose'), '(CFixedPoint)0'), 'te_gar_row_rose')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_both'), '(CFixedPoint)0'), 'te_gar_row_both')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_arms'), '(CFixedPoint)0'), 'te_gar_row_arms')]\\n\\nThe need ends once fewer than 10,000 people are unwilling.\\n\\nChance of a [concept_te_rebellion] here, compared with a state half as well held as it needs: #v [State.MakeScope.ScriptValue('te_gar_chance_mult')|%0]#!",
+  "ja": "#b [State.GetName]#!\\n[concept_te_unwilling_people]：#v [State.MakeScope.Var('te_gar_people').GetValue|D]#!\\n\\n完全な駐屯軍に対する必要割合：[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_war'), '(CFixedPoint)0'), 'te_gar_row_war')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_rose'), '(CFixedPoint)0'), 'te_gar_row_rose')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_both'), '(CFixedPoint)0'), 'te_gar_row_both')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_arms'), '(CFixedPoint)0'), 'te_gar_row_arms')]\\n\\n反発する住民が10,000人未満になると、必要はなくなります。\\n\\n必要数の半分しか配置していない州と比べた、この州の[concept_te_rebellion]の可能性：#v [State.MakeScope.ScriptValue('te_gar_chance_mult')|%0]#!"
+ },
+ "te_gar_row_war": {
+  "en": "\\nTaken in a war: #v [State.MakeScope.ScriptValue('te_gar_shown_war')|%0]#!, falling to #v [State.MakeScope.ScriptValue('te_gar_shown_war_end')|%0]#! over twenty years",
+  "ja": "\\n戦争で獲得した：#v [State.MakeScope.ScriptValue('te_gar_shown_war')|%0]#!、20年かけて#v [State.MakeScope.ScriptValue('te_gar_shown_war_end')|%0]#!まで低下"
+ },
+ "te_gar_word_held": {
+  "en": "#G Held#!",
+  "ja": "#G 確保#!"
+ },
+ "te_gar_word_open": {
+  "en": "#R Exposed#!",
+  "ja": "#R 無防備#!"
+ },
+ "te_gar_word_thin": {
+  "en": "Stretched",
+  "ja": "手薄"
+ },
  "te_grid_bld_flow": {
   "en": "[State.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K] a week",
   "ja": "週あたり[State.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K]"
@@ -43971,17 +44095,225 @@
   "en": "Bond fortunes have vanished: every state's [concept_inheritance_concentration] fell by #v 5#! when the crisis broke.",
   "ja": "債券の富が消え失せました。危機の発生時に、すべての州の[concept_inheritance_concentration]が#v 5#!低下しました。"
  },
+ "te_ins_act_none": {
+  "en": "Left alone",
+  "ja": "放置"
+ },
+ "te_ins_bar_arms_ours_1_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]",
+  "ja": "[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]からの武器"
+ },
+ "te_ins_bar_arms_ours_2_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]",
+  "ja": "[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]と[GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]からの武器"
+ },
+ "te_ins_bar_arms_ours_3_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName]",
+  "ja": "[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName]からの武器"
+ },
+ "te_ins_bar_arms_ours_many_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName] and others",
+  "ja": "[GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName]などからの武器"
+ },
+ "te_ins_bar_arms_theirs_1_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]",
+  "ja": "[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]からの武器"
+ },
+ "te_ins_bar_arms_theirs_2_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]",
+  "ja": "[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]と[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]からの武器"
+ },
+ "te_ins_bar_arms_theirs_3_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName]",
+  "ja": "[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName]からの武器"
+ },
+ "te_ins_bar_arms_theirs_many_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName] and others",
+  "ja": "[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]、[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName]などからの武器"
+ },
+ "te_ins_bar_arms_tt": {
+  "en": "Arms sent by other countries",
+  "ja": "他国が送る武器"
+ },
+ "te_ins_bar_army_theirs_tt": {
+  "en": "Our larger army",
+  "ja": "我が軍の規模の優位"
+ },
+ "te_ins_bar_army_tt": {
+  "en": "The occupier's larger army",
+  "ja": "占領国の軍の規模の優位"
+ },
+ "te_ins_bar_floor_tt": {
+  "en": "The memory of past reprisals",
+  "ja": "過去の報復の記憶"
+ },
+ "te_ins_bar_ground_tt": {
+  "en": "Mountains, forests and swamps to hide in",
+  "ja": "身を隠せる山、森、沼地"
+ },
+ "te_ins_bar_kin_theirs_tt": {
+  "en": "Our own people living there",
+  "ja": "そこに住む我が国民"
+ },
+ "te_ins_bar_kin_tt": {
+  "en": "The occupier's own people living there",
+  "ja": "そこに住む占領国の国民"
+ },
+ "te_ins_bar_land_tt": {
+  "en": "Land under occupation",
+  "ja": "占領下の土地"
+ },
+ "te_ins_bar_limit_tt": {
+  "en": "The limit on a month: 6 up, 3 down",
+  "ja": "月ごとの上限：上昇6、低下3"
+ },
+ "te_ins_bar_near_tt": {
+  "en": "Reprisals in the states beside them",
+  "ja": "隣接州での報復"
+ },
+ "te_ins_bar_now_tt": {
+  "en": "Its present level",
+  "ja": "現在の水準"
+ },
+ "te_ins_bar_people_theirs_tt": {
+  "en": "Their own nation's people",
+  "ja": "現地国の国民"
+ },
+ "te_ins_bar_people_tt": {
+  "en": "Our own nation's people",
+  "ja": "我が国の国民"
+ },
+ "te_ins_bar_police_theirs_tt": {
+  "en": "Our military police",
+  "ja": "我が国の憲兵"
+ },
+ "te_ins_bar_police_tt": {
+  "en": "The occupier's military police",
+  "ja": "占領国の憲兵"
+ },
+ "te_ins_bar_posture_theirs_tt": {
+  "en": "Our posture",
+  "ja": "我が国の姿勢"
+ },
+ "te_ins_bar_posture_tt": {
+  "en": "The occupier's posture",
+  "ja": "占領国の姿勢"
+ },
+ "te_ins_bar_standing_theirs_tt": {
+  "en": "Their government's [concept_legitimacy]",
+  "ja": "現地政府の[concept_legitimacy]"
+ },
+ "te_ins_bar_standing_tt": {
+  "en": "Our government's [concept_legitimacy]",
+  "ja": "我が政府の[concept_legitimacy]"
+ },
  "te_ins_bitter_peace_modifier": {
   "en": "Bitter Peace",
   "ja": "遺恨を残す講和"
+ },
+ "te_ins_front_button_tt": {
+  "en": "We leave the occupied states alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_front')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ja": "占領した州には手を出しません。\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]のレジスタンスは#v [GetPlayer.MakeScope.ScriptValue('te_ins_if_front')|0]#!へ向かいます。現在は#v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!です。"
+ },
+ "te_ins_front_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_front')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_front')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_front')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_front')|+=%1]",
+  "ja": "これと比べて：\\n• レジスタンスの向かう値：[GetPlayer.MakeScope.ScriptValue('te_ins_d_level_front')|=-0]\\n• [concept_war_support]：到達後、週に[GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_front')|+=2]\\n• 我が軍の物資消費：[GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_front')|=-%1]\\n• 我が軍の士気回復：[GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_front')|+=%1]"
+ },
+ "te_ins_front_costs_tt": {
+  "en": "It costs nothing",
+  "ja": "費用はかかりません"
+ },
+ "te_ins_harsh_button_tt": {
+  "en": "A state whose Resistance reaches #v 60#! is put under Reprisals until it is below #v 40#!. The others are left alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_harsh')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ja": "レジスタンスが#v 60#!に達した州は、#v 40#!を下回るまで報復の対象になります。ほかの州は放置します。\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]のレジスタンスは#v [GetPlayer.MakeScope.ScriptValue('te_ins_if_harsh')|0]#!へ向かいます。現在は#v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!です。"
+ },
+ "te_ins_harsh_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_harsh')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_harsh')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_harsh')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_harsh')|+=%1]",
+  "ja": "これと比べて：\\n• レジスタンスの向かう値：[GetPlayer.MakeScope.ScriptValue('te_ins_d_level_harsh')|=-0]\\n• [concept_war_support]：到達後、週に[GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_harsh')|+=2]\\n• 我が軍の物資消費：[GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_harsh')|=-%1]\\n• 我が軍の士気回復：[GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_harsh')|+=%1]"
+ },
+ "te_ins_harsh_costs_tt": {
+  "en": "[concept_infamy]: #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_harsh')|2]#! a month at the present Resistance",
+  "ja": "[concept_infamy]：現在のレジスタンスでは毎月#R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_harsh')|2]#!"
+ },
+ "te_ins_how_after": {
+  "en": "A state taken in the peace remembers. It needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years, and from 60 a [concept_te_rebellion] is twice as likely there in the first year.\\n\\nThe rifles stay in the villages for ten years. If their country keeps the state, they arm criminals, organizations and rebels there.",
+  "ja": "講和で獲得した州は、記憶しています。抵抗が激しかったほど、大きな[concept_te_reb_garrison]が必要になります。40以上では5年間恨みが残り、60以上では最初の1年に[concept_te_rebellion]の可能性が2倍になります。\\n\\n小銃は10年間村に残ります。同国が州を保持し続ける場合、その銃は州の犯罪者、組織、反乱軍の手に渡ります。"
+ },
+ "te_ins_how_arms": {
+  "en": "Arms sent from abroad reach the coast and the senders' borders at once. From there they spread by up to 3 points a month, until a state has as many as its best-supplied neighbor. If the senders stop, the arms run out.\\n\\nThe $decree_te_arm_guerrillas$ [concept_decree] arms the people of one of our own states, before the enemy comes or after.",
+  "ja": "国外から送られた武器は、海岸と送り主の国境にはすぐに届きます。そこから毎月最大3ポイントずつ広がり、州は最も供給の多い隣接州と同じ量に達するまで増えます。送り主が供与をやめると、武器は尽きます。\\n\\n$decree_te_arm_guerrillas$の[concept_decree]は、敵が来る前でも後でも、我が国の州の1つで住民を武装させます。"
+ },
+ "te_ins_how_costs": {
+  "en": "The average of the occupied states helps their country lose fewer provinces, defend its land and keep fighting. It costs the occupier [concept_war_support], supplies and morale. Both are in full once half of the country's people live under occupation, and smaller in proportion before that.",
+  "ja": "占領されている州の平均値は、被占領国が失うプロヴィンスを減らし、領土を守り、戦い続ける助けになります。占領国には[concept_war_support]、物資、士気の代償を強います。どちらも、同国の人口の半分が占領下に置かれると完全に適用され、それ以前は割合に応じて小さくなります。"
+ },
+ "te_ins_how_header": {
+  "en": "How Resistance Works",
+  "ja": "レジスタンスの仕組み"
+ },
+ "te_ins_how_police": {
+  "en": "Soldiers that our garrisons at home can spare serve in the occupied land, whatever our posture. One for every 100 people is full strength. Some of them are killed, more where Resistance is high.",
+  "ja": "国内の駐屯軍から割ける兵士は、我々の姿勢にかかわらず、占領地で任務に就きます。住民100人につき1人で定数です。一部は殺害され、レジスタンスが高いほど死者は増えます。"
+ },
+ "te_ins_how_postures": {
+  "en": "One posture covers every state we occupy, and it can change every six months.\\n\\nFront First leaves the states alone. Pacification sends money, which their government pays out to the people, and works best on people their own country treats badly. Reprisals cost [concept_infamy] and work at once, but people remember them until the war ends.\\n\\nHarsh When Provoked takes reprisals only where Resistance has reached 60. Win Over the Neglected sends relief only to people their own country treats badly.",
+  "ja": "占領するすべての州に同じ姿勢が適用され、6か月ごとに変更できます。\\n\\n前線優先は州に手を出しません。宣撫は資金を送り、現地政府が住民に配ります。自国にひどい扱いを受けている人々に最も効果があります。報復は[concept_infamy]を被る代わりにすぐ効きますが、人々は戦争が終わるまで忘れません。\\n\\n挑発には厳罰は、レジスタンスが60に達した場所でのみ報復します。見捨てられた民の懐柔は、自国にひどい扱いを受けている人々にだけ救済を送ります。"
+ },
+ "te_ins_how_states": {
+  "en": "A state is occupied once enemies hold half of it, and its people begin to resist whoever holds the most of it. Each month its [concept_te_resistance] moves toward a figure that adds up its people, its land, the two armies, the occupied government, foreign arms and what the occupier does there, by at most 6 up or 3 down. Hover over a state in the list to see each part.\\n\\nThe occupied nation's own people resist most. The occupier's own people do not resist at all, and they keep the others from hiding weapons.",
+  "ja": "敵が州の半分を押さえると、その州は占領されたことになり、住民は最も多くを押さえる者に抵抗し始めます。その[concept_te_resistance]は毎月、住民、土地、両軍、被占領国政府、外国の武器、占領国の現地での行動を合計した値へ向かって、上昇は最大6、低下は最大3ずつ変化します。一覧の州にカーソルを合わせると、各要素を確認できます。\\n\\n占領された国の国民が最も激しく抵抗します。占領国の国民はまったく抵抗せず、他の住民が武器を隠すのを妨げます。"
+ },
+ "te_ins_how_sub_after": {
+  "en": "After the War",
+  "ja": "戦後"
+ },
+ "te_ins_how_sub_arms": {
+  "en": "Arms",
+  "ja": "武器"
+ },
+ "te_ins_how_sub_costs": {
+  "en": "What It Does",
+  "ja": "効果"
+ },
+ "te_ins_how_sub_police": {
+  "en": "Military Police",
+  "ja": "憲兵"
+ },
+ "te_ins_how_sub_postures": {
+  "en": "The Occupier's Posture",
+  "ja": "占領国の姿勢"
+ },
+ "te_ins_how_sub_states": {
+  "en": "A State's Resistance",
+  "ja": "州のレジスタンス"
+ },
+ "te_ins_neglected_button_tt": {
+  "en": "States where at least half of the people have low [concept_acceptance] in their own country are put under Pacification, which works best on them. The others are left alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_neglected')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ja": "住民の半数以上が自国で低い[concept_acceptance]しか受けていない州には、最も効果のある宣撫を適用します。ほかの州は放置します。\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]のレジスタンスは#v [GetPlayer.MakeScope.ScriptValue('te_ins_if_neglected')|0]#!へ向かいます。現在は#v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!です。"
+ },
+ "te_ins_neglected_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_neglected')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_neglected')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_neglected')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_neglected')|+=%1]",
+  "ja": "これと比べて：\\n• レジスタンスの向かう値：[GetPlayer.MakeScope.ScriptValue('te_ins_d_level_neglected')|=-0]\\n• [concept_war_support]：到達後、週に[GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_neglected')|+=2]\\n• 我が軍の物資消費：[GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_neglected')|=-%1]\\n• 我が軍の士気回復：[GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_neglected')|+=%1]"
+ },
+ "te_ins_neglected_costs_tt": {
+  "en": "We send #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_neglected')|K]#! a month, which their government pays out to the people in those states. It also uses #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_neglected')|0]#! [concept_authority]",
+  "ja": "毎月#R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_neglected')|K]#!を送り、現地政府がその州の住民に配ります。また、#R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_neglected')|0]#!の[concept_authority]を使います"
  },
  "te_ins_occupation_bar_name": {
   "en": "Resistance We Face",
   "ja": "直面するレジスタンス"
  },
  "te_ins_pacification_button_tt": {
-  "en": "The Resistance we face moves toward a level #G 25#! points lower. We pay #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! each month, and it uses #R 100#! [concept_authority].\\nWe can't change our posture again for six months.",
-  "ja": "我々が直面するレジスタンスは、#G 25#!ポイント低い水準へと向かいます。毎月#R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#!を支払い、[concept_authority]を#R 100#!消費します。\\n6か月間は再び態勢を変更できません。"
+  "en": "In every state we occupy, where Resistance is heading falls by #v 25#!, and by up to #v 15#! more where the people have low [concept_acceptance] in their own country.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_pacification')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ja": "占領するすべての州で、レジスタンスの向かう値が#v 25#!下がり、住民が自国で低い[concept_acceptance]しか受けていない州では、さらに最大#v 15#!下がります。\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]のレジスタンスは#v [GetPlayer.MakeScope.ScriptValue('te_ins_if_pacification')|0]#!へ向かいます。現在は#v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!です。"
+ },
+ "te_ins_pacification_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_pacification')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_pacification')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_pacification')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_pacification')|+=%1]",
+  "ja": "これと比べて：\\n• レジスタンスの向かう値：[GetPlayer.MakeScope.ScriptValue('te_ins_d_level_pacification')|=-0]\\n• [concept_war_support]：到達後、週に[GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_pacification')|+=2]\\n• 我が軍の物資消費：[GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_pacification')|=-%1]\\n• 我が軍の士気回復：[GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_pacification')|+=%1]"
+ },
+ "te_ins_pacification_costs_tt": {
+  "en": "We send #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_all')|K]#! a month, which their government pays out to the people in those states. It also uses #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_all')|0]#! [concept_authority]",
+  "ja": "毎月#R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_all')|K]#!を送り、現地政府がその州の住民に配ります。また、#R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_all')|0]#!の[concept_authority]を使います"
  },
  "te_ins_pacification_modifier": {
   "en": "Pacification",
@@ -43991,21 +44323,109 @@
   "en": "People’s War",
   "ja": "人民戦争"
  },
+ "te_ins_police_start_tt": {
+  "en": "We build garrisons in our most populous quiet states, up to three levels a month in each, until there is one soldier for every 100 people under our occupation. We need fewer if our weapons are better than theirs, and more if they are worse. That comes to #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! soldiers, and we can send #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_spare')|D]#! now. A level costs about #R @money![GetPlayer.MakeScope.ScriptValue('te_gar_level_price')|K]#! to raise, and then wages, food, clothes and weapons for as long as it stands. After the war they guard what we took until it has its own garrisons, and are then sent home.",
+  "ja": "人口の多い平穏な州に、1州につき毎月最大3レベルずつ駐屯軍を建設し、占領下の住民100人につき兵士1人になるまで続けます。我々の兵器が相手より優れていれば必要数は減り、劣っていれば増えます。必要な兵士は#v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_needed')|D]#!人で、現在送れるのは#v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_spare')|D]#!人です。1レベルの編成費用は約#R @money![GetPlayer.MakeScope.ScriptValue('te_gar_level_price')|K]#!で、その後は存続する限り賃金、食料、衣服、武器がかかります。戦後は、獲得した土地に専用の駐屯軍ができるまで警備し、その後帰国します。"
+ },
+ "te_ins_police_stop_tt": {
+  "en": "The order is on. If we end it, the garrisons it raised are taken down within a month.",
+  "ja": "命令は有効です。終了すると、この命令で編成した駐屯軍は1か月以内に撤去されます。"
+ },
+ "te_ins_posture_keep_tt": {
+  "en": "Our law already sets this posture. If we choose it, it stands in later wars too, whatever our law is.",
+  "ja": "我が国の法律がすでにこの姿勢を定めています。これを選ぶと、法律にかかわらず後の戦争でも有効になります。"
+ },
  "te_ins_posture_lock_tt": {
   "en": "We have not changed our posture in the last six months",
-  "ja": "過去6か月間、態勢を変更していない"
+  "ja": "過去6か月間、姿勢を変更していない"
+ },
+ "te_ins_posture_new_tt": {
+  "en": "We have not chosen this posture already",
+  "ja": "この姿勢はまだ選んでいない"
+ },
+ "te_ins_posture_present_tt": {
+  "en": "This is our present posture. Its costs:",
+  "ja": "これは現在の姿勢です。その代償："
+ },
+ "te_ins_posture_wait_tt": {
+  "en": "We can't change our posture again for six months.",
+  "ja": "6か月間は再び姿勢を変更できません。"
+ },
+ "te_ins_relief_modifier": {
+  "en": "Relief From the Occupier",
+  "ja": "占領国からの救済"
  },
  "te_ins_reprisals_button_tt": {
-  "en": "The Resistance we face moves toward a level #G 35#! points lower. We gain #R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] each month: 2 under $law_humanitarian_regulations$ or $law_limited_war$, and 1 under any other law.\\nPeople remember. For every six months of reprisals, the lowest level that Resistance can fall to rises by 5.\\nWe can't change our posture again for six months.",
-  "ja": "我々が直面するレジスタンスは、#G 35#!ポイント低い水準へと向かいます。毎月#R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#!の[concept_infamy]を得ます：$law_humanitarian_regulations$か$law_limited_war$の下では2、その他の法律の下では1です。\\n人々は忘れません。報復を6か月続けるごとに、レジスタンスが下がりうる最低水準が5上がります。\\n6か月間は再び態勢を変更できません。"
+  "en": "In every state we occupy, where Resistance is heading falls by #v 35#!. In the states beside one under reprisals it rises by #v 5#!, and for every six months of reprisals the lowest level it can fall to rises by #v 5#!, up to 50, until the war ends.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_reprisals')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ja": "占領するすべての州で、レジスタンスの向かう値が#v 35#!下がります。報復中の州に隣接する州では#v 5#!上がり、報復を6か月続けるごとに、戦争が終わるまで、下がりうる最低値が#v 5#!ずつ、最大50まで上がります。\\n[GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]のレジスタンスは#v [GetPlayer.MakeScope.ScriptValue('te_ins_if_reprisals')|0]#!へ向かいます。現在は#v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!です。"
+ },
+ "te_ins_reprisals_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_reprisals')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_reprisals')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_reprisals')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_reprisals')|+=%1]",
+  "ja": "これと比べて：\\n• レジスタンスの向かう値：[GetPlayer.MakeScope.ScriptValue('te_ins_d_level_reprisals')|=-0]\\n• [concept_war_support]：到達後、週に[GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_reprisals')|+=2]\\n• 我が軍の物資消費：[GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_reprisals')|=-%1]\\n• 我が軍の士気回復：[GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_reprisals')|+=%1]"
+ },
+ "te_ins_reprisals_costs_tt": {
+  "en": "[concept_infamy]: #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_all')|2]#! a month in all",
+  "ja": "[concept_infamy]：合計で毎月#R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_all')|2]#!"
  },
  "te_ins_resistance_bar_name": {
   "en": "Resistance",
-  "ja": "抵抗"
+  "ja": "レジスタンス"
+ },
+ "te_ins_row_after": {
+  "en": "From 40 it stays bitter for five years, and from 60 it may rebel within the year.",
+  "ja": "40以上では5年間恨みが残り、60以上では1年以内に反乱を起こすことがあります。"
+ },
+ "te_ins_row_after_colony": {
+  "en": "From 40 it stays bitter for five years. A colony won back declares no independence for ten.",
+  "ja": "40以上では5年間恨みが残ります。取り戻した植民地は10年間独立を宣言しません。"
+ },
+ "te_ins_row_level": {
+  "en": "#v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#!, toward #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!",
+  "ja": "#v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#!、#v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!へ推移"
+ },
+ "te_ins_row_tt": {
+  "en": "#b [State.GetName]#!\\nHeld by [State.MakeScope.Var('te_ins_s_by').GetCountry.GetName]. Resistance is #v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#! and moves toward #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!, by at most 6 up or 3 down a month:\\n• Land under occupation: #v [State.MakeScope.ScriptValue('te_ins_st_land')|0]#!\\n• The occupied nation's own people: #v [State.MakeScope.ScriptValue('te_ins_st_people')|0]#!\\n• The occupier's own people: #v [State.MakeScope.ScriptValue('te_ins_st_kin')|0]#!\\n• Mountains, forests and swamps: #v [State.MakeScope.ScriptValue('te_ins_st_ground')|0]#!\\n• The occupier's larger army: #v [State.MakeScope.ScriptValue('te_ins_st_army')|0]#!\\n• Foreign arms: #v [State.MakeScope.ScriptValue('te_ins_st_arms')|0]#!\\n• The occupied government's [concept_legitimacy]: #v [State.MakeScope.ScriptValue('te_ins_st_standing')|0]#!\\n• $law_national_militia$: #v [State.MakeScope.ScriptValue('te_ins_st_militia')|0]#!\\n• $decree_te_arm_guerrillas$: #v [State.MakeScope.ScriptValue('te_ins_st_decree')|0]#!\\n• Reprisals beside it: #v [State.MakeScope.ScriptValue('te_ins_st_near')|0]#!\\n• Military police: #v [State.MakeScope.ScriptValue('te_ins_st_police')|0]#!\\n• The posture here: #v [State.MakeScope.ScriptValue('te_ins_st_posture')|0]#!\\n• The memory of past reprisals: #v [State.MakeScope.ScriptValue('te_ins_st_held_up')|0]#!\\n\\nIf the peace gives this state to another country now, its garrison there needs #v [State.MakeScope.ScriptValue('te_ins_st_garrison_after')|%0]#! of the usual soldiers. [SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_ins_st_colony'), '(CFixedPoint)1' ), 'te_ins_row_after_colony', 'te_ins_row_after' )] Rifles in the villages: #v [State.MakeScope.ScriptValue('te_ins_st_rifles')|%0]#! of what they can hide.",
+  "ja": "#b [State.GetName]#!\\n占領者：[State.MakeScope.Var('te_ins_s_by').GetCountry.GetName]。レジスタンスは#v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#!で、毎月上昇は最大6、低下は最大3ずつ#v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!へ向かいます。\\n• 占領下の土地：#v [State.MakeScope.ScriptValue('te_ins_st_land')|0]#!\\n• 占領された国の国民：#v [State.MakeScope.ScriptValue('te_ins_st_people')|0]#!\\n• 占領国の国民：#v [State.MakeScope.ScriptValue('te_ins_st_kin')|0]#!\\n• 山、森、沼地：#v [State.MakeScope.ScriptValue('te_ins_st_ground')|0]#!\\n• 占領国の軍の規模の優位：#v [State.MakeScope.ScriptValue('te_ins_st_army')|0]#!\\n• 外国の兵器：#v [State.MakeScope.ScriptValue('te_ins_st_arms')|0]#!\\n• 被占領国政府の[concept_legitimacy]：#v [State.MakeScope.ScriptValue('te_ins_st_standing')|0]#!\\n• $law_national_militia$：#v [State.MakeScope.ScriptValue('te_ins_st_militia')|0]#!\\n• $decree_te_arm_guerrillas$：#v [State.MakeScope.ScriptValue('te_ins_st_decree')|0]#!\\n• 隣接州の報復：#v [State.MakeScope.ScriptValue('te_ins_st_near')|0]#!\\n• 憲兵：#v [State.MakeScope.ScriptValue('te_ins_st_police')|0]#!\\n• この州での姿勢：#v [State.MakeScope.ScriptValue('te_ins_st_posture')|0]#!\\n• 過去の報復の記憶：#v [State.MakeScope.ScriptValue('te_ins_st_held_up')|0]#!\\n\\n今、講和でこの州が他国に渡った場合、同国の駐屯軍には通常の#v [State.MakeScope.ScriptValue('te_ins_st_garrison_after')|%0]#!の兵士が必要です。[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_ins_st_colony'), '(CFixedPoint)1' ), 'te_ins_row_after_colony', 'te_ins_row_after' )] 村の小銃：隠せる量の#v [State.MakeScope.ScriptValue('te_ins_st_rifles')|%0]#!。"
+ },
+ "te_ins_saves_infamy_tt": {
+  "en": "Reprisals stop costing us #G [GetPlayer.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month",
+  "ja": "報復で被っていた毎月#G [GetPlayer.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#!の[concept_infamy]がなくなります"
+ },
+ "te_ins_saves_relief_tt": {
+  "en": "We stop sending relief: #G +@money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #G +[GetPlayer.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]",
+  "ja": "救済の送付をやめます：毎月#G +@money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_act1')|K]#!と#G +[GetPlayer.MakeScope.ScriptValue('te_ins_authority_act1')|0]#!の[concept_authority]"
+ },
+ "te_ins_states_heading": {
+  "en": "Occupied States",
+  "ja": "占領されている州"
  },
  "te_ins_strain_modifier": {
   "en": "Fighting the Resistance",
   "ja": "レジスタンスとの戦い"
+ },
+ "te_ins_unrest_modifier": {
+  "en": "Villages in Arms",
+  "ja": "武装した村々"
+ },
+ "te_ins_vs_front_tt": {
+  "en": "Our present posture is #v Front First#!.",
+  "ja": "現在の姿勢は#v 前線優先#!です。"
+ },
+ "te_ins_vs_harsh_tt": {
+  "en": "Our present posture is #v Harsh When Provoked#!.",
+  "ja": "現在の姿勢は#v 挑発には厳罰#!です。"
+ },
+ "te_ins_vs_neglected_tt": {
+  "en": "Our present posture is #v Win Over the Neglected#!.",
+  "ja": "現在の姿勢は#v 見捨てられた民の懐柔#!です。"
+ },
+ "te_ins_vs_pacification_tt": {
+  "en": "Our present posture is #v Pacification#!.",
+  "ja": "現在の姿勢は#v 宣撫#!です。"
+ },
+ "te_ins_vs_reprisals_tt": {
+  "en": "Our present posture is #v Reprisals#!.",
+  "ja": "現在の姿勢は#v 報復#!です。"
  },
  "te_io_acts_1": {
   "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
@@ -44899,6 +45319,10 @@
   "en": "No firm is chosen. The map button on a firm's page in the $te_pa_system_name$ window chooses one.",
   "ja": "会社が選ばれていません。$te_pa_system_name$ウィンドウで会社のページにあるマップボタンを押すと、選べます。"
  },
+ "te_jmap_gar_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Garrisons: every state that needs a [concept_te_reb_garrison], by how much of it stands. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "ja": "#b マップに表示#!\\n地図室の駐屯軍マップを開きます。[concept_te_reb_garrison]が必要なすべての州を、どれだけ配置されているかで表示します。マップはページを開いている間表示されます。ページ左上の目のアイコンでページを薄くすると、マップ全体が見えます。"
+ },
  "te_jmap_gm_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on grandeur, each state colored by its monuments'. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "ja": "#b マップに表示#!\\n地図室で壮麗さを開き、各州をその州にある記念碑の壮麗さで色分けします。マップはそのページを開いている間だけ表示されます。ページ左上の目のアイコンでページが薄くなり、マップ全体が見えます。"
@@ -45147,6 +45571,10 @@
   "en": "Leading Firms",
   "ja": "有力な会社"
  },
+ "te_jmap_pick_garrisons": {
+  "en": "Garrisons",
+  "ja": "駐屯軍"
+ },
  "te_jmap_pick_gdp": {
   "en": "GDP",
   "ja": "GDP"
@@ -45389,7 +45817,7 @@
  },
  "te_jmap_pick_resistance": {
   "en": "Resistance",
-  "ja": "抵抗"
+  "ja": "レジスタンス"
  },
  "te_jmap_pick_sex_balance": {
   "en": "Sex Balance",
@@ -46257,7 +46685,7 @@
  },
  "te_jmap_tt_ins": {
   "en": "#b [THIS.GetState.GetName]#!\\nResistance: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_level')|0]#! of 100",
-  "ja": "#b [THIS.GetState.GetName]#!\\n抵抗：100のうち#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_level')|0]#!"
+  "ja": "#b [THIS.GetState.GetName]#!\\nレジスタンス：100のうち#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_level')|0]#!"
  },
  "te_jmap_tt_ins_armed": {
   "en": "Foreign arms here: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_arms_points')|0]#! of 30",
@@ -46590,6 +47018,10 @@
  "te_jmap_tt_reach_you": {
   "en": "#b [THIS.GetState.GetName]#!\\nYour own state.",
   "ja": "#b [THIS.GetState.GetName]#!\\nあなた自身の州です。"
+ },
+ "te_jmap_tt_reb": {
+  "en": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.MakeScope.Var('te_reb_in').GetState.MakeScope.Var('te_reb_mv').GetPoliticalMovement.GetName] in rebellion against [THIS.GetState.GetOwner.GetName]\\n[concept_te_reb_ground]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_reb_held')|0]#! of 100",
+  "ja": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.MakeScope.Var('te_reb_in').GetState.MakeScope.Var('te_reb_mv').GetPoliticalMovement.GetName]が[THIS.GetState.GetOwner.GetName]に対して反乱中\\n[concept_te_reb_ground]：100のうち#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_reb_held')|0]#!"
  },
  "te_jmap_tt_reb_abroad": {
   "en": "The rebels get help from abroad.",
@@ -50698,6 +51130,10 @@
  "te_occ_occupied_modifier": {
   "en": "Under Occupation",
   "ja": "占領下"
+ },
+ "te_occ_opponents_rise_tt": {
+  "en": "A movement that never accepted this government starts a [concept_te_rebellion].",
+  "ja": "この政府を決して認めなかった運動が[concept_te_rebellion]を起こします。"
  },
  "te_occ_order_falls_modifier": {
   "en": "The New Order Falls",
@@ -68219,6 +68655,10 @@
   "en": "Rebellions at home",
   "ja": "国内の反乱"
  },
+ "te_pop_name_reb_start_tt": {
+  "en": "\\\"$te_reb.1.t$\\\" asks how we answer a new [concept_te_rebellion]. Without the popup we hold the towns. The answer can be changed in the journal entry.",
+  "ja": "「$te_reb.1.t$」では、新たな[concept_te_rebellion]への対応を尋ねます。このポップアップを表示しない場合は町を確保します。対応はジャーナル記事で変更できます。"
+ },
  "te_pop_none_tt": {
   "en": "No popup opens, and no notification is sent.",
   "ja": "ポップアップは開かず、通知も送られません。"
@@ -68382,6 +68822,122 @@
  "te_px_foreign_arms_modifier": {
   "en": "Foreign Arms",
   "ja": "外国の兵器"
+ },
+ "te_px_need_enemy_ally_tt": {
+  "en": "No enemy of the target is our ally",
+  "ja": "対象国の敵が、いずれも我が国の同盟国でない"
+ },
+ "te_px_need_enemy_bloc_tt": {
+  "en": "No enemy of the target is in our [concept_power_bloc]",
+  "ja": "対象国の敵が、いずれも我が国の[concept_power_bloc]に属していない"
+ },
+ "te_px_need_enemy_organization_tt": {
+  "en": "No enemy of the target is bound to defend us, or we them, by an international organization",
+  "ja": "対象国の敵との間に、国際機関による相互の防衛義務がない"
+ },
+ "te_px_need_influence_tt": {
+  "en": "We have at least [GetPlayer.MakeScope.ScriptValue('te_px_pact_influence')|0] [concept_influence] to spare",
+  "ja": "少なくとも[GetPlayer.MakeScope.ScriptValue('te_px_pact_influence')|0]の[concept_influence]に余裕がある"
+ },
+ "te_px_need_no_client_tt": {
+  "en": "We are sending arms to no other country",
+  "ja": "ほかのどの国にも武器を送っていない"
+ },
+ "te_px_need_no_enemy_tt": {
+  "en": "We are not at war with any of the target's enemies",
+  "ja": "対象国のどの敵とも交戦していない"
+ },
+ "te_px_need_no_rebels_tt": {
+  "en": "We are arming no rebellion",
+  "ja": "どの反乱にも武器を供与していない"
+ },
+ "te_px_need_no_truce_tt": {
+  "en": "We have no [concept_truce] with the target",
+  "ja": "対象国との間に[concept_truce]がない"
+ },
+ "te_px_need_no_war_tt": {
+  "en": "We are not at war with the target",
+  "ja": "対象国と交戦していない"
+ },
+ "te_px_need_not_beside_tt": {
+  "en": "We are not fighting beside the target in a war",
+  "ja": "戦争で対象国と共に戦っていない"
+ },
+ "te_px_need_not_colonial_tt": {
+  "en": "The target is not a colonial power fighting to keep a colony",
+  "ja": "対象国が植民地を維持するために戦っている植民地国家でない"
+ },
+ "te_px_need_solvent_tt": {
+  "en": "We are not in default",
+  "ja": "我が国が債務不履行でない"
+ },
+ "te_px_need_state_tt": {
+  "en": "The target is not a decentralized nation",
+  "ja": "対象国が分権型国家でない"
+ },
+ "te_px_need_target_ally_tt": {
+  "en": "The target is not our ally",
+  "ja": "対象国が我が国の同盟国でない"
+ },
+ "te_px_need_target_bloc_tt": {
+  "en": "The target is not in our [concept_power_bloc]",
+  "ja": "対象国が我が国の[concept_power_bloc]に属していない"
+ },
+ "te_px_need_target_organization_tt": {
+  "en": "No international organization binds the target and us to defend each other",
+  "ja": "対象国と我が国の間に、国際機関による相互の防衛義務がない"
+ },
+ "te_px_need_year_tt": {
+  "en": "We have not broken off sending arms in the last year",
+  "ja": "過去1年以内に武器供与を打ち切っていない"
+ },
+ "te_px_offer_action_action_propose_name": {
+  "en": "Offer Arms",
+  "ja": "武器供与を申し出る"
+ },
+ "te_px_rebels_action": {
+  "en": "Arm the Rebels",
+  "ja": "反乱軍への武器供与"
+ },
+ "te_px_rebels_action_action_break_name": {
+  "en": "Stop Arming the Rebels",
+  "ja": "反乱軍への武器供与を停止"
+ },
+ "te_px_rebels_action_action_notification_break_name": {
+  "en": "Arms for Our Rebels Ended",
+  "ja": "我が国の反乱軍への武器供与終了"
+ },
+ "te_px_rebels_action_action_notification_name": {
+  "en": "Our Rebels Are Armed",
+  "ja": "我が国の反乱軍に武器"
+ },
+ "te_px_rebels_action_action_notification_third_party_break_name": {
+  "en": "Arms for Rebels in [TARGET_COUNTRY.GetName] Ended",
+  "ja": "[TARGET_COUNTRY.GetName]の反乱軍への武器供与終了"
+ },
+ "te_px_rebels_action_action_notification_third_party_name": {
+  "en": "Arms for Rebels in [TARGET_COUNTRY.GetName]",
+  "ja": "[TARGET_COUNTRY.GetName]の反乱軍に武器"
+ },
+ "te_px_rebels_action_action_propose_name": {
+  "en": "Arm the Rebels",
+  "ja": "反乱軍に武器を供与"
+ },
+ "te_px_rebels_effect_after_tt": {
+  "en": "If the rebellion becomes a [concept_civil_war], we are asked whether to go on arming the rebels, and the months we armed them count toward their gratitude.\\nIf it ends in any other way, the arms stay behind. For ten years, the state where it began and the states beside it collect up to #R 10%#! less tax, the effects of [concept_turmoil] there are up to #R 10%#! worse, and a new rebellion there holds more ground.",
+  "ja": "反乱が[concept_civil_war]になると、反乱軍への武器供与を続けるかを尋ねられ、武器を供与した月数は彼らの感謝に数えられます。\\nそれ以外の形で終わった場合、武器は現地に残ります。10年間、反乱が始まった州と隣接する州では税収が最大#R 10%#!減り、[concept_turmoil]の影響が最大#R 10%#!悪化し、新たな反乱はより広い地域を支配します。"
+ },
+ "te_px_rebels_effect_them_tt": {
+  "en": "#header Arms for the Rebels#!\\nThe [concept_te_reb_ground] the rebellion is heading for rises by #G [GetPlayer.MakeScope.ScriptValue('te_px_rb_unit')|0]#! when our [concept_gdp] equals the government's. A larger backer adds more and a smaller one less, up to twice as much. If it is losing ground, it loses up to #G 1#! less a month. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the country by land, by a nearby coast, or between two ports.",
+  "ja": "#header 反乱軍への武器#!\\n我が国の[concept_gdp]が政府側と同じ場合、反乱が向かう[concept_te_reb_ground]の値が#G [GetPlayer.MakeScope.ScriptValue('te_px_rb_unit')|0]#!上がります。支援国が大きいほど効果は増し、小さいほど減り、最大で2倍になります。反乱軍が地盤を失っている場合は、毎月の喪失が最大#G 1#!減ります。陸路、近くの海岸、2つの港の間のいずれでも物資が届かない場合、武器の効果は[GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0]になります。"
+ },
+ "te_px_rebels_effect_us_tt": {
+  "en": "Each month we pay up to #R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!, which is [GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2] of our [concept_gdp]. We pay less for a small rebellion.\\nOur relations with the government change by #R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#! each month until they reach [GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0].",
+  "ja": "毎月最大#R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!を支払います。これは我が国の[concept_gdp]の[GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2]です。小さな反乱には支払いが少なくなります。\\n現地政府との関係は、[GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0]に達するまで毎月#R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#!変化します。"
+ },
+ "te_px_requires_rebels_tt": {
+  "en": "There is a [concept_te_rebellion] in the target country",
+  "ja": "対象国に[concept_te_rebellion]がある"
  },
  "te_px_requires_war_tt": {
   "en": "The country receiving arms is at war",
@@ -69655,9 +70211,45 @@
   "en": "Escorted Convoys",
   "ja": "護衛付きの補給隊"
  },
+ "te_reb_fc_columns_tt": {
+  "en": "#b $te_reb_answer_columns$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ja": "#b $te_reb_answer_columns$：2年後#!\\n[concept_te_reb_ground]：約#v [State.MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#!\\n[Concept('concept_activism','運動活動')]：約#v [State.MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_hold_tt": {
+  "en": "#b $te_reb_answer_hold$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ja": "#b $te_reb_answer_hold$：2年後#!\\n[concept_te_reb_ground]：約#v [State.MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#!\\n[Concept('concept_activism','運動活動')]：約#v [State.MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_note": {
+  "en": "This is an estimate from today's figures. It changes when the army grows, a foreign country helps the rebels or the movement's organization is weakened.",
+  "ja": "これは現在の数値に基づく推定です。軍が拡大したり、外国が反乱軍を支援したり、運動の組織が弱体化したりすると変わります。"
+ },
+ "te_reb_fc_relief_tt": {
+  "en": "#b $te_reb_answer_relief$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ja": "#b $te_reb_answer_relief$：2年後#!\\n[concept_te_reb_ground]：約#v [State.MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#!\\n[Concept('concept_activism','運動活動')]：約#v [State.MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_villages_tt": {
+  "en": "#b $te_reb_answer_villages$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_villages')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_villages')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ja": "#b $te_reb_answer_villages$：2年後#!\\n[concept_te_reb_ground]：約#v [State.MakeScope.ScriptValue('te_reb_fc_held_villages')|0]#!\\n[Concept('concept_activism','運動活動')]：約#v [State.MakeScope.ScriptValue('te_reb_fc_anger_villages')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_word_beaten": {
+  "en": "#G Beaten#!",
+  "ja": "#G 鎮圧#!"
+ },
+ "te_reb_fc_word_calm": {
+  "en": "#G Calms down#!",
+  "ja": "#G 沈静化#!"
+ },
+ "te_reb_fc_word_lasts": {
+  "en": "Goes on",
+  "ja": "継続"
+ },
+ "te_reb_fc_word_war": {
+  "en": "#R Risks civil war#!",
+  "ja": "#R 内戦の恐れ#!"
+ },
  "te_reb_ground_tt": {
-  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
-  "ja": "#b [concept_te_reb_ground]#!\\n#v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!に向けて変化します。上昇は毎月最大2.5、低下は毎月最大1.5です。\\n\\n[Concept('concept_activism','運動活動')]：#v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\n戦闘員：#v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\n険しい地形：#v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\n以前の戦争の武器：#v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]：#v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\n3年を超える長期化：#v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\n政府の対応：#v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
+  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down. Help from abroad slows the fall by up to 1.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
+  "ja": "#b [concept_te_reb_ground]#!\\n#v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!に向けて変化します。上昇は毎月最大2.5、低下は毎月最大1.5です。国外からの支援は、低下を最大1遅らせます。\\n\\n[Concept('concept_activism','運動活動')]：#v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\n戦闘員：#v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\n険しい地形：#v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\n以前の戦争の武器：#v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]：#v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\n3年を超える長期化：#v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\n政府の対応：#v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
  },
  "te_reb_ground_value": {
   "en": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!, toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!",
@@ -69675,6 +70267,10 @@
   "en": "The army has beaten a rebellion of a year or more when its [concept_te_reb_ground] has been 10 or less for three months. Its organization then goes Underground and loses its armed wing for five years.\\n\\nA rebellion also ends when its movement's [Concept('concept_activism','Activism')] has been under 40% for six months, or when an organization that was Armed no longer is.\\n\\nAt 100% [Concept('concept_activism','Activism')] the movement starts a [concept_civil_war]. The more ground its rebels held, the better its soldiers fight.",
   "ja": "1年以上続いた反乱は、[concept_te_reb_ground]が3か月間10以下になると、軍に鎮圧されたことになります。その後、組織は地下に潜り、5年間は武装部門を失います。\\n\\n反乱は、運動の[Concept('concept_activism','運動活動')]が6か月間40%未満になった場合や、武装していた組織が武装をやめた場合にも終わります。\\n\\n[Concept('concept_activism','運動活動')]が100%になると、運動は[concept_civil_war]を起こします。反乱軍の支配地域が広いほど、その兵士は強くなります。"
  },
+ "te_reb_how_garrisons": {
+  "en": "A state that rebelled, or that we took in a war, needs a garrison. While the standing order is on, we build garrisons as they are needed, up to three levels a month in each state, and take them down when they are not. The order builds nothing when we have neither reserves nor a surplus.\\n\\nWe can also build one in any other state before there is trouble. The order leaves that one alone.",
+  "ja": "反乱を起こした州や、戦争で獲得した州には、駐屯軍が必要です。常設命令が有効な間は、必要に応じて1州につき毎月最大3レベルずつ駐屯軍を建設し、不要になれば撤去します。準備金も黒字もない場合、この命令は何も建設しません。\\n\\n問題が起こる前に、ほかの州に建設することもできます。命令はその駐屯軍に手を付けません。"
+ },
  "te_reb_how_ground": {
   "en": "The rebels' [concept_te_reb_ground] moves each month toward the figure their [Concept('concept_activism','Activism')], their fighters, the ground and help from abroad support, less what our answer takes off. The fighters are the organization's armed wing, so a Sweep or a prosecution weakens the rebellion too.\\n\\nAt 40 it can spread to a neighboring state. After three years the rebels begin to tire.",
   "ja": "反乱軍の[concept_te_reb_ground]は毎月、[Concept('concept_activism','運動活動')]、戦闘員、地形、国外からの支援が支える値から、政府の対応で差し引かれる分を引いた値に向けて変化します。戦闘員は組織の武装部門なので、一斉摘発や訴追は反乱も弱めます。\\n\\n40に達すると隣の州に広がることがあります。3年を過ぎると反乱軍は疲弊し始めます。"
@@ -69684,8 +70280,8 @@
   "ja": "反乱の仕組み"
  },
  "te_reb_how_rise": {
-  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 65% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
-  "ja": "[concept_political_movement]は、[Concept('concept_activism','運動活動')]が65%以上あると[concept_te_rebellion]を始められます。組織があれば50%で足りますが、その組織が武装している場合に限ります。武装していない組織は、運動の反乱を抑えます。\\n\\n民族や信仰の運動は反乱を起こせます。土地、革命、国王のために戦う運動も同様です。一つの国で同時に起こる反乱は2つまでで、反乱を起こした運動は、5年経つまで再び起こせません。"
+  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 60% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
+  "ja": "[concept_political_movement]は、[Concept('concept_activism','運動活動')]が60%以上あると[concept_te_rebellion]を始められます。組織があれば50%で足りますが、その組織が武装している場合に限ります。武装していない組織は、運動の反乱を抑えます。\\n\\n民族や信仰の運動は反乱を起こせます。土地、革命、国王のために戦う運動も同様です。一つの国で同時に起こる反乱は2つまでで、反乱を起こした運動は、5年経つまで再び起こせません。"
  },
  "te_reb_how_sub_answers": {
   "en": "Our Answers",
@@ -71794,6 +72390,30 @@
  "te_subjugation_strength_tt_other": {
   "en": "\\n• Other sources: [GetPlayer.MakeScope.ScriptValue('te_subjugation_strength_other')|+2]",
   "ja": "\\n• その他の要因：[GetPlayer.MakeScope.ScriptValue('te_subjugation_strength_other')|+2]"
+ },
+ "te_support_for_entry_ai_gives": {
+  "en": "from giving up our share of the votes",
+  "ja": "自国の票の割合を手放すことによる"
+ },
+ "te_support_for_entry_ai_no_use": {
+  "en": "from having no use for its vote",
+  "ja": "相手の票に使い道がないことによる"
+ },
+ "te_support_for_entry_ai_wants": {
+  "en": "from the share of the votes it has where we want a seat",
+  "ja": "我々が議席を望む組織で相手が持つ票の割合による"
+ },
+ "te_support_for_entry_peace_tt": {
+  "en": "The two countries are at peace with each other",
+  "ja": "両国が平和な状態にある"
+ },
+ "te_support_for_entry_seat_tt": {
+  "en": "The source country has a vote in an organization that the target country is not in and could join",
+  "ja": "締約相手国が、対象国が未加盟で加盟できる組織に票を持っている"
+ },
+ "te_support_for_entry_tt": {
+  "en": "While the treaty stands, the source country's vote is cast for the target country whenever its entry into an organization is put to the vote. If the source country is a founder that alone brings countries in, the target country can join at once",
+  "ja": "条約が有効な間、対象国の組織加盟が投票にかけられるたびに、締約相手国は対象国に賛成票を投じます。締約相手国が単独で加盟国を迎えられる創設国の場合、対象国はすぐに加盟できます"
  },
  "te_swap_already_provided_tt": {
   "en": "The recipient has no other $swap_line$",

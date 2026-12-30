@@ -5739,6 +5739,10 @@
   "en": "Galician Borysław Oil Field",
   "zh": "加利西亚鲍里斯拉夫油田"
  },
+ "pm_garrison": {
+  "en": "Garrison Duty",
+  "zh": "驻防勤务"
+ },
  "pm_garrison_armored": {
   "en": "Armored Infantry",
   "zh": "装甲步兵"

@@ -5219,9 +5219,13 @@
   "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
   "ja": "長期化する作戦は、[concept_te_rebellion]との戦いが国内で政府に強いる代償で、0から18までの値です。1ポイントごとに[concept_legitimacy]が1下がり、平和運動に加わる人が4%増えます。\\n\\n討伐隊か防衛村落を使うと3から始まり、続ける年数1年ごとに2ずつ、最大12まで上がります。戦っている反乱が海外のものなら50%高くなります。やめると毎月0.6ずつ薄れます。"
  },
+ "concept_te_reb_garrison_desc": {
+  "en": "A garrison is soldiers quartered in a state to keep it from rebelling. It is a building, $building_garrison$, and we pay for its people and supplies.\\n\\nA state needs one after it has rebelled, or after we took it in a war. A full garrison is 10 soldiers for every 1,000 [concept_te_unwilling_people] there. The need falls over twenty years to 20% of what it was. The rest lasts until fewer than 10,000 are unwilling.\\n\\nGarrisons take up the newest infantry weapons we know by themselves. Better weapons cost more to supply, and each soldier holds more people: 1.5 times as many with Squad Infantry's, twice with Armored Infantry's and four times with Robotic Soldiers'. The people are harder to hold in the same way, by the weapons their country had when we took the state, or ours when it last rebelled. So equals always need 10 soldiers for every 1,000, a far more advanced country needs fewer, and a less advanced one needs more.\\n\\nWith a full garrison, a [concept_te_rebellion] is 70% less likely. With none, it is up to 60% more likely, it starts at lower [Concept('concept_activism','Activism')], and it holds more ground from the start. A garrison in any other state also makes a [concept_te_rebellion] less likely there.",
+  "ja": "駐屯軍とは、州の反乱を防ぐために、その州に宿営する兵士のことです。駐屯軍は施設$building_garrison$であり、その人員と物資の費用は我々が負担します。\\n\\n州に駐屯軍が必要になるのは、反乱を起こした後か、戦争で獲得した後です。完全な駐屯軍は、州内の[concept_te_unwilling_people]1,000人につき兵士10人です。必要数は20年かけて当初の20%まで減ります。残りは、反発する住民が10,000人未満になるまで続きます。\\n\\n駐屯軍は、我々の知る最新の歩兵兵器を自動的に採用します。優れた兵器ほど補給の費用がかかりますが、兵士1人が押さえられる人数は増えます。分隊の兵器で1.5倍、装甲歩兵の兵器で2倍、ロボット兵の兵器で4倍です。住民の側も同じように押さえにくくなります。基準となるのは、我々が州を獲得した時にその国が持っていた兵器か、州が最後に反乱を起こした時の我々の兵器です。そのため、互角なら常に1,000人につき10人の兵士が必要で、はるかに進んだ国はより少なく、遅れた国はより多く必要になります。\\n\\n駐屯軍が完全であれば、[concept_te_rebellion]の可能性は70%低くなります。まったくいなければ最大60%高くなり、反乱はより低い[Concept('concept_activism','運動活動')]で始まり、最初から支配する地域も広くなります。ほかの州の駐屯軍も、その州で[concept_te_rebellion]が起こりにくくします。"
+ },
  "concept_te_reb_ground_desc": {
-  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
-  "ja": "支配地域は、[concept_te_rebellion]が農村部のどれだけを支配しているかを示し、0から100までの値です。上昇は毎月最大2.5、低下は毎月最大1.5です。\\n\\n運動の[Concept('concept_activism','運動活動')]、武器、険しい地形、国外からの支援が上昇させます。政府の対応と、3年目以降の時間の経過は低下させます。\\n\\n反乱中の州では建設と生産が減り、移り住む人も少なくなります。40に達すると隣の州に広がることがあります。反乱軍の支配地域が広いほど、運動の[Concept('concept_activism','運動活動')]は高くなります（最大15%）。\\n\\n1年以上続いた反乱は、支配地域が3か月間10以下になると、軍に鎮圧されたことになります。"
+  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5. Help from abroad slows the fall by up to 1.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
+  "ja": "支配地域は、[concept_te_rebellion]が農村部のどれだけを支配しているかを示し、0から100までの値です。上昇は毎月最大2.5、低下は毎月最大1.5です。国外からの支援は、低下を最大1遅らせます。\\n\\n運動の[Concept('concept_activism','運動活動')]、武器、険しい地形、国外からの支援が上昇させます。政府の対応と、3年目以降の時間の経過は低下させます。\\n\\n反乱中の州では建設と生産が減り、移り住む人も少なくなります。40に達すると隣の州に広がることがあります。反乱軍の支配地域が広いほど、運動の[Concept('concept_activism','運動活動')]は高くなります（最大15%）。\\n\\n1年以上続いた反乱は、支配地域が3か月間10以下になると、軍に鎮圧されたことになります。"
  },
  "concept_te_reb_reach_desc": {
   "en": "The Army's Reach is how much of a [concept_te_rebellion]'s countryside our soldiers can hold, from 30% to 100%. Columns and Guarded Villages work in proportion to it.\\n\\nIt compares the size of our army with the number of people in all states that are in rebellion. A war elsewhere cuts it by 50%.",
@@ -5232,12 +5236,24 @@
   "ja": "反乱"
  },
  "concept_te_rebellion_desc": {
-  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
-  "ja": "反乱とは、[concept_political_movement]が、戦うほど怒っていながら、まだ[concept_civil_war]を起こせるほど強くない時に取る行動です。その支持者は、自分たちの住む州の農村部で武器を取ります。\\n\\n運動は[Concept('concept_activism','運動活動')]が65%以上で反乱を起こせます。組織を持つ運動は50%から起こせますが、その組織が武装の[concept_te_pa_org_stage]に達している場合に限ります。\\n\\n反乱の勢いは[concept_te_reb_ground]で測ります。軍が鎮圧するか、人々が落ち着くか、[concept_civil_war]に発展するまで続きます。"
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 60% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "ja": "反乱とは、[concept_political_movement]が、戦うほど怒っていながら、まだ[concept_civil_war]を起こせるほど強くない時に取る行動です。その支持者は、自分たちの住む州の農村部で武器を取ります。\\n\\n運動は[Concept('concept_activism','運動活動')]が60%以上で反乱を起こせます。組織を持つ運動は50%から起こせますが、その組織が武装の[concept_te_pa_org_stage]に達している場合に限ります。\\n\\n反乱の勢いは[concept_te_reb_ground]で測ります。軍が鎮圧するか、人々が落ち着くか、[concept_civil_war]に発展するまで続きます。"
+ },
+ "concept_te_resistance": {
+  "en": "Resistance",
+  "ja": "レジスタンス"
+ },
+ "concept_te_resistance_desc": {
+  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its posture and its military police lower it.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
+  "ja": "レジスタンスは、州の人々が占領する敵にどれほど激しく戦うかを示し、0から100までの値です。敵が州の半分を押さえると、その州は占領されたことになります。国のレジスタンスは、占領されている州の平均です。\\n\\n占領された国の国民、山と森、より強い占領国、合法政府、$law_national_militia$、$decree_te_arm_guerrillas$の[concept_decree]、他国が送る武器が上昇させます。外国の武器は海岸と送り主の国境に届き、毎月最大3ポイントずつ内陸へ広がります。そこに住む占領国の国民、占領国の姿勢、憲兵が低下させます。\\n\\n被占領国が領土を守る助けになります。占領国には[concept_war_support]、物資、士気の代償を強います。講和で獲得した州は、抵抗が激しかったほど大きな[concept_te_reb_garrison]が必要になります。40以上では5年間恨みが残り、税収が減り、その州の[concept_turmoil]の害が大きくなります。60以上では1年以内に反乱を起こすことがあります。"
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
   "ja": "対立度は、2つの超大国の仲がどれほど悪いかを0から100で表します。超大国とは、敵対し合う勢力ブロックリーダーのうち最も強い2か国です。\\n\\n対立度は毎月1ずつ目標値に向けて変化します。目標値は25から始まります。両国の関係3ポイントごとに1下がり、0を下回る3ポイントごとに1上がります。対立するイデオロギーは15を加えます。核兵器を使わないという公約は5を、軍備制限条約は10を差し引きます。\\n\\n両国間の戦争は毎月2ずつ対立度を上げます。その他の行為は対立度を即座に上げます：\\n  両国間の核危機：15\\n  相手のブロックの加盟国との戦争：10\\n  相手の友好国の敵への武器供与：8\\n  秘密工作の発覚：5\\n\\n対立度が高いと、2か国は干渉力が増し、軍需品が高くなり、影響力が減ります。40未満では正当性が増し、悪名が早く減ります。30以下では緊張緩和の状態です。"
+ },
+ "concept_te_unwilling_people_desc": {
+  "en": "Unwilling people are those in a state who do not want us there. They decide how large a [concept_te_reb_garrison] it needs.\\n\\nEveryone we accept too little counts, in part: someone whose [concept_acceptance] is 0 counts whole, at 30 by half, and at 60 or more not at all. For twenty years after a state rebels, its [Concept('concept_radical', 'radicals')] count instead if there are more of them.\\n\\nThe number falls as people assimilate or convert, and when our laws accept more cultures and religions. Once fewer than 10,000 are left in a state, it no longer needs a garrison.",
+  "ja": "反発する住民とは、州の中で我々を歓迎しない人々です。その数が、必要な[concept_te_reb_garrison]の規模を決めます。\\n\\n我々の受容が足りない人は全員、部分的に数えます。[concept_acceptance]が0の人は丸ごと、30なら半分、60以上ならまったく数えません。州の反乱後20年間は、[Concept('concept_radical', '急進派')]のほうが多ければ、代わりにそちらを数えます。\\n\\nこの数は、人々が同化や改宗をするにつれて、また我々の法律がより多くの文化と宗教を受容するにつれて減ります。州内で10,000人未満になると、その州に駐屯軍は必要なくなります。"
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -15308,8 +15324,8 @@
   "ja": "ここの人々は、我々が土地を占領していた間、我々と戦いました。講和でこの州は我々のものになりましたが、彼らは受け入れていません。"
  },
  "te_ins_occupation_bar_desc": {
-  "en": "The highest Resistance in any country we occupy",
-  "ja": "我々が占領しているいずれかの国で最も高いレジスタンス"
+  "en": "The average in the country that costs us most",
+  "ja": "我々にとって最も代償の大きい国の平均"
  },
  "te_ins_pacification_modifier_desc": {
   "en": "We are governing occupied land as well as our own.",
@@ -15319,13 +15335,21 @@
   "en": "Fighters in the occupied land hold up the enemy's advance and guide our own armies.",
   "ja": "占領地の戦闘員が敵の進撃を足止めし、我が軍を導いています。"
  },
+ "te_ins_relief_modifier_desc": {
+  "en": "The occupier sends money, and our government pays it out here.",
+  "ja": "占領国が資金を送り、我が政府が現地で配っています。"
+ },
  "te_ins_resistance_bar_desc": {
-  "en": "How strongly occupied land fights the occupier",
-  "ja": "占領地が占領者にどれほど激しく抵抗しているか"
+  "en": "The average of our occupied states, by their people",
+  "ja": "占領されている我が国の州の平均（住民数による）"
  },
  "te_ins_strain_modifier_desc": {
   "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
   "ja": "占領地では補給列車が襲われ、兵士は休む間もありません。"
+ },
+ "te_ins_unrest_modifier_desc": {
+  "en": "People here have rifles, and they no longer pay every tax.",
+  "ja": "ここの住民は小銃を持ち、すべての税を納めることはもうありません。"
  },
  "te_io_about": {
   "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
@@ -15471,6 +15495,10 @@
   "en": "Color each of your states by the firm with the most holdings there under $te_pa_system_name$: its headquarters, its seat, a regional headquarters, each laboratory, company town and foundation. The six firms leading the most states each have a color of their own, and a state led by any other firm is gray-brown. A foreign firm's concession shows on the Concessions map.",
   "ja": "自国の各州を、$te_pa_system_name$の下でその州に最も多くの保有物を持つ会社の色で塗り分けます。本社、本拠、地域本社、各研究所、企業城下町、財団が対象です。最も多くの州で首位に立つ6社にはそれぞれ専用の色があり、それ以外の会社が首位の州は灰褐色になります。外国の会社の利権は、利権マップに表示されます。"
  },
+ "te_jmap_pick_garrisons_desc": {
+  "en": "Color each state that needs a [concept_te_reb_garrison] by how much of it stands: red with none of its soldiers, cream with half, blue with all of them. Below half, a rebellion is more likely. A state with a garrison it does not need is green, and every other state is pale.",
+  "ja": "[concept_te_reb_garrison]が必要な各州を、どれだけ配置されているかで色分けします。兵士が一人もいなければ赤、半分ならクリーム色、全員そろっていれば青です。半分未満では反乱が起こりやすくなります。必要のない駐屯軍がいる州は緑、ほかの州は薄い色です。"
+ },
  "te_jmap_pick_gdp_desc": {
   "en": "Color each state by its [concept_gdp], a year's output of its economy, read as the game runs.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K] to @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]",
   "ja": "各州を、その経済の1年間の生産高である[concept_gdp]で色分けします。ゲームの進行に合わせて読み取ります。\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$：@money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K]～@money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]"
@@ -15611,6 +15639,10 @@
   "en": "Color each state by the share of its people who are [Concept('concept_loyalist', 'loyalists')] less the share who are [Concept('concept_radical', 'radicals')], read as the game runs. Radicals drive turmoil. Loyalists hold a state steady. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]",
   "ja": "各州を、[Concept('concept_loyalist', '体制派')]の割合から[Concept('concept_radical', '急進派')]の割合を引いた値で色分けします。ゲームの進行に合わせて読み取ります。急進派は社会不安を招き、体制派は州を安定させます。中間点は差なしです。すべての州が中間点の片側にある場合、中間点の色は最も近い州を示します。\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#!～#v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]"
  },
+ "te_jmap_pick_rebellions_desc": {
+  "en": "Color each state in a [concept_te_rebellion] by its [concept_te_reb_ground], pale khaki to dark brown-red, on a fixed scale from 0 to 100. A state without a rebellion is pale.\\nBlue stripes mark a rebellion that another country arms openly. In your own country they mark any help from abroad.",
+  "ja": "[concept_te_rebellion]中の各州を[concept_te_reb_ground]で色分けします。0から100の固定尺度で、薄いカーキ色から濃い赤茶色まで変化します。反乱のない州は薄い色です。\\n青い縞は、他国が公然と武器を与えている反乱を示します。自国では、国外からのあらゆる支援を示します。"
+ },
  "te_jmap_pick_refugees_desc": {
   "en": "Color each state by the refugees it took in from abroad less those who fled abroad from it, per 1,000 people at its last yearly census. Hunger, war and unrest drive people out. The midpoint is as many arriving as leaving.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_lo')|1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_hi')|1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_refugees_colors', 'te_jmap_color_in_force_mid' )]",
   "ja": "各州を、直近の年次国勢調査の時点で、国外から受け入れた難民から国外へ逃れた難民を差し引いた人数（人口1,000人あたり）で色分けします。飢え、戦争、社会不安が人々を追い立てます。中間点は、流入と流出が同じであることを示します。\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_lo')|1]#!～#v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_hi')|1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_refugees_colors', 'te_jmap_color_in_force_mid' )]"
@@ -15625,7 +15657,7 @@
  },
  "te_jmap_pick_resistance_desc": {
   "en": "Color each occupied country by its Resistance, pale to deep violet, on a fixed scale from 0 to 100. From 20 it costs the occupier [concept_war_support], supplies and morale. States taken from a country at 40 or more stay bitter for years. A country that isn't resisting an occupier is pale.\\nAmber stripes mark a country at war that others are sending arms.",
-  "ja": "占領されている各国を、抵抗の強さに応じて淡い紫から濃い紫まで、0～100の固定尺度で色分けします。20以上になると、占領国は[concept_war_support]、補給、士気を失います。抵抗が40以上の国から奪った州は、何年も反感を抱き続けます。占領国に抵抗していない国は淡い色になります。\\n琥珀色の縞模様は、他国が武器を送っている交戦中の国を示します。"
+  "ja": "占領されている各国を、レジスタンスの強さに応じて淡い紫から濃い紫まで、0～100の固定尺度で色分けします。20以上になると、占領国は[concept_war_support]、補給、士気を失います。レジスタンスが40以上の国から奪った州は、何年も反感を抱き続けます。占領国に抵抗していない国は淡い色になります。\\n琥珀色の縞模様は、他国が武器を送っている交戦中の国を示します。"
  },
  "te_jmap_pick_sex_balance_desc": {
   "en": "Color each state by its men per 100 women aged 20 to 59 in the last census. The midpoint is even, 100.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_lo')|0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sex_balance_colors', 'te_jmap_color_in_force_mid' )]",
@@ -16716,8 +16748,8 @@
   "ja": "[INITIATOR_COUNTRY.GetName]が[TARGET_COUNTRY.GetName]の戦争のために武器と資金を送っています。"
  },
  "te_px_arms_action_desc": {
-  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. Everyone can see who is sending them. A country can arm only one other country at a time.",
-  "ja": "戦争に参加せずに、交戦中の国に武器を与えます。戦争が続く間、供与先の軍は外国の兵器で戦い、その[concept_treasury]は毎月我が国から資金を受け取ります。誰が送っているかは全員に見えます。一度に武器を供与できる国は1つだけです。"
+  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ja": "戦争に参加せずに、交戦中の国に武器を与えます。戦争が続く間、供与先の軍は外国の兵器で戦い、その[concept_treasury]は毎月我が国から資金を受け取ります。供与先が占領されている場合、武器はその[concept_te_resistance]も高めます。誰が送っているかは全員に見えます。一度に武器を供与できる相手は、他国か[concept_te_rebellion]のいずれか1つだけです。"
  },
  "te_px_arms_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] sends arms to [TARGET_COUNTRY.GetName]",
@@ -16738,6 +16770,54 @@
  "te_px_foreign_arms_modifier_desc": {
   "en": "Countries outside our war are sending us weapons, ammunition and instructors.",
   "ja": "戦争に加わっていない国々が、武器、弾薬、軍事顧問を送ってきています。"
+ },
+ "te_px_offer_action_desc": {
+  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ja": "戦争に参加せずに、交戦中の国へ武器供与を申し出ます。受け入れられれば、戦争が続く間、相手の軍は外国の兵器で戦い、その[concept_treasury]は毎月我が国から資金を受け取ります。相手が占領されている場合、武器はその[concept_te_resistance]も高めます。誰が送っているかは全員に見えます。一度に武器を供与できる相手は、他国か[concept_te_rebellion]のいずれか1つだけです。"
+ },
+ "te_px_offer_action_effect_desc_first": {
+  "en": "We offer arms to [TARGET_COUNTRY.GetName]",
+  "ja": "我が国が[TARGET_COUNTRY.GetName]に武器供与を申し出る"
+ },
+ "te_px_offer_action_effect_desc_global": {
+  "en": "Offers arms to a country at war",
+  "ja": "交戦中の国に武器供与を申し出る"
+ },
+ "te_px_offer_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] offers arms to [TARGET_COUNTRY.GetName]",
+  "ja": "[COUNTRY.GetName]が[TARGET_COUNTRY.GetName]に武器供与を申し出る"
+ },
+ "te_px_rebels_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in our country.",
+  "ja": "[INITIATOR_COUNTRY.GetName]が我が国の反乱軍への武器供与を停止しました。"
+ },
+ "te_px_rebels_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in our country.",
+  "ja": "[INITIATOR_COUNTRY.GetName]が我が国の反乱軍に武器と資金を送っています。"
+ },
+ "te_px_rebels_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped arming rebels in [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]が[TARGET_COUNTRY.GetName]の反乱軍への武器供与を停止しました。"
+ },
+ "te_px_rebels_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to rebels in [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]が[TARGET_COUNTRY.GetName]の反乱軍に武器と資金を送っています。"
+ },
+ "te_px_rebels_action_desc": {
+  "en": "Arm a [concept_te_rebellion] in another country. If the country has two, the arms go to the one that holds more ground. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ja": "他国の[concept_te_rebellion]に武器を与えます。その国に反乱が2つある場合、武器は支配地域の広いほうに届きます。誰が送っているかは全員に見えます。一度に武器を供与できる相手は、他国か[concept_te_rebellion]のいずれか1つだけです。"
+ },
+ "te_px_rebels_action_effect_desc_first": {
+  "en": "[COUNTRY.GetAdjectiveNoFlag] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "ja": "[COUNTRY.GetAdjectiveNoFlag]が[TARGET_COUNTRY.GetName]の反乱軍に武器を供与"
+ },
+ "te_px_rebels_action_effect_desc_global": {
+  "en": "Arms rebels in another country",
+  "ja": "他国の反乱軍に武器を供与"
+ },
+ "te_px_rebels_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] arms the rebels in [TARGET_COUNTRY.GetName]",
+  "ja": "[COUNTRY.GetName]が[TARGET_COUNTRY.GetName]の反乱軍に武器を供与"
  },
  "te_px_yielded_modifier_desc": {
   "en": "We stopped arming a country at war because its enemy told us to.",
@@ -17374,6 +17454,22 @@
  "te_status_of_forces_effects_desc": {
   "en": "• The same as $military_access$, for less than half the [concept_influence].\\n• Only between two members of a defense organization. It ends if either leaves.",
   "ja": "• $military_access$と同じですが、[concept_influence]は半分未満です。\\n• 防衛組織の加盟国2か国の間でのみ結べます。どちらかが脱退すると終了します。"
+ },
+ "te_support_for_entry": {
+  "en": "Support for Entry",
+  "ja": "加盟支持"
+ },
+ "te_support_for_entry_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will vote for the entry of [TARGET_COUNTRY.GetNameNoFormatting] into its organizations",
+  "ja": "[SOURCE_COUNTRY.GetNameNoFormatting]は、[TARGET_COUNTRY.GetNameNoFormatting]が自国の所属する組織に加盟する際、賛成票を投じる"
+ },
+ "te_support_for_entry_desc": {
+  "en": "A promise to back a country that wants to join an international organization. A member can sell its support or give it to a friend, and the votes needed to get in can be gathered before the country asks.",
+  "ja": "国際機関への加盟を望む国を後押しする約束です。加盟国は自国の支持を売ることも、友好国に与えることもでき、加盟に必要な票は、その国が加盟を申請する前に集めておけます。"
+ },
+ "te_support_for_entry_effects_desc": {
+  "en": "• $te_support_for_entry_tt$\\n• Improves relations over time (at most +20).\\n• Ends once the target country sits in every organization where the source country could vote for it, or if the two go to war.",
+  "ja": "• $te_support_for_entry_tt$\\n• 時間とともに関係が改善します（最大+20）。\\n• 締約相手国が票を投じられるすべての組織に対象国が加盟するか、両国が開戦すると終了します。"
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",

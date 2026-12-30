@@ -3255,6 +3255,14 @@
   "en": "Sex Education Ended",
   "es": "Fin de la educación sexual"
  },
+ "notification_te_gar_taken_notice_desc": {
+  "en": "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel.",
+  "es": "La gente de [SCOPE.sState('te_gar_taken').GetName], que tomamos en la guerra, no nos quiere allí. Sin una [concept_te_reb_garrison|l], puede rebelarse."
+ },
+ "notification_te_gar_taken_notice_name": {
+  "en": "Conquered Land Needs a Garrison",
+  "es": "Las tierras conquistadas necesitan guarnición"
+ },
  "notification_te_io_msg_against_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
   "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha votado actuar contra nosotros durante cinco años."
@@ -4075,6 +4083,70 @@
   "en": "Our Enemy Is Being Armed",
   "es": "Están armando a nuestro enemigo"
  },
+ "notification_te_px_offer_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has refused our arms.",
+  "es": "[SCOPE.sCountry('te_px_c').GetName] ha rechazado nuestras armas."
+ },
+ "notification_te_px_offer_refused_notice_name": {
+  "en": "Our Arms Were Refused",
+  "es": "Nuestras armas han sido rechazadas"
+ },
+ "notification_te_px_offer_taken_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has accepted our arms. We send them while its war lasts.",
+  "es": "[SCOPE.sCountry('te_px_c').GetName] ha aceptado nuestras armas. Las enviamos mientras dure su guerra."
+ },
+ "notification_te_px_offer_taken_notice_name": {
+  "en": "Our Arms Were Accepted",
+  "es": "Nuestras armas han sido aceptadas"
+ },
+ "notification_te_px_patron_war_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName], whose rebellion we armed, is fighting [SCOPE.sCountry('te_px_origin').GetName] for its independence. We can go on arming it with $te_px_offer_action$, in the diplomatic actions.",
+  "es": "[SCOPE.sCountry('te_px_rebels').GetName], cuya rebelión armamos, lucha contra [SCOPE.sCountry('te_px_origin').GetName] por su independencia. Podemos seguir armándolo con $te_px_offer_action$, en las acciones diplomáticas."
+ },
+ "notification_te_px_patron_war_notice_name": {
+  "en": "The Rebels We Armed Are at War",
+  "es": "Los rebeldes que armamos están en guerra"
+ },
+ "notification_te_px_rebels_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to the rebels in [SCOPE.sState('te_px_rb_seat').GetName].",
+  "es": "[SCOPE.sCountry('te_px_backer').GetName] está enviando armas y dinero a los rebeldes de [SCOPE.sState('te_px_rb_seat').GetName]."
+ },
+ "notification_te_px_rebels_armed_notice_name": {
+  "en": "Our Rebels Are Being Armed",
+  "es": "Están armando a nuestros rebeldes"
+ },
+ "notification_te_px_rebels_dropped_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped arming our rebels, as we demanded.",
+  "es": "[SCOPE.sCountry('te_px_backer').GetName] ha dejado de armar a nuestros rebeldes, como exigimos."
+ },
+ "notification_te_px_rebels_dropped_notice_name": {
+  "en": "The Rebels Lose a Backer",
+  "es": "Los rebeldes pierden un apoyo"
+ },
+ "notification_te_px_rebels_kept_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming our rebels.",
+  "es": "[SCOPE.sCountry('te_px_backer').GetName] seguirá armando a nuestros rebeldes."
+ },
+ "notification_te_px_rebels_kept_notice_name": {
+  "en": "Our Demand Was Refused",
+  "es": "Nuestra demanda ha sido rechazada"
+ },
+ "notification_te_px_rebels_over_notice_desc": {
+  "en": "The rebels in [SCOPE.sCountry('te_px_rb_t').GetName] are no longer fighting. The arms we sent are still there.",
+  "es": "Los rebeldes de [SCOPE.sCountry('te_px_rb_t').GetName] ya no luchan. Las armas que enviamos siguen allí."
+ },
+ "notification_te_px_rebels_over_notice_name": {
+  "en": "The Rebellion We Armed Is Over",
+  "es": "La rebelión que armamos ha terminado"
+ },
+ "notification_te_px_stake_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName] is at war with the government of [SCOPE.sCountry('te_px_origin').GetName]. We can send weapons to either side with $te_px_offer_action$, in the diplomatic actions.",
+  "es": "[SCOPE.sCountry('te_px_rebels').GetName] está en guerra con el gobierno de [SCOPE.sCountry('te_px_origin').GetName]. Podemos enviar armas a cualquiera de los bandos con $te_px_offer_action$, en las acciones diplomáticas."
+ },
+ "notification_te_px_stake_notice_name": {
+  "en": "Civil War Abroad",
+  "es": "Guerra civil en el extranjero"
+ },
  "notification_te_reb_spread_notice_desc": {
   "en": "The rebellion that began in [SCOPE.sState('te_reb_seat').GetName] has reached [SCOPE.sState('te_reb_spread_to').GetName].",
   "es": "La rebelión que empezó en [SCOPE.sState('te_reb_seat').GetName] ha llegado a [SCOPE.sState('te_reb_spread_to').GetName]."
@@ -4082,6 +4154,14 @@
  "notification_te_reb_spread_notice_name": {
   "en": "The Rebellion Spreads",
   "es": "La rebelión se extiende"
+ },
+ "notification_te_reb_start_notice_desc": {
+  "en": "The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] has taken up arms in [SCOPE.sState('te_reb_seat').GetName]. We are holding the towns. The answer can be changed in the journal.",
+  "es": "[SCOPE.sPoliticalMovement('te_reb_mv').GetName] ha tomado las armas en [SCOPE.sState('te_reb_seat').GetName]. Mantenemos las ciudades. La respuesta puede cambiarse en el diario."
+ },
+ "notification_te_reb_start_notice_name": {
+  "en": "A Rebellion Begins",
+  "es": "Comienza una rebelión"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",

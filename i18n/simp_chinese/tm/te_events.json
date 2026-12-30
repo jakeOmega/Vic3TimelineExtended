@@ -31351,13 +31351,21 @@
   "en": "Give both envoys dinner and nothing else.",
   "zh": "请两位特使吃顿饭，别的什么都不给。"
  },
+ "te_px.1.c_colony_tt": {
+  "en": "We stay out of the war. We can still arm the rebels later through the $te_px_offer_action$ [concept_diplomatic_action].",
+  "zh": "我们置身战争之外。日后仍可通过$te_px_offer_action$[concept_diplomatic_action]武装叛军。"
+ },
  "te_px.1.c_tt": {
-  "en": "We stay out of the war. We can still send arms to either side later through the $te_px_arms_action$ [concept_diplomatic_action].",
-  "zh": "我们置身战争之外。日后仍可通过$te_px_arms_action$[concept_diplomatic_action]向任何一方输送武器。"
+  "en": "We stay out of the war. We can still send arms to either side later through the $te_px_offer_action$ [concept_diplomatic_action].",
+  "zh": "我们置身战争之外。日后仍可通过$te_px_offer_action$[concept_diplomatic_action]向任何一方输送武器。"
  },
  "te_px.1.d": {
   "en": "[SCOPE.sCountry('te_px_rebels').GetName] has risen against the government of [SCOPE.sCountry('te_px_origin').GetName], and the two are at war. Both sides have sent envoys to us. Each asks for weapons and money, and each says the other is already buying abroad. We can supply one of them without sending a single soldier, but there will be no hiding whose crates they are.",
   "zh": "[SCOPE.sCountry('te_px_rebels').GetName]起兵反抗[SCOPE.sCountry('te_px_origin').GetName]政府，双方处于战争状态。双方都向我们派来了特使。各自请求武器和金钱，并都声称对方已在国外采购。我们可以一兵不派就支援其中一方，但箱子是谁的将无从掩盖。"
+ },
+ "te_px.1.d_colony": {
+  "en": "The rebellion we armed has become a war. [SCOPE.sCountry('te_px_rebels').GetName] has declared its independence from [SCOPE.sCountry('te_px_origin').GetName], and the two are fighting. Both sides have sent envoys to us, and each asks for weapons and money. But the empire's soldiers have already found our crates in the hills, and its envoy does not expect much.",
+  "zh": "我们武装的叛乱已经演变为战争。[SCOPE.sCountry('te_px_rebels').GetName]宣布脱离[SCOPE.sCountry('te_px_origin').GetName]独立，双方正在交战。两边都派了使节来见我们，都要求武器和金钱。但帝国的士兵已经在山里发现了我们的板条箱，帝国的使节并不抱多大指望。"
  },
  "te_px.1.f": {
   "en": "The two envoys had been given rooms at opposite ends of the same corridor, and the clerk who carried the papers between them kept a list of what each had asked for.\\n\\nThe government's envoy wanted rifle ammunition, boots and a loan. The envoy from [SCOPE.sCountry('te_px_rebels').GetName] wanted rifle ammunition, boots and a loan, and medical stores.\\n\\n\\\"Did you tell him that the other one asked for the same things?\\\" the head of section said.\\n\\n\\\"He asked me what the other one had asked for. I said I carried the papers and did not read them.\\\"\\n\\nThe head of section laid the two lists side by side and began to add up the cost of one of them.",
@@ -31420,12 +31428,100 @@
   "zh": "[SCOPE.sCountry('te_px_e').GetName]政府要求我们停止武装[SCOPE.sCountry('te_px_c').GetName]。它是公开提出的要求，其他强国都在观望我们如何回应。"
  },
  "te_px.3.f": {
-  "en": "The note from [SCOPE.sCountry('te_px_e').GetName] was one page long. The ambassador read it aloud, then handed it over.\\n\\n\\\"You will see that there is no date by which we expect an answer,\\\" the ambassador said.\\n\\n\\\"I noticed. What should I tell my government that means?\\\"\\n\\n\\\"That we expect one before the next shipment leaves.\\\"\\n\\n\\\"And if a shipment has already left?\\\"\\n\\n\\\"Then I would advise your government to call it back.\\\"\\n\\nThe official wrote down the last sentence as it was spoken, read it back, and asked whether it could be quoted. The ambassador said that it could.",
-  "zh": "[SCOPE.sCountry('te_px_e').GetName]的照会只有一页。大使朗读了一遍，然后递了过来。\\n\\n“您会发现上面没有写我们期望得到答复的日期，”大使说。\\n\\n“我注意到了。我该告诉我国政府这是什么意思？”\\n\\n“意思是在下一批货物启运之前，我们期望得到答复。”\\n\\n“如果货物已经启运了呢？”\\n\\n“那我建议贵国政府把它召回来。”\\n\\n官员把最后这句话照原样记下，复读一遍，问能否引用。大使说可以。"
+  "en": "The ambassador of [SCOPE.sCountry('te_px_e').GetName], to the foreign ministry:\\n\\n\\\"I will read you the note, and then I will leave it with you. It is one page long. You will see that it gives no date by which we expect an answer. That is deliberate, because we do not wish to be thought to threaten anyone. But we know when your last shipment sailed, and we can guess when the next one will. If it leaves before you have answered, my government will take that as the answer. If one has already left, you can still call it back. You may quote every word of this.\\\"",
+  "zh": "[SCOPE.sCountry('te_px_e').GetName]大使致外交部：\\n\\n“我会先向诸位宣读照会，然后把它留下。它只有一页。诸位会看到，上面没有写我们期望得到答复的日期。这是有意为之，因为我们不愿被人认为是在威胁谁。不过我们知道贵国上一批货物是何时启运的，也猜得出下一批何时启运。若在诸位答复之前它就离港，我国政府将视之为答复。若已经有一批启运，诸位仍可将其召回。我说的每一个字，诸位都可以引用。”"
  },
  "te_px.3.t": {
   "en": "Told to Stop",
   "zh": "勒令停手"
+ },
+ "te_px.4.a": {
+  "en": "Protest, and publish the list.",
+  "zh": "提出抗议，并公布清单。"
+ },
+ "te_px.4.b": {
+  "en": "Tell them to stop.",
+  "zh": "叫他们住手。"
+ },
+ "te_px.4.b_tt": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] must answer in public. If it gives in, the arms stop and it loses some [concept_prestige]. If it refuses, our relations fall by 30 and we lose 3% [concept_prestige] for a year, but the rebels look like a foreign government's soldiers, and their movement's [Concept('concept_activism','Activism')] falls by #G 4%#!.",
+  "zh": "[SCOPE.sCountry('te_px_backer').GetName]必须公开答复。若它让步，军火停运，它会损失一些[concept_prestige]。若它拒绝，我们的关系下降30，我们一年内损失3%的[concept_prestige]，但叛军看起来就像外国政府的士兵，其运动的[Concept('concept_activism','活跃度')]下降#G 4%#!。"
+ },
+ "te_px.4.c": {
+  "en": "Close the roads they come by.",
+  "zh": "封锁他们的来路。"
+ },
+ "te_px.4.c_tt": {
+  "en": "For a year, only [GetPlayer.MakeScope.ScriptValue('te_px_hunted_factor')|%0] of the arms sent to rebels in our country arrive, whoever sends them. The patrols cost us #R £[GetPlayer.MakeScope.ScriptValue('te_px_hunt_monthly')|K]#! a month while there is a rebellion.",
+  "zh": "一年内，无论由谁输送，运给我国境内叛军的武器只有[GetPlayer.MakeScope.ScriptValue('te_px_hunted_factor')|%0]能够运抵。只要叛乱仍在，巡逻每月花费我们#R £[GetPlayer.MakeScope.ScriptValue('te_px_hunt_monthly')|K]#!。"
+ },
+ "te_px.4.d": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is arming the rebels in [SCOPE.sState('te_px_rb_seat').GetName]. Our soldiers have found crates with its makers' marks in two camps, and the rebels there were paid in its money. Its government does not deny it. The army asks what we mean to do.",
+  "zh": "[SCOPE.sCountry('te_px_backer').GetName]正在武装[SCOPE.sState('te_px_rb_seat').GetName]的叛军。我军士兵在两处营地发现了印有该国厂商标记的板条箱，那里的叛军领的是该国的钱。该国政府并不否认。军方询问我们打算怎么办。"
+ },
+ "te_px.4.f": {
+  "en": "To the government, from the commander in [SCOPE.sState('te_px_rb_seat').GetName]. I enclose a list of what we took from the second camp. Forty rifles, new, still in the packing grease. Eleven boxes of cartridges. Boots in three sizes. A ledger with a column for names and a column for sums paid, the last entry eight days old. The prisoners say that the next delivery was expected this month, and they do not know the route. I ask for enough men to watch the roads, or for the deliveries to be stopped where they start.",
+  "zh": "驻[SCOPE.sState('te_px_rb_seat').GetName]指挥官呈政府。现附上从第二处营地缴获物品的清单。步枪四十支，全新，还裹着包装油脂。子弹十一箱。军靴三种尺码。账本一册，一栏记姓名，一栏记发放金额，最后一笔记于八天前。俘虏称下一批货预计本月送到，但不知道路线。我请求增派足够的人手看守道路，否则就应在发货地将其截停。"
+ },
+ "te_px.4.t": {
+  "en": "Crates in the Hills",
+  "zh": "山中的板条箱"
+ },
+ "te_px.5.a": {
+  "en": "Stop the deliveries.",
+  "zh": "停止运送。"
+ },
+ "te_px.5.a_tt": {
+  "en": "We stop arming the rebels in [SCOPE.sCountry('te_px_rb_t').GetName] and can arm nobody for a year.",
+  "zh": "我们停止武装[SCOPE.sCountry('te_px_rb_t').GetName]境内的叛军，且一年内不得武装任何一方。"
+ },
+ "te_px.5.b": {
+  "en": "The people there have a right to defend themselves.",
+  "zh": "那里的人民有权自卫。"
+ },
+ "te_px.5.b_tt": {
+  "en": "The arms go on. The rebels look like our soldiers, and their movement's [Concept('concept_activism','Activism')] falls by #R 4%#!.",
+  "zh": "军火继续输送。叛军看起来就像我们的士兵，其运动的[Concept('concept_activism','活跃度')]下降#R 4%#!。"
+ },
+ "te_px.5.d": {
+  "en": "The government of [SCOPE.sCountry('te_px_rb_t').GetName] has demanded that we stop arming its rebels. It has made the demand in public and shown the newspapers what it found.",
+  "zh": "[SCOPE.sCountry('te_px_rb_t').GetName]政府要求我们停止武装其叛军。它公开提出了这一要求，并向报界展示了它找到的东西。"
+ },
+ "te_px.5.f": {
+  "en": "Remarks heard in the ministries, on the morning after the demand:\\n\\n\\\"Thirty-nine rifles, still in their grease. They photographed the numbers on every one of them.\\\"\\n\\n\\\"My brother works at the port. He says the next crates are packed, and nobody has told him whether to load them.\\\"\\n\\n\\\"If we stop now, what do we say to the people in the hills? They were counting on us for the winter.\\\"\\n\\n\\\"I would like to know who thought that nobody would read the makers' marks.\\\"",
+  "zh": "要求提出后的第二天早上，各部里听到的议论：\\n\\n“三十九支步枪，油脂都还没擦。每一支的编号他们都拍了照。”\\n\\n“我兄弟在港口做事。他说下一批箱子已经装好了，可没人告诉他要不要装船。”\\n\\n“要是现在收手，我们怎么跟山里的人交代？他们指望着靠我们过冬呢。”\\n\\n“我倒想知道，是谁以为没人会去看厂商标记的。”"
+ },
+ "te_px.5.t": {
+  "en": "A Demand About the Rebels",
+  "zh": "关于叛军的要求"
+ },
+ "te_px.6.a": {
+  "en": "Take them. We can settle up when we have won.",
+  "zh": "收下。等打赢了再算账。"
+ },
+ "te_px.6.a_tt": {
+  "en": "Our army fights with Foreign Arms, and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [SCOPE.sCountry('te_px_backer').GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "zh": "我军以外国军火作战，我们的[concept_treasury]每月收到资金。武器和资金在战争持续期间一直提供，我们可以随时将其退回。若战争结束时我们仍独立于敌国之外，我们与[SCOPE.sCountry('te_px_backer').GetName]的关系将改善，并且在接受军援[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]个月之后，我们将欠它一项[concept_obligation]。"
+ },
+ "te_px.6.b": {
+  "en": "We will win this with what we have.",
+  "zh": "我们靠现有的东西就能打赢。"
+ },
+ "te_px.6.b_tt": {
+  "en": "We refuse the arms, and owe nothing. No other country offers us arms of its own accord for a year.",
+  "zh": "我们拒收武器，不欠任何人。一年内，没有其他国家会主动向我们提供武器。"
+ },
+ "te_px.6.d": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has offered to arm us. It would send weapons and money for as long as this war lasts, and it does not hide that it expects to be remembered for it. Its envoy is waiting for our answer.",
+  "zh": "[SCOPE.sCountry('te_px_backer').GetName]提议武装我们。战争持续多久，它就送多久的武器和金钱，而且毫不掩饰希望我们记住这份人情。它的使节正在等候我们的答复。"
+ },
+ "te_px.6.f": {
+  "en": "Annex to the offer. Rifles, 12,000, with bayonets. Cartridges, 4 million. Field guns, 24, with teams for half of them. Boots, 20,000 pairs, sizes to be agreed. A first payment on acceptance, and one on the first of each month. Delivery at a port of your choosing, within five weeks.\\n\\nPrice: none stated.\\n\\nThe last line has been underlined twice in pencil, and somebody at the ministry has written beside it: ask what they want.",
+  "zh": "提议附件。步枪12,000支，带刺刀。子弹4百万发。野战炮24门，其中半数配有挽马。军靴20,000双，尺码待商定。接受时支付首笔款项，此后每月一日支付一笔。五周内在贵方指定的港口交货。\\n\\n价格：未载明。\\n\\n最后一行用铅笔划了两道线，部里有人在旁边批道：问问他们想要什么。"
+ },
+ "te_px.6.t": {
+  "en": "An Offer of Arms",
+  "zh": "一份军援提议"
  },
  "te_reb.1.a": {
   "en": "Hold the towns and wait.",
@@ -31678,6 +31774,18 @@
  "te_reb.8.t": {
   "en": "It Is Over",
   "zh": "尘埃落定"
+ },
+ "te_reb_fc_event_columns": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!.",
+  "zh": "我们预计两年后[concept_te_reb_ground]约为#v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#!，[Concept('concept_activism','活跃度')]约为#v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!。"
+ },
+ "te_reb_fc_event_hold": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!.",
+  "zh": "我们预计两年后[concept_te_reb_ground]约为#v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#!，[Concept('concept_activism','活跃度')]约为#v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!。"
+ },
+ "te_reb_fc_event_relief": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!.",
+  "zh": "我们预计两年后[concept_te_reb_ground]约为#v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#!，[Concept('concept_activism','活跃度')]约为#v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!。"
  },
  "te_schooling_events.1.a": {
   "en": "The state will pay for those who can do the work.",

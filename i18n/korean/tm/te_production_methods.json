@@ -5739,6 +5739,10 @@
   "en": "Galician Borysław Oil Field",
   "ko": "갈리치아 보리스와프 유전"
  },
+ "pm_garrison": {
+  "en": "Garrison Duty",
+  "ko": "주둔 근무"
+ },
  "pm_garrison_armored": {
   "en": "Armored Infantry",
   "ko": "장갑 보병"

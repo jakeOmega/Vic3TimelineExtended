@@ -31351,13 +31351,21 @@
   "en": "Give both envoys dinner and nothing else.",
   "ru": "Накормить обоих посланников ужином — и только."
  },
+ "te_px.1.c_colony_tt": {
+  "en": "We stay out of the war. We can still arm the rebels later through the $te_px_offer_action$ [concept_diplomatic_action].",
+  "ru": "Мы остаёмся в стороне от войны. Позже мы всё ещё сможем вооружить мятежников через [Concept('concept_diplomatic_action','дипломатическое действие')] «$te_px_offer_action$»."
+ },
  "te_px.1.c_tt": {
-  "en": "We stay out of the war. We can still send arms to either side later through the $te_px_arms_action$ [concept_diplomatic_action].",
-  "ru": "Мы остаёмся в стороне от войны. Позже мы всё ещё сможем поставлять оружие любой из сторон через [Concept('concept_diplomatic_action','дипломатическое действие')] «$te_px_arms_action$»."
+  "en": "We stay out of the war. We can still send arms to either side later through the $te_px_offer_action$ [concept_diplomatic_action].",
+  "ru": "Мы остаёмся в стороне от войны. Позже мы всё ещё сможем поставлять оружие любой из сторон через [Concept('concept_diplomatic_action','дипломатическое действие')] «$te_px_offer_action$»."
  },
  "te_px.1.d": {
   "en": "[SCOPE.sCountry('te_px_rebels').GetName] has risen against the government of [SCOPE.sCountry('te_px_origin').GetName], and the two are at war. Both sides have sent envoys to us. Each asks for weapons and money, and each says the other is already buying abroad. We can supply one of them without sending a single soldier, but there will be no hiding whose crates they are.",
   "ru": "Повстанцы, страна [SCOPE.sCountry('te_px_rebels').GetName], подняли восстание против правительства страны [SCOPE.sCountry('te_px_origin').GetName], и теперь обе стороны воюют. Обе прислали к нам посланников. Каждая просит оружие и деньги, и каждая утверждает, что другая уже закупается за границей. Мы можем снабдить одну из них, не послав ни одного солдата, но скрыть, чьи это ящики, не удастся."
+ },
+ "te_px.1.d_colony": {
+  "en": "The rebellion we armed has become a war. [SCOPE.sCountry('te_px_rebels').GetName] has declared its independence from [SCOPE.sCountry('te_px_origin').GetName], and the two are fighting. Both sides have sent envoys to us, and each asks for weapons and money. But the empire's soldiers have already found our crates in the hills, and its envoy does not expect much.",
+  "ru": "Мятеж, который мы вооружали, перерос в войну. Страна [SCOPE.sCountry('te_px_rebels').GetName] провозгласила независимость от страны [SCOPE.sCountry('te_px_origin').GetName], и теперь они воюют. Обе стороны прислали к нам посланников, и каждый просит оружие и деньги. Но солдаты империи уже нашли в холмах наши ящики, и её посланник мало на что надеется."
  },
  "te_px.1.f": {
   "en": "The two envoys had been given rooms at opposite ends of the same corridor, and the clerk who carried the papers between them kept a list of what each had asked for.\\n\\nThe government's envoy wanted rifle ammunition, boots and a loan. The envoy from [SCOPE.sCountry('te_px_rebels').GetName] wanted rifle ammunition, boots and a loan, and medical stores.\\n\\n\\\"Did you tell him that the other one asked for the same things?\\\" the head of section said.\\n\\n\\\"He asked me what the other one had asked for. I said I carried the papers and did not read them.\\\"\\n\\nThe head of section laid the two lists side by side and began to add up the cost of one of them.",
@@ -31420,12 +31428,100 @@
   "ru": "Правительство страны [SCOPE.sCountry('te_px_e').GetName] потребовало, чтобы мы прекратили вооружать страну [SCOPE.sCountry('te_px_c').GetName]. Требование выдвинуто публично, и другие державы ждут нашего ответа."
  },
  "te_px.3.f": {
-  "en": "The note from [SCOPE.sCountry('te_px_e').GetName] was one page long. The ambassador read it aloud, then handed it over.\\n\\n\\\"You will see that there is no date by which we expect an answer,\\\" the ambassador said.\\n\\n\\\"I noticed. What should I tell my government that means?\\\"\\n\\n\\\"That we expect one before the next shipment leaves.\\\"\\n\\n\\\"And if a shipment has already left?\\\"\\n\\n\\\"Then I would advise your government to call it back.\\\"\\n\\nThe official wrote down the last sentence as it was spoken, read it back, and asked whether it could be quoted. The ambassador said that it could.",
-  "ru": "Нота страны [SCOPE.sCountry('te_px_e').GetName] умещалась на одной странице. Посол зачитал её вслух и передал нам.\\n\\n«Вы увидите, что срок, к которому мы ждём ответа, не указан», — сказал посол.\\n\\n«Я заметил. Что это, по-вашему, мне следует передать правительству?»\\n\\n«Что мы ждём ответа прежде, чем отправится следующая партия».\\n\\n«А если партия уже отправилась?»\\n\\n«Тогда я посоветовал бы вашему правительству её отозвать».\\n\\nЧиновник записал последнюю фразу дословно, прочёл вслух и спросил, можно ли её цитировать. Посол ответил, что можно."
+  "en": "The ambassador of [SCOPE.sCountry('te_px_e').GetName], to the foreign ministry:\\n\\n\\\"I will read you the note, and then I will leave it with you. It is one page long. You will see that it gives no date by which we expect an answer. That is deliberate, because we do not wish to be thought to threaten anyone. But we know when your last shipment sailed, and we can guess when the next one will. If it leaves before you have answered, my government will take that as the answer. If one has already left, you can still call it back. You may quote every word of this.\\\"",
+  "ru": "Посол страны [SCOPE.sCountry('te_px_e').GetName] — министерству иностранных дел:\\n\\n«Я зачитаю вам ноту, а затем оставлю её вам. Она умещается на одной странице. Вы увидите, что в ней не указан срок, к которому мы ждём ответа. Это сделано намеренно: мы не желаем, чтобы нас сочли угрожающими кому-либо. Но мы знаем, когда отплыла ваша последняя партия, и догадываемся, когда отплывёт следующая. Если она уйдёт прежде, чем вы ответите, моё правительство сочтёт это ответом. Если партия уже отправилась, вы ещё можете её отозвать. Вы можете цитировать здесь каждое слово»."
  },
  "te_px.3.t": {
   "en": "Told to Stop",
   "ru": "Велено прекратить"
+ },
+ "te_px.4.a": {
+  "en": "Protest, and publish the list.",
+  "ru": "Заявить протест и опубликовать список."
+ },
+ "te_px.4.b": {
+  "en": "Tell them to stop.",
+  "ru": "Потребовать, чтобы они прекратили."
+ },
+ "te_px.4.b_tt": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] must answer in public. If it gives in, the arms stop and it loses some [concept_prestige]. If it refuses, our relations fall by 30 and we lose 3% [concept_prestige] for a year, but the rebels look like a foreign government's soldiers, and their movement's [Concept('concept_activism','Activism')] falls by #G 4%#!.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] должна будет ответить публично. Если она уступит, поставки оружия прекратятся, а она потеряет часть [Concept('concept_prestige','престижа')]. Если откажется, наши отношения ухудшатся на 30 и мы на год потеряем 3% [Concept('concept_prestige','престижа')], зато мятежники будут выглядеть солдатами иностранного правительства, и [Concept('concept_activism','активизм')] их движения снизится на #G 4%#!."
+ },
+ "te_px.4.c": {
+  "en": "Close the roads they come by.",
+  "ru": "Перекрыть дороги, по которым идёт оружие."
+ },
+ "te_px.4.c_tt": {
+  "en": "For a year, only [GetPlayer.MakeScope.ScriptValue('te_px_hunted_factor')|%0] of the arms sent to rebels in our country arrive, whoever sends them. The patrols cost us #R £[GetPlayer.MakeScope.ScriptValue('te_px_hunt_monthly')|K]#! a month while there is a rebellion.",
+  "ru": "В течение года до мятежников в нашей стране будет доходить лишь [GetPlayer.MakeScope.ScriptValue('te_px_hunted_factor')|%0] присланного оружия, кто бы его ни присылал. Пока идёт мятеж, патрули обходятся нам в #R £[GetPlayer.MakeScope.ScriptValue('te_px_hunt_monthly')|K]#! в месяц."
+ },
+ "te_px.4.d": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is arming the rebels in [SCOPE.sState('te_px_rb_seat').GetName]. Our soldiers have found crates with its makers' marks in two camps, and the rebels there were paid in its money. Its government does not deny it. The army asks what we mean to do.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] вооружает мятежников в области [SCOPE.sState('te_px_rb_seat').GetName]. Наши солдаты нашли в двух лагерях ящики с клеймами её производителей, а здешним мятежникам платили её деньгами. Её правительство этого не отрицает. Армия спрашивает, что мы намерены делать."
+ },
+ "te_px.4.f": {
+  "en": "To the government, from the commander in [SCOPE.sState('te_px_rb_seat').GetName]. I enclose a list of what we took from the second camp. Forty rifles, new, still in the packing grease. Eleven boxes of cartridges. Boots in three sizes. A ledger with a column for names and a column for sums paid, the last entry eight days old. The prisoners say that the next delivery was expected this month, and they do not know the route. I ask for enough men to watch the roads, or for the deliveries to be stopped where they start.",
+  "ru": "Правительству от командующего в области [SCOPE.sState('te_px_rb_seat').GetName]. Прилагаю список того, что мы взяли во втором лагере. Сорок новых винтовок, ещё в заводской смазке. Одиннадцать ящиков патронов. Сапоги трёх размеров. Книга учёта с графой для имён и графой для выплаченных сумм, последняя запись — восьмидневной давности. Пленные говорят, что следующую поставку ждали в этом месяце, а маршрута они не знают. Прошу дать достаточно людей, чтобы следить за дорогами, или пресечь поставки там, откуда они начинаются."
+ },
+ "te_px.4.t": {
+  "en": "Crates in the Hills",
+  "ru": "Ящики в холмах"
+ },
+ "te_px.5.a": {
+  "en": "Stop the deliveries.",
+  "ru": "Прекратить поставки."
+ },
+ "te_px.5.a_tt": {
+  "en": "We stop arming the rebels in [SCOPE.sCountry('te_px_rb_t').GetName] and can arm nobody for a year.",
+  "ru": "Мы прекращаем вооружать мятежников в стране [SCOPE.sCountry('te_px_rb_t').GetName] и год не сможем никого вооружать."
+ },
+ "te_px.5.b": {
+  "en": "The people there have a right to defend themselves.",
+  "ru": "Тамошние люди вправе защищать себя."
+ },
+ "te_px.5.b_tt": {
+  "en": "The arms go on. The rebels look like our soldiers, and their movement's [Concept('concept_activism','Activism')] falls by #R 4%#!.",
+  "ru": "Поставки продолжаются. Мятежники выглядят нашими солдатами, и [Concept('concept_activism','активизм')] их движения снижается на #R 4%#!."
+ },
+ "te_px.5.d": {
+  "en": "The government of [SCOPE.sCountry('te_px_rb_t').GetName] has demanded that we stop arming its rebels. It has made the demand in public and shown the newspapers what it found.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_px_rb_t').GetName] потребовало, чтобы мы прекратили вооружать его мятежников. Требование выдвинуто публично, а найденное показано газетам."
+ },
+ "te_px.5.f": {
+  "en": "Remarks heard in the ministries, on the morning after the demand:\\n\\n\\\"Thirty-nine rifles, still in their grease. They photographed the numbers on every one of them.\\\"\\n\\n\\\"My brother works at the port. He says the next crates are packed, and nobody has told him whether to load them.\\\"\\n\\n\\\"If we stop now, what do we say to the people in the hills? They were counting on us for the winter.\\\"\\n\\n\\\"I would like to know who thought that nobody would read the makers' marks.\\\"",
+  "ru": "Реплики, услышанные в министерствах наутро после требования:\\n\\n«Тридцать девять винтовок, ещё в смазке. Они сфотографировали номера на каждой».\\n\\n«Мой брат работает в порту. Говорит, следующие ящики упакованы, а грузить их или нет, ему никто не сказал».\\n\\n«Если мы сейчас остановимся, что мы скажем людям в холмах? Они рассчитывали на нас зимой».\\n\\n«Хотел бы я знать, кто решил, что клейма производителей никто не прочтёт»."
+ },
+ "te_px.5.t": {
+  "en": "A Demand About the Rebels",
+  "ru": "Требование о мятежниках"
+ },
+ "te_px.6.a": {
+  "en": "Take them. We can settle up when we have won.",
+  "ru": "Взять. Рассчитаемся, когда победим."
+ },
+ "te_px.6.a_tt": {
+  "en": "Our army fights with Foreign Arms, and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [SCOPE.sCountry('te_px_backer').GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "ru": "Наша армия сражается с модификатором «Иностранное оружие», а наша [concept_treasury|l] каждый месяц получает деньги. Оружие и деньги будут поступать, пока идёт наша война, и мы можем отослать их обратно в любое время. Если по окончании войны мы останемся независимы от врага, наши отношения со страной [SCOPE.sCountry('te_px_backer').GetName] улучшатся, а после [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] мес. поставок мы будем иметь перед ней [concept_obligation|l]."
+ },
+ "te_px.6.b": {
+  "en": "We will win this with what we have.",
+  "ru": "Мы победим тем, что у нас есть."
+ },
+ "te_px.6.b_tt": {
+  "en": "We refuse the arms, and owe nothing. No other country offers us arms of its own accord for a year.",
+  "ru": "Мы отказываемся от оружия и никому ничего не должны. В течение года ни одна другая страна не предложит нам оружие по собственной воле."
+ },
+ "te_px.6.d": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has offered to arm us. It would send weapons and money for as long as this war lasts, and it does not hide that it expects to be remembered for it. Its envoy is waiting for our answer.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] предлагает вооружить нас. Она будет присылать оружие и деньги, пока идёт эта война, и не скрывает, что ждёт, что этого не забудут. Её посланник ждёт нашего ответа."
+ },
+ "te_px.6.f": {
+  "en": "Annex to the offer. Rifles, 12,000, with bayonets. Cartridges, 4 million. Field guns, 24, with teams for half of them. Boots, 20,000 pairs, sizes to be agreed. A first payment on acceptance, and one on the first of each month. Delivery at a port of your choosing, within five weeks.\\n\\nPrice: none stated.\\n\\nThe last line has been underlined twice in pencil, and somebody at the ministry has written beside it: ask what they want.",
+  "ru": "Приложение к предложению. Винтовки, 12 000, со штыками. Патроны, 4 млн. Полевые орудия, 24, с упряжками для половины из них. Сапоги, 20 000 пар, размеры по согласованию. Первый платёж при согласии и по платежу первого числа каждого месяца. Доставка в порт по вашему выбору в течение пяти недель.\\n\\nЦена: не указана.\\n\\nПоследняя строка дважды подчёркнута карандашом, и кто-то в министерстве приписал рядом: спросить, чего они хотят."
+ },
+ "te_px.6.t": {
+  "en": "An Offer of Arms",
+  "ru": "Предложение оружия"
  },
  "te_reb.1.a": {
   "en": "Hold the towns and wait.",
@@ -31678,6 +31774,18 @@
  "te_reb.8.t": {
   "en": "It Is Over",
   "ru": "Всё кончено"
+ },
+ "te_reb_fc_event_columns": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!.",
+  "ru": "Через два года мы ожидаем показатель «[concept_te_reb_ground]» около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#! и [Concept('concept_activism','активизм')] около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!."
+ },
+ "te_reb_fc_event_hold": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!.",
+  "ru": "Через два года мы ожидаем показатель «[concept_te_reb_ground]» около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#! и [Concept('concept_activism','активизм')] около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!."
+ },
+ "te_reb_fc_event_relief": {
+  "en": "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!.",
+  "ru": "Через два года мы ожидаем показатель «[concept_te_reb_ground]» около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#! и [Concept('concept_activism','активизм')] около #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!."
  },
  "te_schooling_events.1.a": {
   "en": "The state will pay for those who can do the work.",

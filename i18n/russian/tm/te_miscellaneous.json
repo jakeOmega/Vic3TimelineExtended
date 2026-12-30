@@ -4803,13 +4803,45 @@
   "en": "Share of the [concept_state] taken",
   "ru": "Доля захваченной [Concept('concept_state','области')]"
  },
+ "TE_INS_FRONT_BUTTON": {
+  "en": "Front First",
+  "ru": "Сначала фронт"
+ },
+ "TE_INS_FRONT_BUTTON_DESC": {
+  "en": "Hold the towns and the railways, and leave the villages alone.",
+  "ru": "Удерживать города и железные дороги, а деревни не трогать."
+ },
+ "TE_INS_HARSH_BUTTON": {
+  "en": "Harsh When Provoked",
+  "ru": "Жёсткость в ответ"
+ },
+ "TE_INS_HARSH_BUTTON_DESC": {
+  "en": "Leave a state alone until it fights hard, and then take reprisals there.",
+  "ru": "Не трогать область, пока она не начнёт упорно сражаться, а затем провести там репрессии."
+ },
+ "TE_INS_NEGLECTED_BUTTON": {
+  "en": "Win Over the Neglected",
+  "ru": "Привлечь обделённых"
+ },
+ "TE_INS_NEGLECTED_BUTTON_DESC": {
+  "en": "Send relief only to people their own country treats badly.",
+  "ru": "Отправлять помощь только тем, с кем плохо обращается их собственная страна."
+ },
  "TE_INS_PACIFICATION_BUTTON": {
   "en": "Pacification",
   "ru": "Умиротворение"
  },
  "TE_INS_PACIFICATION_BUTTON_DESC": {
-  "en": "Bring food, police and public works to the occupied land.",
-  "ru": "Направить на оккупированную землю продовольствие, полицию и общественные работы."
+  "en": "Send money for food and public works to the occupied land.",
+  "ru": "Отправить на оккупированную землю деньги на продовольствие и общественные работы."
+ },
+ "TE_INS_POLICE_BUTTON": {
+  "en": "Raise Military Police",
+  "ru": "Набрать военную полицию"
+ },
+ "TE_INS_POLICE_BUTTON_DESC": {
+  "en": "Quarter more soldiers in our quiet states, and send them to the occupied land.",
+  "ru": "Разместить больше солдат в наших спокойных областях и отправить их на оккупированную землю."
  },
  "TE_INS_REPRISALS_BUTTON": {
   "en": "Reprisals",
@@ -5034,6 +5066,26 @@
  "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
   "en": "Return the police to their ordinary size and powers.",
   "ru": "Вернуть полиции обычную численность и полномочия."
+ },
+ "TE_PX_ACCEPT_ARMED": {
+  "en": "from the arms it already receives",
+  "ru": "из-за оружия, которое она уже получает"
+ },
+ "TE_PX_ACCEPT_BASE": {
+  "en": "from what it will owe for the arms",
+  "ru": "из-за долга за оружие"
+ },
+ "TE_PX_ACCEPT_NEED": {
+  "en": "from facing a stronger army",
+  "ru": "из-за более сильной армии противника"
+ },
+ "TE_PX_ACCEPT_OPPOSED": {
+  "en": "from our opposed politics",
+  "ru": "из-за противоположности наших политических курсов"
+ },
+ "TE_PX_ACCEPT_RIVAL": {
+  "en": "from our rivalry",
+  "ru": "из-за нашего соперничества"
  },
  "TE_REC_ACCEPT_BASE": {
   "en": "An obligation is worth having",
@@ -13559,6 +13611,10 @@
   "en": "Long Campaign",
   "ru": "Долгая кампания"
  },
+ "concept_te_reb_garrison": {
+  "en": "Garrison",
+  "ru": "Гарнизон"
+ },
  "concept_te_reb_ground": {
   "en": "Ground Held",
   "ru": "Удерживаемая территория"
@@ -13570,6 +13626,10 @@
  "concept_te_spr_strain": {
   "en": "Strain",
   "ru": "Накал"
+ },
+ "concept_te_unwilling_people": {
+  "en": "Unwilling People",
+  "ru": "Недовольные жители"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -42931,6 +42991,70 @@
   "en": "The exchange rate is under par. What this country sells abroad is cheap and what it buys is expensive — by one and a quarter per cent for every point of the index.",
   "ru": "Обменный курс ниже паритета. То, что страна продаёт за границу, дёшево, а то, что покупает, дорого, — на одну и одну четверть процента за каждый пункт индекса."
  },
+ "te_gar_all_label": {
+  "en": "Soldiers in garrisons",
+  "ru": "Солдаты в гарнизонах"
+ },
+ "te_gar_all_tt": {
+  "en": "The soldiers in the states that need a [concept_te_reb_garrison], and how many those states need. The list above shows the worst held, eight at most.",
+  "ru": "Солдаты в областях, которым нужен [concept_te_reb_garrison|l], и сколько их этим областям требуется. В списке выше — области с самыми слабыми гарнизонами, не более восьми."
+ },
+ "te_gar_all_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_gar_all_have')|D]#! of #v [Country.MakeScope.ScriptValue('te_gar_all_need')|D]#!",
+  "ru": "#v [Country.MakeScope.ScriptValue('te_gar_all_have')|D]#! из #v [Country.MakeScope.ScriptValue('te_gar_all_need')|D]#!"
+ },
+ "te_gar_order_name": {
+  "en": "Standing Order",
+  "ru": "Постоянный приказ"
+ },
+ "te_gar_order_start_tt": {
+  "en": "We build garrisons where they are needed, and take down those we no longer need. A level costs about #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_gar_level_price')|K]#! to raise, and we add at most three a month in a state. The larger cost is the upkeep: wages, weapons, food and clothes, for as long as it stands. Nothing is built while we cannot pay for it.",
+  "ru": "Мы строим гарнизоны там, где они нужны, и сносим те, что больше не нужны. Создание одного уровня стоит около #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_gar_level_price')|K]#!, и в одной области мы добавляем не более трёх в месяц. Главные расходы — содержание: жалованье, оружие, продовольствие и одежда, пока гарнизон стоит. Пока нам нечем платить, ничего не строится."
+ },
+ "te_gar_order_stop_tt": {
+  "en": "The order is on. If we end it, no garrison is built or taken down unless we do it ourselves.",
+  "ru": "Приказ действует. Если отменить его, гарнизоны будут строиться и сноситься, только когда мы сделаем это сами."
+ },
+ "te_gar_order_text": {
+  "en": "Build garrisons where they are needed, and take them down where they are not.",
+  "ru": "Строить гарнизоны там, где они нужны, и сносить там, где не нужны."
+ },
+ "te_gar_row_arms": {
+  "en": "\\n\\nHow many people a soldier can hold, by weapons:\\nOurs now: #v [State.MakeScope.ScriptValue('te_gar_shown_arms_ours')|2]#!\\nTheirs then: #v [State.MakeScope.ScriptValue('te_gar_arms_theirs')|2]#!\\nSo we need #v [State.MakeScope.ScriptValue('te_gar_arms_ratio')|%0]#! of the soldiers that equal weapons would take.",
+  "ru": "\\n\\nСколько людей удерживает один солдат при разном оружии:\\nНаше сейчас: #v [State.MakeScope.ScriptValue('te_gar_shown_arms_ours')|2]#!\\nИх тогда: #v [State.MakeScope.ScriptValue('te_gar_arms_theirs')|2]#!\\nПоэтому нам нужно #v [State.MakeScope.ScriptValue('te_gar_arms_ratio')|%0]#! от числа солдат, которое потребовалось бы при равном оружии."
+ },
+ "te_gar_row_both": {
+  "en": "\\nThe larger of the two counts.",
+  "ru": "\\nУчитывается большее из двух."
+ },
+ "te_gar_row_rose": {
+  "en": "\\nRebelled: #v [State.MakeScope.ScriptValue('te_gar_shown_rose')|%0]#!, falling to #v 20%#! over twenty years",
+  "ru": "\\nМятеж: #v [State.MakeScope.ScriptValue('te_gar_shown_rose')|%0]#!, за двадцать лет снижается до #v 20%#!"
+ },
+ "te_gar_row_soldiers": {
+  "en": "#v [State.MakeScope.ScriptValue('te_gar_soldiers')|D]#! of #v [State.MakeScope.ScriptValue('te_gar_need_shown')|D]#!",
+  "ru": "#v [State.MakeScope.ScriptValue('te_gar_soldiers')|D]#! из #v [State.MakeScope.ScriptValue('te_gar_need_shown')|D]#!"
+ },
+ "te_gar_row_tt": {
+  "en": "#b [State.GetName]#!\\n[concept_te_unwilling_people]: #v [State.MakeScope.Var('te_gar_people').GetValue|D]#!\\n\\nShare of a full garrison needed:[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_war'), '(CFixedPoint)0'), 'te_gar_row_war')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_rose'), '(CFixedPoint)0'), 'te_gar_row_rose')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_both'), '(CFixedPoint)0'), 'te_gar_row_both')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_arms'), '(CFixedPoint)0'), 'te_gar_row_arms')]\\n\\nThe need ends once fewer than 10,000 people are unwilling.\\n\\nChance of a [concept_te_rebellion] here, compared with a state half as well held as it needs: #v [State.MakeScope.ScriptValue('te_gar_chance_mult')|%0]#!",
+  "ru": "#b [State.GetName]#!\\n[concept_te_unwilling_people]: #v [State.MakeScope.Var('te_gar_people').GetValue|D]#!\\n\\nНужная доля полного гарнизона:[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_war'), '(CFixedPoint)0'), 'te_gar_row_war')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_rose'), '(CFixedPoint)0'), 'te_gar_row_rose')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_both'), '(CFixedPoint)0'), 'te_gar_row_both')][AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_gar_shown_arms'), '(CFixedPoint)0'), 'te_gar_row_arms')]\\n\\nПотребность исчезает, когда недовольных становится меньше 10 000.\\n\\nВероятность [Concept('concept_te_rebellion','мятежа')] здесь по сравнению с областью, гарнизон которой укомплектован наполовину от нужного: #v [State.MakeScope.ScriptValue('te_gar_chance_mult')|%0]#!"
+ },
+ "te_gar_row_war": {
+  "en": "\\nTaken in a war: #v [State.MakeScope.ScriptValue('te_gar_shown_war')|%0]#!, falling to #v [State.MakeScope.ScriptValue('te_gar_shown_war_end')|%0]#! over twenty years",
+  "ru": "\\nЗахвачена в войне: #v [State.MakeScope.ScriptValue('te_gar_shown_war')|%0]#!, за двадцать лет снижается до #v [State.MakeScope.ScriptValue('te_gar_shown_war_end')|%0]#!"
+ },
+ "te_gar_word_held": {
+  "en": "#G Held#!",
+  "ru": "#G Под контролем#!"
+ },
+ "te_gar_word_open": {
+  "en": "#R Exposed#!",
+  "ru": "#R Без защиты#!"
+ },
+ "te_gar_word_thin": {
+  "en": "Stretched",
+  "ru": "Сил в обрез"
+ },
  "te_grid_bld_flow": {
   "en": "[State.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K] a week",
   "ru": "[State.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K] в неделю"
@@ -44059,17 +44183,225 @@
   "en": "Bond fortunes have vanished: every state's [concept_inheritance_concentration] fell by #v 5#! when the crisis broke.",
   "ru": "Состояния в облигациях исчезли: [concept_inheritance_concentration|l] каждой области упало на #v 5#! в момент кризиса."
  },
+ "te_ins_act_none": {
+  "en": "Left alone",
+  "ru": "Без вмешательства"
+ },
+ "te_ins_bar_arms_ours_1_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]",
+  "ru": "Оружие от страны [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName]"
+ },
+ "te_ins_bar_arms_ours_2_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]",
+  "ru": "Оружие от стран: [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName] и [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName]"
+ },
+ "te_ins_bar_arms_ours_3_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName]",
+  "ru": "Оружие от стран: [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName] и [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName]"
+ },
+ "te_ins_bar_arms_ours_many_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName] and others",
+  "ru": "Оружие от стран: [GetPlayer.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_px_from_3').GetCountry.GetName] и других"
+ },
+ "te_ins_bar_arms_theirs_1_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]",
+  "ru": "Оружие от страны [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName]"
+ },
+ "te_ins_bar_arms_theirs_2_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]",
+  "ru": "Оружие от стран: [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName] и [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName]"
+ },
+ "te_ins_bar_arms_theirs_3_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName]",
+  "ru": "Оружие от стран: [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName] и [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName]"
+ },
+ "te_ins_bar_arms_theirs_many_tt": {
+  "en": "Arms from [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName] and others",
+  "ru": "Оружие от стран: [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_1').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_2').GetCountry.GetName], [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.MakeScope.Var('te_px_from_3').GetCountry.GetName] и других"
+ },
+ "te_ins_bar_arms_tt": {
+  "en": "Arms sent by other countries",
+  "ru": "Оружие, присланное другими странами"
+ },
+ "te_ins_bar_army_theirs_tt": {
+  "en": "Our larger army",
+  "ru": "Наша более крупная армия"
+ },
+ "te_ins_bar_army_tt": {
+  "en": "The occupier's larger army",
+  "ru": "Более крупная армия оккупанта"
+ },
+ "te_ins_bar_floor_tt": {
+  "en": "The memory of past reprisals",
+  "ru": "Память о прошлых репрессиях"
+ },
+ "te_ins_bar_ground_tt": {
+  "en": "Mountains, forests and swamps to hide in",
+  "ru": "Горы, леса и болота, где можно укрыться"
+ },
+ "te_ins_bar_kin_theirs_tt": {
+  "en": "Our own people living there",
+  "ru": "Наши соотечественники, живущие там"
+ },
+ "te_ins_bar_kin_tt": {
+  "en": "The occupier's own people living there",
+  "ru": "Соотечественники оккупанта, живущие там"
+ },
+ "te_ins_bar_land_tt": {
+  "en": "Land under occupation",
+  "ru": "Земли в оккупации"
+ },
+ "te_ins_bar_limit_tt": {
+  "en": "The limit on a month: 6 up, 3 down",
+  "ru": "Предел за месяц: 6 вверх, 3 вниз"
+ },
+ "te_ins_bar_near_tt": {
+  "en": "Reprisals in the states beside them",
+  "ru": "Репрессии в соседних областях"
+ },
+ "te_ins_bar_now_tt": {
+  "en": "Its present level",
+  "ru": "Нынешний уровень"
+ },
+ "te_ins_bar_people_theirs_tt": {
+  "en": "Their own nation's people",
+  "ru": "Собственный народ их нации"
+ },
+ "te_ins_bar_people_tt": {
+  "en": "Our own nation's people",
+  "ru": "Собственный народ нашей нации"
+ },
+ "te_ins_bar_police_theirs_tt": {
+  "en": "Our military police",
+  "ru": "Наша военная полиция"
+ },
+ "te_ins_bar_police_tt": {
+  "en": "The occupier's military police",
+  "ru": "Военная полиция оккупанта"
+ },
+ "te_ins_bar_posture_theirs_tt": {
+  "en": "Our posture",
+  "ru": "Наша позиция"
+ },
+ "te_ins_bar_posture_tt": {
+  "en": "The occupier's posture",
+  "ru": "Позиция оккупанта"
+ },
+ "te_ins_bar_standing_theirs_tt": {
+  "en": "Their government's [concept_legitimacy]",
+  "ru": "[concept_legitimacy] их правительства"
+ },
+ "te_ins_bar_standing_tt": {
+  "en": "Our government's [concept_legitimacy]",
+  "ru": "[concept_legitimacy] нашего правительства"
+ },
  "te_ins_bitter_peace_modifier": {
   "en": "Bitter Peace",
   "ru": "Горький мир"
+ },
+ "te_ins_front_button_tt": {
+  "en": "We leave the occupied states alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_front')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ru": "Мы не трогаем оккупированные области.\\nСопротивление в стране [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] будет стремиться к #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_front')|0]#!. Сейчас оно составляет #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!."
+ },
+ "te_ins_front_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_front')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_front')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_front')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_front')|+=%1]",
+  "ru": "По сравнению с ней:\\n• Уровень, к которому стремится Сопротивление: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_front')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_front')|+=2] в неделю, когда уровень будет достигнут\\n• Расход припасов нашими армиями: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_front')|=-%1]\\n• Восстановление боевого духа наших армий: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_front')|+=%1]"
+ },
+ "te_ins_front_costs_tt": {
+  "en": "It costs nothing",
+  "ru": "Ничего не стоит"
+ },
+ "te_ins_harsh_button_tt": {
+  "en": "A state whose Resistance reaches #v 60#! is put under Reprisals until it is below #v 40#!. The others are left alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_harsh')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ru": "В области, где Сопротивление достигает #v 60#!, вводятся репрессии, пока оно не опустится ниже #v 40#!. Остальные мы не трогаем.\\nСопротивление в стране [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] будет стремиться к #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_harsh')|0]#!. Сейчас оно составляет #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!."
+ },
+ "te_ins_harsh_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_harsh')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_harsh')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_harsh')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_harsh')|+=%1]",
+  "ru": "По сравнению с ней:\\n• Уровень, к которому стремится Сопротивление: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_harsh')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_harsh')|+=2] в неделю, когда уровень будет достигнут\\n• Расход припасов нашими армиями: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_harsh')|=-%1]\\n• Восстановление боевого духа наших армий: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_harsh')|+=%1]"
+ },
+ "te_ins_harsh_costs_tt": {
+  "en": "[concept_infamy]: #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_harsh')|2]#! a month at the present Resistance",
+  "ru": "[concept_infamy]: #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_harsh')|2]#! в месяц при нынешнем Сопротивлении"
+ },
+ "te_ins_how_after": {
+  "en": "A state taken in the peace remembers. It needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years, and from 60 a [concept_te_rebellion] is twice as likely there in the first year.\\n\\nThe rifles stay in the villages for ten years. If their country keeps the state, they arm criminals, organizations and rebels there.",
+  "ru": "Область, отнятая по мирному договору, всё помнит. Ей нужен тем больший [concept_te_reb_garrison|l], чем упорнее она сопротивлялась. Начиная с 40 она пять лет сохраняет озлобление, а начиная с 60 [concept_te_rebellion|l] там в первый год вдвое вероятнее.\\n\\nВинтовки остаются в деревнях на десять лет. Если область остаётся за их страной, они вооружают там преступников, организации и мятежников."
+ },
+ "te_ins_how_arms": {
+  "en": "Arms sent from abroad reach the coast and the senders' borders at once. From there they spread by up to 3 points a month, until a state has as many as its best-supplied neighbor. If the senders stop, the arms run out.\\n\\nThe $decree_te_arm_guerrillas$ [concept_decree] arms the people of one of our own states, before the enemy comes or after.",
+  "ru": "Оружие из-за рубежа сразу доходит до побережья и границ поставщиков. Оттуда оно расходится не более чем на 3 пункта в месяц, пока в области не окажется столько же, сколько у её лучше всего снабжённой соседки. Если поставщики прекращают поставки, оружие кончается.\\n\\n[concept_decree] «$decree_te_arm_guerrillas$» вооружает жителей одной из наших областей — до прихода врага или после."
+ },
+ "te_ins_how_costs": {
+  "en": "The average of the occupied states helps their country lose fewer provinces, defend its land and keep fighting. It costs the occupier [concept_war_support], supplies and morale. Both are in full once half of the country's people live under occupation, and smaller in proportion before that.",
+  "ru": "Среднее по оккупированным областям помогает их стране терять меньше провинций, защищать свою землю и продолжать борьбу. Оккупанту это стоит [Concept('concept_war_support','воинственности')], припасов и боевого духа. То и другое действует полностью, когда половина населения страны живёт в оккупации, а до этого — пропорционально меньше."
+ },
+ "te_ins_how_header": {
+  "en": "How Resistance Works",
+  "ru": "Как действует Сопротивление"
+ },
+ "te_ins_how_police": {
+  "en": "Soldiers that our garrisons at home can spare serve in the occupied land, whatever our posture. One for every 100 people is full strength. Some of them are killed, more where Resistance is high.",
+  "ru": "Солдаты, которых могут выделить наши гарнизоны в стране, служат на оккупированной земле при любой нашей позиции. Один на каждые 100 человек — это полная сила. Часть из них гибнет, и тем больше, чем выше Сопротивление."
+ },
+ "te_ins_how_postures": {
+  "en": "One posture covers every state we occupy, and it can change every six months.\\n\\nFront First leaves the states alone. Pacification sends money, which their government pays out to the people, and works best on people their own country treats badly. Reprisals cost [concept_infamy] and work at once, but people remember them until the war ends.\\n\\nHarsh When Provoked takes reprisals only where Resistance has reached 60. Win Over the Neglected sends relief only to people their own country treats badly.",
+  "ru": "Одна позиция распространяется на все занятые нами области, и менять её можно раз в шесть месяцев.\\n\\n«Сначала фронт» оставляет области в покое. «Умиротворение» отправляет деньги, которые их правительство раздаёт населению, и лучше всего действует на людей, с которыми плохо обращается их собственная страна. «Репрессии» стоят [Concept('concept_infamy','дурной славы')] и действуют сразу, но люди помнят о них до конца войны.\\n\\n«Жёсткость в ответ» применяет репрессии только там, где Сопротивление достигло 60. «Привлечь обделённых» отправляет помощь только тем, с кем плохо обращается их собственная страна."
+ },
+ "te_ins_how_states": {
+  "en": "A state is occupied once enemies hold half of it, and its people begin to resist whoever holds the most of it. Each month its [concept_te_resistance] moves toward a figure that adds up its people, its land, the two armies, the occupied government, foreign arms and what the occupier does there, by at most 6 up or 3 down. Hover over a state in the list to see each part.\\n\\nThe occupied nation's own people resist most. The occupier's own people do not resist at all, and they keep the others from hiding weapons.",
+  "ru": "Область считается оккупированной, когда враги удерживают её половину, и её жители начинают сопротивляться тому, кто удерживает большую часть. Каждый месяц её [concept_te_resistance|l] движется к значению, складывающемуся из её населения, местности, двух армий, оккупированного правительства, иностранного оружия и действий оккупанта там, не более чем на 6 вверх или 3 вниз. Наведите курсор на область в списке, чтобы увидеть каждую составляющую.\\n\\nСильнее всего сопротивляется собственный народ оккупированной нации. Соотечественники оккупанта не сопротивляются вовсе и не дают другим прятать оружие."
+ },
+ "te_ins_how_sub_after": {
+  "en": "After the War",
+  "ru": "После войны"
+ },
+ "te_ins_how_sub_arms": {
+  "en": "Arms",
+  "ru": "Оружие"
+ },
+ "te_ins_how_sub_costs": {
+  "en": "What It Does",
+  "ru": "Что оно даёт"
+ },
+ "te_ins_how_sub_police": {
+  "en": "Military Police",
+  "ru": "Военная полиция"
+ },
+ "te_ins_how_sub_postures": {
+  "en": "The Occupier's Posture",
+  "ru": "Позиция оккупанта"
+ },
+ "te_ins_how_sub_states": {
+  "en": "A State's Resistance",
+  "ru": "Сопротивление области"
+ },
+ "te_ins_neglected_button_tt": {
+  "en": "States where at least half of the people have low [concept_acceptance] in their own country are put under Pacification, which works best on them. The others are left alone.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_neglected')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ru": "В областях, где не менее половины жителей имеют низкую [concept_acceptance|l] в собственной стране, вводится «Умиротворение», которое действует на них лучше всего. Остальные мы не трогаем.\\nСопротивление в стране [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] будет стремиться к #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_neglected')|0]#!. Сейчас оно составляет #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!."
+ },
+ "te_ins_neglected_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_neglected')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_neglected')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_neglected')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_neglected')|+=%1]",
+  "ru": "По сравнению с ней:\\n• Уровень, к которому стремится Сопротивление: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_neglected')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_neglected')|+=2] в неделю, когда уровень будет достигнут\\n• Расход припасов нашими армиями: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_neglected')|=-%1]\\n• Восстановление боевого духа наших армий: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_neglected')|+=%1]"
+ },
+ "te_ins_neglected_costs_tt": {
+  "en": "We send #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_neglected')|K]#! a month, which their government pays out to the people in those states. It also uses #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_neglected')|0]#! [concept_authority]",
+  "ru": "Мы отправляем #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_neglected')|K]#! в месяц, и их правительство раздаёт эти деньги жителям тех областей. Это также занимает #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_neglected')|0]#! ед. [Concept('concept_authority','авторитета')]"
  },
  "te_ins_occupation_bar_name": {
   "en": "Resistance We Face",
   "ru": "Сопротивление против нас"
  },
  "te_ins_pacification_button_tt": {
-  "en": "The Resistance we face moves toward a level #G 25#! points lower. We pay #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! each month, and it uses #R 100#! [concept_authority].\\nWe can't change our posture again for six months.",
-  "ru": "Сопротивление против нас стремится к уровню на #G 25#! пунктов ниже. Мы платим #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! в месяц, и занято #R 100#! ед. [Concept('concept_authority','авторитета')].\\nМы не сможем снова сменить курс в течение шести месяцев."
+  "en": "In every state we occupy, where Resistance is heading falls by #v 25#!, and by up to #v 15#! more where the people have low [concept_acceptance] in their own country.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_pacification')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ru": "Во всех занятых нами областях уровень, к которому стремится Сопротивление, снижается на #v 25#! и ещё на величину до #v 15#!, если у жителей низкая [concept_acceptance|l] в собственной стране.\\nСопротивление в стране [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] будет стремиться к #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_pacification')|0]#!. Сейчас оно составляет #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!."
+ },
+ "te_ins_pacification_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_pacification')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_pacification')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_pacification')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_pacification')|+=%1]",
+  "ru": "По сравнению с ней:\\n• Уровень, к которому стремится Сопротивление: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_pacification')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_pacification')|+=2] в неделю, когда уровень будет достигнут\\n• Расход припасов нашими армиями: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_pacification')|=-%1]\\n• Восстановление боевого духа наших армий: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_pacification')|+=%1]"
+ },
+ "te_ins_pacification_costs_tt": {
+  "en": "We send #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_all')|K]#! a month, which their government pays out to the people in those states. It also uses #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_all')|0]#! [concept_authority]",
+  "ru": "Мы отправляем #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_all')|K]#! в месяц, и их правительство раздаёт эти деньги жителям тех областей. Это также занимает #R [GetPlayer.MakeScope.ScriptValue('te_ins_authority_all')|0]#! ед. [Concept('concept_authority','авторитета')]"
  },
  "te_ins_pacification_modifier": {
   "en": "Pacification",
@@ -44079,21 +44411,109 @@
   "en": "People’s War",
   "ru": "Народная война"
  },
+ "te_ins_police_start_tt": {
+  "en": "We build garrisons in our most populous quiet states, up to three levels a month in each, until there is one soldier for every 100 people under our occupation. We need fewer if our weapons are better than theirs, and more if they are worse. That comes to #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! soldiers, and we can send #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_spare')|D]#! now. A level costs about #R @money![GetPlayer.MakeScope.ScriptValue('te_gar_level_price')|K]#! to raise, and then wages, food, clothes and weapons for as long as it stands. After the war they guard what we took until it has its own garrisons, and are then sent home.",
+  "ru": "Мы строим гарнизоны в самых населённых спокойных областях нашей страны, не более трёх уровней в месяц в каждой, пока на каждые 100 человек в нашей оккупации не будет приходиться один солдат. Если наше оружие лучше их оружия, солдат нужно меньше, а если хуже — больше. Это составляет #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! солдат, и сейчас мы можем отправить #v [GetPlayer.MakeScope.ScriptValue('te_ins_mp_spare')|D]#!. Создание уровня стоит около #R @money![GetPlayer.MakeScope.ScriptValue('te_gar_level_price')|K]#!, а затем идут жалованье, продовольствие, одежда и оружие, пока он стоит. После войны они охраняют захваченное нами, пока там не появятся собственные гарнизоны, а затем возвращаются домой."
+ },
+ "te_ins_police_stop_tt": {
+  "en": "The order is on. If we end it, the garrisons it raised are taken down within a month.",
+  "ru": "Приказ действует. Если отменить его, набранные по нему гарнизоны будут снесены в течение месяца."
+ },
+ "te_ins_posture_keep_tt": {
+  "en": "Our law already sets this posture. If we choose it, it stands in later wars too, whatever our law is.",
+  "ru": "Эту позицию уже задаёт наш закон. Если мы выберем её сами, она будет действовать и в следующих войнах, каким бы ни был закон."
+ },
  "te_ins_posture_lock_tt": {
   "en": "We have not changed our posture in the last six months",
   "ru": "Мы не меняли курс в последние шесть месяцев"
  },
+ "te_ins_posture_new_tt": {
+  "en": "We have not chosen this posture already",
+  "ru": "Мы ещё не выбрали эту позицию"
+ },
+ "te_ins_posture_present_tt": {
+  "en": "This is our present posture. Its costs:",
+  "ru": "Это наша нынешняя позиция. Её цена:"
+ },
+ "te_ins_posture_wait_tt": {
+  "en": "We can't change our posture again for six months.",
+  "ru": "Мы не сможем снова сменить курс в течение шести месяцев."
+ },
+ "te_ins_relief_modifier": {
+  "en": "Relief From the Occupier",
+  "ru": "Помощь от оккупанта"
+ },
  "te_ins_reprisals_button_tt": {
-  "en": "The Resistance we face moves toward a level #G 35#! points lower. We gain #R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] each month: 2 under $law_humanitarian_regulations$ or $law_limited_war$, and 1 under any other law.\\nPeople remember. For every six months of reprisals, the lowest level that Resistance can fall to rises by 5.\\nWe can't change our posture again for six months.",
-  "ru": "Сопротивление против нас стремится к уровню на #G 35#! пунктов ниже. Каждый месяц мы получаем #R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! ед. [Concept('concept_infamy','дурной славы')]: 2 при законе «$law_humanitarian_regulations$» или «$law_limited_war$» и 1 при любом другом.\\nЛюди помнят. За каждые шесть месяцев репрессий минимальный уровень, до которого может упасть сопротивление, растёт на 5.\\nМы не сможем снова сменить курс в течение шести месяцев."
+  "en": "In every state we occupy, where Resistance is heading falls by #v 35#!. In the states beside one under reprisals it rises by #v 5#!, and for every six months of reprisals the lowest level it can fall to rises by #v 5#!, up to 50, until the war ends.\\nResistance in [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] would move toward #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_reprisals')|0]#!. It is now #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!.",
+  "ru": "Во всех занятых нами областях уровень, к которому стремится Сопротивление, снижается на #v 35#!. В областях, соседних с той, где идут репрессии, он растёт на #v 5#!, а за каждые шесть месяцев репрессий минимальный уровень, до которого он может упасть, растёт на #v 5#!, вплоть до 50, до конца войны.\\nСопротивление в стране [GetPlayer.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] будет стремиться к #v [GetPlayer.MakeScope.ScriptValue('te_ins_if_reprisals')|0]#!. Сейчас оно составляет #v [GetPlayer.MakeScope.ScriptValue('te_ins_w_level')|0]#!."
+ },
+ "te_ins_reprisals_change_tt": {
+  "en": "Compared with it:\\n• Where Resistance is heading: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_reprisals')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_reprisals')|+=2] a week, once it gets there\\n• Supplies our armies use: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_reprisals')|=-%1]\\n• Morale our armies recover: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_reprisals')|+=%1]",
+  "ru": "По сравнению с ней:\\n• Уровень, к которому стремится Сопротивление: [GetPlayer.MakeScope.ScriptValue('te_ins_d_level_reprisals')|=-0]\\n• [concept_war_support]: [GetPlayer.MakeScope.ScriptValue('te_ins_d_war_support_reprisals')|+=2] в неделю, когда уровень будет достигнут\\n• Расход припасов нашими армиями: [GetPlayer.MakeScope.ScriptValue('te_ins_d_supply_reprisals')|=-%1]\\n• Восстановление боевого духа наших армий: [GetPlayer.MakeScope.ScriptValue('te_ins_d_morale_reprisals')|+=%1]"
+ },
+ "te_ins_reprisals_costs_tt": {
+  "en": "[concept_infamy]: #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_all')|2]#! a month in all",
+  "ru": "[concept_infamy]: всего #R +[GetPlayer.MakeScope.ScriptValue('te_ins_infamy_all')|2]#! в месяц"
  },
  "te_ins_resistance_bar_name": {
   "en": "Resistance",
   "ru": "Сопротивление"
  },
+ "te_ins_row_after": {
+  "en": "From 40 it stays bitter for five years, and from 60 it may rebel within the year.",
+  "ru": "Начиная с 40 она пять лет сохраняет озлобление, а начиная с 60 может взбунтоваться в течение года."
+ },
+ "te_ins_row_after_colony": {
+  "en": "From 40 it stays bitter for five years. A colony won back declares no independence for ten.",
+  "ru": "Начиная с 40 она пять лет сохраняет озлобление. Возвращённая колония десять лет не провозглашает независимость."
+ },
+ "te_ins_row_level": {
+  "en": "#v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#!, toward #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!",
+  "ru": "#v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#!, стремится к #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!"
+ },
+ "te_ins_row_tt": {
+  "en": "#b [State.GetName]#!\\nHeld by [State.MakeScope.Var('te_ins_s_by').GetCountry.GetName]. Resistance is #v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#! and moves toward #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!, by at most 6 up or 3 down a month:\\n• Land under occupation: #v [State.MakeScope.ScriptValue('te_ins_st_land')|0]#!\\n• The occupied nation's own people: #v [State.MakeScope.ScriptValue('te_ins_st_people')|0]#!\\n• The occupier's own people: #v [State.MakeScope.ScriptValue('te_ins_st_kin')|0]#!\\n• Mountains, forests and swamps: #v [State.MakeScope.ScriptValue('te_ins_st_ground')|0]#!\\n• The occupier's larger army: #v [State.MakeScope.ScriptValue('te_ins_st_army')|0]#!\\n• Foreign arms: #v [State.MakeScope.ScriptValue('te_ins_st_arms')|0]#!\\n• The occupied government's [concept_legitimacy]: #v [State.MakeScope.ScriptValue('te_ins_st_standing')|0]#!\\n• $law_national_militia$: #v [State.MakeScope.ScriptValue('te_ins_st_militia')|0]#!\\n• $decree_te_arm_guerrillas$: #v [State.MakeScope.ScriptValue('te_ins_st_decree')|0]#!\\n• Reprisals beside it: #v [State.MakeScope.ScriptValue('te_ins_st_near')|0]#!\\n• Military police: #v [State.MakeScope.ScriptValue('te_ins_st_police')|0]#!\\n• The posture here: #v [State.MakeScope.ScriptValue('te_ins_st_posture')|0]#!\\n• The memory of past reprisals: #v [State.MakeScope.ScriptValue('te_ins_st_held_up')|0]#!\\n\\nIf the peace gives this state to another country now, its garrison there needs #v [State.MakeScope.ScriptValue('te_ins_st_garrison_after')|%0]#! of the usual soldiers. [SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_ins_st_colony'), '(CFixedPoint)1' ), 'te_ins_row_after_colony', 'te_ins_row_after' )] Rifles in the villages: #v [State.MakeScope.ScriptValue('te_ins_st_rifles')|%0]#! of what they can hide.",
+  "ru": "#b [State.GetName]#!\\nОбласть удерживает страна [State.MakeScope.Var('te_ins_s_by').GetCountry.GetName]. Сопротивление составляет #v [State.MakeScope.ScriptValue('te_ins_st_level')|0]#! и стремится к #v [State.MakeScope.ScriptValue('te_ins_st_target')|0]#!, не более чем на 6 вверх или 3 вниз в месяц:\\n• Земли в оккупации: #v [State.MakeScope.ScriptValue('te_ins_st_land')|0]#!\\n• Собственный народ оккупированной нации: #v [State.MakeScope.ScriptValue('te_ins_st_people')|0]#!\\n• Соотечественники оккупанта: #v [State.MakeScope.ScriptValue('te_ins_st_kin')|0]#!\\n• Горы, леса и болота: #v [State.MakeScope.ScriptValue('te_ins_st_ground')|0]#!\\n• Более крупная армия оккупанта: #v [State.MakeScope.ScriptValue('te_ins_st_army')|0]#!\\n• Иностранное оружие: #v [State.MakeScope.ScriptValue('te_ins_st_arms')|0]#!\\n• [concept_legitimacy] оккупированного правительства: #v [State.MakeScope.ScriptValue('te_ins_st_standing')|0]#!\\n• $law_national_militia$: #v [State.MakeScope.ScriptValue('te_ins_st_militia')|0]#!\\n• $decree_te_arm_guerrillas$: #v [State.MakeScope.ScriptValue('te_ins_st_decree')|0]#!\\n• Репрессии по соседству: #v [State.MakeScope.ScriptValue('te_ins_st_near')|0]#!\\n• Военная полиция: #v [State.MakeScope.ScriptValue('te_ins_st_police')|0]#!\\n• Позиция здесь: #v [State.MakeScope.ScriptValue('te_ins_st_posture')|0]#!\\n• Память о прошлых репрессиях: #v [State.MakeScope.ScriptValue('te_ins_st_held_up')|0]#!\\n\\nЕсли по мирному договору эта область сейчас перейдёт к другой стране, её гарнизону там потребуется #v [State.MakeScope.ScriptValue('te_ins_st_garrison_after')|%0]#! обычного числа солдат. [SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_ins_st_colony'), '(CFixedPoint)1' ), 'te_ins_row_after_colony', 'te_ins_row_after' )] Винтовки в деревнях: #v [State.MakeScope.ScriptValue('te_ins_st_rifles')|%0]#! от того, что в них можно спрятать."
+ },
+ "te_ins_saves_infamy_tt": {
+  "en": "Reprisals stop costing us #G [GetPlayer.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month",
+  "ru": "Репрессии перестают стоить нам #G [GetPlayer.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! ед. [Concept('concept_infamy','дурной славы')] в месяц"
+ },
+ "te_ins_saves_relief_tt": {
+  "en": "We stop sending relief: #G +@money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #G +[GetPlayer.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]",
+  "ru": "Мы прекращаем отправлять помощь: #G +@money![GetPlayer.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! в месяц и #G +[GetPlayer.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! ед. [Concept('concept_authority','авторитета')]"
+ },
+ "te_ins_states_heading": {
+  "en": "Occupied States",
+  "ru": "Оккупированные области"
+ },
  "te_ins_strain_modifier": {
   "en": "Fighting the Resistance",
   "ru": "Борьба с Сопротивлением"
+ },
+ "te_ins_unrest_modifier": {
+  "en": "Villages in Arms",
+  "ru": "Деревни под ружьём"
+ },
+ "te_ins_vs_front_tt": {
+  "en": "Our present posture is #v Front First#!.",
+  "ru": "Наша нынешняя позиция: #v Сначала фронт#!."
+ },
+ "te_ins_vs_harsh_tt": {
+  "en": "Our present posture is #v Harsh When Provoked#!.",
+  "ru": "Наша нынешняя позиция: #v Жёсткость в ответ#!."
+ },
+ "te_ins_vs_neglected_tt": {
+  "en": "Our present posture is #v Win Over the Neglected#!.",
+  "ru": "Наша нынешняя позиция: #v Привлечь обделённых#!."
+ },
+ "te_ins_vs_pacification_tt": {
+  "en": "Our present posture is #v Pacification#!.",
+  "ru": "Наша нынешняя позиция: #v Умиротворение#!."
+ },
+ "te_ins_vs_reprisals_tt": {
+  "en": "Our present posture is #v Reprisals#!.",
+  "ru": "Наша нынешняя позиция: #v Репрессии#!."
  },
  "te_io_acts_1": {
   "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
@@ -44987,6 +45407,10 @@
   "en": "No firm is chosen. The map button on a firm's page in the $te_pa_system_name$ window chooses one.",
   "ru": "Компания не выбрана. Кнопка карты на странице компании в окне «$te_pa_system_name$» выбирает компанию."
  },
+ "te_jmap_gar_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Garrisons: every state that needs a [concept_te_reb_garrison], by how much of it stands. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "ru": "#b Показать на карте#!\\nОткрывает Зал карт на разделе «Гарнизоны»: все области, которым нужен [concept_te_reb_garrison|l], по тому, насколько он укомплектован. Карта видна, пока открыта её страница. Глаз в левом верхнем углу страницы делает страницу прозрачной, чтобы была видна вся карта."
+ },
  "te_jmap_gm_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on grandeur, each state colored by its monuments'. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "ru": "#b Показать на карте#!\\nОткрывает Зал карт на величии, каждая область раскрашена по величию её монументов. Карта видна, пока открыта её страница. Глаз в левом верхнем углу страницы делает страницу прозрачной, чтобы была видна вся карта."
@@ -45235,6 +45659,10 @@
   "en": "Leading Firms",
   "ru": "Ведущие компании"
  },
+ "te_jmap_pick_garrisons": {
+  "en": "Garrisons",
+  "ru": "Гарнизоны"
+ },
  "te_jmap_pick_gdp": {
   "en": "GDP",
   "ru": "ВВП"
@@ -45457,7 +45885,7 @@
  },
  "te_jmap_pick_rebellions": {
   "en": "Rebellions",
-  "ru": "Восстания"
+  "ru": "Мятежи"
  },
  "te_jmap_pick_refugees": {
   "en": "Refugees",
@@ -46217,7 +46645,7 @@
  },
  "te_jmap_tt_gar_rose": {
   "en": "The state has rebelled.",
-  "ru": "Область восставала."
+  "ru": "В области был мятеж."
  },
  "te_jmap_tt_gar_war": {
   "en": "[THIS.GetState.GetOwner.GetName] took this state in a war.",
@@ -46679,13 +47107,17 @@
   "en": "#b [THIS.GetState.GetName]#!\\nYour own state.",
   "ru": "#b [THIS.GetState.GetName]#!\\nВаша собственная область."
  },
+ "te_jmap_tt_reb": {
+  "en": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.MakeScope.Var('te_reb_in').GetState.MakeScope.Var('te_reb_mv').GetPoliticalMovement.GetName] in rebellion against [THIS.GetState.GetOwner.GetName]\\n[concept_te_reb_ground]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_reb_held')|0]#! of 100",
+  "ru": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.MakeScope.Var('te_reb_in').GetState.MakeScope.Var('te_reb_mv').GetPoliticalMovement.GetName]: мятеж против страны [THIS.GetState.GetOwner.GetName]\\n[concept_te_reb_ground]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_reb_held')|0]#! из 100"
+ },
  "te_jmap_tt_reb_abroad": {
   "en": "The rebels get help from abroad.",
   "ru": "Повстанцам помогают из-за рубежа."
  },
  "te_jmap_tt_reb_armed": {
   "en": "Countries arming the rebels openly: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_reb_backers')|0]#!",
-  "ru": "Страны, открыто вооружающие повстанцев: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_reb_backers')|0]#!"
+  "ru": "Страны, открыто вооружающие мятежников: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_reb_backers')|0]#!"
  },
  "te_jmap_tt_reb_columns": {
   "en": "The government's answer: #v Columns#!",
@@ -46697,7 +47129,7 @@
  },
  "te_jmap_tt_reb_none": {
   "en": "#b [THIS.GetState.GetName]#!\\nNo rebellion here.",
-  "ru": "#b [THIS.GetState.GetName]#!\\nЗдесь нет восстания."
+  "ru": "#b [THIS.GetState.GetName]#!\\nЗдесь нет мятежа."
  },
  "te_jmap_tt_reb_relief": {
   "en": "The government's answer: #v Relief#!",
@@ -50786,6 +51218,10 @@
  "te_occ_occupied_modifier": {
   "en": "Under Occupation",
   "ru": "Под оккупацией"
+ },
+ "te_occ_opponents_rise_tt": {
+  "en": "A movement that never accepted this government starts a [concept_te_rebellion].",
+  "ru": "Движение, так и не принявшее это правительство, поднимает [concept_te_rebellion|l]."
  },
  "te_occ_order_falls_modifier": {
   "en": "The New Order Falls",
@@ -68413,7 +68849,11 @@
  },
  "te_pop_name_reb_start": {
   "en": "Rebellions at home",
-  "ru": "Восстания у нас"
+  "ru": "Мятежи у нас"
+ },
+ "te_pop_name_reb_start_tt": {
+  "en": "\\\"$te_reb.1.t$\\\" asks how we answer a new [concept_te_rebellion]. Without the popup we hold the towns. The answer can be changed in the journal entry.",
+  "ru": "«$te_reb.1.t$» спрашивает, как мы ответим на новый [concept_te_rebellion|l]. Без всплывающего окна мы удерживаем города. Ответ можно изменить в записи журнала."
  },
  "te_pop_none_tt": {
   "en": "No popup opens, and no notification is sent.",
@@ -68578,6 +69018,122 @@
  "te_px_foreign_arms_modifier": {
   "en": "Foreign Arms",
   "ru": "Иностранное оружие"
+ },
+ "te_px_need_enemy_ally_tt": {
+  "en": "No enemy of the target is our ally",
+  "ru": "Ни один враг цели не является нашим союзником"
+ },
+ "te_px_need_enemy_bloc_tt": {
+  "en": "No enemy of the target is in our [concept_power_bloc]",
+  "ru": "Ни один враг цели не состоит в нашем [Concept('concept_power_bloc','блоке государств')]"
+ },
+ "te_px_need_enemy_organization_tt": {
+  "en": "No enemy of the target is bound to defend us, or we them, by an international organization",
+  "ru": "Ни одного врага цели и нас не связывает взаимная оборона по международной организации"
+ },
+ "te_px_need_influence_tt": {
+  "en": "We have at least [GetPlayer.MakeScope.ScriptValue('te_px_pact_influence')|0] [concept_influence] to spare",
+  "ru": "У нас есть не менее [GetPlayer.MakeScope.ScriptValue('te_px_pact_influence')|0] ед. свободного [Concept('concept_influence','влияния')]"
+ },
+ "te_px_need_no_client_tt": {
+  "en": "We are sending arms to no other country",
+  "ru": "Мы не присылаем оружие никакой другой стране"
+ },
+ "te_px_need_no_enemy_tt": {
+  "en": "We are not at war with any of the target's enemies",
+  "ru": "Мы не воюем ни с одним из врагов цели"
+ },
+ "te_px_need_no_rebels_tt": {
+  "en": "We are arming no rebellion",
+  "ru": "Мы не вооружаем никакой мятеж"
+ },
+ "te_px_need_no_truce_tt": {
+  "en": "We have no [concept_truce] with the target",
+  "ru": "У нас нет [Concept('concept_truce','перемирия')] с целью"
+ },
+ "te_px_need_no_war_tt": {
+  "en": "We are not at war with the target",
+  "ru": "Мы не воюем с целью"
+ },
+ "te_px_need_not_beside_tt": {
+  "en": "We are not fighting beside the target in a war",
+  "ru": "Мы не сражаемся на стороне цели ни в одной войне"
+ },
+ "te_px_need_not_colonial_tt": {
+  "en": "The target is not a colonial power fighting to keep a colony",
+  "ru": "Цель не является колониальной державой, воюющей за сохранение колонии"
+ },
+ "te_px_need_solvent_tt": {
+  "en": "We are not in default",
+  "ru": "У нас нет дефолта"
+ },
+ "te_px_need_state_tt": {
+  "en": "The target is not a decentralized nation",
+  "ru": "Цель не является децентрализованным государством"
+ },
+ "te_px_need_target_ally_tt": {
+  "en": "The target is not our ally",
+  "ru": "Цель не является нашим союзником"
+ },
+ "te_px_need_target_bloc_tt": {
+  "en": "The target is not in our [concept_power_bloc]",
+  "ru": "Цель не состоит в нашем [Concept('concept_power_bloc','блоке государств')]"
+ },
+ "te_px_need_target_organization_tt": {
+  "en": "No international organization binds the target and us to defend each other",
+  "ru": "Никакая международная организация не обязывает цель и нас защищать друг друга"
+ },
+ "te_px_need_year_tt": {
+  "en": "We have not broken off sending arms in the last year",
+  "ru": "За последний год мы не прекращали поставки оружия"
+ },
+ "te_px_offer_action_action_propose_name": {
+  "en": "Offer Arms",
+  "ru": "Предложить оружие"
+ },
+ "te_px_rebels_action": {
+  "en": "Arm the Rebels",
+  "ru": "Вооружить мятежников"
+ },
+ "te_px_rebels_action_action_break_name": {
+  "en": "Stop Arming the Rebels",
+  "ru": "Прекратить вооружать мятежников"
+ },
+ "te_px_rebels_action_action_notification_break_name": {
+  "en": "Arms for Our Rebels Ended",
+  "ru": "Наших мятежников больше не вооружают"
+ },
+ "te_px_rebels_action_action_notification_name": {
+  "en": "Our Rebels Are Armed",
+  "ru": "Наших мятежников вооружают"
+ },
+ "te_px_rebels_action_action_notification_third_party_break_name": {
+  "en": "Arms for Rebels in [TARGET_COUNTRY.GetName] Ended",
+  "ru": "Прекращено вооружение мятежников: [TARGET_COUNTRY.GetName]"
+ },
+ "te_px_rebels_action_action_notification_third_party_name": {
+  "en": "Arms for Rebels in [TARGET_COUNTRY.GetName]",
+  "ru": "Оружие для мятежников: [TARGET_COUNTRY.GetName]"
+ },
+ "te_px_rebels_action_action_propose_name": {
+  "en": "Arm the Rebels",
+  "ru": "Вооружить мятежников"
+ },
+ "te_px_rebels_effect_after_tt": {
+  "en": "If the rebellion becomes a [concept_civil_war], we are asked whether to go on arming the rebels, and the months we armed them count toward their gratitude.\\nIf it ends in any other way, the arms stay behind. For ten years, the state where it began and the states beside it collect up to #R 10%#! less tax, the effects of [concept_turmoil] there are up to #R 10%#! worse, and a new rebellion there holds more ground.",
+  "ru": "Если мятеж перерастёт в [Concept('concept_civil_war','гражданскую войну')], нас спросят, продолжать ли вооружать мятежников, а месяцы поставок будут учтены в их благодарности.\\nЕсли он закончится иначе, оружие останется. Десять лет область, где он начался, и соседние с ней области собирают на величину до #R 10%#! меньше налогов, эффекты [Concept('concept_turmoil','беспорядков')] там на величину до #R 10%#! сильнее, а новый мятеж там удерживает больше территории."
+ },
+ "te_px_rebels_effect_them_tt": {
+  "en": "#header Arms for the Rebels#!\\nThe [concept_te_reb_ground] the rebellion is heading for rises by #G [GetPlayer.MakeScope.ScriptValue('te_px_rb_unit')|0]#! when our [concept_gdp] equals the government's. A larger backer adds more and a smaller one less, up to twice as much. If it is losing ground, it loses up to #G 1#! less a month. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the country by land, by a nearby coast, or between two ports.",
+  "ru": "#header Оружие мятежникам#!\\nЗначение «[concept_te_reb_ground]», к которому идёт мятеж, растёт на #G [GetPlayer.MakeScope.ScriptValue('te_px_rb_unit')|0]#!, когда наш [concept_gdp|l] равен ВВП правительства. Более крупный покровитель даёт больше, меньший — меньше, но не более чем вдвое. Если мятеж теряет территорию, за месяц он теряет на величину до #G 1#! меньше. Оружие учитывается на [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0], когда припасы не могут добраться до страны по суше, через ближнее побережье или между двумя портами."
+ },
+ "te_px_rebels_effect_us_tt": {
+  "en": "Each month we pay up to #R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!, which is [GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2] of our [concept_gdp]. We pay less for a small rebellion.\\nOur relations with the government change by #R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#! each month until they reach [GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0].",
+  "ru": "Каждый месяц мы платим до #R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!, то есть [GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2] нашего [Concept('concept_gdp','ВВП')]. За малый мятеж мы платим меньше.\\nНаши отношения с правительством меняются на #R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#! каждый месяц, пока не достигнут [GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0]."
+ },
+ "te_px_requires_rebels_tt": {
+  "en": "There is a [concept_te_rebellion] in the target country",
+  "ru": "В целевой стране идёт [concept_te_rebellion|l]"
  },
  "te_px_requires_war_tt": {
   "en": "The country receiving arms is at war",
@@ -69887,9 +70443,45 @@
   "en": "Escorted Convoys",
   "ru": "Обозы под охраной"
  },
+ "te_reb_fc_columns_tt": {
+  "en": "#b $te_reb_answer_columns$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ru": "#b $te_reb_answer_columns$: через два года#!\\n[concept_te_reb_ground]: около #v [State.MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#!\\n[Concept('concept_activism','Активизм')]: около #v [State.MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_hold_tt": {
+  "en": "#b $te_reb_answer_hold$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ru": "#b $te_reb_answer_hold$: через два года#!\\n[concept_te_reb_ground]: около #v [State.MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#!\\n[Concept('concept_activism','Активизм')]: около #v [State.MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_note": {
+  "en": "This is an estimate from today's figures. It changes when the army grows, a foreign country helps the rebels or the movement's organization is weakened.",
+  "ru": "Это оценка по сегодняшним данным. Она меняется, когда растёт армия, когда другая страна помогает мятежникам или когда ослаблена организация движения."
+ },
+ "te_reb_fc_relief_tt": {
+  "en": "#b $te_reb_answer_relief$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ru": "#b $te_reb_answer_relief$: через два года#!\\n[concept_te_reb_ground]: около #v [State.MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#!\\n[Concept('concept_activism','Активизм')]: около #v [State.MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_villages_tt": {
+  "en": "#b $te_reb_answer_villages$: In Two Years#!\\n[concept_te_reb_ground]: about #v [State.MakeScope.ScriptValue('te_reb_fc_held_villages')|0]#!\\n[Concept('concept_activism','Activism')]: about #v [State.MakeScope.ScriptValue('te_reb_fc_anger_villages')|%0]#!\\n\\n$te_reb_fc_note$",
+  "ru": "#b $te_reb_answer_villages$: через два года#!\\n[concept_te_reb_ground]: около #v [State.MakeScope.ScriptValue('te_reb_fc_held_villages')|0]#!\\n[Concept('concept_activism','Активизм')]: около #v [State.MakeScope.ScriptValue('te_reb_fc_anger_villages')|%0]#!\\n\\n$te_reb_fc_note$"
+ },
+ "te_reb_fc_word_beaten": {
+  "en": "#G Beaten#!",
+  "ru": "#G Разбит#!"
+ },
+ "te_reb_fc_word_calm": {
+  "en": "#G Calms down#!",
+  "ru": "#G Утихает#!"
+ },
+ "te_reb_fc_word_lasts": {
+  "en": "Goes on",
+  "ru": "Продолжается"
+ },
+ "te_reb_fc_word_war": {
+  "en": "#R Risks civil war#!",
+  "ru": "#R Угроза гражданской войны#!"
+ },
  "te_reb_ground_tt": {
-  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
-  "ru": "#b [concept_te_reb_ground]#!\\nПоказатель стремится к #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, но растёт не более чем на 2,5 и падает не более чем на 1,5 в месяц.\\n\\n[Concept('concept_activism','Активизм')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nЕго бойцы: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nТруднодоступная местность: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nОружие с прошлой войны: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nДлится больше трёх лет: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nНаш ответ: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
+  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down. Help from abroad slows the fall by up to 1.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
+  "ru": "#b [concept_te_reb_ground]#!\\nПоказатель стремится к #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, но растёт не более чем на 2,5 и падает не более чем на 1,5 в месяц. Помощь из-за рубежа замедляет падение на величину до 1.\\n\\n[Concept('concept_activism','Активизм')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nЕго бойцы: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nТруднодоступная местность: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nОружие с прошлой войны: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nДлится больше трёх лет: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nНаш ответ: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
  },
  "te_reb_ground_value": {
   "en": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!, toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!",
@@ -69907,6 +70499,10 @@
   "en": "The army has beaten a rebellion of a year or more when its [concept_te_reb_ground] has been 10 or less for three months. Its organization then goes Underground and loses its armed wing for five years.\\n\\nA rebellion also ends when its movement's [Concept('concept_activism','Activism')] has been under 40% for six months, or when an organization that was Armed no longer is.\\n\\nAt 100% [Concept('concept_activism','Activism')] the movement starts a [concept_civil_war]. The more ground its rebels held, the better its soldiers fight.",
   "ru": "Армия побеждает мятеж, длящийся год или дольше, когда его [concept_te_reb_ground|l] три месяца составляет 10 или меньше. Тогда его организация уходит в подполье и на пять лет лишается вооружённого крыла.\\n\\nМятеж заканчивается и тогда, когда [Concept('concept_activism','активизм')] его движения шесть месяцев держится ниже 40% или когда вооружённая организация перестаёт быть таковой.\\n\\nПри [Concept('concept_activism','активизме')] 100% движение начинает [Concept('concept_civil_war','гражданскую войну')]. Чем больше земли удерживали мятежники, тем лучше сражаются его солдаты."
  },
+ "te_reb_how_garrisons": {
+  "en": "A state that rebelled, or that we took in a war, needs a garrison. While the standing order is on, we build garrisons as they are needed, up to three levels a month in each state, and take them down when they are not. The order builds nothing when we have neither reserves nor a surplus.\\n\\nWe can also build one in any other state before there is trouble. The order leaves that one alone.",
+  "ru": "Области, которая бунтовала или захвачена нами в войне, нужен гарнизон. Пока действует постоянный приказ, мы строим гарнизоны по мере надобности, не более трёх уровней в месяц в каждой области, и сносим их, когда они не нужны. Приказ ничего не строит, когда у нас нет ни резервов, ни профицита.\\n\\nМы также можем построить гарнизон в любой другой области ещё до беды. Такой гарнизон приказ не трогает."
+ },
  "te_reb_how_ground": {
   "en": "The rebels' [concept_te_reb_ground] moves each month toward the figure their [Concept('concept_activism','Activism')], their fighters, the ground and help from abroad support, less what our answer takes off. The fighters are the organization's armed wing, so a Sweep or a prosecution weakens the rebellion too.\\n\\nAt 40 it can spread to a neighboring state. After three years the rebels begin to tire.",
   "ru": "Показатель «[concept_te_reb_ground]» мятежников каждый месяц движется к величине, которую поддерживают их [Concept('concept_activism','активизм')], бойцы, местность и помощь из-за рубежа, за вычетом того, что отнимает наш ответ. Бойцы — это вооружённое крыло организации, поэтому зачистка или судебные преследования ослабляют и мятеж.\\n\\nПри 40 он может перекинуться на соседнюю область. Через три года мятежники начинают уставать."
@@ -69916,8 +70512,8 @@
   "ru": "Как развиваются мятежи"
  },
  "te_reb_how_rise": {
-  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 65% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
-  "ru": "[concept_political_movement] может начать [concept_te_rebellion|l], когда его [Concept('concept_activism','активизм')] не ниже 65%. Если у него есть организация, достаточно 50%, но только когда организация вооружена. Невооружённая организация удерживает своё движение от мятежа.\\n\\nМятеж могут поднять движения народов и вероисповеданий, а также те, что борются за землю, за революцию или за короля. В стране одновременно бывает не более двух мятежей, а движение, поднимавшее мятеж, пять лет не может сделать это снова."
+  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 60% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
+  "ru": "[concept_political_movement] может начать [concept_te_rebellion|l], когда его [Concept('concept_activism','активизм')] не ниже 60%. Если у него есть организация, достаточно 50%, но только когда организация вооружена. Невооружённая организация удерживает своё движение от мятежа.\\n\\nМятеж могут поднять движения народов и вероисповеданий, а также те, что борются за землю, за революцию или за короля. В стране одновременно бывает не более двух мятежей, а движение, поднимавшее мятеж, пять лет не может сделать это снова."
  },
  "te_reb_how_sub_answers": {
   "en": "Our Answers",
@@ -72026,6 +72622,30 @@
  "te_subjugation_strength_tt_other": {
   "en": "\\n• Other sources: [GetPlayer.MakeScope.ScriptValue('te_subjugation_strength_other')|+2]",
   "ru": "\\n• Прочие источники: [GetPlayer.MakeScope.ScriptValue('te_subjugation_strength_other')|+2]"
+ },
+ "te_support_for_entry_ai_gives": {
+  "en": "from giving up our share of the votes",
+  "ru": "из-за уступки нашей доли голосов"
+ },
+ "te_support_for_entry_ai_no_use": {
+  "en": "from having no use for its vote",
+  "ru": "из-за того, что её голос нам не нужен"
+ },
+ "te_support_for_entry_ai_wants": {
+  "en": "from the share of the votes it has where we want a seat",
+  "ru": "из-за доли голосов, которой она располагает там, где мы хотим получить место"
+ },
+ "te_support_for_entry_peace_tt": {
+  "en": "The two countries are at peace with each other",
+  "ru": "Обе страны находятся в мире друг с другом"
+ },
+ "te_support_for_entry_seat_tt": {
+  "en": "The source country has a vote in an organization that the target country is not in and could join",
+  "ru": "У страны-источника есть голос в организации, в которой целевая страна не состоит, но могла бы состоять"
+ },
+ "te_support_for_entry_tt": {
+  "en": "While the treaty stands, the source country's vote is cast for the target country whenever its entry into an organization is put to the vote. If the source country is a founder that alone brings countries in, the target country can join at once",
+  "ru": "Пока действует договор, голос страны-источника подаётся за целевую страну всякий раз, когда на голосование выносится её вступление в организацию. Если страна-источник — основатель, который принимает страны единолично, целевая страна может вступить сразу"
  },
  "te_swap_already_provided_tt": {
   "en": "The recipient has no other $swap_line$",

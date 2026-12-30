@@ -3219,6 +3219,14 @@
   "en": "Sex Education Ended",
   "ko": "성교육 종료"
  },
+ "notification_te_gar_taken_notice_desc": {
+  "en": "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel.",
+  "ko": "우리가 전쟁으로 차지한 [SCOPE.sState('te_gar_taken').GetName]의 사람들은 우리를 원치 않습니다. [concept_te_reb_garrison]이 없으면 반란을 일으킬 수 있습니다."
+ },
+ "notification_te_gar_taken_notice_name": {
+  "en": "Conquered Land Needs a Garrison",
+  "ko": "정복지에 필요한 주둔군"
+ },
  "notification_te_io_msg_against_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
   "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 5년 동안 우리를 제재하기로 의결했습니다."
@@ -4039,6 +4047,70 @@
   "en": "Our Enemy Is Being Armed",
   "ko": "적국에 대한 무기 지원"
  },
+ "notification_te_px_offer_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has refused our arms.",
+  "ko": "[SCOPE.sCountry('te_px_c').GetName](이)가 우리의 무기를 거절했습니다."
+ },
+ "notification_te_px_offer_refused_notice_name": {
+  "en": "Our Arms Were Refused",
+  "ko": "거절당한 우리의 무기"
+ },
+ "notification_te_px_offer_taken_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has accepted our arms. We send them while its war lasts.",
+  "ko": "[SCOPE.sCountry('te_px_c').GetName](이)가 우리의 무기를 받아들였습니다. 그 전쟁이 이어지는 동안 무기를 보냅니다."
+ },
+ "notification_te_px_offer_taken_notice_name": {
+  "en": "Our Arms Were Accepted",
+  "ko": "수락된 우리의 무기"
+ },
+ "notification_te_px_patron_war_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName], whose rebellion we armed, is fighting [SCOPE.sCountry('te_px_origin').GetName] for its independence. We can go on arming it with $te_px_offer_action$, in the diplomatic actions.",
+  "ko": "우리가 반란을 무장시켰던 [SCOPE.sCountry('te_px_rebels').GetName](이)가 독립을 위해 [SCOPE.sCountry('te_px_origin').GetName]와(과) 싸우고 있습니다. 외교 행동의 $te_px_offer_action$(으)로 무장 지원을 계속할 수 있습니다."
+ },
+ "notification_te_px_patron_war_notice_name": {
+  "en": "The Rebels We Armed Are at War",
+  "ko": "우리가 무장시킨 반군의 전쟁"
+ },
+ "notification_te_px_rebels_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to the rebels in [SCOPE.sState('te_px_rb_seat').GetName].",
+  "ko": "[SCOPE.sCountry('te_px_backer').GetName](이)가 [SCOPE.sState('te_px_rb_seat').GetName]의 반군에게 무기와 자금을 보내고 있습니다."
+ },
+ "notification_te_px_rebels_armed_notice_name": {
+  "en": "Our Rebels Are Being Armed",
+  "ko": "무장하는 우리 반군"
+ },
+ "notification_te_px_rebels_dropped_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped arming our rebels, as we demanded.",
+  "ko": "우리의 요구대로 [SCOPE.sCountry('te_px_backer').GetName](이)가 우리 반군에 대한 무장 지원을 중단했습니다."
+ },
+ "notification_te_px_rebels_dropped_notice_name": {
+  "en": "The Rebels Lose a Backer",
+  "ko": "후원국을 잃은 반군"
+ },
+ "notification_te_px_rebels_kept_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming our rebels.",
+  "ko": "[SCOPE.sCountry('te_px_backer').GetName](은)는 우리 반군에 대한 무장 지원을 계속할 것입니다."
+ },
+ "notification_te_px_rebels_kept_notice_name": {
+  "en": "Our Demand Was Refused",
+  "ko": "거부된 우리의 요구"
+ },
+ "notification_te_px_rebels_over_notice_desc": {
+  "en": "The rebels in [SCOPE.sCountry('te_px_rb_t').GetName] are no longer fighting. The arms we sent are still there.",
+  "ko": "[SCOPE.sCountry('te_px_rb_t').GetName]의 반군은 더는 싸우지 않습니다. 우리가 보낸 무기는 그대로 남아 있습니다."
+ },
+ "notification_te_px_rebels_over_notice_name": {
+  "en": "The Rebellion We Armed Is Over",
+  "ko": "우리가 무장시킨 반란의 종결"
+ },
+ "notification_te_px_stake_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName] is at war with the government of [SCOPE.sCountry('te_px_origin').GetName]. We can send weapons to either side with $te_px_offer_action$, in the diplomatic actions.",
+  "ko": "[SCOPE.sCountry('te_px_rebels').GetName](이)가 [SCOPE.sCountry('te_px_origin').GetName] 정부와 전쟁 중입니다. 외교 행동의 $te_px_offer_action$(으)로 어느 쪽에든 무기를 보낼 수 있습니다."
+ },
+ "notification_te_px_stake_notice_name": {
+  "en": "Civil War Abroad",
+  "ko": "해외의 내전"
+ },
  "notification_te_reb_spread_notice_desc": {
   "en": "The rebellion that began in [SCOPE.sState('te_reb_seat').GetName] has reached [SCOPE.sState('te_reb_spread_to').GetName].",
   "ko": "[SCOPE.sState('te_reb_seat').GetName]에서 시작된 반란이 [SCOPE.sState('te_reb_spread_to').GetName]까지 번졌습니다."
@@ -4046,6 +4118,14 @@
  "notification_te_reb_spread_notice_name": {
   "en": "The Rebellion Spreads",
   "ko": "반란 확산"
+ },
+ "notification_te_reb_start_notice_desc": {
+  "en": "The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] has taken up arms in [SCOPE.sState('te_reb_seat').GetName]. We are holding the towns. The answer can be changed in the journal.",
+  "ko": "[SCOPE.sPoliticalMovement('te_reb_mv').GetName](이)가 [SCOPE.sState('te_reb_seat').GetName]에서 무기를 들었습니다. 우리는 도시를 지키고 있습니다. 대응은 일지에서 바꿀 수 있습니다."
+ },
+ "notification_te_reb_start_notice_name": {
+  "en": "A Rebellion Begins",
+  "ko": "반란의 시작"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",

@@ -99,6 +99,10 @@
   "en": "Power Bloc Principle Slots",
   "zh": "国家集团原则栏位"
  },
+ "rule_te_rebellions_rule": {
+  "en": "Rebellions and Proxy Warfare",
+  "zh": "叛乱与代理人战争"
+ },
  "rule_te_small_economy_construction_rule": {
   "en": "Small-Economy Construction",
   "zh": "小型经济体建造"
@@ -626,6 +630,22 @@
  "setting_te_private_actors_enabled_desc": {
   "en": "Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
   "zh": "每家公司都成为拥有自身目标的企业，目标每年根据其市场、法律和工人状况确定。AI国家的企业行动方式相同。在进行中的游戏里关闭后，企业会停止运作，重新开启时再恢复。"
+ },
+ "setting_te_rebellions_disabled": {
+  "en": "Rebellions Disabled",
+  "zh": "禁用叛乱"
+ },
+ "setting_te_rebellions_disabled_desc": {
+  "en": "No rebellions, garrisons, resistance under occupation or arms for other countries' wars. Turned off mid-game, they end within a month, and garrisons already built stay until you take them down.",
+  "zh": "没有叛乱、驻军、占领下的抵抗，也不能为他国的战争输送武器。若在游戏中途关闭，它们会在一个月内结束，已建成的驻军会一直保留，直到你拆除。"
+ },
+ "setting_te_rebellions_enabled": {
+  "en": "Rebellions Enabled",
+  "zh": "启用叛乱"
+ },
+ "setting_te_rebellions_enabled_desc": {
+  "en": "An angry political movement can start a rebellion in the countryside, conquered or rebellious land needs garrisons, occupied states resist, and countries can send arms to a war or a rebellion they stay out of.",
+  "zh": "愤怒的政治运动可以在乡村发动叛乱，征服或叛乱过的土地需要驻军，被占领地区会抵抗，各国可以向自己不参与的战争或叛乱输送武器。"
  },
  "setting_te_small_economy_construction_disabled": {
   "en": "Full Cost for Every Country",

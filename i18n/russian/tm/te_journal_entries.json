@@ -10939,6 +10939,10 @@
   "en": "A foreign army is in our country, and our government was made by it. How far our people accept that is Consent. The higher it is, the faster the new government takes root.",
   "ru": "В нашей стране стоит иностранная армия, и наше правительство создано ею. Насколько наш народ это принимает, показывает Согласие. Чем оно выше, тем быстрее укореняется новое правительство."
  },
+ "je_te_occ_land_rebels": {
+  "en": "A [concept_te_rebellion] here holds #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_held')|0]#! of 100 ground and takes #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! points a month from the new government. The occupier's army fights it beside ours.",
+  "ru": "Здешний [concept_te_rebellion|l] удерживает #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_held')|0]#! из 100 территории и отнимает у нового правительства #R [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! пункта в месяц. Армия оккупанта сражается с ним рядом с нашей."
+ },
  "je_te_occ_land_stance_0": {
   "en": "We are waiting it out.",
   "ru": "Мы пережидаем."
@@ -10999,6 +11003,10 @@
   "en": "We changed the government of a beaten country and stayed. A government that its people accept takes root and will stand when we leave. Few will defend one that they don't accept.",
   "ru": "Мы сменили правительство в побеждённой стране и остались. Правительство, которое принимает народ, укореняется и устоит, когда мы уйдём. Того, которое народ не принимает, мало кто станет защищать."
  },
+ "je_te_occ_power_rebels": {
+  "en": "A [concept_te_rebellion] there takes #R [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! points a month from that government. A part of our army fights it.",
+  "ru": "Тамошний [concept_te_rebellion|l] отнимает у того правительства #R [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.MakeScope.ScriptValue('te_occ_rebels_take')|1]#! пункта в месяц. С ним сражается часть нашей армии."
+ },
  "je_te_occ_power_stance_1": {
   "en": "Its government cooperates with us.",
   "ru": "Их правительство сотрудничает с нами."
@@ -11028,28 +11036,64 @@
   "ru": "Новое правительство укоренилось на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! и получает #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! пункта в месяц. При #v 75%#! оно устоит после ухода оккупанта, а ниже #v 40%#! мало кто станет его защищать.\\n\\nСогласие составляет #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! и стремится к #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!.\\n• Оккупация: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• [concept_legitimacy] правительства: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• Курс: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• Их позиция: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_stance')|+=0]\\n• День ухода назван: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Горечь от войны: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Годы оккупации: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]"
  },
  "je_te_occupation": {
-  "en": "Occupied Land",
-  "ru": "Оккупированные земли"
+  "en": "Resistance to Occupation",
+  "ru": "Сопротивление оккупации"
+ },
+ "je_te_occupation_armed": {
+  "en": "Other countries are sending [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName] arms, which land on its coasts and borders and spread inland. They raise Resistance in the states we hold there by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_a_arms')|0]#! on average.",
+  "ru": "Другие страны присылают оружие стране [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]: оно прибывает на её побережья и границы и расходится вглубь. В удерживаемых нами областях оно повышает Сопротивление в среднем на #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_a_arms')|0]#!."
+ },
+ "je_te_occupation_by_law": {
+  "en": "Our [concept_law] in the group $lawgroup_rules_of_war$ sets it until we choose one.",
+  "ru": "Пока мы не выбрали позицию сами, её определяет наш [concept_law|l] из группы «$lawgroup_rules_of_war$»."
+ },
+ "je_te_occupation_chosen": {
+  "en": "We chose it, and it stands in later wars until we change it.",
+  "ru": "Мы выбрали её сами, и она действует и в следующих войнах, пока мы её не изменим."
  },
  "je_te_occupation_costs": {
-  "en": "Resistance is highest in [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName], at #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_worst_level')|0]#!. It changes our weekly [concept_war_support] in that war by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|2]#!, and our armies use more supplies and recover morale more slowly.\\nStates we take from a country in which Resistance is 40 or more stay bitter for five years, with less tax and worse effects from [concept_turmoil].",
-  "ru": "Сопротивление сильнее всего в стране [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_worst_level')|0]#!. Из-за него наша еженедельная [concept_war_support|l] в этой войне меняется на #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|2]#!, а наши армии расходуют больше припасов и медленнее восстанавливают боевой дух.\\nОбласти, отнятые нами у страны, где Сопротивление составляет 40 или больше, пять лет сохраняют озлобление: там меньше налогов и сильнее эффекты [Concept('concept_turmoil','беспорядков')]."
+  "en": "[concept_te_resistance] in [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_level')|0]#!, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_target')|0]#!\\n• [concept_war_support] in that war: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|+=2]#! a week\\n• Supplies our armies use: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_supply')|=-%1]\\n• Morale our armies recover: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_morale')|+=%1]#!\\nThese are in full once half of that country's people live under occupation. A state taken in the peace is harder to keep the more it resisted.",
+  "ru": "[concept_te_resistance] в стране [ROOT.GetCountry.MakeScope.Var('te_ins_worst_in').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_level')|0]#!, стремится к #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_w_target')|0]#!\\n• [concept_war_support] в этой войне: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_war_support_cost')|+=2]#! в неделю\\n• Расход припасов нашими армиями: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_supply')|=-%1]\\n• Восстановление боевого духа наших армий: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_strain_morale')|+=%1]#!\\nЭти значения действуют полностью, когда половина населения той страны живёт в оккупации. Область, отнятую по мирному договору, тем труднее удержать, чем упорнее она сопротивлялась."
  },
  "je_te_occupation_invalid_conclusion_desc": {
   "en": "We no longer hold land whose people resist us.",
   "ru": "Мы больше не удерживаем земли, жители которых нам сопротивляются."
  },
+ "je_te_occupation_over": {
+  "en": "The war is over, and so is what the occupation cost us. This entry closes within a few days.",
+  "ru": "Война окончена, а с ней и всё, чего нам стоила оккупация. Эта запись закроется через несколько дней."
+ },
+ "je_te_occupation_police": {
+  "en": "Military police: garrisons at home can spare #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_men')|D]#! of the #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! soldiers it takes to police the land we hold. At full strength they lower where Resistance is heading by #v 30#!, now by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_points_shown')|0]#!. About #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_dead')|D]#! of them die each month.",
+  "ru": "Военная полиция: гарнизоны в нашей стране могут выделить #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_men')|D]#! из #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_needed')|D]#! солдат, нужных для охраны порядка на удерживаемой нами земле. При полной силе они снижают уровень, к которому стремится Сопротивление, на #v 30#!, сейчас — на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_points_shown')|0]#!. Каждый месяц гибнет около #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_mp_dead')|D]#! из них."
+ },
  "je_te_occupation_reason": {
   "en": "We hold land whose people have not stopped fighting. Trains arrive late or not at all, and the garrison commanders ask every week what they are allowed to do about it.",
   "ru": "Мы удерживаем землю, народ которой не прекратил борьбу. Поезда опаздывают или не приходят вовсе, а командиры гарнизонов каждую неделю спрашивают, что им позволено с этим делать."
  },
+ "je_te_occupation_status_front": {
+  "en": "Our posture is #v Front First#!, which costs nothing.",
+  "ru": "Наша позиция: #v Сначала фронт#!. Она ничего не стоит."
+ },
+ "je_te_occupation_status_harsh": {
+  "en": "Our posture is #v Harsh When Provoked#!, which costs #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month now.",
+  "ru": "Наша позиция: #v Жёсткость в ответ#!. Сейчас она стоит #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! ед. [Concept('concept_infamy','дурной славы')] в месяц."
+ },
+ "je_te_occupation_status_neglected": {
+  "en": "Our posture is #v Win Over the Neglected#!, which costs #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority].",
+  "ru": "Наша позиция: #v Привлечь обделённых#!. Она стоит #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! в месяц и занимает #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! ед. [Concept('concept_authority','авторитета')]."
+ },
  "je_te_occupation_status_pacification": {
-  "en": "Our posture is #v Pacification#!. We spend #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! a month and 100 [concept_authority] on food, police and public works in the occupied land.",
-  "ru": "Наша позиция: #v Умиротворение#!. Мы тратим #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! в месяц и 100 [Concept('concept_authority','авторитета')] на продовольствие, полицию и общественные работы на оккупированной земле."
+  "en": "Our posture is #v Pacification#!, which costs #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! a month and #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! [concept_authority]. Their government pays the money out to the people.",
+  "ru": "Наша позиция: #v Умиротворение#!. Она стоит #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ins_pay_act1')|K]#! в месяц и занимает #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_authority_act1')|0]#! ед. [Concept('concept_authority','авторитета')]. Их правительство раздаёт эти деньги населению."
  },
  "je_te_occupation_status_reprisals": {
-  "en": "Our posture is #v Reprisals#!. We punish whole districts for each attack, which costs us #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] a month.",
-  "ru": "Наша позиция: #v Репрессии#!. Мы караем целые округа за каждое нападение, что стоит нам #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [Concept('concept_infamy','дурной славы')] в месяц."
+  "en": "Our posture is #v Reprisals#!, which costs #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! [concept_infamy] a month.",
+  "ru": "Наша позиция: #v Репрессии#!. Она стоит #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_infamy_act2')|2]#! ед. [Concept('concept_infamy','дурной славы')] в месяц."
+ },
+ "je_te_occupation_unpaid": {
+  "en": "We are in default, so no relief is sent and the states we hold are left alone.",
+  "ru": "У нас дефолт, поэтому помощь не отправляется, а удерживаемые нами области предоставлены сами себе."
  },
  "je_te_one_party": {
   "en": "The Party Leadership",
@@ -11375,9 +11419,17 @@
   "en": "The fighting is over. The [concept_te_reb_campaign] fades each month, and this entry closes when it reaches zero.",
   "ru": "Бои окончены. [concept_te_reb_campaign] угасает с каждым месяцем, и эта запись закроется, когда она дойдёт до нуля."
  },
+ "je_te_rebellions_status_garrisons": {
+  "en": "No one is fighting. Some of our land is held by soldiers, because its people rebelled or because we took it in a war.",
+  "ru": "Никто не воюет. Часть наших земель удерживают солдаты, потому что их население бунтовало или потому что мы захватили эти земли в войне."
+ },
  "je_te_resistance": {
   "en": "The Resistance",
   "ru": "Сопротивление"
+ },
+ "je_te_resistance_clear": {
+  "en": "No enemy holds a state of ours at present. If one is occupied, its people resist.",
+  "ru": "Сейчас ни один враг не удерживает наши области. Если какую-то из них займут, её жители станут сопротивляться."
  },
  "je_te_resistance_invalid_conclusion_desc": {
   "en": "The occupation is over.",
@@ -11388,12 +11440,16 @@
   "ru": "Иностранные солдаты занимают часть нашей страны, и люди там сражаются с ними без мундиров. По ночам перерезают железные дороги, пропадают патрули, и оккупанту с каждым месяцем нужно всё больше солдат, чтобы удерживать те же города."
  },
  "je_te_resistance_status": {
-  "en": "Resistance wears down the enemy who occupies us. Without a People's War, it doesn't help our own army.",
-  "ru": "Сопротивление изматывает врага, оккупирующего нас. Без Народной войны оно не помогает нашей собственной армии."
+  "en": "Enemies hold #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! of our people. [concept_te_resistance] in the states they hold is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! on average, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\n• Provinces we lose in a defeat: #G [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_lost_shown')|%0]#!\\n• Defense of our own land: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_defense_shown')|%0]#!\\n• [concept_war_support]: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fighting_on')|2]#! a week\\nThis is in full once half of our people live under occupation.",
+  "ru": "Враги удерживают #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! нашего населения. [concept_te_resistance] в занятых ими областях в среднем составляет #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! и стремится к #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\n• Провинции, теряемые нами при поражении: #G [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_lost_shown')|%0]#!\\n• Оборона нашей земли: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_defense_shown')|%0]#!\\n• [concept_war_support]: #G +[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fighting_on')|2]#! в неделю\\nЭти значения действуют полностью, когда половина нашего населения живёт в оккупации."
+ },
+ "je_te_resistance_status_colony": {
+  "en": "Enemies hold #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! of our people. [concept_te_resistance] in the states they hold is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! on average, moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\nIt costs them supplies, morale and [concept_war_support]. Our own army fights as $decol_iw_fighters_modifier$ gives it, occupied or not.",
+  "ru": "Враги удерживают #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_held_share')|%0]#! нашего населения. [concept_te_resistance] в занятых ими областях в среднем составляет #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_level_now')|0]#! и стремится к #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_a_target_now')|0]#!.\\nОно стоит им припасов, боевого духа и [Concept('concept_war_support','воинственности')]. Наша армия, в оккупации или нет, сражается с тем, что даёт ей «$decol_iw_fighters_modifier$»."
  },
  "je_te_resistance_terms": {
-  "en": "Resistance is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. It rises by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] a month and falls by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Occupied land: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• The larger army of [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Foreign Arms: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• Our government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• The occupier's posture: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nA People's War multiplies the first four by 1.5. Past reprisals keep Resistance from falling below [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0].",
-  "ru": "Сопротивление движется к уровню #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. Оно растёт не более чем на [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] в месяц и падает не более чем на [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Оккупированные земли: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• Более крупная армия страны [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Иностранное оружие: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• [concept_legitimacy] нашего правительства: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• Позиция оккупанта: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nНародная война умножает первые четыре на 1,5. Прошлые репрессии не дают Сопротивлению опуститься ниже [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0]."
+  "en": "Each state in the list has its own Resistance. The $decree_te_arm_guerrillas$ [concept_decree] raises it. Occupied states pay up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 20%#! worse. When the war ends, the rifles stay in the villages for ten years, whoever has the state.",
+  "ru": "У каждой области из списка своё Сопротивление. [concept_decree] «$decree_te_arm_guerrillas$» повышает его. Оккупированные области платят на величину до #R 10%#! меньше налогов, а эффекты [Concept('concept_turmoil','беспорядков')] там на величину до #R 20%#! сильнее. Когда война кончается, винтовки остаются в деревнях на десять лет, кому бы ни досталась область."
  },
  "je_te_superpowers": {
   "en": "Superpower Rivalry",

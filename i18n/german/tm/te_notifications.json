@@ -3255,6 +3255,14 @@
   "en": "Sex Education Ended",
   "de": "Sexualaufklärung beendet"
  },
+ "notification_te_gar_taken_notice_desc": {
+  "en": "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel.",
+  "de": "Die Menschen in [SCOPE.sState('te_gar_taken').GetName], das wir im Krieg genommen haben, wollen uns dort nicht haben. Ohne eine [concept_te_reb_garrison] könnten sie rebellieren."
+ },
+ "notification_te_gar_taken_notice_name": {
+  "en": "Conquered Land Needs a Garrison",
+  "de": "Erobertes Land braucht eine Garnison"
+ },
  "notification_te_io_msg_against_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
   "de": "Die Organisation „[GetPlayer.GetCustom('te_io_ev_name')]“ hat beschlossen, fünf Jahre lang gegen uns vorzugehen."
@@ -4075,6 +4083,70 @@
   "en": "Our Enemy Is Being Armed",
   "de": "Unser Feind wird bewaffnet"
  },
+ "notification_te_px_offer_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has refused our arms.",
+  "de": "[SCOPE.sCountry('te_px_c').GetAltName('NOM')|U] hat unsere Waffen abgelehnt."
+ },
+ "notification_te_px_offer_refused_notice_name": {
+  "en": "Our Arms Were Refused",
+  "de": "Unsere Waffen wurden abgelehnt"
+ },
+ "notification_te_px_offer_taken_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_c').GetName] has accepted our arms. We send them while its war lasts.",
+  "de": "[SCOPE.sCountry('te_px_c').GetAltName('NOM')|U] hat unsere Waffen angenommen. Wir liefern sie, solange der Krieg des Landes dauert."
+ },
+ "notification_te_px_offer_taken_notice_name": {
+  "en": "Our Arms Were Accepted",
+  "de": "Unsere Waffen wurden angenommen"
+ },
+ "notification_te_px_patron_war_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName], whose rebellion we armed, is fighting [SCOPE.sCountry('te_px_origin').GetName] for its independence. We can go on arming it with $te_px_offer_action$, in the diplomatic actions.",
+  "de": "[SCOPE.sCountry('te_px_rebels').GetAltName('NOM')|U], dessen Rebellion wir bewaffnet haben, kämpft gegen [SCOPE.sCountry('te_px_origin').GetAltName('AKK')] um die Unabhängigkeit. Mit $te_px_offer_action$ in den Diplomatenaktionen können wir es weiter bewaffnen."
+ },
+ "notification_te_px_patron_war_notice_name": {
+  "en": "The Rebels We Armed Are at War",
+  "de": "Unsere Rebellen sind im Krieg"
+ },
+ "notification_te_px_rebels_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to the rebels in [SCOPE.sState('te_px_rb_seat').GetName].",
+  "de": "[SCOPE.sCountry('te_px_backer').GetAltName('NOM')|U] schickt Waffen und Geld an die Rebellen in [SCOPE.sState('te_px_rb_seat').GetName]."
+ },
+ "notification_te_px_rebels_armed_notice_name": {
+  "en": "Our Rebels Are Being Armed",
+  "de": "Unsere Rebellen werden bewaffnet"
+ },
+ "notification_te_px_rebels_dropped_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped arming our rebels, as we demanded.",
+  "de": "[SCOPE.sCountry('te_px_backer').GetAltName('NOM')|U] bewaffnet unsere Rebellen nicht mehr, wie wir verlangt haben."
+ },
+ "notification_te_px_rebels_dropped_notice_name": {
+  "en": "The Rebels Lose a Backer",
+  "de": "Die Rebellen verlieren einen Unterstützer"
+ },
+ "notification_te_px_rebels_kept_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming our rebels.",
+  "de": "[SCOPE.sCountry('te_px_backer').GetAltName('NOM')|U] wird unsere Rebellen weiter bewaffnen."
+ },
+ "notification_te_px_rebels_kept_notice_name": {
+  "en": "Our Demand Was Refused",
+  "de": "Unsere Forderung wurde abgelehnt"
+ },
+ "notification_te_px_rebels_over_notice_desc": {
+  "en": "The rebels in [SCOPE.sCountry('te_px_rb_t').GetName] are no longer fighting. The arms we sent are still there.",
+  "de": "Die Rebellen [SCOPE.sCountry('te_px_rb_t').GetAltName('IN')] kämpfen nicht mehr. Die Waffen, die wir geschickt haben, sind noch dort."
+ },
+ "notification_te_px_rebels_over_notice_name": {
+  "en": "The Rebellion We Armed Is Over",
+  "de": "Die von uns bewaffnete Rebellion ist vorbei"
+ },
+ "notification_te_px_stake_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName] is at war with the government of [SCOPE.sCountry('te_px_origin').GetName]. We can send weapons to either side with $te_px_offer_action$, in the diplomatic actions.",
+  "de": "[SCOPE.sCountry('te_px_rebels').GetAltName('NOM')|U] führt Krieg gegen die Regierung [SCOPE.sCountry('te_px_origin').GetAltName('GEN')]. Mit $te_px_offer_action$ in den Diplomatenaktionen können wir jeder Seite Waffen schicken."
+ },
+ "notification_te_px_stake_notice_name": {
+  "en": "Civil War Abroad",
+  "de": "Bürgerkrieg im Ausland"
+ },
  "notification_te_reb_spread_notice_desc": {
   "en": "The rebellion that began in [SCOPE.sState('te_reb_seat').GetName] has reached [SCOPE.sState('te_reb_spread_to').GetName].",
   "de": "Die Rebellion, die in [SCOPE.sState('te_reb_seat').GetName] begann, hat [SCOPE.sState('te_reb_spread_to').GetName] erreicht."
@@ -4082,6 +4154,14 @@
  "notification_te_reb_spread_notice_name": {
   "en": "The Rebellion Spreads",
   "de": "Die Rebellion breitet sich aus"
+ },
+ "notification_te_reb_start_notice_desc": {
+  "en": "The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] has taken up arms in [SCOPE.sState('te_reb_seat').GetName]. We are holding the towns. The answer can be changed in the journal.",
+  "de": "[SCOPE.sPoliticalMovement('te_reb_mv').GetName]: Diese Bewegung hat in [SCOPE.sState('te_reb_seat').GetName] zu den Waffen gegriffen. Wir halten die Städte. Die Antwort kann im Journal geändert werden."
+ },
+ "notification_te_reb_start_notice_name": {
+  "en": "A Rebellion Begins",
+  "de": "Eine Rebellion beginnt"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",

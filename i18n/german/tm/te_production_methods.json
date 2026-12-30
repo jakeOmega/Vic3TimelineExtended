@@ -6003,6 +6003,10 @@
   "en": "Galician Borysław Oil Field",
   "de": "Galizisches Ölfeld Borysław"
  },
+ "pm_garrison": {
+  "en": "Garrison Duty",
+  "de": "Garnisonsdienst"
+ },
  "pm_garrison_armored": {
   "en": "Armored Infantry",
   "de": "Gepanzerte Infanterie"

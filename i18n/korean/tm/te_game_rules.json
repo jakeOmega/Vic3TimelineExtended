@@ -99,6 +99,10 @@
   "en": "Power Bloc Principle Slots",
   "ko": "세력 블록 원칙 칸"
  },
+ "rule_te_rebellions_rule": {
+  "en": "Rebellions and Proxy Warfare",
+  "ko": "반란과 대리전"
+ },
  "rule_te_small_economy_construction_rule": {
   "en": "Small-Economy Construction",
   "ko": "소규모 경제 건설"
@@ -626,6 +630,22 @@
  "setting_te_private_actors_enabled_desc": {
   "en": "Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
   "ko": "모든 기업이 저마다의 목표를 가진 회사가 되며, 목표는 매년 그 시장, 법, 노동자를 바탕으로 정해집니다. AI 국가의 회사도 같은 방식으로 움직입니다. 진행 중인 게임에서 끄면 회사는 멈추었다가 다시 켜면 이어서 활동합니다."
+ },
+ "setting_te_rebellions_disabled": {
+  "en": "Rebellions Disabled",
+  "ko": "반란 비활성화"
+ },
+ "setting_te_rebellions_disabled_desc": {
+  "en": "No rebellions, garrisons, resistance under occupation or arms for other countries' wars. Turned off mid-game, they end within a month, and garrisons already built stay until you take them down.",
+  "ko": "반란, 주둔군, 점령하의 저항, 다른 국가의 전쟁에 대한 무기 지원이 없습니다. 게임 도중에 끄면 한 달 안에 종료되며, 이미 지은 주둔군은 직접 철거할 때까지 남습니다."
+ },
+ "setting_te_rebellions_enabled": {
+  "en": "Rebellions Enabled",
+  "ko": "반란 활성화"
+ },
+ "setting_te_rebellions_enabled_desc": {
+  "en": "An angry political movement can start a rebellion in the countryside, conquered or rebellious land needs garrisons, occupied states resist, and countries can send arms to a war or a rebellion they stay out of.",
+  "ko": "분노한 정치 운동은 농촌에서 반란을 일으킬 수 있고, 정복했거나 반란을 일으킨 땅에는 주둔군이 필요하며, 점령된 주는 저항하고, 국가는 참여하지 않는 전쟁이나 반란에 무기를 보낼 수 있습니다."
  },
  "setting_te_small_economy_construction_disabled": {
   "en": "Full Cost for Every Country",
