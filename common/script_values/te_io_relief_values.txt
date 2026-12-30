@@ -217,7 +217,10 @@ te_io_rc_host_fit = {
 te_io_rc_view = {
 	value = 30
 	if = {
-		limit = { te_io_rc_level < scope:te_io_o.var:te_io_ms }
+		limit = {
+			scope:te_io_o = { has_variable = te_io_ms }
+			te_io_rc_level < scope:te_io_o.var:te_io_ms
+		}
 		value = te_io_rc_level
 		subtract = scope:te_io_o.var:te_io_ms
 		multiply = 20
