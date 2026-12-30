@@ -634,9 +634,28 @@ te_pa_pl_law_enacting = {
 # the pledge's journal entry may move it on once (te_pa_pl_ext_months). In the holder's scope: IN_FORCE and ENACTING
 # name argument-free scripted triggers of the holder's kind that read its pledged law, UNTIL the variable holding its
 # deadline (a month index).
+# Another law can keep it too (Jake, 2026-12-30): one brought in since the pledge was given, however it came about, that
+# the holder likes at least as much as the pledged one, judged by its own stance (AS_GOOD, liked for its own sake, not
+# only no worse). A pledge that reaches its deadline with a law in force the holder likes no less, but which was there
+# already or which it doesn't care for, is moot: it goes with nothing gained or lost (te_pa_law_pledge_moot, read before
+# broken). That is a holder whose view changed, not a government that kept or broke its word. FROM is the variable
+# holding the law type in force at the pledge; a pledge from before it was kept takes the law in force at its next month.
 # ---------------------------------------------------------------------------
 te_pa_law_pledge_kept = {
-	$IN_FORCE$ = yes
+	OR = {
+		$IN_FORCE$ = yes
+		te_pa_law_pledge_kept_other = { AS_GOOD = $AS_GOOD$ FROM = $FROM$ }
+	}
+}
+te_pa_law_pledge_kept_other = {
+	has_variable = $FROM$
+	var:$FROM$ = { save_temporary_scope_as = te_pa_pl_from_t }
+	owner = { NOT = { has_law = scope:te_pa_pl_from_t } }
+	$AS_GOOD$ = yes
+}
+te_pa_law_pledge_moot = {
+	te_pa_law_pledge_broken = { UNTIL = $UNTIL$ ENACTING = $ENACTING$ }
+	$NO_WORSE$ = yes
 }
 te_pa_law_pledge_broken = {
 	has_variable = $UNTIL$
@@ -650,6 +669,8 @@ te_pa_pl_firm_law_in_force = {
 te_pa_pl_firm_law_enacting = {
 	scope:te_pa_home = { te_pa_pl_law_enacting = yes }
 }
+te_pa_pl_firm_as_good = { te_pa_gen_law_n_as_good_liked = { VAR = te_pa_pl_law } }
+te_pa_pl_firm_no_worse = { te_pa_gen_law_n_as_good = { VAR = te_pa_pl_law } }
 # An organization's (political movement scope).
 te_pa_org_pl_in_force = {
 	te_pa_gen_od_in_force = { VAR = te_pa_org_pl_law }
@@ -657,6 +678,8 @@ te_pa_org_pl_in_force = {
 te_pa_org_pl_enacting = {
 	te_pa_gen_od_enacting = { VAR = te_pa_org_pl_law }
 }
+te_pa_org_pl_as_good = { te_pa_gen_od_as_good_liked = { VAR = te_pa_org_pl_law } }
+te_pa_org_pl_no_worse = { te_pa_gen_od_as_good = { VAR = te_pa_org_pl_law } }
 
 # The pledged tariff holds: for a raise (te_pa_pl_dir 1) the good's level is at least the pledged one and the trade
 # policy still lets it collect; for a lower tariff, the level is at most the pledged one.

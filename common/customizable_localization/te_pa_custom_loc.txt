@@ -228,6 +228,13 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_51
 	}
 	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 52
+			var:te_pa_l_as_good ?= 1
+		}
+		localization_key = te_pa_ledger_verb_52_as_good
+	}
+	text = {
 		trigger = { var:te_pa_l_verb ?= 52 }
 		localization_key = te_pa_ledger_verb_52
 	}
@@ -968,6 +975,13 @@ te_pa_ledger_line = {
 	text = {
 		trigger = { var:te_pa_l_verb ?= 386 }
 		localization_key = te_pa_ledger_verb_386
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 390
+			var:te_pa_l_as_good ?= 1
+		}
+		localization_key = te_pa_ledger_verb_390_as_good
 	}
 	text = {
 		trigger = { var:te_pa_l_verb ?= 390 }

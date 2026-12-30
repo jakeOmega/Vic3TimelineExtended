@@ -11391,6 +11391,10 @@
   "en": "We kept our pledge.",
   "ru": "Мы выполнили своё обязательство."
  },
+ "je_te_pa_pledge_moot_conclusion_desc": {
+  "en": "The petitioner likes the law in force no less than the one we pledged. The pledge ends, and nothing is owed.",
+  "ru": "Действующий закон нравится просителю не меньше обещанного. Обязательство прекращается, и никто ничего не должен."
+ },
  "je_te_political_violence": {
   "en": "Political Violence",
   "ru": "Политическое насилие"
