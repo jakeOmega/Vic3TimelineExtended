@@ -58252,8 +58252,8 @@
   "ru": "#b Сокращение расходов#!\\nЦель компании — «Выживание», поэтому она перестаёт платить за то, без чего может прожить. Она отказывается от одного владения в квартал в таком порядке: пресса, фонд, лаборатория, затем самая слабая [Concept('concept_te_pa_concession','концессия')]. Каждое владение слабеет в своём темпе, пока не оплачено. Платить за них компания вновь начинает, когда «Выживание» перестаёт быть её целью или когда это позволяет линия помощи."
  },
  "te_pa_det_rights_pledge": {
-  "en": "The government's pledge: a legal basis in [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] for [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] within #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! months[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reach')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]",
-  "ru": "Обязательство правительства: правовая основа в стране [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] для области [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] в срок #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! мес.[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Охват')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]"
+  "en": "The government's pledge: a legal basis in [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] for [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] by #v [ScriptContainer.GetCustom('te_pa_r_rp_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_rp_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! months left)[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reach')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]",
+  "ru": "Обязательство правительства: правовая основа в стране [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] для области [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] к сроку: #v [ScriptContainer.GetCustom('te_pa_r_rp_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_rp_due_y')|0]#! (осталось #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! мес.)[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Охват')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]"
  },
  "te_pa_det_score_head": {
   "en": "Score",
@@ -64668,8 +64668,8 @@
   "ru": "Нас считают ответственными за нападение организации на мирных жителей, на которое мы не ответили."
  },
  "te_pa_org_pl_page": {
-  "en": "Pledged: [ScriptContainer.GetCustom('te_pa_od_law_rpl')] in force within #v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! months",
-  "ru": "Обязательство: закон [ScriptContainer.GetCustom('te_pa_od_law_rpl')] вступит в силу в течение мес.: #v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#!"
+  "en": "Pledged: [ScriptContainer.GetCustom('te_pa_od_law_rpl')] in force by #v [ScriptContainer.GetCustom('te_pa_r_opl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_opl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! months left)",
+  "ru": "Обязательство: закон [ScriptContainer.GetCustom('te_pa_od_law_rpl')] вступит в силу к сроку: #v [ScriptContainer.GetCustom('te_pa_r_opl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_opl_due_y')|0]#! (осталось #v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! мес.)"
  },
  "te_pa_org_pl_page_tt": {
   "en": "#b The government's pledge#!\\nThe government has pledged that this law will be in force by the deadline. Nothing enacts it: the law must be passed as any other. If the government keeps the pledge, the organization's Favor rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_kept_fv')|0]#!. If the government breaks it, the organization's Favor falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_broke_fv')|0]#! and its Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_broke_griev')|0]#!.",
@@ -70328,24 +70328,24 @@
   "ru": "#b Петиция#!\\nКомпания обратилась к правительству с петицией и ждёт ответа. Окно петиции под обзором сообщает, чего она просит, а на вкладке самого игрока кнопки в нём отвечают на неё."
  },
  "te_pa_row_pledge_law": {
-  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] in force within #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months",
-  "ru": "Обязательство правительства: закон «[ScriptContainer.GetCustom('te_pa_row_pl_law')]» вступит в силу в течение #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! мес."
+  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] in force by #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "ru": "Обязательство правительства: закон «[ScriptContainer.GetCustom('te_pa_row_pl_law')]» вступит в силу к сроку: #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (осталось #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! мес.)"
  },
  "te_pa_row_pledge_law_begun": {
   "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] is being enacted, and the firm speeds it at no cost",
   "ru": "Обязательство правительства: закон «[ScriptContainer.GetCustom('te_pa_row_pl_law')]» принимается, и компания ускоряет его бесплатно"
  },
  "te_pa_row_pledge_lower": {
-  "en": "The government's pledge: the import tariff on [ScriptContainer.GetCustom('te_pa_row_pl_good')] no higher than [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] for #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! more months",
-  "ru": "Обязательство правительства: ввозная пошлина на [ScriptContainer.GetCustom('te_pa_row_pl_good')] не выше уровня «[ScriptContainer.GetCustom('te_pa_row_pl_level_name')]» ещё #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! мес."
+  "en": "The government's pledge: the import tariff on [ScriptContainer.GetCustom('te_pa_row_pl_good')] no higher than [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] until #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "ru": "Обязательство правительства: ввозная пошлина на [ScriptContainer.GetCustom('te_pa_row_pl_good')] не выше уровня «[ScriptContainer.GetCustom('te_pa_row_pl_level_name')]» до срока: #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (осталось #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! мес.)"
  },
  "te_pa_row_pledge_none": {
   "en": "No pledge from the government",
   "ru": "Обязательств правительства нет"
  },
  "te_pa_row_pledge_raise": {
-  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] on imports of [ScriptContainer.GetCustom('te_pa_row_pl_good')] for #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! more months",
-  "ru": "Обязательство правительства: уровень «[ScriptContainer.GetCustom('te_pa_row_pl_level_name')]» для ввоза: [ScriptContainer.GetCustom('te_pa_row_pl_good')], ещё #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! мес."
+  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] on imports of [ScriptContainer.GetCustom('te_pa_row_pl_good')] until #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "ru": "Обязательство правительства: уровень «[ScriptContainer.GetCustom('te_pa_row_pl_level_name')]» для ввоза: [ScriptContainer.GetCustom('te_pa_row_pl_good')], до срока: #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (осталось #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! мес.)"
  },
  "te_pa_row_pledge_tt": {
   "en": "#b A [Concept('concept_te_pa_pledge','Pledge')]#!\\nThe government took up this firm's [Concept('concept_te_pa_petition','petition')]. A pledged law must be being enacted or in force by the deadline, and while it is enacted the firm speeds it once a year at no cost. A pledged tariff must stay where it was set for five years. A pledge broken counts as a refusal: the firm's [Concept('concept_te_pa_grievance','Grievance')] rises by #v 1#! and it loses #v [ScriptContainer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! [Concept('concept_te_pa_connections','Connections')].",
@@ -79602,5 +79602,29 @@
  "youth_mental_health_funding_modifier": {
   "en": "Youth Mental Health Funding",
   "ru": "Финансирование психического здоровья молодёжи"
+ },
+ "te_pa_pje_due_line_1": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!"
+ },
+ "te_pa_pje_due_line_2": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!"
+ },
+ "te_pa_pje_due_line_3": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!"
+ },
+ "te_pa_pje_due_line_4": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!"
+ },
+ "te_pa_pje_due_line_5": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!"
+ },
+ "te_pa_pje_due_line_6": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!"
  }
 }
