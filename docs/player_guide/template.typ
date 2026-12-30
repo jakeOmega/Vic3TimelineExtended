@@ -124,7 +124,12 @@
     stroke: (x, y) => if y == 0 { (bottom: 0.8pt + accent) } else { (bottom: 0.3pt + rule-colour) },
     fill: (x, y) => if y == 0 { tint },
   )
-  show table: set text(size: 9.5pt)
+  // Column widths come from column_widths() in scripts/build_player_guide.py,
+  // which reckons with this font size, the inset above and the page's margins,
+  // and gives every column room for its longest word: no hyphens needed.
+  show table: set text(size: 9.5pt, hyphenate: false)
+  // A row stays whole: one that doesn't fit moves to the next page.
+  set table.cell(breakable: false)
   show table: set par(justify: false, spacing: 0.7em)
   // Pandoc centres each table; keep the cells themselves left-aligned.
   show table: set align(left)

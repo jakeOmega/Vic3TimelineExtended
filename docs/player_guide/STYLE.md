@@ -121,12 +121,25 @@ render on GitHub. Stick to this subset:
   dropped. To another chapter: `[text](04-banking.md)` for the chapter, or
   `[text](04-banking.md#the-policy-rate)` for a section. The build turns these
   into links inside the PDF. The lint checks that targets exist.
+  Link only to player guide pages, never to a design document or another file
+  written for modders; if a player needs what it says, say it here. The few web
+  pages a guide may link to are `ALLOWED_SITES` in the lint. The guides of the
+  1946 and 2026 starts (`companions/*/docs/player_guide.md`) follow both this rule
+  and the paragraph limit.
 - **Tables** for data that has rows and columns: buttons and what they do, tiers
   and thresholds, rules and defaults. Not for prose chopped into cells. A table
   that only lists content (every wonder with its state, every unit or ship) goes
   in [Appendix: reference lists](20-appendix-reference-lists.md), with a sentence
   or two and a link in the chapter. Keep a table in the chapter when it is short
   or explains a mechanic or a choice.
+  The build sets the column widths, giving each column room for its longest word
+  and the rest of the page to wherever it shortens the table. A cell that runs to
+  a paragraph makes its row tall and leaves the others blank: move the detail to
+  the text around the table.
+- **Paragraphs** of 120 words or fewer. The lint stops at 150, about ten lines of
+  the PDF, for a paragraph, a list item or a table cell. Split where the subject
+  changes; when a paragraph lists many like things, a list or table may serve
+  better than two paragraphs.
 - **Lists** for real lists. Write each item as a sentence or a plain phrase. No
   bold lead-ins (`- **Term**: description`); if every item needs a label, it is a
   table.
@@ -154,7 +167,8 @@ python3 scripts/analysis/check_player_guide_style.py --stats    # word counts
 ```
 
 It flags the vocabulary and patterns above, script keys and file paths, broken
-links, duplicate headings and heading-structure problems. When a flagged word is
+links, links that leave the player guides, overlong paragraphs, duplicate
+headings and heading-structure problems. When a flagged word is
 used literally (a *key* on the keyboard, the *landscape* of a map), add
 `<!-- style: allow ai-vocab -->` at the **end** of that line. Don't use the
 suppression to keep a phrase the rule is right about. CI runs the lint with
