@@ -79,3 +79,9 @@ te_modern_start_sanctions_upkeep = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_influence_add = 100
 }
+
+# On Ukraine, times the number of treaties that send it money, for two years: it pays 25 influence for each
+te_modern_start_aid_upkeep = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 25
+}

@@ -119,8 +119,9 @@ what they do in the game's systems. No event puts words in their mouths.
 
 - **The economy grows too fast.** In our latest test game the world's output rose about 10% from April 2026 to April 2027, where 3 to
   6% is the aim. The United States, China and Germany make most of the difference: without them it was about 5%.
-- **Ukraine can't pay for its war.** It has loans but no aid from its partners, so the AI spends far more than it takes in. In our test
-  game it had closed all its Military Bases, its air defense, and about a third of its barracks by April 2027.
+- **Ukraine struggles to pay for its war.** Fifteen partners send it money by treaty, sized from real aid. That covers about a third of
+  what the AI was short of in our last test game, played before the treaties were added. Then, it had closed all its Military Bases,
+  its air defense, and about a third of its barracks by April 2027.
 - **Some goods are short**, above all rare earths and other tech metals, lead and sulfur, so their prices open high.
 - **China burns too little coal**, so its share of the world's emissions is too low, about a fifth instead of nearly a third.
 - **Natural gas isn't a good.** Gas plants burn coal in a cleaner way of their own.

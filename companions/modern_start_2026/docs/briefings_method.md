@@ -8,7 +8,7 @@ like the text around it there, so each point has a bullet and a pale yellow labe
 - **Who and when:** `te_modern_start_briefings_opening` sends it to players only, one day in, as a popup. It comes once, and its
   one option does nothing. The AI never gets it.
 - **Two parts.** The first paragraph is the real world, with figures of 2025. The list under "In the game" says only what this start
-  sets up, and says so where something in the first part has no counterpart (tariffs, export controls, allies' grants).
+  sets up, and says so where something in the first part has no counterpart (tariffs, export controls).
 - **Game rules:** a line about a system shows only while its rule is on.
 - **When the start changes, change the text:** warheads, treaties, embargoes, claims, election dates and opening interest rates are typed in.
   `test_modern_start_briefings.py` compares them with the files.

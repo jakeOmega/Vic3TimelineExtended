@@ -1,0 +1,34 @@
+tag,arms_2025,arms_2026,budget_2025,budget_2026,eu_share,years,sources,note
+AST,0.054,0.028,,,,2,kiel_release_32,
+AUS,,,,,2.51,2,wp_eu_budget,
+BEL,0.996,0.125,,,3.61,2,kiel_release_32;wp_eu_budget,
+BUL,,,,,0.54,2,wp_eu_budget,
+CAN,2.057,1.353,3.0,0.2,,2,kiel_release_32;kiel_brief_222,
+CRO,,,,,0.42,2,wp_eu_budget,
+CYP,,,,,0.16,2,wp_eu_budget,
+CZE,0.234,0.006,,,1.77,2,kiel_release_32;wp_eu_budget,Pays for none of the EU's loan of 2026
+DEN,2.507,0.905,,,2.09,2,kiel_release_32;wp_eu_budget,
+EST,,,,,0.24,2,wp_eu_budget,
+FIN,0.693,0.6,,,1.75,2,kiel_release_32;wp_eu_budget,
+FRA,2.195,0.265,,,18.55,2,kiel_release_32;wp_eu_budget,
+GBR,5.436,2.686,,,,2,kiel_release_32,"Without its G7 loan for arms, of 2.26 billion pounds"
+GER,9.086,6.016,,,23.6,2,kiel_release_32;wp_eu_budget,
+GRE,,,,,1.33,2,wp_eu_budget,
+HUN,,,,,1.2,2,wp_eu_budget,Pays for none of the EU's loan of 2026
+IRE,0.202,0.1,,,2.36,2,kiel_release_32;wp_eu_budget,
+ITA,0.323,0,,,12.77,2,kiel_release_32;wp_eu_budget,
+JAP,0,0.013,0,1.5,,2,kiel_release_32;kiel_brief_222,
+LAT,,,,,0.25,2,wp_eu_budget,
+LIT,0.224,0.077,,,0.39,2,kiel_release_32;wp_eu_budget,
+LUX,,,,,0.4,2,wp_eu_budget,
+MLT,,,,,0.1,2,wp_eu_budget,
+NET,2.534,1.51,,,4.61,2,kiel_release_32;wp_eu_budget,
+NOR,3.629,1.82,,,,2,kiel_release_32,
+POL,0.311,0.189,,,4.7,2,kiel_release_32;wp_eu_budget,
+POR,,,,,1.65,2,wp_eu_budget,
+ROM,,,,,1.87,2,wp_eu_budget,
+SLO,,,,,0.39,2,wp_eu_budget,
+SLV,,,,,0.74,2,wp_eu_budget,Pays for none of the EU's loan of 2026
+SPA,0.615,0.104,,,9.11,2,kiel_release_32;wp_eu_budget,
+SWE,3.712,1.336,,,2.88,2,kiel_release_32;wp_eu_budget,
+USA,0.483,0.347,10.7,6.4,,1,kiel_release_32;kiel_brief_222,Its part of the G7's loans was paid out by the end of 2026

@@ -37,7 +37,7 @@
  te_briefing.5.d:0 "Russia invaded in February 2022, and the war is close to its fifth year. It holds about 20% of our land, Crimea included. Millions of our people live abroad, and more than three million live in the regions Russia has occupied since the invasion. In December the government put forward a peace plan in twenty points, with guarantees from our allies and an army of 800,000. It leaves the question of the land open. Allies' money paid for a large part of the budget in 2025.\n\n#header In the game#!"
  te_briefing.5.d_war:0 "\n• #yellow War:#! our army goes to the front in the first days. We claim Crimea and the other regions that Russia holds."
  te_briefing.5.d_ties:0 "\n• #yellow Alliances:#! no country is bound by treaty to defend us."
- te_briefing.5.d_debt:0 "\n• #yellow Budget:#! the treasury opens in debt, and the allies' grants are not set up here. The army has to be paid for from our own taxes and loans."
+ te_briefing.5.d_debt:0 "\n• #yellow Budget:#! the treasury opens in debt. Fifteen partners send us money each week, by treaties they can end after two years, or one for the United States. It covers only part of what the war costs, and the rest has to come from our own taxes and loans."
  te_briefing.5.d_people:0 "\n• #yellow Demographics:#! this tab of the Population panel counts who is left to work, to serve and to raise children. The UN counts about one child for each woman."
  te_briefing.5.a:0 "Read me the news from the front first."
  te_briefing.6.t:0 "Permission to Borrow"
