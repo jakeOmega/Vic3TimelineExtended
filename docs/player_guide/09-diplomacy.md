@@ -882,12 +882,11 @@ relations are 20 or better and you owe it no obligation. You then owe it one.
 Dues go from each treasury every month, but not from a country in default. What
 they do depends on what the members chose:
 
-- **Poorer members:** dues go to those with less GDP per person than the members
-  have together, up to 2% of a member's GDP a year.
-- **Members under attack:** dues build up a fund of up to five years' worth, and
-  an attacked member draws 5% of its GDP a year while the money lasts. The fund is
-  shared out again if the members drop it.
-- **Strength:** dues are spent on the organization, and nobody gets them back.
+| Dues pay for | What happens to the money |
+|---|---|
+| Poorer members | It goes to those with less GDP per person than the members have together, up to 2% of a member's GDP a year |
+| Members under attack | It builds up a fund of up to five years of dues, and an attacked member draws 5% of its GDP a year while the money lasts. The fund is shared out again if the members drop it |
+| Strength | The organization spends it on itself, and nobody gets it back |
 
 ### Name and emblem
 
