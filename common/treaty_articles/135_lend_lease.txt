@@ -23,6 +23,7 @@ te_lend_lease = {
 		can_be_renegotiated
 		giftable
 		friendly
+		show_in_lens
 	}
 
 	maintenance_paid_by = source_country
