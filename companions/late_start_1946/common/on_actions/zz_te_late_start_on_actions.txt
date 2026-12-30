@@ -720,6 +720,7 @@ te_late_start_empires_and_spies = {
 			}
 			set_global_variable = te_late_start_expectations_checked
 			te_late_start_selfcheck_expectations = yes
+			te_late_start_check_rebellions_last = yes
 		}
 	}
 }

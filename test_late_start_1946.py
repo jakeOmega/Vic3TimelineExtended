@@ -1334,6 +1334,11 @@ class SystemsTest(unittest.TestCase):
             self.assertIn(state, lands[tag])
         self.assertIn("te_late_start_rebel_movements = yes", self.pulse)
         self.assertRegex(self.pulse, r"limit = \{ te_reb_on = yes \}\s+te_late_start_rebellions_begin = yes")
+        # the main mod sends a movement home after six calm months, and these start calm
+        self.assertEqual(["-24", "-24", "-12"], re.findall(r"ANGER = \d+ CALM = (-\d+)", self.effects))
+        main = (REPO / "common/scripted_effects/te_rebellion_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("var:te_reb_calm >= 6", main)
+        self.assertIn("te_late_start_check_rebellions_last = yes", self.pulse)
         states = {f"STATE_{s}" for held in lands.values() for s in held}
         told = set(re.findall(r"te_late_start_told_here = \{ STATE = (\w+)", self.effects))
         self.assertEqual(10, len(told))

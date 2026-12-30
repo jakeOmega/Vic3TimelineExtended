@@ -186,8 +186,11 @@ event of this start tells them, so in February `te_late_start_rebellions_begin` 
 | Lithuania, Soviet Union | Lithuanians | 35 | An estimated 30,000 armed people in the forests at the end of 1945 [18] |
 | Lesser Poland, Poland | Poles against their government | 25 | What was left of the Home Army, in what many historians call close to a civil war [19] |
 
-Ground Held is an estimate throughout. Each movement also gets activism (30%, 30% and 24%, wearing off by 3% a year), or its
-people would go home within six months: nothing in the first weeks makes them angry. The governments should beat them in one to three years.
+Ground Held is an estimate throughout. Each movement also gets activism (30%, 30% and 24%, wearing off by 3% a year). That alone
+didn't hold them: a new movement's activism climbs slowly, and in the test game of December 30, 2026 all three went home in July 1946,
+after six months under 40%. That count now starts at -24 for the two Soviet ones and -12 for Poland's (`te_reb_calm`), so low activism
+ends them after 30 and 18 months at the earliest. The army can beat them sooner, from about March 1947 in Poland and autumn 1947 in the
+Soviet Union.
 
 Left out as too small for a state to hold: Latvia and Estonia, Romania, the Križari in Yugoslavia and the maquis in Spain.
 

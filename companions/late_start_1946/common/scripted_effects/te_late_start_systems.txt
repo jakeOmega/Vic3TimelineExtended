@@ -449,8 +449,8 @@ te_late_start_told_here = {
 
 # Any scope, once, in February 1946, when the movements have their people
 te_late_start_rebellions_begin = {
-	te_late_start_rebellion_of = { TAG = RUS CULTURE = ukrainian STATE = STATE_EAST_GALICIA HELD = 35 ANGER = 30 }
-	te_late_start_rebellion_of = { TAG = RUS CULTURE = lithuanian STATE = STATE_LITHUANIA HELD = 35 ANGER = 30 }
+	te_late_start_rebellion_of = { TAG = RUS CULTURE = ukrainian STATE = STATE_EAST_GALICIA HELD = 35 ANGER = 30 CALM = -24 }
+	te_late_start_rebellion_of = { TAG = RUS CULTURE = lithuanian STATE = STATE_LITHUANIA HELD = 35 ANGER = 30 CALM = -24 }
 	# What was left of the Home Army, for Poland and not for a people within it
 	c:POL ?= {
 		random_political_movement = {
@@ -459,7 +459,7 @@ te_late_start_rebellions_begin = {
 				NOT = { has_variable = te_reb_seat }
 			}
 			save_scope_as = te_reb_mv
-			te_late_start_rebellion_here = { TAG = POL STATE = STATE_LESSER_POLAND HELD = 25 ANGER = 24 }
+			te_late_start_rebellion_here = { TAG = POL STATE = STATE_LESSER_POLAND HELD = 25 ANGER = 24 CALM = -12 }
 		}
 	}
 	if = {
@@ -473,6 +473,23 @@ te_late_start_rebellions_begin = {
 	}
 }
 
+# Any scope, in October 1946: they are still being fought
+te_late_start_check_rebellions_last = {
+	if = {
+		limit = {
+			te_reb_on = yes
+			s:STATE_EAST_GALICIA.region_state:RUS ?= { has_variable = te_reb_held }
+			s:STATE_LITHUANIA.region_state:RUS ?= { has_variable = te_reb_held }
+			s:STATE_LESSER_POLAND.region_state:POL ?= { has_variable = te_reb_held }
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_rebellions_last"
+	}
+	else_if = {
+		limit = { te_reb_on = yes }
+		debug_log = "TE_SELF_CHECK BROKEN late_start_rebellions_last (Eastern Galicia, Lithuania and Lesser Poland should still be in rebellion: the TE_REB why= lines say how one ended. 2 is six months of low activism, which te_reb_calm in te_late_start_rebellion_here should put off; 3 is a movement that is gone)"
+	}
+}
+
 te_late_start_rebellion_of = {
 	c:$TAG$ ?= {
 		random_political_movement = {
@@ -482,19 +499,22 @@ te_late_start_rebellion_of = {
 				NOT = { has_variable = te_reb_seat }
 			}
 			save_scope_as = te_reb_mv
-			te_late_start_rebellion_here = { TAG = $TAG$ STATE = $STATE$ HELD = $HELD$ ANGER = $ANGER$ }
+			te_late_start_rebellion_here = { TAG = $TAG$ STATE = $STATE$ HELD = $HELD$ ANGER = $ANGER$ CALM = $CALM$ }
 		}
 	}
 }
 
 # Political movement scope, saved as te_reb_mv: it holds the ground already. ANGER is its activism on top of what the game finds
-# for it, in hundredths. It wears off by 3 a year, as what the main mod's own events do to a movement
+# for it, in hundredths. It wears off by 3 a year, as what the main mod's own events do to a movement. A new movement's
+# activism climbs only about 4 points a month, and six months under 40% send its people home: all three rebellions ended that
+# way in July in the test game. CALM is where that count starts, so -24 gives them 24 months more
 te_late_start_rebellion_here = {
 	s:$STATE$.region_state:$TAG$ ?= {
 		if = {
 			limit = { NOT = { has_variable = te_reb_in } }
 			te_reb_start = { HELD = $HELD$ }
 			set_variable = { name = te_reb_act_event value = $ANGER$ }
+			set_variable = { name = te_reb_calm value = $CALM$ }
 			te_reb_stir = yes
 		}
 	}
