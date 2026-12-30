@@ -590,3 +590,5 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Malaya** (a game to 1954 shows half of it). `TE_LATE_START Malaya` lines: expect the hold between 25 and 45 in 1950 to 1952 and rising after. If it
   is near 5 or above 80 by 1953, change `te_asia46_malaya_change`. As Britain, `event te_asia46.56`, second option, founds the country at once: does it
   have the Tunku, a flag and an army?
+- **The merger of the zones, told** (May 1949). As the British or the French Zone: do you go on as West Germany, with the event The Zones Become West Germany, instead of
+  losing the game (`te_ls_told.txt`)? As the United States, `event te_late_start.6` in the console brings the question at once.

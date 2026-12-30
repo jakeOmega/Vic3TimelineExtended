@@ -23,6 +23,54 @@
   "en": "Austria Under Germany Again",
   "ja": "再びドイツの下のオーストリア"
  },
+ "te_ls_germany.10.a": {
+  "en": "Bring the troops home, and hope that it holds.",
+  "ja": "部隊を帰国させ、これが続くことを祈ろう。"
+ },
+ "te_ls_germany.10.d": {
+  "en": "The Americans offered Moscow one Germany that joins neither side, and Moscow took it. Our zone has gone into the new country with the other three. Our troops are to come home, and nobody will be left on the Rhine if this goes wrong. Germany has promised to keep out of every alliance and to have only a small army.",
+  "ja": "アメリカが、どちらの側にも付かない一つのドイツをモスクワに提案し、モスクワは受け入れました。我々の占領地区も、ほかの三つとともに新しい国に加わりました。我が軍は帰国することになり、もしこれが失敗すれば、ライン川には誰も残っていません。ドイツは、どの同盟にも加わらず、小規模な軍しか持たないと約束しました。"
+ },
+ "te_ls_germany.10.d_treaty": {
+  "en": "Moscow offered the Americans one Germany that joins neither side, and Washington took it. We were told the night before. Our guarantee of West Germany has ended, and so has our right to keep troops there. They are to come home. Germany may have an army of its own again, and has no allies who could tell it what to do with it.",
+  "ja": "モスクワが、どちらの側にも付かない一つのドイツをアメリカに提案し、ワシントンは受け入れました。我々が知らされたのは前の晩です。西ドイツに対する我々の保障は終わり、そこに軍を置く権利もなくなりました。部隊は帰国します。ドイツは再び自前の軍を持つことができ、それをどう使うべきか言ってやれる同盟国もいません。"
+ },
+ "te_ls_germany.10.f": {
+  "en": "Movement order, all units in Germany.\\nBarracks will be handed over clean. Stoves stay. Bedsteads stay. Pianos stay, unless a receipt can be shown.\\nHouseholds may take what they brought, and one goose-feather quilt.\\nWives acquired in Germany travel with their husbands. Dogs acquired in Germany do not travel.\\nCorrection to the above: dogs may travel with the band.\\nThe band has asked for a second wagon.",
+  "ja": "移動命令。在ドイツ全部隊宛。\\n兵舎は清掃のうえ引き渡すこと。ストーブは残す。寝台は残す。ピアノは、領収書を提示できる場合を除き、残す。\\n各世帯は、持ち込んだ物と羽毛布団一枚を持ち帰ってよい。\\nドイツで得た妻は夫に同行する。ドイツで得た犬は同行しない。\\n上記の訂正。犬は軍楽隊と同行してよい。\\n軍楽隊より、貨車をもう一両との要望あり。"
+ },
+ "te_ls_germany.10.t": {
+  "en": "A Germany With No Allies",
+  "ja": "同盟国のないドイツ"
+ },
+ "te_ls_germany.11.a": {
+  "en": "A fair price. Bring the divisions home.",
+  "ja": "妥当な値段だ。師団を帰国させよ。"
+ },
+ "te_ls_germany.11.b": {
+  "en": "Good. Start bringing our people home.",
+  "ja": "よし。皆を帰国させ始めよう。"
+ },
+ "te_ls_germany.11.d_RUS": {
+  "en": "Washington has taken our offer. The two German states are one country, which has promised to join no alliance. We lose East Germany and what it sent us. The Americans lose West Germany, their bases there and twelve German divisions that they were counting on. Our German comrades were told this morning, and some of them have asked for tickets to Moscow.",
+  "ja": "ワシントンが我々の提案を受け入れました。二つのドイツ国家は一つの国となり、どの同盟にも加わらないと約束しました。我々は東ドイツと、そこから送られてきた物を失います。アメリカは西ドイツと、そこにある基地と、当てにしていたドイツの12個師団を失います。ドイツの同志たちには今朝伝えられ、何人かがモスクワ行きの切符を求めてきました。"
+ },
+ "te_ls_germany.11.d_USA": {
+  "en": "Moscow has taken our offer. The four zones are one country, with one government and a promise to join no alliance. The Soviets give up their zone, and we give up ours. Our troops come home. Some of the generals say that we have left the middle of Europe empty, and the newspapers say that nobody has given up so much since the war without being beaten.",
+  "ja": "モスクワが我々の提案を受け入れました。四つの占領地区は一つの国となり、一つの政府を持ち、どの同盟にも加わらないと約束しました。ソ連は自らの占領地区を手放し、我々も手放します。我が軍は帰国します。ヨーロッパの真ん中を空にしてしまったと言う将軍もいます。新聞は、戦後これほど多くを、負けもせずに手放した国はないと書いています。"
+ },
+ "te_ls_germany.11.f_RUS": {
+  "en": "The staff at Karlshorst had until the end of the month. The furniture had numbers on it, and most of the numbers were in the book. The piano wasn't. A major remembered that it had come from a villa in Potsdam, and a clerk was sent to find the owner. She had two rooms on a third floor, and there was no getting a piano up those stairs. She came down and played it on the truck for ten minutes. Then they drove it to the school on the corner.",
+  "ja": "カールスホルストの司令部に与えられた期限は月末だった。家具には番号が付いていて、番号の大半は台帳に載っていた。ピアノの番号は載っていなかった。ある少佐が、ポツダムの屋敷から持ってきたものだと思い出し、書記が持ち主を探しに出された。彼女は四階の二部屋に住んでいて、あの階段でピアノを上げるのは無理だった。彼女は下りてきて、トラックの上で10分ほど弾いた。それからピアノは角の学校へ運ばれた。"
+ },
+ "te_ls_germany.11.f_USA": {
+  "en": "\\\"The colonel read it out at breakfast, and nobody cheered, because we thought there would be a second page. A fellow in my company married a girl from Fulda in March, and he has just finished papering the kitchen. The mess sergeant wants to know who gets the eggs. He has ordered them through August. We are to hand in our blankets and count our spoons. I have one more spoon than I was given, and I don't know who to tell.\\\"",
+  "ja": "「大佐が朝食の席で読み上げたけど、誰も歓声を上げなかった。二枚目があると思ったからだ。うちの中隊に、3月にフルダの娘と結婚して、台所の壁紙を貼り終えたばかりのやつがいる。炊事軍曹は、卵は誰のものになるのか知りたがっている。8月分まで注文してあるんだ。毛布を返して、スプーンを数えろという話だ。支給されたより一本多いんだが、誰に言えばいいのか分からない」"
+ },
+ "te_ls_germany.11.t": {
+  "en": "The Answer About Germany",
+  "ja": "ドイツについての返答"
+ },
  "te_ls_germany.2.a": {
   "en": "Austria can have its independence back.",
   "ja": "オーストリアに独立を返す。"
@@ -46,6 +94,114 @@
  "te_ls_germany.2.t": {
   "en": "The Allies Want Austria Freed",
   "ja": "連合国、オーストリア解放を要求"
+ },
+ "te_ls_germany.5.a": {
+  "en": "We'll govern what we have been given.",
+  "ja": "与えられた分を治めていこう。"
+ },
+ "te_ls_germany.5.d": {
+  "en": "The Americans, the British and the French have joined their zones, and Germans have a government of their own again. It sits in Bonn. The country is called West Germany, because the Soviets have kept the east. An Occupation Statute comes with it. The three powers still decide about our army, our alliances and our atomic research, and their troops stay.",
+  "ja": "アメリカ、イギリス、フランスがそれぞれの占領地区を統合し、ドイツ人は再び自分たちの政府を持つことになりました。政府はボンに置かれます。東はソ連が手放さないため、国名は西ドイツです。これには占領条例が付いてきます。我が国の軍、同盟、原子力研究については今も三か国が決定し、その軍隊も残ります。"
+ },
+ "te_ls_germany.5.d_some": {
+  "en": "The Americans have joined their zone to what their allies still governed in the west, and Germans have a government of their own again. It sits in Bonn, and the country is called West Germany. An Occupation Statute comes with it. The western powers still decide about our army, our alliances and our atomic research, and their troops stay.",
+  "ja": "アメリカが自らの占領地区を、西側で同盟国がなお治めていた土地と統合し、ドイツ人は再び自分たちの政府を持つことになりました。政府はボンに置かれ、国名は西ドイツです。これには占領条例が付いてきます。我が国の軍、同盟、原子力研究については今も西側諸国が決定し、その軍隊も残ります。"
+ },
+ "te_ls_germany.5.f": {
+  "en": "The ceremony was held in the zoological museum in Bonn, because no other large hall in town had a whole roof. Most of the animals had been carried upstairs. The giraffe wouldn't go through the door, so the caretaker had hung a curtain in front of it. The delegates sat on borrowed chairs and a quartet played. During the second speech a draft moved the curtain, and a row of gentlemen from Hamburg looked at four legs. Afterward the caretaker asked when he could have his hall back. Nobody in the new government could tell him.",
+  "ja": "式典はボンの動物学博物館で行われた。町の大広間のうち、屋根が無事なのはここだけだったからだ。動物の大半は上の階へ運ばれていた。キリンは扉を通らなかったので、管理人がその前にカーテンを吊るしておいた。代議員たちは借り物の椅子に座り、四重奏団が演奏した。二人目の演説の最中、すきま風がカーテンを揺らし、ハンブルクから来た紳士の一列が四本の脚を眺めることになった。終わってから管理人は、広間はいつ返してもらえるのかと尋ねた。新政府には答えられる者がいなかった。"
+ },
+ "te_ls_germany.5.t": {
+  "en": "The Zones Become West Germany",
+  "ja": "占領地区が西ドイツになる"
+ },
+ "te_ls_germany.6.a": {
+  "en": "Then we'll have a country of our own as well.",
+  "ja": "ならば、こちらも自分の国を持つまでだ。"
+ },
+ "te_ls_germany.6.d": {
+  "en": "The western zones have become one country, West Germany, with a government in Bonn that says it speaks for every German. The Soviet Zone is called East Germany from now on. We still answer to Moscow, and the Soviet troops stay. The line between the zones, which people cross every day for work and for potatoes, now has a country on each side of it.",
+  "ja": "西側の占領地区が一つの国、西ドイツになりました。ボンの政府は、全ドイツ人を代表すると称しています。ソ連占領地区は今後、東ドイツと呼ばれます。我々は引き続きモスクワに従い、ソ連軍も残ります。人々が仕事やじゃがいものために毎日越えている地区の境界線は、今や両側に一つずつ国を持つことになりました。"
+ },
+ "te_ls_germany.6.d_alone": {
+  "en": "The western zones have become one country, West Germany, with a government in Bonn that says it speaks for every German. We are called East Germany from now on. The line between the zones, which people cross every day for work and for potatoes, now has a country on each side of it.",
+  "ja": "西側の占領地区が一つの国、西ドイツになりました。ボンの政府は、全ドイツ人を代表すると称しています。我々は今後、東ドイツと呼ばれます。人々が仕事やじゃがいものために毎日越えている地区の境界線は、今や両側に一つずつ国を持つことになりました。"
+ },
+ "te_ls_germany.6.f": {
+  "en": "Marienborn station. Notice to all staff.\\n1. The board on platform 2 is to read East Germany. The painter comes on Thursday.\\n2. Until then the old board is to be turned to the wall.\\n3. Passengers who ask which country they are in are to be sent to the stationmaster.\\n4. The 6:14 to Helmstedt runs as before.\\n5. Staff who live in Helmstedt will be told what to do. They are to go on coming to work.\\n6. Pigeons are not covered by the new rules. This has now been asked twice.",
+  "ja": "マリエンボルン駅。職員各位へのお知らせ。\\n1. 2番ホームの表示板は「東ドイツ」とする。塗装工は木曜に来る。\\n2. それまで古い表示板は壁側に向けておくこと。\\n3. ここはどこの国かと尋ねる旅客は、駅長のもとへ案内すること。\\n4. 6時14分発ヘルムシュテット行きは従来どおり運行する。\\n5. ヘルムシュテット在住の職員には追って指示する。それまで通常どおり出勤すること。\\n6. 鳩は新しい規則の対象外である。この質問はすでに二度受けた。"
+ },
+ "te_ls_germany.6.t": {
+  "en": "A German State Without Us",
+  "ja": "我々抜きのドイツ国家"
+ },
+ "te_ls_germany.7.a": {
+  "en": "They can govern themselves. Our troops stay on the Rhine.",
+  "ja": "自分たちで治めればよい。我が軍はライン川に残る。"
+ },
+ "te_ls_germany.7.d_FRA": {
+  "en": "West Germany has been founded, and our zone is part of it. Since the war we have governed Mainz and Freiburg, and we had asked for a Germany of loose states with no center. It has a government in Bonn instead. Our troops stay, and we have promised with our allies to defend the new country's independence.",
+  "ja": "西ドイツが建国され、我々の占領地区もその一部となりました。戦後ずっと、我々はマインツとフライブルクを治めてきました。求めていたのは、中央を持たない緩やかな諸州のドイツです。ところが、ボンに政府ができました。我が軍は残り、我々は同盟国とともに、新しい国の独立を守ると約束しました。"
+ },
+ "te_ls_germany.7.d_GBR": {
+  "en": "West Germany has been founded, and our zone is part of it. Since the war we have governed Hamburg, Hanover and the Ruhr, and bought wheat for them with dollars that we had borrowed. Germans will do the governing now. Our troops stay, and we have promised with our allies to defend the new country's independence.",
+  "ja": "西ドイツが建国され、我々の占領地区もその一部となりました。戦後ずっと、我々はハンブルク、ハノーファー、ルールを治め、借りたドルで現地のために小麦を買ってきました。これからはドイツ人が自ら治めます。我が軍は残り、我々は同盟国とともに、新しい国の独立を守ると約束しました。"
+ },
+ "te_ls_germany.7.f": {
+  "en": "\\\"I was the law in a town of nine thousand people. I was twenty-six. I signed for the coal and the schoolbooks and for who could keep a hunting gun, and once for a wedding, because the bride's father thought he had better ask. Now there's a mayor, and he has a stamp of his own. He asked me to stay for coffee while he used it. I have handed over thirty-one keys. We never found out what four of them were for, and I told him so. I'm to keep the bicycle.\\\"",
+  "ja": "「人口九千の町で、私が法律だった。二十六歳だった。石炭にも教科書にも署名したし、猟銃を持っていてよい者も決めた。一度は結婚式にも署名した。花嫁の父親が、一応聞いておいたほうがいいと思ったのだ。今は町長がいて、自分の判子を持っている。判子を押す間、コーヒーでもどうぞと引き止められた。鍵は三十一本引き渡した。そのうち四本は、何の鍵なのか最後まで分からず、町長にもそう伝えた。自転車はもらってよいそうだ」"
+ },
+ "te_ls_germany.7.t": {
+  "en": "Our Zone Joins West Germany",
+  "ja": "我々の占領地区が西ドイツに加わる"
+ },
+ "te_ls_germany.8.a": {
+  "en": "They have split the country. Say so in every newspaper.",
+  "ja": "国を裂いたのは彼らだ。全紙に書かせよ。"
+ },
+ "te_ls_germany.8.b": {
+  "en": "We asked. Put up the signs.",
+  "ja": "尋ねはした。標識を立てよう。"
+ },
+ "te_ls_germany.8.d_RUS": {
+  "en": "The Americans have joined the western zones into one country and called it West Germany. In 1945 the four of us agreed to decide about Germany together, and nobody asked us about this. The new government sits in Bonn under an occupation statute, with western troops around it. The Americans, the British and the French guarantee its independence.",
+  "ja": "アメリカが西側の占領地区を一つの国にまとめ、西ドイツと名付けました。1945年、我々四か国はドイツについて共同で決めると合意しました。それなのに、この件では誰も我々に相談していません。新政府は占領条例の下でボンに置かれ、西側の軍隊に囲まれています。その独立はアメリカ、イギリス、フランスが保障します。"
+ },
+ "te_ls_germany.8.d_USA": {
+  "en": "Moscow has turned down our offer of one Germany outside every alliance. The western zones have become West Germany instead, as the British and the French had wanted from the start. The Soviets keep their zone, which is now called East Germany. We and our allies guarantee the new country's independence, and our troops stay in it.",
+  "ja": "どの同盟にも属さない一つのドイツという我々の提案を、モスクワは拒否しました。代わりに西側の占領地区が西ドイツとなりました。イギリスとフランスが初めから望んでいた形です。ソ連は自らの占領地区を保持し、そこは東ドイツと呼ばれるようになりました。我々と同盟国は新しい国の独立を保障し、我が軍もそこに残ります。"
+ },
+ "te_ls_germany.8.f_RUS": {
+  "en": "Report from Bonn. The new government has been given a teachers' college to sit in. There is a gymnasium, with the ropes still up, and the delegates hang their coats on them. I asked to see the seats for foreign observers. There were three rows, with cards on the chairs, and no card for us. A young man told me that he had understood we would not be coming. I said that I was here. He went away for some time and brought me a chair from the canteen.",
+  "ja": "ボンからの報告。新政府の庁舎には教員養成学校があてがわれた。体育館には綱がまだ下がっており、代議員たちはそこに外套を掛けている。外国人オブザーバーの席を見せるよう求めた。三列あり、椅子には名札が置かれていたが、我々の名札はなかった。若い男が、おいでにならないと伺っていました、と言った。私はここにいる、と答えた。男はしばらく姿を消し、食堂から椅子を一脚持ってきた。"
+ },
+ "te_ls_germany.8.f_USA": {
+  "en": "\\\"Did they give a reason?\\\"\\n\\\"They gave eleven pages.\\\"\\n\\\"Is there a reason in them?\\\"\\nThe man from the Soviet desk thought that there might be one on page seven. It said that we had made the offer for the newspapers.\\n\\\"Did we?\\\"\\n\\\"Some of us did.\\\"\\nThere was also a cable from Frankfurt. The signs for the autobahn had been painted in March, with the new country's name on them, and were in a shed. The general wanted to know if he could put them up now.",
+  "ja": "「理由は言ってきたのか？」\\n「11ページ言ってきました」\\n「その中に理由はあるのか？」\\nソ連担当の男は、7ページ目に一つあるかもしれないと考えていた。そこには、我々の提案は新聞向けだったと書いてあった。\\n「そうだったのか？」\\n「一部の者は」\\nフランクフルトからも電報が来ていた。アウトバーンの標識は、新しい国の名前を入れて3月に塗り終わり、小屋にしまってあった。将軍は、もう立ててもよいかと尋ねていた。"
+ },
+ "te_ls_germany.8.t": {
+  "en": "Two Germanys",
+  "ja": "二つのドイツ"
+ },
+ "te_ls_germany.9.a": {
+  "en": "One country. Take down the barriers and run the trains.",
+  "ja": "一つの国だ。遮断機を外し、列車を走らせよう。"
+ },
+ "te_ls_germany.9.d": {
+  "en": "The Americans and the Soviets have agreed to end the occupation. There are no zones any more, only Germany, with one government and a small army. We have had to promise to stay out of every alliance. The foreign troops are packing. In the east, the people who ran the Soviet Zone are asking what will become of them.",
+  "ja": "アメリカとソ連が占領の終結に合意しました。もはや占領地区はなく、一つの政府と小規模な軍を持つドイツがあるだけです。どの同盟にも加わらないと約束しなければなりませんでした。外国の軍隊は荷造りをしています。東では、ソ連占領地区を運営してきた人々が、自分たちはどうなるのかと尋ねています。"
+ },
+ "te_ls_germany.9.d_states": {
+  "en": "Washington and Moscow have agreed on Germany, and we read of it in the newspapers. The two German states are one country again. The price is that we join neither side. The Occupation Statute is over, the foreign troops are packing, and we may have an army. In the east, the people who were in office are asking what will become of them.",
+  "ja": "ワシントンとモスクワがドイツについて合意し、我々はそれを新聞で知りました。二つのドイツ国家は再び一つの国です。その代償として、我が国はどちらの側にも付きません。占領条例は終わり、外国の軍隊は荷造りをしており、我が国は軍を持つことができます。東では、政権に就いていた人々が、自分たちはどうなるのかと尋ねています。"
+ },
+ "te_ls_germany.9.f": {
+  "en": "On the first train through from Magdeburg nobody came to ask for papers.\\n\\\"They'll come at Marienborn.\\\"\\nThey didn't come at Marienborn.\\n\\\"At Helmstedt, then.\\\"\\nA woman had hers ready in her glove, with the stamp facing up. At Helmstedt a man got in with a crate of cherries and asked if the seat was free. A boy wanted to know what a zone was. His grandfather began to explain it, got as far as the Americans, and gave him a sandwich. The woman kept the paper in her glove until Hanover.",
+  "ja": "マクデブルクからの最初の直通列車では、誰も書類を調べに来なかった。\\n「マリエンボルンで来るさ」\\nマリエンボルンでも来なかった。\\n「じゃあヘルムシュテットだ」\\nある女性は、判の面を上にして、書類を手袋の中に用意していた。ヘルムシュテットで、さくらんぼの木箱を抱えた男が乗ってきて、この席は空いているかと聞いた。男の子が、占領地区って何、と知りたがった。祖父は説明を始め、アメリカ人のところまで来て、サンドイッチを渡した。女性はハノーファーまで、書類を手袋に入れたままだった。"
+ },
+ "te_ls_germany.9.t": {
+  "en": "One Germany Again",
+  "ja": "再び一つのドイツ"
  },
  "te_ls_let_austria_go": {
   "en": "Austria Given Up",
@@ -79,9 +235,105 @@
   "en": "Austria becomes our [concept_protectorate], with all the Austrian land we hold.",
   "ja": "オーストリアは、我が国が保有するすべてのオーストリアの土地を持つ、我が国の[concept_protectorate]になります。"
  },
+ "te_ls_tt_bonn_laws": {
+  "en": "Two of our laws are new: [GetLawType('law_parliamentary_republic').GetName] and [GetLawType('law_universal_suffrage').GetName].",
+  "ja": "我が国の法律のうち二つが新しくなりました：[GetLawType('law_parliamentary_republic').GetName]と[GetLawType('law_universal_suffrage').GetName]。"
+ },
+ "te_ls_tt_bonn_ruler": {
+  "en": "Konrad Adenauer leads the government.",
+  "ja": "コンラート・アデナウアーが政府を率います。"
+ },
+ "te_ls_tt_east_is_ours": {
+  "en": "The Soviet Zone is now called East Germany and stays our subject.",
+  "ja": "ソ連占領地区は東ドイツと呼ばれるようになり、引き続き我が国の従属国です。"
+ },
+ "te_ls_tt_east_is_theirs": {
+  "en": "The Soviet Zone is now called East Germany.",
+  "ja": "ソ連占領地区は東ドイツと呼ばれるようになりました。"
+ },
+ "te_ls_tt_east_named": {
+  "en": "Our country is now called East Germany.",
+  "ja": "我が国の名は東ドイツになりました。"
+ },
+ "te_ls_tt_east_relations": {
+  "en": "Our relations with West Germany fall by 60.",
+  "ja": "西ドイツとの関係が60低下します。"
+ },
  "te_ls_tt_free_austria": {
   "en": "We demand that [SCOPE.sCountry('te_ls_germany').GetName] give up its Austrian land. It answers within the month. A refusal costs it #b 30#! [concept_infamy].",
   "ja": "[SCOPE.sCountry('te_ls_germany').GetName]にオーストリアの土地を手放すよう要求します。相手は1か月以内に回答します。拒否すれば、相手は[concept_infamy]が#b 30#!増加します。"
+ },
+ "te_ls_tt_no_subject": {
+  "en": "We are an independent country, and no longer anyone's subject.",
+  "ja": "我が国は独立国であり、もはやどの国の従属国でもありません。"
+ },
+ "te_ls_tt_one_country": {
+  "en": "The parts of Germany that were governed apart are one independent country.",
+  "ja": "別々に治められていたドイツの各地は、一つの独立国になりました。"
+ },
+ "te_ls_tt_one_founded": {
+  "en": "Germany is one independent country and belongs to no bloc.",
+  "ja": "ドイツは一つの独立国であり、どの勢力ブロックにも属しません。"
+ },
+ "te_ls_tt_our_treaties_over": {
+  "en": "Our guarantee of West Germany and our right to station troops there have ended.",
+  "ja": "西ドイツに対する我が国の保障と、同地に軍を駐留させる権利は終わりました。"
+ },
+ "te_ls_tt_rus_cooler": {
+  "en": "Our relations with the Soviet Union fall by 20.",
+  "ja": "ソビエト連邦との関係が20低下します。"
+ },
+ "te_ls_tt_rus_loses_east": {
+  "en": "East Germany is no longer our subject.",
+  "ja": "東ドイツはもはや我が国の従属国ではありません。"
+ },
+ "te_ls_tt_rus_warmer": {
+  "en": "Our relations with the Soviet Union rise by 40.",
+  "ja": "ソビエト連邦との関係が40上昇します。"
+ },
+ "te_ls_tt_statute_over": {
+  "en": "The Occupation Statute is over.",
+  "ja": "占領条例は終わりました。"
+ },
+ "te_ls_tt_statute_until": {
+  "en": "The Occupation Statute stays until the United States agrees to end it.",
+  "ja": "占領条例は、アメリカが終了に同意するまで続きます。"
+ },
+ "te_ls_tt_three_guarantees": {
+  "en": "The western powers guarantee our independence for ten years and may station troops here.",
+  "ja": "西側諸国は10年間我が国の独立を保障し、ここに軍を駐留させることができます。"
+ },
+ "te_ls_tt_treaties_over": {
+  "en": "The western powers' guarantees and their right to station troops here have ended.",
+  "ja": "西側諸国の保障と、ここに軍を駐留させる権利は終わりました。"
+ },
+ "te_ls_tt_usa_cooler": {
+  "en": "Our relations with the United States fall by 20.",
+  "ja": "アメリカとの関係が20低下します。"
+ },
+ "te_ls_tt_usa_loses_zone": {
+  "en": "The American Zone is no longer our subject.",
+  "ja": "アメリカ占領地区はもはや我が国の従属国ではありません。"
+ },
+ "te_ls_tt_usa_warmer": {
+  "en": "Our relations with the United States rise by 30.",
+  "ja": "アメリカとの関係が30上昇します。"
+ },
+ "te_ls_tt_we_guarantee": {
+  "en": "We guarantee West Germany's independence for ten years and may station troops there.",
+  "ja": "我が国は10年間西ドイツの独立を保障し、同地に軍を駐留させることができます。"
+ },
+ "te_ls_tt_west_founded": {
+  "en": "The western zones are now West Germany. It may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs.",
+  "ja": "西側の占領地区は西ドイツになりました。[concept_diplomatic_play]の開始、[concept_power_bloc]への加盟、原子爆弾の製造はできません。"
+ },
+ "te_ls_tt_zone_gone": {
+  "en": "The zone we governed is now part of West Germany.",
+  "ja": "我々が治めていた占領地区は、西ドイツの一部になりました。"
+ },
+ "te_ls_tt_zone_gone_one": {
+  "en": "The zone we governed is now part of Germany.",
+  "ja": "我々が治めていた占領地区は、ドイツの一部になりました。"
  },
  "te_ls_under_four_powers": {
   "en": "Watched by Four Powers",

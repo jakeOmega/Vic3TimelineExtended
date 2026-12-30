@@ -23,6 +23,54 @@
   "en": "Austria Under Germany Again",
   "ru": "Австрия снова под властью Германии"
  },
+ "te_ls_germany.10.a": {
+  "en": "Bring the troops home, and hope that it holds.",
+  "ru": "Вернуть войска домой и надеяться, что всё это продержится."
+ },
+ "te_ls_germany.10.d": {
+  "en": "The Americans offered Moscow one Germany that joins neither side, and Moscow took it. Our zone has gone into the new country with the other three. Our troops are to come home, and nobody will be left on the Rhine if this goes wrong. Germany has promised to keep out of every alliance and to have only a small army.",
+  "ru": "Американцы предложили Москве единую Германию, которая не примыкает ни к одной из сторон, и Москва согласилась. Наша зона вошла в новую страну вместе с тремя остальными. Наши войска возвращаются домой, и если дело обернётся плохо, на Рейне никого не останется. Германия обещала не вступать ни в какие союзы и держать лишь небольшую армию."
+ },
+ "te_ls_germany.10.d_treaty": {
+  "en": "Moscow offered the Americans one Germany that joins neither side, and Washington took it. We were told the night before. Our guarantee of West Germany has ended, and so has our right to keep troops there. They are to come home. Germany may have an army of its own again, and has no allies who could tell it what to do with it.",
+  "ru": "Москва предложила американцам единую Германию, которая не примыкает ни к одной из сторон, и Вашингтон согласился. Нам сказали накануне вечером. Наша гарантия Западной Германии прекратилась, как и наше право держать там войска. Они возвращаются домой. Германии снова можно иметь собственную армию, и у неё нет союзников, которые могли бы указать, что с ней делать."
+ },
+ "te_ls_germany.10.f": {
+  "en": "Movement order, all units in Germany.\\nBarracks will be handed over clean. Stoves stay. Bedsteads stay. Pianos stay, unless a receipt can be shown.\\nHouseholds may take what they brought, and one goose-feather quilt.\\nWives acquired in Germany travel with their husbands. Dogs acquired in Germany do not travel.\\nCorrection to the above: dogs may travel with the band.\\nThe band has asked for a second wagon.",
+  "ru": "Приказ о передислокации, всем частям в Германии.\\nКазармы сдать чистыми. Печи остаются. Кровати остаются. Пианино остаются, если не предъявлена квитанция.\\nСемьи могут взять то, что привезли, и одну перину.\\nЖёны, приобретённые в Германии, едут с мужьями. Собаки, приобретённые в Германии, не едут.\\nПоправка к вышесказанному: собаки могут ехать с оркестром.\\nОркестр попросил второй вагон."
+ },
+ "te_ls_germany.10.t": {
+  "en": "A Germany With No Allies",
+  "ru": "Германия без союзников"
+ },
+ "te_ls_germany.11.a": {
+  "en": "A fair price. Bring the divisions home.",
+  "ru": "Справедливая цена. Вернуть дивизии домой."
+ },
+ "te_ls_germany.11.b": {
+  "en": "Good. Start bringing our people home.",
+  "ru": "Хорошо. Начинайте возвращать наших людей домой."
+ },
+ "te_ls_germany.11.d_RUS": {
+  "en": "Washington has taken our offer. The two German states are one country, which has promised to join no alliance. We lose East Germany and what it sent us. The Americans lose West Germany, their bases there and twelve German divisions that they were counting on. Our German comrades were told this morning, and some of them have asked for tickets to Moscow.",
+  "ru": "Вашингтон принял наше предложение. Два немецких государства стали одной страной, которая обещала не вступать ни в какие союзы. Мы теряем Восточную Германию и всё, что она нам присылала. Американцы теряют Западную Германию, свои базы там и двенадцать немецких дивизий, на которые рассчитывали. Нашим немецким товарищам сказали сегодня утром, и некоторые попросили билеты до Москвы."
+ },
+ "te_ls_germany.11.d_USA": {
+  "en": "Moscow has taken our offer. The four zones are one country, with one government and a promise to join no alliance. The Soviets give up their zone, and we give up ours. Our troops come home. Some of the generals say that we have left the middle of Europe empty, and the newspapers say that nobody has given up so much since the war without being beaten.",
+  "ru": "Москва приняла наше предложение. Четыре зоны стали одной страной с одним правительством и обещанием не вступать ни в какие союзы. Советы отдают свою зону, а мы свою. Наши войска возвращаются домой. Некоторые генералы говорят, что мы оставили середину Европы пустой, а газеты пишут, что со времён войны никто не отдавал столько, не потерпев поражения."
+ },
+ "te_ls_germany.11.f_RUS": {
+  "en": "The staff at Karlshorst had until the end of the month. The furniture had numbers on it, and most of the numbers were in the book. The piano wasn't. A major remembered that it had come from a villa in Potsdam, and a clerk was sent to find the owner. She had two rooms on a third floor, and there was no getting a piano up those stairs. She came down and played it on the truck for ten minutes. Then they drove it to the school on the corner.",
+  "ru": "Штабу в Карлсхорсте дали срок до конца месяца. На мебели были номера, и большинство номеров значилось в книге. Номер пианино не значился. Один майор вспомнил, что его привезли с виллы в Потсдаме, и писаря послали искать хозяйку. Она жила в двух комнатах на третьем этаже, и поднять туда пианино по лестнице было невозможно. Она спустилась и десять минут играла на нём в кузове грузовика. Потом его отвезли в школу на углу."
+ },
+ "te_ls_germany.11.f_USA": {
+  "en": "\\\"The colonel read it out at breakfast, and nobody cheered, because we thought there would be a second page. A fellow in my company married a girl from Fulda in March, and he has just finished papering the kitchen. The mess sergeant wants to know who gets the eggs. He has ordered them through August. We are to hand in our blankets and count our spoons. I have one more spoon than I was given, and I don't know who to tell.\\\"",
+  "ru": "«Полковник зачитал это за завтраком, и никто не закричал ура, потому что мы думали, будет вторая страница. Один парень из моей роты в марте женился на девушке из Фульды и только что доклеил обои на кухне. Сержант с кухни хочет знать, кому достанутся яйца. Он заказал их по август включительно. Нам велено сдать одеяла и пересчитать ложки. У меня на одну ложку больше, чем мне выдали, и я не знаю, кому об этом сказать»."
+ },
+ "te_ls_germany.11.t": {
+  "en": "The Answer About Germany",
+  "ru": "Ответ о Германии"
+ },
  "te_ls_germany.2.a": {
   "en": "Austria can have its independence back.",
   "ru": "Пусть Австрия получит независимость обратно."
@@ -46,6 +94,114 @@
  "te_ls_germany.2.t": {
   "en": "The Allies Want Austria Freed",
   "ru": "Союзники требуют свободы для Австрии"
+ },
+ "te_ls_germany.5.a": {
+  "en": "We'll govern what we have been given.",
+  "ru": "Будем управлять тем, что нам дали."
+ },
+ "te_ls_germany.5.d": {
+  "en": "The Americans, the British and the French have joined their zones, and Germans have a government of their own again. It sits in Bonn. The country is called West Germany, because the Soviets have kept the east. An Occupation Statute comes with it. The three powers still decide about our army, our alliances and our atomic research, and their troops stay.",
+  "ru": "Американцы, британцы и французы объединили свои зоны, и у немцев снова есть собственное правительство. Оно заседает в Бонне. Страна называется Западной Германией, потому что восток Советы оставили себе. К ней прилагается Оккупационный статут. О нашей армии, наших союзах и наших атомных исследованиях по-прежнему решают три державы, и их войска остаются."
+ },
+ "te_ls_germany.5.d_some": {
+  "en": "The Americans have joined their zone to what their allies still governed in the west, and Germans have a government of their own again. It sits in Bonn, and the country is called West Germany. An Occupation Statute comes with it. The western powers still decide about our army, our alliances and our atomic research, and their troops stay.",
+  "ru": "Американцы присоединили к своей зоне то, чем их союзники ещё управляли на западе, и у немцев снова есть собственное правительство. Оно заседает в Бонне, а страна называется Западной Германией. К ней прилагается Оккупационный статут. О нашей армии, наших союзах и наших атомных исследованиях по-прежнему решают западные державы, и их войска остаются."
+ },
+ "te_ls_germany.5.f": {
+  "en": "The ceremony was held in the zoological museum in Bonn, because no other large hall in town had a whole roof. Most of the animals had been carried upstairs. The giraffe wouldn't go through the door, so the caretaker had hung a curtain in front of it. The delegates sat on borrowed chairs and a quartet played. During the second speech a draft moved the curtain, and a row of gentlemen from Hamburg looked at four legs. Afterward the caretaker asked when he could have his hall back. Nobody in the new government could tell him.",
+  "ru": "Церемонию провели в боннском зоологическом музее, потому что ни в одном другом большом зале города не было целой крыши. Почти всех зверей унесли наверх. Жираф не проходил в дверь, и смотритель повесил перед ним занавеску. Делегаты сидели на одолженных стульях, играл квартет. Во время второй речи сквозняк шевельнул занавеску, и ряд господ из Гамбурга увидел четыре ноги. Потом смотритель спросил, когда ему вернут зал. Никто в новом правительстве не смог ему ответить."
+ },
+ "te_ls_germany.5.t": {
+  "en": "The Zones Become West Germany",
+  "ru": "Зоны становятся Западной Германией"
+ },
+ "te_ls_germany.6.a": {
+  "en": "Then we'll have a country of our own as well.",
+  "ru": "Значит, и у нас будет своя страна."
+ },
+ "te_ls_germany.6.d": {
+  "en": "The western zones have become one country, West Germany, with a government in Bonn that says it speaks for every German. The Soviet Zone is called East Germany from now on. We still answer to Moscow, and the Soviet troops stay. The line between the zones, which people cross every day for work and for potatoes, now has a country on each side of it.",
+  "ru": "Западные зоны стали одной страной, Западной Германией, и её правительство в Бонне заявляет, что говорит от имени всех немцев. Советская зона отныне называется Восточной Германией. Мы по-прежнему подчиняемся Москве, и советские войска остаются. Черту между зонами люди каждый день переходят ради работы и картошки, и теперь по каждую её сторону своя страна."
+ },
+ "te_ls_germany.6.d_alone": {
+  "en": "The western zones have become one country, West Germany, with a government in Bonn that says it speaks for every German. We are called East Germany from now on. The line between the zones, which people cross every day for work and for potatoes, now has a country on each side of it.",
+  "ru": "Западные зоны стали одной страной, Западной Германией, и её правительство в Бонне заявляет, что говорит от имени всех немцев. Мы отныне называемся Восточной Германией. Черту между зонами люди каждый день переходят ради работы и картошки, и теперь по каждую её сторону своя страна."
+ },
+ "te_ls_germany.6.f": {
+  "en": "Marienborn station. Notice to all staff.\\n1. The board on platform 2 is to read East Germany. The painter comes on Thursday.\\n2. Until then the old board is to be turned to the wall.\\n3. Passengers who ask which country they are in are to be sent to the stationmaster.\\n4. The 6:14 to Helmstedt runs as before.\\n5. Staff who live in Helmstedt will be told what to do. They are to go on coming to work.\\n6. Pigeons are not covered by the new rules. This has now been asked twice.",
+  "ru": "Станция Мариенборн. Объявление для всех служащих.\\n1. На щите у платформы 2 должно быть написано «Восточная Германия». Маляр придёт в четверг.\\n2. До тех пор старый щит повернуть к стене.\\n3. Пассажиров, спрашивающих, в какой они стране, направлять к начальнику станции.\\n4. Поезд 6:14 на Хельмштедт ходит как прежде.\\n5. Служащим, живущим в Хельмштедте, будет сообщено, что им делать. На работу им следует ходить по-прежнему.\\n6. На голубей новые правила не распространяются. Об этом спрашивали уже дважды."
+ },
+ "te_ls_germany.6.t": {
+  "en": "A German State Without Us",
+  "ru": "Немецкое государство без нас"
+ },
+ "te_ls_germany.7.a": {
+  "en": "They can govern themselves. Our troops stay on the Rhine.",
+  "ru": "Пусть управляют собой сами. Наши войска остаются на Рейне."
+ },
+ "te_ls_germany.7.d_FRA": {
+  "en": "West Germany has been founded, and our zone is part of it. Since the war we have governed Mainz and Freiburg, and we had asked for a Germany of loose states with no center. It has a government in Bonn instead. Our troops stay, and we have promised with our allies to defend the new country's independence.",
+  "ru": "Западная Германия основана, и наша зона вошла в неё. С самой войны мы управляли Майнцем и Фрайбургом, и мы просили, чтобы Германия состояла из отдельных земель без центра. Вместо этого у неё есть правительство в Бонне. Наши войска остаются, и вместе с союзниками мы обещали защищать независимость новой страны."
+ },
+ "te_ls_germany.7.d_GBR": {
+  "en": "West Germany has been founded, and our zone is part of it. Since the war we have governed Hamburg, Hanover and the Ruhr, and bought wheat for them with dollars that we had borrowed. Germans will do the governing now. Our troops stay, and we have promised with our allies to defend the new country's independence.",
+  "ru": "Западная Германия основана, и наша зона вошла в неё. С самой войны мы управляли Гамбургом, Ганновером и Руром и покупали для них пшеницу на доллары, взятые в долг. Теперь управлять будут немцы. Наши войска остаются, и вместе с союзниками мы обещали защищать независимость новой страны."
+ },
+ "te_ls_germany.7.f": {
+  "en": "\\\"I was the law in a town of nine thousand people. I was twenty-six. I signed for the coal and the schoolbooks and for who could keep a hunting gun, and once for a wedding, because the bride's father thought he had better ask. Now there's a mayor, and he has a stamp of his own. He asked me to stay for coffee while he used it. I have handed over thirty-one keys. We never found out what four of them were for, and I told him so. I'm to keep the bicycle.\\\"",
+  "ru": "«Я был законом в городке на девять тысяч человек. Мне было двадцать шесть. Я подписывал бумаги на уголь, на школьные учебники и на то, кому можно оставить охотничье ружьё, а однажды и на свадьбу, потому что отец невесты решил, что лучше спросить. Теперь там бургомистр, и у него своя печать. Он попросил меня остаться на кофе, пока он её ставит. Я сдал тридцать один ключ. От чего четыре из них, мы так и не выяснили, и я ему так и сказал. Велосипед мне разрешили оставить»."
+ },
+ "te_ls_germany.7.t": {
+  "en": "Our Zone Joins West Germany",
+  "ru": "Наша зона входит в Западную Германию"
+ },
+ "te_ls_germany.8.a": {
+  "en": "They have split the country. Say so in every newspaper.",
+  "ru": "Они раскололи страну. Написать об этом во всех газетах."
+ },
+ "te_ls_germany.8.b": {
+  "en": "We asked. Put up the signs.",
+  "ru": "Мы предлагали. Ставьте щиты."
+ },
+ "te_ls_germany.8.d_RUS": {
+  "en": "The Americans have joined the western zones into one country and called it West Germany. In 1945 the four of us agreed to decide about Germany together, and nobody asked us about this. The new government sits in Bonn under an occupation statute, with western troops around it. The Americans, the British and the French guarantee its independence.",
+  "ru": "Американцы объединили западные зоны в одну страну и назвали её Западной Германией. В 1945 году мы вчетвером договорились решать о Германии сообща, а об этом нас никто не спросил. Новое правительство заседает в Бонне под оккупационным статутом, в окружении западных войск. Его независимость гарантируют американцы, британцы и французы."
+ },
+ "te_ls_germany.8.d_USA": {
+  "en": "Moscow has turned down our offer of one Germany outside every alliance. The western zones have become West Germany instead, as the British and the French had wanted from the start. The Soviets keep their zone, which is now called East Germany. We and our allies guarantee the new country's independence, and our troops stay in it.",
+  "ru": "Москва отклонила наше предложение о единой Германии вне всяких союзов. Вместо этого западные зоны стали Западной Германией, как с самого начала хотели британцы и французы. Советы оставляют за собой свою зону, которая теперь называется Восточной Германией. Мы и наши союзники гарантируем независимость новой страны, и наши войска остаются в ней."
+ },
+ "te_ls_germany.8.f_RUS": {
+  "en": "Report from Bonn. The new government has been given a teachers' college to sit in. There is a gymnasium, with the ropes still up, and the delegates hang their coats on them. I asked to see the seats for foreign observers. There were three rows, with cards on the chairs, and no card for us. A young man told me that he had understood we would not be coming. I said that I was here. He went away for some time and brought me a chair from the canteen.",
+  "ru": "Донесение из Бонна. Новому правительству отвели здание педагогического института. Там есть спортивный зал, канаты ещё висят, и делегаты вешают на них пальто. Я попросил показать места для иностранных наблюдателей. Там было три ряда, на стульях лежали карточки, и ни одной карточки для нас. Молодой человек сказал, что, как он понял, нас не будет. Я сказал, что я здесь. Он куда-то надолго ушёл и принёс мне стул из столовой."
+ },
+ "te_ls_germany.8.f_USA": {
+  "en": "\\\"Did they give a reason?\\\"\\n\\\"They gave eleven pages.\\\"\\n\\\"Is there a reason in them?\\\"\\nThe man from the Soviet desk thought that there might be one on page seven. It said that we had made the offer for the newspapers.\\n\\\"Did we?\\\"\\n\\\"Some of us did.\\\"\\nThere was also a cable from Frankfurt. The signs for the autobahn had been painted in March, with the new country's name on them, and were in a shed. The general wanted to know if he could put them up now.",
+  "ru": "— Они объяснили причину?\\n— Они прислали одиннадцать страниц.\\n— А причина там есть?\\nСотрудник советского отдела полагал, что одна, возможно, есть на седьмой странице. Там говорилось, что мы сделали предложение для газет.\\n— Так и было?\\n— Кое у кого из нас.\\nПришла и телеграмма из Франкфурта. Щиты для автобана с названием новой страны покрасили ещё в марте, и они стояли в сарае. Генерал хотел знать, можно ли их теперь ставить."
+ },
+ "te_ls_germany.8.t": {
+  "en": "Two Germanys",
+  "ru": "Две Германии"
+ },
+ "te_ls_germany.9.a": {
+  "en": "One country. Take down the barriers and run the trains.",
+  "ru": "Одна страна. Уберите шлагбаумы и пустите поезда."
+ },
+ "te_ls_germany.9.d": {
+  "en": "The Americans and the Soviets have agreed to end the occupation. There are no zones any more, only Germany, with one government and a small army. We have had to promise to stay out of every alliance. The foreign troops are packing. In the east, the people who ran the Soviet Zone are asking what will become of them.",
+  "ru": "Американцы и Советы договорились закончить оккупацию. Зон больше нет, есть только Германия с одним правительством и небольшой армией. Нам пришлось пообещать не вступать ни в какие союзы. Иностранные войска собирают вещи. На востоке те, кто руководил Советской зоной, спрашивают, что с ними будет."
+ },
+ "te_ls_germany.9.d_states": {
+  "en": "Washington and Moscow have agreed on Germany, and we read of it in the newspapers. The two German states are one country again. The price is that we join neither side. The Occupation Statute is over, the foreign troops are packing, and we may have an army. In the east, the people who were in office are asking what will become of them.",
+  "ru": "Вашингтон и Москва договорились о Германии, а мы узнали об этом из газет. Два немецких государства снова стали одной страной. Цена в том, что мы не примкнём ни к одной из сторон. Оккупационный статут больше не действует, иностранные войска собирают вещи, и нам можно иметь армию. На востоке те, кто был у власти, спрашивают, что с ними будет."
+ },
+ "te_ls_germany.9.f": {
+  "en": "On the first train through from Magdeburg nobody came to ask for papers.\\n\\\"They'll come at Marienborn.\\\"\\nThey didn't come at Marienborn.\\n\\\"At Helmstedt, then.\\\"\\nA woman had hers ready in her glove, with the stamp facing up. At Helmstedt a man got in with a crate of cherries and asked if the seat was free. A boy wanted to know what a zone was. His grandfather began to explain it, got as far as the Americans, and gave him a sandwich. The woman kept the paper in her glove until Hanover.",
+  "ru": "В первом прямом поезде из Магдебурга никто не пришёл проверять документы.\\n— Придут в Мариенборне.\\nВ Мариенборне не пришли.\\n— Ну, тогда в Хельмштедте.\\nОдна женщина держала свои наготове в перчатке, печатью вверх. В Хельмштедте вошёл мужчина с ящиком черешни и спросил, свободно ли место. Мальчик захотел узнать, что такое зона. Дед начал объяснять, дошёл до американцев и дал ему бутерброд. Женщина продержала бумагу в перчатке до самого Ганновера."
+ },
+ "te_ls_germany.9.t": {
+  "en": "One Germany Again",
+  "ru": "Снова одна Германия"
  },
  "te_ls_let_austria_go": {
   "en": "Austria Given Up",
@@ -79,9 +235,105 @@
   "en": "Austria becomes our [concept_protectorate], with all the Austrian land we hold.",
   "ru": "Австрия становится нашим [Concept('concept_protectorate','протекторатом')] со всеми австрийскими землями, которыми мы владеем."
  },
+ "te_ls_tt_bonn_laws": {
+  "en": "Two of our laws are new: [GetLawType('law_parliamentary_republic').GetName] and [GetLawType('law_universal_suffrage').GetName].",
+  "ru": "Два наших закона новые: «[GetLawType('law_parliamentary_republic').GetName]» и «[GetLawType('law_universal_suffrage').GetName]»."
+ },
+ "te_ls_tt_bonn_ruler": {
+  "en": "Konrad Adenauer leads the government.",
+  "ru": "Правительство возглавляет Конрад Аденауэр."
+ },
+ "te_ls_tt_east_is_ours": {
+  "en": "The Soviet Zone is now called East Germany and stays our subject.",
+  "ru": "Советская зона теперь называется Восточной Германией и остаётся нашим зависимым государством."
+ },
+ "te_ls_tt_east_is_theirs": {
+  "en": "The Soviet Zone is now called East Germany.",
+  "ru": "Советская зона теперь называется Восточной Германией."
+ },
+ "te_ls_tt_east_named": {
+  "en": "Our country is now called East Germany.",
+  "ru": "Наша страна теперь называется Восточной Германией."
+ },
+ "te_ls_tt_east_relations": {
+  "en": "Our relations with West Germany fall by 60.",
+  "ru": "Наши отношения с Западной Германией ухудшаются на 60."
+ },
  "te_ls_tt_free_austria": {
   "en": "We demand that [SCOPE.sCountry('te_ls_germany').GetName] give up its Austrian land. It answers within the month. A refusal costs it #b 30#! [concept_infamy].",
   "ru": "Мы требуем, чтобы страна [SCOPE.sCountry('te_ls_germany').GetName] отказалась от своих австрийских земель. Ответ последует в течение месяца. Отказ будет стоить ей #b 30#! ед. [Concept('concept_infamy','дурной славы')]."
+ },
+ "te_ls_tt_no_subject": {
+  "en": "We are an independent country, and no longer anyone's subject.",
+  "ru": "Мы независимая страна и больше не являемся ничьим зависимым государством."
+ },
+ "te_ls_tt_one_country": {
+  "en": "The parts of Germany that were governed apart are one independent country.",
+  "ru": "Части Германии, которыми управляли порознь, стали одной независимой страной."
+ },
+ "te_ls_tt_one_founded": {
+  "en": "Germany is one independent country and belongs to no bloc.",
+  "ru": "Германия стала единой независимой страной и не входит ни в один блок."
+ },
+ "te_ls_tt_our_treaties_over": {
+  "en": "Our guarantee of West Germany and our right to station troops there have ended.",
+  "ru": "Наша гарантия Западной Германии и наше право размещать там войска прекратились."
+ },
+ "te_ls_tt_rus_cooler": {
+  "en": "Our relations with the Soviet Union fall by 20.",
+  "ru": "Наши отношения с Советским Союзом ухудшаются на 20."
+ },
+ "te_ls_tt_rus_loses_east": {
+  "en": "East Germany is no longer our subject.",
+  "ru": "Восточная Германия больше не наше зависимое государство."
+ },
+ "te_ls_tt_rus_warmer": {
+  "en": "Our relations with the Soviet Union rise by 40.",
+  "ru": "Наши отношения с Советским Союзом улучшаются на 40."
+ },
+ "te_ls_tt_statute_over": {
+  "en": "The Occupation Statute is over.",
+  "ru": "Оккупационный статут больше не действует."
+ },
+ "te_ls_tt_statute_until": {
+  "en": "The Occupation Statute stays until the United States agrees to end it.",
+  "ru": "Оккупационный статут действует, пока Соединённые Штаты не согласятся его отменить."
+ },
+ "te_ls_tt_three_guarantees": {
+  "en": "The western powers guarantee our independence for ten years and may station troops here.",
+  "ru": "Западные державы на десять лет гарантируют нашу независимость и могут размещать здесь войска."
+ },
+ "te_ls_tt_treaties_over": {
+  "en": "The western powers' guarantees and their right to station troops here have ended.",
+  "ru": "Гарантии западных держав и их право размещать здесь войска прекратились."
+ },
+ "te_ls_tt_usa_cooler": {
+  "en": "Our relations with the United States fall by 20.",
+  "ru": "Наши отношения с Соединёнными Штатами ухудшаются на 20."
+ },
+ "te_ls_tt_usa_loses_zone": {
+  "en": "The American Zone is no longer our subject.",
+  "ru": "Американская зона больше не наше зависимое государство."
+ },
+ "te_ls_tt_usa_warmer": {
+  "en": "Our relations with the United States rise by 30.",
+  "ru": "Наши отношения с Соединёнными Штатами улучшаются на 30."
+ },
+ "te_ls_tt_we_guarantee": {
+  "en": "We guarantee West Germany's independence for ten years and may station troops there.",
+  "ru": "Мы на десять лет гарантируем независимость Западной Германии и можем размещать там войска."
+ },
+ "te_ls_tt_west_founded": {
+  "en": "The western zones are now West Germany. It may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs.",
+  "ru": "Западные зоны теперь Западная Германия. Она не может начать [Concept('concept_diplomatic_play','дипломатическую игру')], вступить в [Concept('concept_power_bloc','блок государств')] или создавать атомные бомбы."
+ },
+ "te_ls_tt_zone_gone": {
+  "en": "The zone we governed is now part of West Germany.",
+  "ru": "Зона, которой мы управляли, теперь входит в Западную Германию."
+ },
+ "te_ls_tt_zone_gone_one": {
+  "en": "The zone we governed is now part of Germany.",
+  "ru": "Зона, которой мы управляли, теперь входит в Германию."
  },
  "te_ls_under_four_powers": {
   "en": "Watched by Four Powers",

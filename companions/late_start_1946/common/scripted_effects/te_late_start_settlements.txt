@@ -310,6 +310,7 @@ te_late_start_join_western_zones = {
 }
 
 te_late_start_two_germanies = {
+	hidden_effect = { te_ls_told_zones_join = yes }
 	te_late_start_join_western_zones = yes
 	c:GUS ?= {
 		set_variable = te_late_start_divided_germany
@@ -320,9 +321,14 @@ te_late_start_two_germanies = {
 		}
 	}
 	c:GSV ?= { set_variable = te_late_start_divided_germany }
+	hidden_effect = { te_ls_told_two_germanies = yes }
 }
 
 te_late_start_one_germany = {
+	hidden_effect = {
+		te_ls_told_zones_join = yes
+		te_ls_told_east_joins = yes
+	}
 	te_late_start_join_western_zones = yes
 	c:GUS ?= {
 		if = {
@@ -344,6 +350,7 @@ te_late_start_one_germany = {
 			te_ls_leave_treaties = { WITH = c:FRA ARTICLE = military_access }
 		}
 		change_tag = GER
+		hidden_effect = { te_ls_told_one_germany = yes }
 	}
 }
 
