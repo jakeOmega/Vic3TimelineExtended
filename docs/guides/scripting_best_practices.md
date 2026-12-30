@@ -2529,6 +2529,7 @@ Containers are also the way to store a *history* of a value. Vic3 variables hold
 - **`debug.log` rolls over at 512 KB and keeps five older files, and a localization reload can flush all six in seconds.** A deploy that rewrites many `localization/` files (every English file's mtime changes once `organize_loc.py` has run) makes the running game log `Reloaded localization` dozens of times, each with about 150 `defined in multiple files` lines (a 512 KB file holds some 15 reloads), and nothing restarted. The 2026-10-07 subsidy probe lost two rounds of `debug_log` output that way. When a test depends on `debug_log`, copy the lines out as they appear (a loop that appends the new lines matching a tag to a file works) and deploy only the files you changed.
 - **Important:** `debug_log` is an **effect**, not a trigger — it can only appear inside `effect` blocks.
 - **JE pulse effects** only fire if the JE is active. To debug activation issues, add logging to separate on_actions.
+- **To log every event or journal entry a game fires, load a mod with instrumented copies last** (`scripts/analysis/event_fire_counter.py`). Read in a 1946 game, December 30, 2026: a later mod's event file replaces the one at the same relative path, vanilla's or an earlier mod's; a line at the start of `immediate` prints for AI countries too, with the country's tag; and `on_game_started_after_lobby` reaches every country in an unattended game. Details: `docs/testing/event-counter-playtest.md`.
 
 ### 1.15: quoted arguments
 

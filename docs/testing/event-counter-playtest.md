@@ -58,7 +58,7 @@ What it can't show: an odd tooltip or screen, an event that needs something only
 
 ## In-game checks (first measured run)
 
-None of these could be run when the tool was built (2026-12-18, no game). Each rests on an engine fact; the row says what shows it and what to do if it fails.
+None of these could be run when the tool was built (2026-12-18, no game); the first run's answers are below the table. Each rests on an engine fact; the row says what shows it and what to do if it fails.
 
 | Engine fact relied on | How the run shows it | If not |
 |---|---|---|
@@ -71,4 +71,17 @@ None of these could be run when the tool was built (2026-12-18, no game). Each r
 | The game reads the counter's copies in the order it read the originals, so a start's retired events stay retired | No fire of an id in the start's `events/00_*_retired_events.txt` | Leave the files that hold those ids out of the copies |
 | The game joins the blocks of an on-action's name, so a start's `trigger = { always = no }` closes a vanilla pool (seen closed in a 2026 test game) | No fire of an event of `tech_monthly_events` or `japan_yearly_events` | The `pool` lists leave out events that can come up: read each block's trigger alone in `event_fire_trees.py` |
 
-Record the first run's findings here, with the date, and move what is confirmed into `docs/guides/scripting_best_practices.md` § "Runtime Debugging with `debug_log`".
+## First run: the 1946 start, December 30, 2026
+
+January 1, 1946 to January 5, 1947, AI only, on 1.15.3 with the 1.9.1 hotfix branch; no crash and no gap in the log. 652 fires of 230 events (vanilla 400, the main mod 182, the 1946 start 70: a mod share of 39%, for this one year) and 932 openings of 52 journal entries. What it confirmed:
+
+- **A later mod's event files replace the earlier ones, for vanilla and for a mod alike**: both sides fire, each with its line.
+- **Each line carries a country's tag.** State events were not looked up on their own.
+- **`on_game_started_after_lobby` reaches every country**: the first snapshot's lines are dated January 2 to 12.
+- **Retired events stay retired**, and a start's `trigger = { always = no }` closes a vanilla pool: no fire of a retired id, of `tech_monthly_events` or of `japan_yearly_events`.
+
+Not checked: the `listed` lines against a country's journal on screen. They use the script as `read` merges it, so where two mods `REPLACE` one key, a line doesn't say which copy the game kept.
+
+Two things for the next run. The December snapshot starts on December 2 and takes days, so end the game a week or more into January. And a `decision` line means only that the decision is shown: it may be greyed out.
+
+The confirmed facts are also in `docs/guides/scripting_best_practices.md` § "Runtime Debugging with `debug_log`".
