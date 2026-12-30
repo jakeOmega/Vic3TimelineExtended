@@ -53,9 +53,11 @@ is_aligned_with_root = {
 		has_treaty_alliance_with = { TARGET = ROOT }
 		has_treaty_defensive_pact_with = { TARGET = ROOT }
 		is_in_customs_union_with = ROOT
-		# An international organization at its closest (te_io_triggers.txt), unsaid,
-		# since its game rule is off by default.
-		hidden_trigger = { te_io_unites_with = { TARGET = ROOT } }
+		# An international organization at its closest (te_io_triggers.txt).
+		custom_tooltip = {
+			text = te_io_unites_with_tt
+			te_io_unites_with = { TARGET = ROOT }
+		}
 	}
 }
 
