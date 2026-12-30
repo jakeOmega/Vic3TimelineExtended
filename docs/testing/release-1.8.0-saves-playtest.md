@@ -16,7 +16,7 @@ nobody had loaded such a save by then. If the next release is cut from a later c
   (`scripting_best_practices.md`). The three new ones of that kind, the Frontier AI Race, Political Violence and
   One-Party Leadership, each have the `te_entry_net` monthly net; the others are added by effect.
 - **New game rules** are read so that a save without them gets the default: Luminaries, and
-  Rebellions and Proxy Warfare on, Nationalization and Organizations off.
+  Rebellions and Proxy Warfare on, International Organizations on, Nationalization off.
 - **Numbers stored in saves** (Private Actors' laws and movements, the solar sites) kept their meaning: new rows were
   appended.
 - **Variables that only a new game's setup or an entry's start would write:** none found. A founding of a religion
@@ -58,6 +58,7 @@ Load a 1.8.0 save, preferably from after 1950 with treaties, a power bloc and a 
 9. **The systems this release switches on reach the save.** With Bombing Aircraft known, the Air Base is in the build
    menu. Send Arms is among the diplomatic actions toward a country at war. No state conquered before the update asks for
    a garrison, and the journal gets a Rebellions entry only once a movement rises or a new conquest needs one.
+   With Multilateral Alliances known, the organizations window opens from the Diplomacy panel and an organization can be founded.
 
 Expected, not faults: the Cultural Hegemony history chart shows no Corpocratic share before the update, and the
 migration laws keep their old order in the list.
