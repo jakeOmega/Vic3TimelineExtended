@@ -952,15 +952,23 @@ the most.
 The mod adds thirty formable countries. Thirteen form the ordinary way, and are
 under [historical formables](#historical-formables). The other seventeen form
 through the base game's leadership and unification plays, with up to three
-candidates. All of those but the Balkan Federation need Decolonization, and
-a candidate needs major power rank and, except for United Earth, a capital in the
-region. The regional unions also need a world that pushes them together: a
-top-three great power outside the region, every major power and independent minor
-power of the region allied to you, in a defensive pact or customs union with you,
-in your bloc, or your subject, and no rivalry or war with any of them. An AI
-country also waits until a great power from outside the region has more prestige
-than it does, and until it and all those powers, its own subjects aside, have
-spent ten years together in a power bloc with at least 75% cohesion.
+candidates. All of those but the Balkan Federation need Decolonization, and a
+candidate needs major power rank and, except for United Earth, a capital in the
+region.
+
+The regional unions also need a world that pushes them together:
+
+- A top-three great power lies outside the region.
+- Every major power and independent minor power of the region is your ally or
+  subject, in your bloc, in a defensive pact or customs union with you, or
+  beside you in an [international organization](#international-organizations)
+  with Shared Authority at 50 Each.
+- You have no rivalry or war with any of them.
+
+An AI country also waits until a great power from outside the region has more
+prestige than it does, and until it and all those powers, its own subjects
+aside, have spent ten years together in a power bloc with at least 75% cohesion,
+or in such an organization that is ten years old.
 
 | Country | States needed | Also needs |
 |---|---|---|
@@ -1023,21 +1031,27 @@ Nations rule is set to Historically Plausible.
 Each formable renames itself with its government. The African Union becomes the
 Pan-African Socialist Federation under communism, the African Imperium under
 fascism, the African Empire as a monarchy, and a theocracy or technate
-otherwise. Some names follow the ruler's culture or the country that formed it:
-the Empire of the Great Qing for a China with a Manchu monarch, the Ottoman or
-Safavid Caliphate, or Pax Americana for a United Earth formed by the United
-States. A United Earth with a colony beyond the Moon becomes the Solar
-Federation, or a Solar Empire under a monarchy or fascism. A Caliphate that is
-no longer officially Islamic, under Total Separation, State Atheism or another
-state religion, takes a secular name: the Ottoman Commonwealth, the Sublime
-Union or the Crescent Federation. A religious power bloc founded as Dar
-al-Islam can be renamed the same way by its leader through the Secularize the
-Bloc's Name decision. Byzantium takes Roman names, and its rulers Byzantine
-titles: the Empire of the Romans under a Basileus, the Politeia of the Romans
-as a republic, the Patriarchate of New Rome under the Ecumenical Patriarch. A
-monarchy that loses Constantinople and rules from the lands of a 1204 successor
-state can take its name, such as the Empire of Nicaea or Trebizond, and an
-independent one holding both Constantinople and Rome becomes the Roman Empire.
+otherwise.
+
+Some names follow the ruler's culture or the country that formed it: the Empire
+of the Great Qing for a China with a Manchu monarch, the Ottoman or Safavid
+Caliphate, or Pax Americana for a United Earth formed by the United States. A
+United Earth with a colony beyond the Moon becomes the Solar Federation, or a
+Solar Empire under a monarchy or fascism.
+
+A Caliphate that is no longer officially Islamic, under Total Separation, State
+Atheism or another state religion, takes a secular name: the Ottoman
+Commonwealth, the Sublime Union or the Crescent Federation. A religious power
+bloc founded as Dar al-Islam can be renamed the same way by its leader through
+the Secularize the Bloc's Name decision.
+
+Byzantium takes Roman names, and its rulers Byzantine titles: the Empire of the
+Romans under a Basileus, the Politeia of the Romans as a republic, the
+Patriarchate of New Rome under the Ecumenical Patriarch. A monarchy that loses
+Constantinople and rules from the lands of a 1204 successor state can take its
+name, such as the Empire of Nicaea or Trebizond, and an independent one holding
+both Constantinople and Rome becomes the Roman Empire.
+
 For the base game's Country Names on Map rule, which labels countries by their
 formal names, India is the Union of India, Indonesia the State of Indonesia,
 China the State of China, Intermarium the Intermarium Federation and
