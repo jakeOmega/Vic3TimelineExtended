@@ -1,23 +1,26 @@
 # Taxation (experimental)
 
-Under the Legislated Tax Code game rule, taxation stops being a taxation law plus
-a tax level. Each country has one tax code instead: a set of rates written into
-law. You change it by drafting a reform, introducing it as a bill, winning enough
-interest groups over and choosing the month it takes effect. The rule is
-experimental and off by default. It has four settings: *Tax Code Disabled* keeps
-base-game taxes, *Tax Code Enabled* legislates domestic taxes, *Tax Code and
-Customs Enabled* also legislates tariffs and subsidies, and *Light Tax Code*
-keeps the taxation laws and lets you set each tax within your law's range
-directly, without bills (see the [Introduction](01-introduction.md)). Choose it
-when you set up the campaign; it can't be switched later.
+Under the Legislated Tax Code game rule, taxation stops being a taxation law
+plus a tax level. Each country has one tax code instead: a set of rates written
+into law. You change it by drafting a reform, introducing it as a bill, winning
+enough interest groups over and choosing the month it takes effect. The rule is
+experimental and off by default.
+
+The rule has four settings: *Tax Code Disabled* keeps base-game taxes, *Tax Code
+Enabled* legislates domestic taxes, *Tax Code and Customs Enabled* also
+legislates tariffs and subsidies, and *Light Tax Code* keeps the taxation laws
+and lets you set each tax within your law's range directly, without bills (see
+the [Introduction](01-introduction.md)). Choose it when you set up the campaign;
+it can't be switched later.
 
 Everything happens in the Tax Code journal entry, in the Timeline Extended
 Systems section of the journal, and in the Budget panel's Tax Code tab. Both
-show the same panels. Under the two legislated settings AI countries legislate
-through the same bills and the same rules (see
-[How AI countries legislate taxes](#how-ai-countries-legislate-taxes)). The next
-section covers the light setting; the rest of the chapter covers the legislated
-ones.
+show the same panels.
+
+Under the two legislated settings AI countries legislate through the same bills
+and the same rules (see [How AI countries legislate
+taxes](#how-ai-countries-legislate-taxes)). The next section covers the light
+setting; the rest of the chapter covers the legislated ones.
 
 ## Setting taxes within your taxation law
 
@@ -55,13 +58,15 @@ heavily, enact Proportional or Graduated Taxation.
 ### The tax level under the light code
 
 Each rate sits on a step: the lowest tax level whose rate, under your law, is at
-or above it. A tax cut below your law's Very Low rate, to zero if you like,
-sits on the Very Low step. The Step column shows it. Your tax level is the
-highest step among your taxes, and the overview shows which tax sets it. The tax
-level buttons on the Budget panel are grayed, because your rates set the level,
-and the level's legitimacy, radicalism and expected standard of living effects
-apply as in the base game. A tax below that step is still collected at its own
-rate.
+or above it. A tax cut below your law's Very Low rate, to zero if you like, sits
+on the Very Low step. The Step column shows it.
+
+Your tax level is the highest step among your taxes, and the overview shows
+which tax sets it. The tax level buttons on the Budget panel are grayed, because
+your rates set the level, and the level's legitimacy, radicalism and expected
+standard of living effects apply as in the base game.
+
+A tax below that step is still collected at its own rate.
 
 So your heaviest tax sets the political price. Under Proportional Taxation, with
 wages taxed at 25% and dividends and consumption at their Medium rates (10% and
@@ -76,10 +81,12 @@ its members pay and by its views on taxation: a group that favors progressive
 taxation welcomes a higher wage or dividend tax, one that opposes it a higher
 consumption, rural or head tax. A reaction that pleases a group counts half as
 much as one that angers it, so raising a tax and cutting it back again still
-costs you. Reactions add up, reach at most ±10 approval and fade by about a third
-each month; they show as Resents Recent Tax Changes or Welcomes Recent Tax
-Changes. Raising one tax across its whole range costs a group that pays all of it
-about 10 approval before its views count.
+costs you. Reactions add up, reach at most ±10 approval and fade by about a
+third each month; they show as Resents Recent Tax Changes or Welcomes Recent Tax
+Changes.
+
+Raising one tax across its whole range costs a group that pays all of it about
+10 approval before its views count.
 
 Groups also judge whom you spare. When the taxes a group's members pay sit below
 your tax level, by about one base-game tax level in all, the group Endorses the
@@ -92,22 +99,26 @@ the base game.
 When you enact another taxation law, every rate moves into the new law's range.
 A tax the new law doesn't levy stops, a tax you had cut to zero stays at zero,
 and a tax it adds starts at the new law's rate for your current tax level, as it
-would in the base game. A low dividend tax stays when the new law levies no
-dividend tax either, and stops under Traditionalism. No tax ends up
-above the new law's rate for your current tax level, so a change of law never
-raises your tax level: a 20% wage tax under Proportional Taxation at Medium
-becomes 15% under Graduated Taxation. The law change's own approval changes are
-the base game's; the move adds no reaction of its own.
+would in the base game.
+
+A low dividend tax stays when the new law levies no dividend tax either, and
+stops under Traditionalism. No tax ends up above the new law's rate for your
+current tax level, so a change of law never raises your tax level: a 20% wage
+tax under Proportional Taxation at Medium becomes 15% under Graduated Taxation.
+The law change's own approval changes are the base game's; the move adds no
+reaction of its own.
 
 AI countries keep choosing their tax level as in the base game, and their taxes
 follow it: every tax at their law's rate for that level. Under a law that levies
 no dividend tax they also levy the low one, 5% at a Low tax level or above.
-Their interest groups react to each change as yours do. A country released from
-yours and a newly formed one start from their own law and tax level. Rebels start with your rates
-and your tax level, and while their war lasts each of their taxes moves with the
-tax level their AI sets. When the war ends, the winner keeps its own rates: a
-revolution that wins carries on with the rates the rebels took from you (see
-[After a revolution](06-politics.md#after-a-revolution)).
+Their interest groups react to each change as yours do.
+
+A country released from yours and a newly formed one start from their own law
+and tax level. Rebels start with your rates and your tax level, and while their
+war lasts each of their taxes moves with the tax level their AI sets. When the
+war ends, the winner keeps its own rates: a revolution that wins carries on with
+the rates the rebels took from you (see [After a
+revolution](06-politics.md#after-a-revolution)).
 
 ## The Legislated Tax Code game rule
 
@@ -122,9 +133,11 @@ The five taxation laws, from Consumption-Based Taxation to Graduated Taxation,
 can't be enacted under the rule. Every country holds the Legislated Tax Code law
 in the Taxation group instead, and each rate is an amendment to it, such as Wage
 Tax 10%. The Taxation Level stays at Medium, because the code's rates are the
-whole tax. The base-game controls that would change a rate are grayed out: the
-tax level buttons, the add-consumption-tax menu, and the Tax and Untax toggles
-in the goods panel and the goods right-click menus. Under *Tax Code and Customs
+whole tax.
+
+The base-game controls that would change a rate are grayed out: the tax level
+buttons, the add-consumption-tax menu, and the Tax and Untax toggles in the
+goods panel and the goods right-click menus. Under *Tax Code and Customs
 Enabled* the tariff and subsidy buttons are grayed too, the Market panel's All
 Goods rows among them.
 
@@ -325,13 +338,14 @@ Each interest group gets a card with a score from −100 to +100, made of:
 
 A group scoring 20 or more is Committed: it commits to the bill's current
 revision and stays committed whatever happens to its score. A group at −40 or
-below draws a Red Line. Between the two a group is Persuadable if its score is
-0 or more and Opposed below that. A Marginal group counts for nothing until it
-grows, but it can still hold a commitment that counts once it does. The cards
-are refreshed on the 1st of every month and whenever the bill changes. A card
-lists the reasons only for a group you still have to win over, and only those
-that aren't 0; a Committed or Marginal group shows its line alone, with every
-reason on the score's hover.
+below draws a Red Line. Between the two a group is Persuadable if its score is 0
+or more and Opposed below that.
+
+A Marginal group counts for nothing until it grows, but it can still hold a
+commitment that counts once it does. The cards are refreshed on the 1st of every
+month and whenever the bill changes. A card lists the reasons only for a group
+you still have to win over, and only those that aren't 0; a Committed or
+Marginal group shows its line alone, with every reason on the score's hover.
 
 ### Offers from interest groups
 
@@ -342,12 +356,14 @@ A group that has not committed may make one offer per revision:
 - Leave a staple it would pay for untaxed.
 - A promise (see [Promises to interest groups](#promises-to-interest-groups)).
 
-A group at its red line offers only promises. The card shows what the group
-asks for, what accepting gives, and for a tax change the revenue you give up.
-Accept carries the offer out. Any acceptance makes a new revision, so debate
-starts again and every other group reconsiders. A group that was Persuadable
-when you accepted commits at once. An Opposed or Red Line group only opposes
-the bill less, and commits only if its new score reaches 20.
+A group at its red line offers only promises. The card shows what the group asks
+for, what accepting gives, and for a tax change the revenue you give up. Accept
+carries the offer out.
+
+Any acceptance makes a new revision, so debate starts again and every other
+group reconsiders. A group that was Persuadable when you accepted commits at
+once. An Opposed or Red Line group only opposes the bill less, and commits only
+if its new score reaches 20.
 
 | Offer | You give up | Worth it when |
 |---|---|---|
@@ -368,18 +384,20 @@ new revision; a revision from the draft drops them. Withdraw closes the bill and
 leaves the code as it was. Introducing and withdrawing a bill costs nothing.
 
 Force Through passes a bill that is short of a majority, and its button shows
-only while the bill is. It needs Legislative
-Override Capacity of at least 2, committed groups holding at least 35% of the
-clout, enough authority to pay for it, and every other condition for passage.
-It costs authority and 5
-legitimacy, angers the opposition and spends override capacity, as forcing a
-law through does, with the effects fading over five years. It also lowers
-Judicial Independence by 10. Under Constitutional Review or Judicial Supremacy
-a forced bill that changes a tax rate goes to the courts once it takes effect,
-and they rule six months later. They strike it down if Judicial Independence is
-at least 80. If you comply, each rate it changed goes back next month to what
-it was when you forced it, and its other changes stand; you may instead defy or
-pack the court, as for a forced law (see [Laws on state power and
+only while the bill is. It needs Legislative Override Capacity of at least 2,
+committed groups holding at least 35% of the clout, enough authority to pay for
+it, and every other condition for passage.
+
+Force Through costs authority and 5 legitimacy, angers the opposition and spends
+override capacity, as forcing a law through does, with the effects fading over
+five years. It also lowers Judicial Independence by 10.
+
+Under Constitutional Review or Judicial Supremacy a forced bill that changes a
+tax rate goes to the courts once it takes effect, and they rule six months
+later. They strike it down if Judicial Independence is at least 80. If you
+comply, each rate it changed goes back next month to what it was when you forced
+it, and its other changes stand; you may instead defy or pack the court, as for
+a forced law (see [Laws on state power and
 information](06-politics.md#laws-on-state-power-and-information)).
 
 ## Promises to interest groups
@@ -481,11 +499,12 @@ levels into its code the next month.
 
 On the 1st of every month the code sets each level back. A level that doesn't
 take, because a treaty forbids it or the tariff cooldown refuses it, is tried
-again every month. After four months in a row the code adopts the market's
-level instead, and the review marks the good as blocked. Losing your market
-keeps your levels on record, drops the customs changes from your draft and bill
-(withdrawing a bill that changed nothing else), and holds back a passed bill
-that changes customs.
+again every month. After four months in a row the code adopts the market's level
+instead, and the review marks the good as blocked.
+
+Losing your market keeps your levels on record, drops the customs changes from
+your draft and bill (withdrawing a bill that changed nothing else), and holds
+back a passed bill that changes customs.
 
 Interest groups weigh customs like taxes: an import tariff on staples pleases
 Rural Folk and Landowners and costs Trade Unions, one on industrial goods
@@ -494,13 +513,14 @@ pleases Industrialists, and subsidies work the other way.
 ## The tax code in revolutions and new countries
 
 When a revolution breaks out, both sides keep the code, the passed bills with
-their dates and the promises in force. Each side collects from its own
-territory and can pass its own bills. When the war ends, the winner's code,
-including its wartime bills, applies across the reunited country; History shows
-The tax code was restored after a civil war. Bills in debate and open drafts
-are closed. Promises whose bill no longer waits, or whose group no longer
-exists, lapse without penalty (see also
-[After a revolution](06-politics.md#after-a-revolution)).
+their dates and the promises in force. Each side collects from its own territory
+and can pass its own bills. When the war ends, the winner's code, including its
+wartime bills, applies across the reunited country; History shows The tax code
+was restored after a civil war.
+
+Bills in debate and open drafts are closed. Promises whose bill no longer waits,
+or whose group no longer exists, lapse without penalty (see also [After a
+revolution](06-politics.md#after-a-revolution)).
 
 A country released from yours starts with your enacted code, without your
 bills or promises. A country released from one without a code, and a country
@@ -536,15 +556,17 @@ month, and reads its income, debt and gold reserves when it acts:
 
 It looks at new bills about once every three months, and waits a year after a
 bill takes effect before starting another. It accepts interest-group offers
-until the bill can pass, and accepts a promise only when it can keep it. When
-it is about to miss a Ministry of Education or Ministry of Health promise it
-raises the institution itself. It renegotiates a bureaucracy or budget promise
-rather than break it. A bill that can't pass is withdrawn, and the country
-waits six months before trying again. Held bills are moved or dropped.
+until the bill can pass, and accepts a promise only when it can keep it.
 
-Under *Tax Code and Customs Enabled* AI countries pass no customs bills yet.
-Their tariffs follow the base game's trade decisions, and the code adopts a
-level an AI market owner keeps choosing after four months.
+When an AI country is about to miss a Ministry of Education or Ministry of
+Health promise it raises the institution itself. It renegotiates a bureaucracy
+or budget promise rather than break it. A bill that can't pass is withdrawn, and
+the country waits six months before trying again. Held bills are moved or
+dropped.
+
+Under *Tax Code and Customs Enabled* AI countries pass no customs bills. Their
+tariffs follow the base game's trade decisions, and the code adopts a level an
+AI market owner keeps choosing after four months.
 
 ## How the tax code connects to other systems
 

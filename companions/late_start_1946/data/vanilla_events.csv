@@ -2384,10 +2384,10 @@ treaty_port_inheritance_events.2,Concessions Honored,treaty_port_inheritance_eve
 treaty_port_inheritance_events.3,Concessions Revoked,treaty_port_inheritance_events.txt,on_treaty_ports_inherited,any,keep,Generic; judged with its batch,
 tunguska.1,The Tunguska Event,tunguska.txt,tunguska_yearly_events,RUS,disable,"The Tunguska blast of 1908, no end date. The USSR",flag: set global variable tunguska_var
 urbanization_events.1,Road to Progress,urbanization_events.txt,entry je_urbanization_events_1,any,follows the entry,Only je_urbanization_events_1 can fire it. Entry inventory: keep,
-urbanization_events.2,"Oh, City of Plenty",urbanization_events.txt,entry je_urbanization_events_2,any,follows the entry,Only je_urbanization_events_2 can fire it. Entry inventory: keep,
-urbanization_events.4,Raising Concerns,urbanization_events.txt,entry je_urbanization_events_2,any,follows the entry,Only je_urbanization_events_2 can fire it. Entry inventory: keep,
-urbanization_events.5,Winds of Change,urbanization_events.txt,entry je_urbanization_events_2,any,follows the entry,Only je_urbanization_events_2 can fire it. Entry inventory: keep,
-urbanization_events.6,Inefficient Agriculture,urbanization_events.txt,entry je_urbanization_events_2,any,follows the entry,Only je_urbanization_events_2 can fire it. Entry inventory: keep,
+urbanization_events.2,"Oh, City of Plenty",urbanization_events.txt,entry je_urbanization_events_2,any,follows the entry,Only je_urbanization_events_2 can fire it. Entry inventory: closed,
+urbanization_events.4,Raising Concerns,urbanization_events.txt,entry je_urbanization_events_2,any,follows the entry,Only je_urbanization_events_2 can fire it. Entry inventory: closed,
+urbanization_events.5,Winds of Change,urbanization_events.txt,entry je_urbanization_events_2,any,follows the entry,Only je_urbanization_events_2 can fire it. Entry inventory: closed,
+urbanization_events.6,Inefficient Agriculture,urbanization_events.txt,entry je_urbanization_events_2,any,follows the entry,Only je_urbanization_events_2 can fire it. Entry inventory: closed,
 utopian.1,A Window to Utopia,utopians.txt,on_yearly_events,any,optional,"Utopian socialist colonies, if a character holds that ideology",stub: redefine the event so it never fires
 utopian.2,Without Illusions,utopians.txt,on_yearly_pulse_country,87 countries,optional,"Utopian socialist colonies, if a character holds that ideology",stub: redefine the event so it never fires
 vampire_panic.1,A Strange Superstition,vampire_panic_events.txt,on_yearly_events,51 countries,disable,"The New England vampire panic (1892), wherever antibiotics are missing. 51 countries",stub: redefine the event so it never fires

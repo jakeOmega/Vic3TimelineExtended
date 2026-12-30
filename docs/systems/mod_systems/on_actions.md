@@ -113,6 +113,7 @@ These fire instantly when the engine event occurs, providing same-tick responsiv
 - `fix_incompatible_laws` — law compatibility check
 - `cultural_hegemony_tech_first_on_action` — world-first tech prestige (`cultural_hegemony_on_actions.txt`)
 - `agricultural_diffusion_on_action` — broadcasts the first researcher of each diffusion-eligible tech
+- History's technologies fire this hook too, before the first day is over. The two above test `te_past_start_date`: a technology a later start hands out is nobody's world first, and its diffusion comes without an event or a pioneer (`agdiff_known_from_start`). A new world-first hook needs the same test.
 
 **`on_country_formed`** (Root = the new country), **`on_country_released_as_{independent,own_subject,overlord_subject,company_subject}`** (scope:target = the released country):
 - `agdiff_backfill_on_country_formed` / `agdiff_backfill_on_released_country` — give the new country every agricultural-diffusion modifier whose world-first has already fired (`agdiff_backfill_diffusion_for_country`, stateless). The broadcast only reaches countries that exist at the time. Unlike the broadcast (recognized countries only), this backfill ignores country type; that predates #460 and is left as it was.
