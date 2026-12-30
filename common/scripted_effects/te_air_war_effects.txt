@@ -65,6 +65,7 @@
 #   te_aw_shelters  timed: raids kill half as many
 # On a state:
 #   te_aw_ind, te_aw_rail, te_aw_city   damage, 0 to 1, set and removed together
+#   te_aw_toll      damage to its city whose dead are still to die, removed with those
 #   te_aw_rng       timed: how well the country now taking its turn reaches it,
 #                   written over all of an enemy's states before each use
 #   te_aw_seen      timed: how well a player's bombers reach it, for the panel's rows
@@ -1704,39 +1705,53 @@ te_aw_clear_panel_lists = {
 }
 
 # The dead of a raid whose hit on the city is local_var:te_aw_hc. The kill effect
-# is only known to take a literal, so the share is the nearest step. Scope: the
-# state; scope:te_aw_e its owner.
+# is only known to take a literal, so the share is the largest step there is room for, and the
+# state keeps the rest for the next raid: precise raids on industry are each under a step, and
+# 34 bombed states had no dead (owner's game, 2026-12-30). Scope: the state; scope:te_aw_e its owner.
 te_aw_kill_people = {
 	set_local_variable = {
 		name = te_aw_d
-		value = {
-			value = local_var:te_aw_hc
-			multiply = te_aw_deaths_full
-		}
+		value = local_var:te_aw_hc
 	}
 	if = {
 		limit = { scope:te_aw_e = { has_variable = te_aw_shelters } }
 		change_local_variable = { name = te_aw_d multiply = te_aw_shelter_mult }
 	}
 	if = {
-		limit = { local_var:te_aw_d >= 0.0025 }
+		limit = { NOT = { has_variable = te_aw_toll } }
+		set_variable = { name = te_aw_toll value = 0 }
+	}
+	change_variable = { name = te_aw_toll add = local_var:te_aw_d }
+	set_local_variable = {
+		name = te_aw_d
+		value = {
+			value = var:te_aw_toll
+			multiply = te_aw_deaths_full
+		}
+	}
+	if = {
+		limit = { local_var:te_aw_d >= 0.003 }
 		te_aw_kill_share = { SHARE = 0.003 }
 	}
 	else_if = {
-		limit = { local_var:te_aw_d >= 0.0015 }
+		limit = { local_var:te_aw_d >= 0.002 }
 		te_aw_kill_share = { SHARE = 0.002 }
 	}
 	else_if = {
-		limit = { local_var:te_aw_d >= 0.00075 }
+		limit = { local_var:te_aw_d >= 0.001 }
 		te_aw_kill_share = { SHARE = 0.001 }
 	}
 	else_if = {
-		limit = { local_var:te_aw_d >= 0.00035 }
+		limit = { local_var:te_aw_d >= 0.0005 }
 		te_aw_kill_share = { SHARE = 0.0005 }
 	}
 	else_if = {
-		limit = { local_var:te_aw_d >= 0.0001 }
+		limit = { local_var:te_aw_d >= 0.0002 }
 		te_aw_kill_share = { SHARE = 0.0002 }
+	}
+	else_if = {
+		limit = { local_var:te_aw_d >= 0.0001 }
+		te_aw_kill_share = { SHARE = 0.0001 }
 	}
 }
 
@@ -1750,6 +1765,13 @@ te_aw_kill_share = {
 	}
 	te_demog_note_kills = { VALUE = local_var:te_aw_n }
 	kill_population_percent_in_state = { percent = $SHARE$ }
+	change_variable = {
+		name = te_aw_toll
+		subtract = {
+			value = $SHARE$
+			divide = te_aw_deaths_full
+		}
+	}
 	scope:te_aw_e = {
 		if = {
 			limit = { NOT = { has_variable = te_aw_dead } }
@@ -1934,6 +1956,7 @@ te_aw_state_month = {
 		remove_variable = te_aw_ind
 		remove_variable = te_aw_rail
 		remove_variable = te_aw_city
+		remove_variable = te_aw_toll
 	}
 	else = {
 		te_aw_refresh_state = yes
