@@ -72,13 +72,13 @@ def number(text, name):
 
 
 class SwitchTest(unittest.TestCase):
-    """Nothing runs in a game that hasn't asked for it (the owner, 2026-12-25)."""
+    """On by default, in an older save too (the owner, 2026-12-30); switched off, nothing runs."""
 
-    def test_the_rule_is_off_by_default_and_read_as_enabled(self):
+    def test_the_rule_is_on_by_default_and_in_an_older_save(self):
         rule = block(code("common/game_rules/extra_game_rules.txt"), "te_organizations_rule")
-        self.assertIn("default = te_organizations_disabled", rule)
+        self.assertIn("default = te_organizations_enabled", rule)
         self.assertEqual(" ".join(block(TRIGGERS, "te_io_on").split()),
-                         "OR = { has_game_rule = te_organizations_enabled te_start_runs_organizations = yes }")
+                         "OR = { NOT = { has_game_rule = te_organizations_disabled } te_start_runs_organizations = yes }")
 
     def test_neither_start_in_this_repository_overrules_the_rule(self):
         path = "common/scripted_triggers/te_start_date_triggers.txt"

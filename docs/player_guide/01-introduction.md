@@ -413,12 +413,12 @@ turn a default system off.
 | Global Commons | Enabled | *Enabled*: seabed licenses that cap the Deep-Sea Mine, which only governments build, the Law of the Sea's seabed terms at the UN, Antarctic research stations and the Antarctic Treaty. *Disabled*: the Deep-Sea Mine has no cap, and private investors build it too. | [The extended timeline](02-timeline.md#seabed-licenses) |
 | Power Bloc Principle Slots | Up to Eight | *Up to Eight*: four technologies the bloc leader researches each add a principle slot, up to eight. *Four (Base Game)*: the base game's slots only. | [Diplomacy](09-diplomacy.md#principle-slots) |
 | Strategic Air War | Air War Enabled | *Air War Enabled*: Air Bases form air wings, which bomb an enemy's industry, railways or cities or defend your own states. *Air War Disabled*: aircraft only fight in battles. Switched off in a running game, every campaign ends within a month and bombed states recover. | [Military and war](13-military.md#strategic-air-war) |
+| International Organizations | Organizations Enabled | Countries found and join standing organizations for defense, trade or consultation, several at once and beside any power bloc. *Disabled*: none are founded. Turned off in a running game, those that exist end within a month. | [Diplomacy](09-diplomacy.md#international-organizations) |
 | World War | Disabled | A journal entry for great powers that tracks ideological tension into a world war and its aftermath. *Late Unlock*: it opens with Combined Arms. *Early Unlock*: it opens with Trench Works, democratic and authoritarian powers also count as opposed until Combined Arms, and a world war begun before Combined Arms can be followed by a second. | [Military and war](13-military.md) |
 | Heir Education | Disabled | Educating your heir, and administrative, diplomatic and military aptitude traits for rulers and heirs. | [Government, laws and characters](06-politics.md) |
 | Universal Aptitude Traits | Disabled | Gives aptitude traits to every adult character, with or without Heir Education. | [Government, laws and characters](06-politics.md) |
 | Legislated Tax Code | Tax Code Disabled | Experimental. *Tax Code Enabled*: the five taxation laws can't be enacted; every country holds the Legislated Tax Code instead, and each tax rate changes only through a bill that enough interest groups commit to, taking effect on the 1st of its month. AI countries legislate their taxes the same way. *Tax Code and Customs Enabled*: as Enabled, and a country that owns its market sets its tariffs and subsidies by bill too. *Light Tax Code*: the taxation laws stay and set each tax's range; within it you set each tax directly from the Tax Code tab, your heaviest tax sets the tax level, and interest groups react to each change. AI countries keep choosing their tax level. *Tax Code Disabled*: base-game taxes. | [Taxation (experimental)](05-tax-code.md) |
 | Nationalization of Foreign Property | Basic Nationalization | Untested. *Expanded Nationalization*: a country where foreigners own much of the economy can give one owner notice, hear its answer, and take its property at a price it chooses; an owner who isn't paid in full may press a claim, organize a boycott or threaten war. *Basic Nationalization*: nationalization as in the base game. | [Economy and construction](03-economy.md#foreign-property) |
-| International Organizations | Organizations Disabled | Experimental. *Organizations Enabled*: countries found and join standing organizations for defense, trade or consultation, several at once and beside any power bloc. | [Diplomacy](09-diplomacy.md#international-organizations) |
 | Custom Religion Allowed | Not allowed | A journal entry that lets you design a religion of your own. | [Government, laws and characters](06-politics.md) |
 
 The base game's Base Construction Capacity rule shows one setting, No Effect.
@@ -488,7 +488,7 @@ mark where Forceful Legislation's options open, at 0, 2 and 4. Once a United
 Nations exists, International starts with your place in it: a member, a
 permanent member, suspended, or outside. Once you have joined it adds your
 International Standing, kept if you leave, and while you are a member your UN
-Dues, with any months in arrears. With the International Organizations rule on,
+Dues, with any months in arrears. Unless the International Organizations rule is off,
 it also counts the organizations you belong to; click the line to open them.
 
 Under the scores, each section has a row for each kind of effect the mod's
