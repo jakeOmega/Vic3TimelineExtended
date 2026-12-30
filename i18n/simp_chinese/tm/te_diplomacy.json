@@ -51,6 +51,10 @@
   "en": "Raises our cultural pull, makes our other acts in the host country cheaper, and slowly improves relations.",
   "zh": "提高我方的文化吸引力，降低我方在东道国其他行动的花费，并缓慢改善关系。"
  },
+ "ch_institute_effect_subject_tt": {
+  "en": "• As they are our subject, their [concept_liberty_desire] falls by #G 0.05#! a week",
+  "zh": "• 由于他们是我们的附属国，其[concept_liberty_desire]每周下降#G 0.05#!"
+ },
  "colonial_collapse_subject_unrest_modifier": {
   "en": "Imperial Collapse Aftershock",
   "zh": "帝国崩溃余波"
@@ -286,6 +290,10 @@
  "foreign_terror_diplomacy_modifier_desc": {
   "en": "Quiet intelligence-sharing agreements help prevent future attacks while maintaining diplomatic channels.",
   "zh": "隐秘的情报共享协议有助于防止未来的袭击，同时保持外交渠道畅通。"
+ },
+ "heir_ed_b_diplo_tt": {
+  "en": "$HE_ENABLE_DIPLO_FOCUS$, in an average month",
+  "zh": "平均每月$HE_ENABLE_DIPLO_FOCUS$"
  },
  "humanitarian_aid_pact_desc": {
   "en": "Gives money to the poor in another country, increasing influence and relations.",
@@ -574,6 +582,10 @@
  "te_jmap_tt_reach_bombers_subject_region": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
   "zh": "#b [THIS.GetState.GetName]#!\\n在你的轰炸机航程内：你的附属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!在其所在战略区域#v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!内拥有一个地区。"
+ },
+ "te_neutral_no_pact_tt": {
+  "en": "Neither country has promised $te_neutrality$ to a third one",
+  "zh": "两国都未向第三国承诺$te_neutrality$"
  },
  "te_px_arms_action_pact_desc": {
   "en": "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName].",

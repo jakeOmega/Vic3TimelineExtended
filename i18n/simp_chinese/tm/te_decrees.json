@@ -123,6 +123,18 @@
   "en": "Tax Breaks allows the government to reduce taxes locally, increasing approval.",
   "zh": "税收减免使政府能够在当地降低税收，提高支持度。"
  },
+ "decree_te_arm_guerrillas": {
+  "en": "Arm Guerrillas",
+  "zh": "武装游击队"
+ },
+ "decree_te_arm_guerrillas_desc": {
+  "en": "Give the villages rifles, before the enemy comes or behind its lines. While an enemy holds the state, its people resist more.\\n\\nThe rifles stay for ten years after the war. If we keep the state, crime, armed organizations and rebels there have more weapons. If we lose it, the new owner finds it harder to hold.",
+  "zh": "在敌人到来之前或在敌后，把步枪发给村庄。敌军占据该地区期间，当地人民抵抗更强。\\n\\n战后步枪仍会保留十年。如果我们保住该地区，当地的犯罪、武装组织和叛乱者会拥有更多武器。如果我们失去它，新主人会发现更难守住。"
+ },
+ "decree_te_arm_guerrillas_war_tt": {
+  "en": "We are at war, or a war is coming",
+  "zh": "我们正处于战争之中，或战争即将爆发"
+ },
  "decree_trade_reform": {
   "en": "Trade Reform",
   "zh": "贸易改革"

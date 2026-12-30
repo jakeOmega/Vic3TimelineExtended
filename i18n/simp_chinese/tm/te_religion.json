@@ -572,8 +572,8 @@
   "zh": "奢靡与贪婪（不满）"
  },
  "SELECT_TRAIT_MARKET_LIBERAL_UNHAPPY_DESC": {
-  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_market_liberal_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_unhappy_desc$\\n\\n#b $state_upper_strata_expected_sol_add$: #!#r +3#!",
-  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_market_liberal_unhappy$这一#b 不满#![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_unhappy_desc$\\n\\n#b $state_upper_strata_expected_sol_add$：#!#r +3#!"
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_market_liberal_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_unhappy_desc$\\n\\n#b $country_sol_expectations_target_add$: #!#r +1#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_market_liberal_unhappy$这一#b 不满#![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_unhappy_desc$\\n\\n#b $country_sol_expectations_target_add$：#!#r +1#!"
  },
  "SELECT_TRAIT_SOCIAL_DEMOCRAT_HAPPY": {
   "en": "Secular Service (happy)",
@@ -588,16 +588,16 @@
   "zh": "社会和谐（效忠）"
  },
  "SELECT_TRAIT_SOCIAL_DEMOCRAT_LOYAL_DESC": {
-  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_social_democrat_loyal$ #b loyal #![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_loyal_desc$\\n\\n#b $state_lower_strata_expected_sol_add$: #!#g -1#!\\n #b $country_bureaucracy_investment_cost_factor_mult$: #!#g -10%#!",
-  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_social_democrat_loyal$这一#b 效忠#![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_loyal_desc$\\n\\n#b $state_lower_strata_expected_sol_add$：#!#g -1#!\\n #b $country_bureaucracy_investment_cost_factor_mult$：#!#g -10%#!"
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_social_democrat_loyal$ #b loyal #![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_loyal_desc$\\n\\n#b $country_sol_expectations_target_add$: #!#g -0.5#!\\n #b $country_bureaucracy_investment_cost_factor_mult$: #!#g -10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_social_democrat_loyal$这一#b 效忠#![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_loyal_desc$\\n\\n#b $country_sol_expectations_target_add$：#!#g -0.5#!\\n #b $country_bureaucracy_investment_cost_factor_mult$：#!#g -10%#!"
  },
  "SELECT_TRAIT_SOCIAL_DEMOCRAT_UNHAPPY": {
   "en": "Inequality and Injustice (unhappy)",
   "zh": "不平等与不公（不满）"
  },
  "SELECT_TRAIT_SOCIAL_DEMOCRAT_UNHAPPY_DESC": {
-  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_social_democrat_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_unhappy_desc$\\n\\n#b $state_radicals_from_political_movements_mult$: #!#r +10%#!",
-  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_social_democrat_unhappy$这一#b 不满#![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_unhappy_desc$\\n\\n#b $state_radicals_from_political_movements_mult$：#!#r +10%#!"
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_social_democrat_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_unhappy_desc$\\n\\n#b $country_loyalism_increases_full_acceptance_mult$: #!#r -10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_social_democrat_unhappy$这一#b 不满#![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_unhappy_desc$\\n\\n#b $country_loyalism_increases_full_acceptance_mult$：#!#r -10%#!"
  },
  "SELECT_TRAIT_THEOCRATIC_HAPPY": {
   "en": "Ecumenism (happy)",
@@ -628,8 +628,8 @@
   "zh": "团结与统一（满意）"
  },
  "SELECT_TRAIT_TOTALITARIAN_HAPPY_DESC": {
-  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_totalitarian_happy$ #b happy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_happy_desc$\\n\\n#b $political_movement_radicalism_mult$: #!#g -10%#!",
-  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_totalitarian_happy$这一#b 满意#![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_happy_desc$\\n\\n#b $political_movement_radicalism_mult$：#!#g -10%#!"
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_totalitarian_happy$ #b happy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_happy_desc$\\n\\n#b $political_movement_radicalism_from_enactment_disapproval_mult$: #!#g -15%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_totalitarian_happy$这一#b 满意#![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_happy_desc$\\n\\n#b $political_movement_radicalism_from_enactment_disapproval_mult$：#!#g -15%#!"
  },
  "SELECT_TRAIT_TOTALITARIAN_LOYAL": {
   "en": "Order and Obedience (loyal)",
