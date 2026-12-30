@@ -80,3 +80,11 @@ te_io_msg_embargo = {
 	notification_type = feed
 	color = bad
 }
+
+# One of ours has a new chair.
+te_io_msg_chair = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}

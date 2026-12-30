@@ -1,0 +1,200 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: the chair, the veto, dues and sets: triggers
+# (docs/systems/mod_systems/organizations.md)
+# ============================================================================
+
+# ---- the chair --------------------------------------------------------------
+# The member may hold the chair, or stand for it. Scope: country, with scope:te_io_o.
+te_io_chair_fit = {
+	is_country_alive = yes
+	te_io_outsider = no
+	te_io_brought = no
+}
+# Somebody holds it. Scope: organization, saved as te_io_o.
+te_io_chair_stands = {
+	var:te_io_ch ?= { te_io_chair_fit = yes }
+}
+# The member hasn't had its turn. Scope: country, with scope:te_io_o.
+te_io_chair_waits = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		trigger_if = {
+			limit = { has_variable_list = te_io_cd }
+			NOT = { is_target_in_variable_list = { name = te_io_cd target = scope:te_io_tc } }
+		}
+	}
+}
+# Candidate $N$ of the election te_io_events.7 asks about still stands. Scope: the player.
+te_io_chair_choice = {
+	scope:te_io_o ?= {
+		has_tag = te_io_org
+		has_variable_list = te_io_cl
+		var:te_io_cv_$N$ ?= { is_country_alive = yes }
+	}
+}
+# A rival of the chair is next in line (te_io_cx), or stands against it. Scope: organization.
+te_io_chair_rivals_next = {
+	OR = {
+		AND = {
+			has_variable = te_io_cx
+			te_io_chair_opposes = { C = var:te_io_cx }  # REVIEWED 2026-12-30 (tooltip_walk_new): the line above tests it
+		}
+		te_io_chair_opposes = { C = var:te_io_cv_1 }  # REVIEWED 2026-12-30 (tooltip_walk_new): ?= in te_io_chair_opposes
+		te_io_chair_opposes = { C = var:te_io_cv_2 }  # REVIEWED 2026-12-30 (tooltip_walk_new): ?= in te_io_chair_opposes
+		te_io_chair_opposes = { C = var:te_io_cv_3 }  # REVIEWED 2026-12-30 (tooltip_walk_new): ?= in te_io_chair_opposes
+	}
+}
+te_io_chair_opposes = {
+	$C$ ?= {
+		save_temporary_scope_as = te_io_tz
+		scope:te_io_o.var:te_io_ch ?= {
+			has_diplomatic_pact = { who = scope:te_io_tz type = rivalry }
+		}
+	}
+}
+# scope:$C$ may put motions to the members under rule 8: any member, the one with the most
+# prestige, or the chair. Scope: organization.
+te_io_proposes = {
+	OR = {
+		var:te_io_u_8 = 1
+		AND = {
+			var:te_io_u_8 = 2
+			var:te_io_ld ?= { this = scope:$C$ }
+		}
+		AND = {
+			var:te_io_u_8 >= 3
+			var:te_io_ch ?= { this = scope:$C$ }
+		}
+	}
+}
+# The chair would put a motion for scope:$C$: an AI with relations of 20 or better, which it owes
+# no obligation yet. Scope: organization.
+te_io_lends_to = {
+	var:te_io_u_8 >= 3
+	var:te_io_ch ?= {
+		save_temporary_scope_as = te_io_tz
+		is_player = no
+		"relations(scope:$C$)" >= 20
+		scope:$C$ = {
+			NOT = { this = scope:te_io_tz }
+			NOT = { owes_obligation_to = scope:te_io_tz }
+		}
+	}
+}
+# The same, asked of the member in scope about scope:te_io_o.
+te_io_chair_lends = {
+	te_io_brought = no
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = { te_io_lends_to = { C = te_io_tc } }
+}
+
+# ---- the veto ---------------------------------------------------------------
+# Rule 2 lets a great power stop the motion before the members: a big decision, and none that
+# leaves the organization weaker. Scope: organization.
+te_io_veto_holds = {
+	var:te_io_u_2 ?= 4
+	var:te_io_mt > 1  # REVIEWED 2026-12-30 (tooltip_walk_new): every organization has it
+	te_io_undoes = no
+}
+# The member is one that could. Scope: country, with scope:te_io_o.
+te_io_may_veto = {
+	country_rank >= rank_value:great_power
+	te_io_brought = no
+	scope:te_io_o = { te_io_veto_holds = yes }
+}
+# The votes are there: enough for, or as many as against where a majority decides and the chair
+# is for it. Scope: organization.
+te_io_majority = {
+	OR = {
+		var:te_io_y >= te_io_needed  # REVIEWED 2026-12-30 (tooltip_walk_new): set when a motion is made
+		AND = {
+			var:te_io_mx = 1  # REVIEWED 2026-12-30 (tooltip_walk_new): set when a motion is made
+			var:te_io_y > 0  # REVIEWED 2026-12-30 (tooltip_walk_new): set when a motion is made
+			var:te_io_y = var:te_io_x  # REVIEWED 2026-12-30 (tooltip_walk_new): set when a motion is made
+			te_io_chair_for = yes
+		}
+	}
+}
+te_io_chair_for = {
+	var:te_io_u_8 >= 3  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_rules_fill has run
+	has_variable = te_io_ch
+	has_variable_list = te_io_vy
+	is_target_in_variable_list = { name = te_io_vy target = var:te_io_ch }  # REVIEWED 2026-12-30 (tooltip_walk_new): the line above tests it
+}
+
+# ---- dues -------------------------------------------------------------------
+# The member pays: not one in default, nor one that came in with its overlord. Scope: country, with
+# scope:te_io_o.
+te_io_pays_dues = {
+	te_io_brought = no
+	in_default = no
+}
+
+# ---- ready-made sets --------------------------------------------------------
+# The player has picked no rule. Scope: country.
+te_io_picks_none = {
+	NOR = {
+		has_variable = te_io_p_1
+		has_variable = te_io_p_2
+		has_variable = te_io_p_3
+		has_variable = te_io_p_4
+		has_variable = te_io_p_5
+		has_variable = te_io_p_6
+		has_variable = te_io_p_7
+		has_variable = te_io_p_8
+		has_variable = te_io_p_9
+		has_variable = te_io_p_10
+		has_variable = te_io_p_11
+		has_variable = te_io_p_12
+		has_variable = te_io_p_13
+		has_variable = te_io_p_14
+		has_variable = te_io_p_15
+		has_variable = te_io_p_16
+	}
+}
+# What makes each set suit an AI founder. Scope: the founder, with scope:te_io_o its draft.
+# Bad blood with two neighbors it is for.
+te_io_set_cool = {
+	save_temporary_scope_as = te_io_tc
+	any_country = {
+		count >= 2
+		is_adjacent_to_country = scope:te_io_tc
+		te_io_fits = yes
+		"relations(scope:te_io_tc)" < 0
+	}
+}
+# A great power with no equal among those it is for.
+te_io_set_towers = {
+	country_rank >= rank_value:great_power
+	te_io_set_equal = no
+}
+# A great power on speaking terms with another it is for.
+te_io_set_peers = {
+	country_rank >= rank_value:great_power
+	save_temporary_scope_as = te_io_tc
+	any_country = {
+		NOT = { this = scope:te_io_tc }
+		country_rank >= rank_value:great_power
+		te_io_fits = yes
+		"relations(scope:te_io_tc)" >= 0
+	}
+}
+te_io_set_equal = {
+	save_temporary_scope_as = te_io_tc
+	any_country = {
+		NOT = { this = scope:te_io_tc }
+		country_rank >= rank_value:great_power
+		te_io_fits = yes
+	}
+}
+# Three good friends among them, and the technology for shared authority.
+te_io_set_warm = {
+	te_io_share_open = yes
+	save_temporary_scope_as = te_io_tc
+	any_country = {
+		count >= 3
+		NOT = { this = scope:te_io_tc }
+		te_io_fits = yes
+		"relations(scope:te_io_tc)" >= 50
+	}
+}

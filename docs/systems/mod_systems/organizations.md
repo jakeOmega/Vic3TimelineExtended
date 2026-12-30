@@ -24,8 +24,9 @@ decides by relations, need and rivalry.
 
 **Files:** `te_io_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`, `on_actions`, `scripted_guis`,
 `customizable_localization`, `static_modifiers`, `messages`, `modifier_type_definitions`), `events/te_io_events.txt`, the
-alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.py`. Every variable is listed at the head of
-`te_io_effects.txt`.
+alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.py`. The variables are listed at the head of
+`te_io_effects.txt`, and those of the chair, the veto, dues and the ready-made sets at the head of `te_io_chair_effects.txt`,
+`te_io_dues_effects.txt` and `te_io_sets_effects.txt`.
 
 ## Purposes and What They Give
 
@@ -89,27 +90,29 @@ a bonus.
 
 ## Rules
 
-The founder picks fourteen rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
-An organization holds them as `te_io_u_1` to `te_io_u_14`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_14`,
+The founder picks sixteen rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
+An organization holds them as `te_io_u_1` to `te_io_u_16`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_16`,
 and both sets of buttons are `te_io_rule_sgui` (rule × 10 + choice). The default is in bold. An organization from an older save
 gets the defaults (`te_io_rules_fill`).
 
 | Rule | Choices |
 |---|---|
 | 1 Admission | Open to whom it is for, **majority**, two for each against, every member, the founder invites, closed |
-| 2 Big decisions | Majority, **two for each against**, every member. A change that takes strength away (`te_io_loosens`) is always a majority, so nothing locks an organization |
+| 2 Big decisions | Majority, **two for each against**, every member, two for each against and no great power's veto. A change that takes strength away (`te_io_loosens`) is always a majority, so nothing locks an organization |
 | 3 Weight of a vote | **One each**, by rank (4, 3, 2, 1), by population, by GDP (both share out about 100), the member with the most prestige decides |
 | 4 When members are called | **Any attack**, one that demands land or independence, home soil occupied. Defense only |
 | 5 Staying out | Free, 25 relations, prestige too, and a vote on expelling it, **5 relations**. Defense only |
 | 6 Attacking a member | **Nothing**, the seat (**a start's organizations**), infamy (10), both |
 | 7 Leaving | Free, **10 relations with each member**, 5 infamy too |
-| 8 Who proposes | **Any member**, the one with the most prestige |
+| 8 Who proposes | **Any member**, the one with the most prestige, a chair that rotates each year, a chair elected for three years |
 | 9 Subjects | None, **those with their own foreign policy** (dominions, protectorates, tributaries), any, any and a member's come in with it |
 | 10 Other memberships | **Allowed**, no other for defense (**the default for one that has defense among its purposes**), none for any purpose of its own |
 | 11 Shared authority | **None**, 25 from each member, 50 |
 | 12 Tariffs | **Each its own**, halved, none. Trade only |
 | 13 Keeping the peace | **Not asked**, 15% more infamy, 30%. Consultation only |
 | 14 Embargoing a member | **Nothing**, a vote on expelling it, the seat |
+| 15 Dues | **None**, 0.1% of GDP a year, 0.25% |
+| 16 Dues pay for | **Poorer members**, members under attack (**the default for one that has defense among its purposes**), strength. Shown while there are dues |
 
 **Strength is the sum of the rules** (the owner, 2026-12-28; `te_io_strength_raw`). The charter and its three levels are gone. The usual
 rules make 100%, and the sum is held between 50% and 300%:
@@ -125,6 +128,7 @@ rules make 100%, and the sum is held between 50% and 300%:
 | When called (defense) | land 25, home soil 50 | |
 | Tariffs (trade) | | halved 25, none 50 |
 | Keeping the peace (consultation) | | 15% 25, 30% 50 |
+| Dues, while they pay for strength | | 0.1% 25, 0.25% 50 |
 
 - **Rule 14** (the owner, 2026-12-28: turning on a member is for the members to rule on, since the USA and Cuba both sit in the World Trade
   Organization) looks once a month (`te_io_turned_month`) for a member with an embargo on another, an old one included, and answers each
@@ -163,8 +167,50 @@ rules make 100%, and the sum is held between 50% and 300%:
   incorporated state half held by the attacker (`gm_state_tr_occupied_by`), and in an organization for a region the state has
   to lie in it: NATO and the Falklands (the owner likes this one).
 - **A vote on expelling** (rule 5) waits in `te_io_q` until no other motion stands. A start's held members aren't queued.
-- The AI founds with the defaults and proposes changes to rules 11 to 13 alone. It votes on any by its relations with whoever
-  moved it, and on rule 3 by what the change does to its own say.
+- The AI founds with a ready-made set (below) and proposes changes to rules 11 to 13, 2, 8, 15 and 16. It votes on any by its relations
+  with whoever moved it, on rule 3 by what the change does to its own say, and on 2, 8, 15 and 16 by what they do for it (`te_io_order_need`).
+
+### The chair and the veto
+
+From the new-rules design of 2026-12-30, ranked for the owner in "New rules for international organizations". Every figure in this section and the next two is a first
+proposal, not yet seen in game.
+
+- **The chair** (rule 8, choices 3 and 4) is `te_io_ch`, with `te_io_cm` months left (`te_io_chair_month`). Rotating, it passes each year to the member with the most
+  prestige that hasn't had its turn (`te_io_cd`), and starts over once all have. Elected, the three members with the most prestige stand, the one in the chair among them;
+  members vote with the weight rule 3 gives them, the AI for the candidate it likes best, and a player is asked by `te_io_events.7` a month before. Until the first
+  election, and when a chair is gone, the leading member holds it for two months.
+- **Only the chair proposes** (`te_io_proposes`), and its vote breaks a tie where a majority decides (`te_io_majority`). An AI chair also puts a motion for a member it has relations of 20
+  or better with and that owes it no obligation yet; that member then owes it one (`te_io_lends_to`, `te_io_chair_debt`), so nobody is shut out. A player in the
+  chair isn't asked by the AI. An AI chair whose rival is next uses its last three months to propose more (`te_io_chair_hurry`).
+- **The veto** (rule 2, choice 4): a great power that votes against can stop a big decision, never an admission nor a change that weakens the
+  organization or lifts an embargo (`te_io_veto_holds`), so the members can always loosen it. It is settled as the vote closes and only if the motion would have carried (`te_io_veto_settle`): whoever vetoes
+  loses 10 relations with each member that voted for. The AI's chance is 1.5 for each point its opinion is below 0, less 10 for each good friend
+  that voted for, 90 at most (`te_io_veto_chance`). The forecast says when a great power that leans against could.
+
+### Dues and the common fund
+
+- **Money moves between treasuries** each month (`te_io_dues_month`) by `add_treasury` and is never rounded, so what members pay is what members get. Only dues that pay for strength are spent.
+  A member in default pays nothing, and neither does a subject that came in with its overlord.
+- **Poorer members:** shared by people times how far GDP per person falls short of the members' together (`te_io_lag`), at most 2% of a member's own GDP a year. If
+  they can't take it all, everyone's dues fall (`te_io_dq`).
+- **Members under attack:** a fund (`te_io_fu`) of at most five years of dues pays one that is attacked (`te_io_pa`) 5% of its GDP a year. It goes back by
+  the size of the members' economies when the dues or their use change, or the organization ends.
+- **Strength** was the owner's idea (2026-12-30).
+- **The AI** weighs what it gets against what it pays (`te_io_dues_view`), both in its stance (`te_io_why_dues`) and, doubled, in its vote.
+
+### Ready-made sets
+
+Six buttons on the founding page set the rules at once (`te_io_set_apply`); each names only what differs from the defaults, and the rules themselves are folded below them. An AI founder draws
+one that suits its place (`te_io_set_ai`), never at a start date.
+
+| Set | Changes | AI founders |
+|---|---|---|
+| 1 Loose Forum | Every member for big decisions, staying out free, leaving free | On bad terms with two neighbors it is for |
+| 2 Alliance of Equals | Nothing | Any |
+| 3 Great Power's Alliance | Votes by rank, prestige too for staying out, the leader proposes | A great power with no equal there |
+| 4 Concert | Great-power veto, votes by rank, rotating chair | A great power on fair terms with another |
+| 5 Common Market | Votes by GDP, tariffs halved | Trade, where its own law sets no tariffs |
+| 6 Close Union | Elected chair, 25 authority, dues of 0.1% for poorer members | Three good friends and the technology |
 
 ## Standards
 

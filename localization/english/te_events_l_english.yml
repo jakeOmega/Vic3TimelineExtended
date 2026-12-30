@@ -7159,6 +7159,13 @@
  te_io_events.2.d:0 "[SCOPE.sCountry('te_io_att').GetName] has moved against [SCOPE.sCountry('te_io_target').GetName], with whom we share an organization for common defense. Its members are asked to stand with the one attacked."
  te_io_events.2.f:0 "The telegram quoted the charter's fifth article in full, then asked for an answer by morning."
  te_io_events.2.t:0 "An Ally Calls"
+ te_io_events.7.a:0 "We back [SCOPE.sCountry('te_io_cv1').GetName]."
+ te_io_events.7.b:0 "We back [SCOPE.sCountry('te_io_cv2').GetName]."
+ te_io_events.7.c:0 "We back [SCOPE.sCountry('te_io_cv3').GetName]."
+ te_io_events.7.d:0 "An organization we belong to elects its chair next month. The three members with the most [concept_prestige] stand, and each member backs one of them. Whoever wins decides for three years which motions come to the vote."
+ te_io_events.7.e:0 "Let the others decide."
+ te_io_events.7.f:0 "\"Each delegation will write one name, fold the paper once and hand it to the clerk. Papers with two names will be returned. The clerk will read the count aloud before luncheon.\""
+ te_io_events.7.t:0 "An Election for the Chair"
 
 #
 # TE_JUDICIARY_EVENTS

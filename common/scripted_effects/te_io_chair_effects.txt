@@ -1,0 +1,434 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: the chair and the veto
+# (docs/systems/mod_systems/organizations.md)
+# ============================================================================
+# Rule 8's rotating and elected chair (te_io_u_8 3 and 4) and rule 2's great-power veto
+# (te_io_u_2 4). On an organization:
+#   te_io_ch, te_io_cm   the member in the chair, and the months it has left there
+#   te_io_cd   list: who has had its turn, while the chair rotates
+#   te_io_cl   list: the candidates, from a month before an election until it is held;
+#              te_io_cv_1 to te_io_cv_3, the same by number, for the player's choice
+#   te_io_cb_1 to te_io_cb_3   lists: the players that back each
+#   te_io_cx   while the next is looked for: who it is
+#   te_io_vl   list: who would veto the motion before the members, were it to carry
+#   te_io_vt   while a motion is settled: who vetoed it
+#   te_io_fg   beside te_io_fy: how many that lean against could veto it
+# On a country, while an election is counted: te_io_cw, the votes it has.
+# Every effect reads scope:te_io_o, the organization.
+
+# ---- the chair --------------------------------------------------------------
+# A month of it. Scope: organization, saved as te_io_o.
+te_io_chair_month = {
+	if = {
+		limit = { var:te_io_u_8 >= 3 }  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+		if = {
+			limit = { has_variable = te_io_cm }
+			change_variable = { name = te_io_cm add = -1 }
+		}
+		if = {
+			limit = {
+				var:te_io_u_8 = 4  # REVIEWED 2026-12-30 (tooltip_walk_new): the limit above reads it
+				te_io_chair_stands = yes
+				var:te_io_cm ?= 1
+			}
+			te_io_chair_call = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					te_io_chair_stands = no
+					NOT = { has_variable = te_io_cm }
+					var:te_io_cm ?= 0
+				}
+			}
+			te_io_chair_pass = yes
+		}
+		te_io_chair_hurry = yes
+	}
+	else = {
+		te_io_chair_forget = yes
+	}
+}
+# The rule on the chair is new, or has changed: whoever held it doesn't keep it. Scope:
+# organization, saved as te_io_o.
+te_io_chair_settle = {
+	te_io_chair_forget = yes
+	if = {
+		limit = { var:te_io_u_8 >= 3 }  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+		te_io_chair_pass = yes
+	}
+}
+te_io_chair_forget = {
+	te_io_var_forget = { N = te_io_ch }
+	te_io_var_forget = { N = te_io_cm }
+	te_io_list_forget = { L = te_io_cd }
+	te_io_chair_ballots_forget = yes
+}
+te_io_chair_ballots_forget = {
+	te_io_list_forget = { L = te_io_cl }
+	te_io_list_forget = { L = te_io_cb_1 }
+	te_io_list_forget = { L = te_io_cb_2 }
+	te_io_list_forget = { L = te_io_cb_3 }
+	te_io_var_forget = { N = te_io_cv_1 }
+	te_io_var_forget = { N = te_io_cv_2 }
+	te_io_var_forget = { N = te_io_cv_3 }
+}
+te_io_list_forget = {
+	if = {
+		limit = { has_variable_list = $L$ }
+		clear_variable_list = $L$
+	}
+}
+# The chair passes on: to the next in line, or to whoever the members elect. Before a first
+# election, or when the chair is gone, the leading member holds it for two months while they
+# choose. Scope: organization, saved as te_io_o.
+te_io_chair_pass = {
+	if = {
+		limit = { var:te_io_u_8 = 3 }  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+		te_io_chair_next = yes
+		set_variable = { name = te_io_cm value = 12 }
+	}
+	else_if = {
+		limit = {
+			has_variable_list = te_io_cl
+			any_in_list = { variable = te_io_cl te_io_chair_fit = yes }
+		}
+		te_io_chair_count = yes
+		set_variable = { name = te_io_cm value = 36 }
+	}
+	else = {
+		te_io_chair_ballots_forget = yes
+		set_variable = { name = te_io_ch value = var:te_io_ld }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_count sets it
+		set_variable = { name = te_io_cm value = 2 }
+	}
+	te_io_tell_members = { MSG = te_io_msg_chair }
+	debug_log = "TE_ORGANIZATIONS chair rule=[THIS.Var('te_io_u_8').GetValue|0] country=[THIS.Var('te_io_ch').GetCountry.GetNameNoFormatting] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+# The next in line: the most prestige among those that haven't had their turn, and once all
+# have, a new round without the one that leaves. Scope: organization, saved as te_io_o.
+te_io_chair_next = {
+	if = {
+		limit = { te_io_chair_stands = yes }
+		var:te_io_ch = { save_scope_as = te_io_cn }  # REVIEWED 2026-12-30 (tooltip_walk_new): the limit above tests it
+		add_to_variable_list = { name = te_io_cd target = scope:te_io_cn }
+	}
+	te_io_chair_find = yes
+	if = {
+		limit = { NOT = { has_variable = te_io_cx } }
+		te_io_list_forget = { L = te_io_cd }
+		if = {
+			limit = { te_io_chair_stands = yes }
+			var:te_io_ch = { save_scope_as = te_io_cn }  # REVIEWED 2026-12-30 (tooltip_walk_new): the limit above tests it
+			add_to_variable_list = { name = te_io_cd target = scope:te_io_cn }
+		}
+		te_io_chair_find = yes
+		te_io_list_forget = { L = te_io_cd }
+	}
+	if = {
+		limit = { has_variable = te_io_cx }
+		set_variable = { name = te_io_ch value = var:te_io_cx }
+		remove_variable = te_io_cx
+	}
+	else = {
+		set_variable = { name = te_io_ch value = var:te_io_ld }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_count sets it
+	}
+}
+# Leaves the next in line in te_io_cx, or nobody. Scope: organization, saved as te_io_o.
+te_io_chair_find = {
+	te_io_var_forget = { N = te_io_cx }
+	ordered_in_list = {
+		variable = te_io_m
+		limit = {
+			te_io_brought = no
+			te_io_chair_waits = yes
+		}
+		order_by = prestige
+		max = 1
+		check_range_bounds = no
+		save_scope_as = te_io_cn
+		scope:te_io_o = {
+			set_variable = { name = te_io_cx value = scope:te_io_cn }
+		}
+	}
+}
+# An AI in the chair whose rival is next in line uses its last three months: it looks again for
+# something to put to the vote. Scope: organization, saved as te_io_o.
+te_io_chair_hurry = {
+	if = {
+		limit = {
+			te_io_idle = yes
+			te_io_chair_stands = yes
+			var:te_io_cm ?= { this <= 3 }
+			var:te_io_ch = { is_player = no }  # REVIEWED 2026-12-30 (tooltip_walk_new): the line above tests it
+		}
+		if = {
+			limit = { var:te_io_u_8 = 3 }  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+			te_io_chair_find = yes
+		}
+		if = {
+			limit = { te_io_chair_rivals_next = yes }
+			te_io_ai_move = yes
+		}
+		te_io_var_forget = { N = te_io_cx }
+	}
+}
+
+# ---- an election ------------------------------------------------------------
+# The three members with the most prestige stand, whoever is in the chair among them. Players have
+# a month to say whom they back. Scope: organization, saved as te_io_o.
+te_io_chair_call = {
+	te_io_chair_ballots_forget = yes
+	# Each of the three, first to last.
+	ordered_in_list = {
+		variable = te_io_m
+		limit = { te_io_brought = no }
+		order_by = prestige
+		min = 0
+		max = 3
+		check_range_bounds = no
+		save_scope_as = te_io_cn
+		scope:te_io_o = {
+			add_to_variable_list = { name = te_io_cl target = scope:te_io_cn }
+			te_io_chair_number = yes
+		}
+	}
+	every_in_list = {
+		variable = te_io_m
+		limit = {
+			is_player = yes
+			te_io_brought = no
+		}
+		trigger_event = { id = te_io_events.7 }
+	}
+}
+# scope:te_io_cn is the next candidate by number. Scope: organization.
+te_io_chair_number = {
+	if = {
+		limit = { NOT = { has_variable = te_io_cv_1 } }
+		set_variable = { name = te_io_cv_1 value = scope:te_io_cn }
+		scope:te_io_cn = { save_scope_as = te_io_cv1 }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_io_cv_2 } }
+		set_variable = { name = te_io_cv_2 value = scope:te_io_cn }
+		scope:te_io_cn = { save_scope_as = te_io_cv2 }
+	}
+	else = {
+		set_variable = { name = te_io_cv_3 value = scope:te_io_cn }
+		scope:te_io_cn = { save_scope_as = te_io_cv3 }
+	}
+}
+# A player backs candidate $N$. Scope: the player, with scope:te_io_o.
+te_io_chair_back = {
+	save_scope_as = te_io_c
+	scope:te_io_o = {
+		add_to_variable_list = { name = te_io_cb_$N$ target = scope:te_io_c }
+	}
+}
+# Each member's votes go to the candidate it likes best, itself first; a player's to the one it
+# backed. The most votes win, and among equals the most prestige. Scope: organization, saved as te_io_o.
+te_io_chair_count = {
+	every_in_list = {
+		variable = te_io_cl
+		set_variable = { name = te_io_cw value = 0 }
+	}
+	every_in_list = {
+		variable = te_io_m
+		limit = {
+			is_player = no
+			te_io_brought = no
+		}
+		save_scope_as = te_io_c
+		scope:te_io_o = {
+			ordered_in_list = {
+				variable = te_io_cl
+				limit = { te_io_chair_fit = yes }
+				order_by = te_io_chair_taste
+				max = 1
+				check_range_bounds = no
+				change_variable = { name = te_io_cw add = scope:te_io_c.te_io_weight }
+			}
+		}
+	}
+	te_io_chair_count_players = { N = 1 }
+	te_io_chair_count_players = { N = 2 }
+	te_io_chair_count_players = { N = 3 }
+	ordered_in_list = {
+		variable = te_io_cl
+		limit = { te_io_chair_fit = yes }
+		order_by = te_io_chair_tally  # REVIEWED 2026-12-30 (tooltip_walk): no button previews its effect; set at the top of this effect for every candidate
+		max = 1
+		check_range_bounds = no
+		save_scope_as = te_io_cn
+		scope:te_io_o = {
+			set_variable = { name = te_io_ch value = scope:te_io_cn }
+		}
+	}
+	every_in_list = {
+		variable = te_io_cl
+		remove_variable = te_io_cw
+	}
+	te_io_chair_ballots_forget = yes
+}
+te_io_chair_count_players = {
+	if = {
+		limit = {
+			has_variable_list = te_io_cb_$N$
+			var:te_io_cv_$N$ ?= { te_io_chair_fit = yes }
+		}
+		every_in_list = {
+			variable = te_io_cb_$N$
+			limit = {
+				te_io_outsider = no
+				te_io_brought = no
+			}
+			save_scope_as = te_io_c
+			scope:te_io_o.var:te_io_cv_$N$ = {  # REVIEWED 2026-12-30 (tooltip_walk_new): the limit above tests it
+				change_variable = { name = te_io_cw add = scope:te_io_c.te_io_weight }
+			}
+		}
+	}
+}
+
+# A civil war's winner stands where the old government did. Scope: organization.
+te_io_chair_heir = {
+	if = {
+		limit = { var:te_io_cv_$N$ ?= scope:te_cw_loser }
+		set_variable = { name = te_io_cv_$N$ value = scope:te_io_c }
+	}
+}
+
+# ---- asking the chair --------------------------------------------------------
+# The mover isn't the one that may propose, so the chair does it for the mover, who owes it an
+# obligation. Before the motion, which may close at once. Scope: the mover, with scope:te_io_o.
+te_io_chair_debt = {
+	if = {
+		limit = {
+			te_io_may_move = no
+			te_io_chair_lends = yes
+		}
+		scope:te_io_o.var:te_io_ch = { save_scope_as = te_io_cn }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_chair_lends tests it
+		set_owes_obligation_to = { country = scope:te_io_cn setting = yes }
+	}
+}
+
+# ---- the veto ---------------------------------------------------------------
+# A motion that would carry is about to be settled. A great power that voted against may stop
+# it: a player that said it would, an AI by how firmly it is against and how many friends are for it.
+# Whoever does loses 10 relations with each member that voted for. Scope: organization, saved as
+# te_io_o.
+te_io_veto_settle = {
+	if = {
+		limit = {
+			te_io_veto_holds = yes
+			te_io_majority = yes
+			has_variable_list = te_io_vn
+			var:te_io_mw ?= { is_country_alive = yes }
+		}
+		var:te_io_mw = { save_scope_as = te_io_subj }  # REVIEWED 2026-12-30 (tooltip_walk_new): the limit above tests it
+		every_in_list = {
+			variable = te_io_vn
+			limit = {
+				is_player = no
+				te_io_may_veto = yes
+			}
+			save_scope_as = te_io_c
+			random = {
+				chance = te_io_veto_chance
+				scope:te_io_o = {
+					add_to_variable_list = { name = te_io_vl target = scope:te_io_c }
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_variable_list = te_io_vl
+				any_in_list = { variable = te_io_vl te_io_may_veto = yes }
+			}
+			every_in_list = {
+				variable = te_io_vl
+				limit = { te_io_may_veto = yes }
+				save_scope_as = te_io_ve
+				scope:te_io_o = {
+					set_variable = { name = te_io_vt value = scope:te_io_ve }
+					te_io_veto_price = yes
+				}
+			}
+			debug_log = "TE_ORGANIZATIONS veto country=[THIS.Var('te_io_vt').GetCountry.GetNameNoFormatting] motion=[THIS.Var('te_io_mt').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+te_io_veto_price = {
+	if = {
+		limit = { has_variable_list = te_io_vy }
+		every_in_list = {
+			variable = te_io_vy
+			limit = {
+				is_country_alive = yes
+				NOT = { this = scope:te_io_ve }
+			}
+			change_relations = { country = scope:te_io_ve value = -10 }
+		}
+	}
+}
+
+# ---- the AI -----------------------------------------------------------------
+# A member thinks about who proposes, who may veto and the dues (rules 8, 2, 15 and 16), and moves
+# the change if it gains enough by it. Scope: the mover, saved as te_io_mover, te_io_c and te_io_subj,
+# with scope:te_io_o idle.
+te_io_ai_order = {
+	# Variables, since a scope saved in a branch is gone after the list.
+	random_list = {
+		2 = { te_io_ai_order_pick = { R = 8 C = 3 } }
+		2 = { te_io_ai_order_pick = { R = 8 C = 4 } }
+		2 = {
+			trigger = { country_rank >= rank_value:great_power }
+			te_io_ai_order_pick = { R = 2 C = 4 }
+		}
+		2 = { te_io_ai_order_pick = { R = 15 C = 2 } }
+		1 = {
+			trigger = { scope:te_io_o = { var:te_io_u_15 >= 2 } }
+			te_io_ai_order_pick = { R = 15 C = 3 }
+		}
+		2 = {
+			trigger = { scope:te_io_o = { var:te_io_u_15 >= 2 } }
+			te_io_ai_order_pick = { R = 15 C = 1 }
+		}
+		1 = {
+			trigger = { scope:te_io_o = { var:te_io_u_15 >= 2 } }
+			te_io_ai_order_pick = { R = 16 C = 1 }
+		}
+		1 = {
+			trigger = { scope:te_io_o = { var:te_io_u_15 >= 2 } }
+			te_io_ai_order_pick = { R = 16 C = 2 }
+		}
+		1 = {
+			trigger = { scope:te_io_o = { var:te_io_u_15 >= 2 } }
+			te_io_ai_order_pick = { R = 16 C = 3 }
+		}
+	}
+	save_scope_value_as = { name = te_io_rn value = scope:te_io_o.var:te_io_mr }
+	save_scope_value_as = { name = te_io_rc value = scope:te_io_o.var:te_io_mv }
+	# Weighed as if it were before the members.
+	scope:te_io_o = { set_variable = { name = te_io_mt value = 6 } }
+	if = {
+		limit = {
+			scope:te_io_o = { te_io_rule_stands = no }
+			te_io_op_need >= te_io_order_at
+		}
+		te_io_rule_move = yes
+	}
+	else = {
+		scope:te_io_o = {
+			set_variable = { name = te_io_mt value = 0 }
+			remove_variable = te_io_mr
+			remove_variable = te_io_mv
+		}
+	}
+}
+te_io_ai_order_pick = {
+	scope:te_io_o = {
+		set_variable = { name = te_io_mr value = $R$ }
+		set_variable = { name = te_io_mv value = $C$ }
+	}
+}

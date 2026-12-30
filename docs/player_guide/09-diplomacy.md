@@ -752,25 +752,38 @@ under it soon leaves. An organization's page lists the members an embargo stands
 between you and.
 
 **Rules.** On the founding page you also pick the rules, which the members can
-later change by a vote. Until you choose otherwise, an organization works as
-described below.
+later change by a vote. Six ready-made sets each fill in all of them at once, and
+Show Each Rule lets you change any by hand.
+
+| Set | What it changes from the usual rules |
+|---|---|
+| Loose Forum | Every member must agree to a big decision, and staying out and leaving are free |
+| Alliance of Equals | Nothing |
+| Great Power's Alliance | Votes by rank, prestige lost for staying out, and only the leading member proposes |
+| Concert | A great-power veto, votes by rank and a rotating chair |
+| Common Market | Votes by GDP, and tariffs halved |
+| Close Union | An elected chair, 25 authority from each member, and dues of 0.1% of GDP for the poorer members |
+
+Until you choose otherwise, an organization works as described below.
 
 | Rule | You can choose |
 |---|---|
 | Admission | Open to the countries it is for, a majority, two votes for each one against, every member, the founder's invitation, or closed |
-| Big decisions | A majority, two votes for each one against, or every member |
+| Big decisions | A majority, two votes for each one against, every member, or two for each one against with a veto for great powers |
 | Weight of a vote | One each, by rank, by population, by GDP, or only the member with the most prestige |
 | When members are called | Any attack, one that demands land or independence, or once home soil is occupied |
 | Staying out of a call | Free, or a loss of relations, then of prestige, then a vote on expelling the member |
 | Attacking a member | Nothing, the seat, infamy, or both |
 | Embargoing a member | Nothing, a vote on expelling it, or the seat |
 | Leaving | Free, or a loss of relations, then infamy too |
-| Who proposes | Any member, or the one with the most prestige |
+| Who proposes | Any member, the one with the most prestige, a chair that rotates every year, or a chair elected for three years |
 | Subjects | None, self-governing ones (dominions, protectorates and tributaries), any, or any and a member's own come in with it |
 | Shared authority | None, 25 authority from every member, or 50 |
 | Tariffs (trade) | Each member its own, halved, or none |
 | Keeping the peace (consultation) | Not asked, or members gain 15% or 30% more infamy |
 | Other memberships | Allowed, none for defense (usual for a defense organization), or none for any purpose the organization has. A country already in both keeps both |
+| Dues | None, 0.1% of GDP a year, or 0.25% |
+| What dues pay for | Poorer members, members under attack (usual for a defense organization), or strength |
 
 Show Rules on an organization's page lists the rules it has, whether or not you
 are in it. Hover one to see what it does. A motion to change a rule names it, with
@@ -791,6 +804,7 @@ it adds or takes away.
 | When members are called | Land or independence −25%, home soil −50% | |
 | Tariffs | | Halved +25%, none +50% |
 | Keeping the peace | | 15% infamy +25%, 30% infamy +50% |
+| Dues that pay for strength | | 0.1% of GDP +25%, 0.25% +50% |
 
 The tariff rule lowers a member's highest rates by itself, toward every country.
 A free trader gives nothing up. Sharing
@@ -808,6 +822,20 @@ Subjects that come in with their overlord get the bonus but no vote. The overlor
 pays 5 influence for each, doubled for a major power and four times for a great
 one, and they leave when it does.
 
+**The chair.** With a rotating or elected chair, only the member in the chair puts
+motions to the vote, and its vote breaks a tie. The rotating chair starts with the
+member with the most prestige and passes on each year until all have had a turn. An
+election is between the three with the most prestige, and you are asked whom you
+back a month before. If an AI holds the chair, your relations are 20 or better and
+you owe it no obligation, it proposes what you ask, and you then owe it one.
+
+**Dues** go from each treasury every month. Paid to the poorer members, they go to
+those with less GDP per person than the members have together, up to 2% of a
+member's GDP a year. Paid into a fund for members under attack, they build up to five
+years of dues, and an attacked member draws 5% of its GDP a year for as long as the
+money lasts. The fund is shared out again if the members drop it. Dues that pay for
+strength are spent. A country in default pays none.
+
 **Name and emblem.** The page suggests a name. To build your own, pick a form (the
 buttons show the name each gives), a body such as Union or League, and a place:
 your country, capital, region, culture or the world. Then pick one of sixteen
@@ -817,7 +845,9 @@ emblems.
 tells you when your vote is awaited. Admitting a country, or a
 change that makes the organization weaker, needs more votes for than against.
 Expelling a member, acting against a country, embargoing one and any other change
-of a rule need two votes for each one against.
+of a rule need two votes for each one against. Where great powers have a veto, one
+that votes against can stop any of these last. That costs it 10 relations with each
+member that voted for, and the forecast warns you when one might.
 
 The other members vote in the motion's last month. Until then the page shows how
 each leans, and hovering a member lists what moves it: relations with the country

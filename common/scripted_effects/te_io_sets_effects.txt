@@ -1,0 +1,89 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: ready-made sets of rules
+# (docs/systems/mod_systems/organizations.md)
+# ============================================================================
+# Six sets that a founder can start from: 1 a loose forum, 2 an alliance of equals (the usual
+# rules), 3 a great power's alliance, 4 a concert, 5 a common market, 6 a close union. A set names
+# only what it changes; every other rule stays as te_io_rules_usual has it.
+
+# Set scope:te_io_set, as te_io_$P$_ and the rule's number: p for a player's picks, u on an AI's
+# draft. Scope: whoever has them.
+te_io_set_apply = {
+	if = {
+		limit = { scope:te_io_set = 1 }
+		te_io_set_rule = { P = $P$ N = 2 C = 3 }
+		te_io_set_rule = { P = $P$ N = 5 C = 1 }
+		te_io_set_rule = { P = $P$ N = 7 C = 1 }
+	}
+	else_if = {
+		limit = { scope:te_io_set = 3 }
+		te_io_set_rule = { P = $P$ N = 3 C = 2 }
+		te_io_set_rule = { P = $P$ N = 5 C = 3 }
+		te_io_set_rule = { P = $P$ N = 8 C = 2 }
+	}
+	else_if = {
+		limit = { scope:te_io_set = 4 }
+		te_io_set_rule = { P = $P$ N = 2 C = 4 }
+		te_io_set_rule = { P = $P$ N = 3 C = 2 }
+		te_io_set_rule = { P = $P$ N = 8 C = 3 }
+	}
+	else_if = {
+		limit = { scope:te_io_set = 5 }
+		te_io_set_rule = { P = $P$ N = 3 C = 4 }
+		te_io_set_rule = { P = $P$ N = 12 C = 2 }
+	}
+	else_if = {
+		limit = { scope:te_io_set = 6 }
+		te_io_set_rule = { P = $P$ N = 8 C = 4 }
+		te_io_set_rule = { P = $P$ N = 11 C = 2 }
+		te_io_set_rule = { P = $P$ N = 15 C = 2 }
+		te_io_set_rule = { P = $P$ N = 16 C = 1 }
+	}
+}
+te_io_set_rule = {
+	set_variable = { name = te_io_$P$_$N$ value = $C$ }
+}
+# The founding page: the rules picked before go, and the set's come. Scope: the player, with
+# scope:te_io_set.
+te_io_set_choose = {
+	te_io_rule_picks_forget = yes
+	te_io_set_apply = { P = p }
+	if = {
+		limit = { NOT = { scope:te_io_set = 2 } }
+		set_variable = { name = te_io_ps value = scope:te_io_set }
+	}
+}
+# An AI founder starts from the set that suits its place in the world. Scope: organization, its
+# draft, with scope:te_io_fo the founder.
+te_io_set_ai = {
+	# A variable, since a scope saved in a branch is gone after the list.
+	random_list = {
+		40 = { set_variable = { name = te_io_sv value = 2 } }
+		30 = {
+			trigger = { scope:te_io_fo = { te_io_set_cool = yes } }
+			set_variable = { name = te_io_sv value = 1 }
+		}
+		40 = {
+			trigger = { scope:te_io_fo = { te_io_set_towers = yes } }
+			set_variable = { name = te_io_sv value = 3 }
+		}
+		50 = {
+			trigger = { scope:te_io_fo = { te_io_set_peers = yes } }
+			set_variable = { name = te_io_sv value = 4 }
+		}
+		60 = {
+			trigger = {
+				te_io_does = { K = 2 }
+				scope:te_io_fo = { te_io_has_tariffs = no }
+			}
+			set_variable = { name = te_io_sv value = 5 }
+		}
+		30 = {
+			trigger = { scope:te_io_fo = { te_io_set_warm = yes } }
+			set_variable = { name = te_io_sv value = 6 }
+		}
+	}
+	save_scope_value_as = { name = te_io_set value = var:te_io_sv }  # REVIEWED 2026-12-30 (tooltip_walk_new): the list above always sets it
+	remove_variable = te_io_sv
+	te_io_set_apply = { P = u }
+}

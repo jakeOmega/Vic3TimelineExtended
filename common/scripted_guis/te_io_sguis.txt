@@ -6,7 +6,8 @@
 # te_io_o, the organization shown or the founding page's draft, and op, which
 # button. Every block tests `exists = scope:op` before it reads op (#2735).
 
-# op: 1 vote for, 2 vote against, 3 apply, 4 leave, 5 and 6 are no more, 7 lift the embargo. The effect
+# op: 1 vote for, 2 vote against, 3 apply, 4 leave, 5 and 6 are no more, 7 lift the embargo, 8 vote
+# against and veto. The effect
 # asks again what it needs, since two players may press at once.
 te_io_act_sgui = {
 	scope = country
@@ -20,6 +21,11 @@ te_io_act_sgui = {
 		trigger_if = {
 			limit = { scope:op = 3 }
 			te_io_outsider = yes
+		}
+		trigger_else_if = {
+			limit = { scope:op = 8 }
+			te_io_is_member = yes
+			te_io_may_veto = yes
 		}
 		trigger_else_if = {
 			limit = { scope:op = 7 }
@@ -39,7 +45,12 @@ te_io_act_sgui = {
 		exists = scope:te_io_o
 		exists = scope:te_io_c
 		trigger_if = {
-			limit = { scope:op <= 2 }
+			limit = {
+				OR = {
+					scope:op <= 2
+					scope:op = 8
+				}
+			}
 			custom_tooltip = {
 				text = te_io_need_vote
 				scope:te_io_o = { te_io_waits = { C = te_io_c } }
@@ -94,7 +105,12 @@ te_io_act_sgui = {
 			save_scope_as = te_io_mover
 			save_scope_as = te_io_subj
 			if = {
-				limit = { scope:op <= 2 }
+				limit = {
+					OR = {
+						scope:op <= 2
+						scope:op = 8
+					}
+				}
 				if = {
 					limit = {
 						scope:te_io_o = { te_io_waits = { C = te_io_c } }
@@ -105,6 +121,12 @@ te_io_act_sgui = {
 					}
 					else = {
 						te_io_vote = { L = te_io_vn N = te_io_x }
+						if = {
+							limit = { scope:op = 8 }
+							scope:te_io_o = {
+								add_to_variable_list = { name = te_io_vl target = scope:te_io_c }
+							}
+						}
 					}
 					scope:te_io_o = { te_io_motion_check = yes }
 				}
@@ -127,6 +149,7 @@ te_io_act_sgui = {
 						scope:te_io_o.var:te_io_jt ?= { is_country_alive = yes }
 					}
 					scope:te_io_o.var:te_io_jt = { save_scope_as = te_io_subj }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit above tests it
+					te_io_chair_debt = yes
 					te_io_motion = { M = 8 }
 				}
 			}
@@ -192,9 +215,9 @@ te_io_row_sgui = {
 			custom_tooltip = {
 				text = te_io_need_proposer
 				scope:te_io_rw.var:te_io_ro ?= {
-					trigger_if = {
-						limit = { var:te_io_u_8 = 2 }
-						var:te_io_ld ?= { this = scope:te_io_c }
+					OR = {
+						te_io_proposes = { C = te_io_c }
+						te_io_lends_to = { C = te_io_c }
 					}
 				}
 			}
@@ -245,6 +268,16 @@ te_io_row_sgui = {
 			if = {
 				limit = {
 					scope:te_io_o = { te_io_idle = yes }
+				}
+				# The founder that invites asks nobody.
+				if = {
+					limit = {
+						OR = {
+							scope:op > 1
+							scope:te_io_o.var:te_io_u_1 <= 4
+						}
+					}
+					te_io_chair_debt = yes
 				}
 				if = {
 					limit = { scope:op = 1 }
@@ -463,6 +496,7 @@ te_io_standard_sgui = {
 					}
 					te_io_standard_tech = yes
 				}
+				te_io_chair_debt = yes
 				te_io_standard_move = yes
 			}
 			root = { te_io_window = yes }
@@ -778,6 +812,7 @@ te_io_rule_sgui = {
 			if = {
 				limit = { var:te_io_dr ?= scope:te_io_o }
 				te_io_rule_put = { P = p }
+				te_io_var_forget = { N = te_io_ps }
 				te_io_draft_show = yes
 			}
 			else_if = {
@@ -790,6 +825,7 @@ te_io_rule_sgui = {
 				save_scope_as = te_io_c
 				save_scope_as = te_io_mover
 				save_scope_as = te_io_subj
+				te_io_chair_debt = yes
 				te_io_rule_move = yes
 				root = { te_io_window = yes }
 			}
