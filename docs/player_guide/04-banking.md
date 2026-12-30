@@ -24,19 +24,22 @@ Cooperative Finance Dashboard under Cooperative Ownership. Its description
 changes with the title and explains what the readings mean in that economy. The
 model is the same in all three; the phase effects and the tools differ.
 
-Every country has the entry from the start of the game, but its financial
-cycle starts only once you have researched Stock Exchange and own an Urban
-Center of level 5 or higher. Until then the entry shows the cycle as Not
-Started, with the two conditions on hover. You see your Monetary Policy
-readings, Credit Standing and Rate Paid among them, but the banking tools
-and the central bank's controls stay grayed, and nothing in the cycle happens:
-no crashes, banking events or contagion. When you meet both conditions during
-the game, a notice tells you the cycle has begun. It starts at Stable with no momentum or bubble,
-and keeps running for the rest of the game, even if the city later shrinks. If
-a revolution succeeds, the new government
-carries on the cycle and the central bank where the old one left them (see
-[After a revolution](06-politics.md#after-a-revolution)), with the policies you
-had switched on, at no new cost. A Bank Holiday ends, and a tool the new
+Every country has the entry from the start of the game, but its financial cycle
+starts only once you have researched Stock Exchange and own an Urban Center of
+level 5 or higher. Until then the entry shows the cycle as Not Started, with the
+two conditions on hover. You see your Monetary Policy readings, Credit Standing
+and Rate Paid among them, but the banking tools and the central bank's controls
+stay grayed, and nothing in the cycle happens: no crashes, banking events or
+contagion.
+
+When you meet both conditions during the game, a notice tells you the cycle has
+begun. It starts at Stable with no momentum or bubble, and keeps running for the
+rest of the game, even if the city later shrinks.
+
+If a revolution succeeds, the new government carries on the cycle and the
+central bank where the old one left them (see [After a
+revolution](06-politics.md#after-a-revolution)), with the policies you had
+switched on, at no new cost. A Bank Holiday ends, and a tool the new
 government's economic system or money can't use is dropped. Any your budget no
 longer covers are lifted, as after a law change.
 
@@ -242,18 +245,22 @@ more radicals.
 The journal entry and the Budget panel's Banking tab show the same overview and
 sections, in the same order. The overview at the top is always shown: the four
 bars, then six boxes, two to a row, each with its icon on the left and three
-lines beside it: a caption, a word and a figure. Hover a caption for what the
-term means, and hover the box for the reading in detail; the cycle's tooltips
-also list what pushes it each month. Hover the word for what that reading does:
-the phase's monthly modifiers (they differ for a market, a command and a
-cooperative economy) and its crash risk, what a band of momentum or bubble
-pressure means for the cycle and the crash roll, what the stance and the price
-band put on your country, and what holds the budget's points. For the cycle
-value, momentum and bubble pressure, the third line is next month's range (see
-[Cycle value, momentum and bubble pressure](#cycle-value-momentum-and-bubble-pressure)),
-with a tooltip of its own. With momentum Overheating the range has no top for
-the cycle value, which reads "+4.2 or more", and no bottom for momentum; with
-momentum in Freefall it is the reverse.
+lines beside it: a caption, a word and a figure.
+
+Hover a caption for what the term means, and hover the box for the reading in
+detail; the cycle's tooltips also list what pushes it each month. Hover the word
+for what that reading does: the phase's monthly modifiers (they differ for a
+market, a command and a cooperative economy) and its crash risk, what a band of
+momentum or bubble pressure means for the cycle and the crash roll, what the
+stance and the price band put on your country, and what holds the budget's
+points.
+
+For the cycle value, momentum and bubble pressure, the third line is next
+month's range (see [Cycle value, momentum and bubble
+pressure](#cycle-value-momentum-and-bubble-pressure)), with a tooltip of its
+own. With momentum Overheating the range has no top for the cycle value, which
+reads "+4.2 or more", and no bottom for momentum; with momentum in Freefall it
+is the reverse.
 
 | Caption | Icon | Word | Third line |
 |---|---|---|---|
@@ -325,15 +332,17 @@ Switching a tool on has a small price, the same for every tool you use from
 cycle to cycle: 0.5% of pops radicalize, or, for Open-Market Operations, the
 directed-credit sectors and Export Credit Facility, 0.2% of GDP comes out of the
 treasury. Lifting the tool costs nothing, so neither does a lift forced by a law
-change or by the tool's own conditions ending. Expand Deposit Guarantee works the
-other way round: 2% of pops turn loyalist when you expand it and 2.5% radicalize
-when you withdraw it, so a round trip nets the same 0.5%. Moral Suasion costs
-nothing either way. The four crisis tools (Bank Holiday, Emergency Liquidity,
-Asset Relief and Bail-in) have a larger price of their own, and Capital Controls
-costs infamy and great-power relations. Sterilization and Emergency Import
-Financing also add a weekly government expense while they run,
-a quarter of their monthly rate, so a year costs 13 months' worth. It shows in the
-Budget panel under Banking, and their tooltips show the current weekly cost.
+change or by the tool's own conditions ending. Expand Deposit Guarantee works
+the other way round: 2% of pops turn loyalist when you expand it and 2.5%
+radicalize when you withdraw it, so a round trip nets the same 0.5%. Moral
+Suasion costs nothing either way.
+
+The four crisis tools (Bank Holiday, Emergency Liquidity, Asset Relief and
+Bail-in) have a larger price of their own, and Capital Controls costs infamy and
+great-power relations. Sterilization and Emergency Import Financing also add a
+weekly government expense while they run, a quarter of their monthly rate, so a
+year costs 13 months' worth. It shows in the Budget panel under Banking, and
+their tooltips show the current weekly cost.
 
 ### Market economy banking tools
 
@@ -436,18 +445,18 @@ The sectors are priced and built differently, so they are not interchangeable.
 Heavy Industry is the strongest push and the one that overheats a cycle, so it
 costs the most, adds emissions, and is the sector to lift first when the cycle
 warms. Armaments pushes as hard with almost no bubble pressure, but it pays only
-where you build or buy military goods. Infrastructure adds the least bubble
-pressure of the five and is the one to hold into a recovery, though it is also the
-weakest rescue in a slump. Agriculture gives the least momentum for its bubble
-pressure, which is why it is cheap. Electrification covers only power plants,
-which makes it the cheapest sector and a modest one. Heavy Industry also builds
-high-tech industry faster, because high tech is part of it.
+where you build or buy military goods. Infrastructure also adds little bubble
+pressure and is the one to hold into a recovery, though it is a weak rescue in a
+slump. Agriculture gives the least momentum for its bubble pressure, which is
+why it is cheap. Electrification covers only power plants, which makes it the
+cheapest sector and a modest one. Heavy Industry also builds high-tech industry
+faster, because high tech is part of it.
 
 Under Directed Credit & Development Banks the second sector has to fit in its 5
 points. Electrification fits beside any sector, and Agriculture beside
 Infrastructure or Armaments. A National Bank's sixth point adds Infrastructure
-with Armaments, and Heavy Industry with Agriculture. Heavy Industry never runs
-beside Infrastructure or Armaments.
+with Armaments, and Heavy Industry with Agriculture. Heavy Industry beside
+Infrastructure or Armaments takes 7.
 
 Export Credit Facility, listed under External & Currency, is the credit tool for
 exporters. It gives +25% export advantage, +0.05 momentum and +0.15 bubble
@@ -485,14 +494,15 @@ A Bank Holiday is the first answer to a Panic: it stops the fall at once, holds
 it while the banks are shut and keeps a trading partner's crash out, but you get
 one every five years. It ends by itself after 90 days and the banks reopen with
 +1 momentum. You can end it sooner to stop paying for it, but then the banks
-reopen without the bounce. Emergency
-Liquidity lifts the cycle most at once, but only the first time you open it in
-a crisis: reopen it before the cycle has held at Stable or above for 12 months
-and you get neither the +12 nor the +10 bubble pressure. Closing it hands most
-of its cost back, so close it once you are out of the slump, before its bubble
-pressure feeds the next boom. If you leave it open, it closes itself, refund
-included, after those 12 months. A deposit guarantee is cheap to open and costly to
-withdraw, so keep it for a lasting slump.
+reopen without the bounce.
+
+Emergency Liquidity lifts the cycle most at once, but only the first time you
+open it in a crisis: reopen it before the cycle has held at Stable or above for
+12 months and you get neither the +12 nor the +10 bubble pressure. Closing it
+hands most of its cost back, so close it once you are out of the slump, before
+its bubble pressure feeds the next boom. If you leave it open, it closes itself,
+refund included, after those 12 months. A deposit guarantee is cheap to open and
+costly to withdraw, so keep it for a lasting slump.
 
 In a Panic in a market economy, while neither the Bank Holiday nor Emergency
 Liquidity is running and one of them is open to you (the holiday off its
@@ -502,13 +512,15 @@ the top of the screen. It goes once either runs.
 Asset Relief Program and Bail-in Regime exclude each other. Asset Relief lifts
 the cycle twice as fast, at 2.5% of GDP and a standing cost in tax and
 bureaucracy; a bail-in costs the treasury nothing and angers the upper strata
-instead. Open-Market Operations is what is left when you can't cut any further:
-under the full Banking System it needs Fiat Money or Digital Currency with your
-policy rate at its floor. Its inflation pressure grows with the shortfall: 1
-point with inflation on its 2% target or above, half a point more for each point
-below, up to 5 points from −6% down. A bank running its mandate also buys assets
-itself at the floor (see [When the bank cannot cut](#when-the-bank-cannot-cut));
-that adds to this tool rather than replacing it.
+instead.
+
+Open-Market Operations is what is left when you can't cut any further: under the
+full Banking System it needs Fiat Money or Digital Currency with your policy
+rate at its floor. Its inflation pressure grows with the shortfall: 1 point with
+inflation on its 2% target or above, half a point more for each point below, up
+to 5 points from −6% down. A bank running its mandate also buys assets itself at
+the floor (see [When the bank cannot cut](#when-the-bank-cannot-cut)); that adds
+to this tool rather than replacing it.
 
 The AI declares a Bank Holiday and opens Emergency Liquidity in a Panic, or in a
 Downturn that is still falling fast. It expands the deposit guarantee in a
@@ -536,17 +548,18 @@ Standard with National Bank Established, the gap between your policy rate and
 the World Rate moves gold in and out of the central bank's vault. On a floating
 currency (Fiat Money or Digital Currency with a national bank, or a Gold
 Standard whose convertibility is suspended) it moves the target your Exchange
-Rate Index heads for instead (see
-[The exchange-rate index and capital controls](#the-exchange-rate-index-and-capital-controls)).
+Rate Index heads for instead (see [The exchange-rate index and capital
+controls](#the-exchange-rate-index-and-capital-controls)).
+
 On Commodity Money no rate of yours moves money across the border, so Capital
 Controls does nothing there beyond its modifiers and the other three flow tools
-are unavailable. Each tool's tooltip has an "On this currency" line that says what it
-does on the currency you have, with the figure it changes now and with the
-tool.
+are unavailable. Each tool's tooltip has an "On this currency" line that says
+what it does on the currency you have, with the figure it changes now and with
+the tool.
 
 | Intervention | What you gain | What you pay or give up |
 |---|---|---|
-| Capital Controls | Your interest rate moves a quarter as much money across the border, in or out. On gold the World Rate Gap counts at a quarter, both for the gold it moves and for the Peg Confidence a low rate drains; on a floating currency the rate's push on the exchange rate falls to a quarter. Under a treaty peg, an overvalued peg loses a quarter as much Peg Confidence. | Infamy and great-power relations when imposed, and a step of Trapped Capital for each peacetime year it stays on. It does nothing for a currency distrusted for its inflation or its debts. |
+| Capital Controls | Your interest rate moves a quarter as much money across the border, in or out. On gold the World Rate Gap counts at a quarter, both for the gold it moves and for the Peg Confidence a low rate drains; on a floating currency the rate's push on the exchange rate falls to a quarter. Under a treaty peg, an overvalued peg loses a quarter as much Peg Confidence. | Infamy and great-power relations when imposed, 100 influence and −5% bureaucracy while it runs, and a step of Trapped Capital for each peacetime year it stays on. It does nothing for a currency distrusted for its inflation or its debts. |
 | Restrict Speculative Inflows | Money drawn in by a rate above the world's arrives at half speed, and money leaving is not slowed. On gold it halves the gold, and so the Borrowed Gold, that a high rate brings in; on a floating currency it halves the rise a high real rate gives the exchange rate. | −3% bureaucracy and slightly slower credit growth. Bubble pressure also falls. On gold the vault fills more slowly. |
 | Sterilization | Money crossing the border moves prices at home less. On gold it removes 75% of the inflation pressure from incoming gold; on a floating currency the exchange rate moves toward its target at half speed, up or down, so a fall reaches prices more slowly and a rise reaches exporters more slowly. | 0.01% of annual GDP a month, charged weekly as a government expense, with slightly slower credit growth and less bubble pressure. On gold, foreign lenders retain their claims on the vault, and outgoing gold still causes deflation. |
 | Limit Foreign-Currency Borrowing | Gradually reduces the risk premium caused by a currency below par, reaching half that component after about 24 months. On metal your currency stays at par unless you devalue, so the tool is hidden there. | Adds 0.25 percentage points of risk premium while active and slows credit growth. Protection takes time to build; it also takes about 24 months to disappear after you lift the limits. |
@@ -569,16 +582,17 @@ switching it off and back on does not reset the cost.
 
 Sterilization ends if the treasury cannot cover a month of it. The surrender
 requirement's purchases stay monthly: the treasury pays the same day, and the
-same sum, as the vault receives. Restrict Speculative Inflows, Sterilization
-and the surrender requirement end when your rate no longer moves money across
-the border: on Commodity Money, or without a national bank setting your own
-rate. Moving between gold and a floating currency, by suspending convertibility
-for instance, changes what they do but does not lift them. Limit
-Foreign-Currency Borrowing is lifted when your currency comes to be held at par
-on metal, and its protection then unwinds as after any repeal. Other tools are
-lifted when their law or monetary requirements no longer hold. Restrict Speculative Inflows and the surrender
-requirement share Capital Controls' wartime exception to restrictive financial
-regulation laws.
+same sum, as the vault receives. Restrict Speculative Inflows, Sterilization and
+the surrender requirement end when your rate no longer moves money across the
+border: on Commodity Money, or without a national bank setting your own rate.
+Moving between gold and a floating currency, by suspending convertibility for
+instance, changes what they do but does not lift them.
+
+Limit Foreign-Currency Borrowing is lifted when your currency comes to be held
+at par on metal, and its protection then unwinds as after any repeal. Other
+tools are lifted when their law or monetary requirements no longer hold.
+Restrict Speculative Inflows and the surrender requirement share Capital
+Controls' wartime exception to restrictive financial regulation laws.
 
 The AI restricts inflows when positive rate pressure accompanies an Expansion
 or hotter cycle, and sterilizes when gold is arriving during those phases or,
@@ -736,6 +750,7 @@ Overriding the bank there, and each step of loosening the mandate, spends it.
 The record fades by half in about six years, and at its best or worst it is
 worth about a step of law: it adds up to 0.15 to the credibility your laws give,
 or takes up to 0.15 away.
+
 An AI bank moves to Growth at war, unless its country is deep in debt, and back
 to the Dual Mandate in peace or once the debt is high. It waits out the same
 year between changes.
@@ -751,20 +766,22 @@ much standing wage and price pressure.
 Under Central Bank Independence the mandate is an act on the law rather than a
 dashboard choice: the Inflation Targeting Act or the Dual Mandate Act. When the
 law has no act, because it has just passed or an act was repealed, the event
-What the Bank Is For asks you to pass one. The Industrialists gain approval
-for the Inflation Targeting Act and the Trade Unions for the Dual Mandate Act,
-and each loses it when the other's act passes. An interest group can also
-sponsor an act while the law is debated, and the Central Bank Independence
-Debate's compromise passes the Dual Mandate Act. The bank moves to the act's
-mandate 12 months after it passes. The dashboard shows the act in a Mandate by
-Law row in place of the mandate buttons, and a Takes Effect In row counts the
-months down. To change the act, repeal it in the law panel, which needs an
-interest group in government that opposes it. By default the Trade Unions and
-Rural Folk oppose the Inflation Targeting Act, and the Industrialists, Petite
-Bourgeoisie and Intelligentsia the Dual Mandate Act.
-On a convertible gold standard an independent bank defends the peg whatever
-its act says. AI countries pass and follow acts the same way, so an
-independent AI bank does not loosen for a war.
+What the Bank Is For asks you to pass one. The Industrialists gain approval for
+the Inflation Targeting Act and the Trade Unions for the Dual Mandate Act, and
+each loses it when the other's act passes. An interest group can also sponsor an
+act while the law is debated, and the Central Bank Independence Debate's
+compromise passes the Dual Mandate Act.
+
+The bank moves to the act's mandate 12 months after it passes. The dashboard
+shows the act in a Mandate by Law row in place of the mandate buttons, and a
+Takes Effect In row counts the months down. To change the act, repeal it in the
+law panel, which needs an interest group in government that opposes it. By
+default the Trade Unions and Rural Folk oppose the Inflation Targeting Act, and
+the Industrialists, Petite Bourgeoisie and Intelligentsia the Dual Mandate Act.
+
+On a convertible gold standard an independent bank defends the peg whatever its
+act says. AI countries pass and follow acts the same way, so an independent AI
+bank does not loosen for a war.
 
 ### When the bank cannot cut
 
@@ -1064,12 +1081,13 @@ the Leverage Advantage it needs to invite that country into its bloc (see [Other
 power bloc changes](09-diplomacy.md#other-power-bloc-changes)). Bloc or not, the
 stronger party also builds Involvement in the regions where the weaker is local:
 up to 2,000 from either peg or a receivership, and 1,000 from a swap line or a
-guarantee (see [Treaty articles](09-diplomacy.md#treaty-articles)). A country may
-receive only one swap line at a time. A treaty pegger at Peg Confidence 20 gets
-The Peg Under Siege: impose capital controls for a year (+40 confidence), break
-the peg by leaving the treaty, or re-peg lower. AI countries look for a swap line when
-their peg wobbles and a guarantee when heavily in debt, and are reluctant to peg
-their own currency.
+guarantee (see [Treaty articles](09-diplomacy.md#treaty-articles)).
+
+A country may receive only one swap line at a time. A treaty pegger at Peg
+Confidence 20 gets The Peg Under Siege: impose capital controls for a year (+40
+confidence), break the peg by leaving the treaty, or re-peg lower. AI countries
+look for a swap line when their peg wobbles and a guarantee when heavily in
+debt, and are reluctant to peg their own currency.
 
 Each side signs for its own reasons:
 
@@ -1100,13 +1118,14 @@ from tier III and their banks from tier IV, each in proportion to the member's
 GDP beside its own. What it earns depends on its currency's reach, which grows
 with the economies that use its money beside its own. Reach is a half when they
 come to 15% of the leader's GDP and three quarters at 45%, so the first adopters
-count most; the Monetary Union row's tooltip shows it. Seigniorage and the cut
-in risk premium are the tier's figures times reach: at tier V with a reach of a
-half, the leader mints 0.75% of its GDP a year and pays 0.75 points less. The
-cut is risk premium, not credit standing, so it counts even for a country whose
-credit standing is already at its floor. A leader at its floor also has the
-reserve-currency cut an anchor gets, since its adopters count toward it as
-pegs do; it gets the larger of the two cuts, not both.
+count most; the Monetary Union row's tooltip shows it.
+
+Seigniorage and the cut in risk premium are the tier's figures times reach: at
+tier V with a reach of a half, the leader mints 0.75% of its GDP a year and pays
+0.75 points less. The cut is risk premium, not credit standing, so it counts
+even for a country whose credit standing is already at its floor. A leader at
+its floor also has the reserve-currency cut an anchor gets, since its adopters
+count toward it as pegs do; it gets the larger of the two cuts, not both.
 
 The seigniorage figures are before minting bonuses, which raise it as they
 raise all your minting: 10% under Fiat Money or 25% under Digital Currency, and
@@ -1118,30 +1137,30 @@ seigniorage in pounds a week, before the bonuses and with them.
 
 The intervention points are room in [the intervention
 budget](#the-intervention-budget) for more tools at once: under Central Bank
-Independence, two of them keep the three leaning tools on beside Expand Deposit
-Guarantee. A leader under Unregulated Banking gets none, and no country under
-that law is in the banking union, leader or adopter: it gets neither the
-union's intervention point nor its steadier cycle, and its Monetary Union row
-says so. If the points go, because the last adopter leaves,
-the bloc loses the tier or you stop leading, the tools your budget no longer
-covers are lifted one a month. A country under Excess Private Construction gets
-none of the extra pool contribution.
+Independence, two of them keep the three two-point leaning tools on beside
+Expand Deposit Guarantee. A leader under Unregulated Banking gets none, and no
+country under that law is in the banking union, leader or adopter: it gets
+neither the union's intervention point nor its steadier cycle, and its Monetary
+Union row says so. If the points go, because the last adopter leaves, the bloc
+loses the tier or you stop leading, the tools your budget no longer covers are
+lifted one a month. A country under Excess Private Construction gets none of the
+extra pool contribution.
 
 Adopting needs Fiat Money or Digital Currency with a national bank, inflation
 within 3 points of the leader's and debt under half your credit limit. An
 adopter keeps its own banking cycle and inflation, but goods traded in one money
 sell at one price, so its inflation is pulled toward the leader's, harder the
-further apart they are. Leaving
-worsens your credit standing for ten years, costs investment pool, relations and
-bloc cohesion, and bars you for ten years. A leader can Press for Convergence at
-50 influence per holdout, which waives the debt condition and puts The Question
-of the Common Currency to each holdout; one that refuses costs the bloc cohesion
-and gains Monetary Independence. Under the Monetary Union row a leader sees each
-member: adopted, holding out, or holding out and set to refuse, with what backing
-it costs. The Backstops row lists each treaty partner the same way, received and
-extended, and a Creditors' Consortium's standing guarantee on a line of its own.
-Power blocs in general are covered in [Power
-bloc principles and
+further apart they are. Leaving worsens your credit standing for ten years,
+costs investment pool, relations and bloc cohesion, and bars you for ten years.
+
+A leader can Press for Convergence at 50 influence per holdout, which waives the
+debt condition and puts The Question of the Common Currency to each holdout; one
+that refuses costs the bloc cohesion and gains Monetary Independence. Under the
+Monetary Union row a leader sees each member: adopted, holding out, or holding
+out and set to refuse, with what backing it costs. The Backstops row lists each
+treaty partner the same way, received and extended, and a Creditors'
+Consortium's standing guarantee on a line of its own. Power blocs in general are
+covered in [Power bloc principles and
 identities](09-diplomacy.md#power-bloc-principles-and-identities).
 
 ### Currency boards for subjects
@@ -1156,13 +1175,13 @@ board.
 ### How the AI runs monetary policy
 
 AI countries always delegate. They run Peg Defense on a convertible gold
-standard, Growth at war or with debt at half their credit limit, and Price
-Stability otherwise. Once Fiat Money is open to them they stop favoring gold and
-lean toward fiat, more so in later eras, in deflation and while convertibility
-is suspended; at the end of a suspension they keep the paper more often the
-later the era and the deeper the slump. They print money only at war with heavy debt and stop
-gradually afterwards, and a gold-standard AI tops up its vault when it is under
-a quarter full and the treasury is flush.
+standard, Growth at war while their debt is under half their credit limit, and
+the Dual Mandate otherwise. Once Fiat Money is open to them they stop favoring
+gold and lean toward fiat, more so in later eras, in deflation and while
+convertibility is suspended; at the end of a suspension they keep the paper more
+often the later the era and the deeper the slump. They print money only at war
+with heavy debt and stop gradually afterwards, and a gold-standard AI tops up
+its vault when it is under a quarter full and the treasury is flush.
 
 ## The Simplified banking setting
 
@@ -1288,13 +1307,16 @@ scandals, mortgage-backed securities, shadow banking and many more, with their
 own versions for command economies and cooperatives. Which ones can fire depends
 on the phase, the bubble, your technology and your economic system. After one,
 no random banking event fires for at least four and a half years, and none in a
-crash month: expect one every five to nine years.
-Their options move the cycle's readings, and the tooltip shows by how much. The
-Sovereign Debt Scare, drawn only while your debt is past a quarter of your
+crash month: expect one every five to nine years. Their options move the cycle's
+readings, and the tooltip shows by how much.
+
+The Sovereign Debt Scare, drawn only while your debt is past a quarter of your
 credit limit, can end in a partial default, the quarter haircut of
 [Restructuring the public debt](#restructuring-the-public-debt) at the same
 price. Its central bank option, where your bank may monetize the deficit under
 the full Banking System, has the bank buy government bonds: Monetize Deficit
 rises one level for 12 months, with that level's inflation and risk premium,
-then steps back. A few tie into the banking tools: The Bank Holiday appears only when you could
+then steps back.
+
+A few tie into the banking tools: The Bank Holiday appears only when you could
 declare one, and its first option does.
