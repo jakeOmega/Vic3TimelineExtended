@@ -6241,6 +6241,10 @@ decolonization_events.74 = {
 			country = scope:decol_iw_gp_metropole
 			value = -20
 		}
+		change_relations = {
+			country = scope:decol_iw_gp_rebels
+			value = 20
+		}
 	}
 
 	# Arm the rebels: arms, and a monthly sum into their treasury, while the

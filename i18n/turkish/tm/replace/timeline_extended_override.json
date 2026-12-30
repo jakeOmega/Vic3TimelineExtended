@@ -1,0 +1,791 @@
+{
+ "ARMY_TOO_MANY_EXPECTED_UNITS_OF_THIS_UNIT_GROUP_TOOLTIP": {
+  "en": "@warning! Once the number of [Concept('concept_special_unit','$concept_special_units|q$')] currently [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')] have joined, the [concept_organization] limit for [MilitaryFormation.GetName] will be impacted due to having more #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#! combined than it has #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n\\n#title Total numbers of [Concept('concept_unit','$concept_units|q$')] in each [Concept('concept_combat_unit_group','$concept_combat_unit_group_short|q$')]\\n(Current + [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')]):#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumSpecialUnitsExpected]#! [Concept('concept_special_unit','$concept_special_units|q$')]\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]",
+  "tr": "@warning! [Concept('concept_incoming_units', 'Orduya Alınmakta Olan')] [Concept('concept_special_unit', '$concept_special_units|q$')] de katılınca #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#! ve #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#! sayılarının toplamı, #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! ve #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#! sayılarının toplamından fazla olacağı için [MilitaryFormation.GetName] nizamının [concept_organization] sınırı değişecek.\\n\\n#title Her bir [Concept('concept_combat_unit_group', 'Gruptaki')] toplam [Concept('concept_unit', 'Birim')] sayıları\\n(Şimdikiler + [Concept('concept_incoming_units', 'Orduya Alınmakta Olanlar')]):#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumSpecialUnitsExpected]#! [Concept('concept_special_unit', 'Özel Birim')]\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]"
+ },
+ "ARMY_TOO_MANY_UNITS_OF_THIS_UNIT_GROUP_TOOLTIP": {
+  "en": "@warning! The [concept_organization] limit for [MilitaryFormation.GetName] is impacted due to having more #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#! combined than it has #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n\\n#title Total numbers of [Concept('concept_unit','$concept_units|q$')] in each [Concept('concept_combat_unit_group','$concept_combat_unit_group_short|q$')]\\n(Current + [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')]):#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumSpecialUnitsExpected]#! [Concept('concept_special_unit','$concept_special_units|q$')]\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]",
+  "tr": "@warning! #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#! ve #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#! sayılarının toplamı, #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! ve #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#! sayılarının toplamından fazla olduğu için [MilitaryFormation.GetName] nizamının [concept_organization] sınırı değişti.\\n\\n#title Her bir [Concept('concept_combat_unit_group', 'Gruptaki')] toplam [Concept('concept_unit', 'Birim')] sayıları\\n(Şimdikiler + [Concept('concept_incoming_units', 'Orduya Alınmakta Olanlar')]):#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumSpecialUnitsExpected]#! [Concept('concept_special_unit', 'Özel Birim')]\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]"
+ },
+ "ARTICLE_DRAFT_WAR_GOAL_SOURCE_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetTarget.GetAdjective] modifiers:#!",
+  "tr": "#title [WarGoal.GetTarget.GetAdjective] etkenleri:#!"
+ },
+ "ARTICLE_DRAFT_WAR_GOAL_TARGET_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetHolder.GetAdjective] modifiers:#!",
+  "tr": "#title [WarGoal.GetHolder.GetAdjective] etkenleri:#!"
+ },
+ "CAN_EXPAND_BUILDING_TOOLTIP": {
+  "en": "#header $BUILD_OR_EXPAND$ [BUILDING_TYPE.GetName] in [STATE.GetName]#! (Size: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! Predicted [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction] ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\nAvailable Labor: [State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$",
+  "tr": "#header [STATE.GetName] Vilayetinde [BUILDING_TYPE.GetName] $BUILD_OR_EXPAND$#! (Boyut: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! Haftalık Öngörülen [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction] ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\nKullanılabilir İşçiler: [State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$"
+ },
+ "CULTURAL_COMMUNITY_DECAYING_ACCEPTANCE_DELTA_DESC": {
+  "en": "$VALUE|0+=$ from Cultural Integration (will increase by [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')] per year)",
+  "tr": "Kültürel Entegrasyondan $VALUE|0+=$ (yılda [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')] artacak)"
+ },
+ "EXPANSION_PROFIT_IMPACT": {
+  "en": "#header Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] of new level#!\\n#v @money!$VAL|K+=$#! Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n(Excluding [Concept('concept_building_wage','$concept_building_wages|q$')])\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$",
+  "tr": "#header Yeni Seviye İçin Öngörülen [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]#!\\n#v @money!$VAL|K+=$#! Haftalık Öngörülen [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]\\n([Concept('concept_building_wage','$concept_building_wages|q$')] Hariç)\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$"
+ },
+ "GOODS_PRICE_DESC_FIXED": {
+  "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
+  "tr": "[GOODS.GetName] sabit @money![GOODS.GetBasePrice|1v] fiyatına sahip ve bu fiyat asla değişmeyecek."
+ },
+ "HARVEST_CONDITION_AREA_EFFECT_DESC": {
+  "en": "Local Condition",
+  "tr": "#title #v $MAX_INTENSITY|1$#! Yerel Koşuldan#! dolayı merkez etkileri:#indent_newline:3 \\n$BREAKDOWN$#!",
+  "base": "concept_harvest_condition"
+ },
+ "NO_HARVEST_CONDITIONS": {
+  "en": "Local Condition",
+  "tr": "[Concept('concept_harvest_condition', 'Yerel Koşul')] yok",
+  "base": "concept_harvest_condition"
+ },
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "tr": "[concept_profession]: $academics$"
+ },
+ "POP_BROWSER": {
+  "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
+  "tr": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]Ulusal Bilgiler"
+ },
+ "SHIP_CONSTRUCTION_SPEED_BASE_TOOLTIP": {
+  "en": "#tooltip_header @ship_construction![Nbsp][concept_ship_construction]#![AddLocalizationIf(Country.IsShipConstructionPaused, 'CONSTRUCTION_IS_PAUSED')]\\n#v [Country.GetShipConstruction|0]#! in total\\n#v [Country.GetShipConstructionUsage|0]#!/[Country.GetShipConstruction|0] being used\\n#I The figure in use shown under the date is updated once a week.#!\\n$TOOLTIP_DELIMITER$\\n#v [Country.GetMilitaryConstructionUsageTotal|0]#! used by Military [Concept('concept_ship', '$concept_ships|q$')]:#indent_newline:3 \\n#v [Country.GetMilitaryMaintenanceUsage|0]#! Navy maintenance cost\\n#v [Country.GetMilitaryConstructionQueueUsage|0]#! by @ships! #v [Country.GetMilitaryConstructionQueueCount]#! $concept_ships$ under construction#!\\n\\n#v [Country.GetSupplyConstructionUsageTotal|0]#! used by [Concept('concept_supply_ship', '$concept_supply_ships|q$')]:#indent_newline:3 \\n#v [Country.GetSupplyMaintenanceUsage|0]#! Navy maintenance cost\\n#v [Country.GetSupplyConstructionQueueUsage|0]#! by @supply! #v [Country.GetSupplyConstructionQueueCount]#! $concept_supply_ships$ under construction#![ConcatIfNeitherEmpty('\\n\\n#title Available Ship Construction:#!#indent_newline:3 \\n', Country.GetShipConstructionDesc)]#!",
+  "tr": "#tooltip_header @ship_construction![Nbsp][concept_ship_construction]#![AddLocalizationIf(Country.IsShipConstructionPaused, 'CONSTRUCTION_IS_PAUSED')]\\nToplam: #v [Country.GetShipConstruction|0]#!\\n#v [Country.GetShipConstructionUsage|0]#!/[Country.GetShipConstruction|0] kullanılıyor\\n#I Tarihin altında gösterilen kullanım değeri haftada bir güncellenir.#!\\n$TOOLTIP_DELIMITER$\\n#v [Country.GetMilitaryConstructionUsageTotal|0]#! Askeri [Concept('concept_ship', '$concept_ships|q$')] tarafından kullanılıyor:#indent_newline:3 \\n#v [Country.GetMilitaryMaintenanceUsage|0]#! Donanma bakım maliyeti\\nİnşa halindeki#! @ships! #v [Country.GetMilitaryConstructionQueueCount]#! Gemi tarafından #v [Country.GetMilitaryConstructionQueueUsage|0]#!\\n\\n[Concept('concept_supply_ship', '$concept_supply_ships|q$')] tarafından kullanılan #v [Country.GetSupplyConstructionUsageTotal|0]#!:#indent_newline:3 \\n#v [Country.GetSupplyMaintenanceUsage|0] #! Donanma bakım maliyeti\\nİnşa halindeki#! @supply! #v [Country.GetSupplyConstructionQueueCount]#! İkmal Gemisi tarafından #v [Country.GetSupplyConstructionQueueUsage|0]#![ConcatIfNeitherEmpty('\\n\\n#title  Kullanılabilir Gemi İnşa Kapasitesi:#!#indent_newline:3 \\n', Country.GetShipConstructionDesc)]#!"
+ },
+ "SHOW_HARVEST_CONDITIONS_MAP_MODE": {
+  "en": "Local Conditions",
+  "tr": "Haritada [Concept('concept_harvest_condition','$concept_harvest_conditions|q$ı')] göster",
+  "base": "concept_harvest_conditions"
+ },
+ "SORT_BY_INTENSITY": {
+  "en": "Local Condition",
+  "tr": "[Concept('concept_harvest_condition_intensity', 'Yoğunluğa')] göre sırala",
+  "base": "concept_harvest_condition"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_3_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 3#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "tr": "[Concept('concept_power_bloc','Ülkeler Blokun')] #v 3#! [concept_power_bloc_principle] yuvasına sahip olduğunda açılır. Blok #v 2#! yuvayla başlar; [Concept('concept_power_bloc_rank','Derecesi')] #v ##5#! veya daha iyi olduğunda ve en az #v 5#! [Concept('concept_power_bloc_member','Blok Üyesine')] sahip olduğunda #v 1#!, derecesi #v ##3#! veya daha iyi olduğunda ve en az #v 10#! üyeye sahip olduğunda #v 1#! yuva daha kazanır.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_4_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 4#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "tr": "[Concept('concept_power_bloc','Ülkeler Blokun')] #v 4#! [concept_power_bloc_principle] yuvasına sahip olduğunda açılır. Blok #v 2#! yuvayla başlar; [Concept('concept_power_bloc_rank','Derecesi')] #v ##5#! veya daha iyi olduğunda ve en az #v 5#! [Concept('concept_power_bloc_member','Blok Üyesine')] sahip olduğunda #v 1#!, derecesi #v ##3#! veya daha iyi olduğunda ve en az #v 10#! üyeye sahip olduğunda #v 1#! yuva daha kazanır.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_DURING_FORMATION": {
+  "en": "More [concept_power_bloc_principle] slots will become available as your [concept_power_bloc] achieves a higher [concept_power_bloc_rank] and acquires more [Concept('concept_power_bloc_member','$concept_power_bloc_members_short|q$')].[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "tr": "[Concept('concept_power_bloc','Ülkeler Blokun')] daha yüksek [Concept('concept_power_bloc_rank','Derecelere')] ulaştıkça ve daha çok [concept_power_bloc_member] edindikçe daha fazla [concept_power_bloc_principle] yuvası açılır.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "WARGOAL_SUBHEADER_HOLDER_AND_TARGET": {
+  "en": "[WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoal.GetTarget.GetName][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]",
+  "tr": "[WarGoal.GetTarget.GetName] hedefleyen [WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]"
+ },
+ "WAR_GOAL_DRAFT_SUBHEADER_HOLDER_AND_TARGET": {
+  "en": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]",
+  "tr": "[WarGoalDraft.GetTarget.GetName] hedefleyen [WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
+ },
+ "academics_desc": {
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "tr": "Doktorlar, avukatlar, bilim insanları, akademisyenler ve işi ileri düzeyde eğitim gerektiren diğer kişiler. Siyaseten Aydınların ön saflarında bulunurlar."
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "tr": "Profesyoneller"
+ },
+ "building_art_academy": {
+  "en": "Creative Industry",
+  "tr": "Yaratıcı Endüstri Tesisleri"
+ },
+ "building_chemical_plant": {
+  "en": "Chemical Plants",
+  "tr": "Kimya Tesisleri"
+ },
+ "building_electrics_industry": {
+  "en": "Wired Telecommunications Industries",
+  "tr": "Kablolu Telekomünikasyon Fabrikaları"
+ },
+ "building_employment_academics_add": {
+  "en": "Professionals",
+  "tr": "Seviye Başına @academics! Profesyonel",
+  "base": "academics_no_icon"
+ },
+ "building_synthetics_plant": {
+  "en": "Synthetic Dyes Industries",
+  "tr": "Sentetik Boya Tesisleri"
+ },
+ "coal": {
+  "en": "Energy and Carbon Minerals",
+  "tr": "Enerji ve Karbon Mineralleri"
+ },
+ "company_basic_electrics": {
+  "en": "Telecommunications",
+  "tr": "Telekomünikasyon"
+ },
+ "company_basic_electrics_dynamic_name_tag_plural": {
+  "en": "Telecommunications",
+  "tr": "Telekomünikasyon"
+ },
+ "company_basic_electrics_dynamic_name_tag_singular": {
+  "en": "Telecommunication",
+  "tr": "Telekomünikasyon"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "tr": "Kısmi Profesyonel Mülkiyeti"
+ },
+ "concept_default_unit_desc": {
+  "en": "These are #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#! [Concept('concept_unit','$concept_units|q$')] in [Concept('concept_army','$concept_armies|q$')].",
+  "tr": "Bunlar, [Concept('concept_army', 'Ordulardaki')] #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! ve #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#! gruplarından [Concept('concept_unit', '$concept_units|q$dir')]."
+ },
+ "concept_harvest_condition": {
+  "en": "Local Condition",
+  "tr": "Yerel Koşul"
+ },
+ "concept_harvest_condition_desc": {
+  "en": "A $concept_harvest_condition$ is an occurrence that affects a [Concept('concept_country','$concept_country_possessive|q$')] local economy with a variable [Concept('concept_harvest_condition_intensity','$concept_harvest_condition_intensity_short|q$')], duration, and range. It is generally a natural phenomenon and can have either #g positive#! or #r negative#! effects on the [Concept('concept_state','$concept_states|q$')] it affects. $concept_harvest_conditions$ will mostly affect the [concept_throughput] of agricultural [Concept('concept_building','$concept_buildings|q$')], but they can also have an effect on your [Concept('concept_pop','$concept_population|q$')] and $concept_states$ in other ways, such as reducing available [concept_infrastructure].\\n\\n$concept_harvest_conditions$ will often affect $concept_states$ surrounding their #b epicenter#!. In such cases, the [concept_harvest_condition_intensity] will generally decrease as the distance to the #b epicenter#! increases.\\n\\n#title Potential $concept_harvest_conditions$:#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!",
+  "tr": "$concept_harvest_condition$ bir [Concept('concept_country','$concept_country_possessive|q$')] yerel ekonomisini değişken birer [Concept('concept_harvest_condition_intensity','$concept_harvest_condition_intensity_short|q$')], süre ve menzil ile etkileyen bir durumdur. Genellikle doğal bir durumdur ve etkilediği [Concept('concept_state','$concept_states|q$e')] #g olumlu#! ya da #r olumsuz#! etkiler uygular. $concept_harvest_conditions$ çoğunlukla tarım [Concept('concept_building','$concept_buildings|q$ının')] [Concept('concept_throughput', 'Üretim Hacmini')] etkiler ancak [Concept('concept_pop','$concept_population|q$un')] ve $concept_states$in üzerinde kullanılabilir [Concept('concept_infrastructure', 'Altyapıyı')] azaltmak gibi farklı etkileri de olabilir.\\n\\n$concept_harvest_conditions$ sıklıkla #b merkezlerinin#! etrafındaki $concept_states$i etkiler. Böyle durumlarda #b merkeze#! olan mesafe arttıkça genellikle [concept_harvest_condition_intensity] azalır.\\n\\n#title Potansiyel $concept_harvest_conditions$:#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!"
+ },
+ "concept_harvest_condition_intensity": {
+  "en": "Intensity",
+  "tr": "Yoğunluk"
+ },
+ "concept_harvest_condition_intensity_desc": {
+  "en": "Local Condition",
+  "tr": "[Concept('concept_harvest_condition', 'Yerel Koşulun')] Yoğunluğu, bir [Concept('concept_state', 'Vilayetin')] üzerindeki etkilerini çoğaltır. $concept_state$, merkez [Concept('concept_state_region', 'Vilayet Bölgesine')] ne kadar yakınsa $concept_harvest_condition_intensity_short$ da muhtemelen o kadar yüksek olur.",
+  "base": "concept_harvest_condition"
+ },
+ "concept_harvest_conditions": {
+  "en": "Local Conditions",
+  "tr": "Yerel Koşullar"
+ },
+ "concept_migration_target_desc": {
+  "en": "A [concept_state] selected as a suitable target for a [concept_mass_migration]. Surrounding $concept_states$ may also see some degree of $concept_immigration$ from a $concept_mass_migration$.\\n\\nTo be $concept_mass_migration_eligible$ for $concept_mass_migrations$ a state needs to be [Concept('concept_incorporated_state', '$concept_incorporated|q$')] and have at least #b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#! [concept_market_access]. Additionally, the $concept_state$ cannot already be the target of a different $concept_mass_migration$ and the $concept_country$'s [GetLawGroup('lawgroup_migration').GetName] and [GetLawGroup('lawgroup_citizenship').GetName] [Concept('concept_law', '$concept_laws|q$')] need to allow $concept_migration$ to happen. A harsh [concept_local_climate] makes a state a less likely target.",
+  "tr": "[concept_mass_migration] için uygun bir hedef olarak belirlenen [concept_state]. $concept_mass_migration$ alan yere komşu $concept_states$ de belli oranda $concept_immigration$ alır.\\n\\nBir vilayetin $concept_mass_migrations$e $concept_mass_migration_eligible$ olabilmesi için [Concept('concept_incorporated_state', '$concept_incorporated|q$')] vilayet olması ve en az #b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#! [concept_market_access] sahibi olması gereklidir. Ayrıca $concept_state$in halihazırda farklı bir $concept_mass_migration$ün hedefi olmaması ve $concept_country$nin [GetLawGroup('lawgroup_migration').GetName] ile [GetLawGroup('lawgroup_citizenship').GetName] [Concept('concept_law', '$concept_laws|q$ının')] $concept_migration$ün gerçekleşmesine izin vermesi gereklidir. Sert bir [Concept('concept_local_climate', 'yerel iklim')], vilayetin hedef olma ihtimalini azaltır."
+ },
+ "concept_naval_battle_condition_desc": {
+  "en": "Local Condition",
+  "tr": "[Concept('concept_naval_battle', 'Deniz Muharebeleri')], muharebe dahilindeki herkesi nüfuzu altına alan bir $concept_naval_battle_condition$ndan etkilenir. Hangi $concept_naval_battle_condition_short$un geçerli olacağı bir dizi değişkene bağlıdır ve bu değişkenler genellikle $concept_naval_battle$ konumunu etkileyen herhangi bir [Concept('concept_harvest_condition', 'Yerel Koşulu')] da barındırır.",
+  "base": "concept_harvest_condition"
+ },
+ "concept_power_bloc_principle_group_desc": {
+  "en": "Groups of five tiers of [Concept('concept_power_bloc_principle','$concept_power_bloc_principles|q$')] that support the same theme.",
+  "tr": "Aynı temayı destekleyen beş kademeli [Concept('concept_power_bloc_principle','$concept_power_bloc_principles|q$den')] oluşan gruplar."
+ },
+ "concept_special_unit_desc": {
+  "en": "These are [Concept('concept_unit','$concept_units|q$')] that are not #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! or #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!, which are considered [Concept('concept_default_unit','$concept_default_units|q$')].\\n\\n$concept_special_units$ for [Concept('concept_army','$concept_armies|q$')]:\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!",
+  "tr": "Bunlar, [Concept('concept_default_unit', 'Varsayılan Birim')] kabul edilen ve #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! veya #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#! olmayan [Concept('concept_unit', '$concept_units|q$dir')].\\n\\n[Concept('concept_army', '$concept_armies|q$')] için $concept_special_units$:\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!"
+ },
+ "copper": {
+  "en": "Conductive Metals",
+  "tr": "İletken Metaller"
+ },
+ "country_institution_cost_institution_home_affairs_mult": {
+  "en": "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_home_affairs').GetName]",
+  "tr": "[GetInstitutionType('institution_home_affairs').GetName] Kurumunun @bur![Nbsp][concept_bureaucracy] Maliyeti"
+ },
+ "country_institution_cost_institution_home_affairs_mult_desc": {
+  "en": "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_home_affairs').GetName] [concept_institution]",
+  "tr": "[GetInstitutionType('institution_home_affairs').GetName] [Concept('concept_institution', 'Kurumunun')] @bur![Nbsp][concept_bureaucracy] maliyetinde bir artış veya azalış"
+ },
+ "cultural_erasure": {
+  "en": "Latent Hostility",
+  "tr": "Örtük Düşmanlık"
+ },
+ "fertilizer": {
+  "en": "Chemicals",
+  "tr": "Kimyasallar"
+ },
+ "fine_art": {
+  "en": "Art and Entertainment",
+  "tr": "Sanat ve Eğlence"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "tr": "[glossary_zaibatsu] tarafından sahip olunan [Concept('concept_building_level','$concept_building_levels|q$')], çiftlik, maden, sanayi, enerji ve özel altyapıdaki [ROOT.GetCountry.GetAdjective] $concept_building_levels$nin [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] değerinden yüksek veya bu değere eşit (şu anda [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_25_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "tr": "[glossary_zaibatsu] tarafından sahip olunan [Concept('concept_building_level','$concept_building_levels|q$')], çiftlik, maden, sanayi, enerji ve özel altyapıdaki [ROOT.GetCountry.GetAdjective] $concept_building_levels$nin [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] değerinden yüksek veya bu değere eşit (şu anda [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_less_than_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are less than [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "tr": "[glossary_zaibatsu] tarafından sahip olunan [Concept('concept_building_level','$concept_building_levels|q$')], çiftlik, maden, sanayi, enerji ve özel altyapıdaki [ROOT.GetCountry.GetAdjective] $concept_building_levels$nin [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] kadarından az (şu anda [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "glass": {
+  "en": "Glass and Plastics",
+  "tr": "Cam ve Plastik"
+ },
+ "goods_input_coal_add": {
+  "en": "@coal! $coal$ input",
+  "tr": "@coal! $coal$ girdisi"
+ },
+ "goods_input_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ consumed by buildings",
+  "tr": "Binalarda tüketilen @coal! $coal$ miktarı"
+ },
+ "goods_input_copper_add": {
+  "en": "@copper! $copper$ input",
+  "tr": "@copper! $copper$ girdisi"
+ },
+ "goods_input_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ consumed by buildings",
+  "tr": "Binalarda tüketilen @copper! $copper$ miktarı"
+ },
+ "goods_input_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Input",
+  "tr": "@fertilizer! $fertilizer$ girdisi"
+ },
+ "goods_input_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ consumed by buildings",
+  "tr": "Binalarda tüketilen @fertilizer! $fertilizer$ miktarı"
+ },
+ "goods_input_glass_add": {
+  "en": "@glass! $glass$ input",
+  "tr": "@glass! $glass$ girdisi"
+ },
+ "goods_input_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ consumed by buildings",
+  "tr": "Binalarda tüketilen @glass! $glass$ miktarı"
+ },
+ "goods_input_iron_add": {
+  "en": "@iron! $iron$ input",
+  "tr": "@iron! $iron$ girdisi"
+ },
+ "goods_input_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ consumed by buildings",
+  "tr": "Binalarda tüketilen @iron! $iron$ miktarı"
+ },
+ "goods_input_lead_add": {
+  "en": "@lead! $lead$ input",
+  "tr": "@lead! $lead$ girdisi"
+ },
+ "goods_input_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ consumed by buildings",
+  "tr": "Binalarda tüketilen @lead! $lead$ miktarı"
+ },
+ "goods_input_opium_add": {
+  "en": "@opium! $opium$ input",
+  "tr": "@opium! $opium$ girdisi"
+ },
+ "goods_input_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ consumed by buildings",
+  "tr": "Binalarda tüketilen @opium! $opium$ miktarı"
+ },
+ "goods_input_radios_add": {
+  "en": "@radios! $radios$ input",
+  "tr": "@radios! $radios$ girdisi"
+ },
+ "goods_input_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ consumed by buildings",
+  "tr": "Binalarda tüketilen @radios! $radios$ miktarı"
+ },
+ "goods_input_radios_mult": {
+  "en": "@radios![Nbsp]$radios$ input",
+  "tr": "@radios![Nbsp]$radios$ girdisi"
+ },
+ "goods_input_radios_mult_desc": {
+  "en": "The amount of @radios![Nbsp]$radios$ consumed by buildings",
+  "tr": "Binalarda tüketilen @radios![Nbsp]$radios$ miktarı"
+ },
+ "goods_input_sulfur_add": {
+  "en": "@sulfur! $sulfur$ input",
+  "tr": "@sulfur! $sulfur$ girdisi"
+ },
+ "goods_input_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ consumed by buildings",
+  "tr": "Binalarda tüketilen @sulfur! $sulfur$ miktarı"
+ },
+ "goods_input_telephones_add": {
+  "en": "@telephones! $telephones$ input",
+  "tr": "@telephones! $telephones$ girdisi"
+ },
+ "goods_input_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ consumed by buildings",
+  "tr": "Binalarda tüketilen @telephones! $telephones$ miktarı"
+ },
+ "goods_input_transportation_add": {
+  "en": "@transportation! $transportation$ input",
+  "tr": "@transportation! $transportation$ girdisi"
+ },
+ "goods_input_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ consumed by buildings",
+  "tr": "Binalarda tüketilen @transportation! $transportation$ miktarı"
+ },
+ "goods_output_coal_add": {
+  "en": "@coal! $coal$ output",
+  "tr": "@coal! $coal$ çıktısı"
+ },
+ "goods_output_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ produced by buildings",
+  "tr": "Binalarda üretilen @coal! $coal$ miktarı"
+ },
+ "goods_output_copper_add": {
+  "en": "@copper! $copper$ output",
+  "tr": "@copper! $copper$ çıktısı"
+ },
+ "goods_output_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ produced by buildings",
+  "tr": "Binalarda üretilen @copper! $copper$ miktarı"
+ },
+ "goods_output_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Output",
+  "tr": "@fertilizer! $fertilizer$ çıktısı"
+ },
+ "goods_output_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ produced by buildings",
+  "tr": "Binalarda üretilen @fertilizer! $fertilizer$ miktarı"
+ },
+ "goods_output_fertilizer_mult": {
+  "en": "Building @fertilizer! $fertilizer$ output",
+  "tr": "Binaların @fertilizer! $fertilizer$ çıktısı"
+ },
+ "goods_output_fertilizer_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fertilizer! $fertilizer$ produced by buildings",
+  "tr": "Binalarda üretilen @fertilizer! $fertilizer$ miktarında bir bonus veya ceza"
+ },
+ "goods_output_fine_art_add": {
+  "en": "@fine_art! $fine_art$ output",
+  "tr": "@fine_art! $fine_art$ çıktısı"
+ },
+ "goods_output_fine_art_add_desc": {
+  "en": "The amount of @fine_art! $fine_art$ produced by buildings",
+  "tr": "Binalarda üretilen @fine_art! $fine_art$ miktarı"
+ },
+ "goods_output_fine_art_mult": {
+  "en": "Building @fine_art! $fine_art$ output",
+  "tr": "Binaların @fine_art! $fine_art$ çıktısı"
+ },
+ "goods_output_fine_art_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fine_art! $fine_art$ produced by buildings",
+  "tr": "Binalarda üretilen @fine_art! $fine_art$ miktarında bir bonus veya ceza"
+ },
+ "goods_output_glass_add": {
+  "en": "@glass! $glass$ output",
+  "tr": "@glass! $glass$ çıktısı"
+ },
+ "goods_output_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ produced by buildings",
+  "tr": "Binalarda üretilen @glass! $glass$ miktarı"
+ },
+ "goods_output_iron_add": {
+  "en": "@iron! $iron$ output",
+  "tr": "@iron! $iron$ çıktısı"
+ },
+ "goods_output_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ produced by buildings",
+  "tr": "Binalarda üretilen @iron! $iron$ miktarı"
+ },
+ "goods_output_lead_add": {
+  "en": "@lead! $lead$ output",
+  "tr": "@lead! $lead$ çıktısı"
+ },
+ "goods_output_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ produced by buildings",
+  "tr": "Binalarda üretilen @lead! $lead$ miktarı"
+ },
+ "goods_output_opium_add": {
+  "en": "@opium! $opium$ output",
+  "tr": "@opium! $opium$ çıktısı"
+ },
+ "goods_output_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ produced by buildings",
+  "tr": "Binalarda üretilen @opium! $opium$ miktarı"
+ },
+ "goods_output_radios_add": {
+  "en": "@radios! $radios$ output",
+  "tr": "@radios! $radios$ çıktısı"
+ },
+ "goods_output_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ produced by buildings",
+  "tr": "Binalarda üretilen @radios! $radios$ miktarı"
+ },
+ "goods_output_radios_mult": {
+  "en": "Building @radios! $radios$ output",
+  "tr": "Binaların @radios! $radios$ çıktısı"
+ },
+ "goods_output_radios_mult_desc": {
+  "en": "A bonus or penalty to the amount of @radios! $radios$ produced by buildings",
+  "tr": "Binalarda üretilen @radios! $radios$ miktarında bir bonus veya ceza"
+ },
+ "goods_output_sulfur_add": {
+  "en": "@sulfur! $sulfur$ output",
+  "tr": "@sulfur! $sulfur$ çıktısı"
+ },
+ "goods_output_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ produced by buildings",
+  "tr": "Binalarda üretilen @sulfur! $sulfur$ miktarı"
+ },
+ "goods_output_telephones_add": {
+  "en": "@telephones! $telephones$ output",
+  "tr": "@telephones! $telephones$ çıktısı"
+ },
+ "goods_output_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ produced by buildings",
+  "tr": "Binalarda üretilen @telephones! $telephones$ miktarı"
+ },
+ "goods_output_transportation_add": {
+  "en": "@transportation! $transportation$ output",
+  "tr": "@transportation! $transportation$ çıktısı"
+ },
+ "goods_output_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ produced by buildings",
+  "tr": "Binalarda üretilen @transportation! $transportation$ miktarı"
+ },
+ "goods_telephones_output_mult": {
+  "en": "Wired Telecommunication Gear",
+  "tr": "$telephones$ Üretim Çıktısı",
+  "base": "telephones"
+ },
+ "goods_telephones_output_mult_desc": {
+  "en": "Wired Telecommunication Gear",
+  "tr": "$telephones$ üretiminde bir bonus veya ceza",
+  "base": "telephones"
+ },
+ "institution_health_system": {
+  "en": "Ministry of Health",
+  "tr": "Sağlık Bakanlığı"
+ },
+ "institution_police": {
+  "en": "Ministry of Public Safety",
+  "tr": "Kamu Güvenliği Bakanlığı"
+ },
+ "institution_police_desc": {
+  "en": "The public agencies that police the country or, under [GetLawType('law_private_policing').GetName], license the private firms that do and back them up.",
+  "tr": "Ülkede asayişi sağlayan veya [GetLawType('law_private_policing').GetName] kanunu altında bu işi yapan özel firmalara ruhsat veren ve onları destekleyen kamu kurumları."
+ },
+ "institution_schools": {
+  "en": "Ministry of Education",
+  "tr": "Eğitim Bakanlığı"
+ },
+ "iron": {
+  "en": "Structural Metals",
+  "tr": "Yapısal Metaller"
+ },
+ "law_corporatized_unions": {
+  "en": "State-Controlled Unions",
+  "tr": "Devlet Kontrolündeki Sendikalar"
+ },
+ "law_cultural_exclusion": {
+  "en": "Assimilatory Citizenship",
+  "tr": "Asimilasyona Dayalı Vatandaşlık"
+ },
+ "law_cultural_exclusion_desc": {
+  "en": "The state is open to all who are willing to merge into the national identity. Naturalization is a process of cultural adoption, requiring the abandonment of outside traditions.",
+  "tr": "Bu devlet, ulusal kimliğe karışmaya istekli olan herkese açık. Vatandaşlığa geçiş, dışarıdan gelen geleneklerin terk edilmesini gerektiren bir kültürel benimseme sürecidir."
+ },
+ "law_dedicated_police_desc": {
+  "en": "A national police force of career officers with standardized training and a professional chain of command, paid from the national budget and answerable to the government.",
+  "tr": "Standart eğitim alan, profesyonel bir emir komuta zincirine sahip, mesleği polislik olan memurlardan oluşan ulusal bir polis teşkilatı. Ulusal bütçeden finanse edilir ve hükümete karşı sorumludur."
+ },
+ "law_ethnostate": {
+  "en": "Ancestral Citizenship",
+  "tr": "Soya Dayalı Vatandaşlık"
+ },
+ "law_ethnostate_desc": {
+  "en": "Citizenship is an immutable trait derived from the 'Right of Blood.' Only those of the core ancestral lineage are recognized as legal members of the nation.",
+  "tr": "Vatandaşlık, “Kan Hakkı”ndan doğan değişmez bir özelliktir. Yalnızca asli soydan gelenler ulusun yasal üyesi olarak tanınır."
+ },
+ "law_factory_councils_desc": {
+  "en": "Workers have been radicalized by revolutionary conditions, seizing control of their workplaces and supplanting previous management structures. The councils they elect now run the works.",
+  "tr": "İşçiler, devrimci koşullar altında radikalleşerek işyerlerinin kontrolünü ele geçirdi ve eski yönetim yapılarını değiştirdi. Fabrikaları artık onların seçtiği konseyler yönetiyor."
+ },
+ "law_local_police_desc": {
+  "en": "Towns and counties raise their own constables and watchmen, paid from local rates and overseen by magistrates and local notables. The force is public, but local elites decide what it does.",
+  "tr": "Kasabalar ve ilçeler kendi zabıtalarını ve bekçilerini tutar; bunların parası yerel vergilerden ödenir, denetimi hâkimler ve yerel eşraf yapar. Teşkilat kamuya aittir ama ne yapacağına yerel seçkinler karar verir."
+ },
+ "law_militarized_police_desc": {
+  "en": "A national police organized along military lines, with military ranks, equipment and training. It answers to the government as an instrument of its will, which it carries out more effectively and more violently.",
+  "tr": "Askeri rütbeleri, teçhizatı ve eğitimiyle ordu düzeninde örgütlenmiş ulusal bir polis teşkilatı. Hükümetin iradesinin bir aracı olarak ona bağlıdır ve bu iradeyi daha etkili, daha da şiddetli biçimde uygular."
+ },
+ "law_multicultural": {
+  "en": "Universal Citizenship",
+  "tr": "Evrensel Vatandaşlık"
+ },
+ "law_multicultural_desc": {
+  "en": "Citizenship is a matter of residency and the 'Right of Soil.' Every resident born within the borders is a full member of the nation, regardless of heritage or creed.",
+  "tr": "Vatandaşlık, ikamete ve “Toprak Hakkı”na dayanır. Sınırlar içinde doğan her sakin, kökeni veya inancı ne olursa olsun ulusun tam üyesidir."
+ },
+ "law_national_supremacy": {
+  "en": "Cultural Citizenship",
+  "tr": "Kültürel Vatandaşlık"
+ },
+ "law_national_supremacy_desc": {
+  "en": "Membership in the nation is determined by adherence to its primary spirit. Citizenship is reserved for those who share the language, traditions, and heritage of the dominant culture.",
+  "tr": "Ulusa aidiyet, onun asli ruhuna bağlılıkla belirlenir. Vatandaşlık, baskın kültürün dilini, geleneklerini ve kökenini paylaşanlara ayrılmıştır."
+ },
+ "law_no_police_desc": {
+  "en": "No structured police force exists. Communities, landlords and, in the last resort, the army keep what order there is.",
+  "tr": "Örgütlenmiş bir polis teşkilatı yok. Var olduğu kadarıyla düzeni topluluklar, toprak sahipleri ve son çare olarak ordu sağlar."
+ },
+ "law_racial_segregation": {
+  "en": "Racialized Citizenship",
+  "tr": "Irka Dayalı Vatandaşlık"
+ },
+ "law_racial_segregation_desc": {
+  "en": "Citizenship is stratified based on perceived racial or ancestral proximity. Preference is given to specific lineages regardless of their cultural or linguistic adoption.",
+  "tr": "Vatandaşlık, algılanan ırksal veya soysal yakınlığa göre katmanlara ayrılır. Kültürü veya dili benimseyip benimsemediklerine bakılmaksızın belirli soylara öncelik verilir."
+ },
+ "law_right_to_associate_desc": {
+  "en": "No special restrictions are placed upon the formation and activity of labor associations. An agreement they win binds only the firms that sign it.",
+  "tr": "İşçi cemiyetlerinin kurulmasına veya herhangi bir aktivite yürütmesine yönelik bir kısıtlama yoktur. Kazandıkları bir anlaşma yalnızca onu imzalayan firmaları bağlar."
+ },
+ "law_subjecthood": {
+  "en": "Sovereign Subjecthood",
+  "tr": "Hükümdara Tabiiyet"
+ },
+ "law_subjecthood_desc": {
+  "en": "The state defines its people foremostly as subjects of a sovereign. Legal identity is tied to local tradition and community loyalty rather than a centralized national status.",
+  "tr": "Bu devlet, halkını her şeyden önce bir hükümdarın tebaası olarak tanımlıyor. Hukuki kimlik, merkezi bir ulusal statüye değil, yerel geleneğe ve topluluğa bağlılığa dayanıyor."
+ },
+ "lawgroup_policing_desc": {
+  "en": "Who provides ordinary law enforcement, who pays for it, and to whom it answers.",
+  "tr": "Günlük kolluk hizmetini kimin verdiği, bedelini kimin ödediği ve kime hesap verildiği."
+ },
+ "lead": {
+  "en": "Base Metals",
+  "tr": "Adi Metaller"
+ },
+ "movement_royalist_absolutist": {
+  "en": "$movement_royalist_absolutist_short$ Movement",
+  "tr": "Mutlakiyetçi Hareket"
+ },
+ "movement_royalist_absolutist_name": {
+  "en": "[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] Movement",
+  "tr": "[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] Hareket"
+ },
+ "movement_royalist_constitutional": {
+  "en": "$movement_royalist_constitutional_short$ Movement",
+  "tr": "Kralcı Hareket"
+ },
+ "movement_royalist_constitutional_name": {
+  "en": "[COUNTRY.GetCustom('royalist_or_tsarist_movement')] Movement",
+  "tr": "[COUNTRY.GetCustom('royalist_or_tsarist_movement')] Hareket"
+ },
+ "no_veterancy": {
+  "en": "Recruit",
+  "tr": "Acemi"
+ },
+ "opium": {
+  "en": "Drugs",
+  "tr": "Uyuşturucular"
+ },
+ "pm_artificial_fertilizers": {
+  "en": "Basic Chemical Production",
+  "tr": "Temel Kimyasal Üretim"
+ },
+ "pm_film_art": {
+  "en": "Moving Pictures",
+  "tr": "Hareketli Görüntüler"
+ },
+ "pm_improved_fertilizer": {
+  "en": "Refined Chemical Processes",
+  "tr": "Gelişmiş Kimyasal İşlemler"
+ },
+ "pm_nitrogen_fixation": {
+  "en": "Synthetic Nitrogen Production",
+  "tr": "Sentetik Azot Üretimi"
+ },
+ "pm_no_maintenance": {
+  "en": "No Maintenance",
+  "tr": "Bakım Yok"
+ },
+ "pm_photographic_art": {
+  "en": "Photography",
+  "tr": "Fotoğrafçılık"
+ },
+ "pmg_fencing": {
+  "en": "Herd Management",
+  "tr": "Sürü Yönetimi"
+ },
+ "pmg_fertilizer_production": {
+  "en": "Chemicals Production",
+  "tr": "Kimyasal Üretimi"
+ },
+ "pmg_passenger_trains": {
+  "en": "Rolling Stock",
+  "tr": "Demiryolu Araçları"
+ },
+ "prestige_good_brunn_type_engines": {
+  "en": "High-Performance Engines",
+  "tr": "Yüksek Performanslı Motorlar"
+ },
+ "prestige_good_generic_fertilizer": {
+  "en": "Specialty Reagents",
+  "tr": "Özel Reaktifler"
+ },
+ "prestige_good_generic_opium": {
+  "en": "Potent Formulations",
+  "tr": "Güçlü Formülasyonlar"
+ },
+ "prestige_good_radiola_radios": {
+  "en": "Precision Wireless Gear",
+  "tr": "Hassas Kablosuz Donanım"
+ },
+ "principle_advanced_research_1_desc": {
+  "en": "The bloc cultivates a class of engineers and scientific thinkers, drawing the intelligentsia toward member states.",
+  "tr": "Blok, mühendislerden ve bilim düşünürlerinden oluşan bir sınıf yetiştirerek aydınları üye devletlere çeker."
+ },
+ "principle_advanced_research_2_desc": {
+  "en": "Research output picks up: innovation capacity grows and engineers gain political weight.",
+  "tr": "Araştırma verimi yükselir: yenilik kapasitesi artar ve mühendisler siyasi ağırlık kazanır."
+ },
+ "principle_advanced_research_3_desc": {
+  "en": "Directed research accelerates across all tech trees, with professionals gaining visible political influence.",
+  "tr": "Yönlendirilmiş araştırmalar tüm teknoloji ağaçlarında hızlanır ve profesyoneller gözle görülür bir siyasi nüfuz kazanır."
+ },
+ "radios": {
+  "en": "Wireless Telecommunication Gear",
+  "tr": "Kablosuz Telekomünikasyon Donanımı"
+ },
+ "revive_olympic_games_decision_desc": {
+  "en": "Revive the ancient Olympic Games for a new era.\\n\\nWhen the Cultural Hegemony game rule is on, we also host the first modern Games two years later at no cost. If the Games are already being held, we host the next ones that no country has won yet.",
+  "tr": "Antik Olimpiyat oyunlarını yeni bir çağ için yeniden başlat.\\n\\nCultural Hegemony oyun kuralı açıkken iki yıl sonra ilk modern Oyunlara da bedelsiz olarak ev sahipliği yaparız. Oyunlar zaten düzenleniyorsa henüz hiçbir ülkenin kazanmadığı bir sonraki Oyunlara ev sahipliği yaparız."
+ },
+ "rus_warlord_komi_peasant_republic": {
+  "en": "Komi Peasant Republic",
+  "tr": "Komi Köylü Cumhuriyeti"
+ },
+ "rus_warlord_orenburg_peasant_republic": {
+  "en": "Orenburg Peasant Republic",
+  "tr": "Orenburg Köylü Cumhuriyeti"
+ },
+ "second_rate_citizen": {
+  "en": "Provisional Acceptance",
+  "tr": "Geçici Kabul"
+ },
+ "setting_free_construction_scaled_player_exemption": {
+  "en": "No Effect",
+  "tr": "Etkisi Yok"
+ },
+ "setting_free_construction_scaled_player_exemption_desc": {
+  "en": "Does nothing in Timeline Extended, which removes the base [concept_construction] this rule scales. Base construction comes from the $rule_free_market_construction_rule$ rule instead: a flat 10 a week with it disabled. With it enabled, construction is bought on the market.",
+  "tr": "Bu kuralın ölçeklendirdiği temel [concept_construction] değerini kaldıran Timeline Extended'da hiçbir etkisi yoktur. Temel inşaat bunun yerine “$rule_free_market_construction_rule$” kuralından gelir: kural kapalıyken haftada sabit 10. Kural açıkken inşaat pazardan satın alınır."
+ },
+ "state_building_construction_sector_max_level_add": {
+  "en": "[concept_urban_engineering]",
+  "tr": "[Concept('concept_urban_engineering', 'Kentsel Mühendislik')]"
+ },
+ "state_building_construction_sector_max_level_add_desc": {
+  "en": "Each point lets a [concept_state] house #v 1,000#! more people before [concept_migration_crowding] cuts its [concept_migration_pull], however little [concept_arable_land] it has. The state's $state_migration_crowding_density_mult$ multiplies these people as it does its land.",
+  "tr": "Her puan, ne kadar az [Concept('concept_arable_land', 'Ekilebilir Araziye')] sahip olursa olsun, bir [Concept('concept_state', 'Vilayetin')] [Concept('concept_migration_crowding', 'Göç Kalabalıklığı')] [Concept('concept_migration_pull', 'Göç Çekimini')] düşürmeden önce #v 1.000#! kişi daha barındırmasını sağlar. Vilayetin “$state_migration_crowding_density_mult$” etkeni, arazisini çarptığı gibi bu kişileri de çarpar."
+ },
+ "state_harvest_condition_disease_outbreak_duration_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('disease_outbreak').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Süresi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_disease_outbreak_impact_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('disease_outbreak').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Etkisi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_drought_duration_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('drought').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Süresi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_drought_impact_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('drought').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Etkisi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_earthquake_duration_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('earthquake').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Süresi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_earthquake_impact_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('earthquake').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Etkisi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_extreme_winds_duration_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('extreme_winds').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Süresi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_extreme_winds_impact_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('extreme_winds').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Etkisi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_flood_duration_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('flood').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Süresi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_flood_impact_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('flood').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Etkisi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_heatwave_duration_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('heatwave').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Süresi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_heatwave_impact_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('heatwave').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Etkisi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_tsunami_duration_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('tsunami').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Süresi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_tsunami_impact_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('tsunami').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Etkisi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_wildfire_duration_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('wildfire').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Süresi",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_wildfire_impact_mult": {
+  "en": "Local Condition",
+  "tr": "[GetHarvestConditionType('wildfire').GetName] [Concept('concept_harvest_condition', 'Yerel Koşulun')] Etkisi",
+  "base": "concept_harvest_condition"
+ },
+ "stockpile_navy_requirement_coal_add": {
+  "en": "Navy @coal! $coal$ Consumption",
+  "tr": "Donanma @coal! $coal$ Tüketimi"
+ },
+ "stockpile_navy_requirement_coal_add_desc": {
+  "en": "Increases how much @coal! $coal$ the navy consumes",
+  "tr": "Donanmanın tükettiği @coal! $coal$ miktarını arttırır"
+ },
+ "sulfur": {
+  "en": "Chemical and Industrial Minerals",
+  "tr": "Kimyasal ve Endüstriyel Mineraller"
+ },
+ "telephones": {
+  "en": "Wired Telecommunication Gear",
+  "tr": "Kablolu Telekomünikasyon Donanımı"
+ },
+ "veterancy0": {
+  "en": "Green",
+  "tr": "Çaylak"
+ },
+ "veterancy1": {
+  "en": "Regular",
+  "tr": "Düzenli"
+ },
+ "veterancy2": {
+  "en": "Disciplined",
+  "tr": "Disiplinli"
+ },
+ "veterancy3": {
+  "en": "Hardened",
+  "tr": "Çelikleşmiş"
+ },
+ "veterancy4": {
+  "en": "Seasoned",
+  "tr": "Tecrübeli"
+ },
+ "war_goal_treaty_article_type_name": {
+  "en": "Treaty Enforcement",
+  "tr": "Antlaşmanın Uygulatılması"
+ }
+}

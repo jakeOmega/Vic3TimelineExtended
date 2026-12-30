@@ -1,6 +1,5 @@
 ﻿# =================================================================
-# What Neutrality (131_neutrality.txt) rules out, and which of a pair of deals counts between
-# fellow members (133_members_deals.txt): requirements added to vanilla's articles. The engine takes any
+# What Neutrality (131_neutrality.txt) rules out: a requirement added to vanilla's articles. The engine takes any
 # number of requirement_to_maintain blocks, and asks each when a treaty is signed as well
 # as while it stands (vanilla's treaty_articles.md).
 # =================================================================
@@ -26,46 +25,6 @@ INJECT:defensive_pact = {
 				scope:second_country = {
 					NOT = { te_neutral_toward_others = { WITH = first_country } }
 				}
-			}
-		}
-	}
-}
-INJECT:trade_privilege = {
-	requirement_to_maintain = {
-		trigger = {
-			custom_tooltip = {
-				text = te_md_have_nation_tt
-				scope:source_country = { NOT = { te_md_granted = { TYPE = te_favored_nation } } }
-			}
-		}
-	}
-}
-INJECT:foreign_investment_rights = {
-	requirement_to_maintain = {
-		trigger = {
-			custom_tooltip = {
-				text = te_md_have_establishment_tt
-				scope:source_country = { NOT = { te_md_granted = { TYPE = te_freedom_of_establishment } } }
-			}
-		}
-	}
-}
-INJECT:military_access = {
-	requirement_to_maintain = {
-		trigger = {
-			custom_tooltip = {
-				text = te_md_have_forces_tt
-				scope:source_country = { NOT = { te_md_granted = { TYPE = te_status_of_forces } } }
-			}
-		}
-	}
-}
-INJECT:guarantee_independence = {
-	requirement_to_maintain = {
-		trigger = {
-			custom_tooltip = {
-				text = te_md_have_guard_tt
-				scope:source_country = { NOT = { te_md_granted = { TYPE = te_stationed_forces } } }
 			}
 		}
 	}

@@ -23,6 +23,10 @@
   "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
   "ko": "[GOODS.GetName]의 가격은 @money![GOODS.GetBasePrice|1v]로 고정되어 있으며 절대 변하지 않습니다."
  },
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "ko": "[concept_profession]: $academics$"
+ },
  "POP_BROWSER": {
   "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
   "ko": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]국가 정보"
@@ -52,8 +56,12 @@
   "ko": "[WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')] 대상 [WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))]"
  },
  "academics_desc": {
-  "en": "Researchers, doctors, lawyers and other educated professionals, especially those studying and teaching in academic institutions. Politically, they are at the forefront of the Intelligentsia.",
-  "ko": "연구자, 의사, 변호사를 비롯한 고등 교육을 받은 전문직 종사자들로, 특히 학술 기관에서 연구하고 가르치는 사람들입니다. 정치적으로는 지식인의 선봉에 서 있습니다."
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "ko": "의사, 변호사, 과학자, 학자 등 고등 교육이 필요한 일을 하는 사람들입니다. 정치적으로는 지식인의 선봉에 서 있습니다."
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "ko": "전문직"
  },
  "building_art_academy": {
   "en": "Creative Industry",
@@ -86,6 +94,10 @@
  "company_basic_electrics_dynamic_name_tag_singular": {
   "en": "Telecommunication",
   "ko": "통신"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "ko": "부분 전문직 소유권"
  },
  "concept_harvest_condition": {
   "en": "Local Condition",
@@ -556,8 +568,8 @@
   "ko": "연구 성과가 늘어납니다. 혁신 역량이 커지고 공학자의 정치적 비중이 높아집니다."
  },
  "principle_advanced_research_3_desc": {
-  "en": "Directed research accelerates across all tech trees, with academics gaining visible political influence.",
-  "ko": "모든 기술 계통에서 목표 지향 연구가 빨라지며, 학자가 눈에 띄는 정치적 영향력을 얻습니다."
+  "en": "Directed research accelerates across all tech trees, with professionals gaining visible political influence.",
+  "ko": "모든 기술 계통에서 목표 지향 연구가 빨라지며, 전문직이 눈에 띄는 정치적 영향력을 얻습니다."
  },
  "radios": {
   "en": "Wireless Telecommunication Gear",

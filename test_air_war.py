@@ -24,11 +24,25 @@ WAR_SUPPORT = _read("common/script_values/zz_te_war_support_injections.txt")
 LOC = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("te_*.yml"))
 DAMAGE = {"te_aw_ind", "te_aw_rail", "te_aw_city"}
 # Timed, so they go by themselves.
-STATE_VARS = DAMAGE | {"te_aw_rng", "te_aw_seen", "te_aw_nw", "te_aw_nb", "te_aw_nd", "te_aw_nm", "te_aw_nf"}
+STATE_VARS = DAMAGE | {"te_aw_rng", "te_aw_seen", "te_aw_nm", "te_aw_nf", "te_aw_ns"}
+MISSION_STATE_VARS = ("te_aw_nw", "te_aw_nb", "te_aw_nd")
+MISSIONS = {1: "industry", 2: "rail", 3: "cities"}
+# From before missions (2026-12-29): read once in an old save, and cleared.
+OLD_VARS = {"te_aw_share", "te_aw_target"}
+
+
+def _per_mission(names):
+    """te_aw_x_$KIND$ as the names it makes."""
+    return {n[:-1] + f"_{k}" if n.endswith("_") else n for n in names for k in MISSIONS}
 
 
 def _value(name):
     return float(re.search(rf"^{name} = (-?[\d.]+)\s*$", VALUES, re.M)[1])
+
+
+# What a state keeps of its damage each month, in peace and at war.
+KEEP_PEACE, KEEP_WAR = map(float, re.findall(r"value = ([\d.]+)", re.search(
+    r"^te_aw_keep = \{.*?^\}", VALUES, re.M | re.S)[0]))
 
 
 def _modifier(name):
@@ -36,19 +50,19 @@ def _modifier(name):
 
 
 def _text(key):
-    return re.search(rf'^ {re.escape(key)}:0 "(.*)"$', LOC, re.M)[1]
+    return re.search(rf'^ {re.escape(key)}:0 "(.*?)"(?: *#[^"\n]*)?$', LOC, re.M)[1]
 
 
 class TeardownTests(unittest.TestCase):
     def test_every_way_in_reads_the_rule(self):
-        self.assertIn("te_air_war_enabled", _block(TRIGGERS, "te_air_war_on"))
+        self.assertIn("NOT = { has_game_rule = te_air_war_disabled }", _block(TRIGGERS, "te_air_war_on"))
         for name in ("te_aw_runs", "te_aw_stands"):
             with self.subTest(trigger=name):
                 self.assertIn("te_air_war_on = yes", _block(TRIGGERS, name))
 
-    def test_the_rule_is_off_by_default(self):
+    def test_the_rule_is_on_by_default(self):
         rules = _read("common/game_rules/extra_game_rules.txt")
-        self.assertIn("default = te_air_war_disabled", _block(rules, "te_air_war_rule"))
+        self.assertIn("default = te_air_war_enabled", _block(rules, "te_air_war_rule"))
 
     def test_the_concepts_stay_out_of_the_encyclopedia_with_it(self):
         off = "default = te_air_war_disabled" in _read("common/game_rules/extra_game_rules.txt")
@@ -63,16 +77,18 @@ class TeardownTests(unittest.TestCase):
         self.assertIn("te_aw_end = yes", outcome)
 
     def test_end_clears_every_country_variable(self):
-        used = set(re.findall(r"(?<!global_)(?<!local_)\bset_variable = (?:\{\s+name = )?(te_aw_\w+)",
-                              EFFECTS + SGUIS + EVENTS))
+        used = _per_mission(re.findall(r"(?<!global_)(?<!local_)\bset_variable = (?:\{\s+name = )?(te_aw_\w+)",
+                                       EFFECTS + SGUIS + EVENTS))
         end = _block(EFFECTS, "te_aw_end")
         for effect in ("te_aw_end_war", "te_aw_clear_last_month", "te_aw_clear_forecast", "te_aw_clear_panel_lists"):
             self.assertIn(f"{effect} = yes", end)
             end += _block(EFFECTS, effect)
         cleared = set(re.findall(r"remove_variable = (te_aw_\w+)", end))
-        lists = set(re.findall(r"add_to_variable_list = \{ name = (te_aw_\w+)", EFFECTS))
+        lists = _per_mission(re.findall(r"add_to_variable_list = \{ name = (te_aw_\w+)", EFFECTS))
         self.assertEqual(lists, set(re.findall(r"clear_variable_list = (te_aw_\w+)", end)))
-        self.assertEqual(used - STATE_VARS, cleared)
+        # Kept past the last base it closed: it runs out by itself, and holds back the next order.
+        on_states = STATE_VARS | {f"{var}_{k}" for var in MISSION_STATE_VARS for k in MISSIONS}
+        self.assertEqual(used - on_states - {"te_aw_closed"}, cleared - OLD_VARS)
 
     def test_a_state_drops_its_damage_with_the_rule(self):
         body = _block(EFFECTS, "te_aw_state_month")
@@ -81,11 +97,12 @@ class TeardownTests(unittest.TestCase):
             self.assertIn(f"remove_variable = {var}", body)
 
     def test_the_forecast_on_a_state_runs_out(self):
-        for var in STATE_VARS - DAMAGE:
-            sites = re.findall(rf"set_variable = \{{\s+name = {var}\b(.*?)days = \d+", EFFECTS, re.S)
+        for var in STATE_VARS - DAMAGE | {f"{v}_$KIND$" for v in MISSION_STATE_VARS}:
+            name = re.escape(var) + r"(?![\w$])"
+            sites = re.findall(rf"set_variable = \{{\s+name = {name}(.*?)days = \d+", EFFECTS, re.S)
             with self.subTest(variable=var):
                 self.assertTrue(sites)
-                self.assertEqual(len(sites), len(re.findall(rf"set_variable = \{{\s+name = {var}\b", EFFECTS)))
+                self.assertEqual(len(sites), len(re.findall(rf"set_variable = \{{\s+name = {name}", EFFECTS)))
                 self.assertFalse(any("set_variable" in body for body in sites))
 
 
@@ -127,6 +144,38 @@ class AirBaseTests(unittest.TestCase):
         self.assertRegex(body, r"potential = \{\s*te_air_war_on = yes\s*\}")
         self.assertIn("te_aw_may_build_base = yes", body)
         self.assertRegex(body, r"can_build_private = \{\s*always = no\s*\}")
+
+    def test_ai_countries_order_their_own(self):
+        """The engine's builder leaves government buildings alone, so the AI had no air defense (owner, 2026-12-29)."""
+        pulse = _block(_read("common/on_actions/te_air_war_on_actions.txt"), "te_aw_monthly_country")
+        self.assertIn("te_aw_ai_order_bases = yes", pulse)
+        # Outside te_aw_runs, which asks for a base or an enemy that bombs.
+        self.assertLess(pulse.index("te_aw_ai_order_bases"), pulse.index("te_aw_runs"))
+        order = _block(EFFECTS, "te_aw_ai_order_base")
+        self.assertIn("te_aw_may_build_base = yes", order)
+        self.assertIn("start_building_construction = building_air_base", order)
+
+    def test_a_broke_ai_country_closes_bases(self):
+        """Gradually, and far past the debt at which it stops ordering (owner, 2026-12-29)."""
+        close = _block(EFFECTS, "te_aw_ai_close_bases")
+        self.assertIn("remove_building = building_air_base", close)
+        self.assertIn("position = 0", close)
+        self.assertIn("var:te_aw_broke >= 3", close)
+        triggers = _read("common/scripted_triggers/te_air_war_triggers.txt")
+        limit = float(re.search(r"scaled_debt >= ([\d.]+)", _block(triggers, "te_aw_ai_is_broke")).group(1))
+        ordering = re.findall(r"value = ([\d.]+)", _block(VALUES, "te_aw_ai_debt_max"))
+        self.assertGreater(limit, max(map(float, ordering)))
+        self.assertIn("has_variable = te_aw_closed", _block(triggers, "te_aw_ai_can_afford_base"))
+
+    def test_ai_countries_order_only_what_they_can_afford(self):
+        """Neither bankrupt nor without growth (owner, 2026-12-29)."""
+        triggers = _read("common/scripted_triggers/te_air_war_triggers.txt")
+        self.assertIn("te_aw_ai_can_afford_base = yes", _block(triggers, "te_aw_may_build_base"))
+        afford = _block(triggers, "te_aw_ai_can_afford_base")
+        for test in ("in_default = no", "scaled_debt < te_aw_ai_debt_max", "net_fixed_income > 0",
+                     "te_aw_ai_cost_new <= te_aw_ai_surplus_part",
+                     "te_aw_ai_build_price <= te_aw_ai_surplus_build"):
+            self.assertIn(test, afford)
 
     def test_the_dead_are_those_who_fly(self):
         """The ground crew, machinists and engineers, survive a lost wing."""
@@ -219,17 +268,78 @@ class RaidModel(unittest.TestCase):
                     use = min(left, need)
                     left -= use
                     damage[i] += min(through - damage[i], _value("te_aw_hit_full") * through * use / need)
-            damage = [d * 0.9 for d in damage]
-        lost = sum(d * p for d, p in zip(damage, pops)) / sum(pops) / 2
-        return round(through * 100), round(lost * 100), round(max(damage) * 50), round(rate * sent * 12)
+            damage = [d * KEEP_WAR for d in damage]
+        full = -_modifier("te_aw_industry_damage_modifier")["building_group_bg_manufacturing_throughput_add"] * 100
+        lost = sum(d * p for d, p in zip(damage, pops)) / sum(pops)
+        return round(through * 100), round(lost * full), round(max(damage) * full), round(rate * sent * 12)
 
     def test_the_table(self):
-        for args, row in (((20, 20, 10, self.BIG), (44, 11, 20, 17)), ((40, 13, 10, self.BIG), (69, 27, 31, 18)),
-                          ((20, 0, 10, self.SMALL), (80, 36, 36, 7)), ((20, 0, 30, self.SMALL), (57, 26, 26, 12)),
-                          ((40, 0, 0, self.BIG), (100, 44, 45, 10)), ((100, 0, 0, self.SMALL), (100, 45, 45, 24)),
+        for args, row in (((20, 20, 10, self.BIG), (44, 19, 43, 17)), ((40, 13, 10, self.BIG), (69, 56, 66, 18)),
+                          ((20, 0, 10, self.SMALL), (80, 77, 77, 7)), ((20, 0, 30, self.SMALL), (57, 55, 55, 12)),
+                          ((40, 0, 0, self.BIG), (100, 92, 96, 10)), ((100, 0, 0, self.SMALL), (100, 96, 96, 24)),
                           ((1, 100, 10, self.BIG), (1, 0, 0, 6))):
             with self.subTest(args=args[:3]):
                 self.assertEqual(self.year(*args), row)
+
+
+class DevastationTests(unittest.TestCase):
+    def year(self, through, of_raid=1.0):
+        """A state's devastation after a year of full raids whose part of_raid falls on the city (vanilla: 0.04 a day
+        of decay, faster the worse it is)."""
+        damage = city = devastation = 0.0
+        for _ in range(12):
+            done = min(through - damage, _value("te_aw_hit_full") * through)
+            damage = (damage + done) * KEEP_WAR
+            on_city = min(through - city, done * of_raid)
+            city = (city + on_city) * KEEP_WAR
+            devastation = max(0, devastation + on_city * _value("te_aw_devastation_full")
+                              - 1.2 * (1 + 3 * devastation / 100))
+        return devastation
+
+    def test_city_raids_leave_a_state_devastated_and_others_hardly(self):
+        """10 to 15% after a year of heavy raids on cities (owner, 2026-12-29), next to nothing lasting from the rest."""
+        self.assertTrue(10 <= self.year(0.8) <= 15, self.year(0.8))
+        self.assertLess(self.year(0.8, 0.3), 5)
+
+    def test_it_comes_from_the_city_damage_alone(self):
+        hit = _block(EFFECTS, "te_aw_hit_state")
+        self.assertEqual(EFFECTS.count("add_devastation = "), 1)
+        self.assertEqual(hit.count("name = te_aw_hc value = local_var:te_aw_done"), 2)
+        self.assertIn("te_aw_devastate = yes", hit)
+
+
+class ThisWarTests(unittest.TestCase):
+    def test_theirs_counts_our_own_raids(self):
+        self.assertIn("scope:te_aw_a = { te_aw_count_downed = yes }", _block(EFFECTS, "te_aw_lose_interceptors"))
+        self.assertIn("scope:te_aw_e = { te_aw_count_downed = yes }", _block(EFFECTS, "te_aw_air_battle"))
+        self.assertIn("name = te_aw_k_dead add", _block(EFFECTS, "te_aw_kill_share"))
+        self.assertIn("name = te_aw_k_states target", _block(EFFECTS, "te_aw_hit_state"))
+        for value in ("te_aw_w_k_n_measure", "te_aw_w_k_ind_measure", "te_aw_w_k_rail_measure"):
+            self.assertIn("variable = te_aw_k_states", _block(VALUES, value))
+
+    def test_each_line_has_both_figures(self):
+        for row in ("dead", "lost", "crew", "states", "ind", "rail"):
+            for part in ("", "_ours", "_theirs", "_tt"):
+                key = f"te_aw_war_{row}{part}"
+                with self.subTest(key=key):
+                    self.assertIn(f'"{key}"', PANEL)
+                    for value in re.findall(r"ScriptValue\('(\w+)'\)", _text(key)):
+                        self.assertIn(f"\n{value} = {{", VALUES)
+
+
+class PaceTests(unittest.TestCase):
+    def test_damage_builds_over_months_and_a_quiet_one_gives_little_back(self):
+        damage, months = 0.0, 0
+        while damage < 0.85:
+            damage = min(0.85, damage * KEEP_WAR + _value("te_aw_hit_full") * 0.85)
+            months += 1
+        self.assertEqual(months, 8)
+        self.assertGreaterEqual(0.85 * KEEP_WAR, 0.81)
+
+    def test_the_texts_say_what_a_state_repairs(self):
+        self.assertIn(f"repairs {1 - KEEP_WAR:.0%} of its damage a month at war, and {1 - KEEP_PEACE:.0%} in peace",
+                      _text("te_aw_row_hurt_tt"))
+        self.assertIn(f"repairs {1 - KEEP_WAR:.0%} of its damage a month at war", _text("te_aw_row_raid_1_tt"))
 
 
 class SeveralWarsTests(unittest.TestCase):
@@ -257,7 +367,7 @@ class OneForceTests(unittest.TestCase):
         for column in ("lo", "mid", "hi"):
             self.assertEqual(_block(VALUES, f"te_aw_p_through_{column}").count("add = te_aw_with_now"), 2)
             self.assertIn("add = te_aw_with_now", _block(VALUES, f"te_aw_p_lost_{column}"))
-        for effect in ("te_aw_raid", "te_aw_forecast", "te_aw_pick_best"):
+        for effect in ("te_aw_raid_enemy", "te_aw_forecast_enemy", "te_aw_score_enemies"):
             body = _block(EFFECTS, effect)
             self.assertLess(body.index("te_aw_note_with = yes"), body.index("name = te_aw_plan"))
 
@@ -279,7 +389,160 @@ class OneForceTests(unittest.TestCase):
         self.assertIn(f"better by #v {_value('te_aw_score_keep') - 1:.0%}#!", _text("te_aw_auto_on_tt"))
 
 
+class SpareWingsTests(unittest.TestCase):
+    """Wings with nothing left to hit go on to a second enemy in the same month (owner, 2026-12-29)."""
+
+    def test_the_second_raid_counts_the_spare_wings_alone(self):
+        for value, over in (("te_aw_sent_now", "te_aw_over_now"), *((f"te_aw_sent_{k}", f"te_aw_over_{k}_now") for k in MISSIONS)):
+            self.assertRegex(_block(VALUES, value), rf"has_variable = te_aw_on_second \}}\s+value = {over}")
+        self.assertIn("value = te_aw_sent_now", _block(EFFECTS, "te_aw_air_battle").split("name = te_aw_down")[1])
+
+    def test_the_flag_never_outlives_the_second_raid(self):
+        """While it stands, every reader takes the spare wings for the whole force."""
+        for effect in ("te_aw_raid", "te_aw_forecast", "te_aw_pick_second"):
+            body = _block(EFFECTS, effect)
+            self.assertEqual(body.count("set_variable = te_aw_on_second"), 1)
+            self.assertEqual(body.count("remove_variable = te_aw_on_second"), 1)
+            self.assertLess(body.index("set_variable = te_aw_on_second"), body.index("remove_variable = te_aw_on_second"))
+
+    def test_the_first_enemy_gets_its_place_back(self):
+        """te_aw.2 names it, and the panel's table reads its raiders."""
+        for effect in ("te_aw_raid", "te_aw_forecast"):
+            body = _block(EFFECTS, effect)
+            self.assertLess(body.index("remove_variable = te_aw_on_second"),
+                            body.index("var:te_aw_enemy = { save_scope_as = te_aw_e }"))
+        self.assertIn("name = te_aw_with value = local_var:te_aw_first_with", _block(EFFECTS, "te_aw_forecast"))
+
+    def test_the_raided_count_a_spare_raid_as_what_it_is(self):
+        self.assertIn("var:te_aw_second ?= $WHOM$", _block(TRIGGERS, "te_aw_bombs"))
+        for value in ("te_aw_with_us", "te_aw_p_raid_measure", "te_aw_raid_on_us"):
+            self.assertIn("value = te_aw_over_now", _block(VALUES, value))
+
+    def test_the_text_says_when_they_go(self):
+        least = _value("te_aw_second_through_min")
+        self.assertIn(f"at least #v {least:.0%}#! of them", _text("te_aw_second_tt"))
+        self.assertEqual(least, 0.5)
+        self.assertIn("at least half of them", _text("te_aw_how_raids"))
+
+    def test_a_small_second_enemy_is_raided_too(self):
+        """100 wings against 60 million people and 25 points of defense leave enough for a country of 7.5 million."""
+        def raid(sent, defense, damage, pops):
+            through, left = sent / (sent + defense), sent
+            for _ in range(3):
+                for i in sorted(range(len(pops)), key=lambda i: -(1 - damage[i]) * pops[i]):
+                    need = max(1, pops[i])
+                    if left > 0.01 and through - damage[i] > _value("te_aw_room_min"):
+                        use = min(left, need)
+                        left -= use
+                        damage[i] += min(through - damage[i], _value("te_aw_hit_full") * through * use / need)
+            return left
+        big, small = [0.0] * len(RaidModel.BIG), [0.0] * len(RaidModel.SMALL)
+        rate = _value("te_aw_loss_floor") + _value("te_aw_loss_ratio") * 25 / 100
+        for _ in range(24):
+            spare = raid(100, 25, big, RaidModel.BIG) * (1 - rate)
+            if spare >= 1 and spare / (spare + 2) >= _value("te_aw_second_through_min"):
+                raid(spare, 2, small, RaidModel.SMALL)
+            big, small = ([d * KEEP_WAR for d in x] for x in (big, small))
+        self.assertGreater(min(big), 0.7)
+        self.assertGreater(min(small), 0.8)
+
+
+class WarNewsTests(unittest.TestCase):
+    def test_a_war_that_begins_or_ends_updates_the_players(self):
+        text = _read("common/on_actions/te_air_war_on_actions.txt")
+        for hook in ("on_diplo_play_war_start", "on_revolution_start", "on_secession_start", "on_war_end",
+                     "on_capitulation"):
+            self.assertIn("te_aw_war_news", _block(text, hook))
+        self.assertIn("id = te_aw.4 days = 1", _block(text, "te_aw_war_news"))
+        self.assertIn("te_aw_war_changed = yes", _block(EVENTS, "te_aw.4"))
+        # It flies nothing: the raids are the month's.
+        body = _block(EFFECTS, "te_aw_war_changed")
+        for monthly in ("te_aw_raid", "te_aw_form_wings", "te_aw_count_terror", "te_aw_war_month"):
+            self.assertNotIn(monthly, body)
+
+
+class MissionTests(unittest.TestCase):
+    """A share of the wings for each of industry, railways and cities; the rest are Home Defense (owner, 2026-12-29)."""
+
+    def splits(self, effect):
+        return [dict(re.findall(r"(\w+) = (\S+)", call)) for call in
+                re.findall(r"te_aw_set_split = \{ (.*?) \}", _block(EFFECTS, effect))]
+
+    def part(self, token):
+        return float(token) if re.fullmatch(r"[\d.]+", token) else _value(token)
+
+    def test_the_ais_parts_make_one_whole(self):
+        for effect, count in (("te_aw_ai_choose", 4), ("te_aw_ai_peace", 1)):
+            splits = self.splits(effect)
+            self.assertEqual(len(splits), count)
+            for split in splits:
+                whole = sum(self.part(split[k]) for k in ("IND", "RAIL", "CITY"))
+                self.assertEqual(whole, 0 if split["ALL"] == "0" else 1, split)
+
+    def test_the_missions_share_the_bombers_there_are(self):
+        for kind in MISSIONS:
+            on = " ".join(_block(VALUES, f"te_aw_on_{kind}").split())
+            self.assertIn(f"value = te_aw_bomber_wings multiply = te_aw_share_{kind} divide = {{ value = te_aw_share_now", on)
+            self.assertIn(f"value = te_aw_on_{kind}", _block(VALUES, f"te_aw_sent_{kind}"))
+        for effect in ("te_aw_hit_states", "te_aw_forecast_states"):
+            body = _block(EFFECTS, effect)
+            self.assertIn("te_aw_aims_at = { KIND = $KIND$ }", body)
+            self.assertIn("name = te_aw_force_left value = scope:te_aw_a.te_aw_sent_$KIND$", body)
+        for effect in ("te_aw_raid_enemy", "te_aw_forecast_enemy", "te_aw_score_enemies"):
+            self.assertEqual(re.findall(r"_states = \{ KIND = (\d) \}", _block(EFFECTS, effect)), ["1", "2", "3"])
+
+    def test_all_fly_as_one_force(self):
+        """The share that gets through and the losses read every bomber, once for each enemy raided."""
+        raid = _block(EFFECTS, "te_aw_raid_enemy")
+        self.assertEqual(raid.count("name = te_aw_plan value = te_aw_through_now"), 1)
+        self.assertEqual(raid.count("te_aw_air_battle = yes"), 1)
+        self.assertIn("value = te_aw_bomber_wings", _block(VALUES, "te_aw_sent_now"))
+
+    def test_an_old_save_keeps_its_order(self):
+        month = _block(EFFECTS, "te_aw_month")
+        self.assertIn("ALL = te_aw_share_before IND = te_aw_before_1 RAIL = te_aw_before_2 CITY = te_aw_before_3", month)
+        for var in OLD_VARS:
+            self.assertLess(month.index("ALL = te_aw_share_before"), month.index(f"remove_variable = {var}\n"))
+
+    def test_cities_are_ordered_anew_in_each_war(self):
+        self.assertIn("name = te_aw_share_3 value = 0", _block(EFFECTS, "te_aw_end_war"))
+        self.assertIn("te_aw_cities_forbidden = yes", _block(EFFECTS, "te_aw_month"))
+
+    def test_the_split_reads_before_it_writes(self):
+        """The cities' share goes to industry: read with both, before the cities' is zeroed."""
+        body = _block(EFFECTS, "te_aw_set_split")
+        self.assertEqual(re.findall(r"name = te_aw_share_(\d)", body), ["1", "2", "3"])
+
+
+class TabTests(unittest.TestCase):
+    MILITARY = _read("gui/panel_military.gui")
+    GATES = _read("common/scripted_guis/te_system_tab_sguis.txt")
+
+    def test_the_tab_opens_in_peace_and_the_entry_in_a_war(self):
+        self.assertIn("te_aw_stands = yes", _block(self.GATES, "te_military_air_war_tab_sgui"))
+        self.assertNotIn("has_journal_entry", _block(self.GATES, "te_military_air_war_tab_sgui"))
+        self.assertIn("te_air_war_on = yes", _block(self.GATES, "te_military_air_war_tab_unlock_sgui"))
+        self.assertIn("NOT = { has_variable = te_aw_war }", _block(ENTRY, "je_te_air_war").split("outcome = {")[1])
+        for effect in ("te_aw_month", "te_aw_war_changed"):
+            self.assertIn("add_journal_entry = { type = je_te_air_war }", _block(EFFECTS, effect))
+        self.assertRegex(_block(EFFECTS, "te_aw_month"), r"has_variable = te_aw_war\s+NOT = \{ has_journal_entry")
+
+    def test_a_wars_end_leaves_the_wings(self):
+        """The entry ends with the war; the system ends only where it no longer stands."""
+        self.assertRegex(_block(ENTRY, "je_te_air_war"), r"limit = \{ te_aw_stands = no \}\s+te_aw_end = yes")
+
+    def test_the_entrys_button_opens_the_tab(self):
+        self.assertIn("OpenPanelTab('military', 'te_air_war')", PANEL)
+        self.assertEqual(self.MILITARY.count("SelectTab('te_air_war')"), 1)
+        self.assertIn("te_aw_tab_body = {}", self.MILITARY)
+        self.assertIn("te_tab_buttons_six = {", self.MILITARY)
+
+
 class InfamyTests(unittest.TestCase):
+    def test_infamy_follows_the_cities_share_alone(self):
+        self.assertIn("value = te_aw_share_3", _block(VALUES, "te_aw_cities_infamy"))
+        self.assertIn("limit = { local_var:te_aw_on_cities >= 1 }", _block(EFFECTS, "te_aw_raid"))
+
     def test_cities_alone_cost_infamy_and_less_than_fades(self):
         """Infamy fades by 5 a year (BASE_YEARLY_INFAMY_DECAY_RATE), so bombing alone never makes a country infamous."""
         self.assertLess(_value("te_aw_infamy_full") * 12, 5)
@@ -292,25 +555,27 @@ class InfamyTests(unittest.TestCase):
 class PanelTests(unittest.TestCase):
     """gui/journal_entry_widgets/te_air_war_widget.gui, its controls and its figures."""
 
-    def test_the_share_moves_by_5_and_with_shift_by_25(self):
-        for way, field in (("less", "LESS"), ("more", "MORE")):
-            for step in (5, 25):
-                with self.subTest(way=way, step=step):
-                    body = _block(SGUIS, f"te_aw_{way}_{step}_sgui")
-                    self.assertIn(f"{field} = {step}", body)
-            self.assertIn("ondefault = \"[ScriptedGui.Execute", PANEL)
-            self.assertIn(f"onshift = \"[GetScriptedGui('te_aw_{way}_25_sgui').Execute(", PANEL)
+    def test_each_mission_moves_by_5_and_with_shift_by_25(self):
+        for way in ("less", "more"):
+            for kind, name in MISSIONS.items():
+                for step in (5, 25):
+                    with self.subTest(way=way, mission=name, step=step):
+                        more, less = (step, 0) if way == "more" else (0, step)
+                        body = _block(SGUIS, f"te_aw_{name}_{way}_{step}_sgui")
+                        self.assertIn(f"te_aw_move_share = {{ KIND = {kind} MORE = {more} LESS = {less} }}", body)
+                        self.assertEqual("te_aw_cities_forbidden = no" in body, (way, name) == ("more", "cities"))
+                self.assertIn(f"onshift = \"[GetScriptedGui('te_aw_{name}_{way}_25_sgui').Execute(", PANEL)
             self.assertIn("5% ", _text(f"te_aw_{way}_button_tt"))
             self.assertIn("Shift for 25%", _text(f"te_aw_{way}_button_tt"))
-        body = _block(EFFECTS, "te_aw_move_share")
-        self.assertIn("min = te_aw_share_least", body)
-        self.assertIn("max = 100", body)
+        # What is added comes out of Home Defense, and no more than it has.
+        body = " ".join(_block(EFFECTS, "te_aw_move_share").split())
+        self.assertIn("add = { value = te_aw_share_free max = $MORE$ }", body)
+        self.assertIn("min = 0", body)
 
     def test_each_control_is_drawn_and_works_the_raid_out_after_the_click(self):
         names = set(re.findall(r"^(te_aw_\w+_sgui) = ", SGUIS, re.M))
         self.assertEqual(names, set(re.findall(r"GetScriptedGui\('(te_aw_\w+_sgui)'\)", PANEL)))
-        for name in ("te_aw_home_sgui", "te_aw_industry_sgui", "te_aw_rail_sgui", "te_aw_cities_sgui",
-                     "te_aw_next_enemy_sgui"):
+        for name in [n for n in names if "_less_" in n or "_more_" in n] + ["te_aw_next_enemy_sgui"]:
             with self.subTest(control=name):
                 body = _block(SGUIS, name)
                 self.assertIn("trigger_event = { id = te_aw.3 }", body.split("hidden_effect = {")[1])
@@ -320,13 +585,14 @@ class PanelTests(unittest.TestCase):
         for row, modifier, line, unit in (
                 ("te_aw_row_output", "te_aw_industry_damage_modifier", "building_group_bg_manufacturing_throughput_add", 100),
                 ("te_aw_row_infra", "te_aw_rail_damage_modifier", "state_infrastructure_mult", 100),
+                ("te_aw_row_railway", "te_aw_rail_damage_modifier", "building_railway_throughput_add", 100),
                 ("te_aw_row_taxes", "te_aw_city_damage_modifier", "state_tax_collection_mult", 100),
                 ("te_aw_row_sol", "te_aw_city_damage_modifier", "state_standard_of_living_add", 1)):
             with self.subTest(row=row):
                 shown = float(re.search(r"multiply = ([\d.]+)", _block(VALUES, row))[1])
                 self.assertAlmostEqual(shown, -_modifier(modifier)[line] * unit)
-        self.assertIn("50%", _text("te_aw_order_industry_does"))
-        self.assertIn("60%", _text("te_aw_order_rail_does"))
+        self.assertIn("100%", _text("te_aw_order_industry_does"))
+        self.assertIn("80%", _text("te_aw_order_rail_does"))
         self.assertIn("25%", _text("te_aw_order_cities_does"))
 
     def test_the_table_uses_the_raids_own_rules(self):
@@ -347,11 +613,13 @@ class PanelTests(unittest.TestCase):
 
     def test_lists_and_their_more_lines_agree(self):
         """Rows past te_aw_rows_max are counted in a line under the list."""
-        for name in ("te_aw_p_next", "te_aw_p_hurt"):
+        for name in ("te_aw_p_next_1", "te_aw_p_next_2", "te_aw_p_next_3", "te_aw_p_hurt"):
             self.assertIn(f"GetList('{name}')", PANEL)
-        self.assertEqual(EFFECTS.count("<= te_aw_rows_max"), 2)
-        for value in ("te_aw_next_more", "te_aw_p_hurt_more"):
-            self.assertIn("subtract = te_aw_rows_max", _block(VALUES, value))
+        self.assertEqual(EFFECTS.count("<= te_aw_rows_max"), 1)
+        self.assertEqual(EFFECTS.count("local_var:te_aw_rows <= local_var:te_aw_rows_most"), 1)
+        self.assertIn("subtract = te_aw_rows_max", _block(VALUES, "te_aw_p_hurt_more"))
+        for kind in MISSIONS:
+            self.assertIn(f"variable = te_aw_p_next_{kind}", _block(VALUES, f"te_aw_next_more_{kind}"))
 
 
 class DisarmamentTests(unittest.TestCase):
@@ -385,6 +653,8 @@ class BalanceTests(unittest.TestCase):
         retraining = _modifier("te_aw_retraining_modifier")["country_te_aw_effectiveness_mult"]
         self.assertIn(f"#G {-industry:.0%}#!", _text("te_aw_industry_button_tt"))
         self.assertIn(f"#G {-rail:.0%}#!", _text("te_aw_rail_button_tt"))
+        railway = _modifier("te_aw_rail_damage_modifier")["building_railway_throughput_add"]
+        self.assertIn(f"#G {-railway:.0%}#!", _text("te_aw_rail_button_tt"))
         for key in ("te_aw_doctrine_multirole_tt", "te_aw_doctrine_specialized_tt"):
             self.assertIn(f"falls by #R {-retraining:.0%}#!", _text(key))
         goods = _block(VALUES, "te_aw_doctrine_goods")

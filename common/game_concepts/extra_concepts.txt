@@ -725,13 +725,10 @@ concept_te_ct_foil = {
 # Strategic air war (docs/systems/mod_systems/air_war.md). Kept out of the
 # encyclopedia while its game rule is off by default (test_air_war.py).
 concept_te_aw_campaign = {
-	shown_in_encyclopedia = no
 }
 concept_te_aw_effectiveness = {
-	shown_in_encyclopedia = no
 }
 concept_te_aw_wing = {
-	shown_in_encyclopedia = no
 }
 concept_te_ct_network = {
 	shown_in_encyclopedia = no
@@ -755,28 +752,21 @@ concept_te_backing_police = {
 	shown_in_encyclopedia = no
 }
 
-# Rebellions (docs/systems/mod_systems/rebellions.md). Kept out of the encyclopedia
-# while te_reb_on is off (test_hidden_while_off.py).
+# Rebellions (docs/systems/mod_systems/rebellions.md). In the encyclopedia only
+# while te_reb_on is on (test_hidden_while_off.py).
 concept_te_rebellion = {
-	shown_in_encyclopedia = no
 }
 concept_te_resistance = {
-	shown_in_encyclopedia = no
 }
 concept_te_reb_ground = {
-	shown_in_encyclopedia = no
 }
 concept_te_reb_reach = {
-	shown_in_encyclopedia = no
 }
 concept_te_reb_garrison = {
-	shown_in_encyclopedia = no
 }
 concept_te_unwilling_people = {
-	shown_in_encyclopedia = no
 }
 concept_te_reb_campaign = {
-	shown_in_encyclopedia = no
 }
 
 # Coups and recognition (docs/systems/mod_systems/coups_recognition.md). Kept out of

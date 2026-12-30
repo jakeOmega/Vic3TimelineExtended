@@ -254,7 +254,7 @@ A stance can change once every 24 months, whichever way it changes. Taking a
 side needs 150 influence available, unless you already pay for the other side.
 Condemning pleases the Intelligentsia and Trade Unions and angers the Landowners
 and Industrialists; backing the colonial powers does the reverse and radicalizes
-some academics. Below great-power rank a stance lies dormant: it costs nothing
+some professionals. Below great-power rank a stance lies dormant: it costs nothing
 and moves no one until you are a great power again. Stay Neutral needs no rank,
 so you can always drop a dormant stance. Our Stance on Colonialism also gives
 your share of the prestige of all great powers, which is how much your
@@ -609,7 +609,8 @@ accords that costs no legitimacy; or hold the line at −15 legitimacy.
 When a war of independence starts, every great power hears of it. One that
 condemns colonialism decides in War in (the territory): condemn it (relations
 −20), arm the rebels (they fight harder and keep their resolve, it pays them a
-monthly sum, and relations fall by 30), intervene, or stay out. Intervening
+monthly sum, and relations fall by 6 a month down to −40; see [Arming other
+countries' wars](13-military.md#arming-other-countries-wars)), intervene, or stay out. Intervening
 joins the war on the rebels' side and is rare: it is open only to a great power
 at peace that is your rival with the larger army and the reach to get it to the
 rebels, and never to your ally,

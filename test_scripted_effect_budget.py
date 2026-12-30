@@ -153,15 +153,30 @@ class Report(unittest.TestCase):
 
 
 class TheMod(unittest.TestCase):
+    """The mod as a player's game gets it: deploy.sh writes each one-caller effect into its caller, so the repo's own
+    count, about 1,300 higher, says nothing about the line."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.source = budget.total(budget.count_tree(REPO))
+        cls.by_file = budget.deployed_tree(REPO)   # about 20 s, so once for the class
+        cls.count = budget.total(cls.by_file)
+
     def test_vanilla_and_the_mod_load_in_a_players_game(self):
-        count = budget.total(budget.count_tree(REPO))
-        self.assertLessEqual(count + budget.VANILLA_EFFECTS, budget.PLAYER_LOADS, budget.FIX)
+        self.assertLessEqual(self.count + budget.VANILLA_EFFECTS, budget.PLAYER_LOADS, budget.FIX)
 
     def test_the_mod_is_within_its_budget(self):
-        by_file = budget.count_tree(REPO)
-        self.assertTrue(by_file, "no scripted-effects files were found: the count would pass on nothing")
-        count = budget.total(by_file)
-        self.assertLessEqual(count, budget.mod_budget(), budget.report(by_file) + "\n\n" + budget.FIX)
+        self.assertTrue(self.count, "no scripted effects were found: the count would pass on nothing")
+        self.assertLessEqual(self.count, budget.mod_budget(),
+                             budget.report(self.by_file, source=self.source) + "\n\n" + budget.FIX)
+
+    def test_the_deploy_ships_what_was_counted(self):
+        """The count holds only while deploy.sh runs the flattener and stops when it fails."""
+        self.assertLess(self.count, self.source)
+        deploy = (REPO / "scripts" / "deploy.sh").read_text(encoding="utf-8")
+        self.assertRegex(deploy, r"(?m)^set -\w*e")
+        self.assertRegex(deploy, r'(?m)^FLAT_GEN="\$REPO_ROOT/scripts/flatten_scripted_effects\.py"')
+        self.assertRegex(deploy, r'(?m)^FLAT_LIST="\$\(python3 "\$FLAT_GEN" ')
 
     def test_the_check_fails_over_budget_and_says_how_to_free_room(self):
         import contextlib

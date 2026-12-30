@@ -13,10 +13,10 @@ purpose and rules.
 bloc follows its leader; here the members vote on who sits with them, how tightly they are bound and whom they act
 against. It is tied into the rest instead of running beside it (§ Ties to Other Systems).
 
-**Off by default.** The game rule `te_organizations_rule` starts disabled (the owner, 2026-12-25: new systems may merge
-behind a default-off rule until they are ready). Everything reads it through `te_io_on`, written against the *enabled*
-setting, so no game runs the system unasked; a companion mod whose start has organizations turns it on whatever the rule
-says (`te_start_runs_organizations`, no in this mod and in the 1946 start). Off, the pulses' triggers fail on the rule and nothing else is evaluated.
+**On by default** since 2026-12-30 (the owner), after the 1946, 2026 and his own test games. The game rule
+`te_organizations_rule` turns it off. Everything reads it through `te_io_on`, written against the *disabled* setting, so a
+save from before the rule (1.8.0) runs the system from its next month; a companion mod whose start has organizations keeps
+it on whatever the rule says (`te_start_runs_organizations`, no in this mod and in the 1946 start). Off, the pulses' triggers fail on the rule and nothing else is evaluated.
 
 **Rules of thumb.** Soft limits, not gates: an outsider may apply to any organization and is only much less welcome, and
 the number of seats is limited by influence, not by a cap. Nothing goes by date: technology opens founding, and the AI
@@ -218,7 +218,10 @@ Two ways to gather votes outside the window (owner, 2026-12-28):
   signed during the vote counts within the month. Where only the founder brings countries in, the founder's promise opens the door
   (`te_io_founder_pledged`). An AI member that may propose puts up the country it promised (`te_io_ai_keep_promise`). It ends once
   the country sits everywhere the member could vote for it. `te_io_pg` marks who has ever promised, so `te_io_pledged` reads no
-  treaties for anyone else.
+  treaties for anyone else. **To the AI** the promise is worth 1 for each percent of the votes the member has where the other wants in
+  (`te_io_support_wanted`, 25 at most; `te_io_entry_share`): all of them for a founder that alone invites or a member that alone decides,
+  none where the door is open. Giving it costs the member as much, from 5 to 25 (`te_io_support_given`). The AI considers adding it 1%
+  of the time, times a twenty-fifth of that worth (owner, 2026-12-29).
 - **Ask for a Vote For** and **Against** (`te_io_ask_vote_for_action`, `te_io_ask_vote_against_action`): diplomatic actions toward a fellow member that
   hasn't voted. If it agrees it votes at once and the asker owes it an obligation (`te_io_ask_struck`). Nobody is asked twice in one
   vote (`te_io_kd`), and nobody who is already owed one by the asker. The action is about the organization in `te_io_aq`, which a country
@@ -256,9 +259,15 @@ great powers aren't asked, since that system sorts them into sides itself.
   against. Need for defense is 20 for each rival shared with a member and -60 for each rival *among* the members, whichever
   of the two declared it, so rivals form sides instead of one pact. As an organization is
   founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`), and so does one whose stance
-  beside those already seated is below 0, since the draft weighed the founder alone; for trade it is the members' share of world GDP, up to 25.
+  beside the others is below 0; for trade it is the members' share of world GDP, up to 25.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days between seats, since the figure lags),
   60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo.
+- **Whom it would have to defend** (`te_io_why_worst`, the owner, 2026-12-29: his game had two defense organizations of 55 and 53). Relations
+  with the member it likes least, below 30 (`te_io_worst_at`), count against a common defense point for point, to 80: a stranger at 0 takes
+  30. A sitting member weighs half, or every pact would come apart with its members' moods. Trade and consultation don't ask.
+- **A draft fills one country at a time** (`te_io_draft`): the founder's best friends first, each weighing the founder and everyone who
+  said yes before it. Until 2026-12-29 each weighed the founder alone, so a well-liked founder started with a whole continent. Those a
+  player leaves out go on `te_io_wx`, and the rest don't weigh them.
 - **Each reason is a value of its own** (`te_io_why_*`) that `te_io_row` keeps where it isn't 0, and the hover has a line for each, naming
   the countries behind it (`te_io_why_names`; the owner found the five totals vague, 2026-12-28). A new reason goes in one of the sums
   `te_io_st_need`, `te_io_st_against` or `te_io_st_terms`, in the row, and in `te_io_why_all` with its words; the test holds them together.

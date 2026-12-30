@@ -126,7 +126,7 @@ those of your colonies.
 | Reform on Paper | Cooptation, if no pro-movement policy passed 18 months | +5% prestige, +8 acceptance, more legitimacy penalty from incoherence |
 | A New Era of Equality | No pro-movement or cooptation policy passed 18 months | +15% prestige, +15 acceptance, +10 acceptance for cultures sharing no heritage trait with yours |
 | The Movement Broken (failure) | You used the crackdowns, or a discriminatory minority law is in force | A choice set by your minority law, from Order Restored to Minority Expulsion Program; all raise Authority and please the Devout, Rural Folk and Armed Forces |
-| The Movement Demobilizes (failure) | Cooptation ran over 18 months | Radicals among Academics |
+| The Movement Demobilizes (failure) | Cooptation ran over 18 months | Radicals among Professionals |
 | The Long Drift (failure) | Gradualist Accommodation ran over 18 months | Radicals among lower-strata pops |
 | The Movement Fades (failure) | Otherwise | Radicals among lower-strata pops |
 
@@ -160,7 +160,7 @@ Outcome modifiers decay over ten years.
 |---|---|---|---|---|
 | Human Augmentation Debate | +5% innovation, +5% turmoil penalties | +10% innovation, +5% prestige | −10% innovation and −2% prestige, or +15% turmoil penalties and −5% prestige (your choice) | +15% turmoil penalties |
 | Morphological Freedom Debate | +5% Cultural Pull from Art, +5% turmoil penalties | +10% Cultural Pull from Art, +5% prestige; under Licensed Modification, −10% turmoil penalties and +5 legitimacy | −10% Cultural Pull from Art and −5% migration pull, or +10% turmoil penalties and −2% prestige (your choice) | The failure, under Natural Form; the Licensed Modification reward, under that law |
-| Digital Rights & Surveillance | +50 Authority, +5% turmoil penalties | +5% prestige, +5% innovation | +150 Authority, −5% innovation, −5% prestige; or radicals | −25 prestige, +5% turmoil penalties and academic radicals; half that and no radicals under Moderate Data Privacy |
+| Digital Rights & Surveillance | +50 Authority, +5% turmoil penalties | +5% prestige, +5% innovation | +150 Authority, −5% innovation, −5% prestige; or radicals | −25 prestige, +5% turmoil penalties and radical professionals; half that and no radicals under Moderate Data Privacy |
 | Mental Health Crisis | +3% mortality | −3% mortality, +5% prestige | +5% mortality, −5% prestige; or radicals | +5% mortality, −25 prestige |
 | Post-Scarcity Transition | +10% turmoil penalties | +15% prestige, +10% innovation | Can't fail | +15% turmoil penalties, −50 prestige |
 

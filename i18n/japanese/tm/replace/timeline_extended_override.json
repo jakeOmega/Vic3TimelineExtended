@@ -23,6 +23,10 @@
   "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
   "ja": "[GOODS.GetName]の価格は@money![GOODS.GetBasePrice|1v]で固定されており、変動することはありません。"
  },
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "ja": "[concept_profession]：$academics$"
+ },
  "POP_BROWSER": {
   "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
   "ja": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]国家情報"
@@ -52,8 +56,12 @@
   "ja": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))]が[WarGoalDraft.GetTarget.GetName]を標的とする[AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
  },
  "academics_desc": {
-  "en": "Researchers, doctors, lawyers and other educated professionals, especially those studying and teaching in academic institutions. Politically, they are at the forefront of the Intelligentsia.",
-  "ja": "研究者、医師、弁護士など、学術機関で研究や教育に携わる人々を中心とした高学歴の専門職。政治的には知識人の最前線に立つ。"
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "ja": "医師、弁護士、科学者、学者など、高度な教育を必要とする仕事に就く人々です。政治的には知識人層の先頭に立っています。"
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "ja": "専門職"
  },
  "building_art_academy": {
   "en": "Creative Industry",
@@ -86,6 +94,10 @@
  "company_basic_electrics_dynamic_name_tag_singular": {
   "en": "Telecommunication",
   "ja": "通信"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "ja": "専門職による部分所有"
  },
  "concept_harvest_condition": {
   "en": "Local Condition",
@@ -556,8 +568,8 @@
   "ja": "研究成果が伸び、革新の能力が高まり、技師の政治的影響力が増します。"
  },
  "principle_advanced_research_3_desc": {
-  "en": "Directed research accelerates across all tech trees, with academics gaining visible political influence.",
-  "ja": "あらゆる技術系統で計画的な研究が加速し、学者の政治的影響力が目に見えて高まります。"
+  "en": "Directed research accelerates across all tech trees, with professionals gaining visible political influence.",
+  "ja": "あらゆる技術系統で計画的な研究が加速し、専門職の政治的影響力が目に見えて高まります。"
  },
  "radios": {
   "en": "Wireless Telecommunication Gear",

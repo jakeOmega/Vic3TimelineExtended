@@ -345,35 +345,37 @@ colors = {
 	te_jmap_ce_metropole = hsv360 { 30 22 66 }
 
 	# Power Grids: a grid's color (te_grid_map_color, 1-12, chosen so that bordering grids differ), a station off any
-	# grid grey, and the hub's stripes.
-	te_jmap_grid_1 = hsv360 { 4 70 82 }
-	te_jmap_grid_2 = hsv360 { 212 70 80 }
-	te_jmap_grid_3 = hsv360 { 122 55 60 }
-	te_jmap_grid_4 = hsv360 { 44 85 92 }
-	te_jmap_grid_5 = hsv360 { 282 48 72 }
-	te_jmap_grid_6 = hsv360 { 182 70 68 }
-	te_jmap_grid_7 = hsv360 { 24 78 66 }
-	te_jmap_grid_8 = hsv360 { 330 52 86 }
-	te_jmap_grid_9 = hsv360 { 78 62 68 }
-	te_jmap_grid_10 = hsv360 { 238 38 58 }
-	te_jmap_grid_11 = hsv360 { 158 42 86 }
-	te_jmap_grid_12 = hsv360 { 56 42 98 }
+	# grid grey, and the hub's stripes. The twelve are picked to stay apart from one another, for colorblind viewers
+	# too, and ordered so that numbers one or two apart look least alike, since the numbers are given out in turn
+	# (test_journal_map_modes.py holds the distances).
+	te_jmap_grid_1 = hsv360 { 214 84 84 }
+	te_jmap_grid_2 = hsv360 { 5 84 66 }
+	te_jmap_grid_3 = hsv360 { 64 42 98 }
+	te_jmap_grid_4 = hsv360 { 286 70 57 }
+	te_jmap_grid_5 = hsv360 { 135 50 51 }
+	te_jmap_grid_6 = hsv360 { 43 83 98 }
+	te_jmap_grid_7 = hsv360 { 14 54 30 }
+	te_jmap_grid_8 = hsv360 { 326 43 91 }
+	te_jmap_grid_9 = hsv360 { 83 84 63 }
+	te_jmap_grid_10 = hsv360 { 227 72 32 }
+	te_jmap_grid_11 = hsv360 { 196 51 98 }
+	te_jmap_grid_12 = hsv360 { 142 46 98 }
 	te_jmap_grid_offline = hsv360 { 0 0 52 }
 	te_jmap_grid_hub = hsv360 { 0 0 98 }
-	# Regional Blocs (94): a bloc's color (te_rb_col, 1-12, chosen so that bordering blocs differ: the Power Grids'
-	# twelve, the same greedy rule), and its anchor's white stripes.
-	te_jmap_rb_1 = hsv360 { 4 70 82 }
-	te_jmap_rb_2 = hsv360 { 212 70 80 }
-	te_jmap_rb_3 = hsv360 { 122 55 60 }
-	te_jmap_rb_4 = hsv360 { 44 85 92 }
-	te_jmap_rb_5 = hsv360 { 282 48 72 }
-	te_jmap_rb_6 = hsv360 { 182 70 68 }
-	te_jmap_rb_7 = hsv360 { 24 78 66 }
-	te_jmap_rb_8 = hsv360 { 330 52 86 }
-	te_jmap_rb_9 = hsv360 { 78 62 68 }
-	te_jmap_rb_10 = hsv360 { 238 38 58 }
-	te_jmap_rb_11 = hsv360 { 158 42 86 }
-	te_jmap_rb_12 = hsv360 { 56 42 98 }
+	# Regional Blocs (94): a bloc's color (te_rb_col, 1-12, chosen so that a country's blocs differ, and bordering
+	# ones: the Power Grids' twelve, given out by the same rule), and its anchor's white stripes.
+	te_jmap_rb_1 = hsv360 { 214 84 84 }
+	te_jmap_rb_2 = hsv360 { 5 84 66 }
+	te_jmap_rb_3 = hsv360 { 64 42 98 }
+	te_jmap_rb_4 = hsv360 { 286 70 57 }
+	te_jmap_rb_5 = hsv360 { 135 50 51 }
+	te_jmap_rb_6 = hsv360 { 43 83 98 }
+	te_jmap_rb_7 = hsv360 { 14 54 30 }
+	te_jmap_rb_8 = hsv360 { 326 43 91 }
+	te_jmap_rb_9 = hsv360 { 83 84 63 }
+	te_jmap_rb_10 = hsv360 { 227 72 32 }
+	te_jmap_rb_11 = hsv360 { 196 51 98 }
+	te_jmap_rb_12 = hsv360 { 142 46 98 }
 	te_jmap_rb_anchor = hsv360 { 0 0 98 }
 	# Grid Flows (91): sending blue, receiving orange (a pair colorblind viewers tell apart), idle on a grid a pale sand;
 	# on no grid, the Power Grids map's grey (te_jmap_grid_offline).
@@ -535,4 +537,35 @@ colors = {
 	te_jmap_io_subject = hsv360 { 152 30 78 }
 	te_jmap_io_against = hsv360 { 356 78 62 }
 	te_jmap_io_vote = hsv360 { 42 94 94 }
+
+	# je_te_map_room: Elections and Leading Parties (2026-12-29), a color a party type (te_el_party_code), the game's own where
+	# it can be told apart from the rest; pale where the race is close. A state that casts no vote te_jmap_none.
+	te_jmap_el_1 = hsv360 { 117 66 58 } # agrarian
+	te_jmap_el_1_pale = hsv360 { 117 25 96 }
+	te_jmap_el_2 = hsv360 { 0 0 15 } # anarchist
+	te_jmap_el_2_pale = hsv360 { 0 0 62 }
+	te_jmap_el_3 = hsv360 { 0 88 42 } # communist
+	te_jmap_el_3_pale = hsv360 { 0 33 96 }
+	te_jmap_el_4 = hsv360 { 263 64 66 } # conservative
+	te_jmap_el_4_pale = hsv360 { 263 24 96 }
+	te_jmap_el_5 = hsv360 { 236 78 78 } # fascist
+	te_jmap_el_5_pale = hsv360 { 236 30 96 }
+	te_jmap_el_6 = hsv360 { 17 75 92 } # free_trade
+	te_jmap_el_6_pale = hsv360 { 17 28 96 }
+	te_jmap_el_7 = hsv360 { 50 95 98 } # liberal
+	te_jmap_el_7_pale = hsv360 { 50 36 96 }
+	te_jmap_el_8 = hsv360 { 36 62 46 } # military
+	te_jmap_el_8_pale = hsv360 { 36 24 96 }
+	te_jmap_el_9 = hsv360 { 348 45 96 } # radical
+	te_jmap_el_9_pale = hsv360 { 348 17 96 }
+	te_jmap_el_10 = hsv360 { 188 42 86 } # religious
+	te_jmap_el_10_pale = hsv360 { 188 16 96 }
+	te_jmap_el_11 = hsv360 { 0 88 86 } # socialist
+	te_jmap_el_11_pale = hsv360 { 0 33 96 }
+	te_jmap_el_12 = hsv360 { 84 78 74 } # green
+	te_jmap_el_12_pale = hsv360 { 84 30 96 }
+	te_jmap_el_13 = hsv360 { 315 68 74 } # populist
+	te_jmap_el_13_pale = hsv360 { 315 26 96 }
+	te_jmap_el_14 = hsv360 { 207 62 68 } # technocratic
+	te_jmap_el_14_pale = hsv360 { 207 24 96 }
 }

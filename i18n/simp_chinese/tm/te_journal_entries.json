@@ -2156,8 +2156,8 @@
   "zh": "仅有最低限度的隐私保护，而监控国家正在壮大。下一步：颁布$law_strong_privacy_rights$。"
  },
  "je_digital_rights_status_moderate": {
-  "en": "Moderate data privacy laws are in place: if time runs out under them, the stagnation is halved and no academics radicalize. Next: enact $law_strong_privacy_rights$.",
-  "zh": "适度的数据隐私法律已经生效：如果在这些法律下时间耗尽，停滞程度减半，且不会有学者变得激进。下一步：颁布$law_strong_privacy_rights$。"
+  "en": "Moderate data privacy laws are in place: if time runs out under them, the stagnation is halved and no professionals radicalize. Next: enact $law_strong_privacy_rights$.",
+  "zh": "适度的数据隐私法律已经生效：如果在这些法律下时间耗尽，停滞程度减半，且不会有专业人士变得激进。下一步：颁布$law_strong_privacy_rights$。"
  },
  "je_digital_rights_status_needs_liberties": {
   "en": "Next: enact $law_guaranteed_liberties$. $law_strong_privacy_rights$ can only be enacted under it.",

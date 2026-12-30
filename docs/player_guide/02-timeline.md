@@ -721,7 +721,7 @@ Every megaproject follows the same two-phase pattern.
 builds it.
 2. Choose its pace with its production method: Paused, 4 years, 2 years or 1 year.
 Faster paces consume more goods per week. The site employs 50,000 to 100,000
-engineers and academics (the Orbital Battlestation's also takes officers), and
+engineers and professionals (the Orbital Battlestation's also takes officers), and
 it uses Advanced Materials, Electronic Components and other high-tech goods,
 plus Launch Capacity for the Space Elevator, Orbital Solar Collector and Orbital
 Battlestation.

@@ -4,12 +4,13 @@
 # On a bombed state, each x its damage, 0 to 1.
 te_aw_industry_damage_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
-	building_group_bg_manufacturing_throughput_add = -0.5
+	building_group_bg_manufacturing_throughput_add = -1
 }
 
 te_aw_rail_damage_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
-	state_infrastructure_mult = -0.6
+	state_infrastructure_mult = -0.8
+	building_railway_throughput_add = -0.5
 }
 
 te_aw_city_damage_modifier = {

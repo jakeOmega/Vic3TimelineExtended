@@ -157,7 +157,7 @@ Only `building_government_administration` enters the administration pool.
 Its negative `weekly_profit` supplies its operating cost: its production methods
 produce bureaucracy and tax capacity, not saleable goods. This includes wages,
 goods and any slave upkeep. Other government buildings remain in Other Civil
-Buildings, except the Space Program (next section). The actual administration cost is capped at the Overview's civil
+Buildings, except the Space Program and Air Bases (next sections). The actual administration cost is capped at the Overview's civil
 wage/goods/slave total because wages there are predicted while the building's
 balance is from the latest week.
 
@@ -168,7 +168,7 @@ institution investments. When B and L are positive:
 - institution pool = min(A, A × max(U, 0) / B)
 - institution i = pool × current investment i / L
 - General Administration = A − sum(all institution allocations)
-- Other Civil Buildings = Overview civil expenses − A
+- Other Civil Buildings = Overview civil expenses − A, before the Space Program and Air Bases leave it
 
 When B or L is zero the institution pool is zero. Using the sum of allocations
 for the remainder also conserves currency after fixed-point truncation.
@@ -192,7 +192,7 @@ With S the summed deficit of the country's Space Program buildings
 
 - Space Program cost = min(S, max(Overview civil expenses − A, 0))
 - Space Race = D + Space Program cost
-- Other Civil Buildings = Overview civil expenses − A − Space Program cost
+- Other Civil Buildings = Overview civil expenses − A − Space Program cost − Air Base cost (next section)
 - Other Additional Expenses subtracts D only, since the building cost was never
   in Additional Expenses
 
@@ -200,6 +200,20 @@ The generator's `CARVE_OUTS` table maps a source row to the building cost it
 carries; `te_budget_values.txt` measures and caps it. The cap keeps the two
 moves together inside the civil getters when wages change between the forecast
 and last week's balance.
+
+## Air Bases
+
+The Air Base (`building_air_base`, the Strategic Air War's) is a government building, so the engine pays it through the
+civil getters, but it serves the war. The Breakdown gives it a row of its own under Military. It sells nothing, so its
+negative `weekly_profit` is its wages plus the goods its wings use.
+
+With F the summed deficit of the country's Air Bases (`te_budget_air_base_actual`):
+
+- Air Bases = min(F, max(Overview civil expenses − A − Space Program cost, 0))
+- Other Civil Buildings gives up the same amount, so the total stays the Overview's
+
+A country without an Air Base has a zero row, which is hidden. The Overview tab is the engine's and still counts them as
+government buildings.
 
 ## Files and regeneration
 
@@ -214,8 +228,8 @@ organizer preserves the generated BUDGET category. Hand-written calculation
 rules are in `common/script_values/te_budget_values.txt`; the panel layout is in
 `gui/te_budget_breakdown.gui`.
 
-Each section binds the engine getters into a `TopScope`. The administration
-and Space Program building sums, military support-building deficits, total institution levels,
+Each section binds the engine getters into a `TopScope`. The administration,
+Space Program and Air Base building sums, military support-building deficits, total institution levels,
 allocated pool and positive chart total are passed as value scopes before the charts are drawn, so nested cumulative
 values do not scan buildings or repeatedly recalculate the whole denominator.
 There are no effects, saved variables, pulse hooks or journal-entry dependencies.
@@ -259,7 +273,7 @@ offsets, exact mirror coefficients, complete attribution of the mod's recurring
 monetary sources, and unchanged economic fields. The Space Program tests move
 its cost from Other Civil Buildings to Space Race, subtract only the debris
 charges from Additional Expenses, and cap the move at the civil pool left after
-administration.
+administration. The Air Base tests do the same for its row under Military, after both.
 
 Engine rendering and accounting still require an in-game check:
 

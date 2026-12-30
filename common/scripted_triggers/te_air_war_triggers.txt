@@ -2,11 +2,11 @@
 # STRATEGIC AIR WAR - triggers (docs/systems/mod_systems/air_war.md)
 # ============================================================================
 
-# Scope: any. THE SWITCH, the Strategic Air War game rule (te_air_war_rule), off
-# by default. Written against the enabled setting, so a game begun before the
-# rule plays as it did.
+# Scope: any. THE SWITCH, the Strategic Air War game rule (te_air_war_rule), on
+# by default. Written against the disabled setting, so a save from before the rule
+# (1.8.0) runs the system, as te_luminaries' trigger is.
 te_air_war_on = {
-	has_game_rule = te_air_war_enabled
+	NOT = { has_game_rule = te_air_war_disabled }
 }
 
 # Scope: country. It has air wings of its own to send.
@@ -33,7 +33,8 @@ te_aw_runs = {
 	}
 }
 
-# Scope: country. What je_te_air_war stands on.
+# Scope: country. It takes part in the air war: what the Military panel's tab opens on, and
+# je_te_air_war too, once it is at war.
 te_aw_stands = {
 	te_air_war_on = yes
 	has_variable = te_aw_in
@@ -52,24 +53,25 @@ te_aw_can_bomb = {
 	has_variable = te_aw_enemy
 }
 
-# Scope: country. Its orders: none set is Home Defense (0), then 1 Industry,
-# 2 Railways, 3 Cities.
+# Scope: country. Some of its wings have a mission against an enemy, and mission $KIND$
+# has: 1 Industry, 2 Railways, 3 Cities.
 te_aw_is_bombing = {
-	has_variable = te_aw_target
-	var:te_aw_target >= 1
 	has_variable = te_aw_enemy
+	te_aw_share_now > 0
 }
 te_aw_aims_at = {
-	has_variable = te_aw_target
-	var:te_aw_target = $KIND$
 	has_variable = te_aw_enemy
+	te_aw_share_$KIND$ > 0
 }
 
-# Scope: country. It raids $WHOM$ this month.
+# Scope: country. It raids $WHOM$ this month, with all its bombers or with its spare wings.
 te_aw_bombs = {
 	te_aw_is_bombing = yes
 	te_aw_bomber_wings > 0.05
-	var:te_aw_enemy ?= $WHOM$
+	OR = {
+		var:te_aw_enemy ?= $WHOM$
+		var:te_aw_second ?= $WHOM$
+	}
 }
 
 # Scope: country. It bombs the best enemy each month, not one the player chose.
@@ -173,6 +175,17 @@ te_aw_ai_needs_wings = {
 	}
 }
 
+# Scope: state. An AI country may order an Air Base here: the building's own rule, copied,
+# since start_building_construction may not ask it.
+te_aw_base_site = {
+	is_incorporated = yes
+	owner = { save_temporary_scope_as = te_aw_base_owner }
+	NOT = {
+		controller ?= { has_war_with = scope:te_aw_base_owner }
+	}
+	NOT = { has_variable = has_demilitarized_zone }
+}
+
 # Scope: country. A player builds Air Bases freely; an AI government only as many
 # as its army and its budget call for.
 te_aw_may_build_base = {
@@ -180,9 +193,46 @@ te_aw_may_build_base = {
 		is_ai = no
 		custom_tooltip = {
 			text = te_aw_ai_base_cap_tt
-			in_default = no
+			te_aw_ai_can_afford_base = yes
 			te_aw_ai_bases_wanted >= 1
 			te_aw_ai_cost_next <= te_aw_ai_budget
+		}
+	}
+}
+
+# Scope: country. An AI country in severe financial trouble: in default, or with three
+# quarters of its credit used and still borrowing, which an enemy in reach excuses.
+te_aw_ai_is_broke = {
+	OR = {
+		in_default = yes
+		AND = {
+			te_aw_ai_needs_wings = no
+			scaled_debt >= 0.75
+			taking_loans = yes
+		}
+	}
+}
+
+# Scope: country. An AI country that can pay for one more base without going broke or giving
+# up its growth (owner, 2026-12-29): out of default, not deep in debt, and out of a surplus
+# most of which is left, or in a war out of its reserves.
+te_aw_ai_can_afford_base = {
+	in_default = no
+	OR = {
+		NOT = { has_variable = te_aw_closed }
+		te_aw_ai_needs_wings = yes
+	}
+	is_construction_paused = no
+	scaled_debt < te_aw_ai_debt_max
+	OR = {
+		AND = {
+			net_fixed_income > 0
+			te_aw_ai_cost_new <= te_aw_ai_surplus_part
+			te_aw_ai_build_price <= te_aw_ai_surplus_build
+		}
+		AND = {
+			te_aw_ai_needs_wings = yes
+			gold_reserves >= te_aw_ai_reserve_price
 		}
 	}
 }

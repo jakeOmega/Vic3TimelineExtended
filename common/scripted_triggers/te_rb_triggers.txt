@@ -62,17 +62,22 @@ te_rb_seed_far = {
 	}
 }
 
-# Country scope, te_rb_color's loop (local te_rb_c the color tried): a state of bloc N touches a state of another bloc,
-# this country's or a neighbour's, that holds color te_rb_c.
+# Country scope, te_rb_color's loop (local te_rb_c the color tried): color te_rb_c is held by another bloc of this
+# country, wherever it lies, or by a neighboring country's state that one of bloc N's touches. The country's own blocs
+# are read from the blocs, not their states: a state that changed bloc this refresh still holds its old bloc's color.
 te_rb_col_taken = {
-	any_scope_state = {
-		var:te_rb_slot ?= $N$
-		any_neighbouring_state = {
-			has_variable = te_rb_col
-			var:te_rb_col = local_var:te_rb_c
-			OR = {
+	OR = {
+		var:te_rb_b1 ?= { NOT = { var:te_rb_n = $N$ } var:te_rb_col = local_var:te_rb_c }
+		var:te_rb_b2 ?= { NOT = { var:te_rb_n = $N$ } var:te_rb_col = local_var:te_rb_c }
+		var:te_rb_b3 ?= { NOT = { var:te_rb_n = $N$ } var:te_rb_col = local_var:te_rb_c }
+		var:te_rb_b4 ?= { NOT = { var:te_rb_n = $N$ } var:te_rb_col = local_var:te_rb_c }
+		var:te_rb_b5 ?= { NOT = { var:te_rb_n = $N$ } var:te_rb_col = local_var:te_rb_c }
+		any_scope_state = {
+			var:te_rb_slot ?= $N$
+			any_neighbouring_state = {
+				has_variable = te_rb_col
+				var:te_rb_col = local_var:te_rb_c
 				NOT = { owner ?= scope:te_rb_home }
-				NOT = { var:te_rb_slot ?= $N$ }
 			}
 		}
 	}

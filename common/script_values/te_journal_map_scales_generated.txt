@@ -19332,6 +19332,14 @@ te_jmap_reb_factor = {
 	max = 1
 }
 
+# Elections: the leading party's lead over the next in the state, 0 to 1; 30 points is a safe seat.
+# Fixed. Knots: 0 -> 0, 0.3 -> 1.
+te_jmap_el_factor = {
+	value = te_jmap_el_lead divide = 0.3
+	min = 0
+	max = 1
+}
+
 # Garrisons: how much of the garrison the state needs stands, 0 to 1, split at half, where a garrison neither raises nor lowers the chance of a rebellion.
 # Fixed. Knots: 0 -> 0, 0.5 -> 0.5, 1 -> 1.
 te_jmap_gar_factor = {
@@ -20886,7 +20894,7 @@ te_jmap_class_shopkeepers_share_factor = {
 	max = 1
 }
 
-# Academics, their people (the yearly walk's): the same share of the color for each doubling from the world's low (at least 10 people) to its high.
+# Professionals, their people (the yearly walk's): the same share of the color for each doubling from the world's low (at least 10 people) to its high.
 # A doubling at a time, fitted to the world; before the first measure, 25 to 6400.
 te_jmap_class_academics_input = {
 	value = 0
@@ -21134,7 +21142,7 @@ te_jmap_class_academics_factor = {
 	max = 1
 }
 
-# Academics, their share of the state's people (the yearly walk's): half the color by a fifth of the world's range.
+# Professionals, their share of the state's people (the yearly walk's): half the color by a fifth of the world's range.
 # Fitted to the world; before the first measure, 0 to 0.01.
 te_jmap_class_academics_share_input = {
 	value = te_jmap_share_academics

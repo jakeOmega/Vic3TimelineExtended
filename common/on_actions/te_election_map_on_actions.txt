@@ -1,0 +1,33 @@
+﻿# The Elections map (te_election_map_effects.txt; docs/systems/mod_systems/journal_map_modes.md, Elections).
+
+# A player's election: its count is kept until the next.
+on_election_campaign_end = {
+	on_actions = { te_el_election_on_action }
+}
+te_el_election_on_action = {
+	trigger = {
+		is_player = yes
+		country_has_voting_franchise = yes
+	}
+	effect = { te_el_election = yes }
+}
+
+# While the map is the pick, each of the viewer's states has its forecast again once a month, on a day of its own.
+on_monthly_pulse_state = {
+	on_actions = { te_el_monthly_state }
+}
+te_el_monthly_state = {
+	trigger = {
+		te_jmap_selector = 120
+		te_jmap_owner_is_viewer = yes
+		owner = { country_has_voting_franchise = yes }
+	}
+	effect = {
+		save_scope_as = te_el_here
+		owner = {
+			te_el_prepare = yes
+			set_variable = { name = te_el_f_fresh value = 1 days = 31 }
+			scope:te_el_here = { te_el_state = yes }
+		}
+	}
+}

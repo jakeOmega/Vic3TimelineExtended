@@ -965,8 +965,8 @@ pop's qualifications tooltip reads Set each quarter from the state's skills
 (Demographics). Engineers draw mostly on Science, so a country that wants
 industry late in the game needs schools long before.
 
-Modern work asks for more. Later production methods raise the level for academics,
-bureaucrats, officers, clerks, machinists and shopkeepers, by the figure they list as
+Modern work asks for more. Later production methods raise the level for professionals
+(the base game's Academics, renamed because they include doctors and lawyers), bureaucrats, officers, clerks, machinists and shopkeepers, by the figure they list as
 Skill Needed, and a few technologies add 5% or 10% across the country. Government
 Administrations on Internet Communications need bureaucrats four times as skilled as
 in 1836, so your schools have to keep up with your upgrades. A state still on older

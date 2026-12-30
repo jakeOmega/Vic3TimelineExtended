@@ -23,6 +23,10 @@
   "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
   "de": "[GOODS.GetName] hat einen festen Preis von @money![GOODS.GetBasePrice|1v], der sich nie ändern wird."
  },
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "de": "$academics$-[concept_profession]"
+ },
  "POP_BROWSER": {
   "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
   "de": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]Landesinformationen"
@@ -52,8 +56,12 @@
   "de": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))] zielt ab auf [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
  },
  "academics_desc": {
-  "en": "Researchers, doctors, lawyers and other educated professionals, especially those studying and teaching in academic institutions. Politically, they are at the forefront of the Intelligentsia.",
-  "de": "Forscher, Ärzte, Anwälte und andere gebildete Fachleute, insbesondere jene, die an akademischen Institutionen studieren und lehren. Politisch stehen sie an der Spitze der Intellektuellen."
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "de": "Ärzte, Anwälte, Wissenschaftler, Gelehrte und andere, deren Arbeit eine höhere Bildung verlangt. Politisch stehen sie an der Spitze der Intellektuellen."
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "de": "Akademiker"
  },
  "building_art_academy": {
   "en": "Creative Industry",
@@ -86,6 +94,10 @@
  "company_basic_electrics_dynamic_name_tag_singular": {
   "en": "Telecommunication",
   "de": "Telekommunikation"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "de": "Teilweiser Akademikerbesitz"
  },
  "concept_harvest_condition": {
   "en": "Local Condition",
@@ -556,7 +568,7 @@
   "de": "Die Forschungsleistung steigt: Die Innovationskapazität wächst, und Ingenieure gewinnen an politischem Gewicht."
  },
  "principle_advanced_research_3_desc": {
-  "en": "Directed research accelerates across all tech trees, with academics gaining visible political influence.",
+  "en": "Directed research accelerates across all tech trees, with professionals gaining visible political influence.",
   "de": "Gelenkte Forschung beschleunigt sich in allen Technologiebäumen, und Akademiker gewinnen spürbar an politischem Einfluss."
  },
  "radios": {

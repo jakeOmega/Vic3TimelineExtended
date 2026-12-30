@@ -1439,10 +1439,11 @@ movement_events_te.7 = {
 				add = 2
 			}
 		}
-		# Allow the rally - the rally goes ahead, the war does not end
-		add_loyalists = { value = small_radicals pop_type = academics }
+		# Allow the rally - the rally goes ahead, the war does not end. The
+		# intellectuals value the freedom, and the army minds least here
+		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_radicals = { value = very_small_radicals strata = lower }
-		add_radicals = { value = small_radicals pop_type = officers }
+		add_radicals = { value = very_small_radicals pop_type = officers }
 	}
 
 	option = {
@@ -1491,7 +1492,7 @@ movement_events_te.7 = {
 		}
 		add_loyalists = { value = small_radicals strata = lower }
 		add_loyalists = { value = small_radicals pop_type = academics }
-		add_radicals = { value = small_radicals pop_type = officers }
+		add_radicals = { value = medium_radicals pop_type = officers }
 	}
 }
 

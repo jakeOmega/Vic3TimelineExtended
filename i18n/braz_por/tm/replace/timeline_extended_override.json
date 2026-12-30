@@ -1,0 +1,666 @@
+{
+ "ARMY_TOO_MANY_EXPECTED_UNITS_OF_THIS_UNIT_GROUP_TOOLTIP": {
+  "en": "@warning! Once the number of [Concept('concept_special_unit','$concept_special_units|q$')] currently [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')] have joined, the [concept_organization] limit for [MilitaryFormation.GetName] will be impacted due to having more #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#! combined than it has #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n\\n#title Total numbers of [Concept('concept_unit','$concept_units|q$')] in each [Concept('concept_combat_unit_group','$concept_combat_unit_group_short|q$')]\\n(Current + [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')]):#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumSpecialUnitsExpected]#! [Concept('concept_special_unit','$concept_special_units|q$')]\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]",
+  "pt": "@warning! Quando o número de [Concept('concept_special_unit', '$concept_special_units|q$')] [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')] chegar, o limite de [concept_organization] para a formação [MilitaryFormation.GetName] será afetado, pois ela terá mais #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#! e #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#! combinadas do que #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! e #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n\\n#title Número total de [Concept('concept_unit', '$concept_units|q$')] em cada [Concept('concept_combat_unit_group', '$concept_combat_unit_group_short|q$')]\\n(Atual + [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')]):#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumSpecialUnitsExpected]#! [Concept('concept_special_unit', '$concept_special_units|q$')]\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]"
+ },
+ "ARMY_TOO_MANY_UNITS_OF_THIS_UNIT_GROUP_TOOLTIP": {
+  "en": "@warning! The [concept_organization] limit for [MilitaryFormation.GetName] is impacted due to having more #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#! combined than it has #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n\\n#title Total numbers of [Concept('concept_unit','$concept_units|q$')] in each [Concept('concept_combat_unit_group','$concept_combat_unit_group_short|q$')]\\n(Current + [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')]):#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumSpecialUnitsExpected]#! [Concept('concept_special_unit','$concept_special_units|q$')]\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]",
+  "pt": "@warning! O limite de [concept_organization] para a formação [MilitaryFormation.GetName] é afetado, pois ela tem mais #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#! e #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#! combinadas do que #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! e #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n\\n#title Número total de [Concept('concept_unit', '$concept_units|q$')] em cada [Concept('concept_combat_unit_group', '$concept_combat_unit_group_short|q$')]\\n(Atual + [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')]):#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumSpecialUnitsExpected]#! [Concept('concept_special_unit', '$concept_special_units|q$')]\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]"
+ },
+ "ARTICLE_DRAFT_WAR_GOAL_SOURCE_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetTarget.GetAdjective] modifiers:#!",
+  "pt": "#title Modificadores do país [WarGoal.GetTarget.GetName]:#!"
+ },
+ "ARTICLE_DRAFT_WAR_GOAL_TARGET_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetHolder.GetAdjective] modifiers:#!",
+  "pt": "#title Modificadores do país [WarGoal.GetHolder.GetName]:#!"
+ },
+ "CAN_EXPAND_BUILDING_TOOLTIP": {
+  "en": "#header $BUILD_OR_EXPAND$ [BUILDING_TYPE.GetName] in [STATE.GetName]#! (Size: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! Predicted [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction] ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\nAvailable Labor: [State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$",
+  "pt": "#header $BUILD_OR_EXPAND$ [BUILDING_TYPE.GetName] em [STATE.GetName]#! (Tamanho: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! Previsão de [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]/semana\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction] ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\nTrabalho disponível: [State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$"
+ },
+ "CULTURAL_COMMUNITY_DECAYING_ACCEPTANCE_DELTA_DESC": {
+  "en": "$VALUE|0+=$ from Cultural Integration (will increase by [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')] per year)",
+  "pt": "$VALUE|0+=$ da Integração Cultural (aumentará [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')] por ano)"
+ },
+ "EXPANSION_PROFIT_IMPACT": {
+  "en": "#header Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] of new level#!\\n#v @money!$VAL|K+=$#! Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n(Excluding [Concept('concept_building_wage','$concept_building_wages|q$')])\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$",
+  "pt": "#header Previsão de [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] de novo nível#!\\n#v @money!$VAL|K+=$#! Previsão de [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / semana\\n(Exceto [Concept('concept_building_wage', '$concept_building_wages|q$')])\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$"
+ },
+ "GOODS_PRICE_DESC_FIXED": {
+  "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
+  "pt": "[GOODS.GetName] tem um preço fixo de @money![GOODS.GetBasePrice|1v] que nunca mudará."
+ },
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "pt": "[concept_profession]: $academics$"
+ },
+ "POP_BROWSER": {
+  "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
+  "pt": "Informações Nacionais: [AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]"
+ },
+ "SHIP_CONSTRUCTION_SPEED_BASE_TOOLTIP": {
+  "en": "#tooltip_header @ship_construction![Nbsp][concept_ship_construction]#![AddLocalizationIf(Country.IsShipConstructionPaused, 'CONSTRUCTION_IS_PAUSED')]\\n#v [Country.GetShipConstruction|0]#! in total\\n#v [Country.GetShipConstructionUsage|0]#!/[Country.GetShipConstruction|0] being used\\n#I The figure in use shown under the date is updated once a week.#!\\n$TOOLTIP_DELIMITER$\\n#v [Country.GetMilitaryConstructionUsageTotal|0]#! used by Military [Concept('concept_ship', '$concept_ships|q$')]:#indent_newline:3 \\n#v [Country.GetMilitaryMaintenanceUsage|0]#! Navy maintenance cost\\n#v [Country.GetMilitaryConstructionQueueUsage|0]#! by @ships! #v [Country.GetMilitaryConstructionQueueCount]#! $concept_ships$ under construction#!\\n\\n#v [Country.GetSupplyConstructionUsageTotal|0]#! used by [Concept('concept_supply_ship', '$concept_supply_ships|q$')]:#indent_newline:3 \\n#v [Country.GetSupplyMaintenanceUsage|0]#! Navy maintenance cost\\n#v [Country.GetSupplyConstructionQueueUsage|0]#! by @supply! #v [Country.GetSupplyConstructionQueueCount]#! $concept_supply_ships$ under construction#![ConcatIfNeitherEmpty('\\n\\n#title Available Ship Construction:#!#indent_newline:3 \\n', Country.GetShipConstructionDesc)]#!",
+  "pt": "#tooltip_header @ship_construction![Nbsp][concept_ship_construction]#![AddLocalizationIf(Country.IsShipConstructionPaused, 'CONSTRUCTION_IS_PAUSED')]\\n#v [Country.GetShipConstruction|0]#! no total\\n#v [Country.GetShipConstructionUsage|0]#!/[Country.GetShipConstruction|0] em uso\\n#I O valor em uso exibido abaixo da data é atualizado uma vez por semana.#!\\n$TOOLTIP_DELIMITER$\\n#v [Country.GetMilitaryConstructionUsageTotal|0]#! usado por [Concept('concept_ship', '$concept_ships|q$')] Militares:#indent_newline:3 \\n#v [Country.GetMilitaryMaintenanceUsage|0]#! Custo de manutenção da Marinha\\n#v [Country.GetMilitaryConstructionQueueUsage|0]#! por @ships! #v [Country.GetMilitaryConstructionQueueCount]#! $concept_ships$ em obras#!\\n\\n#v [Country.GetSupplyConstructionUsageTotal|0]#! usado por [Concept('concept_supply_ship', '$concept_supply_ships|q$')]:#indent_newline:3 \\n#v [Country.GetSupplyMaintenanceUsage|0]#! Custo de manutenção da Marinha\\n#v [Country.GetSupplyConstructionQueueUsage|0]#! por @supply! #v [Country.GetSupplyConstructionQueueCount]#! $concept_supply_ships$ em obras#![ConcatIfNeitherEmpty('\\n\\n#title Obra de Navio Disponível:#!#indent_newline:3 \\n', Country.GetShipConstructionDesc)]#!"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_3_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 3#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "pt": "Disponível quando seu [concept_power_bloc] tiver #v 3#! espaços de [concept_power_bloc_principle]. Ele começa com #v 2#! e ganha #v 1#! no [concept_power_bloc_rank] #v ##5#! ou melhor com pelo menos #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')], e mais #v 1#! no ranque #v ##3#! ou melhor com pelo menos #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_4_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 4#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "pt": "Disponível quando seu [concept_power_bloc] tiver #v 4#! espaços de [concept_power_bloc_principle]. Ele começa com #v 2#! e ganha #v 1#! no [concept_power_bloc_rank] #v ##5#! ou melhor com pelo menos #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')], e mais #v 1#! no ranque #v ##3#! ou melhor com pelo menos #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_DURING_FORMATION": {
+  "en": "More [concept_power_bloc_principle] slots will become available as your [concept_power_bloc] achieves a higher [concept_power_bloc_rank] and acquires more [Concept('concept_power_bloc_member','$concept_power_bloc_members_short|q$')].[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "pt": "Mais espaços de [concept_power_bloc_principle] ficarão disponíveis conforme seu [concept_power_bloc] subir de [concept_power_bloc_rank] e conseguir mais [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')].[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "WARGOAL_SUBHEADER_HOLDER_AND_TARGET": {
+  "en": "[WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoal.GetTarget.GetName][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]",
+  "pt": "[WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))] visando o país [WarGoal.GetTarget.GetName][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]"
+ },
+ "WAR_GOAL_DRAFT_SUBHEADER_HOLDER_AND_TARGET": {
+  "en": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]",
+  "pt": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))] visando o país [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
+ },
+ "academics_desc": {
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "pt": "Médicos, advogados, cientistas, estudiosos e outras pessoas cujo trabalho exige formação superior. Politicamente, são a vanguarda da Elite Intelectual."
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "pt": "Profissionais"
+ },
+ "building_art_academy": {
+  "en": "Creative Industry",
+  "pt": "Indústria Criativa"
+ },
+ "building_chemical_plant": {
+  "en": "Chemical Plants",
+  "pt": "Fábricas de Produtos Químicos"
+ },
+ "building_electrics_industry": {
+  "en": "Wired Telecommunications Industries",
+  "pt": "Indústrias de Telecomunicação com Fio"
+ },
+ "building_synthetics_plant": {
+  "en": "Synthetic Dyes Industries",
+  "pt": "Indústrias de Corantes Sintéticos"
+ },
+ "coal": {
+  "en": "Energy and Carbon Minerals",
+  "pt": "Minerais Energéticos e de Carbono"
+ },
+ "company_basic_electrics": {
+  "en": "Telecommunications",
+  "pt": "Telecomunicações"
+ },
+ "company_basic_electrics_dynamic_name_tag_plural": {
+  "en": "Telecommunications",
+  "pt": "Telecomunicações"
+ },
+ "company_basic_electrics_dynamic_name_tag_singular": {
+  "en": "Telecommunication",
+  "pt": "Telecomunicação"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "pt": "Propriedade de Profissionais Parcial"
+ },
+ "concept_default_unit_desc": {
+  "en": "These are #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#! [Concept('concept_unit','$concept_units|q$')] in [Concept('concept_army','$concept_armies|q$')].",
+  "pt": "São [Concept('concept_unit', '$concept_units|q$')] de #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! e #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#! em [Concept('concept_army', '$concept_armies|q$')]."
+ },
+ "concept_harvest_condition": {
+  "en": "Local Condition",
+  "pt": "Condição Local"
+ },
+ "concept_harvest_condition_desc": {
+  "en": "A $concept_harvest_condition$ is an occurrence that affects a [Concept('concept_country','$concept_country_possessive|q$')] local economy with a variable [Concept('concept_harvest_condition_intensity','$concept_harvest_condition_intensity_short|q$')], duration, and range. It is generally a natural phenomenon and can have either #g positive#! or #r negative#! effects on the [Concept('concept_state','$concept_states|q$')] it affects. $concept_harvest_conditions$ will mostly affect the [concept_throughput] of agricultural [Concept('concept_building','$concept_buildings|q$')], but they can also have an effect on your [Concept('concept_pop','$concept_population|q$')] and $concept_states$ in other ways, such as reducing available [concept_infrastructure].\\n\\n$concept_harvest_conditions$ will often affect $concept_states$ surrounding their #b epicenter#!. In such cases, the [concept_harvest_condition_intensity] will generally decrease as the distance to the #b epicenter#! increases.\\n\\n#title Potential $concept_harvest_conditions$:#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!",
+  "pt": "Uma $concept_harvest_condition$ é uma ocorrência que afeta a economia local de um [concept_country] com [Concept('concept_harvest_condition_intensity', '$concept_harvest_condition_intensity_short|q$')], duração e alcance variáveis. Em geral, é um fenômeno natural e pode ter efeitos #g positivos#! ou #r negativos#! nos [Concept('concept_state', '$concept_states|q$')] afetados. As $concept_harvest_conditions$ afetarão principalmente o [concept_throughput] das [Concept('concept_building', '$concept_buildings|q$')] agrícolas, mas também podem afetar sua [Concept('concept_pop', '$concept_population|q$')] e seus $concept_states$ de outras maneiras, por exemplo, reduzindo a [concept_infrastructure] disponível.\\n\\nAs $concept_harvest_conditions$ geralmente afetarão $concept_states$ ao redor do #b epicentro#! delas. Nesses casos, a [concept_harvest_condition_intensity] geralmente diminui conforme a distância do #b epicentro#! aumenta.\\n\\n#title Possíveis $concept_harvest_conditions$:#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!"
+ },
+ "concept_harvest_condition_intensity": {
+  "en": "Intensity",
+  "pt": "Intensidade"
+ },
+ "concept_harvest_conditions": {
+  "en": "Local Conditions",
+  "pt": "Condições Locais"
+ },
+ "concept_migration_target_desc": {
+  "en": "A [concept_state] selected as a suitable target for a [concept_mass_migration]. Surrounding $concept_states$ may also see some degree of $concept_immigration$ from a $concept_mass_migration$.\\n\\nTo be $concept_mass_migration_eligible$ for $concept_mass_migrations$ a state needs to be [Concept('concept_incorporated_state', '$concept_incorporated|q$')] and have at least #b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#! [concept_market_access]. Additionally, the $concept_state$ cannot already be the target of a different $concept_mass_migration$ and the $concept_country$'s [GetLawGroup('lawgroup_migration').GetName] and [GetLawGroup('lawgroup_citizenship').GetName] [Concept('concept_law', '$concept_laws|q$')] need to allow $concept_migration$ to happen. A harsh [concept_local_climate] makes a state a less likely target.",
+  "pt": "Um [concept_state] escolhido como sendo um alvo adequado para [concept_mass_migration]. Os $concept_states$ vizinhos também podem receber certo grau de $concept_immigration$ de uma $concept_mass_migration$.\\n\\nPara ser $concept_mass_migration_eligible$ a $concept_mass_migrations$, um estado deve ser [Concept('concept_incorporated_state', '$concept_incorporated|q$')] e ter ao menos #b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#! de [concept_market_access]. Além disso, o $concept_state$ não pode ser alvo de uma $concept_mass_migration$ diferente e as [Concept('concept_law', '$concept_laws|q$')] de [GetLawGroup('lawgroup_migration').GetName] e [GetLawGroup('lawgroup_citizenship').GetName] do $concept_country$ devem permitir que a $concept_migration$ aconteça. Um [Concept('concept_local_climate', 'clima local')] rigoroso torna um estado um alvo menos provável."
+ },
+ "concept_power_bloc_principle_group_desc": {
+  "en": "Groups of five tiers of [Concept('concept_power_bloc_principle','$concept_power_bloc_principles|q$')] that support the same theme.",
+  "pt": "Grupos de cinco patamares de [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')] que apoiam o mesmo tema."
+ },
+ "concept_special_unit_desc": {
+  "en": "These are [Concept('concept_unit','$concept_units|q$')] that are not #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! or #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!, which are considered [Concept('concept_default_unit','$concept_default_units|q$')].\\n\\n$concept_special_units$ for [Concept('concept_army','$concept_armies|q$')]:\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!",
+  "pt": "[Concept('concept_unit', '$concept_units|q$')] que não são de #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! ou #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!, que são consideradas [Concept('concept_default_unit', '$concept_default_units|q$')].\\n\\n$concept_special_units$ para [Concept('concept_army', '$concept_armies|q$')]:\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!"
+ },
+ "copper": {
+  "en": "Conductive Metals",
+  "pt": "Metais Condutores"
+ },
+ "country_institution_cost_institution_home_affairs_mult": {
+  "en": "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_home_affairs').GetName]",
+  "pt": "Custo de @bur![Nbsp][concept_bureaucracy] de [GetInstitutionType('institution_home_affairs').GetName]"
+ },
+ "country_institution_cost_institution_home_affairs_mult_desc": {
+  "en": "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_home_affairs').GetName] [concept_institution]",
+  "pt": "Aumento ou redução do custo de @bur![Nbsp][concept_bureaucracy] da [concept_institution] [GetInstitutionType('institution_home_affairs').GetName]"
+ },
+ "cultural_erasure": {
+  "en": "Latent Hostility",
+  "pt": "Hostilidade Latente"
+ },
+ "fertilizer": {
+  "en": "Chemicals",
+  "pt": "Produtos Químicos"
+ },
+ "fine_art": {
+  "en": "Art and Entertainment",
+  "pt": "Arte e Entretenimento"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "pt": "[Concept('concept_building_level', '$concept_building_levels|q$')] que pertencem ao [glossary_zaibatsu] são maiores ou iguais a [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] de todos os $concept_building_levels$ do país [ROOT.GetCountry.GetName] em fazendas, minas, indústria, energia e infraestrutura privada (atualmente [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_25_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "pt": "[Concept('concept_building_level', '$concept_building_levels|q$')] que pertencem ao [glossary_zaibatsu] são maiores ou iguais a [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] de todos os $concept_building_levels$ do país [ROOT.GetCountry.GetName] em fazendas, minas, indústria, energia e infraestrutura privada (atualmente [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_less_than_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are less than [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "pt": "[Concept('concept_building_level', '$concept_building_levels|q$')] que pertencem ao [glossary_zaibatsu] são menos de [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] de todos os $concept_building_levels$ do país [ROOT.GetCountry.GetName] em fazendas, minas, indústria, energia e infraestrutura privada (atualmente [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "glass": {
+  "en": "Glass and Plastics",
+  "pt": "Vidro e Plásticos"
+ },
+ "goods_input_coal_add": {
+  "en": "@coal! $coal$ input",
+  "pt": "Insumo de @coal! $coal$"
+ },
+ "goods_input_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ consumed by buildings",
+  "pt": "A quantidade de @coal! $coal$ utilizada por construções"
+ },
+ "goods_input_copper_add": {
+  "en": "@copper! $copper$ input",
+  "pt": "Insumo de @copper! $copper$"
+ },
+ "goods_input_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ consumed by buildings",
+  "pt": "A quantidade de @copper! $copper$ utilizada por construções"
+ },
+ "goods_input_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Input",
+  "pt": "Insumo de @fertilizer! $fertilizer$"
+ },
+ "goods_input_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ consumed by buildings",
+  "pt": "A quantidade de @fertilizer! $fertilizer$ utilizada por construções"
+ },
+ "goods_input_glass_add": {
+  "en": "@glass! $glass$ input",
+  "pt": "Insumo de @glass! $glass$"
+ },
+ "goods_input_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ consumed by buildings",
+  "pt": "A quantidade de @glass! $glass$ utilizada por construções"
+ },
+ "goods_input_iron_add": {
+  "en": "@iron! $iron$ input",
+  "pt": "Insumo de @iron! $iron$"
+ },
+ "goods_input_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ consumed by buildings",
+  "pt": "A quantidade de @iron! $iron$ utilizada por construções"
+ },
+ "goods_input_lead_add": {
+  "en": "@lead! $lead$ input",
+  "pt": "Insumo de @lead! $lead$"
+ },
+ "goods_input_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ consumed by buildings",
+  "pt": "A quantidade de @lead! $lead$ utilizada por construções"
+ },
+ "goods_input_opium_add": {
+  "en": "@opium! $opium$ input",
+  "pt": "Insumo de @opium! $opium$"
+ },
+ "goods_input_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ consumed by buildings",
+  "pt": "A quantidade de @opium! $opium$ utilizada por construções"
+ },
+ "goods_input_radios_add": {
+  "en": "@radios! $radios$ input",
+  "pt": "Insumo de @radios! $radios$"
+ },
+ "goods_input_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ consumed by buildings",
+  "pt": "A quantidade de @radios! $radios$ utilizada por construções"
+ },
+ "goods_input_radios_mult": {
+  "en": "@radios![Nbsp]$radios$ input",
+  "pt": "Insumo de @radios![Nbsp]$radios$"
+ },
+ "goods_input_radios_mult_desc": {
+  "en": "The amount of @radios![Nbsp]$radios$ consumed by buildings",
+  "pt": "A quantidade de @radios![Nbsp]$radios$ utilizada por construções"
+ },
+ "goods_input_sulfur_add": {
+  "en": "@sulfur! $sulfur$ input",
+  "pt": "Insumo de @sulfur! $sulfur$"
+ },
+ "goods_input_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ consumed by buildings",
+  "pt": "A quantidade de @sulfur! $sulfur$ utilizada por construções"
+ },
+ "goods_input_telephones_add": {
+  "en": "@telephones! $telephones$ input",
+  "pt": "Insumo de @telephones! $telephones$"
+ },
+ "goods_input_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ consumed by buildings",
+  "pt": "A quantidade de @telephones! $telephones$ utilizada por construções"
+ },
+ "goods_input_transportation_add": {
+  "en": "@transportation! $transportation$ input",
+  "pt": "Insumo de @transportation! $transportation$"
+ },
+ "goods_input_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ consumed by buildings",
+  "pt": "A quantidade de @transportation! $transportation$ utilizada por construções"
+ },
+ "goods_output_coal_add": {
+  "en": "@coal! $coal$ output",
+  "pt": "Produção de @coal! $coal$"
+ },
+ "goods_output_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ produced by buildings",
+  "pt": "A quantidade de @coal! $coal$ produzida por construções"
+ },
+ "goods_output_copper_add": {
+  "en": "@copper! $copper$ output",
+  "pt": "Produção de @copper! $copper$"
+ },
+ "goods_output_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ produced by buildings",
+  "pt": "A quantidade de @copper! $copper$ produzida por construções"
+ },
+ "goods_output_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Output",
+  "pt": "Produção de @fertilizer! $fertilizer$"
+ },
+ "goods_output_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ produced by buildings",
+  "pt": "A quantidade de @fertilizer! $fertilizer$ produzida por construções"
+ },
+ "goods_output_fertilizer_mult": {
+  "en": "Building @fertilizer! $fertilizer$ output",
+  "pt": "Produção de @fertilizer! $fertilizer$ da Construção"
+ },
+ "goods_output_fertilizer_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fertilizer! $fertilizer$ produced by buildings",
+  "pt": "Bônus ou penalidade à quantidade de @fertilizer! $fertilizer$ produzida por construções"
+ },
+ "goods_output_fine_art_add": {
+  "en": "@fine_art! $fine_art$ output",
+  "pt": "Produção de @fine_art! $fine_art$"
+ },
+ "goods_output_fine_art_add_desc": {
+  "en": "The amount of @fine_art! $fine_art$ produced by buildings",
+  "pt": "A quantidade de @fine_art! $fine_art$ produzida por construções"
+ },
+ "goods_output_fine_art_mult": {
+  "en": "Building @fine_art! $fine_art$ output",
+  "pt": "Produção de @fine_art! $fine_art$ da Construção"
+ },
+ "goods_output_fine_art_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fine_art! $fine_art$ produced by buildings",
+  "pt": "Bônus ou penalidade à quantidade de @fine_art! $fine_art$ produzida por construções"
+ },
+ "goods_output_glass_add": {
+  "en": "@glass! $glass$ output",
+  "pt": "Produção de @glass! $glass$"
+ },
+ "goods_output_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ produced by buildings",
+  "pt": "A quantidade de @glass! $glass$ produzida por construções"
+ },
+ "goods_output_iron_add": {
+  "en": "@iron! $iron$ output",
+  "pt": "Produção de @iron! $iron$"
+ },
+ "goods_output_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ produced by buildings",
+  "pt": "A quantidade de @iron! $iron$ produzida por construções"
+ },
+ "goods_output_lead_add": {
+  "en": "@lead! $lead$ output",
+  "pt": "Produção de @lead! $lead$"
+ },
+ "goods_output_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ produced by buildings",
+  "pt": "A quantidade de @lead! $lead$ produzida por construções"
+ },
+ "goods_output_opium_add": {
+  "en": "@opium! $opium$ output",
+  "pt": "Produção de @opium! $opium$"
+ },
+ "goods_output_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ produced by buildings",
+  "pt": "A quantidade de @opium! $opium$ produzida por construções"
+ },
+ "goods_output_radios_add": {
+  "en": "@radios! $radios$ output",
+  "pt": "Produção de @radios! $radios$"
+ },
+ "goods_output_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ produced by buildings",
+  "pt": "A quantidade de @radios! $radios$ produzida por construções"
+ },
+ "goods_output_radios_mult": {
+  "en": "Building @radios! $radios$ output",
+  "pt": "Produção de @radios! $radios$ da Construção"
+ },
+ "goods_output_radios_mult_desc": {
+  "en": "A bonus or penalty to the amount of @radios! $radios$ produced by buildings",
+  "pt": "Bônus ou penalidade à quantidade de @radios! $radios$ produzida por construções"
+ },
+ "goods_output_sulfur_add": {
+  "en": "@sulfur! $sulfur$ output",
+  "pt": "Produção de @sulfur! $sulfur$"
+ },
+ "goods_output_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ produced by buildings",
+  "pt": "A quantidade de @sulfur! $sulfur$ produzida por construções"
+ },
+ "goods_output_telephones_add": {
+  "en": "@telephones! $telephones$ output",
+  "pt": "Produção de @telephones! $telephones$"
+ },
+ "goods_output_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ produced by buildings",
+  "pt": "A quantidade de @telephones! $telephones$ produzida por construções"
+ },
+ "goods_output_transportation_add": {
+  "en": "@transportation! $transportation$ output",
+  "pt": "Produção de @transportation! $transportation$"
+ },
+ "goods_output_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ produced by buildings",
+  "pt": "A quantidade de @transportation! $transportation$ produzida por construções"
+ },
+ "institution_health_system": {
+  "en": "Ministry of Health",
+  "pt": "Ministério da Saúde"
+ },
+ "institution_police": {
+  "en": "Ministry of Public Safety",
+  "pt": "Ministério da Segurança Pública"
+ },
+ "institution_police_desc": {
+  "en": "The public agencies that police the country or, under [GetLawType('law_private_policing').GetName], license the private firms that do and back them up.",
+  "pt": "Os órgãos públicos que policiam o país ou que, sob a lei [GetLawType('law_private_policing').GetName], licenciam e apoiam as empresas privadas que o fazem."
+ },
+ "institution_schools": {
+  "en": "Ministry of Education",
+  "pt": "Ministério da Educação"
+ },
+ "iron": {
+  "en": "Structural Metals",
+  "pt": "Metais Estruturais"
+ },
+ "law_corporatized_unions": {
+  "en": "State-Controlled Unions",
+  "pt": "Sindicatos Controlados pelo Estado"
+ },
+ "law_cultural_exclusion": {
+  "en": "Assimilatory Citizenship",
+  "pt": "Cidadania Assimilatória"
+ },
+ "law_cultural_exclusion_desc": {
+  "en": "The state is open to all who are willing to merge into the national identity. Naturalization is a process of cultural adoption, requiring the abandonment of outside traditions.",
+  "pt": "O estado está aberto a todos que se dispõem a se fundir à identidade nacional. A naturalização é um processo de adoção cultural que exige o abandono de tradições externas."
+ },
+ "law_dedicated_police_desc": {
+  "en": "A national police force of career officers with standardized training and a professional chain of command, paid from the national budget and answerable to the government.",
+  "pt": "Uma força policial nacional de agentes de carreira, com treinamento padronizado e cadeia de comando profissional, paga pelo orçamento nacional e subordinada ao governo."
+ },
+ "law_ethnostate": {
+  "en": "Ancestral Citizenship",
+  "pt": "Cidadania Ancestral"
+ },
+ "law_ethnostate_desc": {
+  "en": "Citizenship is an immutable trait derived from the 'Right of Blood.' Only those of the core ancestral lineage are recognized as legal members of the nation.",
+  "pt": "A cidadania é uma característica imutável derivada do “Direito de Sangue”. Somente quem pertence à linhagem ancestral central é reconhecido como membro legal da nação."
+ },
+ "law_factory_councils_desc": {
+  "en": "Workers have been radicalized by revolutionary conditions, seizing control of their workplaces and supplanting previous management structures. The councils they elect now run the works.",
+  "pt": "Os trabalhadores foram radicalizados pelas condições revolucionárias, assumindo o controle dos ambientes de trabalho e substituindo as estruturas administrativas anteriores. Os conselhos que eles elegem agora administram as fábricas."
+ },
+ "law_local_police_desc": {
+  "en": "Towns and counties raise their own constables and watchmen, paid from local rates and overseen by magistrates and local notables. The force is public, but local elites decide what it does.",
+  "pt": "Cidades e condados formam seus próprios guardas e vigias, pagos com impostos locais e supervisionados por magistrados e notáveis da região. A força é pública, mas as elites locais decidem o que ela faz."
+ },
+ "law_militarized_police_desc": {
+  "en": "A national police organized along military lines, with military ranks, equipment and training. It answers to the government as an instrument of its will, which it carries out more effectively and more violently.",
+  "pt": "Uma polícia nacional organizada em moldes militares, com patentes, equipamentos e treinamento militares. Ela responde ao governo como instrumento da vontade dele, que cumpre com mais efetividade e mais violência."
+ },
+ "law_multicultural": {
+  "en": "Universal Citizenship",
+  "pt": "Cidadania Universal"
+ },
+ "law_multicultural_desc": {
+  "en": "Citizenship is a matter of residency and the 'Right of Soil.' Every resident born within the borders is a full member of the nation, regardless of heritage or creed.",
+  "pt": "A cidadania é uma questão de residência e do “Direito de Solo”. Todo residente nascido dentro das fronteiras é membro pleno da nação, independentemente de descendência ou credo."
+ },
+ "law_national_supremacy": {
+  "en": "Cultural Citizenship",
+  "pt": "Cidadania Cultural"
+ },
+ "law_national_supremacy_desc": {
+  "en": "Membership in the nation is determined by adherence to its primary spirit. Citizenship is reserved for those who share the language, traditions, and heritage of the dominant culture.",
+  "pt": "O pertencimento à nação é determinado pela adesão ao seu espírito principal. A cidadania é reservada a quem partilha o idioma, as tradições e a descendência da cultura dominante."
+ },
+ "law_no_police_desc": {
+  "en": "No structured police force exists. Communities, landlords and, in the last resort, the army keep what order there is.",
+  "pt": "Não há força policial estruturada. As comunidades, os proprietários de terras e, em último caso, o exército mantêm a ordem que existe."
+ },
+ "law_racial_segregation": {
+  "en": "Racialized Citizenship",
+  "pt": "Cidadania Racializada"
+ },
+ "law_racial_segregation_desc": {
+  "en": "Citizenship is stratified based on perceived racial or ancestral proximity. Preference is given to specific lineages regardless of their cultural or linguistic adoption.",
+  "pt": "A cidadania é estratificada com base na proximidade racial ou ancestral percebida. Determinadas linhagens têm preferência, independentemente de terem adotado a cultura ou o idioma."
+ },
+ "law_right_to_associate_desc": {
+  "en": "No special restrictions are placed upon the formation and activity of labor associations. An agreement they win binds only the firms that sign it.",
+  "pt": "Não há restrições especiais à formação e atuação de associações trabalhistas. Um acordo conquistado por elas vincula apenas as empresas que o assinam."
+ },
+ "law_subjecthood": {
+  "en": "Sovereign Subjecthood",
+  "pt": "Sujeição ao Soberano"
+ },
+ "law_subjecthood_desc": {
+  "en": "The state defines its people foremostly as subjects of a sovereign. Legal identity is tied to local tradition and community loyalty rather than a centralized national status.",
+  "pt": "O estado define o povo principalmente como súdito de um soberano. A identidade jurídica está ligada à tradição local e à lealdade à comunidade, e não a um status nacional centralizado."
+ },
+ "lawgroup_policing_desc": {
+  "en": "Who provides ordinary law enforcement, who pays for it, and to whom it answers.",
+  "pt": "Quem faz o policiamento cotidiano, quem paga por ele e a quem ele responde."
+ },
+ "lead": {
+  "en": "Base Metals",
+  "pt": "Metais Comuns"
+ },
+ "movement_royalist_absolutist": {
+  "en": "$movement_royalist_absolutist_short$ Movement",
+  "pt": "Movimento Absolutista"
+ },
+ "movement_royalist_absolutist_name": {
+  "en": "[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] Movement",
+  "pt": "Movimento [COUNTRY.GetCustom('absolutist_or_tsarist_movement')]"
+ },
+ "movement_royalist_constitutional": {
+  "en": "$movement_royalist_constitutional_short$ Movement",
+  "pt": "Movimento Monarquista"
+ },
+ "movement_royalist_constitutional_name": {
+  "en": "[COUNTRY.GetCustom('royalist_or_tsarist_movement')] Movement",
+  "pt": "Movimento [COUNTRY.GetCustom('royalist_or_tsarist_movement')]"
+ },
+ "no_veterancy": {
+  "en": "Recruit",
+  "pt": "Recruta"
+ },
+ "opium": {
+  "en": "Drugs",
+  "pt": "Drogas"
+ },
+ "pm_artificial_fertilizers": {
+  "en": "Basic Chemical Production",
+  "pt": "Produção Química Básica"
+ },
+ "pm_film_art": {
+  "en": "Moving Pictures",
+  "pt": "Imagens em Movimento"
+ },
+ "pm_improved_fertilizer": {
+  "en": "Refined Chemical Processes",
+  "pt": "Processos Químicos Refinados"
+ },
+ "pm_nitrogen_fixation": {
+  "en": "Synthetic Nitrogen Production",
+  "pt": "Produção de Nitrogênio Sintético"
+ },
+ "pm_no_maintenance": {
+  "en": "No Maintenance",
+  "pt": "Sem Manutenção"
+ },
+ "pm_photographic_art": {
+  "en": "Photography",
+  "pt": "Fotografia"
+ },
+ "pmg_fencing": {
+  "en": "Herd Management",
+  "pt": "Manejo de Rebanho"
+ },
+ "pmg_fertilizer_production": {
+  "en": "Chemicals Production",
+  "pt": "Produção de Produtos Químicos"
+ },
+ "pmg_passenger_trains": {
+  "en": "Rolling Stock",
+  "pt": "Material Rodante"
+ },
+ "prestige_good_brunn_type_engines": {
+  "en": "High-Performance Engines",
+  "pt": "Motores de Alto Desempenho"
+ },
+ "prestige_good_generic_fertilizer": {
+  "en": "Specialty Reagents",
+  "pt": "Reagentes Especiais"
+ },
+ "prestige_good_generic_opium": {
+  "en": "Potent Formulations",
+  "pt": "Formulações Potentes"
+ },
+ "prestige_good_radiola_radios": {
+  "en": "Precision Wireless Gear",
+  "pt": "Equipamentos sem Fio de Precisão"
+ },
+ "principle_advanced_research_1_desc": {
+  "en": "The bloc cultivates a class of engineers and scientific thinkers, drawing the intelligentsia toward member states.",
+  "pt": "O bloco cultiva uma classe de engenheiros e pensadores científicos, atraindo a elite intelectual para os estados-membros."
+ },
+ "principle_advanced_research_2_desc": {
+  "en": "Research output picks up: innovation capacity grows and engineers gain political weight.",
+  "pt": "A produção científica ganha ritmo: a capacidade de inovação cresce e os engenheiros ganham peso político."
+ },
+ "principle_advanced_research_3_desc": {
+  "en": "Directed research accelerates across all tech trees, with professionals gaining visible political influence.",
+  "pt": "A pesquisa dirigida acelera em todas as árvores tecnológicas, e os profissionais ganham influência política visível."
+ },
+ "radios": {
+  "en": "Wireless Telecommunication Gear",
+  "pt": "Equipamentos de Telecomunicação sem Fio"
+ },
+ "revive_olympic_games_decision_desc": {
+  "en": "Revive the ancient Olympic Games for a new era.\\n\\nWhen the Cultural Hegemony game rule is on, we also host the first modern Games two years later at no cost. If the Games are already being held, we host the next ones that no country has won yet.",
+  "pt": "Reviva os antigos Jogos Olímpicos em uma nova era.\\n\\nQuando a regra de jogo Cultural Hegemony está ativada, também sediamos os primeiros Jogos modernos dois anos depois, sem custo. Se os Jogos já estiverem sendo realizados, sediamos os próximos que nenhum país conquistou ainda."
+ },
+ "rus_warlord_komi_peasant_republic": {
+  "en": "Komi Peasant Republic",
+  "pt": "República Camponesa de Komi"
+ },
+ "rus_warlord_orenburg_peasant_republic": {
+  "en": "Orenburg Peasant Republic",
+  "pt": "República Camponesa de Oremburgo"
+ },
+ "second_rate_citizen": {
+  "en": "Provisional Acceptance",
+  "pt": "Aceitação Provisória"
+ },
+ "setting_free_construction_scaled_player_exemption": {
+  "en": "No Effect",
+  "pt": "Sem Efeito"
+ },
+ "setting_free_construction_scaled_player_exemption_desc": {
+  "en": "Does nothing in Timeline Extended, which removes the base [concept_construction] this rule scales. Base construction comes from the $rule_free_market_construction_rule$ rule instead: a flat 10 a week with it disabled. With it enabled, construction is bought on the market.",
+  "pt": "Não faz nada no Timeline Extended, que remove a [concept_construction] base que esta regra escalona. A construção base vem da regra “$rule_free_market_construction_rule$”: 10 fixos por semana com ela desativada. Com ela ativada, a construção é comprada no mercado."
+ },
+ "state_building_construction_sector_max_level_add": {
+  "en": "[concept_urban_engineering]",
+  "pt": "[Concept('concept_urban_engineering', 'Engenharia Urbana')]"
+ },
+ "state_building_construction_sector_max_level_add_desc": {
+  "en": "Each point lets a [concept_state] house #v 1,000#! more people before [concept_migration_crowding] cuts its [concept_migration_pull], however little [concept_arable_land] it has. The state's $state_migration_crowding_density_mult$ multiplies these people as it does its land.",
+  "pt": "Cada ponto permite que um [concept_state] abrigue mais #v 1.000#! pessoas antes que a [Concept('concept_migration_crowding', 'Saturação Migratória')] reduza a [Concept('concept_migration_pull', 'Atração Migratória')] dele, por menos [concept_arable_land] que ele tenha. O modificador “$state_migration_crowding_density_mult$” do estado multiplica essas pessoas da mesma forma que multiplica as terras."
+ },
+ "stockpile_navy_requirement_coal_add": {
+  "en": "Navy @coal! $coal$ Consumption",
+  "pt": "Consumo de @coal! $coal$ da Marinha"
+ },
+ "stockpile_navy_requirement_coal_add_desc": {
+  "en": "Increases how much @coal! $coal$ the navy consumes",
+  "pt": "Aumenta a quantidade de @coal! $coal$ consumida pela marinha"
+ },
+ "sulfur": {
+  "en": "Chemical and Industrial Minerals",
+  "pt": "Minerais Químicos e Industriais"
+ },
+ "telephones": {
+  "en": "Wired Telecommunication Gear",
+  "pt": "Equipamentos de Telecomunicação com Fio"
+ },
+ "veterancy0": {
+  "en": "Green",
+  "pt": "Novato"
+ },
+ "veterancy1": {
+  "en": "Regular",
+  "pt": "Regular"
+ },
+ "veterancy2": {
+  "en": "Disciplined",
+  "pt": "Disciplinado"
+ },
+ "veterancy3": {
+  "en": "Hardened",
+  "pt": "Endurecido"
+ },
+ "veterancy4": {
+  "en": "Seasoned",
+  "pt": "Experiente"
+ },
+ "war_goal_treaty_article_type_name": {
+  "en": "Treaty Enforcement",
+  "pt": "Imposição do Tratado"
+ }
+}

@@ -63,6 +63,15 @@ te_neutrality = {  # REVIEWED 2026-12-28 (involvement): a restriction, like te_r
 			text = DUPLICATE_ARTICLE_SAME_INPUTS
 			no_duplicate_treaty_article = { ARTICLE_TYPE = te_neutrality }
 		}
+		# mutual_exclusions asks only the article being added, and vanilla's alliance doesn't name this one.
+		custom_tooltip = {
+			text = te_neutrality_draft_tt
+			NOT = {
+				scope:treaty ?= {
+					any_scope_article_option = { has_type = alliance }
+				}
+			}
+		}
 		custom_tooltip = {
 			text = te_neutrality_unallied_tt
 			scope:source_country = { te_neutral_unallied = { WITH = target_country } }
@@ -125,13 +134,13 @@ te_neutrality = {  # REVIEWED 2026-12-28 (involvement): a restriction, like te_r
 				limit = {
 					country_rank >= rank_value:minor_power
 				}
-				add = 0.05
+				add = 0.02
 			}
 			if = {
 				limit = {
 					country_rank >= rank_value:major_power
 				}
-				add = 0.05
+				add = 0.02
 			}
 		}
 

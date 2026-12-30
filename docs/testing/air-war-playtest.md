@@ -1,6 +1,6 @@
 # Strategic air war play-test checklist
 
-`docs/systems/mod_systems/air_war.md`. Off by default: turn on *Strategic Air War* in the game rules.
+`docs/systems/mod_systems/air_war.md`. On by default since 2026-12-29 (the *Strategic Air War* game rule); a save from before may hold it off.
 In-game checks do not gate a merge.
 
 ## Self-checks
@@ -10,6 +10,8 @@ Logged once a game to `debug.log`.
 | Self-check | When it logs | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
 | `aw_base_goods` | a month after a country with new bases was told what they buy | an Air Base carries the extra aeroplanes of forming wings | the building doesn't read a script-added `goods_input_aeroplanes_mult` | bill wings by `add_treasury` from `te_aw_cost_week`, and drop the `te_aw_buys_*` modifiers |
+| `aw_ai_bases` | three years after an AI country first ordered an Air Base | half the AI countries that ordered one have one | the engine drops or never builds what script orders | give the levels with `create_building` and charge the treasury |
+| `aw_devastation` | a week after the first raid that should leave 2 points or more | the state is at least a point more devastated | `add_devastation` ignores a computed value | five literal steps, as `te_aw_kill_people` has |
 
 ## To look at
 
@@ -24,7 +26,7 @@ Logged once a game to `debug.log`.
 4. **What the AI does.** Over a few wars after 1940 in an unattended run: wings for each ten battalions in peace, the
    orders given, where the bases stand (near rivals, not deep inland), the doctrine after jets, and the fuel the late bases burn. All Home Defense means the thresholds in
    `te_aw_ai_choose` are too strict.
-5. **The end.** After the peace: wings kept, orders cleared. After switching the rule off mid-war: no entry, no wings, no
+5. **The end.** After the peace: wings kept, the Cities mission back at 0%, the others kept, and the entry gone from the journal while the tab stays. After switching the rule off mid-war: no entry, no wings, no
    Modern Aircraft; the bases' own modifiers gone in two months, damaged states at the next pulse.
 6. **Speed.** Month ticks in a world war with most great powers bombing, against the same save with the rule off.
 7. **The dead.** The entry's count of aircrew rises by about 300 a lost wing, and soldiers and officers in the Air Base
@@ -34,4 +36,6 @@ Logged once a game to `debug.log`.
 9. **A lost state.** A state with bases ceded in a peace takes its wings from the count at the next month.
 10. **Several enemies.** In a war with two enemies in reach, Auto should change target when the first is badly damaged or
     well defended, and not every month. Two allies bombing one country: each panel's Bombers through should be higher than
-    alone. With two separate wars, an ally from one should lose no interceptors to raids from the other.
+    alone. With two separate wars, an ally from one should lose no interceptors to raids from the other. With many more
+    bombers than the target has states for, "Then on to" names a second enemy, and its states are damaged the next month.
+11. **An older save.** One saved mid-raid keeps its order: the whole old share on that mission, the others at 0%.

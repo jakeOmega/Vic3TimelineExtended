@@ -121,7 +121,7 @@ armed forces.
 | Renunciation of War | International Relations | Yes | The conceding country can't start a diplomatic play, except for independence from its overlord, or join the side that started one, unless its overlord did. It keeps its alliances and pacts, and can defend itself and join a defender. Breaking the treaty early costs it 5 to 20 infamy. The AI demands it only of a country that threatens it. |
 | Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: up to +12 intelligence capacity and an intelligence ministry up to 20% stronger and 20% costlier, by [your partners' intelligence capacity](#articles-that-scale-with-your-partners), and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. |
 | Neutrality | International Relations | Yes | The conceding country can't be in an alliance, a defense organization or a defensive pact with anyone but the country it promised. By agreement it must leave its alliances first; a war can end them for it. Anyone can still guarantee its independence. It costs the other side 100 influence, and breaking it early 5 to 20 infamy. |
-| Support for Entry | Membership of an [international organization](#international-organizations) | No | The conceding country's vote is cast for the other whenever its entry into an organization is put to the vote. The country that wants in pays 50 influence. The treaty ends once it sits in all of them. |
+| Support for Entry | Membership of an [international organization](#international-organizations) | No | The conceding country's vote is cast for the other whenever its entry into an organization is put to the vote. The country that wants in pays 50 influence. The treaty ends once it sits in all of them. To the AI it is worth more the larger the promised share of the votes, so one vote among dozens buys little. |
 | Joint Military Exercises | Combined Arms | No | Mutual: up to +75% army experience gain and admiral rank impact, and military goods up to 15% costlier, by [your partners' share](#articles-that-scale-with-your-partners) of the world's battalions. Needs an alliance or defensive pact, already in force or in the same treaty, a subject relation between the two, or a shared Military Treaty bloc. Each country can hold it in at most three treaties. |
 
 The requirements on Minority Protection, Religious Mission Rights and Joint
@@ -525,7 +525,7 @@ other.
 | Welfare | Nothing | Welfare payments, lower living-standard expectations. |
 | Cultural Unity | Nothing | Faster assimilation and homeland change. |
 | Cultural Plurality | Nothing | Cultural acceptance, migration, technology spread. |
-| Artistic Expression | Nothing | Fine art, arts services, academics' clout. |
+| Artistic Expression | Nothing | Fine art, arts services, professionals' clout. |
 | Military Training | Nothing | Army experience, mobilization speed. |
 | Engineering and Logistics | Nothing | Supply, entrenchment, convoy protection. |
 | Environmental Sustainability | Environmental Movement | Less coal and oil use, fewer emissions. |
@@ -706,9 +706,8 @@ only against larger targets.
 
 ## International organizations
 
-This system is experimental and off by default; switch on the International
-Organizations game rule to play with it. A power bloc is one leader's sphere,
-and a country can be in only one. An international organization is a standing
+A power bloc is one leader's sphere, and a country can be in only one. An
+international organization is a standing
 group whose members each have one vote, and a country can join several, whatever
 bloc it is in.
 
@@ -743,7 +742,9 @@ always in. Leave out any
 you don't want as first members; below them, hover the ones that wouldn't come
 to see what they lack. Relations count most. For defense, a country also looks
 at its rivals: one it shares with you draws it in, and one already in the group
-keeps it out. An outsider to the circle can still apply, but the members are
+keeps it out. It must also be ready to defend every member, so poor or cool
+relations with the one it likes least count heavily against joining. An AI member
+that comes to dislike one of the others enough may leave. An outsider to the circle can still apply, but the members are
 much less likely to have it. Two countries can't join the same organization
 while one has an embargo on the other. If the embargo comes later, an AI member
 under it soon leaves. An organization's page lists the members an embargo stands
@@ -851,6 +852,7 @@ have a truce with.
 
 Members can also sign cheaper treaties with each other, under names of their own.
 They work like the ordinary ones, and end if either country leaves.
+While one stands, the ordinary treaty isn't offered, and the reverse.
 
 | Between members | Works like | Influence | Organization for |
 |---|---|---|---|

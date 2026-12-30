@@ -798,6 +798,23 @@ te_luminaries_rule = {
 	}
 }
 
+# Rebellions and Proxy Warfare (docs/systems/mod_systems/rebellions.md, garrisons.md, proxy_war.md): one rule for the
+# two, which are played together. On by default. Read only through te_reb_on and te_proxy_war_on, written against the
+# disabled setting, so a game begun before the rule runs them from its next month. Switched off mid-game, each
+# country's next monthly pulse ends its rebellions, garrison needs, arms pacts and Resistance; garrisons already built
+# stay until they are taken down.
+te_rebellions_rule = {
+	default = te_rebellions_enabled
+
+	te_rebellions_enabled = {
+		flag = te_rebellions_enabled
+	}
+
+	te_rebellions_disabled = {
+		flag = te_rebellions_disabled
+	}
+}
+
 # The Frontier AI Race (docs/systems/mod_systems/frontier_ai.md): capability
 # against control from AI Agents on, up to a superintelligence and the crisis of
 # losing one. On by default. Read only through te_fai_on (te_fai_triggers.txt),
@@ -856,13 +873,13 @@ te_nationalization_rule = {
 
 # International organizations (docs/systems/mod_systems/organizations.md):
 # standing bodies beside the power blocs, of which a country can join several.
-# Off by default until it has been played: read only through te_io_on
-# (te_io_triggers.txt), written against the enabled setting, so no game runs it
-# unasked. Switched off mid-game, the next monthly pulse ends every
+# On by default from the release after 1.8.0 (the owner, 2026-12-30): read only through te_io_on
+# (te_io_triggers.txt), written against the disabled setting, so a game begun before the
+# rule runs it from its next month. Switched off mid-game, the next monthly pulse ends every
 # organization and takes its modifiers off (te_io_teardown). A companion mod whose start
 # has organizations runs them whatever the rule says (te_start_runs_organizations).
 te_organizations_rule = {
-	default = te_organizations_disabled
+	default = te_organizations_enabled
 
 	te_organizations_enabled = {
 		flag = te_organizations_enabled
@@ -874,13 +891,14 @@ te_organizations_rule = {
 }
 
 # Strategic air war (docs/systems/mod_systems/air_war.md): campaigns against an enemy's
-# industry, railways and cities, and the defense against them. Off by default
-# until it has been played: read only through te_air_war_on
-# (te_air_war_triggers.txt), written against the enabled setting, so no game runs
-# it unasked. Switched off mid-game, the next monthly pulses end every campaign
-# (te_aw_end) and clear every bombed state (te_aw_state_month).
+# industry, railways and cities, and the defense against them. On by default from
+# the release after 1.8.0 (the owner, 2026-12-29; off before, while it was built).
+# Read only through te_air_war_on (te_air_war_triggers.txt), written against the
+# disabled setting: a save that holds the rule keeps its setting, and one from
+# before the rule (1.8.0) runs the system. Switched off mid-game, the next monthly
+# pulses end every campaign (te_aw_end) and clear every bombed state (te_aw_state_month).
 te_air_war_rule = {
-	default = te_air_war_disabled
+	default = te_air_war_enabled
 
 	te_air_war_enabled = {
 		flag = te_air_war_enabled

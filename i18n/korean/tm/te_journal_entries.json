@@ -2156,8 +2156,8 @@
   "ko": "최소한의 사생활 보호만 존재하는 가운데 감시 국가가 커지고 있습니다. 다음: $law_strong_privacy_rights$ 제정."
  },
  "je_digital_rights_status_moderate": {
-  "en": "Moderate data privacy laws are in place: if time runs out under them, the stagnation is halved and no academics radicalize. Next: enact $law_strong_privacy_rights$.",
-  "ko": "온건한 데이터 사생활 보호 법이 시행 중입니다: 이 법 아래에서 시간이 다 되면 정체가 절반으로 줄고 급진화하는 학자가 없습니다. 다음: $law_strong_privacy_rights$ 제정."
+  "en": "Moderate data privacy laws are in place: if time runs out under them, the stagnation is halved and no professionals radicalize. Next: enact $law_strong_privacy_rights$.",
+  "ko": "온건한 데이터 사생활 보호 법이 시행 중입니다: 이 법 아래에서 시간이 다 되면 정체가 절반으로 줄고 급진화하는 전문직이 없습니다. 다음: $law_strong_privacy_rights$ 제정."
  },
  "je_digital_rights_status_needs_liberties": {
   "en": "Next: enact $law_guaranteed_liberties$. $law_strong_privacy_rights$ can only be enacted under it.",

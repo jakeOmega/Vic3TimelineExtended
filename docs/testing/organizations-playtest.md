@@ -1,8 +1,10 @@
 # International Organizations play-test checklist
 
 What only the game can show of international organizations (2026-12-25,
-[`organizations.md`](../systems/mod_systems/organizations.md)). None of it gates a merge: the game rule is off by default.
-Switch **International Organizations** on in the game rules first. Search `debug.log` for `te_io`.
+[`organizations.md`](../systems/mod_systems/organizations.md)). None of it gates a merge. On by default
+since 2026-12-30. Search `debug.log` for `te_io` and
+`TE_ORGANIZATIONS`: `census` gives each organization's purpose, basis and size every January, and `war` how many countries are in
+a war against a member and how many of those are its fellow members.
 
 ## Played so far
 
@@ -98,3 +100,6 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 25. Stationed Forces (2026-12-28): the country they stand in can call the one that sent them when a play opens against it, as with a guarantee.
 26. Embargoing a Member (2026-12-28): with Expulsion Vote, a member's embargo on another opens one vote and no second while it stands.
 27. Parts of continents (2026-12-28): the AI's own organizations and those of an older save still name and admit by whole continent.
+28. Support for Entry's worth (2026-12-29): offered by a member of a large organization, the AI's acceptance shows a point or two, not 25.
+29. Smaller defense organizations (2026-12-29): in an observer game or an old save, new ones start with a handful of members and few pass
+    about 20 (a guess, not measured), but the AI still founds some. If none appear, lower `te_io_worst_at` (30). One of 50 in an old save shrinks over the years.

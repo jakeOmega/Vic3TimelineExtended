@@ -25,7 +25,7 @@
 # cult, stick), te_rb_pull (the first's sum), te_rb_w_pct (its share of its bloc's weight) and te_rb_turm (its turmoil,
 # stored monthly for the bloc page).
 # Bloc variables: te_rb_n, te_rb_anchor (a state), te_rb_culture (the anchor's plurality culture, stored only by
-# te_rb_profile_culture), te_rb_religion (the faith that sets it apart, te_rb_profile_religion), te_rb_col, te_rb_w_sum, te_rb_share (of the country's weight), te_rb_states_n,
+# te_rb_profile_culture), te_rb_religion (the faith that sets it apart, te_rb_profile_religion), te_rb_col, te_rb_col_dealt (its color was dealt in turn, te_rb_color), te_rb_w_sum, te_rb_share (of the country's weight), te_rb_states_n,
 # te_rb_inc_n, te_rb_gdp_sum, te_rb_since (refreshes stood), te_rb_floor_n, te_rb_anchor_chal_n, te_rb_joins,
 # te_rb_leaves, and the list te_rb_states (its states, heaviest first).
 #
@@ -1676,36 +1676,58 @@ te_rb_tally = {
 # Color and store
 # ---------------------------------------------------------------------------
 
-# Country scope: bloc N's color on the Regional Blocs map, 1 to 12 (te_jmap_rb_<n>): its last color unless a state of
-# another bloc it touches holds it, here or across a border (te_rb_col_taken), else the first of the twelve none does
-# (the Power Grids' greedy coloring, te_grid_map_color_effect). Only around a bloc with twelve differently colored
-# neighbors do the colors run out, and it keeps its own, or 1. Each member state takes the color, and its anchor.
+# Country scope: bloc N's color on the Regional Blocs map, 1 to 12 (te_jmap_rb_<n>): its last color unless another bloc
+# of the country, or a state it touches across a border, holds it (te_rb_col_taken). A bloc that needs one tries the
+# twelve in turn from te_rb_col_next, a global that moves past each color given, so the map uses all twelve (the Power
+# Grids do the same, te_grid_map_color_effect). If all twelve are taken it keeps its own, or 1. te_rb_col_dealt marks a
+# bloc colored this way: one from an older save, colored from 1 up, is given a new color once. Each member state takes
+# the color, and its anchor.
 te_rb_color = {
 	set_local_variable = { name = te_rb_c value = var:te_rb_b$N$.var:te_rb_col }
 	if = {
 		limit = {
 			OR = {
 				local_var:te_rb_c < 1
+				var:te_rb_b$N$ = { NOT = { has_variable = te_rb_col_dealt } }
 				te_rb_col_taken = { N = $N$ }
 			}
 		}
 		set_local_variable = { name = te_rb_c_kept value = local_var:te_rb_c }
-		set_local_variable = { name = te_rb_c value = 1 }
+		if = {
+			limit = { NOT = { has_global_variable = te_rb_col_next } }
+			set_global_variable = { name = te_rb_col_next value = 1 }
+		}
+		set_local_variable = { name = te_rb_c value = global_var:te_rb_col_next }
+		set_local_variable = { name = te_rb_c_tries value = 0 }
 		while = {
 			limit = {
-				local_var:te_rb_c <= 12
+				local_var:te_rb_c_tries < 12
 				te_rb_col_taken = { N = $N$ }
 			}
+			change_local_variable = { name = te_rb_c_tries add = 1 }
 			change_local_variable = { name = te_rb_c add = 1 }
+			if = {
+				limit = { local_var:te_rb_c > 12 }
+				set_local_variable = { name = te_rb_c value = 1 }
+			}
 		}
 		if = {
-			limit = { local_var:te_rb_c > 12 }
+			limit = { local_var:te_rb_c_tries >= 12 }
 			set_local_variable = { name = te_rb_c value = local_var:te_rb_c_kept }
 			if = {
 				limit = { local_var:te_rb_c < 1 }
 				set_local_variable = { name = te_rb_c value = 1 }
 			}
 		}
+		else = {
+			set_global_variable = { name = te_rb_col_next value = local_var:te_rb_c }
+			change_global_variable = { name = te_rb_col_next add = 1 }
+			if = {
+				limit = { global_var:te_rb_col_next > 12 }
+				set_global_variable = { name = te_rb_col_next value = 1 }
+			}
+		}
+		var:te_rb_b$N$ = { set_variable = te_rb_col_dealt }
 	}
 	var:te_rb_b$N$ = {
 		set_variable = { name = te_rb_col value = local_var:te_rb_c }

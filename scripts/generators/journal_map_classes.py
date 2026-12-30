@@ -45,7 +45,7 @@ CLASSES = [
          count=(250, 32000), share=("linear", 0.04), share_min=0.005,
          hue=148, high=(148, 72, 40), words=("pale mint", "emerald"), walk=7),
     # Learning, faith and the state.
-    dict(pop="academics", name="Academics", count_sel=51, share_sel=44,
+    dict(pop="academics", name="Professionals", count_sel=51, share_sel=44,
          about="Universities and a literate, urban people draw them.",
          count=(25, 6400), share=("knee", 0.002), share_min=0.002,
          hue=338, high=(338, 70, 45), words=("pale pink", "wine"), walk=14),

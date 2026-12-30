@@ -250,6 +250,19 @@ class MapTest(unittest.TestCase):
         for n in range(1, 13):
             self.assertRegex(colors, rf"\bte_jmap_rb_{n}\s*=")
 
+    def test_a_countrys_blocs_never_share_a_color(self):
+        taken = re.sub(r"\s+", " ", top_level(TRIGGERS)["te_rb_col_taken"])
+        for n in range(1, 6):
+            self.assertIn(f"var:te_rb_b{n} ?= {{ NOT = {{ var:te_rb_n = $N$ }} var:te_rb_col = local_var:te_rb_c }}", taken)
+        self.assertIn("NOT = { owner ?= scope:te_rb_home }", taken)
+
+    def test_colors_are_dealt_in_turn(self):
+        body = re.sub(r"\s+", " ", top_level(EFFECTS)["te_rb_color"])
+        self.assertIn("set_local_variable = { name = te_rb_c value = global_var:te_rb_col_next }", body)
+        self.assertIn("local_var:te_rb_c_tries < 12", body)
+        self.assertIn("change_global_variable = { name = te_rb_col_next add = 1 }", body)
+        self.assertIn("set_variable = te_rb_col_dealt", body)
+
     def test_the_floor_is_weight_alone(self):
         """A bloc of one state at 38% of the weight was due to dissolve, and its page read "38% of the country's
         weight, under 4%" (2026-12-28). The check and the page's warning read the weight and nothing else."""

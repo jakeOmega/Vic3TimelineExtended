@@ -2,7 +2,8 @@
 
 The mod adds 174 laws, most of them in 39 new law groups, with the institutions,
 amendments, government types, ideologies, parties and movements that go with
-them. The new law groups exist from 1836: every country starts with a law in
+them, and [rebellions](#rebellions) by movements too weak for a civil war. The
+new law groups exist from 1836: every country starts with a law in
 each, and most of the others unlock with technology. The chapter also covers
 three systems for rulers and states: Heir Education and aptitude traits (the
 Heir Education and Universal Aptitude Traits rules, both disabled by default),
@@ -771,7 +772,7 @@ included, from 5 levels to 9.
 | Ministry of Intelligence and Security | Mass Surveillance | | +4 intelligence capacity and one more covert operation slot |
 | Ministry of Refugee Affairs | Civil Rights Movement | Any migration law except Closed Borders | Faster cultural acceptance, more mass migration |
 | Ministry of Propaganda | Mass Media | Single-Party State, Secret Police (or a variant) or Outlawed Dissent | +100 authority and primary-culture fervor; the law also steadies war support through battles |
-| Ministry of Science | Nuclear Weapons | | +5% research speed and training in the Science skill, academics' political strength |
+| Ministry of Science | Nuclear Weapons | | +5% research speed and training in the Science skill, professionals' political strength |
 | Ministry of Thought Control | Television Broadcasting | Single-Party State, Secret Police (or a variant) or Outlawed Dissent | Loyalists every month; low electoral confidence hurts less |
 | Ministry of Consumer Protection | Consumer Credit | Regulatory Bodies or Workers' Protections | +0.5 standard of living, lower mortality, production research, −10% opium plantation throughput a level |
 | Ministry of Urban Planning | Urbanization | | Urban centers produce more and need less urbanization per level; +10% [migration crowding tolerance](08-states.md#raising-crowding-tolerance); faster recovery from devastation |
@@ -891,7 +892,7 @@ runs out, the amendment lapses and a follow-up event asks what to do next.
 
 At the end of the term you make the clause permanent, costing legitimacy for a
 few years and radicalizing some shopkeepers (for the National Champion
-Exemption) or academics (for the other two), or let it lapse, angering the
+Exemption) or professionals (for the other two), or let it lapse, angering the
 Industrialists. While the Environmental Grandfather Clause applies, its extra
 pollution and emissions cancel one level of the new ministry's reductions.
 
@@ -1039,6 +1040,74 @@ Debate.
 The social-movement journal entries (civil rights, digital rights and others)
 are separate systems, described in [Movement journal entries at a
 glance](07-social-movements.md#movement-journal-entries-at-a-glance).
+
+## Rebellions
+
+A political movement that is angry enough to fight, but not strong enough for a
+civil war, can start a rebellion in the countryside where its people live.
+Peoples, faiths, national causes, farmers and the radical left and right do so;
+reform movements don't. The movement needs 60% Activism, or 50% and an
+organization at the [Armed stage](07-social-movements.md#militancy-and-the-four-stages).
+An organization that isn't Armed keeps its movement from rebelling. Each half
+year is one chance, higher with more Activism and in mountains and forests. A
+country has at most two rebellions at a time.
+
+The Rebellion journal entry shows the **Ground Held** by each, from 0 to 100, and
+where it is heading. Activism, the organization's armed wing, hard ground and
+help from abroad raise it. Its states build and produce less, and from 40 it can
+spread to a neighboring state. You choose one of four answers for each
+rebellion, and the entry forecasts under each where things stand in two years:
+Goes on, Calms down, Beaten or Risks civil war.
+
+| Answer | What it does to the rebels | The movement's Activism over two years | Yearly cost |
+|---|---|---|---|
+| Hold the Towns | Waits for them to tire, which starts after the third year | No change | None |
+| Columns | Takes ground back at once, by the Army's Reach | +18% | Up to 2% of GDP |
+| Guarded Villages | Takes ten months to build, then pushes hardest and stops half the help from abroad | +10% | Up to 4% of GDP, and farms and plantations there make 20% less |
+| Relief | Leaves the fighters alone and takes away their cause | −25% | Up to 3% of GDP, and 50 authority |
+
+The money is in proportion to the share of your people living in the rebel
+states. The **Army's Reach** compares your army with the people there, and a war
+elsewhere halves it. Columns suit a small rebellion or a large army, and Guarded
+Villages one that Columns can't beat. Relief suits a movement you can still calm.
+Since the fighters come from the movement's organization, a Sweep or terms for it
+weaken the rebellion too.
+
+A rebellion ends beaten when it holds 10 or less for three months after its
+first year. Its people go home when Activism stays under 40% for six months. At
+100% Activism the movement starts its civil war, with better fighters the more
+ground it held. After any end, its states and its movement rest for five years.
+
+Columns and Guarded Villages also bring a Long Campaign: each point costs 1
+legitimacy and helps the peace movement. It starts at 3 points and grows by 2 a
+year, up to 12, and by half more when the rebels are overseas.
+
+### Garrisons for unwilling land
+
+A state that rebelled, or that you took in a war, needs a **garrison**: a
+government building of 1,000 soldiers and officers a level, whose wages,
+weapons, food and clothes you pay for as long as it stands. Land bought or
+released into your hands needs none. The Rebellion entry lists each state's need
+and has a Standing Order, on by default, that builds what is needed and takes
+down what isn't.
+
+A new conquest needs up to 10 soldiers for every 1,000 **unwilling people**,
+those with less than 60 acceptance, counted by how far short they fall. The need
+fades over twenty years to a fifth or less and then stays, until fewer than
+10,000 are unwilling. Raising acceptance ends it sooner. How hard the state
+[resisted](13-military.md#resistance-in-occupied-land) sets where in that range
+a conquest begins.
+
+Garrisons take up your newest infantry weapons by themselves. Better weapons cost
+more and hold more people, four times as many with Robotic Soldiers as with none.
+What counts is your weapons against those of the country that lost the state, so
+an equal's land needs the full number in any era and a backward country's far
+fewer.
+
+A state without the garrison it needs is more likely to rebel, its movement
+rises at a lower Activism, and the rebels start with more ground. A full one does
+the opposite, and its soldiers count double for the Army's Reach. You can also
+build garrisons ahead of trouble in any state.
 
 ## Modern election events
 

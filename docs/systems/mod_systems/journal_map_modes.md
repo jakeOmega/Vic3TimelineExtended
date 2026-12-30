@@ -45,6 +45,8 @@ The twenty-fourth (the same day, the owner's pick from the list offered) adds Re
 (109-114) in a Skills group of their own (§ The Census's Newer Maps), and Resistance (115, § The Systems' Maps).
 The twenty-fifth (2026-12-28, the owner's pick from the list offered) adds four for systems still switched off, Bomber Range
 (116), Rebellions (117), Garrisons (118) and Organizations (119, § The Systems' Maps).
+The twenty-sixth (2026-12-29, the owner's ask: "a map mode for the leading party in the last election or in an upcoming
+election") adds Elections (120) and Leading Parties (121) in Politics (§ Elections).
 `docs/testing/journal-map-modes-playtest.md` lists what is still open, and this file says which parts rest on an
 unverified engine fact. Update both as the answers come in.
 
@@ -839,6 +841,29 @@ of the state's people (the tenth pass).
 - **Unverified** (play-test check 33): the colors, the buttons' labels once Share is set, the switch's move and the
   frame rate.
 
+## Elections
+
+`te_election_map_effects.txt`, `te_election_map_values.txt`; the owner approved the method and both maps 2026-12-29.
+
+- **Leading Parties (121)**: every country with a voting franchise in the color of the party whose groups have the most
+  clout (`te_fptp_party_clout`), stored by `te_el_world` from `te_jmap_note_viewer` while it is the pick.
+- **Elections (120)**: each of the viewer's states by its leading party, pale at a tie to full at a 30 point lead
+  (`te_jmap_el_factor`). In a campaign, and before the first election the count sees, a forecast (`te_el_f_*`, timed);
+  otherwise the last result (`te_el_r_*`), kept at `on_election_campaign_end` for a player's country alone. The pick counts
+  the whole country at once; after that each state is counted again at its own monthly pulse, which spreads the pop walks.
+- **Why it is an estimate.** Script reads no party's votes and no pop's interest group
+  (`scripting_best_practices.md` § "Script Cannot Read Which Interest Group a Pop Supports"). A group's share of a state's
+  political strength (`ig_state_pol_strength_share`) reads, but counts wealth, which outweighs a vote's 50 points past
+  about wealth 29. So the count works out each profession's strength and the votes in it from the pops and the laws'
+  `country_voting_power_*` modifiers, fits the professions' usual groups to the strengths the state really has
+  (proportional fitting, four turns), and applies the fitted leanings to the votes alone. A group in no party is left out,
+  and a party's `momentum` multiplies its votes.
+- **What it assumes**: a profession's voters lean as its non-voters do; wealth's strength and a vote's are both per
+  politically active person. `election_vote` prints the count's national shares beside the engine's at a player's first
+  election, which tests both.
+- On a model of made-up states it named the right leader in 87% (Landed Voting, rich country) to 99% of them
+  (Universal Suffrage, poor one), where strength alone managed 29% to 96%.
+
 ## The See-Through Page
 
 `gui/journal_entry.gui` (the mod's copy of vanilla's panel) puts a crossed-out eye (`visibility.dds`) in the header's
@@ -935,13 +960,20 @@ computed it:
   so the marks go when the entry stops refreshing them) and counts `colonial_empire_colony_count` from the marks: one
   colony test per state, as before.
 - Power Grids: `te_grid_map_color_effect` (`power_grid_effects.txt`, last in `te_grid_balance_region_effect`, after the
-  record) colors each grid as the monthly run balances it, a greedy coloring: the hub's color from last month unless a
-  state bordering a member, on another grid, holds it (`te_grid_map_color_taken`), else the first of the twelve none
-  does; every member stores it as `te_grid_map_color`, which `te_grid_idle_station_effect` and
+  record) colors each grid as the monthly run balances it: the hub's color from last month unless a
+  state bordering a member, on another grid, holds it (`te_grid_map_color_taken`), else the next of the twelve none
+  does, tried in turn from the global `te_grid_color_next`, which moves past each color given (until 2026-12-29 every
+  search began at 1, so most grids shared three or four colors); a save from before is spread once
+  (`te_grid_colors_dealt`); every member stores it as `te_grid_map_color`, which `te_grid_idle_station_effect` and
   `te_grid_clear_state_effect` remove. A grid keeps its color while its hub does; one whose hub moves takes the new
   hub's last color, usually the same grid's. A neighbour not yet balanced this run is read at last month's color, and
   grids joined only by cable aren't neighbours. Twelve colors run out only around a grid with twelve differently
   colored neighbours, which then keeps its own.
+- Regional Blocs: `te_rb_color` (`te_rb_effects.txt`), at each country's yearly refresh, deals the same way from
+  `te_rb_col_next`, and a bloc also never shares a color with another of its country, wherever they lie
+  (`te_rb_col_taken`; five blocs at most, so twelve are plenty). `te_rb_col_dealt` on the bloc marks one colored so.
+  Both maps have the same twelve colors, picked for their distance from one another, in ordinary sight and in
+  red-green color blindness, and ordered so numbers one or two apart look least alike (`TwelveColorsTest`).
 
 ## The Census's Newer Maps
 
@@ -988,8 +1020,8 @@ fails at load whether bare or ended with `.AccessSelf` (`gui_modding_guide.md` g
   which gives it 37 of its 432): one click makes the page's firm Firm Holdings' (93, above), picks it and opens the Map
   Room, then closes the window, last, as the Timeline Extended window's button does. The Map Room is its
   `datacontext`, and the row's `ScriptContainer` stays reachable under it, as under the petition box's `GetPlayer`.
-- `te_jmap_aw_map_button`, left of the "?" at the top of the Air War entry (`te_help_row`'s `map_button` block), and
-  `te_jmap_gar_map_button`, on the Garrisons heading of the Rebellions entry: one click, as the systems' tabs'.
+- `te_jmap_air_war_map_button`, in the header of the Military panel's Air War tab, and `te_jmap_gar_map_button`, on the
+  Garrisons heading of the Rebellions entry: one click, as the systems' tabs'.
 - `te_jmap_io_map_button`, on an organization's page (`te_io_org_page`, right of its name): chooses it, picks 119, opens the
   Map Room and closes the window, last, as `te_jmap_fp_map_button` does.
 - `te_jmap_window_button`, in the Timeline Extended window, left of its Full Screen / Side Panel toggle in both frames

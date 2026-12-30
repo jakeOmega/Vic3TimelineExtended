@@ -1,9 +1,9 @@
 ﻿# ============================================================================
 # THE STRATEGIC AIR WAR (docs/systems/mod_systems/air_war.md)
-# Each country with Air Bases, or one an enemy can bomb, has one. The monthly pulse
-# (te_air_war_effects.txt) adds it, forms the wings, flies the raids and carries
-# every modifier; the entry's panel shows it and holds the orders (te_air_war_sguis.txt). Its invalid outcome reads
-# the rule and the variable the pulse clears, so it never outlives either.
+# A summary of a country's air war, only while it is in a war. The whole of it, and every order, is the Military
+# panel's Air War tab, in peace too (te_aw_tab_body; te_air_war_sguis.txt). The monthly pulse
+# (te_air_war_effects.txt) adds the entry, forms the wings, flies the raids and carries every modifier. Its invalid
+# outcome reads the rule and the variables the pulse and a war's end clear, so it outlives none of them.
 # ============================================================================
 je_te_air_war = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -23,16 +23,8 @@ je_te_air_war = {
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
-				desc = je_te_air_war_industry
-				trigger = { te_aw_aims_at = { KIND = 1 } }
-			}
-			triggered_desc = {
-				desc = je_te_air_war_rail
-				trigger = { te_aw_aims_at = { KIND = 2 } }
-			}
-			triggered_desc = {
-				desc = je_te_air_war_cities
-				trigger = { te_aw_aims_at = { KIND = 3 } }
+				desc = je_te_air_war_bombing
+				trigger = { te_aw_is_bombing = yes }
 			}
 			triggered_desc = {
 				desc = je_te_air_war_home
@@ -40,11 +32,7 @@ je_te_air_war = {
 			}
 			triggered_desc = {
 				desc = je_te_air_war_no_reach
-				trigger = { te_aw_has_bombers = yes is_at_war = yes }
-			}
-			triggered_desc = {
-				desc = je_te_air_war_peace
-				trigger = { te_aw_has_bases = yes }
+				trigger = { te_aw_has_bombers = yes }
 			}
 			triggered_desc = {
 				desc = je_te_air_war_no_wings
@@ -57,10 +45,16 @@ je_te_air_war = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = je_te_air_war_invalid_conclusion_desc
 		trigger = {
-			te_aw_stands = no
+			OR = {
+				te_aw_stands = no
+				NOT = { has_variable = te_aw_war }
+			}
 		}
 		effect = {
-			te_aw_end = yes
+			if = {
+				limit = { te_aw_stands = no }
+				te_aw_end = yes
+			}
 		}
 	}
 

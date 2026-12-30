@@ -1,6 +1,7 @@
 """Neutrality, and fellow members' cheaper versions of four vanilla articles (the owner, 2026-12-28)."""
 import json
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -26,6 +27,7 @@ def block(text, name):
 
 
 REQUIRED = code("common/treaty_articles/132_vanilla_requirements.txt")
+ORDINARY = code("common/treaty_articles/134_ordinary_deals.txt")
 MEMBERS = code("common/treaty_articles/133_members_deals.txt")
 NEUTRAL = code("common/treaty_articles/131_neutrality.txt")
 TRIGGERS = code("common/scripted_triggers/te_members_deals_triggers.txt")
@@ -61,10 +63,61 @@ class MembersDealsTest(unittest.TestCase):
     def test_the_two_versions_never_stand_together(self):
         for name, old in DEALS.items():
             with self.subTest(name):
-                self.assertIn(f"NOT = {{ te_md_granted = {{ TYPE = {name} }} }}", block(REQUIRED, f"INJECT:{old}"))
+                self.assertIn(f"NOT = {{ te_md_granted = {{ TYPE = {name} }} }}", block(ORDINARY, f"REPLACE:{old}"))
                 body = block(MEMBERS, name)
                 self.assertIn(old, block(body, "mutual_exclusions").split())
                 self.assertIn(f"te_md_ordinary_elsewhere = {{ TYPE = {old} }}", block(body, "can_ratify"))
+
+    def test_neither_is_offered_while_the_other_stands(self):
+        """The owner, 2026-12-29. visible knows the two countries alone, so it asks their treaties."""
+        for name, old in DEALS.items():
+            with self.subTest(name):
+                self.assertIn(f"NOT = {{ te_md_has = {{ TYPE = {old} WITH = other_country }} }}",
+                              block(block(MEMBERS, name), "visible"))
+                self.assertIn(f"NOT = {{ te_md_has = {{ TYPE = {name} WITH = other_country }} }}",
+                              block(block(ORDINARY, f"REPLACE:{old}"), "visible"))
+
+    def test_the_ordinary_ones_are_vanillas_but_for_those_two_lines(self):
+        from paradox_file_parser import ParadoxFileParser
+        parser = ParadoxFileParser()
+        for name, old in DEALS.items():
+            with self.subTest(old):
+                text = f"{old} = {{" + block(ORDINARY, f"REPLACE:{old}") + "}\n"
+                text, seen = re.subn(rf"NOT = \{{ te_md_has = \{{ TYPE = {name} WITH = other_country \}} \}}", "", text)
+                text, ends = re.subn(r"\n\trequirement_to_maintain = \{\s*trigger = \{\s*custom_tooltip = \{\s*text = te_md_have_\w+\s*"
+                                     rf"scope:source_country = \{{ NOT = \{{ te_md_granted = \{{ TYPE = {name} \}} \}} \}}\s*\}}\s*\}}\s*\}}", "", text)
+                self.assertEqual((seen, ends), (1, 1))
+                text, named = re.subn(rf"\n\tmutual_exclusions = \{{\s*{name}\s*\}}|\t\t{name}\n", "", text)
+                self.assertEqual(named, 1)
+                with tempfile.TemporaryDirectory() as folder:
+                    path = Path(folder) / "a.txt"
+                    path.write_text(text, encoding="utf-8")
+                    parser.parse_file(str(path))
+                self.assertEqual(json.loads(json.dumps(parser.data[old])), VANILLA[old])
+
+    def test_every_exclusion_holds_whichever_is_added_first(self):
+        """The game asks mutual_exclusions only of the article being added (seen in game, 2026-12-29)."""
+        names = {k: set(v[1]["mutual_exclusions"][1]) if "mutual_exclusions" in v[1] else set() for k, v in VANILLA.items()}
+        vanillas = set(names)
+        for path in ARTICLES.glob("*.txt"):
+            text = code(path.relative_to(ROOT))
+            for name in re.findall(r"(?m)^(?:REPLACE:)?(\w+) = \{", text):
+                body = block(text, f"REPLACE:{name}" if f"REPLACE:{name} = {{" in text else name)
+                found = re.search(r"(?m)^\tmutual_exclusions = \{([^}]*)\}", body)
+                names[name] = set(found.group(1).split()) if found else set()
+        # Vanilla's own that the mod doesn't copy: the mod article asks the draft in can_ratify.
+        asked = {("te_neutrality", "alliance")} | {("te_stationed_forces", x) for x in (
+            "alliance", "defensive_pact", "establish_protectorate", "establish_tributary")}
+        one_sided = {(a, b) for a, others in names.items() for b in others
+                     if a != b and a not in names[b] and not {a, b} <= vanillas}
+        self.assertEqual(one_sided, asked)
+        drafted = block(TRIGGERS, "te_md_pact_drafted")
+        for _, other in asked:
+            self.assertIn(f"has_type = {other}", drafted)
+        self.assertIn("any_scope_article_option = { has_type = alliance }", block(NEUTRAL, "can_ratify"))
+        self.assertIn("te_md_pact_drafted = yes", block(block(MEMBERS, "te_stationed_forces"), "can_ratify"))
+        for name, old in DEALS.items():
+            self.assertIn(f"te_md_drafted = {{ TYPE = {old} }}", block(block(MEMBERS, name), "can_ratify"))
 
     def test_whatever_asks_for_one_asks_for_both(self):
         for trigger, old in (("te_md_is_trade_privilege", "trade_privilege"),
@@ -73,7 +126,7 @@ class MembersDealsTest(unittest.TestCase):
             self.assertIn(f"has_type = {old}", block(TRIGGERS, trigger))
         for folder in ("common", "events"):
             for path in (ROOT / folder).rglob("*.txt"):
-                if path.name == "te_members_deals_triggers.txt":
+                if path.name in ("te_members_deals_triggers.txt", "134_ordinary_deals.txt"):
                     continue
                 found = re.search(r"has_type = (trade_privilege|foreign_investment_rights|guarantee_independence)\b",
                                   re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig")))
@@ -100,7 +153,8 @@ class NeutralityTest(unittest.TestCase):
         for side, other in (("first", "second"), ("second", "first")):
             self.assertIn(f"scope:{side}_country = {{ te_neutral_country = no }}", alliance)
             self.assertIn(f"te_neutral_toward_others = {{ WITH = {other}_country }}", block(pact, f"scope:{side}_country"))
-        self.assertNotIn("te_neutral", block(REQUIRED, "INJECT:guarantee_independence"))
+        self.assertNotIn("guarantee_independence", REQUIRED)
+        self.assertNotIn("te_neutral", ORDINARY)
 
     def test_the_mark(self):
         self.assertIn("country_te_neutral_bool = yes", block(NEUTRAL, "source_modifier"))

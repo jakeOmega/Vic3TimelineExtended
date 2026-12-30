@@ -152,6 +152,23 @@ types te_map_widgets
 		}
 	}
 
+	type te_jmap_air_war_map_button = widget {
+		size = { 29 29 }
+		parentanchor = right|vcenter
+		position = { -45 0 }
+		visible = "[Not( GetMetaPlayer.IsObserver )]"
+
+		### The Military panel's Air War tab (te_aw_tab_body).
+		te_map_button = {
+			datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
+			tooltip = "te_jmap_air_war_button_tt"
+			onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
+			onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('te_jmap_pick_bomber_range_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+		}
+	}
+
 	type te_jmap_un_map_button = widget {
 		size = { 29 29 }
 		parentanchor = right|vcenter
@@ -415,6 +432,23 @@ types te_map_widgets
 				onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
 				onclick = "[GetVariableSystem.Clear('te_popup')]"
 			}
+		}
+	}
+
+	### Elections (120, 2026-12-29), on the Election heading of the politics panel's overview (politics_panel_overview.gui).
+	type te_jmap_el_map_button = widget {
+		size = { 29 29 }
+		parentanchor = right|vcenter
+		position = { -10 0 }
+		using = te_own_country_only
+
+		te_map_button = {
+			datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
+			tooltip = "te_jmap_el_button_tt"
+			onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
+			onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('te_jmap_pick_elections_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
 		}
 	}
 

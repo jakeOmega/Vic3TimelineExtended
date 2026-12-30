@@ -1,0 +1,1246 @@
+{
+ "ACADEMICS_QUALIFICATIONS_DESC": {
+  "en": "Professionals",
+  "pl": "#v $academics$#! – do tej grupy mogą dołączyć tylko zbiorowości o odpowiednim poziomie [Concept('concept_literacy', 'piśmienności')], a ich potencjał w tym aspekcie jest proporcjonalny do stopnia ich [Concept('concept_literacy', 'piśmienności')] i [Concept('concept_wealth', 'zamożności')]. Podczas gdy zbiorowościom z [Concept('concept_culture', 'kultur')] o niskim poziomie [Concept('concept_acceptance', 'akceptacji')] zajmuje to znacznie więcej czasu, #v @clerks![Nbsp]urzędnicy#! i #v @aristocrats![Nbsp]arystokraci#! mogą łatwo dołączyć do #v @academics![Nbsp]specjalistów#!.",
+  "base": "academics_no_icon"
+ },
+ "ARMY_TOO_MANY_EXPECTED_UNITS_OF_THIS_UNIT_GROUP_TOOLTIP": {
+  "en": "@warning! Once the number of [Concept('concept_special_unit','$concept_special_units|q$')] currently [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')] have joined, the [concept_organization] limit for [MilitaryFormation.GetName] will be impacted due to having more #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#! combined than it has #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n\\n#title Total numbers of [Concept('concept_unit','$concept_units|q$')] in each [Concept('concept_combat_unit_group','$concept_combat_unit_group_short|q$')]\\n(Current + [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')]):#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumSpecialUnitsExpected]#! [Concept('concept_special_unit','$concept_special_units|q$')]\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]",
+  "pl": "@warning! [MilitaryFormation.GetName] – dołączenie do tej formacji [Concept('concept_special_unit', 'jednostek specjalnych')], które obecnie znajdują się [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')|l], będzie miało wpływ na limit jej [Concept('concept_organization', 'organizacji')], ponieważ łączna liczba jednostek z grup o nazwie #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName|l]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName|l]#! i #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName|l]#! będzie większa niż liczba jednostek z grup o nazwach #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName|l]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName|l]#! i #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName|l]#!\\n\\n#title Łączna liczba [Concept('concept_unit', 'jednostek wojskowych')] w każdej [Concept('concept_combat_unit_group', 'grupie jednostek')]\\n(Liczba bieżąca + jednostki [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')|l]):#!\\n#b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!: #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)] @battalions!#!\\n#b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!: #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)] @battalions!#!\\n#b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!: #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)] @battalions!#!\\n[Concept('concept_special_unit', '$concept_special_units|q$')]: #v [MilitaryFormation.GetNumSpecialUnitsExpected] @battalions!#!\\n#b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!: $TAB$#v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)] @battalions!#!\\n#b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!: $TAB$ #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)] @battalions!#!\\n#b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!: $TAB$ #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)] @battalions!#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]"
+ },
+ "ARMY_TOO_MANY_UNITS_OF_THIS_UNIT_GROUP_TOOLTIP": {
+  "en": "@warning! The [concept_organization] limit for [MilitaryFormation.GetName] is impacted due to having more #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#! combined than it has #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n\\n#title Total numbers of [Concept('concept_unit','$concept_units|q$')] in each [Concept('concept_combat_unit_group','$concept_combat_unit_group_short|q$')]\\n(Current + [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')]):#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!\\n@battalions! #v [MilitaryFormation.GetNumSpecialUnitsExpected]#! [Concept('concept_special_unit','$concept_special_units|q$')]\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$@battalions! #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)]#! #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]",
+  "pl": "@warning! [MilitaryFormation.GetName] – na limit [Concept('concept_organization', 'organizacji')] tej formacji wpływa łączna liczba jednostek z grup o nazwach #b [GetCombatUnitGroup('combat_unit_group_artillery').GetName|l]#!, #b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName|l]#! i #b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName|l]#!, która jest większa niż liczba jednostek z grup o nazwach #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName|l]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName|l]#! i #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName|l]#!\\n\\n#title Łączna liczba [Concept('concept_unit', 'jednostek wojskowych')] w każdej [Concept('concept_combat_unit_group', 'grupie jednostek')]\\n(Liczba bieżąca + jednostki [Concept('concept_incoming_units', '$concept_incoming_units_short|q$')|l]):#!\\n#b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!: #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self)] @battalions!#!\\n#b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#!: #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)] @battalions!#!\\n#b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!: #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)] @battalions!#!\\n[Concept('concept_special_unit', '$concept_special_units|q$')]: #v [MilitaryFormation.GetNumSpecialUnitsExpected] @battalions!#!\\n#b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!: $TAB$#v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_artillery').Self)] @battalions!#!\\n#b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!: $TAB$ #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_cavalry').Self)] @battalions!#!\\n#b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!: $TAB$ #v [MilitaryFormation.GetNumTotalCombatUnitsExpectedInGroup(GetCombatUnitGroup('combat_unit_group_aircraft').Self)] @battalions!#!\\n\\n[MilitaryFormation.GetEffectFromSpecialUnitsDesc]"
+ },
+ "ARTICLE_DRAFT_WAR_GOAL_SOURCE_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetTarget.GetAdjective] modifiers:#!",
+  "pl": "#title Modyfikatory ([WarGoal.GetTarget.GetName]):#!"
+ },
+ "ARTICLE_DRAFT_WAR_GOAL_TARGET_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetHolder.GetAdjective] modifiers:#!",
+  "pl": "#title Modyfikatory ([WarGoal.GetHolder.GetName]):#!"
+ },
+ "CAN_EXPAND_BUILDING_TOOLTIP": {
+  "en": "#header $BUILD_OR_EXPAND$ [BUILDING_TYPE.GetName] in [STATE.GetName]#! (Size: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! Predicted [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction] ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\nAvailable Labor: [State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$",
+  "pl": "#header $BUILD_OR_EXPAND$ budynek typu [BUILDING_TYPE.GetName] w obszarze administracyjnym o nazwie [STATE.GetName]#! (rozmiar: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v $PROFIT_IMPACT|K+=$ @money!#!#!#! Według przewidywań: [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] tygodniowo\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n$REQUIRED_CONSTRUCTION|v0$ @construction! punktów [Concept('concept_construction', 'budowy')] ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\nDostępna siła robocza: [State.GetNumSubsistenceWorkingAdults|Dv] ([GetPopType('peasants').GetName|l]) [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$"
+ },
+ "CULTURAL_COMMUNITY_DECAYING_ACCEPTANCE_DELTA_DESC": {
+  "en": "$VALUE|0+=$ from Cultural Integration (will increase by [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')] per year)",
+  "pl": "$VALUE|0+=$ ze względu na integrację kulturową (wzrost o [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')] rocznie)"
+ },
+ "DISCRIMINATION_LEVEL_cultural_erasure": {
+  "en": "Latent Hostility",
+  "pl": "Bazowy poziom akceptacji to @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "DISCRIMINATION_LEVEL_second_rate_citizen": {
+  "en": "Provisional Acceptance",
+  "pl": "Bazowy poziom akceptacji to @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "EDUCATION_ACCESS_UNIVERSAL": {
+  "en": "Ministry of Education",
+  "pl": "Ze względu na #b $INSTITUTE_LEVEL|v$#! poziom Ministerstwa Edukacji: #b $VALUE|=+2%$#!",
+  "base": "institution_schools"
+ },
+ "EXPANSION_PROFIT_IMPACT": {
+  "en": "#header Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] of new level#!\\n#v @money!$VAL|K+=$#! Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n(Excluding [Concept('concept_building_wage','$concept_building_wages|q$')])\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$",
+  "pl": "#header [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] – prognoza w związku z nowym poziomem budynku#!\\n[SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] – prognoza na tydzień: #v $VAL|K+=$ @money!#!\\n(Nie uwzględniając [Concept('concept_building_wage', 'wynagrodzeń')])\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$"
+ },
+ "GOODS_PRICE_DESC_FIXED": {
+  "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
+  "pl": "[GOODS.GetName] – ten towar ma stałą cenę ([GOODS.GetBasePrice|1v] @money!), która nigdy nie ulegnie zmianie."
+ },
+ "HARVEST_CONDITIONS_MAP_TOOLTIP_NO_CONDITIONS": {
+  "en": "Local Condition",
+  "pl": "#header [State.GetCountry.GetFlagTextIcon] [State.GetName]#!\\nBrak [Concept('concept_harvest_condition', 'warunków lokalnych')]",
+  "base": "concept_harvest_condition"
+ },
+ "NO_HARVEST_CONDITIONS": {
+  "en": "Local Condition",
+  "pl": "Brak [Concept('concept_harvest_condition', 'warunków lokalnych')]",
+  "base": "concept_harvest_condition"
+ },
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "pl": "$academics$ – [concept_profession|l]"
+ },
+ "POP_BROWSER": {
+  "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
+  "pl": "[AddLocalizationIf(Country.IsLocalPlayer, 'Informacje o państwie')][AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate('Informacje o państwie: ', Country.GetName))]"
+ },
+ "SHIP_CONSTRUCTION_SPEED_BASE_TOOLTIP": {
+  "en": "#tooltip_header @ship_construction![Nbsp][concept_ship_construction]#![AddLocalizationIf(Country.IsShipConstructionPaused, 'CONSTRUCTION_IS_PAUSED')]\\n#v [Country.GetShipConstruction|0]#! in total\\n#v [Country.GetShipConstructionUsage|0]#!/[Country.GetShipConstruction|0] being used\\n#I The figure in use shown under the date is updated once a week.#!\\n$TOOLTIP_DELIMITER$\\n#v [Country.GetMilitaryConstructionUsageTotal|0]#! used by Military [Concept('concept_ship', '$concept_ships|q$')]:#indent_newline:3 \\n#v [Country.GetMilitaryMaintenanceUsage|0]#! Navy maintenance cost\\n#v [Country.GetMilitaryConstructionQueueUsage|0]#! by @ships! #v [Country.GetMilitaryConstructionQueueCount]#! $concept_ships$ under construction#!\\n\\n#v [Country.GetSupplyConstructionUsageTotal|0]#! used by [Concept('concept_supply_ship', '$concept_supply_ships|q$')]:#indent_newline:3 \\n#v [Country.GetSupplyMaintenanceUsage|0]#! Navy maintenance cost\\n#v [Country.GetSupplyConstructionQueueUsage|0]#! by @supply! #v [Country.GetSupplyConstructionQueueCount]#! $concept_supply_ships$ under construction#![ConcatIfNeitherEmpty('\\n\\n#title Available Ship Construction:#!#indent_newline:3 \\n', Country.GetShipConstructionDesc)]#!",
+  "pl": "#tooltip_header @ship_construction![Nbsp][concept_ship_construction]#![AddLocalizationIf(Country.IsShipConstructionPaused, 'CONSTRUCTION_IS_PAUSED')]\\nŁącznie: #v [Country.GetShipConstruction|0]#!\\nObecnie w użyciu: #v [Country.GetShipConstructionUsage|0]#!/[Country.GetShipConstruction|0]\\n#I Wartość użycia widoczna pod datą jest aktualizowana raz w tygodniu.#!\\n$TOOLTIP_DELIMITER$\\nW użyciu przez [Concept('concept_ship', '$concept_ships|q$')|l] wojskowe: #v [Country.GetMilitaryConstructionUsageTotal|0]#!#indent_newline:3 \\nKoszt utrzymania marynarki wojennej: #v [Country.GetMilitaryMaintenanceUsage|0]#!\\n#v [Country.GetMilitaryConstructionQueueUsage|0]#! wynikający z następującej liczby okrętów w trakcie budowy: #v [Country.GetMilitaryConstructionQueueCount]#! @ships!#!\\n\\nW użyciu przez [Concept('concept_supply_ship', '$concept_supply_ships|q$')|l]: #v [Country.GetSupplyConstructionUsageTotal|0]#!#indent_newline:3 \\nKoszt utrzymania marynarki wojennej: #v [Country.GetSupplyMaintenanceUsage|0]#!\\n#v [Country.GetSupplyConstructionQueueUsage|0]#! wynikający z następującej liczby okrętów zaopatrzeniowych w trakcie budowy: #v [Country.GetSupplyConstructionQueueCount]#! @supply!#![ConcatIfNeitherEmpty('\\n\\n#title Dostępna budowa okrętu:#!#indent_newline:3 \\n', Country.GetShipConstructionDesc)]#!"
+ },
+ "SORT_BY_INTENSITY": {
+  "en": "Local Condition",
+  "pl": "Sortuj według [Concept('concept_harvest_condition_intensity', 'intensywności')]",
+  "base": "concept_harvest_condition"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_3_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 3#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "pl": "Dostępne, gdy twój [concept_power_bloc|l] ma następującą liczbę miejsc na [Concept('concept_power_bloc_principle', 'zasady')]: #v 3#!. Na początku ma #v 2#!, a kolejne #v 1#! zyskuje po osiągnięciu [Concept('concept_power_bloc_rank', 'rangi')] #v 5#! lub lepszej i zdobyciu przynajmniej #v 5#! [Concept('concept_power_bloc_member', 'członków bloku')]. Jeszcze #v 1#! zyskuje przy randze #v 3#! lub lepszej i przynajmniej #v 10#! członkach.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_4_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 4#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "pl": "Dostępne, gdy twój [concept_power_bloc|l] ma następującą liczbę miejsc na [Concept('concept_power_bloc_principle', 'zasady')]: #v 4#!. Na początku ma #v 2#!, a kolejne #v 1#! zyskuje po osiągnięciu [Concept('concept_power_bloc_rank', 'rangi')] #v 5#! lub lepszej i zdobyciu przynajmniej #v 5#! [Concept('concept_power_bloc_member', 'członków bloku')]. Jeszcze #v 1#! zyskuje przy randze #v 3#! lub lepszej i przynajmniej #v 10#! członkach.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_DURING_FORMATION": {
+  "en": "More [concept_power_bloc_principle] slots will become available as your [concept_power_bloc] achieves a higher [concept_power_bloc_rank] and acquires more [Concept('concept_power_bloc_member','$concept_power_bloc_members_short|q$')].[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "pl": "Więcej miejsc na [Concept('concept_power_bloc_principle', 'zasady')] będzie dostępnych, gdy twój [concept_power_bloc|l] osiągnie wyższą [Concept('concept_power_bloc_rank', 'rangę bloku mocarstw')] i zdobędzie więcej [Concept('concept_power_bloc_member', 'członków bloku')].[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "WARGOAL_SUBHEADER_HOLDER_AND_TARGET": {
+  "en": "[WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoal.GetTarget.GetName][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]",
+  "pl": "[WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))] – to państwo obrało następujący cel: [WarGoal.GetTarget.GetName][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]"
+ },
+ "WAR_GOAL_DRAFT_SUBHEADER_HOLDER_AND_TARGET": {
+  "en": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]",
+  "pl": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))] – to państwo obrało następujący cel: [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
+ },
+ "academics_desc": {
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "pl": "Lekarze, prawnicy, naukowcy, uczeni i inne osoby, których praca wymaga wyższego wykształcenia. W kwestii interesów politycznych stoją na czele inteligencji."
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "pl": "Specjaliści"
+ },
+ "achievement_be_prepared_3_tt": {
+  "en": "Local Condition",
+  "pl": "Ma co najmniej 3 poziom inwestycji w [Concept('concept_institution', 'instytucji')], która pomaga złagodzić skutki [Concept('concept_harvest_condition', 'warunków lokalnych')] lub [Concept('concept_famine', 'klęsk głodu')]",
+  "base": "concept_harvest_condition"
+ },
+ "building_academics_fertility_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek [Concept('concept_pop_growth', 'wskaźnika urodzeń')] wśród @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "building_academics_job_attractiveness_mult": {
+  "en": "Professionals",
+  "pl": "Atrakcyjność pracy w oczach @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "building_academics_job_attractiveness_mult_desc": {
+  "en": "Professionals",
+  "pl": "Premia lub kara do wynagrodzenia, które należy zaoferować za pracę w [Concept('concept_building', 'budynku')], aby móc zatrudnić w nim @academics![Nbsp]specjalistów.",
+  "base": "academics_no_icon"
+ },
+ "building_academics_shares_add_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek wartości [Concept('concept_ownership_share', 'udziałów własności')] należących do @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "building_academics_shares_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek wartości [Concept('concept_ownership_share', 'udziałów własności')] należących do @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "building_academics_standard_of_living_add": {
+  "en": "Professionals",
+  "pl": "[concept_sol] @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "building_academics_standard_of_living_add_desc": {
+  "en": "Professionals",
+  "pl": "Premia lub kara wpływająca na [concept_sol|l] zatrudnionych @academics![Nbsp]specjalistów.",
+  "base": "academics_no_icon"
+ },
+ "building_art_academy": {
+  "en": "Creative Industry",
+  "pl": "Przemysł kreatywny"
+ },
+ "building_art_academy_lens_option": {
+  "en": "Creative Industry",
+  "pl": "Rozbuduj przemysł kreatywny",
+  "base": "building_art_academy"
+ },
+ "building_chemical_plant": {
+  "en": "Chemical Plants",
+  "pl": "Zakłady chemiczne"
+ },
+ "building_chemical_plant_lens_option": {
+  "en": "Chemical Plants",
+  "pl": "Rozbuduj zakłady chemiczne",
+  "base": "building_chemical_plant"
+ },
+ "building_electrics_industry": {
+  "en": "Wired Telecommunications Industries",
+  "pl": "Zakłady telekomunikacji przewodowej"
+ },
+ "building_electrics_industry_lens_option": {
+  "en": "Wired Telecommunications Industries",
+  "pl": "Rozbuduj zakłady telekomunikacji przewodowej",
+  "base": "building_electrics_industry"
+ },
+ "building_employment_academics_add_desc": {
+  "en": "Professionals",
+  "pl": "Wpływa na liczbę @academics![Nbsp]specjalistów, których można zatrudnić w budynku w zależności od jego poziomu",
+  "base": "academics_no_icon"
+ },
+ "building_synthetics_plant": {
+  "en": "Synthetic Dyes Industries",
+  "pl": "Fabryki barwników syntetycznych"
+ },
+ "building_synthetics_plant_lens_option": {
+  "en": "Synthetic Dyes Industries",
+  "pl": "Rozbuduj fabryki barwników syntetycznych",
+  "base": "building_synthetics_plant"
+ },
+ "coal": {
+  "en": "Energy and Carbon Minerals",
+  "pl": "Surowce energetyczne i węglowe"
+ },
+ "company_basic_electrics": {
+  "en": "Telecommunications",
+  "pl": "Telekomunikacja"
+ },
+ "company_basic_electrics_dynamic_name_tag_plural": {
+  "en": "Telecommunications",
+  "pl": "Telekomunikacja"
+ },
+ "company_basic_electrics_dynamic_name_tag_singular": {
+  "en": "Telecommunication",
+  "pl": "Telekomunikacja"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "pl": "Częściowa własność specjalistów"
+ },
+ "concept_default_unit_desc": {
+  "en": "These are #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! and #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#! [Concept('concept_unit','$concept_units|q$')] in [Concept('concept_army','$concept_armies|q$')].",
+  "pl": "To [Concept('concept_unit', '$concept_units|q$')|l] [Concept('concept_army', 'armii')] należące do grup: #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName|l]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName|l]#! i #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName|l]#!."
+ },
+ "concept_harvest_condition": {
+  "en": "Local Condition",
+  "pl": "Warunek lokalny"
+ },
+ "concept_harvest_condition_desc": {
+  "en": "A $concept_harvest_condition$ is an occurrence that affects a [Concept('concept_country','$concept_country_possessive|q$')] local economy with a variable [Concept('concept_harvest_condition_intensity','$concept_harvest_condition_intensity_short|q$')], duration, and range. It is generally a natural phenomenon and can have either #g positive#! or #r negative#! effects on the [Concept('concept_state','$concept_states|q$')] it affects. $concept_harvest_conditions$ will mostly affect the [concept_throughput] of agricultural [Concept('concept_building','$concept_buildings|q$')], but they can also have an effect on your [Concept('concept_pop','$concept_population|q$')] and $concept_states$ in other ways, such as reducing available [concept_infrastructure].\\n\\n$concept_harvest_conditions$ will often affect $concept_states$ surrounding their #b epicenter#!. In such cases, the [concept_harvest_condition_intensity] will generally decrease as the distance to the #b epicenter#! increases.\\n\\n#title Potential $concept_harvest_conditions$:#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!",
+  "pl": "$concept_harvest_condition$ wpływa na lokalną gospodarkę [Concept('concept_country', 'państwa')], a jego [Concept('concept_harvest_condition_intensity', '$concept_harvest_condition_intensity_short|q$')|l], czas trwania i zasięg są zmienne. Zjawisko to ma zwykle charakter naturalny i może wywierać #g pozytywne#! lub #r negatywne#! efekty w dotkniętych [Concept('concept_state', 'obszarach administracyjnych')]. $concept_harvest_conditions$ wpływają przede wszystkim na [concept_throughput|l] w [Concept('concept_building', 'budynkach')] rolniczych, ale mogą też w inny sposób oddziaływać na [Concept('concept_pop', 'populację')] i obszary administracyjne, np. ograniczając dostępną [Concept('concept_infrastructure', 'infrastrukturę')].\\n\\n$concept_harvest_conditions$ często wpływają na obszary administracyjne wokół #b epicentrum#!. W takich sytuacjach [concept_harvest_condition_intensity|l] jest tym niższa, im wyższa jest odległość od #b epicentrum#!.\\n\\n#title Potencjalne warunki lokalne:#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!"
+ },
+ "concept_harvest_condition_intensity": {
+  "en": "Intensity",
+  "pl": "Intensywność"
+ },
+ "concept_harvest_conditions": {
+  "en": "Local Conditions",
+  "pl": "Warunki lokalne"
+ },
+ "concept_migration_target_desc": {
+  "en": "A [concept_state] selected as a suitable target for a [concept_mass_migration]. Surrounding $concept_states$ may also see some degree of $concept_immigration$ from a $concept_mass_migration$.\\n\\nTo be $concept_mass_migration_eligible$ for $concept_mass_migrations$ a state needs to be [Concept('concept_incorporated_state', '$concept_incorporated|q$')] and have at least #b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#! [concept_market_access]. Additionally, the $concept_state$ cannot already be the target of a different $concept_mass_migration$ and the $concept_country$'s [GetLawGroup('lawgroup_migration').GetName] and [GetLawGroup('lawgroup_citizenship').GetName] [Concept('concept_law', '$concept_laws|q$')] need to allow $concept_migration$ to happen. A harsh [concept_local_climate] makes a state a less likely target.",
+  "pl": "[concept_state] wybrany jako cel sprzyjający [Concept('concept_mass_migration', 'masowej migracji')]. Istnieje prawdopodobieństwo, że z powodu masowej migracji w sąsiadujących obszarach administracyjnych również wzrośnie liczba imigrantów.\\n\\nObszar stanowiący odpowiedni cel masowej migracji musi być [Concept('concept_incorporated_state', 'wcielony')] i mieć [concept_market_access|l] na poziomie co najmniej #b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#!. Ponadto taki obszar administracyjny nie może być już celem innej masowej migracji, a obowiązujące w jego państwie [Concept('concept_law', '$concept_laws|q$')|l] z grup [GetLawGroup('lawgroup_migration').GetName] i [GetLawGroup('lawgroup_citizenship').GetName] muszą umożliwiać migrację. Surowy [Concept('concept_local_climate', 'klimat lokalny')] sprawia, że obszar administracyjny rzadziej staje się celem."
+ },
+ "concept_power_bloc_principle_group_desc": {
+  "en": "Groups of five tiers of [Concept('concept_power_bloc_principle','$concept_power_bloc_principles|q$')] that support the same theme.",
+  "pl": "Grupy pięciu kategorii [Concept('concept_power_bloc_principle', 'zasad')] dotyczących tego samego tematu."
+ },
+ "concept_special_unit_desc": {
+  "en": "These are [Concept('concept_unit','$concept_units|q$')] that are not #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName]#! or #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName]#!, which are considered [Concept('concept_default_unit','$concept_default_units|q$')].\\n\\n$concept_special_units$ for [Concept('concept_army','$concept_armies|q$')]:\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_artillery').GetName]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName]#!",
+  "pl": "To [Concept('concept_unit', '$concept_units|q$')|l] nienależące do grup: #b [GetCombatUnitGroup('combat_unit_group_infantry').GetName|l]#!, #b [GetCombatUnitGroup('combat_unit_group_marines').GetName|l]#! ani #b [GetCombatUnitGroup('combat_unit_group_tanks').GetName|l]#!, których jednostki uznawane są za [Concept('concept_default_unit', '$concept_default_units|q$')|l].\\n\\n$concept_special_units$ [Concept('concept_army', 'armii')]:\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_artillery').GetName|l]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_cavalry').GetName|l]#!\\n$TAB$#b [GetCombatUnitGroup('combat_unit_group_aircraft').GetName|l]#!"
+ },
+ "copper": {
+  "en": "Conductive Metals",
+  "pl": "Metale przewodzące"
+ },
+ "country_academics_pol_str_add_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek bazowej [Concept('concept_political_strength', 'siły politycznej')] @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "country_academics_pol_str_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek [Concept('concept_political_strength', 'siły politycznej')] @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "country_academics_voting_power_add": {
+  "en": "Professionals",
+  "pl": "[concept_political_strength] zapewniana przez [concept_votes|l] @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "country_academics_voting_power_add_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek [Concept('concept_political_strength', 'siły politycznej')] uzyskanej dzięki oddanym w wyborach [Concept('concept_votes', 'głosom')] @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "country_allow_assimilation_cultural_erasure_bool": {
+  "en": "Latent Hostility",
+  "pl": "Umożliwia [Concept('concept_assimilation', 'asymilację')] w ramach następującego [Concept('concept_acceptance_status', 'statusu')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_allow_assimilation_cultural_erasure_bool_desc": {
+  "en": "Latent Hostility",
+  "pl": "Z czasem nastąpi asymilacja kulturowa [Concept('concept_pop', '$concept_pops|q$')|l] z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_allow_assimilation_second_rate_citizen_bool": {
+  "en": "Provisional Acceptance",
+  "pl": "Umożliwia [Concept('concept_assimilation', 'asymilację')] w ramach następującego [Concept('concept_acceptance_status', 'statusu')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_allow_assimilation_second_rate_citizen_bool_desc": {
+  "en": "Provisional Acceptance",
+  "pl": "Z czasem nastąpi asymilacja kulturowa [Concept('concept_pop', '$concept_pops|q$')|l] z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_allow_conversion_cultural_erasure_bool": {
+  "en": "Latent Hostility",
+  "pl": "Umożliwia [Concept('concept_conversion', 'nawrócenie')] zbiorowościom z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_allow_conversion_second_rate_citizen_bool": {
+  "en": "Provisional Acceptance",
+  "pl": "Umożliwia [Concept('concept_conversion', 'nawrócenie')] zbiorowościom z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_allow_voting_cultural_erasure_bool": {
+  "en": "Latent Hostility",
+  "pl": "Daje prawo do głosowania w ramach następującego [Concept('concept_acceptance_status', 'statusu')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_allow_voting_cultural_erasure_bool_desc": {
+  "en": "Latent Hostility",
+  "pl": "W wyborach mogą brać udział [Concept('concept_pop', '$concept_pops|q$')|l] z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_allow_voting_second_rate_citizen_bool": {
+  "en": "Provisional Acceptance",
+  "pl": "Daje prawo do głosowania w ramach następującego [Concept('concept_acceptance_status', 'statusu')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_allow_voting_second_rate_citizen_bool_desc": {
+  "en": "Provisional Acceptance",
+  "pl": "W wyborach mogą brać udział [Concept('concept_pop', '$concept_pops|q$')|l] z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_assimilation_cultural_erasure_mult": {
+  "en": "Latent Hostility",
+  "pl": "[concept_assimilation] w ramach następującego [Concept('concept_acceptance_status', 'statusu')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_assimilation_cultural_erasure_mult_desc": {
+  "en": "Latent Hostility",
+  "pl": "Premia lub kara wpływająca na [Concept('concept_assimilation', 'asymilację')] zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_assimilation_second_rate_citizen_mult": {
+  "en": "Provisional Acceptance",
+  "pl": "[concept_assimilation] w ramach następującego [Concept('concept_acceptance_status', 'statusu')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_assimilation_second_rate_citizen_mult_desc": {
+  "en": "Provisional Acceptance",
+  "pl": "Premia lub kara wpływająca na [Concept('concept_assimilation', 'asymilację')] zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_birth_rate_cultural_erasure_mult": {
+  "en": "Latent Hostility",
+  "pl": "Wskaźnik urodzeń w ramach następującego [Concept('concept_acceptance_status', 'statusu')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_birth_rate_cultural_erasure_mult_desc": {
+  "en": "Latent Hostility",
+  "pl": "Liczba dzieci przychodzących na świat każdego roku wśród [Concept('concept_pop', '$concept_pops|q$')|l] o następującym [Concept('concept_acceptance_status', 'statusie')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_birth_rate_second_rate_citizen_mult": {
+  "en": "Provisional Acceptance",
+  "pl": "Wskaźnik urodzeń w ramach następującego [Concept('concept_acceptance_status', 'statusu')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_birth_rate_second_rate_citizen_mult_desc": {
+  "en": "Provisional Acceptance",
+  "pl": "Liczba dzieci przychodzących na świat każdego roku wśród [Concept('concept_pop', '$concept_pops|q$')|l] o następującym [Concept('concept_acceptance_status', 'statusie')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_disallow_government_work_cultural_erasure_bool": {
+  "en": "Latent Hostility",
+  "pl": "Zakaż wykonywania pracy dla [Concept('concept_middle_strata', 'klasy średniej')] i [Concept('concept_upper_strata', 'wyższej')] w [Concept('concept_government_building', 'budynkach administracji państwowej')] zbiorowościom z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_disallow_government_work_cultural_erasure_bool_desc": {
+  "en": "Latent Hostility",
+  "pl": "Nie zezwalaj na podjęcie [Concept('concept_employment', 'zatrudnienia')] dla [Concept('concept_middle_strata', 'klasy średniej')] i [Concept('concept_upper_strata', 'wyższej')] jako [concept_workforce|l] w budynkach administracji państwowej członkom [Concept('concept_pop', '$concept_pops|q$')|l] z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_disallow_government_work_second_rate_citizen_bool": {
+  "en": "Provisional Acceptance",
+  "pl": "Zakaż wykonywania pracy dla [Concept('concept_middle_strata', 'klasy średniej')] i [Concept('concept_upper_strata', 'wyższej')] w [Concept('concept_government_building', 'budynkach administracji państwowej')] zbiorowościom z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_disallow_government_work_second_rate_citizen_bool_desc": {
+  "en": "Provisional Acceptance",
+  "pl": "Nie zezwalaj na podjęcie [Concept('concept_employment', 'zatrudnienia')] dla [Concept('concept_middle_strata', 'klasy średniej')] i [Concept('concept_upper_strata', 'wyższej')] jako [concept_workforce|l] w budynkach administracji państwowej członkom [Concept('concept_pop', 'zbiorowości')] z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_disallow_military_work_cultural_erasure_bool": {
+  "en": "Latent Hostility",
+  "pl": "Zakaż wykonywania pracy w [Concept('concept_military_building', 'budynkach wojskowych')] zbiorowościom z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_disallow_military_work_cultural_erasure_bool_desc": {
+  "en": "Latent Hostility",
+  "pl": "Nie zezwalaj na podjęcie [Concept('concept_employment', 'zatrudnienia')] jako [concept_workforce|l] w armii i marynarce wojennej członkom zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_disallow_military_work_second_rate_citizen_bool": {
+  "en": "Provisional Acceptance",
+  "pl": "Zakaż wykonywania pracy w [Concept('concept_military_building', 'budynkach wojskowych')] zbiorowościom z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_disallow_military_work_second_rate_citizen_bool_desc": {
+  "en": "Provisional Acceptance",
+  "pl": "Nie zezwalaj na podjęcie [Concept('concept_employment', 'zatrudnienia')] jako [concept_workforce|l] w armii i marynarce wojennej członkom zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_institution_cost_institution_home_affairs_mult": {
+  "en": "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_home_affairs').GetName]",
+  "pl": "[GetInstitutionType('institution_home_affairs').GetName] – koszt @bur![Nbsp][Concept('concept_bureaucracy', 'biurokratyczny')]"
+ },
+ "country_institution_cost_institution_home_affairs_mult_desc": {
+  "en": "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_home_affairs').GetName] [concept_institution]",
+  "pl": "Wzrost lub spadek kosztu @bur![Nbsp][Concept('concept_bureaucracy', 'biurokratycznego')] następującej [Concept('concept_institution', 'instytucji')]: [GetInstitutionType('institution_home_affairs').GetName]"
+ },
+ "country_institution_health_system_max_investment_add_desc": {
+  "en": "Ministry of Health",
+  "pl": "Premia lub kara wpływająca na maksymalny poziom inwestycji w konkretną [Concept('concept_institution', 'instytucję')] ($institution_health_system$)",
+  "base": "institution_health_system"
+ },
+ "country_institution_police_max_investment_add_desc": {
+  "en": "Ministry of Public Safety",
+  "pl": "Premia lub kara wpływająca na maksymalny poziom inwestycji w konkretną [Concept('concept_institution', 'instytucję')] ($institution_police$)",
+  "base": "institution_police"
+ },
+ "country_institution_schools_max_investment_add_desc": {
+  "en": "Ministry of Education",
+  "pl": "Premia lub kara wpływająca na maksymalny poziom inwestycji w konkretną [Concept('concept_institution', 'instytucję')] ($institution_schools$)",
+  "base": "institution_schools"
+ },
+ "country_loyalism_increases_cultural_erasure_mult": {
+  "en": "Latent Hostility",
+  "pl": "[Concept('concept_loyalist', '$concept_loyalism|q$')] zwiększa się wśród zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_loyalism_increases_second_rate_citizen_mult": {
+  "en": "Provisional Acceptance",
+  "pl": "[Concept('concept_loyalist', '$concept_loyalism|q$')] zwiększa się wśród zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_political_strength_cultural_erasure_mult": {
+  "en": "Latent Hostility",
+  "pl": "[concept_political_strength] w ramach następującego [Concept('concept_acceptance_status', 'statusu')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_political_strength_second_rate_citizen_mult": {
+  "en": "Provisional Acceptance",
+  "pl": "[concept_political_strength] w ramach następującego [Concept('concept_acceptance_status', 'statusu')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_qualification_growth_cultural_erasure_mult": {
+  "en": "Latent Hostility",
+  "pl": "Postępy [Concept('concept_pop_qualifications', 'kwalifikacji')] zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_qualification_growth_cultural_erasure_mult_desc": {
+  "en": "Latent Hostility",
+  "pl": "Premia lub kara wpływająca na postępy [Concept('concept_pop_qualifications', 'kwalifikacji')] zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_qualification_growth_second_rate_citizen_mult": {
+  "en": "Provisional Acceptance",
+  "pl": "Postępy [Concept('concept_pop_qualifications', 'kwalifikacji')] zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_qualification_growth_second_rate_citizen_mult_desc": {
+  "en": "Provisional Acceptance",
+  "pl": "Premia lub kara wpływająca na postępy [Concept('concept_pop_qualifications', 'kwalifikacji')] zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_radicalism_increases_cultural_erasure_mult": {
+  "en": "Latent Hostility",
+  "pl": "[Concept('concept_radical', '$concept_radicalism|q$')] zwiększa się wśród zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_radicalism_increases_second_rate_citizen_mult": {
+  "en": "Provisional Acceptance",
+  "pl": "[Concept('concept_radical', '$concept_radicalism|q$')] zwiększa się wśród zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_standard_of_living_cultural_erasure_add": {
+  "en": "Latent Hostility",
+  "pl": "[concept_sol] zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_standard_of_living_cultural_erasure_add_desc": {
+  "en": "Latent Hostility",
+  "pl": "Wyższy [concept_sol|l] dla zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_standard_of_living_second_rate_citizen_add": {
+  "en": "Provisional Acceptance",
+  "pl": "[concept_sol] zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_standard_of_living_second_rate_citizen_add_desc": {
+  "en": "Provisional Acceptance",
+  "pl": "Wyższy [concept_sol|l] dla zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_voting_power_cultural_erasure_mult": {
+  "en": "Latent Hostility",
+  "pl": "Udział [Concept('concept_political_strength', 'siły politycznej')] w głosowaniu zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_voting_power_cultural_erasure_mult_desc": {
+  "en": "Latent Hostility",
+  "pl": "Premia lub kara wpływająca na to, ile [Concept('concept_political_strength', 'siły politycznej')] mają głosujące [Concept('concept_pop', '$concept_pops|q$')|l] z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_voting_power_second_rate_citizen_mult": {
+  "en": "Provisional Acceptance",
+  "pl": "Udział [Concept('concept_political_strength', 'siły politycznej')] w głosowaniu zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_voting_power_second_rate_citizen_mult_desc": {
+  "en": "Provisional Acceptance",
+  "pl": "Premia lub kara wpływająca na to, ile [Concept('concept_political_strength', 'siły politycznej')] mają głosujące [Concept('concept_pop', '$concept_pops|q$')|l] z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_wage_cultural_erasure_mult": {
+  "en": "Latent Hostility",
+  "pl": "[concept_building_wage] zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "country_wage_cultural_erasure_mult_desc": {
+  "en": "Latent Hostility",
+  "pl": "Premia lub kara wpływająca na [concept_building_wage|l] społeczności z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość. Wpływa zarówno na ich bieżące, jak i docelowe [concept_building_wage|l].",
+  "base": "cultural_erasure"
+ },
+ "country_wage_second_rate_citizen_mult": {
+  "en": "Provisional Acceptance",
+  "pl": "[concept_building_wage] zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "country_wage_second_rate_citizen_mult_desc": {
+  "en": "Provisional Acceptance",
+  "pl": "Premia lub kara wpływająca na [concept_building_wage|l] społeczności z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja. Wpływa zarówno na ich bieżące, jak i docelowe [concept_building_wage|l].",
+  "base": "second_rate_citizen"
+ },
+ "cultural_erasure": {
+  "en": "Latent Hostility",
+  "pl": "Ukryta wrogość"
+ },
+ "fertilizer": {
+  "en": "Chemicals",
+  "pl": "Chemikalia"
+ },
+ "fine_art": {
+  "en": "Art and Entertainment",
+  "pl": "Sztuka i rozrywka"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "pl": "Udział [glossary_zaibatsu|l] w posiadaniu [Concept('concept_building_level', 'poziomów budynku')] wynosi co najmniej [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] wszystkich poziomów budynku państwa o nazwie [ROOT.GetCountry.GetName], licząc gospodarstwa rolne, kopalnie, przemysł, energetykę i prywatną infrastrukturę (obecnie: [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_25_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "pl": "Udział [glossary_zaibatsu|l] w posiadaniu [Concept('concept_building_level', 'poziomów budynku')] wynosi co najmniej [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] wszystkich poziomów budynku państwa o nazwie [ROOT.GetCountry.GetName], licząc gospodarstwa rolne, kopalnie, przemysł, energetykę i prywatną infrastrukturę (obecnie: [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_less_than_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are less than [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "pl": "Udział [glossary_zaibatsu|l] w posiadaniu [Concept('concept_building_level', 'poziomów budynku')] wynosi mniej niż [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] wszystkich poziomów budynku państwa o nazwie [ROOT.GetCountry.GetName], licząc gospodarstwa rolne, kopalnie, przemysł, energetykę i prywatną infrastrukturę (obecnie: [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "glass": {
+  "en": "Glass and Plastics",
+  "pl": "Szkło i tworzywa sztuczne"
+ },
+ "goods_coal_output_mult": {
+  "en": "Energy and Carbon Minerals",
+  "pl": "Produkcja towarów: $coal$",
+  "base": "coal"
+ },
+ "goods_coal_output_mult_desc": {
+  "en": "Energy and Carbon Minerals",
+  "pl": "Premia lub kara wpływająca na produkcję towarów: $coal$.",
+  "base": "coal"
+ },
+ "goods_fertilizer_output_mult": {
+  "en": "Chemicals",
+  "pl": "Produkcja towarów: $fertilizer$",
+  "base": "fertilizer"
+ },
+ "goods_fertilizer_output_mult_desc": {
+  "en": "Chemicals",
+  "pl": "Premia lub kara wpływająca na produkcję towarów: $fertilizer$.",
+  "base": "fertilizer"
+ },
+ "goods_glass_output_mult": {
+  "en": "Glass and Plastics",
+  "pl": "Produkcja towarów: $glass$",
+  "base": "glass"
+ },
+ "goods_glass_output_mult_desc": {
+  "en": "Glass and Plastics",
+  "pl": "Premia lub kara wpływająca na produkcję towarów: $glass$.",
+  "base": "glass"
+ },
+ "goods_input_coal_add": {
+  "en": "@coal! $coal$ input",
+  "pl": "@coal! $coal$ – wykorzystanie"
+ },
+ "goods_input_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ consumed by buildings",
+  "pl": "@coal! $coal$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_input_copper_add": {
+  "en": "@copper! $copper$ input",
+  "pl": "@copper! $copper$ – wykorzystanie"
+ },
+ "goods_input_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ consumed by buildings",
+  "pl": "@copper! $copper$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_input_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Input",
+  "pl": "@fertilizer! $fertilizer$ – wykorzystanie"
+ },
+ "goods_input_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ consumed by buildings",
+  "pl": "@fertilizer! $fertilizer$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_input_glass_add": {
+  "en": "@glass! $glass$ input",
+  "pl": "@glass! $glass$ – wykorzystanie"
+ },
+ "goods_input_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ consumed by buildings",
+  "pl": "@glass! $glass$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_input_iron_add": {
+  "en": "@iron! $iron$ input",
+  "pl": "@iron! $iron$ – wykorzystanie"
+ },
+ "goods_input_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ consumed by buildings",
+  "pl": "@iron! $iron$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_input_lead_add": {
+  "en": "@lead! $lead$ input",
+  "pl": "@lead! $lead$ – wykorzystanie"
+ },
+ "goods_input_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ consumed by buildings",
+  "pl": "@lead! $lead$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_input_opium_add": {
+  "en": "@opium! $opium$ input",
+  "pl": "@opium! $opium$ – wykorzystanie"
+ },
+ "goods_input_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ consumed by buildings",
+  "pl": "@opium! $opium$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_input_radios_add": {
+  "en": "@radios! $radios$ input",
+  "pl": "@radios! $radios$ – wykorzystanie"
+ },
+ "goods_input_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ consumed by buildings",
+  "pl": "@radios! $radios$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_input_radios_mult": {
+  "en": "@radios![Nbsp]$radios$ input",
+  "pl": "@radios![Nbsp]$radios$ – wykorzystanie"
+ },
+ "goods_input_radios_mult_desc": {
+  "en": "The amount of @radios![Nbsp]$radios$ consumed by buildings",
+  "pl": "@radios![Nbsp]$radios$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_input_sulfur_add": {
+  "en": "@sulfur! $sulfur$ input",
+  "pl": "@sulfur! $sulfur$ – wykorzystanie"
+ },
+ "goods_input_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ consumed by buildings",
+  "pl": "@sulfur! $sulfur$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_input_telephones_add": {
+  "en": "@telephones! $telephones$ input",
+  "pl": "@telephones! $telephones$ – wykorzystanie"
+ },
+ "goods_input_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ consumed by buildings",
+  "pl": "@telephones! $telephones$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_input_transportation_add": {
+  "en": "@transportation! $transportation$ input",
+  "pl": "@transportation! $transportation$ – wykorzystanie"
+ },
+ "goods_input_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ consumed by buildings",
+  "pl": "@transportation! $transportation$ – ilość wykorzystywana w budynkach"
+ },
+ "goods_iron_output_mult": {
+  "en": "Structural Metals",
+  "pl": "Produkcja towarów: $iron$",
+  "base": "iron"
+ },
+ "goods_iron_output_mult_desc": {
+  "en": "Structural Metals",
+  "pl": "Premia lub kara wpływająca na produkcję towarów: $iron$.",
+  "base": "iron"
+ },
+ "goods_opium_output_mult": {
+  "en": "Drugs",
+  "pl": "Produkcja towarów: $opium$",
+  "base": "opium"
+ },
+ "goods_opium_output_mult_desc": {
+  "en": "Drugs",
+  "pl": "Premia lub kara wpływająca na produkcję towarów: $opium$.",
+  "base": "opium"
+ },
+ "goods_output_coal_add": {
+  "en": "@coal! $coal$ output",
+  "pl": "@coal! $coal$ – produkcja"
+ },
+ "goods_output_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ produced by buildings",
+  "pl": "@coal! $coal$ – ilość produkowana w budynkach"
+ },
+ "goods_output_copper_add": {
+  "en": "@copper! $copper$ output",
+  "pl": "@copper! $copper$ – produkcja"
+ },
+ "goods_output_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ produced by buildings",
+  "pl": "@copper! $copper$ – ilość produkowana w budynkach"
+ },
+ "goods_output_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Output",
+  "pl": "@fertilizer! $fertilizer$ – produkcja"
+ },
+ "goods_output_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ produced by buildings",
+  "pl": "@fertilizer! $fertilizer$ – ilość produkowana w budynkach"
+ },
+ "goods_output_fertilizer_mult": {
+  "en": "Building @fertilizer! $fertilizer$ output",
+  "pl": "@fertilizer! $fertilizer$ – produkcja w budynkach"
+ },
+ "goods_output_fertilizer_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fertilizer! $fertilizer$ produced by buildings",
+  "pl": "@fertilizer! $fertilizer$ – premia lub kara wpływająca na ilość produkowaną w budynkach"
+ },
+ "goods_output_fine_art_add": {
+  "en": "@fine_art! $fine_art$ output",
+  "pl": "@fine_art! $fine_art$ – produkcja"
+ },
+ "goods_output_fine_art_add_desc": {
+  "en": "The amount of @fine_art! $fine_art$ produced by buildings",
+  "pl": "@fine_art! $fine_art$ – ilość produkowana w budynkach"
+ },
+ "goods_output_fine_art_mult": {
+  "en": "Building @fine_art! $fine_art$ output",
+  "pl": "@fine_art! $fine_art$ – produkcja w budynkach"
+ },
+ "goods_output_fine_art_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fine_art! $fine_art$ produced by buildings",
+  "pl": "@fine_art! $fine_art$ – premia lub kara wpływająca na ilość produkowaną w budynkach"
+ },
+ "goods_output_glass_add": {
+  "en": "@glass! $glass$ output",
+  "pl": "@glass! $glass$ – produkcja"
+ },
+ "goods_output_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ produced by buildings",
+  "pl": "@glass! $glass$ – ilość produkowana w budynkach"
+ },
+ "goods_output_iron_add": {
+  "en": "@iron! $iron$ output",
+  "pl": "@iron! $iron$ – produkcja"
+ },
+ "goods_output_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ produced by buildings",
+  "pl": "@iron! $iron$ – ilość produkowana w budynkach"
+ },
+ "goods_output_lead_add": {
+  "en": "@lead! $lead$ output",
+  "pl": "@lead! $lead$ – produkcja"
+ },
+ "goods_output_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ produced by buildings",
+  "pl": "@lead! $lead$ – ilość produkowana w budynkach"
+ },
+ "goods_output_opium_add": {
+  "en": "@opium! $opium$ output",
+  "pl": "@opium! $opium$ – produkcja"
+ },
+ "goods_output_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ produced by buildings",
+  "pl": "@opium! $opium$ – ilość produkowana w budynkach"
+ },
+ "goods_output_radios_add": {
+  "en": "@radios! $radios$ output",
+  "pl": "@radios! $radios$ – produkcja"
+ },
+ "goods_output_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ produced by buildings",
+  "pl": "@radios! $radios$ – ilość produkowana w budynkach"
+ },
+ "goods_output_radios_mult": {
+  "en": "Building @radios! $radios$ output",
+  "pl": "@radios! $radios$ – produkcja w budynkach"
+ },
+ "goods_output_radios_mult_desc": {
+  "en": "A bonus or penalty to the amount of @radios! $radios$ produced by buildings",
+  "pl": "@radios! $radios$ – premia lub kara wpływająca na ilość produkowaną w budynkach"
+ },
+ "goods_output_sulfur_add": {
+  "en": "@sulfur! $sulfur$ output",
+  "pl": "@sulfur! $sulfur$ – produkcja"
+ },
+ "goods_output_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ produced by buildings",
+  "pl": "@sulfur! $sulfur$ – ilość produkowana w budynkach"
+ },
+ "goods_output_telephones_add": {
+  "en": "@telephones! $telephones$ output",
+  "pl": "@telephones! $telephones$ – produkcja"
+ },
+ "goods_output_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ produced by buildings",
+  "pl": "@telephones! $telephones$ – ilość produkowana w budynkach"
+ },
+ "goods_output_transportation_add": {
+  "en": "@transportation! $transportation$ output",
+  "pl": "@transportation! $transportation$ – produkcja"
+ },
+ "goods_output_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ produced by buildings",
+  "pl": "@transportation! $transportation$ – ilość produkowana w budynkach"
+ },
+ "goods_sulfur_output_mult": {
+  "en": "Chemical and Industrial Minerals",
+  "pl": "Produkcja towarów: $sulfur$",
+  "base": "sulfur"
+ },
+ "goods_sulfur_output_mult_desc": {
+  "en": "Chemical and Industrial Minerals",
+  "pl": "Premia lub kara wpływająca na produkcję towarów: $sulfur$.",
+  "base": "sulfur"
+ },
+ "goods_telephones_output_mult": {
+  "en": "Wired Telecommunication Gear",
+  "pl": "Produkcja towarów: $telephones$",
+  "base": "telephones"
+ },
+ "goods_telephones_output_mult_desc": {
+  "en": "Wired Telecommunication Gear",
+  "pl": "Premia lub kara wpływająca na produkcję towarów: $telephones$.",
+  "base": "telephones"
+ },
+ "harvest_condition_important_notification_group": {
+  "en": "Local Conditions",
+  "pl": "Główne warunki lokalne",
+  "base": "concept_harvest_conditions"
+ },
+ "institution_health_system": {
+  "en": "Ministry of Health",
+  "pl": "Ministerstwo Zdrowia"
+ },
+ "institution_police": {
+  "en": "Ministry of Public Safety",
+  "pl": "Ministerstwo Bezpieczeństwa Publicznego"
+ },
+ "institution_police_desc": {
+  "en": "The public agencies that police the country or, under [GetLawType('law_private_policing').GetName], license the private firms that do and back them up.",
+  "pl": "Instytucje publiczne, które pilnują porządku w kraju lub – gdy obowiązuje prawo [GetLawType('law_private_policing').GetName] – udzielają licencji zajmującym się tym prywatnym firmom i je wspierają."
+ },
+ "institution_schools": {
+  "en": "Ministry of Education",
+  "pl": "Ministerstwo Edukacji"
+ },
+ "iron": {
+  "en": "Structural Metals",
+  "pl": "Metale konstrukcyjne"
+ },
+ "je_krakatoa_reason": {
+  "en": "Local Condition",
+  "pl": "Następstwa wybuchu wulkanu w regionie administracyjnym o nazwie [GetStateRegion('STATE_WEST_JAVA').GetName] wciąż wpływają na globalny klimat, zwiększając częstotliwość i dotkliwość [Concept('concept_harvest_condition', 'warunków lokalnych')] takich jak [GetHarvestConditionType('frost').GetName|l], [GetHarvestConditionType('hailstorm').GetName|l], [GetHarvestConditionType('disease_outbreak').GetName|l] i [GetHarvestConditionType('torrential_rains').GetName|l]. Sytuacja nie ulegnie zmianie, dopóki poziomy temperatury nie powrócą do normy.\\n$TSUNAMI_LIST_HEADER$$TSUNAMI_LIST_CONTENT$\\n$TSUNAMI_LIST_AFTER$",
+  "base": "concept_harvest_condition"
+ },
+ "law_corporatized_unions": {
+  "en": "State-Controlled Unions",
+  "pl": "Związki zawodowe kontrolowane przez państwo"
+ },
+ "law_cultural_exclusion": {
+  "en": "Assimilatory Citizenship",
+  "pl": "Obywatelstwo asymilacyjne"
+ },
+ "law_cultural_exclusion_desc": {
+  "en": "The state is open to all who are willing to merge into the national identity. Naturalization is a process of cultural adoption, requiring the abandonment of outside traditions.",
+  "pl": "Państwo jest otwarte dla wszystkich, którzy chcą wtopić się w tożsamość narodową. Naturalizacja jest procesem przyjmowania kultury i wymaga porzucenia obcych tradycji."
+ },
+ "law_dedicated_police_desc": {
+  "en": "A national police force of career officers with standardized training and a professional chain of command, paid from the national budget and answerable to the government.",
+  "pl": "Państwowa policja złożona z zawodowych funkcjonariuszy, szkolona w ustandaryzowany sposób i podlegająca profesjonalnemu dowództwu, opłacana z budżetu państwa i odpowiadająca przed rządem."
+ },
+ "law_ethnostate": {
+  "en": "Ancestral Citizenship",
+  "pl": "Obywatelstwo z pochodzenia"
+ },
+ "law_ethnostate_desc": {
+  "en": "Citizenship is an immutable trait derived from the 'Right of Blood.' Only those of the core ancestral lineage are recognized as legal members of the nation.",
+  "pl": "Obywatelstwo jest niezmienną cechą wynikającą z „prawa krwi”. Za prawowitych członków narodu uznaje się wyłącznie osoby wywodzące się z rdzennej linii przodków."
+ },
+ "law_factory_councils_desc": {
+  "en": "Workers have been radicalized by revolutionary conditions, seizing control of their workplaces and supplanting previous management structures. The councils they elect now run the works.",
+  "pl": "Rewolucyjna atmosfera doprowadziła do radykalizacji pracowników, którzy przejęli kontrolę nad zakładami pracy i zastąpili obowiązujące dotąd struktury zarządzania nowymi. Zakładami kierują teraz wybierane przez nich rady."
+ },
+ "law_local_police_desc": {
+  "en": "Towns and counties raise their own constables and watchmen, paid from local rates and overseen by magistrates and local notables. The force is public, but local elites decide what it does.",
+  "pl": "Miasta i hrabstwa powołują własnych konstabli i strażników, opłacanych z lokalnych podatków i nadzorowanych przez sędziów oraz miejscowych notabli. Siły te są publiczne, ale o ich działaniach decydują lokalne elity."
+ },
+ "law_militarized_police_desc": {
+  "en": "A national police organized along military lines, with military ranks, equipment and training. It answers to the government as an instrument of its will, which it carries out more effectively and more violently.",
+  "pl": "Państwowa policja zorganizowana na wzór wojska, z wojskowymi stopniami, sprzętem i szkoleniem. Podlega rządowi jako narzędzie jego woli, którą realizuje skuteczniej i brutalniej."
+ },
+ "law_multicultural": {
+  "en": "Universal Citizenship",
+  "pl": "Obywatelstwo powszechne"
+ },
+ "law_multicultural_desc": {
+  "en": "Citizenship is a matter of residency and the 'Right of Soil.' Every resident born within the borders is a full member of the nation, regardless of heritage or creed.",
+  "pl": "Obywatelstwo zależy od miejsca zamieszkania i „prawa ziemi”. Każdy mieszkaniec urodzony w granicach państwa jest pełnoprawnym członkiem narodu bez względu na dziedzictwo i wyznanie."
+ },
+ "law_national_supremacy": {
+  "en": "Cultural Citizenship",
+  "pl": "Obywatelstwo kulturowe"
+ },
+ "law_national_supremacy_desc": {
+  "en": "Membership in the nation is determined by adherence to its primary spirit. Citizenship is reserved for those who share the language, traditions, and heritage of the dominant culture.",
+  "pl": "O przynależności do narodu decyduje wierność jego duchowi. Obywatelstwo jest zastrzeżone dla osób, które dzielą język, tradycje i dziedzictwo dominującej kultury."
+ },
+ "law_no_police_desc": {
+  "en": "No structured police force exists. Communities, landlords and, in the last resort, the army keep what order there is.",
+  "pl": "Nie istnieją żadne zorganizowane siły policyjne. O porządek, na ile to możliwe, dbają społeczności, właściciele ziemscy, a w ostateczności wojsko."
+ },
+ "law_racial_segregation": {
+  "en": "Racialized Citizenship",
+  "pl": "Obywatelstwo rasowe"
+ },
+ "law_racial_segregation_desc": {
+  "en": "Citizenship is stratified based on perceived racial or ancestral proximity. Preference is given to specific lineages regardless of their cultural or linguistic adoption.",
+  "pl": "Obywatelstwo jest zhierarchizowane na podstawie domniemanej bliskości rasowej lub rodowej. Określone linie pochodzenia są uprzywilejowane bez względu na to, czy przyjęły kulturę lub język."
+ },
+ "law_right_to_associate_desc": {
+  "en": "No special restrictions are placed upon the formation and activity of labor associations. An agreement they win binds only the firms that sign it.",
+  "pl": "Nie ma żadnych ograniczeń w zakresie tworzenia i aktywności organizacji pracowniczych. Wywalczone przez nie porozumienie wiąże tylko te firmy, które je podpiszą."
+ },
+ "law_subjecthood": {
+  "en": "Sovereign Subjecthood",
+  "pl": "Poddaństwo wobec suwerena"
+ },
+ "law_subjecthood_desc": {
+  "en": "The state defines its people foremostly as subjects of a sovereign. Legal identity is tied to local tradition and community loyalty rather than a centralized national status.",
+  "pl": "Państwo postrzega swoich mieszkańców przede wszystkim jako poddanych suwerena. Tożsamość prawna wiąże się z miejscową tradycją i lojalnością wobec społeczności, a nie ze scentralizowanym statusem narodowym."
+ },
+ "lawgroup_policing_desc": {
+  "en": "Who provides ordinary law enforcement, who pays for it, and to whom it answers.",
+  "pl": "Kto na co dzień egzekwuje prawo, kto za to płaci i przed kim odpowiada."
+ },
+ "lead": {
+  "en": "Base Metals",
+  "pl": "Metale nieszlachetne"
+ },
+ "movement_royalist_absolutist": {
+  "en": "$movement_royalist_absolutist_short$ Movement",
+  "pl": "Ruch absolutystyczny"
+ },
+ "movement_royalist_absolutist_name": {
+  "en": "[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] Movement",
+  "pl": "[COUNTRY.GetCustom('absolutist_or_tsarist_movement')]"
+ },
+ "movement_royalist_constitutional": {
+  "en": "$movement_royalist_constitutional_short$ Movement",
+  "pl": "Ruch rojalistyczny"
+ },
+ "movement_royalist_constitutional_name": {
+  "en": "[COUNTRY.GetCustom('royalist_or_tsarist_movement')] Movement",
+  "pl": "[COUNTRY.GetCustom('royalist_or_tsarist_movement')]"
+ },
+ "no_veterancy": {
+  "en": "Recruit",
+  "pl": "Rekruci"
+ },
+ "opium": {
+  "en": "Drugs",
+  "pl": "Narkotyki"
+ },
+ "pm_artificial_fertilizers": {
+  "en": "Basic Chemical Production",
+  "pl": "Podstawowa produkcja chemiczna"
+ },
+ "pm_film_art": {
+  "en": "Moving Pictures",
+  "pl": "Ruchome obrazy"
+ },
+ "pm_improved_fertilizer": {
+  "en": "Refined Chemical Processes",
+  "pl": "Udoskonalone procesy chemiczne"
+ },
+ "pm_nitrogen_fixation": {
+  "en": "Synthetic Nitrogen Production",
+  "pl": "Produkcja syntetycznego azotu"
+ },
+ "pm_no_maintenance": {
+  "en": "No Maintenance",
+  "pl": "Brak utrzymania"
+ },
+ "pm_photographic_art": {
+  "en": "Photography",
+  "pl": "Fotografia"
+ },
+ "pmg_fencing": {
+  "en": "Herd Management",
+  "pl": "Zarządzanie stadem"
+ },
+ "pmg_fertilizer_production": {
+  "en": "Chemicals Production",
+  "pl": "Produkcja chemikaliów"
+ },
+ "pmg_passenger_trains": {
+  "en": "Rolling Stock",
+  "pl": "Tabor kolejowy"
+ },
+ "prestige_good_brunn_type_engines": {
+  "en": "High-Performance Engines",
+  "pl": "Silniki o wysokiej wydajności"
+ },
+ "prestige_good_generic_fertilizer": {
+  "en": "Specialty Reagents",
+  "pl": "Odczynniki specjalistyczne"
+ },
+ "prestige_good_generic_opium": {
+  "en": "Potent Formulations",
+  "pl": "Silne preparaty"
+ },
+ "prestige_good_radiola_radios": {
+  "en": "Precision Wireless Gear",
+  "pl": "Precyzyjny sprzęt bezprzewodowy"
+ },
+ "principle_advanced_research_1_desc": {
+  "en": "The bloc cultivates a class of engineers and scientific thinkers, drawing the intelligentsia toward member states.",
+  "pl": "Blok kształci klasę inżynierów i myślicieli naukowych, przyciągając inteligencję do państw członkowskich."
+ },
+ "principle_advanced_research_2_desc": {
+  "en": "Research output picks up: innovation capacity grows and engineers gain political weight.",
+  "pl": "Badania nabierają tempa: rośnie zdolność innowacyjna, a inżynierowie zyskują znaczenie polityczne."
+ },
+ "principle_advanced_research_3_desc": {
+  "en": "Directed research accelerates across all tech trees, with professionals gaining visible political influence.",
+  "pl": "Ukierunkowane badania przyspieszają we wszystkich drzewach technologii, a specjaliści zyskują widoczne wpływy polityczne."
+ },
+ "radios": {
+  "en": "Wireless Telecommunication Gear",
+  "pl": "Sprzęt telekomunikacji bezprzewodowej"
+ },
+ "revive_olympic_games_decision_desc": {
+  "en": "Revive the ancient Olympic Games for a new era.\\n\\nWhen the Cultural Hegemony game rule is on, we also host the first modern Games two years later at no cost. If the Games are already being held, we host the next ones that no country has won yet.",
+  "pl": "Wznów starożytne igrzyska olimpijskie w nowej epoce.\\n\\nGdy zasada gry Cultural Hegemony jest włączona, dwa lata później zorganizujemy też bezpłatnie pierwsze nowożytne igrzyska. Jeśli igrzyska już się odbywają, zorganizujemy najbliższe, których nie zdobyło jeszcze żadne państwo."
+ },
+ "rus_warlord_komi_peasant_republic": {
+  "en": "Komi Peasant Republic",
+  "pl": "Komijska Republika Chłopska"
+ },
+ "rus_warlord_orenburg_peasant_republic": {
+  "en": "Orenburg Peasant Republic",
+  "pl": "Orenburska Republika Chłopska"
+ },
+ "second_rate_citizen": {
+  "en": "Provisional Acceptance",
+  "pl": "Warunkowa akceptacja"
+ },
+ "setting_free_construction_scaled_player_exemption": {
+  "en": "No Effect",
+  "pl": "Brak efektu"
+ },
+ "setting_free_construction_scaled_player_exemption_desc": {
+  "en": "Does nothing in Timeline Extended, which removes the base [concept_construction] this rule scales. Base construction comes from the $rule_free_market_construction_rule$ rule instead: a flat 10 a week with it disabled. With it enabled, construction is bought on the market.",
+  "pl": "Nie ma żadnego efektu w Timeline Extended, które usuwa skalowaną przez tę zasadę bazową zdolność [Concept('concept_construction', 'budowlaną')]. Zamiast tego bazowa budowa wynika z zasady „$rule_free_market_construction_rule$”: gdy jest wyłączona, wynosi stale 10 tygodniowo. Gdy jest włączona, budowę kupuje się na rynku."
+ },
+ "state_academics_dependent_wage_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek wartości dochodu osób niesamodzielnych wśród @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "state_academics_investment_pool_efficiency_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek wielkości udziału zysków zainwestowanych przez @academics![Nbsp]specjalistów w [Concept('concept_investment_pool', 'puli inwestycyjnej')]",
+  "base": "academics_no_icon"
+ },
+ "state_academics_mortality_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek [Concept('concept_pop_growth', 'wskaźnika umieralności')] wśród @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "state_building_construction_sector_max_level_add": {
+  "en": "[concept_urban_engineering]",
+  "pl": "[Concept('concept_urban_engineering', 'Inżynieria miejska')]"
+ },
+ "state_building_construction_sector_max_level_add_desc": {
+  "en": "Each point lets a [concept_state] house #v 1,000#! more people before [concept_migration_crowding] cuts its [concept_migration_pull], however little [concept_arable_land] it has. The state's $state_migration_crowding_density_mult$ multiplies these people as it does its land.",
+  "pl": "Każdy punkt pozwala [Concept('concept_state', 'obszarowi administracyjnemu')] pomieścić o #v 1000#! osób więcej, zanim [Concept('concept_migration_crowding', 'przeludnienie migracyjne')] obniży jego [Concept('concept_migration_pull', 'atrakcyjność migracyjną')], bez względu na to, jak mało ma [Concept('concept_arable_land', 'gruntów ornych')]. Modyfikator „$state_migration_crowding_density_mult$” obszaru mnoży liczbę tych osób tak samo jak jego grunty."
+ },
+ "state_harvest_condition_disease_outbreak_duration_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('disease_outbreak').GetName] – czas trwania [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_disease_outbreak_impact_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('disease_outbreak').GetName] – oddziaływanie [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_drought_duration_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('drought').GetName] – czas trwania [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_drought_impact_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('drought').GetName] – oddziaływanie [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_earthquake_duration_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('earthquake').GetName] – czas trwania [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_earthquake_impact_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('earthquake').GetName] – oddziaływanie [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_extreme_winds_duration_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('extreme_winds').GetName] – czas trwania [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_extreme_winds_impact_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('extreme_winds').GetName] – oddziaływanie [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_flood_duration_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('flood').GetName] – czas trwania [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_flood_impact_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('flood').GetName] – oddziaływanie [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_heatwave_duration_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('heatwave').GetName] – czas trwania [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_heatwave_impact_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('heatwave').GetName] – oddziaływanie [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_tsunami_duration_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('tsunami').GetName] – czas trwania [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_tsunami_impact_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('tsunami').GetName] – oddziaływanie [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_wildfire_duration_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('wildfire').GetName] – czas trwania [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_harvest_condition_wildfire_impact_mult": {
+  "en": "Local Condition",
+  "pl": "[GetHarvestConditionType('wildfire').GetName] – oddziaływanie [Concept('concept_harvest_condition', 'warunku lokalnego')]",
+  "base": "concept_harvest_condition"
+ },
+ "state_loyalism_increases_cultural_erasure_mult": {
+  "en": "Latent Hostility",
+  "pl": "[Concept('concept_loyalist', '$concept_loyalism|q$')] zwiększa się wśród zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "state_loyalism_increases_second_rate_citizen_mult": {
+  "en": "Provisional Acceptance",
+  "pl": "[Concept('concept_loyalist', '$concept_loyalism|q$')] zwiększa się wśród zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "state_pop_support_movement_royalist_absolutist_add": {
+  "en": "$movement_royalist_absolutist_short$ Movement",
+  "pl": "Atrakcyjność ruchu absolutystycznego w oczach członków zbiorowości",
+  "base": "movement_royalist_absolutist"
+ },
+ "state_pop_support_movement_royalist_constitutional_add": {
+  "en": "$movement_royalist_constitutional_short$ Movement",
+  "pl": "Atrakcyjność ruchu rojalistycznego w oczach członków zbiorowości",
+  "base": "movement_royalist_constitutional"
+ },
+ "state_radicalism_increases_cultural_erasure_mult": {
+  "en": "Latent Hostility",
+  "pl": "[Concept('concept_radical', '$concept_radicalism|q$')] zwiększa się wśród zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_2! ukryta wrogość",
+  "base": "cultural_erasure"
+ },
+ "state_radicalism_increases_second_rate_citizen_mult": {
+  "en": "Provisional Acceptance",
+  "pl": "[Concept('concept_radical', '$concept_radicalism|q$')] zwiększa się wśród zbiorowości z następującym [Concept('concept_acceptance_status', 'statusem')]: @acceptance_status_4! warunkowa akceptacja",
+  "base": "second_rate_citizen"
+ },
+ "stockpile_navy_requirement_coal_add": {
+  "en": "Navy @coal! $coal$ Consumption",
+  "pl": "@coal! $coal$ – wykorzystanie przez marynarkę wojenną"
+ },
+ "stockpile_navy_requirement_coal_add_desc": {
+  "en": "Increases how much @coal! $coal$ the navy consumes",
+  "pl": "@coal! $coal$ – zwiększa ilość wykorzystywaną przez marynarkę wojenną"
+ },
+ "sulfur": {
+  "en": "Chemical and Industrial Minerals",
+  "pl": "Minerały chemiczne i przemysłowe"
+ },
+ "telephones": {
+  "en": "Wired Telecommunication Gear",
+  "pl": "Sprzęt telekomunikacji przewodowej"
+ },
+ "veterancy0": {
+  "en": "Green",
+  "pl": "Żółtodzioby"
+ },
+ "veterancy1": {
+  "en": "Regular",
+  "pl": "Żołnierze zawodowi"
+ },
+ "veterancy2": {
+  "en": "Disciplined",
+  "pl": "Zdyscyplinowani"
+ },
+ "veterancy3": {
+  "en": "Hardened",
+  "pl": "Zahartowani"
+ },
+ "veterancy4": {
+  "en": "Seasoned",
+  "pl": "Zaprawieni w boju"
+ },
+ "war_goal_treaty_article_type_name": {
+  "en": "Treaty Enforcement",
+  "pl": "Egzekwowanie traktatu"
+ }
+}

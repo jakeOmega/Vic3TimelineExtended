@@ -156,6 +156,10 @@ MAPS = [
     dict(key="rebellions", sel=117, gate="te_reb_on = yes"),
     dict(key="garrisons", sel=118, gate="te_gar_on = yes"),
     dict(key="organizations", sel=119, gate="te_io_on = yes", ready="te_jmap_io_ready = 1"),
+    # Elections (2026-12-29, the owner's ask): the viewer's states by their leading party, a forecast in a campaign and the
+    # last result after it; and every country by its strongest party. No gate: a map of a country without a vote says so
+    dict(key="elections", sel=120),
+    dict(key="leading_parties", sel=121),
 ]
 # The class maps (#1975): two per pop type, its people and its share of the people, from journal_map_classes.py. The
 # Count/Share switch (te_jmap_class_mode) shows one of a class's two buttons, so `mode` joins the pick's is_shown.
@@ -216,12 +220,14 @@ GROUPS = [
                ["power_grids", "grid_flows"]]),
     dict(key="politics", name="Politics",
          note="turmoil, the loyalists against the radicals, and the people short of full acceptance; the "
+              "viewer's elections by state and each country's strongest party; the "
               "newcomers' cultural distance, the organizations' locals, the stage each has reached, the criminal networks' rackets, political violence and one international organization; then the "
               "political models the world "
               "follows, one organization, the United Nations and the colonial empires, each while its system's rule is on; and each "
               "country's Regional Blocs, what they put on their states and how far each state stands from its "
               "country, while Private Actors runs",
          rows=[["turmoil", "radicals_loyalists", "discrimination"],
+               ["elections", "leading_parties"],
                ["cultural_distance", "org_locals", "local_stages"],
                ["illicit_activity", "political_violence", "organizations"],
                ["political_models", "united_nations", "colonies"],
