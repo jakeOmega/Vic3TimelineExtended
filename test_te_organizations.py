@@ -947,6 +947,20 @@ class FoundingTest(unittest.TestCase):
         self.assertRegex(block(text, "te_io_org_month"), r"te_io_stance < 0")
 
 
+class KnownNamesTest(unittest.TestCase):
+    """A real organization's name goes to a group like it (a 1946 game had Poland found the European Economic Community)."""
+
+    def test_each_is_checked_once_the_willing_are_known(self):
+        draft = block(EFFECTS, "te_io_draft")
+        self.assertGreater(draft.index("te_io_name_check = yes"), draft.index("name = te_io_wn add = 1"))
+        earned = block(TRIGGERS, "te_io_name_earned")
+        codes = re.findall(r"var:te_io_nm = (\d+)", earned)
+        self.assertEqual([LOC[f"te_io_nm_{c}"] for c in codes],
+                         ["European Defense Community", "European Economic Community", "Pan-American Union",
+                          "Pan-African Congress", "Arab League", "Non-Aligned Movement"])
+        self.assertIn("var:te_io_n >= 5", earned)
+
+
 class LeastLikedMemberTest(unittest.TestCase):
     """A country joins a common defense only if it would defend the member it likes least (the owner, 2026-12-29: two
     defense organizations of 55 and 53 members)."""

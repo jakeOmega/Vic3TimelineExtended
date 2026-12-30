@@ -777,6 +777,7 @@ te_io_draft = {
 				}
 			}
 		}
+		scope:te_io_o = { te_io_name_check = yes }
 	}
 }
 
@@ -972,6 +973,28 @@ te_io_name_pick = {
 			}
 		}
 		te_io_name_build = yes
+	}
+}
+# A name the world knows goes only to a group like the real one (te_io_name_earned): Poland and
+# two neighbors are no European Economic Community. Others get the founder's name, or an AI's own
+# mix. Asked once the willing are known. Scope: organization, a draft.
+te_io_name_check = {
+	if = {
+		limit = { te_io_name_earned = no }
+		set_variable = {
+			name = te_io_nm
+			value = {
+				value = var:te_io_k
+				multiply = 100
+				add = 10
+			}
+		}
+		if = {
+			limit = {
+				scope:te_io_fo = { is_player = no }
+			}
+			te_io_name_build = yes
+		}
 	}
 }
 # The parts a name can be built from, as they fit what it is for, and its emblem: a

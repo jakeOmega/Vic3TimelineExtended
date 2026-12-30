@@ -213,13 +213,11 @@ te_aw_ai_is_broke = {
 	}
 }
 
-# Scope: country. The engine may take down an AI country's Air Bases to save money: it is broke,
-# or has two or more past what it wants, so that none is dropped and ordered again in turn.
+# Scope: country. The engine may take down an AI country's Air Bases to save money while it has
+# two or more past what it wants, so that none is dropped and ordered again in turn. A country
+# in severe trouble closes its own, a few at a time (te_aw_ai_close_bases).
 te_aw_ai_may_shed_base = {
-	OR = {
-		te_aw_ai_is_broke = yes
-		te_aw_ai_bases_wanted <= -2
-	}
+	te_aw_ai_bases_wanted <= -2
 }
 
 # Scope: country. An AI country that can pay for one more base without going broke or giving
