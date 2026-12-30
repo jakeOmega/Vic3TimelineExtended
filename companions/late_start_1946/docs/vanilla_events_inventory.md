@@ -243,7 +243,7 @@ Four entries open only through an event on the disable list: `je_conference_of_l
 | `je_technocracy` | keep | `technocracy` 4 |
 | `je_ukraine_cultural_renaissance` | closed | `cultural_renaissances_events` 1, 2, 3, 4, 5 |
 | `je_urbanization_events_1` | keep | `urbanization_events` 1 |
-| `je_urbanization_events_2` | keep | `urbanization_events` 2, 4, 5, 6 |
+| `je_urbanization_events_2` | closed | `urbanization_events` 2, 4, 5, 6 |
 | `je_vernacular_policy` | keep | `vernacular_events` 1, 2, 3 |
 | `je_war_nursing` | keep | `nursing_events` 1, 2, 3, 4 |
 | `slave_owner_paranoia` | keep | `slave_owner_paranoia_events` 1, 2, 3 |
