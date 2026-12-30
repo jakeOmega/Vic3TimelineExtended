@@ -191,7 +191,8 @@ SECTIONS = {
     "international": (
         # A country's seats in international organizations (te_io_apply)
         "te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_inf", "te_io_mod_charter", "te_io_mod_xdef",
-        "te_io_mod_xtrd", "te_io_mod_xcon", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace",
+        "te_io_mod_xtrd", "te_io_mod_xcon", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace", "te_io_mod_std",
+        "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_xfth",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
         # regime, membership's benefits, mandates, development grants and observers are declared on the
         # UN's entry since #1404, and the UN's absence and NPT disarmament are added to it:
@@ -734,11 +735,13 @@ NOT_A_ROW = {
     "unit_experience_gain_mult": "Common Defense's own line, and the Organizations window",
     "country_diplomatic_play_maneuvers_add": "Common Defense's own line, and the Organizations window",
     "state_trade_advantage_mult": "Common Trade's own line, and the Organizations window",
-    "state_trade_capacity_mult": "Common Trade's own line, and the Organizations window",
+    "state_trade_capacity_mult": "Common Trade's and Common Standards' own lines, and the Organizations window",
+    "state_infrastructure_mult": "Common Standards' own line, and the Organizations window",
     "state_tariff_import_add": "Tariffs Forgone on Imports' own line, and the Organizations window",
     "state_tariff_export_add": "Tariffs Forgone on Exports' own line, and the Organizations window",
     "country_infamy_generation_mult": "Pledged to Peace's own line, and the Organizations window",
     "country_improve_relations_speed_mult": "Standing Consultation's own line, and the Organizations window",
+    "country_war_support_battles_decrease_mult": "Condemned by the Church's own line, and the Organizations window",
     # What a luminary's field gives (te_lum_field_*)
     "building_aerospace_industry_throughput_add": _LUM_FIELD,
     "building_chemical_plant_throughput_add": _LUM_FIELD,

@@ -80,3 +80,11 @@ te_io_msg_embargo = {
 	notification_type = feed
 	color = bad
 }
+
+# Our concordat with Rome ended with the law it promised.
+te_io_msg_concordat = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}

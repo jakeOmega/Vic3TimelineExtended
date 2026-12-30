@@ -11,7 +11,8 @@ An event that parses can still never fire, draw a magenta blob, show raw keys, o
 1. **Read the system's doc** in `docs/systems/mod_systems/` (index: `docs/systems/mod_systems.md`) and the namespace's existing events, so the new one uses the system's variables, helpers and vocabulary.
 2. **Read `docs/guides/event_creation_guide.md`**: the boilerplate, § "Event Design Guidelines" (option tradeoffs, agency, AI weights) and § "Making an Event Open at Once".
 3. **Look up what you have not used before:** `python3 scripts/lessons.py <effect or trigger name>`. `.claude/rules/script.md` holds the engine gotchas and loads when you open a file under `events/`.
-4. **Pick the ids:** `python3 scripts/generators/gen_event.py next-id <namespace> --count N`.
+4. **List every country the event changes, not only the one that chooses.** Each gets its own event if the change is major, or a `post_notification` if it is small: the guide, § "Tell Every Country the Event Affects". Count those events in the next step.
+5. **Pick the ids:** `python3 scripts/generators/gen_event.py next-id <namespace> --count N`.
 
 ## The pieces, in order
 

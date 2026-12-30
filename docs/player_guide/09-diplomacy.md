@@ -758,6 +758,7 @@ want in.
 | Defense | Multilateral Alliances | 100 influence, and 5 for each member past the third | Units that train and gain experience faster, and more maneuvers. When a member is the target of a diplomatic play, the others are asked to stand with it |
 | Trade | International Exchange Standards | 75 influence, and 25 for each 100% of strength past the first | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
 | Consultation | Multilateral Alliances | 50 influence, and 1 for every 2 members past the tenth, up to 75 | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
+| Standards | Railways | No influence, but bureaucracy while you change over | Infrastructure and trade capacity, growing with the standards adopted and the members' share of the world's GDP |
 
 A major power pays twice the influence and a great power four times. You can
 belong to several organizations for the same purpose, if their rules allow it.
@@ -884,6 +885,20 @@ organization, sign a treaty with Support for Entry with its members first:
 their votes are then yours when the motion opens. Where only the founder
 invites, the founder's promise is enough to join.
 
+### Standards of a union
+
+The members of a standards union can keep one railway gauge, telegraph code,
+prime meridian, broadcasting standard and set of network protocols. Each is
+some member's own: once you have the technology for one, press Propose Ours on
+the organization's page. The others weigh their relations with you and the size
+of your economy, and a member with a standard to offer and an economy near
+yours is harder to win over.
+
+If yours is adopted you have 5% more prestige for ten years. Every other member
+has 5% less bureaucracy for two years while it changes over. An adopted
+standard stays, and a country that joins later changes over to all of them at
+once.
+
 ### Acting against or embargoing a country
 
 Acting against a country is what a group can do that you can't do alone. The
@@ -931,6 +946,36 @@ loses its seat before the others are called, and so does one that goes to war on
 the attacker's side. An organization with one member left ends. AI
 countries found, join, vote and leave by the same rules, and great powers found
 the most.
+
+### The Catholic Church
+
+The Catholic Church is an organization of its own kind, there from the start of
+the game. Every country whose state religion is Catholic sits in it, and its
+vote weighs as much as the Catholics who live there. It costs no influence, and
+nobody applies, leaves or is expelled.
+
+What matters is your Standing with Rome, from 0 to 100, on the Church's page. A
+country of another faith has one too if a tenth of its people are Catholic.
+Above 50 it gives a Catholic country legitimacy and Devout approval, below 50
+it takes them away, up to 5 and 3 at the ends. It also calms Catholic and
+monarchist movements, or stirs them up. Standing moves by a point a month:
+
+| Raises it | Lowers it |
+|---|---|
+| State Religion and Religious Schools, 10 each, in a Catholic country | Total Separation 15; State Atheism 40; another faith's State Religion 10 |
+| Being the pope's own country, a Catholic theocracy that holds Lazio, 20 | Holding Lazio without being the pope's country or having a concordat, 20 |
+| Good relations with that country, up to 10 | Poor relations with it, up to 10 |
+| Supporting the missions, for 0.1% of GDP a year, 10 | Attacking a Catholic country, 15, fading over five years |
+| A concordat, 10, and never below 50 | Being condemned by the Church, 20 |
+
+A concordat takes 50 authority and your promise to keep State Religion or
+Religious Schools. It also settles Rome if you took it, so a united Italy will
+want one. Ending it within ten years costs 15 Standing, and giving up both laws
+20.
+
+The members can condemn a country that attacked a Catholic one in the last two
+years, even one of their own. For five years it has less prestige, and lost
+battles cost it 20% more war support.
 
 ## Formable countries
 
