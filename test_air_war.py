@@ -167,6 +167,20 @@ class AirBaseTests(unittest.TestCase):
         self.assertGreater(limit, max(map(float, ordering)))
         self.assertIn("has_variable = te_aw_closed", _block(triggers, "te_aw_ai_can_afford_base"))
 
+    def test_the_engine_leaves_the_ai_its_bases(self):
+        """It took down more than half of Turkey's in three months to save money (test game, 2026-12-30)."""
+        building = _read("common/buildings/05_zz_te_air_base.txt")
+        gate = building[building.index("can_downsize = {"):building.index("ai_value = {")]
+        self.assertIn("owner = { is_player = yes }", gate)
+        self.assertIn("owner = { te_aw_ai_may_shed_base = yes }", gate)
+        shed = _block(_read("common/scripted_triggers/te_air_war_triggers.txt"), "te_aw_ai_may_shed_base")
+        self.assertIn("te_aw_ai_is_broke = yes", shed)
+        self.assertIn("te_aw_ai_bases_wanted <= -2", shed)
+
+    def test_a_base_reads_its_bill_from_the_country(self):
+        """A building holds no variables, and the engine reads the multiplier again in its scope (2026-12-30)."""
+        self.assertIn("multiplier = root.var:te_aw_m_$BILL$", _block(EFFECTS, "te_aw_buy"))
+
     def test_ai_countries_order_only_what_they_can_afford(self):
         """Neither bankrupt nor without growth (owner, 2026-12-29)."""
         triggers = _read("common/scripted_triggers/te_air_war_triggers.txt")
