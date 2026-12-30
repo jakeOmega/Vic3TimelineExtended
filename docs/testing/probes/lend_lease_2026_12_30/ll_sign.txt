@@ -1,0 +1,121 @@
+# One small order for each side of a war, then one far over what the client market can take.
+if = {
+	limit = {
+		can_create_treaty = {
+			first_country = root
+			second_country = c:MEX
+			is_draft = no
+			articles_to_create = {
+				{
+					article = goods_transfer
+					source_country = root
+					target_country = c:MEX
+					inputs = {
+						{ goods = g:small_arms }
+						{ quantity = 20 }
+					}
+				}
+			}
+		}
+	}
+	create_treaty = {
+		first_country = root
+		second_country = c:MEX
+		is_draft = no
+		articles_to_create = {
+			{
+				article = goods_transfer
+				source_country = root
+				target_country = c:MEX
+				inputs = {
+					{ goods = g:small_arms }
+					{ quantity = 20 }
+				}
+			}
+		}
+	}
+	debug_log = "TE_QA_LL sign MEX small_arms 20 sent"
+}
+else = {
+	debug_log = "TE_QA_LL sign MEX small_arms 20 REFUSED"
+}
+if = {
+	limit = {
+		can_create_treaty = {
+			first_country = root
+			second_country = c:TEX
+			is_draft = no
+			articles_to_create = {
+				{
+					article = goods_transfer
+					source_country = root
+					target_country = c:TEX
+					inputs = {
+						{ goods = g:small_arms }
+						{ quantity = 10 }
+					}
+				}
+			}
+		}
+	}
+	create_treaty = {
+		first_country = root
+		second_country = c:TEX
+		is_draft = no
+		articles_to_create = {
+			{
+				article = goods_transfer
+				source_country = root
+				target_country = c:TEX
+				inputs = {
+					{ goods = g:small_arms }
+					{ quantity = 10 }
+				}
+			}
+		}
+	}
+	debug_log = "TE_QA_LL sign TEX small_arms 10 sent"
+}
+else = {
+	debug_log = "TE_QA_LL sign TEX small_arms 10 REFUSED"
+}
+if = {
+	limit = {
+		can_create_treaty = {
+			first_country = root
+			second_country = c:MEX
+			is_draft = no
+			articles_to_create = {
+				{
+					article = goods_transfer
+					source_country = root
+					target_country = c:MEX
+					inputs = {
+						{ goods = g:artillery }
+						{ quantity = 5000 }
+					}
+				}
+			}
+		}
+	}
+	create_treaty = {
+		first_country = root
+		second_country = c:MEX
+		is_draft = no
+		articles_to_create = {
+			{
+				article = goods_transfer
+				source_country = root
+				target_country = c:MEX
+				inputs = {
+					{ goods = g:artillery }
+					{ quantity = 5000 }
+				}
+			}
+		}
+	}
+	debug_log = "TE_QA_LL over MEX artillery 5000 sent"
+}
+else = {
+	debug_log = "TE_QA_LL over MEX artillery 5000 REFUSED"
+}
