@@ -1809,6 +1809,13 @@ te_aw_base_site_rank = {
 		}
 	}
 }
+# How many levels a country in severe trouble closes at a time. Whole levels.
+te_aw_ai_close_n = {
+	value = te_aw_levels
+	divide = 4
+	round = yes
+	min = 1
+}
 # Which base a country in trouble closes first: the one worth least to it, and the smaller.
 te_aw_close_rank = {
 	value = 0

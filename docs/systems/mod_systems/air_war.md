@@ -193,10 +193,10 @@ of its weekly surplus, and their building and first wings within thirteen weeks'
 in reach those are a half, three tenths and 39 weeks, or it pays from its reserves. The upkeep counts goods and
 wages, of finished bases too. A country in
 severe trouble (`te_aw_ai_is_broke`: in default, or three quarters of its credit used and still borrowing, with no enemy in
-reach) closes the bases of one state after three months and every three months after, those worth least first, and in
+reach) closes a quarter of its levels after three months and every three months after, where they are worth least, and in
 peace orders none for five years (`te_aw_ai_close_bases`, owner, 2026-12-29). The engine's builder
 passes over most government buildings, so an AI country orders its bases itself, and `can_downsize` keeps the engine from
-taking them down to save money unless it is broke or has two more than it wants (`te_aw_ai_may_shed_base`, 2026-12-30): one level a month with two waiting at
+taking them down to save money unless it has two more than it wants (`te_aw_ai_may_shed_base`, 2026-12-30): one level a month with two waiting at
 most, or two a month with four waiting at war with an enemy in reach (`te_aw_ai_order_bases`, 2026-12-29). It puts them first in
 states next to an enemy or across a sea from one, and in peace next to a rival (`te_aw_base_ai_value`), spread out and
 where there are people to staff them (`te_aw_base_site_rank`). In peace it goes back

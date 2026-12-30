@@ -573,7 +573,8 @@ te_aw_ai_order_bases = {
 	}
 }
 # In severe financial trouble (te_aw_ai_is_broke) for three months, and every three months
-# after while it lasts, the country closes its Air Base in the state that needs one least,
+# after while it lasts, the country closes a quarter of its Air Base levels (te_aw_ai_close_n),
+# in the state that needs them least,
 # and in peace orders none for five years, since a default can wipe its debt and leave it free
 # to build again (owner, 2026-12-29). Their wings go with them (te_aw_form_wings).
 te_aw_ai_close_bases = {
@@ -596,7 +597,24 @@ te_aw_ai_close_bases = {
 				order_by = te_aw_close_rank
 				position = 0
 				check_range_bounds = no
+				# No effect takes off part of a building, so what stays is built again.
+				set_variable = {
+					name = te_aw_left_lv
+					value = {
+						value = b:building_air_base.level
+						subtract = owner.te_aw_ai_close_n
+					}
+				}
 				remove_building = building_air_base
+				if = {
+					limit = { var:te_aw_left_lv >= 1 }
+					extended_timeline_build_specified_building_level = {
+						SPEC_TYPE = building_air_base
+						SPEC_LEVEL = var:te_aw_left_lv
+						SPEC_OWNER = owner
+					}
+				}
+				remove_variable = te_aw_left_lv
 			}
 		}
 	}
