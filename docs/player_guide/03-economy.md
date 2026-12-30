@@ -1770,23 +1770,25 @@ most, and the event names them.
 
 Taking it up is a pledge. A tariff is set at once and must stay there for five
 years, unless you have already moved it as far as the firm asked, when nothing
-is set or pledged; a law must be in force within five years, and while you
-enact it the firm speeds it once a year at no cost. An enactment still under
-way at the deadline is waited for: the pledge is kept if it passes and broken
-if it fails. This is vanilla's rule for an interest group's petition, and an
-organization's pledge keeps it too. At the next election
-campaign the firm puts money behind your governing party. Each pledge, for a
-law, investment rights or protection abroad, gets its own journal entry, which
-names the firm and what you promised and counts the months left; its Announce
-Delay button moves the deadline three years later, once, and halves what the
-pledge earns when kept. The firm's page also shows
-the pledge, and a notification reminds you six months before a law's deadline.
-A pledge broken (the law not in force in time, the tariff
-moved back, or a trade policy under which a raised tariff no longer collects)
-counts as a No. A No costs the firm 10 Connections and a point of
-Grievance, every firm on the other side gains 5 Connections, and the law is
-barred for twenty years as above. Not Now costs nothing the first time, and the
-firm may ask again in two years.
+is set or pledged; a law must be in force within five years, and while you enact
+it the firm speeds it once a year at no cost. An enactment still under way at
+the deadline is waited for: the pledge is kept if it passes and broken if it
+fails. This is vanilla's rule for an interest group's petition, and an
+organization's pledge keeps it too. At the next election campaign the firm puts
+money behind your governing party.
+
+Each pledge, for a law, investment rights or protection abroad, gets its own
+journal entry, which names the firm, what you promised and the month the pledge
+falls due; its Announce Delay button moves the deadline three years later, once,
+and halves what the pledge earns when kept. The firm's page also shows the
+pledge and its deadline, and a notification reminds you six months before a
+law's deadline.
+
+A pledge broken (the law not in force in time, the tariff moved back, or a trade
+policy under which a raised tariff no longer collects) counts as a No. A No
+costs the firm 10 Connections and a point of Grievance, every firm on the other
+side gains 5 Connections, and the law is barred for twenty years as above. Not
+Now costs nothing the first time, and the firm may ask again in two years.
 
 AI governments answer by the firm's posture, moved by their governing groups'
 stance on the law or on free trade and by the Connections each side spent. An
