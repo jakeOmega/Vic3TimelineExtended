@@ -16,20 +16,19 @@ Before the first upload:
 3. Read "Known problems" below against `docs/testing/late-start-1946-playtest.md`, and "Rough edges" in the player guide with it.
 4. Write both mod folders from the tagged commit with `./scripts/deploy.sh --apply --release`. The 1946 start goes to
    `Vic3TimelineExtended_1946Start`, with `thumbnail.png` (the main mod's picture with a ribbon) and every language.
-5. On the page, set Vic3TimelineExtended as a required item, and fill in the two links below. The guide's is
-   `https://github.com/jakeOmega/Vic3TimelineExtended/blob/<version>/companions/late_start_1946/docs/player_guide.md`, which works
-   once the tag is pushed.
+5. On the page, set Vic3TimelineExtended as a required item. The guide's link points at the tag 1.9.0, the release this is meant to go
+   up with, and works once that tag is pushed. Move it with each release.
 6. Add screenshots from the game. Suggested: the world map on January 1, 1946; Germany's four zones; China's two governments; the
    country selection screen with a 1946 introduction; The World After the War in the journal; an event with its answers.
 
 From then on, upload both mods together, always from one commit: a main mod newer than the 1946 start may not match it.
 
-Steam takes up to 8,000 characters. This has about 4,200. `test_late_start_build.py` checks the length, the tags and the game version.
+Steam takes up to 8,000 characters. This has about 4,400. `test_late_start_build.py` checks the length, the tags and the game version.
 
 ```bbcode
 [b]EARLY ALPHA. It runs, but it is not polished yet. Expect rough edges, and please report them.[/b]
 
-[b]Victoria 3: 1.15.3. Needs [url=LINK TO THE MAIN MOD]Vic3TimelineExtended[/url], loaded before this mod.[/b]
+[b]Victoria 3: 1.15.3. Needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3721261891]Vic3TimelineExtended[/url], loaded before this mod.[/b]
 
 [i]Start on January 1, 1946, a few months after the end of the Second World War, and play on into the modern era.[/i]
 
@@ -71,7 +70,7 @@ Balance and events will change. Changes to the starting setup only show in a new
 [*]In English, and machine-translated into German, Spanish, Russian, Simplified Chinese, Japanese and Korean. Other languages show English.
 [/list]
 
-The [url=LINK TO THE GUIDE]1946 player guide[/url] covers the events country by country, the journal entries, and what the AI is held back from doing.
+The [url=https://github.com/jakeOmega/Vic3TimelineExtended/blob/1.9.0/companions/late_start_1946/docs/player_guide.md]1946 player guide[/url] covers the events country by country, the journal entries, and what the AI is held back from doing.
 
 [h1]Feedback and AI-generated content[/h1]
 Report bugs here or on the [url=https://github.com/jakeOmega/Vic3TimelineExtended/issues]issue tracker[/url]. Say that you played the 1946 start, which country, and the date in the game. A save or [i]error.log[/i] and [i]debug.log[/i] help a lot. If you know a country's history well and something is wrong on day one, a source is very welcome.
