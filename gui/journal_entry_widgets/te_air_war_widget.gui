@@ -81,12 +81,12 @@ types te_aw_widget_types
 			parentanchor = vcenter
 			direction = vertical
 
-			te_ct_text = {
+			te_ct_line = {
 				minimumsize = { 126 -1 }
 				maximumsize = { 126 -1 }
 				block "mission_name" {}
 			}
-			te_ct_text = {
+			te_ct_line = {
 				minimumsize = { 126 -1 }
 				maximumsize = { 126 -1 }
 				fontsize = 14
@@ -625,11 +625,11 @@ types te_aw_widget_types
 		te_aw_panel = {
 			visible = "[Not( GetVariableSystem.Exists('te_aw_orders_closed') )]"
 
-			te_ct_text = {
+			te_ct_line = {
 				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)0' )]"
 				text = "te_aw_status_peace"
 			}
-			te_ct_text = {
+			te_ct_line = {
 				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)1' )]"
 				tooltip = "te_aw_status_no_reach_tt"
 				text = "te_aw_status_no_reach"
@@ -658,7 +658,7 @@ types te_aw_widget_types
 					text = "te_aw_second_wings"
 				}
 			}
-			te_ct_text = {
+			te_ct_line = {
 				visible = "[And( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)2' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_others'), '(CFixedPoint)0' ) )]"
 				tooltip = "te_aw_enemy_name_tt"
 				text = "te_aw_others_line"
@@ -1003,7 +1003,7 @@ types te_aw_widget_types
 						}
 					}
 				}
-				te_ct_text = {
+				te_ct_line = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_retrain_shown'), '(CFixedPoint)0' )]"
 					tooltip = "te_aw_retraining_left_tt"
 					text = "te_aw_retraining_left"
@@ -1126,7 +1126,7 @@ types te_aw_widget_types
 						}
 					}
 				}
-				te_ct_text = {
+				te_ct_line = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_next_more_1'), '(CFixedPoint)0' )]"
 					text = "te_aw_next_more_1_line"
 				}
@@ -1168,7 +1168,7 @@ types te_aw_widget_types
 						}
 					}
 				}
-				te_ct_text = {
+				te_ct_line = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_next_more_2'), '(CFixedPoint)0' )]"
 					text = "te_aw_next_more_2_line"
 				}
@@ -1210,7 +1210,7 @@ types te_aw_widget_types
 						}
 					}
 				}
-				te_ct_text = {
+				te_ct_line = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_next_more_3'), '(CFixedPoint)0' )]"
 					text = "te_aw_next_more_3_line"
 				}
@@ -1381,7 +1381,7 @@ types te_aw_widget_types
 					}
 				}
 			}
-			te_ct_text = {
+			te_ct_line = {
 				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_hurt_more'), '(CFixedPoint)0' )]"
 				text = "te_aw_hurt_more_line"
 			}
