@@ -11367,6 +11367,10 @@
   "en": "We kept our pledge.",
   "zh": "我们履行了承诺。"
  },
+ "je_te_pa_pledge_moot_conclusion_desc": {
+  "en": "The petitioner likes the law in force no less than the one we pledged. The pledge ends, and nothing is owed.",
+  "zh": "请愿者对现行法律的好感不亚于我们承诺的法律。承诺就此终止，双方互不亏欠。"
+ },
  "je_te_political_violence": {
   "en": "Political Violence",
   "zh": "政治暴力"

@@ -65504,8 +65504,8 @@
   "ja": "投資協定"
  },
  "te_pa_pje_reason_law": {
-  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
-  "ja": "我々は国内の民間勢力の一つからの請願を受け入れ、その求める法律を制定する[concept_te_pa_pledge]を行いました。公約を果たせば、その勢力の好意が得られます。破れば、請願の拒否と見なされます。"
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition. Another law it likes at least as much, brought in since, also keeps the pledge.",
+  "ja": "我々は国内の民間勢力の一つからの請願を受け入れ、その求める法律を制定する[concept_te_pa_pledge]を行いました。公約を果たせば、その勢力の好意が得られます。破れば、請願の拒否と見なされます。その後に施行された別の法律でも、請願者が同等以上に好むものであれば公約は果たされます。"
  },
  "te_pa_pje_reason_protect": {
   "en": "We took up a petition from one of our companies and made a [concept_te_pa_pledge] to protect its concession abroad. A $corporate_concessions$ treaty that names the company keeps the concession from being expelled or driven out. Keeping the pledge earns the company's Favor. Breaking it lowers our prestige and every company's Connections.",
@@ -79394,5 +79394,13 @@
  "te_pa_pje_due_line_6": {
   "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
   "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_6_month')]#!"
+ },
+ "te_pa_ledger_verb_52_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
+  "ja": "は[ScriptContainer.GetCustom('te_pa_ledger_law')]に関する政府の公約が果たされたとみなす：現行の法律を同等以上に好んでいる"
+ },
+ "te_pa_ledger_verb_390_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
+  "ja": "は[ScriptContainer.GetCustom('te_pa_od_law_c')]に関する政府の公約が果たされたとみなす：現行の法律を同等以上に好んでいる"
  }
 }
