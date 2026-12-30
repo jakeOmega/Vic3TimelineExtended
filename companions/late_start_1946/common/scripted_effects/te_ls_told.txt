@@ -1,0 +1,103 @@
+﻿# A country that somebody else's decision changes hears of it. The merger of the German zones was told to nobody but the power that
+# decided it: the player of the American zone found new laws and a new map (Jake, 2026-12-30), and the player of the British or
+# the French one would have lost the game with the zone. Text and events: te_ls_germany.5 to .11.
+# The events have no trigger: one that is false on the day it is sent would be dropped. ROOT, who decided, is not told.
+# On a country, for 30 days: te_ls_gave_zone (Britain, France), te_ls_lost_treaty (the same two, one Germany),
+# te_ls_zones_were_whole (the American zone).
+
+# Country scope, just before the country is annexed by TAG: whoever plays it goes on as TAG
+te_ls_play_on_as = {
+	if = {
+		limit = { is_player = yes }
+		play_as = c:$TAG$
+	}
+}
+
+# Any scope, before the western zones join
+te_ls_told_zones_join = {
+	if = {
+		limit = {
+			exists = c:GUS
+			te_late_start_zones_are_whole = yes
+		}
+		c:GUS = { set_variable = { name = te_ls_zones_were_whole value = yes days = 30 } }
+	}
+	te_ls_told_zone_given = { TAG = GUK BY = GBR }
+	te_ls_told_zone_given = { TAG = GFR BY = FRA }
+}
+
+te_ls_told_zone_given = {
+	if = {
+		limit = {
+			exists = c:GUS
+			te_late_start_zone_is_held = { TAG = $TAG$ BY = $BY$ }
+		}
+		c:$BY$ = { set_variable = { name = te_ls_gave_zone value = yes days = 30 } }
+		c:$TAG$ = { te_ls_play_on_as = { TAG = GUS } }
+	}
+}
+
+# Any scope, before the east joins them. Its guarantees and troop treaties are about to end
+te_ls_told_east_joins = {
+	if = {
+		limit = {
+			exists = c:GUS
+			exists = c:GSV
+		}
+		c:GSV = { te_ls_play_on_as = { TAG = GUS } }
+	}
+	te_ls_told_treaty_ends = { TAG = GBR }
+	te_ls_told_treaty_ends = { TAG = FRA }
+}
+
+te_ls_told_treaty_ends = {
+	if = {
+		limit = {
+			exists = c:$TAG$
+			c:GUS ?= { te_ls_is_guaranteed_by = { POWER = c:$TAG$ } }
+		}
+		c:$TAG$ = { set_variable = { name = te_ls_lost_treaty value = yes days = 30 } }
+	}
+}
+
+# Any scope, after West Germany is founded
+te_ls_told_two_germanies = {
+	c:GUS ?= { trigger_event = { id = te_ls_germany.5 days = 1 popup = yes } }
+	c:GSV ?= { trigger_event = { id = te_ls_germany.6 days = 1 popup = yes } }
+	te_ls_told_giver = { TAG = GBR EVENT = te_ls_germany.7 }
+	te_ls_told_giver = { TAG = FRA EVENT = te_ls_germany.7 }
+	te_ls_told_superpower = { TAG = USA EVENT = te_ls_germany.8 }
+	te_ls_told_superpower = { TAG = RUS EVENT = te_ls_germany.8 }
+}
+
+# Scope: the new Germany
+te_ls_told_one_germany = {
+	trigger_event = { id = te_ls_germany.9 days = 1 popup = yes }
+	te_ls_told_giver = { TAG = GBR EVENT = te_ls_germany.10 }
+	te_ls_told_giver = { TAG = FRA EVENT = te_ls_germany.10 }
+	te_ls_told_superpower = { TAG = USA EVENT = te_ls_germany.11 }
+	te_ls_told_superpower = { TAG = RUS EVENT = te_ls_germany.11 }
+}
+
+te_ls_told_giver = {
+	c:$TAG$ ?= {
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_ls_gave_zone
+					has_variable = te_ls_lost_treaty
+				}
+			}
+			trigger_event = { id = $EVENT$ days = 1 popup = yes }
+		}
+	}
+}
+
+te_ls_told_superpower = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { NOT = { this = ROOT } }
+			trigger_event = { id = $EVENT$ days = 1 popup = yes }
+		}
+	}
+}

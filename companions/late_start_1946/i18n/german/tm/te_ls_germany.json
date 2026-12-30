@@ -23,6 +23,54 @@
   "en": "Austria Under Germany Again",
   "de": "Österreich wieder unter Deutschland"
  },
+ "te_ls_germany.10.a": {
+  "en": "Bring the troops home, and hope that it holds.",
+  "de": "Die Truppen heimholen und hoffen, dass es hält."
+ },
+ "te_ls_germany.10.d": {
+  "en": "The Americans offered Moscow one Germany that joins neither side, and Moscow took it. Our zone has gone into the new country with the other three. Our troops are to come home, and nobody will be left on the Rhine if this goes wrong. Germany has promised to keep out of every alliance and to have only a small army.",
+  "de": "Die Amerikaner haben Moskau ein einziges Deutschland angeboten, das sich keiner Seite anschließt, und Moskau hat angenommen. Unsere Zone ist mit den drei anderen in dem neuen Land aufgegangen. Unsere Truppen sollen nach Hause kommen, und wenn das schiefgeht, steht niemand mehr am Rhein. Deutschland hat versprochen, sich aus jedem Bündnis herauszuhalten und nur eine kleine Armee zu haben."
+ },
+ "te_ls_germany.10.d_treaty": {
+  "en": "Moscow offered the Americans one Germany that joins neither side, and Washington took it. We were told the night before. Our guarantee of West Germany has ended, and so has our right to keep troops there. They are to come home. Germany may have an army of its own again, and has no allies who could tell it what to do with it.",
+  "de": "Moskau hat den Amerikanern ein einziges Deutschland angeboten, das sich keiner Seite anschließt, und Washington hat angenommen. Wir haben es am Abend zuvor erfahren. Unsere Garantie für Westdeutschland ist erloschen, ebenso unser Recht, dort Truppen zu halten. Sie sollen nach Hause kommen. Deutschland darf wieder eine eigene Armee haben, und es hat keine Verbündeten, die ihm sagen könnten, was es damit tun soll."
+ },
+ "te_ls_germany.10.f": {
+  "en": "Movement order, all units in Germany.\\nBarracks will be handed over clean. Stoves stay. Bedsteads stay. Pianos stay, unless a receipt can be shown.\\nHouseholds may take what they brought, and one goose-feather quilt.\\nWives acquired in Germany travel with their husbands. Dogs acquired in Germany do not travel.\\nCorrection to the above: dogs may travel with the band.\\nThe band has asked for a second wagon.",
+  "de": "Marschbefehl, alle Einheiten in Deutschland.\\nDie Kasernen sind besenrein zu übergeben. Öfen bleiben. Bettgestelle bleiben. Klaviere bleiben, sofern keine Quittung vorgelegt werden kann.\\nHaushalte dürfen mitnehmen, was sie mitgebracht haben, sowie ein Federbett.\\nIn Deutschland erworbene Ehefrauen reisen mit ihren Männern. In Deutschland erworbene Hunde reisen nicht.\\nBerichtigung zu Obigem: Hunde dürfen mit der Kapelle reisen.\\nDie Kapelle hat um einen zweiten Waggon gebeten."
+ },
+ "te_ls_germany.10.t": {
+  "en": "A Germany With No Allies",
+  "de": "Ein Deutschland ohne Verbündete"
+ },
+ "te_ls_germany.11.a": {
+  "en": "A fair price. Bring the divisions home.",
+  "de": "Ein fairer Preis. Holt die Divisionen heim."
+ },
+ "te_ls_germany.11.b": {
+  "en": "Good. Start bringing our people home.",
+  "de": "Gut. Fangt an, unsere Leute heimzuholen."
+ },
+ "te_ls_germany.11.d_RUS": {
+  "en": "Washington has taken our offer. The two German states are one country, which has promised to join no alliance. We lose East Germany and what it sent us. The Americans lose West Germany, their bases there and twelve German divisions that they were counting on. Our German comrades were told this morning, and some of them have asked for tickets to Moscow.",
+  "de": "Washington hat unser Angebot angenommen. Die beiden deutschen Staaten sind ein Land, das versprochen hat, keinem Bündnis beizutreten. Wir verlieren Ostdeutschland und was es uns geschickt hat. Die Amerikaner verlieren Westdeutschland, ihre Stützpunkte dort und zwölf deutsche Divisionen, mit denen sie gerechnet hatten. Unsere deutschen Genossen haben es heute Morgen erfahren, und einige haben um Fahrkarten nach Moskau gebeten."
+ },
+ "te_ls_germany.11.d_USA": {
+  "en": "Moscow has taken our offer. The four zones are one country, with one government and a promise to join no alliance. The Soviets give up their zone, and we give up ours. Our troops come home. Some of the generals say that we have left the middle of Europe empty, and the newspapers say that nobody has given up so much since the war without being beaten.",
+  "de": "Moskau hat unser Angebot angenommen. Die vier Zonen sind ein Land, mit einer Regierung und dem Versprechen, keinem Bündnis beizutreten. Die Sowjets geben ihre Zone auf und wir unsere. Unsere Truppen kommen nach Hause. Einige Generäle sagen, wir hätten die Mitte Europas leer zurückgelassen, und in den Zeitungen steht, seit dem Krieg habe niemand so viel aufgegeben, ohne geschlagen worden zu sein."
+ },
+ "te_ls_germany.11.f_RUS": {
+  "en": "The staff at Karlshorst had until the end of the month. The furniture had numbers on it, and most of the numbers were in the book. The piano wasn't. A major remembered that it had come from a villa in Potsdam, and a clerk was sent to find the owner. She had two rooms on a third floor, and there was no getting a piano up those stairs. She came down and played it on the truck for ten minutes. Then they drove it to the school on the corner.",
+  "de": "Der Stab in Karlshorst hatte bis Monatsende Zeit. Die Möbel trugen Nummern, und die meisten Nummern standen im Buch. Die des Klaviers nicht. Ein Major erinnerte sich, dass es aus einer Villa in Potsdam stammte, und ein Schreiber wurde losgeschickt, die Besitzerin zu suchen. Sie hatte zwei Zimmer im dritten Stock, und ein Klavier bekam man diese Treppe nicht hinauf. Sie kam herunter und spielte zehn Minuten lang auf dem Lastwagen. Dann fuhren sie es zur Schule an der Ecke."
+ },
+ "te_ls_germany.11.f_USA": {
+  "en": "\\\"The colonel read it out at breakfast, and nobody cheered, because we thought there would be a second page. A fellow in my company married a girl from Fulda in March, and he has just finished papering the kitchen. The mess sergeant wants to know who gets the eggs. He has ordered them through August. We are to hand in our blankets and count our spoons. I have one more spoon than I was given, and I don't know who to tell.\\\"",
+  "de": "„Der Oberst hat es beim Frühstück verlesen, und keiner hat gejubelt, weil wir dachten, es käme noch eine zweite Seite. Einer aus meiner Kompanie hat im März ein Mädchen aus Fulda geheiratet und ist gerade mit dem Tapezieren der Küche fertig. Der Küchenfeldwebel will wissen, wer die Eier bekommt. Er hat sie bis August bestellt. Wir sollen unsere Decken abgeben und unsere Löffel zählen. Ich habe einen Löffel mehr, als man mir gegeben hat, und weiß nicht, wem ich das sagen soll.“"
+ },
+ "te_ls_germany.11.t": {
+  "en": "The Answer About Germany",
+  "de": "Die Antwort zu Deutschland"
+ },
  "te_ls_germany.2.a": {
   "en": "Austria can have its independence back.",
   "de": "Österreich kann seine Unabhängigkeit zurückhaben."
@@ -46,6 +94,114 @@
  "te_ls_germany.2.t": {
   "en": "The Allies Want Austria Freed",
   "de": "Die Alliierten wollen ein freies Österreich"
+ },
+ "te_ls_germany.5.a": {
+  "en": "We'll govern what we have been given.",
+  "de": "Wir regieren, was man uns gegeben hat."
+ },
+ "te_ls_germany.5.d": {
+  "en": "The Americans, the British and the French have joined their zones, and Germans have a government of their own again. It sits in Bonn. The country is called West Germany, because the Soviets have kept the east. An Occupation Statute comes with it. The three powers still decide about our army, our alliances and our atomic research, and their troops stay.",
+  "de": "Die Amerikaner, die Briten und die Franzosen haben ihre Zonen zusammengelegt, und die Deutschen haben wieder eine eigene Regierung. Sie sitzt in Bonn. Das Land heißt Westdeutschland, weil die Sowjets den Osten behalten haben. Dazu gehört ein Besatzungsstatut. Über unsere Armee, unsere Bündnisse und unsere Atomforschung entscheiden weiterhin die drei Mächte, und ihre Truppen bleiben."
+ },
+ "te_ls_germany.5.d_some": {
+  "en": "The Americans have joined their zone to what their allies still governed in the west, and Germans have a government of their own again. It sits in Bonn, and the country is called West Germany. An Occupation Statute comes with it. The western powers still decide about our army, our alliances and our atomic research, and their troops stay.",
+  "de": "Die Amerikaner haben ihre Zone mit dem zusammengelegt, was ihre Verbündeten im Westen noch regierten, und die Deutschen haben wieder eine eigene Regierung. Sie sitzt in Bonn, und das Land heißt Westdeutschland. Dazu gehört ein Besatzungsstatut. Über unsere Armee, unsere Bündnisse und unsere Atomforschung entscheiden weiterhin die Westmächte, und ihre Truppen bleiben."
+ },
+ "te_ls_germany.5.f": {
+  "en": "The ceremony was held in the zoological museum in Bonn, because no other large hall in town had a whole roof. Most of the animals had been carried upstairs. The giraffe wouldn't go through the door, so the caretaker had hung a curtain in front of it. The delegates sat on borrowed chairs and a quartet played. During the second speech a draft moved the curtain, and a row of gentlemen from Hamburg looked at four legs. Afterward the caretaker asked when he could have his hall back. Nobody in the new government could tell him.",
+  "de": "Die Feier fand im zoologischen Museum in Bonn statt, weil kein anderer großer Saal der Stadt ein ganzes Dach hatte. Die meisten Tiere hatte man nach oben getragen. Die Giraffe ging nicht durch die Tür, also hatte der Hausmeister einen Vorhang davorgehängt. Die Abgeordneten saßen auf geliehenen Stühlen, und ein Quartett spielte. Während der zweiten Rede bewegte ein Luftzug den Vorhang, und eine Reihe Herren aus Hamburg blickte auf vier Beine. Hinterher fragte der Hausmeister, wann er seinen Saal zurückbekomme. In der neuen Regierung konnte es ihm niemand sagen."
+ },
+ "te_ls_germany.5.t": {
+  "en": "The Zones Become West Germany",
+  "de": "Aus den Zonen wird Westdeutschland"
+ },
+ "te_ls_germany.6.a": {
+  "en": "Then we'll have a country of our own as well.",
+  "de": "Dann bekommen wir eben auch ein eigenes Land."
+ },
+ "te_ls_germany.6.d": {
+  "en": "The western zones have become one country, West Germany, with a government in Bonn that says it speaks for every German. The Soviet Zone is called East Germany from now on. We still answer to Moscow, and the Soviet troops stay. The line between the zones, which people cross every day for work and for potatoes, now has a country on each side of it.",
+  "de": "Die Westzonen sind ein Land geworden, Westdeutschland, mit einer Regierung in Bonn, die nach eigenen Worten für alle Deutschen spricht. Die Sowjetische Zone heißt von nun an Ostdeutschland. Wir unterstehen weiterhin Moskau, und die sowjetischen Truppen bleiben. Die Linie zwischen den Zonen, die jeden Tag Menschen zur Arbeit und wegen Kartoffeln überqueren, hat jetzt auf jeder Seite ein Land."
+ },
+ "te_ls_germany.6.d_alone": {
+  "en": "The western zones have become one country, West Germany, with a government in Bonn that says it speaks for every German. We are called East Germany from now on. The line between the zones, which people cross every day for work and for potatoes, now has a country on each side of it.",
+  "de": "Die Westzonen sind ein Land geworden, Westdeutschland, mit einer Regierung in Bonn, die nach eigenen Worten für alle Deutschen spricht. Wir heißen von nun an Ostdeutschland. Die Linie zwischen den Zonen, die jeden Tag Menschen zur Arbeit und wegen Kartoffeln überqueren, hat jetzt auf jeder Seite ein Land."
+ },
+ "te_ls_germany.6.f": {
+  "en": "Marienborn station. Notice to all staff.\\n1. The board on platform 2 is to read East Germany. The painter comes on Thursday.\\n2. Until then the old board is to be turned to the wall.\\n3. Passengers who ask which country they are in are to be sent to the stationmaster.\\n4. The 6:14 to Helmstedt runs as before.\\n5. Staff who live in Helmstedt will be told what to do. They are to go on coming to work.\\n6. Pigeons are not covered by the new rules. This has now been asked twice.",
+  "de": "Bahnhof Marienborn. Aushang für alle Bediensteten.\\n1. Die Tafel auf Bahnsteig 2 hat Ostdeutschland zu lauten. Der Maler kommt am Donnerstag.\\n2. Bis dahin ist die alte Tafel zur Wand zu drehen.\\n3. Reisende, die fragen, in welchem Land sie sind, sind an den Bahnhofsvorsteher zu verweisen.\\n4. Der Zug um 6:14 Uhr nach Helmstedt verkehrt wie bisher.\\n5. Bedienstete, die in Helmstedt wohnen, erhalten noch Bescheid. Sie haben weiter zum Dienst zu erscheinen.\\n6. Tauben fallen nicht unter die neuen Vorschriften. Danach ist nun zweimal gefragt worden."
+ },
+ "te_ls_germany.6.t": {
+  "en": "A German State Without Us",
+  "de": "Ein deutscher Staat ohne uns"
+ },
+ "te_ls_germany.7.a": {
+  "en": "They can govern themselves. Our troops stay on the Rhine.",
+  "de": "Sie können sich selbst regieren. Unsere Truppen bleiben am Rhein."
+ },
+ "te_ls_germany.7.d_FRA": {
+  "en": "West Germany has been founded, and our zone is part of it. Since the war we have governed Mainz and Freiburg, and we had asked for a Germany of loose states with no center. It has a government in Bonn instead. Our troops stay, and we have promised with our allies to defend the new country's independence.",
+  "de": "Westdeutschland ist gegründet, und unsere Zone gehört dazu. Seit dem Krieg haben wir Mainz und Freiburg regiert, und wir hatten ein Deutschland aus losen Ländern ohne Mittelpunkt verlangt. Stattdessen hat es eine Regierung in Bonn. Unsere Truppen bleiben, und wir haben mit unseren Verbündeten versprochen, die Unabhängigkeit des neuen Landes zu verteidigen."
+ },
+ "te_ls_germany.7.d_GBR": {
+  "en": "West Germany has been founded, and our zone is part of it. Since the war we have governed Hamburg, Hanover and the Ruhr, and bought wheat for them with dollars that we had borrowed. Germans will do the governing now. Our troops stay, and we have promised with our allies to defend the new country's independence.",
+  "de": "Westdeutschland ist gegründet, und unsere Zone gehört dazu. Seit dem Krieg haben wir Hamburg, Hannover und das Ruhrgebiet regiert und Weizen für sie gekauft, mit Dollars, die wir uns geliehen hatten. Nun übernehmen die Deutschen das Regieren. Unsere Truppen bleiben, und wir haben mit unseren Verbündeten versprochen, die Unabhängigkeit des neuen Landes zu verteidigen."
+ },
+ "te_ls_germany.7.f": {
+  "en": "\\\"I was the law in a town of nine thousand people. I was twenty-six. I signed for the coal and the schoolbooks and for who could keep a hunting gun, and once for a wedding, because the bride's father thought he had better ask. Now there's a mayor, and he has a stamp of his own. He asked me to stay for coffee while he used it. I have handed over thirty-one keys. We never found out what four of them were for, and I told him so. I'm to keep the bicycle.\\\"",
+  "de": "„Ich war das Gesetz in einer Stadt von neuntausend Leuten. Ich war sechsundzwanzig. Ich habe für die Kohle unterschrieben und für die Schulbücher und dafür, wer ein Jagdgewehr behalten darf, und einmal für eine Hochzeit, weil der Brautvater meinte, er sollte lieber fragen. Jetzt gibt es einen Bürgermeister, und der hat seinen eigenen Stempel. Er bat mich, auf einen Kaffee zu bleiben, während er ihn benutzte. Ich habe einunddreißig Schlüssel übergeben. Wofür vier davon waren, haben wir nie herausgefunden, und das habe ich ihm auch gesagt. Das Fahrrad darf ich behalten.“"
+ },
+ "te_ls_germany.7.t": {
+  "en": "Our Zone Joins West Germany",
+  "de": "Unsere Zone geht an Westdeutschland"
+ },
+ "te_ls_germany.8.a": {
+  "en": "They have split the country. Say so in every newspaper.",
+  "de": "Sie haben das Land gespalten. Das soll in jeder Zeitung stehen."
+ },
+ "te_ls_germany.8.b": {
+  "en": "We asked. Put up the signs.",
+  "de": "Wir haben gefragt. Stellt die Schilder auf."
+ },
+ "te_ls_germany.8.d_RUS": {
+  "en": "The Americans have joined the western zones into one country and called it West Germany. In 1945 the four of us agreed to decide about Germany together, and nobody asked us about this. The new government sits in Bonn under an occupation statute, with western troops around it. The Americans, the British and the French guarantee its independence.",
+  "de": "Die Amerikaner haben die Westzonen zu einem Land vereinigt und es Westdeutschland genannt. 1945 haben wir vier vereinbart, über Deutschland gemeinsam zu entscheiden, und hierzu hat uns niemand gefragt. Die neue Regierung sitzt in Bonn unter einem Besatzungsstatut, umgeben von westlichen Truppen. Amerikaner, Briten und Franzosen garantieren ihre Unabhängigkeit."
+ },
+ "te_ls_germany.8.d_USA": {
+  "en": "Moscow has turned down our offer of one Germany outside every alliance. The western zones have become West Germany instead, as the British and the French had wanted from the start. The Soviets keep their zone, which is now called East Germany. We and our allies guarantee the new country's independence, and our troops stay in it.",
+  "de": "Moskau hat unser Angebot abgelehnt, ein einziges Deutschland außerhalb aller Bündnisse zu schaffen. Aus den Westzonen ist stattdessen Westdeutschland geworden, wie es die Briten und die Franzosen von Anfang an wollten. Die Sowjets behalten ihre Zone, die jetzt Ostdeutschland heißt. Wir und unsere Verbündeten garantieren die Unabhängigkeit des neuen Landes, und unsere Truppen bleiben dort."
+ },
+ "te_ls_germany.8.f_RUS": {
+  "en": "Report from Bonn. The new government has been given a teachers' college to sit in. There is a gymnasium, with the ropes still up, and the delegates hang their coats on them. I asked to see the seats for foreign observers. There were three rows, with cards on the chairs, and no card for us. A young man told me that he had understood we would not be coming. I said that I was here. He went away for some time and brought me a chair from the canteen.",
+  "de": "Bericht aus Bonn. Der neuen Regierung hat man als Sitz eine Pädagogische Akademie gegeben. Es gibt eine Turnhalle, in der noch die Taue hängen, und die Abgeordneten hängen ihre Mäntel daran. Ich bat, die Plätze für ausländische Beobachter zu sehen. Es waren drei Reihen mit Karten auf den Stühlen, und keine Karte für uns. Ein junger Mann sagte mir, er habe es so verstanden, dass wir nicht kämen. Ich sagte, ich sei da. Er blieb einige Zeit fort und brachte mir einen Stuhl aus der Kantine."
+ },
+ "te_ls_germany.8.f_USA": {
+  "en": "\\\"Did they give a reason?\\\"\\n\\\"They gave eleven pages.\\\"\\n\\\"Is there a reason in them?\\\"\\nThe man from the Soviet desk thought that there might be one on page seven. It said that we had made the offer for the newspapers.\\n\\\"Did we?\\\"\\n\\\"Some of us did.\\\"\\nThere was also a cable from Frankfurt. The signs for the autobahn had been painted in March, with the new country's name on them, and were in a shed. The general wanted to know if he could put them up now.",
+  "de": "„Haben sie einen Grund genannt?“\\n„Sie haben elf Seiten genannt.“\\n„Steht da ein Grund drin?“\\nDer Mann vom Sowjetreferat meinte, auf Seite sieben könnte einer stehen. Dort hieß es, wir hätten das Angebot für die Zeitungen gemacht.\\n„Haben wir das?“\\n„Einige von uns schon.“\\nEs lag auch ein Telegramm aus Frankfurt vor. Die Schilder für die Autobahn waren im März gemalt worden, mit dem Namen des neuen Landes darauf, und standen in einem Schuppen. Der General wollte wissen, ob er sie jetzt aufstellen dürfe."
+ },
+ "te_ls_germany.8.t": {
+  "en": "Two Germanys",
+  "de": "Zweimal Deutschland"
+ },
+ "te_ls_germany.9.a": {
+  "en": "One country. Take down the barriers and run the trains.",
+  "de": "Ein Land. Baut die Schranken ab und lasst die Züge fahren."
+ },
+ "te_ls_germany.9.d": {
+  "en": "The Americans and the Soviets have agreed to end the occupation. There are no zones any more, only Germany, with one government and a small army. We have had to promise to stay out of every alliance. The foreign troops are packing. In the east, the people who ran the Soviet Zone are asking what will become of them.",
+  "de": "Die Amerikaner und die Sowjets haben sich darauf geeinigt, die Besatzung zu beenden. Es gibt keine Zonen mehr, nur noch Deutschland, mit einer Regierung und einer kleinen Armee. Wir mussten versprechen, uns aus jedem Bündnis herauszuhalten. Die fremden Truppen packen. Im Osten fragen die Leute, die die Sowjetische Zone geleitet haben, was aus ihnen werden soll."
+ },
+ "te_ls_germany.9.d_states": {
+  "en": "Washington and Moscow have agreed on Germany, and we read of it in the newspapers. The two German states are one country again. The price is that we join neither side. The Occupation Statute is over, the foreign troops are packing, and we may have an army. In the east, the people who were in office are asking what will become of them.",
+  "de": "Washington und Moskau haben sich über Deutschland geeinigt, und wir haben es aus der Zeitung erfahren. Die beiden deutschen Staaten sind wieder ein Land. Der Preis ist, dass wir uns keiner Seite anschließen. Das Besatzungsstatut ist aufgehoben, die fremden Truppen packen, und wir dürfen eine Armee haben. Im Osten fragen die Leute, die im Amt waren, was aus ihnen werden soll."
+ },
+ "te_ls_germany.9.f": {
+  "en": "On the first train through from Magdeburg nobody came to ask for papers.\\n\\\"They'll come at Marienborn.\\\"\\nThey didn't come at Marienborn.\\n\\\"At Helmstedt, then.\\\"\\nA woman had hers ready in her glove, with the stamp facing up. At Helmstedt a man got in with a crate of cherries and asked if the seat was free. A boy wanted to know what a zone was. His grandfather began to explain it, got as far as the Americans, and gave him a sandwich. The woman kept the paper in her glove until Hanover.",
+  "de": "Im ersten durchgehenden Zug aus Magdeburg kam niemand, um die Papiere zu sehen.\\n„In Marienborn kommen sie.“\\nIn Marienborn kamen sie nicht.\\n„Dann in Helmstedt.“\\nEine Frau hielt ihre im Handschuh bereit, den Stempel nach oben. In Helmstedt stieg ein Mann mit einer Kiste Kirschen zu und fragte, ob der Platz frei sei. Ein Junge wollte wissen, was eine Zone ist. Sein Großvater fing an, es zu erklären, kam bis zu den Amerikanern und gab ihm ein Butterbrot. Die Frau behielt das Papier bis Hannover im Handschuh."
+ },
+ "te_ls_germany.9.t": {
+  "en": "One Germany Again",
+  "de": "Wieder ein Deutschland"
  },
  "te_ls_let_austria_go": {
   "en": "Austria Given Up",
@@ -79,9 +235,105 @@
   "en": "Austria becomes our [concept_protectorate], with all the Austrian land we hold.",
   "de": "Österreich wird unser [concept_protectorate], mit allem österreichischen Land, das wir halten."
  },
+ "te_ls_tt_bonn_laws": {
+  "en": "Two of our laws are new: [GetLawType('law_parliamentary_republic').GetName] and [GetLawType('law_universal_suffrage').GetName].",
+  "de": "Zwei unserer Gesetze sind neu: [GetLawType('law_parliamentary_republic').GetName] und [GetLawType('law_universal_suffrage').GetName]."
+ },
+ "te_ls_tt_bonn_ruler": {
+  "en": "Konrad Adenauer leads the government.",
+  "de": "Konrad Adenauer führt die Regierung."
+ },
+ "te_ls_tt_east_is_ours": {
+  "en": "The Soviet Zone is now called East Germany and stays our subject.",
+  "de": "Die Sowjetische Zone heißt jetzt Ostdeutschland und bleibt unser Klientelland."
+ },
+ "te_ls_tt_east_is_theirs": {
+  "en": "The Soviet Zone is now called East Germany.",
+  "de": "Die Sowjetische Zone heißt jetzt Ostdeutschland."
+ },
+ "te_ls_tt_east_named": {
+  "en": "Our country is now called East Germany.",
+  "de": "Unser Land heißt jetzt Ostdeutschland."
+ },
+ "te_ls_tt_east_relations": {
+  "en": "Our relations with West Germany fall by 60.",
+  "de": "Unsere Beziehungen zu Westdeutschland sinken um 60."
+ },
  "te_ls_tt_free_austria": {
   "en": "We demand that [SCOPE.sCountry('te_ls_germany').GetName] give up its Austrian land. It answers within the month. A refusal costs it #b 30#! [concept_infamy].",
   "de": "Wir verlangen, dass [SCOPE.sCountry('te_ls_germany').GetAltName('NOM')] das eigene österreichische Land aufgibt. Die Antwort kommt innerhalb eines Monats. Eine Weigerung kostet das Land #b 30#! [concept_infamy]."
+ },
+ "te_ls_tt_no_subject": {
+  "en": "We are an independent country, and no longer anyone's subject.",
+  "de": "Wir sind ein unabhängiges Land und niemandes Klientelland mehr."
+ },
+ "te_ls_tt_one_country": {
+  "en": "The parts of Germany that were governed apart are one independent country.",
+  "de": "Die getrennt regierten Teile Deutschlands sind ein unabhängiges Land."
+ },
+ "te_ls_tt_one_founded": {
+  "en": "Germany is one independent country and belongs to no bloc.",
+  "de": "Deutschland ist ein unabhängiges Land und gehört keinem Block an."
+ },
+ "te_ls_tt_our_treaties_over": {
+  "en": "Our guarantee of West Germany and our right to station troops there have ended.",
+  "de": "Unsere Garantie für Westdeutschland und unser Recht, dort Truppen zu stationieren, sind erloschen."
+ },
+ "te_ls_tt_rus_cooler": {
+  "en": "Our relations with the Soviet Union fall by 20.",
+  "de": "Unsere Beziehungen zur Sowjetunion sinken um 20."
+ },
+ "te_ls_tt_rus_loses_east": {
+  "en": "East Germany is no longer our subject.",
+  "de": "Ostdeutschland ist nicht mehr unser Klientelland."
+ },
+ "te_ls_tt_rus_warmer": {
+  "en": "Our relations with the Soviet Union rise by 40.",
+  "de": "Unsere Beziehungen zur Sowjetunion steigen um 40."
+ },
+ "te_ls_tt_statute_over": {
+  "en": "The Occupation Statute is over.",
+  "de": "Das Besatzungsstatut ist aufgehoben."
+ },
+ "te_ls_tt_statute_until": {
+  "en": "The Occupation Statute stays until the United States agrees to end it.",
+  "de": "Das Besatzungsstatut gilt, bis die Vereinigten Staaten seinem Ende zustimmen."
+ },
+ "te_ls_tt_three_guarantees": {
+  "en": "The western powers guarantee our independence for ten years and may station troops here.",
+  "de": "Die Westmächte garantieren zehn Jahre lang unsere Unabhängigkeit und dürfen hier Truppen stationieren."
+ },
+ "te_ls_tt_treaties_over": {
+  "en": "The western powers' guarantees and their right to station troops here have ended.",
+  "de": "Die Garantien der Westmächte und ihr Recht, hier Truppen zu stationieren, sind erloschen."
+ },
+ "te_ls_tt_usa_cooler": {
+  "en": "Our relations with the United States fall by 20.",
+  "de": "Unsere Beziehungen zu den Vereinigten Staaten sinken um 20."
+ },
+ "te_ls_tt_usa_loses_zone": {
+  "en": "The American Zone is no longer our subject.",
+  "de": "Die Amerikanische Zone ist nicht mehr unser Klientelland."
+ },
+ "te_ls_tt_usa_warmer": {
+  "en": "Our relations with the United States rise by 30.",
+  "de": "Unsere Beziehungen zu den Vereinigten Staaten steigen um 30."
+ },
+ "te_ls_tt_we_guarantee": {
+  "en": "We guarantee West Germany's independence for ten years and may station troops there.",
+  "de": "Wir garantieren zehn Jahre lang die Unabhängigkeit Westdeutschlands und dürfen dort Truppen stationieren."
+ },
+ "te_ls_tt_west_founded": {
+  "en": "The western zones are now West Germany. It may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs.",
+  "de": "Die Westzonen sind jetzt Westdeutschland. Es darf kein [concept_diplomatic_play] beginnen, keinem [Concept('concept_power_bloc', 'Machtblock')] beitreten und keine Atombomben bauen."
+ },
+ "te_ls_tt_zone_gone": {
+  "en": "The zone we governed is now part of West Germany.",
+  "de": "Die Zone, die wir regierten, gehört jetzt zu Westdeutschland."
+ },
+ "te_ls_tt_zone_gone_one": {
+  "en": "The zone we governed is now part of Germany.",
+  "de": "Die Zone, die wir regierten, gehört jetzt zu Deutschland."
  },
  "te_ls_under_four_powers": {
   "en": "Watched by Four Powers",
