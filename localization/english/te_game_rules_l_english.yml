@@ -153,7 +153,7 @@
  setting_te_organizations_disabled:0 "Organizations Disabled"
  setting_te_organizations_disabled_desc:0 "No organizations are founded. Turned off mid-game, those that exist end within a month."
  setting_te_organizations_enabled:0 "Organizations Enabled"
- setting_te_organizations_enabled_desc:0 "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much."
+ setting_te_organizations_enabled_desc:0 "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against."
  setting_te_principle_slots_eight:0 "Up to Eight"
  setting_te_principle_slots_eight_desc:0 "A [concept_power_bloc] can hold up to #v 8#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]. On top of the base game's slots from [concept_power_bloc_rank] and members, each of $intergovernmental_organizations$, $containerization$, $globalization$ and $universal_digital_identity$ the leader has researched adds a slot."
  setting_te_principle_slots_four:0 "Four (Base Game)"

@@ -706,9 +706,8 @@ only against larger targets.
 
 ## International organizations
 
-This system is experimental and off by default; switch on the International
-Organizations game rule to play with it. A power bloc is one leader's sphere,
-and a country can be in only one. An international organization is a standing
+A power bloc is one leader's sphere, and a country can be in only one. An
+international organization is a standing
 group whose members each have one vote, and a country can join several, whatever
 bloc it is in.
 

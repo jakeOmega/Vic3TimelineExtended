@@ -13,10 +13,10 @@ purpose and rules.
 bloc follows its leader; here the members vote on who sits with them, how tightly they are bound and whom they act
 against. It is tied into the rest instead of running beside it (§ Ties to Other Systems).
 
-**Off by default.** The game rule `te_organizations_rule` starts disabled (the owner, 2026-12-25: new systems may merge
-behind a default-off rule until they are ready). Everything reads it through `te_io_on`, written against the *enabled*
-setting, so no game runs the system unasked; a companion mod whose start has organizations turns it on whatever the rule
-says (`te_start_runs_organizations`, no in this mod and in the 1946 start). Off, the pulses' triggers fail on the rule and nothing else is evaluated.
+**On by default** since 2026-12-30 (the owner), after the 1946, 2026 and his own test games. The game rule
+`te_organizations_rule` turns it off. Everything reads it through `te_io_on`, written against the *disabled* setting, so a
+save from before the rule (1.8.0) runs the system from its next month; a companion mod whose start has organizations keeps
+it on whatever the rule says (`te_start_runs_organizations`, no in this mod and in the 1946 start). Off, the pulses' triggers fail on the rule and nothing else is evaluated.
 
 **Rules of thumb.** Soft limits, not gates: an outsider may apply to any organization and is only much less welcome, and
 the number of seats is limited by influence, not by a cap. Nothing goes by date: technology opens founding, and the AI
