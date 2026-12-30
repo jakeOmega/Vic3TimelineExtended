@@ -14,7 +14,7 @@ one answer. After that the main mod's own systems carry the game, as they do in
 any campaign. This guide covers what the 1946 start changes. For everything else,
 read the [main guide](../../../docs/player_guide/README.md).
 
-This is an early test build, and its events are still being checked and corrected.
+This is an alpha: it isn't polished yet, and its events are still being checked and corrected.
 
 ## Switching it on
 
@@ -22,10 +22,10 @@ You need Victoria 3 version 1.15 and both mods: Vic3TimelineExtended and the 194
 start. The two are made to match, so use a copy of the main mod that came with or
 after your copy of the 1946 start.
 
-1. Put the 1946 start's folder in your Victoria 3 `mod` folder, beside the main
-   mod. It isn't on the Steam Workshop.
+1. On the Steam Workshop, subscribe to both mods. If you have the 1946 start as a
+   folder instead, put it in your Victoria 3 `mod` folder.
 2. In the launcher, add both mods to one playset and enable them. The 1946 start
-   is listed as Vic3TimelineExtended - 1946 Start (test).
+   is listed as Vic3TimelineExtended - 1946 Start (Alpha).
 3. Put the 1946 start **after** Vic3TimelineExtended in the load order. The main
    guide tells you to load Vic3TimelineExtended last. With this start, it comes
    second to last.
@@ -1178,8 +1178,9 @@ A player's own empire has no floor under its stability and can fall at any time.
 
 ## Rough edges
 
-The AI has played eleven test games to January 1956 without a crash. Nobody has yet
-played it by hand for long. These things were off in one or more of them:
+The AI has played a dozen test games to January 1956 or later, one of them to February
+1961, without a crash. Nobody has yet played it by hand for long. These things were off
+in one or more of them:
 
 - Luxembourg and Iceland grow poor within two years and may go bankrupt.
 - Sweden, Denmark and Finland fall behind the United States during the 1950s. Most other countries of
@@ -1190,13 +1191,17 @@ played it by hand for long. These things were off in one or more of them:
 - Trieste had a civil war from 1951 that neither side could win. British troops now stay there until 1954,
   if Britain keeps the city.
 - Mongolia changed rulers too early.
+- The rebellions in Eastern Galicia, Lithuania and Lesser Poland all ended in July 1946. They should last longer now,
+  but no game has shown it yet. The air war and rebellions have been played only to June 1947 in this start.
 - A civil war broke out in the Soviet Union in June 1948 in one game and lasted nine months.
 - The United States spent its gold on rescuing its banks in 1952 and 1954 in one game and went into debt.
+  In the longest game it ran a deficit every year from 1954 and owed a very large sum by 1961.
 - Many ports stand empty, because every coastal state has one and trade needs fewer.
 - Many people are out of work in the first weeks of 1946, and hardly anybody is from 1948 on. In the
   United States and Italy that is fewer than there should be.
 - The economies of both Chinas hardly grew after 1948.
 
 China's civil war has ended every way: in some games the Communists won it, in others the Nationalists did
-or it stopped at a line. The war in Algeria was still going on when the newest long game ended. No test
-game has shown the occupation of Austria, the demand that Germany give up Austria, or anything after January 1956.
+or it stopped at a line. The war in Algeria was still going on when two games ended in January 1956. The newest
+parts, such as the occupation of Austria and the demand that Germany give up Austria, have had little testing. Only one
+game has gone past January 1956, and none past February 1961.

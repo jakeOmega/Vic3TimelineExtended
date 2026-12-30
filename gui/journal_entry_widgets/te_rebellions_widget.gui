@@ -97,14 +97,14 @@ types te_reb_widget_types
 				ignoreinvisible = yes
 				parentanchor = vcenter
 
-				te_ct_text = {
+				te_ct_line = {
 					minimumsize = { 432 -1 }
 					maximumsize = { 432 -1 }
 					fontsize = 19
 					default_format = "#b"
 					text = "te_reb_card_name"
 				}
-				te_ct_text = {
+				te_ct_line = {
 					minimumsize = { 432 -1 }
 					maximumsize = { 432 -1 }
 					text = "te_reb_card_seat"

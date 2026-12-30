@@ -49,6 +49,12 @@ def _name(folder: str) -> str | None:
         return None
 
 
+def _title(folder: str) -> str | None:
+    """The mod's name without its state: "(Alpha)" replaced "(test)", and a folder written before that is still ours."""
+    name = _name(folder)
+    return name and name.split(" (")[0]
+
+
 def _files(root: str) -> list[str]:
     return [os.path.relpath(os.path.join(folder, name), root)
             for folder, _, names in os.walk(root) for name in names]
@@ -67,7 +73,7 @@ def load_overlays() -> dict:
 
 def check_ours(out: str) -> None:
     """Refuse a folder that holds something other than this mod."""
-    if os.path.isdir(out) and os.listdir(out) and _name(out) != _name(MOD):
+    if os.path.isdir(out) and os.listdir(out) and _title(out) != _title(MOD):
         raise BuildError(f"{out} is not empty and holds something other than this mod")
 
 

@@ -11,8 +11,7 @@
 # vanilla's alliance and defensive pact, te_io_unbound what it does to organizations.
 # =================================================================
 te_neutrality = {  # REVIEWED 2026-12-28 (involvement): a restriction, like te_renunciation_of_war and vanilla's law commitment, which build none
-	# Borrowed until its own is rendered (icon_prompts.py).
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/non_colonization_agreement_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_neutrality.dds"
 	kind = directed
 	cost = 100
 

@@ -82,16 +82,39 @@ class TableWidthTests(unittest.TestCase):
         self.assertEqual([len(t) for t in tables], [3, 2])
         self.assertEqual(tables[0][0], ["Rule", "Default", "What it does"])
 
-    def test_long_columns_share_width_and_short_ones_stay_auto(self):
+    def test_a_table_that_fits_stays_auto_and_one_that_wraps_fills_the_page(self):
         wide, narrow = guide.markdown_tables(self.MARKDOWN)
-        spec = guide.column_spec(wide)
-        self.assertRegex(spec, r"^\(auto, auto, \d+fr\)$")
+        self.assertRegex(guide.column_spec(wide), r"^\(\d+fr, \d+fr, \d+fr\)$")
+        self.assertAlmostEqual(sum(guide.column_widths(wide)), guide.TEXT_WIDTH_PT)
         self.assertIsNone(guide.column_spec(narrow))
+
+    def test_no_column_is_narrower_than_its_longest_word(self):
+        # The game rules table once gave "Construction" and "Chapter" a sliver each.
+        rows = [
+            ["Rule", "Default", "Settings and what they control", "Chapter"],
+            ["Free Market Construction", "Without Retooling Costs", "Construction is a good. " * 30,
+             "Economy and construction"],
+            ["Global Warming", "Enabled", "Emissions and climate.", "Climate and pollution"],
+        ]
+        widths = guide.column_widths(rows)
+        for column, width in enumerate(widths):
+            longest = max(w for r, row in enumerate(rows) for w in guide._word_widths(row[column], r == 0))
+            self.assertGreaterEqual(width, longest + guide.CELL_INSET_PT)
+        self.assertEqual(max(widths), widths[2])
+
+    def test_every_table_of_the_guide_has_room_for_its_words(self):
+        for rows in guide.markdown_tables(guide.combined_markdown()):
+            widths = guide.column_widths(rows) or []
+            for column, width in enumerate(widths):
+                longest = max(
+                    (w for r, row in enumerate(rows) if column < len(row)
+                     for w in guide._word_widths(row[column], r == 0)), default=0)
+                self.assertGreaterEqual(width, longest + guide.CELL_INSET_PT, rows[0])
 
     def test_widths_applied_in_order_and_skipped_on_mismatch(self):
         body = "#table(\n  columns: 3,\n)\n#table(\n  columns: 2,\n)\n"
         out = guide.apply_column_widths(body, self.MARKDOWN)
-        self.assertIn("columns: (auto, auto,", out)
+        self.assertIn("columns: (", out)
         self.assertIn("columns: 2,", out)
         self.assertEqual(guide.apply_column_widths("#table(\n  columns: 3,\n)\n", self.MARKDOWN),
                          "#table(\n  columns: 3,\n)\n")
@@ -163,7 +186,7 @@ class StyleRuleTests(GuideDirTestCase):
         self.assertIn("mod-path", self.rules("See common/laws/x.txt for details.\n"))
         self.assertIn("raw-html", self.rules("Line one<br>line two.\n"))
         # Code spans and link targets are not prose.
-        self.assertEqual(self.rules("Type `je_banking_cycle` in [the wiki](https://x.org/a_b).\n"), set())
+        self.assertEqual(self.rules("Type `je_banking_cycle` in [the list](https://steamcommunity.com/sharedfiles/filedetails/?id=a_b).\n"), set())
 
     def test_structure_rules(self):
         self.assertIn("heading-skip", self.rules("Intro.\n\n#### Too deep\n\nText.\n"))
@@ -178,6 +201,27 @@ class StyleRuleTests(GuideDirTestCase):
         self.assertEqual(self.rules("Text.\n\n<!-- screenshot: the panel -->\n\nMore text.\n"), set())
         # An image alone in its paragraph is a figure (the missing file is a broken link, not this rule).
         self.assertNotIn("inline-image", self.rules("Text.\n\n![Caption.](images/x.png)\n\nMore.\n"))
+
+    def test_long_paragraphs_are_noted(self):
+        long, short = "word " * (style.MAX_WORDS + 1), "word " * style.MAX_WORDS
+        table = "| A | B |\n|---|---|\n| x | {} |\n"
+        half = "word " * (style.MAX_WORDS // 2 + 1)
+        for body in (long, "Text.\n\n- One.\n- " + half + "\n  " + half, table.format(long)):
+            self.assertIn("long-paragraph", self.rules(body + "\n"))
+        for body in (short, half + "\n\n" + half, "- " + half + "\n- " + half, table.format(short)):
+            self.assertNotIn("long-paragraph", self.rules(body + "\n"))
+        self.assertNotIn("long-paragraph", self.rules(long + "<!-- style: allow long-paragraph -->\n"))
+
+    def test_links_that_leave_the_guides(self):
+        for target in ("../systems/mod_systems/organizations.md", "https://example.com/", "STYLE.md"):
+            self.assertIn("outside-link", self.rules("See [it](" + target + ").\n"), target)
+        self.assertNotIn("outside-link", self.rules("See [it](" + style.ALLOWED_SITES[1] + ") or [this](#chapter).\n"))
+
+    def test_companion_guides_link_only_to_guides(self):
+        self.assertEqual(len(style.companion_paths()), 2)
+        for path in style.companion_paths():
+            findings = style.lint_companion(path)
+            self.assertEqual([f.format() for f in findings if f.rule not in style.NOTE_RULES], [])
 
     def test_suppression_comment_at_end_of_line(self):
         self.assertEqual(self.rules("Press the key in the corner. <!-- style: allow ai-vocab -->\n"), set())
