@@ -1,6 +1,6 @@
 # Rebellions play-test checklist
 
-`docs/systems/mod_systems/rebellions.md`. Off (`te_reb_on = { always = no }`): a test game sets it to `yes` in its own copy. In-game checks do not gate a merge.
+`docs/systems/mod_systems/rebellions.md`. On since 2026-12-29 (`te_reb_on`). In-game checks do not gate a merge.
 
 `grep TE_REB debug.log` lists every start and end with the state, the country and the date, and every five years a census: organizations that are Armed, movements that could rise at that moment, how many of those have no state to rise in, and rebellions going. Its second line, `census_stopped`, says what stops the Armed ones: their kind, an armed wing under 5 (10 until the second game below), activism under 50%, or the rest after an earlier rebellion. Each has two figures: how many it stops, and how many it alone stops.
 
