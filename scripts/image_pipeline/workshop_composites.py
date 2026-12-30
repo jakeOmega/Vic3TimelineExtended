@@ -32,7 +32,9 @@ Output goes to build/workshop_composites/ (gitignored). The pictures are the com
 gfx/state_pictures/*.dds, as players see them; a sparse checkout without gfx/ can point
 --pictures at a full checkout's folder. The base game's picture and the fonts (EB Garamond)
 come from the game install (path_constants.base_game_path), or from --vanilla-pictures and
---fonts. Needs Pillow (the project .venv has it).
+--fonts. desc_starts, the two banners that link to the start mods' pages, is cut from the owner's
+map screenshots, which aren't in the repo: --shots names their folder, and without it a run of
+every image leaves the banners out. Needs Pillow (the project .venv has it).
 """
 
 from __future__ import annotations
@@ -143,7 +145,9 @@ GOLD, GOLD_HI, CREAM, COLUMN = ws.GOLD, ws.GOLD_HI, ws.CREAM, ws.COLUMN
 
 
 def pic(key: str) -> Image.Image:
-    """A state picture by its key; `van:<name>` is the base game's."""
+    """A state picture by its key; `van:<name>` is the base game's, `shot:<file>` a screenshot in --shots."""
+    if key.startswith("shot:"):
+        return Image.open(SHOTS / key[5:]).convert("RGB")
     if key.startswith("van:"):
         return Image.open(VANILLA_PICTURES / f"{key[4:]}.dds").convert("RGB")
     return Image.open(PICTURES / f"te_{key}.dds").convert("RGB")
@@ -452,6 +456,46 @@ def desc_section(counts, title="Technology, Laws and Society"):
     return cv.finish().crop((0, 0, DW, cv.band_h))
 
 
+# The two start mods' banners. Each is an image of its own, so that each links to its own page; full width and
+# one above the other, since Steam only shrinks an image (max-width) and two halves would have to be 315 px wide.
+# (year, what it is, the screenshot, its crop: 4.2 times as wide as high, the subject right of center)
+STARTS = [
+    ("1946", "Germany in four zones, and empires near their end",
+     "shot:1946_europe_map.png", (0, 545, 1640, 936)),
+    ("2026", "The powers, alliances and wars of the present day",
+     "shot:2026_europe.png", (860, 660, 2760, 1112)),
+]
+
+
+def desc_starts(counts):
+    return [start_banner(*row) for row in STARTS]
+
+
+def start_banner(year, line, shot, box, h=300):
+    im = pic(shot)
+    if im.width >= box[2] and im.height >= box[3]:
+        im = im.crop(box)
+    body = im.resize((DW, h), Image.LANCZOS)
+    shade = Image.new("L", (DW, h), 0)  # dark on the left for the text, clear over the map's subject
+    sd = ImageDraw.Draw(shade)
+    for x in range(DW):
+        sd.line([(x, 0), (x, h)], fill=round(246 * min(1, max(0, (980 - x) / 240))) if x > 740 else 246)
+    body.paste(ws.BAND_BOT, (0, 0), shade)
+    d = ImageDraw.Draw(body)
+    d.text((44, 58), "Start in", font=F("Italic", 46), fill=(238, 206, 146), anchor="ls")
+    d.text((40, 180), year, font=F("SemiBold", 150), fill=GOLD_HI, anchor="ls")
+    y = text_block(d, 440, 66, wrap(line, F("Medium", 38), 310), F("Medium", 38), CREAM, 44, anchor="la")
+    d.text((440, max(y + 12, 226)), "Companion mod, early alpha", font=F("Italic", 30), fill=(238, 206, 146), anchor="la")
+    label, bf = f"Get the {year} start", F("SemiBold", 38)
+    w = d.textlength(label, font=bf)
+    d.rounded_rectangle([44, 216, 44 + w + 84, 276], radius=10, fill=(120, 30, 40), outline=GOLD_HI, width=3)
+    d.text((44 + 24, 246), label, font=bf, fill=CREAM, anchor="lm")
+    ax = 44 + w + 46
+    d.polygon([(ax, 234), (ax + 16, 246), (ax, 258)], fill=GOLD_HI)
+    d.rectangle([0, 0, DW - 1, h - 1], outline=GOLD, width=4)
+    return body
+
+
 # name -> (builder, is a description image); a builder returns an image or a list of them
 BUILDERS = {
     "carousel_state_pictures": (carousel_state_pictures, False),
@@ -461,6 +505,7 @@ BUILDERS = {
     "desc_eras": (desc_eras, True),
     "desc_systems": (desc_systems, True),
     "desc_section": (desc_section, True),
+    "desc_starts": (desc_starts, True),
 }
 
 
@@ -474,7 +519,7 @@ def render(name, counts):
 
 
 def main(argv=None) -> int:
-    global PICTURES, VANILLA_PICTURES
+    global PICTURES, VANILLA_PICTURES, SHOTS
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[1],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("names", nargs="*", help="images to draw (default: all)")
@@ -482,6 +527,7 @@ def main(argv=None) -> int:
                     help=f"output folder (default: {DEFAULT_OUT.relative_to(MOD_ROOT)})")
     ap.add_argument("--pictures", type=Path, default=PICTURES, help="the mod's gfx/state_pictures folder")
     ap.add_argument("--vanilla-pictures", type=Path, help="the base game's gfx/state_pictures (default: the install's)")
+    ap.add_argument("--shots", type=Path, help="folder with the start mods' map screenshots, for desc_starts")
     ap.add_argument("--fonts", type=Path, help="folder with EBGaramond-*.ttf (default: the game install's)")
     ap.add_argument("--preview", action="store_true",
                     help="also write each at the size Steam shows it: 630 px (description) or 640 (carousel)")
@@ -510,13 +556,15 @@ def main(argv=None) -> int:
     if not (ws.FONT_DIR / "EBGaramond-SemiBold.ttf").is_file():
         print(f"EB Garamond not found in {ws.FONT_DIR}; pass --fonts", file=sys.stderr)
         return 1
-    PICTURES = args.pictures
+    PICTURES, SHOTS = args.pictures, args.shots
+    if "desc_starts" in args.names and SHOTS is None:
+        ap.error("desc_starts needs --shots")
     VANILLA_PICTURES = args.vanilla_pictures or Path(base_game_path) / "game" / "gfx" / "state_pictures"
     if not (PICTURES / "te_urban_european_1.dds").is_file():
         print(f"no state pictures in {PICTURES}; pass --pictures (a sparse checkout has no gfx/)", file=sys.stderr)
         return 1
     args.out.mkdir(parents=True, exist_ok=True)
-    for name in args.names or list(BUILDERS):
+    for name in args.names or [n for n in BUILDERS if n != "desc_starts" or SHOTS]:
         desc = BUILDERS[name][1]
         for stem, img in render(name, counts):
             path = args.out / f"{stem}.jpg"
