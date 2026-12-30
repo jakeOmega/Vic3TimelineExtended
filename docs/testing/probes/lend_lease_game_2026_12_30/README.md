@@ -36,3 +36,12 @@ Before it: what `../lend_lease_2026_12_30/README.md` says under **Before**.
 **First run (laptop, 2026-12-30, at dadcb30a).** No load errors. Nothing was signed: `can_create_treaty` is never true without a `binding_period`, and
 both checks lacked one (tested live on four articles). The arms pact with Brazil itself was made. Brazil's market used 20 to 25 small arms, so a
 third came to under the 10 a treaty moves; a share of 5 or more is now sent as 10. Memory peaked at 50.6 GB.
+
+**Second run (laptop, 2026-12-30, at 41cbacf8, steps 1 to 4 and 6).** No load errors. Two days after the agreement Spain got 47 small arms and 10
+artillery (a third of its use of each) and Brazil, by Send Arms, 10 small arms; each treaty held the mark, and prices fell in both markets. On
+1 March Britain handed back 13,452, nothing was signed again, and the self-check said OK. Influence was 944, against 946 in the first run with the
+arms pact alone. When the world war ended, the agreement and Spain's shipments ended. **So did Brazil's, which was wrong**: it was at war, used 23
+small arms, and the pact stood. Two causes fit, and the log can't tell them apart: the enemy's hunt for the convoys took a 7.6 share under 5, or
+the client list, empty until Brazil was added, was read before it existed. Both are changed since, and every end now logs its reason
+(`TE_SH ended`). Not run in game since. The diplomacy panel listed the treaties; their text was not read. Memory peaked at 50.9 GB: make the
+variant smaller before another run on the laptop.

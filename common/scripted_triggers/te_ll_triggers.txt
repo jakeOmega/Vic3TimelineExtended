@@ -114,7 +114,10 @@ te_sh_is_orphan = {
 		target_country = {
 			save_temporary_scope_as = te_sh_t_to
 			scope:te_sh_d = {
-				NOT = { is_target_in_variable_list = { name = te_sh_to target = scope:te_sh_t_to } }
+				NAND = {
+					has_variable_list = te_sh_to
+					is_target_in_variable_list = { name = te_sh_to target = scope:te_sh_t_to }
+				}
 			}
 		}
 	}

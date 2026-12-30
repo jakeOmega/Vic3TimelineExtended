@@ -34,6 +34,7 @@ back the 10 influence `goods_transfer` costs, and keeps the AI from leaving it. 
   and by a fifth of what the donor's market makes, over all its clients. The five together are worth at most the budget: 1% of the donor's GDP a
   year for Lend-Lease, over all its clients, and the month's payment for Send Arms.
 - **A small army.** A treaty moves at least 10. A share of 5 to 10 is sent as 10, so most small clients still get rifles; under 5, nothing.
+  One already running stays down to 2.5, so an enemy hunting the convoys doesn't end it.
 - **Asked by hand.** `can_create_treaty` takes no goods input, and `create_treaty` signs an order far over the caps, so `te_sh_could_ship`,
   `te_sh_want` and `te_sh_good` ask `goods_transfer`'s conditions.
 - **When.** The donor's monthly pulse (`te_sh_month`) hands back the money, then signs, resizes or ends each shipment. One is replaced only when the
@@ -51,6 +52,10 @@ before. Rebels inside a country have no market, so Arm the Rebels is money only.
 
 The probe (`docs/testing/probes/lend_lease_2026_12_30/`, laptop, 2026-12-30) saw script sign goods treaties with two countries at war, replace one in
 the same effect, take a variable as the quantity, and the goods arrive. The sender's budget held both the purchase and the sale, at the client's
-price as `te_sh_price` works it out; the client's held neither. The systems themselves have not been run. Influence: each goods treaty took 15 from Britain,
-not 10 (a lobby's clout moves an article's cost by up to half), so the mark's 10 is about right on average. Self-check `arms_shipment`; list in
+price as `te_sh_price` works it out; the client's held neither. Influence: each goods treaty took 15 from Britain,
+not 10 (a lobby's clout moves an article's cost by up to half), so the mark's 10 is about right on average.
+
+The systems themselves ran the same day (`docs/testing/probes/lend_lease_game_2026_12_30/`): the agreement, shipments by both systems, the money handed
+back and the end with the world war all worked. A small Send Arms shipment ended when the Lend-Lease agreement did, which it shouldn't have; the two
+likely causes are changed, and that has not been seen in game. Each signing, end and hand-back logs a `TE_SH` line. Self-check `arms_shipment`; list in
 `docs/testing/lend-lease-playtest.md`.

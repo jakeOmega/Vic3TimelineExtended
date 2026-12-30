@@ -56,6 +56,7 @@ te_sh_month = {
 		every_scope_treaty = {
 			limit = { te_sh_is_orphan = yes }
 			withdraw = { country = scope:te_sh_d }
+			scope:te_sh_d = { debug_log = "TE_SH ended a shipment with nothing behind it date=[TimeKeeper.GetCurrentDate.GetString]" }
 		}
 		if = {
 			limit = { has_variable_list = te_sh_to }
@@ -108,7 +109,10 @@ te_sh_call = {
 
 # Whom it ships to: every Lend-Lease client, and the one it sends arms to, once each. Scope: scope:te_sh_d.
 te_sh_list = {
-	clear_variable_list = te_sh_to
+	if = {
+		limit = { has_variable_list = te_sh_to }
+		clear_variable_list = te_sh_to
+	}
 	set_variable = { name = te_sh_lent value = 0 }
 	every_scope_treaty = {
 		every_scope_article = {
@@ -127,7 +131,10 @@ te_sh_list = {
 		limit = {
 			te_proxy_war_on = yes
 			has_variable = te_px_client
-			NOT = { is_target_in_variable_list = { name = te_sh_to target = var:te_px_client } }
+			NAND = {
+				has_variable_list = te_sh_to
+				is_target_in_variable_list = { name = te_sh_to target = var:te_px_client }
+			}
 		}
 		add_to_variable_list = { name = te_sh_to target = var:te_px_client }
 	}
@@ -186,11 +193,18 @@ te_sh_want = {
 			multiply = var:te_sh_part
 		}
 	}
-	# A small army still gets the least a treaty moves, where its share comes to half of that
+	# A small army still gets the least a treaty moves, where its share comes to half of that. Once it does, a share of
+	# a quarter is enough: the enemy hunting the convoys (te_px_hunted) takes four tenths off.
 	if = {
 		limit = {
 			var:te_sh_want_$GOOD$ < te_sh_least
-			var:te_sh_want_$GOOD$ >= te_sh_half_least
+			OR = {
+				var:te_sh_want_$GOOD$ >= te_sh_half_least
+				AND = {
+					var:te_sh_now > 0
+					var:te_sh_want_$GOOD$ >= te_sh_quarter_least
+				}
+			}
 		}
 		set_variable = { name = te_sh_want_$GOOD$ value = te_sh_least }
 	}
@@ -334,8 +348,11 @@ te_sh_hand_back = {
 			value = var:te_sh_due
 			multiply = -1
 		}
-		scope:te_sh_c = { add_treasury = scope:te_sh_d.var:te_sh_due }
-		debug_log = "TE_SH handed back [THIS.Var('te_sh_due').GetValue|0] from [THIS.GetCountry.GetTagName] to [SCOPE.sCountry('te_sh_c').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		scope:te_sh_c = {
+			add_treasury = scope:te_sh_d.var:te_sh_due
+			debug_log = "TE_SH the next line's money goes to [THIS.GetCountry.GetTagName]"
+		}
+		debug_log = "TE_SH handed back [THIS.Var('te_sh_due').GetValue|0] from [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 
@@ -363,6 +380,7 @@ te_sh_good = {
 				limit = { te_sh_is_shipment_of = { GOOD = $GOOD$ } }
 				withdraw = { country = scope:te_sh_d }
 			}
+			debug_log = "TE_SH ended $GOOD$ [THIS.Var('te_sh_now').GetValue|0], wanted [THIS.Var('te_sh_want_$GOOD$').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		if = {
 			limit = {
@@ -427,10 +445,10 @@ te_sh_sign = {
 			}
 		}
 		set_variable = te_sh_signed
-		debug_log = "TE_SH signed $GOOD$ [THIS.Var('te_sh_order').GetValue|0] (was [THIS.Var('te_sh_now').GetValue|0]) from [THIS.GetCountry.GetTagName] to [SCOPE.sCountry('te_sh_c').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SH signed $GOOD$ [THIS.Var('te_sh_order').GetValue|0] (was [THIS.Var('te_sh_now').GetValue|0]) from [THIS.GetCountry.GetTagName] to [THIS.Var('te_sh_sending').GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	else = {
-		debug_log = "TE_SH refused by the engine $GOOD$ from [THIS.GetCountry.GetTagName] to [SCOPE.sCountry('te_sh_c').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SH refused by the engine $GOOD$ from [THIS.GetCountry.GetTagName] to [THIS.Var('te_sh_sending').GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	remove_variable = te_sh_sending
 }
@@ -588,7 +606,7 @@ te_ll_sign = {
 		scope:te_ll_donor = { te_sh_call = yes }
 	}
 	else = {
-		debug_log = "TE_LL lend-lease refused by the engine donor=[SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] client=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_LL lend-lease refused by the engine client=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 
