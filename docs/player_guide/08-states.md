@@ -359,8 +359,8 @@ Across Heritages game rule decides what it becomes:
 
 | Setting | A pop whose heritage group none of your primary cultures shares |
 |---|---|
-| Unrestricted (the default) | Joins your majority culture, as in the base game. |
-| Hybrid Cultures | Takes up your majority's language and keeps its heritage, in a hybrid culture such as Anglophone African. It joins your majority culture only under a Bodily Autonomy law that allows it, unless its people are neighbors of yours (below). |
+| Hybrid Cultures (the default) | Takes up your majority's language and keeps its heritage, in a hybrid culture such as Anglophone African. It joins your majority culture only under a Bodily Autonomy law that allows it, unless its people are neighbors of yours (below). |
+| Unrestricted | Joins your majority culture, as in the base game. |
 | None | Stays as it is until a Bodily Autonomy law allows it to join your majority culture, unless its people are neighbors of yours (below). No hybrid cultures form. |
 
 Your majority culture is worked out state by state: the primary culture of
