@@ -15,7 +15,7 @@ on_monthly_pulse = {
 		te_late_start_united_nations
 		te_late_start_nuclear_programs
 		te_late_start_empires_and_spies
-		te_late_start_wings_and_rebels
+		te_late_start_rebels
 		te_late_start_settlements
 		te_late_start_transfers
 		te_late_start_quiet_borders
@@ -677,16 +677,15 @@ te_late_start_nuclear_programs = {
 	}
 }
 
-# The month after the start: the air wings of 1946 checked, and the rebellions that were already under way
-te_late_start_wings_and_rebels = {
+# The month after the start: the rebellions that were already under way
+te_late_start_rebels = {
 	trigger = {
 		game_date >= 1946.1.15
 		game_date < 1946.6.1
-		NOT = { has_global_variable = te_late_start_wings_and_rebels_done }
+		NOT = { has_global_variable = te_late_start_rebels_done }
 	}
 	effect = {
-		set_global_variable = te_late_start_wings_and_rebels_done
-		te_late_start_check_air_wings = yes
+		set_global_variable = te_late_start_rebels_done
 		if = {
 			limit = { te_reb_on = yes }
 			te_late_start_rebellions_begin = yes
@@ -712,6 +711,7 @@ te_late_start_empires_and_spies = {
 			}
 			set_global_variable = te_late_start_systems_checked
 			te_late_start_selfcheck_systems = yes
+			te_late_start_check_air_wings = yes
 		}
 		if = {
 			limit = {

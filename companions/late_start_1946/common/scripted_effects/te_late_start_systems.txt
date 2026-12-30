@@ -355,7 +355,8 @@ te_late_start_wings_stand = {
 	te_aw_set_split = { ALL = 1 IND = $INDUSTRY$ RAIL = $RAILWAYS$ CITY = 0 }
 }
 
-# Any scope, in February 1946: the bases have their people and the wings are still there
+# Any scope, in April 1946: the bases have their people and the wings are still there. Not in February, when the bases are
+# still hiring: a third of them were supplied then in the test game, and nine tenths of the Soviet ones in April
 te_late_start_check_air_wings = {
 	if = {
 		limit = {
