@@ -34,6 +34,30 @@ te_md_granted = {
 		}
 	}
 }
+# The treaty being drafted has the source grant its target $TYPE$ too. Scope: article, in can_ratify, which
+# is asked of the whole draft as it is sent, whichever article went in first.
+te_md_drafted = {
+	scope:treaty ?= {
+		any_scope_article_option = {
+			has_type = $TYPE$
+			source_country = scope:source_country
+		}
+	}
+}
+# It binds the two in some closer way: vanilla's articles for that don't name the mod's in their
+# mutual_exclusions.
+te_md_pact_drafted = {
+	scope:treaty ?= {
+		any_scope_article_option = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+				has_type = establish_protectorate
+				has_type = establish_tributary
+			}
+		}
+	}
+}
 # The ordinary version ($TYPE$) from the same source stands in another treaty than the one being
 # renegotiated. Scope: country, the source, in can_ratify.
 te_md_ordinary_elsewhere = {

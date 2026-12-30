@@ -64,6 +64,15 @@ class SwitchTests(unittest.TestCase):
                     self.assertNotRegex(path.read_text(encoding="utf-8-sig"), r"\bte_reb_start = \{", str(path))
 
 
+class GameRuleTests(unittest.TestCase):
+    def test_one_rule_turns_both_off_and_an_older_save_has_them_on(self):
+        rule = _block(_read("common/game_rules/extra_game_rules.txt"), "te_rebellions_rule")
+        self.assertIn("default = te_rebellions_enabled", rule)
+        for name, rel in (("te_reb_on", "te_rebellion_triggers.txt"), ("te_proxy_war_on", "te_proxy_war_triggers.txt")):
+            body = _block(_read(f"common/scripted_triggers/{rel}"), name)
+            self.assertIn("NOT = { has_game_rule = te_rebellions_disabled }", body)
+
+
 class RecordTests(unittest.TestCase):
     def test_every_variable_is_cleared(self):
         code = EFFECTS + EVENTS + SGUIS
