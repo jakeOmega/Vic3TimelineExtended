@@ -13360,7 +13360,7 @@
  te_io_ch_ours_line:0 "[GetPlayer.GetCustom('te_io_ch_ours_t')]"
  te_io_ch_ours_none:0 "We have none. It takes Catholicism as our state religion, or 10% of our people being Catholic."
  te_io_ch_ours_tt:0 "#header $te_io_ch_sec$#!\n[GetPlayer.GetCustom('te_io_ch_ours_tt_t')]"
- te_io_ch_ours_tt_member:0 "$te_io_ch_ours_tt_minority$\n\nGives us [GetPlayer.MakeScope.ScriptValue('te_io_ch_show_legit')|+1] [concept_legitimacy] and [GetPlayer.MakeScope.ScriptValue('te_io_ch_show_devout')|+1] approval from the [GetInterestGroupVariant('ig_devout', GetPlayer).GetName]. Both change with every 5 points of Standing."
+ te_io_ch_ours_tt_member:0 "$te_io_ch_ours_tt_minority$\n\nGives us [GetPlayer.MakeScope.ScriptValue('te_io_ch_show_legit')|+1] [concept_legitimacy] and [GetPlayer.MakeScope.ScriptValue('te_io_ch_show_devout')|+1] approval from the [GetInterestGroupVariant('ig_devout', GetPlayer).GetName]."
  te_io_ch_ours_tt_minority:0 "It moves a point a month toward #v [GetPlayer.MakeScope.ScriptValue('te_io_ch_target')|0]#!:$te_io_our_all$[GetPlayer.GetCustom('te_io_ch_radical_t')]"
  te_io_ch_pope:0 "The pope's own country: [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]."
  te_io_ch_pope_none:0 "The pope rules no country."
