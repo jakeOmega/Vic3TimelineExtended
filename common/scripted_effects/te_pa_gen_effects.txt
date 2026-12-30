@@ -117377,6 +117377,304 @@ te_pa_gen_no_resume = {
 	te_pa_month_shift = { VAR = te_pa_putoff_until_law_proprietary_citizenship }
 }
 
+# Scope: a company. Its variable TO takes the law in force in the group of the law numbered by its variable
+# VAR (the law table's number), as a law type.
+te_pa_gen_law_n_from = {
+	if = {
+		limit = { OR = { var:$VAR$ ?= 1 var:$VAR$ ?= 2 var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 5 var:$VAR$ ?= 6 var:$VAR$ ?= 7 var:$VAR$ ?= 8 } exists = owner.active_law:lawgroup_economic_system }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_economic_system.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 9 var:$VAR$ ?= 10 var:$VAR$ ?= 11 } exists = owner.active_law:lawgroup_labor_rights }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_labor_rights.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 12 var:$VAR$ ?= 13 var:$VAR$ ?= 14 var:$VAR$ ?= 63 } exists = owner.active_law:lawgroup_childrens_rights }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_childrens_rights.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 15 var:$VAR$ ?= 16 var:$VAR$ ?= 17 var:$VAR$ ?= 18 var:$VAR$ ?= 19 var:$VAR$ ?= 20 var:$VAR$ ?= 64 } exists = owner.active_law:lawgroup_labour_associations }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_labour_associations.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 21 var:$VAR$ ?= 22 var:$VAR$ ?= 23 } exists = owner.active_law:lawgroup_ministry_of_labor }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_labor.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 24 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 28 var:$VAR$ ?= 29 } exists = owner.active_law:lawgroup_antitrust }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_antitrust.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 30 var:$VAR$ ?= 31 var:$VAR$ ?= 32 } exists = owner.active_law:lawgroup_resource_transition }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_resource_transition.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 33 var:$VAR$ ?= 34 var:$VAR$ ?= 35 var:$VAR$ ?= 36 } exists = owner.active_law:lawgroup_automation_policy }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_automation_policy.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 37 var:$VAR$ ?= 38 var:$VAR$ ?= 39 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 42 } exists = owner.active_law:lawgroup_intellectual_property }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_intellectual_property.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 43 var:$VAR$ ?= 44 var:$VAR$ ?= 45 var:$VAR$ ?= 46 var:$VAR$ ?= 47 var:$VAR$ ?= 48 var:$VAR$ ?= 49 } exists = owner.active_law:lawgroup_financial_regulation }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_financial_regulation.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 50 var:$VAR$ ?= 51 var:$VAR$ ?= 52 var:$VAR$ ?= 53 } exists = owner.active_law:lawgroup_electoral_finance }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_electoral_finance.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 54 var:$VAR$ ?= 55 var:$VAR$ ?= 56 } exists = owner.active_law:lawgroup_trade_policy }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_trade_policy.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 57 var:$VAR$ ?= 58 var:$VAR$ ?= 59 var:$VAR$ ?= 60 var:$VAR$ ?= 61 var:$VAR$ ?= 62 } exists = owner.active_law:lawgroup_colonization }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_colonization.type }
+	}
+}
+
+# Scope: a political movement, an organization. Its variable TO takes the law in force in the group of the law
+# numbered by its variable VAR (ORG_DEMAND_LAWS' number), as a law type.
+te_pa_gen_od_from = {
+	if = {
+		limit = { OR = { var:$VAR$ ?= 1 var:$VAR$ ?= 168 } exists = owner.active_law:lawgroup_labor_rights }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_labor_rights.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 2 var:$VAR$ ?= 208 } exists = owner.active_law:lawgroup_childrens_rights }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_childrens_rights.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 77 var:$VAR$ ?= 97 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 209 } exists = owner.active_law:lawgroup_labour_associations }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_labour_associations.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 5 var:$VAR$ ?= 81 } exists = owner.active_law:lawgroup_ministry_of_labor }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_labor.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 6 var:$VAR$ ?= 15 var:$VAR$ ?= 16 var:$VAR$ ?= 205 } exists = owner.active_law:lawgroup_automation_policy }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_automation_policy.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 7 var:$VAR$ ?= 32 var:$VAR$ ?= 35 var:$VAR$ ?= 173 var:$VAR$ ?= 195 } exists = owner.active_law:lawgroup_judiciary }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_judiciary.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 8 var:$VAR$ ?= 20 var:$VAR$ ?= 61 var:$VAR$ ?= 175 } exists = owner.active_law:lawgroup_antitrust }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_antitrust.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 9 var:$VAR$ ?= 22 var:$VAR$ ?= 65 } exists = owner.active_law:lawgroup_electoral_finance }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_electoral_finance.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 10 var:$VAR$ ?= 28 var:$VAR$ ?= 57 var:$VAR$ ?= 68 var:$VAR$ ?= 108 } exists = owner.active_law:lawgroup_army_model }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_army_model.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 11 var:$VAR$ ?= 12 var:$VAR$ ?= 13 var:$VAR$ ?= 14 } exists = owner.active_law:lawgroup_frontier_ai_control }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_frontier_ai_control.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 17 var:$VAR$ ?= 46 var:$VAR$ ?= 58 var:$VAR$ ?= 69 var:$VAR$ ?= 89 } exists = owner.active_law:lawgroup_policing }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_policing.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 18 var:$VAR$ ?= 19 var:$VAR$ ?= 74 var:$VAR$ ?= 91 var:$VAR$ ?= 92 var:$VAR$ ?= 93 var:$VAR$ ?= 181 } exists = owner.active_law:lawgroup_bureaucracy }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_bureaucracy.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 21 var:$VAR$ ?= 33 var:$VAR$ ?= 50 var:$VAR$ ?= 51 var:$VAR$ ?= 62 } exists = owner.active_law:lawgroup_family_reproductive_policy }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_family_reproductive_policy.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 23 var:$VAR$ ?= 24 var:$VAR$ ?= 95 var:$VAR$ ?= 100 var:$VAR$ ?= 117 } exists = owner.active_law:lawgroup_inheritance }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_inheritance.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 40 var:$VAR$ ?= 55 var:$VAR$ ?= 66 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 212 } exists = owner.active_law:lawgroup_governance_principles }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_governance_principles.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 56 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } exists = owner.active_law:lawgroup_distribution_of_power }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_distribution_of_power.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 29 var:$VAR$ ?= 30 var:$VAR$ ?= 76 var:$VAR$ ?= 94 var:$VAR$ ?= 98 var:$VAR$ ?= 107 } exists = owner.active_law:lawgroup_economic_system }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_economic_system.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 31 var:$VAR$ ?= 166 var:$VAR$ ?= 190 } exists = owner.active_law:lawgroup_taxation }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_taxation.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 34 var:$VAR$ ?= 36 var:$VAR$ ?= 37 var:$VAR$ ?= 203 } exists = owner.active_law:lawgroup_intellectual_property }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_intellectual_property.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 39 var:$VAR$ ?= 43 var:$VAR$ ?= 49 var:$VAR$ ?= 60 } exists = owner.active_law:lawgroup_criminal_justice }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_criminal_justice.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 59 var:$VAR$ ?= 96 } exists = owner.active_law:lawgroup_free_speech }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_free_speech.type }
+	}
+	else_if = {
+		limit = { var:$VAR$ ?= 44 exists = owner.active_law:lawgroup_ministry_of_thought_control }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_thought_control.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 45 var:$VAR$ ?= 54 } exists = owner.active_law:lawgroup_ministry_of_propaganda }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_propaganda.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 48 var:$VAR$ ?= 116 } exists = owner.active_law:lawgroup_ministry_of_religion }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_religion.type }
+	}
+	else_if = {
+		limit = { var:$VAR$ ?= 52 exists = owner.active_law:lawgroup_internet_governance }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_internet_governance.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 53 var:$VAR$ ?= 63 var:$VAR$ ?= 64 var:$VAR$ ?= 174 var:$VAR$ ?= 176 } exists = owner.active_law:lawgroup_financial_regulation }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_financial_regulation.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 75 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 } exists = owner.active_law:lawgroup_internal_security }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_internal_security.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 78 var:$VAR$ ?= 178 } exists = owner.active_law:lawgroup_ministry_of_intelligence_and_security }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_intelligence_and_security.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 79 var:$VAR$ ?= 88 var:$VAR$ ?= 207 } exists = owner.active_law:lawgroup_migration }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_migration.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 80 var:$VAR$ ?= 171 } exists = owner.active_law:lawgroup_ministry_of_refugee_affairs }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_refugee_affairs.type }
+	}
+	else_if = {
+		limit = { var:$VAR$ ?= 82 exists = owner.active_law:lawgroup_ministry_of_culture }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_culture.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 83 var:$VAR$ ?= 192 var:$VAR$ ?= 193 } exists = owner.active_law:lawgroup_resource_transition }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_resource_transition.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 84 var:$VAR$ ?= 191 } exists = owner.active_law:lawgroup_ministry_of_the_environment }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_the_environment.type }
+	}
+	else_if = {
+		limit = { var:$VAR$ ?= 85 exists = owner.active_law:lawgroup_right_to_information }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_right_to_information.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 99 var:$VAR$ ?= 113 } exists = owner.active_law:lawgroup_trade_policy }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_trade_policy.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 103 var:$VAR$ ?= 104 var:$VAR$ ?= 105 var:$VAR$ ?= 109 var:$VAR$ ?= 110 var:$VAR$ ?= 112 } exists = owner.active_law:lawgroup_navy_model }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_navy_model.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 177 } exists = owner.active_law:lawgroup_land_reform }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_land_reform.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 120 var:$VAR$ ?= 206 } exists = owner.active_law:lawgroup_education_system }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_education_system.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 135 } exists = owner.active_law:lawgroup_language_policy }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_language_policy.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 137 var:$VAR$ ?= 139 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 } exists = owner.active_law:lawgroup_minority_rights }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_minority_rights.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 126 var:$VAR$ ?= 127 var:$VAR$ ?= 194 var:$VAR$ ?= 204 } exists = owner.active_law:lawgroup_genetic_rights }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_genetic_rights.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 129 var:$VAR$ ?= 142 var:$VAR$ ?= 161 } exists = owner.active_law:lawgroup_church_and_state }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_church_and_state.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 130 var:$VAR$ ?= 131 var:$VAR$ ?= 134 var:$VAR$ ?= 187 } exists = owner.active_law:lawgroup_bodily_autonomy }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_bodily_autonomy.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 172 var:$VAR$ ?= 210 var:$VAR$ ?= 211 var:$VAR$ ?= 213 } exists = owner.active_law:lawgroup_citizenship }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_citizenship.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 136 var:$VAR$ ?= 157 var:$VAR$ ?= 159 } exists = owner.active_law:lawgroup_state_power }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_state_power.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 145 var:$VAR$ ?= 147 var:$VAR$ ?= 186 var:$VAR$ ?= 188 } exists = owner.active_law:lawgroup_LGBTQ_rights }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_LGBTQ_rights.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 148 var:$VAR$ ?= 149 var:$VAR$ ?= 150 var:$VAR$ ?= 152 var:$VAR$ ?= 156 } exists = owner.active_law:lawgroup_slavery }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_slavery.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 151 var:$VAR$ ?= 163 var:$VAR$ ?= 200 } exists = owner.active_law:lawgroup_colonization }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_colonization.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 153 var:$VAR$ ?= 154 } exists = owner.active_law:lawgroup_edo_social_system }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_edo_social_system.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 158 var:$VAR$ ?= 160 } exists = owner.active_law:lawgroup_caste_hegemony }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_caste_hegemony.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 162 var:$VAR$ ?= 183 var:$VAR$ ?= 184 var:$VAR$ ?= 185 } exists = owner.active_law:lawgroup_rights_of_women }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_rights_of_women.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 164 var:$VAR$ ?= 165 var:$VAR$ ?= 169 var:$VAR$ ?= 170 } exists = owner.active_law:lawgroup_welfare }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_welfare.type }
+	}
+	else_if = {
+		limit = { var:$VAR$ ?= 167 exists = owner.active_law:lawgroup_health_system }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_health_system.type }
+	}
+	else_if = {
+		limit = { var:$VAR$ ?= 182 exists = owner.active_law:lawgroup_ministry_of_science }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_science.type }
+	}
+	else_if = {
+		limit = { var:$VAR$ ?= 189 exists = owner.active_law:lawgroup_national_bank }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_national_bank.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 196 var:$VAR$ ?= 198 } exists = owner.active_law:lawgroup_rules_of_war }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_rules_of_war.type }
+	}
+	else_if = {
+		limit = { var:$VAR$ ?= 197 exists = owner.active_law:lawgroup_ministry_of_international_aid }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_international_aid.type }
+	}
+	else_if = {
+		limit = { var:$VAR$ ?= 199 exists = owner.active_law:lawgroup_ministry_of_war }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_ministry_of_war.type }
+	}
+	else_if = {
+		limit = { OR = { var:$VAR$ ?= 201 var:$VAR$ ?= 202 } exists = owner.active_law:lawgroup_human_augmentation }
+		set_variable = { name = $TO$ value = owner.active_law:lawgroup_human_augmentation.type }
+	}
+}
+
 # Technology (Task 7, spec §§ 10.1-10.3; te_pa_tech_effects.txt calls these). add_technology_progress takes a literal
 # amount and script has no technology iterator, so each technology has its line here, by its number among every
 # researchable technology (by key from 1; te_pa_ledger_tech names it), on covert tech theft's pattern
@@ -153931,6 +154229,8 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_putoff_org_terms_$MV$ } remove_variable = te_pa_mam_putoff_org_terms_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_pl_ext } } set_variable = { name = te_pa_mam_org_pl_ext_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_pl_ext } }
 		else_if = { limit = { has_variable = te_pa_mam_org_pl_ext_$MV$ } remove_variable = te_pa_mam_org_pl_ext_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_pl_from } } set_variable = { name = te_pa_mam_org_pl_from_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_pl_from } }
+		else_if = { limit = { has_variable = te_pa_mam_org_pl_from_$MV$ } remove_variable = te_pa_mam_org_pl_from_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_talks_round } } set_variable = { name = te_pa_mam_org_talks_round_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_talks_round } }
 		else_if = { limit = { has_variable = te_pa_mam_org_talks_round_$MV$ } remove_variable = te_pa_mam_org_talks_round_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_talks_a1 } } set_variable = { name = te_pa_mam_org_talks_a1_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_talks_a1 } }
@@ -154393,6 +154693,8 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_putoff_org_terms } remove_variable = te_pa_putoff_org_terms }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_pl_ext_$MV$ } } set_variable = { name = te_pa_org_pl_ext value = scope:te_pa_home.var:te_pa_mam_org_pl_ext_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_pl_ext } remove_variable = te_pa_org_pl_ext }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_pl_from_$MV$ } } set_variable = { name = te_pa_org_pl_from value = scope:te_pa_home.var:te_pa_mam_org_pl_from_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_org_pl_from } remove_variable = te_pa_org_pl_from }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_talks_round_$MV$ } } set_variable = { name = te_pa_org_talks_round value = scope:te_pa_home.var:te_pa_mam_org_talks_round_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_talks_round } remove_variable = te_pa_org_talks_round }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_talks_a1_$MV$ } } set_variable = { name = te_pa_org_talks_a1 value = scope:te_pa_home.var:te_pa_mam_org_talks_a1_$MV$ } }
@@ -154671,6 +154973,7 @@ te_pa_gen_ma_mirror_drop = {
 	if = { limit = { has_variable = te_pa_mam_putoff_org_recog_$MV$ } remove_variable = te_pa_mam_putoff_org_recog_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_putoff_org_terms_$MV$ } remove_variable = te_pa_mam_putoff_org_terms_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_pl_ext_$MV$ } remove_variable = te_pa_mam_org_pl_ext_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_pl_from_$MV$ } remove_variable = te_pa_mam_org_pl_from_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_talks_round_$MV$ } remove_variable = te_pa_mam_org_talks_round_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_talks_a1_$MV$ } remove_variable = te_pa_mam_org_talks_a1_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_talks_a2_$MV$ } remove_variable = te_pa_mam_org_talks_a2_$MV$ }
@@ -155116,6 +155419,8 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_putoff_org_terms_$MV$ } remove_variable = te_pa_mam_putoff_org_terms_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_pl_ext_$MV$ } } set_variable = { name = te_pa_mam_org_pl_ext_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_pl_ext_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_pl_ext_$MV$ } remove_variable = te_pa_mam_org_pl_ext_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_pl_from_$MV$ } } set_variable = { name = te_pa_mam_org_pl_from_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_pl_from_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_org_pl_from_$MV$ } remove_variable = te_pa_mam_org_pl_from_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_talks_round_$MV$ } } set_variable = { name = te_pa_mam_org_talks_round_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_talks_round_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_talks_round_$MV$ } remove_variable = te_pa_mam_org_talks_round_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_talks_a1_$MV$ } } set_variable = { name = te_pa_mam_org_talks_a1_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_talks_a1_$MV$ } }

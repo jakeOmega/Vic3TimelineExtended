@@ -31,13 +31,25 @@ After you research it, the Colonial Empire entry activates as soon as you hold
 either of these:
 
 - An overseas colony: a state that is not a homeland of your cultures and has
-at least 100,000 people, which is separated from your capital, has a distinct
-people and is held down. It is separated when it isn't joined to your capital
-over land through your own states. The states of your direct subjects count as
-your own here, and so, if you are a subject, do your overlord's and its other
-direct subjects'. A strait joins two states only when both are homelands of
-your primary cultures. Two kinds of state can count as joined, and how far
-they reach depends on how close the state's people are to yours:
+  at least 100,000 people, which is separated from your capital, has a distinct
+  people and is held down.
+- A colonial subject: a Colony or Chartered Company subject, or a Protectorate
+  separated from your capital in the same way, none of whose primary cultures
+  shares a heritage trait with yours.
+
+A state has a distinct people when a culture that shares no heritage trait with
+any of your primary cultures is more than a tenth of it. It is held down when
+it is unincorporated, when that people's average acceptance there is below 60,
+or when its average standard of living is below 80% of your national average. A
+state where more than half the people are of your primary cultures is settled
+land, not a colony.
+
+A state is separated when it isn't joined to your capital over land through
+your own states. The states of your direct subjects count as your own here, and
+so, if you are a subject, do your overlord's and its other direct subjects'. A
+strait joins two states only when both are homelands of your primary cultures.
+Two kinds of state can count as joined, and how far they reach depends on how
+close the state's people are to yours:
 
 | The state's people | An island counts | States of another country in the way |
 |---|---|---|
@@ -47,22 +59,16 @@ they reach depends on how close the state's people are to yours:
 
 An island here is a state with no land border that shares a Sea Node with your
 joined land. A state counts as close as the least close people that make up
-more than a tenth of it, leaving out newcomers where people at home there do. So Italy keeps Corsica and the Balearics, and France
-keeps Corsica, whose people speak a Romance language, as the French do. Arabia
-keeps Morocco when one Algerian state is in other hands, since Berbers and
-Arabs share a heritage group, but France's Algeria stays apart. A state has a
-distinct people when a culture
-that shares no heritage trait with any of your primary cultures is more than a
-tenth of it. It is held down when it is unincorporated, when that people's
-average acceptance there is below 60, or when its average standard of living is
-below 80% of your national average. A state where more than half the people are
-of your primary cultures is settled land, not a colony.
-- A colonial subject: a Colony or Chartered Company subject, or a Protectorate
-separated from your capital in the same way, none of whose primary cultures
-shares a heritage trait with yours.
+more than a tenth of it, leaving out newcomers where people at home there do.
 
-It waits while you fight a civil war of your own, which can cut a state off
-from your capital for a while; a war with another country doesn't hold it back.
+So Italy keeps Corsica and the Balearics, and France keeps Corsica, whose
+people speak a Romance language, as the French do. Arabia keeps Morocco when
+one Algerian state is in other hands, since Berbers and Arabs share a heritage
+group, but France's Algeria stays apart.
+
+The entry waits while you fight a civil war of your own, which can cut a state
+off from your capital for a while; a war with another country doesn't hold it
+back.
 
 This is the test the United Nations used in 1960. France's Algeria and its
 Tunisian and Moroccan protectorates, Japan's Korea and Taiwan, and Italy's Libya
@@ -74,11 +80,12 @@ Iceland under Denmark, Ryukyu under Japan, or a country's own islands.
 
 The country with the most prestige in the world can usually hold on. One with
 less than half its prestige loses stability for that alone, and a weak power
-almost always loses its empire in the end. Two era 9 technologies, Knowledge Economy and Globalization, add −0.75
-and −1.5 a month to the drift, so holding on gets harder as the game goes on.
-Six other era 9 technologies make the colonial programs stronger, so an empire
-that pays for all three at level 3 can still hold on (see
-[The three colonial programs](#the-three-colonial-programs)).
+almost always loses its empire in the end. Two era 9 technologies, Knowledge
+Economy and Globalization, add −0.75 and −1.5 a month to the drift, so holding
+on gets harder as the game goes on. Six other era 9 technologies make the
+colonial programs stronger, so an empire that pays for all three at level 3 can
+still hold on (see [The three colonial
+programs](#the-three-colonial-programs)).
 
 ### The Colonial Empire panels
 
@@ -142,28 +149,31 @@ Every section starts open:
 | The Colonial Powers | Open | The eight countries with the most people in their colonies and colonial subjects, yours among them if you are one: their people, their status and their stability (see below). |
 | History | Open | Charts of Colonial Stability and the Monthly Stability Change. |
 
-The "?" at the right of the tab's header, and at the top of the journal entry, opens the Help page, How the Colonial Empire Works, which explains the
-system.
+The "?" at the right of the tab's header, and at the top of the journal entry,
+opens the Help page, How the Colonial Empire Works, which explains the system.
 
 Colonial Holdings shows what keeps the entry running and what you can let go.
 Its Territories list holds every territory you could
 [release](#releasing-colonies), one row each, largest GDP first. A release
-takes the neighboring states where the same
-people are at home, so those states share one row: "Henan +1" is Henan and one
-more state that would leave with it. Each row gives the share of its people of
-your primary cultures (Ours), its standard of living (SoL) and its GDP,
-across all its states; hover the name for the states, the people who would form
-the new country and the row's weight on stability. The colony icon at the start
-of the row is lit when a state in it counts as a colony, which keeps the entry
-running and weighs on the bar through Imperial Overreach and Colonial
-Acceptance, and dim when none does. A red figure is the test that makes one a
-colony: a red Ours share means a people sharing no heritage with yours is
-more than a tenth of a state and accepted below 60, and a red SoL means a
-state's standard of living is below 80% of your national average while some of
-its people are of other cultures. An unincorporated state counts too; hover the
-icon for how many of the row's states are. Hover a figure for its threshold. A
-row with a dim icon can still be released, with the Release button at the end
-of the row.
+takes the neighboring states where the same people are at home, so those states
+share one row: "Henan +1" is Henan and one more state that would leave with it.
+
+Each row gives the share of its people of your primary cultures (Ours), its
+standard of living (SoL) and its GDP, across all its states; hover the name for
+the states, the people who would form the new country and the row's weight on
+stability.
+
+The colony icon at the start of the row is lit when a state in it counts as a
+colony, which keeps the entry running and weighs on the bar through Imperial
+Overreach and Colonial Acceptance, and dim when none does.
+
+A red figure is the test that makes one a colony: a red Ours share means a
+people sharing no heritage with yours is more than a tenth of a state and
+accepted below 60, and a red SoL means a state's standard of living is below
+80% of your national average while some of its people are of other cultures. An
+unincorporated state counts too; hover the icon for how many of the row's
+states are. Hover a figure for its threshold. A row with a dim icon can still
+be released, with the Release button at the end of the row.
 
 While you fight a [war of independence](#wars-of-independence), a Wars of
 Independence list sits above the territories: the country fighting you, the
@@ -214,7 +224,7 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 | Imperial Overreach | A penalty once your colonial states outnumber your other states by more than 1.5 to 1. |
 | Great Power pressure | Condemnation and support from great powers (see below). |
 | Colonial Acceptance | Up to −0.1 for each colony, by how many of its people are accepted below 40 (counting up to a million) and how far below: the full −0.1 at 0, half of it at 20. +0.5 for each overseas state where everyone is well accepted. |
-| Monthly limit | What the ±1 cap removed, if anything. |
+| Monthly limit | What the ±1 cap removed, if anything. The row reads Held steady while the bar would fall but can't: when no territory is left to free, or, in the first years of the 1946 and 2026 starts, for an AI empire whose stability is under 20. |
 
 Under the rows, Acceptance by State shows which states make up the Colonial
 Acceptance row: how many lower stability and how many raise it, then a row for
@@ -222,8 +232,8 @@ each with its least accepted people, their acceptance and its effect a month.
 The least accepted come first, and Show More lists those past the first eight.
 A colony lowers stability by how many of its people are accepted below 40, and
 how far below; hover the row for the number. One where this comes to almost
-nothing isn't listed. An overseas state raises it once
-everyone there is accepted at 60 or more. States between the two aren't listed.
+nothing isn't listed. An overseas state raises it once everyone there is
+accepted at 60 or more. States between the two aren't listed.
 
 Colonial Exploitation and Colonial Resettlement raise the bar; No Colonial
 Affairs and Neocolonialism lower it. The harshest minority-rights laws drain it
@@ -263,42 +273,50 @@ None.
 
 The AI is asked in The Colonial Question every three years instead. An AI power
 with colonies or colonial subjects of its own never chooses to condemn
-colonialism and leans toward backing the colonial powers; if it condemns anyway,
-after a vote at the United Nations for instance, it drops the stance as soon as
-the stance can change. An AI power without colonies usually condemns, but less
-often if it is regressive (Colonial Exploitation, Ancestral or Racialized
-Citizenship, legal slavery, a Jingoist ruler or, rarely, a Colonialist interest
-group in government), less often still if it allows slavery, and less often
-again if an ally, defensive-pact or power bloc partner, subject or overlord
-holds colonies. Racialized Citizenship and slavery are common starting laws: the
-USA, Brazil and Belgium start on Racialized Citizenship, so they condemn less
-often until they reform it. An AI power is more likely to back the colonial
-powers when it holds colonies, when a partner does, when it has Colonial
-Resettlement or Colonial Exploitation, and when it is illiberal: an Autocracy,
-Oligarchy, Elder Council, Technocracy or Single-Party State, or a country with
-Outlawed Dissent, though a Council Republic never counts as illiberal. An
-illiberal AI power without colonies supports about as
-often as it condemns once it also has Colonial Exploitation or an ally that
-holds colonies. An AI takes a side only with 150 influence and 100
-more to spare, and drops its stance when its influence runs negative. When a
-Decolonization Resolution passes at the United Nations, every great power that
-voted for it takes the anti-colonial stance automatically, and can't change it
-for 24 months; one that voted against it is bound by the resolution but takes no
-stance. An AI power with colonies or colonial subjects leans against the
-resolution.
+colonialism and leans toward backing the colonial powers; if it condemns
+anyway, after a vote at the United Nations for instance, it drops the stance as
+soon as the stance can change.
 
-Each condemning great power costs you about 0.45 a month and each supporter adds
-about 0.3, scaled by its prestige against yours: from a quarter as much, for a
-power with a quarter of your prestige, up to double. If the condemners together
-hold a third of the prestige of all great powers plus you, you lose a further
-0.75 a month; if they hold two thirds, another 1.5. Two condemning peers that
-together hold a third already cost about 1.65 a month; with the base decline,
-the rest of your terms must add more than +0.65 just to keep the bar off its
-fastest monthly fall. A dominant empire is hard to isolate; a small one reaches both thresholds
-as soon as a few large powers turn on it. The International Pressure section
-lists who condemns and who supports you, each one's share of that prestige (the
-condemners' shares add up to the red slice of the overview's pie), and what
-each one costs or gives you a month.
+An AI power without colonies usually condemns, but less often if it is
+regressive (Colonial Exploitation, Ancestral or Racialized Citizenship, legal
+slavery, a Jingoist ruler or, rarely, a Colonialist interest group in
+government), less often still if it allows slavery, and less often again if an
+ally, defensive-pact or power bloc partner, subject or overlord holds colonies.
+Racialized Citizenship and slavery are common starting laws: the USA, Brazil
+and Belgium start on Racialized Citizenship, so they condemn less often until
+they reform it.
+
+An AI power is more likely to back the colonial powers when it holds colonies,
+when a partner does, when it has Colonial Resettlement or Colonial
+Exploitation, and when it is illiberal: an Autocracy, Oligarchy, Elder Council,
+Technocracy or Single-Party State, or a country with Outlawed Dissent, though a
+Council Republic never counts as illiberal. An illiberal AI power without
+colonies supports about as often as it condemns once it also has Colonial
+Exploitation or an ally that holds colonies.
+
+An AI takes a side only with 150 influence and 100 more to spare, and drops its
+stance when its influence runs negative.
+
+When a Decolonization Resolution passes at the United Nations, every great
+power that voted for it takes the anti-colonial stance automatically, and can't
+change it for 24 months; one that voted against it is bound by the resolution
+but takes no stance. An AI power with colonies or colonial subjects leans
+against the resolution.
+
+Each condemning great power costs you about 0.45 a month and each supporter
+adds about 0.3, scaled by its prestige against yours: from a quarter as much,
+for a power with a quarter of your prestige, up to double.
+
+If the condemners together hold a third of the prestige of all great powers
+plus you, you lose a further 0.75 a month; if they hold two thirds, another
+1.5. Two condemning peers that together hold a third already cost about 1.65 a
+month, so the rest of your terms must add more than +0.65 to keep the bar off
+its fastest monthly fall. A dominant empire is hard to isolate; a small one
+reaches both thresholds as soon as a few large powers turn on it.
+
+The International Pressure section lists who condemns and who supports you,
+each one's share of that prestige (the condemners' shares add up to the red
+slice of the overview's pie), and what each one costs or gives you a month.
 
 The Colonial Powers lists the eight countries with the most people in their
 colonies and colonial subjects, largest first, read each month and again when
@@ -335,10 +353,10 @@ Investment's cost follows the size of what you develop, not of your whole
 economy. If your colonies produce a tenth of your GDP, each level costs about
 0.5% of your GDP a year; a great power with a couple of small colonies pays
 little. Raise a program only while the bar can still use it: the bar's change
-is capped at 1.5 a month, and the bar stops at 100, so a level that
-pushes the change past the cap, or adds to a full bar that is not falling, is
-paid for and does nothing. The Monthly limit row in Why Stability Is Moving
-shows how much of the change the cap is cutting off.
+is capped at 1 a month, and the bar stops at 100, so a level that pushes the
+change past the cap, or adds to a full bar that is not falling, is paid for and
+does nothing. The Monthly limit row in Why Stability Is Moving shows how much
+of the change the cap is cutting off.
 
 Laws pull the programs apart. Outlawed Dissent and the harshest minority-rights
 laws strengthen the garrison, while Protected Speech and the Protection and
@@ -377,33 +395,37 @@ Each program's tooltip names who is for and against it, and the actor's page
 shows its side on its Policies line (see [Favor](03-economy.md#favor)).
 
 Six era 9 technologies each make one program worth +0.25 a month more at level
-3: Globalization and Digital Telecommunications strengthen investment, Terrorism
-and Antiterrorism and Automated Surveillance the garrison, and Digital Education
-and Digital Entertainment assimilation. With all three programs at level 3 that
-is +1.5 a month, against the −2.25 that Knowledge Economy and Globalization
-take. So late in the game a great power with a colony or two and little
-condemnation can still hold them if it pays for every program, and an empire
-that doesn't pay can't. The laws that weaken the garrison and assimilation
-still do: under Protected Speech, the Protection or Affirmative Action
-minority-rights law and Universal Citizenship, the two are worth only about +0.4
-and +0.2 a month at level 3, even with all four of their technologies.
+3: Globalization and Digital Telecommunications strengthen investment,
+Terrorism and Antiterrorism and Automated Surveillance the garrison, and
+Digital Education and Digital Entertainment assimilation.
+
+With all three programs at level 3 that is +1.5 a month, against the −2.25 that
+Knowledge Economy and Globalization take. So late in the game a great power
+with a colony or two and little condemnation can still hold them if it pays for
+every program, and an empire that doesn't pay can't. The laws that weaken the
+garrison and assimilation still do: under Protected Speech, the Protection or
+Affirmative Action minority-rights law and Universal Citizenship, the two are
+worth only about +0.4 and +0.2 a month at level 3, even with all four of their
+technologies.
 
 ### Releasing colonies
 
-Every territory in Colonial Holdings has a Release button. It opens a popup about
-that territory alone, which names the people who would form the new country and
-how many of your states go with it. The new country is formed by the most
-numerous culture whose homeland the territory is or, if none of them lives
-there, by its most numerous culture that isn't one of yours, and it leaves with
-every connected state of yours that is a homeland of that culture. Choose how it
-goes, or reconsider. Reconsider releases nothing, and it is what the popup does
-if you leave it unanswered. A territory can be released if it isn't a homeland
-of your cultures, has at least 100,000 people, is separated from your capital,
-has a distinct people and isn't settled land (more than half its people of your
-primary cultures); it doesn't have to be held down. A land of your own
-heritage, such as an Australia you rule directly, leaves by the base game's
-release or as a dominion instead. Hover Release to see whether a Round Table is
-open to it.
+Every territory in Colonial Holdings has a Release button. It opens a popup
+about that territory alone, which names the people who would form the new
+country and how many of your states go with it.
+
+The new country is formed by the most numerous culture whose homeland the
+territory is or, if none of them lives there, by its most numerous culture that
+isn't one of yours, and it leaves with every connected state of yours that is a
+homeland of that culture. Choose how it goes, or reconsider. Reconsider
+releases nothing, and it is what the popup does if you leave it unanswered.
+
+A territory can be released if it isn't a homeland of your cultures, has at
+least 100,000 people, is separated from your capital, has a distinct people and
+isn't settled land (more than half its people of your primary cultures); it
+doesn't have to be held down. A land of your own heritage, such as an Australia
+you rule directly, leaves by the base game's release or as a dominion instead.
+Hover Release to see whether a Round Table is open to it.
 
 | Choice | Needs | What you get |
 |---|---|---|
@@ -418,11 +440,13 @@ One of these popups can wait for an answer at a time; until you answer it, the
 other buttons are grayed. A release also grants Peaceful Decolonization, a
 decaying +15% prestige, +50 influence and −200 authority for five years (ten
 after Planned Full Decolonization). A territory or subject you free while it
-lasts doesn't add a second one. Each new country also shakes every other
-empire: all other countries running the Colonial Empire entry take a year of
-Colonial Crisis, −1 stability a month. An empire carries one such year at a
-time: new countries formed before it runs out add nothing to it. A new country
-formed from one of your own subjects gives you no such year.
+lasts doesn't add a second one.
+
+Each new country also shakes every other empire: all other countries running
+the Colonial Empire entry take a year of Colonial Crisis, −1 stability a month.
+An empire carries one such year at a time: new countries formed before it runs
+out add nothing to it. A new country formed from one of your own subjects gives
+you no such year.
 
 Your own people living in a territory don't all stay when it goes. A quarter of
 them come home to your capital, half after a war of independence you lose, and
@@ -447,31 +471,37 @@ enemy in a diplomatic play.
 
 A chartered company or a protectorate has no looser kind of subject to become,
 so its way out is independence. Letting go of your last colony or colonial
-subject ends the entry (see [How a colonial empire ends](#how-a-colonial-empire-ends)).
+subject ends the entry (see [How a colonial empire
+ends](#how-a-colonial-empire-ends)).
 
-**Your subjects' own colonies.** A subject with colonies of its own runs its
-own Colonial Empire entry. While you are its overlord and the AI plays it, it
-lets no colony go without your word. When it would release a territory, plan
-full decolonization or call a Round Table, you get A Subject Asks Leave. Allow
-it, the default, and the subject goes ahead and chooses for itself. Forbid it,
-and its liberty desire rises by 10, easing over five years, its colonial
-stability falls 1 a month for five months, and it does not ask again for two
-years. A second refusal starts the five years again rather than adding another
-10. It takes no release in its own colonial events either. When one of its
-colonies declares independence, Our Subject's Colony Declares comes to you with
-the three choices of a declaration in your own colonies, made for the subject;
-an unanswered popup lets the colony go. If you choose to fight, the subject
-fights on until the war ends or stalls, and you hear how it ended. A subject
-of an AI overlord, or one a person plays, decides for itself.
+#### Your subjects' own colonies
 
-**Supporting a subject's empire.** As the overlord of a subject that runs its
-own Colonial Empire entry, you can offer it Support Colonial Empire from its
-diplomatic actions, for 50 influence, and the subject must accept. While the
-pact lasts, the subject's colonial stability rises by up to 0.5 a month,
-reached over six months: a great power gives the full 0.5, a major power three
-quarters of it and any other overlord half. The subject's liberty desire also
-falls by 0.1 a week, from any overlord, as under vanilla's Support Regime. You
-pay for it:
+A subject with colonies of its own runs its own Colonial Empire entry. While
+you are its overlord and the AI plays it, it lets no colony go without your
+word. When it would release a territory, plan full decolonization or call a
+Round Table, you get A Subject Asks Leave. Allow it, the default, and the
+subject goes ahead and chooses for itself. Forbid it, and its liberty desire
+rises by 10, easing over five years, its colonial stability falls 1 a month for
+five months, and it does not ask again for two years. A second refusal starts
+the five years again rather than adding another 10.
+
+The subject takes no release in its own colonial events either.
+
+When one of its colonies declares independence, Our Subject's Colony Declares
+comes to you with the three choices of a declaration in your own colonies, made
+for the subject; an unanswered popup lets the colony go. If you choose to
+fight, the subject fights on until the war ends or stalls, and you hear how it
+ended. A subject of an AI overlord, or one a person plays, decides for itself.
+
+#### Supporting a subject's empire
+
+As the overlord of a subject that runs its own Colonial Empire entry, you can
+offer it Support Colonial Empire from its diplomatic actions, for 50 influence,
+and the subject must accept. While the pact lasts, the subject's colonial
+stability rises by up to 0.5 a month, reached over six months: a great power
+gives the full 0.5, a major power three quarters of it and any other overlord
+half. The subject's liberty desire also falls by 0.1 a week, from any overlord,
+as under vanilla's Support Regime. You pay for it:
 
 | Cost | For each empire you support |
 |---|---|
@@ -482,19 +512,20 @@ pay for it:
 Neither side can break the pact in its first year, a broken pact can't be
 signed again for a year, and a new pact starts its six months again. The pact
 gives nothing and costs only its influence while the Decolonization rule is
-off, while you are at war with the subject or once its entry ends. A supported AI subject asks to
-release colonies half as often. An AI overlord offers support when its
-subject's stability is below 50 and it can afford the cost, and ends it once
-that stability is back at 80 or its own falls below 25. An AI subject accepts
-unless its liberty desire is high, and ends the pact once its liberty desire
-reaches 75.
+off, while you are at war with the subject or once its entry ends. A supported
+AI subject asks to release colonies half as often.
+
+An AI overlord offers support when its subject's stability is below 50 and it
+can afford the cost, and ends it once that stability is back at 80 or its own
+falls below 25. An AI subject accepts unless its liberty desire is high, and
+ends the pact once its liberty desire reaches 75.
 
 Once the UN charter carries Charter Reform II and the Decolonization Resolution
 is in force, the General Assembly can order a referendum in a direct subject
-whose liberty desire is 50 or more, unless a war is already set to free it. You hold it, and the subject leaves with a
-chance equal to its liberty desire, or you refuse and pay in standing,
-prestige and the loyalty of every subject (see [Supervised
-referendums](10-united-nations.md#supervised-referendums)).
+whose liberty desire is 50 or more, unless a war is already set to free it. You
+hold it, and the subject leaves with a chance equal to its liberty desire, or
+you refuse and pay in standing, prestige and the loyalty of every subject (see
+[Supervised referendums](10-united-nations.md#supervised-referendums)).
 
 ### Integrating colonies instead
 
@@ -562,14 +593,18 @@ every province.
 The rebels fight like guerrillas. They lose less morale and fewer provinces
 after a defeat, defend their own provinces better, raise twice the conscripts
 and train them faster, and their war support gains "Fighting for independence"
-(+0.5 a week), or more with foreign arms. Yours loses "A war to keep a colony"
-(−0.25 a week) and "The world condemns it" (−0.25, or −0.5 once the condemning
-great powers hold two thirds of great-power prestige), and gains "Settlers to
-defend" (+0.25) when your own people are a tenth of the territory. Each war
-drains the bar by 0.5 a month on top of the at-war term. Every year of war,
-summed over all your wars of independence, costs 2 legitimacy, up to 10. Each
-year the Intelligentsia and the Trade Unions disapprove; the Armed Forces
-approve for two years, then turn on the government.
+(+0.5 a week), or more with foreign arms.
+
+Yours loses "A war to keep a colony" (−0.25 a week) and "The world condemns it"
+(−0.25, or −0.5 once the condemning great powers hold two thirds of great-power
+prestige), and gains "Settlers to defend" (+0.25) when your own people are a
+tenth of the territory. Each war drains the bar by 0.5 a month on top of the
+at-war term.
+
+Every year of war, summed over all your wars of independence, costs 2
+legitimacy, up to 10. Each year the Intelligentsia and the Trade Unions
+disapprove; the Armed Forces approve for two years, then turn on the
+government.
 
 A colonial subject's independence war against you, and the secession of a
 colony, count as wars of independence too: they appear in the list, the subject
@@ -595,14 +630,16 @@ of war support in the red, after four years, or once the war is counting down
 to a stalemate.
 
 A war that has run four years, with your war support in it at 25 or below for a
-year running, breaks the home front. Without a voting franchise, junior
-officers rise in The Captains' Revolt: step aside, and talks open on every war,
-every territory you could release goes, and the country gets universal
-suffrage and a parliamentary republic (a monarchy keeps its crown); or crush
-the officers, at −20 legitimacy for two years, and face them again a year
-later. With one, it is Committee of Public Safety: call the general, who brings a
-presidential republic, +100 authority for three years and a peace by the
-accords that costs no legitimacy; or hold the line at −15 legitimacy.
+year running, breaks the home front.
+
+Without a voting franchise, junior officers rise in The Captains' Revolt: step
+aside, and talks open on every war, every territory you could release goes, and
+the country gets universal suffrage and a parliamentary republic (a monarchy
+keeps its crown); or crush the officers, at −20 legitimacy for two years, and
+face them again a year later. With one, it is Committee of Public Safety: call
+the general, who brings a presidential republic, +100 authority for three years
+and a peace by the accords that costs no legitimacy; or hold the line at −15
+legitimacy.
 
 ### The world takes sides
 
@@ -610,25 +647,29 @@ When a war of independence starts, every great power hears of it. One that
 condemns colonialism decides in War in (the territory): condemn it (relations
 −20), arm the rebels (they fight harder and keep their resolve, it pays them a
 monthly sum, and relations fall by 6 a month down to −40; see [Arming other
-countries' wars](13-military.md#arming-other-countries-wars)), intervene, or stay out. Intervening
-joins the war on the rebels' side and is rare: it is open only to a great power
-at peace that is your rival with the larger army and the reach to get it to the
-rebels, and never to your ally,
-defensive-pact partner, power bloc partner, subject or overlord, or one under a
-truce with you. A great power that backs colonial rule may send you arms
-instead, for two years, but never joins the war.
+countries' wars](13-military.md#arming-other-countries-wars)), intervene, or
+stay out.
+
+Intervening joins the war on the rebels' side and is rare: it is open only to a
+great power at peace that is your rival with the larger army and the reach to
+get it to the rebels, and never to your ally, defensive-pact partner, power
+bloc partner, subject or overlord, or one under a truce with you.
+
+A great power that backs colonial rule may send you arms instead, for two
+years, but never joins the war.
 
 A great power that armed the rebels keeps a stake once the war ends, and the
 more it sent, the larger the stake. Whoever wins, the arms stay behind. The
 rebels' capital and the states next to it get Arms Left by the War, up to −10%
 tax collection and +10% turmoil effects, fading over ten years. Under the
 Private Actors rule, the countries holding those states also have more
-Opportunity for crime for ten years, up to 15. If the rebels win, they owe
-their backer a favor, and relations rise by 40, or by 15 if their politics are
-opposed to the backer's. Up to half the time, five, ten or fifteen years later,
-if their politics are then opposed to the backer's, they face The Patron's
-Price. They can renounce the debt, carry the fight into the backer's own
-colonies, or keep the friendship.
+Opportunity for crime for ten years, up to 15.
+
+If the rebels win, they owe their backer a favor, and relations rise by 40, or
+by 15 if their politics are opposed to the backer's. Up to half the time, five,
+ten or fifteen years later, if their politics are then opposed to the backer's,
+they face The Patron's Price. They can renounce the debt, carry the fight into
+the backer's own colonies, or keep the friendship.
 
 ## How a colonial empire ends
 
@@ -645,8 +686,13 @@ run, so you can see which one the empire is heading for.
 |---|---|---|
 | The empire holds | The bar stays at 100 for 60 consecutive months | Permanent Colonial Empire Solidified, plus a permanent modifier for your path if one program dominated. Overseas states where everyone is well accepted become homelands. After Quiet Assimilation every overseas state of 75,000 people or more does, whatever its acceptance; after The Iron Fist Holds none do, and you gain 25 infamy. You can never get the entry again. |
 | Federation | You take the Imperial Federation Act or the Civilizing Mission Compact | Imperial Federation from the decision, plus a permanent The Iron Fist (Act) or The Commonwealth Path (Compact). Well-accepted overseas states become homelands. You can never get the entry again. |
-| Collapse | The bar reaches 0 | Up to three of your territories declare independence, the one most likely to rise first, two months apart, with the same choices as [any declaration](#wars-of-independence), fighting included. Then one more declares every three months for as long as your stability would still be falling (below). A territory that declared or that you won back in the last ten years is passed over. Those that go inherit the legacy of your longest program (below). Every colonial subject gains Imperial Collapse Aftershock, a large liberty-desire increase for 20 years, and its relations with you drop by 50. The entry can't return for ten years; after that it starts again within two months if you still hold a colony or colonial subject. From two years after the last of these declarations, a territory with severely unaccepted people can still declare independence, at most once every four years. |
+| Collapse | The bar reaches 0 | Up to three of your territories declare independence, the one most likely to rise first, two months apart, with the same choices as [any declaration](#wars-of-independence), fighting included. Then one more declares every three months for as long as your stability would still be falling (below). A territory that declared or that you won back in the last ten years is passed over. Those that go inherit the legacy of your longest program (below). Every colonial subject gains Imperial Collapse Aftershock, a large liberty-desire increase for 20 years, and its relations with you drop by 50. The entry can't return for ten years. |
 | Voluntary end | You no longer hold any colony or colonial subject while the bar is above 0 | A decaying boost to diplomatic reputation; the event's wording depends on whether you freed colonies by choice. There is no ten-year lockout: after a year, the entry starts again within two months of your holding a colony or colonial subject. |
+
+A collapsed empire's entry starts again within two months of the ten years' end
+if you still hold a colony or colonial subject. From two years after the last
+of the collapse's declarations, a territory with severely unaccepted people can
+still declare independence, at most once every four years.
 
 After its first three territories, a collapse stops as soon as you could hold
 what is left. What counts is the monthly change your stability would have
@@ -654,10 +700,12 @@ without the three programs, which end with the entry: your prestige against the
 first country's, laws, interest groups, condemnation, unaccepted people, wars
 and how many colonies you hold for each state at home. Each territory that goes
 eases some of these, so a strong empire keeps a core while a weak one loses
-everything. The Colonial Empire tab shows the figure while territories are
-leaving, and a notice tells you when it stops. Changing a law or ending a war
-can stop it sooner, and each war of independence you fight keeps it going longer. The releases themselves give no stability during a
-collapse.
+everything.
+
+The Colonial Empire tab shows the figure while territories are leaving, and a
+notice tells you when it stops. Changing a law or ending a war can stop it
+sooner, and each war of independence you fight keeps it going longer. The
+releases themselves give no stability during a collapse.
 
 Once you hold no territory that a collapse could free, only colonial subjects,
 the bar no longer falls: it can still rise, but it can't reach a collapse that
@@ -675,19 +723,21 @@ two months count from then.
 | none | The Empire Endures | The Empire Crumbles | no legacy |
 
 The legacy applies to every country the system creates: those you release from
-Colonial Holdings, those an event frees as a new country, and those that go in a
-collapse. A colony that wins a war of independence takes Bloody Decolonization's
-legacy instead, whatever program you ran. On top of the legacy, a Round Table adds 25 to relations, a
-single release subtracts 10 and Planned Full Decolonization subtracts 25. The
-Empire Crumbles also leaves you with Colonial Empire Collapsed, a decaying loss
-of prestige and standard of living; Negotiated Withdrawal instead gives the same
-decaying diplomatic-reputation boost as a voluntary end.
+Colonial Holdings, those an event frees as a new country, and those that go in
+a collapse. A colony that wins a war of independence takes Bloody
+Decolonization's legacy instead, whatever program you ran.
+
+On top of the legacy, a Round Table adds 25 to relations, a single release
+subtracts 10 and Planned Full Decolonization subtracts 25. The Empire Crumbles
+also leaves you with Colonial Empire Collapsed, a decaying loss of prestige and
+standard of living; Negotiated Withdrawal instead gives the same decaying
+diplomatic-reputation boost as a voluntary end.
 
 When a revolution wins, the new government carries the empire on. It keeps the
 programs you were running, Colonial Empire Solidified and the path rewards of a
 finished empire, the Imperial Federation and Mandate System modifiers, and any
-war of independence it is still fighting (see
-[After a revolution](06-politics.md#after-a-revolution)).
+war of independence it is still fighting (see [After a
+revolution](06-politics.md#after-a-revolution)).
 
 ## Decolonization events
 
@@ -696,24 +746,27 @@ runs: as a subject's liberty desire climbs, when great powers condemn or back
 you, when colonies resist, and as the cost of empire tells at home. Repressive
 options usually add Colonial Crackdown, which strengthens your garrison but
 costs prestige and bureaucracy and gives the Intelligentsia more clout; a war
-fought while it lasts can bring on a conscription crisis, Not Enough Men. Conciliatory options
-add Decolonization Negotiations or free the colony. With the Neocolonialism law,
-four events offer independence on your terms and give you Neocolonial Economic
-Concessions. Each event and what triggers it is in [Colonial power event
-list](19-appendix-events.md#colonial-power-event-list).
+fought while it lasts can bring on a conscription crisis, Not Enough Men.
+Conciliatory options add Decolonization Negotiations or free the colony. With
+the Neocolonialism law, four events offer independence on your terms and give
+you Neocolonial Economic Concessions. Each event and what triggers it is in
+[Colonial power event list](19-appendix-events.md#colonial-power-event-list).
 
 ### Former colonies
 
 Every colony freed through this system, through an event, or through the base
-game's release actions is marked as a former colony of its old ruler. While that
-ruler still runs the Colonial Empire entry and is at least a major power, the
-former colony may propose closer ties or demand reparations of a tenth of the
-old ruler's yearly revenue, capped at a tenth of its own GDP. For its first 20
-years it also faces the questions of a young state: development, borders,
-government, alignment and identity. A newly independent country in which one
-foreign country owns more than 5% of its GDP faces the Nationalization
-Question, and seizing everything can bring a great-power old ruler's fleet. The
-events are in [Former colony event
+game's release actions is marked as a former colony of its old ruler. While
+that ruler still runs the Colonial Empire entry and is at least a major power,
+the former colony may propose closer ties or demand reparations of a tenth of
+the old ruler's yearly revenue, capped at a tenth of its own GDP.
+
+For its first 20 years it also faces the questions of a young state:
+development, borders, government, alignment and identity. A newly independent
+country in which one foreign country owns more than 5% of its GDP faces the
+Nationalization Question, and seizing everything can bring a great-power old
+ruler's fleet.
+
+The events are in [Former colony event
 list](19-appendix-events.md#former-colony-event-list).
 
 ## Colonial collapse of tiny countries
@@ -747,23 +800,27 @@ in the same strategic region, and player great powers, get a notification.
 ## How the AI runs its colonies
 
 The AI plays by the same rules and uses the same programs. It releases a
-territory through decisions that offer it the most populous candidates, by grant
-or at a Round Table; the buttons beside each
-territory and subject are yours. Besides the events that offer it a subject's
-freedom, it reviews its colonial subjects every month. It frees one at 75 liberty
-desire or more. Otherwise, an elected government without Colonial Exploitation or
-Outlawed Dissent raises a Colony at 50 or more to a Dominion. After either, it
-waits six months, or a year while its overlord supports its empire. Once a month
-it also reviews its programs. It lowers a program by a level when that level is
-wasted, or when it can no longer pay for it: in default, or with weekly income
-below its expenses, for Investment; short of authority or bureaucracy for the
-other two. A level is wasted when, without it, the bar's monthly change would
-still reach the monthly limit, or, with the bar full, would still be +0.5 or
-more. That margin keeps a full bar full through a new war. A program cut for
-cost stays down for a year. If it lowered nothing, the AI raises one program a
-level while the change is below the limit (below +0.5 with the bar full) and it
-can afford the step, preferring the garrison when several colonies are badly
-unaccepted.
+territory through decisions that offer it the most populous candidates, by
+grant or at a Round Table; the buttons beside each territory and subject are
+yours.
+
+Besides the events that offer it a subject's freedom, the AI reviews its
+colonial subjects every month. It frees one at 75 liberty desire or more.
+Otherwise, an elected government without Colonial Exploitation or Outlawed
+Dissent raises a Colony at 50 or more to a Dominion. After either, it waits six
+months, or a year while its overlord supports its empire.
+
+The AI also reviews its programs once a month. It lowers a program by a level
+when that level is wasted, or when it can no longer pay for it: in default, or
+with weekly income below its expenses, for Investment; short of authority or
+bureaucracy for the other two.
+
+A level is wasted when, without it, the bar's monthly change would still reach
+the monthly limit, or, with the bar full, would still be +0.5 or more. That
+margin keeps a full bar full through a new war. A program cut for cost stays
+down for a year. If it lowered nothing, the AI raises one program a level while
+the change is below the limit (below +0.5 with the bar full) and it can afford
+the step, preferring the garrison when several colonies are badly unaccepted.
 
 At a declaration, an AI weighs its rank, the condemning great powers and its
 other wars. A great power with settlers in the territory, a powerful army lobby
@@ -773,17 +830,21 @@ that isn't a great power is much less likely to fight, and one in default or
 already at war with a great power never does.
 
 An AI leans toward Planned Full Decolonization when three great powers condemn
-it or three of its colonies are badly unaccepted, though a great power under that
-pressure would rather release one territory at a time. Rank and a low bar alone
-never make it do so. No AI plans full decolonization while two of its colonies are
-well accepted. No AI lets a colony go, by decision or in an event, during a
-civil war of its own while its bar is 40 or more: a civil war is often short,
-and it can cut a state off from the capital long enough to make it look like a
-colony. A colony's own secession doesn't count; it is a war of independence.
+it or three of its colonies are badly unaccepted, though a great power under
+that pressure would rather release one territory at a time. Rank and a low bar
+alone never make it do so. No AI plans full decolonization while two of its
+colonies are well accepted.
+
+No AI lets a colony go, by decision or in an event, during a civil war of its
+own while its bar is 40 or more: a civil war is often short, and it can cut a
+state off from the capital long enough to make it look like a colony. A
+colony's own secession doesn't count; it is a war of independence.
+
 An AI subject of a player lets no colony go on its own: it asks its overlord
 first, and sends its colonies' declarations to the overlord (see [Freeing
-colonial subjects](#freeing-colonial-subjects)). An AI that may not let a colony
-go and can't afford a war over it puts a violent independence struggle off by
-two years, once. In events, AI empires lean toward negotiation and release, and an AI
-takes the Imperial Federation Act or Civilizing Mission Compact whenever it
-qualifies.
+colonial subjects](#freeing-colonial-subjects)). An AI that may not let a
+colony go and can't afford a war over it puts a violent independence struggle
+off by two years, once.
+
+In events, AI empires lean toward negotiation and release, and an AI takes the
+Imperial Federation Act or Civilizing Mission Compact whenever it qualifies.

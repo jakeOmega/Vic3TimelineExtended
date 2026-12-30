@@ -217,7 +217,7 @@ journal entry,je_tutorial_establish_company,Establish Company,00_tutorial,suits 
 journal entry,je_tutorial_form_power_bloc,Form Power Bloc,00_tutorial,suits the period,yes,The tutorial.,keep,,
 journal entry,je_tutorial_lobbies,Lobby Appeasement,00_tutorial,suits the period,yes,The tutorial.,keep,,
 journal entry,je_urbanization_events_1,From Farms to Factories,00_urbanization,suits the period,yes,"Countries with many peasants, or growing cities.",keep,,
-journal entry,je_urbanization_events_2,Urbanize [country],00_urbanization,suits the period,yes,"Countries with many peasants, or growing cities.",keep,,
+journal entry,je_urbanization_events_2,Urbanize [country],00_urbanization,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,"About 35 countries met its goal as the campaign opened, with Winds of Change in the first week (Jake, 2026-12-30)."
 journal entry,je_veiled_protectorate,The Veiled Protectorate,00_veiled_protectorate,never appears,no,Needs Egypt to have lost land to a great power.,none,,Egypt owns all its states. Could open after a war.
 journal entry,je_victoria,The Hanoverian Succession,00_victoria,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
 journal entry,je_warlord_china,Fragile Unity,00_warlord_china,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,

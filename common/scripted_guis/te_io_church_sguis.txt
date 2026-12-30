@@ -1,0 +1,59 @@
+﻿# ============================================================================
+# THE CATHOLIC CHURCH: buttons
+# (docs/systems/mod_systems/catholic_church.md)
+# ============================================================================
+# te_io_cho: 1 sign a concordat, 2 end it, 3 support the missions, 4 stop. scope = the player's country.
+te_io_ch_sgui = {
+	scope = country
+	saved_scopes = { te_io_cho }
+
+	is_shown = {
+		exists = scope:te_io_cho
+		has_variable = te_io_ch_st
+		trigger_if = {
+			limit = { scope:te_io_cho = 1 }
+			NOT = { has_variable = te_io_ch_co }
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_cho = 2 }
+			has_variable = te_io_ch_co
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_cho = 3 }
+			NOT = { has_variable = te_io_ch_gf }
+		}
+		trigger_else = { has_variable = te_io_ch_gf }
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_cho
+		trigger_if = {
+			limit = { scope:te_io_cho = 1 }
+			te_io_ch_can_sign = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				scope:te_io_cho ?= 1
+				NOT = { has_variable = te_io_ch_co }
+			}
+			te_io_ch_sign = yes
+		}
+		else_if = {
+			limit = { scope:te_io_cho ?= 2 }
+			te_io_ch_renounce = yes
+		}
+		else_if = {
+			limit = { scope:te_io_cho ?= 3 }
+			set_variable = { name = te_io_ch_gf value = 1 }
+		}
+		else = { te_io_var_forget = { N = te_io_ch_gf } }
+		# Its modifiers follow at once.
+		trigger_event = { id = te_io_events.8 }
+		te_io_window = yes
+	}
+}

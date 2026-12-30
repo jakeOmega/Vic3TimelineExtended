@@ -2587,6 +2587,10 @@ docket prompts reaching human players, and the aggrieved party going first.
      table, the item passes to one member with a stake (`un_docket_appeal_second`): a permanent
      member, a rival of the accused, or an ally or bloc partner of the wronged. It never goes
      to anyone on the accused's side.
+   - **Only to someone who can act** (1.9.1, `un_docket_appeal_can_act`): an appeal goes only to
+     a country with at least one of its four actions open (condemn, sanction, peacekeepers,
+     World Court). If nobody has one, the item lapses. A weak case against a country outside
+     the UN used to arrive with only "It is not our quarrel".
    - **An item without one** goes to a human delegation first when one qualifies (the §8.3
      prompt), then to the strongest qualifying member.
    - **Offers.** An item is offered to at most two members (`un_docket_max_offers`), and a

@@ -1,13 +1,18 @@
 # Military and war
 
-The mod carries the army and navy through to era 13. It adds 25 battalion types,
-two new unit groups (Heavy Tanks and Aircraft) and 19 ship types, and it rewards
-armies that mix their arms. Military Bases fortify states against invasion and
-missiles, several of the mod's systems feed war support, and mobilization drives
-a sharp rise in ammunition demand. All of this is always on. The optional part
-is the World War journal entry, which needs the World War game rule (disabled by
-default): great powers of opposed ideologies drift into a global war and then
-settle the peace.
+The mod carries the army and navy through to era 13. It adds 25 battalion
+types, two new unit groups (Heavy Tanks and Aircraft) and 19 ship types, and it
+rewards armies that mix their arms. Military Bases fortify states against
+invasion and missiles, several of the mod's systems feed war support, and
+mobilization drives a sharp rise in ammunition demand. You can also bomb an
+enemy from the air, arm the wars of other countries, and resist an occupier or
+hold down occupied land.
+
+Three game rules switch parts of this off. Strategic Air War covers the
+bombing, and Rebellions and Proxy Warfare covers arms for other countries' wars
+and Resistance in occupied land; both are on by default. The World War game
+rule is off by default. With it on, great powers of opposed ideologies drift
+into a global war and then settle the peace.
 
 ## Combined arms bonuses
 
@@ -63,14 +68,16 @@ panel shows both shares above the list of battalions, in red when one is too low
 
 ## New combat units
 
-Every unit line runs past the base game's last tier, and the new units appear in
-the upgrade options of the older units in their line, so you can upgrade
-battalions in place. The base game's Heavy Tanks (Mobile Armor, era 5) move from
-the artillery group to the new Heavy Tanks group, with lower stats than in the
-base game, and aircraft form a group of their own. Each group gains three to
-five units, from Armored Infantry and Propeller Aircraft in era 6 to the Orbital
-Weapons Platforms of era 12 and the Utility Fog Phalanx of era 13, and later units come in
-smaller battalions, down to 100 for the orbital ones. [Combat unit
+Every unit line runs past the base game's last tier, and the new units appear
+in the upgrade options of the older units in their line, so you can upgrade
+battalions in place. The base game's Heavy Tanks (Mobile Armor, era 5) move
+from the artillery group to the new Heavy Tanks group, with lower stats than in
+the base game, and aircraft form a group of their own.
+
+Each group gains three to five units, from Armored Infantry and Propeller
+Aircraft in era 6 to the Orbital Weapons Platforms of era 12 and the Utility
+Fog Phalanx of era 13, and later units come in smaller battalions, down to 100
+for the orbital ones. [Combat unit
 list](20-appendix-reference-lists.md#combat-unit-list) gives each unit's
 technology, era and battalion size.
 
@@ -111,12 +118,14 @@ The national bonuses and the reserve battalions update once a month.
 Expeditionary Logistics makes a short war you are winning a little cheaper, and
 its slow reinforcement tells in a long one. Reserve Cadre suits a militia: its
 conscripts cost nothing until you call them up. Few officers under Political
-Commissars also means a weaker Armed Forces. The AI mostly picks the method with
-the highest training rate it can use, so AI armies move to Officer Academies and
-later Neural Grafting. A Single-Party State or Council Republic AI prefers
-Political Commissars to Officer Academies, and one with an established church and
-a Ministry of Religion prefers Regimental Chaplains. The AI never picks Expeditionary
-Logistics or Reserve Cadre.
+Commissars also means a weaker Armed Forces.
+
+The AI mostly picks the method with the highest training rate it can use, so AI
+armies move to Officer Academies and later Neural Grafting. A Single-Party
+State or Council Republic AI prefers Political Commissars to Officer Academies,
+and one with an established church and a Ministry of Religion prefers
+Regimental Chaplains. The AI never picks Expeditionary Logistics or Reserve
+Cadre.
 
 ### Logistics and naval staff
 
@@ -147,9 +156,10 @@ than in the base game, at most about twice the fleet they have.
 Nineteen ship types extend the navy from era 6, with escorts, submarines,
 carriers, battle-line ships and troop transports in most eras: from the Fleet
 Carrier and ASW Destroyer of era 6 to the Orbital Support Mothership of era 12
-and the Antimatter Battleship of era 13. [Ship list](20-appendix-reference-lists.md#ship-list)
-gives each ship's class, role and technology, and the technology that makes it
-obsolete. The larger navies name these ships from their own lists.
+and the Antimatter Battleship of era 13. [Ship
+list](20-appendix-reference-lists.md#ship-list) gives each ship's class, role
+and technology, and the technology that makes it obsolete. The larger navies
+name these ships from their own lists.
 
 The Expeditionary Fast Transport is quick and carries little; the Expeditionary
 Sea Base is slow and carries four times as much. The base game's late ships go
@@ -170,38 +180,43 @@ DEW Point Defense cuts the carrying ship's own vulnerability without adding
 screening.
 
 In the ship designer, each new ship has its own armor, guns, propulsion and
-range modifications in three tiers, sized to the ship as the base game sizes its
-own: going from light to heavy modules buys about two-thirds more hull damage,
-two and a half times the armor and a third more hit points, as it does on a
-base-game ship of the same class. As on base-game ships, each heavy
-modification needs a second technology, of the ship's era or the next, mostly
-one that fits the slot: materials for armor, engines or power for propulsion,
-supply for range, weapons for guns. [Heavy ship modification
+range modifications in three tiers, sized to the ship as the base game sizes
+its own: going from light to heavy modules buys about two-thirds more hull
+damage, two and a half times the armor and a third more hit points, as it does
+on a base-game ship of the same class.
+
+As on base-game ships, each heavy modification needs a second technology, of
+the ship's era or the next, mostly one that fits the slot: materials for armor,
+engines or power for propulsion, supply for range, weapons for guns. [Heavy
+ship modification
 list](20-appendix-reference-lists.md#heavy-ship-modification-list) gives each
 one.
 
 Thirteen new utility modifications join the base game's. All but the Sonar
-Suite and Underway Replenishment succeed an earlier utility on the same stat, as
-Damage Control Teams succeed Fire Suppression and Composite Armor Plating
+Suite and Underway Replenishment succeed an earlier utility on the same stat,
+as Damage Control Teams succeed Fire Suppression and Composite Armor Plating
 succeeds both: a successor arrives later, does more, costs more and can't be
-fitted alongside what it succeeds. The new ships don't offer Torpedo Nets or
-Searchlights. On a new ship with two or three utility slots, protection
-(against hull and crew damage) and countermeasures (against being hit) each keep
-to one slot, so two of either can't be stacked. The four battle-line ships
-have three utility slots. [Ship utility modification
+fitted alongside what it succeeds.
+
+The new ships don't offer Torpedo Nets or Searchlights. On a new ship with two
+or three utility slots, protection (against hull and crew damage) and
+countermeasures (against being hit) each keep to one slot, so two of either
+can't be stacked. The four battle-line ships have three utility slots. [Ship
+utility modification
 list](20-appendix-reference-lists.md#ship-utility-modification-list) gives each
 one's technology and effect, what it succeeds and the ships that mount it.
 
 Hit chances in a late war depend on what is shooting at what. Battle-line ships
 fire poorly at the new destroyers and submarines, as the base game's capital
 ships do at torpedo craft, and the cruiser escorts carry point defense that
-lowers the accuracy of every ship firing at them. A countermeasure lowers it
-further: an Antimatter Battleship hits a Pulsed Laser Escort with nearly every
-shot, and misses a quarter to over half of them once the escort mounts DEW
-Point Defense. Anti-Submarine Warfare takes back most of the penalty against
-submarines, which then rely on Camouflage. The new ships' own accuracy is close to the base game's, and naval
-technologies add to it, so they still hit base-game ships with almost every
-shot.
+lowers the accuracy of every ship firing at them.
+
+A countermeasure lowers accuracy further: an Antimatter Battleship hits a
+Pulsed Laser Escort with nearly every shot, and misses a quarter to over half
+of them once the escort mounts DEW Point Defense. Anti-Submarine Warfare takes
+back most of the penalty against submarines, which then rely on Camouflage. The
+new ships' own accuracy is close to the base game's, and naval technologies add
+to it, so they still hit base-game ships with almost every shot.
 
 Shipyards gain a Production Focus group that trades civilian hulls for naval
 construction; its strongest setting, Wartime Mobilization, needs the Total War
@@ -241,16 +256,16 @@ in Depth, Concrete Fortifications, Guided Missiles and Precision Guided
 Munitions. Each level employs 200 soldiers and 50 officers, buys small arms and
 ammunition, and adds +5 infrastructure.
 
-Three production method groups set what it does. The Fortification Type and Base
-Purpose methods decide the state's fortification level, 1 to 4 for each level of
-the base. The purpose can instead
-calm turmoil and add war support (Garrison Duty), or add infrastructure and cut
-your whole army's supply use (Logistics Hub). A Missile Defense method, from
-Missile Defense Systems, raises the state's chance of stopping a nuclear strike.
-[Military base production method
-list](20-appendix-reference-lists.md#military-base-production-method-list) gives
-each method's unlock and its effect per fully staffed level. The AI values bases
-far more at war or when committed to a diplomatic play.
+Three production method groups set what it does. The Fortification Type and
+Base Purpose methods decide the state's fortification level, 1 to 4 for each
+level of the base. The purpose can instead calm turmoil and add war support
+(Garrison Duty), or add infrastructure and cut your whole army's supply use
+(Logistics Hub). A Missile Defense method, from Missile Defense Systems, raises
+the state's chance of stopping a nuclear strike. [Military base production
+method
+list](20-appendix-reference-lists.md#military-base-production-method-list)
+gives each method's unlock and its effect per fully staffed level. The AI
+values bases far more at war or when committed to a diplomatic play.
 
 <!-- screenshot: a Military Base building panel at level 5 with Hardened Positions, Territorial Defense and Missile Defense Battery selected -->
 
@@ -302,10 +317,18 @@ The mod adds weekly lines to the war support breakdown.
 | Fighting a UN-condemned enemy | An enemy in this war is condemned | +0.25 |
 | Enemy communications disruption | An enemy in this war runs a communications-disruption operation against you | −0.25 |
 | Enemy nuclear arsenal | An enemy has nuclear weapons, you don't, and neither a nuclear-armed guarantor nor your overlord's nuclear umbrella covers you | −0.25 |
-| Shelters and civil defense | The line above applies and you have Civil Defense, from a [nuclear taboo event](14-nuclear.md#nuclear-taboo-events) | +0.125 |
+| Shelters and civil defense | Enemy nuclear arsenal applies and you have Civil Defense, from a [nuclear taboo event](14-nuclear.md#nuclear-taboo-events) | +0.125 |
+| Our cities are bombed | An enemy's bombers damage your [cities](#strategic-air-war) | Up to −3 at first, easing to −1 over a year |
+| Resistance in the land we occupy | You occupy an enemy's land and its people [resist](#resistance-in-occupied-land) | Up to −0.5 |
+| Fighting on under occupation | An enemy occupies your land and your people resist | Up to +1 |
+| Foreign interference | A country arming your enemy refused your demand to stop, in the last six months | +0.25 |
+| Foreign mediation | A third country [offered mediation](11-influence.md#soft-power) between you and an enemy, in the last two years | −0.5 |
 
-The United Nations, covert operation and nuclear lines come from systems with
-their own game rules, and appear only when those systems are on.
+Most of these lines come from systems with their own game rules, and appear
+only when those systems are on. Wars of independence have lines of their own
+(see [Fighting a war of
+independence](12-decolonization.md#fighting-a-war-of-independence)), and so
+does fighting in space (see [Battles in space](16-space.md#battles-in-space)).
 
 At war, states also add war support each month, scaled by their share of your
 population. The War Propaganda decree is worth 5 a month in its state, and a
@@ -334,13 +357,15 @@ that casualties cost.
 ## Strategic air war
 
 The strategic air war is fought by air wings from Air Bases, a government
-building from Bombing Aircraft. Aircraft in your armies take no part in it: they
-support battles. The Strategic Air War game rule switches it off.
+building from Bombing Aircraft. Aircraft in your armies take no part in it:
+they support battles. The Strategic Air War game rule switches it off.
 
 Each level of an Air Base forms one wing in three months, out of aeroplanes,
 radios, ammunition, fuel and people, and then keeps it supplied. A base short of
 people or goods forms its wings more slowly, and wings that go without waste
-away over two years. Better aircraft make every wing count for more.
+away over two years. Better aircraft make every wing count for more, but
+cost more. In any era a wing's goods cost as much as those of two to five
+battalions, and up to two and a half times that while it bombs.
 
 The Military panel's Air War tab opens once you have an Air Base, or once an
 enemy's bombers reach you. There you divide your wings between four missions, in
@@ -359,12 +384,15 @@ Regulations and War Crimes Forbidden laws forbid that mission.
 
 All your bombers raid one country a month, the best target in reach unless you
 switch Auto off and choose one. Wings with nothing left to hit there go on to a
-second enemy in the same month, if at least half would get through. Before jets they reach only the regions around
-your side's Air Bases. The larger your force beside the enemy's air defense, the
-more bombers get through, and the damage to a state can't pass that share.
-Interceptors, Military Bases and Radar stop bombers, and a Missile Defense System
-halves the damage in its state. Damage takes about eight months of full raids to
-build up, and a state at war repairs 4% of it a month.
+second enemy in the same month, if at least half would get through.
+
+Before jets your bombers reach only the regions around your side's Air Bases.
+The larger your force beside the enemy's air defense, the more bombers get
+through, and the damage to a state can't pass that share.
+
+Interceptors, Military Bases and Radar stop bombers, and a Missile Defense
+System halves the damage in its state. Damage takes about eight months of full
+raids to build up, and a state at war repairs 4% of it a month.
 
 Under the Specialized doctrine, wings take a year to change between bombing and
 defending. Multirole wings change in a month but buy more goods. Changing
@@ -372,25 +400,27 @@ doctrine lowers your wings' effectiveness for a year.
 
 ## Arming other countries' wars
 
-**Send Arms** is a diplomatic action toward a country at war. You must be outside
-that war and no friend of its enemies, and the country has to accept: it
-usually does when the enemy's army is stronger or you are on good terms. It costs
-50 influence and everyone can see it. You can arm one country or one rebellion at
-a time, and the action's tooltip lists each condition that isn't met.
+With the Rebellions and Proxy Warfare game rule on, **Send Arms** is a
+diplomatic action toward a country at war. You must be outside that war and no
+friend of its enemies, and the country has to accept: it usually does when the
+enemy's army is stronger or you are on good terms. It costs 50 influence and
+everyone can see it. You can arm one country or one rebellion at a time, and
+the action's tooltip lists each condition that isn't met.
 
 - The country you arm gets Foreign Arms: +10% offense and defense when your GDP
-equals its largest enemy's, and at most +20% however many countries help. The
-arms count half when supplies can't reach it. It also receives 0.05% of your GDP
-each month. Where goods can reach it, weapons worth up to that much are shipped
-from your market to its own, and what they sell for comes back to you.
-- Your relations with its largest enemy fall by 6 a month, down to −40. That enemy
-can protest, demand that you stop, or hunt your shipments, which cuts the arms to
-60% for a year. If you break off yourself, you can arm nobody for a year.
-- After the war, a country that is still independent of its enemy is grateful. A
-full year of arms is worth +40 relations, or +15 if your politics are opposed, and
-from six months on it owes you an obligation. The weapons stay whoever wins: the
-capital state and the states beside it collect less tax and suffer more from
-turmoil for ten years.
+  equals its largest enemy's, and at most +20% however many countries help. The
+  arms count half when supplies can't reach it. It also receives 0.05% of your
+  GDP each month. Where goods can reach it, weapons worth up to that much are
+  shipped from your market to its own, and what they sell for comes back to you.
+- Your relations with its largest enemy fall by 6 a month, down to −40. That
+  enemy can protest, demand that you stop, or hunt your shipments, which cuts
+  the arms to 60% for a year. If you break off yourself, you can arm nobody for
+  a year.
+- After the war, a country that is still independent of its enemy is grateful.
+  A full year of arms is worth +40 relations, or +15 if your politics are
+  opposed, and from six months on it owes you an obligation. The weapons stay
+  whoever wins: the capital state and the states beside it collect less tax and
+  suffer more from turmoil for ten years.
 
 **Arm the Rebels** does the same for a [rebellion](06-politics.md#rebellions) in
 another country, without asking its government. It raises the Ground Held and
@@ -406,9 +436,12 @@ payments.
 ## Resistance in occupied land
 
 A state is occupied once enemies hold half of it, and its people then resist,
-from 0 to 100. The occupied nation's own people, mountains and forests, a stronger
-occupier, a legitimate government, National Militia and foreign arms raise it.
-The occupier's own people living there lower it.
+from 0 to 100. The Rebellions and Proxy Warfare game rule switches this off
+along with Send Arms.
+
+The occupied nation's own people, mountains and forests, a stronger occupier, a
+legitimate government, National Militia and foreign arms raise it. The
+occupier's own people living there lower it.
 
 The occupied country sees it in The Resistance journal entry. It loses fewer
 provinces, defends its own land better and keeps up its war support by itself,
@@ -482,13 +515,15 @@ and authoritarian oppose each other while neither has Combined Arms.
 A one-party state with Command Economy that any other group runs is
 authoritarian, not communist, until it also enacts Council Republic.
 
-Cultural Citizenship is a common starting law, so it needs a condition. In a Single-Party State
-it makes a country fascist unless a left-wing group runs the government, and under Autocracy
-only when a Fascist or Ethno-Nationalist group does. "Runs the government" means the strongest
-interest group in it, by its leader's ideology. An autocracy that keeps Cultural Citizenship
-under any other group is authoritarian, and so is one with Racialized Citizenship. These are the
-tests of the Fascist model in [Political models of the world](11-influence.md#political-models-of-the-world),
-applied to one-party states and autocracies only, so a democracy with Ancestral Citizenship stays
+Cultural Citizenship is a common starting law, so it needs a condition. In a
+Single-Party State it makes a country fascist unless a left-wing group runs the
+government, and under Autocracy only when a Fascist or Ethno-Nationalist group
+does. "Runs the government" means the strongest interest group in it, by its
+leader's ideology. An autocracy that keeps Cultural Citizenship under any other
+group is authoritarian, and so is one with Racialized Citizenship. These are
+the tests of the Fascist model in [Political models of the
+world](11-influence.md#political-models-of-the-world), applied to one-party
+states and autocracies only, so a democracy with Ancestral Citizenship stays
 democratic.
 
 ### Ideological tension
@@ -529,13 +564,17 @@ list](19-appendix-events.md#world-war-event-list).
 ### The brink of war
 
 The Brink of War can come once all of these hold: your tension is 70 or more, a
-great power of an opposed camp that you have declared your rival holds the entry
-too, at least three great powers exist, no world war is under way, in its
+great power of an opposed camp that you have declared your rival holds the
+entry too, at least three great powers exist, no world war is under way, in its
 aftermath or being decided by another great power, no [Renunciation of
 War](09-diplomacy.md#treaty-articles-by-purpose) binds you, and ten years have
-passed since the event last came to you. Even then it is a chance each month,
-about 20%, so it usually comes within a year. Until you are in a world war, the entry lists each
-condition with a tick or a cross and names the rival that qualifies.
+passed since the event last came to you.
+
+Even then it is a chance each month, about 20%, so it usually comes within a
+year.
+
+Until you are in a world war, the entry lists each condition with a tick or a
+cross and names the rival that qualifies.
 
 Launching makes you the aggressor and your rival the defender, and opens a Cut
 Down to Size diplomatic play against it at escalation 90. Standing down angers
@@ -593,14 +632,14 @@ belligerents at once: countries that fight your rival or an opposed ideology and
 are on terms with you, the largest economies first. The Industrialists approve.
 
 - Small arms, ammunition, artillery, tanks and aeroplanes leave your market for
-theirs. A country gets about a third of what its market uses of each at most, and you
-part with at most a fifth of what yours makes. The amounts change with the war,
-a month at a time.
+  theirs. A country gets about a third of what its market uses of each at most, and you
+  part with at most a fifth of what yours makes. The amounts change with the war,
+  a month at a time.
 - You pay for the goods at home and the country you help gets them free, up to 1%
-of your GDP a year in all. Your own army's weapons cost more as the goods leave.
+  of your GDP a year in all. Your own army's weapons cost more as the goods leave.
 - You gain 5% prestige for each country, three at most, and leverage over it.
 - Goods need a way there: a port on each side, or a common border. A country that
-shares your market gets nothing.
+  shares your market gets nothing.
 
 It ends when that country's war does, when you join the war, or when either side
 leaves the treaty. An AI great power that stays out usually lends to whoever
@@ -633,9 +672,9 @@ home and keeping the army ready.
 
 ### The post-war years
 
-The entry stays open for 36 months after peace, and three events can reach great
-powers: a war crimes tribunal, a choice about the post-war order, and Yesterday's
-Ally, when a great power you fought beside now holds an opposed ideology.
-Either answer to Yesterday's Ally closes the entry at once. Otherwise it
-completes after the 36 months. The events are in [World War event
+The entry stays open for 36 months after peace, and three events can reach
+great powers: a war crimes tribunal, a choice about the post-war order, and
+Yesterday's Ally, when a great power you fought beside now holds an opposed
+ideology. Either answer to Yesterday's Ally closes the entry at once. Otherwise
+it completes after the 36 months. The events are in [World War event
 list](19-appendix-events.md#world-war-event-list).

@@ -1,0 +1,73 @@
+﻿# ============================================================================
+# THE CATHOLIC CHURCH: triggers
+# (docs/systems/mod_systems/catholic_church.md)
+# ============================================================================
+
+# The organization is the Church (purpose 5). Scope: organization.
+te_io_is_church = { te_io_does = { K = 5 } }
+
+# The country sits in it: its state religion is Catholic. Subjects too, each with its own seat. Scope: country.
+te_io_ch_faithful = {
+	country_has_state_religion = rel:catholic
+	NOT = { is_country_type = decentralized }
+	is_revolutionary = no
+	is_secessionist = no
+}
+# It has a Standing with Rome: a member, or home to enough Catholics (te_io_ch_mn, once a year). Scope: country.
+te_io_ch_concerned = {
+	OR = {
+		te_io_ch_faithful = yes
+		AND = {
+			has_variable = te_io_ch_mn
+			NOT = { is_country_type = decentralized }
+			is_revolutionary = no
+			is_secessionist = no
+		}
+	}
+}
+te_io_ch_minority = {
+	religion_percent_country = { target = rel:catholic value >= 0.1 }
+}
+# Rome is in its hands. Scope: country.
+te_io_ch_holds_rome = {
+	any_scope_state = { state_region = s:STATE_LAZIO }
+}
+# The pope's own country: a Catholic theocracy that holds Rome. Scope: country.
+te_io_ch_leads = {
+	te_io_ch_faithful = yes
+	has_law_or_variant = law_type:law_theocracy
+	te_io_ch_holds_rome = yes
+}
+# The Church has condemned it. Scope: country.
+te_io_ch_condemned = {
+	save_temporary_scope_as = te_io_ch_t
+	global_var:te_io_church ?= { var:te_io_ad ?= { this = scope:te_io_ch_t } }
+}
+
+# ---- the concordat -----------------------------------------------------------
+# What it promises Rome: the Church's place in the state or in the schools. Scope: country.
+te_io_ch_keeps = {
+	OR = {
+		has_law_or_variant = law_type:law_state_religion
+		has_law_or_variant = law_type:law_religious_schools
+	}
+}
+te_io_ch_bound = {
+	has_variable = te_io_ch_co
+	te_io_ch_co_left > 0
+}
+# The two buttons and the AI ask the same. Scope: country.
+te_io_ch_can_sign = {
+	custom_tooltip = {
+		text = te_io_ch_need_law
+		te_io_ch_keeps = yes
+	}
+	custom_tooltip = {
+		text = te_io_ch_need_grace
+		te_io_ch_condemned = no
+	}
+	custom_tooltip = {
+		text = te_io_ch_need_other
+		te_io_ch_leads = no
+	}
+}

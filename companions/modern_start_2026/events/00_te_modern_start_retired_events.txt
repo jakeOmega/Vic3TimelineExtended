@@ -1,5 +1,6 @@
-﻿# Vanilla events of another century that no flag closes, each replaced by one that never fires: the 1946 start's list, whose
-# companions/late_start_1946/docs/vanilla_events_inventory.md has the reasons. hungary_events.13, the Crown of St. Stephen, made
+﻿# Vanilla events of another century that no flag closes, each replaced by one that never fires (the last, french_pretenders.7, only
+# waits for the start date to pass). Most are the 1946 start's list, whose companions/late_start_1946/docs/vanilla_events_inventory.md
+# has the reasons; docs/old_events_method.md has those added for 2026. hungary_events.13, the Crown of St. Stephen, made
 # Hungary a kingdom or a presidential republic, and cost Orbán his office, in the first month of both 2026 test games checked.
 # The file's name has to sort before vanilla's: the game keeps the copy it reads last. Each logs a "Duplicated event ID" line.
 
@@ -7,6 +8,16 @@ namespace = crime_events
 
 # The Ripper: Gruesome Murders
 crime_events.10 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# The Great Train Robbery
+crime_events.1 = {
 	type = country_event
 	hidden = yes
 
@@ -55,6 +66,16 @@ namespace = prostitution
 
 # The Contagious Diseases Acts
 prostitution.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# A Scandal: the arrest of a "male brothel's" keeper and his list of clients, London in 1889
+prostitution.3 = {
 	type = country_event
 	hidden = yes
 
@@ -230,5 +251,419 @@ japan_religion.10 = {
 
 	trigger = {
 		always = no
+	}
+}
+
+namespace = caudillo
+
+# The Age of Caudillos, after independence from Spain. Fifteen countries had it in January 2026. te_modern_start_old_armies takes
+# the caudillos' views and strength from the armies
+caudillo.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = industrial_accident_events
+
+# The Brave Engineer: Casey Jones, 1900
+industrial_accident_events.3 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# The Great Molasses Flood, Boston in 1919
+industrial_accident_events.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = amazon
+
+# The Devil's Railroad, built from 1907
+amazon.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# Hell on Earth: the rubber terror of the Congo Free State
+amazon.2 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# The Most Dangerous Game: the short story of 1924, told of a real politician
+amazon.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = commander_events
+
+# The Beardless Hero: a woman found out in a surgeon's tent. Rules forbid women to fight
+commander_events.7 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = citizenship_laws
+
+# The Measure of a Skull
+citizenship_laws.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = rights_of_women_laws
+
+# A Hysterical Claim
+rights_of_women_laws.3 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = lobby_events
+
+# The Concert Interrupted: Napoleon and the Danes
+lobby_events.11 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = utopian
+
+# A Window to Utopia: the phalansteries of the 1830s
+utopian.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# Without Illusions: Marxism takes over from the Utopians
+utopian.2 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = french_pretenders
+
+# The New Monarchy. Before history sets a country's laws the game gives it the first law of each group it may have, monarchy among
+# them, and runs what the law does when passed. Vanilla holds this back on January 1, 1836 only, so France chose a dynasty on its
+# first day. Vanilla's event word for word but for the trigger: a France that crowns a king in play still gets it.
+french_pretenders.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = french_pretenders.7.t
+	desc = french_pretenders.7.d
+	flavor = french_pretenders.7.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	dlc = dlc004
+
+	trigger = {
+		te_past_start_date = yes
+	}
+
+	immediate = {
+		ruler = {
+			save_scope_as = prospective_monarch_scope
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+		random_scope_character = {
+			limit = {
+				has_ideology = ideology:ideology_bonapartist
+			}
+			save_scope_as = bonapartist_character
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+		random_scope_character = {
+			limit = {
+				has_ideology = ideology:ideology_orleanist
+			}
+			save_scope_as = orleanist_character
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+		random_scope_character = {
+			limit = {
+				has_ideology = ideology:ideology_legitimist
+			}
+			save_scope_as = legitimist_character
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+		root = {
+			save_scope_as = reflexive_reference_france
+		}
+	}
+	option = { # Support Bonapartism
+		name = french_pretenders.7.a
+		trigger = {
+			any_scope_character = {
+				has_ideology = ideology:ideology_bonapartist
+			}
+		}
+		custom_tooltip = {
+			text = pretenders_7_bonapartist_tt
+		}
+		if = {
+			limit = {
+				has_variable = orleanist_restoration_var
+			}
+			remove_variable = orleanist_restoration_var
+		}
+		if = {
+			limit = {
+				has_variable = legitimist_restoration_var
+			}
+			remove_variable = legitimist_restoration_var
+		}
+		if = {
+			limit = {
+				has_variable = supporting_orleanist_var
+			}
+			remove_variable = supporting_orleanist_var
+		}
+		if = {
+			limit = {
+				has_variable = supporting_legitimist_var
+			}
+			remove_variable = supporting_legitimist_var
+		}
+		set_variable = bonapartist_restoration_var
+		custom_tooltip = {
+			text = bonapartist_progress_increase_10_tt
+			je:je_divided_monarchists = {
+				add_progress = { value = 10 name = divided_monarchists_bonapartist_progress_bar }
+			}
+		}
+		set_variable = supporting_bonapartist_var
+		show_as_tooltip = { add_journal_entry = { type = je_divided_monarchists } }
+		hidden_effect = { generate_french_monarch = yes }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					divided_monarchists_ai_bonapartist = yes
+				}
+				add = 10
+			}
+		}
+	}
+	option = { # Support Orleanists
+		name = french_pretenders.7.b
+		trigger = {
+			any_scope_character = {
+				has_ideology = ideology:ideology_orleanist
+			}
+		}
+		custom_tooltip = {
+			text = pretenders_7_orleanist_tt
+		}
+		if = {
+			limit = {
+				has_variable = legitimist_restoration_var
+			}
+			remove_variable = legitimist_restoration_var
+		}
+		if = {
+			limit = {
+				has_variable = bonapartist_restoration_var
+			}
+			remove_variable = bonapartist_restoration_var
+		}
+		if = {
+			limit = {
+				has_variable = supporting_bonapartist_var
+			}
+			remove_variable = supporting_bonapartist_var
+		}
+		if = {
+			limit = {
+				has_variable = supporting_legitimist_var
+			}
+			remove_variable = supporting_legitimist_var
+		}
+		set_variable = orleanist_restoration_var
+		custom_tooltip = {
+			text = orleanist_progress_increase_10_tt
+			je:je_divided_monarchists = {
+				add_progress = { value = 10 name = divided_monarchists_orleanist_progress_bar }
+			}
+		}
+		set_variable = supporting_orleanist_var
+		show_as_tooltip = { add_journal_entry = { type = je_divided_monarchists } }
+		hidden_effect = { generate_french_monarch = yes }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					divided_monarchists_ai_orleanist = yes
+				}
+				add = 10
+			}
+		}
+	}
+	option = { # Support Legitimists
+		name = french_pretenders.7.c
+		trigger = {
+			any_scope_character = {
+				has_ideology = ideology:ideology_legitimist
+			}
+		}
+		custom_tooltip = {
+			text = pretenders_7_legitimists_tt
+		}
+		if = {
+			limit = {
+				has_variable = orleanist_restoration_var
+			}
+			remove_variable = orleanist_restoration_var
+		}
+		if = {
+			limit = {
+				has_variable = bonapartist_restoration_var
+			}
+			remove_variable = bonapartist_restoration_var
+		}
+		if = {
+			limit = {
+				has_variable = supporting_bonapartist_var
+			}
+			remove_variable = supporting_bonapartist_var
+		}
+		if = {
+			limit = {
+				has_variable = supporting_orleanist_var
+			}
+			remove_variable = supporting_orleanist_var
+		}
+		set_variable = legitimist_restoration_var
+		custom_tooltip = {
+			text = legitimist_progress_increase_10_tt
+			je:je_divided_monarchists = {
+				add_progress = { value = 10 name = divided_monarchists_legitimist_progress_bar }
+			}
+		}
+		set_variable = supporting_legitimist_var
+		show_as_tooltip = { add_journal_entry = { type = je_divided_monarchists } }
+		hidden_effect = { generate_french_monarch = yes }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					divided_monarchists_ai_legitimist = yes
+				}
+				add = 10
+			}
+		}
+	}
+	option = { # Fourth Way
+		name = french_pretenders.7.d1
+		default_option = yes
+		custom_tooltip = {
+			text = pretenders_7_fourth_way_tt
+		}
+		if = {
+			limit = {
+				has_variable = orleanist_restoration_var
+			}
+			remove_variable = orleanist_restoration_var
+		}
+		if = {
+			limit = {
+				has_variable = bonapartist_restoration_var
+			}
+			remove_variable = bonapartist_restoration_var
+		}
+		if = {
+			limit = {
+				has_variable = legitimist_restoration_var
+			}
+			remove_variable = legitimist_restoration_var
+		}
+		if = {
+			limit = {
+				has_variable = supporting_bonapartist_var
+			}
+			remove_variable = supporting_bonapartist_var
+		}
+		if = {
+			limit = {
+				has_variable = supporting_orleanist_var
+			}
+			remove_variable = supporting_orleanist_var
+		}
+		if = {
+			limit = {
+				has_variable = supporting_legitimist_var
+			}
+			remove_variable = supporting_legitimist_var
+		}
+		set_variable = legitimist_restoration_var
+		add_radicals = {
+			value = large_radicals
+			strata = upper
+		}
+	}
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:prospective_monarch_scope }
+		revoke_temporary_event_immortality = { CHARACTER = scope:bonapartist_character }
+		revoke_temporary_event_immortality = { CHARACTER = scope:orleanist_character }
+		revoke_temporary_event_immortality = { CHARACTER = scope:legitimist_character }
 	}
 }
