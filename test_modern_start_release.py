@@ -45,8 +45,12 @@ class ReleaseTest(unittest.TestCase):
         with open(MOD / "data" / "ties" / "embargoes.csv", encoding="utf-8-sig", newline="") as fh:
             self.assertEqual(14, len(list(csv.DictReader(fh))))
 
-    def test_the_mod_goes_by_the_name_the_guide_gives(self):
-        self.assertIn(json.loads(read(".metadata/metadata.json"))["name"] + ".", read("docs/player_guide.md"))
+    def test_the_mod_goes_by_one_name_in_the_style_of_the_1946_start(self):
+        name = json.loads(read(".metadata/metadata.json"))["name"]
+        self.assertIn(name + ".", read("docs/player_guide.md"))
+        self.assertIn(f"- **Title:** {name}\n", read("docs/workshop_description.md"))
+        other = json.loads((MOD.parent / "late_start_1946/.metadata/metadata.json").read_text(encoding="utf-8-sig"))["name"]
+        self.assertEqual(name, other.replace("1946", "2026"))
 
 
 if __name__ == "__main__":
