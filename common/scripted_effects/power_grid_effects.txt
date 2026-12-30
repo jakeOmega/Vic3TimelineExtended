@@ -2845,6 +2845,19 @@ te_grid_conservation_selfcheck_effect = {
 					te_grid_station_staffed_throughout = no
 				}
 			}
+			# Nor does a station short of an input move its order until the next
+			# run measures the shortfall and asks it for more, so a grid with one
+			# is out of balance for a month by design (a staged 1946 war,
+			# 2026-12-30: 180 uploaded against 238).
+			NOT = {
+				any_in_global_list = {
+					variable = te_grid_region
+					any_scope_building = {
+						is_building_type = building_grid_transfer_station
+						building_has_goods_shortage = yes
+					}
+				}
+			}
 		}
 		# Last week's flows balance only within last month's grid.
 		if = {
@@ -3254,8 +3267,9 @@ te_grid_power_rate_selfcheck_effect = {
 #           factor holds staffing alone.
 #   BROKEN  further off. Near 1 over 1 plus the read (1.047 at -0.045): the
 #           read isn't what cuts the lines, so a factor kept while a station is
-#           idle is off by it. Low: a shortage of the station's inputs that
-#           began last week.
+#           idle is off by it. Low: something else cuts them. A station short
+#           of an input is skipped (since 2026-12-30, when one in a staged 1946
+#           war read 0.754); one whose shortage ended this week may still slip in.
 # A throughput line the read leaves out (a group's, such as a strike's
 # building_group_bg_infrastructure_throughput_add) keeps the factor under
 # 0.98, and the check waits; so does a read that misses the warming line,
@@ -3282,6 +3296,7 @@ te_grid_throughput_selfcheck_effect = {
 			any_scope_building = {
 				is_building_type = building_grid_transfer_station
 				occupancy >= 0.98
+				building_has_goods_shortage = no
 			}
 		}
 		set_global_variable = te_grid_throughput_checked
@@ -3300,7 +3315,7 @@ te_grid_throughput_selfcheck_effect = {
 			debug_log = "TE_SELF_CHECK OK grid_throughput (a station staffed=[SCOPE.ScriptValue('te_grid_chk_occupancy_g')|2] with throughput=[SCOPE.ScriptValue('te_grid_chk_throughput_read_g')|3] moved [SCOPE.ScriptValue('te_grid_chk_throughput_share_g')|3] of ordered=[SCOPE.ScriptValue('te_grid_chk_ordered_g')|0] over its throughput and staffing: the read is what cuts its lines, and the factor holds staffing alone)"
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN grid_throughput (a station staffed=[SCOPE.ScriptValue('te_grid_chk_occupancy_g')|2] with throughput=[SCOPE.ScriptValue('te_grid_chk_throughput_read_g')|3] moved [SCOPE.ScriptValue('te_grid_chk_throughput_share_g')|3] of ordered=[SCOPE.ScriptValue('te_grid_chk_ordered_g')|0] over its throughput and staffing, outside 0.975 to 1.025: near 1 over 1 plus the throughput, the read isn't what cuts the lines; low, a shortage that began last week; see docs/testing/power-grid-playtest.md)"
+			debug_log = "TE_SELF_CHECK BROKEN grid_throughput (a station staffed=[SCOPE.ScriptValue('te_grid_chk_occupancy_g')|2] with throughput=[SCOPE.ScriptValue('te_grid_chk_throughput_read_g')|3] moved [SCOPE.ScriptValue('te_grid_chk_throughput_share_g')|3] of ordered=[SCOPE.ScriptValue('te_grid_chk_ordered_g')|0] over its throughput and staffing, outside 0.975 to 1.025: near 1 over 1 plus the throughput, the read isn't what cuts the lines; low, something else cuts them; see docs/testing/power-grid-playtest.md)"
 		}
 	}
 }
