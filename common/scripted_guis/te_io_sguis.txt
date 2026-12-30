@@ -508,7 +508,7 @@ te_io_standard_sgui = {
 	}
 }
 
-# The founding page's choices. op: 1 opens the page; 11 to 14 a purpose, 16 a league, 61 to
+# The founding page's choices. op: 1 opens the page; 11 to 14 a purpose, 17 the Red Cross, 16 a league, 61 to
 # 64 its cause, 21 to 25 who it is for, 31 to 35 a continent.
 te_io_pick_sgui = {
 	scope = country
@@ -559,13 +559,14 @@ te_io_pick_sgui = {
 					}
 				}
 			}
-			# A cause stands alone: any other purpose puts it away.
+			# A cause and the Red Cross stand alone: any other purpose puts them away.
 			if = {
 				limit = {
 					scope:op > 10
 					scope:op < 15
 				}
 				te_io_lg_unpick = yes
+				te_io_rc_unpick = yes
 			}
 			if = {
 				limit = { scope:op = 11 }
@@ -586,6 +587,10 @@ te_io_pick_sgui = {
 			else_if = {
 				limit = { scope:op = 16 }
 				te_io_lg_pick = yes
+			}
+			else_if = {
+				limit = { scope:op = 17 }
+				te_io_rc_pick = yes
 			}
 			else_if = {
 				limit = { scope:op = 61 }
@@ -919,6 +924,7 @@ te_io_found_sgui = {
 			te_io_can_act = yes
 		}
 		te_io_btn_cause = yes
+		te_io_btn_relief = yes
 		custom_tooltip = {
 			text = te_io_need_may_sit
 			te_io_may_sit = yes

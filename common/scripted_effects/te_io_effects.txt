@@ -5,7 +5,7 @@
 # THE STORE. Global te_io_store, a container whose list te_io_all holds every
 # organization.
 # AN ORGANIZATION is a container tagged te_io_org, with
-#   te_io_k    purpose: 1 defense, 2 trade, 3 consultation, 4 standards, 5 the Catholic Church's, 6 a league's cause; te_io_k_1 to te_io_k_4
+#   te_io_k    purpose: 1 defense, 2 trade, 3 consultation, 4 standards, 5 the Catholic Church's, 6 a league's cause, 7 the Red Cross's; te_io_k_1 to te_io_k_4
 #              mark those it has besides (te_io_does). Adding one: organizations.md
 #   te_io_b    who it is for: 1 a region, 2 a heritage, 3 a former empire, 4
 #              countries outside any bloc, 5 anyone, 6 those named in te_io_l, 7 Catholic countries, 8
@@ -199,6 +199,7 @@ te_io_org_month = {
 		te_io_name_capital = yes
 	}
 	te_io_lg_month = yes
+	te_io_rc_month = yes
 	if = {
 		limit = { var:te_io_am > 0 }
 		change_variable = { name = te_io_am add = -1 }
@@ -680,6 +681,7 @@ te_io_draft = {
 			te_io_picked = { P = te_io_pk_3 O = te_io_k_3 }
 			te_io_picked = { P = te_io_pk_4 O = te_io_k_4 }
 			te_io_lg_draft = yes
+			te_io_rc_draft = yes
 			if = {
 				limit = { var:te_io_b = 1 }
 				te_io_picked = { P = te_io_pr_1 O = te_io_rg_1 }
@@ -947,6 +949,10 @@ te_io_name_pick = {
 		limit = { te_io_is_league = yes }
 		set_variable = { name = te_io_nm value = var:te_io_lg }
 	}
+	else_if = {
+		limit = { te_io_is_relief = yes }
+		set_variable = { name = te_io_nm value = 1 }
+	}
 	change_variable = {
 		name = te_io_nm
 		add = {
@@ -1033,6 +1039,10 @@ te_io_name_parts = {
 	else_if = {
 		limit = { te_io_is_league = yes }
 		te_io_lg_emblem = yes
+	}
+	else_if = {
+		limit = { te_io_is_relief = yes }
+		set_variable = { name = te_io_em value = 18 }
 	}
 	set_variable = { name = te_io_nl value = 1 }
 	if = {
@@ -1414,6 +1424,7 @@ te_io_refresh = {
 	set_variable = { name = te_io_v_xcon value = 0 }
 	set_variable = { name = te_io_v_xfth value = 0 }
 	te_io_lg_zero = yes
+	te_io_rc_zero = yes
 	te_io_forget = { N = def }
 	te_io_forget = { N = trd }
 	te_io_forget = { N = con }
@@ -1455,6 +1466,7 @@ te_io_refresh = {
 						te_io_binds = { N = tar K = 2 RULE = 12 }
 						te_io_binds = { N = peace K = 3 RULE = 13 }
 						te_io_lg_seat = yes
+						te_io_rc_seat = yes
 					}
 				}
 				else_if = {
@@ -1511,6 +1523,7 @@ te_io_refresh = {
 	te_io_apply = { N = xcon }
 	te_io_apply = { N = xfth }
 	te_io_lg_put = yes
+	te_io_rc_put = yes
 	if = {
 		limit = {
 			var:te_io_v_seat <= 0
@@ -1925,6 +1938,7 @@ te_io_motion_close = {
 						OR = {
 							var:te_io_mt = 4  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 							var:te_io_mt = 9  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+							var:te_io_mt = 10  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
 						}
 						NOT = { te_io_is_member = yes }
 					}
@@ -1993,6 +2007,10 @@ te_io_motion_close = {
 			else_if = {
 				limit = { var:te_io_mt = 9 }  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
 				te_io_standard_adopt = yes
+			}
+			else_if = {
+				limit = { var:te_io_mt = 10 }  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+				te_io_rc_adopt = yes
 			}
 		}
 		else = {
@@ -2106,6 +2124,7 @@ te_io_remember = {
 				var:te_io_mt = 7  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
 				var:te_io_mt = 8  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
 				var:te_io_mt = 9  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 10  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
 			}
 		}
 		if = {
@@ -2114,6 +2133,7 @@ te_io_remember = {
 					var:te_io_mt = 1  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
 					var:te_io_mt = 8  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
 					var:te_io_mt = 9  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+					var:te_io_mt = 10  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
 				}
 			}
 			te_io_remember_list = { L = te_io_vy V = 5 }
@@ -2704,6 +2724,7 @@ te_io_ai_move = {
 				}
 			}
 			4 = {
+				trigger = { te_io_is_relief = no }
 				random_in_list = {
 					variable = te_io_m
 					limit = { NOT = { this = scope:te_io_mover } }
@@ -2750,6 +2771,14 @@ te_io_ai_move = {
 					var:te_io_am <= 0
 				}
 				te_io_lg_ai_campaign = yes
+			}
+			# The Red Cross's next convention.
+			10 = {
+				trigger = {
+					te_io_is_relief = yes
+					te_io_rc_next > 0
+				}
+				te_io_rc_ai_convention = yes
 			}
 			# A standard of its own for all of them.
 			10 = {
@@ -2876,6 +2905,10 @@ te_io_ai_found = {
 			trigger = { te_io_lg_ai_any = yes }
 			te_io_lg_ai_pick = yes
 		}
+		40 = {
+			trigger = { te_io_rc_ai_would = yes }
+			set_variable = { name = te_io_pk value = 7 }
+		}
 	}
 	random_list = {
 		45 = { set_variable = { name = te_io_pb value = 1 } }
@@ -2888,6 +2921,11 @@ te_io_ai_found = {
 	if = {
 		limit = { var:te_io_pk = 6 }
 		set_variable = { name = te_io_pb value = 8 }
+	}
+	# The Red Cross is for everyone.
+	else_if = {
+		limit = { var:te_io_pk = 7 }
+		set_variable = { name = te_io_pb value = 5 }
 	}
 	# A standard is worth the more the more of the world keeps it.
 	if = {
@@ -2915,6 +2953,7 @@ te_io_ai_found = {
 					var:te_io_pk = 3
 					var:te_io_pk = 4
 					var:te_io_pk = 6
+					var:te_io_pk = 7
 				}
 				has_technology_researched = multilateral_alliances
 				te_io_free_for = { K = 3 }
@@ -3408,6 +3447,7 @@ te_io_teardown = {
 	remove_global_variable = te_io_store
 	te_io_ch_teardown = yes
 	te_io_lg_teardown = yes
+	te_io_rc_teardown = yes
 	every_country = {
 		limit = { has_variable = te_io_v_seat }
 		te_io_refresh = yes
@@ -3498,6 +3538,7 @@ te_io_ev_set = {
 	te_io_ev_copy = { N = ms }
 	te_io_ev_copy = { N = lg }
 	te_io_ev_copy = { N = lg_f }
+	te_io_ev_copy = { N = rck }
 }
 te_io_ev_copy = {
 	if = {
@@ -3952,6 +3993,7 @@ te_io_row = {
 				te_io_why = { N = standards V = te_io_why_standards }
 				te_io_why = { N = cause V = te_io_why_cause }
 				te_io_why = { N = rome V = te_io_why_rome }
+				te_io_why = { N = relief V = te_io_why_relief }
 				te_io_why = { N = other V = te_io_why_other }
 				te_io_why = { N = clash V = te_io_why_clash }
 				te_io_why = { N = influence V = te_io_why_influence }

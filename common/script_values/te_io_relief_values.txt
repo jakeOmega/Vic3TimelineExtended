@@ -1,0 +1,296 @@
+﻿# ============================================================================
+# THE RED CROSS: script values
+# (docs/systems/mod_systems/red_cross.md)
+# ============================================================================
+
+# ---- tuning ---------------------------------------------------------------------
+te_io_rc_months = 12 # an appeal lasts
+te_io_rc_gap = 6 # months between one appeal and the next
+te_io_rc_least = 100000 # people in the struck states that make an appeal
+te_io_rc_grace = 5 # years to pass a law that keeps a convention
+# What an appeal needs: this many thousandths of what the people struck would earn in a year as average members.
+te_io_rc_need = 50
+# A share is never more than this many thousandths of a member's economy a year.
+te_io_rc_most = 0.5
+# A bombed city's infamy, for a member (te_aw_cities_infamy).
+te_io_rc_bombs = 1.5
+
+# ---- conduct ----------------------------------------------------------------------
+# How many of the three conventions its law on war keeps: total war none, no war crimes the first two. Scope: country.
+te_io_rc_level = {
+	value = 1
+	if = {
+		limit = { has_law_or_variant = law_type:law_total_war }
+		value = 0
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_war_crimes_forbidden }
+		value = 2
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_humanitarian_regulations
+				has_law_or_variant = law_type:law_limited_war
+			}
+		}
+		value = 3
+	}
+}
+# How many the members have adopted: the first at the founding. Scope: organization.
+te_io_rc_adopted = {
+	value = 1
+	if = { limit = { has_variable = te_io_rv_2 } add = 1 }
+	if = { limit = { has_variable = te_io_rv_3 } add = 1 }
+}
+# The next to adopt, 0 with none left. Scope: organization.
+te_io_rc_next = {
+	value = 0
+	if = {
+		limit = { NOT = { has_variable = te_io_rv_2 } }
+		value = 2
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_io_rv_3 } }
+		value = 3
+	}
+}
+# Of those, how many the country keeps, and how many it still falls short of after te_io_rc_grace years.
+# Scope: country, with scope:te_io_o.
+te_io_rc_kept = {
+	value = te_io_rc_level
+	max = scope:te_io_o.te_io_rc_adopted
+}
+te_io_rc_late_from = {
+	value = year
+	subtract = te_io_rc_grace
+}
+te_io_rc_short = {
+	value = 0
+	if = {
+		limit = {
+			te_io_rc_level < 1
+			scope:te_io_o.var:te_io_rv_1 <= te_io_rc_late_from
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			te_io_rc_level < 2
+			scope:te_io_o = { has_variable = te_io_rv_2 }
+			scope:te_io_o.var:te_io_rv_2 <= te_io_rc_late_from
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			te_io_rc_level < 3
+			scope:te_io_o = { has_variable = te_io_rv_3 }
+			scope:te_io_o.var:te_io_rv_3 <= te_io_rc_late_from
+		}
+		add = 1
+	}
+}
+# The strength of its conventions: its rules', and more with more members. Scope: organization.
+te_io_power_7 = {
+	value = te_io_strength
+	multiply = {
+		value = var:te_io_n
+		divide = {
+			value = var:te_io_n
+			add = 6
+		}
+	}
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+# ---- an appeal --------------------------------------------------------------------
+# The people in its struck states. Scope: country.
+te_io_rc_hurt = {
+	value = 0
+	every_scope_state = {
+		limit = { te_io_rc_struck = yes }
+		add = state_population
+	}
+}
+# What it gives to appeals: 0 nothing, 1 its share, 2 double. Scope: country.
+te_io_rc_giving = {
+	value = 1
+	if = {
+		limit = { has_variable = te_io_rcl }
+		value = var:te_io_rcl
+	}
+}
+# A share, in thousandths of a member's economy a year: as asked, and as limited. Scope: organization with an appeal.
+te_io_rc_people = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		add = total_population
+	}
+	min = 1
+}
+te_io_rc_asked = {
+	value = var:te_io_rcn
+	multiply = te_io_rc_need
+	divide = te_io_rc_people
+	min = 0.001
+}
+te_io_rc_share = {
+	value = te_io_rc_asked
+	max = te_io_rc_most
+}
+# The members' economies, in thousands, and with each counted as often as it gives. Scope: organization, saved as te_io_o.
+te_io_rc_wealth = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		add = {
+			value = gdp
+			divide = 1000
+		}
+	}
+	min = 1
+}
+te_io_rc_pledged = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_rc_gives = yes }
+		add = {
+			value = gdp
+			divide = 1000
+			multiply = te_io_rc_giving
+		}
+	}
+}
+# How much of the need is met, 0 to 1. Scope: organization with an appeal, saved as te_io_o.
+te_io_rc_met = {
+	value = te_io_rc_pledged
+	divide = te_io_rc_wealth
+	multiply = te_io_rc_share
+	divide = te_io_rc_asked
+	max = 1
+}
+# What a share is for the country, in pounds a week, and what it pays. Scope: country, with scope:te_io_o.
+te_io_rc_part = {
+	value = gdp
+	divide = 52000
+	multiply = scope:te_io_o.var:te_io_rcw
+}
+te_io_rc_due = {
+	value = te_io_rc_part
+	multiply = te_io_rc_giving
+}
+
+# ---- the host -----------------------------------------------------------------------
+# Who hosts it best: a small country, with a clean name and a foreign policy of its own. Scope: country.
+te_io_rc_host_fit = {
+	value = 100
+	subtract = infamy
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		add = -60
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:major_power }
+		add = -30
+	}
+	if = {
+		limit = { is_subject = yes }
+		add = -80
+	}
+	if = {
+		limit = { is_in_power_bloc = no }
+		add = 20
+	}
+	add = {
+		value = literacy_rate
+		multiply = 20
+	}
+}
+
+# ---- why a country wants in -----------------------------------------------------------
+# What a member thinks of a convention: one it keeps already costs it nothing. Scope: member, with scope:te_io_o.
+te_io_rc_view = {
+	value = 30
+	if = {
+		limit = { te_io_rc_level < scope:te_io_o.var:te_io_ms }
+		value = te_io_rc_level
+		subtract = scope:te_io_o.var:te_io_ms
+		multiply = 20
+		add = 15
+	}
+}
+
+# ---- the page ------------------------------------------------------------------------
+# 1 for the Red Cross. Scope: organization.
+te_io_is_aid = {
+	value = 0
+	if = { limit = { te_io_is_relief = yes } value = 1 }
+}
+te_io_rc_show_met = {
+	value = var:te_io_rcm
+	multiply = 100
+	round = yes
+}
+te_io_rc_show_deaths = {
+	value = var:te_io_rcm
+	multiply = 30
+	round = yes
+}
+te_io_show_7_3 = {
+	value = te_io_power_7
+	multiply = 3
+}
+te_io_show_7_10 = {
+	value = te_io_power_7
+	multiply = 10
+}
+# What we would pay a week: a share and double, 0 without an appeal. Scope: country, with scope:te_io_o its page's organization.
+te_io_rc_share_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			var:te_io_vo = { has_variable = te_io_rcw }
+		}
+		value = gdp
+		divide = 52000
+		multiply = var:te_io_vo.var:te_io_rcw
+	}
+}
+te_io_rc_double_now = {
+	value = te_io_rc_share_now
+	multiply = 2
+}
+te_io_rc_giving_now = {
+	value = te_io_rc_share_now
+	multiply = te_io_rc_giving
+}
+# The founding page. Scope: country.
+te_io_pk_7_now = {
+	value = 0
+	if = { limit = { has_variable = te_io_pk_7 } add = 1 }
+}
+# A purpose that stands alone: there is no choosing whom it is for.
+te_io_pk_alone = {
+	value = te_io_pk_6_now
+	add = te_io_pk_7_now
+}
+
+# ---- multipliers ------------------------------------------------------------------------
+# Read against ROOT, as te_io_mult_def and the rest.
+te_io_mult_rcw = { value = var:te_io_v_rcw }
+te_io_mult_rcp = { value = var:te_io_v_rcp }
+te_io_mult_rch = { value = var:te_io_v_rch }
+te_io_mult_rcd = { value = var:te_io_v_rcd }
+te_io_mult_rcg = { value = var:te_io_v_rcg }
+te_io_mult_rcs = { value = var:te_io_v_rcs }
+te_io_mult_rct = { value = var:te_io_v_rct }
+te_io_mult_rce1 = { value = var:te_io_v_rce1 }
+te_io_mult_rce2 = { value = var:te_io_v_rce2 }
+te_io_mult_rce3 = { value = var:te_io_v_rce3 }
+te_io_mult_rcm = { value = var:te_io_v_rcm }

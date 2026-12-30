@@ -33,6 +33,7 @@ te_io_year_on_action = {
 		te_io_census = yes
 		te_io_ch_census = yes
 		te_io_lg_year = yes
+		te_io_rc_year = yes
 	}
 }
 

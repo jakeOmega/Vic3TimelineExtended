@@ -112,3 +112,19 @@ te_io_msg_cause_won = {
 	notification_type = feed
 	color = good
 }
+
+# The Red Cross has opened an appeal: for its members, and for the country it is for.
+te_io_msg_appeal = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# The Red Cross has a new host.
+te_io_msg_host = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}

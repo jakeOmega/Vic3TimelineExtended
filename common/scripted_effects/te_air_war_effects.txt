@@ -1151,6 +1151,7 @@ te_aw_raid = {
 	if = {
 		limit = { local_var:te_aw_on_cities >= 1 }
 		change_infamy = te_aw_cities_infamy
+		te_io_rc_accuse = yes
 		un_dossier_record = { RECORD = aggression POINTS = te_aw_un_points }
 		if = {
 			limit = { NOT = { has_variable = te_aw_city_run } }

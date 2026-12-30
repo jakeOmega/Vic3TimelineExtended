@@ -383,6 +383,7 @@ te_io_kind_open = {
 	te_io_kind_open_for = { K = 3 }
 	te_io_kind_open_for = { K = 4 }
 	te_io_kind_open_for = { K = 6 }
+	te_io_kind_open_for = { K = 7 }
 }
 te_io_kind_open_for = {
 	trigger_if = {
@@ -402,6 +403,7 @@ te_io_tech_for_2 = { has_technology_researched = international_exchange_standard
 te_io_tech_for_3 = { has_technology_researched = multilateral_alliances }
 te_io_tech_for_4 = { has_technology_researched = railways }
 te_io_tech_for_6 = { te_io_lg_tech = yes }
+te_io_tech_for_7 = { has_technology_researched = modern_nursing }
 
 # ---- standards (te_io_standard_move) ----------------------------------------
 # What a country needs to have a standard of its own of each kind.
@@ -666,6 +668,10 @@ te_io_pick_open = {
 		limit = { var:te_io_pk = 6 }
 		te_io_lg_free = yes
 	}
+	trigger_else_if = {
+		limit = { var:te_io_pk = 7 }
+		te_io_rc_absent = yes
+	}
 	trigger_else = {
 		te_io_free_for = { K = 4 }
 	}
@@ -762,6 +768,7 @@ te_io_about_itself = {
 	OR = {
 		var:te_io_mt = 6
 		var:te_io_mt = 9
+		var:te_io_mt = 10
 	}
 }
 
@@ -818,8 +825,9 @@ te_io_outsider = {
 	}
 }
 
-# A member of scope:te_io_o has an embargo on the country in scope. Scope: country.
+# A member of scope:te_io_o has an embargo on the country in scope. The Red Cross takes no notice of them. Scope: country.
 te_io_embargo_on = {
+	scope:te_io_o = { te_io_is_relief = no }
 	save_temporary_scope_as = te_io_tc
 	scope:te_io_o = {
 		any_in_list = {
@@ -831,6 +839,7 @@ te_io_embargo_on = {
 # An embargo stands between the country in scope and a member, whichever laid it.
 # Scope: country.
 te_io_embargoed = {
+	scope:te_io_o = { te_io_is_relief = no }
 	save_temporary_scope_as = te_io_tc
 	OR = {
 		te_io_embargo_on = yes
@@ -890,7 +899,7 @@ te_io_seat_clear = {
 
 # A member of scope:te_io_o has the country in scope as a rival, or is at war with it. For the
 # Church, it attacked a Catholic country in the last two years (te_io_ch_ag). For a league, it
-# lacks the law (te_io_lg_target).
+# lacks the law (te_io_lg_target). For the Red Cross, nobody is.
 te_io_threat = {
 	trigger_if = {
 		limit = { scope:te_io_o = { te_io_is_church = yes } }
@@ -899,6 +908,11 @@ te_io_threat = {
 	trigger_else_if = {
 		limit = { scope:te_io_o = { te_io_is_league = yes } }
 		te_io_lg_target = yes
+	}
+	# The Red Cross stands against nobody.
+	trigger_else_if = {
+		limit = { scope:te_io_o = { te_io_is_relief = yes } }
+		always = no
 	}
 	trigger_else = {
 		save_temporary_scope_as = te_io_tc
@@ -1383,7 +1397,7 @@ te_io_btn_influence = {
 		te_io_can_pay = yes
 	}
 }
-# A seat for standards alone takes no influence, nor does a league's (te_io_price). Scope: organization.
+# A seat for standards alone takes no influence, nor does a league's or the Red Cross's (te_io_price). Scope: organization.
 te_io_seat_free = {
 	OR = {
 		te_io_opposes = no

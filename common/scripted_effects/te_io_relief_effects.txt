@@ -1,0 +1,424 @@
+﻿# ============================================================================
+# THE RED CROSS: effects
+# (docs/systems/mod_systems/red_cross.md)
+# ============================================================================
+# An organization like the others (te_io_effects.txt), with purpose 7, no other beside it, and only one in the world. It is
+# for anyone, rivals included, and a seat takes no influence.
+#
+# On the organization:
+#   te_io_rv_1 to te_io_rv_3   the year a convention was adopted: the wounded, prisoners, civilians (motion 10; te_io_ms is which)
+#   te_io_rch   the host, a member at peace
+#   te_io_rca, te_io_rct, te_io_rck, te_io_rcn   the appeal in hand: for whom, months left, what struck it (te_io_rc_struck_<n>),
+#               how many people; te_io_rcw, a member's share, and te_io_rcm, how much of the need is met, each month
+#   te_io_rcg   months until the next appeal may open
+# On a country: te_io_rcl, what it gives (te_io_rc_giving); te_io_rcc, no new appeal for it yet; te_io_rcx, its conduct was put
+#   to a vote this year; te_io_v_rcm, the appeal for it; te_io_v_rcw to te_io_v_rce3 with their te_io_a_ (te_io_apply).
+# On a state: te_io_rcs, the appeal is for it.
+# ============================================================================
+
+# ---- founding ---------------------------------------------------------------
+# What makes the draft the Red Cross. Scope: organization, a draft saved as te_io_o, with scope:te_io_fo.
+te_io_rc_draft = {
+	if = {
+		limit = { var:te_io_k = 7 }
+		set_variable = { name = te_io_rv_1 value = year }
+		set_variable = { name = te_io_rch value = scope:te_io_fo }
+		set_variable = { name = te_io_rcg value = 1 }
+		# Everyone may join.
+		te_io_rule_fill = { N = 1 D = 1 }
+	}
+}
+# The founding page. Scope: the player.
+te_io_rc_pick = {
+	te_io_var_forget = { N = te_io_pk_1 }
+	te_io_var_forget = { N = te_io_pk_2 }
+	te_io_var_forget = { N = te_io_pk_3 }
+	te_io_var_forget = { N = te_io_pk_4 }
+	te_io_var_forget = { N = te_io_pk_6 }
+	set_variable = { name = te_io_pk_7 value = 1 }
+	set_variable = { name = te_io_pk value = 7 }
+	set_variable = { name = te_io_pb value = 5 }
+}
+# Another purpose was pressed.
+te_io_rc_unpick = {
+	if = {
+		limit = { has_variable = te_io_pk_7 }
+		remove_variable = te_io_pk_7
+		set_variable = { name = te_io_pb value = 1 }
+	}
+}
+
+# ---- its month and year -------------------------------------------------------
+# From te_io_org_month. Scope: organization, saved as te_io_o.
+te_io_rc_month = {
+	if = {
+		limit = { te_io_is_relief = yes }
+		te_io_rc_seat_host = yes
+		if = {
+			limit = { has_variable = te_io_rct }
+			change_variable = { name = te_io_rct add = -1 }
+			if = {
+				limit = {
+					OR = {
+						var:te_io_rct <= 0
+						NOT = { var:te_io_rca ?= { is_country_alive = yes } }
+					}
+				}
+				te_io_rc_close = yes
+			}
+			else = { te_io_rc_send = yes }
+		}
+		else_if = {
+			limit = { var:te_io_rcg ?= { this >= 1 } }
+			change_variable = { name = te_io_rcg add = -1 }
+		}
+		else = { te_io_rc_look = yes }
+	}
+}
+# A host that is at war or has left hands the seat on to the member that suits it best. With all of them at war it stays empty.
+te_io_rc_seat_host = {
+	if = {
+		limit = {
+			NOT = {
+				var:te_io_rch ?= {
+					is_country_alive = yes
+					is_at_war = no
+					te_io_outsider = no
+				}
+			}
+		}
+		if = {
+			limit = { has_variable = te_io_rch }
+			remove_variable = te_io_rch
+		}
+		if = {
+			limit = {
+				any_in_list = {
+					variable = te_io_m
+					is_at_war = no
+					te_io_brought = no
+				}
+			}
+			ordered_in_list = {
+				variable = te_io_m
+				limit = {
+					is_at_war = no
+					te_io_brought = no
+				}
+				order_by = te_io_rc_host_fit
+				max = 1
+				check_range_bounds = no
+				save_scope_as = te_io_c
+			}
+			set_variable = { name = te_io_rch value = scope:te_io_c }
+			te_io_rc_tell = { MSG = te_io_msg_host }
+			scope:te_io_c = {
+				debug_log = "TE_ORGANIZATIONS relief_host country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}
+# Tells every player among the members about scope:te_io_c.
+te_io_rc_tell = {
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = yes }
+		te_io_ev_set = yes
+		set_variable = { name = te_io_ev_s value = scope:te_io_c }
+		post_notification = $MSG$
+	}
+}
+# The country with the most people in struck states gets an appeal.
+te_io_rc_look = {
+	ordered_country = {
+		limit = {
+			te_io_rc_calls = yes
+			te_io_rc_hurt >= te_io_rc_least
+		}
+		order_by = te_io_rc_hurt
+		max = 1
+		check_range_bounds = no
+		save_scope_as = te_io_rc_to
+	}
+	if = {
+		limit = {
+			scope:te_io_rc_to ?= { te_io_rc_calls = yes }
+		}
+		te_io_rc_appeal = yes
+	}
+}
+# Scope: organization, saved as te_io_o, with scope:te_io_rc_to.
+te_io_rc_appeal = {
+	set_variable = { name = te_io_rca value = scope:te_io_rc_to }
+	set_variable = { name = te_io_rct value = te_io_rc_months }
+	set_variable = { name = te_io_rcn value = scope:te_io_rc_to.te_io_rc_hurt }
+	set_variable = { name = te_io_rck value = 1 }
+	te_io_rc_kind = { K = 4 }
+	te_io_rc_kind = { K = 3 }
+	te_io_rc_kind = { K = 2 }
+	te_io_rc_kind = { K = 5 }
+	scope:te_io_rc_to = {
+		set_variable = { name = te_io_rcc value = 1 days = 1095 }
+		every_scope_state = {
+			limit = { te_io_rc_struck = yes }
+			set_variable = { name = te_io_rcs value = 1 days = 365 }
+		}
+		save_scope_as = te_io_c
+	}
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = no }
+		te_io_rc_ai_gives = yes
+	}
+	te_io_rc_send = yes
+	te_io_rc_tell = { MSG = te_io_msg_appeal }
+	# Those struck hear of it too, members or not.
+	scope:te_io_rc_to = {
+		if = {
+			limit = {
+				is_player = yes
+				te_io_outsider = yes
+			}
+			te_io_ev_set = yes
+			set_variable = { name = te_io_ev_s value = scope:te_io_rc_to }
+			post_notification = te_io_msg_appeal
+		}
+	}
+	debug_log = "TE_ORGANIZATIONS appeal country=[THIS.Var('te_io_rca').GetCountry.GetNameNoFormatting] kind=[THIS.Var('te_io_rck').GetValue|0] people=[THIS.Var('te_io_rcn').GetValue|0] met=[THIS.Var('te_io_rcm').GetValue|2] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+# What it says struck the country, the last of these to be true.
+te_io_rc_kind = {
+	if = {
+		limit = {
+			scope:te_io_rc_to = {
+				any_scope_state = { te_io_rc_struck_$K$ = yes }
+			}
+		}
+		set_variable = { name = te_io_rck value = $K$ }
+	}
+}
+# A month of it: what comes in, and what that does. Each giver and the country helped think better of each other.
+# Scope: organization with an appeal, saved as te_io_o.
+te_io_rc_send = {
+	set_variable = { name = te_io_rcw value = te_io_rc_share }
+	set_variable = { name = te_io_rcm value = te_io_rc_met }
+	var:te_io_rca = { save_scope_as = te_io_rc_to }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_rc_month and te_io_rc_appeal test it first
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_rc_gives = yes }
+		change_relations = { country = scope:te_io_rc_to value = te_io_rc_giving }
+	}
+	scope:te_io_rc_to = {
+		set_variable = { name = te_io_v_rcm value = scope:te_io_o.var:te_io_rcm }
+		trigger_event = { id = te_io_events.10 }
+	}
+}
+te_io_rc_close = {
+	var:te_io_rca ?= {
+		te_io_var_forget = { N = te_io_v_rcm }
+	}
+	te_io_var_forget = { N = te_io_rca }
+	te_io_var_forget = { N = te_io_rct }
+	te_io_var_forget = { N = te_io_rck }
+	te_io_var_forget = { N = te_io_rcn }
+	te_io_var_forget = { N = te_io_rcw }
+	te_io_var_forget = { N = te_io_rcm }
+	set_variable = { name = te_io_rcg value = te_io_rc_gap }
+}
+# The states the appeal is for lose fewer people for two months, renewed each month. Only from te_io_events.10, whose ROOT is
+# the country (te_io_apply). Scope: country.
+te_io_rc_feel = {
+	if = {
+		limit = {
+			has_variable = te_io_v_rcm
+			var:te_io_v_rcm > 0
+		}
+		every_scope_state = {
+			limit = { has_variable = te_io_rcs }
+			if = {
+				limit = { has_modifier = te_io_rc_relief }
+				remove_modifier = te_io_rc_relief
+			}
+			add_modifier = { name = te_io_rc_relief months = 2 multiplier = te_io_mult_rcm }
+		}
+	}
+}
+# What an AI member gives: nothing with an empty treasury or to an enemy or rival, double to a friend.
+# Scope: member, with scope:te_io_rc_to.
+te_io_rc_ai_gives = {
+	set_variable = { name = te_io_rcl value = 1 }
+	if = {
+		limit = {
+			OR = {
+				gold_reserves <= 0
+				has_war_with = scope:te_io_rc_to
+				has_diplomatic_pact = { who = scope:te_io_rc_to type = rivalry }
+				"relations(scope:te_io_rc_to)" <= -50
+			}
+		}
+		set_variable = { name = te_io_rcl value = 0 }
+	}
+	else_if = {
+		limit = { "relations(scope:te_io_rc_to)" >= 50 }
+		set_variable = { name = te_io_rcl value = 2 }
+	}
+}
+
+# ---- conventions ----------------------------------------------------------------
+# scope:te_io_mover moves the next one.
+te_io_rc_move = {
+	scope:te_io_mover = { save_scope_as = te_io_subj }
+	scope:te_io_o = {
+		set_variable = { name = te_io_ms value = te_io_rc_next }
+	}
+	te_io_motion = { M = 10 }
+}
+# The members have adopted it. Scope: organization, saved as te_io_o.
+te_io_rc_adopt = {
+	te_io_rc_adopt_one = { S = 2 }
+	te_io_rc_adopt_one = { S = 3 }
+	debug_log = "TE_ORGANIZATIONS convention_adopted convention=[THIS.Var('te_io_ms').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+te_io_rc_adopt_one = {
+	if = {
+		limit = { var:te_io_ms ?= $S$ }
+		set_variable = { name = te_io_rv_$S$ value = year }
+	}
+}
+# An AI member that keeps to the next one already puts it forward. Scope: organization, idle, saved as te_io_o.
+te_io_rc_ai_convention = {
+	random_in_list = {
+		variable = te_io_m
+		limit = {
+			is_player = no
+			te_io_may_move = yes
+			te_io_rc_can_move = yes
+		}
+		save_scope_as = te_io_mover
+	}
+	if = {
+		limit = {
+			exists = scope:te_io_mover
+			any_in_list = { variable = te_io_m this = scope:te_io_mover }
+			scope:te_io_mover = { te_io_rc_can_move = yes }
+		}
+		te_io_rc_move = yes
+	}
+}
+
+# ---- conduct ----------------------------------------------------------------------
+# The country has bombed cities, or wages total war: if it is a member, the others vote on its seat, once a year at most
+# (te_io_put_to_vote). Scope: country.
+te_io_rc_accuse = {
+	if = {
+		limit = {
+			te_io_rc_member = yes
+			NOT = { has_variable = te_io_rcx }
+		}
+		set_variable = { name = te_io_rcx value = 1 days = 360 }
+		save_scope_as = te_io_rc_by
+		global_var:te_io_store = {
+			every_in_list = {
+				variable = te_io_all
+				limit = { te_io_is_relief = yes }
+				add_to_variable_list = { name = te_io_q target = scope:te_io_rc_by }
+			}
+		}
+	}
+}
+# Once a year. Scope: none.
+te_io_rc_year = {
+	every_country = {
+		limit = {
+			has_variable = te_io_v_seat
+			is_at_war = yes
+			te_io_rc_level <= 0
+		}
+		te_io_rc_accuse = yes
+	}
+}
+
+# ---- what a seat does ------------------------------------------------------------
+# From te_io_refresh, whose scope and scopes they share. scope:te_io_c is the country, scope:te_io_o the organization.
+te_io_rc_zero = {
+	set_variable = { name = te_io_v_rcw value = 0 }
+	set_variable = { name = te_io_v_rcp value = 0 }
+	set_variable = { name = te_io_v_rch value = 0 }
+	set_variable = { name = te_io_v_rcd value = 0 }
+	set_variable = { name = te_io_v_rcg value = 0 }
+	set_variable = { name = te_io_v_rcs value = 0 }
+	set_variable = { name = te_io_v_rct value = 0 }
+	set_variable = { name = te_io_v_rce1 value = 0 }
+	set_variable = { name = te_io_v_rce2 value = 0 }
+	set_variable = { name = te_io_v_rce3 value = 0 }
+}
+te_io_rc_seat = {
+	if = {
+		limit = { scope:te_io_o = { te_io_is_relief = yes } }
+		set_variable = {
+			name = te_io_v_rcw
+			value = {
+				value = scope:te_io_o.te_io_power_7
+				multiply = te_io_rc_kept
+			}
+		}
+		if = {
+			limit = { te_io_rc_kept >= 2 }
+			set_variable = { name = te_io_v_rcp value = scope:te_io_o.te_io_power_7 }
+		}
+		if = {
+			limit = { scope:te_io_o = { var:te_io_rch ?= scope:te_io_c } }
+			set_variable = { name = te_io_v_rch value = 1 }
+		}
+		if = {
+			limit = { te_io_rc_gives = yes }
+			set_variable = { name = te_io_v_rcd value = te_io_rc_due }
+			set_variable = { name = te_io_v_rcg value = te_io_rc_giving }
+			if = {
+				limit = { te_io_rc_kept >= 3 }
+				change_variable = { name = te_io_v_rcg multiply = 2 }
+			}
+		}
+		if = {
+			limit = { te_io_rc_level <= 0 }
+			set_variable = { name = te_io_v_rct value = 1 }
+		}
+		set_variable = { name = te_io_v_rcs value = te_io_rc_short }
+		te_io_rc_ease = { C = 1 L = 0 }
+		te_io_rc_ease = { C = 2 L = 1 }
+		te_io_rc_ease = { C = 3 L = 2 }
+	}
+}
+# The first convention it falls short of makes the laws that keep it easier to pass.
+te_io_rc_ease = {
+	if = {
+		limit = {
+			te_io_rc_level = $L$
+			scope:te_io_o = { has_variable = te_io_rv_$C$ }
+		}
+		set_variable = { name = te_io_v_rce$C$ value = 1 }
+	}
+}
+te_io_rc_put = {
+	te_io_apply = { N = rcw }
+	te_io_apply = { N = rcp }
+	te_io_apply = { N = rch }
+	te_io_apply = { N = rcd }
+	te_io_apply = { N = rcg }
+	te_io_apply = { N = rcs }
+	te_io_apply = { N = rct }
+	te_io_apply = { N = rce1 }
+	te_io_apply = { N = rce2 }
+	te_io_apply = { N = rce3 }
+}
+
+# ---- the rule switched off ---------------------------------------------------------
+# te_io_teardown destroys it and refreshes whoever has a seat; te_io_rc_relief ends by itself. Scope: none.
+te_io_rc_teardown = {
+	every_country = {
+		te_io_var_forget = { N = te_io_rcl }
+		te_io_var_forget = { N = te_io_rcc }
+		te_io_var_forget = { N = te_io_rcx }
+		te_io_var_forget = { N = te_io_v_rcm }
+	}
+}

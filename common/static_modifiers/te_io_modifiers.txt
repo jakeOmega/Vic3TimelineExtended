@@ -215,3 +215,65 @@ te_io_lg_victor = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_prestige_mult = 0.1
 }
+
+# ---- the Red Cross (te_io_relief_effects.txt) ----
+# For each convention a member keeps, times the conventions' strength (te_io_power_7).
+te_io_mod_rcw = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	unit_recovery_rate_add = 0.03
+}
+# Its captured soldiers are treated by the second, times the same.
+te_io_mod_rcp = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_war_support_battles_decrease_mult = -0.1
+}
+# The host.
+te_io_mod_rch = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_add = 15
+}
+# What it gives to the appeal in hand: pounds a week.
+te_io_mod_rcd = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
+}
+# For giving: once for a share, twice for double, and twice that with all three conventions kept.
+te_io_mod_rcg = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_mult = 0.01
+}
+# For each convention it falls short of after five years.
+te_io_mod_rcs = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.02
+}
+# A member under total war.
+te_io_mod_rct = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_infamy_generation_mult = 0.25
+}
+# The convention it falls short of makes the laws that keep it easier to pass: the first, the second, the third.
+te_io_mod_rce1 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_traditional_rules_of_war_add = 0.1
+	country_enactment_success_chance_law_war_crimes_forbidden_add = 0.1
+	country_enactment_success_chance_law_humanitarian_regulations_add = 0.1
+	country_enactment_success_chance_law_limited_war_add = 0.1
+}
+te_io_mod_rce2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_war_crimes_forbidden_add = 0.1
+	country_enactment_success_chance_law_humanitarian_regulations_add = 0.1
+	country_enactment_success_chance_law_limited_war_add = 0.1
+}
+te_io_mod_rce3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_humanitarian_regulations_add = 0.1
+	country_enactment_success_chance_law_limited_war_add = 0.1
+}
+# A state an appeal is for, times how much of the need is met.
+te_io_rc_relief = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_mortality_mult = -0.3
+}
