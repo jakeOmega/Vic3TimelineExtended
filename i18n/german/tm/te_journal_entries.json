@@ -11507,6 +11507,10 @@
   "en": "We kept our pledge.",
   "de": "Wir haben unsere Zusage gehalten."
  },
+ "je_te_pa_pledge_moot_conclusion_desc": {
+  "en": "The petitioner likes the law in force no less than the one we pledged. The pledge ends, and nothing is owed.",
+  "de": "Dem Bittsteller gefällt das geltende Gesetz nicht weniger als das zugesagte. Die Zusage endet, und niemand schuldet etwas."
+ },
  "je_te_political_violence": {
   "en": "Political Violence",
   "de": "Politische Gewalt"

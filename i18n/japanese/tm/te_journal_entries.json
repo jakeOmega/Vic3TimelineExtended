@@ -11367,6 +11367,10 @@
   "en": "We kept our pledge.",
   "ja": "我々は公約を果たした。"
  },
+ "je_te_pa_pledge_moot_conclusion_desc": {
+  "en": "The petitioner likes the law in force no less than the one we pledged. The pledge ends, and nothing is owed.",
+  "ja": "請願者は現行の法律を、我々が公約した法律に劣らず好んでいます。公約は終了し、何の義務も残りません。"
+ },
  "je_te_political_violence": {
   "en": "Political Violence",
   "ja": "政治的暴力"
