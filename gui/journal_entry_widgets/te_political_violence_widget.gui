@@ -22,12 +22,16 @@
 
 types te_ct_widget_types
 {
-	type te_ct_text = textbox {
+	type te_ct_line = textbox {
 		autoresize = yes
 		align = left|nobaseline
-		parentanchor = vcenter
 		elide = right
 		fontsize = 17
+	}
+	### The same, centered in a row. Never straight in a vertical flowcontainer, where the anchor draws it lower, over
+	### what follows (the Air War's orders, owner's game, 2026-12-30): use te_ct_line there.
+	type te_ct_text = te_ct_line {
+		parentanchor = vcenter
 	}
 
 	### A heading over a group of rows, with a faint rule under it.
@@ -592,7 +596,7 @@ types te_ct_widget_types
 				text = "te_ct_cause_5_abroad"
 			}
 		}
-		te_ct_text = {
+		te_ct_line = {
 			visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_causes_home'), '(CFixedPoint)0' )]"
 			max_width = 472
 			text = "te_ct_causes_none"

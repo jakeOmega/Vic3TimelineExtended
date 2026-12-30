@@ -57,6 +57,18 @@ class ColonyTests(unittest.TestCase):
         self.assertIn("multiplier = te_ins_own_weight", _block(EFFECTS, "te_ins_refresh_occupied"))
         self.assertIn("var:decol_iw_arms_mult", _block(VALUES, "te_ins_c_arms"))
 
+class NativeCountryTests(unittest.TestCase):
+    def test_no_entry_for_a_decentralized_country(self):
+        """It can't hold one: each add logged an error a month in the 1836 game of 2026-12-30."""
+        for name in ("te_resistance_effects", "te_rebellion_effects"):
+            text = _read(f"common/scripted_effects/{name}.txt")
+            guards = re.findall(r"NOT = \{ is_country_type = decentralized \}\s+"
+                                r"NOT = \{ has_journal_entry = (\w+) \}\s+\}\s+add_journal_entry = \{ type = (\w+) \}", text)
+            self.assertEqual(len(guards), text.count("add_journal_entry ="), name)
+            for asked, added in guards:
+                self.assertEqual(asked, added)
+
+
 class TeardownTests(unittest.TestCase):
     def test_every_country_trigger_reads_the_switch(self):
         for name in ("te_ins_runs", "te_ins_stands", "te_ins_is_occupier"):

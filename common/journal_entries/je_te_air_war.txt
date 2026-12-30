@@ -6,7 +6,7 @@
 # outcome reads the rule and the variables the pulse and a war's end clear, so it outlives none of them.
 # ============================================================================
 je_te_air_war = {
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/event_icons/je_te_air_war.dds"
 
 	group = je_group_te_systems
 

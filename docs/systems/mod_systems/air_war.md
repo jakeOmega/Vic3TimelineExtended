@@ -136,8 +136,9 @@ its output at −100%. The infrastructure cut is statewide, so highways and airp
 
 A raid on industry or railways also does 30% of its damage to the city, down to 5% with Precision-Guided Munitions. A raid
 on cities does 30% of its damage to industry. The damage done to a city kills up to 1.2% of a state's people at 1, halved
-by the shelters of `te_aw.1`. The kill effect is only known to take a literal, so `te_aw_kill_people` takes the nearest of
-five steps, and tells Demographics first (`te_demog_note_kills`).
+by the shelters of `te_aw.1`. The kill effect is only known to take a literal, so `te_aw_kill_people` takes the
+largest of six steps there is room for and keeps the rest on the state (`te_aw_toll`) for the next raid (2026-12-30: precise
+raids on industry each fell under the lowest step, so nobody died), and tells Demographics first (`te_demog_note_kills`).
 
 Whatever lands on a city also devastates its state region: 30 points for a whole city's damage (`te_aw_devastate`), so
 raids on cities leave 10 to 15% after a heavy year (80% through). Raids on industry and railways add a point or two in

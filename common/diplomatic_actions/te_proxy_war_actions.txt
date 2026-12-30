@@ -11,7 +11,7 @@
 # te_proxy_war_values.txt.
 # ============================================================================
 te_px_offer_action = {
-	texture = "gfx/interface/icons/diplomatic_action_icons/covert_military_espionage_action.dds"
+	texture = "gfx/interface/icons/diplomatic_action_icons/te_px_offer_action.dds"
 	groups = {
 		general
 	}
@@ -174,7 +174,7 @@ te_px_offer_action = {
 
 # The pact itself. Script makes it (te_px_arm), so no menu offers it, as vanilla's raiding_pact.
 te_px_arms_action = {
-	texture = "gfx/interface/icons/diplomatic_action_icons/covert_military_espionage_action.dds"
+	texture = "gfx/interface/icons/diplomatic_action_icons/te_px_offer_action.dds"
 	groups = {
 		general
 	}
@@ -254,7 +254,7 @@ te_px_arms_action = {
 # target country. Public and hostile, and the target can't refuse it.
 # ============================================================================
 te_px_rebels_action = {
-	texture = "gfx/interface/icons/diplomatic_action_icons/covert_military_espionage_action.dds"
+	texture = "gfx/interface/icons/diplomatic_action_icons/te_px_rebels_action.dds"
 	groups = {
 		general
 	}

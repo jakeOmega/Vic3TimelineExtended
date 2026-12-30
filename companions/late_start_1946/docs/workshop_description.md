@@ -1,42 +1,79 @@
 # Workshop page of the 1946 start
 
-No page exists yet. This is a draft for one, for the owner to change. Before the first upload:
+No page exists yet. This is a draft for one, for the owner to change. The owner wants it out as an alpha or beta, "flagged as not
+polished yet", ideally together with the main mod's next release (December 29, 2026). The draft says alpha, because hardly anybody
+has played it by hand and nothing after February 1961 is tested. For a beta, change the word in the title (step 2), the first line and
+the heading "What to expect from an alpha", and in the opening of the player guide.
 
-1. Release the main mod first, from a commit that holds this branch: the 1946 start needs its files, and the page links to it.
-2. In `.metadata/metadata.json`, take "(test)" out of the name and set the version. The guide's "Switching it on" names the mod too.
-3. Write the mod folder with `tools/build_mod.py`, which adds `thumbnail.png` (the main mod's picture with a ribbon) and every language.
-4. On the page, set Vic3TimelineExtended as a required item, and fill in the two links below.
+- **Title:** Vic3TimelineExtended - 1946 Start (Alpha)
+- **Tag:** Historical
 
-Steam takes up to 8,000 characters. This has about 2,500.
+Before the first upload:
+
+1. Release the main mod first, from a commit that holds this start. Version 1.8.0 doesn't, so the page can't go up against it.
+2. The name and version are in `.metadata/metadata.json`, and the guide's "Switching it on" gives the name too. If the title changes,
+   change all three (`test_late_start_build.py` compares them). An update raises the version.
+3. Read "Known problems" below against `docs/testing/late-start-1946-playtest.md`, and "Rough edges" in the player guide with it.
+4. Write both mod folders from the tagged commit with `./scripts/deploy.sh --apply --release`. The 1946 start goes to
+   `Vic3TimelineExtended_1946Start`, with `thumbnail.png` (the main mod's picture with a ribbon) and every language.
+5. On the page, set Vic3TimelineExtended as a required item. The guide's link points at the tag 1.9.0, the release this is meant to go
+   up with, and works once that tag is pushed. Move it with each release.
+6. Add screenshots from the game. Suggested: the world map on January 1, 1946; Germany's four zones; China's two governments; the
+   country selection screen with a 1946 introduction; The World After the War in the journal; an event with its answers.
+
+From then on, upload both mods together, always from one commit: a main mod newer than the 1946 start may not match it.
+
+Steam takes up to 8,000 characters. This has about 4,400. `test_late_start_build.py` checks the length, the tags and the game version.
 
 ```bbcode
-[b]Victoria 3: 1.15.3. Needs [url=LINK TO THE MAIN MOD]Vic3TimelineExtended[/url], loaded before this mod.[/b]
+[b]EARLY ALPHA. It runs, but it is not polished yet. Expect rough edges, and please report them.[/b]
+
+[b]Victoria 3: 1.15.3. Needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3721261891]Vic3TimelineExtended[/url], loaded before this mod.[/b]
 
 [i]Start on January 1, 1946, a few months after the end of the Second World War, and play on into the modern era.[/i]
 
-This is a companion to Vic3TimelineExtended. Enable both and a new campaign opens in 1946 instead of 1836. Switch it off and your 1836 campaigns are as they were.
+This is a companion to Vic3TimelineExtended. Enable both and a new campaign opens in 1946 instead of 1836. Switch this one off and new campaigns start in 1836 again.
 
 [h1]The world in 1946[/h1]
 [list]
-[*]Borders as they were controlled that day: four occupation zones in Germany, two Koreas, a divided China under a truce, and Britain's empire at its widest
-[*]Governments, laws, technology, leaders, parties, armies, fleets and treaties for more than a hundred countries
-[*]People, farms and industry sized from historical figures, with war damage, debts, inflation and displaced people
+[*]The map as it was controlled that day: four occupation zones in Germany, two Koreas, Nationalists and Communists under a truce in China, and the European empires on the edge of breaking up
+[*]Governments, laws, technology, leaders, armies, fleets and treaties for about a hundred countries, and the parties of the time in more than seventy
+[*]People, farms and industry sized from historical figures, with war damage, debts, inflation and price controls
 [*]The United States with the only atomic bombs, and a Soviet program under way
+[*]Air wings ready in thirteen countries, and rebellions in Ukraine, Lithuania and Poland from February 1946
 [/list]
 
 [h1]The first ten years[/h1]
-Dated events bring up the questions governments faced, each with more than one answer: the Marshall Plan, the Berlin blockade, NATO, the partition of India, Palestine, the Chinese civil war, Korea, Vietnam, the Suez base, Algeria and many more. The setup is historical and the play is free. An event checks that its people and countries are still there, and the AI doesn't always choose what happened.
+About 400 events and two dozen journal entries bring up the questions governments faced, each with more than one answer: the Marshall Plan, the Berlin blockade, NATO, the partition of India, Palestine, the Chinese civil war, Korea, Vietnam, the Suez base, Algeria and many more.
 
-After that the main mod's systems carry the game: the United Nations, decolonization, nuclear weapons, banking, the space race and the rest.
+The setup is historical and the play is free. An event checks that its people and countries are still there, and the AI doesn't always choose what happened, so no two campaigns run quite alike. After that the main mod's systems carry the game: the United Nations, decolonization, nuclear weapons, banking, the space race and the rest.
+
+[h1]What to expect from an alpha[/h1]
+More than thirty-five test games have run without a crash, but the game's AI played nearly all of them. Most of the long ones stopped in 1956 and the longest in 1961, so later decades are untested from this start. Known problems:
+[list]
+[*]The United States grows faster than it did in fact, and can run up a very large debt by 1960
+[*]Luxembourg and Iceland become far too poor within a few years, and Sweden, Denmark and Finland fall behind the rest of Western Europe
+[*]West Germany and Italy often grow too rich
+[*]Hardly anybody is out of work after 1948, even where many people were
+[*]The air war and the rebellions are new here and have been played only to June 1947. The rebellions may end too early
+[*]Population and industry are estimates in parts of Africa, Vietnam and Manchuria
+[/list]
+Balance and events will change. Changes to the starting setup only show in a new campaign.
 
 [h1]Good to know[/h1]
 [list]
-[*]Load it after Vic3TimelineExtended. If the setup screen says 1836, the order is wrong.
-[*]Start a new campaign. It can't be added to one under way.
-[*]It rewrites the whole starting setup, so it doesn't work with other mods that change the start date or the map's countries.
+[*]Load it [b]after[/b] Vic3TimelineExtended. If the setup screen says 1836, the order is wrong.
+[*]Keep both mods up to date together. They are made to match.
+[*]Start a new campaign. Don't add this mod to one under way, or remove it from one.
+[*]It replaces the whole starting setup, so don't enable it with the 2026 start or with other mods that change the start date, the starting countries or their populations and buildings.
 [*]NATO and the other power blocs need the Sphere of Influence expansion.
-[*]In English, and machine-translated into German, Spanish, Russian, Simplified Chinese, Japanese and Korean.
+[*]In English, and machine-translated into German, Spanish, Russian, Simplified Chinese, Japanese and Korean. Other languages show English.
 [/list]
 
-The [url=LINK TO THE GUIDE]player guide[/url] lists every event, the journal entries, what the AI may not do, and what is still rough.
+The [url=https://github.com/jakeOmega/Vic3TimelineExtended/blob/1.9.0/companions/late_start_1946/docs/player_guide.md]1946 player guide[/url] covers the events country by country, the journal entries, and what the AI is held back from doing.
+
+[h1]Feedback and AI-generated content[/h1]
+Report bugs here or on the [url=https://github.com/jakeOmega/Vic3TimelineExtended/issues]issue tracker[/url]. Say that you played the 1946 start, which country, and the date in the game. A save or [i]error.log[/i] and [i]debug.log[/i] help a lot. If you know a country's history well and something is wrong on day one, a source is very welcome.
+
+This mod was made with a lot of help from AI, including its event text, translations and much of the historical research. Its event pictures come from the main mod, and some of those are AI-generated.
 ```

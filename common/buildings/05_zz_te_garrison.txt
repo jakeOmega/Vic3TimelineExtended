@@ -4,8 +4,7 @@
 # state asks for one. The file's name places it after vanilla's military buildings.
 building_garrison = {
 	building_group = bg_government
-	# The Military Base's until it has its own.
-	icon = "gfx/interface/icons/building_icons/building_military_base.dds"
+	icon = "gfx/interface/icons/building_icons/building_garrison.dds"
 	city_type = city
 	levels_per_mesh = -1
 

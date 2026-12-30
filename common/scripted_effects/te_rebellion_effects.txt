@@ -179,7 +179,10 @@ te_reb_open_country = {
 		set_variable = { name = te_reb_campaign_months value = 0 }
 	}
 	if = {
-		limit = { NOT = { has_journal_entry = je_te_rebellions } }
+		limit = {
+			NOT = { is_country_type = decentralized }
+			NOT = { has_journal_entry = je_te_rebellions }
+		}
 		add_journal_entry = { type = je_te_rebellions }
 	}
 }
@@ -193,7 +196,10 @@ te_reb_month = {
 	save_scope_as = te_reb_us
 	if = {
 		# a revolution's winner holds the variables and no entry
-		limit = { NOT = { has_journal_entry = je_te_rebellions } }
+		limit = {
+			NOT = { is_country_type = decentralized }
+			NOT = { has_journal_entry = je_te_rebellions }
+		}
 		add_journal_entry = { type = je_te_rebellions }
 	}
 	te_reb_drop_foreign_seats = yes
