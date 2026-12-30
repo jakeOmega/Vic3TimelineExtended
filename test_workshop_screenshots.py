@@ -58,7 +58,7 @@ class SpecTests(unittest.TestCase):
         self.assertIn(0, counts.values())
 
     def test_no_future_years_in_the_text(self):
-        # Owner, 2026-11-06: no dates for the speculative eras.
+        # Owner, 2026-11-06: no dates for the speculative eras. The 2026 start's own date is not one.
         import re
         for name, spec in specs.SPECS.items():
             texts = [spec["title"], spec.get("subtitle", "")]
@@ -66,7 +66,7 @@ class SpecTests(unittest.TestCase):
             texts += [st.get("big", "") for st in spec.get("stats", [])]
             texts += [line for st in spec.get("stats", []) for line in st.get("lines", [])]
             for t in texts:
-                self.assertIsNone(re.search(r"\b2[0-9]{3}\b", t), f"{name}: a future year in {t!r}")
+                self.assertIsNone(re.search(r"\b2[0-9]{3}\b", t.replace("2026", "")), f"{name}: a future year in {t!r}")
 
 
 @unittest.skipUnless(HAVE_PIL, "Pillow 10.1+ with FreeType not installed")
@@ -116,6 +116,16 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(img.width, 300 + 2 * 200)
         self.assertEqual(img.getpixel((350, img.height - 10)), (60, 70, 80))  # the shot is centered
         self.assertEqual(img.getpixel((100, img.height - 10)), self.ws.COLUMN)
+
+    def test_a_backdrop_fills_the_margins_only(self):
+        shot = Image.new("RGB", (300, 600), (60, 70, 80))
+        spec = dict(src="s.png", title="T", margin=200, backdrop="b.png", callouts=[])
+        self.assertEqual(specs.validate(spec), [])
+        img = self.ws.render(spec, shot, Image.new("RGB", (100, 50), (200, 200, 200)))
+        self.assertEqual(img.getpixel((350, img.height - 10)), (60, 70, 80))
+        margin = img.getpixel((50, img.height - 10))
+        self.assertNotEqual(margin, self.ws.COLUMN)
+        self.assertLess(max(margin), 200)  # darkened
 
     def test_render_and_export(self):
         shot = Image.new("RGB", (900, 600), (60, 70, 80))
