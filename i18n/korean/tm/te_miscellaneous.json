@@ -29768,8 +29768,8 @@
   "ko": "@red_cross! 전기로 석탄을 만들려면 [GetTechnology('genetic_engineering').GetName] 필요"
  },
  "rt_synth_coal_ready": {
-  "en": "@check! Coal from electricity: [GetTechnology('genetic_engineering').GetName] researched",
-  "ko": "@check! 전기 기반 석탄: [GetTechnology('genetic_engineering').GetName] 연구 완료"
+  "en": "@green_checkmark! Coal from electricity: [GetTechnology('genetic_engineering').GetName] researched",
+  "ko": "@green_checkmark! 전기 기반 석탄: [GetTechnology('genetic_engineering').GetName] 연구 완료"
  },
  "rt_synth_label": {
   "en": "Synthetic Fuel Plants",
@@ -29780,8 +29780,8 @@
   "ko": "@red_cross! 곡물과 전기로 기름을 만들려면 [GetTechnology('synthetic_biology').GetName] 필요"
  },
  "rt_synth_oil_ready": {
-  "en": "@check! Oil from grain and electricity: [GetTechnology('synthetic_biology').GetName] researched",
-  "ko": "@check! 곡물과 전기 기반 기름: [GetTechnology('synthetic_biology').GetName] 연구 완료"
+  "en": "@green_checkmark! Oil from grain and electricity: [GetTechnology('synthetic_biology').GetName] researched",
+  "ko": "@green_checkmark! 곡물과 전기 기반 기름: [GetTechnology('synthetic_biology').GetName] 연구 완료"
  },
  "rt_synth_tt": {
   "en": "Our $building_synthetics_plant_oil$ and $building_synthetics_plant_coal$ buildings have #v [Country.MakeScope.ScriptValue('rt_disp_levels_synthetics')|0]#! levels. They can make oil and coal without a mine or a rig, and they draw carbon back out. With [GetTechnology('carbon_capture_and_storage').GetName], $building_synthetics_plant_coal$ also offers a method that removes carbon without making fuel. This method needs subsidies.\\n[SelectLocalization( GetScriptedGui('rt_synth_oil_tech_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'rt_synth_oil_ready', 'rt_synth_oil_not_ready' )]\\n[SelectLocalization( GetScriptedGui('rt_synth_coal_tech_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'rt_synth_coal_ready', 'rt_synth_coal_not_ready' )]",
