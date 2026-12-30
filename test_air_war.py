@@ -55,14 +55,14 @@ def _text(key):
 
 class TeardownTests(unittest.TestCase):
     def test_every_way_in_reads_the_rule(self):
-        self.assertIn("te_air_war_enabled", _block(TRIGGERS, "te_air_war_on"))
+        self.assertIn("NOT = { has_game_rule = te_air_war_disabled }", _block(TRIGGERS, "te_air_war_on"))
         for name in ("te_aw_runs", "te_aw_stands"):
             with self.subTest(trigger=name):
                 self.assertIn("te_air_war_on = yes", _block(TRIGGERS, name))
 
-    def test_the_rule_is_off_by_default(self):
+    def test_the_rule_is_on_by_default(self):
         rules = _read("common/game_rules/extra_game_rules.txt")
-        self.assertIn("default = te_air_war_disabled", _block(rules, "te_air_war_rule"))
+        self.assertIn("default = te_air_war_enabled", _block(rules, "te_air_war_rule"))
 
     def test_the_concepts_stay_out_of_the_encyclopedia_with_it(self):
         off = "default = te_air_war_disabled" in _read("common/game_rules/extra_game_rules.txt")

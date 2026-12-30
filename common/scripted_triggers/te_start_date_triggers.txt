@@ -74,7 +74,7 @@ te_may_be_given_leadership = {
 }
 
 # Any scope. Does the campaign start with international organizations (docs/systems/mod_systems/organizations.md)? A yes
-# runs that system whatever its game rule says, since the rule is off by default and a start that builds on it can't ask.
+# runs that system whatever its game rule says, since a player can turn the rule off and a start that builds on it can't do without.
 te_start_runs_organizations = {
 	always = no
 }
