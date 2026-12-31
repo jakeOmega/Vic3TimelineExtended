@@ -85,6 +85,7 @@ PATTERNS = {
     "science_aid_2": ("A", AID),
     "nuclear_program_aid": ("A", AID),
     "te_economic_aid": ("A", AID),
+    "te_lend_lease": ("A", "the donor (source) commits its goods"),
     "request_influence": ("A", "the petitioner (source) pays and is leaned on by the bloc leader"),
     "suppress_subject_liberty": ("A", "the subject (source) concedes"),
     "enforce_privatization": ("A", RESTRICTION),
@@ -128,6 +129,7 @@ PATTERNS = {
     "money_transfer": ("vanilla", "vanilla's article, copied whole with its term"),
     "goods_transfer": ("none", "vanilla's article, which takes none, copied whole but for construction"),
     # none
+    "te_arms_shipment": ("none", "the mark beside a shipment script makes and ends; no one proposes it"),
     "disband_company": ("none", ONE_OFF),
     "seize_company": ("none", ONE_OFF),
     "return_cultural_property": ("none", ONE_OFF),
