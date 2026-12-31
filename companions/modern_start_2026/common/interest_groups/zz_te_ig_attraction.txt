@@ -6,13 +6,1067 @@
 # Restated from vanilla 1.15.3.
 #
 # Each pop_weight restates vanilla's lines with the mod's attraction terms
-# (docs/superpowers/specs/2026-11-28-ig-attraction-expectations-design.md):
+# (docs/systems/mod_systems/sol_expectations.md, "Interest Group Attraction"):
 # the Petty Bourgeoisie's standard-of-living reads capped at a reference SoL,
-# boom and bust from the SoL expectations gap, and a small per-pop term from
-# radicals and loyalists. An injected pop_weight replaces vanilla's whole
+# boom and bust from the SoL expectations gap, a small per-pop term from
+# radicals and loyalists, and the pull of education, of minority status and of
+# the clergy. An injected pop_weight replaces vanilla's whole
 # field, so leaving vanilla's lines out would drop them. The coefficients are
 # script values in common/script_values/te_ig_attraction_values.txt. The zz_
 # prefix sorts this file after the vanilla files it injects into.
+
+INJECT:ig_armed_forces = {
+	pop_weight = {
+		value = 0
+		add = {
+			desc = "POP_NOT_DISCRIMINATED"
+			if = {
+				limit = {
+					NOT = {
+						owner = {
+							has_social_hierarchy = edo_system
+						}
+					}
+					pop_acceptance >= acceptance_status_4
+				}
+				value = 25
+				if = { # Militarisation of colonial settlers
+					limit = {
+						owner = {
+							OR = {
+								has_law_or_variant = law_type:law_colonial_resettlement
+								has_law_or_variant = law_type:law_frontier_colonization
+								has_law_or_variant = law_type:law_internal_colonization
+							}
+						}
+						state = {
+							is_incorporated = no
+						}
+					}
+					add = 50
+				}
+				if = { # Separation of the military and people
+					limit = {
+						NOR = {
+							is_pop_type = soldiers
+							is_pop_type = officers
+						}
+						owner = {
+							has_law_or_variant = law_type:law_professional_army
+						}
+					}
+					divide = 2
+				}
+			}
+		}
+		add = {
+			desc = "POP_SOLDIERS"
+			if = {
+				limit = {
+					is_pop_type = soldiers
+				}
+				value = 100
+				if = { # Institutional loyalty
+					limit = {
+						owner = {
+							has_law_or_variant = law_type:law_professional_army
+						}
+					}
+					add = 50
+				}
+				else_if = {
+					limit = {
+						owner = {
+							has_law = law_type:law_warrior_caste
+						}
+					}
+					add = 100
+				}
+				if = { # Pay makes soldiers more inclined to be loyal to Armed Forces
+					limit = {
+						owner = {
+							military_wage_level = very_low
+						}
+					}
+					multiply = 0.75
+				}
+				if = {
+					limit = {
+						owner = {
+							military_wage_level = low
+						}
+					}
+					multiply = 0.85
+				}
+				if = {
+					limit = {
+						owner = {
+							military_wage_level = medium
+						}
+					}
+					multiply = 1
+				}
+				if = {
+					limit = {
+						owner = {
+							military_wage_level = high
+						}
+					}
+					multiply = 1.15
+				}
+				if = {
+					limit = {
+						owner = {
+							military_wage_level = very_high
+						}
+					}
+					multiply = 1.25
+				}
+			}
+		}
+		add = {
+			desc = "POP_ARISTOCRATS"
+			if = {
+				limit = {
+					is_pop_type = aristocrats
+				}
+				value = 5
+				if = {
+					limit = {
+						owner = {
+							has_modifier = age_of_caudillos_modifier
+						}
+					}
+					add = 25
+				}
+				if = {
+					limit = {
+						owner = {
+							has_law = law_type:law_peasant_levies
+						}
+					}
+					add = 50
+				}
+				if = {
+					limit = {
+						owner = {
+							has_law = law_type:law_military_bureaucrats
+						}
+					}
+					add = 50
+				}
+			}
+		}
+		add = {
+			desc = "SAMURAI_TRADITIONS" # Warrior caste
+			if = {
+				limit = {
+					is_pop_type = aristocrats
+					culture = cu:japanese
+				}
+				add = 100
+			}
+		}
+		add = {
+			desc = "SIKH_MILITANCY"
+			if = {
+				limit = {
+					is_pop_type = aristocrats
+					religion = rel:sikh
+				}
+				add = 100
+			}
+		}
+		add = {
+			desc = "POP_OFFICERS"
+			if = {
+				limit = {
+					is_pop_type = officers
+				}
+				value = 250
+			}
+		}
+		add = { # There's one firearm for every twelve people on the planet. The question is, how do we arm the other eleven?
+			desc = "MILITARY_INDUSTRIES"
+			if = {
+				limit = {
+					pop_employment_building_group = bg_military_industry
+				}
+				if = {
+					limit = {
+						strata = middle
+					}
+					value = 75
+				}
+				if = {
+					limit = {
+						strata = upper
+					}
+					value = 150
+				}
+			}
+		}
+		add = {
+			desc = "MILITARY_INDUSTRY_OWNERSHIP"
+			if = {
+				limit = {
+					strata = upper
+					is_employed = yes
+				}
+				value = "workplace.num_building_assets_of_group(bg_military_industry)"
+				multiply = 2
+			}
+			max = 150
+		}
+		if = {
+			limit = {
+				is_pop_type = bureaucrats
+				owner = {
+					has_law = law_type:law_military_bureaucrats
+				}
+			}
+			add = {
+				desc = "POP_MILITARY_BUREAUCRACY"
+				value = 100
+			}
+		}
+		multiply = {
+			desc = "LEADER_POPULARITY"
+			scope:interest_group ?= {
+				leader ?= {
+					value = popularity
+					multiply = 0.0025
+					add = 1
+					max = 1.25
+					min = 0.75
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = {
+				desc = "IN_GOVERNMENT_ATTRACTION"
+				value = 1
+				add = scope:interest_group.modifier:interest_group_in_government_attraction_mult
+				min = 0
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_LOYALISTS"
+				value = pop_loyalist_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = no
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_RADICALS"
+				value = pop_radical_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		# Timeline Extended: the less accepted look to a group that would protect them.
+		if = {
+			limit = {
+				pop_acceptance < 100
+				owner = { has_technology_researched = human_rights }
+				scope:interest_group ?= {
+					law_stance = {
+						law = law_type:law_minority_rights_protection
+						value > neutral
+					}
+				}
+			}
+			multiply = {
+				desc = "te_ig_attraction_equal_rights"
+				value = 100
+				subtract = pop_acceptance
+				divide = 100
+				multiply = literacy_rate
+				multiply = te_ig_attraction_minority_weight
+				max = te_ig_attraction_minority_cap
+				add = 1
+			}
+		}
+	}
+}
+
+INJECT:ig_devout = {
+	pop_weight = {
+		value = 0 # by the generator: vanilla's field has no value line
+		add = {
+			desc = "POP_BASE_ATTRACTION"
+			value = 25
+		}
+		add = {
+			desc = "POP_CLERGYMEN"
+			if = {
+				limit = {
+					is_pop_type = clergymen
+				}
+				value = 250
+			}
+		}
+		add = {
+			desc = "POP_PEASANTS"
+			if = {
+				limit = {
+					is_pop_type = peasants
+				}
+				value = 100
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_state_atheism
+				}
+			}
+			multiply = {
+				desc = "STATE_ATHEISM_LAW"
+				value = 0.1
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_state_religion
+				}
+			}
+			multiply = {
+				desc = "STATE_RELIGION_LAW"
+				value = 1.5
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_freedom_of_conscience
+				}
+			}
+			multiply = {
+				desc = "FREEDOM_OF_CONSCIENCE_LAW"
+				value = 1.25
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_religious_schools
+				}
+			}
+			multiply = {
+				desc = "RELIGIOUS_SCHOOLS_LAW"
+				value = owner.institution:institution_schools.investment
+				divide = 10
+				add = 1
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_technology_researched = corporatism
+					NOT = {
+						has_law_or_variant = law_type:law_total_separation
+						has_law_or_variant = law_type:law_state_atheism
+					}
+				}
+			}
+			multiply = {
+				desc = "CORPORATISM_TECH"
+				value = 1.25
+			}
+		}
+		add = {
+			desc = "POP_LITERACY"
+			this = {
+				value = literacy_rate
+				multiply = -15
+			}
+		}
+		# Timeline Extended: a state's clergy for its workers, against the country's.
+		if = {
+			limit = { state = { has_variable = te_ig_clergy } }
+			add = {
+				desc = "te_ig_attraction_clergy"
+				value = state.var:te_ig_clergy
+				multiply = literacy_rate
+				multiply = te_ig_attraction_clergy_weight
+			}
+		}
+		multiply = {
+			desc = "LEADER_POPULARITY"
+			scope:interest_group ?= {
+				leader ?= {
+					value = popularity
+					multiply = 0.0025
+					add = 1
+					max = 1.25
+					min = 0.75
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = {
+				desc = "IN_GOVERNMENT_ATTRACTION"
+				value = 1
+				add = scope:interest_group.modifier:interest_group_in_government_attraction_mult
+				min = 0
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_LOYALISTS"
+				value = pop_loyalist_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = no
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_RADICALS"
+				value = pop_radical_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		# Timeline Extended: the less accepted look to a group that would protect them.
+		if = {
+			limit = {
+				pop_acceptance < 100
+				owner = { has_technology_researched = human_rights }
+				scope:interest_group ?= {
+					law_stance = {
+						law = law_type:law_minority_rights_protection
+						value > neutral
+					}
+				}
+			}
+			multiply = {
+				desc = "te_ig_attraction_equal_rights"
+				value = 100
+				subtract = pop_acceptance
+				divide = 100
+				multiply = literacy_rate
+				multiply = te_ig_attraction_minority_weight
+				max = te_ig_attraction_minority_cap
+				add = 1
+			}
+		}
+	}
+}
+
+INJECT:ig_industrialists = {
+	pop_weight = {
+		value = 0
+		add = {
+			desc = "POP_CAPITALISTS"
+			if = {
+				limit = {
+					is_pop_type = capitalists
+				}
+				value = 250
+				add = this.standard_of_living
+			}
+		}
+		add = {
+			desc = "POP_ENGINEERS"
+			if = {
+				limit = {
+					is_pop_type = engineers
+				}
+				value = 50
+				add = {
+					value = this.standard_of_living
+					multiply = 2
+				}
+			}
+		}
+		add = {
+			desc = "POP_SHOPKEEPERS"
+			if = {
+				limit = {
+					is_pop_type = shopkeepers
+				}
+				value = 25
+				add = {
+					value = this.standard_of_living
+					multiply = 2.5
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					c:BIC ?= this
+				}
+				culture = {
+					has_discrimination_trait_group = heritage_group_european
+				}
+				OR = {
+					strata = upper
+					strata = middle
+				}
+				NOT = {
+					is_pop_type = officers
+				}
+			}
+			add = {
+				desc = "POP_INDIA_EUROPEAN_ADMINISTRATORS"
+				value = 250
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					c:BIC ?= this
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture = {
+							has_discrimination_trait_group = heritage_group_european
+						}
+					}
+					OR = {
+						is_pop_type = bureaucrats
+						is_pop_type = clerks
+					}
+				}
+				add = {
+					desc = "POP_INDIA_NATIVE_ADMINISTRATORS"
+					value = 25
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = {
+						culture = {
+							has_discrimination_trait_group = heritage_group_european
+						}
+					}
+					NOR = {
+						is_pop_type = bureaucrats
+						is_pop_type = clerks
+					}
+				}
+				multiply = {
+					desc = "POP_INDIA_ADMINISTRATION_PRIVILEGES"
+					value = 0.05
+				}
+			}
+		}
+		multiply = {
+			desc = "LEADER_POPULARITY"
+			scope:interest_group ?= {
+				leader ?= {
+					value = popularity
+					multiply = 0.0025
+					add = 1
+					max = 1.25
+					min = 0.75
+				}
+			}
+		}
+		multiply = {
+			desc = "decentralized_power"
+			value = 1.0
+			if = {
+				limit = {
+					owner = {
+						is_country_type = decentralized
+					}
+				}
+				value = 0.0
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = {
+				desc = "IN_GOVERNMENT_ATTRACTION"
+				value = 1
+				add = scope:interest_group.modifier:interest_group_in_government_attraction_mult
+				min = 0
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_LOYALISTS"
+				value = pop_loyalist_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = no
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_RADICALS"
+				value = pop_radical_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		# Timeline Extended: the less accepted look to a group that would protect them.
+		if = {
+			limit = {
+				pop_acceptance < 100
+				owner = { has_technology_researched = human_rights }
+				scope:interest_group ?= {
+					law_stance = {
+						law = law_type:law_minority_rights_protection
+						value > neutral
+					}
+				}
+			}
+			multiply = {
+				desc = "te_ig_attraction_equal_rights"
+				value = 100
+				subtract = pop_acceptance
+				divide = 100
+				multiply = literacy_rate
+				multiply = te_ig_attraction_minority_weight
+				max = te_ig_attraction_minority_cap
+				add = 1
+			}
+		}
+	}
+}
+
+INJECT:ig_intelligentsia = {
+	pop_weight = {
+		value = 0
+		add = {
+			desc = "POP_ACADEMICS"
+			if = {
+				limit = {
+					is_pop_type = academics
+				}
+				value = 250
+			}
+		}
+		add = {
+			desc = "POP_BUREAUCRATS"
+			if = {
+				limit = {
+					is_pop_type = bureaucrats
+				}
+				value = 150
+			}
+		}
+		add = {
+			desc = "POP_CLERKS"
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				value = 50
+			}
+		}
+		add = {
+			desc = "POP_BUREAUCRATS_MANAGERIAL"
+			if = {
+				limit = {
+					is_pop_type = bureaucrats
+					scope:interest_group = {
+						has_ideology = ideology:ideology_managerial
+					}
+				}
+				value = 200
+			}
+		}
+		add = {
+			desc = "POP_ARISTOCRATS"
+			if = {
+				limit = {
+					is_pop_type = aristocrats
+					owner = {
+						has_technology_researched = academia
+					}
+				}
+				if = {
+					limit = {
+						owner = {
+							has_law_or_variant = law_type:law_hereditary_bureaucrats
+						}
+					}
+					value = 75
+				}
+				else_if = {
+					limit = {
+						owner = {
+							country_has_primary_culture = cu:french
+						}
+					}
+					value = 50
+				}
+				else = {
+					value = 25
+				}
+			}
+		}
+		add = {
+			desc = "je_hungarian_revolution"
+			if = {
+				limit = {
+					is_pop_type = aristocrats
+					culture = cu:hungarian
+					owner ?= {
+						has_journal_entry = je_hungarian_revolution
+					}
+				}
+				value = 50
+			}
+		}
+		add = {
+			desc = "ADMINISTRATION_ROLE"
+			if = {
+				limit = {
+					OR = {
+						is_pop_type = aristocrats
+						is_pop_type = clergymen
+						is_pop_type = capitalists
+					}
+					OR = {
+						pop_employment_building_group = bg_service
+						pop_employment_building_group = bg_arts
+						pop_employment_building_group = bg_government
+						pop_employment_building_group = bg_private_infrastructure
+						pop_employment_building_group = bg_financial_districts
+					}
+				}
+				value = 100
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					c:BIC ?= this
+				}
+				OR = {
+					is_pop_type = bureaucrats
+					is_pop_type = clerks
+				}
+			}
+			if = {
+				limit = {
+					culture = {
+						has_discrimination_trait_group = heritage_group_european
+					}
+				}
+				multiply = {
+					desc = "POP_INDIA_COLONIAL_RULE"
+					value = 0.25
+				}
+			}
+			else = {
+				multiply = {
+					desc = "POP_INDIA_CIVIL_SERVICE"
+					value = 1.5
+				}
+			}
+		}
+		if = {
+			limit = {
+				literacy_rate >= 0.50
+			}
+			add = {
+				desc = "POP_LITERACY"
+				value = literacy_rate
+				multiply = 20
+			}
+		}
+		# Timeline Extended: professionals of an educated state (its Letters and Science).
+		if = {
+			limit = {
+				OR = {
+					is_pop_type = academics
+					is_pop_type = bureaucrats
+					is_pop_type = clergymen
+					is_pop_type = clerks
+					is_pop_type = engineers
+				}
+				state = { has_variable = te_ig_edu }
+			}
+			add = {
+				desc = "te_ig_attraction_educated"
+				value = state.var:te_ig_edu
+				multiply = te_ig_attraction_educated_weight
+			}
+		}
+		multiply = {
+			desc = "LEADER_POPULARITY"
+			scope:interest_group = {
+				leader ?= {
+					value = popularity
+					multiply = 0.0025
+					add = 1
+					max = 1.25
+					min = 0.75
+				}
+			}
+		}
+		multiply = {
+			desc = "decentralized_power"
+			value = 1.0
+			if = {
+				limit = {
+					owner = {
+						is_country_type = decentralized
+					}
+				}
+				value = 0.0
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group = {
+					is_in_government = yes
+				}
+			}
+			multiply = {
+				desc = "IN_GOVERNMENT_ATTRACTION"
+				value = 1
+				add = scope:interest_group.modifier:interest_group_in_government_attraction_mult
+				min = 0
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group = {
+					is_in_government = yes
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_LOYALISTS"
+				value = pop_loyalist_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group = {
+					is_in_government = no
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_RADICALS"
+				value = pop_radical_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		# Timeline Extended: the less accepted look to a group that would protect them.
+		if = {
+			limit = {
+				pop_acceptance < 100
+				owner = { has_technology_researched = human_rights }
+				scope:interest_group ?= {
+					law_stance = {
+						law = law_type:law_minority_rights_protection
+						value > neutral
+					}
+				}
+			}
+			multiply = {
+				desc = "te_ig_attraction_equal_rights"
+				value = 100
+				subtract = pop_acceptance
+				divide = 100
+				multiply = literacy_rate
+				multiply = te_ig_attraction_minority_weight
+				max = te_ig_attraction_minority_cap
+				add = 1
+			}
+		}
+	}
+}
+
+INJECT:ig_landowners = {
+	pop_weight = {
+		value = 0
+		add = {
+			desc = "POP_ARISTOCRATS"
+			if = {
+				limit = {
+					is_pop_type = aristocrats
+				}
+				value = 250
+			}
+		}
+		add = {
+			desc = "POP_CLERGYMEN"
+			if = {
+				limit = {
+					is_pop_type = clergymen
+				}
+				value = 50
+			}
+		}
+		add = {
+			desc = "POP_OFFICERS"
+			if = {
+				limit = {
+					is_pop_type = officers
+				}
+				value = 25
+			}
+		}
+		add = {
+			desc = "POP_FARMERS"
+			if = {
+				limit = {
+					is_pop_type = farmers
+				}
+				value = 25
+				add = this.standard_of_living
+				if = {
+					limit = { owner = { has_law_or_variant = law_type:law_peasant_proprietorship } }
+					multiply = 1.25
+				}
+				if = {
+					limit = {
+						state = {
+							is_slave_state = yes
+						}
+					}
+					multiply = 4
+				}
+			}
+		}
+		if = {
+			limit = {
+				c:BIC ?= owner
+				culture = {
+					has_discrimination_trait_group = heritage_group_european
+				}
+			}
+			multiply = {
+				desc = "POP_INDIA_COLONIAL_RULE"
+				value = 0.1
+			}
+		}
+		multiply = {
+			desc = "LEADER_POPULARITY"
+			scope:interest_group ?= {
+				leader ?= {
+					value = popularity
+					multiply = 0.0025
+					add = 1
+					max = 1.25
+					min = 0.75
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = {
+				desc = "IN_GOVERNMENT_ATTRACTION"
+				value = 1
+				add = scope:interest_group.modifier:interest_group_in_government_attraction_mult
+				min = 0
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_LOYALISTS"
+				value = pop_loyalist_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = no
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_RADICALS"
+				value = pop_radical_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		# Timeline Extended: the less accepted look to a group that would protect them.
+		if = {
+			limit = {
+				pop_acceptance < 100
+				owner = { has_technology_researched = human_rights }
+				scope:interest_group ?= {
+					law_stance = {
+						law = law_type:law_minority_rights_protection
+						value > neutral
+					}
+				}
+			}
+			multiply = {
+				desc = "te_ig_attraction_equal_rights"
+				value = 100
+				subtract = pop_acceptance
+				divide = 100
+				multiply = literacy_rate
+				multiply = te_ig_attraction_minority_weight
+				max = te_ig_attraction_minority_cap
+				add = 1
+			}
+		}
+	}
+}
 
 INJECT:ig_petty_bourgeoisie = {
 	pop_weight = {
@@ -182,6 +1236,30 @@ INJECT:ig_petty_bourgeoisie = {
 				multiply = te_ig_attraction_boom_pb_weight
 			}
 		}
+		# Timeline Extended: workers without the schooling an educated country runs on.
+		if = {
+			limit = {
+				strata = lower
+				NOR = {
+					is_pop_type = academics
+					is_pop_type = bureaucrats
+					is_pop_type = clergymen
+					is_pop_type = clerks
+					is_pop_type = engineers
+				}
+				owner = { has_variable = te_ig_edu }
+			}
+			add = {
+				desc = "te_ig_attraction_left_behind"
+				value = 1
+				if = {
+					limit = { state = { has_variable = te_ig_edu } }
+					subtract = state.var:te_ig_edu
+				}
+				multiply = owner.var:te_ig_edu
+				multiply = te_ig_attraction_left_behind_weight
+			}
+		}
 		if = {
 			limit = {
 				c:BIC ?= owner
@@ -299,6 +1377,29 @@ INJECT:ig_petty_bourgeoisie = {
 				add = 1
 			}
 		}
+		# Timeline Extended: the less accepted look to a group that would protect them.
+		if = {
+			limit = {
+				pop_acceptance < 100
+				owner = { has_technology_researched = human_rights }
+				scope:interest_group ?= {
+					law_stance = {
+						law = law_type:law_minority_rights_protection
+						value > neutral
+					}
+				}
+			}
+			multiply = {
+				desc = "te_ig_attraction_equal_rights"
+				value = 100
+				subtract = pop_acceptance
+				divide = 100
+				multiply = literacy_rate
+				multiply = te_ig_attraction_minority_weight
+				max = te_ig_attraction_minority_cap
+				add = 1
+			}
+		}
 		# The 2026 start: how the state leans (te_modern_start_leanings.txt)
 		if = {
 			limit = {
@@ -308,6 +1409,150 @@ INJECT:ig_petty_bourgeoisie = {
 				desc = "te_modern_start_leaning"
 				value = 1
 				divide = state.var:te_modern_start_leaning
+			}
+		}
+	}
+}
+
+INJECT:ig_rural_folk = {
+	pop_weight = {
+		value = 0
+		add = {
+			desc = "RURAL_POP"
+			if = {
+				limit = {
+					OR = {
+						pop_employment_building_group = bg_agriculture
+						pop_employment_building_group = bg_ranching
+						pop_employment_building_group = bg_plantations
+						pop_employment_building_group = bg_logging
+						pop_employment_building_group = bg_fishing
+						pop_employment_building_group = bg_whaling
+						pop_employment_building_group = bg_manor_houses
+					}
+				}
+				if = {
+					limit = {
+						is_pop_type = clergymen
+					}
+					value = 25
+				}
+				else = {
+					value = 100
+				}
+			}
+		}
+		add = {
+			desc = "POP_FARMERS"
+			if = {
+				limit = {
+					is_pop_type = farmers
+				}
+				value = 200
+			}
+		}
+		add = {
+			desc = "POP_PEASANTS"
+			if = {
+				limit = {
+					is_pop_type = peasants
+				}
+				value = 200
+			}
+		}
+		add = {
+			desc = "POP_CLERGYMEN"
+			if = {
+				limit = {
+					is_pop_type = clergymen
+				}
+				value = 75
+			}
+		}
+		if = {
+			limit = {
+				c:BIC ?= owner
+				culture = {
+					has_discrimination_trait_group = heritage_group_european
+				}
+			}
+			multiply = {
+				desc = "POP_INDIA_COLONIAL_RULE"
+				value = 0.1
+			}
+		}
+		multiply = {
+			desc = "LEADER_POPULARITY"
+			scope:interest_group ?= {
+				leader ?= {
+					value = popularity
+					multiply = 0.0025
+					add = 1
+					max = 1.25
+					min = 0.75
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = {
+				desc = "IN_GOVERNMENT_ATTRACTION"
+				value = 1
+				add = scope:interest_group.modifier:interest_group_in_government_attraction_mult
+				min = 0
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_LOYALISTS"
+				value = pop_loyalist_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = no
+				}
+			}
+			multiply = { # Multiplied by 1.25x max
+				desc = "POP_RADICALS"
+				value = pop_radical_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		# Timeline Extended: the less accepted look to a group that would protect them.
+		if = {
+			limit = {
+				pop_acceptance < 100
+				owner = { has_technology_researched = human_rights }
+				scope:interest_group ?= {
+					law_stance = {
+						law = law_type:law_minority_rights_protection
+						value > neutral
+					}
+				}
+			}
+			multiply = {
+				desc = "te_ig_attraction_equal_rights"
+				value = 100
+				subtract = pop_acceptance
+				divide = 100
+				multiply = literacy_rate
+				multiply = te_ig_attraction_minority_weight
+				max = te_ig_attraction_minority_cap
+				add = 1
 			}
 		}
 	}
@@ -498,6 +1743,29 @@ INJECT:ig_trade_unions = {
 				desc = "te_ig_attraction_radicalized_workers"
 				value = pop_radical_fraction
 				multiply = te_ig_attraction_per_pop_weight
+				add = 1
+			}
+		}
+		# Timeline Extended: the less accepted look to a group that would protect them.
+		if = {
+			limit = {
+				pop_acceptance < 100
+				owner = { has_technology_researched = human_rights }
+				scope:interest_group ?= {
+					law_stance = {
+						law = law_type:law_minority_rights_protection
+						value > neutral
+					}
+				}
+			}
+			multiply = {
+				desc = "te_ig_attraction_equal_rights"
+				value = 100
+				subtract = pop_acceptance
+				divide = 100
+				multiply = literacy_rate
+				multiply = te_ig_attraction_minority_weight
+				max = te_ig_attraction_minority_cap
 				add = 1
 			}
 		}
