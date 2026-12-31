@@ -215,7 +215,8 @@ crisis can be opened. The AI does either only at a taboo of 50 or more.
 
 When another country already threatens the proliferator over the bomb, a
 nuclear power can [back that demand](#backing-another-countrys-demand) instead.
-A country with a program of its own can crash it or stay the course. Anyone can
+A country with a program of its own can crash it or stay the course, unless the
+program is frozen. Anyone can
 push for a non-proliferation treaty, accept the new reality, or, with the
 Covert Warfare rule off, sponsor sabotage.
 

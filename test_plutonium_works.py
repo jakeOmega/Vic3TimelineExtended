@@ -192,6 +192,16 @@ class TestProgramEvents(unittest.TestCase):
         events = (ROOT / "events/nuclear_weapon_events.txt").read_text(encoding="utf-8-sig")
         self.assertNotIn("name = nuclear_weapon_program_progress", events)
 
+    def test_a_frozen_program_is_offered_no_gain(self):
+        may = flat(ROOT / "common/scripted_triggers/nuke_triggers.txt", "nuclear_program_may_advance")
+        for name in ("country_nuclear_program_pause_bool", "country_nuclear_disarmament_bool"):
+            self.assertIn(f"NOT = {{ modifier:{name} = yes }}", may)
+        events = (ROOT / "events/nuclear_weapon_events.txt").read_text(encoding="utf-8-sig")
+        options = [part for part in events.split("\toption = {") if "nw_program_progress_gain" in part]
+        self.assertEqual(len(options), 2)
+        for option in options:
+            self.assertIn("nuclear_program_may_advance = yes", option)
+
     def test_the_alert_waits_for_half_the_plutonium(self):
         step = flat(ROOT / "common/scripted_effects/nuclear_weapon_effects.txt", "nuclear_program_weekly_progress")
         self.assertIn("var:nuclear_weapon_program_progress >= 75 nd_pu_store >= 0.5", step)

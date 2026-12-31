@@ -38,7 +38,7 @@ Focus 4, no technology, twice a normal project's work. `nd_hydrogen_fielded` (th
 
 ## Events Before the First Bomb
 
-A setback (`nw_prolif_progress_setback`: a laboratory accident, civilian uses, other countries' sabotage and denunciations) takes its percent off the design and off one warhead's plutonium alike, and a gain (`nw_program_progress_gain`: the crash program) adds to both, plutonium only where a Works stands. Late in a program the plutonium is usually what is missing, so an event that moved only the design would change little. After the first bomb the store is left alone. The proliferation alert (`nuclear_weapon_events.18`) waits for 75% of the design and half the plutonium: at 75% of the design alone the bomb can be a year away.
+A setback (`nw_prolif_progress_setback`: a laboratory accident, civilian uses, other countries' sabotage and denunciations) takes its percent off the design and off one warhead's plutonium alike, and a gain (`nw_program_progress_gain`: the crash program) adds to both, plutonium only where a Works stands. A frozen or disarming program isn't offered the gains (`nuclear_program_may_advance`). Late in a program the plutonium is usually what is missing, so an event that moved only the design would change little. After the first bomb the store is left alone. The proliferation alert (`nuclear_weapon_events.18`) waits for 75% of the design and half the plutonium: at 75% of the design alone the bomb can be a year away.
 
 ## Saves and Starts
 
