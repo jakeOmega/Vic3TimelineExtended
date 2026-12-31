@@ -148,6 +148,17 @@ te_late_start_victorious_and_broke = {
 	country_prestige_mult = -0.1
 }
 
+# One percent each. te_ls_standing.txt gives them as many times as Britain's lost colonies and Suez have cost
+te_late_start_empire_lost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.01
+}
+
+te_late_start_after_suez = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.01
+}
+
 # Italy stood just over the line for a major power, on the third-strongest fleet outside the big three and more monuments
 # than almost anybody
 te_late_start_defeated_country = {
