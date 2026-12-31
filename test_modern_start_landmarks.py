@@ -64,6 +64,21 @@ class ModernStartLandmarksTest(unittest.TestCase):
             with mock.patch.object(tool, "table", lambda name, changed=changed: changed if name == "buildings" else rows[name]):
                 self.assertTrue(any("eiffel_tower" in line and said in line for line in tool.building_problems()), said)
 
+    def test_owners_without_the_technology_get_the_building_without_it(self):
+        """The game created none of these three in test game 30: "must have invented Advanced Structural Engineering"."""
+        lacking = tool.out_of_reach()
+        self.assertEqual({"building_wonder_statue_of_unity": {"BHT"}, "building_wonder_golden_bridge": {"VNM"},
+                          "building_wonder_continental_union_hq": {"ETH"}}, lacking)
+        ours = read("common/buildings/zz_te_modern_start_landmarks.txt")
+        self.assertEqual(set(lacking), set(re.findall(r"^REPLACE:(\w+) = {", ours, re.M)))
+        self.assertNotIn("unlocking_technologies", ours)
+        self.assertIn("OR = { has_technology_researched = globalization c:ETH ?= this }", ours)
+        self.assertEqual(ours.count("{"), ours.count("}"))
+
+    def test_a_vanilla_building_out_of_reach_is_reported(self):
+        with mock.patch.object(tool, "building_techs", lambda name: frozenset({"no_such_technology"} if "eiffel" in name else ())):
+            self.assertTrue(any("eiffel_tower" in line and "without its technology" in line for line in tool.building_problems()))
+
     def test_expansion_buildings_ask_for_the_expansion(self):
         asked = re.findall(r'has_dlc_feature = (\w+) }\s+create_building = {\s+building = "building_(\w+)"', self.history)
         self.assertEqual({(r["dlc"], r["building"]) for r in tool.table("buildings") if r["dlc"]}, set(asked))
