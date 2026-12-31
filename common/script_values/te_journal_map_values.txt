@@ -356,9 +356,28 @@ te_jmap_rhq_count = {
 }
 
 # Ownership (36): who holds the state's capital, the yearly walk's building levels (te_demog_effects.txt: privately,
-# by their own workers, by the state; ownership buildings, subsistence farms and government buildings left out). The
-# leader's code (1 private, 2 their workers, 3 the state; a tie to the first of them), 0 for a state without a walk or
-# with under one level of capital (te_demog_wc_capital_levels, Dynastic Wealth's own test).
+# by their own workers, by the state; ownership buildings, subsistence farms and government buildings left out). Urban
+# Centers are left out here too (2026-12-31): the engine always has them own themselves, so they read as their workers'
+# in every state. Dynastic Wealth still counts them (te_demog_wc_capital_levels).
+# The levels their own workers hold, without the Urban Centers (te_dg_lv_urb: none until a save's next walk).
+te_jmap_own_self_levels = {
+	value = var:te_dg_lv_self
+	if = {
+		limit = { has_variable = te_dg_lv_urb }
+		subtract = var:te_dg_lv_urb
+	}
+	min = 0
+}
+
+# The levels the map shares out among the three holders.
+te_jmap_own_levels = {
+	value = var:te_dg_lv_priv
+	add = te_jmap_own_self_levels
+	add = var:te_dg_lv_ctry
+}
+
+# The leader's code (1 private, 2 their workers, 3 the state; a tie to the first of them), 0 for a state without a walk
+# or with under one level of capital.
 te_jmap_own_lead = {
 	value = 0
 	if = {
@@ -368,16 +387,16 @@ te_jmap_own_lead = {
 			has_variable = te_dg_lv_ctry
 		}
 		if = {
-			limit = { te_demog_wc_capital_levels >= 1 }
+			limit = { te_jmap_own_levels >= 1 }
 			if = {
 				limit = {
-					var:te_dg_lv_priv >= var:te_dg_lv_self
+					var:te_dg_lv_priv >= te_jmap_own_self_levels
 					var:te_dg_lv_priv >= var:te_dg_lv_ctry
 				}
 				value = 1
 			}
 			else_if = {
-				limit = { var:te_dg_lv_self >= var:te_dg_lv_ctry }
+				limit = { te_jmap_own_self_levels >= var:te_dg_lv_ctry }
 				value = 2
 			}
 			else = {
@@ -393,17 +412,17 @@ te_jmap_own_lead_share = {
 	if = {
 		limit = { te_jmap_own_lead = 1 }
 		value = var:te_dg_lv_priv
-		divide = { value = te_demog_wc_capital_levels min = 1 }
+		divide = { value = te_jmap_own_levels min = 1 }
 	}
 	else_if = {
 		limit = { te_jmap_own_lead = 2 }
-		value = var:te_dg_lv_self
-		divide = { value = te_demog_wc_capital_levels min = 1 }
+		value = te_jmap_own_self_levels
+		divide = { value = te_jmap_own_levels min = 1 }
 	}
 	else_if = {
 		limit = { te_jmap_own_lead = 3 }
 		value = var:te_dg_lv_ctry
-		divide = { value = te_demog_wc_capital_levels min = 1 }
+		divide = { value = te_jmap_own_levels min = 1 }
 	}
 }
 
@@ -413,15 +432,15 @@ te_jmap_own_priv_share = {
 	if = {
 		limit = { te_jmap_own_lead > 0 }
 		value = var:te_dg_lv_priv
-		divide = { value = te_demog_wc_capital_levels min = 1 }
+		divide = { value = te_jmap_own_levels min = 1 }
 	}
 }
 te_jmap_own_self_share = {
 	value = 0
 	if = {
 		limit = { te_jmap_own_lead > 0 }
-		value = var:te_dg_lv_self
-		divide = { value = te_demog_wc_capital_levels min = 1 }
+		value = te_jmap_own_self_levels
+		divide = { value = te_jmap_own_levels min = 1 }
 	}
 }
 te_jmap_own_ctry_share = {
@@ -429,7 +448,7 @@ te_jmap_own_ctry_share = {
 	if = {
 		limit = { te_jmap_own_lead > 0 }
 		value = var:te_dg_lv_ctry
-		divide = { value = te_demog_wc_capital_levels min = 1 }
+		divide = { value = te_jmap_own_levels min = 1 }
 	}
 }
 
