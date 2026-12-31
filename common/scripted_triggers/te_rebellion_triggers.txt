@@ -128,7 +128,8 @@ te_reb_may_rise = {
 
 # Scope: political movement. Its revolution or secession has broken out: one that only
 # organizes reads below 1. By either link, as te_pa_org_in_uprising: its own, or its
-# country's civil war that names it.
+# country's civil war that names it. Full progress alone does not prove a war outside the start's
+# own hook: ask nd_in_civil_war of the country as well (te_reb_seat_month).
 te_reb_in_civil_war = {
 	save_temporary_scope_as = te_reb_t_mv
 	OR = {
