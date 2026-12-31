@@ -47,6 +47,13 @@ countries, since the Congo is too poor in the plan to run more mines.
   a degree. This moves some from Texas and Georgia to New York and Massachusetts.
 - **Headquarters** stand where their buildings do. Financial districts all opened in each country's largest state before, 14,743 of them in California, and
   its town centers with them.
+- **Industry that buys services.** Twelve industries can pay a town center for accountants, haulers and agencies and make a little more for it (the
+  main mod's Business Services). `contracts` gives them out state by state. `data/service_prices.csv` has what services sold at on July 1 of the
+  thirty-third test game, when nobody had such a contract, and from that comes how much each town center makes beyond what its people buy.
+  The industries that make most of a service take theirs first, each on the best contract that still fits, until that is used up; where
+  services are dear, nobody has one. So the rule is the same for every country and names no industry. Contracts take a fifth of China's and India's services, an
+  eighth of America's and a tenth of Britain's and France's. If all opened without, the AI would sign them in the first months, and
+  output would grow without anyone building or working for it. The plan doesn't count the extra goods.
 - **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one before it, poorer ones older ones too (`OLDER`), and
   plantations nowhere more than one step back (`PLANTATIONS`). On the newest alone the plan has work for 68% of America's workers, and with the one before it
   for 83%. From February to July of the nineteenth test game two fifths of the growth in world output was buildings turning to newer methods, most of it in

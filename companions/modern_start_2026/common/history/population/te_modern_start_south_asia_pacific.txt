@@ -132,7 +132,7 @@ POPULATION = {
 	}
 	s:STATE_NORTH_BORNEO = {
 		region_state:MLY = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.96 } }
-		region_state:BRU = { te_modern_start_people = { WEALTH = 23 LITERACY = 0.96 } }
+		region_state:BRU = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.96 } }
 	}
 	s:STATE_NORTH_ISLAND = {
 		region_state:NZL = { te_modern_start_people = { WEALTH = 21 LITERACY = 0.98 } }

@@ -176,6 +176,7 @@ BY_OUTPUT = ("automobiles", "glass", "fertilizer")
 # the United States was given 43% of the world's lead to dig for its real 7%, and its people bought 8% less for it
 AT_MOST = 2.0
 PITS = 0.4                  # the part of its income that all of a country's mines may bring in together
+IN_HOUSE = "pm_no_business_services"
 LANDLESS = 15               # what a year's work in a simple factory adds, for the farmers a country has no land for
 SMALL = 5e5                 # the people below which a state has no power grid or data network of its own unless it needs most of one
 # How much more or less of a good to make than its users' own balances ask for, so that the estimate's world prices come out near
@@ -334,7 +335,7 @@ def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float,
             elif i == 0:
                 at = max(0, len(allowed) - 1 - (gdp < 1500 and len(allowed) > 2) - behind)
                 picked = [allowed[at]]
-            elif re.search(r"emission|carbon|environment|precision|brand|maintenance", group):
+            elif re.search(r"emission|carbon|environment|precision|brand|maintenance|business_services", group):     # contracts() gives those out
                 picked = allowed[:1]
             elif re.search(r"automat|harvest|mechan|train|steam|transport|street|lighting", group):
                 # The richer, the more machines, with the method before it as the choice that employs more people
@@ -1799,6 +1800,41 @@ def town_methods(zone: Territory) -> tuple[str, ...]:
     return max(options)[1]
 
 
+@cache
+def service_prices() -> dict[tuple[str, str], float]:
+    """{(country, state): what services sold at over their base price}, from data/service_prices.csv."""
+    return {(r["tag"], r["state"]): float(r["price"]) for r in build_map.read_table(DATA / "service_prices.csv")}
+
+
+def contracts(zone: Territory, sites: dict[str, list[Site]]) -> None:
+    """Industry that buys services (the main mod's Business Services) where a state's town center makes more than its people buy: those
+    first that make most of them, each on the best contract that still fits. The rest keep to services of their own. Left to the AI, the first
+    months' contracts would be growth that nobody had to build."""
+    town = next((r for r in zone.recipes if r.building == "building_urban_center" and r.methods == town_methods(zone)), None)
+    for state, rows in sites.items():
+        cheap = service_prices().get((zone.owner, state), 1.0)
+        if not town or cheap >= 1:
+            continue
+        levels = sum(site.levels * urbanization(site.building) for site in rows) / town_size(zone.owner)
+        # A local good made m and bought b, with b below m, sells at 2 - m / b of its base price
+        spare = int(levels) * town.goods["services"] * (1 - 1 / (2 - cheap))
+        offers = []
+        for site in rows:
+            known = [n for g in plain(game()["Buildings"][site.building], "production_method_groups") if "business_services" in g
+                     for n in plain(game()["PM Groups"][g], "production_methods")
+                     if "services" in method(n).goods and set(method(n).techs) <= zone.techs]
+            if known:
+                goods = method(known[-1]).goods
+                offers.append((sum(a * price(g) for g, a in goods.items() if a > 0) / -goods["services"], site, known))
+        for _, site, known in sorted(offers, key=lambda o: (-o[0], o[1].building)):
+            size = site.levels * (1 + scale(zone.owner, site.building, site.levels) + extra(zone.owner, site.building))
+            for name in reversed(known):
+                if (use := -method(name).goods["services"] * size) <= spare:
+                    spare -= use
+                    site.methods = tuple(name if m == IN_HOUSE else m for m in site.methods)
+                    break
+
+
 def power_on(places: list[Territory], sites: dict[tuple[str, str], list[Site]]) -> list[str]:
     """The effect that puts back the methods that need electricity. As the campaign opens no power plant has run yet, so the
     game puts each building on the first method of its group instead (the fifth test game's prices show it). It also gives
@@ -1963,6 +1999,7 @@ def outputs() -> dict[Path, str]:
     for i, zone in enumerate(places):
         tag = zone.owner
         sites = settle(zone, trading.get(i, 0))
+        contracts(zone, sites)
         part_of = {s: t for t in zone.parts for s in t.people}
         for s, n in zone.people.items():
             head = f"\t\tregion_state:{tag} = {{"

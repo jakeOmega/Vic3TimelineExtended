@@ -424,6 +424,25 @@ class ModernEconomyTest(EconomyTest):
             with self.subTest(tag):
                 self.assertAlmostEqual(size(tag), measured, delta=0.5)
 
+    def test_industry_buys_services_only_where_there_are_some_to_spare(self):
+        """A contract where services are dear would take them from people, and none at all leaves the AI to sign them as free growth."""
+        dear = {(r["tag"], r["state"]) for r in table("service_prices.csv") if float(r["price"]) >= 1}
+        self.assertTrue(dear)
+        bought: Counter = Counter()
+        for path in (MOD / "common" / "history" / "buildings").glob("*.txt"):
+            state = tag = ""
+            for line in path.read_text(encoding="utf-8-sig").splitlines():
+                if m := re.match(r"\ts:STATE_(\w+) = \{", line):
+                    state = m[1]
+                elif m := re.search(r"region_state:(\w+) = \{", line):
+                    tag = m[1]
+                elif "_services_building_" in line:
+                    bought[tag, state] += 1
+        self.assertEqual([], sorted(dear & set(bought)))
+        for tag in ("USA", "CHI", "GER", "GBR", "BHT"):
+            with self.subTest(tag):
+                self.assertGreater(sum(n for (t, _), n in bought.items() if t == tag), 0)
+
     def test_universities_stand_where_the_graduates_live(self):
         people: Counter = Counter()
         for zone in self.tools["build_economy"].zones():
