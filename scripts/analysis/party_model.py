@@ -8,6 +8,7 @@ changing a party's weights, to see who moves.
     party_model.py leaders [GROUP ...]  each group's party in a modern democracy by its leader's ideology, before and after
                                         the parties' positions, and with each of three issues of the day
     party_model.py modern [--without]   the 2026 start's countries against the parties its table names
+    party_model.py splits               the 2026 groups whose members would lend another party momentum in a campaign
     party_model.py explain TAG GROUP    every line of one group's scores in a 2026 country
 
 It is a model. Scopes it has no data for (journal entries, modifiers, culture
@@ -342,6 +343,8 @@ class Reader:
             return float(word)
         if word == "scope:number":
             return float(self.number)
+        if word == "ig_clout" and isinstance(scope, Group):
+            return scope.clout
         if word.startswith(("var:", "local_var:")):
             return float(self.group.variables.get(word.split(":")[1], 0))
         if word.startswith("scope:te_party_views_country."):
@@ -455,6 +458,35 @@ def settle(country, *, plain=False, issue=None):
     return {kind: g.party for kind, g in country.groups.items()}
 
 
+def split(group):
+    """What te_party_split_group makes of a settled group: (the party its members help, momentum), or None."""
+    from scripts.generators.gen_party_views import ISSUES, PLATFORMS
+
+    if not group.party or not group.leader:
+        return None
+    reader, kept = Reader(group, "", 0), group.variables
+    number = reader.number_of
+    if group.clout < number("te_party_split_least_clout", group):
+        return None
+
+    def fits(views_held):
+        group.variables = {f"te_pv_{issue}": view for issue, view in views_held.items()}
+        return {party: number(f"te_party_fit_{party}_value", group) for party in PLATFORMS}
+
+    group_on = {issue: number(f"te_party_on_{issue}", group) for issue in ISSUES}
+    leader_on = {issue: number(f"te_party_on_{issue}", ("leader", group)) for issue in ISSUES}
+    full = fits({i: group_on[i] * number("te_party_views_group_weight", group)
+                 + leader_on[i] * number("te_party_views_leader_weight", group) for i in ISSUES})
+    members = fits({i: (group_on[i] - leader_on[i] or group_on[i]) * number("te_party_split_members_weight", group) for i in ISSUES})
+    gains = {party: members[party] - members[group.party] for party in PLATFORMS
+             if group.country.members(party) and full[party] <= full[group.party]}
+    best = max(gains, key=gains.get)
+    group.variables = {"te_ps_gain": gains[best]}
+    push = number("te_party_split_momentum", group)
+    group.variables = kept
+    return (best, push) if gains[best] > 0 and push >= number("te_party_split_least_momentum", group) else None
+
+
 # The groups' own ideologies as vanilla starts them, and as they stand once the modern technologies have changed them.
 OLD = {
     "armed_forces": ("jingoist", "loyalist", "militarist"),
@@ -554,6 +586,13 @@ def report_leaders(kinds):
             print(f"{kind:18}{ideology:24}" + "".join(str(modern_party(kind, ideology, **run)).ljust(14) for run in runs))
 
 
+def report_splits():
+    for tag, (country, _, _) in modern_countries().items():
+        settle(country)
+        found = {group: split(group) for group in country.groups.values()}
+        print(f"{tag}: " + ("; ".join(f"{g.kind} ({g.leader}, {g.party}) lends {s[0]} {s[1]:.2f}" for g, s in found.items() if s) or "none"))
+
+
 def report_lines(tag, kind):
     country = modern_countries()[tag][0]
     settle(country)
@@ -567,7 +606,7 @@ def report_lines(tag, kind):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("report", choices=("leaders", "modern", "explain"))
+    parser.add_argument("report", choices=("leaders", "modern", "splits", "explain"))
     parser.add_argument("what", nargs="*")
     parser.add_argument("--without", action="store_true", help="modern: leave the parties' positions out")
     args = parser.parse_args(argv)
@@ -575,6 +614,8 @@ def main(argv=None):
         report_leaders(args.what)
     elif args.report == "modern":
         report_modern(args.without)
+    elif args.report == "splits":
+        report_splits()
     else:
         report_lines(*args.what)
     if Reader.unknown:

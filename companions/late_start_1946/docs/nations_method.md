@@ -142,6 +142,10 @@ Tito's fall in October 1949 (game C), after his AI passed Labour Suffrage, had t
 - In the same game Mongolia's AI ended single-party rule in February 1951. Choibalsan, a Vanguardist, still ruled, but the Rural Folk
   under a Communist were the whole government, and it passed Labour Suffrage. The same trigger now keeps the AI from the five voting
   laws. Labour Suffrage is the one that matters: Command Economy rules out the other four.
+- In the game to 1966 the Soviet AI had State Eugenics from August 1951, under Stalin and an all-Vanguardist government, and
+  Traditional Vassalage from February 1956, a year after it gave up its federation. Mongolia (February 1956) and Yugoslavia took State Eugenics too. The AI of a Communist country takes neither now, whoever leads it and with no end date
+  (`te_ecw_is_communist`). A country that turns Communist keeps what it has. The log line `TE_LATE_START State Eugenics or Traditional Vassalage
+  in Communist` names one that holds either.
 
 The way out stays open: a Communist at the head of the state, Beria among them, a revolution, or a player. The Red
 Army no longer opens with the Tsarist views that vanilla gives Russia's army in any campaign.

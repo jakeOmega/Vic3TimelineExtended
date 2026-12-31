@@ -1745,6 +1745,12 @@ te_aw_ai_bases_wanted = {
 	}
 	subtract = te_aw_levels_queued
 }
+# The same against the levels that stand: one left in the government's queue may never come
+# (te_aw_ai_order_base).
+te_aw_ai_bases_short = {
+	value = te_aw_ai_bases_wanted
+	add = te_aw_ai_waiting
+}
 # What its bases and wings would cost a week with one level more, built, waiting and
 # staffed, against a quarter of what it spends on its forces, or a third at war with an enemy in reach.
 te_aw_ai_cost_next = {
@@ -1763,15 +1769,20 @@ te_aw_ai_cost_new = {
 	add = 1
 	multiply = te_aw_ai_level_price
 }
-# What those cost to build (400 points a level, at the construction market's price, or 100
-# a point without one) and to give their first wings (12 weeks of te_aw_cost_week's forming).
-te_aw_ai_build_price = {
+# What a level costs to build: 400 points, at the construction market's price, or 100 a
+# point without one. The AI pays it for each (te_aw_ai_order_base).
+te_aw_ai_level_build = {
 	value = 100
 	if = {
 		limit = { has_variable = te_construction_market_price_stabilizer }
 		value = var:te_construction_market_price_stabilizer
 	}
 	multiply = construction_cost_medium
+}
+# What those cost to build and to give their first wings (12 weeks of te_aw_cost_week's
+# forming).
+te_aw_ai_build_price = {
+	value = te_aw_ai_level_build
 	add = {
 		value = 640
 		multiply = te_aw_kit
@@ -1832,14 +1843,8 @@ te_aw_ai_budget = {
 		divide = 4
 	}
 }
-# The levels it may have waiting to be built: two, or four at war with an enemy in reach.
-te_aw_ai_waiting_max = {
-	value = 2
-	if = {
-		limit = { te_aw_ai_needs_wings = yes }
-		value = 4
-	}
-}
+# Levels in the government's queue, from a save older than te_aw_ai_order_base's own building
+# or from the engine's builder.
 te_aw_ai_waiting = {
 	value = te_aw_levels_queued
 	subtract = te_aw_levels
