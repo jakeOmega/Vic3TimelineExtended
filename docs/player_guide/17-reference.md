@@ -77,7 +77,7 @@ Terms the mod introduces, or uses in its own sense.
 | Term | Meaning | Chapter |
 |---|---|---|
 | Agent network | Your 0–100 presence inside one target country. It gives operations a head start, cover from detection, and intelligence reports, and makes that country's operations against you likelier to be caught. | [Cultural hegemony and covert warfare](11-influence.md#agent-networks) |
-| Arsenal ceiling | The most warheads you choose to hold, or a Nuclear Arms Limitation treaty or the UN Prohibition Treaty holds you to. Warheads above it are taken apart, and your program builds nothing while you are at or above it. | [Nuclear weapons](14-nuclear.md#reducing-or-giving-up-an-arsenal) |
+| Arsenal ceiling | The most warheads you choose to hold, or a Nuclear Arms Limitation treaty or the UN Prohibition Treaty holds you to. Warheads above it are taken apart, and no more are built while you are at or above it. | [Nuclear weapons](14-nuclear.md#reducing-or-giving-up-an-arsenal) |
 | Bubble pressure | Speculation that builds up during a boom. It sets how likely a banking crash is and how hard it hits. | [Banking and monetary policy](04-banking.md#cycle-value-momentum-and-bubble-pressure) |
 | Case strength | A 0–100 score built from a country's record that decides which punitive UN resolutions can be tabled against it. | [The United Nations](10-united-nations.md#grounds-for-un-censure) |
 | Charter reform | One of the two amendments to the UN Charter. Each raises the ceiling on UN Authority and opens new business before the General Assembly. | [The United Nations](10-united-nations.md#un-charter-reforms) |
@@ -141,6 +141,7 @@ Terms the mod introduces, or uses in its own sense.
 | Orbital debris | One index from 0 to 100 for the whole world: debris in low orbits, which clears in a few years, plus debris in high orbits, which stays for a century. Every country that uses orbit pays for each point in setback risk, space race pace and orbital throughput. | [The space race](16-space.md#orbital-debris) |
 | Orbital Superiority | Under Full Colonies, at war, up to +10% offense and +5% defense for your units while your fleets at Earth outmatch the enemy's there, or face none. | [The space race](16-space.md#holding-earth-orbit) |
 | Peg Confidence | The market's belief, from 0 to 100, that a gold or treaty peg will hold. | [Banking and monetary policy](04-banking.md#gold-reserves-and-the-run-on-the-vault) |
+| Plutonium Works | The government building that makes the plutonium every warhead is built from and kept with, and so the main limit on an arsenal. | [Nuclear weapons](14-nuclear.md#plutonium-works-and-warheads) |
 | Policy rate | The interest rate your central bank sets under the full Banking System. | [Banking and monetary policy](04-banking.md#who-sets-the-policy-rate) |
 | Population Pressure | The state modifier that cuts migration pull once a state is crowded for its arable land. | [States and population](08-states.md#migration-crowding) |
 | Power grid | Grid Transfer Stations that share Electricity: your stations in one market area, joined across the sea by HVDC Undersea Interconnectors and across borders, into another market too, by Grid Interconnection Agreements or a power bloc's Market Unification or Internal Trade IV or V. | [Economy and construction](03-economy.md#power-grids) |

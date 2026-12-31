@@ -1,0 +1,45 @@
+﻿# Plutonium (nuclear_plutonium_effects.txt). The weekly step is je_nuclear_program's.
+
+on_monthly_pulse = {
+	on_actions = {
+		nd_pu_migrate_on_action
+	}
+}
+
+nd_pu_migrate_on_action = {
+	effect = {
+		if = {
+			limit = {
+				has_game_rule = nuclear_weapons_enabled
+				NOT = { has_global_variable = nd_pu_migrated }
+			}
+			nd_pu_migrate = yes
+		}
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = {
+		nd_pu_monthly_on_action
+	}
+}
+
+# Root = the country.
+nd_pu_monthly_on_action = {
+	trigger = {
+		OR = {
+			nd_pu_levels > 0
+			has_variable = nd_pu_run
+			AND = {
+				is_ai = yes
+				OR = {
+					nuclear_program_has_programme = yes
+					has_variable = nd_pu_ai_months
+				}
+			}
+		}
+	}
+	effect = {
+		nd_pu_monthly = yes
+	}
+}

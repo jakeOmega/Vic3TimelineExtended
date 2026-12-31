@@ -74,7 +74,7 @@ nd_taboo_ban_ceiling_binds = {
 # The programme builds nothing while dismantling, or at or above the ceiling
 # that binds us — our own, a treaty's or the UN ban's (nd_taboo_programme_held carries the
 # programme-pause flag). A ceiling binds warheads, not delivery, so it holds
-# only a Warheads focus (2026-11-20 delivery spec §4.1): nd_focus_set and
+# only a program with no project (2026-11-20 delivery spec §4.1): nd_focus_set and
 # nd_field_leg refresh the hold when the focus changes. A dismantling holds
 # every focus.
 nd_taboo_programme_should_be_held = {
