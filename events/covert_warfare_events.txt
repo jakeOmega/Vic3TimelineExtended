@@ -183,6 +183,13 @@ covert_warfare.1 = {
 		# Acknowledge — more infamy, smaller relations hit, clean break
 		custom_tooltip = covert_op_burned_tt
 		if = {
+			limit = {
+				exists = scope:detected_by_country
+				te_io_si_fellow = { C = scope:detected_by_country }
+			}
+			custom_tooltip = te_io_si_burned_tt
+		}
+		if = {
 			limit = { NOT = { covert_exposure_is_costless = yes } }
 			change_infamy = { value = covert_exposure_infamy_acknowledge }
 		}
@@ -223,6 +230,13 @@ covert_warfare.1 = {
 
 		# Deny — less infamy, more relations hit, but target hardens defenses
 		custom_tooltip = covert_op_burned_tt
+		if = {
+			limit = {
+				exists = scope:detected_by_country
+				te_io_si_fellow = { C = scope:detected_by_country }
+			}
+			custom_tooltip = te_io_si_burned_tt
+		}
 		if = {
 			limit = { NOT = { covert_exposure_is_costless = yes } }
 			change_infamy = { value = covert_exposure_infamy_deny }

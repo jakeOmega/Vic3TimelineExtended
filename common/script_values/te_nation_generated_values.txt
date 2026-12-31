@@ -669,6 +669,15 @@ te_nation_src_joint_projects_count = {
 	}
 }
 
+# Used by: the monthly pulse, for te_nation_src_shared_intelligence
+te_nation_src_shared_intelligence_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_io_mod_int }
+		add = 1
+	}
+}
+
 # Used by: the monthly pulse, for te_nation_src_inheritance
 te_nation_src_inheritance_count = {
 	value = 0
@@ -1356,7 +1365,7 @@ te_nation_src_treaty_aid_count = {
 te_nation_list_governance_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_7c506359 }
+		limit = { has_variable = te_nation_src_set_7648746b }
 		if = {
 			limit = { var:te_nation_src_governance > 0 }
 			add = te_nation_src_governance_count
@@ -1372,7 +1381,7 @@ te_nation_list_governance_count = {
 te_nation_list_society_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_7c506359 }
+		limit = { has_variable = te_nation_src_set_7648746b }
 		if = {
 			limit = { var:te_nation_src_living_standards > 0 }
 			add = te_nation_src_living_standards_count
@@ -1435,7 +1444,7 @@ te_nation_list_society_count = {
 te_nation_list_economy_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_7c506359 }
+		limit = { has_variable = te_nation_src_set_7648746b }
 		if = {
 			limit = { var:te_nation_src_construction > 0 }
 			add = te_nation_src_construction_count
@@ -1479,7 +1488,7 @@ te_nation_list_economy_count = {
 te_nation_list_science_and_space_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_7c506359 }
+		limit = { has_variable = te_nation_src_set_7648746b }
 		if = {
 			limit = { var:te_nation_src_luminaries > 0 }
 			add = te_nation_src_luminaries_count
@@ -1506,7 +1515,7 @@ te_nation_list_science_and_space_count = {
 te_nation_list_international_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_7c506359 }
+		limit = { has_variable = te_nation_src_set_7648746b }
 		if = {
 			limit = { var:te_nation_src_nuclear_order > 0 }
 			add = te_nation_src_nuclear_order_count
@@ -1534,6 +1543,10 @@ te_nation_list_international_count = {
 		if = {
 			limit = { var:te_nation_src_joint_projects > 0 }
 			add = te_nation_src_joint_projects_count
+		}
+		if = {
+			limit = { var:te_nation_src_shared_intelligence > 0 }
+			add = te_nation_src_shared_intelligence_count
 		}
 		if = {
 			limit = { var:te_nation_src_foreign > 0 }

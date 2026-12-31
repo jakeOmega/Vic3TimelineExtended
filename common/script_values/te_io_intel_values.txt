@@ -1,0 +1,155 @@
+﻿# ============================================================================
+# SHARED INTELLIGENCE: values
+# (docs/systems/mod_systems/shared_intelligence.md)
+# ============================================================================
+
+# ---- what can be tuned ------------------------------------------------------
+# What a guarded member shares, and has, of the whole.
+te_io_si_guarded = 0.5
+# How much of a network's strength counts for, or against, the other members.
+te_io_si_lent = 0.5
+# Raw points of detection against a country the members watch for, and how long they do after they caught it.
+te_io_si_alert = 4
+te_io_si_alert_days = 730
+# A hostile network this strong in a member may be found: the chance a month in percent, more by a tenth of its strength, and
+# what it loses. The page says for how long who let it in.
+te_io_si_deep = 50
+te_io_si_find_base = 5
+te_io_si_find_loss = 50
+te_io_si_leak_days = 730
+# The least an AI founder's agency has, of the best in the world.
+te_io_si_ai_share = 0.2
+
+# ---- the pool ------------------------------------------------------------------
+# How much it shares. Scope: country.
+te_io_si_level = {
+	value = 1
+	if = {
+		limit = { has_variable = te_io_si_guard }
+		value = te_io_si_guarded
+	}
+}
+# What the members bring: each one's agency as a share of the world's best (te_ta_intelligence_share), by how much it
+# shares. Scope: organization.
+te_io_si_known = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_io_m }
+		every_in_list = {
+			variable = te_io_m
+			add = {
+				value = te_ta_intelligence_share
+				multiply = te_io_si_level
+			}
+		}
+	}
+}
+# How good the pool is for a country that would come in and share everything. Scope: organization.
+te_io_power_9 = {
+	value = te_io_si_known
+	divide = {
+		value = te_io_si_known
+		add = 1
+	}
+	multiply = te_io_strength
+	multiply = 20
+	round = yes
+	divide = 20
+}
+# What the others bring for one member. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_si_others = {
+	value = 0
+	scope:te_io_o = {
+		every_in_list = {
+			variable = te_io_m
+			limit = { NOT = { this = scope:te_io_c } }
+			add = {
+				value = te_ta_intelligence_share
+				multiply = te_io_si_level
+			}
+		}
+	}
+}
+# What it has from the pool, by how much it shares itself. The same scopes.
+te_io_si_gain = {
+	value = te_io_si_others
+	divide = {
+		value = te_io_si_others
+		add = 1
+	}
+	multiply = scope:te_io_o.te_io_strength
+	multiply = te_io_si_level
+	multiply = 20
+	round = yes
+	divide = 20
+}
+te_io_mult_int = { value = var:te_io_v_int }
+# The capacity te_io_mod_int gives it, with its own multiplier: te_ta_intelligence_own takes it off, or two members would
+# raise each other every month. Scope: country.
+te_io_si_capacity = {
+	value = var:te_io_v_int
+	multiply = 12
+	multiply = {
+		value = 1
+		add = modifier:country_intelligence_capacity_mult
+	}
+}
+
+# ---- covert operations -----------------------------------------------------------
+# Raw points of detection because the target's fellow members watch for the operator (covert_operation_detection_chance).
+# var:te_io_si_wt is staged for each operation by covert_op_refresh_detection. Scope: country, the operator.
+te_io_si_watch_points = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_si_wt
+			var:te_io_si_wt > 0
+		}
+		add = te_io_si_alert
+	}
+}
+# The chance a month that the strongest hostile network is found. Scope: organization, with te_io_si_b.
+te_io_si_find_chance = {
+	value = var:te_io_si_b
+	divide = 10
+	add = te_io_si_find_base
+}
+
+# ---- the page -----------------------------------------------------------------
+te_io_is_pool = {
+	value = 0
+	if = { limit = { te_io_is_intel = yes } value = 1 }
+}
+te_io_show_9_12 = {
+	value = te_io_power_9
+	multiply = 12
+}
+te_io_show_9_20 = {
+	value = te_io_power_9
+	multiply = 20
+}
+# What we have from our pools. Scope: country.
+te_io_si_ours_12 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_v_int }
+		value = var:te_io_v_int
+		multiply = 12
+	}
+}
+te_io_si_ours_20 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_v_int }
+		value = var:te_io_v_int
+		multiply = 20
+	}
+}
+te_io_si_guard_now = {
+	value = 0
+	if = { limit = { has_variable = te_io_si_guard } value = 1 }
+}
+te_io_pk_9_now = {
+	value = 0
+	if = { limit = { has_variable = te_io_pk_9 } add = 1 }
+}

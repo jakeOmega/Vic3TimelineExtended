@@ -152,3 +152,35 @@ te_io_msg_work_over = {
 	notification_type = feed
 	color = neutral
 }
+
+# A fellow member was caught spying on another, and is out.
+te_io_msg_spy = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# A member caught an outsider's operation, and the others watch for it.
+te_io_msg_alarm = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# A hostile network was found in one of the members.
+te_io_msg_leak = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The members of a shared intelligence found our network in one of them.
+te_io_msg_leak_ours = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}

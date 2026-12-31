@@ -129,3 +129,9 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     `te_io_joint_built` OK. If nothing begins, the holder of Sinai or Panama never sits down: raise its +40 in `te_io_why_joint`.
 50. A project in progress: the members' weekly payments (budget, Cultural Hegemony) add up to what the page's paid sum grows by, and they stop the month it is finished.
 51. The host leaves after the work is finished: the rewards are gone within a month, it has the 10 infamy once and not each month, and both sides of it are back if it rejoins.
+52. Shared intelligence (2026-12-31), two members: their bonus is the same three months running. If it creeps up, `te_ta_intelligence_own` isn't
+    taking off `te_io_si_ic`, and the members are counting each other's gain.
+53. A network lent: with a fellow member's network of 80 in a target where we have none, our operation's breakdown there shows a network of 40. A
+    network of 80 in one member shows as 40 against the others.
+54. AI game past Intergovernmental Organizations: some are founded, `network_found` lines come, and `spy_expelled` is rare. A pool that founds and
+    closes over and over means the stance swings with the bonus.

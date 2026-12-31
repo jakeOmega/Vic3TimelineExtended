@@ -35,6 +35,8 @@ te_io_year_on_action = {
 		te_io_lg_year = yes
 		te_io_rc_year = yes
 		te_io_jp_scan = yes
+		# Whether an AI country's agency is worth sharing (te_io_si_ai_would).
+		te_ta_world_totals_refresh = yes
 	}
 }
 

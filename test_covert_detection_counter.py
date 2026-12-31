@@ -46,6 +46,7 @@ from test_covert_op_registry import _loc, _top_level_block
 ROOT = Path(__file__).resolve().parent
 VALUES = ROOT / "common/script_values/covert_warfare_script_values.txt"
 SOFT_POWER_VALUES = ROOT / "common/script_values/ch_soft_power_values.txt"
+INTEL_VALUES = ROOT / "common/script_values/te_io_intel_values.txt"
 EFFECTS = ROOT / "common/scripted_effects/covert_warfare_effects.txt"
 WIDGET = ROOT / "gui/journal_entry_widgets/covert_operations_widget.gui"
 
@@ -154,6 +155,8 @@ class Evaluator:
         self.defs = top_level(path)
         # Institute as Cover's term (Cultural Hegemony's Soft Power), 0 without its staging.
         self.defs.update({k: v for k, v in top_level(SOFT_POWER_VALUES).items() if k.startswith("ch_cover_detect")})
+        # The watch the target's fellow members keep (shared_intelligence.md).
+        self.defs.update({k: v for k, v in top_level(INTEL_VALUES).items() if k in ("te_io_si_watch_points", "te_io_si_alert")})
         self.overrides = dict(overrides or {})
 
     def value(self, name, c):
@@ -548,6 +551,7 @@ class StagingTests(unittest.TestCase):
                      - ev.value("ch_cover_detect_points", c)
                      + ev.value("target_counterintelligence_penalty", c)
                      + ev.value("covert_net_catch_penalty", c)
+                     + ev.value("te_io_si_watch_points", c)
                      + ev.value("covert_op_priority_detect_penalty", c)) * ev.value("covert_detection_efficiency_factor", c)
             self.assertAlmostEqual(min(50, max(0.1, terms)), ev.value("covert_operation_detection_chance", c))
 
@@ -566,7 +570,7 @@ class DisplayTests(unittest.TestCase):
         self.assertNotIn("covert_detection_efficiency_pct_display", table)
         # A container refreshed before the newest term has the older ones but not it: it shows the pending text
         # until the next refresh rather than a 0 that is not in its chance.
-        self.assertIn("HasVariable('iw_det_cover')", self.loc["je_iw_op_row_detection_tt"])
+        self.assertIn("HasVariable('iw_det_watch')", self.loc["je_iw_op_row_detection_tt"])
 
     def test_each_row_line_reads_its_own_term(self):
         """Each label of the breakdown sits on the line that prints its own variable, and on no other."""

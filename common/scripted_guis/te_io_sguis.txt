@@ -509,7 +509,7 @@ te_io_standard_sgui = {
 }
 
 # The founding page's choices. op: 1 opens the page; 11 to 14 a purpose, 16 a league, 61 to 64 its cause,
-# 17 the Red Cross, 18 a joint project, 71 to 76 its work, 21 to 25 who it is for, 31 to 35 a continent.
+# 17 the Red Cross, 18 a joint project, 71 to 76 its work, 19 shared intelligence, 21 to 25 who it is for, 31 to 35 a continent.
 te_io_pick_sgui = {
 	scope = country
 	saved_scopes = { op }
@@ -559,7 +559,7 @@ te_io_pick_sgui = {
 					}
 				}
 			}
-			# A cause, the Red Cross and a joint project stand alone: any other purpose puts them away.
+			# A cause, the Red Cross, a joint project and shared intelligence stand alone: any other purpose puts them away.
 			if = {
 				limit = {
 					scope:op > 10
@@ -568,6 +568,7 @@ te_io_pick_sgui = {
 				te_io_lg_unpick = yes
 				te_io_rc_unpick = yes
 				te_io_jp_unpick = yes
+				te_io_var_forget = { N = te_io_pk_9 }
 			}
 			if = {
 				limit = { scope:op = 11 }
@@ -596,6 +597,10 @@ te_io_pick_sgui = {
 			else_if = {
 				limit = { scope:op = 18 }
 				te_io_jp_pick = yes
+			}
+			else_if = {
+				limit = { scope:op = 19 }
+				te_io_si_pick = yes
 			}
 			else_if = {
 				limit = { scope:op = 71 }
@@ -955,6 +960,7 @@ te_io_found_sgui = {
 		te_io_btn_cause = yes
 		te_io_btn_relief = yes
 		te_io_btn_joint = yes
+		te_io_btn_intel = yes
 		custom_tooltip = {
 			text = te_io_need_may_sit
 			te_io_may_sit = yes
