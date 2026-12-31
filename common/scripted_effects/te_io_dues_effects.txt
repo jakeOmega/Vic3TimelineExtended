@@ -1,0 +1,171 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: dues and the common fund
+# (docs/systems/mod_systems/organizations.md)
+# ============================================================================
+# Rule 15 (te_io_u_15) sets the dues: 1 none, 2 0.1% of GDP a year, 3 0.25%. Rule 16
+# (te_io_u_16) says what they pay for: 1 the poorer members, 2 members under attack, 3 a stronger
+# organization, whose strength te_io_strength_raw reads. On an organization:
+#   te_io_ga, te_io_gs   its members' GDP per person, and their GDP together in thousands
+#   te_io_dp   what the members' dues come to in a month
+#   te_io_dq   the part of it that is asked, 0 to 1: a full fund asks nothing, and the poorer
+#              members can take only so much
+#   te_io_dg   how far the poorer members fall short of te_io_ga, together, in thousands
+#   te_io_dh   the part of that which is the recognized members'
+#   te_io_fu   the fund for members under attack
+# The money goes from treasury to treasury, so no sum is rounded. What dues pay for strength is
+# spent. Every effect here reads scope:te_io_o.
+
+# What the members' economies come to. Scope: organization, saved as te_io_o.
+te_io_dues_mean = {
+	set_variable = { name = te_io_gs value = te_io_gdp_sum }
+	set_variable = { name = te_io_ga value = te_io_gdp_mean }  # REVIEWED 2026-12-30 (tooltip_walk_new): the line above sets what it reads
+}
+# A month of dues. Scope: organization, saved as te_io_o.
+te_io_dues_month = {
+	# Nothing to save for any more.
+	if = {
+		limit = {
+			has_variable = te_io_fu
+			OR = {
+				var:te_io_u_15 = 1  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+				NOT = { var:te_io_u_16 = 2 }  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+			}
+		}
+		te_io_fund_return = yes
+	}
+	if = {
+		limit = { var:te_io_u_15 >= 2 }  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+		te_io_dues_reckon = yes
+		if = {
+			limit = { var:te_io_dq > 0 }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_dues_reckon has just set it
+			te_io_dues_collect = yes
+		}
+		if = {
+			limit = { var:te_io_u_16 = 2 }  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+			te_io_fund_pay = yes
+		}
+	}
+}
+# What this month's dues come to, and how much of them is asked. Also as an organization's page is
+# drawn. Scope: organization, saved as te_io_o.
+te_io_dues_reckon = {
+	set_variable = { name = te_io_dp value = te_io_dues_sum }
+	set_variable = { name = te_io_dg value = te_io_lag_sum }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_count sets it before there can be dues
+	set_variable = { name = te_io_dh value = te_io_lag_known_sum }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_count sets it before there can be dues
+	set_variable = { name = te_io_dq value = te_io_dues_asked }  # REVIEWED 2026-12-30 (tooltip_walk_new): the lines above set what it reads
+}
+te_io_dues_collect = {
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_pays_dues = yes }
+		add_treasury = {
+			value = te_io_due_now
+			multiply = -1
+		}
+	}
+	if = {
+		limit = { var:te_io_u_16 = 1 }  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				te_io_brought = no
+				te_io_aid_now > 0
+			}
+			add_treasury = te_io_aid_now
+		}
+	}
+	else_if = {
+		limit = { var:te_io_u_16 = 2 }  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+		if = {
+			limit = { NOT = { has_variable = te_io_fu } }
+			set_variable = { name = te_io_fu value = 0 }
+		}
+		change_variable = {
+			name = te_io_fu
+			add = {
+				value = var:te_io_dp  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_dues_reckon has just set it
+				multiply = var:te_io_dq  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_dues_reckon has just set it
+			}
+		}
+	}
+}
+# The fund pays each member that is being attacked, as far as it goes. Scope: organization, saved
+# as te_io_o.
+te_io_fund_pay = {
+	if = {
+		limit = { var:te_io_fu ?= { this > 0 } }
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				te_io_brought = no
+				has_variable = te_io_pa
+			}
+			save_scope_value_as = { name = te_io_paid value = te_io_relief_now }
+			add_treasury = scope:te_io_paid
+			scope:te_io_o = {
+				change_variable = { name = te_io_fu subtract = scope:te_io_paid }
+			}
+			debug_log = "TE_ORGANIZATIONS relief country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+# The fund goes back to the members, by the size of their economies. Scope: organization, saved
+# as te_io_o.
+te_io_fund_return = {
+	if = {
+		limit = {
+			var:te_io_fu ?= { this > 0 }
+			has_variable_list = te_io_m
+		}
+		set_variable = { name = te_io_gs value = te_io_gdp_sum }
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				is_country_alive = yes
+				te_io_brought = no
+			}
+			add_treasury = te_io_refund_now
+		}
+	}
+	te_io_var_forget = { N = te_io_fu }
+}
+# For the page: a year of what the player scope:te_io_pl pays and gets, te_io_dy and te_io_dz.
+# Scope: the organization shown, saved as te_io_o.
+te_io_dues_show = {
+	if = {
+		limit = {
+			te_io_is_church = no
+			var:te_io_u_15 >= 2  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+		}
+		te_io_dues_reckon = yes
+		set_variable = { name = te_io_dy value = 0 }
+		set_variable = { name = te_io_dz value = 0 }
+		if = {
+			limit = {
+				is_target_in_variable_list = { name = te_io_m target = scope:te_io_pl }
+				scope:te_io_pl = { te_io_pays_dues = yes }
+			}
+			set_variable = {
+				name = te_io_dy
+				value = {
+					value = scope:te_io_pl.te_io_due_now
+					multiply = 12
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_target_in_variable_list = { name = te_io_m target = scope:te_io_pl }
+				scope:te_io_pl = { te_io_brought = no }
+				var:te_io_u_16 = 1  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+			}
+			set_variable = {
+				name = te_io_dz
+				value = {
+					value = scope:te_io_pl.te_io_aid_now
+					multiply = 12
+				}
+			}
+		}
+	}
+}
