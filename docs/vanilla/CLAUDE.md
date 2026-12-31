@@ -19,7 +19,7 @@ A condensed "must-know" cheat sheet for vanilla Victoria 3, surfacing the **non-
 - **Slaves cannot migrate at all** under any law except `Slave Trade` (which bypasses Closed Borders for slave imports).
 - **Public Health Insurance level 5 can produce net population *decrease*** because the SoL boost pushes pops past peak-growth into the slowing band.
 - **Workforce/dependents ratio defaults 25/75**. `Women's Suffrage` and `Old Age Pension` lift portions of dependents into political alignment — that's the structural reason those laws produce outsized vote-share shifts.
-- **Job satisfaction has two consumers**: in-state workplace switching (primary) and cross-state migration desire (via `MIGRATION_DESIRE_FROM_JOB_SATISFACTION_FACTOR = -1.0`).
+- **Job satisfaction has two consumers**: in-state workplace switching (primary) and cross-state migration desire (via `MIGRATION_DESIRE_FROM_JOB_SATISFACTION_FACTOR = -1.0`). Government staff leave by the second: `../guides/hiring_and_empty_buildings.md`, the place to start for an empty building.
 - **Hiring proportionality** — buildings can't hire one profession without ≥ 90% fill on the others. Officers, Servicemen, Peasants ignore this; ownership buildings (Manor Houses, Financial Districts) ignore this.
 
 ---

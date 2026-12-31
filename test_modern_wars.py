@@ -150,8 +150,8 @@ class WarSupportTests(unittest.TestCase):
         fall = self.weeks(slowly, -0.5, 0.5, start=100, times=20)
         self.assertLessEqual(fall, 20)
         self.assertGreater(self.weeks(slowly, -0.5, 0.5, start=100) - 10, 3 * (fall - 10))
-        self.assertEqual(self.weeks(slowly, -0.5, 0.5, start=100), self.weeks(slowly, -0.5, 0.5, start=100, times=3))
-        self.assertEqual([self.odds(n) for n in (1, 3, 10, 50)], [0, 0, 1, 1])
+        self.assertEqual(self.weeks(slowly, -0.5, 0.5, start=100), self.weeks(slowly, -0.5, 0.5, start=100, times=5))
+        self.assertEqual([self.odds(n) for n in (1, 3, 5, 10, 50)], [0, 0, 0, 1, 1])
 
     def test_a_breakthrough_takes_twice_the_ground_or_more(self):
         """Over what guided weapons alone give, and only for a country that has them, renewed before it runs out."""
