@@ -641,6 +641,10 @@ nd_raze_pms_building_automotive_industry = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_automotive_industry PM = pm_robotic_assembly_lines }
 	nd_raze_pm_$MODE$ = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 	nd_raze_pm_$MODE$ = { BUILDING = building_automotive_industry PM = pm_self_optimizing_production }
+	nd_raze_pm_$MODE$ = { BUILDING = building_automotive_industry PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_automotive_industry PM = pm_contracted_services_building_automotive_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_automotive_industry PM = pm_outsourced_services_building_automotive_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_automotive_industry PM = pm_integrated_services_building_automotive_industry }
 	nd_raze_pm_$MODE$ = { BUILDING = building_automotive_industry PM = pm_no_emissions_control }
 	nd_raze_pm_$MODE$ = { BUILDING = building_automotive_industry PM = pm_basic_emissions_control }
 	nd_raze_pm_$MODE$ = { BUILDING = building_automotive_industry PM = pm_advanced_emissions_control }
@@ -710,6 +714,10 @@ nd_raze_pms_building_electrics_industry = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry PM = pm_automated_assembly_lines }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry PM = pm_cleanroom_fabs }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry PM = pm_ai_managed_fab }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry PM = pm_contracted_services_building_electrics_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry PM = pm_outsourced_services_building_electrics_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry PM = pm_integrated_services_building_electrics_industry }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry PM = pm_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry PM = pm_no_maintenance }
 }
@@ -726,6 +734,10 @@ nd_raze_pms_building_electrics_industry_appliances = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_appliances PM = pm_automated_assembly_lines }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_appliances PM = pm_cleanroom_fabs }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_appliances PM = pm_ai_managed_fab }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_appliances PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_appliances PM = pm_contracted_services_building_electrics_industry_appliances }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_appliances PM = pm_outsourced_services_building_electrics_industry_appliances }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_appliances PM = pm_integrated_services_building_electrics_industry_appliances }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_appliances PM = pm_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_appliances PM = pm_no_maintenance }
 }
@@ -740,6 +752,10 @@ nd_raze_pms_building_electrics_industry_radio = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_radio PM = pm_automated_assembly_lines }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_radio PM = pm_cleanroom_fabs }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_radio PM = pm_ai_managed_fab }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_radio PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_radio PM = pm_contracted_services_building_electrics_industry_radio }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_radio PM = pm_outsourced_services_building_electrics_industry_radio }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_radio PM = pm_integrated_services_building_electrics_industry_radio }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_radio PM = pm_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electrics_industry_radio PM = pm_no_maintenance }
 }
@@ -755,6 +771,10 @@ nd_raze_pms_building_electronic_components_and_semiconductor_industry = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_automated_assembly_lines }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_cleanroom_fabs }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_ai_managed_fab }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_contracted_services_building_electronic_components_and_semiconductor_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_outsourced_services_building_electronic_components_and_semiconductor_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_services_building_electronic_components_and_semiconductor_industry }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_no_maintenance }
 }
@@ -814,6 +834,10 @@ nd_raze_pms_building_food_industry = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_food_industry PM = pm_mass_produced_packaged_food }
 	nd_raze_pm_$MODE$ = { BUILDING = building_food_industry PM = pm_robotic_food_processing }
 	nd_raze_pm_$MODE$ = { BUILDING = building_food_industry PM = pm_robotic_food_processing_synthesis }
+	nd_raze_pm_$MODE$ = { BUILDING = building_food_industry PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_food_industry PM = pm_contracted_services_building_food_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_food_industry PM = pm_outsourced_services_building_food_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_food_industry PM = pm_integrated_services_building_food_industry }
 	nd_raze_pm_$MODE$ = { BUILDING = building_food_industry PM = pm_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_food_industry PM = pm_no_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_food_industry PM = pm_no_carbon_capture_canning }
@@ -966,6 +990,10 @@ nd_raze_pms_building_motor_industry = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
 	nd_raze_pm_$MODE$ = { BUILDING = building_motor_industry PM = pm_ai_managed_building_motor_industry }
 	nd_raze_pm_$MODE$ = { BUILDING = building_motor_industry PM = pm_ai_managed_building_motor_industry_turbine }
+	nd_raze_pm_$MODE$ = { BUILDING = building_motor_industry PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_motor_industry PM = pm_contracted_services_building_motor_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_motor_industry PM = pm_outsourced_services_building_motor_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_motor_industry PM = pm_integrated_services_building_motor_industry }
 	nd_raze_pm_$MODE$ = { BUILDING = building_motor_industry PM = pm_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_motor_industry PM = pm_no_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_motor_industry PM = pm_no_carbon_capture_base_building_motor_industry }
@@ -1191,6 +1219,10 @@ nd_raze_pms_building_robotics_industry = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_robotics_industry PM = pm_automated_assembly_lines }
 	nd_raze_pm_$MODE$ = { BUILDING = building_robotics_industry PM = pm_cleanroom_fabs }
 	nd_raze_pm_$MODE$ = { BUILDING = building_robotics_industry PM = pm_ai_managed_fab }
+	nd_raze_pm_$MODE$ = { BUILDING = building_robotics_industry PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_robotics_industry PM = pm_contracted_services_building_robotics_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_robotics_industry PM = pm_outsourced_services_building_robotics_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_robotics_industry PM = pm_integrated_services_building_robotics_industry }
 	nd_raze_pm_$MODE$ = { BUILDING = building_robotics_industry PM = pm_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_robotics_industry PM = pm_no_maintenance }
 }
@@ -1234,6 +1266,10 @@ nd_raze_pms_building_software_industry = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_software_industry PM = pm_advanced_workflow_optimization }
 	nd_raze_pm_$MODE$ = { BUILDING = building_software_industry PM = pm_fully_automated_content_creation }
 	nd_raze_pm_$MODE$ = { BUILDING = building_software_industry PM = pm_ai_mediated_mind_sharing }
+	nd_raze_pm_$MODE$ = { BUILDING = building_software_industry PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_software_industry PM = pm_contracted_services_building_software_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_software_industry PM = pm_outsourced_services_building_software_industry }
+	nd_raze_pm_$MODE$ = { BUILDING = building_software_industry PM = pm_integrated_services_building_software_industry }
 	nd_raze_pm_$MODE$ = { BUILDING = building_software_industry PM = pm_maintenance_light }
 	nd_raze_pm_$MODE$ = { BUILDING = building_software_industry PM = pm_no_maintenance }
 }
@@ -1255,6 +1291,10 @@ nd_raze_pms_building_steel_mill = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_continuous_casting }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_computerized_process_control }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_bespoke_alloys }
+	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_contracted_services_building_steel_mill }
+	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_outsourced_services_building_steel_mill }
+	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_integrated_services_building_steel_mill }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_no_emissions_control }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_basic_emissions_control }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_advanced_emissions_control }
@@ -1377,6 +1417,10 @@ nd_raze_pms_building_synthetics_plant_opium = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_synthetics_plant_opium PM = pm_advanced_process_control }
 	nd_raze_pm_$MODE$ = { BUILDING = building_synthetics_plant_opium PM = pm_distributed_control_systems }
 	nd_raze_pm_$MODE$ = { BUILDING = building_synthetics_plant_opium PM = pm_ai_managed_chemical_plant }
+	nd_raze_pm_$MODE$ = { BUILDING = building_synthetics_plant_opium PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_synthetics_plant_opium PM = pm_contracted_services_building_synthetics_plant_opium }
+	nd_raze_pm_$MODE$ = { BUILDING = building_synthetics_plant_opium PM = pm_outsourced_services_building_synthetics_plant_opium }
+	nd_raze_pm_$MODE$ = { BUILDING = building_synthetics_plant_opium PM = pm_integrated_services_building_synthetics_plant_opium }
 	nd_raze_pm_$MODE$ = { BUILDING = building_synthetics_plant_opium PM = pm_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_synthetics_plant_opium PM = pm_no_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_synthetics_plant_opium PM = pm_no_carbon_capture_synthetic_opium }
@@ -1486,6 +1530,10 @@ nd_raze_pms_building_tooling_workshop = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	nd_raze_pm_$MODE$ = { BUILDING = building_tooling_workshop PM = pm_ai_managed_building_tooling_workshop }
 	nd_raze_pm_$MODE$ = { BUILDING = building_tooling_workshop PM = pm_ai_managed_building_tooling_workshop_handling }
+	nd_raze_pm_$MODE$ = { BUILDING = building_tooling_workshop PM = pm_no_business_services }
+	nd_raze_pm_$MODE$ = { BUILDING = building_tooling_workshop PM = pm_contracted_services_building_tooling_workshop }
+	nd_raze_pm_$MODE$ = { BUILDING = building_tooling_workshop PM = pm_outsourced_services_building_tooling_workshop }
+	nd_raze_pm_$MODE$ = { BUILDING = building_tooling_workshop PM = pm_integrated_services_building_tooling_workshop }
 	nd_raze_pm_$MODE$ = { BUILDING = building_tooling_workshop PM = pm_no_facility_emission_standards }
 	nd_raze_pm_$MODE$ = { BUILDING = building_tooling_workshop PM = pm_ventilation_systems }
 	nd_raze_pm_$MODE$ = { BUILDING = building_tooling_workshop PM = pm_green_assembly }
