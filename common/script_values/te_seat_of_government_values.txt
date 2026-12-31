@@ -44,7 +44,21 @@ te_seat_nuclear_mult = {
 	subtract = 1
 }
 
-# The sets it really buys: the last order, at the building's staffing. None
+# A nuclear program's goods, in sets a week (nuclear_program_goods_sets). The
+# method's engines, tools and electricity are one set; its steel is one of the
+# deterrent's sets, which holds as much, so steel has a modifier of its own with
+# no 1 to take off (te_seat_nuclear_purchase carries it).
+te_seat_program_steel_mult = {
+	value = nuclear_program_goods_sets
+	divide = te_seat_throughput_factor
+}
+
+te_seat_program_mult = {
+	value = te_seat_program_steel_mult
+	subtract = 1
+}
+
+# The deterrent's sets it really buys: the last order, at the building's staffing. None
 # without the building, or once the variable is gone.
 te_seat_nuclear_sets_bought = {
 	value = 0

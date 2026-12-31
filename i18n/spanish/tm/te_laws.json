@@ -176,8 +176,8 @@
   "es": "Crianza comunal"
  },
  "law_communal_child_rearing_desc": {
-  "en": "The family is a relic of bourgeois individualism. To ensure absolute equality of opportunity and loyalty to the state above all, children will be raised collectively by the state in public crèches and dormitories. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
-  "es": "La familia es una reliquia del individualismo burgués. Para garantizar la igualdad absoluta de oportunidades y la lealtad al Estado por encima de todo, el Estado criará a los niños de forma colectiva en guarderías y dormitorios públicos. Sin $building_state_youth_centers$ que críen a los niños en comunidad, los padres trabajadores tienen menos hijos."
+  "en": "Children are raised in common, in public crèches and dormitories, instead of by their parents. All are housed, fed and taught alike, whatever their parents earn, and mothers are free to work. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
+  "es": "Los niños se crían en común, en guarderías y dormitorios públicos, en lugar de con sus padres. Todos reciben el mismo alojamiento, comida y enseñanza, ganen lo que ganen sus padres, y las madres pueden trabajar. Sin $building_state_youth_centers$ que críen a los niños en comunidad, los padres trabajadores tienen menos hijos."
  },
  "law_comprehensive_rights": {
   "en": "Anti-Discrimination Laws",

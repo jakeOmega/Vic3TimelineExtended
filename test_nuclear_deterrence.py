@@ -3107,7 +3107,7 @@ class TestUpkeepPrices(unittest.TestCase):
         # The Seat of Government's method buys that same set.
         method = strip_comments(read(ROOT / "common/production_methods/te_seat_of_government_pms.txt"))
         self.assertEqual({g: int(n) for g, n in re.findall(r"goods_input_(\w+)_add = (\d+)", method)},
-                         {**worth, "fine_art": 1})
+                         {**worth, "fine_art": 1, "engines": 5, "tools": 5, "electricity": 10})
         price = " ".join(block(strip_comments(read(VALUES)), "nd_upkeep_goods_price").split())
         self.assertEqual(price.count("add = nd_upkeep_electronics_up"), 2)
         self.assertTrue(price.endswith("multiply = 200 add = 1000 min = 0"), price)

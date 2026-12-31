@@ -87,7 +87,7 @@ Most countries lack Littoral Defense's technology (Naval Convoy Defense). The ga
 
 Checked for all 103 countries on December 25, 2026. These were left as the nearest legal set, on purpose:
 
-- **State-owned banks** need a command economy. Directed credit stands for the nationalized banks of France,
+- **State-owned banks** need a command economy, which the two Soviet zones get later (`cold_war_method.md`). Directed credit stands for the nationalized banks of France,
   Czechoslovakia and the Soviet zone. It costs their towns the 20% throughput that lightly regulated banks give, and so
   does the split of deposit from investment banks in the United States and Belgium.
 - **A state religion** bars public schools, so countries with both have freedom of conscience: Britain, the Nordic
