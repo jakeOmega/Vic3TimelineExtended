@@ -715,17 +715,17 @@ te_aw_ai_order_batteries = {
 				position = 0
 				check_range_bounds = no
 				# The owner's levels are set, not added.
-				set_variable = { name = te_aw_new_mb value = 1 }
+				set_variable = { name = te_mb_new_lv value = 1 }
 				if = {
 					limit = { exists = b:building_military_base }
-					change_variable = { name = te_aw_new_mb add = b:building_military_base.level }
+					change_variable = { name = te_mb_new_lv add = b:building_military_base.level }
 				}
 				extended_timeline_build_specified_building_level = {
 					SPEC_TYPE = building_military_base
-					SPEC_LEVEL = var:te_aw_new_mb
+					SPEC_LEVEL = var:te_mb_new_lv
 					SPEC_OWNER = owner
 				}
-				remove_variable = te_aw_new_mb
+				remove_variable = te_mb_new_lv
 			}
 			add_treasury = {
 				value = te_aw_ai_battery_build
