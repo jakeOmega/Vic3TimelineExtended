@@ -2,7 +2,7 @@
 # What a party stands for and who agrees with it: docs/systems/mod_systems/party_views.md.
 
 # Country scope. Every group's view of every party, and the issue of the day once the last one has had its year. Monthly, and as a
-# campaign opens (te_party_views_on_actions.txt). The join weights read what it leaves behind, so they cost next to nothing.
+# game starts (te_party_views_on_actions.txt). The join weights read what it leaves behind, so they cost next to nothing.
 te_party_views_refresh = {
 	if = {
 		limit = { country_has_voting_franchise = yes }
@@ -632,4 +632,200 @@ te_party_views_group = {
 		limit = { var:te_party_day ?= 0 }
 		remove_variable = te_party_day
 	}
+	if = {
+		limit = {
+			scope:te_party_views_country = { has_variable = te_party_split_open }
+			exists = party
+			exists = leader
+			ig_clout >= te_party_split_least_clout
+		}
+		te_party_split_group = yes
+	}
+}
+
+# Interest group scope, at the end of te_party_views_group (its te_pv_ views still stand), once a campaign. Where the leader keeps
+# the group from the party its members like best, they lend that party momentum. The members' view of an issue is the group's less
+# its leader's, or the leader's where they have none of their own. Sizes: te_party_views_weights.txt.
+te_party_split_group = {
+	set_local_variable = { name = te_pf_agrarian value = te_party_fit_agrarian_value }
+	set_local_variable = { name = te_pf_anarchist value = te_party_fit_anarchist_value }
+	set_local_variable = { name = te_pf_communist value = te_party_fit_communist_value }
+	set_local_variable = { name = te_pf_conservative value = te_party_fit_conservative_value }
+	set_local_variable = { name = te_pf_fascist value = te_party_fit_fascist_value }
+	set_local_variable = { name = te_pf_free_trade value = te_party_fit_free_trade_value }
+	set_local_variable = { name = te_pf_green value = te_party_fit_green_value }
+	set_local_variable = { name = te_pf_liberal value = te_party_fit_liberal_value }
+	set_local_variable = { name = te_pf_military value = te_party_fit_military_value }
+	set_local_variable = { name = te_pf_populist value = te_party_fit_populist_value }
+	set_local_variable = { name = te_pf_radical value = te_party_fit_radical_value }
+	set_local_variable = { name = te_pf_religious value = te_party_fit_religious_value }
+	set_local_variable = { name = te_pf_socialist value = te_party_fit_socialist_value }
+	set_local_variable = { name = te_pf_technocratic value = te_party_fit_technocratic_value }
+	set_local_variable = { name = te_pv_suffrage value = te_party_on_suffrage }
+	set_local_variable = { name = te_pv_crown value = te_party_on_crown }
+	set_local_variable = { name = te_pv_church value = te_party_on_church }
+	set_local_variable = { name = te_pv_markets value = te_party_on_markets }
+	set_local_variable = { name = te_pv_labor value = te_party_on_labor }
+	set_local_variable = { name = te_pv_welfare value = te_party_on_welfare }
+	set_local_variable = { name = te_pv_trade value = te_party_on_trade }
+	set_local_variable = { name = te_pv_land value = te_party_on_land }
+	set_local_variable = { name = te_pv_liberties value = te_party_on_liberties }
+	set_local_variable = { name = te_pv_women value = te_party_on_women }
+	set_local_variable = { name = te_pv_minorities value = te_party_on_minorities }
+	set_local_variable = { name = te_pv_migration value = te_party_on_migration }
+	set_local_variable = { name = te_pv_environment value = te_party_on_environment }
+	set_local_variable = { name = te_pv_army value = te_party_on_army }
+	set_local_variable = { name = te_pv_machines value = te_party_on_machines }
+	leader = {
+		change_local_variable = { name = te_pv_suffrage add = { value = te_party_on_suffrage multiply = -1 } }
+		change_local_variable = { name = te_pv_crown add = { value = te_party_on_crown multiply = -1 } }
+		change_local_variable = { name = te_pv_church add = { value = te_party_on_church multiply = -1 } }
+		change_local_variable = { name = te_pv_markets add = { value = te_party_on_markets multiply = -1 } }
+		change_local_variable = { name = te_pv_labor add = { value = te_party_on_labor multiply = -1 } }
+		change_local_variable = { name = te_pv_welfare add = { value = te_party_on_welfare multiply = -1 } }
+		change_local_variable = { name = te_pv_trade add = { value = te_party_on_trade multiply = -1 } }
+		change_local_variable = { name = te_pv_land add = { value = te_party_on_land multiply = -1 } }
+		change_local_variable = { name = te_pv_liberties add = { value = te_party_on_liberties multiply = -1 } }
+		change_local_variable = { name = te_pv_women add = { value = te_party_on_women multiply = -1 } }
+		change_local_variable = { name = te_pv_minorities add = { value = te_party_on_minorities multiply = -1 } }
+		change_local_variable = { name = te_pv_migration add = { value = te_party_on_migration multiply = -1 } }
+		change_local_variable = { name = te_pv_environment add = { value = te_party_on_environment multiply = -1 } }
+		change_local_variable = { name = te_pv_army add = { value = te_party_on_army multiply = -1 } }
+		change_local_variable = { name = te_pv_machines add = { value = te_party_on_machines multiply = -1 } }
+	}
+	if = {
+		limit = { local_var:te_pv_suffrage = 0 }
+		set_local_variable = { name = te_pv_suffrage value = te_party_on_suffrage }
+	}
+	change_local_variable = { name = te_pv_suffrage multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_crown = 0 }
+		set_local_variable = { name = te_pv_crown value = te_party_on_crown }
+	}
+	change_local_variable = { name = te_pv_crown multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_church = 0 }
+		set_local_variable = { name = te_pv_church value = te_party_on_church }
+	}
+	change_local_variable = { name = te_pv_church multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_markets = 0 }
+		set_local_variable = { name = te_pv_markets value = te_party_on_markets }
+	}
+	change_local_variable = { name = te_pv_markets multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_labor = 0 }
+		set_local_variable = { name = te_pv_labor value = te_party_on_labor }
+	}
+	change_local_variable = { name = te_pv_labor multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_welfare = 0 }
+		set_local_variable = { name = te_pv_welfare value = te_party_on_welfare }
+	}
+	change_local_variable = { name = te_pv_welfare multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_trade = 0 }
+		set_local_variable = { name = te_pv_trade value = te_party_on_trade }
+	}
+	change_local_variable = { name = te_pv_trade multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_land = 0 }
+		set_local_variable = { name = te_pv_land value = te_party_on_land }
+	}
+	change_local_variable = { name = te_pv_land multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_liberties = 0 }
+		set_local_variable = { name = te_pv_liberties value = te_party_on_liberties }
+	}
+	change_local_variable = { name = te_pv_liberties multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_women = 0 }
+		set_local_variable = { name = te_pv_women value = te_party_on_women }
+	}
+	change_local_variable = { name = te_pv_women multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_minorities = 0 }
+		set_local_variable = { name = te_pv_minorities value = te_party_on_minorities }
+	}
+	change_local_variable = { name = te_pv_minorities multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_migration = 0 }
+		set_local_variable = { name = te_pv_migration value = te_party_on_migration }
+	}
+	change_local_variable = { name = te_pv_migration multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_environment = 0 }
+		set_local_variable = { name = te_pv_environment value = te_party_on_environment }
+	}
+	change_local_variable = { name = te_pv_environment multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_army = 0 }
+		set_local_variable = { name = te_pv_army value = te_party_on_army }
+	}
+	change_local_variable = { name = te_pv_army multiply = te_party_split_members_weight }
+	if = {
+		limit = { local_var:te_pv_machines = 0 }
+		set_local_variable = { name = te_pv_machines value = te_party_on_machines }
+	}
+	change_local_variable = { name = te_pv_machines multiply = te_party_split_members_weight }
+	set_local_variable = { name = te_pm_agrarian value = te_party_fit_agrarian_value }
+	set_local_variable = { name = te_pm_anarchist value = te_party_fit_anarchist_value }
+	set_local_variable = { name = te_pm_communist value = te_party_fit_communist_value }
+	set_local_variable = { name = te_pm_conservative value = te_party_fit_conservative_value }
+	set_local_variable = { name = te_pm_fascist value = te_party_fit_fascist_value }
+	set_local_variable = { name = te_pm_free_trade value = te_party_fit_free_trade_value }
+	set_local_variable = { name = te_pm_green value = te_party_fit_green_value }
+	set_local_variable = { name = te_pm_liberal value = te_party_fit_liberal_value }
+	set_local_variable = { name = te_pm_military value = te_party_fit_military_value }
+	set_local_variable = { name = te_pm_populist value = te_party_fit_populist_value }
+	set_local_variable = { name = te_pm_radical value = te_party_fit_radical_value }
+	set_local_variable = { name = te_pm_religious value = te_party_fit_religious_value }
+	set_local_variable = { name = te_pm_socialist value = te_party_fit_socialist_value }
+	set_local_variable = { name = te_pm_technocratic value = te_party_fit_technocratic_value }
+	party = {
+		set_local_variable = { name = te_ps_own_full value = te_party_split_full }
+		set_local_variable = { name = te_ps_own value = te_party_split_members }
+	}
+	scope:te_party_views_country = {
+		ordered_active_party = {
+			limit = {
+				te_party_split_gain > 0
+				te_party_split_full <= local_var:te_ps_own_full
+			}
+			order_by = te_party_split_gain
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_split_party
+			set_local_variable = { name = te_ps_gain value = te_party_split_gain }
+		}
+	}
+	if = {
+		limit = { exists = scope:te_split_party }
+		set_local_variable = { name = te_ps_push value = te_party_split_momentum }
+		if = {
+			limit = { local_var:te_ps_push >= te_party_split_least_momentum }
+			save_scope_as = te_split_group
+			leader = { save_scope_as = te_split_leader }
+			if = {
+				limit = { NOT = { has_global_variable = te_party_split_checked } }
+				set_global_variable = { name = te_party_chk_push value = local_var:te_ps_push }
+				scope:te_split_party = { set_global_variable = { name = te_party_chk_before value = te_pa_party_momentum } }
+			}
+			scope:te_split_party = { add_momentum = te_party_split_push }
+			if = {
+				limit = { NOT = { has_global_variable = te_party_split_checked } }
+				set_global_variable = te_party_split_checked
+				scope:te_split_party = { set_global_variable = { name = te_party_chk_after value = te_pa_party_momentum } }
+				if = {
+					limit = { te_party_chk_after_g > te_party_chk_before_g }
+					debug_log = "TE_SELF_CHECK OK party_split_vote (a split group lent push=[SCOPE.ScriptValue('te_party_chk_push_g')|3] momentum=[SCOPE.ScriptValue('te_party_chk_before_g')|3]>[SCOPE.ScriptValue('te_party_chk_after_g')|3])"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN party_split_vote (a split group lent push=[SCOPE.ScriptValue('te_party_chk_push_g')|3] but momentum=[SCOPE.ScriptValue('te_party_chk_before_g')|3]>[SCOPE.ScriptValue('te_party_chk_after_g')|3], see docs/testing/party-views-playtest.md)"
+				}
+			}
+			scope:te_party_views_country = { post_notification = te_party_split_notice }
+		}
+	}
+	clear_saved_scope = te_split_party
 }

@@ -1,0 +1,121 @@
+﻿# Business services (te_business_services_pms.txt): one group for each industry that can buy them.
+
+pmg_business_services_building_food_industry = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_food_industry
+		pm_outsourced_services_building_food_industry
+		pm_integrated_services_building_food_industry
+	}
+}
+
+pmg_business_services_building_automotive_industry = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_automotive_industry
+		pm_outsourced_services_building_automotive_industry
+		pm_integrated_services_building_automotive_industry
+	}
+}
+
+pmg_business_services_building_electrics_industry = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_electrics_industry
+		pm_outsourced_services_building_electrics_industry
+		pm_integrated_services_building_electrics_industry
+	}
+}
+
+pmg_business_services_building_electrics_industry_radio = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_electrics_industry_radio
+		pm_outsourced_services_building_electrics_industry_radio
+		pm_integrated_services_building_electrics_industry_radio
+	}
+}
+
+pmg_business_services_building_electrics_industry_appliances = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_electrics_industry_appliances
+		pm_outsourced_services_building_electrics_industry_appliances
+		pm_integrated_services_building_electrics_industry_appliances
+	}
+}
+
+pmg_business_services_building_synthetics_plant_opium = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_synthetics_plant_opium
+		pm_outsourced_services_building_synthetics_plant_opium
+		pm_integrated_services_building_synthetics_plant_opium
+	}
+}
+
+pmg_business_services_building_software_industry = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_software_industry
+		pm_outsourced_services_building_software_industry
+		pm_integrated_services_building_software_industry
+	}
+}
+
+pmg_business_services_building_electronic_components_and_semiconductor_industry = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_electronic_components_and_semiconductor_industry
+		pm_outsourced_services_building_electronic_components_and_semiconductor_industry
+		pm_integrated_services_building_electronic_components_and_semiconductor_industry
+	}
+}
+
+pmg_business_services_building_robotics_industry = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_robotics_industry
+		pm_outsourced_services_building_robotics_industry
+		pm_integrated_services_building_robotics_industry
+	}
+}
+
+pmg_business_services_building_tooling_workshop = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_tooling_workshop
+		pm_outsourced_services_building_tooling_workshop
+		pm_integrated_services_building_tooling_workshop
+	}
+}
+
+pmg_business_services_building_motor_industry = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_motor_industry
+		pm_outsourced_services_building_motor_industry
+		pm_integrated_services_building_motor_industry
+	}
+}
+
+pmg_business_services_building_steel_mill = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_no_business_services
+		pm_contracted_services_building_steel_mill
+		pm_outsourced_services_building_steel_mill
+		pm_integrated_services_building_steel_mill
+	}
+}

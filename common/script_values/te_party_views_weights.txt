@@ -31,3 +31,24 @@ te_party_views_reach = {
 		multiply = 0.5
 	}
 }
+
+# The split vote (te_party_split_group), once an election campaign: a group of at least this clout, and the momentum its
+# members lend the party they like better. Vanilla's election events give 0.1 (small) to 0.3 (large).
+te_party_split_least_clout = 0.1
+te_party_split_least_momentum = 0.02
+te_party_split_most_momentum = 0.2
+
+# The members' own views count as much as the group's and the leader's together do in a fit.
+te_party_split_members_weight = {
+	value = te_party_views_leader_weight
+	add = te_party_views_group_weight
+}
+
+# Interest group scope. Points of fit between the two parties x clout: 10 points and 20% clout make 0.1.
+te_party_split_momentum = {
+	value = local_var:te_ps_gain
+	multiply = ig_clout
+	multiply = 0.05
+	max = te_party_split_most_momentum
+}
+te_party_split_push = { value = local_var:te_ps_push }

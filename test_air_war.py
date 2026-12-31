@@ -87,9 +87,9 @@ class TeardownTests(unittest.TestCase):
         cleared = set(re.findall(r"remove_variable = (te_aw_\w+)", end))
         lists = _per_mission(re.findall(r"add_to_variable_list = \{ name = (te_aw_\w+)", EFFECTS))
         self.assertEqual(lists, set(re.findall(r"clear_variable_list = (te_aw_\w+)", end)))
-        # Kept past the last base it closed: it runs out by itself, and holds back the next order.
+        # The timed two run out by themselves, and hold back the next order; the _lv two are a state's, gone at once.
         on_states = STATE_VARS | {f"{var}_{k}" for var in MISSION_STATE_VARS for k in MISSIONS}
-        self.assertEqual(used - on_states - {"te_aw_closed", "te_aw_left_lv"}, cleared - OLD_VARS)
+        self.assertEqual(used - on_states - {"te_aw_closed", "te_aw_left_lv", "te_aw_new_lv", "te_aw_ai_built_lately"}, cleared - OLD_VARS)
 
     def test_a_state_drops_its_damage_with_the_rule(self):
         body = _block(EFFECTS, "te_aw_state_month")
@@ -153,8 +153,20 @@ class AirBaseTests(unittest.TestCase):
         # Outside te_aw_runs, which asks for a base or an enemy that bombs.
         self.assertLess(pulse.index("te_aw_ai_order_bases"), pulse.index("te_aw_runs"))
         order = _block(EFFECTS, "te_aw_ai_order_base")
-        self.assertIn("te_aw_may_build_base = yes", order)
-        self.assertIn("start_building_construction = building_air_base", order)
+        for gate in ("te_aw_ai_can_afford_base = yes", "te_aw_ai_cost_next <= te_aw_ai_budget",
+                     "te_aw_ai_bases_short >= 1"):
+            self.assertIn(gate, order)
+
+    def test_an_ai_base_skips_the_queue_and_is_paid_for(self):
+        """Half the countries that ordered one through the queue never got it (test game, 2026-12-31)."""
+        order = _block(EFFECTS, "te_aw_ai_order_base")
+        self.assertNotIn("start_building_construction", order)
+        self.assertIn("SPEC_LEVEL = var:te_aw_new_lv", order)
+        self.assertRegex(order, r"add_treasury = \{\s*value = te_aw_ai_level_build\s*multiply = -1")
+        self.assertIn("multiply = construction_cost_medium", _block(VALUES, "te_aw_ai_level_build"))
+        # One a month at most, every second month in peace.
+        self.assertEqual(_block(EFFECTS, "te_aw_ai_order_bases").count("te_aw_ai_order_base = yes"), 1)
+        self.assertIn("name = te_aw_ai_built_lately value = 1 days = 45", order)
 
     def test_a_broke_ai_country_closes_bases(self):
         """Gradually, and far past the debt at which it stops ordering (owner, 2026-12-29)."""
@@ -711,11 +723,15 @@ class PanelTests(unittest.TestCase):
                 ("te_aw_row_output", "te_aw_industry_damage_modifier", "building_group_bg_manufacturing_throughput_add", 100),
                 ("te_aw_row_infra", "te_aw_rail_damage_modifier", "state_infrastructure_mult", 100),
                 ("te_aw_row_railway", "te_aw_rail_damage_modifier", "building_railway_throughput_add", 100),
+                ("te_aw_row_power", "te_aw_rail_damage_modifier", "building_group_bg_power_throughput_add", 100),
                 ("te_aw_row_taxes", "te_aw_city_damage_modifier", "state_tax_collection_mult", 100),
                 ("te_aw_row_sol", "te_aw_city_damage_modifier", "state_standard_of_living_add", 1)):
             with self.subTest(row=row):
                 shown = float(re.search(r"multiply = ([\d.]+)", _block(VALUES, row))[1])
                 self.assertAlmostEqual(shown, -_modifier(modifier)[line] * unit)
+        lines = float(re.search(r"multiply = ([\d.]+)", _block(VALUES, "te_aw_row_lines"))[1])
+        cut = re.search(r"^te_grid_bomb_cut = ([\d.]+)", _read("common/script_values/power_grid_values.txt"), re.M)
+        self.assertAlmostEqual(lines, float(cut[1]) * 100)
         self.assertIn("100%", _text("te_aw_order_industry_does"))
         self.assertIn("80%", _text("te_aw_order_rail_does"))
         self.assertIn("25%", _text("te_aw_order_cities_does"))

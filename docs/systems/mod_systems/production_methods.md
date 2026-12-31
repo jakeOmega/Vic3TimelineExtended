@@ -190,6 +190,33 @@ A Distilleries or Luxury Production figure is what the method adds to the buildi
 
 - **Not verified in game:** `docs/testing/consumer-industry-methods-playtest.md`.
 
+### Business services (2026-12-31)
+
+**What:** twelve industries can buy services from the town centers of their state: Food, Automotive, Telephone, Radio, Consumer Appliance, Pharmaceutical, Software, Semiconductor, Robotics, Tooling, Motor and Steel. Each has a group (`pmg_business_services_<building>`, `te_business_services_pmgs.txt`) that opens on **In-House Services** and goes on to **Contracted Services** (Modern Management Techniques, era 6), **Outsourced Services** (Supply Chain Management, era 9) and **Integrated Services** (Artificial Intelligence, era 12). A contract buys services and makes a little more of the main good, with no staff of its own: the jobs are in the town centers.
+
+**Why:** town centers come with urbanization, whatever anyone buys, and only people bought services in any number. The 2026 start's town centers opened with services at half their base price or less, laid people off and sent them back to subsistence farms. The owner liked fixing it for the economy's sake and suggested services as an input to some production chains. In the owner's 1867 to 2045 game the same fall came in 1986 (about £5) and 2011 (about £7).
+
+**Why a choice and not a line in the main methods:** in that game China's services sold near twice their base price from 1976 to 2045, and a local good cannot be brought in. A fixed input would have charged its factories double for something already short, and past four times more bought than made it cuts their output. A contract is worth £40 to £50 a unit of services at base prices, so it pays while services cost less than about one and a half times their base price of £30, and an owner choosing by profit drops it above that. It holds a floor under the price of services and leaves scarce ones to people.
+
+**Sizes:** at base prices a contract adds 4% to 13% to what the best main method of its time earns. `test_business_services.py` holds both rules, the era 6 floor and the empty default.
+
+**What it would move**, from `scripts/analysis/business_services_model.py` (arithmetic on national averages, everyone on the best contract open; the game sets the price state by state and lands between the last two columns):
+
+| Game date | Services sold at | Industry would buy, of what towns make | Price if towns make no more | Or town jobs if they hire |
+|---|---|---|---|---|
+| Any country, 1836 to 1917 | £28 to £52 | 0% (nothing is open) | the same | the same |
+| France, 1976 | £56 | 0% (too dear; 27% if cheap) | the same | the same |
+| France, 1986 | £5 | 30% | £23 | +22m |
+| France, 2011 | £7 | 18% | £19 | +9m |
+| France, 2023 | £33 | 32% | £36 | +13m |
+| France, December 2045 | £37 | 31% | £41 | +19m |
+| China, 1976 to 2045 | £47 to £60 | 0% (too dear) | the same | the same |
+
+Vanilla has no such buyer at any date. An owner who waits for a clear gain before switching (the AI wants about a tenth, `zz_te_ai_defines.txt`) takes a contract at about £20 to £25 rather than at base price, so the figures for 2023 and 2045 are the most it could be.
+
+- **The 2026 start** has far fewer services per town center (Market Stalls), so there industry could buy about as much as towns make, in nearly every American, German, British and Chinese state. The price would meet the break-even first. Its building files name no method of these groups, so it opens on In-House Services.
+- **Not verified in game:** `docs/testing/consumer-industry-methods-playtest.md` § "Does the AI buy services?".
+
 ### Liquor from farms and distilleries (owner, 2026-12-24)
 
 The owner found the Food Industry's distilleries rarely worth running late in the game. A 2043 save (written before Industrial Fermentation and its successors existed) showed why: rye farms made 92% of the world's liquor and Food Industries 2%, with distilling switched off on 9,237 of 9,468 Food Industry levels. Modern Potatoes (45 liquor a level) and Designed Potatoes (90) made it with no staff or inputs of their own, times the farms' throughput (3.9 on those levels), and gave up only 60 grain. So a farm gained by making liquor down to about 1.33 times the price of grain on Modern Potatoes and 0.67 times on Designed Potatoes, while a distillery's goods alone cost 19 to 23 a unit at base prices, before its 900 staff a level are paid. Liquor's price, fitted from building sales, was about 5 to 6 (base 30) in the two markets with the most rye farms.

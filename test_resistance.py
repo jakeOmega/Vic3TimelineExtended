@@ -152,7 +152,7 @@ class StateTests(unittest.TestCase):
     def test_every_term_is_averaged_and_shown(self):
         """The bars' lines are the states' terms, averaged, and three more; the row's hover lists them too."""
         terms = _terms()
-        self.assertEqual(len(terms), 12)
+        self.assertEqual(len(terms), 13)
         averaged = set(re.findall(r"te_ins_add_average = \{ TERM = (\w+) \}", _block(EFFECTS, "te_ins_count_averages")))
         self.assertLessEqual(terms | {"held_up", "step", "target"} | {f"if_{p}" for p in POSTURES}, averaged)
         for where in ("te_ins_reset_averages", "te_ins_sum_up", "te_ins_end"):
@@ -265,6 +265,34 @@ class AfterwardsTests(unittest.TestCase):
 
     def test_thresholds_are_in_order(self):
         self.assertLess(_value("te_ins_bitter_from"), _value("te_ins_rises_from"))
+
+
+class CultureTests(unittest.TestCase):
+    """The occupier's culture (te_ins_st_culture): its figures, as the text gives them."""
+
+    def test_the_text_s_figures(self):
+        text = _text("concept_te_resistance_desc")
+        self.assertIn(f"takes off up to {_value('te_ins_culture_most'):.0f}:", text)
+        self.assertIn(f"and {_value('te_ins_culture_institute'):.0f} more", text)
+
+    def test_with_kin_no_more_than_kin_alone(self):
+        self.assertIn("multiply = -40", _block(VALUES, "te_ins_st_kin"))
+        self.assertIn("add = 40", _block(VALUES, "te_ins_st_culture_room"))
+        self.assertIn("max = te_ins_st_culture_room", _block(VALUES, "te_ins_st_culture_points"))
+
+    def test_the_reach_is_the_occupier_s(self):
+        month = _block(EFFECTS, "te_ins_state_occupied")
+        self.assertLess(month.index("scope:te_ins_e = { save_scope_as = ch_reach_src }"),
+                        month.index("te_ins_st_culture_now"))
+        self.assertIn("te_cultural_hegemony_on = yes", _block(VALUES, "te_ins_st_culture_now"))
+
+    def test_an_institute_is_remembered_through_the_war(self):
+        """War closes the pact, so the owner's month keeps the host on a list while they fight."""
+        soft = _read("common/scripted_effects/ch_soft_power_effects.txt")
+        self.assertIn("ch_institute_note_war_hosts = yes", _block(soft, "ch_soft_power_monthly"))
+        note = _block(soft, "ch_institute_note_war_hosts")
+        self.assertIn("has_war_with = scope:ch_institute_owner", note)
+        self.assertIn("name = ch_institute_war_hosts ", _block(TRIGGERS, "te_ins_had_institute"))
 
 
 class BalanceTests(unittest.TestCase):

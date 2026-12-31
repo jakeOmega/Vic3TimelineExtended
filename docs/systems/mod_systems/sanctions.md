@@ -16,9 +16,11 @@ An embargo in the base game is a mood. The AI ends it once relations aren't host
 | `te_sx_c2` | Its nuclear program runs (`nuclear_program_is_proliferating`) | A freeze or a disarmament, at once, or a year without funding |
 | `te_sx_c3` | It owes a claimant for property it seized ([Nationalization](nationalization.md)). For the claimant alone | The claim is settled or lapses |
 | `te_sx_c4` | Its infamy reached Pariah | Infamy falls below Infamous |
+| `te_sx_c5` | It opened a war of aggression (`te_sx_play_aggression`) on `te_sx_av` | Two years after the war with that country ends (`te_sx_war_days`) |
 
 - **Land goes by claims.** Conquering an incorporated state gives its old owner a claim, so nothing is written on states, which vanish when they merge. Taking back one's own (`return_state`) is no cause. Script can't read which goal was enforced, only what the play was about, so a humiliation in a conqueror's war counts where the loser also claims something the winner holds.
 - **Only recognized countries' land counts**, as with the dues of the organizations: a colonial war in 1850 brought nobody sanctions.
+- **Aggression is opening a play that becomes a war on a recognized country** (`te_sx_war_opened`), whatever is taken. Only the play's initiator counts: never who is attacked, nor who joins either side, since script can't tell an ally's promise from greed. Not aggression: a civil war or a subject's war on its overlord; what the organizations don't count as an attack (`te_io_play_no_attack`: unification, a UN mandate, a nationalization's decree); liberation, independence, more autonomy, leaving a bloc, containing a threat; a war on a country that is waging one itself (`te_sx_aw`); and taking one's land back from who took it by war (`te_sx_from`). A claim alone excuses nothing. One victim is kept, the last.
 - **A new cause** is one more variable in `te_sx_causes`, `te_sx_any_cause`, `te_sx_cause_for`, `te_sx_ai_cares` and `te_sx_cause_t`, with its text.
 
 ## What Makes an Embargo Sanctions
@@ -34,7 +36,7 @@ Any embargo does, however it was laid: the diplomatic action, an organization's 
 
 ## The AI
 
-Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with. Never on a friend, and only with half an embargo's influence to spare. An AI deep in influence deficit still drops pacts by a rule script can't reach; the log says so (`TE_SANCTIONS lost`), and it may lay them again a year later.
+Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with; a war of aggression on itself, an ally or a friend. Never on a friend, and only with half an embargo's influence to spare. An AI deep in influence deficit still drops pacts by a rule script can't reach; the log says so (`TE_SANCTIONS lost`), and it may lay them again a year later.
 
 ## Organizations
 
@@ -55,6 +57,7 @@ Who sanctions whom on day one is a starting fact. In a start's history, after it
 
 ```
 c:AAA = { te_sx_took_from = { WHOM = c:BBB } }		# AAA holds land it took from BBB, which claims it
+c:FFF = { te_sx_attacked = { WHOM = c:GGG } }		# FFF opened the war on GGG; after the war is made
 c:CCC = { te_sx_lay = { ON = c:AAA } }			# CCC sanctions AAA: makes the embargo if there is none
 c:DDD = {						# DDD's sanctions stand in law, cause or no cause
 	te_sx_lay = { ON = c:EEE }
@@ -64,7 +67,9 @@ c:DDD = {						# DDD's sanctions stand in law, cause or no cause
 }
 ```
 
-- **Land** needs the call above and the claim. The others are read from the game itself: a nuclear program needs its funding (`nuclear_weapons_program_funding` 1 or more and a progress variable), seized property its claim (`te_nz_claimant`), a pariah its infamy.
+- **Land** needs the call above and the claim.
+- **A war of aggression** needs its call where the war is under way on day one, after the war is made: the cause then lasts as long as the war and two years. For a war already over it lasts two years from the start. A play that becomes a war later is read by itself.
+- **The others** are read from the game itself: a nuclear program needs its funding (`nuclear_weapons_program_funding` 1 or more and a progress variable), seized property its claim (`te_nz_claimant`), a pariah its infamy.
 - **`te_sx_lay` doesn't ask for a cause**, so a missing one shows two months on, when the AI lifts it: `TE_SANCTIONS cause_gone` in debug.log names the pair.
 - **Every sanction needs a cause of the table, or the Act.** An old quarrel with none (Cuba's) is what the Act is for.
 - **The event** to a target comes in the first days for a player. To leave it out, set `te_sx_told` on the target with `days = 365` first.
@@ -72,8 +77,8 @@ c:DDD = {						# DDD's sanctions stand in law, cause or no cause
 
 ## Civil Wars
 
-A revolution's winner inherits no lists, so `te_sx_repair_after_civil_war` writes the land the nation took, and the land taken from it, on the winner. Its embargoes are found again by the monthly pass. The Act goes with the trade law if the winner's lacks it.
+A revolution's winner inherits no lists, so `te_sx_repair_after_civil_war` writes the land the nation took, and the land taken from it, on the winner, and makes the winner whom the nation's attacker attacked. The nation's own attack is in variables, which are inherited. Its embargoes are found again by the monthly pass. The Act goes with the trade law if the winner's lacks it.
 
 ## Reading the Log
 
-`TE_SANCTIONS laid | cause_gone | lost | land_taken` with the countries and the date. Play-test: `docs/testing/organizations-playtest.md`, items 60 to 63.
+`TE_SANCTIONS laid | cause_gone | lost | land_taken | attacked` with the countries and the date. Play-test: `docs/testing/organizations-playtest.md`, items 60 to 63 and 66.

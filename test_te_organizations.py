@@ -128,7 +128,8 @@ class SwitchTest(unittest.TestCase):
                           ("te_journal_map_picks_generated.txt", "te_io_on"),
                           ("te_journal_map_sguis.txt", "te_io_on"),
                           ("te_journal_map_values.txt", "te_io_on"),
-                          ("te_system_alerts.txt", "te_io_on")})
+                          ("te_system_alerts.txt", "te_io_on"),
+                          ("te_sanctions_triggers.txt", "te_io_play_no_attack")})  # which plays are no attack, one list for both
 
 
 class ModifierTest(unittest.TestCase):

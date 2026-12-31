@@ -3,7 +3,7 @@
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
 A country forms air wings at its Air Bases out of aeroplanes, fuel, ammunition and people. They bomb an enemy's industry,
-railways or cities, or intercept its bombers. Aircraft in armies are close air support and take no part. Behind the
+infrastructure or cities, or intercept its bombers. Aircraft in armies are close air support and take no part. Behind the
 `te_air_war_rule` game rule, on by default (owner, 2026-12-29); every reader goes through `te_air_war_on`.
 Redesigned 2026-12-28 with the owner, who commented on the design before it was built.
 
@@ -105,9 +105,9 @@ Bases get the technology bonus at the same pace.
 
 ## Doctrine and Roles
 
-Missions (owner, 2026-12-29): `te_aw_share_1`, `_2` and `_3` are the percentages of the wings on Industry, Railways and
+Missions (owner, 2026-12-29): `te_aw_share_1`, `_2` and `_3` are the percentages of the wings on Industry, Infrastructure and
 Cities, moved in steps of 5, and the rest are Home Defense. A new country starts at 25, 10 and 0. The split stands in peace too,
-so a war's raids start with its first month. Cities go back to 0 after each war, so they are ordered anew. A law that
+so a war's raids start with its first month. (Infrastructure was Railways until 2026-12-30, and script still calls it `rail`.) Cities go back to 0 after each war, so they are ordered anew. A law that
 forbids them turns their share over to Industry. `te_aw_set_split` sets all three at once, `te_aw_move_share` one.
 A save from before missions keeps its one order with its whole share.
 
@@ -163,23 +163,24 @@ as old as the month.
 
 The share that gets through is wings sent ÷ (wings sent + defense), with the wings of everyone who bombs the country. It is also the most damage a state can take, halved by
 a Missile Defense System. All missions fly as one force: the share that gets through and the losses count every bomber, and
-each mission has its part of them (`te_aw_sent_1` to `_3`). Each fills the best state first (GDP for industry, infrastructure for railways, people for
+each mission has its part of them (`te_aw_sent_1` to `_3`). Each fills the best state first (GDP for industry, `te_aw_worth_2` for infrastructure: the state's own plus a tenth of the electricity it makes a week; people for
 cities, each times its reach and what still stands), one wing for each million people and at least one, then go on to the
 next. Wings left over go round again, three times at most. A full raid does 0.15 × the state's limit × reach × technology
 (1, then 1.15, 1.3 and 1.6). Damage runs 0 to 1 for each of the three kinds and is repaired by 4% a month at war, 10% in
 peace, so full raids take 8 months to the limit and a quiet month gives little back (owner, 2026-12-29). At full damage: manufacturing throughput −100%; infrastructure −80% (owner, 2026-12-29: many states have twice
-what they use, which −40% never reached) and railway throughput −50%;
+what they use, which −40% never reached) and railway and power plant throughput −50%, with
+its lines carrying 80% less to and from its power grid (2026-12-30, [`power_grids.md`](power_grids.md) § What brings the lines down);
 standard of living −4 and tax collection −25%. Throughput bonuses add up, so a state whose factories have +100% keeps half
 its output at −100%. The infrastructure cut is statewide, so highways and airports need no penalty of their own.
 
-A raid on industry or railways also does 30% of its damage to the city, down to 5% with Precision-Guided Munitions. A raid
+A raid on industry or infrastructure also does 30% of its damage to the city, down to 5% with Precision-Guided Munitions. A raid
 on cities does 30% of its damage to industry. The damage done to a city kills up to 1.2% of a state's people at 1, halved
 by the shelters of `te_aw.1`. The kill effect is only known to take a literal, so `te_aw_kill_people` takes the
 largest of six steps there is room for and keeps the rest on the state (`te_aw_toll`) for the next raid (2026-12-30: precise
 raids on industry each fell under the lowest step, so nobody died), and tells Demographics first (`te_demog_note_kills`).
 
 Whatever lands on a city also devastates its state region: 30 points for a whole city's damage (`te_aw_devastate`), so
-raids on cities leave 10 to 15% after a heavy year (80% through). Raids on industry and railways add a point or two in
+raids on cities leave 10 to 15% after a heavy year (80% through). Raids on industry and infrastructure add a point or two in
 their first months, which the decay of 1.2 points a month then takes back. The base game's own rules do the rest:
 infrastructure, throughput, construction, mortality and migration, war support, and the slow decay. The whole state region
 is hit, with any part of it that another country owns.
@@ -235,8 +236,10 @@ severe trouble (`te_aw_ai_is_broke`: in default, or three quarters of its credit
 reach) closes a quarter of its levels after three months and every three months after, where they are worth least, and in
 peace orders none for five years (`te_aw_ai_close_bases`, owner, 2026-12-29). The engine's builder
 passes over most government buildings, so an AI country orders its bases itself, and `can_downsize` keeps the engine from
-taking them down to save money unless it has two more than it wants (`te_aw_ai_may_shed_base`, 2026-12-30): one level a month with two waiting at
-most, or two a month with four waiting at war with an enemy in reach (`te_aw_ai_order_bases`, 2026-12-29). It puts them first in
+taking them down to save money unless it has two more than it wants (`te_aw_ai_may_shed_base`, 2026-12-30): one level every second month,
+or one a month at war with an enemy in reach (`te_aw_ai_order_base`). The level stands at once and its construction, 400 points at
+the market's price, comes out of the treasury (`te_aw_ai_level_build`, 2026-12-31), as garrisons do: in the government's queue half
+the countries that ordered a base never got one. It puts them first in
 states next to an enemy or across a sea from one, and in peace next to a rival (`te_aw_base_ai_value`), spread out and
 where there are people to staff them (`te_aw_base_site_rank`). In peace it goes back
 to 35% bombers, split the same way, and takes Multirole once it has jets and can pay (`te_aw_ai_peace`).

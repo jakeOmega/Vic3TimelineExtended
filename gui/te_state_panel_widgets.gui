@@ -3134,6 +3134,23 @@ types te_state_panel_widget_types
 						}
 					}
 
+					### What bomb damage takes off the lines, once it is 2%
+					### (te_grid_lines_value).
+					te_state_tile_row = {
+						blockoverride "row_visible" {
+							visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_grid_lines_lost_disp'), '(CFixedPoint)0.02')]"
+						}
+						blockoverride "row_tooltip" {
+							tooltip = "TE_STATE_GRID_ROW_LINES_TT"
+						}
+						blockoverride "row_label" {
+							text = "TE_STATE_GRID_ROW_LINES"
+						}
+						blockoverride "row_value" {
+							text = "TE_STATE_GRID_ROW_LINES_VALUE"
+						}
+					}
+
 					### The receiving market's station that passes the
 					### import through (te_grid_import).
 					te_state_tile_row = {
