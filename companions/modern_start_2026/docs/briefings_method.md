@@ -11,6 +11,7 @@ like the text around it there, so each point has a bullet and a pale yellow labe
   sets up, and says so where something in the first part has no counterpart (tariffs, export controls).
 - **Game rules:** a line about a system shows only while its rule is on.
 - **When the start changes, change the text:** warheads, treaties, embargoes, claims, election dates and opening interest rates are typed in.
+  Warheads are the game's, one for about 30 real ones, and each text says so.
   `test_modern_start_briefings.py` compares them with the files.
 - **People:** no text names a living person. Disputed matters say who claims or counts what.
 - **The 1946 start has no such briefing**, so there was nothing to reuse from it.
