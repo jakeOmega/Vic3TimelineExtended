@@ -606,3 +606,8 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   losing the game (`te_ls_told.txt`)? As the United States, `event te_late_start.6` in the console brings the question at once.
 - **A country joined to another one, told** (March 1946 to 1956). As Azerbaijan (AZB), with `event te_late_start.2` given to Iran and its first option: do you go on as Iran, with the
   event Iran's Army in Tabriz? The same helper moves the players of Trieste, Newfoundland, the Dutch East Indies, French Indochina and the losing side in China.
+- **Standing** (a game to 1961, and the census lines' `prestige=`). The Soviet Union should be ahead of Britain from about 1950. `the Soviet Union has the bomb`
+  should be dated 1949 or 1950: if it is later, look for a nuclear crisis over the program. `Britain has lost` lines name each colony with
+  the points so far: India once, about June 1947, and none for a colony that is still Britain's or for one that Britain never held.
+- **Suez** (July 1956 to November 1956, `TE_LATE_START Suez:` lines). Do Egypt, France, Israel and Britain decide in that order, and do Britain and France
+  carry `te_late_start_after_suez` a year later, at 19 and 9? As Britain, `event te_meaf46.46` needs `set_global_variable = { name = te_meaf46_suez value = 1 }` first.

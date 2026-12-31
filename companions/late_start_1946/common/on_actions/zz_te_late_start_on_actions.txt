@@ -25,6 +25,7 @@ on_monthly_pulse = {
 		te_late_start_soviet_war_law
 		te_late_start_party_rule_ends
 		te_ls_germany_monthly
+		te_ls_standing_monthly
 	}
 }
 
@@ -68,6 +69,26 @@ te_late_start_war_memories_won = {
 				add_modifier = { name = te_late_start_war_memories months = 60 multiplier = 0.17 is_decaying = yes }
 			}
 		}
+	}
+}
+
+# What Britain's lost colonies and Suez cost, and the end of the Soviet bonus (docs/systems_method.md, "Standing")
+te_ls_standing_monthly = {
+	effect = {
+		te_ls_standing_month = yes
+	}
+}
+
+# ROOT = Britain or France, or whoever a revolution there has made them
+te_ls_standing_country = {
+	trigger = {
+		OR = {
+			c:GBR ?= this
+			c:FRA ?= this
+		}
+	}
+	effect = {
+		te_ls_standing_month_here = yes
 	}
 }
 
@@ -199,6 +220,7 @@ on_monthly_pulse_country = {
 		te_late_start_expectations
 		te_late_start_new_country
 		te_late_start_caudillos_again
+		te_ls_standing_country
 	}
 }
 

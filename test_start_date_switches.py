@@ -41,6 +41,21 @@ class NationalUnions(unittest.TestCase):
                       block("common/ai_strategies/other.txt", "ai_strategy_irredentist"))
 
 
+class BombPrograms(unittest.TestCase):
+    """The AI threatens a rival's program for the bomb, or demands its end, only where a start lets it."""
+
+    def test_the_ai_may_from_the_start(self):
+        self.assertEqual(block("common/scripted_triggers/te_start_date_triggers.txt", "te_ai_may_threaten_programs"), "always = yes")
+
+    def test_the_crisis_and_both_demands_ask(self):
+        self.assertIn("AND = { te_ai_may_threaten_programs = yes nd_dispute_proliferation_by = { TARGET = $TARGET$ }",
+                      block("common/scripted_triggers/nuclear_deterrence_triggers.txt", "nd_ai_would_warn"))
+        for name in ("nuclear_program_pause_ai_demand_weight", "nuclear_disarmament_ai_demand_weight"):
+            body = block("common/script_values/extra_script_values.txt", name)
+            held = body.index("limit = { te_ai_may_threaten_programs = no } value = 0 }")
+            self.assertLess(held, body.index("nuclear_program_has_programme"), name)
+
+
 class SocietyEvents(unittest.TestCase):
     EVENTS = (1, 2, 3, 4, 5, 9, 10)
 

@@ -40,7 +40,7 @@ option reads `te_has_renounced_plays`. China's and Vietnam's wars don't, being o
 | The Italian vote (`.35` to `.39`) | March 1948, Italy independent, voting and not Communist | Italy stops voting before April 18 |
 | Tito and Stalin (`.40` to `.44`) | March 1948 to 1952, Yugoslavia in the Soviet bloc, **both men alive and ruling** | Yugoslavia or the bloc is gone |
 | Korea (`.45` to `.63`) | April 1948 to 1950, the south an American subject and the north a Soviet one | either Korea is gone, or a subject again |
-| The Soviet bomb (`.64` to `.66`) | **the month after the Soviet program's first device**, on no date at all, if the Americans have one and the two are at peace | each answer |
+| The Soviet bomb (`.64` to `.66`) | **the month after the Soviet program's first device**, on no date at all, if the Americans have one and the two are at peace. Until then the AI may not threaten the program (`te_ai_may_threaten_programs`) | each answer |
 | Coal and steel (`.67` to `.71`) | May 1950 to 1953, France free and West Germany (or one Germany) in the west | West Germany says no |
 | Iran's oil (`.72` to `.77`) | March 1951 to 1954, Iran independent and at peace, and the British company still there with wells in Khuzestan | Iran or Britain is a subject or gone, or they are at war; or after four and a half years |
 | Stalin's death (`.78` to `.80`) | March 1953 **while he is alive and rules**, and again each March if he recovers; or the month after he dies of anything else | he is overthrown (no event: he is somebody else's prisoner) |

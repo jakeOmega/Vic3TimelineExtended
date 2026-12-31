@@ -584,10 +584,15 @@ nuclear_ai_stockpile_cap = {
 # there. 0 when the freeze would stop nothing (nuclear_program_freeze_matters),
 # half for a major power that could start a programme, and half again for one
 # funded right now (nuclear_program_is_proliferating, the test the nuclear
-# crisis's freeze dispute uses). Players are not bound.
+# crisis's freeze dispute uses). 0 while a companion mod's start keeps the AI
+# from it (te_ai_may_threaten_programs). Players are not bound.
 nuclear_program_pause_ai_demand_weight = {
 	value = 0
 	if = {
+		limit = { te_ai_may_threaten_programs = no }
+		value = 0
+	}
+	else_if = {
 		limit = { scope:source_country = { nuclear_program_has_programme = yes } }
 		value = 1
 		if = {
@@ -603,12 +608,16 @@ nuclear_program_pause_ai_demand_weight = {
 
 # The same for a Nuclear Disarmament of scope:source_country. Taking a known
 # arsenal away is worth the most, then ending a programme, then pre-empting a
-# major power's.
+# major power's. te_ai_may_threaten_programs holds the last two back, as above.
 nuclear_disarmament_ai_demand_weight = {
 	value = 0
 	if = {
 		limit = { scope:source_country = { nd_believed_armed = yes } }
 		value = 1.5
+	}
+	else_if = {
+		limit = { te_ai_may_threaten_programs = no }
+		value = 0
 	}
 	else_if = {
 		limit = { scope:source_country = { nuclear_program_has_programme = yes } }

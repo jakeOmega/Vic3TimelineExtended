@@ -2972,6 +2972,7 @@ nd_ai_would_warn = {
 		}
 		# A rival's bomb, for a great power that has one.
 		AND = {
+			te_ai_may_threaten_programs = yes
 			nd_dispute_proliferation_by = { TARGET = $TARGET$ }
 			country_rank >= rank_value:great_power
 			nd_doctrine_nfu = no

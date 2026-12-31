@@ -110,7 +110,7 @@ empire, and that Italy had lost. So each of the three gets a percentage of its p
 
 | Country | Modifier | Prestige | Until |
 |---|---|---|---|
-| Soviet Union | `te_late_start_took_berlin` | +25% | January 1956 |
+| Soviet Union | `te_late_start_took_berlin` | +25%, fading from December 1955 | December 1965 |
 | Britain | `te_late_start_victorious_and_broke` | -10%, fading | January 1951 |
 | Italy | `te_late_start_defeated_country` | -30%, fading | January 1956 |
 
@@ -126,6 +126,28 @@ so they move the total by less. Worked out from the saves of games G to L, not p
 A major power needs 2.5 times the average prestige, about 580 on the first day and 1,090 in April. Italy was barely above that,
 with a fleet that counts for more than France's and more monuments than any country but Egypt. It should pass the line again in the 1950s.
 Everybody's prestige rises in the first weeks, once monuments count and the first goods are made.
+
+**What came later.** In game Q (December 31, 2026, to January 1966) Britain was ahead of the Soviet Union from 1950 to 1956, and in game M
+the two were about level. In game Q the Soviet bonus ended at once in January 1956, no Suez came, India's loss cost Britain only India's own
+economy, and an American ultimatum had stopped the Soviet bomb for ten years. So (`common/scripted_effects/te_ls_standing.txt`):
+
+- **The Soviet bonus fades** over ten years from December 1955 instead of ending in a day.
+- **Each large colony that Britain loses costs prestige, once:** 15% for India, and 5% each for Burma, Ceylon, the Sudan, Malaya, the
+  Gold Coast, Nigeria, Tanganyika, Uganda and Kenya, all with 4 million people or more in 1946. It is a fifth less (12% and 4%) if
+  whoever rules the land in that month is in Britain's bloc or on good terms with it. A colony is lost when neither Britain nor a
+  subject of it holds its main state, so a colony with a government of its own isn't, and neither is a dominion that stays a subject.
+  Canada, Australia, New Zealand and South Africa cost nothing here. Half a point comes back in each year without a loss.
+- **Suez** ([middle_east_africa_method.md](middle_east_africa_method.md#suez)) costs Britain up to 20% and France 10%, one point less each year.
+- **The Soviet bomb** can't be stopped by a threat from the AI before it exists (`te_ai_may_threaten_programs`, to 1953 at the latest).
+
+The points are variables on the country and the modifier is put back from them each month, so that a revolution's winner has them too.
+One percent is about 50 to 55 prestige for Britain in the 1950s, because technology's percentages add to these. Estimates for game Q
+with these changes, **not played**: they take the figures of the game and change nothing else.
+
+| | 1950, in the game | With the changes | 1956 | With the changes | 1961 | With the changes |
+|---|---|---|---|---|---|---|
+| Soviet Union | 8,196 | about 9,600 | 10,362 | about 12,000 | 15,031 | about 15,700 |
+| Britain | 9,181 | about 8,000 | 12,378 | about 11,000 | 13,564 | about 11,500 |
 
 **The list on the first day is out of order.** China stands sixth with a great power's medal. The likely cause is that the
 game ranks everyone before the start's history makes China a recognized country, which it isn't in 1836. By April 1 it was
