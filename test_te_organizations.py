@@ -616,6 +616,19 @@ class HomeSoilTest(unittest.TestCase):
         self.assertIn("limit = { has_variable = te_io_pa } trigger_event = { id = te_io_events.6 days = 1 }", opened)
         self.assertIn("te_io_soil_struck = yes", block(TRIGGERS, "te_io_covers"))
 
+    def test_joining_during_a_war_calls_nobody(self):
+        self.assertIn("te_io_sat_then = yes", block(EFFECTS, "te_io_call"))
+        note = block(EFFECTS, "te_io_attack_note")
+        self.assertLess(note.index("clear_variable_list = te_io_pn"), note.index("add_to_variable_list = { name = te_io_pn"))
+        opened = block(code("common/on_actions/te_io_on_actions.txt"), "te_io_play_opened")
+        self.assertLess(opened.index("te_io_attack_note = yes"), opened.index("te_io_call = yes"))
+        self.assertIn("clear_variable_list = te_io_pn", block(EFFECTS, "te_io_attack_over"))
+
+    def test_all_agree_when_all_lean_for_it(self):
+        chance = " ".join(block(VALUES, "te_io_yes_chance").split())
+        self.assertTrue(chance.endswith("limit = { scope:te_io_o.var:te_io_mx >= 1000 te_io_opinion >= te_io_lean_at } value = 100 }"), chance)
+        self.assertIn("value = 1000", block(VALUES, "te_io_mul_for"))
+
     def test_it_keeps_to_every_region_the_organization_has(self):
         self.assertIn("te_io_home_state = yes", block(TRIGGERS, "te_io_state_home"))
         self.assertIn("has_variable = te_io_hr", block(TRIGGERS, "te_io_state_home"))

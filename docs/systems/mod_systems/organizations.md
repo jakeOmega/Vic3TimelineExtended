@@ -170,7 +170,8 @@ rules make 100%, and the sum is held between 50% and 300%:
   `te_io_join` doesn't ask, so a start seats whom it likes.
 - **Votes for each vote against** are kept as `te_io_mx` with the motion (`te_io_mul_for`): 1, 2 or 1,000 for "every member".
 - **The later calls** (rule 4). A play's demands can't be read the day it opens, so `te_io_events.6` asks again a day later, and
-  the month's pulse after that, while the war lasts. Each organization calls once an attack (`te_io_pc`).
+  the month's pulse after that, while the war lasts. Each organization calls once an attack (`te_io_pc`),
+  and only one the country sat in when the attack opened (`te_io_pn`), so joining during a war brings nobody into it.
 - **Home soil** (`te_io_soil_struck`; the owner, 2026-12-31, after NATO's Article 5: at once, and not over the Falklands) is an incorporated
   state, in the organization's region if it is for one. Until 2026-12-31 the call waited until the attacker held half of such a state; the choice kept its number, 3, so saves and starts
   that have it get the new meaning, and it costs 25% strength where it cost 50. Script can't read which state a play's demand is for (`is_target_of_wargoal` answers in a war alone), so the call comes:
@@ -239,7 +240,8 @@ against carries it, or two for each one against to expel, act against, embargo o
 motion waits one month after an admission, six after anything else carried, three after a defeat. A motion about a country that is gone, or has left or joined meanwhile, lapses.
 
 **The forecast** (`te_io_forecast`) counts who leans for (10 or more: at least a 70% chance of that vote), against (-10 or
-less) and neither, a player among the last. It is taken of the motion before the members and, while there is none, of each a
+less) and neither, a player among the last. Where every member must agree, whoever leans for votes for it (`te_io_yes_chance`; 2026-12-31): at 98% each, 31 members that all
+wanted a motion would have passed it 53 times in 100. It is taken of the motion before the members and, while there is none, of each a
 player could move: admitting, expelling or acting against a row's country in its hover.
 For those it sets `te_io_mt` for a moment and puts it back to 0. Whether that would carry is `te_io_margin_worst` and
 `te_io_margin_best`. The full lists of a council of 99 are a row for each of them, each asking every member.

@@ -1147,6 +1147,15 @@ te_io_soil = {
 	is_incorporated = yes
 	te_io_state_home = yes
 }
+# The one attacked sat in it when the attack opened: a country that joins during a war doesn't
+# bring its fellow members into it. Scope: organization.
+te_io_sat_then = {
+	save_temporary_scope_as = te_io_to
+	scope:te_io_target = {
+		has_variable_list = te_io_pn
+		is_target_in_variable_list = { name = te_io_pn target = scope:te_io_to }
+	}
+}
 # It has not called them over this attack yet. Scope: organization.
 te_io_uncalled = {
 	save_temporary_scope_as = te_io_to
