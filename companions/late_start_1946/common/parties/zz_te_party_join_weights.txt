@@ -803,6 +803,59 @@ REPLACE:agrarian_party = {
 				desc = "from_archetype_party"
 			}
 		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_agrarian }
+			add = {
+				value = var:te_party_fit_agrarian
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_land }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1.5
+				desc = "te_party_issue_land"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_trade }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_trade"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_migration }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_migration"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_army }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_army"
+			}
+		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
 		# largest parties, as te_fptp_effects.txt ranks them monthly. In place
 		# of the party-size multipliers (the else_ifs below), so a major party
@@ -893,7 +946,7 @@ REPLACE:agrarian_party = {
 		if = {
 			limit = { te_ls_home_agrarian_party = yes }
 			add = {
-				value = 60
+				value = 80
 				desc = "te_ls_party_home"
 			}
 		}
@@ -1277,6 +1330,70 @@ REPLACE:anarchist_party = {
 			add = {
 				value = 1000
 				desc = "amendment_anarchist_party_dominance"
+			}
+		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_anarchist }
+			add = {
+				value = var:te_party_fit_anarchist
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_liberties }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1
+				desc = "te_party_issue_liberties"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_markets }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_markets"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_crown }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_crown"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_army }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_army"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_minorities }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 0.5
+				desc = "te_party_issue_minorities"
 			}
 		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
@@ -2418,6 +2535,59 @@ REPLACE:communist_party = {
 				desc = "amendment_communist_party_dominance"
 			}
 		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_communist }
+			add = {
+				value = var:te_party_fit_communist
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_markets }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_markets"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_church }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_church"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_labor }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1
+				desc = "te_party_issue_labor"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_crown }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_crown"
+			}
+		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
 		# largest parties, as te_fptp_effects.txt ranks them monthly. In place
 		# of the party-size multipliers (the else_ifs below), so a major party
@@ -2501,7 +2671,7 @@ REPLACE:communist_party = {
 		if = {
 			limit = { te_ls_home_communist_party = yes }
 			add = {
-				value = 60
+				value = 80
 				desc = "te_ls_party_home"
 			}
 		}
@@ -4520,6 +4690,114 @@ REPLACE:conservative_party = {
 				desc = "from_archetype_party"
 			}
 		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_conservative }
+			add = {
+				value = var:te_party_fit_conservative
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_suffrage }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_suffrage"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_crown }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1
+				desc = "te_party_issue_crown"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_church }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 0.5
+				desc = "te_party_issue_church"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_markets }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 0.5
+				desc = "te_party_issue_markets"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_women }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_women"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_minorities }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_minorities"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_migration }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_migration"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_environment }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_environment"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_labor }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_labor"
+			}
+		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
 		# largest parties, as te_fptp_effects.txt ranks them monthly. In place
 		# of the party-size multipliers (the else_ifs below), so a major party
@@ -4592,7 +4870,7 @@ REPLACE:conservative_party = {
 		if = {
 			limit = { te_ls_home_conservative_party = yes }
 			add = {
-				value = 60
+				value = 80
 				desc = "te_ls_party_home"
 			}
 		}
@@ -5451,6 +5729,59 @@ REPLACE:fascist_party = {
 				desc = "amendment_fascist_party_dominance"
 			}
 		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_fascist }
+			add = {
+				value = var:te_party_fit_fascist
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_minorities }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_minorities"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_suffrage }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_suffrage"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_liberties }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_liberties"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_army }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 0.5
+				desc = "te_party_issue_army"
+			}
+		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
 		# largest parties, as te_fptp_effects.txt ranks them monthly. In place
 		# of the party-size multipliers (the else_ifs below), so a major party
@@ -6260,6 +6591,59 @@ REPLACE:free_trade_party = {
 			multiply = {
 				value = 2
 				desc = "from_archetype_party"
+			}
+		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_free_trade }
+			add = {
+				value = var:te_party_fit_free_trade
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_markets }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1
+				desc = "te_party_issue_markets"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_trade }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1.5
+				desc = "te_party_issue_trade"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_migration }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 0.5
+				desc = "te_party_issue_migration"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_labor }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_labor"
 			}
 		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
@@ -8237,6 +8621,92 @@ REPLACE:liberal_party = {
 				desc = "from_archetype_party"
 			}
 		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_liberal }
+			add = {
+				value = var:te_party_fit_liberal
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_suffrage }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1
+				desc = "te_party_issue_suffrage"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_church }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_church"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_liberties }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1
+				desc = "te_party_issue_liberties"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_trade }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 0.5
+				desc = "te_party_issue_trade"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_markets }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 0.5
+				desc = "te_party_issue_markets"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_minorities }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1
+				desc = "te_party_issue_minorities"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_women }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 0.5
+				desc = "te_party_issue_women"
+			}
+		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
 		# largest parties, as te_fptp_effects.txt ranks them monthly. In place
 		# of the party-size multipliers (the else_ifs below), so a major party
@@ -8309,7 +8779,7 @@ REPLACE:liberal_party = {
 		if = {
 			limit = { te_ls_home_liberal_party = yes }
 			add = {
-				value = 60
+				value = 80
 				desc = "te_ls_party_home"
 			}
 		}
@@ -8885,6 +9355,37 @@ REPLACE:military_party = {
 				desc = "from_archetype_party"
 			}
 		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_military }
+			add = {
+				value = var:te_party_fit_military
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_army }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1
+				desc = "te_party_issue_army"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_liberties }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_liberties"
+			}
+		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
 		# largest parties, as te_fptp_effects.txt ranks them monthly. In place
 		# of the party-size multipliers (the else_ifs below), so a major party
@@ -8957,7 +9458,7 @@ REPLACE:military_party = {
 		if = {
 			limit = { te_ls_home_military_party = yes }
 			add = {
-				value = 60
+				value = 80
 				desc = "te_ls_party_home"
 			}
 		}
@@ -9947,6 +10448,59 @@ REPLACE:radical_party = {
 				desc = "amendment_radical_party_dominance"
 			}
 		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_radical }
+			add = {
+				value = var:te_party_fit_radical
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_suffrage }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1
+				desc = "te_party_issue_suffrage"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_crown }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_crown"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_liberties }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1
+				desc = "te_party_issue_liberties"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_church }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_church"
+			}
+		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
 		# largest parties, as te_fptp_effects.txt ranks them monthly. In place
 		# of the party-size multipliers (the else_ifs below), so a major party
@@ -10019,7 +10573,7 @@ REPLACE:radical_party = {
 		if = {
 			limit = { te_ls_home_radical_party = yes }
 			add = {
-				value = 60
+				value = 80
 				desc = "te_ls_party_home"
 			}
 		}
@@ -11002,6 +11556,37 @@ REPLACE:religious_party = {
 				desc = "from_french_monarchist_rival"
 			}
 		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_religious }
+			add = {
+				value = var:te_party_fit_religious
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_church }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1.5
+				desc = "te_party_issue_church"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_women }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_women"
+			}
+		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
 		# largest parties, as te_fptp_effects.txt ranks them monthly. In place
 		# of the party-size multipliers (the else_ifs below), so a major party
@@ -11074,7 +11659,7 @@ REPLACE:religious_party = {
 		if = {
 			limit = { te_ls_home_religious_party = yes }
 			add = {
-				value = 60
+				value = 80
 				desc = "te_ls_party_home"
 			}
 		}
@@ -12368,6 +12953,70 @@ REPLACE:socialist_party = {
 				desc = "from_archetype_party"
 			}
 		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_socialist }
+			add = {
+				value = var:te_party_fit_socialist
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_labor }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1.5
+				desc = "te_party_issue_labor"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_welfare }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 1
+				desc = "te_party_issue_welfare"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_markets }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_markets"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_suffrage }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 0.5
+				desc = "te_party_issue_suffrage"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_women }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = 0.5
+				desc = "te_party_issue_women"
+			}
+		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
 		# largest parties, as te_fptp_effects.txt ranks them monthly. In place
 		# of the party-size multipliers (the else_ifs below), so a major party
@@ -12440,7 +13089,7 @@ REPLACE:socialist_party = {
 		if = {
 			limit = { te_ls_home_socialist_party = yes }
 			add = {
-				value = 60
+				value = 80
 				desc = "te_ls_party_home"
 			}
 		}
