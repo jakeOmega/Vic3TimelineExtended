@@ -20,9 +20,9 @@ voted between Whigs and Tories, and America's Democrats were its conservative pa
    people mostly voted for it. Each group has one party at most. Leave out a group that stood outside politics, such as
    most armies. A row without groups only names the party, should a group join it.
 4. **A party governs whole**, so check `build_parties.py cabinets` against the government of the day.
-5. **In a one-party state, one row holds the groups that govern** in `data/nations/`, the ruler's among them: only the ruler's
-   party is legal. The other rows are names for the day the law changes, so give them another name than the ruling party's.
-   Turkey's Democrats, founded that month, have groups too, which count from then on.
+5. **One-party states get names only.** Their groups stay where the engine puts them, because the Eastern bloc's
+   cohesion was tuned with those cabinets. Turkey's Democrats, founded that
+   month, do have groups, which count once the law allows a vote.
 
 A country in the table shows a plain name, such as Radical Party, for a type it has no row for. Countries that
 are not in the table, such as Spain and Portugal, keep the main mod's names, which move with the years.
@@ -30,8 +30,8 @@ are not in the table, such as Spain and Portugal, keep the main mod's names, whi
 ## What it does in the game
 
 - `common/parties/zz_te_party_join_weights.txt` replaces the main mod's file of that name. It holds each vanilla party
-  whole, from `vanilla_parsed/`, with our names ahead of the main mod's (`common/parties/<party>.txt`) and the main mod's `join_weight` with one term more: 80
-  for a group that belongs, above the 65 or so that its leader's views and the parties' positions can add up to. The term comes last, so a full party takes
+  whole, from `vanilla_parsed/`, with our names ahead of the main mod's (`common/parties/<party>.txt`) and the main mod's `join_weight` with one term more: 60
+  for a group that belongs, above the 45 or so its leader's views can add up to. The term comes last, so a full party takes
   the group too. Run the tool again after a vanilla patch or a change to the main mod's files; the test says when.
 - A group that belongs may join whatever its leader thinks, short of a fascist. Vanilla would keep Russell's southern
   landowners out of a liberal party, and every communist out of a communist party until its own story of reform or
@@ -39,17 +39,6 @@ are not in the table, such as Spain and Portugal, keep the main mod's names, whi
 - **All this ends on January 1, 1956.** The names stay, and the groups choose for themselves. Under First Past the Post the
   two largest parties hold on to most of theirs.
 - Ten days in, `te_late_start_join_parties` moves any group that is in the wrong party, before the cabinets are put back.
-- **One-party states.** In between, `te_late_start_only_party` makes the ruler's party the only legal one, once a country. The law
-  does so as it is activated, but history activates laws before there are rulers, so each of the ten logs
-  `set_only_legal_party_from_ig effect [ Invalid target interestgroup ]` while the game loads. Those lines still come, and do no
-  harm now. Before, the long game of December 31, 2026 had two legal parties or more in all six of them that were left in 1965:
-  an Agrarian Party governed the Soviet Union beside the Communist one. Groups outside the legal party are in none at first. An
-  AI's go from the government ten days in unless `data/nations/` seats them (the rural folk of Iranian Azerbaijan, the petty bourgeoisie of
-  Mahabad). A state that takes the law later names its party itself.
-- **Groups without a party soon join the legal one**, because the engine adds a weight of its own for it (`from_only_legal_party`, "From Single
-  Legal Party"), and then they govern with it. In the next long game the Soviet rural folk were in the Communist Party, and so in
-  the government, by January 28. That is right for 1946: no other party could exist, and Andreyev, who leads them here, sat in
-  the Politburo.
 
 ## What was checked, December 24, 2026
 
@@ -66,4 +55,4 @@ Zealand. Links for the voters are listed row by row in the project's files, `lat
 - **Left out on purpose**, though their leaders had a party, because it would change a cabinet wrongly: India's
   industrialists (Birla backed Congress), Colombia's unions (Gaitán ran against his party) and Sudan's devout (al-Mirghani
   was the Ashigga's patron).
-- **No rows**: the short-lived republics of Azerbaijan and Mahabad, of which only Mahabad names a legal party (in the game of December 31 the ruler of Iranian Azerbaijan was in no party), and the countries of Latin America without a real vote.
+- **No rows**: the short-lived republics of Azerbaijan and Mahabad, and the countries of Latin America without a real vote.

@@ -127,31 +127,31 @@ GSV,communist,Socialist Unity Party,trade_unions;intelligentsia;rural_folk,The C
 GSV,socialist,Social Democratic Party,,
 GSV,liberal,Liberal Democratic Party,petty_bourgeoisie,
 GSV,conservative,Christian Democratic Union,devout,
-RUS,communist,Communist Party,,
-RUS,socialist,Communist Party,trade_unions;armed_forces;intelligentsia,The one legal party. In one-party states the party of the ruler's group holds the groups that govern in data/nations
+RUS,communist,Communist Party,,The one legal party. Names only here and in the other one-party states: groups stay where the engine puts them
+RUS,socialist,Communist Party,,
 YUG,communist,Communist Party of Yugoslavia,,
-YUG,socialist,Communist Party of Yugoslavia,armed_forces;rural_folk;intelligentsia,The one legal party
+YUG,socialist,Communist Party of Yugoslavia,,
 ALB,communist,Communist Party of Albania,,
-ALB,socialist,Communist Party of Albania,rural_folk;armed_forces,The one legal party
+ALB,socialist,Communist Party of Albania,,
 ALB,agrarian,Democratic Front,,
 MGL,communist,People's Revolutionary Party,,
-MGL,socialist,People's Revolutionary Party,armed_forces;intelligentsia,The one legal party
+MGL,socialist,People's Revolutionary Party,,
 PCN,communist,Communist Party of China,,
-PCN,socialist,Communist Party of China,rural_folk;armed_forces;intelligentsia,The one legal party in the base areas
+PCN,socialist,Communist Party of China,,
 NKO,communist,Workers' Party of North Korea,,Founded in August 1946
 NKO,socialist,Workers' Party of North Korea,,
-CHI,conservative,Young China Party,,In the government and the elections of 1947
-CHI,military,Kuomintang,armed_forces;landowners;industrialists,The one legal party
+CHI,conservative,Kuomintang,,
+CHI,military,Kuomintang,,
 CHI,fascist,Kuomintang,,
 CHI,liberal,China Democratic League,,
 CHI,agrarian,Rural Reconstruction Association,,Liang Shuming's movement
 CHI,communist,Communist Party of China,,
 CHI,socialist,China Democratic Socialist Party,,Founded in August 1946
-TUR,military,Republican People's Party,armed_forces;intelligentsia,The one legal party until the law changes
-TUR,conservative,Nation Party,,Left the Democrats in July 1948
+TUR,military,Republican People's Party,,
+TUR,conservative,Republican People's Party,,
 TUR,liberal,Democrat Party,industrialists;rural_folk,"Bayar and Menderes founded it on January 7, 1946. Has a vote once the law allows one"
 TUR,free_trade,Democrat Party,,
-DOM,military,Dominican Party,armed_forces;landowners,The one legal party
+DOM,military,Dominican Party,,
 DOM,conservative,Dominican Party,,
 JAP,liberal,Liberal Party,industrialists;petty_bourgeoisie,Hatoyama's and Yoshida's party
 JAP,conservative,Progressive Party,landowners,The party behind Shidehara

@@ -1,7 +1,6 @@
 """The 1946 start's parties: the table holds together, and the parties written are vanilla's with ours on top. No game
 install needed."""
 
-import csv
 import json
 import re
 import unittest
@@ -81,24 +80,7 @@ class PartiesTest(unittest.TestCase):
     def test_moved_before_the_cabinets_are_seated(self):
         """A party governs whole."""
         events = (MOD / "events" / "te_late_start_events.txt").read_text(encoding="utf-8-sig")
-        self.assertRegex(events, r"te_late_start_join_parties = yes\s+te_late_start_only_party = yes\s+te_late_start_seat_cabinets = yes")
-
-    def test_one_party_states_have_the_cabinet_in_the_rulers_party(self):
-        """Only the ruler's party is legal, so a minister outside it would govern without a party, or not at all."""
-        leaders = [row for path in (MOD / "data" / "leaders").glob("*.csv") for row in csv.DictReader(path.open(encoding="utf-8"))]
-        rulers = {row["tag"]: row["interest_group"] for row in leaders if "ruler" in row["roles"].split(";")}
-        one_party = set()
-        for path in (MOD / "common" / "history" / "countries").glob("*.txt"):
-            for tag, body in re.findall(r"^\tc:(\w+) \?= \{(.*?)^\t\}", path.read_text(encoding="utf-8-sig"), re.M | re.S):
-                if "law_type:law_single_party_state" in body:
-                    one_party.add(tag)
-        self.assertLessEqual({"RUS", "YUG", "ALB", "MGL", "PCN", "CHI", "TUR", "DOM"}, one_party)
-        # Two republics that fell within the year have no rows
-        for tag in sorted(one_party - {"AZB", "KUR"}):
-            cabinet = self.tool.nations()[tag]["ruling"].split(";")
-            self.assertIn(rulers[tag], cabinet, tag)
-            self.assertEqual({self.home(tag, rulers[tag])}, {self.home(tag, group) for group in cabinet}, tag)
-            self.assertIsNotNone(self.home(tag, rulers[tag]), tag)
+        self.assertRegex(events, r"te_late_start_join_parties = yes\s+te_late_start_seat_cabinets = yes")
 
 
 if __name__ == "__main__":
