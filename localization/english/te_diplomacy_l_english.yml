@@ -80,7 +80,7 @@
  heir_ed_b_diplo_tt:0 "$HE_ENABLE_DIPLO_FOCUS$, in an average month"
  humanitarian_aid_pact_desc:0 "Gives money to the poor in another country, increasing influence and relations."
  identity_diplomatic:0 "Diplomatic Framework"
- identity_diplomatic_desc:0 "This Identity is founded on [Concept('concept_power_bloc_principle', 'principles')] of collective security, shared prosperity, and respect for international law."
+ identity_diplomatic_desc:0 "A union by treaty. Countries join by the [concept_te_union_consent], and may leave. [concept_power_bloc_cohesion] starts low and grows with the years the members spend together, a common currency and the [concept_legitimacy] of every member's government. A [concept_te_shared_threat] raises it further. The bloc stands for as long as the combined [concept_prestige] of its members is that of a major power, even if its [concept_power_bloc_leader] is weaker."
  intelligence_sharing_pact:0 "Intelligence Sharing Pact"
  intelligence_sharing_pact_article_short_desc:0 "Both countries will share intelligence"
  intelligence_sharing_pact_desc:0 "An agreement between two countries to share intelligence information."

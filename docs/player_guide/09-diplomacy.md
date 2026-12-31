@@ -460,11 +460,25 @@ leaders keep to the same count.
 
 ### The Diplomatic Framework identity
 
-Diplomatic Framework is a bloc built on collective security rather than control.
+Diplomatic Framework is a union by treaty, built on consent rather than control.
 Members get +10% influence; the leader gets +50% pact leverage generation and
 +25% infamy generation. Every member adds mandate progress, great powers most.
-Cohesion rests on the leader's legitimacy, the worst relations inside the bloc,
-and the infamy of the leader and the worst member. The leader can use Diplomatic
+A country joins with the consent of two thirds of the members, whatever the
+leader's leverage over it, and no war can force it in. A member votes by its
+relations with the candidate, and grows more reluctant with each country let in
+over the last three years. As a member you can settle your own vote beforehand with
+Oppose Its Entry or Back Its Entry.
+
+Cohesion starts low, near 25 for a new union of six, and grows slowly: with the
+years the members have spent together (up to 30), with the share of them on a common
+currency, and with the average legitimacy of all their governments. Each member
+costs half a point. A Shared Threat adds up to 20: a strong outsider that fights a
+member or a member's neighbor, or that several members have as a rival. It fades
+over five years once the danger is past. The bloc also outlives a weak leader. It
+stands while the members' combined prestige is that of a major power, and escapes
+the penalty of a weak bloc while it is that of a great power.
+
+The leader can use Diplomatic
 Alignment, a pact that slowly aligns a country's relations with third parties to
 its own and builds the leader up to 1,000 Involvement where that country is
 local, and a Diplomatic Framework never blocks a member's voluntary union.

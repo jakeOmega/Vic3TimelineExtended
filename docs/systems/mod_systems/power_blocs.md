@@ -71,6 +71,81 @@ Academics' political strength is flat on these tiers' `member_modifier` (III +5%
 
 Vanilla's statue heroes and pedestals list the identities each is a default for (`default_choice_for_identities`, what the AI's random statue draws from) and name only vanilla's six. The mod's identities take the pieces of their nearest vanilla identity (owner, 2026-11-19): Creditors' Consortium the Trade League's, Research Commons the Cultural identity's, Diplomatic Framework the Military Treaty Organization's, by INJECTs that list only the mod identities (`gfx/map/power_block_statues/heroes/te_statue_hero_defaults.txt`, `pedestals/te_statue_pedestal_defaults.txt`). Whether the database takes them is read at the next launch (`docs/testing/power-bloc-identities-playtest.md`, Statue defaults). A new identity goes in both files and in `test_power_bloc_statue_defaults.py`'s `NEAREST`.
 
+## Diplomatic Framework
+
+`identity_diplomatic` is a **union by treaty** since the version after 1.9.1 (owner's comment on the Modern Day project's proposal,
+2026-12-31: "I think this is a better implementation of the bloc type anyway"). The figures are first proposals. Files:
+`te_diplomatic_framework_*` (values, triggers, effects, on-actions, messages, entry, stance, article, play, war goal) and the
+identity in `extra_power_bloc_identities.txt`.
+
+**Cohesion** (`te_df_coh_*`, summed in the identity's `cohesion`):
+
+| Term | Figure |
+|---|---|
+| Base | 15 |
+| Years together | 0.5 for each year of the members' average, to 30 years (15) |
+| Common currency | 10 times the share of members that use the bloc's currency |
+| Legitimacy | 0.25 times the average of every member's government |
+| Shared threat | up to 20 |
+| Size | −0.5 a member |
+| Worst relations with the leader | half of what other identities lose |
+| Worst infamy among the members | −0.4 a point of 100 |
+
+A new union of six opens near 25. The European Union (27 members, 33 years, 20 on the euro, legitimacy 50) sits near 36, and near
+55 with a war on its border.
+
+**Standing.** A bloc ends when its leader falls below major power, and its cohesion is halved when the leader isn't a great power. Both
+are scripted rules (`can_lead_power_bloc`, `is_weak_power_bloc`), and for this identity both also accept the members' combined
+prestige, if it is at least that of the least of the major (great) powers (`te_df_stands_together`). The members get a message when
+the leader loses its rank.
+
+**Consent.** Inviting, asking to join and the join article ask for two thirds of the members instead of the leader's leverage
+(`te_df_has_consent`). A subject has no vote and the leader counts as in favor. A member's vote is `te_df_opinion >= 0`: 10 plus relations with
+the candidate, −50 for a rivalry, −1 a point of infamy over 25, −100 for the outsider the union fears, +20 for a candidate that
+fears it too, −10 for each country let in lately (`te_df_pace`, fading over three years, −60 at most). A player states its vote with
+**Oppose Its Entry** or **Back Its Entry**. No country is forced in: the play and the war goal are closed to the leader. Every member
+and the newcomer are told of an entry.
+
+**The AI.** An AI member asks itself each time whether to stay by the *invitation's* score, and leaves below
+`LEAVE_POWER_BLOC_SCORE_THRESHOLD` (−100). For a union the score leaves out leverage, judges cohesion around 25 instead of 50, and adds
+relations with all the members, a neighbor among them, the shared threat, and for a sitting member 60 plus its years. Another
+bloc's invitation to a member loses 20 plus its years. An AI
+leader expels by one threshold for every bloc, which low cohesion alone reached (5 a point under 40), so
+`POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD` is 250 in every game now, as both later starts already had it.
+
+**Running saves.** The engine keeps the years in a bloc, so a standing Framework has them at once. Its cohesion moves to the new target
+by at most a point a week. No migration is needed.
+
+**What a start may set.**
+
+- `identity = identity_diplomatic` and the true `founding_date` in `create_power_bloc`. The first day's members count their years from it.
+- `power_bloc ?= { te_df_close_union = { UNTIL = 2028 } }` right after it: the union takes no members before that year.
+- `add_cohesion_number` for the opening cohesion, which otherwise drifts to its target from wherever the engine starts it.
+- The threat needs nothing: the first monthly pulse measures it, and it rises at once. Relations, rivalries and wars are what it reads.
+- `country_leverage_resistance_add` of 500 or more still keeps a country out of every bloc (`te_df_may_enter`).
+- The common currency counts through the monetary system (`te_mon_is_union_adopter`), so the start's own currency setup carries it.
+
+**What the engine doesn't allow** for one identity:
+
+- The leader's place can't be put to a vote. A member with 1.2 times the leader's prestige for a year takes over
+  (defines, one figure for all blocs), so a candidate must still have less prestige than the leader or a lower rank.
+- The leader can always expel a member. A subject follows its overlord in and out.
+- A standing bloc can't change identity: a Trade League stays one.
+- Cohesion moves a point a week at most. The identity's modifier blocks take no condition.
+- Nothing fires when a country joins or leaves, so the monthly pulse finds a former member by the variables it carries.
+- Other blocs may still draw a member away by leverage.
+
+### The shared threat
+
+`te_shared_threat_measure` (`te_shared_threat_effects.txt`) works for **any group of countries**: fill the temporary list
+`te_threat_members`, call it from a country, and read `local_var:te_thr_best` (0 to 100) and `scope:te_threat_from`. It looks at each
+outsider with 15% of the group's army and navy power projection or more, and asks each member whether it is afraid: fully
+where the outsider fights it or a country on its border, by half for a rival, cold relations or an infamous neighbor. Friends (relations
+cordial or better) and allies frighten nobody. The score is strength (full at 50% of the group's) times fear (full when
+members with half the group's prestige are fully afraid). It stores nothing: the Framework's pulse keeps the figure on every member and lets it
+fade by 1.67 a month. Only the Framework calls it today; loyalty in International Organizations is meant to read it next. Call it once
+in an effect, since a temporary list can't be emptied.
+
 ## Creditors' Consortium
 
 One of the two identities added on 2026-11-16, beside the Research Commons: members are bound by credit. The leader stands behind every other member's debts, and a member that defaults is rescued on the leader's terms. Design: `docs/superpowers/specs/2026-11-16-power-bloc-identities-design.md` § 5. Script: `te_creditors_consortium_*.txt` (scripted triggers, script values, effects, on-actions, laws, static modifiers, principles and principle groups), `events/te_creditors_consortium_events.txt` (`te_cc`), `events/te_debug_cc_events.txt` (`te_debug_cc.1`, the console read-out). The identity itself is in `extra_power_bloc_identities.txt`; `test_creditors_consortium.py` pins the structure; play-test rows and self-checks: `docs/testing/power-bloc-identities-playtest.md`. Script names start `te_cred_` because the construction-cost system already owns `te_cc_` for its variables; the events keep the spec's `te_cc` namespace.
