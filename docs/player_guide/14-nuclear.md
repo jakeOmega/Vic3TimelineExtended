@@ -959,10 +959,23 @@ kills 1% of the state's people and leaves Nuclear Fallout for a year
 country that owns one of those states and is neither you nor your target loses
 15 relations with you.
 
-The smoke and dust also cool the whole world for a year or two, about a degree
-for every twenty cities at the peak, which costs every country through [Climate
-Dislocation](15-climate.md#the-climate-warming-modifier) while the Global
-Warming setting is on. A tactical strike spreads no fallout.
+The smoke and dust also cool the whole world while the Global Warming setting is
+on, by 0.08 °C for each warhead on a city and 0.03 °C for each on Forces, up to
+7 °C. About a sixth of it settles each year. The cold costs every country, at war
+or not, through [Climate
+Dislocation](15-climate.md#the-climate-warming-modifier), and the farms suffer
+most:
+
+| Warheads landed on cities | Cooling at the peak | Farm throughput |
+|---|---|---|
+| 2 | 0.2 °C | −3 points |
+| 10 | 0.8 °C | −15 points |
+| 50 | 4 °C | −76 points; still −44 after three years |
+| 90 or more | 7 °C | −133 points; still −54 after five years |
+
+Your farms' own bonuses offset part of that, so with +50% throughput, fifty
+warheads halve the harvest. Expect hunger everywhere after a large exchange. A
+tactical strike spreads no fallout and lifts no smoke.
 
 A tactical strike that lands kills half the soldiers and officers in the state
 and a few civilians, and stops unit training there for a while. As a first use
