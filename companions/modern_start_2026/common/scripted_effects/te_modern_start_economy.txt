@@ -41,6 +41,28 @@ te_modern_start_steady_unions = {
 	}
 }
 
+# No scope, while history loads. The act a central bank already answers to (data/mandates.csv). The bank runs it from the first
+# day, without the main mod's year of waiting, and lenders have long believed an inflation target. Without an act, the main mod
+# asks what the bank is for as the campaign opens (te_mandate.1)
+te_modern_start_inflation_targeting = {
+	c:$TAG$ ?= {
+		active_law:lawgroup_financial_regulation ?= {
+			add_amendment = { type = amendment_cb_inflation_targeting sponsor = PREV.ig:ig_industrialists cooldown = 60 }
+		}
+		set_variable = { name = te_mon_mandate value = 4 }
+		set_variable = { name = te_mon_mandate_cred value = te_mon_mandate_cred_inflation }
+	}
+}
+
+te_modern_start_dual_mandate = {
+	c:$TAG$ ?= {
+		active_law:lawgroup_financial_regulation ?= {
+			add_amendment = { type = amendment_cb_dual_mandate sponsor = PREV.ig:ig_trade_unions cooldown = 60 }
+		}
+		set_variable = { name = te_mon_mandate value = 1 }
+	}
+}
+
 # No scope. The members of the EU without the euro: the AI took four of them into it in the thirteenth to fifteenth test
 # games. The main mod's lock on adopting again after leaving keeps them out for ten years. It has to come while history
 # loads: the AI adopts as the campaign opens, before te_modern_start_economy_opening, which gives a player the choice back
@@ -140,6 +162,19 @@ te_modern_start_economy_selfcheck = {
 	}
 	else = {
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_money (two months in, American inflation and rates should be below 8, Turkish ones above 15, Venezuelan inflation above 40, and Panama and Ecuador on the dollar: the variables of history/countries/zz_te_modern_start_money.txt were not kept. The money lines have the figures)"
+	}
+	if = {
+		limit = {
+			c:USA ?= { te_mon_has_dual_act = yes var:te_mon_mandate = 1 }
+			c:GER ?= { te_mon_has_it_act = yes var:te_mon_mandate = 4 }
+			c:GBR ?= { te_mon_has_it_act = yes var:te_mon_mandate = 4 }
+			c:JAP ?= { te_mon_has_it_act = yes var:te_mon_mandate = 4 }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_central_banks date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else_if = {
+		limit = { c:USA ?= { te_mon_full_system = yes } }
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_central_banks (the United States should have the Dual Mandate Act, Germany, Britain and Japan the Inflation Targeting Act, and their banks should run them: te_modern_start_central_bank_acts did not take)"
 	}
 	if = {
 		limit = {
