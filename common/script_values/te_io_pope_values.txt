@@ -492,7 +492,6 @@ te_io_why_chtemper = {
 			limit = {
 				OR = {
 					has_law_or_variant = law_type:law_peasant_proprietorship
-					has_law_or_variant = law_type:law_homesteading
 					has_law_or_variant = law_type:law_collectivized_agriculture
 				}
 			}
@@ -502,9 +501,8 @@ te_io_why_chtemper = {
 			limit = {
 				OR = {
 					has_law_or_variant = law_type:law_serfdom
-					has_law_or_variant = law_type:law_manorialism
-					has_law_or_variant = law_type:law_latifundias
-					has_law_or_variant = law_type:law_expanded_latifundias
+					has_law = law_type:law_latifundias
+					has_law = law_type:law_expanded_latifundias
 				}
 			}
 			add = -10
