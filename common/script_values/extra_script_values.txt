@@ -576,6 +576,31 @@ nuclear_ai_stockpile_cap = {
 	multiply = 2
 }
 
+# The most funding steps an AI puts in before its first bomb (2026-12-31), by
+# how much it needs one: every step its innovation allows while nobody has the
+# bomb; one while a friend has it, or no one it has to fear; two with only an
+# unfriendly power armed, and three in a war or a crisis with one. A step is 1
+# progress a month of the 100. After the first bomb nuclear_ai_desired_stockpile
+# decides alone. Country scope; read by the two funding buttons.
+nuclear_ai_first_bomb_funding = {
+	value = 1000
+	if = {
+		limit = { nuclear_program_another_has_bomb = yes }
+		value = 1
+		if = {
+			limit = {
+				nuclear_program_friend_has_bomb = no
+				nd_has_plausible_attacker = yes
+			}
+			value = 2
+			if = {
+				limit = { nuclear_program_faces_armed_enemy = yes }
+				value = 3
+			}
+		}
+	}
+}
+
 # How keen the AI is to demand a Nuclear Program Freeze from
 # scope:source_country, the country that would be frozen: the article's
 # proposal_weight (asking for it in a treaty) and wargoal_score_multiplier
