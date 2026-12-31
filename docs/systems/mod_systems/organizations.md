@@ -319,6 +319,7 @@ against the same targets. Each member that voted for it loses 30 relations with 
 engine's own embargo pact on it, if one can stand then: relations Poor or worse, no trade privilege or investment rights between
 them (`te_io_joint_stands`). Who voted against stays out and loses 10 relations with each that takes part.
 
+- **With a cause** (a conquest, a nuclear program and more; [Sanctions with a Cause](sanctions.md)) it needs no poor relations, the vote is easier, and it ends when the cause does.
 - **What it costs.** The pact's price can't read membership, so half of it is taken off the member's seat instead: `te_io_price_due` is
   `te_io_price` less `te_io_joint_cover` (50, or 100 for a great power, by the engine's rank multiples; `JointEmbargoTest` holds
   them together).

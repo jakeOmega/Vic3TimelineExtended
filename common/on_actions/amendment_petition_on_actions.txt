@@ -32,6 +32,7 @@ on_yearly_pulse_country = {
 		te_amendment_petition_naturalization_by_residence
 		te_amendment_petition_citizenship_through_service
 		te_amendment_petition_citizenship_by_investment
+		te_amendment_petition_sanctions_act
 		te_amendment_petition_official_bilingualism
 		te_amendment_petition_national_champion_exemption
 		te_amendment_petition_cooperative_preference
@@ -327,6 +328,15 @@ te_amendment_petition_citizenship_through_service = {
 	random_events = {
 		750 = 0
 		250 = amendment_petition_events.31
+	}
+}
+
+# So the Next Government Can't: sanctions kept up for years are a lasting
+# situation. 5%.
+te_amendment_petition_sanctions_act = {
+	random_events = {
+		950 = 0
+		50 = amendment_petition_events.33
 	}
 }
 

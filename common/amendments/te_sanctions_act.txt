@@ -1,0 +1,31 @@
+﻿# The Sanctions Act: sanctions written into law (docs/systems/mod_systems/sanctions.md), as America's on Cuba were in 1996. Script
+# reads it (te_sx_has_act), so it carries no modifier and its description says what it does. Way in:
+# amendment_petition_events.33. Way out: its repeal, or another trade law.
+amendment_sanctions_act = {
+	parent = law_protectionism
+
+	allowed_laws = {
+		law_mercantilism
+		law_protectionism
+		law_free_trade
+	}
+
+	possible = {
+		always = yes
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	# The point of it is that the government can't change its mind. With nobody left to sanction it goes.
+	ai_will_revoke = {
+		NOT = { has_variable_list = te_sx_on }
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0
+}

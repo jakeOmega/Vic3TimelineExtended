@@ -1,0 +1,7 @@
+﻿# Nobody sanctions us any more (te_sx_target_month).
+te_sx_msg_lifted = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}

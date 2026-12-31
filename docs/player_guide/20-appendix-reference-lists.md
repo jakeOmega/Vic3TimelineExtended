@@ -91,6 +91,7 @@ you qualify.
 | Naturalization by Residence (*The Years They Have Lived Here*) | A culture in one of your incorporated states is still more than 10 acceptance short because its community is new | 2.5% | Intelligentsia, or Trade Unions |
 | Citizenship Through Service (*Nineteen of the Sixty*) | You are at war, and some of your soldiers are below 60 acceptance | 25% | Armed Forces |
 | Citizenship by Investment (*No Box for the Mill*) | Some of your aristocrats or capitalists are below 60 acceptance | 2.5% | Industrialists |
+| Sanctions Act (*So That It Stays*) | You have kept [sanctions](09-diplomacy.md#sanctions-with-a-cause) for five years | 5% | Armed Forces, or Petite Bourgeoisie |
 | Official Bilingualism (*A Second Official Tongue*) | Under 80% of your population belongs to your primary cultures, and the minority stirs as for The Old Letters | 5% | Intelligentsia, or Trade Unions |
 | National Champion Exemption (*Too Large to Break*) | You have a company, and a banking-cycle panic or downturn, a fall in power rank or a default, or, with Private Actors on, a firm's cartel | 10% | Industrialists |
 | Worker Cooperative Preference (*The Workers' Own Firms*) | A labor movement has 5% support, and the Trade Unions are powerful or in government | 5% | Trade Unions |

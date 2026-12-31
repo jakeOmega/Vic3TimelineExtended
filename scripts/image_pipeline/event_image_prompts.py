@@ -745,7 +745,7 @@ IMAGES = {
     "trade_war_sanctions": {
         "prompt": "A port with cargo ships being turned away: customs officials stamp DENIED on shipping manifests, crates sit impounded on the docks. Flag-draped containers from the sanctioned nation stack up. The economic warfare of trade embargoes.",
         "style": "oil painting, contemporary realism, industrial port",
-        "events": [],
+        "events": ["amendment_petition_events.33"],
     },
     "cyber_warfare_operations": {
         "prompt": "A military cyber operations center: rows of monitors displaying code, network maps, and intrusion alerts. Uniformed personnel in a dark room lit only by screens. Digital warfare being waged in silence.",
@@ -2640,7 +2640,7 @@ IMAGES = {
     "diplomatic_meeting": {
         "prompt": "At the left of the frame, a trade adviser in a dark suit stands at the end of a long polished mahogany council table, holding up a document bound in plain dark leather as he speaks; ministers in dark suits sit along both sides of the table listening, small down its length. The room has a parquet floor and tall windows hung with heavy cream curtains; the right of the frame is the far end of the table and the curtained windows.",
         "style": "oil painting, academic art, soft afternoon light",
-        "events": ["decolonization_events.60", "te_cfl.10", "te_cfl.13", "te_io_events.1", "te_occ.3"],
+        "events": ["decolonization_events.60", "te_cfl.10", "te_cfl.13", "te_io_events.1", "te_occ.3", "te_sx_events.2"],
     },
     "genetic_engineering": {
         "prompt": "At the left of the frame, a plant scientist in a white coat and rubber gloves kneels in a long glass greenhouse, lifting a young cotton plant from a tray of seedlings to look at its roots. Rows of potted maize and soybean plants on steel benches run into the distance; the right of the frame is the sunlit glass roof and the green rows.",
@@ -2684,7 +2684,7 @@ IMAGES = {
     "trade_embargo": {
         "prompt": "At the left of the frame, a rust-streaked cargo steamer lies idle at anchor outside a harbour, low in the water with its holds closed, gulls on its rail. Inside the breakwater the cranes stand still above empty quays and stacks of unclaimed crates. The right of the frame is grey sea and a low overcast sky.",
         "style": "oil painting, realism, grey overcast light",
-        "events": ["international_relations_events.5"],
+        "events": ["international_relations_events.5", "te_sx_events.1"],
     },
     "un_assembly": {
         "prompt": "At the left of the frame, a lone delegate in a dark suit, seen from behind, stands at a plain pale-wood lectern on a low stage, speaking to a vast modern assembly hall that is nearly empty: curved rows of wooden desks sweep away to the right with only a handful of delegates scattered among them. The back wall is tall windows with drawn curtains; soft ceiling lights.",

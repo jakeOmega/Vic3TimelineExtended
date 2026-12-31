@@ -141,3 +141,8 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 51. The host leaves after the work is finished: the rewards are gone within a month, it has the 10 infamy once and not each month, and both sides of it are back if it rejoins.
 54. Shared intelligence (2026-12-31), AI game past Intergovernmental Organizations: some are founded, `network_found` lines come, and `spy_expelled` is rare. A pool that founds and
     closes over and over means the stance swings with the bonus.
+60. Sanctions with a cause (2026-12-31), an AI game past International Trade: `debug.log` has `TE_SANCTIONS land_taken` with `cause=1` after a conquest from a recognized country
+    (never 1: the play can't be read as the goal is enforced; fall back to `on_diplo_play_war_start`), and later some `laid`. Few `lost` lines.
+61. The influence: a country with sanctions shows an embargo at 100 or more and Sanctions with a Cause giving back three quarters of it, no more, also after its rank changed.
+62. A cause that ends (peace gives the land back, a program frozen): within two months the AI's embargoes on it are gone (`cause_gone`), an organization's too, and so is Sanctioned.
+63. With the Sanctions Act on a player's trade law, the embargo's break button is shut with the reason, and an organization's lifting vote leaves ours standing.

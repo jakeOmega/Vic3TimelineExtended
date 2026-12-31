@@ -1,0 +1,124 @@
+"""Sanctions with a cause (docs/systems/mod_systems/sanctions.md): the replaced embargo is vanilla's but for the few places
+that ask for a cause, every cause is known everywhere one is read, no rule names a country, and what the system puts on a
+country has one place that takes it off again."""
+import json
+import re
+import unittest
+from pathlib import Path
+
+from paradox_file_parser import ParadoxFileParser
+
+ROOT = Path(__file__).resolve().parent
+
+
+def code(rel):
+    return re.sub(r"#[^\n]*", "", (ROOT / rel).read_text(encoding="utf-8-sig"))
+
+
+EFFECTS = code("common/scripted_effects/te_sanctions_effects.txt")
+TRIGGERS = code("common/scripted_triggers/te_sanctions_triggers.txt")
+VALUES = code("common/script_values/te_sanctions_values.txt")
+CUSTOM = code("common/customizable_localization/te_sanctions_custom_loc.txt")
+IO_EFFECTS = code("common/scripted_effects/te_io_effects.txt")
+FILES = [p for d in ("common", "events") for p in (ROOT / d).rglob("te_sanctions_*.txt")] + [
+    ROOT / "common/diplomatic_actions/te_embargo.txt"]
+
+
+def block(text, name):
+    m = re.search(rf"^{name} = \{{(.*?)^\}}", text, re.M | re.S)
+    assert m, name
+    return m.group(1)
+
+
+def plain(node):
+    """The parser's and the snapshot's nesting as comparable text."""
+    return json.loads(json.dumps(node))
+
+
+def find(node, key):
+    if isinstance(node, dict):
+        if key in node:
+            return node[key]
+        for value in node.values():
+            hit = find(value, key)
+            if hit is not None:
+                return hit
+    return None
+
+
+class EmbargoTest(unittest.TestCase):
+    def test_the_rest_is_vanillas(self):
+        parser = ParadoxFileParser()
+        parser.parse_file(str(ROOT / "common/diplomatic_actions/te_embargo.txt"))
+        ours = next(v for k, v in parser.data.items() if k.endswith("embargo"))
+        ours = plain(ours)
+        vanilla = find(json.loads((ROOT / "vanilla_parsed/common/diplomatic_actions.json").read_text()), "embargo")
+        ours, vanilla = ours[-1], vanilla[-1]
+        self.assertEqual(ours["accept_effect"][1].pop("te_sx_accept"), ["=", "yes"])
+        pact, theirs = ours["pact"][1], vanilla["pact"][1]
+        self.assertIn("te_sx_act_holds", json.dumps(pact.pop("actor_can_break")))
+        self.assertIn("te_sx_stands", json.dumps(ours["ai"][1]["will_break"][1].pop("NOT")))
+        need, need_vanilla = pact.pop("requirement_to_maintain"), theirs["requirement_to_maintain"]
+        self.assertEqual(len(need), len(need_vanilla))
+        changed = [json.dumps(b) for a, b in zip(need, need_vanilla) if a != b]
+        self.assertEqual(len(changed), 2)
+        self.assertIn("has_diplomatic_relevance", changed[0])
+        self.assertIn("relations_threshold:poor", changed[1])
+        theirs = {k: v for k, v in theirs.items() if k != "requirement_to_maintain"}
+        self.assertEqual(pact, theirs)
+        for key in vanilla:
+            if key != "pact":
+                self.assertEqual(ours[key], vanilla[key], key)
+
+    def test_sorts_before_a_companions_own(self):
+        self.assertLess("te_embargo.txt", "te_modern_start_embargo.txt")
+
+
+class CausesTest(unittest.TestCase):
+    CAUSES = {"te_sx_c1", "te_sx_c2", "te_sx_c3", "te_sx_c4"}
+
+    def test_every_cause_is_read_everywhere(self):
+        for text, name in ((TRIGGERS, "te_sx_any_cause"), (TRIGGERS, "te_sx_cause_for"), (CUSTOM, "te_sx_cause_t"),
+                           (EFFECTS, "te_sx_causes")):
+            self.assertEqual(set(re.findall(r"te_sx_c\d", block(text, name))), self.CAUSES, name)
+
+    def test_seized_property_is_the_claimants(self):
+        self.assertRegex(block(TRIGGERS, "te_sx_cause_for"),
+                         r"AND = \{\s*has_variable = te_sx_c3\s*var:te_nz_claimant \?= \$S\$")
+
+    def test_nothing_names_a_country(self):
+        for path in FILES:
+            text = re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig"))
+            self.assertIsNone(re.search(r"\bc:[A-Z]{3}\b|\btag = ", text), path.name)
+
+    def test_a_scripted_claim_leaves_the_transfer_mark_alone(self):
+        """te_sx_vx is only taken off by te_sx_events.3, which a start's history doesn't fire."""
+        self.assertNotIn("te_sx_vx", block(EFFECTS, "te_sx_took_from"))
+
+
+class UpkeepTest(unittest.TestCase):
+    def test_one_place_for_each_modifier(self):
+        for name, home in (("te_sx_upkeep", "te_sx_refund"), ("te_sx_bite", "te_sx_target_month")):
+            everywhere = "".join(p.read_text(encoding="utf-8-sig") for p in FILES)
+            self.assertEqual(len(re.findall(rf"name = {name} multiplier", everywhere)), 1)
+            body = block(EFFECTS, home)
+            self.assertLess(body.index(f"remove_modifier = {name}"), body.index(f"name = {name} multiplier"))
+
+    def test_a_quarter_is_left_to_pay(self):
+        """The pact costs twice te_io_joint_cover (JointEmbargoTest)."""
+        shares = [float(x) for x in re.findall(r"multiply = ([\d.]+)", block(VALUES, "te_sx_back_one"))]
+        self.assertEqual(shares, [1.5, 0.5])
+        self.assertIn("subtract = te_io_joint_cover", block(VALUES, "te_sx_back_one"))
+
+    def test_the_act_keeps_what_others_lay(self):
+        for text, name in ((IO_EFFECTS, "te_io_joint_unlay"),
+                           (code("common/scripted_effects/un_teeth_effects.txt"), "un_teeth_lift_embargoes")):
+            self.assertIn("te_sx_act_holds", block(text, name))
+
+    def test_a_joint_embargo_ends_with_its_cause(self):
+        self.assertIn("has_variable = te_io_jc", block(IO_EFFECTS, "te_io_joint_month"))
+        self.assertIn("te_io_jc", block(IO_EFFECTS, "te_io_joint_end"))
+
+
+if __name__ == "__main__":
+    unittest.main()
