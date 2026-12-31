@@ -628,6 +628,8 @@ class _Engine:
         # the bonuses of a broadly skilled public come off outside Full in the yearly country pulse (2026-12-24)
         skills = _raw_blocks([SKILLS_EFFECTS])
         self.effects.update({n: skills[n] for n in ("te_demog_sk_public_clear", "te_demog_sk_public_off")})
+        self.effects.update({n: b for n, b in _raw_blocks(
+            [ROOT / "common/scripted_effects/te_ig_attraction_effects.txt"]).items() if n == "te_ig_attraction_clear"})
         # the self-check rate_below_measured (2026-10-20) reads globals and writes debug_log lines:
         # test_demographics_rate_floor runs it
         self.effects.update({"te_demog_rbm_selfcheck_flows": "", "te_demog_rbm_selfcheck_arm": ""})

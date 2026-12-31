@@ -1398,7 +1398,13 @@ class ValidationRoutes:
                 {
                     "pattern": "common/interest_groups/zz_te_ig_attraction.txt",
                     "owner": "scripts/generators/gen_ig_attraction.py",
-                    "input": "vanilla Petty Bourgeoisie and Trade Unions pop_weight",
+                    "input": "vanilla interest groups' pop_weight",
+                    "header_marker": True,
+                },
+                {
+                    "pattern": "common/interest_groups/00_devout.txt",
+                    "owner": "scripts/generators/gen_ig_attraction.py",
+                    "input": "vanilla 00_devout.txt",
                     "header_marker": True,
                 },
                 {
