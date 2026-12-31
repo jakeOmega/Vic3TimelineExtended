@@ -1347,6 +1347,18 @@ class SystemsTest(unittest.TestCase):
         cls.known = {tag: nations.nation_techs(row) for tag, row in cls.rows.items()}
         cls.laws = {tag: nations.nation_laws(row) for tag, row in cls.rows.items()}
 
+    def test_laws_go_by_the_name_a_player_reads(self):
+        """Forced Heirship is law_equal_inheritance and Capital Fleet law_professional_navy (docs/nations_method.md)."""
+        def holders(law):
+            return {tag for tag, laws in self.laws.items() if f"law_{law}" in laws.values()}
+        self.assertEqual({"USA", "GBR", "FRA", "ARG", "BRZ", "CHL"}, holders("professional_navy"))
+        self.assertEqual({"RUS"}, holders("jeune_ecole"))
+        self.assertEqual({"JAP", "TNG"}, holders("primogeniture"))
+        self.assertLessEqual({"USA", "GBR", "CAN", "MEX", "SIA", "LIB"}, holders("free_testation"))
+        self.assertLessEqual({"FRA", "RUS", "EGY", "PER", "BRZ"}, holders("equal_inheritance"))
+        inland = {"AFG", "AUS", "BHU", "BOL", "CZH", "ETH", "HUN", "LAO", "LUX", "MGL", "NEP", "PRG", "RHS", "SWI", "TIB"}
+        self.assertLessEqual(inland, holders("merchant_navy"))
+
     def test_three_countries_have_their_standing(self):
         """The Soviet Union opens above Britain, and Italy below a major power (docs/systems_method.md, "Standing")."""
         history = (MOD / "common/history/countries/zz_te_late_start_standing.txt").read_text(encoding="utf-8-sig")
