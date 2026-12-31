@@ -271,6 +271,9 @@ class EntryTest(unittest.TestCase):
         self.assertEqual(body.count("outcome = {"), 5)
         for how in (1, 2, 3, 4):
             self.assertIn(f"var:te_pa_pje_end_1 ?= {how}", body)
+        # A bare variable test has no text of its own: the entry's "Will complete if" showed the trigger's raw name.
+        for how, why in ((1, "kept"), (2, "broken"), (3, "honored"), (4, "moot")):
+            self.assertRegex(body, rf"custom_tooltip = \{{\s*text = je_te_pa_pledge_{why}_if\s*var:te_pa_pje_end_1 \?= {how}\s*\}}")
         self.assertIn("te_pa_pje_lost = { N = 1 }", body)
         self.assertIn("flags = { hidden invalid_outcome }", body)
         self.assertEqual(body.count("te_pa_pje_close = { N = 1 }"), 5)
