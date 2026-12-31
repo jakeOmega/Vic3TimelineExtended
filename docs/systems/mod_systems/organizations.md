@@ -37,6 +37,7 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 | Standards | Railways | none | +2% infrastructure, +2% trade capacity, for each standard adopted (§ Standards) |
 | A cause | nothing, Democracy or Rationalism, by the cause | none | +3 legitimacy, the rival cause's laws -10% to pass ([leagues.md](leagues.md)) |
 | Relief | Modern Nursing | none | +3% recovery for each convention kept ([red_cross.md](red_cross.md)) |
+| A joint project | the work's own | none, but a share of the bill | the work's reward, by the part paid ([joint_projects.md](joint_projects.md)) |
 
 - **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_4` mark
   the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one
@@ -79,7 +80,10 @@ and basis 7 are its own.
 basis 8 are its own.
 
 **Purpose 7 is the Red Cross** ([red_cross.md](red_cross.md)): one body, for anyone, with no other purpose beside it. Names 701 and 710,
-emblem 18 and motion 10 are its own. The next purpose is 8.
+emblem 18 and motion 10 are its own.
+
+**Purpose 8 is a joint project** ([joint_projects.md](joint_projects.md)): one for each work, for anyone, with no other purpose beside it.
+Names 801 to 806 and 810 and emblem 19 are its own. The next purpose is 9, the next motion 11.
 
 ### Adding a purpose
 

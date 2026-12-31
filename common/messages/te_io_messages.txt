@@ -128,3 +128,27 @@ te_io_msg_host = {
 	notification_type = feed
 	color = neutral
 }
+
+# A joint project is finished: for its members.
+te_io_msg_work_done = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# The host of a finished project has left its members, or lost the land.
+te_io_msg_work_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The members have given up a project.
+te_io_msg_work_over = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}

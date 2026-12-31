@@ -700,6 +700,43 @@ te_io_why_relief = {
 		}
 	}
 }
+# What it gains by a joint project: the work in its own land above all, and nothing once it is finished, as only those who paid share
+# in it. Scope: country, with scope:te_io_o.
+te_io_why_joint = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_joint = yes } }
+		add = 25
+		if = {
+			limit = { te_io_jp_holds = yes }
+			add = 40
+		}
+		else_if = {
+			limit = {
+				te_io_outsider = yes
+				scope:te_io_o = { te_io_jp_done = yes }
+			}
+			add = -85
+		}
+		if = {
+			limit = {
+				scope:te_io_o = { te_io_jp_done = no }
+				gold_reserves <= 0
+			}
+			add = -40
+		}
+		# A canal is for those with ships to send through it.
+		if = {
+			limit = {
+				scope:te_io_o = { te_io_jp_canal = yes }
+				NOT = {
+					any_scope_state = { is_coastal = yes }
+				}
+			}
+			add = -25
+		}
+	}
+}
 te_io_st_need = {
 	value = te_io_why_shared
 	add = te_io_why_rival
@@ -709,6 +746,7 @@ te_io_st_need = {
 	add = te_io_why_cause
 	add = te_io_why_rome
 	add = te_io_why_relief
+	add = te_io_why_joint
 }
 
 # What speaks against it. Another of the same purpose, unless this one has the better bonus or
@@ -2163,6 +2201,7 @@ te_io_pk_count = {
 	add = te_io_pk_4_now
 	add = te_io_pk_6_now
 	add = te_io_pk_7_now
+	add = te_io_pk_8_now
 }
 # The parts of the world chosen: the founder's own continent whole, or, narrowed (te_io_pf), its own
 # part of it; and any others.

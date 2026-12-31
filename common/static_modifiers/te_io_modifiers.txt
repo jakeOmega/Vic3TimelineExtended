@@ -279,3 +279,42 @@ te_io_rc_relief = {
 	# Causes of Death: counted under infection and hunger, as other aid is (DEATH_CAUSE_TAGS)
 	state_death_cause_inf_mult = -0.3
 }
+
+# ---- joint projects (te_io_joint_effects.txt) ----
+# What it pays for the works in hand: pounds a week.
+te_io_mod_jpd = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
+}
+# Each finished work, times how well the member paid its part (te_io_jp_effort).
+te_io_mod_jp1 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_capacity_mult = 0.1
+	country_prestige_mult = 0.02
+}
+te_io_mod_jp2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_capacity_mult = 0.1
+	country_prestige_mult = 0.02
+}
+te_io_mod_jp3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_advantage_mult = 0.1
+	country_prestige_mult = 0.02
+}
+te_io_mod_jp4 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_space_race_progress_add = 0.3
+	country_prestige_mult = 0.02
+}
+te_io_mod_jp5 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_mult = 0.1
+	country_prestige_mult = 0.02
+}
+te_io_mod_jp6 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_mult = 0.05
+	country_prestige_mult = 0.02
+}
