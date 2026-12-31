@@ -185,6 +185,23 @@ te_modern_start_month = {
 			else = {
 				debug_log = "TE_SELF_CHECK OK modern_start_transit"
 			}
+			# Without the wait the United States was a candidate by now, and Sweden (te_modern_start_neighbors_may_unite)
+			if = {
+				limit = {
+					NOR = {
+						has_unification_candidate = ATU
+						has_unification_candidate = LTU
+						has_unification_candidate = SCA
+						has_unification_candidate = BHA
+						has_unification_candidate = NUS
+						has_unification_candidate = ZHO
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK modern_start_no_union_candidates"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_no_union_candidates (a country is a candidate to unite the Atlantic, the Latin nations, Scandinavia, India, Indonesia or China before 2036, so its neighbors can join it)"
+			}
 			debug_log = "TE_SELF_CHECK OK modern_start_month date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else_if = {

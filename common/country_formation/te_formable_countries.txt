@@ -12,10 +12,10 @@
 #
 # To compensate for losing the rank gate, each carries sophisticated
 # world-state gating in `possible`: external rank pressure (a top-3 GP
-# exists outside the region), bloc / treaty alignment with every major
-# regional constituent, and no rivalry / active war with any of them. The AI
-# also waits for an outside great power that outranks it, and for its partners
-# to have shared its power bloc for ten years.
+# exists outside the region), ten years' partnership with every major
+# regional constituent (a shared bloc or a close organization; subjects need no
+# years), and no rivalry / active war with any of them. The AI also waits for an
+# outside great power that outranks it, and for its bloc to be cohesive.
 # UNE is gated on a power-bloc supermajority instead (no external bloc
 # applies for a global unification). All gating triggers live in
 # common/scripted_triggers/formable_gating_triggers.txt.

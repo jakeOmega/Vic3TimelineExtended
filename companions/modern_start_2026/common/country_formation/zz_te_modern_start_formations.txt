@@ -1,7 +1,9 @@
 ﻿# Unifications the main mod's te_ai_may_found_unions doesn't reach and the AI could go for as 2026 opens. Scandinavia had
 # swallowed Sweden, Norway and Finland within a month in a 1946 test game. Kazakhstan alone has 44% of the states
-# Turkestan needs 40% of. The AI leaves them alone until te_ai_may_found_unions says yes; a player may form them at any time.
-# Each is vanilla's entry (game 1.15.3) with only ai_will_do changed.
+# Turkestan needs 40% of. The AI leaves them alone until te_ai_may_found_unions says yes.
+# Each is vanilla's entry (game 1.15.3) with only ai_will_do changed, and the line marked "Added" in Scandinavia's and Yugoslavia's.
+# That line keeps anyone from being a candidate before te_modern_start_neighbors_may_unite: only a candidate has supporters, and
+# it annexes them. A player who holds enough of the land may still form the country without them.
 
 REPLACE:SCA = {
 	geographic_region = geographic_region_scandinavia
@@ -29,6 +31,8 @@ REPLACE:SCA = {
 	max_num_formation_candidates = 3
 
 	can_be_formation_candidate = {
+		# Added: nobody joins in the first years
+		te_modern_start_neighbors_may_unite = yes
 		country_rank >= rank_value:minor_power
 		any_country_in_scandinavia = {
 			has_technology_researched = pan-nationalism
@@ -86,6 +90,8 @@ REPLACE:YUG = {
 
 	max_num_formation_candidates = 3 # For the odd Croatia, Serbia and Bulgaria FFA
 	can_be_formation_candidate = {
+		# Added: nobody joins in the first years
+		te_modern_start_neighbors_may_unite = yes
 		country_rank >= rank_value:major_power
 		NOR = { # Not Danubian State or HRE
 			c:AUS ?= this
