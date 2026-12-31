@@ -409,6 +409,12 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   means that `on_new_interest_group_leader` doesn't fire. A Soviet `Cooperative Ownership` line under a Vanguardist means that the
   injected `ai_will_do` isn't read. So does a `free speech in` line under one, or a `single-party rule ended in` line that comes
   with a voting law (both from December 30). Do the Soviet interest groups, happier with their laws now, still leave some unrest?
+- **Odd laws in Communist states** (from December 31, unplayed). No `TE_LATE_START State Eugenics or Traditional Vassalage in Communist`
+  line should come in an AI game, unless the country held the law before it turned Communist. One for the Soviet Union means that an
+  `INJECT` of `ai_will_do` doesn't reach a law of the main mod's.
+- **Ways to the sea** (from December 31, unplayed). Each January `TE_LATE_START ways to the sea` counts the ten transit treaties and
+  Switzerland's ships, after a `tie gone` line for each that is missing. `FRA SWI` should stand past October 1959 and `ITA AUS` and
+  `POL CZH` past December 1965, and Swiss GDP shouldn't drop. A war or a revolution may still end one: does the AI sign it again?
 - **Yugoslavia's merge** (from December 28, unplayed). It is worked out at about 38 to 44 years, with "Memories of the War" on
   Yugoslavia from the start. After a Yugoslav civil war, does the winner still have the modifier, at about the strength the
   loser's had reached?
