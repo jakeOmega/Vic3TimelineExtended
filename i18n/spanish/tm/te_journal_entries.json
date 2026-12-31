@@ -11467,9 +11467,17 @@
   "en": "We broke our pledge, and the petitioner counts it as a refusal.",
   "es": "Rompimos nuestro compromiso, y el peticionario lo cuenta como un rechazo."
  },
+ "je_te_pa_pledge_broken_if": {
+  "en": "The deadline passes with the pledge unkept",
+  "es": "El plazo vence sin que hayamos cumplido el compromiso"
+ },
  "je_te_pa_pledge_honored_conclusion_desc": {
   "en": "We moved against the country responsible, as we pledged. No treaty came of it, and the pledge is honored.",
   "es": "Actuamos contra el país responsable, como nos comprometimos. No obtuvimos ningún tratado, y el compromiso queda honrado."
+ },
+ "je_te_pa_pledge_honored_if": {
+  "en": "We move against a country that takes a concession we protect, though no treaty follows",
+  "es": "Actuamos contra un país que arrebata una concesión que protegemos, aunque no se obtenga ningún tratado"
  },
  "je_te_pa_pledge_invalid_conclusion_desc": {
   "en": "The pledge no longer stands.",
@@ -11479,9 +11487,17 @@
   "en": "We kept our pledge.",
   "es": "Cumplimos nuestro compromiso."
  },
+ "je_te_pa_pledge_kept_if": {
+  "en": "We keep the pledge",
+  "es": "Cumplimos el compromiso"
+ },
  "je_te_pa_pledge_moot_conclusion_desc": {
   "en": "The petitioner likes the law in force no less than the one we pledged. The pledge ends, and nothing is owed.",
   "es": "Al peticionario no le gusta menos la ley en vigor que la que prometimos. El compromiso termina y no se debe nada."
+ },
+ "je_te_pa_pledge_moot_if": {
+  "en": "At the deadline, the petitioner likes the law in force no less than the one we pledged",
+  "es": "Al vencer el plazo, al peticionario no le gusta menos la ley en vigor que la que prometimos"
  },
  "je_te_political_violence": {
   "en": "Political Violence",
