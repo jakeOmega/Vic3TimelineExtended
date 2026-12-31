@@ -211,7 +211,7 @@ the nuclear taboo costs](#what-the-nuclear-taboo-costs)).
 A later program is noticed at 75 progress on its first device: the great
 powers, its rivals and its neighbors get "A Bomb Nearly Built". A nuclear power
 can answer with a public ultimatum, or with a public denunciation where no
-crisis can be opened.
+crisis can be opened. The AI does either only at a taboo of 50 or more.
 
 When another country already threatens the proliferator over the bomb, a
 nuclear power can [back that demand](#backing-another-countrys-demand) instead.
@@ -1645,8 +1645,10 @@ decides which options you see.
 | Put more into our own program | Falling | You hold none and could add a funding step | One more funding step |
 | Build shelters and civil defense | Falling | You hold none | Civil Defense, below |
 
-Build shelters and civil defense gives Civil Defense for ten years. It costs a
-weekly sum set when you choose it, about 0.26% of your GDP a year, and halves the
+Build shelters and civil defense gives Civil Defense for ten years. It costs
+the wardens' pay, about 0.08% of your GDP a year, set when you choose it, and
+steel and tools for the shelters, about £10,000 a week for every 50 million
+people. It halves the
 war-support drain of facing a nuclear-armed enemy without the bomb (see [War
 support from mod systems](13-military.md#war-support-from-mod-systems)). These
 events and The Last Warhead are listed in [Nuclear taboo event

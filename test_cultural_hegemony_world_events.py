@@ -71,9 +71,8 @@ class TickTests(unittest.TestCase):
         # call, build, the gap, and the month the waiting stage takes to reach zero
         cycle = {k: c["ch_we_call_months"] + c["ch_we_build_months"] + gap + 1 for k, gap in gaps.items()}
         self.assertEqual(cycle, {"fair": 60, "games": 48, "cup": 48})
-        # the building modifier lasts the build
-        bill = block(read(EFFECTS), "ch_we_start_bill")
-        self.assertIn(f"months = {c['ch_we_build_months']}\n", bill)
+        for tier in (1, 2, 3):
+            self.assertIn(f"for {c['ch_we_build_months']} months", loc()[f"te_we_bid_goods_{tier}"])
 
     def test_the_games_and_the_cup_wait_for_their_technology(self):
         monthly = block(read(EFFECTS), "ch_we_monthly")
@@ -103,7 +102,7 @@ class BidTests(unittest.TestCase):
         tick = block(read(EFFECTS), "ch_we_tick")
         for tier in (1, 2, 3):
             self.assertRegex(tick, rf"limit = \{{ var:ch_we_\$E\$_bid = {tier} \}}\s*change_variable = \{{ name = ch_soft_power add = ch_we_refund_{tier} \}}")
-            self.assertRegex(tick, rf"limit = \{{ var:ch_we_\$E\$_bid = {tier} \}}\s*add_treasury = \{{ value = ch_we_lump_{tier} multiply = -1 \}}")
+            self.assertIn(f"ch_we_cost_{tier} <= ch_we_ai_bill_max", block(read(EFFECTS), "ch_we_tick"))
 
     def test_the_bid_reads_no_variable_it_sets(self):
         # an option's tooltip walks the effect and writes nothing (tooltip_walk_variable_audit)
@@ -180,7 +179,7 @@ class HostingTests(unittest.TestCase):
                 body = block(events, f"ch_world_events.{num}")
                 self.assertTrue(text[f"ch_world_events.{num}.d"].startswith("$ch_we_runup_line$"))
                 self.assertEqual(body.count("custom_tooltip = ch_we_runup_tt"), body.count("option = {"))
-        months = re.search(r"global_var:ch_we_\$E\$_timer = (\d+)\s*scope:ch_we_host = \{ has_modifier = ch_we_\$E\$_building \}\s*\}\s*scope:ch_we_host = \{\s*set_variable = \{ name = ch_we_event_code", tick)
+        months = re.search(r"global_var:ch_we_\$E\$_timer = (\d+)\s*scope:ch_we_host = \{ has_variable = ch_we_\$E\$_tier \}\s*\}\s*scope:ch_we_host = \{\s*set_variable = \{ name = ch_we_event_code", tick)
         self.assertIn(f"about {months.group(1)} months", text["ch_we_runup_line"])
         for outcome in ("triumph", "scandal", "protest", "empty"):
             self.assertTrue(text[f"ch_world_events.20.d_{outcome}"].startswith("$ch_we_held_line$"))
@@ -222,16 +221,14 @@ class HostingTests(unittest.TestCase):
             for name in re.findall(r"(?m)^(\w+) = \{", live)
             if re.search(r"\bmultiplier = [^\d\s-]", block(live, name))
         }
-        self.assertEqual(readers, {"ch_we_start_bill", "ch_we_team_home", "ch_we_show_hosting"})
-        for name in ("ch_we_start_bill", "ch_we_team_home"):
+        self.assertEqual(readers, {"ch_we_team_home", "ch_we_show_hosting"})
+        for name in ("ch_we_team_home",):
             self.assertEqual(len(re.findall(rf"\b{name} = ", live)), 1, f"{name} is for its hidden event alone")
-        for number, call in (("30", "ch_we_start_bill = { E = "), ("31", "ch_we_team_home = yes")):
+        for number, call in (("31", "ch_we_team_home = yes"),):
             event = block(events, f"ch_world_events.{number}")
             self.assertIn("hidden = yes", event)
             self.assertIn(call, event)
             self.assertIn(f"trigger_event = {{ id = ch_world_events.{number} }}", block(live, "ch_we_tick"))
-        for key in ("fair", "games", "cup"):
-            self.assertIn(f"ch_we_start_bill = {{ E = {key} }}", block(events, "ch_world_events.30"))
 
     def test_a_build_events_bill_prints_a_short_sum(self):
         """The engine's own line printed "loses £-8671242882.21" for a late game's bill (seen in game, 2026-12-22)."""
@@ -350,11 +347,34 @@ class GreeceTests(unittest.TestCase):
 
     def test_a_host_without_a_bid_pays_nothing(self):
         tick = block(read(EFFECTS), "ch_we_tick")
-        self.assertRegex(tick, r"limit = \{ var:ch_we_\$E\$_bid >= 1 \}\s*set_variable = ch_we_\$E\$_bill\s*trigger_event = \{ id = ch_world_events.30 \}")
+        self.assertRegex(tick, r"limit = \{ var:ch_we_\$E\$_bid >= 1 \}\s*set_variable = \{ name = ch_we_\$E\$_tier value = var:ch_we_\$E\$_bid \}")
+        self.assertIn("remove_variable = ch_we_$E$_tier", tick)
+        for key in ("fair", "games", "cup"):
+            sets = block(read(VALUES), f"ch_we_{key}_sets")
+            for line in (f"has_variable = ch_we_{key}_tier", f"global_var:ch_we_{key}_host = this", f"global_var:ch_we_{key}_stage = 2"):
+                self.assertIn(line, sets)
         self.assertRegex(tick, r"global_var:ch_we_code_now = 2\s*NOT = \{ has_global_variable = ch_we_bids_on \}\s*\}\s*ch_we_games_enter_all = yes")
         enter = block(read(EFFECTS), "ch_we_games_enter_all")
         self.assertIn("set_variable = { name = ch_we_games_bid value = 0 }", enter)
         self.assertIn("ScriptValue('te_we_games_cost')", loc()["te_we_games_building"])
+
+    def test_the_seat_of_government_buys_the_set_the_price_reads(self):
+        """1,000 at base: what the method's lines times the purchases come to (owner, 2026-12-31: goods, not GDP)."""
+        method = read(ROOT / "common/production_methods/te_seat_of_government_pms.txt")
+        modifiers = read(ROOT / "common/static_modifiers/extra_modifiers.txt")
+        bought = block(modifiers, "te_seat_event_purchase") + block(modifiers, "te_seat_event_art_purchase")
+        price, values = block(read(VALUES), "ch_we_set_price"), read(VALUES)
+        total = 0
+        for good, units, base in (("steel", 6, 50), ("glass", 5, 40), ("services", 10, 30), ("fine_art", 1, 200)):
+            line = float(re.search(rf"goods_input_{good}_add = (\d+)", method).group(1))
+            scale = float(re.search(rf"goods_input_{good}_mult = ([\d.]+)", bought).group(1))
+            self.assertAlmostEqual(line * scale, units, msg=good)
+            self.assertIn(f"multiply = {units * base} }}", price)
+            self.assertIn(f"ch_we_{good}_1 = {{ value = ch_we_sets_1 multiply = {units} }}", values)
+            total += units * base
+        self.assertEqual(total, 1000)
+        for name in ("ch_we_sets_1", "ch_we_cost_3", "ch_we_set_price"):
+            self.assertNotRegex(block(values, name), r"\bgdp\b")
 
     def test_small_countries_are_rare_hosts_of_a_drawn_games(self):
         weight = block(read(VALUES), "ch_we_no_bid_weight")

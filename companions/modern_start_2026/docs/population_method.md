@@ -49,6 +49,18 @@ wherever they live, such as Turks in Germany.
 **Primary cultures** follow the same figures: `data/countries/` for this mod's own countries, two hand-written files in
 `common/country_definitions/`, and `te_modern_start_people_setup` for vanilla's tags, whose definitions can't be read here.
 
+**African Americans** are not a primary culture of the United States. Its laws already give them nearly the full acceptance of
+one (Multicultural citizenship and minority protection; worked out at 85 to 90 of 100), and primary status would leave nothing of the
+discrimination that remains. So their communities open 20 points lower (`te_modern_start_community_start`), with the game's own
+penalty for a people new to a state. It fades by a point a year. The 20 is a judgment, not a measurement.
+
+- The penalty is on every people of African heritage, because a people assimilates into the most accepted one of its heritage group
+  in a state: with it on one alone, African Americans would turn into Afro-Caribbeans.
+- `te_modern_start_people_communities` takes the heritage group as a parameter, so it serves any country.
+- As a side effect the Petty Bourgeoisie, which only takes primary cultures, loses its African American supporters.
+- Brazil, Cuba and the Dominican Republic still count their peoples of African descent as primary.
+- Not seen in a game yet. `TE_SELF_CHECK modern_start_communities` reads Georgia on February 1.
+
 ## After a change
 
 Run `build_population.py`, `build_ages.py` and `build_economy.py`. The next steps depend on people, because buildings and jobs

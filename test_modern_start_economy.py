@@ -45,6 +45,11 @@ def script(name):
     return (MOD / "common" / name).read_text(encoding="utf-8-sig")
 
 
+def script_event(name):
+    text = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig")
+    return text.split(f"\n{name} = {{")[1].split("\n}")[0]
+
+
 class EconomyTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -172,6 +177,31 @@ class EuropeanUnionTest(unittest.TestCase):
         history = (MOD / "common/history/power_blocs/te_modern_start_power_blocs.txt").read_text(encoding="utf-8-sig")
         self.assertIn("name = te_modern_start_eu_treaties", history)
 
+    def test_it_is_a_union_by_treaty_with_a_shared_market(self):
+        """The Diplomatic Framework shares no market by itself. Without the expansion it doesn't exist, and a trade league does."""
+        history = (MOD / "common/history/power_blocs/te_modern_start_power_blocs.txt").read_text(encoding="utf-8-sig")
+        union, league = history.split("\t\telse = {")
+        self.assertIn("identity = identity_diplomatic\n", union)
+        self.assertIn("add_principle = principle_market_unification_2 ", union)
+        self.assertIn("te_df_close_union = { UNTIL = 2028 }", union)
+        self.assertIn("identity = identity_trade_league\n", league)
+        members = [re.findall(r"\bmember = c:(\w+)", text) for text in (union, league)]
+        self.assertEqual(26, len(set(members[0])))
+        self.assertEqual(*members)
+        self.assertEqual(set(members[0]), set(re.findall(r"add_leverage = \{ target = c:(\w+)", history)))
+
+    def test_its_own_cohesion_is_logged_term_by_term(self):
+        """The stand-in is worth what the log takes off, and every term of the main mod's is there."""
+        values = script("script_values/zz_te_modern_start_systems.txt")
+        modifiers = script("static_modifiers/te_modern_start_modifiers.txt")
+        bonus = re.search(r"te_modern_start_eu_treaties = \{[^}]*power_bloc_cohesion_add = (\d+)", modifiers)[1]
+        self.assertIn(f"subtract = {bonus}\n", values)
+        identity = (REPO / "common/power_bloc_identities/extra_power_bloc_identities.txt").read_text(encoding="utf-8-sig")
+        theirs = identity.split("identity_diplomatic = {")[1].split("\n\tcohesion = {")[1].split("\n\t}")[0]
+        own = values.split("te_modern_start_eu_own_cohesion = {")[1].split("\n}")[0]
+        self.assertEqual(set(re.findall(r"te_df_coh_\w+", theirs)), set(re.findall(r"te_df_coh_\w+", own)))
+        self.assertEqual(9, theirs.count("desc = "), "a new term: add it to te_modern_start_eu_own_cohesion")
+
 
 class MoneyTest(EconomyTest):
     def test_tables_and_files_have_no_problems(self):
@@ -210,7 +240,10 @@ class MoneyTest(EconomyTest):
 
     def test_members_of_the_euro_have_no_peg(self):
         """The opening script has them adopt the euro, which a country with a peg can't."""
-        adopters = set(re.findall(r"c:(\w+) \?= \{ trigger_event = \{ id = te_modern_start_nations\.13 ", script("on_actions/zz_te_modern_start_on_actions.txt")))
+        text = script("scripted_effects/te_modern_start_economy.txt")
+        opening = text.split("\nte_modern_start_euro_members = {")[1].split("\n}")[0]
+        self.assertIn("te_modern_start_euro_members = yes", text.split("\nte_modern_start_economy_opening = {")[1].split("\n}")[0])
+        adopters = set(re.findall(r"c:(\w+) \?= \{ trigger_event = \{ id = te_modern_start_nations\.13 ", opening))
         event = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig")
         self.assertIn("te_mon_effect_union_adopt = yes", event.split("te_modern_start_nations.13 = {")[1])
         kept = set(re.findall(r"te_modern_start_keep_own_money = \{ TAG = (\w+) \}", script("scripted_effects/te_modern_start_economy.txt")))
@@ -552,6 +585,26 @@ class ProductionMethods(unittest.TestCase):
         setup = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_setup = {")[1].split("\n}")[0]
         for tag in ("CZE", "DEN", "HUN", "POL", "ROM", "SWE"):
             self.assertIn(f"te_modern_start_keep_own_money = {{ TAG = {tag} }}", setup)
+        # The AI gives an opt-out up from 60 support, and Denmark's reads 61 until its survey is set
+        self.assertNotIn("te_mon_union_give_opt_out", setup)
+
+    def test_support_for_the_euro_waits_for_the_members(self):
+        """It counts them, so it is set days after they adopt, for the six outside, and checked there: an election moves it."""
+        text = script("scripted_effects/te_modern_start_economy.txt")
+        block = text.split("te_modern_start_euro_support = {")[1].split("\n}")[0]
+        self.assertLess(block.index("te_mon_union_set_support"), block.index("c:DEN ?= { te_mon_union_give_opt_out = yes }"))
+        said = dict(re.findall(r"c:(\w+) \?= \{ te_mon_union_set_support = \{ TO = (\d+) \} \}", block))
+        self.assertEqual({"CZE", "DEN", "HUN", "POL", "ROM", "SWE"}, set(said))
+        names = {"CZE": "Czechia", "DEN": "Denmark", "HUN": "Hungary", "POL": "Poland", "ROM": "Romania", "SWE": "Sweden"}
+        method = (MOD / "docs/money_method.md").read_text(encoding="utf-8")
+        for tag, share in said.items():
+            self.assertIn(f"| {names[tag]} | {share}% |", method)
+        month = script("on_actions/zz_te_modern_start_on_actions.txt")
+        self.assertIn("id = te_modern_start_nations.14 days = 3 }", month)
+        event = script_event("te_modern_start_nations.14")
+        self.assertLess(event.index("te_modern_start_euro_support = yes"), event.index("te_modern_start_euro_support_check = yes"))
+        check = text.split("te_modern_start_euro_support_check = {")[1].split("\n}")[0]
+        self.assertEqual(said, dict(re.findall(r"te_modern_start_supports_euro = \{ TAG = (\w+) SHARE = (\d+) \}", check)))
 
     def test_methods_need_no_power_on_the_opening_day(self):
         """The copies are the main mod's methods but for the need of electricity or digital access, and cover all in use."""
@@ -610,6 +663,28 @@ class ProductionMethods(unittest.TestCase):
         self.assertEqual(len(tags), len(set(tags)))
         text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
         self.assertEqual([], [t for t in tags if f"region_state:{t} " not in text])
+
+
+class PartyLedUnions(unittest.TestCase):
+    def test_the_five_have_the_laws_it_needs(self):
+        """Without either law the game leaves the amendment out and says nothing."""
+        effects = (MOD / "common/scripted_effects/te_modern_start_economy.txt").read_text(encoding="utf-8-sig")
+        tags = re.findall(r"te_modern_start_party_leads_unions = \{ TAG = (\w+) \}", effects)
+        self.assertEqual({"CHI", "VNM", "LAO", "CUB", "NKO"}, set(tags))
+        history = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/countries").glob("*.txt"))
+        for tag in tags:
+            block = "".join(re.findall(rf"^\tc:{tag} \?= \{{\n(.*?)^\t\}}", history, re.S | re.M))
+            for law in ("law_single_party_state", "law_corporatized_unions"):
+                self.assertIn(f"activate_law = law_type:{law}\n", block, tag)
+            self.assertGreater(len(re.findall(r"add_ruling_interest_group = yes", block)), 1, f"{tag}: nobody for the unions to follow")
+            self.assertIn(f"c:{tag} ?= {{ te_plu_attached = yes }}", effects)
+
+    def test_the_log_takes_off_chinas_whole_bonus(self):
+        modifiers = (MOD / "common/static_modifiers/te_modern_start_modifiers.txt").read_text(encoding="utf-8-sig")
+        bonus = re.search(r"^te_modern_start_party_unions = \{.*?interest_group_approval_add = (\d+)", modifiers, re.S | re.M)[1]
+        value = (MOD / "common/script_values/te_modern_start_values.txt").read_text(encoding="utf-8-sig").split(
+            "te_modern_start_unions_without_bonus = {")[1].split("\n}")[0]
+        self.assertEqual([bonus, bonus], re.findall(r"(?:subtract|add) = (\d+)", value))
 
 
 if __name__ == "__main__":

@@ -103,10 +103,10 @@ class DeclarationTests(unittest.TestCase):
                                   r"\s*add = var:iw_funding_level")
         self.assertIn("min = covert_funding_held_level", charged)
         self.assertIn("min = 0", block)
-        # The Budget panel's mirror field, which the scaling_inherited self-check reads.
         static = _top_level_block(_text(STATIC), "covert_operation_funding_cost = {")
-        self.assertIn("country_te_budget_expense_covert_add = 1", static)
-        self.assertIn("country_expenses_add = 1", static)
+        # Paid in officials, not money.
+        self.assertIn("country_bureaucracy_cost_add = 1", static)
+        self.assertNotIn("expense", static)
 
     def test_iw_tradecraft_bonus(self):
         self._assert_declared("iw_tradecraft_bonus")

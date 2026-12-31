@@ -50,9 +50,7 @@ SOURCES = {
         )),
         # The security state built after a terrorist attack
         # (society_technology_events.11) is the intelligence ministry's work.
-        "covert": ("Covert Actions", ("covert_operation_funding_cost", "ste_terror_security_state_cost",
-                                       # The security doctrine's bill (counterterrorism.md).
-                                       "te_ct_doctrine_cost",
+        "covert": ("Covert Actions", ("ste_terror_security_state_cost",
                                        # What a one-party state's leader pays the generals (one_party_leadership.md).
                                        "te_ops_generals_paid",
                                        # What answering a rebellion costs, beside it (rebellions.md).
@@ -97,7 +95,7 @@ SOURCES = {
             "te_demog_ms_free_contraception_cost",
         )),
         "pensions": ("Old-Age Pensions", ("te_demog_pension_bill",)),
-        "climate": ("Climate Policy", ("renewable_investment_cost_modifier", "aerosol_injection_cost_modifier")),
+        "climate": ("Climate Policy", ("renewable_investment_cost_modifier",)),
         # Event programs that pay for power, for an industry's output, or for
         # the labor standards conceded to anti-globalization protesters
         # (society_technology_events.10).

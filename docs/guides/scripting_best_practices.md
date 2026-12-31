@@ -4708,6 +4708,10 @@ disable side of a toggle needs no gate: lifting a tool wants no reason beyond th
 but do give it a weight for every phase the tool should *not* outlive (directed credit only came off in
 boom, frenzy and panic, so a tool bought in a slump ran the whole recovery hot: F11).
 
+## An `ai_chance` of 0 Does Not Bar an Event Option When No Option Weighs More — Put the Test in the Option's `trigger`
+
+An AI always answers an event, so `factor = 0` only keeps it off an option while another valid option weighs more than 0. In `nuclear_weapon_events.18` a rival's ultimatum had `factor = 0` below a taboo of 50, the accommodation `factor = 0` for a rival, and the lobbying option 5 - 10: in a 1946 test game (2026-12-31) the Soviet AI opened the crisis at a taboo of 22, and Britain's program was frozen for ten years. The log shows the event and the crisis in the same tick; the pick itself is read by elimination, since every other way to open a crisis logs its own line or needs a variable that country lacked. Where the AI must never take an option, write `OR = { is_ai = no <test> }` in the option's `trigger`, and give the option everyone can take a weight that stays at 1 or more whatever its modifiers do.
+
 ## N Buttons for One Decision Multiply the AI's Pull on It — Split One Weight Instead
 
 The AI makes one weighted roll over every `possible` button a journal entry offers, so the chance of a
@@ -7447,3 +7451,7 @@ wish to leave is the *invitation's* `accept_score` run on itself, so a term adde
 ## Faster Advances Are `unit_occupation_mult`; the Provinces Captured and Lost Modifiers May Do Nothing (1.15)
 
 The 1.15 battle victory breakdown lists three things that decide how much ground a won battle takes: a base, the Unit State Occupation Modifier (`unit_occupation_mult`) and a minimum. `unit_provinces_captured_mult` and `unit_provinces_lost_mult` are still registered and still in vanilla's files, but no line of the breakdown reads them, so they are probably dead (read from the localization, 2026-12-31; not tested in a game). Use `unit_occupation_mult` for a unit or technology that is to advance faster, and `unit_army_defense_mult` for one that is to hold. It works in steps: a state changes hands whole once the attacker's wins add up to about 400 points, a win brings about 100 × (1 + the modifier), and a lost attack gives points back, so a bonus shows only where it saves a whole battle (read from saves of two test games, 2026-12-31: 150 points a win took three wins a state, 350 took two). `enemy_occupation` weighs each state by population, GDP and incorporation, the capital's five times: seven of Mexico's fifteen states read 0.19.
+
+## A New Game Hires the Largest Pops of Each State First, and the Last Ones in `common/history/pops` May Get No Job
+
+Before January 2 the buildings are staffed from the `create_pop` lines that have no `pop_type`, one culture and religion after another, largest (or first in the file; not told apart) first, until the jobs run out. The rest are peasants within a week and mostly stay so for months, which looks like discrimination and bends votes. `pop_type = peasants` doesn't keep anyone out of work: up to about 40% of a state's jobs, those lines are hired before the others. Seen in two games of the 2026 start (2026-12-31); figures, the save reader and two untried remedies: `companions/modern_start_2026/docs/first_jobs.md`.

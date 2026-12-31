@@ -2,7 +2,7 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-A small building every country has in its capital, `building_te_seat_of_government`, that buys goods for the state. It exists so that a system's cost can be goods from the market instead of a share of GDP (owner, 2026-12-31). The buyers are Cultural Hegemony: its programmes cost fine art ([cultural_hegemony.md](cultural_hegemony.md), "What the programmes buy"), and the nuclear deterrent, whose upkeep takes goods ([nuclear_crisis_design.md](../nuclear_crisis_design.md)).
+A small building every country has in its capital, `building_te_seat_of_government`, that buys goods for the state. It exists so that a system's cost can be goods from the market instead of a share of GDP (owner, 2026-12-31). The buyers are Cultural Hegemony: its programmes cost fine art ([cultural_hegemony.md](cultural_hegemony.md), "What the programmes buy"), the nuclear deterrent, whose upkeep takes goods ([nuclear_crisis_design.md](../nuclear_crisis_design.md)), nuclear programs, the Satellite Network ([satellites.md](satellites.md)), Aerosol Injection ([global_warming.md](global_warming.md)), and hosting a world event ([cultural_hegemony.md](cultural_hegemony.md)).
 
 ## Where It Is
 
@@ -16,7 +16,13 @@ The nuclear deterrent's steel, oil, explosives and electronic components work th
 
 A nuclear program's goods (`nuclear_program_goods_sets`, in sets of 4 steel, 5 engines, 5 tools and 10 electricity) go through `te_seat_program_refresh`, monthly. The steel shares the deterrent's line, so it has a modifier of its own, `te_seat_program_steel_purchase`, at the sets wanted with no 1 taken off: two purchases of one good add up on the one line, and the method's own unit comes off once.
 
-Launch Capacity for satellites and strikes on them (`te_seat_launch_units`, `satellites.md`) has a 1-unit line of its own and `te_seat_launch_purchase`, set in `te_seat_monthly`.
+Aerosol Injection's (`gw_aerosol_sets_wanted`, in sets of 8 sulfur, 8 oil, 1 aeroplane and 2 engines) go through `te_seat_haze_refresh`, monthly, the same way: the sulfur and aeroplanes have lines of their own, and the oil and engines share others' through `te_seat_haze_fuel_purchase`, whose factors (1.6 and 0.4) turn those 5-unit lines into the haze's 8 and 2.
+
+A world event's host buys `ch_we_sets_now` (sets of 6 steel, 5 glass, 10 services and 1 fine art) through `te_seat_event_refresh`, split the same way: `te_seat_event_purchase` and, for the shared steel and art, `te_seat_event_art_purchase`.
+
+An Antarctic station (`te_antarctic_station_sets`, [global_commons.md](global_commons.md)) and the bomb shelters of Civil Defense (`nd_taboo_shelter_sets`, 0.2 sets of 12 steel and 10 tools for every million people, beside the wardens' pay in money) use only lines others own, so `te_seat_civil_refresh` puts their two modifiers on while they are wanted and there is nothing to take off.
+
+Launch Capacity for satellites and strikes on them (`te_seat_launch_units`, [satellites.md](satellites.md)) has a 1-unit line of its own and `te_seat_launch_purchase`, set in `te_seat_monthly`.
 
 ## Adding a Good
 

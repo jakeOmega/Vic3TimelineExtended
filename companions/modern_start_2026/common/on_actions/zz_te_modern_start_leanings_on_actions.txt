@@ -29,6 +29,7 @@ te_modern_start_leanings_month = {
 			}
 			set_global_variable = te_modern_start_leanings_checked
 			te_modern_start_leanings_check = yes
+			te_modern_start_graduates_check = yes
 		}
 	}
 }

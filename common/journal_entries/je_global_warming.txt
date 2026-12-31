@@ -200,10 +200,11 @@
 		}
 	}
 
-	# The two policy running costs, 0.5% and 1% of GDP a year (weekly; Budget
-	# Breakdown: Climate Policy), while the policy is in force. They sat on the
+	# Renewable Investment's running cost, 0.5% of GDP a year (weekly; Budget
+	# Breakdown: Climate Policy), while the policy is in force. It sat on the
 	# country before, because a modifier's multiplier on the entry could not
-	# read gdp; a declared value's root is the country, so they live here now.
+	# read gdp; a declared value's root is the country, so it lives here now.
+	# Aerosol Injection's cost is goods (te_seat_haze_refresh).
 	scaling_modifiers_while_active = {
 		modifier = renewable_investment_cost_modifier
 		value = {
@@ -211,17 +212,6 @@
 			if = {
 				limit = { gw_policy_renewable_investment_active = yes }
 				add = gw_renewable_investment_cost_value
-			}
-		}
-	}
-
-	scaling_modifiers_while_active = {
-		modifier = aerosol_injection_cost_modifier
-		value = {
-			value = 0
-			if = {
-				limit = { has_variable = gw_aerosol_injection_policy }
-				add = gw_aerosol_cost_now_value
 			}
 		}
 	}
