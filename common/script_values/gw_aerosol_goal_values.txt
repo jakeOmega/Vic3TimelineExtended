@@ -53,84 +53,48 @@ gw_aerosol_goal_warming = {
 gw_aerosol_class_1 = {
 	value = 0
 	if = {
-		limit = {
-			has_global_variable = gw_g_aerosol_gdp_1
-			has_global_variable = gw_g_gdp_sum
-			global_var:gw_g_gdp_sum > 0
-		}
-		add = global_var:gw_g_aerosol_gdp_1
-		divide = global_var:gw_g_gdp_sum
-		multiply = gw_aerosol_degrees_per_world_gdp
+		limit = { has_global_variable = gw_g_aerosol_capacity_1 }
+		add = global_var:gw_g_aerosol_capacity_1
 	}
 }
 
 gw_aerosol_class_2 = {
 	value = 0
 	if = {
-		limit = {
-			has_global_variable = gw_g_aerosol_gdp_2
-			has_global_variable = gw_g_gdp_sum
-			global_var:gw_g_gdp_sum > 0
-		}
-		add = global_var:gw_g_aerosol_gdp_2
-		divide = global_var:gw_g_gdp_sum
-		multiply = gw_aerosol_degrees_per_world_gdp
+		limit = { has_global_variable = gw_g_aerosol_capacity_2 }
+		add = global_var:gw_g_aerosol_capacity_2
 	}
 }
 
 gw_aerosol_class_3 = {
 	value = 0
 	if = {
-		limit = {
-			has_global_variable = gw_g_aerosol_gdp_3
-			has_global_variable = gw_g_gdp_sum
-			global_var:gw_g_gdp_sum > 0
-		}
-		add = global_var:gw_g_aerosol_gdp_3
-		divide = global_var:gw_g_gdp_sum
-		multiply = gw_aerosol_degrees_per_world_gdp
+		limit = { has_global_variable = gw_g_aerosol_capacity_3 }
+		add = global_var:gw_g_aerosol_capacity_3
 	}
 }
 
 gw_aerosol_class_4 = {
 	value = 0
 	if = {
-		limit = {
-			has_global_variable = gw_g_aerosol_gdp_4
-			has_global_variable = gw_g_gdp_sum
-			global_var:gw_g_gdp_sum > 0
-		}
-		add = global_var:gw_g_aerosol_gdp_4
-		divide = global_var:gw_g_gdp_sum
-		multiply = gw_aerosol_degrees_per_world_gdp
+		limit = { has_global_variable = gw_g_aerosol_capacity_4 }
+		add = global_var:gw_g_aerosol_capacity_4
 	}
 }
 
 gw_aerosol_class_5 = {
 	value = 0
 	if = {
-		limit = {
-			has_global_variable = gw_g_aerosol_gdp_5
-			has_global_variable = gw_g_gdp_sum
-			global_var:gw_g_gdp_sum > 0
-		}
-		add = global_var:gw_g_aerosol_gdp_5
-		divide = global_var:gw_g_gdp_sum
-		multiply = gw_aerosol_degrees_per_world_gdp
+		limit = { has_global_variable = gw_g_aerosol_capacity_5 }
+		add = global_var:gw_g_aerosol_capacity_5
 	}
 }
 
 gw_aerosol_class_6 = {
 	value = 0
 	if = {
-		limit = {
-			has_global_variable = gw_g_aerosol_gdp_6
-			has_global_variable = gw_g_gdp_sum
-			global_var:gw_g_gdp_sum > 0
-		}
-		add = global_var:gw_g_aerosol_gdp_6
-		divide = global_var:gw_g_gdp_sum
-		multiply = gw_aerosol_degrees_per_world_gdp
+		limit = { has_global_variable = gw_g_aerosol_capacity_6 }
+		add = global_var:gw_g_aerosol_capacity_6
 	}
 }
 
@@ -291,10 +255,24 @@ gw_aerosol_weight = {
 	max = 1
 }
 
-# The share of its whole capacity it flies, 0 while it stands by.
+# The share of its whole capacity it flies, 0 while it stands by. With the switch
+# off every deployer flies the same share, whatever the target takes.
 gw_aerosol_own_effort = {
 	value = 0
 	if = {
+		limit = {
+			te_geoengineering_politics_on = no
+			gw_aerosol_world_capacity > 0
+		}
+		add = gw_aerosol_target
+		divide = gw_aerosol_world_capacity
+		max = 1
+	}
+	else_if = {
+		limit = { te_geoengineering_politics_on = no }
+		value = 0
+	}
+	else_if = {
 		limit = { gw_aerosol_goal_now = 1 has_global_variable = gw_g_aerosol_effort_1 }
 		add = global_var:gw_g_aerosol_effort_1
 	}
@@ -324,16 +302,6 @@ gw_aerosol_own_effort = {
 gw_aerosol_own_effort_pct = {
 	value = gw_aerosol_own_effort
 	multiply = 100
-}
-
-# What the policy costs a week now: 1% of GDP a year times the effort. With the
-# switch off, all of it.
-gw_aerosol_cost_now_value = {
-	value = gw_aerosol_injection_cost_value
-	if = {
-		limit = { te_geoengineering_politics_on = yes }
-		multiply = gw_aerosol_own_effort
-	}
 }
 
 # Years left of a wind-down, rounded up.
@@ -485,27 +453,8 @@ gw_aerosol_objection_loss = {
 gw_aerosol_own_counted = {
 	value = 0
 	if = {
-		limit = {
-			has_variable = gw_aerosol_counted_gdp
-			has_global_variable = gw_g_gdp_sum
-			global_var:gw_g_gdp_sum > 0
-		}
-		add = var:gw_aerosol_counted_gdp
-		divide = global_var:gw_g_gdp_sum
-		multiply = gw_aerosol_degrees_per_world_gdp
-	}
-}
-
-gw_aerosol_own_capacity = {
-	value = 0
-	if = {
-		limit = {
-			has_global_variable = gw_g_gdp_sum
-			global_var:gw_g_gdp_sum > 0
-		}
-		add = gdp
-		divide = global_var:gw_g_gdp_sum
-		multiply = gw_aerosol_degrees_per_world_gdp
+		limit = { has_variable = gw_aerosol_counted }
+		add = var:gw_aerosol_counted
 	}
 }
 

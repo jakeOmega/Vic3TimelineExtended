@@ -703,6 +703,8 @@
  goods_input_services_add_desc:0 "The amount of @services! $services$ consumed by buildings"
  goods_input_steel_mult:0 "@steel! $steel$ Input"
  goods_input_steel_mult_desc:0 "The amount of @steel! $steel$ consumed by buildings"
+ goods_input_sulfur_mult:0 "@sulfur! $sulfur$ Input"
+ goods_input_sulfur_mult_desc:0 "The amount of @sulfur! $sulfur$ consumed by buildings"
  goods_input_tea_add:0 "@tea! $tea$ Input"
  goods_input_tea_add_desc:0 "The amount of @tea! $tea$ consumed by buildings"
  goods_input_tech_metals_add:0 "@tech_metals! Tech Metals Input"

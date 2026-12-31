@@ -77,6 +77,20 @@ te_seat_monthly = {
 			}
 			te_seat_program_refresh = yes
 		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_seat_buys_haze
+					gw_aerosol_sets_wanted > 0
+					capital = {
+						b:building_te_seat_of_government ?= {
+							NOT = { has_modifier = te_seat_haze_purchase }
+						}
+					}
+				}
+			}
+			te_seat_haze_refresh = yes
+		}
 	}
 }
 
@@ -160,5 +174,38 @@ te_seat_program_refresh = {
 	else_if = {
 		limit = { has_variable = te_seat_buys_program_goods }
 		remove_variable = te_seat_buys_program_goods
+	}
+}
+
+# Scope: country. Sets Aerosol Injection's purchase to the fleet that flies. From
+# the monthly pulse alone, as above.
+te_seat_haze_refresh = {
+	set_local_variable = { name = te_seat_haze_mult_now value = te_seat_haze_mult }
+	set_local_variable = { name = te_seat_haze_fuel_now value = te_seat_haze_fuel_mult }
+	capital ?= {
+		b:building_te_seat_of_government ?= {
+			if = {
+				limit = { has_modifier = te_seat_haze_purchase }
+				remove_modifier = te_seat_haze_purchase
+			}
+			if = {
+				limit = { has_modifier = te_seat_haze_fuel_purchase }
+				remove_modifier = te_seat_haze_fuel_purchase
+			}
+			add_modifier = { name = te_seat_haze_purchase multiplier = local_var:te_seat_haze_mult_now }
+			if = {
+				limit = { local_var:te_seat_haze_fuel_now > 0 }
+				add_modifier = { name = te_seat_haze_fuel_purchase multiplier = local_var:te_seat_haze_fuel_now }
+			}
+		}
+	}
+	# Remembered so that the pulse after the haze ends turns it off.
+	if = {
+		limit = { gw_aerosol_sets_wanted > 0 }
+		set_variable = { name = te_seat_buys_haze value = yes }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_haze }
+		remove_variable = te_seat_buys_haze
 	}
 }

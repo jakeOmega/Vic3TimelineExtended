@@ -97,7 +97,7 @@ SOURCES = {
             "te_demog_ms_free_contraception_cost",
         )),
         "pensions": ("Old-Age Pensions", ("te_demog_pension_bill",)),
-        "climate": ("Climate Policy", ("renewable_investment_cost_modifier", "aerosol_injection_cost_modifier")),
+        "climate": ("Climate Policy", ("renewable_investment_cost_modifier",)),
         # Event programs that pay for power, for an industry's output, or for
         # the labor standards conceded to anti-globalization protesters
         # (society_technology_events.10).

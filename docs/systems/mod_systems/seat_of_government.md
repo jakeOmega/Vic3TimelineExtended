@@ -2,7 +2,7 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-A small building every country has in its capital, `building_te_seat_of_government`, that buys goods for the state. It exists so that a system's cost can be goods from the market instead of a share of GDP (owner, 2026-12-31). The buyers are Cultural Hegemony: its programmes cost fine art ([cultural_hegemony.md](cultural_hegemony.md), "What the programmes buy"), and the nuclear deterrent, whose upkeep takes goods ([nuclear_crisis_design.md](../nuclear_crisis_design.md)).
+A small building every country has in its capital, `building_te_seat_of_government`, that buys goods for the state. It exists so that a system's cost can be goods from the market instead of a share of GDP (owner, 2026-12-31). The buyers are Cultural Hegemony: its programmes cost fine art ([cultural_hegemony.md](cultural_hegemony.md), "What the programmes buy"), the nuclear deterrent, whose upkeep takes goods ([nuclear_crisis_design.md](../nuclear_crisis_design.md)), nuclear programs, and Aerosol Injection ([global_warming.md](global_warming.md)).
 
 ## Where It Is
 
@@ -15,6 +15,8 @@ Its one method carries 1 unit of art, and `te_seat_refresh` puts `te_seat_art_pu
 The nuclear deterrent's steel, oil, explosives and electronic components work the same way, in sets: the method's four lines are one goods set (4, 5, 4 and 5 units), and `te_seat_nuclear_purchase` scales them together, in the exact amount `nd_upkeep_goods_sets` gives for the true arsenal. `te_seat_nuclear_refresh` runs from the monthly pulse alone, because the posture effects can run twice in a block. It keeps the order in `te_seat_nuclear_sets`; `te_seat_nuclear_sets_bought` is that order at the building's staffing, and its cost at `nd_upkeep_goods_price` comes off the money charged (`nd_upkeep_charged_weekly`). So a posture change, a half-staffed building or a missing one is paid in money until the purchase catches up, and nothing is paid twice. The deduction uses the market's price and the building pays its state's, so the two can differ a little.
 
 A nuclear program's goods (`nuclear_program_goods_sets`, in sets of 4 steel, 5 engines, 5 tools and 10 electricity) go through `te_seat_program_refresh`, monthly. The steel shares the deterrent's line, so it has a modifier of its own, `te_seat_program_steel_purchase`, at the sets wanted with no 1 taken off: two purchases of one good add up on the one line, and the method's own unit comes off once.
+
+Aerosol Injection's (`gw_aerosol_sets_wanted`, in sets of 8 sulfur, 8 oil, 1 aeroplane and 2 engines) go through `te_seat_haze_refresh`, monthly, the same way: the sulfur and aeroplanes have lines of their own, and the oil and engines share others' through `te_seat_haze_fuel_purchase`, whose factors (1.6 and 0.4) turn those 5-unit lines into the haze's 8 and 2.
 
 ## Adding a Good
 

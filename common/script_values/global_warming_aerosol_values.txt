@@ -10,11 +10,13 @@
 #     is the unmasked warming less the mask, so every harm, tier and event that
 #     reads the anomaly reads the masked temperature. Emissions keep adding to
 #     global_var:greenhouse_gas_emissions underneath (gw_unmasked_temperature).
-#   - THE TARGET is what the countries running it can hold up: their share of
-#     world GDP times gw_aerosol_degrees_per_world_gdp, at most
+#   - THE TARGET is what the countries running it can hold up, at most
 #     gw_aerosol_max_mask and never more than the warming there is to hide.
-#     One country can cool everyone (the "free driver" problem): a fifth of
-#     world GDP masks a degree.
+#     One large country can cool everyone (the "free driver" problem).
+#   - THE COST IS GOODS (owner, 2026-12-31): a degree takes the same sulfur,
+#     oil, aeroplanes and engines whoever hides it, so a huge economy hides a
+#     degree for little and a tiny one can't hide any worth the name. The Seat
+#     of Government buys them (te_seat_haze_refresh).
 #   - THE MASK IS A STOCK of airborne reflectors with a short half-life:
 #     each month it loses gw_aerosol_mask_rate of itself (half in about eight
 #     months) and gains the deployers' inflow, gw_aerosol_mask_rate times the
@@ -54,9 +56,18 @@
 # Constants
 # ----------------------------------------------------------------------------
 
-# Degrees the deployers mask per whole of world GDP: a country with a fifth of
-# world GDP masks 1 C on its own, one with a twentieth 0.25 C.
-gw_aerosol_degrees_per_world_gdp = 5
+# The goods that hide a degree, in sets a week. A set is 8 sulfur, 8 oil, 1
+# aeroplane and 2 engines, 1,000 at base price, so a degree is 26 million a year:
+# 0.6% of the United States' GDP in the 2026 start, 4% of Britain's.
+gw_aerosol_sets_per_degree = 500
+
+# The largest fleet a country flies: goods worth this share of its GDP at base
+# price. It limits the size, and doesn't set the price: a country flies no more than
+# the haze needs. At 0.01 a degree takes a GDP of 2,600 million.
+gw_aerosol_fleet_gdp_share = 0.01
+
+# The AI starts only with a fleet that can hide this much, in degrees.
+gw_aerosol_ai_min_capacity = 0.05
 
 # The most the haze can hide, however many countries fly it.
 gw_aerosol_max_mask = 2
@@ -135,6 +146,15 @@ gw_aerosol_deployers = {
 	}
 }
 
+# What all the deployers' fleets can hide together, in degrees, as last counted.
+gw_aerosol_world_capacity = {
+	value = 0
+	if = {
+		limit = { has_global_variable = gw_g_aerosol_capacity }
+		add = global_var:gw_g_aerosol_capacity
+	}
+}
+
 # The most the mask can be now: the cap, or all the warming there is if less.
 gw_aerosol_ceiling = {
 	value = gw_aerosol_max_mask
@@ -146,7 +166,7 @@ gw_aerosol_ceiling = {
 # The monthly update (gw_aerosol_update_mask_effect)
 # ----------------------------------------------------------------------------
 
-# The target this month: the deployers' share of world GDP, in degrees, capped,
+# The target this month: what the deployers' fleets can hide, in degrees, capped,
 # to the nearest hundredth. Needs this month's counts.
 # With te_geoengineering_politics_on, the deployers' goals decide it
 # (gw_aerosol_goal_values.txt).
@@ -156,16 +176,8 @@ gw_aerosol_target_value = {
 		limit = { te_geoengineering_politics_on = yes }
 		add = gw_aerosol_goal_target_value
 	}
-	else_if = {
-		limit = {
-			has_global_variable = gw_g_aerosol_gdp
-			has_global_variable = gw_g_gdp_sum
-			global_var:gw_g_gdp_sum > 0
-			global_var:gw_g_aerosol_gdp > 0
-		}
-		add = global_var:gw_g_aerosol_gdp
-		divide = global_var:gw_g_gdp_sum
-		multiply = gw_aerosol_degrees_per_world_gdp
+	else = {
+		add = gw_aerosol_world_capacity
 		max = gw_aerosol_ceiling
 		multiply = 100
 		round = yes
@@ -226,3 +238,124 @@ gw_nuclear_dust_next = {
 	min = 0
 	max = gw_aerosol_mask
 }
+
+# ----------------------------------------------------------------------------
+# A country's fleet and what it buys. Scope: country
+# ----------------------------------------------------------------------------
+
+# A good's price against its base, read as the nuclear deterrent's are
+# (nd_upkeep_steel_up): a good our market doesn't trade counts at base.
+gw_aerosol_sulfur_up = { value = 0 market ?= { mg:sulfur ?= { add = market_goods_pricier } } min = 0 }
+gw_aerosol_sulfur_down = { value = 0 market ?= { mg:sulfur ?= { add = market_goods_cheaper } } min = 0 }
+gw_aerosol_oil_up = { value = 0 market ?= { mg:oil ?= { add = market_goods_pricier } } min = 0 }
+gw_aerosol_oil_down = { value = 0 market ?= { mg:oil ?= { add = market_goods_cheaper } } min = 0 }
+gw_aerosol_aeroplanes_up = { value = 0 market ?= { mg:aeroplanes ?= { add = market_goods_pricier } } min = 0 }
+gw_aerosol_aeroplanes_down = { value = 0 market ?= { mg:aeroplanes ?= { add = market_goods_cheaper } } min = 0 }
+gw_aerosol_engines_up = { value = 0 market ?= { mg:engines ?= { add = market_goods_pricier } } min = 0 }
+gw_aerosol_engines_down = { value = 0 market ?= { mg:engines ?= { add = market_goods_cheaper } } min = 0 }
+
+# One set at our market's prices: 8 sulfur (400 at base), 8 oil (320), 1
+# aeroplane (160) and 2 engines (120).
+gw_aerosol_set_price = {
+	value = 1000
+	add = { value = gw_aerosol_sulfur_up subtract = gw_aerosol_sulfur_down multiply = 400 }
+	add = { value = gw_aerosol_oil_up subtract = gw_aerosol_oil_down multiply = 320 }
+	add = { value = gw_aerosol_aeroplanes_up subtract = gw_aerosol_aeroplanes_down multiply = 160 }
+	add = { value = gw_aerosol_engines_up subtract = gw_aerosol_engines_down multiply = 120 }
+	min = 0
+}
+
+# What a shortage of the goods leaves of the haze they lift, 1 to 0.4: each good
+# costs nothing up to half above its base price and 15% at twice base, as for a
+# nuclear program (nuclear_program_goods_factor).
+gw_aerosol_sulfur_short = { value = gw_aerosol_sulfur_up subtract = nuclear_program_shortage_from min = 0 max = 0.5 }
+gw_aerosol_oil_short = { value = gw_aerosol_oil_up subtract = nuclear_program_shortage_from min = 0 max = 0.5 }
+gw_aerosol_aeroplanes_short = { value = gw_aerosol_aeroplanes_up subtract = nuclear_program_shortage_from min = 0 max = 0.5 }
+gw_aerosol_engines_short = { value = gw_aerosol_engines_up subtract = nuclear_program_shortage_from min = 0 max = 0.5 }
+
+gw_aerosol_goods_factor = {
+	value = 0
+	add = gw_aerosol_sulfur_short
+	add = gw_aerosol_oil_short
+	add = gw_aerosol_aeroplanes_short
+	add = gw_aerosol_engines_short
+	multiply = nuclear_program_shortage_per_good
+	multiply = -1
+	add = 1
+	min = 0.4
+	max = 1
+}
+
+# Its whole fleet's goods, in sets a week.
+gw_aerosol_own_sets = {
+	value = gdp
+	multiply = gw_aerosol_fleet_gdp_share
+	divide = 52
+	divide = 1000
+	min = 0
+}
+
+# What that fleet can hide, in degrees.
+gw_aerosol_own_capacity = {
+	value = gw_aerosol_own_sets
+	divide = gw_aerosol_sets_per_degree
+	multiply = gw_aerosol_goods_factor
+}
+
+# The sets it buys now: the part of the fleet that flies (te_seat_haze_refresh).
+gw_aerosol_sets_wanted = {
+	value = 0
+	if = {
+		limit = { gw_policy_aerosol_injection_active = yes }
+		add = gw_aerosol_own_sets
+		multiply = gw_aerosol_own_effort
+	}
+	min = 0
+}
+
+# What they cost a week at today's prices, for the tooltips: the purchase is a
+# building's, so nothing charges this.
+gw_aerosol_cost_now_value = {
+	value = gw_aerosol_sets_wanted
+	multiply = gw_aerosol_set_price
+}
+
+# The same if it started today: every fleet flies the same share of itself, so
+# the more there are the less each does. With te_geoengineering_politics_on the
+# goal decides, and this is the whole fleet.
+gw_aerosol_join_effort = {
+	value = 1
+	if = {
+		limit = {
+			te_geoengineering_politics_on = no
+			gw_aerosol_own_capacity > 0
+		}
+		value = gw_aerosol_ceiling
+		divide = {
+			value = gw_aerosol_world_capacity
+			add = gw_aerosol_own_capacity
+		}
+	}
+	min = 0
+	max = 1
+}
+
+gw_aerosol_join_sets = {
+	value = gw_aerosol_own_sets
+	multiply = gw_aerosol_join_effort
+}
+
+gw_aerosol_join_degrees = {
+	value = gw_aerosol_own_capacity
+	multiply = gw_aerosol_join_effort
+}
+
+gw_aerosol_join_cost = {
+	value = gw_aerosol_join_sets
+	multiply = gw_aerosol_set_price
+}
+
+gw_aerosol_join_sulfur = { value = gw_aerosol_join_sets multiply = 8 }
+gw_aerosol_join_oil = { value = gw_aerosol_join_sets multiply = 8 }
+gw_aerosol_join_aeroplanes = { value = gw_aerosol_join_sets }
+gw_aerosol_join_engines = { value = gw_aerosol_join_sets multiply = 2 }

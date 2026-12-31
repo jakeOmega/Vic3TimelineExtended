@@ -85,7 +85,7 @@ class TechnologyTest(unittest.TestCase):
         desc = _loc("country_gw_aerosol_injection_bool_desc")
         self.assertIn("1.0 °C", desc)
         self.assertIn("2 °C", desc)
-        self.assertIn("one percent of GDP", desc)
+        self.assertIn("the same goods", desc)
 
     def test_weather_modification_eases_droughts_and_hail(self):
         """Cloud seeding and hail suppression (owner, 2026-11-01): milder than
@@ -189,7 +189,7 @@ class MaskStepTest(unittest.TestCase):
         cls.values = load(AEROSOL)
         cls.rate = float(cls.values["gw_aerosol_mask_rate"])
         cls.cap = float(cls.values["gw_aerosol_max_mask"])
-        cls.per_gdp = float(cls.values["gw_aerosol_degrees_per_world_gdp"])
+        cls.per_degree = 1000 * 52 * float(cls.values["gw_aerosol_sets_per_degree"]) / float(cls.values["gw_aerosol_fleet_gdp_share"])
         cls.stock_cap = float(cls.values["gw_reflector_max"])
         cls.dust_city = float(cls.values["gw_nuclear_dust_city"])
 
@@ -207,8 +207,8 @@ class MaskStepTest(unittest.TestCase):
             dust -= max(dust * self.rate, 0.01)
         return min(max(_round((dust + inflow) * 100) / 100, 0), new_mask)
 
-    def target(self, share, unmasked):
-        return _round(min(share * self.per_gdp, self.cap, unmasked) * 100) / 100
+    def target(self, gdp, unmasked):
+        return _round(min(gdp / self.per_degree, self.cap, unmasked) * 100) / 100
 
     def test_the_script_is_the_model(self):
         # The parsed form drops comparison operators and groups repeated
@@ -229,16 +229,18 @@ class MaskStepTest(unittest.TestCase):
         self.assertEqual(self.values["gw_aerosol_mask_gap"], {"value": "gw_aerosol_target", "subtract": "gw_aerosol_mask"})
         target = text[text.index("gw_aerosol_target_value = {"):]
         target = re.sub(r"\s+", " ", target[: target.index("\n}")])
-        self.assertIn("add = global_var:gw_g_aerosol_gdp divide = global_var:gw_g_gdp_sum "
-                      "multiply = gw_aerosol_degrees_per_world_gdp max = gw_aerosol_ceiling "
+        self.assertIn("add = gw_aerosol_world_capacity max = gw_aerosol_ceiling "
                       "multiply = 100 round = yes divide = 100", target)
         ceiling = self.values["gw_aerosol_ceiling"]
         self.assertEqual((ceiling["value"], ceiling["max"]), ("gw_aerosol_max_mask", "gw_unmasked_temperature"))
 
-    def test_a_fifth_of_world_gdp_masks_a_degree(self):
-        self.assertEqual(self.target(0.2, 3.0), 1.0)
-        self.assertEqual(self.target(0.9, 3.0), self.cap)
-        self.assertEqual(self.target(0.9, 0.4), 0.4)   # never more than the warming there is
+    def test_a_giant_can_cool_the_world_and_a_small_country_cannot(self):
+        """The same goods a degree for everyone (owner, 2026-12-31)."""
+        self.assertAlmostEqual(self.per_degree, 2.6e9)
+        self.assertEqual(self.target(2.6e9, 3.0), 1.0)
+        self.assertEqual(self.target(5.7e9, 3.0), self.cap)
+        self.assertEqual(self.target(5.7e9, 0.4), 0.4)   # never more than the warming there is
+        self.assertLess(self.target(50e6, 3.0), 0.03)
 
     def test_it_builds_up_over_a_year_or_two(self):
         mask = 0.0
@@ -306,11 +308,11 @@ class UpdateWiringTest(unittest.TestCase):
                    if re.search(r"name = gw_g_aerosol_mask value", p.read_text(encoding="utf-8-sig"))]
         self.assertEqual([p.name for p in writers], ["global_warming_effects.txt"])
 
-    def test_the_counts_take_world_gdp_and_the_deployers(self):
+    def test_the_counts_take_the_deployers_and_their_fleets(self):
         text = _text(EFFECTS)
         counts = text[text.index("gw_refresh_global_counts_effect = {"):]
         counts = counts[: counts.index("\n}")]
-        for line in ("name = gw_g_gdp_sum add = gdp", "name = gw_g_aerosol_gdp add = gdp",
+        for line in ("name = gw_g_aerosol_capacity add = gw_aerosol_own_capacity",
                      "name = gw_g_n_aerosol_injection add = 1"):
             self.assertIn(line, counts)
 
@@ -363,40 +365,40 @@ class UpdateWiringTest(unittest.TestCase):
 
 
 class PolicyTest(unittest.TestCase):
-    COST = "aerosol_injection_cost_modifier"
+    GOODS = (("sulfur", 8, 50), ("oil", 8, 40), ("aeroplanes", 1, 160), ("engines", 2, 60))
 
-    def test_cost_is_one_percent_of_gdp_a_year_like_renewable_investment(self):
+    def test_the_seat_of_government_buys_the_sets_the_values_price(self):
         modifiers = load(MODIFIERS)
-        self.assertEqual(modifiers[self.COST], {
-            "icon": "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds",
-            "country_expenses_add": "1", "country_te_budget_expense_climate_add": "1"})
-        self.assertEqual(load("common/script_values/global_warming_cost_values.txt")["gw_aerosol_injection_cost_value"],
-                         {"value": "gdp", "multiply": "0.01", "divide": "52", "min": "0"})
-        # A scaling modifier on the entry while the policy's variable is set (#1404), not an add on the
-        # country that a monthly sweep re-applied.
-        self.assertEqual(_declared()[self.COST], {
-            "value": "0",
-            "if": {"limit": {"has_variable": "gw_aerosol_injection_policy"}, "add": "gw_aerosol_cost_now_value"}})
-        # The whole 1%, or with te_geoengineering_politics_on the share of the fleet that flies
-        # (test_gw_aerosol_goal.py).
-        self.assertEqual(load("common/script_values/gw_aerosol_goal_values.txt")["gw_aerosol_cost_now_value"]["value"],
-                         "gw_aerosol_injection_cost_value")
+        method = _text("common/production_methods/te_seat_of_government_pms.txt")
+        values = _text(AEROSOL)
+        haze, fuel = modifiers["te_seat_haze_purchase"], modifiers["te_seat_haze_fuel_purchase"]
+        price = values[values.index("gw_aerosol_set_price = {"):]
+        price = price[: price.index("\n}")]
+        self.assertEqual(sum(units * base for _, units, base in self.GOODS), 1000)
+        for good, units, base in self.GOODS:
+            with self.subTest(good=good):
+                line = float(re.search(rf"goods_input_{good}_add = (\d+)", method).group(1))
+                scale = haze.get(f"goods_input_{good}_mult") or fuel.get(f"goods_input_{good}_mult")
+                self.assertAlmostEqual(line * float(scale), units)
+                self.assertIn(f"add = {{ value = gw_aerosol_{good}_up subtract = gw_aerosol_{good}_down multiply = {units * base} }}", price)
+        # The haze's own lines lose their one set; the shared ones lose it elsewhere.
+        seat = load("common/script_values/te_seat_of_government_values.txt")
+        self.assertEqual(seat["te_seat_haze_mult"], {"value": "te_seat_haze_fuel_mult", "subtract": "1"})
+        self.assertNotIn("subtract", seat["te_seat_haze_fuel_mult"])
+
+    def test_no_money_is_charged_for_it(self):
+        self.assertNotIn("aerosol_injection_cost_modifier", load(MODIFIERS))
+        self.assertNotIn("aerosol_injection_cost_modifier", _declared())
         effects = load(EFFECTS)
-        for gone in ("gw_aerosol_injection_cost_apply", "gw_aerosol_injection_cost_sync", "gw_refresh_policy_costs_effect"):
-            self.assertNotIn(gone, effects)
-        # The adopt tooltip still prints the weekly expense, outside the policy's custom_tooltip.
-        adopt = effects["gw_effect_aerosol_injection"]
-        self.assertEqual(adopt["show_as_tooltip"]["add_modifier"],
-                         {"name": self.COST, "multiplier": "gw_aerosol_injection_cost_value"})
-        repeal = effects["gw_effect_remove_aerosol_injection"]["custom_tooltip"]
-        self.assertEqual(repeal["hidden_effect"], {"remove_variable": "gw_aerosol_injection_policy",
-                                                   "gw_aerosol_clear_goal_effect": "yes"})
-        self.assertNotIn("remove_modifier", repeal)
-        self.assertIn("running cost", _loc("GW_REMOVE_AEROSOL_INJECTION_DESC"))
-        from scripts.generators.gen_budget_breakdown import SOURCES
-        self.assertIn(self.COST, SOURCES["expense"]["climate"][1])
-        for key in (self.COST, self.COST + "_desc", "aerosol_injection_modifier", "aerosol_injection_modifier_desc"):
-            self.assertTrue(_loc(key), key)
+        self.assertNotIn("show_as_tooltip", effects["gw_effect_aerosol_injection"])
+        self.assertEqual(effects["gw_effect_remove_aerosol_injection"]["custom_tooltip"]["hidden_effect"],
+                         {"remove_variable": "gw_aerosol_injection_policy", "gw_aerosol_clear_goal_effect": "yes"})
+        for key in ("GW_AEROSOL_INJECTION_DESC", "GW_REMOVE_AEROSOL_INJECTION_DESC"):
+            self.assertNotIn("GDP", _loc(key))
+
+    def test_the_ai_wants_a_fleet_that_matters(self):
+        button = _text("common/scripted_buttons/global_warming_buttons.txt")
+        self.assertIn("gw_aerosol_own_capacity >= gw_aerosol_ai_min_capacity", button)
 
     def test_a_revolutions_winner_keeps_it(self):
         """The winner inherits variables but no modifiers: the policy is the variable, and the entry declares

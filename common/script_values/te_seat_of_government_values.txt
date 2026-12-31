@@ -71,3 +71,16 @@ te_seat_nuclear_sets_bought = {
 	}
 	min = 0
 }
+
+# Aerosol Injection's goods, in sets a week (gw_aerosol_sets_wanted). The method's
+# sulfur and aeroplanes are one set; the oil and engines have a modifier of their
+# own with no 1 to take off, as a program's steel does.
+te_seat_haze_fuel_mult = {
+	value = gw_aerosol_sets_wanted
+	divide = te_seat_throughput_factor
+}
+
+te_seat_haze_mult = {
+	value = te_seat_haze_fuel_mult
+	subtract = 1
+}

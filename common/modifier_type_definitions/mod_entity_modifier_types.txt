@@ -4697,3 +4697,14 @@ goods_input_tools_mult = {
 		ai_value = -250
 	}
 }
+
+# Aerosol Injection's sulfur at the Seat of Government (te_seat_haze_purchase, 2026-12-31)
+goods_input_sulfur_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}

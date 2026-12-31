@@ -656,7 +656,7 @@ The reason text used to compute **14 script values live, in loc, every frame the
 |---|---|---|
 | `gw_snapshot_market_emissions_effect` | yearly state pulse, market leaders only (`global_warming_update_on_action`) | `gw_disp_market_emis`, `gw_disp_capture` |
 | `gw_rebase_annual_emissions_effect` | monthly global pulse, acts in January | `gw_g_global_emis`, `gw_g_emis_prev` |
-| `gw_refresh_global_counts_effect` | monthly global pulse, one country sweep | the eleven `gw_g_n_*` counters, the world mean SoL, world GDP and the aerosol deployers' GDP |
+| `gw_refresh_global_counts_effect` | monthly global pulse, one country sweep | the eleven `gw_g_n_*` counters, the world mean SoL, and what the aerosol deployers' fleets can hide |
 | `gw_aerosol_update_mask_effect` | monthly global pulse, after the counts | `gw_g_aerosol_target`, `gw_g_aerosol_mask` (gameplay: the felt anomaly reads it) |
 | `gw_snapshot_country_emissions_effect` / `gw_accumulate_country_emissions_effect` | yearly state pulse, each country capital; snapshot then exact contribution to the world and national totals | `gw_disp_country_emis`, `gw_disp_country_emis_cum` |
 | `gw_top_emitters_refresh` | monthly JE pulse, players only | five country capital bridges (`gw_te_top`), the next twenty for Show More (`gw_te_more`), and the player country's rank, regardless of market leadership |

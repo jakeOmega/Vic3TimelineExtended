@@ -1532,16 +1532,6 @@ aerosol_injection_modifier = {
 	country_environmental_movement_radicalism_add = 0.10	# read by movement_environmental (GW-3)
 }
 
-# Stratospheric Aerosol Injection's running cost: 1% of GDP a year, per week
-# (gw_aerosol_injection_cost_value). A scaling modifier on je_global_warming
-# while the policy is in force, as Renewable Investment's is. Budget
-# Breakdown: Climate Policy.
-aerosol_injection_cost_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
-	country_expenses_add = 1
-	country_te_budget_expense_climate_add = 1
-}
-
 # The haze weakens the summer monsoons (Geoengineering). A scaling modifier on
 # the journal entry of a country whose capital lies in a monsoon region
 # (gw_country_in_monsoon_region), at the aerosol mask in degrees: per degree
@@ -9238,6 +9228,22 @@ te_seat_program_purchase = {
 te_seat_program_steel_purchase = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	goods_input_steel_mult = 1
+}
+
+# Aerosol Injection's goods, on the same building: the haze's sets a week less the
+# 1 its method buys. Its oil and engines share others' lines, whose 1 is taken
+# off above, and a set holds 8 oil against that line's 5 and 2 engines against 5
+# (te_seat_haze_refresh).
+te_seat_haze_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_sulfur_mult = 1
+	goods_input_aeroplanes_mult = 1
+}
+
+te_seat_haze_fuel_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_oil_mult = 1.6
+	goods_input_engines_mult = 0.4
 }
 
 # Sponsor Kindred Organizations' influence, declared at 1 while it runs;
