@@ -143,6 +143,11 @@ nuclear_program_weekly_progress = {
 				}
 				set_variable = un_npt_built_outside
 			}
+			# Built as a party to it: a cause for sanctions while it is kept (te_sx_bomb_breach).
+			else_if = {
+				limit = { un_propose_npt_in_force = yes }
+				set_variable = te_sx_npt_broken
+			}
 			# Track whether this is the first nuclear power in the world
 			if = {
 				limit = { NOT = { has_global_variable = world_first_nuclear_weapon } }
