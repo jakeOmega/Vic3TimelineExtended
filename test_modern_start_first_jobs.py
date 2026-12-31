@@ -1,4 +1,4 @@
-"""The save reader behind the 2026 start's docs/first_jobs.md, on a save of a few lines. No game install needed."""
+"""The save reader and the sharing out of the first jobs behind the 2026 start's docs/first_jobs.md. No game install needed."""
 
 import unittest
 
@@ -78,6 +78,31 @@ class FirstJobs(unittest.TestCase):
         self.assertEqual(
             {("cm_american", "protestant"): {"job": 100}, ("cm_american", "catholic"): {"peasants": 50}}, tool.groups(save, "USA", "GEORGIA")
         )
+
+    def test_a_minority_has_work_nearly_as_often(self):
+        tool = load_tool("first_jobs")
+        groups = [("german", "", 800_000), ("turkish", "", 120_000), ("polish", "", 80_000)]
+        self.assertEqual([800_000, 0, 0], [round(n) for n in tool.hired([n for *_, n in groups], [0, 0, 0], 800_000)])
+        want = tool.targets(groups, 0.2)
+        self.assertAlmostEqual(800_000, sum(want), delta=1)
+        self.assertAlmostEqual(tool.ODDS, (120_000 / want[1] - 1) / (800_000 / want[0] - 1), places=3)
+        got = tool.hired([n for *_, n in groups], tool.marks(groups, 0.2), 800_000)
+        for a, b in zip(want, got):
+            self.assertAlmostEqual(a, b, delta=5_000)
+
+    def test_marks_leave_room_for_the_rest(self):
+        tool = load_tool("first_jobs")
+        groups = [("a", "", 300_000), ("b", "", 290_000), ("c", "", 280_000), ("d", "", 130_000)]
+        for jobless in (0.0, 0.3, 0.6, 0.9, 1.0):
+            marked = tool.marks(groups, jobless)
+            self.assertLessEqual(sum(marked), tool.HALF * (1 - jobless) * 1_000_000 + 2)
+
+    def test_the_pop_files_are_shared_out(self):
+        tool = load_tool("first_jobs")
+        jobless = tool.jobless_parts()
+        for path in sorted(tool.POPS.glob("*.txt")):
+            text = path.read_text(encoding="utf-8-sig")
+            self.assertEqual(text, tool.rewritten(text, jobless), f"{path.name}: run companions/modern_start_2026/tools/first_jobs.py")
 
 
 if __name__ == "__main__":
