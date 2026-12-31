@@ -10,7 +10,11 @@ te_sx_ai_yearly = 30
 # The influence given back to a country for its sanctions. An embargo costs twice te_io_joint_cover, and sanctions a
 # quarter of that, or nothing under the Act. A joint embargo's seat already gives half back (te_io_price_due).
 te_sx_back = {
-	value = var:te_sx_pts
+	value = 0
+	if = {
+		limit = { has_variable = te_sx_pts }
+		add = var:te_sx_pts
+	}
 }
 te_sx_back_one = {
 	value = te_io_joint_cover
