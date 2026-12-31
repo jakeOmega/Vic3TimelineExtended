@@ -160,6 +160,14 @@ countries, since the Congo is too poor in the plan to run more mines.
   China keeps its 9 points until a test game shows that it can do without: `TE_MODERN_START party unions CHI` in `debug.log`, each month of the
   first year, gives what its unions would show without them (`without_bonus`). If that stays at 5 or more, take the 9 points out. If it doesn't, `party`
   says whether the ruling party is unhappy itself. `TE_SELF_CHECK modern_start_party_unions` in February says whether all five have the amendment.
+- **Government pay.** Universities and wonders lost staff in rich countries though people with the right training were plentiful. In the July and
+  later saves of the twentieth to twenty-fifth and the thirtieth test games, universities were 99.6% staffed where the state paid normally and 96% where the
+  AI had cut pay to "very low", and Germany's stood at 70 to 86%. Italy, Poland and Britain were mostly full in games where they paid normally and
+  often not where they had cut. It is a pattern, not proof: America's were 99% full on very low pay in the twenty-second, and a save doesn't say why
+  someone left. The AI cuts under a 5% surplus or over a quarter of the debt limit, where America opens, and restores only at a 25%
+  surplus. So here it cuts at a deficit of 15% or half the limit, and restores once the budget balances (`WAGE_CUT_...` and
+  `WAGE_RESTORE_...` in `zz_te_modern_start_defines.txt`). Normal pay costs about 1.6% of America's spending and 3% of Germany's. Replayed on the
+  games' monthly budgets, a rough check, fewer countries went back and forth than under vanilla's settings, and none more neared its debt limit.
 - **Electricity.** Buildings used 14% more than was made in February of the sixteenth test game, so plants make 15% more than the plan uses
   (`SPARE_POWER`). In the eighteenth they made enough in February and 6% too little by June. The smart systems of the newest plants cost a level
   1,100 a week and save some 500 in wages, so a sixth of the plants that had them went back to manual work, with four times the staff to
