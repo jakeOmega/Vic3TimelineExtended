@@ -956,7 +956,10 @@ What its people can be trained to depends on their literacy and wealth, on
 whether the state accepts them, and on serfdom and the laws that hold a caste
 back. Three things raise single skills in incorporated states: each level of the
 Ministry of Education adds 33% to Science, and each level of the Ministries of
-Science, Commerce and War adds 5% to Science, Commerce and Command.
+Science, Commerce and War adds 5% to Science, Commerce and Command. Universities
+raise all six by the people they teach out of everyone in the state. A level on
+Scholastic Education adds about 10% in a state of 1.5 million people, but only 1%
+in one of 15 million, so build them where your people are.
 
 Each skill moves toward what the people can reach by a few percent a year, as
 the young replace the old, so a better school law pays off over a generation,
