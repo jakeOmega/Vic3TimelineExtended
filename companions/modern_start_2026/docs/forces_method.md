@@ -30,7 +30,8 @@
 - **Conscripts:** a battalion of these armies stands for 5,000 men, but the game drafts a thousand at a time. In the fifth test
   game Russia had 1,602 battalions of conscripts by September 2026 beside 253 of regulars, and Ukraine 459 beside 179. The armies
   above already count the men drafted for the war, so the four countries draft a fifth for five years
-  (`te_modern_start_men_already_called`). The first version cut too little, because the modifier adds to the technologies' bonus.
+  (`te_modern_start_men_already_called`). For Russia and Ukraine the main mod's guided weapons, networks and drones do most of that,
+  so they carry an eighth of the cut, and `te_mob_spent` keeps them from calling a General Mobilization on top. The first version cut too little, because the modifier adds to the technologies' bonus.
   Other countries at war later still draft on the game's scale.
 
 ### What ended them early, and what holds them now
@@ -45,7 +46,8 @@ August. None of what follows has been played.
 - **Goals that enforce themselves.** Vanilla hands over what a goal asks for after 20 weeks of holding half of it. In the sixth game the RSF
   was at 90 of 100 when Sudan's government signed a peace that ended it, and Russia at 20 on September 1. It now takes about two years, for
   every goal that names no pace of its own.
-- **Fronts.** The four have half again as much defense for two years (`te_modern_start_static_front`).
+- **Fronts.** The four have half again as much defense: Russia and Ukraine from the main mod's Unmanned Aerial Vehicles, for good, and
+  Sudan's two governments, which don't know that technology, for two years (`te_modern_start_static_front`).
 - **Resolve.** Until 2028 an AI at war in these two gets 20 war support back each month it stands below 75. Ukraine had 42 on
   September 1 of the sixth game. The next save has no peace treaty for that war, only the land lost, so it most likely capitulated.
 - **The check** in September (`modern_start_fronts`) now reads strength as well as battalions: an army under half of what it had on

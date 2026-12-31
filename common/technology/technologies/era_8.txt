@@ -435,6 +435,11 @@ precision_guided_munitions = {
 		ship_hull_damage_mult = 0.10
 		ship_accuracy_mult = 0.05
 		country_st_res_artillery_decay_add = -0.001
+		# Fewer, longer trained soldiers: the draft that five earlier technologies doubled shrinks again
+		# (docs/systems/mod_systems/war.md, "Modern Wars"). test_modern_wars.py holds the sum
+		state_conscription_rate_mult = -0.4
+		# Guided weapons break a front open faster where it does break
+		unit_occupation_mult = 0.25
 		# Counterforce (2026-11-20 delivery spec §3.4): each landed warhead
 		# destroys more, and an enemy's silos are less protection against us.
 		country_nd_k_ratio_add = 0.5
