@@ -173,8 +173,8 @@ class RiskModel:
             # The missile fields' cover (nuclear_missile_field_values.txt): the
             # benchmarks' ICBM powers keep their whole arsenal in fields.
             return 1.0
-        if value == "nd_upkeep_units_fields":
-            # The fields' upkeep units: the benchmarks count no fields (their
+        if value == "nd_mf_upkeep_levels":
+            # The levels the fields' upkeep counts: the benchmarks count no fields (their
             # cost is the fields' own line, not the posture's).
             return 0.0
         if value == "sr_mod_units_bunker":
