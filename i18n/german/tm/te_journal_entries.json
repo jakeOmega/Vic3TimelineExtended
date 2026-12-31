@@ -11495,9 +11495,17 @@
   "en": "We broke our pledge, and the petitioner counts it as a refusal.",
   "de": "Wir haben unsere Zusage gebrochen, und der Petent wertet das als Ablehnung."
  },
+ "je_te_pa_pledge_broken_if": {
+  "en": "The deadline passes with the pledge unkept",
+  "de": "Die Frist läuft ab, ohne dass die Zusage gehalten wurde"
+ },
  "je_te_pa_pledge_honored_conclusion_desc": {
   "en": "We moved against the country responsible, as we pledged. No treaty came of it, and the pledge is honored.",
   "de": "Wir sind wie zugesagt gegen das verantwortliche Land vorgegangen. Ein Vertrag ist daraus nicht hervorgegangen, und die Zusage ist gewahrt."
+ },
+ "je_te_pa_pledge_honored_if": {
+  "en": "We move against a country that takes a concession we protect, though no treaty follows",
+  "de": "Wir gehen gegen ein Land vor, das eine von uns geschützte Konzession wegnimmt, auch wenn kein Vertrag folgt"
  },
  "je_te_pa_pledge_invalid_conclusion_desc": {
   "en": "The pledge no longer stands.",
@@ -11507,9 +11515,17 @@
   "en": "We kept our pledge.",
   "de": "Wir haben unsere Zusage gehalten."
  },
+ "je_te_pa_pledge_kept_if": {
+  "en": "We keep the pledge",
+  "de": "Wir halten die Zusage"
+ },
  "je_te_pa_pledge_moot_conclusion_desc": {
   "en": "The petitioner likes the law in force no less than the one we pledged. The pledge ends, and nothing is owed.",
   "de": "Dem Bittsteller gefällt das geltende Gesetz nicht weniger als das zugesagte. Die Zusage endet, und niemand schuldet etwas."
+ },
+ "je_te_pa_pledge_moot_if": {
+  "en": "At the deadline, the petitioner likes the law in force no less than the one we pledged",
+  "de": "Bei Ablauf der Frist gefällt dem Petenten das geltende Gesetz nicht weniger als das zugesagte"
  },
  "je_te_political_violence": {
   "en": "Political Violence",
