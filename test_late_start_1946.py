@@ -164,6 +164,8 @@ class AmericanZoneTest(unittest.TestCase):
         # tools/build_ties.py counts the same eleven for the yearly log line
         counted = self.read("common/scripted_effects/te_late_start_ties.txt").split("te_late_start_count_ways_out = {")[1]
         self.assertEqual(len(ends), counted.count("te_late_start_count_tie = {"))
+        # The American zone's treaty ends when it takes in Britain's zone, and with it Hamburg
+        self.assertRegex(counted, r"limit = \{ exists = c:GUK \}\s+te_late_start_count_tie = \{ FIRST = GBR SECOND = GUS ")
 
     def test_only_the_overlords_reason_to_take_a_market_back_differs_from_vanilla(self):
         """After a vanilla patch (python3 vanilla_parsed.py build) this fails if Grant Own Market changed: copy it again."""

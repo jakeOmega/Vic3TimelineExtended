@@ -211,7 +211,12 @@ def render_checks() -> str:
     landlocked = {t["second"] for t in ways_out}
     ways_out += [t for t in treaties if counted(t) == "goods_transfer" and t["second"] in landlocked]     # Switzerland's ships
     lines += ["}", "", "# No scope. As above, for the ways to the sea of countries without a coast", "te_late_start_count_ways_out = {"]
-    lines += [f"\t{call(t['first'], t['second'], counted(t))}" for t in ways_out]
+    for t in ways_out:
+        text = call(t["first"], t["second"], counted(t))
+        if (t["first"], t["second"]) == ("GBR", "GUS"):     # Over once the American zone has Hamburg (te_late_start_join_western_zones)
+            lines += ["\tif = {", "\t\tlimit = { exists = c:GUK }", f"\t\t{text}", "\t}"]
+        else:
+            lines.append(f"\t{text}")
     return "\n".join([*lines, "}", ""])
 
 

@@ -116,7 +116,10 @@ te_late_start_count_commitments = {
 te_late_start_count_ways_out = {
 	te_late_start_count_tie = { FIRST = FRA SECOND = SWI ARTICLE = transit_rights }
 	te_late_start_count_tie = { FIRST = ITA SECOND = AUS ARTICLE = transit_rights }
-	te_late_start_count_tie = { FIRST = GBR SECOND = GUS ARTICLE = transit_rights }
+	if = {
+		limit = { exists = c:GUK }
+		te_late_start_count_tie = { FIRST = GBR SECOND = GUS ARTICLE = transit_rights }
+	}
 	te_late_start_count_tie = { FIRST = POL SECOND = CZH ARTICLE = transit_rights }
 	te_late_start_count_tie = { FIRST = ROM SECOND = HUN ARTICLE = transit_rights }
 	te_late_start_count_tie = { FIRST = CHL SECOND = BOL ARTICLE = transit_rights }

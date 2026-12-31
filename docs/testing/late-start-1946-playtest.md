@@ -413,7 +413,7 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   line should come in an AI game, unless the country held the law before it turned Communist. One for the Soviet Union means that an
   `INJECT` of `ai_will_do` doesn't reach a law of the main mod's.
 - **Ways to the sea** (from December 31, unplayed). Each January `TE_LATE_START ways to the sea` counts the ten transit treaties and
-  Switzerland's ships, after a `tie gone` line for each that is missing. `FRA SWI` should stand past October 1959 and `ITA AUS` and
+  Switzerland's ships, 11 in all, and 10 once the western zones are one country and the American one no longer needs Britain's ports, after a `tie gone` line for each that is missing. `FRA SWI` should stand past October 1959 and `ITA AUS` and
   `POL CZH` past December 1965, and Swiss GDP shouldn't drop. A war or a revolution may still end one: does the AI sign it again?
 - **Yugoslavia's merge** (from December 28, unplayed). It is worked out at about 38 to 44 years, with "Memories of the War" on
   Yugoslavia from the start. After a Yugoslav civil war, does the winner still have the modifier, at about the strength the
