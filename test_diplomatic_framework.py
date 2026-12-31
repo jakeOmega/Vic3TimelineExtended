@@ -1,0 +1,141 @@
+# -*- coding: utf-8 -*-
+"""The Diplomatic Framework as a union by treaty (power_blocs.md § "Diplomatic Framework").
+
+Two halves: the copies of vanilla's ways into a bloc differ from the game only where they are
+marked, and the figures give the cohesion the design asks for.
+"""
+import re
+import unittest
+from collections import Counter
+from pathlib import Path
+
+from paradox_file_parser import ParadoxFileParser
+
+ROOT = Path(__file__).resolve().parent
+COMMON = ROOT / "common"
+VALUES = COMMON / "script_values" / "te_diplomatic_framework_values.txt"
+IDENTITY = COMMON / "power_bloc_identities" / "extra_power_bloc_identities.txt"
+RULES = COMMON / "scripted_rules" / "00_scripted_rules.txt"
+
+
+def text(path):
+    return path.read_text(encoding="utf-8-sig")
+
+
+def bare(source):
+    return re.sub(r"#[^\n]*", "", source)
+
+
+def block(source, name):
+    """The body of a top-level entry."""
+    match = re.search(rf"(?m)^(?:REPLACE:)?{re.escape(name)} = \{{", source)
+    depth, start = 1, match.end()
+    for i in range(start, len(source)):
+        depth += {"{": 1, "}": -1}.get(source[i], 0)
+        if depth == 0:
+            return source[start:i]
+    raise AssertionError(name)
+
+
+def constants():
+    return {k: float(v) for k, v in re.findall(r"(?m)^(te_df_\w+) = (-?[\d.]+)", text(VALUES))}
+
+
+class GatesTest(unittest.TestCase):
+    """A union asks its members; every other bloc still asks for leverage."""
+
+    COPIES = {
+        "invite_to_power_bloc": COMMON / "diplomatic_actions" / "te_diplomatic_framework_entry.txt",
+        "join_power_bloc": COMMON / "diplomatic_actions" / "te_diplomatic_framework_entry.txt",
+        "article": COMMON / "treaty_articles" / "te_diplomatic_framework_join_article.txt",
+    }
+
+    def test_every_way_in_has_both_gates(self):
+        for name, path in self.COPIES.items():
+            with self.subTest(entry=name):
+                body = bare(block(text(path), "join_power_bloc" if name == "article" else name))
+                gate = body[body.index("trigger_if"):body.index("trigger_else = {")]
+                self.assertIn("te_df_leads_union = yes", gate)
+                for needed in ("te_df_is_open", "te_df_may_enter", "te_df_has_consent"):
+                    self.assertIn(needed, gate)
+                other = body[body.index("trigger_else = {"):]
+                self.assertIn("value >= leverage_threshold_to_invite", other)
+                self.assertEqual(body.count("value >= leverage_threshold_to_invite"), 1)
+                self.assertIn("NO_POWER_STRUGGLE_BLOC_JOIN", body)
+                self.assertLess(body.index("te_df_tell_of_entry"), body.rindex("join_power_bloc = "),
+                                "the votes are counted before the country is a member")
+
+    def test_no_union_is_joined_by_force(self):
+        play = text(COMMON / "diplomatic_plays" / "te_diplomatic_framework_plays.txt")
+        goal = text(COMMON / "war_goal_types" / "te_diplomatic_framework_war_goal.txt")
+        self.assertIn("te_df_leads_union = no", play)
+        self.assertIn("te_df_leads_union = no", goal)
+        valid = bare(goal)[bare(goal).index("\tvalid = {"):]
+        self.assertNotIn("te_df_", valid, "a goal already pressed in a running save stands")
+
+    def test_the_rules_look_past_the_leaders_rank(self):
+        rules = text(RULES)
+        self.assertIn("te_df_stands_together = { RANK = major_power }", block(rules, "can_lead_power_bloc"))
+        weak = block(rules, "is_weak_power_bloc")
+        self.assertIn("power_bloc_is_weak = yes", weak)
+        self.assertIn("te_df_stands_together = { RANK = great_power }", weak)
+
+
+class CohesionTest(unittest.TestCase):
+    """The figures, by the identity's own sum. The European Union's case is the design's."""
+
+    def setUp(self):
+        self.c = constants()
+
+    def cohesion(self, members, years, currency, legitimacy, threat=0):
+        c = self.c
+        return (c["te_df_coh_base"]
+                + min(years, c["te_df_years_full"]) * c["te_df_coh_per_year"]
+                + currency * c["te_df_coh_currency_full"]
+                + legitimacy * c["te_df_coh_per_legitimacy"]
+                + threat / 100 * c["te_df_coh_threat_full"]
+                + members * c["te_df_coh_per_member"])
+
+    def test_the_european_union(self):
+        self.assertAlmostEqual(self.cohesion(27, 33, 20 / 27, 50), 36, delta=2)
+        self.assertTrue(50 <= self.cohesion(27, 33, 20 / 27, 50, 85) <= 57)
+
+    def test_a_new_union_opens_low_and_fear_cannot_carry_it(self):
+        self.assertLess(self.cohesion(6, 0, 0, 50), 30)
+        self.assertLess(self.cohesion(6, 0, 0, 50, 100), 50)
+
+    def test_the_identity_reads_each_term_once(self):
+        body = block(text(IDENTITY), "identity_diplomatic")
+        cohesion = bare(body[body.index("\tcohesion = {"):body.index("\tai_weight = {")])
+        terms = Counter(re.findall(r"add = (te_df_coh_\w+)", cohesion))
+        self.assertEqual(terms, Counter({f"te_df_coh_{t}": 1 for t in
+                                         ("base", "years", "currency", "legitimacy", "threat", "size")}))
+        self.assertNotIn("power_bloc_cohesion_per_member_add", body, "te_df_coh_size counts the members")
+
+    def test_the_threat_fades_over_five_years(self):
+        self.assertAlmostEqual(100 / -self.c["te_df_threat_fade"], 60, delta=1)
+        self.assertAlmostEqual(1 / -self.c["te_df_entry_fade"], 36, delta=1)
+
+
+class SharedThreatTest(unittest.TestCase):
+    def test_it_knows_nothing_of_the_union(self):
+        """Any bloc or organization may use it."""
+        for folder, name in (("script_values", "values"), ("scripted_triggers", "triggers"),
+                             ("scripted_effects", "effects")):
+            code = bare(text(COMMON / folder / f"te_shared_threat_{name}.txt"))
+            self.assertNotIn("te_df_", code)
+            self.assertNotIn("identity", code)
+
+
+class ParseTest(unittest.TestCase):
+    def test_the_files_parse_balanced(self):
+        for path in sorted(COMMON.rglob("te_diplomatic_framework_*.txt")) + sorted(COMMON.rglob("te_shared_threat_*.txt")):
+            with self.subTest(file=path.name):
+                code = bare(text(path))
+                self.assertEqual(code.count("{"), code.count("}"))
+                parser = ParadoxFileParser()
+                parser.parse_object(parser.tokenize("{" + text(path) + "}"))
+
+
+if __name__ == "__main__":
+    unittest.main()

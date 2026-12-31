@@ -1,0 +1,36 @@
+﻿# DIPLOMATIC FRAMEWORK (identity_diplomatic): docs/systems/mod_systems/power_blocs.md § "Diplomatic Framework".
+# Nothing fires when a country joins or leaves a bloc, so the monthly pulse finds a former member by what it carries.
+
+on_monthly_pulse_country = {
+	on_actions = { te_df_monthly_country }
+}
+te_df_monthly_country = {
+	trigger = {
+		OR = {
+			te_df_leads_union = yes
+			has_variable = te_df_threat
+		}
+	}
+	effect = {
+		if = {
+			limit = { te_df_leads_union = yes }
+			te_df_leader_pulse = yes
+		}
+		else_if = {
+			limit = { te_df_in_union = no }
+			te_df_forget = yes
+		}
+		else_if = {	# the lead has passed to another member
+			limit = { has_variable = te_df_low }
+			remove_variable = te_df_low
+		}
+	}
+}
+
+on_yearly_pulse_country = {
+	on_actions = { te_df_yearly_country }
+}
+te_df_yearly_country = {
+	trigger = { te_df_leads_union = yes }
+	effect = { te_df_census = yes }
+}

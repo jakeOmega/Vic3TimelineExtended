@@ -78,7 +78,9 @@ class OneTimeArticles(unittest.TestCase):
 
     def test_one_time_articles_are_the_listed_ones(self):
         """A new one-off joins ONE_OFFS; an article that takes the flag without being one is a mistake."""
-        self.assertEqual(sorted(n for n, f in self.flags.items() if "is_one_time" in f), sorted(ONE_OFFS))
+        self.assertEqual(sorted(n for n, f in self.flags.items() if "is_one_time" in f
+                                and n != "REPLACE:join_power_bloc"),  # vanilla's own, copied
+                         sorted(ONE_OFFS))
 
     def test_ongoing_articles_are_renegotiable(self):
         """An article that is not one-time is renegotiable, or listed in LOCKED_ONGOING with an entry hook."""

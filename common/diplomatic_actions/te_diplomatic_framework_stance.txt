@@ -1,0 +1,113 @@
+﻿# ============================================================================
+# DIPLOMATIC FRAMEWORK: saying beforehand how we would vote on a country's entry
+# (docs/systems/mod_systems/power_blocs.md § "Diplomatic Framework")
+# ============================================================================
+# A member's vote goes by te_df_opinion unless it has said otherwise: only a player does. ROOT is the member,
+# scope:target_country the outsider. The leader has neither action: it puts the question, or doesn't.
+# ============================================================================
+
+te_df_oppose_action = {
+	show_in_lens = no
+	texture = "gfx/interface/icons/diplomatic_action_icons/un_secure_commitment_against_action.dds"
+	groups = {
+		general
+	}
+
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = no
+	should_notify_third_parties = no
+
+	selectable = {
+		te_df_in_union = yes
+		is_power_bloc_leader = no
+		te_df_has_vote = yes
+	}
+
+	potential = {
+		te_df_in_union = yes
+		is_power_bloc_leader = no
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+			is_subject = no
+		}
+		NOT = { is_in_same_power_bloc = scope:target_country }
+		NOT = { te_df_has_said = { S = opposed C = scope:target_country } }
+	}
+
+	possible = {
+	}
+
+	accept_effect = {
+		te_df_say = { NEW = opposed OLD = backed C = scope:target_country }
+	}
+
+	# An AI member goes by its opinion.
+	ai = {
+		evaluation_chance = {
+			value = 0
+		}
+
+		will_propose = {
+			always = no
+		}
+
+		propose_score = {
+			value = 0
+		}
+	}
+}
+
+te_df_back_action = {
+	show_in_lens = no
+	texture = "gfx/interface/icons/diplomatic_action_icons/un_secure_commitment_action.dds"
+	groups = {
+		general
+	}
+
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = no
+	should_notify_third_parties = no
+
+	selectable = {
+		te_df_in_union = yes
+		is_power_bloc_leader = no
+		te_df_has_vote = yes
+	}
+
+	potential = {
+		te_df_in_union = yes
+		is_power_bloc_leader = no
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+			is_subject = no
+		}
+		NOT = { is_in_same_power_bloc = scope:target_country }
+		NOT = { te_df_has_said = { S = backed C = scope:target_country } }
+	}
+
+	possible = {
+	}
+
+	accept_effect = {
+		te_df_say = { NEW = backed OLD = opposed C = scope:target_country }
+	}
+
+	# An AI member goes by its opinion.
+	ai = {
+		evaluation_chance = {
+			value = 0
+		}
+
+		will_propose = {
+			always = no
+		}
+
+		propose_score = {
+			value = 0
+		}
+	}
+}
