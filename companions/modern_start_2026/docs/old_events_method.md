@@ -21,6 +21,15 @@ stay.
 
 A country founded or freed during play has no flags from history. `te_modern_start_new_country` gives it them in its first month.
 
+## Lines in the load log
+
+- **"Duplicated event ID"**, one for each replaced event. Expected.
+- **"Event X is orphaned"**, for an event whose only senders are closed here (`crime_events.11`, `can_aus.5`). It means that nothing can send
+  the event any more, which is the aim. Harmless. The main mod's `te_debug_*` events log it too.
+- **"is missing an activation_description trigger"** and **"will make every country in the world involved"** mean that a replaced entry lacks
+  `activation_description = { always = yes }`, or `should_be_involved = { always = no }` where its group belongs to no single country. They
+  did nothing in play, since such an entry never opens. Every replaced entry has them now, so a new line is a new entry without them.
+
 ## What the setup itself set off
 
 As a new game loads, giving a country its laws runs what each law does when it passes in play.
@@ -29,11 +38,13 @@ As a new game loads, giving a country its laws runs what each law does when it p
 |---|---|---|
 | The Dictatorship of the Proletariat, a Social Revolution and a movement against communism | China, Laos, Vietnam, North Korea, Cuba, Eritrea | A mark around the law holds the event back. They keep State and Revolution, the only way to the Five-Year Plans |
 | Stamp Out Monarchism | 142 republics | A mark around the law. A republic that throws out a king in play still gets it |
-| Divided Monarchists (France), the search for a king (Spain) | 2 | The event waits until the first day is over, and Spain's entry ends unseen |
+| Divided Monarchists (France), the search for a king (Spain) | 2 | Each country holds the law of monarchy for a moment as the game loads. The law now does this only after the first day (`common/laws/te_modern_start_monarchy.txt`) |
 | What kind of language reform? | China, Laos, Vietnam | History says which |
 | The caudillos' views and +50% strength for the army | 17 in Latin America | Taken away as the campaign opens, with the Tsarist views of Russia's army |
 
-The marks are written by `tools/build_nations.py`. `modern_start_settled_revolutions` and `modern_start_no_old_kings` check them.
+The marks are written by `tools/build_nations.py`. `modern_start_settled_revolutions` and `modern_start_no_old_kings` check them,
+and `modern_start_no_new_kings` checks France and Spain. A France that brings back its monarchy in play still gets Divided Monarchists, and the
+choice of dynasty where its ruler claims no throne.
 
 ## Closed besides those
 
@@ -66,7 +77,7 @@ Closed for 2026 only, or found at the same time as in 1946:
 
 ## To check in a game
 
-- `TE_SELF_CHECK` lines `modern_start_settled_revolutions` and `modern_start_no_old_kings` say OK as the campaign opens.
-- China opens without The Dictatorship of the Proletariat, France without a choice of dynasty.
+- `TE_SELF_CHECK` lines `modern_start_settled_revolutions`, `modern_start_no_old_kings` and `modern_start_no_new_kings` say OK as the campaign opens.
+- China opens without The Dictatorship of the Proletariat, France without Divided Monarchists or a choice of dynasty.
 - A save of February 2026 has no `flag=caudillo.1`, and no open `je_scotland_yard`, `je_urbanization_events_2` or `je_the_red_scare`.
 - Latin American governments hold: their armies lose a third of the strength vanilla gave them.
