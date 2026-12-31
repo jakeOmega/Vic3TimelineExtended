@@ -96,6 +96,14 @@ class AppealTest(unittest.TestCase):
         self.assertIn("te_io_rc_feel = yes", block(EVENTS, "te_io_events.10"))
         self.assertNotIn("te_io_rc_feel = yes", EFFECTS + IO_EFFECTS)
 
+    def test_the_reliefs_size_is_on_the_state_it_is_read_on(self):
+        """In game (2026-12-31) the size came out as none: inside a state it is read on the state, not on ROOT."""
+        feel = flat(block(EFFECTS, "te_io_rc_feel"))
+        put = feel.index("set_variable = { name = te_io_v_rcm value = owner.var:te_io_v_rcm }")
+        self.assertLess(put, feel.index("add_modifier = { name = te_io_rc_relief"))
+        gone = flat(block(EFFECTS, "te_io_rc_unfeel"))
+        self.assertLess(gone.index("remove_modifier = te_io_rc_relief"), gone.index("remove_variable = te_io_v_rcm"))
+
     def test_every_cause_has_a_test_and_a_word(self):
         for n in range(1, 6):
             block(TRIGGERS, f"te_io_rc_struck_{n}")
@@ -108,6 +116,8 @@ class AppealTest(unittest.TestCase):
         gone = block(EFFECTS, "te_io_rc_close")
         for part in ("rca", "rct", "rck", "rcn", "rcw", "rcm"):
             self.assertIn(f"te_io_var_forget = {{ N = te_io_{part} }}", gone)
+        self.assertIn("te_io_rc_unfeel = yes", gone)
+        self.assertIn("te_io_rc_unfeel = yes", block(EFFECTS, "te_io_rc_teardown"))
         self.assertIn("te_io_rc_teardown = yes", block(IO_EFFECTS, "te_io_teardown"))
 
     def test_the_share_and_the_need_add_up(self):

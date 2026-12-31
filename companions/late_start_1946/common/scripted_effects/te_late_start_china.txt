@@ -685,6 +685,7 @@ te_china_1946_communists_win = {
 			exists = c:CHI
 			exists = c:PCN
 		}
+		c:CHI = { te_ls_play_on_as = { TAG = PCN } }
 		c:PCN = { annex_with_incorporation = c:CHI }
 	}
 	c:PCN ?= {
@@ -702,6 +703,7 @@ te_china_1946_nationalists_win = {
 			exists = c:CHI
 			exists = c:PCN
 		}
+		c:PCN = { te_ls_play_on_as = { TAG = CHI } }
 		c:CHI = { annex_with_incorporation = c:PCN }
 	}
 	te_china_1946_make_provinces = { TAG = CHI }

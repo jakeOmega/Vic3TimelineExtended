@@ -359,7 +359,8 @@ un_global_authority_on_action = {
 
 			# Permanent seats (un_seat_effects.txt): count down the signing
 			# period after a founding, then give every open seat to the
-			# great-power member with the most prestige that holds none.
+			# great-power member with the most prestige that holds none, or
+			# to a major power where no great power stands for it.
 			# Scope: none (the global monthly pulse, UN founded). NOT IDEMPOTENT WITHIN A
 			# MONTH: the signing period counts down on every call. Call it from nowhere
 			# else.

@@ -193,64 +193,50 @@ ww_stop_appease_button = {
 	}
 }
 
-# ---- LEADUP PHASE: Lend-Lease (support one side without joining) ----
+# ---- ACTIVE WAR: Lend-Lease (arm a side without joining) ----
+# docs/systems/mod_systems/lend_lease.md. The button signs te_lend_lease with up
+# to three belligerents of one side; a player who wants others drafts the treaty.
 
 ww_lend_lease_button = {
 	name = "WW_LEND_LEASE_BUTTON"
 	desc = "WW_LEND_LEASE_BUTTON_DESC"
 
-	# Available during both leadup (supporting rearmament of allies) and active
-	# war. "Active war" is the world's war, not ours: it used to read our own
-	# ww_active_phase, which only belligerents hold, so the branch never helped
-	# the outsider this button is for.
+	# "Active war" is the world's war, not ours: this button is for the outsider.
 	visible = {
-		NOT = { je:je_world_war = { has_modifier = ww_lend_lease_modifier } }
-		OR = {
-			ww_ideological_tension >= 40
-			ww_world_war_is_being_fought = yes
-		}
-		is_at_war = no
+		ww_world_war_is_being_fought = yes
+		NOT = { country_is_ww_belligerent = yes }
+		te_ll_clients_now = 0
 	}
 
 	ai_chance = {
 		value = 0
 		if = {
 			limit = {
-				ww_world_war_is_being_fought = yes
-				NOT = { country_is_ww_belligerent = yes }
 				is_at_war = no
-				country_rank >= rank_value:great_power
+				in_default = no
+				scaled_debt < te_ll_ai_debt_ceiling
+				te_ll_has_suitable_client = yes
 			}
 			add = 70
-		}
-		if = {
-			limit = {
-				country_is_democratic = yes
-				any_country = {
-					has_variable = ww_defender_side
-					country_is_democratic = yes
-				}
-			}
-			add = 40
 		}
 	}
 
 	possible = {
 		custom_tooltip = {
-			text = WW_REQ_MAJOR_POWER_TT
-			country_rank >= rank_value:major_power
+			text = te_px_need_solvent_tt
+			in_default = no
 		}
 		custom_tooltip = {
 			text = WW_LEND_LEASE_POSSIBLE_TT
-			OR = {
-				ww_ideological_tension >= 40
-				ww_world_war_is_being_fought = yes
-			}
+			te_ll_has_suitable_client = yes
 		}
 	}
 
 	effect = {
-		je:je_world_war = { add_modifier = { name = ww_lend_lease_modifier } }
+		custom_tooltip = {
+			text = WW_LEND_LEASE_EFFECT_TT
+			te_ll_sign_up = yes
+		}
 		every_interest_group = {
 			limit = { is_interest_group_type = ig_industrialists }
 			add_modifier = {
@@ -267,23 +253,23 @@ ww_stop_lend_lease_button = {
 	desc = "WW_STOP_LEND_LEASE_BUTTON_DESC"
 
 	visible = {
-		je:je_world_war = { has_modifier = ww_lend_lease_modifier }
+		te_ll_clients_now > 0
 	}
 
+	# An AI in debt ends it in its monthly pass (te_sh_month); joining the war ends the article itself
 	ai_chance = {
 		value = 0
-		if = {
-			limit = { is_at_war = yes }
-			add = 80 # stop lend-lease if we're now directly in the war
-		}
 	}
 
 	possible = {
-		je:je_world_war = { has_modifier = ww_lend_lease_modifier }
+		hidden_trigger = { te_ll_clients_now > 0 }
 	}
 
 	effect = {
-		je:je_world_war = { remove_modifier = ww_lend_lease_modifier }
+		custom_tooltip = {
+			text = WW_STOP_LEND_LEASE_EFFECT_TT
+			te_ll_end_all = yes
+		}
 	}
 }
 

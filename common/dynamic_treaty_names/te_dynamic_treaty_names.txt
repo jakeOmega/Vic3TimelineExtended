@@ -642,3 +642,25 @@ treaty_name_continental_shelf_convention = {
 		value = 120
 	}
 }
+
+treaty_name_te_lend_lease = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_lend_lease
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_te_arms_shipment = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_arms_shipment
+		}
+	}
+	weight = {
+		value = 120
+	}
+}

@@ -23,6 +23,54 @@
   "en": "Austria Under Germany Again",
   "ko": "다시 독일 치하에 놓인 오스트리아"
  },
+ "te_ls_germany.10.a": {
+  "en": "Bring the troops home, and hope that it holds.",
+  "ko": "군대를 불러들이고, 이것이 오래가기를 바랍시다."
+ },
+ "te_ls_germany.10.d": {
+  "en": "The Americans offered Moscow one Germany that joins neither side, and Moscow took it. Our zone has gone into the new country with the other three. Our troops are to come home, and nobody will be left on the Rhine if this goes wrong. Germany has promised to keep out of every alliance and to have only a small army.",
+  "ko": "미국이 어느 편에도 들지 않는 하나의 독일을 모스크바에 제안했고, 모스크바가 받아들였다. 우리 점령 지구도 나머지 셋과 함께 새 나라에 들어갔다. 우리 군대는 귀국하게 되며, 일이 잘못되면 라인강에는 아무도 남아 있지 않다. 독일은 어떤 동맹에도 들지 않고 소규모 군대만 두겠다고 약속했다."
+ },
+ "te_ls_germany.10.d_treaty": {
+  "en": "Moscow offered the Americans one Germany that joins neither side, and Washington took it. We were told the night before. Our guarantee of West Germany has ended, and so has our right to keep troops there. They are to come home. Germany may have an army of its own again, and has no allies who could tell it what to do with it.",
+  "ko": "모스크바가 어느 편에도 들지 않는 하나의 독일을 미국에 제안했고, 워싱턴이 받아들였다. 우리는 전날 밤에야 들었다. 서독에 대한 우리의 보장은 끝났고, 그곳에 군대를 둘 권리도 끝났다. 군대는 귀국한다. 독일은 다시 자기 군대를 가질 수 있으며, 그 군대로 무엇을 할지 일러 줄 동맹국도 없다."
+ },
+ "te_ls_germany.10.f": {
+  "en": "Movement order, all units in Germany.\\nBarracks will be handed over clean. Stoves stay. Bedsteads stay. Pianos stay, unless a receipt can be shown.\\nHouseholds may take what they brought, and one goose-feather quilt.\\nWives acquired in Germany travel with their husbands. Dogs acquired in Germany do not travel.\\nCorrection to the above: dogs may travel with the band.\\nThe band has asked for a second wagon.",
+  "ko": "이동 명령, 독일 주둔 전 부대.\\n병영은 청소한 뒤 인계한다. 난로는 두고 간다. 침대 틀은 두고 간다. 피아노는 영수증을 제시하지 못하면 두고 간다.\\n가족은 가져온 물건과 거위털 이불 한 채를 가져갈 수 있다.\\n독일에서 얻은 아내는 남편과 함께 이동한다. 독일에서 얻은 개는 이동하지 않는다.\\n위 내용 정정. 개는 군악대와 함께 이동할 수 있다.\\n군악대가 화차를 한 량 더 요청했다."
+ },
+ "te_ls_germany.10.t": {
+  "en": "A Germany With No Allies",
+  "ko": "동맹 없는 독일"
+ },
+ "te_ls_germany.11.a": {
+  "en": "A fair price. Bring the divisions home.",
+  "ko": "공정한 값이오. 사단들을 귀국시키시오."
+ },
+ "te_ls_germany.11.b": {
+  "en": "Good. Start bringing our people home.",
+  "ko": "좋소. 우리 사람들을 집으로 데려오기 시작합시다."
+ },
+ "te_ls_germany.11.d_RUS": {
+  "en": "Washington has taken our offer. The two German states are one country, which has promised to join no alliance. We lose East Germany and what it sent us. The Americans lose West Germany, their bases there and twelve German divisions that they were counting on. Our German comrades were told this morning, and some of them have asked for tickets to Moscow.",
+  "ko": "워싱턴이 우리 제안을 받아들였다. 두 독일 국가는 한 나라가 되었고, 어떤 동맹에도 들지 않겠다고 약속했다. 우리는 동독과 동독이 보내 주던 것을 잃는다. 미국은 서독과 그곳의 기지, 그리고 기대하던 독일군 열두 개 사단을 잃는다. 독일 동지들에게는 오늘 아침에 알렸고, 그중 몇몇은 모스크바행 표를 부탁했다."
+ },
+ "te_ls_germany.11.d_USA": {
+  "en": "Moscow has taken our offer. The four zones are one country, with one government and a promise to join no alliance. The Soviets give up their zone, and we give up ours. Our troops come home. Some of the generals say that we have left the middle of Europe empty, and the newspapers say that nobody has given up so much since the war without being beaten.",
+  "ko": "모스크바가 우리 제안을 받아들였다. 네 점령 지구는 하나의 정부를 가진 한 나라가 되었고, 어떤 동맹에도 들지 않겠다고 약속했다. 소련은 자기 지구를 내놓고, 우리도 우리 것을 내놓는다. 우리 군대는 귀국한다. 일부 장군들은 우리가 유럽 한가운데를 비워 두었다고 말하고, 신문들은 전쟁 이후 패하지도 않고 이만큼 내준 나라는 없다고 쓴다."
+ },
+ "te_ls_germany.11.f_RUS": {
+  "en": "The staff at Karlshorst had until the end of the month. The furniture had numbers on it, and most of the numbers were in the book. The piano wasn't. A major remembered that it had come from a villa in Potsdam, and a clerk was sent to find the owner. She had two rooms on a third floor, and there was no getting a piano up those stairs. She came down and played it on the truck for ten minutes. Then they drove it to the school on the corner.",
+  "ko": "카를스호르스트의 사령부에는 월말까지 시간이 있었다. 가구에는 번호가 붙어 있었고, 번호는 대부분 장부에 있었다. 피아노 번호는 없었다. 어느 소령이 포츠담의 저택에서 가져온 것임을 기억해 냈고, 서기 한 명이 주인을 찾으러 나갔다. 주인은 4층의 방 두 칸에 살았는데, 그 계단으로 피아노를 올릴 방법은 없었다. 그녀는 내려와서 트럭 위에서 10분 동안 피아노를 쳤다. 그런 다음 그들은 피아노를 길모퉁이 학교로 실어 갔다."
+ },
+ "te_ls_germany.11.f_USA": {
+  "en": "\\\"The colonel read it out at breakfast, and nobody cheered, because we thought there would be a second page. A fellow in my company married a girl from Fulda in March, and he has just finished papering the kitchen. The mess sergeant wants to know who gets the eggs. He has ordered them through August. We are to hand in our blankets and count our spoons. I have one more spoon than I was given, and I don't know who to tell.\\\"",
+  "ko": "\\\"대령님이 아침 식사 때 읽어 줬는데 아무도 환호하지 않았어. 둘째 장이 있는 줄 알았거든. 우리 중대에 3월에 풀다 아가씨랑 결혼한 친구가 있는데, 이제 막 부엌 도배를 끝냈어. 취사 중사는 달걀이 누구 차지가 되느냐고 물어. 8월 치까지 주문해 놨거든. 담요를 반납하고 숟가락을 세라는 거야. 나는 받은 것보다 숟가락이 하나 더 많은데, 누구한테 말해야 할지 모르겠어.\\\""
+ },
+ "te_ls_germany.11.t": {
+  "en": "The Answer About Germany",
+  "ko": "독일에 관한 답변"
+ },
  "te_ls_germany.2.a": {
   "en": "Austria can have its independence back.",
   "ko": "오스트리아는 독립을 되찾아도 좋다."
@@ -46,6 +94,114 @@
  "te_ls_germany.2.t": {
   "en": "The Allies Want Austria Freed",
   "ko": "연합국이 오스트리아의 해방을 원하다"
+ },
+ "te_ls_germany.5.a": {
+  "en": "We'll govern what we have been given.",
+  "ko": "받은 만큼 다스려 봅시다."
+ },
+ "te_ls_germany.5.d": {
+  "en": "The Americans, the British and the French have joined their zones, and Germans have a government of their own again. It sits in Bonn. The country is called West Germany, because the Soviets have kept the east. An Occupation Statute comes with it. The three powers still decide about our army, our alliances and our atomic research, and their troops stay.",
+  "ko": "미국과 영국, 프랑스가 점령 지구를 합쳤고, 독일인들은 다시 자기 정부를 갖게 되었다. 정부는 본에 있다. 동부는 소련이 쥐고 있으므로 나라 이름은 서독이다. 여기에는 점령 조례가 딸려 온다. 우리 군대와 동맹과 원자력 연구는 여전히 세 나라가 결정하며, 그들의 군대도 남는다."
+ },
+ "te_ls_germany.5.d_some": {
+  "en": "The Americans have joined their zone to what their allies still governed in the west, and Germans have a government of their own again. It sits in Bonn, and the country is called West Germany. An Occupation Statute comes with it. The western powers still decide about our army, our alliances and our atomic research, and their troops stay.",
+  "ko": "미국이 자기 점령 지구를 동맹국들이 서부에서 아직 다스리던 땅과 합쳤고, 독일인들은 다시 자기 정부를 갖게 되었다. 정부는 본에 있고, 나라 이름은 서독이다. 여기에는 점령 조례가 딸려 온다. 우리 군대와 동맹과 원자력 연구는 여전히 서방 강대국들이 결정하며, 그들의 군대도 남는다."
+ },
+ "te_ls_germany.5.f": {
+  "en": "The ceremony was held in the zoological museum in Bonn, because no other large hall in town had a whole roof. Most of the animals had been carried upstairs. The giraffe wouldn't go through the door, so the caretaker had hung a curtain in front of it. The delegates sat on borrowed chairs and a quartet played. During the second speech a draft moved the curtain, and a row of gentlemen from Hamburg looked at four legs. Afterward the caretaker asked when he could have his hall back. Nobody in the new government could tell him.",
+  "ko": "기념식은 본의 동물학 박물관에서 열렸다. 시내의 다른 큰 홀에는 온전한 지붕이 없었기 때문이다. 동물들은 대부분 위층으로 옮겨졌다. 기린은 문을 지나가지 못해서 관리인이 그 앞에 커튼을 쳐 두었다. 대의원들은 빌려 온 의자에 앉았고 사중주단이 연주했다. 두 번째 연설 도중 외풍에 커튼이 흔들렸고, 함부르크에서 온 신사들 한 줄이 다리 네 개를 바라보았다. 나중에 관리인은 홀을 언제 돌려받을 수 있느냐고 물었다. 새 정부에는 대답해 줄 수 있는 사람이 없었다."
+ },
+ "te_ls_germany.5.t": {
+  "en": "The Zones Become West Germany",
+  "ko": "점령 지구들이 서독이 되다"
+ },
+ "te_ls_germany.6.a": {
+  "en": "Then we'll have a country of our own as well.",
+  "ko": "그렇다면 우리도 우리 나라를 갖겠소."
+ },
+ "te_ls_germany.6.d": {
+  "en": "The western zones have become one country, West Germany, with a government in Bonn that says it speaks for every German. The Soviet Zone is called East Germany from now on. We still answer to Moscow, and the Soviet troops stay. The line between the zones, which people cross every day for work and for potatoes, now has a country on each side of it.",
+  "ko": "서방 점령 지구들이 한 나라, 서독이 되었다. 본에 있는 정부는 모든 독일인을 대변한다고 말한다. 소련 점령 지구는 이제부터 동독이라 불린다. 우리는 여전히 모스크바의 지시를 받고, 소련군도 남는다. 사람들이 일하러, 감자를 구하러 날마다 넘나드는 지구 사이의 선은 이제 양쪽에 나라를 하나씩 두게 되었다."
+ },
+ "te_ls_germany.6.d_alone": {
+  "en": "The western zones have become one country, West Germany, with a government in Bonn that says it speaks for every German. We are called East Germany from now on. The line between the zones, which people cross every day for work and for potatoes, now has a country on each side of it.",
+  "ko": "서방 점령 지구들이 한 나라, 서독이 되었다. 본에 있는 정부는 모든 독일인을 대변한다고 말한다. 우리는 이제부터 동독이라 불린다. 사람들이 일하러, 감자를 구하러 날마다 넘나드는 지구 사이의 선은 이제 양쪽에 나라를 하나씩 두게 되었다."
+ },
+ "te_ls_germany.6.f": {
+  "en": "Marienborn station. Notice to all staff.\\n1. The board on platform 2 is to read East Germany. The painter comes on Thursday.\\n2. Until then the old board is to be turned to the wall.\\n3. Passengers who ask which country they are in are to be sent to the stationmaster.\\n4. The 6:14 to Helmstedt runs as before.\\n5. Staff who live in Helmstedt will be told what to do. They are to go on coming to work.\\n6. Pigeons are not covered by the new rules. This has now been asked twice.",
+  "ko": "마리엔보른역. 전 직원에게 알림.\\n1. 2번 승강장의 표지판은 '동독'으로 한다. 칠장이는 목요일에 온다.\\n2. 그때까지 옛 표지판은 벽 쪽으로 돌려 놓는다.\\n3. 여기가 어느 나라냐고 묻는 승객은 역장에게 보낸다.\\n4. 6시 14분 헬름슈테트행 열차는 전과 같이 운행한다.\\n5. 헬름슈테트에 사는 직원에게는 추후 지시한다. 그동안 계속 출근한다.\\n6. 비둘기는 새 규정의 대상이 아니다. 이 질문은 벌써 두 번 나왔다."
+ },
+ "te_ls_germany.6.t": {
+  "en": "A German State Without Us",
+  "ko": "우리 없는 독일 국가"
+ },
+ "te_ls_germany.7.a": {
+  "en": "They can govern themselves. Our troops stay on the Rhine.",
+  "ko": "스스로 다스리게 둡시다. 우리 군대는 라인강에 남소."
+ },
+ "te_ls_germany.7.d_FRA": {
+  "en": "West Germany has been founded, and our zone is part of it. Since the war we have governed Mainz and Freiburg, and we had asked for a Germany of loose states with no center. It has a government in Bonn instead. Our troops stay, and we have promised with our allies to defend the new country's independence.",
+  "ko": "서독이 세워졌고, 우리 점령 지구도 그 일부가 되었다. 전쟁이 끝난 뒤로 우리는 마인츠와 프라이부르크를 다스렸으며, 중앙이 없는 느슨한 주들의 독일을 요구했다. 그런데 본에 정부가 생겼다. 우리 군대는 남으며, 우리는 동맹국들과 함께 새 나라의 독립을 지키겠다고 약속했다."
+ },
+ "te_ls_germany.7.d_GBR": {
+  "en": "West Germany has been founded, and our zone is part of it. Since the war we have governed Hamburg, Hanover and the Ruhr, and bought wheat for them with dollars that we had borrowed. Germans will do the governing now. Our troops stay, and we have promised with our allies to defend the new country's independence.",
+  "ko": "서독이 세워졌고, 우리 점령 지구도 그 일부가 되었다. 전쟁이 끝난 뒤로 우리는 함부르크와 하노버와 루르를 다스렸고, 빌린 달러로 그들이 먹을 밀을 샀다. 이제는 독일인들이 다스린다. 우리 군대는 남으며, 우리는 동맹국들과 함께 새 나라의 독립을 지키겠다고 약속했다."
+ },
+ "te_ls_germany.7.f": {
+  "en": "\\\"I was the law in a town of nine thousand people. I was twenty-six. I signed for the coal and the schoolbooks and for who could keep a hunting gun, and once for a wedding, because the bride's father thought he had better ask. Now there's a mayor, and he has a stamp of his own. He asked me to stay for coffee while he used it. I have handed over thirty-one keys. We never found out what four of them were for, and I told him so. I'm to keep the bicycle.\\\"",
+  "ko": "\\\"인구 구천 명인 마을에서 내가 곧 법이었소. 스물여섯 살이었지. 석탄에도 교과서에도 서명했고, 누가 사냥총을 가져도 되는지에도 서명했고, 한번은 결혼식에도 했소. 신부 아버지가 그래도 물어보는 게 낫겠다고 생각했거든. 이제는 읍장이 있고, 자기 도장도 있소. 그는 도장을 찍는 동안 커피나 한잔하고 가라고 했소. 나는 열쇠 서른한 개를 넘겼소. 그중 네 개는 어디 열쇠인지 끝내 알아내지 못했고, 그 사람한테도 그렇게 말했소. 자전거는 내가 가져도 된답디다.\\\""
+ },
+ "te_ls_germany.7.t": {
+  "en": "Our Zone Joins West Germany",
+  "ko": "우리 점령 지구가 서독에 합류하다"
+ },
+ "te_ls_germany.8.a": {
+  "en": "They have split the country. Say so in every newspaper.",
+  "ko": "나라를 쪼갠 것은 저들이오. 모든 신문에 싣게 하시오."
+ },
+ "te_ls_germany.8.b": {
+  "en": "We asked. Put up the signs.",
+  "ko": "우리는 물어보았소. 표지판을 세우시오."
+ },
+ "te_ls_germany.8.d_RUS": {
+  "en": "The Americans have joined the western zones into one country and called it West Germany. In 1945 the four of us agreed to decide about Germany together, and nobody asked us about this. The new government sits in Bonn under an occupation statute, with western troops around it. The Americans, the British and the French guarantee its independence.",
+  "ko": "미국이 서방 점령 지구들을 한 나라로 합치고 서독이라 이름 붙였다. 1945년에 우리 네 나라는 독일 문제를 함께 결정하기로 합의했는데, 이 일은 아무도 우리에게 묻지 않았다. 새 정부는 점령 조례 아래 본에 자리 잡았고, 서방 군대에 둘러싸여 있다. 그 독립은 미국과 영국, 프랑스가 보장한다."
+ },
+ "te_ls_germany.8.d_USA": {
+  "en": "Moscow has turned down our offer of one Germany outside every alliance. The western zones have become West Germany instead, as the British and the French had wanted from the start. The Soviets keep their zone, which is now called East Germany. We and our allies guarantee the new country's independence, and our troops stay in it.",
+  "ko": "어떤 동맹에도 들지 않는 하나의 독일을 세우자는 우리 제안을 모스크바가 거절했다. 그 대신 서방 점령 지구들이 서독이 되었다. 영국과 프랑스가 처음부터 원하던 대로다. 소련은 자기 점령 지구를 지키며, 그곳은 이제 동독이라 불린다. 우리와 동맹국들은 새 나라의 독립을 보장하고, 우리 군대는 그곳에 남는다."
+ },
+ "te_ls_germany.8.f_RUS": {
+  "en": "Report from Bonn. The new government has been given a teachers' college to sit in. There is a gymnasium, with the ropes still up, and the delegates hang their coats on them. I asked to see the seats for foreign observers. There were three rows, with cards on the chairs, and no card for us. A young man told me that he had understood we would not be coming. I said that I was here. He went away for some time and brought me a chair from the canteen.",
+  "ko": "본에서 온 보고. 새 정부는 교원 양성 학교를 청사로 받았다. 체육관이 있는데 밧줄이 아직 매달려 있고, 대의원들은 거기에 외투를 건다. 나는 외국 참관인 좌석을 보여 달라고 했다. 세 줄이 있었고 의자마다 이름표가 놓여 있었지만, 우리 이름표는 없었다. 한 젊은이가 우리가 오지 않는 것으로 알고 있었다고 말했다. 나는 여기 와 있다고 말했다. 그는 한참 자리를 비우더니 식당에서 의자를 하나 가져다주었다."
+ },
+ "te_ls_germany.8.f_USA": {
+  "en": "\\\"Did they give a reason?\\\"\\n\\\"They gave eleven pages.\\\"\\n\\\"Is there a reason in them?\\\"\\nThe man from the Soviet desk thought that there might be one on page seven. It said that we had made the offer for the newspapers.\\n\\\"Did we?\\\"\\n\\\"Some of us did.\\\"\\nThere was also a cable from Frankfurt. The signs for the autobahn had been painted in March, with the new country's name on them, and were in a shed. The general wanted to know if he could put them up now.",
+  "ko": "\\\"이유를 댔소?\\\"\\n\\\"열한 쪽을 댔습니다.\\\"\\n\\\"그 안에 이유가 있소?\\\"\\n소련 담당관은 7쪽에 하나 있을지도 모른다고 했다. 거기에는 우리가 신문에 내려고 그 제안을 했다고 적혀 있었다.\\n\\\"그랬소?\\\"\\n\\\"우리 중 몇몇은요.\\\"\\n프랑크푸르트에서 온 전보도 있었다. 새 나라의 이름을 넣은 아우토반 표지판이 3월에 다 칠해져 창고에 들어 있었다. 장군은 이제 세워도 되는지 알고 싶어 했다."
+ },
+ "te_ls_germany.8.t": {
+  "en": "Two Germanys",
+  "ko": "두 개의 독일"
+ },
+ "te_ls_germany.9.a": {
+  "en": "One country. Take down the barriers and run the trains.",
+  "ko": "한 나라요. 차단기를 걷고 열차를 다니게 하시오."
+ },
+ "te_ls_germany.9.d": {
+  "en": "The Americans and the Soviets have agreed to end the occupation. There are no zones any more, only Germany, with one government and a small army. We have had to promise to stay out of every alliance. The foreign troops are packing. In the east, the people who ran the Soviet Zone are asking what will become of them.",
+  "ko": "미국과 소련이 점령을 끝내기로 합의했다. 이제 점령 지구는 없고, 정부 하나와 소규모 군대를 가진 독일이 있을 뿐이다. 우리는 어떤 동맹에도 들지 않겠다고 약속해야 했다. 외국 군대는 짐을 싸고 있다. 동부에서는 소련 점령 지구를 운영하던 사람들이 자기들은 어떻게 되느냐고 묻고 있다."
+ },
+ "te_ls_germany.9.d_states": {
+  "en": "Washington and Moscow have agreed on Germany, and we read of it in the newspapers. The two German states are one country again. The price is that we join neither side. The Occupation Statute is over, the foreign troops are packing, and we may have an army. In the east, the people who were in office are asking what will become of them.",
+  "ko": "워싱턴과 모스크바가 독일 문제에 합의했고, 우리는 그 소식을 신문에서 읽었다. 두 독일 국가는 다시 한 나라다. 그 대가로 우리는 어느 편에도 들지 않는다. 점령 조례는 끝났고, 외국 군대는 짐을 싸고 있으며, 우리는 군대를 가질 수 있다. 동부에서는 집권하던 사람들이 자기들은 어떻게 되느냐고 묻고 있다."
+ },
+ "te_ls_germany.9.f": {
+  "en": "On the first train through from Magdeburg nobody came to ask for papers.\\n\\\"They'll come at Marienborn.\\\"\\nThey didn't come at Marienborn.\\n\\\"At Helmstedt, then.\\\"\\nA woman had hers ready in her glove, with the stamp facing up. At Helmstedt a man got in with a crate of cherries and asked if the seat was free. A boy wanted to know what a zone was. His grandfather began to explain it, got as far as the Americans, and gave him a sandwich. The woman kept the paper in her glove until Hanover.",
+  "ko": "마그데부르크에서 출발한 첫 직통 열차에서는 아무도 서류를 검사하러 오지 않았다.\\n\\\"마리엔보른에서 올 거요.\\\"\\n마리엔보른에서도 오지 않았다.\\n\\\"그럼 헬름슈테트겠지.\\\"\\n한 여자는 도장 찍힌 면이 위로 오게 해서 서류를 장갑 속에 준비해 두었다. 헬름슈테트에서 버찌 상자를 든 남자가 타더니 자리가 비었느냐고 물었다. 한 사내아이가 점령 지구가 뭐냐고 물었다. 할아버지는 설명을 시작해 미국 사람들 대목까지 가더니 샌드위치를 건네주었다. 여자는 하노버까지 서류를 장갑 속에 넣어 두었다."
+ },
+ "te_ls_germany.9.t": {
+  "en": "One Germany Again",
+  "ko": "다시 하나의 독일"
  },
  "te_ls_let_austria_go": {
   "en": "Austria Given Up",
@@ -79,9 +235,105 @@
   "en": "Austria becomes our [concept_protectorate], with all the Austrian land we hold.",
   "ko": "오스트리아는 우리가 보유한 모든 오스트리아 땅을 가진 우리의 [concept_protectorate]이 됩니다."
  },
+ "te_ls_tt_bonn_laws": {
+  "en": "Two of our laws are new: [GetLawType('law_parliamentary_republic').GetName] and [GetLawType('law_universal_suffrage').GetName].",
+  "ko": "우리 법률 가운데 둘이 새것입니다: [GetLawType('law_parliamentary_republic').GetName], [GetLawType('law_universal_suffrage').GetName]."
+ },
+ "te_ls_tt_bonn_ruler": {
+  "en": "Konrad Adenauer leads the government.",
+  "ko": "콘라트 아데나워가 정부를 이끕니다."
+ },
+ "te_ls_tt_east_is_ours": {
+  "en": "The Soviet Zone is now called East Germany and stays our subject.",
+  "ko": "소련 점령 지구는 이제 동독이라 불리며, 계속 우리의 종속국입니다."
+ },
+ "te_ls_tt_east_is_theirs": {
+  "en": "The Soviet Zone is now called East Germany.",
+  "ko": "소련 점령 지구는 이제 동독이라 불립니다."
+ },
+ "te_ls_tt_east_named": {
+  "en": "Our country is now called East Germany.",
+  "ko": "우리 나라의 이름은 이제 동독입니다."
+ },
+ "te_ls_tt_east_relations": {
+  "en": "Our relations with West Germany fall by 60.",
+  "ko": "서독과의 관계가 60 하락합니다."
+ },
  "te_ls_tt_free_austria": {
   "en": "We demand that [SCOPE.sCountry('te_ls_germany').GetName] give up its Austrian land. It answers within the month. A refusal costs it #b 30#! [concept_infamy].",
   "ko": "[SCOPE.sCountry('te_ls_germany').GetName]에 오스트리아 땅을 포기하라고 요구합니다. 한 달 안에 답변이 옵니다. 거부하면 그 국가의 [concept_infamy]이 #b 30#! 오릅니다."
+ },
+ "te_ls_tt_no_subject": {
+  "en": "We are an independent country, and no longer anyone's subject.",
+  "ko": "우리는 독립국이며, 더는 누구의 종속국도 아닙니다."
+ },
+ "te_ls_tt_one_country": {
+  "en": "The parts of Germany that were governed apart are one independent country.",
+  "ko": "따로 다스려지던 독일의 여러 지역이 하나의 독립국이 되었습니다."
+ },
+ "te_ls_tt_one_founded": {
+  "en": "Germany is one independent country and belongs to no bloc.",
+  "ko": "독일은 하나의 독립국이며 어떤 블록에도 속하지 않습니다."
+ },
+ "te_ls_tt_our_treaties_over": {
+  "en": "Our guarantee of West Germany and our right to station troops there have ended.",
+  "ko": "서독에 대한 우리의 보장과 그곳에 군대를 주둔시킬 권리가 끝났습니다."
+ },
+ "te_ls_tt_rus_cooler": {
+  "en": "Our relations with the Soviet Union fall by 20.",
+  "ko": "소련과의 관계가 20 하락합니다."
+ },
+ "te_ls_tt_rus_loses_east": {
+  "en": "East Germany is no longer our subject.",
+  "ko": "동독은 더는 우리의 종속국이 아닙니다."
+ },
+ "te_ls_tt_rus_warmer": {
+  "en": "Our relations with the Soviet Union rise by 40.",
+  "ko": "소련과의 관계가 40 상승합니다."
+ },
+ "te_ls_tt_statute_over": {
+  "en": "The Occupation Statute is over.",
+  "ko": "점령 조례가 끝났습니다."
+ },
+ "te_ls_tt_statute_until": {
+  "en": "The Occupation Statute stays until the United States agrees to end it.",
+  "ko": "점령 조례는 미국이 끝내는 데 동의할 때까지 유지됩니다."
+ },
+ "te_ls_tt_three_guarantees": {
+  "en": "The western powers guarantee our independence for ten years and may station troops here.",
+  "ko": "서방 강대국들은 10년 동안 우리의 독립을 보장하며 이곳에 군대를 주둔시킬 수 있습니다."
+ },
+ "te_ls_tt_treaties_over": {
+  "en": "The western powers' guarantees and their right to station troops here have ended.",
+  "ko": "서방 강대국들의 보장과 이곳에 군대를 주둔시킬 권리가 끝났습니다."
+ },
+ "te_ls_tt_usa_cooler": {
+  "en": "Our relations with the United States fall by 20.",
+  "ko": "미국과의 관계가 20 하락합니다."
+ },
+ "te_ls_tt_usa_loses_zone": {
+  "en": "The American Zone is no longer our subject.",
+  "ko": "미국 점령 지구는 더는 우리의 종속국이 아닙니다."
+ },
+ "te_ls_tt_usa_warmer": {
+  "en": "Our relations with the United States rise by 30.",
+  "ko": "미국과의 관계가 30 상승합니다."
+ },
+ "te_ls_tt_we_guarantee": {
+  "en": "We guarantee West Germany's independence for ten years and may station troops there.",
+  "ko": "우리는 10년 동안 서독의 독립을 보장하며 그곳에 군대를 주둔시킬 수 있습니다."
+ },
+ "te_ls_tt_west_founded": {
+  "en": "The western zones are now West Germany. It may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs.",
+  "ko": "서방 점령 지구들은 이제 서독입니다. 서독은 [concept_diplomatic_play]을 시작하거나 [concept_power_bloc]에 가입하거나 원자 폭탄을 만들 수 없습니다."
+ },
+ "te_ls_tt_zone_gone": {
+  "en": "The zone we governed is now part of West Germany.",
+  "ko": "우리가 다스리던 점령 지구는 이제 서독의 일부입니다."
+ },
+ "te_ls_tt_zone_gone_one": {
+  "en": "The zone we governed is now part of Germany.",
+  "ko": "우리가 다스리던 점령 지구는 이제 독일의 일부입니다."
  },
  "te_ls_under_four_powers": {
   "en": "Watched by Four Powers",

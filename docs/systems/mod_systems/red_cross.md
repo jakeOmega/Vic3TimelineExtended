@@ -38,7 +38,8 @@ starvation, a disease outbreak, an earthquake or tsunami, a flood, cyclone or wi
   keeps all three conventions, and gains 1 or 2 relations a month with the country helped. The charge is `te_io_mod_rcd`, in the budget's
   Cultural Hegemony row. An AI gives nothing with no gold reserves or to an enemy, rival or country it is at -50 with, and double at +50.
 - **Relief** (`te_io_rc_relief`): up to -30% deaths in the marked states, times how much of the need is met (`te_io_rc_met`). It lasts two
-  months and is renewed each month in the country's own event, so a stop or a lost state needs no cleaning up.
+  months and is renewed each month in the country's own event, so a lost state needs no cleaning up. Its size is kept on the state as
+  well as the country (`te_io_v_rcm`), since the engine reads it there; the end of an appeal takes both away (`te_io_rc_unfeel`).
 
 ## Conventions
 

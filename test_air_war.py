@@ -293,6 +293,12 @@ class AirBaseTests(unittest.TestCase):
                 self.assertNotIn("unlocking_technologies", body)
                 self.assertNotIn("replacement_if_valid", body)
 
+    def test_the_bases_keep_their_staff(self):
+        """The jobs are very attractive, or a base loses its people to others (China in the 2026 start, 2026-12-31)."""
+        for crew in self.CREWS:
+            with self.subTest(crew=crew):
+                self.assertRegex(_block(METHODS, crew), r"unscaled = \{\s+building_job_attractiveness_mult = 5\n")
+
     def test_one_bill_for_the_whole_kit(self):
         for good in ("aeroplanes", "radios", "electronic_components"):
             self.assertIn(f"te_aw_buy = {{ GOOD = {good} BILL = aeroplanes }}", _block(EFFECTS, "te_aw_refresh_bases"))

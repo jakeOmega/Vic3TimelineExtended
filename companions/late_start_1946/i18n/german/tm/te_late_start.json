@@ -759,6 +759,10 @@
   "en": "Our garrison has stayed in northern Iran past the date in the treaty.",
   "de": "Unsere Garnison ist über den im Vertrag genannten Termin hinaus in Nordiran geblieben."
  },
+ "te_late_start_central_america_room_tt": {
+  "en": "Our incorporated states in Central America hold fewer than a million people each on average",
+  "de": "Unsere eingegliederten Staaten in Mittelamerika haben im Durchschnitt jeweils weniger als eine Million Einwohner"
+ },
  "te_late_start_customs_share": {
   "en": "A Share of the Customs",
   "de": "Ein Anteil an den Zöllen"
@@ -1375,6 +1379,10 @@
  "te_late_start_treaty_austrian_control": {
   "en": "The Control Agreement for Austria",
   "de": "Kontrollabkommen für Österreich"
+ },
+ "te_late_start_treaty_american_zone_transit": {
+  "en": "The Bremen Enclave Agreement",
+  "de": "Abkommen über die Enklave Bremen"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",

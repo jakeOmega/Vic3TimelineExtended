@@ -13,7 +13,7 @@
 #   te_io_rcg   months until the next appeal may open
 # On a country: te_io_rcl, what it gives (te_io_rc_giving); te_io_rcc, no new appeal for it yet; te_io_rcx, its conduct was put
 #   to a vote this year; te_io_v_rcm, the appeal for it; te_io_v_rcw to te_io_v_rce3 with their te_io_a_ (te_io_apply).
-# On a state: te_io_rcs, the appeal is for it.
+# On a state: te_io_rcs, the appeal is for it; te_io_v_rcm, the relief's size, while it has any.
 # ============================================================================
 
 # ---- founding ---------------------------------------------------------------
@@ -253,9 +253,7 @@ te_io_rc_send = {
 	}
 }
 te_io_rc_close = {
-	var:te_io_rca ?= {
-		te_io_var_forget = { N = te_io_v_rcm }
-	}
+	var:te_io_rca ?= { te_io_rc_unfeel = yes }
 	te_io_var_forget = { N = te_io_rca }
 	te_io_var_forget = { N = te_io_rct }
 	te_io_var_forget = { N = te_io_rck }
@@ -265,7 +263,9 @@ te_io_rc_close = {
 	set_variable = { name = te_io_rcg value = te_io_rc_gap }
 }
 # The states the appeal is for lose fewer people for two months, renewed each month. Only from te_io_events.10, whose ROOT is
-# the country (te_io_apply). Scope: country.
+# the country (te_io_apply). The size is also on each state, and stays there: inside a state the engine read te_io_mult_rcm on
+# the state, not on ROOT, and logged a value of 'none' (in game, 2026-12-31), and a modifier with a term reads its size again
+# later. Scope: country.
 te_io_rc_feel = {
 	if = {
 		limit = {
@@ -278,9 +278,22 @@ te_io_rc_feel = {
 				limit = { has_modifier = te_io_rc_relief }
 				remove_modifier = te_io_rc_relief
 			}
+			set_variable = { name = te_io_v_rcm value = owner.var:te_io_v_rcm }
 			add_modifier = { name = te_io_rc_relief months = 2 multiplier = te_io_mult_rcm }
 		}
 	}
+}
+# The appeal is over: the relief goes before the size it reads. Scope: country.
+te_io_rc_unfeel = {
+	every_scope_state = {
+		limit = { has_modifier = te_io_rc_relief }
+		remove_modifier = te_io_rc_relief
+	}
+	every_scope_state = {
+		limit = { has_variable = te_io_v_rcm }
+		remove_variable = te_io_v_rcm
+	}
+	te_io_var_forget = { N = te_io_v_rcm }
 }
 # What an AI member gives: nothing with an empty treasury or to an enemy or rival, double to a friend.
 # Scope: member, with scope:te_io_rc_to.
@@ -452,12 +465,12 @@ te_io_rc_put = {
 }
 
 # ---- the rule switched off ---------------------------------------------------------
-# te_io_teardown destroys it and refreshes whoever has a seat; te_io_rc_relief ends by itself. Scope: none.
+# te_io_teardown destroys it and refreshes whoever has a seat. Scope: none.
 te_io_rc_teardown = {
 	every_country = {
 		te_io_var_forget = { N = te_io_rcl }
 		te_io_var_forget = { N = te_io_rcc }
 		te_io_var_forget = { N = te_io_rcx }
-		te_io_var_forget = { N = te_io_v_rcm }
+		te_io_rc_unfeel = yes
 	}
 }

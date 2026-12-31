@@ -1,0 +1,34 @@
+{
+ "MONUMENT_TRIVIA_building_manila_cathedral_ruins": {
+  "en": "#header Manila Cathedral#!\\n$TOOLTIP_DELIMITER$\\nThe seventh cathedral on this site opened in 1879 and was destroyed in the battle for Manila in February 1945. Its ruins remain until reconstruction can begin.",
+  "es": "#header Catedral de Manila#!\\n$TOOLTIP_DELIMITER$\\nLa séptima catedral de este lugar se abrió en 1879 y fue destruida en la batalla de Manila en febrero de 1945. Solo quedan sus ruinas hasta que pueda comenzar la reconstrucción."
+ },
+ "eighth_manila_cathedral_loc": {
+  "en": "Tenth",
+  "es": "Décima"
+ },
+ "je_manila_cathedral_reason": {
+  "en": "$building_manila_cathedral_original$ is in ruins. As [SCOPE.sState('relevant_state').GetNameNoFormatting] recovers from the destruction around it, [GetPopType('clergymen').GetNameNoFormatting] of the [SCOPE.gsInterestGroup('relevant_ig').GetNameNoFormatting] have gathered funds and want to move forward with rebuilding the cathedral.",
+  "es": "La $building_manila_cathedral_original$ está en ruinas. Mientras [SCOPE.sState('relevant_state').GetNameNoFormatting] se recupera de la destrucción que la rodea, [GetPopType('clergymen').GetNameNoFormatting|l] del grupo de [SCOPE.gsInterestGroup('relevant_ig').GetNameNoFormatting|l] han recaudado fondos y quieren seguir adelante con la reconstrucción de la catedral."
+ },
+ "manila_cathedral.1.d": {
+  "en": "The $building_manila_cathedral_original$ was destroyed in the battle for the city in February 1945, and most of the old walled town around it with it. [GetPopType('clergymen').GetName] of the [SCOPE.gsInterestGroup('relevant_ig').GetName] have issued a proposal to rebuild the cathedral. The group has collected a significant sum of money to be used in its construction.",
+  "es": "La $building_manila_cathedral_original$ fue destruida en febrero de 1945 en la batalla por la ciudad, y con ella la mayor parte del casco antiguo amurallado. [GetPopType('clergymen').GetName] del grupo de [SCOPE.gsInterestGroup('relevant_ig').GetName|l] han presentado una propuesta para reconstruir la catedral. El grupo ha recaudado una considerable suma de dinero para las obras."
+ },
+ "manila_cathedral.1.f": {
+  "en": "To the government, from the priests of the cathedral of Manila. An earthquake ruined our cathedral in 1863, and it took sixteen years to open another. That one stood until the battle. We know that people in this city are living under scraps of roofing iron, and that every sack of cement is spoken for. The money we have collected came in small sums, much of it from the provinces, and it was given for the cathedral. We ask for leave to clear the stones and set aside those that can be used again, and for an engineer to tell us which of the walls can stay.",
+  "es": "Al gobierno, de los sacerdotes de la catedral de Manila. Un terremoto arruinó nuestra catedral en 1863, y se tardó dieciséis años en abrir otra. Esa siguió en pie hasta la batalla. Sabemos que en esta ciudad hay gente que vive bajo restos de chapa y que cada saco de cemento ya tiene destino. El dinero que hemos reunido llegó en pequeñas sumas, muchas de ellas de las provincias, y se dio para la catedral. Pedimos permiso para retirar las piedras y apartar las que puedan volver a usarse, y un ingeniero que nos diga qué muros pueden conservarse."
+ },
+ "manila_cathedral.1.t": {
+  "en": "A Cathedral in Ruins",
+  "es": "Una catedral en ruinas"
+ },
+ "manila_cathedral.2.t": {
+  "en": "The Eighth $building_manila_cathedral_monument$",
+  "es": "La octava $building_manila_cathedral_monument$"
+ },
+ "seventh_manila_cathedral_loc": {
+  "en": "Ninth",
+  "es": "Novena"
+ }
+}

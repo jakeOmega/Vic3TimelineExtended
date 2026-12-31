@@ -62,6 +62,12 @@ engine's draw holds, so they die within months of the real date or live on. War,
 people have no row, as no date was found: Jacob Smit, Kim Tu-bong, Daniel McKenna, Luís Magalhães Correia, Ben Roberts, Paw
 Tun and Ludolph van Oyen. Stalin has none either: `te_ecw.78` decides about him. A new leader born by 1892 needs a row.
 
+**Marriages: `data/married.csv`.** Vanilla lets a Christian monarchy ask another for a royal wedding while its ruler or heir is
+single, and takes everybody without the variable `is_married` for single: in the test game of December 30, 2026 there were 14
+in the first year. So each Christian ruler or heir of a monarchy who had married by 1946, was widowed or divorced, or as an
+archbishop never could, has a row with the spouse. Elizabeth, Regent Charles, Jean, Michael and Siaosi were single and have none, nor do
+the children. A new Christian ruler or heir needs a row or a place in that list (`test_late_start_event_sets.py`).
+
 ## Forces: `data/forces/<group>.csv`
 
 One row for each army or fleet: `tag,name,kind,base,men,mix,ships,raised,commander,sources,note`
