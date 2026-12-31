@@ -76,9 +76,6 @@ nuclear_ai_stockpile_cap = {
 	}
 }
 
-# Months from the start in which the AI does not strike first (te_modern_start_forces_opening)
-te_modern_start_no_first_use_months = 120
-
 # How many launchers the AI wants in its missile fields: with a start arsenal, as many as it has plus one for each warhead added
 nd_mf_ai_capacity_wanted = {
 	value = nd_stockpile
@@ -135,6 +132,20 @@ te_modern_start_strength_now = {
 		value = army_power_projection
 		divide = var:te_modern_start_strength
 		multiply = 100
+	}
+}
+
+# Country scope: what te_modern_start_front_resolve prints. The odds are the main mod's, 0 until its first monthly pulse
+te_modern_start_front_battalions = { value = army_size_including_raised_conscripts }
+te_modern_start_front_occupied = {
+	value = enemy_occupation
+	multiply = 100
+}
+te_modern_start_front_odds = {
+	value = 0
+	if = {
+		limit = { has_variable = te_mw_odds_against }
+		add = var:te_mw_odds_against
 	}
 }
 

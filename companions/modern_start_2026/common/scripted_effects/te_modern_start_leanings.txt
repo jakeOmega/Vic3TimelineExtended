@@ -17,7 +17,8 @@ te_modern_start_leanings_fade = {
 	}
 }
 
-# February 1, 2026: without a leaning, Wyoming's people back the Trade Unions more than Vermont's do
+# February 1, 2026: with leanings the unions had 14.6% of the clout in Vermont and 6.4% in Wyoming (test game 30), without them 6.7%
+# and 6.2% (test game 33)
 te_modern_start_leanings_check = {
 	c:USA ?= {
 		ig:ig_trade_unions ?= { save_scope_as = te_modern_start_unions }
@@ -38,11 +39,17 @@ te_modern_start_leanings_check = {
 		}
 	}
 	if = {
-		limit = { global_var:te_modern_start_unions_vt > global_var:te_modern_start_unions_wy }
+		limit = {
+			global_var:te_modern_start_unions_wy > 0
+			global_var:te_modern_start_unions_vt >= {
+				value = global_var:te_modern_start_unions_wy
+				multiply = 1.5
+			}
+		}
 		debug_log = "TE_SELF_CHECK OK modern_start_leanings unions vermont=[GetGlobalVariable('te_modern_start_unions_vt').GetValue|%1] wyoming=[GetGlobalVariable('te_modern_start_unions_wy').GetValue|%1]"
 	}
 	else = {
-		debug_log = "TE_SELF_CHECK BROKEN modern_start_leanings (the Trade Unions should be stronger in Vermont than in Wyoming: the states' leanings do not reach their people) unions vermont=[GetGlobalVariable('te_modern_start_unions_vt').GetValue|%1] wyoming=[GetGlobalVariable('te_modern_start_unions_wy').GetValue|%1]"
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_leanings (the Trade Unions should be at least half again as strong in Vermont as in Wyoming: the states' leanings do not reach their people) unions vermont=[GetGlobalVariable('te_modern_start_unions_vt').GetValue|%1] wyoming=[GetGlobalVariable('te_modern_start_unions_wy').GetValue|%1]"
 	}
 	remove_global_variable = te_modern_start_unions_vt
 	remove_global_variable = te_modern_start_unions_wy
