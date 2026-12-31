@@ -1,0 +1,23 @@
+﻿# Sanctions with a cause (docs/systems/mod_systems/sanctions.md).
+
+# On the target, times the share of the world's economy closed to it (te_sx_share).
+te_sx_bite = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_trade_advantage_mult = -0.6
+	state_trade_capacity_mult = -0.3
+	country_loan_interest_rate_mult = 0.4
+}
+# On who keeps them, times the influence given back (te_sx_back).
+te_sx_upkeep = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 1
+}
+# The target's answer (te_sx_events.1).
+te_sx_defiant = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+te_sx_seeks_terms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.05
+}
