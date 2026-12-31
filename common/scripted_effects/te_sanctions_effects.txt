@@ -8,9 +8,12 @@
 #   te_sx_c2     its nuclear program runs, or did in the last year
 #   te_sx_c3     it owes for property it seized: te_nz_claimant
 #   te_sx_c4     its infamy reached Pariah and hasn't fallen below Infamous since
+#   te_sx_c5     it opened a war of aggression, which goes on or ended within te_sx_war_days
 #   te_sx_from   list: the countries it took land from, while they live and claim it
 #   te_sx_v      one of them, for the texts
 #   te_sx_vx     whose land it has just taken, read five days later (te_sx_events.3)
+#   te_sx_av     whom it attacked last
+#   te_sx_aw     that war goes on
 #   te_sx_by     list: who sanctions it
 #   te_sx_gdp    their economies together
 #   te_sx_told   it had the event in the last year
@@ -72,6 +75,34 @@ te_sx_land_read = {
 	}
 	te_sx_causes = yes
 	debug_log = "TE_SANCTIONS land_taken by=[THIS.GetCountry.GetNameNoFormatting] cause=[THIS.GetCountry.MakeScope.Var('te_sx_c1').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# ROOT = a play that has just become a war. A cause for whoever opened it, and for nobody who joined it later.
+te_sx_war_opened = {
+	save_scope_as = te_sx_play
+	initiator = { save_scope_as = initiator }
+	every_scope_play_involved = {
+		limit = {
+			save_temporary_scope_as = te_sx_tw
+			scope:te_sx_play = { target_is = scope:te_sx_tw }
+		}
+		save_scope_as = target
+	}
+	if = {
+		limit = {
+			exists = scope:target
+			te_sx_play_aggression = yes
+		}
+		scope:initiator = {
+			trigger_event = { id = te_sx_events.4 days = 1 }
+		}
+	}
+}
+# Country scope: it opened a war of aggression on WHOM. A start's history calls this too, once the war is there.
+te_sx_attacked = {
+	set_variable = { name = te_sx_c5 days = te_sx_war_days }
+	set_variable = { name = te_sx_av value = $WHOM$ }
+	set_variable = { name = te_sx_aw value = 1 }
 }
 
 # Which causes stand against the country. Monthly, and once when one may have changed.
@@ -154,7 +185,27 @@ te_sx_causes = {
 	else = {
 		te_pa_drop = { VAR = te_sx_c3 }
 	}
-	# Aggression.
+	# A war of aggression: the time starts anew while it is at war with whom it attacked.
+	if = {
+		limit = { has_variable = te_sx_aw }
+		if = {
+			limit = {
+				var:te_sx_av ?= {
+					is_country_alive = yes
+					has_war_with = scope:te_sx_t
+				}
+			}
+			set_variable = { name = te_sx_c5 days = te_sx_war_days }
+		}
+		else = {
+			remove_variable = te_sx_aw
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = te_sx_c5 } }
+		te_pa_drop = { VAR = te_sx_av }
+	}
+	# Infamy.
 	if = {
 		limit = { infamy >= infamy_threshold:pariah }
 		set_variable = { name = te_sx_c4 value = 1 }
@@ -504,6 +555,15 @@ te_sx_repair_after_civil_war = {
 					is_target_in_variable_list = { name = te_sx_from target = scope:te_cw_loser }
 				}
 				te_sx_took_from = { WHOM = scope:te_sx_w }
+			}
+			# Whoever attacked the nation attacked the winner too. What the nation did itself is in variables, which are inherited.
+			every_in_global_list = {
+				variable = te_sx_wanted
+				limit = {
+					is_country_alive = yes
+					var:te_sx_av ?= scope:te_cw_loser
+				}
+				set_variable = { name = te_sx_av value = scope:te_sx_w }
 			}
 		}
 	}
