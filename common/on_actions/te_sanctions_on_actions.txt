@@ -48,3 +48,16 @@ te_sx_wargoal_on_action = {
 		te_sx_land_taken = yes
 	}
 }
+
+# Root = the play
+on_diplo_play_war_start = {
+	on_actions = {
+		te_sx_war_on_action
+	}
+}
+te_sx_war_on_action = {
+	trigger = { exists = initiator }
+	effect = {
+		te_sx_war_opened = yes
+	}
+}

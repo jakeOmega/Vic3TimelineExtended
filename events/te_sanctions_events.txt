@@ -1,7 +1,7 @@
 ﻿namespace = te_sx_events
 
 # Sanctions with a cause (docs/systems/mod_systems/sanctions.md). .1 tells the target, .2 asks a player whose cause is gone,
-# .3 is hidden.
+# .3 and .4 are hidden.
 
 # ---- 1: they sanction us -------------------------------------------------------
 # From te_sx_record, once a year at most. ROOT = the target.
@@ -102,4 +102,21 @@ te_sx_events.3 = {
 	hidden = yes
 
 	immediate = { te_sx_land_read = yes }
+}
+
+# ---- 4: whom it attacked ------------------------------------------------------------
+# From te_sx_war_opened, a day later, when the war can be read. ROOT = who opened it, scope:target = on whom.
+te_sx_events.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): only drops a target gone within the day [1 call]
+		scope:target ?= { is_country_alive = yes }
+	}
+
+	immediate = {
+		te_sx_attacked = { WHOM = scope:target }
+		te_sx_causes = yes
+		debug_log = "TE_SANCTIONS attacked by=[THIS.GetCountry.GetNameNoFormatting] on=[SCOPE.sCountry('target').GetNameNoFormatting] war=[THIS.GetCountry.MakeScope.Var('te_sx_aw').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 }
