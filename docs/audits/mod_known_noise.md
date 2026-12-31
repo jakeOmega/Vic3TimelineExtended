@@ -247,6 +247,16 @@ Duplicated key has_indian_primary_culture will not be created from file: common/
 
 One line per launch, and it is the override working: `00_a_te_culture_merge_vanilla_triggers.txt` sorts before vanilla's file, the first bare definition of a scripted trigger wins, and the engine names the copy it dropped, vanilla's. The signature names vanilla's file on purpose: a line naming the mod's file means the mod's copy lost, and that one must not be filtered.
 
+### `gamedatabase.h:394` — laws forced on the AI: the restated trigger drops vanilla's copy
+- source: `gamedatabase.h:394`
+- tracked: `docs/audits/open_issues.md#l40-laws-forced-on-the-ai-the-restated-vanilla-trigger-logs-a-duplicated-key`
+
+```
+Duplicated key ai_has_reasons_to_not_oppose_law will not be created from file: common/scripted_triggers/00_ai_triggers.txt
+```
+
+One line per launch, and it is the override working: `00_a_te_vanilla_forced_law_fix.txt` sorts before vanilla's file and the first bare definition of a scripted trigger wins. The signature names vanilla's file on purpose: a line naming the mod's file means the mod's copy lost, and that one must not be filtered.
+
 ### `gamedatabase.h:394` — hybrid cultures' dress: the restated clothes triggers drop vanilla's copies
 - source: `gamedatabase.h:394`
 - tracked: `docs/audits/open_issues.md#l35-hybrid-cultures-dress-the-restated-clothes-triggers-log-a-duplicated-key-each`

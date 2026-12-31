@@ -198,6 +198,7 @@ REPLACE:pm_academic_computing = {
 			state_skill_need_clerks_add = 60.00
 			state_skill_need_academics_add = 1440.00
 			state_pop_qualifications_mult = 0.3
+			state_people_taught_add = 450000
 		}
 	}
 }
@@ -3082,6 +3083,7 @@ REPLACE:pm_national_labs = {
 		workforce_scaled = {
 			state_skill_need_academics_add = 660.00
 			state_pop_qualifications_mult = 0.3
+			state_people_taught_add = 450000
 		}
 	}
 }
