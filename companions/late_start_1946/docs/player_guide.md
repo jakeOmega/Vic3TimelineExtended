@@ -1167,10 +1167,11 @@ its bloc in Europe, counted from the day it joined, wherever the AI plays both s
 neither camp opens a war in Europe against the other before about 1955. A player on
 either side has no such truce.
 
-### Until the Soviet Union has the bomb
+### Until the nuclear taboo is established
 
 The AI doesn't threaten a country over its nuclear program, or demand by treaty or in a war
-that it stop, until the Soviet Union has the bomb or it is 1953. You can.
+that it stop, while the nuclear taboo is below 50. It starts near 20 and is unlikely to get
+there before the 1970s, so no AI stops the Soviet or the British bomb that way. You can.
 
 ### Until 1966
 

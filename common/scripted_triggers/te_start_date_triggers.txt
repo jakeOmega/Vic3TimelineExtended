@@ -78,10 +78,3 @@ te_may_be_given_leadership = {
 te_start_runs_organizations = {
 	always = no
 }
-
-# Any scope. May the AI threaten a rival's program for the bomb (nd_ai_would_warn), or demand its freeze by treaty or war
-# goal (nuclear_program_pause_ai_demand_weight)? A yes to an ultimatum stops a program for ten years, so a campaign that tells
-# how a rival got the bomb says no until it has it. Players may do as they like.
-te_ai_may_threaten_programs = {
-	always = yes
-}

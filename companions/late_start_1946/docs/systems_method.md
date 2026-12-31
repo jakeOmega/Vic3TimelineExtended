@@ -138,7 +138,9 @@ economy, and an American ultimatum had stopped the Soviet bomb for ten years. So
   subject of it holds its main state, so a colony with a government of its own isn't, and neither is a dominion that stays a subject.
   Canada, Australia, New Zealand and South Africa cost nothing here. Half a point comes back in each year without a loss.
 - **Suez** ([middle_east_africa_method.md](middle_east_africa_method.md#suez)) costs Britain up to 20% and France 10%, one point less each year.
-- **The Soviet bomb** can't be stopped by a threat from the AI before it exists (`te_ai_may_threaten_programs`, to 1953 at the latest).
+- **The Soviet bomb** can't be stopped by a threat from the AI: the main mod
+  allows one over a program only at a nuclear taboo of 50 (`nd_ai_upholds_nonproliferation`). It starts near 20 here and by a sum of its
+  drift reaches 50 between 1971 and 1981 with nobody using the bomb, 1962 at the earliest if everybody signs and restrains at once.
 
 The points are variables on the country and the modifier is put back from them each month, so that a revolution's winner has them too.
 One percent is about 50 to 55 prestige for Britain in the 1950s, because technology's percentages add to these. Estimates for game Q

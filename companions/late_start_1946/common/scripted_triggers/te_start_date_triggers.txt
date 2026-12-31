@@ -119,13 +119,3 @@ te_may_be_given_leadership = {
 te_start_runs_organizations = {
 	always = no
 }
-
-# Any scope. The main mod asks this before the AI threatens a rival's program for the bomb or demands its freeze. In the test game
-# of December 31, 2026 an American ultimatum in January 1947 stopped the Soviet program for ten years, and the bomb came in
-# July 1958. No until the Soviet Union has it, or 1953.
-te_ai_may_threaten_programs = {
-	OR = {
-		game_date >= 1953.1.1
-		c:RUS ?= { te_ecw_has_bomb = yes }
-	}
-}

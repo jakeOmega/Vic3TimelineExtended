@@ -1746,7 +1746,7 @@ Over anything else (a claim, weapons or guarantees next door, covert operations,
 a bomb or an Orbital Battlestation being built, any other play or war) it
 threatens very rarely. It waits until all of this holds:
 
-- The taboo is below 30.
+- The taboo is below 30; over a bomb being built, it is 50 or more instead.
 - The target has no nuclear weapons, and no protector, ally, bloc partner,
   subject or friendly country that has them.
 - The target is of no higher rank, and likely to give way.
@@ -1757,7 +1757,8 @@ threatens very rarely. It waits until all of this holds:
 Even then, it has a one-in-twenty chance every six months of being willing to
 for the next six.
 
-From a taboo of 30, then, an AI threatens only in defense.
+From a taboo of 30, then, an AI threatens only in defense, and from 50 also over a
+rival's program.
 
 At each posture review the AI also weighs its arsenal. While its arsenal
 burdens it and it holds more than half again the stockpile it wants, it sets a
@@ -1784,7 +1785,8 @@ withdraws a nuclear umbrella, and demands disarmament or a program freeze from
 rivals and hostile countries. It makes either demand, in a treaty or as a war
 goal in a diplomatic play, only of a country with something to stop: a program,
 the rank of a major power or higher, or, for disarmament, an arsenal the world
-knows of. It presses hardest against a known arsenal or a program being funded.
+knows of. Below a taboo of 50 it demands nothing of a country without a known
+arsenal. It presses hardest against a known arsenal or a program being funded.
 
 The AI accepts a Nuclear Disarmament demand more readily when the taboo is
 above 50 or its own arsenal burdens it.

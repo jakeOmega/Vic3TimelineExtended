@@ -3016,7 +3016,7 @@ nd_ai_would_warn = {
 		}
 		# A rival's bomb, for a great power that has one.
 		AND = {
-			te_ai_may_threaten_programs = yes
+			nd_ai_upholds_nonproliferation = yes
 			nd_dispute_proliferation_by = { TARGET = $TARGET$ }
 			country_rank >= rank_value:great_power
 			nd_doctrine_nfu = no
@@ -3101,6 +3101,26 @@ nd_ai_threat_is_defensive = {
 	}
 }
 
+# Any scope: is the nuclear taboo strong enough that the AI threatens a rival
+# over a program for the bomb, or demands its end by treaty or war goal
+# (owner, 2026-12-31: "only make the threat at high taboo")? In the first
+# decades another country's program is what great powers do. A yes to an
+# ultimatum stops one for ten years: without this, an American threat in
+# January 1947 put the Soviet bomb off to 1958 in a 1946 test game.
+nd_ai_upholds_nonproliferation = {
+	nd_taboo_value >= nd_taboo_ai_nonproliferation_line
+}
+
+# Issuer scope: would a crisis with $TARGET$ be about its program? The
+# disputes that nd_crisis_classify_dispute puts first are excluded.
+nd_ai_threat_is_over_program = {
+	nd_dispute_proliferation_by = { TARGET = $TARGET$ }
+	NOT = { nd_dispute_play_with = { TARGET = $TARGET$ } }
+	NOT = { nd_dispute_war_with = { TARGET = $TARGET$ } }
+	NOT = { nd_dispute_guarantee_against = { TARGET = $TARGET$ } }
+	NOT = { nd_dispute_peacetime_strike_by = { TARGET = $TARGET$ } }
+}
+
 # AI, issuer scope: does everything favour a threat to $TARGET$ that isn't in
 # defence: a claim, a deployment, covert operations, a rival's bomb, a
 # battlestation, a play or a war (owner, 2026-12-31: "extremely rarely and only
@@ -3111,8 +3131,19 @@ nd_ai_coercion_favored = {
 	# half-yearly posture review. Kept in a variable because the actions'
 	# evaluation_chance is not known to see the target.
 	has_variable = nd_ai_coercion_window
-	# The world still treats the bomb as an ordinary weapon.
-	nd_taboo_price_value < nd_taboo_ai_loosen_line
+	# The world still treats the bomb as an ordinary weapon; or, for a threat
+	# over a program alone, holds it in enough horror that a new one is an
+	# outrage (owner, 2026-12-31).
+	OR = {
+		AND = {
+			nd_ai_threat_is_over_program = { TARGET = $TARGET$ }
+			nd_ai_upholds_nonproliferation = yes
+		}
+		AND = {
+			NOT = { nd_ai_threat_is_over_program = { TARGET = $TARGET$ } }
+			nd_taboo_price_value < nd_taboo_ai_loosen_line
+		}
+	}
 	# We are no pariah in the making, no government of restraint, and in no war
 	# but one with them.
 	infamy < infamy_threshold:infamous

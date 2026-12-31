@@ -65,9 +65,3 @@ te_may_be_given_leadership = {
 te_start_runs_organizations = {
 	always = yes
 }
-
-# Any scope. The main mod asks this before the AI threatens a rival's program for the bomb or demands its freeze. Every power
-# that had the bomb by 2026 starts with it.
-te_ai_may_threaten_programs = {
-	always = yes
-}
