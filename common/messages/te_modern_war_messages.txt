@@ -1,0 +1,13 @@
+﻿# General Mobilization (docs/systems/mod_systems/war.md, "Modern Wars").
+te_mob_enemy_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = bad
+}
+te_mob_over_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
