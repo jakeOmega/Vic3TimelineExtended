@@ -123,7 +123,7 @@ te_io_seat_shaken = {
 				change_variable = { name = te_io_sy add = te_io_years_lost }
 				# Never less than none.
 				if = {
-					limit = { te_io_seat_years < 0 }
+					limit = { te_io_seat_years < 0 }  # REVIEWED 2026-12-31 (tooltip_walk_new): a seat's year is set as the seat is made, and the change above is to one that has it
 					set_variable = { name = te_io_sy value = year }
 				}
 			}
