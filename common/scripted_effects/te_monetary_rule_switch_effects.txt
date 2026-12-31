@@ -64,6 +64,9 @@
 #   - Timed modifiers events put on the country (te_mon_peg_*, the currency
 #     reform's premium, the union exit premium and independence modifier):
 #     they run out on their own clock.
+#   - A common-currency opt-out: the promise stays (te_mon_union_opt_out), as
+#     membership does. Its amendment costs influence, so step 4b takes that off
+#     and the first Full pulse puts it back (te_mon_union_sync_opt_out).
 #   - Amendments the dual mandate and inflation targeting: their mandate is
 #     read only by the dial (step 2), which nobody holds under Simplified.
 #   - Pegs: a currency peg or an imposed peg ends by itself, as its anchor
@@ -203,6 +206,8 @@ te_monetary_leave_full_system = {
 	}
 	# 4. The backstop treaties.
 	te_mon_leave_backstop_treaties = yes
+	# 4b. The opt-out's amendment.
+	te_mon_union_remove_opt_out_amendment = yes
 
 	debug_log = "TE_MONETARY: [THIS.GetCountry.GetNameNoFormatting] left the full monetary system (banking rule switched) date=[TimeKeeper.GetCurrentDate.GetString]"
 }
