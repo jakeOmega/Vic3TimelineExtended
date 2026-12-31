@@ -68,7 +68,7 @@ Nothing is sent after 1954.
 
 The game counts a dominion as a subject and holds its rank at minor power at the most. In 1964 of the long game of December 31,
 2026 Canada nearly matched France and still couldn't rise, so it becomes a country of its own about 1950. Events
-`te_ls_canada.1` to `.7`, rules in `common/scripted_effects/te_ls_canada.txt`.
+`te_ls_canada.1` to `.8`, rules in `common/scripted_effects/te_ls_canada.txt`.
 
 - **The date** is that of the last ties cut before 1982. The Supreme Court Act ended appeals to the Privy Council in 1949, and
   the British North America (No. 2) Act, at the request of Canada's Parliament, let Ottawa amend its own constitution. It passed
@@ -108,7 +108,6 @@ spare oil, grain, fertilizer and copper by treaty from two weeks on (`te_ls_cana
   [the Judicial Committee](https://thecanadianencyclopedia.ca/en/article/judicial-committee-of-the-privy-council),
   [trade with Canada, debate of May 1, 1950](https://api.parliament.uk/historic-hansard/commons/1950/may/01/anglo-canadian-trade),
   [the plebiscite of 1942](https://en.wikipedia.org/wiki/1942_Canadian_conscription_plebiscite) (Quebec 72% against)
-
 - Philippines: [Bell Trade Act](https://en.wikipedia.org/wiki/Bell_Trade_Act), [Juan Feleo](https://en.wikipedia.org/wiki/Juan_Feleo)
 - Transjordan: [Treaty of London (1946)](https://en.wikipedia.org/wiki/Treaty_of_London_(1946))
 - Burma: [Panglong Conference](https://en.wikipedia.org/wiki/Panglong_Conference),
