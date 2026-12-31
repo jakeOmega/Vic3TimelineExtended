@@ -493,6 +493,8 @@ social_media = {
 		# 1.14 battle war support: everyone has a voice, and a casualty list
 		country_war_support_battles_increase_mult = 0.15
 		country_war_support_battles_decrease_mult = 0.2
+		# How much of a war its people see (docs/systems/mod_systems/war_news.md)
+		country_te_war_reporting_add = 0.3
 	}
 
 	ai_weight = {

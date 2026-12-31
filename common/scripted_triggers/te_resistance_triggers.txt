@@ -146,6 +146,8 @@ te_ins_bound_by_law = {
 # Scope: an AI occupier. It answers with reprisals: Total War, or an
 # authoritarian government that is losing.
 te_ins_ai_cruel = {
+	# Its people have seen enough of it (te_tv_weigh_wars).
+	NOT = { has_variable = te_tv_ai_minded }
 	OR = {
 		has_law = law_type:law_total_war
 		AND = {

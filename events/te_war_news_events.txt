@@ -1,0 +1,108 @@
+﻿# War in the News (docs/systems/mod_systems/war_news.md). .1 comes from te_tv_weigh_wars, once a war, to a player
+# who hasn't given a standing order.
+namespace = te_tv
+
+# Pictures from the Front: our people have begun to object to how we fight. var:te_tv_foe_who is the enemy.
+te_tv.1 = {
+	type = country_event
+	placement = ROOT
+
+	event_image = { texture = "gfx/event_pictures/media_broadcast_global.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	title = te_tv.1.t
+	desc = te_tv.1.d
+	flavor = te_tv.1.f
+
+	duration = 3
+
+	option = {
+		name = te_tv.1.a
+		default_option = yes
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_tv_film_tt
+			set_variable = { name = te_tv_answer value = 1 }
+			te_tv_apply = yes
+		}
+	}
+
+	option = {
+		name = te_tv.1.b
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_tv_reporters_tt
+			set_variable = { name = te_tv_answer value = 2 }
+			te_tv_apply = yes
+		}
+	}
+
+	option = {
+		name = te_tv.1.c
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_tv_away_tt
+			set_variable = { name = te_tv_answer value = 3 }
+			te_tv_apply = yes
+		}
+	}
+
+	option = {
+		name = te_tv.1.e
+		ai_chance = { base = 0 }
+		custom_tooltip = te_tv.1.e_tt
+		trigger_event = { id = te_tv.2 }
+	}
+}
+
+# The same question for every war, from its last option.
+te_tv.2 = {
+	type = country_event
+	placement = ROOT
+
+	event_image = { texture = "gfx/event_pictures/media_broadcast_global.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	title = te_tv.2.t
+	desc = te_tv.2.d
+	flavor = te_tv.2.f
+
+	duration = 3
+
+	option = {
+		name = te_tv.2.a
+		default_option = yes
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_tv_film_tt
+			set_variable = { name = te_tv_policy value = 1 }
+			te_tv_apply = yes
+		}
+	}
+
+	option = {
+		name = te_tv.2.b
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_tv_reporters_tt
+			set_variable = { name = te_tv_policy value = 2 }
+			te_tv_apply = yes
+		}
+	}
+
+	option = {
+		name = te_tv.2.c
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_tv_away_tt
+			set_variable = { name = te_tv_policy value = 3 }
+			te_tv_apply = yes
+		}
+	}
+}

@@ -1,0 +1,10 @@
+﻿# War in the News (docs/systems/mod_systems/war_news.md).
+on_monthly_pulse_country = {
+	on_actions = {
+		te_tv_monthly_country
+	}
+}
+te_tv_monthly_country = {
+	trigger = { te_tv_runs = yes }
+	effect = { te_tv_month = yes }
+}

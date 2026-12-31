@@ -4661,6 +4661,20 @@ country_te_aw_effectiveness_mult = {
 	script_only = yes
 }
 
+# War in the News (te_war_news_values.txt): what the technologies add, and what laws and orders make of it.
+country_te_war_reporting_add = {
+	color = neutral
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+country_te_war_reporting_mult = {
+	color = neutral
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+
 # The Seat of Government's nuclear goods (te_seat_nuclear_purchase, 2026-12-31)
 goods_input_steel_mult = {
 	decimals = 0

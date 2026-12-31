@@ -570,10 +570,12 @@ nuclear_strike_attribute = {
 	if = {
 		limit = { exists = scope:nd_current_strike_launcher }
 		set_variable = { name = nd_struck_by value = scope:nd_current_strike_launcher days = short_modifier_time }
+		scope:nd_current_strike_launcher = { te_tv_note_strike = yes }
 	}
 	else_if = {
 		limit = { exists = scope:attacking_country }
 		set_variable = { name = nd_struck_by value = scope:attacking_country days = short_modifier_time }
+		scope:attacking_country = { te_tv_note_strike = yes }
 	}
 	# Track who nuked the state's owner (for AI retaliation targeting)
 	owner = {
@@ -989,6 +991,7 @@ nuclear_tactical_strike = {
 	if = {
 		limit = { exists = scope:attacking_country }
 		set_variable = { name = nd_struck_by value = scope:attacking_country days = short_modifier_time }
+		scope:attacking_country = { te_tv_note_strike = yes }
 	}
 	# Track who nuked the state's owner (for AI retaliation targeting)
 	owner = {

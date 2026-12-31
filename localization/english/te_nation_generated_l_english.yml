@@ -104,6 +104,8 @@
  te_nation_type_country_space_race_progress_mult_tt:0 "$country_space_race_progress_mult_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_space_race_progress_mult')]"
  te_nation_type_country_space_race_risk_mult:0 "$country_space_race_risk_mult$: #v [Country.GetModifier.GetFormattedValueFor('country_space_race_risk_mult')]#!"
  te_nation_type_country_space_race_risk_mult_tt:0 "$country_space_race_risk_mult_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_space_race_risk_mult')]"
+ te_nation_type_country_te_war_reporting_mult:0 "$country_te_war_reporting_mult$: #v [Country.GetModifier.GetFormattedValueFor('country_te_war_reporting_mult')]#!"
+ te_nation_type_country_te_war_reporting_mult_tt:0 "$country_te_war_reporting_mult_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_te_war_reporting_mult')]"
  te_nation_type_country_tech_research_speed_mult:0 "$country_tech_research_speed_mult$: #v [Country.GetModifier.GetFormattedValueFor('country_tech_research_speed_mult')]#!"
  te_nation_type_country_tech_research_speed_mult_tt:0 "$country_tech_research_speed_mult_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_tech_research_speed_mult')]"
  te_nation_type_country_un_authority_target_add:0 "$country_un_authority_target_add$: #v [Country.GetModifier.GetFormattedValueFor('country_un_authority_target_add')]#!"

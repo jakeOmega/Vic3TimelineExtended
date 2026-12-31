@@ -155,6 +155,14 @@ te_nation_src_governance_count = {
 		limit = { has_modifier = te_regimental_chaplains_ministry }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_reporters_modifier }
+		add = 1
+	}
 }
 
 # Used by: the monthly pulse, for te_nation_src_private_actors
@@ -2114,6 +2122,14 @@ te_nation_types_governance_count = {
 		limit = { has_modifier = te_tax_ig_view_trade_unions_p2 }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_reporters_modifier }
+		add = 1
+	}
 }
 
 # Used by: the authority subheading
@@ -2235,6 +2251,14 @@ te_nation_group_authority_count = {
 		limit = { has_modifier = te_ta_security_aid_given }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_reporters_modifier }
+		add = 1
+	}
 }
 
 # Used by: the country_authority_add row
@@ -2334,6 +2358,14 @@ te_nation_type_country_authority_cost_add_count = {
 		limit = { has_modifier = te_leg_whip_cost }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_reporters_modifier }
+		add = 1
+	}
 }
 
 # Used by: the country_bureaucracy_mult row
@@ -2388,6 +2420,19 @@ te_nation_type_country_institution_cost_institution_police_mult_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = te_ta_security_aid_given }
+		add = 1
+	}
+}
+
+# Used by: the country_te_war_reporting_mult row
+te_nation_type_country_te_war_reporting_mult_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_reporters_modifier }
 		add = 1
 	}
 }
@@ -2459,6 +2504,10 @@ te_nation_group_legitimacy_count = {
 		limit = { has_modifier = te_lum_field_athlete }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
 }
 
 # Used by: the country_legitimacy_base_add row
@@ -2506,6 +2555,10 @@ te_nation_type_country_legitimacy_base_add_count = {
 	}
 	if = {
 		limit = { has_modifier = te_lum_field_athlete }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
 		add = 1
 	}
 }

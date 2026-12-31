@@ -469,6 +469,8 @@ television_broadcasting = {
 		# 1.14 battle war support: the living-room war, defeats are seen at home
 		country_war_support_battles_increase_mult = 0.1
 		country_war_support_battles_decrease_mult = 0.15
+		# How much of a war its people see (docs/systems/mod_systems/war_news.md)
+		country_te_war_reporting_add = 0.4
 	}
 
 	unlocking_technologies = {
@@ -626,6 +628,8 @@ satellite_communications = {
 		# 1.14 battle war support: live global news
 		country_war_support_battles_increase_mult = 0.05
 		country_war_support_battles_decrease_mult = 0.1
+		# How much of a war its people see (docs/systems/mod_systems/war_news.md)
+		country_te_war_reporting_add = 0.1
 	}
 
 	ai_weight = {

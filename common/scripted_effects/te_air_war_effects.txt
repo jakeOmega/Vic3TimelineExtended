@@ -1565,6 +1565,7 @@ te_aw_rx_risk = {
 				save_scope_as = te_aw_rx_state
 				scope:te_aw_a = {
 					change_infamy = te_aw_rx_infamy
+					set_variable = { name = te_tv_opened days = 183 }
 					post_notification = te_aw_reactor_opened_notice
 				}
 				owner = {
@@ -2462,6 +2463,8 @@ te_aw_ai_choose = {
 			has_law = law_type:law_total_war
 			te_aw_cities_forbidden = no
 			NOT = { has_variable = te_aw_spare }
+			# Its people have seen enough of it (te_tv_weigh_wars).
+			NOT = { has_variable = te_tv_ai_minded }
 			OR = {
 				has_variable = te_aw_terror
 				is_losing_war_against = { ENEMY = scope:te_aw_e }

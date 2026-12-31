@@ -1,0 +1,20 @@
+﻿# War in the News (docs/systems/mod_systems/war_news.md).
+
+# Scope: country. Its month is worth running: it is at war, or something of the last one is still remembered.
+te_tv_runs = {
+	OR = {
+		is_at_war = yes
+		has_variable = te_tv_own
+		has_variable = te_tv_shown
+		has_modifier = te_tv_reporters_modifier
+		has_modifier = te_tv_away_modifier
+	}
+}
+
+# ROOT and scope: an AI country at war whose people turn against how it fights while its war support is low.
+te_tv_ai_tires = {
+	te_tv_cost <= -0.1
+	any_scope_war = {
+		has_war_support = { target = ROOT value < 50 }
+	}
+}

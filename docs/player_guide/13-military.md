@@ -357,6 +357,7 @@ The mod adds weekly lines to the war support breakdown.
 | Invaded against overwhelming odds | You know War Propaganda, enemies hold some of your land, and their armies are more than five times as strong as your side's | Up to −10, at ten times as strong |
 | General Mobilization | You called one ([Modern wars](#modern-wars)) | −0.75, or −0.25 while you defend your own soil |
 | Our cities are bombed | An enemy's bombers damage your [cities](#strategic-air-war) | Up to −3 at first, easing to −1 over a year |
+| War in the News | Your people see you behave [worse than the enemy](#war-in-the-news) | Up to −0.5 |
 | Resistance in the land we occupy | You occupy an enemy's land and its people [resist](#resistance-in-occupied-land) | Up to −0.5 |
 | Fighting on under occupation | An enemy occupies your land and your people resist | Up to +1 |
 | Foreign interference | A country arming your enemy refused your demand to stop, in the last six months | +0.25 |
@@ -445,6 +446,43 @@ defending. Multirole wings change in a month but buy more goods. Changing
 doctrine lowers your wings' effectiveness for a year. A [Satellite
 Network](16-space.md#the-satellite-network) multiplies it, by up to 1.5, and
 spares the cities around your targets.
+
+## War in the News
+
+From Mass Media on, your people see how you fight. When you behave worse than
+the enemy, you lose war support, up to 0.5 a week, and the peace movement gains
+up to 40% attraction.
+
+Your **Conduct**, from 0 to 100, rises with the civilians your raids kill, the
+people you hold under Reprisals and a reactor broken open. Two thirds of the
+worst enemy's score is taken off it. An enemy's score also counts nuclear
+strikes, infamy, a UN condemnation, the share of your country it occupies, and
+having started the war. If both sides do the same, a third of the objection is
+left. Against a clearly worse enemy there is none.
+
+**War Reporting** is how much of it people see.
+
+| Source | War Reporting |
+|---|---|
+| Mass Media / Television Broadcasting technologies | +20% / +40% |
+| Satellite Communications / Social Media technologies | +10% / +30% |
+| Outlawed Dissent / Censorship / Protected Speech laws | 80% less / 50% less / 25% more |
+| Ministry of Propaganda / State-Controlled Internet / State Secrets laws | 25% / 20% / 15% less |
+| Freedom of Information / Open Government laws | 10% more |
+
+The laws change what the technologies give, and always leave at least a tenth of
+it. In the Nation tab, under Governance, you give the order for the cameras at
+the front. It costs something only while you are at war.
+
+| Order | War Reporting | Cost |
+|---|---|---|
+| Ask in Each War | | You are asked once a war, when people begin to object |
+| Let Them Film | | |
+| Send Reporters with the Troops | 25% less | 50 authority |
+| Keep the Cameras Away | 50% less | 100 authority, 5 legitimacy |
+
+The Air War tab and the occupation entry show what it costs you now. The hover
+on Cities and on Reprisals shows what they would cost.
 
 ## Arming other countries' wars
 

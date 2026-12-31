@@ -1,0 +1,347 @@
+﻿# War in the News (docs/systems/mod_systems/war_news.md).
+#
+# Variables, all on the country:
+#   te_tv_own        its Conduct, 0 to 100: what its own people have seen of its raids and reprisals
+#   te_tv_shown      what its enemies remember of it, which fades by 1 a month
+#   te_tv_held       the same with its infamy and the UN's verdict, stored for the enemy to read
+#   te_tv_raids, te_tv_reprisals, te_tv_reactor   the parts its Conduct is moving toward
+#   te_tv_seen_dead  te_aw_k_dead a month ago
+#   te_tv_opened     timed: a raid of its broke open a reactor
+#   te_tv_obj, te_tv_foe, te_tv_foe_who   the war its people object to most: how much, what the enemy did, and who
+#   te_tv_policy     the standing order for the cameras: 1 film, 2 reporters with the troops, 3 kept away; unset asks
+#   te_tv_answer     the same, for this war only
+#   te_tv_asked      the question has been asked in this war
+#   te_tv_ai_minded  timed: an AI country spares cities and prefers Pacification
+
+# ---- War Reporting. SCOPE: country ----
+te_tv_reporting_tech = {
+	value = modifier:country_te_war_reporting_add
+	min = 0
+}
+te_tv_reporting_law = {
+	value = 1
+	add = modifier:country_te_war_reporting_mult
+	min = 0.1
+}
+te_tv_reporting = {
+	value = te_tv_reporting_tech
+	multiply = te_tv_reporting_law
+	max = 1.25
+}
+
+# ---- Conduct. SCOPE: country ----
+te_tv_month_dead = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_k_dead }
+		value = var:te_aw_k_dead
+		if = {
+			limit = { has_variable = te_tv_seen_dead }
+			subtract = var:te_tv_seen_dead
+		}
+		min = 0
+	}
+}
+te_tv_dead_a_point = 500
+te_tv_raids_most = 60
+te_tv_raids_goal = {
+	value = te_tv_month_dead
+	divide = te_tv_dead_a_point
+	max = te_tv_raids_most
+}
+te_tv_people_a_point = 250000
+te_tv_reprisals_most = 40
+te_tv_reprisals_goal = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_n_act2 }
+		value = var:te_ins_n_act2
+		divide = te_tv_people_a_point
+		max = te_tv_reprisals_most
+	}
+}
+te_tv_reactor_goal = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tv_opened }
+		value = 20
+	}
+}
+te_tv_raids_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tv_raids }
+		value = var:te_tv_raids
+	}
+}
+te_tv_reprisals_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tv_reprisals }
+		value = var:te_tv_reprisals
+	}
+}
+te_tv_reactor_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tv_reactor }
+		value = var:te_tv_reactor
+	}
+}
+te_tv_goal = {
+	value = te_tv_raids_now
+	add = te_tv_reprisals_now
+	add = te_tv_reactor_now
+	max = 100
+}
+te_tv_own_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tv_own }
+		value = var:te_tv_own
+	}
+}
+te_tv_shown_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tv_shown }
+		value = var:te_tv_shown
+	}
+}
+# Up by at most 10 a month, down by at most 3.
+te_tv_own_next = {
+	value = te_tv_goal
+	max = {
+		value = te_tv_own_now
+		add = 10
+	}
+	min = {
+		value = te_tv_own_now
+		subtract = 3
+	}
+}
+te_tv_shown_next = {
+	value = te_tv_shown_now
+	subtract = 1
+	min = te_tv_own_now
+	max = 100
+}
+te_tv_strike_points = 40
+te_tv_infamy_part = {
+	value = infamy
+	divide = 5
+	min = 0
+	max = 20
+}
+te_tv_held_next = {
+	value = te_tv_shown_now
+	add = te_tv_infamy_part
+	if = {
+		limit = { has_modifier = un_condemned_modifier }
+		add = 10
+	}
+	max = 100
+}
+te_tv_held_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tv_held }
+		value = var:te_tv_held
+	}
+}
+
+# ---- One war. ROOT: country; scope:war ----
+# What the worst of our enemies in it has done, then what their side did to us in this one.
+te_tv_foe_occupies = {
+	value = enemy_occupation
+	multiply = 100
+	max = 30
+}
+te_tv_foe_score = {
+	value = 0
+	scope:war = {
+		ordered_war_participant = {
+			limit = { has_war_with = ROOT }
+			order_by = te_tv_held_now
+			position = 0
+			check_range_bounds = no
+			add = te_tv_held_now
+		}
+	}
+	add = te_tv_foe_occupies
+	if = {
+		limit = {
+			scope:war = { diplomatic_play ?= { initiator ?= { has_war_with = ROOT } } }
+		}
+		add = 15
+	}
+	max = 100
+}
+te_tv_excused_share = 0.667
+te_tv_objection = {
+	value = te_tv_own_now
+	subtract = {
+		value = te_tv_foe_score
+		multiply = te_tv_excused_share
+	}
+	min = 0
+}
+te_tv_support_full = -0.5
+te_tv_support = {
+	value = te_tv_objection
+	divide = 100
+	multiply = te_tv_reporting
+	multiply = te_tv_support_full
+	min = te_tv_support_full
+}
+
+# ---- The war our people object to most, as of the month. SCOPE: country ----
+te_tv_obj_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tv_obj }
+		value = var:te_tv_obj
+	}
+}
+te_tv_foe_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tv_foe }
+		value = var:te_tv_foe
+	}
+}
+te_tv_cost = {
+	value = te_tv_obj_now
+	divide = 100
+	multiply = te_tv_reporting
+	multiply = te_tv_support_full
+	min = te_tv_support_full
+}
+# x the 40% of te_tv_protest_modifier
+te_tv_protest = {
+	value = te_tv_obj_now
+	divide = 100
+	multiply = te_tv_reporting
+}
+te_tv_protest_shown = {
+	value = te_tv_protest
+	multiply = 0.4
+}
+te_tv_excused_shown = {
+	value = te_tv_foe_now
+	multiply = te_tv_excused_share
+	multiply = -1
+}
+# A row shows once either side has something to answer for and somebody reports it.
+te_tv_row_on = {
+	value = 0
+	if = {
+		limit = {
+			is_at_war = yes
+			te_tv_reporting > 0
+			OR = {
+				te_tv_own_now > 0
+				te_tv_goal > 0
+			}
+		}
+		value = 1
+	}
+}
+
+# ---- Forecasts: the weekly cost at home if it goes on, against the same enemy. SCOPE: country ----
+# The dead of the next raids on cities, as the panel lists them. SCOPE: state
+te_tv_state_dead = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nd_3 }
+		value = var:te_aw_nd_3
+		multiply = te_aw_deaths_full
+		multiply = state_population
+	}
+	if = {
+		limit = { owner = { has_variable = te_aw_shelters } }
+		multiply = te_aw_shelter_mult
+	}
+}
+te_tv_next_dead = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_aw_p_next_3 }
+		every_in_list = {
+			variable = te_aw_p_next_3
+			add = te_tv_state_dead
+		}
+	}
+}
+te_tv_cities_cost = {
+	value = te_tv_next_dead
+	divide = te_tv_dead_a_point
+	max = te_tv_raids_most
+	add = te_tv_reprisals_now
+	add = te_tv_reactor_now
+	max = 100
+	add = te_tv_excused_shown
+	min = 0
+	divide = 100
+	multiply = te_tv_reporting
+	multiply = te_tv_support_full
+	min = te_tv_support_full
+}
+te_tv_reprisals_cost = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_n_all }
+		value = var:te_ins_n_all
+		divide = te_tv_people_a_point
+		max = te_tv_reprisals_most
+	}
+	add = te_tv_raids_now
+	add = te_tv_reactor_now
+	max = 100
+	add = te_tv_excused_shown
+	min = 0
+	divide = 100
+	multiply = te_tv_reporting
+	multiply = te_tv_support_full
+	min = te_tv_support_full
+}
+
+# ---- A Long Campaign against rebels weighs by the reporting: half with none, x1 at 50%, x1.5 from 100% ----
+te_tv_campaign_mult = {
+	value = te_tv_reporting
+	add = 0.5
+	max = 1.5
+}
+te_tv_campaign_felt = {
+	value = te_reb_v_campaign
+	multiply = te_tv_campaign_mult
+}
+
+# ---- The order for the cameras. SCOPE: country ----
+te_tv_policy_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tv_policy }
+		value = var:te_tv_policy
+	}
+}
+# In force: the standing order, or this war's answer, or none (1).
+te_tv_mode = {
+	value = 1
+	if = {
+		limit = { has_variable = te_tv_policy }
+		value = var:te_tv_policy
+	}
+	else_if = {
+		limit = { has_variable = te_tv_answer }
+		value = var:te_tv_answer
+	}
+}
+te_tv_knows = {
+	value = 0
+	if = {
+		limit = { te_tv_reporting_tech > 0 }
+		value = 1
+	}
+}
+te_tv_ask_from = 25
