@@ -54,6 +54,17 @@ te_ap_enacting_in_labour_associations = {
 	}
 }
 
+te_ap_enacting_in_trade_policy = {
+	OR = {
+		is_enacting_law = law_type:law_mercantilism
+		is_enacting_law = law_type:law_protectionism
+		is_enacting_law = law_type:law_free_trade
+		is_enacting_law = law_type:law_isolationism
+		is_enacting_law = law_type:law_canton_system
+		is_enacting_law = law_type:law_sakoku
+	}
+}
+
 te_ap_enacting_in_citizenship = {
 	OR = {
 		is_enacting_law = law_type:law_subjecthood
@@ -261,6 +272,19 @@ te_ap_law_ok_citizenship_by_investment = {
 	NOT = { te_ap_enacting_in_citizenship = yes }
 }
 
+# The Sanctions Act: a country that has kept sanctions up for five years (te_sx_m).
+te_ap_law_ok_sanctions_act = {
+	OR = {
+		has_law = law_type:law_mercantilism
+		has_law = law_type:law_protectionism
+		has_law = law_type:law_free_trade
+	}
+	active_law:lawgroup_trade_policy ?= {
+		NOT = { has_amendment = amendment_type:amendment_sanctions_act }
+	}
+	NOT = { te_ap_enacting_in_trade_policy = yes }
+}
+
 te_ap_law_ok_official_bilingualism = {
 	OR = {
 		has_law = law_type:law_multilingual_federalism
@@ -313,6 +337,12 @@ te_ap_law_ok_worker_board_seats = {
 	active_law:lawgroup_labour_associations ?= {
 		NOT = { has_amendment = amendment_type:amendment_worker_board_seats }
 	}
+	NOT = { te_ap_enacting_in_labour_associations = yes }
+}
+
+te_ap_law_ok_party_led_unions = {
+	te_plu_laws_fit = yes
+	te_plu_attached = no
 	NOT = { te_ap_enacting_in_labour_associations = yes }
 }
 

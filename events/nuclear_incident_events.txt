@@ -2117,81 +2117,24 @@ nuclear_incident.50 = {
 			scope:nd_mw_enemy = { save_scope_as = nd_strike_victim }
 			nd_dispatch_strategic_strike = yes
 		}
+		# Whether the AI strikes first was decided before this
+		# (nd_ai_first_use_monthly, nuclear_first_use_values.txt); once
+		# decided, or in answer to a strike, it does.
 		ai_chance = {
 			base = 0
 			modifier = {
-				trigger = { nd_doctrine_warfighting = yes }
-				add = 3
+				trigger = { nd_ai_nuclear_use_justified = { ENEMY = scope:nd_mw_enemy } }
+				add = 1000
 			}
-			modifier = {
-				trigger = { nd_regime_is_militarist = yes }
-				add = 3
-			}
-			modifier = {
-				trigger = { country_is_fascist = yes }
-				add = 2
-			}
-			modifier = {
-				trigger = { is_losing_war_against = { ENEMY = scope:nd_mw_enemy } }
-				add = 3
-			}
+			# From a taboo of 30, an enemy able to answer (owner, 2026-12-02):
+			# one warhead on a city disarms nobody, so only a war for our
+			# survival we are losing.
 			modifier = {
 				trigger = {
-					OR = {
-						ruler_is_cautious = yes
-						var:nuclear_weapon_stockpile < 2
-					}
+					nd_ai_answer_restrains = { ENEMY = scope:nd_mw_enemy }
+					NOT = { nd_ai_last_resort_against = { ENEMY = scope:nd_mw_enemy } }
 				}
 				factor = 0
-			}
-			# The judgement every other AI strike passes: the taboo (only for
-			# survival from 70), the pause between first uses, our own civil
-			# war. Left out until 2026-12-25, when Russia struck Ukraine a
-			# month into a 2026 start. Then the taboo's rungs and an
-			# insurgency's fifth, as in nuclear_crisis.4.g.
-			modifier = {
-				trigger = { NOT = { nd_ai_nuclear_use_justified = { ENEMY = scope:nd_mw_enemy } } }
-				factor = 0
-			}
-			modifier = {
-				trigger = { nd_taboo_price_value < 10 }
-				factor = 1.8
-			}
-			modifier = {
-				trigger = {
-					nd_taboo_price_value >= 10
-					nd_taboo_price_value < 20
-				}
-				factor = 1.6
-			}
-			modifier = {
-				trigger = {
-					nd_taboo_price_value >= 20
-					nd_taboo_price_value < 35
-				}
-				factor = 1.25
-			}
-			modifier = {
-				trigger = {
-					nd_taboo_price_value >= 35
-					nd_taboo_price_value < 50
-				}
-				factor = 0.92
-			}
-			modifier = {
-				trigger = { nd_taboo_price_value >= 50 }
-				factor = 0.75
-			}
-			modifier = {
-				trigger = {
-					scope:nd_mw_enemy = {
-						OR = {
-							is_revolutionary = yes
-							is_secessionist = yes
-						}
-					}
-				}
-				factor = 0.2
 			}
 		}
 	}

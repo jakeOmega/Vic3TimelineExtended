@@ -791,8 +791,28 @@ te_io_why_intel = {
 		}
 	}
 }
+# The years it has sat there, and the outsider that the members of a common defense fear together (te_io_loyalty_values.txt).
+te_io_why_years = {
+	value = 0
+	if = {
+		limit = { te_io_is_member = yes }
+		add = te_io_sat
+	}
+}
+te_io_why_danger = {
+	value = 0
+	if = {
+		limit = {
+			te_io_is_member = yes
+			te_io_shares_danger = yes
+		}
+		add = scope:te_io_o.te_io_danger_points
+	}
+}
 te_io_st_need = {
 	value = te_io_why_shared
+	add = te_io_why_years
+	add = te_io_why_danger
 	add = te_io_why_rival
 	add = te_io_why_market
 	add = te_io_why_council
@@ -825,6 +845,12 @@ te_io_why_other = {
 				}
 				add = -40
 			}
+		}
+		# The longer it has sat here, the less another seat draws it away.
+		if = {
+			limit = { te_io_is_member = yes }
+			multiply = te_io_unsettled
+			round = yes
 		}
 	}
 }
@@ -1647,6 +1673,15 @@ te_io_op_need = {
 		}
 		add = te_io_order_need
 	}
+	# A member of many years is not put out lightly.
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 4 }
+		add = {
+			value = te_io_sat_subj
+			multiply = te_io_years_expel
+			round = yes
+		}
+	}
 	# It has an embargo of its own on a member.
 	else_if = {
 		limit = {
@@ -1945,6 +1980,21 @@ te_io_op_base = {
 			subtract = 10
 			max = 60
 		}
+		# Not while what it was laid for goes on.
+		if = {
+			limit = {
+				scope:te_io_o.var:te_io_jt ?= { te_sx_any_cause = yes }
+			}
+			value = -40
+		}
+	}
+	# A stated cause outweighs the wariness.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 7
+			scope:te_io_subj = { te_sx_any_cause = yes }
+		}
+		add = 10
 	}
 	# It would rather see its own adopted.
 	else_if = {
@@ -2204,6 +2254,12 @@ te_io_call_chance = {
 	if = {
 		limit = { scope:te_io_o.var:te_io_ad ?= scope:te_io_att }
 		add = 30
+	}
+	# The years the two have sat together, and the danger the members had seen coming.
+	add = te_io_sat_together
+	if = {
+		limit = { scope:te_io_o.var:te_io_tn ?= scope:te_io_att }
+		add = scope:te_io_o.te_io_danger_points
 	}
 	# A small country far away has little to send.
 	if = {

@@ -384,6 +384,26 @@ te_civil_war_on_won = {
 			}
 			trigger_event = { id = te_fptp_events.1 popup = yes }
 		}		# First Past the Post: ask whether to keep it
+		# Country scope, the winner. The merge hands a revolution's winner
+		# te_plu_shift, held only while the unions are party-led, but no amendment. If
+		# the new regime also rules alone over state-run unions, it keeps their leash.
+		if = {
+			limit = {
+				var:te_cw_rebels_won ?= 1
+				has_variable = te_plu_shift
+				te_plu_laws_fit = yes
+				te_plu_attached = no
+				exists = ig:ig_trade_unions
+			}
+			ig:ig_trade_unions = { save_scope_as = te_plu_sponsor }
+			active_law:lawgroup_labour_associations ?= {
+				add_amendment = {
+					type = amendment_party_led_unions
+					sponsor = scope:te_plu_sponsor
+					cooldown = 60
+				}
+			}
+		}		# Party-Led Unions: the new regime keeps them
 		te_history_repair_after_civil_war = yes	# #1477: the charts' history stores
 		gw_ai_repair_after_civil_war = yes		# Climate AI: the movement's yearly locks start afresh
 		# Country scope: the winner of a civil war (te_civil_war_on_won), while its
@@ -402,6 +422,7 @@ te_civil_war_on_won = {
 		}	# Custom religion: the founding's lasting modifiers
 		te_io_repair_after_civil_war = yes		# Organizations: the old government's seats
 		te_cfl_repair_after_civil_war = yes		# Cease-fire lines: the other side's record names the winner
+		te_sx_repair_after_civil_war = yes		# Sanctions: the land taken from the nation, and by it
 		te_spr_repair_after_civil_war = yes		# Superpower rivalry: the old government's place among the two
 		te_reb_repair_after_civil_war = yes		# Rebellions: the waits and rests start afresh
 		te_occ_repair_after_civil_war = yes		# Occupation: thrown over with the government, or passed on with the occupier's

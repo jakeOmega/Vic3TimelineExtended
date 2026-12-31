@@ -3077,6 +3077,30 @@ te_io_why_fit_t = {
 		localization_key = te_io_motion_0
 	}
 }
+te_io_why_years_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_years }
+		localization_key = te_io_why_years
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_danger_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_danger has_variable = te_io_fw_danger }
+		localization_key = te_io_why_danger
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
 te_io_why_shared_t = {
 	type = container
 	random_valid = no
@@ -3521,6 +3545,10 @@ te_io_lean_2_t = {
 		localization_key = te_io_lean_need_rule
 	}
 	text = {
+		trigger = { var:te_io_lm = 4 }
+		localization_key = te_io_lean_need_years
+	}
+	text = {
 		trigger = { var:te_io_lm = 10 }
 		localization_key = te_io_lean_need_convention
 	}
@@ -3611,6 +3639,16 @@ te_io_lean_5_t = {
 	text = {
 		trigger = { var:te_io_lm = 1 }
 		localization_key = te_io_lean_base_admit
+	}
+	# What te_io_op_base gives a cause: -40 against lifting it, 10 for laying it.
+	text = {
+		trigger = {
+			OR = {
+				AND = { var:te_io_lm = 8 var:te_io_l5 <= -40 }
+				AND = { var:te_io_lm = 7 var:te_io_l5 > 0 }
+			}
+		}
+		localization_key = te_io_lean_base_cause
 	}
 	text = {
 		trigger = { var:te_io_lm = 8 }

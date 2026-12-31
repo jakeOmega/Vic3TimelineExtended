@@ -1,0 +1,78 @@
+﻿# Sanctions with a cause (docs/systems/mod_systems/sanctions.md). Every figure is a first proposal.
+
+# Months a nuclear program must have stood still before it stops being a cause, in days. A freeze or disarmament ends it at once.
+te_sx_bomb_days = 365
+# How long a country taken whole, whose claims are gone with it, stays a cause.
+te_sx_gone_days = 3650
+# The AI's yearly chance of laying the sanctions it wants.
+te_sx_ai_yearly = 30
+
+# The influence given back to a country for its sanctions. An embargo costs twice te_io_joint_cover, and sanctions a
+# quarter of that, or nothing under the Act. A joint embargo's seat already gives half back (te_io_price_due).
+te_sx_back = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sx_pts }
+		add = var:te_sx_pts
+	}
+}
+te_sx_back_one = {
+	value = te_io_joint_cover
+	multiply = 1.5
+	if = {
+		limit = { te_sx_has_act = yes }
+		add = {
+			value = te_io_joint_cover
+			multiply = 0.5
+		}
+	}
+	if = {
+		limit = { te_sx_in_joint = yes }
+		subtract = te_io_joint_cover
+	}
+}
+
+# The economy scope:te_sx_s closes to the target: its own, and its market's where it leads a customs union, whose juniors can
+# lay no embargo of their own.
+te_sx_market_gdp = {
+	value = gdp
+	if = {
+		limit = { is_junior_in_customs_union = no }
+		every_country = {
+			limit = {
+				is_junior_in_customs_union = yes
+				is_in_customs_union_with = scope:te_sx_s
+			}
+			add = gdp
+		}
+	}
+}
+# The share of the world's economy, its own left out, that is closed to it: 0 to 1. Scope: the target.
+te_sx_share = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sx_gdp }
+		add = var:te_sx_gdp
+		divide = {
+			value = global_gdp_script_value
+			subtract = gdp
+			min = 1
+		}
+	}
+	min = 0
+	max = 1
+}
+te_sx_share_pct = {
+	value = te_sx_share
+	multiply = 100
+}
+te_sx_makers = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_sx_by }
+		every_in_list = {
+			variable = te_sx_by
+			add = 1
+		}
+	}
+}

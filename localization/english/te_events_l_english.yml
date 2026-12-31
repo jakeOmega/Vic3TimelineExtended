@@ -179,6 +179,16 @@
  amendment_petition_events.32.d:0 "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] on behalf of owners who are not counted as full members of the nation: people of other cultures who hold land and businesses here. The petitioners want them to have that standing for as long as they own what they own. Critics of the petition ask why it says nothing about the workers those owners employ."
  amendment_petition_events.32.f:0 "To the office that prints the citizenship forms. I own a mill in this country. Your clerk took my application last week, with the deeds and the list of the people employed there. The form asks where I was born, where my father was born, and what language was spoken at home. It has no box for the mill.\n\nThe clerk was courteous, and wrote \"owner\" in the margin. Another clerk has since returned the form, because nothing may be written in the margin.\n\nPlease tell me where on the form a mill should be entered, or whom I should ask to have the form changed. I enclose the deeds again."
  amendment_petition_events.32.t:0 "No Box for the Mill"
+ amendment_petition_events.33.a:0 "The party will appoint their leaders."
+ amendment_petition_events.33.b:0 "The unions may keep the leaders they have."
+ amendment_petition_events.33.d:0 "The [SCOPE.gsInterestGroup('petition_unions_ig').GetName] are less content with the government than the party that runs it. The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] blame the unions' officials, who owe their posts to their members. They ask for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] under which the ruling party appoints the unions' leaders."
+ amendment_petition_events.33.f:0 "Instructions to newly appointed union officials:\n\n1. Hold a meeting in every workshop once a month. Attendance is to be recorded.\n2. Explain the government's production targets before taking questions.\n3. Complaints about housing, meals and safety are to be written down and passed to the works manager.\n4. Complaints about wages are to be passed to the party committee, with the name of the person who raised them.\n5. Keep the dues and the welfare fund in separate accounts. Both will be audited."
+ amendment_petition_events.33.t:0 "One Party, One Union"
+ amendment_petition_events.34.a:0 "Write them into law."
+ amendment_petition_events.34.b:0 "The government should be free to lift them."
+ amendment_petition_events.34.d:0 "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] that would write our foreign sanctions into law. They have stood for more than five years as orders of the government, and the petitioners fear that a later one will trade them away. Once they are law, no government could lift them without repealing the amendment first. The manufacturers answer that we would be tied to them long after anybody remembers what they were for."
+ amendment_petition_events.34.f:0 "Question: If the other side does everything we asked, what happens then?\n\nAnswer: The act would still be in force.\n\nQuestion: So we would have to make another law.\n\nAnswer: To repeal it, yes. That is how it has been drafted.\n\nQuestion: And if nobody can be brought to repeal it?\n\nAnswer: Then the sanctions continue."
+ amendment_petition_events.34.t:0 "So That It Stays"
  amendment_petition_events.4.a:0 "In hard times, the nation needs its champions whole."
  amendment_petition_events.4.b:0 "No company is too large for the law."
  amendment_petition_events.4.d:0 "With the economy faltering and order books thin, the [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have asked for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] exempting the nation's leading companies from antitrust action. Only firms of real size, their spokesmen say, can hold their own against foreign competitors in hard times. Small proprietors point out that hard times are when large firms swallow small ones."
@@ -2139,6 +2149,11 @@
  extra_law_events.96.d:0 "With the citizenship law under consideration, the [SCOPE.gsInterestGroup('investment_ig').GetName] propose an [concept_amendment]: a foreigner who owns a substantial business or estate here should count as a member of the nation. They say that such people have tied their fortunes to ours, and will invest more once their standing is secure. Opponents answer that this puts a price on citizenship, which most people who live here could never pay."
  extra_law_events.96.f:0 "\"Schedule of qualifying property, second draft.\n\nA factory or workshop, if the applicant owns more than half of it. Land, if it is worked. A house, if the applicant lives in it. An empty house does not count, and we have struck out the words 'or intends to'.\n\nMoney on deposit is not property for this purpose, since it can be withdrawn the day after the certificate is issued.\n\nOne member asked how often an owner should have to prove the claim. We suggest every year, by a signed declaration.\""
  extra_law_events.96.t:0 "A Schedule of Qualifying Property"
+ extra_law_events.97.a:0 "The party will draw up the list."
+ extra_law_events.97.b:0 "Let the members choose their own delegates."
+ extra_law_events.97.d:0 "The new law places the unions under the state, but it doesn't say who will lead them. The [SCOPE.gsInterestGroup('party_ig').GetName] want an [concept_amendment] under which the ruling party appoints every union official, from the national board down to the workshop delegate. The [SCOPE.gsInterestGroup('unions_ig').GetName] want their members to go on choosing their own."
+ extra_law_events.97.f:0 "The branch secretary read out the names of the new committee, and those present were asked to raise their hands. A woman at the back said that she did not know the third man.\n\n\"He comes from the district office,\" said the secretary.\n\n\"Which shop did he work in?\"\n\nThe secretary looked through the papers and could not find it. He wrote down the question and her name, and asked for the hands again."
+ extra_law_events.97.t:0 "The Names on the List"
 
 #
 # FORMATION_TE
@@ -8353,6 +8368,21 @@
  te_spr.5.t:0 "The End of the Rivalry"
 
 #
+# TE_SX_EVENTS
+#
+ te_sx_events.1.a:0 "We will sell to somebody else."
+ te_sx_events.1.b:0 "Ask them what they want in writing."
+ te_sx_events.1.d:0 "[ROOT.GetCountry.MakeScope.ScriptValue('te_sx_makers')|0] foreign governments now keep sanctions on our trade. The reason they state is that our country [ROOT.GetCountry.GetCustom('te_sx_cause_t')]. Their notes say that the sanctions will last as long as the reason does, whether or not relations between us improve in the meantime. Our traders ask what we mean to answer."
+ te_sx_events.1.f:0 "Your freight is in my yard and I can't send it on. The agent abroad has written that he may no longer accept anything with our stamp on the papers, and that this goes for goods already paid for. He was polite about it and sent the deposit back. I have asked two other carriers. One has the same instructions. The other will take it by a longer way, at almost double the rate, and wants the money first.\n\nPlease tell me by Friday whether I should unload the carts."
+ te_sx_events.1.t:0 "Closed to Our Goods"
+ te_sx_events.2.a:0 "Lift the sanctions."
+ te_sx_events.2.b:0 "The embargo stays."
+ te_sx_events.2.b.tt:0 "The [concept_embargo] stays at its full price in [concept_influence], and ends if relations rise above Poor."
+ te_sx_events.2.d:0 "We put sanctions on [SCOPE.sCountry('te_sx_t').GetName] for a stated reason, and that reason no longer holds. Our merchants have asked when they may trade there again. The embargo can be lifted, or kept as an ordinary one, which would cost us its full price in influence."
+ te_sx_events.2.f:0 "The list of forbidden goods runs to forty pages. I am told it will be withdrawn, and I would like to know on what day, because we have customers there who have waited for spare parts since it was printed. If it is to stay, then please say so plainly, and we will write to them and close their accounts."
+ te_sx_events.2.t:0 "A Reason Gone"
+
+#
 # TE_TREATY_AI
 #
  te_treaty_ai.3.a:0 "Remind them what the partnership is worth to them."
@@ -8369,6 +8399,7 @@
  te_union.1.a:0 "Our future is in the union."
  te_union.1.b:0 "We will keep our own money."
  te_union.1.b.tt:0 "We stay outside and keep our own dial. While the leader keeps pressing us, we go on missing the cooperation benefit."
+ te_union.1.c:0 "Ask that our exception be put in writing."
  te_union.1.d:0 "[SCOPE.sCountry('te_union_leader').GetName] has stopped hinting. Its envoys arrive with charts: the bloc's trade, the cost of changing money at every border, the rate at which our bonds sell beside theirs. Until the question is settled, they add, the bloc's monetary cooperation is withheld from us. A single currency would mean a single interest rate, set in their capital for their economy."
  te_union.1.f:0 "To the government, from the officials who have studied the proposal of [SCOPE.sCountry('te_union_leader').GetName]. If we adopt the common currency, our traders will no longer pay to change money inside the bloc, and our exports and imports there will gain an advantage. Our policy rate will become theirs, and our exchange rate will move to theirs at once. We will no longer be able to cover a deficit by having money created for the treasury. Our banking cycle and our debts would remain ours to manage. So would our inflation, though with goods bought and sold in one money our prices would be drawn toward theirs. We have set out the figures for each in the papers attached, and we ask the government for its decision."
  te_union.1.t:0 "The Question of the Common Currency"
@@ -8379,6 +8410,22 @@
  te_union.2.d_left_bloc:0 "We are no longer in the power bloc of [ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetName], and its common currency went with our membership. Our money is our own again from today, and its exchange rate has fallen at once to where it would have floated. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it."
  te_union.2.f:0 "Notice to depositors, posted at the counters this morning. Accounts held in the common currency are converted today into our own, at the rate printed below. Whatever you hold in the common currency outside this bank can be exchanged here until the end of the month and not after. Foreign bills falling due are payable in the currency they name. Tomorrow's rate will be posted when the exchange opens."
  te_union.2.t:0 "Out of the Common Currency"
+ te_union.3.a:0 "Put it in writing."
+ te_union.3.a.tt:0 "[SCOPE.sCountry('te_union_asker').GetName] receives an #b opt-out#! and can no longer be pressed to adopt our currency"
+ te_union.3.b:0 "No member gets its own terms."
+ te_union.3.b.tt:0 "[SCOPE.sCountry('te_union_asker').GetName] receives no opt-out and cannot ask again for #b five years#!. Its people's support for the common currency falls by #R 10#! points"
+ te_union.3.d:0 "The government of [SCOPE.sCountry('te_union_asker').GetName] says its people will not give up their own currency, and it has asked us to stop expecting them to. It wants the exception written into the terms of our bloc: a right to keep its own money, which we could not press it to surrender. It would remain a member in every other respect. The other members will read whatever we sign."
+ te_union.3.f:0 "Draft protocol, as submitted by [SCOPE.sCountry('te_union_asker').GetName].\n\nFirst. The member shall keep its own currency and its own central bank.\nSecond. No other benefit of the bloc shall depend on adopting the common currency.\nThird. The member may end this protocol by giving notice. The other members may not.\nFourth. The obligations of the member in all other matters are unchanged."
+ te_union.3.t:0 "A Member Asks to Keep Its Money"
+ te_union.4.a:0 "We will keep it, then."
+ te_union.4.a.tt:0 "We gain the $amendment_common_currency_opt_out$ amendment on our monetary law. It lowers our $concept_influence$ by #R 5%#!, and we can no longer be pressed to adopt the common currency."
+ te_union.4.b:0 "We will ask again."
+ te_union.4.b.tt:0 "Our relations with the leader have fallen by #R 15#!, and support for the common currency by #v 10#! points. We cannot ask again for #b five years#!."
+ te_union.4.d_granted:0 "[SCOPE.sCountry('te_union_leader').GetName] has agreed to our terms. The bloc recognizes in writing that we keep our own money, and we will not be asked to give it up. We stay in the bloc on the same footing as before in trade and defense, but on questions of money the others will now settle matters without waiting for us."
+ te_union.4.d_refused:0 "[SCOPE.sCountry('te_union_leader').GetName] has refused to exempt us from the common currency. Its reply says that a union in which each member chooses its own obligations is not one. Nothing obliges us to adopt the currency, but we can still be pressed to, and our people have taken the refusal badly."
+ te_union.4.f_granted:0 "To the central bank, from the treasury. The next issue of our currency, held back until the talks were over, may now go ahead. The name, the units and the approved designs stay as they are. The staff lent to the committee on conversion can return to their departments. Please close the committee's file and send it to the archive."
+ te_union.4.f_refused:0 "\"They asked us in for our goods and our customers, and now they want the money out of our pockets as well. I have been paid in this money since my first week of work. If the government signs it away after this, it can explain itself to me at my own door.\"\n— from a letter to the treasury, one of several hundred received since the reply was published"
+ te_union.4.t:0 "The Answer on Our Currency"
 
 #
 # TE_WORLD_PRIZE_EVENTS

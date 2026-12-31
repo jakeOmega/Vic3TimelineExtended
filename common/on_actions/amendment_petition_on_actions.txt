@@ -32,6 +32,7 @@ on_yearly_pulse_country = {
 		te_amendment_petition_naturalization_by_residence
 		te_amendment_petition_citizenship_through_service
 		te_amendment_petition_citizenship_by_investment
+		te_amendment_petition_sanctions_act
 		te_amendment_petition_official_bilingualism
 		te_amendment_petition_national_champion_exemption
 		te_amendment_petition_cooperative_preference
@@ -60,6 +61,7 @@ on_yearly_pulse_country = {
 		te_amendment_petition_human_in_the_loop
 		te_amendment_petition_first_past_the_post
 		te_amendment_petition_worker_board_seats
+		te_amendment_petition_party_led_unions
 	}
 }
 
@@ -330,11 +332,30 @@ te_amendment_petition_citizenship_through_service = {
 	}
 }
 
+# So the Next Government Can't: sanctions kept up for years are a lasting
+# situation. 5%.
+te_amendment_petition_sanctions_act = {
+	random_events = {
+		950 = 0
+		50 = amendment_petition_events.34
+	}
+}
+
 # No Box for the Mill: foreign owners settled here are a lasting
 # situation. 2.5%.
 te_amendment_petition_citizenship_by_investment = {
 	random_events = {
 		975 = 0
 		25 = amendment_petition_events.32
+	}
+}
+
+# One Party, One Union: unions less content than the party that rules them come
+# and go over years. 10%, since few states are ruled by one party with unions of
+# their own, and an AI one has no other way in once both laws are passed.
+te_amendment_petition_party_led_unions = {
+	random_events = {
+		900 = 0
+		100 = amendment_petition_events.33
 	}
 }

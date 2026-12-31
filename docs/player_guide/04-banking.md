@@ -1146,17 +1146,31 @@ loses the tier or you stop leading, the tools your budget no longer covers are
 lifted one a month. A country under Excess Private Construction gets none of the
 extra pool contribution.
 
-Adopting needs Fiat Money or Digital Currency with a national bank, inflation
-within 3 points of the leader's and debt under half your credit limit. An
-adopter keeps its own banking cycle and inflation, but goods traded in one money
+Adopting needs Fiat Money or Digital Currency with a national bank, two years in
+the bloc, inflation within 3 points of the leader's and debt under half your
+credit limit. An adopter keeps its own banking cycle and inflation, but goods traded in one money
 sell at one price, so its inflation is pulled toward the leader's, harder the
 further apart they are. Leaving worsens your credit standing for ten years,
 costs investment pool, relations and bloc cohesion, and bars you for ten years.
 
 A leader can Press for Convergence at 50 influence per holdout, which waives the
 debt condition and puts The Question of the Common Currency to each holdout; one
-that refuses costs the bloc cohesion and gains Monetary Independence. Under the
-Monetary Union row a leader sees each member: adopted, holding out, or holding
+that refuses costs the bloc cohesion and gains Monetary Independence.
+
+Each member's people have a view of the common currency, from 0 to 100% support;
+the Monetary Union row's tooltip lists what moves it. Interest groups that like
+Free Trade and Multiculturalism, high inflation at home, years in the bloc and
+members already in raise it. A trusted central bank and high inflation in the
+leader's country lower it. You may adopt against your people, but below 50% it
+turns 2% of them radical for every 10 points missing. AI members weigh it too.
+
+Below 50% you can instead Seek an Opt-Out. If the leader agrees, your monetary
+law gains the Common Currency Opt-Out amendment: you can't be pressed to adopt,
+and you have 5% less influence. A refusal costs relations and support, and you
+can't ask again for five years. You can give the opt-out up at any time, and it
+ends if you leave the bloc.
+
+Under the Monetary Union row a leader sees each member: adopted, holding out, or holding
 out and set to refuse, with what backing it costs. The Backstops row lists each
 treaty partner the same way, received and extended, and a Creditors'
 Consortium's standing guarantee on a line of its own. Power blocs in general are

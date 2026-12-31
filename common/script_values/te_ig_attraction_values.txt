@@ -32,3 +32,37 @@ te_ig_attraction_boom_cap = 10
 # lower-strata loyalists the Petty Bourgeoisie's, each by 1 + this x the fraction: at most x1.25, the size of vanilla's
 # own loyalist and radical multipliers.
 te_ig_attraction_per_pop_weight = 0.25
+
+# ---- Education, minority status and clergy --------------------------------------------------------------------------
+# How educated a state or a country is, 0 to 1: with m the mean of its Letters and Science skills, (m - 1) over
+# (m - 1 + te_ig_attraction_edu_half). It starts at a skill of 1 (no large country has it before about 1900), is a half at
+# a skill of 4 and never full, so rich states go on differing from one another.
+te_ig_attraction_edu_half = 3
+te_ig_attraction_edu_share = {
+	value = var:te_dg_sk_letters
+	add = var:te_dg_sk_science
+	divide = 2
+	subtract = 1
+	min = 0
+	divide = {
+		value = var:te_dg_sk_letters
+		add = var:te_dg_sk_science
+		divide = 2
+		subtract = 1
+		min = 0
+		add = te_ig_attraction_edu_half
+	}
+}
+# Academics, bureaucrats, clergymen, clerks and engineers add this x their state's figure to the Intelligentsia.
+te_ig_attraction_educated_weight = 200
+# Lower-strata workers outside those professions add this x the country's figure x (1 - their state's) to the Petite
+# Bourgeoisie: at most a quarter of it where the two are alike.
+te_ig_attraction_left_behind_weight = 200
+# A pop short of 100 acceptance multiplies a group that approves of Minority Rights Protection by 1 + this x its literacy
+# x the shortfall (0 to 1), and the added part never passes the cap. Only once the country knows Human Rights.
+te_ig_attraction_minority_weight = 6
+te_ig_attraction_minority_cap = 3
+# The Devout gain this x the pop's literacy x the state's clergy figure (-0.5 to 2). Vanilla's literacy term is -15.
+te_ig_attraction_clergy_weight = 25
+# That figure counts in full where this share of the country's workforce is clergy outside manor houses, in part below it.
+te_ig_attraction_clergy_full = 0.002
