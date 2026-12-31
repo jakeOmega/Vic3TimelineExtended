@@ -281,6 +281,19 @@ war_support_from_journal_entries = {
 			desc = "WAR_SUPPORT_TE_MW_COLLAPSE"
 		}
 	}
+	# A country that far stronger armies have broken into gives up long before half of it is lost (test game, 2026-12-31: a won
+	# battle takes a state at most, so land alone was too slow a measure).
+	if = {
+		limit = {
+			has_variable = te_mw_odds_against
+			var:te_mw_odds_against > te_mw_odds_from
+			enemy_occupation > 0
+		}
+		add = {
+			value = te_mw_rout_support
+			desc = "WAR_SUPPORT_TE_MW_ROUT"
+		}
+	}
 	# General Mobilization weighs less on a people defending its home.
 	if = {
 		limit = {

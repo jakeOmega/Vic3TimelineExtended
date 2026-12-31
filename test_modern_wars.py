@@ -114,6 +114,8 @@ class WarSupportTests(unittest.TestCase):
             change += WAR["WAR_SUPPORT_CHANGE_DURATION_DRAIN_PER_MONTH"] * max(0, month - WAR["WAR_SUPPORT_CHANGE_DURATION_DRAIN_GRACE_MONTHS"])
             if ours:
                 change += (self.home(held, times) if home else 0) + self.collapse(held)
+                if held > 0:
+                    change += number(VALUES, "te_mw_rout_full") * self.odds(times)
                 if mobilized:
                     change += number(VALUES, "te_mob_support_home" if home else "te_mob_support_abroad")
             support = min(100, support + change)
@@ -141,10 +143,14 @@ class WarSupportTests(unittest.TestCase):
         self.assertLessEqual(fall, self.weeks(falling, -1, 0.5, ours=False))
 
     def test_overwhelming_odds_break_a_country_sooner(self):
-        """The first test game: 20 times the strength, every battle lost, 15% of the country held after seven months."""
+        """The pace of both test games: 20 times the strength, no land for ten weeks, then 1% of the country more each week. Peace
+        came after 33 weeks; now within ten of the first land lost, and against an equal the same losses take three times that."""
         def slowly(week):
-            return min(1, week / 200)
-        self.assertLess(self.weeks(slowly, -1, 0.5, start=100, times=20), self.weeks(slowly, -1, 0.5, start=100) - 8)
+            return max(0, week - 10) / 100
+        fall = self.weeks(slowly, -0.5, 0.5, start=100, times=20)
+        self.assertLessEqual(fall, 20)
+        self.assertGreater(self.weeks(slowly, -0.5, 0.5, start=100) - 10, 3 * (fall - 10))
+        self.assertEqual(self.weeks(slowly, -0.5, 0.5, start=100), self.weeks(slowly, -0.5, 0.5, start=100, times=3))
         self.assertEqual([self.odds(n) for n in (1, 3, 10, 50)], [0, 0, 1, 1])
 
     def test_a_breakthrough_takes_twice_the_ground_or_more(self):

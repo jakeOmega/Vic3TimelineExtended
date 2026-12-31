@@ -67,5 +67,11 @@ te_mw_collapse_support = {
 	}
 	multiply = te_mw_collapse_full
 }
+# A rout: overwhelming odds, and the enemy already on its land.
+te_mw_rout_full = -10
+te_mw_rout_support = {
+	value = te_mw_overwhelmed
+	multiply = te_mw_rout_full
+}
 te_mob_support_abroad = -0.75
 te_mob_support_home = -0.25

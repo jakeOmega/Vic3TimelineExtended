@@ -353,6 +353,7 @@ The mod adds weekly lines to the war support breakdown.
 | Shelters and civil defense | Enemy nuclear arsenal applies and you have Civil Defense, from a [nuclear taboo event](14-nuclear.md#nuclear-taboo-events) | +0.125 |
 | Defending our own soil | You know War Propaganda, an enemy who attacked you wants your incorporated land or your country, and less than half of it is occupied | +1.5, falling to 0 as half the country is lost, or as the enemies' armies grow from three to ten times as strong as your side's |
 | Most of the country is lost | You know War Propaganda and more than half your country is occupied | Up to −4 |
+| Invaded against overwhelming odds | You know War Propaganda, enemies hold some of your land, and their armies are more than three times as strong as your side's | Up to −10, at ten times as strong |
 | General Mobilization | You called one ([Modern wars](#modern-wars)) | −0.75, or −0.25 while you defend your own soil |
 | Our cities are bombed | An enemy's bombers damage your [cities](#strategic-air-war) | Up to −3 at first, easing to −1 over a year |
 | Resistance in the land we occupy | You occupy an enemy's land and its people [resist](#resistance-in-occupied-land) | Up to −0.5 |

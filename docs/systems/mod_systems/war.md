@@ -44,6 +44,7 @@ Vanilla 1.14 computes each country's weekly war support change in `common/script
 | Strategic air war | root's cities are bombed by `var:te_aw_by`, which fights in `scope:war`: "Our cities are bombed" ([air_war.md](air_war.md)) | national city damage (0 to 1) x −3 at first, fading to −1 over a year |
 | Modern wars | root knows War Propaganda, defends its own soil in `scope:war` (`te_mw_defends_home`) and less than half of it is occupied: "Defending our own soil" ([Modern Wars](#modern-wars)) | +1.5, falling to 0 as `enemy_occupation` reaches half |
 | Modern wars | root knows War Propaganda and more than half of it is occupied: "Most of the country is lost" | 0 at half, −4 when all of it is |
+| Modern wars | an enemy holds some of root's land and `te_mw_odds_against` is over 3: "Invaded against overwhelming odds" | 0 at three times root's side's army strength, −10 at ten times |
 | Modern wars | root has called a General Mobilization | −0.75, or −0.25 where it defends its own soil |
 | Nuclear | root lacks `nuclear_power`, an enemy in `scope:war` has it, and root has no armed guarantor (`nd_has_armed_guarantor_against`: an in-force `nuclear_guarantee` from a country believed armed, or an overlord's nuclear umbrella, removes the "Enemy nuclear arsenal" line — that is what extended deterrence is for). Strikes themselves already drain through devastation and the one-off in `nuclear_industrial_strike` | −0.25 |
 
@@ -109,9 +110,13 @@ Warfare) make a won battle take 25% more ground each (`unit_occupation_mult`).
 **Overwhelming odds.** Each month `te_mw_weigh_sides` compares the army power projection of a country's side in its wars with its
 enemies'. From three times the strength up to ten, home soil's war support fades to nothing for the weaker side, and a country with
 Precision-Guided Munitions on the stronger one gets `te_mw_breakthrough_modifier`, up to +200% occupation. Every enemy counts, so a
-country with one weak enemy and one strong gets nothing. Added after the first test game (2026-12-31): Argentina and Brazil, equal,
-were still fighting after eight months with nothing occupied, but the United States won every battle against Mexico, held 15% of it
-after seven months, and won only because a war goal it occupies enforces itself. **The odds are not seen in game yet.**
+country with one weak enemy and one strong gets nothing. Once the enemy holds any of its land, the weaker side is routed: up to −10
+war support a week (`te_mw_rout_support`).
+
+Two test games (1946 start, 2026-12-31) set these. Argentina and Brazil, equal, were still fighting after eight months in both, with
+nothing occupied. The United States, 59 times as strong as Mexico at the start, needed about eight months both times, with the first
+odds rules and without: a won battle takes one state's ground at most, and `enemy_occupation` weighs states by people and output, so
+seven of Mexico's fifteen states read as 0.19. Land is too slow a measure of a lost war, hence the rout. **The rout is not seen in game yet.**
 
 **Home soil.** `te_mw_defends_home` holds for a country with an incorporated state (or itself) as an enemy's war goal, in a war
 that neither it nor its side started. Whoever joins a defender without being a target gets nothing, and neither side of a

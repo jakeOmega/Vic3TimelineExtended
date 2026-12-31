@@ -41,6 +41,14 @@ Four weeks a step, because Mexico may fall in two months.
 - **Batteries:** none built. The call was behind Bombing Aircraft, which neither country had. Now it isn't, and the setup gives both
   countries that technology and five Air Base levels, since batteries are built only against an enemy whose bombers reach.
 
+## Second run (2026-12-31, on 80276286c, with the odds but no rout)
+
+- **Even:** still at war after eight months, nothing occupied, war support 80 and 100. Argentina built 2 Military Bases and Brazil 3, and
+  their ground air defense rose to 1.6 and 2.4. Brazil's treasury fell from £5.3M to £0.09M meanwhile: watch it.
+- **Lopsided:** `overwhelmed` 1.00 and `breakthrough` 2.00 from the first month, and home soil 0. Mexico still held out about eight months:
+  war support 100 in April, 92 in July, 42 on October 1, peace in October. The United States won 15 of 19 battles, eight of them for no ground.
+- A third run should show `te_mw_rout_support` ending the war with Mexico within about ten weeks of the first land lost.
+
 ## Read
 
 Search every `debug.log` generation for `TE_QA_MW`, `mw_home_soil` and `mob_amendment`.

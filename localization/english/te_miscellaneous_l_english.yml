@@ -1753,6 +1753,7 @@
  WAR_SUPPORT_TE_MW_COLLAPSE:0 "Most of the country is lost"
  WAR_SUPPORT_TE_MW_HOME_SOIL:0 "Defending our own soil"
  WAR_SUPPORT_TE_MW_MOBILIZATION:0 "General Mobilization"
+ WAR_SUPPORT_TE_MW_ROUT:0 "Invaded against overwhelming odds"
  WAR_SUPPORT_TE_NUCLEAR_SHADOW:0 "Enemy nuclear arsenal"
  WAR_SUPPORT_TE_PX_FOREIGN_INTERFERENCE:0 "Foreign interference"
  WAR_SUPPORT_TE_SPACE_BATTLES:0 "Battles in space"
