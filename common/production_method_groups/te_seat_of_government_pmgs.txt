@@ -1,0 +1,6 @@
+﻿pmg_te_seat_of_government = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_te_seat_of_government
+	}
+}

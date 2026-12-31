@@ -129,3 +129,12 @@ Slices 4 and 5 of the same spec. Built offline; none of it has been seen in game
 | Offer Mediation between two AI countries at war, then let them make peace within two years | Both war support breakdowns show "Foreign mediation" at −0.5. In the month after the peace, "A Peace We Brokered", +100 Soft Power, and neither country keeps `ch_mediated_with` | Read `ch_soft_power_monthly`'s mediation block: `has_war_with = PREV.var:ch_mediation_foe` is the untried read |
 | Institute as Cover, then get an operation there caught | The institute closes, both sides get a notice, and Soft Power falls by at most 200 | `covert_warfare.1`'s `after` |
 | Watch the host's notice when cover begins | It speaks of staff at the institute, never of covert operations | Reword `ch_institute_cover_action_action_notification_desc` |
+
+## Art as the price of the programmes (2026-12-31)
+
+1. **The purchase follows the programmes.** With two funding steps, the capital's Seat of Government buys twice the
+   tooltip's Art per Step (read the building's goods, not its modifier), and nothing a month after the last programme ends.
+2. **One building, in the capital.** After a capital move, a civil war and an annexation: one Seat of Government a
+   country within a month, none left elsewhere. A new one buys nothing until a programme runs.
+3. **The AI's programmes.** In an unattended run past Mass Media: AI countries still fund them, and none pays over 2% of
+   GDP a year for art.
