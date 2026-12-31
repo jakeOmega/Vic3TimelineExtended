@@ -1,0 +1,22 @@
+﻿# Country scope: the members' trade deals it gets something from. A great power pays double for a treaty, a major power half as much again
+te_ls_comecon_deals_now = {
+	value = 0
+	save_temporary_scope_as = te_ls_comecon_getter
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = te_favored_nation
+				target_country = scope:te_ls_comecon_getter
+			}
+			add = 1
+		}
+	}
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		multiply = 2
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:major_power }
+		multiply = 1.5
+	}
+}

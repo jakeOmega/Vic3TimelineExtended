@@ -36,6 +36,7 @@ WEIGHED = {
     "te_late_start.19": {"a": ["add_treasury"]},
     "te_ls_canada.1": {"a": ["te_ls_canada_quebec_doubts"], "b": ["ig_armed_forces", "change_relations"], "c": ["ig_intelligentsia"]},
     "te_ls_canada.3": {"b": ["ig_petty_bourgeoisie"]},
+    "te_ls_comecon.1": {"b": ["change_relations"]},
     "te_china_1946.12": {"a": ["ig_armed_forces"]},
     "te_meaf46.13": {"a": ["ig_armed_forces"]},
     "te_meaf46.30": {"c": ["te_meaf46_hand_on_cairo"]},

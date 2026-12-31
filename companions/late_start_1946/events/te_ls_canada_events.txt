@@ -251,7 +251,7 @@ te_ls_canada.6 = {
 
 	immediate = {
 		if = {
-			limit = { te_ls_canada_can_sell_south = yes }
+			limit = { te_ls_can_sell_across = { WITH = USA } }
 			set_variable = {
 				name = te_ls_canada_oil_sold
 				value = {

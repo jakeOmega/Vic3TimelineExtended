@@ -13934,6 +13934,7 @@
  te_io_nm_905:0 "BRICS"
  te_io_nm_906:0 "Gulf Cooperation Council"
  te_io_nm_907:0 "Alliance of Sahel States"
+ te_io_nm_908:0 "Comecon"
  te_io_now_10_tt:0 "[ScriptContainer.GetCustom('te_io_now_10_tt_t')]"
  te_io_now_11_tt:0 "[ScriptContainer.GetCustom('te_io_now_11_tt_t')]"
  te_io_now_12_tt:0 "[ScriptContainer.GetCustom('te_io_now_12_tt_t')]"

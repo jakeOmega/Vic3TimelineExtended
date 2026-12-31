@@ -774,6 +774,7 @@ are few and your towns still damaged.
 | March 1948 | The Marshal in Belgrade | Whether to discipline Tito |
 | July 1948 | The Road to Berlin | Whether to close the roads |
 | Summer 1948 | One Korea, or The Other Half | One neutral Korea if the Americans offer it, or a state in the north |
+| January 1949 | One Vote for Each | Whether to found Comecon with your Communist friends |
 | May 1949 | An Offer About Germany | One neutral Germany, if the Americans offer it |
 | Month after your first device | First Lightning | Hide the bomb, announce it, or offer controls |
 | Springs of 1950 to 1953 | Leave to Attack | Whether North Korea may attack |
@@ -802,6 +803,16 @@ The quarrel with Tito needs both men in power and Yugoslavia in your bloc. If he
 cut off his trade, you also renounce your pact with Yugoslavia, and the two of you have a truce of
 six years. If you spare him instead, your bloc loses 15 cohesion. Giving way to the strikers in
 East Germany costs it 10.
+
+Comecon is an international organization for trade, and its members trade better with every country. The
+bonus follows the members' share of the world's economy, about 9% more trade advantage and trade capacity
+at first. A seat costs 25 influence. You and each independent member also
+grant each other Trade Privileges for ten years, at no cost in influence. Albania may join from
+February 1949 and East Germany from September 1950. Without it you name your own prices: 5%
+more trade advantage for three years, and 10 relations lost with each friend.
+
+A North Korea that you make independent leaves your market. It then sells you its spare ore, coal,
+timber, fish and other raw goods by treaty, for ten years.
 
 Your zone in Austria is worth keeping for a while. As long as your troops are there you have
 3% more output from your oil wells, 5 points of cohesion in your bloc and 0.1% of Austria's yearly GDP each month, and
@@ -981,6 +992,7 @@ Czechoslovakia and Hungary also decide the fate of the Germans who still live th
 | Czechoslovakia | February 1948 | Twelve Resignations | Let the Communists take over, turn them out, or bargain |
 | Yugoslavia | Spring 1948 | The First Letter | Defy Stalin, submit, or play for time |
 | Yugoslavia | Autumn 1948 | An Offer Without Conditions | Whether to take American wheat |
+| Bulgaria, Czechoslovakia, Hungary, Poland, Romania; later Albania and East Germany | January 1949 or later | An Invitation to Join | Whether to take a seat in Comecon, if Moscow founds it |
 | Yugoslavia | January 1953 | The Roads to Athens and Ankara | A treaty of friendship with Greece and Turkey, weapons without one, or neither |
 | Turkey, Greece | February 1953 | A Communist at the Table, Old Neighbors | Whether to sign it |
 | Yugoslavia, then Greece and Turkey | Summer 1954 | From Friends to Allies, The Treaty of Bled | Whether to turn it into a defensive pact |
