@@ -48,7 +48,7 @@ class Building(unittest.TestCase):
 
     def test_the_pulse_never_refreshes_what_it_has_just_placed(self):
         pulse = block(read(EFFECTS), "te_seat_monthly")
-        for refresh in ("te_seat_refresh = yes", "te_seat_nuclear_refresh = yes"):
+        for refresh in ("te_seat_refresh = yes", "te_seat_nuclear_refresh = yes", "te_seat_program_refresh = yes"):
             self.assertEqual(pulse.count(refresh), 1)
             self.assertGreater(pulse.index(refresh), pulse.index("} else = {"))
         self.assertLess(pulse.index("create_building"), pulse.index("} else = {"))
@@ -76,8 +76,32 @@ class NuclearPurchase(unittest.TestCase):
 
     def test_a_new_building_starts_with_no_purchase(self):
         built = block(read("common/on_actions/te_seat_on_actions.txt"), "te_seat_on_building_built")
-        for name in ("te_seat_art_purchase", "te_seat_nuclear_purchase"):
+        for name in ("te_seat_art_purchase", "te_seat_nuclear_purchase", "te_seat_program_purchase"):
             self.assertIn(f"add_modifier = {{ name = {name} multiplier = -1 }}", built)
+
+
+class ProgramPurchase(unittest.TestCase):
+    """A nuclear program's goods, and what their scarcity costs it."""
+    VALUES = "common/script_values/extra_script_values.txt"
+
+    def test_a_set_is_what_the_method_and_the_button_say(self):
+        method = block(read("common/production_methods/te_seat_of_government_pms.txt"), "pm_te_seat_of_government")
+        values = read(self.VALUES)
+        for good, units in (("steel", 4), ("engines", 5), ("tools", 5), ("electricity", 10)):
+            self.assertIn(f"goods_input_{good}_add = {units} ", method)
+            self.assertIn(f"nuclear_program_step_{good} = {{ value = nuclear_program_goods_per_step multiply = {units} }}", values)
+
+    def test_the_steel_line_loses_its_one_unit_once(self):
+        modifiers = read("common/static_modifiers/extra_modifiers.txt")
+        self.assertNotIn("steel", block(modifiers, "te_seat_program_purchase"))
+        self.assertIn("goods_input_steel_mult = 1 ", block(modifiers, "te_seat_program_steel_purchase"))
+        self.assertNotIn("subtract", block(read("common/script_values/te_seat_of_government_values.txt"),
+                                           "te_seat_program_steel_mult"))
+
+    def test_scarcity_slows_the_step_and_every_shown_rate(self):
+        self.assertEqual(read(self.VALUES).count("multiply = nuclear_program_goods_factor"), 3)
+        step = block(read("common/scripted_effects/nuclear_weapon_effects.txt"), "nuclear_program_weekly_progress")
+        self.assertIn("multiply = nuclear_program_goods_factor", step)
 
 
 class Purchase(unittest.TestCase):

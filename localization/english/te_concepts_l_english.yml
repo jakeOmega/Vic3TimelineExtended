@@ -4552,6 +4552,8 @@
  te_seabed_tender_inquiry_desc:0 "The mine's support fleet is in port while an inquiry looks into the loss of one of its vessels."
  te_seat_art_purchase_desc:0 "What the state's cultural programs buy, set by how many of them run."
  te_seat_nuclear_purchase_desc:0 "What the upkeep of our nuclear weapons buys, set by the arsenal and its posture."
+ te_seat_program_purchase_desc:0 "What our nuclear weapons program buys, set by its funding steps."
+ te_seat_program_steel_purchase_desc:0 "What our nuclear weapons program buys, set by its funding steps."
  te_security_cooperation:0 "Security Cooperation"
  te_security_cooperation_article_short_desc:0 "Both countries will warn each other of extremists"
  te_security_cooperation_desc:0 "A mutual agreement between the police forces of two countries to pass on what they learn about extremists who work across borders."
