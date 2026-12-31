@@ -84,8 +84,9 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
 
 ### Blocs, organizations and treaties
 
-- **The European Union** is a power bloc of 27 members led by Germany, its largest economy. Its treaties hold it together for twenty
-  years. The euro members adopt the shared currency in February 2026.
+- **The European Union** is a power bloc of 27 members led by Germany, its largest economy. It is a
+  [Diplomatic Framework](../../../docs/player_guide/09-diplomacy.md) with a shared market, and takes no new members before 2028. Its treaties
+  hold it together for twenty years. The euro members adopt the shared currency in February 2026.
 - **NATO, the CSTO, ASEAN and the African Union** are [international organizations](../../../docs/player_guide/09-diplomacy.md#international-organizations),
   so a country can sit in one and in a power bloc too. The AI's founding members stay until 2036. You may leave at any time.
   In all but the African Union, one vote against stops an admission or a big decision. Ukraine, Georgia and Bosnia and Herzegovina are welcome in NATO

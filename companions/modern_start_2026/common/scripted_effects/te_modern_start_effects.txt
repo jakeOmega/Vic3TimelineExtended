@@ -140,6 +140,11 @@ te_modern_start_log_census = {
 			limit = { is_in_power_bloc = yes }
 			debug_log = "TE_MODERN_START eu [TimeKeeper.GetCurrentDate.GetString] | leader_prestige=[THIS.ScriptValue('te_modern_start_eu_leader_prestige')|0] cohesion=[THIS.ScriptValue('te_modern_start_eu_cohesion')|1] heading_for=[THIS.ScriptValue('te_modern_start_eu_target')|1] members=[THIS.ScriptValue('te_modern_start_eu_members')|0] shortages=[THIS.ScriptValue('te_modern_start_eu_shortages')|0] least_dependent=[THIS.ScriptValue('te_modern_start_eu_least_dependent')|2] worst_relations=[THIS.ScriptValue('te_modern_start_eu_worst_relations')|0]"
 		}
+		if = {
+			limit = { power_bloc ?= { has_identity = identity:identity_diplomatic } }
+			# own_cohesion is what it would head for without te_modern_start_eu_treaties
+			debug_log = "TE_MODERN_START eu_terms [TimeKeeper.GetCurrentDate.GetString] | own_cohesion=[THIS.ScriptValue('te_modern_start_eu_own_cohesion')|1] years=[THIS.ScriptValue('te_df_coh_years')|1] currency=[THIS.ScriptValue('te_df_coh_currency')|1] legitimacy=[THIS.ScriptValue('te_df_coh_legitimacy')|1] threat=[THIS.ScriptValue('te_df_coh_threat')|1] size=[THIS.ScriptValue('te_df_coh_size')|1] relations=[THIS.ScriptValue('te_modern_start_eu_coh_relations')|1] infamy=[THIS.ScriptValue('te_modern_start_eu_coh_infamy')|1] principles=[THIS.ScriptValue('te_modern_start_eu_coh_principles')|1] per_member=[THIS.ScriptValue('te_modern_start_eu_coh_per_member')|1]"
+		}
 	}
 	every_country = {
 		limit = { total_population > 0 }

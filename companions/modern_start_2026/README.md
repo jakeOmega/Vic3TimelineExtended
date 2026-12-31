@@ -53,9 +53,10 @@ What is in it:
 - **Rebellions:** nine that were being fought that day, among them Myanmar's, al-Shabaab's and JNIM's. Needs the main mod's
   Rebellions on ([docs/rebellions_method.md](docs/rebellions_method.md)).
 - **Nuclear weapons:** the nine arsenals as SIPRI counts them, one warhead for about 30 real ones, with missile fields and submarines
-  (`common/scripted_effects/te_modern_start_forces.txt`). The AI keeps them, adds at most half and never strikes first before 2036, and no other AI
+  (`common/scripted_effects/te_modern_start_forces.txt`). The AI keeps them, adds at most half and seldom strikes first, by the main mod's rule, and no other AI
   country builds a bomb before then (`common/script_values/zz_te_modern_start_forces_values.txt`).
-- **EU and NATO:** a trade league of 27 led by Germany, held together for 20 years by leverage and the European Treaties modifier,
+- **EU and NATO:** a union by treaty of 27 (the main mod's Diplomatic Framework) led by Germany, with a shared market and no new members before 2028.
+  Leverage and the European Treaties modifier still hold it for 20 years, until a test game shows it can do without,
   whose euro members adopt the shared currency in February, and a
   defense treaty between the United States and each NATO ally, Japan, South Korea, Australia and the Philippines.
 - **Wars:** Russia and Ukraine, and Sudan's two governments, are at war as the campaign opens.

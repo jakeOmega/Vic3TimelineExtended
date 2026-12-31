@@ -172,6 +172,31 @@ class EuropeanUnionTest(unittest.TestCase):
         history = (MOD / "common/history/power_blocs/te_modern_start_power_blocs.txt").read_text(encoding="utf-8-sig")
         self.assertIn("name = te_modern_start_eu_treaties", history)
 
+    def test_it_is_a_union_by_treaty_with_a_shared_market(self):
+        """The Diplomatic Framework shares no market by itself. Without the expansion it doesn't exist, and a trade league does."""
+        history = (MOD / "common/history/power_blocs/te_modern_start_power_blocs.txt").read_text(encoding="utf-8-sig")
+        union, league = history.split("\t\telse = {")
+        self.assertIn("identity = identity_diplomatic\n", union)
+        self.assertIn("add_principle = principle_market_unification_2 ", union)
+        self.assertIn("te_df_close_union = { UNTIL = 2028 }", union)
+        self.assertIn("identity = identity_trade_league\n", league)
+        members = [re.findall(r"\bmember = c:(\w+)", text) for text in (union, league)]
+        self.assertEqual(26, len(set(members[0])))
+        self.assertEqual(*members)
+        self.assertEqual(set(members[0]), set(re.findall(r"add_leverage = \{ target = c:(\w+)", history)))
+
+    def test_its_own_cohesion_is_logged_term_by_term(self):
+        """The stand-in is worth what the log takes off, and every term of the main mod's is there."""
+        values = script("script_values/zz_te_modern_start_systems.txt")
+        modifiers = script("static_modifiers/te_modern_start_modifiers.txt")
+        bonus = re.search(r"te_modern_start_eu_treaties = \{[^}]*power_bloc_cohesion_add = (\d+)", modifiers)[1]
+        self.assertIn(f"subtract = {bonus}\n", values)
+        identity = (REPO / "common/power_bloc_identities/extra_power_bloc_identities.txt").read_text(encoding="utf-8-sig")
+        theirs = identity.split("identity_diplomatic = {")[1].split("\n\tcohesion = {")[1].split("\n\t}")[0]
+        own = values.split("te_modern_start_eu_own_cohesion = {")[1].split("\n}")[0]
+        self.assertEqual(set(re.findall(r"te_df_coh_\w+", theirs)), set(re.findall(r"te_df_coh_\w+", own)))
+        self.assertEqual(8, theirs.count("desc = "), "a new term: add it to te_modern_start_eu_own_cohesion")
+
 
 class MoneyTest(EconomyTest):
     def test_tables_and_files_have_no_problems(self):

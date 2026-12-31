@@ -9,7 +9,7 @@ months of war, and Israel and the Palestinians at +23.
 - **The figures are judgments from memory**, not measurements: 80 friendly, 50 amicable, 20 cordial, and the same below zero.
   A note says what lies behind a figure that would otherwise surprise. -100 is a war between the two.
 - **EU members** the table doesn't name have 40 with each other, and Hungary 10. Germany's own are in
-  `te_modern_start_relations.txt`, because the EU's cohesion follows its leader's worst relations with a member.
+  `te_modern_start_relations.txt`, because the EU loses cohesion when its leader is on bad terms with a member.
 - **NATO members** neither covers have 30 with each other. In the twentieth test game Canada, Turkey, Iceland and others stood at 0 with
   most of their allies, and were the likeliest to refuse them.
 - **A pair left out** starts at 0, as before.

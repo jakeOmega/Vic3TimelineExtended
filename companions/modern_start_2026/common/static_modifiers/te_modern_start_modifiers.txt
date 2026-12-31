@@ -1,15 +1,16 @@
 ﻿# Modifiers of the 2026 start.
 
-# On the EU for 20 years (common/history/power_blocs). A trade league heads for a cohesion of 15, plus half its leader's share of
-# the world's output and 3 for each good it leads in, less five for each good its market runs short of, and less up to 35 when
-# some member hardly depends on the leader's economy, as none of the EU's does. What it loses for each member the euro gives
-# back. Through 2026 those came to between -22 and -1 (fourth test game), so with 70 the EU heads for about 48 to 69
+# On the EU for 20 years (common/history/power_blocs). A stand-in, sized for the trade league it was: that one headed for between
+# -22 and -1 by itself through 2026 (fourth test game). As a union by treaty it has a cohesion of its own, own_cohesion in the lines
+# "TE_MODERN_START eu", and with this on top it heads for the most there is, 100. Once a test game shows own_cohesion staying above
+# 40, below which the AI starts to throw members out, take this away. Without the expansion the EU is still a trade league and needs it
 te_modern_start_eu_treaties = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	power_bloc_cohesion_add = 70
 }
 
-# On Germany for the same 20 years. A bloc ends when its leader is less than a major power. In the fourth test game Germany fell to
+# On Germany for the same 20 years. A stand-in too: a trade league ends when its leader is less
+# than a major power, and a union by treaty stands on its members' combined prestige. In the fourth test game Germany fell to
 # a minor power on December 29, 2026, with a prestige of 2,977 where it needed 3,040 (2.5 times the average, less a tenth), and the EU
 # ended that day. A great power needs 6,755
 te_modern_start_eu_leader = {

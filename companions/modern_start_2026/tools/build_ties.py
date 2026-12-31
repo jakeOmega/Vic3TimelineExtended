@@ -41,7 +41,8 @@ ORGANIZATIONS = MOD / "data" / "systems" / "organizations.csv"
 
 def eu_juniors() -> list[str]:
     bloc = (HISTORY / "power_blocs" / "te_modern_start_power_blocs.txt").read_text(encoding="utf-8-sig")
-    return re.findall(r"\bmember = c:(\w+)", bloc)
+    # The file lists them twice: with the expansion that has the Diplomatic Framework, and without it
+    return list(dict.fromkeys(re.findall(r"\bmember = c:(\w+)", bloc)))
 
 
 def allies() -> list[str]:
