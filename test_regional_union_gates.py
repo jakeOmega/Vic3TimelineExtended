@@ -50,6 +50,8 @@ class RegionalUnionGates(unittest.TestCase):
                 self.assertNotIn("te_union_ai", possible, "players aren't held to it")
                 self.assertIn(f"te_is_major_union_power = {{ REGION = {region} }}", body)
                 play = block(self.plays, re.search(r"unification_play = (\w+)", body)[1])
+                self.assertRegex(play, r"\n\t\t" + re.escape(f"te_union_bloc_aligned = {{ REGION = {region} }}"),
+                                 "a play asks everyone for long partners")
                 self.assertRegex(play, r"limit = \{ is_ai = yes \}\s+" + re.escape(outranked) + r"\s+" + re.escape(partners))
 
     def test_no_other_formation_uses_the_union_conditions(self):
@@ -62,6 +64,20 @@ class RegionalUnionGates(unittest.TestCase):
         self.assertIn("country_rank >= rank_value:minor_power", constituent)
         for name in ("te_union_bloc_aligned", "te_union_no_internal_rivalry"):
             self.assertIn("te_is_union_constituent", block(self.triggers, name))
+
+    def test_a_treaty_makes_no_long_partner(self):
+        """NATO's treaties let the owner's United States of 2026 found the Atlantic Union and annex eight allies (2026-12-31)."""
+        aligned = block(self.triggers, "te_union_bloc_aligned")
+        self.assertIn("te_union_long_partner = yes", aligned)
+        self.assertIn("count = all", aligned)
+        self.assertNotIn("is_aligned_with_root", aligned)
+        partner = block(self.triggers, "te_union_long_partner")
+        self.assertEqual(re.findall(r"^\t\t(\w+) = ", partner, re.M), ["is_subject_of", "AND", "te_io_unites_long_with"])
+        self.assertEqual(partner.count("tenure_in_current_power_bloc_years >= 10"), 2, "the partner and the founder")
+        organization = block(read("common/scripted_triggers/te_io_triggers.txt"), "te_io_unites_long_with")
+        for purpose in ("trd", "con"):
+            self.assertRegex(organization, rf"var:te_io_o_{purpose} \?= \{{\s+var:te_io_u_11 \?= 3\s+te_io_age >= 10\s+"
+                                           r"is_target_in_variable_list = \{ name = te_io_m target = \$TARGET\$ \}")
 
     def test_the_ai_waits_for_a_bloc_that_has_lasted(self):
         """The United States and France merged five months after founding NATO in a 1946 start (2026-12-24)."""
