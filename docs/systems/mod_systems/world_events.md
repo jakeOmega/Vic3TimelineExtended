@@ -43,6 +43,8 @@ the window, `te_wr_` a record, `te_wy_` a year of the calendar. Every variable i
   or humanitarian winner while we are at war. Accepting also costs 10 legitimacy for four years. Refusing keeps the
   legitimacy and forgoes the rest, upsets the Intelligentsia and takes 20 off our appeal to them. Any other win offers
   no refusal, since there would be no reason for one.
+- **Living people** a start places carry `te_wp_plain`: they win like anyone, but never awkwardly, and the event's flavor
+  isn't in their voice.
 - **Who is told** is decided in one place, the end of `te_wp_give`: the winner's player gets an event, every other
   player a feed message. The setting the owner may want goes there.
 

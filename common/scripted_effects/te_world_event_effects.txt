@@ -11,6 +11,8 @@
 # On a candidate (a luminary, or a ruler for Peace): te_wp_yrs, te_wp_str,
 # te_wp_hom, te_wp_lob (the terms), te_wp_sum, te_wp_pct (on the short list
 # only), te_wp_done (has won, or was refused leave to accept: not asked again),
+# te_wp_plain (a living person placed by a start: never awkward, and the text
+# doesn't speak for them),
 # te_wp_won (accepted: the bonus doubles), te_wp_no (the country that refused).
 # On a country: te_wp_best (its best candidate), te_wp_lobbied, te_wp_pc and
 # te_wp_pc_why (points for peace, and the last deed), te_wp_rows (a player's

@@ -44,15 +44,21 @@ class ModernStartLuminaries(unittest.TestCase):
         made = re.findall(r"te_lum_real = \{[^}]*\}\s*(\w+) = yes", self.table)
         self.assertEqual(made, ["te_modern_start_luminary_left_alone"] * len(self.people))
 
-    def test_no_public_stand_prize_or_departure_uses_them(self):
+    def test_no_public_stand_quarrel_or_departure_uses_them(self):
         alone = self.placing.split("te_modern_start_luminary_left_alone = {")[1].split("\n}")[0]
         self.assertIn("name = te_lum_st_n value = te_lum_stand_most", alone)
-        self.assertIn("name = te_wp_done value = yes", alone)
-        # The three lines of the main mod this rests on
+        self.assertIn("name = te_wp_plain value = yes", alone)
+        self.assertNotIn("te_wp_done", alone)
+        laureate = self.placing.split("te_modern_start_laureate = {")[1].split("\n}")[0]
+        self.assertIn("name = te_wp_done value = yes", laureate)
+        # The lines of the main mod this rests on
         stand = (REPO / "common/scripted_triggers/te_lum_triggers.txt").read_text(encoding="utf-8-sig")
         self.assertIn("var:te_lum_st_n < te_lum_stand_most", stand)
         prize = (REPO / "common/scripted_triggers/te_world_event_triggers.txt").read_text(encoding="utf-8-sig")
         self.assertIn("NOT = { has_variable = te_wp_done }", prize)
+        self.assertRegex(prize, r"te_wp_awkward = \{\s*NOT = \{ has_variable = te_wp_plain \}")
+        told = (REPO / "events/te_world_prize_events.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(told, r"2\.f_plain\s*trigger = \{ scope:te_wp_w \?= \{ has_variable = te_wp_plain \} \}")
         moves = (REPO / "common/scripted_effects/te_lum_effects.txt").read_text(encoding="utf-8-sig")
         self.assertIn("var:te_lum_here > te_lum_new_since", moves)
 

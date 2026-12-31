@@ -20,9 +20,10 @@ writes its lists from `data/world_events.csv` and `data/luminaries.csv`.
   winner isn't among the luminaries. The mod has one prize for science, so one year can have several.
 - **Nobody wins twice.** Laureates are passed over, and so are three who govern: Abiy Ahmed (Peace 2019), Muhammad Yunus (2006) and
   José Ramos-Horta (1996).
-- **The first awards for Science and the Arts find nobody.** No luminary of this start is ever asked
-  ([leaders_method.md](leaders_method.md)), and one born in play needs five years of work. So December 2026 and December 2028 pass
-  without a winner, unless that rule changes. Peace, in December 2030, goes to a ruler by what the country did in play.
+- **The others can win.** The first awards are Science in December 2026 and the Arts in December 2028, both by the main mod's
+  points. A living person wins and nothing more: `te_wp_plain` keeps them out of the event in which a winner speaks against the
+  government and may be refused leave, and the event they do get has a text without a word or deed of theirs. Peace, in December
+  2030, goes to a ruler by what the country did in play.
 - **Prestige.** The countries of the winners of 2025 in the list have the main mod's 5% for the 47 months left of it, and Sweden its
   2% for the seat.
 

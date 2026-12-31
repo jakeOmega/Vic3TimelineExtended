@@ -1,7 +1,7 @@
 ﻿# The scientists, artists, stars and astronauts of January 1, 2026: how the list of te_modern_start_luminaries_table.txt
 # (written by tools/build_luminaries.py) is laid down. Called from common/on_actions/zz_te_modern_start_luminaries_on_actions.txt,
 # and only while the main mod's Luminaries rule is on. They are living people, so they count for their country and do nothing
-# of their own: no public stand, no prize ceremony, no leaving for another country.
+# of their own: no public stand, no leaving for another country. They can win the Nobel Prize, and nothing is said in their voice.
 
 # No scope. te_lum_started keeps the main mod from drawing its own people in the first month
 te_modern_start_place_luminaries = {
@@ -10,18 +10,21 @@ te_modern_start_place_luminaries = {
 	te_modern_start_luminaries = yes
 }
 
-# After a te_lum_real: they take no public stand (te_lum_would_stand), and the World Prize never asks them
+# After a te_lum_real: they take no public stand (te_lum_would_stand), and winning the prize is all they do in it:
+# te_wp_plain keeps them out of te_world_prize_events.3, where a winner speaks against the government, and of the flavor in
+# the winner's own voice
 te_modern_start_luminary_left_alone = {
 	scope:te_lum_new ?= {
 		set_variable = { name = te_lum_st_n value = te_lum_stand_most }
-		set_variable = { name = te_wp_done value = yes }
+		set_variable = { name = te_wp_plain value = yes }
 		set_variable = { name = te_modern_start_real value = yes }
 	}
 }
 
-# After a te_lum_real: they hold a Nobel Prize already
+# After a te_lum_real: they hold a Nobel Prize already, so it passes over them
 te_modern_start_laureate = {
 	scope:te_lum_new ?= {
+		set_variable = { name = te_wp_done value = yes }
 		set_variable = { name = te_wp_won value = yes }
 	}
 }
