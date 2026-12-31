@@ -469,8 +469,8 @@ te_aw_turn_roles = {
 # cut shows in the figure. Where it reads all of it, script can't tell a shortage
 # too mild to cut anything from a cut it can't see, so that line gives no verdict:
 # the panel's own penalty, logged just before, does (docs/testing/
-# air-war-playtest.md). It read BROKEN on 2026-12-31 for a base 3% over its staffed
-# levels; it left out throughput then, which could explain that.
+# air-war-playtest.md). It read BROKEN on 2026-12-31 for a base with a penalty of 0
+# and 3% over its staffed levels, before it counted throughput.
 # Scope: country.
 te_aw_shortage_probe = {
 	if = {
