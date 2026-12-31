@@ -654,6 +654,13 @@ you built in 1850 keeps upgrading:
 | Food industries | Enzymatic Processing and Precision Fermentation, with Industrial Fermentation, Engineered Yeast and Molecular Spirits in their distilleries |
 | Steel mills | Basic Oxygen Steelmaking and Hydrogen Direct Reduction, with Continuous Casting and Computerized Process Control in their automation |
 
+From era six, twelve industries, among them food, cars, electronics, software,
+tools and steel, have a Business Services group. A contract buys Services from the
+state's Urban Centers and makes a little more of the building's main good. It pays
+while Services cost less than about one and a half times their base price, so use it
+where Urban Centers are short of customers and stay on In-House Services where
+Services are dear.
+
 Many automation groups end in AI-managed methods such as AI Managed Fab. A few
 polluting buildings get pollution-control groups ([Pollution-control
 methods](15-climate.md#pollution-control-methods)), and many buildings get a hidden
