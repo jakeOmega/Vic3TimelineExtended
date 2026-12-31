@@ -87,7 +87,36 @@ te_df_leader_pulse = {
 		limit = { has_variable = te_df_low }
 		remove_variable = te_df_low
 	}
+	te_df_drop_schemes = yes
 	te_df_check_tenure = yes
+}
+
+# SCOPE: country, the leader, inside te_df_leader_pulse (te_threat_members). Countries bound by treaty don't plot against
+# one another without a cause. Such a plan turns an AI member hostile, and a hostile member leaves: in the 2026 test games
+# Austria left the European Union in January over designs on Germany. A plan with a cause (te_df_on_fair_terms) stands.
+te_df_drop_schemes = {
+	every_in_list = {
+		list = te_threat_members
+		limit = {
+			is_player = no
+			is_subject = no
+		}
+		save_scope_as = te_df_schemer
+		every_in_list = {
+			list = te_threat_members
+			limit = {
+				save_temporary_scope_as = te_df_fellow
+				is_subject = no
+				scope:te_df_schemer = { te_df_schemes_against_fellow = yes }
+			}
+			save_scope_as = te_df_coveted
+			debug_log = "TE_DIPLOMATIC_FRAMEWORK plan dropped against=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+			scope:te_df_schemer = {
+				debug_log = "TE_DIPLOMATIC_FRAMEWORK plan dropped by=[THIS.GetCountry.GetNameNoFormatting]"
+				set_secret_goal = { country = scope:te_df_coveted secret_goal = befriend }
+			}
+		}
+	}
 }
 
 # SCOPE: country, the leader. Once a game: does tenure_in_current_power_bloc_years read as a value?
