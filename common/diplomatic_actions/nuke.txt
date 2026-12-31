@@ -125,7 +125,9 @@
 	ai = {
 		# Whether the AI uses the bomb at all is nd_ai_nuclear_use_justified in
 		# will_propose (doctrine, survival, retaliation, perceived retaliation,
-		# a reserve, a six-month pause); this only sets how often it asks.
+		# a reserve, a six-month pause) and, for a first use, the government's
+		# rare decision (nd_ai_first_use_monthly, which gives the order itself a
+		# month later if this never comes up); this only sets how soon it asks.
 		# docs/systems/nuclear_crisis_design.md §0.2 and §9.
 		evaluation_chance = {
 			value = 0.1 # base 10% chance to evaluate

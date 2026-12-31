@@ -476,43 +476,30 @@ class TestCustodyAndRevolutions(unittest.TestCase):
 
 
 class TestSubmarineUpkeep(unittest.TestCase):
-    """The submarine leg is the dearest to keep: 6 × the size factor a week
-    (spec §4.3, owner call 11; plan D9)."""
+    """The submarine leg is the dearest to keep: its crews and boats, and a part
+    for each warhead (spec §4.3, owner call 11; plan D9)."""
 
     def setUp(self):
         self.values = strip_comments(read(DETERRENCE_VALUES))
 
     def test_the_part(self):
-        body = squash(block(self.values, "nd_upkeep_units_submarines"))
         self.assertEqual("value = 0 if = { limit = { nd_fields_missile_submarines = yes } "
-                         "add = nd_upkeep_units_submarines_fielded }", body)
-        self.assertEqual(squash(block(self.values, "nd_upkeep_units_submarines_fielded")),
-                         "value = nd_upkeep_size_factor multiply = 6")
-        self.assertIn("add = nd_upkeep_units_submarines", squash(block(self.values, "nd_upkeep_units_fixed")))
-
-    def test_the_cap(self):
-        self.assertEqual(constant(self.values, "nd_upkeep_units_cap"), 66)
-        names = ["nd_upkeep_units", "nd_upkeep_weekly_at_ceiling_lowered", "nd_upkeep_weekly_at_ceiling_raised"]
-        names += [f"nd_upkeep_weekly_at_readiness_{r}" for r in range(4)]
-        for name in names:
-            body = squash(block(self.values, name))
-            self.assertIn("max = nd_upkeep_units_cap", body, name)
-            self.assertNotIn("max = 40", body, name)
-
-    def test_the_unit_table(self):
-        header = read(DETERRENCE_VALUES)
-        self.assertRegex(header, r"#\s+missile submarines\s+6 × size factor")
-        self.assertRegex(header, r"#\s+cap\s+66 units")
+                         "add = nd_display_upkeep_submarines_with_weekly }",
+                         squash(block(self.values, "nd_display_upkeep_submarines_weekly")))
+        self.assertEqual(squash(block(self.values, "nd_display_upkeep_submarines_with_weekly")),
+                         "value = nd_stockpile multiply = nd_upkeep_weekly_warhead_at_sea "
+                         "add = nd_upkeep_weekly_submarines_base")
+        for name in ["nd_upkeep_weekly"] + [f"nd_upkeep_weekly_at_readiness_{r}" for r in range(4)]:
+            self.assertIn("add = nd_display_upkeep_submarines_weekly", squash(block(self.values, name)), name)
 
     def test_a_ceiling_counts_its_own_size(self):
         # The submarines' part scales with the arsenal, so a ceiling's preview
         # takes the part at its own size, not the stockpile's.
-        for name, size in (("nd_upkeep_weekly_at_ceiling_lowered", "nd_ceiling_lowered_capped"),
-                           ("nd_upkeep_weekly_at_ceiling_raised", "nd_ceiling_raised_capped")):
+        for name, size in (("nd_upkeep_weekly_at_ceiling_lowered", "nd_taboo_arsenal_at_ceiling_lowered"),
+                           ("nd_upkeep_weekly_at_ceiling_raised", "nd_taboo_ceiling_raised_value")):
             body = squash(block(self.values, name))
-            self.assertIn("subtract = nd_upkeep_units_submarines", body, name)
-            self.assertIn(f"limit = {{ nd_fields_missile_submarines = yes }} add = {{ value = {size} "
-                          "divide = 50 multiply = 0.6 add = 0.4 multiply = 6 }", body, name)
+            self.assertIn("limit = { nd_fields_missile_submarines = yes } add = nd_upkeep_weekly_submarines_base "
+                          f"add = {{ value = {size} multiply = nd_upkeep_weekly_warhead_at_sea }}", body, name)
 
     def test_the_upkeep_hover_names_it(self):
         loc = "\n".join(read(p) for p in LOC.glob("*.yml"))
@@ -949,7 +936,7 @@ class TestFocusOrder(unittest.TestCase):
     def test_submarines_as_range_only_with_every_coast(self):
         body = self.body
         self.assertIn("set_local_variable = { name = nd_rf_range value = 0 } "
-                      "if = { limit = { nd_proj_subs_available = yes local_var:nd_rf_coastal > 0 "
+                      "if = { limit = { nd_proj_subs_available = yes nd_ai_can_afford_submarines = yes local_var:nd_rf_coastal > 0 "
                       "OR = { local_var:nd_rf_inland = 0 NOT = { nd_proj_icbms_available = yes } } } "
                       "set_local_variable = { name = nd_rf_range value = 3 } } "
                       "else_if = { limit = { nd_proj_icbms_available = yes } "
@@ -960,7 +947,7 @@ class TestFocusOrder(unittest.TestCase):
                       "else = { change_local_variable = { name = nd_rf_inland add = 1 } }", walk)
 
     def test_submarines_for_survival(self):
-        self.assertIn("if = { limit = { nd_proj_subs_available = yes OR = { "
+        self.assertIn("if = { limit = { nd_proj_subs_available = yes nd_ai_can_afford_submarines = yes OR = { "
                       "nd_ai_vulnerable_to_main_rival = yes "
                       "AND = { has_variable = nd_main_rival_accuracy_mult var:nd_main_rival_accuracy_mult > 1 } } } "
                       "set_local_variable = { name = nd_rf_want_subs value = 1 } }", self.body)
@@ -1088,15 +1075,11 @@ class TestReviewFixes2a(unittest.TestCase):
         self.assertIn("divide = nuclear_program_display_weekly_progress_floor divide = 4 "
                       "divide = nuclear_program_pulse_month_factor", months)
 
-    def test_the_upkeep_cap_from_its_script_value(self):
-        values = strip_comments(read(DETERRENCE_VALUES))
-        weekly = squash(block(values, "nd_upkeep_weekly"))
-        divisor = re.search(r"value = gdp divide = (\d+) multiply = nd_upkeep_units", weekly).group(1)
-        cap = squash(block(values, "nd_display_upkeep_cap_gdp_pct"))
-        self.assertEqual(cap, f"value = nd_upkeep_units_cap multiply = 52 multiply = 100 divide = {divisor}")
+    def test_the_upkeep_hover_splits_staff_and_goods(self):
         tt = self.loc["nd_w_upkeep_tt"]
-        self.assertIn("ScriptValue('nd_display_upkeep_cap_gdp_pct')|1]%", tt)
-        self.assertNotIn("two and a half", tt)
+        for name in ("nd_display_upkeep_staff", "nd_display_upkeep_staff_weekly", "nd_display_upkeep_goods_weekly"):
+            self.assertIn(f"ScriptValue('{name}')|D]", tt)
+        self.assertNotIn("GDP", tt)
 
     def test_status_4_follows_the_hold_in_force(self):
         """The hold in force (the modifier, on a Warheads focus), except in a
@@ -1290,14 +1273,6 @@ class TestFocusTermsMatchScript(unittest.TestCase):
         room = squash(block(self.extra, "nd_display_ceiling_room"))
         self.assertIn("limit = { nd_taboo_has_ceiling = yes } value = nd_taboo_effective_ceiling_value "
                       "subtract = nd_stockpile", room)
-
-    def test_the_submarine_upkeep_at_fielding(self):
-        self.assertIn("add = nd_upkeep_units_submarines_fielded",
-                      squash(block(self.values, "nd_upkeep_units_submarines")))
-        self.assertEqual(squash(block(self.values, "nd_upkeep_units_submarines_fielded")),
-                         "value = nd_upkeep_size_factor multiply = 6")
-        self.assertEqual(squash(block(self.values, "nd_display_upkeep_submarines_with_weekly")),
-                         "value = gdp divide = 100000 multiply = nd_upkeep_units_submarines_fielded min = 0")
 
     def test_the_reach_counts_are_stored_weekly_and_at_fielding(self):
         effects = strip_comments(read(DETERRENCE_EFFECTS))
