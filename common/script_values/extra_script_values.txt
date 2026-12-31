@@ -771,6 +771,14 @@ nuclear_program_display_aid_bonus = {
 			multiply = 5
 		}
 	}
+	# Nor is what raids on our factories take (te_aw_slowed_program_modifier, 50% at full damage)
+	if = {
+		limit = { has_modifier = te_aw_slowed_program_modifier }
+		add = {
+			value = var:te_aw_program
+			multiply = 50
+		}
+	}
 }
 
 # Delivery and home-defence ratings as percentages. The underlying modifier

@@ -2191,19 +2191,7 @@ society_technology_events.23 = {
 			base = 3
 		}
 		# Mass evacuation and containment
-		add_modifier = {
-			name = ste_meltdown_evacuate
-			days = long_modifier_time
-			is_decaying = yes
-		}
-		add_modifier = {
-			name = ste_meltdown_evacuate_cost
-			days = long_modifier_time
-			is_decaying = yes
-			multiplier = sv_money_flow_event_modest
-		}
-		add_radicals = { value = large_radicals strata = lower }
-		add_radicals = { value = medium_radicals strata = upper }
+		te_meltdown_evacuate = yes
 	}
 
 	option = {
@@ -2212,13 +2200,7 @@ society_technology_events.23 = {
 			base = 2
 		}
 		# Send in workers to contain it at any cost
-		add_modifier = {
-			name = ste_meltdown_contain
-			days = long_modifier_time
-			is_decaying = yes
-		}
-		add_radicals = { value = medium_radicals strata = lower }
-		add_loyalists = { value = small_radicals strata = upper }
+		te_meltdown_send_workers = yes
 	}
 
 	option = {
@@ -2231,19 +2213,7 @@ society_technology_events.23 = {
 			base = 5
 		}
 		# Deploy institutional emergency response - faster containment
-		add_modifier = {
-			name = ste_meltdown_institutional_response
-			days = long_modifier_time
-			is_decaying = yes
-		}
-		add_modifier = {
-			name = ste_meltdown_institutional_response_cost
-			days = long_modifier_time
-			is_decaying = yes
-			multiplier = sv_money_flow_event_tiny
-		}
-		add_radicals = { value = medium_radicals strata = lower }
-		add_loyalists = { value = small_radicals pop_type = academics }
+		te_meltdown_send_ministry = yes
 	}
 }
 
