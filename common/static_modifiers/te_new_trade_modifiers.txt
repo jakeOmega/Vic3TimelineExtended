@@ -1,0 +1,7 @@
+﻿# One trade slot, with the trips Regular Trading gives one. te_new_trade.4 lays it on a state for each empty slot of the
+# Trade Centers its new country was given, less each month for a year. spc_secure_port is the base game's own.
+te_nct_first_traders = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_add = 1
+	state_weekly_trades_add = 0.1
+}

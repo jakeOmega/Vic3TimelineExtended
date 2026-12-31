@@ -70,3 +70,25 @@ Drone Delivery went to 20: its original 12, plus the 8 of passenger transport it
 - A land transport building produces `goods_output_transportation_add`; a shipping or trading one produces `goods_output_merchant_marine_add`. A railway or port method's `state_infrastructure_add` goes under `level_scaled`.
 - **Don't price anything in Merchant Marine as if it sold at base.** Ports are built for their infrastructure, so what they make follows the ports, not the demand. Read from ports' sales in three saves, the good sold at 1.04 times base in 1836, 0.82 in 1900 and 0.30 in 1947 (the later two are one game). Building supply ships from it instead of hardwood and fabric was measured on 2026-11-14 and waits for that reason on a port rebalance (#1813; the late surplus is #1808; the measurements are in `docs/guides/scripting_best_practices.md` § "Supply Ships Are One Ship Type Built by Type"). A new consumer placed outside a production method, such as a ship type's `construction_goods`, is also invisible to `test_transport_goods.py`.
 - A new railway base method also needs a maintenance tier (`pm_maintenance_graded_standard`'s list, and `_heavy`'s for the heavy tier, pinned in `test_maintenance_tiers.py`'s `GRADED_BUILDINGS`), a code in `te_state_railway_train_code` (`te_construction_market_current_values.txt`, for the Transport-principle retooling waiver), and a row in `test_transport_goods.py`'s `INFRASTRUCTURE_PMS`. A passenger method needs only the last.
+
+## Trade Centers for a new market
+
+> Design, with the figures behind each number: https://claude.ai/artifact/WGip3KbwXNkHbLZw7oGbJC (owner, 2026-12-31). Tests: `test_new_trade_centers.py`. Play-test: `docs/testing/new-trade-centers-playtest.md`.
+
+A country that leaves a shared market keeps its factories and loses the trade between them and their customers, since a market moves nothing across its border without Trade Centers. The rule (`te_nct_*`; the one switch is `te_nct_on`) sizes centers to that lost trade. It names no country and no date. `te_nct_skip` on a country keeps it out.
+
+**Who.** A newly independent country is **given** them. `te_nct_begin` is called from `on_become_independent`, a release, a won secession, decolonization's two roads, and `on_create_market` for a country the game has only just made (it has no `te_nct_known` yet, which every country gets at the start and at its yearly pulse). A week later it must lead its own market and be no revolution, or nothing happens and it may start again. A **known** country whose market is new has left somebody's (a bloc, a customs union): it is **offered** them, event `te_new_trade.6`, at the price of building them.
+
+**How many** (`te_nct_measure`). For each tradeable good, what supply and demand differ by beyond 30%, at base price; summed (`te_nct_market_gap`), divided by £240 a trade slot, by the slots a level has here, and by what the Trade Center's method carries. Trade that already runs is in both orders, so it isn't counted twice. The staffed levels are added, the total is held to the ships the market sells and to one level per 100,000 people, and every level the country has, staffed or empty, comes off. A start that hands out centers itself therefore gets only what is missing. A market with no center gets one in any case.
+
+| Step | When | What |
+|---|---|---|
+| `te_new_trade.1` | a week after independence | half of them, in one to three states: those with a center first, then incorporated ones, then by GDP; new ones only where the world market can be reached |
+| `.4` | monthly for a year | the bonus: ten trade slots for each given level without staff, less a twelfth each month (`te_nct_first_traders`; switch `te_nct_bridge_on`) |
+| `.2` | a year later | measured again; the rest, only into centers with 80% staff, a profit and half their cash (the base game's own test for expanding) |
+| `.3` | yearly, five times | given levels that stand empty close, all but one in each state; what the country built or bought is left alone |
+| `.5`, `.6`, `.7` | eight days after leaving a shared market | the offer, all the levels or half, and its purchase |
+
+**The offer.** Asked at most once in five years, and only when the country lacks a level, a state can take it, and it can pay for half (`te_nct_can_pay`: from its reserves, or on credit with an income, little debt, and half a year's income to cover it). The price is a level's 100 construction points at the market's current construction price, never under half the base price, so leaving and rejoining earns nothing. The AI buys half, and all of them when its reserves are three times the cost. Bought levels have no bonus, no second look and no take-back.
+
+**Script notes.** The government's count of levels is read and written with two `create_building` calls (`te_nct_change_levels`), so it is never written as 0 and never read on a center where the government holds none and levels are to go. A new center is created on the method it was measured for: a switch right after the creation would run both. If the method table changes, `te_nct_quantity` and `te_nct_ships_a_level` must follow (a test compares them).

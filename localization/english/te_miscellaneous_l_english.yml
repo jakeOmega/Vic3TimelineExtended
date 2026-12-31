@@ -16335,6 +16335,7 @@
  te_nation_wc_row_demog_tt:0 "$te_nation_wc_row_tt$ The target's terms, and the most and least concentrated states, are in the Demographics tab of the Population panel."
  te_nation_wc_row_tt:0 "The score moves toward its target each year."
  te_nation_wc_steady:0 "Steady"
+ te_nct_first_traders:0 "First Traders"
  te_neutral_no_alliance_tt:0 "Neither country has promised $te_neutrality$ to anyone"
  te_neutrality_ai_courted:0 "from their standing close to one of our rivals"
  te_neutrality_ai_protected:0 "from being protected by them"

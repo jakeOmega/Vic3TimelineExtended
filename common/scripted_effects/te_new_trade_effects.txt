@@ -1,0 +1,398 @@
+﻿# ============================================================================
+# TRADE CENTERS FOR A MARKET OF ONE'S OWN - effects
+# docs/systems/mod_systems/transport_goods.md, "Trade Centers for a new market"
+# The steps are the hidden events of events/te_new_trade_events.txt.
+# ============================================================================
+
+# Scope: a country that has just become independent. Several roads may call it for one country: the first counts. A week
+# later te_new_trade.1 asks whether it leads a market.
+te_nct_begin = {
+	if = {
+		limit = {
+			te_nct_on = yes
+			NOT = { has_variable = te_nct_started }
+			NOT = { is_country_type = decentralized }
+		}
+		set_variable = { name = te_nct_started days = 2600 }
+		trigger_event = { id = te_new_trade.1 days = 7 }
+	}
+}
+
+# Scope: country, ROOT. What its market lacks: te_nct_gap, te_nct_method, then te_nct_need.
+te_nct_measure = {
+	set_variable = { name = te_nct_gap value = te_nct_market_gap }
+	remove_variable = te_nct_method
+	ordered_scope_state = {
+		limit = { te_nct_has_center = yes }
+		order_by = te_nct_state_levels
+		max = 1
+		if = {
+			limit = { b:building_trade_center = { has_active_production_method = pm_trade_center_trade_quantity_hired_carriers } }
+			root = { set_variable = { name = te_nct_method value = 0 } }
+		}
+		else_if = {
+			limit = { b:building_trade_center = { has_active_production_method = pm_trade_center_trade_quantity_limited } }
+			root = { set_variable = { name = te_nct_method value = 1 } }
+		}
+		else_if = {
+			limit = { b:building_trade_center = { has_active_production_method = pm_trade_center_trade_quantity_normal } }
+			root = { set_variable = { name = te_nct_method value = 2 } }
+		}
+		else_if = {
+			limit = { b:building_trade_center = { has_active_production_method = pm_trade_center_trade_quantity_high } }
+			root = { set_variable = { name = te_nct_method value = 3 } }
+		}
+		else_if = {
+			limit = { b:building_trade_center = { has_active_production_method = pm_trade_center_trade_quantity_very_high } }
+			root = { set_variable = { name = te_nct_method value = 4 } }
+		}
+		else_if = {
+			limit = { b:building_trade_center = { has_active_production_method = pm_trade_center_trade_quantity_advanced_1 } }
+			root = { set_variable = { name = te_nct_method value = 5 } }
+		}
+		else_if = {
+			limit = { b:building_trade_center = { has_active_production_method = pm_trade_center_trade_quantity_advanced_2 } }
+			root = { set_variable = { name = te_nct_method value = 6 } }
+		}
+		else_if = {
+			limit = { b:building_trade_center = { has_active_production_method = pm_trade_center_trade_quantity_advanced_3 } }
+			root = { set_variable = { name = te_nct_method value = 7 } }
+		}
+		else_if = {
+			limit = { b:building_trade_center = { has_active_production_method = pm_trade_center_trade_quantity_advanced_4 } }
+			root = { set_variable = { name = te_nct_method value = 8 } }
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = te_nct_method } }
+		if = {
+			limit = { te_nct_market_ships < 1 }
+			set_variable = { name = te_nct_method value = 0 }
+		}
+		else_if = {
+			limit = { has_technology_researched = smart_grids NOT = { has_law = law_type:law_human_labor_quotas } }
+			set_variable = { name = te_nct_method value = 8 }
+		}
+		else_if = {
+			limit = { has_technology_researched = globalization }
+			set_variable = { name = te_nct_method value = 7 }
+		}
+		else_if = {
+			limit = { has_technology_researched = containerization }
+			set_variable = { name = te_nct_method value = 6 }
+		}
+		else_if = {
+			limit = { has_technology_researched = intergovernmental_organizations }
+			set_variable = { name = te_nct_method value = 5 }
+		}
+		else_if = {
+			limit = { has_technology_researched = floating_harbor }
+			set_variable = { name = te_nct_method value = 4 }
+		}
+		else_if = {
+			limit = { has_technology_researched = hydraulic_cranes }
+			set_variable = { name = te_nct_method value = 3 }
+		}
+		else = {
+			set_variable = { name = te_nct_method value = 2 }
+		}
+	}
+	set_variable = { name = te_nct_need value = te_nct_need_value }
+}
+
+# Scope: country, ROOT, te_nct_give levels to place (1 to 100). Bought levels (te_nct_paid) aren't marked as given, so
+# nobody takes them back.
+te_nct_hand_out = {
+	save_scope_as = te_nct_c
+	save_scope_as = investor_country
+	set_variable = { name = te_nct_total_before value = te_nct_levels }
+	set_variable = { name = te_nct_total_want value = var:te_nct_give }
+	set_variable = { name = te_nct_sites value = 0 }
+	set_variable = { name = te_nct_sites_left value = te_nct_sites_wanted }
+	every_scope_state = {
+		limit = { has_variable = te_nct_site }
+		remove_variable = te_nct_site
+	}
+	ordered_scope_state = {
+		limit = { te_nct_site_ok = yes }
+		order_by = te_nct_site_rank
+		max = 3
+		if = {
+			limit = { root.var:te_nct_sites_left > 0 }
+			set_variable = te_nct_site
+			root = {
+				change_variable = { name = te_nct_sites add = 1 }
+				change_variable = { name = te_nct_sites_left subtract = 1 }
+			}
+		}
+	}
+	# No state reaches the world market: the most people, as for the AI's first center (te_ai_seed_trade_center_on_action).
+	if = {
+		limit = {
+			var:te_nct_sites < 1
+			te_nct_levels < 1
+		}
+		ordered_scope_state = {
+			limit = { trade_center_construction_allowed = yes }
+			order_by = state_population
+			max = 1
+			set_variable = te_nct_site
+			root = { set_variable = { name = te_nct_sites value = 1 } }
+		}
+	}
+	ordered_scope_state = {
+		limit = { has_variable = te_nct_site }
+		order_by = te_nct_site_rank
+		max = 3
+		remove_variable = te_nct_site
+		set_variable = { name = te_nct_n value = te_nct_site_share }
+		if = {
+			limit = { var:te_nct_n >= 1 }
+			root = {
+				change_variable = { name = te_nct_give subtract = prev.var:te_nct_n }
+				change_variable = { name = te_nct_sites subtract = 1 }
+			}
+			te_nct_change_levels = yes
+			if = {
+				limit = { root = { NOT = { has_variable = te_nct_paid } } }
+				if = {
+					limit = { has_variable = te_nct_given }
+					change_variable = { name = te_nct_given add = var:te_nct_n }
+				}
+				else = {
+					set_variable = { name = te_nct_given value = var:te_nct_n days = 2600 }
+				}
+			}
+		}
+		remove_variable = te_nct_n
+	}
+	set_variable = { name = te_nct_total_got value = te_nct_levels }
+	change_variable = { name = te_nct_total_got subtract = var:te_nct_total_before }
+	debug_log = "TE_NEW_TRADE: [SCOPE.sCountry('te_nct_c').GetNameNoFormatting] gap=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_gap').GetValue|0] method=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_method').GetValue|0] need=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_need').GetValue|0] levels=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_total_before').GetValue|0] asked=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_total_want').GetValue|0] got=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_total_got').GetValue|0]"
+	# Self-check new_country_centers, once a game: the levels came out as asked, and the market's goods were read.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_nct_checked }
+			var:te_nct_give < 1
+		}
+		set_global_variable = te_nct_checked
+		if = {
+			limit = {
+				var:te_nct_total_got = var:te_nct_total_want
+				var:te_nct_gap > 0
+			}
+			debug_log = "TE_SELF_CHECK OK new_country_centers (the levels a country was given are the levels it has, and its market's goods were read; the TE_NEW_TRADE line above has the numbers)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN new_country_centers (got differs from asked: create_building doesn't set the government's count; gap 0: every_market_goods reads nothing in a script value; the TE_NEW_TRADE line above has the numbers)"
+		}
+	}
+}
+
+# Scope: state, ROOT its owner. te_nct_n levels more of its Trade Center are the government's, or fewer when negative. The
+# owner's count is read by setting it to 1 (scripting_best_practices.md, "An owner's count of levels in one building is read
+# in two create_building calls"), so a center losing levels must hold some of ours (te_nct_takeable).
+te_nct_change_levels = {
+	if = {
+		limit = { te_nct_has_center = yes }
+		set_variable = { name = te_nct_before value = te_nct_state_levels }
+		create_building = {
+			building = building_trade_center
+			add_ownership = { country = { country = owner levels = 1 } }
+		}
+	}
+	else = {
+		# With the method it is measured for: a switch right after the creation would run both.
+		if = {
+			limit = { root.var:te_nct_method ?= 0 }
+			te_mark_script_pm_switch = yes
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = owner levels = 1 } }
+				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_hired_carriers } # REVIEWED 2026-12-31: a create_building parameter, not a switch
+			}
+		}
+		else_if = {
+			limit = { root.var:te_nct_method ?= 2 }
+			te_mark_script_pm_switch = yes
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = owner levels = 1 } }
+				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_normal } # REVIEWED 2026-12-31: a create_building parameter, not a switch
+			}
+		}
+		else_if = {
+			limit = { root.var:te_nct_method ?= 3 }
+			te_mark_script_pm_switch = yes
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = owner levels = 1 } }
+				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_high } # REVIEWED 2026-12-31: a create_building parameter, not a switch
+			}
+		}
+		else_if = {
+			limit = { root.var:te_nct_method ?= 4 }
+			te_mark_script_pm_switch = yes
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = owner levels = 1 } }
+				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_very_high } # REVIEWED 2026-12-31: a create_building parameter, not a switch
+			}
+		}
+		else_if = {
+			limit = { root.var:te_nct_method ?= 5 }
+			te_mark_script_pm_switch = yes
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = owner levels = 1 } }
+				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_advanced_1 } # REVIEWED 2026-12-31: a create_building parameter, not a switch
+			}
+		}
+		else_if = {
+			limit = { root.var:te_nct_method ?= 6 }
+			te_mark_script_pm_switch = yes
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = owner levels = 1 } }
+				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_advanced_2 } # REVIEWED 2026-12-31: a create_building parameter, not a switch
+			}
+		}
+		else_if = {
+			limit = { root.var:te_nct_method ?= 7 }
+			te_mark_script_pm_switch = yes
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = owner levels = 1 } }
+				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_advanced_3 } # REVIEWED 2026-12-31: a create_building parameter, not a switch
+			}
+		}
+		else_if = {
+			limit = { root.var:te_nct_method ?= 8 }
+			te_mark_script_pm_switch = yes
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = owner levels = 1 } }
+				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_advanced_4 } # REVIEWED 2026-12-31: a create_building parameter, not a switch
+			}
+		}
+		else = {
+			te_create_seed_trade_center = yes
+		}
+		# None before: te_nct_target_value then comes to the levels asked for.
+		set_variable = { name = te_nct_before value = 0 }
+	}
+	set_variable = { name = te_nct_target value = te_nct_target_value }
+	switch = {
+		trigger = var:te_nct_target
+		1 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 1 } } } }
+		2 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 2 } } } }
+		3 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 3 } } } }
+		4 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 4 } } } }
+		5 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 5 } } } }
+		6 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 6 } } } }
+		7 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 7 } } } }
+		8 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 8 } } } }
+		9 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 9 } } } }
+		10 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 10 } } } }
+		11 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 11 } } } }
+		12 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 12 } } } }
+		13 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 13 } } } }
+		14 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 14 } } } }
+		15 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 15 } } } }
+		16 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 16 } } } }
+		17 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 17 } } } }
+		18 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 18 } } } }
+		19 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 19 } } } }
+		20 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 20 } } } }
+		21 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 21 } } } }
+		22 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 22 } } } }
+		23 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 23 } } } }
+		24 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 24 } } } }
+		25 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 25 } } } }
+		26 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 26 } } } }
+		27 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 27 } } } }
+		28 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 28 } } } }
+		29 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 29 } } } }
+		30 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 30 } } } }
+		31 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 31 } } } }
+		32 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 32 } } } }
+		33 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 33 } } } }
+		34 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 34 } } } }
+		35 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 35 } } } }
+		36 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 36 } } } }
+		37 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 37 } } } }
+		38 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 38 } } } }
+		39 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 39 } } } }
+		40 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 40 } } } }
+		41 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 41 } } } }
+		42 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 42 } } } }
+		43 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 43 } } } }
+		44 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 44 } } } }
+		45 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 45 } } } }
+		46 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 46 } } } }
+		47 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 47 } } } }
+		48 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 48 } } } }
+		49 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 49 } } } }
+		50 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 50 } } } }
+		51 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 51 } } } }
+		52 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 52 } } } }
+		53 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 53 } } } }
+		54 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 54 } } } }
+		55 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 55 } } } }
+		56 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 56 } } } }
+		57 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 57 } } } }
+		58 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 58 } } } }
+		59 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 59 } } } }
+		60 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 60 } } } }
+		61 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 61 } } } }
+		62 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 62 } } } }
+		63 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 63 } } } }
+		64 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 64 } } } }
+		65 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 65 } } } }
+		66 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 66 } } } }
+		67 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 67 } } } }
+		68 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 68 } } } }
+		69 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 69 } } } }
+		70 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 70 } } } }
+		71 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 71 } } } }
+		72 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 72 } } } }
+		73 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 73 } } } }
+		74 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 74 } } } }
+		75 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 75 } } } }
+		76 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 76 } } } }
+		77 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 77 } } } }
+		78 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 78 } } } }
+		79 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 79 } } } }
+		80 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 80 } } } }
+		81 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 81 } } } }
+		82 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 82 } } } }
+		83 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 83 } } } }
+		84 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 84 } } } }
+		85 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 85 } } } }
+		86 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 86 } } } }
+		87 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 87 } } } }
+		88 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 88 } } } }
+		89 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 89 } } } }
+		90 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 90 } } } }
+		91 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 91 } } } }
+		92 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 92 } } } }
+		93 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 93 } } } }
+		94 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 94 } } } }
+		95 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 95 } } } }
+		96 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 96 } } } }
+		97 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 97 } } } }
+		98 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 98 } } } }
+		99 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 99 } } } }
+		100 = { create_building = { building = building_trade_center add_ownership = { country = { country = owner levels = 100 } } } }
+	}
+	remove_variable = te_nct_before
+	remove_variable = te_nct_target
+}

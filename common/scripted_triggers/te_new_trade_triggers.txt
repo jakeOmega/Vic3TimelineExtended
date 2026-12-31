@@ -1,0 +1,70 @@
+﻿# ============================================================================
+# TRADE CENTERS FOR A MARKET OF ONE'S OWN - triggers
+# docs/systems/mod_systems/transport_goods.md, "Trade Centers for a new market"
+# ============================================================================
+
+# Scope: any. The one switch for the whole rule. Off: nothing new starts, and what runs stops at its next step.
+te_nct_on = {
+	always = yes
+}
+
+# Scope: any. The switch for the first year's trade bonus alone (te_nct_first_traders). Its test game decides whether it stays.
+te_nct_bridge_on = {
+	always = yes
+}
+
+# Scope: country. It leads a market of its own. te_nct_skip is a start's way to keep a country out.
+te_nct_own_market = {
+	is_country_alive = yes
+	NOT = { is_country_type = decentralized }
+	NOT = { has_variable = te_nct_skip } # REVIEWED 2026-12-31: set only by a start that keeps a country out
+	is_revolutionary = no
+	is_secessionist = no
+	is_junior_in_customs_union = no
+	market ?= { owner ?= root }
+}
+
+# Scope: state. It has a Trade Center.
+te_nct_has_center = {
+	b:building_trade_center ?= { level >= 1 }
+}
+
+# Scope: state. Its Trade Center has the staff, profit and cash the base game asks before one expands by itself.
+te_nct_center_healthy = {
+	b:building_trade_center ?= {
+		occupancy >= 0.8
+		weekly_profit > 0
+		cash_reserves_ratio > 0.5
+	}
+}
+
+# Scope: state (ROOT its owner, saved as investor_country, which the base game's trigger reads). Levels may be added here:
+# into a center that stands, or where the world market can be reached. At a second look (te_nct_second_look on the owner)
+# only a healthy center. Above 60 levels the center is left alone: te_nct_write_levels goes to 100.
+te_nct_site_ok = {
+	trade_center_construction_allowed = yes
+	trigger_if = {
+		limit = { te_nct_has_center = yes }
+		b:building_trade_center = { level <= 60 }
+	}
+	trigger_else = {
+		world_market_access >= 0.25
+	}
+	trigger_if = {
+		limit = { root = { has_variable = te_nct_second_look } }
+		te_nct_center_healthy = yes
+	}
+}
+
+# Scope: country. It can pay COST: from its reserves, or by a small debt while it earns more than it spends.
+te_nct_can_pay = {
+	in_default = no
+	OR = {
+		gold_reserves >= $COST$
+		AND = {
+			net_fixed_income > 0
+			scaled_debt < 0.25
+			te_nct_half_year_income >= $COST$
+		}
+	}
+}

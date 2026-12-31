@@ -1,0 +1,296 @@
+﻿# Trade Centers for a new market (docs/systems/mod_systems/transport_goods.md, "Trade Centers for a new market").
+
+# What a trade slot carries at base price: nearly every good is worth 200 to 250 a slot.
+te_nct_slot_value = 240
+# A Trade Center level's slots, before its state's bonuses.
+te_nct_level_slots = 10
+# How far apart supply and demand may lie before a merchant's trip pays.
+te_nct_margin = 1.3
+te_nct_people_a_level = 100000
+
+# Market goods scope: what trade would move at base price, beyond the margin. Imports count among the sell orders and
+# exports among the buy orders, so trade that already runs is not in it.
+te_nct_good_gap = {
+	value = 0
+	if = {
+		limit = { te_nct_good_export > 0 }
+		add = te_nct_good_export
+	}
+	else_if = {
+		limit = { te_nct_good_import > 0 }
+		add = te_nct_good_import
+	}
+	multiply = te_nct_good_price
+}
+te_nct_good_export = {
+	value = market_goods_sell_orders
+	divide = te_nct_margin
+	subtract = market_goods_buy_orders
+}
+te_nct_good_import = {
+	value = market_goods_buy_orders
+	divide = te_nct_margin
+	subtract = market_goods_sell_orders
+}
+te_nct_good_price = {
+	value = 0
+	goods = { add = base_price }
+}
+
+# Country scope: the same for its whole market, a week.
+te_nct_market_gap = {
+	value = 0
+	market ?= {
+		every_market_goods = {
+			limit = { is_tradeable = yes }
+			add = te_nct_good_gap
+		}
+	}
+}
+te_nct_market_ships = {
+	value = 0
+	market ?= {
+		mg:merchant_marine = { add = market_goods_sell_orders }
+	}
+}
+
+# State scope: its Trade Center's levels, and those with staff.
+te_nct_state_levels = {
+	value = 0
+	if = {
+		limit = { te_nct_has_center = yes }
+		add = b:building_trade_center.level
+	}
+}
+te_nct_state_staffed = {
+	value = 0
+	if = {
+		limit = { te_nct_has_center = yes }
+		b:building_trade_center = {
+			add = {
+				value = level
+				multiply = occupancy
+			}
+		}
+	}
+}
+te_nct_state_empty = {
+	value = te_nct_state_levels
+	subtract = te_nct_state_staffed
+	min = 0
+}
+# Country scope.
+te_nct_levels = {
+	value = 0
+	every_scope_state = { add = te_nct_state_levels }
+}
+te_nct_staffed = {
+	value = 0
+	every_scope_state = { add = te_nct_state_staffed }
+}
+
+# Country scope, var:te_nct_method set (te_nct_measure): what a slot carries by the Trade Center's method, against Regular
+# Trading (2): Hired Carriers (0), Small-Scale (1), Bulk (3), and on to the last (8).
+te_nct_quantity = {
+	value = 1
+	if = { limit = { var:te_nct_method ?= 0 } value = 0.25 }
+	else_if = { limit = { var:te_nct_method ?= 1 } value = 0.5 }
+	else_if = { limit = { var:te_nct_method ?= 3 } value = 1.5 }
+	else_if = { limit = { var:te_nct_method ?= 4 } value = 2 }
+	else_if = { limit = { var:te_nct_method ?= 5 } value = 3 }
+	else_if = { limit = { var:te_nct_method ?= 6 } value = 5 }
+	else_if = { limit = { var:te_nct_method ?= 7 } value = 9 }
+	else_if = { limit = { var:te_nct_method ?= 8 } value = 17 }
+}
+# The Merchant Marine a level buys by the same method.
+te_nct_ships_a_level = {
+	value = 4
+	if = { limit = { var:te_nct_method ?= 0 } value = 0 }
+	else_if = { limit = { var:te_nct_method ?= 1 } value = 3 }
+	else_if = { limit = { var:te_nct_method ?= 3 } value = 5 }
+	else_if = { limit = { var:te_nct_method ?= 4 } value = 6 }
+	else_if = { limit = { var:te_nct_method ?= 5 } value = 8 }
+	else_if = { limit = { var:te_nct_method ?= 6 } value = 10 }
+	else_if = { limit = { var:te_nct_method ?= 7 } value = 12 }
+	else_if = { limit = { var:te_nct_method ?= 8 } value = 14 }
+}
+
+# Country scope: the levels the gap would fill, with what is staffed already.
+te_nct_wanted = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nct_gap }
+		add = var:te_nct_gap
+	}
+	divide = te_nct_slot_value
+	divide = te_nct_quantity
+	divide = {
+		value = 1
+		if = {
+			limit = { exists = capital }
+			capital = { add = modifier:state_trade_capacity_mult }
+		}
+		min = 0.5
+		multiply = te_nct_level_slots
+	}
+	add = te_nct_staffed
+}
+# The levels its market's ships can serve. Hired Carriers need none.
+te_nct_ship_limit = {
+	value = 1000
+	if = {
+		limit = { te_nct_ships_a_level > 0 }
+		value = te_nct_market_ships
+		divide = te_nct_ships_a_level
+	}
+}
+te_nct_people_limit = {
+	value = total_population
+	divide = te_nct_people_a_level
+}
+# The levels it lacks: no more than ships and people can serve, less all it has, staffed or empty. A market with no Trade
+# Center gets one whatever the figures say, since without one it can't trade at all.
+te_nct_need_value = {
+	value = te_nct_wanted
+	max = te_nct_ship_limit
+	max = te_nct_people_limit
+	subtract = te_nct_levels
+	ceiling = yes
+	max = 100
+	min = 0
+	if = {
+		limit = { te_nct_levels < 1 }
+		min = 1
+	}
+}
+te_nct_need_half = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nct_need }
+		add = var:te_nct_need
+	}
+	divide = 2
+	ceiling = yes
+}
+
+# Country scope: what building a level costs here: its construction points at the market's price, never under half the base
+# price, so that a glut of construction doesn't make them a bargain.
+te_nct_level_price = {
+	value = te_construction_market_price
+	min = {
+		value = TE_CONSTRUCTION_MARKET_SERVICES_PRICE
+		divide = 2
+	}
+	multiply = construction_cost_very_low
+}
+te_nct_cost_half = {
+	value = te_nct_level_price
+	multiply = te_nct_need_half
+}
+te_nct_cost_all = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nct_need }
+		add = var:te_nct_need
+	}
+	multiply = te_nct_level_price
+}
+te_nct_cost_half_thrice = {
+	value = te_nct_cost_half
+	multiply = 3
+}
+te_nct_cost_all_thrice = {
+	value = te_nct_cost_all
+	multiply = 3
+}
+te_nct_half_year_income = {
+	value = income
+	multiply = 26
+}
+
+# Country scope: how many states the levels go to, one for each three, three at most.
+te_nct_sites_wanted = {
+	value = var:te_nct_give
+	divide = 3
+	ceiling = yes
+	min = 1
+	max = 3
+}
+# State scope: which come first. States with a center, then incorporated ones, then the largest economies (a state's GDP is
+# far below the steps).
+te_nct_site_rank = {
+	value = gdp
+	divide = 1000
+	if = {
+		limit = { te_nct_has_center = yes }
+		add = 2000000000
+	}
+	if = {
+		limit = { is_incorporated = yes }
+		add = 1000000000
+	}
+}
+# State scope, one of the sites (var:te_nct_give and var:te_nct_sites on its owner count down): its share.
+te_nct_site_share = {
+	value = root.var:te_nct_give
+	divide = {
+		value = root.var:te_nct_sites
+		min = 1
+	}
+	ceiling = yes
+}
+
+# State scope, a site: the government's levels once te_nct_change_levels has read them. Never 0, which can crash the game.
+te_nct_target_value = {
+	value = var:te_nct_before
+	subtract = b:building_trade_center.level
+	add = 1
+	add = var:te_nct_n
+	min = 1
+	max = 100
+}
+
+# State scope (scope:te_pa_home its owner): the given levels nobody works in that can go. One empty level stays, and so do
+# the last level and the government's last.
+te_nct_takeable = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_nct_given
+			te_nct_has_center = yes
+		}
+		value = te_nct_state_empty
+		floor = yes
+		subtract = 1
+		max = var:te_nct_given
+		max = te_nct_spare_level
+		max = te_nct_spare_government
+	}
+	min = 0
+}
+te_nct_spare_level = {
+	value = te_nct_state_levels
+	subtract = 1
+}
+te_nct_spare_government = {
+	value = 0
+	b:building_trade_center = { add = te_pa_pz_g_value }
+	subtract = 1
+}
+
+# State scope: the first year's bonus in trade slots: ten for each given level without staff, less a twelfth each month
+# (var:te_nct_months on ROOT, 12 down to 1).
+te_nct_bridge_slots = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_nct_given
+			root = { has_variable = te_nct_months }
+		}
+		value = te_nct_state_empty
+		max = var:te_nct_given
+		multiply = te_nct_level_slots
+		multiply = root.var:te_nct_months
+		divide = 12
+	}
+}
