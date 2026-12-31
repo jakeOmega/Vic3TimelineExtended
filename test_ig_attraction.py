@@ -35,6 +35,9 @@ LAWS = os.path.join(ROOT, "common", "laws", "extra_laws.txt")
 LOC_DIR = os.path.join(ROOT, "localization", "english")
 PB = "ig_petty_bourgeoisie"
 TU = "ig_trade_unions"
+INT = "ig_intelligentsia"
+DEV = "ig_devout"
+EFFECTS = os.path.join(ROOT, "common", "scripted_effects", "te_ig_attraction_effects.txt")
 
 # The design's numbers (§§ 6.1-6.3), which te_ig_attraction_values.txt carries.
 DESIGN_VALUES = {
@@ -46,6 +49,12 @@ DESIGN_VALUES = {
     g.BUST_CAP: 15,
     g.BOOM_CAP: 10,
     g.PER_POP: 0.25,
+    "te_ig_attraction_edu_half": 3,
+    g.EDUCATED: 200,
+    g.LEFT_BEHIND: 200,
+    g.MINORITY: 6,
+    g.MINORITY_CAP: 3,
+    g.CLERGY: 25,
 }
 
 # The design's law modifiers (§ 6.4).
@@ -119,6 +128,10 @@ def _country_trigger(country, key, operator, value):
         if name not in country.get("vars", {}):
             raise AssertionError(f"read of unset variable {name}")
         return _compare(country["vars"][name], operator, value)
+    if key == "has_technology_researched":
+        return value in country.get("techs", ())
+    if key == "country_has_primary_culture" or key.startswith("c:"):
+        return False
     if key == "is_country_type":
         return country.get("type") == value
     raise AssertionError(f"unknown country trigger {key}")
@@ -154,12 +167,25 @@ def _pop_trigger(pop, key, operator, value):
         return pop.get("managerial_intelligentsia", False)
     if key == "c:BIC":
         return pop.get("owner", {}).get("tag") == "BIC"
+    if key == "pop_acceptance":
+        return _compare(pop.get("acceptance", 100), operator, value)
+    if key == "literacy_rate":
+        return _compare(pop.get("literacy", 0), operator, value)
+    if key == "culture" and isinstance(value, str):
+        return False
     if key == "culture":
         return any(v == f"heritage_group_{pop.get('heritage', 'none')}" for _, _, v in _entries(value))
     if key == "scope:interest_group":
-        (_, _, wanted), = _entries(value)
+        (inner, _, wanted), = _entries(value)
+        if inner == "law_stance":
+            return pop.get("favors_minorities", False)
+        if inner == "has_ideology":
+            return False
         return pop.get("in_government", False) == (wanted == "yes")
     if key == "state":
+        (inner, _, wanted), = _entries(value)
+        if inner == "has_variable":
+            return wanted in pop.get("state_vars", {})
         return pop.get("slave_state", False)
     raise AssertionError(f"unknown pop trigger {key}")
 
@@ -173,6 +199,15 @@ def _value(pop, token, values):
         return pop["sol"]
     if token in ("pop_radical_fraction", "pop_loyalist_fraction"):
         return pop.get(token, 0)
+    if token == "literacy_rate":
+        return pop.get("literacy", 0)
+    if token == "pop_acceptance":
+        return pop.get("acceptance", 100)
+    if token.startswith("state.var:"):
+        name = token[len("state.var:"):]
+        if name not in pop.get("state_vars", {}):
+            raise AssertionError(f"read of unset variable {name}")
+        return pop["state_vars"][name]
     if token.startswith("owner.var:"):
         name = token[len("owner.var:"):]
         country_vars = pop.get("owner", {}).get("vars", {})
@@ -204,7 +239,7 @@ def _run(pop, block, acc, values, lines):
                 chain_done = True
                 acc = _run(pop, value, acc, values, lines)
             continue
-        if key in ("scope:interest_group", "leader"):  # LEADER_POPULARITY's scope change
+        if key in ("scope:interest_group", "leader", "this"):  # LEADER_POPULARITY's scope change
             acc = _run(pop, value, acc, values, lines)
             continue
         if isinstance(value, (dict, list)):
@@ -242,13 +277,15 @@ def evaluate(pop_weight_lines, pop, values=None):
     return weight, lines
 
 
-def _country(gap=None, shift=None, laws=()):
+def _country(gap=None, shift=None, laws=(), edu=None, techs=()):
     variables = {}
     if gap is not None:
         variables[g.GAP] = gap
     if shift is not None:
         variables[g.SHIFT] = shift
-    return {"tag": "XXX", "laws": set(laws), "vars": variables}
+    if edu is not None:
+        variables[g.EDU] = edu
+    return {"tag": "XXX", "laws": set(laws), "vars": variables, "techs": set(techs)}
 
 
 def _pop(kind, sol, **extra):
@@ -408,7 +445,7 @@ class CommittedFileTest(unittest.TestCase):
         self.assertTrue(self.raw.startswith(b"\xef\xbb\xbf"))
         self.assertFalse(self.raw[3:].startswith(b"\xef\xbb\xbf"))
 
-    def test_the_two_groups(self):
+    def test_every_group(self):
         self.assertEqual(self.groups, list(g.FILES.values()))
 
     def _version(self):
@@ -507,6 +544,37 @@ class CommittedFileTest(unittest.TestCase):
             [line for line in self.vanilla(TU) if "standard_of_living" in line],
         )
 
+    def test_the_devout_copy_is_vanillas_plus_one_branch(self):
+        """00_devout.txt, without the marked branch, parses to the snapshot's Devout."""
+        text = _read(os.path.join(ROOT, g.DEVOUT_RELPATH))
+        self.assertIn(f"# Vanilla {self._version()}'s file", text)
+        branch = "\n".join(g._free_churches_lines(3)) + "\n"
+        self.assertEqual(text.count(branch), 1)
+        parser = ParadoxFileParser()
+        parser.merge_data(parser.parse_object(parser.tokenize("{" + text.replace(branch, "") + "}"))[0])
+        with open(SNAPSHOT, encoding="utf-8") as file:
+            snapshot = vanilla_parsed.decode(json.load(file))
+        self.assertEqual(_norm(parser.data["ig_devout"][1]), _norm(snapshot["ig_devout"][1]))
+
+    def test_the_devout_copy_matches_the_game_files(self):
+        try:
+            directory = g.vanilla_interest_groups_dir()
+        except RuntimeError:
+            directory = None
+        if not directory or not os.path.isdir(directory):
+            self.skipTest("no game files")
+        live = vanilla_parsed.live_game_version(g.path_constants.base_game_path)
+        if live != self._version():
+            self.skipTest(f"the game is {live}")
+        self.assertEqual(g.outputs(directory, live)[g.DEVOUT_RELPATH], _read(os.path.join(ROOT, g.DEVOUT_RELPATH)))
+
+    def test_no_term_names_a_people(self):
+        """The owner's rule (2026-12-31): no faith, culture, country or state by name."""
+        for key in g.FILES.values():
+            terms = "\n".join(line for term in g.group_terms(key) for line in term)
+            self.assertNotRegex(terms, r"\b(c|cu|rel|s|region_state|sr):")
+        self.assertNotRegex(_read(EFFECTS), r"\b(c|cu|rel|s|region_state|sr):[A-Za-z]")
+
     def test_variable_reads_are_guarded(self):
         """Each owner.var: read sits in an if whose limit checks the variable
         on the owner first (a released country has none until its first month)."""
@@ -514,11 +582,11 @@ class CommittedFileTest(unittest.TestCase):
             lines = self.restated(key)
             for i, line in enumerate(lines):
                 for name in re.findall(r"owner\.var:(\w+)", line):
-                    opener = max(j for j in range(i) if lines[j] == "if = {")
+                    opener = max(j for j in range(i) if lines[j] == "if = {" and lines[j + 1] == "limit = {")
                     limit = lines[opener : i]
                     with self.subTest(group=key, line=line):
-                        self.assertIn("owner = {", limit)
-                        self.assertIn(f"has_variable = {name}", limit)
+                        self.assertIn("owner = {", "\n".join(limit))
+                        self.assertIn(f"has_variable = {name}", "\n".join(limit))
 
     def test_new_descs_have_loc(self):
         line = re.compile(r'^\s*([\w.]+):\d*\s*"(.*)"\s*$')
@@ -543,7 +611,7 @@ class ValuesAndLawsTest(unittest.TestCase):
     def test_every_value_the_terms_read_is_defined(self):
         code = "\n".join(line.split("#", 1)[0] for line in _read(COMMITTED).splitlines())
         used = set(re.findall(r"\b(te_ig_attraction_\w+)\b", code)) - set(g.NEW_DESCS)
-        self.assertEqual(used, set(DESIGN_VALUES))
+        self.assertEqual(used, set(DESIGN_VALUES) - {"te_ig_attraction_edu_half"})  # read by te_ig_attraction_edu_share
 
     def test_the_laws_carry_their_modifiers(self):
         parser = ParadoxFileParser()
@@ -566,7 +634,7 @@ class ArithmeticTest(unittest.TestCase):
         text = _read(COMMITTED)
         cls.restated = {}
         cls.vanilla = {}
-        for key in (PB, TU):
+        for key in (PB, TU, INT, DEV):
             lines = field_lines("\n".join(field_lines(text, f"INJECT:{key}")), "pop_weight")
             cls.restated[key] = lines
             cls.vanilla[key] = g.unrestate(lines, key)
@@ -669,6 +737,71 @@ class ArithmeticTest(unittest.TestCase):
         plain = _pop("shopkeepers", 15, owner=country, in_government=True)
         loyal = _pop("shopkeepers", 15, owner=country, in_government=True, pop_loyalist_fraction=1)
         self.assertAlmostEqual(self.weight(PB, loyal)[0], self.weight(PB, plain)[0] * 1.25)
+
+    def test_education_moves_professionals_and_workers_apart(self):
+        """A half-educated state (skills of 4): +100 to the Intelligentsia for a clerk, +50 to the Petty Bourgeoisie for a
+        laborer; a laborer in a better schooled state is less left behind."""
+        country = _country(edu=0.5)
+        clerk = _pop("clerks", 12, owner=country, state_vars={g.EDU: 0.5})
+        self.assertAlmostEqual(self.line(INT, clerk, g.DESC_EDUCATED), 100)
+        self.assertIsNone(self.line(PB, clerk, g.DESC_LEFT_BEHIND))
+        for edu, expected in ((0.5, 50), (0.7, 30), (None, 100)):
+            laborer = _pop("laborers", 12, owner=country, state_vars={} if edu is None else {g.EDU: edu})
+            self.assertAlmostEqual(self.line(PB, laborer, g.DESC_LEFT_BEHIND), expected)
+        self.assertIsNone(self.line(PB, _pop("shopkeepers", 12, owner=country), g.DESC_LEFT_BEHIND))
+
+    def test_minority_status(self):
+        """x (1 + 6 x literacy x shortfall), at most x4, for a group that approves, after Human Rights only."""
+        after = _country(techs={"human_rights"})
+        for acceptance, literacy, expected in ((80, 1, 2.2), (80, 0.5, 1.6), (40, 0.9, 4), (99, 1, 1.06)):
+            pop = _pop("laborers", 9, owner=after, acceptance=acceptance, literacy=literacy, favors_minorities=True)
+            for key in (TU, INT, DEV, PB):
+                with self.subTest(group=key, acceptance=acceptance):
+                    self.assertAlmostEqual(self.line(key, pop, g.DESC_MINORITY), expected)
+        pop = _pop("laborers", 9, acceptance=40, literacy=0.9, favors_minorities=True)
+        self.assertIsNone(self.line(TU, pop, g.DESC_MINORITY))  # no Human Rights yet
+        pop = _pop("laborers", 9, owner=after, acceptance=40, literacy=0.9)
+        self.assertIsNone(self.line(TU, pop, g.DESC_MINORITY))  # the group doesn't approve
+        pop = _pop("laborers", 9, owner=after, literacy=0.9, favors_minorities=True)
+        self.assertIsNone(self.line(TU, pop, g.DESC_MINORITY))  # fully accepted
+
+    def test_clergy(self):
+        """Three times the country's clergy: +50 for a literate pop, a third of that at a third of the literacy."""
+        for ratio, literacy, expected in ((2, 1, 50), (2, 1 / 3, 50 / 3), (-0.5, 1, -12.5)):
+            pop = _pop("clerks", 12, literacy=literacy, state_vars={g.CLERGY_VAR: ratio})
+            self.assertAlmostEqual(self.line(DEV, pop, g.DESC_CLERGY), expected, places=4)
+
+    def test_1836_is_vanilla(self):
+        """Without the census's figures and Human Rights, the Intelligentsia and the Devout weigh what vanilla's do."""
+        for kind in ("clerks", "laborers", "peasants", "academics", "bureaucrats"):
+            pop = _pop(kind, 9, acceptance=30, literacy=0.6, favors_minorities=True)
+            for key in (INT, DEV):
+                self.assertEqual(self.weight(key, pop), self.weight(key, pop, vanilla=True))
+
+
+class RefreshTest(unittest.TestCase):
+    """What the census stores for the terms (te_ig_attraction_effects.txt)."""
+
+    def test_the_census_refreshes_after_its_own_figures(self):
+        text = _read(os.path.join(ROOT, "common", "scripted_effects", "te_demog_skills_effects.txt"))
+        body = text[text.index("te_demog_sk_country = {"):]
+        call = body.index("te_ig_attraction_refresh = yes")
+        for needed in ("P = clergymen", "A = letters", "A = science"):
+            self.assertLess(body.index(needed), call)
+
+    def test_a_game_without_a_census_drops_them(self):
+        text = _read(os.path.join(ROOT, "common", "on_actions", "te_demog_on_actions.txt"))
+        self.assertRegex(text, r"limit = \{ NOT = \{ te_demog_cohorts_run = yes \} \}\s+te_ig_attraction_clear = yes")
+
+    def test_the_share(self):
+        parser = ParadoxFileParser()
+        parser.parse_file(VALUES)
+        text = _read(VALUES)
+        block = field_lines(text, "te_ig_attraction_edu_share")
+        for skills, expected in (((0.8, 0.9), 0), ((1, 1), 0), ((4, 4), 0.5), ((3, 5), 0.5), ((10, 10), 0.75)):
+            lines = ["value = 0", "add = {", *[re.sub(r"var:te_dg_sk_(\w+)", r"\1", line) for line in block], "}"]
+            values = {**_script_values(), "letters": skills[0], "science": skills[1]}
+            self.assertAlmostEqual(evaluate(lines, {}, values)[0], expected)
 
 
 if __name__ == "__main__":

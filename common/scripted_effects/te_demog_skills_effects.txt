@@ -705,6 +705,7 @@ te_demog_sk_country = {
 		te_demog_sk_country_area = { A = crafts }
 		te_demog_sk_country_area = { A = commerce }
 		te_demog_sk_country_area = { A = command }
+		te_ig_attraction_refresh = yes
 		te_demog_sk_public_area = { A = letters }
 		te_demog_sk_public_area = { A = science }
 		te_demog_sk_public_area = { A = mechanics }
