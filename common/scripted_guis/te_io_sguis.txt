@@ -542,8 +542,8 @@ te_io_standard_sgui = {
 	}
 }
 
-# The founding page's choices. op: 1 opens the page; 11 to 14 a purpose, 17 the Red Cross, 16 a league, 61 to
-# 64 its cause, 21 to 25 who it is for, 31 to 35 a continent.
+# The founding page's choices. op: 1 opens the page; 11 to 14 a purpose, 16 a league, 61 to 64 its cause,
+# 17 the Red Cross, 18 a joint project, 71 to 76 its work, 21 to 25 who it is for, 31 to 35 a continent.
 te_io_pick_sgui = {
 	scope = country
 	saved_scopes = { op }
@@ -593,7 +593,7 @@ te_io_pick_sgui = {
 					}
 				}
 			}
-			# A cause and the Red Cross stand alone: any other purpose puts them away.
+			# A cause, the Red Cross and a joint project stand alone: any other purpose puts them away.
 			if = {
 				limit = {
 					scope:op > 10
@@ -601,6 +601,7 @@ te_io_pick_sgui = {
 				}
 				te_io_lg_unpick = yes
 				te_io_rc_unpick = yes
+				te_io_jp_unpick = yes
 			}
 			if = {
 				limit = { scope:op = 11 }
@@ -625,6 +626,34 @@ te_io_pick_sgui = {
 			else_if = {
 				limit = { scope:op = 17 }
 				te_io_rc_pick = yes
+			}
+			else_if = {
+				limit = { scope:op = 18 }
+				te_io_jp_pick = yes
+			}
+			else_if = {
+				limit = { scope:op = 71 }
+				te_io_jp_pick_work = { P = 1 }
+			}
+			else_if = {
+				limit = { scope:op = 72 }
+				te_io_jp_pick_work = { P = 2 }
+			}
+			else_if = {
+				limit = { scope:op = 73 }
+				te_io_jp_pick_work = { P = 3 }
+			}
+			else_if = {
+				limit = { scope:op = 74 }
+				te_io_jp_pick_work = { P = 4 }
+			}
+			else_if = {
+				limit = { scope:op = 75 }
+				te_io_jp_pick_work = { P = 5 }
+			}
+			else_if = {
+				limit = { scope:op = 76 }
+				te_io_jp_pick_work = { P = 6 }
 			}
 			else_if = {
 				limit = { scope:op = 61 }
@@ -961,6 +990,7 @@ te_io_found_sgui = {
 		}
 		te_io_btn_cause = yes
 		te_io_btn_relief = yes
+		te_io_btn_joint = yes
 		custom_tooltip = {
 			text = te_io_need_may_sit
 			te_io_may_sit = yes
@@ -980,7 +1010,7 @@ te_io_found_sgui = {
 		te_io_btn_influence = yes
 		custom_tooltip = {
 			text = te_io_need_members
-			scope:te_io_o.var:te_io_wn >= te_io_found_min
+			te_io_found_enough = yes
 		}
 	}
 
