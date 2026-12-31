@@ -196,6 +196,8 @@ SECTIONS = {
         *(f"te_io_mod_{part}{cause}" for cause in range(1, 5) for part in ("lg", "xlg", "t")),
         "te_io_mod_rcw", "te_io_mod_rcp", "te_io_mod_rch", "te_io_mod_rcg", "te_io_mod_rcs", "te_io_mod_rct",
         "te_io_mod_rce1", "te_io_mod_rce2", "te_io_mod_rce3",
+        *(f"te_io_mod_jp{work}" for work in range(1, 7)),
+        "te_io_mod_int",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
         # regime, membership's benefits, mandates, development grants and observers are declared on the
         # UN's entry since #1404, and the UN's absence and NPT disarmament are added to it:
@@ -551,6 +553,8 @@ SOURCE_GROUPS = {
                       "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact"),
     "leagues": ("te_io_mod_lg*", "te_io_mod_xlg*", "te_io_mod_t1", "te_io_mod_t2", "te_io_mod_t3", "te_io_mod_t4"),
     "red_cross": ("te_io_mod_rc*",),
+    "joint_projects": ("te_io_mod_jp*",),
+    "shared_intelligence": ("te_io_mod_int",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),
     # A founded religion's founder and settlement
@@ -673,7 +677,8 @@ TYPE_ROWS = {
             "country_weekly_innovation_mult",
         ),
         "space_and_seabed": (
-            "country_space_race_progress_mult", "country_space_race_risk_mult", "building_space_mine_throughput_add",
+            "country_space_race_progress_mult", "country_space_race_progress_add", "country_space_race_risk_mult",
+            "building_space_mine_throughput_add",
             "building_space_resort_throughput_add",
             "building_solar_receiver_throughput_add", "building_space_elevator_throughput_add",
             "building_orbital_battlestation_throughput_add",
