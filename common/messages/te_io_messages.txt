@@ -81,6 +81,13 @@ te_io_msg_embargo = {
 	color = bad
 }
 
+# One of ours has a new chair.
+te_io_msg_chair = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
 # Our concordat with Rome ended with the law it promised.
 te_io_msg_concordat = {
 	type = country

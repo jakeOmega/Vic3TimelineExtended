@@ -55,7 +55,8 @@
 # brackets is what an organization has unless its founder says otherwise.
 #   te_io_u_1  admission: 1 open to whom it is for, 2 majority [2], 3 two thirds, 4 every
 #              member agrees, 5 the founder invites, 6 closed
-#   te_io_u_2  big decisions: 1 majority, 2 two for each against [2], 3 every member agrees
+#   te_io_u_2  big decisions: 1 majority, 2 two for each against [2], 3 every member agrees, 4 two
+#              for each against and no great power's veto
 #   te_io_u_3  weight of a vote: 1 one each [1], 2 rank, 3 population, 4 GDP, 5 the member
 #              with the most prestige decides
 #   te_io_u_4  when members are called (defense): 1 any attack [1], 2 one for land or
@@ -65,7 +66,8 @@
 #   te_io_u_6  attacking a member: 1 nothing [1; a start's organization 2], 2 the seat, 3
 #              infamy, 4 both
 #   te_io_u_7  leaving: 1 free, 2 relations [2], 3 infamy too
-#   te_io_u_8  who proposes: 1 any member [1], 2 the one with the most prestige
+#   te_io_u_8  who proposes: 1 any member [1], 2 the one with the most prestige, 3 a chair that
+#              rotates each year, 4 one elected for three years
 #   te_io_u_9  subjects: 1 none, 2 those with their own foreign policy [2], 3 any, 4 any, and a
 #              member's come in with it, without a vote
 #   te_io_u_10 other memberships: 1 allowed [1], 2 none for defense [2 if it is for defense], 3
@@ -74,6 +76,11 @@
 #   te_io_u_12 tariffs (trade): 1 each sets its own [1], 2 at most half the highest, 3 none
 #   te_io_u_13 keeping the peace (consultation): 1 not asked [1], 2 15% more infamy, 3 30%
 #   te_io_u_14 embargoing a member: 1 nothing [1], 2 a vote on expelling it, 3 the seat
+#   te_io_u_15 dues: 1 none [1], 2 0.1% of GDP a year, 3 0.25%
+#   te_io_u_16 what they pay for: 1 poorer members [1], 2 members under attack [2 if it is for
+#              defense], 3 a stronger organization
+# The chair, the veto, dues and the ready-made sets of rules have files of their own, which list
+# their variables: te_io_chair_effects.txt, te_io_dues_effects.txt and te_io_sets_effects.txt.
 #   te_io_tq   list: members whose embargo on another has been answered under rule 14
 #   te_io_w, te_io_wn    while a draft: the countries willing to join; te_io_wx, those of them the
 #              player leaves out
@@ -94,7 +101,7 @@
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
 # te_io_nh (how many the last two would hold), te_io_qn, te_io_qb, te_io_qp, te_io_qe and te_io_qu (the
 # name's pattern, body and place, the emblem and the culture picked), te_io_pk (the first purpose) and te_io_pk_1 to te_io_pk_4 (each chosen), te_io_pb, te_io_pr_1 to
-# te_io_pr_5 (continents added), te_io_pr_11 to te_io_pr_45 (parts of one) and te_io_pf (its own part, not its whole continent), te_io_p_1 to te_io_p_14 (the rules picked), te_io_dr and the lists te_io_dl, te_io_dc
+# te_io_pr_5 (continents added), te_io_pr_11 to te_io_pr_45 (parts of one) and te_io_pf (its own part, not its whole continent), te_io_p_1 to te_io_p_16 (the rules picked), te_io_ps (the ready-made set they came from), te_io_dr and the lists te_io_dl, te_io_dc
 # (its rows) and te_io_dx (whom the player leaves out) (the founding page), te_io_ev_* (what the latest notice is about).
 # te_io_eb (list: the members of the organization shown that an embargo stands between us and),
 # te_io_ec their number and te_io_ef the first.
@@ -228,6 +235,8 @@ te_io_org_month = {
 	}
 	te_io_joint_month = yes
 	te_io_turned_month = yes
+	te_io_dues_month = yes
+	te_io_chair_month = yes
 	if = {
 		limit = { var:te_io_mt > 0 }
 		te_io_motion_month = yes
@@ -392,6 +401,7 @@ te_io_count = {
 		}
 		set_variable = { name = te_io_sh value = te_io_share_now }
 		te_io_weigh = yes
+		te_io_dues_mean = yes
 	}
 	set_variable = {
 		name = te_io_na
@@ -525,12 +535,20 @@ te_io_rules_late = {
 	te_io_rule_fill = { N = 13 D = 1 }
 	te_io_rule_fill = { N = 14 D = 1 }
 	te_io_rule_fill = { N = 9 D = 2 }
+	te_io_rule_fill = { N = 15 D = 1 }
 	if = {
 		limit = { te_io_does = { K = 1 } }
 		te_io_rule_fill = { N = 10 D = 2 }
 	}
 	else = {
 		te_io_rule_fill = { N = 10 D = 1 }
+	}
+	if = {
+		limit = { te_io_does = { K = 1 } }
+		te_io_rule_fill = { N = 16 D = 2 }
+	}
+	else = {
+		te_io_rule_fill = { N = 16 D = 1 }
 	}
 }
 te_io_rules_usual = {
@@ -573,6 +591,8 @@ te_io_rules_picked = {
 	te_io_rule_picked = { N = 12 }
 	te_io_rule_picked = { N = 13 }
 	te_io_rule_picked = { N = 14 }
+	te_io_rule_picked = { N = 15 }
+	te_io_rule_picked = { N = 16 }
 	# Picked while it was still to be for defense.
 	if = {
 		limit = {
@@ -599,6 +619,8 @@ te_io_rule_put = {
 	te_io_rule_put_one = { P = $P$ N = 12 }
 	te_io_rule_put_one = { P = $P$ N = 13 }
 	te_io_rule_put_one = { P = $P$ N = 14 }
+	te_io_rule_put_one = { P = $P$ N = 15 }
+	te_io_rule_put_one = { P = $P$ N = 16 }
 }
 # What the change would do to its strength, kept as te_io_mg: the rule is changed, read and put
 # back. Scope: organization, with te_io_rn and te_io_rc.
@@ -613,6 +635,8 @@ te_io_rule_gain = {
 	te_io_rule_gain_one = { N = 12 }
 	te_io_rule_gain_one = { N = 13 }
 	te_io_rule_gain_one = { N = 14 }
+	te_io_rule_gain_one = { N = 15 }
+	te_io_rule_gain_one = { N = 16 }
 }
 te_io_rule_gain_one = {
 	if = {
@@ -631,7 +655,7 @@ te_io_rule_put_one = {
 		set_variable = { name = te_io_$P$_$N$ value = scope:te_io_rc }
 	}
 }
-te_io_picks_forget = {
+te_io_rule_picks_forget = {
 	te_io_pick_forget = { N = 1 }
 	te_io_pick_forget = { N = 2 }
 	te_io_pick_forget = { N = 3 }
@@ -646,6 +670,12 @@ te_io_picks_forget = {
 	te_io_pick_forget = { N = 12 }
 	te_io_pick_forget = { N = 13 }
 	te_io_pick_forget = { N = 14 }
+	te_io_pick_forget = { N = 15 }
+	te_io_pick_forget = { N = 16 }
+	te_io_var_forget = { N = te_io_ps }
+}
+te_io_picks_forget = {
+	te_io_rule_picks_forget = yes
 	te_io_var_forget = { N = te_io_qn }
 	te_io_var_forget = { N = te_io_qb }
 	te_io_var_forget = { N = te_io_qp }
@@ -739,7 +769,13 @@ te_io_draft = {
 				limit = { scope:te_io_fo = { is_player = yes } }
 				te_io_rules_picked = yes
 			}
+			else_if = {
+				# Not one that a start date draws up for itself.
+				limit = { te_past_start_date = yes }
+				te_io_set_ai = yes
+			}
 			te_io_weigh = yes
+			te_io_dues_mean = yes
 			set_variable = { name = te_io_mx value = te_io_mul_for }
 			te_io_name_pick = yes
 			if = {
@@ -1242,6 +1278,7 @@ te_io_activate = {
 			}
 		}
 		te_io_count = yes
+		te_io_chair_settle = yes
 		var:te_io_f = {
 			save_scope_as = te_io_fo
 			te_io_seat_mark = yes
@@ -1369,6 +1406,7 @@ te_io_seat_empty = {
 te_io_dissolve = {
 	te_jmap_io_drop = yes
 	scope:te_io_o = {
+		te_io_fund_return = yes
 		te_io_act_end = yes
 		te_io_joint_end = yes
 		te_io_jp_drop = yes
@@ -1855,6 +1893,8 @@ te_io_votes_clear = {
 		limit = { has_variable_list = te_io_kd }
 		clear_variable_list = te_io_kd
 	}
+	te_io_list_forget = { L = te_io_vl }
+	te_io_var_forget = { N = te_io_vt }
 }
 
 # ---- asking for a vote ------------------------------------------------------
@@ -1956,6 +1996,7 @@ te_io_ask_refused = {
 # one to admit a country under an embargo with a member.
 te_io_motion_close = {
 	set_variable = { name = te_io_mc value = 3 }
+	te_io_veto_settle = yes
 	if = {
 		limit = { var:te_io_mw ?= { is_country_alive = yes } }
 		var:te_io_mw = { save_scope_as = te_io_c }  # REVIEWED 2026-12-25 (tooltip_walk_new): the limit above tests it
@@ -2023,6 +2064,11 @@ te_io_motion_close = {
 				save_scope_value_as = { name = te_io_rn value = var:te_io_mr }
 				save_scope_value_as = { name = te_io_rc value = var:te_io_mv }
 				te_io_rule_put = { P = u }
+				if = {
+					limit = { scope:te_io_rn = 8 }
+					te_io_count = yes
+					te_io_chair_settle = yes
+				}
 			}
 			else_if = {
 				limit = { var:te_io_mt = 7 }  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
@@ -2106,6 +2152,10 @@ te_io_record_fill = {
 			limit = { scope:te_io_o = { has_variable = te_io_mr } }
 			set_variable = { name = te_io_mr value = scope:te_io_o.var:te_io_mr }
 			set_variable = { name = te_io_mv value = scope:te_io_o.var:te_io_mv }
+		}
+		if = {
+			limit = { scope:te_io_o = { has_variable = te_io_vt } }
+			set_variable = { name = te_io_vt value = scope:te_io_o.var:te_io_vt }
 		}
 		if = {
 			limit = { scope:te_io_o = { has_variable = te_io_ms } }
@@ -2197,6 +2247,7 @@ te_io_forecast = {
 		set_variable = { name = te_io_fy value = 0 }
 		set_variable = { name = te_io_fn value = 0 }
 		set_variable = { name = te_io_fz value = 0 }
+		set_variable = { name = te_io_fg value = 0 }
 		every_in_list = {
 			variable = te_io_m
 			limit = {
@@ -2244,6 +2295,10 @@ te_io_forecast = {
 			else_if = {
 				limit = { var:te_io_tl <= te_io_lean_against }  # REVIEWED 2026-12-28 (tooltip_walk): no button previews its effect; set just above
 				scope:te_io_o = { change_variable = { name = te_io_fn add = scope:te_io_c.te_io_weight } }
+				if = {
+					limit = { te_io_may_veto = yes }
+					scope:te_io_o = { change_variable = { name = te_io_fg add = 1 } }
+				}
 			}
 			else = {
 				scope:te_io_o = { change_variable = { name = te_io_fz add = scope:te_io_c.te_io_weight } }
@@ -2256,6 +2311,7 @@ te_io_forecast_clear = {
 	remove_variable = te_io_fy
 	remove_variable = te_io_fn
 	remove_variable = te_io_fz
+	te_io_var_forget = { N = te_io_fg }
 }
 # What the row's motion would come to, were the player to move it now: copied to the row
 # scope:te_io_rw. Only while nothing is before the members. Scope: none.
@@ -2284,6 +2340,7 @@ te_io_row_forecast_fill = {
 		set_variable = { name = te_io_fy value = scope:te_io_o.var:te_io_fy }
 		set_variable = { name = te_io_fn value = scope:te_io_o.var:te_io_fn }
 		set_variable = { name = te_io_fz value = scope:te_io_o.var:te_io_fz }
+		set_variable = { name = te_io_fg value = scope:te_io_o.var:te_io_fg }
 	}
 	te_io_motion_kind = { M = 0 }
 	scope:te_io_o = { te_io_forecast_clear = yes }
@@ -2399,6 +2456,11 @@ te_io_ai_standard = {
 		limit = {
 			exists = scope:te_io_mover
 			any_in_list = { variable = te_io_m this = scope:te_io_mover }
+			# None was found if only a player may move: then it is an earlier organization's.
+			scope:te_io_mover = {
+				is_player = no
+				te_io_may_move = yes
+			}
 			scope:te_io_mover = { te_io_standard_any = yes }
 		}
 		save_scope_value_as = { name = te_io_std value = scope:te_io_mover.te_io_standard_first }
@@ -2717,6 +2779,11 @@ te_io_ai_move = {
 		limit = {
 			exists = scope:te_io_mover
 			any_in_list = { variable = te_io_m this = scope:te_io_mover }
+			# None was found if only a player may move: then it is an earlier organization's.
+			scope:te_io_mover = {
+				is_player = no
+				te_io_may_move = yes
+			}
 		}
 		random_list = {
 			72 = {
@@ -2754,6 +2821,14 @@ te_io_ai_move = {
 					save_scope_as = te_io_c
 					save_scope_as = te_io_subj
 					te_io_ai_rule = yes
+				}
+			}
+			# Who proposes, who may veto, and the dues.
+			4 = {
+				scope:te_io_mover = {
+					save_scope_as = te_io_c
+					save_scope_as = te_io_subj
+					te_io_ai_order = yes
 				}
 			}
 			4 = {
@@ -3434,6 +3509,15 @@ te_io_repair_after_civil_war = {
 				te_io_heir = { L = te_io_l }
 				te_io_heir = { L = te_io_q }
 				te_io_heir = { L = te_io_tq }
+				te_io_heir = { L = te_io_cd }
+				te_io_heir = { L = te_io_cl }
+				if = {
+					limit = { var:te_io_ch ?= scope:te_cw_loser }
+					set_variable = { name = te_io_ch value = scope:te_io_c }
+				}
+				te_io_chair_heir = { N = 1 }
+				te_io_chair_heir = { N = 2 }
+				te_io_chair_heir = { N = 3 }
 				if = {
 					limit = { var:te_io_f = scope:te_cw_loser }
 					set_variable = { name = te_io_f value = scope:te_io_c }
@@ -3500,6 +3584,7 @@ te_io_teardown = {
 			every_in_list = {
 				list = te_io_gone
 				save_scope_as = te_io_o
+				te_io_fund_return = yes
 				te_io_joint_end = yes
 				te_io_list_empty = { L = te_io_hl }
 				destroy_container = yes
@@ -3603,6 +3688,9 @@ te_io_ev_set = {
 	te_io_ev_copy = { N = lg }
 	te_io_ev_copy = { N = lg_f }
 	te_io_ev_copy = { N = rck }
+	te_io_ev_copy = { N = ch }
+	te_io_var_forget = { N = te_io_ev_vt }
+	te_io_ev_copy = { N = vt }
 }
 te_io_ev_copy = {
 	if = {
@@ -3714,6 +3802,7 @@ te_io_show = {
 				set_variable = { name = te_io_pq value = 0 }
 			}
 			te_io_embargoes = yes
+			te_io_dues_show = yes
 			# The vote on the page is the one we ask others about.
 			if = {
 				limit = {
@@ -4077,6 +4166,7 @@ te_io_row = {
 				te_io_why = { N = subjects V = te_io_why_subjects }
 				te_io_why = { N = strength V = te_io_why_strength }
 				te_io_why = { N = asks V = te_io_why_asks }
+				te_io_why = { N = dues V = te_io_why_dues }
 				te_io_why_names = yes
 			}
 			# 0 has not voted, 1 for, 2 against, 3 nothing to vote on.

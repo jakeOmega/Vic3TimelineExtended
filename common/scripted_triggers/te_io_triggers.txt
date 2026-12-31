@@ -691,10 +691,7 @@ te_io_pick_open = {
 te_io_may_move = {
 	te_io_brought = no
 	save_temporary_scope_as = te_io_tc
-	trigger_if = {
-		limit = { scope:te_io_o.var:te_io_u_8 = 2 }
-		scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_tc }
-	}
+	scope:te_io_o = { te_io_proposes = { C = te_io_tc } }
 }
 # scope:te_io_subj takes its seat with no vote: whom it is for walks in at an open door, and
 # its founder's guest is a member.
@@ -1460,7 +1457,8 @@ te_io_joint_stands = {
 
 # Scope: organization.
 te_io_carried = {
-	var:te_io_y >= te_io_needed  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+	te_io_majority = yes
+	NOT = { has_variable = te_io_vt }
 }
 
 # ---- the window's buttons ---------------------------------------------------
@@ -1488,7 +1486,10 @@ te_io_btn_idle = {
 te_io_btn_may_move = {
 	custom_tooltip = {
 		text = te_io_need_proposer
-		te_io_may_move = yes
+		OR = {
+			te_io_may_move = yes
+			te_io_chair_lends = yes
+		}
 	}
 }
 te_io_btn_influence = {
@@ -1540,6 +1541,8 @@ te_io_rule_stands = {
 		te_io_rule_is = { N = 12 }
 		te_io_rule_is = { N = 13 }
 		te_io_rule_is = { N = 14 }
+		te_io_rule_is = { N = 15 }
+		te_io_rule_is = { N = 16 }
 	}
 }
 te_io_rule_is = {
