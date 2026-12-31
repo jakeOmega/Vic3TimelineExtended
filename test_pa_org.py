@@ -963,10 +963,12 @@ class UprisingTest(unittest.TestCase):
         self.assertIn("any_civil_war = { civil_war_progress >= 1 political_movement ?= { this = scope:te_pa_org_mv } }",
                       body)
         self.assertNotIn("exists = civil_war", body)
+        # Full progress with no rebels in the field is no war to join (Moluccas, test game of 2026-12-31).
+        self.assertIn("OR = { var:te_pa_org_cw ?= 1 owner ?= { nd_in_civil_war = yes } }", body)
 
     def test_the_countrys_stamp_and_the_self_checks_link_read_a_war_begun(self):
         monthly = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_monthly"))
-        self.assertIn("any_civil_war = { civil_war_progress >= 1 }", monthly)
+        self.assertIn("any_civil_war = { civil_war_progress >= 1 } nd_in_civil_war = yes }", monthly)
         self.assertNotIn("always = yes", monthly)
         joins = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_selfcheck_joins"))
         self.assertIn("civil_war ?= { civil_war_progress >= 1 }", joins)
