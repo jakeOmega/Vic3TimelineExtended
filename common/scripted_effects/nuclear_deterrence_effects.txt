@@ -2082,6 +2082,15 @@ nd_ai_review_posture = {
 			change_variable = { name = nd_ai_want_hardening add = 1 }
 		}
 	}
+	# A level is priced by its staff and goods, so a small economy pays a larger
+	# share for it: at most one where a level is dear.
+	if = {
+		limit = {
+			var:nd_ai_want_hardening > 1
+			nd_ai_hardening_level_gdp_pct > nd_ai_hardening_level_max_gdp_pct
+		}
+		set_variable = { name = nd_ai_want_hardening value = 1 }
+	}
 	if = {
 		limit = { in_default = yes }
 		set_variable = { name = nd_ai_want_safeguards value = 0 }
@@ -2092,6 +2101,8 @@ nd_ai_review_posture = {
 	set_variable = { name = nd_safeguards value = var:nd_ai_want_safeguards }
 	set_variable = { name = nd_hardening value = var:nd_ai_want_hardening }
 	nd_apply_posture_modifiers = yes
+	# What the arsenal costs, for tuning its prices from an observer game's log.
+	debug_log = "TE_NUCLEAR: type=upkeep; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; warheads=[THIS.ScriptValue('nd_stockpile')|0]; weekly=[THIS.ScriptValue('nd_upkeep_weekly')|0]; staff=[THIS.ScriptValue('nd_display_upkeep_staff')|0]; staff_price=[THIS.ScriptValue('nd_upkeep_staff_price')|2]; goods_price=[THIS.ScriptValue('nd_upkeep_goods_price')|0]; pct_gdp=[THIS.ScriptValue('nd_upkeep_gdp_pct')|3]"
 	# ---- what funding builds (2026-11-20 delivery spec §4.5) ---------------
 	# After the rival refresh above: the submarine test reads its figures.
 	nd_ai_choose_focus = yes
@@ -2137,7 +2148,8 @@ nd_ai_review_posture = {
 #  6. warheads.
 # When 3 and 4 both hold, a war or crisis with a country out of reach puts
 # range first, else submarines. A score of 0 never builds range: the
-# India-Pakistan rule. The walk's figures are local variables, read in this
+# India-Pakistan rule. Submarines count as available only while their upkeep is
+# within the AI's means (nd_ai_can_afford_submarines). The walk's figures are local variables, read in this
 # effect's own limits.
 nd_ai_choose_focus = {
 	if = {
@@ -2194,6 +2206,7 @@ nd_ai_choose_focus = {
 		if = {
 			limit = {
 				nd_proj_subs_available = yes
+				nd_ai_can_afford_submarines = yes
 				local_var:nd_rf_coastal > 0
 				OR = {
 					local_var:nd_rf_inland = 0
@@ -2211,6 +2224,7 @@ nd_ai_choose_focus = {
 		if = {
 			limit = {
 				nd_proj_subs_available = yes
+				nd_ai_can_afford_submarines = yes
 				OR = {
 					nd_ai_vulnerable_to_main_rival = yes
 					AND = {

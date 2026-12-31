@@ -12,7 +12,7 @@
 # uses (nuclear_deterrence_values.txt, nuclear_custody_values.txt); keep them in
 # step when a tuning number changes (test_nuclear_deterrence.py pins them).
 
-# Custody of the arsenal, part of the deterrent's upkeep (nd_upkeep_units_custody_recessed).
+# Custody of the arsenal, part of the deterrent's upkeep (nd_upkeep_readiness_factor).
 country_nd_custody_cost_mult = {
 	color = bad
 	percent = yes
