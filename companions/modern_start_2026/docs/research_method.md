@@ -5,6 +5,9 @@ Eleven countries open the campaign with part of the research done on technologie
 
 - **How:** `add_technology_progress` as the campaign opens. It takes points, written out, so the tool works them from the era's cost
   (450,000 in era 10, 800,000 in era 11). A country has to hold what the technology needs, or the game adds nothing: the tool checks that.
+- **What the game shows can be less.** A technology costs a quarter more for each one of the era before that the country lacks in its category
+  (`TECH_AHEAD_OF_TIME_PENALTY_FACTOR`), so China's and Russia's 40% of Advanced Fission shows as about 27% until they fill in era 10. The points are all there.
+  `build_research.py report` lists both shares.
 - **Which technologies:** ones that no country had finished on January 1, 2026 but some had in use or on trial. Generative AI is the
   one exception, as the United States and China open with it: they made 59 and 35 of 2025's notable models, against South Korea's 8.
 - **Which countries:** the leaders, by a published count or a plain first (on sale, on the grid, approved).
@@ -28,6 +31,8 @@ researching, China 4,199, France 2,145, Russia 1,263 and Britain 767. At that pa
 
 So growth in the first year should not change. Later the head starts bring what AI Agents and Autonomous Vehicles unlock some two years sooner.
 Whether the AI prefers a technology it has begun isn't known: in that game it kept to the one it had chosen on the first day, whatever firms added elsewhere.
+In the thirtieth, the first with head starts, none of the eleven countries was researching one of them in February, July or September.
+For countries behind in era 10 the game's own AI also counts the penalty against a technology (`TECH_COST_PENALTY_FACTOR`).
 
 ## China's software
 
@@ -38,6 +43,7 @@ method between February and December. A player can change over on the first day 
 
 The next run of `build_economy.py` will plan China on the new method from the first day: 241 levels for the same software in a trial run. It rewrites building files
 of most regions, so it wasn't committed with this change.
+The thirtieth test game had that plan: China opened with 240 levels, all on the new method, and had 265 in September.
 
-**To watch in the next game:** `TE_SELF_CHECK modern_start_research` in February, which names any row that is missing, and what the
-United States and China research in the first year.
+**To watch in the next game:** `TE_SELF_CHECK modern_start_research` in February, which names any row that is missing. In the
+thirtieth game it named twelve that were there, because it left out the penalty for technologies ahead of their time.

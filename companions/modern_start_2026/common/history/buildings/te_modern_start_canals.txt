@@ -1,0 +1,37 @@
+﻿# The three canals of the map. A strait of the artificial kind (vanilla's common/strait_definitions) opens only with its building, and
+# this start reads none of vanilla's opening buildings. Until these were placed no test game had a canal.
+BUILDINGS = {
+	# Opened in 1869, and Egypt's since 1956
+	s:STATE_SINAI = {
+		region_state:EGY = {
+			create_building = {
+				building = "building_suez_canal"
+				add_ownership = { country = { country = "c:EGY" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_canal" }
+			}
+		}
+	}
+	# Opened in 1914, and Panama's since the end of 1999
+	s:STATE_PANAMA = {
+		region_state:PNM = {
+			create_building = {
+				building = "building_panama_canal"
+				add_ownership = { country = { country = "c:PNM" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_canal" }
+			}
+		}
+	}
+	# Opened in 1895
+	s:STATE_SCHLESWIG_HOLSTEIN = {
+		region_state:GER = {
+			create_building = {
+				building = "building_kiel_canal"
+				add_ownership = { country = { country = "c:GER" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_canal" }
+			}
+		}
+	}
+}

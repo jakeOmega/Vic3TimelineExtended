@@ -67,6 +67,46 @@ def landmark_buildings() -> dict[str, str]:
     return found
 
 
+@cache
+def wonder_blocks() -> dict[str, str]:
+    """{building: its block} of the main mod's wonders."""
+    text = (REPO / "common/buildings/08_zz_te_wonders.txt").read_text(encoding="utf-8-sig")
+    return {m[1]: m[0] for m in re.finditer(r"^(building_\w+) = \{.*?^\}", text, re.M | re.S)}
+
+
+@cache
+def building_techs(name: str) -> frozenset[str]:
+    if name in wonder_blocks():
+        found = re.search(r"unlocking_technologies = \{([^}]*)\}", wonder_blocks()[name])
+        return frozenset(found[1].split()) if found else frozenset()
+    return frozenset(value(vanilla("buildings")[name][1], "unlocking_technologies") or ())
+
+
+def out_of_reach() -> dict[str, set[str]]:
+    """{building: its owners that lack its technology}. The game won't create one for them, not even from history."""
+    found: dict[str, set[str]] = {}
+    for row in table("buildings"):
+        if building_techs(f"building_{row['building']}") - build_people.nations()[row["tag"]][1]:
+            found.setdefault(f"building_{row['building']}", set()).add(row["tag"])
+    return found
+
+
+def without_tech(name: str, tags: set[str]) -> str:
+    """The main mod's building with no technology to unlock it. Where its `potential` asks the owner for one, the owners of 2026 pass."""
+    text = re.sub(r"\tunlocking_technologies = \{[^}]*\}\n\n?", "", wonder_blocks()[name])
+    passed = " ".join(f"c:{tag} ?= this" for tag in sorted(tags))
+    text = re.sub(r"owner \?= \{ (has_technology_researched = \w+) \}", rf"owner ?= {{ OR = {{ \1 {passed} }} }}", text)
+    return "REPLACE:" + re.sub(r"[ \t]*#.*", "", re.sub(r"(?m)^\s*#.*\n", "", text))
+
+
+def override_lines() -> list[str]:
+    lines = [STAMP, "# The game creates no building whose technology its owner lacks (test game 30: \"must have invented\"). These stand in countries",
+             "# that lack it, so in this start they are the main mod's buildings without the technology."]
+    for name, tags in out_of_reach().items():
+        lines += ["", f"# {', '.join(sorted(tags))}", without_tech(name, tags)]
+    return [*lines, ""]
+
+
 def building_problems() -> list[str]:
     known, found = landmark_buildings(), []
     placed = [f"building_{row['building']}" for row in table("buildings")]
@@ -78,6 +118,8 @@ def building_problems() -> list[str]:
     found += [f"{name}: one in the world" for name, n in Counter(placed).items() if n > 1 and name != "building_wonder_continental_union_hq"]
     found += [f"{row['building']}: {row['tag']} holds nothing in {row['state']!r}" for row in table("buildings")
               if row["tag"] not in holders().get(row["state"], {})]
+    found += [f"{name}: {' and '.join(sorted(tags))} can't have it without its technology, and it isn't the main mod's to change"
+              for name, tags in out_of_reach().items() if name not in wonder_blocks()]
     return found
 
 
@@ -234,6 +276,7 @@ def problems() -> list[str]:
 
 def outputs() -> dict[Path, str]:
     return {
+        ROOT / "common" / "buildings" / "zz_te_modern_start_landmarks.txt": "\n".join(override_lines()),
         ROOT / "common" / "history" / "buildings" / "te_modern_start_landmarks.txt": "\n".join(building_lines()),
         ROOT / "common" / "scripted_effects" / "te_modern_start_landmarks_table.txt": "\n".join(monument_lines()),
         ROOT / "common" / "scripted_effects" / "te_modern_start_landmarks_check.txt": "\n".join(check_lines()),
@@ -250,6 +293,7 @@ def main(argv: list[str]) -> int:
             if argv and not (path.exists() and path.read_text(encoding="utf-8-sig") == text):
                 found.append(f"out of date: {path.relative_to(REPO)} (run build_landmarks.py)")
             elif not argv:
+                path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(text, encoding="utf-8-sig", newline="\n")
     print("\n".join(found) or "ok")
     return int(bool(found))
