@@ -1,5 +1,5 @@
 ﻿# The 2026 start: the checks of the embargoes in March and September 2026, of the nuclear arsenals in April, of the two wars
-# in September and of the supply ships in February and September, once each, and the embargoes, the hold on first use and the will to fight on each month
+# in September and of the supply ships in April and September, once each, and the embargoes, the hold on first use and the will to fight on each month
 on_monthly_pulse = {
 	on_actions = {
 		te_modern_start_forces_month
@@ -12,14 +12,6 @@ te_modern_start_forces_month = {
 			limit = { NOT = { has_global_variable = te_modern_start_fronts_noted } }
 			set_global_variable = te_modern_start_fronts_noted
 			te_modern_start_fronts_note = yes
-		}
-		if = {
-			limit = {
-				NOT = { has_global_variable = te_modern_start_supply_ships_checked }
-				game_date >= 2026.2.1
-			}
-			set_global_variable = te_modern_start_supply_ships_checked
-			te_modern_start_supply_ships_check = yes
 		}
 		if = {
 			limit = {
@@ -36,6 +28,8 @@ te_modern_start_forces_month = {
 			}
 			set_global_variable = te_modern_start_forces_checked
 			te_modern_start_forces_check = yes
+			# Not sooner: the yards the start adds open empty, and North Korea's hires slowly
+			te_modern_start_supply_ships_check = yes
 		}
 		if = {
 			limit = {
