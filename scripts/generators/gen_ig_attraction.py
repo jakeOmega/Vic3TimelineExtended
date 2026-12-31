@@ -595,7 +595,7 @@ def _free_churches_lines(indent):
         f"text = {TT_FREE_CHURCHES}",
         "owner = {",
         "has_law_or_variant = law_type:law_total_separation",
-        "NOT = { has_law_or_variant = law_type:law_colonial_administration }",
+        "NOT = { has_law = law_type:law_colonial_administration }",
         "}",
         "}",
         "}",

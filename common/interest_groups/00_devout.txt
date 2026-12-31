@@ -595,7 +595,7 @@ ig_devout = {
 					text = te_ig_devout_free_churches_tt
 					owner = {
 						has_law_or_variant = law_type:law_total_separation
-						NOT = { has_law_or_variant = law_type:law_colonial_administration }
+						NOT = { has_law = law_type:law_colonial_administration }
 					}
 				}
 			}
