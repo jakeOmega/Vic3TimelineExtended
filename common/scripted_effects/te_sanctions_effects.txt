@@ -15,6 +15,7 @@
 #   te_sx_vx     whose land it has just taken, read five days later (te_sx_events.3)
 #   te_sx_av     whom it attacked last
 #   te_sx_aw     that war goes on
+#   te_sx_ac     it opened that war for land it claims. Written anew by each war, and read only with te_sx_c5
 #   te_sx_by     list: who sanctions it
 #   te_sx_gdp    their economies together
 #   te_sx_told   it had the event in the last year
@@ -93,6 +94,13 @@ te_sx_war_opened = {
 		limit = {
 			exists = scope:target
 			te_sx_play_aggression = yes
+		}
+		if = {
+			limit = { un_force_play_opens_with_return_state = yes }
+			scope:initiator = { set_variable = { name = te_sx_ac value = 1 } }
+		}
+		else = {
+			scope:initiator = { te_pa_drop = { VAR = te_sx_ac } }
 		}
 		scope:initiator = {
 			trigger_event = { id = te_sx_events.4 days = 1 }
@@ -520,8 +528,18 @@ te_sx_ai_year = {
 				}
 			}
 			save_scope_as = te_sx_pick
+			save_scope_as = te_sx_t
 			scope:te_sx_s = {
-				te_sx_lay = { ON = scope:te_sx_pick }
+				if = {
+					limit = { te_sx_ai_cares_fully = yes }
+					te_sx_lay = { ON = scope:te_sx_pick }
+				}
+				else = {
+					random = {
+						chance = te_sx_ai_claim_share
+						te_sx_lay = { ON = scope:te_sx_pick }
+					}
+				}
 			}
 		}
 	}

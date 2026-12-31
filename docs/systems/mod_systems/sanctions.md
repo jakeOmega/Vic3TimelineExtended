@@ -38,14 +38,14 @@ Any embargo does, however it was laid: the diplomatic action, an organization's 
 
 ## The AI
 
-Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with; a war of aggression on itself, an ally or a friend. Never on a friend, and only with half an embargo's influence to spare. An AI deep in influence deficit still drops pacts by a rule script can't reach; the log says so (`TE_SANCTIONS lost`), and it may lay them again a year later.
+Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with; a war of aggression on itself, an ally or a friend. A war on an ally or a friend opened to take land the attacker claims (a return play, `te_sx_ac`) moves it a third as often (`te_sx_ai_claim_share`), unless something else does too (`te_sx_ai_cares_fully`; the owner, 2026-12-31: a cause still, but with a lower chance). Never on a friend, and only with half an embargo's influence to spare. An AI deep in influence deficit still drops pacts by a rule script can't reach; the log says so (`TE_SANCTIONS lost`), and it may lay them again a year later.
 
 ## Organizations
 
 The joint embargo ([organizations](organizations.md), motion 7) takes a cause where there is one:
 
 - a member's embargo stands whatever its relations with the target (`te_io_joint_stands`);
-- the vote weighs the cause at +10 instead of the usual wariness of -20, and lifting it at -40 while it stands (`te_io_op_base`), where weariness grows otherwise;
+- the vote weighs the cause at +10 instead of the usual wariness of -20, or at -5 where it is only a war for claimed land, and lifting it at -40 while it stands (`te_io_op_base`), where weariness grows otherwise;
 - an AI member moves one on a country it cares about sanctioning, a rival or not (`te_io_ai_move`);
 - one laid for a cause ends with it (`te_io_jc`, `te_io_joint_month`), with no vote.
 
@@ -70,7 +70,7 @@ c:DDD = {						# DDD's sanctions stand in law, cause or no cause
 ```
 
 - **Land** needs the call above and the claim.
-- **A war of aggression** needs its call where the war is under way on day one, after the war is made: the cause then lasts as long as the war and two years. For a war already over it lasts two years from the start. A play that becomes a war later is read by itself.
+- **A war of aggression** needs its call where the war is under way on day one, after the war is made: the cause then lasts as long as the war and two years. For a war already over it lasts two years from the start. Where it was opened for land the attacker claims, add `set_variable = { name = te_sx_ac value = 1 }`. A play that becomes a war later is read by itself.
 - **The others** are read from the game itself: a nuclear program needs its funding (`nuclear_weapons_program_funding` 1 or more and a progress variable), a bomb in breach the treaty in force (`un_agency_iaea`), the `nuclear_power` modifier and `set_variable = un_npt_built_outside` (never joined) or `te_sx_npt_broken` (joined, then built), seized property its claim (`te_nz_claimant`), a pariah its infamy.
 - **`te_sx_lay` doesn't ask for a cause**, so a missing one shows two months on, when the AI lifts it: `TE_SANCTIONS cause_gone` in debug.log names the pair.
 - **Every sanction needs a cause of the table, or the Act.** An old quarrel with none (Cuba's) is what the Act is for.

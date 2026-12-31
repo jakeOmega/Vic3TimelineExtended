@@ -312,7 +312,8 @@ who defends themselves or joins either side does. It is no aggression to unify a
 region, fight for independence, liberate a country, contain a threat, carry out
 a UN mandate, take back land the enemy took from you by war, or go to war on a
 country that is waging a war of aggression itself. A claim alone doesn't excuse
-a war.
+a war, though AI countries sanction a war for claimed land only a third as
+often, unless they were the one attacked.
 
 Sanctions cost a quarter of an embargo's influence. You can lay them without
 bad relations or diplomatic relevance, and they stay while the cause does,

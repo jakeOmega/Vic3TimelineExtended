@@ -11,6 +11,17 @@ te_sx_any_cause = {
 		has_variable = te_sx_c5
 	}
 }
+# Country scope: the one cause that stands is a war it opened for land it claims.
+te_sx_only_claim_war = {
+	has_variable = te_sx_c5
+	has_variable = te_sx_ac
+	NOR = {
+		has_variable = te_sx_c1
+		has_variable = te_sx_c2
+		has_variable = te_sx_c3
+		has_variable = te_sx_c4
+	}
+}
 # Country scope: a cause stands that S may sanction it for. Seized property is its claimant's alone. S = a country.
 te_sx_cause_for = {
 	OR = {
@@ -130,13 +141,30 @@ te_sx_friend = {
 	}
 }
 # Country scope, saved as scope:te_sx_s: the cause for sanctions on scope:te_sx_t is one it cares about, and it is no friend
-# of that country itself.
+# of that country itself. It acts less readily on what it cares about but not fully (te_sx_ai_claim_share).
 te_sx_ai_cares = {
 	NOT = { this = scope:te_sx_t }
 	scope:te_sx_t = {
 		te_sx_cause_for = { S = scope:te_sx_s }
 		te_sx_friend = no
 	}
+	OR = {
+		te_sx_ai_cares_fully = yes
+		te_sx_ai_cares_for_attacked = yes
+	}
+}
+# Same scopes: it, an ally or a friend was attacked.
+te_sx_ai_cares_for_attacked = {
+	scope:te_sx_t = {
+		has_variable = te_sx_c5
+		var:te_sx_av ?= {
+			is_country_alive = yes
+			te_sx_friend = yes
+		}
+	}
+}
+# Same scopes: some reason of its own other than a war its friend's attacker opened for land it claims.
+te_sx_ai_cares_fully = {
 	OR = {
 		scope:te_sx_t = {
 			has_variable_list = te_sx_from
@@ -158,11 +186,11 @@ te_sx_ai_cares = {
 			scope:te_sx_t = { has_variable = te_sx_c4 }
 			"relations(scope:te_sx_t)" <= relations_threshold:poor
 		}
-		scope:te_sx_t = {
-			has_variable = te_sx_c5
-			var:te_sx_av ?= {
-				is_country_alive = yes
-				te_sx_friend = yes
+		AND = {
+			te_sx_ai_cares_for_attacked = yes
+			OR = {
+				scope:te_sx_t = { NOT = { has_variable = te_sx_ac } }
+				scope:te_sx_t = { var:te_sx_av ?= scope:te_sx_s }
 			}
 		}
 	}

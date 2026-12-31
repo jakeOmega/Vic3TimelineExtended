@@ -113,6 +113,12 @@ class CausesTest(unittest.TestCase):
         for name in ("te_io_play_no_attack", "dp_contain_threat", "dp_independence", "te_sx_aw", "te_sx_from"):
             self.assertIn(name, excused)
 
+    def test_a_war_for_claimed_land_is_a_cause_the_ai_heeds_less(self):
+        """The owner, 2026-12-31. Both roads, its own sanctions and an organization's, ask the same."""
+        self.assertNotIn("te_sx_ac", block(TRIGGERS, "te_sx_any_cause") + block(TRIGGERS, "te_sx_cause_for"))
+        for body in (block(EFFECTS, "te_sx_ai_year"), block(IO_EFFECTS, "te_io_ai_move")):
+            self.assertRegex(body, r"te_sx_ai_cares_fully = yes[^¤]*chance = te_sx_ai_claim_share")
+
     def test_a_war_of_aggression_outlasts_the_war_by_a_set_time(self):
         """te_sx_c5 is only ever set for a time, and set anew only while the war is on."""
         for name in ("te_sx_attacked", "te_sx_causes"):
