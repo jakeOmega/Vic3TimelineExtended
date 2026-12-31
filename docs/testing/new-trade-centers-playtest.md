@@ -12,16 +12,16 @@ Every grant and purchase also writes a `TE_NEW_TRADE:` line with the gap, the me
 
 ## Does it help? (the owner's condition for the bonus, 2026-12-31)
 
-The bonus stays only if a test game shows it helps. From one save just before Canada leaves Britain's market (1946 start, 1949):
+The bonus is off (`te_nct_bridge_on`) until a test game shows it helps. From one save just before Canada leaves Britain's market (1946 start, 1949):
 
 | Run | Centers | Bonus |
 |---|---|---|
 | A | none | no |
 | B | the start's own 24 | no |
-| C | the rule | no (`te_nct_bridge_on = { always = no }`) |
-| D | the rule | yes |
+| C | the rule | no, as merged |
+| D | the rule | yes (`te_nct_bridge_on = { always = yes }`) |
 
-Read GDP after one year and the staffed levels and cash after five. C should do at least as well as B after a year, with four fifths of its levels staffed after five. D stays if its GDP after a year is above C's. Then Japan (the start's 15 against the rule's own figure, which the estimate puts at 47 and is the least trusted) and a few releases in an 1836 game, one of them small and one without a coast.
+Read GDP after one year and the staffed levels and cash after five. C should do at least as well as B after a year, with four fifths of its levels staffed after five. The bonus is switched on if D's GDP after a year is above C's. Then Japan (the start's 15 against the rule's own figure, which the estimate puts at 47 and is the least trusted) and a few releases in an 1836 game, one of them small and one without a coast.
 
 ## Look for
 

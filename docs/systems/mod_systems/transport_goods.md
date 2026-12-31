@@ -84,7 +84,7 @@ A country that leaves a shared market keeps its factories and loses the trade be
 | Step | When | What |
 |---|---|---|
 | `te_new_trade.1` | a week after independence | half of them, in one to three states: those with a center first, then incorporated ones, then by GDP; new ones only where the world market can be reached |
-| `.4` | monthly for a year | the bonus: ten trade slots for each given level without staff, less a twelfth each month (`te_nct_first_traders`; switch `te_nct_bridge_on`) |
+| `.4` | monthly for a year | the bonus: ten trade slots for each given level without staff, less a twelfth each month (`te_nct_first_traders`; switch `te_nct_bridge_on`, off until its test game shows it helps) |
 | `.2` | a year later | measured again; the rest, only into centers with 80% staff, a profit and half their cash (the base game's own test for expanding) |
 | `.3` | yearly, five times | given levels that stand empty close, all but one in each state; what the country built or bought is left alone |
 | `.5`, `.6`, `.7` | eight days after leaving a shared market | the offer, all the levels or half, and its purchase |

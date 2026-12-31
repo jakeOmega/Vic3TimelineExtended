@@ -8,9 +8,10 @@ te_nct_on = {
 	always = yes
 }
 
-# Scope: any. The switch for the first year's trade bonus alone (te_nct_first_traders). Its test game decides whether it stays.
+# Scope: any. The switch for the first year's trade bonus alone (te_nct_first_traders). Off until its test game shows that it
+# helps (owner, 2026-12-31; docs/testing/new-trade-centers-playtest.md). On, chapter 3 of the player guide needs a sentence.
 te_nct_bridge_on = {
-	always = yes
+	always = no
 }
 
 # Scope: country. It leads a market of its own. te_nct_skip is a start's way to keep a country out.

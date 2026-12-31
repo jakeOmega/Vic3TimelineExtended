@@ -516,9 +516,8 @@ method is researched.
 A newly independent country with a market of its own is given Trade Centers,
 sized by how far its supply and demand differ. Half open within days. The rest
 follow a year later if the first have staff, profit and cash, and given levels
-that stay empty close over the next five years. In the first year those without
-staff still trade, a little less each month. A country that leaves a power bloc's
-market is offered the same centers at the price of building them.
+that stay empty close over the next five years. A country that leaves a power
+bloc's market is offered the same centers at the price of building them.
 
 Railways and ports add infrastructure for every level, whether or not the
 level is staffed. The AI doesn't subsidize either: a state that needs more of
