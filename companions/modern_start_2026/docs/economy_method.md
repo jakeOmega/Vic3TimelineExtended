@@ -71,6 +71,14 @@ countries, since the Congo is too poor in the plan to run more mines.
   China stood at 0.95 and 0.99, the United States at 1.00 and 1.10, India at 0.98 and 0.98, Russia at 1.01 and 1.02, Japan at 1.09 and 1.03, Germany at
   1.02 and 0.98, France at 1.03 and 0.95, Italy at 1.04 and 0.92, Britain at 0.96 and 0.93 and Taiwan at 0.90 and 1.00.
   `measured` turns that into more or fewer buildings, part of the way and by 1.6 times at most; Britain and Italy are at that limit.
+  China, India and Indonesia were set again after the thirty-third (0.92 and 0.92, 0.90 and 0.88, 0.92 and 0.91). Their plans stop at this limit
+  and not for want of workers, and it had been set while the plan counted too few of their town centers. Once it counted them all, their factories
+  and farms had to make room, and China's made 11% less. America's row stays: its share is above its income's, but fewer buildings
+  would leave its people without work.
+- **Metals for chips.** That game opened with 2% less tech metals made than used. By September the AI had opened 76 rare earth mines in California beside
+  the 22 there, and those were nearly half of what America's industry had gained since February. The plan counted mines for what the world used in its first pass, before trade,
+  and the finished plan used more. It now counts mines a second time for what the finished plan uses, and asks for more of these metals (`SCARCE`), so that
+  it opens with a surplus like the games before, in which no such mines were opened.
   Two games on one economy have differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says
   little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since

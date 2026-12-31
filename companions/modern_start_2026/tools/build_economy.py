@@ -183,8 +183,10 @@ SMALL = 5e5                 # the people below which a state has no power grid o
 # Coal had 1.25 and lead 1.2, and opened the thirteenth test game a quarter to a third below their base price
 # Software opened the twenty-first at 1.15 and fertilizer at 1.12, and the AI built both all year. At 1.6 software opened the
 # twenty-third at 1.02, and the AI made 74% more by December and brought it to 0.81. At 2.1, in the twenty-sixth, 0.91, 38% and 0.80. More chips than this cost Taiwan a quarter of its output in the estimate
-SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
+SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_metals": 1.45, "sulfur": 1.1, "iron": 1.0,
           "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 2.8, "fertilizer": 1.2}
+# Tech metals opened the thirty-third test game with 2% fewer than were used, and by September the AI had opened enough rare earth mines for 21% more, nearly
+# all of them in America. With 19% more to begin with, as in the games before, it opened none. Mines open at nine tenths of what they are asked for
 BUILDERS = 1.1              # construction a week for a million people with an income of 1,000 dollars, beyond repairs. At 1.45 the sites of the
                             # twenty-first test game asked for 93,000 in February and got 82,000. At 1.75, in the twenty-second, builders kept
                             # three quarters of their crews and sold at 0.73 of the base price. At 1.5, in the twenty-third, with investors who
@@ -1246,6 +1248,12 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
     return made
 
 
+def uses(members: list[Territory], good: str) -> float:
+    """What a balanced country uses of a good itself: its people and its industry, not what it sells abroad."""
+    return (sum(max(0.0, wants(t, {}).get(good, 0) * t.living - t.garden.get(good, 0)) for t in members)
+            + sum(max(0.0, -r.goods.get(good, 0)) * x for t in members for r, x in zip(t.recipes, t.levels)))
+
+
 def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[float, float]]],
           dug: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
     """What each market would buy from the others (positive) and sell to them, for goods tied to land."""
@@ -1423,6 +1431,18 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
                     part.lasting, part.settled = lasts, settles
         books = balance({})
         flows = trade(found, books, dig(found, books))
+        books = balance(flows)
+        # Mines again, for what these plans use: with trade the world made a fifth more chips than without in one run, and a tenth fewer in another.
+        # The industries of MADE keep the first plan's, or steel and cars would follow each other down
+        own = {tag: {good: (made, uses(members, good)) for good, (made, _) in books[tag].items()} for tag, members in found.items()}
+        first = {tag: dict(members[0].mined) for tag, members in found.items()}
+        again = {good: by_tag for good, by_tag in dig(found, own).items() if good in DUG}
+        pits = {mine for mines in DUG.values() for mine in mines}
+        for tag, members in found.items():
+            members[0].mined = {b: members[0].mined.get(b, x) if b in pits else x for b, x in first[tag].items()}
+        ores = trade(found, own, again)
+        flows = {tag: {**{g: x for g, x in flows.get(tag, {}).items() if g not in DUG},
+                       **{g: x for g, x in ores.get(tag, {}).items() if g in DUG}} for tag in flows.keys() | ores.keys()}
         books = balance(flows)
         # A market short of what it promised to sell sells less, and the buyers get that much less
         for good in {good for flow in flows.values() for good in flow}:
