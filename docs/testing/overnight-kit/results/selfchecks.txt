@@ -1,5 +1,0 @@
-== part1
-      1 TE_SELF_CHECK BROKEN reb_civil_war_handover seat=Moluccas (its movement's war has begun and the seat still holds the record: on_revolution_start and on_secession_start did not match it) date=December 27, 1975
-== part2
-== part3
-== part4

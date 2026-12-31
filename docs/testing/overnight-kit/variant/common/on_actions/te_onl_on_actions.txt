@@ -1,5 +1,0 @@
-﻿# Overnight log (test only): lines starting TE_ONL.
-on_monthly_pulse = { on_actions = { te_onl_monthly } }
-te_onl_monthly = {
-	effect = { te_onl_month = yes }
-}
