@@ -2,6 +2,7 @@
 # Variables: te_mob_since  this country called one; taken off with it
 #            te_mob_spent  no new one for now: a year after ending one in the middle of a war. A start date whose armies already
 #                          count the called up sets it for as long as it likes
+#            te_mw_odds_against, te_mw_odds_for  timed: the enemies' army strength over our side's, and the reverse
 
 te_mob_call = {
 	custom_tooltip = {
@@ -93,6 +94,66 @@ te_mob_month = {
 				te_mob_ai_done = yes
 			}
 			te_mob_end = yes
+		}
+	}
+}
+
+# Monthly, a country at war that knows War Propaganda: the army strength of its side in its wars against its enemies'. Against
+# overwhelming odds home soil holds nobody up (te_mw_home_support), and with them on its side a country that has guided weapons
+# breaks through: a won battle takes up to three times the ground it would (owner, 2026-12-31: an overwhelming attack is over
+# quickly; in the first test game the United States needed seven months for one Mexican state).
+te_mw_weigh_sides = {
+	save_scope_as = te_mw_me
+	set_local_variable = { name = te_mw_ours value = army_power_projection }
+	set_local_variable = { name = te_mw_theirs value = 0 }
+	every_scope_war = {
+		every_war_participant = {
+			limit = {
+				NOT = { this = scope:te_mw_me }
+			}
+			if = {
+				limit = { has_war_with = scope:te_mw_me }
+				change_local_variable = { name = te_mw_theirs add = army_power_projection }
+			}
+			else = {
+				change_local_variable = { name = te_mw_ours add = army_power_projection }
+			}
+		}
+	}
+	set_variable = {
+		name = te_mw_odds_against
+		value = {
+			value = local_var:te_mw_theirs
+			divide = {
+				value = local_var:te_mw_ours
+				min = 1
+			}
+			max = 100
+		}
+		days = 45
+	}
+	set_variable = {
+		name = te_mw_odds_for
+		value = {
+			value = local_var:te_mw_ours
+			divide = {
+				value = local_var:te_mw_theirs
+				min = 1
+			}
+			max = 100
+		}
+		days = 45
+	}
+	remove_modifier = te_mw_breakthrough_modifier
+	if = {
+		limit = {
+			has_technology_researched = precision_guided_munitions
+			te_mw_breakthrough_now > 0
+		}
+		add_modifier = {
+			name = te_mw_breakthrough_modifier
+			multiplier = te_mw_breakthrough_now
+			days = 45
 		}
 	}
 }

@@ -85,6 +85,11 @@ about 30% of what you could before them.
 Drones favor whoever holds the ground, but only a country that has them. An
 attacker with the same technology needs about a fifth more soldiers to win.
 
+**Overwhelming force.** When your side's armies are more than three times as
+strong as all your enemies' together and you have Precision Guided Munitions,
+won battles take more ground, up to +200% at ten times their strength. The same
+odds wear away what defending their own soil gives the other side.
+
 **General Mobilization** calls up the rest. It is a decision while you are at
 war, from Network Centric Warfare or Unmanned Aerial Vehicles, under
 Professional Army, National Militia, Mass Conscription or Revolutionary Guard.
@@ -346,7 +351,7 @@ The mod adds weekly lines to the war support breakdown.
 | Enemy communications disruption | An enemy in this war runs a communications-disruption operation against you | −0.25 |
 | Enemy nuclear arsenal | An enemy has nuclear weapons, you don't, and neither a nuclear-armed guarantor nor your overlord's nuclear umbrella covers you | −0.25 |
 | Shelters and civil defense | Enemy nuclear arsenal applies and you have Civil Defense, from a [nuclear taboo event](14-nuclear.md#nuclear-taboo-events) | +0.125 |
-| Defending our own soil | You know War Propaganda, an enemy who attacked you wants your incorporated land or your country, and less than half of it is occupied | +1.5, falling to 0 as half the country is lost |
+| Defending our own soil | You know War Propaganda, an enemy who attacked you wants your incorporated land or your country, and less than half of it is occupied | +1.5, falling to 0 as half the country is lost, or as the enemies' armies grow from three to ten times as strong as your side's |
 | Most of the country is lost | You know War Propaganda and more than half your country is occupied | Up to −4 |
 | General Mobilization | You called one ([Modern wars](#modern-wars)) | −0.75, or −0.25 while you defend your own soil |
 | Our cities are bombed | An enemy's bombers damage your [cities](#strategic-air-war) | Up to −3 at first, easing to −1 over a year |

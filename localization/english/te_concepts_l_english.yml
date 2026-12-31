@@ -4288,6 +4288,7 @@
  te_mob_call_decision_desc:0 "Our army is built from trained soldiers and guided weapons, and few civilians are drafted. In a long war we can call up the rest."
  te_mob_end_decision_desc:0 "The men and women called up for this war can go home before it is over."
  te_month_may:0 "May"
+ te_mw_breakthrough_modifier_desc:0 "Our side's armies are far stronger than all our enemies' together, and guided weapons let us drive on after each victory."
  te_neutrality:0 "Neutrality"
  te_neutrality_article_short_desc:0 "[SOURCE_COUNTRY.GetNameNoFormatting] will join no alliance against [TARGET_COUNTRY.GetNameNoFormatting] or anyone else"
  te_neutrality_desc:0 "A promise to stand between the powers and with none of them. The country keeps its army and its trade, and gives up its allies."

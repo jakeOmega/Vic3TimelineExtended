@@ -86,7 +86,7 @@ The worst-case mod-added negative `decrease` sum is −0.60 (`/modifier-grants/c
 
 From the 2026 start's special rules, made general (owner, 2026-12-31): an even war between modern armies lasts, and an
 overwhelming attack still wins quickly, because the loser's war support collapses. No rule names a country.
-`test_modern_wars.py` runs both wars on the script's numbers. **Not seen in game yet**: `docs/testing/probes/modern_wars_2026_12_31/`.
+`test_modern_wars.py` runs both wars on the script's numbers. One test game has run: `docs/testing/probes/modern_wars_2026_12_31/`.
 
 **The draft.** Five vanilla technologies add 0.2 each to `state_conscription_rate_mult`, so from War Propaganda a country drafts
 twice what its law says. Modern weapons need fewer, longer trained soldiers: Precision-Guided Munitions takes 0.4 back, Network
@@ -98,13 +98,20 @@ conscription, −10 legitimacy, −25% migration attraction and war support each
 needs a war, Network Centric Warfare or Unmanned Aerial Vehicles (before them every draft is a mass draft), and one of four army
 laws. A decision calls it and another ends it, and it lapses at peace. After ending one in the middle of a war a country waits a
 year (`te_mob_spent`); a start date whose armies already count the called up sets that variable for as long as it likes. An AI
-country calls it when an enemy has the larger army or holds 2% of its land, while its war support is 30 or more in a war for its
+country calls it when an enemy has the larger army, conscripts counted, or holds 2% of its land, while its war support is 30 or more in a war for its
 own soil, or 50 abroad. It ends it when war support abroad falls under 20.
 
 **Drones** give a country that has Unmanned Aerial Vehicles +50% army defense: against an equal, the attacker needs about 1.2
 times the men, and an army three times as large or a generation ahead still breaks through. Autonomous Weapons and Swarm
 Technology each give +20% army offense, the attacker's answer. **Guided weapons** (Precision-Guided Munitions, Network Centric
 Warfare) make a won battle take 25% more ground each (`unit_occupation_mult`).
+
+**Overwhelming odds.** Each month `te_mw_weigh_sides` compares the army power projection of a country's side in its wars with its
+enemies'. From three times the strength up to ten, home soil's war support fades to nothing for the weaker side, and a country with
+Precision-Guided Munitions on the stronger one gets `te_mw_breakthrough_modifier`, up to +200% occupation. Every enemy counts, so a
+country with one weak enemy and one strong gets nothing. Added after the first test game (2026-12-31): Argentina and Brazil, equal,
+were still fighting after eight months with nothing occupied, but the United States won every battle against Mexico, held 15% of it
+after seven months, and won only because a war goal it occupies enforces itself. **The odds are not seen in game yet.**
 
 **Home soil.** `te_mw_defends_home` holds for a country with an incorporated state (or itself) as an enemy's war goal, in a war
 that neither it nor its side started. Whoever joins a defender without being a target gets nothing, and neither side of a

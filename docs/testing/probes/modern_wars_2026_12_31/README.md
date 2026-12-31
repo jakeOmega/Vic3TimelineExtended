@@ -1,8 +1,8 @@
 # Modern wars: an even one and a lopsided one, side by side
 
 One launch, about 50 minutes: the 1946 start as Sweden, where Argentina and Brazil are about equal and the United States and Mexico are not.
-All four are run by the AI. Argentina, Brazil and the United States get the modern weapon technologies, Mexico does not. Not run yet. It
-answers what the owner asked for (2026-12-31): an even modern war lasts, and an overwhelming attack is over quickly because the loser's
+All four are run by the AI. Argentina, Brazil and the United States get the modern weapon technologies, Mexico does not. Run once,
+before overwhelming odds were a rule (below). It answers what the owner asked for (2026-12-31): an even modern war lasts, and an overwhelming attack is over quickly because the loser's
 war support collapses (`docs/systems/mod_systems/war.md`, "Modern Wars").
 
 **Before:** the owner's word for this launch, no other game open, and a test copy of this branch: no
@@ -15,14 +15,31 @@ the installed mod with `--add-mod`, and a copy of the 1946 start's folder goes i
     P=docs/testing/probes/modern_wars_2026_12_31
     # with `start` as for any check in the 1946 start, as Sweden:
     --add-mod '<variant folder>' --add-mod '<1946 start folder>' \
-    --setup mw_setup=$P/mw_setup.txt --setup mw_war=$P/mw_war.txt --setup mw_list=$P/mw_list.txt
+    --setup mw_setup=$P/mw_setup.txt --setup mw_war=$P/mw_war.txt --setup mw_list=$P/mw_list.txt \
+    --setup mw_war_state=$P/mw_war_state.txt
 
+`start` can't make its own fresh save in the 1946 start (its run ends in January 1836) and `fixture --until` takes no `--add-mod`: make a
+save of the first days of 1946 with an unattended run that loads the same variants, and name it in `--save`.
+
+0. `advance` past January 10: until then the once-a-game check `conscription_term_read` takes the setup's technologies for a fault.
 1. `run-setup mw_setup`, `advance 35`, `run-setup mw_list`: the armies before the war. Note the battalions.
-2. `run-setup mw_war`, `advance 7`, `run-setup mw_list`. The log says who attacks whom. If a third country joined, note it.
+2. `run-setup mw_war`, `advance 7`, `run-setup mw_list`. The log says who attacks whom. If a third country joined, note it. If the United States aren't at war,
+   `run-setup mw_war_state`.
 3. Eight times: `advance 28`, `run-setup mw_list`. Stop early once Mexico is at peace and three months have passed.
 4. `selfchecks`, `stop`, the log triage.
 
 Four weeks a step, because Mexico may fall in two months.
+
+## First run (2026-12-31, on bdb134edf)
+
+- **Even:** Argentina (22 battalions) and Brazil (24) were still at war after eight months, almost nothing occupied, two of three battles
+  won by the defender. Brazil's war support stayed at 100, Argentina's fell to 75. Argentina called a General Mobilization in the first
+  month. `mw_home_soil` and `mob_amendment` read OK.
+- **Lopsided:** the United States sent 139 of 269 battalions against Mexico's 15 and its conscripts and won every battle on record, but
+  held 6% of Mexico after four months and 15% after seven. The war ended then because the goal, Rio Grande, had been held long enough,
+  with Mexico's war support still in the 60s. Collapse never began. That is why the odds count now, and why the goal is a regime change.
+- **Batteries:** none built. The call was behind Bombing Aircraft, which neither country had. Now it isn't, and the setup gives both
+  countries that technology and five Air Base levels, since batteries are built only against an enemy whose bombers reach.
 
 ## Read
 
@@ -33,8 +50,9 @@ Search every `debug.log` generation for `TE_QA_MW`, `mw_home_soil` and `mob_amen
 | `mw_home_soil` | OK | BROKEN: `is_target_of_wargoal` or the play's initiator doesn't answer in a war. Fallback: give the line to the play's target alone |
 | Brazil, the first months | "defends its own soil", `home` near 1.5, war support falling slowly or not at all | See above |
 | Brazil and Argentina after eight months | Both still at war, neither past about a quarter occupied | One overran the other: compare the battalions first. If they were about equal, drones' +50% is too little |
+| The United States, Mexico | `breakthrough` near 2 for the one from the second month, `overwhelmed` near 1 and `home` near 0 for the other. Argentina and Brazil: 0 | 0 for all: compare the `power` figures. If the odds are under three to one there, lower `te_mw_odds_from` |
 | Mexico | `occupied` rising past 0.5 within three months, `collapse` below 0, war support at 25 or less within about two months of that, then peace | It holds out while overrun: raise `te_mw_collapse_full`. The front never moves: read whether the United States sent an army at all before changing a number |
 | "general mobilization" | Brazil or Argentina within a few months of having the smaller army or losing land; `mob_amendment` OK; the battalions grow after it | Never: read `te_mob_ai_wants` for them |
 | `ground_air_defense` | Rises for Brazil or Argentina if they are bombed and can pay | Nothing built in eight months: read `te_aw_ai_can_afford_battery` |
 
-**The owner's numbers to judge here:** +50% defense for drones, +1.5 for home soil, −4 for collapse.
+**The owner's numbers to judge here:** +50% defense for drones, +1.5 for home soil, −4 for collapse, three to ten times the strength for overwhelming odds.

@@ -244,7 +244,7 @@ or one a month at war with an enemy in reach (`te_aw_ai_order_base`). The level 
 the market's price, comes out of the treasury (`te_aw_ai_level_build`, 2026-12-31), as garrisons do: in the government's queue half
 the countries that ordered a base never got one. It puts them first in
 states next to an enemy or across a sea from one, and in peace next to a rival (`te_aw_base_ai_value`), spread out and
-where there are people to staff them (`te_aw_base_site_rank`). **Batteries.** At war with an enemy in reach, an AI country that knows Missile Defense Systems puts them on its Military
+where there are people to staff them (`te_aw_base_site_rank`). **Batteries.** At war with an enemy in reach, an AI country that knows Missile Defense Systems, with or without bombers of its own, puts them on its Military
 Bases, and builds more bases, a level a month, which stands at once and is paid from the treasury like its Air Bases
 (`te_aw_ai_order_batteries`, 2026-12-31): one for every eight battalions,
 60 at most, where a level's upkeep of about £1,800 a week and its building fit the same shares of its surplus as an Air

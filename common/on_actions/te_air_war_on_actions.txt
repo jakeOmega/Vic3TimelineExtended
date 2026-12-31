@@ -23,6 +23,14 @@ te_aw_monthly_country = {
 				NOT = { is_country_type = decentralized }
 			}
 			te_aw_ai_order_bases = yes
+		}
+		# With or without bombers of its own.
+		if = {
+			limit = {
+				is_ai = yes
+				te_air_war_on = yes
+				NOT = { is_country_type = decentralized }
+			}
 			te_aw_ai_order_batteries = yes
 		}
 		if = {

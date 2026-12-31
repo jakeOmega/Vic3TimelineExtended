@@ -4,7 +4,45 @@ te_mw_home_full = 1.5
 # Where the pull of home is spent, and the slide to the end begins: this part of the country in enemy hands.
 te_mw_home_fade = 0.5
 te_mw_collapse_full = -4
-# SCOPE: country. Full while the country is whole, none once half of it is occupied.
+# Overwhelming odds: from three times the other side's army strength they begin to tell, at ten times nothing holds.
+te_mw_odds_from = 3
+te_mw_odds_full = 10
+# Extra ground a won battle takes at full odds, times te_mw_breakthrough_modifier's +100%.
+te_mw_breakthrough_full = 2
+# SCOPE: country, both. te_mw_odds_against and te_mw_odds_for are this month's strengths compared (te_mw_weigh_sides), 0 to 1 here.
+te_mw_overwhelmed = {
+	value = 0
+	if = {
+		limit = { has_variable = te_mw_odds_against }
+		add = var:te_mw_odds_against
+		subtract = te_mw_odds_from
+		divide = {
+			value = te_mw_odds_full
+			subtract = te_mw_odds_from
+		}
+	}
+	min = 0
+	max = 1
+}
+te_mw_overwhelming = {
+	value = 0
+	if = {
+		limit = { has_variable = te_mw_odds_for }
+		add = var:te_mw_odds_for
+		subtract = te_mw_odds_from
+		divide = {
+			value = te_mw_odds_full
+			subtract = te_mw_odds_from
+		}
+	}
+	min = 0
+	max = 1
+}
+te_mw_breakthrough_now = {
+	value = te_mw_overwhelming
+	multiply = te_mw_breakthrough_full
+}
+# SCOPE: country. Full while the country is whole, none once half of it is occupied, and none against overwhelming odds.
 te_mw_home_support = {
 	value = 1
 	subtract = {
@@ -12,6 +50,10 @@ te_mw_home_support = {
 		divide = te_mw_home_fade
 	}
 	min = 0
+	multiply = {
+		value = 1
+		subtract = te_mw_overwhelmed
+	}
 	multiply = te_mw_home_full
 }
 # Past half, down to the full 4 a week where all of it is occupied, on top of the base game's own loss for occupation.

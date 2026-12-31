@@ -67,7 +67,7 @@ te_mob_may_call = {
 	NOT = { is_country_type = decentralized }
 }
 # An AI country calls it while its people still back the war (30, or 50 abroad) and it needs the men: an enemy has the larger
-# army, or stands on its land.
+# army, conscripts counted, or stands on its land.
 te_mob_ai_wants = {
 	te_mob_may_call = yes
 	te_mob_called = no
@@ -75,7 +75,7 @@ te_mob_ai_wants = {
 	save_temporary_scope_as = te_mw_self
 	OR = {
 		enemy_occupation >= 0.02
-		any_enemy_in_war = { army_size > scope:te_mw_self.army_size }
+		any_enemy_in_war = { army_size_including_conscripts > scope:te_mw_self.army_size_including_conscripts }
 	}
 	any_scope_war = {
 		OR = {

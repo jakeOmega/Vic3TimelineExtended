@@ -6,6 +6,14 @@ c:ARG ?= {
 	add_technology_researched = network_centric_warfare
 	add_technology_researched = unmanned_aerial_vehicles
 	add_technology_researched = missile_defense_systems
+	add_technology_researched = bombing_aircraft
+	capital = {
+		extended_timeline_build_specified_building_level = {
+			SPEC_TYPE = building_air_base
+			SPEC_LEVEL = 5
+			SPEC_OWNER = owner
+		}
+	}
 }
 c:BRZ ?= {
 	add_technology_researched = war_propaganda
@@ -13,6 +21,14 @@ c:BRZ ?= {
 	add_technology_researched = network_centric_warfare
 	add_technology_researched = unmanned_aerial_vehicles
 	add_technology_researched = missile_defense_systems
+	add_technology_researched = bombing_aircraft
+	capital = {
+		extended_timeline_build_specified_building_level = {
+			SPEC_TYPE = building_air_base
+			SPEC_LEVEL = 5
+			SPEC_OWNER = owner
+		}
+	}
 }
 c:USA ?= {
 	add_technology_researched = war_propaganda

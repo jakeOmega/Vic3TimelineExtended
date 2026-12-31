@@ -3,6 +3,7 @@ on_monthly_pulse_country = {
 	on_actions = {
 		te_mob_monthly
 		te_mw_monthly
+		te_mw_monthly_sides
 	}
 }
 te_mob_monthly = {
@@ -26,5 +27,15 @@ te_mw_monthly = {
 	}
 	effect = {
 		te_mw_check_home = yes
+	}
+}
+# The odds are read by the day's war support, so a month late at most; they run out by themselves after the war.
+te_mw_monthly_sides = {
+	trigger = {
+		is_at_war = yes
+		has_technology_researched = war_propaganda
+	}
+	effect = {
+		te_mw_weigh_sides = yes
 	}
 }

@@ -92,14 +92,18 @@ class BattleTests(unittest.TestCase):
 class WarSupportTests(unittest.TestCase):
     """War support week by week, from vanilla's defines and the lines the mod adds."""
 
-    def home(self, occupied):
-        return number(VALUES, "te_mw_home_full") * max(0, 1 - occupied / number(VALUES, "te_mw_home_fade"))
+    def odds(self, times):
+        start, full = number(VALUES, "te_mw_odds_from"), number(VALUES, "te_mw_odds_full")
+        return min(1, max(0, (times - start) / (full - start)))
+
+    def home(self, occupied, times=1):
+        return number(VALUES, "te_mw_home_full") * max(0, 1 - occupied / number(VALUES, "te_mw_home_fade")) * (1 - self.odds(times))
 
     def collapse(self, occupied):
         fade = number(VALUES, "te_mw_home_fade")
         return number(VALUES, "te_mw_collapse_full") * max(0, occupied - fade) / (1 - fade)
 
-    def weeks(self, occupied, battles, casualties, home=True, ours=True, mobilized=False, start=75, most=400):
+    def weeks(self, occupied, battles, casualties, home=True, ours=True, mobilized=False, start=75, most=400, times=1):
         """Weeks until war support is at the red line, 25. battles -1 (all lost) to 1; casualties 0 to 1."""
         support = start
         for week in range(most):
@@ -109,7 +113,7 @@ class WarSupportTests(unittest.TestCase):
             change += WAR["WAR_SUPPORT_CHANGE_SHORT_WAR_PER_MONTH"] * max(0, WAR["WAR_SUPPORT_CHANGE_SHORT_WAR_MONTHS"] - month)
             change += WAR["WAR_SUPPORT_CHANGE_DURATION_DRAIN_PER_MONTH"] * max(0, month - WAR["WAR_SUPPORT_CHANGE_DURATION_DRAIN_GRACE_MONTHS"])
             if ours:
-                change += (self.home(held) if home else 0) + self.collapse(held)
+                change += (self.home(held, times) if home else 0) + self.collapse(held)
                 if mobilized:
                     change += number(VALUES, "te_mob_support_home" if home else "te_mob_support_abroad")
             support = min(100, support + change)
@@ -135,6 +139,25 @@ class WarSupportTests(unittest.TestCase):
         fall = self.weeks(falling, -1, 0.5)
         self.assertLessEqual(fall, 9)
         self.assertLessEqual(fall, self.weeks(falling, -1, 0.5, ours=False))
+
+    def test_overwhelming_odds_break_a_country_sooner(self):
+        """The first test game: 20 times the strength, every battle lost, 15% of the country held after seven months."""
+        def slowly(week):
+            return min(1, week / 200)
+        self.assertLess(self.weeks(slowly, -1, 0.5, start=100, times=20), self.weeks(slowly, -1, 0.5, start=100) - 8)
+        self.assertEqual([self.odds(n) for n in (1, 3, 10, 50)], [0, 0, 1, 1])
+
+    def test_a_breakthrough_takes_twice_the_ground_or_more(self):
+        """Over what guided weapons alone give, and only for a country that has them, renewed before it runs out."""
+        guided = 1 + sum(tech(t, "unit_occupation_mult") for t in BY_2026)
+        each = number(_read("common/static_modifiers/te_modern_war_modifiers.txt"), "unit_occupation_mult")
+        self.assertGreaterEqual((guided + each * number(VALUES, "te_mw_breakthrough_full")) / guided, 2)
+        body = _block(EFFECTS, "te_mw_weigh_sides")
+        self.assertLess(body.index("remove_modifier = te_mw_breakthrough_modifier"), body.index("add_modifier"))
+        self.assertIn("has_technology_researched = precision_guided_munitions", body)
+        self.assertGreater(min(map(int, re.findall(r"days = (\d+)", body))), 31)
+        guide = _read("docs/player_guide/13-military.md")
+        self.assertIn(f"up to +{number(VALUES, 'te_mw_breakthrough_full') * each:.0%} at ten times", guide)
 
     def test_the_two_lines_meet_at_half_the_country(self):
         self.assertEqual(self.home(0.5), 0)
@@ -186,6 +209,11 @@ class AirDefenseTests(unittest.TestCase):
             self.assertAlmostEqual((base + own) / base, times)
         self.assertIn("doubles what that base adds to the defense, a directed energy battery triples it", text("concept_te_aw_campaign_desc"))
         self.assertIn(f"at most {number(AIR, 'te_aw_battery_cap'):.0f}.", text("state_te_aw_ground_add_desc"))
+
+    def test_the_ai_builds_them_without_bombers_of_its_own(self):
+        body = _block(_read("common/on_actions/te_air_war_on_actions.txt"), "te_aw_monthly_country")
+        call = body.index("te_aw_ai_order_batteries")
+        self.assertNotIn("bombing_aircraft", body[body.rindex("limit = {", 0, call):call])
 
     def test_they_hold_off_a_far_larger_air_force(self):
         """Sixteen wings of stealth aircraft, 65% of them bombers, against 30 levels and one country's technology: with the batteries
