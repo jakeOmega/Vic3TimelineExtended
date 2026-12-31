@@ -42,6 +42,9 @@ Nigeria. Every other country gets a general one.
 Twenty-five countries have today's parties under their own names: those fifteen, and Australia, Canada, Indonesia, Ireland, Mexico,
 New Zealand, Pakistan, Poland, South Africa and Turkey. An interest group keeps its party until 2036 and chooses for itself afterward.
 
+American states lean as they voted in 2024: Vermont is Democratic and Wyoming Republican, though both are rural. The leaning acts on
+whom people support, so jobs, wages and leaders still move a state, and half of it is gone in about ten years.
+
 ## What is different
 
 ### The map
@@ -71,6 +74,8 @@ Burkina Faso, Nigeria, Ethiopia and Colombia. Until 2028 they don't go home by t
   years. The euro members adopt the shared currency in February 2026.
 - **NATO, the CSTO, ASEAN and the African Union** are [international organizations](../../../docs/player_guide/09-diplomacy.md#international-organizations),
   so a country can sit in one and in a power bloc too. The AI's founding members stay until 2036. You may leave at any time.
+  In all but the African Union, one vote against stops an admission or a big decision. Ukraine, Georgia and Bosnia and Herzegovina are welcome in NATO
+  if every member agrees. Attacking a fellow member costs your seat in NATO or the CSTO, and 10 infamy in the other two.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
 - **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. For five years the AI leaves them alone. You may end yours.
@@ -97,10 +102,26 @@ None of that binds a player.
 | Limit on the AI | Until |
 |---|---|
 | Found a union such as Bharat, or free a whole empire at once | 2046 |
-| Found a regional union such as the Atlantic Union, a new power bloc, or a unified market | 2036 |
+| Found a new power bloc or a unified market | 2036 |
 | Strike first with nuclear weapons, or become a new nuclear power | 2036 |
 
 You may do any of these when the main mod's own conditions are met.
+
+### Uniting a region
+
+One limit binds you too. Before 2036 nobody can be a candidate to unite a region, so no neighbor joins a union of its own accord. A regional
+union, such as the Atlantic or the Latin Union, then needs closer ties than the main mod asks for: every major power of the region, and
+every independent minor power, must be one of these.
+
+- Your subject.
+- A member of your power bloc, where you have both been for ten years.
+- With you in a trade or consultation organization at least ten years old whose Shared Authority is 50 Each.
+
+A defense treaty isn't enough, so NATO alone won't make an Atlantic Union. Found an economic community early, bring the others in and
+raise its Shared Authority. The Nation Formation screen names the countries that still fall short.
+
+India, Indonesia, China, Scandinavia and the Balkan and Yugoslav federations wait only for the year. If you hold enough of the land
+yourself, you may form one before then, without the neighbors.
 
 ## The events
 
