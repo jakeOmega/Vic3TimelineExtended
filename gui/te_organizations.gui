@@ -2589,6 +2589,19 @@ types te_organizations_types
 			text = "te_io_page_acts"
 		}
 
+		### Whom the members of a common defense fear together.
+		textbox = {
+			visible = "[And( ScriptContainer.HasVariable('te_io_tn'), GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_th'), '(CFixedPoint)1' ) )]"
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 1396 -1 }
+			maximumsize = { 1396 -1 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			tooltip = "te_io_page_danger_tt"
+			text = "te_io_page_danger"
+		}
+
 		### Its standards, one of each kind: whose it keeps, or the button that puts ours forward.
 		textbox = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_standards'), '(CFixedPoint)1' )]"

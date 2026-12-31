@@ -357,7 +357,7 @@ other member of the target's organizations for defense is asked, once each, unle
 (`te_io_callable`): a subject, the attacker's ally, bloc partner, overlord, fellow member of another defense or party to a truce, or at war with either of them. The target's own
 ally is asked too, unless its treaty has brought it into the play already: a treaty alone kept America out of a war for
 Estonia (the 2026 start's first game, 2026-12-28). An AI member answers by `te_io_call_chance`: relations with both sides, up to 45 more by
-what staying out costs (rule 5), 30 more against a country the organization acts against, 25 less for a small country in
+what staying out costs (rule 5), up to 30 for the years the two have sat together and 20 for a danger shared ([Loyalty](#loyalty)), 30 more against a country the organization acts against, 25 less for a small country in
 another part of the world. A player is asked by `te_io_events.2`. Who answers joins the play (`add_target_backers`),
 where the attacker sees it and can still back down, or the war if it has begun (`join_war`). Staying out costs 5
 relations at the first level, 25 and `te_io_forsaken` (-10% prestige for five years) above it, or what rule 5 says (`te_io_duty`). When the war starts, members
@@ -367,6 +367,28 @@ Civil wars call nobody. Nor does a play that is no attack (`te_io_play_no_attack
 unification or leadership play (`te_io_play_unifies`, vanilla's and ours; Arabia's and Ethiopia's annex one country for
 infamy, so they do count), the enforcement of a UN mandate, and the play a nationalization decree opens and wins at once. In the World War's opening play the
 great powers aren't asked, since that system sorts them into sides itself.
+
+## Loyalty
+
+What holds an organization together and brings its members to each other's defense grows with time (item 10 of
+[the 2026 start's list](https://claude.ai/artifact/DBBwmYw1vN4g4H3ammAyJ3), 2026-12-31). It names no country, and replaces a start's holds:
+`te_io_hy` and `te_io_rd` still work, but a start with the true years should need neither. Files: `te_io_loyalty_values.txt`, `_effects`, `_triggers`. The Church has its own Standing and none of this.
+
+- **Years.** Each seat is a container on the organization's list `te_io_se`: the member (`te_io_sx`) and the year it sat down (`te_io_sy`). Up to 30 years count
+  (`te_io_years_full`), a point each:
+  - on wanting to stay (`te_io_why_years`);
+  - on answering a call, for the years the two have sat there *together* (`te_io_sat_together`), so a newcomer is defended less readily than an old member;
+  - half a point against a motion to expel it (`te_io_op_need`).
+
+  They also wear down the 40 points that another organization for the same purpose counts against the seat (`te_io_unsettled`), to nothing after 30 years.
+- **A danger shared.** In a common defense, `te_shared_threat_measure` ([`power_blocs.md`](power_blocs.md) § "The shared threat") runs each month and leaves how much the
+  members fear one outsider (`te_io_th`, 0 to 100, and `te_io_tn`). It rises at once and fades over five years. It gives up to 20 points to wanting to stay, except for a member on cordial
+  terms with that country, and up to 20 on answering a call against that country alone. The page shows it.
+- **What loses years.** Leaving loses all of them. Staying out of a call takes five where rule 5 costs 25 relations or more (`te_io_seat_shaken`), so those who don't come are defended less readily themselves.
+- **A revolution's winner** keeps the old government's years (`te_io_seat_heir`).
+- **Saves from before this** count every member from the founding: nobody had kept the year it joined.
+- **In the log:** the January `census` line has the members' average `years` (not capped) and the `danger`.
+- **Not built:** joint exercises and a shared command, which the list names too.
 
 ## The AI
 
@@ -456,8 +478,12 @@ scope:te_io_o = {
 }
 c:GBR = { save_scope_as = te_io_c }
 te_io_join = yes	# and so on for each member but the founder
-te_io_activate = yes	# last: it writes the founding members down and opens the organization
+te_io_activate = yes	# it writes the founding members down, all of them there since te_io_y0, and opens the organization
+te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever came in later
 ```
+
+- **Years instead of holds:** with `te_io_y0` and those calls, a 77-year-old alliance starts with its first members at the full 30 points of loyalty and readiness, and 20 more
+  against the country they fear once the first month has measured it. That is what `te_io_rd` = 50 gave, so leave out `te_io_rd` and `te_io_hy`, or it counts twice.
 
 - **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_14` on it beside the rest, for example
   `te_io_u_1` = 4 and `te_io_u_4` = 3 for NATO.
@@ -496,8 +522,3 @@ while other notices overwrite those, so they name countries (saved scopes) and t
 ## On the Map
 
 The map button beside an organization's name shows it in the Map Room (119): members, subjects brought in, whom it acts against and whom it votes on ([`journal_map_modes.md`](journal_map_modes.md) § The Systems' Maps).
-
-## A Danger the Members Share
-
-`te_io_threat` says whether an organization stands against a country. How much its members *fear* an outsider together has a measure of its
-own, `te_shared_threat_measure` (`power_blocs.md` § "The shared threat"), which takes any list of countries. Organizations don't read it yet.
