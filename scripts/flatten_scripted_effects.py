@@ -60,6 +60,9 @@ KEEP: frozenset[str] = frozenset({
     "te_io_draft",
     "te_io_join",
     "te_io_activate",
+    # Sanctions that stand from the first day, and the clergy its towns hire after the opening census.
+    "te_sx_lay",
+    "te_ig_attraction_refresh",
 })
 
 _IDENT = re.compile(r"(?<![\w$.:@])[A-Za-z_][A-Za-z0-9_]*(?![\w$])")
