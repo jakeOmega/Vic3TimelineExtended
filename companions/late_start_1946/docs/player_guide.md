@@ -260,6 +260,12 @@ send a note about the Turkish Straits, Turkey decides how to answer, and then th
 United States decides whether to back it. Playing any of these countries, you get
 the question yourself.
 
+When another country's answer changes yours a great deal, an event tells you the next
+day: India hears what London decided about partition, and Japan what Washington did
+with its constitution. These events ask nothing. If an answer joins your country to
+another one, as with Newfoundland and Canada, you go on as the country it joined.
+Smaller changes, such as American arms or a new mark, come as a notice in the feed.
+
 ## Journal entries
 
 The longer stories have journal entries, in a section of the journal called The

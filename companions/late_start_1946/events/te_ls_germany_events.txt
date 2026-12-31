@@ -86,6 +86,7 @@ te_ls_germany.2 = {
 			te_ls_free_austria = yes
 		}
 		te_ls_objectors_relations = { VALUE = 25 }
+		te_ls_notice_objectors = { NOTE = austria_free }
 		ai_chance = { base = 14 }
 	}
 
@@ -102,6 +103,7 @@ te_ls_germany.2 = {
 			}
 		}
 		change_infamy = 10
+		te_ls_notice_objectors = { NOTE = austria_ward }
 		ai_chance = { base = 3 }
 	}
 
@@ -109,6 +111,7 @@ te_ls_germany.2 = {
 		name = te_ls_germany.2.c
 		change_infamy = 30
 		te_ls_objectors_relations = { VALUE = -30 }
+		te_ls_notice_objectors = { NOTE = austria_kept }
 		ai_chance = { base = 2 }
 	}
 }

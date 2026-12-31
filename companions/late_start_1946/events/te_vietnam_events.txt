@@ -809,6 +809,7 @@ te_vietnam.12 = {
 		custom_tooltip = te_vietnam_tt_no_state
 		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_positive_modifier months = 24 } }
 		c:INC = { add_radicals = { value = 0.05 } }
+		te_ls_notice = { TAG = INC NOTE = no_state }
 		ai_chance = {
 			base = 3
 			modifier = {
@@ -938,6 +939,7 @@ te_vietnam.14 = {
 			limit = { exists = c:VNM }
 			change_relations = { country = c:VNM value = -40 }
 		}
+		te_ls_notice = { TAG = FRA NOTE = indochina }
 		ai_chance = {
 			base = 10
 			modifier = {
@@ -1259,10 +1261,12 @@ te_vietnam.19 = {
 	option = {
 		name = te_vietnam.19.b
 		custom_tooltip = te_vietnam_tt_elections
+		hidden_effect = { te_ls_play_on_as = { TAG = VNM } }
 		c:VNM = {
 			annex = c:DAI
 			remove_variable = te_vietnam_divided
 		}
+		te_ls_tell = { TAG = VNM EVENT = te_ls_told.28 WHAT = news }
 		ai_chance = {
 			base = 2
 		}

@@ -61,6 +61,7 @@ te_amer46.55 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = -10 }
 		}
+		te_ls_notice = { TAG = GUK NOTE = bread }
 		ai_chance = { base = 3 }
 	}
 }

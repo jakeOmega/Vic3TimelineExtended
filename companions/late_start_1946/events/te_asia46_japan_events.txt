@@ -49,6 +49,7 @@ te_asia46.1 = {
 		hidden_effect = {
 			set_global_variable = { name = te_asia46_constitution value = 2 }
 		}
+		te_ls_tell = { TAG = JAP EVENT = te_ls_told.16 WHAT = kept }
 		ai_chance = { base = 3 }
 	}
 
@@ -67,6 +68,7 @@ te_asia46.1 = {
 			set_global_variable = { name = te_asia46_constitution value = 3 }
 			c:JAP = { te_ecw_seat_ruler = { WHO = te_late_start_JAP_shigeru_yoshida } }
 		}
+		te_ls_tell = { TAG = JAP EVENT = te_ls_told.16 WHAT = republic }
 		ai_chance = { base = 1 }
 	}
 }
@@ -168,6 +170,7 @@ te_asia46.3 = {
 		hidden_effect = {
 			set_global_variable = { name = te_asia46_constitution value = 1 }
 		}
+		te_ls_tell = { TAG = JAP EVENT = te_ls_told.16 WHAT = published }
 		ai_chance = { base = 20 }
 	}
 
@@ -181,6 +184,7 @@ te_asia46.3 = {
 		hidden_effect = {
 			set_global_variable = { name = te_asia46_constitution value = 1 }
 		}
+		te_ls_tell = { TAG = JAP EVENT = te_ls_told.16 WHAT = door }
 		ai_chance = { base = 8 }
 	}
 
@@ -195,6 +199,7 @@ te_asia46.3 = {
 		hidden_effect = {
 			set_global_variable = { name = te_asia46_constitution value = 2 }
 		}
+		te_ls_tell = { TAG = JAP EVENT = te_ls_told.16 WHAT = kept }
 		ai_chance = { base = 2 }
 	}
 }
@@ -294,6 +299,7 @@ te_asia46.5 = {
 			add_loyalists = { value = medium_radicals }
 		}
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_ls_notice = { TAG = JAP NOTE = strike }
 		ai_chance = { base = 2 }
 	}
 
@@ -306,6 +312,7 @@ te_asia46.5 = {
 			ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		}
 		te_asia46_relations = { TAG = JAP VALUE = -10 }
+		te_ls_notice = { TAG = JAP NOTE = wages }
 		ai_chance = { base = 4 }
 	}
 }
@@ -395,6 +402,7 @@ te_asia46.7 = {
 		te_asia46_relations = { TAG = RUS VALUE = -10 }
 		te_ecw_raise_tension = { BY = 5 }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_ls_tell = { TAG = JAP EVENT = te_ls_told.17 WHAT = rebuild }
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -418,6 +426,7 @@ te_asia46.7 = {
 		te_ecw_lower_tension = { BY = 5 }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_ls_tell = { TAG = JAP EVENT = te_ls_told.17 WHAT = reform }
 		ai_chance = {
 			base = 3
 			modifier = {
@@ -438,6 +447,7 @@ te_asia46.7 = {
 		}
 		te_asia46_relations = { TAG = JAP VALUE = 30 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_ls_tell = { TAG = JAP EVENT = te_ls_told.17 WHAT = peace }
 		ai_chance = { base = 1 }
 	}
 }
@@ -704,6 +714,7 @@ te_asia46.11 = {
 			add_radicals = { value = large_radicals }
 		}
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_ls_tell = { TAG = JAP EVENT = te_ls_told.18 WHAT = later }
 		ai_chance = { base = 1 }
 	}
 
@@ -721,6 +732,7 @@ te_asia46.11 = {
 			add_liberty_desire = 40
 			add_radicals = { value = huge_radicals }
 		}
+		te_ls_tell = { TAG = JAP EVENT = te_ls_told.18 WHAT = never }
 		ai_chance = { base = 1 }
 	}
 }
@@ -1024,6 +1036,7 @@ te_asia46.17 = {
 		c:JAP = {
 			add_loyalists = { value = medium_radicals }
 		}
+		te_ls_notice = { TAG = JAP NOTE = no_gallows }
 		ai_chance = { base = 3 }
 	}
 
@@ -1040,6 +1053,7 @@ te_asia46.17 = {
 			add_radicals = { value = huge_radicals }
 			add_liberty_desire = 20
 		}
+		te_ls_notice = { TAG = JAP NOTE = emperor }
 		ai_chance = { base = 0 }
 	}
 }
@@ -1088,6 +1102,7 @@ te_asia46.18 = {
 		}
 		te_asia46_relations = { TAG = JAP VALUE = 5 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_ls_notice = { TAG = JAP NOTE = powers }
 		ai_chance = { base = 10 }
 	}
 
@@ -1098,6 +1113,7 @@ te_asia46.18 = {
 			add_liberty_desire = 10
 			add_radicals = { value = medium_radicals }
 		}
+		te_ls_notice = { TAG = JAP NOTE = no_date }
 		ai_chance = { base = 6 }
 	}
 }
