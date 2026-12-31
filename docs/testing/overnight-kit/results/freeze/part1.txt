@@ -1,0 +1,479 @@
+== last 200 lines of debug.log
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:54][console.cpp:1203]: console_success: Executed "te_qa.1"
+[04:51:57][console.cpp:1175]: Running console command: event te_qa.1
+[04:51:57][jomini_effect_impl.cpp:459]: events/te_qa_events.txt:9: TE_QA read country=TNG date=June 30, 1976
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[04:51:57][console.cpp:1203]: console_success: Executed "te_qa.1"
+[04:52:00][jomini_effect_impl.cpp:459]: common/scripted_effects/nuclear_deterrence_effects.txt:1353: TE_NUCLEAR: type=action; action=nd_set_authority_1; date=July 1, 1976; country=United States of America; crisis=0; exchange=0
+[04:52:00][jomini_effect_impl.cpp:459]: common/scripted_effects/nuclear_deterrence_effects.txt:2292: TE_NUCLEAR: type=upkeep; date=July 1, 1976; country=United States of America; warheads=10; weekly=18778; staff=13750; staff_price=604.38; goods_price=1073; pct_gdp=0.062
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:767: TE_AIP E pa_state D58 16 28 verb=399
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:167: TE_AIP S A1 BGI 18 28 y=1976 ai=1 rank=4 type=1 subject=1 gdp=172210 pop=240661 sol=9.20 sol_exp=11.95 lit=0.578 peasants=0.406 radicals=0.745 loyalists=0.000 legitimacy=53 infamy=0.0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:168: TE_AIP S A2 BGI 18 28 states=1 states_inc=1 colonies=0 subjects=0 war=1 plays=0 levels=38 techs=242 innovation=52.5 enacting=0 researching=1 revolution=0 insurrection=1 election=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:169: TE_AIP S F1 BGI 18 28 income=1440 expenses=3106 fixed_income=1402 fixed_expenses=3069 net_fixed=-1666 tax_income=1395 tax_level=4 gold=0 gold_limit=34442 gold_scaled=0.000 debt_scaled=1.009 principal=338457 credit=335106 default=1 bankrupt=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:170: TE_AIP S F2 BGI 18 28 loans=1 pool=1986 pool_income=14 mil_expenses=1488 mil_share=0.479 gov_wage=2 mil_wage=0 bur=-19 bur_made=109 bur_used=129 auth=61 auth_used=1742 infl=1775 infl_used=800 exports=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:171: TE_AIP S F3 BGI 18 28 imports=0 pact_share=0.363 gdp_rank=159
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:172: TE_AIP S U1 BGI 18 28 ux_all=0 ux_banking=0 ux_climate=0 ux_colonial=0 ux_covert=0 ux_culture=0 ux_drugs=0 ux_energy_industry=0 ux_family=0 ux_nuclear=0 ux_nuclear_taboo=0 ux_pensions=0 ux_space=0 ux_un=0 ui_pension_reform=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:173: TE_AIP S U2 BGI 18 28 ui_reserve=0 ui_tax_code=0 ui_un=0 ui_war_tax=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:174: TE_AIP S C1 BGI 18 28 queue_levels=6 queue_gov=5 queue_priv=1 queue_n=6 queue_n_gov=5 queue_n_priv=1 queue_days=93017 queue_days_gov=75024 paused=1 wasted=0 healthy=0 cm_target=0.000 cm_price=2135 cm_public=0.000 companies=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:175: TE_AIP S C2 BGI 18 28 companies_max=11 bubble=0.0 cm_level_max=60.00 cm_admin=1 bank_phase=0 bank_cycle=0.0 bank_momentum=0.00 bank_crashed=0 rate=10.65 rate_base=2.0 cm_reserve=0.100 cm_credit=0.000 cm_pass=0 inf_short_states=0 inf_short=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:176: TE_AIP S O1 BGI 18 28 low_mfg=3 low_infra=3 low_power=0 low_mine=0 rt_mfg=0 rt_infra=0 rt_power=0 rt_mine=0 rt_all=0 sub_all=0 uc_no_light=3 uc_no_transit=3 uc_stalls=3 ga_simple=1 uni_scholastic=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:177: TE_AIP S O2 BGI 18 28 low_mfg_nc=2 cs_low=1 cs_low80=1 cs_staffed=0.0 cs_sub=0 cs_pm_wooden=0 cs_pm_iron_frame=1 cs_pm_steel_frame=0 cs_pm_arc_welded=0 cs_pm_later=0 cs_price=1.999 cs_buy=0.0 cs_sell=0.0 site_low=0 site_low80=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:178: TE_AIP S M1 BGI 18 28 army=1 army_conscripts=2 navy=0 army_power=32 navy_power=0 army_tier=4.00 irregular=0.000 line=0.000 alliances=0 defensive_pacts=0 rivals=0 interests=1 colony_growth=0.0075
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:179: TE_AIP S Y1 BGI 18 28 strat_admin=2 strat_political=5 strat_diplomatic=17 law_enacting=0 tech_researching=327
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:180: TE_AIP S L1 BGI 18 28 2;10;3;0;0;4;1;3;0;2;2;1;3;3;1;2;2;3;2;1;1;1
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:181: TE_AIP S L2 BGI 18 28 1;0;3;5;2;2;2;1;2;2;5;2;1;1;1;1;1;2;4;1;1;1
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:182: TE_AIP S L3 BGI 18 28 1;1;4;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;2;1
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:183: TE_AIP S T1 BGI 18 28 12;10;13;13;10;11;9;0;0;0;0;0;0;8;13;15;15;5;12;8;0;0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:184: TE_AIP S T2 BGI 18 28 0;0;0;0;18;15;13;10;8;15;9;0;0;0;0;0;0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:185: TE_AIP S I1 BGI 18 28 0;0;0;3;1;1;2;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:186: TE_AIP S I2 BGI 18 28 0;0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:187: TE_AIP S G1 BGI 18 28 3;1;2;0;25;3;22;2;0;0;2;2;0;0;2;0;0;0;0;3;14;0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:188: TE_AIP S G2 BGI 18 28 0;1;0;1;0;0;1;0;4;10;0;0;14;3;0;1;3;0;0;4;4;1
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:189: TE_AIP S G3 BGI 18 28 0;0;2;0;0;0;0;0;0;0;0;0;0;0;0;0;1
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:190: TE_AIP S B1 BGI 18 28 bt_construction_sector=1 bt_government_administration=1 bt_university=0 bt_barrack=1 bt_conscription_center=1 bt_military_base=0 bt_shipyard=0 bt_naval_administration=0 bt_naval_logistics_center=0 bt_port=0 bt_railway=2 bt_highway=0 bt_airport=0 bt_network_infrastructure=0 bt_power_plant=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:191: TE_AIP S B2 BGI 18 28 bt_hydro_plant=0 bt_nuclear_plant=0 bt_renewable_energy_plant=0 bt_fusion_plant=0 bt_urban_center=3 bt_trade_center=1 bt_art_academy=0 bt_financial_district=4 bt_manor_house=10 bt_company_headquarter=0 bt_public_housing=0 bt_software_industry=0 bt_electronic_components_and_semiconductor_industry=0 rail_sites=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:192: TE_AIP S N1 BGI 18 28 n_built=1 n_expanded=0 n_built_gov=0 n_built_mil=0 n_built_infra=0 n_built_power=0 n_built_ind=0 n_built_res=0 n_built_agri=1 n_pm=4 n_tech=4 n_law_start=0 n_law_pass=0 n_law_fail=0 n_law_end=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:193: TE_AIP S N2 BGI 18 28 n_default=1 n_play=0 n_war=0 n_reform=0 n_company=0 n_colony=0 n_inst_up=0 n_inst_down=1 n_law_set=0 n_bank_down=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:194: TE_AIP S J1 BGI 18 28 0;0;0;4;4;5;6;0;0;0;0;0;0;0;0;0;0;0;0;0;0;7;0;0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:195: TE_AIP S R1 BGI 18 28 0.000;0.000;0.000;1.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:196: TE_AIP S H1 BGI 18 28 1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:197: TE_AIP S H2 BGI 18 28 1;1;1;1
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:198: TE_AIP S P1 BGI 18 28 1;1;0;0;0.000;0;0;1.999;0.0;0.0;0;4;0;0;1.000;1.060;109;-0.00
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:199: TE_AIP S P2 BGI 18 28 15;-0.45;1.30;0.387;0.387
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:200: TE_AIP X 1 BGI 18 28 subsidies=0 gov_wages=278 mil_wages=81 gov_goods=0 mil_goods=1407
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:201: TE_AIP X 2 BGI 18 28 con_goods=37 con_goods_gov=0 con_goods_priv=37 welfare=0 week_income=1440 week_expenses=3106
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:202: TE_AIP X 3 BGI 18 28 con_used=0.0 con_unused=0.0 con_used_gov=0.0 con_used_priv=0.0 con_base=0.0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:203: TE_AIP X 4 BGI 18 28 innovation=52.5 innovation_max=911.7 research_speed=89.66
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:204: TE_AIP X 5 BGI 18 28 researching=Containerization
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:205: TE_AIP X 6 BGI 18 28 enacting=
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:206: TE_AIP X 7 BGI 18 28 bur_inst=67 bur_inst_factor=-10.00
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:207: TE_AIP X 8 BGI 18 28 sol_lower=8.4 sol_middle=13.4 sol_upper=20.8
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:210: TE_AIP S Z1 BGI 18 28 pa_firms=0 pa_unturned=0 pa_g_inputs=0 pa_g_market=0 pa_g_abroad=0 pa_g_law=0 pa_g_dominance=0 pa_g_labor=0 pa_g_tech=0 pa_g_survival=0 pa_g_none=0 pa_c_prospering=0 pa_c_steady=0 pa_c_failing=0 pa_surv80=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:211: TE_AIP S Z2 BGI 18 28 n_pa_routine=5 n_pa_opportunistic=0 n_pa_threshold=2 n_pa_declared=1 n_pa_answer=0 n_pa_state=4 n_pa_outcome=4 n_pa_goal=0 n_pa_posture=2 n_pa_chassis=0 n_pa_unknown=0 n_pa_secret=1
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:212: TE_AIP S Z3 BGI 18 28 pa_ma_actors=11 pa_ma_unturned=0 pa_ma_c_growing=3 pa_ma_c_steady=8 pa_ma_c_weakening=0 pa_ma_dues=264 n_ma_attached=0 n_ma_reformed=0 n_ma_suspended=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:213: TE_AIP S Z4 BGI 18 28 pa_org_n=11 pa_org_s1=3 pa_org_s2=2 pa_org_s3=1 pa_org_s4=5 pa_org_a1=1 pa_org_a2=5 pa_org_a3=0 pa_org_a4=5 pa_org_m0=3 pa_org_m25=1 pa_org_m50=2 pa_org_m75=5 pa_org_cw=0 n_org_militant=1 n_org_underground=0 n_org_armed=1 n_org_disarmed=0 n_org_surfaced=0 n_org_lawful=0 n_org_uprising=0 n_org_defeated=0 n_org_power=0 n_org_slot_lost=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:214: TE_AIP S Z5 BGI 18 28 n_org_inquiry=0 n_org_recognize=0 n_org_revoke=0 n_org_ban=0 n_org_lift=0 n_org_prosecute=3 n_org_convicted=2 n_org_acquitted=2 n_org_sweep=1 n_org_emergency=0 n_org_terms_yes=0 n_org_terms_no=0 n_org_hold=0 n_org_arms=0 n_org_breach=0 n_org_drive=0 n_org_drive_s=0 n_org_strike=0 n_org_strike_s=0 n_org_boycott=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:215: TE_AIP S Z6 BGI 18 28 n_org_petition=1 n_org_pt_granted=0 n_org_talks=0 n_org_calloff=0 n_org_sabotage=0 n_org_assn=0 n_org_sabotage_s=0 n_org_assn_s=0 n_org_assn_failed=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:216: TE_AIP S Z7 BGI 18 28 n_org_fight=0 n_org_fight_s=0 n_org_expropriate=0 n_org_attack=0 n_org_attack_s=0 n_org_infra=0 n_org_infra_s=0 n_org_lead=0 n_org_lead_s=0 n_org_voice=0 n_org_voice_s=0 n_org_lead_failed=1 n_org_voice_failed=0 n_org_regicide=0 n_org_heir=0 n_org_regicide_failed=0 n_org_heir_failed=0 n_org_march_let=0 n_org_march_policed=0 n_org_march_forbidden=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:217: TE_AIP S Z8 BGI 18 28 n_org_disobey=0 n_org_disobey_s=0 n_org_parallel=0 n_org_parallel_s=0 n_org_cn_boycott=0 n_org_cn_sabotage=0 n_org_cn_sabotage_s=0 n_org_parallel_swept=0 n_org_rl_boycott=0 n_org_rl_disobey=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:218: TE_AIP S Z9 BGI 18 28 n_org_deed=0 n_org_protect=0 n_org_deed_let=0 n_org_deed_answered=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:767: TE_AIP E pa_state BGI 18 28 verb=371
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/nuclear_taboo_effects.txt:150: TE_TABOO: score 44.5 target 44.1 base 20.0 tradition 20.0 postures 2.0 restraint 3.3 un 4.7 campaigns 0.0 ledger -5.9 quiet years 20.0
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:120: TE_AIP K 29 y=1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:121: TE_AIP KDATE 29 July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_io_effects.txt:2531: TE_ORGANIZATIONS rule_moved rule=11 to=2.00 date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1952 purpose=3 members=82 r1=2 r2=2 r3=1 r4=1 r5=5 r6=2 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=RME date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1952 purpose=2 members=48 r1=2 r2=2 r3=1 r4=1 r5=3 r6=2 r7=2 r8=1 r9=2 r10=1 r11=2 r12=1 r13=1 r14=1 r15=1 r16=1 founder=RME date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1953 purpose=1 members=39 r1=2 r2=2 r3=1 r4=1 r5=5 r6=2 r7=2 r8=1 r9=2 r10=2 r11=1 r12=1 r13=1 r14=1 r15=1 r16=2 founder=RME date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1955 purpose=2 members=9 r1=2 r2=2 r3=1 r4=1 r5=5 r6=2 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=NET date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1959 purpose=3 members=4 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=3 r14=1 r15=1 r16=1 founder=GBR date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1961 purpose=3 members=18 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=ZHO date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1967 purpose=2 members=18 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=3 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=DEI date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:12: TE_ONL IOCH chair=JAP since=1967 purpose=2
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1967 purpose=1 members=41 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=1 r9=2 r10=2 r11=1 r12=1 r13=1 r14=1 r15=1 r16=2 founder=NET date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1967 purpose=3 members=4 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=DEI date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1968 purpose=2 members=8 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=GBR date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=33 purpose=5 members=39 r1=6 r2=1 r3=3 r4=1 r5=1 r6=1 r7=1 r8=1 r9=3 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=RME date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/on_actions/te_onl2_on_actions.txt:8: TE_ONL TABOO taboo=44 date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl_effects.txt:10: TE_ONL AWM t=D93 hits=0 bombers=0.0 lost=0.00 killed=0 gdp=1096186 date=July 1, 1976
+[04:52:11][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:767: TE_AIP E pa_state IRE 26 29 verb=70
+[04:52:11][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:767: TE_AIP E pa_state KUT 27 29 verb=378
+[04:52:12][jomini_effect_impl.cpp:459]: common/on_actions/00_code_on_actions.txt:4336: July 3, 1976: Election Campaign Started - Georgia
+[04:52:30][console.cpp:1175]: Running console command: select_event_option list
+[04:52:30][console.cpp:1203]: console_success: 2013266050 un_vote.3 options=3
+[04:52:31][console.cpp:1175]: Running console command: event te_qa.1
+[04:52:31][consolecmdimpl.cpp:1372]: Random is blocked by thread 78220
+Calling random inside forbidden area:
+Source Location: C:\mnt\gsg\caligula\caligula\source\logic\consolecmdimpl.cpp:1372
+[04:52:31][pdx_assert.cpp:641]: Assertion failed: Random should not be acquired by any other thread when trying to acquire access
+
+== last 200 lines of error.log
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:32][jomini_spline_network_graphics_old.cpp:1015]: Lower Spline strip from hub anchor 303400 of type 1 to hub anchor 304700 of type 1 with type 2 was not found
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: Could not get leader of interest group 'Rural Folk' in country 'Bagirmi'
+  Script location: common/journal_entries/00_fascism.txt:76
+
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'leader' returned an unset scope
+  Script location: common/journal_entries/00_fascism.txt:76
+
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: Could not get leader of interest group 'Rural Folk' in country 'Bagirmi'
+  Script location: common/journal_entries/00_liberalism.txt:83
+
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'leader' returned an unset scope
+  Script location: common/journal_entries/00_liberalism.txt:83
+
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: Could not get leader of interest group 'Rural Folk' in country 'Bagirmi'
+  Script location: common/journal_entries/00_liberalism.txt:84
+
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'leader' returned an unset scope
+  Script location: common/journal_entries/00_liberalism.txt:84
+
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: has_law_or_variant trigger [ Wrong scope for trigger: diplomatic_pact, expected country ]
+  Script location: common/scripted_triggers/00_scripted_triggers.txt:1164
+common/script_values/00_diplomacy_values.txt:996
+
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: has_law_or_variant trigger [ Wrong scope for trigger: diplomatic_pact, expected country ]
+  Script location: common/scripted_triggers/00_scripted_triggers.txt:1193
+common/script_values/00_diplomacy_values.txt:1002
+
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: has_law_or_variant trigger [ Wrong scope for trigger: diplomatic_pact, expected country ]
+  Script location: common/scripted_triggers/00_scripted_triggers.txt:1194
+common/script_values/00_diplomacy_values.txt:1002
+
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: has_law_or_variant trigger [ Wrong scope for trigger: diplomatic_pact, expected country ]
+  Script location: common/scripted_triggers/00_scripted_triggers.txt:1164
+common/script_values/00_diplomacy_values.txt:996
+
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: has_law_or_variant trigger [ Wrong scope for trigger: diplomatic_pact, expected country ]
+  Script location: common/scripted_triggers/00_scripted_triggers.txt:1193
+common/script_values/00_diplomacy_values.txt:1002
+
+[04:51:37][jomini_script_system.cpp:247]: Script system error!
+  Error: has_law_or_variant trigger [ Wrong scope for trigger: diplomatic_pact, expected country ]
+  Script location: common/scripted_triggers/00_scripted_triggers.txt:1194
+common/script_values/00_diplomacy_values.txt:1002
+
+[04:51:38][jomini_script_system.cpp:247]: Script system error!
+  Error: Could not get leader of interest group 'Rural Folk' in country 'Bagirmi'
+  Script location: common/journal_entries/00_fascism.txt:262
+
+[04:51:38][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'leader' returned an unset scope
+  Script location: common/journal_entries/00_fascism.txt:262
+
+[04:51:39][country.cpp:9842]: Failed to approximate weeks left in construction queue: The total construction speed is zero. Returning max int...
+[04:52:01][jomini_script_system.cpp:247]: Script system error!
+  Error: Failed to fetch variable for 'five_year_plan_drafting_var' due to not being set
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:01][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'var' returned an unset scope
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:01][jomini_script_system.cpp:247]: Script system error!
+  Error: Invalid left side during comparison 'var'
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:01][jomini_script_system.cpp:247]: Script system error!
+  Error: Failed to fetch variable for 'five_year_plan_drafting_var' due to not being set
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:01][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'var' returned an unset scope
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:01][jomini_script_system.cpp:247]: Script system error!
+  Error: Invalid left side during comparison 'var'
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:01][jomini_script_system.cpp:247]: Script system error!
+  Error: Failed to fetch variable for 'five_year_plan_drafting_var' due to not being set
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:01][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'var' returned an unset scope
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:01][jomini_script_system.cpp:247]: Script system error!
+  Error: Invalid left side during comparison 'var'
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:02][jomini_script_system.cpp:247]: Script system error!
+  Error: Failed to fetch variable for 'five_year_plan_drafting_var' due to not being set
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:02][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'var' returned an unset scope
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:02][jomini_script_system.cpp:247]: Script system error!
+  Error: Invalid left side during comparison 'var'
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:03][jomini_script_system.cpp:247]: Script system error!
+  Error: Failed to fetch variable for 'five_year_plan_drafting_var' due to not being set
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:03][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'var' returned an unset scope
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:03][jomini_script_system.cpp:247]: Script system error!
+  Error: Invalid left side during comparison 'var'
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:31][consolecmdimpl.cpp:1372]: Random is blocked by thread 78220
+Calling random inside forbidden area:
+Source Location: C:\mnt\gsg\caligula\caligula\source\logic\consolecmdimpl.cpp:1372
+[04:52:31][pdx_assert.cpp:641]: Assertion failed: Random should not be acquired by any other thread when trying to acquire access
+
+== 'Random is blocked' with 30 lines before
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:01][jomini_script_system.cpp:247]: Script system error!
+  Error: Invalid left side during comparison 'var'
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:02][jomini_script_system.cpp:247]: Script system error!
+  Error: Failed to fetch variable for 'five_year_plan_drafting_var' due to not being set
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:02][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'var' returned an unset scope
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:02][jomini_script_system.cpp:247]: Script system error!
+  Error: Invalid left side during comparison 'var'
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:03][jomini_script_system.cpp:247]: Script system error!
+  Error: Failed to fetch variable for 'five_year_plan_drafting_var' due to not being set
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:03][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'var' returned an unset scope
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:03][jomini_script_system.cpp:247]: Script system error!
+  Error: Invalid left side during comparison 'var'
+  Script location: common/journal_entries/00_communism.txt:1165
+
+[04:52:31][consolecmdimpl.cpp:1372]: Random is blocked by thread 78220
+Calling random inside forbidden area:
+Source Location: C:\mnt\gsg\caligula\caligula\source\logic\consolecmdimpl.cpp:1372
+[04:52:31][pdx_assert.cpp:641]: Assertion failed: Random should not be acquired by any other thread when trying to acquire access
+--
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:214: TE_AIP S Z5 BGI 18 28 n_org_inquiry=0 n_org_recognize=0 n_org_revoke=0 n_org_ban=0 n_org_lift=0 n_org_prosecute=3 n_org_convicted=2 n_org_acquitted=2 n_org_sweep=1 n_org_emergency=0 n_org_terms_yes=0 n_org_terms_no=0 n_org_hold=0 n_org_arms=0 n_org_breach=0 n_org_drive=0 n_org_drive_s=0 n_org_strike=0 n_org_strike_s=0 n_org_boycott=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:215: TE_AIP S Z6 BGI 18 28 n_org_petition=1 n_org_pt_granted=0 n_org_talks=0 n_org_calloff=0 n_org_sabotage=0 n_org_assn=0 n_org_sabotage_s=0 n_org_assn_s=0 n_org_assn_failed=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:216: TE_AIP S Z7 BGI 18 28 n_org_fight=0 n_org_fight_s=0 n_org_expropriate=0 n_org_attack=0 n_org_attack_s=0 n_org_infra=0 n_org_infra_s=0 n_org_lead=0 n_org_lead_s=0 n_org_voice=0 n_org_voice_s=0 n_org_lead_failed=1 n_org_voice_failed=0 n_org_regicide=0 n_org_heir=0 n_org_regicide_failed=0 n_org_heir_failed=0 n_org_march_let=0 n_org_march_policed=0 n_org_march_forbidden=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:217: TE_AIP S Z8 BGI 18 28 n_org_disobey=0 n_org_disobey_s=0 n_org_parallel=0 n_org_parallel_s=0 n_org_cn_boycott=0 n_org_cn_sabotage=0 n_org_cn_sabotage_s=0 n_org_parallel_swept=0 n_org_rl_boycott=0 n_org_rl_disobey=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:218: TE_AIP S Z9 BGI 18 28 n_org_deed=0 n_org_protect=0 n_org_deed_let=0 n_org_deed_answered=0
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:767: TE_AIP E pa_state BGI 18 28 verb=371
+[04:52:04][jomini_effect_impl.cpp:459]: common/scripted_effects/nuclear_taboo_effects.txt:150: TE_TABOO: score 44.5 target 44.1 base 20.0 tradition 20.0 postures 2.0 restraint 3.3 un 4.7 campaigns 0.0 ledger -5.9 quiet years 20.0
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:120: TE_AIP K 29 y=1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:121: TE_AIP KDATE 29 July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_io_effects.txt:2531: TE_ORGANIZATIONS rule_moved rule=11 to=2.00 date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1952 purpose=3 members=82 r1=2 r2=2 r3=1 r4=1 r5=5 r6=2 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=RME date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1952 purpose=2 members=48 r1=2 r2=2 r3=1 r4=1 r5=3 r6=2 r7=2 r8=1 r9=2 r10=1 r11=2 r12=1 r13=1 r14=1 r15=1 r16=1 founder=RME date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1953 purpose=1 members=39 r1=2 r2=2 r3=1 r4=1 r5=5 r6=2 r7=2 r8=1 r9=2 r10=2 r11=1 r12=1 r13=1 r14=1 r15=1 r16=2 founder=RME date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1955 purpose=2 members=9 r1=2 r2=2 r3=1 r4=1 r5=5 r6=2 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=NET date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1959 purpose=3 members=4 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=3 r14=1 r15=1 r16=1 founder=GBR date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1961 purpose=3 members=18 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=ZHO date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1967 purpose=2 members=18 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=3 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=DEI date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:12: TE_ONL IOCH chair=JAP since=1967 purpose=2
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1967 purpose=1 members=41 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=1 r9=2 r10=2 r11=1 r12=1 r13=1 r14=1 r15=1 r16=2 founder=NET date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1967 purpose=3 members=4 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=DEI date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=1968 purpose=2 members=8 r1=2 r2=2 r3=1 r4=1 r5=5 r6=1 r7=2 r8=1 r9=2 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=GBR date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl2_effects.txt:9: TE_ONL IO since=33 purpose=5 members=39 r1=6 r2=1 r3=3 r4=1 r5=1 r6=1 r7=1 r8=1 r9=3 r10=1 r11=1 r12=1 r13=1 r14=1 r15=1 r16=1 founder=RME date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/on_actions/te_onl2_on_actions.txt:8: TE_ONL TABOO taboo=44 date=July 1, 1976
+[04:52:05][jomini_effect_impl.cpp:459]: common/scripted_effects/te_onl_effects.txt:10: TE_ONL AWM t=D93 hits=0 bombers=0.0 lost=0.00 killed=0 gdp=1096186 date=July 1, 1976
+[04:52:11][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:767: TE_AIP E pa_state IRE 26 29 verb=70
+[04:52:11][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:767: TE_AIP E pa_state KUT 27 29 verb=378
+[04:52:12][jomini_effect_impl.cpp:459]: common/on_actions/00_code_on_actions.txt:4336: July 3, 1976: Election Campaign Started - Georgia
+[04:52:30][console.cpp:1175]: Running console command: select_event_option list
+[04:52:30][console.cpp:1203]: console_success: 2013266050 un_vote.3 options=3
+[04:52:31][console.cpp:1175]: Running console command: event te_qa.1
+[04:52:31][consolecmdimpl.cpp:1372]: Random is blocked by thread 78220
+Calling random inside forbidden area:
+Source Location: C:\mnt\gsg\caligula\caligula\source\logic\consolecmdimpl.cpp:1372
+[04:52:31][pdx_assert.cpp:641]: Assertion failed: Random should not be acquired by any other thread when trying to acquire access
+
+== tick_settle of the last rounds
+["2026-12-31T11:41:53Z", "advance", [{"settled_after_s": 4.0, "baseline_cores": 1.58, "rates": [3.05, 1.75, 1.6, 1.88]}, {"settled_after_s": 9.0, "baseline_cores": 1.77, "rates": [5.56, 4.77, 3.4, 5.07, 5.83, 1.97, 1.59, 2.12, 1.52]}, {"settled_after_s": 4.0, "baseline_cores": 1.72, "rates": [3.27, 1.91, 1.51, 1.8]}, {"settled_after_s": 4.0, "baseline_cores": 1.45, "rates": [1.51, 1.81, 2.22, 1.5]}, {"settled_after_s": 4.0, "baseline_cores": 1.89, "rates": [3.48, 1.59, 1.65, 1.6]}, {"settled_after_s": 9.0, "baseline_cores": 1.91, "rates": [1.4, 13.98, 13.99, 13.96, 13.43, 4.3, 2.21, 1.62, 2.03]}, {"settled_after_s": 4.0, "baseline_cores": 1.78, "rates": [2.33, 1.75, 1.57, 1.57]}]]
+["2026-12-31T11:47:31Z", "advance", [{"settled_after_s": 4.0, "baseline_cores": 1.58, "rates": [1.8, 2.01, 1.6, 1.31]}, {"settled_after_s": 4.0, "baseline_cores": 1.93, "rates": [2.75, 2.39, 1.61, 1.69]}, {"settled_after_s": 4.0, "baseline_cores": 2.01, "rates": [3.13, 1.82, 1.62, 1.61]}, {"settled_after_s": 7.0, "baseline_cores": 2.15, "rates": [3.22, 3.56, 5.27, 4.53, 3.03, 1.62, 1.88]}, {"settled_after_s": 6.0, "baseline_cores": 1.58, "rates": [4.53, 5.69, 4.29, 1.7, 1.3, 1.58]}, {"settled_after_s": 6.0, "baseline_cores": 1.72, "rates": [4.85, 6.64, 1.79, 1.42, 1.56, 1.48]}, {"settled_after_s": 10.0, "baseline_cores": 1.48, "rates": [4.2, 4.46, 4.22, 1.79, 4.82, 4.71, 1.63, 1.99, 1.81, 1.66]}, {"settled_after_s": 5.0, "baseline_cores": 1.54, "rates": [5.18, 2.03, 1.87, 1.87, 1.49]}]]
+["2026-12-31T11:52:47Z", "advance", [{"settled_after_s": 4.0, "baseline_cores": 1.47, "rates": [1.9, 2.16, 1.66, 2.17]}, {"settled_after_s": 7.0, "baseline_cores": 1.8, "rates": [5.16, 3.25, 4.53, 4.16, 1.99, 1.72, 2.0]}, {"settled_after_s": 8.0, "baseline_cores": 1.7, "rates": [4.24, 2.94, 4.65, 4.11, 2.29, 1.42, 1.69, 1.53]}, {"settled_after_s": 6.0, "baseline_cores": 1.48, "rates": [4.58, 4.57, 1.48, 1.75, 1.37, 1.41]}, {"settled_after_s": 8.0, "baseline_cores": 1.56, "rates": [3.33, 2.45, 5.05, 3.84, 2.93, 1.38, 1.56, 1.63]}, {"settled_after_s": 4.0, "baseline_cores": 1.65, "rates": [3.13, 1.49, 2.06, 2.09]}, {"settled_after_s": 4.0, "baseline_cores": 1.98, "rates": [1.44, 1.49, 1.23, 1.35]}]]

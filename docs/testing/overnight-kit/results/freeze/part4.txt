@@ -1,0 +1,476 @@
+== last 200 lines of debug.log
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.HARVEST_CONDITION_DURATION_LABEL_HIGH
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.HARVEST_CONDITION_DURATION_LABEL_LOW
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.HARVEST_CONDITION_DURATION_LABEL_MODERATE
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.HARVEST_CONDITION_DURATION_LABEL_VERY_HIGH
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.HARVEST_CONDITION_DURATION_LABEL_VERY_LOW
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.IDEOLOGY_ICON_FONT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.INTEREST_TIER_TYPE_ICON_FONT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.INTEREST_TIER_TYPE_SMALL_ICON_FONT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.JOURNAL_ENTRY_ICON_DEFAULT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.LAND_BATTLE_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.LAW_SEARCH_MATCH_CATEGORY_SCORE_NAME
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.LAW_SEARCH_MATCH_CATEGORY_SCORE_SECONDARY
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.LENS_TOOLBAR_ITEM_WIDTH
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.LENS_TOOLBAR_MARGIN_LEFT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.LENS_TOOLBAR_MARGIN_RIGHT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.LESS_THAN_PERCENTAGE_COLLECT_AS_OTHER
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.LIBERTY_DESIRE_TREND_INDICATOR_LIMIT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAP_NOTIFICATIONS_MAX_ZOOM
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MATCH_CLOSENESS_SCORE_WEIGHT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_BREAKDOWN_ITEMS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_BREAKDOWN_ITEMS_SHORT_LIST
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_CONSTRUCTION_BREAKDOWN_ITEMS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_CURRENTLY_CONSTRUCTING_ELEMENTS_SHOWN
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_EVENT_OPTION_TOOLTIP_LINES
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_HIRING_POOL_LIST_ENTRIES
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_JOURNAL_ENTRY_TOOLTIP_LINES
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_LENGTH_OF_ENTERED_TEXT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_PAGES_IN_PAGED_LIST
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_SEARCH_EDIT_DISTANCE
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_STATION_SELECTIONS_IN_FORMATION_LIST
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MAX_SUBJECTS_SHOWN_IN_TOOLTIP
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MESSAGE_FEED_DELAY
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MESSAGE_FEED_DELETE_NOTIFICATION_ADVANCE
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MESSAGE_FEED_MAX_SHOWN
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MESSAGE_FEED_NUMBER_OF_DAYS_SHOWN
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MILD_STARVATION_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MILITARY_FORMATION_FLAG_ICON_FONT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_FRACTION_BELOW_EXPECTED_SOL_TO_SHOW
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_FRACTION_WELFARE_TO_SHOW
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_LOYALTY_CHART_FRACTION
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_SEARCH_QUERY_LENGTH_FUZZY
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_SEARCH_QUERY_LENGTH_FUZZY_COMPANIES
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_SEARCH_QUERY_LENGTH_FUZZY_COUNTRIES
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_SEARCH_QUERY_LENGTH_FUZZY_LAWS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_SEARCH_QUERY_LENGTH_FUZZY_NATIONAL_CAST
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_SEARCH_QUERY_LENGTH_FUZZY_POPS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_SEARCH_QUERY_LENGTH_HIGHLIGHT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_SEARCH_RESULT_QUERY_LENGTH
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.MIN_TRADE_QUANTITY_TO_SHOW
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NAVAL_BATTLE_CONDITION_TYPE_ICON_FONT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NAVAL_BATTLE_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NO_STARVATION_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NUMBER_OF_POP_PORTRAITS_BUILDING
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NUMBER_OF_POP_PORTRAITS_STATE
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NUM_INDENTS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NUM_RANKING_LEADERBOARD_ITEMS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NUM_TOP_ASSETS_SHOWN_LONG
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NUM_TOP_ASSETS_SHOWN_SHORT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NUM_TOP_CONSUMPTION_GOODS_SHOWN
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NUM_TOP_OWNERS_SHOWN_LONG
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.NUM_TOP_OWNERS_SHOWN_SHORT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.PLACEHOLDER_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.POLITICAL_MOVEMENT_SUPPORTING_AGITATORS_TOP_DATAMODEL_COUNT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.POP_LIST_POPS_SHOWN_PER_TYPE
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.POP_NEEDS_SUMMARY_ITEMS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.POWER_BLOC_COA_FRAME_LARGE
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.POWER_BLOC_COA_FRAME_MEDIUM
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.POWER_BLOC_COA_FRAME_SMALL
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.POWER_BLOC_COA_FRAME_VERY_LARGE
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.POWER_BLOC_COA_FRAME_VERY_SMALL
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.PROGRESS_BAR_BACKGROUND_TEXTURE_DEFAULT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.PROGRESS_BAR_GLOW_LINE_TEXTURE_DEFAULT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.PROGRESS_BAR_GLOW_TEXTURE_DEFAULT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.PROGRESS_BAR_ICON_DEFAULT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.PROGRESS_BAR_PROGRESS_TEXTURE_DEFAULT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.PROMINENT_IG_REQUIRED_MEMBERSHIP
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.RADICALS_LOYALISTS_BREAKDOWN_NUM_ITEMS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.RADICALS_LOYALISTS_SUMMARY_ITEMS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.REGIONAL_OBJECTIVE_MAX_TARGETS_SHOWN
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.RELIGION_ICON_FONT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SCROLLBAR_WIDTH
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SEVERE_STARVATION_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SHIP_GROUP_ICON_FONT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SHIP_VETERANCY_LEVEL_ICON_FONT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SITUATION_EVENT_ICON_DEFAULT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SOCIETY_PANEL_DESIRED_REPRESENTATIVE_POPS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.STATE_INFAMY_MAP_MODE_SATURATION_POINT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.STATE_OWNER_PIECHART_ALPHA
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.STRAIT_ACCESS_CLOSED_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.STRAIT_ACCESS_NO_MILITARY_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.STRAIT_ACCESS_OPEN_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.STRAIT_ALLOWED_NO_ENEMIES_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.STRAIT_ALLOWED_ONLY_ALLIES_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.STRAIT_TOLL_HIGH_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.STRAIT_TOLL_LOW_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.STRAIT_TOLL_MEDIUM_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.STRAIT_TOLL_NO_TOLLS_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SWAY_OFFER_ALLY_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SWAY_OFFER_BECOME_SUBJECT_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SWAY_OFFER_DEFAULT_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SWAY_OFFER_DIPLOMATIC_PACT_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SWAY_OFFER_OBLIGATION_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SWAY_OFFER_TRANSFER_STATE_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SWAY_OFFER_TRANSFER_SUBJECT_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.SWAY_OFFER_WARGOAL_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TABS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TECH_TREE_CLOSE_ZOOM
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TECH_TREE_INITIAL_ZOOM
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TECH_TREE_MAX_UNLOCK_DISPLAY_COUNT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TECH_TREE_MODIFIER_UNLOCK_ICON
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TECH_TREE_RESEARCH_QUEUE_DISPLAY_COUNT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TECH_TREE_SEARCH_MATCH_CATEGORY_SCORE_MODIFIER
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TECH_TREE_SEARCH_MATCH_CATEGORY_SCORE_NAME
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TECH_TREE_SEARCH_MATCH_CATEGORY_SCORE_ON_RESEARCHED
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TECH_TREE_SEARCH_MATCH_CATEGORY_SCORE_UNLOCK
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TIME_INTERVAL_BETWEEN_MAP_NOTIFICATIONS
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TREATY_ARTICLE_LENS_FADED_GREEN_ACCEPTANCE
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TREATY_ARTICLE_LENS_FULL_GREEN_ACCEPTANCE
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TREATY_ARTICLE_LENS_MIN_INTENSITY
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TREATY_ARTICLE_LENS_RED_ACCEPTANCE
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TREATY_GOODS_ARTICLE_DEFAULT_QUANTITY
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.TUTORIAL_STEP_INSTRUCTION_BUTTON_ID
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.WAR_GOAL_TYPE_ICON_FONT
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.WAR_SUPPORT_HIGH_COLOR_THRESHOLD
+[05:35:05][console.cpp:1203]: console_success: NDefines.NGUI.WAR_SUPPORT_LOW_COLOR_THRESHOLD
+[05:35:06][console.cpp:1175]: Running console command: event te_qa.1
+[05:35:06][pdx_assert.cpp:641]: Assertion failed: NGameState::GameStateAccess._Value == EGameStateAccess::Interface || NGameState::HiddenGameStateAccess._Value == EHiddenGameStateAccess::Allowed
+[05:35:06][jomini_effect_impl.cpp:459]: events/te_qa_events.txt:9: TE_QA read country=TNG date=July 1, 1976
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][console.cpp:1203]: console_success: Executed "te_qa.1"
+[05:35:10][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:767: TE_AIP E pa_state IRE 26 29 verb=70
+[05:35:10][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:767: TE_AIP E pa_state KUT 27 29 verb=378
+[05:35:11][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:517: TE_AIP E law_start ROM 153 29 law=66 chance=0.14 stall=0.46 setbacks=0
+[05:35:11][jomini_effect_impl.cpp:459]: common/on_actions/00_code_on_actions.txt:4336: July 3, 1976: Election Campaign Started - Georgia
+[05:35:29][console.cpp:1175]: Running console command: select_event_option list
+[05:35:29][console.cpp:1203]: console_success: 2013266050 un_vote.3 options=3
+[05:35:29][console.cpp:1175]: Running console command: event te_qa.1
+[05:35:29][consolecmdimpl.cpp:1372]: Random is blocked by thread 92888
+Calling random inside forbidden area:
+Source Location: C:\mnt\gsg\caligula\caligula\source\logic\consolecmdimpl.cpp:1372
+[05:35:29][pdx_assert.cpp:641]: Assertion failed: Random should not be acquired by any other thread when trying to acquire access
+
+== last 200 lines of error.log
+  Script location: common/script_values/00_infamy_values.txt:231
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:248
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:268
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/21_return_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/21_return_state.txt:84
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:201
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:214
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:231
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:248
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:268
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/21_return_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/21_return_state.txt:84
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:84
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:84
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:84
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:84
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:84
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'scope' returned an invalid object
+  Script location: common/war_goal_types/21_return_state.txt:84
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:201
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:214
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:231
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:248
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:268
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/21_return_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/21_return_state.txt:84
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/00_annex_country.txt:66
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/00_annex_country.txt:81
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:diplomatic_play trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/00_annex_country.txt:99
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:201
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:214
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:231
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:248
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:268
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/21_return_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/21_return_state.txt:84
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:188
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:201
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:214
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:231
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:248
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:268
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/03_conquer_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/03_conquer_state.txt:84
+
+[05:35:04][pdx_named_index_impl.h:257]: Could not find NamedIndex 'PdxDebugConstants'
+[05:35:06][pdx_assert.cpp:641]: Assertion failed: NGameState::GameStateAccess._Value == EGameStateAccess::Interface || NGameState::HiddenGameStateAccess._Value == EHiddenGameStateAccess::Allowed
+[05:35:29][consolecmdimpl.cpp:1372]: Random is blocked by thread 92888
+Calling random inside forbidden area:
+Source Location: C:\mnt\gsg\caligula\caligula\source\logic\consolecmdimpl.cpp:1372
+[05:35:29][pdx_assert.cpp:641]: Assertion failed: Random should not be acquired by any other thread when trying to acquire access
+
+== 'Random is blocked' with 30 lines before
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:201
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:214
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:231
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:248
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: Event target link 'root' returned an invalid object
+  Script location: common/script_values/00_infamy_values.txt:268
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/03_conquer_state.txt:70
+
+[05:34:49][jomini_script_system.cpp:247]: Script system error!
+  Error: scope:target_country trigger [ Scoped object of type 'country' is not valid (Country  (4294967295)) ]
+  Script location: common/war_goal_types/03_conquer_state.txt:84
+
+[05:35:04][pdx_named_index_impl.h:257]: Could not find NamedIndex 'PdxDebugConstants'
+[05:35:06][pdx_assert.cpp:641]: Assertion failed: NGameState::GameStateAccess._Value == EGameStateAccess::Interface || NGameState::HiddenGameStateAccess._Value == EHiddenGameStateAccess::Allowed
+[05:35:29][consolecmdimpl.cpp:1372]: Random is blocked by thread 92888
+Calling random inside forbidden area:
+Source Location: C:\mnt\gsg\caligula\caligula\source\logic\consolecmdimpl.cpp:1372
+[05:35:29][pdx_assert.cpp:641]: Assertion failed: Random should not be acquired by any other thread when trying to acquire access
+--
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][jomini_effect_impl.cpp:459]: common/scripted_effects/te_qa_effects.txt:5: TE_QA PAD 0123456789012345678901234567890123456789012345678901234567890123456789
+[05:35:06][console.cpp:1203]: console_success: Executed "te_qa.1"
+[05:35:10][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:767: TE_AIP E pa_state IRE 26 29 verb=70
+[05:35:10][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:767: TE_AIP E pa_state KUT 27 29 verb=378
+[05:35:11][jomini_effect_impl.cpp:459]: common/scripted_effects/te_ai_probe_effects.txt:517: TE_AIP E law_start ROM 153 29 law=66 chance=0.14 stall=0.46 setbacks=0
+[05:35:11][jomini_effect_impl.cpp:459]: common/on_actions/00_code_on_actions.txt:4336: July 3, 1976: Election Campaign Started - Georgia
+[05:35:29][console.cpp:1175]: Running console command: select_event_option list
+[05:35:29][console.cpp:1203]: console_success: 2013266050 un_vote.3 options=3
+[05:35:29][console.cpp:1175]: Running console command: event te_qa.1
+[05:35:29][consolecmdimpl.cpp:1372]: Random is blocked by thread 92888
+Calling random inside forbidden area:
+Source Location: C:\mnt\gsg\caligula\caligula\source\logic\consolecmdimpl.cpp:1372
+[05:35:29][pdx_assert.cpp:641]: Assertion failed: Random should not be acquired by any other thread when trying to acquire access
+
+== tick_settle of the last rounds

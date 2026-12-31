@@ -1,0 +1,76 @@
+== part1/run_20261231T111809Z/debug.log
+lines by kind: {'NUC': 4, 'SPACE': 10, 'UN': 11, 'IO': 99, 'TABOO': 9, 'AWM': 9, 'IOCH': 8, 'Y': 1, 'W': 1, 'D': 1, 'AW': 24, 'AO': 24, 'GAR': 24, 'INS': 3, 'POS': 5, 'ARMS': 1, 'ARMREB': 2, 'HIT': 9, 'ORG': 11, 'ORGF': 11, 'YEND': 1}
+DLC lookups failed: 0
+  W y=1976 temp100=119 mask100=0 emis=11872 emis_year=377 countries=190 battalions=2751 noarmy=41 defaults=15 atwar=25 rebelled=51
+  DEBT y=1976 half=53 half_gar=5 defaults=15 defaults_gar=1
+  garrisons the AI took down (state-months), by owner: {}
+  GARRISON 1976 RME: 70 levels, 69596 men, supplies about 0.0% of income, net 78643650, debt 0.13, default 0
+  GARRISON 1976 BER: 19 levels, 19000 men, supplies about 6.0% of income, net -57246, debt 0.72, default 0
+  GARRISON 1976 HYD: 18 levels, 17589 men, supplies about 1.4% of income, net -76859, debt 0.21, default 0
+  GARRISON 1976 ASH: 13 levels, 12811 men, supplies about 2.3% of income, net 3492, debt 0.23, default 0
+  GARRISON 1976 BGL: 10 levels, 10000 men, supplies about 0.3% of income, net 68925, debt 0.10, default 0
+  AIR 1976: 10 with bases, levels 124 (wanted 57), wings 120, supply under half: ['D93'], over budget: ['RUS', 'HYD', 'D93'], in default: [], missions set: 10, at war: 3, closed: 0, states hit 9
+  ORG 1976: 11, members [82, 47, 42, 39, 39, 18, 18, 9, 8, 4, 4], purposes {'3': 4, '2': 4, '1': 2, '5': 1}
+  LAND 1976: garrison levels 187 in 24 countries, occupied states resisting 3 in 3, postures {'1': 3, '3': 1, '2': 1}, arming governments 1, rebels 2
+  BOMBER WAR D93: 9 months, most states hit 0, wings lost 0.00, civilians killed 0, GDP 880807 to 1096186
+  aimed at: {}
+  organizations: {'church_made': 1, 'joined': 4, 'rule_moved': 4, 'chair': 1, 'census': 11, 'concordat': 1}
+  wars on members: 0; five or more fellows in it: 0, ten or more: 0, most: 0
+    census founder=Holy Roman See purpose=3 basis=5 members=82 since=1952 date=January 1, 1976
+    census founder=Holy Roman See purpose=2 basis=5 members=46 since=1952 date=January 1, 1976
+    census founder=Holy Roman See purpose=1 basis=5 members=39 since=1953 date=January 1, 1976
+    census founder=Netherlands purpose=2 basis=1 members=9 since=1955 date=January 1, 1976
+    census founder=Great Britain purpose=3 basis=1 members=4 since=1959 date=January 1, 1976
+    census founder=Republic of China purpose=3 basis=5 members=18 since=1961 date=January 1, 1976
+    census founder=Dutch East Indies purpose=2 basis=1 members=18 since=1967 date=January 1, 1976
+    census founder=Netherlands purpose=1 basis=5 members=42 since=1967 date=January 1, 1976
+    census founder=Dutch East Indies purpose=3 basis=1 members=4 since=1967 date=January 1, 1976
+    census founder=Great Britain purpose=2 basis=3 members=8 since=1968 date=January 1, 1976
+    census founder=Holy Roman See purpose=5 basis=7 members=39 since=33 date=January 1, 1976
+  rebellions: 3 starts, 5 ends
+    TE_REB end state=Kanak Eastern New Guinea owner=Kanak date=October 2, 1975
+    TE_REB start state=Uganda owner=Uganda date=October 10, 1975
+    TE_REB start state=Timbuktu owner=Ashanti date=October 22, 1975
+    TE_REB end state=Kanak owner=Kanak date=November 12, 1975
+    TE_REB end state=Zambia owner=Zambia date=November 16, 1975
+    TE_REB end state=Moluccas owner=Moluccas date=December 27, 1975
+    TE_REB end state=Tahiti owner=Tonga date=March 19, 1976
+    TE_REB start state=Eastern Mali owner=Ashanti date=April 20, 1976
+  BROKEN self-checks:
+    TE_SELF_CHECK BROKEN reb_civil_war_handover seat=Moluccas (its movement's war has begun and the seat still holds the record: on_revolution_start and on_secession_start did not match it) date=December 27, 1975
+== part2/run_20261231T115521Z/debug.log
+lines by kind: {}
+DLC lookups failed: 0
+  garrisons the AI took down (state-months), by owner: {}
+  aimed at: {}
+  organizations: {}
+  wars on members: 0; five or more fellows in it: 0, ten or more: 0, most: 0
+
+  rebellions: 0 starts, 0 ends
+
+  BROKEN self-checks:
+
+== part3/run_20261231T121734Z/debug.log
+lines by kind: {'IO': 11, 'IOCH': 1, 'TABOO': 1, 'AWM': 1}
+DLC lookups failed: 0
+  garrisons the AI took down (state-months), by owner: {}
+  BOMBER WAR D93: 1 months, most states hit 0, wings lost 0.00, civilians killed 0, GDP 1088317 to 1088317
+  aimed at: {}
+  organizations: {}
+  wars on members: 0; five or more fellows in it: 0, ten or more: 0, most: 0
+
+  rebellions: 0 starts, 0 ends
+
+  BROKEN self-checks:
+
+== part4/run_20261231T123213Z/debug.log
+lines by kind: {}
+DLC lookups failed: 0
+  garrisons the AI took down (state-months), by owner: {}
+  aimed at: {}
+  organizations: {}
+  wars on members: 0; five or more fellows in it: 0, ten or more: 0, most: 0
+
+  rebellions: 0 starts, 0 ends
+
+  BROKEN self-checks:
