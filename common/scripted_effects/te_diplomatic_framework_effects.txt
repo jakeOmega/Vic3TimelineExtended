@@ -110,7 +110,7 @@ te_df_check_tenure = {
 
 # SCOPE: country, the leader. One line a year for the log of a long run.
 te_df_census = {
-	debug_log = "TE_DIPLOMATIC_FRAMEWORK census leader=[THIS.GetCountry.GetNameNoFormatting] members=[SCOPE.ScriptValue('te_df_members')|0] cohesion=[SCOPE.ScriptValue('te_df_log_cohesion')|0] target=[SCOPE.ScriptValue('te_df_log_target')|0] years=[SCOPE.ScriptValue('te_df_coh_years')|1] currency=[SCOPE.ScriptValue('te_df_coh_currency')|1] legitimacy=[SCOPE.ScriptValue('te_df_coh_legitimacy')|1] threat=[SCOPE.ScriptValue('te_df_coh_threat')|1] size=[SCOPE.ScriptValue('te_df_coh_size')|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+	debug_log = "TE_DIPLOMATIC_FRAMEWORK census leader=[THIS.GetCountry.GetNameNoFormatting] members=[SCOPE.ScriptValue('te_df_members')|0] cohesion=[SCOPE.ScriptValue('te_df_log_cohesion')|0] target=[SCOPE.ScriptValue('te_df_log_target')|0] years=[SCOPE.ScriptValue('te_df_coh_years')|1] currency=[SCOPE.ScriptValue('te_df_coh_currency')|1] principle=[SCOPE.ScriptValue('te_df_coh_principle')|1] legitimacy=[SCOPE.ScriptValue('te_df_coh_legitimacy')|1] threat=[SCOPE.ScriptValue('te_df_coh_threat')|1] size=[SCOPE.ScriptValue('te_df_coh_size')|1] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # SCOPE: country that has left the union, or whose union has ended.
