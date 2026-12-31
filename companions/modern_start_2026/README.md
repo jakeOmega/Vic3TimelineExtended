@@ -35,6 +35,9 @@ What is in it:
   ([docs/resources_method.md](docs/resources_method.md)). What each country makes, from power to phones, is in
   `data/industry.csv` ([docs/industry_method.md](docs/industry_method.md)), for placing them
   ([docs/economy_method.md](docs/economy_method.md)).
+- **Landmarks:** the 74 monuments and wonders that stood that day, from the Eiffel Tower to CERN, with the main mod's Grand Monuments
+  and what museums abroad hold (`data/landmarks/`, written by `tools/build_landmarks.py`, which runs at any time
+  without game files; [docs/landmarks_method.md](docs/landmarks_method.md)).
 - **Money and debt:** inflation, interest rates and currency pegs ([docs/money_method.md](docs/money_method.md)), and treasuries by
   public debt ([docs/budgets_method.md](docs/budgets_method.md)).
 - **Government services:** health, pensions, police, ministries and the rest, from published figures
