@@ -146,6 +146,15 @@ te_io_si_hunt = {
 	te_io_var_forget = { N = te_io_si_bt }
 	te_io_var_forget = { N = te_io_si_bc }
 }
+# One line of debug.log: the spying country, scope:te_io_si_a, and the member, scope:te_io_si_t, which goes through a
+# variable, since a scope that script saved prints blank (scripting_best_practices.md, debug_log).
+te_io_si_note = {
+	scope:te_io_si_a = {
+		set_variable = { name = te_io_si_lo value = scope:te_io_si_t }
+		debug_log = "TE_ORGANIZATIONS $WHAT$ by=[THIS.GetCountry.GetTagName] member=[THIS.Var('te_io_si_lo').GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_variable = te_io_si_lo
+	}
+}
 te_io_si_found = {
 	var:te_io_si_bn = {  # REVIEWED 2026-12-31 (tooltip_walk_new): te_io_si_hunt tests it
 		covert_net_loss = { AMOUNT = te_io_si_find_loss }
@@ -154,7 +163,7 @@ te_io_si_found = {
 	var:te_io_si_bc = { save_scope_as = te_io_si_a }  # REVIEWED 2026-12-31 (tooltip_walk_new): set with te_io_si_bn
 	set_variable = { name = te_io_si_lk value = scope:te_io_si_t days = te_io_si_leak_days }
 	te_io_si_watch = yes
-	debug_log = "TE_ORGANIZATIONS network_found member=[SCOPE.sCountry('te_io_si_t').GetNameNoFormatting] by=[SCOPE.sCountry('te_io_si_a').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	te_io_si_note = { WHAT = network_found }
 	te_io_si_tell_all = { MSG = te_io_msg_leak }
 	scope:te_io_si_a = {
 		if = {
@@ -308,7 +317,7 @@ te_io_si_burned = {
 		te_io_si_watch = yes
 		if = {
 			limit = { te_io_is_member = yes }
-			debug_log = "TE_ORGANIZATIONS spy_expelled country=[SCOPE.sCountry('te_io_si_a').GetNameNoFormatting] member=[SCOPE.sCountry('te_io_si_t').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_io_si_note = { WHAT = spy_expelled }
 			te_io_part = yes
 			te_io_si_tell_all = { MSG = te_io_msg_spy }
 		}

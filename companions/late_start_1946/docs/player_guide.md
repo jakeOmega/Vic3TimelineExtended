@@ -71,7 +71,7 @@ The map shows who controlled the land, not who claimed it.
 
 Britain's empire is the largest. Canada, Australia, New Zealand and South Africa
 are dominions, and for twenty years the Statute of Westminster keeps anyone from
-lowering their autonomy. British India, Burma, Ceylon, Newfoundland and Transjordan are
+lowering their autonomy. Canada can ask for full independence in December 1949. British India, Burma, Ceylon, Newfoundland and Transjordan are
 subjects, and Britain owns most of its African colonies outright. The princely
 states are part of British India.
 
@@ -845,6 +845,7 @@ Meanwhile the empire asks its questions one after another.
 | July 1948 | Dakotas to Gatow | Whether the RAF joins the airlift |
 | April 1949 | Our Own Bloc or Theirs | Join NATO and wind up your bloc, take a pact, or decline |
 | November 1949 | Half a Vote from Haiti | One free Libya, a divided one, or none |
+| December 1949 | A Letter from Ottawa | Independence for Canada, if it asks: now, in two years, or never |
 | April 1950 | General Briggs's Plan | Guarded villages or more patrols in Malaya |
 | May 1950 | The French Plan | Whether to join the coal and steel pool |
 | If the Americans fight in Korea | A Brigade for Korea | Soldiers, a hospital, or nothing |
@@ -922,6 +923,13 @@ These countries mostly answer for themselves in stories that others begin.
 | Austria | 1955, or whenever Moscow leaves | Austria Is Free | Neutrality, NATO, or no promise |
 | Newfoundland | July 1948 | The Second Ballot | Join Canada, govern yourselves, or stay a colony |
 | Canada | Spring 1949 | A Tenth Province | Whether to take Newfoundland |
+| Canada | December 1949 | The Judges in London | Ask for full independence with an alliance, ask for it without one, or stay a dominion |
+
+A Canada that Britain sets free leaves Britain's market. Its oil, grain and metals lose their
+British buyers, and Britain has to find them elsewhere. For ten years Canada sells the United
+States by treaty most of the oil, grain and metals it can't use. Its government also opens 24
+levels of Trade Centers, mainly to find new buyers for its cars. With an alliance, Canada and
+Britain sign a defensive pact for 20 years. If Britain is in NATO, Canada takes a seat of its own there.
 
 The Popular Front in Italy wins about once in fifteen campaigns if everyone does
 what they did, and three times in five if nobody interferes. If it governs, Italy

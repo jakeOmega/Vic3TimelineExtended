@@ -1,0 +1,350 @@
+﻿# Canada's independence, December 1949 (events/te_ls_canada_events.txt, docs/independence_method.md). Global variables:
+#   te_ls_canada_asked      the question is out, to Canada or to Britain (150 days, so one that nobody could answer is asked again)
+#   te_ls_canada_wants      Canada has asked Britain: 1 with a defensive pact, 2 without
+#   te_ls_canada_put_off    Britain put it off once, and can't again
+#   te_ls_canada_later      the two years until it is asked again
+#   te_ls_canada_settled    answered for good
+#   te_ls_canada_freed      Britain let it go when asked
+#   te_ls_canada_output     Canada's GDP on the last day before, for the check a year later
+
+# Any scope, monthly from November 20, 1949
+te_ls_canada_month = {
+	if = {
+		limit = { NOT = { has_global_variable = te_ls_canada_checked } }
+		set_global_variable = te_ls_canada_checked
+		if = {
+			limit = { te_ls_canada_open = yes }
+			debug_log = "TE_SELF_CHECK OK late_start_canada_asked"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_canada_asked (Canada was no longer Britain's when its question came. Fine if a player or a war freed it; otherwise find what did)"
+		}
+	}
+	if = {
+		limit = {
+			te_ls_canada_open = yes
+			NOT = { has_global_variable = te_ls_canada_asked }
+			NOT = { has_global_variable = te_ls_canada_later }
+		}
+		set_global_variable = { name = te_ls_canada_asked value = yes days = 150 }
+		if = {
+			limit = { has_global_variable = te_ls_canada_wants }
+			c:GBR = { trigger_event = { id = te_ls_canada.2 days = 5 popup = yes } }
+		}
+		else = {
+			c:CAN = { trigger_event = { id = te_ls_canada.1 days = 12 popup = yes } }
+		}
+	}
+}
+
+# Country scope (Canada): its request goes to London
+te_ls_canada_ask_london = {
+	hidden_effect = {
+		set_global_variable = { name = te_ls_canada_wants value = $WANTS$ }
+		set_global_variable = { name = te_ls_canada_asked value = yes days = 150 }
+		c:GBR ?= { trigger_event = { id = te_ls_canada.2 days = 10 popup = yes } }
+	}
+}
+
+# Any scope. A country made independent gets a market of its own at once, and its oil, grain and metals lose their British buyers:
+# in January 1965 of the test game of December 31, 2026 that cost Canada a third of its GDP. Nothing keeps it in Britain's market
+# (test game of the same day: four kinds of pact, none held), so it sells to the United States from the first week on (below) and gets
+# trade centers for the rest
+te_ls_canada_free = {
+	custom_tooltip = te_ls_canada_leaves_market_tt
+	c:CAN ?= {
+		hidden_effect = {
+			set_global_variable = { name = te_ls_canada_output value = gdp }
+			if = {
+				limit = { has_modifier = te_late_start_statute }
+				remove_modifier = te_late_start_statute
+			}
+			# Not decol_mark_former_colony: Canada is no young state, and the troubles of new countries aren't its own
+			decol_mark_freed_from = { OVERLORD = c:GBR }
+		}
+		make_independent = yes
+	}
+	custom_tooltip = {
+		text = te_ls_canada_trade_centers_tt
+		te_ls_canada_trade_center = { STATE = STATE_ONTARIO LEVELS = 10 }
+		te_ls_canada_trade_center = { STATE = STATE_QUEBEC LEVELS = 9 }
+		te_ls_canada_trade_center = { STATE = STATE_BRITISH_COLUMBIA LEVELS = 5 }
+	}
+	hidden_effect = {
+		set_global_variable = te_ls_canada_freed
+		set_global_variable = te_ls_canada_settled
+		c:CAN ?= {
+			trigger_event = { id = te_ls_canada.5 days = 2 }
+			trigger_event = { id = te_ls_canada.8 days = 7 }
+			trigger_event = { id = te_ls_canada.6 days = 60 }
+			trigger_event = { id = te_ls_canada.7 days = 365 }
+		}
+		debug_log = "TE_LATE_START CAN independent [TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope: the government's trade centers in STATE, unless it has some. In the second long game of December 31, 2026 Canada had one level
+# and got four in its first year, and its 5,500 cars a week had no buyer: 3 each, not 97. A level moves about 20 trades, and a trade
+# 9 cars by this method, so 24 levels move what it can't sell and still bring in tea and wine. They take the ships that its ports make
+te_ls_canada_trade_center = {
+	s:$STATE$.region_state:CAN ?= {
+		if = {
+			limit = { NOT = { has_building = building_trade_center } }
+			te_mark_script_pm_switch = yes
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = c:CAN levels = $LEVELS$ } }
+				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_advanced_1 } # REVIEWED 2026-12-31: a create_building parameter, as in te_late_start_trading_houses
+			}
+		}
+	}
+}
+
+# Country scope (Canada), two days later: clerks come to them before other employers, as everywhere (te_late_start_keep_trade_clerks)
+te_ls_canada_hire_clerks = {
+	every_scope_state = {
+		limit = {
+			b:building_trade_center ?= {
+				level >= 1
+				NOT = { has_modifier = te_late_start_trade_clerks }
+			}
+		}
+		b:building_trade_center = {
+			add_modifier = {
+				name = te_late_start_trade_clerks
+				years = 20
+			}
+		}
+	}
+}
+
+# Any scope, two days later: the defensive pact, unless Canada asked for none
+te_ls_canada_treaty = {
+	if = {
+		limit = {
+			global_var:te_ls_canada_wants ?= 1
+			exists = c:GBR
+			c:CAN ?= {
+				is_subject = no
+				NOT = { has_war_with = c:GBR }
+			}
+		}
+		create_treaty = {
+			name = te_ls_canada_treaty_ottawa
+			first_country = c:GBR
+			second_country = c:CAN
+			is_draft = no
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = defensive_pact }
+			}
+		}
+	}
+}
+
+# Country scope (Canada), two days later: a subject stood in NATO behind its overlord. A free country has a seat of its own.
+te_ls_canada_own_seat_in_nato = {
+	if = {
+		limit = {
+			te_late_start_nato_stands = yes
+			is_subject = no
+			NOT = { is_in_same_power_bloc = c:USA }
+		}
+		if = {
+			limit = { c:GBR ?= { is_in_same_power_bloc = c:USA } }
+			trigger_event = { id = te_late_start.15 }
+		}
+		else = { te_late_start_invite_to_nato = { TAG = CAN } }
+	}
+}
+
+# Country scope (Britain): Canada hears the answer the next day. ANSWER: 1 yes, 2 in two years, 3 no
+te_ls_canada_tell = {
+	hidden_effect = {
+		c:CAN ?= {
+			set_variable = { name = te_ls_canada_answer value = $ANSWER$ days = 150 }
+			trigger_event = { id = $EVENT$ days = 1 popup = yes }
+		}
+	}
+}
+
+# Country scope (Canada). Quebec had looked to the judges in London to guard the provinces' rights
+te_ls_canada_quebec_doubts = {
+	every_scope_state = {
+		limit = { state_region = s:STATE_QUEBEC }
+		add_radicals_in_state = { value = 0.04 }
+	}
+}
+
+# It had also voted 72% against conscription for overseas in 1942
+te_ls_canada_quebec_trusts = {
+	every_scope_state = {
+		limit = { state_region = s:STATE_QUEBEC }
+		add_loyalists_in_state = { value = 0.06 }
+	}
+}
+
+# ---- What Canada can't use goes to the United States, by treaty and by land. A goods treaty overseas takes about 0.3 of a ship for each
+# unit of oil, and Canada makes 180 ships a week: across the border it takes none. America uses 130,000 oil a week, so its price
+# hardly moves. goods_transfer is a sale: Canada's treasury buys at home and is paid the American price. Variables on Canada:
+#   te_ls_canada_selling   for ten years: the sizes are looked at again, every two weeks at first, then every three months
+#   te_ls_canada_rounds    how often they have been
+#   te_ls_canada_now, te_ls_canada_want   within one look
+
+# Country scope (Canada)
+te_ls_canada_sell_south = {
+	if = {
+		limit = { te_ls_canada_can_sell_south = yes }
+		te_ls_canada_sell = { GOOD = oil }
+		te_ls_canada_sell = { GOOD = grain }
+		te_ls_canada_sell = { GOOD = fertilizer }
+		te_ls_canada_sell = { GOOD = copper }
+		te_ls_canada_sell = { GOOD = sulfur }
+		te_ls_canada_sell = { GOOD = iron }
+	}
+	# What the treaties cost in influence, handed back
+	if = {
+		limit = { has_modifier = te_ls_canada_sells_south }
+		remove_modifier = te_ls_canada_sells_south
+	}
+	set_variable = {
+		name = te_ls_canada_now
+		value = {
+			value = 0
+			every_scope_treaty = {
+				limit = { te_ls_canada_is_contract = yes }
+				add = 1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_ls_canada_now > 0 }
+		add_modifier = {
+			name = te_ls_canada_sells_south
+			multiplier = var:te_ls_canada_now
+			days = 3650
+		}
+	}
+	remove_variable = te_ls_canada_now
+}
+
+# Country scope (Canada). The order grows by nine tenths of what is still left over and shrinks if Canada runs short, within
+# nine tenths of what both markets let a treaty move: create_treaty signs more than that, and the game then freezes it
+te_ls_canada_sell = {
+	set_variable = {
+		name = te_ls_canada_now
+		value = {
+			value = 0
+			every_scope_treaty = {
+				limit = { te_ls_canada_is_contract_for = { GOOD = $GOOD$ } }
+				every_scope_article = {
+					limit = { has_type = goods_transfer }
+					add = input_quantity
+				}
+			}
+		}
+	}
+	set_variable = {
+		name = te_ls_canada_want
+		value = {
+			value = 0
+			market ?= {
+				mg:$GOOD$ ?= {
+					add = market_goods_sell_orders
+					subtract = market_goods_buy_orders
+				}
+			}
+			multiply = 0.9
+			add = var:te_ls_canada_now
+			max = {
+				value = 0
+				market ?= {
+					mg:$GOOD$ ?= {
+						add = market_export_cap
+						subtract = treaty_exports
+					}
+				}
+				add = var:te_ls_canada_now
+				multiply = 0.9
+			}
+			max = {
+				value = 0
+				c:USA.market ?= {
+					mg:$GOOD$ ?= {
+						add = market_import_cap
+						subtract = treaty_imports
+					}
+				}
+				add = var:te_ls_canada_now
+				multiply = 0.9
+			}
+			min = 0
+			round = yes
+		}
+	}
+	# A new treaty only for a change worth it: a fifth of the order, and 100 units at least
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					var:te_ls_canada_want >= { value = var:te_ls_canada_now add = 100 }
+					var:te_ls_canada_want >= { value = var:te_ls_canada_now multiply = 1.2 }
+				}
+				AND = {
+					var:te_ls_canada_want <= { value = var:te_ls_canada_now subtract = 100 }
+					var:te_ls_canada_want <= { value = var:te_ls_canada_now multiply = 0.8 }
+				}
+			}
+		}
+		random_scope_treaty = {
+			limit = { te_ls_canada_is_contract_for = { GOOD = $GOOD$ } }
+			withdraw = { country = c:CAN }
+		}
+		if = {
+			limit = { var:te_ls_canada_want >= 100 }
+			create_treaty = {
+				name = te_ls_canada_contract
+				first_country = c:CAN
+				second_country = c:USA
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{
+						article = goods_transfer
+						source_country = c:CAN
+						target_country = c:USA
+						inputs = {
+							{ goods = g:$GOOD$ }
+							{ quantity = var:te_ls_canada_want }
+						}
+					}
+				}
+			}
+		}
+		debug_log = "TE_LATE_START CAN sells America $GOOD$ [THIS.Var('te_ls_canada_want').GetValue|0] a week (was [THIS.Var('te_ls_canada_now').GetValue|0]) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	remove_variable = te_ls_canada_now
+	remove_variable = te_ls_canada_want
+}
+
+# Country scope (Canada): the next look, while the ten years last
+te_ls_canada_look_again = {
+	if = {
+		limit = { NOT = { has_variable = te_ls_canada_rounds } }
+		set_variable = { name = te_ls_canada_rounds value = 0 }
+		set_variable = { name = te_ls_canada_selling value = yes days = 3650 }
+	}
+	change_variable = { name = te_ls_canada_rounds add = 1 }
+	if = {
+		limit = {
+			has_variable = te_ls_canada_selling
+			is_subject = no
+		}
+		if = {
+			limit = { var:te_ls_canada_rounds <= 4 }
+			trigger_event = { id = te_ls_canada.8 days = 14 }
+		}
+		else = { trigger_event = { id = te_ls_canada.8 days = 91 } }
+	}
+}
