@@ -35,8 +35,8 @@ Pinned:
   quarter's dues in the incorporated state with a harsh company town and the most turmoil, else the most populous
   incorporated state, never a second of its own in one state; its first local must be full before its second, and from
   two on fewer than te_pa_rec_build_at_once (2) may still be building; a local worn to 0 writes its closing line;
-- the self-check org_local_modifier (SelfCheckTest): armed once at the first local to take its modifier, read at that
-  state's next pulse: OK where both sums moved by the lines times the multiplier, BROKEN where the engine applied
+- the self-check org_local_modifier (SelfCheckTest): armed once at the first local to take its modifier, read three
+  days later (te_pa_org.40): OK where both sums moved by the lines times the multiplier, BROKEN where the engine applied
   nothing, never armed at a multiplier of 0, and once a game;
 - Open a Local Here (RequestTest): the spec's two prices (21 in the most populous state, 28 at a twentieth of its
   people), each term (will, site, past the cap) and the floor; the request pays the price in Favor, spends no Funds,
@@ -99,6 +99,8 @@ class LRun(Run):
     def __init__(self, world, pins=None, quiet=True):
         super().__init__(world, *hr.script())
         self.pins = dict(PINS, **(pins or {}))
+        self.queued = []                # events queued, by id
+        self.locals = {}                # the effect's local variables (set before each read: te_pa_state_monthly)
         self.engine_applies = True
         self.engine_skips = set()       # modifier lines the model engine leaves out of its sums (one line broken)
         self.empty_orders = 0           # ordered walks run over an empty list
@@ -116,6 +118,8 @@ class LRun(Run):
             if self.engine_applies and name not in self.engine_skips:
                 total += sum(m * UNITS.get(mod, {}).get(name, 0.0) for mod, m in mods(scope))
             return round(total, 6)
+        if isinstance(raw, str) and raw.startswith("local_var:"):
+            return self.locals.get(raw[len("local_var:"):])
         if raw == "root" and self.root is not None:
             return self.root
         if isinstance(raw, str) and raw in self.pins:
@@ -177,6 +181,18 @@ class LRun(Run):
             return
         if key == "remove_modifier":
             scope.mods = [m for m in mods(scope) if m[0] != val]
+            return
+        if key in ("set_local_variable", "change_local_variable"):
+            f = self.fields(val)
+            self.locals[f["name"]] = (self.value(f["value"], scope) if key == "set_local_variable"
+                                      else self.locals[f["name"]] + self.value(f["add"], scope))
+            return
+        if key == "change_global_variable":
+            f = self.fields(val)
+            self.w.glob.vars[f["name"]] += self.value(f["add"], scope)
+            return
+        if key == "trigger_event":
+            self.queued.append(self.fields(val)["id"])
             return
         if key == "remove_global_variable":
             self.w.glob.vars.pop(val, None)
@@ -1057,17 +1073,26 @@ class OwnVerbTest(unittest.TestCase):
 
 class SelfCheckTest(unittest.TestCase):
 
-    def months(self, w, states, n, engine=True, skips=(), run=None):
-        """n state pulses of each state in turn; the debug lines logged."""
+    def months(self, w, states, n, engine=True, skips=(), run=None, hold=False):
+        """n state pulses of each state in turn, each arm read three days on (hold: not the first month's); the debug lines logged."""
         run = run or runner(w)
         run.engine_applies = engine
         run.engine_skips = set(skips)
         logs = []
         run.on_opaque = lambda key, val, scope: logs.append(val) if key == "debug_log" else None
-        for _ in range(n):
+        for i in range(n):
             for s in states:
                 state_pulse(run, s)
+                if i or not hold:
+                    self.read(run)
         return logs
+
+    def read(self, run):
+        """The country event the arm queued (te_pa_org.40), three days after the pulse."""
+        armed = run.w.glob.vars.get("te_pa_sc_lc_st")
+        if "te_pa_org.40" in run.queued and armed is not None:
+            run.queued.clear()
+            run.run("te_pa_gen_lc_each = { DO = te_pa_lc_sc_read }", armed)
 
     def test_ok_where_both_sums_move(self):
         w = World()
@@ -1079,19 +1104,42 @@ class SelfCheckTest(unittest.TestCase):
         self.assertEqual(w.glob.vars.get("te_pa_sc_lc_done"), 1.0)
         self.assertFalse({k for k in w.glob.vars if k.startswith("te_pa_sc_lc_") and k != "te_pa_sc_lc_done"})
 
-    def test_broken_only_on_a_second_miss_in_a_row(self):
-        # the review's L4 (a): the two sums are a month apart, so one miss logs RETRY and the next local is read again
+    def test_broken_only_on_a_third_miss_in_a_row(self):
+        # something else may move a sum in the three days, so a miss logs RETRY and the next local is read again
         w = World()
         a = w.local("A", 40, mult=0.4)
         b = w.local("B", 30, mult=0.3)
-        logs = self.months(w, [a], 2, engine=False)
+        c = w.local("C", 20, mult=0.2)
+        for s, want in ((a, "RETRY"), (b, "RETRY"), (c, "BROKEN")):
+            self.assertNotIn("te_pa_sc_lc_done", w.glob.vars)
+            logs = self.months(w, [s], 2, engine=False)
+            self.assertEqual(len(logs), 1)
+            self.assertIn(f"TE_SELF_CHECK {want} org_local_modifier", logs[0])
+        self.assertEqual(self.months(w, [a, b, c], 2, engine=False), [])          # once a game
+
+    def test_what_moves_a_sum_later_in_the_month_is_no_miss(self):
+        # the 2026 start's game of 2026-12-30: a radicals sum 0.5 higher a month on logged a miss
+        w = World()
+        a = w.local("A", 10, mult=0.1)
+        run = runner(w)
+        logs = self.months(w, [a], 1, run=run)
+        a.vars["_base_state_radicals_from_political_movements_mult"] = 0.5
+        logs += self.months(w, [a], 1, run=run)
         self.assertEqual(len(logs), 1)
-        self.assertIn("TE_SELF_CHECK RETRY org_local_modifier", logs[0])
-        self.assertNotIn("te_pa_sc_lc_done", w.glob.vars)
-        logs = self.months(w, [b], 2, engine=False)
-        self.assertEqual(len(logs), 1)
-        self.assertIn("TE_SELF_CHECK BROKEN org_local_modifier", logs[0])
-        self.assertEqual(self.months(w, [a, b], 2, engine=False), [])             # once a game
+        self.assertIn("TE_SELF_CHECK OK", logs[0])
+
+    def test_an_arm_never_read_goes_at_the_next_pulse(self):
+        # its owner gone before the event, or a save from before the event existed
+        w = World()
+        a = w.local("A", 40, mult=0.4)
+        b = w.local("B", 30, mult=0.3)
+        run = runner(w)
+        self.assertEqual(self.months(w, [a], 1, run=run, hold=True), [])
+        self.assertIs(w.glob.vars["te_pa_sc_lc_st"], a)
+        state_pulse(run, a)
+        self.assertNotIn("te_pa_sc_lc_st", w.glob.vars)
+        state_pulse(run, b)
+        self.assertIs(w.glob.vars["te_pa_sc_lc_st"], b)
 
     def test_a_miss_then_a_pass_is_ok(self):
         w = World()
@@ -1125,33 +1173,47 @@ class SelfCheckTest(unittest.TestCase):
         a = w.local("A", 1, mult=0.01)
         b = w.local("B", 60, mult=0.6, upk=0)
         run = runner(w)
-        self.months(w, [a], 1, run=run)
+        self.months(w, [a], 1, run=run, hold=True)
         self.assertIs(w.glob.vars["te_pa_sc_lc_st"], a)
         run.run("te_pa_org_quarter = yes", w.mv)               # A, unpaid, ends at its quarter
         self.assertNotIn(st("str"), a.vars)
         self.assertNotIn("te_pa_sc_lc_st", w.glob.vars)
-        self.months(w, [b], 1, run=run)
+        self.months(w, [b], 1, run=run, hold=True)
         self.assertIs(w.glob.vars["te_pa_sc_lc_st"], b)
 
 
     def test_another_keys_local_in_the_armed_state_leaves_the_arm_alone(self):
         # slice D: Reform leagues hold locals too, so the state pulse runs every key's step at a state. The arm names
         # its key: a league's local in the Union's armed state (its organization not open, so no modifier of its own)
-        # neither reads the Union's arm nor lets it go, and the Union's read a month on is OK.
+        # neither reads the Union's arm nor lets it go.
         w = World()
         a = w.local("A", 40, mult=0.4)
         a.vars["_base_state_radicals_from_political_movements_mult"] = 0.05
-        league = "movement_liberal"
-        a.vars.update({f"te_pa_st_lc_{league}_str": 30.0, f"te_pa_st_lc_{league}_by": w.home,
-                       f"te_pa_st_lc_{league}_mult": 0.3})
+        self.league(w, a, 0.0)
         run = runner(w)
-        self.assertEqual(self.months(w, [a], 1, run=run), [])
+        self.assertEqual(self.months(w, [a], 1, run=run, hold=True), [])
         self.assertIs(w.glob.vars["te_pa_sc_lc_st"], a)
         self.assertEqual(w.glob.vars.get(f"te_pa_sc_lc_key_{MV}"), 1.0)
-        logs = self.months(w, [a], 1, run=run)
+        logs = []
+        run.on_opaque = lambda key, val, scope: logs.append(val) if key == "debug_log" else None
+        self.read(run)
         self.assertEqual(len(logs), 1)
         self.assertIn("TE_SELF_CHECK OK org_local_modifier", logs[0])
         self.assertFalse({k for k in w.glob.vars if k.startswith("te_pa_sc_lc_") and k != "te_pa_sc_lc_done"})
+
+    def test_never_armed_beside_another_local_with_a_modifier(self):
+        # the other's radicals line moves the same sum
+        w = World()
+        a = w.local("A", 40, mult=0.4)
+        self.league(w, a, 0.3)
+        self.assertEqual(self.months(w, [a], 2), [])
+        self.assertNotIn("te_pa_sc_lc_st", w.glob.vars)
+
+    @staticmethod
+    def league(w, state, mult):
+        key = "movement_liberal"
+        state.vars.update({f"te_pa_st_lc_{key}_str": 30.0, f"te_pa_st_lc_{key}_by": w.home,
+                           f"te_pa_st_lc_{key}_mult": mult})
 
 
 class RequestTest(unittest.TestCase):

@@ -1469,3 +1469,14 @@ te_pa_org.32 = {
 		ai_chance = { base = 1 }
 	}
 }
+
+# The self-check org_local_modifier's read, three days after a local's first modifier (te_pa_lc_sc_one): on the country,
+# since a state event with a delay never runs.
+te_pa_org.40 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		global_var:te_pa_sc_lc_st ?= { te_pa_gen_lc_each = { DO = te_pa_lc_sc_read } }
+	}
+}
