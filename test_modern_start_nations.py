@@ -291,6 +291,24 @@ class ModernStartNations(unittest.TestCase):
         vanilla[1].pop("ai_will_do")
         self.assertEqual(vanilla, ours)
 
+    def test_laws_are_chosen_by_what_the_player_reads(self):
+        """Some keys are not the law's name: law_equal_inheritance is shown as Forced Heirship, and the United States held it."""
+        held = {}
+        for path in (MOD / "common/history/countries").glob("te_modern_start_*.txt"):       # not the 1946 start's build_nations
+            for tag, block in re.findall(r"^\tc:(\w+) \?= \{\n(.*?)^\t\}", path.read_text(encoding="utf-8-sig"), re.S | re.M):
+                held.setdefault(tag, set()).update(re.findall(r"activate_law = law_type:(law_\w+)", block))
+        self.assertLessEqual({"law_free_testation", "law_elected_bureaucrats", "law_unregulated_internet",
+                              "law_minimal_privacy_protection"}, held["USA"])
+        self.assertIn("law_equal_inheritance", held["FRA"])
+        self.assertEqual({"USA", "GBR", "FRA", "CHI", "BHT", "ITA", "JAP", "RUS"},
+                         {tag for tag, laws in held.items() if "law_professional_navy" in laws})     # shown as Capital Fleet
+        self.assertEqual({"GBR", "NZL", "NET"}, {tag for tag, laws in held.items() if "law_statutory_courts" in laws})
+        for tag, laws in held.items():      # Universal Citizenship is the right of soil, and needs the ministry
+            if "law_multicultural" in laws:
+                self.assertIn("law_ministry_of_refugee_affairs", laws, tag)
+        self.assertLessEqual({"USA", "CAN", "MEX", "BRZ", "ARG"}, {tag for tag, laws in held.items() if "law_multicultural" in laws})
+        self.assertIn("law_cultural_exclusion", held["ITA"])
+
     def test_the_law_weight_keeps_the_main_mods_part(self):
         def body(path):
             text = path.read_text(encoding="utf-8-sig")
