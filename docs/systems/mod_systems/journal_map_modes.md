@@ -854,16 +854,21 @@ of the state's people (the tenth pass).
   the whole country at once; after that each state is counted again at its own monthly pulse, which spreads the pop walks.
 - **Why it is an estimate.** Script reads no party's votes and no pop's interest group
   (`scripting_best_practices.md` § "Script Cannot Read Which Interest Group a Pop Supports"). A group's share of a state's
-  political strength (`ig_state_pol_strength_share`) reads, but counts wealth, which outweighs a vote's 50 points past
-  about wealth 29. So the count works out each profession's strength and the votes in it from the pops and the laws'
+  political strength (`ig_state_pol_strength_share`) reads, but is wealth alone: votes go to the parties and from there to
+  their groups' clout, never into it. So the count works out each profession's strength, and its votes, from the pops and the laws'
   `country_voting_power_*` modifiers, fits the professions' usual groups to the strengths the state really has
   (proportional fitting, four turns), and applies the fitted leanings to the votes alone. A group in no party is left out,
   and a party's `momentum` multiplies its votes.
 - **What it assumes**: a profession's voters lean as its non-voters do; wealth's strength and a vote's are both per
   politically active person. `election_vote` prints the count's national shares beside the engine's at a player's first
   election, which tests both.
-- On a model of made-up states it named the right leader in 87% (Landed Voting, rich country) to 99% of them
-  (Universal Suffrage, poor one), where strength alone managed 29% to 96%.
+- **Checked against a save (2026-12-31).** A save lists each pop's support by group (`interest_group_support_array`), so
+  the votes by state can be counted. Until then the count had the votes in the professions' strengths too, against group
+  shares without them, and the parties of the well-off polled 8 to 13 points too much: in the 2026 start's US the
+  Republicans had 59% of New York against a real 52%. Without them the mean error by state is 3.7 points in the US, 3 to 4 in
+  France, Germany and Australia, 6.6 in Britain and 8.8 in Japan.
+- On a model of made-up states in 1900 it names the right leader in 91% under Wealth Voting, 89% under Census and Landed
+  Voting and 85% under Universal Suffrage; with the votes in the strengths it was 86%, 64%, 84% and 37%.
 
 ## The See-Through Page
 

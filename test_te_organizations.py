@@ -887,6 +887,8 @@ class TiesTest(unittest.TestCase):
                 ("common/scripted_triggers/misc_triggers.txt", "te_treaty_parties_have_military_ties",
                  "te_io_defends_with"),
                 ("common/scripted_triggers/formable_gating_triggers.txt", "is_aligned_with_root", "te_io_unites_with"),
+                ("common/scripted_triggers/formable_gating_triggers.txt", "te_union_long_partner",
+                 "te_io_unites_long_with"),
                 ("common/scripted_triggers/formable_gating_triggers.txt", "te_union_ai_long_partners",
                  "te_io_union_ripe"),
                 ("common/script_values/un_dossier_values.txt", "un_lean_proposer", "te_io_sits_with"),
@@ -895,7 +897,7 @@ class TiesTest(unittest.TestCase):
                 self.assertIn(call, block(code(rel), name))
 
     def test_they_ask_only_a_variable_the_switch_leaves_unset(self):
-        for name in ("te_io_defends_with", "te_io_sits_with", "te_io_unites_with", "te_io_union_ripe"):
+        for name in ("te_io_defends_with", "te_io_sits_with", "te_io_unites_with", "te_io_unites_long_with", "te_io_union_ripe"):
             reads = re.findall(r"var:te_io_o_\w+ (\S+)", block(TRIGGERS, name))
             self.assertTrue(reads and set(reads) == {"?="}, name)
 

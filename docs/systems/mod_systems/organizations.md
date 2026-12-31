@@ -221,8 +221,9 @@ The rest of the mod asks through triggers that read only those, so with the rule
 |---|---|
 | `te_io_defends_with` | `covert_is_friend` (spying on a friend), `te_px_stands_with` (arming a client), `te_treaty_parties_have_military_ties` (Nuclear Guarantee, Joint Military Exercises) |
 | `te_io_sits_with` (defense or consultation) | the UN's lean: +15 toward a fellow member's proposal, -25 against censuring one |
-| `te_io_unites_with` (trade or consultation, with 50 authority shared) | `is_aligned_with_root`, so a European Economic Community can become the European Union without a shared bloc |
-| `te_io_union_ripe` (the same, ten years old, with every constituent in it) | `te_union_ai_long_partners`, beside ten years in one bloc |
+| `te_io_unites_with` (trade or consultation, with 50 authority shared) | `is_aligned_with_root`, which United Earth asks of great powers outside its bloc |
+| `te_io_unites_long_with` (the same, ten years old) | `te_union_long_partner`, so a European Economic Community can become the European Union without a shared bloc |
+| `te_io_union_ripe` (the same, with every constituent in it) | `te_union_ai_long_partners`, beside ten years in one bloc |
 
 Fellow members can sign cheaper versions of Trade Privileges, Investment Rights (trade), Military Access and Guarantee Independence (defense), and a country that has
 promised Neutrality joins no organization for defense: [`treaties.md`](treaties.md#members-versions-of-vanillas-articles).

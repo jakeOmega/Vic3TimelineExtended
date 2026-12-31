@@ -42,6 +42,9 @@ Nigeria. Every other country gets a general one.
 Twenty-five countries have today's parties under their own names: those fifteen, and Australia, Canada, Indonesia, Ireland, Mexico,
 New Zealand, Pakistan, Poland, South Africa and Turkey. An interest group keeps its party until 2036 and chooses for itself afterward.
 
+American states lean as they voted in 2024: Vermont is Democratic and Wyoming Republican, though both are rural. The leaning acts on
+whom people support, so jobs, wages and leaders still move a state, and half of it is gone in about ten years.
+
 ## What is different
 
 ### The map

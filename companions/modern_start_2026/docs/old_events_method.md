@@ -65,12 +65,36 @@ Closed for 2026 only, or found at the same time as in 1946:
   rubber terror, The Most Dangerous Game, The Beardless Hero, The Measure of a Skull, A Hysterical Claim, The Concert Interrupted, the brothel
   scandal of 1889, and the two about Utopian socialists
 
+## Decisions
+
+All 62 of vanilla's and the main mod's 26 were read against the countries of 2026.
+
+| Closed | Who saw it | How |
+|---|---|---|
+| Survey a Skyscraper Site | In test games 21 countries had taken it by February and 60 by December | Replaced. Its two entries and the building can't be reached any other way |
+| Revive the Olympic Games | Greece, greyed out | Replaced |
+| Designate Buda as Capital | Hungary, greyed out | Flag |
+| Build the Biljarda (1838) | Montenegro | Flag |
+| The Treaty of Turin (Savoy, 1860) | France, if Savoy ever changed hands | Flag |
+| Seek Sovereignty (from the Raj) | A subject of India, if there ever is one | Flag |
+
+The expeditions, Manifest Destiny, Budapest, Elevate Buddhism and the canal surveys had their flags already. The main mod's decisions are
+about our time and stay. Vanilla's others need a country, a law or a story that 2026 doesn't have, but for these, left open:
+
+- **Lowlands Land Reclamation** (Netherlands). The last big polder dates from 1968, though the Dutch still build land in the sea.
+- **Hold a Grand Exhibition** (a player only). World's fairs go on: Osaka in 2025, Riyadh in 2030.
+- **Depose Ruling Dynasty** (Spain), a coup by officers.
+- **Demand Return of the Koh-i-Noor** (India), opened here on purpose.
+- **Pandemic Response**, and the bans on liquor and opium, which need a pandemic or a ban first.
+
+**The Suez, Panama and Kiel canals are not placed.** The flags say that they are done, but this start has no canal building, and a strait
+opens only with one. The 1946 start places all three in `te_late_start_landmarks.txt`. It changes routes and trade, so it needs a test game.
+
 ## Left open
 
 - **State and Revolution** in the six council republics, for the Five-Year Plans. The AI doesn't start one before 2036.
 - **The Dictatorship of the Proletariat, Stamp Out Monarchism and The New Monarchy** for a revolution or a coronation during play.
 - **The Apparatus** (the rise of a nomenklatura), told as news in council republics.
-- **The Skyscraper Survey**, "taller than ever conceived", in 61 countries by December.
 - **Oil!, Rubber Rush and Gold Rush!** Fields and plantations at work for decades open with a rush in about 70, 63 and 2 states. It makes
   them produce more for years, so taking it away changes the economy and needs a test game of its own. The 1946 start does it with
   `te_late_start_old_finds`, a variable of 31 days set before each find.
