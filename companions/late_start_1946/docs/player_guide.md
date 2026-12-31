@@ -911,7 +911,9 @@ from the east.
 
 In May 1949 the United States usually joins the three western zones into West
 Germany, which grows out of the American Zone, and the Soviet Zone becomes East
-Germany. West Germany is its own country under Adenauer, but the Occupation Statute
+Germany. If you play any of the western zones, you go on as West Germany. An event tells
+both Germanys, Britain, France and the superpower that didn't decide what has changed for
+them. West Germany is its own country under Adenauer, but the Occupation Statute
 binds it: it can't start a diplomatic play, join a power bloc or build atomic bombs. The
 United States, Britain and France each guarantee its independence and may station troops
 there. If the Americans agree in October 1954, the statute ends the next spring, and NATO

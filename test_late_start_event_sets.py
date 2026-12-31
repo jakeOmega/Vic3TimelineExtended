@@ -180,6 +180,28 @@ class EventSetsTest(unittest.TestCase):
         one_germany = re.search(r"^te_late_start_one_germany = \{.*?^\}", settlements, re.M | re.S)[0]
         self.assertIn("te_ls_may_have_army = yes", one_germany)
 
+    def test_everyone_the_german_merger_changes_is_told(self):
+        """Jake, 2026-12-30: the American zone's player found new laws and a new map, and no word about it. Whoever plays a zone
+        that is annexed goes on in the country that takes it in, and the power that decided is not told of its own decision."""
+        settlements = read(MOD / "common/scripted_effects/te_late_start_settlements.txt")
+        told = read(MOD / "common/scripted_effects/te_ls_told.txt")
+        bodies = {m[1]: m[0] for m in re.finditer(r"^(\w+) = \{.*?^\}", settlements + "\n" + told, re.M | re.S)}
+        for name in ("te_late_start_two_germanies", "te_late_start_one_germany"):
+            body = bodies[name]
+            self.assertLess(body.index("te_ls_told_zones_join = yes"), body.index("te_late_start_join_western_zones = yes"), name)
+        one = bodies["te_late_start_one_germany"]
+        self.assertLess(one.index("te_ls_told_east_joins = yes"), one.index("annex = c:GSV"))
+        self.assertGreater(one.index("te_ls_told_one_germany = yes"), one.index("change_tag = GER"))
+        self.assertIn("te_ls_play_on_as = { TAG = GUS }", bodies["te_ls_told_zone_given"])
+        self.assertIn("c:GSV = { te_ls_play_on_as = { TAG = GUS } }", bodies["te_ls_told_east_joins"])
+        self.assertIn("NOT = { this = ROOT }", bodies["te_ls_told_superpower"])
+        sent = {f"te_ls_germany.{n}" for n in re.findall(r"te_ls_germany\.(\d+)", told)}
+        self.assertEqual({f"te_ls_germany.{n}" for n in range(5, 12)}, sent)
+        for event in sent:
+            self.assertNotIn("\n\ttrigger = {", self.events[event], f"{event}: false on the day it is sent, it would be dropped")
+            self.assertEqual(1, self.events[event].count("default_option = yes"), event)
+            self.assertNotRegex(self.events[event], r"\n\t\t(?:change_|add_|set_|remove_)", f"{event} only tells")
+
     def test_a_sorted_pick_says_how_many(self):
         """Without `max`, an `ordered_` effect runs for every match, and a scope saved in it is the last one, not the first."""
         for path in sorted((MOD / "common").rglob("*.txt")) + sorted((MOD / "events").glob("*.txt")):

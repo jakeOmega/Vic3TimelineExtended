@@ -145,3 +145,319 @@ te_ls_germany.4 = {
 		}
 	}
 }
+
+# ---- The merger of the zones is told to everyone it changes (common/scripted_effects/te_ls_told.txt) ----
+# None of these decides anything, so the options only say what has happened. They have no trigger, on purpose.
+
+# West Germany, founded the day before. Who played one of the western zones plays it now
+te_ls_germany.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_germany.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_germany.5.d
+				trigger = { has_variable = te_ls_zones_were_whole }
+			}
+			desc = te_ls_germany.5.d_some
+		}
+	}
+	flavor = te_ls_germany.5.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_germany.5.a
+		default_option = yes
+		if = {
+			limit = { is_subject = no }
+			custom_tooltip = te_ls_tt_no_subject
+		}
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_universal_suffrage
+				has_law_or_variant = law_type:law_parliamentary_republic
+			}
+			custom_tooltip = te_ls_tt_bonn_laws
+		}
+		if = {
+			limit = { ruler ?= { has_template = te_late_start_GUK_konrad_adenauer } }
+			custom_tooltip = te_ls_tt_bonn_ruler
+		}
+		show_as_tooltip = { add_modifier = { name = te_ls_occupation_statute } }
+		custom_tooltip = te_ls_tt_statute_until
+		custom_tooltip = te_ls_tt_three_guarantees
+		ai_chance = { base = 10 }
+	}
+}
+
+# East Germany, the same day
+te_ls_germany.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_germany.6.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_germany.6.d
+				trigger = { exists = c:RUS is_subject_of = c:RUS }
+			}
+			desc = te_ls_germany.6.d_alone
+		}
+	}
+	flavor = te_ls_germany.6.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_germany.6.a
+		default_option = yes
+		custom_tooltip = te_ls_tt_east_named
+		if = {
+			limit = { exists = c:GUS }
+			custom_tooltip = te_ls_tt_east_relations
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Britain and France, whose zones are part of West Germany now
+te_ls_germany.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_germany.7.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_germany.7.d_GBR
+				trigger = { c:GBR ?= this }
+			}
+			desc = te_ls_germany.7.d_FRA
+		}
+	}
+	flavor = te_ls_germany.7.f
+
+	event_image = { texture = "gfx/event_pictures/military_disarmament_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_germany.7.a
+		default_option = yes
+		custom_tooltip = te_ls_tt_zone_gone
+		custom_tooltip = te_ls_tt_we_guarantee
+		ai_chance = { base = 10 }
+	}
+}
+
+# The Soviet Union if America founded West Germany, the United States if Moscow turned down one Germany
+te_ls_germany.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_germany.8.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_germany.8.d_RUS
+				trigger = { c:RUS ?= this }
+			}
+			desc = te_ls_germany.8.d_USA
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_germany.8.f_RUS
+				trigger = { c:RUS ?= this }
+			}
+			desc = te_ls_germany.8.f_USA
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_germany.8.a
+		default_option = yes
+		trigger = { c:RUS ?= this }
+		custom_tooltip = te_ls_tt_west_founded
+		if = {
+			limit = { c:GSV ?= { is_subject_of = c:RUS } }
+			custom_tooltip = te_ls_tt_east_is_ours
+		}
+		if = {
+			limit = { exists = c:USA }
+			custom_tooltip = te_ls_tt_usa_cooler
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_germany.8.b
+		trigger = { NOT = { c:RUS ?= this } }
+		custom_tooltip = te_ls_tt_west_founded
+		custom_tooltip = te_ls_tt_we_guarantee
+		if = {
+			limit = { exists = c:GSV }
+			custom_tooltip = te_ls_tt_east_is_theirs
+		}
+		if = {
+			limit = { exists = c:RUS }
+			custom_tooltip = te_ls_tt_rus_cooler
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# One Germany, whoever its player was before. From the zones, or from the two states of 1949
+te_ls_germany.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_germany.9.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_germany.9.d_states
+				trigger = { has_variable = te_late_start_divided_germany }
+			}
+			desc = te_ls_germany.9.d
+		}
+	}
+	flavor = te_ls_germany.9.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_germany.9.a
+		default_option = yes
+		custom_tooltip = te_ls_tt_one_country
+		if = {
+			limit = { has_variable = te_late_start_divided_germany }
+			custom_tooltip = te_ls_tt_statute_over
+		}
+		if = {
+			limit = { has_variable = te_late_start_divided_germany }
+			custom_tooltip = te_ls_tt_treaties_over
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Britain and France: one Germany that joins neither side, and no troops of theirs in it
+te_ls_germany.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_germany.10.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_germany.10.d_treaty
+				trigger = { has_variable = te_ls_lost_treaty }
+			}
+			desc = te_ls_germany.10.d
+		}
+	}
+	flavor = te_ls_germany.10.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_germany.10.a
+		default_option = yes
+		if = {
+			limit = { has_variable = te_ls_gave_zone }
+			custom_tooltip = te_ls_tt_zone_gone_one
+		}
+		if = {
+			limit = { has_variable = te_ls_lost_treaty }
+			custom_tooltip = te_ls_tt_our_treaties_over
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# The United States if Moscow gave up its zone, the Soviet Union if Washington took a neutral Germany
+te_ls_germany.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_germany.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_germany.11.d_RUS
+				trigger = { c:RUS ?= this }
+			}
+			desc = te_ls_germany.11.d_USA
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_germany.11.f_RUS
+				trigger = { c:RUS ?= this }
+			}
+			desc = te_ls_germany.11.f_USA
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/detente_summit_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_germany.11.a
+		default_option = yes
+		trigger = { c:RUS ?= this }
+		custom_tooltip = te_ls_tt_one_founded
+		custom_tooltip = te_ls_tt_rus_loses_east
+		if = {
+			limit = { exists = c:USA }
+			custom_tooltip = te_ls_tt_usa_warmer
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_germany.11.b
+		trigger = { NOT = { c:RUS ?= this } }
+		custom_tooltip = te_ls_tt_one_founded
+		custom_tooltip = te_ls_tt_usa_loses_zone
+		if = {
+			limit = { exists = c:RUS }
+			custom_tooltip = te_ls_tt_rus_warmer
+		}
+		ai_chance = { base = 10 }
+	}
+}
