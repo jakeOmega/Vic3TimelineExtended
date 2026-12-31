@@ -1,0 +1,44 @@
+﻿# What a government does about a reactor that has broken open: the options of the accident
+# (society_technology_events.23) and of one that a raid caused (te_aw.6). Scope: country, as ROOT.
+
+te_meltdown_evacuate = {
+	add_modifier = {
+		name = ste_meltdown_evacuate
+		days = long_modifier_time
+		is_decaying = yes
+	}
+	add_modifier = {
+		name = ste_meltdown_evacuate_cost
+		days = long_modifier_time
+		is_decaying = yes
+		multiplier = sv_money_flow_event_modest
+	}
+	add_radicals = { value = large_radicals strata = lower }
+	add_radicals = { value = medium_radicals strata = upper }
+}
+
+te_meltdown_send_workers = {
+	add_modifier = {
+		name = ste_meltdown_contain
+		days = long_modifier_time
+		is_decaying = yes
+	}
+	add_radicals = { value = medium_radicals strata = lower }
+	add_loyalists = { value = small_radicals strata = upper }
+}
+
+te_meltdown_send_ministry = {
+	add_modifier = {
+		name = ste_meltdown_institutional_response
+		days = long_modifier_time
+		is_decaying = yes
+	}
+	add_modifier = {
+		name = ste_meltdown_institutional_response_cost
+		days = long_modifier_time
+		is_decaying = yes
+		multiplier = sv_money_flow_event_tiny
+	}
+	add_radicals = { value = medium_radicals strata = lower }
+	add_loyalists = { value = small_radicals pop_type = academics }
+}

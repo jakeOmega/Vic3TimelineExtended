@@ -2199,3 +2199,77 @@ te_aw_war_counts = {
 	add = te_aw_w_k_n_shown
 	add = te_aw_p_hurt_count
 }
+
+# ---- Reactors ----
+
+# How well bombers must reach a state for its reactors to count as in reach.
+te_aw_rx_reach = 0.5
+# The percent chance that a raid breaks a reactor open, for a whole state's damage in one raid.
+# A full raid does 15% to 24%, so 3% to 5% a month.
+te_aw_rx_melt = 20
+te_aw_rx_infamy = 5
+# The chance of a raid that did local_var:te_aw_rx_hit, in tenths of a percent, behind a roll
+# of 1 in 10. Raids on industry and cities do half as much to a power plant. Scope: state.
+te_aw_rx_tenths = {
+	value = local_var:te_aw_rx_hit
+	multiply = te_aw_rx_melt
+	multiply = 10
+	if = {
+		limit = { NOT = { local_var:te_aw_kind = 2 } }
+		multiply = 0.5
+	}
+	if = {
+		limit = { owner = { has_consumer_protection_ministry_5 = yes } }
+		multiply = 0.25
+	}
+	else_if = {
+		limit = { owner = { has_consumer_protection_ministry_3 = yes } }
+		multiply = 0.5
+	}
+	round = yes
+	max = 100
+}
+# Its states with a reactor in reach. Walks states: te_aw_rx_count stores it. Scope: country.
+te_aw_rx_states = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			has_variable = te_aw_rx
+			te_aw_has_reactor = yes
+		}
+		add = 1
+	}
+}
+te_aw_rx_ours_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_rx_ours }
+		value = var:te_aw_rx_ours
+	}
+}
+te_aw_rx_foe_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_rx_foe }
+		value = var:te_aw_rx_foe
+	}
+}
+te_aw_rx_ordered = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_rx_shut }
+		value = 1
+	}
+}
+# The order's checkbox: while a reactor is in reach, and while the order stands.
+te_aw_rx_box = {
+	value = te_aw_rx_ours_shown
+	add = te_aw_rx_ordered
+}
+# The share of its manufacturing lost to raids, 0 to 1. Scope: country.
+te_aw_program_loss = {
+	value = te_aw_w_ind_measure
+	divide = 100
+	min = 0
+	max = 1
+}
