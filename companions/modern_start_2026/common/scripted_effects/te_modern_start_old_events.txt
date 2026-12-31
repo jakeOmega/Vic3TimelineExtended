@@ -20,6 +20,9 @@ te_modern_start_old_business = {
 	set_variable = oscar_wilde_var
 	# One Peninsula asks any country that vanilla counts to old Iberia, and Cape Verde is one
 	set_variable = against_iberian_unification
+	# Two decisions: Hungary's to move its capital to Buda, and a princely state's to leave the Raj
+	set_variable = budapest_made_capital_var
+	set_variable = princely_state_decision_taken
 }
 
 # Country scope, once a country: as the campaign opens, and in the first month of one founded later. Vanilla gives the armies of

@@ -103,6 +103,13 @@ te_io_war_opened = {
 		if = {
 			limit = { exists = scope:te_io_target }
 			te_io_war_note = yes
+			# Home soil may be at stake: a war's demands say for which states.
+			scope:te_io_target = {
+				if = {
+					limit = { has_variable = te_io_pa }
+					trigger_event = { id = te_io_events.6 days = 1 }
+				}
+			}
 			every_scope_initiator_ally = {
 				limit = { has_variable = te_io_v_seat }
 				save_scope_as = te_io_att

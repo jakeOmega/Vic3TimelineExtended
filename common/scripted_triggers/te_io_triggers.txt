@@ -1125,9 +1125,8 @@ te_io_call_stands = {
 	NOT = { has_war_with = scope:te_io_att }
 }
 # The attack is one scope:te_io_o answers (rule 4): any; only one that demands land or
-# independence, by the goals held in the play; or only once the attacker holds half or more
-# of an incorporated state of the target's, in the organization's own part of the world if
-# it is for one. The first is asked as the play opens and never again: a pact joined during a
+# independence, by the goals held in the play; or only one on the target's home soil
+# (te_io_soil_struck). The first is asked as the play opens and never again: a pact joined during a
 # war doesn't bring its members into it. Scope: organization, with te_io_play, te_io_att and
 # te_io_target.
 te_io_covers = {
@@ -1140,13 +1139,71 @@ te_io_covers = {
 		scope:te_io_att = { te_io_att_takes = yes }
 	}
 	trigger_else = {
-		scope:te_io_target = {
-			any_scope_state = {
-				is_incorporated = yes
-				te_io_state_home = yes
-				gm_state_tr_occupied_by = { WHO = scope:te_io_att }
+		scope:te_io_target = { te_io_soil_struck = yes }
+	}
+}
+# scope:te_io_att attacks the home soil of the country in scope (the owner, 2026-12-31, after NATO's
+# Article 5: at once, and not over the Falklands). Script can't read which state a demand in a play is
+# for, only a war's, so before the war it is certain in two cases alone: all the country's land is
+# home soil, or the demand is for the country itself. Scope: scope:te_io_target, with
+# scope:te_io_o and te_io_att.
+te_io_soil_struck = {
+	OR = {
+		NOT = {
+			any_scope_state = { te_io_soil = no }
+		}
+		AND = {
+			capital ?= { te_io_soil = yes }
+			scope:te_io_att = { te_io_att_ends = yes }
+		}
+		# A war for a state of it. The engine marks the capital for any demand on the country, a
+		# humiliation too, so the capital counts only where nothing else is asked for.
+		any_scope_state = {
+			is_capital = no
+			te_io_soil = yes
+			is_target_of_wargoal = scope:te_io_att
+		}
+		AND = {
+			scope:te_io_att = {
+				OR = {
+					te_io_att_holds = { TYPE = conquer_state }
+					te_io_att_holds = { TYPE = return_state }
+				}
+			}
+			capital ?= {
+				te_io_soil = yes
+				is_target_of_wargoal = scope:te_io_att
+			}
+			NOT = {
+				any_scope_state = {
+					is_capital = no
+					is_target_of_wargoal = scope:te_io_att
+				}
 			}
 		}
+		any_scope_state = {
+			te_io_soil = yes
+			gm_state_tr_occupied_by = { WHO = scope:te_io_att }
+		}
+	}
+}
+# Home soil: incorporated, and in the organization's part of the world if it has one. Where a start names
+# the regions (te_io_hr), every state there counts: Greenland is Denmark's, incorporated or not. Scope:
+# state, with scope:te_io_o.
+te_io_soil = {
+	OR = {
+		is_incorporated = yes
+		scope:te_io_o = { has_variable = te_io_hr }
+	}
+	te_io_state_home = yes
+}
+# The one attacked sat in it when the attack opened: a country that joins during a war doesn't
+# bring its fellow members into it. Scope: organization.
+te_io_sat_then = {
+	save_temporary_scope_as = te_io_to
+	scope:te_io_target = {
+		has_variable_list = te_io_pn
+		is_target_in_variable_list = { name = te_io_pn target = scope:te_io_to }
 	}
 }
 # It has not called them over this attack yet. Scope: organization.
@@ -1161,10 +1218,18 @@ te_io_uncalled = {
 		}
 	}
 }
+# A start's organization for named countries keeps to its regions where te_io_hr says so.
 # Scope: state, with scope:te_io_o.
 te_io_state_home = {
 	trigger_if = {
-		limit = { scope:te_io_o.var:te_io_b = 1 }
+		limit = {
+			scope:te_io_o = {
+				OR = {
+					var:te_io_b = 1
+					has_variable = te_io_hr
+				}
+			}
+		}
 		te_io_home_state = yes
 	}
 }
@@ -1188,6 +1253,20 @@ te_io_att_takes = {
 		te_io_att_holds = { TYPE = make_crown_land }
 		te_io_att_holds = { TYPE = make_chartered_company }
 		te_io_att_holds = { TYPE = release_as_subject }
+	}
+}
+# The attacker demands the country itself: its end, its independence or its government. Scope: country.
+te_io_att_ends = {
+	OR = {
+		te_io_att_holds = { TYPE = annex_country }
+		te_io_att_holds = { TYPE = te_reunify_country }
+		te_io_att_holds = { TYPE = make_protectorate }
+		te_io_att_holds = { TYPE = make_tributary }
+		te_io_att_holds = { TYPE = make_dominion }
+		te_io_att_holds = { TYPE = make_personal_union }
+		te_io_att_holds = { TYPE = make_crown_land }
+		te_io_att_holds = { TYPE = make_chartered_company }
+		te_io_att_holds = { TYPE = regime_change }
 	}
 }
 te_io_att_holds = {

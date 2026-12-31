@@ -170,9 +170,9 @@ ELSEWHERE: dict[str, re.Pattern] = {
     # What saves from an older version still hold, read once to move it: fleet slots' colony ships
     # (sr_colony_ship_effects.txt) and the single investigation (te_pa_di_migrate). And the army sizes that a companion mod's
     # script sets for a country it founds or keeps disarmed (zz_te_ai_army_size.txt), and the seat price, the
-    # year and the readiness it sets on an organization its start date has (docs/systems/mod_systems/organizations.md).
+    # year, the limit on home soil and the readiness it sets on an organization its start date has (docs/systems/mod_systems/organizations.md).
     "scope variable": re.compile(r"sr_fl_\d_colony(?:_stage)?|te_pa_di_target|te_pa_di_pri|te_ai_army_(?:floor|ceiling)"
-                                 r"|te_io_(?:sp|hy|rd)"),
+                                 r"|te_io_(?:sp|hy|hr|rd)"),
     # Two absorbing merges whose shared gates ask what only a joining merge writes
     # (docs/audits/mod_known_noise.md, "culture merges: absorb results' generic gate reads").
     "global variable": re.compile(r"te_cm_(?:switched|home_r)_(?:mongol|polynesian)"),
