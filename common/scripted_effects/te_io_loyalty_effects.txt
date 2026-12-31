@@ -1,0 +1,168 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: years of membership and a danger shared
+# (docs/systems/mod_systems/organizations.md, "Loyalty")
+# ============================================================================
+# On an organization, the Church apart, which has its own Standing:
+#   te_io_se   list: its members' seats, containers tagged te_io_seat with te_io_sx, the member, and
+#              te_io_sy, the year it sat down; te_io_sf, the same while the list is rebuilt
+#   te_io_th, te_io_tn   for defense: how much the members fear an outsider together, 0 to 100, and whom
+# Every effect here reads scope:te_io_o.
+
+# $WHO$ has sat in it since $YEAR$. A start calls it for a member that came in after the founding.
+te_io_seat_since = {
+	if = {
+		limit = {
+			scope:te_io_o = {
+				has_variable_list = te_io_se
+				any_in_list = { variable = te_io_se var:te_io_sx ?= $WHO$ }
+			}
+		}
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_se
+				limit = { var:te_io_sx ?= $WHO$ }
+				set_variable = { name = te_io_sy value = $YEAR$ }
+			}
+		}
+	}
+	else = {
+		create_container = {
+			tags = { te_io_seat }
+			save_scope_as = te_io_st
+		}
+		if = {
+			limit = { exists = scope:te_io_st }
+			scope:te_io_st = {
+				set_variable = { name = te_io_sx value = $WHO$ }
+				set_variable = { name = te_io_sy value = $YEAR$ }
+			}
+			scope:te_io_o = {
+				add_to_variable_list = { name = te_io_se target = scope:te_io_st }
+			}
+		}
+	}
+}
+# All who sit in it as it opens have sat there since the year it was founded. Scope: organization.
+te_io_seats_open = {
+	every_in_list = {
+		variable = te_io_m
+		save_scope_as = te_io_sm
+		te_io_seat_since = { WHO = scope:te_io_sm YEAR = scope:te_io_o.var:te_io_y0 }
+	}
+}
+# Each month: a seat for whoever has none, from before seats were written down, and none for
+# whoever is gone. Scope: organization, saved as te_io_o.
+te_io_seats_check = {
+	if = {
+		limit = { has_variable_list = te_io_m }
+		every_in_list = {
+			variable = te_io_m
+			limit = { te_io_has_seat = no }
+			save_scope_as = te_io_sm
+			te_io_seat_since = { WHO = scope:te_io_sm YEAR = scope:te_io_o.var:te_io_y0 }
+		}
+	}
+	if = {
+		limit = {
+			has_variable_list = te_io_se
+			any_in_list = { variable = te_io_se te_io_seat_filled = no }
+		}
+		every_in_list = {
+			variable = te_io_se
+			save_scope_as = te_io_st
+			if = {
+				limit = { te_io_seat_filled = yes }
+				scope:te_io_o = {
+					add_to_variable_list = { name = te_io_sf target = scope:te_io_st }
+				}
+			}
+			else = { destroy_container = yes }
+		}
+		clear_variable_list = te_io_se
+		if = {
+			limit = { has_variable_list = te_io_sf }
+			every_in_list = {
+				variable = te_io_sf
+				save_scope_as = te_io_st
+				scope:te_io_o = {
+					add_to_variable_list = { name = te_io_se target = scope:te_io_st }
+				}
+			}
+			clear_variable_list = te_io_sf
+		}
+	}
+}
+# A revolution's winner has sat there as long as the old government. After te_io_join.
+te_io_seat_heir = {
+	scope:te_io_o = {
+		if = {
+			limit = { has_variable_list = te_io_se }
+			every_in_list = {
+				variable = te_io_se
+				limit = { var:te_io_sx ?= scope:te_cw_loser }
+				save_scope_as = te_io_old
+				scope:te_io_o = {
+					every_in_list = {
+						variable = te_io_se
+						limit = { var:te_io_sx ?= scope:te_io_c }
+						set_variable = { name = te_io_sy value = scope:te_io_old.var:te_io_sy }
+					}
+				}
+			}
+		}
+	}
+}
+# scope:te_io_c left a member to its enemies: its years count for less.
+te_io_seat_shaken = {
+	if = {
+		limit = { scope:te_io_o ?= { has_variable_list = te_io_se } }
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_se
+				limit = { var:te_io_sx ?= scope:te_io_c }
+				change_variable = { name = te_io_sy add = te_io_years_lost }
+				# Never less than none.
+				if = {
+					limit = { te_io_seat_years < 0 }
+					set_variable = { name = te_io_sy value = year }
+				}
+			}
+		}
+	}
+}
+
+# How much the members fear an outsider together. Felt at once, forgotten over years. An event of its
+# own for each (te_io_events.13), because te_shared_threat_measure fills a list that can't be
+# emptied. Scope: country, a member.
+te_io_danger_measure = {
+	scope:te_io_o = {
+		every_in_list = {
+			variable = te_io_m
+			add_to_temporary_list = te_threat_members
+		}
+	}
+	te_shared_threat_measure = yes
+	scope:te_io_o = {
+		set_variable = { name = te_io_th value = te_io_danger_faded }
+		if = {
+			limit = {
+				local_var:te_thr_best > 0
+				local_var:te_thr_best >= var:te_io_th
+			}
+			set_variable = { name = te_io_th value = local_var:te_thr_best }
+			set_variable = { name = te_io_tn value = scope:te_threat_from }
+		}
+		# Gone, or one of them now.
+		if = {
+			limit = {
+				has_variable = te_io_tn
+				OR = {
+					NOT = { var:te_io_tn ?= { is_country_alive = yes } }
+					is_target_in_variable_list = { name = te_io_m target = var:te_io_tn }
+				}
+			}
+			remove_variable = te_io_tn
+			set_variable = { name = te_io_th value = 0 }
+		}
+	}
+}

@@ -146,3 +146,6 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 61. The influence: a country with sanctions shows an embargo at 100 or more and Sanctions with a Cause giving back three quarters of it, no more, also after its rank changed.
 62. A cause that ends (peace gives the land back, a program frozen): within two months the AI's embargoes on it are gone (`cause_gone`), an organization's too, and so is Sanctioned.
 63. With the Sanctions Act on a player's trade law, the embargo's break button is shut with the reason, and an organization's lifting vote leaves ours standing.
+64. Loyalty (2026-12-31), an AI game of 30 years or more: the January `census` lines have `years` rising by about one a year in an organization whose members stay, and `danger` above 0 for some defense
+    when a strong neighbor is at war near it, falling to 0 within five years of peace. `danger` always 0: `te_io_events.13` doesn't get the organization's scope.
+65. The same game against the earlier ones: organizations for defense still lose members now and then, and don't all grow past 30 members. If nobody ever leaves, lower `te_io_years_full`.

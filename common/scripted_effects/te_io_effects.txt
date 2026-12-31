@@ -81,7 +81,8 @@
 #   te_io_u_16 what they pay for: 1 poorer members [1], 2 members under attack [2 if it is for
 #              defense], 3 a stronger organization
 # The chair, the veto, dues and the ready-made sets of rules have files of their own, which list
-# their variables: te_io_chair_effects.txt, te_io_dues_effects.txt and te_io_sets_effects.txt.
+# their variables: te_io_chair_effects.txt, te_io_dues_effects.txt and te_io_sets_effects.txt. So have the members'
+# years and the danger they share: te_io_loyalty_effects.txt.
 #   te_io_tq   list: members whose embargo on another has been answered under rule 14
 #   te_io_w, te_io_wn    while a draft: the countries willing to join; te_io_wx, those of them the
 #              player leaves out
@@ -245,6 +246,10 @@ te_io_org_month = {
 	te_io_dues_month = yes
 	te_io_chair_month = yes
 	if = {
+		limit = { te_io_does = { K = 1 } }
+		var:te_io_ld ?= { trigger_event = { id = te_io_events.13 } }
+	}
+	if = {
 		limit = { var:te_io_mt > 0 }
 		te_io_motion_month = yes
 	}
@@ -331,6 +336,7 @@ te_io_prune = {
 			}
 		}
 		clear_variable_list = te_io_mm
+		te_io_seats_check = yes
 		# A founder that is no more leaves its place to the first of the members, and
 		# nobody else was once in that one's empire.
 		if = {
@@ -381,6 +387,7 @@ te_io_bring = {
 			scope:te_io_o = {
 				add_to_variable_list = { name = te_io_m target = scope:te_io_bn }
 			}
+			te_io_seat_since = { WHO = scope:te_io_bn YEAR = year }
 			if = {
 				limit = { NOT = { has_variable = te_io_v_seat } }
 				set_variable = { name = te_io_v_seat value = 0 }
@@ -1290,6 +1297,7 @@ te_io_activate = {
 			}
 		}
 		te_io_count = yes
+		te_io_seats_open = yes
 		te_io_chair_settle = yes
 		var:te_io_f = {
 			save_scope_as = te_io_fo
@@ -1332,6 +1340,7 @@ te_io_join = {
 		scope:te_io_o = {
 			add_to_variable_list = { name = te_io_m target = scope:te_io_c }
 		}
+		te_io_seat_since = { WHO = scope:te_io_c YEAR = year }
 		scope:te_io_c = { te_io_seat_mark = yes }
 	}
 }
@@ -1462,6 +1471,7 @@ te_io_dissolve = {
 			}
 		}
 		te_io_list_empty = { L = te_io_hl }
+		te_io_list_empty = { L = te_io_se }
 		destroy_container = yes
 	}
 }
@@ -3230,7 +3240,7 @@ te_io_census = {
 			limit = { has_variable_list = te_io_all }
 			every_in_list = {
 				variable = te_io_all
-				debug_log = "TE_ORGANIZATIONS census founder=[THIS.Var('te_io_f').GetCountry.GetNameNoFormatting] purpose=[THIS.Var('te_io_k').GetValue|0] basis=[THIS.Var('te_io_b').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] since=[THIS.Var('te_io_y0').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_ORGANIZATIONS census founder=[THIS.Var('te_io_f').GetCountry.GetNameNoFormatting] purpose=[THIS.Var('te_io_k').GetValue|0] basis=[THIS.Var('te_io_b').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] since=[THIS.Var('te_io_y0').GetValue|0] years=[THIS.ScriptValue('te_io_log_years')|0] danger=[THIS.ScriptValue('te_io_danger_now')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 	}
@@ -3432,6 +3442,7 @@ te_io_refuse = {
 		else_if = {
 			limit = { scope:te_io_o ?= { te_io_duty >= 2 } }
 			change_relations = { country = scope:te_io_target value = -25 }
+			te_io_seat_shaken = yes
 		}
 		if = {
 			limit = { scope:te_io_o ?= { te_io_duty >= 3 } }
@@ -3583,6 +3594,7 @@ te_io_repair_after_civil_war = {
 					limit = { is_target_in_variable_list = { name = te_io_m target = scope:te_cw_loser } }
 					remove_list_variable = { name = te_io_m target = scope:te_cw_loser }
 					te_io_join = yes
+					te_io_seat_heir = yes
 				}
 				te_io_standard_heir = { S = 1 }
 				te_io_standard_heir = { S = 2 }
@@ -3671,6 +3683,7 @@ te_io_teardown = {
 				te_io_fund_return = yes
 				te_io_joint_end = yes
 				te_io_list_empty = { L = te_io_hl }
+				te_io_list_empty = { L = te_io_se }
 				destroy_container = yes
 			}
 		}
@@ -4099,6 +4112,10 @@ te_io_why_names = {
 		}
 	}
 	if = {
+		limit = { has_variable = te_io_why_danger }
+		scope:te_io_o.var:te_io_tn ?= { te_io_why_name = { N = danger } }
+	}
+	if = {
 		limit = { has_variable = te_io_why_rival }
 		scope:te_io_o = {
 			every_in_list = {
@@ -4224,6 +4241,8 @@ te_io_row = {
 			else = {
 				te_io_why = { N = rel V = te_io_st_rel }
 				te_io_why = { N = fit V = te_io_st_fit }
+				te_io_why = { N = years V = te_io_why_years }
+				te_io_why = { N = danger V = te_io_why_danger }
 				te_io_why = { N = shared V = te_io_why_shared }
 				te_io_why = { N = rival V = te_io_why_rival }
 				te_io_why = { N = market V = te_io_why_market }
