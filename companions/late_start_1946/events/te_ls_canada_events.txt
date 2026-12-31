@@ -1,0 +1,317 @@
+﻿namespace = te_ls_canada
+
+# Canada, December 1949. Its Parliament ended appeals to the Privy Council that month, and Westminster let it amend its own
+# constitution. The game calls a dominion a subject and holds its rank down, so this is where Canada becomes a country of its own.
+# Canada asks, Britain answers, and Canada keeps its place in Britain's market and, if it wants, an alliance.
+# Rules: common/scripted_effects/te_ls_canada.txt. Sources: docs/independence_method.md.
+
+# Canada: whether to ask for the rest
+te_ls_canada.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_canada.1.t
+	desc = te_ls_canada.1.d
+	flavor = te_ls_canada.1.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): the monthly check tests the same when it queues this; cancels if Canada has gone its own way in the twelve days
+		c:CAN ?= this
+		te_ls_canada_open = yes
+	}
+
+	option = {
+		name = te_ls_canada.1.a
+		default_option = yes
+		custom_tooltip = te_ls_canada_asks_with_pact_tt
+		te_ls_canada_ask_london = { WANTS = 1 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ls_canada_quebec_doubts = yes
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_canada.1.b
+		custom_tooltip = te_ls_canada_asks_without_pact_tt
+		te_ls_canada_ask_london = { WANTS = 2 }
+		te_ls_canada_quebec_trusts = yes
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -20 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ls_canada.1.c
+		custom_tooltip = te_ls_canada_stays_tt
+		hidden_effect = { set_global_variable = te_ls_canada_settled }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Britain: its answer
+te_ls_canada.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_canada.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_canada.2.again
+				trigger = { has_global_variable = te_ls_canada_put_off }
+			}
+			triggered_desc = {
+				desc = te_ls_canada.2.no_pact
+				trigger = { global_var:te_ls_canada_wants ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_ls_canada.2.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_ls_canada.2.f
+
+	event_image = { texture = "gfx/event_pictures/ministry_policy_debate.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): Canada's request and the monthly check queue this only while the question is open [2 calls]; cancels if Canada has gone its own way in the ten days
+		c:GBR ?= this
+		te_ls_canada_open = yes
+	}
+
+	option = {
+		name = te_ls_canada.2.a
+		default_option = yes
+		te_ls_canada_free = yes
+		if = {
+			limit = { global_var:te_ls_canada_wants ?= 1 }
+			custom_tooltip = te_ls_canada_treaty_tt
+		}
+		change_relations = { country = c:CAN value = 40 }
+		te_ls_canada_tell = { ANSWER = 1 EVENT = te_ls_canada.3 }
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = te_ls_canada.2.b
+		trigger = { NOT = { has_global_variable = te_ls_canada_put_off } }
+		custom_tooltip = te_ls_canada_put_off_tt
+		hidden_effect = {
+			set_global_variable = te_ls_canada_put_off
+			set_global_variable = { name = te_ls_canada_later value = yes days = 730 }
+		}
+		change_relations = { country = c:CAN value = -20 }
+		c:CAN = {
+			add_liberty_desire = 10
+			add_radicals = { value = medium_radicals }
+		}
+		te_ls_canada_tell = { ANSWER = 2 EVENT = te_ls_canada.4 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_ls_canada.2.c
+		custom_tooltip = te_ls_canada_refused_tt
+		hidden_effect = { set_global_variable = te_ls_canada_settled }
+		change_infamy = 5
+		change_relations = { country = c:CAN value = -60 }
+		c:CAN = {
+			add_liberty_desire = 40
+			add_radicals = { value = large_radicals }
+		}
+		te_ls_canada_tell = { ANSWER = 3 EVENT = te_ls_canada.4 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Canada, the day after Britain agrees. No trigger: one that is false on the day would drop it
+te_ls_canada.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_canada.3.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_canada.3.d_pact
+				trigger = { global_var:te_ls_canada_wants ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_ls_canada.3.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_ls_canada.3.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_canada.3.a
+		default_option = yes
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_canada.3.b
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Canada, the day after Britain puts it off or says no. No trigger, as above
+te_ls_canada.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_canada.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_canada.4.d_put_off
+				trigger = { var:te_ls_canada_answer ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_ls_canada.4.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_ls_canada.4.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_canada.4.a
+		default_option = yes
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_canada.4.b
+		add_loyalists = { value = small_radicals }
+		add_liberty_desire = 10
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -20 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# Hidden, Canada, two days after it is freed: the treaty and its seat in NATO. No trigger.
+te_ls_canada.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_canada_treaty = yes
+		te_ls_canada_own_seat_in_nato = yes
+		te_ls_canada_check_market = yes
+	}
+}
+
+# Self-checks late_start_canada_market and late_start_canada_pact (docs/testing/late-start-1946-playtest.md), two months on
+te_ls_canada.6 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_subject = no
+				c:GBR ?= {
+					market.owner ?= this
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			if = {
+				limit = { te_ls_canada_in_british_market = yes }
+				debug_log = "TE_SELF_CHECK OK late_start_canada_market"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_canada_market (a free Canada isn't in Britain's market: te_ls_commonwealth_market doesn't hold it there, so its oil, nickel and sulfur have no buyers)"
+			}
+			if = {
+				limit = { global_var:te_ls_canada_wants ?= 1 }
+				if = {
+					limit = {
+						any_scope_treaty = {
+							binds = c:GBR
+							any_scope_article = { has_type = defensive_pact }
+						}
+					}
+					debug_log = "TE_SELF_CHECK OK late_start_canada_pact"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN late_start_canada_pact (no defensive pact with Britain two months after independence)"
+				}
+			}
+		}
+	}
+}
+
+# Hidden, Canada, two weeks after te_ls_canada.5, only if the market pact didn't hold. No trigger.
+te_ls_canada.8 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_canada_contracts = yes
+	}
+}
+
+# Self-check late_start_canada_output, a year on: did independence cost Canada its trade?
+te_ls_canada.7 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_subject = no
+				has_global_variable = te_ls_canada_output
+			}
+			set_global_variable = { name = te_ls_canada_output_now value = gdp }
+			if = {
+				limit = { gdp >= { value = global_var:te_ls_canada_output multiply = 0.9 } }
+				debug_log = "TE_SELF_CHECK OK late_start_canada_output before=[GetGlobalVariable('te_ls_canada_output').GetValue|0] a year later=[GetGlobalVariable('te_ls_canada_output_now').GetValue|0]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_canada_output before=[GetGlobalVariable('te_ls_canada_output').GetValue|0] a year later=[GetGlobalVariable('te_ls_canada_output_now').GetValue|0]"
+			}
+		}
+	}
+}

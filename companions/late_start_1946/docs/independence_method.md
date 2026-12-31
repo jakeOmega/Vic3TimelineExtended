@@ -64,7 +64,50 @@ Nothing is sent after 1954.
   over twelve years, and the debt it takes over. Both sizes are judgments.
 - U Nu and Ne Win are made by the event, since neither is in Burma at the start.
 
+## Canada, December 1949
+
+The game counts a dominion as a subject and holds its rank at minor power at the most. In 1964 of the long game of December 31,
+2026 Canada nearly matched France and still couldn't rise, so it becomes a country of its own about 1950. Events
+`te_ls_canada.1` to `.7`, rules in `common/scripted_effects/te_ls_canada.txt`.
+
+- **The date** is that of the last ties cut before 1982. The Supreme Court Act ended appeals to the Privy Council in 1949, and
+  the British North America (No. 2) Act, at the request of Canada's Parliament, let Ottawa amend its own constitution. It passed
+  the Commons on December 2, 1949. Canada was independent in practice long before; the date is a choice.
+- **Canada is asked first** (`.1`): with an alliance (20 in 22), without one, or stay. Then Britain (`.2`): yes (30 in 32, or 30 in 36 at war),
+  put off once for two years, or no. Canada hears the answer the next day (`.3`, `.4`).
+- **What the AI does:** about 17 games in 20 end with a free, allied Canada by January 1950.
+- **The alliance** is a defensive pact alone, for 20 years, signed two days later (`.5`): a subject can't sign one.
+- **NATO:** a subject stands in the bloc behind its overlord. If Britain is a member, Canada joins two days after it is free. If
+  only NATO stands, Canada is invited. If neither, NATO's founding invites it with the rest.
+- It is not marked as a former colony (`decol_mark_former_colony`): the troubles of young states aren't Canada's.
+
+### Its trade
+
+A country made independent gets a market of its own at once. In that long game Canada broke away in January 1965, and its
+GDP fell from 352 to 237 million by April. The two saves show where: its output of oil fell from 67 to 12 million a year, of nickel
+and cobalt from 27 to 4, of sulfur from 9 to a loss and of iron from 6 to nothing. Its 31 levels of trade centers were busy before and
+after. In a save of January 1951 Canada makes about 31,000 oil a week and uses 8,000; Britain uses 30,000 and makes 16,000;
+and Canada has three levels of trade centers. By a rough model of that save's prices, Canada's farms, mines and factories earn 125
+million a year in Britain's market, 30 in a market of their own, and 36 with 40 levels of trade centers. Morocco, the Sudan and
+Tunisia, which left larger markets in 1956 with trade centers given by script, lost half to four fifths of their GDP.
+
+So Canada stays in Britain's market, through a pact that only script makes (`te_ls_commonwealth_market`,
+`common/diplomatic_actions/te_ls_canada_market.txt`). It is made just before independence. Either country may end it after five
+years; the AI never does. It stands for the wheat contract of 1946, the imperial preference and the war's supply lines. The real
+Canada sent only about a fifth of its exports to Britain in early 1950 and three fifths to the United States: the game's Canada
+has grown its industry for the market it is in, and this keeps that market.
+
+Whether the engine lets a pact hold an independent country in another's market isn't known (vanilla's two market pacts only give a
+subject its own), so there is a way out: two days after independence, if Canada isn't in Britain's market, Britain buys Canada's
+spare oil, grain, fertilizer and copper by treaty from two weeks on (`te_ls_canada_contracts`). It is unplayed as well.
+
 ## Sources
+
+- Canada: [the No. 2 bill in the Commons](https://api.parliament.uk/historic-hansard/commons/1949/dec/02/british-north-america-no-2-bill-lords),
+  [the act](https://justice.gc.ca/eng/rp-pr/csj-sjc/constitution/lawreg-loireg/p1t221.html),
+  [the Judicial Committee](https://thecanadianencyclopedia.ca/en/article/judicial-committee-of-the-privy-council),
+  [trade with Canada, debate of May 1, 1950](https://api.parliament.uk/historic-hansard/commons/1950/may/01/anglo-canadian-trade),
+  [the plebiscite of 1942](https://en.wikipedia.org/wiki/1942_Canadian_conscription_plebiscite) (Quebec 72% against)
 
 - Philippines: [Bell Trade Act](https://en.wikipedia.org/wiki/Bell_Trade_Act), [Juan Feleo](https://en.wikipedia.org/wiki/Juan_Feleo)
 - Transjordan: [Treaty of London (1946)](https://en.wikipedia.org/wiki/Treaty_of_London_(1946))

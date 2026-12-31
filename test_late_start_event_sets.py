@@ -34,6 +34,8 @@ WEIGHED = {
     "te_ecw.85": {"a": ["ig_trade_unions", "ig_armed_forces", "add_radicals"], "b": ["ig_trade_unions"]},
     "te_late_start.4": {"b": ["te_late_start_order_in_india"]},
     "te_late_start.19": {"a": ["add_treasury"]},
+    "te_ls_canada.1": {"a": ["te_ls_canada_quebec_doubts"], "b": ["ig_armed_forces", "change_relations"], "c": ["ig_intelligentsia"]},
+    "te_ls_canada.3": {"b": ["ig_petty_bourgeoisie"]},
     "te_china_1946.12": {"a": ["ig_armed_forces"]},
     "te_meaf46.13": {"a": ["ig_armed_forces"]},
     "te_meaf46.30": {"c": ["te_meaf46_hand_on_cairo"]},
