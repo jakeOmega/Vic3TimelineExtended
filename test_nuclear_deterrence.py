@@ -3037,12 +3037,13 @@ class TestUpkeepPrices(unittest.TestCase):
     """The upkeep is priced by the weapons, their staff and their goods, never
     as a share of GDP (owner 2026-12-31)."""
 
-    # Tag: warheads in the 2026 start, submarines, hardening, readiness, GDP
-    # (the offline estimate, in millions), people (millions), and what the
+    # Tag: warheads in the 2026 start, submarines, hardening, readiness, GDP in
+    # millions (the first four read from a 2026 test game's July saves, the rest
+    # the offline estimate), people (millions), and what the
     # country really spent in 2025 in percent of GDP (ICAN; IMF, October 2026).
     POWERS = {
-        "USA": (123, True, 3, 1, 6442, 351.8, 0.22), "RUS": (147, True, 3, 1, 1304, 149.1, 0.37),
-        "CHI": (21, True, 2, 1, 6548, 1422.6, 0.07), "GBR": (8, True, 2, 1, 934, 70.3, 0.31),
+        "USA": (123, True, 3, 1, 4336, 351.8, 0.22), "RUS": (147, True, 3, 1, 1070, 149.1, 0.37),
+        "CHI": (21, True, 2, 1, 5605, 1422.6, 0.07), "GBR": (8, True, 2, 1, 653, 70.3, 0.31),
         "FRA": (10, True, 2, 1, 955, 69.6, 0.23), "BHT": (6, True, 1, 0, 3121, 1470, 0.07),
         "PAK": (6, False, 1, 0, 298, 257, 0.37), "ISR": (3, False, 1, 0, 97, 9.58, 0.19),
     }
