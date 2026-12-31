@@ -79,6 +79,7 @@ Burkina Faso, Nigeria, Ethiopia and Colombia. Until 2028 they don't go home by t
   so a country can sit in one and in a power bloc too. The AI's founding members stay until 2036. You may leave at any time.
   In all but the African Union, one vote against stops an admission or a big decision. Ukraine, Georgia and Bosnia and Herzegovina are welcome in NATO
   if every member agrees. Attacking a fellow member costs your seat in NATO or the CSTO, and 10 infamy in the other two.
+  NATO calls its members for an attack on home soil in Europe, North America or Turkey. An attack on the Falklands calls nobody.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
 - **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. For five years the AI leaves them alone. You may end yours.

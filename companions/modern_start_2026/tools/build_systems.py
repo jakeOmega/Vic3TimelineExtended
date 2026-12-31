@@ -35,7 +35,7 @@ SMALLEST_LOSS = 0.3
 PURPOSES = {"defense": 1, "trade": 2, "consultation": 3}
 # {column: (the number of the rule, {choice: its number})}, te_io_u_<rule>. `level` is rule 11, Shared Authority, as it stands
 RULES = {"admission": (1, {"majority": 2, "every_member": 4}), "big_decisions": (2, {"two_to_one": 2, "every_member": 3}),
-         "staying_out": (5, {"little": 5, "prestige": 3}), "attacking_a_member": (6, {"seat": 2, "infamy": 3}),
+         "called_for": (4, {"any_attack": 1, "home_soil": 3}), "staying_out": (5, {"little": 5, "prestige": 3}), "attacking_a_member": (6, {"seat": 2, "infamy": 3}),
          "level": (11, {"1": 1, "2": 2, "3": 3})}
 SEAT_INFLUENCE = 50
 HELD_UNTIL = 2036
@@ -140,10 +140,10 @@ def effects() -> str:
 
 
 def territory(parts: list[str]) -> list[str]:
-    """The parts of the world where an attack on a member counts. The first replaces the founder's own continent."""
+    """The parts of the world that count as home soil (te_io_hr). The first replaces the founder's own continent."""
     if not parts:
         return []
-    return [f"\t\t\tset_variable = {{ name = te_io_rg value = {parts[0]} }}",
+    return ["\t\t\tset_variable = { name = te_io_hr value = 1 }", f"\t\t\tset_variable = {{ name = te_io_rg value = {parts[0]} }}",
             *(f"\t\t\tset_variable = {{ name = te_io_rg_{part} value = 1 }}" for part in parts[1:])]
 
 
