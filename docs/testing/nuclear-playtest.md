@@ -14,7 +14,7 @@ What `docs/superpowers/specs/2026-10-28-nuclear-crisis-rework-design.md` phase 1
 
 ## The crisis rework, phase 4b: four new disputes (2026-10-28)
 
-60. **The AI's new threats.** Over an observer run, count crises by dispute (`type=crisis_tick` logs `dispute=`). Since 2026-12-31 a threat that isn't in defence needs everything in its favour (`nd_ai_coercion_favored`), so expect at most a handful in a century of deployment, claims, covert, proliferation, orbital and coercive war or play crises together, all at a taboo below 30 against an unarmed target with no armed friend. None at all is fine; more than that points to `nd_ai_coercion_window_percent`. Also check that an AI guarantor whose guarantee shares a treaty with an alliance never concedes a deployment crisis.
+60. **The AI's new threats.** Over an observer run, count crises by dispute (`type=crisis_tick` logs `dispute=`). Since 2026-12-31 a threat that isn't in defence needs everything in its favour (`nd_ai_coercion_favored`), so expect at most a handful in a century of deployment, claims, covert, proliferation, orbital and coercive war or play crises together, all at a taboo below 30 (proliferation: at 50 or more) against an unarmed target with no armed friend. None at all is fine; more than that points to `nd_ai_coercion_window_percent`. Also check that an AI guarantor whose guarantee shares a treaty with an alliance never concedes a deployment crisis.
 
 ## The crisis rework, phase 4c: trades (2026-10-29)
 

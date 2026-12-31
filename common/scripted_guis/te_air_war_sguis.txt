@@ -334,6 +334,28 @@ te_aw_multirole_sgui = {
 	}
 }
 
+# Reactors that enemy bombers reach: shut down for the war, or left running.
+te_aw_reactors_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = { always = yes }
+	effect = {
+		if = {
+			limit = { has_variable = te_aw_rx_shut }
+			custom_tooltip = te_aw_rx_start_tt
+			hidden_effect = { remove_variable = te_aw_rx_shut }
+		}
+		else = {
+			custom_tooltip = te_aw_rx_shut_tt
+			hidden_effect = {
+				set_variable = te_aw_rx_shut
+				te_aw_rx_shut_down = yes
+			}
+		}
+	}
+}
+
 # Whether the country has an Air Base, live: without one the panel says how to get its first wing.
 te_aw_has_bases_sgui = {
 	scope = country
