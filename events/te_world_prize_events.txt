@@ -39,7 +39,16 @@ te_world_prize_events.2 = {
 
 	title = te_world_prize_events.2.t
 	desc = te_world_prize_events.2.d
-	flavor = te_world_prize_events.2.f
+	# A winner marked te_wp_plain is a living person: the plain text says nothing in their voice
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_world_prize_events.2.f_plain
+				trigger = { scope:te_wp_w ?= { has_variable = te_wp_plain } } # REVIEWED 2026-12-31: a companion start sets it on the living people it places; docs/systems/mod_systems/world_events.md
+			}
+			desc = te_world_prize_events.2.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
