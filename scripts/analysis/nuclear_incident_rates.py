@@ -66,6 +66,7 @@ class Posture:
     war_band: int = 0              # the war's exposure band (nd_war_danger_band) while at war
     talks: bool = False            # the crisis's talks are open
     suspect_readiness: int = 3     # the suspected attacker's readiness
+    suspect_only_bombers: bool = False  # and it has neither missile leg (nd_has_only_bombers)
     survivability: float = 50      # stored survivability (nd_survivability)
     survivors: float = 5           # our survivors against the suspect (Task 3's measure)
     ruler: str = "neutral"         # neutral | cautious | aggressive
@@ -173,8 +174,8 @@ class RiskModel:
             # The missile fields' cover (nuclear_missile_field_values.txt): the
             # benchmarks' ICBM powers keep their whole arsenal in fields.
             return 1.0
-        if value == "nd_upkeep_units_fields":
-            # The fields' upkeep units: the benchmarks count no fields (their
+        if value == "nd_mf_upkeep_levels":
+            # The levels the fields' upkeep counts: the benchmarks count no fields (their
             # cost is the fields' own line, not the posture's).
             return 0.0
         if value == "sr_mod_units_bunker":
@@ -250,6 +251,11 @@ class RiskModel:
                 continue
             if key == "scope:nd_sv_enemy":
                 answers.append(self.condition(value, p.enemy, crisis))
+                continue
+            if key == "scope:nd_warning_suspect":
+                missiles = not p.suspect_only_bombers
+                suspect = replace(p, icbms=missiles, missile_submarines=missiles)
+                answers.append(self.condition(value, suspect, crisis))
                 continue
             if key == "exists" and value == "scope:nd_hold_suspect":
                 answers.append(True)  # every benchmark has a suspected attacker
@@ -368,7 +374,10 @@ class RiskModel:
 
     @staticmethod
     def warning_is_automatic(p):
-        """Delegation executes a warning only in a war with the suspect."""
+        """Delegation executes a warning only in a war with the suspect; an AI's
+        government decides on any warning of bombers alone."""
+        if p.suspect_only_bombers:
+            return False
         return p.authority == 3 or (p.authority == 2 and p.war)
 
     def unheld_share(self, p):
@@ -480,6 +489,13 @@ class RiskModel:
         return self.at_reliability_target(Posture(readiness=3, authority=authority, safeguards=safeguards,
                                                   danger=80, stage=3))
 
+    def bomber_age(self, p):
+        """The posture before missiles and satellites, against an enemy in the same
+        state: few of its warheads would survive (a guess of 2)."""
+        return self.at_reliability_target(replace(
+            p, icbms=False, missile_submarines=False, satellite_communications=False, second_warning_source=False,
+            missile_defense=False, mainframe=False, survivors=2, survivability=25, suspect_only_bombers=True))
+
     def peace(self, p, years):
         quiet, incidents, orders = 1.0, 0.0, 0.0
         for month in range(years * 12):
@@ -527,6 +543,10 @@ def main():
               f"{model.war_weeks(war_side, band)[1]:.1f}")
     strained = replace(war_side, doctrine=5, strain=100, reliability=86.9)
     print(f"The same at Warfighting and strain 100, band 3: {model.war_weeks(strained, 3)[1]:.1f} warnings")
+    print("\nThe bomber age: neither side has missiles or satellites, both Central, safeguards 1, High Alert:")
+    early = model.bomber_age(war_side)
+    print("war-year " + ", ".join(f"band {band} {model.war_year(early, early, band):.1%}" for band in (2, 3))
+          + f"; eight-week Acute crisis {model.acute_crisis(*[replace(early, stage=3, danger=80)] * 2):.1%}")
     peace_side = model.at_reliability_target(Posture(readiness=2, authority=2, safeguards=2))
     print(f"Peacetime armed-rival pair-year, both Delegation, safeguards 2, Heightened: "
           f"{model.peace_pair_year(peace_side, peace_side):.3%}")

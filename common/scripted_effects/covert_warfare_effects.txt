@@ -230,6 +230,10 @@ covert_op_launch_summary = {
 	else = {
 		custom_tooltip = covert_launch_net_none_tt
 	}
+	if = {
+		limit = { te_io_si_fellow = { C = scope:target_country } }
+		custom_tooltip = te_io_si_launch_tt
+	}
 	custom_tooltip = covert_launch_upkeep_tt
 	custom_tooltip = covert_op_detection_warning_tt
 }
@@ -346,6 +350,23 @@ covert_op_refresh_detection = {
 					}
 				}
 			}
+			# Shared intelligence: the networks of either side's fellow members, and those in them, at half.
+			te_io_si_lend = {
+				W = scope:iw_operator
+				T = scope:iw_det_tgt
+				V = iw_net_strength_staging
+			}
+			te_io_si_lend = {
+				W = scope:iw_det_tgt
+				T = scope:iw_operator
+				V = iw_tgt_net_strength_staging
+			}
+			# ...and whether the target's fellow members watch for us.
+			set_variable = { name = te_io_si_wt value = 0 }
+			if = {
+				limit = { te_io_si_watched = { T = scope:iw_det_tgt } }
+				set_variable = { name = te_io_si_wt value = 1 }
+			}
 			# Our Cultural Institute there, while it serves as cover.
 			set_variable = { name = iw_cover_staging value = 0 }
 			if = {
@@ -361,6 +382,7 @@ covert_op_refresh_detection = {
 			set_variable = { name = iw_det_net_staging value = covert_net_detect_reduction }
 			set_variable = { name = iw_det_cover_staging value = ch_cover_detect_points }
 			set_variable = { name = iw_det_prio_staging value = covert_op_priority_detect_penalty }
+			set_variable = { name = iw_det_watch_staging value = te_io_si_watch_points }
 			set_variable = { name = iw_det_fund_staging value = covert_ops_funding_detection_reduction_display }
 			set_variable = { name = iw_det_tgt_fund_staging value = covert_target_funding_counter }
 			set_variable = { name = iw_det_eff_staging value = covert_detection_efficiency_factor }
@@ -383,6 +405,7 @@ covert_op_refresh_detection = {
 		set_variable = { name = iw_det_net value = scope:iw_operator.var:iw_det_net_staging }
 		set_variable = { name = iw_det_cover value = scope:iw_operator.var:iw_det_cover_staging }
 		set_variable = { name = iw_det_prio value = scope:iw_operator.var:iw_det_prio_staging }
+		set_variable = { name = iw_det_watch value = scope:iw_operator.var:iw_det_watch_staging }
 		set_variable = { name = iw_det_fund value = scope:iw_operator.var:iw_det_fund_staging }
 		set_variable = { name = iw_det_tgt_fund value = scope:iw_operator.var:iw_det_tgt_fund_staging }
 		set_variable = { name = iw_det_eff value = scope:iw_operator.var:iw_det_eff_staging }
@@ -402,6 +425,8 @@ covert_op_refresh_detection = {
 		remove_variable = iw_cover_staging
 		remove_variable = iw_det_cover_staging
 		remove_variable = iw_det_prio_staging
+		remove_variable = iw_det_watch_staging
+		remove_variable = te_io_si_wt
 		remove_variable = iw_det_fund_staging
 		remove_variable = iw_det_tgt_fund_staging
 		remove_variable = iw_det_eff_staging
@@ -508,6 +533,8 @@ covert_op_burn = {
 			remove_variable = iw_last_exposed_phase
 		}
 	}
+	# Those that share intelligence with the target hear of it (te_io_intel_effects.txt).
+	te_io_si_burned = { T = $TARGET$ }
 }
 
 # ----------------------------------------------------------------------------
@@ -1891,6 +1918,14 @@ covert_ops_apply_all_phase_effects = {
 					limit = { any_scope_building = { level >= 1 } }
 					remove_modifier = covert_infrastructure_sabotage
 					covert_op_add_scaled_modifier = { MODIFIER = covert_infrastructure_sabotage MONTHS = 3 }
+					if = {
+						limit = { te_grid_station_online = yes }
+						random = {
+							chance = te_grid_sabotage_chance
+							te_grid_cut_lines_effect = { WHY = sabotage DAYS = 90 }
+							owner = { post_notification = te_grid_cut_sabotage_notice }
+						}
+					}
 				}
 			}
 		}

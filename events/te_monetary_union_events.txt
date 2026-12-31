@@ -48,6 +48,7 @@ te_union.1 = {
 		name = te_union.1.a
 		trigger = { te_mon_union_can_adopt = yes }
 		custom_tooltip = te_mon_union_adopt_effect_tt
+		te_mon_effect_union_adopt_radicals = yes
 
 		hidden_effect = {
 			te_mon_effect_union_adopt = yes
@@ -78,6 +79,24 @@ te_union.1 = {
 			base = 1
 		}
 	}
+
+	# Ask to be exempt instead. The leader may say no, and presses on meanwhile.
+	option = {
+		name = te_union.1.c
+		trigger = {
+			te_mon_union_is_holdout = yes
+			te_mon_union_can_ask_opt_out = yes
+		}
+		custom_tooltip = te_mon_union_ask_opt_out_effect_tt
+
+		hidden_effect = {
+			te_mon_effect_union_ask_opt_out = yes
+		}
+
+		ai_chance = {
+			base = 1
+		}
+	}
 }
 
 
@@ -99,6 +118,11 @@ te_union.2 = {
 	title = te_union.2.t
 	desc = {
 		first_valid = {
+			# Still pegged by treaty: the rate goes on following the anchor's.
+			triggered_desc = {
+				trigger = { te_mon_has_valid_peg_article = yes }
+				desc = te_union.2.d_pegged
+			}
 			triggered_desc = {
 				trigger = {
 					has_variable = te_union_exit_from
@@ -136,7 +160,13 @@ te_union.2 = {
 		name = te_union.2.a
 		default_option = yes
 		ai_chance = { base = 1 }
-		custom_tooltip = { text = te_union.2.a.tt }
+		if = {
+			limit = { te_mon_has_valid_peg_article = yes }
+			custom_tooltip = { text = te_union.2.a.tt_pegged }
+		}
+		else = {
+			custom_tooltip = { text = te_union.2.a.tt }
+		}
 		# The lines te_mon_effect_union_exit_costs ran, shown and not run
 		# again. The pool hit and the radicals are in the tooltip above: shown
 		# as effects they would be worked out afresh on a pool already cut.
@@ -163,5 +193,156 @@ te_union.2 = {
 
 	after = {
 		remove_variable = te_union_exit_from
+	}
+}
+
+
+# ============================================================================
+# te_union.3 — a member asks its bloc's leader for an opt-out (2026-12-31)
+# ============================================================================
+# Sent to the LEADER, player or AI, by te_mon_effect_union_ask_opt_out;
+# scope:te_union_asker is the member. Three days can pass before the click, so
+# granting asks again whether the member still holds out in our bloc. Either
+# answer goes back to it as te_union.4.
+te_union.3 = {
+	type = country_event
+	placement = scope:te_union_asker
+
+	title = te_union.3.t
+	desc = te_union.3.d
+	flavor = te_union.3.f
+
+	event_image = { texture = "gfx/event_pictures/banking_boardroom.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	option = {
+		name = te_union.3.a
+		custom_tooltip = te_union.3.a.tt
+		change_relations = {
+			country = scope:te_union_asker
+			value = 15
+		}
+		if = {
+			limit = {
+				scope:te_union_asker = {
+					te_mon_union_is_holdout = yes
+					is_in_same_power_bloc = root
+				}
+			}
+			power_bloc = { add_cohesion_percent = -0.03 }
+			hidden_effect = {
+				scope:te_union_asker = {
+					te_mon_union_give_opt_out = yes
+					trigger_event = { id = te_union.4 popup = yes }
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { scope:te_union_asker = { te_mon_union_support < 30 } }
+				add = 10
+			}
+			modifier = {
+				trigger = { scope:te_union_asker = { te_mon_union_leader_is_liked = yes } }
+				add = 20
+			}
+			modifier = {
+				trigger = { scope:te_union_asker = { te_mon_union_leader_is_disliked = yes } }
+				add = -15
+			}
+		}
+	}
+
+	option = {
+		name = te_union.3.b
+		default_option = yes
+		custom_tooltip = te_union.3.b.tt
+		change_relations = {
+			country = scope:te_union_asker
+			value = -15
+		}
+		hidden_effect = {
+			scope:te_union_asker = {
+				te_mon_union_move_lean = { BY = te_mon_union_lean_refused }
+				trigger_event = { id = te_union.4 popup = yes }
+			}
+		}
+
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+
+# ----------------------------------------------------------------------------
+# te_union.4 — the leader's answer, to the member that asked
+# ----------------------------------------------------------------------------
+# Fired by both options of te_union.3 after the promise is or isn't written, so
+# the variable tells which answer it was. ROOT is the member here, so this is
+# where the amendment goes on (te_mon_union_sync_opt_out needs ROOT = this).
+te_union.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_union.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { te_mon_union_has_opt_out = yes }
+				desc = te_union.4.d_granted
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_union.4.d_refused
+			}
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { te_mon_union_has_opt_out = yes }
+				desc = te_union.4.f_granted
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_union.4.f_refused
+			}
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/banking_boardroom.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	immediate = {
+		if = {
+			limit = { exists = power_bloc }
+			power_bloc = { power_bloc_leader = { save_scope_as = te_union_leader } }
+		}
+		te_mon_union_sync_opt_out = yes
+	}
+
+	option = {
+		name = te_union.4.a
+		trigger = { te_mon_union_has_opt_out = yes }
+		default_option = yes
+		custom_tooltip = te_union.4.a.tt
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_union.4.b
+		trigger = { te_mon_union_has_opt_out = no }
+		default_option = yes
+		custom_tooltip = te_union.4.b.tt
+		ai_chance = { base = 1 }
 	}
 }

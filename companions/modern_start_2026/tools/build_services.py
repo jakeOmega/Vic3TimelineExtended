@@ -1,8 +1,9 @@
 """Give each 2026 country the levels of its public services, by the rules in `follow` from data/service_figures.csv and the
-levels set by hand in data/services.csv. The method is in docs/services_method.md. Treasuries are build_budgets.py's.
+levels set by hand in data/services.csv, and what its schools offer beyond the law, from data/schooling.csv. The method is in
+docs/services_method.md. Treasuries are build_budgets.py's.
 
-    build_services.py                write the game file
-    build_services.py --check        list what is wrong in the tables, and whether the game file is out of date
+    build_services.py                write the game files
+    build_services.py --check        list what is wrong in the tables, and whether a game file is out of date
     build_services.py report [TAG]   what each country's services cost, and the offices it needs to run them
 
 It reads the laws and technologies of vanilla and the main mod, which takes a few seconds, and the people and buildings
@@ -51,6 +52,13 @@ SERVICES = {        # the table's columns, and the institution each one sets
     "religion": "institution_ministry_of_religion",
     "urban": "institution_ministry_of_urban_planning",
 }
+# {act in data/schooling.csv: the main mod's amendment, the schools laws it can sit on, what else it needs, and its sponsor}
+SCHOOLING = {
+    "tuition": ("tuition_free_higher_education", {"law_public_schools", "law_religious_schools"}, {"civil_rights_movement"}, "intelligentsia"),
+    "places": ("guaranteed_places", {"law_public_schools", "law_religious_schools", "law_private_schools"},
+               {"knowledge_economy", "law_compulsory_secondary_education"}, "intelligentsia"),
+    "adults": ("adult_education", {"law_public_schools"}, {"television_broadcasting"}, "trade_unions"),
+}
 MOST = 9            # MAX_INSTITUTION_INVESTMENT in the main mod's defines
 HEADROOM = 1.2      # the AI builds offices until it makes this much of the bureaucracy it uses
 OFFICE = "building_government_administration"
@@ -85,6 +93,12 @@ def nations() -> dict[str, dict[str, str]]:
 @cache
 def rows() -> dict[str, dict[str, str]]:
     return {row["tag"]: row for row in build_map.read_table(DATA / "services.csv")}
+
+
+@cache
+def schooling() -> dict[tuple[str, str], dict[str, str]]:
+    """{(country, act): its row}, for what a country's schools already offer beyond the law."""
+    return {(row["tag"], row["act"]): row for row in build_map.read_table(DATA / "schooling.csv")}
 
 
 def numbers(block: dict, key: str) -> Counter:
@@ -342,6 +356,24 @@ def problems() -> list[str]:
         missing = [k for k in build_map.tags(row["sources"]) if k not in keys]
         if missing:
             found.append(f"services: {tag} cites {missing}, not in sources/services")
+    return found + schooling_problems(keys)
+
+
+def schooling_problems(keys: set[str]) -> list[str]:
+    pairs = [(row["tag"], row["act"]) for row in build_map.read_table(DATA / "schooling.csv")]
+    found = [f"schooling: {tag} has two rows for {act}" for tag, act in sorted({p for p in pairs if pairs.count(p) > 1})]
+    for (tag, act), row in schooling().items():
+        if tag not in nations() or act not in SCHOOLING:
+            found.append(f"schooling: {tag} is in no nations table, or {act!r} is none of {', '.join(SCHOOLING)}")
+            continue
+        _, laws, needs, _ = SCHOOLING[act]
+        have = {*build_nations.nation_laws(nations()[tag]).values(), *build_nations.nation_techs(nations()[tag])}
+        if not laws & have or needs - have:
+            found.append(f"schooling: {tag} can't have {act}, which needs {sorted(needs)} and one of {sorted(laws)}: take its row out")
+        missing = [k for k in build_map.tags(row["sources"]) if k not in keys]
+        if missing or not row["sources"]:
+            found.append(f"schooling: {tag} {act} cites {missing}, not in sources/services" if missing
+                         else f"schooling: {tag} {act} has no source")
     return found
 
 
@@ -356,8 +388,15 @@ def render_levels() -> str:
     return "\n".join([*lines, "}", ""])
 
 
+def render_schooling() -> str:
+    lines = [STAMP, "# No scope, from te_modern_start_schooling in te_modern_start_schools.txt", "te_modern_start_schooling_acts = {",
+             *(f"\tte_modern_start_schooling_act = {{ TAG = {tag} ACT = {SCHOOLING[act][0]} SPONSOR = ig_{SCHOOLING[act][3]} }}" for tag, act in schooling())]
+    return "\n".join([*lines, "}", ""])
+
+
 def outputs() -> dict[Path, str]:
-    return {HISTORY / "countries" / "zz_te_modern_start_services.txt": render_levels()}
+    return {HISTORY / "countries" / "zz_te_modern_start_services.txt": render_levels(),
+            HISTORY.parent / "scripted_effects" / "te_modern_start_schooling_table.txt": render_schooling()}
 
 
 def report(tags: list[str]) -> None:

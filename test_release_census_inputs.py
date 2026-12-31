@@ -145,6 +145,7 @@ class ReleaseCensusInputsTest(unittest.TestCase):
         whole_entries = {"common/laws/te_demog_law_injections.txt",
                          "common/technology/technologies/te_demog_tech_injections.txt",
                          "common/production_methods/te_skill_levels_generated_injects.txt",
+                         "common/production_methods/te_demog_taught_injections.txt",
                          "common/laws/te_migrant_skill_law_injections.txt",
                          "common/static_modifiers/te_demog_cause_tags_generated.txt",
                          "common/interest_group_traits/te_demog_cause_tags_generated.txt",

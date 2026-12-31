@@ -1,0 +1,68 @@
+﻿# Party-Led Unions (amendment_party_led_unions): how far the Trade Unions'
+# approval is moved to meet the ruling party's. Country scope.
+# docs/systems/mod_systems/labor_association_laws.md, Party-Led Unions.
+
+# The most the party can move its unions' approval, either way: unions in real
+# misery still show some of it.
+te_plu_max = 10
+
+# The clout of the groups in government other than the Trade Unions: the ruling
+# party. 0 while the unions govern alone, and then nothing is moved.
+te_plu_party_clout = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			NOT = { is_interest_group_type = ig_trade_unions }
+		}
+		add = ig_clout
+	}
+}
+
+# The ruling party's approval: those groups' average, weighted by clout.
+te_plu_party_approval = {
+	value = 0
+	if = {
+		limit = { te_plu_party_clout > 0 }
+		every_interest_group = {
+			limit = {
+				is_in_government = yes
+				NOT = { is_interest_group_type = ig_trade_unions }
+			}
+			add = {
+				value = ig_approval
+				multiply = ig_clout
+			}
+		}
+		divide = te_plu_party_clout
+	}
+}
+
+# The Trade Unions' approval without the party's hand in it: what they show now,
+# less what is on them. The modifier is tested as well as the variable, since a
+# revolution's winner inherits the variable without the modifier.
+te_plu_unions_own = {
+	value = 0
+	ig:ig_trade_unions ?= { add = ig_approval }
+	if = {
+		limit = {
+			has_variable = te_plu_shift
+			ig:ig_trade_unions ?= { has_modifier = te_party_led_unions_shift }
+		}
+		subtract = var:te_plu_shift
+	}
+}
+
+# What to put on them: the whole distance to the party's approval, in whole
+# points, up to te_plu_max either way.
+te_plu_shift_due = {
+	value = 0
+	if = {
+		limit = { te_plu_party_clout > 0 }
+		add = te_plu_party_approval
+		subtract = te_plu_unions_own
+		round = yes
+		min = -10
+		max = te_plu_max
+	}
+}

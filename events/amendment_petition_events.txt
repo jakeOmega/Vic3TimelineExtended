@@ -3191,3 +3191,184 @@ amendment_petition_events.32 = {
 		}
 	}
 }
+
+# ======================================================================
+#  33 – One Party, One Union  (Party-Led Unions)
+#  A one-party state whose state-run unions are less content than the
+#  party; the strongest group in government asks to choose their leaders.
+# ======================================================================
+amendment_petition_events.33 = {
+	type = country_event
+	placement = root
+
+	title = amendment_petition_events.33.t
+	desc = amendment_petition_events.33.d
+	flavor = amendment_petition_events.33.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	cooldown = { days = very_long_modifier_time }
+
+	trigger = {
+		te_ap_window_open = yes
+		te_ap_law_ok_party_led_unions = yes
+		any_interest_group = {
+			is_in_government = yes
+			is_marginal = no
+			NOT = { is_interest_group_type = ig_trade_unions }
+		}
+		exists = ig:ig_trade_unions
+		te_plu_shift_due >= 3
+	}
+
+	immediate = {
+		set_variable = { name = te_ap_recent_petition years = 5 }
+		active_law:lawgroup_labour_associations ?= { save_scope_as = petition_law }
+		ig:ig_trade_unions ?= { save_scope_as = petition_unions_ig }
+		ordered_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_marginal = no
+				NOT = { is_interest_group_type = ig_trade_unions }
+			}
+			order_by = ig_clout
+			position = 0
+			check_range_bounds = no
+			save_scope_as = petition_sponsor_ig
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { te_ap_law_ok_party_led_unions = yes }
+	}
+
+	option = { # The party appoints the unions' leaders
+		name = amendment_petition_events.33.a
+		trigger = { exists = scope:petition_sponsor_ig }
+		scope:petition_law = {
+			add_amendment = {
+				type = amendment_party_led_unions
+				sponsor = scope:petition_sponsor_ig
+				cooldown = 60
+			}
+		}
+		scope:petition_sponsor_ig = {
+			add_modifier = { name = ig_approval_positive_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		scope:petition_unions_ig ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		add_radicals = {
+			value = small_radicals
+			strata = lower
+		}
+		ai_chance = {
+			base = 4
+		}
+	}
+
+	option = { # The unions keep their own leaders
+		name = amendment_petition_events.33.b
+		default_option = yes
+		scope:petition_sponsor_ig ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# ----------------------------------------------------------------------
+#  34 - The Sanctions Act (docs/systems/mod_systems/sanctions.md)
+# ----------------------------------------------------------------------
+amendment_petition_events.34 = {
+	type = country_event
+	placement = root
+
+	title = amendment_petition_events.34.t
+	desc = amendment_petition_events.34.d
+	flavor = amendment_petition_events.34.f
+
+	event_image = { texture = "gfx/event_pictures/trade_war_sanctions.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	cooldown = { days = very_long_modifier_time }
+
+	trigger = {
+		te_ap_window_open = yes
+		te_ap_law_ok_sanctions_act = yes
+		has_variable = te_sx_m
+		var:te_sx_m >= 60
+		OR = {
+			ig:ig_armed_forces ?= { is_marginal = no }
+			ig:ig_petty_bourgeoisie ?= { is_marginal = no }
+		}
+	}
+
+	immediate = {
+		set_variable = { name = te_ap_recent_petition years = 5 }
+		active_law:lawgroup_trade_policy ?= { save_scope_as = petition_law }
+		if = {
+			limit = { ig:ig_armed_forces ?= { is_marginal = no } }
+			ig:ig_armed_forces = { save_scope_as = petition_sponsor_ig }
+		}
+		else = {
+			ig:ig_petty_bourgeoisie = { save_scope_as = petition_sponsor_ig }
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { te_ap_law_ok_sanctions_act = yes }
+	}
+
+	option = { # Attach it
+		name = amendment_petition_events.34.a
+		scope:petition_law = {
+			add_amendment = {
+				type = amendment_sanctions_act
+				sponsor = scope:petition_sponsor_ig
+				cooldown = 60
+			}
+		}
+		scope:petition_sponsor_ig = {
+			add_modifier = { name = ig_approval_positive_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { scope:petition_sponsor_ig = { is_in_government = yes } }
+				add = 2
+			}
+		}
+	}
+
+	option = { # The law stands as it is
+		name = amendment_petition_events.34.b
+		default_option = yes
+		scope:petition_sponsor_ig = {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { ig:ig_industrialists ?= { is_in_government = yes } }
+				add = 2
+			}
+		}
+	}
+}

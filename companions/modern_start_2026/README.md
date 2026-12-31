@@ -90,7 +90,7 @@ What is in it:
 `common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (nine
 as the campaign opens, two in February, three in April 2026) and a census of every country each month of the first year
 (`TE_MODERN_START census`). The forces' own file and event add one line as the campaign opens (the arsenals), one on January 6
-(the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The supply ships add one in February and in
+(the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The supply ships add one in April and in
 September, and the air forces and the rebellions one each in February, when the main mod has those systems on.
 
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:

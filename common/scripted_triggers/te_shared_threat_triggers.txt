@@ -1,0 +1,45 @@
+﻿# ============================================================================
+# THE SHARED THREAT: what makes a member afraid of an outsider
+# docs/systems/mod_systems/power_blocs.md § "The shared threat".
+# SCOPE of each: country, the member. scope:te_thr_o is the outsider.
+# ============================================================================
+
+# Friends and allies frighten nobody, whatever they are fighting.
+te_thr_is_trusted = {
+	OR = {
+		"relations(scope:te_thr_o)" >= relations_threshold:cordial
+		has_treaty_alliance_with = { TARGET = scope:te_thr_o }
+		has_treaty_defensive_pact_with = { TARGET = scope:te_thr_o }
+	}
+}
+
+# It fights us, or a country on our border that we are not fighting ourselves.
+te_thr_war_reaches_us = {
+	save_temporary_scope_as = te_thr_m
+	scope:te_thr_o = { is_at_war = yes }
+	OR = {
+		has_war_with = scope:te_thr_o
+		AND = {
+			te_thr_is_trusted = no
+			scope:te_thr_o = {
+				any_enemy_in_war = {
+					NOT = { has_war_with = scope:te_thr_m }
+					is_adjacent_to_country = scope:te_thr_m
+				}
+			}
+		}
+	}
+}
+
+# At peace, but a rival, on cold terms with us or worse, or an infamous neighbor.
+te_thr_is_our_enemy = {
+	te_thr_is_trusted = no
+	OR = {
+		has_diplomatic_pact = { who = scope:te_thr_o type = rivalry }
+		"relations(scope:te_thr_o)" <= relations_threshold:cold
+		AND = {
+			scope:te_thr_o = { infamy >= infamy_threshold:infamous }
+			is_adjacent_to_country = scope:te_thr_o
+		}
+	}
+}

@@ -1,0 +1,54 @@
+﻿# How hard a party's positions pull on an interest group. Hand-written; the views and fits are in the generated
+# te_party_views_values.txt. Design: docs/systems/mod_systems/party_views.md. A group joins at affiliation 1, every party
+# starts at -5, and the base game's own terms run from 2 to 10.
+
+# Points for each step of agreement on an issue: a leader who strongly backs one end and strongly opposes the other is
+# two steps. The group's own stances, its leader's among them, weigh less.
+te_party_views_leader_weight = 3
+te_party_views_group_weight = 1
+te_party_fit_floor = -15
+te_party_fit_ceiling = 15
+
+# The same for the issue of the day, read from the group with its leader.
+te_party_issue_weight = 3
+
+# An issue needs movements this strong behind it: support (0 to 1) times how strongly they feel (up to 2).
+te_party_issue_least_heat = 0.05
+
+# Country scope. Parties of notables have no platform. The more people vote, the more a party's positions decide who joins.
+te_party_views_reach = {
+	value = 1
+	if = {
+		limit = { has_law_or_variant = law_type:law_landed_voting }
+		multiply = 0
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_wealth_voting }
+		multiply = 0.25
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_census_voting }
+		multiply = 0.5
+	}
+}
+
+# The split vote (te_party_split_group), once an election campaign: a group of at least this clout, and the momentum its
+# members lend the party they like better. Vanilla's election events give 0.1 (small) to 0.3 (large).
+te_party_split_least_clout = 0.1
+te_party_split_least_momentum = 0.02
+te_party_split_most_momentum = 0.2
+
+# The members' own views count as much as the group's and the leader's together do in a fit.
+te_party_split_members_weight = {
+	value = te_party_views_leader_weight
+	add = te_party_views_group_weight
+}
+
+# Interest group scope. Points of fit between the two parties x clout: 10 points and 20% clout make 0.1.
+te_party_split_momentum = {
+	value = local_var:te_ps_gain
+	multiply = ig_clout
+	multiply = 0.05
+	max = te_party_split_most_momentum
+}
+te_party_split_push = { value = local_var:te_ps_push }

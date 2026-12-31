@@ -367,6 +367,16 @@ goods_output_telephones_mult = {
 	}
 }
 
+goods_input_fine_art_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = 250
+	}
+}
+
 goods_input_grain_mult = {
 	decimals = 0
 	color = bad

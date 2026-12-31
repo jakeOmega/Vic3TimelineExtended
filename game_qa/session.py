@@ -301,6 +301,13 @@ PROOF_PAUSE_S = 2.0                     # after a round: two date reads this far
 # met a tick at 3.4 to 4.2 cores for 20 s against 2.25 paused. In that trace the rule here passes 7 of 134
 # four-second windows of the running game, and all 33 of the paused one. A paused game that costs more than it did
 # (a window opened, say) would never come under the ceiling, so after TICK_CEILING_S the floor alone decides.
+# The total cannot tell every tick, though: on 2026-12-31 (a 1976 save, four rounds) a tick on one core passed the
+# floor of a pause at 1.5 to 2.0, the date read met it and the game hung for good, and a stricter floor (1.15 cores,
+# 8 samples) let it through again. So the threads are read as well (#2758). The simulation runs on a thread of its
+# own, which was the one busy thread of that hang; a paused game's load is its drawing threads. A thread that was
+# under TICK_THREAD_IDLE in the pause and now runs at TICK_THREAD_BUSY or more is a tick, whatever the total says.
+TICK_THREAD_IDLE = 0.3                  # cores
+TICK_THREAD_BUSY = 0.6
 TICK_BASELINE_S = 2.0
 TICK_SAMPLE_S = 1.0
 TICK_SETTLE_RATIO = 0.6
@@ -312,6 +319,7 @@ TICK_MIN_BASELINE = 0.5                 # cores: below this (a minimised game, s
 TICK_SETTLE_S = 300.0                   # how long the settle may wait (`start --tick-settle-s`; 0 turns it off)
 MIN_TICK_SETTLE_S = 30.0
 MAX_TICK_SETTLE_S = 900.0               # a weekly tick ran 781 s under the script profiler (2026-11-22)
+TICK_MET = "Random is blocked by thread"    # debug.log, when a console event was typed into a running tick
 PAUSE_RETRY_S = 5.0                     # the pause key refused not_foreground (a busy window): tried again this often
 WATCH_RESPAWNS = 3                      # a watch that failed while the game is proved alive is run again, this often
 STOP_NEXT = "python3 -m game_qa stop"
@@ -4068,6 +4076,9 @@ class Session:
         self._note_skipped()
         self._copy("debug.log", lines)
         self._copy("error.log", errors)
+        met = sum(TICK_MET in line for line in lines)
+        if met and self._settles:           # the settle before it was wrong, however the round ends (#2758)
+            self._settles[-1]["read_met_tick"] = self._settles[-1].get("read_met_tick", 0) + met
         if self._errors_seen is not None:
             self._errors_seen.extend(errors)
         return lines
@@ -4422,11 +4433,12 @@ class Session:
                                "game may be running unpaused; enter_game and advance are refused until stop"
                                % _describe(e), cause=_code_of(e), **extra) from e
 
-    def _tick_baseline(self) -> float | None:
-        """The paused game's CPU rate in cores, read over TICK_BASELINE_S with the console closed (as it is after
-        the pause key), for `_settle` to compare with; None, and the round's record says why, when the settle is
-        off, a reading failed or the rate is too low to tell a tick by (TICK_MIN_BASELINE). It sends nothing, and
-        a failure here only skips the settle: it never refuses the round."""
+    def _tick_baseline(self) -> _Baseline | None:
+        """The paused game's CPU rate in cores, whole and by thread, read over TICK_BASELINE_S with the console
+        closed (as it is after the pause key), for `_settle` to compare with; None, and the round's record says
+        why, when the settle is off, a reading failed, or the rate is too low to tell a tick by
+        (TICK_MIN_BASELINE) and the threads could not be read either. It sends nothing, and a failure here only
+        skips the settle: it never refuses the round."""
         if self._tick_settle_s == 0:
             return None
         try:
@@ -4436,53 +4448,68 @@ class Session:
         except HelperError as e:
             self._settles.append({"skipped": "the paused game's CPU time could not be read (helper: %s)" % e})
             return None
-        rate = _cpu_rate(first, second)
-        if rate is None or rate < TICK_MIN_BASELINE:
+        rate, threads = _cpu_rate(first, second), _thread_rates(first, second)
+        if rate is None or (rate < TICK_MIN_BASELINE and threads is None):
             self._settles.append({"skipped": "the paused game ran on %s cores, too few to tell a tick from a pause"
                                   % ("no measurable" if rate is None else "%.2f" % rate)})
             return None
-        return rate
+        return _Baseline(rate, threads)
 
-    def _settle(self, baseline: float | None) -> None:
-        """After the pause key: wait until the game's CPU rate is back to `baseline` on TICK_SETTLE_SAMPLES samples
-        in a row (none under TICK_SETTLE_RATIO of it, their mean not over TICK_SETTLE_CEILING of it; past
-        TICK_CEILING_S the first alone, and the record says `above_ceiling`), so that no console key or command goes into a tick still running
-        (#1963). Nothing is sent meanwhile. Past `start --tick-settle-s` it is refused `tick_unsettled`: the game
-        may still be inside a tick, so nothing more is typed (`_run_for` latches `left_running`). With no baseline
+    def _settle(self, baseline: _Baseline | None) -> None:
+        """After the pause key: wait for the tick it landed in to end, so that no console key or command goes into
+        a tick still running (#1963). TICK_SETTLE_SAMPLES samples in a row must look paused by both signs:
+
+        - the game's CPU rate: none under TICK_SETTLE_RATIO of the baseline, their mean not over
+          TICK_SETTLE_CEILING of it (past TICK_CEILING_S the first alone, and the record says `above_ceiling`);
+          not asked of a game that was under TICK_MIN_BASELINE when paused;
+        - its threads (#2758): none at TICK_THREAD_BUSY or more that was under TICK_THREAD_IDLE when paused. No
+          time lifts this one. Where the threads cannot be read, the rate alone decides (`threads: unread`).
+
+        Nothing is sent meanwhile. Past `start --tick-settle-s` it is refused `tick_unsettled`: the game may still
+        be inside a tick, so nothing more is typed (`_run_for` latches `left_running`). With no baseline
         (`_tick_baseline`'s None) it returns at once."""
         if baseline is None:
             return
         began = self._clock()
-        threshold = TICK_SETTLE_RATIO * baseline
+        by_rate = baseline.rate >= TICK_MIN_BASELINE
+        threshold = TICK_SETTLE_RATIO * baseline.rate
         rates: list[float | None] = []
+        ticking: list[float | None] = []        # each sample's busiest thread that was idle in the pause
         prev = self._helper.cpu(self._proc.pid)
         while True:
             self._sleep(TICK_SAMPLE_S)
             cur = self._helper.cpu(self._proc.pid)
             rates.append(_cpu_rate(prev, cur))
+            ticking.append(_tick_thread(baseline.threads, _thread_rates(prev, cur)))
             prev = cur
             waited = self._clock() - began
-            recent = [rate for rate in rates[-TICK_SETTLE_SAMPLES:] if rate is not None and rate >= threshold]
-            if len(recent) == TICK_SETTLE_SAMPLES:
-                above = sum(recent) / len(recent) > TICK_SETTLE_CEILING * baseline
+            record = {"baseline_cores": round(baseline.rate, 2), "rates": _rates(rates)}
+            record.update({"threads": "unread"} if baseline.threads is None else {"tick_thread": _rates(ticking)})
+            recent = [rate for rate in rates[-TICK_SETTLE_SAMPLES:]
+                      if rate is not None and (not by_rate or rate >= threshold)]
+            # An unread sample is not a quiet one, unless the threads could not be read in the pause either.
+            quiet = baseline.threads is None or all(
+                share is not None and share < TICK_THREAD_BUSY for share in ticking[-TICK_SETTLE_SAMPLES:])
+            if len(recent) == TICK_SETTLE_SAMPLES and quiet:
+                above = by_rate and sum(recent) / len(recent) > TICK_SETTLE_CEILING * baseline.rate
                 if not above or waited >= TICK_CEILING_S:
-                    self._settles.append({"settled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2),
-                                          "rates": _rates(rates), **({"above_ceiling": True} if above else {})})
+                    self._settles.append({"settled_after_s": round(waited, 1), **record,
+                                          **({"above_ceiling": True} if above else {})})
                     return
             if waited >= self._tick_settle_s:
-                last = rates[-1]
-                self._settles.append({"unsettled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2),
-                                      "rates": _rates(rates)})
+                last, share = rates[-1], ticking[-1]
+                self._settles.append({"unsettled_after_s": round(waited, 1), **record})
                 raise SessionError(
-                    "tick_unsettled", "the game's CPU rate stayed under %g of its paused %.2f cores for %g s after "
-                    "the pause key (last %s): a tick may still be running, so nothing more was typed; enter_game "
-                    "and advance are refused until stop" % (TICK_SETTLE_RATIO, baseline, round(waited, 1),
-                                                           "unread" if last is None else "%.2f" % last),
-                    baseline_cores=round(baseline, 2), last_cores=None if last is None else round(last, 2),
-                    waited_s=round(waited, 1),
-                    next="stop. A tick this long: start again with a larger --tick-settle-s (up to %g). A paused "
-                         "game this machine reads below the threshold: start again with --tick-settle-s 0, which "
-                         "turns the wait off" % MAX_TICK_SETTLE_S)
+                    "tick_unsettled", "%g s after the pause key the game did not yet look paused (%s cores, %.2f "
+                    "when it was%s): a tick may still be running, so nothing more was typed; enter_game and "
+                    "advance are refused until stop"
+                    % (round(waited, 1), "unread" if last is None else "%.2f" % last, baseline.rate,
+                       "" if share is None else "; %.2f on its busiest thread that was idle then" % share),
+                    baseline_cores=round(baseline.rate, 2), last_cores=None if last is None else round(last, 2),
+                    last_tick_thread=None if share is None else round(share, 2), waited_s=round(waited, 1),
+                    next="stop. A tick this long: start again with a larger --tick-settle-s (up to %g). A game that "
+                         "a screenshot shows paused: start again with --tick-settle-s 0, which turns the wait off, "
+                         "and report the step's tick_settle on #2758" % MAX_TICK_SETTLE_S)
 
     def _pause_key(self) -> None:
         """The pause key, pressed again every PAUSE_RETRY_S while the console refuses it `not_foreground` with
@@ -4721,6 +4748,30 @@ def _cpu_rate(first, second) -> float | None:
     if span <= 0 or used < 0:
         return None
     return used / span
+
+
+@dataclass(frozen=True)
+class _Baseline:
+    """The paused game's CPU use in cores: in all, and by thread id (None: the helper could not read threads)."""
+    rate: float
+    threads: dict[int, float] | None
+
+
+def _thread_rates(first, second) -> dict[int, float] | None:
+    """Each thread's cores between two helper.CpuReading, a thread new in the second counted from 0; None when
+    either has no threads or the clock did not move."""
+    span = (second.at_ms - first.at_ms) / 1000.0
+    if span <= 0 or first.threads is None or second.threads is None:
+        return None
+    return {tid: max(0.0, used - first.threads.get(tid, 0.0)) / span for tid, used in second.threads.items()}
+
+
+def _tick_thread(paused: dict[int, float] | None, now: dict[int, float] | None) -> float | None:
+    """The cores of the busiest thread that was idle (under TICK_THREAD_IDLE, or not there) in the pause; 0.0 when
+    there is none, None when either reading is missing."""
+    if paused is None or now is None:
+        return None
+    return max((share for tid, share in now.items() if paused.get(tid, 0.0) < TICK_THREAD_IDLE), default=0.0)
 
 
 def _rates(rates: Sequence[float | None]) -> list[float | None]:

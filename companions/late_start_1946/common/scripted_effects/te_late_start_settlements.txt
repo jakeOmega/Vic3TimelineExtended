@@ -589,6 +589,13 @@ te_late_start_log_ties = {
 	debug_log = "TE_LATE_START commitments standing=[GetGlobalVariable('te_late_start_ties_stand').GetValue|0] of [GetGlobalVariable('te_late_start_ties_due').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
+# No scope, once a year: which countries without a coast still have their transit treaty, and Switzerland its ships
+te_late_start_log_ways_out = {
+	te_late_start_start_count = yes
+	te_late_start_count_ways_out = yes
+	debug_log = "TE_LATE_START ways to the sea standing=[GetGlobalVariable('te_late_start_ties_stand').GetValue|0] of [GetGlobalVariable('te_late_start_ties_due').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
 # Country scope (a dominion): its overlord can't make a colony of it
 te_late_start_statute_of_westminster = {
 	if = {

@@ -1,0 +1,63 @@
+﻿# Sanctions with a cause (docs/systems/mod_systems/sanctions.md).
+
+# Root = Country
+on_monthly_pulse_country = {
+	on_actions = {
+		te_sx_monthly_on_action
+	}
+}
+te_sx_monthly_on_action = {
+	trigger = {
+		NOT = { is_country_type = decentralized }
+	}
+	effect = {
+		te_sx_causes = yes
+		te_sx_maker_month = yes
+		te_sx_target_month = yes
+	}
+}
+
+# Root = Country
+on_yearly_pulse_country = {
+	on_actions = {
+		te_sx_yearly_on_action
+	}
+}
+te_sx_yearly_on_action = {
+	trigger = {
+		is_player = no
+		is_subject = no
+		is_revolutionary = no
+		NOT = { is_country_type = decentralized }
+		has_technology_researched = international_trade
+		has_global_variable_list = te_sx_wanted
+	}
+	effect = {
+		te_sx_ai_year = yes
+	}
+}
+
+# Root = who enforced it, scope:target = against whom, scope:diplomatic_play
+on_wargoal_enforced = {
+	on_actions = {
+		te_sx_wargoal_on_action
+	}
+}
+te_sx_wargoal_on_action = {
+	effect = {
+		te_sx_land_taken = yes
+	}
+}
+
+# Root = the play
+on_diplo_play_war_start = {
+	on_actions = {
+		te_sx_war_on_action
+	}
+}
+te_sx_war_on_action = {
+	trigger = { exists = initiator }
+	effect = {
+		te_sx_war_opened = yes
+	}
+}

@@ -791,6 +791,8 @@ covert_ai_dares_target = {
 		has_variable = iw_ai_dares_outspent
 		NOT = { covert_ai_outspent_by = { TARGET = $TARGET$ } }
 	}
+	# Not one it shares intelligence with, whose catch costs the seat, unless they are rivals.
+	NOT = { te_io_si_spares = { C = $TARGET$ } }
 }
 
 # Every operation but the two wartime ones costs influence (its pact cost,

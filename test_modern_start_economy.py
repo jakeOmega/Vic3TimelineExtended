@@ -337,6 +337,41 @@ class ServicesTest(unittest.TestCase):
         self.assertEqual(1, level("SOM", "police"))
         self.assertEqual({1}, {n for i, n in self.tool.levels("TVL").items() if i != "institution_schools"})
 
+    def test_schools_open_with_their_amendments_and_nobody_is_asked(self):
+        """The main mod offers three in the first months to all who haven't been asked (te_schooling_events.1 to .3)."""
+        have = {act: {t for t, a in self.tool.schooling() if a == act} for act in self.tool.SCHOOLING}
+        self.assertLessEqual({"GER", "SWE", "BRZ", "ARG", "PER", "SLO", "SLV"}, have["tuition"])
+        self.assertFalse(have["tuition"] & {"USA", "GBR", "JAP", "BHT", "CHI", "RUS", "FRA", "KEN"})
+        self.assertLessEqual({"USA", "GBR", "CHI", "BHT", "SWE"}, have["adults"])
+        self.assertEqual({"GER", "AUS"}, have["places"])
+        # The self-check counts on Italy having none
+        self.assertFalse({t for t, _ in self.tool.schooling()} & {"ITA"})
+        self.assertIn("te_modern_start_schooling = yes", script("history/extra_history.txt"))
+        effects = script("scripted_effects/te_modern_start_schools.txt")
+        main = (REPO / "common/scripted_effects/te_schooling_effects.txt").read_text(encoding="utf-8-sig")
+        amendments = (REPO / "common/amendments/te_schooling_amendments.txt").read_text(encoding="utf-8-sig")
+        offered = set(re.findall(r"NOT = \{ has_variable = (te_edu_offered_\w+) \}", main))
+        self.assertEqual(offered, set(re.findall(r"\t\tset_variable = (te_edu_offered_\w+)\n", effects)))
+        self.assertEqual(len(self.tool.SCHOOLING), len(offered))
+        waits = "set_variable = { name = te_ap_recent_petition years = 5 }"
+        self.assertIn(waits, effects)
+        self.assertIn(waits, main)
+        for amendment, laws, needs, _ in self.tool.SCHOOLING.values():
+            block = amendments.split(f"amendment_{amendment} = {{")[1].split("\n}")[0]
+            allowed = re.search(r"allowed_laws = \{(.*?)\}", block, re.S)[1].split()
+            self.assertEqual(laws, set(allowed))
+            self.assertLessEqual(set(re.findall(r"has_technology_researched = (\w+)", block)), needs)
+
+    def test_language_reforms_leave_nothing_to_ask(self):
+        """The yearly pool asks for whichever of the three parts is missing (extra_law_events.25 to .27)."""
+        history = script("history/extra_history.txt")
+        for tag in self.tool.nations():
+            if "law_state_led_language_reform" in self.tool.build_nations.nation_laws(self.tool.nations()[tag]).values():
+                block = history.split(f"\tc:{tag} ?= {{\n\t\tactive_law:lawgroup_language_policy")[1].split("\n\t}")[0]
+                self.assertRegex(block, "_(simplification|national_script|constructed|revival) ")
+                self.assertRegex(block, "_(powerful_academy|advisory_panel) ")
+                self.assertRegex(block, "_(minority_protection|national_focus) ")
+
     def test_treasuries_stay_in_the_budget_table(self):
         self.assertEqual({""}, {row["treasury"] for row in self.tool.rows().values()})
 

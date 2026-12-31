@@ -375,7 +375,7 @@ steps of 5%.
 |---|---|
 | Home Defense | None. Every wing without another mission stays home and intercepts bombers. |
 | Industry | A state's manufacturing loses 100% throughput. |
-| Railways | A state loses 80% of its infrastructure, and its railways 50% throughput. |
+| Infrastructure | A state loses 80% of its infrastructure, and its railways and power plants 50% throughput. Its lines carry 80% less power to and from its [grid](03-economy.md#power-grids). States that make much Electricity are hit first. |
 | Cities | A state loses 4 standard of living and 25% of its taxes. Raids kill civilians, leave devastation, lower the enemy's war support and cost infamy. |
 
 The split stays in peace, so your raids start with the first month of a war.
@@ -393,6 +393,13 @@ through, and the damage to a state can't pass that share.
 Interceptors, Military Bases and Radar stop bombers, and a Missile Defense
 System halves the damage in its state. Damage takes about eight months of full
 raids to build up, and a state at war repairs 4% of it a month.
+
+A raid on a state with a Nuclear Plant may break a reactor open, which poisons
+the state for years and costs the attacker 5 infamy. A full month of raids on
+infrastructure does so in 3% to 5% of cases, other missions half as often. The
+Air War tab can shut down every reactor within the enemy's reach: they make no
+power, and can't melt down. Lost factories also slow a nuclear program, by up to
+half.
 
 Under the Specialized doctrine, wings take a year to change between bombing and
 defending. Multirole wings change in a month but buy more goods. Changing
@@ -442,6 +449,11 @@ along with Send Arms.
 The occupied nation's own people, mountains and forests, a stronger occupier, a
 legitimate government, National Militia and foreign arms raise it. The
 occupier's own people living there lower it.
+
+The occupier's culture lowers it too, by up to 15: its cultural share times its
+[Reach](11-influence.md#legitimacy-pressure-on-trailing-countries) into the
+country, and 5 more for a Cultural Institute it kept there until the war. Bombing
+its cities and reprisals use that goodwill up.
 
 The occupied country sees it in The Resistance journal entry. It loses fewer
 provinces, defends its own land better and keeps up its war support by itself,

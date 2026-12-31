@@ -1,0 +1,32 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: the founding page's ready-made sets of rules
+# (docs/systems/mod_systems/organizations.md)
+# ============================================================================
+# te_io_set: which (te_io_sets_effects.txt). scope = the player's country.
+te_io_set_sgui = {
+	scope = country
+	saved_scopes = { te_io_set }
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_set
+		trigger_if = {
+			limit = { scope:te_io_set = 6 }
+			custom_tooltip = {
+				text = te_io_need_share_tech
+				te_io_share_open = yes
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:te_io_set }
+			te_io_set_choose = yes
+			te_io_draft_show = yes
+		}
+	}
+}

@@ -711,8 +711,7 @@ je_cultural_hegemony = {
 			}
 		}
 	}
-	# Programme funding: its pull per step and its weekly cost, one step's cost
-	# per step, while ch_program_funding_in_force (the Ministry of Culture and
+	# Programme funding: its pull per step, while ch_program_funding_in_force (the Ministry of Culture and
 	# at least one step).
 	scaling_modifiers_while_active = {
 		modifier = ch_cultural_program_funding
@@ -724,20 +723,9 @@ je_cultural_hegemony = {
 			}
 		}
 	}
-	scaling_modifiers_while_active = {
-		modifier = ch_cultural_program_funding_cost
-		value = {
-			value = 0
-			if = {
-				limit = { ch_program_funding_in_force = yes }
-				add = ch_program_funding_total_cost_mult
-			}
-		}
-	}
 	# The four programmes, each on while its country variable is set
-	# (ch_active_<programme>, cultural_hegemony_triggers.txt), and International
-	# Cultural Outreach's cost, one funding step's (GDP-scaled) worth while it
-	# runs.
+	# (ch_active_<programme>, cultural_hegemony_triggers.txt). What they cost is
+	# fine art, which the Seat of Government buys (te_seat_refresh).
 	scaling_modifiers_while_active = {
 		modifier = ch_world_exposition
 		value = {
@@ -748,29 +736,8 @@ je_cultural_hegemony = {
 			}
 		}
 	}
-	scaling_modifiers_while_active = {
-		modifier = ch_world_exposition_cost
-		value = {
-			value = 0
-			if = {
-				limit = { ch_active_world_exposition = yes }
-				add = ch_program_funding_cost_mult
-			}
-		}
-	}
-	# Sponsor Kindred Organizations (Private Actors' foreign backing): its cost,
-	# one funding step's worth, as International Cultural Outreach's.
-	scaling_modifiers_while_active = {
-		modifier = ch_sponsor_orgs_cost
-		value = {
-			value = 0
-			if = {
-				limit = { ch_active_sponsor_orgs = yes }
-				add = ch_program_funding_cost_mult
-			}
-		}
-	}
-	# and its influence
+	# Sponsor Kindred Organizations (Private Actors' foreign backing): its
+	# influence.
 	scaling_modifiers_while_active = {
 		modifier = ch_sponsor_orgs_influence
 		value = {

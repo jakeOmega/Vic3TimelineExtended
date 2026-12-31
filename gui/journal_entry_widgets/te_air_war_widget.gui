@@ -709,6 +709,38 @@ types te_aw_widget_types
 					}
 				}
 			}
+			### Reactors in reach, theirs and ours, and the order for ours.
+			te_ct_line = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_rx_foe_shown'), '(CFixedPoint)0' )]"
+				tooltip = "te_aw_rx_foe_tt"
+				text = "te_aw_rx_foe_line"
+			}
+			te_ct_line = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_rx_ours_shown'), '(CFixedPoint)0' )]"
+				tooltip = "te_aw_rx_ours_tt"
+				text = "te_aw_rx_ours_line"
+			}
+			widget = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_rx_box'), '(CFixedPoint)0' )]"
+				size = { 480 34 }
+
+				button_checkbox_label = {
+					parentanchor = left|vcenter
+					datacontext = "[GetScriptedGui('te_aw_reactors_sgui')]"
+					enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+					blockoverride "checkbox" {
+						checked = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_rx_ordered'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "text" {
+						text = "te_aw_rx_shut_label"
+						max_width = 430
+						fontsize = 17
+					}
+				}
+			}
 			### How our first wing is made.
 			textbox = {
 				visible = "[Not( GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"

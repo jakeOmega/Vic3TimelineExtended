@@ -37,6 +37,8 @@ nd_pledge_broken_months_value = 120     # a repudiation is remembered this long
 nd_monopoly_window_cooldown_months = 12
 nd_routine_mishap_cooldown_months_value = 60 # between routine mishaps (nuclear_incident.40)
 nd_ai_concession_line = 40              # pressure where nuclear_crisis.1's yield weights start (the AI's stake gate)
+nd_ai_coercion_pressure_line = 55       # the pressure a threat that isn't in defence must promise before the AI makes it (nd_ai_coercion_favored); a backed threat's +10 comes on top once the crisis opens, for 65
+nd_ai_coercion_window_percent = 5       # and its chance, at each half-yearly posture review, of a half-year in which it may
 nd_ai_trade_danger_line = 40            # danger at which an AI issuer takes a fair trade (nuclear_crisis.8; ruling R4)
 nd_ai_trade_min_weeks = 8               # and not before its threat has run this long: a public ultimatum's first deadline
 nd_ai_range_weight_must = 3             # the AI's range score (nd_ai_choose_focus): a rival either way, a war enemy, the crisis opponent
@@ -67,164 +69,263 @@ nd_stockpile = {
 	min = 0
 }
 
-# Arsenal size as it bears on costs: warheads beyond fifty add nothing (§4 —
-# diminishing returns, real upkeep).
-nd_stockpile_capped = {
-	value = nd_stockpile
-	max = 50
-}
-
-# 0.4 for a token arsenal up to 1.0 for fifty warheads: how much of the
-# readiness bill an arsenal of this size runs up.
-nd_upkeep_size_factor = {
-	value = nd_stockpile_capped
-	divide = 50
-	multiply = 0.6
-	add = 0.4
-}
-
 # ----------------------------------------------------------------------------
-# UPKEEP — weekly, GDP-scaled (§3.2)
+# UPKEEP: weekly, priced by the weapons (owner 2026-12-31)
 # ----------------------------------------------------------------------------
-# Worked in units of 1/100,000 of GDP per week, so no constant is small enough
-# to fall below fixed-point precision; one unit is ≈ 0.052 % of GDP a year.
-#   custody        0.2 × warheads (capped at 50)          ≤ 10 units
-#                  (0.1 at Recessed: warheads in storage)
-#   heightened     4 × size factor                         ≤  4 units
-#   high alert     12 × size factor                        ≤ 12 units
-#   safeguards     2 per level (0–3)                       ≤  6 units
-#   hardening      3 per level (0–3)                       ≤  9 units
-#   automatic retaliation (authority 4)                      3 units
-#   missile submarines  6 × size factor (fielded, a coast)  ≤  6 units
-#   missile fields 1 a level × remoteness (1 to 2)         ≤ 20 units
-#                  (nuclear_missile_field_values.txt)
-#   cap            66 units ≈ 3.4 % of GDP a year: the sum of the parts, so
-#                  no part is ever free (phase 2 plan D9)
-nd_upkeep_units_custody = {
-	value = nd_stockpile_capped
-	multiply = 0.2
-}
+# Each part of the deterrent takes staff (thousands of people) and goods (sets).
+# No part is a share of GDP: a bigger economy pays more only through its wages.
+#                                           staff        goods sets
+#   a warhead (every one, no cap)           1            0.25
+#     x 0.5 Recessed, x 1.4 Heightened, x 2.2 High Alert
+#   missile submarines, at sea              10           22
+#     and for each warhead                  0.05         0.06
+#   a hardening level                       1.5          2.5
+#   Automatic Retaliation                   1.5          2.5
+#   a Missile Field level (x remoteness)    1.5          2.5
+#   a safeguards level                      0            1
+# A thousand staff cost a week's pay, half as much again as our GDP a head
+# (nd_upkeep_staff_price). A goods set is 4 steel, 5 oil, 4 explosives and 5
+# electronic components, 1,000 at base price, at our market's prices
+# (nd_upkeep_goods_price). The goods are paid for, not taken from the market: a
+# building that bought them would show other countries how many warheads we hold.
+# The figures are fitted to what the nuclear powers spent in 2025
+# (docs/systems/nuclear_crisis_design.md, Upkeep), to tune in play.
+nd_upkeep_warhead_staff = 1
+nd_upkeep_warhead_goods = 0.25
+nd_upkeep_factor_recessed = 0.5
+nd_upkeep_factor_heightened = 1.4
+nd_upkeep_factor_high_alert = 2.2
+nd_upkeep_subs_staff = 10
+nd_upkeep_subs_goods = 22
+nd_upkeep_subs_warhead_staff = 0.05
+nd_upkeep_subs_warhead_goods = 0.06
+nd_upkeep_level_staff = 1.5
+nd_upkeep_level_goods = 2.5
+nd_upkeep_safeguards_goods = 1
 
-# Custody at Recessed: warheads in storage cost half to keep.
-nd_upkeep_units_custody_recessed = {
-	value = nd_upkeep_units_custody
-	multiply = 0.5
-}
-
-# The upkeep's ceiling, in units: the sum of every part at its dearest. It
-# rose from 40 with the submarine leg (phase 2 plan D9): at 40, the dearest
-# posture's submarines would have cost nothing.
-nd_upkeep_units_cap = 66
-
-# The missile submarine leg, the dearest to keep: crews at sea and their boats
-# on patrol (2026-11-20 delivery spec §4.3; owner call 11: a first figure, to
-# tune in play-testing). It scales with the arsenal, as alert does.
-nd_upkeep_units_submarines = {
+# A week's pay for a thousand staff.
+nd_upkeep_staff_price = {
 	value = 0
 	if = {
-		limit = { nd_fields_missile_submarines = yes }
-		add = nd_upkeep_units_submarines_fielded
+		limit = { total_population > 0 }
+		value = gdp
+		divide = total_population
+		multiply = 1500
+		divide = 52
+	}
+	min = 0
+}
+
+# A good's price against its base, 0.2 for 20% dearer. Dearer and cheaper are
+# read apart and clamped (st_res_script_values.txt, PRICE SIGNAL); a good our
+# market doesn't trade counts at its base price.
+nd_upkeep_steel_up = { value = 0 market ?= { mg:steel ?= { add = market_goods_pricier } } min = 0 }
+nd_upkeep_steel_down = { value = 0 market ?= { mg:steel ?= { add = market_goods_cheaper } } min = 0 }
+nd_upkeep_oil_up = { value = 0 market ?= { mg:oil ?= { add = market_goods_pricier } } min = 0 }
+nd_upkeep_oil_down = { value = 0 market ?= { mg:oil ?= { add = market_goods_cheaper } } min = 0 }
+nd_upkeep_explosives_up = { value = 0 market ?= { mg:explosives ?= { add = market_goods_pricier } } min = 0 }
+nd_upkeep_explosives_down = { value = 0 market ?= { mg:explosives ?= { add = market_goods_cheaper } } min = 0 }
+nd_upkeep_electronics_up = { value = 0 market ?= { mg:electronic_components ?= { add = market_goods_pricier } } min = 0 }
+nd_upkeep_electronics_down = { value = 0 market ?= { mg:electronic_components ?= { add = market_goods_cheaper } } min = 0 }
+
+# One goods set at our market's prices: 4 steel (200 at base), 5 oil (200), 4
+# explosives (200) and 5 electronic components (400).
+nd_upkeep_goods_price = {
+	value = nd_upkeep_steel_up
+	subtract = nd_upkeep_steel_down
+	add = nd_upkeep_oil_up
+	subtract = nd_upkeep_oil_down
+	add = nd_upkeep_explosives_up
+	subtract = nd_upkeep_explosives_down
+	add = nd_upkeep_electronics_up
+	add = nd_upkeep_electronics_up
+	subtract = nd_upkeep_electronics_down
+	subtract = nd_upkeep_electronics_down
+	multiply = 200
+	add = 1000
+	min = 0
+}
+
+# One warhead a week at Routine, in money.
+nd_upkeep_weekly_warhead = {
+	value = nd_upkeep_staff_price
+	multiply = nd_upkeep_warhead_staff
+	add = {
+		value = nd_upkeep_goods_price
+		multiply = nd_upkeep_warhead_goods
 	}
 }
 
-# What the leg costs while at sea, fielded or not yet: the Focus row's figure
-# for the project (phase 2 plan D16) reads it too.
-nd_upkeep_units_submarines_fielded = {
-	value = nd_upkeep_size_factor
-	multiply = 6
+# What one warhead adds to the submarines' own bill.
+nd_upkeep_weekly_warhead_at_sea = {
+	value = nd_upkeep_staff_price
+	multiply = nd_upkeep_subs_warhead_staff
+	add = {
+		value = nd_upkeep_goods_price
+		multiply = nd_upkeep_subs_warhead_goods
+	}
 }
 
-# What does not depend on readiness: safeguards, hardening, an Automatic
-# Retaliation system (3 units, as one hardening level) and the missile
-# submarines.
-nd_upkeep_units_fixed = {
-	value = 0
-	add = nd_upkeep_units_submarines
-	add = nd_upkeep_units_fields
+# The submarine leg before its warheads: crews and boats on patrol.
+nd_upkeep_weekly_submarines_base = {
+	value = nd_upkeep_staff_price
+	multiply = nd_upkeep_subs_staff
+	add = {
+		value = nd_upkeep_goods_price
+		multiply = nd_upkeep_subs_goods
+	}
+}
+
+# One hardening level, one Missile Field level before its remoteness, or
+# Automatic Retaliation.
+nd_upkeep_weekly_level = {
+	value = nd_upkeep_staff_price
+	multiply = nd_upkeep_level_staff
+	add = {
+		value = nd_upkeep_goods_price
+		multiply = nd_upkeep_level_goods
+	}
+}
+
+# How many of those we keep: hardening, the fields and Automatic Retaliation.
+nd_upkeep_levels = {
+	value = nd_mf_upkeep_levels
 	if = {
 		limit = { nd_authority_automatic = yes }
-		add = 3
-	}
-	if = {
-		limit = { has_variable = nd_safeguards }
-		add = {
-			value = var:nd_safeguards
-			multiply = 2
-		}
+		add = 1
 	}
 	if = {
 		limit = { has_variable = nd_hardening }
-		add = {
-			value = var:nd_hardening
-			multiply = 3
-		}
+		add = var:nd_hardening
 	}
 }
 
-# Custody at the readiness in force, plus the fixed items. The per-level
-# previews below build from the same parts, so a button's cost is exact.
-nd_upkeep_units_base = {
-	value = nd_upkeep_units_fixed
+# What the readiness in force makes of the warheads' cost.
+nd_upkeep_readiness_factor = {
+	value = 1
 	if = {
 		limit = { nd_readiness_recessed = yes }
-		add = nd_upkeep_units_custody_recessed
+		value = nd_upkeep_factor_recessed
 	}
-	else = {
-		add = nd_upkeep_units_custody
-	}
-}
-
-nd_upkeep_units_readiness_2 = {
-	value = nd_upkeep_size_factor
-	multiply = 4
-}
-
-nd_upkeep_units_readiness_3 = {
-	value = nd_upkeep_size_factor
-	multiply = 12
-}
-
-nd_upkeep_units = {
-	value = nd_upkeep_units_base
-	if = {
+	else_if = {
 		limit = {
 			has_variable = nd_readiness
 			var:nd_readiness = 2
 		}
-		add = nd_upkeep_units_readiness_2
+		value = nd_upkeep_factor_heightened
 	}
 	else_if = {
 		limit = {
 			has_variable = nd_readiness
 			var:nd_readiness = 3
 		}
-		add = nd_upkeep_units_readiness_3
+		value = nd_upkeep_factor_high_alert
 	}
-	# Clamp the rate before it is scaled by GDP: the order is load-bearing
-	# (scripting_best_practices.md § Script-Value Keys Apply in Written Order).
-	min = 0
-	max = nd_upkeep_units_cap
+}
+
+# What depends on neither readiness nor the arsenal's size.
+nd_upkeep_weekly_fixed = {
+	value = nd_upkeep_weekly_level
+	multiply = nd_upkeep_levels
+	if = {
+		limit = { has_variable = nd_safeguards }
+		add = {
+			value = var:nd_safeguards
+			multiply = nd_upkeep_weekly_safeguards_step
+		}
+	}
+}
+
+# The warheads at Routine: the per-level previews below build from the same
+# parts, so a button's cost is exact.
+nd_upkeep_weekly_warheads = {
+	value = nd_stockpile
+	multiply = nd_upkeep_weekly_warhead
 }
 
 # The weekly expense, in money. Cached into nd_upkeep_weekly_cached by
 # nd_apply_posture_modifiers; je_nuclear_program's declared nd_upkeep_cost and
 # the panel both read the cache, never this, so the two show one figure.
 nd_upkeep_weekly = {
-	value = gdp
-	divide = 100000
-	multiply = nd_upkeep_units
+	value = nd_upkeep_weekly_warheads
+	multiply = nd_upkeep_readiness_factor
+	add = nd_display_upkeep_submarines_weekly
+	add = nd_upkeep_weekly_fixed
 	min = 0
 }
 
-# The upkeep's cap as a share of GDP a year, in percent, for the Upkeep hover
-# (nd_w_upkeep_tt): nd_upkeep_units_cap units, at nd_upkeep_weekly's
-# GDP ÷ 100,000 a unit a week, for 52 weeks. test_nuclear_projects.py holds
-# the divisor to nd_upkeep_weekly's.
-nd_display_upkeep_cap_gdp_pct = {
-	value = nd_upkeep_units_cap
-	multiply = 52
-	multiply = 100
-	divide = 100000
+# The staff behind it, in thousands, for the Upkeep hover.
+nd_upkeep_staff = {
+	value = nd_stockpile
+	multiply = nd_upkeep_warhead_staff
+	multiply = nd_upkeep_readiness_factor
+	if = {
+		limit = { nd_fields_missile_submarines = yes }
+		add = nd_upkeep_subs_staff
+		add = {
+			value = nd_stockpile
+			multiply = nd_upkeep_subs_warhead_staff
+		}
+	}
+	add = {
+		value = nd_upkeep_levels
+		multiply = nd_upkeep_level_staff
+	}
+}
+
+# People, their pay a week, and the rest of the bill, which is goods (the
+# Upkeep hover).
+nd_display_upkeep_staff = {
+	value = nd_upkeep_staff
+	multiply = 1000
+}
+
+nd_display_upkeep_staff_weekly = {
+	value = nd_upkeep_staff
+	multiply = nd_upkeep_staff_price
+}
+
+nd_display_upkeep_goods_weekly = {
+	value = nd_upkeep_weekly
+	subtract = nd_display_upkeep_staff_weekly
+	min = 0
+}
+
+# What the AI will take on (nd_ai_can_afford_submarines and the posture
+# review's hardening), in percent of GDP a year: a real price can be more than
+# a small economy should carry.
+nd_ai_submarines_max_gdp_pct = 1.5
+nd_ai_hardening_level_max_gdp_pct = 0.5
+
+# The whole upkeep in percent of GDP a year, for the log (type=upkeep).
+nd_upkeep_gdp_pct = {
+	value = 0
+	if = {
+		limit = { gdp > 0 }
+		value = nd_upkeep_weekly
+		multiply = 5200
+		divide = gdp
+	}
+}
+
+nd_ai_submarines_gdp_pct = {
+	value = 0
+	if = {
+		limit = { gdp > 0 }
+		value = nd_display_upkeep_submarines_with_weekly
+		multiply = 5200
+		divide = gdp
+	}
+}
+
+nd_ai_hardening_level_gdp_pct = {
+	value = 0
+	if = {
+		limit = { gdp > 0 }
+		value = nd_upkeep_weekly_level
+		multiply = 5200
+		divide = gdp
+	}
 }
 
 # ----------------------------------------------------------------------------
@@ -3625,21 +3726,21 @@ nd_display_upkeep_weekly = {
 }
 
 # The missile submarines' part of the weekly upkeep, in money (the Upkeep
-# row's hover). The total's cap can leave it a little above what it adds.
+# row's hover).
 nd_display_upkeep_submarines_weekly = {
-	value = gdp
-	divide = 100000
-	multiply = nd_upkeep_units_submarines
-	min = 0
+	value = 0
+	if = {
+		limit = { nd_fields_missile_submarines = yes }
+		add = nd_display_upkeep_submarines_with_weekly
+	}
 }
 
-# The same before the leg is fielded, for the submarine project's Focus row
-# (phase 2 plan D16): what it would add each week at today's GDP and arsenal.
+# The same whether or not the leg is fielded, for the submarine project's Focus
+# row (phase 2 plan D16): what it costs each week with today's arsenal.
 nd_display_upkeep_submarines_with_weekly = {
-	value = gdp
-	divide = 100000
-	multiply = nd_upkeep_units_submarines_fielded
-	min = 0
+	value = nd_stockpile
+	multiply = nd_upkeep_weekly_warhead_at_sea
+	add = nd_upkeep_weekly_submarines_base
 }
 
 # The countries in reach, now and with each leg, for the Focus rows (phase 2
@@ -4582,193 +4683,83 @@ nd_disp_ig_shows_business = {
 # actual budget cost before confirmation). Weekly, in money.
 # ----------------------------------------------------------------------------
 nd_upkeep_weekly_at_readiness_0 = {
-	value = nd_upkeep_units_fixed
-	add = nd_upkeep_units_custody_recessed
-	max = nd_upkeep_units_cap
-	multiply = {
-		value = gdp
-		divide = 100000
-	}
+	value = nd_upkeep_weekly_warheads
+	multiply = nd_upkeep_factor_recessed
+	add = nd_display_upkeep_submarines_weekly
+	add = nd_upkeep_weekly_fixed
 }
 
 nd_upkeep_weekly_at_readiness_1 = {
-	value = nd_upkeep_units_fixed
-	add = nd_upkeep_units_custody
-	max = nd_upkeep_units_cap
-	multiply = {
-		value = gdp
-		divide = 100000
-	}
+	value = nd_upkeep_weekly_warheads
+	add = nd_display_upkeep_submarines_weekly
+	add = nd_upkeep_weekly_fixed
 }
 
 nd_upkeep_weekly_at_readiness_2 = {
-	value = nd_upkeep_units_fixed
-	add = nd_upkeep_units_custody
-	add = nd_upkeep_units_readiness_2
-	max = nd_upkeep_units_cap
-	multiply = {
-		value = gdp
-		divide = 100000
-	}
+	value = nd_upkeep_weekly_warheads
+	multiply = nd_upkeep_factor_heightened
+	add = nd_display_upkeep_submarines_weekly
+	add = nd_upkeep_weekly_fixed
 }
 
 nd_upkeep_weekly_at_readiness_3 = {
-	value = nd_upkeep_units_fixed
-	add = nd_upkeep_units_custody
-	add = nd_upkeep_units_readiness_3
-	max = nd_upkeep_units_cap
-	multiply = {
-		value = gdp
-		divide = 100000
-	}
+	value = nd_upkeep_weekly_warheads
+	multiply = nd_upkeep_factor_high_alert
+	add = nd_display_upkeep_submarines_weekly
+	add = nd_upkeep_weekly_fixed
 }
 
 # The upkeep of an arsenal the size of the ceiling stepper's next step down or
-# up (nuclear_taboo_values.txt's nd_taboo_ceiling_lowered_value and
-# _raised_value), at the readiness in force: nd_upkeep_weekly with that size
-# in place of the stockpile (2026-11-20 delivery spec §5.3).
+# up (nuclear_taboo_values.txt's nd_taboo_arsenal_at_ceiling_lowered and
+# nd_taboo_ceiling_raised_value), at the readiness in force: nd_upkeep_weekly
+# with that size in place of the stockpile (2026-11-20 delivery spec §5.3).
 # test_nuclear_deterrence.TestPostureFigures holds each to nd_upkeep_weekly at
 # the same size.
-nd_ceiling_lowered_capped = {
-	value = nd_taboo_arsenal_at_ceiling_lowered
-	max = 50
-}
-
-nd_ceiling_raised_capped = {
-	value = nd_taboo_ceiling_raised_value
-	max = 50
-}
-
 nd_upkeep_weekly_at_ceiling_lowered = {
-	value = nd_upkeep_units_fixed
-	# The submarines' part at this size, not the stockpile's.
-	subtract = nd_upkeep_units_submarines
+	value = nd_taboo_arsenal_at_ceiling_lowered
+	multiply = nd_upkeep_weekly_warhead
+	multiply = nd_upkeep_readiness_factor
 	if = {
 		limit = { nd_fields_missile_submarines = yes }
+		add = nd_upkeep_weekly_submarines_base
 		add = {
-			value = nd_ceiling_lowered_capped
-			divide = 50
-			multiply = 0.6
-			add = 0.4
-			multiply = 6
+			value = nd_taboo_arsenal_at_ceiling_lowered
+			multiply = nd_upkeep_weekly_warhead_at_sea
 		}
 	}
-	add = {
-		value = nd_ceiling_lowered_capped
-		multiply = 0.2
-		if = {
-			limit = { nd_readiness_recessed = yes }
-			multiply = 0.5
-		}
-	}
-	if = {
-		limit = {
-			has_variable = nd_readiness
-			var:nd_readiness = 2
-		}
-		add = {
-			value = nd_ceiling_lowered_capped
-			divide = 50
-			multiply = 0.6
-			add = 0.4
-			multiply = 4
-		}
-	}
-	else_if = {
-		limit = {
-			has_variable = nd_readiness
-			var:nd_readiness = 3
-		}
-		add = {
-			value = nd_ceiling_lowered_capped
-			divide = 50
-			multiply = 0.6
-			add = 0.4
-			multiply = 12
-		}
-	}
+	add = nd_upkeep_weekly_fixed
 	min = 0
-	max = nd_upkeep_units_cap
-	multiply = {
-		value = gdp
-		divide = 100000
-	}
 }
 
 nd_upkeep_weekly_at_ceiling_raised = {
-	value = nd_upkeep_units_fixed
-	# The submarines' part at this size, not the stockpile's.
-	subtract = nd_upkeep_units_submarines
+	value = nd_taboo_ceiling_raised_value
+	multiply = nd_upkeep_weekly_warhead
+	multiply = nd_upkeep_readiness_factor
 	if = {
 		limit = { nd_fields_missile_submarines = yes }
+		add = nd_upkeep_weekly_submarines_base
 		add = {
-			value = nd_ceiling_raised_capped
-			divide = 50
-			multiply = 0.6
-			add = 0.4
-			multiply = 6
+			value = nd_taboo_ceiling_raised_value
+			multiply = nd_upkeep_weekly_warhead_at_sea
 		}
 	}
-	add = {
-		value = nd_ceiling_raised_capped
-		multiply = 0.2
-		if = {
-			limit = { nd_readiness_recessed = yes }
-			multiply = 0.5
-		}
-	}
-	if = {
-		limit = {
-			has_variable = nd_readiness
-			var:nd_readiness = 2
-		}
-		add = {
-			value = nd_ceiling_raised_capped
-			divide = 50
-			multiply = 0.6
-			add = 0.4
-			multiply = 4
-		}
-	}
-	else_if = {
-		limit = {
-			has_variable = nd_readiness
-			var:nd_readiness = 3
-		}
-		add = {
-			value = nd_ceiling_raised_capped
-			divide = 50
-			multiply = 0.6
-			add = 0.4
-			multiply = 12
-		}
-	}
+	add = nd_upkeep_weekly_fixed
 	min = 0
-	max = nd_upkeep_units_cap
-	multiply = {
-		value = gdp
-		divide = 100000
-	}
 }
 
 # One level of safeguards / hardening, weekly.
 nd_upkeep_weekly_safeguards_step = {
-	value = gdp
-	divide = 100000
-	multiply = 2
+	value = nd_upkeep_goods_price
+	multiply = nd_upkeep_safeguards_goods
 }
 
 nd_upkeep_weekly_hardening_step = {
-	value = gdp
-	divide = 100000
-	multiply = 3
+	value = nd_upkeep_weekly_level
 }
 
 # What Automatic Retaliation adds, weekly.
 nd_upkeep_weekly_automatic_step = {
-	value = gdp
-	divide = 100000
-	multiply = 3
+	value = nd_upkeep_weekly_level
 }
 
 nd_display_safeguards = {

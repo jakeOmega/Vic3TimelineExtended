@@ -212,21 +212,28 @@ From the week your first warhead exists you pay for it, and a human player gets
 
 ### Nuclear deterrent upkeep
 
-Nuclear Deterrent Upkeep is a weekly expense that scales with GDP. The figures
-below are shares of GDP a year. The Upkeep row in Nuclear Posture shows the
-weekly total, and each readiness choice and investment row its own weekly cost.
+Nuclear Deterrent Upkeep is a weekly expense set by what you keep, not by the
+size of your economy. Each part needs staff and goods. Each of the staff is
+paid one and a half times your GDP per head a year, so they cost more in a rich
+country. The goods are steel, oil, explosives and electronic components at your
+market's prices; you pay for them, but nothing is taken from the market. The Upkeep row in Nuclear Posture shows the weekly total, its hover
+splits it into staff and goods, and each readiness choice and investment row
+shows its own weekly cost.
 
-| Item | Cost |
-|---|---|
-| Custody | About 0.01% per warhead, counting at most 50; half at Recessed |
-| Heightened readiness | 0.08–0.2%, rising with arsenal size |
-| High Alert | 0.25–0.6%, rising with arsenal size |
-| Safeguards | About 0.1% per level |
-| Hardening | About 0.16% per level |
-| Automatic Retaliation | About 0.16% |
-| Missile submarines | 0.12–0.3%, rising with arsenal size |
-| Missile Fields | About 0.05% per level, up to 0.1% in a remote state |
-| Cap | About 3.4% |
+| Item | Staff | Goods a week, at base price |
+|---|---|---|
+| Each warhead, with no limit | 1,000 | £250 |
+| Missile submarines | 10,000, plus 50 per warhead | £22,000, plus £60 per warhead |
+| Each level of Hardening | 1,500 | £2,500 |
+| Automatic Retaliation | 1,500 | £2,500 |
+| Each level of Missile Fields | 1,500, doubled in a remote state | £2,500, doubled in a remote state |
+| Each level of Safeguards | None | £1,000 |
+
+Readiness changes what the warheads cost: half at Recessed, 40% more at
+Heightened and 120% more at High Alert.
+
+A large economy hardly notices a small arsenal. For a small one, submarines can
+cost several percent of GDP a year.
 
 ### Survivability, reliability and crew strain
 
@@ -311,9 +318,11 @@ rival holding more than the estimate would destroy more.
 Once your program has fielded ICBMs, its missiles stand in Missile Fields:
 silos built level by level in your own states, from the Missile Field card on a
 state's Overview. Each level holds 10 missiles and a state takes up to 5. A
-level costs 0.5% of GDP and takes a year to build, and then about 0.05% of GDP
-a year to keep. Both double in a state outside your capital's strategic region
-with fewer than 500,000 people (each counts half). Dismantling a level is free.
+level takes a year to build and costs 5,000 builders' pay for that year plus
+£400,000 of goods at base price, and then adds to your
+[upkeep](#nuclear-deterrent-upkeep). Both double in a state outside your
+capital's strategic region with fewer than 500,000 people (each counts half).
+Dismantling a level is free.
 
 When your ICBMs are first fielded you get one free level per 10 warheads (at
 least one), which Build Level places wherever you choose, ready at once and at
@@ -1105,6 +1114,13 @@ either side. Under Central Authorization those figures come from the AI
 governments' launch orders; a player's government launches only on its own
 order.
 
+Those figures are for the missile age. Bombers take hours and can be called
+back, so an AI is a fifth as likely to answer a warning of an enemy that has
+neither ICBMs nor missile submarines, and never leaves that order to anyone
+else. Between two AI powers with only bombers and no satellites, a year of war
+carries about 7%, or 12% when it threatens either side, and an eight-week Acute
+crisis about 2%.
+
 Routine mishaps have their own monthly roll: 0.2% at Recessed, 0.5% at Routine,
 1% at Heightened and 2% at High Alert. After one, no other comes for five years.
 They do not replace a meaningful incident.
@@ -1189,7 +1205,7 @@ can win conventionally, issue a public ultimatum, or authorize the strike. The
 strike obeys the Rules of War like any other: under Limited War or Humanitarian
 Regulations it is offered only once their block has lifted (see [Strategic and
 tactical strike actions](#strategic-and-tactical-strike-actions)). An AI country
-authorizes it only where it would order any other first strike.
+authorizes it only when it has already [decided to strike](#when-the-ai-strikes).
 
 ## Arsenals in civil wars and annexations
 
@@ -1658,7 +1674,8 @@ militarist regime or Warfighting and in a budget deficit.
 The AI moves to Automatic Retaliation, Launch on Warning (if militarist) or
 Delegation only when fewer than three of its warheads would survive its main
 rival and hardening could not change that, and back to Central once that
-passes.
+passes. It does not choose Launch on Warning or Delegation while its main rival
+has only bombers.
 
 The AI goes to High Alert in a war with an armed enemy, and in an Acute crisis
 when its armed opponent is at Heightened or higher or fewer than three of its
@@ -1669,7 +1686,7 @@ default.
 
 ### When the AI strikes
 
-The AI strikes first only when its doctrine allows and its survival is at
+The AI may consider striking first only when its doctrine allows and its survival is at
 stake, or when it is losing (Flexible), was defied (Compellence) or is at war
 (Warfighting) against an enemy with no arsenal and no armed protector. Its
 survival is at stake when an enemy means to annex or subjugate it and is not
@@ -1685,10 +1702,28 @@ carried out never destroys an arsenal, so it takes those only as that last
 resort. From a taboo of 70, any AI strikes first only when its survival is at
 stake, whatever its doctrine.
 
-The lower the taboo, the more readily the AI takes a strike it is allowed, and
-that includes carrying out a crisis threat: under Warfighting below a taboo of
-25 it does so about twice as readily. It is a fifth as likely to carry out a
-threat against an insurgency, a revolutionary or secessionist state.
+Even then it seldom does. Each month of such a war it has a small chance of
+deciding to strike. At a taboo of 35, with nothing else holding it back, that
+comes to about 2% a year in an ordinary war under Warfighting, 4% in one it is
+losing, 8% when it is losing over its core territory, and 17% or more when its
+survival is at stake. These change the chance:
+
+| What | Chance of a first strike |
+|---|---|
+| Nuclear taboo | four times at 0 what it is at 35, a tenth at 100 |
+| Enemy has an armed protector | a fifth |
+| Enemy has an armed ally, bloc partner or other friend | half |
+| The AI has joined the non-proliferation treaty | three-fifths |
+| Enemy has joined it and holds no weapons | three-fifths |
+| Countries that might strike the AI hold 20 warheads between them | half, falling to under a third with more |
+| Ruler | twice under an aggressive one, a quarter under a cautious one |
+| Government of restraint | half |
+| Acute crisis with that enemy | five times |
+| Its threat runs out unanswered | rolled once more, at 25 times a month's chance |
+| Enemy is an insurgency, a revolutionary or secessionist state | a fifth |
+
+Across the world, expect a nuclear weapon to be used in about one year in
+a hundred, more often in the bomb's first years and in a year of crisis.
 
 The AI keeps a warhead in reserve unless its survival is at stake, waits six
 months between first uses, and strikes its own rebels only with 40% of its land
@@ -1711,16 +1746,26 @@ its command.
 
 ### AI threats, treaties and disarmament
 
-The AI warns countries that threaten a protégé or its survival, and countries
-that struck it or a country it covers outside a war, and a great power warns a
-rival that is building a bomb. Coercive warnings need a hawkish doctrine or
-regime and a target that can't answer. It never makes a public bluff.
+The AI threatens in defense when a country moves against a protégé, its core
+territory or its survival, or struck it or a country it covers outside a war. It
+never makes a public bluff.
 
-The lower the taboo, the more often the AI threatens: about twice as often at 0
-as at 35, and a third as often at 100, except in defense of a country it
-covers, its survival or its core territory, or over a nuclear strike. From a
-taboo of 70 it issues a public ultimatum only in defense of a country it
-covers, its survival or its core territory, and otherwise warns privately.
+Over anything else (a claim, weapons or guarantees next door, covert operations,
+a bomb or an Orbital Battlestation being built, any other play or war) it
+threatens very rarely. It waits until all of this holds:
+
+- The taboo is below 30.
+- The target has no nuclear weapons, and no protector, ally, bloc partner,
+  subject or friendly country that has them.
+- The target is of no higher rank, and likely to give way.
+- Its own doctrine lets it carry the threat out.
+- It is at war with nobody else, below Infamous, and has no government of
+  restraint.
+
+Even then, it has a one-in-twenty chance every six months of being willing to
+for the next six.
+
+From a taboo of 30, then, an AI threatens only in defense.
 
 At each posture review the AI also weighs its arsenal. While its arsenal
 burdens it and it holds more than half again the stockpile it wants, it sets a
