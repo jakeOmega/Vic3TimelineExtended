@@ -1,0 +1,8 @@
+﻿pmg_te_plutonium_works = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	production_methods = {
+		pm_te_production_piles
+		pm_te_production_reactors
+		pm_te_automated_reprocessing
+	}
+}

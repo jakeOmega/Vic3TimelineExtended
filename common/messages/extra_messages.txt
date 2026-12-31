@@ -100,6 +100,22 @@ nd_authority_bound_by_delivery = {
 	color = neutral
 }
 
+# The plutonium ran short and an old warhead went out of service (nd_pu_weekly).
+nd_pu_warhead_lost_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/technology.dds"
+	notification_type = feed
+	color = bad
+}
+
+# An old save's arsenal was given the Works to keep it (nd_pu_migrate).
+nd_pu_works_given_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/technology.dds"
+	notification_type = feed
+	color = neutral
+}
+
 # A refused nuclear stand-down asked for a war that had not begun 14 days
 # later; the exchange closed without it (nd_exchange_weekly_update).
 nd_exchange_war_failed = {
@@ -1731,6 +1747,15 @@ headlines_tech_nuclear_weapons = {
 # phase 2 plan D12): posted by nd_leg_notices_icbms / _subs
 # (nuclear_weapon_effects.txt), once each, to every human.
 headlines_nd_icbms_fielded = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/technology.dds"
+	group = "headlines_tech_group"
+	notification_type = feed
+	days = 28
+	color = neutral
+}
+
+headlines_nd_hydrogen_fielded = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/technology.dds"
 	group = "headlines_tech_group"

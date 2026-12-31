@@ -309,6 +309,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_check_war_damage = yes
 		te_late_start_study_rockets = yes
 		te_late_start_air_wings = yes
+		te_late_start_plutonium_works = yes
 		te_late_start_rebel_movements = yes
 		te_late_start_settled_revolutions = yes
 		te_late_start_no_old_kings = yes
@@ -796,14 +797,15 @@ te_late_start_united_nations = {
 }
 
 # The nuclear programs under way in 1946. The main mod's entry opens unfunded, so each gets its steps once the entry is
-# there. A step is a point a month toward the 100 of a first bomb: at 2 the Soviet Union would have its bomb late in
-# 1949, and at 1 Britain in 1953 (it was August 1949 and October 1952). After the first, a step is worth ten times as
-# much. The AI changes the funding as it likes from then on.
+# there. A step is a point a month toward the 85 of a first bomb's design, and the bomb also needs a Plutonium Works, which
+# the AI orders at a third of the design. At 2 the Soviet Union would have its bomb in the summer of 1949, and at 1 Britain
+# in 1952 or 1953 (it was August 1949 and October 1952). America's step goes into the hydrogen bomb, 200 points, due in 1953
+# at the three steps the AI pays once the Soviets are armed (it was November 1952). The AI changes the funding as it likes.
 te_late_start_nuclear_programs = {
 	effect = {
 		if = {
 			limit = { game_date < 1947.1.1 }
-			te_late_start_fund_nuclear_program = { TAG = USA STEPS = 5 }
+			te_late_start_fund_nuclear_program = { TAG = USA STEPS = 1 }
 			te_late_start_fund_nuclear_program = { TAG = RUS STEPS = 2 }
 			te_late_start_fund_nuclear_program = { TAG = GBR STEPS = 1 }
 		}
