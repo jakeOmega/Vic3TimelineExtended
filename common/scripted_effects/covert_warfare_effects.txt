@@ -1918,6 +1918,14 @@ covert_ops_apply_all_phase_effects = {
 					limit = { any_scope_building = { level >= 1 } }
 					remove_modifier = covert_infrastructure_sabotage
 					covert_op_add_scaled_modifier = { MODIFIER = covert_infrastructure_sabotage MONTHS = 3 }
+					if = {
+						limit = { te_grid_station_online = yes }
+						random = {
+							chance = te_grid_sabotage_chance
+							te_grid_cut_lines_effect = { WHY = sabotage DAYS = 90 }
+							owner = { post_notification = te_grid_cut_sabotage_notice }
+						}
+					}
 				}
 			}
 		}

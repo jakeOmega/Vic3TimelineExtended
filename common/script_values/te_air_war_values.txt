@@ -555,7 +555,7 @@ te_aw_rank_1 = {
 te_aw_rank_2 = {
 	value = 1
 	subtract = te_aw_rail_now
-	multiply = infrastructure
+	multiply = te_aw_worth_2
 	multiply = te_aw_reach_here
 }
 te_aw_rank_3 = {
@@ -566,7 +566,14 @@ te_aw_rank_3 = {
 }
 # What a state is worth, for the choice of enemy (te_aw_pick_best).
 te_aw_worth_1 = { value = gdp }
-te_aw_worth_2 = { value = infrastructure }
+# Its infrastructure and its electricity: a point for each 10 made a week, so 1,000 count as
+# 100 more infrastructure.
+te_aw_power_per_point = 10
+te_aw_worth_2 = {
+	value = te_grid_electricity_production
+	divide = te_aw_power_per_point
+	add = infrastructure
+}
 te_aw_worth_3 = { value = state_population }
 # What all the enemies in reach have of each, over 10,000 to keep the parts of small states.
 # SCOPE: the attacker.
@@ -1665,6 +1672,14 @@ te_aw_row_infra = {
 te_aw_row_railway = {
 	value = te_aw_rail_now
 	multiply = 50
+}
+te_aw_row_power = {
+	value = te_aw_rail_now
+	multiply = 50
+}
+te_aw_row_lines = {
+	value = te_aw_rail_now
+	multiply = 80
 }
 te_aw_row_taxes = {
 	value = te_aw_city_now

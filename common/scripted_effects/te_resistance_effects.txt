@@ -8,6 +8,7 @@
 #   te_ins_s_floor   from reprisals               te_ins_s_arms  foreign arms, in points
 #   te_ins_s_own, te_ins_s_kin, te_ins_s_poor     its people: the nation's own, the occupier's,
 #                    and those the nation accepts badly
+#   te_ins_s_culture the occupier's culture there, in points before raids and reprisals
 #   te_ins_mark, te_ins_mark_of    for the peace: its Resistance and whose it was
 #   te_ins_rifles    0 to 1, ten years            te_ins_s_was   last month's arms
 # On a state taken in a peace: te_ins_taken (its Resistance then) and te_ins_rise (a year).
@@ -231,6 +232,8 @@ te_ins_state_occupied = {
 	set_variable = { name = te_ins_s_own value = te_ins_st_own_now days = te_ins_keep_days }
 	set_variable = { name = te_ins_s_kin value = te_ins_st_kin_now days = te_ins_keep_days }
 	set_variable = { name = te_ins_s_poor value = te_ins_st_poor_now days = te_ins_keep_days }
+	scope:te_ins_e = { save_scope_as = ch_reach_src }
+	set_variable = { name = te_ins_s_culture value = te_ins_st_culture_now days = te_ins_keep_days }
 	te_ins_take_act = yes
 	if = {
 		limit = { var:te_ins_s_act = 2 }
@@ -271,6 +274,7 @@ te_ins_count_averages = {
 	te_ins_add_average = { TERM = land }
 	te_ins_add_average = { TERM = people }
 	te_ins_add_average = { TERM = kin }
+	te_ins_add_average = { TERM = culture }
 	te_ins_add_average = { TERM = ground }
 	te_ins_add_average = { TERM = army }
 	te_ins_add_average = { TERM = arms }
@@ -308,6 +312,7 @@ te_ins_reset_averages = {
 	set_variable = { name = te_ins_a_land value = 0 }
 	set_variable = { name = te_ins_a_people value = 0 }
 	set_variable = { name = te_ins_a_kin value = 0 }
+	set_variable = { name = te_ins_a_culture value = 0 }
 	set_variable = { name = te_ins_a_ground value = 0 }
 	set_variable = { name = te_ins_a_army value = 0 }
 	set_variable = { name = te_ins_a_arms value = 0 }
@@ -370,6 +375,7 @@ te_ins_sum_up = {
 		te_ins_share_average = { TERM = land }
 		te_ins_share_average = { TERM = people }
 		te_ins_share_average = { TERM = kin }
+		te_ins_share_average = { TERM = culture }
 		te_ins_share_average = { TERM = ground }
 		te_ins_share_average = { TERM = army }
 		te_ins_share_average = { TERM = arms }
@@ -522,6 +528,7 @@ te_ins_end = {
 		remove_variable = te_ins_s_was
 		remove_variable = te_ins_s_own
 		remove_variable = te_ins_s_kin
+		remove_variable = te_ins_s_culture
 		remove_variable = te_ins_s_poor
 		remove_variable = te_ins_mark
 		remove_variable = te_ins_mark_of
@@ -534,6 +541,7 @@ te_ins_end = {
 	remove_variable = te_ins_a_land
 	remove_variable = te_ins_a_people
 	remove_variable = te_ins_a_kin
+	remove_variable = te_ins_a_culture
 	remove_variable = te_ins_a_ground
 	remove_variable = te_ins_a_army
 	remove_variable = te_ins_a_arms

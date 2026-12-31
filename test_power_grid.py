@@ -2249,5 +2249,38 @@ class RecordTest(unittest.TestCase):
         self.assertIn("remove_variable = te_grid_hub", _top_level(self.effects, "te_grid_idle_station_effect"))
 
 
+class LinesTest(unittest.TestCase):
+    """What brings the lines down (power_grids.md): bombs cut the flow, outages the connection."""
+
+    CAUSES = ("rebels", "sabotage", "weather")
+
+    def test_bombs_cut_both_ways_and_before_the_price_is_solved(self):
+        surplus = _code(_top_level(_read(VALUES), "te_grid_surplus_value"))
+        self.assertTrue(surplus.rstrip("} \n\t").endswith("multiply = te_grid_lines_value"), surplus)
+
+    def test_each_cause_has_its_modifier_its_notice_and_its_text(self):
+        modifiers = _read("common/static_modifiers/power_grid_modifiers.txt")
+        messages = _read("common/messages/extra_messages.txt")
+        effects = "".join(_read(f"common/scripted_effects/{name}.txt") for name in (
+            "power_grid_effects", "te_rebellion_effects", "covert_warfare_effects"))
+        loc = "".join(_read(os.path.join(LOC_DIR, name)) for name in os.listdir(LOC_DIR) if name.endswith(".yml"))
+        check = _top_level(_read(EFFECTS), "te_grid_cut_selfcheck_effect")
+        for cause in self.CAUSES:
+            with self.subTest(cause=cause):
+                self.assertIn("state_power_grid_disrupted_bool = yes",
+                              _top_level(modifiers, f"te_grid_cut_{cause}_modifier"))
+                self.assertIn(f"\nte_grid_cut_{cause}_notice = {{", messages)
+                self.assertEqual(effects.count(f"te_grid_cut_lines_effect = {{ WHY = {cause} "), 1)
+                self.assertEqual(effects.count(f"post_notification = te_grid_cut_{cause}_notice"), 1)
+                self.assertIn(f"has_modifier = te_grid_cut_{cause}_modifier", check)
+                for key in (f"te_grid_cut_{cause}_modifier", f"notification_te_grid_cut_{cause}_notice_desc"):
+                    self.assertIn(f"\n {key}:0", loc)
+
+    def test_weather_misses_one_balancing(self):
+        """Rolled on the 1st: past the next 1st and short of the one after."""
+        days = int(re.search(r"WHY = weather DAYS = (\d+)", _read(EFFECTS))[1])
+        self.assertTrue(31 < days < 59)
+
+
 if __name__ == "__main__":
     unittest.main()
