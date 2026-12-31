@@ -91,7 +91,7 @@ class SwitchTest(unittest.TestCase):
 
     def test_every_hook_asks_the_switch_first(self):
         hooks = re.findall(r"^(te_io_\w+) = \{", ON_ACTIONS, re.M)
-        self.assertEqual(len(hooks), 5)
+        self.assertEqual(len(hooks), 7)
         for name in hooks:
             with self.subTest(hook=name):
                 first = block(block(ON_ACTIONS, name), "trigger").split()[:3]
@@ -143,7 +143,7 @@ class ModifierTest(unittest.TestCase):
                 self.assertIn(f"set_variable = {{ name = te_io_v_{part} value = 0 }}", refresh)
                 self.assertIn(f"te_io_apply = {{ N = {part} }}", refresh)
                 self.assertIn(f"te_io_mod_{part}", LOC)
-        self.assertEqual(set(re.findall(r"^te_io_mod_(\w+) =", MODIFIERS, re.M)), set(self.PARTS) | {"grace", "gall", "pact", "gift", "lgc"}
+        self.assertEqual(set(re.findall(r"^te_io_mod_(\w+) =", MODIFIERS, re.M)), set(self.PARTS) | {"grace", "gall", "pact", "gift", "lgc", "mystic", "poor"}
                          | {f"{part}{cause}" for part in ("lg", "xlg", "t") for cause in range(1, 5)}  # test_te_io_league.py
                          | {f"rc{part}" for part in ("w", "p", "h", "d", "g", "s", "t", "e1", "e2", "e3")}  # test_te_io_relief.py
                          | {"jpd", *(f"jp{work}" for work in range(1, 7))}  # test_te_io_joint.py

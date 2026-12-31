@@ -1,0 +1,547 @@
+﻿# ============================================================================
+# THE POPE, HIS CARDINALS AND THE CONCLAVE: values
+# (docs/systems/mod_systems/catholic_church.md)
+# ============================================================================
+
+# ---- a cardinal, or the pope -----------------------------------------------------------
+te_io_ca_age = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_ca_b }
+		value = year
+		subtract = var:te_io_ca_b
+	}
+}
+# The months a man of his age has left on average, before te_io_ca_life spreads them: 20 years at 55, 11 at 70, 5 at 80, 3 later.
+te_io_ca_left = {
+	value = 88
+	subtract = te_io_ca_age
+	multiply = 7.2
+	min = 36
+}
+te_io_po_months_left = {
+	value = var:te_io_ca_d
+	subtract = te_history_month_index
+}
+# How likely a country is to be a new cardinal's home: its Catholics, up to ten million, times its Standing. The
+# pope's own country and people come first. Scope: country, in scope:te_io_o.
+te_io_ca_weight = {
+	value = 1
+	if = {
+		limit = { has_variable = te_io_ch_n }
+		value = var:te_io_ch_n
+		divide = 250
+		min = 1
+		max = 40
+	}
+	if = {
+		limit = { has_variable = te_io_ch_st }
+		multiply = {
+			value = var:te_io_ch_st
+			divide = 50
+			min = 0.2
+		}
+	}
+	if = {
+		limit = { te_io_ch_faithful = no }
+		multiply = 0.25
+	}
+	if = {
+		limit = { te_io_ch_leads = yes }
+		add = 40
+	}
+	if = {
+		limit = {
+			save_temporary_scope_as = te_io_wc
+			scope:te_io_o.var:te_io_ca_c ?= { this = scope:te_io_wc }
+		}
+		add = 20
+	}
+	# Rome had always looked first to Italy.
+	if = {
+		limit = {
+			year < 1950
+			any_primary_culture = {
+				OR = {
+					this = cu:north_italian
+					this = cu:south_italian
+				}
+			}
+		}
+		multiply = 3
+	}
+	round = yes
+	min = 1
+}
+# Its share, in a hundred, of the weight te_io_ca_draw hasn't passed over yet.
+te_io_ca_draw_chance = {
+	value = var:te_io_ca_w
+	multiply = 100
+	divide = {
+		value = scope:te_io_o.var:te_io_ca_wl
+		min = 1
+	}
+	min = 0
+	max = 100
+}
+te_io_ca_seats = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_io_cas }
+		every_in_list = {
+			variable = te_io_cas
+			add = 1
+		}
+	}
+}
+te_io_ca_seats_trad = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_io_cas }
+		every_in_list = {
+			variable = te_io_cas
+			limit = { te_io_ca_camp_trad = yes }
+			add = 1
+		}
+	}
+}
+te_io_ca_seats_mid = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_io_cas }
+		every_in_list = {
+			variable = te_io_cas
+			limit = { te_io_ca_camp_mid = yes }
+			add = 1
+		}
+	}
+}
+te_io_ca_seats_new = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_io_cas }
+		every_in_list = {
+			variable = te_io_cas
+			limit = { te_io_ca_camp_new = yes }
+			add = 1
+		}
+	}
+}
+
+# ---- the conclave --------------------------------------------------------------------------
+# What a cardinal thinks of scope:te_io_cx, who comes from scope:te_io_cxc, before chance has its say. Scope: cardinal.
+te_io_ca_liking = {
+	value = 0
+	if = {
+		limit = { var:te_io_ca_t = scope:te_io_cx.var:te_io_ca_t }
+		add = 40
+	}
+	else_if = {
+		limit = { te_io_ca_akin = yes }
+		add = 20
+	}
+	if = {
+		limit = { var:te_io_ca_c ?= scope:te_io_cxc }
+		add = 30
+	}
+	else_if = {
+		limit = {
+			var:te_io_ca_c ?= { is_country_alive = yes }
+			scope:te_io_cxc ?= { is_country_alive = yes }
+		}
+		var:te_io_ca_c = {
+			add = {
+				value = "relations(scope:te_io_cxc)"
+				divide = 5
+			}
+		}
+	}
+	# A long reign is a risk.
+	if = {
+		limit = {
+			scope:te_io_cx = { te_io_ca_age < 55 }
+		}
+		add = -10
+	}
+	round = yes
+}
+# Two thirds; where the last pope let a majority do, that many once four ballots have failed. Scope: the Church.
+te_io_po_need_now = {
+	value = te_io_ca_seats
+	if = {
+		limit = {
+			has_variable = te_io_po_maj
+			var:te_io_po_k >= 4
+		}
+		divide = 2
+		add = 0.5
+	}
+	else = {
+		multiply = 2
+		divide = 3
+	}
+	ceiling = yes
+	min = 1
+}
+te_io_po_votes_led = {
+	value = var:te_io_po_n3
+	if = {
+		limit = { var:te_io_po_l = 1 }
+		value = var:te_io_po_n1
+	}
+	else_if = {
+		limit = { var:te_io_po_l = 2 }
+		value = var:te_io_po_n2
+	}
+}
+# The other of the last two: the numbers add up to 6. Scope: the Church, after the first ballot.
+te_io_po_second = {
+	value = 6
+	subtract = var:te_io_po_l
+	if = {
+		limit = { has_variable = te_io_po_out }
+		subtract = var:te_io_po_out
+	}
+	else = { subtract = 1 }
+	min = 1
+	max = 3
+}
+# How many in a hundred of the others go over to the leader each week. Nobody moves much once it is locked, until Rome helps.
+te_io_po_pull = {
+	value = 15
+	if = {
+		limit = {
+			scope:te_io_o = {
+				var:te_io_po_v >= 2
+			}
+		}
+		value = 5
+		if = {
+			limit = {
+				scope:te_io_o = { has_variable = te_io_po_door }
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				scope:te_io_o = { has_variable = te_io_po_roof }
+			}
+			add = 25
+		}
+	}
+}
+# From the fourth month, how likely the cardinals are to take someone else: 12 for every country that asked, to 60.
+te_io_po_plea_chance = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_po_plea }
+		value = var:te_io_po_plea
+		multiply = 12
+		max = 60
+	}
+}
+# How a country stands to each candidate's own. Scope: country, in scope:te_io_o.
+te_io_po_warm_1 = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_po_xc1 ?= { is_country_alive = yes } }
+		scope:te_io_o.var:te_io_po_xc1 = { save_temporary_scope_as = te_io_wc }
+		if = {
+			limit = { this = scope:te_io_wc }
+			value = 1000
+		}
+		else = { value = "relations(scope:te_io_wc)" }
+	}
+}
+te_io_po_warm_2 = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_po_xc2 ?= { is_country_alive = yes } }
+		scope:te_io_o.var:te_io_po_xc2 = { save_temporary_scope_as = te_io_wc }
+		if = {
+			limit = { this = scope:te_io_wc }
+			value = 1000
+		}
+		else = { value = "relations(scope:te_io_wc)" }
+	}
+}
+te_io_po_warm_3 = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_po_xc3 ?= { is_country_alive = yes } }
+		scope:te_io_o.var:te_io_po_xc3 = { save_temporary_scope_as = te_io_wc }
+		if = {
+			limit = { this = scope:te_io_wc }
+			value = 1000
+		}
+		else = { value = "relations(scope:te_io_wc)" }
+	}
+}
+te_io_po_warm_first = {
+	value = te_io_po_warm_3
+	if = {
+		limit = { scope:te_io_o.var:te_io_po_l = 1 }
+		value = te_io_po_warm_1
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_po_l = 2 }
+		value = te_io_po_warm_2
+	}
+}
+te_io_po_warm_second = {
+	value = te_io_po_warm_3
+	if = {
+		limit = { scope:te_io_o.te_io_po_second = 1 }
+		value = te_io_po_warm_1
+	}
+	else_if = {
+		limit = { scope:te_io_o.te_io_po_second = 2 }
+		value = te_io_po_warm_2
+	}
+}
+te_io_po_court_cost = 100
+te_io_po_court_owed = {
+	value = te_io_po_court_cost
+	multiply = -1
+}
+# For the page: 1 while the chair is empty and the candidates are known. Scope: the Church.
+te_io_po_sits = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_po_x1 }
+		value = 1
+	}
+}
+# The candidate the country backs, 0 for none. Scope: country.
+te_io_po_sided = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_po_w }
+		value = var:te_io_po_w
+	}
+}
+te_io_po_has_pope = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_po_id te_io_po_vacant = no }
+		value = 1
+	}
+}
+
+# ---- what the pope asks of a country ---------------------------------------------------------
+# A part of its Standing (te_io_ch_target), by his temper, from -15 to 15. Scope: country.
+te_io_why_chtemper = {
+	value = 0
+	# 1 Conservative: throne and altar.
+	if = {
+		limit = { te_io_po_is_a = { T = 1 } }
+		if = {
+			limit = { has_law_or_variant = law_type:law_monarchy }
+			add = 5
+		}
+		if = {
+			limit = {
+				te_io_ch_faithful = yes
+				has_law_or_variant = law_type:law_state_religion
+			}
+			add = 5
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_council_republic }
+			add = -10
+		}
+	}
+	# 2 Reformer: the worker and the poor.
+	else_if = {
+		limit = { te_io_po_is_a = { T = 2 } }
+		if = {
+			limit = { te_io_po_welfare = yes }
+			add = 5
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_no_workers_rights } }
+			add = 5
+		}
+		if = {
+			limit = { te_io_po_slavery = yes }
+			add = -10
+		}
+	}
+	# 3 Diplomat: peace and agreements.
+	else_if = {
+		limit = { te_io_po_is_a = { T = 3 } }
+		if = {
+			limit = { has_variable = te_io_ch_co }
+			add = 5
+		}
+		if = {
+			limit = { is_at_war = no }
+			add = 5
+		}
+		if = {
+			limit = { has_variable = te_io_ch_ag }
+			add = -5
+		}
+	}
+	# 4 Ultramontane: everything counts for a quarter more.
+	else_if = {
+		limit = { te_io_po_is_a = { T = 4 } }
+		value = te_io_why_chstate
+		add = te_io_why_chschool
+		add = te_io_why_chlead
+		add = te_io_why_chrome
+		add = te_io_why_chblame
+		add = te_io_why_chad
+		add = te_io_why_chgift
+		add = te_io_why_chpact
+		divide = 4
+		round = yes
+	}
+	# 5 Liberal: a free Church in a free state.
+	else_if = {
+		limit = { te_io_po_is_a = { T = 5 } }
+		if = {
+			limit = { has_law_or_variant = law_type:law_total_separation }
+			add = 10
+		}
+		else_if = {
+			limit = { has_law_or_variant = law_type:law_freedom_of_conscience }
+			add = 5
+		}
+		if = {
+			limit = { te_io_po_ballots = yes }
+			add = 5
+		}
+		else_if = {
+			limit = { has_law_or_variant = law_type:law_autocracy }
+			add = -5
+		}
+	}
+	# 6 Scholar: a point for every ten who can read, against half of them.
+	else_if = {
+		limit = { te_io_po_is_a = { T = 6 } }
+		value = literacy_rate
+		multiply = 20
+		subtract = 10
+		round = yes
+		if = {
+			limit = {
+				te_io_ch_faithful = yes
+				has_law_or_variant = law_type:law_religious_schools
+			}
+			add = 5
+		}
+	}
+	# 7 Missionary: the missions, and how the colonies are ruled.
+	else_if = {
+		limit = { te_io_po_is_a = { T = 7 } }
+		if = {
+			limit = { has_variable = te_io_ch_gf }
+			add = 10
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_colonial_exploitation }
+			add = -5
+		}
+		if = {
+			limit = { te_io_po_slavery = yes }
+			add = -10
+		}
+	}
+	# 8 Mystic: the poor fed and the Devout heard.
+	else_if = {
+		limit = { te_io_po_is_a = { T = 8 } }
+		if = {
+			limit = { te_io_po_welfare = yes }
+			add = 5
+		}
+		if = {
+			limit = { ig:ig_devout ?= { is_in_government = yes } }
+			add = 5
+		}
+	}
+	# 9 Christian Democrat: ballots and welfare, and neither red nor black shirts.
+	else_if = {
+		limit = { te_io_po_is_a = { T = 9 } }
+		if = {
+			limit = { te_io_po_ballots = yes }
+			add = 5
+		}
+		if = {
+			limit = { te_io_po_welfare = yes }
+			add = 5
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_single_party_state
+					has_law_or_variant = law_type:law_council_republic
+					has_law_or_variant = law_type:law_corporate_state
+				}
+			}
+			add = -10
+		}
+	}
+	# 10 Liberationist: land and a say for the poor.
+	else_if = {
+		limit = { te_io_po_is_a = { T = 10 } }
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_peasant_proprietorship
+					has_law_or_variant = law_type:law_homesteading
+					has_law_or_variant = law_type:law_collectivized_agriculture
+				}
+			}
+			add = 5
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_serfdom
+					has_law_or_variant = law_type:law_manorialism
+					has_law_or_variant = law_type:law_latifundias
+					has_law_or_variant = law_type:law_expanded_latifundias
+				}
+			}
+			add = -10
+		}
+		if = {
+			limit = { te_io_po_welfare = yes }
+			add = 5
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_autocracy
+					has_law_or_variant = law_type:law_oligarchy
+					has_law_or_variant = law_type:law_landed_voting
+				}
+			}
+			add = -5
+		}
+	}
+	# 11 Steward of creation.
+	else_if = {
+		limit = { te_io_po_is_a = { T = 11 } }
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_managed_fossil_phaseout
+					has_law_or_variant = law_type:law_fossil_expansion_moratorium
+				}
+			}
+			add = 10
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_ministry_of_the_environment }
+			add = 5
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_unrestricted_extraction }
+			add = -5
+		}
+	}
+	min = -15
+	max = 15
+}

@@ -505,11 +505,19 @@ te_nation_src_organizations_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_mystic }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_io_mod_pact }
 		add = 1
 	}
 	if = {
 		limit = { has_modifier = te_io_mod_peace }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_poor }
 		add = 1
 	}
 	if = {
@@ -1858,7 +1866,15 @@ te_nation_types_governance_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_mystic }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_io_mod_pact }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_poor }
 		add = 1
 	}
 	if = {
@@ -2648,6 +2664,14 @@ te_nation_group_interest_groups_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_mystic }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_poor }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_mon_stance_politics_loose }
 		add = 1
 	}
@@ -3057,6 +3081,10 @@ te_nation_type_interest_group_ig_landowners_approval_add_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_poor }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_mon_stance_politics_loose }
 		add = 1
 	}
@@ -3195,6 +3223,10 @@ te_nation_type_interest_group_ig_rural_folk_approval_add_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_poor }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_mon_stance_politics_loose }
 		add = 1
 	}
@@ -3268,6 +3300,10 @@ te_nation_type_interest_group_ig_trade_unions_approval_add_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_poor }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_mon_stance_politics_loose }
 		add = 1
 	}
@@ -3309,6 +3345,10 @@ te_nation_type_interest_group_ig_armed_forces_pol_str_mult_count = {
 # Used by: the interest_group_ig_devout_pol_str_mult row
 te_nation_type_interest_group_ig_devout_pol_str_mult_count = {
 	value = 0
+	if = {
+		limit = { has_modifier = te_io_mod_mystic }
+		add = 1
+	}
 	if = {
 		limit = { has_modifier = te_pa_patronage_ig_devout }
 		add = 1

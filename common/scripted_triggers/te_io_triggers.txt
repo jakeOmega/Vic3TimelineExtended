@@ -924,6 +924,8 @@ te_io_threat = {
 	trigger_if = {
 		limit = { scope:te_io_o = { te_io_is_church = yes } }
 		has_variable = te_io_ch_ag
+		# With no pope the Church acts against nobody.
+		scope:te_io_o = { te_io_po_vacant = no }
 	}
 	trigger_else_if = {
 		limit = { scope:te_io_o = { te_io_is_league = yes } }

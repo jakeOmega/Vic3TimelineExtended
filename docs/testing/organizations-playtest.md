@@ -34,6 +34,7 @@ The third, with relations counted:
 
 | Name | What it checks | If BROKEN |
 |---|---|---|
+| `te_io_pope_rules` | A week after a conclave the pope's country is ruled by him, a character script made (`te_io_po_make`). `create_character` might refuse `age`, or the seat go to another | In `te_io_po_born`, leave out `age`; if the seat is lost, create him with `ruler = yes` |
 | `te_io_joint_built` | Two days after a joint project is finished, the building stands in the host's land. `create_building` might honor a building's `possible`, which the organizations rule closes | In `te_io_jp_alone`, let a host with `te_io_jpc` through and set that before `te_io_jp_raise` |
 | `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play. Once a game for one with no part in the play (`undecided=0`), once for a neighbor that was still undecided in it (`undecided=1`) | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
 
@@ -141,3 +142,9 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 51. The host leaves after the work is finished: the rewards are gone within a month, it has the 10 infamy once and not each month, and both sides of it are back if it rejoins.
 54. Shared intelligence (2026-12-31), AI game past Intergovernmental Organizations: some are founded, `network_found` lines come, and `spy_expelled` is rare. A pool that founds and
     closes over and over means the stance swings with the bonus.
+55. Popes (2026-12-31), a new 1836 game run by the AI for 40 years: `debug.log` has `TE_ORGANIZATIONS pope_first id=116 temper=1 cardinals=20` in February, then a `pope_dead`,
+    `conclave_open` and `pope_elected` every 5 to 20 years. `conclave_locked` in more than about one in eight means the 15 of `te_io_po_pull` is too low.
+56. The Papal States after an election: the ruler is the new pope, by his papal name with one numeral, of about the age on the Church's page, and the game puts nobody else there within the year.
+57. The pope killed another way (console `kill_character`): one `pope_dead` line, a conclave next month, and a new ruler after it. The same after Italy has taken Rome: a pope is elected and no country's ruler changes.
+58. A Papal States that gives up Theocracy, or has a revolution won against it: its ruler isn't replaced by the pope again, and the old pope isn't left immortal once he has died on the page.
+59. The organizations rule switched off mid-conclave: no `te_io_cardinal` container and no `te_io_pe_*` variable is left within a month.

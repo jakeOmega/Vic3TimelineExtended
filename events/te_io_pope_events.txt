@@ -1,0 +1,314 @@
+﻿namespace = te_io_pope_events
+
+# ============================================================================
+# THE POPE, HIS CARDINALS AND THE CONCLAVE (docs/systems/mod_systems/catholic_church.md)
+# .1  a conclave opens: whom our cardinals back. Catholic players
+# .2  a pope is elected. Players with a Standing
+# .3  two months without one: whoever holds Rome may lock the doors
+# .4  three months: every country with cardinals may ask for someone else, press or bribe
+# .5  four months: whoever holds Rome may take the roof off
+# .6  a player whose country the pope rules names a cardinal
+# .7  hidden: a ballot. Any member, four times a month
+# .8  hidden: two days after somebody else took the pope's seat, he takes it back
+# .9  hidden: the self-check, a week after an election
+# .10 a player's envoy was found out
+# All fired from common/scripted_effects/te_io_pope_effects.txt. The AI answers .3 to .5 itself. The names in
+# the texts are te_io_pe_* on the reader (te_io_po_brief).
+# ============================================================================
+
+te_io_pope_events.1 = {
+	type = country_event
+	placement = root
+
+	title = te_io_pope_events.1.t
+	desc = te_io_pope_events.1.d
+	flavor = te_io_pope_events.1.f
+
+	event_image = { video = "southamerica_christianity" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 1
+
+	option = {
+		name = te_io_pope_events.1.a
+		trigger = { has_variable = te_io_ca_n }
+		custom_tooltip = te_io_po_back_tt
+		hidden_effect = { te_io_po_back = { N = 1 } }
+	}
+
+	option = {
+		name = te_io_pope_events.1.b
+		trigger = { has_variable = te_io_ca_n }
+		custom_tooltip = te_io_po_back_tt
+		hidden_effect = { te_io_po_back = { N = 2 } }
+	}
+
+	option = {
+		name = te_io_pope_events.1.c
+		trigger = { has_variable = te_io_ca_n }
+		custom_tooltip = te_io_po_back_tt
+		hidden_effect = { te_io_po_back = { N = 3 } }
+	}
+
+	option = {
+		# REVIEWED 2026-12-31 (no_effect_option): leaving it to them is the choice
+		name = te_io_pope_events.1.e
+		default_option = yes
+		custom_tooltip = te_io_po_leave_tt
+	}
+}
+
+te_io_pope_events.2 = {
+	type = country_event
+	placement = root
+
+	title = te_io_pope_events.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					global_var:te_io_church ?= { var:te_io_po_cmp ?= 1 }
+				}
+				desc = te_io_pope_events.2.d_cmp
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_io_pope_events.2.d
+			}
+		}
+	}
+	flavor = te_io_pope_events.2.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 1
+
+	option = {
+		name = te_io_pope_events.2.a
+		default_option = yes
+		custom_tooltip = te_io_po_elected_tt
+	}
+}
+
+te_io_pope_events.3 = {
+	type = country_event
+	placement = root
+
+	title = te_io_pope_events.3.t
+	desc = te_io_pope_events.3.d
+	flavor = te_io_pope_events.3.f
+
+	event_image = { video = "southamerica_christianity" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 1
+
+	option = {
+		name = te_io_pope_events.3.a
+		custom_tooltip = te_io_po_door_tt
+		hidden_effect = {
+			global_var:te_io_church ?= {
+				if = {
+					limit = { te_io_po_vacant = yes }
+					set_variable = { name = te_io_po_door value = 1 }
+				}
+			}
+		}
+		hidden_effect = { te_io_ch_blame = { V = 5 } }
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		# REVIEWED 2026-12-31 (no_effect_option): leaving them in peace is the choice
+		name = te_io_pope_events.3.b
+		default_option = yes
+		custom_tooltip = te_io_po_peace_tt
+		ai_chance = { base = 60 }
+	}
+}
+
+te_io_pope_events.4 = {
+	type = country_event
+	placement = root
+
+	title = te_io_pope_events.4.t
+	desc = te_io_pope_events.4.d
+	flavor = te_io_pope_events.4.f
+
+	event_image = { video = "votp_conspiring" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 1
+
+	option = {
+		name = te_io_pope_events.4.a
+		default_option = yes
+		custom_tooltip = te_io_po_plea_tt
+		hidden_effect = {
+			global_var:te_io_church ?= {
+				if = {
+					limit = { te_io_po_vacant = yes }
+					if = {
+						limit = { has_variable = te_io_po_plea }
+						change_variable = { name = te_io_po_plea add = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = te_io_pope_events.4.b
+		custom_tooltip = te_io_po_press_tt
+		hidden_effect = { te_io_po_press = { CHANCE = 10 } }
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = te_io_pope_events.4.c
+		custom_tooltip = te_io_po_note_tt
+		hidden_effect = {
+			te_io_po_press = { CHANCE = 25 }
+			random = {
+				chance = 35
+				te_io_ch_blame = { V = 10 }
+				if = {
+					limit = { is_player = yes }
+					trigger_event = { id = te_io_pope_events.10 days = 5 }
+				}
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+te_io_pope_events.5 = {
+	type = country_event
+	placement = root
+
+	title = te_io_pope_events.5.t
+	desc = te_io_pope_events.5.d
+	flavor = te_io_pope_events.5.f
+
+	event_image = { video = "southamerica_christianity" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 1
+
+	option = {
+		name = te_io_pope_events.5.a
+		custom_tooltip = te_io_po_roof_tt
+		hidden_effect = {
+			global_var:te_io_church ?= {
+				if = {
+					limit = { te_io_po_vacant = yes }
+					set_variable = { name = te_io_po_roof value = 1 }
+				}
+			}
+		}
+		hidden_effect = { te_io_ch_blame = { V = 10 } }
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		# REVIEWED 2026-12-31 (no_effect_option): waiting is the choice, and the tooltip says what it risks
+		name = te_io_pope_events.5.b
+		default_option = yes
+		custom_tooltip = te_io_po_wait_tt
+		ai_chance = { base = 70 }
+	}
+}
+
+te_io_pope_events.6 = {
+	type = country_event
+	placement = root
+
+	title = te_io_pope_events.6.t
+	desc = te_io_pope_events.6.d
+	flavor = te_io_pope_events.6.f
+
+	event_image = { texture = "gfx/event_pictures/religious_political_power.dds" }
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 1
+
+	trigger = {
+		has_variable = te_io_ca_no1
+		has_variable = te_io_ca_no2
+		has_variable = te_io_ca_no3
+	}
+
+	option = {
+		name = te_io_pope_events.6.a
+		default_option = yes
+		custom_tooltip = te_io_po_hat_1_tt
+		hidden_effect = { te_io_ca_pick = { N = 1 } }
+	}
+
+	option = {
+		name = te_io_pope_events.6.b
+		custom_tooltip = te_io_po_hat_2_tt
+		hidden_effect = { te_io_ca_pick = { N = 2 } }
+	}
+
+	option = {
+		name = te_io_pope_events.6.c
+		custom_tooltip = te_io_po_hat_3_tt
+		hidden_effect = { te_io_ca_pick = { N = 3 } }
+	}
+}
+
+te_io_pope_events.7 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		global_var:te_io_church ?= {
+			save_scope_as = te_io_o
+			te_io_po_ballot = yes
+		}
+	}
+}
+
+te_io_pope_events.8 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		global_var:te_io_church ?= {
+			save_scope_as = te_io_o
+			te_io_po_seat = yes
+		}
+	}
+}
+
+te_io_pope_events.9 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		global_var:te_io_church ?= { te_io_po_check = yes }
+	}
+}
+
+te_io_pope_events.10 = {
+	type = country_event
+	placement = root
+
+	title = te_io_pope_events.10.t
+	desc = te_io_pope_events.10.d
+	flavor = te_io_pope_events.10.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_espionage_scandal.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 1
+
+	option = {
+		name = te_io_pope_events.10.a
+		default_option = yes
+		custom_tooltip = te_io_po_caught_tt
+	}
+}

@@ -1,0 +1,136 @@
+﻿# ============================================================================
+# THE POPE, HIS CARDINALS AND THE CONCLAVE: triggers
+# (docs/systems/mod_systems/catholic_church.md)
+# ============================================================================
+
+# The chair is empty. Scope: the Church.
+te_io_po_vacant = { has_variable = te_io_po_v }
+# The pope's temper is $T$ (te_io_pope_effects.txt lists them). Scope: any.
+te_io_po_is_a = {
+	global_var:te_io_church ?= { var:te_io_ca_t ?= $T$ }
+}
+# Somewhere they know $T$, so that a temper of that age can be met. Scope: any.
+te_io_ca_age_known = {
+	any_country = {
+		country_rank >= rank_value:minor_power
+		has_technology_researched = $T$
+	}
+}
+# Three camps: those who hold to what was, those who would change it, and the bridge builders. Scope: cardinal or Church.
+te_io_ca_camp_trad = {
+	OR = {
+		var:te_io_ca_t = 1
+		var:te_io_ca_t = 4
+		var:te_io_ca_t = 8
+	}
+}
+te_io_ca_camp_mid = {
+	OR = {
+		var:te_io_ca_t = 3
+		var:te_io_ca_t = 7
+	}
+}
+te_io_ca_camp_new = {
+	te_io_ca_camp_trad = no
+	te_io_ca_camp_mid = no
+}
+te_io_ca_is_rare = { var:te_io_ca_t >= 4 }
+# He and scope:te_io_cx are of one camp. Scope: cardinal.
+te_io_ca_akin = {
+	OR = {
+		AND = {
+			te_io_ca_camp_trad = yes
+			scope:te_io_cx = { te_io_ca_camp_trad = yes }
+		}
+		AND = {
+			te_io_ca_camp_mid = yes
+			scope:te_io_cx = { te_io_ca_camp_mid = yes }
+		}
+		AND = {
+			te_io_ca_camp_new = yes
+			scope:te_io_cx = { te_io_ca_camp_new = yes }
+		}
+	}
+}
+# He is a candidate, and as a new one he'd bring a temper none has. Scope: cardinal, in scope:te_io_o.
+te_io_po_stands = {
+	save_temporary_scope_as = te_io_ct
+	scope:te_io_o = {
+		OR = {
+			var:te_io_po_x1 ?= scope:te_io_ct
+			var:te_io_po_x2 ?= scope:te_io_ct
+			var:te_io_po_x3 ?= scope:te_io_ct
+		}
+	}
+}
+te_io_po_fresh = {
+	te_io_po_stands = no
+	NOR = {
+		te_io_po_same_as = { N = 1 }
+		te_io_po_same_as = { N = 2 }
+		te_io_po_same_as = { N = 3 }
+	}
+}
+te_io_po_same_as = {
+	scope:te_io_o = { has_variable = te_io_po_xt$N$ }
+	var:te_io_ca_t = scope:te_io_o.var:te_io_po_xt$N$
+}
+# Candidate $N$ stands, and wasn't sent away after the first ballot. Scope: the Church.
+te_io_po_in = {
+	has_variable = te_io_po_x$N$
+	NOT = { var:te_io_po_out ?= $N$ }
+}
+# An undecided country leans to the second of the last two where his country is dearer to it than the leader's.
+# Scope: country, in scope:te_io_o.
+te_io_po_side_second = { te_io_po_warm_second > te_io_po_warm_first }
+
+# ---- buttons ----------------------------------------------------------------------
+# Backing candidate $N$. Scope: country.
+te_io_po_can_back = {
+	custom_tooltip = {
+		text = te_io_po_need_cardinal
+		has_variable = te_io_ca_n
+	}
+	custom_tooltip = {
+		text = te_io_po_need_other
+		NOT = { var:te_io_po_w ?= $N$ }
+	}
+}
+te_io_po_can_court = {
+	custom_tooltip = {
+		text = te_io_po_need_side
+		has_variable = te_io_po_w
+	}
+	custom_tooltip = {
+		text = te_io_po_need_month
+		NOT = { has_variable = te_io_po_ct }
+	}
+	custom_tooltip = {
+		text = te_io_po_need_power
+		has_variable = ch_soft_power
+		var:ch_soft_power >= te_io_po_court_cost
+	}
+}
+
+# ---- what the popes look at --------------------------------------------------------
+te_io_po_welfare = {
+	OR = {
+		has_law_or_variant = law_type:law_poor_laws
+		has_law_or_variant = law_type:law_wage_subsidies
+		has_law_or_variant = law_type:law_old_age_pension
+		has_law_or_variant = law_type:law_universal_basic_income
+	}
+}
+te_io_po_slavery = {
+	NOT = { has_law_or_variant = law_type:law_slavery_banned }
+}
+te_io_po_ballots = {
+	OR = {
+		has_law_or_variant = law_type:law_landed_voting
+		has_law_or_variant = law_type:law_wealth_voting
+		has_law_or_variant = law_type:law_census_voting
+		has_law_or_variant = law_type:law_universal_suffrage
+		has_law_or_variant = law_type:law_direct_democracy
+		has_law_or_variant = law_type:law_liquid_democracy
+	}
+}
