@@ -216,9 +216,12 @@ Nuclear Deterrent Upkeep is a weekly expense set by what you keep, not by the
 size of your economy. Each part needs staff and goods. Each of the staff is
 paid one and a half times your GDP per head a year, so they cost more in a rich
 country. The goods are steel, oil, explosives and electronic components at your
-market's prices; you pay for them, but nothing is taken from the market. The Upkeep row in Nuclear Posture shows the weekly total, its hover
-splits it into staff and goods, and each readiness choice and investment row
-shows its own weekly cost.
+market's prices. The Seat of Government in your capital buys them, so a large
+arsenal raises their price for everyone else in the market. The amounts follow
+your real arsenal, so a rival who opens the building can work out roughly how
+many warheads you keep. The Upkeep row in Nuclear Posture shows the weekly
+total, its hover splits it into staff and goods, and each readiness choice and
+investment row shows its own weekly cost.
 
 | Item | Staff | Goods a week, at base price |
 |---|---|---|

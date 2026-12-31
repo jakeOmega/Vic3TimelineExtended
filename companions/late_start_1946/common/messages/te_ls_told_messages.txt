@@ -636,3 +636,10 @@ te_ls_note_colony_lost = {
 	notification_type = feed
 	color = bad
 }
+
+te_ls_note_canadian_oil = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}

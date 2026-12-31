@@ -51,6 +51,7 @@ NETTED_FUEL = {
 # burns none, so reading the base as fuel would charge every hub a fixed figure.
 EXEMPT_METHODS = {
     "pm_st_res_hub_reserve": "Goods flow is a reserve stockpile, not burnt fuel.",
+    "pm_te_seat_of_government": "Script scales the oil line, 0 for a country without nuclear weapons.",
 }
 # Coal and oil bought as raw material: most of it leaves as the product, so only
 # this share counts as burned (Jake, 2026-12-29). A group's boilers and assembly
