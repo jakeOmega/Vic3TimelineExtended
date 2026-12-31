@@ -11,10 +11,13 @@
 #      the first great powers to sign, and the AI answers an event the moment
 #      it fires: a human player lost that race however quickly they clicked.
 #   3. From then on, whenever a seat is open, it goes to the great-power member
-#      with the most prestige that holds none (un_permanent_seat_candidate,
-#      ordered by un_prestige_order_value). That fills the four seats at the
+#      with the most prestige that holds none, or to the major power with the
+#      most where no great power stands for it (un_permanent_seat_candidate,
+#      ordered by un_seat_order_value; owner, 2026-12-30: with three great
+#      powers in the world two seats stayed empty). That fills the four seats at the
 #      close of the signing period, and every seat vacated later by a walkout
-#      or by ten years below great-power rank, which used to stay empty for
+#      or by ten years below great-power rank (a major power makes way only
+#      for a great power: un_permanent_member_eligibility_lost), which used to stay empty for
 #      good. A seat vacated by an expulsion vote is filled the same way, at
 #      once, by un_vote.2, which names the new holder in its description.
 #
@@ -29,8 +32,7 @@
 # and here, and removed by un_dissolve.
 # ============================================================================
 
-# One open seat to the candidate with the most prestige not yet picked this
-# month. Called five times (the most seats there are) and does nothing once the
+# One open seat to the first candidate in line not yet picked this month. Called five times (the most seats there are) and does nothing once the
 # count runs out or no candidate is left.
 # Scope: none (inside un_seat_monthly_update, which sets global_var:un_seats_to_fill)
 un_seat_fill_one = {
@@ -47,7 +49,7 @@ un_seat_fill_one = {
 				un_permanent_seat_candidate = yes
 				NOT = { has_variable = un_seat_picked }
 			}
-			order_by = un_prestige_order_value
+			order_by = un_seat_order_value
 			max = 1
 			set_variable = un_seat_picked
 			un_seat_grant = yes
@@ -84,7 +86,7 @@ un_seat_grant = {
 # Scope: the joining country
 un_seat_join_tooltip = {
 	if = {
-		limit = { country_rank >= rank_value:great_power }
+		limit = { country_rank >= rank_value:major_power }
 		if = {
 			limit = { has_global_variable = un_seat_signing_months_left }
 			custom_tooltip = un_seat_join_signing_tt
