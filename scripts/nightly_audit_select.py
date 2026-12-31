@@ -56,6 +56,8 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/interest_groups/zz_te_ig_attraction.txt",
     "common/interest_groups/00_devout.txt",
     "common/parties/zz_te_party_join_weights.txt",
+    "common/script_values/te_party_views_values.txt",
+    "common/scripted_effects/te_party_views_effects.txt",
     "common/parties/agrarian_party.txt",
     "common/parties/communist_party.txt",
     "common/parties/conservative_party.txt",

@@ -33,7 +33,7 @@ keep the main mod's names.
 ## What it does in the game
 
 - `common/parties/zz_te_party_join_weights.txt` replaces the main mod's file of that name. It holds the eleven vanilla parties whole, and
-  the main mod's three, with our names first and a weight of 60 for a group that belongs. Run the tool again after a vanilla patch or
+  the main mod's three, with our names first and a weight of 80 for a group that belongs. Run the tool again after a vanilla patch or
   a change to the main mod's party files; the test says when.
 - As the campaign opens and again ten days in, `te_modern_start_join_parties` moves any group that is in the wrong party, before
   one-party states name their party and the governments are put back.

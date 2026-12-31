@@ -143,7 +143,7 @@ outsider with 15% of the group's army and navy power projection or more, and ask
 where the outsider fights it or a country on its border, by half for a rival, cold relations or an infamous neighbor. Friends (relations
 cordial or better) and allies frighten nobody. The score is strength (full at 50% of the group's) times fear (full when
 members with half the group's prestige are fully afraid). It stores nothing: the Framework's pulse keeps the figure on every member and lets it
-fade by 1.67 a month. Only the Framework calls it today; loyalty in International Organizations is meant to read it next. Call it once
+fade by 1.67 a month. The Framework calls it, and each International Organization for defense ([`organizations.md`](organizations.md) § "Loyalty"). Call it once
 in an effect, since a temporary list can't be emptied.
 
 ## Creditors' Consortium
