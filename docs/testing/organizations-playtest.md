@@ -156,3 +156,5 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 64. Loyalty (2026-12-31), an AI game of 30 years or more: the January `census` lines have `years` rising by about one a year in an organization whose members stay, and `danger` above 0 for some defense
     when a strong neighbor is at war near it, falling to 0 within five years of peace. `danger` always 0: `te_io_events.13` doesn't get the organization's scope.
 65. The same game against the earlier ones: organizations for defense still lose members now and then, and don't all grow past 30 members. If nobody ever leaves, lower `te_io_years_full`.
+66. A war of aggression (2026-12-31), an AI game: `debug.log` has `TE_SANCTIONS attacked` a day after a war on a recognized country opens, naming who opened the play, and none for a unification,
+    an independence war or a country that only joined. Two years after such a war `cause_gone` follows. If great powers live under sanctions most of the time, shorten `te_sx_war_days`.

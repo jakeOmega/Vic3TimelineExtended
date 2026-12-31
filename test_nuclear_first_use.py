@@ -102,6 +102,12 @@ class TestOdds(unittest.TestCase):
         self.assertLess(sum(odds.yearly("high")), 0.04)
         self.assertGreater(odds.yearly("central")[0], 0.001, "deliberate use must not vanish")
 
+    def test_the_bomber_age_is_no_likelier_to_misfire(self):
+        risk = RiskModel()
+        for world in odds.WORLDS.values():
+            self.assertLess(odds.unordered(risk, world, bombers=True), odds.unordered(risk, world))
+        self.assertGreater(odds.war_year(risk, bombers=True), 0.04, "turned down, not off")
+
 
 class TestScript(unittest.TestCase):
     def test_the_rolls_come_to_the_chance(self):

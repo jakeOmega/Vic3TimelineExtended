@@ -75,7 +75,7 @@ class EmbargoTest(unittest.TestCase):
 
 
 class CausesTest(unittest.TestCase):
-    CAUSES = {"te_sx_c1", "te_sx_c2", "te_sx_c3", "te_sx_c4"}
+    CAUSES = {"te_sx_c1", "te_sx_c2", "te_sx_c3", "te_sx_c4", "te_sx_c5"}
 
     def test_every_cause_is_read_everywhere(self):
         for text, name in ((TRIGGERS, "te_sx_any_cause"), (TRIGGERS, "te_sx_cause_for"), (CUSTOM, "te_sx_cause_t"),
@@ -85,6 +85,19 @@ class CausesTest(unittest.TestCase):
     def test_seized_property_is_the_claimants(self):
         self.assertRegex(block(TRIGGERS, "te_sx_cause_for"),
                          r"AND = \{\s*has_variable = te_sx_c3\s*var:te_nz_claimant \?= \$S\$")
+
+    def test_only_who_opened_the_war_is_the_aggressor(self):
+        body = block(EFFECTS, "te_sx_war_opened")
+        self.assertEqual(re.findall(r"(\S+) = \{\s*trigger_event", body), ["scope:initiator"])
+        self.assertNotIn("_ally", body)
+        excused = block(TRIGGERS, "te_sx_play_aggression").split("NOR = {")[1]
+        for name in ("te_io_play_no_attack", "dp_contain_threat", "dp_independence", "te_sx_aw", "te_sx_from"):
+            self.assertIn(name, excused)
+
+    def test_a_war_of_aggression_outlasts_the_war_by_a_set_time(self):
+        """te_sx_c5 is only ever set for a time, and set anew only while the war is on."""
+        for name in ("te_sx_attacked", "te_sx_causes"):
+            self.assertEqual(re.findall(r"name = te_sx_c5 (\S+ = \S+)", block(EFFECTS, name)), ["days = te_sx_war_days"])
 
     def test_nothing_names_a_country(self):
         for path in FILES:

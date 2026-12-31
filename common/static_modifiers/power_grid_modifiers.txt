@@ -42,3 +42,19 @@ modifier_grid_station_download_electricity = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	goods_output_electricity_mult = 1
 }
+
+# ----------------------------------------------------------------------------
+# On a state whose lines are down (te_grid_cut_lines_effect), one for each cause
+# ----------------------------------------------------------------------------
+te_grid_cut_rebels_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+	state_power_grid_disrupted_bool = yes
+}
+te_grid_cut_sabotage_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+	state_power_grid_disrupted_bool = yes
+}
+te_grid_cut_weather_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+	state_power_grid_disrupted_bool = yes
+}

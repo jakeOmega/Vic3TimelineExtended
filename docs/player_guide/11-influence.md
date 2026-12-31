@@ -806,7 +806,7 @@ have agencies of their own.
 |---|---|---|---|
 | Election Interference | Target −5 legitimacy; its electoral confidence falls at the end of each election campaign | Television Broadcasting; target holds elections (a voting law, or Anarchy) | 50 |
 | Financial Subversion | Target +2 bubble pressure a month | Computer Networks | 50 |
-| Infrastructure Sabotage | Target units lose morale 15% faster; each month a random target state gets −15% infrastructure and −10% throughput for three months | War or a diplomatic play against the target | None |
+| Infrastructure Sabotage | Target units lose morale 15% faster; each month a random target state gets −15% infrastructure and −10% throughput for three months, and may lose its [power grid](03-economy.md#power-grids) | War or a diplomatic play against the target | None |
 | Communications Disruption | Target −10% unit offense and defense | Cryptography; war or a diplomatic play against the target | None |
 | Industrial Espionage | You: [stolen production technology](#stealing-technology). Target: −3 authority | Target has researched a production technology that you could research now | 25 |
 | Military Espionage | You: [stolen military technology](#stealing-technology). Target: −3 authority | Target has researched a military technology that you could research now | 25 |

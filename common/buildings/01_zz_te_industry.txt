@@ -347,6 +347,7 @@ building_synthetics_plant_opium = {
 	production_method_groups = {
 		pmg_synthetic_opium
 		pmg_automation_building_chemical_plant
+		pmg_business_services_building_synthetics_plant_opium
 		pmg_maintenance
 		pmg_carbon_capture_synthetic_opium
 	}
@@ -489,6 +490,7 @@ building_electrics_industry_radio = {
 	production_method_groups = {
 		pmg_radios_category
 		pmg_automation_building_electronic_components
+		pmg_business_services_building_electrics_industry_radio
 		pmg_maintenance
 	}
 
@@ -535,6 +537,7 @@ building_electrics_industry_appliances = {
 	production_method_groups = {
 		pmg_consumer_appliances
 		pmg_automation_building_electronic_components
+		pmg_business_services_building_electrics_industry_appliances
 		pmg_maintenance
 	}
 
@@ -567,6 +570,7 @@ building_electronic_components_and_semiconductor_industry = {
 	production_method_groups = {
 		pmg_base_building_electronic_components
 		pmg_automation_building_electronic_components
+		pmg_business_services_building_electronic_components_and_semiconductor_industry
 		pmg_maintenance
 	}
 
@@ -599,6 +603,7 @@ building_software_industry = {
 	production_method_groups = {
 		pmg_base_building_software_industry
 		pmg_automation_building_software
+		pmg_business_services_building_software_industry
 		pmg_maintenance_light
 	}
 
@@ -627,6 +632,7 @@ building_robotics_industry = {
 	production_method_groups = {
 		pmg_base_building_robotics
 		pmg_automation_building_electronic_components
+		pmg_business_services_building_robotics_industry
 		pmg_maintenance
 	}
 

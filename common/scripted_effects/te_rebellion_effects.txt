@@ -404,6 +404,23 @@ te_reb_seat_step = {
 		}
 		te_reb_draw_back = yes
 	}
+	# They blow up pylons: one of its states loses its grid for three months.
+	if = {
+		limit = { te_grid_rebels_chance > 0 }
+		random = {
+			chance = te_grid_rebels_chance
+			scope:te_reb_us = {
+				random_scope_state = {
+					limit = {
+						var:te_reb_in ?= scope:te_reb_seat
+						te_grid_station_online = yes
+					}
+					te_grid_cut_lines_effect = { WHY = rebels DAYS = 90 }
+					owner = { post_notification = te_grid_cut_rebels_notice }
+				}
+			}
+		}
+	}
 	if = {
 		limit = {
 			var:te_reb_low >= 3
