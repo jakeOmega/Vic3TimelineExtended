@@ -46,6 +46,10 @@ te_onl2_country = {
 		debug_log = "TE_ONL NUC t=[THIS.GetCountry.GetTagName] y=[THIS.ScriptValue('te_aip_year')|0] warheads=[THIS.ScriptValue('nd_stockpile')|0] upkeep=[THIS.ScriptValue('nd_upkeep_weekly')|0] pct100=[THIS.ScriptValue('te_onl2_nuc_pct100')|0] income=[THIS.ScriptValue('te_aip_income')|0] net=[THIS.ScriptValue('te_onl_net')|0] debt=[THIS.ScriptValue('te_aip_debt_scaled')|2] default=[THIS.ScriptValue('te_onl_default')|0] gdp=[THIS.ScriptValue('te_aip_gdp')|0]"
 	}
 	if = {
+		limit = { OR = { country_rank >= rank_value:major_power sr_has_space_program = yes } }
+		debug_log = "TE_ONL SPACE t=[THIS.GetCountry.GetTagName] y=[THIS.ScriptValue('te_aip_year')|0] program=[THIS.ScriptValue('te_onl2_sp_program')|0] missiles=[THIS.ScriptValue('te_onl2_sp_tech')|0] trouble=[THIS.ScriptValue('te_onl2_sp_trouble')|0] demolished=[THIS.ScriptValue('te_onl2_sp_demol')|0] room=[THIS.ScriptValue('sr_ai_mission_room_earth_orbit')|0] spare=[THIS.ScriptValue('te_onl2_sp_spare')|0] suborbital=[THIS.ScriptValue('te_onl2_sp_sub')|0] orbital=[THIS.ScriptValue('te_onl2_sp_orb')|0] moon=[THIS.ScriptValue('te_onl2_sp_moon')|0]"
+	}
+	if = {
 		limit = { country_rank >= rank_value:major_power }
 '''
 for r in "united_africa atlantic_union dar_al_islam east_african_federation east_asian_union united_europe intermarium latin_union south_american_union southeast_asian_union united_north_america west_african_federation".split():
@@ -62,6 +66,14 @@ te_onl2_nuc_pct100 = {
 		divide = gdp
 	}
 }
+te_onl2_sp_program = { value = 0 if = { limit = { sr_has_space_program = yes } value = 1 } }
+te_onl2_sp_tech = { value = 0 if = { limit = { has_technology_researched = guided_missiles } value = 1 } }
+te_onl2_sp_trouble = { value = 0 if = { limit = { sr_ai_space_budget_in_trouble = yes } value = 1 } }
+te_onl2_sp_demol = { value = 0 if = { limit = { has_variable = sr_ai_program_demolished } value = 1 } }
+te_onl2_sp_sub = { value = 0 if = { limit = { has_variable = sr_completed_suborbital } value = 1 } }
+te_onl2_sp_orb = { value = 0 if = { limit = { has_variable = sr_completed_orbital } value = 1 } }
+te_onl2_sp_moon = { value = 0 if = { limit = { has_variable = sr_completed_moon_landing } value = 1 } }
+te_onl2_sp_spare = { value = net_fixed_income subtract = sr_mission_bill_earth_orbit }
 ''')
 open("common/on_actions/te_onl2_on_actions.txt","w",encoding="utf-8").write(B+f'''# Overnight log (test only).
 on_monthly_pulse = {{ on_actions = {{ te_onl2_monthly }} }}

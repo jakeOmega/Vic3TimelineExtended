@@ -25,6 +25,7 @@ for path in sys.argv[1:]:
         elif k == "NUC": nuc[d["y"]].append(d)
         elif k == "UN": un[(d["y"], d["region"], d["t"])]["g"].add(d["gate"])
         elif k == "FORMED": formed.append(t)
+        elif k == "SPACE": print("   SPACE", t[6:])
         elif k == "TABOO": taboo.append(d["taboo"])
     print("  lines", dict(other), "DLC failures", dlc); print("  nuclear lines", dict(nukes)); print("  organization lines", dict(orgs))
     print("  formed", formed); print("  chairs (months)", dict(chairs)); print("  taboo", taboo[:1], taboo[-1:])

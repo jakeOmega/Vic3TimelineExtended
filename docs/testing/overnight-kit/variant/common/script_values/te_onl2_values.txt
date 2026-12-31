@@ -8,3 +8,11 @@ te_onl2_nuc_pct100 = {
 		divide = gdp
 	}
 }
+te_onl2_sp_program = { value = 0 if = { limit = { sr_has_space_program = yes } value = 1 } }
+te_onl2_sp_tech = { value = 0 if = { limit = { has_technology_researched = guided_missiles } value = 1 } }
+te_onl2_sp_trouble = { value = 0 if = { limit = { sr_ai_space_budget_in_trouble = yes } value = 1 } }
+te_onl2_sp_demol = { value = 0 if = { limit = { has_variable = sr_ai_program_demolished } value = 1 } }
+te_onl2_sp_sub = { value = 0 if = { limit = { has_variable = sr_completed_suborbital } value = 1 } }
+te_onl2_sp_orb = { value = 0 if = { limit = { has_variable = sr_completed_orbital } value = 1 } }
+te_onl2_sp_moon = { value = 0 if = { limit = { has_variable = sr_completed_moon_landing } value = 1 } }
+te_onl2_sp_spare = { value = net_fixed_income subtract = sr_mission_bill_earth_orbit }

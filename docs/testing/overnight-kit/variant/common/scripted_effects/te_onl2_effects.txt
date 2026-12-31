@@ -55,6 +55,10 @@ te_onl2_country = {
 		debug_log = "TE_ONL NUC t=[THIS.GetCountry.GetTagName] y=[THIS.ScriptValue('te_aip_year')|0] warheads=[THIS.ScriptValue('nd_stockpile')|0] upkeep=[THIS.ScriptValue('nd_upkeep_weekly')|0] pct100=[THIS.ScriptValue('te_onl2_nuc_pct100')|0] income=[THIS.ScriptValue('te_aip_income')|0] net=[THIS.ScriptValue('te_onl_net')|0] debt=[THIS.ScriptValue('te_aip_debt_scaled')|2] default=[THIS.ScriptValue('te_onl_default')|0] gdp=[THIS.ScriptValue('te_aip_gdp')|0]"
 	}
 	if = {
+		limit = { OR = { country_rank >= rank_value:major_power sr_has_space_program = yes } }
+		debug_log = "TE_ONL SPACE t=[THIS.GetCountry.GetTagName] y=[THIS.ScriptValue('te_aip_year')|0] program=[THIS.ScriptValue('te_onl2_sp_program')|0] missiles=[THIS.ScriptValue('te_onl2_sp_tech')|0] trouble=[THIS.ScriptValue('te_onl2_sp_trouble')|0] demolished=[THIS.ScriptValue('te_onl2_sp_demol')|0] room=[THIS.ScriptValue('sr_ai_mission_room_earth_orbit')|0] spare=[THIS.ScriptValue('te_onl2_sp_spare')|0] suborbital=[THIS.ScriptValue('te_onl2_sp_sub')|0] orbital=[THIS.ScriptValue('te_onl2_sp_orb')|0] moon=[THIS.ScriptValue('te_onl2_sp_moon')|0]"
+	}
+	if = {
 		limit = { country_rank >= rank_value:major_power }
 		te_onl2_union = { REGION = united_africa }
 		te_onl2_union = { REGION = atlantic_union }
