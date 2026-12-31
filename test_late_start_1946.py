@@ -31,6 +31,7 @@ BY_HAND = (
     "common/history/countries/zz_te_late_start_war_memories.txt",
     "common/history/diplomacy/te_late_start_relations.txt",
     "common/history/diplomacy/te_late_start_truces.txt",
+    "common/history/diplomacy/te_late_start_zone_markets.txt",
     "common/history/treaties/te_late_start_treaties.txt",
     "common/history/power_blocs/te_late_start_power_blocs.txt",
     "common/character_templates/zz_te_late_start_executives.txt",
@@ -127,6 +128,41 @@ class MapTablesTest(unittest.TestCase):
         vanilla = {f"common/history/{name}" for name in VANILLA_HISTORY}
         # These two set up any new game: every culture's fervor, and what conscripts fight with
         self.assertEqual({"common/history/cultures", "common/history/conscription"}, vanilla - dropped)
+
+
+class AmericanZoneTest(unittest.TestCase):
+    """The American zone's south has no land route to Bremen, so it has a market of its own and trades through the British zone."""
+
+    def read(self, name: str) -> str:
+        return (MOD / name).read_text(encoding="utf-8-sig")
+
+    def test_it_is_a_subject_before_it_gets_its_market(self):
+        folder = MOD / "common/history/diplomacy"
+        market = next(p.name for p in folder.iterdir() if "grant_own_market" in p.read_text(encoding="utf-8-sig"))
+        subject = next(p.name for p in folder.iterdir() if re.search(r"country = c:GUS\s+type = puppet", p.read_text(encoding="utf-8-sig")))
+        self.assertLess(subject, market)      # the game reads a folder's files in this order
+
+    def test_transit_ends_once_the_british_zone_is_ours(self):
+        self.assertIn("article = transit_rights source_country = c:GBR target_country = c:GUS",
+                      self.read("common/history/treaties/te_late_start_treaties.txt"))
+        joins = self.read("common/scripted_effects/te_late_start_settlements.txt").split("te_late_start_join_western_zones = {")[1].split("\n}")[0]
+        self.assertLess(joins.index("annex = c:GUK"), joins.index("te_ls_leave_treaties = { WITH = c:GBR ARTICLE = transit_rights }"))
+        self.assertLess(joins.index("ARTICLE = transit_rights"), joins.index("TAG = GFR"))
+
+    def test_only_the_overlords_reason_to_take_a_market_back_differs_from_vanilla(self):
+        """After a vanilla patch (python3 vanilla_parsed.py build) this fails if Grant Own Market changed: copy it again."""
+        parser = ParadoxFileParser()
+        parser.parse_file(str(MOD / "common/diplomatic_actions/te_late_start_own_market.txt"), apply_directives=False)
+        ours = next(entry for name, entry in parser.data.items() if name.endswith("grant_own_market"))
+        vanilla = json.loads((MOD.parents[1] / "vanilla_parsed/common/diplomatic_actions.json").read_text(encoding="utf-8"))["grant_own_market"]
+        ours, vanilla = (json.loads(json.dumps(entry)) for entry in (ours, vanilla))
+
+        def target(entry):
+            return entry[1]["ai"][1]["will_break"][1]["OR"][1]["AND"][1]["scope:target_country"]
+        self.assertEqual({"has_port_country": ["=", "yes"]}, target(vanilla)[1])
+        self.assertIn("is_in_same_market_area", json.dumps(target(ours)))
+        target(ours)[1] = target(vanilla)[1]
+        self.assertEqual(vanilla, ours)
 
 
 class ProblemsTest(unittest.TestCase):
