@@ -659,7 +659,7 @@ tools and steel, have a Business Services group. A contract buys Services from t
 state's Urban Centers and makes a little more of the building's main good. It pays
 while Services cost less than about one and a half times their base price, so use it
 where Urban Centers are short of customers and stay on In-House Services where
-Services are dear.
+Services are expensive.
 
 Many automation groups end in AI-managed methods such as AI Managed Fab. A few
 polluting buildings get pollution-control groups ([Pollution-control

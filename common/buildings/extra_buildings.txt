@@ -242,8 +242,8 @@ REPLACE:building_automotive_industry = {
 		pmg_automobile_production
 		pmg_tanks
 		pmg_automation_building_automotive_industry
-		pmg_emissions_control
 		pmg_business_services_building_automotive_industry
+		pmg_emissions_control
 		pmg_maintenance
 		pmg_carbon_capture_automobile_production
 		pmg_carbon_capture_automation_building_automotive_industry
@@ -653,8 +653,8 @@ INJECT:building_glassworks = {
 
 INJECT:building_tooling_workshop = {
 	production_method_groups = {
-		pmg_facility_emission_standards
 		pmg_business_services_building_tooling_workshop
+		pmg_facility_emission_standards
 		pmg_maintenance
 	}
 }
@@ -668,8 +668,8 @@ INJECT:building_paper_mill = {
 
 INJECT:building_steel_mill = {
 	production_method_groups = {
-		pmg_emissions_control
 		pmg_business_services_building_steel_mill
+		pmg_emissions_control
 		pmg_maintenance
 	}
 }
