@@ -112,6 +112,9 @@ The game shows a smaller share while you lack earlier technologies in the same c
 - Inflation, interest rates, currency pegs and public debts are those of the day. Many rich countries open deep in debt.
 - An independent central bank opens with the act it answers to in life. Most follow the Inflation Targeting Act, which leaves booms and slumps
   alone. The United States, Australia and Argentina are among the nine with the Dual Mandate Act. No act can be repealed before 2031.
+- Schools open with what they offer in life. 51 countries, among them Germany, Brazil and Iran, have Tuition-Free Higher Education, and 51,
+  among them the United States, China and India, have Adult Education. Germany and Austria have Guaranteed Places too. None can be repealed
+  before 2031, and until then nobody asks you for the ones you lack.
 - Venezuela, Iran and both sides in Sudan open with prices rising by more than half in a year. The hyperinflation crisis holds off for a
   year, so use the time.
 - The world opens 1.4 °C warmer, and countries are used to a little less than that. Farms feel it most.
