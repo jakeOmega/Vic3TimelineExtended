@@ -2,9 +2,11 @@
 
 import re
 import unittest
+from pathlib import Path
 
 from test_te_io_league import CUSTOM, GUI, IO_EFFECTS, IO_TRIGGERS, LOC, MODIFIERS, SGUIS, block, code, flat
 
+ROOT = Path(__file__).resolve().parent
 TRIGGERS = code("common/scripted_triggers/te_io_joint_triggers.txt")
 VALUES = code("common/script_values/te_io_joint_values.txt")
 EFFECTS = code("common/scripted_effects/te_io_joint_effects.txt")
@@ -158,6 +160,43 @@ class WordsTest(unittest.TestCase):
         self.assertIn("TE_SELF_CHECK", EVENTS)
         self.assertIn("te_io_joint_built", EVENTS)
         self.assertIn("id = te_io_events.12", block(EFFECTS, "te_io_jp_finish"))
+
+
+class PageScopeTest(unittest.TestCase):
+    """The page has no scope:te_io_o. A value that read it there, for each member and each frame, wrote 12,000 lines a second to
+    error.log (the second laptop game, 2026-12-31)."""
+
+    def test_no_value_a_page_asks_for_needs_a_saved_scope(self):
+        defs = {}
+        for folder in ("script_values", "scripted_triggers"):
+            for path in sorted(ROOT.glob(f"common/{folder}/te_io*.txt")):
+                text = code(str(path.relative_to(ROOT)))
+                for m in re.finditer(r"^(\w+) = (\{.*?^\}|\{[^\n]*\}|[^\n{]+)$", text, re.M | re.S):
+                    defs[m.group(1)] = m.group(2)
+        texts = [p.read_text(encoding="utf-8-sig") for p in (*ROOT.glob("gui/**/*.gui"), *ROOT.glob("localization/english/*.yml"))]
+        # SCOPE is a tooltip of script, which has what the script saved.
+        asked = {m for t in texts for m in re.findall(r"\bMakeScope\.ScriptValue\( ?'(te_io_\w+)'", t)}
+        self.assertIn("te_io_jp_show_done", asked)
+
+        def unsaved(name, saved, seen):
+            body = defs.get(name, "")
+            saved = saved | set(re.findall(r"save_(?:temporary_)?scope_as = (\w+)", body))
+            found = {f"{name} reads scope:{s}" for s in re.findall(r"scope:(te_io_\w+)", body) if s not in saved}
+            for word in set(re.findall(r"\bte_io_\w+", body)) & defs.keys() - seen:
+                seen.add(word)
+                found |= unsaved(word, saved, seen)
+            return found
+
+        self.assertTrue(unsaved("te_io_jp_left", set(), {"te_io_jp_left"}), "the check finds nothing where it should")
+        for name in sorted(asked):
+            with self.subTest(value=name):
+                self.assertEqual(set(), unsaved(name, set(), {name}))
+
+    def test_the_months_to_go_are_kept_where_they_can_change(self):
+        self.assertIn("GetVariableValue('te_io_jpm')", LOC["te_io_jp_line_pace"])
+        month = flat(block(EFFECTS, "te_io_jp_month"))
+        self.assertIn("name = te_io_jpr value = te_io_jp_rate } te_io_jp_time = yes", month)
+        self.assertIn("scope:te_io_o = { te_io_jp_time = yes }", flat(code("common/scripted_guis/te_io_joint_sguis.txt")))
 
 
 if __name__ == "__main__":

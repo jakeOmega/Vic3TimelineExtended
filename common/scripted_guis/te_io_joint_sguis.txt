@@ -40,6 +40,7 @@ te_io_jp_sgui = {
 			te_io_jp_choose = { P = 4 }
 			te_io_jp_choose = { P = 5 }
 			te_io_jp_choose = { P = 6 }
+			scope:te_io_o = { te_io_jp_time = yes }
 			trigger_event = { id = te_io_events.4 }
 			root = { te_io_window = yes }
 		}

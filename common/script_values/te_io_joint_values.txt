@@ -244,7 +244,7 @@ te_io_jp_reward = {
 		value = var:te_io_jpq_6
 	}
 }
-# Months to go at this pace, 0 with no money coming in. Scope: organization, saved as te_io_o.
+# Months to go at this pace, 0 with no money coming in. Scope: organization, saved as te_io_o: the page reads te_io_jpm.
 te_io_jp_left = {
 	value = 0
 	if = {

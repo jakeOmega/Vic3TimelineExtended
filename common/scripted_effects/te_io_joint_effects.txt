@@ -9,6 +9,7 @@
 #   te_io_jp    the work (te_io_is_joint lists them)
 #   te_io_jps   the state it stands in, whose owner is the host
 #   te_io_jpb, te_io_jpd   the bill and what is paid of it, in pounds; te_io_jpr, one share this month (te_io_jp_rate)
+#   te_io_jpm   months to go at this pace (te_io_jp_time)
 #   te_io_jpw   months it has waited for a host
 #   te_io_jpx   the members have given it up (te_io_jp_over)
 #   te_io_jpf   the year it was finished; te_io_jph, the host it serves its members under
@@ -138,6 +139,7 @@ te_io_jp_month = {
 				set_variable = { name = te_io_jpw value = 0 }
 				te_io_jp_price = yes
 				set_variable = { name = te_io_jpr value = te_io_jp_rate }
+				te_io_jp_time = yes
 			}
 			# No host: the money stays where it is, and what was built is kept.
 			else = {
@@ -160,6 +162,9 @@ te_io_jp_price = {
 		debug_log = "TE_ORGANIZATIONS project_begun work=[THIS.Var('te_io_jp').GetValue|0] bill=[THIS.Var('te_io_jpb').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
+# The months to go, for its page, which has no scope:te_io_o to count them with and would count every member each frame. Again when
+# the player changes what it pays (te_io_jp_sgui). Scope: organization, saved as te_io_o.
+te_io_jp_time = { set_variable = { name = te_io_jpm value = te_io_jp_left } }
 # What the last month brought in, at the share it was asked for.
 te_io_jp_collect = {
 	every_in_list = {
