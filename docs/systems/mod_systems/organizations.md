@@ -39,6 +39,7 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 | A cause | nothing, Democracy or Rationalism, by the cause | none | +3 legitimacy, the rival cause's laws -10% to pass ([leagues.md](leagues.md)) |
 | Relief | Modern Nursing | none | +3% recovery for each convention kept ([red_cross.md](red_cross.md)) |
 | A joint project | the work's own | none, but a share of the bill | the work's reward, by the part paid ([joint_projects.md](joint_projects.md)) |
+| Shared intelligence | Intergovernmental Organizations | 60, and the ministry | up to +12 intelligence capacity, by what the others know ([shared_intelligence.md](shared_intelligence.md)) |
 
 - **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_4` mark
   the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one
@@ -84,7 +85,11 @@ basis 8 are its own.
 emblem 18 and motion 10 are its own.
 
 **Purpose 8 is a joint project** ([joint_projects.md](joint_projects.md)): one for each work, for anyone, with no other purpose beside it.
-Names 801 to 806 and 810 and emblem 19 are its own. The next purpose is 9, the next motion 11.
+Names 801 to 806 and 810 and emblem 19 are its own.
+
+**Purpose 9 is shared intelligence** ([shared_intelligence.md](shared_intelligence.md)), for whoever has an intelligence ministry, with no other
+purpose beside it. Its names start at 1100 (`te_io_name_base`), since the nine hundreds are a companion mod's: 1101 to 1105, 1109 and 1110.
+Emblem 20 is its own. The next purpose is 10, and its names 1200; the next motion is 11.
 
 ### Adding a purpose
 

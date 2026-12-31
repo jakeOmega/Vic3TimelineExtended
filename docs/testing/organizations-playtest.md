@@ -139,3 +139,5 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 50. A project in progress: the members' weekly payments (budget, Cultural Hegemony) add up to what the page's paid sum grows by, and they stop the month it is finished.
     With its page open, `error.log` stays quiet: the page wrote 12,000 lines a second on 2026-12-31, mended since, not seen.
 51. The host leaves after the work is finished: the rewards are gone within a month, it has the 10 infamy once and not each month, and both sides of it are back if it rejoins.
+54. Shared intelligence (2026-12-31), AI game past Intergovernmental Organizations: some are founded, `network_found` lines come, and `spy_expelled` is rare. A pool that founds and
+    closes over and over means the stance swings with the bonus.

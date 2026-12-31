@@ -318,3 +318,13 @@ te_io_mod_jp6 = {
 	country_weekly_innovation_mult = 0.05
 	country_prestige_mult = 0.02
 }
+
+# ---- shared intelligence (te_io_intel_effects.txt) ----
+# At most what the treaty article of old gave (te_ta_intelligence_sharing), times te_io_si_gain. The 12 is written again in
+# te_io_si_capacity.
+te_io_mod_int = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_intelligence_capacity_add = 12
+	country_institution_impact_institution_ministry_of_intelligence_and_security_mult = 0.2
+	country_institution_cost_institution_ministry_of_intelligence_and_security_mult = 0.2
+}

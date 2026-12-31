@@ -50,6 +50,11 @@ te_io_may_sit = {
 		limit = { scope:te_io_o = { te_io_is_league = yes } }
 		te_io_lg_holds = yes
 	}
+	# Shared intelligence takes an agency.
+	trigger_if = {
+		limit = { scope:te_io_o = { te_io_is_intel = yes } }
+		te_io_si_service = yes
+	}
 }
 # scope:$C$ sits, or would, with its overlord, a member, under the rule that brings a
 # member's subjects in: it has no vote, pays nothing, and comes and goes with the overlord.
@@ -372,6 +377,10 @@ te_io_shares_purpose = {
 			te_io_does = { K = 4 }
 			scope:te_io_o = { te_io_does = { K = 4 } }
 		}
+		AND = {
+			te_io_does = { K = 9 }
+			scope:te_io_o = { te_io_does = { K = 9 } }
+		}
 		te_io_lg_same = yes
 	}
 }
@@ -385,6 +394,7 @@ te_io_kind_open = {
 	te_io_kind_open_for = { K = 6 }
 	te_io_kind_open_for = { K = 7 }
 	te_io_kind_open_for = { K = 8 }
+	te_io_kind_open_for = { K = 9 }
 }
 te_io_kind_open_for = {
 	trigger_if = {
@@ -406,6 +416,7 @@ te_io_tech_for_4 = { has_technology_researched = railways }
 te_io_tech_for_6 = { te_io_lg_tech = yes }
 te_io_tech_for_7 = { has_technology_researched = modern_nursing }
 te_io_tech_for_8 = { te_io_jp_tech = yes }
+te_io_tech_for_9 = { has_technology_researched = intergovernmental_organizations }
 
 # ---- standards (te_io_standard_move) ----------------------------------------
 # What a country needs to have a standard of its own of each kind.
@@ -601,6 +612,7 @@ te_io_outdone = {
 		te_io_outdone_in = { K = 3 }
 		te_io_outdone_in = { K = 4 }
 		te_io_outdone_in = { K = 6 }
+		te_io_outdone_in = { K = 9 }
 	}
 }
 te_io_outdone_in = {
@@ -677,6 +689,10 @@ te_io_pick_open = {
 	trigger_else_if = {
 		limit = { var:te_io_pk = 8 }
 		te_io_jp_free = yes
+	}
+	trigger_else_if = {
+		limit = { var:te_io_pk = 9 }
+		te_io_free_for = { K = 9 }
 	}
 	trigger_else = {
 		te_io_free_for = { K = 4 }
@@ -1432,6 +1448,7 @@ te_io_opposes = {
 		te_io_does = { K = 3 }
 		te_io_does = { K = 5 }
 		te_io_does = { K = 6 }
+		te_io_does = { K = 9 }
 	}
 }
 # One for trade or defense can lay one. Scope: organization.

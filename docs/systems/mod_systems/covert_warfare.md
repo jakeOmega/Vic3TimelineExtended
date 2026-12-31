@@ -242,6 +242,8 @@ The owner's two calls: a player with many rivals catches foreign operations ofte
 
 ## Intelligence Sharing Defense Shield
 
+- **Shared intelligence (2026-12-31):** members of such an organization count as partners here, if both share everything (`te_io_si_shield`). The article can't be newly signed while the organizations rule is on. What else it does to operations is in [`shared_intelligence.md`](shared_intelligence.md).
+
 - **Purpose:** Countries with an intelligence sharing pact benefit from their partner's covert defense strength. The weaker partner receives a shield equal to 50% of the difference between their combined base defense and their strongest partner's, spread evenly over the three defense types (a sixth of the gap on each; the boost is multiplied by 0.5 and divided by 3).
 - **Mechanism:** Uses the "prior variable subtraction" pattern for modifier recalculation. Each country stores `intel_shield_mult` (the multiplier currently applied to their shield modifier). When recalculating:
   1. Reads own total defense from `modifier:country_covert_defense_*_add` (3 types summed).
