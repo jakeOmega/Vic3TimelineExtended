@@ -77,8 +77,12 @@ The AI's top-three rule is gone: every AI running a milestone moves it, held onl
 
 | Name | What it checks | Where | If BROKEN |
 |---|---|---|---|
-| `sr_ai_space_solvency` | Yearly, every AI with a Space Program milestone funded: BROKEN once a game per country when it is in default or its debt is past 75% of its credit limit (`scaled_debt`), with its funding levels, mission, fixed income and bill share; OK once a game after 50 funded AI program-years with no BROKEN. A deficit alone doesn't count. | `TE_SELF_CHECK OK|BROKEN sr_ai_space_solvency` in `debug.log` | Give the mission budget a solvency test before it funds a mission: in `sr_ai_mission_budget_review`, hold the ceiling at Earth Orbit and fund nothing up (`sr_ai_space_fund_up_blocked`) while `scaled_debt` is past the line, as it already does in default. |
+| `sr_ai_space_solvency` | Yearly, every AI with a Space Program milestone funded: BROKEN once a game per country when it is in default or its debt is past 75% of its credit limit (`scaled_debt`), with its funding levels, mission, fixed income and bill share; OK once a game after 50 funded AI program-years with no BROKEN. A deficit alone doesn't count. | `TE_SELF_CHECK OK|BROKEN sr_ai_space_solvency` in `debug.log` | Since 2026-12-31 a country in deficit past half its credit limit, or short by a quarter of its income, climbs no further and adds no funding (`sr_ai_space_overstretched`), but keeps what it runs. If it still reads BROKEN with `share_now_pct` large, shed there too: read `sr_ai_space_overstretched` in `sr_ai_space_fund_down_due`. With a small share the debt comes from elsewhere. |
 
+
+### Checklist
+
+1. **Founding in deficit (2026-12-31).** In an observer run past Guided Missiles, read the great powers' Space Programs against `net_fixed_income` and `scaled_debt`. Expected: a large economy with a small deficit and debt under about four tenths of its limit has founded one; none founds one in deficit past half its limit or short by a quarter of its income, and none that founded in deficit is in default within five years because of the program (its bill over a tenth of its fixed income).
 
 ## The race below major power (2026-12-18)
 
