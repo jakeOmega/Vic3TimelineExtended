@@ -1160,7 +1160,8 @@ most two rebellions at a time.
 The Rebellion journal entry shows the **Ground Held** by each, from 0 to 100, and
 where it is heading. Activism, the organization's armed wing, hard ground and
 help from abroad raise it. Its states build and produce less, and from 40 it can
-spread to a neighboring state. You choose one of four answers for each
+spread to a neighboring state and cut its states off their
+[power grids](03-economy.md#power-grids). You choose one of four answers for each
 rebellion, and the entry forecasts under each where things stand in two years:
 Goes on, Calms down, Beaten or Risks civil war.
 
