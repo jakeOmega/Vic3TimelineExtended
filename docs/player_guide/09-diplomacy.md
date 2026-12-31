@@ -1214,6 +1214,43 @@ The members can condemn a country that attacked a Catholic one in the last two
 years, even one of their own. For five years it has less prestige, and lost
 battles cost it 20% more war support.
 
+#### The pope and his cardinals
+
+The Church's page also shows the pope and up to twenty cardinals, a flag for
+each one's country. While the pope's own country holds Rome, he is its ruler.
+
+**Tempers.** Every pope and cardinal has a temper, and the pope's adds to or
+takes from every country's Standing:
+
+| Temper | Earns | Costs |
+|---|---|---|
+| Conservative | Monarchy and a Catholic state religion, 5 each | Council Republic, 10 |
+| Reformer | Relief for the poor or old, and laws that protect workers, 5 each | Slavery, 10 |
+| Diplomat | A concordat and being at peace, 5 each | Having attacked a Catholic country, 5 |
+
+About one cardinal in six has a rare temper, some only once the age knows them:
+Ultramontane, Liberal Catholic, Scholar, Missionary, Mystic, Christian Democrat,
+Liberationist or Steward of Creation. Hover over the pope's line to read what he
+asks.
+
+**Cardinals** serve for life. The pope names the new ones, half of them of his
+own temper. More of them come from countries with many Catholics and a high
+Standing. If the pope rules your country, you pick from three.
+
+**The conclave.** When a pope dies three candidates stand, and the cardinals vote
+once a week until one has two thirds. Back a candidate and most of your own
+cardinals follow you. For 100 Soft Power a month you can court the others. Most
+conclaves end within a month or two. Until then the Church condemns nobody.
+
+About one conclave in thirteen locks. Whoever holds Rome may then shut the doors
+and, later, take off the roof, which hurries the vote and costs Standing.
+Countries with cardinals may ask for somebody new, press their own candidate or
+smuggle in a message. From the fifth month Catholics grow restless, and by the
+sixth the cardinals settle on somebody neither side wanted.
+
+If your country loses Rome or stops being a theocracy, the pope stays pope but
+no longer rules you.
+
 ## Formable countries
 
 The mod adds thirty formable countries. Thirteen form the ordinary way, and are

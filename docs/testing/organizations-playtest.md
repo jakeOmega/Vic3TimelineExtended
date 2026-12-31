@@ -30,10 +30,17 @@ The third, with relations counted:
   `TE_ORGANIZATIONS joined country= date=`; a founding that comes to nothing writes `TE_ORGANIZATIONS not_founded country=
   purpose= basis= willing= influence= price=`, now only for want of two willing countries or of influence.
 
+Popes and conclaves, the Papal States from February 1836 to January 1837 (2026-12-31, the desktop): the page, four conclaves,
+the pope as ruler (`te_io_pope_rules` OK), a locked conclave and its compromise, a pope killed otherwise, a new cardinal and
+the loss of Rome all worked, with no script or page errors. Fixed since: an answer given after the election counted in the next
+conclave, "Take the roof off?" could come with the election, the page's age was the birth year's, a new cardinal wasn't counted
+until the next month, and three of four conclaves ended on the first ballot. Not tried: the doors, the roof, the message.
+
 ## Self-checks
 
 | Name | What it checks | If BROKEN |
 |---|---|---|
+| `te_io_pope_rules` | A week after a conclave the pope's country is ruled by him, a character script made (`te_io_po_make`). `create_character` might refuse `age`, or the seat go to another | In `te_io_po_born`, leave out `age`; if the seat is lost, create him with `ruler = yes` |
 | `te_io_joint_built` | Two days after a joint project is finished, the building stands in the host's land. `create_building` might honor a building's `possible`, which the organizations rule closes | In `te_io_jp_alone`, let a host with `te_io_jpc` through and set that before `te_io_jp_raise` |
 | `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play. Once a game for one with no part in the play (`undecided=0`), once for a neighbor that was still undecided in it (`undecided=1`) | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
 
@@ -141,6 +148,11 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 51. The host leaves after the work is finished: the rewards are gone within a month, it has the 10 infamy once and not each month, and both sides of it are back if it rejoins.
 54. Shared intelligence (2026-12-31), AI game past Intergovernmental Organizations: some are founded, `network_found` lines come, and `spy_expelled` is rare. A pool that founds and
     closes over and over means the stance swings with the bonus.
+55. Popes (2026-12-31), a new 1836 game run by the AI for 40 years: `debug.log` has a `pope_dead`, `conclave_open` and `pope_elected` every 5 to 20 years. `conclave_locked` in more
+    than about one in eight means the 15 of `te_io_po_pull` is too low; `ballots=1` in more than about one in four, that a cardinal's temper (`te_io_ca_liking`) weighs too much.
+56. The pope's age on the Church's page is his age as a ruler, also after an election, and `error.log` stays the same size with the page open (`var:te_io_po_ch.age`, new since the game below).
+58. A Papal States that gives up Theocracy, or has a revolution won against it: its ruler isn't replaced by the pope again, and the old pope isn't left immortal once he has died on the page.
+59. The organizations rule switched off mid-conclave: no `te_io_cardinal` container and no `te_io_pe_*` variable is left within a month.
 60. Sanctions with a cause (2026-12-31), an AI game past International Trade: `debug.log` has `TE_SANCTIONS land_taken` with `cause=1` after a conquest from a recognized country
     (never 1: the play can't be read as the goal is enforced; fall back to `on_diplo_play_war_start`), and later some `laid`. Few `lost` lines.
 61. The influence: a country with sanctions shows an embargo at 100 or more and Sanctions with a Cause giving back three quarters of it, no more, also after its rank changed.
