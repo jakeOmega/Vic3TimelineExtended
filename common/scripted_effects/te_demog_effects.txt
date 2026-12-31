@@ -43,6 +43,8 @@
 #   te_dg_gini          the state's shown Gini, 0.3-1 (te_demog_state_gini)
 #   te_dg_lv_priv       building levels held privately (capital buildings)
 #   te_dg_lv_self       building levels held by their own workers (cooperatives)
+#                       and Urban Centers, which the engine always has own themselves
+#                       (te_dg_lv_urb, from te_jmap_walk_store: the Ownership map leaves them out)
 #   te_dg_lv_ctry       building levels held by the state
 #   te_dg_lv_own        levels of the ownership buildings (manor houses, financial
 #                       districts, company headquarters), Wealth Concentration's input

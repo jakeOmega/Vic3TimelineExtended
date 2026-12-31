@@ -65,7 +65,14 @@ What is in it:
 - **AI limits:** the AI founds no unions such as Bharat or a Balkan Federation before 2046, and no regional ones such as the Atlantic
   Union before 2036 (`te_start_date_triggers.txt`). `common/country_formation/` does the same for Scandinavia, Yugoslavia and
   Turkestan. The AI founds no power blocs before 2036 either, and `common/defines/` keeps members from leaving one over trifles.
-  Players may form them at any time.
+  Players may found a bloc or a unified market at any time.
+- **Unions for everyone, players included:** nobody is a candidate to unite a region before 2036, since a candidate's supporters are annexed
+  with the union. On January 1, 2026 NATO's treaties let a player's United States found the Atlantic Union and take in eight allies.
+  Regional unions also ask that every major power and independent minor power of the region be the founder's subject, or have been ten
+  years in its bloc or in a trade or consultation organization with Shared Authority at 50 Each; a defense treaty doesn't count
+  (`common/scripted_triggers/00_a_te_modern_start_union_triggers.txt`). India, Indonesia, China, the Balkans, Scandinavia and
+  Yugoslavia wait for the year alone, and only for supporters: whoever holds enough of the land may form the country at once.
+  The year is a choice, the one of the AI's other limits. The main mod's own conditions stay as they are for its other starts.
 - **Country selection screen:** `gui/multiplayer_lobby_types.gui` is vanilla's file without the Unique Journal Entries it lists under
   a country's description, which are the 1800s' (Russia's Emperor and Autocrat, for one). After a game patch, copy vanilla's
   new file to `test_fixtures/vanilla_gui/` and take the section out again.
