@@ -1,5 +1,7 @@
 # Satellites
 
+Part of the [mod systems reference](../mod_systems.md), which indexes every system.
+
 A Satellite Network for each country with a Space Program, and the campaign that destroys one. Built 2026-12-31 from the
 owner's comments on the design of the same day (https://claude.ai/artifact/2ms6Y1htvtTPJQrpGZWjGe): the one-click strike it
 replaces was underwhelming, technology made no difference to it, and it cost every target the same. **Not yet seen in game;
