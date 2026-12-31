@@ -15,14 +15,18 @@
 #      an outside great power with more prestige than its own
 #      (te_union_ai_outranked), so the world's first power doesn't merge with
 #      its neighbors. Players aren't held to that, nor to the AI's part of 2.
-#   2. Bloc / alliance saturation: every regional constituent is already in
-#      ROOT's power bloc, alliance, defensive pact, or customs union. Rivals
-#      don't unify; aligned partners do.
-#      The AI asks more here too: a cohesive power bloc that it and every
-#      constituent have been in for ten years (te_union_ai_long_partners). An
-#      alliance founded against a rival meets 1 to 3 the day it is signed: in a
-#      1946 start the United States, France and four others became one Atlantic
+#   2. Long partnership: every regional constituent is ROOT's subject, has been
+#      ten years in its power bloc, or sits with it in a close organization ten
+#      years old (te_union_long_partner). A treaty isn't enough. Forming a union
+#      annexes every supporter, and a defensive pact meets the test the day it
+#      is signed: the owner's United States of 2026 could found the Atlantic
+#      Union at once and annex eight allies (2026-12-31).
+#      The AI asks more here too: the whole region in one such organization, or
+#      in one bloc of at least 75% cohesion (te_union_ai_long_partners). In a
+#      1946 start its United States, France and four others became one Atlantic
 #      Union five months after founding NATO (2026-12-24).
+#      The unification plays ask for 2 as well, of players and the AI: or
+#      a play could unite the region around it (as with une_formation_world_order).
 #   3. No rivalry or war between ROOT and any regional constituent.
 #
 # A constituent (te_is_union_constituent) is a major power, or an independent
@@ -301,11 +305,43 @@ te_union_ai_long_partners = {
 	}
 }
 
+# Scope: country, a constituent. ROOT would lead the union. The engine keeps the
+# day each member joined its bloc, so these years count in older saves too.
+te_union_long_partner = {
+	OR = {
+		is_subject_of = ROOT
+		AND = {
+			is_in_power_bloc = yes
+			is_in_same_power_bloc = ROOT
+			tenure_in_current_power_bloc_years >= 10
+			ROOT = { tenure_in_current_power_bloc_years >= 10 }
+		}
+		te_io_unites_long_with = { TARGET = ROOT }
+	}
+}
+
+# Players and the AI. Written as a positive count so that the tooltip names the
+# constituents (see the UNE gates above); with none, there is nothing to ask.
 te_union_bloc_aligned = {
-	NOT = {
+	trigger_if = {
+		limit = {
+			any_country = {
+				te_is_union_constituent = { REGION = $REGION$ }
+				NOT = { this = ROOT }
+			}
+		}
 		any_country = {
-			te_is_union_constituent = { REGION = $REGION$ }
-			NOT = { is_aligned_with_root = yes }
+			filter = {
+				te_is_union_constituent = { REGION = $REGION$ }
+				NOT = { this = ROOT }
+			}
+			custom_tooltip = {
+				text = te_union_long_partner_tt
+				te_union_long_partner = yes
+			}
+			count = all
+			list_scopes = yes
+			show_trigger_per_scope = yes
 		}
 	}
 }
