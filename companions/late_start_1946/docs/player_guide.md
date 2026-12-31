@@ -238,7 +238,7 @@ Several of the main mod's systems open with a history behind them.
 | System | At the start |
 |---|---|
 | United Nations | Founded in the first months, with its real founding members, five permanent seats and the International Court of Justice |
-| Nuclear Weapons | The United States has two warheads, and nuclear weapons were last used in war in 1945. The Soviet Union funds its program at a pace that brings a bomb about the end of 1949, and Britain about 1953 |
+| Nuclear Weapons | The United States has two warheads and three levels of Plutonium Works, works on the hydrogen bomb, and nuclear weapons were last used in war in 1945. The Soviet Union and Britain have none: at the pace the AI keeps, their first bombs come about 1949 and 1952 |
 | Colonial Empire | Colonial Stability is 50 for the United States, 45 for Britain, 40 for France and 30 for the Netherlands |
 | Covert warfare | Agent networks are in place. The strongest are Soviet ones in Britain and Chinese Communist ones in China |
 | Space race | The United States, the Soviet Union and Britain have a head start on guided rockets |
@@ -786,8 +786,8 @@ are few and your towns still damaged.
 | May 1955 | The Treaty in Warsaw | How to answer West Germany's sovereignty |
 | November 1956 | A Letter to London | Whether to threaten Britain with rockets over Egypt |
 
-First Lightning follows your nuclear program, not the calendar, so more funding brings it sooner. With the funding
-you start with it comes about the end of 1949.
+First Lightning follows your nuclear program, not the calendar. Fund the design, and order a Plutonium Works as soon as
+you can: the bomb needs both. With the funding you start with and an early Works it comes about the middle of 1949.
 
 The party picks who leads your interest groups until 1966, except the Devout and the Landowners:
 most are Vanguardists, who want single-party rule, and about one in seven is a Communist, who would

@@ -1,0 +1,117 @@
+﻿# Plutonium and the hydrogen bomb (nuclear_plutonium_values.txt). Country scope.
+
+# The year its hydrogen bomb was ready, or 0 where that is unknown.
+nd_has_hydrogen_bomb = {
+	has_variable = nd_hydrogen_fielded
+}
+
+# May this country order a Plutonium Works? One line per requirement.
+nd_pu_may_build_works = {
+	custom_tooltip = {
+		text = nuclear_program_tt_has_programme
+		nuclear_program_has_programme = yes
+	}
+	custom_tooltip = {
+		text = nd_pu_tt_design_third
+		nd_pu_design_far_enough = yes
+	}
+}
+
+nd_pu_design_far_enough = {
+	OR = {
+		var:nuclear_weapons_program_first_nuke_done ?= 1
+		nd_display_proj_progress_1 >= nd_pu_design_third
+	}
+}
+
+# The Works stand idle whatever the store holds: a freeze, a disarmament, a
+# dismantling, or no program and no arsenal to keep. A ceiling doesn't stop
+# them, so the store fills and they run on for upkeep.
+nd_pu_stopped = {
+	OR = {
+		NOT = { has_game_rule = nuclear_weapons_enabled }
+		nuclear_program_is_frozen = yes
+		modifier:country_nuclear_disarmament_bool = yes
+		nd_taboo_is_dismantling = yes
+		# No arsenal to keep, and no program or one held at a ceiling.
+		AND = {
+			nd_is_armed = no
+			OR = {
+				nuclear_program_has_programme = no
+				modifier:country_nuclear_program_pause_bool = yes
+			}
+		}
+	}
+}
+
+# The funding buys nothing: no project after the first bomb, or its design done
+# and the plutonium still to come. The steps stay as they are and cost nothing.
+nuclear_program_funding_idle = {
+	OR = {
+		AND = {
+			nd_focus_is_warheads = yes
+			var:nuclear_weapons_program_first_nuke_done ?= 1
+		}
+		AND = {
+			nd_focus_is_warheads = yes
+			has_variable = nuclear_weapon_program_progress
+			var:nuclear_weapon_program_progress >= nuclear_weapon_program_goal_value
+		}
+	}
+}
+
+# An arms race (nuclear_ai_arms_race_wish): two armed great powers, the other our
+# main rival (nd_refresh_main_rival), as far as the world knows.
+nd_in_arms_race = {
+	nd_is_armed = yes
+	country_rank >= rank_value:great_power
+	has_variable = nd_main_rival
+	var:nd_main_rival ?= {
+		country_rank >= rank_value:great_power
+		nd_believed_armed = yes
+	}
+}
+
+# At an arsenal ceiling, ours, a treaty's or the UN ban's: no warhead is made.
+nd_at_arsenal_ceiling = {
+	nd_taboo_has_ceiling = yes
+	nd_stockpile >= nd_taboo_effective_ceiling_value
+}
+
+# Nothing but plutonium stands between us and the next warhead.
+nd_pu_builds_warheads = {
+	var:nuclear_weapons_program_first_nuke_done ?= 1
+	nuclear_program_has_programme = yes
+	nd_pu_stopped = no
+	nd_at_arsenal_ceiling = no
+	nuclear_program_ai_at_stockpile_cap = no
+}
+
+# State scope: may a Works stand here? The rules an Air Base's site has.
+nd_pu_site = {
+	te_aw_base_site = yes
+}
+
+# State scope: half staffed and short of nothing, for the self-check.
+nd_pu_works_staffed = {
+	b:building_te_plutonium_works ?= {
+		level >= 1
+		occupancy >= 0.5
+		building_has_goods_shortage = no
+	}
+}
+
+# Does an AI country order one more level now?
+nd_pu_ai_orders_works = {
+	nd_pu_may_build_works = yes
+	nd_pu_stopped = no
+	nd_pu_levels < nd_pu_ai_levels_wanted
+	nuclear_ai_stockpile_cap >= 1
+	in_default = no
+	te_aw_ai_is_broke = no
+	OR = {
+		nd_pu_levels < 1
+		nd_pu_bill_share_next <= nuclear_ai_race_gdp_share
+	}
+	any_scope_state = { nd_pu_site = yes }
+}

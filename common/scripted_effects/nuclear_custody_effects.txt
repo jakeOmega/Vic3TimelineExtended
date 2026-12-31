@@ -31,7 +31,8 @@
 # through the owner's nd_arsenal_record) holds:
 #   nd_ar_owner           the country
 #   nd_ar_count           its warheads at the last refresh
-#   nd_ar_progress        its progress toward the next warhead
+#   nd_ar_progress        its progress on the bar: the first bomb's design or a project
+#   nd_ar_plutonium       its plutonium store (nuclear_plutonium_effects.txt)
 #   nd_ar_capital_region  its capital's state region — where a successor is found
 #   nd_ar_at_war          1 if it was at war (a settlement doubles the loss)
 #   nd_ar_doctrine / _authority / _safeguards / _hardening   its posture
@@ -94,6 +95,7 @@ nd_ledger_create = {
 			set_variable = { name = nd_ar_owner value = scope:nd_ledger_owner }
 			set_variable = { name = nd_ar_count value = 0 }
 			set_variable = { name = nd_ar_progress value = 0 }
+			set_variable = { name = nd_ar_plutonium value = 0 }
 			set_variable = { name = nd_ar_loose value = 0 }
 			set_variable = { name = nd_ar_at_war value = 0 }
 		}
@@ -124,6 +126,7 @@ nd_ledger_refresh = {
 			limit = { scope:nd_ledger_owner = { has_variable = nuclear_weapon_program_progress } }
 			set_variable = { name = nd_ar_progress value = scope:nd_ledger_owner.var:nuclear_weapon_program_progress }
 		}
+		set_variable = { name = nd_ar_plutonium value = scope:nd_ledger_owner.nd_pu_store }
 		if = {
 			limit = { exists = scope:nd_ledger_owner.capital }
 			set_variable = { name = nd_ar_capital_region value = scope:nd_ledger_owner.capital.state_region }
@@ -299,6 +302,18 @@ nd_custody_settle_record = {
 				set_variable = { name = nuclear_weapon_stockpile value = 0 }
 			}
 			change_variable = { name = nuclear_weapon_stockpile add = scope:nd_settle_record.var:nd_ar_moving }
+			# Its plutonium goes with the warheads; the Works go with the land.
+			if = {
+				limit = { scope:nd_settle_record = {
+						has_variable = nd_ar_plutonium
+						var:nd_ar_plutonium > 0
+					} }
+				if = {
+					limit = { NOT = { has_variable = nd_plutonium } }
+					set_variable = { name = nd_plutonium value = 0 }
+				}
+				change_variable = { name = nd_plutonium add = scope:nd_settle_record.var:nd_ar_plutonium }
+			}
 			# The lost warheads, and every warhead this arsenal had already
 			# lost, stay counted against the arsenal's line: the successor's.
 			var:nd_arsenal_record ?= {
