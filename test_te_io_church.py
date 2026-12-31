@@ -12,7 +12,7 @@ CH_SGUIS = code("common/scripted_guis/te_io_church_sguis.txt")
 MOVEMENTS = code("common/script_values/zz_te_io_church_movements.txt")
 EVENTS = code("events/te_io_events.txt")
 PARTS = ("grace", "gall", "pact", "gift")
-RULES = {1: 6, 2: 3, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 2, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3}
+RULES = {1: 6, 2: 4, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 4, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 3}
 
 
 def flat(text):
