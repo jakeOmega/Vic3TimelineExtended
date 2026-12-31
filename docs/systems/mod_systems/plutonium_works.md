@@ -44,4 +44,9 @@ Focus 4, no technology, twice a normal project's work. `nd_hydrogen_fielded` (th
 
 By the sums, not a game: from 1946 the Soviet Union's first bomb comes about July 1949 and Britain's July 1952; hydrogen bombs about July 1953 (United States), October 1954 and September 1957. Three American levels cost 0.11% of its GDP a year, one British 0.12%, in the 1946 start: the real programs' order of magnitude.
 
+Open points:
+
+- **Events move a first bomb by up to about a year either way.** The sums leave them out. In a 1946 game without the Works the Soviet bomb came in June 1950, not about September 1949: three program events (`nuclear_weapon_events.19`, `.20`, and probably other countries' answers to `.18`) took about 22 points of design, while Britain gained about 13 at once.
+- **China doesn't grow in the 2026 start.** Its AI wants 11 to 17 warheads and has 21, while the real China adds about 0.7 a year at the mod's scale. That needs a general reason in `nuclear_ai_peacetime_stockpile`, such as catching up with a much larger rival.
+
 Tests: `test_plutonium_works.py`. Self-check: `plutonium_output` ([nuclear-playtest.md](../../testing/nuclear-playtest.md)).
