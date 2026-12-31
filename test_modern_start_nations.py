@@ -249,7 +249,10 @@ class ModernStartNations(unittest.TestCase):
         leader = block(main, "te_is_major_union_power")
         added = "\t# Added: everyone waits\n\tte_modern_start_neighbors_may_unite = yes\n"
         self.assertEqual(leader, block(copy, "te_is_major_union_power").replace(added, ""))
-        self.assertIn(added, copy)
+        aligned = block(copy, "te_union_bloc_aligned")
+        self.assertTrue(aligned.startswith("te_union_bloc_aligned = {\n" + added))
+        self.assertEqual(block(main, "te_union_bloc_aligned"), aligned.replace(added, "", 1))
+        self.assertIn(added, block(copy, "te_is_major_union_power"))
         # The others ask who is outside the region, which mustn't change with the wait
         asked = "".join(f"\t\t{line}\n" for line in leader.split("\n")[1:-1])
         for trigger in ("te_union_external_pressure", "te_union_ai_outranked"):
@@ -259,11 +262,6 @@ class ModernStartNations(unittest.TestCase):
 
     def test_no_union_takes_in_its_neighbors_at_once(self):
         """The owner's United States could found the Atlantic Union in January 2026 and annex eight allies (2026-12-31)."""
-        triggers = (MOD / "common/scripted_triggers/00_a_te_modern_start_union_triggers.txt").read_text(encoding="utf-8-sig")
-        aligned = re.search(r"^te_union_bloc_aligned = \{\n.*?^\}", triggers, re.M | re.S)[0]
-        self.assertTrue(aligned.split("\n")[1].endswith("te_modern_start_neighbors_may_unite = yes"))
-        for treaty in ("alliance", "defensive_pact", "customs_union", "is_aligned_with_root"):
-            self.assertNotIn(treaty, re.sub(r"#.*", "", triggers))
         main = (REPO / "common/country_formation/te_formable_countries.txt").read_text(encoding="utf-8-sig")
         ours = "".join(path.read_text(encoding="utf-8-sig") for path in (MOD / "common/country_formation").glob("*.txt"))
         added = "\t\t# Added: nobody joins in the first years\n\t\tte_modern_start_neighbors_may_unite = yes\n"

@@ -134,8 +134,8 @@ You may do any of these when the main mod's own conditions are met.
 ### Uniting a region
 
 One limit binds you too. Before 2036 nobody can be a candidate to unite a region, so no neighbor joins a union of its own accord. A regional
-union, such as the Atlantic or the Latin Union, then needs closer ties than the main mod asks for: every major power of the region, and
-every independent minor power, must be one of these.
+union, such as the Atlantic or the Latin Union, then needs the main mod's close ties too: every major power of the region, and every
+independent minor power, must be one of these.
 
 - Your subject.
 - A member of your power bloc, where you have both been for ten years.
