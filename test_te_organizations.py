@@ -21,9 +21,9 @@ def codes(folder, *names):
     return "\n".join(code(f"common/{folder}/te_io_{name}.txt") for name in names)
 
 
-VALUES = codes("script_values", "values", "rules_values")
-EFFECTS = codes("scripted_effects", "effects", "chair_effects", "dues_effects", "sets_effects")
-TRIGGERS = codes("scripted_triggers", "triggers", "rules_triggers")
+VALUES = codes("script_values", "values", "rules_values", "loyalty_values")
+EFFECTS = codes("scripted_effects", "effects", "chair_effects", "dues_effects", "sets_effects", "loyalty_effects")
+TRIGGERS = codes("scripted_triggers", "triggers", "rules_triggers", "loyalty_triggers")
 SGUIS = codes("scripted_guis", "sguis", "sets_sguis")
 CUSTOM = code("common/customizable_localization/te_io_custom_loc.txt")
 MODIFIERS = code("common/static_modifiers/te_io_modifiers.txt")
@@ -783,6 +783,37 @@ class ReasonsTest(unittest.TestCase):
         self.assertEqual(door.replace("te_io_u_1", "te_io_mv"), block(VALUES, "te_io_door_new"))
 
 
+class LoyaltyTest(unittest.TestCase):
+    """Years in a seat and a danger shared (docs/systems/mod_systems/organizations.md, "Loyalty")."""
+
+    def test_every_way_in_writes_the_year_down(self):
+        for name in ("te_io_join", "te_io_bring"):
+            body = block(EFFECTS, name)
+            self.assertLess(body.index("add_to_variable_list = { name = te_io_m "), body.index("te_io_seat_since = {"), name)
+        self.assertIn("te_io_seats_open = yes", block(EFFECTS, "te_io_activate"))
+        self.assertIn("te_io_seats_check = yes", block(EFFECTS, "te_io_prune"))
+
+    def test_the_seats_go_with_the_organization(self):
+        for name in ("te_io_dissolve", "te_io_teardown"):
+            body = block(EFFECTS, name)
+            self.assertLess(body.index("te_io_list_empty = { L = te_io_se }"), body.rindex("destroy_container = yes"), name)
+
+    def test_a_revolution_keeps_the_years(self):
+        body = block(EFFECTS, "te_io_repair_after_civil_war")
+        self.assertLess(body.index("te_io_join = yes"), body.index("te_io_seat_heir = yes"))
+
+    def test_the_danger_is_measured_in_an_event_of_its_own(self):
+        """te_shared_threat_measure fills a temporary list, which lasts for the whole effect."""
+        self.assertEqual(EFFECTS.count("te_shared_threat_measure = yes"), 1)
+        self.assertEqual(EFFECTS.count("te_io_danger_measure = "), 1)
+        self.assertIn("trigger_event = { id = te_io_events.13 }", block(EFFECTS, "te_io_org_month"))
+
+    def test_a_player_is_told_what_staying_out_takes(self):
+        for name in ("much", "bound", "vote"):
+            self.assertIn("Five of our years", LOC[f"te_io_refuse_{name}_tt"])
+        self.assertRegex(VALUES, r"te_io_years_lost = 5\b")
+
+
 class CountryListTest(unittest.TestCase):
     """A country's panel lists the organizations it sits in (the owner, 2026-12-28)."""
 
@@ -1419,7 +1450,9 @@ class DuesTest(unittest.TestCase):
         """What it thinks of the rule in force and of the one a motion would set differ only in which they read."""
         for name, rule in (("te_io_chair_view", "te_io_u_8"), ("te_io_veto_view", "te_io_u_2")):
             self.assertEqual(block(VALUES, name).replace(f"var:{rule}", "var:te_io_mv"), block(VALUES, name + "_new"), name)
-        self.assertEqual(block(VALUES, "te_io_dues_view").replace("var:te_io_u_15", "te_io_dues_next").replace("var:te_io_u_16", "te_io_use_next"),
+        # The rule in force may be missing in an old save; the motion's figure never is.
+        in_force = block(VALUES, "te_io_dues_view").replace("?= { this >= 2 }", ">= 2").replace("?=", "=")
+        self.assertEqual(in_force.replace("var:te_io_u_15", "te_io_dues_next").replace("var:te_io_u_16", "te_io_use_next"),
                          block(VALUES, "te_io_dues_view_new"))
 
 

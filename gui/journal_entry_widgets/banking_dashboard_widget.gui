@@ -3640,7 +3640,7 @@ types banking_dashboard_widget_types
 							}
 
 							### [P5b] The bloc's common currency (§15A.3): one state row and the
-							### four actions, each its own scripted GUI.
+							### six actions, each its own scripted GUI.
 							banking_dash_condition_row = {
 								visible = "[GetScriptedGui('banking_mon_shows_union').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 								tooltip = "banking_dash_mon_union_tt"
@@ -3720,6 +3720,20 @@ types banking_dashboard_widget_types
 									}
 									blockoverride "group_datamodel" {
 										datamodel = "[Country.MakeScope.GetList('te_mon_bs_union_dormant')]"
+									}
+									blockoverride "flag_tooltip" {
+										tooltip = "banking_dash_mon_union_flag_tt"
+									}
+								}
+
+								banking_dash_flag_group = {
+									visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_mon_bs_union_optout') ) )]"
+									blockoverride "group_label" {
+										tooltip = "banking_dash_mon_union_grp_optout_tt"
+										text = "banking_dash_mon_union_grp_optout"
+									}
+									blockoverride "group_datamodel" {
+										datamodel = "[Country.MakeScope.GetList('te_mon_bs_union_optout')]"
 									}
 									blockoverride "flag_tooltip" {
 										tooltip = "banking_dash_mon_union_flag_tt"
@@ -3835,6 +3849,38 @@ types banking_dashboard_widget_types
 											tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
 											size = { 240 28 }
 											text = "banking_dash_mon_btn_union_leave"
+										}
+									}
+
+									widget = {
+										size = { 460 28 }
+										visible = "[GetScriptedGui('banking_mon_union_ask_opt_out').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+										banking_dash_mon_button = {
+											parentanchor = hcenter
+											datacontext = "[GetScriptedGui('banking_mon_union_ask_opt_out')]"
+											visible = "[GetScriptedGui('banking_mon_union_ask_opt_out').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+											enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+											onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+											tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+											size = { 240 28 }
+											text = "banking_dash_mon_btn_union_ask_opt_out"
+										}
+									}
+
+									widget = {
+										size = { 460 28 }
+										visible = "[GetScriptedGui('banking_mon_union_drop_opt_out').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+										banking_dash_mon_button = {
+											parentanchor = hcenter
+											datacontext = "[GetScriptedGui('banking_mon_union_drop_opt_out')]"
+											visible = "[GetScriptedGui('banking_mon_union_drop_opt_out').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+											enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+											onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+											tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+											size = { 240 28 }
+											text = "banking_dash_mon_btn_union_drop_opt_out"
 										}
 									}
 

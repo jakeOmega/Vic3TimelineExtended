@@ -28,6 +28,7 @@
 #   te_io_mt   the motion before it: 0 none, 1 admit, 2 and 3 no more (the charter), 4
 #              expel, 5 act against a country, 6 change a rule, 7 embargo a country, 8 lift that
 #              embargo, 9 adopt a country's standard
+#   te_io_jc   it was laid for a cause (te_sx_any_cause), and ends with it
 #   te_io_jt, te_io_je, te_io_jm   the country under its embargo, the list of the members whose
 #              pact is the organization's and not their own, and for how many months
 #   te_io_sd_1 to te_io_sd_5, te_io_so_1 to te_io_so_5   the standards it has adopted: 1 railway
@@ -80,7 +81,8 @@
 #   te_io_u_16 what they pay for: 1 poorer members [1], 2 members under attack [2 if it is for
 #              defense], 3 a stronger organization
 # The chair, the veto, dues and the ready-made sets of rules have files of their own, which list
-# their variables: te_io_chair_effects.txt, te_io_dues_effects.txt and te_io_sets_effects.txt.
+# their variables: te_io_chair_effects.txt, te_io_dues_effects.txt and te_io_sets_effects.txt. So have the members'
+# years and the danger they share: te_io_loyalty_effects.txt.
 #   te_io_tq   list: members whose embargo on another has been answered under rule 14
 #   te_io_w, te_io_wn    while a draft: the countries willing to join; te_io_wx, those of them the
 #              player leaves out
@@ -244,6 +246,10 @@ te_io_org_month = {
 	te_io_dues_month = yes
 	te_io_chair_month = yes
 	if = {
+		limit = { te_io_does = { K = 1 } }
+		var:te_io_ld ?= { trigger_event = { id = te_io_events.13 } }
+	}
+	if = {
 		limit = { var:te_io_mt > 0 }
 		te_io_motion_month = yes
 	}
@@ -330,6 +336,7 @@ te_io_prune = {
 			}
 		}
 		clear_variable_list = te_io_mm
+		te_io_seats_check = yes
 		# A founder that is no more leaves its place to the first of the members, and
 		# nobody else was once in that one's empire.
 		if = {
@@ -380,6 +387,7 @@ te_io_bring = {
 			scope:te_io_o = {
 				add_to_variable_list = { name = te_io_m target = scope:te_io_bn }
 			}
+			te_io_seat_since = { WHO = scope:te_io_bn YEAR = year }
 			if = {
 				limit = { NOT = { has_variable = te_io_v_seat } }
 				set_variable = { name = te_io_v_seat value = 0 }
@@ -1289,6 +1297,7 @@ te_io_activate = {
 			}
 		}
 		te_io_count = yes
+		te_io_seats_open = yes
 		te_io_chair_settle = yes
 		var:te_io_f = {
 			save_scope_as = te_io_fo
@@ -1331,6 +1340,7 @@ te_io_join = {
 		scope:te_io_o = {
 			add_to_variable_list = { name = te_io_m target = scope:te_io_c }
 		}
+		te_io_seat_since = { WHO = scope:te_io_c YEAR = year }
 		scope:te_io_c = { te_io_seat_mark = yes }
 	}
 }
@@ -1461,6 +1471,7 @@ te_io_dissolve = {
 			}
 		}
 		te_io_list_empty = { L = te_io_hl }
+		te_io_list_empty = { L = te_io_se }
 		destroy_container = yes
 	}
 }
@@ -2528,6 +2539,14 @@ te_io_joint_start = {
 	te_io_joint_end = yes
 	set_variable = { name = te_io_jt value = scope:te_io_c }
 	set_variable = { name = te_io_jm value = 0 }
+	# One with a cause ends when the cause does (te_io_joint_month).
+	te_pa_drop = { VAR = te_io_jc }
+	if = {
+		limit = {
+			scope:te_io_c = { te_sx_any_cause = yes }
+		}
+		set_variable = { name = te_io_jc value = 1 }
+	}
 	if = {
 		limit = { has_variable_list = te_io_vy }
 		every_in_list = {
@@ -2545,6 +2564,7 @@ te_io_joint_start = {
 				scope:te_io_o = {
 					add_to_variable_list = { name = te_io_je target = scope:te_io_jx }
 				}
+				te_sx_embargo_laid = { ON = scope:te_io_c }
 			}
 		}
 	}
@@ -2600,11 +2620,16 @@ te_io_joint_end = {
 	}
 	remove_variable = te_io_jt
 	remove_variable = te_io_jm
+	te_pa_drop = { VAR = te_io_jc }
 }
-# The country's pact with scope:te_io_jw is lifted, and its seat costs the full price again.
+# The country's pact with scope:te_io_jw is lifted, unless its own Sanctions Act keeps it, and its
+# seat costs the full price again.
 te_io_joint_unlay = {
 	if = {
-		limit = { has_diplomatic_pact = { who = scope:te_io_jw type = embargo is_initiator = yes } }
+		limit = {
+			has_diplomatic_pact = { who = scope:te_io_jw type = embargo is_initiator = yes }
+			NOT = { te_sx_act_holds = { ON = scope:te_io_jw } }
+		}
 		remove_diplomatic_pact = { country = scope:te_io_jw type = embargo }
 	}
 	trigger_event = { id = te_io_events.4 days = 1 }
@@ -2630,6 +2655,16 @@ te_io_joint_leave = {
 # or the target gone, it is over. The list is filled anew, since a dead entry can't be named.
 # Scope: organization, saved as te_io_o.
 te_io_joint_month = {
+	# Its cause is gone, and it with it. One laid without a cause that gets one later goes on by votes.
+	if = {
+		limit = {
+			has_variable = te_io_jc
+			var:te_io_jt ?= { te_sx_any_cause = no }
+		}
+		debug_log = "TE_ORGANIZATIONS embargo_over date=[TimeKeeper.GetCurrentDate.GetString]"
+		te_io_tell_members = { MSG = te_io_msg_cause_gone }
+		te_io_joint_end = yes
+	}
 	if = {
 		limit = { has_variable = te_io_jt }
 		if = {
@@ -2945,6 +2980,36 @@ te_io_ai_move = {
 					}
 				}
 			}
+			# The same on a country that has given one of them cause (te_sx_ai_cares).
+			8 = {
+				trigger = {
+					te_io_joint_kind = yes
+					NOT = { has_variable = te_io_jt }
+					has_global_variable_list = te_sx_wanted
+				}
+				scope:te_io_mover = { save_scope_as = te_sx_s }
+				if = {
+					limit = {
+						scope:te_io_mover = { influence >= te_io_joint_cover }
+					}
+					random_in_global_list = {
+						variable = te_sx_wanted
+						limit = {
+							is_country_alive = yes
+							te_io_outsider = yes
+							is_subject = no
+							save_temporary_scope_as = te_sx_t
+							scope:te_io_mover = {
+								te_sx_ai_cares = yes
+								NOT = { has_diplomatic_pact = { who = scope:te_sx_t type = embargo } }
+							}
+						}
+						save_scope_as = te_io_c
+						save_scope_as = te_io_subj
+						te_io_motion = { M = 7 }
+					}
+				}
+			}
 		}
 	}
 }
@@ -3175,7 +3240,7 @@ te_io_census = {
 			limit = { has_variable_list = te_io_all }
 			every_in_list = {
 				variable = te_io_all
-				debug_log = "TE_ORGANIZATIONS census founder=[THIS.Var('te_io_f').GetCountry.GetNameNoFormatting] purpose=[THIS.Var('te_io_k').GetValue|0] basis=[THIS.Var('te_io_b').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] since=[THIS.Var('te_io_y0').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_ORGANIZATIONS census founder=[THIS.Var('te_io_f').GetCountry.GetNameNoFormatting] purpose=[THIS.Var('te_io_k').GetValue|0] basis=[THIS.Var('te_io_b').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] since=[THIS.Var('te_io_y0').GetValue|0] years=[THIS.ScriptValue('te_io_log_years')|0] danger=[THIS.ScriptValue('te_io_danger_now')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 	}
@@ -3377,6 +3442,7 @@ te_io_refuse = {
 		else_if = {
 			limit = { scope:te_io_o ?= { te_io_duty >= 2 } }
 			change_relations = { country = scope:te_io_target value = -25 }
+			te_io_seat_shaken = yes
 		}
 		if = {
 			limit = { scope:te_io_o ?= { te_io_duty >= 3 } }
@@ -3528,6 +3594,7 @@ te_io_repair_after_civil_war = {
 					limit = { is_target_in_variable_list = { name = te_io_m target = scope:te_cw_loser } }
 					remove_list_variable = { name = te_io_m target = scope:te_cw_loser }
 					te_io_join = yes
+					te_io_seat_heir = yes
 				}
 				te_io_standard_heir = { S = 1 }
 				te_io_standard_heir = { S = 2 }
@@ -3616,6 +3683,7 @@ te_io_teardown = {
 				te_io_fund_return = yes
 				te_io_joint_end = yes
 				te_io_list_empty = { L = te_io_hl }
+				te_io_list_empty = { L = te_io_se }
 				destroy_container = yes
 			}
 		}
@@ -4044,6 +4112,10 @@ te_io_why_names = {
 		}
 	}
 	if = {
+		limit = { has_variable = te_io_why_danger }
+		scope:te_io_o.var:te_io_tn ?= { te_io_why_name = { N = danger } }
+	}
+	if = {
 		limit = { has_variable = te_io_why_rival }
 		scope:te_io_o = {
 			every_in_list = {
@@ -4169,6 +4241,8 @@ te_io_row = {
 			else = {
 				te_io_why = { N = rel V = te_io_st_rel }
 				te_io_why = { N = fit V = te_io_st_fit }
+				te_io_why = { N = years V = te_io_why_years }
+				te_io_why = { N = danger V = te_io_why_danger }
 				te_io_why = { N = shared V = te_io_why_shared }
 				te_io_why = { N = rival V = te_io_why_rival }
 				te_io_why = { N = market V = te_io_why_market }
