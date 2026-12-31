@@ -259,7 +259,8 @@ te_late_start_no_caudillos = {
 	}
 }
 
-# No scope, two weeks in or later. Did the caudillos go, and are the monarchs of 1946 married (data/married.csv)?
+# No scope, two weeks in or later. Did the caudillos go, are the monarchs of 1946 married (data/married.csv), and do the old
+# democracies hold their tradition of free elections (extra_history.txt)?
 te_late_start_check_old_customs = {
 	if = {
 		limit = {
@@ -301,6 +302,16 @@ te_late_start_check_old_customs = {
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN late_start_married (George VI and Olav should count as married: on_created in history/characters doesn't keep the variable)"
 		}
+	}
+	if = {
+		limit = {
+			c:SWE ?= { active_law:lawgroup_distribution_of_power = { has_amendment = amendment_type:amendment_tradition_of_free_elections } }
+			c:USA ?= { modifier:country_forbid_electoral_fraud_bool = yes }
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_free_elections"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_free_elections (Sweden and the United States should hold the Tradition of Free Elections: the amendment that extra_history.txt gives did not stay on their voting law)"
 	}
 }
 

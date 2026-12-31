@@ -81,6 +81,14 @@ the reforms: [Mongolia](https://en.wikipedia.org/wiki/Mongolian_Cyrillic_alphabe
 [Communist China](https://en.wikipedia.org/wiki/Latinxua_Sin_Wenz). Turkey's and Indonesia's, and the Soviet spelling reform of
 1918, are from general knowledge.
 
+**The Tradition of Free Elections** (the owner, December 31, 2026). In the first event game twelve governments, France's and
+Belgium's among them, were asked on January 2 which party the state's men should help. `extra_history.txt` gives 18 old
+democracies vanilla's amendment, which rules that question out. It also adds 10 legitimacy and makes autocracy, oligarchy and
+technocracy harder to enact. The test was a government that doesn't rig the vote, and has not for a generation, leaving out foreign
+occupation and Uruguay's break of 1933 to 1942. Left out, and able to earn it in play: Italy, Japan and Austria, free again for months; Chile,
+where votes were bought until the ballot of 1958; Costa Rica, whose disputed votes of 1944 and 1948 ended in a civil war; South
+Africa, where few but white people could vote. All of this is from general knowledge.
+
 **Communist parties in power.** In the owner's game of December 27, 2026, played by the AI, the Soviet Union took Cooperative
 Ownership in July 1949, began to enact Anarchy in October 1951 and had it by August 1953. The save showed three causes, and
 Tito's fall in October 1949 (game C), after his AI passed Labour Suffrage, had the first of them too:
