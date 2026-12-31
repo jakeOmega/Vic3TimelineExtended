@@ -320,7 +320,9 @@ te_modern_start_fronts_note = {
 
 # No scope, each month until 2028: neither side of the two opening wars is worn down into giving up. In the sixth test game
 # Ukraine gave up in September 2026 from a war support of 42. Below 75, where the game stops counting it toward giving up, the AI gets 20 back.
-# Vanilla's changes, up to 5 a week for a country overrun, can still outweigh that. Players get none
+# Vanilla's changes, up to 5 a week for a country overrun, can still outweigh that. Players get none. Since the main mod's Modern
+# Wars a country attacked at home gains 1.5 a week by itself, unless the attacker is over three times as strong. If the lines below never say
+# "helped", this can go. Each month they give battalions, strength in percent of the first pulse, the enemy's strength over ours, and the part of the country occupied
 te_modern_start_fronts_resolve = {
 	te_modern_start_front_resolve = { TAG = RUS ENEMY = UKR }
 	te_modern_start_front_resolve = { TAG = UKR ENEMY = RUS }
@@ -329,6 +331,15 @@ te_modern_start_fronts_resolve = {
 }
 
 te_modern_start_front_resolve = {
+	if = {
+		limit = {
+			exists = c:$ENEMY$
+			c:$TAG$ ?= { has_war_with = c:$ENEMY$ }
+		}
+		c:$TAG$ = {
+			debug_log = "TE_MODERN_START front $TAG$ [TimeKeeper.GetCurrentDate.GetString] | battalions=[THIS.ScriptValue('te_modern_start_front_battalions')|0] strength=[THIS.ScriptValue('te_modern_start_strength_now')|0]% enemy_over_ours=[THIS.ScriptValue('te_modern_start_front_odds')|1] occupied=[THIS.ScriptValue('te_modern_start_front_occupied')|0]%"
+		}
+	}
 	if = {
 		limit = {
 			exists = c:$ENEMY$
@@ -347,6 +358,7 @@ te_modern_start_front_resolve = {
 					target = c:$TAG$
 					value = 20
 				}
+				debug_log = "TE_MODERN_START front $TAG$ helped: war support under 75 [TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 	}

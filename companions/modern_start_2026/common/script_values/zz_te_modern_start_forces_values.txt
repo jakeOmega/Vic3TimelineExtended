@@ -118,6 +118,20 @@ te_modern_start_strength_now = {
 	}
 }
 
+# Country scope: what te_modern_start_front_resolve prints. The odds are the main mod's, 0 until its first monthly pulse
+te_modern_start_front_battalions = { value = army_size_including_raised_conscripts }
+te_modern_start_front_occupied = {
+	value = enemy_occupation
+	multiply = 100
+}
+te_modern_start_front_odds = {
+	value = 0
+	if = {
+		limit = { has_variable = te_mw_odds_against }
+		add = var:te_mw_odds_against
+	}
+}
+
 # No scope: the same for each of the four, 0 for a country that is gone
 te_modern_start_strength_rus = {
 	value = 0
