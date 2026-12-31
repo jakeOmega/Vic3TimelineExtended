@@ -87,9 +87,9 @@ class TeardownTests(unittest.TestCase):
         cleared = set(re.findall(r"remove_variable = (te_aw_\w+)", end))
         lists = _per_mission(re.findall(r"add_to_variable_list = \{ name = (te_aw_\w+)", EFFECTS))
         self.assertEqual(lists, set(re.findall(r"clear_variable_list = (te_aw_\w+)", end)))
-        # Kept past the last base it closed: it runs out by itself, and holds back the next order.
+        # The timed two run out by themselves, and hold back the next order; the _lv two are a state's, gone at once.
         on_states = STATE_VARS | {f"{var}_{k}" for var in MISSION_STATE_VARS for k in MISSIONS}
-        self.assertEqual(used - on_states - {"te_aw_closed", "te_aw_left_lv"}, cleared - OLD_VARS)
+        self.assertEqual(used - on_states - {"te_aw_closed", "te_aw_left_lv", "te_aw_new_lv", "te_aw_ai_built_lately"}, cleared - OLD_VARS)
 
     def test_a_state_drops_its_damage_with_the_rule(self):
         body = _block(EFFECTS, "te_aw_state_month")
@@ -153,8 +153,20 @@ class AirBaseTests(unittest.TestCase):
         # Outside te_aw_runs, which asks for a base or an enemy that bombs.
         self.assertLess(pulse.index("te_aw_ai_order_bases"), pulse.index("te_aw_runs"))
         order = _block(EFFECTS, "te_aw_ai_order_base")
-        self.assertIn("te_aw_may_build_base = yes", order)
-        self.assertIn("start_building_construction = building_air_base", order)
+        for gate in ("te_aw_ai_can_afford_base = yes", "te_aw_ai_cost_next <= te_aw_ai_budget",
+                     "te_aw_ai_bases_short >= 1"):
+            self.assertIn(gate, order)
+
+    def test_an_ai_base_skips_the_queue_and_is_paid_for(self):
+        """Half the countries that ordered one through the queue never got it (test game, 2026-12-31)."""
+        order = _block(EFFECTS, "te_aw_ai_order_base")
+        self.assertNotIn("start_building_construction", order)
+        self.assertIn("SPEC_LEVEL = var:te_aw_new_lv", order)
+        self.assertRegex(order, r"add_treasury = \{\s*value = te_aw_ai_level_build\s*multiply = -1")
+        self.assertIn("multiply = construction_cost_medium", _block(VALUES, "te_aw_ai_level_build"))
+        # One a month at most, every second month in peace.
+        self.assertEqual(_block(EFFECTS, "te_aw_ai_order_bases").count("te_aw_ai_order_base = yes"), 1)
+        self.assertIn("name = te_aw_ai_built_lately value = 1 days = 45", order)
 
     def test_a_broke_ai_country_closes_bases(self):
         """Gradually, and far past the debt at which it stops ordering (owner, 2026-12-29)."""

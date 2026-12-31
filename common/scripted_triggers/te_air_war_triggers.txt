@@ -176,7 +176,7 @@ te_aw_ai_needs_wings = {
 }
 
 # Scope: state. An AI country may order an Air Base here: the building's own rule, copied,
-# since start_building_construction may not ask it.
+# since create_building doesn't ask it.
 te_aw_base_site = {
 	is_incorporated = yes
 	owner = { save_temporary_scope_as = te_aw_base_owner }
