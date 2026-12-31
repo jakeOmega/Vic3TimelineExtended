@@ -1,0 +1,105 @@
+tag,act,sources,note
+ABU,tuition,wpr_free_college,Citizens only
+ALD,tuition,de_gayardon_free,
+ARA,tuition,de_gayardon_free;wpr_free_college,Citizens only
+ARG,tuition,de_gayardon_free;wp_free_education;wp_education_argentina,
+AUS,adults,eurostat_adults,16.1% of adults in training in the last four weeks
+AUS,places,youthwiki_austria,"A training guarantee to age 25, for those who find no apprenticeship. Until 18 everyone must be in education or training"
+AUS,tuition,wp_tuition;de_gayardon_free,Within the time a degree should take
+BEL,adults,eurostat_adults,18% of adults in training in the last four weeks
+BEN,tuition,de_gayardon_free,
+BGD,adults,wp_open_universities,A public open university
+BHT,adults,wp_open_universities,A public open university
+BRB,adults,wp_open_universities,A public open university
+BRB,tuition,barbados_2018,"The government pays for its citizens at the University of the West Indies, since 2018"
+BRU,tuition,wpr_free_college,Citizens only
+BRZ,adults,wp_open_university_brazil,The public universities teach together as Universidade Aberta do Brasil
+BRZ,tuition,wp_free_education;wpr_free_college,
+CAN,adults,wp_open_universities,A public open university
+CEY,adults,wp_open_universities,A public open university
+CEY,tuition,wp_free_education;wpr_free_college,Places are few
+CHI,adults,wp_open_universities,A public open university
+COS,adults,wp_uned_costa_rica,A public open university
+CUB,tuition,de_gayardon_free,
+CYP,adults,wp_open_universities,A public open university
+CYP,tuition,wp_tuition;wpr_free_college,The state pays for its own and other EU students' first degree
+CZE,tuition,wp_tuition;de_gayardon_free,Courses taught in Czech
+DEN,adults,eurostat_adults,31% of adults in training in the last four weeks
+DEN,tuition,wp_tuition;de_gayardon_free;wp_free_education,
+ECU,tuition,wp_education_ecuador,Free since the constitution of 2008
+EGY,tuition,wpr_free_college;wp_education_egypt,A yearly fee of up to about 100 dollars
+ERI,tuition,de_gayardon_free,
+EST,adults,eurostat_adults,23.8% of adults in training in the last four weeks
+EST,tuition,wp_tuition;eurydice_estonia,Full-time courses taught in Estonian
+FIN,adults,eurostat_adults,28.1% of adults in training in the last four weeks
+FIN,tuition,wp_tuition;de_gayardon_free,
+FRA,adults,eurostat_adults,15.5% of adults in training in the last four weeks
+GBR,adults,wp_open_universities,A public open university
+GER,adults,fernuni_hagen,"A state distance university, at Hagen"
+GER,places,ba_training_guarantee,Those who find no apprenticeship have been entitled to a place in state-funded training since August 2024
+GER,tuition,wp_tuition;de_gayardon_free;wpr_free_college,
+GRE,adults,wp_open_universities,A public open university
+GRE,tuition,wp_tuition;de_gayardon_free;wpr_free_college,First degrees
+GUA,tuition,de_gayardon_free,
+GUY,tuition,wp_free_education;guyana_2025,Free since January 2025
+ICL,adults,eurostat_adults,27.5% of adults in training in the last four weeks
+ICL,tuition,de_gayardon_free;wpr_free_college;eurydice_iceland,A registration fee only: the law bars tuition
+IDN,adults,wp_open_universities,A public open university
+IRQ,tuition,wenr_iraq,Day courses
+ISR,adults,wp_open_universities,A public open university
+JAP,adults,wp_open_university_japan,"The Open University of Japan, founded by law and paid for largely by the state, teaches by broadcast"
+KEN,adults,wp_open_universities,A public open university
+KUW,tuition,wpr_free_college;wp_education_kuwait,Citizens only
+LBE,tuition,wp_libya,As the other government in Libya
+LBY,tuition,wp_libya,
+LUX,adults,eurostat_adults,17.4% of adults in training in the last four weeks
+MAD,tuition,de_gayardon_free,A registration fee only
+MAL,tuition,de_gayardon_free,A registration fee only
+MEX,adults,wp_open_universities,A public open university
+MEX,tuition,de_gayardon_free,"Free by the constitution since 2019, though some universities still ask for a contribution"
+MLT,adults,eurostat_adults,19.6% of adults in training in the last four weeks
+MLT,tuition,wp_tuition;de_gayardon_free;wp_education_malta,
+MON,tuition,wp_tuition,
+MOR,tuition,de_gayardon_free,
+MUS,adults,wp_open_universities,A public open university
+MUS,tuition,wp_free_education,First degrees
+NEP,adults,wp_open_universities,A public open university
+NER,tuition,de_gayardon_free,A registration fee only
+NET,adults,wp_open_universities;eurostat_adults,"A public open university, and 25.9% of adults in training in the last four weeks"
+NIG,adults,wp_open_universities,A public open university
+NKO,tuition,wp_education_north_korea,"State-financed since 1959, by its own account"
+NOR,adults,eurostat_adults,21.5% of adults in training in the last four weeks
+NOR,tuition,wp_tuition;de_gayardon_free;wpr_free_college,
+NZL,adults,wp_open_polytechnic,A public polytechnic that teaches at a distance
+PAK,adults,wp_open_universities,A public open university
+PAL,adults,wp_open_universities,A public open university
+PER,tuition,wp_free_education;wpr_free_college;wp_education_iran,"State universities, for years of service afterwards. Islamic Azad University charges"
+PHI,adults,wp_open_universities,A public open university
+PHI,tuition,de_gayardon_free;wp_free_education;wpr_free_college;wp_education_philippines,Free by a law of 2017
+PNM,tuition,wpr_free_college,
+POL,tuition,wp_tuition;de_gayardon_free,Full-time courses
+POR,adults,wp_open_universities;eurostat_adults,"A public open university, and 16.9% of adults in training in the last four weeks"
+SIA,adults,wp_open_universities,A public open university
+SKO,adults,wp_open_universities,A public open university
+SLO,adults,eurostat_adults,22.8% of adults in training in the last four weeks
+SLO,tuition,wp_tuition;de_gayardon_free;wpr_free_college,Slovenia. Full-time courses
+SLV,tuition,wp_tuition;de_gayardon_free;wpr_free_college;wp_education_slovakia,Slovakia. Full-time courses taught in Slovak
+SPA,adults,wp_open_universities;eurostat_adults,"A public open university, and 15.8% of adults in training in the last four weeks"
+SUD,adults,wp_open_universities,A public open university
+SWE,adults,eurostat_adults,38.2% of adults in training in the last four weeks
+SWE,tuition,wp_tuition;de_gayardon_free,
+SWI,adults,eurostat_adults,26.3% of adults in training in the last four weeks
+SYR,tuition,de_gayardon_free,
+TGO,tuition,de_gayardon_free,A registration fee only
+TSW,adults,wp_open_universities,A public open university
+TUN,tuition,de_gayardon_free;wp_education_tunisia,
+TUR,adults,wp_open_universities,A public open university
+TUR,tuition,wp_tuition;eurydice_turkiye,Day courses
+TWN,adults,wp_open_universities,A public open university
+TZA,adults,wp_open_universities,A public open university
+URU,tuition,de_gayardon_free;wp_free_education;wp_education_uruguay,
+USA,adults,crs_aefla,"Classes for 1.8 million adults a year in schools and community colleges, paid for by federal law and the states"
+VNM,adults,wp_open_universities,A public open university
+VNZ,adults,wp_open_universities,A public open university
+VNZ,tuition,wp_education_venezuela,Free by the constitution of 1999
+ZIM,adults,wp_open_universities,A public open university

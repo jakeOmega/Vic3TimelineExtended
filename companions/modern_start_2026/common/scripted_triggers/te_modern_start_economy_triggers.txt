@@ -4,3 +4,10 @@ te_modern_start_tied_to = {
 	exists = c:$TAG$
 	var:te_mon_anchor = c:$TAG$
 }
+
+# Country: its schools offer more than the law, by the main mod's amendment
+te_modern_start_has_schooling = {
+	active_law:lawgroup_education_system ?= {
+		has_amendment = amendment_type:amendment_$ACT$
+	}
+}
