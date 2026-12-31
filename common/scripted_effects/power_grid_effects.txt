@@ -1891,9 +1891,12 @@ te_grid_weather_effect = {
 		limit = {
 			te_grid_weather_chance > 0
 			var:te_grid_command > 0
-			OR = {
-				has_harvest_condition = heatwave
-				has_harvest_condition = extreme_winds
+			# A harvest condition is the region's: asked of the state itself, it fails.
+			state_region = {
+				OR = {
+					has_harvest_condition = heatwave
+					has_harvest_condition = extreme_winds
+				}
 			}
 		}
 		random = {
