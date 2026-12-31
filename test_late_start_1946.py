@@ -1737,7 +1737,8 @@ class PartyRuleTest(unittest.TestCase):
               **dict.fromkeys(("law_right_of_assembly", "law_labour_suffrage", "law_universal_suffrage", "law_census_voting",
                                "law_wealth_voting", "law_landed_voting"), "te_late_start_party_is_firm"),
               **dict.fromkeys(("law_state_eugenics_program", "law_feudal_contracts"), "te_ecw_is_communist"),
-              "law_communal_child_rearing": "te_late_start_stalin_rules"}
+              "law_communal_child_rearing": "te_late_start_stalin_rules",
+              **dict.fromkeys(("law_interventionism", "law_laissez_faire"), "te_ecw_zone_keeps_its_plan")}
 
     @staticmethod
     def leaders() -> list[dict[str, str]]:

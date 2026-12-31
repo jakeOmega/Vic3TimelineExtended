@@ -172,6 +172,28 @@ class ColdWarTest(unittest.TestCase):
         east = re.search(r"^te_ls_germany\.6 = \{(.*?)^\}", germany, re.M | re.S)[1]
         self.assertIn("te_ecw_zone_gets_a_plan = yes", east)
 
+    def test_no_radical_law_given_by_script_meets_the_backlash(self):
+        """The main mod answers a radical law with Societal Tremors (extra_law_events.36), in which North Korea's AI took its
+        planned economy back a day later. A one-party state or council republic given first, or the variable, keeps it away."""
+        repo = MOD.parents[1]
+        triggers = (repo / "common/scripted_triggers/misc_triggers.txt").read_text(encoding="utf-8-sig")
+        lists = {name: re.findall(r"= law_type:(law_\w+)", re.search(rf"^{name} = \{{(.*?)^\}}", triggers, re.M | re.S)[1])
+                 for name in ("is_radical_law_activated", "is_exempt_from_radical_backlash")}
+        radical, exempt = ("|".join(laws) for laws in lists.values())
+        variable = "ch_hegemonic_law_backlash_immunity"
+        hook = (repo / "common/on_actions/extra_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertIn(f"NOT = {{ has_variable = {variable} }}", re.search(r"^radical_law_backlash_on_action = \{(.*?)^\}", hook, re.M | re.S)[1])
+        given = r"(?:LAW|activate_law|enact_law) = law_type:(?:%s)\b"
+        safe = re.compile(given % exempt + rf"|set_variable = \{{ name = {variable} ")
+        found = []
+        for path in sorted([*(MOD / "events").glob("*.txt"), *(MOD / "common/scripted_effects").glob("*.txt")]):
+            text = re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
+            for name, body in re.findall(r"^([\w.]+) = \{(.*?)^\}", text, re.M | re.S):
+                for law in re.finditer(given % radical, body):
+                    found.append(name)
+                    self.assertRegex(body[:law.start()], safe, f"{name}: {law[0]}")
+        self.assertEqual({"te_ecw_found_north_korea", "te_ecw_prague_turns", "te_ecw_zone_gets_a_plan"}, set(found))
+
     def front_wins(self, *facts: str) -> float:
         """The Popular Front's chance in te_ecw_italy_counts when each of `facts` holds."""
         body = re.search(r"^te_ecw_italy_counts = \{(.*?)^\}", self.text["effects"], re.M | re.S)[1]
