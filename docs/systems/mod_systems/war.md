@@ -44,7 +44,7 @@ Vanilla 1.14 computes each country's weekly war support change in `common/script
 | Strategic air war | root's cities are bombed by `var:te_aw_by`, which fights in `scope:war`: "Our cities are bombed" ([air_war.md](air_war.md)) | national city damage (0 to 1) x −3 at first, fading to −1 over a year |
 | Modern wars | root knows War Propaganda, defends its own soil in `scope:war` (`te_mw_defends_home`) and less than half of it is occupied: "Defending our own soil" ([Modern Wars](#modern-wars)) | +1.5, falling to 0 as `enemy_occupation` reaches half |
 | Modern wars | root knows War Propaganda and more than half of it is occupied: "Most of the country is lost" | 0 at half, −4 when all of it is |
-| Modern wars | an enemy holds some of root's land and `te_mw_odds_against` is over 3: "Invaded against overwhelming odds" | 0 at three times root's side's army strength, −10 at ten times |
+| Modern wars | an enemy holds some of root's land and `te_mw_odds_against` is over 5: "Invaded against overwhelming odds" | 0 at five times root's side's army strength, −10 at ten times |
 | Modern wars | root has called a General Mobilization | −0.75, or −0.25 where it defends its own soil |
 | Nuclear | root lacks `nuclear_power`, an enemy in `scope:war` has it, and root has no armed guarantor (`nd_has_armed_guarantor_against`: an in-force `nuclear_guarantee` from a country believed armed, or an overlord's nuclear umbrella, removes the "Enemy nuclear arsenal" line — that is what extended deterrence is for). Strikes themselves already drain through devastation and the one-off in `nuclear_industrial_strike` | −0.25 |
 
@@ -108,7 +108,7 @@ Technology each give +20% army offense, the attacker's answer. **Guided weapons*
 Warfare) make a won battle take 25% more ground each (`unit_occupation_mult`).
 
 **Overwhelming odds.** Each month `te_mw_weigh_sides` compares the army power projection of a country's side in its wars with its
-enemies'. From three times the strength up to ten, home soil's war support fades to nothing for the weaker side, and a country with
+enemies'. From five times the strength up to ten, home soil's war support fades to nothing for the weaker side, and a country with
 Precision-Guided Munitions on the stronger one gets `te_mw_breakthrough_modifier`, up to +300% occupation: at full odds one won battle takes a state. Every enemy counts, so a
 country with one weak enemy and one strong gets nothing. Once the enemy holds any of its land, the weaker side is routed: up to −10
 war support a week (`te_mw_rout_support`).
@@ -120,6 +120,26 @@ weeks after the declaration, and Mexico gave in seven to eight weeks later with 
 once wins add up to 400 points, and a win brings about 100 times 1 plus `unit_occupation_mult`, so +200% still took two wins a state; and
 `enemy_occupation` weighs states by people and output, so seven of Mexico's fifteen states read as 0.19, too slow a measure of a lost
 war. `te_mw_collapse_support` has not been seen in game: no country lost half its weight.
+
+**Why five.** It was three until the owner doubted it (2026-12-31): outnumbered armies have held for long. In the field, by soldiers
+([Wikipedia](https://en.wikipedia.org/wiki/Winter_War)'s article on each war):
+
+| War | Attacker to defender | The defender held |
+|---|---|---|
+| Finland, 1939 to 1940 | about 2 to 1, and far more tanks and aircraft (2,514 to 32, 3,880 to 114) | 3.5 months, and kept its independence |
+| Greece against Italy, 1940 to 1941 | 1.7 to 1 at first | 6 months, until Germany came in |
+| Boer republics, 1899 to 1902 | about 8 to 1 or more, at the peak | 8 months to the fall of Pretoria, 31 with the guerrilla war |
+| Chechnya, 1994 to 1996 | 7 to 1 or more | 20 months, and won |
+| Poland, 1939 | 2 to 1, on two fronts | 5 weeks |
+| Yugoslavia, 1941 | about even | 12 days |
+| Albania, 1939 | nearly 3 to 1 | 5 days |
+| Iraq, 2003 | about even with its active forces | 3 weeks to the fall of Baghdad |
+
+Numbers alone don't sort them: the quick collapses came from better equipment, surprise and several fronts. `army_power_projection`
+counts equipment, but also every army a country has rather than those it sent, so the game's ratio runs above these. The test games
+point the same way: Brazil reached 2.5 times Argentina's strength in an even war. The United States was never under 15 times Mexico's
+in the third game, past the full effect at ten, so five changes nothing there. An Iraq of 2003 rests on the gap in
+equipment, since its soldiers were about as many: if that gap leaves the ratio under five, this rule stays out of it.
 
 **Home soil.** `te_mw_defends_home` holds for a country with an incorporated state (or itself) as an enemy's war goal, in a war
 that neither it nor its side started. Whoever joins a defender without being a target gets nothing, and neither side of a
