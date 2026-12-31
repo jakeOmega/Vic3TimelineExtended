@@ -84,3 +84,40 @@ te_seat_haze_mult = {
 	value = te_seat_haze_fuel_mult
 	subtract = 1
 }
+
+# A world event's goods while we host one, in sets a week (ch_we_sets_now), split
+# the same way: the glass and services are one set, the steel and art add on.
+te_seat_event_art_mult = {
+	value = ch_we_sets_now
+	divide = te_seat_throughput_factor
+}
+
+te_seat_event_mult = {
+	value = te_seat_event_art_mult
+	subtract = 1
+}
+
+# An Antarctic station's goods and the bomb shelters', each at its own sets a week.
+# They have no line of their own, so nothing to take off.
+te_seat_station_mult = {
+	value = 0
+	if = {
+		limit = { te_antarctic_has_station = yes }
+		add = te_antarctic_station_sets
+	}
+	divide = te_seat_throughput_factor
+}
+
+te_seat_shelter_mult = {
+	value = 0
+	if = {
+		limit = { has_modifier = nd_taboo_civil_defence }
+		add = nd_taboo_shelter_sets
+	}
+	divide = te_seat_throughput_factor
+}
+
+te_seat_civil_sets_wanted = {
+	value = te_seat_station_mult
+	add = te_seat_shelter_mult
+}

@@ -9246,6 +9246,39 @@ te_seat_haze_fuel_purchase = {
 	goods_input_engines_mult = 0.4
 }
 
+# A world event's goods, on the same building while we host one: the sets a week
+# less the 1 the method buys. Its steel and fine art share others' lines, whose 1 is
+# taken off above: 6 steel a set against that line's 4 (te_seat_event_refresh).
+te_seat_event_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_glass_mult = 1
+	goods_input_services_mult = 1
+}
+
+te_seat_event_art_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_steel_mult = 1.5
+	goods_input_fine_art_mult = 1
+}
+
+# An Antarctic station's goods and the bomb shelters', on the same building, at
+# their sets a week. Every line is another purchase's, whose 1 is taken off above:
+# a station's set is 10 oil, 5 engines, 2.5 tools and 2.5 electronic components, a
+# shelters' set 12 steel and 10 tools (te_seat_civil_refresh).
+te_seat_station_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_oil_mult = 2
+	goods_input_engines_mult = 1
+	goods_input_tools_mult = 0.5
+	goods_input_electronic_components_mult = 0.5
+}
+
+te_seat_shelter_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_steel_mult = 3
+	goods_input_tools_mult = 2
+}
+
 # Sponsor Kindred Organizations' influence, declared at 1 while it runs;
 # ch_program_influence_cost restates it for the gate.
 ch_sponsor_orgs_influence = {

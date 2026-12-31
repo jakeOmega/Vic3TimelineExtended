@@ -49,7 +49,7 @@ class Building(unittest.TestCase):
     def test_the_pulse_never_refreshes_what_it_has_just_placed(self):
         pulse = block(read(EFFECTS), "te_seat_monthly")
         for refresh in ("te_seat_refresh = yes", "te_seat_nuclear_refresh = yes", "te_seat_program_refresh = yes",
-                        "te_seat_haze_refresh = yes"):
+                        "te_seat_haze_refresh = yes", "te_seat_event_refresh = yes"):
             self.assertEqual(pulse.count(refresh), 1)
             self.assertGreater(pulse.index(refresh), pulse.index("} else = {"))
         self.assertLess(pulse.index("create_building"), pulse.index("} else = {"))
@@ -78,7 +78,7 @@ class NuclearPurchase(unittest.TestCase):
     def test_a_new_building_starts_with_no_purchase(self):
         built = block(read("common/on_actions/te_seat_on_actions.txt"), "te_seat_on_building_built")
         for name in ("te_seat_art_purchase", "te_seat_nuclear_purchase", "te_seat_program_purchase",
-                     "te_seat_haze_purchase"):
+                     "te_seat_haze_purchase", "te_seat_event_purchase"):
             self.assertIn(f"add_modifier = {{ name = {name} multiplier = -1 }}", built)
 
 

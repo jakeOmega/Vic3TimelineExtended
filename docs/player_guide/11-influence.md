@@ -493,8 +493,12 @@ Until bids open, the host is then drawn every four years among countries that
 know Organized Sports, mostly great powers, and pays nothing. If the Games are
 already running when Greece decides, it hosts the next open ones.
 
-The winner pays a share of its GDP at once and a weekly cost for the 45 months
-it builds. About half of builds bring one event, such as overruns or a labor
+The winner's Seat of Government buys steel, glass, services and fine art for the
+45 months it builds. A larger bid means a larger event, and every event grows
+with the world's population, but the host's own size doesn't matter. In the 2026
+start a serious bid comes to about £6.4 million at base prices: 0.1% of a year's
+GDP for the United States, 1% for Britain, and far too much for a small country.
+About half of builds bring one event, such as overruns or a labor
 dispute, that offers to pay more or accept a smaller result. When the event is
 held, one more event names how it went (a triumph, a scandal, a protest or empty
 seats) and lists what you gained. Hosting adds 15 raw Cultural Pull, which fades

@@ -4708,3 +4708,25 @@ goods_input_sulfur_mult = {
 		ai_value = -250
 	}
 }
+
+# A world event's glass at the Seat of Government (te_seat_event_purchase, 2026-12-31)
+goods_input_glass_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# A world event's services at the Seat of Government (te_seat_event_purchase, 2026-12-31)
+goods_input_services_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}

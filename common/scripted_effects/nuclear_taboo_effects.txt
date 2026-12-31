@@ -945,5 +945,6 @@ nd_taboo_opt_shelters = {
 		years = 10
 		multiplier = root.var:nd_taboo_civil_defence_cost_cached
 	}
+	custom_tooltip = nd_taboo_tt_shelters_goods
 	custom_tooltip = nd_taboo_tt_shelters_war_support
 }

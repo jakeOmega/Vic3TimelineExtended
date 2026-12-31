@@ -91,6 +91,29 @@ te_seat_monthly = {
 			}
 			te_seat_haze_refresh = yes
 		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_seat_buys_event
+					ch_we_sets_now > 0
+					capital = {
+						b:building_te_seat_of_government ?= {
+							NOT = { has_modifier = te_seat_event_purchase }
+						}
+					}
+				}
+			}
+			te_seat_event_refresh = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_seat_buys_civil
+					te_seat_civil_sets_wanted > 0
+				}
+			}
+			te_seat_civil_refresh = yes
+		}
 	}
 }
 
@@ -207,5 +230,74 @@ te_seat_haze_refresh = {
 	else_if = {
 		limit = { has_variable = te_seat_buys_haze }
 		remove_variable = te_seat_buys_haze
+	}
+}
+
+# Scope: country. Sets the purchase for the world events we host. From
+# the monthly pulse alone, as above.
+te_seat_event_refresh = {
+	set_local_variable = { name = te_seat_event_mult_now value = te_seat_event_mult }
+	set_local_variable = { name = te_seat_event_art_now value = te_seat_event_art_mult }
+	capital ?= {
+		b:building_te_seat_of_government ?= {
+			if = {
+				limit = { has_modifier = te_seat_event_purchase }
+				remove_modifier = te_seat_event_purchase
+			}
+			if = {
+				limit = { has_modifier = te_seat_event_art_purchase }
+				remove_modifier = te_seat_event_art_purchase
+			}
+			add_modifier = { name = te_seat_event_purchase multiplier = local_var:te_seat_event_mult_now }
+			if = {
+				limit = { local_var:te_seat_event_art_now > 0 }
+				add_modifier = { name = te_seat_event_art_purchase multiplier = local_var:te_seat_event_art_now }
+			}
+		}
+	}
+	# Remembered so that the pulse after the event is held turns it off.
+	if = {
+		limit = { ch_we_sets_now > 0 }
+		set_variable = { name = te_seat_buys_event value = yes }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_event }
+		remove_variable = te_seat_buys_event
+	}
+}
+
+# Scope: country. Sets the purchases for an Antarctic station and for bomb
+# shelters. From the monthly pulse alone, as above.
+te_seat_civil_refresh = {
+	set_local_variable = { name = te_seat_station_now value = te_seat_station_mult }
+	set_local_variable = { name = te_seat_shelter_now value = te_seat_shelter_mult }
+	capital ?= {
+		b:building_te_seat_of_government ?= {
+			if = {
+				limit = { has_modifier = te_seat_station_purchase }
+				remove_modifier = te_seat_station_purchase
+			}
+			if = {
+				limit = { has_modifier = te_seat_shelter_purchase }
+				remove_modifier = te_seat_shelter_purchase
+			}
+			if = {
+				limit = { local_var:te_seat_station_now > 0 }
+				add_modifier = { name = te_seat_station_purchase multiplier = local_var:te_seat_station_now }
+			}
+			if = {
+				limit = { local_var:te_seat_shelter_now > 0 }
+				add_modifier = { name = te_seat_shelter_purchase multiplier = local_var:te_seat_shelter_now }
+			}
+		}
+	}
+	# Remembered so that the pulse after both end turns them off.
+	if = {
+		limit = { te_seat_civil_sets_wanted > 0 }
+		set_variable = { name = te_seat_buys_civil value = yes }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_civil }
+		remove_variable = te_seat_buys_civil
 	}
 }

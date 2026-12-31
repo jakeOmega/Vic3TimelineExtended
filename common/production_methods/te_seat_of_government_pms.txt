@@ -6,7 +6,9 @@
 # engines, tools and electricity, with 4 of steel, are one goods set of a nuclear
 # program (nuclear_program_goods_sets), scaled by te_seat_program_purchase. The
 # sulfur and aeroplanes, with 8 of oil and 2 of engines, are one goods set of
-# Aerosol Injection (gw_aerosol_sets_wanted), scaled by te_seat_haze_purchase.
+# Aerosol Injection (gw_aerosol_sets_wanted), scaled by te_seat_haze_purchase. The
+# glass and services, with 6 of steel and 1 of art, are one of a world event's
+# host (ch_we_sets_now), scaled by te_seat_event_purchase.
 #
 # A hundred people, so that the smallest country can staff it; the job
 # attractiveness keeps them there, since the purchase follows the staffing.
@@ -25,6 +27,8 @@ pm_te_seat_of_government = {
 			goods_input_electricity_add = 10
 			goods_input_sulfur_add = 8
 			goods_input_aeroplanes_add = 1
+			goods_input_glass_add = 5
+			goods_input_services_add = 10
 		}
 		unscaled = {
 			building_job_attractiveness_mult = 5
