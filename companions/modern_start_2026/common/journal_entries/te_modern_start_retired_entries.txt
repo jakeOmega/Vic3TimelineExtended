@@ -1363,8 +1363,8 @@ REPLACE:je_la_plata = {
 	}
 }
 
-# Asks Spain whether to begin a cathedral begun in 1882, and to build it from the first stone. It can come back once the start places
-# the landmarks of 2026.
+# Asks Spain whether to begin a cathedral begun in 1882, and to build it from the first stone. The start places it
+# nearly finished and completes it in July 2026 (te_modern_start_landmarks.txt).
 REPLACE:je_sagrada_familia = {
 	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
 	group = je_group_technology

@@ -59,7 +59,7 @@ Closed for 2026 only, or found at the same time as in 1946:
 - Winds of Change (182 countries)
 - Settlers from a troubled Europe (Argentina, Brazil, Colombia, Mexico)
 - Gran Colombia and the United Provinces of La Plata as living memories. Both countries can still be formed
-- The Sagrada Família, begun from its first stone. It can come back with the landmarks of 2026, which this start doesn't place yet
+- The Sagrada Família, begun from its first stone. It stands from the first day instead ([landmarks_method.md](landmarks_method.md))
 - The Status of the Vernacular (France, Spain), One Peninsula (Cape Verde), the Manila earthquake of 1863
 - Events: The Age of Caudillos (15 countries), The Great Train Robbery, Casey Jones, the Molasses Flood, The Devil's Railroad, the Congo's
   rubber terror, The Most Dangerous Game, The Beardless Hero, The Measure of a Skull, A Hysterical Claim, The Concert Interrupted, the brothel

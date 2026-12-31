@@ -65,6 +65,13 @@ count for less, in any other war too (Contested Skies).
 With the main mod's Rebellions on, nine are under way from January 11: two in Myanmar and one each in Pakistan, Somalia, Mali,
 Burkina Faso, Nigeria, Ethiopia and Colombia. Until 2028 they don't go home by themselves, whatever you offer. You can beat one from its second year.
 
+### Landmarks
+
+The world's famous buildings stand from the first day under whoever holds them: the Empire State Building, the Golden Gate Bridge,
+the Hoover Dam, CERN's Large Hadron Collider, the Svalbard Global Seed Vault and about seventy more. Most are one in the world, so
+nobody can build them again. The World Trade Center is today's One World Trade Center. With the main mod's Grand Monuments on, the great
+monuments stand too, the famous digs are done, and museums abroad hold what they hold today, the Parthenon's marbles among it.
+
 ### Blocs, organizations and treaties
 
 - **The European Union** is a power bloc of 27 members led by Germany, its largest economy. Its treaties hold it together for twenty

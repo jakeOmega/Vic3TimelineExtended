@@ -122,7 +122,8 @@ GLOBAL = {
 	set_global_variable = suez_canal_complete
 	set_global_variable = panama_canal_complete
 	set_global_variable = ch_we_greek_games
-	# The main mod would place the landmarks of 1836 under their owners of 1836; phase 3 places those of 2026
+	# The main mod would place the landmarks of 1836 under their owners of 1836; te_modern_start_place_monuments
+	# places those of 2026
 	set_global_variable = gm_landmarks_seeded
 	set_global_variable = gm_landmarks_seeded_2
 	every_country = { te_modern_start_old_business = yes }
@@ -136,6 +137,7 @@ GLOBAL = {
 		set_variable = elevate_buddhism_decision_taken
 	}
 	c:USA ?= { set_variable = manifested_destiny }
+	c:SPA ?= { set_variable = sagrada_familia_stage_complete_1_var }
 	c:NET ?= { set_variable = treaty_of_london_initiation_var }
 	c:DEN ?= { set_variable = national_romanticism }
 	c:NOR ?= { set_variable = national_romanticism }
