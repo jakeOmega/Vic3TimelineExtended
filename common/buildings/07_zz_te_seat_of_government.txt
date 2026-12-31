@@ -1,0 +1,22 @@
+﻿# The Seat of Government: a small building every country has in its capital, which
+# buys the goods the state's own programs use
+# (docs/systems/mod_systems/seat_of_government.md). Script places it
+# (te_seat_monthly) and sets what it buys (te_seat_refresh).
+building_te_seat_of_government = {
+	building_group = bg_public_infrastructure
+	city_type = city
+	levels_per_mesh = -1
+
+	buildable = no
+	expandable = no
+	downsizeable = no
+
+	production_method_groups = {
+		pmg_te_seat_of_government
+	}
+
+	icon = "gfx/interface/icons/building_icons/building_government_administration.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	ai_value = 0
+}

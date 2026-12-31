@@ -94,7 +94,7 @@ class AiChoiceGuards(unittest.TestCase):
         led = "limit = { has_variable = ch_total var:ch_total >= 10 }"
         self.assertIn(led + " multiply = 0", button("ch_cultural_protectionism_button"))
         self.assertIn(led + " add = 45", button("ch_disable_cultural_protectionism_button"))
-        self.assertIn("in_default = yes net_fixed_income <= ch_program_funding_cost_mult", button("ch_world_exposition_button"))
+        self.assertIn("in_default = yes ch_ai_can_buy_program_art = no", button("ch_world_exposition_button"))
 
     def test_rescues_and_climate_bills_read_the_debt(self):
         for option in ("4.b", "104.b", "154.b", "58.b", "15.a", "115.a", "165.a", "18.b", "32.b", "47.c"):
