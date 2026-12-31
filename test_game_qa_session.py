@@ -5085,6 +5085,65 @@ class TickSettleTest(SessionTestCase):
         self.assertEqual(self.sent_during_the_tick(), [])
         self.assertNotIn("above_ceiling", self.session.tick_settle["rounds"][0])
 
+    # Threads 1 and 2 draw, 9 runs the simulation; a pause at 1.6 cores, a tick on one core (2026-12-31, #2758).
+    DRAWING, TICKING = {1: 0.95, 2: 0.6, 9: 0.05}, {1: 0.05, 2: 0.0, 9: 1.0}
+
+    def one_core_tick(self, seconds):
+        """Enter a game whose paused rate is so low that a tick on one core passes the floor (0.6 of it)."""
+        self.entered()
+        running = lambda t: self.tick and self.tick[0] <= t < self.tick[1]
+        self.game.cpu_rate_at = lambda t: 1.05 if running(t) else 1.6
+        self.game.thread_rates_at = lambda t: self.TICKING if running(t) else self.DRAWING
+        self.long_tick_s = seconds
+
+    def test_a_tick_on_one_core_is_told_from_a_pause_by_its_thread(self):
+        self.one_core_tick(100.0)                   # past TICK_CEILING_S, which lifts the ceiling alone
+        reached = self.session.advance(5)
+        self.assertEqual(dt.date(*reached), self.game.date)
+        self.assertEqual(self.sent_during_the_tick(), [])
+        first = self.session.tick_settle["rounds"][0]
+        self.assertGreaterEqual(first["settled_after_s"], 100.0)
+        self.assertEqual((first["tick_thread"][0], first["tick_thread"][-1]), (1.0, 0.05))
+
+    def test_without_the_threads_that_tick_passes_as_it_did_and_the_record_says_so(self):
+        self.one_core_tick(100.0)
+        self.game.thread_rates_at = None
+        self.session.advance(5)
+        first = self.session.tick_settle["rounds"][0]
+        self.assertEqual((first["settled_after_s"], first["threads"]), (4.0, "unread"))
+
+    def test_a_tick_past_the_limit_names_its_thread(self):
+        self.one_core_tick(1000.0)
+        e = self.session_error(self.session.advance, 5)
+        self.assertEqual((e.code, e.info["last_tick_thread"]), ("tick_unsettled", 1.0))
+        self.assertEqual([at for at, _ in self.sent_at if at > self.tick[0]], [])
+
+    def test_a_game_paused_on_too_few_cores_is_judged_by_its_threads(self):
+        self.one_core_tick(40.0)
+        self.game.cpu_rate_at = lambda t: 1.0 if self.tick and self.tick[0] <= t < self.tick[1] else 0.2
+        self.game.thread_rates_at = lambda t: {9: self.game.cpu_rate_at(t)}
+        self.session.advance(5)
+        self.assertEqual(self.sent_during_the_tick(), [])
+        self.assertGreaterEqual(self.session.tick_settle["settled_after_s"], 40.0)
+
+    def test_a_drawing_thread_busy_in_the_pause_is_no_tick(self):
+        self.entered()
+        self.game.thread_rates_at = lambda t: self.DRAWING
+        self.session.advance(5)
+        self.assertEqual(self.session.tick_settle["settled_after_s"], 4.0)
+
+    def test_a_read_that_met_a_tick_all_the_same_is_in_the_record(self):
+        self.entered()
+        fire = self.session._fire_read
+
+        def met(*args, **kwargs):
+            with open(self.game.log, "a", encoding="utf-8") as f:
+                f.write("[12:00:00][consolecmdimpl.cpp:1372]: Random is blocked by thread 9\n")
+            return fire(*args, **kwargs)
+        with mock.patch.object(self.session, "_fire_read", met):
+            self.session.advance(5)
+        self.assertGreaterEqual(self.session.tick_settle["rounds"][0]["read_met_tick"], 1)
+
     def test_a_paused_game_that_came_to_cost_more_is_not_waited_for_for_ever(self):
         self.entered()
         self.long_tick_s = 1000.0                   # marks when the pause key went
