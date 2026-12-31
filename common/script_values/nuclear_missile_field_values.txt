@@ -7,7 +7,7 @@
 # when the state's nd_mf_build_weeks runs out. The weekly tick
 # (nd_mf_weekly, nuclear_missile_field_effects.txt) sums a country's fields into
 # nd_mf_cap (ready capacity), nd_mf_levels_total, nd_mf_building_total and
-# nd_mf_units (upkeep units), which everything else reads. Hidden from every
+# nd_mf_units (levels, each times its remoteness), which everything else reads. Hidden from every
 # other country (TRUE_VARS).
 # ============================================================================
 
@@ -16,21 +16,17 @@ nd_mf_max_levels = 5
 nd_mf_capacity_per_level = 10
 nd_mf_build_weeks_total = 52
 
-# Upkeep units a level (one unit is 1/100,000 of GDP a week, about 0.05% of GDP
-# a year), times the state's remoteness factor.
-nd_mf_units_per_level = 1
-
 # The remoteness factor's two parts: outside the capital's strategic region, and
 # a state with too few people to staff a field.
 nd_mf_remote_region = 0.5
 nd_mf_remote_sparse = 0.5
 nd_mf_sparse_population = 500000
 
-# A level's one-off cost, as a share of GDP, times the remoteness factor.
-nd_mf_build_cost_gdp_share = 0.005
-
-# The most a country's fields can add to the upkeep, for the upkeep's cap.
-nd_mf_units_cap = 20
+# A level's one-off cost, times the remoteness factor: thousands of builders for
+# its year, and goods sets, at the nuclear upkeep's prices
+# (nuclear_deterrence_values.txt, UPKEEP).
+nd_mf_build_staff = 5
+nd_mf_build_goods = 400
 
 # ---- State scope ----------------------------------------------------------
 
@@ -96,32 +92,31 @@ nd_mf_state_levels_and_orders = {
 	add = nd_mf_state_building
 }
 
-# Upkeep units of this state's levels, ready and on order.
+# This state's levels, ready and on order, each times its remoteness: what the
+# upkeep counts.
 nd_mf_state_units = {
 	value = nd_mf_state_levels
 	add = nd_mf_state_building
-	multiply = nd_mf_units_per_level
-	multiply = nd_mf_remoteness
-}
-
-# One more level's upkeep units here, for the Build button's text.
-nd_mf_level_units = {
-	value = nd_mf_units_per_level
 	multiply = nd_mf_remoteness
 }
 
 # One more level's one-off cost here, in money (scope: the state).
 nd_mf_level_cost = {
-	value = owner.gdp
-	multiply = nd_mf_build_cost_gdp_share
+	value = owner.nd_mf_level_cost_base
 	multiply = nd_mf_remoteness
 }
 
-# Its upkeep a year in money, for the tile (units are 1/100,000 of GDP a week).
+# One more level's upkeep a week here, in money, for the Build button's text.
+nd_mf_level_upkeep_week = {
+	value = owner.nd_upkeep_weekly_level
+	multiply = nd_mf_remoteness
+}
+
+# Its upkeep a year in money, for the tile.
 nd_mf_state_upkeep_year = {
 	value = nd_mf_state_units
-	multiply = owner.gdp
-	multiply = 0.00052
+	multiply = owner.nd_upkeep_weekly_level
+	multiply = 52
 }
 
 # The AI's site score (spec § 4): a sparse state soaks a strike; the capital's
@@ -209,13 +204,23 @@ nd_mf_cover = {
 	}
 }
 
-# The fields' upkeep, in the nuclear upkeep's units (nd_upkeep_units_fixed).
-nd_upkeep_units_fields = {
+# The levels our fields' upkeep counts (nd_upkeep_levels).
+nd_mf_upkeep_levels = {
 	value = 0
 	if = {
 		limit = { has_variable = nd_mf_units }
 		value = var:nd_mf_units
-		max = nd_mf_units_cap
+	}
+}
+
+# A level's one-off cost where it is cheapest, in money.
+nd_mf_level_cost_base = {
+	value = nd_upkeep_staff_price
+	multiply = nd_mf_build_staff
+	multiply = nd_mf_build_weeks_total
+	add = {
+		value = nd_upkeep_goods_price
+		multiply = nd_mf_build_goods
 	}
 }
 

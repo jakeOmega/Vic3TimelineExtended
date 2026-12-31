@@ -212,21 +212,28 @@ From the week your first warhead exists you pay for it, and a human player gets
 
 ### Nuclear deterrent upkeep
 
-Nuclear Deterrent Upkeep is a weekly expense that scales with GDP. The figures
-below are shares of GDP a year. The Upkeep row in Nuclear Posture shows the
-weekly total, and each readiness choice and investment row its own weekly cost.
+Nuclear Deterrent Upkeep is a weekly expense set by what you keep, not by the
+size of your economy. Each part needs staff and goods. Each of the staff is
+paid one and a half times your GDP per head a year, so they cost more in a rich
+country. The goods are steel, oil, explosives and electronic components at your
+market's prices; you pay for them, but nothing is taken from the market. The Upkeep row in Nuclear Posture shows the weekly total, its hover
+splits it into staff and goods, and each readiness choice and investment row
+shows its own weekly cost.
 
-| Item | Cost |
-|---|---|
-| Custody | About 0.01% per warhead, counting at most 50; half at Recessed |
-| Heightened readiness | 0.08–0.2%, rising with arsenal size |
-| High Alert | 0.25–0.6%, rising with arsenal size |
-| Safeguards | About 0.1% per level |
-| Hardening | About 0.16% per level |
-| Automatic Retaliation | About 0.16% |
-| Missile submarines | 0.12–0.3%, rising with arsenal size |
-| Missile Fields | About 0.05% per level, up to 0.1% in a remote state |
-| Cap | About 3.4% |
+| Item | Staff | Goods a week, at base price |
+|---|---|---|
+| Each warhead, with no limit | 1,000 | £250 |
+| Missile submarines | 10,000, plus 50 per warhead | £22,000, plus £60 per warhead |
+| Each level of Hardening | 1,500 | £2,500 |
+| Automatic Retaliation | 1,500 | £2,500 |
+| Each level of Missile Fields | 1,500, doubled in a remote state | £2,500, doubled in a remote state |
+| Each level of Safeguards | None | £1,000 |
+
+Readiness changes what the warheads cost: half at Recessed, 40% more at
+Heightened and 120% more at High Alert.
+
+A large economy hardly notices a small arsenal. For a small one, submarines can
+cost several percent of GDP a year.
 
 ### Survivability, reliability and crew strain
 
@@ -311,9 +318,11 @@ rival holding more than the estimate would destroy more.
 Once your program has fielded ICBMs, its missiles stand in Missile Fields:
 silos built level by level in your own states, from the Missile Field card on a
 state's Overview. Each level holds 10 missiles and a state takes up to 5. A
-level costs 0.5% of GDP and takes a year to build, and then about 0.05% of GDP
-a year to keep. Both double in a state outside your capital's strategic region
-with fewer than 500,000 people (each counts half). Dismantling a level is free.
+level takes a year to build and costs 5,000 builders' pay for that year plus
+£400,000 of goods at base price, and then adds to your
+[upkeep](#nuclear-deterrent-upkeep). Both double in a state outside your
+capital's strategic region with fewer than 500,000 people (each counts half).
+Dismantling a level is free.
 
 When your ICBMs are first fielded you get one free level per 10 warheads (at
 least one), which Build Level places wherever you choose, ready at once and at
