@@ -48,6 +48,7 @@
 #   te_io_mx   votes for that each vote against takes, by the motion (te_io_mul_for)
 #   te_io_mr, te_io_mv, te_io_mg   a motion to change a rule: which, to what, and what that does to
 #              the organization's strength (te_io_strength_raw)
+#   te_io_rz   the year its members last refused a rule that asks more of them
 #   te_io_ld   the member with the most prestige
 #   te_io_wt, te_io_wc   the sum the votes are shared out by, and over how many (te_io_raw);
 #              te_io_wx   the same sum under the weight a motion proposes
@@ -2115,6 +2116,16 @@ te_io_motion_close = {
 		else = {
 			te_io_record = { C = 0 }
 			te_io_tell_members = { MSG = te_io_msg_failed }
+			# The members won't be asked for more again soon (te_io_asked_lately).
+			if = {
+				limit = {
+					var:te_io_mt = 6  # REVIEWED 2026-12-31 (tooltip_walk_new): set when it is made
+					te_io_asks = yes
+					te_io_loosens = no
+				}
+				set_variable = { name = te_io_rz value = year }
+				debug_log = "TE_ORGANIZATIONS rule_refused founder=[THIS.Var('te_io_f').GetCountry.GetNameNoFormatting] rule=[THIS.Var('te_io_mr').GetValue|0] for=[THIS.Var('te_io_y').GetValue|0] against=[THIS.Var('te_io_x').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
 			if = {
 				limit = { var:te_io_mt = 1 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				te_io_tell_applicant = { MSG = te_io_msg_failed }
@@ -2784,6 +2795,7 @@ te_io_ai_rule = {
 		limit = {
 			scope:te_io_dt <= 3
 			te_io_deepen_view >= 0
+			scope:te_io_o = { te_io_asked_lately = no }
 			trigger_if = {
 				limit = { scope:te_io_rn = 11 }
 				authority >= 0
