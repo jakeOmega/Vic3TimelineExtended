@@ -1,9 +1,14 @@
 """companions/modern_start_2026: nothing decided long before 2026 is told as news, and what could still happen stays possible
 (docs/old_events_method.md there)."""
+import json
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
+from paradox_file_parser import ParadoxFileParser
+
+REPO = Path(__file__).resolve().parent
 MOD = Path(__file__).resolve().parent / "companions" / "modern_start_2026"
 MARKS = {"law_council_republic": "rcw_russian_faction", "law_presidential_republic": "monarchy_stamped_out_var",
          "law_parliamentary_republic": "monarchy_stamped_out_var", "law_corporate_state": "monarchy_stamped_out_var"}
@@ -77,8 +82,34 @@ class ModernStartOldEvents(unittest.TestCase):
         for name, body in bodies.items():
             for part in ("is_shown_when_inactive", "possible"):
                 self.assertRegex(body, part + r" = \{\s*always = no\s*\}", name)
+        contextless = {name for name, group in json.loads((REPO / "vanilla_parsed/common/journal_entry_groups.json").read_text(
+            encoding="utf-8")).items() if "'context': ['=', 'none']" in str(group)}
+        self.assertIn("je_group_global_international_situations", contextless)
+        for name, body in {**bodies, "je_spain_provisional_government": hidden}.items():  # or the load log has a line for each
+            self.assertRegex(body, r"activation_description = \{\s*always = yes\s*\}", name)
+            if re.search(r"group = (\w+)", body)[1] in contextless:
+                self.assertRegex(body, r"should_be_involved = \{\s*always = no\s*\}", name)
         self.assertLessEqual({"je_scotland_yard", "je_urbanization_events_2", "je_the_red_scare", "je_communism_1", "je_gran_colombia",
                               "je_la_plata", "je_south_america_migration", "je_central_america_migration", "je_sagrada_familia"}, set(bodies))
+
+    def test_the_law_of_monarchy_waits_for_the_first_day_to_end(self):
+        """Every country holds it for a moment as the game loads. Otherwise it is vanilla's, with the main mod's line."""
+        ours = read("common/laws/te_modern_start_monarchy.txt")
+        self.assertEqual(ours.count("te_past_start_date = yes"), 3)
+        injected = [m for path in sorted((REPO / "common/laws").glob("*.txt")) for m in re.findall(
+            r"^\w+:law_monarchy = \{\n(.*?)^\}", path.read_text(encoding="utf-8-sig"), re.M | re.S)]
+        self.assertEqual([re.sub(r"\s+", " ", i).strip() for i in injected],
+                         ["modifier = { country_legislative_override_capacity_add = 1 }"], "copy the main mod's change into our law")
+        line = "\t\tcountry_legislative_override_capacity_add = 1\n"
+        self.assertEqual(ours.count(line), 1)
+        parser = ParadoxFileParser()
+        with tempfile.TemporaryDirectory() as folder:
+            law = Path(folder) / "law.txt"
+            law.write_text(ours.replace(line, "").replace("te_past_start_date = yes", "game_date > 1836.1.1").replace("REPLACE:", ""),
+                           encoding="utf-8")
+            parser.parse_file(str(law))
+        vanilla = json.loads((REPO / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8"))["law_monarchy"]
+        self.assertEqual(json.loads(json.dumps(parser.data["law_monarchy"])), vanilla)
 
     def test_what_can_still_happen_is_not_retired(self):
         for name in ("je_state_and_revolution", "je_abolish_monarchy", "je_social_revolution", "je_andean_federation"):

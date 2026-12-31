@@ -78,7 +78,10 @@ Burkina Faso, Nigeria, Ethiopia and Colombia. Until 2028 they don't go home by t
 
 ### Nuclear weapons
 
-Nine countries open with their arsenals. Until 2036 the AI keeps them, never strikes first, and no other AI country builds a bomb.
+Nine countries open with their arsenals. One warhead stands for about 30 real ones, since a single strike in this mod does the damage
+of many: Russia has 147, the United States 123, China 21, France 10, Britain 8, India and Pakistan 6 each, Israel 3 and North Korea 2.
+
+Until 2036 the AI keeps them, adds at most half as many again and never strikes first, and no other AI country builds a bomb.
 None of that binds a player.
 
 ### Money, climate and space
@@ -94,10 +97,26 @@ None of that binds a player.
 | Limit on the AI | Until |
 |---|---|
 | Found a union such as Bharat, or free a whole empire at once | 2046 |
-| Found a regional union such as the Atlantic Union, a new power bloc, or a unified market | 2036 |
+| Found a new power bloc or a unified market | 2036 |
 | Strike first with nuclear weapons, or become a new nuclear power | 2036 |
 
 You may do any of these when the main mod's own conditions are met.
+
+### Uniting a region
+
+One limit binds you too. Before 2036 nobody can be a candidate to unite a region, so no neighbor joins a union of its own accord. A regional
+union, such as the Atlantic or the Latin Union, then needs closer ties than the main mod asks for: every major power of the region, and
+every independent minor power, must be one of these.
+
+- Your subject.
+- A member of your power bloc, where you have both been for ten years.
+- With you in a trade or consultation organization at least ten years old whose Shared Authority is 50 Each.
+
+A defense treaty isn't enough, so NATO alone won't make an Atlantic Union. Found an economic community early, bring the others in and
+raise its Shared Authority. The Nation Formation screen names the countries that still fall short.
+
+India, Indonesia, China, Scandinavia and the Balkan and Yugoslav federations wait only for the year. If you hold enough of the land
+yourself, you may form one before then, without the neighbors.
 
 ## The events
 

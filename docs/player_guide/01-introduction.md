@@ -455,7 +455,8 @@ state's owners pay into the Investment Pool each week, an estimate from the prof
 of its financial districts, manor houses and company headquarters.
 
 Ownership colors a state by who holds most of its buildings, private owners gold,
-their own workers green and the state red, paler where the lead is narrow. Company
+their own workers green and the state red, paler where the lead is narrow. Urban
+Centers, which always own themselves, are left out. Company
 HQs colors each state that holds a company's headquarters by their weekly profit
 and sets a loss apart, red in the map's own colors; gold stripes mark a company's
 regional headquarters.
