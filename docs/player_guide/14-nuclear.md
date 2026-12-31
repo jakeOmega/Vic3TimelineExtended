@@ -999,7 +999,7 @@ twice as many land. Command Redundancy starts at 1 and adds:
 | Source | Command Redundancy |
 |---|---|
 | Each ten warheads the country holds | +1 |
-| Satellite Communications | +2 |
+| Satellite Communications | +2, less as your [Satellite Network](16-space.md#the-satellite-network) falls short of its ceiling |
 | Mainframe Computers | +1 |
 | Each 20 survivability, at any readiness | +1 (about +4 at the highest target, 82) |
 | Each staffed level of a Nuclear Command Center on a colony | +2, at most +6 |

@@ -89,6 +89,8 @@ orbital_manufacturing = {
 	}
 
 	modifier = {
+		# The Satellite Network's ceiling (docs/systems/mod_systems/satellites.md)
+		country_te_satellite_ceiling_add = 15
 		state_building_airport_max_level_add = 2
 		country_space_race_max_funding_add = 2
 		# +10 points of Habitat room at every colony (colony people design § 5; sr_site_hab_share_now_<key>)

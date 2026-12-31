@@ -4625,6 +4625,13 @@ building_synthetics_plant_coal_throughput_add = {
 	decimals = 0
 }
 
+# What the technologies let a Satellite Network grow to (te_satellite_values.txt).
+country_te_satellite_ceiling_add = {
+	color = good
+	decimals = 0
+	script_only = yes
+}
+
 # === Strategic air war (pm_air_base; te_aw_supplied; te_aw_effectiveness) ===
 state_te_aw_base_add = {
 	color = good

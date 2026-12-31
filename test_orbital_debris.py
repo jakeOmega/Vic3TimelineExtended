@@ -22,6 +22,7 @@ from test_nuclear_deterrence import block, loc_keys, loc_value, read, strip_comm
 ROOT = Path(__file__).resolve().parent
 VALUES = ROOT / "common/script_values/te_orbital_debris_values.txt"
 EFFECTS = ROOT / "common/scripted_effects/te_orbital_debris_effects.txt"
+NETWORK = ROOT / "common" / "scripted_effects" / "te_satellite_effects.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/te_orbital_debris_triggers.txt"
 MODIFIERS = ROOT / "common/static_modifiers/te_orbital_debris_modifiers.txt"
 TYPES = ROOT / "common/modifier_type_definitions/te_orbital_debris_modifier_types.txt"
@@ -85,9 +86,13 @@ class ContractTest(unittest.TestCase):
         self.assertRegex(read(HOOK_EFFECTS), r"(?m)^te_asat_un_on_strike = \{")
 
     def test_strike_calls_the_hook_with_the_target_saved(self):
-        body = strip_comments(block(strip_comments(read(EFFECTS)), "te_asat_strike_effect"))
-        saved = body.index("save_scope_as = te_asat_target")
-        self.assertGreater(body.index("te_asat_un_on_strike = yes"), saved)
+        body = strip_comments(block(strip_comments(read(NETWORK)), "te_asat_strike_effect"))
+        # Both callers save the two countries first.
+        for path in (ACTION, EVENTS):
+            text = strip_comments(read(path))
+            call = text.index("te_asat_strike_effect = yes")
+            for name in ("te_asat_target", "te_asat_striker"):
+                self.assertLess(text.rindex(f"save_scope_as = {name}", 0, call), call)
         # The records are written before the hook reads them.
         for name in ("te_asat_last_strike_month", "te_asat_strikes_total"):
             self.assertLess(body.index(f"name = {name}"), body.index("te_asat_un_on_strike = yes"), name)
@@ -141,26 +146,11 @@ class ModifierTest(unittest.TestCase):
     def test_the_solar_collector_is_spared(self):
         """Its slots are workforce-scaled, so a throughput cut there would
         let overbuild protection demolish receivers; the receivers carry it."""
-        for name in ("te_orbital_debris", "te_orbital_network_disrupted"):
-            self.assertNotIn("building_solar_collector_throughput_add", block(self.mods, name))
+        self.assertNotIn("building_solar_collector_throughput_add", block(self.mods, "te_orbital_debris"))
 
     def test_cleaner_prestige_is_one_percent_a_step(self):
         self.assertAlmostEqual(field(block(self.mods, "te_debris_cleaner_prestige"), "country_prestige_mult"), 0.01)
         self.assertEqual(number(self.values, "te_debris_cleaner_steps_per_point"), 10)
-
-    def test_disruption_figures(self):
-        body = block(self.mods, "te_orbital_network_disrupted")
-        self.assertAlmostEqual(field(body, "unit_offense_mult"), -0.1)
-        self.assertAlmostEqual(field(body, "unit_defense_mult"), -0.1)
-        self.assertAlmostEqual(field(body, "country_space_race_progress_mult"), -0.2)
-        for key in ORBITAL_THROUGHPUT[1:]:
-            self.assertAlmostEqual(field(body, key), -0.25, msg=key)
-        self.assertEqual(number(self.values, "te_asat_disruption_days"), 365)
-        self.assertEqual(number(self.values, "te_asat_disruption_days_short"), 182)
-        self.assertEqual(number(self.values, "te_asat_battlestation_factor"), 0.5)
-        text = loc_value("te_asat_tt_effect_network")
-        self.assertIn("for a year, or six months", text)
-        self.assertIn("half as badly", text)
 
     def test_ribbon_strike(self):
         self.assertAlmostEqual(field(block(self.mods, "te_ribbon_strike_damage"), "building_throughput_add"), -0.5)
@@ -243,7 +233,7 @@ class DossierTest(unittest.TestCase):
         self.assertIn("un_disp_dos_asat", loc_value("je_un_chamber_grounds_record"))
         # How the UN Works names the case strength concept, which lists what counts (2026-10-27 audit, UN-12).
         self.assertIn("anti-satellite", loc_value("concept_un_case_desc"))
-        strike = strip_comments(read(EFFECTS))
+        strike = strip_comments(read(NETWORK))
         self.assertIn("un_dossier_record = { RECORD = asat POINTS = te_asat_case_points }",
                       block(strike, "te_asat_strike_effect"))
         self.assertIn("value = un_dos_points_asat", block(strip_comments(read(VALUES)), "te_asat_case_points"))
@@ -260,15 +250,14 @@ class StrikeTest(unittest.TestCase):
         self.assertIn("has_technology_researched = guided_missiles", potential)
         possible = block(body, "possible")
         for test in ("has_war_with = scope:target_country", "sr_has_space_program = yes",
-                     "te_asat_has_orbital_assets = yes", "te_asat_struck_recently = yes"):
+                     "te_asat_has_orbital_assets = yes", "name = te_sat_campaigns target = scope:target_country"):
             self.assertIn(test, possible, test)
-        self.assertEqual(number(strip_comments(read(VALUES)), "te_asat_cooldown_months"), 12)
 
     def test_effects_run_hidden_and_infamy_once(self):
         accept = block(self.action, "accept_effect")
         self.assertEqual(accept.count("change_infamy"), 1)
-        self.assertIn("te_asat_strike_effect = yes", block(accept, "hidden_effect"))
-        self.assertNotIn("change_infamy", block(strip_comments(read(EFFECTS)), "te_asat_strike_effect"))
+        self.assertRegex(accept, r"hidden_effect = \{[^{}]*(\{[^{}]*\}[^{}]*)*te_asat_strike_effect = yes")
+        self.assertNotIn("change_infamy", block(strip_comments(read(NETWORK)), "te_asat_strike_effect"))
 
     def test_the_ai_never_reads_is_ai(self):
         self.assertNotIn("is_ai", self.action)
@@ -278,23 +267,8 @@ class StrikeTest(unittest.TestCase):
     def test_the_lens_has_an_icon(self):
         self.assertTrue(LENS.exists() or tracked(LENS), "missing lens_toolbar_icons/te_asat_strike_action.dds")
 
-    def test_the_rebuild_puts_back_the_months_left_as_literals(self):
-        """add_modifier's days reads a computed script value as 0, so the rebuild branches on
-        the months left (scripting_best_practices.md, "Modifier & Cooldown Duration Units")."""
-        body = block(strip_comments(read(EFFECTS)), "te_asat_rebuild_disruption")
-        self.assertNotIn("te_asat_disruption_days_left", body)
-        rungs = [(int(m), int(d)) for m, d in re.findall(
-            r"te_asat_disruption_months_left <= (\d+) \}\s*add_modifier = \{ name = te_orbital_network_disrupted "
-            r"days = (\d+) multiplier = te_asat_disruption_factor_held \}", body)]
-        longest = round(number(strip_comments(read(VALUES)), "te_asat_disruption_days") / 30)
-        self.assertEqual(rungs, [(k, 30 * k) for k in range(1, longest)])
-        self.assertRegex(body, r"else = \{\s*add_modifier = \{ name = te_orbital_network_disrupted "
-                               rf"days = {30 * longest} multiplier = te_asat_disruption_factor_held \}}")
-
     def test_debris_and_relations(self):
         values = strip_comments(read(VALUES))
-        self.assertEqual(number(values, "te_asat_debris_low"), 6)
-        self.assertEqual(number(values, "te_asat_debris_high"), 6)
         self.assertEqual(number(values, "te_asat_infamy_base"), 5)
         self.assertEqual(number(values, "te_asat_relations"), -30)
 
@@ -348,7 +322,7 @@ class ModelTest(unittest.TestCase):
         self.k_at = number(v, "te_debris_kessler_threshold")
         self.k_rate = number(v, "te_debris_kessler_rate")
         self.cap = number(v, "te_debris_index_cap")
-        self.strike = number(v, "te_asat_debris_low"), number(v, "te_asat_debris_high")
+        self.strike = 6, 6  # half of a full era 7 network, twice over
 
     def step(self, low, high, programs, removal):
         if low + high >= self.k_at:
@@ -406,9 +380,6 @@ class ModelTest(unittest.TestCase):
         low, high = self.run_months(low, high, 600, programs=10)
         self.assertLessEqual(low + high, self.cap + 1e-9)
         self.assertGreater(low + high, self.k_at)
-
-    def test_strikes_add_twelve(self):
-        self.assertEqual(sum(self.strike), 12)
 
 
 if __name__ == "__main__":

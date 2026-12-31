@@ -599,6 +599,11 @@ types te_aw_widget_types
 				}
 			}
 		}
+		te_ct_line = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_sat_use_now'), '(CFixedPoint)0' )]"
+			tooltip = "te_aw_sat_tt"
+			text = "te_aw_sat_line"
+		}
 	}
 
 	### The orders: whom we bomb, the missions of our wings, and the doctrine.

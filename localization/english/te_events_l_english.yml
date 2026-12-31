@@ -7814,9 +7814,14 @@
  te_orbital_debris.1.f:0 "\"I am the elevator's chief engineer, and the government has asked me what happened, so here it is from the ground station's log. The fragment was too small to track, and nothing on the debris charts was due to cross at that height. It went through the ribbon edge-on and cut a run of strands about as wide as my hand. The load moved onto the strands beside them within a second, as it was designed to, and the climbers' controllers slowed them to half speed on their own. Nothing above or below the cut has stretched past its limit. We can lay new strands from the ground over the coming months, or bring crews in from both ends at once and close the cut sooner, at a price.\""
  te_orbital_debris.1.t:0 "Ribbon Strike"
  te_orbital_debris.2.a:0 "Get replacements into orbit."
- te_orbital_debris.2.d:0 "[SCOPE.sCountry('te_asat_striker').GetName] has destroyed our satellites with interceptor missiles. Our forces have lost their reconnaissance and their links, and our tracking network its view of orbit, until replacements are launched. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included."
+ te_orbital_debris.2.a.tt:0 "Our Space Program buys whatever launches keep the [concept_te_satellite_network] full, from next month. Each point a month takes #v [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_units_per_point')|0]#! Launch Capacity a week, about #v £[ROOT.GetCountry.MakeScope.ScriptValue('te_sat_point_cost')|D]#!. The order can be changed in the Space Race tab."
+ te_orbital_debris.2.b:0 "Then they will lose theirs."
+ te_orbital_debris.2.b.tt:0 "We open a campaign against their [concept_te_satellite_network], for half the usual infamy. It adds [concept_orbital_debris], and costs relations and case strength at the UN as any campaign does."
+ te_orbital_debris.2.c:0 "Let the General Assembly see the wreckage."
+ te_orbital_debris.2.c.tt:0 "[SCOPE.sCountry('te_asat_striker').GetName]: case strength at the UN #G +[SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('un_dos_points_asat')|0]#!"
+ te_orbital_debris.2.d:0 "[SCOPE.sCountry('te_asat_striker').GetName] is destroying our satellites with interceptor missiles. Our network has fallen to [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_net_own')|0], and more will follow each month until they stop or the war ends. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included."
  te_orbital_debris.2.f:0 "The officer on watch at the tracking station saw the first satellite drop off the board a little after her shift began. She marked the time and logged it as a fault. The second went four minutes later, on the far side of the world from the first, and she stopped writing and picked up the direct line. By the time it was answered there were six gaps on the board, and she read out each one's name and the minute it had gone."
- te_orbital_debris.2.t:0 "Our Satellites Destroyed"
+ te_orbital_debris.2.t:0 "Our Satellites Under Attack"
 
 #
 # TE_PA

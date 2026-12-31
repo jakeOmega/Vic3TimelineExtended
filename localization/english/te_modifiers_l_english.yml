@@ -577,6 +577,8 @@
  country_te_rb_diversity_weight_mult_desc:0 "How much of the country's Regional Diversity weighs on its administration: fewer taxes collected in outlying states, a costlier bureaucracy and more radical movements."
  country_te_rc_pool_cap_share_add:0 "Members’ Research on the [concept_innovation] Cap"
  country_te_rc_pool_cap_share_add_desc:0 "The share of what the members of this country's Research Commons send it that is added to its weekly [concept_innovation] cap, beside the tenth the Commons adds itself."
+ country_te_satellite_ceiling_add:0 "Satellite Network Ceiling"
+ country_te_satellite_ceiling_add_desc:0 "How strong a [concept_te_satellite_network] can grow"
  country_te_soldiers_caste_acceptance_max_add:0 "Maximum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]"
  country_te_soldiers_caste_acceptance_max_add_desc:0 "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_caste$ [concept_social_class] won't be able to exceed"
  country_te_soldiers_caste_acceptance_min_add:0 "Minimum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]"

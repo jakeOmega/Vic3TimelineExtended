@@ -1265,6 +1265,10 @@ te_nation_src_space_count = {
 		limit = { has_modifier = te_orbital_debris }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_sat_network }
+		add = 1
+	}
 }
 
 # Used by: the monthly pulse, for te_nation_src_commons
@@ -5059,6 +5063,10 @@ te_nation_types_science_and_space_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_sat_network }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_innovation_given }
 		add = 1
 	}
@@ -5468,6 +5476,10 @@ te_nation_group_space_and_seabed_count = {
 		limit = { has_modifier = te_orbital_debris }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_sat_network }
+		add = 1
+	}
 }
 
 # Used by: the country_space_race_progress_mult row
@@ -5566,6 +5578,33 @@ te_nation_type_building_orbital_battlestation_throughput_add_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = te_orbital_debris }
+		add = 1
+	}
+}
+
+# Used by: the unit_army_offense_mult row
+te_nation_type_unit_army_offense_mult_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_sat_network }
+		add = 1
+	}
+}
+
+# Used by: the unit_army_defense_mult row
+te_nation_type_unit_army_defense_mult_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_sat_network }
+		add = 1
+	}
+}
+
+# Used by: the building_electrics_industry_throughput_add row
+te_nation_type_building_electrics_industry_throughput_add_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_sat_network }
 		add = 1
 	}
 }

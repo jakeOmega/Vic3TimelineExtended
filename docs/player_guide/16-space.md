@@ -324,15 +324,17 @@ for that milestone's state and the name for the milestones achieved and colonies
 held. The other powers are listed afresh at the start of each month. Unlike
 Rivals, the list includes powers with no milestone under way.
 
-Orbit gathers what anti-satellite strikes and debris mean for you now:
+Orbit gathers your satellites, strikes on them and debris:
 
 | Row | Shows |
 |---|---|
 | Orbital Debris | The index and its tier, as in a journal entry's Mission Control, which on the tab leaves it to this row (see [Orbital debris](#orbital-debris)). |
-| Our Satellites | Intact, Disrupted or None in Orbit. Hover it for the months a disruption has left, or how long until anyone can strike you again. |
+| Satellite Network | Your network's strength and its ceiling (see [The Satellite Network](#the-satellite-network)). Hover it for last month's gain and losses and what it gives you. |
+| An enemy's network | While you are at war with a country that has one: its strength, and what your campaign destroyed last month. |
+| Extra Launches | Your order for replacements, with buttons to change it and one to halt or resume your strikes. |
 | Anti-Satellite Strikes So Far | The strikes since the game began. Hover it for who struck whom last, and when. |
 | Anti-Satellite Moratorium | Not Adopted, Bound or Not Bound (see [The anti-satellite moratorium](10-united-nations.md#the-anti-satellite-moratorium)). |
-| Our Anti-Satellite Strike | Ready once you have Guided Missiles and a Space Program. Hover it for what is missing, or for the countries at war with you that have something in orbit to strike, each marked if it was struck in the last 12 months. |
+| Our Anti-Satellite Strike | Ready once you have Guided Missiles and a Space Program. Hover it for what is missing, or for the countries at war with you that have satellites, and how strong their networks are. |
 
 Another country's National Info shows its Space Race tab too, less its
 approach, setback risk, Mission Control, Rivals and strike row. Its progress
@@ -2308,8 +2310,7 @@ At war, holding Earth orbit supports your troops: while your fleets at Earth
 outmatch the enemy's there, or face none, you get Orbital Superiority, up to
 +10% offense and +5% defense for your units. It grows with the margin, and is
 full when you have twice the enemy's strength at Earth, or 10 against none;
-without a Space Command your fleets count half. It stands beside the
-anti-satellite strike's Orbital Network Disrupted.
+without a Space Command your fleets count half.
 
 Nothing is launched, built or fired from a state its owner doesn't control.
 While your Space Program's state is occupied, nothing leaves Earth, no module is
@@ -2404,13 +2405,15 @@ index, from 0 to 100. It has two parts. Debris in low orbits is dragged down by
 the upper atmosphere within a few years: 1.5% of it goes each month. Debris in
 high orbits stays for a century, losing 0.05% a month. Every running Space
 Program adds 0.01 to the low orbits each month, so six programs keep about 4
-points up, and each [anti-satellite strike](#the-anti-satellite-strike) adds 6
-to each part.
+points up, and an [anti-satellite strike](#the-anti-satellite-strike) adds up to
+0.6 for each point of a network it destroys, half to each part.
 
 Mission Control shows the index on every milestone's journal entry, as "Orbital
 Debris: 12.3 (Clear)"; the Space Race tab shows it once, in its Orbit section.
-Hover it for the two parts, what the index costs you now and who is cleaning it
-up.
+Hover it for the two parts, what the index costs you now, who is cleaning it up,
+and whose strikes added how much this year and last. A notification tells you
+when a campaign against satellites begins anywhere, and when the index climbs by
+ten points or reaches a new tier. The Popups window can switch both off.
 
 | Tier | Index | What changes |
 |---|---|---|
@@ -2427,6 +2430,7 @@ Battlestation, an Extraplanetary Mine or a Resort Colony.
 |---|---|---|
 | +1% setback risk | +50% | +100% (risk still stops at 50% a month) |
 | −0.3% space race pace | −15% | −30% (pace never drops below 0.5 a month) |
+| −0.5% of your [Satellite Network's](#the-satellite-network) ceiling | −25% | −50% |
 | −0.2% throughput for Extraplanetary Mines, Resort Colonies, Space Elevators, Orbital Battlestations and Solar Receivers | −10% | −20% |
 
 Nothing stops: your milestones keep moving, and every cost fades as the debris
@@ -2470,30 +2474,90 @@ several cleaners, or better technology. AI powers that use orbit take the
 decision once debris is Cluttered, more readily at Hazardous, if their weekly
 surplus covers the method's Launch Capacity.
 
+### The Satellite Network
+
+A country with a Space Program has a Satellite Network, with a strength from 0 to
+100. Technology sets its ceiling:
+
+| Technology | Era | Ceiling |
+|---|---|---|
+| Reconnaissance Satellites | 7 | +10 |
+| Satellite Communications | 7 | +10 |
+| Precision Guided Munitions | 8 | +5 |
+| Network Centric Warfare | 9 | +10 |
+| Reusable Rocketry | 10 | +15 |
+| Quantum Communications | 11 | +10 |
+| Space Militarization | 11 | +10 |
+| Orbital Manufacturing | 12 | +15 |
+| Space Elevator | 13 | +15 |
+
+Its strength helps you all the time, in peace as in war:
+
+| Bonus | At 20 | At 50 | At 100 |
+|---|---|---|---|
+| [Air wing](13-military.md#strategic-air-war) effectiveness, multiplying every other bonus | ×1.1 | ×1.25 | ×1.5 |
+| Army offense and defense | +4% | +10% | +20% |
+| Damage to cities from raids on industry and infrastructure | −20% | −50% | −75% |
+| Electronics Industries' throughput | +4% | +10% | +20% |
+
+It also serves [nuclear command](14-nuclear.md): what Satellite Communications
+adds to reliability and Command Redundancy, and how rarely a false warning is
+believed, follow how much of your network is up. If an ally in the same war has a
+network more than twice as strong as yours, or you have none, your forces use
+half of theirs.
+
+The network regains 5% of its ceiling each month. To go faster, order Extra
+Launches in the Orbit section: a limit in points a month, or Keep It Full. You buy
+only what the network needs. Each point takes 100 Launch Capacity a week, and
+once Launch Capacity costs half more than its base price, part of the order fails
+to arrive. AI powers spend up to 5% of their fixed income on it.
+
 ### The anti-satellite strike
 
 Anti-Satellite Strike is a diplomatic action against a country you are at war
-with. It needs Guided Missiles (era 7), a Space Program of your own, and a
-target with a Space Program, a Space Elevator, an Orbital Solar Collector or an
-Orbital Battlestation. A country can be struck once every 12 months, by anyone.
-The Orbit section of the [Space Race tab](#the-space-race-tab) shows whether
-you could strike and whom, the state of your own satellites, and the last
-strike anywhere.
+with. It needs Guided Missiles (era 7), a Space Program of your own, and a target
+with satellites. It opens a campaign. The first strike destroys a large share of
+the enemy's network, and each month after destroys 0.3 times that share of what
+is left, until you halt it in the Orbit section or the war ends. You can resume a
+halted campaign, but the opening strike comes once a war.
 
-| Who | What the strike does |
+The share is attack ÷ (attack + defense), from the best technology on each side:
+
+| Technology | Era | Attack | Defense |
+|---|---|---|---|
+| None | | 0 | 1 |
+| Guided Missiles | 7 | 1 | 1 |
+| Missile Defense Systems | 9 | 2 | 2 |
+| Directed Energy Defenses | 10 | | 4 |
+| Directed Energy Weapons | 11 | 4 | |
+| Orbital Weapon Platforms | 12 | 8 | 8, or 16 with an Orbital Battlestation |
+
+Equals destroy half at once. An era 8 country destroys a ninth of an era 12
+power's network, which is back in a few months.
+
+| Who | What a campaign costs |
 |---|---|
-| The target | Orbital Network Disrupted for a year: −10% unit offense and defense, −20% space race pace, and −25% throughput for its Space Elevators, Orbital Battlestations and Solar Receivers. It lasts six months if its Space Program runs the Mars Mission or a later method, and is half as strong if it has an Orbital Battlestation. It ends on its own. |
-| You | 5 infamy, 15 case strength at the UN (see [Grounds for UN censure](10-united-nations.md#grounds-for-un-censure)), twice both as a party to the [Moratorium on Destructive Anti-Satellite Tests](10-united-nations.md#the-anti-satellite-moratorium), and −30 relations with every other country that uses orbit. |
-| Everyone | 6 more debris in low orbits and 6 in high orbits, which your own program flies through too. |
+| You, at the start | 5 infamy, 15 case strength at the UN (see [Grounds for UN censure](10-united-nations.md#grounds-for-un-censure)), and −30 relations with every other country that uses orbit. |
+| You, each month | 0.3 infamy, and 10 Launch Capacity a week for each point of the target's ceiling, whether or not you hit much. |
+| Everyone | 0.6 [debris](#orbital-debris) for each point destroyed. Directed Energy Weapons leave half of that, and Orbital Weapon Platforms a quarter. |
 
-The strike suits a war against a power with more in orbit than you, whose
-fleet and space race lean on its satellites. Its debris and its diplomatic cost
-fall on you as well, and a strike in a crowded orbit can tip the world into a
-Kessler Cascade. AI powers strike rarely, only when the enemy has more in orbit
-than they do (its Space Program's mission plus its orbital megaprojects'
-levels), and almost never once debris is Hazardous, unless they are losing the
-war. Communications Disruption, the covert operation, interferes with a
-country's networks without the debris (see [The covert operations](11-influence.md#the-covert-operations)).
+A party to the [Moratorium on Destructive Anti-Satellite
+Tests](10-united-nations.md#the-anti-satellite-moratorium) pays twice the infamy
+and case strength.
+
+The target chooses an answer in the event Our Satellites Under Attack: set its
+launches to Keep It Full, open a campaign of its own for half the infamy, or take
+it to the UN, for 15 more case strength against the striker. Between equals,
+holding a network at its ceiling costs as much Launch Capacity as attacking it,
+so the larger launch industry wins. Beware a nuclear power: with its satellites
+gone, a false warning is up to twice as likely to be believed.
+
+AI powers open a campaign only if the first strike would destroy a quarter or
+more and they can pay for the months after, more readily when they are losing,
+and rarely against a nuclear power. They halt once debris is Hazardous, unless
+they are losing. Communications Disruption, the covert operation, interferes with
+a country's networks without the debris (see [The covert
+operations](11-influence.md#the-covert-operations)).
 
 ## Space race events
 

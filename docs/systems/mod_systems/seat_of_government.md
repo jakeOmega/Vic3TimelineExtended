@@ -16,6 +16,8 @@ The nuclear deterrent's steel, oil, explosives and electronic components work th
 
 A nuclear program's goods (`nuclear_program_goods_sets`, in sets of 4 steel, 5 engines, 5 tools and 10 electricity) go through `te_seat_program_refresh`, monthly. The steel shares the deterrent's line, so it has a modifier of its own, `te_seat_program_steel_purchase`, at the sets wanted with no 1 taken off: two purchases of one good add up on the one line, and the method's own unit comes off once.
 
+Launch Capacity for satellites and strikes on them (`te_seat_launch_units`, `satellites.md`) has a 1-unit line of its own and `te_seat_launch_purchase`, set in `te_seat_monthly`.
+
 ## Adding a Good
 
 Give the method a 1-unit `goods_input_<good>_add`, register `goods_input_<good>_mult`, add a purchase modifier and a `te_seat_<good>_units` value, and extend `te_seat_refresh` and `te_seat_on_building_built`. A shortage doesn't lower what the building buys or pays: it only cuts output, and this one has none.

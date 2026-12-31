@@ -252,7 +252,8 @@ nuclear_incident.1 = {
 						has_technology_researched = satellite_communications
 					}
 				}
-				factor = 0.5
+				# Half with every satellite up, none of it with none.
+				factor = te_sat_warning_factor
 			}
 			modifier = {
 				trigger = { nd_crisis_talks_open_either = yes }

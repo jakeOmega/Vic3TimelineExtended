@@ -1,0 +1,498 @@
+﻿# ============================================================================
+# THE SATELLITE NETWORK - docs/systems/mod_systems/satellites.md
+#
+# Country variables, all written by te_satellite_effects.txt:
+#   te_sat_net             the network's strength, 0 to its ceiling
+#   te_sat_use             what our forces work with: our own network, or half an ally's
+#   te_sat_limit           the player's limit on extra launches, points a month (1000 = none)
+#   te_sat_order           the extra points ordered for next month
+#   te_sat_campaign_units  the Launch Capacity our campaigns take a week
+#   te_sat_lost, te_sat_lost_shown, te_sat_gained   the month's losses so far, last month's, its gain
+#   te_sat_debris_year, te_sat_debris_prev          debris our strikes left, this year and last
+#   te_sat_foe             the enemy whose network the Orbit section shows
+#   te_sat_campaigns, te_sat_struck (lists)         whom we strike each month; whom we opened on in this war
+# ============================================================================
+
+# ---- Tuning ----
+te_sat_regain_share = 0.05
+te_sat_debris_ceiling_per_point = 0.005
+te_sat_ally_share = 0.5
+te_sat_air_per_point = 0.005
+te_sat_campaign_share = 0.3
+te_sat_units_per_point = 100
+te_sat_campaign_units_per_point = 10
+te_sat_debris_per_point = 0.6
+te_sat_campaign_infamy_base = 0.3
+te_sat_ai_income_share = 0.05
+te_sat_no_limit = 1000
+te_sat_notice_step = 10
+
+# ---- The network ----
+# What technology allows, before debris.
+te_sat_ceiling_tech = {
+	value = modifier:country_te_satellite_ceiling_add
+	min = 0
+	max = 100
+}
+te_sat_debris_takes = {
+	value = te_debris_index
+	multiply = te_sat_debris_ceiling_per_point
+	multiply = te_sat_ceiling_tech
+}
+te_sat_ceiling = {
+	value = te_sat_ceiling_tech
+	subtract = te_sat_debris_takes
+	min = 0
+}
+te_sat_net_own = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_net }
+		add = var:te_sat_net
+	}
+}
+te_sat_use_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_use }
+		add = var:te_sat_use
+	}
+}
+te_sat_order_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_order }
+		add = var:te_sat_order
+	}
+}
+te_sat_lost_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_lost }
+		add = var:te_sat_lost
+	}
+}
+te_sat_free_gain = {
+	value = te_sat_ceiling
+	multiply = te_sat_regain_share
+}
+# The part of an order that is delivered: all of it while Launch Capacity costs up to
+# half more than its base price, none at twice, the price of a good that can't be had.
+te_sat_supply = {
+	value = 0
+	market ?= {
+		mg:launch_capacity ?= { add = market_goods_pricier }
+	}
+	subtract = 0.5
+	min = 0
+	max = 0.5
+	multiply = -2
+	add = 1
+}
+te_sat_launched = {
+	value = te_sat_order_now
+	multiply = te_sat_supply
+}
+te_sat_net_next = {
+	value = te_sat_net_own
+	add = te_sat_free_gain
+	add = te_sat_launched
+	min = 0
+	max = te_sat_ceiling
+}
+# What next month would leave open under the ceiling, if it costs us what this one did.
+te_sat_need = {
+	value = te_sat_ceiling
+	subtract = te_sat_net_own
+	subtract = te_sat_free_gain
+	if = {
+		limit = { has_variable = te_sat_lost_shown }
+		add = var:te_sat_lost_shown
+	}
+	min = 0
+}
+# The AI buys up to a share of its fixed income.
+te_sat_ai_budget = {
+	value = fixed_income
+	multiply = te_sat_ai_income_share
+	min = 0
+}
+te_sat_point_cost = {
+	value = te_sat_units_per_point
+	multiply = sr_launch_capacity_unit_price
+	min = 1
+}
+te_sat_limit_now = {
+	value = 0
+	if = {
+		limit = { is_ai = yes }
+		if = {
+			limit = { in_default = no scaled_debt < 0.5 }
+			add = te_sat_ai_budget
+			divide = te_sat_point_cost
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_sat_limit }
+		add = var:te_sat_limit
+	}
+}
+te_sat_order_wanted = {
+	value = te_sat_need
+	max = te_sat_limit_now
+}
+te_sat_need_whole = {
+	value = te_sat_need
+	ceiling = yes
+}
+
+# ---- What it buys: the Seat of Government's order, in units a week ----
+te_sat_launch_units = {
+	value = te_sat_order_now
+	multiply = te_sat_units_per_point
+}
+te_sat_campaign_units_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_campaign_units }
+		add = var:te_sat_campaign_units
+	}
+}
+te_seat_launch_units = {
+	value = te_sat_launch_units
+	add = te_sat_campaign_units_now
+}
+te_seat_launch_mult = {
+	value = te_seat_launch_units
+	divide = te_seat_throughput_factor
+	subtract = 1
+}
+# What a campaign against this country takes a week. Scope: the target.
+te_sat_campaign_units_against = {
+	value = te_sat_ceiling
+	multiply = te_sat_campaign_units_per_point
+}
+
+# ---- What it gives ----
+te_sat_air_factor = {
+	value = te_sat_use_now
+	multiply = te_sat_air_per_point
+	add = 1
+}
+# What is left of the damage raids on industry and infrastructure do to the city around:
+# 1% less a point up to 50, and half that from there, 75% less at 100.
+te_sat_city_cut = {
+	value = te_sat_use_now
+	subtract = 50
+	min = 0
+	multiply = -0.5
+	add = te_sat_use_now
+	divide = 100
+}
+te_sat_city_factor = {
+	value = 1
+	subtract = te_sat_city_cut
+}
+# How much of the network its technology allows is up, 0 to 1: what nuclear command gets
+# of its satellites. All of it while the space race is off.
+te_sat_share_up = {
+	value = 1
+	if = {
+		limit = {
+			sr_space_race_on = yes
+			te_sat_ceiling_tech > 0
+		}
+		value = te_sat_use_now
+		divide = te_sat_ceiling_tech
+		max = 1
+	}
+}
+# A false warning is half as likely to be believed with every satellite up.
+te_sat_warning_factor = {
+	value = te_sat_share_up
+	multiply = -0.5
+	add = 1
+}
+
+# ---- The strike ----
+te_sat_attack = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = orbital_weapon_platforms }
+		add = 8
+	}
+	else_if = {
+		limit = { has_technology_researched = directed_energy_weapons }
+		add = 4
+	}
+	else_if = {
+		limit = { has_technology_researched = missile_defense_systems }
+		add = 2
+	}
+	else_if = {
+		limit = { has_technology_researched = guided_missiles }
+		add = 1
+	}
+}
+te_sat_defense = {
+	value = 1
+	if = {
+		limit = { has_technology_researched = orbital_weapon_platforms }
+		value = 8
+	}
+	else_if = {
+		limit = { has_technology_researched = directed_energy_defenses }
+		value = 4
+	}
+	else_if = {
+		limit = { has_technology_researched = missile_defense_systems }
+		value = 2
+	}
+	if = {
+		limit = {
+			has_technology_researched = orbital_weapon_platforms
+			any_scope_building = { is_building_type = building_orbital_battlestation }
+		}
+		multiply = 2
+	}
+}
+# The share of the network a strike destroys. Scope: the striker; scope:te_asat_target.
+te_sat_share = {
+	value = te_sat_attack
+	divide = {
+		value = te_sat_attack
+		add = scope:te_asat_target.te_sat_defense
+	}
+}
+# The same for the action's box and the AI. Scope: the striker; scope:target_country.
+te_sat_fc_share = {
+	value = te_sat_attack
+	divide = {
+		value = te_sat_attack
+		add = scope:target_country.te_sat_defense
+	}
+}
+te_sat_fc_now = {
+	value = 0
+	add = scope:target_country.te_sat_net_own
+}
+te_sat_fc_after = {
+	value = 1
+	subtract = te_sat_fc_share
+	multiply = te_sat_fc_now
+}
+te_sat_fc_air = {
+	value = te_sat_fc_now
+	subtract = te_sat_fc_after
+	multiply = te_sat_air_per_point
+	divide = {
+		value = te_sat_fc_now
+		multiply = te_sat_air_per_point
+		add = 1
+	}
+	multiply = 100
+}
+te_sat_fc_army = {
+	value = te_sat_fc_now
+	subtract = te_sat_fc_after
+	multiply = 0.2
+}
+te_sat_fc_month = {
+	value = te_sat_fc_share
+	multiply = te_sat_campaign_share
+	multiply = 100
+}
+te_sat_fc_units = {
+	value = 0
+	add = scope:target_country.te_sat_campaign_units_against
+}
+te_sat_fc_bill = {
+	value = te_sat_fc_units
+	multiply = sr_launch_capacity_unit_price
+}
+# The debris each destroyed point leaves: lasers burn a satellite out whole, and weapons in
+# orbit choose where the wreck falls.
+te_sat_debris_each = {
+	value = te_sat_debris_per_point
+	if = {
+		limit = { has_technology_researched = orbital_weapon_platforms }
+		multiply = 0.25
+	}
+	else_if = {
+		limit = { has_technology_researched = directed_energy_weapons }
+		multiply = 0.5
+	}
+}
+te_sat_fc_debris = {
+	value = te_sat_fc_now
+	subtract = te_sat_fc_after
+	multiply = te_sat_debris_each
+}
+te_sat_campaign_infamy = {
+	value = te_sat_campaign_infamy_base
+	if = {
+		limit = { te_asat_moratorium_party = yes }
+		multiply = te_asat_moratorium_factor
+	}
+}
+te_asat_infamy_answer = {
+	value = te_asat_infamy
+	divide = 2
+}
+# Which enemy the Orbit section shows: one we strike first, then the strongest network.
+# Scope: the enemy; root = us.
+te_sat_foe_order = {
+	value = te_sat_net_own
+	if = {
+		limit = {
+			root = {
+				has_variable_list = te_sat_campaigns
+				is_target_in_variable_list = { name = te_sat_campaigns target = prev }
+			}
+		}
+		add = 1000
+	}
+}
+te_sat_debris_tally = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_debris_year }
+		add = var:te_sat_debris_year
+	}
+	if = {
+		limit = { has_variable = te_sat_debris_prev }
+		add = var:te_sat_debris_prev
+	}
+}
+te_debris_tier_now = {
+	value = 0
+	if = {
+		limit = { te_debris_index >= te_debris_tier_cluttered }
+		add = 1
+	}
+	if = {
+		limit = { te_debris_index >= te_debris_tier_hazardous }
+		add = 1
+	}
+	if = {
+		limit = { te_debris_index >= te_debris_kessler_threshold }
+		add = 1
+	}
+}
+
+# ---- What the panels print ----
+te_sat_d_bar = {
+	value = te_sat_net_own
+	divide = 100
+}
+te_sat_d_foe_net = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_foe exists = var:te_sat_foe }
+		var:te_sat_foe = { add = te_sat_net_own }
+	}
+}
+te_sat_d_foe_ceiling = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_foe exists = var:te_sat_foe }
+		var:te_sat_foe = { add = te_sat_ceiling }
+	}
+}
+te_sat_d_foe_bar = {
+	value = te_sat_d_foe_net
+	divide = 100
+}
+te_sat_d_foe_lost = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_foe exists = var:te_sat_foe }
+		var:te_sat_foe = {
+			if = {
+				limit = { has_variable = te_sat_lost_shown }
+				add = var:te_sat_lost_shown
+			}
+		}
+	}
+}
+# 0 no such enemy, 1 not struck, 2 struck each month, 3 struck in this war and halted.
+te_sat_d_foe_state = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_sat_foe
+			exists = var:te_sat_foe
+			has_war_with = var:te_sat_foe
+		}
+		value = 1
+		if = {
+			limit = {
+				has_variable_list = te_sat_campaigns
+				is_target_in_variable_list = { name = te_sat_campaigns target = var:te_sat_foe }
+			}
+			value = 2
+		}
+		else_if = {
+			limit = {
+				has_variable_list = te_sat_struck
+				is_target_in_variable_list = { name = te_sat_struck target = var:te_sat_foe }
+			}
+			value = 3
+		}
+	}
+}
+te_sat_d_lost = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_lost_shown }
+		add = var:te_sat_lost_shown
+	}
+}
+te_sat_d_gained = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_gained }
+		add = var:te_sat_gained
+	}
+}
+te_sat_d_air = {
+	value = te_sat_air_factor
+	subtract = 1
+	multiply = 100
+}
+te_sat_d_army = {
+	value = te_sat_use_now
+	multiply = 0.2
+}
+te_sat_d_city = {
+	value = te_sat_city_cut
+	multiply = 100
+}
+te_sat_d_supply = {
+	value = te_sat_supply
+	multiply = 100
+}
+te_sat_d_bill = {
+	value = te_seat_launch_units
+	multiply = sr_launch_capacity_unit_price
+}
+# 0 off, 1 up to a limit, 2 no limit.
+te_sat_d_setting = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sat_limit }
+		value = 1
+		if = {
+			limit = { var:te_sat_limit >= te_sat_no_limit }
+			value = 2
+		}
+	}
+}
+# 1 while our forces use an ally's network.
+te_sat_d_borrowed = {
+	value = 0
+	if = {
+		limit = { te_sat_use_now > te_sat_net_own }
+		value = 1
+	}
+}
