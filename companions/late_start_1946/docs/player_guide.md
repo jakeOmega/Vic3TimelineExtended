@@ -219,7 +219,8 @@ party they belonged to until January 1, 1956, and choose for themselves
 afterward. A party governs whole: to bring in one of its interest groups, you
 take them all. Some groups belong to no party, such as the armed forces in most
 countries. In a one-party state, such as the Soviet Union, Turkey or the Dominican
-Republic, only the ruler's party is legal, and groups outside it have none.
+Republic, only the ruler's party is legal. Groups outside it have none until they join it,
+and then they govern too.
 
 The older leaders of 1946 don't die of old age before they did in fact, whoever plays
 their country. Adenauer, for example, can govern into the 1960s. Wars, coups and events

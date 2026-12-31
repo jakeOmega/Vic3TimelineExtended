@@ -158,20 +158,29 @@ te_late_start_check_parties = {
 	}
 }
 
-# Any scope, on January 28: self-check late_start_cabinets
+# Any scope, on January 28: self-check late_start_cabinets. The rural folk may govern too, but only in the party of the cabinet: the
+# engine draws groups without a party into the only legal one, and a party governs whole
 te_late_start_check_cabinets = {
 	c:RUS ?= {
 		if = {
 			limit = { is_player = no }
 			if = {
 				limit = {
-					ig:ig_trade_unions ?= { is_in_government = yes }
-					ig:ig_rural_folk ?= { is_in_government = no }
+					ig:ig_trade_unions ?= {
+						is_in_government = yes
+						save_temporary_scope_as = te_late_start_soviet_unions
+					}
+					ig:ig_armed_forces ?= { is_in_government = yes }
+					ig:ig_intelligentsia ?= { is_in_government = yes }
+					OR = {
+						ig:ig_rural_folk ?= { is_in_government = no }
+						ig:ig_rural_folk ?= { party ?= { has_party_member = scope:te_late_start_soviet_unions } }
+					}
 				}
 				debug_log = "TE_SELF_CHECK OK late_start_cabinets the Soviet cabinet of 1946 governs"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN late_start_cabinets the Soviet Union is not governed by the cabinet of data/nations (trade unions, armed forces, intelligentsia)"
+				debug_log = "TE_SELF_CHECK BROKEN late_start_cabinets the Soviet Union is not governed by the cabinet of data/nations (trade unions, armed forces, intelligentsia), or the rural folk govern outside its party"
 			}
 		}
 	}
