@@ -199,7 +199,7 @@ class RenewableInvestmentCostTest(unittest.TestCase):
         """The subsidy counts state_te_renewable_power_add, so a method without it, or with another figure,
         would be paid wrongly and nothing would show it."""
         methods = load("common/production_methods/extra_pms.txt")
-        groups = load("common/production_method_groups/extra_pm_groups.txt")
+        groups = {k.split(":")[-1]: v for k, v in load("common/production_method_groups/extra_pm_groups.txt").items()}
         plant = load("common/buildings/06_zz_te_clean_power.txt")["building_renewable_energy_plant"]
         names = [m for g in plant["production_method_groups"] if g in groups for m in groups[g]["production_methods"]]
         made = {}
@@ -324,7 +324,7 @@ class PolicyDeclarationTest(unittest.TestCase):
         """The subsidy counts state_te_renewable_power_add, so a method without it, or with another figure,
         would be paid wrongly and nothing would show it."""
         methods = load("common/production_methods/extra_pms.txt")
-        groups = load("common/production_method_groups/extra_pm_groups.txt")
+        groups = {k.split(":")[-1]: v for k, v in load("common/production_method_groups/extra_pm_groups.txt").items()}
         plant = load("common/buildings/06_zz_te_clean_power.txt")["building_renewable_energy_plant"]
         names = [m for g in plant["production_method_groups"] if g in groups for m in groups[g]["production_methods"]]
         made = {}

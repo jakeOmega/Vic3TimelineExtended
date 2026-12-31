@@ -731,6 +731,11 @@ concept_te_aw_effectiveness = {
 }
 concept_te_aw_wing = {
 }
+# War in the News (docs/systems/mod_systems/war_news.md)
+concept_te_war_reporting = {
+}
+concept_te_conduct = {
+}
 concept_te_ct_network = {
 	shown_in_encyclopedia = no
 }

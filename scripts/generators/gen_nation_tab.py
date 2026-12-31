@@ -109,6 +109,8 @@ SECTIONS = {
         # The Legislature: the division on the bill under debate and the whip's price while it runs
         # (te_legislature_effects.txt)
         "te_leg_division", "te_leg_whip_cost",
+        # War in the News: the order for the cameras while a war lasts (te_tv_apply, te_war_news_effects.txt)
+        "te_tv_reporters_modifier", "te_tv_away_modifier",
     ),
     "society": (
         # Inheritance: a dynasty's continuity (event outcome)
@@ -545,7 +547,8 @@ SOURCE_GROUPS = {
     # Barracks doctrine, heir education, Liquid Democracy, the Legislature
     "governance": ("te_officer_academies_standing", "te_political_commissars_indoctrination",
                    "te_regimental_chaplains_ministry", "heir_ed_*",
-                   "te_continuous_vote", "te_leg_division", "te_leg_whip_cost"),
+                   "te_continuous_vote", "te_leg_division", "te_leg_whip_cost",
+                   "te_tv_reporters_modifier", "te_tv_away_modifier"),
     # Private Actors: the firms' patronage of the interest groups
     "private_actors": ("te_pa_patronage_*",),
     # A public broadly skilled in each of the census's six skills
@@ -626,6 +629,8 @@ TYPE_ROWS = {
             "country_authority_add", "country_authority_mult", "country_authority_cost_add",
             "country_bureaucracy_mult", "country_institution_cost_institution_health_system_mult",
             "country_institution_cost_institution_schools_mult", "country_institution_cost_institution_police_mult",
+            # the order for the cameras at the front
+            "country_te_war_reporting_mult",
         ),
         "legitimacy": (
             "country_legitimacy_base_add", "country_legitimacy_ideological_incoherence_mult",
