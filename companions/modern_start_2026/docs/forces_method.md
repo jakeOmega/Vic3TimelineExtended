@@ -93,7 +93,7 @@ whether it also holds ships that are *very* obsolete, such as the conventional c
 - **Former nuclear countries:** South Africa, Kazakhstan, Ukraine and Belarus count toward the nuclear taboo.
 
 The main mod's AI wants a few dozen warheads and would dismantle the rest. Five of its script values are therefore replaced: an AI
-country never cuts below its start arsenal, the nine do not disarm before 2046, and other AI countries build nothing before 2036.
+country never cuts below its start arsenal, builds at most half as many again before 2036 (and no more than the main mod's cap), the nine do not disarm before 2046, and other AI countries build nothing before 2036.
 Players are not held back.
 
 **No first strike by the AI before 2036.** In the fifth test game Russia fired a warhead on February 1, 2026. The main mod lets an AI
@@ -112,7 +112,7 @@ to end them, attacks someone they guarantee or strikes them in peacetime.
 
 ## Known limits
 
-- China's build-up comes only as far as the main mod's AI wants it.
+- China's build-up is held to 31 warheads before 2036, about 930 real ones, and comes only as far as the main mod's AI wants it.
 - Against the untuned economy of the first tests, military goods take a large share of output in North Korea, Eritrea, western
   Libya, Israel, Taiwan and the RSF's territory. That is for the economy tuning to settle.
 - Aircraft are units in armies. The main mod's air wings come on top of them where its air war is on
