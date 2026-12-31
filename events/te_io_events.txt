@@ -32,6 +32,10 @@ te_io_events.1 = {
 				desc = te_io_events.1.d_trd
 			}
 			triggered_desc = {
+				trigger = { scope:te_io_o ?= { var:te_io_k = 4 } }
+				desc = te_io_events.1.d_std
+			}
+			triggered_desc = {
 				trigger = { always = yes }
 				desc = te_io_events.1.d_con
 			}
@@ -48,9 +52,12 @@ te_io_events.1 = {
 		name = te_io_events.1.a
 		trigger = {
 			scope:te_io_o ?= { has_tag = te_io_org }
-			influence >= te_io_price
+			te_io_can_pay = yes
 			te_io_unbound = yes
-			NOT = { has_variable = te_io_jn }
+			OR = {
+				scope:te_io_o = { te_io_seat_free = yes }
+				NOT = { has_variable = te_io_jn }
+			}
 		}
 		if = {
 			limit = { scope:te_io_o ?= { has_variable = te_io_sp } }
@@ -210,4 +217,20 @@ te_io_events.6 = {
 	trigger = { has_variable = te_io_pa }
 
 	immediate = { te_io_call_again = yes }
+}
+
+# A month of the country's Standing with Rome: ROOT must be the country (te_io_apply).
+te_io_events.7 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_ch_country_month = yes }
+}
+
+# A button on the Church's page was pressed: the modifiers alone, without a month's step.
+te_io_events.8 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_ch_refresh = yes }
 }

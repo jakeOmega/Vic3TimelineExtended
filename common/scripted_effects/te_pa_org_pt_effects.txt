@@ -570,6 +570,7 @@ te_pa_org_pl_take = {
 		limit = { has_variable = $LAW$ }
 		set_variable = { name = te_pa_org_pl_law value = var:$LAW$ }
 		set_variable = { name = te_pa_org_pl_until value = te_pa_org_pl_end }
+		te_pa_gen_od_from = { VAR = te_pa_org_pl_law TO = te_pa_org_pl_from }
 	}
 }
 
@@ -581,11 +582,26 @@ te_pa_org_pl_month = {
 	if = {
 		limit = { has_variable = te_pa_org_pl_law }
 		if = {
-			limit = { te_pa_law_pledge_kept = { IN_FORCE = te_pa_org_pl_in_force } }
+			limit = { NOT = { has_variable = te_pa_org_pl_from } }
+			te_pa_gen_od_from = { VAR = te_pa_org_pl_law TO = te_pa_org_pl_from }
+		}
+		if = {
+			limit = { te_pa_law_pledge_kept = { IN_FORCE = te_pa_org_pl_in_force AS_GOOD = te_pa_org_pl_as_good FROM = te_pa_org_pl_from } }
 			te_pa_favor_set = { BY = te_pa_org_pl_kept_fv_value WHY = petition }
 			set_variable = { name = te_pa_org_pl_kept_month value = te_history_month_index }
 			te_pa_org_pl_line = { VERB = 390 }
+			if = {
+				limit = { te_pa_org_pl_in_force = no }
+				scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_as_good value = 1 } }
+			}
 			te_pa_pje_end = { KIND = 2 HOW = 1 }
+			te_pa_org_pl_drop = yes
+			te_pa_row_sync = yes
+		}
+		# Its deadline, with a law in force it likes no less than the pledged one: moot, nothing gained or lost.
+		else_if = {
+			limit = { te_pa_law_pledge_moot = { UNTIL = te_pa_org_pl_until ENACTING = te_pa_org_pl_enacting NO_WORSE = te_pa_org_pl_no_worse } }
+			te_pa_pje_end = { KIND = 2 HOW = 4 }
 			te_pa_org_pl_drop = yes
 			te_pa_row_sync = yes
 		}
@@ -625,6 +641,7 @@ te_pa_org_pl_drop = {
 	te_pa_drop = { VAR = te_pa_org_pl_law }
 	te_pa_drop = { VAR = te_pa_org_pl_until }
 	te_pa_drop = { VAR = te_pa_org_pl_ext }
+	te_pa_drop = { VAR = te_pa_org_pl_from }
 }
 
 # ---------------------------------------------------------------------------

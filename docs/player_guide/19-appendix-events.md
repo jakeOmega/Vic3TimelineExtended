@@ -100,13 +100,16 @@ country with a candidate. You can stoke the movement (a claim on another
 homeland state, 1 infamy, −10 relations), fund cultural ties (+15 relations and
 a five-year bond that makes a later union likelier), demand a state back, or
 wait. A demand gives the target a choice: cede the state, or refuse and face
-your diplomatic play to take it. When the target is another country's subject
-and agrees to cede, "Agrees to Cede" asks its overlord to allow the cession or
-forbid it. When the target is your own subject and refuses, "Refuses to Cede"
-lets you compel the cession or let the refusal stand. When an irredentist opens
-a play against a subject, "Moves Against" asks the subject's overlord whether to
-stand by it. "An Opportunity for Union"
-fires when relations with a candidate are warm and lets you propose a union.
+your diplomatic play to take it.
+
+When the target is another country's subject and agrees to cede, "Agrees to
+Cede" asks its overlord to allow the cession or forbid it. When the target is
+your own subject and refuses, "Refuses to Cede" lets you compel the cession or
+let the refusal stand. When an irredentist opens a play against a subject,
+"Moves Against" asks the subject's overlord whether to stand by it.
+
+"An Opportunity for Union" fires when relations with a candidate are warm and
+lets you propose a union.
 
 ## Cultural hegemony event list
 
@@ -192,7 +195,7 @@ country that is made a subject and freed again can see them again.
 | Whose Country Is This? | A former colony bordering another newly freed country | Demand new borders (a claim on the neighbor's border state, and a lasting dispute), ask for mediation (the mediators may find for us, for the neighbor, or split the difference; the higher-ranked country is favored), or recognize the border and offer a five-year truce (the rewards come only if the neighbor accepts in The Line on the Map) |
 | The Strongman's Promise | A former colony with a revolutionary movement, primary cultures below half its population, or radical soldiers | Military rule, democracy or a one-party state |
 | The Non-Aligned Path | A former colony below great power rank while one great power condemns colonialism and another backs it | Non-alignment, or side with either power |
-| Those Who Stayed | A new country formed by a release or a war of independence, a month on, where 10,000 or more of its old ruler's people stayed | Guarantee their place (their skills stay, relations with the old ruler +20, the Petty Bourgeoisie disapprove), push about half of them out (relations −25, the Petty Bourgeoisie and Landowners approve, and their skills leave), or let each family choose (about one in five more leave) |
+| Those Who Stayed | A new country formed by a release or a war of independence, a month on, where 10,000 or more of its old ruler's people stayed | Guarantee their place (their skills stay, relations with the old ruler +20, the Petite Bourgeoisie disapprove), push about half of them out (relations −25, the Petite Bourgeoisie and Landowners approve, and their skills leave), or let each family choose (about one in five more leave) |
 | The Patron's Price | A former colony whose war of independence a great power armed, five, ten or fifteen years on (by chance, likelier the more was sent), once its politics are opposed to that power's | Renounce the debt (no more favor owed, relations −50, +5 legitimacy decaying over five years), send fighters into the patron's colonies (relations −80, 10 infamy, radicals and a year of falling stability in its colonies; only if it has any), or keep faith (relations +10, the Intelligentsia disapprove) |
 | Whose Language Do We Dream In? | A former colony with no homeland of its own cultures, whose capital is the homeland of a culture living there | Make the capital's native cultures your primary cultures, or keep the colonial-era identity |
 
@@ -202,10 +205,12 @@ the era has begun, whenever a foreign country of minor rank or above owns more
 than 5% of its GDP. It can seize everything, nationalize strategic sectors or
 protect foreign property. Under Expanded Nationalization, the first also takes
 the largest owner's buildings and the second gives that owner notice ([Foreign
-property](03-economy.md#foreign-property)). If it seizes everything, a great-power old ruler still
-running the Colonial Empire entry may face The Crisis: send the fleet, impose
-sanctions or accept. Sending the fleet brings Gunboats in the Harbor to every
-other great power, which can condemn the intervention, back it or stay out.
+property](03-economy.md#foreign-property)).
+
+If it seizes everything, a great-power old ruler still running the Colonial
+Empire entry may face The Crisis: send the fleet, impose sanctions or accept.
+Sending the fleet brings Gunboats in the Harbor to every other great power,
+which can condemn the intervention, back it or stay out.
 
 ## World War event list
 

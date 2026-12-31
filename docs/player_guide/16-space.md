@@ -1,26 +1,22 @@
 # The space race
 
-The space race is a sequence of journal entries in which the world's
-recognized powers compete to reach space milestones, from a first suborbital flight to colonies in
-the Kuiper Belt. The first country to finish each of the six single-goal
-milestones, or to found a colony on the Moon, keeps a larger permanent reward
-than anyone who follows. The entries
-start to appear once you research Rocketry in era 6, but you need a Space
-Program building, unlocked by Guided Missiles in era 7, before any of them can
-make progress. The Space Race game rule controls the system; with it off, the
-journal entries and their events never appear. Its Full Colonies setting, the
-default, and its Simple Colonies setting also make colony fleets take months or
-years to arrive, give colonies settlers and modules, tie Extraplanetary Mines to
-the room colonies give, let a colony change hands, and let colonies grow
-restless and break away (see [Colony fleets in
-flight](#colony-fleets-in-flight), [Colony settlers](#colony-settlers),
-[Colony modules](#colony-modules), [Extraplanetary Mine
-room](#extraplanetary-mine-room), [Resort Colony room](#resort-colony-room),
-[Ceding a colony](#ceding-a-colony) and
-[Colony autonomy and free colonies](#colony-autonomy-and-free-colonies)).
-Full Colonies adds warships in space: fleets you build, move between the
-planets and fight with, to blockade, seize or destroy colonies, and to hold
-Earth orbit (see [Space fleets](#space-fleets)).
+The space race is a sequence of journal entries in which the world's recognized
+powers compete to reach space milestones, from a first suborbital flight to
+colonies in the Kuiper Belt. The first country to finish each of the six
+single-goal milestones, or to found a colony on the Moon, keeps a larger
+permanent reward than anyone who follows.
+
+The entries start to appear once you research Rocketry in era 6, but you need a
+Space Program building, unlocked by Guided Missiles in era 7, before any of them
+can make progress. The Space Race game rule controls the system. Its settings
+decide how much of the system you play:
+
+| Setting | What it adds |
+|---|---|
+| Full Colonies (the default) | Everything in this chapter. On top of Simple Colonies, you build warships, move them between the planets, blockade, seize or destroy colonies with them and fight for Earth orbit (see [Space fleets](#space-fleets)). |
+| Simple Colonies | Colony fleets take months or years to arrive ([Colony fleets in flight](#colony-fleets-in-flight)), and colonies have [settlers](#colony-settlers) and [modules](#colony-modules), give room for [Extraplanetary Mines](#extraplanetary-mine-room) and [Resort Colonies](#resort-colony-room), can [change hands](#ceding-a-colony) and can grow restless and [break away](#colony-autonomy-and-free-colonies). |
+| Races Only | The milestones and the race for colony sites. A colony is founded at once and is only a permanent bonus. |
+| Space Race Disabled | Nothing: the journal entries and their events never appear. |
 
 ## Joining the space race
 
@@ -37,16 +33,18 @@ The Space Program is a monument in your capital, and every milestone depends on
 it. It is a single, government-built building with a very high construction
 cost, but you don't have to build it: once you research Guided Missiles, the
 decision Found a Space Program places it in your capital at once, with no
-construction cost, running Earth Orbit. It is removed if the state stops being
-your capital, for example when you lose it in a war or move your capital. It
-employs 40,000 engineers, professionals and clerks and consumes Launch Capacity, the
-good your Aerospace Industry makes. The name of your space agency follows your
-laws, and the word for its crews (astronauts, cosmonauts, taikonauts) follows your
-primary cultures. The agency's weekly bill is what the program really
-costs; the Budget panel's Breakdown tab lists it under Program Costs, in the
-Space Race row. The building can't be demolished from its panel: to stop paying,
-take the decision Close the Space Program, which removes it and fails every
-running milestone.
+construction cost, running Earth Orbit.
+
+It employs 40,000 engineers, professionals and clerks and consumes Launch
+Capacity, the good your Aerospace Industry makes. It is removed if its state
+stops being your capital, for example when you lose the state in a war or move
+your capital. The name of your space agency follows your laws, and the word for
+its crews (astronauts, cosmonauts, taikonauts) follows your primary cultures.
+
+The agency's weekly bill is what the program really costs; the Budget panel's
+Breakdown tab lists it under Program Costs, in the Space Race row. The building
+can't be demolished from its panel: to stop paying, take the decision Close the
+Space Program, which removes it and fails every running milestone.
 
 Its production method decides which milestones you can run. Each method includes
 everything the ones before it allow, so you only ever need the highest one your
@@ -74,9 +72,11 @@ mission whose bill is at most a tenth of its government's income. It drops to a
 cheaper mission after six months over a fifth, and to Earth Orbit at once while
 the country is in default or bankrupt. A milestone that mission carries that is
 three quarters done and still advancing holds the drop, for up to three more
-years. After a drop it waits five years before it climbs again. An AI that can't pay even for Earth Orbit for a year pulls its program
-down and founds no other for five years. So expect AI rivals to race only as far
-as their budgets reach.
+years.
+
+After a drop it waits five years before it climbs again. An AI that can't pay
+even for Earth Orbit for a year pulls its program down and founds no other for
+five years. So expect AI rivals to race only as far as their budgets reach.
 
 ### Moving to the next mission
 
@@ -170,8 +170,7 @@ Below them, the Progress bar fills toward the goal. Beside it are your progress,
 the goal and this month's pace, as in "124 / 200 (+3.5/mo)". Hover the bar for
 the reward for finishing first and for finishing later. Hover the pace for where
 it comes from: each source that adds progress every month, each that multiplies
-it, and the pace that results, which is never below 0.5. Every running milestone
-gains the same pace.
+it, and the pace that results. Every running milestone gains the same pace.
 
 At the foot of the overview, the Program row has an icon for each entry, in
 order. An icon is lit once you have achieved that milestone, with a flag if you
@@ -209,18 +208,24 @@ at the top of the screen, naming the milestone. With an open band a rival up to
 half the goal behind you can set it off; an agent network in the rival narrows
 it.
 
-Solar System Colonization's overview shows its stage (Stage: the Moon, then Stage: 2 of 5) in place
-of the first, and its bar is Next Colony, the progress toward your next colony
-(under Full Colonies, Colony Ships: the colony ships waiting at Earth with the
-bar).
+### The colonization panel
+
+Solar System Colonization's overview shows its stage (Stage: the Moon, then
+Stage: 2 of 5) in place of the first, and its bar is Next Colony, the progress
+toward your next colony (under Full Colonies, Colony Ships: the colony ships
+waiting at Earth with the bar).
+
 While a full bar waits for a launch window, Staged in Orbit gives the progress
 built so far in colony fleets ("1.4 fleets"); hover it for each destination's
-next window. Under the bar, the Sites pie counts the 40 sites: gold for your
-colonies, red for other powers' and gray for the sites no one holds; hover it
-for the counts. Its Mission Control adds Next Windows, a table of the
-destinations your next colony fleet can reach: each one's next window and how
-long the fleet takes to get there by your drive (see [Launch
-windows](#launch-windows)).
+next window.
+
+Under the bar, the Sites pie counts the 40 sites: gold for your colonies, red
+for other powers' and gray for the sites no one holds; hover it for the counts.
+
+Its Mission Control adds Next Windows, a table of the destinations your next
+colony fleet can reach: each one's next window and how long the fleet takes to
+get there by your drive (see [Launch windows](#launch-windows)).
+
 While the program isn't running, because every site is claimed or your Space
 Program no longer runs the method it needs, the approach reads Idle, the risk
 and progress rows are hidden, and Mission Control shows only the Mission
@@ -251,29 +256,32 @@ were last on stays chosen while you play:
 | Mission Control | Mission Control (with Next Windows) and Rivals, as every milestone has. Shown first. |
 | Fleets | Colony Fleets, then under Full Colonies Space Command and Space Fleets. |
 | Colonies | Colonies. |
-| Solar System | Solar System. The colonies' rules come last on the Space Race's Help page, under How Solar Colonization Works. |
+| Solar System | The map and list of every site (see [Who holds a colony](#who-holds-a-colony)). |
 
-In the Timeline Extended window's Full Screen the four show at once, with no
-tab buttons: Mission Control and Solar System under the overview, Colonies in
-the middle column (folded until you open it), and Fleets in the right-hand
-column above Space Powers.
+The colonies' rules come last on the Space Race's Help page, under How Solar
+Colonization Works. In the Timeline Extended window's Full Screen the four tabs
+show at once, with no tab buttons: Mission Control and Solar System under the
+overview, Colonies in the middle column (folded until you open it), and Fleets
+in the right-hand column above Space Powers.
 
-Colonies (open) has a box for every site you hold, with Colonies Held (out of
-40) at the top. Each box has a small icon for the kind of body it is on (the Moon, Mars,
-the asteroids, a moon of Jupiter, Saturn, Uranus or Neptune, Venus, Mercury, or a
-dwarf planet). Hovering its name shows the colony's permanent effects, and
-clicking it, or the arrow beside it, opens the colony's page in a window of its
-own, Our Colonies. The page sets out People, Autonomy, (under Full Colonies)
-Defenses and, with In-Situ Resource Utilization, the colony's Extraplanetary Mine
-levels on the left, and Modules on the right,
-each with its control beside its heading (the settler priority, Clear, Abandon,
-and Revoke while the colony has a charter),
-its figures in tiles and every module on a line of its own with its full name,
-with buttons to queue one more level or take levels down.
+Colonies (open) has a box for every site you hold, with Colonies Held (out
+of 40) at the top. Each box has a small icon for the kind of body it is on (the
+Moon, Mars, the asteroids, a moon of Jupiter, Saturn, Uranus or Neptune, Venus,
+Mercury, or a dwarf planet).
+
+Hovering its name shows the colony's permanent effects. Clicking it, or the
+arrow beside it, opens the colony's page in a window of its own, Our Colonies.
+On the left are People, Autonomy, Defenses (under Full Colonies) and, with
+In-Situ Resource Utilization, the colony's Extraplanetary Mine levels. On the
+right are its Modules, each on a line of its own with buttons to queue one more
+level or take levels down. A section's controls are beside its heading: the
+settler priority, Clear, Abandon, and Revoke while the colony has a charter.
+
 Every colony you hold is listed down the window's left side: click one to see
 its page without closing the window. Escape, the close button or a click outside
-the window closes it. Back in the list, the buttons above the rows switch what each box
-shows:
+the window closes it.
+
+Back in the list, the buttons above the rows switch what each box shows:
 
 | View | Shows | Above the rows |
 |---|---|---|
@@ -304,15 +312,17 @@ milestones too. Both start open.
 
 Space Powers puts your own program first, then every other power that has
 started the race, furthest along first: the most milestones achieved, then the
-most colonies and the furthest milestone under way. Each row is the country's name, its program as the same
-eight icons as the Program row (lit once achieved, with a flag for a first,
-half-lit while under way, except Lunar Colony, faint otherwise) and its furthest milestone under way
-with its progress, as in "Moon Landing: 35%–85%". Your own progress is exact.
-Another power's is an estimate, in the same band as the Rivals rows, which an
-agent network in its country narrows. Hover an icon for that milestone's state
-and the name for the milestones achieved and colonies held. The other powers are
-listed afresh at the start of each month. Unlike Rivals, the list includes
-powers with no milestone under way.
+most colonies and the furthest milestone under way. Each row is the country's
+name, its program as the same eight icons as the Program row (lit once achieved,
+with a flag for a first, half-lit while under way, except Lunar Colony, faint
+otherwise) and its furthest milestone under way with its progress, as in "Moon
+Landing: 35%–85%".
+
+Your own progress is exact. Another power's is an estimate, in the same band as
+the Rivals rows, which an agent network in its country narrows. Hover an icon
+for that milestone's state and the name for the milestones achieved and colonies
+held. The other powers are listed afresh at the start of each month. Unlike
+Rivals, the list includes powers with no milestone under way.
 
 Orbit gathers what anti-satellite strikes and debris mean for you now:
 
@@ -347,18 +357,21 @@ the milestone's cost factor for Safe and twice that for Ambitious, so 30 and 60
 a week on the Moon Landing.
 
 Approach, funding and mission choices apply to your whole program, not to the
-milestone they sit on, for as long as that milestone runs. Their modifiers appear on each milestone's journal entry,
-but the game adds them up for your country as a whole: every running milestone
-moves at the same pace, and every milestone's base risk is
-scaled by the same total. A Safe approach on one milestone cuts the risk on all
-of them, including those on Ambitious, and an Ambitious one speeds up all of
-them, including those on Safe. They stack: two Ambitious milestones add +100%
-progress, and two Safe ones bring every milestone down to the 1% floor. What
-stays with each milestone is its innovation cost and the kind of setback it
-suffers, which follows its own approach (see [Space race
-setbacks](#space-race-setbacks)). Setback risk never drops below 1% a month or
-rises above 50%. The panel's pace and risk figures are the ones the game uses.
-They follow a change within a few days, so check them a week after it.
+milestone they sit on, for as long as that milestone runs. Their modifiers
+appear on each milestone's journal entry, but the game adds them up for your
+country as a whole: every running milestone moves at the same pace, and every
+milestone's base risk is scaled by the same total. A Safe approach on one
+milestone cuts the risk on all of them, including those on Ambitious, and an
+Ambitious one speeds up all of them, including those on Safe.
+
+They also stack: two Ambitious milestones add +100% progress, and two Safe ones
+bring every milestone down to the 1% floor. What stays with each milestone is
+its innovation cost and the kind of setback it suffers, which follows its own
+approach (see [Space race setbacks](#space-race-setbacks)). Setback risk never
+drops below 1% a month or rises above 50%.
+
+The panel's pace and risk figures are the ones the game uses. They follow a
+change within a few days, so check them a week after it.
 
 ### Mission profile choices
 
@@ -380,22 +393,24 @@ whatever the funding and approach, and its reward fades over twenty years.
 
 ## Space race funding and cost
 
-Each milestone has its own funding level, from 0 to six levels past your cap. The cap starts
-at 3 and rises with technology: thirteen space-related technologies from era 7
-to era 11 raise it by 1 each, and Cislunar Infrastructure (era 10), three
-technologies in era 12 and Microfusion Cells in era 13 raise it by 2 each. With
-all of them the cap is 13 by the end of era 10, 18 by the end of era 11, 24 by
-the end of era 12 and 26 in era 13. Tier V of the
-Advanced Research power bloc principle, its highest, adds another level.
+Each milestone has its own funding level, from 0 to six levels past your cap.
+The cap starts at 3 and rises with technology. Thirteen space-related
+technologies from era 7 to era 11 raise it by 1 each. Cislunar Infrastructure
+(era 10), three technologies in era 12 and Microfusion Cells in era 13 raise it
+by 2 each. With all of them the cap is 13 by the end of era 10, 18 by the end of
+era 11, 24 by the end of era 12 and 26 in era 13. Tier V of the Advanced
+Research power bloc principle, its highest, adds another level.
 
-Every funding level up to the cap, on any milestone, adds 0.5 to your monthly pace, and so to
-every running milestone. It also raises the Space Program's throughput
-by 25%, which makes the building consume more Launch Capacity. Funding and
-approach cost weekly innovation: 15 for each funding level, plus nothing for
-Standard, 15 for Safe or 30 for Ambitious, multiplied by the milestone's cost factor
-from the table above. A Suborbital Flight at funding 1 on Safe costs 30
-innovation a week; an Interstellar Probe at funding 3 on Ambitious costs 900.
-The Space Program Cost modifier on each journal entry shows the current drain.
+Every funding level up to the cap, on any milestone, adds 0.5 to your monthly
+pace, and so to every running milestone. It also raises the Space Program's
+throughput by 25%, which makes the building consume more Launch Capacity.
+
+Funding and approach cost weekly innovation: 15 for each funding level, plus
+nothing for Standard, 15 for Safe or 30 for Ambitious, multiplied by the
+milestone's cost factor from the table above. A Suborbital Flight at funding 1
+on Safe costs 30 innovation a week; an Interstellar Probe at funding 3 on
+Ambitious costs 900. The Space Program Cost modifier on each journal entry shows
+the current drain.
 
 You can fund a milestone up to six levels past the cap. Each level past it adds
 less pace than the one before: the first adds half a level's pace (+0.25 a
@@ -403,11 +418,15 @@ month), the second a third of one, and so on to a seventh for the sixth, so all
 six together are worth 1.59 levels. Each still costs the full innovation and
 still raises the Space Program's throughput by the full 25%, and with it the
 Launch Capacity bill. Past the cap the Funding stepper reads "9 / 7 (+0.8)": the
-level, the cap, and the levels' worth of pace the excess adds. If the cap falls
-below a level you have set, the level stands and the excess counts past the cap.
+level, the cap, and the levels' worth of pace the excess adds.
+
+If the cap falls below a level you have set, the level stands and the excess
+counts past the cap.
 
 Your monthly pace is the sum of your progress sources, raised by your progress
-bonuses, and never less than 0.5.
+bonuses, and never less than 0.5. Below major power that figure is then cut by
+the penalty for your rank (see [Joining the space
+race](#joining-the-space-race)).
 
 | Progress source | Monthly progress |
 |---|---|
@@ -443,26 +462,33 @@ either.
 
 On an Ambitious approach you get a mission failure: an explosion on the pad, a
 lost probe, a habitat breach, a computer that aborts the landing. Most options
-cost 4 months of that milestone's progress, at the faster Ambitious pace, give Space Mission Failure (−2% prestige
-and −25 innovation cap, fading over five years) and radicalize some professionals.
+cost 4 months of that milestone's progress, at the faster Ambitious pace, give
+Space Mission Failure (−2% prestige and −25 innovation cap, fading over five
+years) and radicalize some professionals.
+
 One option usually adds a Temporary Safety Review, which slows progress but
 lowers the risk of another setback and fades over ten years, and in some events
 also switches the milestone to Safe. Another usually presses on with 5 or 6
 months lost and more radicals. Every milestone keeps rolling for setbacks the
 month after a failure, as in any other month.
+
 Now and then the roll brings An Unexpected Breakthrough instead: no progress is
 lost, and the Space Program's throughput rises by 15% for 18 or 24 months.
 
-On a Safe or Standard approach you get a minor setback: missing parts, bad weather, a
-scandal, a quarrel with a foreign supplier. It costs 1 to 4 months of the
-milestone's progress, usually 2 or 3, with no lasting modifier. A few setbacks,
-on any approach, also cut the Space Program's throughput for some months. A setback never takes more progress than the milestone has, and
-in Solar System Colonization never more than one colony's, so fleets staged in
-orbit are never lost to a setback. Under Full Colonies, where each month's
-progress goes aboard at once, a setback in Solar System Colonization takes the
-bar below zero instead, to at most minus one colony's goal. New progress pays
-that debt before any new colony ships go aboard, and Colony Fleets shows it as
-Setback debt. Colony fleets already built keep their colony ship strength.
+On a Safe or Standard approach you get a minor setback: missing parts, bad
+weather, a scandal, a quarrel with a foreign supplier. It costs 1 to 4 months of
+the milestone's progress, usually 2 or 3, with no lasting modifier.
+
+A few setbacks, on any approach, also cut the Space Program's throughput for
+some months. A setback never takes more progress than the milestone has, and in
+Solar System Colonization never more than one colony's, so fleets staged in
+orbit are never lost to a setback.
+
+Under Full Colonies, where each month's progress goes aboard at once, a setback
+in Solar System Colonization takes the bar below zero instead, to at most minus
+one colony's goal. New progress pays that debt before any new colony ships go
+aboard, and Colony Fleets shows it as Setback debt. Colony fleets already built
+keep their colony ship strength.
 
 Because the cost is counted in months, setbacks cost the same share of time on
 every milestone, whatever its goal or your pace; later milestones are harder
@@ -550,25 +576,27 @@ confirms its discovery; the reward is the same.
 
 Solar System Colonization is repeatable. Each time its bar fills, a colony fleet
 leaves for an unclaimed site: the one you chose as its target (see [Choosing a
-colony's site](#choosing-a-colonys-site)), or otherwise
-one the program picks among those it can reach that month (see [Launch
-windows](#launch-windows)). Under Races Only the program picks a random site of
-the current stage, and the colony is founded the month its fleet leaves. Under
-Simple Colonies and Full Colonies the fleet travels and founds the colony when it
-lands (see [Colony fleets in flight](#colony-fleets-in-flight)); under Full
-Colonies it is a fleet of colony ships among your other fleets. Each site can be
-claimed once, by anyone, so every other country racing for colonies competes for
-the same 40 sites. Under Races Only a stage opens for everyone once every site in
-the one before it has been claimed. Each stage needs more progress per colony.
+colony's site](#choosing-a-colonys-site)), or otherwise one the program picks
+among those it can reach that month (see [Launch windows](#launch-windows)).
+Each site can be claimed once, by anyone, so every other country racing for
+colonies competes for the same 40 sites. Each stage needs more progress per
+colony.
 
-No colony fleet sets out on a trip longer than 14 years (168 months), under
-every setting, and no fleet does either (see [Moving fleets](#moving-fleets)). Under Races Only
-the trip counts though the colony is founded at once, so a stage whose sites
-your drive can't reach within 14 years waits, its bar kept, until you have a
-better drive. With chemical rockets, Uranus and Neptune take 16 and 31 years,
-so the whole world can wait at stage 4 until some country has Fusion Power,
-whose fleets can found there. Each of the Kuiper Belt's worlds but Pluto
-needs the fusion torch.
+Under Races Only the program picks a random site of the current stage, the
+colony is founded the month its fleet leaves, and a stage opens for everyone
+once every site in the one before it has been claimed. Under Simple Colonies and
+Full Colonies the fleet travels and founds the colony when it lands (see [Colony
+fleets in flight](#colony-fleets-in-flight)); under Full Colonies it is a fleet
+of colony ships among your other fleets.
+
+Under every setting, no fleet sets out on a trip longer than 14 years (168
+months), a colony fleet or any other (see [Moving fleets](#moving-fleets)).
+Under Races Only the trip counts though the colony is founded at once, so a
+stage whose sites your drive can't reach within 14 years waits, its bar kept,
+until you have a better drive. With chemical rockets, Uranus and Neptune take 16
+and 31 years, so the whole world can wait at stage 4 until some country has
+Fusion Power, whose fleets can found there. Each of the Kuiper Belt's worlds but
+Pluto needs the fusion torch.
 
 | Stage | Sites | Colonies | Progress per colony |
 |---|---|---|---|
@@ -586,15 +614,17 @@ Colonization. Under Simple Colonies and Full Colonies the same rule applies site
 by site: a country holding no colony beyond the Moon needs one of those methods
 to send a fleet to Mercury, Saturn or beyond. A colony on the Moon keeps the
 program open, but alone it reaches no further than stage 2.
+
 Each colony's event offers two specializations, and the one you choose becomes a
 small permanent modifier on the journal entry. Under Simple Colonies and Full
 Colonies you can raise it, and add the other, with modules (see [Colony
-modules](#colony-modules)). The options differ by site:
-research speed, military research speed, innovation cap, space race progress,
-Extraplanetary Mine, Fusion Plant or Orbital Solar Collector throughput,
-Advanced Materials or Launch Capacity output, cultural pull, influence,
-diplomatic reputation or cheaper military goods. Your first colony also brings
-the event Beyond the Blue.
+modules](#colony-modules)).
+
+The options differ by site: research speed, military research speed, innovation
+cap, space race progress, Extraplanetary Mine, Fusion Plant or Orbital Solar
+Collector throughput, Advanced Materials or Launch Capacity output, cultural
+pull, influence, diplomatic reputation or cheaper military goods. Your first
+colony also brings the event Beyond the Blue.
 
 The entry stays open for as long as you hold a colony, even if you switch off
 the Solar Colonization method, so your colony modifiers are never lost; the
@@ -642,16 +672,17 @@ with Earth orbit (see [Battles in space](#battles-in-space)).
 
 ### Launch windows
 
-Every site but Mercury and the Moon's six is reached on a transfer orbit that lines up only once
-in a while. A site's launch window is the month of its best departure and the
-month on either side. The windows are worked out from the planets' and
-asteroids' real orbits: Mars opens one every 26 months or so, each asteroid
-every 15 to 17, Venus every 19, Jupiter every 13, and Saturn, Uranus, Neptune
-and each world of the Kuiper Belt about once a year. Next Windows in Mission Control lists
-each destination with a site you can target, its next window, and the months
-your drive takes to get there. A destination beyond your drive's 14-year reach,
-the longest trip a colony fleet sets out on, is left out and counted under the
-table.
+Every site but Mercury and the Moon's six is reached on a transfer orbit that
+lines up only once in a while. A site's launch window is the month of its best
+departure and the month on either side. The windows are worked out from the
+planets' and asteroids' real orbits: Mars opens one every 26 months or so, each
+asteroid every 15 to 17, Venus every 19, Jupiter every 13, and Saturn, Uranus,
+Neptune and each world of the Kuiper Belt about once a year.
+
+Next Windows in Mission Control lists each destination with a site you can
+target, its next window, and the months your drive takes to get there. A
+destination beyond your drive's 14-year reach, the longest trip a colony fleet
+sets out on, is left out and counted under the table.
 
 While no destination with a site left is open, the program keeps building.
 Progress past a colony's goal is fleets staged in orbit, shown on the overview
@@ -663,9 +694,9 @@ sites is claimed. Cutting funding while you wait gains nothing: whatever you
 build now leaves in a later window.
 
 Until you hold a colony, the program starts over whenever it stops: when your
-Space Program leaves the Solar Colonization method, when you fall below major
-power, or after a revolution. The colony being readied is lost, as an
-unfinished bar always is, but whole fleets already staged stay in orbit and
+Space Program leaves the Solar Colonization method, when you stop being a
+recognized country, or after a revolution. The colony being readied is lost, as
+an unfinished bar always is, but whole fleets already staged stay in orbit and
 are back on the bar in the program's first month once it runs again. Once you
 hold a colony, the program never stops this way and keeps all its progress.
 
@@ -681,18 +712,20 @@ Propulsion technology loosens the windows step by step:
 
 The premium is the extra propellant an off-window transfer needs, so it climbs
 fast away from the window: on Mars, about +40% the month after a window closes
-and +150% the month after that. A nuclear thermal engine burns far less
-propellant for the same extra speed, so with Nuclear Thermal Propulsion those
-figures are about +15% and +45%. With Asteroid Mining, Next Windows shows
-today's figure for each closed destination, at your own engines' premium. A fleet leaves outside a window, for the cheapest
-destination, when the months it saves (until that destination's own window, or
-under Races Only the stage's next one) are worth
-the months its premium costs (the goal times the premium, at your monthly pace).
-Standard launches when it saves at least as many months as it costs, Ambitious
-when it saves at least half as many, and Safe always waits for a window. A fleet
-that leaves outside a window spends the goal plus the premium. In practice a fast
-program launches just after a window closes rather than wait two years for Mars,
-and almost never just before one, when waiting is cheap.
+and +150% the month after that. With Nuclear Thermal Propulsion, whose engines
+burn far less propellant for the same extra speed, those figures are about +15%
+and +45%. With Asteroid Mining, Next Windows shows today's figure for each
+closed destination, at your own engines' premium.
+
+A fleet leaves outside a window, for the cheapest destination, when the months
+it saves (until that destination's own window, or under Races Only the stage's
+next one) are worth the months its premium costs (the goal times the premium, at
+your monthly pace). Standard launches when it saves at least as many months as
+it costs, Ambitious when it saves at least half as many, and Safe always waits
+for a window. A fleet that leaves outside a window spends the goal plus the
+premium. In practice a fast program launches just after a window closes rather
+than wait two years for Mars, and almost never just before one, when waiting is
+cheap.
 
 Fusion Power doesn't change when a fleet can leave, only how long it takes to
 arrive under Simple Colonies and Full Colonies (see [Colony fleets in
@@ -703,11 +736,14 @@ leaves for a site only in a month when a colony ship's tanks (13 km/s on
 chemical rockets, 60 with Fusion Power) cover the trip from Earth. On chemical
 rockets the Kuiper Belt and Pallas, whose orbit is steeply tilted, are never in
 reach, and the other asteroids only in the months near their best departure.
-From Fusion Power every trip is in reach. No colony fleet leaves for a site beyond the Moon while an enemy
-fleet is at Earth, or while an enemy fleet that could catch it is at the site's
-location or on its way there, but the Moon's sites still launch. Colony Fleets names
-whatever holds your next colony fleet, and the bar keeps its progress
-meanwhile.
+
+From Fusion Power every trip is in reach.
+
+Enemies can hold a fleet back too. No colony fleet leaves for a site beyond the
+Moon while an enemy fleet is at Earth, or while an enemy fleet that could catch
+it is at the site's location or on its way there, but the Moon's sites still
+launch. Colony Fleets names whatever holds your next colony fleet, and the bar
+keeps its progress meanwhile.
 
 ### Choosing a colony's site
 
@@ -715,18 +751,21 @@ Colony Fleets, in Solar System Colonization, says where your next colony fleet
 goes. Click Choose there (Change once you have a target) to open the Colony
 Target window. It lists the unclaimed sites your program can send its next fleet
 to this month, under their locations, each with who holds it and its launch
-window (under Simple and Full Colonies, also its people room, its Habitat cap, its mine room
-and grade, and the fleets on their way); Show all
-lists all 40, and a site you can't target says why on its button. Hover a site's
-name for what it offers: its stage, its two specializations and how long your
-drive takes to reach it. Click Target to choose that site: Colony Fleets names
-it, with Clear beside Change, and its row in the Solar System list reads Our
-target. The next fleet waits for that site's launch window, even
-if another site's window opens first. Outside the window it leaves at the
-premium when your approach judges it worth it, weighing the wait for that site's
-own window. Under Simple Colonies and Full Colonies a chosen site costs the
-progress of its own stage. Click Clear to let the program pick again; it also
-picks again when someone else claims the site first.
+window (under Simple and Full Colonies, also its people room, its Habitat cap,
+its mine room and grade, and the fleets on their way); Show all lists all 40,
+and a site you can't target says why on its button.
+
+Hover a site's name for what it offers: its stage, its two specializations and
+how long your drive takes to reach it. Click Target to choose that site: Colony
+Fleets names it, with Clear beside Change, and its row in the Solar System list
+reads Our target.
+
+The next fleet waits for that site's launch window, even if another site's
+window opens first. Outside the window it leaves at the premium when your
+approach judges it worth it, weighing the wait for that site's own window. Under
+Simple Colonies and Full Colonies a chosen site costs the progress of its own
+stage. Click Clear to let the program pick again; it also picks again when
+someone else claims the site first.
 
 Under Races Only you can choose any site of the current stage, or a released
 site of an earlier stage. The colony is still founded the month its fleet
@@ -749,26 +788,30 @@ outside one, at the premium, takes longer, much longer to the outer planets.
 Mercury takes 4 months by chemical rocket, and the Moon none (see [The
 Moon](#the-moon)); under Full Colonies a colony fleet the program sends lands on
 the same date, but one you send with Go flies a fleet's trip, by chemical rocket
-about four years to Mercury by way of Venus. Colony Fleets names your drive, lists
-each fleet in flight with its site and the month it lands, and holds up to six;
-with six in flight the bar waits. Under Full Colonies colony fleets take the
-fleet slots instead (below).
+about four years to Mercury by way of Venus.
+
+Colony Fleets names your drive, lists each fleet in flight with its site and the
+month it lands, and holds up to six; with six in flight the bar waits. Under
+Full Colonies colony fleets take the fleet slots instead (below).
 
 The stages are not locks: a fleet can leave for any unclaimed site, and distance
 gates the outer system instead. A site costs its own stage's progress, 300 for
-the Moon and 450 for Mars and the asteroids, up to 800 for the Kuiper Belt. Without a choice of yours,
-the program sends each fleet to the best site it can reach within 14 years:
-nearer, cheaper and inner sites first, and away from sites a fleet already on
-its way, yours or another country's, will reach first. So a chemical program
-settles Mars, the asteroids and Jupiter, and waits for better drives before
-Uranus (under Full Colonies, the asteroids only near their best months: see
-[Launch windows](#launch-windows)). AI programs pick the same way. You can still choose a site farther out
-by hand, but no colony fleet sets out on a trip longer than 14 years, and the
-site's hover in the Colony Target window says so. Your progress waits
-until a better drive, or a better month, brings the trip within 14 years. Under
-Full Colonies, the hover also says when a colony ship on your drive can never
-reach the site. You can still choose it, and your progress waits until
-a better drive reaches the site.
+the Moon and 450 for Mars and the asteroids, up to 800 for the Kuiper Belt.
+
+Without a choice of yours, the program sends each fleet to the best site it can
+reach within 14 years: nearer, cheaper and inner sites first, and away from
+sites a fleet already on its way, yours or another country's, will reach first.
+So a chemical program settles Mars, the asteroids and Jupiter, and waits for
+better drives before Uranus (under Full Colonies, the asteroids only near their
+best months: see [Launch windows](#launch-windows)). AI programs pick the same
+way.
+
+You can still choose a site farther out by hand, but no colony fleet sets out on
+a trip longer than 14 years, and the site's hover in the Colony Target window
+says so. Your progress waits until a better drive, or a better month, brings the
+trip within 14 years. Under Full Colonies, the hover also says when a colony
+ship on your drive can never reach the site; your progress then waits for a
+better drive.
 
 Each site's row in the Solar System list shows the fleets on their way, as the
 number of fleets and the months until the first lands, in a brighter color when
@@ -778,63 +821,74 @@ find its site taken founds another unclaimed site of the same planet
 bound for an asteroid, a world of the Kuiper Belt, Venus or Mercury, it is lost
 with the progress it cost. Either way an event tells you.
 
+### Colony ships
+
 Under Full Colonies a colony fleet is a real fleet: a fleet of colony ships in
-one of your nine fleet slots, shown under Space Fleets, on the map and in
-Colony Fleets. Its size is its colony ship strength, one point for each point of
+one of your nine fleet slots, shown under Space Fleets, on the map and in Colony
+Fleets. Its size is its colony ship strength, one point for each point of
 progress that built it. Founding a site uses the site's goal in colony ship
 strength, and the rest stays aboard: a fleet of 1,000 that founds a Mars site
 (450) keeps 550. A fleet with less than a site's goal can't found it. Colony
 Fleets lists what founding a colony takes in each place: the stage's progress
-per colony in the table above, or 225 at your Moon Landing's site. Colony
-fleets share the nine slots with your warfleets. With all nine taken, a launch
-takes the slot of a colony fleet waiting at Earth, and what that fleet has left
-goes back on the bar; with none waiting there, the launch waits. A colony ship has no fighting strength, crew, supply or
-upkeep. A fleet of colony ships alone needs no Space Command to move, never
-fights, and doesn't count at its location: it neither holds orbit nor breaks a
-blockade, and it has no posture or stance. A fleet leaves on the same terms and
-lands on the same date as under Simple Colonies, carrying its site's goal, and
-founds its site the week it lands. While a fleet of a country at war with you is
-at that location, it waits, and founds once the location is clear. If its site
-is taken, it founds another unclaimed site at the same location whose goal it
-covers, and keeps the rest. If there is none, the fleet stays there with no
-site, and an event tells you once.
+per colony in the table above, or 225 at your Moon Landing's site.
+
+Colony fleets share the nine slots with your warfleets. With all nine taken, a
+launch takes the slot of a colony fleet waiting at Earth, and what that fleet
+has left goes back on the bar; with none waiting there, the launch waits.
+
+A colony ship has no fighting strength, crew, supply or upkeep. A fleet of
+colony ships alone needs no Space Command to move, never fights, and doesn't
+count at its location: it neither holds orbit nor breaks a blockade, and it has
+no posture or stance.
+
+A fleet leaves on the same terms and lands on the same date as under Simple
+Colonies, carrying its site's goal, and founds its site the week it lands. While
+a fleet of a country at war with you is at that location, it waits, and founds
+once the location is clear. If its site is taken, it founds another unclaimed
+site at the same location whose goal it covers, and keeps the rest. If there is
+none, the fleet stays there with no site, and an event tells you once.
 
 Under Full Colonies your progress doesn't wait on the bar. Each month every
 whole point of it goes aboard your colony fleet waiting at Earth as colony ship
 strength, or starts one there in a free slot, under either dispatch. The
 overview's Next Colony row becomes Colony Ships: the colony ship strength
 waiting at Earth and what is left on the bar, against your next colony's goal.
+
 Nothing goes aboard while an enemy fleet or an enemy's Orbital Battlestation is
 at Earth, or while all nine slots are taken with no colony fleet at Earth. The
-progress stays on the bar meanwhile and goes aboard the month the hold lifts.
-A colony fleet waiting at Earth is a real fleet, and an enemy fleet that reaches
+progress stays on the bar meanwhile and goes aboard the month the hold lifts. A
+colony fleet waiting at Earth is a real fleet, and an enemy fleet that reaches
 Earth can catch it (below).
 
 A colony fleet of yours with no site founds nothing by itself: choose a site
 where it is with Found (see [Colony ships by hand](#colony-ships-by-hand)), send
-it to another location, or bring it home. A fleet the program sent is yours
-once you send it with Go: it gives up its site and founds only with Found. Your
-next automatic launch draws first on the colony ship strength of your colony
-fleets waiting at Earth with no site, and the bar pays only the rest. A fleet
-drawn to nothing is gone, and its slot is free. A colony fleet with nothing left
-to found holds its slot until you Disband it, which loses its colony ship
-strength (see [Moving fleets](#moving-fleets)). AI colony fleets still found
-where they can. Colony fleets that left before Full
-Colonies flew them in fleets land as they would have, listed under Launched
-before colony ships.
+it to another location, or bring it home. A fleet the program sent is yours once
+you send it with Go: it gives up its site and founds only with Found.
+
+Your next automatic launch draws first on the colony ship strength of your
+colony fleets waiting at Earth with no site, and the bar pays only the rest. A
+fleet drawn to nothing is gone, and its slot is free. A colony fleet with
+nothing left to found holds its slot until you Disband it, which loses its
+colony ship strength (see [Moving fleets](#moving-fleets)). AI colony fleets
+still found where they can. Colony fleets that left before Full Colonies flew
+them in fleets land as they would have, listed under Launched before colony
+ships.
 
 At war, colony ships can be lost. A fleet that carries colony ships loses the
 same share of its colony ship strength as of its own strength in a battle, and
-all of it if it is destroyed. If it breaks, it also gives up its site. A fleet of
-colony ships alone is caught by an enemy fleet there that engages it and is at
-least as fast. Where it can't slip away, at Earth or where you hold a colony, it
-is caught at any speed. A caught fleet loses all its colony ship strength, and
-an event tells you. The program sends no colony fleet to a location where an
-enemy fleet that could catch it is, or is on its way. A colony fleet can still meet one: a war
-can start while it flies or waits, an enemy fleet can arrive after it, and a
-fleet coming home can find one at Earth. Away from Earth and your colonies, a
-better drive than the enemy's keeps a colony fleet from being caught. A
-warfleet moved into it fights for it instead.
+all of it if it is destroyed. If it breaks, it also gives up its site.
+
+A fleet of colony ships alone is caught by an enemy fleet there that engages it
+and is at least as fast. Where it can't slip away, at Earth or where you hold a
+colony, it is caught at any speed. A caught fleet loses all its colony ship
+strength, and an event tells you.
+
+The program sends no colony fleet to a location where an enemy fleet that could
+catch it is, or is on its way. A colony fleet can still meet one: a war can
+start while it flies or waits, an enemy fleet can arrive after it, and a fleet
+coming home can find one at Earth. Away from Earth and your colonies, a better
+drive than the enemy's keeps a colony fleet from being caught. A warfleet moved
+into it fights for it instead.
 
 ### Colony ships by hand
 
@@ -859,22 +913,26 @@ sites.
 
 ### Colony settlers
 
-Under Simple Colonies and Full Colonies, colonies hold people. A colony starts as
-an automated outpost with no one in it, so it grows only once settlers arrive:
-then by about 2.4% a year up to its room (3.7% under the Clade Citizenship
-law, from Self-Directed Evolution in era 13, whose people are born adapted to
-low gravity and radiation), from 10,000 people on the smallest
-moons and the farthest dwarf planets to 50,000 at Valles Marineris and the Hellas
-and Utopia plains. That starting room is 50% larger with Space Colonization and
-50% more with Terraforming, so double with both, and what Habitats and
-Terraforming add grows with it, since each adds a share of it. A colony keeps
-the most starting room it has had when it changes hands. The Colonies section's People view in Solar System
-Colonization sets how many settlers you send from Earth each month: Off, or 500,
-doubling with each press of + (1,000, 2,000, 4,000 and on) and halving with each
-press of −. A month sends no more than your colonies' free room, and no more than
-1% of your people. Every state gives its share by its people, in groups of 500,
-half from the middle strata and half from the lower, so a small state gives a
-group every few months; each state's census counts them as emigrants.
+Under Simple Colonies and Full Colonies, colonies hold people. A colony starts
+as an automated outpost with no one in it, so it grows only once settlers
+arrive. From then on its people grow by about 2.4% a year up to its room. Under
+the Clade Citizenship law, from Self-Directed Evolution in era 13, they grow by
+3.7%, since they are born adapted to low gravity and radiation.
+
+A colony's starting room runs from 10,000 people on the smallest moons and the
+farthest dwarf planets to 50,000 at Valles Marineris and the Hellas and Utopia
+plains. It is 50% larger with Space Colonization and 50% more with Terraforming,
+so double with both. Habitats and Terraforming each add a share of the starting
+room, so what they add grows with it. A colony keeps the most starting room it
+has had when it changes hands.
+
+The Colonies section's People view in Solar System Colonization sets how many
+settlers you send from Earth each month: Off, or 500, doubling with each press
+of + (1,000, 2,000, 4,000 and on) and halving with each press of −. A month
+sends no more than your colonies' free room, and no more than 1% of your people.
+Every state gives its share by its people, in groups of 500, half from the
+middle strata and half from the lower, so a small state gives a group every few
+months; each state's census counts them as emigrants.
 
 Each settler takes 3 Launch Capacity, which your Space Program buys beside its
 own, listed in its inputs as Settler Launches: 4,000 settlers a month take about
@@ -894,12 +952,13 @@ specialization runs without a crew, and Habitats need none. Habitats, and Terraf
 take it, add room for more people (see [Colony modules](#colony-modules)).
 
 Your people off Earth give Off-World Population on Solar System Colonization:
-+1% prestige and +2% cultural pull for every 100,000 of them, up to a million.
-A colony's people go with it when it changes hands, stay on it when it becomes
-a free colony, and are lost if it is released. AI programs with
-money to spare, send as many settlers as their module fabrication's budget leaves
-room for, 500 at the least; others send 500; in default, or when their colonies
-are full, none.
++1% prestige and +2% cultural pull for every 100,000 of them, up to a million. A
+colony's people go with it when it changes hands, stay on it when it becomes a
+free colony, and are lost if it is released.
+
+An AI program with money to spare sends as many settlers as its module
+fabrication's budget leaves room for, 500 at the least. Others send 500, or none
+in default or when their colonies are full.
 
 ### Colony modules
 
@@ -937,13 +996,15 @@ colonies:
 A blockade stops the Mining Complex, Orbital Yard, resort and foundry; an
 occupied colony's facilities give nothing.
 
-Terraforming (an era 13 technology, after Space Colonization and
-Geoengineering) works the world itself, and the work belongs to the world, not
-to a colony. Mars's five sites are one world and the Moon's six another, and
-every colony on a world gains the room its work adds, whoever holds it and
-whoever built the levels. A world is finished at +300% of each colony's
-starting room for people, where a Habitat gives +50% at once and stays for
-good. The work a world needs depends on its difficulty:
+#### Terraforming a world
+
+Terraforming (an era 13 technology, after Space Colonization and Geoengineering)
+works the world itself, and the work belongs to the world, not to a colony.
+Mars's five sites are one world and the Moon's six another, and every colony on
+a world gains the room its work adds, whoever holds it and whoever built the
+levels. A world is finished at +300% of each colony's starting room for people,
+where a Habitat gives +50% at once and stays for good. The work a world needs
+depends on its difficulty:
 
 | Difficulty | Worlds | Levels that work at once |
 |---|---|---|
@@ -953,60 +1014,76 @@ good. The work a world needs depends on its difficulty:
 | 4 | Venus | 12 |
 | 5 | Mercury | 15 |
 
-That many levels, every holder's on the world counted with those queued and
-on their way, is the most that can work there at once, and a world worked in
-full gains 12% a year, so every world takes 25 years at the quickest. Fewer
-levels work at their share of that pace. Levels can go at any colony on the
-world, so one holder with the crews can carry a whole world, and a rival
-colony there gains from the work without paying for it. Each level needs a
-crew, so a hard world is mostly a question of people. The room the work has
-added stays when a colony changes hands, is released, or takes a level down.
-A finished world's Terraforming levels stand down and free their crews. An
-occupation stops that colony's work, and a colony short of crews works at its
+That many levels, every holder's on the world counted with those queued and on
+their way, is the most that can work there at once, and a world worked in full
+gains 12% a year, so every world takes 25 years at the quickest. Fewer levels
+work at their share of that pace. Levels can go at any colony on the world, so
+one holder with the crews can carry a whole world, and a rival colony there
+gains from the work without paying for it.
+
+Each level needs a crew, so a hard world is mostly a question of people. The
+room the work has added stays when a colony changes hands, is released, or takes
+a level down. A finished world's Terraforming levels stand down and free their
+crews.
+
+An occupation stops that colony's work, and a colony short of crews works at its
 staffing share. The AI terraforms once a colony's people fill half its room,
-while it has a crew to spare. The technology also makes every colony's
-starting room 50% larger, on top of Space Colonization's 50%. Once you have
-the technology, the Modules view shows a Terraforming line under the
-facilities, with the room added so far and the years to go at this month's
-pace, every colony's work on the world counted; the colony's page shows the
-same in its Terraformed tile.
+while it has a crew to spare.
+
+Once you have the technology, the Modules view shows a Terraforming line under
+the facilities, with the room added so far and the years to go at this month's
+pace, every colony's work on the world counted; the colony's page shows the same
+in its Terraformed tile.
+
+#### Habitats and their cap
 
 Each Habitat holds half of the colony's starting room, and another 10% of it
-with each of Nuclear Thermal Propulsion, Orbital Manufacturing, Advanced Nanofabrication,
-Space Colonization and Molecular Assemblers, whose tooltips list Habitat Room:
-with all five, a Habitat doubles the starting room, itself doubled by Space
-Colonization and Terraforming (see [Colony settlers](#colony-settlers)). A colony keeps the best
-Habitat room it has had when it changes hands. Past its cap a colony still takes Habitats,
-each costing 100 fabrication points more than the last: 200, then 300, with no
-top. You can queue one only while your module stock can hold its price (see
-below), so without storage or much fabrication you stop at the fourth past the
-cap, at 500. One already queued is still built if the stock shrinks later. The
-Modules view's Habitats figure turns red past the cap, and its hover gives the
-next one's price. Solar System shows each site's Habitat cap, Extraplanetary
+with each of Nuclear Thermal Propulsion, Orbital Manufacturing, Advanced
+Nanofabrication, Space Colonization and Molecular Assemblers, whose tooltips
+list Habitat Room: with all five, a Habitat doubles the starting room, itself
+doubled by Space Colonization and Terraforming (see [Colony
+settlers](#colony-settlers)). A colony keeps the best Habitat room it has had
+when it changes hands.
+
+Past its cap a colony still takes Habitats, each costing 100 fabrication points
+more than the last: 200, then 300, with no top. You can queue one only while
+your module stock can hold its price (see below), so without storage or much
+fabrication you stop at the fourth past the cap, at 500. One already queued is
+still built if the stock shrinks later.
+
+The Modules view's Habitats figure turns red past the cap, and its hover gives
+the next one's price. Solar System shows each site's Habitat cap, Extraplanetary
 Mine room and Resort Colony room under its name, and the cap's hover the people
 and crews it would hold at the cap, so you can weigh a site before you settle
-it; Colony Fleets' target line does the same for your target. When you choose
-no site, the program favors one with a higher cap.
+it; Colony Fleets' target line does the same for your target. When you choose no
+site, the program favors one with a higher cap.
 
-The founding event has to be answered before you can add a specialization
-level. Each row's buttons add one more level of a module to the end of your
-module queue, counting what is already queued and on its way against the
-colony's room, and its last button takes all of that colony's modules out of
-the queue. The queue holds up to 20 modules and is listed in order above the
-rows, each with a button that removes it.
+#### Queuing and removing modules
+
+The founding event has to be answered before you can add a specialization level.
+Each row's buttons add one more level of a module to the end of your module
+queue, counting what is already queued and on its way against the colony's room,
+and its last button takes all of that colony's modules out of the queue. The
+queue holds up to 20 modules and is listed in order above the rows, each with a
+button that removes it.
 
 On a colony's page, the minus button beside a module takes levels of it down:
 one with a click, 10 with Shift and 100 with Ctrl, no more than can come down.
 They come down together after 12 months, one module type at a time at each
-colony, and the module works until then; a line under its name counts the
-levels and the months left. A blockade pauses the count, and losing the colony,
-or its occupation, ends it with the levels still standing, so a colony can't be
-stripped bare once a rival moves on it. The founding specialization keeps its
-first level. A Habitat can't come down while the colony's people need its room,
-an order for several stops at the Habitats they can spare, and while Habitats
-come down the colony takes in no more people than the room it will have.
-Pressing the button again stops the work; the months spent are lost. The freed
-crews take new modules once the levels are gone.
+colony, and the module works until then; a line under its name counts the levels
+and the months left.
+
+A blockade pauses the count, and losing the colony, or its occupation, ends it
+with the levels still standing, so a colony can't be stripped bare once a rival
+moves on it. The founding specialization keeps its first level.
+
+A Habitat can't come down while the colony's people need its room, an order for
+several stops at the Habitats they can spare, and while Habitats come down the
+colony takes in no more people than the room it will have. Pressing the button
+again stops the work; the months spent are lost. The freed crews take new
+modules once the levels are gone.
+
+#### Module fabrication
 
 Modules are built at Earth by your Space Program's third production method
 group, Module Fabrication, which starts on No Module Fabrication:
@@ -1023,15 +1100,16 @@ Telecommunication Gear, and the two later ones Advanced Materials as well. A
 later method costs much more a week but builds each module only about a tenth
 cheaper, so take it to get modules sooner, not to save money.
 
-Each module costs 100 points (a Habitat past its colony's cap more), so a fully staffed Space Program builds one every
-20, 8 or 4 months, more often with higher funding. Mare Imbrium's Mass Driver
-adds 3 points a month a level of its own, with or without a fabrication method.
-Von Neumann Machines (era 13) doubles the points from every source, the methods,
-the Mass Driver and Orbital Yards alike, so each method builds a module in half
-the time and for half the cost in the table. Fabrication builds the queue
-in order, first in first out: the module at the top is next. The arrow on each
-line from the second on moves that module up a place; Alt+Click moves it to the
-top.
+Each module costs 100 points (a Habitat past its colony's cap more), so a fully
+staffed Space Program builds one every 20, 8 or 4 months, more often with higher
+funding. Mare Imbrium's Mass Driver adds 3 points a month a level of its own,
+with or without a fabrication method. Von Neumann Machines (era 13) doubles the
+points from every source, the methods, the Mass Driver and Orbital Yards alike,
+so each method builds a module in half the time and for half the cost in the
+table.
+
+Fabrication builds the queue in order, from the top. The arrow on each line from
+the second on moves that module up a place; Alt+Click moves it to the top.
 
 Points wait in a stock while nothing is queued, every shipment slot is taken,
 or the queue waits for a launch window.
@@ -1059,74 +1137,105 @@ Queued alert shows; once the stock is full and each month's points are lost, a
 yellow Colony Module Stock Full takes its place. Either can be switched off in
 the game's alert settings.
 
+#### Shipping modules
+
 A module for a site with launch windows is built a month before its window
 opens, waits at Earth and leaves with the window; with a fusion torch or
 antimatter drive it leaves at once. It lands after the transit your drive buys
 (see [Colony fleets in flight](#colony-fleets-in-flight)). Until its window is
 that near, the module stays in the queue with its points in the stock, and the
-next module reads "in N mo", counting down to it. Meanwhile the first module
-further down the queue that can launch now, and that your stock covers, is built
-ahead of it, and the modules it passes keep their order. So a module for Mercury
-or the Moon never waits on a Mars window, and the queue needs no reordering for
-it. At four modules a month, about twelve can be built in time for one window,
-more than the eight shipment slots below can hold.
+next module reads "in N mo", counting down to it.
+
+Meanwhile the first module further down the queue that can launch now, and that
+your stock covers, is built ahead of it, and the modules it passes keep their
+order. So a module for Mercury or the Moon never waits on a Mars window, and the
+queue needs no reordering for it. At four modules a month, about twelve can be
+built in time for one window, more than the eight shipment slots below can hold.
 
 Eight modules can wait or fly at once, and a slot is free again only when its
 module lands. While all eight are taken the queue waits, and the next module
 reads "shipping full"; its hover says when the first can leave and when the
 first lands. A module for the Moon takes no slot: it is installed the month it
-is built. While Earth is blockaded no module is built but those an Orbital Yard
-builds away from the Moon (below), and a module for a
-blockaded or occupied Moon colony waits in the queue until the colony is free;
-the next module reads "on hold".
+is built.
+
+While Earth is blockaded no module is built but those an Orbital Yard builds
+away from the Moon (below), and a module for a blockaded or occupied Moon colony
+waits in the queue until the colony is free; the next module reads "on hold".
+
 A module lands for whoever holds the colony then, and is lost if the site was
 released in the meantime, or its specializations' four levels or a finished
 world's Terraforming leave no room for it.
+
+#### Building at an Orbital Yard
 
 A module for a colony within reach of one of your Orbital Yards is built at the
 yard instead. It costs the same points, but it is installed the month it is
 built: it takes no shipment slot, waits for no launch window and needs no launch
 from Earth, so a blockade of Earth doesn't hold it, except on the Moon: your
-Moon colonies count as blockaded while Earth is. It also doesn't count toward
-the four a month: once those are built, the first such module in the queue is
-built next, and so on while your stock covers them. A yard reaches every one
-of your colonies on its world, and around a giant planet every one on that
-planet's moons: a yard anywhere on the Moon builds for all your Moon colonies,
-one on Mars for all your Martian ones, and one on Io for Europa, Ganymede and
-Jupiter's other moons, as one on Titan does for Saturn's, and likewise around
-Uranus and Neptune. Each asteroid, Venus, Mercury and each world of the Kuiper
-Belt has only its own. The moons share nothing else: each moon's Defenses and
-marines defend that moon alone (see [Blockade, seizure and
+Moon colonies count as blockaded while Earth is.
+
+It also doesn't count toward the four a month: once those are built, the first
+such module in the queue is built next, and so on while your stock covers them.
+
+A yard reaches every one of your colonies on its world, and around a giant
+planet every one on that planet's moons. So a yard anywhere on the Moon builds
+for all your Moon colonies, one on Mars for all your Martian ones, and one on Io
+for all of Jupiter's moons. On an asteroid, Venus, Mercury or a world of the
+Kuiper Belt it builds only for the colony it is at.
+
+The moons share nothing else: each moon's Defenses and marines defend that moon
+alone (see [Blockade, seizure and
 destruction](#blockade-seizure-and-destruction)). The yard's hover in the
 Modules view names the colonies it builds for, and its Yard Reach link lists the
-sites of every place. The yard must be yours and
-neither blockaded nor occupied, and so must the colony. The next module reads "in N mo"
-as usual, and its hover says it is built at a yard.
+sites of every place.
+
+The yard must be yours and neither blockaded nor occupied, and so must the
+colony. The next module reads "in N mo" as usual, and its hover says it is built
+at a yard.
+
+#### Crews and upkeep
 
 Every level past the first needs a crew of 10,000 people (5,000 with Artificial
 General Intelligence), except Habitats, which house the crews. A colony short of
 crews runs every crewed module at the share it can staff: eight levels with five
-crews run at three quarters each, four with none at a quarter. The Modules view's
-Crews figure reads the crews against the crews needed, red while short; a
+crews run at three quarters each, four with none at a quarter. The Modules
+view's Crews figure reads the crews against the crews needed, red while short; a
 module's + button says whether the colony has a crew to spare, and the overview
-shows a Crews cell while any colony of yours is short. Each level past
-each colony's first takes 100 Launch Capacity a week, which your Space Program
-buys beside its own: the Modules view's Upkeep row gives the total. Neither the
-mission nor funding changes it, and it adds nothing to the program's output,
-fabrication included.
+shows a Crews cell while any colony of yours is short.
 
-A colony's modules stay with it when it changes hands, and the Cede Colony AI
-values a colony more for each of them. An AI that holds a colony queues one module a year at each colony when it has money to spare:
-a Habitat once its people fill three quarters of its room, within the cap, otherwise the next
-specialization level its crews can run, its founding specialization first, then
-a facility its crews can run: an Administration where autonomy has reached 25 and is heading for 45
-or more and it has 50 authority to spare, a Mining Complex when its mines outgrow their room, an Off-World Resort once
-its Resort Colonies, built and queued, fill all of its resort room, Terraforming once its
-people fill half its room, a Nuclear Command Center with nuclear weapons, an Orbital Yard with a Space Command, an Orbital Yard, Cultural Center or Materials Foundry that a discovery there doubles, otherwise a Research Station. While
-anything is queued it runs the best fabrication method it has whose cost fits
-in a twentieth of its government's weekly income, or its cheapest one if none
-does. It never builds Spaceports or Defenses, and never pays for a Habitat past
-a colony's cap.
+Each level past each colony's first takes 100 Launch Capacity a week, which your
+Space Program buys beside its own: the Modules view's Upkeep row gives the
+total. Neither the mission nor funding changes it, and it adds nothing to the
+program's output, fabrication included.
+
+A colony's modules stay with it when it changes hands, and the AI values a
+colony it might cede or gain more for each of them.
+
+#### What the AI builds at its colonies
+
+An AI with money to spare queues one module a year at each of its colonies. It
+takes the first of these that applies, and past the Habitat only what the
+colony's crews can run:
+
+1. A Habitat, within the cap, once the colony's people fill three quarters of
+   its room.
+2. The next specialization level, its founding specialization first.
+3. An Administration, where autonomy has reached 25 and is heading for 45 or
+   more and the AI has 50 authority to spare.
+4. A Mining Complex, when its mines outgrow their room.
+5. An Off-World Resort, once its Resort Colonies, built and queued, fill all of
+   its resort room.
+6. Terraforming, once the colony's people fill half its room.
+7. A Nuclear Command Center, with nuclear weapons.
+8. An Orbital Yard, with a Space Command.
+9. An Orbital Yard, Cultural Center or Materials Foundry that a discovery there
+   doubles.
+10. Otherwise, a Research Station.
+
+While anything is queued it runs the best fabrication method whose cost fits in
+a twentieth of its government's weekly income, or its cheapest one if none does.
+It never builds Spaceports or Defenses, and never pays for a Habitat past a
+colony's cap.
 
 ### Extraplanetary Mine room
 
@@ -1175,26 +1284,32 @@ site's mine room hover in Solar System gives its type's figures, so you can
 weigh a site before you colonize or seize it.
 
 Io also yields Antimatter. Self-Replicating Miners levels working at Io harvest
-half a unit a week each from Jupiter's radiation belts, and levels anywhere
-else make none. A full base at Io makes about 50 a week, under half of one
-Antimatter Containment Facility level. Assign for the most profit counts it:
-Io's profit a level includes its antimatter at your market's price, about £3,800 a
-level more than Europa's at base price with every level on Self-Replicating Miners.
-The Bases view shows the antimatter on a line of its own under the totals.
+half a unit a week each from Jupiter's radiation belts, and levels anywhere else
+make none. A full base at Io makes about 50 a week, under half of one Antimatter
+Containment Facility level. Assign for the most profit counts it: Io's profit a
+level includes its antimatter at your market's price, about £3,800 a level more
+than Europa's at base price with every level on Self-Replicating Miners. The
+Mines view shows the antimatter on a line of its own under the totals.
 
-Levels past all of your room are Past Capacity: they work at −75% and count as Mixed. Before Asteroid
-Mining, a country with no colony has no room at all. One country modifier,
-Extraplanetary Mine Room, carries the average grade over all your levels, so
-only the levels past the room pay the penalty: with room for 10 and 20 levels
-built, the mine works at −37.5%. Every mine building carries the same mix, the
-average over the sites all your levels work (Extraplanetary Mine Ground), so
-with every level at one site each building shows that site's type. A new poor colony adds room without lowering what
-your levels already earn. The overview's Mine Room cell shows your levels, built
-and queued, against your room, and names the site the next level goes to, its
-hover giving that site's type, grade and profit a level; it reads −75% at once
-when your queue passes all of your room. Private investors don't build past your
-room, and AI governments don't either; your government can, at the penalty.
-Under Races Only, mines have no room limit and no ground types.
+Levels past all of your room are Past Capacity: they work at −75% and count as
+Mixed. Before Asteroid Mining, a country with no colony has no room at all. One
+country modifier, Extraplanetary Mine Room, carries the average grade over all
+your levels, so only the levels past the room pay the penalty: with room for 10
+and 20 levels built, the mine works at −37.5%.
+
+Every mine building carries the same mix, the average over the sites all your
+levels work (Extraplanetary Mine Ground), so with every level at one site each
+building shows that site's type. A new poor colony adds room without lowering
+what your levels already earn.
+
+The overview's Mine Room cell shows your levels, built and queued, against your
+room, and names the site the next level goes to, its hover giving that site's
+type, grade and profit a level; it reads −75% at once when your queue passes all
+of your room.
+
+Private investors don't build past your room, and AI governments don't either;
+your government can, at the penalty. Under Races Only, mines have no room limit
+and no ground types.
 
 #### The Mines view
 
@@ -1226,16 +1341,17 @@ levels to a site that loses money, so when every site loses money, levels stay
 where they are until prices recover. A feed notice tells you when it starts
 moving your mines to a different type of ground.
 
-**By hand**, the − and + buttons on a site set how many levels you want there:
-5 a click, 25 a right-click. A click switches the checkbox off, keeping where
-your levels are now as the starting point, a blockaded colony's levels counted
-as its own. + needs a level no site is assigned, up to the site's room: with
-the checkbox on every built level counts as assigned where it works, so free
-some with − elsewhere or queue more. A level you take off a site keeps working
-there until + assigns it somewhere else, and the view counts your levels
-pending reassignment above the rows. Queued levels you haven't assigned go to the best grade
-with room when they're built. Switching the checkbox back on drops your
-assignments.
+**By hand**, the − and + buttons on a site set how many levels you want there: 5
+a click, 25 a right-click. A click switches the checkbox off, keeping where your
+levels are now as the starting point, a blockaded colony's levels counted as its
+own. + needs a level no site is assigned, up to the site's room: with the
+checkbox on every built level counts as assigned where it works, so free some
+with − elsewhere or queue more. A level you take off a site keeps working there
+until + assigns it somewhere else, and the view counts your levels pending
+reassignment above the rows.
+
+Queued levels you haven't assigned go to the best grade with room when they're
+built. Switching the checkbox back on drops your assignments.
 
 **Every move is paced**, whoever decides it: a 48th of your levels a month,
 rounded up and at least one, so 4 a month for a mine of 150 levels and at least
@@ -1251,17 +1367,20 @@ you lose for good drops its assignment, and its levels move to your other room.
 ### Resort Colony room
 
 Space Colonization brings the Resort Colony, a building of its own. Its Luxury
-Resorts method makes Art and Entertainment and Tourism from Launch Capacity, a little
-electronics and Advanced Materials, and wine, furniture and fruit for the
-guests: about £132,000 a level a week at base prices. Under Simple Colonies and
-Full Colonies its levels need room, as mines do, but room of their own. Earth
-orbit gives every country room for 20 levels, and each colony you hold adds its
-own, from 40 levels on the small moons to 200 on Mars, and 50 more
-for each staffed level of its Off-World Resorts. That is about as much room as
-colonies give mines: 3,780 levels over all 40 sites against 4,325. Each colony's room has a draw
-(Resort Draw, a term you can hover in game): how many guests it brings in, the
-spectacle against the length of the trip. It raises or lowers the output of the
-levels that work it, as the grade does for mines:
+Resorts method makes Art and Entertainment and Tourism from Launch Capacity, a
+little electronics and Advanced Materials, and wine, furniture and fruit for the
+guests: about £132,000 a level a week at base prices.
+
+Under Simple Colonies and Full Colonies its levels need room, as mines do, but
+room of their own. Earth orbit gives every country room for 20 levels, and each
+colony you hold adds its own, from 40 levels on the small moons to 200 on Mars,
+and 50 more for each staffed level of its Off-World Resorts. That is about as
+much room as colonies give mines: 3,780 levels over all 40 sites against 4,325.
+
+Each colony's room has a draw (Resort Draw, a term you can hover in game): how
+many guests it brings in, the spectacle against the length of the trip. It
+raises or lowers the output of the levels that work it, as the grade does for
+mines:
 
 | Sites | Draw |
 |---|---|
@@ -1275,18 +1394,23 @@ levels that work it, as the grade does for mines:
 | 10 Hygiea, Pluto-Charon, Himalia, Uranus's other moons | −10% to −15% |
 | Proteus, and the Kuiper Belt past Pluto | −25% to −35% |
 
-Each staffed level of a colony's Cultural Centers adds 1 to its draw, so
-Valles Marineris with two reads +27%; each site has its own, so the other Mars
-sites don't share it. Your levels fill the best room first, in the order of the
-table above, and any past all of it work at −75%. One
-country modifier, Resort Colony Room, carries the average over all your levels,
-as Extraplanetary Mine Room does for mines. The overview's Resort Room cell
-shows your levels, built and queued, against your room and the draw the next
-level would work at. The Modules view shows your levels against your room, and
-each colony's page and its line in Solar System its own room and draw. Private
-investors and AI governments don't build past your room; your government can, at
-the penalty. An AI that tends its colonies queues an Off-World Resort once its Resort
-Colonies, built and queued, fill all of its resort room. Under Races Only, Resort Colonies have no room limit.
+Each staffed level of a colony's Cultural Centers adds 1 to its draw, so Valles
+Marineris with two reads +27%; each site has its own, so the other Mars sites
+don't share it.
+
+Your levels fill the best room first, in the order of the table above, and any
+past all of it work at −75%. One country modifier, Resort Colony Room, carries
+the average over all your levels, as Extraplanetary Mine Room does for mines.
+
+The overview's Resort Room cell shows your levels, built and queued, against
+your room and the draw the next level would work at. The Modules view shows your
+levels against your room, and each colony's page and its line in Solar System
+its own room and draw.
+
+Private investors and AI governments don't build past your room; your government
+can, at the penalty. An AI that tends its colonies queues an Off-World Resort
+once its Resort Colonies, built and queued, fill all of its resort room. Under
+Races Only, Resort Colonies have no room limit.
 
 A Resort Colony's hotels are off-world, so the Tourism and Art and Entertainment
 bonuses and penalties of the state you build it in don't reach it. The state's
@@ -1299,31 +1423,38 @@ building in the state, such as devastation, slows it too.
 ### Who holds a colony
 
 Every site records which country holds it. Solar System Colonization's Solar
-System section opens on a map: the Sun, nine places from the Moon out to
-the Kuiper Belt, and under each a marker for every site there. A gold marker is
+System section opens on a map: the Sun, nine places from the Moon out to the
+Kuiper Belt, and under each a marker for every site there. A gold marker is
 yours, a flag is the power that holds the site, a ring is unclaimed, a gold ring
 circles your colony fleets' target, and a small dart marks a site a colony fleet
-is flying to. Click a location to list only its sites below the map (click it
-again, or All locations, to go back); click one of your own markers to open that
-colony's window. The list under the map, with Show all, has all 40 under their
-places in the solar
-system: Ours (with an arrow that opens the colony's window), the holder's flag
-(hover it for the country's name, click it to
-open the country), Another power, or Unclaimed.
+is flying to.
+
+Click a location to list only its sites below the map, and click it again, or
+All locations, to go back. Click one of your own markers to open that colony's
+window.
+
+The list under the map, with Show all, has all 40 under their places in the
+solar system: Ours (with an arrow that opens the colony's window), the holder's
+flag (hover it for the country's name, click it to open the country), Another
+power, or Unclaimed.
 
 A colony stays with its holder until the holder is gone, or, under Simple
 Colonies and Full Colonies, until a treaty moves it ([Ceding a
 colony](#ceding-a-colony)) or it leaves on its own ([Colony autonomy and free
-colonies](#colony-autonomy-and-free-colonies)). When a holder is annexed, each of its colonies passes, with its
-specialization and its discoveries, to whoever owns the state region of its last
-capital. If no country there can take it, the site reads Unclaimed again: the
-next colony fleet that can reach it claims it, at the current stage's cost, even
-when its stage is long past or the race is over. Under Simple Colonies and Full
-Colonies a colony of 1,000 people or more becomes a free colony instead (see
-[Colony autonomy and free colonies](#colony-autonomy-and-free-colonies)). When a revolution wins, the new
-government holds the old one's colonies at once. Under Full Colonies an enemy
-can also occupy a colony in a war, which keeps its holder but gives it nothing
-until the peace (see [Blockade, seizure and destruction](#blockade-seizure-and-destruction)).
+colonies](#colony-autonomy-and-free-colonies)).
+
+When a holder is annexed, each of its colonies passes, with its specialization
+and its discoveries, to whoever owns the state region of its last capital. If no
+country there can take it, the site reads Unclaimed again: the next colony fleet
+that can reach it claims it, at the current stage's cost, even when its stage is
+long past or the race is over. Under Simple Colonies and Full Colonies a colony
+of 1,000 people or more becomes a free colony instead (see [Colony autonomy and
+free colonies](#colony-autonomy-and-free-colonies)).
+
+When a revolution wins, the new government holds the old one's colonies at once.
+Under Full Colonies an enemy can also occupy a colony in a war, which keeps its
+holder but gives it nothing until the peace (see [Blockade, seizure and
+destruction](#blockade-seizure-and-destruction)).
 
 A country that comes to hold a colony this way, or by treaty, gets Solar System
 Colonization for it even without a space program. Without the Moon Landing it
@@ -1396,14 +1527,17 @@ years at most, and you choose:
 | Let it go | It becomes a free colony, on good terms with you, and your marines there come home | — |
 
 A charter settles a colony at a fifth of its output for as long as it stands; a
-garrison buys ten years and costs Launch Capacity. Under Full Colonies a garrison is real
-troops: it takes effect only once a fleet lands two marine battalions at the
-colony, within a year of the order, or the order lapses. On the Moon and Mars,
-your marines at any of your colonies there count. Under Simple Colonies a colony
-that reaches 100 declares itself free whatever you chose; under Full Colonies your
-marines can hold it (below). A charter stays with the colony when it changes hands;
-a garrison goes home. AI powers grant a charter, garrison while at war, and let
-a colony go only when they have no Space Program to supply it.
+garrison buys ten years and costs Launch Capacity. Under Full Colonies a
+garrison is real troops: it takes effect only once a fleet lands two marine
+battalions at the colony, within a year of the order, or the order lapses. On
+the Moon and Mars, your marines at any of your colonies there count.
+
+Under Simple Colonies a colony that reaches 100 declares itself free whatever
+you chose; under Full Colonies your marines can hold it (below).
+
+A charter stays with the colony when it changes hands; a garrison goes home. AI
+powers grant a charter, garrison while at war, and let a colony go only when
+they have no Space Program to supply it.
 
 Two alerts at the top of the screen look 18 months ahead at each colony's
 current autonomy drift: a yellow A Colony Will Demand Self-Government while one
@@ -1492,23 +1626,29 @@ member you don't supply rise 1 a month instead of falling, so supplying one
 colony of a confederation brings the others round slowly too. It dissolves when
 fewer than two of that world's colonies are free.
 
-Covert operations reach colonies too: Incite Colonial Autonomy raises the
-autonomy of every colony of 1,000 people or more the target holds, and needs one
-to start, Sabotage Colony kills a share of
-the people of its largest, and the target sees both in that colony's autonomy hover, though not who runs them, and under Full Colonies Survey Colony Defenses
-shows your fleets the target's colony defenses and sharpens their fire on them
-(see [The covert operations](11-influence.md#the-covert-operations)).
+**Covert operations.** Three [covert
+operations](11-influence.md#the-covert-operations) reach colonies:
+
+- Incite Colonial Autonomy raises the autonomy of every colony of 1,000 people
+  or more the target holds, and needs one to start.
+- Sabotage Colony kills a share of the people of the target's largest colony.
+- Survey Colony Defenses, under Full Colonies, shows your fleets the target's
+  colony defenses and sharpens their fire on them.
+
+The target sees the first two in the colony's autonomy hover, though not who
+runs them.
 
 **Colony life.** Three rare events come with growing colonies. The First Child
 fires once, when your first colony reaches 5,000 people, but never sooner than
 three years after one of your colonies first held 1,000: prestige, and a choice
 between pulling the colony closer or letting it be proud of itself. A Strike can
-come at a colony of 10,000 or more and a Dome Breach, which kills a tenth of a
-colony's people, at one of 5,000 or more; after either, neither comes again for
-ten years, so a nation sees one about every fifteen years. Paying for the strike
-costs 500 Launch Capacity a week for three years, and the repairs 1,000 a week
-for a year; either lowers the colony's autonomy, and leaving the colonists to it
-raises it.
+come at a colony of 10,000 or more. A Dome Breach, which kills a tenth of a
+colony's people, can come at one of 5,000 or more. After either, neither comes
+again for ten years, so a nation sees one about every fifteen years.
+
+Paying for the strike costs 500 Launch Capacity a week for three years, and the
+repairs 1,000 a week for a year. Either lowers the colony's autonomy, and
+leaving the colonists to it raises it.
 
 ### Rare colony discoveries
 
@@ -1623,23 +1763,31 @@ fleet's ships are always whole. The five roles:
 | Assault carrier | 0.25 | 0.25 | 12 | Carries 2 marine battalions a point of strength |
 | Tender | 0.1 | 0.1 | 84 | Raises its fleet's propellant by its share of the fleet's strength (a quarter in tenders carries 25% more) and, beside other ships, multiplies its months of supply by 1 plus 6 times that share (below) |
 
+#### What your fleets cost to run
+
 Every Space Command uses a maintenance line, the same whatever its method and
 however many levels it has: 20 Electronic Components, 20 Wired and 20 Wireless
 Telecommunication Gear, 10 Software, 20 Industrial Robotics and 40 Chemicals a
 week at full staff, about 8,400 at base prices. Fleets cost upkeep as +900% of
 that line for every 10 points of strength at full, the reserve's included, so a
 fleet of 300 costs about 2.3 million a week. Switching the yards to a cheaper
-method or cutting levels doesn't lower it. If annexed or formed land brings a
-second Space Command, the smaller of the two is dismantled, whichever it is (on
-a tie, the one outside your capital), and you are told. A large fleet
-makes Space Command costlier to run; it builds as fast while those goods can be
-bought. The Upkeep cell gives what the upkeep costs a week at your market's
-prices, and its arrow opens the Space Command building.
+method or cutting levels doesn't lower it.
+
+If annexed or formed land brings a second Space Command, the smaller of the two
+is dismantled, whichever it is (on a tie, the one outside your capital), and you
+are told. A large fleet makes Space Command costlier to run; it builds as fast
+while those goods can be bought.
+
+The Upkeep cell gives what the upkeep costs a week at your market's prices, and
+its arrow opens the Space Command building.
+
 Directed Energy Weapons, Orbital Weapon Platforms and Antimatter Production each
 raise your fleets' fire by a quarter.
 
-Three buttons above the table set what the yards do, and the mode in force is
-drawn selected:
+#### Pausing the yards
+
+Three buttons above the Construction table set what the yards do, and the mode
+in force is drawn selected:
 
 | Mode | What the yards build |
 |---|---|
@@ -1650,26 +1798,29 @@ drawn selected:
 Paused stops construction at once: neither Space Command nor your colonies'
 Orbital Yards build fleet strength, Built a month reads Paused, and the yards
 buy no Launch Capacity, Advanced Materials or electricity. The maintenance line
-and the upkeep are still paid, your orders are kept, and your fleets, Launch
-and Auto-launch work as before. Choosing Full or Orders Only again waits for
-the next month's construction, which builds nothing; Built a month reads
-Resuming until then, and choosing Paused cancels it. From that month the yards
-buy their inputs again, and the month after builds. A month is built in one go,
-so it is built only if the yards bought their inputs all month. Pausing costs
-the inputs bought since the last month's construction, so pause just after
-Built a month changes.
+and the upkeep are still paid, your orders are kept, and your fleets, Launch and
+Auto-launch work as before.
+
+Choosing Full or Orders Only again waits for the next month's construction,
+which builds nothing; Built a month reads Resuming until then, and choosing
+Paused cancels it. From that month the yards buy their inputs again, and the
+month after builds. A month is built in one go, so it is built only if the yards
+bought their inputs all month. Pausing costs the inputs bought since the last
+month's construction, so pause just after Built a month changes.
 
 Orders Only idles the yards the same way. Once a month's construction leaves
-nothing on order, Built a month reads Idle and the yards buy none of those
-three inputs. A new order starts them again as leaving a pause does: the next
-month's construction builds nothing, and the one after builds. So Orders Only
-suits a fleet you top up now and then. If you order often, place the next order
-before the last one is finished, or use Full. Switching between Full and Orders
-Only doesn't interrupt yards that are building, but the yards go idle only at a
-month's construction: if you switch to Orders Only, or withdraw your last
-order, and nothing is on order when the month turns, that month's inputs were
-bought and nothing is built. Place the order before then, or choose Paused to
-stop the yards at once.
+nothing on order, Built a month reads Idle and the yards buy none of those three
+inputs. A new order starts them again as leaving a pause does: the next month's
+construction builds nothing, and the one after builds.
+
+So Orders Only suits a fleet you top up now and then. If you order often, place
+the next order before the last one is finished, or use Full.
+
+Switching between Full and Orders Only doesn't interrupt yards that are
+building, but the yards go idle only at a month's construction: if you switch to
+Orders Only, or withdraw your last order, and nothing is on order when the month
+turns, that month's inputs were bought and nothing is built. Place the order
+before then, or choose Paused to stop the yards at once.
 
 ### Space Forces Personnel
 
@@ -1745,34 +1896,31 @@ The Space Fleets section shows your fleets, up to nine, each as a card: where it
 is, its drive, its ships by role, and bars for its strength, its propellant in
 km/s, its months of supply and its marines, each now and at full. A role's
 figure at full is its number of ships, always whole; its strength now, shown to
-a tenth, falls below that with damage. The arrow at
-a card's right opens it, or rolls it up to the one line it starts as. A fleet on its way shows how much of
-the trip is behind it and the weeks until it lands, and a notice tells you where
-it has landed. A fleet can be at one of eighteen
-locations: Earth Orbit, Mercury, Venus, Mars, each of the five asteroids
-(Ceres, Vesta, Psyche, Pallas and Hygiea), Jupiter, Saturn, Uranus, Neptune and
-each of the Kuiper Belt's five worlds (Pluto, Eris, Makemake, Haumea and
-Sedna). A fleet defends only the location it is at: one at Pluto does nothing
-for Eris.
+a tenth, falls below that with damage. A fleet on its way shows how much of the
+trip is behind it and the weeks until it lands, and a notice tells you where it
+has landed. The arrow at a card's right opens it, or rolls it up to the one line
+it starts as.
+
+A fleet can be at one of eighteen locations: Earth Orbit, Mercury, Venus, Mars,
+each of the five asteroids (Ceres, Vesta, Psyche, Pallas and Hygiea), Jupiter,
+Saturn, Uranus, Neptune and each of the Kuiper Belt's five worlds (Pluto, Eris,
+Makemake, Haumea and Sedna). A fleet defends only the location it is at: one at
+Pluto does nothing for Eris.
 
 Fleets move four times a month, on the 1st, 8th, 15th and 22nd, and a trip is
 counted in weeks, one for each of those days: a fleet with antimatter engines
 reaches Mars in about three, one with a fusion torch in about five. A fleet sent
 between two of those days sets out from the last of them.
 
-The go-to arrow beside it opens the fleet in a window of its own, Our Fleets.
-Under a picture of a fleet of its drive's day (the fleet's own drive, so one
-not yet refitted shows the ships it still flies),
-its page sets out Ships (each role now and at full, the drive, and Transfer)
-and Condition (the card's four bars, then the fleet's fire on fleets and on
-colony defenses as a battle counts it, its dock and the share of its damage
-the dock repairs each month) on the left, and on the right its Orders, the same
-buttons as on the card and Disband, with the trip to the destination chosen (its propellant
-in red when the fleet carries too little) and what you know of its target
-written out under them, over the Locations strip. Every fleet you have is
-listed down the window's left side: click one to see its page without closing
-the window. The windows the orders open (below) come up over it, and closing
-one brings you back to the fleet.
+The go-to arrow on a card opens the fleet in a window of its own, Our Fleets.
+Every fleet you have is listed down the window's left side: click one to see its
+page. A fleet's page has three parts:
+
+| Part | Shows |
+|---|---|
+| Ships | Each role now and at full, the drive, and Transfer. The picture above shows the ships the fleet flies now, so one not yet refitted shows its older drive. |
+| Condition | The card's four bars, the fleet's fire on fleets and on colony defenses as a battle counts it, its dock, and the share of its damage the dock repairs each month. |
+| Orders | The same buttons as on the card, and Disband. Under them are the trip to the destination chosen, its propellant in red when the fleet carries too little, and what you know of its target. |
 
 | Order | What it does |
 |---|---|
@@ -1784,42 +1932,53 @@ one brings you back to the fleet.
 | Leg Out | In the Fleets window only, under Pursue, for a fleet of rapid response alone: Fast flies its faster trip whenever it carries the propellant, Ordinary always flies the slower trip of other fleets on its drive, to keep propellant for the way home. The destination list follows the setting at once; a fleet in flight keeps its trip. A new fleet's is Fast |
 | Land, Embark | Each opens Marines: your colonies at the fleet's location, with your marines at each and Due where a garrison you ordered waits for them, and an amount, which starts at every marine aboard for Land and at the room aboard for Embark (− and + as in Transfer). Land on a row puts up to that many of the marines aboard at that colony; Embark takes up to that many of yours there back aboard, as many as the fleet has room for. The window stays open, so you can split the marines between colonies. At Earth, your colonies on the Moon | <!-- style: allow ai-vocab -->
 | Found | On a fleet carrying colony ships: opens Found a Colony, the sites at the fleet's location, each with its stage, its holder and the colony ship strength founding it uses, its goal. Found on a row founds that site; the rest stays aboard (see [Colony ships by hand](#colony-ships-by-hand)). It is grayed while an enemy fleet is there or the fleet carries less than the goal |
-| Disband | In the Fleets window only, under Orders: Disband, then Confirm Disband, or Keep to back out. Its hover and the line under the buttons say what it would do. At Earth the fleet's sound ships go back into the ground reserve, counted in whole ships, and its damaged ones are scrapped; anywhere else every ship is scrapped. Any colony ship strength aboard is lost. Its crews and marines stand down at Earth or at your colony with a Spaceport, and die anywhere else. The slot is free at once. The reserve costs the same upkeep as a fleet, so only the ships scrapped cut it, and with Auto-launch on the ships put back launch again the next month. It is grayed while the fleet flies, while an enemy fleet is there and while the fleet closes in on a colony |
+| Disband | In the Fleets window only, under Orders: Disband, then Confirm Disband, or Keep to back out. At Earth the fleet's sound ships go back into the ground reserve, counted in whole ships, and its damaged ones are scrapped; anywhere else every ship is scrapped. Any colony ship strength aboard is lost. Its crews and marines stand down at Earth or at your colony with a Spaceport, and die anywhere else. The slot is free at once. The reserve costs the same upkeep as a fleet, so only the ships scrapped cut it, and with Auto-launch on the ships put back launch again the next month. It is grayed while the fleet flies, while an enemy fleet is there and while the fleet closes in on a colony |
 
-Your fleets take orders only while you have a Space Command level in a state
-you control; a fleet of colony ships alone needs none (see [Colony fleets in
-flight](#colony-fleets-in-flight)). Without one, no other fleet can leave, change posture, target or stance, start a
-refit or be repaired, and a refit under way pauses; Space Fleets says so above
-its rows. Fleets already on their way land, every fleet fights where it is with the
-posture and the stance it had, at half strength, and a docked fleet still takes on supply,
-propellant and marines. Demolishing Space Command ends the upkeep and grounds
-your fleets: one at Earth still fights there at half strength and keeps Earth
-from being blockaded, but can't leave or be repaired.
+Your fleets take orders only while you have a Space Command level in a state you
+control; a fleet of colony ships alone needs none (see [Colony fleets in
+flight](#colony-fleets-in-flight)). Without one, no other fleet can leave,
+change posture, target or stance, start a refit or be repaired, and a refit
+under way pauses; Space Fleets says so above its rows.
+
+Fleets already on their way land, every fleet fights where it is with the
+posture and the stance it had, at half strength, and a docked fleet still takes
+on supply, propellant and marines. Demolishing Space Command ends the upkeep and
+grounds your fleets: one at Earth still fights there at half strength and keeps
+Earth from being blockaded, but can't leave or be repaired.
+
+#### Docks, supply and refits
 
 A fleet in flight can be neither attacked nor recalled. It docks at Earth and at
 your colonies with a Spaceport: supply and propellant refill (at a Spaceport,
 the tanks fill up on a site that makes propellant, such as Utopia Planitia,
 Ceres, Europa or Titan, and by a quarter a month anywhere else), damage is
-repaired, and a fleet on an older drive refits to your best
-in three months. At a location with no dock a fleet uses a month of supply each
-month. A fleet in flight uses a month of supply each month too, so a long trip
-needs tenders. A fleet with no supply left takes 5% of its strength in damage
-each month until it docks. Its ships are damaged, not destroyed, and a dock
-repairs them. It can still leave on a trip longer than its supply, and Fleet
-Destination shows that trip's weeks in red. Marines fill up at Earth only, as far as your
-Space Forces Personnel allow. A fleet that arrives
-where you hold a colony counts as contact for the colony's autonomy. When an
-enemy fleet sets out for a location where you hold a colony, you are warned
-with the weeks until it arrives and Space Command's forecast of the fight.
+repaired, and a fleet on an older drive refits to your best in three months. At
+a location with no dock a fleet uses a month of supply each month.
 
-A fleet carries the months of supply of its ships with the fewest (see the
-roles above), and tenders multiply them by 1 plus 6 times their share of its
-strength: a quarter in tenders gives 2.5 times the months, half gives 4 times.
-No fleet carries more than the 84 months of a fleet of tenders alone, and no
-fleet sets out on a trip longer than twice that, 14 years (168 months): Fleet
-Destination shows such a trip's weeks in red, and Go stays grayed.
-For a fleet with assault carriers or rapid response (12 months before tenders),
-the share of tenders a trip from Earth needs, leaving in its window:
+A fleet in flight uses a month of supply each month too, so a long trip needs
+tenders. A fleet with no supply left takes 5% of its strength in damage each
+month until it docks. Its ships are damaged, not destroyed, and a dock repairs
+them. It can still leave on a trip longer than its supply, and Fleet Destination
+shows that trip's weeks in red.
+
+Marines fill up at Earth only, as far as your Space Forces Personnel allow. A
+fleet that arrives where you hold a colony counts as contact for the colony's
+autonomy.
+
+When an enemy fleet sets out for a location where you hold a colony, you are
+warned with the weeks until it arrives and Space Command's forecast of the
+fight.
+
+#### How far a fleet can go
+
+A fleet carries the months of supply of its ships with the fewest (see the roles
+above), and tenders multiply them by 1 plus 6 times their share of its strength:
+a quarter in tenders gives 2.5 times the months, half gives 4 times. No fleet
+carries more than the 84 months of a fleet of tenders alone, and no fleet sets
+out on a trip longer than twice that, 14 years (168 months): Fleet Destination
+shows such a trip's weeks in red, and Go stays grayed. For a fleet with assault
+carriers or rapid response (12 months before tenders), the share of tenders a
+trip from Earth needs, leaving in its window:
 
 | Trip | Chemical rockets | Fusion |
 |---|---|---|
@@ -1838,28 +1997,41 @@ the share of tenders a trip from Earth needs, leaving in its window:
 Straight from Earth, Mercury takes 15 to 17 km/s, more than chemical rockets
 carry, so a chemical fleet goes by way of Venus, as the MESSENGER probe did: to
 Venus, then passes of Venus and Mercury that slow it down, about four years in
-all on about 9 km/s. The way back is the same route reversed: about four years
-to Earth on about 8 km/s, and nearly as long to Venus on 2.3 km/s. A fleet that
-arrives by Venus has too little left to reach Earth, so it needs a Spaceport
-colony on Mercury to refill first. Rapid response, which carries twice the
-propellant, flies straight there in about three months, and straight back in
-most months; in the rest it comes back by Venus too.
+all on about 9 km/s.
+
+The way back is the same route reversed: about four years to Earth on about 8
+km/s, and nearly as long to Venus on 2.3 km/s. A fleet that arrives by Venus has
+too little left to reach Earth, so it needs a Spaceport colony on Mercury to
+refill first.
+
+Rapid response, which carries twice the propellant, flies straight there in
+about three months, and straight back in most months; in the rest it comes back
+by Venus too.
 
 A fleet of warships and siege ships alone (18 months) needs less: none for
-Ceres, about 14% for Jupiter and half for Saturn by chemical rocket. A fleet of
-rapid response alone has no tenders (with any, it flies as other fleets do), so
-its 12 months are all it has. By chemical rocket it reaches Mars in about 6
-months, Ceres in 7, Jupiter in 11 and Saturn in 22. By fusion it reaches Mars
-in about 2, Ceres in 4, Jupiter in 5 and Saturn in 10. Past its 12 months it
-takes 5% of its strength in damage a month. When it carries too little propellant for its
-faster trip, it takes the slower trip of other fleets on its drive. By chemical
-rocket, a fast trip to Jupiter or Saturn leaves enough only for the slower trip
-home (about 33 months from Jupiter). A fast trip to Ceres leaves too little for
-any trip home, unless a Spaceport there refills its tanks. Set the fleet's Leg Out to
-Ordinary to take the slower trip out and keep enough for the way home. The fusion
-torch and antimatter reach anywhere in about a year or less, so a fleet needs
-no tenders for supply. The trip home costs supply too, so a fleet needs supply
-for both legs unless it can refill at a Spaceport of yours at the destination.
+Ceres, about 14% for Jupiter and half for Saturn by chemical rocket.
+
+A fleet of rapid response alone has no tenders (with any, it flies as other
+fleets do), so its 12 months are all it has. Its fast trips take about this
+long, and past its 12 months of supply it takes 5% of its strength in damage a
+month:
+
+| Rapid response alone | Mars | Ceres | Jupiter | Saturn |
+|---|---|---|---|---|
+| Chemical rockets | 6 months | 7 months | 11 months | 22 months |
+| Fusion | 2 months | 4 months | 5 months | 10 months |
+
+When it carries too little propellant for its faster trip, it takes the slower
+trip of other fleets on its drive. By chemical rocket, a fast trip to Jupiter or
+Saturn leaves enough only for the slower trip home (about 33 months from
+Jupiter). A fast trip to Ceres leaves too little for any trip home, unless a
+Spaceport there refills its tanks. Set the fleet's Leg Out to Ordinary to take
+the slower trip out and keep enough for the way home.
+
+The fusion torch and antimatter reach anywhere in about a year or less, so a
+fleet needs no tenders for supply. The trip home costs supply too, so a fleet
+needs supply for both legs unless it can refill at a Spaceport of yours at the
+destination.
 
 ### Battles in space
 
@@ -1890,41 +2062,56 @@ breaks off:
   on the next drive. Fleets are matched one by one, so a slow fleet can be caught while a
   faster one of the same country gets away.
 
+#### Losses, breaking and pursuit
+
 Each fleet shares its fire among the enemy fleets it fights by their strength,
 and the fight goes on until no pair is left. Losses follow the square law: each
-side loses in proportion to the other's fire, so concentration pays. Warships
-and rapid response take the losses before the other roles, and half of every
-loss is damage a dock repairs; the other half destroys ships. Ships are
-destroyed whole: where a step's share comes to part of a ship, a roll decides
-whether one is lost, so on average half of every loss is destroyed. A fleet
-breaks once it has lost its stance's
-share of the strength it brought to the battle: it drops out and heads for the
-nearest dock it can reach other than the one it is at, Earth or a location where
-you hold a Spaceport. One with no such dock in reach stays where it is and can be
-caught again the next week. Two equal fleets that engage both break; at two to
-one the weaker breaks, having cost the stronger about a tenth of its strength.
-Two that fight to the last can fight on into the next week.
+side loses in proportion to the other's fire, so concentration pays.
 
-A fleet with Pursue on doesn't let a broken enemy fleet go if it is faster
-(a higher speed, as above), at Earth as anywhere. It keeps fighting the broken
-fleet until that fleet is destroyed, or the pursuer breaks off or is destroyed, while it goes on fighting the enemy fleets that
-haven't broken. The fleeing fleet fires back at three-quarters of its fire, so
-a pursuit costs the pursuer little: at two to one, it runs the enemy fleet down
-for about another fortieth of its strength. A fleet no faster than the broken
-one can't follow it, and a fleet set to Avoid never pursues, though it keeps
-the order for when it engages. Turn Pursue on where your drives are better and
-you expect to win; leave it off where the enemy fleet that breaks could still
-break yours, since a pursuer that breaks gives up the field it would have held. A fleet that fights to the last never breaks, so it is
-never pursued.
+Warships and rapid response take the losses before the other roles, and half of
+every loss is damage a dock repairs; the other half destroys ships. Ships are
+destroyed whole: where a step's share comes to part of a ship, a roll decides
+whether one is lost, so on average half of every loss is destroyed.
+
+A fleet breaks once it has lost its stance's share of the strength it brought to
+the battle: it drops out and heads for the nearest dock it can reach other than
+the one it is at, Earth or a location where you hold a Spaceport. One with no
+such dock in reach stays where it is and can be caught again the next week.
+
+Two equal fleets that engage both break; at two to one the weaker breaks, having
+cost the stronger about a tenth of its strength. Two that fight to the last can
+fight on into the next week.
+
+A fleet with Pursue on doesn't let a broken enemy fleet go if it is faster (a
+higher speed, as above), at Earth as anywhere. It keeps fighting the broken
+fleet until that fleet is destroyed, or the pursuer breaks off or is destroyed,
+while it goes on fighting the enemy fleets that haven't broken. The fleeing
+fleet fires back at three-quarters of its fire, so a pursuit costs the pursuer
+little: at two to one, it runs the enemy fleet down for about another fortieth
+of its strength.
+
+A fleet no faster than the broken one can't follow it, and a fleet set to Avoid
+never pursues, though it keeps the order for when it engages.
+
+Turn Pursue on where your drives are better and you expect to win; leave it off
+where the enemy fleet that breaks could still break yours, since a pursuer that
+breaks gives up the field it would have held. A fleet that fights to the last
+never breaks, so it is never pursued.
+
+#### The battle forecast
 
 Fleet Destination's Battle column and the warnings of an enemy fleet on its way
 give Space Command's forecast: your fleets there and on their way, with the
-fleets of any country at war with an enemy that has fleets there, against the enemy's, each by
-strength times fire, Orbital Battlestations counted at Earth. It reads Clear win,
-Costly win, Defeat or Rout, and the column's hover gives the strengths and what
-the winner would lose if both sides engage. It leaves out the batteries, each
-fleet's stance and pursuit, so a fleet that breaks can lose more than it shows
-to a faster enemy with Pursue on; the column is worked out when Fleet Destination opens.
+fleets of any country at war with an enemy that has fleets there, against the
+enemy's, each by strength times fire, Orbital Battlestations counted at Earth.
+It reads Clear win, Costly win, Defeat or Rout, and the column's hover gives the
+strengths and what the winner would lose if both sides engage.
+
+It leaves out the batteries, each fleet's stance and pursuit, so a fleet that
+breaks can lose more than it shows to a faster enemy with Pursue on; the column
+is worked out when Fleet Destination opens.
+
+#### Fleet posture
 
 Posture decides what a fleet does to the colonies there, set by the four posture
 buttons under its orders. The one in force is lit, and one the fleet can't take
@@ -1944,34 +2131,43 @@ free colony or yours under an enemy's occupation; interdicting, a country's at
 peace with you that is not your ally. Choosing Close in or Interdict without such
 a target takes the first site there that fits.
 
+#### Battles at Earth
+
 At Earth every fleet is stationed and none can slip away, so a fleet that
 engages there fights every enemy fleet. An Orbital Battlestation fights for its
 owner: it always engages and never breaks, fighting until its strength is gone
 (25 strength a level, regaining 10% a month; none in a state its owner doesn't
 control). Two battlestations with no fleet in the fight exchange only a quarter
-of a month's fire a week. Its owner's ground-to-orbit batteries fire once a week before the
-battle (see [Holding Earth orbit](#holding-earth-orbit)). The one exception to
-Station at Earth is a fleet closing in on a colony on the Moon: the posture
-buttons show while there is a lunar colony you can close in on (an enemy's, a
-free one, or yours under an enemy's occupation), and only Station and Close in
-can be chosen. A fleet closing in there takes the colony's Defenses' fire, and
-no longer guards your own lunar colonies, which can't be seized or destroyed
-while a fleet of yours or your Orbital Battlestation is stationed at Earth. A
-battle at Earth adds to orbital debris. A battle report comes after your first
-battle, then at most once a month, adding up what was fought since the last, and the war support breakdown shows Battles in space.
+of a month's fire a week.
+
+Its owner's ground-to-orbit batteries fire once a week before the battle (see
+[Holding Earth orbit](#holding-earth-orbit)).
+
+The one exception to Station at Earth is a fleet closing in on a colony on the
+Moon: the posture buttons show while there is a lunar colony you can close in on
+(an enemy's, a free one, or yours under an enemy's occupation), and only Station
+and Close in can be chosen. A fleet closing in there takes the colony's
+Defenses' fire, and no longer guards your own lunar colonies, which can't be
+seized or destroyed while a fleet of yours or your Orbital Battlestation is
+stationed at Earth.
+
+A battle at Earth adds to orbital debris. Wherever you fight, a battle report
+comes after your first battle, then at most once a month, adding up what was
+fought since the last, and the war support breakdown shows Battles in space.
 
 ### Blockade, seizure and destruction
 
-A colony is blockaded when an enemy fleet stands off at its location and none
-of its holder's fleets holds orbit there. A colony on the Moon is blockaded
-while its holder's Earth is (see [Holding Earth orbit](#holding-earth-orbit)). Settlers and modules stop reaching it,
-it gives its holder no Extraplanetary Mine room, and a specialization that
-ships goods home (mining, industry, propellant) stops; research and observatory
-specializations keep running. The Colonies section's Defenses view lists your
-colonies with their Defenses, integrity, marines and status, and the marines each
-needs: a battalion for every 100,000 people, which a hold by force takes (see
-below), and at least two while a garrison you ordered waits. The figure is red
-while they are short.
+A colony is blockaded when an enemy fleet stands off at its location and none of
+its holder's fleets holds orbit there. A colony on the Moon is blockaded while
+its holder's Earth is (see [Holding Earth orbit](#holding-earth-orbit)).
+Settlers and modules stop reaching it, it gives its holder no Extraplanetary
+Mine room, and a specialization that ships goods home (mining, industry,
+propellant) stops; research and observatory specializations keep running.
+
+The Colonies section's Defenses view lists your colonies with their Defenses,
+integrity, marines and status, and the marines each needs: a battalion for every
+100,000 people, which a hold by force takes (see below), and at least two while
+a garrison you ordered waits. The figure is red while they are short.
 
 A fleet closing in on a site brings its integrity down, from 100 to 0, faster
 with siege ships and against fewer Defenses; the site's Defenses fire back.
@@ -2010,13 +2206,17 @@ there defend one another:
 So the colony with the most Defenses stays the hardest to take, and a colony
 with none of its own still holds out longer than it would alone. An occupied
 colony shares nothing: its occupier's garrison defends it alone, and its
-Defenses fire for no one. The Defenses view's Marines and the target's hover
-give the shared figures. A colony's page there shows under People your
-Lunar or Martian Population: your people on that world, in colonies of yours not
-occupied, as the Moon's and Mars's hovers on the system map do. Its hover and the
-Marines hover give the battalions it would take to hold them all by force. The moons of Jupiter, Saturn, Uranus and Neptune share
-none of this: each moon is a world of its own, though an Orbital Yard on one of
-them builds for all of its planet's moons.
+Defenses fire for no one.
+
+The Defenses view's Marines and the target's hover give the shared figures. A
+colony's page there shows under People your Lunar or Martian Population: your
+people on that world, in colonies of yours not occupied, as the Moon's and
+Mars's hovers on the system map do. Its hover and the Marines hover give the
+battalions it would take to hold them all by force.
+
+The moons of Jupiter, Saturn, Uranus and Neptune share none of this: each moon
+is a world of its own, though an Orbital Yard on one of them builds for all of
+its planet's moons.
 
 ### Interdiction
 
@@ -2047,34 +2247,42 @@ Earth orbit is where every launch goes up, so it can be fought over. Your Earth
 is blockaded when a fleet of a country at war with you is at Earth and none of
 yours is. While it is, nothing of yours leaves Earth: no colony fleet (a full
 bar waits), no module shipment (modules are still made, and wait at Earth), no
-settlers and no fleet. Your colonies on the Moon are blockaded, and none of
-your colonies has contact from home, so their autonomy counts the months. Locations shows the red Blockaded sign at Earth,
-Space Command shows a red note, and you are told which country holds your
-orbit. Your batteries and your Orbital Battlestation fire on the blockaders but
-don't lift the blockade: only a fleet of yours at Earth does.
+settlers and no fleet. Your colonies on the Moon are blockaded, and none of your
+colonies has contact from home, so their autonomy counts the months.
+
+Locations shows the red Blockaded sign at Earth, Space Command shows a red note,
+and you are told which country holds your orbit. Your batteries and your Orbital
+Battlestation fire on the blockaders but don't lift the blockade: only a fleet
+of yours at Earth does.
 
 That fleet comes from the reserve. Space Command's construction waits on the
 ground there, in the five roles, and its Reserve row gives the strength (hover
-it for the roles). With Auto-launch on, the default, it joins your home fleet at Earth
-each month while no enemy fleet is there, so in peace, with the
+it for the roles). With Auto-launch on, the default, it joins your home fleet at
+Earth each month while no enemy fleet is there, so in peace, with the
 [personnel](#space-forces-personnel) to crew it, the reserve stays empty.
+
 While an enemy fleet is at Earth it stays on the ground, and Launch sends it up
 together as one fleet at Earth, as much of it as your personnel crew, with full
-propellant and supply and as many marines as personnel allow, blockade or not.
-A blockade therefore faces everything you have built and can crew since it
-began, not a month's worth at a time. Turn Auto-launch off to keep a reserve in peace
-and launch it when you choose; it costs the same upkeep on the ground.
+propellant and supply and as many marines as personnel allow, blockade or not. A
+blockade therefore faces everything you have built and can crew since it began,
+not a month's worth at a time.
 
-You hear of each fleet of a country at war with you that is on its way to
-Earth, once a leg, within a week of its setting out, or of a war beginning with
-it already on its way. A notice in the feed tells you of one whose landing would
-change nothing. A popup, Earth Is Threatened, tells you once of one whose
-landing would tip the balance: it would find no fleet of yours at Earth (and
-Earth not blockaded already), or yours holds against what is there now but not
-against that and what is coming. That can come later in the leg too, if your
-fleet leaves Earth or theirs grows. One popup a week covers every such fleet
-that week, and the others you hadn't heard of get the feed notice. The
-overview's Hostile Fleet cell shows the first landing; hover it for each
+Turn Auto-launch off to keep a reserve in peace and launch it when you choose;
+it costs the same upkeep on the ground.
+
+You hear of each fleet of a country at war with you that is on its way to Earth,
+once a leg, within a week of its setting out, or of a war beginning with it
+already on its way. A notice in the feed tells you of one whose landing would
+change nothing.
+
+A popup, Earth Is Threatened, tells you once of one whose landing would tip the
+balance: it would find no fleet of yours at Earth (and Earth not blockaded
+already), or yours holds against what is there now but not against that and what
+is coming. That can come later in the leg too, if your fleet leaves Earth or
+theirs grows. One popup a week covers every such fleet that week, and the others
+you hadn't heard of get the feed notice.
+
+The overview's Hostile Fleet cell shows the first landing; hover it for each
 country's fleets on their way.
 
 Ground-to-orbit batteries are a government building, unlocked by Space
@@ -2114,39 +2322,51 @@ shut down a space program.
 ### How the AI fights in space
 
 AI fleet powers keep their fleets at home in peace, bring fleets home short of
-supply or propellant, and land marines for the garrisons they order. Where they
-hold colonies and an enemy fleet is there or on its way, or a fleet interdicts
-them there, they weigh their fleets and their friends' there and on their way (a friend is a
-country at war with an enemy that has fleets there) against the enemy's, each by
-strength times fire: winning already, they send nothing; else their
-strongest free fleet if it would win alone, else its free fleets that can reach
-it, strongest first, until together they would win, else none; while an enemy
-fleet is at Earth or on its way, its fleets at Earth stay home. In a battle an AI engages where its
-fleets' and its friends' strength times fire is at least the enemy's there, and avoids
-otherwise; it uses only those two stances. It turns Pursue on where that strength times fire is at least three
-times the enemy's, the forecast's Clear win, and off otherwise, and without a Space Command its fleets keep the stance and the Pursue they had. At war,
-once a month, an AI sends one fleet from a dock to the nearest enemy location
-within a year's flight, when the fleet is at least 1.5 times as strong as the
-enemy's fleets and its colonies' Defenses there and can fly home again or dock
-there. It closes in on the enemy colony with the most people and modules,
-to seize it when its marines number more than 1.5 times the garrison and militia, and otherwise
-stands off to blockade. It comes home once the enemy's fleets there outmatch
-its own. At Earth, while no enemy fleet is there, the AI picks the enemy lunar
-colony with the most people and modules, and its strongest fleet there whose
-marines number more than 1.5 times that colony's garrison and militia closes in on it. Its other
-fleets at Earth stay stationed. An AI never destroys a colony, never attacks a free one and never
-interdicts. With an enemy fleet at Earth, it launches its reserve once the part
-of it that it can crew and its fleets at Earth match the enemy's there. It
-builds Space Forces Bases while its fleets, its reserve, its carriers'
-empty room and its colony modules need more personnel than its built and queued base levels give,
-with a fifth to spare, and
-puts marines first at war and hulls first in peace. It builds batteries
-only while at war with a country that has fleets, up to five, and runs
-Ground Lasers at war, and in peace once debris is Cluttered. An AI in default,
-or in deficit while at peace, pauses Space Command's construction, and resumes
-once out of default with a surplus, or at war, after six months at least. It
-also switches its debris removal off in default. It pauses construction while more than six months' work waits for crews with no
-base level queued. It places no orders: it builds in Full by the mix alone.
+supply or propellant, and land marines for the garrisons they order. An AI never
+destroys a colony, never attacks a free one and never interdicts. In every
+comparison below, a side's strength is its fleets' strength times their fire,
+and an AI counts its friends' fleets with its own: a friend is a country at war
+with an enemy that has fleets there.
+
+**Defending its colonies.** An AI acts when an enemy fleet is at a location
+where it holds colonies or on its way there, or when a fleet interdicts them. If
+the fleets there and on their way already win, it sends nothing. Otherwise it
+sends its strongest free fleet if that would win alone, or its free fleets,
+strongest first, until together they would win. If they can't, it sends none.
+While an enemy fleet is at Earth or on its way, its fleets at Earth stay home.
+
+**In a battle.** An AI engages where its side is at least as strong as the
+enemy, and avoids otherwise; it uses only those two stances. It turns Pursue on
+where its side is at least three times as strong, the forecast's Clear win, and
+off otherwise. Without a Space Command its fleets keep the stance and the Pursue
+they had.
+
+**Attacking.** At war, once a month, an AI sends one fleet from a dock to the
+nearest enemy location within a year's flight. The fleet must be at least 1.5
+times as strong as the enemy's fleets and its colonies' Defenses there, and able
+to fly home again or dock there. It closes in on the enemy colony with the most
+people and modules when its marines number more than 1.5 times the garrison and
+militia, and otherwise stands off to blockade. It comes home once the enemy's
+fleets there outmatch its own.
+
+**At Earth.** While no enemy fleet is there, the AI picks the enemy lunar colony
+with the most people and modules, and its strongest fleet there with enough
+marines to seize it closes in. Its other fleets at Earth stay stationed. With an
+enemy fleet at Earth, it launches its reserve once its fleets there and the part
+of the reserve it can crew match the enemy's.
+
+**Building.** An AI places no orders: it builds in Full by the mix alone. It
+builds Space Forces Bases while its forces need more personnel than its built
+and queued base levels give, with a fifth to spare, and puts marines first at
+war and hulls first in peace. It builds batteries only while at war with a
+country that has fleets, up to five. It runs Ground Lasers at war, and in peace
+once debris is Cluttered.
+
+**Pausing construction.** An AI pauses Space Command's construction in default,
+in deficit while at peace, or while more than six months' work waits for crews
+with no base level queued. After a pause for money it resumes once out of
+default with a surplus, or at war, after six months at least. It also switches
+its debris removal off in default.
 
 ## After the space race
 
@@ -2185,9 +2405,10 @@ the upper atmosphere within a few years: 1.5% of it goes each month. Debris in
 high orbits stays for a century, losing 0.05% a month. Every running Space
 Program adds 0.01 to the low orbits each month, so six programs keep about 4
 points up, and each [anti-satellite strike](#the-anti-satellite-strike) adds 6
-to each part. Mission Control shows the index on every milestone's journal
-entry, as "Orbital Debris: 12.3 (Clear)"; the Space Race tab shows it once, in
-its Orbit section.
+to each part.
+
+Mission Control shows the index on every milestone's journal entry, as "Orbital
+Debris: 12.3 (Clear)"; the Space Race tab shows it once, in its Orbit section.
 Hover it for the two parts, what the index costs you now and who is cleaning it
 up.
 
@@ -2296,24 +2517,27 @@ such event renews the term rather than adding to it.
 
 ## How the AI races
 
-AI countries found their programs and move them up the missions
-through the same decisions you have. An AI takes them only while it is out of
-default, and only if its weekly budget surplus covers what the step adds to the
-Launch Capacity bill. AI powers use
-the same entries, approaches and funding, and start each milestone on Standard
-as you do; only you can switch a milestone back
-to Standard. Every AI that runs a milestone makes progress on it; its
-mission budget, not its rank, decides how far its program can climb. AI great powers prefer
+AI countries found their programs and move them up the missions through the same
+decisions you have. An AI takes them only while it is out of default, and only
+if its weekly budget surplus covers what the step adds to the Launch Capacity
+bill. Its mission budget (see [The Space Program
+building](#the-space-program-building)), not its rank, decides how far its
+program can climb.
+
+AI powers use the same entries, approaches and funding as you, and start each
+milestone on Standard, but never switch one back to it. AI great powers prefer
 the Ambitious approach, more so when another country is running the same
-milestone; other AI countries lean toward Safe. The AI raises funding, never past
-the cap, while it has innovation to spare and cuts it when innovation runs short. Launch windows bind
-the AI as they bind you, and its approach decides its launches outside a window
-the same way. Under Simple Colonies and Full Colonies the AI sends its colony
-fleets where the program picks for you when you choose no site, and never
-escorts them; an AI colony fleet that finds nothing to found comes home for its
-next launch, or is scrapped if it never can. It sets its
-emigration and queues its colony modules once a year (see [Colony
-settlers](#colony-settlers) and [Colony modules](#colony-modules)).
+milestone; other AI countries lean toward Safe. The AI raises funding, never
+past the cap, while it has innovation to spare and cuts it when innovation runs
+short. Launch windows bind the AI as they bind you, and its approach decides its
+launches outside a window the same way.
+
+Under Simple Colonies and Full Colonies the AI sends its colony fleets where the
+program picks for you when you choose no site, and never escorts them; an AI
+colony fleet that finds nothing to found comes home for its next launch, or is
+scrapped if it never can. It sets its emigration and queues its colony modules
+once a year (see [Colony settlers](#colony-settlers) and [Colony
+modules](#colony-modules)).
 
 A revolution's winner continues the old country's program, with its progress
 (except progress toward a first colony) and its rewards, and rebels can't start

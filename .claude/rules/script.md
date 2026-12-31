@@ -2,11 +2,14 @@
 paths:
   - "common/**"
   - "events/**"
+  - "companions/*/common/**"
+  - "companions/*/events/**"
 ---
 
 # Script rules: `common/` and `events/`
 
-Loaded when you read or edit a file under `common/` or `events/`. These are the
+Loaded when you read or edit a file under `common/` or `events/`, here or in a
+companion mod. These are the
 engine behaviors that have cost the most: each is silent in the log and wrong in
 play. The full list is `docs/guides/scripting_best_practices.md`; find the
 sections on what you are about to write with
@@ -56,6 +59,7 @@ suppresses an intended one; `docs/guides/audits.md` lists all of them.
 
 ## Conventions
 
+- **Tell every country an event, decision or button affects, not only the one that decides** (owner). A major change (founded, merged, renamed, new government or laws, land gained or lost, a war, a penalty for years) gets that country an event; a smaller one gets a `post_notification` naming who acted. Nothing audits this. Which is which: `docs/guides/event_creation_guide.md` § "Tell Every Country the Event Affects".
 - Brace-based Paradox files use **tab** indentation. Run `python3 scripts/format_paradox_tabs.py <files>` after large edits.
 - **A static modifier script adds without a duration needs a line in `scripts/generators/gen_nation_tab.py`'s registry** (a Nation tab section, a row, `KEEP_IN_LIST` or `NOT_ON_COUNTRY`), then a rerun of the generator; `test_nation_tab.py` names any that has none.
 - **Never hand-edit auto-generated files.** Always edit the generator's input and re-run. Full ownership map: `docs/auto_generated_files.md`. Quick check while exploring: `git grep -l "AUTO-GENERATED\|do not edit manually" common/ map_data/ localization/`.

@@ -31,6 +31,7 @@ te_io_year_on_action = {
 	effect = {
 		te_io_calm = yes
 		te_io_census = yes
+		te_io_ch_census = yes
 	}
 }
 
@@ -61,6 +62,7 @@ te_io_play_opened = {
 		if = {
 			limit = { te_io_play_no_attack = no }
 			te_io_attacked_fellow = yes
+			te_io_ch_attack_note = yes
 			scope:te_io_target = { te_io_attack_note = yes }
 			te_io_call = yes
 		}

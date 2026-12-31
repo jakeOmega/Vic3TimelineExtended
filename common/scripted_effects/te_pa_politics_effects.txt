@@ -2221,6 +2221,7 @@ te_pa_answer_law_grant = {
 				set_variable = { name = te_pa_pl_kind value = 1 }
 				set_variable = { name = te_pa_pl_law value = scope:te_pa_home.var:te_pa_pt_law }
 				set_variable = { name = te_pa_pl_until value = te_pa_pl_until_law_value }
+				te_pa_gen_law_n_from = { VAR = te_pa_pl_law TO = te_pa_pl_from }
 				te_pa_pledge_back_mark = yes
 			}
 			te_pa_pledge_back_tt = yes
@@ -2449,10 +2450,21 @@ te_pa_pledge_monthly = {
 # (begun again by the next). A player is reminded once, six months before the deadline, while the law is not being
 # enacted. Script starts no enactment, for an AI government either (2026-11-29, the ai_keeps_enactment self-check's
 # fallback): the government keeps the pledge by enacting the law, whoever chose to.
+# A law brought in since that the firm likes at least as much keeps it too (the ledger's line says so, te_pa_l_as_good);
+# one no worse at the deadline ends it as moot, with nothing gained or lost.
 te_pa_pledge_law_monthly = {
 	if = {
-		limit = { te_pa_law_pledge_kept = { IN_FORCE = te_pa_pl_firm_law_in_force } }
+		limit = { NOT = { has_variable = te_pa_pl_from } }
+		te_pa_gen_law_n_from = { VAR = te_pa_pl_law TO = te_pa_pl_from }
+	}
+	if = {
+		limit = { te_pa_law_pledge_kept = { IN_FORCE = te_pa_pl_firm_law_in_force AS_GOOD = te_pa_pl_firm_as_good FROM = te_pa_pl_from } }
 		if = {
+			limit = { te_pa_pl_firm_law_in_force = no }
+			te_pa_pledge_line = { VERB = 52 }
+			scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_as_good value = 1 } }
+		}
+		else_if = {
 			limit = { NOT = { has_variable = te_pa_pl_begun } }
 			te_pa_pledge_line = { VERB = 52 }
 		}
@@ -2472,6 +2484,11 @@ te_pa_pledge_law_monthly = {
 			limit = { te_pa_pl_speed_due = yes }
 			te_pa_pledge_speed = yes
 		}
+	}
+	else_if = {
+		limit = { te_pa_law_pledge_moot = { UNTIL = te_pa_pl_until ENACTING = te_pa_pl_firm_law_enacting NO_WORSE = te_pa_pl_firm_no_worse } }
+		te_pa_pje_end = { KIND = 1 HOW = 4 }
+		te_pa_pledge_drop = yes
 	}
 	else_if = {
 		limit = { te_pa_law_pledge_broken = { UNTIL = te_pa_pl_until ENACTING = te_pa_pl_firm_law_enacting } }
@@ -2546,6 +2563,7 @@ te_pa_pledge_drop = {
 	te_pa_drop = { VAR = te_pa_pl_level }
 	te_pa_drop = { VAR = te_pa_pl_dir }
 	te_pa_drop = { VAR = te_pa_pl_until }
+	te_pa_drop = { VAR = te_pa_pl_from }
 	te_pa_drop = { VAR = te_pa_pl_begun }
 	te_pa_drop = { VAR = te_pa_pl_speed_month }
 	te_pa_drop = { VAR = te_pa_pl_reminded }

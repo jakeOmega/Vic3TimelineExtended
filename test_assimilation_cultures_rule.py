@@ -6,8 +6,8 @@ a yearly scripted pass (test_assimilation_cultures_pass.py) does the work under 
 
 - **The define.** ``ALLOW_ASSIMILATION_REQUIRE_HERITAGE_GROUP = yes``. The define it replaced,
   ``ALLOW_ASSIMILATION_ACROSS_HERITAGES``, left the game in 1.12; a line naming it must not come back.
-- **The rule** ``assimilation_cultures_rule``: Hybrid Cultures, Unrestricted (the default in the release
-  that adds it) and None. Script reads it only through ``te_hc_mode_hybrid`` and ``te_hc_mode_none``,
+- **The rule** ``assimilation_cultures_rule``: Hybrid Cultures (the default), Unrestricted (the default
+  up to 1.9.0) and None. Script reads it only through ``te_hc_mode_hybrid`` and ``te_hc_mode_none``,
   each a positive test of its own setting, so a game that names no setting (one begun before the rule)
   takes the Unrestricted branch. The hybrid test also asks that the sentinel hybrid exists: a game begun
   before the hybrid cultures were added has no object for them.
@@ -90,9 +90,9 @@ class DefineTest(unittest.TestCase):
 
 
 class RuleTest(unittest.TestCase):
-    def test_the_rule_has_three_settings_and_defaults_to_unrestricted(self):
+    def test_the_rule_has_three_settings_and_defaults_to_hybrid(self):
         rule = braced(code(RULES), rf"^{RULE}\s*=\s*\{{")
-        self.assertRegex(rule, r"default\s*=\s*assimilation_cultures_unrestricted\b")
+        self.assertRegex(rule, r"default\s*=\s*assimilation_cultures_hybrid\b")
         found = re.findall(r"(?m)^\s*(\w+)\s*=\s*\{", rule)
         self.assertEqual(sorted(found), sorted(SETTINGS))
         for setting in SETTINGS:

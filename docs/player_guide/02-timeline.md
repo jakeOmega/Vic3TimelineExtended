@@ -3,12 +3,14 @@
 The base game ends in 1936 after five eras of technology. This mod moves the end
 date to 2136 and adds eight more eras, numbered 6 to 13, with 192 new
 technologies. The base game has 179, so the technology tree roughly doubles. The
-new eras bring twelve new goods, dozens of new buildings and production methods,
-a flagship building for every company, 37 wonders and seven megaprojects. None
-of this is behind a game rule: the eras and everything they unlock are always
-in the game, even when you switch off the systems that some of their
-technologies start. The one exception is the International Space Station
-wonder, which needs a Moon landing from the space race. The repeatable [Grand
+new eras bring fourteen new goods, dozens of new buildings and production
+methods, a flagship building for every company, 37 wonders and seven
+megaprojects.
+
+None of this is behind a game rule: the eras and everything they unlock are
+always in the game, even when you switch off the systems that some of their
+technologies start. The one exception is the International Space Station wonder,
+which needs a Moon landing from the space race. The repeatable [Grand
 Monument](#grand-monuments) has a game rule of its own.
 
 ## Eras six to thirteen
@@ -30,7 +32,7 @@ them. Era 13's need breakthroughs nobody yet knows how to plan for.
 | 8 | 1968–1987 | 115,000 | 21 | Computer networks, robotics, containerization, pharmaceuticals, stealth |
 | 9 | 1988–2012 | 210,000 | 28 | The internet, renewable energy, biotechnology, globalization, drones and cyber defense |
 | 10 | the present day | 450,000 | 20 | Machine learning, electric vehicles, reusable rockets, hypersonic and cyber weapons |
-| 11 | the near future | 800,000 | 26 | AI agents and robots, advanced materials, fusion power, deep-sea and asteroid mining, genetic engineering, augmentation |
+| 11 | the near future | 800,000 | 27 | AI agents and robots, advanced materials, fusion power, deep-sea and asteroid mining, genetic engineering, augmentation |
 | 12 | the medium-term future | 1,500,000 | 16 | General AI, nanofabrication, compact fusion, orbital industry, space colonization, life extension |
 | 13 | the speculative future | 3,000,000 | 13 | Molecular assemblers, antimatter, the space elevator, immortality, mind uploading, post-scarcity |
 
@@ -56,7 +58,7 @@ raise the innovation each university produces.
 Era 6 opens synthetic industry and the consumer economy. Bergius Process and
 Isoprene unlock Synthetic Fuel Works and Synthetic Rubber Works, Personal
 Appliances unlocks Consumer Appliance Industries, Commercial Aviation the
-Airport, and Public Works Programs the Hydro Plant. Nine of the era's
+Airport, and Public Works Programs the Hydro Plant. Eight of the era's
 technologies each open a new kind of mine, such as Modern Tools (Manganese
 Mine). Radar, Rocketry, Nuclear Weapons, Combined Arms, Keynesian Economics (the
 Fiat Money law), Intergovernmental Organizations and Decolonization are here
@@ -101,17 +103,18 @@ Era 11 is the near future. Modern Material Science unlocks the Advanced Material
 Fabricator, Abyssal Plain Mining the Deep-Sea Mine, Asteroid Mining the
 Extraplanetary Mine's Asteroid Mine method, Fusion Power the Fusion Plant, and
 Advanced Fission a second, more productive base method for the Nuclear Plant.
-Genetic Engineering unlocks the Integrated Biorefinery and the Carbon
-Conversion Works' Synthetic Coal method, Lab-Grown Food the Cultured Meat Plant
-and Cultured Produce Facility (which can culture tobacco leaf too), and
-Synthetic Biology adds bioengineered production methods such as Designed Crops.
+Genetic Engineering unlocks the Integrated Biorefinery and the Carbon Conversion
+Works' Synthetic Coal method, Lab-Grown Food the Cultured Meat Plant and
+Cultured Produce Facility (which can culture tobacco leaf too), and Synthetic
+Biology adds bioengineered production methods such as Designed Crops.
 Brain-Computer Interfaces and Human Augmentation bring augmentation laws.
-Era 11 also brings the AI that works on its own: AI Agents (the Automated Bureaucracy law and
-Fully Automated Content Creation), Self-Driving Laboratories (the University's
-AI Assisted Research), Humanoid Robotics (Robotic Service Providers and
-Neuromorphic Computing) and Autonomous Weapons (Robotic Soldiers). Artificial
-General Intelligence in era 12 needs Self-Driving Laboratories and Humanoid
-Robotics.
+
+Era 11 also brings the AI that works on its own: AI Agents (the Automated
+Bureaucracy law and Fully Automated Content Creation), Self-Driving Laboratories
+(the University's AI Assisted Research), Humanoid Robotics (Robotic Service
+Providers and Neuromorphic Computing) and Autonomous Weapons (Robotic Soldiers).
+Artificial General Intelligence in era 12 needs Self-Driving Laboratories and
+Humanoid Robotics.
 
 Era 12 is the medium-term future. Artificial General Intelligence adds AI-managed
 production methods to many industries, and Orbital Manufacturing and Advanced
@@ -136,30 +139,35 @@ Tourism Industry with Romanticism.
 
 ### Global technological development
 
-The further the world's leading powers advance, the faster everyone else
-catches up. Once a year, every country checks a list of 55 mid-century and later
-technologies, from Television and Cryptography to Post-Scarcity Economy. Each one
-that any great power has researched adds a bonus to technology spread, the
+The further the world's leading powers advance, the faster everyone else catches
+up. Once a year, every country checks a list of 55 mid-century and later
+technologies, from Television and Cryptography to Post-Scarcity Economy. Each
+one that any great power has researched adds a bonus to technology spread, the
 trickle of innovation that pulls you toward technologies others already have.
 The bonuses add up, and the later the technology, the more it is worth: the
 earliest tier adds a small step, era 12's (Artificial Intelligence, Space
 Colonization and their peers) ten times as much, and era 13's two (Biological
-Immortality and Post-Scarcity Economy) fifteen times. Only great powers count, so a technology first reached by a
-minor country does not move the world's pace until a great power follows. One
-law adds to the bonus too: each major power or greater that holds Open Weights
-([Who builds frontier AI](06-politics.md#who-builds-frontier-ai)) adds 100, up
-to 300.
+Immortality and Post-Scarcity Economy) fifteen times.
+
+Only great powers count, so a technology first reached by a minor country does
+not move the world's pace until a great power follows. One law adds to the bonus
+too: each major power or greater that holds Open Weights ([Who builds frontier
+AI](06-politics.md#who-builds-frontier-ai)) adds 100, up to 300.
 
 The bonus appears on your country as the Global Technological Development
 modifier, and every country gets the same one, recognized or not. It is a
 catch-up mechanism, not a research boost for the leaders. A backward country
 gains the most from it, because spread only works on technologies you lack. The
 leaders gain little, since spread only ever feeds technologies someone has
-already researched. The further ahead the great powers pull, the larger the
-bonus, but it closes the gap less than that suggests. The bonus is a flat amount
-of spread, and technology costs climb much faster than its tiers do: an era 13
-technology costs 150 times as much as an era 6 one. So the same bonus
-pays for less of each technology as the eras go on. The tooltip on the modifier shows your current figure. It sits alongside the
+already researched.
+
+The further ahead the great powers pull, the larger the bonus, but it closes the
+gap less than that suggests. The bonus is a flat amount of spread, and
+technology costs climb much faster than its tiers do: an era 13 technology costs
+150 times as much as an era 6 one. So the same bonus pays for less of each
+technology as the eras go on.
+
+The tooltip on the modifier shows your current figure. It sits alongside the
 usual sources of spread (literacy, laws and power bloc principles) and is
 separate from [agricultural diffusion](#agricultural-diffusion), which grants
 arable land rather than research.
@@ -172,12 +180,13 @@ Revolution, Gene Splicing and Biotechnology. The first country to research one
 gets an event naming it the pioneer, a permanent bonus to arable land, and a
 decaying +5% prestige and authority bonus that lasts 20 years. Two weeks later
 every other recognized country gets an event and the same arable-land bonus,
-whether or not it has the technology. Each diffusion bonus is half the
-technology's own arable-land bonus: +15% for Nitrogen Fixation, Modern Chemical
-Processes and Gene Splicing, +25% for Biotechnology and +60% for Green
-Revolution. It stacks with the technology's bonus once you research it.
-Countries that appear later, through release or formation, receive the bonuses
-already in the world.
+whether or not it has the technology.
+
+Each diffusion bonus is half the technology's own arable-land bonus: +15% for
+Nitrogen Fixation, Modern Chemical Processes and Gene Splicing, +25% for
+Biotechnology and +60% for Green Revolution. It stacks with the technology's
+bonus once you research it. Countries that appear later, through release or
+formation, receive the bonuses already in the world.
 
 ### Why some technologies lower education access
 
@@ -211,12 +220,13 @@ Control's maximum investment by one level, and two events can follow, each at
 most once. Under Unregulated Internet, a private tutoring platform is caught
 steering its pupils' politics. Under State-Controlled Internet, or with a
 Ministry of Propaganda or of Thought Control, the state has written the syllabus
-every tutor will teach. Each event trades loyalty against trust and research.
-Controlling the lessons turns a small share of your people loyalist every month
-for ten years, fading, at a cost in legitimacy and research speed. Opening them
-up gives legitimacy and research speed instead, pleases the Intelligentsia, and
-radicalizes whoever lost control of them: the platform's capitalist owners or
-the ministry's bureaucrats.
+every tutor will teach.
+
+Each event trades loyalty against trust and research. Controlling the lessons
+turns a small share of your people loyalist every month for ten years, fading,
+at a cost in legitimacy and research speed. Opening them up gives legitimacy and
+research speed instead, pleases the Intelligentsia, and radicalizes whoever lost
+control of them: the platform's capitalist owners or the ministry's bureaucrats.
 
 ### Technologies that open the mod's systems
 
@@ -325,57 +335,72 @@ deposits are covered in [New mineral deposits](03-economy.md#new-mineral-deposit
 | Graphite | Energy and Carbon Minerals 70%, Tech-Critical Metals 30% |
 | Phosphate, Potash, Industrial Mineral and Salt | Chemical and Industrial Minerals |
 
-Two late buildings mine the seabed and space. The Deep-Sea Mine (Abyssal Plain
-Mining) can be built in any coastal state, and each level needs a seabed license
-([Seabed licenses](#seabed-licenses)). With the Global Commons rule on (the
-default), only governments build it, never private investors. Like a fishing wharf, it loses up to
-three quarters of its throughput while its state is blockaded. Its ships come
-from the Support Vessels group: Motor Ship Tenders run it on Motor Ships, and
-Magnetic Drive Tenders, from Modern Material Science, run it on fewer Magnetic
-Drive Ships for £1,000 a level less each week at base prices. Where retooling applies, switching an
-existing mine costs about £260,000 a level in
-[retooling](03-economy.md#construction-maintenance-and-retooling), around 5
-years of that saving, so the switch pays back sooner while Motor Ships are
-expensive. The
-Extraplanetary Mine (In-Situ Resource Utilization) costs 20,000 construction per
-level. Its staff is the same at any size: a large mine needs no more workers
-than a small one. It starts on Regolith Processing, at a thin margin: about £1,600 a
-level a week at base prices. Asteroid Mining brings the Asteroid Mine method,
-and Space Colonization the larger Mining Colony. Every mining method makes the
-same seven goods in the same proportions: mostly Structural and Tech-Critical
-Metals, with some Gold, Conductive Metals and Glass and Plastics, and a little
-Base Metals and Chemical and Industrial Minerals. Each site's ground type then
-shifts that mix. Von Neumann Machines (era 13)
-doubles colony module fabrication (see [Colony modules](16-space.md#colony-modules)) and
-brings Self-Replicating Miners, which build their copies from the ore they dig:
-against a Mining Colony, a level uses a third less Launch Capacity and mines a
-quarter more of each good. With
-the Space Race rule on Simple Colonies or Full Colonies its levels need room,
-from the near-Earth asteroids (with Asteroid Mining) and your colonies, and work at −75% past it (see
-[Extraplanetary Mine room](16-space.md#extraplanetary-mine-room)).
-Space Colonization also brings the Resort Colony, a building of its own whose
-Luxury Resorts make Art and Entertainment and Tourism, about £132,000 a level a week at base
-prices. Its levels need room of their own, in Earth orbit and at your colonies,
-and the Moon's landing sites and the wonders of Mars draw the most guests (see
-[Resort Colony room](16-space.md#resort-colony-room)).
+### Mining the seabed and space
 
-The Deep-Sea Mine mines mostly Structural and Conductive Metals, as the seabed's
-nodules are mostly manganese, nickel and copper, with a little of the
-Tech-Critical Metals an Extraplanetary Mine makes far more of. It costs 5,000
-construction per level, a quarter of the Extraplanetary Mine's, and at base
-prices earns more per level: about twice as much in era 11, and still more than
-a Mining Colony after Advanced Nanofabrication. Most of an Extraplanetary Mine's running cost is Launch
-Capacity, and two late production method groups each cut that bill by 30%:
-Transport in Space, whose Fusion Tugs need Compact Fusion Reactors (era 12), and
-Launch to Orbit, whose Tethered Launch needs the Space Elevator technology (era
-13; not an elevator of your own). A Mining Colony with Fusion Tugs earns about a
-third more per level than an Advanced Deep-Sea Mine, and with both upgrades about
-twice as much. Self-Replicating Miners with neither upgrade earn more than a
-Mining Colony with both, and the upgrades add less to them, since they launch
-less. Antimatter Production adds Antimatter Tugs to Transport in Space: a 60% cut
-in place of Fusion Tugs' 30%, for 2 Antimatter a level, which pays while
-Antimatter costs less than about 9,600. With the Global Commons rule off, the Deep-Sea Mine has no
-licenses and keeps its older, smaller output.
+Two late buildings mine the seabed and space, and a third takes guests there.
+
+| Building | Technology | Construction per level | What it makes |
+|---|---|---|---|
+| Deep-Sea Mine | Abyssal Plain Mining (era 11) | 5,000 | Mostly Structural and Conductive Metals, as the seabed's nodules are mostly manganese, nickel and copper, with some Tech-Critical Metals and Gold |
+| Extraplanetary Mine | In-Situ Resource Utilization (era 10) | 20,000 | Mostly Structural and Tech-Critical Metals, with some Gold, Conductive Metals and Glass and Plastics, and a little Base Metals and Chemical and Industrial Minerals; each site's ground shifts the mix |
+| Resort Colony | Space Colonization (era 12) | 20,000 | Art and Entertainment and Tourism, about £132,000 a level a week at base prices |
+
+#### The Deep-Sea Mine
+
+The Deep-Sea Mine can be built in any coastal state, and each level needs a
+[seabed license](#seabed-licenses). With the Global Commons rule on (the default),
+only governments build it, never private investors; with the rule off it has no
+licenses and keeps an older, smaller output. Like a fishing wharf, it loses up to
+three quarters of its throughput while its state is blockaded.
+
+Its ships come from the Support Vessels group. Motor Ship Tenders run it on Motor
+Ships. Magnetic Drive Tenders, from Modern Material Science, run it on fewer
+Magnetic Drive Ships for £1,000 a level less each week at base prices. Where
+retooling applies, switching an existing mine costs about £260,000 a level in
+[retooling](03-economy.md#construction-maintenance-and-retooling), around 5 years of
+that saving, so the switch pays back sooner while Motor Ships are expensive.
+
+#### The Extraplanetary Mine
+
+The Extraplanetary Mine's staff is the same at any size: a large mine needs no more
+workers than a small one. With the Space Race rule on Simple Colonies or Full
+Colonies its levels need room, from the near-Earth asteroids (with Asteroid Mining)
+and your colonies, and work at −75% past it (see [Extraplanetary Mine
+room](16-space.md#extraplanetary-mine-room)).
+
+It improves with technology:
+
+| Method | Technology | What changes |
+|---|---|---|
+| Regolith Processing | In-Situ Resource Utilization | The first method, at a thin margin: about £1,600 a level a week at base prices |
+| Asteroid Mine | Asteroid Mining (era 11) | About £7,000 |
+| Mining Colony | Space Colonization (era 12) | About £37,000 |
+| Self-Replicating Miners | Von Neumann Machines (era 13) | About £108,000: against a Mining Colony, a level uses a third less Launch Capacity and mines a quarter more of each good |
+
+Von Neumann Machines also doubles colony module fabrication (see [Colony
+modules](16-space.md#colony-modules)).
+
+Most of the mine's running cost is Launch Capacity, and two late production method
+groups each cut that bill by 30%: Transport in Space, whose Fusion Tugs need Compact
+Fusion Reactors (era 12), and Launch to Orbit, whose Tethered Launch needs the Space
+Elevator technology (era 13; not an elevator of your own). Antimatter Production adds
+Antimatter Tugs to Transport in Space: a 60% cut in place of Fusion Tugs' 30%, for 2
+Antimatter a level, which pays on Self-Replicating Miners while Antimatter costs less
+than about 9,600.
+
+#### Seabed or space
+
+At base prices a Deep-Sea Mine level costs a quarter of an Extraplanetary Mine's and
+earns more: about twice as much in era 11, and still more than a Mining Colony after
+Advanced Nanofabrication. The late Launch Capacity savings turn that around. A Mining
+Colony with Fusion Tugs earns about a third more per level than an Advanced Deep-Sea
+Mine, and with both savings about twice as much. Self-Replicating Miners with neither
+earn more than a Mining Colony with both, and the savings add less to them, since they
+launch less.
+
+The Resort Colony's levels need room of their own, in Earth orbit and at your
+colonies, and the Moon's landing sites and the wonders of Mars draw the most guests
+(see [Resort Colony room](16-space.md#resort-colony-room)).
 
 ### Seabed licenses
 
@@ -401,19 +426,22 @@ Ocean Basin tile say "unsurveyed". The grade shows on the mine as Rich or Poor
 Seabed Ground.
 
 Every January the pools are shared out by claim weight among every coastal
-country. A country without Abyssal Plain Mining counts at three quarters of
-its weight, and its share waits for it: no one can build on it. Researching the
+country. A country without Abyssal Plain Mining counts at three quarters of its
+weight, and its share waits for it: no one can build on it. Researching the
 technology first gives you a head start, then, and every other coastal country
-keeps a share for when it catches up. A country that has just researched it
-gets its share as claims the month after, and that sharing divides every pool
-again, so your own share can move in the middle of a year. In a basin where you have coastal states, your
-weight counts those states twice, their port levels, and your naval power
-projection, scaled to about one unit a warship (the weight hover shows the
-divisor), in proportion to the coast you have there; an unincorporated state
-counts half, its ports in full. In any other basin it is a
-twentieth of that naval term, so you can claim far from home, but only a small
-share. Power projection rather than fleet size counts, so a modern fleet
-outweighs a larger obsolete one.
+keeps a share for when it catches up. A country that has just researched it gets
+its share as claims the month after, and that sharing divides every pool again,
+so your own share can move in the middle of a year.
+
+In a basin where you have coastal states, your weight counts those states twice,
+their port levels, and your naval power projection, scaled to about one unit a
+warship (the weight hover shows the divisor), in proportion to the coast you
+have there; an unincorporated state counts half, its ports in full. In any other
+basin it is a twentieth of that naval term, so you can claim far from home, but
+only a small share.
+
+Power projection rather than fleet size counts, so a modern fleet outweighs a
+larger obsolete one.
 
 Seabed mining has an environmental cost. The licenses in use in a basin cut
 fishing on every coast of that basin, your neighbors' as well as yours, in step
@@ -435,18 +463,19 @@ the message settings, under Seabed Licenses.
 A license is held by a level, built or queued, and stays with it for good. It
 belongs to the state the mine stands in and passes with it: conquer a mined
 state and its licenses come with it. Built levels are never taken away. If your
-share in a basin falls below what you hold there, you keep every level and
-can't take more licenses from that basin until you are back under it; levels
-you downsize, or that are destroyed, give their licenses back. A new level
-takes its own basin's license first. Once your claims there are used up it
-takes one from another basin and works at -25% throughput (Long-Haul Seabed
-Operations, shown on the mine), until a local claim frees up and replaces it on
-its own. The
-building's requirements list how many licenses you have to spare and which
-kind the next level would take. Tick Build only on local claims in the Seabed
-tab and a level can be queued only in a state whose own basin has a claim to
-spare, so you don't build one by accident; long-haul
-levels already in that basin take its freed claims first.
+share in a basin falls below what you hold there, you keep every level and can't
+take more licenses from that basin until you are back under it; levels you
+downsize, or that are destroyed, give their licenses back.
+
+A new level takes its own basin's license first. Once your claims there are used
+up it takes one from another basin and works at -25% throughput (Long-Haul
+Seabed Operations, shown on the mine), until a local claim frees up and replaces
+it on its own. The building's requirements list how many licenses you have to
+spare and which kind the next level would take.
+
+Tick Build only on local claims in the Seabed tab and a level can be queued only
+in a state whose own basin has a claim to spare, so you don't build one by
+accident; long-haul levels already in that basin take its freed claims first.
 
 #### Claims, protection and the holding fee
 
@@ -454,12 +483,14 @@ What your share entitles you to and no level holds yet are your seabed claims.
 Each January divides them again, so a rival's naval buildup can take them. On
 Sponsor Contractors the January sharing leaves you at least three quarters of
 each basin's claims, so they fade by a quarter a year at most; on the other
-policies they are divided again in full. A sharing in the middle of the year,
-when a new claimant appears, honors January's protection without adding to it.
-A Scramble ends all protection. When the Law of the Sea comes into force after
-open years, protected claims can come out of the reserved half, as the real
-convention's pioneer investors kept the sites they had registered; they fade by
-a quarter a year like any other, so the reserved half refills.
+policies they are divided again in full.
+
+A sharing in the middle of the year, when a new claimant appears, honors
+January's protection without adding to it. A Scramble ends all protection. When
+the Law of the Sea comes into force after open years, protected claims can come
+out of the reserved half, as the real convention's pioneer investors kept the
+sites they had registered; they fade by a quarter a year like any other, so the
+reserved half refills.
 
 Queuing a level turns a claim into a license at once, so you can hold a
 basin's claims by queuing far ahead. That costs a holding fee: a license on a
@@ -488,55 +519,69 @@ country's own claims there to another, up to the number agreed. They pass at
 once, so the lessee can build before January. Each sharing divides them again,
 and the lease then takes them back from the lessor's new share, as far as it
 goes, until the licenses built on the lease and its unused claims make up the
-number. Licenses built on a lease are the lessee's for good, but they count
-against the lessor's share, not the lessee's, even after the lease ends, for as
-long as both countries take part in the sharing; meanwhile the lessee can lease
-that basin's claims again only from the same lessor. When the lease ends, its
-unused claims go back at the next sharing. The usual price is a Money
-Transfer the other way. The article can be enforced, so a war's winner can take
-a rival's claims as a lease. No country barred by the Antarctic Treaty can lease
-Southern claims or receive them, and Sponsor Contractors protects no leased
-claims. AI countries offer claims they are unlikely to use soon, and ask for
-them when they are short of claims and the Deep-Sea Mine's metals sell above
-base price.
+number.
+
+Licenses built on a lease are the lessee's for good, but they count against the
+lessor's share, not the lessee's, even after the lease ends, for as long as both
+countries take part in the sharing; meanwhile the lessee can lease that basin's
+claims again only from the same lessor. When the lease ends, its unused claims
+go back at the next sharing. The usual price is a Money Transfer the other way.
+The article can be enforced, so a war's winner can take a rival's claims as a
+lease.
+
+No country barred by the Antarctic Treaty can lease Southern claims or receive
+them, and Sponsor Contractors protects no leased claims. AI countries offer
+claims they are unlikely to use soon, and ask for them when they are short of
+claims and the Deep-Sea Mine's metals sell above base price.
 
 An overlord can take its subject's unused claims with Administer Seabed Claims,
-an action like Raise Subject Payments: no approval, and not on a protectorate
-or a personal union. While it stands, the subject's claims pass to the overlord
-at once and after every sharing, with no limit, and the licenses the overlord
+an action like Raise Subject Payments: no approval, and not on a protectorate or
+a personal union. While it stands, the subject's claims pass to the overlord at
+once and after every sharing, with no limit, and the licenses the overlord
 builds on them count against the subject's share, even after the action ends,
-while both take part. The subject keeps its own licenses. Its liberty desire rises as under Raise Subject Payments, and
-relations between the two fall. Only the overlord starts or ends it; when it
-ends, the subject's claims are its own again from the next sharing. AI
-overlords use it on subjects with claims to spare and liberty desire below 25,
-and end it at 50.
+while both take part. The subject keeps its own licenses.
+
+Its liberty desire rises as under Raise Subject Payments, and relations between
+the two fall. Only the overlord starts or ends it; when it ends, the subject's
+claims are its own again from the next sharing. AI overlords use it on subjects
+with claims to spare and liberty desire below 25, and end it at 50.
 
 #### The Seabed tab
 
-The Seabed tab of the Timeline Extended window answers four questions. Its
-overview says how many more Deep-Sea Mines you can queue (and how many at home,
-without the long-haul penalty), your licenses and any holding fee, your
-long-haul levels, your unused claims and what next January can take of them,
-your policy and when it can next change, and the regime, with the Build only on
-local claims checkbox under the first four. The Ocean Basins table
-has a row for each basin: Free is your claims there, green where you have coast
-to build on at full throughput; Pool is a bar of the whole pool, from your
-mines and claims to rivals' mines and the rivals' claims a buildup could win;
-Weight is your share of the basin's claim weight; +1 license is about how much
-more naval power projection would win you one more license at the next sharing,
-a figure that is enough and often more than needed. Click a basin to see its claimants
-with a share of five licenses or more, largest
-share first, each with its mines, claims and share of the weight in columns,
-and your own row with its Relinquish button. A Seabed Licenses
-tile on each of your coastal states' panels shows that state's basin, the licenses its
-mines hold and how many are long-haul, your unused claims in its basin (what a
-new level there would take at full throughput) and what the state adds to your
-claim weight there. The tile's tooltip has the national figures. Once you have
-researched Abyssal Plain Mining, every other coastal state, whoever owns it,
-shows its basin in an Ocean Basin tile, so you can see which pool a port there
-would weigh in. Another country's National Info has a Seabed tab with that
-country's overview and Ocean Basins table; the checkbox, the policy buttons and
-the claimant lists, with Relinquish and Claim Again, are only on your own.
+The Seabed tab of the Timeline Extended window opens on an overview: how many more
+Deep-Sea Mines you can queue (and how many at home, without the long-haul penalty),
+your licenses and any holding fee, your long-haul levels, your unused claims and what
+next January can take of them, your policy and when it can next change, and the
+regime. The Build only on local claims checkbox is under the first four.
+
+The Ocean Basins table has a row for each basin:
+
+| Column | Shows |
+|---|---|
+| Free | Your claims there, green where you have coast to build on at full throughput |
+| Pool | A bar of the whole pool, from your mines and claims to rivals' mines and the rivals' claims a buildup could win |
+| Weight | Your share of the basin's claim weight |
+| +1 license | About how much more naval power projection would win you one more license at the next sharing, a figure that is enough and often more than needed |
+
+Click a basin to see its claimants with a share of five licenses or more, largest
+share first, each with its mines, claims and share of the weight, and your own row
+with its Relinquish button.
+
+A Seabed Licenses tile on each of your coastal states' panels shows that state's
+basin, the licenses its mines hold and how many are long-haul, your unused claims in
+its basin (what a new level there would take at full throughput) and what the state
+adds to your claim weight there. The tile's tooltip has the national figures. Once you
+have researched Abyssal Plain Mining, every other coastal state, whoever owns it, shows
+its basin in an Ocean Basin tile, so you can see which pool a port there would weigh in.
+
+Another country's National Info has a Seabed tab with that country's overview and
+Ocean Basins table. The checkbox, the policy buttons and the claimant lists, with
+Relinquish and Claim Again, are only on your own.
+
+#### Seabed policy
+
+One policy, set with the buttons on the Seabed tab, decides how hard you press your
+claims.
 
 | Policy | Influence held | Claim weight | When to use it |
 |---|---|---|---|
@@ -548,14 +593,17 @@ A new policy holds its influence from the day you choose it; its weight counts
 from the next sharing. Any change holds your policy for five years, whichever
 way you change. Two changes are open sooner: Unilateral Licensing, once a rival
 in one of your home basins has switched to it since your last change, and
-Measured Claims, while your influence is in deficit. Sponsor Contractors'
-cost has no cap, so claiming a whole basin is expensive; to cut it, build on
-the claims, relinquish a basin, or drop to Measured Claims when you can. AI
-countries take up Sponsor Contractors when it would bring them licenses and
-the Deep-Sea Mine's metals sell above base price, and more readily the more unused
-claims they hold. A few great powers, mostly those with poor UN standing or a
-rival claimant, choose Unilateral Licensing. The AI keeps to the five-year lock
-too.
+Measured Claims, while your influence is in deficit.
+
+Sponsor Contractors' cost has no cap, so claiming a whole basin is expensive; to
+cut it, build on the claims, relinquish a basin, or drop to Measured Claims when
+you can.
+
+AI countries take up Sponsor Contractors when it would bring them licenses and
+the Deep-Sea Mine's metals sell above base price, and more readily the more
+unused claims they hold. A few great powers, mostly those with poor UN standing
+or a rival claimant, choose Unilateral Licensing. The AI keeps to the five-year
+lock too.
 
 ### New industries
 
@@ -575,42 +623,41 @@ Drugs, the base game's opium, also come from Pharmaceutical Industries, which
 arrive with the base game's Pharmaceuticals technology and gain better
 production methods with later medical technologies. Opium plantations are the
 cheaper source of Drugs until Antibiotics brings the factory level with them;
-its later methods pull ahead. Pops buy Drugs for Intoxicants and, from wealth
-16, for the mod's Healthcare need ([Pop consumption at high
+its later methods pull ahead.
+
+Pops buy Drugs for Intoxicants and, from wealth 16, for the mod's Healthcare
+need ([Pop consumption at high
 wealth](03-economy.md#pop-consumption-at-high-wealth)), so in a rich country
 most Drugs are bought as medicine. Livestock ranches on their late methods buy
 some too (Antibiotic Growth Promoters, Recombinant Growth Hormones and
-Gene-Edited Livestock). The Ministry of Health and the Ministry of Consumer
-Protection cut the throughput of your own opium plantations, and a
-rich country whose market runs short of Drugs can get a medicine shortage, the
-event Half a Course. The base game's journal entry The Opium Trade is not offered after
-January 1912, and one still open then fails.
+Gene-Edited Livestock).
+
+The Ministry of Health and the Ministry of Consumer Protection cut the
+throughput of your own opium plantations, and a rich country whose market runs
+short of Drugs can get a medicine shortage, the event Half a Course. The base
+game's journal entry The Opium Trade is not offered after January 1912, and one
+still open then fails.
 
 ### Later production methods for existing buildings
 
-Most base-game buildings gain production methods through the new eras, so a
-building you built in 1850 keeps upgrading. Mines move on to Continuous Miners,
-Smart Miners and Laser Excavation Technology; grain farms to Modern Farming,
-Automated Harvesters and Planters and Designed Crops; plantations to Mechanized
-Farm and GMO Plantation, with Mechanical and then Autonomous Harvesters, which
-need fewer farmers; livestock ranches to Industrial Feedlots, Recombinant Growth
-Hormones (which buy Drugs) and Gene-Edited Livestock, with Mechanized Feeding
-Lines and Robotic Barns in Herd Management, the base game's Fencing, and
-Antibiotic Growth Promoters (which also buy Drugs) in a Feed Additives group of
-their own, on top of any wool method; and
-automation groups end in AI-managed methods such as AI Managed Fab. Consumer
-industries climb too: textile mills through Permanent Press, Computerized
-Cutting and Whole-Garment Knitting; furniture manufactories through Tubular
-Steel Furniture, Molded Plywood and Plastics, Flat-Pack Furniture and
-Bio-Composite Panels, with Modern Design and Made-to-Order Furniture for luxury
-furniture; and food industries through Enzymatic Processing and Precision
-Fermentation, with Industrial Fermentation, Engineered Yeast and Molecular
-Spirits in their distilleries. Steel mills move on to Basic Oxygen Steelmaking
-and Hydrogen Direct Reduction, with Continuous Casting and Computerized
-Process Control in their automation. A few
-polluting buildings get pollution-control groups
-([Pollution-control methods](15-climate.md#pollution-control-methods)), and many get a hidden maintenance
-group used by the construction market ([Construction maintenance and
+Most base-game buildings gain production methods through the new eras, so a building
+you built in 1850 keeps upgrading:
+
+| Building | Where its methods lead |
+|---|---|
+| Mines | Continuous Miners, Smart Miners and Laser Excavation Technology |
+| Grain farms | Modern Farming, Automated Harvesters and Planters and Designed Crops |
+| Plantations | Mechanized Farm and GMO Plantation, with Mechanical and then Autonomous Harvesters, which need fewer farmers |
+| Livestock ranches | Industrial Feedlots, Recombinant Growth Hormones (which buy Drugs) and Gene-Edited Livestock; Mechanized Feeding Lines and Robotic Barns in Herd Management, the base game's Fencing; and Antibiotic Growth Promoters (which also buy Drugs) in a Feed Additives group of their own, on top of any wool method |
+| Textile mills | Permanent Press, Computerized Cutting and Whole-Garment Knitting |
+| Furniture manufactories | Tubular Steel Furniture, Molded Plywood and Plastics, Flat-Pack Furniture and Bio-Composite Panels, with Modern Design and Made-to-Order Furniture for luxury furniture |
+| Food industries | Enzymatic Processing and Precision Fermentation, with Industrial Fermentation, Engineered Yeast and Molecular Spirits in their distilleries |
+| Steel mills | Basic Oxygen Steelmaking and Hydrogen Direct Reduction, with Continuous Casting and Computerized Process Control in their automation |
+
+Many automation groups end in AI-managed methods such as AI Managed Fab. A few
+polluting buildings get pollution-control groups ([Pollution-control
+methods](15-climate.md#pollution-control-methods)), and many buildings get a hidden
+maintenance group used by the construction market ([Construction maintenance and
 retooling](03-economy.md#construction-maintenance-and-retooling)).
 
 ## Company flagship buildings
@@ -635,7 +682,7 @@ company owns gets the company's throughput bonus, which is often worth having
 on a flagship.
 
 The mod also adds extension buildings and prosperity bonuses to many base-game
-companies, and nineteen new prestige goods, from Luxury Automobiles to Heavy-Lift
+companies, and twenty new prestige goods, from Luxury Automobiles to Heavy-Lift
 Launch Systems.
 
 ### Companies added by the mod
@@ -765,25 +812,31 @@ Monument (Under Construction)**: each level costs 1,000 construction, and while
 it is being built it has no upkeep and no effects. Dedicating it finishes it: a
 Grand Monument stands in its place at level 1, keeping the levels it was built
 with. It costs nothing to maintain and needs only a small caretaker staff.
+
 A monument's **grandeur** starts at what its levels were worth when they were
 built and grows as the monument ages (see [A finished monument and its
-age](#a-finished-monument-and-its-age)). The Grand Monuments game rule can
-switch the system off. Its Historical Only setting keeps the system but builds
-nothing new: the monuments standing in 1836 and those dug up are all there
-will be, and no country can raise one or is offered an opportunity.
+age](#a-finished-monument-and-its-age)).
+
+The Grand Monuments game rule can switch the system off. Its Historical Only
+setting keeps the system but builds nothing new: the monuments standing in 1836
+and those dug up are all there will be, and no country can raise one or is
+offered an opportunity.
 
 A monument is impressive for what it cost its time. In 1836 a level adds 5
 grandeur, and in a world ten times as rich it adds a tenth as much: 5 times the
 world's GDP in 1836, divided by the world's GDP when the level is finished,
 updated each January, to the nearest 0.001 and never less than 0.001. So the
-same share of the world's wealth buys the same grandeur in any era. The rate
-shows on the last line of the Grand Monuments overview, on a construction site's
-card and in the build menu before you build. The monuments standing in 1836, the trophies
-abroad in 1836 and the monuments dug up count at the 1836 rate, 5 grandeur a
-level, split as if each had been dedicated in the year it was built and had aged
-ever since (see [A finished monument and its age](#a-finished-monument-and-its-age)).
-The Brandenburg Gate (1791) starts with about half of its 50 grandeur in
-years, the Parthenon, like anything a century old, with two thirds of it.
+same share of the world's wealth buys the same grandeur in any era.
+
+The rate shows on the last line of the Grand Monuments overview, on a
+construction site's card and in the build menu before you build.
+
+The monuments standing in 1836, the trophies abroad in 1836 and the monuments
+dug up count at the 1836 rate, 5 grandeur a level, split as if each had been
+dedicated in the year it was built and had aged ever since (see [A finished
+monument and its age](#a-finished-monument-and-its-age)). The Brandenburg Gate
+(1791) starts with about half of its 50 grandeur in years, the Parthenon, like
+anything a century old, with two thirds of it.
 
 Everything a monument gives grows with grandeur in steps, and each step takes
 more grandeur than the one before. Inside a step every point counts. There are
@@ -805,25 +858,32 @@ effects as one tall one; local effects count each monument on its own.
 Ninety-three monuments already stand when a game begins, among them the Arc de
 Triomphe in Paris, the Alexander Column in Saint Petersburg, the Temple of
 Heaven in Beijing, Topkapı Palace, La Scala in Milan and the Jantar Mantar in
-Jaipur. Nineteen stand where the great powers' armies and collectors took the
-most: the Uffizi and the Capitoline Museums, the Parthenon, Bodrum Castle,
-Xanthos, the Temples of Baalbek, Palmyra, the Mesha Stele, the Arch of
-Ctesiphon, the Obelisks of Karnak, the royal palaces of Benin, Kumasi and
-Abomey, Great Zimbabwe, Persepolis, the Red Fort in Delhi, the
-Bukgwan Victory Stele in Korea, the Imperial City of Huế and Klungkung Palace
-on Bali. Fifty-one are the great sites of the past that draw visitors to their
-states, among them the Pyramids of Giza, Petra, Abu Simbel, the Alhambra,
-Windsor Castle, Kinkaku-ji, the Potala Palace, Borobudur and the Registan in
-Samarkand. They stand [To History](#monument-dedications) and carry the tourism
-their state's Base Appeal leaves to them (see [Tourism
-output](08-states.md#tourism-output)). Most monuments to a crown or a republic stand in countries that still
-honor them; two start contested: the Lion of Saint Mark, the old Venetian
-Republic's, in Austrian Venice, and Sans-Souci, a king's palace in republican
-Haiti. Each is a historical monument: it keeps its own look and picture while it stands, through a contest,
-a change of owner or a rededication. It keeps its name too unless it is
-rededicated; then it is named again like any new monument, and the naming event
-can give the historical name back. Rename and Name It are grayed out while it
-carries its historical name. Only pulling it down, or demolishing it, ends it.
+Jaipur.
+
+Nineteen stand where the great powers' armies and collectors took the most: the
+Uffizi and the Capitoline Museums, the Parthenon, Bodrum Castle, Xanthos, the
+Temples of Baalbek, Palmyra, the Mesha Stele, the Arch of Ctesiphon, the
+Obelisks of Karnak, the royal palaces of Benin, Kumasi and Abomey, Great
+Zimbabwe, Persepolis, the Red Fort in Delhi, the Bukgwan Victory Stele in Korea,
+the Imperial City of Huế and Klungkung Palace on Bali.
+
+Fifty-one are the great sites of the past that draw visitors to their states,
+among them the Pyramids of Giza, Petra, Abu Simbel, the Alhambra, Windsor
+Castle, Kinkaku-ji, the Potala Palace, Borobudur and the Registan in Samarkand.
+They stand [To History](#monument-dedications) and carry the tourism their
+state's Base Appeal leaves to them (see [Tourism
+output](08-states.md#tourism-output)).
+
+Most monuments to a crown or a republic stand in countries that still honor
+them; two start contested: the Lion of Saint Mark, the old Venetian Republic's,
+in Austrian Venice, and Sans-Souci, a king's palace in republican Haiti.
+
+Each of the ninety-three is a historical monument: it keeps its own look and
+picture while it stands, through a contest, a change of owner or a rededication.
+It keeps its name too unless it is rededicated; then it is named again like any
+new monument, and the naming event can give the historical name back. Rename and
+Name It are grayed out while it carries its historical name. Only pulling it
+down, or demolishing it, ends it.
 
 ![The Grand Monuments tab of the Timeline Extended window: the overview's four tiles and the monument policy, then National Effects: the policy buttons, the effects in force and Interest Group Approval.](images/grand_monuments_tab.png)
 
@@ -847,19 +907,21 @@ works abroad and digs; the buttons, an open opportunity and Interest Group
 Approval are only on your own.
 
 The state panel of a state with a Grand Monument, yours or another country's,
-shows a Grand Monument card on its Local Affairs tab: the monument's status, name
-and dedication, its grandeur with a bar toward its next step, its levels and age
-once finished, and the tourism
-output and local effect it gives that state. Hover a line for its
-breakdown. The card's arrow, on your own states, opens the Grand Monuments tab of
-the Timeline Extended window, where the buttons are. While you can carry the
-monument off as a trophy, the card has a Carry It Off button. A Grand Monument
-under construction has a card of its own under it: the levels built, the
-grandeur they come to, whether levels are still being built, and on your own
-state its Dedicate button. A state with more
-than one monument lists the others in the same card, under these details, and a
-state where trophies stand shows a Trophies on Display section beside it on
-the state's Local Affairs tab.
+shows a Grand Monument card on its Local Affairs tab: the monument's status,
+name and dedication, its grandeur with a bar toward its next step, its levels
+and age once finished, and the tourism output and local effect it gives that
+state. Hover a line for its breakdown.
+
+The card's arrow, on your own states, opens the Grand Monuments tab of the
+Timeline Extended window, where the buttons are. While you can carry the
+monument off as a trophy, the card has a Carry It Off button.
+
+A Grand Monument under construction has a card of its own under it: the levels
+built, the grandeur they come to, whether levels are still being built, and on
+your own state its Dedicate button. A state with more than one monument lists
+the others in the same card, under these details, and a state where trophies
+stand shows a Trophies on Display section beside it on the state's Local Affairs
+tab.
 
 The overview at the top is always shown: four boxes, two to a row, each with
 an icon, a caption, a word that turns red when something waits on you, and a
@@ -885,14 +947,30 @@ These sections follow:
 | Awaiting a Decision | Open | Only while a monument of yours is contested: its row, which names its Old Supporters and the group it is Resented By, with Pull Down, Rededicate and Keep as Heritage under it. A contested monument that stands beside a state's own has its row here too. |
 | Awaiting Dedication | Open | Only while one of your Grand Monuments is a construction site: a row for each site, with its levels built, the grandeur they come to and whether levels are still being built, and a Dedicate button under it. |
 | Archaeological Expeditions | Open | Only while you dig a buried site or one is open to you: the digs under way and the innovation they divert each week, each with its state, its weekly innovation and, abroad, its terms; then the sites you can dig, with the levels each will raise, the terms if you would dig it abroad, and a button for each method you can use. |
-| National Effects | Open | The four monument policy buttons first. Then a row for each national effect in force: Prestige and Prestige (%), Legitimacy, Cultural Pull, Education Access under Public Education, each dedication's own effect, such as Authority or Max Innovation, and each [unique dedication](#unique-dedications)'s. Each row's bar shows how far the step now being filled has come. Hover the row for the full effect, the grandeur behind it and where its next step completes. Below them, Interest Group Approval lists each group with a total; hover a group for the monuments it approves of, those it objects to, the contested ones it resents and its fading record. Fading Legitimacy shows what remains from pulling monuments down (The Old Order Torn Down) and from levels finished in hard times (Palaces amid Hardship). Opportunities Seized lists each boon in force with its months left, and each unique dedication you hold for a monument still to come. |
-| Our Monuments | Open | A row for each finished monument that is not contested: its status as an icon with the word beneath, its name and dedication, and its state and grandeur. An upheld monument's row has Rename and Name It under it, and Clear Name once you have typed a name. A monument shows Unsettled for a moment after a change of government, until the month's check decides whether it still fits. A monument you can carry off as a trophy has Carry It Off, and the least grand of six in one state has Clear It Away. A monument that stands beside a state's own has a row after the states' rows, with where it stands. Buttons at the top switch between three views: Full is these rows, the ten grandest first and the rest under Show All; Short is one line for each monument, with its status and grandeur, the rest on hover and only Carry It Off and Clear It Away kept; Collapsed shows only how many monuments are listed and their grandeur together. The section opens in Full, and your choice lasts until you leave the game. |
-| Trophies | Open | Only while you hold a trophy or The Homecoming runs: what your trophies count for, The Homecoming's months left, and a row for each trophy with its monument's picture, what it was, where it came from and when, its worth here, who claims it, and Return It or Bring It Home. Full, Short and Collapsed buttons at the top work as in Our Monuments: Short is one line for each trophy, with what it counts for and Return It or Bring It Home, the rest on hover; Collapsed shows only what your trophies count for and The Homecoming. |
-| Held Abroad | Open | Only while a trophy taken from your lands stands abroad: a row for each, with its holder and where it stands. It has the same three views: Short is one line for each trophy, with its holder; Collapsed shows only how many are abroad. |
+| National Effects | Open | The four monument policy buttons first. Then a row for each national effect in force: Prestige and Prestige (%), Legitimacy, Cultural Pull, Education Access under Public Education, each dedication's own effect, such as Authority or Max Innovation, and each [unique dedication](#unique-dedications)'s. Below them, Interest Group Approval, Fading Legitimacy and Opportunities Seized. |
+| Our Monuments | Open | A row for each finished monument that is not contested: its status as an icon with the word beneath, its name and dedication, and its state and grandeur. An upheld monument's row has Rename and Name It under it, and Clear Name once you have typed a name. A monument shows Unsettled for a moment after a change of government, until the month's check decides whether it still fits. A monument you can carry off as a trophy has Carry It Off, and the least grand of six in one state has Clear It Away. A monument that stands beside a state's own has a row after the states' rows, with where it stands. |
+| Trophies | Open | Only while you hold a trophy or The Homecoming runs: what your trophies count for, The Homecoming's months left, and a row for each trophy with its monument's picture, what it was, where it came from and when, its worth here, who claims it, and Return It or Bring It Home. |
+| Held Abroad | Open | Only while a trophy taken from your lands stands abroad: a row for each, with its holder and where it stands. |
 
-The "?" at the right of the tab's header, and at the top of the journal entry, opens the Help page, How Grand Monuments Work. It explains grandeur and
-steps, what counts where, contested monuments, hard times, opportunities,
-unique dedications, names, the monument policy, trophies and archaeology.
+In National Effects each row's bar shows how far the step now being filled has
+come. Hover the row for the full effect, the grandeur behind it and where its
+next step completes. Hover a group under Interest Group Approval for the
+monuments it approves of, those it objects to, the contested ones it resents and
+its fading record. Fading Legitimacy shows what remains from pulling monuments
+down (The Old Order Torn Down) and from levels finished in hard times (Palaces
+amid Hardship). Opportunities Seized lists each boon in force with its months
+left, and each unique dedication you hold for a monument still to come.
+
+Our Monuments, Trophies and Held Abroad each have buttons for three views. Full
+shows every row, the ten grandest monuments first and the rest under Show All.
+Short is one line for each, with the rest on hover. Collapsed shows only the
+count and what they come to together. A section opens in Full, and your choice
+lasts until you leave the game.
+
+The "?" at the right of the tab's header, and at the top of the journal entry,
+opens the Help page, How Grand Monuments Work. It explains grandeur and steps,
+what counts where, contested monuments, hard times, opportunities, unique
+dedications, names, the monument policy, trophies and archaeology.
 
 Every monument, whatever it honors, gives:
 
@@ -925,7 +1003,7 @@ from 75 to 225 by 1936.
 | Grandeur at dedication | +25 years | +50 years | +100 years |
 |---|---|---|---|
 | 5 | 7.5 | 10 | 15 |
-| 10 | 15 | 20 | 20 |
+| 10 | 15 | 20 | 30 |
 | 25 | 37.5 | 50 | 75 |
 
 It ages while its message stands or while it is kept as heritage, and not at
@@ -970,18 +1048,20 @@ can be contested on its own. A civic obelisk beside a crown column adds to the
 Petty Bourgeoisie's approval, not to the crown's legitimacy, and tourism
 output counts every monument's grandeur together.
 
-The first monument is the grandest: once a new monument raised beside it has
-its dedication and name, the grander of the two stands first. Each of the others
-has its own row in the state's monument card, under the first one's details, and
-under Our Monuments, with its status and grandeur. The card's Also Standing Here
-section has the Full and Short buttons of the Trophies on Display
-card, for these rows only. A contested one's row, under
-Awaiting a Decision, has Pull Down, Rededicate and Keep as Heritage; rededicating it
-makes it the state's first monument, at half its levels. An army that
-holds the state carries monuments off one at a time, with the Carry It Off on
-the first one's details or on another's row, and the rest stay. If the first
-monument is pulled down, cleared away or carried off whole, the largest of the
-others takes its place.
+The first monument is the grandest: once a new monument raised beside it has its
+dedication and name, the grander of the two stands first. Each of the others has
+its own row in the state's monument card, under the first one's details, and
+under Our Monuments, with its status and grandeur.
+
+The card's Also Standing Here section has the Full and Short buttons of the
+Trophies on Display card, for these rows only. A contested one's row, under
+Awaiting a Decision, has Pull Down, Rededicate and Keep as Heritage;
+rededicating it makes it the state's first monument, at half its levels.
+
+An army that holds the state carries monuments off one at a time, with the Carry
+It Off on the first one's details or on another's row, and the rest stay. If the
+first monument is pulled down, cleared away or carried off whole, the largest of
+the others takes its place.
 
 ### Monument dedications
 
@@ -1103,14 +1183,17 @@ one is open passes without one.
 
 While it is open it has its own section on the Grand Monuments tab: where it
 counts, the grandeur added, the months left and what completing it gives. Raise
-It queues the levels still missing on a Grand Monument under construction in
-the state its tooltip names, at 1,000 construction each, which count once it is
-dedicated; it is grayed while any of your Grand Monuments is under
-construction, so a second press can't queue them twice. Levels count only once
-they are finished, and the section says so while any are being built. Let It
-Pass closes the opportunity. A monument that counts toward it is marked Counts
-toward the opportunity in its row under Our Monuments and on its state card. A
-year before time runs out, a notice reminds you.
+It queues the levels still missing on a Grand Monument under construction in the
+state its tooltip names, at 1,000 construction each, which count once it is
+dedicated; it is grayed while any of your Grand Monuments is under construction,
+so a second press can't queue them twice.
+
+Levels count only once they are finished, and the section says so while any are
+being built.
+
+Let It Pass closes the opportunity. A monument that counts toward it is marked
+Counts toward the opportunity in its row under Our Monuments and on its state
+card. A year before time runs out, a notice reminds you.
 
 | Moment | Who asks | For | Where | Boon for ten years, and unique dedication |
 |---|---|---|---|---|
@@ -1129,20 +1212,24 @@ year before time runs out, a notice reminds you.
 | Television Broadcasting researched | Trade Unions | A Grand Stadium | Anywhere | −5% mortality; Olympic |
 | The Environmental Movement researched | Rural Folk | Botanical Gardens | Anywhere | +25% pollution health effects reduction |
 
-An opportunity asks for 5 grandeur of its dedication within 60 months in a
-great power, 120 in a major power and 180 in any other. Monuments of the
-dedication you finish count for the grandeur they were dedicated with, a new
-one or one raised beside a finished one; years of age do not. Late in the game
-that takes many more levels than 5, and Raise It queues what it takes at
-today's rate, at most 100 levels a press. An opportunity for the capital counts only the capital's monuments. One for the
-capital can be met anywhere when the capital already holds a monument of
-another dedication. A monument that becomes contested stops counting. A
-[buried site](#buried-sites) dug up while the opportunity is on offer or open
-never counts toward it, even one of its dedication. Its
-levels count once it is dedicated, so press its Dedicate button before the
-deadline. When a new monument's dedication ceremony could answer the open
-opportunity, its first choice is "As the opportunity asks", with its
-dedication, and that is what the ceremony picks if you let it pass.
+An opportunity asks for 5 grandeur of its dedication within 60 months in a great
+power, 120 in a major power and 180 in any other. Monuments of the dedication
+you finish count for the grandeur they were dedicated with, a new one or one
+raised beside a finished one; years of age do not.
+
+Late in the game that takes many more levels than 5, and Raise It queues what it
+takes at today's rate, at most 100 levels a press. An opportunity for the
+capital counts only the capital's monuments, unless the capital already holds a
+monument of another dedication; then it can be met anywhere.
+
+A monument that becomes contested stops counting, and a [buried
+site](#buried-sites) dug up while the opportunity is on offer or open never
+counts toward it, even one of its dedication. A new monument's levels count once
+it is dedicated, so press its Dedicate button before the deadline.
+
+When a new monument's dedication ceremony could answer the open opportunity, its
+first choice is "As the opportunity asks", with its dedication, and that is what
+the ceremony picks if you let it pass.
 
 Each moment that comes once comes once a game: the first time you are a great
 power, the space firsts, each technology. What you already have when a game
@@ -1203,32 +1290,37 @@ or a War Memorial, can take the style of your primary cultures' classical
 heritage: a forum and triumphal column for a Romance-speaking country, a hall of
 dynasties for a Chinese, Japanese or Korean one, an Aksumite stele for an
 Amharic or Tigrinya one, and so on through the classical languages that language
-reform can revive. A Grand Shrine takes the style of your state religion's great
-building: a basilica, a great mosque, a great temple, a pagoda. An opera house,
-gardens, an observatory or a stadium can take a style where your heritage has a
-tradition of its own, such as a Greek open-air theater, a Persian garden, a
-Jantar Mantar or a Roman amphitheater; for these the style changes only the
-look. When more than one style fits, an event asks which, and each style's
-option names what makes it fit; the AI keeps the most specific style without
-being asked. The style changes the monument's name and look, not what it does.
+reform can revive.
+
+A Grand Shrine takes the style of your state religion's great building: a
+basilica, a great mosque, a great temple, a pagoda. An opera house, gardens, an
+observatory or a stadium can take a style where your heritage has a tradition of
+its own, such as a Greek open-air theater, a Persian garden, a Jantar Mantar or
+a Roman amphitheater; for these the style changes only the look.
+
+When more than one style fits, an event asks which, and each style's option
+names what makes it fit; the AI keeps the most specific style without being
+asked. The style changes the monument's name and look, not what it does.
+
 Each monument shows a picture of its style and form in its row of the journal
 entry and on its state's monument card. The picture's frame marks how many
 grandeur steps the monument has reached: plain below the first, then bronze,
 bronze and silver, silver and gold, gold, and from the fifth step gold set with
-rubies.
-If you have revived the matching language under a state-led language reform,
-the monument's row says its dedication is carved in it.
+rubies. If you have revived the matching language under a state-led language
+reform, the monument's row says its dedication is carved in it.
 
-Every dedicated monument has a name, from what it is named for and its form:
-the Lisbon Gate, Victoria's Column, the Arch of 1856. After the style, two events
-ask: The Form It Takes, when the style offers more than one form (a column, an
-arch, a gate, a pagoda, a sun stone), and A Name for the Monument, which names it for its
-city, its state, the ruler, what it honors (the Crown, the Republic, the
-Revolution, the Nation, the Faith or the Fallen), the year, or the occasion an
-opportunity marks. Each event keeps what was proposed unless you pick another.
-An opera house, gardens, an observatory, an exhibition hall or a stadium takes
-its own building's form, and a Grand Shrine of your faith takes its building's
-name. The AI names its monuments for their city, or as their opportunity asks.
+Every dedicated monument has a name, from what it is named for and its form: the
+Lisbon Gate, Victoria's Column, the Arch of 1856.
+
+After the style, two events ask: The Form It Takes, when the style offers more
+than one form (a column, an arch, a gate, a pagoda, a sun stone), and A Name for
+the Monument, which names it for its city, its state, the ruler, what it honors
+(the Crown, the Republic, the Revolution, the Nation, the Faith or the Fallen),
+the year, or the occasion an opportunity marks. Each event keeps what was
+proposed unless you pick another. An opera house, gardens, an observatory, an
+exhibition hall or a stadium takes its own building's form, and a Grand Shrine
+of your faith takes its building's name. The AI names its monuments for their
+city, or as their opportunity asks.
 
 From an upheld monument's row, Rename asks both again at no cost, and Name It
 opens the game's rename box so you can type a name of your own. Confirming the
@@ -1285,14 +1377,15 @@ figures: the legitimacy Pull Down brings and the approval each choice moves.
 
 Pulling down many monuments at once gives what pulling down one of their
 combined grandeur would: each reward and resentment comes from a single total
-that fades month by month. If what a contested or heritage monument honors
-comes back, for example when the monarchy is restored, it counts in full again.
-Pulling it down is the only permanent choice. A shrine in a state that another
-country takes becomes heritage at once and cannot be pulled down. After a civil
-war the winner inherits the monuments the loser raised, and they are contested
-only if its laws no longer fit them. A revolt that takes part of a monument's
-state leaves the monument whole with the part that keeps it; the rebels' part
-gets none of it.
+that fades month by month.
+
+If what a contested or heritage monument honors comes back, for example when the
+monarchy is restored, it counts in full again. Pulling it down is the only
+permanent choice. A shrine in a state that another country takes becomes
+heritage at once and cannot be pulled down. After a civil war the winner
+inherits the monuments the loser raised, and they are contested only if its laws
+no longer fit them. A revolt that takes part of a monument's state leaves the
+monument whole with the part that keeps it; the rebels' part gets none of it.
 
 A Grand Monument cannot be downsized or demolished from its building panel, by
 you or by the AI. Pull Down is the only way to remove one yourself.
@@ -1405,12 +1498,13 @@ Romanticism for Nineveh, Empiricism for Troy, Mycenae, Pergamon, Olympia and
 Sidon, and later ones for the finds of the twentieth century, up to E-commerce
 for Göbekli Tepe. Scholars look for most of them, and find each at a random time
 from two to about ten years after you have the technology, five on average; The
-Scholars Know Where to Look tells you when they do. The rest are found by
-chance: once you have the technology, each month there is about a 1% chance that
-a plow, a railway cutting or a hiker turns one up, and Something Has Turned Up
-tells you. Both
-events name the place and the state, say what was found, add a short note on
-how it was found in history, and offer the dig.
+Scholars Know Where to Look tells you when they do.
+
+The rest are found by chance: once you have the technology, each month there is
+about a 1% chance that a plow, a railway cutting or a hiker turns one up, and
+Something Has Turned Up tells you. Both events name the place and the state, say
+what was found, add a short note on how it was found in history, and offer the
+dig.
 
 You choose a method for each dig, from the Archaeological Expeditions section
 of the Grand Monuments tab. A button appears for each method you have the
@@ -1423,29 +1517,31 @@ technology for.
 | Forensic | Computer Networks | 20, 29, 39 | −100 | 2 levels more than the site's own |
 
 Innovation is the only cost: a dig takes no money from the treasury. Each dig
-lowers your weekly innovation by its method's figure for as long as it runs;
-the innovation cap stays. A site's size sets its months, so a 10-level site dug
-by Systematic Stratigraphy diverts 20 innovation a week for 40 months, a 5-level
-one for 27. The button's tooltip gives this site's months, and a dig's row
-gives the innovation it diverts. Nothing caps how many digs you run, but a
-method's button is grayed while you make less weekly innovation than it would
-divert, counting the digs you began in the past two weeks as already diverting, so a
-new dig never takes your innovation below zero. Suspend Dig stops
-a dig and keeps its progress. A dig also stops if you lose the state,
-or the treaty that let you dig there ends, and whoever may dig it next can take
-it up from where it stopped.
+lowers your weekly innovation by its method's figure for as long as it runs; the
+innovation cap stays. A site's size sets its months, so a 10-level site dug by
+Systematic Stratigraphy diverts 20 innovation a week for 40 months, a 5-level
+one for 27. The button's tooltip gives this site's months, and a dig's row gives
+the innovation it diverts.
+
+Nothing caps how many digs you run, but a method's button is grayed while you
+make less weekly innovation than it would divert, counting the digs you began in
+the past two weeks as already diverting, so a new dig never takes your
+innovation below zero. Suspend Dig stops a dig and keeps its progress. A dig
+also stops if you lose the state, or the treaty that let you dig there ends, and
+whoever may dig it next can take it up from where it stopped.
 
 A finished dig stands in the state it was dug in, To the Nation, at the site's
-levels (5 to 15). Fourteen sites stand To History instead, at 3 or 6 levels:
-the ruins whose visitors their state's Base Appeal leaves out until they are
-dug, such as Ephesus, Tikal, Chichén Itzá, Teotihuacan, Leptis Magna and the
-library cave at Mogao. With no monument there it is a new one; otherwise it stands
-beside the one there as [several monuments in one state](#several-monuments-in-one-state).
+levels (5 to 15). Fourteen sites stand To History instead, at 3 or 6 levels: the
+ruins whose visitors their state's Base Appeal leaves out until they are dug,
+such as Ephesus, Tikal, Chichén Itzá, Teotihuacan, Leptis Magna and the library
+cave at Mogao. With no monument there it is a new one; otherwise it stands
+beside the one there as [several monuments in one
+state](#several-monuments-in-one-state).
+
 An event tells you how it went, again with the place, the find and its history.
-The AI, at peace and out of default, starts a dig now and then, never runs
-more than two, and digs only by a method whose innovation it makes four times
-over: 20 weekly innovation for Antiquarian, 80 for Systematic, 400 for
-Forensic.
+The AI, at peace and out of default, starts a dig now and then, never runs more
+than two, and digs only by a method whose innovation it makes four times over:
+20 weekly innovation for Antiquarian, 80 for Systematic, 400 for Forensic.
 
 #### Digging abroad
 

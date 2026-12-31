@@ -1,0 +1,110 @@
+﻿# What keeps the history before 2026 from being told as news. The events and entries closed for good are in
+# events/00_te_modern_start_retired_events.txt and common/journal_entries/te_modern_start_retired_entries.txt; the whole list, with
+# the reasons, is in docs/old_events_method.md.
+
+# Country scope, once a country: as history loads, and in the first month of one founded or freed later, which would otherwise meet
+# duels, national anthems and the Opium Wars as news. Each is what vanilla sets once the business is done.
+te_modern_start_old_business = {
+	set_variable = te_modern_start_old_business_done
+	set_variable = completed_romanticism_je
+	set_variable = realism_je_done
+	set_variable = camera_je_done
+	set_variable = film_je_done
+	set_variable = liberalism_1_done
+	set_variable = corn_laws_abolished
+	set_variable = nihilist_movement_dissolved
+	set_variable = completed_culture_genesis
+	set_variable = opium_wars_start_var
+	set_variable = national_anthem_var
+	set_variable = duels_banned
+	set_variable = oscar_wilde_var
+	# One Peninsula asks any country that vanilla counts to old Iberia, and Cape Verde is one
+	set_variable = against_iberian_unification
+}
+
+# Country scope, once a country: as the campaign opens, and in the first month of one founded later. Vanilla gives the armies of
+# Spanish-speaking America the caudillos' views and half as much political strength again on the first day of any campaign, and only
+# The Age of Caudillos (caudillo.1) would take them away. Russia's army gets Tsarist views the same way.
+te_modern_start_old_armies = {
+	if = {
+		limit = { has_modifier = age_of_caudillos_modifier }
+		remove_modifier = age_of_caudillos_modifier
+	}
+	ig:ig_armed_forces ?= {
+		if = {
+			limit = { has_ideology = ideology:ideology_caudillismo }
+			remove_ideology = ideology_caudillismo
+		}
+		if = {
+			limit = { has_ideology = ideology:ideology_tsarist }
+			remove_ideology = ideology_tsarist
+		}
+	}
+}
+
+# No scope, as the campaign opens
+te_modern_start_old_events_opening = {
+	every_country = { te_modern_start_old_armies = yes }
+	te_modern_start_settled_revolutions = yes
+	te_modern_start_no_old_kings = yes
+}
+
+# No scope. History keeps vanilla's The Dictatorship of the Proletariat (communism.2) from the six council republics, whose revolutions
+# were over (tools/build_nations.py). That event is also the only way to State and Revolution, which holds the Five-Year Plans, so
+# each gets the entry here, without the event's anti-communist movement, its new ideology for the unions' leader and Social
+# Revolution, the remaking of a society that all six did decades ago.
+te_modern_start_settled_revolutions = {
+	te_modern_start_settled_revolution = { TAG = CHI }
+	te_modern_start_settled_revolution = { TAG = CUB }
+	te_modern_start_settled_revolution = { TAG = ERI }
+	te_modern_start_settled_revolution = { TAG = LAO }
+	te_modern_start_settled_revolution = { TAG = NKO }
+	te_modern_start_settled_revolution = { TAG = VNM }
+	if = {
+		limit = {
+			c:CHI ?= {
+				has_journal_entry = je_state_and_revolution
+				NOT = { has_journal_entry = je_social_revolution }
+				NOT = { has_variable = rcw_russian_faction }
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_settled_revolutions"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_settled_revolutions (China should have State and Revolution, not Social Revolution, and not the mark history sets around its council republic: add_journal_entry failed as the campaign opened, or The Dictatorship of the Proletariat came after all)"
+	}
+}
+
+te_modern_start_settled_revolution = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_law_or_variant = law_type:law_council_republic
+				NOT = { has_journal_entry = je_state_and_revolution }
+			}
+		}
+		c:$TAG$ = {
+			# What the event's second answer sets: later leaders of the unions are Leninists too
+			ig:ig_trade_unions ?= { set_variable = chose_vanguardism }
+			add_journal_entry = { type = je_state_and_revolution }
+		}
+	}
+}
+
+# No scope. No republic of 2026 has a king to stamp out: history marks each one around its law (tools/build_nations.py), or the law
+# would open Stamp Out Monarchism there, as it did in 142 countries.
+te_modern_start_no_old_kings = {
+	if = {
+		limit = {
+			any_country = { has_journal_entry = je_abolish_monarchy }
+		}
+		every_country = {
+			limit = { has_journal_entry = je_abolish_monarchy }
+			debug_log = "TE_MODERN_START old_king [THIS.GetCountry.GetTagName]"
+		}
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_no_old_kings (the countries in the TE_MODERN_START old_king lines above opened with Stamp Out Monarchism: the mark history sets around their republic's law came too late or doesn't hold it back)"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK OK modern_start_no_old_kings"
+	}
+}

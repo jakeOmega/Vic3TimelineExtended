@@ -202,11 +202,12 @@ class StyleRuleTests(GuideDirTestCase):
         # An image alone in its paragraph is a figure (the missing file is a broken link, not this rule).
         self.assertNotIn("inline-image", self.rules("Text.\n\n![Caption.](images/x.png)\n\nMore.\n"))
 
-    def test_long_paragraphs_are_noted(self):
+    def test_long_paragraphs_are_flagged(self):
         long, short = "word " * (style.MAX_WORDS + 1), "word " * style.MAX_WORDS
         table = "| A | B |\n|---|---|\n| x | {} |\n"
         half = "word " * (style.MAX_WORDS // 2 + 1)
-        for body in (long, "Text.\n\n- One.\n- " + half + "\n  " + half, table.format(long)):
+        # The second body wraps onto a line that starts with a number: still one paragraph.
+        for body in (long, half + "\n36. " + half, "Text.\n\n- One.\n- " + half + "\n  " + half, table.format(long)):
             self.assertIn("long-paragraph", self.rules(body + "\n"))
         for body in (short, half + "\n\n" + half, "- " + half + "\n- " + half, table.format(short)):
             self.assertNotIn("long-paragraph", self.rules(body + "\n"))
@@ -221,7 +222,7 @@ class StyleRuleTests(GuideDirTestCase):
         self.assertEqual(len(style.companion_paths()), 2)
         for path in style.companion_paths():
             findings = style.lint_companion(path)
-            self.assertEqual([f.format() for f in findings if f.rule not in style.NOTE_RULES], [])
+            self.assertEqual([f.format() for f in findings], [])
 
     def test_suppression_comment_at_end_of_line(self):
         self.assertEqual(self.rules("Press the key in the corner. <!-- style: allow ai-vocab -->\n"), set())
