@@ -154,8 +154,8 @@ project too, and it stays chosen for when the hold lifts.
 
 Finishing a project is public. You get "Missiles in Their Silos", "Submarines at
 Sea" or "The Hydrogen Bomb", and a week later so do your rivals, every country
-believed armed and your neighbors. The world's first of each makes the headlines. Nuclear
-Powers shows each country's legs as icons after its launch authority, bombers
+believed armed and your neighbors. The world's first of each makes the
+headlines. Nuclear Powers shows each country's legs as icons after its launch authority, bombers
 always and ICBMs and missile submarines once fielded, and another country's
 National Info has a Delivery cell: its legs, and whether they reach every
 country, every coast or only as far as its bombers. What a program is
@@ -174,8 +174,8 @@ anti-nuclear protests. Most of the accident's and the discovery's choices cost
 ### Plutonium Works and warheads
 
 Plutonium Works are the main limit on how many warheads you have. They are a
-government building, 2,000 construction and 1,000 staff a level, that you can
-order once a third of the first bomb's design is done.
+government building, 2,000 construction a level, that you can order once a third
+of the first bomb's design is done.
 
 | Production method | Technology | Plutonium a year, per level | Goods a week, at base price |
 |---|---|---|---|
@@ -197,10 +197,6 @@ the warheads you have. A freeze or a disarmament stops them.
 
 An enemy's air raid can break a Plutonium Works open as it can a Nuclear Plant
 (see [Strategic air war](13-military.md#strategic-air-war)).
-
-In a save from before Plutonium Works existed, each nuclear power gets one level
-for every 15 warheads, at least one, and any country with ICBMs has the hydrogen
-bomb.
 
 ### The first device and the world's reaction
 
