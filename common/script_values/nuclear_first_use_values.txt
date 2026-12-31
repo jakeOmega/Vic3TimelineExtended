@@ -1,0 +1,186 @@
+﻿# ============================================================================
+# THE AI'S DECISION TO STRIKE FIRST — script values
+# ============================================================================
+# How likely an AI government is to decide on a first nuclear strike, rolled
+# once a month for each enemy it may strike at all (nd_ai_first_use_open) and
+# once at a crisis's deadline (nd_ai_weigh_first_use). Aim, owner 2026-12-31:
+# about 1% a year that anyone in the world uses a nuclear weapon, averaged over
+# decades, below it in calm years and well above it in a crisis or a war between
+# nuclear powers. scripts/analysis/nuclear_first_use_odds.py estimates the total
+# from this file; rerun it after any change.
+# Retaliation is never rolled. Players are never rolled.
+# Unit: chances in 100,000. 100 a month is about 1.2% a year.
+
+# ---- what is at stake, a month; the first that holds counts ----------------
+nd_ai_fu_last_resort = 4000             # they mean to end us as a state, and we are losing
+nd_ai_fu_survival = 1500                 # they mean to, and we are not
+nd_ai_fu_core = 700                     # they want our core land, and we are losing
+nd_ai_fu_losing = 300                   # we are losing
+nd_ai_fu_defied = 300                   # they defied our ultimatum
+nd_ai_fu_ordinary = 200                 # Warfighting, in any other war
+
+# ---- what holds us back ----------------------------------------------------
+nd_ai_fu_guarantor_factor = 0.2         # an armed protector would answer for them (nd_has_armed_guarantor_against)
+nd_ai_fu_friend_factor = 0.5            # or they have an armed friend (nd_has_armed_friend_against)
+nd_ai_fu_npt_ours_factor = 0.6          # we are in the Non-Proliferation Treaty
+nd_ai_fu_npt_theirs_factor = 0.6        # they are, and have no bomb
+nd_ai_fu_rivals_half = 20               # warheads of all who might strike us that halve the chance
+nd_ai_fu_rivals_floor = 0.3             # and the most they take off
+nd_ai_fu_restraint_factor = 0.5         # a government of restraint
+nd_ai_fu_insurgency_factor = 0.2        # they are a revolution or a secession
+
+# ---- what presses us -------------------------------------------------------
+nd_ai_fu_aggressive_factor = 2
+nd_ai_fu_cautious_factor = 0.25
+nd_ai_fu_acute_factor = 5               # an Acute crisis with them
+nd_ai_fu_deadline_factor = 25           # a deadline they let pass, or a war they chose (nuclear_crisis.4 and .7)
+
+nd_ai_fu_month_max = 10000              # 10% a month at most
+nd_ai_fu_deadline_max = 50000           # 50% at a deadline at most
+
+# Our warheads' possible answer from everyone who might strike us: the arsenals,
+# as the world sees them, of our enemies, rivals and hostile powers. Country
+# scope, saved as scope:nd_fu_self.
+nd_ai_fu_rival_warheads = {
+	value = 0
+	every_country = {
+		limit = { nd_plausible_attacker_of = { TARGET = scope:nd_fu_self } }
+		add = nd_seen_stockpile
+	}
+}
+
+nd_ai_fu_rivals_factor = {
+	value = nd_ai_fu_rivals_half
+	divide = {
+		value = nd_ai_fu_rivals_half
+		add = nd_ai_fu_rival_warheads
+	}
+	min = nd_ai_fu_rivals_floor
+}
+
+# Country scope, saved as scope:nd_fu_self; the enemy is scope:nd_sv_enemy.
+nd_ai_fu_stake = {
+	value = nd_ai_fu_ordinary
+	if = {
+		limit = { nd_ai_last_resort_against = { ENEMY = scope:nd_sv_enemy } }
+		value = nd_ai_fu_last_resort
+	}
+	else_if = {
+		limit = { nd_enemy_threatens_existence = { ENEMY = scope:nd_sv_enemy } }
+		value = nd_ai_fu_survival
+	}
+	else_if = {
+		limit = {
+			nd_core_threatened_by = { ENEMY = scope:nd_sv_enemy }
+			nd_is_losing_war_to = { ENEMY = scope:nd_sv_enemy }
+		}
+		value = nd_ai_fu_core
+	}
+	else_if = {
+		limit = { nd_is_losing_war_to = { ENEMY = scope:nd_sv_enemy } }
+		value = nd_ai_fu_losing
+	}
+	else_if = {
+		limit = { nd_was_defied_by = { ENEMY = scope:nd_sv_enemy } }
+		value = nd_ai_fu_defied
+	}
+}
+
+nd_ai_fu_unclamped = {
+	value = nd_ai_fu_stake
+	# The nuclear taboo, squared: x4 at 0, x1 at 35, x0.4 at 70, x0.1 at 100.
+	multiply = nd_taboo_ai_use_factor
+	multiply = nd_taboo_ai_use_factor
+	# Their guarantors.
+	if = {
+		limit = {
+			scope:nd_sv_enemy = { nd_has_armed_guarantor_against = { AGAINST = scope:nd_fu_self } }
+		}
+		multiply = nd_ai_fu_guarantor_factor
+	}
+	else_if = {
+		limit = {
+			scope:nd_sv_enemy = { nd_has_armed_friend_against = { AGAINST = scope:nd_fu_self } }
+		}
+		multiply = nd_ai_fu_friend_factor
+	}
+	# The Non-Proliferation Treaty: the UN convention, or its mirror here.
+	if = {
+		limit = { has_variable = un_nonproliferation_modifier_on }
+		multiply = nd_ai_fu_npt_ours_factor
+	}
+	if = {
+		limit = {
+			scope:nd_sv_enemy = {
+				has_variable = un_nonproliferation_modifier_on
+				nd_believed_armed = no
+			}
+		}
+		multiply = nd_ai_fu_npt_theirs_factor
+	}
+	# Everyone's arsenals that might answer us.
+	multiply = nd_ai_fu_rivals_factor
+	# From a taboo of 30, an enemy able to answer that we can't disarm: a tenth
+	# as likely (owner, 2026-12-02).
+	if = {
+		limit = {
+			nd_ai_answer_restrains = { ENEMY = scope:nd_sv_enemy }
+			NOT = { nd_ai_could_disarm = { ENEMY = scope:nd_sv_enemy } }
+		}
+		multiply = nd_taboo_ai_last_resort_factor
+	}
+	# An insurgency is a poor nuclear target.
+	if = {
+		limit = {
+			scope:nd_sv_enemy = {
+				OR = {
+					is_revolutionary = yes
+					is_secessionist = yes
+				}
+			}
+		}
+		multiply = nd_ai_fu_insurgency_factor
+	}
+	# Who decides.
+	if = {
+		limit = { nd_regime_is_restraint = yes }
+		multiply = nd_ai_fu_restraint_factor
+	}
+	if = {
+		limit = { ruler_is_aggressive = yes }
+		multiply = nd_ai_fu_aggressive_factor
+	}
+	else_if = {
+		limit = { ruler_is_cautious = yes }
+		multiply = nd_ai_fu_cautious_factor
+	}
+}
+
+# The month's chance.
+nd_ai_fu_month = {
+	value = nd_ai_fu_unclamped
+	if = {
+		limit = {
+			nd_crisis_stage_at_least = { STAGE = 3 }
+			var:nd_crisis_opponent ?= scope:nd_sv_enemy
+		}
+		multiply = nd_ai_fu_acute_factor
+	}
+	max = nd_ai_fu_month_max
+	round = yes
+}
+
+# The chance at a crisis's deadline.
+nd_ai_fu_deadline = {
+	value = nd_ai_fu_unclamped
+	multiply = nd_ai_fu_deadline_factor
+	max = nd_ai_fu_deadline_max
+	round = yes
+}
+
+# `random` takes whole percents: nd_ai_weigh_first_use rolls in steps and hands the
+# last roll one of these (`chance = var:` is not read), from the chance it stored (var:nd_ai_fu_chance).
+nd_ai_fu_roll_finest = { value = var:nd_ai_fu_chance }
+nd_ai_fu_roll_fine = { value = var:nd_ai_fu_chance divide = 10 round = yes }
+nd_ai_fu_roll_whole = { value = var:nd_ai_fu_chance divide = 100 round = yes }
+nd_ai_fu_roll_coarse = { value = var:nd_ai_fu_chance divide = 1000 round = yes }
