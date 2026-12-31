@@ -55,6 +55,8 @@ te_io_ch_make = {
 			set_variable = { name = te_io_u_12 value = 1 }
 			set_variable = { name = te_io_u_13 value = 1 }
 			set_variable = { name = te_io_u_14 value = 1 }
+			set_variable = { name = te_io_u_15 value = 1 }
+			set_variable = { name = te_io_u_16 value = 1 }
 			set_global_variable = { name = te_io_church value = scope:te_io_o }
 			te_io_ch_census = yes
 			te_io_ch_sync = yes

@@ -734,7 +734,10 @@ dam is built, its state can build Hydro Plants even with no river, which is how
 Nevada gets them.
 
 Eight science and diplomacy wonders can be built in any state, so the first
-country to meet their conditions and finish one claims it:
+country to meet their conditions and finish one claims it. With the
+International Organizations rule on, the space station, the collider and ITER
+are built through a [joint project](09-diplomacy.md#joint-projects) instead,
+which needs only the technology:
 
 | Wonder | Unlocked by | Also requires | Main effect |
 |---|---|---|---|

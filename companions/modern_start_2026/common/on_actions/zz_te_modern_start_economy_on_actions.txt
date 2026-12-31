@@ -26,6 +26,7 @@ te_modern_start_economy_month = {
 			}
 			set_global_variable = { name = te_modern_start_economy_checked value = 1 }
 			te_modern_start_economy_selfcheck = yes
+			te_modern_start_schools_selfcheck = yes
 		}
 		else_if = {
 			limit = {

@@ -127,7 +127,7 @@ armed forces.
 | Demilitarized Zone | International Relations | Yes | No conscription, Barracks, Naval Fortifications or Military Bases in the chosen state; an existing Military Base is dismantled. While it stands the conceding country uses 25 authority and loses 5 prestige. |
 | Forced Disarmament | Intergovernmental Organizations | Yes | Military wages −25%, conscription halved, military industry throughput −25% and −10 prestige. Every Arms Industry, Artillery Foundry, Munition Plant, Naval Administration, Naval Fortification, Naval Logistics Center and Military Base in the conceding country is dismantled. Shipyards and Military Shipyards are spared, but while the article stands the country can build no warships, only supply ships. The draft also sets a [battalion limit](#the-battalion-limit-of-a-forced-disarmament). |
 | Renunciation of War | International Relations | Yes | The conceding country can't start a diplomatic play, except for independence from its overlord, or join the side that started one, unless its overlord did. It keeps its alliances and pacts, and can defend itself and join a defender. Breaking the treaty early costs it 5 to 20 infamy. The AI demands it only of a country that threatens it. |
-| Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: up to +12 intelligence capacity and an intelligence ministry up to 20% stronger and 20% costlier, by [your partners' intelligence capacity](#articles-that-scale-with-your-partners), and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. |
+| Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: up to +12 intelligence capacity and an intelligence ministry up to 20% stronger and 20% costlier, by [your partners' intelligence capacity](#articles-that-scale-with-your-partners), and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. With the International Organizations and Covert Warfare rules on, no new one can be signed: [shared intelligence](#shared-intelligence) takes its place. |
 | Neutrality | International Relations | Yes | The conceding country can't be in an alliance, a defense organization or a defensive pact with anyone but the country it promised. By agreement it must leave its alliances first; a war can end them for it. Anyone can still guarantee its independence. It costs the other side 100 influence, and breaking it early 5 to 20 infamy. |
 | Support for Entry | Membership of an [international organization](#international-organizations) | No | The conceding country's vote is cast for the other whenever its entry into an organization is put to the vote. The country that wants in pays 50 influence. The treaty ends once it sits in all of them. To the AI it is worth more the larger the promised share of the votes, so one vote among dozens buys little. |
 | Joint Military Exercises | Combined Arms | No | Mutual: up to +75% army experience gain and admiral rank impact, and military goods up to 15% costlier, by [your partners' share](#articles-that-scale-with-your-partners) of the world's battalions. Needs an alliance or defensive pact, already in force or in the same treaty, a subject relation between the two, or a shared Military Treaty bloc. Each country can hold it in at most three treaties. |
@@ -206,7 +206,8 @@ goal, a stricter limit costs more infamy.
 Some articles have events that can fire in any year the treaty stands.
 Intelligence Sharing Pact, Minority Protection and Cultural Exchange Program
 each have a good and a bad one, such as a foiled plot or a nationalist
-backlash. Joint Military Exercises, Education Aid, Security Aid, Nuclear
+backlash. A seat in [shared intelligence](#shared-intelligence) brings the same
+two as the pact. Joint Military Exercises, Education Aid, Security Aid, Nuclear
 Disarmament and Nuclear Program Freeze have one each, and Population Transfer
 has one that can fire while its disruption lasts. The country that conceded a
 Free Port, a Demilitarized Zone, a Debt Receivership, Corporate Concessions or
@@ -761,6 +762,8 @@ want in.
 | Standards | Railways | No influence, but bureaucracy while you change over | Infrastructure and trade capacity, growing with the standards adopted and the members' share of the world's GDP |
 | A cause | The law itself; Democracy for the republic, Rationalism for separation of faith and state | No influence | Legitimacy, and the rival cause's laws are less likely to pass, growing with the number of members |
 | Relief | Modern Nursing | No influence, but a share of each appeal | Units recover faster for each convention on war you keep |
+| A joint project | The technology of the work | No influence, but a share of the bill | What the finished work gives, by how much of your part you paid |
+| Shared intelligence | Intergovernmental Organizations | 60 influence, and the Ministry of Intelligence and Security | Up to +12 intelligence capacity and a stronger intelligence ministry at the usual rules |
 
 A major power pays twice the influence and a great power four times. You can
 belong to several organizations for the same purpose, if their rules allow it.
@@ -773,9 +776,11 @@ each costs 25% more.
 
 Found an Organization asks what the body is for and whom it is for. It can have
 several purposes, and members then get every bonus and pay every price; only a
-league for a cause and the Red Cross have no other. It can be for a region,
-your heritage, your former empire, the countries outside any bloc, or anyone.
-The page lists the countries that would join today, and you need at least two.
+league for a cause, the Red Cross, a joint project and shared intelligence have
+no other. It can be
+for a region, your heritage, your former empire, the countries outside any
+bloc, or anyone. The page lists the countries that would join today, and you
+need at least two, except for a joint project, which you can build alone.
 
 A region is your whole continent at first. Press one of its parts, such as
 Western Europe or the Balkans, to narrow it, and add any other continents or
@@ -797,25 +802,38 @@ organization's page lists the members an embargo stands between you and.
 ### Rules of an organization
 
 On the founding page you also pick the rules, which the members can later
-change by a vote. Until you choose otherwise, an organization works as
-described below.
+change by a vote. Six ready-made sets each fill in all of them at once, and
+Show Each Rule lets you change any by hand.
+
+| Set | What it changes from the usual rules |
+|---|---|
+| Loose Forum | Every member must agree to a big decision, and staying out and leaving are free |
+| Alliance of Equals | Nothing |
+| Great Power's Alliance | Votes by rank, prestige lost for staying out, and only the leading member proposes |
+| Concert | A great-power veto, votes by rank and a rotating chair |
+| Common Market | Votes by GDP, and tariffs halved |
+| Close Union | An elected chair, 25 authority from each member, and dues of 0.1% of GDP for the poorer members |
+
+Until you choose otherwise, an organization works as described below.
 
 | Rule | You can choose |
 |---|---|
 | Admission | Open to the countries it is for, a majority, two votes for each one against, every member, the founder's invitation, or closed |
-| Big decisions | A majority, two votes for each one against, or every member |
+| Big decisions | A majority, two votes for each one against, every member, or two for each one against with a veto for great powers |
 | Weight of a vote | One each, by rank, by population, by GDP, or only the member with the most prestige |
 | When members are called | Any attack, one that demands land or independence, or one on home soil |
 | Staying out of a call | Free, or a loss of relations, then of prestige, then a vote on expelling the member |
 | Attacking a member | Nothing, the seat, infamy, or both |
 | Embargoing a member | Nothing, a vote on expelling it, or the seat |
 | Leaving | Free, or a loss of relations, then infamy too |
-| Who proposes | Any member, or the one with the most prestige |
+| Who proposes | Any member, the one with the most prestige, a chair that rotates every year, or a chair elected for three years |
 | Subjects | None, self-governing ones (dominions, protectorates and tributaries), any, or any and a member's own come in with it |
 | Shared authority | None, 25 authority from every member, or 50 |
 | Tariffs (trade) | Each member its own, halved, or none |
 | Keeping the peace (consultation) | Not asked, or members gain 15% or 30% more infamy |
 | Other memberships | Allowed, none for defense (usual for a defense organization), or none for any purpose the organization has. A country already in both keeps both |
+| Dues | None, 0.1% of GDP a year, or 0.25% |
+| What dues pay for | Poorer members, members under attack (usual for a defense organization), or strength |
 
 Show Rules on an organization's page lists the rules it has, whether or not you
 are in it. Hover one to see what it does. A motion to change a rule names it,
@@ -838,6 +856,7 @@ takes away.
 | When members are called | Land or independence −25%, an attack on home soil −25% | |
 | Tariffs | | Halved +25%, none +50% |
 | Keeping the peace | | 15% infamy +25%, 30% infamy +50% |
+| Dues that pay for strength | | 0.1% of GDP +25%, 0.25% +50% |
 
 The tariff rule lowers a member's highest rates by itself, toward every
 country. A free trader gives nothing up. Sharing authority takes the technology
@@ -857,6 +876,26 @@ Subjects that come in with their overlord get the bonus but no vote. The overlor
 pays 5 influence for each, doubled for a major power and four times for a great
 one, and they leave when it does.
 
+### Chair and dues
+
+With a rotating or elected chair, only the member in the chair puts motions to
+the vote, and its vote breaks a tie. The rotating chair starts with the member
+with the most prestige and passes on each year until all have had a turn. An
+election is between the three with the most prestige, and you are asked whom
+you back a month before.
+
+If an AI holds the chair, it also proposes what you ask, as long as your
+relations are 20 or better and you owe it no obligation. You then owe it one.
+
+Dues go from each treasury every month, but not from a country in default. What
+they do depends on what the members chose:
+
+| Dues pay for | What happens to the money |
+|---|---|
+| Poorer members | It goes to those with less GDP per person than the members have together, up to 2% of a member's GDP a year. An unrecognized member gets a tenth of its share, and the recognized ones divide the rest |
+| Members under attack | It builds up a fund of up to five years of dues, and an attacked member draws 5% of its GDP a year while the money lasts. The fund is shared out again if the members drop it |
+| Strength | The organization spends it on itself, and nobody gets it back |
+
 ### Name and emblem
 
 The founding page suggests a name. To build your own, pick a form (the buttons
@@ -871,6 +910,11 @@ when your vote is awaited. Admitting a country, or a change that makes the
 organization weaker, needs more votes for than against. Expelling a member,
 acting against a country, embargoing one and any other change of a rule need
 two votes for each one against.
+
+Where great powers have a veto, one that votes against can stop any motion that
+needs two votes for each one against. That costs it 10 relations with each
+member that voted for. The page warns you when a great power that leans against
+could veto.
 
 The other members vote in the motion's last month. Until then the page shows
 how each leans, and hovering a member lists what moves it: relations with the
@@ -1009,6 +1053,67 @@ same vote and half as much infamy again.
 
 The founder hosts the Red Cross, for 15 prestige. A host that goes to war hands
 the seat to a member at peace, usually a small one.
+
+### Joint projects
+
+A joint project builds one great work that its members pay for together. Each
+work is built once in the world, and its organization is for anyone.
+
+| Work | Technology | Where it stands | A full reward |
+|---|---|---|---|
+| Suez Canal | Colonization | Sinai | +10% trade capacity |
+| Panama Canal | Civilizing Mission | Panama | +10% trade capacity |
+| Channel Tunnel | Globalization | Home Counties | +10% trade advantage |
+| International Space Station | Satellite Communications | The founder's capital | +0.3 Space Race progress a month |
+| Large Hadron Collider | World Wide Web | The founder's capital | +10% innovation |
+| ITER Fusion Reactor | Fusion Power | The founder's capital | +5% innovation |
+
+Each also gives 2% prestige. The host is the country that holds the land: all of
+Sinai, Panama or the Home Counties, or for a canal a treaty port there. Work
+begins once it has joined, and pauses while it is out. If ten years pass
+without a host, the members give up.
+
+The bill is the building's own cost, and double for the last three, spread over
+at least four years by the size of each payer's economy. No share is more than
+0.5% of GDP a year, and you can pay nothing, your share or double. The reward is
+weighed when the work is finished: pay half your part and you have half of it,
+pay more and you have up to 150%. A country that joins later gets nothing.
+
+The host keeps the building, but the members have their rewards only while it is
+a member. A host that walks out loses 50 relations with each of them and gains
+10 infamy.
+
+With the International Organizations rule on, the four wonders in the table can
+only be built this way. The canals can still be built through their own
+decisions.
+
+### Shared intelligence
+
+Members pool what their agencies know. It replaces the Intelligence Sharing
+Pact, takes as many members as you like, and is open to any country with a
+Ministry of Intelligence and Security. It needs the Covert Warfare rule.
+
+- **What you have.** Up to 12 intelligence capacity and a ministry up to 20%
+  stronger and 20% costlier at the usual rules, by the other members'
+  intelligence capacity. One fellow member as good as the world's best gives
+  half of it.
+- **Networks.** A member's [network](11-influence.md#agent-networks) in a country
+  outside serves every member, at half its strength.
+- **Watch.** An outsider caught running an operation in one member faces 4 more
+  points of detection in all of them for two years. The members can also vote to
+  act against a country, which puts it on watch for five.
+- **The weak link.** A hostile network in one member works against all the
+  others at half its strength. Each month the members may find the strongest one,
+  if it has at least 50 strength: a chance of 10% to 15%. It loses 50, and the
+  page names the member it was in for two years. The AI then votes more readily
+  to expel that member.
+- **How much you share.** Share half and you have half of the gain, and a
+  network in another member harms you half as much.
+- **The yearly shield** works as [the pact's
+  does](#the-intelligence-sharing-pacts-defense-shield), between members that
+  share everything.
+
+You can spy on a fellow member, but if you are caught you lose your seat.
 
 ### The Catholic Church
 
