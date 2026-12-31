@@ -6,7 +6,9 @@
 # A winner who would embarrass the government from the podium. The reason is
 # told by te_wp_why_line, which tests the same three in this order.
 # Scope: character
+# Never a winner marked te_wp_plain: a start marks its living people so, and no event has them speak or be silenced.
 te_wp_awkward = {
+	NOT = { has_variable = te_wp_plain } # REVIEWED 2026-12-31: a companion start sets it on the living people it places; docs/systems/mod_systems/world_events.md
 	OR = {
 		te_wp_awkward_speech = yes
 		te_wp_awkward_people = yes

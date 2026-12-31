@@ -1,0 +1,165 @@
+﻿# What the main mod would otherwise found or see for the first time, though the world of 2026 has long had it: the Nobel
+# Prize, the World's Fair, the Olympic Games and the World Cup, and the first use of a nuclear weapon in war. The lists are
+# te_modern_start_world_events_table.txt (tools/build_luminaries.py, from data/world_events.csv and data/luminaries.csv).
+# Called from common/on_actions/zz_te_modern_start_luminaries_on_actions.txt. docs/world_events_method.md
+
+# ---- The Nobel Prize ---------------------------------------------------------
+
+# No scope, after te_modern_start_place_luminaries. The main mod's World Prize as if te_wp_found had founded it in Sweden in
+# November 1895, but with no company behind it: only the founder's name and the seat are read afterward. The next award is
+# Science in December 2026, then one every 24 months.
+te_modern_start_place_nobel_prize = {
+	c:SWE ?= {
+		create_character = {
+			template = te_modern_start_lum_alfred_nobel
+			save_scope_as = te_modern_start_nobel
+		}
+		capital = { save_scope_as = te_modern_start_nobel_seat }
+	}
+	if = {
+		limit = {
+			exists = scope:te_modern_start_nobel
+			exists = scope:te_modern_start_nobel_seat
+		}
+		set_global_variable = { name = te_wp_founded value = 22751 }
+		set_global_variable = { name = te_wp_founder value = scope:te_modern_start_nobel }
+		set_global_variable = { name = te_wp_seat value = scope:te_modern_start_nobel_seat }
+		set_global_variable = { name = te_wp_next value = 1 }
+		set_global_variable = { name = te_wp_timer value = 11 }
+		# The main mod's check looks for the founder's company, which this prize has not; modern_start_nobel stands in for it
+		set_global_variable = { name = te_selfcheck_wp_founder_done value = yes }
+		scope:te_modern_start_nobel = {
+			set_character_immortal = yes
+			place_character_in_void = 10000
+		}
+		te_modern_start_past_prizes = yes
+		# They govern, and hold the prize for Peace already: Abiy Ahmed (2019), Muhammad Yunus (2006), José Ramos-Horta (1996)
+		c:ETH ?= { te_modern_start_ruler_has_prize = yes }
+		c:BGD ?= { te_modern_start_ruler_has_prize = yes }
+		c:TLS ?= { te_modern_start_ruler_has_prize = yes }
+	}
+}
+
+te_modern_start_ruler_has_prize = {
+	ruler ?= { set_variable = { name = te_wp_done value = yes } }
+}
+
+# A prize of an earlier year in the World Events window's records, whose winner is in the game. $WHO$ is a character.
+te_modern_start_past_winner = {
+	te_modern_start_past_prize = { TAG = $TAG$ CODE = $CODE$ YEAR = $YEAR$ JOB = $JOB$ OUT = $OUT$ }
+	if = {
+		limit = {
+			exists = scope:te_we_l_new
+			exists = $WHO$
+		}
+		scope:te_we_l_new = {
+			set_variable = { name = te_wr_who value = $WHO$ }
+			set_variable = { name = te_wr_who_ok value = 1 }
+		}
+		$WHO$ = {
+			set_variable = { name = te_wp_rec value = scope:te_we_l_new }
+		}
+	}
+}
+
+# The same with nobody in the game to name: the record gives their work
+te_modern_start_past_prize = {
+	te_modern_start_past_record = { TAG = $TAG$ CODE = $CODE$ GRP = 4 YEAR = $YEAR$ OUT = $OUT$ }
+	scope:te_we_l_new ?= {
+		set_variable = { name = te_wr_job value = $JOB$ }
+	}
+}
+
+te_modern_start_past_record = {
+	clear_saved_scope = te_we_l_new
+	c:$TAG$ ?= {
+		save_scope_as = te_we_l_c
+		te_we_log_add = { CODE = $CODE$ GRP = $GRP$ OUT = $OUT$ }
+	}
+	scope:te_we_l_new ?= {
+		set_variable = { name = te_wr_y value = $YEAR$ }
+	}
+}
+
+# ---- The Fair, the Games and the Cup -------------------------------------------
+
+# No scope. All three hosts were chosen before 2026, so none pays the main mod's building bill. Later ones are bid for.
+te_modern_start_place_world_events = {
+	te_modern_start_past_hosts = yes
+	te_modern_start_next_hosts = yes
+}
+
+te_modern_start_past_host = {
+	te_modern_start_past_record = { TAG = $TAG$ CODE = $CODE$ GRP = $CODE$ YEAR = $YEAR$ OUT = $OUT$ }
+	c:$TAG$ ?= {
+		save_scope_as = te_modern_start_host
+		set_variable = { name = ch_we_$E$_hosted value = yes days = $DAYS$ }
+		set_global_variable = { name = ch_we_$E$_last_host value = scope:te_modern_start_host }
+	}
+}
+
+te_modern_start_next_host = {
+	c:$TAG$ ?= {
+		save_scope_as = te_modern_start_host
+		set_variable = { name = ch_we_$E$_spike value = ch_we_spike_base }
+		set_global_variable = { name = ch_we_$E$_host value = scope:te_modern_start_host }
+		set_global_variable = { name = ch_we_$E$_stage value = 2 }
+		set_global_variable = { name = ch_we_$E$_timer value = $TIMER$ }
+		set_global_variable = { name = ch_we_$E$_boycotts value = 0 }
+		set_global_variable = { name = ch_we_$E$_wsum value = 0 }
+	}
+}
+
+# ---- Nuclear weapons have been used in war -------------------------------------
+
+# No scope, monthly until done. Without the mark the next strike is announced as the first in history, and the nuclear entry
+# says that none has ever been used. It waits for nd_taboo: the main mod counts the years of restraint from the first device
+# (1945, so the count is right) only while the mark is missing.
+te_modern_start_remember_1945 = {
+	if = {
+		limit = {
+			has_global_variable = nd_taboo
+			NOT = { has_global_variable = world_first_nuclear_weapon_used }
+			NOT = { has_global_variable = te_modern_start_1945_remembered }
+		}
+		set_global_variable = { name = te_modern_start_1945_remembered value = yes }
+		set_global_variable = { name = world_first_nuclear_weapon_used value = yes }
+	}
+}
+
+# ---- Self-checks, a month in ---------------------------------------------------
+
+te_modern_start_selfcheck_nobel = {
+	if = {
+		limit = {
+			has_global_variable = te_wp_founder
+			exists = global_var:te_wp_founder
+			global_var:te_wp_founder = { is_character_alive = yes }
+			exists = global_var:te_wp_seat
+			global_var:te_wp_seat = { owner = c:SWE }
+			has_global_variable = te_wp_timer
+			c:ETH ?= { ruler ?= { has_variable = te_wp_done } }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_nobel founder=[GetGlobalVariable('te_wp_founder').GetCharacter.GetLastName] records=[GetGlobalVariable('te_we_log_count').GetValue|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_nobel (the prize should have its founder in the void, its seat in Sweden and Ethiopia's ruler marked as a laureate: without the founder it is called the World Prize)"
+	}
+}
+
+te_modern_start_selfcheck_world_events = {
+	if = {
+		limit = {
+			global_var:ch_we_fair_stage ?= 2
+			global_var:ch_we_fair_host ?= c:ARA
+			global_var:ch_we_games_stage ?= 2
+			global_var:ch_we_games_host ?= c:USA
+			global_var:ch_we_cup_stage ?= 2
+			global_var:ch_we_cup_host ?= c:USA
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_world_events"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_world_events (the United States should be building for the Cup of 2026 and the Games of 2028, and Saudi Arabia for the Fair of 2030)"
+	}
+}

@@ -156,7 +156,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - The `te_pact46` files: the treaties of Dunkirk, Rio, Brussels, ANZUS and the Balkans, 1947 to 1955, and the question that
   comes when a country that signed one is attacked. [docs/pacts_method.md](docs/pacts_method.md) says who is bound to what,
   and has the sources.
-- The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
+- The United Nations, founded in the first months with its real founding members and the International Court of
+  Justice, through the main mod's own effects.
 - `common/character_templates/zz_te_late_start_executives.txt`: the heads of Misr and A. P. Møller, whose last years vanilla
   has swapped.
 - The colonial empires, spy networks, rocket research, expected living standards and rebellions of 1946, in

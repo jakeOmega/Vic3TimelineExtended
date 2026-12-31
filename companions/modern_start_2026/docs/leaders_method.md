@@ -147,8 +147,8 @@ the 26 countries the plan covers in most detail, and nobody was added or left ou
 - Editions were counted in December 2026, so the count is not the one of the start date.
 - No scientist fits for Indonesia, Iran, Mexico, Pakistan or Saudi Arabia, and no star for Saudi Arabia.
 
-In the game they count for their country, and nothing more. The script keeps the main mod's public-stand events, prize ceremonies and
-departures from using them, and all are humanitarians, so that none is named as the head of a weapons program. That is a setting,
+In the game they count for their country, and can win the Nobel Prize ([world_events_method.md](world_events_method.md)). The script
+keeps the main mod's public-stand events, departures and quarrels over a prize from using them, and all are humanitarians, so that none is named as the head of a weapons program. That is a setting,
 not a claim about their views. A country can still offer one a chair, and the answer is a roll of the dice.
 
 Laureates date from the month of their prize, astronauts from the launch, and everyone else from the month they turned 30. The home

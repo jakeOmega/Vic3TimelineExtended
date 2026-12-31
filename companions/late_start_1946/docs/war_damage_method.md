@@ -45,3 +45,6 @@ bombs' fallout on neighboring states is left out: both burst high in the air.
 The United States covers Japan as its overlord, and a strike on a covered country lifts a country's own law against nuclear
 strikes. So the two states name the United States as the striker, and the main mod's `nd_covered_country_struck` passes over a
 country's own strikes.
+
+`common/history/extra_history.txt` marks the two as the first use of a nuclear weapon in war (`world_first_nuclear_weapon_used`) and
+1945 as the year of the last. Without the marks the next strike would be told as the first in history.

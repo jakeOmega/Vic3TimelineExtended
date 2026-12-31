@@ -15,10 +15,14 @@ What is in it:
   ratings, by one rule for every country ([docs/governments_method.md](docs/governments_method.md)), with technology by income.
   The game's "unrecognized" type goes to eleven governments that few others recognize or that fight for the capital; every other
   country is recognized.
+- **Research under way:** `data/research.csv`, 25 head starts of eleven countries on technologies they lead in, such as AI Agents
+  for the United States ([docs/research_method.md](docs/research_method.md)).
 - **Leaders:** `data/leaders/`, the 369 people who were head of state, head of government or heir that day, by one written rule
   ([docs/leaders_method.md](docs/leaders_method.md)). No event says or does anything in their name.
 - **Commanders and luminaries:** the head of the armed forces of 174 countries (`data/leaders/`), and 81 scientists, artists, stars
   and astronauts (`data/luminaries.csv`, written by `tools/build_luminaries.py`), by the rules in the same file.
+- **The Nobel Prize, the Olympic Games and other things the world already has:** `data/world_events.csv`, written by the same tool
+  ([docs/world_events_method.md](docs/world_events_method.md)).
 - **Parties:** `data/parties.csv`, today's parties in 25 countries and the interest groups that belong to each until 2036, written by
   `tools/build_parties.py` ([docs/parties_method.md](docs/parties_method.md)).
 - **How the American states lean:** `data/us_leanings.csv`, from the vote of 2024, written by `tools/build_leanings.py`
@@ -31,6 +35,9 @@ What is in it:
   ([docs/resources_method.md](docs/resources_method.md)). What each country makes, from power to phones, is in
   `data/industry.csv` ([docs/industry_method.md](docs/industry_method.md)), for placing them
   ([docs/economy_method.md](docs/economy_method.md)).
+- **Landmarks:** the 74 monuments and wonders that stood that day, from the Eiffel Tower to CERN, with the main mod's Grand Monuments
+  and what museums abroad hold (`data/landmarks/`, written by `tools/build_landmarks.py`, which runs at any time
+  without game files; [docs/landmarks_method.md](docs/landmarks_method.md)).
 - **Money and debt:** inflation, interest rates and currency pegs ([docs/money_method.md](docs/money_method.md)), and treasuries by
   public debt ([docs/budgets_method.md](docs/budgets_method.md)).
 - **Government services:** health, pensions, police, ministries and the rest, from published figures
@@ -69,11 +76,10 @@ What is in it:
   Players may found a bloc or a unified market at any time.
 - **Unions for everyone, players included:** nobody is a candidate to unite a region before 2036, since a candidate's supporters are annexed
   with the union. On January 1, 2026 NATO's treaties let a player's United States found the Atlantic Union and take in eight allies.
-  Regional unions also ask that every major power and independent minor power of the region be the founder's subject, or have been ten
-  years in its bloc or in a trade or consultation organization with Shared Authority at 50 Each; a defense treaty doesn't count
+  Regional unions then ask for the main mod's ten years of partnership as well; the EU's years since 1993 count
   (`common/scripted_triggers/00_a_te_modern_start_union_triggers.txt`). India, Indonesia, China, the Balkans, Scandinavia and
   Yugoslavia wait for the year alone, and only for supporters: whoever holds enough of the land may form the country at once.
-  The year is a choice, the one of the AI's other limits. The main mod's own conditions stay as they are for its other starts.
+  The year is a choice, the one of the AI's other limits.
 - **Country selection screen:** `gui/multiplayer_lobby_types.gui` is vanilla's file without the Unique Journal Entries it lists under
   a country's description, which are the 1800s' (Russia's Emperor and Autocrat, for one). After a game patch, copy vanilla's
   new file to `test_fixtures/vanilla_gui/` and take the section out again.
@@ -84,12 +90,12 @@ What is in it:
 `common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (nine
 as the campaign opens, two in February, three in April 2026) and a census of every country each month of the first year
 (`TE_MODERN_START census`). The forces' own file and event add one line as the campaign opens (the arsenals), one on January 6
-(the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The supply ships add one in February and in
+(the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The supply ships add one in April and in
 September, and the air forces and the rebellions one each in February, when the main mod has those systems on.
 
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
 `build_map.py`, `build_nations.py`, `build_people.py`, `build_population.py`, `build_ages.py`, `build_money.py`, `build_budgets.py`,
-`build_economy.py` (about four minutes, on eight processes), `build_supply_ships.py`. `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py`, `build_parties.py` and `build_leanings.py` can run at any time; the last two need no game files.
+`build_economy.py` (about four minutes, on eight processes), `build_supply_ships.py`. `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py`, `build_research.py`, `build_parties.py` and `build_leanings.py` can run at any time; the last two need no game files.
 `VIC3_BASE_GAME` names the game's folder. The tool for war damage is still a copy of the 1946 start's and has no table here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
 
 ## Working on it side by side
