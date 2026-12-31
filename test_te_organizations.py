@@ -633,6 +633,9 @@ class HomeSoilTest(unittest.TestCase):
         self.assertIn("te_io_home_state = yes", block(TRIGGERS, "te_io_state_home"))
         self.assertIn("has_variable = te_io_hr", block(TRIGGERS, "te_io_state_home"))
         self.assertEqual({int(n) for n in re.findall(r"R = (\d+)", block(TRIGGERS, "te_io_home_state"))}, set(PLACES))
+        # Only a start's named regions count land that isn't incorporated.
+        self.assertIn("OR = { is_incorporated = yes scope:te_io_o = { has_variable = te_io_hr } } te_io_state_home = yes",
+                      " ".join(block(TRIGGERS, "te_io_soil").split()))
         # And the page names each of them.
         named = re.findall(r"te_io_soil_(\d+)_t'", LOC["te_io_u_4_3_here_tt"])
         self.assertEqual(sorted(map(int, named)), sorted(PLACES))
