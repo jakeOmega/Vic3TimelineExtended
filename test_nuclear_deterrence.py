@@ -3027,6 +3027,90 @@ class TestRecessed(unittest.TestCase):
 DISPLAY_TYPES = ROOT / "common/modifier_type_definitions/nuclear_deterrence_display_types.txt"
 
 
+def price_upkeep(model, gdp, people, goods=1000):
+    """Give a RiskModel the economy the upkeep reads: GDP a year, people, and
+    what a goods set costs at the market (1,000 at base price)."""
+    model.values.update(gdp=str(gdp), total_population=str(people), nd_upkeep_goods_price=str(goods))
+
+
+class TestUpkeepPrices(unittest.TestCase):
+    """The upkeep is priced by the weapons, their staff and their goods, never
+    as a share of GDP (owner 2026-12-31)."""
+
+    # Tag: warheads in the 2026 start, submarines, hardening, readiness, GDP
+    # (the offline estimate, in millions), people (millions), and what the
+    # country really spent in 2025 in percent of GDP (ICAN; IMF, October 2026).
+    POWERS = {
+        "USA": (123, True, 3, 1, 6442, 351.8, 0.22), "RUS": (147, True, 3, 1, 1304, 149.1, 0.37),
+        "CHI": (21, True, 2, 1, 6548, 1422.6, 0.07), "GBR": (8, True, 2, 1, 934, 70.3, 0.31),
+        "FRA": (10, True, 2, 1, 955, 69.6, 0.23), "BHT": (6, True, 1, 0, 3121, 1470, 0.07),
+        "PAK": (6, False, 1, 0, 298, 257, 0.37), "ISR": (3, False, 1, 0, 97, 9.58, 0.19),
+    }
+
+    def setUp(self):
+        from scripts.analysis.nuclear_incident_rates import Posture, RiskModel
+        self.Posture, self.model = Posture, RiskModel()
+
+    def share(self, gdp, people, name="nd_upkeep_weekly", goods=1000, **posture):
+        price_upkeep(self.model, gdp * 1e6, people * 1e6, goods)
+        return self.model.number(name, self.Posture(**posture)) * 5200 / (gdp * 1e6)
+
+    def test_no_upkeep_value_takes_a_share_of_gdp(self):
+        values = strip_comments(read(VALUES))
+        readers = {name for name in re.findall(r"(?m)^(nd_\w+) = \{", values)
+                   if re.search(r"\bgdp\b", block(values, name))}
+        self.assertEqual(readers, {"nd_upkeep_staff_price", "nd_upkeep_gdp_pct", "nd_ai_submarines_gdp_pct", "nd_ai_hardening_level_gdp_pct"})
+        fields = strip_comments(read(ROOT / "common/script_values/nuclear_missile_field_values.txt"))
+        self.assertNotIn("gdp", fields)
+
+    def test_the_real_powers_pay_about_what_they_do(self):
+        for tag, (warheads, subs, hardening, readiness, gdp, people, real) in self.POWERS.items():
+            pct = self.share(gdp, people, stockpile=warheads, missile_submarines=subs, hardening=hardening,
+                             readiness=readiness, safeguards=1, authority=1)
+            self.assertTrue(0.15 < pct / real < 2, f"{tag}: {pct:.3f}% against {real}%")
+            self.assertLess(pct, 0.8, tag)
+
+    def test_every_warhead_costs(self):
+        p = dict(readiness=1, safeguards=0, hardening=0, authority=1, missile_submarines=False)
+        self.assertAlmostEqual(self.share(1000, 100, stockpile=500, **p), 10 * self.share(1000, 100, stockpile=50, **p))
+
+    def test_goods_prices_move_the_goods_part_alone(self):
+        p = dict(stockpile=50, readiness=1, safeguards=1, hardening=2, authority=1)
+        staff = self.share(1000, 100, "nd_display_upkeep_staff_weekly", **p)
+        goods = self.share(1000, 100, "nd_display_upkeep_goods_weekly", **p)
+        self.assertAlmostEqual(staff + goods, self.share(1000, 100, **p))
+        self.assertAlmostEqual(self.share(1000, 100, goods=1500, **p), staff + 1.5 * goods)
+
+    def test_the_goods_set_is_a_thousand_at_base_prices(self):
+        import json
+        costs = {k: float(v[1]["cost"][1]) for k, v in
+                 json.loads(read(ROOT / "vanilla_parsed/common/goods.json")).items() if isinstance(v[1], dict)}
+        modded = strip_comments(read(ROOT / "common/goods/timeline_extended_extra_goods.txt"))
+        for good in ("steel", "oil", "explosives"):
+            self.assertNotRegex(modded, rf"(?m)^(REPLACE:|INJECT:)?{good} = ", good)
+        costs["electronic_components"] = float(re.search(r"cost = (\d+)", block(modded, "electronic_components")).group(1))
+        worth = {"steel": 4, "oil": 5, "explosives": 4, "electronic_components": 5}
+        self.assertEqual({g: n * costs[g] for g, n in worth.items()},
+                         {"steel": 200, "oil": 200, "explosives": 200, "electronic_components": 400})
+        price = " ".join(block(strip_comments(read(VALUES)), "nd_upkeep_goods_price").split())
+        self.assertEqual(price.count("add = nd_upkeep_electronics_up"), 2)
+        self.assertTrue(price.endswith("multiply = 200 add = 1000 min = 0"), price)
+
+    def test_the_ai_weighs_what_a_small_economy_can_carry(self):
+        def answer(gdp, people):
+            price_upkeep(self.model, gdp * 1e6, people * 1e6)
+            p = self.Posture(stockpile=3)
+            return (self.model.condition(self.model.triggers["nd_ai_can_afford_submarines"], p),
+                    self.model.number("nd_ai_hardening_level_gdp_pct", p)
+                    <= self.model.number("nd_ai_hardening_level_max_gdp_pct", p))
+        self.assertEqual(answer(20, 10), (False, False))
+        self.assertEqual(answer(118, 51), (True, True))
+        effects = strip_comments(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"))
+        focus = " ".join(block(effects, "nd_ai_choose_focus").split())
+        self.assertEqual(focus.count("nd_proj_subs_available = yes nd_ai_can_afford_submarines = yes"), 2)
+        self.assertEqual(focus.count("nd_proj_subs_available = yes"), 2)
+
+
 class TestPostureTerms(unittest.TestCase):
     """NUC-6 (2026-10-27): what readiness and launch authority do through script
     prints as modifier lines, from display-only modifiers nothing adds, whose
@@ -3074,8 +3158,9 @@ class TestPostureTerms(unittest.TestCase):
             self.assertAlmostEqual(rate, rates[r] - 1, msg=mod)
             self.assertEqual(self.field(mod, "country_nd_crew_strain_monthly_add"), steps[r], mod)
             self.assertEqual(self.field(mod, "country_nd_crisis_danger_add") or 0.0, (r - 1) * 8.0, mod)
-        self.assertIn("multiply = 0.5", block(self.values, "nd_upkeep_units_custody_recessed"))
-        self.assertEqual(self.field("nd_readiness_terms_0", "country_nd_custody_cost_mult"), -0.5)
+        for r, name in ((0, "recessed"), (2, "heightened"), (3, "high_alert")):
+            factor = float(re.search(rf"(?m)^nd_upkeep_factor_{name} = ([\d.]+)$", self.values).group(1))
+            self.assertAlmostEqual(self.field(f"nd_readiness_terms_{r}", "country_nd_custody_cost_mult"), factor - 1)
         self.assertEqual(self.field("nd_readiness_terms_0", "country_nd_launch_blocked_bool"), "yes")
         self.assertIn("add = -10", block(self.values, "nd_yp_recessed_value"))
         self.assertIn("add = 10", block(self.values, "nd_yp_alert_value"))
@@ -3318,7 +3403,7 @@ class TestPostureFigures(unittest.TestCase):
         model = RiskModel()
         model.values.update({k: v for k, _, v in parse_script(TABOO_VALUES)})
         model.values["nd_taboo_value"] = "70"     # a global variable the model can't read
-        model.values["gdp"] = "2000000"
+        price_upkeep(model, gdp=118_000_000, people=51_000_000)
         for stockpile in (1, 7, 30, 50, 80):
             for readiness in range(4):
                 for direction in ("lowered", "raised"):

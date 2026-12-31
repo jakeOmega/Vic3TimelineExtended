@@ -1600,6 +1600,12 @@ nd_in_budget_deficit = {
 	}
 }
 
+# The AI's focus: missile submarines would cost at most
+# nd_ai_submarines_max_gdp_pct of GDP a year to keep.
+nd_ai_can_afford_submarines = {
+	nd_ai_submarines_gdp_pct <= nd_ai_submarines_max_gdp_pct
+}
+
 # AI posture review (rework spec §4.4): fewer than three survivors against the
 # main rival at Heightened with no launch credit (nd_refresh_main_rival).
 nd_ai_vulnerable_to_main_rival = {
