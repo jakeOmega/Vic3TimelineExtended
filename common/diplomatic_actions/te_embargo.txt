@@ -1,6 +1,7 @@
 ﻿# The game's own embargo, with room for sanctions that have a cause (docs/systems/mod_systems/sanctions.md). What differs
-# from vanilla: te_sx_stands in the two rules on relevance and relations and in the AI's will_break, te_sx_accept, and
-# actor_can_break. test_te_sanctions.py holds the rest to vanilla_parsed/.
+# from vanilla: te_sx_stands in the rules on relevance, relations and investment rights and in the AI's will_break,
+# te_sx_sanctions in possible (sanctions on record outlive both treaties), te_sx_accept, and actor_can_break.
+# test_te_sanctions.py holds the rest to vanilla_parsed/.
 REPLACE:embargo = {
 	groups = { general }
 	requires_approval = no
@@ -21,17 +22,23 @@ REPLACE:embargo = {
 		}
 	}
 	possible = {
-		NOT = {
-			scope:target_country = {
-				has_treaty_trade_privilege_with = {
-					TARGET = root
+		OR = {
+			te_sx_sanctions = { ON = scope:target_country }
+			NOT = {
+				scope:target_country = {
+					has_treaty_trade_privilege_with = {
+						TARGET = root
+					}
 				}
 			}
 		}
-		NOT = {
-			scope:target_country = {
-				has_treaty_foreign_investment_rights_with = {
-					TARGET = root
+		OR = {
+			te_sx_sanctions = { ON = scope:target_country }
+			NOT = {
+				scope:target_country = {
+					has_treaty_foreign_investment_rights_with = {
+						TARGET = root
+					}
 				}
 			}
 		}
@@ -178,10 +185,16 @@ REPLACE:embargo = {
 		}
 		requirement_to_maintain = {
 			trigger = {
-				NOT = {
-					scope:target_country = {
-						has_treaty_foreign_investment_rights_with = {
-							TARGET = root
+				custom_tooltip = {
+					text = te_sx_need_no_rights_tt
+					OR = {
+						te_sx_stands = yes
+						NOT = {
+							scope:target_country = {
+								has_treaty_foreign_investment_rights_with = {
+									TARGET = root
+								}
+							}
 						}
 					}
 				}
