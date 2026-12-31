@@ -208,8 +208,8 @@ leverage generation (+25%) and resistance. Once the taboo rises above 40, The
 Burden of the Bomb eats into that prestige and leverage generation (see [What
 the nuclear taboo costs](#what-the-nuclear-taboo-costs)).
 
-A later program is noticed at 75 progress on its first device: the great
-powers, its rivals and its neighbors get "A Bomb Nearly Built". A nuclear power
+A later program is noticed with 75% of its first bomb's design and half its
+plutonium: the great powers, its rivals and its neighbors get "A Bomb Nearly Built". A nuclear power
 can answer with a public ultimatum, or with a public denunciation where no
 crisis can be opened.
 

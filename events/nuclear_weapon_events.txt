@@ -1665,7 +1665,7 @@ nuclear_weapon_events.18 = {
 		highlighted_option = yes
 		custom_tooltip = {
 			text = NW_PROLIF_CRASH_TT
-			change_variable = { name = nuclear_weapon_program_progress add = 12 }
+			nw_program_progress_gain = { AMOUNT = 12 }
 		}
 		add_radicals = {
 			value = medium_radicals
@@ -1717,7 +1717,7 @@ nuclear_weapon_events.18 = {
 		}
 		custom_tooltip = {
 			text = NW_PROGRESS_ADD_5_TT
-			change_variable = { name = nuclear_weapon_program_progress add = 5 }
+			nw_program_progress_gain = { AMOUNT = 5 }
 		}
 		ai_chance = {
 			base = 4

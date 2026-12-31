@@ -36,6 +36,10 @@ Focus 4, no technology, twice a normal project's work. `nd_hydrogen_fielded` (th
 - **Stopping.** It builds to that and no further (`nuclear_ai_stockpile_cap`), because warheads come by themselves while there is plutonium and the arsenal review takes apart what is past 1.5 times the wish, to no less than four fifths of the arsenal a review (`nd_taboo_ai_reduce_target_value`). At its limit its Works keep one warhead's worth in store, not five (`nd_pu_store_wanted`). A cap of 0, as the 2026 start sets for countries without the bomb, means no program.
 - **Funding** (`nuclear_ai_funding_wanted`): the first bomb's urgency, then 1 step for a project or 3 with a plausible attacker, 0 with none.
 
+## Events Before the First Bomb
+
+A setback (`nw_prolif_progress_setback`: a laboratory accident, civilian uses, other countries' sabotage and denunciations) takes its percent off the design and off one warhead's plutonium alike, and a gain (`nw_program_progress_gain`: the crash program) adds to both, plutonium only where a Works stands. Late in a program the plutonium is usually what is missing, so an event that moved only the design would change little. After the first bomb the store is left alone. The proliferation alert (`nuclear_weapon_events.18`) waits for 75% of the design and half the plutonium: at 75% of the design alone the bomb can be a year away.
+
 ## Saves and Starts
 
 `nd_pu_migrate`, once a world: one level for every 15 warheads, at least one, a warhead's plutonium in store, and the hydrogen bomb for whoever fields ICBMs. Progress toward a next warhead turns into plutonium. A start that places its own sets `nd_pu_migrated` first: 1946 (three levels in the United States, the hydrogen bomb in focus at one step) and 2026 (one level for each of the nine).
