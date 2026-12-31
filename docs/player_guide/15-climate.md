@@ -183,7 +183,8 @@ part.
 
 With the Global Warming rule on, the entry is listed, grayed out, for every
 country from the start of the game, with a line saying that it opens once the
-world has warmed by 0.1 °C and its climate policies at 0.5 °C.
+world has warmed by 0.1 °C (or once a nuclear war's smoke cools it), and its
+climate policies at 0.5 °C.
 
 The entry activates for everyone once the anomaly reaches 0.1 °C and then stays
 active: it never completes and never goes away, even if the world cools again.
@@ -263,12 +264,14 @@ Each country is adapted to some temperature, and each year it closes 5% of the
 gap between that and the warming it feels, or 10% under Climate Adaptation.
 While a gap remains it carries Climate Dislocation: for each degree of gap, −4%
 throughput in every building, −15% farm and plantation output, and −5%
-construction and infrastructure, counting at most 2 °C.
+construction and infrastructure, counting at most 2 °C. A nuclear war's smoke
+raises that limit by as many degrees as it cools the world.
 
 Steady warming holds the gap near 0.6 °C without Climate Adaptation and 0.3 °C
-with it. A sudden change, such as the aerosols ending or a nuclear war's dust,
-opens a wide gap that takes decades to close, and a sudden cooling costs as much
-as a sudden warming. The Climate Dislocation box on the dashboard gives yours.
+with it. A sudden change, such as the aerosols ending, opens a wide gap that
+takes decades to close, and a sudden cooling costs as much as a sudden warming.
+No country adapts to a nuclear war's smoke, so its gap closes only as the sky
+clears. The Climate Dislocation box on the dashboard gives yours.
 
 ## The climate dashboard
 
@@ -448,14 +451,14 @@ is expensive unless others keep flying.
 A nuclear war's smoke and dust join the same haze
 ([What a nuclear strike does](14-nuclear.md#what-a-nuclear-strike-does)). They
 are not limited by the warming there is, so a large exchange can cool the world
-below its 1836 climate for a year or two. The Climate Warming modifier and the
-tiers stop at no warming, but Climate Dislocation counts the whole cooling. A
-year of dust shocks little when it clears, because your country barely adapts
-to it in that time.
+below its 1836 climate for years. The Climate Warming modifier and the
+tiers stop at no warming, but Climate Dislocation counts the whole cooling. The
+smoke thins more slowly than the aerosol haze, about a sixth a year, and brings no
+Termination Shock when it clears.
 
 The haze has two more costs. A country whose capital lies in South Asia, the
 Himalayas, Indochina, Indonesia, southern China or West Africa carries Weakened
-Monsoon while any mask is up: for each degree masked, −5% farm throughput and
+Monsoon while any mask is up: for each degree masked, up to 4 °C, −5% farm throughput and
 droughts 25% worse and longer. That takes back part of the farm relief the
 mask brings there, through cooler hot days, and all of its drought relief. And
 other countries object: those in the monsoon regions, and those that would not

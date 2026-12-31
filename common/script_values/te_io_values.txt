@@ -2003,6 +2003,13 @@ te_io_op_base = {
 			scope:te_io_subj = { te_sx_any_cause = yes }
 		}
 		add = 10
+		# Less so where it is a war for land it claims.
+		if = {
+			limit = {
+				scope:te_io_subj = { te_sx_only_claim_war = yes }
+			}
+			add = -15
+		}
 	}
 	# It would rather see its own adopted.
 	else_if = {

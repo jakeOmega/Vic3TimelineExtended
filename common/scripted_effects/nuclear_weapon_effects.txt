@@ -70,6 +70,7 @@ nuclear_program_weekly_progress = {
 				value = 1
 				add = modifier:country_nuclear_program_progress_mult
 			}
+			multiply = nuclear_program_goods_factor
 		}
 	}
 	# An AI at its arsenal cap (nuclear_ai_stockpile_cap, twice what it wants)
@@ -142,6 +143,11 @@ nuclear_program_weekly_progress = {
 					NOT = { has_variable = un_nonproliferation_modifier_on }
 				}
 				set_variable = un_npt_built_outside
+			}
+			# Built as a party to it: a cause for sanctions while it is kept (te_sx_bomb_breach).
+			else_if = {
+				limit = { un_propose_npt_in_force = yes }
+				set_variable = te_sx_npt_broken
 			}
 			# Track whether this is the first nuclear power in the world
 			if = {

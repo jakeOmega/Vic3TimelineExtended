@@ -1,0 +1,614 @@
+﻿namespace = te_meaf46
+
+# Suez, 1956 (docs/middle_east_africa_method.md, "Suez"). There is no war of the game's own: a landing that lasted two days would be
+# an army's march across Egypt. te_meaf46_suez says how far it has gone
+
+# Egypt, July 1956: the company's concession ran to 1968
+te_meaf46.43 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.43.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.43.d_garrison
+				trigger = { te_meaf46_british_in_egypt = yes }
+			}
+			desc = te_meaf46.43.d
+		}
+	}
+	flavor = te_meaf46.43.f
+
+	event_image = { texture = "gfx/event_pictures/trade_commerce_port.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		is_subject = no
+		is_revolutionary = no
+		te_meaf46_holds = { STATE = STATE_SINAI }
+		exists = c:GBR
+		NOT = { has_war_with = c:GBR }
+	}
+
+	option = {
+		name = te_meaf46.43.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_canal_taken
+			te_meaf46_take_canal = yes
+		}
+		add_modifier = { name = te_meaf46_canal_tolls months = 120 }
+		add_treasury = { value = gdp multiply = -0.02 }
+		te_meaf46_relations = { TAG = GBR VALUE = -50 }
+		te_meaf46_relations = { TAG = FRA VALUE = -50 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		te_meaf46_relations = { TAG = RUS VALUE = 20 }
+		te_ls_notice = { TAG = GBR NOTE = canal_taken }
+		te_ls_notice = { TAG = FRA NOTE = canal_taken }
+		ai_chance = {
+			base = 18
+			modifier = {
+				trigger = { te_meaf46_officers_govern = no }
+				add = -8
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.43.b
+		custom_tooltip = {
+			text = te_meaf46_tt_canal_stays
+			set_global_variable = { name = te_meaf46_suez value = 3 }
+			set_global_variable = { name = te_meaf46_suez_result value = 2 }
+		}
+		add_modifier = { name = te_meaf46_half_the_tolls months = 120 }
+		add_treasury = { value = gdp multiply = 0.01 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = GBR VALUE = -5 }
+		te_meaf46_relations = { TAG = FRA VALUE = -5 }
+		te_ls_notice = { TAG = GBR NOTE = canal_tolls }
+		te_ls_notice = { TAG = FRA NOTE = canal_tolls }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_meaf46.43.c
+		custom_tooltip = {
+			text = te_meaf46_tt_canal_board
+			set_global_variable = { name = te_meaf46_suez value = 3 }
+			set_global_variable = { name = te_meaf46_suez_result value = 2 }
+		}
+		add_modifier = { name = te_meaf46_canal_under_a_board months = 120 }
+		add_radicals = { value = medium_radicals }
+		te_meaf46_relations = { TAG = GBR VALUE = 20 }
+		te_meaf46_relations = { TAG = FRA VALUE = 20 }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		te_meaf46_relations = { TAG = RUS VALUE = -10 }
+		te_ls_notice = { TAG = GBR NOTE = canal_board }
+		te_ls_notice = { TAG = FRA NOTE = canal_board }
+		ai_chance = { base = 1 }
+	}
+}
+
+# France, October 1956
+te_meaf46.44 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.44.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.44.d_alone
+				trigger = { NOT = { c:ISR ?= { is_subject = no } } }
+			}
+			triggered_desc = {
+				desc = te_meaf46.44.d_algeria
+				trigger = { te_meaf46_algeria_war = yes }
+			}
+			desc = te_meaf46.44.d
+		}
+	}
+	flavor = te_meaf46.44.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+		global_var:te_meaf46_suez ?= 1
+		exists = c:GBR
+		exists = c:EGY
+		NOT = { has_war_with = c:GBR }
+	}
+
+	option = {
+		name = te_meaf46.44.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_plan_for_london
+			te_meaf46_bring_plan = yes
+		}
+		add_treasury = { value = gdp multiply = -0.003 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = GBR VALUE = 15 }
+		te_meaf46_relations = { TAG = ISR VALUE = 20 }
+		ai_chance = {
+			base = 16
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = -6
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.44.b
+		te_meaf46_relations = { TAG = EGY VALUE = 20 }
+		te_meaf46_relations = { TAG = GBR VALUE = -10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_amer46_majority_falls = { BY = 5 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Israel, a week later
+te_meaf46.45 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.45.t
+	desc = te_meaf46.45.d
+	flavor = te_meaf46.45.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:ISR ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_global_variable = te_meaf46_suez_france
+		global_var:te_meaf46_suez ?= 1
+		exists = c:EGY
+		NOT = { has_war_with = c:EGY }
+	}
+
+	option = {
+		name = te_meaf46.45.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_israel_crosses
+			set_global_variable = { name = te_meaf46_suez_israel value = 1 }
+		}
+		add_treasury = { value = gdp multiply = -0.005 }
+		te_meaf46_relations = { TAG = FRA VALUE = 25 }
+		te_meaf46_relations = { TAG = GBR VALUE = 10 }
+		ai_chance = {
+			base = 16
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = -10
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.45.b
+		add_modifier = { name = te_meaf46_french_planes months = 48 }
+		add_treasury = { value = gdp multiply = -0.01 }
+		te_meaf46_relations = { TAG = FRA VALUE = -10 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain, October 1956
+te_meaf46.46 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.46.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.46.d_israel
+				trigger = { has_global_variable = te_meaf46_suez_israel }
+			}
+			triggered_desc = {
+				desc = te_meaf46.46.d_france
+				trigger = { has_global_variable = te_meaf46_suez_france }
+			}
+			desc = te_meaf46.46.d
+		}
+	}
+	flavor = te_meaf46.46.f
+
+	event_image = { texture = "gfx/event_pictures/world_war_declaration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+		global_var:te_meaf46_suez ?= 1
+		c:EGY ?= { is_subject = no }
+		NOT = { has_war_with = c:EGY }
+	}
+
+	option = {
+		name = te_meaf46.46.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_land_at_port_said
+			te_meaf46_land_at_port_said = yes
+		}
+		change_infamy = 10
+		add_treasury = { value = gdp multiply = -0.005 }
+		te_ecw_raise_tension = { BY = 5 }
+		te_meaf46_relations = { TAG = EGY VALUE = -50 }
+		te_meaf46_relations = { TAG = USA VALUE = -30 }
+		te_meaf46_relations = { TAG = RUS VALUE = -20 }
+		te_meaf46_relations = { TAG = HND VALUE = -20 }
+		te_meaf46_relations = { TAG = CAN VALUE = -10 }
+		te_ls_notice = { TAG = FRA NOTE = suez_landing }
+		te_ls_notice = { TAG = ISR NOTE = suez_landing }
+		ai_chance = {
+			base = 18
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = -10
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.46.b
+		custom_tooltip = {
+			text = te_meaf46_tt_canal_accepted
+			te_meaf46_leave_canal_to_egypt = yes
+		}
+		te_ls_pay_for_suez = { POINTS = 5 }
+		add_modifier = { name = te_meaf46_users_association months = 24 }
+		te_meaf46_relations = { TAG = EGY VALUE = -15 }
+		te_meaf46_relations = { TAG = FRA VALUE = -15 }
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		te_ls_notice = { TAG = FRA NOTE = suez_no_landing }
+		te_ls_notice = { TAG = ISR NOTE = suez_no_landing }
+		te_ls_notice = { TAG = EGY NOTE = suez_no_landing }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_meaf46.46.c
+		custom_tooltip = {
+			text = te_meaf46_tt_canal_accepted
+			te_meaf46_leave_canal_to_egypt = yes
+		}
+		te_ls_pay_for_suez = { POINTS = 8 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = EGY VALUE = 40 }
+		te_meaf46_relations = { TAG = FRA VALUE = -25 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		te_ls_notice = { TAG = FRA NOTE = suez_no_landing }
+		te_ls_notice = { TAG = ISR NOTE = suez_no_landing }
+		te_ls_notice = { TAG = EGY NOTE = suez_no_landing }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The United States, days into the bombing
+te_meaf46.47 = {
+	# REVIEWED 2026-12-31 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.47.t
+	desc = te_meaf46.47.d
+	flavor = te_meaf46.47.f
+
+	event_image = { texture = "gfx/event_pictures/central_bank_policy.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		is_revolutionary = no
+		global_var:te_meaf46_suez ?= 2
+		exists = c:GBR
+		exists = c:EGY
+		NOT = { has_war_with = c:GBR }
+	}
+
+	option = {
+		name = te_meaf46.47.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_dollars_stop
+			set_global_variable = { name = te_meaf46_suez_us value = 1 }
+		}
+		add_modifier = { name = te_meaf46_kept_the_charter months = 36 }
+		c:GBR = {
+			te_ecw_drop_modifier = { NAME = te_meaf46_run_on_sterling }
+			add_modifier = { name = te_meaf46_run_on_sterling months = 12 }
+		}
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -5 }
+		}
+		te_meaf46_relations = { TAG = GBR VALUE = -30 }
+		te_meaf46_relations = { TAG = FRA VALUE = -30 }
+		te_meaf46_relations = { TAG = ISR VALUE = -15 }
+		te_meaf46_relations = { TAG = EGY VALUE = 25 }
+		te_ls_notice = { TAG = FRA NOTE = dollars_stop }
+		te_ls_notice = { TAG = EGY NOTE = dollars_stop }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_meaf46.47.b
+		custom_tooltip = {
+			text = te_meaf46_tt_nobody_stops_them
+			set_global_variable = { name = te_meaf46_suez_us value = 2 }
+		}
+		add_modifier = { name = te_meaf46_looked_away months = 36 }
+		te_meaf46_relations = { TAG = GBR VALUE = 15 }
+		te_meaf46_relations = { TAG = FRA VALUE = 15 }
+		te_meaf46_relations = { TAG = EGY VALUE = -25 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_meaf46.47.c
+		custom_tooltip = {
+			text = te_meaf46_tt_dollars_lent
+			set_global_variable = { name = te_meaf46_suez_us value = 3 }
+			c:GBR = { add_treasury = { value = gdp multiply = 0.01 } }
+		}
+		add_treasury = { value = gdp multiply = -0.003 }
+		change_infamy = 5
+		te_ecw_raise_tension = { BY = 10 }
+		add_modifier = { name = te_meaf46_looked_away months = 36 }
+		te_meaf46_relations = { TAG = GBR VALUE = 30 }
+		te_meaf46_relations = { TAG = FRA VALUE = 30 }
+		te_meaf46_relations = { TAG = EGY VALUE = -50 }
+		te_meaf46_relations = { TAG = RUS VALUE = -20 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The Soviet Union, the night of the landing
+te_meaf46.48 = {
+	# REVIEWED 2026-12-31 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.48.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.48.d
+				trigger = { te_ecw_has_bomb = yes }
+			}
+			desc = te_meaf46.48.d_no_bomb
+		}
+	}
+	flavor = te_meaf46.48.f
+
+	event_image = { texture = "gfx/event_pictures/nuclear_standoff_tension.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:RUS ?= this
+		is_revolutionary = no
+		global_var:te_meaf46_suez ?= 2
+		exists = c:GBR
+		exists = c:EGY
+		NOT = { has_war_with = c:GBR }
+	}
+
+	option = {
+		name = te_meaf46.48.a
+		trigger = { te_ecw_has_bomb = yes }
+		add_modifier = { name = te_meaf46_rocket_letters months = 60 }
+		te_ecw_raise_tension = { BY = 10 }
+		te_meaf46_relations = { TAG = EGY VALUE = 30 }
+		te_meaf46_relations = { TAG = GBR VALUE = -25 }
+		te_meaf46_relations = { TAG = FRA VALUE = -25 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		te_ls_notice = { TAG = GBR NOTE = rocket_letter }
+		te_ls_notice = { TAG = FRA NOTE = rocket_letter }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.48.b
+		default_option = yes
+		add_modifier = { name = te_meaf46_wheat_for_egypt months = 12 }
+		add_treasury = { value = gdp multiply = -0.001 }
+		te_meaf46_relations = { TAG = EGY VALUE = 20 }
+		te_meaf46_relations = { TAG = GBR VALUE = -10 }
+		te_meaf46_relations = { TAG = FRA VALUE = -10 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.48.c
+		te_ecw_lower_tension = { BY = 5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = EGY VALUE = -25 }
+		te_meaf46_relations = { TAG = GBR VALUE = 15 }
+		te_meaf46_relations = { TAG = FRA VALUE = 15 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Britain, the evening after the landing
+te_meaf46.49 = {
+	# REVIEWED 2026-12-31 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.49.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.49.d_dollars
+				trigger = { global_var:te_meaf46_suez_us ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_meaf46.49.d_silence
+				trigger = { global_var:te_meaf46_suez_us ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_meaf46.49.d_loan
+				trigger = { global_var:te_meaf46_suez_us ?= 3 }
+			}
+			desc = te_meaf46.49.d
+		}
+	}
+	flavor = te_meaf46.49.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		is_revolutionary = no
+		global_var:te_meaf46_suez ?= 2
+		exists = c:EGY
+	}
+
+	option = {
+		name = te_meaf46.49.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_leave_suez
+			te_meaf46_leave_suez = yes
+		}
+		te_ls_pay_for_suez = { POINTS = 20 }
+		add_modifier = { name = te_meaf46_prime_minister_gone months = 12 }
+		te_meaf46_partners_leave_suez = yes
+		change_infamy = -5
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		te_meaf46_relations = { TAG = EGY VALUE = 10 }
+		te_ls_tell = { TAG = EGY EVENT = te_ls_told.29 WHAT = won }
+		if = {
+			limit = { has_global_variable = te_meaf46_suez_france }
+			te_ls_notice = { TAG = FRA NOTE = suez_left_alone }
+		}
+		if = {
+			limit = { has_global_variable = te_meaf46_suez_israel }
+			te_ls_notice = { TAG = ISR NOTE = suez_straits }
+		}
+		ai_chance = { base = 17 }
+	}
+
+	option = {
+		name = te_meaf46.49.b
+		custom_tooltip = {
+			text = te_meaf46_tt_hold_suez
+			te_meaf46_hold_suez = yes
+		}
+		if = {
+			limit = { global_var:te_meaf46_suez_us ?= 1 }
+			te_ls_pay_for_suez = { POINTS = 10 }
+			add_treasury = { value = gdp multiply = -0.03 }
+		}
+		add_modifier = { name = te_meaf46_holds_the_canal months = 60 }
+		change_infamy = 15
+		te_meaf46_relations = { TAG = EGY VALUE = -50 }
+		te_meaf46_relations = { TAG = USA VALUE = -30 }
+		te_meaf46_relations = { TAG = RUS VALUE = -20 }
+		te_meaf46_relations = { TAG = HND VALUE = -30 }
+		te_meaf46_relations = { TAG = CAN VALUE = -20 }
+		te_ls_tell = { TAG = EGY EVENT = te_ls_told.29 WHAT = lost }
+		te_ls_notice = { TAG = FRA NOTE = suez_held }
+		te_ls_notice = { TAG = ISR NOTE = suez_held }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { OR = { global_var:te_meaf46_suez_us ?= 2 global_var:te_meaf46_suez_us ?= 3 } }
+				add = 12
+			}
+		}
+	}
+}
+
+# Egypt, the morning of the landing
+te_meaf46.150 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.150.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.150.d_israel
+				trigger = { has_global_variable = te_meaf46_suez_israel }
+			}
+			desc = te_meaf46.150.d
+		}
+	}
+	flavor = te_meaf46.150.f
+
+	event_image = { texture = "gfx/event_pictures/strategic_bombing_ruins.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		is_revolutionary = no
+		global_var:te_meaf46_suez ?= 2
+		te_meaf46_holds = { STATE = STATE_SINAI }
+	}
+
+	option = {
+		name = te_meaf46.150.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_ships_sunk
+			te_meaf46_close_canal = yes
+		}
+		s:STATE_SINAI.region_state:EGY = { add_devastation = 20 }
+		add_modifier = { name = te_meaf46_port_said_fights months = 60 }
+		add_loyalists = { value = large_radicals }
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_meaf46.150.b
+		s:STATE_SINAI.region_state:EGY = { add_devastation = 8 }
+		add_modifier = { name = te_meaf46_army_saved months = 36 }
+		add_radicals = { value = medium_radicals }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		te_meaf46_relations = { TAG = GBR VALUE = 10 }
+		ai_chance = { base = 3 }
+	}
+}

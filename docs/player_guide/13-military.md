@@ -66,6 +66,39 @@ offense, defense and recovery. The penalty grows with the shortfall, up to −37
 offense and defense with no infantry at all, and is updated every month. The army
 panel shows both shares above the list of battalions, in red when one is too low.
 
+## Modern wars
+
+Five base-game technologies double the draft by War Propaganda. Modern weapons take most of that away, because they need
+fewer, longer trained soldiers, and they change how a front moves.
+
+| Technology (era) | Conscription rate | Other effects |
+|---|---|---|
+| Precision Guided Munitions (8) | −40% | Won battles take 25% more ground |
+| Network Centric Warfare (9) | −50% | Won battles take 25% more ground |
+| Unmanned Aerial Vehicles (9) | −50% | +50% army defense |
+| Autonomous Weapons (11) | −20% | +20% army offense |
+| Swarm Technology (11) | none | +20% army offense |
+
+The percentages add up with the base game's, so with the first three you draft
+about 30% of what you could before them.
+
+Drones favor whoever holds the ground, but only a country that has them. An
+attacker with the same technology needs about a fifth more soldiers to win.
+
+**Overwhelming force.** When your side's armies are more than five times as
+strong as all your enemies' together and you have Precision Guided Munitions,
+won battles take more ground, up to +300% at ten times their strength: enough
+to win a whole state in one battle. The same
+odds wear away what defending their own soil gives the other side.
+
+**General Mobilization** calls up the rest. It is a decision while you are at
+war, from Network Centric Warfare or Unmanned Aerial Vehicles, under
+Professional Army, National Militia, Mass Conscription or Revolutionary Guard.
+It adds an amendment to that law: +100% conscription rate, −10 legitimacy, −25%
+migration attraction, and a weekly loss of war support. More conscripts also
+means fewer workers. It ends with the war. You can end it sooner, but then you
+can't call another for a year.
+
 ## New combat units
 
 Every unit line runs past the base game's last tier, and the new units appear
@@ -264,7 +297,8 @@ level of the base. The purpose can instead calm turmoil and add war support
 the state's chance of stopping a nuclear strike. [Military base production
 method
 list](20-appendix-reference-lists.md#military-base-production-method-list)
-gives each method's unlock and its effect per fully staffed level. The AI
+gives each method's unlock and its effect per fully staffed level. It also
+strengthens your defense against [bombers](#strategic-air-war). The AI
 values bases far more at war or when committed to a diplomatic play.
 
 <!-- screenshot: a Military Base building panel at level 5 with Hardened Positions, Territorial Defense and Missile Defense Battery selected -->
@@ -318,6 +352,10 @@ The mod adds weekly lines to the war support breakdown.
 | Enemy communications disruption | An enemy in this war runs a communications-disruption operation against you | −0.25 |
 | Enemy nuclear arsenal | An enemy has nuclear weapons, you don't, and neither a nuclear-armed guarantor nor your overlord's nuclear umbrella covers you | −0.25 |
 | Shelters and civil defense | Enemy nuclear arsenal applies and you have Civil Defense, from a [nuclear taboo event](14-nuclear.md#nuclear-taboo-events) | +0.125 |
+| Defending our own soil | You know War Propaganda, an enemy who attacked you wants your incorporated land or your country, and less than half of it is occupied | +1.5, falling to 0 as half the country is lost, or as the enemies' armies grow from five to ten times as strong as your side's |
+| Most of the country is lost | You know War Propaganda and more than half your country is occupied | Up to −4 |
+| Invaded against overwhelming odds | You know War Propaganda, enemies hold some of your land, and their armies are more than five times as strong as your side's | Up to −10, at ten times as strong |
+| General Mobilization | You called one ([Modern wars](#modern-wars)) | −0.75, or −0.25 while you defend your own soil |
 | Our cities are bombed | An enemy's bombers damage your [cities](#strategic-air-war) | Up to −3 at first, easing to −1 over a year |
 | Resistance in the land we occupy | You occupy an enemy's land and its people [resist](#resistance-in-occupied-land) | Up to −0.5 |
 | Fighting on under occupation | An enemy occupies your land and your people resist | Up to +1 |
@@ -390,8 +428,9 @@ Before jets your bombers reach only the regions around your side's Air Bases.
 The larger your force beside the enemy's air defense, the more bombers get
 through, and the damage to a state can't pass that share.
 
-Interceptors, Military Bases and Radar stop bombers, and a Missile Defense
-System halves the damage in its state. Damage takes about eight months of full
+Interceptors, Military Bases and Radar stop bombers. A Missile Defense Battery
+doubles what its base adds, Directed Energy Point Defense triples it, and either
+halves the damage in its state. Damage takes about eight months of full
 raids to build up, and a state at war repairs 4% of it a month.
 
 A raid on a state with a Nuclear Plant may break a reactor open, which poisons

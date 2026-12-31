@@ -106,7 +106,10 @@ program builds (below).
 
 Program funding is a stepper in The Program. Each step costs 100 weekly
 innovation, taken out of your research, and you can add a step only while your
-innovation is above 100. A warhead needs 100 progress, and a program finishes
+innovation is above 100. Each step also takes 16 steel, 20 engines, 20 tools and 40
+electricity a week, about £4,000 at base prices, which the Seat of Government in
+your capital buys. A shortage slows the program: each good costs nothing until it
+is half again above its base price, and 15% of the progress at twice base. A warhead needs 100 progress, and a program finishes
 at most three warheads in a week.
 
 | Stage | Progress per funding step | Example |
@@ -216,9 +219,12 @@ Nuclear Deterrent Upkeep is a weekly expense set by what you keep, not by the
 size of your economy. Each part needs staff and goods. Each of the staff is
 paid one and a half times your GDP per head a year, so they cost more in a rich
 country. The goods are steel, oil, explosives and electronic components at your
-market's prices; you pay for them, but nothing is taken from the market. The Upkeep row in Nuclear Posture shows the weekly total, its hover
-splits it into staff and goods, and each readiness choice and investment row
-shows its own weekly cost.
+market's prices. The Seat of Government in your capital buys them, so a large
+arsenal raises their price for everyone else in the market. The amounts follow
+your real arsenal, so a rival who opens the building can work out roughly how
+many warheads you keep. The Upkeep row in Nuclear Posture shows the weekly
+total, its hover splits it into staff and goods, and each readiness choice and
+investment row shows its own weekly cost.
 
 | Item | Staff | Goods a week, at base price |
 |---|---|---|
@@ -921,10 +927,23 @@ kills 1% of the state's people and leaves Nuclear Fallout for a year
 country that owns one of those states and is neither you nor your target loses
 15 relations with you.
 
-The smoke and dust also cool the whole world for a year or two, about a degree
-for every twenty cities at the peak, which costs every country through [Climate
-Dislocation](15-climate.md#the-climate-warming-modifier) while the Global
-Warming setting is on. A tactical strike spreads no fallout.
+The smoke and dust also cool the whole world while the Global Warming setting is
+on, by 0.08 °C for each warhead on a city and 0.03 °C for each on Forces, up to
+7 °C. About a sixth of it settles each year. The cold costs every country, at war
+or not, through [Climate
+Dislocation](15-climate.md#the-climate-warming-modifier), and the farms suffer
+most:
+
+| Warheads landed on cities | Cooling at the peak | Farm throughput |
+|---|---|---|
+| 2 | 0.2 °C | −3 points |
+| 10 | 0.8 °C | −15 points |
+| 50 | 4 °C | −76 points; still −44 after three years |
+| 90 or more | 7 °C | −133 points; still −54 after five years |
+
+Your farms' own bonuses offset part of that, so with +50% throughput, fifty
+warheads halve the harvest. Expect hunger everywhere after a large exchange. A
+tactical strike spreads no fallout and lifts no smoke.
 
 A tactical strike that lands kills half the soldiers and officers in the state
 and a few civilians, and stops unit training there for a while. As a first use
@@ -1634,6 +1653,11 @@ its restraint.
 
 ### How the AI builds its arsenal
 
+How fast the AI works on its first bomb follows how much it needs one. While
+nobody has the bomb, it funds every step its innovation allows. Once someone
+does, it funds one step if a friend is armed or nobody armed threatens it, two
+if only an unfriendly power is, and three at war or in a nuclear crisis with one.
+
 The AI funds its program toward a target stockpile that grows with rank,
 innovation, war and a rival that seems to hold more, and shrinks as the taboo
 rises: about a third larger at 0 than at 40, and half the size at 100.
@@ -1754,7 +1778,7 @@ Over anything else (a claim, weapons or guarantees next door, covert operations,
 a bomb or an Orbital Battlestation being built, any other play or war) it
 threatens very rarely. It waits until all of this holds:
 
-- The taboo is below 30.
+- The taboo is below 30; over a bomb being built, it is 50 or more instead.
 - The target has no nuclear weapons, and no protector, ally, bloc partner,
   subject or friendly country that has them.
 - The target is of no higher rank, and likely to give way.
@@ -1765,7 +1789,8 @@ threatens very rarely. It waits until all of this holds:
 Even then, it has a one-in-twenty chance every six months of being willing to
 for the next six.
 
-From a taboo of 30, then, an AI threatens only in defense.
+From a taboo of 30, then, an AI threatens only in defense, and from 50 also over a
+rival's program.
 
 At each posture review the AI also weighs its arsenal. While its arsenal
 burdens it and it holds more than half again the stockpile it wants, it sets a
@@ -1792,7 +1817,8 @@ withdraws a nuclear umbrella, and demands disarmament or a program freeze from
 rivals and hostile countries. It makes either demand, in a treaty or as a war
 goal in a diplomatic play, only of a country with something to stop: a program,
 the rank of a major power or higher, or, for disarmament, an arsenal the world
-knows of. It presses hardest against a known arsenal or a program being funded.
+knows of. Below a taboo of 50 it demands nothing of a country without a known
+arsenal. It presses hardest against a known arsenal or a program being funded.
 
 The AI accepts a Nuclear Disarmament demand more readily when the taboo is
 above 50 or its own arsenal burdens it.

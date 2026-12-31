@@ -443,6 +443,61 @@ nuclear_weapon_program_goal_value = 100
 # dropped to one warhead's worth, and the week logs TE_NUCLEAR type=build_cap.
 nuclear_weapon_program_max_per_week = 3
 
+# The goods a funding step takes a week, in sets (2026-12-31). A set is 4 steel, 5
+# engines, 5 tools and 10 electricity, 1,000 at base price. The Seat of
+# Government buys them in the market (te_seat_program_refresh). Fitted to
+# Britain's program of 1946 to 1953, about 0.05% of its GDP a year (415 million in
+# the 1946 start once it settles).
+nuclear_program_goods_per_step = 4
+
+nuclear_program_step_steel = { value = nuclear_program_goods_per_step multiply = 4 }
+nuclear_program_step_engines = { value = nuclear_program_goods_per_step multiply = 5 }
+nuclear_program_step_tools = { value = nuclear_program_goods_per_step multiply = 5 }
+nuclear_program_step_electricity = { value = nuclear_program_goods_per_step multiply = 10 }
+
+nuclear_program_goods_sets = {
+	value = 0
+	if = {
+		limit = {
+			nuclear_program_has_programme = yes
+			has_variable = nuclear_weapons_program_funding
+		}
+		add = var:nuclear_weapons_program_funding
+		multiply = nuclear_program_goods_per_step
+	}
+	min = 0
+}
+
+# What a shortage of those goods leaves of the program's progress, 1 to 0.4.
+# Each good costs it nothing up to half above its base price and 15% at twice
+# base, the price of a good that is all but missing, in even steps between.
+# Electricity is local: the capital's own price counts.
+nuclear_program_shortage_per_good = 0.3
+nuclear_program_shortage_from = 0.5
+nuclear_program_steel_short = { value = 0 market ?= { mg:steel ?= { add = market_goods_pricier } } subtract = nuclear_program_shortage_from min = 0 max = 0.5 }
+nuclear_program_engines_short = { value = 0 market ?= { mg:engines ?= { add = market_goods_pricier } } subtract = nuclear_program_shortage_from min = 0 max = 0.5 }
+nuclear_program_tools_short = { value = 0 market ?= { mg:tools ?= { add = market_goods_pricier } } subtract = nuclear_program_shortage_from min = 0 max = 0.5 }
+nuclear_program_electricity_short = { value = 0 capital ?= { sg:electricity ?= { add = state_goods_pricier } } subtract = nuclear_program_shortage_from min = 0 max = 0.5 }
+
+nuclear_program_goods_factor = {
+	value = nuclear_program_steel_short
+	add = nuclear_program_engines_short
+	add = nuclear_program_tools_short
+	add = nuclear_program_electricity_short
+	multiply = nuclear_program_shortage_per_good
+	multiply = -1
+	add = 1
+	min = 0.4
+	max = 1
+}
+
+# The same as the percent lost, for the rate row's hover.
+nuclear_program_display_shortage_pct = {
+	value = 1
+	subtract = nuclear_program_goods_factor
+	multiply = 100
+}
+
 nuclear_weapons_program_current_cost = {
 	value = var:nuclear_weapons_program_funding
 	multiply = nuclear_weapon_program_funding_step
@@ -576,6 +631,31 @@ nuclear_ai_stockpile_cap = {
 	multiply = 2
 }
 
+# The most funding steps an AI puts in before its first bomb (2026-12-31), by
+# how much it needs one: every step its innovation allows while nobody has the
+# bomb; one while a friend has it, or no one it has to fear; two with only an
+# unfriendly power armed, and three in a war or a crisis with one. A step is 1
+# progress a month of the 100. After the first bomb nuclear_ai_desired_stockpile
+# decides alone. Country scope; read by the two funding buttons.
+nuclear_ai_first_bomb_funding = {
+	value = 1000
+	if = {
+		limit = { nuclear_program_another_has_bomb = yes }
+		value = 1
+		if = {
+			limit = {
+				nuclear_program_friend_has_bomb = no
+				nd_has_plausible_attacker = yes
+			}
+			value = 2
+			if = {
+				limit = { nuclear_program_faces_armed_enemy = yes }
+				value = 3
+			}
+		}
+	}
+}
+
 # How keen the AI is to demand a Nuclear Program Freeze from
 # scope:source_country, the country that would be frozen: the article's
 # proposal_weight (asking for it in a treaty) and wargoal_score_multiplier
@@ -584,10 +664,15 @@ nuclear_ai_stockpile_cap = {
 # there. 0 when the freeze would stop nothing (nuclear_program_freeze_matters),
 # half for a major power that could start a programme, and half again for one
 # funded right now (nuclear_program_is_proliferating, the test the nuclear
-# crisis's freeze dispute uses). Players are not bound.
+# crisis's freeze dispute uses). 0 below a nuclear taboo of 50
+# (nd_ai_upholds_nonproliferation). Players are not bound.
 nuclear_program_pause_ai_demand_weight = {
 	value = 0
 	if = {
+		limit = { nd_ai_upholds_nonproliferation = no }
+		value = 0
+	}
+	else_if = {
 		limit = { scope:source_country = { nuclear_program_has_programme = yes } }
 		value = 1
 		if = {
@@ -603,12 +688,16 @@ nuclear_program_pause_ai_demand_weight = {
 
 # The same for a Nuclear Disarmament of scope:source_country. Taking a known
 # arsenal away is worth the most, then ending a programme, then pre-empting a
-# major power's.
+# major power's. nd_ai_upholds_nonproliferation holds the last two back, as above.
 nuclear_disarmament_ai_demand_weight = {
 	value = 0
 	if = {
 		limit = { scope:source_country = { nd_believed_armed = yes } }
 		value = 1.5
+	}
+	else_if = {
+		limit = { nd_ai_upholds_nonproliferation = no }
+		value = 0
 	}
 	else_if = {
 		limit = { scope:source_country = { nuclear_program_has_programme = yes } }
@@ -699,6 +788,7 @@ nuclear_program_display_monthly_progress = {
 			value = 1
 			add = modifier:country_nuclear_program_progress_mult
 		}
+		multiply = nuclear_program_goods_factor
 		multiply = nuclear_program_pulse_month_factor
 	}
 }
@@ -982,6 +1072,7 @@ nd_display_proj_monthly_1 = {
 			value = 1
 			add = modifier:country_nuclear_program_progress_mult
 		}
+		multiply = nuclear_program_goods_factor
 		multiply = nuclear_program_pulse_month_factor
 	}
 	min = 0
@@ -997,6 +1088,7 @@ nd_display_proj_monthly_project = {
 			value = 1
 			add = modifier:country_nuclear_program_progress_mult
 		}
+		multiply = nuclear_program_goods_factor
 		multiply = nuclear_program_pulse_month_factor
 	}
 	min = 0
@@ -1351,7 +1443,7 @@ temperature_anomaly_display = {
 # The same, without the floor: what Climate Dislocation reads
 # (climate_dislocation_values.txt). Injection alone never masks more than the
 # warming there is, so the two differ only once a nuclear war's dust pushes the
-# mask past it (gw_reflector_max): the world is then colder than 1836, which no
+# mask past it (gw_nuclear_dust_max): the world is then colder than 1836, which no
 # harm of warming should read as warming, but farms built for a warmer world do.
 gw_felt_temperature_signed = {
 	value = gw_unmasked_temperature

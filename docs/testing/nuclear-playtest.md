@@ -14,7 +14,7 @@ What `docs/superpowers/specs/2026-10-28-nuclear-crisis-rework-design.md` phase 1
 
 ## The crisis rework, phase 4b: four new disputes (2026-10-28)
 
-60. **The AI's new threats.** Over an observer run, count crises by dispute (`type=crisis_tick` logs `dispute=`). Since 2026-12-31 a threat that isn't in defence needs everything in its favour (`nd_ai_coercion_favored`), so expect at most a handful in a century of deployment, claims, covert, proliferation, orbital and coercive war or play crises together, all at a taboo below 30 against an unarmed target with no armed friend. None at all is fine; more than that points to `nd_ai_coercion_window_percent`. Also check that an AI guarantor whose guarantee shares a treaty with an alliance never concedes a deployment crisis.
+60. **The AI's new threats.** Over an observer run, count crises by dispute (`type=crisis_tick` logs `dispute=`). Since 2026-12-31 a threat that isn't in defence needs everything in its favour (`nd_ai_coercion_favored`), so expect at most a handful in a century of deployment, claims, covert, proliferation, orbital and coercive war or play crises together, all at a taboo below 30 (proliferation: at 50 or more) against an unarmed target with no armed friend. None at all is fine; more than that points to `nd_ai_coercion_window_percent`. Also check that an AI guarantor whose guarantee shares a treaty with an alliance never concedes a deployment crisis.
 
 ## The crisis rework, phase 4c: trades (2026-10-29)
 
@@ -72,6 +72,11 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 ## How often the AI strikes first (2026-12-31)
 
 145. **A decision is a strike.** Over a long observer run, each `action=first_use_decided` is followed within about two months by `action=first_use_ordered` or a strike by the same country, unless the war ended or its laws forbid it. Decisions should be a handful in a century; count them and the wars behind `action=strike_eligible`, which now marks a war in which the AI may consider a strike, to replace the guesses in `nuclear_first_use_odds.py`. Fails without a trace in play: too many or none.
+147. **A program's goods and what their scarcity costs.** In a save of a country without warheads and with funding steps, its Seat of Government buys 16 steel, 20 engines, 20 tools and 40 electricity a step, times its staffing. A country without a program buys none, and one that stops buys none a month later. With warheads too, the steel is both purchases together. Note how far the electricity price in a 1946 capital slows a program (the rate row's hover): 15% everywhere would mean the capital has no power market the script can read, or never enough power.
+
+## Nuclear winter and hunger (2026-12-31)
+
+148. **Lost harvests become hunger, everywhere.** After about fifty city strikes in a month, a country that took no part shows farm throughput about 76 points down on Climate Dislocation, its grain price climbs over the next months, and its standard of living and deaths follow; three years on, the farm loss is about 44 points. Read also what the engine does with a farm whose throughput bonuses sum below −100% (ninety strikes): output should stop at zero, not go negative, and the economy should recover as the sky clears.
 
 ## The stand-down's two steps (#761, 2026-12-22)
 

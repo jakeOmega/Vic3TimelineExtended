@@ -4632,6 +4632,12 @@ state_te_aw_base_add = {
 	decimals = 1
 	script_only = yes
 }
+state_te_aw_ground_add = {
+	color = good
+	percent = no
+	decimals = 1
+	script_only = yes
+}
 
 # Shown on the crews' methods; the wings get it from te_aw_rearm.
 state_te_aw_aircraft_add = {
@@ -4646,4 +4652,48 @@ country_te_aw_effectiveness_mult = {
 	percent = yes
 	decimals = 0
 	script_only = yes
+}
+
+# The Seat of Government's nuclear goods (te_seat_nuclear_purchase, 2026-12-31)
+goods_input_steel_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# The Seat of Government's nuclear goods (te_seat_nuclear_purchase, 2026-12-31)
+goods_input_explosives_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# A nuclear program's goods at the Seat of Government (te_seat_program_purchase, 2026-12-31)
+goods_input_engines_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# A nuclear program's goods at the Seat of Government (te_seat_program_purchase, 2026-12-31)
+goods_input_tools_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
 }

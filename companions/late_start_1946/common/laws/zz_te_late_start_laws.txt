@@ -66,3 +66,26 @@ INJECT:law_feudal_contracts = {
 		NOT = { te_ecw_is_communist = yes }
 	}
 }
+
+# Communal Child-Rearing takes a fifth off births. The Soviet AI began it in January 1946 in the games of December 31, 2026,
+# and had it in November 1950 in the one to 1966, but Stalin's family decree of July 1944 paid mothers of many children (from
+# general knowledge). His successors' AI may take it.
+INJECT:law_communal_child_rearing = {
+	ai_will_do = {
+		NOT = { te_late_start_stalin_rules = yes }
+	}
+}
+
+# North Korea and East Germany get a planned economy from Moscow (te_ecw_zone_gets_a_plan). Without one they want to be free of
+# it, so their AI leaves the law alone for as long as they are its subjects. Agrarianism has a veto of vanilla's own
+# (docs/cold_war_method.md, "Plans for the Soviet zones")
+INJECT:law_interventionism = {
+	ai_will_do = {
+		NOT = { te_ecw_zone_keeps_its_plan = yes }
+	}
+}
+INJECT:law_laissez_faire = {
+	ai_will_do = {
+		NOT = { te_ecw_zone_keeps_its_plan = yes }
+	}
+}

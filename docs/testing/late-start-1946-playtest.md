@@ -361,6 +361,11 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_currency_areas` | Australia, Egypt and British India follow the pound, Canada and Mexico the dollar, Morocco the franc | If only India is tied, the history treaties failed: set `te_mon_debug_anchor` and `te_mon_debug_anchor_on = 1` on each country instead |
 | `late_start_india_asked` | India is still Britain's when Britain is asked about the partition, June 1947 | A player or a war may have freed it. If neither did, look for `decol_ai_review freed` in `debug.log` and check `te_awaits_scripted_settlement`. `TE_LATE_START India partitioned` follows if Britain agrees |
 | `late_start_independence_EOT`, `_PHI`, `_BUR`, `_CEY` | Each country is still its overlord's when its question comes up: March 1946, July 1946, January 1947, February 1948 | As for India. `TE_LATE_START <TAG> independent` follows when it is freed |
+| `late_start_canada_asked` | In November 1949 Canada is still Britain's | A player or a war may have freed it |
+| `late_start_canada_sells` | Two months after Britain frees it (about February 1950), Canada sells the United States more oil by treaty than it has left over; the line gives both | The `TE_LATE_START CAN sells America` lines give each order. None: `create_treaty` was refused, or the markets don't touch. Orders but no oil moved: the treaty is over the market's cap and frozen, so lower the 0.9 in `te_ls_canada_sell` |
+| `late_start_canada_pact` | At the same time, Canada and Britain have a defensive pact. Silent if Canada asked for none | `create_treaty` in `te_ls_canada_treaty` was refused, or something ended the pact: look for `DIPLOMATIC_PACT` in `debug.log` |
+| `late_start_canada_trade_centers` | Two months after independence at least 12 of the 24 levels of Trade Centers have staff; the line gives the number | None: `create_building` was refused in all three states. A few: they hire too slowly, so make them when Canada asks (`te_ls_canada_ask_london`), ten days or more earlier, or raise their pay |
+| `late_start_canada_output` | A year after independence, Canada's GDP is at least 0.9 of what it was the day before; the line gives both | With `late_start_canada_sells` OK, see what else lost its buyers and add it to `te_ls_canada_sell_south`. FALLBACK: a Canada independent in name only, a subject type of its own that may be a major power and stays in Britain's market |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
 | `late_start_nato_deters` | A month after NATO, with the AI playing both, America and the Soviet Union have the truce that keeps the AI from attacking across the line until 1955 | `create_bidirectional_truce` inside `every_country`, or the Soviet capital isn't in `geographic_region_europe` |
 | `late_start_punjab` | Two months after the partition India's part of STATE_PUNJAB is incorporated and has 500,000 people or more, Lahore is Pakistan's, and 800,000 or more crossed (1.03 million meant) | `crossed` near 0: `move_partial_pop` in `te_late_start_cross_the_punjab` was refused or Pakistan's Punjab has few Hindus and Sikhs. `india` low with `crossed` high: Amritsar emptied for want of work |
@@ -381,6 +386,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_vietnam_war` | Vietnam's play against France becomes a war within three months of France's ultimatum. No line if the talks don't fail, a third to a half of games | See whether the play exists at all; if one side backed down, `Vietnam closed end=3` or `end=4` says so and `te_late_start.32` did nothing. The fallback is a truce and `end=7` |
 | `late_start_vietnam_state` | The month after France sets up the State of Vietnam it is France's subject and in the war (`event te_vietnam.12` as France, first option, at war) | French Indochina didn't change its tag or lost its subject pact. Make the option skip `change_tag` and only rename the country |
 | `late_start_vietnam_peace` | The war ends within nine months of an armistice, with `months=` the wait | Neither `end_play` nor, from the month after, removed goals and exhausted war support ended the war. The map changes anyway after nine months; end the war with a capitulation instead |
+| `late_start_soviet_zone_NKO`, `late_start_soviet_zone_GSV` | In March 1948, and a year and a half after East Germany is founded (January 1951 at the earliest), the country, if still a Soviet subject, has a planned economy and a liberty desire below 75 | `planned=0`: `te_ecw.95` or `te_ls_germany.6` didn't pass the law, or something took it back (Societal Tremors did in the first game). `planned=1`: another term is at work, support for its independence from abroad first; then calm it with a modifier. Look at its GDP too, since the law ends private investment |
 | `late_start_koreas` | In 1949 South Korea is nobody's subject | `te_ecw.47` didn't reach South Korea, or `make_independent` failed |
 | `late_start_korea_war` | The north's play became a war | BROKEN: the engine refused `dp_te_ecw_korean_war`. See `te_ecw_korea_open_play`, and China's `late_start_china_war`, which works the same way |
 | `late_start_korea_peace` | The day after an armistice or a victory the two are at peace | `end_play` didn't stop the war: use Vietnam's way, dropping both goals and the war support |
@@ -412,6 +418,10 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Odd laws in Communist states** (from December 31, unplayed). No `TE_LATE_START State Eugenics or Traditional Vassalage in Communist`
   line should come in an AI game, unless the country held the law before it turned Communist. One for the Soviet Union means that an
   `INJECT` of `ai_will_do` doesn't reach a law of the main mod's.
+- **The Soviet farmers** (from December 31, unplayed). `TE_LATE_START Soviet farmers` comes monthly to 1956. `planning` should be 1 from the
+  first line, and `approval` should stay at 3 or more, which keeps the farm bonus; without the law it was -4 in April 1946 and -10 in April
+  1949. `enacting` names what the AI took up instead (`te_aip_law_enacting`), `made` should stay above `used`, and
+  no `Communal Child-Rearing in` line should come before Stalin's death.
 - **Ways to the sea** (from December 31, unplayed). Each January `TE_LATE_START ways to the sea` counts the ten transit treaties and
   Switzerland's ships, 11 in all, and 10 once the western zones are one country and the American one no longer needs Britain's ports, after a `tie gone` line for each that is missing. `FRA SWI` should stand past October 1959 and `ITA AUS` and
   `POL CZH` past December 1965, and Swiss GDP shouldn't drop. A war or a revolution may still end one: does the AI sign it again?
@@ -575,6 +585,8 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   In the nineteenth and twentieth the Nationalists, with three times the army, won in April 1949 and September 1947, after 11 and 14
   months. The Communists' Armed Villages and the Nationalists' overstretch are both much stronger from the twenty-first. Expect a war of two
   years or more that either side may win.
+- **Canada** (a game to January 1951). `TE_LATE_START CAN independent` should come in December 1949. Is it in NATO a month later (`late_start_nato
+  country=CAN`), if Britain is? Does its influence stay above zero with the contracts (15 back for each)? Do America's oil price and Britain's hold?
 - **NATO.** As the US, `event te_late_start.10`: the Pan-American Union goes, NATO stands two days later with two mandates
   to spend, and the AI doesn't leave it within a few years. As Britain, `event te_late_start.12` (NATO must exist): joining
   brings Canada in, and declining keeps the Commonwealth bloc.
@@ -612,3 +624,8 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   losing the game (`te_ls_told.txt`)? As the United States, `event te_late_start.6` in the console brings the question at once.
 - **A country joined to another one, told** (March 1946 to 1956). As Azerbaijan (AZB), with `event te_late_start.2` given to Iran and its first option: do you go on as Iran, with the
   event Iran's Army in Tabriz? The same helper moves the players of Trieste, Newfoundland, the Dutch East Indies, French Indochina and the losing side in China.
+- **Standing** (a game to 1961, and the census lines' `prestige=`). The Soviet Union should be ahead of Britain from about 1950. `the Soviet Union has the bomb`
+  should be dated 1949 or 1950: if it is later, look for a nuclear crisis over the program. `Britain has lost` lines name each colony with
+  the points so far: India once, about June 1947, and none for a colony that is still Britain's or for one that Britain never held.
+- **Suez** (July 1956 to November 1956, `TE_LATE_START Suez:` lines). Do Egypt, France, Israel and Britain decide in that order, and do Britain and France
+  carry `te_late_start_after_suez` a year later, at 19 and 9? As Britain, `event te_meaf46.46` needs `set_global_variable = { name = te_meaf46_suez value = 1 }` first.

@@ -91,6 +91,7 @@ class CheckTests(unittest.TestCase):
         guard = _block(hidden, "if")
         self.assertIn("NOT = { has_law = $LAW$ }", _block(guard, "limit"))
         self.assertIn("$LAW$ = { save_scope_as = $AS$ }", guard)
+        self.assertIn("set_variable = { name = $AS$_due days = 3 }", guard)
         # which event records the country at the call: in a civil war first, then whether an enactment was running
         civil_war = _block(guard, "if")
         self.assertIn("te_enact_law_in_civil_war = yes", _block(civil_war, "limit"))
@@ -114,6 +115,13 @@ class CheckTests(unittest.TestCase):
                 self.assertIn("hidden = yes", event)
                 self.assertNotRegex(event, r"(?<![\w.])trigger\s*=\s*\{")
                 self.assertEqual(_block(event, "immediate").split(), immediate.split())
+
+    def test_a_law_saved_for_another_country_is_left_alone(self):
+        """Saved scopes go along with an event sent to another country: East Germany's one law brought it the second law
+        of West Germany, whose founding had sent the event (1946 start, 2026-12-31)."""
+        for name in ("te_enact_law_check", "te_enact_law_repair"):
+            with self.subTest(effect=name):
+                self.assertIn("has_variable = $AS$_due", _block(_def(EFFECTS, name), "limit"))
 
     def test_the_check_falls_back_to_activate_law(self):
         repair = _def(EFFECTS, "te_enact_law_repair")

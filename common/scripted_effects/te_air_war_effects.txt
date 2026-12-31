@@ -465,10 +465,12 @@ te_aw_turn_roles = {
 # far a goods shortage cuts a building's output? The engine gives script only
 # whether there is one (building_has_goods_shortage). An Air Base with a shortage,
 # at least half staffed, grants its state state_te_aw_base_add at 1 a staffed
-# level: OK where the state reads under 95% of its staffed levels, so the cut
-# shows in the figure; BROKEN where it reads all of them. The second line is the
-# panel's own penalty, to compare. A shortage too mild to cut anything also reads
-# BROKEN, so judge by the lines with a penalty (docs/testing/air-war-playtest.md).
+# level, times its throughput: OK where the state reads under 95% of that, so the
+# cut shows in the figure. Where it reads all of it, script can't tell a shortage
+# too mild to cut anything from a cut it can't see, so that line gives no verdict:
+# the panel's own penalty, logged just before, does (docs/testing/
+# air-war-playtest.md). It read BROKEN on 2026-12-31 for a base with a penalty of 0
+# and 3% over its staffed levels, before it counted throughput.
 # Scope: country.
 te_aw_shortage_probe = {
 	if = {
@@ -501,6 +503,10 @@ te_aw_shortage_probe = {
 						value = {
 							value = prev.level
 							multiply = prev.occupancy
+							multiply = {
+								value = 1
+								add = prev.modifier:building_throughput_add
+							}
 						}
 					}
 				}
@@ -513,10 +519,10 @@ te_aw_shortage_probe = {
 						multiply = 0.95
 					}
 				}
-				debug_log = "TE_SELF_CHECK OK shortage_readable: [THIS.GetState.GetName] reads [THIS.GetState.MakeScope.Var('te_shortage_probe_read').GetValue|3] of [THIS.GetState.MakeScope.Var('te_shortage_probe_staffed').GetValue|3] staffed levels"
+				debug_log = "TE_SELF_CHECK OK shortage_readable: [THIS.GetState.GetName] reads [THIS.GetState.MakeScope.Var('te_shortage_probe_read').GetValue|3] of [THIS.GetState.MakeScope.Var('te_shortage_probe_staffed').GetValue|3] staffed levels at its throughput"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN shortage_readable: [THIS.GetState.GetName] reads [THIS.GetState.MakeScope.Var('te_shortage_probe_read').GetValue|3] of [THIS.GetState.MakeScope.Var('te_shortage_probe_staffed').GetValue|3] staffed levels"
+				debug_log = "TE_AW_SHORTAGE no cut read: [THIS.GetState.GetName] reads [THIS.GetState.MakeScope.Var('te_shortage_probe_read').GetValue|3] of [THIS.GetState.MakeScope.Var('te_shortage_probe_staffed').GetValue|3] staffed levels at its throughput"
 			}
 			remove_variable = te_shortage_probe_read
 			remove_variable = te_shortage_probe_staffed
@@ -694,6 +700,62 @@ te_aw_ai_close_bases = {
 	else_if = {
 		limit = { has_variable = te_aw_broke }
 		remove_variable = te_aw_broke
+	}
+}
+# At war with an enemy in reach, an AI country that knows Missile Defense Systems builds Military Bases, a level a month, and
+# puts batteries on all it has: the engine builds none, so raids met no ground defense. The level stands at once and its
+# construction comes out of the treasury, as Air Bases' do: half of those left to the government's queue never came (test game,
+# 2026-12-31). Scope: an AI country. A method stays on after the war, where it guards against missiles.
+te_aw_ai_order_batteries = {
+	if = {
+		limit = {
+			te_aw_ai_needs_wings = yes
+			has_technology_researched = missile_defense_systems
+			in_default = no
+		}
+		if = {
+			limit = {
+				te_aw_ai_batteries_wanted >= 1
+				te_aw_ai_can_afford_battery = yes
+				any_scope_state = { te_aw_battery_site = yes }
+			}
+			ordered_scope_state = {
+				limit = { te_aw_battery_site = yes }
+				order_by = te_aw_battery_site_rank
+				position = 0
+				check_range_bounds = no
+				# The owner's levels are set, not added.
+				set_variable = { name = te_mb_new_lv value = 1 }
+				if = {
+					limit = { exists = b:building_military_base }
+					change_variable = { name = te_mb_new_lv add = b:building_military_base.level }
+				}
+				extended_timeline_build_specified_building_level = {
+					SPEC_TYPE = building_military_base
+					SPEC_LEVEL = var:te_mb_new_lv
+					SPEC_OWNER = owner
+				}
+				remove_variable = te_mb_new_lv
+			}
+			add_treasury = {
+				value = te_aw_ai_battery_build
+				multiply = -1
+			}
+		}
+		every_scope_state = {
+			limit = {
+				exists = b:building_military_base
+				b:building_military_base.level >= 1
+			}
+			if = {
+				limit = { owner = { has_technology_researched = directed_energy_defenses } }
+				te_activate_production_method = { BUILDING = building_military_base PM = pm_directed_energy_point_defense }
+			}
+			else_if = {
+				limit = { nd_state_has_missile_defense = no }
+				te_activate_production_method = { BUILDING = building_military_base PM = pm_missile_defense_battery }
+			}
+		}
 	}
 }
 te_aw_ai_order_base = {

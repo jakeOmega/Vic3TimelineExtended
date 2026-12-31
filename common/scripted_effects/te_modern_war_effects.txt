@@ -1,0 +1,191 @@
+﻿# General Mobilization (docs/systems/mod_systems/war.md, "Modern Wars"). SCOPE, all: country.
+# Variables: te_mob_since  this country called one; taken off with it
+#            te_mob_spent  no new one for now: a year after ending one in the middle of a war. A start date whose armies already
+#                          count the called up sets it for as long as it likes
+#            te_mw_odds_against, te_mw_odds_for  timed: the enemies' army strength over our side's, and the reverse
+
+te_mob_call = {
+	custom_tooltip = {
+		text = te_mob_call_tt
+		active_law:lawgroup_army_model ?= {
+			add_amendment = {
+				type = amendment_general_mobilization
+				sponsor = ROOT.ig:ig_armed_forces
+				cooldown = 0
+			}
+		}
+	}
+	hidden_effect = {
+		set_variable = te_mob_since
+		save_scope_as = te_mob_who
+		every_enemy_in_war = {
+			limit = { is_ai = no }
+			post_notification = te_mob_enemy_notice
+		}
+	}
+}
+
+te_mob_lift = {
+	active_law:lawgroup_army_model ?= {
+		random_scope_amendment = {
+			limit = { amendment_type:amendment_general_mobilization ?= this.type }
+			remove_amendment = yes
+		}
+	}
+	remove_variable = te_mob_since
+}
+
+te_mob_end = {
+	custom_tooltip = {
+		text = te_mob_end_tt
+		te_mob_lift = yes
+		set_variable = { name = te_mob_spent value = 1 days = 365 }
+	}
+}
+
+# Monthly, a country that is at war or has called one up.
+te_mob_month = {
+	# TE_SELF_CHECK mob_amendment, once a game: a month after an AI country called one up, its army law still carries it
+	# (docs/testing/modern-wars-playtest.md).
+	if = {
+		limit = {
+			has_variable = te_mob_since
+			is_ai = yes
+			is_at_war = yes
+			NOT = { has_global_variable = te_mob_checked }
+		}
+		set_global_variable = te_mob_checked
+		if = {
+			limit = { te_mob_called = yes }
+			debug_log = "TE_SELF_CHECK OK mob_amendment country=[THIS.GetCountry.GetNameNoFormatting]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN mob_amendment country=[THIS.GetCountry.GetNameNoFormatting]: add_amendment left nothing on the army law, or the law changed within the month"
+		}
+	}
+	if = {
+		limit = {
+			is_at_war = no
+			te_mob_called = yes
+		}
+		te_mob_lift = yes
+		post_notification = te_mob_over_notice
+	}
+	# It went with its law, or was repealed in the law panel.
+	else_if = {
+		limit = {
+			has_variable = te_mob_since
+			te_mob_called = no
+		}
+		remove_variable = te_mob_since
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			is_at_war = yes
+		}
+		if = {
+			limit = { te_mob_ai_wants = yes }
+			te_mob_call = yes
+		}
+		else_if = {
+			limit = {
+				te_mob_called = yes
+				te_mob_ai_done = yes
+			}
+			te_mob_end = yes
+		}
+	}
+}
+
+# Monthly, a country at war that knows War Propaganda: the army strength of its side in its wars against its enemies'. Against
+# overwhelming odds home soil holds nobody up (te_mw_home_support), and with them on its side a country that has guided weapons
+# breaks through: at full odds a won battle takes a whole state (owner, 2026-12-31: an overwhelming attack is over
+# quickly; in the first test game the United States needed seven months for one Mexican state).
+te_mw_weigh_sides = {
+	save_scope_as = te_mw_me
+	set_local_variable = { name = te_mw_ours value = army_power_projection }
+	set_local_variable = { name = te_mw_theirs value = 0 }
+	every_scope_war = {
+		every_war_participant = {
+			limit = {
+				NOT = { this = scope:te_mw_me }
+			}
+			if = {
+				limit = { has_war_with = scope:te_mw_me }
+				change_local_variable = { name = te_mw_theirs add = army_power_projection }
+			}
+			else = {
+				change_local_variable = { name = te_mw_ours add = army_power_projection }
+			}
+		}
+	}
+	set_variable = {
+		name = te_mw_odds_against
+		value = {
+			value = local_var:te_mw_theirs
+			divide = {
+				value = local_var:te_mw_ours
+				min = 1
+			}
+			max = 100
+		}
+		days = 45
+	}
+	set_variable = {
+		name = te_mw_odds_for
+		value = {
+			value = local_var:te_mw_ours
+			divide = {
+				value = local_var:te_mw_theirs
+				min = 1
+			}
+			max = 100
+		}
+		days = 45
+	}
+	remove_modifier = te_mw_breakthrough_modifier
+	if = {
+		limit = {
+			has_technology_researched = precision_guided_munitions
+			te_mw_breakthrough_now > 0
+		}
+		add_modifier = {
+			name = te_mw_breakthrough_modifier
+			multiplier = te_mw_breakthrough_now
+			days = 45
+		}
+	}
+}
+
+# TE_SELF_CHECK mw_home_soil, once a game: a country whose states are all incorporated, attacked for one of them, counts as
+# defending its own soil.
+te_mw_check_home = {
+	save_temporary_scope_as = te_mw_self
+	if = {
+		limit = {
+			NOT = {
+				any_scope_state = { is_incorporated = no }
+			}
+			any_scope_war = {
+				is_target_of_wargoal_in_war = scope:te_mw_self
+				has_war_goal = conquer_state
+				diplomatic_play ?= {
+					is_diplomatic_play_type = dp_conquer_state
+					target ?= { this = scope:te_mw_self }
+					initiator ?= { has_war_with = scope:te_mw_self }
+				}
+			}
+		}
+		set_global_variable = te_mw_checked
+		if = {
+			limit = {
+				any_scope_war = { te_mw_defends_home = yes }
+			}
+			debug_log = "TE_SELF_CHECK OK mw_home_soil country=[THIS.GetCountry.GetNameNoFormatting]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN mw_home_soil country=[THIS.GetCountry.GetNameNoFormatting]: attacked for its own state, and te_mw_defends_home is false"
+		}
+	}
+}

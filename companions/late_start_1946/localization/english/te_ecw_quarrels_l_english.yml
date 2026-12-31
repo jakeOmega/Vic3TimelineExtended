@@ -382,3 +382,7 @@
  te_ecw_not_our_war_desc:0 "We left the fighting in Korea to others."
  te_ecw_fight_on:0 "No Line Across Korea"
  te_ecw_fight_on_desc:0 "We have told everyone that the war in Korea goes on until it is won."
+ te_ecw.95.t:0 "What the Japanese Left"
+ te_ecw.95.d:0 "Most of the big works in North Korea were built by Japanese companies, and their owners went home last year. Soviet officers have been running them with whoever knew the machines. A law read out today makes the state the owner of these mines, mills and power stations, and of the railroads and the banks too. From now on a plan will say how much each of them makes. Small shops and workshops stay with the people who have them."
+ te_ecw.95.f:0 "\"I am to count everything, so I am counting. Eleven lathes, of which nine turn. One crane. Four hundred and six tins of grease, and I have opened every one, because last time some of them were sand. The foreman follows me with the lamp. He worked here for the Japanese for fourteen years and was never let into the drawing office, so we went in there first, and he sat down in the chief engineer's chair and got up again. The drawings are all in Japanese. He can read them. He had never told anybody.\""
+ te_ecw.95.a:0 "The works are the state's."

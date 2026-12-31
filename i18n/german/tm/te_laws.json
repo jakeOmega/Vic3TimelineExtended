@@ -176,8 +176,8 @@
   "de": "Gemeinschaftliche Kindererziehung"
  },
  "law_communal_child_rearing_desc": {
-  "en": "The family is a relic of bourgeois individualism. To ensure absolute equality of opportunity and loyalty to the state above all, children will be raised collectively by the state in public crèches and dormitories. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
-  "de": "Die Familie ist ein Relikt bürgerlichen Individualismus. Um vollkommene Chancengleichheit und die Treue zum Staat über alles zu sichern, werden Kinder gemeinschaftlich vom Staat in öffentlichen Kinderkrippen und Internaten großgezogen. Ohne $building_state_youth_centers$, die Kinder gemeinschaftlich großziehen, haben arbeitende Eltern weniger Kinder."
+  "en": "Children are raised in common, in public crèches and dormitories, instead of by their parents. All are housed, fed and taught alike, whatever their parents earn, and mothers are free to work. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
+  "de": "Kinder wachsen gemeinschaftlich in öffentlichen Kinderkrippen und Internaten auf statt bei ihren Eltern. Alle werden gleich untergebracht, ernährt und unterrichtet, was auch immer ihre Eltern verdienen, und Mütter können arbeiten gehen. Ohne $building_state_youth_centers$, die Kinder gemeinschaftlich großziehen, haben arbeitende Eltern weniger Kinder."
  },
  "law_comprehensive_rights": {
   "en": "Anti-Discrimination Laws",
