@@ -31,6 +31,7 @@ an oligarchy.
 | Women | The World Bank's Women, Business and the Law score: 80, protected class; 45, women's suffrage; 10, women own property; lower, no women's rights |
 | LGBTQ people | Criminalized: active persecution. Marriage, adoption, full protection from discrimination and gender recognition: full equality. Marriage, or a ban on all discrimination: Anti-Discrimination Laws (`law_comprehensive_rights`). A ban on some, as EU employment law is: basic protections. Otherwise legal limbo. A country without the technology gets the nearest law it can have |
 | Inheritance | See below |
+| Citizenship | See below |
 | Navy | The Todd and Lindberg ranks: 1 to 3, Capital Fleet; 4, Diplomatic Fleet; the rest, Littoral Defense. Landlocked countries hold the last, which the game doesn't show them |
 | Courts | Constitutional Review in a democracy, but Statutory Courts in the United Kingdom, New Zealand and the Netherlands, where no court can strike down an act of parliament |
 | Internet | Net neutrality only where a rule is in force. The United States' was struck down on January 2, 2025 |
@@ -65,6 +66,21 @@ One question decides: may a parent leave a grown child who can work out of the w
 A federation or a plural system goes by the rule for most of its people: Louisiana and Scotland don't count.
 The least certain are Belarus, Armenia, Abkhazia and
 Central Asia (taken from Russia's code, whose model they share), Ethiopia and Eritrea, and the customary group outside Indonesia and Myanmar, for which no source was read.
+
+### Citizenship
+
+One question decides: is a child born to foreigners who live in the country a citizen from birth?
+
+| Law | Who gets it |
+|---|---|
+| Universal Citizenship | Yes. The 29 countries of the Americas that give it to nearly everyone born there, with Lesotho, Fiji and Tuvalu, and those that give it to the children of settled residents: the United Kingdom, Ireland, Germany, Portugal, Australia, New Zealand, South Africa, Namibia, Colombia, and São Tomé and Príncipe |
+| Assimilatory Citizenship | No, but a foreigner can become a citizen. The default |
+| Cultural and Confessional Citizenship | The Gulf monarchies, Brunei, Morocco and Eswatini; the theocracies |
+
+Source: Wikipedia's list of birthright citizenship by country. Universal Citizenship needs a Ministry of Refugee Affairs, so its holders have one.
+The least certain are the second group (Germany, Portugal and the others ask for years of residence first), Lesotho, Fiji and Tuvalu (listed without detail), and four left Assimilatory:
+Pakistan and Tanzania, whose law says yes and whose practice is no; Chad, where the choice comes at 18; and Cuba, whose closed borders bar the ministry.
+France is Assimilatory because a child of foreigners born there becomes French only at 13 or later, unless a parent was born there too.
 
 `ruling` names the interest group of the person who governs, from the leaders' table, and a partner. In the countries of
 `data/parties.csv` it names a group of each governing party ([parties_method.md](parties_method.md)).

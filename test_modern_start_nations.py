@@ -276,6 +276,11 @@ class ModernStartNations(unittest.TestCase):
         self.assertEqual({"USA", "GBR", "FRA", "CHI", "BHT", "ITA", "JAP", "RUS"},
                          {tag for tag, laws in held.items() if "law_professional_navy" in laws})     # shown as Capital Fleet
         self.assertEqual({"GBR", "NZL", "NET"}, {tag for tag, laws in held.items() if "law_statutory_courts" in laws})
+        for tag, laws in held.items():      # Universal Citizenship is the right of soil, and needs the ministry
+            if "law_multicultural" in laws:
+                self.assertIn("law_ministry_of_refugee_affairs", laws, tag)
+        self.assertLessEqual({"USA", "CAN", "MEX", "BRZ", "ARG"}, {tag for tag, laws in held.items() if "law_multicultural" in laws})
+        self.assertIn("law_cultural_exclusion", held["ITA"])
 
     def test_the_law_weight_keeps_the_main_mods_part(self):
         def body(path):
