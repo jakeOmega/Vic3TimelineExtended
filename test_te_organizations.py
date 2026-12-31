@@ -1419,7 +1419,9 @@ class DuesTest(unittest.TestCase):
         """What it thinks of the rule in force and of the one a motion would set differ only in which they read."""
         for name, rule in (("te_io_chair_view", "te_io_u_8"), ("te_io_veto_view", "te_io_u_2")):
             self.assertEqual(block(VALUES, name).replace(f"var:{rule}", "var:te_io_mv"), block(VALUES, name + "_new"), name)
-        self.assertEqual(block(VALUES, "te_io_dues_view").replace("var:te_io_u_15", "te_io_dues_next").replace("var:te_io_u_16", "te_io_use_next"),
+        # The rule in force may be missing in an old save; the motion's figure never is.
+        in_force = block(VALUES, "te_io_dues_view").replace("?= { this >= 2 }", ">= 2").replace("?=", "=")
+        self.assertEqual(in_force.replace("var:te_io_u_15", "te_io_dues_next").replace("var:te_io_u_16", "te_io_use_next"),
                          block(VALUES, "te_io_dues_view_new"))
 
 

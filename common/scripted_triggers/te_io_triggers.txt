@@ -1468,9 +1468,13 @@ te_io_joint_deals = {
 	}
 }
 # The country could keep up an embargo on scope:te_io_c: the engine allows the pact, and
-# relations are Poor or worse, which the pact asks to stand.
+# relations are Poor or worse, which the pact asks to stand unless it has a cause (te_sx_stands).
 te_io_joint_stands = {
-	"relations(scope:te_io_c)" <= relations_threshold:poor
+	save_temporary_scope_as = te_io_js
+	OR = {
+		"relations(scope:te_io_c)" <= relations_threshold:poor
+		scope:te_io_c = { te_sx_cause_for = { S = scope:te_io_js } }
+	}
 	can_create_diplomatic_pact = { target = scope:te_io_c type = embargo }
 }
 

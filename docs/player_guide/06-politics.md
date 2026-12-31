@@ -858,11 +858,10 @@ game: most are offered by enactment events as the price of passage, and most can
 also be asked for later, on a law already in force (see [Amendment
 petitions](#amendment-petitions)).
 
-Twelve amendments attach to base-game laws: the Spoils System, Corporate
+Thirteen amendments attach to base-game laws: the Spoils System, Corporate
 Security Powers, Civilian Oversight, First Past the Post, Worker Board Seats,
-Party-Led Unions,
-the three on citizenship (Naturalization by Residence, Citizenship Through
-Service and Citizenship by Investment) and the three on schools (Tuition-Free
+Party-Led Unions, the Sanctions Act, the three on citizenship (Naturalization by
+Residence, Citizenship Through Service and Citizenship by Investment) and the three on schools (Tuition-Free
 Higher Education, Guaranteed Places and Adult Education). Under the Legislated
 Tax Code rule's legislated settings the tax rates are amendments to the
 Legislated Tax Code law, and only tax bills change them (see [Taxation
@@ -875,6 +874,7 @@ Legislated Tax Code law, and only tax bills change them (see [Taxation
 | Naturalization by Residence | Cultural, Assimilatory, Universal or Service Citizenship | A culture new to a state recovers its lost acceptance in about 20 years instead of 40. The Five Years at the Same Address event offers it while one of those laws is enacted, sponsored by the Intelligentsia (or the Trade Unions) |
 | Citizenship Through Service | Sovereign Subjecthood, Racialized, Cultural, Assimilatory or Confessional Citizenship | Soldiers and officers have at least 60 acceptance. The Third Line of the Oath event offers it while one of those laws is enacted, sponsored by the Armed Forces |
 | Citizenship by Investment | Racialized, Cultural, Assimilatory or Confessional Citizenship | Aristocrats and capitalists have at least 60 acceptance. The A Schedule of Qualifying Property event offers it while one of those laws is enacted, sponsored by the Industrialists |
+| Sanctions Act | Mercantilism, Protectionism, Free Trade | Your [sanctions](09-diplomacy.md#sanctions-with-a-cause) cost no influence and stay in force until it is repealed |
 | Official Bilingualism | Multilingual Federalism, State-Led Language Reform | Weaker separatism, higher bureaucracy cost |
 | National Champion Exemption | Antitrust Enforcement, Regulated Utilities | Company output up, general output slightly down |
 | Worker Cooperative Preference | Antitrust Enforcement, Regulated Utilities | Trade Unions gain political strength, Industrialists lose it |
@@ -1002,6 +1002,26 @@ The mod adds ideologies, three parties and seven political movements, and gives
 many base-game ideologies stances on the new law groups. Every ideology with a
 view on a law group also states one on each law the mod adds to that group, so a
 group that dislikes the current law doesn't back a new law it has no view on.
+
+### Who backs whom
+
+Base-game interest groups pull on a pop by its job, wealth and literacy. The mod
+adds where the pop lives and how it is treated:
+
+- **Education.** Once Letters and Science (see [Demographics](08-states.md)) pass
+  1, clerks, officials, engineers, academics and clergy lean to the Intelligentsia,
+  more in better schooled states. Workers in other jobs lean to the Petite
+  Bourgeoisie, most in the states schooling has passed by.
+- **Equal rights.** After Human Rights, pops short of full acceptance flock to
+  any group that approves of Minority Rights Protection, up to four times as
+  strongly. That is usually the Trade Unions and the Intelligentsia. The pull
+  fades as their acceptance rises.
+- **Clergy.** Literate pops back the Devout more in states with more clergy for
+  their workers than the country has as a whole, and less in states with fewer.
+  Clergy employed by manor houses don't count.
+- **Church and state.** Under Total Separation the Devout draws followers of every
+  faith, where other countries limit it to the state religion's. A colonial administration
+  keeps the base game's rule.
 
 ### New ideologies
 

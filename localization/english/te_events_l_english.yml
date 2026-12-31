@@ -184,6 +184,11 @@
  amendment_petition_events.33.d:0 "The [SCOPE.gsInterestGroup('petition_unions_ig').GetName] are less content with the government than the party that runs it. The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] blame the unions' officials, who owe their posts to their members. They ask for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] under which the ruling party appoints the unions' leaders."
  amendment_petition_events.33.f:0 "Instructions to newly appointed union officials:\n\n1. Hold a meeting in every workshop once a month. Attendance is to be recorded.\n2. Explain the government's production targets before taking questions.\n3. Complaints about housing, meals and safety are to be written down and passed to the works manager.\n4. Complaints about wages are to be passed to the party committee, with the name of the person who raised them.\n5. Keep the dues and the welfare fund in separate accounts. Both will be audited."
  amendment_petition_events.33.t:0 "One Party, One Union"
+ amendment_petition_events.34.a:0 "Write them into law."
+ amendment_petition_events.34.b:0 "The government should be free to lift them."
+ amendment_petition_events.34.d:0 "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] that would write our foreign sanctions into law. They have stood for more than five years as orders of the government, and the petitioners fear that a later one will trade them away. Once they are law, no government could lift them without repealing the amendment first. The manufacturers answer that we would be tied to them long after anybody remembers what they were for."
+ amendment_petition_events.34.f:0 "Question: If the other side does everything we asked, what happens then?\n\nAnswer: The act would still be in force.\n\nQuestion: So we would have to make another law.\n\nAnswer: To repeal it, yes. That is how it has been drafted.\n\nQuestion: And if nobody can be brought to repeal it?\n\nAnswer: Then the sanctions continue."
+ amendment_petition_events.34.t:0 "So That It Stays"
  amendment_petition_events.4.a:0 "In hard times, the nation needs its champions whole."
  amendment_petition_events.4.b:0 "No company is too large for the law."
  amendment_petition_events.4.d:0 "With the economy faltering and order books thin, the [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have asked for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] exempting the nation's leading companies from antitrust action. Only firms of real size, their spokesmen say, can hold their own against foreign competitors in hard times. Small proprietors point out that hard times are when large firms swallow small ones."
@@ -8403,6 +8408,21 @@
  te_spr.5.d_won:0 "The other superpower can no longer match us. Our ambassadors notice it first: they are asked what we want, and seldom what the other side will say. We are still at the head of our own bloc."
  te_spr.5.f:0 "Inventory of the end rooms, on closing the section.\n\nOne map of the world, on boards, with holes. Four boxes of pins, sorted by color. Two filing cabinets, to go to the archive unopened. A photograph of a round table with nobody at it. A telephone without a dial, which rings at one other desk only. The engineers have asked whether to disconnect it, and nobody in the building has the authority to say. It has been left on the windowsill, plugged in."
  te_spr.5.t:0 "The End of the Rivalry"
+
+#
+# TE_SX_EVENTS
+#
+ te_sx_events.1.a:0 "We will sell to somebody else."
+ te_sx_events.1.b:0 "Ask them what they want in writing."
+ te_sx_events.1.d:0 "[ROOT.GetCountry.MakeScope.ScriptValue('te_sx_makers')|0] foreign governments now keep sanctions on our trade. The reason they state is that our country [ROOT.GetCountry.GetCustom('te_sx_cause_t')]. Their notes say that the sanctions will last as long as the reason does, whether or not relations between us improve in the meantime. Our traders ask what we mean to answer."
+ te_sx_events.1.f:0 "Your freight is in my yard and I can't send it on. The agent abroad has written that he may no longer accept anything with our stamp on the papers, and that this goes for goods already paid for. He was polite about it and sent the deposit back. I have asked two other carriers. One has the same instructions. The other will take it by a longer way, at almost double the rate, and wants the money first.\n\nPlease tell me by Friday whether I should unload the carts."
+ te_sx_events.1.t:0 "Closed to Our Goods"
+ te_sx_events.2.a:0 "Lift the sanctions."
+ te_sx_events.2.b:0 "The embargo stays."
+ te_sx_events.2.b.tt:0 "The [concept_embargo] stays at its full price in [concept_influence], and ends if relations rise above Poor."
+ te_sx_events.2.d:0 "We put sanctions on [SCOPE.sCountry('te_sx_t').GetName] for a stated reason, and that reason no longer holds. Our merchants have asked when they may trade there again. The embargo can be lifted, or kept as an ordinary one, which would cost us its full price in influence."
+ te_sx_events.2.f:0 "The list of forbidden goods runs to forty pages. I am told it will be withdrawn, and I would like to know on what day, because we have customers there who have waited for spare parts since it was printed. If it is to stay, then please say so plainly, and we will write to them and close their accounts."
+ te_sx_events.2.t:0 "A Reason Gone"
 
 #
 # TE_TREATY_AI

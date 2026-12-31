@@ -215,7 +215,7 @@ The auto-generators read vanilla and emit mod files. Re-running them after a van
 python3 vanilla_parsed.py build                      # vanilla_parsed/ (committed vanilla parse; `git diff vanilla_parsed/` = what vanilla changed, parsed)
 python3 apply_ideologies.py                          # common/ideologies/modified.txt
 python3 ig_feminism.py                               # common/interest_groups/zz_te_ig_female_chance.txt
-python3 scripts/generators/gen_ig_attraction.py      # common/interest_groups/zz_te_ig_attraction.txt (fails loudly on a new standard-of-living read in the Petty Bourgeoisie's pop_weight)
+python3 scripts/generators/gen_ig_attraction.py      # common/interest_groups/zz_te_ig_attraction.txt and 00_devout.txt (fails loudly on a new standard-of-living read in the Petty Bourgeoisie's pop_weight)
 python3 scripts/generators/gen_party_join_weights.py  # common/parties/zz_te_party_join_weights.txt (fails loudly if a party's join_weight loses its size chain)
 python3 scripts/generators/gen_party_names.py        # common/parties/<party>_party.txt: nine vanilla party files copied with the mod's names first (stops when the files aren't the snapshot's version)
 python3 scripts/generators/gen_pa_concession_pull.py  # common/buildings/zz_te_pa_ai_value_injects.txt: vanilla's firm buildings' ai_value restated with a concession's pull (stops on a block whose statement order the parse loses: read it from the game file into ORDER_HINTS)

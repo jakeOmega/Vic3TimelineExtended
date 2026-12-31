@@ -198,6 +198,8 @@ SECTIONS = {
         "te_io_mod_rce1", "te_io_mod_rce2", "te_io_mod_rce3",
         *(f"te_io_mod_jp{work}" for work in range(1, 7)),
         "te_io_mod_int",
+        # Sanctions with a cause (te_sx_target_month, te_sx_refund)
+        "te_sx_bite", "te_sx_upkeep",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
         # regime, membership's benefits, mandates, development grants and observers are declared on the
         # UN's entry since #1404, and the UN's absence and NPT disarmament are added to it:
@@ -499,6 +501,7 @@ NOT_ON_COUNTRY = {
     "resettlement_*_destination": "states", "resettlement_arrivals": "the destination's buildings",
     "resettlement_transit_deaths": "the destination's buildings", "resettlement_recruits": "states",
     "st_res_*_flow": "the reserve hub's building",
+    "te_seat_art_purchase": "the Seat of Government's building",
     "modifier_grid_station_*": "the grid transfer station's building",
     "te_demog_um_nexus_*": "the Mind Upload Nexus's building",
     "te_construction_market_capacity_modifier": "construction sites",
@@ -555,6 +558,7 @@ SOURCE_GROUPS = {
     "red_cross": ("te_io_mod_rc*",),
     "joint_projects": ("te_io_mod_jp*",),
     "shared_intelligence": ("te_io_mod_int",),
+    "caused_sanctions": ("te_sx_*",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),
     # A founded religion's founder and settlement
@@ -749,6 +753,7 @@ NOT_A_ROW = {
     "unit_experience_gain_mult": "Common Defense's own line, and the Organizations window",
     "unit_recovery_rate_add": "the Red Cross's Conventions Kept's own line, and the Organizations window",
     "country_diplomatic_play_maneuvers_add": "Common Defense's own line, and the Organizations window",
+    "country_loan_interest_rate_mult": "Sanctioned's own line",
     "state_trade_advantage_mult": "Common Trade's own line, and the Organizations window",
     "state_trade_capacity_mult": "Common Trade's and Common Standards' own lines, and the Organizations window",
     "state_infrastructure_mult": "Common Standards' own line, and the Organizations window",

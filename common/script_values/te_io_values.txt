@@ -1945,6 +1945,21 @@ te_io_op_base = {
 			subtract = 10
 			max = 60
 		}
+		# Not while what it was laid for goes on.
+		if = {
+			limit = {
+				scope:te_io_o.var:te_io_jt ?= { te_sx_any_cause = yes }
+			}
+			value = -40
+		}
+	}
+	# A stated cause outweighs the wariness.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 7
+			scope:te_io_subj = { te_sx_any_cause = yes }
+		}
+		add = 10
 	}
 	# It would rather see its own adopted.
 	else_if = {

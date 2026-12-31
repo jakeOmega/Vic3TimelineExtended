@@ -292,6 +292,35 @@ defender little time to gather support. The mod adds no escalation events of its
 own; Nuclear Brinkmanship, below, fires during plays between nuclear-armed
 countries.
 
+## Sanctions with a cause
+
+An embargo on a country that has given cause for one counts as sanctions. A
+country gives cause when it:
+
+- holds land it took by war from a recognized country that still claims it, or
+  took such a country whole in the last ten years;
+- ran a nuclear weapons program in the last year, unless a freeze or a
+  disarmament has ended it;
+- owes you for property it seized;
+- reached Pariah by its infamy and hasn't fallen below Infamous since.
+
+Sanctions cost a quarter of an embargo's influence. You can lay them without
+bad relations or diplomatic relevance, and they stay while the cause does,
+however relations change. The target is told how many keep them and why. The
+larger the share of the world's economy behind them, the more they hurt: with
+half of it closed, the target has 30% less trade advantage, 15% less trade
+capacity and pays 20% more interest. A rival acting alone does little, so bring
+your organization (see [Acting against or embargoing a
+country](#acting-against-or-embargoing-a-country)).
+
+When the cause is gone, AI countries lift theirs, and you are asked. Once you
+have kept sanctions for five years, a petition may offer the Sanctions Act, an
+amendment to your trade law. Under it they cost no influence and outlast their
+cause, but you can't lift them without repealing it.
+
+To be rid of sanctions, remove the cause: give the land back, agree to a freeze,
+settle the claim or let your infamy fall.
+
 ## Seizing a strait
 
 The Seize Strait war goal takes only the shore of a strait from an enemy state
@@ -975,7 +1004,9 @@ the target and embargoes it, if relations are then Poor or worse. Its seat
 costs less influence, by half of what the embargo costs. Members that vote
 against stay out, and lose 10 relations with each that takes part, as does
 anyone who drops out later. A majority can lift it, and AI members tire of it
-over the years.
+over the years. If the target has given cause for
+[sanctions](#sanctions-with-a-cause), the vote is easier to win, relations don't
+matter, and the embargo ends when the cause does.
 
 ### Duties and deals between members
 
