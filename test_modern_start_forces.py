@@ -77,7 +77,7 @@ class ModernStartForcesTest(unittest.TestCase):
         effects = read(REPO / "common" / "scripted_effects" / "nuclear_deterrence_effects.txt")
         triggers = read(REPO / "common" / "scripted_triggers" / "nuclear_deterrence_triggers.txt")
         for name, reader in (("nd_monopoly_window_months", "nd_monopoly_window_eligible"),
-                             ("nd_first_use_cooldown", "nd_ai_nuclear_use_justified")):
+                             ("nd_first_use_cooldown", "nd_ai_first_use_open")):
             self.assertIn(f"set_variable = {{ name = {name} value = te_modern_start_no_first_use_months }}", opening)
             self.assertIn(f"nd_tick_countdown = {{ VAR = {name} }}", effects)
             body = re.search(rf"^{reader} = \{{\n(.*?)^\}}", triggers, flags=re.M | re.S)[1]

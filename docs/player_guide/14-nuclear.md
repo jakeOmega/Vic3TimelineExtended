@@ -1189,7 +1189,7 @@ can win conventionally, issue a public ultimatum, or authorize the strike. The
 strike obeys the Rules of War like any other: under Limited War or Humanitarian
 Regulations it is offered only once their block has lifted (see [Strategic and
 tactical strike actions](#strategic-and-tactical-strike-actions)). An AI country
-authorizes it only where it would order any other first strike.
+authorizes it only when it has already [decided to strike](#when-the-ai-strikes).
 
 ## Arsenals in civil wars and annexations
 
@@ -1669,7 +1669,7 @@ default.
 
 ### When the AI strikes
 
-The AI strikes first only when its doctrine allows and its survival is at
+The AI may consider striking first only when its doctrine allows and its survival is at
 stake, or when it is losing (Flexible), was defied (Compellence) or is at war
 (Warfighting) against an enemy with no arsenal and no armed protector. Its
 survival is at stake when an enemy means to annex or subjugate it and is not
@@ -1685,10 +1685,28 @@ carried out never destroys an arsenal, so it takes those only as that last
 resort. From a taboo of 70, any AI strikes first only when its survival is at
 stake, whatever its doctrine.
 
-The lower the taboo, the more readily the AI takes a strike it is allowed, and
-that includes carrying out a crisis threat: under Warfighting below a taboo of
-25 it does so about twice as readily. It is a fifth as likely to carry out a
-threat against an insurgency, a revolutionary or secessionist state.
+Even then it seldom does. Each month of such a war it has a small chance of
+deciding to strike. At a taboo of 35, with nothing else holding it back, that
+comes to about 2% a year in an ordinary war under Warfighting, 4% in one it is
+losing, 8% when it is losing over its core territory, and 17% or more when its
+survival is at stake. These change the chance:
+
+| What | Chance of a first strike |
+|---|---|
+| Nuclear taboo | four times at 0 what it is at 35, a tenth at 100 |
+| Enemy has an armed protector | a fifth |
+| Enemy has an armed ally, bloc partner or other friend | half |
+| The AI has joined the non-proliferation treaty | three-fifths |
+| Enemy has joined it and holds no weapons | three-fifths |
+| Countries that might strike the AI hold 20 warheads between them | half, falling to under a third with more |
+| Ruler | twice under an aggressive one, a quarter under a cautious one |
+| Government of restraint | half |
+| Acute crisis with that enemy | five times |
+| Its threat runs out unanswered | rolled once more, at 25 times a month's chance |
+| Enemy is an insurgency, a revolutionary or secessionist state | a fifth |
+
+Across the world, expect a nuclear weapon to be used in about one year in
+a hundred, more often in the bomb's first years and in a year of crisis.
 
 The AI keeps a warhead in reserve unless its survival is at stake, waits six
 months between first uses, and strikes its own rebels only with 40% of its land
