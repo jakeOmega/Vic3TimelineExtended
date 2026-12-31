@@ -674,7 +674,8 @@ TYPE_ROWS = {
             "country_weekly_innovation_mult",
         ),
         "space_and_seabed": (
-            "country_space_race_progress_mult", "country_space_race_risk_mult", "building_space_mine_throughput_add",
+            "country_space_race_progress_mult", "country_space_race_progress_add", "country_space_race_risk_mult",
+            "building_space_mine_throughput_add",
             "building_space_resort_throughput_add",
             "building_solar_receiver_throughput_add", "building_space_elevator_throughput_add",
             "building_orbital_battlestation_throughput_add",

@@ -666,6 +666,11 @@ types te_nation_generated_types
 				tooltip = "te_nation_type_country_space_race_progress_mult_tt"
 			}
 			te_nation_row = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_type_country_space_race_progress_add_count'), '(CFixedPoint)0' )]"
+				text = "te_nation_type_country_space_race_progress_add"
+				tooltip = "te_nation_type_country_space_race_progress_add_tt"
+			}
+			te_nation_row = {
 				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_type_country_space_race_risk_mult_count'), '(CFixedPoint)0' )]"
 				text = "te_nation_type_country_space_race_risk_mult"
 				tooltip = "te_nation_type_country_space_race_risk_mult_tt"
