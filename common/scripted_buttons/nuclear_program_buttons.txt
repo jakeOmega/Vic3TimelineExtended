@@ -117,6 +117,11 @@ increase_funding_nuclear_program = {
 			limit = { nuclear_program_ai_at_stockpile_cap = yes }
 			multiply = 0
 		}
+		# No more than the first bomb's urgency asks for (2026-12-31).
+		if = {
+			limit = { nuclear_program_ai_funded_for_first_bomb = yes }
+			multiply = 0
+		}
 	}
 
 	possible = {
@@ -195,6 +200,12 @@ decrease_funding_nuclear_program = {
 		if = {
 			limit = { is_at_war = yes }
 			add = -15
+		}
+		# Past what the first bomb's urgency asks for: a friend has the bomb now,
+		# or the threat has gone. Over every add above.
+		if = {
+			limit = { nuclear_program_ai_overfunded_for_first_bomb = yes }
+			value = 100
 		}
 	}
 

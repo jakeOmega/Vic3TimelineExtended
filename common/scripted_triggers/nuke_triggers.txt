@@ -127,6 +127,46 @@ nuclear_program_ai_at_stockpile_cap = {
 	var:nuclear_weapon_stockpile >= nuclear_ai_stockpile_cap
 }
 
+# ---- HOW MUCH THE AI NEEDS ITS FIRST BOMB (nuclear_ai_first_bomb_funding) ----
+# Country scope. Only what the world can see: a country believed armed.
+nuclear_program_another_has_bomb = {
+	save_temporary_scope_as = nuclear_program_self
+	any_country = {
+		nd_believed_armed = yes
+		NOT = { this = scope:nuclear_program_self }
+	}
+}
+
+# A guarantor, an ally, a bloc partner, a subject or a country on friendly terms
+# with the bomb. Excluding ourselves excludes nobody.
+nuclear_program_friend_has_bomb = {
+	save_temporary_scope_as = nuclear_program_self
+	nd_has_armed_friend_against = { AGAINST = scope:nuclear_program_self }
+}
+
+# At war with an armed country, or in a nuclear crisis.
+nuclear_program_faces_armed_enemy = {
+	save_temporary_scope_as = nuclear_program_self
+	OR = {
+		nd_in_crisis = yes
+		any_country = {
+			nd_believed_armed = yes
+			has_war_with = scope:nuclear_program_self
+		}
+	}
+}
+
+# An AI without its first bomb whose funding is at, or above, what it needs.
+nuclear_program_ai_funded_for_first_bomb = {
+	var:nuclear_weapons_program_first_nuke_done = 0
+	var:nuclear_weapons_program_funding >= nuclear_ai_first_bomb_funding
+}
+
+nuclear_program_ai_overfunded_for_first_bomb = {
+	var:nuclear_weapons_program_first_nuke_done = 0
+	var:nuclear_weapons_program_funding > nuclear_ai_first_bomb_funding
+}
+
 # ---- THE PROGRAMME'S FOCUS (2026-11-20 delivery spec §4.1; phase 2 plan D2) ----
 # Country scope. After the first device, funding builds whatever the focus
 # names: warheads, the ICBM project or the missile submarine project.

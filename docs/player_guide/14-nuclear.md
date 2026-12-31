@@ -1637,6 +1637,11 @@ its restraint.
 
 ### How the AI builds its arsenal
 
+How fast the AI works on its first bomb follows how much it needs one. While
+nobody has the bomb, it funds every step its innovation allows. Once someone
+does, it funds one step if a friend is armed or nobody armed threatens it, two
+if only an unfriendly power is, and three at war or in a nuclear crisis with one.
+
 The AI funds its program toward a target stockpile that grows with rank,
 innovation, war and a rival that seems to hold more, and shrinks as the taboo
 rises: about a third larger at 0 than at 40, and half the size at 100.
