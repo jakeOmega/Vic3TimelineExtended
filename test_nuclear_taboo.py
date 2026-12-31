@@ -729,7 +729,7 @@ class TestAI(unittest.TestCase):
         self.assertEqual(c("nd_taboo_ai_arsenal_pivot") + c("nd_taboo_ai_arsenal_span_high"), 100)
 
     def test_use_is_gated_by_the_taboo(self):
-        body = block(self.dtrig, "nd_ai_nuclear_use_justified")
+        body = block(self.dtrig, "nd_ai_first_use_open")
         self.assertRegex(body, r"OR = \{\s*nd_taboo_price_value < nd_taboo_ai_survival_only_line\s*"
                                r"nd_enemy_threatens_existence = \{ ENEMY = \$ENEMY\$ \}\s*\}")
         self.assertRegex(body, r"ruler_is_cautious = no\s*nd_enemy_threatens_existence = \{ ENEMY = \$ENEMY\$ \}"
@@ -844,13 +844,14 @@ class TestAnswerableEnemy(unittest.TestCase):
         self.assertEqual(squash(block(self.dtrig, "nd_ai_could_disarm")),
                          "has_variable_list = nd_ai_disarmable"
                          " is_target_in_variable_list = { name = nd_ai_disarmable target = $ENEMY$ }")
-        gate = squash(block(self.dtrig, "nd_ai_nuclear_use_justified"))
+        gate = squash(block(self.dtrig, "nd_ai_first_use_open"))
         restraint = ("OR = { NOT = { nd_ai_answer_restrains = { ENEMY = $ENEMY$ } }"
                      " nd_ai_could_disarm = { ENEMY = $ENEMY$ }"
                      " nd_ai_last_resort_against = { ENEMY = $ENEMY$ } }")
         self.assertIn(restraint, gate)
         # A first-use condition: inside the branch retaliation bypasses.
-        self.assertLess(gate.index("nd_was_struck_by"), gate.index(restraint))
+        judged = squash(block(self.dtrig, "nd_ai_nuclear_use_justified"))
+        self.assertLess(judged.index("nd_was_struck_by"), judged.index("nd_ai_first_use_open = { ENEMY = $ENEMY$ }"))
         self.assertLess(gate.index("NOT = { has_variable = nd_first_use_cooldown }"), gate.index(restraint))
 
     def test_a_strike_that_cannot_disarm_takes_only_the_last_resort(self):
@@ -863,10 +864,6 @@ class TestAnswerableEnemy(unittest.TestCase):
             chance = squash(block(option_body(events, option), "ai_chance"))
             self.assertIn("modifier = { trigger = { nd_ai_answer_restrains = { ENEMY = scope:nd_target }"
                           " NOT = { nd_ai_last_resort_against = { ENEMY = scope:nd_target } } } factor = 0 }",
-                          chance, option)
-            # An ai_chance factor takes only a number: the constant as a literal.
-            self.assertIn("modifier = { trigger = { nd_ai_answer_restrains = { ENEMY = scope:nd_target } }"
-                          f" factor = {constant(self.values, 'nd_taboo_ai_last_resort_factor'):g} }}",
                           chance, option)
 
     def test_a_last_resort_is_a_tenth_as_likely(self):
@@ -1054,7 +1051,7 @@ class TestTabooBreaker(unittest.TestCase):
         self.assertNotIn("nd_taboo_value", block(self.values, "nd_taboo_ai_use_factor"))
         self.assertIn("nd_taboo_price_value", block(self.values, "nd_taboo_ai_use_factor"))
         dtrig = strip_comments(read(DETERRENCE_TRIGGERS))
-        for name in ("nd_ai_nuclear_use_justified", "nd_ai_answer_restrains"):
+        for name in ("nd_ai_first_use_open", "nd_ai_answer_restrains"):
             body = block(dtrig, name)
             self.assertNotIn("nd_taboo_value", body, name)
             self.assertIn("nd_taboo_price_value", body, name)

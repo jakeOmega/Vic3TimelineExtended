@@ -2828,7 +2828,10 @@ nd_state_has_military_target = {
 # AI JUDGEMENT ON NUCLEAR USE (§9) — ROOT = the AI deciding
 # ----------------------------------------------------------------------------
 # Read by both strike actions' `will_propose`, on top of the doctrine and law
-# gates in `possible`. Replaces the old universal severe-threat gate: a
+# gates in `possible`. Since 2026-12-31 a first use also needs the government's
+# decision, a rare roll weighed by the taboo, the enemy's guarantors, the
+# Non-Proliferation Treaty and everyone's arsenals (nd_ai_weigh_first_use).
+# Replaces the old universal severe-threat gate: a
 # warfighting power that nobody can answer may use nuclear weapons in an
 # ordinary war it is winning; a flexible one when it is losing; everyone for
 # survival or retaliation. Perceived retaliation (their arsenal or an armed
@@ -2850,65 +2853,76 @@ nd_ai_nuclear_use_justified = {
 	OR = {
 		# Retaliation is always on the table.
 		nd_was_struck_by = { ENEMY = $ENEMY$ }
+		# A first use the government has decided on (nd_ai_weigh_first_use), as
+		# long as the grounds for it still hold.
 		AND = {
-			# Keep a warhead in reserve unless survival is at stake.
+			has_variable = nd_ai_first_use_on
+			var:nd_ai_first_use_on ?= $ENEMY$
+			nd_ai_first_use_open = { ENEMY = $ENEMY$ }
+		}
+	}
+}
+
+# May the AI consider a first strike on $ENEMY$ at all? The line it will not
+# cross, whatever the odds; how likely it then is to decide on one is
+# nd_ai_fu_month (nuclear_first_use_values.txt).
+nd_ai_first_use_open = {
+	# Keep a warhead in reserve unless survival is at stake.
+	OR = {
+		var:nuclear_weapon_stockpile >= 2
+		nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
+	}
+	NOT = { has_variable = nd_first_use_cooldown }
+	# The nuclear taboo (nuclear_taboo_values.txt): at 70 or more,
+	# first use only for national survival, whatever the doctrine.
+	# Read at our price, so a run of our own uses doesn't loosen it.
+	OR = {
+		nd_taboo_price_value < nd_taboo_ai_survival_only_line
+		nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
+	}
+	# ...and from 30, against an enemy that could answer in kind,
+	# only to disarm it or in a war for our survival we are losing
+	# (owner, 2026-12-02; nd_ai_answer_restrains below).
+	OR = {
+		NOT = { nd_ai_answer_restrains = { ENEMY = $ENEMY$ } }
+		nd_ai_could_disarm = { ENEMY = $ENEMY$ }
+		nd_ai_last_resort_against = { ENEMY = $ENEMY$ }
+	}
+	OR = {
+		# National survival.
+		nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
+		AND = {
+			nd_core_threatened_by = { ENEMY = $ENEMY$ }
+			is_losing_war_against = { ENEMY = $ENEMY$ }
+		}
+		# Flexible first use: a war we are losing, against an enemy that
+		# cannot answer — or with a reckless leader regardless.
+		AND = {
+			nd_doctrine_at_least_flexible = yes
+			is_losing_war_against = { ENEMY = $ENEMY$ }
 			OR = {
-				var:nuclear_weapon_stockpile >= 2
-				nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
-			}
-			NOT = { has_variable = nd_first_use_cooldown }
-			# The nuclear taboo (nuclear_taboo_values.txt): at 70 or more,
-			# first use only for national survival, whatever the doctrine.
-			# Read at our price, so a run of our own uses doesn't loosen it.
-			OR = {
-				nd_taboo_price_value < nd_taboo_ai_survival_only_line
-				nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
-			}
-			# ...and from 30, against an enemy that could answer in kind,
-			# only to disarm it or in a war for our survival we are losing
-			# (owner, 2026-12-02; nd_ai_answer_restrains below).
-			OR = {
-				NOT = { nd_ai_answer_restrains = { ENEMY = $ENEMY$ } }
-				nd_ai_could_disarm = { ENEMY = $ENEMY$ }
-				nd_ai_last_resort_against = { ENEMY = $ENEMY$ }
-			}
-			OR = {
-				# National survival.
-				nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
-				AND = {
-					nd_core_threatened_by = { ENEMY = $ENEMY$ }
-					is_losing_war_against = { ENEMY = $ENEMY$ }
-				}
-				# Flexible first use: a war we are losing, against an enemy that
-				# cannot answer — or with a reckless leader regardless.
-				AND = {
-					nd_doctrine_at_least_flexible = yes
-					is_losing_war_against = { ENEMY = $ENEMY$ }
-					OR = {
-						NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
-						ruler_is_aggressive = yes
-					}
-				}
-				# Compellence: a defied ultimatum, against an enemy that cannot answer.
-				AND = {
-					nd_doctrine_at_least_compellence = yes
-					nd_was_defied_by = { ENEMY = $ENEMY$ }
-					NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
-				}
-				# Warfighting: any war against an enemy that cannot answer.
-				AND = {
-					nd_doctrine_warfighting = yes
-					NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
-				}
-			}
-			# A cautious ruler only for survival — unless the world treats
-			# the bomb as an ordinary weapon (the nuclear taboo below 30).
-			OR = {
-				ruler_is_cautious = no
-				nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
-				nd_taboo_price_value < nd_taboo_ai_loosen_line
+				NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
+				ruler_is_aggressive = yes
 			}
 		}
+		# Compellence: a defied ultimatum, against an enemy that cannot answer.
+		AND = {
+			nd_doctrine_at_least_compellence = yes
+			nd_was_defied_by = { ENEMY = $ENEMY$ }
+			NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
+		}
+		# Warfighting: any war against an enemy that cannot answer.
+		AND = {
+			nd_doctrine_warfighting = yes
+			NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
+		}
+	}
+	# A cautious ruler only for survival — unless the world treats
+	# the bomb as an ordinary weapon (the nuclear taboo below 30).
+	OR = {
+		ruler_is_cautious = no
+		nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
+		nd_taboo_price_value < nd_taboo_ai_loosen_line
 	}
 }
 
