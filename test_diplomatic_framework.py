@@ -73,6 +73,20 @@ class GatesTest(unittest.TestCase):
         valid = bare(goal)[bare(goal).index("\tvalid = {"):]
         self.assertNotIn("te_df_", valid, "a goal already pressed in a running save stands")
 
+    def test_only_a_plan_without_a_cause_is_dropped(self):
+        triggers = bare(text(COMMON / "scripted_triggers" / "te_diplomatic_framework_triggers.txt"))
+        fair = block(triggers, "te_df_on_fair_terms")
+        for cause in ("has_war_with", "rivalry", "relations_threshold:poor"):
+            self.assertIn(cause, fair)
+        self.assertIn("te_df_on_fair_terms = yes", block(triggers, "te_df_schemes_against_fellow"))
+        effects = bare(text(COMMON / "scripted_effects" / "te_diplomatic_framework_effects.txt"))
+        self.assertIn("is_player = no", block(effects, "te_df_drop_schemes"))
+        self.assertIn("te_df_drop_schemes = yes", block(effects, "te_df_leader_pulse"))
+        invite = bare(text(self.COPIES["invite_to_power_bloc"]))
+        floor = invite[:invite.index("min = te_df_ai_attitude_floor")].rsplit("limit = {", 1)[1]
+        self.assertIn("te_df_sits_with", floor)
+        self.assertIn("te_df_on_fair_terms = yes", floor)
+
     def test_the_rules_look_past_the_leaders_rank(self):
         rules = text(RULES)
         self.assertIn("te_df_stands_together = { RANK = major_power }", block(rules, "can_lead_power_bloc"))
