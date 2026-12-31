@@ -1,0 +1,264 @@
+﻿# As a new game loads, the engine gives every country the first law of each group, monarchy here, and runs its on_activate before
+# history sets the country's own law. In France that opened Divided Monarchists, with its Republican Unrest, for the first days of 2026,
+# and in Spain the search for a king. So here on_activate asks for te_past_start_date where vanilla asks for any day after January 1,
+# 1836. A France or Spain that crowns someone in play still gets its entry, and France its choice of dynasty.
+# Otherwise the law is vanilla's with the line the main mod adds (common/laws/legislative_override_capacity.txt), because a REPLACE
+# drops every INJECT. test_modern_start_events.py compares the three.
+REPLACE:law_monarchy = {
+	group = lawgroup_governance_principles
+
+	icon = "gfx/interface/icons/law_icons/monarchy.dds"
+
+	progressiveness = 0
+
+	is_visible = {
+		NOT = {
+			has_law = law_type:law_colonial_administration
+		}
+	}
+
+	disallowing_laws = {
+		law_anarchy
+	}
+
+	can_enact = {
+		trigger_if ={
+			limit = {
+				is_subject = no
+			}
+			NOT = { has_government_type = gov_chartered_company }
+		}
+	}
+
+	can_impose = {
+		OR = {
+			AND = {
+				is_in_same_power_bloc = scope:target_country
+				AND = {
+					modifier:country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+					has_law = scope:law
+				}
+			}
+			can_impose_law_default = yes
+		}
+	}
+
+	modifier = {
+		country_legitimacy_headofstate_add = 20
+		country_legitimacy_ideological_incoherence_mult = 0.1
+		country_aristocrats_pol_str_mult = 0.25
+		country_authority_add = 200
+		country_legislative_override_capacity_add = 1
+	}
+
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			has_monarchist_ideology = yes
+		}
+	}
+
+	on_activate = {
+		if = {
+			limit = {
+				c:FRA ?= this
+				NOT = {
+					has_variable = one_true_french_dynasty
+				}
+				has_dlc_feature = voice_of_the_people_content
+				te_past_start_date = yes
+			}
+			if = {
+				limit = {
+					has_variable = fra_divided_monarchists_freeze
+				}
+				remove_variable = fra_divided_monarchists_freeze
+			}
+			add_journal_entry = { type = je_divided_monarchists }
+		}
+		# Generates French monarch upon enaction.
+		hidden_effect = {
+			if = {
+				limit = {
+					c:FRA ?= this
+					NOT = {
+						has_variable = one_true_french_dynasty
+					}
+					has_dlc_feature = voice_of_the_people_content
+					te_past_start_date = yes
+					NOR = {
+						ruler_is_bonapartist = yes
+						ruler_is_orleanist = yes
+						ruler_is_legitimist = yes
+					}
+				}
+				fra_handle_republic_monarch_assignment = yes
+			}
+		}
+		if = {
+			limit = {
+				has_dlc_feature = ip4_content
+				c:SPA ?= this
+				is_revolutionary = no
+				is_secessionist = no
+				te_past_start_date = yes
+			}
+			add_modifier = modifier_regency
+			custom_tooltip = {
+				text = activate_provisional_government_tt
+				add_journal_entry = { type = je_spain_provisional_government }
+			}
+		}
+		if = {
+			limit = {
+				country_has_primary_culture = cu:vietnamese
+			}
+			if = {
+				limit = {
+					any_scope_state = {
+						state_region = s:STATE_CAMBODIA
+					}
+				}
+				random_scope_state = {
+					limit = {
+						state_region = s:STATE_CAMBODIA
+					}
+					STATE_CAMBODIA_state_name_assign = yes
+				}
+			}
+			if = {
+				limit = {
+					any_scope_state = {
+						state_region = s:STATE_LAOS
+					}
+				}
+				random_scope_state = {
+					limit = {
+						state_region = s:STATE_LAOS
+					}
+					STATE_LAOS_state_name_assign = yes
+				}
+			}
+		}
+	}
+
+	on_deactivate = {
+		if = {
+			limit = {
+				AND = {
+					has_law_or_variant = law_type:law_subjecthood
+					NOR = {
+						has_law = law_type:law_theocracy
+						is_enacting_law = law_type:law_theocracy
+					}
+				}
+			}
+			custom_tooltip = because_subjecthood_is_active_tt
+			if = {
+				limit = {
+					any_interest_group = {
+						is_in_government = yes
+						any_preferred_law = {
+							is_citizenship_law = yes
+							law_is_available = yes
+							NOT = {
+								type ?= law_type:law_subjecthood
+							}
+						}
+					}
+				}
+				ordered_interest_group = {
+					limit = {
+						is_in_government = yes
+						any_preferred_law = {
+							is_citizenship_law = yes
+							law_is_available = yes
+							NOT = {
+								type ?= law_type:law_subjecthood
+							}
+						}
+					}
+					order_by = ig_clout
+					position = 0
+					check_range_bounds = no
+					ordered_preferred_law = {
+						limit = {
+							is_citizenship_law = yes
+							law_is_available = yes
+							NOT = {
+								type ?= law_type:law_subjecthood
+							}
+						}
+						position = 0
+						check_range_bounds = no
+						prev.owner = {
+							activate_law = prev.type
+						}
+					}
+				}
+			}
+			else = {
+				activate_law = law_type:law_national_supremacy
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_social_monarchy
+					is_enacting_law = law_type:law_social_monarchy
+				}
+			}
+			remove_regency_modifier = yes
+		}
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_monarchy
+				has_strategy = ai_strategy_reactionary_agenda
+				power_bloc ?= { has_identity = identity:identity_ideological_union }
+				scope:target_country = { # Is their law different enough from what we want to impose?
+					NOT = { has_law_or_variant = law_type:law_theocracy }
+				}
+			}
+
+			add = base_impose_law_weight
+			if = {
+				limit = {
+					scope:target_country = { has_law_or_variant = law_type:law_council_republic }
+					NOT = { has_strategy = ai_strategy_egalitarian_agenda }
+				}
+				multiply = 5
+			}
+			else = {
+				multiply = 0.5 # AI is less likely to mess with governance principles unless dealing with council republics
+			}
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
