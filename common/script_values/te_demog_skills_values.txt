@@ -2,7 +2,7 @@
 # each profession. Design: Jake's thread "Make pop qualifications matter longer" (2026-12-21);
 # docs/superpowers/specs/2026-12-21-skill-areas-design.md; docs/systems/mod_systems/demographics.md § "Skills".
 #
-# A skill's target is (1 + the state's qualifications modifiers + its own training modifiers) x the state's mean, over its
+# A skill's target is (1 + the state's training + the skill's own training modifiers) x the state's mean, over its
 # free workforce, of coefficient x feature below, times what the caste, Edo and discrimination laws leave each pop.
 # On the coefficients' own scale a skill is 1 where everyone is an accepted, literate worker of wealth 20 in an ordinary
 # job. The skill kept and shown is that over the skill's unit below, so that all six give the public's bonus from 1 to 4.
@@ -33,6 +33,31 @@ te_demog_k_sk_floor = 0.005
 te_demog_k_sk_half = 5
 # The most a state's production methods may add to a level, as a share of it: the highest rise any one method asks.
 te_demog_k_sk_need_max = 3
+
+# ---- What a University level is worth ------------------------------------------------------------------------------
+# A University level (a creche on Eugenics Programs too) gives its state state_pop_qualifications_mult, and
+# state_people_taught_add beside it: the people it teaches to twice the skill, which is that figure x te_demog_k_sk_taught.
+# A state reads the second over its people, so a level is worth its printed percentage in a state of this many people, twice
+# that in one half the size and next to nothing in a province of forty million. 1.5 million is about the average, by level, of
+# the states vanilla gives a University in 1836 (74 levels in 42 states), so 1836 starts much as it did.
+te_demog_k_sk_taught = 1500000
+# The most teaching can add to a state's training, approached ever more slowly: x / (1 + x / this). 3 is what full schools
+# add to Science.
+te_demog_k_sk_taught_max = 3
+
+# State scope: the training every skill's target takes. The state's qualifications modifiers, but for those that come a
+# building level at a time (state_people_taught_add), which count over the state's people.
+te_demog_sk_taught = {
+	value = modifier:state_people_taught_add
+	divide = { value = state_population min = 1 }
+	divide = { value = modifier:state_people_taught_add divide = { value = state_population min = 1 } divide = { value = te_demog_k_sk_taught_max min = 1 } add = 1 min = 1 }
+	min = 0
+}
+te_demog_sk_training = {
+	value = modifier:state_pop_qualifications_mult
+	subtract = { value = modifier:state_people_taught_add divide = { value = te_demog_k_sk_taught min = 1 } }
+	add = te_demog_sk_taught
+}
 
 # ---- What trains each skill ----------------------------------------------------------------------------------------
 # Coefficients on the features te_demog_sk_walk_pop sums: lit_all the literacy above 20%, lit_acc the same in pops the state
