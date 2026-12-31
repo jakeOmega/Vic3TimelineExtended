@@ -151,10 +151,14 @@ class NuclearSabotageTests(unittest.TestCase):
     def test_proliferating_trigger(self):
         block = _top_level_block(_text(NUKE_TRIGGERS), "nuclear_program_is_proliferating = {")
         self.assertIn("has_variable = nuclear_weapon_program_progress", block)
-        self.assertIn("has_variable = nuclear_weapons_program_funding", block)
-        self.assertIn("var:nuclear_weapons_program_funding >= 1", block)
-        self.assertIn("modifier:country_nuclear_program_pause_bool = yes", block)
         self.assertIn("modifier:country_nuclear_disarmament_bool = yes", block)
+        # Funding at work, or Works making more than the arsenal uses up.
+        self.assertIn("nuclear_program_display_progressing = yes", block)
+        self.assertIn("nuclear_program_funding_idle = no", block)
+        self.assertIn("nd_pu_builds_warheads = yes", block)
+        progressing = _top_level_block(_text(NUKE_TRIGGERS), "nuclear_program_display_progressing = {")
+        self.assertIn("var:nuclear_weapons_program_funding >= 1", progressing)
+        self.assertIn("modifier:country_nuclear_program_pause_bool = yes", progressing)
 
     def test_launch_gates(self):
         possible = _section(self.block, "possible = {")

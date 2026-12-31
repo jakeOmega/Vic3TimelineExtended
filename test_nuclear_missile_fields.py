@@ -55,7 +55,7 @@ class FirstFieldsTest(unittest.TestCase):
         event = squash(block(strip_comments(read(EVENTS)), "nuclear_weapon_events.35"))
         self.assertIn("trigger = { THIS = scope:nd_leg_fielder nd_mf_free_levels_left > 0 } "
                       "desc = nuclear_weapon_events.35.d_own_place", event)
-        self.assertLess(event.index("d_own_place"), event.index("d_own_held"))
+        self.assertLess(event.index("d_own_place"), event.index("nuclear_weapon_events.35.d_own }"))
         self.assertIn("limit = { nd_mf_free_levels_left > 0 } custom_tooltip = nuclear_weapon_events.35.a_place_tt",
                       event)
 

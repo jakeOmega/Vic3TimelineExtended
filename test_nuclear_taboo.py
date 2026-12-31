@@ -751,7 +751,7 @@ class TestAI(unittest.TestCase):
 
     def test_arsenal_and_programme_read_the_taboo(self):
         self.assertIn("multiply = nd_taboo_ai_arsenal_factor",
-                      block(strip_comments(read(EXTRA_VALUES)), "nuclear_ai_desired_stockpile"))
+                      block(strip_comments(read(EXTRA_VALUES)), "nuclear_ai_peacetime_stockpile"))
         self.assertIn("nd_taboo_ai_restrains_programme = yes",
                       block(strip_comments(read(PROGRAM_BUTTONS)), "increase_funding_nuclear_program"))
         accept = block(block(strip_comments(read(TREATY_ARTICLES)), "nuclear_disarmament"), "inherent_accept_score")
@@ -770,7 +770,7 @@ class TestAI(unittest.TestCase):
 
     def test_arsenal_review_reduces_and_lifts(self):
         review = monthly_part(self.taboo, "review")
-        reduce_at = review.index("set_variable = { name = nd_warhead_ceiling value = nuclear_ai_desired_stockpile }")
+        reduce_at = review.index("set_variable = { name = nd_warhead_ceiling value = nd_taboo_ai_reduce_target_value }")
         reduce_guard = review[review.rfind("limit", 0, reduce_at):reduce_at]
         self.assertIn("nd_taboo_burden_value > 0", reduce_guard)
         self.assertIn("nd_stockpile > nd_taboo_ai_reduce_line_value", reduce_guard)

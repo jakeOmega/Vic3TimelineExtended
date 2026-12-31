@@ -1,0 +1,45 @@
+﻿# The Plutonium Works (docs/systems/mod_systems/plutonium_works.md; owner, 2026-12-31): the
+# reactors and the separation plant that make the plutonium a nuclear arsenal is built from
+# and kept up with. The government's own, placed like any other building, and it sells
+# nothing. What it makes is read by nd_pu_capacity (nuclear_plutonium_values.txt).
+building_te_plutonium_works = {
+	building_group = bg_government
+	icon = "gfx/interface/icons/building_icons/building_nuclear_plant.dds"
+	city_type = city
+	levels_per_mesh = -1
+
+	unlocking_technologies = {
+		nuclear_weapons
+	}
+
+	production_method_groups = {
+		pmg_te_plutonium_works
+	}
+
+	potential = {
+		has_game_rule = nuclear_weapons_enabled
+	}
+
+	required_construction = construction_cost_super_high
+
+	can_build_government = {
+		owner ?= { nd_pu_may_build_works = yes }
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	# The AI's budget cuts never take one down: its plutonium keeps the arsenal
+	# (05_zz_te_garrison.txt has the rule). Scope: the state.
+	can_downsize = {
+		hidden_trigger = {
+			owner = { is_player = yes }
+		}
+	}
+
+	# The AI's own are ordered by script (nd_pu_ai_monthly).
+	ai_value = 0
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}

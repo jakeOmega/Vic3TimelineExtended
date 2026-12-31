@@ -101,7 +101,7 @@ class ProgramPurchase(unittest.TestCase):
                                            "te_seat_program_steel_mult"))
 
     def test_scarcity_slows_the_step_and_every_shown_rate(self):
-        self.assertEqual(read(self.VALUES).count("multiply = nuclear_program_goods_factor"), 3)
+        self.assertEqual(read(self.VALUES).count("multiply = nuclear_program_goods_factor"), 2)
         step = block(read("common/scripted_effects/nuclear_weapon_effects.txt"), "nuclear_program_weekly_progress")
         self.assertIn("multiply = nuclear_program_goods_factor", step)
 

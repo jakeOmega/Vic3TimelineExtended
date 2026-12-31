@@ -511,6 +511,7 @@ NOT_ON_COUNTRY = {
     "te_seat_event_art_purchase": "the Seat of Government's building",
     "te_seat_station_purchase": "the Seat of Government's building",
     "te_seat_shelter_purchase": "the Seat of Government's building",
+    "te_plutonium_works_idle": "the Plutonium Works' building",
     "modifier_grid_station_*": "the grid transfer station's building",
     "te_demog_um_nexus_*": "the Mind Upload Nexus's building",
     "te_construction_market_capacity_modifier": "construction sites",

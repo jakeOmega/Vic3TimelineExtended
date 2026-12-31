@@ -4698,7 +4698,19 @@ goods_input_tools_mult = {
 	}
 }
 
-# Aerosol Injection's sulfur at the Seat of Government (te_seat_haze_purchase, 2026-12-31)
+# The Plutonium Works' goods when it runs below full output (te_plutonium_works_idle, 2026-12-31)
+goods_input_lead_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# The Plutonium Works' goods when it runs below full output (te_plutonium_works_idle, 2026-12-31),
+# and Aerosol Injection's sulfur at the Seat of Government (te_seat_haze_purchase)
 goods_input_sulfur_mult = {
 	decimals = 0
 	color = bad
@@ -4729,4 +4741,12 @@ goods_input_services_mult = {
 	game_data = {
 		ai_value = -250
 	}
+}
+
+# The plutonium a Plutonium Works makes in a year, in first-generation warheads (nd_pu_capacity)
+state_te_plutonium_add = {
+	color = good
+	percent = no
+	decimals = 1
+	script_only = yes
 }
