@@ -37,9 +37,10 @@ class CtEval(Eval):
     """The values with a country's readings: its variables, `laws` it holds, and technologies."""
 
     def __init__(self, laws=(), techs=(), grants=(), **variables):
-        env = {f"var:te_ct_{k}": v for k, v in variables.items() if k not in ("gdp", "radicals", "exposure", "arms", "legitimacy", "rebellion")}
+        env = {f"var:te_ct_{k}": v for k, v in variables.items() if k not in ("gdp", "unit", "radicals", "exposure", "arms", "legitimacy", "rebellion")}
         env |= {
             "gdp": variables.get("gdp", 0),
+            "te_institution_level_bur_value": variables.get("unit", 0),
             "radical_fraction": variables.get("radicals", 0),
             "modifier:country_org_exposure_add": variables.get("exposure", 0),
             "te_pa_on": False,
@@ -104,9 +105,9 @@ class DoctrineTest(unittest.TestCase):
         """Neither keeping a doctrine ready at Effort 0 nor dropping Effort after an attack is free."""
         for effort, ready in ((3, 0), (0, 100), (3, 100)):
             self.assertAlmostEqual(value("te_ct_authority_held", doctrine=POWERS, effort=effort, ready=ready), 120, places=1)
-            self.assertAlmostEqual(value("te_ct_cost_week", doctrine=PROTECTION, effort=effort, ready=ready, gdp=52e6), 3000, delta=1)
-        self.assertEqual(value("te_ct_cost_week", doctrine=POWERS, effort=3, gdp=52e6), 0)
-        self.assertAlmostEqual(value("te_ct_cost_week", doctrine=RECONCILIATION, effort=1, gdp=52e6), 1500, delta=1)
+            self.assertAlmostEqual(value("te_ct_bur_now", doctrine=PROTECTION, effort=effort, ready=ready, unit=400), 300, delta=1)
+        self.assertEqual(value("te_ct_bur_now", doctrine=POWERS, effort=3, unit=400), 0)
+        self.assertAlmostEqual(value("te_ct_bur_now", doctrine=RECONCILIATION, effort=1, unit=400), 150, delta=1)
 
     def test_readiness_moves_toward_effort(self):
         def after(months, **kw):
@@ -255,7 +256,7 @@ class EventTest(unittest.TestCase):
     def test_grants(self):
         self.assertEqual(value("te_ct_foil_chance", grants=["hunt", "quiet"]), 25)
         self.assertEqual(value("te_ct_authority_held", grants=["hunt"]), 20)
-        self.assertAlmostEqual(value("te_ct_cost_week", grants=["hunt"], gdp=52e6), 1000, delta=1)
+        self.assertAlmostEqual(value("te_ct_bur_now", grants=["hunt"], unit=400), 100, delta=1)
         self.assertEqual(value("te_ct_fear_cut", grants=["vow"]), 1.25)
         self.assertEqual(value("te_ct_soft_now", grants=["soft"]), 2)
         self.assertEqual(value("te_ct_credit_now", grants=["credit"]), 5)

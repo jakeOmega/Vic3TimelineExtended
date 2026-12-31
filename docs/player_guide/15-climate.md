@@ -391,7 +391,7 @@ traded synthetic coal and oil, which use the same goods as fossil fuels.
 | Public Transit | National | 150 | Transportation output +10%; oil input −5%; infrastructure built 10% faster; pops' automobiles add less infrastructure. |
 | Fossil-Fuel Divestment | National | 200 | Taxes on oil extraction +25%; coal and oil input −5%; household emissions −15%. |
 | Green Building Codes | National | 100 | Construction goods input +5%; electricity input −2.5%; household emissions −60%. |
-| Aerosol Injection | National | none | Masks warming for every country (below); Environmental Movement radicalism +10 percentage points. Costs 1% of GDP a year, listed under Climate Policy in the Budget panel's Breakdown tab. |
+| Aerosol Injection | National | none | Masks warming for every country (below); Environmental Movement radicalism +10 percentage points. Takes sulfur, oil, aeroplanes and engines, at most about 1% of GDP a year at base prices. |
 
 Carbon Removal Support funds the works in your own country, whether you lead
 your market or joined it. The policy itself removes no CO₂: staffed works must
@@ -429,9 +429,16 @@ coal and oil producers. Watch the actual emissions figure when judging them.
 
 Stratospheric Aerosol Injection hides warming instead of preventing it. Aircraft
 keep a haze of sulfate aerosols in the stratosphere, and the haze masks part of
-the warming for every country in the world. The countries running it together
-mask 1 °C for each fifth of world GDP among them, at most 2 °C and never more
-than the warming there is.
+the warming for every country in the world. All the fleets together mask at most
+2 °C, and never more than the warming there is.
+
+The cost is goods, which your Seat of Government buys. A degree takes 4,000
+sulfur, 4,000 oil, 500 aeroplanes and 1,000 engines a week, about £500,000 at
+base prices, whoever flies it. A fleet grows with its country's economy, one
+degree for each £2.6 billion of GDP, so a great power can cool the world alone
+for well under 1% of GDP a year and a small country can't make a difference.
+Where several countries fly, they share the work and the bill. Shortages of the
+goods thin your part of the haze by up to 60%.
 
 The mask builds up over a year or two, about two thirds of the way in the first
 year. The temperature the entry shows, the Climate Warming modifier, the tiers
@@ -523,8 +530,8 @@ The capture equipment's cost counts against the standard too: 4 points for each
 1% of GDP the first tier would take, at most 30, so a poor country that burns
 much coal and oil usually holds back.
 
-The AI doesn't start Aerosol Injection in default or once the haze is as thick
-as it can get, and stops it in default.
+The AI doesn't start Aerosol Injection in default, with a fleet that would hide
+less than 0.05 °C, or once the haze is as thick as it can get. It stops in default.
 
 A restless Environmental Movement moves the AI too. Once the movement's activism
 passes 50%, the AI adds up to 30 points, the full 30 at 75%, to one of the seven

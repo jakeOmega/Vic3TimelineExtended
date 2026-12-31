@@ -1645,8 +1645,10 @@ decides which options you see.
 | Put more into our own program | Falling | You hold none and could add a funding step | One more funding step |
 | Build shelters and civil defense | Falling | You hold none | Civil Defense, below |
 
-Build shelters and civil defense gives Civil Defense for ten years. It costs a
-weekly sum set when you choose it, about 0.26% of your GDP a year, and halves the
+Build shelters and civil defense gives Civil Defense for ten years. It costs
+the wardens' pay, about 0.08% of your GDP a year, set when you choose it, and
+steel and tools for the shelters, about £10,000 a week for every 50 million
+people. It halves the
 war-support drain of facing a nuclear-armed enemy without the bomb (see [War
 support from mod systems](13-military.md#war-support-from-mod-systems)). These
 events and The Last Warhead are listed in [Nuclear taboo event

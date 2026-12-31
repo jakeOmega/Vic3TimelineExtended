@@ -189,8 +189,10 @@ class UpkeepTests(unittest.TestCase):
         body = _text(VALUES)
         for name in self.COST_VALUES:
             block = _top_level_block(body, "%s = {" % name)
-            self.assertIn("add = covert_priority_cost_units", block, name)
+            self.assertIn("add = covert_bur_per_level", block, name)
             self.assertNotIn("covert_operations_active", block, name)
+
+        self.assertIn("value = covert_priority_cost_units", _top_level_block(body, "covert_bur_per_level = {"))
 
     def test_units_fall_back_to_the_pact_count_before_the_first_refresh(self):
         block = _top_level_block(_text(VALUES), "covert_priority_cost_units = {")

@@ -886,11 +886,17 @@ te_we_cup_w_3 = {
 	multiply = ch_we_bid_weight_3
 }
 
-# What the Games' building costs us a week: nothing for a host without a bid.
+# What an event's building costs us a week at today's prices: nothing for a host
+# without a bid.
+te_we_fair_cost = {
+	value = ch_we_fair_sets
+	multiply = ch_we_set_price
+}
 te_we_games_cost = {
-	value = 0
-	if = {
-		limit = { has_modifier = ch_we_games_building }
-		value = ch_we_weekly_cost
-	}
+	value = ch_we_games_sets
+	multiply = ch_we_set_price
+}
+te_we_cup_cost = {
+	value = ch_we_cup_sets
+	multiply = ch_we_set_price
 }

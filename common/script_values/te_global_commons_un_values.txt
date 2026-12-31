@@ -159,23 +159,32 @@ te_seabed_party_cooldown_left = {
 
 # ---- The Antarctic research station (§4) --------------------------------------------
 
-# The upkeep: a tenth of a percent of GDP a year, billed by the week as the UN
-# programmes are (un_program_expense_value bills 0.5%), never less than the
-# floor. The floor is the limit for a small country: about thirty countries
-# run real stations.
+# The upkeep: goods, the same for every country (owner, 2026-12-31; it was 0.1% of
+# GDP a year), bought by the Seat of Government (te_seat_station_purchase). A set
+# is 10 oil, 5 engines, 2.5 tools and 2.5 electronic components, 1,000 at base
+# price: 0.5 million a year, nothing to a great power and 1% of GDP for a country of
+# 50 million. About thirty countries run real stations.
 # Whaling station levels, for the Whalers' station (te_antarctic_whalers_open).
 te_antarctic_whaling_levels = {
 	value = "country_has_building_type_levels(bt:building_whaling_station)"
 }
-te_antarctic_station_upkeep_share = { value = 0.001 }
-te_antarctic_station_upkeep_floor = { value = 1000 }
+te_antarctic_station_sets = { value = 10 }
 
+te_antarctic_station_oil = { value = te_antarctic_station_sets multiply = 10 }
+te_antarctic_station_engines = { value = te_antarctic_station_sets multiply = 5 }
+te_antarctic_station_tools = { value = te_antarctic_station_sets multiply = 2.5 }
+te_antarctic_station_electronics = { value = te_antarctic_station_sets multiply = 2.5 }
+
+# What they cost a week at our market's prices (its tools at base), for the
+# tooltip and the AI.
 # Scope: country
 te_antarctic_station_upkeep_value = {
-	value = gdp
-	multiply = te_antarctic_station_upkeep_share
-	divide = 52
-	min = te_antarctic_station_upkeep_floor
+	value = 1000
+	add = { value = nd_upkeep_oil_up subtract = nd_upkeep_oil_down multiply = 400 }
+	add = { value = gw_aerosol_engines_up subtract = gw_aerosol_engines_down multiply = 300 }
+	add = { value = nd_upkeep_electronics_up subtract = nd_upkeep_electronics_down multiply = 200 }
+	multiply = te_antarctic_station_sets
+	min = 0
 }
 
 # The AI opens a station only with a weekly surplus this many times the upkeep.

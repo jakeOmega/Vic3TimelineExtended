@@ -62,9 +62,9 @@ nd_taboo_norm_champion = {
 	country_prestige_mult = 0.05
 }
 
-# A band event's "Build shelters and civil defence": 10 years, costing 5 of
-# the posture upkeep's units a week (multiplier = root.var:
-# nd_taboo_civil_defence_cost_cached); while it holds, an enemy's arsenal
+# A band event's "Build shelters and civil defence": 10 years of the
+# wardens' pay (multiplier = root.var:nd_taboo_civil_defence_cost_cached), and of
+# goods while it lasts (nd_taboo_shelter_sets); while it holds, an enemy's arsenal
 # drains our war support half as fast (zz_te_war_support_injections.txt).
 nd_taboo_civil_defence = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
