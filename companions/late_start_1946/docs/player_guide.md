@@ -1143,7 +1143,8 @@ already have the technology for them:
 
 Nor does it take Cooperative Ownership in a Communist one-party state while a Vanguardist rules
 it. Yugoslavia may from June 1950, if it has left the Soviet bloc. Under such a ruler the AI doesn't
-take Protected Speech, Right of Assembly or a voting law such as Labour Suffrage either.
+take Protected Speech, Right of Assembly or a voting law such as Labour Suffrage either. While
+Stalin rules, the Soviet AI doesn't take Communal Child-Rearing.
 
 The AI of a Communist country never takes State Eugenics Program or Traditional Vassalage, before
 1966 or after.
