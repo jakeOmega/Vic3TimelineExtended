@@ -4,7 +4,6 @@
 		power_bloc_mandate_progress_per_major_power_member_add = 2
 		power_bloc_mandate_progress_per_minor_power_member_add = 1
 		power_bloc_mandate_progress_per_insignificant_power_member_add = 1
-		power_bloc_cohesion_per_member_add = -1
 		power_bloc_can_use_diplomatic_alignment_bool = yes
 	}
 
@@ -39,19 +38,38 @@
 
 	on_created = {  }
 
+	# A union by treaty (power_blocs.md § "Diplomatic Framework"; figures in te_diplomatic_framework_values.txt).
+	# It opens low and grows with the years its members have spent together, a shared currency and all their
+	# governments' legitimacy. A danger they share helps, up to a limit. ROOT is the leader.
 	cohesion = {
 		add = {
-			add = 0.3
-			multiply = define:NPowerBlocs|COHESION_TARGET_MAX
+			add = te_df_coh_base
 			desc = POWER_BLOC_COHESION_BASE
 		}
 
 		add = {
-			add = legitimacy
-			divide = 100 # legitimacy max value
-			multiply = define:NPowerBlocs|COHESION_TARGET_MAX
-			multiply = 0.7
-			desc = POWER_BLOC_COHESION_LEGITIMACY_DIPLOMATIC
+			add = te_df_coh_years
+			desc = TE_POWER_BLOC_COHESION_DF_YEARS
+		}
+
+		add = {
+			add = te_df_coh_currency
+			desc = TE_POWER_BLOC_COHESION_DF_CURRENCY
+		}
+
+		add = {
+			add = te_df_coh_legitimacy
+			desc = TE_POWER_BLOC_COHESION_DF_LEGITIMACY
+		}
+
+		add = {
+			add = te_df_coh_threat
+			desc = TE_POWER_BLOC_COHESION_DF_THREAT
+		}
+
+		add = {
+			add = te_df_coh_size
+			desc = TE_POWER_BLOC_COHESION_DF_SIZE
 		}
 
 		add = {
@@ -68,7 +86,7 @@
 			}
 			divide = define:NDiplomacy|MIN_RELATIONS
 			multiply = define:NPowerBlocs|COHESION_TARGET_MAX
-			multiply = -1
+			multiply = -0.5
 			max = 0
 			desc = POWER_BLOC_COHESION_WORST_LEADER_RELATIONS
 		}
@@ -76,17 +94,9 @@
 		add = {
 			add = scope:power_bloc.power_bloc_worst_infamy
 			divide = define:NDiplomacy|INFAMY_THRESHOLD_PARIAH
-			multiply = -0.5
+			multiply = -0.4
 			multiply = define:NPowerBlocs|COHESION_TARGET_MAX
 			desc = POWER_BLOC_COHESION_WORST_INFAMY_DIPLOMATIC
-		}
-
-		add = {
-			add = scope:power_bloc.power_bloc_leader.infamy
-			divide = define:NDiplomacy|INFAMY_THRESHOLD_PARIAH
-			multiply = -0.5
-			multiply = define:NPowerBlocs|COHESION_TARGET_MAX
-			desc = POWER_BLOC_COHESION_LEADER_INFAMY
 		}
 	}
 
