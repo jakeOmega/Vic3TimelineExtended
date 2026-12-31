@@ -105,7 +105,7 @@ te_io_strength_raw = {
 		}
 		else_if = {
 			limit = { var:te_io_u_4 ?= 3 }
-			add = -0.5
+			add = -0.25
 		}
 	}
 	if = {
@@ -1187,12 +1187,8 @@ te_io_why_calls = {
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
 		if = {
-			limit = { scope:te_io_o.var:te_io_u_4 = 2 }
+			limit = { scope:te_io_o.var:te_io_u_4 >= 2 }
 			add = 5
-		}
-		else_if = {
-			limit = { scope:te_io_o.var:te_io_u_4 = 3 }
-			add = 10
 		}
 	}
 }

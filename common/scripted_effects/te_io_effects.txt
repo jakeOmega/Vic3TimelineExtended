@@ -59,7 +59,7 @@
 #   te_io_u_3  weight of a vote: 1 one each [1], 2 rank, 3 population, 4 GDP, 5 the member
 #              with the most prestige decides
 #   te_io_u_4  when members are called (defense): 1 any attack [1], 2 one for land or
-#              independence, 3 home soil occupied
+#              independence, 3 one on home soil (te_io_soil_struck)
 #   te_io_u_5  staying out (defense): 1 free, 2 relations, 3 prestige too, 4 and a vote on
 #              expelling it, 5 a little of its relations [5]
 #   te_io_u_6  attacking a member: 1 nothing [1; a start's organization 2], 2 the seat, 3
@@ -3131,7 +3131,8 @@ te_io_call_members = {
 }
 
 # The attack on the country stands, to be asked about again: a day after it opened, when the
-# play has its demand, and each month, when land may have been lost (te_io_covers).
+# play has its demand, a day after it became a war, when script can read which states are at stake
+# (te_io_war_opened), and each month, when land may have been lost (te_io_covers).
 # Scope: country, the one attacked.
 te_io_attack_note = {
 	set_variable = { name = te_io_pa value = scope:te_io_att }
