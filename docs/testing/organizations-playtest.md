@@ -158,3 +158,5 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 65. The same game against the earlier ones: organizations for defense still lose members now and then, and don't all grow past 30 members. If nobody ever leaves, lower `te_io_years_full`.
 66. A war of aggression (2026-12-31), an AI game: `debug.log` has `TE_SANCTIONS attacked` a day after a war on a recognized country opens, naming who opened the play, and none for a unification,
     an independence war or a country that only joined. Two years after such a war `cause_gone` follows. If great powers live under sanctions most of the time, shorten `te_sx_war_days`.
+67. Sanctions beside a treaty (2026-12-31): a start whose country holds investment rights or a trade privilege and is under `te_sx_lay` from the same partner still has the embargo two months on
+    (no `lost` line). If it is gone, the engine ends embargoes by a rule script can't waive: end the treaty in the start instead.

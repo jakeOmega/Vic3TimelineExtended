@@ -14,7 +14,7 @@ What `docs/superpowers/specs/2026-10-28-nuclear-crisis-rework-design.md` phase 1
 
 ## The crisis rework, phase 4b: four new disputes (2026-10-28)
 
-60. **The AI's new threats.** Over an observer run, count crises by dispute (`type=crisis_tick` logs `dispute=`). Since 2026-12-31 a threat that isn't in defence needs everything in its favour (`nd_ai_coercion_favored`), so expect at most a handful in a century of deployment, claims, covert, proliferation, orbital and coercive war or play crises together, all at a taboo below 30 against an unarmed target with no armed friend. None at all is fine; more than that points to `nd_ai_coercion_window_percent`. Also check that an AI guarantor whose guarantee shares a treaty with an alliance never concedes a deployment crisis.
+60. **The AI's new threats.** Over an observer run, count crises by dispute (`type=crisis_tick` logs `dispute=`). Since 2026-12-31 a threat that isn't in defence needs everything in its favour (`nd_ai_coercion_favored`), so expect at most a handful in a century of deployment, claims, covert, proliferation, orbital and coercive war or play crises together, all at a taboo below 30 (proliferation: at 50 or more) against an unarmed target with no armed friend. None at all is fine; more than that points to `nd_ai_coercion_window_percent`. Also check that an AI guarantor whose guarantee shares a treaty with an alliance never concedes a deployment crisis.
 
 ## The crisis rework, phase 4c: trades (2026-10-29)
 
@@ -72,6 +72,7 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 ## How often the AI strikes first (2026-12-31)
 
 145. **A decision is a strike.** Over a long observer run, each `action=first_use_decided` is followed within about two months by `action=first_use_ordered` or a strike by the same country, unless the war ended or its laws forbid it. Decisions should be a handful in a century; count them and the wars behind `action=strike_eligible`, which now marks a war in which the AI may consider a strike, to replace the guesses in `nuclear_first_use_odds.py`. Fails without a trace in play: too many or none.
+146. **The Seat of Government buys the deterrent's goods.** For an armed country, read a `TE_NUCLEAR: type=upkeep` line and the save of the same month. The building's steel is 4 × `goods_sets` × its staffing (oil 5, explosives 4, electronic components 5), `sets_bought` is `goods_sets` × staffing, and `charged` is `weekly` less `sets_bought` × `goods_price`. A country without weapons buys none, and one that gives up its last warhead buys none a month later. BROKEN if `charged` stays at `weekly` while the building buys: `occupancy` reads 0, so the goods are paid twice.
 
 ## The stand-down's two steps (#761, 2026-12-22)
 

@@ -17,6 +17,23 @@ te_df_sits_with = {
 	te_df_in_union = yes
 }
 
+# SCOPE: country, a member; scope:te_df_fellow, another. Nothing real stands between them: no war, no rivalry, and relations
+# better than poor.
+te_df_on_fair_terms = {
+	NOT = { has_war_with = scope:te_df_fellow }
+	NOT = { has_diplomatic_pact = { who = scope:te_df_fellow type = rivalry } }
+	"relations(scope:te_df_fellow)" > relations_threshold:poor
+}
+# ...and yet the AI has it down to conquer or dominate. It picks whom by strategy and culture, whatever the bloc.
+te_df_schemes_against_fellow = {
+	NOT = { this = scope:te_df_fellow }
+	OR = {
+		has_secret_goal = { who = scope:te_df_fellow secret_goal = conquer }
+		has_secret_goal = { who = scope:te_df_fellow secret_goal = dominate }
+	}
+	te_df_on_fair_terms = yes
+}
+
 # SCOPE: country, the leader. The members' prestige together is at least that of the least of the powers at $RANK$
 # (major_power, great_power) or above. The scripted rules ask it (common/scripted_rules/00_scripted_rules.txt), of a
 # leader below the rank only.

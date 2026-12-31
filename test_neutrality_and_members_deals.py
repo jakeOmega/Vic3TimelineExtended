@@ -89,6 +89,8 @@ class MembersDealsTest(unittest.TestCase):
                 self.assertEqual((seen, ends), (1, 1))
                 text, named = re.subn(rf"\n\tmutual_exclusions = \{{\s*{name}\s*\}}|\t\t{name}\n", "", text)
                 self.assertEqual(named, 1)
+                # Two of them rule an embargo out, so neither is signed under sanctions (te_sx_may_deal).
+                text = re.sub(r"\n\t\tcustom_tooltip = \{\s*text = te_sx_no_deal_tt\s*te_sx_may_deal = yes\s*\}", "", text)
                 with tempfile.TemporaryDirectory() as folder:
                     path = Path(folder) / "a.txt"
                     path.write_text(text, encoding="utf-8")

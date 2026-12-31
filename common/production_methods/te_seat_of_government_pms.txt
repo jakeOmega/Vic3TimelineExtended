@@ -1,6 +1,8 @@
 ﻿# The Seat of Government's one method. The 1 unit of art is LOAD-BEARING: script
 # scales it with te_seat_art_purchase (goods_input_fine_art_mult), and an _add
-# from script moves no goods. At -1 the building buys nothing.
+# from script moves no goods. At -1 the building buys nothing. The steel, oil,
+# explosives and electronic components are one goods set of the nuclear deterrent
+# (nd_upkeep_goods_price), scaled the same way by te_seat_nuclear_purchase.
 #
 # A hundred people, so that the smallest country can staff it; the job
 # attractiveness keeps them there, since the purchase follows the staffing.
@@ -10,6 +12,10 @@ pm_te_seat_of_government = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_fine_art_add = 1
+			goods_input_steel_add = 4
+			goods_input_oil_add = 5
+			goods_input_explosives_add = 4
+			goods_input_electronic_components_add = 5
 		}
 		unscaled = {
 			building_job_attractiveness_mult = 5

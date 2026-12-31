@@ -4551,6 +4551,7 @@
  te_seabed_survey_data_desc:0 "Charts and samples of a worked seabed field are in the hands of our engineers."
  te_seabed_tender_inquiry_desc:0 "The mine's support fleet is in port while an inquiry looks into the loss of one of its vessels."
  te_seat_art_purchase_desc:0 "What the state's cultural programs buy, set by how many of them run."
+ te_seat_nuclear_purchase_desc:0 "What the upkeep of our nuclear weapons buys, set by the arsenal and its posture."
  te_security_cooperation:0 "Security Cooperation"
  te_security_cooperation_article_short_desc:0 "Both countries will warn each other of extremists"
  te_security_cooperation_desc:0 "A mutual agreement between the police forces of two countries to pass on what they learn about extremists who work across borders."

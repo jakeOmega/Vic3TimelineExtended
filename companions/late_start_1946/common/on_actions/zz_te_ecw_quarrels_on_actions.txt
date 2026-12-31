@@ -13,6 +13,39 @@ te_ecw_quarrels_month = {
 		game_date < 1958.1.1
 	}
 	effect = {
+		# North Korea's big industry became the state's on August 10, 1946
+		if = {
+			limit = {
+				game_date < 1947.8.1
+				NOT = { has_global_variable = te_ecw_sent_95 }
+				c:NKO ?= { te_ecw_zone_without_a_plan = yes }
+			}
+			set_global_variable = te_ecw_sent_95
+			c:NKO = { trigger_event = { id = te_ecw.95 days = 9 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1948.3.1
+				has_global_variable = te_ecw_sent_95
+				NOT = { has_global_variable = te_ecw_checked_zone_NKO }
+			}
+			set_global_variable = te_ecw_checked_zone_NKO
+			te_ecw_check_zone = { TAG = NKO }
+		}
+		# East Germany's came with its name (te_ls_germany.6)
+		if = {
+			limit = {
+				c:GSV ?= {
+					has_variable = te_late_start_divided_germany
+					NOT = { has_variable = te_ecw_plan_is_new }
+				}
+				game_date >= 1951.1.1
+				NOT = { has_global_variable = te_ecw_checked_zone_GSV }
+			}
+			set_global_variable = te_ecw_checked_zone_GSV
+			te_ecw_check_zone = { TAG = GSV }
+		}
+
 		# The Soviet note on the Straits reached Ankara on August 7, 1946
 		if = {
 			limit = {

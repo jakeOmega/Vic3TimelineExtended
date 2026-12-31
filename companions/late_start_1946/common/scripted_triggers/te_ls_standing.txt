@@ -1,0 +1,32 @@
+﻿# Country scope: it or a subject of it holds the main part of the state region LAND. Half a million people leave out the islands
+# that stay British beside Ceylon. Rebels don't count as a loss before they have won
+te_ls_rules = {
+	s:$LAND$ = {
+		any_scope_state = {
+			state_population >= 500000
+			owner = {
+				OR = {
+					this = c:GBR
+					is_subject_of = c:GBR
+					is_revolutionary = yes
+					is_secessionist = yes
+				}
+			}
+		}
+	}
+}
+
+# Any scope: whoever holds LAND now is on good terms with Britain or in its bloc
+te_ls_parted_as_friends = {
+	s:$LAND$ = {
+		any_scope_state = {
+			state_population >= 500000
+			owner = {
+				OR = {
+					"relations(c:GBR)" >= relations_threshold:amicable
+					is_in_same_power_bloc = c:GBR
+				}
+			}
+		}
+	}
+}

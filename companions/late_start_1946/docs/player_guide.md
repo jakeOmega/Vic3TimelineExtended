@@ -71,7 +71,7 @@ The map shows who controlled the land, not who claimed it.
 
 Britain's empire is the largest. Canada, Australia, New Zealand and South Africa
 are dominions, and for twenty years the Statute of Westminster keeps anyone from
-lowering their autonomy. British India, Burma, Ceylon, Newfoundland and Transjordan are
+lowering their autonomy. Canada can ask for full independence in December 1949. British India, Burma, Ceylon, Newfoundland and Transjordan are
 subjects, and Britain owns most of its African colonies outright. The princely
 states are part of British India.
 
@@ -147,10 +147,17 @@ can also offer France an alliance against anyone, which is an ordinary defensive
 ### Standing in the world
 
 Three countries' prestige is adjusted for what economies, armies and fleets don't show.
-The Soviet Union has 25% more until January 1956, for the army that took Berlin. Britain
+The Soviet Union has 25% more, for the army that took Berlin. That fades from December
+1955 and is gone ten years later. Britain
 has 10% less, which fades by January 1951, because it can't pay for its empire. Italy
 has 30% less, which fades by January 1956, because it lost the war. The United States
 opens far ahead of everyone, and the Soviet Union opens second and Britain third.
+
+Britain pays in prestige for each large colony it loses: 15% for India, and 5% each for
+Burma, Ceylon, the Sudan, Malaya, the Gold Coast, Nigeria, Tanganyika, Uganda and Kenya. If
+the new country is on good terms with Britain or in its bloc, that is 12% and 4%. A colony
+counts as lost once it is no longer Britain's or a subject's. In each year without a loss
+half a point comes back. [Suez](#suez) can cost Britain and France more.
 
 ### War damage
 
@@ -614,6 +621,25 @@ A British army in Egypt is one of five grievances that bring out the Free Office
 July 1952. The others are a lost war, the fight at Ismailia, estates worked by tenants and a
 garrison kept in Cairo. Any two are enough.
 
+### Suez
+
+From July 1956 Egypt decides whether to take over the Suez Canal, or a year later if the
+British never agreed to leave. If it does, France may draw up a plan with Israel in
+October, and Britain decides whether to land at Port Said. No war appears on the map. The United
+States and the Soviet Union answer within two weeks, and then Britain stops or goes on.
+
+| How it ends | What it costs |
+|---|---|
+| Britain lands and withdraws | Britain 20% of its prestige, and France 10% if it took part |
+| Britain goes on although the United States has cut off its loans | 10% of its prestige, 3% of its GDP, 15 infamy and a costly garrison for five years |
+| Britain goes on and the United States doesn't object | 15 infamy and the garrison |
+| Britain lets Egypt keep the canal | 8% of its prestige, but better relations with Egypt |
+| Britain founds an association of users | 5% of its prestige, and 10% less influence for two years |
+
+One percentage point of prestige comes back each year. Egypt gains prestige for ten years by
+keeping the canal, and more if the British withdraw. If you play Britain, look at what the
+Americans have done before you decide to go on.
+
 ### The Two Protectorates
 
 Morocco and Tunisia ask France for independence. France decides about both in March
@@ -703,6 +729,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | After Stalin's death | The Morning Bulletin from Moscow | How to treat his successors |
 | Summer 1953 | Tanks in the Leipziger Strasse | How to answer the rising in East Germany |
 | October 1954 | Twelve Divisions | A sovereign West Germany, in NATO or outside it |
+| November 1956 | The Pound on Monday | Whether to stop a British landing in Egypt |
 
 Questions at home come up beside these. These are the ones with the longest reach.
 
@@ -757,8 +784,10 @@ are few and your towns still damaged.
 | A hundred days later | The Stalinallee Walks Out | How to meet the rising in East Germany |
 | April 1955, and every two years while you stay | A Chancellor in Moscow | Whether to leave Austria, and at what price |
 | May 1955 | The Treaty in Warsaw | How to answer West Germany's sovereignty |
+| November 1956 | A Letter to London | Whether to threaten Britain with rockets over Egypt |
 
-First Lightning follows your nuclear program, not the calendar, so more funding brings it sooner.
+First Lightning follows your nuclear program, not the calendar, so more funding brings it sooner. With the funding
+you start with it comes about the end of 1949.
 
 The party picks who leads your interest groups until 1966, except the Devout and the Landowners:
 most are Vanguardists, who want single-party rule, and about one in seven is a Communist, who would
@@ -816,6 +845,7 @@ Meanwhile the empire asks its questions one after another.
 | July 1948 | Dakotas to Gatow | Whether the RAF joins the airlift |
 | April 1949 | Our Own Bloc or Theirs | Join NATO and wind up your bloc, take a pact, or decline |
 | November 1949 | Half a Vote from Haiti | One free Libya, a divided one, or none |
+| December 1949 | A Letter from Ottawa | Independence for Canada, if it asks: now, in two years, or never |
 | April 1950 | General Briggs's Plan | Guarded villages or more patrols in Malaya |
 | May 1950 | The French Plan | Whether to join the coal and steel pool |
 | If the Americans fight in Korea | A Brigade for Korea | Soldiers, a hospital, or nothing |
@@ -830,6 +860,8 @@ Meanwhile the empire asks its questions one after another.
 | October 1954 | The Memorandum of London | Italy, independence or your troops for Trieste, if it is still yours |
 | Late 1954 | Four Divisions on the Rhine | Whether your army stays in Germany, if France asks for it |
 | July 1955 | Fifty-One Seats of Fifty-Two | When Malaya goes free |
+| October 1956 | Before the Winter Storms | Whether to land at Port Said, if Egypt has taken the canal |
+| November 1956 | Midnight, London Time | Whether to stop there |
 | March 1957 | A Name from an Older Empire | Whether the Gold Coast becomes Ghana |
 
 Partition gives Pakistan Sindh, the northwest frontier, Baluchistan, the western
@@ -869,6 +901,7 @@ government.
 | Late 1954 | Germans in Uniform | Whether West Germany may join NATO |
 | February 1956 | Tomatoes in Algiers | Whether to send conscripts to Algeria |
 | March 1956 | Two Protectorates | Freedom for Morocco and Tunisia, a delay, or neither |
+| October 1956 | The General's Plan | Whether to go to war for the Suez Canal with Israel and Britain |
 | January 1957 | The Casbah | Paratroops, police or a truce in Algiers |
 | May 1958 | The Balcony in Algiers | De Gaulle, the parliament, the generals, or leave Algeria |
 | September 1959 | Three Choices | Whether the Algerians may choose |
@@ -890,6 +923,13 @@ These countries mostly answer for themselves in stories that others begin.
 | Austria | 1955, or whenever Moscow leaves | Austria Is Free | Neutrality, NATO, or no promise |
 | Newfoundland | July 1948 | The Second Ballot | Join Canada, govern yourselves, or stay a colony |
 | Canada | Spring 1949 | A Tenth Province | Whether to take Newfoundland |
+| Canada | December 1949 | The Judges in London | Ask for full independence with an alliance, ask for it without one, or stay a dominion |
+
+A Canada that Britain sets free leaves Britain's market. Its oil, grain and metals lose their
+British buyers, and Britain has to find them elsewhere. For ten years Canada sells the United
+States by treaty most of the oil, grain and metals it can't use. Its government also opens 24
+levels of Trade Centers, mainly to find new buyers for its cars. With an alliance, Canada and
+Britain sign a defensive pact for 20 years. If Britain is in NATO, Canada takes a seat of its own there.
 
 The Popular Front in Italy wins about once in fifteen campaigns if everyone does
 what they did, and three times in five if nobody interferes. If it governs, Italy
@@ -976,6 +1016,9 @@ Egypt. The war of 1948 and the canal have [journal entries](#the-war-for-palesti
 | Iran | 1953 | The Second Attempt, or A Colonel at Midnight | What follows a coup that worked, or one that failed |
 | Egypt | June 1953 | The Child King | A republic, or the officers back in barracks |
 | Egypt | March 1954 | A General with a Pipe | Nasser, Naguib and parliament, or both |
+| Egypt | July 1956 | The Frenchman's Canal | Take the Suez Canal, ask for half of its tolls, or give it to a board |
+| Israel | October 1956 | Across the Sinai Desert | Whether to attack Egypt with France and Britain |
+| Egypt | November 1956 | Parachutes over Port Said | Arm the town and block the canal, or save the army |
 
 If Britain accepts the partition of Palestine, Israel becomes independent in most of
 it. Transjordan takes the hill country west of the Jordan, and the Arab states turn
@@ -1024,6 +1067,7 @@ China's story is in [its own section](#china-the-truce-and-the-war), and Korea's
 | Communist China | May 1946 | Settling Accounts | Whether to divide the land now |
 | China | June 1946 | The Term Runs Out | War, another year, a line, or one government |
 | China and Communist China | During their war | What Can Still Be Held, or At the River | Whether to offer or accept a line |
+| North Korea | August 1946 | What the Japanese Left | Nothing: Moscow gives you Command Economy, unless you have left it |
 | South Korea | February 1949 | Whose Rice Fields | Land reform |
 | North Korea | April, 1950 to 1953 | South of the Parallel, then Four in the Morning | Whether to attack |
 | Japan | February 1946 | The Garden of the Foreign Minister | Take the American constitution, bargain, or refuse |
@@ -1132,6 +1176,12 @@ its bloc in Europe, counted from the day it joined, wherever the AI plays both s
 neither camp opens a war in Europe against the other before about 1955. A player on
 either side has no such truce.
 
+### Until the nuclear taboo is established
+
+The AI doesn't threaten a country over its nuclear program, or demand by treaty or in a war
+that it stop, while the nuclear taboo is below 50. It starts near 20 and is unlikely to get
+there before the 1970s, so no AI stops the Soviet or the British bomb that way. You can.
+
 ### Until 1966
 
 Until January 1, 1966, the AI may not form these countries, although some
@@ -1143,7 +1193,8 @@ already have the technology for them:
 
 Nor does it take Cooperative Ownership in a Communist one-party state while a Vanguardist rules
 it. Yugoslavia may from June 1950, if it has left the Soviet bloc. Under such a ruler the AI doesn't
-take Protected Speech, Right of Assembly or a voting law such as Labour Suffrage either.
+take Protected Speech, Right of Assembly or a voting law such as Labour Suffrage either. While
+Stalin rules, the Soviet AI doesn't take Communal Child-Rearing.
 
 The AI of a Communist country never takes State Eugenics Program or Traditional Vassalage, before
 1966 or after.
@@ -1161,7 +1212,8 @@ whether to demand it back. Germany can free Austria, keep it as a protectorate f
 infamy, or refuse for 30.
 
 West Germany and East Germany still appear in 1949, because an event makes them. One
-neutral Germany can still come from an event too.
+neutral Germany can still come from an event too. East Germany gets Command Economy as it
+appears, if it still belongs to a Soviet Union with a planned economy.
 
 ### Until the question is asked
 

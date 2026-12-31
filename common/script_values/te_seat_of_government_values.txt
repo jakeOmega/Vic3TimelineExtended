@@ -8,9 +8,52 @@ te_seat_art_units = {
 	min = 0
 }
 
+# A throughput bonus scales a building's purchases too (Great Britain bought
+# 1.01 times its order in the 1946 test game of 2026-12-31), so each order is
+# divided by it.
+te_seat_throughput_factor = {
+	value = 1
+	capital ?= {
+		b:building_te_seat_of_government ?= { add = modifier:building_throughput_add }
+	}
+	min = 0.1
+}
+
 # The multiplier on te_seat_art_purchase. The method's own line is 1 unit, so -1
 # is no purchase at all.
 te_seat_art_mult = {
 	value = te_seat_art_units
+	divide = te_seat_throughput_factor
 	subtract = 1
+}
+
+# The nuclear deterrent's goods, in sets a week (nuclear_deterrence_values.txt,
+# UPKEEP). The method's four lines are one set.
+te_seat_nuclear_sets_wanted = {
+	value = 0
+	if = {
+		limit = { nd_posture_in_force = yes }
+		add = nd_upkeep_goods_sets
+	}
+	min = 0
+}
+
+te_seat_nuclear_mult = {
+	value = te_seat_nuclear_sets_wanted
+	divide = te_seat_throughput_factor
+	subtract = 1
+}
+
+# The sets it really buys: the last order, at the building's staffing. None
+# without the building, or once the variable is gone.
+te_seat_nuclear_sets_bought = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seat_nuclear_sets }
+		capital ?= {
+			b:building_te_seat_of_government ?= { add = occupancy }
+		}
+		multiply = var:te_seat_nuclear_sets
+	}
+	min = 0
 }

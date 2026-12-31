@@ -9215,6 +9215,16 @@ te_seat_art_purchase = {
 	goods_input_fine_art_mult = 1
 }
 
+# The nuclear deterrent's goods, on the same building: the goods sets a week less
+# the 1 its method buys (te_seat_nuclear_refresh).
+te_seat_nuclear_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_steel_mult = 1
+	goods_input_oil_mult = 1
+	goods_input_explosives_mult = 1
+	goods_input_electronic_components_mult = 1
+}
+
 # Sponsor Kindred Organizations' influence, declared at 1 while it runs;
 # ch_program_influence_cost restates it for the gate.
 ch_sponsor_orgs_influence = {

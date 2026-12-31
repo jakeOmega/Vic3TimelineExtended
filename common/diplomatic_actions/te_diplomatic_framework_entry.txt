@@ -390,6 +390,14 @@ REPLACE:invite_to_power_bloc = {
 				else = {
 					value = -50
 				}
+				if = {	# TE: a member with no quarrel to name doesn't leave over a plan of its own
+					limit = {
+						te_df_sits_with = { L = scope:actor }
+						scope:actor = { save_temporary_scope_as = te_df_fellow }
+						te_df_on_fair_terms = yes
+					}
+					min = te_df_ai_attitude_floor
+				}
 			}
 
 			add = {

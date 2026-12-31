@@ -79,6 +79,14 @@ class EntryTest(unittest.TestCase):
         self.assertFalse(self.check("te_mon_union_is_holdout"))
         self.assertFalse(self.check("te_mon_union_is_pressed"))
 
+    def test_adopting_ends_the_opt_out(self):
+        self.s.run("te_mon_union_give_opt_out", self.member)
+        self.assertTrue(self.check("te_mon_union_opt_out_stands"))
+        self.member.vars["te_mon_union_member"] = 1
+        self.assertFalse(self.check("te_mon_union_opt_out_stands"), "the monthly sync clears one that outlasted adoption")
+        effects = definitions("common/scripted_effects/te_monetary_union_effects.txt")
+        self.assertIn("te_mon_effect_union_drop_opt_out", str(effects["te_mon_effect_union_adopt"]))
+
     def test_support_is_even_when_nothing_moves_it(self):
         self.assertEqual(self.value("te_mon_union_support"), 50)
         self.assertEqual(self.value("te_mon_union_adopt_radicals"), 0)

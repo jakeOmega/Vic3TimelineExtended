@@ -3018,7 +3018,19 @@ te_io_ai_move = {
 						}
 						save_scope_as = te_io_c
 						save_scope_as = te_io_subj
-						te_io_motion = { M = 7 }
+						save_scope_as = te_sx_t
+						if = {
+							limit = {
+								scope:te_io_mover = { te_sx_ai_cares_fully = yes }
+							}
+							te_io_motion = { M = 7 }
+						}
+						else = {
+							random = {
+								chance = te_sx_ai_claim_share
+								te_io_motion = { M = 7 }
+							}
+						}
 					}
 				}
 			}
