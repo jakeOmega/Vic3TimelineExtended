@@ -49,6 +49,12 @@ NAI = {
 	# university levels a year with reserves under a tenth and 1 to 2 with more, at like surpluses. The budget AI's
 	# ratio test (income 1.2 times expenses, or a surplus of 15,000) still holds each addition.
 	MONEY_SPENDING_MIN_GOLD_RESERVE_FRACTION_TO_ADD_SHOULD_HAVE = 0.02		# vanilla 0.1
+
+	# An AI leader expels a member scoring this much. Vanilla's 100 is reached by low cohesion alone (5 for each point
+	# under 40), so a Diplomatic Framework, which opens at 15 to 25, would throw its members out. One figure for every
+	# bloc, as the engine has no other: a hopeless member (low cohesion, poor relations, no leverage) still goes.
+	# The 1946 and 2026 starts have used the same figure.
+	POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD = 250		# vanilla 100
 }
 
 NPolitics = {

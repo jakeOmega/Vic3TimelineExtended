@@ -1,0 +1,54 @@
+﻿# VANILLA FIX: docs/vanilla/vanilla_known_bugs.md § "Vanilla bugs the mod fixes".
+#
+# Whether the AI has a reason not to oppose a law. For a law another country imposes, vanilla compares
+# `imposed_law` (a law) with `scope:law.type` (a law type), which fails and logs an error every time, so a
+# forced law was never such a reason. The one line marked MOD compares law with law, as vanilla's own
+# ai_has_enact_weight_modifier_journal_entries does. The rest is vanilla's.
+#
+# A bare copy in a file that sorts before vanilla's 00_ai_triggers.txt: the first one read wins. Delete it once
+# vanilla compares like with like (test_vanilla_forced_law_fix.py fails then).
+
+ai_has_reasons_to_not_oppose_law = {
+	OR = {
+		has_law_commitment = scope:law.type
+		any_political_movement = {
+			law_enactment_stance = {
+				law = scope:law.type
+				value > neutral
+			}
+			OR = {
+				political_movement_radicalism >= 0.75
+				AND = {
+					political_movement_radicalism >= 0.25
+					any_influenced_interest_group = {
+						is_in_government = yes
+					}
+					relevant_law_is_critical_to_modernization = yes
+				}
+			}
+		}
+		AND = {
+			has_journal_entry = je_government_petition
+			var:desired_law_var ?= scope:law
+		}
+		AND = {
+			OR = {
+				has_journal_entry = je_government_petition_negotiation_version
+				has_journal_entry = je_government_petition_negotiation_version_b
+			}
+			any_interest_group = {
+				has_variable = desired_law_var
+				var:desired_law_var ?= scope:law
+			}
+		}
+		AND = {
+			OR = {
+				has_journal_entry = je_law_imposition
+				has_journal_entry = je_british_dictate_law
+			}
+			imposed_law ?= scope:law	# MOD
+		}
+		je_tsarpoints_ai_wants_law = yes
+		congress_poland_ai_wants_law = yes
+	}
+}
