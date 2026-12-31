@@ -75,6 +75,8 @@ te_modern_start_eu_own_cohesion = {
 	value = te_df_coh_base
 	add = te_df_coh_years
 	add = te_df_coh_currency
+	# Takes back what Monetary Union II adds for each member, or the euro counts twice
+	add = te_df_coh_principle
 	add = te_df_coh_legitimacy
 	add = te_df_coh_threat
 	add = te_df_coh_size

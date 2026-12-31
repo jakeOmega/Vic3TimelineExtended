@@ -45,6 +45,11 @@ def script(name):
     return (MOD / "common" / name).read_text(encoding="utf-8-sig")
 
 
+def script_event(name):
+    text = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig")
+    return text.split(f"\n{name} = {{")[1].split("\n}")[0]
+
+
 class EconomyTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -195,7 +200,7 @@ class EuropeanUnionTest(unittest.TestCase):
         theirs = identity.split("identity_diplomatic = {")[1].split("\n\tcohesion = {")[1].split("\n\t}")[0]
         own = values.split("te_modern_start_eu_own_cohesion = {")[1].split("\n}")[0]
         self.assertEqual(set(re.findall(r"te_df_coh_\w+", theirs)), set(re.findall(r"te_df_coh_\w+", own)))
-        self.assertEqual(8, theirs.count("desc = "), "a new term: add it to te_modern_start_eu_own_cohesion")
+        self.assertEqual(9, theirs.count("desc = "), "a new term: add it to te_modern_start_eu_own_cohesion")
 
 
 class MoneyTest(EconomyTest):
@@ -239,8 +244,8 @@ class MoneyTest(EconomyTest):
         event = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig")
         self.assertIn("te_mon_effect_union_adopt = yes", event.split("te_modern_start_nations.13 = {")[1])
         kept = set(re.findall(r"te_modern_start_keep_own_money = \{ TAG = (\w+) \}", script("scripted_effects/te_modern_start_economy.txt")))
-        self.assertEqual({"CZE", "HUN", "POL", "ROM", "SWE"}, kept)
-        self.assertFalse((kept | {"DEN"}) & adopters)
+        self.assertEqual({"CZE", "DEN", "HUN", "POL", "ROM", "SWE"}, kept)
+        self.assertFalse(kept & adopters)
         self.assertGreater(len(adopters), 15)
         self.assertEqual([], [t for t in sorted(adopters | {"GER"}) if self.money.rows()[t]["peg"]])
 
@@ -575,15 +580,16 @@ class ProductionMethods(unittest.TestCase):
 
     def test_members_with_their_own_money_are_held_back_before_the_ai_acts(self):
         setup = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_setup = {")[1].split("\n}")[0]
-        for tag in ("CZE", "HUN", "POL", "ROM", "SWE"):
+        for tag in ("CZE", "DEN", "HUN", "POL", "ROM", "SWE"):
             self.assertIn(f"te_modern_start_keep_own_money = {{ TAG = {tag} }}", setup)
-        self.assertIn("c:DEN ?= { te_mon_union_give_opt_out = yes }", setup)
+        # The AI gives an opt-out up from 60 support, and Denmark's reads 61 until its survey is set
+        self.assertNotIn("te_mon_union_give_opt_out", setup)
 
     def test_support_for_the_euro_waits_for_the_members(self):
-        """It counts them, so it is set after they adopt, for the six outside, and before the check reads it."""
+        """It counts them, so it is set days after they adopt, for the six outside, and checked there: an election moves it."""
         text = script("scripted_effects/te_modern_start_economy.txt")
         block = text.split("te_modern_start_euro_support = {")[1].split("\n}")[0]
-        self.assertIn("var:te_mon_union_adopters >= 15", block)
+        self.assertLess(block.index("te_mon_union_set_support"), block.index("c:DEN ?= { te_mon_union_give_opt_out = yes }"))
         said = dict(re.findall(r"c:(\w+) \?= \{ te_mon_union_set_support = \{ TO = (\d+) \} \}", block))
         self.assertEqual({"CZE", "DEN", "HUN", "POL", "ROM", "SWE"}, set(said))
         names = {"CZE": "Czechia", "DEN": "Denmark", "HUN": "Hungary", "POL": "Poland", "ROM": "Romania", "SWE": "Sweden"}
@@ -591,7 +597,11 @@ class ProductionMethods(unittest.TestCase):
         for tag, share in said.items():
             self.assertIn(f"| {names[tag]} | {share}% |", method)
         month = script("on_actions/zz_te_modern_start_on_actions.txt")
-        self.assertLess(month.index("te_modern_start_euro_support = yes"), month.index("te_modern_start_euro_check = yes"))
+        self.assertLess(month.index("id = te_modern_start_nations.13 }"), month.index("id = te_modern_start_nations.14 days = 3 }"))
+        event = script_event("te_modern_start_nations.14")
+        self.assertLess(event.index("te_modern_start_euro_support = yes"), event.index("te_modern_start_euro_support_check = yes"))
+        check = text.split("te_modern_start_euro_support_check = {")[1].split("\n}")[0]
+        self.assertEqual(said, dict(re.findall(r"te_modern_start_supports_euro = \{ TAG = (\w+) SHARE = (\d+) \}", check)))
 
     def test_methods_need_no_power_on_the_opening_day(self):
         """The copies are the main mod's methods but for the need of electricity or digital access, and cover all in use."""

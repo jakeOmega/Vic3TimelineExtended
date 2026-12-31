@@ -19,6 +19,7 @@ te_modern_start_found_organizations = {
 			set_variable = { name = te_io_u_5 value = 3 }
 			set_variable = { name = te_io_u_6 value = 2 }
 			set_variable = { name = te_io_u_11 value = 3 }
+			set_variable = { name = te_io_rd value = 20 }
 			set_variable = { name = te_io_hr value = 1 }
 			set_variable = { name = te_io_rg value = 1 }
 			set_variable = { name = te_io_rg_21 value = 1 }

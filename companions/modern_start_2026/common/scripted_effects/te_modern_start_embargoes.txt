@@ -84,6 +84,7 @@ te_modern_start_embargoes_check = {
 # sanctions need to know (its docs/systems/mod_systems/sanctions.md). They are years old, so nobody is told of them as news
 te_modern_start_sanctions_causes = {
 	c:RUS ?= { te_sx_took_from = { WHOM = c:UKR } }
+	c:RUS ?= { te_sx_attacked = { WHOM = c:UKR } }
 	c:USA ?= {
 		active_law:lawgroup_trade_policy ?= {
 			add_amendment = { type = amendment_sanctions_act sponsor = PREV.ig:ig_armed_forces cooldown = 0 }

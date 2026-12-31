@@ -1,0 +1,35 @@
+﻿# No scope. The members of a union by treaty (the main mod's Diplomatic Framework) don't plan to conquer one another. The AI picks whom it
+# would conquer by strategy and culture, whatever the bloc: in test games 30 and 33 Austria, German by culture and out for land, had
+# plans for Germany. That makes it hostile, which takes 1000 off its wish to stay in the bloc (the threshold is -600,
+# zz_te_modern_start_defines.txt), and on January 8 it left the EU. docs/ties_method.md, "No designs on a fellow member"
+te_modern_start_no_designs_in_unions = {
+	every_country = {
+		limit = {
+			is_player = no
+			te_df_in_union = yes
+		}
+		save_scope_as = te_modern_start_designer
+		every_country = {
+			limit = {
+				te_df_sits_with = { L = scope:te_modern_start_designer }
+				save_temporary_scope_as = te_modern_start_coveted
+				scope:te_modern_start_designer = {
+					NOT = { this = scope:te_modern_start_coveted }
+					OR = {
+						has_secret_goal = { who = scope:te_modern_start_coveted secret_goal = conquer }
+						has_secret_goal = { who = scope:te_modern_start_coveted secret_goal = dominate }
+					}
+				}
+			}
+			save_scope_as = te_modern_start_ally
+			# A debug_log can't print a scope saved in the same effect, so each country names itself
+			debug_log = "TE_MODERN_START design dropped against=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			scope:te_modern_start_designer = {
+				debug_log = "TE_MODERN_START design dropped by=[THIS.GetCountry.GetTagName]"
+				set_secret_goal = { country = scope:te_modern_start_ally secret_goal = befriend }
+			}
+			clear_saved_scope = te_modern_start_ally
+		}
+		clear_saved_scope = te_modern_start_designer
+	}
+}

@@ -58,6 +58,9 @@ class ModernStartTiesTest(unittest.TestCase):
         for target in (target for (_, target), basis in table.items() if basis == "land"):
             for loser in self.tool.TAKEN[target]:
                 self.assertIn(f"\tc:{target} ?= {{ te_sx_took_from = {{ WHOM = c:{loser} }} }}\n", text)
+        for attacker, victims in self.tool.ATTACKED.items():
+            for victim in victims:
+                self.assertIn(f"\tc:{attacker} ?= {{ te_sx_attacked = {{ WHOM = c:{victim} }} }}\n", text)
 
     def test_ai_keeps_each_embargo_without_a_cause(self):
         text = self.tool.EMBARGO_TRIGGER.read_text(encoding="utf-8-sig")
