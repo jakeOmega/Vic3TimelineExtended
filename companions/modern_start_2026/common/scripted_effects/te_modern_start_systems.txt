@@ -60,6 +60,8 @@ te_modern_start_seed_un = {
 	un_ladder_tier_update = yes
 	set_global_variable = { name = un_hq_country value = c:USA }
 	te_modern_start_un_records = yes
+	# The Court at The Hague, since 1946. The main mod founds it with the first ruling a country accepts
+	set_global_variable = un_agency_icj
 	c:USA ?= {
 		set_variable = un_headquarters_modifier_on
 		te_modern_start_permanent_seat = yes

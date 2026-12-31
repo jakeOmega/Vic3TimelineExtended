@@ -114,6 +114,11 @@ Fission, Estonia 40% of Universal Digital Identity and Singapore 30% of Lab-Grow
 - The world opens 1.4 °C warmer, and countries are used to a little less than that. Farms feel it most.
 - The space race opens with what each country has done, America's Moon landing of 1969 among it. Going back to the Moon is still ahead.
 
+### Prizes and Games
+
+The Nobel Prize stands in Sweden with its past winners. The next hosts are those chosen in reality: the United States for the World Cup
+of June 2026 and the Olympic Games of July 2028, and Saudi Arabia for the World's Fair of October 2030. After those, countries bid.
+
 ### What the AI may not do
 
 | Limit on the AI | Until |
