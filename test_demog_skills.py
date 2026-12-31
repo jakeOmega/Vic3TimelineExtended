@@ -751,7 +751,7 @@ class TestModel(unittest.TestCase):
     def test_the_script_takes_it_so(self):
         values, effects = VALUES.read_text(encoding="utf-8-sig"), EFFECTS.read_text(encoding="utf-8-sig")
         body = re.sub(r"\s+", " ", _body(values, "te_demog_sk_training"))
-        self.assertIn("subtract = { value = modifier:state_people_taught_add divide = te_demog_k_sk_taught }", body)
+        self.assertIn("subtract = { value = modifier:state_people_taught_add divide = { value = te_demog_k_sk_taught min = 1 } }", body)
         self.assertIn("add = te_demog_sk_taught", body)
         self.assertLess(effects.index("name = te_sk_training value = te_demog_sk_training"), effects.index("te_demog_sk_store_area = { A = letters }"))
         self.assertNotIn("modifier:state_pop_qualifications_mult", _body(effects, "te_demog_sk_store_area"))
