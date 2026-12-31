@@ -106,7 +106,10 @@ program builds (below).
 
 Program funding is a stepper in The Program. Each step costs 100 weekly
 innovation, taken out of your research, and you can add a step only while your
-innovation is above 100. A warhead needs 100 progress, and a program finishes
+innovation is above 100. Each step also takes 16 steel, 20 engines, 20 tools and 40
+electricity a week, about £4,000 at base prices, which the Seat of Government in
+your capital buys. A shortage slows the program: each good costs nothing until it
+is half again above its base price, and 15% of the progress at twice base. A warhead needs 100 progress, and a program finishes
 at most three warheads in a week.
 
 | Stage | Progress per funding step | Example |
@@ -216,9 +219,12 @@ Nuclear Deterrent Upkeep is a weekly expense set by what you keep, not by the
 size of your economy. Each part needs staff and goods. Each of the staff is
 paid one and a half times your GDP per head a year, so they cost more in a rich
 country. The goods are steel, oil, explosives and electronic components at your
-market's prices; you pay for them, but nothing is taken from the market. The Upkeep row in Nuclear Posture shows the weekly total, its hover
-splits it into staff and goods, and each readiness choice and investment row
-shows its own weekly cost.
+market's prices. The Seat of Government in your capital buys them, so a large
+arsenal raises their price for everyone else in the market. The amounts follow
+your real arsenal, so a rival who opens the building can work out roughly how
+many warheads you keep. The Upkeep row in Nuclear Posture shows the weekly
+total, its hover splits it into staff and goods, and each readiness choice and
+investment row shows its own weekly cost.
 
 | Item | Staff | Goods a week, at base price |
 |---|---|---|
@@ -1633,6 +1639,11 @@ a [taboo-breaker](#what-the-nuclear-taboo-costs), so its own use doesn't loosen
 its restraint.
 
 ### How the AI builds its arsenal
+
+How fast the AI works on its first bomb follows how much it needs one. While
+nobody has the bomb, it funds every step its innovation allows. Once someone
+does, it funds one step if a friend is armed or nobody armed threatens it, two
+if only an unfriendly power is, and three at war or in a nuclear crisis with one.
 
 The AI funds its program toward a target stockpile that grows with rank,
 innovation, war and a rival that seems to hold more, and shrinks as the taboo

@@ -1,0 +1,7 @@
+﻿# Modern wars (docs/systems/mod_systems/war.md, "Modern Wars").
+
+# On a country with guided weapons whose side is far stronger, times te_mw_breakthrough_now, renewed each month (te_mw_weigh_sides).
+te_mw_breakthrough_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_occupation_mult = 1
+}

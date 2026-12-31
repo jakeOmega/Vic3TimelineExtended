@@ -86,8 +86,10 @@ nd_stockpile = {
 # A thousand staff cost a week's pay, half as much again as our GDP a head
 # (nd_upkeep_staff_price). A goods set is 4 steel, 5 oil, 4 explosives and 5
 # electronic components, 1,000 at base price, at our market's prices
-# (nd_upkeep_goods_price). The goods are paid for, not taken from the market: a
-# building that bought them would show other countries how many warheads we hold.
+# (nd_upkeep_goods_price). The Seat of Government buys the goods, in the exact
+# amount, for the true arsenal (owner 2026-12-31: a rival who opens the building
+# and does the sums may learn our warheads). What it buys comes off the money
+# charged (nd_upkeep_charged_weekly), so nothing is paid twice.
 # The figures are fitted to what the nuclear powers spent in 2025
 # (docs/systems/nuclear_crisis_design.md, Upkeep), to tune in play.
 nd_upkeep_warhead_staff = 1
@@ -243,9 +245,9 @@ nd_upkeep_weekly_warheads = {
 	multiply = nd_upkeep_weekly_warhead
 }
 
-# The weekly expense, in money. Cached into nd_upkeep_weekly_cached by
-# nd_apply_posture_modifiers; je_nuclear_program's declared nd_upkeep_cost and
-# the panel both read the cache, never this, so the two show one figure.
+# The whole weekly bill, staff and goods, in money. Cached into
+# nd_upkeep_weekly_cached by nd_apply_posture_modifiers; the panel and
+# nd_upkeep_charged_weekly both read the cache, never this.
 nd_upkeep_weekly = {
 	value = nd_upkeep_weekly_warheads
 	multiply = nd_upkeep_readiness_factor
@@ -271,6 +273,51 @@ nd_upkeep_staff = {
 		value = nd_upkeep_levels
 		multiply = nd_upkeep_level_staff
 	}
+}
+
+# The goods behind it, in sets: what the Seat of Government is told to buy
+# (te_seat_nuclear_sets_wanted). Staff times pay plus sets times price is
+# nd_upkeep_weekly (TestUpkeepPrices).
+nd_upkeep_goods_sets = {
+	value = nd_stockpile
+	multiply = nd_upkeep_warhead_goods
+	multiply = nd_upkeep_readiness_factor
+	if = {
+		limit = { nd_fields_missile_submarines = yes }
+		add = nd_upkeep_subs_goods
+		add = {
+			value = nd_stockpile
+			multiply = nd_upkeep_subs_warhead_goods
+		}
+	}
+	add = {
+		value = nd_upkeep_levels
+		multiply = nd_upkeep_level_goods
+	}
+	if = {
+		limit = { has_variable = nd_safeguards }
+		add = {
+			value = var:nd_safeguards
+			multiply = nd_upkeep_safeguards_goods
+		}
+	}
+	min = 0
+}
+
+# What je_nuclear_program charges in money: the bill less what the Seat of
+# Government's purchase already costs us. A posture change moves the bill at once
+# and the purchase at the next monthly pulse; the money covers the difference.
+nd_upkeep_charged_weekly = {
+	value = 0
+	if = {
+		limit = { has_variable = nd_upkeep_weekly_cached }
+		add = var:nd_upkeep_weekly_cached
+		subtract = {
+			value = te_seat_nuclear_sets_bought
+			multiply = nd_upkeep_goods_price
+		}
+	}
+	min = 0
 }
 
 # People, their pay a week, and the rest of the bill, which is goods (the

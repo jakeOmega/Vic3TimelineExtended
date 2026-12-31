@@ -112,6 +112,17 @@ te_io_mod_pact = {
 	country_authority_cost_add = 50
 }
 # Supporting the missions: pounds a week.
+# What a Mystic pope, and a Liberationist one, does in every Catholic country (te_io_ch_temper).
+te_io_mod_mystic = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_devout_pol_str_mult = 0.1
+}
+te_io_mod_poor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_trade_unions_approval_add = 1
+	interest_group_ig_rural_folk_approval_add = 1
+	interest_group_ig_landowners_approval_add = -2
+}
 te_io_mod_gift = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_expenses_add = 1

@@ -81,6 +81,30 @@ class TestAiCap(unittest.TestCase):
         self.assertGreater(at, chance.index("multiply = nd_taboo_ai_programme_restraint_factor"))
 
 
+class TestFirstBombUrgency(unittest.TestCase):
+    """Until its first bomb an AI funds what the threat calls for (owner 2026-12-31)."""
+
+    def test_the_buttons_hold_the_funding_at_the_urgency(self):
+        text = strip_comments(read(BUTTONS))
+        up = block(block(text, "increase_funding_nuclear_program"), "ai_chance")
+        at = up.index("limit = { nuclear_program_ai_funded_for_first_bomb = yes }")
+        self.assertIn("multiply = 0", up[at:])
+        self.assertGreater(at, up.rindex("add ="))
+        down = block(block(text, "decrease_funding_nuclear_program"), "ai_chance")
+        at = down.index("limit = { nuclear_program_ai_overfunded_for_first_bomb = yes }")
+        self.assertIn("value = 100", down[at:])
+        self.assertGreater(at, down.rindex("add ="))
+
+    def test_a_friend_with_the_bomb_means_one_step(self):
+        value = " ".join(block(strip_comments(read(ROOT / "common/script_values/extra_script_values.txt")),
+                               "nuclear_ai_first_bomb_funding").split())
+        order = [value.index(part) for part in (
+            "value = 1000", "nuclear_program_another_has_bomb = yes } value = 1 ",
+            "nuclear_program_friend_has_bomb = no nd_has_plausible_attacker = yes } value = 2",
+            "nuclear_program_faces_armed_enemy = yes } value = 3")]
+        self.assertEqual(order, sorted(order))
+
+
 class TestArsenalWatch(unittest.TestCase):
     def test_the_watch_runs_weekly_before_the_ledger(self):
         je = strip_comments(read(JE))

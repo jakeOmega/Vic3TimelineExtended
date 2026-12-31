@@ -57,12 +57,14 @@ te_modern_start_long_life = {
 # 48,000 men of its 178,000. A fifth of the draft puts conscripts on the armies' scale. The figure adds to what technologies give,
 # which doubles the draft in countries that know them all, so a fifth of the whole is 1.6 less, not 0.8: with 0.8 Russia still had 479
 # battalions and Ukraine 143 in September of the sixth
+# Russia and Ukraine get an eighth of it: since the main mod's guided weapons, networks and drones take 1.4 off the draft, 0.2 is left
 te_modern_start_men_already_called = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	state_conscription_rate_mult = -1.6
 }
 
-# On the same four for two years: fronts that drones watch hardly move
+# On Sudan's two governments for two years: fronts that drones watch hardly move, and neither knows the technology that does this in
+# the main mod (unmanned_aerial_vehicles), which Russia and Ukraine have
 te_modern_start_static_front = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	unit_army_defense_mult = 0.5

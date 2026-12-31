@@ -35,11 +35,11 @@ twenty-fourth a month. A wing that bombs uses 25 ammunition and 25 oil more.
 ## Ukraine's air defense
 
 The main mod has one place for ground air defense, its Military Bases. Each level gives 0.4 of a
-point, up to 12 points, so it counts 30 levels in the whole country and no more. Stealth technology multiplies that by 2.5 and radar by
+point, up to 12 points for 30 levels in the whole country, and a missile battery 0.4 more for each of its base's levels, up to 24. Stealth technology multiplies that by 2.5 and radar by
 1.25. Levels count with or without workers. A missile battery on a base also halves what raids can do to that state.
 
 Ukraine opens with those 30 levels, each with a missile battery: 5 in Kyiv, 4 each in Kherson and Kharkiv, and 1 to 3 in every other state it holds
-part of. **The number is an estimate**, set at the most the rule counts, because Ukraine's defenses did stop the Russian air force. How they are spread is a judgment.
+part of. **The number is an estimate**, set at the most the rule counted then, because Ukraine's defenses did stop the Russian air force. How they are spread is a judgment.
 
 They need 9,750 people, and 150 small arms, 150 ammunition, 150 electronic components and 240 explosives a week, about £40,000 at base
 prices. That is under 2 percent of all Ukraine spent a week in July of the twenty-fifth test game, though its debt was near the limit by December. They bring infrastructure too, and fortifications that help
@@ -55,17 +55,16 @@ on the average of the country, where Russia opens with 16 wings and its AI adds 
 | One wing and nothing else | 70 to 87% | 87 to 94% | 85 to 95% |
 | 30 levels of Military Bases | 21 to 45% | 20 to 54% | 14 to 60% |
 | The same with missile batteries | 11 to 23% | 10 to 27% | 8 to 30% |
-| **As built: that and Contested Skies** | 5 to 10% | 5 to 16% | 3 to 23% |
+| That and Contested Skies, as first built | 5 to 10% | 5 to 16% | 3 to 23% |
+| **As built: batteries count for the whole country too** | 11% | 11% | 11% |
 
 Leaving out Russia's wings doesn't avoid it: its AI builds its own.
 
 In reality Russia never put down Ukraine's air defenses. Its aircraft stay behind the front, and it strikes with drones and missiles, which hurt power,
-transport and mining, while the economy as a whole [grew by about 2 percent](https://www.kyivpost.com/amp/post/68582) in 2025. The bases do most
-of that work but not all of it, and more levels wouldn't count. So **Contested Skies** stays, at less than half of what it first was: it takes 1 from
-what each Russian wing counts for, 2.5 with stealth, while Russia is at war with Ukraine. It goes on the first of the month after the war ends, or in 2031.
-
-It holds for a player's Russia too. It counts against anyone Russia fights in those years, not only Ukraine, and for its defense as
-well as its raids.
+transport and mining, while the economy as a whole [grew by about 2 percent](https://www.kyivpost.com/amp/post/68582) in 2025. At first
+the bases did most of that work but not all of it, and **Contested Skies** took 1 from what each Russian wing counted for. Since December 31,
+2026 the main mod counts missile batteries for the whole country, which stops as much for any defender who has them, so it is gone. The last
+row is from the main mod's model (`test_air_war.py`) with Russia's 16 opening wings and no more; the rows above also try an AI that builds.
 
 ## Whether the AI keeps the bases
 

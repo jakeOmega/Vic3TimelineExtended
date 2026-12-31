@@ -26624,6 +26624,10 @@ pm_missile_defense_battery = {
 		workforce_scaled = {
 			state_nuclear_weapon_defense_chance_add = 0.02
 		}
+		# Against bombers, staffed or not, as the base's own levels count (te_aw_battery_points)
+		level_scaled = {
+			state_te_aw_ground_add = 0.4
+		}
 	}
 }
 
@@ -26657,6 +26661,10 @@ pm_directed_energy_point_defense = {
 	state_modifiers = {
 		workforce_scaled = {
 			state_nuclear_weapon_defense_chance_add = 0.03
+		}
+		# Against bombers, staffed or not, as the base's own levels count (te_aw_battery_points)
+		level_scaled = {
+			state_te_aw_ground_add = 0.8
 		}
 	}
 }

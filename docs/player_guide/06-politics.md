@@ -862,7 +862,9 @@ Fourteen amendments attach to base-game laws: the Spoils System, Corporate
 Security Powers, Civilian Oversight, First Past the Post, Worker Board Seats,
 Party-Led Unions, the Sanctions Act, the Common Currency Opt-Out, the three on citizenship (Naturalization by
 Residence, Citizenship Through Service and Citizenship by Investment) and the three on schools (Tuition-Free
-Higher Education, Guaranteed Places and Adult Education). Under the Legislated
+Higher Education, Guaranteed Places and Adult Education), and General
+Mobilization, which you call with a decision in wartime (see [Modern
+wars](13-military.md#modern-wars)). Under the Legislated
 Tax Code rule's legislated settings the tax rates are amendments to the
 Legislated Tax Code law, and only tax bills change them (see [Taxation
 (experimental)](05-tax-code.md)).

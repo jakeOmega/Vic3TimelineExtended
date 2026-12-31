@@ -253,6 +253,12 @@ unmanned_aerial_vehicles = {
 		character_battle_condition_aggressive_maneuver_mult = 0.25
 		country_aggressor_diplomatic_play_escalation_weekly_add = 0.5
 		country_st_res_aeroplanes_decay_add = 0.004
+		# Fewer, longer trained soldiers: the draft that five earlier technologies doubled shrinks again
+		# (docs/systems/mod_systems/war.md, "Modern Wars"). test_modern_wars.py holds the sum
+		state_conscription_rate_mult = -0.5
+		# Whoever moves is seen and struck: drones serve the side that holds its ground, and only the side that has
+		# them. Autonomous Weapons and Swarm Technology give the attacker its answer
+		unit_army_defense_mult = 0.5
 	}
 
 	ai_weight = {
@@ -302,6 +308,10 @@ network_centric_warfare = {
 		country_aggressor_diplomatic_play_escalation_weekly_add = 1.5
 		country_aggressor_diplomatic_play_escalation_weekly_mult = 0.10
 		country_st_res_tanks_decay_add = 0.005
+		# Fewer, longer trained soldiers: the draft that five earlier technologies doubled shrinks again
+		# (docs/systems/mod_systems/war.md, "Modern Wars"). test_modern_wars.py holds the sum
+		state_conscription_rate_mult = -0.5
+		unit_occupation_mult = 0.25
 		# Networked battle systems shorten the crew-training feedback loop
 		country_ship_crew_starting_veterancy_experience_add = 75
 	}
