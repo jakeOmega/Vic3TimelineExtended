@@ -60,6 +60,11 @@ class ModernStartForcesTest(unittest.TestCase):
             self.assertEqual(1, len(files), name)
             self.assertLess(files[0], "zz_te_modern_start_forces_values.txt")
 
+    def test_ai_adds_at_most_half_to_a_start_arsenal_before_2036(self):
+        cap = re.search(r"^nuclear_ai_stockpile_cap = \{\n(.*?)^\}", self.values, flags=re.M | re.S)[1]
+        self.assertRegex(cap, r"\thas_variable = te_modern_start_arsenal\s+game_date < 2036\.1\.1\s+\}\s+max = \{\s+"
+                              r"value = var:te_modern_start_arsenal\s+multiply = 1\.5\s+floor = yes\s+\}")
+
     def test_replaced_script_values_keep_the_main_mods_numbers(self):
         taboo = read(REPO / "common" / "script_values" / "nuclear_taboo_values.txt")
         for name in ("nd_taboo_ai_dismantle_burden", "nd_taboo_ai_dismantle_line"):

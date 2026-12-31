@@ -81,7 +81,7 @@ Burkina Faso, Nigeria, Ethiopia and Colombia. Until 2028 they don't go home by t
 Nine countries open with their arsenals. One warhead stands for about 30 real ones, since a single strike in this mod does the damage
 of many: Russia has 147, the United States 123, China 21, France 10, Britain 8, India and Pakistan 6 each, Israel 3 and North Korea 2.
 
-Until 2036 the AI keeps them, never strikes first, and no other AI country builds a bomb.
+Until 2036 the AI keeps them, adds at most half as many again and never strikes first, and no other AI country builds a bomb.
 None of that binds a player.
 
 ### Money, climate and space
