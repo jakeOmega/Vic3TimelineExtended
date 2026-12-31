@@ -2355,6 +2355,9 @@ intelligence_sharing_pact = {
 	}
 
 	possible = {
+		# Agencies share through an organization now (shared_intelligence.md). A pact in force runs on.
+		te_io_si_no_pact = yes
+
 		# Both countries must have a spy agency to share intelligence.
 		has_law = law_type:law_ministry_of_intelligence_and_security
 		scope:other_country = { has_law = law_type:law_ministry_of_intelligence_and_security }

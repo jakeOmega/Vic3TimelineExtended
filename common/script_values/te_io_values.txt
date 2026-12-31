@@ -224,6 +224,16 @@ te_io_power_4 = {
 }
 # The Church condemns at one strength.
 te_io_power_5 = { value = 1 }
+# What a name's code starts from: 100 for each purpose, and 1100 for shared intelligence, since the nine hundreds are a companion
+# mod's (te_io_name). Scope: organization.
+te_io_name_base = {
+	value = var:te_io_k
+	multiply = 100
+	if = {
+		limit = { te_io_is_intel = yes }
+		add = 200
+	}
+}
 te_io_standards = {
 	value = 0
 	if = { limit = { has_variable = te_io_sd_1 } add = 1 }
@@ -484,6 +494,10 @@ te_io_price = {
 			add = 50
 		}
 	}
+	if = {
+		limit = { scope:te_io_o = { te_io_is_intel = yes } }
+		add = 60
+	}
 	# Its subjects come in with it, and it pays for them (rule 9).
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_9 = 4 }
@@ -614,7 +628,14 @@ te_io_st_fit = {
 te_io_why_shared = {
 	value = 0
 	if = {
-		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
+		limit = {
+			scope:te_io_o = {
+				OR = {
+					te_io_does = { K = 1 }
+					te_io_does = { K = 9 }
+				}
+			}
+		}
 		every_rival_country = {
 			limit = {
 				te_io_outsider = yes
@@ -625,12 +646,19 @@ te_io_why_shared = {
 		max = 40
 	}
 }
-# A rival among the members keeps it out of a common defense, whichever of the two
+# A rival among the members keeps it out of a common defense or shared intelligence, whichever of the two
 # declared it.
 te_io_why_rival = {
 	value = 0
 	if = {
-		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
+		limit = {
+			scope:te_io_o = {
+				OR = {
+					te_io_does = { K = 1 }
+					te_io_does = { K = 9 }
+				}
+			}
+		}
 		every_rival_country = {
 			limit = { te_io_outsider = no }
 			add = -60
@@ -712,6 +740,57 @@ te_io_why_relief = {
 		}
 	}
 }
+# What it gains by a joint project: the work in its own land above all, and nothing once it is finished, as only those who paid share
+# in it. Scope: country, with scope:te_io_o.
+te_io_why_joint = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_joint = yes } }
+		add = 25
+		if = {
+			limit = { te_io_jp_holds = yes }
+			add = 40
+		}
+		else_if = {
+			limit = {
+				te_io_outsider = yes
+				scope:te_io_o = { te_io_jp_done = yes }
+			}
+			add = -85
+		}
+		if = {
+			limit = {
+				scope:te_io_o = { te_io_jp_done = no }
+				gold_reserves <= 0
+			}
+			add = -40
+		}
+		# A canal is for those with ships to send through it.
+		if = {
+			limit = {
+				scope:te_io_o = { te_io_jp_canal = yes }
+				NOT = {
+					any_scope_state = { is_coastal = yes }
+				}
+			}
+			add = -25
+		}
+	}
+}
+# What it gains by shared intelligence: what the others know. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_why_intel = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_intel = yes } }
+		add = {
+			value = te_io_si_gain
+			multiply = 30
+			max = 30
+			add = 10
+			round = yes
+		}
+	}
+}
 te_io_st_need = {
 	value = te_io_why_shared
 	add = te_io_why_rival
@@ -721,6 +800,8 @@ te_io_st_need = {
 	add = te_io_why_cause
 	add = te_io_why_rome
 	add = te_io_why_relief
+	add = te_io_why_joint
+	add = te_io_why_intel
 }
 
 # What speaks against it. Another of the same purpose, unless this one has the better bonus or
@@ -1623,6 +1704,19 @@ te_io_op_need = {
 		limit = { scope:te_io_o.var:te_io_mt = 10 }
 		add = te_io_rc_view
 	}
+	# An applicant to shared intelligence is worth what its agency knows.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 1
+			scope:te_io_o = { te_io_is_intel = yes }
+		}
+		add = {
+			value = scope:te_io_subj.te_ta_intelligence_share
+			multiply = 30
+			subtract = 10
+			round = yes
+		}
+	}
 	# A standard is worth keeping for the trade it opens: that of the largest economy among them the most.
 	else_if = {
 		limit = {
@@ -1691,6 +1785,15 @@ te_io_op_ties = {
 			}
 		}
 		add = 80
+	}
+	# Others read what they share through it.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 4
+			scope:te_io_o = { has_variable = te_io_si_lk }
+			scope:te_io_o.var:te_io_si_lk ?= scope:te_io_subj
+		}
+		add = 40
 	}
 	# It left a member to its enemies.
 	else_if = {
@@ -2220,6 +2323,8 @@ te_io_pk_count = {
 	add = te_io_pk_4_now
 	add = te_io_pk_6_now
 	add = te_io_pk_7_now
+	add = te_io_pk_8_now
+	add = te_io_pk_9_now
 }
 # The parts of the world chosen: the founder's own continent whole, or, narrowed (te_io_pf), its own
 # part of it; and any others.
