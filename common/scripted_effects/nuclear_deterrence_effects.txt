@@ -1965,7 +1965,9 @@ nd_ai_review_posture = {
 	# safe: Automatic Retaliation for a government that would not hand
 	# launches to standing orders, Launch on Warning for a militarist one,
 	# Delegation otherwise. Back to Central once the threat has passed; a
-	# cautious ruler always (rework spec §4.4).
+	# cautious ruler always (rework spec §4.4). Neither Launch on Warning nor
+	# Delegation while the main rival has only bombers: they leave the
+	# government time to give the order itself (owner, 2026-12-31).
 	# Not while cut off: a new authority's unordered launches would be
 	# narrated, then refused by the dispatchers' nd_command_intact.
 	if = {
@@ -1993,6 +1995,7 @@ nd_ai_review_posture = {
 				nd_ai_vulnerable_to_main_rival = yes
 				nd_ai_hardening_cannot_close = yes
 				nd_can_adopt_launch_on_warning = yes
+				nd_ai_main_rival_only_bombers = no
 				nd_regime_is_militarist = yes
 				NOT = { var:nd_authority = 3 }
 			}
@@ -2007,6 +2010,7 @@ nd_ai_review_posture = {
 				nd_ai_vulnerable_to_main_rival = yes
 				nd_ai_hardening_cannot_close = yes
 				nd_can_adopt_delegation = yes
+				nd_ai_main_rival_only_bombers = no
 				var:nd_authority = 1
 			}
 			random = {
@@ -2018,6 +2022,13 @@ nd_ai_review_posture = {
 			limit = {
 				NOT = { var:nd_authority = 1 }
 				ruler_is_cautious = yes
+			}
+			nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
+		}
+		else_if = {
+			limit = {
+				nd_authority_delegated_or_warning = yes
+				nd_ai_main_rival_only_bombers = yes
 			}
 			nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
 		}
@@ -2503,9 +2514,17 @@ nd_start_unconfirmed_warning = {
 		# before it reaches the government, and the outcome is rolled with no
 		# further veto: someone in the chain halts it (.2) or nobody does and
 		# the standing orders are executed. Otherwise the government decides
-		# (.1), and a launch happens only if it is ordered.
+		# (.1), and a launch happens only if it is ordered. An AI's government
+		# decides on a warning of bombers whatever its authority: it may have
+		# delegated for another rival's missiles (owner, 2026-12-31).
 		if = {
 			limit = {
+				NOT = {
+					AND = {
+						is_ai = yes
+						scope:nd_warning_suspect = { nd_has_only_bombers = yes }
+					}
+				}
 				OR = {
 					nd_authority_launch_on_warning = yes
 					# Delegation hands the decision to a commander who has lost
