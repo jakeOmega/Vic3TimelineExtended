@@ -2866,9 +2866,12 @@ class TestManagedFamilies(unittest.TestCase):
     def test_upkeep_is_declared_from_the_cache(self):
         value = scaling_declarations(strip_comments(read(JE)))["nd_upkeep_cost"]
         self.assertEqual(len(value), 1)
-        for needle in ("value = 0", "nd_posture_in_force = yes", "has_variable = nd_upkeep_weekly_cached",
-                       "add = var:nd_upkeep_weekly_cached"):
+        for needle in ("value = 0", "nd_posture_in_force = yes", "add = nd_upkeep_charged_weekly"):
             self.assertIn(needle, value[0])
+        # What the Seat of Government buys comes off it, so nothing is paid twice.
+        charged = " ".join(block(strip_comments(read(VALUES)), "nd_upkeep_charged_weekly").split())
+        self.assertIn("add = var:nd_upkeep_weekly_cached subtract = { value = te_seat_nuclear_sets_bought "
+                      "multiply = nd_upkeep_goods_price } } min = 0", charged)
         # The cache is the panel's figure too, so it stays, rewritten in both
         # branches; nothing removes it.
         apply = block(strip_comments(read(EFFECTS)), "nd_apply_posture_modifiers")
@@ -3079,6 +3082,17 @@ class TestUpkeepPrices(unittest.TestCase):
         self.assertAlmostEqual(staff + goods, self.share(1000, 100, **p))
         self.assertAlmostEqual(self.share(1000, 100, goods=1500, **p), staff + 1.5 * goods)
 
+    def test_the_goods_sets_are_the_bill_without_the_staff(self):
+        """The Seat of Government buys exactly the goods the bill counts."""
+        for readiness in range(4):
+            for subs in (False, True):
+                p = self.Posture(stockpile=7, readiness=readiness, safeguards=2, hardening=3, authority=4,
+                                 missile_submarines=subs)
+                price_upkeep(self.model, 1e9, 1e8, 1300)
+                self.assertAlmostEqual(self.model.number("nd_upkeep_goods_sets", p) * 1300,
+                                       self.model.number("nd_display_upkeep_goods_weekly", p), places=4,
+                                       msg=(readiness, subs))
+
     def test_the_goods_set_is_a_thousand_at_base_prices(self):
         import json
         costs = {k: float(v[1]["cost"][1]) for k, v in
@@ -3090,6 +3104,10 @@ class TestUpkeepPrices(unittest.TestCase):
         worth = {"steel": 4, "oil": 5, "explosives": 4, "electronic_components": 5}
         self.assertEqual({g: n * costs[g] for g, n in worth.items()},
                          {"steel": 200, "oil": 200, "explosives": 200, "electronic_components": 400})
+        # The Seat of Government's method buys that same set.
+        method = strip_comments(read(ROOT / "common/production_methods/te_seat_of_government_pms.txt"))
+        self.assertEqual({g: int(n) for g, n in re.findall(r"goods_input_(\w+)_add = (\d+)", method)},
+                         {**worth, "fine_art": 1})
         price = " ".join(block(strip_comments(read(VALUES)), "nd_upkeep_goods_price").split())
         self.assertEqual(price.count("add = nd_upkeep_electronics_up"), 2)
         self.assertTrue(price.endswith("multiply = 200 add = 1000 min = 0"), price)

@@ -4647,3 +4647,25 @@ country_te_aw_effectiveness_mult = {
 	decimals = 0
 	script_only = yes
 }
+
+# The Seat of Government's nuclear goods (te_seat_nuclear_purchase, 2026-12-31)
+goods_input_steel_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# The Seat of Government's nuclear goods (te_seat_nuclear_purchase, 2026-12-31)
+goods_input_explosives_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}

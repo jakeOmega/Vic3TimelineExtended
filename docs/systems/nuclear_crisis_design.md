@@ -74,7 +74,7 @@ Capabilities run 0–100 and are updated monthly in `nd_monthly_update`:
 - **Strain** rises 5 a month at high alert. At heightened readiness it rises 1.5, or falls 1 if it is above 40. At routine it falls 6.
 - **Credibility** starts at 50 and drifts 2 % of the gap back toward 50 each month. Crises, pledges and guarantees move it.
 
-Upkeep is a single JE-scoped modifier, `nd_upkeep_cost` (`country_expenses_add = 1`), multiplied by `nd_upkeep_weekly_cached`, which is refreshed monthly and after every panel change. Since 2026-12-31 (owner: price things in real terms, not as a share of GDP) each part takes staff and goods (`nuclear_deterrence_values.txt`, UPKEEP):
+Upkeep is a single JE-scoped modifier, `nd_upkeep_cost` (`country_expenses_add = 1`), at `nd_upkeep_charged_weekly`: the bill (`nd_upkeep_weekly_cached`, refreshed monthly and after every panel change) less the goods the Seat of Government buys for it. Since 2026-12-31 (owner: price things in real terms, not as a share of GDP) each part takes staff and goods (`nuclear_deterrence_values.txt`, UPKEEP):
 
 | Component | Staff (thousands) | Goods sets |
 |---|---|---|
@@ -83,7 +83,7 @@ Upkeep is a single JE-scoped modifier, `nd_upkeep_cost` (`country_expenses_add =
 | Hardening level, Missile Field level (× remoteness), Automatic Retaliation | 1.5 | 2.5 |
 | Safeguards level | 0 | 1 |
 
-Readiness multiplies the warheads' part: 0.5 Recessed, 1.4 Heightened, 2.2 High Alert. A thousand staff cost 1.5 × GDP a head (`nd_upkeep_staff_price`); a goods set is 1,000 at base price, at the country's market prices (`nd_upkeep_goods_price`). There is no cap. Nothing is bought from the market: a building whose purchases followed the arsenal would show its size to other countries. The AI starts no submarine project above 1.5% of GDP a year and keeps hardening to one level where a level costs over 0.5%.
+Readiness multiplies the warheads' part: 0.5 Recessed, 1.4 Heightened, 2.2 High Alert. A thousand staff cost 1.5 × GDP a head (`nd_upkeep_staff_price`); a goods set is 1,000 at base price, at the country's market prices (`nd_upkeep_goods_price`). There is no cap. The [Seat of Government](mod_systems/seat_of_government.md) buys the goods in the market, `nd_upkeep_goods_sets` in the exact amount for the true arsenal, and their cost comes off the money charged (owner, 2026-12-31: a rival who opens the building and does the sums may learn our warheads). The panel shows the whole bill. The AI starts no submarine project above 1.5% of GDP a year and keeps hardening to one level where a level costs over 0.5%.
 
 The prices are fitted to 2025's real spending (ICAN's figures over the IMF's GDP), with the 2026 start's arsenals, one safeguards level, no hardening, Routine, and GDP from a 2026 test game (July: US 4,336, Russia 1,070, China 5,605, Britain 653, in millions):
 
@@ -491,7 +491,7 @@ The tenures, deadlines, cooldowns and locks sit in the top block of `common/scri
 
 1. On a **new game**, "Nuclear Weapons" activates for a great power with the `nuclear_weapons` tech; the posture panel and the upkeep event appear the week its first warhead exists. A demoted power holding warheads keeps the entry and its upkeep, but its programme panel disappears and its funding (and the funding modifier) drops to zero. A non-nuclear crisis target gets the entry for the crisis and loses it when the crisis ends. The entry goes away on disarmament unless the country is in a crisis. In a save that had the old `je_nuclear_deterrence` entry, the posture modifiers (and upkeep) are back on the merged entry within a week (`nd_rebuild_posture_modifiers`), and in a save older than that, an armed country with the programme entry is put under a posture for the first time. The container-4 sections draw in the order `nuclear_layout_widget.gui` sets (crisis first while there is one, then posture, forces, at home, reputation, the taboo, delivery and defence, the nuclear powers; How Nuclear Weapons Work is the Help page, behind the "?").
 2. The posture panel's buttons work, grey out with the right reason, and show the upkeep a change would cost.
-3. The weekly figure on `nd_upkeep_cost` matches `nd_upkeep_weekly_cached` and follows a readiness change within the same month.
+3. The weekly figure on `nd_upkeep_cost`, plus the goods the Seat of Government buys for the deterrent, matches `nd_upkeep_weekly_cached` and follows a readiness change within the same month.
 4. AI nuclear powers settle on varied postures, not all warfighting and not all routine.
 5. A private warning over a diplomatic play reaches the target, and "yield" ends the play in our favour through `resolve_play_for`. **This is the one engine hook here with no vanilla precedent.**
 6. `on_diplo_play_back_down` closes a play crisis with the right winner, and a play that turns into a war asks the issuer to honour a public ultimatum (`.7`).
