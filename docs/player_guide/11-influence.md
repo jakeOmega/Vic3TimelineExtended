@@ -498,6 +498,7 @@ The winner's Seat of Government buys steel, glass, services and fine art for the
 with the world's population, but the host's own size doesn't matter. In the 2026
 start a serious bid comes to about £6.4 million at base prices: 0.1% of a year's
 GDP for the United States, 1% for Britain, and far too much for a small country.
+
 About half of builds bring one event, such as overruns or a labor
 dispute, that offers to pay more or accept a smaller result. When the event is
 held, one more event names how it went (a triumph, a scandal, a protest or empty
@@ -692,7 +693,7 @@ The sections below are open by default:
 | Section | Starts | Shows |
 |---|---|---|
 | Operations | Open | A warning while funding is 0, or "No operations running" (hover it for how to launch one). Then the Detection Risk every operation shares (base risk, Funding Stealth, your Covert Operation Efficiency), and a row for each running operation: the target's flag, its icon, its name and target (hover it for what it does), its phase, its own Detection Risk (hover it for the breakdown), what its exposure would count as, what it has achieved (the months its effects ran and how many at full strength, plus technology stolen, elections reached and the electoral confidence the target lost there, coup progress pushed, loose warheads secured, or the network grown, where the operation has such a figure), the priority stepper and Stand down. |
-| Funding | Open | A line while funded with nothing running, the Level stepper, and the Funding Levels table: each level's Stealth, Capacity and weekly cost, with your level's row shaded gold. |
+| Funding | Open | A line while funded with nothing running, the Level stepper, and the Funding Levels table: each level's Stealth, Capacity and cost in bureaucracy, with your level's row shaded gold. |
 | Agent Networks | Open, once you have a network | A table with a line for each network: the target's flag (hover it for the country, click it to open the country) and name, its strength with a bar and an arrow for growing or decaying, your operations there, the head start a new one would get, and what it reports (None, Partial or Full; hover it for the report). Hover the name for what the network adds to catching that country's operations. |
 | Counterintelligence | Open | Unused slots redirected, your funding bonus, the risk your funding adds to foreign operations against you, and your economic, military and ideological defense, each with its breakdown on hover; the standing order for caught foreign operations (Ask, Expose most, Expose, Watch or Watch most; click to change it); then Last Caught while an exposure stands. |
 | Known Foreign Operations | Open, while you are watching an operation | A row for each foreign operation you caught and let run: its sponsor's flag and name, the operation, the months you have watched it and an Expose button. |
@@ -743,11 +744,17 @@ The Level stepper in the Funding section sets what the agency spends. Every
 operation needs funding of at least 1, so stepping down to 0 ends them all; the
 step's tooltip warns you first.
 
-The weekly cost grows with your GDP, the funding level and the number of
-operations (weighted by priority, plus a base share paid even with nothing
-running). The section's Funding Levels table shows what each level costs you a
-week at your current operations, with your level's row shaded gold. A raise is
-paid for at least 30 days: cut funding again sooner and the weekly cost stays
+The agency is paid in bureaucracy, for its staff. Each funding level takes half
+of what an institution level does (1 for each 200,000 people in your
+incorporated states) for the service at home, even with nothing running. Each
+operation adds 10 and 1 more for each million people, multiplied by 1.6 at
+priority 2 and 2.4 at priority 3. Three operations at level 3 take about 1,700
+in a country of 67 million and 114 in a country of one million, so a small
+country can seldom staff more than one or two.
+
+The section's Funding Levels table shows what each level costs you at your
+current operations, with your level's row shaded gold. A raise is paid for at
+least 30 days: cut funding again sooner and the cost stays
 at the higher level until 30 days after the raise, while stealth and capacity
 follow the new level. A line under the stepper says so while it lasts.
 
@@ -882,7 +889,7 @@ stolen and the latest technology.
 
 Hover over an operation before launching it: the tooltip previews its effects at
 base strength (established, priority 1), your network in that country and the
-head start it gives, the weekly upkeep the operation adds, and how its phase
+head start it gives, the bureaucracy the operation adds, and how its phase
 scales the effects, and the description says how the world will read it if it
 is exposed.
 

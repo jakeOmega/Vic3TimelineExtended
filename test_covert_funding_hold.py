@@ -136,7 +136,7 @@ def service(level=1, **stamps):
     v = {"iw_funding_level": float(level)}
     for key, day in stamps.items():
         v["iw_funding_" + key] = float(day)
-    c = Country(v, values={"covert_priority_cost_units": 0.0, "covert_operations_cost_scale": 1.0, "game_date": 0.0})
+    c = Country(v, values={"covert_bur_per_level": 1.0, "covert_bur_operation": 1.0, "game_date": 0.0})
     c.timers = {name: day + HOLD for name, day in v.items() if name.startswith("iw_funding_raised_")}
     return c
 
@@ -226,7 +226,7 @@ class HoldTests(unittest.TestCase):
             self.assertEqual(self.ev.value("covert_funding_charged_level", c), level)
             self.assertEqual(self.ev.value("covert_operation_cost_mult", c), level)
         # No funding variable at all (an entry that never opened): nothing charged.
-        bare = Country(values={"covert_priority_cost_units": 0.0, "covert_operations_cost_scale": 1.0,
+        bare = Country(values={"covert_bur_per_level": 1.0, "covert_bur_operation": 1.0,
                                "game_date": 0.0})
         self.assertEqual(self.ev.value("covert_operation_cost_mult", bare), 0)
 

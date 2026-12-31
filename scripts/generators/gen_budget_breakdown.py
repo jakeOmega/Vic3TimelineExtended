@@ -50,9 +50,7 @@ SOURCES = {
         )),
         # The security state built after a terrorist attack
         # (society_technology_events.11) is the intelligence ministry's work.
-        "covert": ("Covert Actions", ("covert_operation_funding_cost", "ste_terror_security_state_cost",
-                                       # The security doctrine's bill (counterterrorism.md).
-                                       "te_ct_doctrine_cost",
+        "covert": ("Covert Actions", ("ste_terror_security_state_cost",
                                        # What a one-party state's leader pays the generals (one_party_leadership.md).
                                        "te_ops_generals_paid",
                                        # What answering a rebellion costs, beside it (rebellions.md).

@@ -7078,11 +7078,10 @@ covert_comms_disruption = {
 	unit_defense_mult = -0.10
 }
 
-# Cost modifier applied to the country running covert operations (scales with GDP)
+# What the agency costs the country running it, in bureaucracy (covert_operation_cost_mult)
 covert_operation_funding_cost = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
-	country_expenses_add = 1
-	country_te_budget_expense_covert_add = 1
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_cost_add = 1
 }
 
 # Defensive bonus from intelligence capacity
