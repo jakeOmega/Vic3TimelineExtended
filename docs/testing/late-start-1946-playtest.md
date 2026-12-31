@@ -422,6 +422,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   AI prefers every other law of the group: `TE_LATE_START the Soviet Union no longer has Total War` dates the change. Its plays
   escalate 25% faster. The guards of `te_late_start_conquest.txt` drop plans before a play starts, so they should hold: does
   the Soviet AI attack Denmark, Sweden, Finland, Turkey or Iran before 1956 more often than in games G to K?
+- **Inheritance and navy laws by their names** (from December 31, unplayed). `te_late_start_log_laws` should list no dropped law: 36
+  countries open with Littoral Defense ahead of its technology. When Japan takes its constitution, does Forced Heirship replace
+  Primogeniture & Entail? Do Italy, Spain, Sweden and Turkey still keep a fleet by 1950, now that they build big ships slowly?
 - **Light tanks** (from December 27, unplayed). Every Soviet army opens with 5% of them or more. Once a month has passed, do its
   generals have all six combined arms traits? If the AI recruits other battalions the share falls below 5% again.
 - **Growth in the first year.** In the seventh game American GDP rose from 688M in February 1946 to 939M in July 1947.
