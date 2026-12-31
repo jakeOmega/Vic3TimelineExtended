@@ -3077,6 +3077,30 @@ te_io_why_fit_t = {
 		localization_key = te_io_motion_0
 	}
 }
+te_io_why_years_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_years }
+		localization_key = te_io_why_years
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_danger_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_danger has_variable = te_io_fw_danger }
+		localization_key = te_io_why_danger
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
 te_io_why_shared_t = {
 	type = container
 	random_valid = no
@@ -3519,6 +3543,10 @@ te_io_lean_2_t = {
 	text = {
 		trigger = { var:te_io_lm = 6 }
 		localization_key = te_io_lean_need_rule
+	}
+	text = {
+		trigger = { var:te_io_lm = 4 }
+		localization_key = te_io_lean_need_years
 	}
 	text = {
 		trigger = { var:te_io_lm = 10 }
