@@ -62,6 +62,27 @@ te_df_coh_currency = {
 	value = te_df_currency_share
 	multiply = te_df_coh_currency_full
 }
+# Monetary Union from tier II pays cohesion for each member besides the leader (power_bloc_cohesion_per_member_add,
+# 1, and 2 at tier V), for the same currency that te_df_coh_currency counts by its users. A principle's block takes no
+# condition, so the union takes that back and the currency counts once. Keep the two figures as the principles have them.
+te_df_mon_per_member = 1
+te_df_mon_per_member_5 = 2
+te_df_coh_principle = {
+	value = 0
+	if = {
+		limit = { te_mon_bloc_union_tier_5 = yes }
+		value = te_df_mon_per_member_5
+	}
+	else_if = {
+		limit = { te_mon_bloc_union_tier_2_plus = yes }
+		value = te_df_mon_per_member
+	}
+	multiply = {
+		value = te_df_members
+		subtract = 1
+	}
+	multiply = -1
+}
 te_df_coh_legitimacy = {
 	value = te_df_avg_legitimacy
 	multiply = te_df_coh_per_legitimacy

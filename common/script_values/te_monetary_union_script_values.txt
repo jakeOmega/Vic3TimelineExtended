@@ -627,6 +627,79 @@ te_mon_union_adopt_score = {
 		subtract = 50
 		multiply = te_mon_union_score_per_support
 	}
+	# [2026-12-31] ...and an AI government does not adopt against its people:
+	# below its line (te_mon_union_ai_adopt_at) no terms are good enough. More
+	# than every term above can add up to.
+	if = {
+		limit = { te_mon_union_support < te_mon_union_ai_adopt_at }
+		add = -300
+	}
+}
+
+# The support an AI needs before it adopts: 50, where adopting stops making
+# radicals, or down to 35 for a government whose own groups all want an open
+# country. A government against it asks for no more than 50.
+te_mon_union_ai_adopt_at = {
+	value = te_mon_union_government_leaning
+	divide = te_mon_union_government_clout
+	multiply = -7.5
+	add = 50
+	min = 35
+	max = 50
+}
+
+# The groups in government on the two laws te_mon_union_support_politics reads,
+# by clout: -2 to 2 times the government's clout.
+te_mon_union_government_leaning = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_free_trade
+				value > neutral
+			}
+		}
+		add = ig_clout
+	}
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_free_trade
+				value < neutral
+			}
+		}
+		subtract = ig_clout
+	}
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_multicultural
+				value > neutral
+			}
+		}
+		add = ig_clout
+	}
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_multicultural
+				value < neutral
+			}
+		}
+		subtract = ig_clout
+	}
+}
+te_mon_union_government_clout = {
+	value = 0
+	every_interest_group = {
+		limit = { is_in_government = yes }
+		add = ig_clout
+	}
+	min = 0.01
 }
 
 
