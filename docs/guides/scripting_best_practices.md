@@ -6453,7 +6453,7 @@ The UN lean reads `scope:un_vote_proposer.relations:root` and friends, so it is 
 
 ## Queued Government Construction Is Only as Fast as What the Government Buys
 
-`start_building_construction` puts a level in the government's queue, where it waits for construction the country may not be buying. In the first game with garrisons 34 states waited half a year and got none (2026-12-28; whether the levels were queued at all wasn't read). Where script orders a building that must come, set the owner's levels with `create_building` and `add_ownership` and charge the treasury (`te_gar_follow_order`).
+`start_building_construction` puts a level in the government's queue, where it waits for construction the country may not be buying. In the first game with garrisons 34 states waited half a year and got none (2026-12-28; whether the levels were queued at all wasn't read). Where script orders a building that must come, set the owner's levels with `create_building` and `add_ownership` and charge the treasury (`te_gar_follow_order`). AI Air Bases met the same in 1975 (2026-12-31): Britain's stood 68th in line after 27 months, and entries of other countries vanished before any work, with nothing in script removing them (`te_aw_ai_order_base`).
 
 ## `would_accept_diplomatic_action` Answers a Request-Needing Action From a Scripted GUI
 

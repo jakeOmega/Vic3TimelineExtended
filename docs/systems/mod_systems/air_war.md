@@ -235,8 +235,10 @@ severe trouble (`te_aw_ai_is_broke`: in default, or three quarters of its credit
 reach) closes a quarter of its levels after three months and every three months after, where they are worth least, and in
 peace orders none for five years (`te_aw_ai_close_bases`, owner, 2026-12-29). The engine's builder
 passes over most government buildings, so an AI country orders its bases itself, and `can_downsize` keeps the engine from
-taking them down to save money unless it has two more than it wants (`te_aw_ai_may_shed_base`, 2026-12-30): one level a month with two waiting at
-most, or two a month with four waiting at war with an enemy in reach (`te_aw_ai_order_bases`, 2026-12-29). It puts them first in
+taking them down to save money unless it has two more than it wants (`te_aw_ai_may_shed_base`, 2026-12-30): one level every second month,
+or one a month at war with an enemy in reach (`te_aw_ai_order_base`). The level stands at once and its construction, 400 points at
+the market's price, comes out of the treasury (`te_aw_ai_level_build`, 2026-12-31), as garrisons do: in the government's queue half
+the countries that ordered a base never got one. It puts them first in
 states next to an enemy or across a sea from one, and in peace next to a rival (`te_aw_base_ai_value`), spread out and
 where there are people to staff them (`te_aw_base_site_rank`). In peace it goes back
 to 35% bombers, split the same way, and takes Multirole once it has jets and can pay (`te_aw_ai_peace`).
