@@ -667,6 +667,8 @@
  goods_input_fertilizer_mult_desc:0 "The amount of @fertilizer! $fertilizer$ consumed by buildings"
  goods_input_fine_art_add:0 "@fine_art! $fine_art$ Input"
  goods_input_fine_art_add_desc:0 "The amount of @fine_art! $fine_art$ consumed by buildings"
+ goods_input_fine_art_mult:0 "@fine_art! $fine_art$ Input"
+ goods_input_fine_art_mult_desc:0 "The amount of @fine_art! $fine_art$ consumed by buildings"
  goods_input_gold_add:0 "@gold! $gold$ Input"
  goods_input_gold_add_desc:0 "The amount of @gold! $gold$ consumed by buildings"
  goods_input_grain_mult:0 "@grain! $grain$ Input"

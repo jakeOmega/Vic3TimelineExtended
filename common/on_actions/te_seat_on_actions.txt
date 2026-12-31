@@ -1,0 +1,54 @@
+﻿# The Seat of Government (te_seat_of_government_effects.txt).
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_seat_monthly_on_action
+	}
+}
+
+te_seat_monthly_on_action = {
+	trigger = {
+		NOT = { is_country_type = decentralized }
+		exists = capital
+	}
+	effect = {
+		te_seat_monthly = yes
+	}
+}
+
+# A new building's method buys 1 unit of art until script says otherwise: start
+# it at nothing.
+on_building_built = {
+	on_actions = {
+		te_seat_on_building_built
+	}
+}
+
+# Root = the building.
+te_seat_on_building_built = {
+	trigger = {
+		is_building_type = building_te_seat_of_government
+		NOT = { has_modifier = te_seat_art_purchase }
+	}
+	effect = {
+		add_modifier = { name = te_seat_art_purchase multiplier = -1 }
+	}
+}
+
+# A state that changes hands leaves its Seat of Government behind: the new owner
+# has its own, and the old one gets another in its next capital within a month.
+on_state_owner_change = {
+	on_actions = {
+		te_seat_on_state_owner_change
+	}
+}
+
+# Root = the state.
+te_seat_on_state_owner_change = {
+	trigger = {
+		has_building = building_te_seat_of_government
+	}
+	effect = {
+		remove_building = building_te_seat_of_government
+	}
+}

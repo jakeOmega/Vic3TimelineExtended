@@ -1,0 +1,69 @@
+﻿# The Seat of Government (docs/systems/mod_systems/seat_of_government.md): one
+# small building in every country's capital that buys goods for the state, so a
+# system's cost can be goods from the market instead of a share of GDP (owner,
+# 2026-12-31). It can't be built, expanded or demolished: script alone places it.
+#
+# What it buys is public: anyone who opens the building can probably read it. A
+# cost that must stay secret (how many warheads we hold) doesn't belong here.
+
+# Scope: country, monthly (te_seat_on_actions.txt). Places the building where the
+# capital has none: a new country, or a capital that moved. Any other the country
+# holds goes first. The purchase of a new building is set by the next pulse, not
+# this one: the hook on its completion has just put te_seat_art_purchase on it,
+# which this block couldn't see.
+te_seat_monthly = {
+	if = {
+		limit = {
+			capital = { NOT = { has_building = building_te_seat_of_government } }
+		}
+		every_scope_state = {
+			limit = { has_building = building_te_seat_of_government }
+			remove_building = building_te_seat_of_government
+		}
+		capital = {
+			create_building = {
+				building = building_te_seat_of_government
+				level = 1
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_variable = te_seat_buys_art
+				te_seat_art_units > 0
+				capital = {
+					b:building_te_seat_of_government ?= {
+						NOT = { has_modifier = te_seat_art_purchase }
+					}
+				}
+			}
+		}
+		te_seat_refresh = yes
+	}
+}
+
+# Scope: country. Sets the art purchase to what the running programs need. Once
+# in an effect at most: a second call in the same block can't see the first
+# one's modifier and would stack another.
+te_seat_refresh = {
+	set_local_variable = { name = te_seat_mult value = te_seat_art_mult }
+	capital ?= {
+		b:building_te_seat_of_government ?= {
+			if = {
+				limit = { has_modifier = te_seat_art_purchase }
+				remove_modifier = te_seat_art_purchase
+			}
+			add_modifier = { name = te_seat_art_purchase multiplier = local_var:te_seat_mult }
+		}
+	}
+	# Remembered so that the pulse after the last program ends turns it off.
+	if = {
+		limit = { te_seat_art_units > 0 }
+		set_variable = { name = te_seat_buys_art value = yes }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_art }
+		remove_variable = te_seat_buys_art
+	}
+}
