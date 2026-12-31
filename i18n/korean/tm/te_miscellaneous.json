@@ -78184,16 +78184,16 @@
   "ko": "당사국이 되면 어업 비용이 5%를 넘는 해분에서 #R 새 해저 면허를 받지 않습니다#!. 그곳에 이미 지은 레벨은 면허를 유지합니다."
  },
  "un_seat_join_full_tt": {
-  "en": "#bold Permanent seat:#! all five seats on the [concept_un_security_council] are held, so joining does not seat us. A seat that falls vacant goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none.",
-  "ko": "#bold 상임이사국 지위:#! [concept_un_security_council]의 다섯 자리가 모두 차 있어 가입해도 자리를 얻지 못합니다. 빈자리가 생기면 자리가 없는 [Concept('concept_great_power', '열강')] 회원국 중 [concept_prestige]이 가장 높은 국가에 돌아갑니다."
+  "en": "#bold Permanent seat:#! all five seats on the [concept_un_security_council] are held, so joining does not seat us. A seat that falls vacant goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none, or to the [Concept('concept_major_power', 'Major Power')] with the most if no [Concept('concept_great_power', 'Great Power')] stands for it.",
+  "ko": "#bold 상임이사국 지위:#! [concept_un_security_council]의 다섯 자리가 모두 차 있어 가입해도 자리를 얻지 못합니다. 빈자리가 생기면 자리가 없는 [Concept('concept_great_power', '열강')] 회원국 중 [concept_prestige]이 가장 높은 국가에 돌아갑니다. 후보로 나선 [Concept('concept_great_power', '열강')]이 없으면 위신이 가장 높은 [Concept('concept_major_power', '강대국')]에 돌아갑니다."
  },
  "un_seat_join_signing_tt": {
-  "en": "#bold Permanent seat:#! as a [Concept('concept_great_power', 'Great Power')], we stand for a permanent seat on the [concept_un_security_council]. Seats do not go to whoever signs first: when the signing period closes, a year after the founding, the open seats go to the [Concept('concept_great_power', 'Great Power')] members with the most [concept_prestige].",
-  "ko": "#bold 상임이사국 지위:#! [Concept('concept_great_power', '열강')]인 우리는 [concept_un_security_council] 상임이사국 후보가 됩니다. 자리는 먼저 서명한 국가에 가지 않습니다. 창설 1년 뒤 서명 기간이 끝나면, 빈자리는 [concept_prestige]이 가장 높은 [Concept('concept_great_power', '열강')] 회원국에 돌아갑니다."
+  "en": "#bold Permanent seat:#! as a [Concept('concept_great_power', 'Great Power')] or [Concept('concept_major_power', 'Major Power')], we stand for a permanent seat on the [concept_un_security_council]. Seats do not go to whoever signs first: when the signing period closes, a year after the founding, the open seats go to the [Concept('concept_great_power', 'Great Power')] members with the most [concept_prestige], and any left over to [Concept('concept_major_power', 'Major Power')] members.",
+  "ko": "#bold 상임이사국 지위:#! [Concept('concept_great_power', '열강')] 또는 [Concept('concept_major_power', '강대국')]인 우리는 [concept_un_security_council] 상임이사국 후보가 됩니다. 자리는 먼저 서명한 국가에 가지 않습니다. 창설 1년 뒤 서명 기간이 끝나면, 빈자리는 [concept_prestige]이 가장 높은 [Concept('concept_great_power', '열강')] 회원국에 돌아가고, 남은 자리는 [Concept('concept_major_power', '강대국')] 회원국에 돌아갑니다."
  },
  "un_seat_join_vacant_tt": {
-  "en": "#bold Permanent seat:#! a seat on the [concept_un_security_council] stands open. At the start of each month it goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none — which could be us.",
-  "ko": "#bold 상임이사국 지위:#! [concept_un_security_council]의 한 자리가 비어 있습니다. 매월 초, 자리가 없는 [Concept('concept_great_power', '열강')] 회원국 중 [concept_prestige]이 가장 높은 국가에 돌아갑니다. 우리가 될 수도 있습니다."
+  "en": "#bold Permanent seat:#! a seat on the [concept_un_security_council] stands open. At the start of each month it goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none, or to the [Concept('concept_major_power', 'Major Power')] with the most if no [Concept('concept_great_power', 'Great Power')] stands for it. That could be us.",
+  "ko": "#bold 상임이사국 지위:#! [concept_un_security_council]의 한 자리가 비어 있습니다. 매월 초, 자리가 없는 [Concept('concept_great_power', '열강')] 회원국 중 [concept_prestige]이 가장 높은 국가에 돌아갑니다. 후보로 나선 [Concept('concept_great_power', '열강')]이 없으면 위신이 가장 높은 [Concept('concept_major_power', '강대국')]에 돌아갑니다. 우리가 될 수도 있습니다."
  },
  "un_secure_commitment_action": {
   "en": "Seek a Vote Commitment: For",
