@@ -100,6 +100,14 @@ and is at about 30 by 1949. Both also start on good terms with Moscow (`data/tie
 allows no play for independence from 20 up. The law ends private investment, and most works in both were in private hands in the
 test game. It doesn't hand them over by itself.
 
+In the first game with it (December 31, 2026) North Korea's plan lasted a day. The main mod answers a planned economy with
+Societal Tremors (`extra_law_events.36`) unless the country is a council republic, a one-party state or in anarchy, the zones are
+none of these, and an AI takes the law back 7 times in 10. The event is now kept away for a week
+(`ch_hegemonic_law_backlash_immunity`, which the main mod uses for laws that a hegemon presses on a country), and the zone's AI
+doesn't go back to interventionism or laissez-faire while it is Moscow's subject. Czechoslovakia in 1948 and an independent North
+Korea become one-party states first, so they never met it. East Germany also got West Germany's Parliamentary Republic that day,
+through a law check that West Germany's founding had left in the event's scopes; the main mod's check now asks whose law it is.
+
 **Korea.** The south becomes a state a hundred days after the vote is called. From 1950 to 1953 the north asks itself each
 spring whether to attack. The AI asks Moscow in a little over half of those springs and Moscow agrees, or looks away,
 about two times in three, more often with the bomb and a Communist China next door, seldom while tension is low, and hardly ever if the

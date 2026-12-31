@@ -25,16 +25,17 @@
 #     target, at least 0.01 C, so it builds up over a year or two and, when
 #     everyone stops (the target falls to 0), the masked warming comes back as
 #     fast: two thirds within a year and nearly all within three.
-#   - NUCLEAR DUST feeds the same stock (owner, 2026-12-18): every city or
+#   - NUCLEAR DUST is the mask's other part (owner, 2026-12-18): every city or
 #     counterforce strike adds gw_nuclear_dust_city / _counterforce to
-#     global_var:gw_g_reflector_inflow, which the next monthly step pours in.
-#     It is not held to the warming there is to hide, only to
-#     gw_reflector_max, so a large exchange can push the felt temperature to
-#     0 (temperature_anomaly_display floors there) and below it for Climate
-#     Dislocation, which reads gw_felt_temperature_signed. It decays as the
-#     haze does, so a war's dust is mostly gone in two years.
-#     global_var:gw_g_reflector_nuclear tracks the dust's part of the stock
-#     for the panel; nothing else reads it.
+#     global_var:gw_g_reflector_inflow, which the next monthly step pours into
+#     global_var:gw_g_reflector_nuclear. It is not held to the warming there is
+#     to hide, only to gw_nuclear_dust_max, so a large exchange can push the
+#     felt temperature to 0 (temperature_anomaly_display floors there) and
+#     below it for Climate Dislocation, which reads gw_felt_temperature_signed.
+#     Soot from burning cities rises above the rain, so it thins at its own,
+#     slower rate, gw_nuclear_dust_rate (owner, 2026-12-31: a deeper famine
+#     after a nuclear war). The mask is always the two parts' sum, and the
+#     haze's step never reads the dust.
 #   - TERMINATION SHOCK is no longer a modifier of its own: any fast rise of
 #     the felt temperature above what a country is adapted to costs it through
 #     Climate Dislocation (climate_dislocation_values.txt), whatever lifted the
@@ -76,15 +77,27 @@ gw_aerosol_max_mask = 2
 # 0.08 a month: about 63% in a year, 86% in two, 95% in three.
 gw_aerosol_mask_rate = 0.08
 
-# The most the stock can hold, injection and nuclear dust together. Injection
-# alone stops at gw_aerosol_max_mask; only a nuclear war's dust goes past it.
-gw_reflector_max = 4
-
 # Degrees of reflectors one warhead's dust adds: a city strike's firestorm
-# lofts soot, a counterforce ground burst mostly dust. Twenty cities make about
-# a degree at the peak; most of it is gone within two years.
-gw_nuclear_dust_city = 0.05
-gw_nuclear_dust_counterforce = 0.02
+# lofts soot, a counterforce ground burst mostly dust. Set with the two below
+# so that Climate Dislocation costs the world's farms about what Xia et al.
+# (Nature Food, 2022) give for the crops: half after 500 modern warheads (some
+# 50 of ours), nine tenths after 4,400. scripts/analysis/nuclear_winter_model.py
+# has the table.
+gw_nuclear_dust_city = 0.08
+gw_nuclear_dust_counterforce = 0.03
+
+# The most dust the sky can hold, in degrees: past about 90 city strikes more
+# soot changes little.
+gw_nuclear_dust_max = 7
+
+# The share of the dust that settles each month: about 17% a year, half in just
+# under four years. The haze's own rate is gw_aerosol_mask_rate.
+gw_nuclear_dust_rate = 0.015
+
+# The most of the mask, in degrees, that weakens the monsoons
+# (gw_aerosol_monsoon_modifier, je_global_warming.txt): a nuclear winter's own
+# farm losses come through Climate Dislocation.
+gw_aerosol_monsoon_mask_max = 4
 
 # The debug event's dose (te_debug_gw.1 option p): twenty cities' dust.
 gw_nuclear_dust_debug_twenty_cities = {
@@ -117,6 +130,13 @@ gw_aerosol_target = {
 		limit = { has_global_variable = gw_g_aerosol_target }
 		add = global_var:gw_g_aerosol_target
 	}
+}
+
+# The mask without the nuclear dust: the haze the deployers fly, in degrees.
+gw_aerosol_haze = {
+	value = gw_aerosol_mask
+	subtract = gw_nuclear_dust
+	min = 0
 }
 
 # Nuclear dust waiting for the next monthly step (nd_reflector_add_dust).
@@ -186,16 +206,16 @@ gw_aerosol_target_value = {
 	min = 0
 }
 
-# How far the mask is from its target (stored this month).
+# How far the haze is from its target (stored this month).
 gw_aerosol_mask_gap = {
 	value = gw_aerosol_target
-	subtract = gw_aerosol_mask
+	subtract = gw_aerosol_haze
 }
 
-# The mask next month: gw_aerosol_mask_rate of the gap, at least a hundredth so
-# the rounded mask always moves, never past the target (the stock's inflow less
-# its decay, as the file's head explains), then the month's nuclear dust, the
-# whole at most gw_reflector_max.
+# The mask next month: gw_aerosol_mask_rate of the haze's gap, at least a
+# hundredth so the rounded haze always moves, never past the target (the
+# stock's inflow less its decay, as the file's head explains), then next
+# month's nuclear dust.
 gw_aerosol_mask_next = {
 	value = gw_aerosol_mask_gap
 	multiply = gw_aerosol_mask_rate
@@ -209,25 +229,24 @@ gw_aerosol_mask_next = {
 		max = -0.01
 		min = gw_aerosol_mask_gap
 	}
-	add = gw_aerosol_mask
-	add = gw_reflector_inflow
+	add = gw_aerosol_haze
 	multiply = 100
 	round = yes
 	divide = 100
 	min = 0
-	max = gw_reflector_max
+	add = gw_nuclear_dust_next
 }
 
-# The dust's part next month: it decays at the haze's rate, at least a
-# hundredth so it reaches 0, then gains the month's dust; never more than the
-# whole mask. Run after the mask is written, so gw_aerosol_mask is next month's.
+# The dust's part next month: it thins at gw_nuclear_dust_rate, at least a
+# hundredth so it reaches 0, then gains the month's dust, at most
+# gw_nuclear_dust_max. The mask's step reads it before it is stored.
 gw_nuclear_dust_next = {
 	value = gw_nuclear_dust
 	if = {
 		limit = { gw_nuclear_dust > 0 }
 		subtract = {
 			value = gw_nuclear_dust
-			multiply = gw_aerosol_mask_rate
+			multiply = gw_nuclear_dust_rate
 			min = 0.01
 		}
 	}
@@ -236,7 +255,7 @@ gw_nuclear_dust_next = {
 	round = yes
 	divide = 100
 	min = 0
-	max = gw_aerosol_mask
+	max = gw_nuclear_dust_max
 }
 
 # ----------------------------------------------------------------------------

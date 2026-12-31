@@ -6,10 +6,12 @@
 # Country: te_ecw_front_governs (Italy), so that NATO doesn't invite it
 
 # Country scope: the big works of a Soviet zone are the state's, and a plan runs them. The main mod's law sweep then puts
-# state-owned banks and regulated utilities in place of what a planned economy rules out
+# state-owned banks and regulated utilities in place of what a planned economy rules out. The variable is that mod's own: Moscow
+# decides here, so no Societal Tremors (extra_law_events.36), in which North Korea's AI took the law back the same day
 te_ecw_zone_gets_a_plan = {
 	if = {
 		limit = { te_ecw_zone_without_a_plan = yes }
+		hidden_effect = { set_variable = { name = ch_hegemonic_law_backlash_immunity days = 7 } }
 		te_enact_law_checked = { LAW = law_type:law_command_economy AS = te_enact_law }
 		hidden_effect = { set_variable = { name = te_ecw_plan_is_new value = yes days = 540 } }
 	}

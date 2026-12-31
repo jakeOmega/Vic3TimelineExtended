@@ -129,8 +129,8 @@ def block(path, name):
     return squash(top_block(text(path), name) or "")
 
 
-def env(t_felt, t_adapted=None, adaptation=0.0, rule=True):
-    out = {"gw_felt_temperature_signed": t_felt, "modifier:country_climate_adaptation_rate_add": adaptation}
+def env(t_felt, t_adapted=None, adaptation=0.0, rule=True, dust=0.0):
+    out = {"gw_felt_temperature_signed": t_felt, "gw_nuclear_dust": dust, "modifier:country_climate_adaptation_rate_add": adaptation}
     if t_adapted is not None:
         out["var:gw_t_adapted"] = t_adapted
     if rule:
@@ -166,6 +166,19 @@ class Script(unittest.TestCase):
         self.assertAlmostEqual(self.sv.read("gw_t_adapted_next", env(1.7)), 1.7, places=9)
         self.assertAlmostEqual(self.sv.read("gw_t_adapted_now", env(1.7)), 1.7, places=9)
 
+    def test_no_country_adapts_to_nuclear_dust(self):
+        """Owner, 2026-12-31: a nuclear winter costs in full until the sky clears, then leaves no warm gap. Dust raises
+        the cap by its own depth on the cold side only."""
+        winter = env(-4.0, 1.0, dust=5.0)   # 1.0 of warming the country is adapted to, under 5 degrees of dust
+        self.assertAlmostEqual(self.sv.read("gw_dislocation_scale", winter), 5.0, places=9)
+        self.assertAlmostEqual(self.sv.read("gw_t_adapted_next", winter), 1.0, places=9)
+        self.assertAlmostEqual(self.sv.read("gw_t_adapted_now", env(-4.0, dust=5.0)), 1.0, places=9)
+        self.assertAlmostEqual(self.sv.read("gw_dislocation_warm_gap", winter), 0.0, places=9)
+        self.assertEqual(self.sv.read("gw_disp_dislocation_farms_pct", env(-7.0, 1.0, dust=8.0)), 100)
+        # An aerosol cooling, and a warming under a little dust, keep the 2 degree cap.
+        self.assertEqual(self.sv.read("gw_dislocation_scale", env(0.0, 3.0)), 2.0)
+        self.assertEqual(self.sv.read("gw_dislocation_scale", env(4.0, 0.0, dust=0.5)), 2.0)
+
     def test_rate_reads_the_modifier(self):
         for adaptation, rate in ((0.0, 0.05), (0.05, 0.10), (2.0, 1.0), (-0.2, 0.0)):
             self.assertAlmostEqual(self.sv.read("gw_dislocation_rate", env(1.0, 1.0, adaptation)), rate, places=9)
@@ -191,7 +204,7 @@ class Script(unittest.TestCase):
     def test_yearly_effect_snaps_when_rule_off(self):
         self.assertEqual(block(DISLOCATION_EFFECTS, "gw_dislocation_yearly_effect"),
                          "if = { limit = { NOT = { has_game_rule = global_warming_enabled } } "
-                         "set_variable = { name = gw_t_adapted value = gw_felt_temperature_signed } "
+                         "set_variable = { name = gw_t_adapted value = gw_felt_temperature_without_dust } "
                          "if = { limit = { has_variable = gw_t_warm_gap_last } remove_variable = gw_t_warm_gap_last } } "
                          "else = { if = { limit = { gw_dislocation_warm_gap >= gw_shock_min_gap "
                          "gw_dislocation_warm_gap_rise >= gw_shock_min_rise NOT = { has_variable = gw_shock_announced } "
@@ -218,7 +231,7 @@ class Script(unittest.TestCase):
     def test_monthly_seed_reads_the_felt_anomaly(self):
         from test_local_climate_comfort import squash
         self.assertEqual(block(DISLOCATION_EFFECTS, "gw_dislocation_seed_effect"),
-                         "set_variable = { name = gw_t_adapted value = gw_felt_temperature_signed }")
+                         "set_variable = { name = gw_t_adapted value = gw_felt_temperature_without_dust }")
         self.assertEqual(block(DISLOCATION_ON_ACTIONS, "gw_dislocation_seed_on_action"),
                          "trigger = { NOT = { has_variable = gw_t_adapted } } "
                          "effect = { gw_dislocation_seed_effect = yes }")

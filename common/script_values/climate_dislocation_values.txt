@@ -5,13 +5,16 @@
 # share of the way toward the felt anomaly (gw_dislocation_yearly_effect), and the Global Warming entry declares
 # gw_climate_dislocation at the gap between them, capped (gw_dislocation_scale). A steady warming leaves a steady
 # gap; a sudden one, or a sudden cooling, a large one that fades over decades. Climate Adaptation doubles the rate.
-# The felt anomaly here is gw_felt_temperature_signed, which a nuclear war's dust can take below 0.
+# The felt anomaly here is gw_felt_temperature_signed, which a nuclear war's dust can take below 0. No country adapts
+# to that dust (gw_felt_temperature_without_dust): its cold costs in full until the sky clears, and then leaves no warm
+# gap behind. The dust also raises the scale's cap by its own depth, so a nuclear winter's famine is not held to the
+# cost of 2 °C (owner, 2026-12-31; scripts/analysis/nuclear_winter_model.py). With no dust aloft nothing differs.
 # Termination shock is this gap, whatever opened it (owner, 2026-12-18): the shock modifier is retired, and
 # environmentalism_events.24 only announces a warm gap that opened quickly (gw_dislocation_yearly_effect).
 # Country scope throughout.
 
 gw_dislocation_rate_base = 0.05 # the share of the gap a country closes each year
-gw_dislocation_gap_max = 2 # °C: the scale's cap (-8% throughput, -30% farms)
+gw_dislocation_gap_max = 2 # °C: the scale's cap without nuclear dust (-8% throughput, -30% farms)
 gw_dislocation_min_gap = 0.01 # °C: under it the modifier stays off
 gw_dislocation_rate_adaptation = 0.05 # climate_adaptation_modifier's country_climate_adaptation_rate_add, for its text
 
@@ -36,18 +39,24 @@ gw_dislocation_rate = {
 	max = 1
 }
 
-# The adapted temperature, or the felt anomaly while unset (a country not yet seeded reads no gap).
-gw_t_adapted_now = {
+# The climate a country can adapt to: the felt anomaly with any nuclear dust taken out of the mask.
+gw_felt_temperature_without_dust = {
 	value = gw_felt_temperature_signed
+	add = gw_nuclear_dust
+}
+
+# The adapted temperature, or the dust-free anomaly while unset (a country not yet seeded reads no gap).
+gw_t_adapted_now = {
+	value = gw_felt_temperature_without_dust
 	if = {
 		limit = { has_variable = gw_t_adapted }
 		value = var:gw_t_adapted
 	}
 }
 
-# The yearly step: T_adapted + rate x (T_felt - T_adapted). Unset, it seeds at the felt anomaly.
+# The yearly step: T_adapted + rate x (T_felt without dust - T_adapted). Unset, it seeds at that anomaly.
 gw_t_adapted_next = {
-	value = gw_felt_temperature_signed
+	value = gw_felt_temperature_without_dust
 	subtract = gw_t_adapted_now
 	multiply = gw_dislocation_rate
 	add = gw_t_adapted_now
@@ -70,8 +79,9 @@ gw_dislocation_gap = {
 	}
 }
 
-# T_felt - T_adapted with its sign: above 0 the climate is warmer than the country is built for. 0 unset or with the
-# climate rule off. Read by the shock announcement and stored by the yearly step as gw_t_warm_gap_last.
+# T_felt - T_adapted with its sign and without nuclear dust: above 0 the climate is warmer than the country is built
+# for. 0 unset or with the climate rule off. Read by the shock announcement and stored by the yearly step as
+# gw_t_warm_gap_last; dust settling is no termination shock, so the announcement never sees it.
 gw_dislocation_warm_gap = {
 	value = 0
 	if = {
@@ -79,7 +89,7 @@ gw_dislocation_warm_gap = {
 			has_game_rule = global_warming_enabled
 			has_variable = gw_t_adapted
 		}
-		value = gw_felt_temperature_signed
+		value = gw_felt_temperature_without_dust
 		subtract = var:gw_t_adapted
 	}
 }
@@ -94,19 +104,33 @@ gw_dislocation_warm_gap_rise = {
 	}
 }
 
-# gw_climate_dislocation's multiplier: the gap capped at gw_dislocation_gap_max, 0 under gw_dislocation_min_gap.
+# The scale's cap now: gw_dislocation_gap_max, and as much more as there is nuclear dust aloft while the climate is
+# colder than the country is built for.
+gw_dislocation_gap_cap = {
+	value = gw_dislocation_gap_max
+	if = {
+		limit = {
+			has_variable = gw_t_adapted
+			gw_felt_temperature_signed < var:gw_t_adapted
+		}
+		add = gw_nuclear_dust
+	}
+}
+
+# gw_climate_dislocation's multiplier: the gap capped at gw_dislocation_gap_cap, 0 under gw_dislocation_min_gap.
 gw_dislocation_scale = {
 	value = 0
 	if = {
 		limit = { gw_dislocation_gap >= gw_dislocation_min_gap }
 		value = gw_dislocation_gap
-		max = gw_dislocation_gap_max
+		max = gw_dislocation_gap_cap
 	}
 }
 
 # The Global Warming panel's Dislocation cell: farm output lost at today's scale, percent (gw_climate_dislocation's
-# -0.15 a degree; test_climate_dislocation.py holds the two together).
+# -0.15 a degree; test_climate_dislocation.py holds the two together), at most all of it in a nuclear winter.
 gw_disp_dislocation_farms_pct = {
 	value = gw_dislocation_scale
 	multiply = 15
+	max = 100
 }
