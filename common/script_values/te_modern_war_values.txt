@@ -1,0 +1,29 @@
+﻿# Modern wars (docs/systems/mod_systems/war.md, "Modern Wars"). War support points a week, read by war_support_from_journal_entries
+# (zz_te_war_support_injections.txt). test_modern_wars.py runs an even and a lopsided war with these numbers.
+te_mw_home_full = 1.5
+# Where the pull of home is spent, and the slide to the end begins: this part of the country in enemy hands.
+te_mw_home_fade = 0.5
+te_mw_collapse_full = -4
+# SCOPE: country. Full while the country is whole, none once half of it is occupied.
+te_mw_home_support = {
+	value = 1
+	subtract = {
+		value = enemy_occupation
+		divide = te_mw_home_fade
+	}
+	min = 0
+	multiply = te_mw_home_full
+}
+# Past half, down to the full 4 a week where all of it is occupied, on top of the base game's own loss for occupation.
+te_mw_collapse_support = {
+	value = enemy_occupation
+	subtract = te_mw_home_fade
+	min = 0
+	divide = {
+		value = 1
+		subtract = te_mw_home_fade
+	}
+	multiply = te_mw_collapse_full
+}
+te_mob_support_abroad = -0.75
+te_mob_support_home = -0.25

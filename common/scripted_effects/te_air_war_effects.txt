@@ -628,6 +628,47 @@ te_aw_ai_close_bases = {
 		remove_variable = te_aw_broke
 	}
 }
+# At war with an enemy in reach, an AI country that knows Missile Defense Systems puts batteries on its Military Bases and orders
+# more of them, one at a time: the engine builds none, so raids met no ground defense (te_aw_ai_order_bases says why). Scope: an
+# AI country. A method stays on after the war, where it guards against missiles.
+te_aw_ai_order_batteries = {
+	if = {
+		limit = {
+			te_aw_ai_needs_wings = yes
+			has_technology_researched = missile_defense_systems
+			in_default = no
+		}
+		every_scope_state = {
+			limit = {
+				exists = b:building_military_base
+				b:building_military_base.level >= 1
+			}
+			if = {
+				limit = { owner = { has_technology_researched = directed_energy_defenses } }
+				te_activate_production_method = { BUILDING = building_military_base PM = pm_directed_energy_point_defense }
+			}
+			else_if = {
+				limit = { nd_state_has_missile_defense = no }
+				te_activate_production_method = { BUILDING = building_military_base PM = pm_missile_defense_battery }
+			}
+		}
+		if = {
+			limit = {
+				te_aw_ai_batteries_wanted >= 1
+				te_aw_ai_batteries_waiting < 1
+				te_aw_ai_can_afford_battery = yes
+				any_scope_state = { te_aw_battery_site = yes }
+			}
+			ordered_scope_state = {
+				limit = { te_aw_battery_site = yes }
+				order_by = te_aw_battery_site_rank
+				position = 0
+				check_range_bounds = no
+				start_building_construction = building_military_base
+			}
+		}
+	}
+}
 te_aw_ai_order_base = {
 	if = {
 		limit = {

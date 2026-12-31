@@ -23,6 +23,7 @@ te_aw_monthly_country = {
 				NOT = { is_country_type = decentralized }
 			}
 			te_aw_ai_order_bases = yes
+			te_aw_ai_order_batteries = yes
 		}
 		if = {
 			limit = { te_aw_runs = yes }

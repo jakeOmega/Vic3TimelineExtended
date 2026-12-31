@@ -1,4 +1,4 @@
-﻿# The 2026 start: air bases and wings as the campaign opens, Russia's hold each month, and the check in February 2026
+﻿# The 2026 start: air bases and wings as the campaign opens, and the check in February 2026
 on_game_started_after_lobby = {
 	on_actions = {
 		te_modern_start_air_begin
@@ -26,14 +26,6 @@ te_modern_start_air_month = {
 			}
 			set_global_variable = te_modern_start_air_checked
 			te_modern_start_air_check = yes
-		}
-		# From February, when the war surely stands
-		if = {
-			limit = {
-				game_date >= 2026.2.1
-				game_date < 2031.3.1
-			}
-			te_modern_start_air_skies = yes
 		}
 	}
 }

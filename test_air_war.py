@@ -330,21 +330,26 @@ class RaidModel(unittest.TestCase):
     BIG = [9, 8, 7, 6, 6, 5, 5, 4, 4, 3, 3]
     SMALL = [4, 2, 1.5]
 
-    def year(self, sent, home, levels, pops, radar=True):
+    def year(self, sent, home, levels, pops, radar=True, batteries=False, skill=1.0, guns=1.0, months=12):
         defense = home * _value("te_aw_wing_defense")
         defense += min(levels * _value("te_aw_base_weight"), _value("te_aw_base_cap"))
-        defense *= _value("te_aw_radar_mult") if radar else 1
-        through = sent / (sent + defense)
-        rate = min(_value("te_aw_loss_max"), _value("te_aw_loss_floor") + _value("te_aw_loss_ratio") * defense / sent)
+        if batteries:
+            own = float(re.search(r"state_te_aw_ground_add = ([\d.]+)", _block(_read(
+                "common/production_methods/extra_pms.txt"), "pm_missile_defense_battery"))[1])
+            defense += min(levels * own, _value("te_aw_battery_cap"))
+        defense *= (_value("te_aw_radar_mult") if radar else 1) * guns
+        through = sent * skill / (sent * skill + defense)
+        rate = min(_value("te_aw_loss_max"), _value("te_aw_loss_floor") + _value("te_aw_loss_ratio") * defense / (sent * skill))
+        cap = through * (_value("te_aw_battery_mult") if batteries else 1)
         damage = [0.0] * len(pops)
-        for _ in range(12):
-            left = sent
+        for _ in range(months):
+            left = sent * skill
             for i in sorted(range(len(pops)), key=lambda i: -(1 - damage[i]) * pops[i]):
                 need = max(1, pops[i])
-                if left > 0 and through - damage[i] > _value("te_aw_room_min"):
+                if left > 0 and cap - damage[i] > _value("te_aw_room_min"):
                     use = min(left, need)
                     left -= use
-                    damage[i] += min(through - damage[i], _value("te_aw_hit_full") * through * use / need)
+                    damage[i] += min(cap - damage[i], _value("te_aw_hit_full") * through * use / need)
             damage = [d * KEEP_WAR for d in damage]
         full = -_modifier("te_aw_industry_damage_modifier")["building_group_bg_manufacturing_throughput_add"] * 100
         lost = sum(d * p for d, p in zip(damage, pops)) / sum(pops)
@@ -357,6 +362,9 @@ class RaidModel(unittest.TestCase):
                           ((1, 100, 10, self.BIG), (1, 0, 0, 6))):
             with self.subTest(args=args[:3]):
                 self.assertEqual(self.year(*args), row)
+
+    def test_missile_batteries(self):
+        self.assertEqual(self.year(20, 0, 30, self.SMALL, batteries=True), (40, 19, 19, 19))
 
 
 class DevastationTests(unittest.TestCase):

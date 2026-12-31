@@ -4622,6 +4622,12 @@ state_te_aw_base_add = {
 	decimals = 1
 	script_only = yes
 }
+state_te_aw_ground_add = {
+	color = good
+	percent = no
+	decimals = 1
+	script_only = yes
+}
 
 # Shown on the crews' methods; the wings get it from te_aw_rearm.
 state_te_aw_aircraft_add = {

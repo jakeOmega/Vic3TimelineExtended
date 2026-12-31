@@ -57,11 +57,17 @@ te_modern_start_forces_setup = {
 	c:UKR ?= { set_variable = { name = nd_renounced value = 1996 } }
 	c:BYE ?= { set_variable = { name = nd_renounced value = 1996 } }
 
-	# The armies at war hold the men drafted for it already
-	c:RUS ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
-	c:RUS ?= { add_modifier = { name = te_modern_start_static_front days = 730 } }
-	c:UKR ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
-	c:UKR ?= { add_modifier = { name = te_modern_start_static_front days = 730 } }
+	# The armies at war hold the men drafted for it already. Russia and Ukraine know the main mod's guided weapons, networks and drones,
+	# which take most of the draft away, so an eighth of the cut brings them to the same fifth; they can't call a General Mobilization
+	# on top (te_mob_spent), and drones hold their fronts by themselves
+	c:RUS ?= {
+		add_modifier = { name = te_modern_start_men_already_called multiplier = 0.125 days = 1826 }
+		set_variable = { name = te_mob_spent value = 1 days = 1826 }
+	}
+	c:UKR ?= {
+		add_modifier = { name = te_modern_start_men_already_called multiplier = 0.125 days = 1826 }
+		set_variable = { name = te_mob_spent value = 1 days = 1826 }
+	}
 	c:SUD ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
 	c:SUD ?= { add_modifier = { name = te_modern_start_static_front days = 730 } }
 	c:RSF ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }

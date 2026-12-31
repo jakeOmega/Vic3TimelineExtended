@@ -1,0 +1,70 @@
+# The four countries: army, occupied share, war support by tens, home soil, mobilization. Writes to debug.log, and one variable.
+every_country = {
+	limit = {
+		OR = {
+			this = c:ARG
+			this = c:BRZ
+			this = c:USA
+			this = c:MEX
+		}
+	}
+	save_scope_as = te_qa_mw_c
+	save_scope_as = te_mw_self
+	set_variable = { name = te_qa_mw_occ value = enemy_occupation }
+	set_variable = { name = te_qa_mw_army value = army_size }
+	debug_log = "TE_QA_MW [THIS.GetCountry.GetNameNoFormatting] battalions=[THIS.GetCountry.MakeScope.Var('te_qa_mw_army').GetValue|0] occupied=[THIS.GetCountry.MakeScope.Var('te_qa_mw_occ').GetValue|2] home=[THIS.GetCountry.MakeScope.ScriptValue('te_mw_home_support')|2] collapse=[THIS.GetCountry.MakeScope.ScriptValue('te_mw_collapse_support')|2] ground_air_defense=[THIS.GetCountry.MakeScope.ScriptValue('te_aw_ground_now')|1]"
+	if = {
+		limit = { te_mob_called = yes }
+		debug_log = "TE_QA_MW   general mobilization"
+	}
+	if = {
+		limit = { is_at_war = no }
+		debug_log = "TE_QA_MW   at peace"
+	}
+	every_scope_war = {
+		if = {
+			limit = { te_mw_defends_home = yes }
+			debug_log = "TE_QA_MW   defends its own soil"
+		}
+		if = {
+			limit = { has_war_support = { target = scope:te_qa_mw_c value >= 90 } }
+			debug_log = "TE_QA_MW   war support 90 or more"
+		}
+		else_if = {
+			limit = { has_war_support = { target = scope:te_qa_mw_c value >= 80 } }
+			debug_log = "TE_QA_MW   war support 80 or more"
+		}
+		else_if = {
+			limit = { has_war_support = { target = scope:te_qa_mw_c value >= 70 } }
+			debug_log = "TE_QA_MW   war support 70 or more"
+		}
+		else_if = {
+			limit = { has_war_support = { target = scope:te_qa_mw_c value >= 60 } }
+			debug_log = "TE_QA_MW   war support 60 or more"
+		}
+		else_if = {
+			limit = { has_war_support = { target = scope:te_qa_mw_c value >= 50 } }
+			debug_log = "TE_QA_MW   war support 50 or more"
+		}
+		else_if = {
+			limit = { has_war_support = { target = scope:te_qa_mw_c value >= 40 } }
+			debug_log = "TE_QA_MW   war support 40 or more"
+		}
+		else_if = {
+			limit = { has_war_support = { target = scope:te_qa_mw_c value >= 30 } }
+			debug_log = "TE_QA_MW   war support 30 or more"
+		}
+		else_if = {
+			limit = { has_war_support = { target = scope:te_qa_mw_c value >= 20 } }
+			debug_log = "TE_QA_MW   war support 20 or more"
+		}
+		else_if = {
+			limit = { has_war_support = { target = scope:te_qa_mw_c value >= 10 } }
+			debug_log = "TE_QA_MW   war support 10 or more"
+		}
+		else = {
+			debug_log = "TE_QA_MW   war support under 10"
+		}
+	}
+}
+debug_log = "TE_QA_MW list done"

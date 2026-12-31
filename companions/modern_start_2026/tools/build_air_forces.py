@@ -33,7 +33,7 @@ AMMUNITION, RADIOS = 2, 2
 OIL = 4                     # upkeep of a wing that isn't bombing
 
 # The main mod counts 0.4 of a point for each Military Base level in the country, at most 12 points (te_aw_ground_now), so no more than
-# this many levels. A level with a missile battery, all workers in place, by pm_military_base and pm_missile_defense_battery
+# this many levels. A battery's own points go on to 60 levels. A level with a missile battery, all workers in place, by pm_military_base and pm_missile_defense_battery
 MOST_MILITARY = 30
 MILITARY_WORKERS = 325
 MILITARY_GOODS = {"small arms": 5, "ammunition": 5, "electronic components": 5, "explosives": 8}

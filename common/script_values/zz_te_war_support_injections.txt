@@ -256,6 +256,55 @@ war_support_from_journal_entries = {
 		}
 	}
 
+	# ---- Modern wars (te_modern_war_triggers.txt, te_modern_war_values.txt) ----
+	# Home soil holds a defender's people to the war, less as land is lost, and past half the country lost the end comes
+	# fast. From War Propaganda, so the wars of 1836 stay the base game's.
+	if = {
+		limit = {
+			has_technology_researched = war_propaganda
+			enemy_occupation < te_mw_home_fade
+			save_temporary_scope_as = te_mw_self
+			scope:war = { te_mw_defends_home = yes }
+		}
+		add = {
+			value = te_mw_home_support
+			desc = "WAR_SUPPORT_TE_MW_HOME_SOIL"
+		}
+	}
+	else_if = {
+		limit = {
+			has_technology_researched = war_propaganda
+			enemy_occupation > te_mw_home_fade
+		}
+		add = {
+			value = te_mw_collapse_support
+			desc = "WAR_SUPPORT_TE_MW_COLLAPSE"
+		}
+	}
+	# General Mobilization weighs less on a people defending its home.
+	if = {
+		limit = {
+			has_variable = te_mob_since
+			te_mob_called = yes
+			save_temporary_scope_as = te_mw_self
+			scope:war = { te_mw_defends_home = yes }
+		}
+		add = {
+			value = te_mob_support_home
+			desc = "WAR_SUPPORT_TE_MW_MOBILIZATION"
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = te_mob_since
+			te_mob_called = yes
+		}
+		add = {
+			value = te_mob_support_abroad
+			desc = "WAR_SUPPORT_TE_MW_MOBILIZATION"
+		}
+	}
+
 	# ---- Resistance (te_resistance_effects.txt) ----
 	# The occupier pays for the country whose Resistance costs it most, in this war, not by its size, so
 	# a small country can tire a large one.

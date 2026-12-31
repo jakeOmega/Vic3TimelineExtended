@@ -119,7 +119,10 @@ effectiveness, fading over it. A raid flies with the bombers there are, not with
 ## Defense
 
 0.8 for each interceptor wing, times effectiveness, and 0.4 for each Military Base level (at most 12), times the
-technology bonus; neighbors on its side add half their interceptors' points (`te_aw_allies`); all times 1.25 with Radar.
+technology bonus. A missile battery adds 0.4 more for each level of its base, directed energy 0.8, at most 24 over the country
+(`state_te_aw_ground_add`, `te_aw_battery_points`), so what a country's ground defense is worth depends on its technology and
+how many batteries it has (2026-12-31; before, 30 levels were the most that counted, and a start date had to weaken one
+attacker by name). A battery also halves the damage cap of its own state. Then neighbors on its side add half their interceptors' points (`te_aw_allies`); all times 1.25 with Radar.
 
 A country's wars are one air war: one entry, one pool of wings, one enemy bombed at a time (`te_aw_enemy`). All who
 bomb a country in a month are one force against its defense, whichever war they come from (owner, 2026-12-29):
@@ -204,6 +207,7 @@ have Radar; the first two and the last 10 Military Base levels.
 | 40 | 13 | 60 million | 69% | −56% | −66% | 18 |
 | 20 | none, 10 Military Bases | 7.5 million | 80% | −77% | −77% | 7 |
 | 20 | none, 30 Military Bases | 7.5 million | 57% | −55% | −55% | 12 |
+| 20 | none, 30 Military Bases with batteries | 7.5 million | 40% | −19% | −19% | 19 |
 | 40 | nothing | 60 million | 100% | −92% | −96% | 10 |
 | 100 | nothing | 7.5 million | 100% | −96% | −96% | 24 |
 | 1 | 100 | 60 million | 1% | 0% | −0.1% | 6 |
@@ -238,7 +242,13 @@ passes over most government buildings, so an AI country orders its bases itself,
 taking them down to save money unless it has two more than it wants (`te_aw_ai_may_shed_base`, 2026-12-30): one level a month with two waiting at
 most, or two a month with four waiting at war with an enemy in reach (`te_aw_ai_order_bases`, 2026-12-29). It puts them first in
 states next to an enemy or across a sea from one, and in peace next to a rival (`te_aw_base_ai_value`), spread out and
-where there are people to staff them (`te_aw_base_site_rank`). In peace it goes back
+where there are people to staff them (`te_aw_base_site_rank`). **Batteries.** At war with an enemy in reach, an AI country that knows Missile Defense Systems puts them on its Military
+Bases, and orders more bases one level at a time (`te_aw_ai_order_batteries`, 2026-12-31): one for every eight battalions,
+60 at most, where a level's upkeep of about £1,800 a week and its building fit the same shares of its surplus as an Air
+Base's, or its reserves cover the building and a year. They go where the people are, spread out, and first to states already
+hit. The methods stay on after the war.
+
+In peace it goes back
 to 35% bombers, split the same way, and takes Multirole once it has jets and can pay (`te_aw_ai_peace`).
 
 ## The Tab and the Entry

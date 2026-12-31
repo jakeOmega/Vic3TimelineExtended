@@ -231,12 +231,23 @@ te_aw_role_step = {
 te_aw_wing_defense = 0.8
 te_aw_base_weight = 0.4
 te_aw_base_cap = 12
+# The batteries' points, state_te_aw_ground_add: 0.4 a level (pm_missile_defense_battery), or 0.8 with directed energy, so 60 or 30
+# levels in the whole country.
+te_aw_battery_cap = 24
 te_aw_ally_share = 0.5
 te_aw_radar_mult = 1.25
 te_aw_home_points = {
 	value = te_aw_interceptor_wings
 	multiply = te_aw_effectiveness
 	multiply = te_aw_wing_defense
+}
+te_aw_battery_points = {
+	value = 0
+	every_scope_state = {
+		limit = { exists = b:building_military_base }
+		add = modifier:state_te_aw_ground_add
+	}
+	max = te_aw_battery_cap
 }
 # Guns and radar keep up with the bombers of their own country's day.
 te_aw_ground_now = {
@@ -247,6 +258,7 @@ te_aw_ground_now = {
 	}
 	multiply = te_aw_base_weight
 	max = te_aw_base_cap
+	add = te_aw_battery_points
 	multiply = {
 		value = 1
 		add = te_aw_tech_now
@@ -1823,6 +1835,58 @@ te_aw_ai_waiting_max = {
 	if = {
 		limit = { te_aw_ai_needs_wings = yes }
 		value = 4
+	}
+}
+# Missile batteries, ordered with their Military Base (te_aw_ai_order_batteries): a level for every eight battalions, 60 at most,
+# and one at a time.
+te_aw_ai_batteries_wanted = {
+	value = army_size
+	divide = 8
+	max = 60
+	every_scope_state = {
+		limit = { exists = b:building_military_base }
+		subtract = b:building_military_base.level_after_queued_constructions
+	}
+}
+te_aw_ai_batteries_waiting = {
+	value = 0
+	every_scope_state = {
+		limit = { exists = b:building_military_base }
+		add = b:building_military_base.level_after_queued_constructions
+		subtract = b:building_military_base.level
+	}
+}
+# A level's guns, missiles and wages a week, for a surplus; and its building and a year of that, for a country drawing on
+# its reserves.
+te_aw_ai_battery_week = 1800
+te_aw_ai_battery_build = {
+	value = 100
+	if = {
+		limit = { has_variable = te_construction_market_price_stabilizer }
+		value = var:te_construction_market_price_stabilizer
+	}
+	multiply = construction_cost_very_high
+}
+te_aw_ai_battery_reserve = {
+	value = te_aw_ai_battery_week
+	multiply = 52
+	add = te_aw_ai_battery_build
+}
+# SCOPE: state. Where the next one goes: where the people are, spread out, and first where the enemy has struck.
+te_aw_battery_site_rank = {
+	value = state_population
+	divide = 50000
+	max = 300
+	if = {
+		limit = { te_aw_state_damaged = yes }
+		add = 200
+	}
+	if = {
+		limit = { exists = b:building_military_base }
+		subtract = {
+			value = b:building_military_base.level_after_queued_constructions
+			multiply = 100
+		}
 	}
 }
 te_aw_ai_waiting = {

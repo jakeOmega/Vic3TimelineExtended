@@ -42,6 +42,9 @@ Vanilla 1.14 computes each country's weekly war support change in `common/script
 | Resistance | root occupies `var:te_ins_worst_in`, which fights in `scope:war`: "Resistance in the land we occupy" | −0.5 x that country's Resistance / 100, in full once half its people are held |
 | Resistance | root is occupied and its occupier fights in `scope:war`: "Fighting on under occupation" | +1 x the share of its people held x Resistance / 100 |
 | Strategic air war | root's cities are bombed by `var:te_aw_by`, which fights in `scope:war`: "Our cities are bombed" ([air_war.md](air_war.md)) | national city damage (0 to 1) x −3 at first, fading to −1 over a year |
+| Modern wars | root knows War Propaganda, defends its own soil in `scope:war` (`te_mw_defends_home`) and less than half of it is occupied: "Defending our own soil" ([Modern Wars](#modern-wars)) | +1.5, falling to 0 as `enemy_occupation` reaches half |
+| Modern wars | root knows War Propaganda and more than half of it is occupied: "Most of the country is lost" | 0 at half, −4 when all of it is |
+| Modern wars | root has called a General Mobilization | −0.75, or −0.25 where it defends its own soil |
 | Nuclear | root lacks `nuclear_power`, an enemy in `scope:war` has it, and root has no armed guarantor (`nd_has_armed_guarantor_against`: an in-force `nuclear_guarantee` from a country believed armed, or an overlord's nuclear umbrella, removes the "Enemy nuclear arsenal" line — that is what extended deterrence is for). Strikes themselves already drain through devastation and the one-off in `nuclear_industrial_strike` | −0.25 |
 
 Scale: vanilla's per-beat factors run from −5 (fully occupied) to about +2; the rival boost / taking loans are ±0.25. War support is 0–100, drifts toward 50, red band ≤ 25.
@@ -78,6 +81,36 @@ The worst-case mod-added negative `decrease` sum is −0.60 (`/modifier-grants/c
 - **The Strategic Reserve is the buffer.** Its hub is nearly free (`construction_cost_very_low`, 100 points), the AI values it at 2000 in peacetime for a major power and 10 000 more above 10 million GDP (100 million for a minor inside another country's market), and AI reserves run every good on Stabilize Prices, buying below −20% up to full capacity and releasing above +30% down to empty, on an 8-week average. A war's ammunition spike therefore draws AI stockpiles into the market (`docs/systems/strategic_reserve_system.md` §7).
 - **Drift guard:** `test_wartime_munitions.py` checks every diff against `vanilla_parsed/`. It fails when a vanilla unit's ammunition changes, when a new vanilla unit starts using ammunition without a diff, or when a supplies option's vanilla value moves.
 - **Not yet read in play:** whether an `INJECT` sums on combat unit types and mobilization options (it does for ranks, techs and static modifiers). The tells are a squad-infantry barracks buying 1.5 ammunition per battalion in peace, and basic supplies' tooltip showing +300% Ammunition next to +50% for the other goods. Two more things to read in the same launch: how formation supply consumption, which 1.14 derives from goods costs, responds; and whether the multiplier touches only the mobilized battalions' own upkeep or the whole barracks.
+
+## Modern Wars
+
+From the 2026 start's special rules, made general (owner, 2026-12-31): an even war between modern armies lasts, and an
+overwhelming attack still wins quickly, because the loser's war support collapses. No rule names a country.
+`test_modern_wars.py` runs both wars on the script's numbers. **Not seen in game yet**: `docs/testing/probes/modern_wars_2026_12_31/`.
+
+**The draft.** Five vanilla technologies add 0.2 each to `state_conscription_rate_mult`, so from War Propaganda a country drafts
+twice what its law says. Modern weapons need fewer, longer trained soldiers: Precision-Guided Munitions takes 0.4 back, Network
+Centric Warfare and Unmanned Aerial Vehicles 0.5 each, Autonomous Weapons 0.2. By 2026 that leaves 30% of the full draft. The
+reserve cadres' conscripts (`te_reserve_conscription_rate_value`) shrink with it.
+
+**General Mobilization** (`amendment_general_mobilization`, `te_modern_war_*.txt`) brings most of it back, to 80%: +100%
+conscription, −10 legitimacy, −25% migration attraction and war support each week, on top of the workers the draft takes. It
+needs a war, Network Centric Warfare or Unmanned Aerial Vehicles (before them every draft is a mass draft), and one of four army
+laws. A decision calls it and another ends it, and it lapses at peace. After ending one in the middle of a war a country waits a
+year (`te_mob_spent`); a start date whose armies already count the called up sets that variable for as long as it likes. An AI
+country calls it when an enemy has the larger army or holds 2% of its land, while its war support is 30 or more in a war for its
+own soil, or 50 abroad. It ends it when war support abroad falls under 20.
+
+**Drones** give a country that has Unmanned Aerial Vehicles +50% army defense: against an equal, the attacker needs about 1.2
+times the men, and an army three times as large or a generation ahead still breaks through. Autonomous Weapons and Swarm
+Technology each give +20% army offense, the attacker's answer. **Guided weapons** (Precision-Guided Munitions, Network Centric
+Warfare) make a won battle take 25% more ground each (`unit_occupation_mult`).
+
+**Home soil.** `te_mw_defends_home` holds for a country with an incorporated state (or itself) as an enemy's war goal, in a war
+that neither it nor its side started. Whoever joins a defender without being a target gets nothing, and neither side of a
+revolution, secession or war of independence does. The line and its opposite meet at half the country occupied. In the model an even
+war's defender reaches 25 war support after about 180 weeks, where vanilla's lines alone take 65, and a country overrun in six
+weeks reaches it in the eighth, where vanilla's take ten. An even war's attacker takes about 100, or 50 with a mobilization.
 
 ## Infantry Minimum
 

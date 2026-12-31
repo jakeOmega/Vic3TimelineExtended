@@ -1,0 +1,55 @@
+# Argentina attacks Brazil and the United States attack Mexico, each for the largest state across the border.
+c:ARG ?= {
+	save_scope_as = te_qa_mw_me
+	c:BRZ ?= {
+		ordered_scope_state = {
+			limit = {
+				is_incorporated = yes
+				any_neighbouring_state = { owner = scope:te_qa_mw_me }
+			}
+			order_by = state_population
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_qa_mw_brz
+		}
+	}
+	if = {
+		limit = { exists = scope:te_qa_mw_brz }
+		create_diplomatic_play = {
+			type = dp_conquer_state
+			target_state = scope:te_qa_mw_brz
+			war = yes
+		}
+		debug_log = "TE_QA_MW ARG attacks BRZ"
+	}
+	else = {
+		debug_log = "TE_QA_MW no incorporated state of BRZ borders ARG"
+	}
+}
+c:USA ?= {
+	save_scope_as = te_qa_mw_me
+	c:MEX ?= {
+		ordered_scope_state = {
+			limit = {
+				is_incorporated = yes
+				any_neighbouring_state = { owner = scope:te_qa_mw_me }
+			}
+			order_by = state_population
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_qa_mw_mex
+		}
+	}
+	if = {
+		limit = { exists = scope:te_qa_mw_mex }
+		create_diplomatic_play = {
+			type = dp_conquer_state
+			target_state = scope:te_qa_mw_mex
+			war = yes
+		}
+		debug_log = "TE_QA_MW USA attacks MEX"
+	}
+	else = {
+		debug_log = "TE_QA_MW no incorporated state of MEX borders USA"
+	}
+}
