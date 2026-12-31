@@ -1,16 +1,76 @@
-﻿# Copies of three triggers of the main mod's formable_gating_triggers.txt. This file sorts before that one, and the first definition of a
+﻿# Copies of four triggers of the main mod's formable_gating_triggers.txt. This file sorts before that one, and the first definition of a
 # scripted trigger wins. test_modern_start_nations.py fails when the main mod's change.
 # Each load logs a `Duplicated key` line for each, naming the main mod's copy, which is the one left out: expected, and harmless.
 
-# Who may be a candidate to lead a regional union. In the seventeenth test game the AI's France called up its army in April 2026 to
-# lead a Latin Union against Spain, with Italy, Portugal, Germany and the United States drawn in: the main mod asks the AI to wait
-# before it founds a union, but not before it fights over who leads one. A player may do either at any time
-te_is_major_union_power = {
-	# Added: the AI waits
-	OR = {
-		is_ai = no
+# Any scope. The day from which countries may join a new union of their own accord. A candidate gathers supporters, and it annexes them
+# all when it unites the region. Playing the United States on January 1, 2026, the owner could found the Atlantic Union at once and
+# take in Britain, Ireland, Norway, Denmark, the Netherlands, Belgium, Luxembourg and Portugal (2026-12-31). The day is the one the
+# AI waits for
+te_modern_start_neighbors_may_unite = {
+	custom_tooltip = {
+		text = te_modern_start_neighbors_may_unite_tt
 		te_ai_may_count_bloc_years = yes
 	}
+}
+
+# Country scope; ROOT would lead the union. Ten years closer than a defense treaty: a subject of ROOT's, ten years in one bloc with
+# it, or in one trade or consultation organization of at least ten years with Shared Authority at 50 (as te_io_union_whole asks)
+te_modern_start_union_partner = {
+	OR = {
+		is_subject_of = ROOT
+		AND = {
+			is_in_power_bloc = yes
+			is_in_same_power_bloc = ROOT
+			tenure_in_current_power_bloc_years >= 10
+			ROOT = { tenure_in_current_power_bloc_years >= 10 }
+		}
+		var:te_io_o_trd ?= { te_modern_start_union_organization = yes }
+		var:te_io_o_con ?= { te_modern_start_union_organization = yes }
+	}
+}
+
+# Organization scope
+te_modern_start_union_organization = {
+	var:te_io_u_11 ?= 3
+	te_io_age >= 10
+	is_target_in_variable_list = { name = te_io_m target = ROOT }
+}
+
+# What a regional union asks of the other powers of its region. The main mod also takes an alliance, a defensive pact or a customs
+# union of any age, and NATO's treaties met that for the United States on the first day. This one binds players and the AI alike;
+# the AI's own conditions come on top. It names the powers that fall short
+te_union_bloc_aligned = {
+	te_modern_start_neighbors_may_unite = yes
+	trigger_if = {
+		limit = {
+			any_country = {
+				te_is_union_constituent = { REGION = $REGION$ }
+				NOT = { this = ROOT }
+			}
+		}
+		any_country = {
+			filter = {
+				te_is_union_constituent = { REGION = $REGION$ }
+				NOT = { this = ROOT }
+			}
+			custom_tooltip = {
+				text = te_modern_start_union_partner_tt
+				te_modern_start_union_partner = yes
+			}
+			count = all
+			list_scopes = yes
+			show_trigger_per_scope = yes
+		}
+	}
+}
+
+# Who may be a candidate to lead a regional union. In the seventeenth test game the AI's France called up its army in April 2026 to
+# lead a Latin Union against Spain, with Italy, Portugal, Germany and the United States drawn in: the main mod asks the AI to wait
+# before it founds a union, but not before it fights over who leads one. Nor does a unification play ask a player for the conditions
+# above, so a player waits here too
+te_is_major_union_power = {
+	# Added: everyone waits
+	te_modern_start_neighbors_may_unite = yes
 	country_rank >= rank_value:major_power
 	capital = { is_in_geographic_region = geographic_region_$REGION$ }
 }

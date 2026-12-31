@@ -221,7 +221,8 @@ entry, in no country's journal.
   subsistence farms and government buildings left out), whatever the rule. The leading holder's color (private gold,
   their own workers green, the state red; `te_jmap_own_lead`, a tie to the first) fades to a pale end of its hue by its
   share (`te_jmap_own_factor`, fixed, 40% to 100%), as Leading Cause does; under one level of capital
-  (`te_demog_wc_capital_levels`, Dynastic Wealth's own test) pale. No stripes. 37 **Population Growth**: the people at
+  (`te_jmap_own_levels`) pale. Urban Centers are left out too (2026-12-31, `te_dg_lv_urb`): `bg_service` is
+  `always_self_owning`, so they read as their workers' everywhere; Dynastic Wealth still counts them. No stripes. 37 **Population Growth**: the people at
   one yearly walk against the last (`te_jmap_pop_growth`, per 1,000, from `te_dg_walk_pop_prev`, kept every game),
   diverging at none; it counts land too, so a state that took or gave up provinces jumps. The census's three, gated on
   it: 38 **Family Planning**, its means to plan a family (`te_dg_means`: traditional methods and technology's

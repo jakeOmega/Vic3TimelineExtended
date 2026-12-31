@@ -1106,6 +1106,17 @@ te_jmap_walk_store = {
 		}
 	}
 	set_variable = { name = te_dg_unacc value = local_var:te_jmap_w_unacc }
+	# the Urban Centers' levels, which te_dg_lv_self counts as their workers' (te_jmap_own_self_levels takes them out);
+	# level > 0 before the ownership fraction, as the walk's own loop has it
+	set_local_variable = { name = te_jmap_w_urb value = 0 }
+	every_scope_building = {
+		limit = {
+			is_building_type = building_urban_center
+			level > 0
+		}
+		change_local_variable = { name = te_jmap_w_urb add = te_demog_building_self_levels }
+	}
+	set_variable = { name = te_dg_lv_urb value = local_var:te_jmap_w_urb }
 }
 
 # ---------------------------------------------------------------------------
