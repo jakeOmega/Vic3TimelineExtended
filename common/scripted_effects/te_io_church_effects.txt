@@ -314,7 +314,7 @@ te_io_ch_refresh = {
 	set_variable = { name = te_io_v_gift value = 0 }
 	if = {
 		limit = { has_variable = te_io_ch_co }
-		set_variable = { name = te_io_v_pact value = 1 }
+		set_variable = { name = te_io_v_pact value = te_io_ch_pact_share }
 	}
 	if = {
 		limit = { has_variable = te_io_ch_gf }
@@ -366,7 +366,7 @@ te_io_ch_drop = {
 
 # ---- the concordat and the missions ----------------------------------------------
 # The Church has met in council, as at the Vatican from 1962 to 1965: from now on a concordat stands under any law but
-# State Atheism (te_io_ch_keeps), for good. Nothing in the mod calls it yet. A later start does, in its set-up, before it
+# State Atheism (te_io_ch_keeps), and costs and earns less (te_io_ch_pact_cost), for good. Nothing in the mod calls it yet. A later start does, in its set-up, before it
 # signs any concordat; the Church need not exist. Any scope.
 te_io_ch_hold_council = {
 	set_global_variable = { name = te_io_ch_council value = 1 }

@@ -75,3 +75,17 @@ INJECT:law_communal_child_rearing = {
 		NOT = { te_late_start_stalin_rules = yes }
 	}
 }
+
+# North Korea and East Germany get a planned economy from Moscow (te_ecw_zone_gets_a_plan). Without one they want to be free of
+# it, so their AI leaves the law alone for as long as they are its subjects. Agrarianism has a veto of vanilla's own
+# (docs/cold_war_method.md, "Plans for the Soviet zones")
+INJECT:law_interventionism = {
+	ai_will_do = {
+		NOT = { te_ecw_zone_keeps_its_plan = yes }
+	}
+}
+INJECT:law_laissez_faire = {
+	ai_will_do = {
+		NOT = { te_ecw_zone_keeps_its_plan = yes }
+	}
+}
