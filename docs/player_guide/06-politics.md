@@ -1005,6 +1005,26 @@ many base-game ideologies stances on the new law groups. Every ideology with a
 view on a law group also states one on each law the mod adds to that group, so a
 group that dislikes the current law doesn't back a new law it has no view on.
 
+### Who backs whom
+
+Base-game interest groups pull on a pop by its job, wealth and literacy. The mod
+adds where the pop lives and how it is treated:
+
+- **Education.** Once Letters and Science (see [Demographics](08-states.md)) pass
+  1, clerks, officials, engineers, academics and clergy lean to the Intelligentsia,
+  more in better schooled states. Workers in other jobs lean to the Petite
+  Bourgeoisie, most in the states schooling has passed by.
+- **Equal rights.** After Human Rights, pops short of full acceptance flock to
+  any group that approves of Minority Rights Protection, up to four times as
+  strongly. That is usually the Trade Unions and the Intelligentsia. The pull
+  fades as their acceptance rises.
+- **Clergy.** Literate pops back the Devout more in states with more clergy for
+  their workers than the country has as a whole, and less in states with fewer.
+  Clergy employed by manor houses don't count.
+- **Church and state.** Under Total Separation the Devout draws followers of every
+  faith, where other countries limit it to the state religion's. A colonial administration
+  keeps the base game's rule.
+
 ### New ideologies
 
 | Ideology | Held by | Appears |

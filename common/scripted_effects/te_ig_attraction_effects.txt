@@ -1,0 +1,87 @@
+﻿# ============================================================================
+# INTEREST GROUP ATTRACTION: what the census tells it. Interest groups' pop_weight (zz_te_ig_attraction.txt) reads three
+# figures, worked out here once a census year so that no pop has to:
+#   te_ig_edu     state and country: how educated it is, 0 to 1, from its Letters and Science (te_ig_attraction_edu_share)
+#   te_ig_clergy  state: its clergy for its workforce against the country's, -0.5 (half or fewer) to 2 (three times), and less of
+#                 that where the whole country has few (te_ig_attraction_clergy_full). A manor house's clergy don't count: each
+#                 level employs the same number whoever lives there, so they only say where the estates are.
+# Each is absent where it is 0, so a pop_weight's has_variable check ends the read there. An 1836 country's skills sit below
+# 1, so it has no te_ig_edu. Without a census both go (te_demog_country_yearly).
+# Docs: docs/systems/mod_systems/sol_expectations.md, "Interest Group Attraction".
+# ============================================================================
+
+# THIS = a country, from te_demog_sk_country, once its own skills are stored; local_var:te_sk_cw is its workforce.
+te_ig_attraction_refresh = {
+	te_ig_attraction_store_edu = yes
+	set_local_variable = { name = te_ig_towncl value = 0 }
+	every_scope_state = {
+		limit = { has_variable = te_dg_towncl }
+		change_local_variable = { name = te_ig_towncl add = var:te_dg_towncl }
+	}
+	set_local_variable = {
+		name = te_ig_clergy_scale
+		value = {
+			value = local_var:te_ig_towncl
+			divide = { value = local_var:te_sk_cw min = 1 }
+			divide = te_ig_attraction_clergy_full
+			max = 1
+		}
+	}
+	every_scope_state = {
+		limit = { has_variable = te_dg_sk_w }
+		te_ig_attraction_store_edu = yes
+		remove_variable = te_ig_clergy
+		if = {
+			limit = {
+				has_variable = te_dg_towncl
+				var:te_dg_sk_w > 0
+				local_var:te_ig_towncl > 0
+			}
+			set_local_variable = {
+				name = te_ig_clergy_ratio
+				value = {
+					value = var:te_dg_towncl
+					divide = { value = var:te_dg_sk_w min = 1 }
+					multiply = local_var:te_sk_cw
+					divide = { value = local_var:te_ig_towncl min = 1 }
+					subtract = 1
+					min = -0.5
+					max = 2
+					multiply = local_var:te_ig_clergy_scale
+				}
+			}
+			if = {
+				limit = { NOT = { local_var:te_ig_clergy_ratio = 0 } }
+				set_variable = { name = te_ig_clergy value = local_var:te_ig_clergy_ratio }
+			}
+		}
+	}
+}
+
+# THIS = a country or a state.
+te_ig_attraction_store_edu = {
+	remove_variable = te_ig_edu
+	if = {
+		limit = {
+			has_variable = te_dg_sk_letters
+			has_variable = te_dg_sk_science
+			te_ig_attraction_edu_share > 0
+		}
+		set_variable = { name = te_ig_edu value = te_ig_attraction_edu_share }
+	}
+}
+
+# THIS = a country whose census no longer runs, at its yearly pulse.
+te_ig_attraction_clear = {
+	remove_variable = te_ig_edu
+	every_scope_state = {
+		limit = {
+			OR = {
+				has_variable = te_ig_edu
+				has_variable = te_ig_clergy
+			}
+		}
+		remove_variable = te_ig_edu
+		remove_variable = te_ig_clergy
+	}
+}
