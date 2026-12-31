@@ -26,6 +26,10 @@ te_ins_resistance_bar = {
 			value = owner.te_ins_a_kin_now
 		}
 		add = {
+			desc = "te_ins_bar_culture_tt"
+			value = owner.te_ins_a_culture_now
+		}
+		add = {
 			desc = "te_ins_bar_ground_tt"
 			value = owner.te_ins_a_ground_now
 		}
@@ -128,6 +132,10 @@ te_ins_occupation_bar = {
 		add = {
 			desc = "te_ins_bar_kin_theirs_tt"
 			value = owner.te_ins_w_a_kin
+		}
+		add = {
+			desc = "te_ins_bar_culture_theirs_tt"
+			value = owner.te_ins_w_a_culture
 		}
 		add = {
 			desc = "te_ins_bar_ground_tt"
