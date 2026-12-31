@@ -176,8 +176,8 @@
   "ja": "共同育児"
  },
  "law_communal_child_rearing_desc": {
-  "en": "The family is a relic of bourgeois individualism. To ensure absolute equality of opportunity and loyalty to the state above all, children will be raised collectively by the state in public crèches and dormitories. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
-  "ja": "家族はブルジョワ的個人主義の遺物である。機会の絶対的な平等と何よりも国家への忠誠を確保するため、子どもは公営の託児所や寮で国家により共同で育てられる。$building_state_youth_centers$が共同で子どもを育てない場合、働く親の子どもの数は減る。"
+  "en": "Children are raised in common, in public crèches and dormitories, instead of by their parents. All are housed, fed and taught alike, whatever their parents earn, and mothers are free to work. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
+  "ja": "子どもは親元ではなく、公営の託児所や寮で共同で育てられる。親の収入にかかわらず、すべての子どもが同じ住まいと食事と教育を受け、母親は働きに出ることができる。$building_state_youth_centers$が共同で子どもを育てない場合、働く親の子どもの数は減る。"
  },
  "law_comprehensive_rights": {
   "en": "Anti-Discrimination Laws",

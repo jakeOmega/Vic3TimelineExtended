@@ -70,6 +70,7 @@ nuclear_program_weekly_progress = {
 				value = 1
 				add = modifier:country_nuclear_program_progress_mult
 			}
+			multiply = nuclear_program_goods_factor
 		}
 	}
 	# An AI at its arsenal cap (nuclear_ai_stockpile_cap, twice what it wants)

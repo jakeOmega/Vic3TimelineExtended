@@ -503,6 +503,8 @@ NOT_ON_COUNTRY = {
     "st_res_*_flow": "the reserve hub's building",
     "te_seat_art_purchase": "the Seat of Government's building",
     "te_seat_nuclear_purchase": "the Seat of Government's building",
+    "te_seat_program_purchase": "the Seat of Government's building",
+    "te_seat_program_steel_purchase": "the Seat of Government's building",
     "modifier_grid_station_*": "the grid transfer station's building",
     "te_demog_um_nexus_*": "the Mind Upload Nexus's building",
     "te_construction_market_capacity_modifier": "construction sites",

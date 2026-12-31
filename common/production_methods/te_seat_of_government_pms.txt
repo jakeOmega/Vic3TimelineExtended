@@ -2,7 +2,9 @@
 # scales it with te_seat_art_purchase (goods_input_fine_art_mult), and an _add
 # from script moves no goods. At -1 the building buys nothing. The steel, oil,
 # explosives and electronic components are one goods set of the nuclear deterrent
-# (nd_upkeep_goods_price), scaled the same way by te_seat_nuclear_purchase.
+# (nd_upkeep_goods_price), scaled the same way by te_seat_nuclear_purchase. The
+# engines, tools and electricity, with 4 of steel, are one goods set of a nuclear
+# program (nuclear_program_goods_sets), scaled by te_seat_program_purchase.
 #
 # A hundred people, so that the smallest country can staff it; the job
 # attractiveness keeps them there, since the purchase follows the staffing.
@@ -16,6 +18,9 @@ pm_te_seat_of_government = {
 			goods_input_oil_add = 5
 			goods_input_explosives_add = 4
 			goods_input_electronic_components_add = 5
+			goods_input_engines_add = 5
+			goods_input_tools_add = 5
+			goods_input_electricity_add = 10
 		}
 		unscaled = {
 			building_job_attractiveness_mult = 5

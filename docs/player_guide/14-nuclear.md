@@ -106,7 +106,10 @@ program builds (below).
 
 Program funding is a stepper in The Program. Each step costs 100 weekly
 innovation, taken out of your research, and you can add a step only while your
-innovation is above 100. A warhead needs 100 progress, and a program finishes
+innovation is above 100. Each step also takes 16 steel, 20 engines, 20 tools and 40
+electricity a week, about £4,000 at base prices, which the Seat of Government in
+your capital buys. A shortage slows the program: each good costs nothing until it
+is half again above its base price, and 15% of the progress at twice base. A warhead needs 100 progress, and a program finishes
 at most three warheads in a week.
 
 | Stage | Progress per funding step | Example |
@@ -1636,6 +1639,11 @@ a [taboo-breaker](#what-the-nuclear-taboo-costs), so its own use doesn't loosen
 its restraint.
 
 ### How the AI builds its arsenal
+
+How fast the AI works on its first bomb follows how much it needs one. While
+nobody has the bomb, it funds every step its innovation allows. Once someone
+does, it funds one step if a friend is armed or nobody armed threatens it, two
+if only an unfriendly power is, and three at war or in a nuclear crisis with one.
 
 The AI funds its program toward a target stockpile that grows with rank,
 innovation, war and a rival that seems to hold more, and shrinks as the taboo
