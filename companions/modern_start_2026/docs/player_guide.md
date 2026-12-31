@@ -94,6 +94,7 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
   In all but the African Union, one vote against stops an admission or a big decision. Ukraine, Georgia and Bosnia and Herzegovina are welcome in NATO
   if every member agrees. Attacking a fellow member costs your seat in NATO or the CSTO, and 10 infamy in the other two.
   NATO calls its members for an attack on home soil in Europe, North America or Turkey. An attack on the Falklands calls nobody.
+- **The Catholic Church** has Leo XIV as its pope, a Reformer.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
 - **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. Twelve count as [sanctions](../../../docs/player_guide/09-diplomacy.md#sanctions-with-a-cause):
