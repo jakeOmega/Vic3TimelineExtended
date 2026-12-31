@@ -5976,6 +5976,12 @@
  te_aw.2.d:0 "For six months our bombers have struck the cities of [SCOPE.sCountry('te_aw_e').GetName]. Photographs of the burned streets have reached our own newspapers, and professors and clergy have signed a letter asking what these raids are for. The air staff answers that a few more months will end the war."
  te_aw.2.f:0 "The photographs were taken from a great height, and at first they showed very little. An officer had to explain them to the committee. These pale squares were houses without roofs. This dark line was the river. One member asked where the arms works stood, and the officer laid a finger on a spot near the edge, well away from the pale squares. The member asked whether it had been hit. The officer said that it had been hit twice in the spring, and that the city had been easier to find."
  te_aw.2.t:0 "What the Photographs Show"
+ te_aw.6.a:0 "$society_technology_events.23.a$"
+ te_aw.6.b:0 "$society_technology_events.23.b$"
+ te_aw.6.c:0 "$society_technology_events.23.c$"
+ te_aw.6.d:0 "Bombs from [SCOPE.sCountry('te_aw_a').GetName] have hit the nuclear plant in [SCOPE.sState('te_aw_rx_state').GetName] and broken one of its reactors open. The fire is carrying radioactive smoke over the towns downwind while the raids go on.\n\nOther reactors within reach of the enemy's bombers can be shut down from the Air War tab."
+ te_aw.6.f:0 "The shift foreman wrote his report on the back of a delivery note, because the office was gone.\n\n\"Two bombs in the yard, one through the turbine hall. Pumps lost at 3:12. We ran hoses from the river until the river pump went too. I have sent the young ones home. Eleven of us are staying. Please tell the fire brigades from town that they must not come in their ordinary coats.\""
+ te_aw.6.t:0 "The Roof of Unit Two"
 
 #
 # TE_CC

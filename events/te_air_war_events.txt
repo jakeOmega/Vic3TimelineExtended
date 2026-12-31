@@ -166,3 +166,53 @@ te_aw.5 = {
 		}
 	}
 }
+
+# To a country whose reactor a raid broke open (te_aw_rx_risk). scope:te_aw_rx_state is where,
+# and scope:te_aw_a sent the bombers.
+te_aw.6 = {
+	type = country_event
+	placement = scope:te_aw_rx_state
+
+	event_image = { texture = "gfx/event_pictures/nuclear_reactor_leak.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = te_aw.6.t
+	desc = te_aw.6.d
+	flavor = te_aw.6.f
+
+	duration = 3
+
+	immediate = {
+		scope:te_aw_rx_state = {
+			add_modifier = {
+				name = te_aw_meltdown_modifier
+				days = long_modifier_time
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = te_aw.6.a
+		default_option = yes
+		ai_chance = { base = 3 }
+		te_meltdown_evacuate = yes
+	}
+
+	option = {
+		name = te_aw.6.b
+		ai_chance = { base = 2 }
+		te_meltdown_send_workers = yes
+	}
+
+	option = {
+		name = te_aw.6.c
+		trigger = { has_consumer_protection_ministry_3 = yes }
+		highlighted_option = yes
+		ai_chance = { base = 5 }
+		te_meltdown_send_ministry = yes
+	}
+}
