@@ -7,7 +7,8 @@ can happen in the 1946 setup and what to do about it. Vanilla's events have an i
 Everything marked `disable`, `adjust` or `rework` has since been closed or fixed as its row says (`status` is from before),
 except `je_dreyfus_affair`, `je_amazonas` and the positivists, which are closed at their events. Newfoundland's vote on
 joining Canada (`te_late_start.18`) does what `je_canada` was kept for. The royalist movements are closed by `monarchy_stamped_out_var` on France
-and Portugal rather than by replacing them, and Nightingale is left alone.
+and Portugal rather than by replacing them, and Nightingale is left alone. A game with every entry logged (December 30, 2026) corrected
+the rows of the caudillos, the Boxers, Central America, Portugal's Regeneration and five decisions.
 
 ## Columns
 
@@ -17,7 +18,8 @@ and Portugal rather than by replacing them, and Nightingale is left alone.
 - `recommendation`: `disable`, `rework` (it has a use in 1946, with a change), `keep`, `optional` (a matter of taste),
   `adjust` (already closed, but the way it is closed has a side effect) or `none`.
 - `cheapest_way_to_close_or_fix`: a flag its trigger already reads, set in `common/history/extra_history.txt`, or a
-  `REPLACE:` in `common/journal_entries/te_late_start_retired_entries.txt`.
+  `REPLACE:` in `common/journal_entries/te_late_start_retired_entries.txt`. An entry the main mod replaces too goes in
+  `zz_te_late_start_entries_read_last.txt` beside it.
 
 ## What decides whether an entry opens
 

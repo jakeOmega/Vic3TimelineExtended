@@ -17,7 +17,7 @@ journal entry,je_assassination,Prevent the Assassination Plot,00_assassination,s
 journal entry,je_autocracy,"Religion, Autocracy, Nationality",00_autocracy,suits the period,yes,"Autocratic monarchies with a state religion, such as Saudi Arabia, Yemen, Nepal and Ethiopia.",keep,,
 journal entry,je_king_in_parliament,King in Parliament,00_autocracy,suits the period,yes,A monarchy that passes a voting law.,keep,,
 journal entry,je_belle_epoque,The Belle Époque,00_belle_epoque,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
-journal entry,je_boxer_rebellion,The Boxer Rebellion,00_boxer_rebellion,never appears,no,Needs a Manchu China.,none,,
+journal entry,je_boxer_rebellion,The Boxer Rebellion,00_boxer_rebellion,"shows as inactive, cannot open",yes,"China, while a tenth of the Han are radical and it lacks a Han homeland. Its definition has Manchu as a primary culture.",disable,done: REPLACE in te_late_start_retired_entries.txt,
 journal entry,je_canada,Confederate Canada,00_canada_australia,opens at or soon after the start,yes,Canada and Newfoundland are both colonial subjects of Britain.,rework,REPLACE in te_late_start_retired_entries.txt,"The one old entry that still had a job: Newfoundland joined Canada on March 31, 1949. Events te_late_start.18 and .19 do it now."
 journal entry,je_australia,Federate Australia,00_canada_australia,opens at or soon after the start,yes,Australia and New Zealand are both colonial subjects of Britain.,disable,REPLACE the entry with one that never shows,Federation was in 1901. Its button would merge New Zealand into Australia.
 journal entry,je_suez_survey,The Suez Survey,00_canals,can open later,"yes, if its condition comes true","The decision Survey the Suez Isthmus, because the canal is not on the map.",disable,place building_suez_canal in Sinai and set global suez_canal_complete,Opened in 1869.
@@ -248,7 +248,7 @@ journal entry,je_brazil_navy,Brazilian Naval Power,02_brazil_navy,opens at or so
 journal entry,je_brazilian_nation_building,Integrating the Brazilian Nation,02_brazilian_nation_building,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
 journal entry,je_aberdeen_act,The South Atlantic Slave Trade,02_brazilian_slavery,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
 journal entry,je_matter_of_slavery,The Matter of Slavery,02_brazilian_slavery,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
-journal entry,je_caudillo,The Age of Caudillos,02_caudillo,never appears,no,Needs the caudillo ideology on an army. Vanilla's history sets it; the companion doesn't.,none,,
+journal entry,je_caudillo,The Age of Caudillos,02_caudillo,opens at or soon after the start,yes,Sixteen Latin American countries in January: vanilla's armed forces group gives the ideology in any year.,disable,"done: caudillo.1, which adds it, is a stub, and te_late_start_no_caudillos takes the ideology and the bonus away",
 journal entry,je_agricultural_development,The River of Coffee,02_coffee_and_milk,can open later,"yes, if its condition comes true","Brazil in its own market, with 50 levels of plantations and coffee and ranches together in two states.",disable,REPLACE the entry with one that never shows,The coffee boom before 1930. It hands over to Coffee with Milk.
 journal entry,je_coffee_with_milk,Coffee with Milk,02_coffee_and_milk,"shows as inactive, cannot open",not with the 1946 setup,Needs Brazil to have landed or wealth voting; it has census voting.,disable,REPLACE the entry with one that never shows,The oligarchs' republic that ended in 1930. Shows once River of Coffee opens.
 journal entry,je_cristo_redentor,Christ the Redeemer,02_cristo_redentor,opens at or soon after the start,yes,Brazil with Reinforced Concrete and Pneumatic Tools.,disable,"REPLACE the entry with one that never shows, and place building_cristo_redentor in Rio de Janeiro",The statue was finished in 1931.
@@ -265,7 +265,7 @@ journal entry,je_isabel,The Brazilian Succession,02_pedro_brazil,never appears,n
 journal entry,je_peru_bolivia,The Peru-Bolivian Confederation,02_peru_bolivia,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
 journal entry,je_positivist_movement,The Positive Stage,02_positivism,can open later,"yes, if its condition comes true","A Catholic democracy with 10% radicals, after event positivism.1, which fires in France in the first month.",disable,"stop event positivism.1; don't set global positivism_invented, because it opens this","Auguste Comte, who died in 1857, publishes in January 1946."
 journal entry,je_south_america_migration,Populating the Americas,02_south_america_migration,suits the period,yes,Latin American countries with a decent standard of living.,keep,,'Look to troubled Europe for settlers' suits the late 1940s.
-journal entry,je_central_america_migration,Populating Central America,02_south_america_migration,suits the period,yes,Latin American countries with a decent standard of living.,keep,,'Look to troubled Europe for settlers' suits the late 1940s.
+journal entry,je_central_america_migration,Populating Central America,02_south_america_migration,suits the period,yes,Latin American countries with a decent standard of living.,adjust,"done: REPLACE in zz_te_late_start_entries_read_last.txt, closed while the country has the people it asks for","'Look to troubled Europe for settlers' suits the late 1940s. Mexico had met the goal on its first day (test game of December 30, 2026)."
 journal entry,je_american_west_migration,Populating the American West,02_south_america_migration,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
 journal entry,je_south_american_national_identity_emergence,"The [Argentine, Chilean ...] Nation",02_south_american_national_identity,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,"Turns Platinean and Andean people into Argentines, Chileans, Peruvians and so on, as news from the wars of independence. By 1946 that was long done, so the pops could start that way."
 journal entry,je_south_american_national_identity,A New National Identity,02_south_american_national_identity,never appears,no,Follows the South American national identity entry. It goes when that one is closed.,none,,
@@ -382,7 +382,7 @@ journal entry,je_philippines_main,Perla del Mar de Oriente,06_philippines_je,"sh
 journal entry,je_filipino_ethnogenesis,Archipelagic Ethnogenesis,06_philippines_je,opens at or soon after the start,yes,"The Philippines, with Nationalism.",rework,"REPLACE the entry with one that never shows; give the Philippines its Filipino culture in the setup instead, if wanted","Asks whether the islands' peoples become one nation, eight months before independence. Belongs with the culture work."
 journal entry,je_devorismo,The Reign of the Devourers,06_portugal_politics,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
 journal entry,je_second_liberalism,Second Liberalism,06_portugal_politics,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
-journal entry,je_portugal_regeneration,Our Fortunate Regeneration,06_portugal_politics,can open later,"yes, if its condition comes true","Portugal with 65 legitimacy and the petite bourgeoisie, intelligentsia, industrialists or trade unions in government.",disable,REPLACE again: the main mod already replaces it,The Regeneration of 1851.
+journal entry,je_portugal_regeneration,Our Fortunate Regeneration,06_portugal_politics,can open later,"yes, if its condition comes true","Portugal with 65 legitimacy and the petite bourgeoisie, intelligentsia, industrialists or trade unions in government.",disable,"done: REPLACE in zz_te_late_start_entries_read_last.txt, read after the main mod's own",The Regeneration of 1851.
 journal entry,je_portugal_regeneration_public_works,Regeneration: Public Works,06_portugal_politics,never appears,no,Follows Our Fortunate Regeneration. It goes when that one is closed.,none,,
 journal entry,je_portugal_regeneration_agriculture,Regeneration: The Countryside,06_portugal_politics,never appears,no,Follows Our Fortunate Regeneration. It goes when that one is closed.,none,,
 journal entry,je_portugal_regeneration_institutions,Regeneration: National Institutions,06_portugal_politics,never appears,no,Follows Our Fortunate Regeneration. It goes when that one is closed.,none,,
@@ -455,7 +455,7 @@ decision,west_america_expedition,Map the American Western Frontier,,opens at or 
 decision,antarctica_expedition,Antarctic Expedition,,opens at or soon after the start,yes,A country with Sea-Lane Strategies.,disable,global south_pole_reached,The race to the Pole ended in 1911. Also closes the main mod's Luminaries version.
 decision,tibet_expedition,Tibetan Expedition,,opens at or soon after the start,yes,"A great power with Civilizing Mission, while Tibet exists.",disable,global tibet_expedition_completed,Younghusband's march of 1903. Also closes the main mod's Luminaries version.
 decision,manifest_destiny,Manifest Destiny,,opens at or soon after the start,yes,The United States.,disable,variable manifested_destiny on USA,
-decision,revive_olympic_games_decision,Revive the Olympic Games,,opens at or soon after the start,yes,Greece with Organized Sports.,disable,variable revive_olympics_decision_taken on GRE together with global ch_we_greek_games,Setting only the first would make the main mod's Olympics give Greece the next Games. The second marks that as used. Revived in 1896; London hosted in 1948.
+decision,revive_olympic_games_decision,Revive the Olympic Games,,opens at or soon after the start,yes,Greece with Organized Sports.,disable,done: REPLACE in te_late_start_retired_decisions.txt,"The variable revive_olympics_decision_taken only greys it out, and the main mod's Olympics read it. Revived in 1896; London hosted in 1948."
 decision,suez_survey_decision,Survey the Suez Isthmus,,opens at or soon after the start,yes,"A great power, or the owner of Sinai, because the canal is not on the map.",disable,place building_suez_canal in Sinai and set global suez_canal_complete,Setting the flag without the building would leave no way to open the canal.
 decision,panama_survey_decision,Survey the Panama Isthmus,,opens at or soon after the start,yes,"A great power, or the owner of Panama, because the canal is not on the map.",disable,place building_panama_canal in the Canal Zone and set global panama_canal_complete,Setting the flag without the building would leave no way to open the canal.
 decision,decision_found_budapest,Budapest Unification Law,,opens at or soon after the start,yes,"Hungary, with Modern Sewerage.",disable,global budapest_founded_global_var,Buda and Pest merged in 1873. The flag also gives the city its name.
@@ -477,7 +477,7 @@ decision,remove_opium_ban,Remove the Ban on Opium,,suits the period,yes,General 
 decision,decision_depose_ruling_dynasty,Depose Ruling Dynasty,,suits the period,yes,"French, Spanish or Portuguese monarchies.",keep,,
 decision,bht_end_privy_purse_payments,End Privy Purse Payments,,suits the period,yes,"India, after the princes join.",keep,,Done in 1971.
 decision,demand_return_of_koh_i_noor,Demand Return of the Koh-i-Noor,,can open later,"yes, if its condition comes true","An independent India, if a European country holds the diamond. Nobody does yet.",rework,set variable koh_i_noor on GBR,India first asked in 1947. Setting the variable makes it work.
-decision,princely_state_decision,Seek Sovereignty,,never appears,no,Needs a princely subject of the Raj.,none,,
+decision,princely_state_decision,Seek Sovereignty,,opens at or soon after the start,yes,India and the Maldives count as princely states.,disable,done: variable princely_state_decision_taken (te_late_start_old_business),
 decision,abolish_tangena_ordeal,Abolish the Tangena Ordeal,,never appears,no,Needs Madagascar.,none,,
 decision,establish_pact_with_nafusis,Establish a pact with the Nafusis,,never appears,no,Before 1837 only.,none,,
 decision,russia_offer_circassia_recognition,Offer Circassia Recognition,,never appears,no,Needs Circassia.,none,,
@@ -487,7 +487,7 @@ decision,aus_organise_trialism,Issue a Trialist Manifesto,,never appears,no,Need
 decision,aus_revisit_federation_proposal,Revisit the Federal Solution,,never appears,no,Needs Austria-Hungary.,none,,
 decision,aus_integrate_crown_lands_decision,Integrate the Crown Lands,,never appears,no,Needs Austrian crown lands.,none,,
 decision,decision_demand_hungary_revoke_laws,Unilaterally Revoke Hungarian Reforms,,never appears,no,Needs Hungary under Austria.,none,,
-decision,decision_move_capital_to_buda,Designate Buda as Capital,,never appears,no,Hungary's capital is already there.,none,,
+decision,decision_move_capital_to_buda,Designate Buda as Capital,,opens at or soon after the start,yes,Hungary sees it greyed out: its capital is there already.,disable,done: variable budapest_made_capital_var (te_late_start_old_business),
 decision,british_raj_decision,Proclaim the British Raj,,never appears,no,Needs the East India Company.,none,,
 decision,bulgaria_proclaim_empire,Proclaim Bulgarian Empire,,never appears,no,"Needs a choice made in Prussia of the Balkans, which is closed.",none,,
 decision,stop_suez_survey_decision,Cancel the Suez Survey,,never appears,no,Follows the survey.,none,,
@@ -495,8 +495,8 @@ decision,suez_canal_purchase,Acquire Land in the Sinai,,never appears,no,Follows
 decision,stop_panama_survey_decision,Cancel the Panama Survey,,never appears,no,Follows the survey.,none,,
 decision,panama_canal_purchase,Acquire Land in Panama,,never appears,no,Follows the survey.,none,,
 decision,france_retour_des_cendres,The Return of the Ashes,,never appears,no,Needs a French monarchy.,none,,
-decision,france_annex_savoy,The Treaty of Turin,,never appears,no,France owns Savoy.,none,,
-decision,sell_savoy,The Treaty of Turin,,never appears,no,France owns Savoy.,none,,
+decision,france_annex_savoy,The Treaty of Turin,,opens at or soon after the start,yes,"The game of December 30, 2026 showed it to France.",disable,done: global variable fra_annexed_savoy,
+decision,sell_savoy,The Treaty of Turin,,never appears,no,France owns Savoy.,disable,done: global variable fra_annexed_savoy,
 decision,france_annex_luxembourg,Purchase Luxembourg,,never appears,no,Luxembourg is independent.,none,,
 decision,transfer_ionian_islands_decision,Annex the Ionian Islands,,never appears,no,Greece owns the islands.,none,,
 decision,make_delhi_capital,Found New Delhi,,never appears,no,Needs the Raj country BIC.,none,,

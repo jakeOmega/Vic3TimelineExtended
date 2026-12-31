@@ -145,6 +145,7 @@ GLOBAL = {
 	set_global_variable = indochina_intervention_happened
 	set_global_variable = je_spanish_new_world_dummy_happened_var
 	set_global_variable = budapest_founded_global_var
+	set_global_variable = fra_annexed_savoy
 	set_global_variable = suez_canal_complete
 	set_global_variable = panama_canal_complete
 	set_global_variable = ch_we_greek_games
