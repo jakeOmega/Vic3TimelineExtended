@@ -17,9 +17,13 @@ everything after that is the main mod's.
 `data/concordats.csv` has 38 countries: every general agreement in force that a source lists, for countries where enough Catholics live to count in the game. The year is the one it was signed.
 Left out: agreements about chaplains, universities, visas or single dioceses, China's on naming bishops, and Czechia's of 2024, which isn't in force.
 
-**They wait for the main mod.** It lets a concordat stand only under State Religion or Religious Schools, and ends any other in its first month, with 20 Standing held
-against the country. None of the 38 has either law here: Italy, Spain and Poland open with Total Separation, and their agreements stand all the same, because since the
-Second Vatican Council (1965) they protect the Church's freedom and don't ask for a state religion. So each is set only where the main mod would keep it
-(`te_io_ch_keeps`), and the log says which were left out. Until that rule changes, Italy opens 20 lower with Rome for holding the city without a concordat.
+**They stand because the council is over.** The main mod lets a concordat stand only under State Religion or Religious Schools until a council of the Church has met, and after it under any
+law but State Atheism (#3422). None of the 38 has either law here, and their agreements stand all the same: since the Second Vatican Council (1962 to 1965) they protect
+the Church's freedom and don't ask for a state religion. So the start calls `te_io_ch_hold_council` first. With its concordat of 1984 Italy no longer has its hold on Rome counted against it.
+
+**What they cost:** 10 authority a month each after a council (#3425; 50 before it). By their laws the smaller countries, mostly in Africa, have plenty. Germany, Austria, Argentina and Slovakia have the least,
+and Argentina and Slovakia were already short in April of test game 33. An AI country short of authority drops a concordat older than ten years (one chance in ten a month), so these may lose theirs. `TE_MODERN_START concordat_unpaid` names them in February.
+
+A country without a Catholic state religion needs a tenth of its people Catholic to deal with Rome at all. All 38 have it; Albania, at 10.2%, only just.
 
 After a change to the table: `tools/build_concordats.py`. In February `TE_SELF_CHECK modern_start_church` reads both.

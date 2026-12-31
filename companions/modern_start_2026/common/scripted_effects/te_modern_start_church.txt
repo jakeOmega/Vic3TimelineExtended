@@ -9,6 +9,8 @@ te_modern_start_church_opening = {
 			has_global_variable = te_io_store
 			NOT = { has_global_variable = te_io_church }
 		}
+		# The council of 1962 to 1965 is over, so a concordat stands under any law but State Atheism
+		te_io_ch_hold_council = yes
 		te_modern_start_concordats = yes
 		te_io_ch_make = yes
 		global_var:te_io_church ?= {
@@ -31,7 +33,7 @@ te_modern_start_concordat = {
 		set_variable = { name = te_io_ch_co value = $YEAR$ }
 		set_variable = te_modern_start_has_concordat
 	}
-	else = { debug_log = "TE_MODERN_START concordat of $YEAR$ left out: [THIS.GetCountry.GetTagName]'s laws keep Church and state apart" }
+	else = { debug_log = "TE_MODERN_START concordat of $YEAR$ left out: [THIS.GetCountry.GetTagName]'s laws don't allow one" }
 }
 
 # Scope: the Church, saved as te_io_o. Leo XIV, born in Chicago in 1955, elected in May 2025; a Reformer (2), because he took his name from
@@ -72,10 +74,18 @@ te_modern_start_pope = {
 	debug_log = "TE_MODERN_START pope id=[THIS.Var('te_io_po_id').GetValue|0] temper=[THIS.Var('te_io_ca_t').GetValue|0] cardinals=[THIS.Var('te_io_ca_size').GetValue|0]"
 }
 
-# No scope, in February 2026: the pope is who he should be, and no concordat we set is gone
+# No scope, in February 2026: the pope is who he should be, and no concordat we set is gone, but
+# where the AI may drop one: older than ten years, by a country short of authority
 te_modern_start_check_church = {
 	if = {
 		limit = { te_io_on = yes }
+		every_country = {
+			limit = {
+				has_variable = te_modern_start_has_concordat
+				authority < 0
+			}
+			debug_log = "TE_MODERN_START concordat_unpaid [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] authority [THIS.ScriptValue('te_modern_start_authority_left')|0]"
+		}
 		if = {
 			limit = {
 				global_var:te_io_church ?= {
@@ -86,6 +96,7 @@ te_modern_start_check_church = {
 					any_country = {
 						has_variable = te_modern_start_has_concordat
 						NOT = { has_variable = te_io_ch_co }
+						authority >= 0
 					}
 				}
 			}
