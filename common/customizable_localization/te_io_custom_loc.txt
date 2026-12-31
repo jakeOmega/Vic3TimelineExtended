@@ -3612,6 +3612,16 @@ te_io_lean_5_t = {
 		trigger = { var:te_io_lm = 1 }
 		localization_key = te_io_lean_base_admit
 	}
+	# What te_io_op_base gives a cause: -40 against lifting it, 10 for laying it.
+	text = {
+		trigger = {
+			OR = {
+				AND = { var:te_io_lm = 8 var:te_io_l5 <= -40 }
+				AND = { var:te_io_lm = 7 var:te_io_l5 > 0 }
+			}
+		}
+		localization_key = te_io_lean_base_cause
+	}
 	text = {
 		trigger = { var:te_io_lm = 8 }
 		localization_key = te_io_lean_base_lift
