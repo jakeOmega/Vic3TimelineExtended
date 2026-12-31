@@ -95,6 +95,7 @@ SPENT = 0.75                # the part of what a country's buildings add that it
 SETTLED, SETTLING, REACHED = 11.2, 4.5, 0.6
 WANTING = 1.3               # what shops and factories are planned for, against the wealth an income suggests. At 1.0 the plan for America
                             # stopped at 81% of its income, and the game's America made 0.85 of its share of the world's output
+RICHEST = 24                # and the most: rich countries that started at 26 fell to 20 within the fifth test game
 POOREST = 9.0               # and the least any start with: nobody fell below 10 there, and a standard of living under 4 ends a country
 PEASANT_SPENDING = 0.05     # the part of what they need that peasants buy (vanilla's consumption_mult)
 RICH = 45                   # the wealth of landowners and capitalists: 43 in China to 53 in America in the sixth game
@@ -129,9 +130,14 @@ NEWEST_TRAIN = "pm_centralized_traffic_control"     # for the same reason: 500 j
 TOWER_CRANES = 2            # and the most machines for builders: 1,065 jobs a level, where printed buildings leave 145. China's stood at 60%
                             # staff in February of that game and 65% in June, France's at 35% and 90%
 GRID_INCOME = 1500          # the income a person, in 1990 dollars, from which a country starts with its power grids
-UNSOLD = 1.5                # what a good made in a town and not sold there costs a plan, against its price. At the 0.3 of others, towns
-                            # took department stores for the jobs in them and made three times the services anyone bought
-URBANIZATION = 50           # the game's town centers: a level for each so much urbanization, outside subsistence farms
+UNSOLD = 1.5                # what a steamer nobody buys costs a plan, against its price. Other goods cost 0.3, and so do services: town centers come with the
+                            # rest, so at 1.5 the plan for China did without 18 million jobs elsewhere to have fewer of them
+PLANNERS = "institution_ministry_of_urban_planning"
+# What town centers made in February of the twenty-ninth test game beyond what laws, technology and the ministry of urban planning explain:
+# a tenth more in the big cities, and a tenth more services nearly everywhere, which is what a public skilled in crafts gives
+# (te_demog_sk_public_crafts). Universities have since come to teach a number of people instead of a whole state, which leaves about 6 of
+# those 10 points in rich countries, 7 in China and 4 or 5 in India and Brazil
+BIG_CITY, KEEN_SHOPS = 0.1, 0.06
 TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "hardwood", "fabric", "silk", "dye", "tech_metals",
           "grain", "meat", "fruit", "sugar", "coffee", "tea", "tobacco", "wine", "opium")
 
@@ -338,6 +344,10 @@ def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float,
                 elif building == "building_construction_sector":
                     at = min(at, TOWER_CRANES)
                 picked = allowed[max(0, at - 1):at + 1] if building in FACTORIES and "automat" in group else [allowed[at]]
+                if building == "building_urban_center" and "pm_electric_streetlights" in allowed[:at]:
+                    # Electric lights of an older kind too, where towns would make too much: LEDs make 20 services a level, more than its market
+                    # does. With LEDs in every rich country, Britain, France and Japan made twice the services they bought
+                    picked = allowed[allowed.index("pm_electric_streetlights"):at + 1]
             else:
                 kinds = {tuple(sorted(g for g, n in method(name).goods.items() if n > 0)): name for name in allowed}
                 picked = list(kinds.values())
@@ -552,7 +562,7 @@ class Territory:
     def wealth(self) -> float:
         """The wealth its people start with: what incomes suggest, but no more than the game keeps up. In the fifth test
         game the rich countries started at 26 and fell to 20 within the year."""
-        return max(POOREST, min(self.settled, self.hoped))
+        return max(POOREST, min(self.settled, self.hoped, RICHEST))
 
     @property
     def buying(self) -> float:
@@ -753,7 +763,7 @@ def at_scale(t: Territory) -> None:
         here: dict[str, float] = defaultdict(float)
         for site in sites:
             here[site.building] += site.levels
-            towns[state] += site.levels * urbanization(site.building) / URBANIZATION
+            towns[state] += site.levels * urbanization(site.building) / town_size(t.owner)
         here["building_urban_center"] = towns[state]
         for building, n in here.items():
             levels[building] += n
@@ -762,7 +772,10 @@ def at_scale(t: Territory) -> None:
         n = levels[r.building]
         throughput = 1 + (bonus[r.building] / n if n else 0.0) + extra(t.owner, r.building) - t.damage
         plain_one = next(x for x in kinds_of(t, r.building) if x.methods == r.methods)
-        t.recipes[i] = replace(r, goods={g: x * throughput for g, x in plain_one.goods.items()})
+        goods = {g: x * throughput for g, x in plain_one.goods.items()}
+        if r.building == "building_urban_center":
+            goods["services"] *= 1 + build_services.modifiers(t.owner)["goods_output_services_mult"] + KEEN_SHOPS
+        t.recipes[i] = replace(r, goods=goods)
     # A capitalist or two in every financial district
     t.rich = t.landlords + OWNERS["building_manor_house"] * sum(
         x for r, x in zip(t.recipes, t.levels) if owner_kind(r.building, t.laws) == "building_financial_district")
@@ -947,10 +960,10 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     towns, offices_towns = lil_matrix((2 * m, n)), np.zeros(2 * m)
     for j, t in enumerate(members):
         for i, r in enumerate(t.recipes, starts[j]):
-            towns[2 * j, i] = URBANIZATION if r.building == "building_urban_center" else -urbanization(r.building)
+            towns[2 * j, i] = town_size(t.owner) if r.building == "building_urban_center" else -urbanization(r.building)
             towns[2 * j + 1, i] = -towns[2 * j, i]
         base = sum(levels * urbanization(building) for building, levels, _ in offices(t))
-        offices_towns[2 * j:2 * j + 2] = base + URBANIZATION, URBANIZATION - base
+        offices_towns[2 * j:2 * j + 2] = base + town_size(t.owner), town_size(t.owner) - base
     land = lil_matrix((m, n))
     for j, t in enumerate(members):
         for i, r in enumerate(t.recipes, starts[j]):
@@ -1020,8 +1033,6 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
                 imports[at[good] if good in at else g + len(LOCAL) * j + LOCAL.index(good)] += amount
     supply: dict[str, float] = {}
     unsold = 0.3 * prices
-    for j in range(m):
-        unsold[g + len(LOCAL) * j + LOCAL.index("services")] *= UNSOLD / 0.3
     if "steamers" in at:        # nor should anyone build steamers for the jobs: Nigeria had 93 yards of them
         unsold[at["steamers"]] *= UNSOLD / 0.3
     for _ in range(3):
@@ -1528,6 +1539,27 @@ def climate_policy() -> set[str]:
 
 
 @cache
+def planners(tag: str) -> dict[str, float]:
+    """What a country's ministry of urban planning does at the level it opens with."""
+    level = build_services.levels(tag).get(PLANNERS, 0)
+    from paradox_file_parser import ParadoxFileParser
+    parser = ParadoxFileParser()
+    parser.parse_file(str(REPO / "common" / "institutions" / "extra_institutions.txt"))
+    each = build_services.numbers(body(parser.data[PLANNERS]), "modifier")
+    return defaultdict(float, {key: level * n for key, n in each.items()})
+
+
+@cache
+def town_size(tag: str) -> float:
+    """The urbanization, outside subsistence farms, for which the game gives a state one level of its town center: 100, less what technology,
+    laws and the ministry of urban planning take off. It came to 42.5 in America and 32.5 in China in the twenty-ninth test game. Counted as 50
+    everywhere, most states opened with twice the services anyone there bought."""
+    given = build_services.modifiers(tag)
+    whole = 100 + given["state_urbanization_per_level_add"] + planners(tag)["state_urbanization_per_level_add"]
+    return whole * (1 + given["state_urbanization_per_level_mult"])
+
+
+@cache
 def extra(tag: str, building: str) -> float:
     """What a country's technology, its climate policy and its trade unions add to a building's output and inputs. Without these
     the seventh test game's power plants made half as much again as planned, and most factories a fifth more."""
@@ -1536,6 +1568,10 @@ def extra(tag: str, building: str) -> float:
     found = sum(n for kind in kinds for tech, n in growth(f"{kind}_throughput_add").items() if tech in known)
     if tag in climate_policy():
         found += CLIMATE_POLICY.get(building, 0.0)
+    if building == "building_urban_center":     # its laws count too, and its ministry of urban planning
+        given = build_services.modifiers(tag)
+        found = (sum(given[f"{kind}_throughput_add"] for kind in kinds) + BIG_CITY
+                 + planners(tag)["building_urban_center_throughput_add"])
     return found + (unions().get(tag, 0.0) if "bg_manufacturing" in groups_of(building) else 0.0)
 
 
@@ -1790,13 +1826,13 @@ def free_methods(places: list[Territory], everything: dict[tuple[str, str], list
     return lines
 
 
-def owner_lines(site: Site, tag: str, state: str, laws: frozenset[str], center: str) -> list[str]:
-    """Who owns a building: the state, its own workers, landowners or investors."""
+def owner_lines(site: Site, tag: str, state: str, laws: frozenset[str]) -> list[str]:
+    """Who owns a building: the state, its own workers, landowners or investors, who live where it stands. With every country's in its largest
+    state, California opened the twenty-ninth test game with 14,743 financial districts, half of its town center for them, and half of that unstaffed."""
     kind = owner_kind(site.building, laws)
     if not kind:
         return [f'country = {{ country = "c:{tag}" levels = {site.levels} }}']
-    place = center if kind == "building_financial_district" else state
-    return [f'building = {{ type = "{kind}" country = "c:{tag}" levels = {site.levels} region = "STATE_{place}" }}']
+    return [f'building = {{ type = "{kind}" country = "c:{tag}" levels = {site.levels} region = "STATE_{state}" }}']
 
 
 def cultures() -> dict[tuple[str, str], list[tuple[str, str, float]]]:
@@ -1858,7 +1894,7 @@ def free_land(zone: Territory, state: str, people: float, sites: list[Site]) -> 
     jobs = sum(b.levels * (sum(method(m).jobs for m in b.methods) + staff_of_owners(b.building, zone.laws)) for b in sites)
     towns = [(r, x) for r, x in zip(zone.recipes, zone.levels) if r.building == "building_urban_center"]
     if levels := sum(x for _, x in towns):
-        jobs += sum(b.levels * urbanization(b.building) for b in sites) / URBANIZATION * sum(r.jobs * x for r, x in towns) / levels
+        jobs += sum(b.levels * urbanization(b.building) for b in sites) / town_size(zone.owner) * sum(r.jobs * x for r, x in towns) / levels
     farms = sum(b.levels for b in sites if b.building in FARMS)
     return (farms + max(0.0, people * WORKING * (1 - IDLE) - jobs) / plot(state)) / zone.growth
 
@@ -1875,11 +1911,6 @@ def outputs() -> dict[Path, str]:
     """The game files, one of each kind for a group."""
     places, _, books, flows = world()
     area = {s: g for g, areas in GROUPS.items() for s in build_map.ownership(areas)}
-    center: dict[str, str] = {}
-    for zone in places:
-        for s, n in zone.people.items():
-            if n > (center.get(zone.owner + "=") or 0):
-                center[zone.owner], center[zone.owner + "="] = s, n
     acres: dict[str, tuple[float, float]] = {}     # {state: the land its owners need together, the most any needs for its part}
     houses = {tag: round(n) for tag, n in traders(flows, {t.owner: tag for tag, members in markets(places).items() for t in members}).items()}
     # Each country's trade centers, by the people in its zones, in those with a port if it has one
@@ -1924,7 +1955,7 @@ def outputs() -> dict[Path, str]:
             lines += use_up(zone, s, sites[s])
             for b in sites[s]:
                 lines += ["\t\t\tcreate_building = {", f'\t\t\t\tbuilding = "{b.building}"', "\t\t\t\tadd_ownership = {"]
-                lines += [f"\t\t\t\t\t{line}" for line in owner_lines(b, tag, s, zone.laws, center[tag])]
+                lines += [f"\t\t\t\t\t{line}" for line in owner_lines(b, tag, s, zone.laws)]
                 lines += ["\t\t\t\t}", "\t\t\t\treserves = 1",
                           "\t\t\t\tactivate_production_methods = { " + " ".join(f'"{m}"' for m in b.methods) + " }", "\t\t\t}"]
             built[area[s]][s] += [*lines, "\t\t}"]

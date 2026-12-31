@@ -34,9 +34,16 @@ countries, since the Congo is too poor in the plan to run more mines.
   started at 26, and 11 to 15 in the poor ones (`SETTLED`, `SETTLING`). None starts under 9. Shops and factories are planned for what
   incomes could buy with everyone at work. Planned for the starting wealth, rich countries had a third less to do.
 - **Town centers** come with the other buildings, whatever anyone buys. A plan that is paid for filling jobs takes department stores
-  everywhere and makes three times the services people want, so services left unsold cost it dearly (`UNSOLD`).
-  No plan has them now. In the eighteenth test game the towns of Britain, France and Italy had them, found 46% of the staff that takes, against
+  everywhere and makes three times the services people want, so no plan may have them. In the eighteenth test game the towns of Britain, France and Italy had them, found 46% of the staff that takes, against
   80 to 98% elsewhere, and these three made the least of what was planned for them.
+  They are as many as the game gives a state for its urbanization (`town_size`: 42.5 a level in America, 32.5 in China), and make what laws, the ministry of
+  urban planning and a skilled public add. Until the thirty-first test game both were counted too low: over a third of America's town center levels and over
+  half of Germany's and China's sold services for next to nothing. The plan may also light towns with electric lights of an older kind, because LEDs make 20
+  services a level, more than market stalls do. Nearly every country opens with those now, and can change to LEDs once its people buy more.
+  Planning services for only what people buy on the first day was tried and left out: it hardly changed the number of town centers, and cost Germany and
+  Britain an eighth of the rest of their output.
+- **Headquarters** stand where their buildings do. Financial districts all opened in each country's largest state before, 14,743 of them in California, and
+  its town centers with them.
 - **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one before it, poorer ones older ones too (`OLDER`), and
   plantations nowhere more than one step back (`PLANTATIONS`). On the newest alone the plan has work for 68% of America's workers, and with the one before it
   for 83%. From February to July of the nineteenth test game two fifths of the growth in world output was buildings turning to newer methods, most of it in
@@ -73,7 +80,7 @@ countries, since the Congo is too poor in the plan to run more mines.
   mills at first, so big countries keep more of them (`MILLS`).
 - **Services** opened at 0.49 of their base price in the twentieth and twenty-first test games and stood at 0.71 and 0.74 in December, with no more of them made. The
   game counts output about half at what it sells for, by a fit over 60 countries' output that is good to a sixth, so by that reckoning this alone
-  is some fifth of the growth from February to December. The game sets the number of town centers, so it stays.
+  is some fifth of the growth from February to December. The plan now follows how the game sets the number of town centers (above).
 - **No season.** In the twenty-fourth test game the world grew 0.4% from February to July and 7.1% from July to December by the log. Counted building
   by building, goods made grew by some 7% and 6%, so there is no rhythm to the year: falling prices, those of services above all, hid the first half's growth.
   The count gives the first half 3.5% with prices in, and why the log shows less isn't known. The fifteenth, the only log past New Year, stood still

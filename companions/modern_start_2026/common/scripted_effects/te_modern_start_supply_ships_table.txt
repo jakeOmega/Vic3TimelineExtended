@@ -17,6 +17,7 @@ te_modern_start_supply_ships = {
 	te_modern_start_supply = { TAG = TWN SHIPS = 120 }
 	te_modern_start_supply = { TAG = IDN SHIPS = 120 }
 	te_modern_start_supply = { TAG = EGY SHIPS = 120 }
+	te_modern_start_navy_yard = { TAG = PER STATE = LARISTAN PM = pm_robotic_ship_assembly }
 	te_modern_start_supply = { TAG = PER SHIPS = 110 }
 	te_modern_start_navy_yard = { TAG = AST STATE = NEW_SOUTH_WALES PM = pm_robotic_ship_assembly }
 	te_modern_start_supply = { TAG = AST SHIPS = 300 }

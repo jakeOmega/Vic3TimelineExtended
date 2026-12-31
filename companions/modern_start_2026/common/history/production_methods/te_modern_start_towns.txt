@@ -24,8 +24,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -38,12 +38,12 @@ PRODUCTION_METHODS = {
 	}
 	c:USA ?= {
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_market_stalls } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_market_squares } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -114,8 +114,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -150,8 +150,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -186,8 +186,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -204,8 +204,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -222,8 +222,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -276,8 +276,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_high_pressure_sodium_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_high_pressure_sodium_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_multimodal_transit } } }
@@ -294,8 +294,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_high_pressure_sodium_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_high_pressure_sodium_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_multimodal_transit } } }
@@ -312,8 +312,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -330,8 +330,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -348,8 +348,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -384,8 +384,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -402,8 +402,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -438,8 +438,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -474,8 +474,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -528,8 +528,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -546,8 +546,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -600,8 +600,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -636,8 +636,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -690,8 +690,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -726,8 +726,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -780,8 +780,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -906,8 +906,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -978,8 +978,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1068,8 +1068,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1158,8 +1158,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1176,8 +1176,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1212,8 +1212,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1248,8 +1248,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1500,8 +1500,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1518,8 +1518,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1536,8 +1536,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1644,8 +1644,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1662,8 +1662,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1680,8 +1680,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1698,8 +1698,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1716,8 +1716,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1752,8 +1752,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1770,8 +1770,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1788,8 +1788,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1806,8 +1806,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1824,8 +1824,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1896,8 +1896,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1932,8 +1932,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -1986,8 +1986,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2004,8 +2004,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2058,8 +2058,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2148,8 +2148,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2184,8 +2184,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2220,8 +2220,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2238,8 +2238,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2274,8 +2274,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2292,8 +2292,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2310,8 +2310,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2328,8 +2328,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2364,8 +2364,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2400,8 +2400,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2436,8 +2436,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2472,8 +2472,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_high_pressure_sodium_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_high_pressure_sodium_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_multimodal_transit } } }
@@ -2490,8 +2490,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2508,8 +2508,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2526,8 +2526,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2562,8 +2562,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_high_pressure_sodium_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_high_pressure_sodium_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_multimodal_transit } } }
@@ -2580,8 +2580,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2652,8 +2652,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2670,8 +2670,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2688,8 +2688,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2706,8 +2706,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_high_pressure_sodium_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_high_pressure_sodium_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_multimodal_transit } } }
@@ -2778,8 +2778,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2814,8 +2814,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2832,8 +2832,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2850,8 +2850,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_high_pressure_sodium_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_high_pressure_sodium_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_multimodal_transit } } }
@@ -2868,8 +2868,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2886,8 +2886,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2922,8 +2922,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2940,8 +2940,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -2994,8 +2994,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3062,12 +3062,12 @@ PRODUCTION_METHODS = {
 	}
 	c:GUY ?= {
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_market_squares } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_covered_markets } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_covered_markets }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_high_pressure_sodium_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_high_pressure_sodium_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_multimodal_transit } } }
@@ -3102,8 +3102,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3120,8 +3120,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3138,8 +3138,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3174,8 +3174,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3192,8 +3192,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3228,8 +3228,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3264,8 +3264,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3282,8 +3282,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3300,8 +3300,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3336,8 +3336,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3426,8 +3426,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3444,8 +3444,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3462,8 +3462,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_high_pressure_sodium_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_high_pressure_sodium_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_multimodal_transit } } }
@@ -3516,8 +3516,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_high_pressure_sodium_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_high_pressure_sodium_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_multimodal_transit } } }
@@ -3534,8 +3534,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }
@@ -3552,8 +3552,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_high_pressure_sodium_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_high_pressure_sodium_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_multimodal_transit } } }
@@ -3570,8 +3570,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_electric_streetlights } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_remote_work } } }

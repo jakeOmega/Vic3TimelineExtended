@@ -14,7 +14,8 @@ from paradox_file_parser import ParadoxFileParser
 
 REPO = Path(__file__).resolve().parent
 MOD = REPO / "companions" / "modern_start_2026"
-TOOLS = ("build_map", "build_nations", "build_money", "build_budgets", "build_companies", "build_services")
+TOOLS = ("build_map", "build_nations", "build_money", "build_budgets", "build_companies", "build_services", "build_people",
+         "build_population", "build_war_damage", "build_economy")
 
 
 def load_tools():
@@ -87,7 +88,10 @@ class ResourcesTest(EconomyTest):
         text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
         states = {m[1]: m[2] for m in re.finditer(r"^\ts:STATE_(\w+) = \{\n(.*?)^\t\}", text, re.M | re.S)}
         drained = {s for s, block in states.items() if "change_resource_potential = { type = building_oil_rig" in block}
-        self.assertLessEqual({"ELBE", "FRIESLAND", "WEST_GALICIA", "WALLACHIA", "EAST_GALICIA"}, drained)
+        # Of those that opened with rigs: a field nobody has found is left as the map has it
+        pumping = {s for s, block in states.items() if "building_oil_rig" in block}
+        self.assertLessEqual({"ELBE", "FRIESLAND", "WALLACHIA", "EAST_GALICIA"}, drained)
+        self.assertLessEqual({"WEST_GALICIA"} & pumping, drained)
         self.assertFalse(drained & {"TEXAS", "NEJD", "SURGUT", "ZULIA", "WESTERN_NORWAY"}, "these have plenty left")
         land = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD.parents[1] / "map_data/state_regions").glob("*.txt"))
         caps = {m[1]: int(m[2]) for m in re.finditer(
@@ -404,6 +408,26 @@ class ModernEconomyTest(EconomyTest):
                     cls.levels[tag, m[1]] += n
                     cls.places[state, m[1]] += n
                     cls.sites[tag, state, m[1]] += n
+
+    def test_town_centers_are_counted_as_the_game_counts_them(self):
+        """Measured in the February save of the twenty-ninth test game: urbanization a level of a town center."""
+        size = self.tools["build_economy"].town_size
+        for tag, measured in {"USA": 42.5, "GER": 42.5, "GBR": 42.5, "CHI": 32.5, "RUS": 45, "BHT": 47.5}.items():
+            with self.subTest(tag):
+                self.assertAlmostEqual(size(tag), measured, delta=0.5)
+
+    def test_financial_districts_are_not_all_in_one_state(self):
+        """Each one adds urbanization where it stands, and the town center that comes with it sells its services only there."""
+        for tag in ("USA", "CHI", "GER", "GBR", "BHT"):
+            held = Counter()
+            for path in (MOD / "common" / "history" / "buildings").glob("*.txt"):
+                for m in re.finditer(r'type = "?building_financial_district"?\s+country = "?c:(\w+)"?\s+levels = (\d+)\s+region = "?STATE_(\w+)',
+                                     path.read_text(encoding="utf-8-sig")):
+                    if m[1] == tag:
+                        held[m[3]] += int(m[2])
+            with self.subTest(tag):
+                self.assertGreater(len(held), 5)
+                self.assertLess(max(held.values()), 0.3 * held.total())
 
     def most(self, building, among=6):
         """The countries with the most levels of a building, largest first."""
