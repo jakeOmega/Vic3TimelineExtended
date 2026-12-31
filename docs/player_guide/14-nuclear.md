@@ -1114,6 +1114,13 @@ either side. Under Central Authorization those figures come from the AI
 governments' launch orders; a player's government launches only on its own
 order.
 
+Those figures are for the missile age. Bombers take hours and can be called
+back, so an AI is a fifth as likely to answer a warning of an enemy that has
+neither ICBMs nor missile submarines, and never leaves that order to anyone
+else. Between two AI powers with only bombers and no satellites, a year of war
+carries about 7%, or 12% when it threatens either side, and an eight-week Acute
+crisis about 2%.
+
 Routine mishaps have their own monthly roll: 0.2% at Recessed, 0.5% at Routine,
 1% at Heightened and 2% at High Alert. After one, no other comes for five years.
 They do not replace a meaningful incident.
@@ -1667,7 +1674,8 @@ militarist regime or Warfighting and in a budget deficit.
 The AI moves to Automatic Retaliation, Launch on Warning (if militarist) or
 Delegation only when fewer than three of its warheads would survive its main
 rival and hardening could not change that, and back to Central once that
-passes.
+passes. It does not choose Launch on Warning or Delegation while its main rival
+has only bombers.
 
 The AI goes to High Alert in a war with an armed enemy, and in an Acute crisis
 when its armed opponent is at Heightened or higher or fewer than three of its
