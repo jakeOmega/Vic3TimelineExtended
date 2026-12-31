@@ -394,6 +394,13 @@ Interceptors, Military Bases and Radar stop bombers, and a Missile Defense
 System halves the damage in its state. Damage takes about eight months of full
 raids to build up, and a state at war repairs 4% of it a month.
 
+A raid on a state with a Nuclear Plant may break a reactor open, which poisons
+the state for years and costs the attacker 5 infamy. A full month of raids on
+infrastructure does so in 3% to 5% of cases, other missions half as often. The
+Air War tab can shut down every reactor within the enemy's reach: they make no
+power, and can't melt down. Lost factories also slow a nuclear program, by up to
+half.
+
 Under the Specialized doctrine, wings take a year to change between bombing and
 defending. Multirole wings change in a month but buy more goods. Changing
 doctrine lowers your wings' effectiveness for a year.

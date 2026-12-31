@@ -63,11 +63,17 @@
 #   te_aw_terror, te_aw_terror_months   city damage over its people, and months
 #   te_aw_told      te_aw.1 has been fired for this war
 #   te_aw_shelters  timed: raids kill half as many
+#   te_aw_rx_shut   its order: reactors that enemy bombers reach stay shut down (te_aw_rx_month)
+#   te_aw_rx_told   a player's: warned of them in this war
+#   te_aw_rx_ours, te_aw_rx_foe   a player's: how many of its states, and of the enemy's it
+#                   aims at, have a reactor in reach (te_aw_rx_count)
+#   te_aw_program   the share of its manufacturing lost to raids, which slows its nuclear program
 # On a state:
 #   te_aw_ind, te_aw_rail, te_aw_city   damage, 0 to 1, set and removed together
 #   te_aw_toll      damage to its city whose dead are still to die, removed with those
 #   te_aw_rng       timed: how well the country now taking its turn reaches it,
 #                   written over all of an enemy's states before each use
+#   te_aw_rx        timed: it has a Nuclear Plant that an enemy's bombers reach well
 #   te_aw_seen      timed: how well a player's bombers reach it, for the panel's rows
 #   te_aw_nw_1, te_aw_nb_1, te_aw_nd_1, and so for _2 and _3   timed: a mission's next raid
 #                   on it as a player's panel shows it: the wings, the damage before
@@ -134,6 +140,8 @@ te_aw_month = {
 		limit = { has_variable = te_aw_war }
 		te_aw_end_war = yes
 	}
+	te_aw_rx_month = yes
+	te_aw_slow_program = yes
 	if = {
 		limit = {
 			OR = {
@@ -1014,6 +1022,7 @@ te_aw_find_enemies = {
 					}
 				}
 				set_variable = { name = te_aw_threat_by value = scope:te_aw_a days = 62 }
+				te_aw_rx_mark = yes
 				scope:te_aw_a = {
 					add_to_variable_list = { name = te_aw_enemies target = scope:te_aw_e }
 				}
@@ -1383,6 +1392,7 @@ te_aw_hit_state = {
 		set_local_variable = { name = te_aw_on_cities value = 1 }
 		te_aw_damage = { VAR = te_aw_city }
 		set_local_variable = { name = te_aw_hc value = local_var:te_aw_done }
+		set_local_variable = { name = te_aw_rx_hit value = local_var:te_aw_done }
 		# Factories burn with the city around them.
 		change_local_variable = { name = te_aw_h multiply = 0.3 }
 		te_aw_damage = { VAR = te_aw_ind }
@@ -1395,6 +1405,7 @@ te_aw_hit_state = {
 		else = {
 			te_aw_damage = { VAR = te_aw_rail }
 		}
+		set_local_variable = { name = te_aw_rx_hit value = local_var:te_aw_done }
 		set_local_variable = {
 			name = te_aw_h
 			value = {
@@ -1407,6 +1418,127 @@ te_aw_hit_state = {
 	}
 	te_aw_kill_people = yes
 	te_aw_devastate = yes
+	te_aw_rx_risk = yes
+}
+
+# ---- Reactors (docs/systems/mod_systems/air_war.md, Reactors in Reach) ----
+
+# Marks the states of an enemy whose reactors we reach well, and warns a player once a war.
+# Scope: scope:te_aw_e, its reach marked for scope:te_aw_a.
+te_aw_rx_mark = {
+	every_scope_state = {
+		limit = {
+			te_aw_has_reactor = yes
+			te_aw_reach_here >= te_aw_rx_reach
+		}
+		set_variable = { name = te_aw_rx value = 1 days = 62 }
+		save_scope_as = te_aw_rx_state
+	}
+	if = {
+		limit = {
+			is_ai = no
+			NOT = { has_variable = te_aw_rx_told }
+			NOT = { has_variable = te_aw_rx_shut }
+			any_scope_state = { has_variable = te_aw_rx }
+		}
+		set_variable = te_aw_rx_told
+		post_notification = te_aw_reactors_reached_notice
+	}
+}
+
+# The order's month: the reactors in reach stay shut. The AI shuts its own while somebody
+# bombs it. Scope: country.
+te_aw_rx_month = {
+	if = {
+		limit = { is_ai = yes }
+		if = {
+			limit = {
+				is_at_war = yes
+				te_aw_raid_on_us > 0
+			}
+			set_variable = te_aw_rx_shut
+		}
+		else_if = {
+			limit = { has_variable = te_aw_rx_shut }
+			remove_variable = te_aw_rx_shut
+		}
+	}
+	if = {
+		limit = { has_variable = te_aw_rx_shut }
+		te_aw_rx_shut_down = yes
+	}
+}
+
+# Nothing takes the modifier off: a reactor starts up again as it runs out, up to two months
+# after the order or the danger ends, so an order can't be flipped around the day of a raid.
+# Scope: country.
+te_aw_rx_shut_down = {
+	every_scope_state = {
+		limit = {
+			has_variable = te_aw_rx
+			te_aw_has_reactor = yes
+		}
+		if = {
+			limit = { has_modifier = te_aw_reactors_shut_modifier }
+			remove_modifier = te_aw_reactors_shut_modifier
+		}
+		add_modifier = { name = te_aw_reactors_shut_modifier months = 2 }
+	}
+}
+
+# A raid that did local_var:te_aw_rx_hit may break a running reactor open. Rolled twice, since
+# the chance can be under 1%. One country has one meltdown at a time. Scope: the state.
+te_aw_rx_risk = {
+	if = {
+		limit = {
+			te_aw_reactor_runs = yes
+			te_aw_rx_tenths >= 1
+			owner = { te_aw_has_meltdown = no }
+		}
+		random = {
+			chance = 10
+			random = {
+				chance = te_aw_rx_tenths
+				save_scope_as = te_aw_rx_state
+				scope:te_aw_a = {
+					change_infamy = te_aw_rx_infamy
+					post_notification = te_aw_reactor_opened_notice
+				}
+				owner = {
+					set_variable = { name = te_aw_rx_open value = 1 days = 30 }
+					trigger_event = { id = te_aw.6 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+# The panel's counts. Scope: a player's country.
+te_aw_rx_count = {
+	set_variable = { name = te_aw_rx_ours value = te_aw_rx_states }
+	set_variable = { name = te_aw_rx_foe value = 0 }
+	if = {
+		limit = { has_variable = te_aw_enemy }
+		set_variable = { name = te_aw_rx_foe value = var:te_aw_enemy.te_aw_rx_states }
+	}
+}
+
+# Bombed factories slow the nuclear program. Scope: country, which must be ROOT.
+te_aw_slow_program = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_aw_slowed_program_modifier }
+	remove_variable = te_aw_program
+	if = {
+		limit = {
+			nuclear_program_has_programme = yes
+			any_scope_state = { te_aw_ind_now > 0 }
+		}
+		set_variable = { name = te_aw_program value = te_aw_program_loss }
+		add_modifier = {
+			name = te_aw_slowed_program_modifier
+			months = 2
+			multiplier = var:te_aw_program
+		}
+	}
 }
 
 # The wings a state takes of those left, and the hit they make: local_var:te_aw_h.
@@ -2152,6 +2284,10 @@ te_aw_move_share = {
 # Scope: country.
 te_aw_forecast_again = {
 	if = {
+		limit = { is_ai = no }
+		te_aw_rx_count = yes
+	}
+	if = {
 		limit = {
 			is_ai = no
 			has_variable = te_aw_enemy
@@ -2336,6 +2472,9 @@ te_aw_end_war = {
 	remove_variable = te_aw_terror_months
 	remove_variable = te_aw_told
 	remove_variable = te_aw_shelters
+	remove_variable = te_aw_rx_told
+	remove_variable = te_aw_rx_ours
+	remove_variable = te_aw_rx_foe
 }
 
 # No bases left and no enemy in reach, or the rule is off. The bases' own modifiers
@@ -2344,6 +2483,9 @@ te_aw_end = {
 	te_aw_end_war = yes
 	remove_modifier_if_exists_effect = { MODIFIER = te_aw_aircraft_modifier }
 	remove_modifier_if_exists_effect = { MODIFIER = te_aw_retraining_modifier }
+	remove_modifier_if_exists_effect = { MODIFIER = te_aw_slowed_program_modifier }
+	remove_variable = te_aw_program
+	remove_variable = te_aw_rx_shut
 	remove_variable = te_aw_in
 	remove_variable = te_aw_share_1
 	remove_variable = te_aw_share_2

@@ -42,3 +42,5 @@ Logged once a game to `debug.log`.
 11. **An older save.** One saved mid-raid keeps its order: the whole old share on that mission, the others at 0%.
 12. **The bases keep their staff** (2026-12-31). In an AI game of the 2026 start, `te_aw_supply_share` for China and France passes 0.9
    after three months and stays there; it fell back to 0.26 and 0.20 before the jobs were made attractive.
+13. **A shut reactor.** With the order on and a plant in reach, the plant makes no electricity (its throughput reads 0 or less, bonuses
+    aside), and it starts again within two months of the order's end.

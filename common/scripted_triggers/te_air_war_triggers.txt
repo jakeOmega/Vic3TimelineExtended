@@ -243,3 +243,24 @@ te_aw_ai_can_afford_base = {
 		}
 	}
 }
+
+# Scope: state. It has a Nuclear Plant.
+te_aw_has_reactor = {
+	b:building_nuclear_plant ?= { level >= 1 }
+}
+
+# Scope: state. One that isn't shut down for the war.
+te_aw_reactor_runs = {
+	te_aw_has_reactor = yes
+	NOT = { has_modifier = te_aw_reactors_shut_modifier }
+}
+
+# Scope: country. A reactor has melted down in recent years, or a raid has just opened one.
+te_aw_has_meltdown = {
+	OR = {
+		has_variable = te_aw_rx_open
+		has_modifier = ste_meltdown_evacuate
+		has_modifier = ste_meltdown_contain
+		has_modifier = ste_meltdown_institutional_response
+	}
+}
