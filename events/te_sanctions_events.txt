@@ -117,6 +117,6 @@ te_sx_events.4 = {
 	immediate = {
 		te_sx_attacked = { WHOM = scope:target }
 		te_sx_causes = yes
-		debug_log = "TE_SANCTIONS attacked by=[THIS.GetCountry.GetNameNoFormatting] on=[SCOPE.sCountry('target').GetNameNoFormatting] war=[THIS.GetCountry.MakeScope.Var('te_sx_aw').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SANCTIONS attacked by=[THIS.GetCountry.GetTagName] on=[THIS.Var('te_sx_av').GetCountry.GetTagName] war=[THIS.GetCountry.MakeScope.Var('te_sx_aw').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }

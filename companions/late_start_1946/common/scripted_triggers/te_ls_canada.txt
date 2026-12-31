@@ -1,0 +1,44 @@
+﻿# Canada's independence, December 1949 (events/te_ls_canada_events.txt, docs/independence_method.md).
+
+# Any scope: Canada is still Britain's dominion and nobody has answered for good
+te_ls_canada_open = {
+	game_date < 1955.1.1
+	NOT = { has_global_variable = te_ls_canada_settled }
+	exists = c:GBR
+	c:CAN ?= {
+		is_direct_subject_of = c:GBR
+		is_subject_of_and_not_being_freed = c:GBR
+		NOT = { has_war_with = c:GBR }
+	}
+}
+
+# Country scope (Canada): the United States is there to buy, across the land border and in another market. A country with no states
+# crashes the game when a market is asked about, so that comes first
+te_ls_canada_can_sell_south = {
+	is_country_alive = yes
+	is_subject = no
+	c:USA ?= {
+		is_country_alive = yes
+		NOT = { has_war_with = ROOT }
+	}
+	NOT = { market = c:USA.market }
+	market = { is_adjacent_to_market = c:USA.market }
+}
+
+# Treaty scope: Canada sells goods to the United States
+te_ls_canada_is_contract = {
+	any_scope_article = {
+		has_type = goods_transfer
+		source_country = c:CAN
+		target_country = c:USA
+	}
+}
+
+te_ls_canada_is_contract_for = {
+	any_scope_article = {
+		has_type = goods_transfer
+		source_country = c:CAN
+		target_country = c:USA
+		input_goods = g:$GOOD$
+	}
+}
