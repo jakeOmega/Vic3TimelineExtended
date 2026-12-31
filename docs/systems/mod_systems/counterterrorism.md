@@ -56,7 +56,7 @@ One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100)
 - The bill is on the **higher** of Effort and strength (`te_ct_bill_level`), so an idle doctrine can't be kept ready for free.
 - The Foil Chance starts at 10 plus Private Actors' `country_org_exposure_add`, held to 0 to 30, and never passes 80. Intelligence's exposure points are a term of their own in `te_pa_org_expose_value` (`te_ct_expose_term`), not a `country_org_exposure_add`, or they would count twice.
 - A government that answers a [rebellion](rebellions.md) with Columns or Guarded Villages adds 0.4 or 0.3 Resentment a month, half again overseas (`te_reb_resent`, behind that system's switch).
-- The bill is bureaucracy since 2026-12-31 (`te_ct_bur_now`; it was 0.10% and 0.15% of GDP a year a level). An institution level is 1 for each 100,000 people in incorporated states, at least 10 (`te_institution_level_bur_value`), so a level of Protection takes 167 in a country of 67 million, about 4,000 officials.
+- The bill is bureaucracy since 2026-12-31 (`te_ct_bur_now`; it was 0.10% and 0.15% of GDP a year a level). An institution level is 1 for each 100,000 people in incorporated states, at least 10 (`te_institution_level_bur_value`), so a level of Protection takes 167 in a country of 67 million, about 760 officials (a late administration level makes 220 bureaucracy with 1,000 staff).
 - Private Actors' Emergency Measures and Sweeps add Resentment too.
 - **The AI** looks twice a year and changes doctrine at most every two years (`te_ct_ai_doctrine`, `te_ct_ai_effort`).
 

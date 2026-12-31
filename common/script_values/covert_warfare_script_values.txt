@@ -708,7 +708,7 @@ te_institution_level_bur_value = {
 }
 
 # A funding level costs a home service, half an institution level, and a staff for each operation: 10 for anyone
-# (about 250 officials under a late administration) and a tenth of an institution level. Without the tenth another
+# (about 45 officials under a late administration) and a tenth of an institution level. Without the tenth another
 # operation or a higher priority would cost a large country next to nothing; without the 10 a tiny country could run
 # as many as a great power.
 covert_bur_home_share = 0.5
