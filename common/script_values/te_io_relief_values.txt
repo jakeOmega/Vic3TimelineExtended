@@ -278,6 +278,7 @@ te_io_pk_7_now = {
 te_io_pk_alone = {
 	value = te_io_pk_6_now
 	add = te_io_pk_7_now
+	add = te_io_pk_8_now
 }
 
 # ---- multipliers ------------------------------------------------------------------------

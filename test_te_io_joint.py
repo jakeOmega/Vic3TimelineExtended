@@ -1,0 +1,164 @@
+"""Joint projects: international organizations with purpose 8 (docs/systems/mod_systems/joint_projects.md)."""
+
+import re
+import unittest
+
+from test_te_io_league import CUSTOM, GUI, IO_EFFECTS, IO_TRIGGERS, LOC, MODIFIERS, SGUIS, block, code, flat
+
+TRIGGERS = code("common/scripted_triggers/te_io_joint_triggers.txt")
+VALUES = code("common/script_values/te_io_joint_values.txt")
+EFFECTS = code("common/scripted_effects/te_io_joint_effects.txt")
+EVENTS = code("events/te_io_events.txt")
+MODIFIER_VALUES = VALUES + code("common/script_values/te_io_values.txt")
+
+# work: (building, technology, the building's file)
+WORKS = {
+    1: ("suez_canal", "colonization"),
+    2: ("panama_canal", "civilizing_mission"),
+    3: ("wonder_channel_tunnel", "globalization"),
+    4: ("wonder_international_space_station", "satellite_communications"),
+    5: ("wonder_large_hadron_collider", "world_wide_web"),
+    6: ("wonder_iter", "fusion_power"),
+}
+WONDERS = code("common/buildings/08_zz_te_wonders.txt")
+
+
+def number(name):
+    return float(re.search(rf"^{name} = (-?[\d.]+)", VALUES, re.M).group(1))
+
+
+def figure(modifier, field):
+    return float(re.search(rf"\b{field} = (-?[\d.]+)", block(MODIFIERS, modifier)).group(1))
+
+
+class WorkTest(unittest.TestCase):
+    def test_each_work_has_its_building_and_technology_everywhere(self):
+        tech, scan, raised = (flat(block(TRIGGERS, "te_io_jp_tech")), block(EFFECTS, "te_io_jp_scan"), block(EFFECTS, "te_io_jp_finish"))
+        for p, (building, technology) in WORKS.items():
+            with self.subTest(work=p):
+                self.assertIn(f"var:te_io_jp_k = {p} has_technology_researched = {technology} ", tech)
+                self.assertIn(f"te_io_jp_scan_one = {{ P = {p} B = {building} }}", scan)
+                self.assertIn(f"te_io_jp_raise = {{ P = {p} B = {building} T = {technology} }}", raised)
+                self.assertIn(f"te_io_jp_ai_open = {{ P = {p} T = {technology} }}", TRIGGERS)
+                self.assertIn(f"trigger = {{ te_io_jp_ai_open = {{ P = {p} T = {technology} }} }}", EFFECTS)
+                self.assertIn(f"GetTechnology('{technology}')", LOC[f"te_io_jp_c_{p}_tt"])
+                self.assertIn(f"te_io_nm_{800 + p}", LOC)
+
+    def test_the_wonders_ask_the_technology_the_work_does(self):
+        """create_building builds nothing where the owner lacks it."""
+        for p in (3, 4, 5, 6):
+            building, technology = WORKS[p]
+            body = block(WONDERS, f"building_{building}")
+            self.assertRegex(body, rf"unlocking_technologies = \{{\s*{technology}\s*\}}")
+            self.assertRegex(body, r"possible = \{\s*owner = \{\s*te_io_jp_alone = yes")
+
+    def test_every_part_of_an_account_is_forgotten(self):
+        forget = block(EFFECTS, "te_io_jp_forget")
+        for name in set(re.findall(r"\bte_io_jp[lyq]_\$P\$", EFFECTS)):
+            self.assertIn(f"te_io_var_forget = {{ N = {name} }}", forget)
+        for name in ("te_io_jp_drop", "te_io_jp_teardown"):
+            self.assertTrue(set(re.findall(r"P = (\d)", block(EFFECTS, name))) == set("123456"), name)
+
+
+class SeatTest(unittest.TestCase):
+    def test_multipliers_and_calls_match_the_modifiers(self):
+        zero, put = block(EFFECTS, "te_io_jp_zero"), block(EFFECTS, "te_io_jp_put")
+        for part in ("jpd", *(f"jp{p}" for p in WORKS)):
+            with self.subTest(part=part):
+                block(MODIFIERS, f"te_io_mod_{part}")
+                self.assertIn(f"te_io_mult_{part} = {{ value = var:te_io_v_{part} }}", MODIFIER_VALUES)
+                self.assertIn(f"set_variable = {{ name = te_io_v_{part} value = 0 }}", zero)
+                self.assertIn(f"te_io_apply = {{ N = {part} }}", put)
+                self.assertIn(f"te_io_mod_{part}", LOC)
+        refresh = block(IO_EFFECTS, "te_io_refresh")
+        for call in ("te_io_jp_zero", "te_io_jp_seat", "te_io_jp_put"):
+            self.assertIn(f"{call} = yes", refresh)
+
+    def test_it_stands_alone(self):
+        self.assertIn("limit = { var:te_io_pk = 8 } te_io_jp_free = yes", flat(block(IO_TRIGGERS, "te_io_pick_open")))
+        pick = block(EFFECTS, "te_io_jp_pick")
+        for k in (1, 2, 3, 4, 6, 7):
+            self.assertIn(f"te_io_var_forget = {{ N = te_io_pk_{k} }}", pick)
+        self.assertIn("te_io_jp_unpick = yes", SGUIS)
+        self.assertIn("te_io_btn_joint = yes", block(SGUIS, "te_io_found_sgui"))
+
+    def test_a_founder_may_build_alone(self):
+        self.assertIn("te_io_is_joint = yes", block(TRIGGERS, "te_io_found_enough"))
+
+    def test_the_rewards_stop_without_the_host(self):
+        self.assertIn("te_io_jp_runs = yes", block(EFFECTS, "te_io_jp_reap"))
+        self.assertIn("te_io_jp_hosted = yes", block(TRIGGERS, "te_io_jp_runs"))
+
+
+class MoneyTest(unittest.TestCase):
+    """The formulas of te_io_joint_values.txt, by hand: what a month asks and what the end gives."""
+
+    def rate(self, bill, payers):
+        """payers: (GDP, level)."""
+        pledged = sum(gdp / 1000 * level for gdp, level in payers)
+        return min(bill / number("te_io_jp_years") / max(pledged, 1), number("te_io_jp_most")) if pledged > 0 else 0
+
+    def test_a_large_group_pays_the_bill_in_the_years_set(self):
+        payers = [(200e6, 1), (100e6, 1), (50e6, 2)]
+        bill = 4e6
+        rate = self.rate(bill, payers)
+        self.assertLess(rate, number("te_io_jp_most"))
+        a_year = sum(gdp / 52000 * rate * level * 52 for gdp, level in payers)
+        self.assertAlmostEqual(a_year * number("te_io_jp_years"), bill, delta=1)
+
+    def test_no_share_passes_the_cap(self):
+        rate = self.rate(4e6, [(10e6, 1)])
+        self.assertEqual(rate, number("te_io_jp_most"))
+        self.assertAlmostEqual(10e6 / 52000 * rate * 52 / 10e6, 0.005)
+        self.assertIn("0.5%", LOC["te_io_seat_8"])
+
+    def test_nobody_pays_nothing_is_asked(self):
+        self.assertEqual(self.rate(4e6, [(10e6, 0)]), 0)
+
+    def test_a_reward_follows_the_part_paid(self):
+        def effort(paid, gdp, bill, wealth):
+            return max(0, min(paid / bill * wealth / gdp, number("te_io_jp_part_most")))
+        self.assertAlmostEqual(effort(4e6, 10e6, 4e6, 10e6), 1)  # alone
+        self.assertAlmostEqual(effort(2e6, 10e6, 4e6, 20e6), 1)
+        self.assertAlmostEqual(effort(1e6, 10e6, 4e6, 20e6), 0.5)
+        self.assertEqual(effort(4e6, 10e6, 4e6, 40e6), 1.5)
+        self.assertEqual(effort(0, 10e6, 4e6, 20e6), 0)
+        self.assertIn("150%", LOC["te_io_jp_ours_tt"])
+
+
+class WordsTest(unittest.TestCase):
+    def test_the_texts_give_the_figures(self):
+        for p, (field, scale) in {1: ("state_trade_capacity_mult", 100), 2: ("state_trade_capacity_mult", 100), 3: ("state_trade_advantage_mult", 100),
+                                  4: ("country_space_race_progress_add", 1), 5: ("country_weekly_innovation_mult", 100),
+                                  6: ("country_weekly_innovation_mult", 100)}.items():
+            value = figure(f"te_io_mod_jp{p}", field) * scale
+            self.assertIn(f"+{value:g}", LOC[f"te_io_jp_gift_{p}"])
+            self.assertEqual(figure(f"te_io_mod_jp{p}", "country_prestige_mult"), 0.02)
+        self.assertIn("+2%", LOC["te_io_gives_8"])
+        line = LOC["te_io_jp_line_tt"]
+        self.assertEqual(number("te_io_jp_years"), 4)
+        self.assertIn("four years", line)
+        self.assertIn(f"{-number('te_io_jp_breach_relations'):g}#! relations", line)
+        self.assertIn(f"{number('te_io_jp_breach_infamy'):g}#! [concept_infamy]", line)
+        self.assertEqual(number("te_io_jp_patience"), 120)
+        self.assertIn("ten years", LOC["te_io_jp_line_no_host"])
+
+    def test_every_state_of_the_work_has_a_line(self):
+        for name in ("te_io_jp_line_t", "te_io_jp_ours_t", "te_io_jp_gift_t", "te_io_jp_work_t"):
+            for key in re.findall(r"localization_key = (\w+)", block(CUSTOM, name)):
+                self.assertIn(key, LOC)
+
+    def test_the_window_offers_every_work_and_every_payment(self):
+        for p in WORKS:
+            self.assertIn(f'text = "te_io_jp_c_{p}"', GUI)
+        for name in ("none", "share", "double"):
+            self.assertIn(f'text = "te_io_jp_btn_{name}"', GUI)
+
+    def test_the_self_check_reads_the_building(self):
+        self.assertIn("TE_SELF_CHECK", EVENTS)
+        self.assertIn("te_io_joint_built", EVENTS)
+        self.assertIn("id = te_io_events.12", block(EFFECTS, "te_io_jp_finish"))
+
+
+if __name__ == "__main__":
+    unittest.main()

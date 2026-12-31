@@ -34,6 +34,7 @@ The third, with relations counted:
 
 | Name | What it checks | If BROKEN |
 |---|---|---|
+| `te_io_joint_built` | Two days after a joint project is finished, the building stands in the host's land. `create_building` might honor a building's `possible`, which the organizations rule closes | In `te_io_jp_alone`, let a host with `te_io_jpc` through and set that before `te_io_jp_raise` |
 | `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play. Once a game for one with no part in the play (`undecided=0`), once for a neighbor that was still undecided in it (`undecided=1`) | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
 
 **Passed, twice in each of three games** (read from the full logs on 2026-12-28; staged attack on Paraguay, March 1947): a day
@@ -133,3 +134,13 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 47. Vetoes in an observer game: `TE_ORGANIZATIONS veto` appears now and then. If most big decisions die of one, lower the 1.5 in `te_io_veto_chance`.
 48. AI founders' sets: over an observer game not all new organizations have the same rules, and some with dues still find members. If those with dues empty out,
     lower the 12 in `te_io_dues_view` and its copy.
+49. Joint projects (2026-12-31), AI game to about 1900: `debug.log` has `project_begun`, and some years later `project_done` with the self-check
+    `te_io_joint_built` OK. If nothing begins, the holder of Sinai or Panama never sits down: raise its +40 in `te_io_why_joint`.
+50. A project in progress: the members' weekly payments (budget, Cultural Hegemony) add up to what the page's paid sum grows by, and they stop the month it is finished.
+51. The host leaves after the work is finished: the rewards are gone within a month, it has the 10 infamy once and not each month, and both sides of it are back if it rejoins.
+52. Shared intelligence (2026-12-31), two members: their bonus is the same three months running. If it creeps up, `te_ta_intelligence_own` isn't
+    taking off `te_io_si_ic`, and the members are counting each other's gain.
+53. A network lent: with a fellow member's network of 80 in a target where we have none, our operation's breakdown there shows a network of 40. A
+    network of 80 in one member shows as 40 against the others.
+54. AI game past Intergovernmental Organizations: some are founded, `network_found` lines come, and `spy_expelled` is rare. A pool that founds and
+    closes over and over means the stance swings with the bonus.
