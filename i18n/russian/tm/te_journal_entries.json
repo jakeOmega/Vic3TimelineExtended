@@ -11379,9 +11379,17 @@
   "en": "We broke our pledge, and the petitioner counts it as a refusal.",
   "ru": "Мы нарушили своё обязательство, и податель петиции засчитывает это как отказ."
  },
+ "je_te_pa_pledge_broken_if": {
+  "en": "The deadline passes with the pledge unkept",
+  "ru": "Срок истекает, а обязательство не выполнено"
+ },
  "je_te_pa_pledge_honored_conclusion_desc": {
   "en": "We moved against the country responsible, as we pledged. No treaty came of it, and the pledge is honored.",
   "ru": "Как мы и обязались, мы выступили против виновной страны. Договора это не принесло, но обязательство соблюдено."
+ },
+ "je_te_pa_pledge_honored_if": {
+  "en": "We move against a country that takes a concession we protect, though no treaty follows",
+  "ru": "Мы выступаем против страны, отобравшей концессию под нашей защитой, даже если договора это не приносит"
  },
  "je_te_pa_pledge_invalid_conclusion_desc": {
   "en": "The pledge no longer stands.",
@@ -11390,6 +11398,10 @@
  "je_te_pa_pledge_kept_conclusion_desc": {
   "en": "We kept our pledge.",
   "ru": "Мы выполнили своё обязательство."
+ },
+ "je_te_pa_pledge_kept_if": {
+  "en": "We keep the pledge",
+  "ru": "Мы выполняем обязательство"
  },
  "je_te_political_violence": {
   "en": "Political Violence",

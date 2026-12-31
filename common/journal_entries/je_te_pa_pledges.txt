@@ -77,7 +77,10 @@ je_te_pa_pledge_1 = {
 		color = "gold_positive"
 		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_1 ?= 1
+			custom_tooltip = {
+				text = je_te_pa_pledge_kept_if
+				var:te_pa_pje_end_1 ?= 1
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 1 }
@@ -92,7 +95,10 @@ je_te_pa_pledge_1 = {
 		color = "white_outcome"
 		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_1 ?= 3
+			custom_tooltip = {
+				text = je_te_pa_pledge_honored_if
+				var:te_pa_pje_end_1 ?= 3
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 1 }
@@ -107,7 +113,10 @@ je_te_pa_pledge_1 = {
 		color = "blue_negative"
 		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_1 ?= 2
+			custom_tooltip = {
+				text = je_te_pa_pledge_broken_if
+				var:te_pa_pje_end_1 ?= 2
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 1 }
@@ -198,7 +207,10 @@ je_te_pa_pledge_2 = {
 		color = "gold_positive"
 		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_2 ?= 1
+			custom_tooltip = {
+				text = je_te_pa_pledge_kept_if
+				var:te_pa_pje_end_2 ?= 1
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 2 }
@@ -213,7 +225,10 @@ je_te_pa_pledge_2 = {
 		color = "white_outcome"
 		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_2 ?= 3
+			custom_tooltip = {
+				text = je_te_pa_pledge_honored_if
+				var:te_pa_pje_end_2 ?= 3
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 2 }
@@ -228,7 +243,10 @@ je_te_pa_pledge_2 = {
 		color = "blue_negative"
 		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_2 ?= 2
+			custom_tooltip = {
+				text = je_te_pa_pledge_broken_if
+				var:te_pa_pje_end_2 ?= 2
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 2 }
@@ -319,7 +337,10 @@ je_te_pa_pledge_3 = {
 		color = "gold_positive"
 		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_3 ?= 1
+			custom_tooltip = {
+				text = je_te_pa_pledge_kept_if
+				var:te_pa_pje_end_3 ?= 1
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 3 }
@@ -334,7 +355,10 @@ je_te_pa_pledge_3 = {
 		color = "white_outcome"
 		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_3 ?= 3
+			custom_tooltip = {
+				text = je_te_pa_pledge_honored_if
+				var:te_pa_pje_end_3 ?= 3
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 3 }
@@ -349,7 +373,10 @@ je_te_pa_pledge_3 = {
 		color = "blue_negative"
 		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_3 ?= 2
+			custom_tooltip = {
+				text = je_te_pa_pledge_broken_if
+				var:te_pa_pje_end_3 ?= 2
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 3 }
@@ -440,7 +467,10 @@ je_te_pa_pledge_4 = {
 		color = "gold_positive"
 		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_4 ?= 1
+			custom_tooltip = {
+				text = je_te_pa_pledge_kept_if
+				var:te_pa_pje_end_4 ?= 1
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 4 }
@@ -455,7 +485,10 @@ je_te_pa_pledge_4 = {
 		color = "white_outcome"
 		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_4 ?= 3
+			custom_tooltip = {
+				text = je_te_pa_pledge_honored_if
+				var:te_pa_pje_end_4 ?= 3
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 4 }
@@ -470,7 +503,10 @@ je_te_pa_pledge_4 = {
 		color = "blue_negative"
 		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_4 ?= 2
+			custom_tooltip = {
+				text = je_te_pa_pledge_broken_if
+				var:te_pa_pje_end_4 ?= 2
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 4 }
@@ -561,7 +597,10 @@ je_te_pa_pledge_5 = {
 		color = "gold_positive"
 		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_5 ?= 1
+			custom_tooltip = {
+				text = je_te_pa_pledge_kept_if
+				var:te_pa_pje_end_5 ?= 1
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 5 }
@@ -576,7 +615,10 @@ je_te_pa_pledge_5 = {
 		color = "white_outcome"
 		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_5 ?= 3
+			custom_tooltip = {
+				text = je_te_pa_pledge_honored_if
+				var:te_pa_pje_end_5 ?= 3
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 5 }
@@ -591,7 +633,10 @@ je_te_pa_pledge_5 = {
 		color = "blue_negative"
 		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_5 ?= 2
+			custom_tooltip = {
+				text = je_te_pa_pledge_broken_if
+				var:te_pa_pje_end_5 ?= 2
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 5 }
@@ -682,7 +727,10 @@ je_te_pa_pledge_6 = {
 		color = "gold_positive"
 		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_6 ?= 1
+			custom_tooltip = {
+				text = je_te_pa_pledge_kept_if
+				var:te_pa_pje_end_6 ?= 1
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 6 }
@@ -697,7 +745,10 @@ je_te_pa_pledge_6 = {
 		color = "white_outcome"
 		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_6 ?= 3
+			custom_tooltip = {
+				text = je_te_pa_pledge_honored_if
+				var:te_pa_pje_end_6 ?= 3
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 6 }
@@ -712,7 +763,10 @@ je_te_pa_pledge_6 = {
 		color = "blue_negative"
 		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
 		trigger = {
-			var:te_pa_pje_end_6 ?= 2
+			custom_tooltip = {
+				text = je_te_pa_pledge_broken_if
+				var:te_pa_pje_end_6 ?= 2
+			}
 		}
 		effect = {
 			te_pa_pje_close = { N = 6 }

@@ -11355,9 +11355,17 @@
   "en": "We broke our pledge, and the petitioner counts it as a refusal.",
   "ja": "我々は公約を破り、請願者はそれを拒否とみなしている。"
  },
+ "je_te_pa_pledge_broken_if": {
+  "en": "The deadline passes with the pledge unkept",
+  "ja": "公約が果たされないまま期限が過ぎる"
+ },
  "je_te_pa_pledge_honored_conclusion_desc": {
   "en": "We moved against the country responsible, as we pledged. No treaty came of it, and the pledge is honored.",
   "ja": "我々は公約したとおり、責任のある国に対して行動を起こした。条約は結ばれなかったが、公約は履行された。"
+ },
+ "je_te_pa_pledge_honored_if": {
+  "en": "We move against a country that takes a concession we protect, though no treaty follows",
+  "ja": "我々が保護する利権を奪った国に対して行動を起こす（条約が結ばれなくてもよい）"
  },
  "je_te_pa_pledge_invalid_conclusion_desc": {
   "en": "The pledge no longer stands.",
@@ -11366,6 +11374,10 @@
  "je_te_pa_pledge_kept_conclusion_desc": {
   "en": "We kept our pledge.",
   "ja": "我々は公約を果たした。"
+ },
+ "je_te_pa_pledge_kept_if": {
+  "en": "We keep the pledge",
+  "ja": "公約を果たす"
  },
  "je_te_political_violence": {
   "en": "Political Violence",
