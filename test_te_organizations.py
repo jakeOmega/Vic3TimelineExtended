@@ -633,6 +633,13 @@ class HomeSoilTest(unittest.TestCase):
         self.assertIn("te_io_home_state = yes", block(TRIGGERS, "te_io_state_home"))
         self.assertIn("has_variable = te_io_hr", block(TRIGGERS, "te_io_state_home"))
         self.assertEqual({int(n) for n in re.findall(r"R = (\d+)", block(TRIGGERS, "te_io_home_state"))}, set(PLACES))
+        # And the page names each of them.
+        named = re.findall(r"te_io_soil_(\d+)_t'", LOC["te_io_u_4_3_here_tt"])
+        self.assertEqual(sorted(map(int, named)), sorted(PLACES))
+        words = code("common/customizable_localization/te_io_custom_loc.txt")
+        for n in PLACES:
+            self.assertIn(f"te_io_region_on = {{ R = {n} }}", block(words, f"te_io_soil_{n}_t"))
+            self.assertIn(f"$te_io_pick_region_{n}$", LOC[f"te_io_soil_{n}"])
 
 
 class AiRuleTest(unittest.TestCase):
