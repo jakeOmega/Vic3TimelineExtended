@@ -99,20 +99,28 @@ def values():
         out += [f"\tadd = {{ value = local_var:te_pv_{issue} multiply = {_number(side)} }}" for issue, side in platform.items()]
         out += ["\tmultiply = scope:te_party_views_country.te_party_views_reach", "\tmin = te_party_fit_floor", "\tmax = te_party_fit_ceiling",
                 "}", ""]
+    out += ["# Party scope, inside te_party_split_group: what the group (full) and its members without their leader (members) make of this",
+            "# party's positions, from the fits it has saved; and how much better than their own party's the members like them.", ""]
+    for name, short in (("full", "pf"), ("members", "pm")):
+        out += [f"te_party_split_{name} = {{", "\tvalue = 0"]
+        for number, party in enumerate(PLATFORMS):
+            out += [f"\t{'else_if' if number else 'if'} = {{ limit = {{ is_party_type = {party}_party }} value = local_var:te_{short}_{party} }}"]
+        out += ["}", ""]
+    out += ["te_party_split_gain = {", "\tvalue = te_party_split_members", "\tsubtract = local_var:te_ps_own", "}", ""]
     out += ["# Country scope: how much a country's movements care about an issue, whichever side they are on.", ""]
     for issue in ISSUES:
         out += [f"te_party_heat_{issue} = {{", "\tvalue = 0", "\tevery_political_movement = {", "\t\tadd = {",
                 f"\t\t\tvalue = te_party_on_{issue}", f"\t\t\tif = {{ limit = {{ te_party_on_{issue} < 0 }} multiply = -1 }}",
                 "\t\t\tmultiply = political_movement_support", "\t\t}", "\t}", "}", ""]
     out += ["# Self-check readouts (debug_log can only print a script value)."]
-    out += [f"te_party_chk_{name}_g = {{ value = global_var:te_party_chk_{name} }}" for name in ("view", "heat", "pick")]
+    out += [f"te_party_chk_{name}_g = {{ value = global_var:te_party_chk_{name} }}" for name in ("view", "heat", "pick", "before", "after", "push")]
     return "\n".join(out).rstrip() + "\n"
 
 
 def effects():
     out = [BANNER,
            "# Country scope. Every group's view of every party, and the issue of the day once the last one has had its year. Monthly, and as a",
-           "# campaign opens (te_party_views_on_actions.txt). The join weights read what it leaves behind, so they cost next to nothing.",
+           "# game starts (te_party_views_on_actions.txt). The join weights read what it leaves behind, so they cost next to nothing.",
            "te_party_views_refresh = {",
            "\tif = {",
            "\t\tlimit = { country_has_voting_franchise = yes }",
@@ -201,7 +209,90 @@ def effects():
                 "\t\t\t}", "\t\t}", "\t}"]
         chain = "else_if"
     out += ["\tif = {", "\t\tlimit = { var:te_party_day ?= 0 }", "\t\tremove_variable = te_party_day", "\t}"]
-    return "\n".join([*out, "}"]) + "\n"
+    out += [
+        "\tif = {",
+        "\t\tlimit = {",
+        "\t\t\tscope:te_party_views_country = { has_variable = te_party_split_open }",
+        "\t\t\texists = party",
+        "\t\t\texists = leader",
+        "\t\t\tig_clout >= te_party_split_least_clout",
+        "\t\t}",
+        "\t\tte_party_split_group = yes",
+        "\t}",
+        "}"]
+    return "\n".join([*out, "", *split()]) + "\n"
+
+
+def split():
+    """Once a campaign: members who, without their leader, would like another party's positions better help it along."""
+    out = ["# Interest group scope, at the end of te_party_views_group (its te_pv_ views still stand), once a campaign. Where the leader keeps",
+           "# the group from the party its members like best, they lend that party momentum. The members' view of an issue is the group's less",
+           "# its leader's, or the leader's where they have none of their own. Sizes: te_party_views_weights.txt.",
+           "te_party_split_group = {"]
+    out += [f"\tset_local_variable = {{ name = te_pf_{party} value = te_party_fit_{party}_value }}" for party in PLATFORMS]
+    for issue in ISSUES:
+        out += [f"\tset_local_variable = {{ name = te_pv_{issue} value = te_party_on_{issue} }}"]
+    out += ["\tleader = {"]
+    for issue in ISSUES:
+        out += [f"\t\tchange_local_variable = {{ name = te_pv_{issue} add = {{ value = te_party_on_{issue} multiply = -1 }} }}"]
+    out += ["\t}"]
+    for issue in ISSUES:
+        out += ["\tif = {", f"\t\tlimit = {{ local_var:te_pv_{issue} = 0 }}",
+                f"\t\tset_local_variable = {{ name = te_pv_{issue} value = te_party_on_{issue} }}", "\t}",
+                f"\tchange_local_variable = {{ name = te_pv_{issue} multiply = te_party_split_members_weight }}"]
+    out += [f"\tset_local_variable = {{ name = te_pm_{party} value = te_party_fit_{party}_value }}" for party in PLATFORMS]
+    return [*out, *SPLIT.strip("\n").splitlines()]
+
+
+SPLIT = """
+	party = {
+		set_local_variable = { name = te_ps_own_full value = te_party_split_full }
+		set_local_variable = { name = te_ps_own value = te_party_split_members }
+	}
+	scope:te_party_views_country = {
+		ordered_active_party = {
+			limit = {
+				te_party_split_gain > 0
+				te_party_split_full <= local_var:te_ps_own_full
+			}
+			order_by = te_party_split_gain
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_split_party
+			set_local_variable = { name = te_ps_gain value = te_party_split_gain }
+		}
+	}
+	if = {
+		limit = { exists = scope:te_split_party }
+		set_local_variable = { name = te_ps_push value = te_party_split_momentum }
+		if = {
+			limit = { local_var:te_ps_push >= te_party_split_least_momentum }
+			save_scope_as = te_split_group
+			leader = { save_scope_as = te_split_leader }
+			if = {
+				limit = { NOT = { has_global_variable = te_party_split_checked } }
+				set_global_variable = { name = te_party_chk_push value = local_var:te_ps_push }
+				scope:te_split_party = { set_global_variable = { name = te_party_chk_before value = te_pa_party_momentum } }
+			}
+			scope:te_split_party = { add_momentum = te_party_split_push }
+			if = {
+				limit = { NOT = { has_global_variable = te_party_split_checked } }
+				set_global_variable = te_party_split_checked
+				scope:te_split_party = { set_global_variable = { name = te_party_chk_after value = te_pa_party_momentum } }
+				if = {
+					limit = { te_party_chk_after_g > te_party_chk_before_g }
+					debug_log = "TE_SELF_CHECK OK party_split_vote (a split group lent push=[SCOPE.ScriptValue('te_party_chk_push_g')|3] momentum=[SCOPE.ScriptValue('te_party_chk_before_g')|3]>[SCOPE.ScriptValue('te_party_chk_after_g')|3])"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN party_split_vote (a split group lent push=[SCOPE.ScriptValue('te_party_chk_push_g')|3] but momentum=[SCOPE.ScriptValue('te_party_chk_before_g')|3]>[SCOPE.ScriptValue('te_party_chk_after_g')|3], see docs/testing/party-views-playtest.md)"
+				}
+			}
+			scope:te_party_views_country = { post_notification = te_party_split_notice }
+		}
+	}
+	clear_saved_scope = te_split_party
+}
+"""
 
 
 def view_lines(key):
