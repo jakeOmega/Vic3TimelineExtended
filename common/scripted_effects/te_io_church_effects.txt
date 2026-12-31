@@ -365,6 +365,12 @@ te_io_ch_drop = {
 }
 
 # ---- the concordat and the missions ----------------------------------------------
+# The Church has met in council, as at the Vatican from 1962 to 1965: from now on a concordat stands under any law but
+# State Atheism (te_io_ch_keeps), for good. Nothing in the mod calls it yet. A later start does, in its set-up, before it
+# signs any concordat; the Church need not exist. Any scope.
+te_io_ch_hold_council = {
+	set_global_variable = { name = te_io_ch_council value = 1 }
+}
 te_io_ch_sign = {
 	set_variable = { name = te_io_ch_co value = year }
 	debug_log = "TE_ORGANIZATIONS concordat country=[THIS.GetCountry.GetNameNoFormatting] standing=[THIS.Var('te_io_ch_st').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"

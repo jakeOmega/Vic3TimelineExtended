@@ -158,6 +158,22 @@ class FiguresTest(unittest.TestCase):
         self.assertIn("add = -0.25", block(CH_EFFECTS, "te_io_ch_country_month"))
         self.assertIn("fading by 3 a year", LOC["te_io_our_chblame"])
 
+    def test_a_council_frees_the_concordat_from_the_two_laws(self):
+        """Nothing in ordinary play holds one yet: a later start calls the effect."""
+        keeps = flat(block(CH_TRIGGERS, "te_io_ch_keeps"))
+        before, after = keeps.split("AND = {")[1:]
+        self.assertIn("NOT = { has_global_variable = te_io_ch_council }", before)
+        for law in ("law_state_religion", "law_religious_schools"):
+            self.assertIn(law, before)
+            self.assertNotIn(law, after)
+        self.assertIn("NOT = { has_law_or_variant = law_type:law_state_atheism }", after)
+        self.assertIn("name = te_io_ch_council", block(CH_EFFECTS, "te_io_ch_hold_council"))
+        for name, law, free in (("vow", "vow_law", "vow_free"), ("breach", "breach_law", "breach_free"),
+                                ("broke", "broke_law", "broke_free"), ("need_law", "need_law_two", "need_law_free")):
+            body = flat(block(CUSTOM, f"te_io_ch_{name}_t"))
+            self.assertRegex(body, rf"has_global_variable = te_io_ch_council \}} localization_key = te_io_ch_{free} .*te_io_ch_{law}")
+            self.assertTrue(LOC[f"te_io_ch_{law}"] and LOC[f"te_io_ch_{free}"])
+
     def test_grace_and_gall_are_1_at_the_ends_and_never_both(self):
         def tenths(st):
             return (round((st - 50) / 5) / 10 if st > 50 else 0, round((50 - st) / 5) / 10 if st < 50 else 0)
