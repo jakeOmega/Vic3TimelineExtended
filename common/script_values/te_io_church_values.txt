@@ -108,8 +108,29 @@ te_io_why_chpact = {
 	value = 0
 	if = {
 		limit = { has_variable = te_io_ch_co }
+		value = te_io_ch_pact_gain
+	}
+}
+# What a concordat takes in authority and gives in Standing. Once a council has met (te_io_ch_hold_council) the state
+# no longer promises Rome a place in its laws or schools: it costs a fifth and earns half.
+te_io_ch_pact_cost = {
+	value = 50
+	if = {
+		limit = { has_global_variable = te_io_ch_council }
 		value = 10
 	}
+}
+te_io_ch_pact_gain = {
+	value = 10
+	if = {
+		limit = { has_global_variable = te_io_ch_council }
+		value = 5
+	}
+}
+# In te_io_mod_pact's fifties.
+te_io_ch_pact_share = {
+	value = te_io_ch_pact_cost
+	divide = 50
 }
 te_io_ch_target = {
 	value = te_io_why_chbase
