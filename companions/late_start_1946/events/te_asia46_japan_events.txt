@@ -59,6 +59,7 @@ te_asia46.1 = {
 		c:JAP = {
 			te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
 			te_enact_law_checked = { LAW = law_type:law_protected_speech AS = te_enact_law_2 }
+			activate_law = law_type:law_equal_inheritance
 			add_radicals = { value = huge_radicals }
 			add_liberty_desire = 30
 		}
@@ -73,7 +74,8 @@ te_asia46.1 = {
 	}
 }
 
-# Japan answers the American draft
+# Japan answers the American draft. Its article on the family ended the eldest son's right to the whole estate, which the start gives
+# Japan as Primogeniture & Entail (the law of December 22, 1947)
 te_asia46.2 = {
 	type = country_event
 	placement = ROOT
@@ -98,6 +100,7 @@ te_asia46.2 = {
 		name = te_asia46.2.a
 		default_option = yes
 		te_enact_law_checked = { LAW = law_type:law_protected_speech AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_equal_inheritance AS = te_enact_law_2 }
 		add_modifier = { name = te_asia46_peace_constitution months = 120 }
 		te_asia46_relations = { TAG = USA VALUE = 20 }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
@@ -112,6 +115,7 @@ te_asia46.2 = {
 	option = {
 		name = te_asia46.2.b
 		te_enact_law_checked = { LAW = law_type:law_right_of_assembly AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_equal_inheritance AS = te_enact_law_2 }
 		add_modifier = { name = te_asia46_constitution_with_a_door months = 120 }
 		te_asia46_relations = { TAG = USA VALUE = -5 }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
@@ -162,6 +166,7 @@ te_asia46.3 = {
 		custom_tooltip = te_asia46_tt_draft_published
 		c:JAP = {
 			te_enact_law_checked = { LAW = law_type:law_protected_speech AS = te_enact_law }
+			te_enact_law_checked = { LAW = law_type:law_equal_inheritance AS = te_enact_law_2 }
 			add_modifier = { name = te_asia46_imposed_constitution months = 60 }
 			add_liberty_desire = 15
 			add_radicals = { value = large_radicals }
@@ -178,6 +183,7 @@ te_asia46.3 = {
 		name = te_asia46.3.b
 		c:JAP = {
 			te_enact_law_checked = { LAW = law_type:law_right_of_assembly AS = te_enact_law }
+			te_enact_law_checked = { LAW = law_type:law_equal_inheritance AS = te_enact_law_2 }
 			add_modifier = { name = te_asia46_constitution_with_a_door months = 120 }
 		}
 		te_asia46_relations = { TAG = JAP VALUE = 15 }

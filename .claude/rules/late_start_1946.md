@@ -32,6 +32,8 @@ are about to change.
 - **Edit `data/`, then run the tools in this order:** `build_map`, `build_nations`, `build_people`, `build_services`, `build_money`,
   `build_ties`, `build_economy` (needs SciPy, takes about a minute, and founds the companies). Forces, laws and incomes all change what
   `build_economy.py` writes. In a merge, take either side of a generated file and run the tools again.
+- **Give a country a law by the name and description the player reads, not by its key.** Several keys kept an old name:
+  `law_equal_inheritance` is Forced Heirship, `law_professional_navy` is Capital Fleet (`docs/nations_method.md` there has the traps).
 - **A trigger added to the main mod's `te_start_date_triggers.txt` goes into this mod's copy too**, which replaces that file. So does
   anything added to `extra_history.txt`, `te_demog_start_ring.txt` or `zz_te_party_join_weights.txt`.
 - **Changed English text ships in English in the other languages until it is translated again**:
