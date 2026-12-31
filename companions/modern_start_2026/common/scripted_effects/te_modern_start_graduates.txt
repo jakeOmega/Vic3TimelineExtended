@@ -1,0 +1,79 @@
+﻿# No scope, a day after the opening's census: a country whose states have figures shares out its Letters and Science by its graduates.
+# docs/graduates_method.md
+te_modern_start_graduates = {
+	te_modern_start_graduates_table = yes
+	every_country = {
+		limit = {
+			any_scope_state = { has_variable = te_modern_start_graduates }
+		}
+		te_modern_start_share_out_skills = yes
+	}
+}
+
+# Country scope. Each state's skill becomes the country's own mean x the state's graduates over the country's, so the country has as much as
+# the main mod gave it. The census then runs again, for what follows from the skills: who is trained, for how many jobs, and the vote
+te_modern_start_share_out_skills = {
+	set_local_variable = { name = te_modern_start_degrees value = 0 }
+	set_local_variable = { name = te_modern_start_letters value = 0 }
+	set_local_variable = { name = te_modern_start_science value = 0 }
+	every_scope_state = {
+		limit = { te_modern_start_has_graduates_and_skills = yes }
+		change_local_variable = { name = te_modern_start_degrees add = { value = var:te_modern_start_graduates multiply = var:te_dg_sk_w } }
+		change_local_variable = { name = te_modern_start_letters add = { value = var:te_dg_sk_letters multiply = var:te_dg_sk_w } }
+		change_local_variable = { name = te_modern_start_science add = { value = var:te_dg_sk_science multiply = var:te_dg_sk_w } }
+	}
+	if = {
+		limit = { local_var:te_modern_start_degrees > 0 }
+		every_scope_state = {
+			limit = { te_modern_start_has_graduates_and_skills = yes }
+			set_variable = {
+				name = te_dg_sk_letters
+				value = { value = local_var:te_modern_start_letters divide = local_var:te_modern_start_degrees multiply = var:te_modern_start_graduates }
+			}
+			set_variable = {
+				name = te_dg_sk_science
+				value = { value = local_var:te_modern_start_science divide = local_var:te_modern_start_degrees multiply = var:te_modern_start_graduates }
+			}
+			# With its year gone the census counts again. It finds a skill, so it takes this one for last year's
+			remove_variable = te_dg_sk_year
+			remove_variable = te_dg_sk_month
+		}
+		trigger_event = { id = te_demog_events.1 }
+	}
+	every_scope_state = {
+		limit = { has_variable = te_modern_start_graduates }
+		remove_variable = te_modern_start_graduates
+	}
+}
+
+# No scope. February 1, 2026. Without the rule West Virginia's Letters were 0.8 of Massachusetts's (test game 33); by their graduates they are
+# half. No census, no skills: then there is nothing to check
+te_modern_start_graduates_check = {
+	if = {
+		limit = {
+			s:STATE_WEST_VIRGINIA.region_state:USA ?= { has_variable = te_dg_sk_letters }
+			s:STATE_MASSACHUSETTS.region_state:USA ?= { has_variable = te_dg_sk_letters }
+		}
+		if = {
+			limit = {
+				s:STATE_WEST_VIRGINIA.region_state:USA ?= {
+					var:te_dg_sk_letters < {
+						value = s:STATE_MASSACHUSETTS.region_state:USA.var:te_dg_sk_letters
+						multiply = 0.65
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_graduates"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_graduates (West Virginia's Letters should be under 0.65 of Massachusetts's: the census wrote over what te_modern_start_graduates set)"
+		}
+		s:STATE_WEST_VIRGINIA.region_state:USA ?= { te_modern_start_log_skills = { PLACE = WEST_VIRGINIA } }
+		s:STATE_MASSACHUSETTS.region_state:USA ?= { te_modern_start_log_skills = { PLACE = MASSACHUSETTS } }
+		c:USA ?= { te_modern_start_log_skills = { PLACE = USA } }
+	}
+}
+
+te_modern_start_log_skills = {
+	debug_log = "TE_MODERN_START skills $PLACE$ letters=[THIS.Var('te_dg_sk_letters').GetValue|2] of=[THIS.Var('te_dg_skt_letters').GetValue|2] science=[THIS.Var('te_dg_sk_science').GetValue|2] of=[THIS.Var('te_dg_skt_science').GetValue|2]"
+}
