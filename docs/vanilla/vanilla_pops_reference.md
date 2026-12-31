@@ -272,6 +272,8 @@ The signed contributions to the score (mechanism shape, magnitudes drift — ver
 
 The shape: shocks like state-SoL drops or post-war unemployment drop satisfaction, which then propagates into both the in-state churn (workers shop for new jobs) and the migration economics in `vanilla_economy_reference.md` § 8.
 
+What this does to real buildings, with the mod's own values, measured in test games: [`../guides/hiring_and_empty_buildings.md`](../guides/hiring_and_empty_buildings.md).
+
 ## 12. Hiring proportionality
 
 Buildings hire across professions roughly in proportion to their PM-required mix. The rule: no two professions in a building may differ in fill ratio by more than a small gap (`EMPLOYMENT_PROPORTIONALITY_LIMIT` in the defines), so a building can't fill one profession far ahead of the others. Conversely, losing one profession's pool forces firings across the others to maintain ratio.
