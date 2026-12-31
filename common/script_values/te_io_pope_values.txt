@@ -65,6 +65,9 @@ te_io_ca_weight = {
 				OR = {
 					this = cu:north_italian
 					this = cu:south_italian
+					this = cu:cm_italian
+					this = cu:cm_latin
+					this = cu:cm_european
 				}
 			}
 		}
