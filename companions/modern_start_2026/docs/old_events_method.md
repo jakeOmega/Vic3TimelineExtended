@@ -59,7 +59,7 @@ Closed for 2026 only, or found at the same time as in 1946:
 - Winds of Change (182 countries)
 - Settlers from a troubled Europe (Argentina, Brazil, Colombia, Mexico)
 - Gran Colombia and the United Provinces of La Plata as living memories. Both countries can still be formed
-- The Sagrada Família, begun from its first stone. It can come back with the landmarks of 2026, which this start doesn't place yet
+- The Sagrada Família, begun from its first stone. It stands from the first day instead ([landmarks_method.md](landmarks_method.md))
 - The Status of the Vernacular (France, Spain), One Peninsula (Cape Verde), the Manila earthquake of 1863
 - Events: The Age of Caudillos (15 countries), The Great Train Robbery, Casey Jones, the Molasses Flood, The Devil's Railroad, the Congo's
   rubber terror, The Most Dangerous Game, The Beardless Hero, The Measure of a Skull, A Hysterical Claim, The Concert Interrupted, the brothel
@@ -87,8 +87,7 @@ about our time and stay. Vanilla's others need a country, a law or a story that 
 - **Demand Return of the Koh-i-Noor** (India), opened here on purpose.
 - **Pandemic Response**, and the bans on liquor and opium, which need a pandemic or a ban first.
 
-**The Suez, Panama and Kiel canals are not placed.** The flags say that they are done, but this start has no canal building, and a strait
-opens only with one. The 1946 start places all three in `te_late_start_landmarks.txt`. It changes routes and trade, so it needs a test game.
+The canal surveys stay closed because the canals stand: see `map_method.md`.
 
 ## Left open
 

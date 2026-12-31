@@ -1,0 +1,20 @@
+kind,held,tag,how,job,sources,note
+fair,2010-05,CHI,1,,wp_expos,Shanghai
+fair,2015-05,ITA,1,,wp_expos,Milan
+fair,2021-10,ABU,1,,wp_expos,"Dubai: Expo 2020, put off a year"
+fair,2025-04,JAP,1,,wp_expos,Osaka
+fair,2030-10,ARA,,,wp_expo_2030,"Riyadh, chosen in November 2023"
+games,2008-08,CHI,1,,wp_summer_olympics,Beijing
+games,2012-07,GBR,1,,wp_summer_olympics,London
+games,2016-08,BRZ,1,,wp_summer_olympics,Rio de Janeiro
+games,2021-07,JAP,1,,wp_summer_olympics,"Tokyo: the Games of 2020, put off a year"
+games,2024-07,FRA,1,,wp_summer_olympics,Paris
+games,2028-07,USA,,,wp_olympics_2028,"Los Angeles, chosen in 2017"
+cup,2006-06,GER,1,,wp_world_cup,
+cup,2010-06,SAF,1,,wp_world_cup,
+cup,2014-06,BRZ,1,,wp_world_cup,
+cup,2018-06,RUS,1,,wp_world_cup,
+cup,2022-11,QTR,1,,wp_world_cup,
+cup,2026-06,USA,,,wp_world_cup_2026,"Shared with Canada and Mexico. The mod knows one host, and 78 of the 104 matches are in the United States"
+arts,2025-12,HUN,11,novelist,wp_literature_2025,"László Krasznahorkai, who is not among the luminaries: the record says a novelist of Hungary"
+peace,2019-12,ETH,21,ruler,nobel_prize,"Abiy Ahmed, for the peace with Eritrea"

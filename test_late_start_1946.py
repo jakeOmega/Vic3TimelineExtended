@@ -1158,6 +1158,28 @@ class CultureTest(unittest.TestCase):
         self.assertEqual(1946 * 12 + 12, self.culture.START + prize)
 
 
+class AlreadyInTheWorldTest(unittest.TestCase):
+    """What the main mod would found, or see for the first time, though the world of 1946 had it already."""
+
+    def test_hiroshima_was_the_first_nuclear_strike(self):
+        """The main mod's strikes announce a first in history while the mark is missing, and its entry says that none ever fell."""
+        history = (MOD / "common/history/extra_history.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("\tset_global_variable = { name = world_first_nuclear_weapon_used value = yes }\n", history)
+        self.assertIn("\tset_global_variable = { name = nd_taboo_last_use_year value = 1945 }\n", history)
+        strikes = (REPO / "common/scripted_effects/extra_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("NOT = { has_global_variable = world_first_nuclear_weapon_used }", strikes)
+        entry = (REPO / "common/customizable_localization/nuclear_program_custom_loc.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("has_global_variable = nd_taboo_last_use_year", entry)
+
+    def test_the_world_court_comes_with_the_united_nations(self):
+        """Whoever founds it: the Court is set where the founding members join, not where America founds."""
+        pulse = (MOD / "common/on_actions/zz_te_late_start_on_actions.txt").read_text(encoding="utf-8-sig")
+        joining = pulse[pulse.index("\nte_late_start_united_nations = {"):].split("limit = {\n\t\t\t\tgame_date < 1947.1.1\n\t\t\t\thas_global_variable = un_founded\n")[1]
+        self.assertLess(joining.index("set_global_variable = un_agency_icj\n"), joining.index("te_late_start_join_un = {"))
+        court = (REPO / "common/scripted_effects/un_justice_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("set_global_variable = un_agency_icj\n", court)
+
+
 class SettlementsTest(unittest.TestCase):
     """The events for the settlements left open in 1946 are sent, have their text and call effects that exist."""
 
@@ -1346,6 +1368,18 @@ class SystemsTest(unittest.TestCase):
         cls.rows = {r["tag"]: r for p in (MOD / "data" / "nations").glob("*.csv") for r in load_tool().read_table(p)}
         cls.known = {tag: nations.nation_techs(row) for tag, row in cls.rows.items()}
         cls.laws = {tag: nations.nation_laws(row) for tag, row in cls.rows.items()}
+
+    def test_laws_go_by_the_name_a_player_reads(self):
+        """Forced Heirship is law_equal_inheritance and Capital Fleet law_professional_navy (docs/nations_method.md)."""
+        def holders(law):
+            return {tag for tag, laws in self.laws.items() if f"law_{law}" in laws.values()}
+        self.assertEqual({"USA", "GBR", "FRA", "ARG", "BRZ", "CHL"}, holders("professional_navy"))
+        self.assertEqual({"RUS"}, holders("jeune_ecole"))
+        self.assertEqual({"JAP", "TNG"}, holders("primogeniture"))
+        self.assertLessEqual({"USA", "GBR", "CAN", "MEX", "SIA", "LIB"}, holders("free_testation"))
+        self.assertLessEqual({"FRA", "RUS", "EGY", "PER", "BRZ"}, holders("equal_inheritance"))
+        inland = {"AFG", "AUS", "BHU", "BOL", "CZH", "ETH", "HUN", "LAO", "LUX", "MGL", "NEP", "PRG", "RHS", "SWI", "TIB"}
+        self.assertLessEqual(inland, holders("merchant_navy"))
 
     def test_three_countries_have_their_standing(self):
         """The Soviet Union opens above Britain, and Italy below a major power (docs/systems_method.md, "Standing")."""

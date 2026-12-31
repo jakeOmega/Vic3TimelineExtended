@@ -230,8 +230,8 @@ Several of the main mod's systems open with a history behind them.
 
 | System | At the start |
 |---|---|
-| United Nations | Founded in the first months, with its real founding members and five permanent seats |
-| Nuclear Weapons | The United States has two warheads. The Soviet Union funds its program at a pace that brings a bomb about the end of 1949, and Britain about 1953 |
+| United Nations | Founded in the first months, with its real founding members, five permanent seats and the International Court of Justice |
+| Nuclear Weapons | The United States has two warheads, and nuclear weapons were last used in war in 1945. The Soviet Union funds its program at a pace that brings a bomb about the end of 1949, and Britain about 1953 |
 | Colonial Empire | Colonial Stability is 50 for the United States, 45 for Britain, 40 for France and 30 for the Netherlands |
 | Covert warfare | Agent networks are in place. The strongest are Soviet ones in Britain and Chinese Communist ones in China |
 | Space race | The United States, the Soviet Union and Britain have a head start on guided rockets |

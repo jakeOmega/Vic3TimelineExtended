@@ -115,6 +115,21 @@ class ModernStartSystemsTest(unittest.TestCase):
         treaties = read(MOD / "common/history/treaties/te_modern_start_treaties_transit.txt")
         self.assertEqual(sum(map(len, rows.values())), treaties.count("article = transit_rights"))
 
+    def test_the_three_canals_are_open(self):
+        """An artificial strait opens only with its building, and only its owner may hold the land on both sides."""
+        canals = read(MOD / "common/history/buildings/te_modern_start_canals.txt")
+        states = "".join(read(path) for path in (MOD / "common/history/states").glob("*.txt"))
+        # The two shores of canal_suez, canal_panama and canal_kiel in vanilla's common/strait_definitions
+        for key, state, tag, shores in (("suez", "SINAI", "EGY", ("xC01060", "x8ED45E")), ("panama", "PANAMA", "PNM", ("xD0EF40", "x910E14")),
+                                        ("kiel", "SCHLESWIG_HOLSTEIN", "GER", ("x804160", "xBFCC21"))):
+            with self.subTest(key):
+                self.assertRegex(canals, rf's:STATE_{state} = \{{\s*region_state:{tag} = \{{\s*create_building = \{{\s*'
+                                         rf'building = "building_{key}_canal"\s*add_ownership = \{{ country = \{{ country = "c:{tag}" levels = 1')
+                here = re.search(rf"^\ts:STATE_{state} = \{{\n(.*?)^\t\}}", states, re.M | re.S)[1]
+                land = re.search(rf"country = c:{tag}\s*owned_provinces = \{{([^}}]*)\}}", here)[1].split()
+                self.assertLessEqual(set(shores), set(land))
+        self.assertIn("te_modern_start_selfcheck_canals = yes", block(self.effects, "te_modern_start_systems_opening"))
+
 
 if __name__ == "__main__":
     unittest.main()

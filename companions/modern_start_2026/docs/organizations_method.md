@@ -40,9 +40,16 @@ Jake agreed to these on December 27, 2026, from the
   admits, and other decisions need two thirds where there is no consensus (Articles 29 and 7) [8]. A change that makes an organization
   weaker still takes a majority, by the main mod's rule. No member wants its seat less for it: All Agree on big decisions adds 5.
 - **NATO's area** is Europe, North America and Turkey, as in Article 6 [5]: `territory` in the table, in the main mod's codes for parts
-  of the world (`te_io_rg`: 1 Europe, 21 the United States and Canada, 41 the Middle East). Turkey's capital and most of its land lie in
-  part 41, and no other member has land there. Hawaii, Puerto Rico, French Guiana and the Falklands are outside. **Nothing reads the area
-  yet.** It waits for the main mod's rule for attacks on home soil, asked for on December 31, and until then NATO answers any attack.
+  of the world (`te_io_rg`, read because of `te_io_hr`: 1 Europe, 21 the United States and Canada, 41 the Middle East). Turkey's capital and most of its land lie in
+  part 41, and no other member has land there. Hawaii, Puerto Rico, French Guiana and the Falklands are outside.
+  NATO's calls are for an attack on home soil there (`called_for`), in the main mod's rule of December 31. If all of a member's land is home soil, the call comes as the play opens. That
+  is so for 28 of the 32. **Britain, France, the United States and the Netherlands have other land**, so theirs comes a day later if the attacker
+  demands the country itself, a day into a war for a home state, or once half of one is occupied. NATO's strength is 225%, not 250%. The odds of an answer don't read strength, so they
+  stay as below.
+- **Greenland, the Faroes and Bermuda count too**, as Article 6 has it, though they are unincorporated here: with `te_io_hr` every state in the
+  regions is home soil. They are the only unincorporated land a member has there on January 1, 2026, so no colony makes a wrong call. One that
+  a member takes there later would count.
+- **The CSTO keeps Any Attack.** Its members have next to no land outside their own part of the world, so home soil would change little and cost 25% strength.
 - **NATO stays for a named list**, not for a region (`te_io_b` 6). A region would leave Turkey out, or with part 41 make NATO as
   open to Iran and Saudi Arabia as to Ukraine.
 - **NATO's allies answer a call with near-certain odds, 95% at best.** Charter level 3 costs each member 50 authority and alone gives
@@ -69,13 +76,12 @@ By the relations the start gives (2026-12-31, worked out from the script and not
 
 - **It has to want in.** The AI asks, and a member may propose it, only from 30 points. Hungary, at -40 with Ukraine, takes 70 off,
   since a country thinks twice about defending one it dislikes. Its relations with Hungary and Slovakia, the two below 0, have to recover first.
-- **Then every member has to agree.** A member is 98% sure from relations of 23, 70% at 0 and 22% at -40. Thirteen of the 32 are below 23
-  with Ukraine: the United States at 20, ten at 0, Slovakia at -20 and Hungary at -40. All 32 voting for it by themselves is about 0.2% at the start.
+- **Then every member has to agree.** Slovakia, at -20, votes for it 46% of the time and Hungary, at -40, 22%: together about 10% at the start.
 - **A player can bring them round.** Ask for a Vote has a member vote for it at once, for an obligation each. A player of Ukraine
   signs Support for Entry with the doubtful, or improves relations.
-- **At best about half the votes pass**, because no AI vote is surer than 98% and all 32 have to come in: 0.98 to the 31st is 53%.
-  A lost vote can be tried again after three months.
-- **Its war doesn't come along.** Under Any Attack a member that joins during a war isn't defended in it.
+- **A member that leans for it is certain**: where all must agree, the main mod has an AI member with an opinion of 10 or more vote for it surely.
+  That is relations of 0 or better, so only Slovakia and Hungary can stop it at the start. A lost vote can be tried again after three months.
+- **Its war doesn't come along.** Only organizations a country sat in when the attack opened can call their members.
 
 ## What the first game showed
 
@@ -108,9 +114,11 @@ All of these are lines in `debug.log`.
 | February 1, April 1, January 1, 2027 | `TE_MODERN_START seats_unpaid` | Few lines, and no more each time | Many `authority` lines for NATO's members, each short by less than 50: lower it to level 2 (25 authority; the odds stay at 95% for most) |
 | January 1, 2027 | `TE_SELF_CHECK modern_start_nato_hold` and the other three | OK | A member left although it should be held, unless it is gone, a subject, or (NATO and the CSTO) attacked a fellow member |
 | A week into any war against a member | `TE_SELF_CHECK modern_start_organization_fights` | OK, one line for each member that fights for another, the United States (`member=USA`) among them | BROKEN: it stood with the victim in the play and isn't in the war. The main mod's `te_io_answer` then needs `join_war` as the war starts |
+| Eight days into a war against Britain, France, the United States or the Netherlands, if NATO was called only once it had begun | `TE_SELF_CHECK modern_start_organization_late` | OK | BROKEN: nobody came in. `join_war` in the main mod's `te_io_answer` has never been seen to work for the AI |
 | A day after a call | `TE_SELF_CHECK te_io_backers` | OK | The main mod's own check, `docs/testing/organizations-playtest.md` |
 
-No attack on a member may come by itself within a year. To force one, open a play by Russia against Estonia as
+No attack on a member may come by itself within a year. All of Estonia's land is home soil, so Russia against Estonia still calls NATO as the play
+opens, whatever is demanded. For the late call, have Russia demand a home state of Britain. To force one, open a play by Russia against Estonia as
 `docs/testing/probes/organizations_2026_12_28/org_attack.txt` does against Belgium, then let the game run until it is a war or
 Russia has backed down. All but one or two should answer, the United States among them.
 
