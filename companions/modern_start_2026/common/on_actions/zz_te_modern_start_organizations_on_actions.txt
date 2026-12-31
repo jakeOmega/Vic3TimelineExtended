@@ -73,6 +73,13 @@ te_modern_start_organizations_war = {
 				}
 				trigger_event = { id = te_modern_start_organizations.1 days = 7 }
 			}
+			# Nobody was called over the play: a call over home soil may come once the war has begun
+			scope:te_modern_start_victim = {
+				if = {
+					limit = { NOT = { has_variable_list = te_io_pc } }
+					trigger_event = { id = te_modern_start_organizations.2 days = 8 }
+				}
+			}
 		}
 	}
 }

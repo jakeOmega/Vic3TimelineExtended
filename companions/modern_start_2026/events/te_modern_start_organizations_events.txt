@@ -23,3 +23,35 @@ te_modern_start_organizations.1 = {
 		}
 	}
 }
+
+# To the country attacked: its fellow members were called only after the war began. Did any come in? Hidden
+te_modern_start_organizations.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_variable_list = te_io_pc
+				exists = scope:te_modern_start_attacker
+				has_war_with = scope:te_modern_start_attacker
+			}
+			save_scope_as = te_modern_start_victim
+			if = {
+				# An ally by treaty may have come in without the call
+				limit = {
+					any_country = {
+						NOT = { this = scope:te_modern_start_victim }
+						te_io_defends_with = { TARGET = scope:te_modern_start_victim }
+						NOT = { has_treaty_defensive_pact_with = { TARGET = scope:te_modern_start_victim } }
+						has_war_with = scope:te_modern_start_attacker
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK modern_start_organization_late victim=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_organization_late victim=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] (its organization called the members after the war began and none is at war with the attacker: join_war in the main mod's te_io_answer does not bring them in)"
+			}
+		}
+	}
+}

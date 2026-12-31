@@ -105,6 +105,16 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         # A start's te_io_d would raise the price of staying out again (te_io_charter_end)
         self.assertNotIn("name = te_io_d ", self.table)
 
+    def test_only_nato_waits_for_an_attack_on_home_soil(self):
+        """Rule 4, choice 3, and te_io_hr, which has a named list keep to its regions. The main mod must read both."""
+        for name in self.rows:
+            text = self.organization(name)
+            self.assertIn(f"name = te_io_u_4 value = {3 if name == 'nato' else 1} }}", text, name)
+            self.assertEqual(name == "nato", "name = te_io_hr value = 1" in text, name)
+        triggers = read(REPO / "common/scripted_triggers/te_io_triggers.txt")
+        self.assertIn("te_io_soil_struck = yes", block(triggers, "te_io_covers"))
+        self.assertIn("has_variable = te_io_hr", block(triggers, "te_io_state_home"))
+
     def test_natos_territory_holds_every_members_capital(self):
         """Its area is marked in the main mod's codes for parts of the world: Europe is 1, and its parts 11 to 16."""
         text = self.organization("nato")
