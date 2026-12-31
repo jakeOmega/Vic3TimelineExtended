@@ -1467,21 +1467,22 @@ carbon_tax_modifier = {
 	country_environmental_movement_radicalism_add = -0.10	# read by movement_environmental (GW-3)
 }
 
+# No flat cut to industrial emissions since 2026-12-31 (it had -15%): they fall as
+# the plants it pays for replace coal and oil.
 renewable_investment_modifier = {
 	country_household_greenhouse_gas_emissions_mult = -0.25 # Household heating transition
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
 	building_renewable_energy_plant_throughput_add = 0.20                     # direct boost to clean energy output
 	building_power_plant_throughput_add = -0.10                               # transition away from conventional power
 	building_group_bg_clean_power_construction_efficiency_add = 0.25          # hydro, nuclear, fusion and renewable plants only (bg_clean_power); the coal and oil plant is not sped up
-	country_greenhouse_gas_emissions_mult = -0.15                             # 15% direct emissions reduction
 	country_environmental_movement_radicalism_add = -0.10	# read by movement_environmental (GW-3)
 }
 
 # Renewable Investment's running cost, in place of the forced plant subsidies it
 # used to carry (country_building_renewable_energy_plant_require_subsidies_bool,
 # retired 2026-10-20). A scaling modifier on je_global_warming at
-# gw_renewable_investment_cost_value (0.5% of GDP a year, per week) while the
-# policy is in force. Budget Breakdown: Climate Policy.
+# gw_renewable_investment_cost_value (a tenth of the plants' electricity sales and
+# the home heating grants) while the policy is in force. Budget Breakdown: Climate Policy.
 renewable_investment_cost_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1

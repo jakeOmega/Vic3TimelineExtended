@@ -4743,6 +4743,15 @@ goods_input_services_mult = {
 	}
 }
 
+# The electricity a state's Renewable Energy Plants make in a week, mirrored from
+# their methods' output lines (gw_renewable_power_sales_now counts the subsidy on it)
+state_te_renewable_power_add = {
+	color = good
+	percent = no
+	decimals = 0
+	script_only = yes
+}
+
 # The plutonium a Plutonium Works makes in a year, in first-generation warheads (nd_pu_capacity)
 state_te_plutonium_add = {
 	color = good

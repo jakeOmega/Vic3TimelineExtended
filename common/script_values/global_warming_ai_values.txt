@@ -53,7 +53,7 @@
 #                       at a 1 C gap (Unified Local Climate, 2026-12-09, D8).
 #   reforestation       agriculture throughput and drought/flood cover pay most
 #                       in farming economies, which run poorer.
-#   renewable_investment  a standing cost of 0.5% of GDP a year, -10% conventional
+#   renewable_investment  a tenth of the plants' sales and a heating grant, -10% conventional
 #                       power plant throughput: costs money, cuts coal burn.
 #   public_transit      -5% oil input, -25% automobile infrastructure use;
 #                       infrastructure, which laissez-faire minds least.
@@ -420,7 +420,7 @@ gw_ai_policy_debt_keep = 0.5
 # and two of them come back. Once the movement goes (the ministry fully
 # funded), each policy falls back to its own will and band, all at once as
 # before. Renewable Investment's hold also needs a treasury that can keep its
-# 0.5% of GDP (gw_ai_can_keep_renewable_investment, half the debt ceiling,
+# bill (gw_ai_can_keep_renewable_investment, half the debt ceiling,
 # against a quarter to take it on): a country that can't falls back to its own
 # will and band, like a calm one.
 #

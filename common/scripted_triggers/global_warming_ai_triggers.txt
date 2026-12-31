@@ -5,19 +5,19 @@
 # Each is the policy's own adoption test (gw_possible_*, shared with the widget
 # and the movement's "could adopt" lines) plus the authority its adopt button
 # asks (global_warming_buttons.txt; test_gw_ai_movement_pressure.py holds the
-# two equal). Renewable Investment costs 0.5% of GDP a year instead, so as an
+# two equal). Renewable Investment costs money instead, so as an
 # answer it also needs a treasury that can take it on
 # (gw_ai_can_take_on_renewable_investment, below).
 #
 # Scope: country.
 
-# A treasury that can take on and keep Renewable Investment's 0.5% of GDP a
-# year, the demographic measures' pair for a money upkeep
+# A treasury that can take on and keep Renewable Investment's subsidy and
+# grants, the demographic measures' pair for a money upkeep
 # (te_demog_ms_ai_money_start / _keep): to take it on as the movement's answer,
 # not in default and debt under a quarter of the ceiling; for the movement to
 # hold it against repeal, not in default and debt under half. One threshold for
 # both would adopt and repeal it yearly in a country whose debt sits near the
-# line (repealing it saves the 0.5%, the debt dips, the movement answers
+# line (repealing it saves the bill, the debt dips, the movement answers
 # again). A hold the treasury can't carry was a gap the owner closed
 # (2026-11-15, PR #1841).
 #
