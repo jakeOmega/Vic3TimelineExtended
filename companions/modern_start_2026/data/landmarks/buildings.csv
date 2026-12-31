@@ -1,0 +1,75 @@
+building,state,tag,dlc,note
+eiffel_tower,ILE_DE_FRANCE,FRA,,Finished in 1889
+angkor_wat,CAMBODIA,CAM,,
+big_ben,HOME_COUNTIES,GBR,,Finished in 1859
+observatorygreenwich,HOME_COUNTIES,GBR,,
+wonder_channel_tunnel,HOME_COUNTIES,GBR,,Opened in 1994; the main mod keeps it at the English end
+forbidden_city,BEIJING,CHI,,
+hagia_sophia,EASTERN_THRACE,TUR,,A mosque again since 2020
+mosque_of_djenne,EASTERN_MALI,MAL,,Rebuilt in 1907
+saint_basils_cathedral,MOSCOW,RUS,,
+grand_kremlin_palace,MOSCOW,RUS,ip5_content,
+cathedral_of_christ_the_savior,MOSCOW,RUS,ip5_content,Blown up in 1931 and rebuilt by 2000
+wonder_moscow_state_university,MOSCOW,RUS,,Finished in 1953
+winter_palace,INGRIA,RUS,ip5_content,
+saint_isaacs_cathedral,INGRIA,RUS,ip5_content,
+kizhi_pogost,EAST_KARELIA,RUS,ip5_content,
+statue_of_liberty,NEW_YORK,USA,,Unveiled in 1886
+central_park,NEW_YORK,USA,,
+wonder_empire_state_building,NEW_YORK,USA,,Finished in 1931
+wonder_world_trade_center,NEW_YORK,USA,,"Destroyed on September 11, 2001; stands for One World Trade Center, opened in 2014, and named so here"
+white_house,DISTRICT_OF_COLUMBIA,USA,,
+capitol_hill,DISTRICT_OF_COLUMBIA,USA,,
+wonder_golden_gate_bridge,CALIFORNIA,USA,,Finished in 1937
+wonder_hoover_dam,NEVADA,USA,,Finished in 1936
+wonder_pentagon,VIRGINIA,USA,,Finished in 1943
+wonder_kennedy_space_center,FLORIDA,USA,,Founded in 1962
+wonder_ligo,WASHINGTON,USA,,"Detectors at Hanford, Washington and Livingston, Louisiana since 2002; the building can stand in one state only"
+wonder_international_space_station,TEXAS,USA,,Crewed since 2000; mission control is in Houston. One in the world and Russia shares it
+wonder_cn_tower,ONTARIO,CAN,,Finished in 1976
+taj_mahal,RAJPUTANA,BHT,,The state vanilla gives it
+victoria_terminus,BOMBAY,BHT,,Finished in 1888; Chhatrapati Shivaji Terminus since 1996
+wonder_lotus_temple,DELHI,BHT,,Finished in 1986
+wonder_statue_of_unity,GUJARAT,BHT,,Finished in 2018
+martandsuntemple,KASHMIR,BHT,,In the part India holds
+vatican_city,LAZIO,ITA,,The Vatican is no country of its own on our map
+cristo_redentor,RIO_DE_JANEIRO,BRZ,,Finished in 1931
+wonder_itaipu_dam,PARANA,BRZ,,Running since 1984; Paraguay owns half
+gran_teatro_de_la_habana,WESTERN_CUBA,CUB,ip4_content,Finished in 1915
+estacion_de_madrid_atocha,NEW_CASTILE,SPA,ip4_content,Finished in 1892
+sagrada_familia_cathedral_2,CATALONIA,SPA,ip4_content,"Its last tower was blessed on June 10, 2026: te_modern_start_finish_sagrada_familia puts the finished building there"
+pena_palace,ESTREMADURA,POR,ip4_content,Finished in 1854
+manila_cathedral_monument,LUZON,PHI,ip4_content,"Destroyed in 1945, rebuilt by 1958"
+wonder_peace_palace,HOLLAND,NET,,Finished in 1913
+wonder_palais_des_nations,WEST_SWITZERLAND,SWI,,Finished in 1938
+wonder_large_hadron_collider,WEST_SWITZERLAND,SWI,,Running since 2008 at CERN near Geneva; most of the ring is under France
+wonder_continental_union_hq,FLANDERS,BEL,,"The European Union's, in Brussels"
+wonder_continental_union_hq,OROMIA,ETH,,"The African Union's, in Addis Ababa, opened in 2012"
+wonder_svalbard_seed_vault,NORTHERN_NORWAY,NOR,,Opened in 2008
+wonder_berlin_tv_tower,BRANDENBURG,GER,,Finished in 1969
+giza_necropolis,LOWER_EGYPT,EGY,,
+wonder_aswan_high_dam,UPPER_EGYPT,EGY,,Finished in 1970
+petra,TRANSJORDAN,EOT,,
+wonder_abraj_al_bait,HEDJAZ,ARA,,Finished in 2012
+wonder_burj_khalifa,ABU_DHABI,ABU,,Opened in 2010; Dubai is part of this state
+khaju_bridge,ISFAHAN,PER,,
+argebam,LARISTAN,PER,,"Ruined by the earthquake of 2003 and largely restored; the state vanilla gives it"
+wonder_azadi_tower,MAZANDARAN,PER,,Finished in 1971; the state the main mod gives it
+wonder_kenyatta_icc,KENYA,KEN,,Finished in 1973
+wonder_basilica_of_our_lady_of_peace,IVORY_COAST,CIV,,Finished in 1989
+eye_of_sahara,MAURITANIA,MRT,,
+chichen_itza,YUCATAN,MEX,,
+machu_picchu,ICA,PEU,,
+easter_island_heads,TAHITI,CHL,,Easter Island is Chile's part of the state
+temple_of_poseidon,ATTICA,GRE,,
+wat_arun,BANGKOK,SIA,,
+wonder_petronas_towers,MALAYA,MLY,,Finished in 1998
+wonder_gardens_by_the_bay,MALAYA,SGP,,Opened in 2012
+wonder_golden_bridge,TONKIN,VNM,,Opened in 2018 near Da Nang; the main mod gives it this state
+wonder_three_gorges_dam,WESTERN_HUBEI,CHI,,Finished in 2006; all its generators running since 2012
+wonder_shanghai_tower,JIANGSU,CHI,,Finished in 2015
+wonder_fast_telescope,GUIZHOU,CHI,,Finished in 2016
+wonder_taipei_101,FORMOSA,TWN,,Finished in 2004
+wonder_lotte_world_tower,SEOUL,SKO,,Opened in 2017
+wonder_tokyo_tower,KANTO,JAP,,Finished in 1958
+wonder_sydney_opera_house,NEW_SOUTH_WALES,AST,,Opened in 1973
