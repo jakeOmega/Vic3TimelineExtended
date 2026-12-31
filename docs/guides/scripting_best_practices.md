@@ -4708,6 +4708,10 @@ disable side of a toggle needs no gate: lifting a tool wants no reason beyond th
 but do give it a weight for every phase the tool should *not* outlive (directed credit only came off in
 boom, frenzy and panic, so a tool bought in a slump ran the whole recovery hot: F11).
 
+## An `ai_chance` of 0 Does Not Bar an Event Option When No Option Weighs More — Put the Test in the Option's `trigger`
+
+An AI always answers an event, so `factor = 0` only keeps it off an option while another valid option weighs more than 0. In `nuclear_weapon_events.18` a rival's ultimatum had `factor = 0` below a taboo of 50, the accommodation `factor = 0` for a rival, and the lobbying option 5 - 10: in a 1946 test game (2026-12-31) the Soviet AI opened the crisis at a taboo of 22, and Britain's program was frozen for ten years. The log shows the event and the crisis in the same tick; the pick itself is read by elimination, since every other way to open a crisis logs its own line or needs a variable that country lacked. Where the AI must never take an option, write `OR = { is_ai = no <test> }` in the option's `trigger`, and give the option everyone can take a weight that stays at 1 or more whatever its modifiers do.
+
 ## N Buttons for One Decision Multiply the AI's Pull on It — Split One Weight Instead
 
 The AI makes one weighted roll over every `possible` button a journal entry offers, so the chance of a

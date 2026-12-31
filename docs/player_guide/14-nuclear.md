@@ -179,7 +179,7 @@ the nuclear taboo costs](#what-the-nuclear-taboo-costs)).
 A later program is noticed at 75 progress on its first device: the great
 powers, its rivals and its neighbors get "A Bomb Nearly Built". A nuclear power
 can answer with a public ultimatum, or with a public denunciation where no
-crisis can be opened.
+crisis can be opened. The AI does either only at a taboo of 50 or more.
 
 When another country already threatens the proliferator over the bomb, a
 nuclear power can [back that demand](#backing-another-countrys-demand) instead.
