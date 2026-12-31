@@ -5,6 +5,35 @@
 #   te_ecw_tito				1 outside the bloc, 2 gave way, 3 talks on
 # Country: te_ecw_front_governs (Italy), so that NATO doesn't invite it
 
+# Country scope: the big works of a Soviet zone are the state's, and a plan runs them. The main mod's law sweep then puts
+# state-owned banks and regulated utilities in place of what a planned economy rules out
+te_ecw_zone_gets_a_plan = {
+	if = {
+		limit = { te_ecw_zone_without_a_plan = yes }
+		te_enact_law_checked = { LAW = law_type:law_command_economy AS = te_enact_law }
+		hidden_effect = { set_variable = { name = te_ecw_plan_is_new value = yes days = 540 } }
+	}
+}
+
+# Any scope, once, a year and a half after TAG's plan (te_ecw_plan_is_new). No verdict on a zone that isn't Moscow's any more
+te_ecw_check_zone = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { overlord ?= { c:RUS ?= this } }
+			if = {
+				limit = {
+					has_radical_leftist_economy = yes
+					NOT = { liberty_desire >= 75 }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_soviet_zone_$TAG$ liberty_desire=[THIS.ScriptValue('un_ref_liberty_desire_band')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_soviet_zone_$TAG$ planned=[THIS.ScriptValue('te_ecw_has_a_plan')|0] liberty_desire=[THIS.ScriptValue('un_ref_liberty_desire_band')|0] (a planned economy should keep a Soviet zone below 75) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}
+
 # Scope: Czechoslovakia
 te_ecw_prague_turns = {
 	te_enact_law_checked = { LAW = law_type:law_single_party_state AS = te_enact_law }

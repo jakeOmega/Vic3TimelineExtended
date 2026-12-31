@@ -1067,6 +1067,7 @@ China's story is in [its own section](#china-the-truce-and-the-war), and Korea's
 | Communist China | May 1946 | Settling Accounts | Whether to divide the land now |
 | China | June 1946 | The Term Runs Out | War, another year, a line, or one government |
 | China and Communist China | During their war | What Can Still Be Held, or At the River | Whether to offer or accept a line |
+| North Korea | August 1946 | What the Japanese Left | Nothing: Moscow gives you Command Economy, unless you have left it |
 | South Korea | February 1949 | Whose Rice Fields | Land reform |
 | North Korea | April, 1950 to 1953 | South of the Parallel, then Four in the Morning | Whether to attack |
 | Japan | February 1946 | The Garden of the Foreign Minister | Take the American constitution, bargain, or refuse |
@@ -1211,7 +1212,8 @@ whether to demand it back. Germany can free Austria, keep it as a protectorate f
 infamy, or refuse for 30.
 
 West Germany and East Germany still appear in 1949, because an event makes them. One
-neutral Germany can still come from an event too.
+neutral Germany can still come from an event too. East Germany gets Command Economy as it
+appears, if it still belongs to a Soviet Union with a planned economy.
 
 ### Until the question is asked
 

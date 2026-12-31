@@ -431,10 +431,12 @@ DIPLOMACY = {
 		set_relations = { country = c:CZH value = 60 }
 		set_relations = { country = c:FIN value = -10 }
 		set_relations = { country = c:GRE value = -30 }
+		set_relations = { country = c:GSV value = 40 }
 		set_relations = { country = c:HUN value = 10 }
 		set_relations = { country = c:ITA value = 0 }
 		set_relations = { country = c:KUR value = 40 }
 		set_relations = { country = c:MGL value = 80 }
+		set_relations = { country = c:NKO value = 50 }
 		set_relations = { country = c:NOR value = 20 }
 		set_relations = { country = c:PCN value = 40 }
 		set_relations = { country = c:PER value = -30 }

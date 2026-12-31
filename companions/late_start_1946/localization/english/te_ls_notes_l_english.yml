@@ -276,3 +276,6 @@
  notification_te_ls_note_canadian_oil_name:0 "Oil from Over the Border"
  notification_te_ls_note_canadian_oil_desc:0 "Canada is becoming independent and leaves Britain's market. It will sell us the oil, grain and metals that it can't use itself."
  notification_te_ls_note_canadian_oil_tooltip:0 "#header $notification_te_ls_note_canadian_oil_name$#!\n$notification_te_ls_note_canadian_oil_desc$"
+ notification_te_ls_note_north_plan_name:0 "The Works of North Korea"
+ notification_te_ls_note_north_plan_desc:0 "The mines, mills, railroads and banks of North Korea belong to the state now, and a plan will set what they make."
+ notification_te_ls_note_north_plan_tooltip:0 "#header $notification_te_ls_note_north_plan_name$#!\n$notification_te_ls_note_north_plan_desc$"

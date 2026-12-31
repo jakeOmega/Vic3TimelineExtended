@@ -1108,3 +1108,32 @@ te_ecw.63 = {
 		te_ecw_korea_do_settle = yes
 	}
 }
+
+# North Korea, August 1946: the works the Japanese left. Told, not asked: the Soviet command decides in its zone
+te_ecw.95 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.95.t
+	desc = te_ecw.95.d
+	flavor = te_ecw.95.f
+
+	event_image = { texture = "gfx/event_pictures/gosplan_factory_hall.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): holds when queued; cancels if the north got free or a plan in the days between
+		c:NKO ?= this
+		te_ecw_zone_without_a_plan = yes
+	}
+
+	option = {
+		name = te_ecw.95.a
+		default_option = yes
+		te_ecw_zone_gets_a_plan = yes
+		te_ls_notice = { TAG = RUS NOTE = north_plan }
+		ai_chance = { base = 10 }
+	}
+}
