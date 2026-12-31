@@ -159,6 +159,8 @@ te_modern_start_month = {
 			te_modern_start_only_party = yes
 			te_modern_start_only_party_left = yes
 			te_modern_start_research_check = yes
+			te_modern_start_people_check = yes
+			te_modern_start_town_faith_check = yes
 			# By an event, whose root is the country: the main mod's effect compares its treaties' parties with root
 			c:AUS ?= { trigger_event = { id = te_modern_start_nations.13 } }
 			c:BEL ?= { trigger_event = { id = te_modern_start_nations.13 } }

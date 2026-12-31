@@ -45,6 +45,10 @@ New Zealand, Pakistan, Poland, South Africa and Turkey. An interest group keeps 
 American states lean as they voted in 2024: Vermont is Democratic and Wyoming Republican, though both are rural. The leaning acts on
 whom people support, so jobs, wages and leaders still move a state, and half of it is gone in about ten years.
 
+African Americans have equal rights under the American laws, but their communities open with an acceptance penalty of 20 points that
+fades over about twenty years. In places where a quarter of the people or more worship every week, such as Utah, Mississippi or Poland,
+town centers run on Decentralized Religious Structures and employ clergy; Vermont's or Germany's run on Secular Society and don't.
+
 ## What is different
 
 ### The map

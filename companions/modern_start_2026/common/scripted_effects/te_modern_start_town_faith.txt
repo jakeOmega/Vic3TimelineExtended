@@ -1,0 +1,47 @@
+﻿# Whose towns keep their clergy (docs/town_faith_method.md). te_modern_start_town_faith, in te_modern_start_town_faith_table.txt, names
+# the places from data/religious_practice.csv. No rule here names a faith
+
+# State scope. The town center runs on Decentralized Religious Structures and not on Secular Society, which history gives every state
+# of a country alike. te_modern_start_switch_on_here leaves a state with this variable off Secular Society: it would put it back
+# each time it runs. Before te_modern_start_power_on, therefore. A country whose laws or technology don't allow the method keeps its own
+te_modern_start_religious_town_here = {
+	if = {
+		limit = {
+			owner = {
+				has_technology_researched = decolonization
+				NOT = { has_law_or_variant = law_type:law_state_religion }
+			}
+			b:building_urban_center ?= { NOT = { has_active_production_method = pm_decentralized_religious_structures } }
+		}
+		set_variable = { name = te_modern_start_keep_off value = flag:pm_secular_society }
+		te_activate_production_method = { BUILDING = building_urban_center PM = pm_decentralized_religious_structures }
+	}
+}
+
+# No scope. February 1, 2026: Utah's towns should have their clergy and Vermont's none. The variables have done their work by then
+te_modern_start_town_faith_check = {
+	if = {
+		limit = {
+			s:STATE_UTAH.region_state:USA ?= {
+				b:building_urban_center ?= {
+					has_active_production_method = pm_decentralized_religious_structures
+					NOT = { has_active_production_method = pm_secular_society }
+				}
+			}
+			s:STATE_VERMONT.region_state:USA ?= {
+				b:building_urban_center ?= {
+					has_active_production_method = pm_secular_society
+					NOT = { has_active_production_method = pm_decentralized_religious_structures }
+				}
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_town_faith"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_town_faith (Utah's town center should run on Decentralized Religious Structures alone and Vermont's on Secular Society alone)"
+	}
+	every_state = {
+		limit = { has_variable = te_modern_start_keep_off }
+		remove_variable = te_modern_start_keep_off
+	}
+}

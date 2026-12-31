@@ -104,6 +104,7 @@ te_modern_start_nations.8 = {
 	hidden = yes
 
 	immediate = {
+		te_modern_start_town_faith = yes
 		te_modern_start_power_on = yes
 	}
 }

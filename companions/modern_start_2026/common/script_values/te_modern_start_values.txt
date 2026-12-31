@@ -159,3 +159,10 @@ te_modern_start_day_electric = {
 		}
 	}
 }
+
+# How far below the laws' acceptance a community opens where people still meet discrimination (te_modern_start_people_communities).
+# A judgment, not a measurement: under today's American laws it leaves Afro-Americans short of full acceptance for some ten to fifteen years
+te_modern_start_community_start = -20
+
+# State scope; reads scope:te_modern_start_community, a culture. How far its community here stands from that acceptance
+te_modern_start_community_delta = { value = "cultural_acceptance_delta(scope:te_modern_start_community)" }
