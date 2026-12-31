@@ -133,6 +133,8 @@ countries, since the Congo is too poor in the plan to run more mines.
   surplus. So here it cuts at a deficit of 15% or half the limit, and restores once the budget balances (`WAGE_CUT_...` and
   `WAGE_RESTORE_...` in `zz_te_modern_start_defines.txt`). Normal pay costs about 1.6% of America's spending and 3% of Germany's. Replayed on the
   games' monthly budgets, a rough check, fewer countries went back and forth than under vanilla's settings, and none more neared its debt limit.
+  Played in the thirty-fourth game, universities stayed 99 to 100% full in all 14 countries checked and debt was no worse. Unhappy staff leave by
+  moving to another state, and some do at normal pay too (`docs/guides/hiring_and_empty_buildings.md`), so a dip can still come.
 - **Electricity.** Buildings used 14% more than was made in February of the sixteenth test game, so plants make 15% more than the plan uses
   (`SPARE_POWER`). In the eighteenth they made enough in February and 6% too little by June. The smart systems of the newest plants cost a level
   1,100 a week and save some 500 in wages, so a sixth of the plants that had them went back to manual work, with four times the staff to
