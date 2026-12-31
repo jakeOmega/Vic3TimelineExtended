@@ -134,7 +134,8 @@ class ModifierTest(unittest.TestCase):
                 self.assertIn(f"set_variable = {{ name = te_io_v_{part} value = 0 }}", refresh)
                 self.assertIn(f"te_io_apply = {{ N = {part} }}", refresh)
                 self.assertIn(f"te_io_mod_{part}", LOC)
-        self.assertEqual(set(re.findall(r"^te_io_mod_(\w+) =", MODIFIERS, re.M)), set(self.PARTS) | {"grace", "gall", "pact", "gift"})
+        self.assertEqual(set(re.findall(r"^te_io_mod_(\w+) =", MODIFIERS, re.M)), set(self.PARTS) | {"grace", "gall", "pact", "gift", "lgc"}
+                         | {f"{part}{cause}" for part in ("lg", "xlg", "t") for cause in range(1, 5)})  # test_te_io_league.py
 
     def test_the_windows_figures_are_the_modifiers(self):
         def figure(part, field):
@@ -221,7 +222,7 @@ class WordsTest(unittest.TestCase):
         world's standards, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in PURPOSES for rg in PLACES} | {100 * k + 10 for k in PURPOSES}
-        want |= {306, 307, 308, 409, 501} | set(range(901, 908)) | {1000}
+        want |= {306, 307, 308, 409, 501, *range(601, 606), 610} | set(range(901, 908)) | {1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
 
@@ -242,6 +243,7 @@ class WordsTest(unittest.TestCase):
 
     def test_every_message_sent_is_defined_and_worded(self):
         sent = set(re.findall(r"MSG = (te_io_msg_\w+)", EFFECTS)) | {"te_io_msg_concordat"}  # te_io_church_effects.txt
+        sent |= {f"te_io_msg_{name}" for name in ("lapsed", "won_over", "cause_won")}  # te_io_league_effects.txt
         self.assertEqual(sent, set(re.findall(r"^(te_io_msg_\w+) =", MESSAGES, re.M)))
         for name in sent:
             for part in ("name", "desc", "tooltip"):
@@ -267,12 +269,12 @@ class ButtonsTest(unittest.TestCase):
     def test_every_action_the_window_sends_is_answered(self):
         body = block(block(SGUIS, "te_io_act_sgui"), "effect")
         self.assertEqual(self.ops("te_io_act_sgui"), {int(x) for x in re.findall(r"scope:op = (\d+)", body)} | {2})
-        self.assertEqual(self.ops("te_io_row_sgui"), {1, 2, 3, 4})
+        self.assertEqual(self.ops("te_io_row_sgui"), {1, 2, 3, 4, 5})
         self.assertEqual(self.ops("te_io_ask_sgui"), {1, 2})
         self.assertEqual(self.ops("te_io_rule_sgui"), {n * 10 + i for n, count in RULES.items() for i in range(1, count + 1)})
 
     def test_the_founding_pages_choices(self):
-        want = {1} | {10 + k for k in PURPOSES} | set(range(21, 26)) | set(range(31, 36)) | {100 + n for n in PARTS}
+        want = {1, 16, 61, 62, 63, 64} | {10 + k for k in PURPOSES} | set(range(21, 26)) | set(range(31, 36)) | {100 + n for n in PARTS}
         self.assertEqual(self.ops("te_io_pick_sgui"), want)
 
     def test_the_window_never_previews_an_effect(self):
@@ -530,7 +532,7 @@ class NamesTest(unittest.TestCase):
 
     def test_a_notice_is_told_every_part(self):
         told = set(re.findall(r"te_io_ev_copy = \{ N = (\w+) \}", block(EFFECTS, "te_io_ev_set")))
-        self.assertEqual(told, {"np", "nb", "nl", "ns", "nu", "mr", "mv", "ms"})
+        self.assertEqual(told, {"np", "nb", "nl", "ns", "nu", "mr", "mv", "ms", "lg", "lg_f"})
 
     def test_the_buttons_match_their_codes(self):
         """Every form, body, place and emblem the window offers, and an art file for each emblem."""
@@ -1162,7 +1164,8 @@ class StartDateOrganizationsTest(unittest.TestCase):
 
     def test_a_member_is_not_asked_to_join_nor_told_at_the_start(self):
         body = " ".join(block(EFFECTS, "te_io_activate").split())
-        self.assertIn("limit = { is_player = yes te_past_start_date = yes te_io_outsider = yes }", body)
+        self.assertIn("limit = { is_player = yes te_past_start_date = yes te_io_outsider = yes "
+                      "scope:te_io_o = { NOT = { has_variable = te_io_lg_old } } }", body)
 
     def test_a_revolutions_winner_takes_both_places(self):
         body = block(EFFECTS, "te_io_repair_after_civil_war")

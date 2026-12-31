@@ -656,12 +656,29 @@ te_io_why_standards = {
 		}
 	}
 }
+# What its government thinks of a league's law, and what Rome thinks of its government (te_io_lg_view, te_io_lg_rome).
+te_io_why_cause = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_league = yes } }
+		add = te_io_lg_view
+	}
+}
+te_io_why_rome = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_league = yes } }
+		add = te_io_lg_rome
+	}
+}
 te_io_st_need = {
 	value = te_io_why_shared
 	add = te_io_why_rival
 	add = te_io_why_market
 	add = te_io_why_council
 	add = te_io_why_standards
+	add = te_io_why_cause
+	add = te_io_why_rome
 }
 
 # What speaks against it. Another of the same purpose, unless this one has the better bonus or
@@ -1401,6 +1418,17 @@ te_io_op_rel = {
 			multiply = 0.3
 		}
 	}
+	# A campaign is for the law, so it matters less whom it is in.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 5
+			scope:te_io_o = { te_io_is_league = yes }
+		}
+		add = {
+			value = "relations(scope:te_io_subj)"
+			multiply = -0.3
+		}
+	}
 	else = {
 		add = {
 			value = "relations(scope:te_io_subj)"
@@ -1489,6 +1517,20 @@ te_io_op_need = {
 			scope:te_io_subj = { has_variable = te_io_ch_ag }
 		}
 		add = 30
+	}
+	# A league's campaign is what it is there for, the more so where the rival cause has its law.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 5
+			scope:te_io_o = { te_io_is_league = yes }
+		}
+		add = 25
+		if = {
+			limit = {
+				scope:te_io_subj = { te_io_lg_holds_rival = yes }
+			}
+			add = 15
+		}
 	}
 	# A standard is worth keeping for the trade it opens: that of the largest economy among them the most.
 	else_if = {
@@ -1644,6 +1686,15 @@ te_io_op_cost = {
 		limit = {
 			scope:te_io_o.var:te_io_mt = 7
 			influence < te_io_joint_cover
+		}
+		add = -60
+	}
+	# Its part of a campaign's bill.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 5
+			scope:te_io_o = { te_io_is_league = yes }
+			gold_reserves <= 0
 		}
 		add = -60
 	}
@@ -2042,6 +2093,7 @@ te_io_pk_count = {
 	add = te_io_pk_2_now
 	add = te_io_pk_3_now
 	add = te_io_pk_4_now
+	add = te_io_pk_6_now
 }
 # The parts of the world chosen: the founder's own continent whole, or, narrowed (te_io_pf), its own
 # part of it; and any others.

@@ -45,6 +45,11 @@ te_io_may_sit = {
 			is_subject = no
 		}
 	}
+	# A league's members are those that have its law.
+	trigger_if = {
+		limit = { scope:te_io_o = { te_io_is_league = yes } }
+		te_io_lg_holds = yes
+	}
 }
 # scope:$C$ sits, or would, with its overlord, a member, under the rule that brings a
 # member's subjects in: it has no vote, pays nothing, and comes and goes with the overlord.
@@ -118,6 +123,10 @@ te_io_fits = {
 	trigger_else_if = {
 		limit = { scope:te_io_o.var:te_io_b = 7 }
 		te_io_ch_faithful = yes
+	}
+	trigger_else_if = {
+		limit = { scope:te_io_o.var:te_io_b = 8 }
+		te_io_lg_holds = yes
 	}
 	trigger_else = {
 		always = yes
@@ -363,6 +372,7 @@ te_io_shares_purpose = {
 			te_io_does = { K = 4 }
 			scope:te_io_o = { te_io_does = { K = 4 } }
 		}
+		te_io_lg_same = yes
 	}
 }
 
@@ -372,6 +382,7 @@ te_io_kind_open = {
 	te_io_kind_open_for = { K = 2 }
 	te_io_kind_open_for = { K = 3 }
 	te_io_kind_open_for = { K = 4 }
+	te_io_kind_open_for = { K = 6 }
 }
 te_io_kind_open_for = {
 	trigger_if = {
@@ -390,6 +401,7 @@ te_io_tech_for_1 = { has_technology_researched = multilateral_alliances }
 te_io_tech_for_2 = { has_technology_researched = international_exchange_standards }
 te_io_tech_for_3 = { has_technology_researched = multilateral_alliances }
 te_io_tech_for_4 = { has_technology_researched = railways }
+te_io_tech_for_6 = { te_io_lg_tech = yes }
 
 # ---- standards (te_io_standard_move) ----------------------------------------
 # What a country needs to have a standard of its own of each kind.
@@ -584,6 +596,7 @@ te_io_outdone = {
 		te_io_outdone_in = { K = 2 }
 		te_io_outdone_in = { K = 3 }
 		te_io_outdone_in = { K = 4 }
+		te_io_outdone_in = { K = 6 }
 	}
 }
 te_io_outdone_in = {
@@ -648,6 +661,10 @@ te_io_pick_open = {
 	trigger_else_if = {
 		limit = { var:te_io_pk = 3 }
 		te_io_free_for = { K = 3 }
+	}
+	trigger_else_if = {
+		limit = { var:te_io_pk = 6 }
+		te_io_lg_free = yes
 	}
 	trigger_else = {
 		te_io_free_for = { K = 4 }
@@ -770,11 +787,13 @@ te_io_draft_unwilling = {
 }
 
 # The world has room for one more for the purpose var:te_io_pk, as far as the AI
-# is concerned; a player may always found one. Scope: country.
+# is concerned; a player may always found one. Of leagues it founds one for each cause
+# (te_io_lg_absent). Scope: country.
 te_io_room = {
 	save_temporary_scope_as = te_io_tc
 	trigger_if = {
 		limit = {
+			NOT = { var:te_io_pk = 6 }
 			global_var:te_io_store ?= { has_variable_list = te_io_all }
 		}
 		NOT = {
@@ -870,11 +889,16 @@ te_io_seat_clear = {
 }
 
 # A member of scope:te_io_o has the country in scope as a rival, or is at war with it. For the
-# Church, it attacked a Catholic country in the last two years (te_io_ch_ag).
+# Church, it attacked a Catholic country in the last two years (te_io_ch_ag). For a league, it
+# lacks the law (te_io_lg_target).
 te_io_threat = {
 	trigger_if = {
 		limit = { scope:te_io_o = { te_io_is_church = yes } }
 		has_variable = te_io_ch_ag
+	}
+	trigger_else_if = {
+		limit = { scope:te_io_o = { te_io_is_league = yes } }
+		te_io_lg_target = yes
 	}
 	trigger_else = {
 		save_temporary_scope_as = te_io_tc
@@ -1287,6 +1311,7 @@ te_io_opposes = {
 		te_io_does = { K = 2 }
 		te_io_does = { K = 3 }
 		te_io_does = { K = 5 }
+		te_io_does = { K = 6 }
 	}
 }
 # One for trade or defense can lay one. Scope: organization.
@@ -1358,9 +1383,12 @@ te_io_btn_influence = {
 		te_io_can_pay = yes
 	}
 }
-# A seat for standards alone takes no influence (te_io_price). Scope: organization.
+# A seat for standards alone takes no influence, nor does a league's (te_io_price). Scope: organization.
 te_io_seat_free = {
-	te_io_opposes = no
+	OR = {
+		te_io_opposes = no
+		te_io_is_league = yes
+	}
 	NOT = { has_variable = te_io_sp }
 	NOT = { var:te_io_u_9 ?= 4 }
 }

@@ -1,0 +1,538 @@
+﻿# ============================================================================
+# LEAGUES FOR A CAUSE: effects
+# (docs/systems/mod_systems/leagues.md)
+# ============================================================================
+# An organization like the others (te_io_effects.txt), with purpose 6 and no other beside it. Whom it is for is whoever
+# has its law (te_io_b 8), and who gives the law up loses the seat (te_io_may_sit). A seat takes no influence. Acting
+# against a country (motion 5) is a campaign in it.
+#
+# On a league:
+#   te_io_lg     its cause (te_io_league_triggers.txt); te_io_lg_f, the faith, where that is a godly state
+#   te_io_lg_w   the share of the world its cause has, in percent: the mean of te_io_lg_p, people, and te_io_lg_g,
+#                economies, each once a year; te_io_lg_0 is what it was at the founding
+#   te_io_lg_x   it has won; te_io_lg_old, it is older than the game (the Holy Alliance)
+# On a country: te_io_v_lg1 to te_io_v_lg4, te_io_v_xlg1 to te_io_v_xlg4, te_io_v_lgc and te_io_v_t1 to te_io_v_t4 with their te_io_a_
+#   (te_io_apply): its leagues' bonuses, the campaigns in it, what it pays for its leagues' own, and the tide of each
+#   cause; te_io_lg_j_1 to te_io_lg_j_4, the year it joined one; te_io_lg_k, the cause picked on the founding page.
+# Global: te_io_lg_holy, for a game's first months in 1836 (common/history/extra_history.txt); te_io_lg_tides, some country
+# may feel a tide.
+# ============================================================================
+
+# ---- founding ---------------------------------------------------------------
+# What makes the draft a league. Scope: organization, a draft saved as te_io_o, with scope:te_io_fo.
+te_io_lg_draft = {
+	if = {
+		limit = { var:te_io_k = 6 }
+		set_variable = { name = te_io_lg value = scope:te_io_fo.te_io_lg_first }
+		if = {
+			limit = { scope:te_io_fo = { has_variable = te_io_lg_k } }
+			set_variable = { name = te_io_lg value = scope:te_io_fo.var:te_io_lg_k }
+		}
+		if = {
+			limit = { var:te_io_lg = 3 }
+			set_variable = { name = te_io_lg_f value = scope:te_io_fo.religion }
+		}
+		# Whoever has the law is welcome.
+		te_io_rule_fill = { N = 1 D = 1 }
+		te_io_lg_tally = yes
+		set_variable = { name = te_io_lg_0 value = var:te_io_lg_w }
+	}
+}
+# Its emblem by its cause: the helmet, the ballot box, the dove, the quill. Scope: organization, a draft.
+te_io_lg_emblem = {
+	if = {
+		limit = { var:te_io_lg ?= 1 }
+		set_variable = { name = te_io_em value = 5 }
+	}
+	else_if = {
+		limit = { var:te_io_lg ?= 2 }
+		set_variable = { name = te_io_em value = 14 }
+	}
+	else_if = {
+		limit = { var:te_io_lg ?= 3 }
+		set_variable = { name = te_io_em value = 3 }
+	}
+	else = {
+		set_variable = { name = te_io_em value = 13 }
+	}
+}
+# The share of the world its cause has. Scope: organization, saved as te_io_o.
+te_io_lg_tally = {
+	set_variable = {
+		name = te_io_lg_p
+		value = {
+			value = te_io_lg_people
+			multiply = 100
+			divide = te_io_lg_people_all
+		}
+	}
+	set_variable = {
+		name = te_io_lg_g
+		value = {
+			value = te_io_lg_wealth
+			multiply = 100
+			divide = te_io_lg_wealth_all
+		}
+	}
+	set_variable = {
+		name = te_io_lg_w
+		value = {
+			value = var:te_io_lg_p
+			add = var:te_io_lg_g
+			divide = 2
+			round = yes
+		}
+	}
+}
+# The founding page: a cause, and no purpose beside it. Scope: the player.
+te_io_lg_pick = {
+	te_io_var_forget = { N = te_io_pk_1 }
+	te_io_var_forget = { N = te_io_pk_2 }
+	te_io_var_forget = { N = te_io_pk_3 }
+	te_io_var_forget = { N = te_io_pk_4 }
+	set_variable = { name = te_io_pk_6 value = 1 }
+	set_variable = { name = te_io_pk value = 6 }
+	set_variable = { name = te_io_pb value = 8 }
+	if = {
+		limit = { NOT = { has_variable = te_io_lg_k } }
+		set_variable = { name = te_io_lg_k value = te_io_lg_first }
+	}
+}
+te_io_lg_pick_cause = {
+	te_io_lg_pick = yes
+	set_variable = { name = te_io_lg_k value = $C$ }
+}
+# Another purpose was pressed.
+te_io_lg_unpick = {
+	if = {
+		limit = { has_variable = te_io_pk_6 }
+		remove_variable = te_io_pk_6
+		set_variable = { name = te_io_pb value = 1 }
+	}
+}
+# An AI country settles on a cause it could found a league for (te_io_lg_ai_any). Scope: country.
+te_io_lg_ai_pick = {
+	set_variable = { name = te_io_pk value = 6 }
+	random_list = {
+		1 = {
+			trigger = { te_io_lg_ai_open = { C = 1 } }
+			set_variable = { name = te_io_lg_k value = 1 }
+		}
+		1 = {
+			trigger = {
+				has_technology_researched = democracy
+				te_io_lg_ai_open = { C = 2 }
+			}
+			set_variable = { name = te_io_lg_k value = 2 }
+		}
+		1 = {
+			trigger = { te_io_lg_ai_open = { C = 3 } }
+			set_variable = { name = te_io_lg_k value = 3 }
+		}
+		1 = {
+			trigger = {
+				has_technology_researched = rationalism
+				te_io_lg_ai_open = { C = 4 }
+			}
+			set_variable = { name = te_io_lg_k value = 4 }
+		}
+	}
+}
+
+# ---- the Holy Alliance ---------------------------------------------------------
+# Russia, Austria and Prussia have been in one since 1815, so a game of 1836 has it from its first month, made as a companion
+# mod makes its own (organizations.md, "Organizations a Start Date Has"). Only a new game has the mark. Scope: none.
+te_io_lg_holy_make = {
+	if = {
+		limit = {
+			has_global_variable = te_io_lg_holy
+			has_global_variable = te_io_store
+		}
+		remove_global_variable = te_io_lg_holy
+		if = {
+			limit = {
+				c:RUS ?= {
+					te_io_can_act = yes
+					te_io_lg_holds_1 = yes
+				}
+			}
+			c:RUS = {
+				set_variable = { name = te_io_pk value = 6 }
+				set_variable = { name = te_io_pb value = 8 }
+				set_variable = { name = te_io_lg_k value = 1 }
+				te_io_draft = yes
+				remove_variable = te_io_pk
+				remove_variable = te_io_pb
+				remove_variable = te_io_lg_k
+			}
+			if = {
+				limit = { exists = scope:te_io_o }
+				scope:te_io_o = {
+					if = {
+						limit = { has_variable_list = te_io_w }
+						clear_variable_list = te_io_w
+					}
+					set_variable = { name = te_io_nm value = 605 }
+					set_variable = { name = te_io_y0 value = 1815 }
+					set_variable = { name = te_io_lg_old value = 1 }
+				}
+				te_io_lg_holy_seat = { C = AUS }
+				te_io_lg_holy_seat = { C = PRU }
+				te_io_activate = yes
+			}
+		}
+	}
+}
+te_io_lg_holy_seat = {
+	c:$C$ ?= {
+		if = {
+			limit = {
+				te_io_may_sit = yes
+				te_io_outsider = yes
+			}
+			save_scope_as = te_io_c
+			te_io_join = yes
+		}
+	}
+}
+
+# ---- a league's month and year ----------------------------------------------------
+# A player whose country has given the law up hears why its seat is gone, before te_io_prune takes it.
+# Scope: organization, saved as te_io_o.
+te_io_lg_lapse = {
+	if = {
+		limit = {
+			te_io_is_league = yes
+			has_variable_list = te_io_m
+		}
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				is_country_alive = yes
+				is_player = yes
+				te_io_lg_holds = no
+			}
+			te_io_tell = { MSG = te_io_msg_lapsed }
+		}
+	}
+}
+# The country it campaigns in has taken its law: the campaign is over. Scope: organization, saved as te_io_o.
+te_io_lg_month = {
+	if = {
+		limit = {
+			te_io_is_league = yes
+			var:te_io_ad ?= {
+				is_country_alive = yes
+				te_io_lg_holds = yes
+			}
+		}
+		var:te_io_ad = { save_scope_as = te_io_c }  # REVIEWED 2026-12-30 (tooltip_walk_new): the limit above tests it
+		every_in_list = {
+			variable = te_io_m
+			limit = { is_player = yes }
+			te_io_ev_set = yes
+			set_variable = { name = te_io_ev_s value = scope:te_io_c }
+			post_notification = te_io_msg_won_over
+		}
+		scope:te_io_c = {
+			debug_log = "TE_ORGANIZATIONS campaign_won country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		te_io_act_end = yes
+	}
+}
+# Counts what each cause has, and closes a league that has won. Scope: none.
+te_io_lg_year = {
+	global_var:te_io_store = {
+		if = {
+			limit = { has_variable_list = te_io_all }
+			every_in_list = {
+				variable = te_io_all
+				limit = { te_io_is_league = yes }
+				save_scope_as = te_io_o
+				te_io_lg_tally = yes
+				debug_log = "TE_ORGANIZATIONS cause=[THIS.Var('te_io_lg').GetValue|0] share=[THIS.Var('te_io_lg_w').GetValue|0] at_founding=[THIS.Var('te_io_lg_0').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+				if = {
+					limit = {
+						te_io_lg_can_win = yes
+						var:te_io_lg_w >= te_io_lg_close_at
+					}
+					add_to_temporary_list = te_io_lg_done
+				}
+			}
+			every_in_list = {
+				list = te_io_lg_done
+				save_scope_as = te_io_o
+				te_io_lg_win = yes
+			}
+		}
+	}
+	te_io_lg_tides_turn = yes
+}
+# The cause is won: each member is honored, the longer it has sat the more, and the league is over.
+# Scope: organization, saved as te_io_o.
+te_io_lg_win = {
+	set_variable = { name = te_io_lg_x value = 1 }
+	if = {
+		limit = { has_variable_list = te_io_m }
+		every_in_list = {
+			variable = te_io_m
+			limit = { te_io_brought = no }
+			te_io_lg_honor = { C = 1 }
+			te_io_lg_honor = { C = 2 }
+			te_io_lg_honor = { C = 3 }
+			te_io_lg_honor = { C = 4 }
+			if = {
+				limit = { is_player = yes }
+				te_io_tell = { MSG = te_io_msg_cause_won }
+			}
+		}
+	}
+	debug_log = "TE_ORGANIZATIONS cause_won cause=[THIS.Var('te_io_lg').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	te_io_dissolve = yes
+}
+# Scope: a member of scope:te_io_o.
+te_io_lg_honor = {
+	if = {
+		limit = { scope:te_io_o = { var:te_io_lg ?= $C$ } }
+		if = {
+			limit = {
+				has_variable = te_io_lg_j_$C$
+				var:te_io_lg_j_$C$ <= te_io_lg_20_ago
+			}
+			add_modifier = { name = te_io_lg_victor months = 120 multiplier = 3 }
+		}
+		else_if = {
+			limit = {
+				has_variable = te_io_lg_j_$C$
+				var:te_io_lg_j_$C$ <= te_io_lg_10_ago
+			}
+			add_modifier = { name = te_io_lg_victor months = 120 multiplier = 2 }
+		}
+		else = {
+			add_modifier = { name = te_io_lg_victor months = 120 }
+		}
+	}
+}
+
+# ---- the tide ------------------------------------------------------------------
+# Each country without a cause's law feels how much of the world has it, while a league for it stands. Once a year,
+# in an event of the country's own (te_io_events.9). Scope: none.
+te_io_lg_tides_turn = {
+	if = {
+		limit = {
+			OR = {
+				has_global_variable = te_io_lg_tides
+				te_io_lg_any = yes
+			}
+		}
+		if = {
+			limit = { te_io_lg_any = yes }
+			set_global_variable = { name = te_io_lg_tides value = 1 }
+		}
+		else = { remove_global_variable = te_io_lg_tides }
+		every_country = {
+			limit = { NOT = { is_country_type = decentralized } }
+			trigger_event = { id = te_io_events.9 }
+		}
+	}
+}
+# Only from te_io_events.9, whose ROOT is the country (te_io_apply). Scope: country.
+te_io_lg_tides_feel = {
+	save_scope_as = te_io_c
+	set_variable = { name = te_io_v_t1 value = 0 }
+	set_variable = { name = te_io_v_t2 value = 0 }
+	set_variable = { name = te_io_v_t3 value = 0 }
+	set_variable = { name = te_io_v_t4 value = 0 }
+	if = {
+		limit = {
+			te_io_on = yes
+			global_var:te_io_store ?= { has_variable_list = te_io_all }
+		}
+		global_var:te_io_store = {
+			every_in_list = {
+				variable = te_io_all
+				limit = { te_io_is_league = yes }
+				save_scope_as = te_io_o
+				scope:te_io_c = {
+					if = {
+						limit = {
+							te_io_lg_holds = no
+							te_io_lg_kin = yes
+						}
+						te_io_lg_tide_in = { C = 1 }
+						te_io_lg_tide_in = { C = 2 }
+						te_io_lg_tide_in = { C = 3 }
+						te_io_lg_tide_in = { C = 4 }
+					}
+				}
+			}
+		}
+	}
+	te_io_apply = { N = t1 }
+	te_io_apply = { N = t2 }
+	te_io_apply = { N = t3 }
+	te_io_apply = { N = t4 }
+	te_io_lg_tide_tidy = { N = t1 }
+	te_io_lg_tide_tidy = { N = t2 }
+	te_io_lg_tide_tidy = { N = t3 }
+	te_io_lg_tide_tidy = { N = t4 }
+}
+te_io_lg_tide_in = {
+	if = {
+		limit = {
+			scope:te_io_o = { var:te_io_lg ?= $C$ }
+			var:te_io_v_t$C$ < scope:te_io_o.te_io_lg_tide
+		}
+		set_variable = { name = te_io_v_t$C$ value = scope:te_io_o.te_io_lg_tide }
+	}
+}
+te_io_lg_tide_tidy = {
+	if = {
+		limit = { var:te_io_v_$N$ <= 0 }
+		te_io_ch_drop = { N = $N$ }
+	}
+}
+
+# ---- what a seat and a campaign do ----------------------------------------------
+# From te_io_refresh, whose scope and scopes they share. scope:te_io_c is the country, scope:te_io_o the organization.
+te_io_lg_zero = {
+	set_variable = { name = te_io_v_lg1 value = 0 }
+	set_variable = { name = te_io_v_lg2 value = 0 }
+	set_variable = { name = te_io_v_lg3 value = 0 }
+	set_variable = { name = te_io_v_lg4 value = 0 }
+	set_variable = { name = te_io_v_xlg1 value = 0 }
+	set_variable = { name = te_io_v_xlg2 value = 0 }
+	set_variable = { name = te_io_v_xlg3 value = 0 }
+	set_variable = { name = te_io_v_xlg4 value = 0 }
+	set_variable = { name = te_io_v_lgc value = 0 }
+}
+te_io_lg_seat = {
+	if = {
+		limit = { scope:te_io_o = { te_io_is_league = yes } }
+		te_io_lg_take = { N = lg1 C = 1 V = te_io_power_6 }
+		te_io_lg_take = { N = lg2 C = 2 V = te_io_power_6 }
+		te_io_lg_take = { N = lg3 C = 3 V = te_io_power_6 }
+		te_io_lg_take = { N = lg4 C = 4 V = te_io_power_6 }
+		if = {
+			limit = {
+				te_io_brought = no
+				scope:te_io_o = {
+					var:te_io_am > 0
+					has_variable = te_io_ad
+				}
+			}
+			change_variable = { name = te_io_v_lgc add = te_io_lg_cost }
+		}
+	}
+}
+te_io_lg_struck = {
+	if = {
+		limit = { scope:te_io_o = { te_io_is_league = yes } }
+		te_io_lg_take = { N = xlg1 C = 1 V = te_io_lg_push }
+		te_io_lg_take = { N = xlg2 C = 2 V = te_io_lg_push }
+		te_io_lg_take = { N = xlg3 C = 3 V = te_io_lg_push }
+		te_io_lg_take = { N = xlg4 C = 4 V = te_io_lg_push }
+	}
+}
+te_io_lg_take = {
+	if = {
+		limit = {
+			scope:te_io_o = { var:te_io_lg ?= $C$ }
+			var:te_io_v_$N$ < scope:te_io_o.$V$
+		}
+		set_variable = { name = te_io_v_$N$ value = scope:te_io_o.$V$ }
+	}
+}
+te_io_lg_put = {
+	te_io_apply = { N = lg1 }
+	te_io_apply = { N = lg2 }
+	te_io_apply = { N = lg3 }
+	te_io_apply = { N = lg4 }
+	te_io_apply = { N = xlg1 }
+	te_io_apply = { N = xlg2 }
+	te_io_apply = { N = xlg3 }
+	te_io_apply = { N = xlg4 }
+	te_io_apply = { N = lgc }
+	te_io_lg_since = { C = 1 }
+	te_io_lg_since = { C = 2 }
+	te_io_lg_since = { C = 3 }
+	te_io_lg_since = { C = 4 }
+}
+# Since when it has sat in a league for cause $C$.
+te_io_lg_since = {
+	if = {
+		limit = { var:te_io_v_lg$C$ <= 0 }
+		te_io_var_forget = { N = te_io_lg_j_$C$ }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_io_lg_j_$C$ } }
+		set_variable = { name = te_io_lg_j_$C$ value = year }
+	}
+}
+
+# ---- the AI ---------------------------------------------------------------------
+# The mover puts forward a country to campaign in, one with the rival cause's law if it can. Scope: organization, idle,
+# saved as te_io_o, with scope:te_io_mover.
+te_io_lg_ai_campaign = {
+	scope:te_io_mover = { save_scope_as = te_io_c }
+	random_country = {
+		limit = {
+			is_subject = no
+			te_io_lg_target = yes
+			te_io_lg_holds_rival = yes
+			"relations(scope:te_io_mover)" < 20
+		}
+		save_scope_as = te_io_lg_to
+	}
+	if = {
+		limit = { NOT = { exists = scope:te_io_lg_to } }
+		random_country = {
+			limit = {
+				is_subject = no
+				te_io_lg_target = yes
+				"relations(scope:te_io_mover)" < 20
+			}
+			save_scope_as = te_io_lg_to
+		}
+	}
+	if = {
+		limit = {
+			scope:te_io_lg_to ?= { te_io_lg_target = yes }
+		}
+		scope:te_io_lg_to = {
+			save_scope_as = te_io_c
+			save_scope_as = te_io_subj
+		}
+		te_io_motion = { M = 5 }
+	}
+}
+
+# ---- the rule switched off ---------------------------------------------------------
+# te_io_teardown destroys the leagues and refreshes whoever has a seat. Scope: none.
+te_io_lg_teardown = {
+	every_country = {
+		te_io_lg_end_tide = { N = t1 }
+		te_io_lg_end_tide = { N = t2 }
+		te_io_lg_end_tide = { N = t3 }
+		te_io_lg_end_tide = { N = t4 }
+		te_io_var_forget = { N = te_io_lg_j_1 }
+		te_io_var_forget = { N = te_io_lg_j_2 }
+		te_io_var_forget = { N = te_io_lg_j_3 }
+		te_io_var_forget = { N = te_io_lg_j_4 }
+		te_io_var_forget = { N = te_io_lg_k }
+		if = {
+			limit = { has_modifier = te_io_lg_victor }
+			remove_modifier = te_io_lg_victor
+		}
+	}
+	if = {
+		limit = { has_global_variable = te_io_lg_tides }
+		remove_global_variable = te_io_lg_tides
+	}
+}
+te_io_lg_end_tide = {
+	if = {
+		limit = { has_variable = te_io_v_$N$ }
+		te_io_ch_drop = { N = $N$ }
+	}
+}
