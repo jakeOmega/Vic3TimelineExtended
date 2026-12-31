@@ -85,6 +85,7 @@ identity in `extra_power_bloc_identities.txt`.
 | Base | 15 |
 | Years together | 0.5 for each year of the members' average, to 30 years (15) |
 | Common currency | 10 times the share of members that use the bloc's currency |
+| Monetary Union | takes back what the principle pays for each member besides the leader (1 from tier II, 2 at tier V), so the currency counts once |
 | Legitimacy | 0.25 times the average of every member's government |
 | Shared threat | up to 20 |
 | Size | −0.5 a member |

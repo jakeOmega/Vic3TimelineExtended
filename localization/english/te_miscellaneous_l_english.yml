@@ -1454,6 +1454,7 @@
  TE_OPS_STOP_SECURITY_BUTTON_DESC:0 "Return the police to their ordinary size and powers."
  TE_POWER_BLOC_COHESION_DF_CURRENCY:0 "Members using the common currency ($identity_diplomatic$)"
  TE_POWER_BLOC_COHESION_DF_LEGITIMACY:0 "Average [concept_legitimacy] of the members ($identity_diplomatic$)"
+ TE_POWER_BLOC_COHESION_DF_PRINCIPLE:0 "$principle_group_monetary_union$, already counted by the members using the common currency ($identity_diplomatic$)"
  TE_POWER_BLOC_COHESION_DF_SIZE:0 "Number of members ($identity_diplomatic$)"
  TE_POWER_BLOC_COHESION_DF_THREAT:0 "[concept_te_shared_threat] ($identity_diplomatic$)"
  TE_POWER_BLOC_COHESION_DF_YEARS:0 "Years the members have spent together ($identity_diplomatic$)"
