@@ -95,7 +95,7 @@ September, and the air forces and the rebellions one each in February, when the 
 
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
 `build_map.py`, `build_nations.py`, `build_people.py`, `build_population.py`, `build_ages.py`, `build_money.py`, `build_budgets.py`,
-`build_economy.py` (about four minutes, on eight processes), `build_supply_ships.py`. `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py`, `build_research.py`, `build_landmarks.py`, `build_parties.py` and `build_leanings.py` can run at any time; the last three need no game files.
+`build_economy.py` (about four minutes, on eight processes), `build_supply_ships.py`. `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py`, `build_research.py`, `build_parties.py` and `build_leanings.py` can run at any time; the last two need no game files.
 `VIC3_BASE_GAME` names the game's folder. The tool for war damage is still a copy of the 1946 start's and has no table here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
 
 ## Working on it side by side
