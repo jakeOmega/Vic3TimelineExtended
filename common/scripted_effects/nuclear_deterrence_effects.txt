@@ -659,6 +659,12 @@ nd_monthly_update = {
 				limit = { var:nd_ai_review_months >= 6 }
 				set_variable = { name = nd_ai_review_months value = 0 }
 				nd_ai_review_posture = yes
+				# The half-year in which it may make a threat that isn't in
+				# defence, if everything favours one (nd_ai_coercion_favored).
+				random = {
+					chance = nd_ai_coercion_window_percent
+					set_variable = { name = nd_ai_coercion_window value = 1 days = 180 }
+				}
 			}
 		}
 		# Routine mishaps have an independent monthly budget, and none rolls

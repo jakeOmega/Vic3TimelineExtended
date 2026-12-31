@@ -1711,16 +1711,26 @@ its command.
 
 ### AI threats, treaties and disarmament
 
-The AI warns countries that threaten a protégé or its survival, and countries
-that struck it or a country it covers outside a war, and a great power warns a
-rival that is building a bomb. Coercive warnings need a hawkish doctrine or
-regime and a target that can't answer. It never makes a public bluff.
+The AI threatens in defense when a country moves against a protégé, its core
+territory or its survival, or struck it or a country it covers outside a war. It
+never makes a public bluff.
 
-The lower the taboo, the more often the AI threatens: about twice as often at 0
-as at 35, and a third as often at 100, except in defense of a country it
-covers, its survival or its core territory, or over a nuclear strike. From a
-taboo of 70 it issues a public ultimatum only in defense of a country it
-covers, its survival or its core territory, and otherwise warns privately.
+Over anything else (a claim, weapons or guarantees next door, covert operations,
+a bomb or an Orbital Battlestation being built, any other play or war) it
+threatens very rarely. It waits until all of this holds:
+
+- The taboo is below 30.
+- The target has no nuclear weapons, and no protector, ally, bloc partner,
+  subject or friendly country that has them.
+- The target is of no higher rank, and likely to give way.
+- Its own doctrine lets it carry the threat out.
+- It is at war with nobody else, below Infamous, and has no government of
+  restraint.
+
+Even then, it has a one-in-twenty chance every six months of being willing to
+for the next six.
+
+From a taboo of 30, then, an AI threatens only in defense.
 
 At each posture review the AI also weighs its arsenal. While its arsenal
 burdens it and it holds more than half again the stockpile it wants, it sets a
