@@ -3,7 +3,8 @@
 # The main mod's (extra_script_values.txt), with the first block added. By 2026 the leaders' technology has taken most of the
 # bar for joining a bloc away: in the third test game Iceland and Switzerland were in the EU by February 1, and Montenegro by
 # April 2. No country joined the real one in 2026, and none was expected to before 2028. A bloc's hold on a country can't
-# pass 1,000. Leaving the EU stays as easy as it was.
+# pass 1,000. Leaving the EU stays as easy as it was. Only for a game without Sphere of Influence, where the EU is a trade league: a
+# union by treaty asks its members instead, and te_df_close_union shuts it (common/history/power_blocs).
 leverage_threshold_to_invite = {
 	value = 200
 	if = {
@@ -36,6 +37,54 @@ te_modern_start_eu_members = { value = 0 power_bloc = { every_power_bloc_member 
 te_modern_start_eu_shortages = { value = market.market_number_goods_shortages }
 te_modern_start_eu_least_dependent = { value = 0 power_bloc = { add = power_bloc_worst_economic_dependence } }
 te_modern_start_eu_worst_relations = { value = 0 power_bloc = { add = power_bloc_worst_leader_relations } }
+
+# The union's cohesion without te_modern_start_eu_treaties, term by term as identity_diplomatic adds them. With that modifier the
+# target stands at its cap of 100, so taking 70 off the target would say nothing
+te_modern_start_eu_coh_relations = {
+	value = 0
+	power_bloc = { add = power_bloc_worst_leader_relations }
+	divide = define:NDiplomacy|MIN_RELATIONS
+	multiply = define:NPowerBlocs|COHESION_TARGET_MAX
+	multiply = -0.5
+	max = 0
+}
+te_modern_start_eu_coh_infamy = {
+	value = 0
+	power_bloc = { add = power_bloc_worst_infamy }
+	divide = define:NDiplomacy|INFAMY_THRESHOLD_PARIAH
+	multiply = define:NPowerBlocs|COHESION_TARGET_MAX
+	multiply = -0.4
+}
+# What the principles give it, a sum and so much a member (Monetary Union II: 1)
+te_modern_start_eu_coh_principles = {
+	value = 0
+	power_bloc = {
+		add = modifier:power_bloc_cohesion_add
+		if = {
+			limit = { has_modifier = te_modern_start_eu_treaties }
+			subtract = 70
+		}
+	}
+}
+te_modern_start_eu_coh_per_member = {
+	value = 0
+	power_bloc = { add = modifier:power_bloc_cohesion_per_member_add }
+	multiply = te_modern_start_eu_members
+}
+te_modern_start_eu_own_cohesion = {
+	value = te_df_coh_base
+	add = te_df_coh_years
+	add = te_df_coh_currency
+	# Takes back what Monetary Union II adds for each member, or the euro counts twice
+	add = te_df_coh_principle
+	add = te_df_coh_legitimacy
+	add = te_df_coh_threat
+	add = te_df_coh_size
+	add = te_modern_start_eu_coh_relations
+	add = te_modern_start_eu_coh_infamy
+	add = te_modern_start_eu_coh_principles
+	add = te_modern_start_eu_coh_per_member
+}
 
 # Country scope, for the self-check's lines
 te_modern_start_actual_living = { value = average_sol }

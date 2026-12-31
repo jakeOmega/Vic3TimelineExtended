@@ -72,14 +72,15 @@ te_debug_nuclear.1 = { # REVIEWED 2026-09-18: console-only test event (`event te
 	}
 
 	# Push progress to the goal, so the next weekly pulse builds a warhead
-	# through the real code path: the world-first check, the ×10 rate change, the
-	# first-device year, and events 9 and 10.
+	# through the real code path: the world-first check, the first-device year, and
+	# events 9 and 10. The store gets its plutonium too.
 	option = {
 		name = te_debug_nuclear.1.c
 		set_variable = {
 			name = nuclear_weapon_program_progress
 			value = nuclear_weapon_program_goal_value
 		}
+		set_variable = { name = nd_plutonium value = nd_pu_store_cap }
 	}
 
 	# Five warheads straight into the stockpile, with the leaderboard recounted

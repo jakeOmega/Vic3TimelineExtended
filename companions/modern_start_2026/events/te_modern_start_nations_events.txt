@@ -104,6 +104,7 @@ te_modern_start_nations.8 = {
 	hidden = yes
 
 	immediate = {
+		te_modern_start_town_faith = yes
 		te_modern_start_power_on = yes
 	}
 }
@@ -190,12 +191,37 @@ te_modern_start_nations.12 = {
 	}
 }
 
-# February 1: a member of the euro adopts it
+# As the campaign opens: a member of the euro adopts it
 te_modern_start_nations.13 = {
 	type = country_event
 	hidden = yes
 
 	immediate = {
 		te_mon_effect_union_adopt = yes
+		if = {
+			limit = { has_variable = te_mon_union_lean }
+			set_variable = { name = te_mon_union_lean value = 0 }
+		}
+	}
+}
+
+# February 4: what surveys found in the countries outside the euro
+te_modern_start_nations.14 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_euro_support = yes
+		te_modern_start_euro_support_check = yes
+	}
+}
+
+# January 2: each state's skills by its graduates, once the census of the opening day has run
+te_modern_start_nations.16 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_graduates = yes
 	}
 }

@@ -16,6 +16,10 @@ other office holder leads an interest group. Parties have no leaders yet.
 ## What they stand for
 
 Interest group and ideology follow the party's position on Wikidata, or on Wikipedia where Wikidata has none (`wp_party`).
+Where Wikidata lists more than one position, the person's own politics in their Wikipedia article settle it (`wp_politics`): that puts
+Friedrich Merz at the center-right and Micheál Martin in the center. The same goes for an independent whose politics the article states,
+on either side: Catherine Connolly is on the left, Karol Nawrocki on the right. Only these four have been checked that way so far, and
+the ideology never follows from the party a group should land in.
 
 | Party's position | Interest group | Ideology |
 |---|---|---|
@@ -26,7 +30,7 @@ Interest group and ideology follow the party's position on Wikidata, or on Wikip
 | Green | Intelligentsia | Humanitarian |
 | Religious | Devout | Theocrat |
 | Communist party of a one-party state | Trade unions | Vanguardist or communist |
-| None or independent | Intelligentsia | Moderate |
+| None, or independent without politics stated | Intelligentsia | Moderate |
 
 - A republic that is Not Free or holds no vote has an authoritarian ruler, from the armed forces if they rose through the army
   and otherwise from the group above, or from the industrialists where the party can't be placed.

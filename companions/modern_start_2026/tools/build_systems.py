@@ -38,7 +38,6 @@ RULES = {"admission": (1, {"majority": 2, "every_member": 4}), "big_decisions": 
          "called_for": (4, {"any_attack": 1, "home_soil": 3}), "staying_out": (5, {"little": 5, "prestige": 3}), "attacking_a_member": (6, {"seat": 2, "infamy": 3}),
          "level": (11, {"1": 1, "2": 2, "3": 3})}
 SEAT_INFLUENCE = 50
-HELD_UNTIL = 2036
 
 
 def countries() -> set[str]:
@@ -87,6 +86,8 @@ def problems() -> list[str]:
         for column, (_, choices) in RULES.items():
             if row[column] not in choices:
                 found.append(f"{row['name']}: no such choice for {column} as {row[column]}")
+        found += [f"{row['name']}: {tag} joined in {year}, but isn't a later member" for tag, year in joined(row).items()
+                  if tag not in row["members"].split() or not int(row["founded"]) < year <= 2025]
         if row["purpose"] not in PURPOSES:
             found.append(f"{row['name']}: no such purpose as {row['purpose']}")
         if not row["sources"]:
@@ -147,6 +148,11 @@ def territory(parts: list[str]) -> list[str]:
             *(f"\t\t\tset_variable = {{ name = te_io_rg_{part} value = 1 }}" for part in parts[1:])]
 
 
+def joined(row: dict[str, str]) -> dict[str, int]:
+    """{member: the year it came in}, for those that weren't there in the year the organization was founded."""
+    return {tag: int(year) for tag, year in (pair.split("=") for pair in row["joined"].split())}
+
+
 def organization_effects() -> str:
     """The main mod's recipe, "Organizations a Start Date Has", once for each row."""
     lines = [HEADER + "# No scope: today's organizations, by the main mod's recipe. As the campaign opens", "te_modern_start_found_organizations = {"]
@@ -156,15 +162,15 @@ def organization_effects() -> str:
                   "\t\tset_variable = { name = te_io_pb value = 6 }", "\t\tte_io_draft = yes", "\t\tremove_variable = te_io_pk",
                   "\t\tremove_variable = te_io_pb", f"\t\tset_variable = te_modern_start_sat_in_{row['code']}", "\t\tscope:te_io_o = {",
                   f"\t\t\tset_variable = {{ name = te_io_nm value = {row['code']} }}", f"\t\t\tset_variable = {{ name = te_io_sp value = {SEAT_INFLUENCE} }}",
-                  f"\t\t\tset_variable = {{ name = te_io_hy value = {HELD_UNTIL} }}",
                   f"\t\t\tset_variable = {{ name = te_io_y0 value = {row['founded']} }}",
                   *(f"\t\t\tset_variable = {{ name = te_io_u_{rule} value = {choices[row[column]]} }}" for column, (rule, choices) in RULES.items()),
+                  *([f"\t\t\tset_variable = {{ name = te_io_rd value = {row['readiness']} }}"] if row["readiness"] else []),
                   *territory(row["territory"].split()),
-                  *([f"\t\t\tset_variable = {{ name = te_io_rd value = {row['readiness']} }}"] if int(row["readiness"]) else []),
                   f"\t\t\tadd_to_variable_list = {{ name = te_io_l target = c:{row['founder']} }}", "\t\t}",
                   *(f"\t\tc:{tag} ?= {{ te_modern_start_take_seat = {{ CODE = {row['code']} }} }}" for tag in members),
                   *(f"\t\tc:{tag} ?= {{ te_modern_start_may_take_seat = yes }}" for tag in row["may_join"].split()),
-                  "\t\tte_io_activate = yes", "\t}"]
+                  "\t\tte_io_activate = yes",
+                  *(f"\t\tc:{tag} ?= {{ te_io_seat_since = {{ WHO = c:{tag} YEAR = {year} }} }}" for tag, year in joined(row).items()), "\t}"]
     for when, text in (("open", "In February 2026"), ("hold", "In January 2027")):
         lines += ["}", "", f"# No scope. {text}: does each still have all its founding members?", f"te_modern_start_check_organizations_{when} = {{"]
         lines += [f"\tte_modern_start_check_organization = {{ KEY = {row['name']}_{when} CODE = {row['code']} SEATS = {1 + len(row['members'].split())} }}"

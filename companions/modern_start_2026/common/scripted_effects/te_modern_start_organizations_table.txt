@@ -12,7 +12,6 @@ te_modern_start_found_organizations = {
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 901 }
 			set_variable = { name = te_io_sp value = 50 }
-			set_variable = { name = te_io_hy value = 2036 }
 			set_variable = { name = te_io_y0 value = 1949 }
 			set_variable = { name = te_io_u_1 value = 4 }
 			set_variable = { name = te_io_u_2 value = 3 }
@@ -20,11 +19,11 @@ te_modern_start_found_organizations = {
 			set_variable = { name = te_io_u_5 value = 3 }
 			set_variable = { name = te_io_u_6 value = 2 }
 			set_variable = { name = te_io_u_11 value = 3 }
+			set_variable = { name = te_io_rd value = 20 }
 			set_variable = { name = te_io_hr value = 1 }
 			set_variable = { name = te_io_rg value = 1 }
 			set_variable = { name = te_io_rg_21 value = 1 }
 			set_variable = { name = te_io_rg_41 value = 1 }
-			set_variable = { name = te_io_rd value = 80 }
 			add_to_variable_list = { name = te_io_l target = c:USA }
 		}
 		c:GBR ?= { te_modern_start_take_seat = { CODE = 901 } }
@@ -62,6 +61,26 @@ te_modern_start_found_organizations = {
 		c:GEO ?= { te_modern_start_may_take_seat = yes }
 		c:BOS ?= { te_modern_start_may_take_seat = yes }
 		te_io_activate = yes
+		c:GRE ?= { te_io_seat_since = { WHO = c:GRE YEAR = 1952 } }
+		c:TUR ?= { te_io_seat_since = { WHO = c:TUR YEAR = 1952 } }
+		c:GER ?= { te_io_seat_since = { WHO = c:GER YEAR = 1955 } }
+		c:SPA ?= { te_io_seat_since = { WHO = c:SPA YEAR = 1982 } }
+		c:POL ?= { te_io_seat_since = { WHO = c:POL YEAR = 1999 } }
+		c:CZE ?= { te_io_seat_since = { WHO = c:CZE YEAR = 1999 } }
+		c:HUN ?= { te_io_seat_since = { WHO = c:HUN YEAR = 1999 } }
+		c:EST ?= { te_io_seat_since = { WHO = c:EST YEAR = 2004 } }
+		c:LAT ?= { te_io_seat_since = { WHO = c:LAT YEAR = 2004 } }
+		c:LIT ?= { te_io_seat_since = { WHO = c:LIT YEAR = 2004 } }
+		c:SLV ?= { te_io_seat_since = { WHO = c:SLV YEAR = 2004 } }
+		c:SLO ?= { te_io_seat_since = { WHO = c:SLO YEAR = 2004 } }
+		c:ROM ?= { te_io_seat_since = { WHO = c:ROM YEAR = 2004 } }
+		c:BUL ?= { te_io_seat_since = { WHO = c:BUL YEAR = 2004 } }
+		c:ALB ?= { te_io_seat_since = { WHO = c:ALB YEAR = 2009 } }
+		c:CRO ?= { te_io_seat_since = { WHO = c:CRO YEAR = 2009 } }
+		c:MON ?= { te_io_seat_since = { WHO = c:MON YEAR = 2017 } }
+		c:MKD ?= { te_io_seat_since = { WHO = c:MKD YEAR = 2020 } }
+		c:FIN ?= { te_io_seat_since = { WHO = c:FIN YEAR = 2023 } }
+		c:SWE ?= { te_io_seat_since = { WHO = c:SWE YEAR = 2024 } }
 	}
 	# csto
 	c:RUS ?= {
@@ -74,7 +93,6 @@ te_modern_start_found_organizations = {
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 902 }
 			set_variable = { name = te_io_sp value = 50 }
-			set_variable = { name = te_io_hy value = 2036 }
 			set_variable = { name = te_io_y0 value = 2002 }
 			set_variable = { name = te_io_u_1 value = 4 }
 			set_variable = { name = te_io_u_2 value = 3 }
@@ -101,7 +119,6 @@ te_modern_start_found_organizations = {
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 903 }
 			set_variable = { name = te_io_sp value = 50 }
-			set_variable = { name = te_io_hy value = 2036 }
 			set_variable = { name = te_io_y0 value = 1967 }
 			set_variable = { name = te_io_u_1 value = 4 }
 			set_variable = { name = te_io_u_2 value = 3 }
@@ -122,6 +139,12 @@ te_modern_start_found_organizations = {
 		c:TLS ?= { te_modern_start_take_seat = { CODE = 903 } }
 		c:VNM ?= { te_modern_start_take_seat = { CODE = 903 } }
 		te_io_activate = yes
+		c:BRU ?= { te_io_seat_since = { WHO = c:BRU YEAR = 1984 } }
+		c:VNM ?= { te_io_seat_since = { WHO = c:VNM YEAR = 1995 } }
+		c:LAO ?= { te_io_seat_since = { WHO = c:LAO YEAR = 1997 } }
+		c:BUR ?= { te_io_seat_since = { WHO = c:BUR YEAR = 1997 } }
+		c:CAM ?= { te_io_seat_since = { WHO = c:CAM YEAR = 1999 } }
+		c:TLS ?= { te_io_seat_since = { WHO = c:TLS YEAR = 2025 } }
 	}
 	# african_union
 	c:ETH ?= {
@@ -134,7 +157,6 @@ te_modern_start_found_organizations = {
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 904 }
 			set_variable = { name = te_io_sp value = 50 }
-			set_variable = { name = te_io_hy value = 2036 }
 			set_variable = { name = te_io_y0 value = 2002 }
 			set_variable = { name = te_io_u_1 value = 2 }
 			set_variable = { name = te_io_u_2 value = 2 }
@@ -199,6 +221,8 @@ te_modern_start_found_organizations = {
 		c:NER ?= { te_modern_start_may_take_seat = yes }
 		c:SUD ?= { te_modern_start_may_take_seat = yes }
 		te_io_activate = yes
+		c:SDS ?= { te_io_seat_since = { WHO = c:SDS YEAR = 2011 } }
+		c:MOR ?= { te_io_seat_since = { WHO = c:MOR YEAR = 2017 } }
 	}
 }
 
