@@ -92,7 +92,10 @@ class ModernStartForcesTest(unittest.TestCase):
         copy = body.search(read(MOD / "common" / "scripted_triggers" / name))[0]
         added = re.compile(r"\t+# Added: .*\n\t+te_modern_start_may_threaten_over_war = \{ TARGET = \$TARGET\$ \}\n")
         self.assertEqual(2, len(added.findall(copy)))
-        self.assertEqual(main, added.sub("", copy))
+        rivalry = re.compile(r"\t+# Added: .*\n\t+te_modern_start_may_threaten_over_rivalry = yes\n(?=\t+has_diplomatic_pact = "
+                             r"\{ who = \$TARGET\$ type = rivalry \}\n\t+OR = \{\n\t+nd_dispute_deployment_by)")
+        self.assertEqual(1, len(rivalry.findall(copy)))
+        self.assertEqual(main, rivalry.sub("", added.sub("", copy)))
         self.assertEqual(main.count("nd_dispute_war_with"), 2, "a third branch over a war needs the hold too")
 
     def test_armies_at_war_draft_on_their_own_scale(self):

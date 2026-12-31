@@ -1,4 +1,4 @@
-﻿# A copy of a trigger of the main mod's nuclear_deterrence_triggers.txt with one line added in two places. This file sorts before that
+﻿# A copy of a trigger of the main mod's nuclear_deterrence_triggers.txt with a line added in three places. This file sorts before that
 # one, and the first definition of a scripted trigger wins. test_modern_start_forces.py fails when the main mod's changes.
 
 # Country scope, the AI's: is a nuclear crisis with TARGET worth opening? In the fifth test game Russia opened one with Ukraine in
@@ -57,6 +57,8 @@ nd_ai_would_warn = {
 		# licences; and never as a bluff, which an Existential or No First
 		# Use doctrine makes of these.
 		AND = {
+			# Added: a country with a start arsenal makes no threat over a rival's claims, deployments or covert operations before 2036
+			te_modern_start_may_threaten_over_rivalry = yes
 			has_diplomatic_pact = { who = $TARGET$ type = rivalry }
 			OR = {
 				nd_dispute_deployment_by = { TARGET = $TARGET$ }
@@ -116,5 +118,15 @@ te_modern_start_may_threaten_over_war = {
 		NOT = { has_variable = te_modern_start_arsenal }
 		game_date >= 2036.1.1
 		nd_enemy_threatens_existence = { ENEMY = $TARGET$ }
+	}
+}
+
+# Country scope. False for a country with an arsenal of January 2026 until 2036. The start declares no rivalries, but the AI does within
+# months: in the thirtieth test game Russia threatened Japan over its claim on Sakhalin, in the twenty-fifth France, most likely over
+# its nuclear guarantee to Germany. Only the crisis is held back, not the claim, the deployment or the operation
+te_modern_start_may_threaten_over_rivalry = {
+	OR = {
+		NOT = { has_variable = te_modern_start_arsenal }
+		game_date >= 2036.1.1
 	}
 }

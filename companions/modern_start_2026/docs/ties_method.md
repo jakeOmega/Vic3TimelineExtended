@@ -14,7 +14,8 @@ months of war, and Israel and the Palestinians at +23.
   most of their allies, and were the likeliest to refuse them.
 - **A pair left out** starts at 0, as before.
 - **No rivalries are declared.** The main mod lets a nuclear power threaten a rival that claims its land, so a rivalry between India and
-  Pakistan could open a nuclear crisis in the first months.
+  Pakistan could open a nuclear crisis in the first months. The AI declares its own within months, so it is also held back from such threats
+  until 2036 ([forces_method.md](forces_method.md)).
 - **Thailand and Cambodia** have a truce for a year, for the ceasefire of December 27, 2025
   ([NPR](https://www.npr.org/2025/12/27/g-s1-103785/thailand-cambodia-new-ceasefire-agreement)).
 - **To watch:** bad relations may make an AI with a claim likelier to go to war. No new war began in the fifth game, without them.

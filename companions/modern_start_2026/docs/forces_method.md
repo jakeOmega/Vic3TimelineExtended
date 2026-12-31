@@ -136,6 +136,12 @@ that, because Ukraine's goal is Russian land by the main mod's reading and any d
 `00_a_te_modern_start_nuclear_triggers.txt` replaces the main mod's `nd_ai_would_warn`: the nine may still threaten whoever is out
 to end them, attacks someone they guarantee or strikes them in peacetime.
 
+**Nor over a rival's claims, deployments or covert operations before 2036.** The start declares no rivalries, but the AI does within months,
+and the main mod lets a nuclear power threaten a rival over these. In the thirtieth test game Russia, a rival of Japan's from January 20,
+opened a crisis on June 19 over Japan's claim on Sakhalin. In the twenty-fifth it opened one with France on September 14, twelve days after
+declaring France a rival, over a deployment; France's nuclear guarantee to Germany is the only one that fits. The same copy of
+`nd_ai_would_warn` holds these back. The claims, guarantees, bases and operations themselves stay possible.
+
 ## Known limits
 
 - China's build-up is held to 31 warheads before 2036, about 930 real ones, and comes only as far as the main mod's AI wants it.

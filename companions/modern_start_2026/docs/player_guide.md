@@ -128,6 +128,7 @@ of June 2026 and the Olympic Games of July 2028, and Saudi Arabia for the World'
 | Found a union such as Bharat, or free a whole empire at once | 2046 |
 | Found a new power bloc or a unified market | 2036 |
 | Strike first with nuclear weapons, or become a new nuclear power | 2036 |
+| Make a nuclear threat over a war that doesn't put its existence at stake, or over a rival's claims, deployments or covert operations | 2036 |
 
 You may do any of these when the main mod's own conditions are met.
 
