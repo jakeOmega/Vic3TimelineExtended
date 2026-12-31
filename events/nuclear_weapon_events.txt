@@ -1523,14 +1523,23 @@ nuclear_weapon_events.18 = {
 	# action could be taken against them over their bomb. The crisis charges
 	# the ultimatum's infamy and relations itself, and a yield freezes their
 	# programme for ten years; the flat setback below would double it. The
-	# AI issues it only when the crisis system's AI would.
+	# AI has the option only when the crisis system's AI would issue it. That
+	# test is in the trigger, not a weight of 0: with its other answers at 0
+	# or below as well, an AI can still take an option that weighs 0 (the
+	# Soviet Union and Britain's bomb at a taboo of 22, 1946 test game,
+	# 2026-12-31).
 	option = {
 		name = nuclear_weapon_events.18.opt_a
 		trigger = {
 			exists = scope:proliferating_country
 			nd_can_issue_proliferation_ultimatum = { TARGET = scope:proliferating_country }
+			OR = {
+				is_ai = no
+				nd_ai_would_issue_ultimatum = { TARGET = scope:proliferating_country }
+			}
 		}
 		highlighted_option = yes
+		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_weapon_events.18.opt_a; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 		nd_crisis_open = { TARGET = scope:proliferating_country PUBLIC = yes }
 		add_radicals = {
 			value = small_radicals
@@ -1554,21 +1563,23 @@ nuclear_weapon_events.18 = {
 				trigger = { ruler_is_cautious = yes }
 				add = -6
 			}
-			modifier = {
-				trigger = { NOT = { nd_ai_would_issue_ultimatum = { TARGET = scope:proliferating_country } } }
-				factor = 0
-			}
 		}
 	}
 
 	# Option A, where no crisis can be opened (no dispute over their bomb, a
 	# crisis already running, the cooldown, a pledge, no warheads to hand):
 	# the one-off public warning this option always was, under an honest
-	# name. It opens no crisis and stakes nothing on it (#430).
+	# name. It opens no crisis and stakes nothing on it (#430). It is a threat
+	# over a programme all the same, so the AI makes it only at the taboo that
+	# such threats wait for (nd_ai_upholds_nonproliferation).
 	option = {
 		name = nuclear_weapon_events.18.opt_a_sabre
 		trigger = {
 			has_modifier = nuclear_power
+			OR = {
+				is_ai = no
+				nd_ai_upholds_nonproliferation = yes
+			}
 			NOT = {
 				AND = {
 					exists = scope:proliferating_country
@@ -1577,6 +1588,7 @@ nuclear_weapon_events.18 = {
 			}
 		}
 		highlighted_option = yes
+		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_weapon_events.18.opt_a_sabre; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 		custom_tooltip = {
 			text = NW_PROLIF_ULTIMATUM_TT
 			if = {
@@ -1824,18 +1836,22 @@ nuclear_weapon_events.18 = {
 			base = 5
 			modifier = { trigger = { ruler_is_cautious = yes } add = 6 }
 			# A rival would rather act than lobby, unless lobbying means
-			# building the case against them at the Assembly (#448).
+			# building the case against them at the Assembly (#448); so would
+			# a country with the arsenal it wants. One term, so the weight
+			# never falls below 1: this is the answer left when every other
+			# one weighs 0, and an AI with no weight above 0 picks one anyway.
 			modifier = {
 				trigger = {
-					any_rival_country = { THIS = scope:proliferating_country }
-					NOT = { nuclear_program_can_refer_npt = yes }
-				}
-				add = -10
-			}
-			modifier = {
-				trigger = {
-					has_variable = nuclear_weapon_stockpile
-					var:nuclear_weapon_stockpile >= nuclear_ai_desired_stockpile
+					OR = {
+						AND = {
+							any_rival_country = { THIS = scope:proliferating_country }
+							NOT = { nuclear_program_can_refer_npt = yes }
+						}
+						AND = {
+							has_variable = nuclear_weapon_stockpile
+							var:nuclear_weapon_stockpile >= nuclear_ai_desired_stockpile
+						}
+					}
 				}
 				add = -4
 			}
