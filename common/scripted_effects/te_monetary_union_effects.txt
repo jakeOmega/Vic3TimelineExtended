@@ -660,7 +660,24 @@ te_mon_union_move_lean = {
 # survey found it; from there it fades. Call it on a member once the monetary
 # variables exist (its first monthly pulse has run) and the bloc's adopters are
 # in. docs/systems/mod_systems/monetary_policy.md, "What a start sets".
+#
+# The leader's count of adopters is brought up to date first: it is its own
+# monthly pulse's, and at a start it still reads 0, which made the peers' term 0
+# here and up to 15 a month later.
 te_mon_union_set_support = {
+	if = {
+		limit = { is_in_power_bloc = yes }
+		power_bloc = {
+			power_bloc_leader = {
+				save_scope_as = te_mon_survey_leader
+				set_variable = { name = te_mon_union_adopters value = 0 }
+			}
+			every_power_bloc_member = {
+				limit = { te_mon_is_union_adopter = yes }
+				scope:te_mon_survey_leader = { change_variable = { name = te_mon_union_adopters add = 1 } }
+			}
+		}
+	}
 	set_variable = {
 		name = te_mon_union_lean
 		value = {

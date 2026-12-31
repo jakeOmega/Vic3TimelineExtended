@@ -14,6 +14,17 @@ te_sx_cause_t = {
 		localization_key = te_sx_cause_1_gone
 	}
 	text = {
+		trigger = {
+			has_variable = te_sx_c5
+			has_variable = te_sx_aw
+		}
+		localization_key = te_sx_cause_5
+	}
+	text = {
+		trigger = { has_variable = te_sx_c5 }
+		localization_key = te_sx_cause_5_over
+	}
+	text = {
 		trigger = { has_variable = te_sx_c2 }
 		localization_key = te_sx_cause_2
 	}

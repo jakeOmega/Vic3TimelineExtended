@@ -19,7 +19,23 @@ class World(Script):
     def test(self, key, op, val, scope, root):
         if key == "tenure_in_current_power_bloc_years":
             return getattr(scope, "years", 0) >= float(val)
+        if key == "exists":
+            return val == "power_bloc" or (val == "market.owner" and hasattr(scope, "market_owner")) or (
+                val.startswith("var:") and val[4:] in scope.vars)
+        if key == "country_rank":
+            return False
+        if val == "power_bloc.power_bloc_leader":
+            owner = scope.vars[key[4:]] if key.startswith("var:") else scope.market_owner
+            return owner is scope.bloc.leader
         return super().test(key, op, val, scope, root)
+
+    def statement(self, key, val, scope, root):
+        if key == "power_bloc" and val[0][0] == "power_bloc_leader":
+            self.execute(val[0][2], scope.bloc.leader, root)
+            val = val[1:]
+        if key.startswith("scope:"):
+            return self.execute(val, self.saved[key[6:]], root)
+        return super().statement(key, val, scope, root)
 
     def number(self, value, scope, root):
         if value == "power_bloc.num_power_bloc_members":
@@ -35,7 +51,7 @@ class EntryTest(unittest.TestCase):
         self.s.stub_values.update(te_mon_union_support_politics=0, te_mon_credibility_c_own=0.4)
         self.s.stub_triggers.update({name: lambda scope: False for name in (
             "te_mon_is_command", "te_mon_is_dollarised", "te_mon_is_on_currency_board", "te_mon_has_anchor_peg",
-            "te_mon_union_leader_is_liked", "te_mon_union_leader_is_disliked", "te_mon_union_leader_is_pressing")})
+            "te_mon_has_valid_peg_article", "te_mon_union_leader_is_liked", "te_mon_union_leader_is_disliked", "te_mon_union_leader_is_pressing")})
         self.leader = union(2)
         self.member = Country("member", 1e9, te_mon_union_member=0, te_mon_anchor_kind=0, te_inflation=2)
         self.member.bloc = self.leader.bloc
@@ -97,13 +113,38 @@ class EntryTest(unittest.TestCase):
         self.assertAlmostEqual(self.value("te_mon_union_adopt_radicals"), 0.10)
 
     def test_a_starts_survey_reads_back(self):
-        # set_variable's math block, evaluated as the effect does.
         self.s.stub_values["te_mon_union_support_politics"] = 7
-        body = field(self.s.effects["te_mon_union_set_support"][0][2], "value")
         for survey in (30, 57, 72):
-            filled = [(k, op, str(survey) if v == "$TO$" else v) for k, op, v in body]
-            self.member.vars["te_mon_union_lean"] = self.s.value(filled, self.member, self.member)
+            self.s.run("te_mon_union_set_support", self.member, TO=str(survey))
             self.assertAlmostEqual(self.value("te_mon_union_support"), survey)
+
+    def test_a_start_need_not_wait_for_the_leaders_count(self):
+        # Found by Modern Day: set while the leader's count still read 0, support came out up to 15 too high.
+        self.s.stub_values["te_mon_union_support_politics"] = 7
+        self.leader.vars["te_mon_union_adopters"] = 0
+        self.s.run("te_mon_union_set_support", self.member, TO="34")
+        self.assertEqual(self.leader.vars["te_mon_union_adopters"], 1)      # the live number
+        self.assertAlmostEqual(self.value("te_mon_union_support"), 34)
+
+    def test_an_ai_does_not_adopt_against_its_people(self):
+        s = self.s
+        s.stub_values.update(te_mon_union_government_clout=0.5)
+        self.member.market_owner = self.leader
+        for leaning, line in ((-1, 50), (0, 50), (0.5, 42.5), (1, 35)):
+            s.stub_values["te_mon_union_government_leaning"] = leaning
+            self.assertAlmostEqual(self.value("te_mon_union_ai_adopt_at"), line)
+            s.stub_values["te_mon_union_support"] = line - 1
+            self.assertLessEqual(self.value("te_mon_union_adopt_score"), 0)
+        # What the line does not replace: the terms still have to be worth it.
+        s.stub_values["te_mon_union_support"] = 60
+        self.assertGreater(self.value("te_mon_union_adopt_score"), 0)
+
+    def test_a_peg_to_the_leaders_money_does_not_block_adopting(self):
+        self.s.stub_triggers["te_mon_has_anchor_peg"] = lambda scope: scope.vars.get("te_mon_anchor_kind") == 1
+        self.member.vars["te_mon_anchor_kind"] = 1
+        for anchor, fits in ((self.leader, True), (Country("third", 1e9), False)):
+            self.member.vars["te_mon_anchor"] = anchor
+            self.assertEqual(self.check("te_mon_union_regime_fits"), fits)
 
     def test_the_text_states_the_scripts_figures(self):
         loc = english()

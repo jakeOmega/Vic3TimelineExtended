@@ -56,7 +56,7 @@ class FilesTest(unittest.TestCase):
 
     def test_loc(self):
         loc = "\n".join(path.read_text(encoding="utf-8-sig") for path in (ROOT / "localization" / "english").glob("*.yml"))
-        for key in ("te_party_views", *(f"te_party_issue_{issue}" for issue in g.ISSUES)):
+        for key in ("te_party_views", *(f"notification_te_party_split_notice_{part}" for part in ("name", "desc", "tooltip")), *(f"te_party_issue_{issue}" for issue in g.ISSUES)):
             self.assertTrue(f'\n {key}:0 "' in loc, key)
 
 
@@ -75,6 +75,25 @@ class LeadersTest(unittest.TestCase):
     def test_an_issue_of_the_day_can_turn_a_group(self):
         self.assertNotEqual("green", model.modern_party("petty_bourgeoisie", "environmentalists"))
         self.assertEqual("green", model.modern_party("petty_bourgeoisie", "environmentalists", issue="environment"))
+
+    @staticmethod
+    def splits(kind, leader, clout=0.18, laws=model.MODERN_LAWS):
+        groups = {g: (model.NEW[g], leader if g == kind else "moderate", clout if g == kind else model.MODERN_CLOUT[g]) for g in model.GROUPS}
+        country = model.Country("XXX", laws, groups, techs=None, year=2026)
+        model.settle(country)
+        return model.split(country.groups[kind])
+
+    def test_members_a_leader_took_along_help_the_party_they_like_better(self):
+        party, push = self.splits("petty_bourgeoisie", "liberal_leader")
+        self.assertEqual("conservative", party)
+        self.assertGreater(push, 0.1)
+        self.assertLessEqual(push, 0.2)
+        self.assertLess(self.splits("petty_bourgeoisie", "liberal_leader", clout=0.1)[1], push)
+
+    def test_no_split_without_a_quarrel(self):
+        for kind in model.GROUPS:
+            self.assertIsNone(self.splits(kind, "moderate"), f"{kind}: a Moderate has no views to disagree with")
+        self.assertIsNone(self.splits("petty_bourgeoisie", "liberal_leader", clout=0.06), "a small group")
 
     def test_parties_of_notables_have_no_platform(self):
         """Under Landed Voting nobody moves; under Wealth Voting only a leader with strong views could."""
@@ -98,6 +117,13 @@ class RefreshTest(unittest.TestCase):
         for pulse in ("on_game_started_after_lobby", "on_monthly_pulse_country"):
             self.assertRegex(text, rf"(?m)^{pulse} = \{{")
         self.assertEqual(2, len(re.findall("te_party_views_refresh = yes", text)))
+
+    def test_the_split_is_counted_once_a_campaign(self):
+        text = read("common/on_actions/te_party_views_on_actions.txt")
+        opened, refresh, closed = (text.index(line) for line in ("set_variable = te_party_split_open", "\t\tte_party_views_refresh = yes\n\t\tif",
+                                                                 "remove_variable = te_party_split_open"))
+        self.assertTrue(opened < refresh < closed)
+        self.assertRegex(text, r"NOT = \{ has_variable = te_party_split_done \}")
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ te_sx_any_cause = {
 		has_variable = te_sx_c2
 		has_variable = te_sx_c3
 		has_variable = te_sx_c4
+		has_variable = te_sx_c5
 	}
 }
 # Country scope: a cause stands that S may sanction it for. Seized property is its claimant's alone. S = a country.
@@ -16,9 +17,41 @@ te_sx_cause_for = {
 		has_variable = te_sx_c1
 		has_variable = te_sx_c2
 		has_variable = te_sx_c4
+		has_variable = te_sx_c5
 		AND = {
 			has_variable = te_sx_c3
 			var:te_nz_claimant ?= $S$
+		}
+	}
+}
+# Scope: a play, with scope:initiator and scope:target. The war it opens is one of aggression: against a recognized country,
+# and neither a civil war, a subject's fight with its overlord, nor for one of the ends below.
+te_sx_play_aggression = {
+	scope:target = { is_country_type = recognized }
+	NOR = {
+		scope:initiator = { is_revolutionary = yes }
+		scope:initiator = { is_secessionist = yes }
+		scope:initiator = { is_subject_of = scope:target }
+		scope:target = { is_revolutionary = yes }
+		scope:target = { is_secessionist = yes }
+		# Who is attacked is fighting a war of aggression itself.
+		scope:target = { has_variable = te_sx_aw }
+		te_io_play_no_attack = yes
+		is_diplomatic_play_type = dp_liberate_subject
+		is_diplomatic_play_type = dp_liberate_country
+		is_diplomatic_play_type = dp_independence
+		is_diplomatic_play_type = dp_te_independence_war
+		is_diplomatic_play_type = dp_te_colonial_uprising
+		is_diplomatic_play_type = dp_increase_autonomy
+		is_diplomatic_play_type = dp_leave_power_bloc
+		is_diplomatic_play_type = dp_contain_threat
+		# Its land back, from who took it by war. A claim alone is no excuse.
+		AND = {
+			un_force_play_opens_with_return_state = yes
+			scope:target = {
+				has_variable_list = te_sx_from
+				is_target_in_variable_list = { name = te_sx_from target = scope:initiator }
+			}
 		}
 	}
 }
@@ -106,6 +139,13 @@ te_sx_ai_cares = {
 		AND = {
 			scope:te_sx_t = { has_variable = te_sx_c4 }
 			"relations(scope:te_sx_t)" <= relations_threshold:poor
+		}
+		scope:te_sx_t = {
+			has_variable = te_sx_c5
+			var:te_sx_av ?= {
+				is_country_alive = yes
+				te_sx_friend = yes
+			}
 		}
 	}
 }
