@@ -23,6 +23,7 @@ te_modern_start_nations_opening = {
 	te_modern_start_no_designs_in_unions = yes
 	c:USA ?= {
 		trigger_event = { id = te_modern_start_nations.15 days = 1 }
+		trigger_event = { id = te_modern_start_nations.16 days = 1 }
 		trigger_event = { id = te_modern_start_nations.3 days = 1 }
 		trigger_event = { id = te_modern_start_nations.4 days = 3 }
 		# The methods that need electricity. The game takes them out of use where a state has none, so they are tried as the game opens and again. Until they ran, the mines and

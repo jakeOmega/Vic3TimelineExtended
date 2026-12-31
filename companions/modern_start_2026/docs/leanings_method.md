@@ -23,12 +23,13 @@ Virginia. The whole country was 55 to 45 for them, and 59 to 41 by December.
 
 - **The aim** is each party's share of the two-party vote for president in 2024, the last election before the start. The
   Republicans had 50.7% of it.
-- **The leanings** are fitted (`build_leanings.py fit`) so that the average of three saves of test game 33 (February, July and
-  September 2, 2026) meets the aim. That game had the main mod's pulls of schooling, minorities and faith, and no leanings. A save lists how many
-  of each pop back each group. Fit again when the parties, the professions or the pull of the groups change much.
-- Worked out on those saves, the average state is off its aim by 2.1 points in February, 0.8 in July and 1.8 in September, weighted by votes, and 50, 50 and
+- **The leanings** are fitted so that the average of three saves of test game 33 (February, July and September 2, 2026) meets the aim. That
+  game had the main mod's pulls of schooling, minorities and faith, and no leanings. A save lists how many of each pop back each group. Its states didn't
+  open with skills by their graduates yet ([graduates_method.md](graduates_method.md)), so what those change was worked out first, by the main mod's own two
+  terms. The next fit can go straight from the saves (`build_leanings.py fit`). Fit again when the parties, the professions or the pull of the groups change much.
+- Worked out on those saves, the average state is off its aim by 2.2 points in February, 0.8 in July and 1.8 in September, weighted by votes, and 50, 50 and
   48 of 51 have their real winner. The country as a whole opens at 47% Democratic and stands at 51% in September.
-- **They are smaller than before.** A state's leaning is 1.6 times on average, up or down, and was 2.1 with the fit to test game 25; 40 states are within twice, 27
+- **They are smaller than before.** A state's leaning is 1.6 times on average, up or down, and was 2.1 with the fit to test game 25; 42 states are within twice, 27
   before.
 - **Out of reach:** Vermont and the District of Columbia, at the limit of 6. Vermont comes out 11 to 13 points short of the aim and is still Democratic, the
   District 13 to 27 short.
@@ -61,20 +62,23 @@ out too much, most likely because people hadn't all moved yet.
 
 ## What the leanings still stand in for
 
-What is left of the gap in game 33's July save, state by state, follows causes that could be modeled instead. Shares of the variance, by regression
-over the fifty states, each line with those above it:
+What is left of the gap in game 33's July save goes along with a few things, by regression over the fifty states (share of the variance, each line with those
+above it). That a thing goes along with the gap doesn't mean that modeling it closes the gap:
 
-| Cause | Explained | In the game | In reality |
+| | Goes along with | In the game | In reality |
 |---|---|---|---|
-| Schooling | 41% | the pull of schooling ranges from 0.29 to 0.37 | 24 to 51% of a state's adults have a bachelor's degree |
+| Schooling | 41% | its pull ranged from 0.29 to 0.37 | 24 to 48% of a state's adults have a bachelor's degree |
 | Farming | 63% | too many farmers and peasants in the north: 27% in Vermont, 23% in Oregon | 1 to 3% |
 | Faith | 68% | the Devout and the clergy hardly differ by state | weekly worship ranges widely |
 
 Besides those, African Americans back the groups of the Democrats at 57%, where about 86% voted so (the District, Maryland, Delaware); Cuban Americans count
 as Caribbean and back them at 66% (Florida); and residents without citizenship count like voters (Texas).
 
-The first is a starting fact: each state's skills in Letters and Science from its people's real degrees. It would serve other countries as well, and the
-leanings could then be fitted again, smaller.
+**Schooling has been tried.** With each state's skills by its graduates the pull ranges from 0.19 to 0.43 in the states and 0.53 in the District. Worked out on the
+July save, that brings the average state only from 6.3 to 6.2 points off. Massachusetts and West Virginia move apart by 14 points
+instead of 11; in 2024 it was 34. A stronger pull wouldn't do it: at two to five times the main mod's figures the states miss by more, not less. The pull acts
+on five professions and on the workers of the lower strata, while in reality graduates and others differ in every line of work. The next to try
+are the farmers and peasants of the north and how African Americans vote.
 
 ## The last election's date
 

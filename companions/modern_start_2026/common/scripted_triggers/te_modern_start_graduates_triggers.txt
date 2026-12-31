@@ -1,0 +1,7 @@
+﻿# State scope
+te_modern_start_has_graduates_and_skills = {
+	has_variable = te_modern_start_graduates
+	has_variable = te_dg_sk_w
+	has_variable = te_dg_sk_letters
+	has_variable = te_dg_sk_science
+}

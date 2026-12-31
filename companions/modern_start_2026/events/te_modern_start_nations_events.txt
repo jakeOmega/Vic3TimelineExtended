@@ -239,3 +239,13 @@ te_modern_start_nations.15 = {
 		}
 	}
 }
+
+# January 2: each state's skills by its graduates, once the census of the opening day has run
+te_modern_start_nations.16 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_graduates = yes
+	}
+}
