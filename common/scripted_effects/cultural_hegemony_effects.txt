@@ -385,6 +385,7 @@ ch_effect_increase_program_funding = {
 		ch_add_influence_pending = { COST = ch_program_funding_influence_cost }
 
 		ch_set_display_state = yes
+		te_seat_refresh = yes
 	}
 	custom_tooltip = ch_policy_funding_step_tt
 }
@@ -395,23 +396,23 @@ ch_effect_decrease_program_funding = {
 		clamp_variable = { name = ch_program_funding_level min = 0 max = ch_program_funding_max_level }
 
 		ch_set_display_state = yes
+		te_seat_refresh = yes
 	}
 	custom_tooltip = ch_policy_funding_step_tt
 }
 
-# The outreach's cost (ch_world_exposition_cost, one funding step's worth) is
-# declared beside it while it runs. Its preview sits on the country, where
-# ch_program_funding_cost_mult can read gdp; the entry passes it on to the
-# country all the same.
+# The outreach's cost is art, which the Seat of Government buys while it runs
+# (te_seat_refresh); its tooltip says how much.
 ch_effect_world_exposition = {
 	show_as_tooltip = {
 		je:je_cultural_hegemony ?= { add_modifier = { name = ch_world_exposition } }
-		add_modifier = { name = ch_world_exposition_cost multiplier = ch_program_funding_cost_mult }
 	}
+	custom_tooltip = ch_policy_outreach_cost_tt
 	hidden_effect = {
 		set_variable = { name = ch_world_exposition_on value = yes }
 		ch_add_influence_pending = { COST = ch_program_influence_cost }
 		ch_set_display_state = yes
+		te_seat_refresh = yes
 	}
 }
 
@@ -422,19 +423,21 @@ ch_effect_disable_world_exposition = {
 	}
 	hidden_effect = {
 		ch_set_display_state = yes
+		te_seat_refresh = yes
 	}
 }
 
 ch_effect_sponsor_orgs = {
 	custom_tooltip = ch_policy_sponsor_orgs_does_tt
 	show_as_tooltip = {
-		add_modifier = { name = ch_sponsor_orgs_cost multiplier = ch_program_funding_cost_mult }
 		add_modifier = { name = ch_sponsor_orgs_influence }
 	}
+	custom_tooltip = ch_policy_sponsor_orgs_cost_tt
 	hidden_effect = {
 		set_variable = { name = ch_sponsor_orgs_on value = yes }
 		ch_add_influence_pending = { COST = ch_program_influence_cost }
 		ch_set_display_state = yes
+		te_seat_refresh = yes
 	}
 }
 
@@ -445,6 +448,7 @@ ch_effect_disable_sponsor_orgs = {
 	}
 	hidden_effect = {
 		ch_set_display_state = yes
+		te_seat_refresh = yes
 	}
 }
 

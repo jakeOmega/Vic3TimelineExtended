@@ -265,8 +265,8 @@ ch_active_cultural_protectionism = {
 }
 
 # Is programme funding in force? je_cultural_hegemony declares
-# ch_cultural_program_funding and ch_cultural_program_funding_cost while it is:
-# the Ministry of Culture law and at least one funding step (the gate the old
+# ch_cultural_program_funding while it is, and the Seat of Government buys its
+# art (ch_programs_art_units): the Ministry of Culture law and at least one funding step (the gate the old
 # monthly re-add had).
 ch_program_funding_in_force = {
 	has_law = law_type:law_ministry_of_culture
@@ -285,6 +285,24 @@ ch_trails_hegemon = {
 	has_journal_entry = je_cultural_hegemony
 	has_variable = ch_benchmark_applied
 	var:ch_benchmark_applied >= 0.1
+}
+
+# Can this AI country carry another funding step's art, or the outreach's: a
+# weekly surplus above its price today, and the whole bill still under
+# ch_ai_art_bill_start? The second is the same bill for Sponsor Kindred
+# Organizations, and the last asks whether to give one up.
+# Scope: country.
+ch_ai_can_buy_program_art = {
+	net_fixed_income > ch_program_art_step_money
+	ch_ai_art_bill_with_step < ch_ai_art_bill_start
+}
+
+ch_ai_can_buy_sponsor_art = {
+	ch_ai_art_bill_with_sponsor < ch_ai_art_bill_start
+}
+
+ch_ai_art_bill_too_high = {
+	ch_programs_art_money > ch_ai_art_bill_stop
 }
 
 ch_shown_world_exposition = {
