@@ -1902,6 +1902,8 @@ te_grid_weather_effect = {
 		random = {
 			chance = te_grid_weather_chance
 			te_grid_cut_lines_effect = { WHY = weather DAYS = 40 }
+			# One line an outage, to count how often weather strikes (docs/testing/power-grid-playtest.md).
+			debug_log = "TE_GRID weather_cut state=[THIS.GetState.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString] supply_over_demand=[THIS.Var('te_grid_region_ratio').GetValue|2]"
 			if = {
 				limit = { state_population >= te_grid_weather_tells }
 				owner = { post_notification = te_grid_cut_weather_notice }
