@@ -3693,7 +3693,7 @@ modifications = {
             ("law_pro_natalist_subsidies", "neutral"),
             ("law_state_sponsored_family_planning", "approve"),
             ("law_population_control_measures", "approve"),
-            ("law_communal_child_rearing", "strongly_approve"),
+            ("law_communal_child_rearing", "approve"),
         ],
         "lawgroup_policing": private_policing_disapprove + [
             ("law_no_police", "strongly_disapprove"),

@@ -16421,7 +16421,7 @@ REPLACE:ideology_revolutionary_socialist_movement = {
 		law_pro_natalist_subsidies = neutral
 		law_state_sponsored_family_planning = approve
 		law_population_control_measures = approve
-		law_communal_child_rearing = strongly_approve
+		law_communal_child_rearing = approve
 	}
 	lawgroup_genetic_rights = {
 		law_traditional_heredity = neutral

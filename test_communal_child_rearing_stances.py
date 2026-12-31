@@ -13,6 +13,7 @@ STANCES = {
     "ideology_vanguardist": "neutral",
     "ideology_communist_leader": "neutral",
     "ideology_communist_movement": "approve",
+    "ideology_revolutionary_socialist_movement": "approve",
     "ideology_anarchist": "approve",
     "ideology_anarchist_movement": "approve",
     "ideology_utopian": "strongly_approve",
