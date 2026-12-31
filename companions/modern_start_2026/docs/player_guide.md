@@ -92,6 +92,12 @@ of many: Russia has 147, the United States 123, China 21, France 10, Britain 8, 
 Until 2036 the AI keeps them, adds at most half as many again and never strikes first, and no other AI country builds a bomb.
 None of that binds a player.
 
+### Research under way
+
+Eleven countries open partway through technologies they lead in. The United States has 40% of AI Agents and of Autonomous Vehicles
+and a start on six more, and China has begun six. The rest have one to three each: Russia, for example, has 40% of Advanced
+Fission, Estonia 40% of Universal Digital Identity and Singapore 30% of Lab-Grown Food. The progress waits until you research the technology.
+
 ### Money, climate and space
 
 - Inflation, interest rates, currency pegs and public debts are those of the day. Many rich countries open deep in debt.
