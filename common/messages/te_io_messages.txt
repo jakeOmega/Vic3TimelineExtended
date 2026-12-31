@@ -81,6 +81,14 @@ te_io_msg_embargo = {
 	color = bad
 }
 
+# The cause of our members' embargo is gone, and the embargo with it.
+te_io_msg_cause_gone = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
 # One of ours has a new chair.
 te_io_msg_chair = {
 	type = country

@@ -289,7 +289,7 @@ te_io_dues_asked = {
 	if = {
 		limit = { var:te_io_dp >= 1 }
 		if = {
-			limit = { var:te_io_u_16 = 1 }
+			limit = { var:te_io_u_16 ?= 1 }
 			every_in_list = {
 				variable = te_io_m
 				limit = { te_io_brought = no }
@@ -298,7 +298,7 @@ te_io_dues_asked = {
 			divide = var:te_io_dp
 		}
 		else_if = {
-			limit = { var:te_io_u_16 = 2 }
+			limit = { var:te_io_u_16 ?= 2 }
 			value = te_io_fund_most
 			subtract = te_io_fund_now
 			divide = var:te_io_dp
@@ -404,13 +404,13 @@ te_io_dues_good_3 = {
 te_io_dues_view = {
 	value = 0
 	if = {
-		limit = { scope:te_io_o.var:te_io_u_15 >= 2 }
+		limit = { scope:te_io_o.var:te_io_u_15 ?= { this >= 2 } }
 		if = {
-			limit = { scope:te_io_o.var:te_io_u_16 = 1 }
+			limit = { scope:te_io_o.var:te_io_u_16 ?= 1 }
 			value = te_io_dues_good_1
 		}
 		else_if = {
-			limit = { scope:te_io_o.var:te_io_u_16 = 2 }
+			limit = { scope:te_io_o.var:te_io_u_16 ?= 2 }
 			value = te_io_dues_good_2
 		}
 		else = {
@@ -422,7 +422,7 @@ te_io_dues_view = {
 			subtract = 5
 		}
 		if = {
-			limit = { scope:te_io_o.var:te_io_u_15 = 2 }
+			limit = { scope:te_io_o.var:te_io_u_15 ?= 2 }
 			multiply = 0.4
 		}
 	}
@@ -457,14 +457,24 @@ te_io_dues_view_new = {
 }
 # Rules 15 and 16 once the motion in hand is carried. Scope: organization.
 te_io_dues_next = {
-	value = var:te_io_u_15
+	# 1 in a save from before the rule, until the month fills it in (te_io_rules_fill).
+	value = 1
+	if = {
+		limit = { has_variable = te_io_u_15 }
+		value = var:te_io_u_15
+	}
 	if = {
 		limit = { var:te_io_mr ?= 15 }
 		value = var:te_io_mv
 	}
 }
 te_io_use_next = {
-	value = var:te_io_u_16
+	# 1 in a save from before the rule, until the month fills it in (te_io_rules_fill).
+	value = 1
+	if = {
+		limit = { has_variable = te_io_u_16 }
+		value = var:te_io_u_16
+	}
 	if = {
 		limit = { var:te_io_mr ?= 16 }
 		value = var:te_io_mv

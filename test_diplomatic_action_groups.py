@@ -28,7 +28,7 @@ KEY = re.compile(r"EqualTo_string\( DiplomaticAction\.GetType\.GetKey, '(\w+)' \
 # The mod's General actions that stay in General. A new action goes here, or into a group's template and
 # te_da_in_general.
 STAYS_GENERAL = {
-    "decolonize_diplo_action", "diplomatic_alignment",
+    "decolonize_diplo_action", "diplomatic_alignment", "embargo",
     "humanitarian_aid", "irr_seek_war_blessing",
     "da_stake_colonial_claim", "te_io_ask_vote_against_action", "te_io_ask_vote_for_action",
     "te_cfl_armistice_action", "te_df_back_action", "te_df_oppose_action", "te_px_arms_action", "te_px_offer_action",
