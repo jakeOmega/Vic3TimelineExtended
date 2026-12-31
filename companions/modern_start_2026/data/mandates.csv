@@ -1,0 +1,132 @@
+tag,act,score,sources,note
+ABK,none,,,"Uses the ruble, and its bank sets no rates"
+ALB,prices,0.8,garriga_2025,
+ARG,jobs,0.4,bcra_charter_2012;bcra_charter_2026;garriga_2025,"Prices, employment and development side by side. The value of money comes first only since December 2026"
+ARM,prices,1,garriga_2025,
+AST,jobs,0.4,rba_statement_2025;garriga_2025,"""Both price stability and full employment"", and the bank calls it a dual mandate"
+ATG,prices,0.6,garriga_2025,
+AUS,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+BAH,jobs,0.4,garriga_2025,Tied to the dollar
+BEL,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+BEN,prices,0.8,garriga_2025,
+BGD,jobs,0.4,bangladesh_bank_order;garriga_2025,"A stable value of money, toward the growth of the country's resources"
+BHT,prices,0.6,garriga_2025,
+BHU,prices,0.6,garriga_2025,
+BLZ,prices,0.6,garriga_2025,
+BOL,prices,0.8,garriga_2025,
+BOS,prices,1,garriga_2025,
+BRB,prices,0.8,garriga_2025,
+BRZ,prices,1,garriga_2025,
+BST,prices,0.8,garriga_2025,
+BUL,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+CAN,prices,0.4,boc_framework_2021;garriga_2025,"The act names prices and jobs alike, but the agreement in force makes low inflation the primary objective"
+CEY,prices,0.6,garriga_2025,
+CHL,prices,0.6,garriga_2025,
+CIV,prices,0.8,garriga_2025,
+CLM,prices,0.8,garriga_2025,
+CMO,prices,0.4,bcc_statutes;garriga_2025,"The stability of the currency, the rest without prejudice to it"
+COS,prices,0.6,garriga_2025,
+CPV,prices,0.6,garriga_2025,
+CRO,prices,0.8,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+CYP,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+CZE,prices,0.6,garriga_2025,
+DEN,prices,0.6,garriga_2025,
+DMA,prices,0.6,garriga_2025,
+DOM,prices,0.6,garriga_2025,
+ECU,jobs,0.4,garriga_2025,Uses the dollar
+ELS,prices,0.6,garriga_2025,
+EST,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+FIN,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+FJI,prices,0.6,garriga_2025,
+FRA,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+GBR,prices,0.6,garriga_2025,
+GEO,prices,0.6,garriga_2025,
+GER,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+GHA,prices,0.6,garriga_2025,
+GMB,prices,0.6,garriga_2025,
+GRD,prices,0.6,garriga_2025,
+GRE,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+GUA,prices,0.6,garriga_2025,
+GUY,prices,0.6,garriga_2025,
+HON,prices,0.6,garriga_2025,
+HUN,prices,0.8,garriga_2025,
+ICL,prices,0.6,garriga_2025,
+IDN,prices,0.6,garriga_2025,
+IRE,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+IRQ,prices,0.4,cbi_law_2004;garriga_2025,"Price stability first, growth and employment subject to it"
+ISR,prices,0.6,garriga_2025,
+ITA,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+JAM,prices,0.8,garriga_2025,
+JAP,prices,0.6,garriga_2025,
+KEN,prices,0.4,cbk_act;garriga_2025,"Price stability is the principal object, growth and employment come after it"
+KNA,prices,0.6,garriga_2025,
+KOS,none,,,"Uses the euro, and its bank sets no rates"
+LAT,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+LCA,prices,0.6,garriga_2025,
+LEB,jobs,0,garriga_2025,"Several aims and prices not among them, by the score. Tied to the dollar"
+LIB,prices,0.6,garriga_2025,
+LIT,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+LUX,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+MCR,none,,,"Uses the dollar, and its banking board sets no rates"
+MEX,prices,0.6,garriga_2025,
+MGL,prices,0.6,garriga_2025,
+MHL,none,,,Uses the dollar and has no central bank
+MKD,prices,0.6,garriga_2025,
+MLD,prices,0.6,garriga_2025,
+MLT,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+MLY,prices,0.6,garriga_2025,
+MOL,prices,0.6,garriga_2025,
+MON,prices,0.6,garriga_2025,
+MOZ,prices,0.8,garriga_2025,
+MRT,prices,0.6,garriga_2025,
+MUS,jobs,0.4,bom_act_2023;garriga_2025,"One object: price stability and ""orderly and balanced economic development"""
+MWI,prices,1,garriga_2025,
+NEP,prices,0.6,garriga_2025,
+NET,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+NIG,prices,0.6,garriga_2025,
+NMB,prices,0.6,garriga_2025,
+NOR,prices,0.4,norges_regulation;norges_bank_act;garriga_2025,"Its rule is called inflation targeting: 2%, flexible enough to help output and jobs"
+NRU,none,,,Uses the Australian dollar and has no central bank
+NZL,prices,0.6,garriga_2025,
+PAK,prices,0.6,garriga_2025,
+PEU,prices,1,garriga_2025,
+PHI,prices,0.4,ra_11211;garriga_2025,Price stability is the primary objective
+PNM,none,0.4,,Uses the dollar and has no central bank
+POL,prices,0.6,garriga_2025,
+POR,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+PPU,prices,0.4,cba_2024;garriga_2025,Price stability is primary since the amendment of 2024
+PRG,prices,0.6,garriga_2025,
+ROM,prices,1,garriga_2025,
+SAF,prices,0.6,garriga_2025,
+SEN,prices,0.8,garriga_2025,
+SER,prices,0.6,garriga_2025,
+SGP,prices,0.6,garriga_2025,
+SIA,prices,0.6,garriga_2025,
+SIL,prices,0.4,bsl_policy;garriga_2025,Price stability is the primary objective
+SKO,prices,0.6,garriga_2025,
+SLB,prices,0.6,garriga_2025,
+SLO,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+SLV,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+SOL,prices,,wp_somaliland_bank,Stable prices are the first of three aims
+SPA,prices,0.6,tfeu_127;garriga_2025,The euro: one bank and one mandate for all
+SRN,prices,0.6,garriga_2025,
+STP,prices,0.6,garriga_2025,
+SWE,prices,0.6,garriga_2025,
+SWI,prices,0.8,garriga_2025,
+SYC,prices,0.6,garriga_2025,
+TGO,prices,0.8,garriga_2025,
+TLS,prices,0.8,garriga_2025,
+TNC,none,,,"Uses the lira, and its bank sets no rates"
+TNG,prices,0.6,garriga_2025,
+TSW,prices,0.6,garriga_2025,
+TTO,jobs,0.4,cbtt_what_we_do;garriga_2025,"Monetary stability, and conditions ""favourable to the economy"""
+TUN,prices,0.6,garriga_2025,
+TVL,none,0,,Uses the Australian dollar and has no central bank
+TWN,prices,0.6,garriga_2025,
+UKR,prices,0.8,garriga_2025,
+URU,prices,0.4,bcu_charter;garriga_2025,Stable prices that contribute to growth and employment
+USA,jobs,0.4,fed_mandate;garriga_2025,"""Maximum employment, stable prices"": the law ranks neither first"
+VCT,prices,0.6,garriga_2025,
+VNT,prices,0.6,garriga_2025,
+WSM,prices,0.6,garriga_2025,
+ZMB,prices,0.8,garriga_2025,

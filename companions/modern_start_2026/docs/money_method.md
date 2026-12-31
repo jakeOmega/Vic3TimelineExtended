@@ -2,7 +2,8 @@
 
 `data/money.csv` has one row for each country except Cuba, North Korea and Eritrea, whose plans set prices.
 `tools/build_money.py` checks it and writes `common/history/countries/zz_te_modern_start_money.txt` and
-`common/history/treaties/te_modern_start_money_treaties.txt`. Not played yet.
+`common/history/treaties/te_modern_start_money_treaties.txt`. `data/mandates.csv` says what each independent central bank answers for,
+and goes into `common/scripted_effects/te_modern_start_central_bank_table.txt`.
 
 ## Inflation
 
@@ -31,6 +32,28 @@ There are no price controls as in the 1946 start, because banks in 2026 fight in
   slump for five or more. **Look for this in a test game.** If it cripples them, controls as in 1946 are the way out.
 - Iran and Venezuela, without the crisis, fall below zero within two years, faster than is likely.
 
+## What the central banks answer for
+
+Under Central Bank Independence the main mod asks what the bank is for (`te_mandate.1`) until the law carries an act. In 2026 that was
+settled long ago, so the 131 countries with that law open with their act, and the bank already runs it. The event's year of waiting and
+its interest groups' approval are left out. The act can't be repealed for five years, as after the event.
+
+- **`prices`, the Inflation Targeting Act (114 countries)**: the bank's law puts stable prices, or a stable currency, first or alone. The
+  starting point is Garriga's score for a central bank's objectives in 2023 (`score`): 0.6 or more means that no aim in the law conflicts
+  with stable prices. The euro's members all have it, by Article 127 of the EU treaty.
+- **`jobs`, the Dual Mandate Act (9)**: the law sets jobs, growth or development beside prices and ranks neither first. The United
+  States, Australia, Argentina, Bangladesh, Mauritius, Trinidad and Tobago, the Bahamas, Ecuador and Lebanon.
+- **Scores of 0.4 or less were read one by one**, in the law or the bank's own words. Canada, Kenya, Iraq, the Philippines, Papua New
+  Guinea, the Comoros, Uruguay, Sierra Leone and Norway put prices first after all. Ecuador, the Bahamas and Lebanon rest on the score
+  alone; all three are tied to the dollar, so their act does nothing until they leave it.
+- **Argentina** has the Dual Mandate because its charter of 2012 was in force on January 1, 2026. Prices come first since December 2026.
+- **`none` (8)**: Panama, four Pacific states, Kosovo, Abkhazia and Northern Cyprus use another country's money and have no bank that sets
+  a rate. The game asks them only if they start running their own.
+
+A country that gains or loses the law needs its row added or taken out; `build_money.py` says which. An inflation target ignores booms
+and slumps, where every AI bank without an act leans against them. In the twenty-fifth test game 41 banks had chosen the one and 32 the
+other by chance. **Look at the banking cycle in the next test game**, now that nearly all follow prices alone.
+
 ## Currency areas
 
 `peg` ties a currency to another by the main mod's `currency_peg` treaty, one treaty for each. All bind until about 2031.
@@ -50,5 +73,5 @@ The game asks a currency's anchor for a high rank only when a treaty is signed, 
 
 ## In a test game
 
-Two months in, `modern_start_money` and `modern_start_currency_areas` report. `TE_MODERN_START money` lines come at the opening and
+Two months in, `modern_start_money`, `modern_start_central_banks` and `modern_start_currency_areas` report. `TE_MODERN_START money` lines come at the opening and
 each month of 2026, and `build_money.py game <debug logs>` lists them.
