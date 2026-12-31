@@ -100,6 +100,12 @@ nd_ai_would_warn = {
 		nd_dispute_peacetime_strike_by = { TARGET = $TARGET$ }
 		nd_enemy_threatens_existence = { ENEMY = $TARGET$ }
 	}
+	# A threat that isn't in defence only when everything favours it, and then
+	# rarely (owner, 2026-12-31).
+	OR = {
+		nd_ai_threat_is_defensive = { TARGET = $TARGET$ }
+		nd_ai_coercion_favored = { TARGET = $TARGET$ }
+	}
 	# Stakes (rework spec §8.2): not a threat whose demands alone would hold
 	# the pressure on them below the line where an AI concedes. Last, since it
 	# computes the pressure twice; not for a guarantee, whose demands are the

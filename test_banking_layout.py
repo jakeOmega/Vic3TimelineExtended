@@ -1629,6 +1629,7 @@ class FlagGroupTest(unittest.TestCase):
         "te_mon_bs_receivership_flags": "banking_dash_mon_bs_grp_receivership",
         "te_mon_bs_union_adopted": "banking_dash_mon_union_grp_adopted",
         "te_mon_bs_union_dormant": "banking_dash_mon_union_grp_dormant",
+        "te_mon_bs_union_optout": "banking_dash_mon_union_grp_optout",
         "te_mon_bs_union_holdout": "banking_dash_mon_union_grp_holdout",
         "te_mon_bs_union_refuser": "banking_dash_mon_union_grp_refuser",
         "te_mon_bs_union_outside": "banking_dash_mon_union_grp_outside",
@@ -1663,7 +1664,7 @@ class FlagGroupTest(unittest.TestCase):
         for name in list(self.LISTS) + self.ROWS:
             with self.subTest(list=name):
                 self.assertRegex(clear, r"clear_variable_list = %s\s" % name)
-        for status in ("to", "coop", "adopted", "dormant", "refuser", "holdout", "outside"):
+        for status in ("to", "coop", "adopted", "dormant", "optout", "refuser", "holdout", "outside"):
             self.assertIn("LIST = te_mon_bs_union_%s }" % status, union)
 
     def test_every_flag_says_what_its_row_said(self):
@@ -1729,8 +1730,8 @@ class FlagGroupTest(unittest.TestCase):
         self.assertIn("using = te_own_country_only", own_props(inner[1:-1]))
         self.assertNotIn("parentanchor", own_props(inner[1:-1]))
         slots = [_block_from(inner, m.start() + len("widget = ")) for m in re.finditer(r"\bwidget = \{", inner)]
-        self.assertEqual(len(slots), 4)
-        for slot, sgui in zip(slots, ("adopt", "leave", "press_on", "press_off")):
+        self.assertEqual(len(slots), 6)
+        for slot, sgui in zip(slots, ("adopt", "leave", "ask_opt_out", "drop_opt_out", "press_on", "press_off")):
             with self.subTest(button=sgui):
                 props = own_props(slot[1:-1])
                 self.assertRegex(slot, r"^\{\s*size = \{ 460 28 \}", "a fixed slot the button centres in")

@@ -1394,6 +1394,30 @@ nd_has_armed_guarantor_against = {
 	}
 }
 
+# ...or has it a friend with the bomb, $AGAINST$ apart: such a protector, or a
+# country believed armed that is its ally, its defensive-pact or power bloc
+# partner, its subject, or on friendly terms with it? Wider than the cover the
+# crisis pressure counts: the AI asks it before a threat that isn't in defence
+# (nd_ai_coercion_favored). Walks every country, so ask it late.
+nd_has_armed_friend_against = {
+	save_temporary_scope_as = nd_af_self
+	OR = {
+		nd_has_armed_guarantor_against = { AGAINST = $AGAINST$ }
+		any_country = {
+			nd_believed_armed = yes
+			NOT = { this = scope:nd_af_self }
+			NOT = { this = $AGAINST$ }
+			OR = {
+				has_treaty_alliance_with = { TARGET = scope:nd_af_self }
+				has_treaty_defensive_pact_with = { TARGET = scope:nd_af_self }
+				is_in_same_power_bloc = scope:nd_af_self
+				is_direct_subject_of = scope:nd_af_self
+				"relations(scope:nd_af_self)" >= relations_threshold:friendly
+			}
+		}
+	}
+}
+
 # ...by such a guarantor whose warheads are mated to their delivery systems
 # (not Recessed)? A recessed protector still deters, but at weeks' remove:
 # the crisis pressure term counts it at half (nd_yp_protector_value).
@@ -1598,6 +1622,12 @@ nd_in_budget_deficit = {
 		in_default = yes
 		net_fixed_income < 0
 	}
+}
+
+# The AI's focus: missile submarines would cost at most
+# nd_ai_submarines_max_gdp_pct of GDP a year to keep.
+nd_ai_can_afford_submarines = {
+	nd_ai_submarines_gdp_pct <= nd_ai_submarines_max_gdp_pct
 }
 
 # AI posture review (rework spec §4.4): fewer than three survivors against the
@@ -2798,7 +2828,10 @@ nd_state_has_military_target = {
 # AI JUDGEMENT ON NUCLEAR USE (§9) — ROOT = the AI deciding
 # ----------------------------------------------------------------------------
 # Read by both strike actions' `will_propose`, on top of the doctrine and law
-# gates in `possible`. Replaces the old universal severe-threat gate: a
+# gates in `possible`. Since 2026-12-31 a first use also needs the government's
+# decision, a rare roll weighed by the taboo, the enemy's guarantors, the
+# Non-Proliferation Treaty and everyone's arsenals (nd_ai_weigh_first_use).
+# Replaces the old universal severe-threat gate: a
 # warfighting power that nobody can answer may use nuclear weapons in an
 # ordinary war it is winning; a flexible one when it is losing; everyone for
 # survival or retaliation. Perceived retaliation (their arsenal or an armed
@@ -2820,65 +2853,76 @@ nd_ai_nuclear_use_justified = {
 	OR = {
 		# Retaliation is always on the table.
 		nd_was_struck_by = { ENEMY = $ENEMY$ }
+		# A first use the government has decided on (nd_ai_weigh_first_use), as
+		# long as the grounds for it still hold.
 		AND = {
-			# Keep a warhead in reserve unless survival is at stake.
+			has_variable = nd_ai_first_use_on
+			var:nd_ai_first_use_on ?= $ENEMY$
+			nd_ai_first_use_open = { ENEMY = $ENEMY$ }
+		}
+	}
+}
+
+# May the AI consider a first strike on $ENEMY$ at all? The line it will not
+# cross, whatever the odds; how likely it then is to decide on one is
+# nd_ai_fu_month (nuclear_first_use_values.txt).
+nd_ai_first_use_open = {
+	# Keep a warhead in reserve unless survival is at stake.
+	OR = {
+		var:nuclear_weapon_stockpile >= 2
+		nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
+	}
+	NOT = { has_variable = nd_first_use_cooldown }
+	# The nuclear taboo (nuclear_taboo_values.txt): at 70 or more,
+	# first use only for national survival, whatever the doctrine.
+	# Read at our price, so a run of our own uses doesn't loosen it.
+	OR = {
+		nd_taboo_price_value < nd_taboo_ai_survival_only_line
+		nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
+	}
+	# ...and from 30, against an enemy that could answer in kind,
+	# only to disarm it or in a war for our survival we are losing
+	# (owner, 2026-12-02; nd_ai_answer_restrains below).
+	OR = {
+		NOT = { nd_ai_answer_restrains = { ENEMY = $ENEMY$ } }
+		nd_ai_could_disarm = { ENEMY = $ENEMY$ }
+		nd_ai_last_resort_against = { ENEMY = $ENEMY$ }
+	}
+	OR = {
+		# National survival.
+		nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
+		AND = {
+			nd_core_threatened_by = { ENEMY = $ENEMY$ }
+			is_losing_war_against = { ENEMY = $ENEMY$ }
+		}
+		# Flexible first use: a war we are losing, against an enemy that
+		# cannot answer — or with a reckless leader regardless.
+		AND = {
+			nd_doctrine_at_least_flexible = yes
+			is_losing_war_against = { ENEMY = $ENEMY$ }
 			OR = {
-				var:nuclear_weapon_stockpile >= 2
-				nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
-			}
-			NOT = { has_variable = nd_first_use_cooldown }
-			# The nuclear taboo (nuclear_taboo_values.txt): at 70 or more,
-			# first use only for national survival, whatever the doctrine.
-			# Read at our price, so a run of our own uses doesn't loosen it.
-			OR = {
-				nd_taboo_price_value < nd_taboo_ai_survival_only_line
-				nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
-			}
-			# ...and from 30, against an enemy that could answer in kind,
-			# only to disarm it or in a war for our survival we are losing
-			# (owner, 2026-12-02; nd_ai_answer_restrains below).
-			OR = {
-				NOT = { nd_ai_answer_restrains = { ENEMY = $ENEMY$ } }
-				nd_ai_could_disarm = { ENEMY = $ENEMY$ }
-				nd_ai_last_resort_against = { ENEMY = $ENEMY$ }
-			}
-			OR = {
-				# National survival.
-				nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
-				AND = {
-					nd_core_threatened_by = { ENEMY = $ENEMY$ }
-					is_losing_war_against = { ENEMY = $ENEMY$ }
-				}
-				# Flexible first use: a war we are losing, against an enemy that
-				# cannot answer — or with a reckless leader regardless.
-				AND = {
-					nd_doctrine_at_least_flexible = yes
-					is_losing_war_against = { ENEMY = $ENEMY$ }
-					OR = {
-						NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
-						ruler_is_aggressive = yes
-					}
-				}
-				# Compellence: a defied ultimatum, against an enemy that cannot answer.
-				AND = {
-					nd_doctrine_at_least_compellence = yes
-					nd_was_defied_by = { ENEMY = $ENEMY$ }
-					NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
-				}
-				# Warfighting: any war against an enemy that cannot answer.
-				AND = {
-					nd_doctrine_warfighting = yes
-					NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
-				}
-			}
-			# A cautious ruler only for survival — unless the world treats
-			# the bomb as an ordinary weapon (the nuclear taboo below 30).
-			OR = {
-				ruler_is_cautious = no
-				nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
-				nd_taboo_price_value < nd_taboo_ai_loosen_line
+				NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
+				ruler_is_aggressive = yes
 			}
 		}
+		# Compellence: a defied ultimatum, against an enemy that cannot answer.
+		AND = {
+			nd_doctrine_at_least_compellence = yes
+			nd_was_defied_by = { ENEMY = $ENEMY$ }
+			NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
+		}
+		# Warfighting: any war against an enemy that cannot answer.
+		AND = {
+			nd_doctrine_warfighting = yes
+			NOT = { nd_faces_retaliation_from = { ENEMY = $ENEMY$ } }
+		}
+	}
+	# A cautious ruler only for survival — unless the world treats
+	# the bomb as an ordinary weapon (the nuclear taboo below 30).
+	OR = {
+		ruler_is_cautious = no
+		nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
+		nd_taboo_price_value < nd_taboo_ai_loosen_line
 	}
 }
 
@@ -3026,6 +3070,12 @@ nd_ai_would_warn = {
 		nd_dispute_peacetime_strike_by = { TARGET = $TARGET$ }
 		nd_enemy_threatens_existence = { ENEMY = $TARGET$ }
 	}
+	# A threat that isn't in defence only when everything favours it, and then
+	# rarely (owner, 2026-12-31).
+	OR = {
+		nd_ai_threat_is_defensive = { TARGET = $TARGET$ }
+		nd_ai_coercion_favored = { TARGET = $TARGET$ }
+	}
 	# Stakes (rework spec §8.2): not a threat whose demands alone would hold
 	# the pressure on them below the line where an AI concedes. Last, since it
 	# computes the pressure twice; not for a guarantee, whose demands are the
@@ -3034,6 +3084,58 @@ nd_ai_would_warn = {
 		nd_dispute_guarantee_against = { TARGET = $TARGET$ }
 		nd_dispute_peacetime_strike_by = { TARGET = $TARGET$ }
 		NOT = { nd_ai_stakes_block = { TARGET = $TARGET$ } }
+	}
+}
+
+# AI, issuer scope: is a threat to $TARGET$ one in defence? A country we
+# guarantee, a strike on us or on one we cover, our existence (in a play or a
+# war) or our core. Such a threat answers what $TARGET$ is doing, so it goes
+# out at whatever odds nd_ai_would_warn's own licences allow.
+nd_ai_threat_is_defensive = {
+	OR = {
+		nd_dispute_guarantee_against = { TARGET = $TARGET$ }
+		nd_dispute_peacetime_strike_by = { TARGET = $TARGET$ }
+		nd_enemy_threatens_existence = { ENEMY = $TARGET$ }
+		nd_enemy_threatens_existence_in_play = { ENEMY = $TARGET$ }
+		nd_core_threatened_by = { ENEMY = $TARGET$ }
+	}
+}
+
+# AI, issuer scope: does everything favour a threat to $TARGET$ that isn't in
+# defence: a claim, a deployment, covert operations, a rival's bomb, a
+# battlestation, a play or a war (owner, 2026-12-31: "extremely rarely and only
+# if everything else about the situation favors them")? The player's action asks
+# none of this. The costly reads come last.
+nd_ai_coercion_favored = {
+	# Rare even then: a half-year the monthly update opens on a 5% roll at each
+	# half-yearly posture review. Kept in a variable because the actions'
+	# evaluation_chance is not known to see the target.
+	has_variable = nd_ai_coercion_window
+	# The world still treats the bomb as an ordinary weapon.
+	nd_taboo_price_value < nd_taboo_ai_loosen_line
+	# We are no pariah in the making, no government of restraint, and in no war
+	# but one with them.
+	infamy < infamy_threshold:infamous
+	nd_regime_is_restraint = no
+	NOT = {
+		any_scope_war = {
+			NOT = { is_war_participant = $TARGET$ }
+		}
+	}
+	# They are no greater a power, have no bomb, and have no friend with one.
+	country_rank >= $TARGET$.country_rank
+	save_temporary_scope_as = nd_issuer
+	save_temporary_scope_as = nd_stakes_demander
+	save_temporary_scope_as = nd_forfeit_to
+	$TARGET$ = {
+		nd_believed_armed = no
+		NOT = { nd_has_armed_friend_against = { AGAINST = scope:nd_issuer } }
+	}
+	# We could carry it out, and they would likely give way.
+	nd_threat_backed = { TARGET = $TARGET$ }
+	$TARGET$ = {
+		save_temporary_scope_as = nd_target
+		nd_yield_pressure_value >= nd_ai_coercion_pressure_line
 	}
 }
 

@@ -1185,6 +1185,9 @@ Nor does it take Cooperative Ownership in a Communist one-party state while a Va
 it. Yugoslavia may from June 1950, if it has left the Soviet bloc. Under such a ruler the AI doesn't
 take Protected Speech, Right of Assembly or a voting law such as Labour Suffrage either.
 
+The AI of a Communist country never takes State Eugenics Program or Traditional Vassalage, before
+1966 or after.
+
 It may not give its power bloc Market Unification either, which would put all of NATO in one
 market.
 

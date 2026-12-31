@@ -43,10 +43,8 @@ KEYS = {
     "cultural_hegemony_effect": None,
     "cultural_hegemony_foreign_benchmark": ("ch_trails_hegemon", "var:ch_benchmark_applied"),
     "ch_cultural_program_funding": ("ch_program_funding_in_force", "ch_program_funding_level_value"),
-    "ch_cultural_program_funding_cost": ("ch_program_funding_in_force", "ch_program_funding_total_cost_mult"),
-    "ch_world_exposition_cost": ("ch_active_world_exposition", "ch_program_funding_cost_mult"),
-    # Sponsor Kindred Organizations has no modifier of its own, only its running cost.
-    "ch_sponsor_orgs_cost": ("ch_active_sponsor_orgs", "ch_program_funding_cost_mult"),
+    # Sponsor Kindred Organizations has no modifier of its own, only its influence; what the programmes cost is art,
+    # which the Seat of Government buys (test_seat_of_government.py).
     "ch_sponsor_orgs_influence": ("ch_active_sponsor_orgs", "1"),
 }
 KEYS.update({modifier: (f"ch_active_{prog}", "1") for prog, (modifier, _, _) in PROGRAMMES.items()})
@@ -67,8 +65,7 @@ KEYS["ch_institutes_standing"] = None
 # Soft Power in debt, at its share of a year's income (the same file).
 KEYS["ch_soft_power_debt_penalty"] = None
 
-WRAPPERS = ("ch_program_funding_level_value_for_je", "ch_program_funding_cost_mult_for_je",
-            "ch_program_funding_total_cost_mult_for_je")
+WRAPPERS = ("ch_program_funding_level_value_for_je", "ch_program_art_step_for_je", "ch_programs_art_units_for_je")
 
 
 def _text(path):
@@ -253,10 +250,9 @@ class PreviewTests(unittest.TestCase):
                 block = _top_level_block(self.effects, f"ch_effect_{prog} = {{")
                 preview = block[block.index("show_as_tooltip = {"):block.index("hidden_effect = {")]
                 self.assertIn(f"je:je_cultural_hegemony ?= {{ add_modifier = {{ name = {modifier} }} }}", preview)
-        # The outreach's cost too, on the country, where the value can read gdp.
+        # The outreach's art too.
         block = _top_level_block(self.effects, "ch_effect_world_exposition = {")
-        self.assertIn("\t\tadd_modifier = { name = ch_world_exposition_cost multiplier = ch_program_funding_cost_mult }",
-                      block)
+        self.assertIn("custom_tooltip = ch_policy_outreach_cost_tt", block)
 
     def test_ending_a_programme_says_so(self):
         for prog, (modifier, variable, op) in PROGRAMMES.items():
@@ -272,7 +268,7 @@ class PreviewTests(unittest.TestCase):
         for direction in ("increase", "decrease"):
             block = _top_level_block(self.effects, f"ch_effect_{direction}_program_funding = {{")
             self.assertIn("custom_tooltip = ch_policy_funding_step_tt", block)
-        self.assertIn("ch_program_funding_total_cost_display", self.loc["ch_policy_funding_step_tt"])
+        self.assertIn("ch_program_funding_art_money", self.loc["ch_policy_funding_step_tt"])
 
 
 class ReaderTests(unittest.TestCase):

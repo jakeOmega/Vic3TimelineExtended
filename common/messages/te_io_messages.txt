@@ -81,6 +81,21 @@ te_io_msg_embargo = {
 	color = bad
 }
 
+# The cause of our members' embargo is gone, and the embargo with it.
+te_io_msg_cause_gone = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# One of ours has a new chair.
+te_io_msg_chair = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
 # Our concordat with Rome ended with the law it promised.
 te_io_msg_concordat = {
 	type = country
@@ -127,4 +142,60 @@ te_io_msg_host = {
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
 	notification_type = feed
 	color = neutral
+}
+
+# A joint project is finished: for its members.
+te_io_msg_work_done = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# The host of a finished project has left its members, or lost the land.
+te_io_msg_work_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The members have given up a project.
+te_io_msg_work_over = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# A fellow member was caught spying on another, and is out.
+te_io_msg_spy = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# A member caught an outsider's operation, and the others watch for it.
+te_io_msg_alarm = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# A hostile network was found in one of the members.
+te_io_msg_leak = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The members of a shared intelligence found our network in one of them.
+te_io_msg_leak_ours = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
 }

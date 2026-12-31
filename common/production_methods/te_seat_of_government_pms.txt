@@ -1,0 +1,22 @@
+﻿# The Seat of Government's one method. The 1 unit of art is LOAD-BEARING: script
+# scales it with te_seat_art_purchase (goods_input_fine_art_mult), and an _add
+# from script moves no goods. At -1 the building buys nothing.
+#
+# A hundred people, so that the smallest country can staff it; the job
+# attractiveness keeps them there, since the purchase follows the staffing.
+pm_te_seat_of_government = {
+	texture = "gfx/interface/icons/production_method_icons/simple_organization.dds"
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_fine_art_add = 1
+		}
+		unscaled = {
+			building_job_attractiveness_mult = 5
+		}
+		level_scaled = {
+			building_employment_bureaucrats_add = 50
+			building_employment_clerks_add = 50
+		}
+	}
+}

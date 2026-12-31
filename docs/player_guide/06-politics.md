@@ -858,10 +858,10 @@ game: most are offered by enactment events as the price of passage, and most can
 also be asked for later, on a law already in force (see [Amendment
 petitions](#amendment-petitions)).
 
-Eleven amendments attach to base-game laws: the Spoils System, Corporate
+Fourteen amendments attach to base-game laws: the Spoils System, Corporate
 Security Powers, Civilian Oversight, First Past the Post, Worker Board Seats,
-the three on citizenship (Naturalization by Residence, Citizenship Through
-Service and Citizenship by Investment) and the three on schools (Tuition-Free
+Party-Led Unions, the Sanctions Act, the Common Currency Opt-Out, the three on citizenship (Naturalization by
+Residence, Citizenship Through Service and Citizenship by Investment) and the three on schools (Tuition-Free
 Higher Education, Guaranteed Places and Adult Education). Under the Legislated
 Tax Code rule's legislated settings the tax rates are amendments to the
 Legislated Tax Code law, and only tax bills change them (see [Taxation
@@ -874,6 +874,8 @@ Legislated Tax Code law, and only tax bills change them (see [Taxation
 | Naturalization by Residence | Cultural, Assimilatory, Universal or Service Citizenship | A culture new to a state recovers its lost acceptance in about 20 years instead of 40. The Five Years at the Same Address event offers it while one of those laws is enacted, sponsored by the Intelligentsia (or the Trade Unions) |
 | Citizenship Through Service | Sovereign Subjecthood, Racialized, Cultural, Assimilatory or Confessional Citizenship | Soldiers and officers have at least 60 acceptance. The Third Line of the Oath event offers it while one of those laws is enacted, sponsored by the Armed Forces |
 | Citizenship by Investment | Racialized, Cultural, Assimilatory or Confessional Citizenship | Aristocrats and capitalists have at least 60 acceptance. The A Schedule of Qualifying Property event offers it while one of those laws is enacted, sponsored by the Industrialists |
+| Sanctions Act | Mercantilism, Protectionism, Free Trade | Your [sanctions](09-diplomacy.md#sanctions-with-a-cause) cost no influence and stay in force until it is repealed |
+| Common Currency Opt-Out | Fiat Money, Digital Currency | Your bloc's leader can't press you to adopt the [common currency](04-banking.md#the-monetary-union-principle-group); −5% influence. Only the leader grants it |
 | Official Bilingualism | Multilingual Federalism, State-Led Language Reform | Weaker separatism, higher bureaucracy cost |
 | National Champion Exemption | Antitrust Enforcement, Regulated Utilities | Company output up, general output slightly down |
 | Worker Cooperative Preference | Antitrust Enforcement, Regulated Utilities | Trade Unions gain political strength, Industrialists lose it |
@@ -893,6 +895,7 @@ Legislated Tax Code law, and only tax bills change them (see [Taxation
 | Spoils System | Appointed or Elected Bureaucrats | The sponsoring group gains 15% political strength; tax capacity −10%. Groups in government sponsor it, and so does any group led by a Jacksonian Democrat. The To the Victor Belong the Spoils event offers it while either law is enacted, sponsored by the strongest group in government |
 | First Past the Post | Landed, Wealth or Census Voting, Universal Suffrage, Anarchy | Interest groups join the two largest parties far more readily than any other (see [Two-party politics](#two-party-politics)); 25% less legitimacy lost to disagreement inside the government; −5 legitimacy. Members of the two largest parties sponsor it once those parties hold most of the clout, and on the same condition The Winner Takes All event offers it while a voting law is enacted |
 | Worker Board Seats | Right to Associate, Sectoral Bargaining | Trade Unions +5% political strength; 5% fewer radicals from movements; companies build 5% less efficiently. No firm breaks a strike, and displaced workers find other work faster. From Modern Management Techniques; not under Command Economy, Cooperative Ownership or Industry Banned. Judged as Sectoral Bargaining; the Trade Unions sponsor it, and the A Chair for the Workers event offers it |
+| Party-Led Unions | State-Controlled Unions under a Single-Party State | The Trade Unions' approval moves each month to the average of the other groups in government, by up to 10 points, up or down, so an unhappy ruling party has unhappy unions; 10% more radicals from movements. It lapses without the Single-Party State. Judged as Single-Party State; groups in government sponsor it, and The Names on the List event offers it while State-Controlled Unions is enacted |
 | Estate Duties | Primogeniture & Entail, Customary Inheritance, Forced Heirship, Freedom of Testation | Dynastic Wealth target −30; no standing revenue. From Political Agitation; not with the Birthright Endowment. Interest groups judge it as they judge Graduated Taxation; the Death Duties event offers it |
 | Perpetual Dynastic Trusts | Freedom of Testation | Dynastic Wealth target +30; Capitalists invest 10% more. From Globalization. Judged as Laissez-Faire; the Industrialists sponsor it, and The Trust That Never Ends event offers it |
 | Birthright Endowment | Primogeniture & Entail, Customary Inheritance, Forced Heirship, Freedom of Testation | Dynastic Wealth target −20, since its duty pays the stakes; qualifications +10%, education access +5%, Laborers, Farmers and Shopkeepers invest 10% more; institutions cost 5% more bureaucracy. From Universal Basic Income. It levies the estate duty itself, so it replaces Estate Duties. Judged as Old Age Pension; the A Stake at Twenty-One event offers it |
@@ -1001,6 +1004,26 @@ many base-game ideologies stances on the new law groups. Every ideology with a
 view on a law group also states one on each law the mod adds to that group, so a
 group that dislikes the current law doesn't back a new law it has no view on.
 
+### Who backs whom
+
+Base-game interest groups pull on a pop by its job, wealth and literacy. The mod
+adds where the pop lives and how it is treated:
+
+- **Education.** Once Letters and Science (see [Demographics](08-states.md)) pass
+  1, clerks, officials, engineers, academics and clergy lean to the Intelligentsia,
+  more in better schooled states. Workers in other jobs lean to the Petite
+  Bourgeoisie, most in the states schooling has passed by.
+- **Equal rights.** After Human Rights, pops short of full acceptance flock to
+  any group that approves of Minority Rights Protection, up to four times as
+  strongly. That is usually the Trade Unions and the Intelligentsia. The pull
+  fades as their acceptance rises.
+- **Clergy.** Literate pops back the Devout more in states with more clergy for
+  their workers than the country has as a whole, and less in states with fewer.
+  Clergy employed by manor houses don't count.
+- **Church and state.** Under Total Separation the Devout draws followers of every
+  faith, where other countries limit it to the state religion's. A colonial administration
+  keeps the base game's rule.
+
 ### New ideologies
 
 | Ideology | Held by | Appears |
@@ -1036,6 +1059,32 @@ socialists are the Labor Party once the Trade Unions join them. America's two
 old parties trade names at the first election from 1932 on with the Trade
 Unions on the liberal side, or from 1964 in any case. A name changes nothing
 else about the party.
+
+### What draws a group to a party
+
+Every party has positions on some of fifteen issues, such as the franchise, church
+and state, workers' rights, immigration and the environment. A group is drawn to
+the parties that agree with it, by up to 15 affiliation either way. Its leader's
+views count three times as much as the group's own, so a new leader can take the
+group to another party: the Petite Bourgeoisie is Conservative by habit, but goes
+Liberal under a Liberal leader and Socialist under a State Socialist. A Moderate has
+no views, and leaves it to the group's.
+
+The issue of the day is the one your political movements care about most. For a
+year it counts extra, so a strong movement can turn a group near the line, the way
+an environmental movement brings an Environmentalist's Petite Bourgeoisie to the
+Greens. The party affiliation tooltip shows both lines and names the issue.
+
+Members who disagree with their leader don't all follow. In each election campaign, a
+group with at least 10% clout whose members prefer another party's positions lends that
+party momentum, up to 0.2: more the larger the group and the wider the gap. A
+Liberal leader may take the Petite Bourgeoisie to the Liberals, but its members still
+help the Conservatives. A notice names the group and the party, and nothing moves
+for good. A leader closer to the members ends it.
+
+The more people vote, the more this matters: not at all under Landed Voting, a
+quarter under Wealth Voting, half under Census Voting, and in full under wider
+suffrage.
 
 ### Two-party politics
 

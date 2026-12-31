@@ -168,41 +168,119 @@ ch_program_funding_level_value = {
 	min = 0
 }
 
-# The cost of one funding level: GDP x 0.00005, the value of a
-# country_expenses_add = 1 modifier, so that much a week. International
-# Cultural Outreach (internally ch_world_exposition) costs one level's worth:
-# je_cultural_hegemony declares ch_world_exposition_cost at this while it runs.
-ch_program_funding_cost_mult = {
-	value = 0
-	add = gdp
-	# halved 2026-12-20, when the programmes took influence as well
-	multiply = 0.00005
-	divide = 2
-	min = 0
+# What the programs cost: fine art, bought every week by the country's Seat of
+# Government (te_seat_of_government_effects.txt) instead of a share of GDP
+# (owner, 2026-12-31). A program at home is priced by our own art, one abroad by
+# the world's. The figures are fitted to what a step cost in the 2026 start when
+# it was GDP x 0.000025 a week; to tune in play.
+#
+#   a funding step, and International Cultural Outreach (internally
+#   ch_world_exposition): the larger of 2% of the art we make and half a unit for
+#   every million people, so a country that makes no art still pays
+#   Sponsor Kindred Organizations: 0.2% of the art the world makes
+ch_program_art_own_share = 0.02
+ch_program_art_per_million = 0.5
+ch_sponsor_art_world_share = 0.002
+# No program costs less than this many units a week.
+ch_program_art_floor = 1
+
+# One funding step's art, or the outreach's, in units a week.
+ch_program_art_step = {
+	value = total_population
+	divide = 1000000
+	multiply = ch_program_art_per_million
+	min = {
+		value = country_fine_art_production
+		multiply = ch_program_art_own_share
+	}
+	min = ch_program_art_floor
 }
 
-# The funding programme's weekly cost at its current level: one
-# ch_program_funding_cost_mult per level (owner decision, PR #510; it was flat
-# across levels from 8d81d261). The cost modifier's value (je_cultural_hegemony
-# declares ch_cultural_program_funding_cost at it, and ch_cultural_program_funding
-# at ch_program_funding_level_value, while ch_program_funding_in_force) and the
-# funding tooltip (ch_policy_funding_step_tt, through the displays below) read
-# this one value, so what is shown is what is paid. The AI's funding buttons
-# weigh cultural pull only; no affordability check reads a cost.
-ch_program_funding_total_cost_mult = {
-	value = ch_program_funding_cost_mult
+# Sponsor Kindred Organizations' art, in units a week.
+ch_sponsor_art_step = {
+	value = global_fine_art_production
+	multiply = ch_sponsor_art_world_share
+	min = ch_program_art_floor
+}
+
+# The funding program's art at its current level.
+ch_program_funding_art = {
+	value = ch_program_art_step
 	multiply = ch_program_funding_level_value
 	min = 0
 }
 
-# The funding tooltip's two figures, in money a week: one level's cost and the
-# programme's cost at its current level.
-ch_program_funding_step_cost_display = {
-	value = ch_program_funding_cost_mult
+# Everything the running programs buy, in units a week: what the Seat of
+# Government's purchase is set to (te_seat_art_units). Nothing is counted, and
+# no state is walked, where no program runs.
+ch_programs_art_units = {
+	value = 0
+	if = {
+		limit = {
+			has_journal_entry = je_cultural_hegemony
+			ch_program_funding_in_force = yes
+		}
+		add = ch_program_funding_art
+	}
+	if = {
+		limit = { ch_active_world_exposition = yes }
+		add = ch_program_art_step
+	}
+	if = {
+		limit = { ch_active_sponsor_orgs = yes }
+		add = ch_sponsor_art_step
+	}
 }
 
-ch_program_funding_total_cost_display = {
-	value = ch_program_funding_total_cost_mult
+# Fine art's price in our market: 200 at base, dearer and cheaper read apart and
+# clamped (st_res_script_values.txt, PRICE SIGNAL).
+ch_art_price_up = { value = 0 market ?= { mg:fine_art ?= { add = market_goods_pricier } } min = 0 }
+ch_art_price_down = { value = 0 market ?= { mg:fine_art ?= { add = market_goods_cheaper } } min = 0 }
+ch_art_price = {
+	value = 1
+	add = ch_art_price_up
+	subtract = ch_art_price_down
+	multiply = 200
+	min = 0
+}
+
+# The same in money a week at today's price, for the tooltips and the AI.
+ch_program_art_step_money = {
+	value = ch_program_art_step
+	multiply = ch_art_price
+}
+ch_sponsor_art_step_money = {
+	value = ch_sponsor_art_step
+	multiply = ch_art_price
+}
+ch_program_funding_art_money = {
+	value = ch_program_funding_art
+	multiply = ch_art_price
+}
+ch_programs_art_money = {
+	value = ch_programs_art_units
+	multiply = ch_art_price
+}
+
+# The AI starts a program only while its whole art bill, the new one included,
+# stays under 1% of GDP a year, and ends one once the bill passes 2%.
+ch_ai_art_bill_start = {
+	value = gdp
+	multiply = 0.01
+	divide = 52
+}
+ch_ai_art_bill_with_step = {
+	value = ch_programs_art_money
+	add = ch_program_art_step_money
+}
+ch_ai_art_bill_with_sponsor = {
+	value = ch_programs_art_money
+	add = ch_sponsor_art_step_money
+}
+ch_ai_art_bill_stop = {
+	value = gdp
+	multiply = 0.02
+	divide = 52
 }
 
 ch_program_funding_level_display = {

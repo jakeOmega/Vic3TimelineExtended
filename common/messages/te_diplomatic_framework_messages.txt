@@ -1,0 +1,41 @@
+﻿# DIPLOMATIC FRAMEWORK: feed messages (te_diplomatic_framework_effects.txt). scope:te_df_host is the leader.
+
+# The union has let a country in: every member is told.
+te_df_msg_entry = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/power_bloc.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# ...and so is the country.
+te_df_msg_admitted = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/power_bloc.dds"
+	notification_type = feed
+	color = good
+}
+
+# The members have come to fear scope:te_df_foe together.
+te_df_msg_threat = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/power_bloc.dds"
+	notification_type = feed
+	color = bad
+}
+
+# ...which learns that it has given them a cause.
+te_df_msg_feared = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/power_bloc.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The leader has lost its rank and the union stands.
+te_df_msg_low_leader = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/power_bloc.dds"
+	notification_type = feed
+	color = neutral
+}

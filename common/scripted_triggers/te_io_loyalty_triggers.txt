@@ -1,0 +1,29 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: years of membership and a danger shared
+# (docs/systems/mod_systems/organizations.md, "Loyalty")
+# ============================================================================
+
+# Scope: country. Its seat in scope:te_io_o is written down.
+te_io_has_seat = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		has_variable_list = te_io_se
+		any_in_list = { variable = te_io_se var:te_io_sx ?= scope:te_io_tc }
+	}
+}
+# Scope: a seat. Its country still sits in scope:te_io_o.
+te_io_seat_filled = {
+	var:te_io_sx ?= {
+		is_country_alive = yes
+		te_io_outsider = no
+	}
+}
+# Scope: country, with scope:te_io_o. It fears whom the members fear, being no friend of it.
+te_io_shares_danger = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = { te_io_danger_now > 0 }
+	scope:te_io_o.var:te_io_tn ?= {
+		is_country_alive = yes
+		"relations(scope:te_io_tc)" < relations_threshold:cordial
+	}
+}

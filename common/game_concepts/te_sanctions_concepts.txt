@@ -1,0 +1,2 @@
+﻿# Sanctions with a cause (docs/systems/mod_systems/sanctions.md).
+concept_te_sanctions = {}

@@ -9021,3 +9021,106 @@ extra_law_events.96 = {
 		}
 	}
 }
+
+# ======================================================================
+#  97 – The Names on the List  (Labor Associations – Amendment)
+#  A scripted way in for amendment_party_led_unions: while a one-party
+#  state takes its unions in hand, the strongest group in government asks
+#  that the party choose their leaders. The trigger restates the
+#  amendment's `possible`. Pooled in on_law_checkpoint_debate.
+# ======================================================================
+extra_law_events.97 = {
+	type = country_event
+	placement = root
+
+	title = extra_law_events.97.t
+	desc = extra_law_events.97.d
+	flavor = extra_law_events.97.f
+
+	category = enactment
+
+	event_image = { video = "unspecific_signed_contract" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	cooldown = { days = normal_modifier_time }
+
+	trigger = {
+		is_enacting_law = law_type:law_corporatized_unions
+		has_law_or_variant = law_type:law_single_party_state
+		exists = ig:ig_trade_unions
+		any_interest_group = {
+			is_in_government = yes
+			is_marginal = no
+			NOT = { is_interest_group_type = ig_trade_unions }
+		}
+		NOT = {
+			currently_enacting_law = {
+				has_amendment = amendment_type:amendment_party_led_unions
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		ig:ig_trade_unions = {
+			save_scope_as = unions_ig
+		}
+		ordered_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_marginal = no
+				NOT = { is_interest_group_type = ig_trade_unions }
+			}
+			order_by = ig_clout
+			position = 0
+			check_range_bounds = no
+			save_scope_as = party_ig
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = { # The party draws up the list
+		name = extra_law_events.97.a
+		trigger = { exists = scope:party_ig }
+		currently_enacting_law = {
+			add_amendment = {
+				type = amendment_party_led_unions
+				sponsor = scope:party_ig
+				cooldown = 120
+			}
+		}
+		add_enactment_modifier = {
+			name = amendment_compromise_modifier
+		}
+		scope:unions_ig = {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 3
+		}
+	}
+
+	option = { # The unions choose from among themselves
+		name = extra_law_events.97.b
+		default_option = yes
+		add_enactment_modifier = {
+			name = amendment_purist_modifier
+		}
+		scope:party_ig ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}

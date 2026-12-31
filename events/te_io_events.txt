@@ -11,8 +11,9 @@
 # .5  hidden: draws the window again after .1, whose tooltip would walk it
 # .6  hidden: the day after an attack, when its demand can be read, asks again which
 #     organizations answer it (te_io_call_again); the monthly pulse does the same later
-# .1 and .2 go to players alone, from te_io_activate and te_io_call
-# (common/scripted_effects/te_io_effects.txt). The AI decides in the effect.
+# .11  an election for the chair is a month away: whom we back
+# .1, .2 and .11 go to players alone, from te_io_activate, te_io_call and te_io_chair_call
+# (common/scripted_effects/te_io_effects.txt and te_io_chair_effects.txt). The AI decides in the effect.
 # ============================================================================
 
 # scope:te_io_o is the organization, whose first members are in it already.
@@ -42,6 +43,10 @@ te_io_events.1 = {
 			triggered_desc = {
 				trigger = { scope:te_io_o ?= { te_io_is_relief = yes } }
 				desc = te_io_events.1.d_rc
+			}
+			triggered_desc = {
+				trigger = { scope:te_io_o ?= { te_io_is_joint = yes } }
+				desc = te_io_events.1.d_jp
 			}
 			triggered_desc = {
 				trigger = { always = yes }
@@ -211,6 +216,14 @@ te_io_events.4 = {
 	immediate = { te_io_refresh = yes }
 }
 
+# A month of the danger scope:te_io_o's members share. ROOT is one of them.
+te_io_events.13 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_danger_measure = yes }
+}
+
 te_io_events.5 = {
 	type = country_event
 	hidden = yes
@@ -257,4 +270,113 @@ te_io_events.10 = {
 	hidden = yes
 
 	immediate = { te_io_rc_feel = yes }
+}
+
+# scope:te_io_o elects its chair in a month, from scope:te_io_cv1 to scope:te_io_cv3.
+te_io_events.11 = {
+	type = country_event
+	placement = root
+
+	title = te_io_events.11.t
+	desc = te_io_events.11.d
+	flavor = te_io_events.11.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 1
+
+	option = {
+		name = te_io_events.11.a
+		trigger = { te_io_chair_choice = { N = 1 } }
+		custom_tooltip = te_io_back_tt
+		hidden_effect = {
+			if = {
+				limit = { te_io_chair_choice = { N = 1 } }
+				root = { te_io_chair_back = { N = 1 } }
+			}
+		}
+	}
+
+	option = {
+		name = te_io_events.11.b
+		trigger = { te_io_chair_choice = { N = 2 } }
+		custom_tooltip = te_io_back_tt
+		hidden_effect = {
+			if = {
+				limit = { te_io_chair_choice = { N = 2 } }
+				root = { te_io_chair_back = { N = 2 } }
+			}
+		}
+	}
+
+	option = {
+		name = te_io_events.11.c
+		trigger = { te_io_chair_choice = { N = 3 } }
+		custom_tooltip = te_io_back_tt
+		hidden_effect = {
+			if = {
+				limit = { te_io_chair_choice = { N = 3 } }
+				root = { te_io_chair_back = { N = 3 } }
+			}
+		}
+	}
+
+	option = {
+		# REVIEWED 2026-12-30 (no_effect_option): leaving it to the others is the choice, and the tooltip says so
+		name = te_io_events.11.e
+		default_option = yes
+		custom_tooltip = te_io_back_none_tt
+	}
+}
+
+# Two days after a joint project is finished: does it stand in the host's land? .11 is the chair's (organizations.md).
+te_io_events.12 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_variable = te_io_jpc
+				any_scope_state = {
+					OR = {
+						AND = {
+							owner.var:te_io_jpc = 1
+							has_building = building_suez_canal
+						}
+						AND = {
+							owner.var:te_io_jpc = 2
+							has_building = building_panama_canal
+						}
+						AND = {
+							owner.var:te_io_jpc = 3
+							has_building = building_wonder_channel_tunnel
+						}
+						AND = {
+							owner.var:te_io_jpc = 4
+							has_building = building_wonder_international_space_station
+						}
+						AND = {
+							owner.var:te_io_jpc = 5
+							has_building = building_wonder_large_hadron_collider
+						}
+						AND = {
+							owner.var:te_io_jpc = 6
+							has_building = building_wonder_iter
+						}
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK te_io_joint_built (a joint project puts up its building) work=[THIS.Var('te_io_jpc').GetValue|0] host=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else_if = {
+			limit = { has_variable = te_io_jpc }
+			debug_log = "TE_SELF_CHECK BROKEN te_io_joint_built (create_building put up nothing for a joint project: docs/testing/organizations-playtest.md) work=[THIS.Var('te_io_jpc').GetValue|0] host=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		if = {
+			limit = { has_variable = te_io_jpc }
+			remove_variable = te_io_jpc
+		}
+	}
 }

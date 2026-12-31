@@ -1,0 +1,130 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: years of membership and a danger shared, the figures
+# (docs/systems/mod_systems/organizations.md, "Loyalty")
+# ============================================================================
+
+# ---- what can be tuned ------------------------------------------------------
+# Years in a seat that count. Each is a point on how much a member wants to stay and on the
+# chance that it defends one that has sat there as long.
+te_io_years_full = 30
+# What each of those years takes off a member's wish to expel it.
+te_io_years_expel = -0.5
+# The years that staying out of a call takes from a member, where the rules bind it.
+te_io_years_lost = 5
+# Points for a danger of 100, on wanting to stay and on answering a call against that country.
+te_io_danger_most = 20
+# How fast a danger is forgotten, a month: five years from 100 to 0.
+te_io_danger_fade = -1.67
+
+# ---- years ------------------------------------------------------------------
+# Scope: a seat (tagged te_io_seat).
+te_io_seat_years = {
+	value = year
+	subtract = var:te_io_sy
+}
+# How long scope:te_io_c has sat in scope:te_io_o, te_io_years_full at most; 0 for an outsider.
+# The next two ask it of the member attacked and of the one a motion is about.
+te_io_sat = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { has_variable_list = te_io_se } }
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_se
+				limit = { var:te_io_sx ?= scope:te_io_c }
+				add = te_io_seat_years
+			}
+		}
+	}
+	min = 0
+	max = te_io_years_full
+}
+te_io_sat_target = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { has_variable_list = te_io_se } }
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_se
+				limit = { var:te_io_sx ?= scope:te_io_target }
+				add = te_io_seat_years
+			}
+		}
+	}
+	min = 0
+	max = te_io_years_full
+}
+te_io_sat_subj = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { has_variable_list = te_io_se } }
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_se
+				limit = { var:te_io_sx ?= scope:te_io_subj }
+				add = te_io_seat_years
+			}
+		}
+	}
+	min = 0
+	max = te_io_years_full
+}
+# How long the two have sat there together.
+te_io_sat_together = {
+	value = te_io_sat
+	max = te_io_sat_target
+}
+# The part of another seat's pull that is left to a member of so many years: all of it at first, none in the end.
+te_io_unsettled = {
+	value = te_io_sat
+	divide = te_io_years_full
+	multiply = -1
+	add = 1
+}
+
+# ---- the danger -------------------------------------------------------------
+# Scope: organization. How much its members fear one outsider, 0 to 100.
+te_io_danger_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_th }
+		value = var:te_io_th
+	}
+}
+te_io_danger_faded = {
+	value = te_io_danger_now
+	add = te_io_danger_fade
+	min = 0
+}
+te_io_danger_points = {
+	value = te_io_danger_now
+	divide = 100
+	multiply = te_io_danger_most
+	round = yes
+}
+
+# For the log.
+te_io_log_years = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_io_se }
+		every_in_list = {
+			variable = te_io_se
+			add = te_io_seat_years
+		}
+		divide = {
+			value = te_io_seats_kept
+			min = 1
+		}
+	}
+}
+te_io_seats_kept = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_io_se }
+		every_in_list = {
+			variable = te_io_se
+			add = 1
+		}
+	}
+}

@@ -87,8 +87,7 @@ about our time and stay. Vanilla's others need a country, a law or a story that 
 - **Demand Return of the Koh-i-Noor** (India), opened here on purpose.
 - **Pandemic Response**, and the bans on liquor and opium, which need a pandemic or a ban first.
 
-**The Suez, Panama and Kiel canals are not placed.** The flags say that they are done, but this start has no canal building, and a strait
-opens only with one. The 1946 start places all three in `te_late_start_landmarks.txt`. It changes routes and trade, so it needs a test game.
+The canal surveys stay closed because the canals stand: see `map_method.md`.
 
 ## Left open
 

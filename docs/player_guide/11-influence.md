@@ -249,11 +249,16 @@ at the next monthly update.
 
 | Program | Controls | Effect | Cost |
 |---|---|---|---|
-| Program Funding | − and + | Each step adds +1 cultural pull and +5% pull. | 75 influence per step, and a weekly expense per step that grows with your GDP, so going to the cap is a large investment. The tooltip shows the cost of one step and of your current level. |
-| International Cultural Outreach | Begin / End | +10% pull, +5% prestige, +10% mass migration attraction. Needs Mass Media (the Electric Telegraph under *Early Unlock*). | 50 influence and the weekly cost of one funding step. |
+| Program Funding | − and + | Each step adds +1 cultural pull and +5% pull. | 75 influence per step, and fine art every week: 2% of the art you make, or half a unit for every million people if that is more. The tooltip shows the art and its price for one step and for your current level. |
+| International Cultural Outreach | Begin / End | +10% pull, +5% prestige, +10% mass migration attraction. Needs Mass Media (the Electric Telegraph under *Early Unlock*). | 50 influence and the art of one funding step. |
 | Global Media Campaign | Launch / End | +15% pull, +5% prestige. Needs Mass Media. | 200 influence. |
 | Cultural Protectionism | Enact / End | +10% pull, +100 authority. | −5% society research speed, −10% mass migration attraction. |
-| Sponsor Kindred Organizations | Begin / End | While you rank first in culture, each organization abroad whose movement your political model raises gets money from you every quarter, in each country under your benchmark: 0.0125% of that country's GDP a year per step of its Foreign Cultural Benchmark, up to three. The backing is public. Needs the Private Actors rule. | 50 influence and the weekly cost of one funding step. |
+| Sponsor Kindred Organizations | Begin / End | While you rank first in culture, each organization abroad whose movement your political model raises gets money from you every quarter, in each country under your benchmark: 0.0125% of that country's GDP a year per step of its Foreign Cultural Benchmark, up to three. The backing is public. Needs the Private Actors rule. | 50 influence and 0.2% of the art the world makes. |
+
+The art is bought in your market by the Seat of Government, a small building
+every country has in its capital, so the programs raise the price of art for everyone
+else in the market, and cost more themselves when art is short. You can't build
+or demolish it.
 
 The funding cap is one step per level of the Ministry of Culture institution,
 plus one each from Mass Media and Television; the panel shows it. The four
@@ -1124,9 +1129,10 @@ Counterintelligence Support raises all three at once, by 8 each at base
 strength and up to 32 fully operational at priority 3.
 
 Against an agency of about 100 capacity, 10 points of defense add about 1.5
-points to its Detection Risk. The Intelligence Sharing Pact treaty article adds
-intelligence capacity and lends the weaker partner part of the stronger one's
-covert defenses.
+points to its Detection Risk. A seat in [shared
+intelligence](09-diplomacy.md#shared-intelligence) adds intelligence capacity
+and lends the weaker members part of the strongest one's covert defenses, as an
+Intelligence Sharing Pact does.
 
 ### When operations end
 
