@@ -19,6 +19,8 @@ What is in it:
   ([docs/leaders_method.md](docs/leaders_method.md)). No event says or does anything in their name.
 - **Commanders and luminaries:** the head of the armed forces of 174 countries (`data/leaders/`), and 81 scientists, artists, stars
   and astronauts (`data/luminaries.csv`, written by `tools/build_luminaries.py`), by the rules in the same file.
+- **The Nobel Prize, the Olympic Games and other things the world already has:** `data/world_events.csv`, written by the same tool
+  ([docs/world_events_method.md](docs/world_events_method.md)).
 - **Parties:** `data/parties.csv`, today's parties in 25 countries and the interest groups that belong to each until 2036, written by
   `tools/build_parties.py` ([docs/parties_method.md](docs/parties_method.md)).
 - **How the American states lean:** `data/us_leanings.csv`, from the vote of 2024, written by `tools/build_leanings.py`

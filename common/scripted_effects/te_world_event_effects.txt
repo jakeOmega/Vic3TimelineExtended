@@ -737,9 +737,9 @@ te_we_month = {
 				}
 			}
 		}
-		te_we_mark = { N = 1 K = 0 CYCLE = 60 }
-		te_we_mark = { N = 1 K = 1 CYCLE = 60 }
-		te_we_mark = { N = 1 K = 2 CYCLE = 60 }
+		te_we_mark = { E = fair N = 1 K = 0 CYCLE = 60 }
+		te_we_mark = { E = fair N = 1 K = 1 CYCLE = 60 }
+		te_we_mark = { E = fair N = 1 K = 2 CYCLE = 60 }
 	}
 	if = {
 		limit = {
@@ -761,9 +761,9 @@ te_we_month = {
 				}
 			}
 		}
-		te_we_mark = { N = 2 K = 0 CYCLE = 48 }
-		te_we_mark = { N = 2 K = 1 CYCLE = 48 }
-		te_we_mark = { N = 2 K = 2 CYCLE = 48 }
+		te_we_mark = { E = games N = 2 K = 0 CYCLE = 48 }
+		te_we_mark = { E = games N = 2 K = 1 CYCLE = 48 }
+		te_we_mark = { E = games N = 2 K = 2 CYCLE = 48 }
 		# no bids to open yet: a host is drawn
 		if = {
 			limit = { NOT = { has_global_variable = ch_we_bids_on } }
@@ -795,9 +795,9 @@ te_we_month = {
 				}
 			}
 		}
-		te_we_mark = { N = 3 K = 0 CYCLE = 48 }
-		te_we_mark = { N = 3 K = 1 CYCLE = 48 }
-		te_we_mark = { N = 3 K = 2 CYCLE = 48 }
+		te_we_mark = { E = cup N = 3 K = 0 CYCLE = 48 }
+		te_we_mark = { E = cup N = 3 K = 1 CYCLE = 48 }
+		te_we_mark = { E = cup N = 3 K = 2 CYCLE = 48 }
 	}
 	if = {
 		limit = { has_global_variable = te_wp_founded }
@@ -862,7 +862,7 @@ te_we_year_write = {
 	}
 }
 
-# Event $N$'s holding $K$ cycles on from the next (global_var:te_we_h, its
+# Event $E$ (number $N$)'s holding $K$ cycles on from the next (global_var:te_we_h, its
 # month), and the opening of its bids, on the years they fall in. A call that
 # has already closed is not marked. The years are worked out first: in a limit
 # var:te_wy_y = { value = ... } is a scope, true in every year.
@@ -912,6 +912,17 @@ te_we_mark = {
 							multiply = $K$
 						}
 						subtract = ch_we_build_months
+					}
+					# The host of the next one is chosen already: a start can choose it more than ch_we_build_months ahead
+					OR = {
+						global_var:ch_we_$E$_stage < 2
+						global_var:te_we_h < {
+							value = global_var:te_we_h
+							add = {
+								value = $CYCLE$
+								multiply = $K$
+							}
+						}
 					}
 					var:te_wy_y >= global_var:te_we_mark_bids
 					var:te_wy_y <= global_var:te_we_mark_bids
