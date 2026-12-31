@@ -208,6 +208,8 @@ te_demog_sk_walk_store = {
 		te_demog_sk_add_feature = { A = command F = lit_acc }
 		te_demog_sk_add_feature = { A = command F = lit_all }
 		te_demog_sk_add_feature = { A = command F = wealth_acc }
+		set_local_variable = { name = te_sk_training value = te_demog_sk_training }
+		te_demog_sk_taught_selfcheck = yes
 		te_demog_sk_store_area = { A = letters }
 		te_demog_sk_store_area = { A = science }
 		te_demog_sk_store_area = { A = mechanics }
@@ -281,13 +283,41 @@ te_demog_sk_walk_store = {
 	}
 }
 
+# Once a game (CLAUDE.md "In-game checks"): does the script-only state_people_taught_add reach the state from a staffed
+# University beside the state_pop_qualifications_mult it stands for? THIS = a state, from te_demog_sk_walk_store. Not at the
+# game start's walk (te_dg_skt_letters is set at the end of it), where no building has given its modifiers yet.
+te_demog_sk_taught_selfcheck = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_dg_sk_taught_checked }
+			has_variable = te_dg_skt_letters
+			te_edu_selfcheck_state = yes
+		}
+		set_global_variable = te_dg_sk_taught_checked
+		set_variable = { name = te_dg_chk_taught value = modifier:state_people_taught_add }
+		set_variable = { name = te_dg_chk_qual value = modifier:state_pop_qualifications_mult }
+		set_variable = { name = te_dg_chk_training value = local_var:te_sk_training }
+		# a level at 80% staff teaches at least 120,000; under half of that per level says the type is not carried or not scaled
+		if = {
+			limit = { var:te_dg_chk_taught >= { value = b:building_university.level multiply = 60000 } }
+			debug_log = "TE_SELF_CHECK OK university_people_taught state=[THIS.GetState.GetNameNoFormatting] taught=[THIS.Var('te_dg_chk_taught').GetValue|0] qualifications=[THIS.Var('te_dg_chk_qual').GetValue|3] training=[THIS.Var('te_dg_chk_training').GetValue|3]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN university_people_taught state=[THIS.GetState.GetNameNoFormatting] taught=[THIS.Var('te_dg_chk_taught').GetValue|0] qualifications=[THIS.Var('te_dg_chk_qual').GetValue|3] training=[THIS.Var('te_dg_chk_training').GetValue|3] (want 60,000 a level or more; see docs/testing/demographics-playtest.md)"
+		}
+		remove_variable = te_dg_chk_taught
+		remove_variable = te_dg_chk_qual
+		remove_variable = te_dg_chk_training
+	}
+}
+
 # THIS = a state, from te_demog_sk_walk_store: feature $F$'s part of skill $A$'s target.
 te_demog_sk_add_feature = {
 	change_local_variable = { name = te_sk_t_$A$ add = { value = local_var:te_sk_f_$F$ multiply = te_demog_k_sk_c_$A$_$F$ } }
 }
 
-# THIS = a state, from te_demog_sk_walk_store: skill $A$'s target per worker, with the state's qualifications modifiers
-# (laws, Dynastic Wealth, AI Tutors, which speed vanilla's growth) and the skill's own training modifiers (schools, ministries);
+# THIS = a state, from te_demog_sk_walk_store: skill $A$'s target per worker, with the state's training
+# (te_demog_sk_training: laws, technologies, and its Universities over its people) and the skill's own training modifiers (schools, ministries);
 # then the skill's yearly step toward it. A state new to the skills starts at its target, in 1836 as in a later save, and
 # runs from there (Jake, 2026-12-21: set the initial conditions and let the system run).
 te_demog_sk_store_area = {
@@ -296,7 +326,7 @@ te_demog_sk_store_area = {
 		value = {
 			value = local_var:te_sk_t_$A$
 			divide = { value = local_var:te_sk_w min = 1 }
-			multiply = { value = 1 add = modifier:state_pop_qualifications_mult add = modifier:state_skill_$A$_training_mult min = 0 }
+			multiply = { value = 1 add = local_var:te_sk_training add = modifier:state_skill_$A$_training_mult min = 0 }
 			divide = { value = te_demog_k_sk_u_$A$ min = 0.1 }
 		}
 	}
