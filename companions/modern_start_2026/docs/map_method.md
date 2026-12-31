@@ -57,3 +57,21 @@ Left out so far: Kachin and the smaller armed groups of Myanmar, Transnistria an
 
 A claim covers a whole state region, so some reach land nobody disputes: Ukraine's reaches Russia's own Rostov oblast,
 Syria's reaches northwest Iraq, and China's on Arunachal Pradesh reaches Bhutan.
+
+## Canals
+
+Suez (Egypt), Panama (Panama) and Kiel (Germany) stand on January 1, 2026, in `common/history/buildings/te_modern_start_canals.txt`. In the
+saves of test games 10, 13, 20, 23 and 25 the list of straits held only the nine natural ones, so every ship between Asia and Europe went
+round Africa and every ship between the two American coasts round Cape Horn.
+
+- **Who owns and pays.** The state. Each canal employs 5,000 people and uses 10 tools and 15 coal a week. It gives its owner 100 prestige and
+  its state more immigrants.
+- **Tolls.** Straits open with low tolls: 5% of the value of the goods that pass, doubled where one country holds both shores, as all three
+  do here. The trade centers that send or receive the goods pay, and the owner of the canal earns. The owner, AI included, may raise the
+  tolls, shut out warships or close the canal.
+- **Trade.** Distance makes trade centers choose nearer partners and use more merchant marine: 15% more for each multiple of the expected
+  distance. Shorter routes should move trade toward Asia with Europe, and need fewer supply ships.
+- **To check in a game.** `TE_SELF_CHECK OK modern_start_canals` as the campaign opens. In a save, `strait_manager` lists `canal_suez`,
+  `canal_panama` and `canal_kiel`. Then, against the last game without canals: Egypt's and Panama's income and GDP, trade centers losing
+  money, the price and demand of merchant marine, prices of oil and electronics in Europe, whether an AI closes a canal or sets high tolls,
+  and whether Russia, Ukraine, Israel or Iran is shut out of Suez.

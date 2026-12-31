@@ -18,6 +18,7 @@ te_modern_start_systems_opening = {
 	te_modern_start_open_programs = yes
 	te_modern_start_award_milestones = yes
 	te_modern_start_organizations_opening = yes
+	te_modern_start_selfcheck_canals = yes
 	s:STATE_NEW_YORK.region_state:USA ?= {
 		if = {
 			limit = {
@@ -354,5 +355,20 @@ te_modern_start_selfcheck_expectations = {
 			}
 		}
 		debug_log = "TE_MODERN_START expectations [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] sol=[THIS.ScriptValue('te_modern_start_actual_living')|2] expected=[THIS.ScriptValue('te_modern_start_expected_living')|2] remembered=[THIS.ScriptValue('te_modern_start_remembered_living')|2]"
+	}
+}
+
+# No scope, as the campaign opens. The canals are in common/history/buildings/te_modern_start_canals.txt
+te_modern_start_selfcheck_canals = {
+	if = {
+		limit = {
+			te_suez_canal_built = yes
+			te_panama_canal_built = yes
+			te_kiel_canal_built = yes
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_canals"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_canals (the Suez, Panama or Kiel Canal is not built, so its strait is shut: see common/history/buildings/te_modern_start_canals.txt)"
 	}
 }
