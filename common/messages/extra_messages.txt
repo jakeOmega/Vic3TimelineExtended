@@ -3195,6 +3195,18 @@ te_reb_spread_notice = {
 	notification_type = feed
 	color = bad
 }
+te_aw_reactors_reached_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = feed
+	color = bad
+}
+te_aw_reactor_opened_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
 te_grid_cut_rebels_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/military.dds"
