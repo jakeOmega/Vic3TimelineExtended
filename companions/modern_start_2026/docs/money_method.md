@@ -95,7 +95,7 @@ the shares for it of that survey stand in. The question is the same: for or agai
   reads 61, and from 60 the AI gives an opt-out up. It also has its tie to the euro.
 - **The euro's own members start clean.** They adopt as the campaign opens (`te_modern_start_euro_members`), once
   the main mod has set money up. Until game 33 they did so on February 1 and looked like countries that stay out in January: France,
-  Lithuania, Slovakia and Croatia held opt-outs all year. Adopting also takes the opt-out and the ill feeling away.
+  Lithuania, Slovakia and Croatia held opt-outs all year. Adopting also ends an opt-out (#3413) and takes the ill feeling away.
 - **The other five can't join before 2028.** The EU treaty asks for two years in the exchange-rate mechanism (Article 140), and
   none of the five was in it, on January 1 or in the European Central Bank's report of June 2026 (`ecb_convergence_2026`). The main mod has no
   such rule, so an AI in one of the five waits 24 months (`te_modern_start_keep_own_money`). A player doesn't have to.

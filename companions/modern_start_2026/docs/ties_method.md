@@ -16,10 +16,10 @@ months of war, and Israel and the Palestinians at +23.
 - **No designs on a fellow member.** The AI chooses whom it would conquer by its strategy and by culture, whatever the bloc. Austria, German
   by culture and out for land, had such a plan for Germany in test games 30 and 33. A plan makes a country hostile, which takes 1,000 off its
   wish to stay, and at -600 it goes: in game 33 Austria left the EU on January 8. In game 30 the EU was a trade league, which a member can't leave so
-  easily. So in any union by treaty (the main mod's Diplomatic Framework, whoever leads it) an AI member's plan to conquer or dominate a
-  fellow member becomes friendship (`te_modern_start_no_designs_in_unions`): each day of January 2026, then each week until 2046. A
-  country that leaves the union, or a player, may plan what it likes. Unplayed. `TE_MODERN_START design dropped` names the two; more than a
-  handful of lines a year would mean that the AI keeps coming back to the plan.
+  easily. The main mod now turns an AI member's plan to conquer or dominate a fellow member into friendship at the leader's monthly pulse, if
+  the two are at peace and on fair terms (#3413), and a member on such terms with the leader loses at most 50 for its attitude. Austria's relations
+  with Germany open at 60, so that covers it from the first day, and this start's own rule is gone. Unplayed. `TE_DIPLOMATIC_FRAMEWORK plan
+  dropped` names the two.
 - **No rivalries are declared.** The main mod lets a nuclear power threaten a rival that claims its land, so a rivalry between India and
   Pakistan could open a nuclear crisis in the first months.
 - **Thailand and Cambodia** have a truce for a year, for the ceasefire of December 27, 2025

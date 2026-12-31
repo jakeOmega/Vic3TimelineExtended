@@ -86,8 +86,8 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
 
 - **The European Union** is a power bloc of 27 members led by Germany, its largest economy. It is a
   [Diplomatic Framework](../../../docs/player_guide/09-diplomacy.md) with a shared market, and takes no new members before 2028. Its treaties
-  hold it together for twenty years, and until 2046 no AI member of such a union plans to conquer another. The euro members adopt the shared currency on the first day.
-  Denmark gets its opt-out then. The AI in Czechia, Hungary, Poland, Romania and Sweden waits until 2028 at least, and then goes by
+  hold it together for twenty years. The euro members adopt the shared currency on the first day.
+  Denmark gets its opt-out in February. The AI in Czechia, Hungary, Poland, Romania and Sweden waits until 2028 at least, and then goes by
   what its people think of the euro.
 - **NATO, the CSTO, ASEAN and the African Union** are [international organizations](../../../docs/player_guide/09-diplomacy.md#international-organizations),
   so a country can sit in one and in a power bloc too. Each country's loyalty grows with its years
