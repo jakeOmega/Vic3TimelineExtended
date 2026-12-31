@@ -1311,6 +1311,7 @@ te_late_start.20 = {
 		te_late_start_power_on = yes
 		te_late_start_keep_trade_clerks = yes
 		te_late_start_join_parties = yes
+		te_late_start_only_party = yes
 		te_late_start_seat_cabinets = yes
 		te_late_start_drop_conquests = yes
 		# With the main mod's superpower rivalry on, it is open from the first months. In the long game D it waited until May 1947
@@ -1326,6 +1327,8 @@ te_late_start.31 = {
 		te_late_start_treasuries = yes
 		te_late_start_check_cabinets = yes
 		te_late_start_check_parties = yes
+		te_late_start_check_one_party = yes
+		te_late_start_only_party = yes
 	}
 }
 

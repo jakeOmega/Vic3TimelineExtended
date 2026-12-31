@@ -71,6 +71,65 @@ te_late_start_join_party = {
 	}
 }
 
+# Any scope, ten days in, once the groups have joined their parties, and again on January 28 for a country that had to wait: a
+# one-party state's only legal party is the one its ruler's group is in. The law names it as it is activated, but history activates
+# laws before there are rulers. In the game of December 31, 2026 the Soviet Union still had a legal Agrarian Party in 1965
+te_late_start_only_party = {
+	every_country = {
+		limit = {
+			has_law_or_variant = law_type:law_single_party_state
+			NOT = { has_variable = te_late_start_party_named }
+			ruler ?= { interest_group ?= { has_party = yes } }
+		}
+		set_only_legal_party_from_ig = ruler.interest_group
+		set_variable = te_late_start_party_named
+		ruler.interest_group = {
+			debug_log = "TE_LATE_START only party taken from: [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting]"
+		}
+	}
+}
+
+# Any scope, on January 28: self-check late_start_one_party. No trigger reads which party is legal, so it looks for a group that is
+# in another party than the ruler's
+te_late_start_check_one_party = {
+	every_country = {
+		limit = {
+			has_law_or_variant = law_type:law_single_party_state
+			ruler ?= { interest_group ?= { has_party = yes } }
+		}
+		ruler.interest_group = { save_scope_as = te_late_start_ruling_group }
+		if = {
+			limit = {
+				any_interest_group = {
+					party ?= { NOT = { has_party_member = scope:te_late_start_ruling_group } }
+				}
+			}
+			save_scope_as = te_late_start_two_parties
+			debug_log = "TE_LATE_START one-party state with a second party: [THIS.GetCountry.GetTagName]"
+		}
+	}
+	every_country = {
+		limit = {
+			has_law_or_variant = law_type:law_single_party_state
+			NOT = { ruler ?= { interest_group ?= { has_party = yes } } }
+		}
+		debug_log = "TE_LATE_START one-party state whose ruler has no party: [THIS.GetCountry.GetTagName]"
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:te_late_start_two_parties }
+			c:RUS ?= {
+				has_law_or_variant = law_type:law_single_party_state
+				ruler ?= { interest_group ?= { has_party = yes } }
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_one_party the Soviet Union and the other one-party states have no second party"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_one_party a one-party state has a second party, or the Soviet ruler has none: the lines above name it"
+	}
+}
+
 # Any scope, on January 28: self-check late_start_parties
 te_late_start_check_parties = {
 	if = {

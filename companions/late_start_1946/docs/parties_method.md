@@ -20,9 +20,9 @@ voted between Whigs and Tories, and America's Democrats were its conservative pa
    people mostly voted for it. Each group has one party at most. Leave out a group that stood outside politics, such as
    most armies. A row without groups only names the party, should a group join it.
 4. **A party governs whole**, so check `build_parties.py cabinets` against the government of the day.
-5. **One-party states get names only.** Their groups stay where the engine puts them, because the Eastern bloc's
-   cohesion was tuned with those cabinets. Turkey's Democrats, founded that
-   month, do have groups, which count once the law allows a vote.
+5. **In a one-party state, one row holds the groups that govern** in `data/nations/`, the ruler's among them: only the ruler's
+   party is legal. The other rows are names for the day the law changes, so give them another name than the ruling party's.
+   Turkey's Democrats, founded that month, have groups too, which count from then on.
 
 A country in the table shows a plain name, such as Radical Party, for a type it has no row for. Countries that
 are not in the table, such as Spain and Portugal, keep the main mod's names, which move with the years.
@@ -39,6 +39,13 @@ are not in the table, such as Spain and Portugal, keep the main mod's names, whi
 - **All this ends on January 1, 1956.** The names stay, and the groups choose for themselves. Under First Past the Post the
   two largest parties hold on to most of theirs.
 - Ten days in, `te_late_start_join_parties` moves any group that is in the wrong party, before the cabinets are put back.
+- **One-party states.** In between, `te_late_start_only_party` makes the ruler's party the only legal one, once a country. The law
+  does so as it is activated, but history activates laws before there are rulers, so each of the ten logs
+  `set_only_legal_party_from_ig effect [ Invalid target interestgroup ]` while the game loads. Those lines still come, and do no
+  harm now. Before, the long game of December 31, 2026 had two legal parties or more in all six of them that were left in 1965:
+  an Agrarian Party governed the Soviet Union beside the Communist one. Groups outside the legal party are in none. An
+  AI's go from the government ten days in unless `data/nations/` seats them (the rural folk of Iranian Azerbaijan, the petty bourgeoisie of
+  Mahabad). A state that takes the law later names its party itself.
 
 ## What was checked, December 24, 2026
 
@@ -55,4 +62,4 @@ Zealand. Links for the voters are listed row by row in the project's files, `lat
 - **Left out on purpose**, though their leaders had a party, because it would change a cabinet wrongly: India's
   industrialists (Birla backed Congress), Colombia's unions (Gaitán ran against his party) and Sudan's devout (al-Mirghani
   was the Ashigga's patron).
-- **No rows**: the short-lived republics of Azerbaijan and Mahabad, and the countries of Latin America without a real vote.
+- **No rows**: the short-lived republics of Azerbaijan and Mahabad, whose only legal party is still their ruler's, and the countries of Latin America without a real vote.

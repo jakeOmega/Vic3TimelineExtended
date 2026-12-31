@@ -342,6 +342,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_friend_joins` | A country that chose war for a friend (`te_pact46.50`) is in it a month later | `join_war` as in Korea and Palestine; BROKEN also comes if the war ended within the month |
 | `late_start_cabinets` | On January 28, the Soviet AI governs with the cabinet of `data/nations/`, put back on January 11 after the engine formed another | `te_late_start_seat_cabinets`: the list `te_late_start_cabinet` set in history is empty, or the AI changed it again within 17 days |
 | `late_start_parties` | On January 28, the trade unions of Britain, the United States and France are in Labour, the Democrats and the Communists | `te_late_start_join_party`: vanilla never uses `add_ig_to_party`. If it does nothing, the groups still sort themselves out at the first election campaign |
+| `late_start_one_party` | On January 28, no one-party state has a second party, and the Soviet ruler has one | `te_late_start_only_party`, called on January 11 and again right after this check. `TE_LATE_START only party taken from` lines say which countries it reached. None on January 11 but some on January 28: a group's new party isn't visible in the effect that moved it, so call it a day later. All reached but a second party left: perhaps the engine dissolves parties only at an election; add the groups to the ruler's party by hand |
 | `late_start_truces` | On January 28, a few of the five-year truces between the defeated and their enemies stand, three of them a subject's | `common/history/diplomacy/te_late_start_truces.txt`; if only subjects lack theirs, the game refuses them |
 | `late_start_german_truces` | In January 1950, both Germanys still have their truce with Poland | Give the truces again in `te_late_start_two_germanies` |
 | `late_start_literacy` | The tables' literacy, which the game replaces as a new game starts, was put back (Americans 96%, Ethiopians 3%) | Empty skilled jobs everywhere; set it in the first monthly pulse instead |
@@ -602,6 +603,10 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Cabinets that events change.** An event moves one interest group (`te_amer46_joins`, `te_amer46_leaves`), but a party governs
   whole. After a French government falls (`TE_LATE_START France, a new government`), is the cabinet the one that the answer
   named, or did the group's party come and go with it?
+- **One legal party** (from December 31, unplayed). `TE_LATE_START only party taken from` should come for ten countries on January
+  11. Then compare the Soviet legitimacy and the bloc's cohesion with the games above: all votes now go to one party, so both
+  may be higher, and the 25 points of cohesion Moscow has under Stalin may be too many. Does the law still end in Turkey, and do the
+  Democrats come back when it does?
 - **Kashmir** (a game to January 1949). `TE_LATE_START Kashmir, India's hold` lines give the course: expect it to stay between 35
   and 75 and to end as `result=3` about the turn of 1949. On the map Pakistan then has the north and west of the state, and India the
   Valley, Jammu and Ladakh. As India, `event te_asia46.21`, third option, tries the open war.

@@ -218,7 +218,8 @@ SFIO, the Popular Republican Movement and others. Interest groups stay in the
 party they belonged to until January 1, 1956, and choose for themselves
 afterward. A party governs whole: to bring in one of its interest groups, you
 take them all. Some groups belong to no party, such as the armed forces in most
-countries.
+countries. In a one-party state, such as the Soviet Union, Turkey or the Dominican
+Republic, only the ruler's party is legal, and groups outside it have none.
 
 The older leaders of 1946 don't die of old age before they did in fact, whoever plays
 their country. Adenauer, for example, can govern into the 1960s. Wars, coups and events
