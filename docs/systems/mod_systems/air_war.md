@@ -185,6 +185,24 @@ their first months, which the decay of 1.2 points a month then takes back. The b
 infrastructure, throughput, construction, mortality and migration, war support, and the slow decay. The whole state region
 is hit, with any part of it that another country owns.
 
+## Reactors in Reach
+
+2026-12-31, tie 12 of the ties between systems. Every figure is a first proposal.
+
+- **Marking.** While an attacker lists its enemies, each enemy state with a Nuclear Plant that it reaches at 0.5 or better (`te_aw_rx_reach`)
+  gets `te_aw_rx` for 62 days (`te_aw_rx_mark`). A player is told once a war (`te_aw_reactors_reached_notice`).
+- **The risk** (`te_aw_rx_risk`, at the end of each state's raid). 20% (`te_aw_rx_melt`) times the damage the raid did, so 3% to 5% for a full
+  month on infrastructure, half that on industry or cities. The Ministry of Consumer Protection halves it at level 3 and
+  quarters it at 5. It is rolled as 1 in 10 and then in tenths of a percent, since it can fall below 1%. A country has one meltdown at a time (`te_aw_has_meltdown`).
+- **The meltdown** (`te_aw.6`). The options are the random accident's (`te_meltdown_effects.txt`), and the state gets
+  `te_aw_meltdown_modifier`. The attacker gains 5 infamy and is told.
+- **Shutting down.** The order (`te_aw_rx_shut`, a checkbox in the tab's Orders) stops every plant in a marked state with
+  `te_aw_reactors_shut_modifier`, and a stopped plant can't melt down. The grid feels it at its next balancing. Nothing takes the modifier
+  off: it runs out within two months, so the order can't be flipped around the day of a raid. The order outlasts the war. The AI
+  gives it while somebody bombs it.
+- **The nuclear program.** Raids on industry slow it: `te_aw_slowed_program_modifier` is 50% × the share of manufacturing lost
+  (`te_aw_program_loss`, This War's own measure), refreshed each month. `nuclear_program_display_aid_bonus` leaves it out of the foreign part.
+
 ## Losses
 
 The attacker loses 2% of the wings sent a month plus 4% × defense ÷ wings sent, at most half. Interceptors lose half as
