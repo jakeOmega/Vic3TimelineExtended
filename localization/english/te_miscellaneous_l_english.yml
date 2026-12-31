@@ -2310,7 +2310,7 @@
  banking_dash_mon_union_grp_holdout_tt:0 "#header Holding Out#!\nThese members have money that qualifies for the common currency. They have not adopted it, but they would accept it if pressed today.\n$banking_dash_mon_union_grp_hover$"
  banking_dash_mon_union_grp_hover:0 "$TOOLTIP_DELIMITER$\nEach member here adds under 0.01 points to the leader's [concept_banking_risk_premium] for its backing. Hover a flag for its figure. A member that adds more has a row of its own above."
  banking_dash_mon_union_grp_optout:0 "Opted out: #v [GetDataModelSize( Country.MakeScope.GetList('te_mon_bs_union_optout') )]#!"
- banking_dash_mon_union_grp_optout_tt:0 "#header Opted Out#!\nMembers with a written right to keep their own money. They cannot be pressed to adopt the common currency, and they cost the leader nothing while we press the others.\n$banking_dash_mon_union_grp_hover$"
+ banking_dash_mon_union_grp_optout_tt:0 "#header Opted Out#!\nMembers with a written right to keep their own money. They cannot be pressed to adopt the common currency, and they add nothing to what pressing the others costs.\n$banking_dash_mon_union_grp_hover$"
  banking_dash_mon_union_grp_outside:0 "Outside: #v [GetDataModelSize( Country.MakeScope.GetList('te_mon_bs_union_outside') )]#!"
  banking_dash_mon_union_grp_outside_tt:0 "#header Outside#!\nMembers whose money does not qualify for the common currency.\n$banking_dash_mon_union_grp_hover$"
  banking_dash_mon_union_grp_refuser:0 "#R Would refuse#!: #v [GetDataModelSize( Country.MakeScope.GetList('te_mon_bs_union_refuser') )]#!"
