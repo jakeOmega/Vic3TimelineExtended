@@ -167,6 +167,7 @@
  te_io_ch_pact:0 "We have had a concordat since [GetPlayer.MakeScope.Var('te_io_ch_co').GetValue|0]."
  te_io_ch_pact_none:0 "We have no concordat."
  te_io_mod_pact:0 "Concordat with Rome"
+ te_io_si_pact_closed:0 "Agencies share intelligence through an international organization now. A pact in force lasts until its treaty ends."
  te_jmap_tt_reach_bombers_subject_next:0 "#b [THIS.GetState.GetName]#!\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!."
  te_jmap_tt_reach_bombers_subject_region:0 "#b [THIS.GetState.GetName]#!\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!."
  te_neutral_no_pact_tt:0 "Neither country has promised $te_neutrality$ to a third one"
