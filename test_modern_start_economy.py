@@ -186,6 +186,28 @@ class MoneyTest(EconomyTest):
                    if "law_command_economy" in self.tools["build_nations"].nation_laws(row).values()}
         self.assertEqual(planned, self.tags - set(self.money.rows()))
 
+    def test_independent_central_banks_open_with_their_act(self):
+        """Without one, the main mod asks a player what the bank is for as the campaign opens (te_mandate.1)."""
+        acts = {t: row["act"] for t, row in self.money.mandates().items()}
+        self.assertEqual({"jobs"}, {acts[t] for t in ("USA", "AST", "ARG")})
+        self.assertEqual({"prices"}, {acts[t] for t in ("GER", "FRA", "BUL", "GBR", "JAP", "CAN", "NZL", "BRZ")})
+        for row in self.money.mandates().values():
+            if row["act"] == "prices" and float(row["score"] or 0) < 0.6:
+                self.assertTrue(set(row["sources"].split(";")) - {"garriga_2025"}, f"{row['tag']} goes against its score")
+        self.assertIn("te_modern_start_central_bank_acts = yes", script("history/extra_history.txt"))
+        effects = script("scripted_effects/te_modern_start_economy.txt")
+        amendments = (REPO / "common/amendments/extra_amendments.txt").read_text(encoding="utf-8-sig")
+        statute = (REPO / "common/script_values/te_monetary_script_values.txt").read_text(encoding="utf-8-sig")
+        statute = statute.split("te_mon_statute_mandate = {")[1].split("\n}")[0]
+        for effect, act, trigger in (("inflation_targeting", "amendment_cb_inflation_targeting", "te_mon_has_it_act"),
+                                     ("dual_mandate", "amendment_cb_dual_mandate", "te_mon_has_dual_act")):
+            block = effects.split(f"te_modern_start_{effect} = {{")[1].split("\n}")[0]
+            self.assertIn(f"type = {act} ", block)
+            self.assertIn(f"\n{act} = {{", amendments)
+            # The bank must run what its act says, or the main mod starts a year's wait
+            runs = re.search(r"te_mon_mandate value = (\d)", block)[1]
+            self.assertEqual(runs, re.search(rf"{trigger} = yes \}}\s+value = (\d)", statute)[1])
+
     def test_members_of_the_euro_have_no_peg(self):
         """The opening script has them adopt the euro, which a country with a peg can't."""
         adopters = set(re.findall(r"c:(\w+) \?= \{ trigger_event = \{ id = te_modern_start_nations\.13 ", script("on_actions/zz_te_modern_start_on_actions.txt")))

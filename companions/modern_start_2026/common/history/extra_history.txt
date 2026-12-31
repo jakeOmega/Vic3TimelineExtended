@@ -193,6 +193,8 @@ GLOBAL = {
 			add_amendment = { type = amendment_langreform_simplification sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
 		}
 	}
+	# What each independent central bank answers for
+	te_modern_start_central_bank_acts = yes
 	# Culture merges complete before the start: data/merged_cultures.csv, which the tools give the people, leaders and
 	# homelands by. Then the main mod's monthly upkeep, so that no country opens with a primary culture nobody has: the
 	# old parts of these nine, and the merged cultures the main mod adds to definitions such as Canada's.

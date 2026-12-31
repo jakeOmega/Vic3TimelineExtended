@@ -109,6 +109,8 @@ Fission, Estonia 40% of Universal Digital Identity and Singapore 30% of Lab-Grow
 ### Money, climate and space
 
 - Inflation, interest rates, currency pegs and public debts are those of the day. Many rich countries open deep in debt.
+- An independent central bank opens with the act it answers to in life. Most follow the Inflation Targeting Act, which leaves booms and slumps
+  alone. The United States, Australia and Argentina are among the nine with the Dual Mandate Act. No act can be repealed before 2031.
 - Venezuela, Iran and both sides in Sudan open with prices rising by more than half in a year. The hyperinflation crisis holds off for a
   year, so use the time.
 - The world opens 1.4 °C warmer, and countries are used to a little less than that. Farms feel it most.

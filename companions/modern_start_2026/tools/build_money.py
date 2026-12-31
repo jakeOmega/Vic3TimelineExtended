@@ -1,8 +1,8 @@
-"""Give each country of 2026 its starting inflation, interest rate and currency area, from data/money.csv. The method is in
-docs/money_method.md.
+"""Give each country of 2026 its starting inflation, interest rate and currency area, from data/money.csv, and each independent
+central bank its mandate, from data/mandates.csv. The method is in docs/money_method.md.
 
     build_money.py                write the game files
-    build_money.py --check        list what is wrong in the table, and any game file that is out of date
+    build_money.py --check        list what is wrong in the tables, and any game file that is out of date
     build_money.py report         the inflation and the rate each country starts with
     build_money.py game LOG...    inflation, rates and currency areas as a game's debug.log has them
 """
@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
 DATA = ROOT / "data"
 HISTORY = ROOT / "common" / "history"
+EFFECTS = ROOT / "common" / "scripted_effects"
 sys.path[:0] = [str(REPO), str(Path(__file__).resolve().parent)]
 
 import build_map  # noqa: E402
@@ -30,6 +31,9 @@ HYPER = 50                      # where the main mod's hyperinflation crisis beg
 SPARED = 12                     # and how many months a country that opens above it is spared the crisis
 PLANNED = "law_command_economy"
 DOLLARS = "dollars"             # in `peg`: the country uses the dollar itself
+INDEPENDENT = "law_central_bank_independence"
+# {act in mandates.csv: the effect that passes it}. "none" leaves the question to a country that starts running its own money
+ACTS = {"prices": "te_modern_start_inflation_targeting", "jobs": "te_modern_start_dual_mandate", "none": ""}
 # {anchor: (the treaty's name, the day it dates from, how many years it binds)}. All run out about 2031
 AREAS = {"USA": ("te_modern_start_treaty_dollar_peg", "1986.6.1", 45),
          "GER": ("te_modern_start_treaty_euro_peg", "1999.1.1", 32),
@@ -45,6 +49,11 @@ LOG = re.compile(r"TE_MODERN_START money ([^|]+?) \| ([A-Z0-9]{3}) (.*)")
 @cache
 def rows() -> dict[str, dict[str, str]]:
     return {row["tag"]: row for row in build_map.read_table(DATA / "money.csv")}
+
+
+@cache
+def mandates() -> dict[str, dict[str, str]]:
+    return {row["tag"]: row for row in build_map.read_table(DATA / "mandates.csv")}
 
 
 @cache
@@ -90,6 +99,27 @@ def problems() -> list[str]:
         missing = [k for k in build_map.tags(row["sources"]) if k not in keys]
         if missing:
             found.append(f"money: {tag} cites {missing}, not in sources/money")
+    return found + mandate_problems(keys)
+
+
+def mandate_problems(keys: set[str]) -> list[str]:
+    """Every country with central bank independence has a row and no other has, so that a change of laws shows up here."""
+    held = {tag for tag, row in nations().items() if INDEPENDENT in build_nations.nation_laws(row).values()}
+    tags = [row["tag"] for row in build_map.read_table(DATA / "mandates.csv")]
+    found = [f"mandates: {tag} has two rows" for tag in sorted({t for t in tags if tags.count(t) > 1})]
+    found += [f"mandates: {tag} has an independent central bank and no row" for tag in sorted(held - set(tags))]
+    found += [f"mandates: {tag} has no independent central bank: take its row out" for tag in sorted(set(tags) - held)]
+    for tag, row in mandates().items():
+        if row["act"] not in ACTS:
+            found.append(f"mandates: {tag}: act {row['act']!r} should be one of {', '.join(ACTS)}")
+        elif row["act"] == "none":
+            if not rows()[tag]["peg"] or not row["note"]:
+                found.append(f"mandates: {tag} runs its own money, or doesn't say why it has no act: the game would ask at once")
+        elif not row["sources"]:
+            found.append(f"mandates: {tag} has no source")
+        missing = [k for k in build_map.tags(row["sources"]) if k not in keys]
+        if missing:
+            found.append(f"mandates: {tag} cites {missing}, not in sources/money")
     return found
 
 
@@ -123,9 +153,17 @@ def render_pegs() -> str:
     return "\n".join([*lines, "}", ""])
 
 
+def render_mandates() -> str:
+    lines = [STAMP, "# No scope, from history/extra_history.txt: before the main mod's first look at each bank, which asks for an act",
+             "te_modern_start_central_bank_acts = {",
+             *(f"\t{ACTS[row['act']]} = {{ TAG = {tag} }}" for tag, row in mandates().items() if ACTS[row["act"]])]
+    return "\n".join([*lines, "}", ""])
+
+
 def outputs() -> dict[Path, str]:
     return {HISTORY / "countries" / "zz_te_modern_start_money.txt": render_start(),
-            HISTORY / "treaties" / "te_modern_start_money_treaties.txt": render_pegs()}
+            HISTORY / "treaties" / "te_modern_start_money_treaties.txt": render_pegs(),
+            EFFECTS / "te_modern_start_central_bank_table.txt": render_mandates()}
 
 
 def report() -> None:
