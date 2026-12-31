@@ -1205,6 +1205,7 @@ class RegulatorTest(unittest.TestCase):
         s = ScoreScript()
         s.stub_values["te_mon_credibility_c_own"] = 0.5
         s.stub_triggers["te_mon_union_leader_is_pressing"] = lambda scope: False
+        s.stub_values["te_mon_union_support"] = 50
 
         def score(tier, law):
             holdout = union(tier).bloc.members[-1]

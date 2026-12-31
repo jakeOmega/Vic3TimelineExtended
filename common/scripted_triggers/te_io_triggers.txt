@@ -522,6 +522,12 @@ te_io_asks = {
 	var:te_io_mr >= 11
 	var:te_io_mr <= 13
 }
+# Its members have refused such a rule in the last te_io_ask_years, so the AI doesn't propose another. In
+# 1975 to 1977 one step was moved five times and never carried. Scope: organization.
+te_io_asked_lately = {
+	has_variable = te_io_rz
+	te_io_refused_for < te_io_ask_years
+}
 # It would leave the organization weaker (te_io_mg, the change in te_io_strength_raw).
 te_io_loosens = {
 	var:te_io_mt = 6

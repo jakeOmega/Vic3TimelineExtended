@@ -1015,6 +1015,15 @@ relations with it, unless the rules set another price. You aren't asked to
 fight your own ally, bloc partner or subject, or a country you have a truce
 with.
 
+Loyalty grows with time. Each year a member has sat in an organization, up to
+30, makes it keener to stay and harder to expel. In a defense organization it
+also adds 1% to the chance that another member answers a call for it, counting
+only the years the two have sat there together. Leaving loses those years, and
+staying out of a call takes five of them where the rules set a price of 25
+relations or more. A danger the members share counts too: when many of them fear
+the same strong country, they hold together better and are up to 20% likelier to
+answer a call against it. The organization's page names that country.
+
 Members can also sign cheaper treaties with each other, under names of their
 own. They work like the ordinary ones, and end if either country leaves. While
 one stands, the ordinary treaty isn't offered, and the reverse.

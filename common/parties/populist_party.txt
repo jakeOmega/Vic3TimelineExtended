@@ -357,6 +357,70 @@ populist_party = {
 				desc = "amendment_populist_party_dominance"
 			}
 		}
+		# What the group and its leader make of the party's positions, and the
+		# issue of the day (te_party_views_effects.txt sets both monthly).
+		if = {
+			limit = { has_variable = te_party_fit_populist }
+			add = {
+				value = var:te_party_fit_populist
+				desc = "te_party_views"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_migration }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_migration"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_minorities }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_minorities"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_trade }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -1
+				desc = "te_party_issue_trade"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_environment }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_environment"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_party_day
+				owner = { has_variable = te_party_issue_machines }
+			}
+			add = {
+				value = var:te_party_day
+				multiply = -0.5
+				desc = "te_party_issue_machines"
+			}
+		}
 		# First Past the Post (amendment_first_past_the_post): one of the two
 		# largest parties, as te_fptp_effects.txt ranks them monthly. In place
 		# of the party-size multipliers (the else_ifs below), so a major party

@@ -37,9 +37,11 @@ class Window:
 @dataclass(frozen=True)
 class CpuReading:
     """The CPU time a process has used in all (`cpu_s`, seconds, every thread) at the helper's tick `at_ms`
-    (milliseconds, Windows' own monotonic clock, never WSL's): two readings make a rate in cores."""
+    (milliseconds, Windows' own monotonic clock, never WSL's): two readings make a rate in cores. `threads` is
+    each thread's own time by its id, None when the helper could not read them."""
     cpu_s: float
     at_ms: int
+    threads: dict[int, float] | None = None
 
 
 @dataclass(frozen=True)
@@ -203,7 +205,9 @@ class ProcessHelper:
 
     def cpu(self, pid: int) -> CpuReading:
         r = self._call("cpu", pid=pid)
-        return CpuReading(float(r["cpu_s"]), int(r["at_ms"]))
+        threads = r.get("threads")
+        return CpuReading(float(r["cpu_s"]), int(r["at_ms"]),
+                          {int(tid): float(s) for tid, s in threads.items()} if threads else None)
 
     def focus(self, pid: int) -> bool:
         return bool(self._call("focus", pid=pid)["foreground"])
