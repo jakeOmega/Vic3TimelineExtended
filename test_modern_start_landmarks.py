@@ -1,4 +1,5 @@
 """companions/modern_start_2026: the landmarks standing in 2026 fit their tables, the map and the main mod."""
+import importlib
 import re
 import sys
 import unittest
@@ -7,15 +8,27 @@ from unittest import mock
 
 REPO = Path(__file__).resolve().parent
 MOD = REPO / "companions" / "modern_start_2026"
-sys.path.insert(0, str(MOD / "tools"))
-try:
-    for name in ("build_map", "build_people"):       # the 1946 start has tools of the same names
-        sys.modules.pop(name, None)
-    import build_landmarks as tool
-finally:
-    sys.path.remove(str(MOD / "tools"))
-    for name in ("build_map", "build_people"):
-        sys.modules.pop(name, None)
+
+
+def load_tool():
+    """build_landmarks and the tools it imports, leaving none of them behind: the 1946 start has tools of the same names."""
+    before, path = dict(sys.modules), list(sys.path)
+    folders = [str(p) for p in (REPO / "companions").glob("*/tools")]
+    for name, module in before.items():
+        if str(getattr(module, "__file__", None) or "").startswith(tuple(folders)):
+            del sys.modules[name]
+    sys.path.insert(0, str(MOD / "tools"))
+    try:
+        return importlib.import_module("build_landmarks")
+    finally:
+        for name, module in list(sys.modules.items()):
+            if str(getattr(module, "__file__", None) or "").startswith(tuple(folders)):
+                del sys.modules[name]
+        sys.modules.update(before)
+        sys.path[:] = path
+
+
+tool = load_tool()
 
 
 def read(path):
