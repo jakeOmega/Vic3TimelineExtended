@@ -33,9 +33,10 @@ SMALLEST_LOSS = 0.3
 # International organizations (docs/systems/mod_systems/organizations.md): te_io_pk's codes, what a seat costs every member, and the
 # year until which the AI's founding members are held, as for the start's other AI limits.
 PURPOSES = {"defense": 1, "trade": 2, "consultation": 3}
-# Its rules 1 (admission) and 2 (big decisions), te_io_u_1 and te_io_u_2
-ADMISSION = {"majority": 2, "every_member": 4}
-BIG_DECISIONS = {"two_to_one": 2, "every_member": 3}
+# {column: (the number of the rule, {choice: its number})}, te_io_u_<rule>. `level` is rule 11, Shared Authority, as it stands
+RULES = {"admission": (1, {"majority": 2, "every_member": 4}), "big_decisions": (2, {"two_to_one": 2, "every_member": 3}),
+         "staying_out": (5, {"little": 5, "prestige": 3}), "attacking_a_member": (6, {"seat": 2, "infamy": 3}),
+         "level": (11, {"1": 1, "2": 2, "3": 3})}
 SEAT_INFLUENCE = 50
 HELD_UNTIL = 2036
 
@@ -83,7 +84,7 @@ def problems() -> list[str]:
         found += [f"{row['name']}: {tag} is no country" for tag in seated + invited if tag not in known]
         if len({*seated, *invited}) < len(seated) + len(invited):
             found.append(f"{row['name']}: a country is named twice")
-        for column, choices in (("admission", ADMISSION), ("big_decisions", BIG_DECISIONS)):
+        for column, (_, choices) in RULES.items():
             if row[column] not in choices:
                 found.append(f"{row['name']}: no such choice for {column} as {row[column]}")
         if row["purpose"] not in PURPOSES:
@@ -155,10 +156,9 @@ def organization_effects() -> str:
                   "\t\tset_variable = { name = te_io_pb value = 6 }", "\t\tte_io_draft = yes", "\t\tremove_variable = te_io_pk",
                   "\t\tremove_variable = te_io_pb", f"\t\tset_variable = te_modern_start_sat_in_{row['code']}", "\t\tscope:te_io_o = {",
                   f"\t\t\tset_variable = {{ name = te_io_nm value = {row['code']} }}", f"\t\t\tset_variable = {{ name = te_io_sp value = {SEAT_INFLUENCE} }}",
-                  f"\t\t\tset_variable = {{ name = te_io_hy value = {HELD_UNTIL} }}", f"\t\t\tset_variable = {{ name = te_io_d value = {row['level']} }}",
+                  f"\t\t\tset_variable = {{ name = te_io_hy value = {HELD_UNTIL} }}",
                   f"\t\t\tset_variable = {{ name = te_io_y0 value = {row['founded']} }}",
-                  f"\t\t\tset_variable = {{ name = te_io_u_1 value = {ADMISSION[row['admission']]} }}",
-                  f"\t\t\tset_variable = {{ name = te_io_u_2 value = {BIG_DECISIONS[row['big_decisions']]} }}",
+                  *(f"\t\t\tset_variable = {{ name = te_io_u_{rule} value = {choices[row[column]]} }}" for column, (rule, choices) in RULES.items()),
                   *territory(row["territory"].split()),
                   *([f"\t\t\tset_variable = {{ name = te_io_rd value = {row['readiness']} }}"] if int(row["readiness"]) else []),
                   f"\t\t\tadd_to_variable_list = {{ name = te_io_l target = c:{row['founder']} }}", "\t\t}",

@@ -15,8 +15,8 @@ game, January to December 2026: see "What the first game showed".
 
 Any other country may still apply and is much less welcome.
 
-The main mod turned its charter into rules on December 28. `level` in the table is still read (`te_io_charter_end`): 1 to 3 are the rule
-Shared Authority at none, 25 and 50, and from 2 on staying out of a call costs what it did. Where this file says charter level, read that.
+The main mod turned its charter into rules on December 28. `level` in the table is its rule Shared Authority, 1 to 3 for none, 25 and 50.
+Where this file says charter level, read that. `staying_out` and `attacking_a_member` are rules of their own.
 
 ## Choices
 
@@ -26,7 +26,14 @@ Jake agreed to these on December 27, 2026, from the
 - **A seat costs 50 influence**, for every member alike. By the main mod's own price a NATO seat would cost 245, and 490 for
   a great power.
 - **The AI's founding members stay until 2036**, the year of the start's other AI limits. A player may leave at any time. A
-  member that attacks another loses its seat, and so does one that loses its own foreign policy.
+  member of NATO or the CSTO that attacks another loses its seat, and in all four so does one that loses its own foreign policy.
+- **Attacking a member of ASEAN or the African Union costs 10 infamy, not the seat** (Jake, December 31, 2026). Thailand and Cambodia fought in
+  2025, and both stayed. Strength is the same either way. NATO and the CSTO keep the seat as the price, or an attacker could sit in
+  the same defense as its victim.
+- **Staying out of a CSTO call costs 5 relations** (Jake, December 31, 2026), not 25 and 10% of prestige. Armenia asked for help in 2022 and
+  got a monitoring mission. Its members are 30 points less likely to answer than before, and the CSTO is at 175% strength, not 200%.
+- **Leaving keeps its price of 10 relations with each member**, though NATO asks only a year's notice (Article 13) [5] and the CSTO six months
+  (Article 19) [6]. Free would take 25% off an organization's strength.
 - **NATO, the CSTO and ASEAN decide by consensus** (Jake, December 31, 2026): Admission and Big Decisions are both All Agree
   (`admission` and `big_decisions` in the table). A NATO invitation takes unanimous agreement (Article 10) [5], and the charters of the
   CSTO [6] and ASEAN [7] ask for consensus. The African Union keeps the main mod's defaults, which are its own rules: a simple majority
@@ -56,18 +63,6 @@ Jake agreed to these on December 27, 2026, from the
 Later, if these hold: BRICS, the Gulf Cooperation Council, the Arab League and the Alliance of Sahel States. The main mod has names
 for all four.
 
-## Where the other rules differ from the real ones
-
-Proposed to Jake on December 31, 2026, and not built:
-
-- **Attacking a member** costs the seat in all four. In ASEAN and the African Union infamy fits better: Thailand and Cambodia fought in 2025
-  and Kyrgyzstan and Tajikistan in 2022, and none lost its seat. Both choices add the same strength. For NATO and the CSTO the seat should stay,
-  or an attacker could sit in the same defense as its victim.
-- **Staying out** of a CSTO call costs 25 relations and 10% of prestige. Armenia asked for help in 2022 and got a monitoring mission,
-  so the default of 5 relations is nearer. It would make members less likely to answer Russia as well.
-- **Leaving** costs 10 relations with each member. NATO asks a year's notice (Article 13) and the CSTO six months (Article 19), without a penalty.
-  Free would cost each organization 25% of its strength, so it is best left.
-
 ## Could Ukraine join NATO?
 
 By the relations the start gives (2026-12-31, worked out from the script and not played):
@@ -94,7 +89,7 @@ on July 1, and it was a war by August 13.
 - **Canada, Iceland, Turkey, Albania and Croatia refused.** By the relations of July 1 in the game before, their chances were about
   63, 70, 45, 70 and 83%, the lowest of all but Montenegro's and North Macedonia's, at 70, and Hungary's, at 74.
 - **Ivory Coast lost its seat in the African Union** because it opened a play for land against Liberia, a fellow member, late in July. That is the
-  main mod's rule. They were at war in September, and by December it had 5.9 million more people, about as many as Liberia has.
+  main mod's default for a start, changed since for these two. They were at war in September, and by December it had 5.9 million more people, about as many as Liberia has.
 - **Unpaid seats:** the United States, Canada, Norway and Iceland were short of authority on April 1. It costs them some approval among
   groups in opposition. The log now gives the amount: with less than 50 missing, NATO's charter is the cause.
 - **The AI founded others:** Russia, Belarus and Serbia; Israel, Cyprus, Azerbaijan, India and two Gulf states; and Mexico, Cuba and
@@ -111,7 +106,7 @@ All of these are lines in `debug.log`.
 | February 1, 2026 | `TE_SELF_CHECK modern_start_nato_open`, `_csto_open`, `_asean_open`, `_african_union_open` | OK | `TE_MODERN_START organization <code> lost` names who has no seat. 901 is NATO, 902 the CSTO, 903 ASEAN, 904 the African Union |
 | February 1, 2026 | `TE_SELF_CHECK modern_start_seats` | OK: Estonia and Egypt pay for their seats and have the bonus | The main mod's `te_io_refresh` didn't run for a member |
 | February 1, April 1, January 1, 2027 | `TE_MODERN_START seats_unpaid` | Few lines, and no more each time | Many `authority` lines for NATO's members, each short by less than 50: lower it to level 2 (25 authority; the odds stay at 95% for most) |
-| January 1, 2027 | `TE_SELF_CHECK modern_start_nato_hold` and the other three | OK | A member left although it should be held, unless it is gone, a subject, or attacked a fellow member |
+| January 1, 2027 | `TE_SELF_CHECK modern_start_nato_hold` and the other three | OK | A member left although it should be held, unless it is gone, a subject, or (NATO and the CSTO) attacked a fellow member |
 | A week into any war against a member | `TE_SELF_CHECK modern_start_organization_fights` | OK, one line for each member that fights for another, the United States (`member=USA`) among them | BROKEN: it stood with the victim in the play and isn't in the war. The main mod's `te_io_answer` then needs `join_war` as the war starts |
 | A day after a call | `TE_SELF_CHECK te_io_backers` | OK | The main mod's own check, `docs/testing/organizations-playtest.md` |
 

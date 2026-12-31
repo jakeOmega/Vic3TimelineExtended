@@ -13,10 +13,12 @@ te_modern_start_found_organizations = {
 			set_variable = { name = te_io_nm value = 901 }
 			set_variable = { name = te_io_sp value = 50 }
 			set_variable = { name = te_io_hy value = 2036 }
-			set_variable = { name = te_io_d value = 3 }
 			set_variable = { name = te_io_y0 value = 1949 }
 			set_variable = { name = te_io_u_1 value = 4 }
 			set_variable = { name = te_io_u_2 value = 3 }
+			set_variable = { name = te_io_u_5 value = 3 }
+			set_variable = { name = te_io_u_6 value = 2 }
+			set_variable = { name = te_io_u_11 value = 3 }
 			set_variable = { name = te_io_rg value = 1 }
 			set_variable = { name = te_io_rg_21 value = 1 }
 			set_variable = { name = te_io_rg_41 value = 1 }
@@ -71,10 +73,12 @@ te_modern_start_found_organizations = {
 			set_variable = { name = te_io_nm value = 902 }
 			set_variable = { name = te_io_sp value = 50 }
 			set_variable = { name = te_io_hy value = 2036 }
-			set_variable = { name = te_io_d value = 2 }
 			set_variable = { name = te_io_y0 value = 2002 }
 			set_variable = { name = te_io_u_1 value = 4 }
 			set_variable = { name = te_io_u_2 value = 3 }
+			set_variable = { name = te_io_u_5 value = 5 }
+			set_variable = { name = te_io_u_6 value = 2 }
+			set_variable = { name = te_io_u_11 value = 2 }
 			add_to_variable_list = { name = te_io_l target = c:RUS }
 		}
 		c:BYE ?= { te_modern_start_take_seat = { CODE = 902 } }
@@ -95,10 +99,12 @@ te_modern_start_found_organizations = {
 			set_variable = { name = te_io_nm value = 903 }
 			set_variable = { name = te_io_sp value = 50 }
 			set_variable = { name = te_io_hy value = 2036 }
-			set_variable = { name = te_io_d value = 1 }
 			set_variable = { name = te_io_y0 value = 1967 }
 			set_variable = { name = te_io_u_1 value = 4 }
 			set_variable = { name = te_io_u_2 value = 3 }
+			set_variable = { name = te_io_u_5 value = 5 }
+			set_variable = { name = te_io_u_6 value = 3 }
+			set_variable = { name = te_io_u_11 value = 1 }
 			add_to_variable_list = { name = te_io_l target = c:IDN }
 		}
 		c:BRU ?= { te_modern_start_take_seat = { CODE = 903 } }
@@ -125,10 +131,12 @@ te_modern_start_found_organizations = {
 			set_variable = { name = te_io_nm value = 904 }
 			set_variable = { name = te_io_sp value = 50 }
 			set_variable = { name = te_io_hy value = 2036 }
-			set_variable = { name = te_io_d value = 1 }
 			set_variable = { name = te_io_y0 value = 2002 }
 			set_variable = { name = te_io_u_1 value = 2 }
 			set_variable = { name = te_io_u_2 value = 2 }
+			set_variable = { name = te_io_u_5 value = 5 }
+			set_variable = { name = te_io_u_6 value = 3 }
+			set_variable = { name = te_io_u_11 value = 1 }
 			add_to_variable_list = { name = te_io_l target = c:ETH }
 		}
 		c:AGO ?= { te_modern_start_take_seat = { CODE = 904 } }
