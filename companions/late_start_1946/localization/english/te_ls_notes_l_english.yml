@@ -240,3 +240,6 @@
  notification_te_ls_note_accra_name:0 "No Date for Accra"
  notification_te_ls_note_accra_desc:0 "Britain won't name a day for our independence. It says that the quarrel with Asante has to end first."
  notification_te_ls_note_accra_tooltip:0 "#header $notification_te_ls_note_accra_name$#!\n$notification_te_ls_note_accra_desc$"
+ notification_te_ls_note_north_plan_name:0 "The Works of North Korea"
+ notification_te_ls_note_north_plan_desc:0 "The mines, mills, railroads and banks of North Korea belong to the state now, and a plan will set what they make."
+ notification_te_ls_note_north_plan_tooltip:0 "#header $notification_te_ls_note_north_plan_name$#!\n$notification_te_ls_note_north_plan_desc$"
