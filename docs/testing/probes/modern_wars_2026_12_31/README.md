@@ -35,6 +35,6 @@ Search every `debug.log` generation for `TE_QA_MW`, `mw_home_soil` and `mob_amen
 | Brazil and Argentina after eight months | Both still at war, neither past about a quarter occupied | One overran the other: compare the battalions first. If they were about equal, drones' +50% is too little |
 | Mexico | `occupied` rising past 0.5 within three months, `collapse` below 0, war support at 25 or less within about two months of that, then peace | It holds out while overrun: raise `te_mw_collapse_full`. The front never moves: read whether the United States sent an army at all before changing a number |
 | "general mobilization" | Brazil or Argentina within a few months of having the smaller army or losing land; `mob_amendment` OK; the battalions grow after it | Never: read `te_mob_ai_wants` for them |
-| `ground_air_defense` | Rises for Brazil or Argentina if they are bombed and can pay | Nothing ordered in eight months: read `te_aw_ai_can_afford_battery` |
+| `ground_air_defense` | Rises for Brazil or Argentina if they are bombed and can pay | Nothing built in eight months: read `te_aw_ai_can_afford_battery` |
 
 **The owner's numbers to judge here:** +50% defense for drones, +1.5 for home soil, −4 for collapse.

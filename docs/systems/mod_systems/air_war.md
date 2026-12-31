@@ -243,7 +243,8 @@ taking them down to save money unless it has two more than it wants (`te_aw_ai_m
 most, or two a month with four waiting at war with an enemy in reach (`te_aw_ai_order_bases`, 2026-12-29). It puts them first in
 states next to an enemy or across a sea from one, and in peace next to a rival (`te_aw_base_ai_value`), spread out and
 where there are people to staff them (`te_aw_base_site_rank`). **Batteries.** At war with an enemy in reach, an AI country that knows Missile Defense Systems puts them on its Military
-Bases, and orders more bases one level at a time (`te_aw_ai_order_batteries`, 2026-12-31): one for every eight battalions,
+Bases, and builds more bases, a level a month, which stands at once and is paid from the treasury like its Air Bases
+(`te_aw_ai_order_batteries`, 2026-12-31): one for every eight battalions,
 60 at most, where a level's upkeep of about £1,800 a week and its building fit the same shares of its surplus as an Air
 Base's, or its reserves cover the building and a year. They go where the people are, spread out, and first to states already
 hit. The methods stay on after the war.

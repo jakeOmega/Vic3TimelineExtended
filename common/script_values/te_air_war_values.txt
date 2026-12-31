@@ -1837,22 +1837,13 @@ te_aw_ai_waiting_max = {
 		value = 4
 	}
 }
-# Missile batteries, ordered with their Military Base (te_aw_ai_order_batteries): a level for every eight battalions, 60 at most,
-# and one at a time.
+# Missile batteries, built with their Military Base (te_aw_ai_order_batteries): a level for every eight battalions, 60 at most.
 te_aw_ai_batteries_wanted = {
 	value = army_size
 	divide = 8
 	max = 60
 	every_scope_state = {
 		limit = { exists = b:building_military_base }
-		subtract = b:building_military_base.level_after_queued_constructions
-	}
-}
-te_aw_ai_batteries_waiting = {
-	value = 0
-	every_scope_state = {
-		limit = { exists = b:building_military_base }
-		add = b:building_military_base.level_after_queued_constructions
 		subtract = b:building_military_base.level
 	}
 }
@@ -1884,7 +1875,7 @@ te_aw_battery_site_rank = {
 	if = {
 		limit = { exists = b:building_military_base }
 		subtract = {
-			value = b:building_military_base.level_after_queued_constructions
+			value = b:building_military_base.level
 			multiply = 100
 		}
 	}
