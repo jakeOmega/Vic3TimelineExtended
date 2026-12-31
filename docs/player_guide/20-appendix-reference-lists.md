@@ -34,7 +34,7 @@ country can race to build, are in [Wonders](02-timeline.md#wonders).
 | Petronas Towers | Malaya | Cellular Networks |
 | Three Gorges Dam | Western Hubei | Clean Energy Technologies |
 | Gardens by the Bay | Malaya | Clean Energy Technologies |
-| Channel Tunnel | Home Counties (sorry, France) | Globalization |
+| Channel Tunnel ([joint project](09-diplomacy.md#joint-projects)) | Home Counties (sorry, France) | Globalization |
 | Abraj Al-Bait Clock Tower | Hedjaz | Globalization |
 | Taipei 101 | Formosa | Digital Telecommunications |
 | Lotte World Tower | Gyeonggi | World Wide Web |
