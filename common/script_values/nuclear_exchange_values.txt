@@ -97,7 +97,7 @@ nd_log_crisis_dispute = {
 }
 
 # What the arsenal watch's TE_NUCLEAR lines print about the country building or
-# holding warheads (type=build_burst, build_cap, ai_stockpile_cap,
+# holding warheads (type=ai_stockpile_cap, warhead_decayed, works_ordered,
 # arsenal_milestone; 2026-11-07, after France reached some 1,200 warheads in an
 # observer game with nothing logged). Read with THIS.ScriptValue from the
 # entry's weekly pulse, where the country is ROOT. Country scope.

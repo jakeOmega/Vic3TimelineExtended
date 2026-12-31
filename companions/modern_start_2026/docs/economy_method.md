@@ -135,6 +135,16 @@ countries, since the Congo is too poor in the plan to run more mines.
   games' monthly budgets, a rough check, fewer countries went back and forth than under vanilla's settings, and none more neared its debt limit.
   Played in the thirty-fourth game, universities stayed 99 to 100% full in all 14 countries checked and debt was no worse. Unhappy staff leave by
   moving to another state, and some do at normal pay too (`docs/guides/hiring_and_empty_buildings.md`), so a dip can still come.
+- **Party-led unions.** The main mod's Party-Led Unions amendment is the general form of that: each month the unions' approval moves to the
+  ruling party's, by 10 points at most. Five countries open with it (`te_modern_start_party_led_unions`), those where one party leads the only
+  federation there is: [China](https://en.wikipedia.org/wiki/All-China_Federation_of_Trade_Unions),
+  [Vietnam](https://en.wikipedia.org/wiki/Vietnam_General_Confederation_of_Labour), [Laos](https://en.wikipedia.org/wiki/Lao_Federation_of_Trade_Unions),
+  [Cuba](https://en.wikipedia.org/wiki/Workers%27_Central_Union_of_Cuba) and [North Korea](https://en.wikipedia.org/wiki/General_Federation_of_Trade_Unions_of_Korea).
+  About thirty more have both laws it needs. Eritrea and Turkmenistan come closest, but the sources say that the government controls the unions there,
+  not that the party leads them, so they are left out. The main mod can still give it to any of them later.
+  China keeps its 9 points until a test game shows that it can do without: `TE_MODERN_START party unions CHI` in `debug.log`, each month of the
+  first year, gives what its unions would show without them (`without_bonus`). If that stays at 5 or more, take the 9 points out. If it doesn't, `party`
+  says whether the ruling party is unhappy itself. `TE_SELF_CHECK modern_start_party_unions` in February says whether all five have the amendment.
 - **Electricity.** Buildings used 14% more than was made in February of the sixteenth test game, so plants make 15% more than the plan uses
   (`SPARE_POWER`). In the eighteenth they made enough in February and 6% too little by June. The smart systems of the newest plants cost a level
   1,100 a week and save some 500 in wages, so a sixth of the plants that had them went back to manual work, with four times the staff to

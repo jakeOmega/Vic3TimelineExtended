@@ -127,7 +127,7 @@ te_modern_start_opening = {
 	}
 }
 
-# A census each month for the first year. In February the euro's members adopt, once the main mod has set money up
+# A census each month for the first year
 te_modern_start_month = {
 	effect = {
 		if = {
@@ -135,6 +135,12 @@ te_modern_start_month = {
 			te_modern_start_log_census = yes
 			te_modern_start_log_cut_off = yes
 			te_modern_start_log_poor = yes
+			te_modern_start_log_party_unions = yes
+			te_modern_start_town_clergy = yes
+		}
+		if = {
+			limit = { game_date < 2029.1.2 }
+			te_modern_start_log_euro = yes
 		}
 		if = {
 			limit = {
@@ -159,27 +165,10 @@ te_modern_start_month = {
 			te_modern_start_only_party = yes
 			te_modern_start_only_party_left = yes
 			te_modern_start_research_check = yes
-			# By an event, whose root is the country: the main mod's effect compares its treaties' parties with root
-			c:AUS ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:BEL ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:BUL ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:CRO ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:CYP ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:EST ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:FIN ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:FRA ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:GRE ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:IRE ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:ITA ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:LAT ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:LIT ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:LUX ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:MLT ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:NET ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:POR ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:SLV ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:SLO ?= { trigger_event = { id = te_modern_start_nations.13 } }
-			c:SPA ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			te_modern_start_people_check = yes
+			te_modern_start_town_faith_check = yes
+			te_modern_start_party_unions_check = yes
+			c:GER ?= { trigger_event = { id = te_modern_start_nations.14 days = 3 } }
 			if = {
 				limit = { any_country = { te_modern_start_is_cut_off = yes } }
 				debug_log = "TE_SELF_CHECK BROKEN modern_start_transit (landlocked countries can't trade through a neighbor's ports in February: the cut_off lines name them)"
@@ -212,6 +201,7 @@ te_modern_start_month = {
 				game_date >= 2026.4.1
 			}
 			set_global_variable = { name = te_modern_start_checked value = 1 }
+			te_modern_start_euro_check = yes
 			if = {
 				limit = { any_country = { te_modern_start_is_cut_off = yes } }
 				debug_log = "TE_SELF_CHECK BROKEN modern_start_transit_holds (landlocked countries can't trade in April: the cut_off lines name them)"
@@ -226,12 +216,32 @@ te_modern_start_month = {
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN modern_start_eu_holds (a member left the EU within three months)"
 			}
+			# The main mod places it on the first monthly pulse, and cultural programs cost nothing without it
+			if = {
+				limit = {
+					any_country = {
+						NOT = { is_country_type = decentralized }
+						capital ?= { NOT = { has_building = building_te_seat_of_government } }
+					}
+				}
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_capital_seats (a capital has no Seat of Government in April: see te_seat_monthly)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK OK modern_start_capital_seats"
+			}
+			if = {
+				limit = { c:FRA ?= { market.owner = c:GER } c:POL ?= { market.owner = c:GER } c:IRE ?= { market.owner = c:GER } }
+				debug_log = "TE_SELF_CHECK OK modern_start_eu_market"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_eu_market (the EU doesn't share a market: see principle_market_unification_2 in common/history/power_blocs)"
+			}
 			if = {
 				limit = { c:GER ?= { is_in_power_bloc = yes te_modern_start_eu_members <= 27 } }
 				debug_log = "TE_SELF_CHECK OK modern_start_eu_closed"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN modern_start_eu_closed (a country joined the EU within three months: see leverage_threshold_to_invite)"
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_eu_closed (a country joined the EU within three months: see te_df_close_union, and without the expansion leverage_threshold_to_invite)"
 			}
 			if = {
 				limit = { c:GER ?= { is_in_power_bloc = yes te_modern_start_eu_target >= 40 } }

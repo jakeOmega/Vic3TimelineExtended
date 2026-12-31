@@ -29,6 +29,13 @@ class PeopleTest(unittest.TestCase):
         self.assertEqual([], self.people.problems())
         self.assertEqual([], self.ages.problems())
 
+    def test_african_americans_open_with_a_penalty_and_not_as_primary(self):
+        script = (MOD / "common/scripted_effects/te_modern_start_people.txt").read_text(encoding="utf-8-sig")
+        usa = re.search(r"c:USA \?= \{\n(.*?)\n\t\}", script, re.S).group(1)
+        self.assertEqual(["cm_american"], re.findall(r"CULTURE = (\w+)", usa))
+        self.assertIn("c:USA ?= { te_modern_start_people_communities = { GROUP = heritage_group_african } }",
+                      script.split("te_modern_start_people_opening = {")[1].split("\n}")[0])
+
     def test_the_files_are_up_to_date(self):
         for path, text in self.people.outputs().items():
             self.assertTrue(path.read_text(encoding="utf-8") == text, f"{path.name}: run build_population.py")

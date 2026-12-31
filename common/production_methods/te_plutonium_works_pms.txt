@@ -1,0 +1,104 @@
+﻿# The Plutonium Works' methods. state_te_plutonium_add is script-only: the plutonium a level
+# makes in a year, in first-generation warheads. nd_pu_capacity sums it over the country's
+# states, so a Works short of people or goods makes less. Never grant it from a country-level
+# source: a state's modifier: read includes the country's, so it would count once a state.
+#
+# The goods are LOAD-BEARING: script turns them down with te_plutonium_works_idle's _mult
+# lines when the store is full, and a _mult needs a line to work on. They come to 10,000,
+# 14,000 and 19,000 a week at base prices (nd_pu_goods_cost_*; owner, 2026-12-31).
+#
+# The job attractiveness keeps the Works staffed, as at the Air Base.
+pm_te_production_piles = {
+	texture = "gfx/interface/icons/production_method_icons/cat_atom_gold_p0.dds"
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_steel_add = 40
+			goods_input_tools_add = 30
+			goods_input_lead_add = 30
+			goods_input_electricity_add = 120
+			goods_input_sulfur_add = 20
+			goods_input_explosives_add = 20
+		}
+		unscaled = {
+			building_job_attractiveness_mult = 5
+		}
+		level_scaled = {
+			building_employment_laborers_add = 350
+			building_employment_machinists_add = 400
+			building_employment_engineers_add = 250
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_te_plutonium_add = 0.7
+		}
+	}
+}
+
+pm_te_production_reactors = {
+	texture = "gfx/interface/icons/production_method_icons/cat_atom_gold_p1.dds"
+
+	unlocking_technologies = {
+		nuclear_energy
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_steel_add = 56
+			goods_input_tools_add = 42
+			goods_input_lead_add = 42
+			goods_input_electricity_add = 168
+			goods_input_sulfur_add = 28
+			goods_input_explosives_add = 28
+		}
+		unscaled = {
+			building_job_attractiveness_mult = 5
+		}
+		level_scaled = {
+			building_employment_laborers_add = 250
+			building_employment_machinists_add = 400
+			building_employment_engineers_add = 350
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_te_plutonium_add = 1
+		}
+	}
+}
+
+pm_te_automated_reprocessing = {
+	texture = "gfx/interface/icons/production_method_icons/cat_atom_gold_p2.dds"
+
+	unlocking_technologies = {
+		robotics
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_steel_add = 76
+			goods_input_tools_add = 57
+			goods_input_lead_add = 57
+			goods_input_electricity_add = 228
+			goods_input_sulfur_add = 38
+			goods_input_explosives_add = 38
+		}
+		unscaled = {
+			building_job_attractiveness_mult = 5
+		}
+		level_scaled = {
+			building_employment_laborers_add = 150
+			building_employment_machinists_add = 400
+			building_employment_engineers_add = 450
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_te_plutonium_add = 1.4
+		}
+	}
+}
