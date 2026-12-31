@@ -180,8 +180,10 @@ te_mon_union_has_opt_out = {
 	has_variable = te_mon_union_opt_out
 }
 
-# Is there still a common currency an opt-out could be from?
+# Is there still a common currency an opt-out could be from, and has the
+# country kept out of it? Adopting ends the promise.
 te_mon_union_opt_out_stands = {
+	te_mon_is_union_member = no
 	te_mon_bloc_union_tier_2_plus = yes
 	is_power_bloc_leader = no
 }
