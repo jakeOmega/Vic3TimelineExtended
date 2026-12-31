@@ -106,7 +106,10 @@ program builds (below).
 
 Program funding is a stepper in The Program. Each step costs 100 weekly
 innovation, taken out of your research, and you can add a step only while your
-innovation is above 100. A warhead needs 100 progress, and a program finishes
+innovation is above 100. Each step also takes 16 steel, 20 engines, 20 tools and 40
+electricity a week, about £4,000 at base prices, which the Seat of Government in
+your capital buys. A shortage slows the program: each good costs nothing until it
+is half again above its base price, and 15% of the progress at twice base. A warhead needs 100 progress, and a program finishes
 at most three warheads in a week.
 
 | Stage | Progress per funding step | Example |

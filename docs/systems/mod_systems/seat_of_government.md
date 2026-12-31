@@ -14,6 +14,8 @@ Its one method carries 1 unit of art, and `te_seat_refresh` puts `te_seat_art_pu
 
 The nuclear deterrent's steel, oil, explosives and electronic components work the same way, in sets: the method's four lines are one goods set (4, 5, 4 and 5 units), and `te_seat_nuclear_purchase` scales them together, in the exact amount `nd_upkeep_goods_sets` gives for the true arsenal. `te_seat_nuclear_refresh` runs from the monthly pulse alone, because the posture effects can run twice in a block. It keeps the order in `te_seat_nuclear_sets`; `te_seat_nuclear_sets_bought` is that order at the building's staffing, and its cost at `nd_upkeep_goods_price` comes off the money charged (`nd_upkeep_charged_weekly`). So a posture change, a half-staffed building or a missing one is paid in money until the purchase catches up, and nothing is paid twice. The deduction uses the market's price and the building pays its state's, so the two can differ a little.
 
+A nuclear program's goods (`nuclear_program_goods_sets`, in sets of 4 steel, 5 engines, 5 tools and 10 electricity) go through `te_seat_program_refresh`, monthly. The steel shares the deterrent's line, so it has a modifier of its own, `te_seat_program_steel_purchase`, at the sets wanted with no 1 taken off: two purchases of one good add up on the one line, and the method's own unit comes off once.
+
 ## Adding a Good
 
 Give the method a 1-unit `goods_input_<good>_add`, register `goods_input_<good>_mult`, add a purchase modifier and a `te_seat_<good>_units` value, and extend `te_seat_refresh` and `te_seat_on_building_built`. A shortage doesn't lower what the building buys or pays: it only cuts output, and this one has none.

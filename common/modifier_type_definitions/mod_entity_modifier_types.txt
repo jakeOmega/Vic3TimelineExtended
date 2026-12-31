@@ -4669,3 +4669,25 @@ goods_input_explosives_mult = {
 		ai_value = -250
 	}
 }
+
+# A nuclear program's goods at the Seat of Government (te_seat_program_purchase, 2026-12-31)
+goods_input_engines_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# A nuclear program's goods at the Seat of Government (te_seat_program_purchase, 2026-12-31)
+goods_input_tools_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}

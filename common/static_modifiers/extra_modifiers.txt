@@ -9225,6 +9225,21 @@ te_seat_nuclear_purchase = {
 	goods_input_electronic_components_mult = 1
 }
 
+# A nuclear program's goods, on the same building: the goods sets a week less the
+# 1 its method buys, and the steel, whose 1 is taken off above
+# (te_seat_program_refresh).
+te_seat_program_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_engines_mult = 1
+	goods_input_tools_mult = 1
+	goods_input_electricity_mult = 1
+}
+
+te_seat_program_steel_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_steel_mult = 1
+}
+
 # Sponsor Kindred Organizations' influence, declared at 1 while it runs;
 # ch_program_influence_cost restates it for the gate.
 ch_sponsor_orgs_influence = {
