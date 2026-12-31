@@ -264,6 +264,12 @@ te_monetary_inherit_central_bank = {
 	te_mon_cw_take = { VAR = te_mon_union_lock_months }
 	te_mon_cw_take = { VAR = te_mon_union_ask_cooldown }
 	te_mon_cw_take = { VAR = te_mon_union_q_state }
+	# What the people think of the common currency, and the leader's promise of
+	# an opt-out: the amendment that shows it is put back at the next pulse, or
+	# the promise lapses if the winner is not in the bloc.
+	te_mon_cw_take = { VAR = te_mon_union_lean }
+	te_mon_cw_take = { VAR = te_mon_union_opt_cooldown }
+	te_mon_cw_take = { VAR = te_mon_union_opt_out }
 	te_mon_cw_take = { VAR = te_mon_board_wrong_months }
 	# The months left of the five timed penalties and rewards that had no clock
 	# of their own (#470); the modifiers come back from them at the foot.

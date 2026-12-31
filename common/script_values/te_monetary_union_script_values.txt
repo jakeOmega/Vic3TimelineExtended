@@ -20,6 +20,15 @@
 #                                       changed?" signature The Question was
 #                                       judged on: pressed + 2 x criteria met
 #                                       + 4 x bloc tier
+#   te_mon_union_lean         -60 to 60 how far the people lean for (above 0) or
+#                                       against the common currency beyond what
+#                                       te_mon_union_support_base explains: what
+#                                       a refused opt-out, a refusal under
+#                                       pressure or an exit left behind, or what
+#                                       a start sets. Fades by 2 a year
+#   te_mon_union_opt_out      1 / unset the leader has granted an opt-out. SET
+#                                       AND REMOVED, unlike the rest
+#   te_mon_union_opt_cooldown 0 to 60   months before it may be asked for again
 #   te_mon_union_pressing     0 or 1    a LEADER'S toggle: press for convergence
 #   te_mon_union_holdouts     >= 0      a LEADER'S count of holdouts, and...
 #   te_mon_union_refusers     >= 0      ...of those, how many would refuse if
@@ -611,7 +620,207 @@ te_mon_union_adopt_score = {
 		limit = { country_rank >= rank_value:great_power }
 		add = -40
 	}
+	# [2026-12-31] What its people think. Even at 50, so a country whose people
+	# are split decides on the terms above alone.
+	add = {
+		value = te_mon_union_support
+		subtract = 50
+		multiply = te_mon_union_score_per_support
+	}
 }
+
+
+# --- Public support for the common currency (2026-12-31) ----------------------
+# How many of a member's people, in percent, would back giving up their money
+# for the leader's. Worked out afresh from the country and its bloc, so nothing
+# is stored but the lean. It does three things: weighs in the AI's score above;
+# below 50 it makes adopting radicalize people, by degree; and below 50 it lets
+# the government ask the leader for an opt-out.
+#
+# Read for a member only. Each term is a value of its own because the Monetary
+# Union row's tooltip lists them.
+te_mon_union_score_per_support = { value = 2 }
+
+te_mon_union_support_base = {
+	value = 50
+	add = te_mon_union_support_politics
+	add = te_mon_union_support_own_money
+	add = te_mon_union_support_leader_money
+	add = te_mon_union_support_years
+	add = te_mon_union_support_peers
+	add = te_mon_union_support_relations
+}
+
+te_mon_union_support = {
+	value = te_mon_union_support_base
+	add = te_mon_union_support_lean
+	min = 0
+	max = 100
+}
+
+# The interest groups, by clout: for a group that would open the country (it
+# approves of Free Trade), against one that would close it (it disapproves of
+# Free Trade, or of Multiculturalism). -25 to 25 for each law.
+te_mon_union_support_politics = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			law_stance = {
+				law = law_type:law_free_trade
+				value > neutral
+			}
+		}
+		add = ig_clout
+	}
+	every_interest_group = {
+		limit = {
+			law_stance = {
+				law = law_type:law_free_trade
+				value < neutral
+			}
+		}
+		subtract = ig_clout
+	}
+	every_interest_group = {
+		limit = {
+			law_stance = {
+				law = law_type:law_multicultural
+				value > neutral
+			}
+		}
+		add = ig_clout
+	}
+	every_interest_group = {
+		limit = {
+			law_stance = {
+				law = law_type:law_multicultural
+				value < neutral
+			}
+		}
+		subtract = ig_clout
+	}
+	multiply = 25
+}
+
+# Our own money: people keep a currency they trust, and let go of one that is
+# losing its value. A bank with a credibility of 0.4 moves nobody.
+te_mon_union_support_own_money = {
+	value = 0.4
+	subtract = te_mon_credibility_c_own
+	multiply = 50
+	if = {
+		limit = {
+			has_variable = te_inflation
+			var:te_inflation > 6
+		}
+		add = {
+			value = var:te_inflation
+			subtract = 6
+			multiply = 2
+			max = 30
+		}
+	}
+	min = -25
+	max = 30
+}
+
+# The leader's money, likewise.
+te_mon_union_support_leader_money = {
+	value = 0
+	if = {
+		limit = {
+			is_in_power_bloc = yes
+			power_bloc ?= {
+				power_bloc_leader = {
+					has_variable = te_inflation
+					var:te_inflation > 6
+				}
+			}
+		}
+		value = 6
+		subtract = power_bloc.power_bloc_leader.var:te_inflation
+		multiply = 2
+		min = -30
+	}
+}
+
+te_mon_union_support_years = {
+	value = 0
+	if = {
+		limit = { tenure_in_current_power_bloc_years >= 15 }
+		add = 10
+	}
+	else_if = {
+		limit = { tenure_in_current_power_bloc_years >= 5 }
+		add = 5
+	}
+}
+
+# The members already in it, as a share of the bloc's other members.
+te_mon_union_support_peers = {
+	value = 0
+	if = {
+		limit = {
+			is_in_power_bloc = yes
+			power_bloc ?= {
+				power_bloc_leader = {
+					has_variable = te_mon_union_adopters
+					var:te_mon_union_adopters > 0
+				}
+			}
+		}
+		value = power_bloc.power_bloc_leader.var:te_mon_union_adopters
+		divide = {
+			value = power_bloc.num_power_bloc_members
+			subtract = 1
+			min = 1
+		}
+		multiply = 15
+		max = 15
+	}
+}
+
+te_mon_union_support_relations = {
+	value = 0
+	if = {
+		limit = { te_mon_union_leader_is_liked = yes }
+		add = 10
+	}
+	else_if = {
+		limit = { te_mon_union_leader_is_disliked = yes }
+		add = -10
+	}
+}
+
+te_mon_union_support_lean = {
+	value = 0
+	if = {
+		limit = { has_variable = te_mon_union_lean }
+		value = var:te_mon_union_lean
+	}
+}
+
+# What moves the lean, and how it fades: 2 points a year.
+te_mon_union_lean_refused = { value = -10 }
+te_mon_union_lean_exit = { value = -20 }
+te_mon_union_lean_fade = { value = 0.17 }
+te_mon_union_lean_fade_neg = { value = -0.17 }
+
+# Adopting against the people: the share of them that turns radical, 2% for
+# every 10 points support is short of 50.
+te_mon_union_adopt_radicals = {
+	value = 50
+	subtract = te_mon_union_support
+	multiply = 0.002
+	min = 0
+}
+
+# --- The opt-out ---------------------------------------------------------------
+te_mon_union_opt_cooldown_duration = { value = 60 }
+# The AI asks when fewer than this would adopt, and gives an opt-out up once
+# this many would.
+te_mon_union_ai_opt_out_below = { value = 40 }
+te_mon_union_ai_opt_in_at = { value = 60 }
 
 
 # --- Display -----------------------------------------------------------------

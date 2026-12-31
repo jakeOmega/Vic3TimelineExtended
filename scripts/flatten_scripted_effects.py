@@ -60,6 +60,10 @@ KEEP: frozenset[str] = frozenset({
     "te_io_draft",
     "te_io_join",
     "te_io_activate",
+    # What a start date gives the members of a common currency (docs/systems/mod_systems/monetary_policy.md, "What a
+    # start sets for a common currency").
+    "te_mon_union_give_opt_out",
+    "te_mon_union_set_support",
 })
 
 _IDENT = re.compile(r"(?<![\w$.:@])[A-Za-z_][A-Za-z0-9_]*(?![\w$])")

@@ -4230,6 +4230,9 @@ folded into the swap line, which under gold *is* reserve lending.
 
 ### 15A.3 Phase 5b — power-bloc shared currency
 
+> **Added 2026-12-31:** two years in the bloc as an entry condition, public support, and an opt-out the leader grants.
+> As shipped: `mod_systems/monetary_policy.md`, "5b — who may adopt, public support and the opt-out".
+
 A new principle group, `principle_group_monetary_union`. It shipped with **three** tiers in
 phase 5b and was extended to **five** on 2026-09-21, the mod's ordinary length for a principle
 group (see [§0.11](#011-monetary-union-tiers-45-as-shipped--rulings-and-open-checks)). **Tiers

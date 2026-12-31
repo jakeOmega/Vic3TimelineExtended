@@ -252,3 +252,13 @@ folder `runs/20261212T024930Z/`):
 | The same crash response (Nationalize, 4 points) twice in a week, by its effect | **OK.** One copy: the count and the engine's sum both read 4 free of 8 after each |
 | An overdraft of 5 points under Unregulated Banking, by the monthly check, which now goes by the count | **OK.** Nationalize went on 1 February and Moral Suasion on 1 March, the budget then read 0, and April lifted nothing |
 | Command Economy, paused: Central Distribution Upgrade (4), then Emergency Plan Revision (3), by their buttons | **OK.** "7 used, 1 free", every Enable gray but Coordination Protocol's (1 point). The engine's sum still read 8 |
+
+## The common currency's opt-out (2026-12-31)
+
+Nothing logs a failure here. In a game with an AI bloc at Monetary Union tier II or above:
+
+1. **The amendment follows the promise.** After an opt-out is granted, the member's Fiat Money or Digital Currency shows
+   Common Currency Opt-Out within a month, keeps it through a switch between those two laws, and loses it when the
+   member leaves the bloc. If it never shows, look at `te_mon_union_sync_opt_out`.
+2. **AI members do not all ask.** About a decade in, count the holdouts with the amendment. All of them, or a bloc where
+   nobody ever adopts, means `te_mon_union_support` sits too low: read its terms in the Monetary Union row's tooltip.
