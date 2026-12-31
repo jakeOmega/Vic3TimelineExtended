@@ -4948,31 +4948,6 @@ pm_national_labs = {
 	required_input_goods = electricity
 }
 
-# Vanilla's three teaching methods: the people a level teaches, for the census's skills (te_demog_skills_values.txt)
-INJECT:pm_scholastic_education = {
-	state_modifiers = {
-		workforce_scaled = {
-			state_people_taught_add = 150000
-		}
-	}
-}
-
-INJECT:pm_philosophy_department = {
-	state_modifiers = {
-		workforce_scaled = {
-			state_people_taught_add = 225000
-		}
-	}
-}
-
-INJECT:pm_analytical_philosophy_department = {
-	state_modifiers = {
-		workforce_scaled = {
-			state_people_taught_add = 300000
-		}
-	}
-}
-
 pm_academic_computing = {
 	texture = "gfx/interface/icons/production_method_icons/pm_academic_computing.dds"
 

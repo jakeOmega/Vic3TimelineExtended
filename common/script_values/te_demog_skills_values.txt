@@ -50,12 +50,12 @@ te_demog_k_sk_taught_max = 3
 te_demog_sk_taught = {
 	value = modifier:state_people_taught_add
 	divide = { value = state_population min = 1 }
-	divide = { value = modifier:state_people_taught_add divide = { value = state_population min = 1 } divide = te_demog_k_sk_taught_max add = 1 min = 1 }
+	divide = { value = modifier:state_people_taught_add divide = { value = state_population min = 1 } divide = { value = te_demog_k_sk_taught_max min = 1 } add = 1 min = 1 }
 	min = 0
 }
 te_demog_sk_training = {
 	value = modifier:state_pop_qualifications_mult
-	subtract = { value = modifier:state_people_taught_add divide = te_demog_k_sk_taught }
+	subtract = { value = modifier:state_people_taught_add divide = { value = te_demog_k_sk_taught min = 1 } }
 	add = te_demog_sk_taught
 }
 
