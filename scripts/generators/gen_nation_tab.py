@@ -192,7 +192,7 @@ SECTIONS = {
         # A country's seats in international organizations (te_io_apply)
         "te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_inf", "te_io_mod_charter", "te_io_mod_xdef",
         "te_io_mod_xtrd", "te_io_mod_xcon", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace", "te_io_mod_std",
-        "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_xfth",
+        "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_mystic", "te_io_mod_poor", "te_io_mod_xfth",
         *(f"te_io_mod_{part}{cause}" for cause in range(1, 5) for part in ("lg", "xlg", "t")),
         "te_io_mod_rcw", "te_io_mod_rcp", "te_io_mod_rch", "te_io_mod_rcg", "te_io_mod_rcs", "te_io_mod_rct",
         "te_io_mod_rce1", "te_io_mod_rce2", "te_io_mod_rce3",
@@ -556,7 +556,7 @@ SOURCE_GROUPS = {
     "organizations": ("te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_std", "te_io_mod_inf",
                       "te_io_mod_charter", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace", "te_io_mod_xdef", "te_io_mod_xtrd",
                       "te_io_mod_xcon", "te_io_mod_xfth",
-                      "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact"),
+                      "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_mystic", "te_io_mod_poor"),
     "leagues": ("te_io_mod_lg*", "te_io_mod_xlg*", "te_io_mod_t1", "te_io_mod_t2", "te_io_mod_t3", "te_io_mod_t4"),
     "red_cross": ("te_io_mod_rc*",),
     "joint_projects": ("te_io_mod_jp*",),

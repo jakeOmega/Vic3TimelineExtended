@@ -118,3 +118,50 @@ te_io_war_opened = {
 		}
 	}
 }
+
+# The pope died of something other than his years (te_io_po_dies kills him itself, once the chair is
+# already empty). ROOT = the dying character. The conclave opens with the month.
+on_character_death = {
+	on_actions = { te_io_pope_death_on_action }
+}
+te_io_pope_death_on_action = {
+	trigger = {
+		te_io_on = yes
+		has_variable = te_io_po_is
+		save_temporary_scope_as = te_io_po_gone
+		global_var:te_io_church ?= {
+			te_io_po_vacant = no
+			var:te_io_po_ch ?= scope:te_io_po_gone
+		}
+	}
+	effect = {
+		global_var:te_io_church = {
+			save_scope_as = te_io_o
+			remove_variable = te_io_po_ch
+			te_io_po_dies = yes
+		}
+	}
+}
+
+# Somebody else was put in the pope's own seat, by the game when a government changes or by a coup. While his
+# country is still a theocracy that holds Rome he has it back two days later. ROOT = the new ruler.
+on_new_ruler = {
+	on_actions = { te_io_pope_ruler_on_action }
+}
+te_io_pope_ruler_on_action = {
+	trigger = {
+		te_io_on = yes
+		NOT = { has_variable = te_io_po_is }
+		has_global_variable = te_io_ch_lead
+		global_var:te_io_church ?= {
+			te_io_po_vacant = no
+			has_variable = te_io_po_ch
+		}
+		owner ?= { this = global_var:te_io_ch_lead }
+	}
+	effect = {
+		owner = {
+			trigger_event = { id = te_io_pope_events.8 days = 2 }
+		}
+	}
+}
