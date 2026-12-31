@@ -27,10 +27,13 @@ treaty_article_events.1 = {
 	cooldown = { days = normal_modifier_time }
 
 	trigger = {
-		any_scope_treaty = {
-			any_scope_article = {
-				has_type = intelligence_sharing_pact
+		OR = {
+			any_scope_treaty = {
+				any_scope_article = {
+					has_type = intelligence_sharing_pact
+				}
 			}
+			te_io_si_member = yes
 		}
 		has_law = law_type:law_ministry_of_intelligence_and_security
 		NOT = { has_modifier = intelligence_tip_off_modifier }
@@ -67,6 +70,22 @@ treaty_article_events.1 = {
 			if = {
 				limit = { NOT = { exists = scope:intel_partner } }
 				second_country = {
+					save_scope_as = intel_partner
+				}
+			}
+		}
+		# Or a fellow member of ours in shared intelligence.
+		if = {
+			limit = {
+				NOT = { exists = scope:intel_partner }
+				te_io_si_member = yes
+			}
+			random_in_list = {
+				variable = te_io_in
+				limit = { te_io_is_intel = yes }
+				random_in_list = {
+					variable = te_io_m
+					limit = { NOT = { this = ROOT } }
 					save_scope_as = intel_partner
 				}
 			}
@@ -163,10 +182,13 @@ treaty_article_events.2 = {
 	cooldown = { days = normal_modifier_time }
 
 	trigger = {
-		any_scope_treaty = {
-			any_scope_article = {
-				has_type = intelligence_sharing_pact
+		OR = {
+			any_scope_treaty = {
+				any_scope_article = {
+					has_type = intelligence_sharing_pact
+				}
 			}
+			te_io_si_member = yes
 		}
 		has_law = law_type:law_ministry_of_intelligence_and_security
 		NOT = { has_modifier = intelligence_failure_modifier }
@@ -203,6 +225,22 @@ treaty_article_events.2 = {
 			if = {
 				limit = { NOT = { exists = scope:intel_partner } }
 				second_country = {
+					save_scope_as = intel_partner
+				}
+			}
+		}
+		# Or a fellow member of ours in shared intelligence.
+		if = {
+			limit = {
+				NOT = { exists = scope:intel_partner }
+				te_io_si_member = yes
+			}
+			random_in_list = {
+				variable = te_io_in
+				limit = { te_io_is_intel = yes }
+				random_in_list = {
+					variable = te_io_m
+					limit = { NOT = { this = ROOT } }
 					save_scope_as = intel_partner
 				}
 			}

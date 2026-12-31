@@ -1,0 +1,44 @@
+﻿# ============================================================================
+# SHARED INTELLIGENCE: buttons
+# (docs/systems/mod_systems/shared_intelligence.md)
+# ============================================================================
+# te_io_sio: 1 share half, 2 share everything. scope = the player's country, scope:te_io_o the organization, scope:te_io_c the player.
+te_io_si_sgui = {
+	scope = country
+	saved_scopes = { te_io_sio te_io_o te_io_c }
+
+	is_shown = {
+		exists = scope:te_io_sio
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		scope:te_io_o = { te_io_is_intel = yes }
+		te_io_is_member = yes
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_sio
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:te_io_sio
+				exists = scope:te_io_o
+				exists = scope:te_io_c
+			}
+			if = {
+				limit = { scope:te_io_sio = 1 }
+				set_variable = { name = te_io_si_guard value = 1 }
+			}
+			else = {
+				te_io_var_forget = { N = te_io_si_guard }
+			}
+			trigger_event = { id = te_io_events.4 }
+			root = { te_io_window = yes }
+		}
+	}
+}

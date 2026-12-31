@@ -516,13 +516,17 @@ te_ta_gdp_share = {
 	}
 }
 
-# Country scope: its Intelligence Capacity without what its own pacts add
-# (var:te_ta_intel_pact_ic), or two partners would raise each other every month.
+# Country scope: its Intelligence Capacity without what its own pacts and a
+# seat in shared intelligence add (var:te_ta_intel_pact_ic, var:te_io_si_ic), or two partners would raise each other every month.
 te_ta_intelligence_own = {
 	value = intelligence_capacity_total
 	if = {
 		limit = { has_variable = te_ta_intel_pact_ic }
 		subtract = var:te_ta_intel_pact_ic
+	}
+	if = {
+		limit = { has_variable = te_io_si_ic }
+		subtract = var:te_io_si_ic
 	}
 	min = 0
 }

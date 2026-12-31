@@ -598,6 +598,9 @@ building_wonder_channel_tunnel = {
 	ai_value = { value = te_wonder_ai_value }
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+	possible = {
+		owner = { te_io_jp_alone = yes }
+	}
 	potential = {
 		state_region = s:STATE_HOME_COUNTIES
 	}
@@ -833,6 +836,7 @@ building_wonder_large_hadron_collider = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 	possible = {
 		owner = {
+			te_io_jp_alone = yes
 			has_science_ministry_3 = yes
 		}
 	}
@@ -864,6 +868,7 @@ building_wonder_international_space_station = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 	possible = {
 		owner = {
+			te_io_jp_alone = yes
 			country_rank >= rank_value:major_power
 			has_variable = sr_completed_moon_landing
 		}
@@ -896,6 +901,7 @@ building_wonder_iter = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 	possible = {
 		owner = {
+			te_io_jp_alone = yes
 			country_rank >= rank_value:major_power
 			has_science_ministry_3 = yes
 		}
