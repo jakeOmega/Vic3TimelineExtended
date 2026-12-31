@@ -261,6 +261,24 @@ nuclear_program_rate_note = {
 	}
 }
 
+# The shortage line: the goods a program buys are scarce in our market.
+nuclear_program_shortage_note = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			nuclear_program_goods_factor < 1
+			nuclear_program_display_funding > 0
+		}
+		localization_key = nuclear_program_shortage_note_active
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nuke_line_empty
+	}
+}
+
 # The foreign line — assistance, sabotage (covert slice 6), or both —
 # appended after the rate note. Separate block because customizable
 # localization picks exactly one branch, and the foreign line is orthogonal to

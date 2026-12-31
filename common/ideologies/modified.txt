@@ -3454,10 +3454,10 @@ REPLACE:ideology_vanguardist = {
 	}
 	lawgroup_family_reproductive_policy = {
 		law_traditional_family_structure = strongly_disapprove
-		law_pro_natalist_subsidies = neutral
+		law_pro_natalist_subsidies = approve
 		law_state_sponsored_family_planning = approve
 		law_population_control_measures = approve
-		law_communal_child_rearing = strongly_approve
+		law_communal_child_rearing = neutral
 	}
 	lawgroup_genetic_rights = {
 		law_traditional_heredity = disapprove
@@ -4995,6 +4995,13 @@ REPLACE:ideology_anarchist = {
 		law_robot_tax = neutral
 		law_human_labor_quotas = neutral
 		law_automation_dividend = strongly_approve
+	}
+	lawgroup_family_reproductive_policy = {
+		law_traditional_family_structure = disapprove
+		law_pro_natalist_subsidies = strongly_disapprove
+		law_state_sponsored_family_planning = approve
+		law_population_control_measures = strongly_disapprove
+		law_communal_child_rearing = approve
 	}
 	lawgroup_antitrust = {
 		law_guilds_chartered_monopolies = disapprove
@@ -7133,7 +7140,7 @@ REPLACE:ideology_communist_leader = {
 		law_pro_natalist_subsidies = neutral
 		law_state_sponsored_family_planning = neutral
 		law_population_control_measures = disapprove
-		law_communal_child_rearing = strongly_approve
+		law_communal_child_rearing = neutral
 	}
 	lawgroup_inheritance = {
 		law_primogeniture = strongly_disapprove
@@ -16125,7 +16132,7 @@ REPLACE:ideology_communist_movement = {
 		law_pro_natalist_subsidies = neutral
 		law_state_sponsored_family_planning = neutral
 		law_population_control_measures = disapprove
-		law_communal_child_rearing = strongly_approve
+		law_communal_child_rearing = approve
 	}
 	lawgroup_intellectual_property = {
 		law_no_ip_protection = approve
@@ -16268,7 +16275,7 @@ REPLACE:ideology_anarchist_movement = {
 		law_pro_natalist_subsidies = strongly_disapprove
 		law_state_sponsored_family_planning = approve
 		law_population_control_measures = strongly_disapprove
-		law_communal_child_rearing = neutral
+		law_communal_child_rearing = approve
 	}
 	lawgroup_minority_rights = {
 		law_minority_rights_violent_hostility = strongly_disapprove
@@ -16414,7 +16421,7 @@ REPLACE:ideology_revolutionary_socialist_movement = {
 		law_pro_natalist_subsidies = neutral
 		law_state_sponsored_family_planning = approve
 		law_population_control_measures = approve
-		law_communal_child_rearing = strongly_approve
+		law_communal_child_rearing = approve
 	}
 	lawgroup_genetic_rights = {
 		law_traditional_heredity = neutral
@@ -21682,6 +21689,13 @@ REPLACE:ideology_utopian = {
 		law_robot_tax = neutral
 		law_human_labor_quotas = neutral
 		law_automation_dividend = strongly_approve
+	}
+	lawgroup_family_reproductive_policy = {
+		law_traditional_family_structure = disapprove
+		law_pro_natalist_subsidies = neutral
+		law_state_sponsored_family_planning = approve
+		law_population_control_measures = strongly_disapprove
+		law_communal_child_rearing = strongly_approve
 	}
 	lawgroup_governance_principles = {
 		law_direct_democracy = strongly_approve

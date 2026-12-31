@@ -425,5 +425,5 @@ bases](13-military.md#military-bases).
 | Base Purpose | Garrison Duty | Trench Works | −15% turmoil effects, monthly war support |
 | Base Purpose | Territorial Defense | Trench Works | +1 fortification level, less monthly war support |
 | Base Purpose | Logistics Hub | Trench Works | +10 infrastructure, −3% supply consumption for your whole army |
-| Missile Defense | Missile Defense Battery | Missile Defense Systems | +2% Nuclear Strike Defense Chance in this state |
-| Missile Defense | Directed Energy Point Defense | Directed Energy Defenses | +3% Nuclear Strike Defense Chance in this state |
+| Missile Defense | Missile Defense Battery | Missile Defense Systems | +2% Nuclear Strike Defense Chance in this state, +0.4 ground air defense |
+| Missile Defense | Directed Energy Point Defense | Directed Energy Defenses | +3% Nuclear Strike Defense Chance in this state, +0.8 ground air defense |

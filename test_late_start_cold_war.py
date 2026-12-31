@@ -161,6 +161,17 @@ class ColdWarTest(unittest.TestCase):
 
     # ---- The Italian vote ----
 
+    def test_the_soviet_zones_get_a_planned_economy(self):
+        """A subject without one, under an overlord with one, gains 1 liberty desire a week: North Korea fought the Soviet Union over it."""
+        zone = re.search(r"^te_ecw_zone_without_a_plan = \{(.*?)^\}", self.all, re.M | re.S)[1]
+        for test in ("has_radical_leftist_government = no", "has_radical_leftist_economy = no", "c:RUS ?= this"):
+            self.assertIn(test, zone)
+        self.assertIn("LAW = law_type:law_command_economy", self.body("te_ecw_zone_gets_a_plan"))
+        self.assertIn("te_ecw_zone_gets_a_plan = yes", self.events["te_ecw.95"])
+        germany = (MOD / "events/te_ls_germany_events.txt").read_text(encoding="utf-8-sig")
+        east = re.search(r"^te_ls_germany\.6 = \{(.*?)^\}", germany, re.M | re.S)[1]
+        self.assertIn("te_ecw_zone_gets_a_plan = yes", east)
+
     def front_wins(self, *facts: str) -> float:
         """The Popular Front's chance in te_ecw_italy_counts when each of `facts` holds."""
         body = re.search(r"^te_ecw_italy_counts = \{(.*?)^\}", self.text["effects"], re.M | re.S)[1]

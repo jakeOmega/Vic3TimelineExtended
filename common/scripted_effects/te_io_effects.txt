@@ -3689,6 +3689,8 @@ te_io_standard_heir = {
 # ---- the rule switched off --------------------------------------------------
 # Every organization ends and every modifier comes off. Scope: none.
 te_io_teardown = {
+	# While the Church still stands: its cardinals are known by its list alone.
+	te_io_po_teardown = yes
 	if = {
 		limit = { has_global_variable = te_jmap_io_org }
 		remove_global_variable = te_jmap_io_org
@@ -4259,6 +4261,7 @@ te_io_row = {
 					te_io_why = { N = chad V = te_io_why_chad }
 					te_io_why = { N = chgift V = te_io_why_chgift }
 					te_io_why = { N = chpact V = te_io_why_chpact }
+					te_io_why = { N = chtemper V = te_io_why_chtemper }
 					set_variable = { name = te_io_rs value = scope:te_io_c.var:te_io_ch_st }
 				}
 			}

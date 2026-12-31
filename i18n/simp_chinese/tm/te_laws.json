@@ -176,8 +176,8 @@
   "zh": "集体育儿"
  },
  "law_communal_child_rearing_desc": {
-  "en": "The family is a relic of bourgeois individualism. To ensure absolute equality of opportunity and loyalty to the state above all, children will be raised collectively by the state in public crèches and dormitories. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
-  "zh": "家庭是资产阶级个人主义的遗物。为确保机会绝对平等并使对国家的忠诚高于一切，儿童将由国家在公共托儿所和宿舍中集体抚养。没有$building_state_youth_centers$集体抚养儿童时，在职父母生育的子女较少。"
+  "en": "Children are raised in common, in public crèches and dormitories, instead of by their parents. All are housed, fed and taught alike, whatever their parents earn, and mothers are free to work. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
+  "zh": "儿童不再由父母抚养，而是在公共托儿所和宿舍中集体长大。无论父母收入多少，所有儿童的食宿和教育都一样，母亲也可以外出工作。没有$building_state_youth_centers$集体抚养儿童时，在职父母生育的子女较少。"
  },
  "law_comprehensive_rights": {
   "en": "Anti-Discrimination Laws",
