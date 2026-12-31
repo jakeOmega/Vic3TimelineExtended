@@ -907,6 +907,7 @@ INJECT:law_extraordinary_commission = {
 INJECT:law_censorship = {
 	modifier = {
 		country_intelligence_capacity_add = 3
+		country_te_war_reporting_mult = -0.5
 	}
 }
 
@@ -919,6 +920,7 @@ INJECT:law_right_of_assembly = {
 INJECT:law_outlawed_dissent = {
 	modifier = {
 		goods_output_tourism_mult = -0.30
+		country_te_war_reporting_mult = -0.8
 	}
 }
 

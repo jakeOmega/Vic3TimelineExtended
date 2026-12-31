@@ -1188,7 +1188,9 @@ ground it held. After any end, its states and its movement rest for five years.
 
 Columns and Guarded Villages also bring a Long Campaign: each point costs 1
 legitimacy and helps the peace movement. It starts at 3 points and grows by 2 a
-year, up to 12, and by half more when the rebels are overseas.
+year, up to 12, and by half more when the rebels are overseas. How much people
+see of the fighting halves it or adds up to half ([War in the
+News](13-military.md#war-in-the-news)).
 
 ### Garrisons for unwilling land
 
