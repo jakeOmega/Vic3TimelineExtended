@@ -1439,6 +1439,7 @@ te_aw_rx_mark = {
 			is_ai = no
 			NOT = { has_variable = te_aw_rx_told }
 			NOT = { has_variable = te_aw_rx_shut }
+			exists = scope:te_aw_rx_state
 			any_scope_state = { has_variable = te_aw_rx }
 		}
 		set_variable = te_aw_rx_told
