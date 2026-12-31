@@ -204,3 +204,26 @@ te_late_start_central_america_crowding = {
 		subtract = 1000000
 	}
 }
+
+# Country scope: what te_late_start_log_soviet_farmers prints
+te_late_start_farmers_approval = {
+	value = 0
+	if = {
+		limit = { exists = ig:ig_rural_folk }
+		add = ig:ig_rural_folk.ig_approval
+	}
+}
+te_late_start_farmers_clout = {
+	value = 0
+	if = {
+		limit = { exists = ig:ig_rural_folk }
+		add = ig:ig_rural_folk.ig_clout
+	}
+}
+te_late_start_has_city_planning = {
+	value = 0
+	if = {
+		limit = { has_law_or_variant = law_type:law_ministry_of_urban_planning }
+		add = 1
+	}
+}
