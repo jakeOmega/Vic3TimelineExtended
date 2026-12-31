@@ -1,7 +1,7 @@
 # The Middle East and Africa, 1946 to 1962
 
-Eight stories, 90 events, five journal entries. In each the AI's likeliest answer is what happened, and every event has two
-to four answers. The events are in `events/te_meaf46_{palestine,egypt,africa,maghreb,algeria}_events.txt`, the rules in
+Nine stories, 98 events, five journal entries. In each the AI's likeliest answer is what happened, and every event has two
+to four answers. The events are in `events/te_meaf46_{palestine,egypt,suez,africa,maghreb,algeria}_events.txt`, the rules in
 `common/scripted_effects/te_meaf46_effects.txt` and `common/scripted_triggers/te_meaf46_triggers.txt`, the text in
 `localization/english/te_meaf46_l_english.yml`. **None of it has been tried in the game.**
 
@@ -75,6 +75,31 @@ them station troops ends with them.
 Britain's army in Cairo keeps a hold on the king's ministers (5% more influence for five years) and gives the officers a
 grievance. Storming the barracks at Ismailia restores order on the canal (3% more prestige for two years), and a siege costs
 2% while it lasts. A broken Brotherhood gives Nasser 5 legitimacy, and one left alone keeps its hidden arms for five years.
+
+## Suez
+
+| Event | When | Answers, history first |
+|---|---|---|
+| `.43` Egypt takes the canal | July 1956 if the British have left or promised to, otherwise July 1957; Egypt independent and at peace | Nationalized, with payment 18 (-8 if the officers don't govern); half of the tolls 2; an international board 1 |
+| `.44` France's plan | October 1956 | To London with it 16 (-6 at war); no 3 |
+| `.45` Israel | A week later, if France has a plan | Attack across Sinai 16 (-10 at war); French planes instead 4 |
+| `.46` Britain | Ninety days after `.43` | Land 18 (-10 at war); a users' association 2; let Egypt have it 1 |
+| `.47` The United States | Eight days later | No dollars and no oil 16; silence 2; a loan 1 |
+| `.48` The Soviet Union | Eleven days | A letter about rockets 14 (only with the bomb); protest and wheat 4; nothing 1 |
+| `.150` Port Said | The landing, on the twelfth day | Rifles for the town and ships sunk in the canal 15; the army saved 3 |
+| `.49` Britain again | The fourteenth day | Cease fire and leave 17; go on 2 (+12 if the Americans didn't object) |
+
+By the weights a landing that ends in a withdrawal comes about 6 times in 10, if the officers govern Egypt and nobody is at war.
+
+**What it costs.** Britain's prestige falls by 20% if it lands and withdraws, 10% if it goes on against the Americans' will, 8% if it
+lets Egypt have the canal and 5% with a users' association. France's falls by 10% if it took part in a landing that failed. One
+point comes back each year ([systems_method.md](systems_method.md#standing)). Going on also costs 15 infamy, 3% of a year's output if the Americans have
+stopped the money, and five years of a garrison. Egypt gains 10% for ten years by a withdrawal, besides the 10% for the canal.
+
+**It is no war of the game's own.** The real one lasted nine days, and a landing in the game would be two armies crossing Egypt for a year.
+The canal is Egypt's building from the start here, and the company is an Egyptian one, so taking it over changes no owner: the
+events give Egypt the tolls (2% more tax) and the standing. Left out: the Australian prime minister's mission to Cairo, the
+pilots' walkout, Hungary in the same week, the oil pipeline blown up in Syria, and Pearson's plan beyond a mention of the blue helmets.
 
 ## Libya, South Africa, the Gold Coast, Kenya
 
@@ -188,7 +213,7 @@ The war is two figures, not a war of the game's own. Both have a bar in France's
 
 `TE_SELF_CHECK` names: `late_start_palestine_war`, `late_start_palestine_peace`, `late_start_libya`, `late_start_gold_coast`,
 `late_start_sultan_returns`, `late_start_algeria`, `late_start_de_gaulle_returns`. `TE_LATE_START Palestine month=` gives the armies and the land lost each month of the war. `TE_LATE_START
-Algeria strength=` gives the two figures each month of that war. Other lines report independence, the British leaving Egypt and the end of Kenya's emergency.
+Algeria strength=` gives the two figures each month of that war. Other lines report independence, the British leaving Egypt, each step of Suez and the end of Kenya's emergency.
 
 ## Choices and simplifications
 
@@ -210,6 +235,8 @@ English Wikipedia unless named otherwise, read December 24, 2026.
   Ezra and Nehemiah, Reparations Agreement between Israel and West Germany. Armies in May 1948: Israel 29,677, the Arab states
   23,500 to 26,500. The 700,000 who left and the 160,000 who stayed are the usual estimates, not looked up again.
 - Egypt and the Sudan: 1952 Egyptian revolution, Anglo-Egyptian agreement of 1954, Egyptian–Czechoslovak arms deal
+- Suez: Suez Crisis, Protocol of Sèvres, read December 31, 2026. The company's hundred million dollars a year against Egypt's three is
+  what Nasser said in his speech. That the marshals knew how few rockets could reach London is a guess
 - Libya: Kingdom of Libya, Allied administration of Libya, Emirate of Cyrenaica
 - South Africa: 1948 South African general election, Defiance Campaign, Freedom Charter. Seretse Khama's exile is from memory
 - Gold Coast: 1948 Accra riots; [Ghana's early nationalism](https://www.globalsecurity.org/military/world/africa/gh-history-4-3.htm)

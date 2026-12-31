@@ -250,6 +250,12 @@ te_late_start_party_is_firm = {
 	ruler ?= { has_ideology = ideology:ideology_vanguardist }
 }
 
+# Country scope: the Soviet Union under Stalin. Its AI doesn't take Communal Child-Rearing
+te_late_start_stalin_rules = {
+	c:RUS ?= this
+	ruler ?= { has_template = te_late_start_RUS_joseph_stalin }
+}
+
 # Country scope: such a party keeps industry in the state's hands while a Vanguardist leads it. Yugoslavia gave the
 # factories to workers' councils on June 27, 1950, two years after it broke with Moscow
 te_late_start_keeps_the_plan = {

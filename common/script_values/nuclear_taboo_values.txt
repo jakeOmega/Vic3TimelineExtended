@@ -117,6 +117,7 @@ nd_taboo_ai_use_boost = 1
 nd_taboo_ai_use_span_high = 65
 nd_taboo_ai_use_cut = 0.7
 nd_taboo_ai_coercion_line = 70
+nd_taboo_ai_nonproliferation_line = 50	# from here, the AI threatens a rival's program or demands its end (nd_ai_upholds_nonproliferation)
 nd_taboo_ai_nfu_weight_per_point = 0.3
 nd_taboo_ai_flexible_penalty = -5
 nd_taboo_ai_offensive_bonus = 10

@@ -45,6 +45,7 @@ SERVICES = {        # the table's columns, and the institution each one sets
     "propaganda": "institution_ministry_of_propaganda",
     "culture": "institution_ministry_of_culture",
     "colonial": "institution_colonial_affairs",
+    "planning": "institution_ministry_of_urban_planning",
 }
 MOST = 9            # MAX_INSTITUTION_INVESTMENT in the main mod's defines
 HEADROOM = 1.2      # the AI builds offices until it makes this much of the bureaucracy it uses

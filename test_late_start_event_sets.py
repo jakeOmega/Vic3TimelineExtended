@@ -38,6 +38,9 @@ WEIGHED = {
     "te_meaf46.13": {"a": ["ig_armed_forces"]},
     "te_meaf46.30": {"c": ["te_meaf46_hand_on_cairo"]},
     "te_meaf46.32": {"a": ["te_meaf46_order_on_the_canal", "ig_armed_forces"]},
+    "te_meaf46.46": {"b": ["te_ls_pay_for_suez"], "c": ["te_ls_pay_for_suez"]},
+    "te_meaf46.47": {"a": ["add_cohesion_number = -5"], "b": ["te_meaf46_looked_away"], "c": ["te_meaf46_looked_away"]},
+    "te_meaf46.49": {"a": ["te_ls_pay_for_suez"], "b": ["te_ls_pay_for_suez", "te_meaf46_holds_the_canal", "change_infamy"]},
     "te_meaf46.38": {"b": ["te_meaf46_brotherhood_spared"]},
     "te_meaf46.64": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"], "b": ["ig_petty_bourgeoisie"]},
     "te_meaf46.66": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"]},
@@ -204,10 +207,10 @@ class EventSetsTest(unittest.TestCase):
             self.assertNotRegex(self.events[event], r"\n\t\t(?:change_|add_|set_|remove_)", f"{event} only tells")
 
     def test_a_country_changed_by_another_ones_choice_is_told(self):
-        """te_ls_told.1 to .28: each is sent, each text can be reached, and none of them does anything or can be dropped."""
+        """te_ls_told.1 to .29: each is sent, each text can be reached, and none of them does anything or can be dropped."""
         script = "\n".join(read(p) for folder in ("events", "common/scripted_effects") for p in sorted((MOD / folder).glob("*.txt")))
         told = {name: body for name, body in self.events.items() if name.startswith("te_ls_told.")}
-        self.assertEqual({f"te_ls_told.{n}" for n in range(1, 29)}, set(told))
+        self.assertEqual({f"te_ls_told.{n}" for n in range(1, 30)}, set(told))
         sent = {}
         for event, what in re.findall(r"te_ls_(?:tell|hear|tell_the_protected) = \{(?: TAG = \w+)? EVENT = (te_ls_told\.\d+) WHAT = (\w+) \}", script):
             sent.setdefault(event, set()).add(what)
@@ -238,6 +241,7 @@ class EventSetsTest(unittest.TestCase):
                 sent |= {note for _, note in noticed} | set(re.findall(r"te_ls_notice_\w+ = \{(?: WHO = [\w:]+)? NOTE = (\w+) \}", option))
                 told = set(re.findall(r"te_ls_tell\w* = \{ TAG = (\w+)", option))
                 self.assertFalse(told & {tag for tag, _ in noticed}, option[:80])
+        sent |= set(re.findall(r"post_notification = te_ls_note_(\w+)", read(MOD / "common/scripted_effects/te_ls_standing.txt")))
         self.assertEqual(notes, sent)
 
     def test_whoever_plays_a_country_that_is_annexed_plays_on(self):
