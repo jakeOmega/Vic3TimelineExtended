@@ -1,0 +1,12 @@
+﻿# Country scope. The Labor Associations law carries Party-Led Unions.
+te_plu_attached = {
+	active_law:lawgroup_labour_associations ?= {
+		has_amendment = amendment_type:amendment_party_led_unions
+	}
+}
+
+# Country scope. The laws the amendment stands on: its allowed_laws and `possible`.
+te_plu_laws_fit = {
+	has_law = law_type:law_corporatized_unions
+	has_law_or_variant = law_type:law_single_party_state
+}

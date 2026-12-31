@@ -130,8 +130,10 @@ class Country:
 
     def __init__(self, income, price=BASE_PRICE, mission=4, ceiling=None, throughput_modifier=0.0,
                  funding=None, techs=ALL_TECH, ai=True, in_default=False, bankrupt=False, program=True,
-                 cost_lc=0.0, level=1):
+                 cost_lc=0.0, level=1, net=1.0, debt=0.0):
         self.income = income
+        self.net = net                        # net_fixed_income: the balance before construction
+        self.debt = debt                      # scaled_debt: the debt over the credit limit
         self.price = max(price, BASE_PRICE)   # sr_launch_capacity_unit_price: never below base
         self.throughput_modifier = throughput_modifier
         self.cost_lc = cost_lc                # sr_ccost_lc_now: the colonies' costs, Launch Capacity a week
@@ -208,6 +210,10 @@ class Script:
             return float(c.vars[token[4:]])
         if token == "fixed_income":
             return c.income
+        if token == "net_fixed_income":
+            return c.net
+        if token == "scaled_debt":
+            return c.debt
         if token == "global_country_ranking":
             return float(c.rank)
         if token == "modifier:building_space_program_throughput_add":
@@ -1038,6 +1044,50 @@ class PassTest(unittest.TestCase):
         c.tick(1)
         self.assertTrue(self.script.holds("sr_ai_may_found_space_program", c))
         self.assertTrue(self.script.holds("sr_ai_may_build_space_program", c))
+
+    def founds(self, c):
+        """Found a Space Program's AI weight, as written."""
+        chance = field(parse(blocks(read(DECISIONS))["te_decision_found_space_program"]), "ai_chance")
+        return self.script.evaluate(chance, c) > 0
+
+    def test_founding_in_deficit_weighs_income_against_debt(self):
+        bill = self.units(1) * BASE_PRICE
+        for share, debt, may in ((0.049, 0, True), (0.051, 0, False), (0.024, 0.25, True), (0.026, 0.25, False),
+                                 (0.009, 0.4, True), (0.011, 0.4, False), (0.0001, 0.5, False), (0.0001, 0.9, False)):
+            with self.subTest(share=share, debt=debt):
+                c = Country(income_for(share, self.units(1)), program=False, net=-1, debt=debt)
+                self.assertEqual(self.founds(c), may)
+        # The deficit counts by degree too: none left at a quarter of income.
+        for deficit, may in ((0.12, True), (0.13, False), (0.25, False), (0.5, False)):
+            with self.subTest(deficit=deficit):
+                income = income_for(0.0249, self.units(1))
+                self.assertEqual(self.founds(Country(income, program=False, net=-deficit * income)), may)
+        # The United States of a 1946 start, mid-1963 to mid-1965, and at 41% of its limit in January 1966.
+        for income, net, debt, may in ((11.29e6, -0.61e6, 0.187, True), (11.88e6, -0.75e6, 0.223, True),
+                                       (11.56e6, -5.90e6, 0.337, False), (11.8e6, -5.6e6, 0.41, False)):
+            with self.subTest(us_debt=debt):
+                self.assertEqual(self.founds(Country(income, program=False, net=net, debt=debt)), may)
+        # A surplus over the bill founds as before, whatever the debt; one under it is read as a deficit is.
+        self.assertTrue(self.founds(Country(income_for(0.09, self.units(1)), program=False, net=bill + 1, debt=0.6)))
+        self.assertFalse(self.founds(Country(income_for(0.09, self.units(1)), program=False, net=bill - 1)))
+        # Default and bankruptcy still shut out the richest.
+        for kind in ("in_default", "bankrupt"):
+            with self.subTest(kind=kind):
+                self.assertFalse(self.founds(Country(income_for(0.0001, self.units(1)), program=False, **{kind: True})))
+
+    def test_an_overstretched_country_holds_the_mission_and_climbs_no_further(self):
+        for net, debt, expect in ((-1, 0.5, 2), (-1, 0.49, 6), (1, 0.9, 6), (-0.26, 0, 2), (-0.24, 0, 6)):
+            with self.subTest(net=net, debt=debt):
+                income = income_for(0.001, self.units(6))
+                net = net * income if abs(net) < 1 else net
+                c = Country(income, mission=2, net=net, debt=debt)
+                self.assertEqual(self.script.holds("sr_ai_space_fund_up_blocked", c), expect == 2)
+                self.assertFalse(self.script.holds("sr_ai_space_fund_down_due", c))
+                self.script.month(c, 12)
+                self.assertEqual((c.mission, c.ceiling), (expect, expect))
+        # The engine's own construction can't build one there either.
+        c = Country(income_for(0.001, self.units(1)), program=False, net=-1, debt=0.5)
+        self.assertFalse(self.script.holds("sr_ai_may_build_space_program", c))
 
     def test_founding_asks_earth_orbit_within_the_climbing_share(self):
         units = self.units(1)
