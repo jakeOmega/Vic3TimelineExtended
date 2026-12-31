@@ -231,6 +231,7 @@ te_ls_germany.6 = {
 			limit = { exists = c:GUS }
 			custom_tooltip = te_ls_tt_east_relations
 		}
+		te_ecw_zone_gets_a_plan = yes
 		ai_chance = { base = 10 }
 	}
 }

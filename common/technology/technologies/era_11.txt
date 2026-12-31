@@ -310,6 +310,7 @@ swarm_technology = {
 		ship_battle_against_ship_type_hypersonic_missile_platform_hull_damage_mult = 0.20
 		character_command_limit_mult = 0.10
 		country_st_res_tanks_decay_add = -0.005
+		unit_army_offense_mult = 0.2
 	}
 
 	ai_weight = {
@@ -448,6 +449,11 @@ autonomous_weapons = {
 
 	modifier = {
 		unit_offense_mult = 0.05
+		# Fewer, longer trained soldiers: the draft that five earlier technologies doubled shrinks again
+		# (docs/systems/mod_systems/war.md, "Modern Wars"). test_modern_wars.py holds the sum
+		state_conscription_rate_mult = -0.2
+		# With Swarm Technology, the attacker's answer to drones on the defense
+		unit_army_offense_mult = 0.2
 	}
 
 	ai_weight = {

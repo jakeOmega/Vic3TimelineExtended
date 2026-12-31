@@ -244,6 +244,27 @@ te_aw_ai_can_afford_base = {
 	}
 }
 
+# Scope: country. An AI country that can pay for one more Military Base with a battery: te_aw_ai_can_afford_base's rule, at this
+# building's price.
+te_aw_ai_can_afford_battery = {
+	in_default = no
+	is_construction_paused = no
+	scaled_debt < te_aw_ai_debt_max
+	OR = {
+		AND = {
+			te_aw_ai_battery_week <= te_aw_ai_surplus_part
+			te_aw_ai_battery_build <= te_aw_ai_surplus_build
+		}
+		gold_reserves >= te_aw_ai_battery_reserve
+	}
+}
+
+# Scope: state. A Military Base can go up here.
+te_aw_battery_site = {
+	te_aw_base_site = yes
+	can_construct_building = building_military_base
+}
+
 # Scope: state. It has a Nuclear Plant.
 te_aw_has_reactor = {
 	b:building_nuclear_plant ?= { level >= 1 }

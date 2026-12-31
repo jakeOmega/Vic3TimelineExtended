@@ -106,7 +106,7 @@ class ModernStartForcesTest(unittest.TestCase):
         self.assertEqual(main.count("nd_dispute_war_with"), 2, "a third branch over a war needs the hold too")
 
     def test_armies_at_war_draft_on_their_own_scale(self):
-        held = re.findall(r"c:(\w+) \?= \{ add_modifier = \{ name = te_modern_start_men_already_called", self.script)
+        held = re.findall(r"c:(\w+) \?= \{\s+add_modifier = \{ name = te_modern_start_men_already_called", self.script)
         self.assertEqual(AT_WAR, set(held))
 
     def test_draft_is_cut_below_what_technologies_add(self):

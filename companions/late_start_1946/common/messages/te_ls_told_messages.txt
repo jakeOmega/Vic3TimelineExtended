@@ -643,3 +643,10 @@ te_ls_note_canadian_oil = {
 	notification_type = feed
 	color = good
 }
+
+te_ls_note_north_plan = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}

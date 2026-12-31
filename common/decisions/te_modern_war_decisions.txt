@@ -1,0 +1,46 @@
+﻿# General Mobilization (docs/systems/mod_systems/war.md, "Modern Wars"). The AI calls it and ends it in te_mob_ai_month.
+te_mob_call_decision = {
+	is_shown = {
+		is_at_war = yes
+		te_mob_knows = yes
+		te_mob_called = no
+		NOT = { is_country_type = decentralized }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_mob_need_law_tt
+			te_mob_army_law = yes
+		}
+		custom_tooltip = {
+			text = te_mob_need_men_tt
+			NOT = { has_variable = te_mob_spent }
+		}
+	}
+
+	when_taken = {
+		te_mob_call = yes
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_mob_end_decision = {
+	is_shown = {
+		te_mob_called = yes
+	}
+
+	possible = {
+		te_mob_called = yes
+	}
+
+	when_taken = {
+		te_mob_end = yes
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

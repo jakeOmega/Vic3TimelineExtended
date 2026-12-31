@@ -164,7 +164,7 @@ te_io_show_push_25 = {
 	}
 }
 # What a campaign takes from the country a week: a thousandth of its economy over a year. Scope: country.
-te_io_lg_cost = { value = te_io_ch_gift_cost }
+te_io_lg_cost = { value = te_io_ch_gift_full }
 
 # The founding page. Scope: country.
 te_io_pk_6_now = {

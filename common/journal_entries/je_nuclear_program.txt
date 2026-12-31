@@ -148,19 +148,16 @@ je_nuclear_program = {
 		modifier = nuclear_weapon_program_funding
 		value = { value = nuclear_program_display_weekly_cost }
 	}
-	# The arsenal's upkeep in money: the cached weekly figure the panel shows,
-	# refreshed by nd_apply_posture_modifiers (monthly and on every posture
-	# change).
+	# The arsenal's upkeep in money: the weekly figure the panel shows
+	# (nd_upkeep_weekly_cached, refreshed by nd_apply_posture_modifiers) less the
+	# goods the Seat of Government buys for it.
 	scaling_modifiers_while_active = {
 		modifier = nd_upkeep_cost
 		value = {
 			value = 0
 			if = {
-				limit = {
-					nd_posture_in_force = yes
-					has_variable = nd_upkeep_weekly_cached
-				}
-				add = var:nd_upkeep_weekly_cached
+				limit = { nd_posture_in_force = yes }
+				add = nd_upkeep_charged_weekly
 			}
 		}
 	}
