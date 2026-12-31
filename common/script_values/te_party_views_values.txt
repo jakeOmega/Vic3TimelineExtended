@@ -362,6 +362,50 @@ te_party_fit_technocratic_value = {
 	max = te_party_fit_ceiling
 }
 
+# Party scope, inside te_party_split_group: what the group (full) and its members without their leader (members) make of this
+# party's positions, from the fits it has saved; and how much better than their own party's the members like them.
+
+te_party_split_full = {
+	value = 0
+	if = { limit = { is_party_type = agrarian_party } value = local_var:te_pf_agrarian }
+	else_if = { limit = { is_party_type = anarchist_party } value = local_var:te_pf_anarchist }
+	else_if = { limit = { is_party_type = communist_party } value = local_var:te_pf_communist }
+	else_if = { limit = { is_party_type = conservative_party } value = local_var:te_pf_conservative }
+	else_if = { limit = { is_party_type = fascist_party } value = local_var:te_pf_fascist }
+	else_if = { limit = { is_party_type = free_trade_party } value = local_var:te_pf_free_trade }
+	else_if = { limit = { is_party_type = green_party } value = local_var:te_pf_green }
+	else_if = { limit = { is_party_type = liberal_party } value = local_var:te_pf_liberal }
+	else_if = { limit = { is_party_type = military_party } value = local_var:te_pf_military }
+	else_if = { limit = { is_party_type = populist_party } value = local_var:te_pf_populist }
+	else_if = { limit = { is_party_type = radical_party } value = local_var:te_pf_radical }
+	else_if = { limit = { is_party_type = religious_party } value = local_var:te_pf_religious }
+	else_if = { limit = { is_party_type = socialist_party } value = local_var:te_pf_socialist }
+	else_if = { limit = { is_party_type = technocratic_party } value = local_var:te_pf_technocratic }
+}
+
+te_party_split_members = {
+	value = 0
+	if = { limit = { is_party_type = agrarian_party } value = local_var:te_pm_agrarian }
+	else_if = { limit = { is_party_type = anarchist_party } value = local_var:te_pm_anarchist }
+	else_if = { limit = { is_party_type = communist_party } value = local_var:te_pm_communist }
+	else_if = { limit = { is_party_type = conservative_party } value = local_var:te_pm_conservative }
+	else_if = { limit = { is_party_type = fascist_party } value = local_var:te_pm_fascist }
+	else_if = { limit = { is_party_type = free_trade_party } value = local_var:te_pm_free_trade }
+	else_if = { limit = { is_party_type = green_party } value = local_var:te_pm_green }
+	else_if = { limit = { is_party_type = liberal_party } value = local_var:te_pm_liberal }
+	else_if = { limit = { is_party_type = military_party } value = local_var:te_pm_military }
+	else_if = { limit = { is_party_type = populist_party } value = local_var:te_pm_populist }
+	else_if = { limit = { is_party_type = radical_party } value = local_var:te_pm_radical }
+	else_if = { limit = { is_party_type = religious_party } value = local_var:te_pm_religious }
+	else_if = { limit = { is_party_type = socialist_party } value = local_var:te_pm_socialist }
+	else_if = { limit = { is_party_type = technocratic_party } value = local_var:te_pm_technocratic }
+}
+
+te_party_split_gain = {
+	value = te_party_split_members
+	subtract = local_var:te_ps_own
+}
+
 # Country scope: how much a country's movements care about an issue, whichever side they are on.
 
 te_party_heat_suffrage = {
@@ -533,3 +577,6 @@ te_party_heat_machines = {
 te_party_chk_view_g = { value = global_var:te_party_chk_view }
 te_party_chk_heat_g = { value = global_var:te_party_chk_heat }
 te_party_chk_pick_g = { value = global_var:te_party_chk_pick }
+te_party_chk_before_g = { value = global_var:te_party_chk_before }
+te_party_chk_after_g = { value = global_var:te_party_chk_after }
+te_party_chk_push_g = { value = global_var:te_party_chk_push }

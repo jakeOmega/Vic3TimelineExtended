@@ -1075,6 +1075,13 @@ year it counts extra, so a strong movement can turn a group near the line, the w
 an environmental movement brings an Environmentalist's Petite Bourgeoisie to the
 Greens. The party affiliation tooltip shows both lines and names the issue.
 
+Members who disagree with their leader don't all follow. In each election campaign, a
+group with at least 10% clout whose members prefer another party's positions lends that
+party momentum, up to 0.2: more the larger the group and the wider the gap. A
+Liberal leader may take the Petite Bourgeoisie to the Liberals, but its members still
+help the Conservatives. A notice names the group and the party, and nothing moves
+for good. A leader closer to the members ends it.
+
 The more people vote, the more this matters: not at all under Landed Voting, a
 quarter under Wealth Voting, half under Census Voting, and in full under wider
 suffrage.
