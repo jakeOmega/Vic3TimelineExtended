@@ -123,6 +123,7 @@ te_modern_start_opening = {
 		te_modern_start_forces_opening = yes
 		te_modern_start_economy_opening = yes
 		te_modern_start_systems_opening = yes
+		te_modern_start_research_opening = yes
 	}
 }
 
@@ -157,6 +158,7 @@ te_modern_start_month = {
 			set_global_variable = { name = te_modern_start_adopted value = 1 }
 			te_modern_start_only_party = yes
 			te_modern_start_only_party_left = yes
+			te_modern_start_research_check = yes
 			# By an event, whose root is the country: the main mod's effect compares its treaties' parties with root
 			c:AUS ?= { trigger_event = { id = te_modern_start_nations.13 } }
 			c:BEL ?= { trigger_event = { id = te_modern_start_nations.13 } }

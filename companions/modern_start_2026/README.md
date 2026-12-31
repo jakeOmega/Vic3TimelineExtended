@@ -15,6 +15,8 @@ What is in it:
   ratings, by one rule for every country ([docs/governments_method.md](docs/governments_method.md)), with technology by income.
   The game's "unrecognized" type goes to eleven governments that few others recognize or that fight for the capital; every other
   country is recognized.
+- **Research under way:** `data/research.csv`, 26 head starts of eleven countries on technologies they lead in, such as AI Agents
+  for the United States ([docs/research_method.md](docs/research_method.md)).
 - **Leaders:** `data/leaders/`, the 369 people who were head of state, head of government or heir that day, by one written rule
   ([docs/leaders_method.md](docs/leaders_method.md)). No event says or does anything in their name.
 - **Commanders and luminaries:** the head of the armed forces of 174 countries (`data/leaders/`), and 81 scientists, artists, stars
@@ -72,14 +74,14 @@ What is in it:
   ([docs/old_events_method.md](docs/old_events_method.md)).
 
 `common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (nine
-as the campaign opens, one in February, three in April 2026) and a census of every country each month of the first year
+as the campaign opens, two in February, three in April 2026) and a census of every country each month of the first year
 (`TE_MODERN_START census`). The forces' own file and event add one line as the campaign opens (the arsenals), one on January 6
 (the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The air forces and the rebellions add one each in
 February, when the main mod has those systems on.
 
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
 `build_map.py`, `build_nations.py`, `build_people.py`, `build_population.py`, `build_ages.py`, `build_money.py`, `build_budgets.py`,
-`build_economy.py` (about four minutes, on eight processes). `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py` and `build_parties.py` can run at any time; the last needs no game files.
+`build_economy.py` (about four minutes, on eight processes). `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py`, `build_research.py` and `build_parties.py` can run at any time; the last needs no game files.
 `VIC3_BASE_GAME` names the game's folder. The tool for war damage is still a copy of the 1946 start's and has no table here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
 
 ## Working on it side by side
