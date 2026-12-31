@@ -8,7 +8,7 @@ game, January to December 2026: see "What the first game showed".
 
 | Organization | Purpose | Shared authority | Members on January 1, 2026 | May join |
 |---|---|---|---|---|
-| NATO | Defense | 50 from each member | 32 [1] | the same |
+| NATO | Defense | 50 from each member | 32 [1] | those, and three that have been told they may one day: Ukraine, Georgia and Bosnia and Herzegovina [1] |
 | CSTO | Defense | 25 | 5: Russia, Belarus, Kazakhstan, Kyrgyzstan, Tajikistan. Armenia froze its part in 2024 and stays out [2] | the same |
 | ASEAN | Consultation | None | 11, with East Timor since October 2025 [3] | the same |
 | African Union | Consultation | None | 48, the Sahrawi Republic among them [4] | those, and the seven that were suspended after coups: Burkina Faso, Guinea, Guinea-Bissau, Madagascar, Mali, Niger and Sudan |
@@ -27,6 +27,17 @@ Jake agreed to these on December 27, 2026, from the
   a great power.
 - **The AI's founding members stay until 2036**, the year of the start's other AI limits. A player may leave at any time. A
   member that attacks another loses its seat, and so does one that loses its own foreign policy.
+- **NATO, the CSTO and ASEAN decide by consensus** (Jake, December 31, 2026): Admission and Big Decisions are both All Agree
+  (`admission` and `big_decisions` in the table). A NATO invitation takes unanimous agreement (Article 10) [5], and the charters of the
+  CSTO [6] and ASEAN [7] ask for consensus. The African Union keeps the main mod's defaults, which are its own rules: a simple majority
+  admits, and other decisions need two thirds where there is no consensus (Articles 29 and 7) [8]. A change that makes an organization
+  weaker still takes a majority, by the main mod's rule. No member wants its seat less for it: All Agree on big decisions adds 5.
+- **NATO's area** is Europe, North America and Turkey, as in Article 6 [5]: `territory` in the table, in the main mod's codes for parts
+  of the world (`te_io_rg`: 1 Europe, 21 the United States and Canada, 41 the Middle East). Turkey's capital and most of its land lie in
+  part 41, and no other member has land there. Hawaii, Puerto Rico, French Guiana and the Falklands are outside. **Nothing reads the area
+  yet.** It waits for the main mod's rule for attacks on home soil, asked for on December 31, and until then NATO answers any attack.
+- **NATO stays for a named list**, not for a region (`te_io_b` 6). A region would leave Turkey out, or with part 41 make NATO as
+  open to Iran and Saudi Arabia as to Ukraine.
 - **NATO's allies answer a call with near-certain odds, 95% at best.** Charter level 3 costs each member 50 authority and alone gives
   70% to two countries at 0 with each other and with the attacker, and 45% to a small power on another continent. So the table's
   `readiness` adds 80 for NATO (50 until December 28, when level 3 came to give 30 points of its own instead of 60): 95% for every pair at the start but Greece and Turkey, 87%. Bad relations with the victim, good ones
@@ -44,6 +55,32 @@ Jake agreed to these on December 27, 2026, from the
 
 Later, if these hold: BRICS, the Gulf Cooperation Council, the Arab League and the Alliance of Sahel States. The main mod has names
 for all four.
+
+## Where the other rules differ from the real ones
+
+Proposed to Jake on December 31, 2026, and not built:
+
+- **Attacking a member** costs the seat in all four. In ASEAN and the African Union infamy fits better: Thailand and Cambodia fought in 2025
+  and Kyrgyzstan and Tajikistan in 2022, and none lost its seat. Both choices add the same strength. For NATO and the CSTO the seat should stay,
+  or an attacker could sit in the same defense as its victim.
+- **Staying out** of a CSTO call costs 25 relations and 10% of prestige. Armenia asked for help in 2022 and got a monitoring mission,
+  so the default of 5 relations is nearer. It would make members less likely to answer Russia as well.
+- **Leaving** costs 10 relations with each member. NATO asks a year's notice (Article 13) and the CSTO six months (Article 19), without a penalty.
+  Free would cost each organization 25% of its strength, so it is best left.
+
+## Could Ukraine join NATO?
+
+By the relations the start gives (2026-12-31, worked out from the script and not played):
+
+- **It has to want in.** The AI asks, and a member may propose it, only from 30 points. Hungary, at -40 with Ukraine, takes 70 off,
+  since a country thinks twice about defending one it dislikes. Its relations with Hungary and Slovakia, the two below 0, have to recover first.
+- **Then every member has to agree.** A member is 98% sure from relations of 23, 70% at 0 and 22% at -40. Thirteen of the 32 are below 23
+  with Ukraine: the United States at 20, ten at 0, Slovakia at -20 and Hungary at -40. All 32 voting for it by themselves is about 0.2% at the start.
+- **A player can bring them round.** Ask for a Vote has a member vote for it at once, for an obligation each. A player of Ukraine
+  signs Support for Entry with the doubtful, or improves relations.
+- **At best about half the votes pass**, because no AI vote is surer than 98% and all 32 have to come in: 0.98 to the 31st is 53%.
+  A lost vote can be tried again after three months.
+- **Its war doesn't come along.** Under Any Attack a member that joins during a war isn't defended in it.
 
 ## What the first game showed
 
@@ -85,9 +122,16 @@ Russia has backed down. All but one or two should answer, the United States amon
 Worth a look on the screen: the window from the Nation tab lists all four by name, playing a member that isn't the founder (Poland)
 brings no invitation on the first day, and memory at the same date is no higher than in the run before.
 
+Since December 31, also: no outsider joins NATO, the CSTO or ASEAN in most games (`TE_ORGANIZATIONS joined`), and playing the United
+States, Ukraine's row on NATO's page says why it doesn't want in, and how each member leans.
+
 ## Sources
 
 1. https://en.wikipedia.org/wiki/Member_states_of_NATO
 2. https://en.wikipedia.org/wiki/Collective_Security_Treaty_Organization
 3. https://en.wikipedia.org/wiki/ASEAN
 4. https://en.wikipedia.org/wiki/Member_states_of_the_African_Union. Guinea's suspension ended in January 2026; the page gives no day
+5. https://www.nato.int/cps/en/natohq/official_texts_17120.htm
+6. https://zakonpravo.kz/en/on-the-ratification-of-the-charter-of-the-collective-security-treaty-organization (the Charter, Articles 12, 19 and 20)
+7. https://jus.uio.no/english/services/library/treaties/14/14-03/asean_charter.html
+8. https://www.jus.uio.no/english/services/library/treaties/01/1-01/african_union_constitutive_act.xml
