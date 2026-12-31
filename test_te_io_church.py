@@ -140,7 +140,10 @@ class FiguresTest(unittest.TestCase):
         self.assertIn("multiply = 5", block(CH_VALUES, "te_io_ch_show_legit"))
         self.assertIn("multiply = 3", block(CH_VALUES, "te_io_ch_show_devout"))
         self.assertEqual(self.figure("pact", "country_authority_cost_add"), 50)
-        self.assertIn("#negative_value 50#! [concept_authority]", LOC["te_io_ch_btn_sign_tt"])
+        for name, first, council in (("cost", 50, 10), ("gain", 10, 5)):
+            self.assertEqual(re.findall(r"value = (\d+)", block(CH_VALUES, f"te_io_ch_pact_{name}")), [str(first), str(council)])
+            self.assertIn(f"ScriptValue('te_io_ch_pact_{name}')", LOC["te_io_ch_btn_sign_tt"])
+        self.assertIn("divide = 50", block(CH_VALUES, "te_io_ch_pact_share"))
         self.assertEqual(self.figure("gift", "country_expenses_add"), 1)
         self.assertEqual(self.figure("xfth", "country_prestige_mult"), -0.05)
         self.assertEqual(self.figure("xfth", "country_war_support_battles_decrease_mult"), 0.2)

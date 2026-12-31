@@ -141,6 +141,7 @@ gw_entry_unlocked = {
 		text = gw_entry_unlock_tt
 		OR = {
 			temperature_anomaly_display >= 0.1
+			gw_nuclear_dust > 0
 			rt_restrictive_transition_law = yes
 		}
 	}
