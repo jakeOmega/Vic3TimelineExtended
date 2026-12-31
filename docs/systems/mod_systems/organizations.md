@@ -380,7 +380,8 @@ What holds an organization together and brings its members to each other's defen
   - on answering a call, for the years the two have sat there *together* (`te_io_sat_together`), so a newcomer is defended less readily than an old member;
   - half a point against a motion to expel it (`te_io_op_need`).
 
-  They also wear down the 40 points that another organization for the same purpose counts against the seat (`te_io_unsettled`), to nothing after 30 years.
+  Years and danger also count toward a rule that asks more of the members (11 to 13), since that vote weighs the whole of what a member needs (`te_io_st_need`): old or frightened organizations bind
+  themselves tighter. They also wear down the 40 points that another organization for the same purpose counts against the seat (`te_io_unsettled`), to nothing after 30 years.
 - **A danger shared.** In a common defense, `te_shared_threat_measure` ([`power_blocs.md`](power_blocs.md) § "The shared threat") runs each month and leaves how much the
   members fear one outsider (`te_io_th`, 0 to 100, and `te_io_tn`). It rises at once and fades over five years. It gives up to 20 points to wanting to stay, except for a member on cordial
   terms with that country, and up to 20 on answering a call against that country alone. The page shows it.
@@ -421,6 +422,8 @@ What holds an organization together and brings its members to each other's defen
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
   stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first. One whose
   authority has run out proposes to share no more, and counts 60 against it.
+- **Refused once, not asked again soon.** After the members vote down a rule that asks more of them (11 to 13), no AI member proposes one there for five years (`te_io_ask_years`). In the overnight
+  game of 2026-12-31 Shared Authority was moved five times in 16 months and never carried. `TE_ORGANIZATIONS rule_refused` logs the votes.
 - One with a single member left ends.
 - **Camps** split over defense, and are meant to meet elsewhere: another bloc's leader counts against a common defense, not
   against trade or consultation. In the 1946 game of 2026-12-25 the Soviet Union and France each led a defense of their

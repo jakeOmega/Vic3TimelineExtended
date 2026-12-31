@@ -98,6 +98,7 @@ class FakeBackend:
         }
         self.creation: dict[int, str] = {GAME_PID: GAME_CREATED}       # live processes: pid -> creation time
         self.cpu: dict[int, float] = {GAME_PID: 12.5}  # the CPU seconds each has used
+        self.threads: dict[int, float] | None = {71: 9.5, 72: 3.0}     # the game's threads; None: unreadable
         self.replaced_after: int | None = None  # another program has the game's id after this many keys
         self.next_pid = 1000
         self.launched: list[tuple[str, list, str]] = []
@@ -149,6 +150,11 @@ class FakeBackend:
         if self.creation.get(pid) != created:
             return None
         return self.cpu.get(pid, 0.0)
+
+    def thread_seconds(self, pid: int) -> dict[int, float]:
+        if self.threads is None:
+            raise OSError("CreateToolhelp32Snapshot failed (error 5)")
+        return dict(self.threads)
 
     def forget_child(self, pid: int) -> None:
         self.forgotten.append(pid)
@@ -389,6 +395,10 @@ class FakeHelper:
         self.cpu_rate_at = None
         self.cpu_error: str | None = None
         self.cpu_calls = 0
+        # Its threads' shares, in cores, at fake time t: `thread_rates_at(t)`, a dict by thread id; None (the
+        # default): the helper reads no threads.
+        self.thread_rates_at = None
+        self._thread_s: dict[int, float] = {}
         self._cpu_s = 100.0
         self._cpu_at = 0.0
         self.tcp_sent: list[bytes] = []
@@ -435,8 +445,11 @@ class FakeHelper:
             t = self._cpu_at + span * n / steps
             rate = self.cpu_rate_at(t) if self.cpu_rate_at is not None else self.cpu_rate
             self._cpu_s += rate * span / steps
+            for tid, share in (self.thread_rates_at(t) if self.thread_rates_at is not None else {}).items():
+                self._thread_s[tid] = self._thread_s.get(tid, 0.0) + share * span / steps
         self._cpu_at = max(self._cpu_at, self.now)
-        return CpuReading(self._cpu_s, int(round(self.now * 1000)))
+        return CpuReading(self._cpu_s, int(round(self.now * 1000)),
+                          dict(self._thread_s) if self.thread_rates_at is not None else None)
 
     def focus(self, pid: int) -> bool:
         self.focus_calls += 1

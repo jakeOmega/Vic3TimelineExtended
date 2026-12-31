@@ -28,6 +28,17 @@ on_monthly_pulse = {
 	}
 }
 
+on_yearly_pulse = {
+	on_actions = {
+		te_late_start_ways_to_the_sea
+	}
+}
+
+te_late_start_ways_to_the_sea = {
+	trigger = { game_date < 2000.1.1 }
+	effect = { te_late_start_log_ways_out = yes }
+}
+
 on_civil_war_won = {
 	on_actions = {
 		te_late_start_war_memories_won
@@ -175,6 +186,19 @@ te_late_start_party_rule_ends = {
 				set_variable = te_late_start_freed_speech
 				debug_log = "TE_LATE_START free speech in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
+		}
+		# The two laws that the AI of a Communist country doesn't take
+		every_country = {
+			limit = {
+				te_ecw_is_communist = yes
+				NOT = { has_variable = te_late_start_odd_law }
+				OR = {
+					has_law_or_variant = law_type:law_state_eugenics_program
+					has_law_or_variant = law_type:law_feudal_contracts
+				}
+			}
+			set_variable = te_late_start_odd_law
+			debug_log = "TE_LATE_START State Eugenics or Traditional Vassalage in Communist [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }

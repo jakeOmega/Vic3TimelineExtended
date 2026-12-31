@@ -604,17 +604,13 @@ te_aw_buy = {
 	}
 }
 
-# An AI country's Air Bases, ordered here as government construction: the engine's builder
-# passes over most government buildings whatever their ai_value (scripting_best_practices.md,
-# "AI and Cost-Only Buildings"), which left the AI with no wings and no air defense (owner,
-# 2026-12-29). One level a month, two at war with an enemy in reach. Scope: an AI country.
+# An AI country's Air Bases, ordered here: the engine's builder passes over most government
+# buildings whatever their ai_value (scripting_best_practices.md, "AI and Cost-Only
+# Buildings"), which left the AI with no wings and no air defense (owner, 2026-12-29).
+# Scope: an AI country.
 te_aw_ai_order_bases = {
 	te_aw_ai_close_bases = yes
 	te_aw_ai_order_base = yes
-	if = {
-		limit = { te_aw_ai_needs_wings = yes }
-		te_aw_ai_order_base = yes
-	}
 	# TE_SELF_CHECK aw_ai_bases, once a game: three years after the first order, half the AI
 	# countries that ordered a base have one (docs/testing/air-war-playtest.md).
 	if = {
@@ -693,10 +689,17 @@ te_aw_ai_close_bases = {
 	}
 }
 te_aw_ai_order_base = {
+	# One level, there at once and its construction paid from the treasury (te_aw_ai_level_build),
+	# as garrisons are: in the government's queue half the countries that ordered one never got
+	# it, last in a long line or dropped from it before work began (test game, 2026-12-31). Every
+	# second month, about what a funded queue takes to build one, or each month at war with an
+	# enemy in reach. Scope: an AI country.
 	if = {
 		limit = {
-			te_aw_may_build_base = yes
-			te_aw_ai_waiting < te_aw_ai_waiting_max
+			NOT = { has_variable = te_aw_ai_built_lately }
+			te_aw_ai_can_afford_base = yes
+			te_aw_ai_bases_short >= 1
+			te_aw_ai_cost_next <= te_aw_ai_budget
 			any_scope_state = { te_aw_base_site = yes }
 		}
 		ordered_scope_state = {
@@ -704,7 +707,26 @@ te_aw_ai_order_base = {
 			order_by = te_aw_base_site_rank
 			position = 0
 			check_range_bounds = no
-			start_building_construction = building_air_base
+			# The owner's levels are set, not added.
+			set_variable = { name = te_aw_new_lv value = 1 }
+			if = {
+				limit = { exists = b:building_air_base }
+				change_variable = { name = te_aw_new_lv add = b:building_air_base.level }
+			}
+			extended_timeline_build_specified_building_level = {
+				SPEC_TYPE = building_air_base
+				SPEC_LEVEL = var:te_aw_new_lv
+				SPEC_OWNER = owner
+			}
+			remove_variable = te_aw_new_lv
+		}
+		add_treasury = {
+			value = te_aw_ai_level_build
+			multiply = -1
+		}
+		if = {
+			limit = { te_aw_ai_needs_wings = no }
+			set_variable = { name = te_aw_ai_built_lately value = 1 days = 45 }
 		}
 		set_variable = te_aw_ordered
 		if = {

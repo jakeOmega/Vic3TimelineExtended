@@ -151,6 +151,22 @@ class AmericanZoneTest(unittest.TestCase):
         self.assertLess(joins.index("annex = c:GUK"), joins.index("te_ls_leave_treaties = { WITH = c:GBR ARTICLE = transit_rights }"))
         self.assertLess(joins.index("ARTICLE = transit_rights"), joins.index("TAG = GFR"))
 
+    def test_the_ways_to_the_sea_outlast_the_century(self):
+        """An AI may leave a treaty once its binding years are over, and a landlocked country then can't trade."""
+        text = self.read("common/history/treaties/te_late_start_treaties.txt")
+        ends = {}
+        for treaty in text.split("create_treaty = {")[1:]:
+            if "article = transit_rights" in treaty or "te_late_start_treaty_swiss_fleet" in treaty:
+                since, years = (re.search(rf"{key} = (?:\{{ years = )?(\d+)", treaty)[1] for key in ("entered_into_force_on", "binding_period"))
+                ends[re.search(r"name = te_late_start_treaty_(\w+)", treaty)[1]] = int(since) + int(years)
+        self.assertEqual(11, len(ends))
+        self.assertEqual({}, {name: end for name, end in ends.items() if end <= 2000})
+        # tools/build_ties.py counts the same eleven for the yearly log line
+        counted = self.read("common/scripted_effects/te_late_start_ties.txt").split("te_late_start_count_ways_out = {")[1]
+        self.assertEqual(len(ends), counted.count("te_late_start_count_tie = {"))
+        # The American zone's treaty ends when it takes in Britain's zone, and with it Hamburg
+        self.assertRegex(counted, r"limit = \{ exists = c:GUK \}\s+te_late_start_count_tie = \{ FIRST = GBR SECOND = GUS ")
+
     def test_only_the_overlords_reason_to_take_a_market_back_differs_from_vanilla(self):
         """After a vanilla patch (python3 vanilla_parsed.py build) this fails if Grant Own Market changed: copy it again."""
         parser = ParadoxFileParser()
@@ -1694,7 +1710,8 @@ class PartyRuleTest(unittest.TestCase):
     COOPERATIVES = "law_cooperative_ownership"
     VETOED = {COOPERATIVES: "te_late_start_keeps_the_plan", "law_protected_speech": "te_late_start_party_is_firm",
               **dict.fromkeys(("law_right_of_assembly", "law_labour_suffrage", "law_universal_suffrage", "law_census_voting",
-                               "law_wealth_voting", "law_landed_voting"), "te_late_start_party_is_firm")}
+                               "law_wealth_voting", "law_landed_voting"), "te_late_start_party_is_firm"),
+              **dict.fromkeys(("law_state_eugenics_program", "law_feudal_contracts"), "te_ecw_is_communist")}
 
     @staticmethod
     def leaders() -> list[dict[str, str]]:
@@ -1727,8 +1744,10 @@ class PartyRuleTest(unittest.TestCase):
         for law, trigger in self.VETOED.items():
             with self.subTest(law):
                 self.assertIn(f"INJECT:{law} = {{\n\tai_will_do = {{\n\t\tNOT = {{ {trigger} = yes }}\n", ours)
-                self.assertNotIn("ai_will_do", laws[law][1])
+                self.assertNotIn("ai_will_do", laws[law][1] if law in laws else [])
+                self.assertTrue(law in laws or any(re.search(rf"^{law} = \{{", text, re.M) for text in texts.values()))
                 for name, text in texts.items():
+                    self.assertNotIn(f"\nREPLACE:{law} = {{", text, name)      # a REPLACE anywhere would drop the INJECT
                     for held in re.findall(rf"^(?:\w+:)?{law} = \{{.*?^\}}", text, re.S | re.M):
                         self.assertNotIn("ai_will_do", held, name)
 
