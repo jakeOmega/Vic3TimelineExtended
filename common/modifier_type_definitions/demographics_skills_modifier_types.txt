@@ -3,7 +3,7 @@
 # The census's skills (te_demog_skills_effects.txt; demographics.md § "Skills"). Read only by the census, with modifier: in
 # state scope, once a year.
 #
-# Training: each adds to (1 + state_pop_qualifications_mult), the multiplier of its skill's target (te_demog_sk_store_area).
+# Training: each adds to (1 + te_demog_sk_training), the multiplier of its skill's target (te_demog_sk_store_area).
 # On the schools (Science), the Ministries of War (Command), Commerce and Science; any law, technology, building or event
 # may carry one.
 state_skill_letters_training_mult = {
@@ -39,6 +39,14 @@ state_skill_commerce_training_mult = {
 state_skill_command_training_mult = {
 	color = good
 	percent = yes
+	decimals = 0
+	script_only = yes
+}
+# People taught: what a University level teaches (te_demog_k_sk_taught), workforce_scaled beside each
+# state_pop_qualifications_mult a building gives by the level, and always that figure x 1,500,000. The census counts it over the
+# state's people in place of the percentage (te_demog_sk_training). test_demog_skills.py holds every carrier to it.
+state_people_taught_add = {
+	color = good
 	decimals = 0
 	script_only = yes
 }
