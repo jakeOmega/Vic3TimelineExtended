@@ -176,8 +176,8 @@
   "ru": "Общинное воспитание детей"
  },
  "law_communal_child_rearing_desc": {
-  "en": "The family is a relic of bourgeois individualism. To ensure absolute equality of opportunity and loyalty to the state above all, children will be raised collectively by the state in public crèches and dormitories. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
-  "ru": "Семья есть пережиток буржуазного индивидуализма. Чтобы обеспечить абсолютное равенство возможностей и верность прежде всего государству, детей будет коллективно воспитывать государство в общественных яслях и общежитиях. Без «$building_state_youth_centers$», воспитывающих детей сообща, у работающих родителей меньше детей."
+  "en": "Children are raised in common, in public crèches and dormitories, instead of by their parents. All are housed, fed and taught alike, whatever their parents earn, and mothers are free to work. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
+  "ru": "Детей растят сообща, в общественных яслях и общежитиях, а не в родительском доме. Всем дают одинаковые кров, питание и обучение, сколько бы ни зарабатывали родители, а матери могут работать. Без «$building_state_youth_centers$», воспитывающих детей сообща, у работающих родителей меньше детей."
  },
  "law_comprehensive_rights": {
   "en": "Anti-Discrimination Laws",

@@ -1,0 +1,41 @@
+﻿# Modern wars (docs/systems/mod_systems/war.md, "Modern Wars").
+on_monthly_pulse_country = {
+	on_actions = {
+		te_mob_monthly
+		te_mw_monthly
+		te_mw_monthly_sides
+	}
+}
+te_mob_monthly = {
+	trigger = {
+		OR = {
+			has_variable = te_mob_since
+			AND = {
+				is_at_war = yes
+				te_mob_knows = yes
+			}
+		}
+	}
+	effect = {
+		te_mob_month = yes
+	}
+}
+te_mw_monthly = {
+	trigger = {
+		NOT = { has_global_variable = te_mw_checked }
+		is_at_war = yes
+	}
+	effect = {
+		te_mw_check_home = yes
+	}
+}
+# The odds are read by the day's war support, so a month late at most; they run out by themselves after the war.
+te_mw_monthly_sides = {
+	trigger = {
+		is_at_war = yes
+		has_technology_researched = war_propaganda
+	}
+	effect = {
+		te_mw_weigh_sides = yes
+	}
+}

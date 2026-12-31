@@ -10,7 +10,7 @@
 # (has_modifier cannot see a declared modifier):
 #   nd_doctrine_mod_*        1 while var:nd_doctrine is its number
 #   nd_readiness_mod_*       1 while var:nd_readiness is its number
-#   nd_upkeep_cost           var:nd_upkeep_weekly_cached (nd_apply_posture_modifiers)
+#   nd_upkeep_cost           nd_upkeep_charged_weekly (the cached bill less the goods bought)
 #   nd_icbm_force            the missile fields' cover while nd_fields_icbms holds (nd_icbm_force_value)
 # One family is *managed*: exactly one member is on at a time and a tracking
 # variable records which, because add_modifier / remove_modifier are invisible
@@ -219,9 +219,9 @@ nd_safeguards_slow_launch = {
 }
 
 # ---- Upkeep ---------------------------------------------------------------
-# Declared on je_nuclear_program with value var:nd_upkeep_weekly_cached; the
-# monthly pulse and every panel change rewrite the cached figure, and the
-# entry re-reads it on its update.
+# Declared on je_nuclear_program with value nd_upkeep_charged_weekly: the bill,
+# whose cached figure the monthly pulse and every panel change rewrite, less the
+# goods the Seat of Government buys. The entry re-reads it on its update.
 nd_upkeep_cost = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1

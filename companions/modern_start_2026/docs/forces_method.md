@@ -30,7 +30,8 @@
 - **Conscripts:** a battalion of these armies stands for 5,000 men, but the game drafts a thousand at a time. In the fifth test
   game Russia had 1,602 battalions of conscripts by September 2026 beside 253 of regulars, and Ukraine 459 beside 179. The armies
   above already count the men drafted for the war, so the four countries draft a fifth for five years
-  (`te_modern_start_men_already_called`). The first version cut too little, because the modifier adds to the technologies' bonus.
+  (`te_modern_start_men_already_called`). For Russia and Ukraine the main mod's guided weapons, networks and drones do most of that,
+  so they carry an eighth of the cut, and `te_mob_spent` keeps them from calling a General Mobilization on top. The first version cut too little, because the modifier adds to the technologies' bonus.
   Other countries at war later still draft on the game's scale.
 
 ### What ended them early, and what holds them now
@@ -45,9 +46,15 @@ August. None of what follows has been played.
 - **Goals that enforce themselves.** Vanilla hands over what a goal asks for after 20 weeks of holding half of it. In the sixth game the RSF
   was at 90 of 100 when Sudan's government signed a peace that ended it, and Russia at 20 on September 1. It now takes about two years, for
   every goal that names no pace of its own.
-- **Fronts.** The four have half again as much defense for two years (`te_modern_start_static_front`).
+- **Fronts.** The four have half again as much defense: Russia and Ukraine from the main mod's Unmanned Aerial Vehicles, for good, and
+  Sudan's two governments, which don't know that technology, for two years (`te_modern_start_static_front`).
 - **Resolve.** Until 2028 an AI at war in these two gets 20 war support back each month it stands below 75. Ukraine had 42 on
   September 1 of the sixth game. The next save has no peace treaty for that war, only the land lost, so it most likely capitulated.
+- **The main mod's Modern Wars, not played with this start yet.** Ukraine and the RSF, attacked at home, gain 1.5 war support a week by themselves. That
+  fades, and turns into a loss once land is occupied, when the enemy is over three times as strong, up to ten times. By the units in the saves of test game 33,
+  Russia was 1.6 times as strong as Ukraine in February, 3.1 in July and 3.4 in September, because it kept building divisions, and Sudan's government 1.4, 2.2 and 2.7 times
+  as strong as the RSF. So the rule begins to tell in Ukraine in the summer, by about 5 percent in September. If Russia goes on growing, Ukraine leans on Resolve above,
+  which ends in 2028. `TE_MODERN_START front` prints it for all four every month, and "helped" when Resolve steps in.
 - **The check** in September (`modern_start_fronts`) now reads strength as well as battalions: an army under half of what it had on
   the first monthly pulse is reported.
 
@@ -129,10 +136,14 @@ The check `modern_start_supply_ships` in April and September says whether the po
   them or the nearest one its country owns. North Korea's single level is the least there is, and stands for an unknown number.
 - **Judgments:** doctrine, readiness, hardening and reliability. China and India have no first use, as they declare. The five
   recognized nuclear powers are at routine readiness, the other four recessed.
+- **Plutonium and hydrogen bombs:** each of the nine starts with one level of Plutonium Works, placed where its real works stand or stood,
+  and that is enough to keep its arsenal. The United States (1952), Russia (1955), Britain (1957), China (1967) and France (1968) have
+  the hydrogen bomb; India is a quarter of the way to one, on its disputed test of 1998, and
+  North Korea three quarters. The dates are the first two-stage tests. Each opens with less plutonium in store than a warhead takes.
 - **Former nuclear countries:** South Africa, Kazakhstan, Ukraine and Belarus count toward the nuclear taboo.
 
-The main mod's AI wants a few dozen warheads and would dismantle the rest. Five of its script values are therefore replaced: an AI
-country never cuts below its start arsenal, builds at most half as many again before 2036 (and no more than the main mod's cap), the nine do not disarm before 2046, and other AI countries build nothing before 2036.
+The main mod's AI wants a few dozen warheads and would dismantle the rest. Six of its script values are therefore replaced: an AI
+country never cuts below its start arsenal, builds only what it wants, up to a twentieth of its start arsenal more a year and half as many again before 2036, the nine do not disarm before 2046, and other AI countries run no program before 2036.
 Players are not held back.
 
 **How rarely the AI strikes first** is the main mod's rule since December 31, 2026, the same for every country: about 1% a year that

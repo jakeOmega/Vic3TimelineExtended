@@ -129,6 +129,7 @@ nd_taboo_ai_arsenal_cut = 0.5
 nd_taboo_ai_programme_restraint_line = 70
 nd_taboo_ai_programme_restraint_factor = 0.25
 nd_taboo_ai_reduce_margin = 1.5
+nd_taboo_ai_reduce_keep = 0.8
 nd_taboo_ai_dismantle_burden = 0.3
 nd_taboo_ai_dismantle_line = 70
 nd_taboo_ai_accept_burden_weight = 60
@@ -1132,6 +1133,16 @@ nd_taboo_ai_nfu_weight = {
 nd_taboo_ai_reduce_line_value = {
 	value = nuclear_ai_desired_stockpile
 	multiply = nd_taboo_ai_reduce_margin
+}
+
+# What one review trims it to: what it wants, but at least four fifths of what it
+# holds. An arms race that ends, or a rival that changes, moves the wish from
+# hundreds to a few dozen at once, and the arsenal follows over years.
+nd_taboo_ai_reduce_target_value = {
+	value = nd_stockpile
+	multiply = nd_taboo_ai_reduce_keep
+	floor = yes
+	min = nuclear_ai_desired_stockpile
 }
 
 # The disarmament article's acceptance terms for the country asked to give

@@ -90,6 +90,14 @@ class ModernStartTest(unittest.TestCase):
                 named = set(re.findall(r"\bc:(\w+)|region_state:(\w+)", path.read_text(encoding="utf-8-sig")))
                 self.assertEqual(set(), {a or b for a, b in named} - self.on_map, path.name)
 
+    def test_every_script_called_is_there(self):
+        """The game logs a call to a trigger that nothing defines once, and then takes it as true: a self-check can't fail (test game 34)."""
+        texts = [re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig")) for folder in ("common", "events") for path in (MOD / folder).rglob("*.txt")]
+        main = [path.read_text(encoding="utf-8-sig") for path in (REPO / "common").rglob("*.txt")]
+        defined = {name for text in texts + main for name in re.findall(r"^(?:\w+:)?(te_\w+) = ", text, flags=re.M)}
+        called = {name for text in texts for name in re.findall(r"(?<![:\w])(te_\w+) = (?:yes|no|\{)", text)}
+        self.assertEqual(set(), called - defined)
+
     def test_each_side_of_a_war_holds_the_land_named(self):
         text = (MOD / "common/history/diplomatic_plays/te_modern_start_wars.txt").read_text(encoding="utf-8-sig")
         for state, tag in re.findall(r"s:STATE_(\w+)\.region_state:(\w+)", text):

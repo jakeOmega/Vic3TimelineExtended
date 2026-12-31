@@ -9,6 +9,19 @@ nd_taboo_ai_reduce_line_value = {
 	if = {
 		limit = { has_variable = te_modern_start_arsenal }
 		min = var:te_modern_start_arsenal
+		min = nuclear_ai_stockpile_cap
+	}
+}
+
+# What one review trims it to: the main mod's figure, and for the nine no less than they started with
+nd_taboo_ai_reduce_target_value = {
+	value = nd_stockpile
+	multiply = nd_taboo_ai_reduce_keep
+	floor = yes
+	min = nuclear_ai_desired_stockpile
+	if = {
+		limit = { has_variable = te_modern_start_arsenal }
+		min = var:te_modern_start_arsenal
 	}
 }
 
@@ -34,11 +47,11 @@ nd_taboo_ai_dismantle_line = {
 	}
 }
 
-# The most warheads the AI builds. Before 2036, none where there were none at the start, and at most half as many again as at the
-# start for the nine, whose small arsenals the main mod's cap, up to 50, would let grow severalfold. Players may at any time
+# The most warheads the AI builds. Before 2036, none where there were none at the start, not even a program toward the first, and
+# for the nine what they want, up to a twentieth of the start arsenal more each year, half as many again in all. Players may at
+# any time
 nuclear_ai_stockpile_cap = {
 	value = nuclear_ai_desired_stockpile
-	multiply = 2
 	if = {
 		limit = {
 			NOT = { has_variable = te_modern_start_arsenal }
@@ -52,8 +65,12 @@ nuclear_ai_stockpile_cap = {
 			game_date < 2036.1.1
 		}
 		max = {
-			value = var:te_modern_start_arsenal
-			multiply = 1.5
+			value = year
+			subtract = 2026
+			multiply = 0.05
+			add = 1
+			max = 1.5
+			multiply = var:te_modern_start_arsenal
 			floor = yes
 		}
 	}
@@ -115,6 +132,20 @@ te_modern_start_strength_now = {
 		value = army_power_projection
 		divide = var:te_modern_start_strength
 		multiply = 100
+	}
+}
+
+# Country scope: what te_modern_start_front_resolve prints. The odds are the main mod's, 0 until its first monthly pulse
+te_modern_start_front_battalions = { value = army_size_including_raised_conscripts }
+te_modern_start_front_occupied = {
+	value = enemy_occupation
+	multiply = 100
+}
+te_modern_start_front_odds = {
+	value = 0
+	if = {
+		limit = { has_variable = te_mw_odds_against }
+		add = var:te_mw_odds_against
 	}
 }
 

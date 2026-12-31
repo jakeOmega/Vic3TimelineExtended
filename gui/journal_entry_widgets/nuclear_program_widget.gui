@@ -5,9 +5,10 @@
 ### holds the named roots the entry attaches; see its header for the whole
 ### panel.
 ###
-### te_nuclear_sec_programme   Funding (a stepper), the production rate and
+### te_nuclear_sec_programme   Funding (a stepper), the rate of progress and
 ###                            the time to finish, both of what the focus
-###                            builds, the first device and, from it on, the
+###                            builds, the Plutonium Works and their store,
+###                            the first device and, from it on, the
 ###                            Focus rows (open, only while the country has a
 ###                            programme). Mounted in container_3, just
 ###                            above the entry's native bar.
@@ -37,9 +38,10 @@
 ###     op 0   step funding down      op 1   step funding up
 ### and the programme's focus, through nuclear_program_focus_sgui (2026-11-20
 ### delivery spec §4.1), from the Focus rows:
-###     op 1   focus Warheads
+###     op 1   no project
 ###     op 2   focus ICBMs
 ###     op 3   focus Missile Submarines
+###     op 4   focus the hydrogen bomb
 ### The op tables are repeated in common/scripted_guis/nuclear_program_sguis.txt
 ### and in docs/systems/journal_entry_systems.md; keep all three in step.
 ###
@@ -455,6 +457,32 @@ types nuclear_program_widget_types
 					}
 				}
 
+				### The second half of a bomb: what the Plutonium Works make and
+				### what is in store (nuclear_plutonium_values.txt).
+				nuclear_program_row = {
+					blockoverride "row_label" {
+						text = "je_nuclear_program_widget_works_label"
+					}
+					blockoverride "row_value" {
+						text = "je_nuclear_program_widget_works_value"
+					}
+					blockoverride "row_tooltip" {
+						tooltip = "je_nuclear_program_widget_works_tt"
+					}
+				}
+
+				nuclear_program_row = {
+					blockoverride "row_label" {
+						text = "je_nuclear_program_widget_plutonium_label"
+					}
+					blockoverride "row_value" {
+						text = "je_nuclear_program_widget_plutonium_value"
+					}
+					blockoverride "row_tooltip" {
+						tooltip = "je_nuclear_program_widget_plutonium_tt"
+					}
+				}
+
 				nuclear_program_row = {
 					blockoverride "row_label" {
 						text = "je_nuclear_program_widget_first_device_label"
@@ -484,19 +512,19 @@ types nuclear_program_widget_types
 					nd_choice_row = {
 						datacontext = "[GetScriptedGui('nuclear_program_focus_sgui')]"
 						blockoverride "row_current" {
-							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('nd_display_prog_focus'), '(CFixedPoint)1' )]"
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('nd_display_prog_focus'), '(CFixedPoint)4' )]"
 						}
 						blockoverride "choice_name" {
-							text = "nd_w_focus_row_1"
-							tooltip = "nd_w_focus_1_tt"
+							text = "nd_w_focus_row_4"
+							tooltip = "nd_w_focus_4_tt"
 						}
 						blockoverride "button_text" {
 							text = "nd_w_btn_choose"
 						}
 						blockoverride "button_binding" {
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
 						}
 					}
 					nd_choice_row = {
@@ -533,6 +561,24 @@ types nuclear_program_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+						}
+					}
+					nd_choice_row = {
+						datacontext = "[GetScriptedGui('nuclear_program_focus_sgui')]"
+						blockoverride "row_current" {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('nd_display_prog_focus'), '(CFixedPoint)1' )]"
+						}
+						blockoverride "choice_name" {
+							text = "nd_w_focus_row_1"
+							tooltip = "nd_w_focus_1_tt"
+						}
+						blockoverride "button_text" {
+							text = "nd_w_btn_choose"
+						}
+						blockoverride "button_binding" {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
 						}
 					}
 				}

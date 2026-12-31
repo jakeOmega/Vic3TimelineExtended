@@ -504,6 +504,27 @@ class TestAICoercionIsRare(unittest.TestCase):
         self.assertIn("OR = { nd_ai_threat_is_defensive = { TARGET = $TARGET$ } nd_ai_coercion_favored = { TARGET = $TARGET$ } }",
                       squash(block(self.triggers, "nd_ai_would_warn")))
 
+    def test_a_nearly_built_bomb_draws_no_threat_the_rule_forbids(self):
+        # A weight of 0 didn't hold: with no answer above 0 the Soviet AI still opened a crisis over Britain's bomb.
+        from test_nuclear_deterrence import option_body
+        events = strip_comments(read(ROOT / "events/nuclear_weapon_events.txt"))
+        for option, test in (("opt_a", "nd_ai_would_issue_ultimatum = { TARGET = scope:proliferating_country }"),
+                             ("opt_a_sabre", "nd_ai_upholds_nonproliferation = yes")):
+            body = option_body(events, "nuclear_weapon_events.18." + option)
+            self.assertIn("OR = { is_ai = no " + test + " }", squash(block(body, "trigger")), option)
+
+    def test_a_nearly_built_bomb_leaves_the_ai_an_answer(self):
+        # The answer open to everyone never weighs less than 1, so no option at 0 is ever picked.
+        from test_nuclear_deterrence import option_body
+        events = strip_comments(read(ROOT / "events/nuclear_weapon_events.txt"))
+        lobby = option_body(events, "nuclear_weapon_events.18.opt_d")
+        self.assertNotRegex(lobby, r"(?m)^\t\ttrigger = \{")
+        chance = squash(block(lobby, "ai_chance"))
+        self.assertNotIn("factor", chance)
+        base = int(re.search(r"base = (\d+)", chance)[1])
+        cuts = [int(n) for n in re.findall(r"add = (-\d+)", chance)]
+        self.assertGreaterEqual(base + sum(cuts), 1)
+
     def test_only_defence_is_exempt(self):
         body = squash(block(self.triggers, "nd_ai_threat_is_defensive"))
         self.assertEqual(re.findall(r"(nd_\w+) = \{ (?:TARGET|ENEMY)", body),

@@ -24,6 +24,7 @@ te_modern_start_organizations_opening = {
 	debug_log = "TE_MODERN_START opening organizations"
 	te_io_store_make = yes
 	te_modern_start_found_organizations = yes
+	te_modern_start_church_opening = yes
 }
 
 # No scope: the organization named $CODE$ exists, and at least $SEATS$ of those it began with sit in it

@@ -54,16 +54,27 @@ class ModernStartForcesTest(unittest.TestCase):
     def test_replaced_script_values_exist_in_the_main_mod_and_sort_after_it(self):
         main = {path.name: read(path) for path in (REPO / "common" / "script_values").glob("*.txt")}
         replaced = [name for name in re.findall(r"^(\w+) = \{", self.values, flags=re.M) if not name.startswith("te_modern_start_")]
-        self.assertEqual(5, len(replaced))
+        self.assertEqual(6, len(replaced))
         for name in replaced:
             files = [file for file, text in main.items() if re.search(rf"^{name} = ", text, flags=re.M)]
             self.assertEqual(1, len(files), name)
             self.assertLess(files[0], "zz_te_modern_start_forces_values.txt")
 
-    def test_ai_adds_at_most_half_to_a_start_arsenal_before_2036(self):
+    def test_ai_adds_a_twentieth_a_year_and_at_most_half_before_2036(self):
         cap = re.search(r"^nuclear_ai_stockpile_cap = \{\n(.*?)^\}", self.values, flags=re.M | re.S)[1]
         self.assertRegex(cap, r"\thas_variable = te_modern_start_arsenal\s+game_date < 2036\.1\.1\s+\}\s+max = \{\s+"
-                              r"value = var:te_modern_start_arsenal\s+multiply = 1\.5\s+floor = yes\s+\}")
+                              r"value = year\s+subtract = 2026\s+multiply = 0\.05\s+add = 1\s+max = 1\.5\s+"
+                              r"multiply = var:te_modern_start_arsenal\s+floor = yes\s+\}")
+        # The review never trims below what the cap lets it build.
+        line = re.search(r"^nd_taboo_ai_reduce_line_value = \{\n(.*?)^\}", self.values, flags=re.M | re.S)[1]
+        self.assertIn("min = nuclear_ai_stockpile_cap", line)
+
+    def test_nobody_opens_with_a_warhead_s_plutonium(self):
+        hydrogen = set(re.findall(r"c:(\w+) \?= \{ set_variable = \{ name = nd_hydrogen_fielded", self.script))
+        stores = re.findall(r"te_modern_start_plutonium = \{ TAG = (\w+) .* STORE = ([\d.]+) \}", self.script)
+        self.assertEqual(set(WARHEADS), {tag for tag, _ in stores})
+        for tag, store in stores:
+            self.assertLess(float(store), 0.4 if tag in hydrogen else 1, tag)
 
     def test_replaced_script_values_keep_the_main_mods_numbers(self):
         taboo = read(REPO / "common" / "script_values" / "nuclear_taboo_values.txt")
@@ -106,7 +117,7 @@ class ModernStartForcesTest(unittest.TestCase):
         self.assertEqual(main.count("nd_dispute_war_with"), 2, "a third branch over a war needs the hold too")
 
     def test_armies_at_war_draft_on_their_own_scale(self):
-        held = re.findall(r"c:(\w+) \?= \{ add_modifier = \{ name = te_modern_start_men_already_called", self.script)
+        held = re.findall(r"c:(\w+) \?= \{\s+add_modifier = \{ name = te_modern_start_men_already_called", self.script)
         self.assertEqual(AT_WAR, set(held))
 
     def test_draft_is_cut_below_what_technologies_add(self):

@@ -7,3 +7,12 @@ te_ecw_korea_months_now = {
 		add = global_var:te_ecw_korea_months
 	}
 }
+
+# Country scope, for the log: 1 with a planned or cooperative economy
+te_ecw_has_a_plan = {
+	value = 0
+	if = {
+		limit = { has_radical_leftist_economy = yes }
+		add = 1
+	}
+}

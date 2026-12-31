@@ -31,12 +31,13 @@
 # ---- nuclear_program_focus_sgui — op table ---------------------------------
 # Keep in step with the .gui header and docs/systems/journal_entry_systems.md.
 # The ops are nd_prog_focus's codes (2026-11-20 delivery spec §4.1):
-#   1   focus Warheads             -> nd_focus_choose = { F = 1 }
+#   1   no project                 -> nd_focus_choose = { F = 1 }
 #   2   focus ICBMs                -> nd_focus_choose = { F = 2 }
 #   3   focus Missile Submarines   -> nd_focus_choose = { F = 3 }
-# Each is valid while its focus isn't in force, ops 2 and 3 while their
-# project is available (nd_proj_icbms_available, nd_proj_subs_available, one
-# line per requirement). The effect runs behind a click-only marker
+#   4   focus the hydrogen bomb    -> nd_focus_choose = { F = 4 }
+# Each is valid while its focus isn't in force, ops 2 to 4 while their
+# project is available (nd_proj_icbms_available, nd_proj_subs_available,
+# nd_proj_hydrogen_available, one line per requirement). The effect runs behind a click-only marker
 # (nd_focus_choose). The AI sets its focus in its posture review, never here.
 #
 # Both funding ops delegate `is_valid` to the same scripted trigger and `effect` to the
@@ -178,7 +179,7 @@ nuclear_program_funding_sgui = {
 }
 
 # ---------------------------------------------------------------------------
-# THE FOCUS: what the programme's funding builds
+# THE FOCUS: the project the programme's funding builds
 # ---------------------------------------------------------------------------
 nuclear_program_focus_sgui = {
 	scope = country
@@ -223,6 +224,17 @@ nuclear_program_focus_sgui = {
 			}
 			nd_proj_subs_available = yes
 		}
+		trigger_else_if = {
+			limit = {
+				exists = scope:op
+				scope:op = 4
+			}
+			custom_tooltip = {
+				text = nd_tt_focus_in_force_4
+				NOT = { nd_focus_is_hydrogen = yes }
+			}
+			nd_proj_hydrogen_available = yes
+		}
 		trigger_else = {
 			always = no
 		}
@@ -253,6 +265,13 @@ nuclear_program_focus_sgui = {
 				scope:op = 3
 			}
 			nd_focus_choose = { F = 3 }
+		}
+		else_if = {
+			limit = {
+				exists = scope:op
+				scope:op = 4
+			}
+			nd_focus_choose = { F = 4 }
 		}
 	}
 }

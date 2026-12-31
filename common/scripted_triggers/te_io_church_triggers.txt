@@ -45,11 +45,21 @@ te_io_ch_condemned = {
 }
 
 # ---- the concordat -----------------------------------------------------------
-# What it promises Rome: the Church's place in the state or in the schools. Scope: country.
+# What it promises Rome: the Church's place in the state or in the schools. Once a council has met
+# (te_io_ch_hold_council) Rome asks only that the Church be free. Scope: country.
 te_io_ch_keeps = {
 	OR = {
-		has_law_or_variant = law_type:law_state_religion
-		has_law_or_variant = law_type:law_religious_schools
+		AND = {
+			NOT = { has_global_variable = te_io_ch_council }
+			OR = {
+				has_law_or_variant = law_type:law_state_religion
+				has_law_or_variant = law_type:law_religious_schools
+			}
+		}
+		AND = {
+			has_global_variable = te_io_ch_council
+			NOT = { has_law_or_variant = law_type:law_state_atheism }
+		}
 	}
 }
 te_io_ch_bound = {

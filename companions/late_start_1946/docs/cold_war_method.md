@@ -39,6 +39,7 @@ option reads `te_has_renounced_plays`. China's and Vietnam's wars don't, being o
 | Prague (`.32` to `.34`) | February 1948 to 1949, Czechoslovakia at peace, voting, not Communist, with the left in its government | each answer |
 | The Italian vote (`.35` to `.39`) | March 1948, Italy independent, voting and not Communist | Italy stops voting before April 18 |
 | Tito and Stalin (`.40` to `.44`) | March 1948 to 1952, Yugoslavia in the Soviet bloc, **both men alive and ruling** | Yugoslavia or the bloc is gone |
+| North Korea's works (`.95`) | August 1946 to July 1947, the north a Soviet subject without a planned economy | sent once |
 | Korea (`.45` to `.63`) | April 1948 to 1950, the south an American subject and the north a Soviet one | either Korea is gone, or a subject again |
 | The Soviet bomb (`.64` to `.66`) | **the month after the Soviet program's first device**, on no date at all, if the Americans have one and the two are at peace. The AI may not threaten the program below a nuclear taboo of 50 (`nd_ai_upholds_nonproliferation`), decades away | each answer |
 | Coal and steel (`.67` to `.71`) | May 1950 to 1953, France free and West Germany (or one Germany) in the west | West Germany says no |
@@ -86,6 +87,26 @@ came in September 1949 (from memory). The rest is in [ties_method.md](ties_metho
 **The Italian vote.** The Popular Front's chance is about one in fifteen on the real course (American and Soviet money, the
 Church's campaign, the news from Prague, the aid program) and about three in five if nobody meddles and Italy keeps every
 party in. If it wins and governs, NATO doesn't invite Italy.
+
+**Plans for the Soviet zones.** The base game adds 1 liberty desire a week to a subject whose overlord has a council republic and a
+planned economy while it has neither itself. Nothing else outweighs that: in the test game of December 31, 2026 North Korea went
+from 58 in April 1946 to 98 in April 1949, when Moscow had kept it as a subject, and the United States joined its war for independence,
+which went nuclear in 1950. East Germany was at 65 that July. The zones began with the laws of a military
+occupation, and only an independent North Korea ever got a planned economy. So the north gets one when it really did: on [August 10,
+1946](https://en.wikipedia.org/wiki/Provisional_People%27s_Committee_of_North_Korea) its big works, 90% of its industry, became the
+state's. East Germany gets it with its name (`te_ls_germany.6`), a choice of date: its first plan for two years began in January
+1949. By the base game's formula, and with the other terms as the saves had them, the north then peaks at about 67 in August 1946
+and is at about 30 by 1949. Both also start on good terms with Moscow (`data/ties/relations.csv`), as its allies do; the base game
+allows no play for independence from 20 up. The law ends private investment, and most works in both were in private hands in the
+test game. It doesn't hand them over by itself.
+
+In the first game with it (December 31, 2026) North Korea's plan lasted a day. The main mod answers a planned economy with
+Societal Tremors (`extra_law_events.36`) unless the country is a council republic, a one-party state or in anarchy, the zones are
+none of these, and an AI takes the law back 7 times in 10. The event is now kept away for a week
+(`ch_hegemonic_law_backlash_immunity`, which the main mod uses for laws that a hegemon presses on a country), and the zone's AI
+doesn't go back to interventionism or laissez-faire while it is Moscow's subject. Czechoslovakia in 1948 and an independent North
+Korea become one-party states first, so they never met it. East Germany also got West Germany's Parliamentary Republic that day,
+through a law check that West Germany's founding had left in the event's scopes; the main mod's check now asks whose law it is.
 
 **Korea.** The south becomes a state a hundred days after the vote is called. From 1950 to 1953 the north asks itself each
 spring whether to attack. The AI asks Moscow in a little over half of those springs and Moscow agrees, or looks away,

@@ -2,22 +2,26 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-A small building every country has in its capital, `building_te_seat_of_government`, that buys goods for the state. It exists so that a system's cost can be goods from the market instead of a share of GDP (owner, 2026-12-31). The first buyer is Cultural Hegemony: its programmes cost fine art ([cultural_hegemony.md](cultural_hegemony.md), "What the programmes buy").
+A small building every country has in its capital, `building_te_seat_of_government`, that buys goods for the state. It exists so that a system's cost can be goods from the market instead of a share of GDP (owner, 2026-12-31). The buyers are Cultural Hegemony: its programmes cost fine art ([cultural_hegemony.md](cultural_hegemony.md), "What the programmes buy"), and the nuclear deterrent, whose upkeep takes goods ([nuclear_crisis_design.md](../nuclear_crisis_design.md)).
 
 ## Where It Is
 
-`te_seat_monthly` (every country but decentralized ones, monthly) places it in a capital that has none and removes any other the country holds, so a new country and a moved capital get theirs within a month. It isn't buildable, expandable or downsizeable. A state that changes hands loses it (`te_seat_on_state_owner_change`). It sits in `bg_public_infrastructure`: the government pays, no modifier in the game touches that group's throughput, and a nuclear strike's razing spares it. It employs 100 people, so the smallest country can staff it.
+`te_seat_monthly` (every country but decentralized ones, monthly) places it in a capital that has none and removes any other the country holds, so a new country and a moved capital get theirs within a month. It isn't buildable, expandable or downsizeable. A state that changes hands loses it (`te_seat_on_state_owner_change`). It sits in `bg_public_infrastructure`: the government pays, no modifier in the game names that group's throughput, and a nuclear strike's razing spares it. It employs 100 people, so the smallest country can staff it.
 
 ## What It Buys
 
-Its one method carries 1 unit of art, and `te_seat_refresh` puts `te_seat_art_purchase` (`goods_input_fine_art_mult`) on the building at the units wanted less 1, so −1 buys nothing. It runs monthly and from each programme button. Call it at most once in an effect: a second call can't see the first one's modifier. The purchase follows the building's staffing, and goods bought this way are in the budget's government goods, not in a Budget Breakdown row of their own.
+Its one method carries 1 unit of art, and `te_seat_refresh` puts `te_seat_art_purchase` (`goods_input_fine_art_mult`) on the building at the units wanted, divided by the building's throughput (`te_seat_throughput_factor`: a country-wide bonus would buy that much more), less 1, so −1 buys nothing. It runs monthly and from each programme button. Call it at most once in an effect: a second call can't see the first one's modifier. The purchase follows the building's staffing, and goods bought this way are in the budget's government goods, not in a Budget Breakdown row of their own.
+
+The nuclear deterrent's steel, oil, explosives and electronic components work the same way, in sets: the method's four lines are one goods set (4, 5, 4 and 5 units), and `te_seat_nuclear_purchase` scales them together, in the exact amount `nd_upkeep_goods_sets` gives for the true arsenal. `te_seat_nuclear_refresh` runs from the monthly pulse alone, because the posture effects can run twice in a block. It keeps the order in `te_seat_nuclear_sets`; `te_seat_nuclear_sets_bought` is that order at the building's staffing, and its cost at `nd_upkeep_goods_price` comes off the money charged (`nd_upkeep_charged_weekly`). So a posture change, a half-staffed building or a missing one is paid in money until the purchase catches up, and nothing is paid twice. The deduction uses the market's price and the building pays its state's, so the two can differ a little.
+
+A nuclear program's goods (`nuclear_program_goods_sets`, in sets of 4 steel, 5 engines, 5 tools and 10 electricity) go through `te_seat_program_refresh`, monthly. The steel shares the deterrent's line, so it has a modifier of its own, `te_seat_program_steel_purchase`, at the sets wanted with no 1 taken off: two purchases of one good add up on the one line, and the method's own unit comes off once.
 
 ## Adding a Good
 
 Give the method a 1-unit `goods_input_<good>_add`, register `goods_input_<good>_mult`, add a purchase modifier and a `te_seat_<good>_units` value, and extend `te_seat_refresh` and `te_seat_on_building_built`. A shortage doesn't lower what the building buys or pays: it only cuts output, and this one has none.
 
-## What Doesn't Belong Here
+## What Others Can See
 
-Anyone can probably open the building and read what it buys (not checked in game), so a cost that would give away a secret, such as the size of a nuclear arsenal, stays in money (`nuclear_deterrence_values.txt`, UPKEEP).
+Anyone can probably open the building and read what it buys (not checked in game). The owner accepted that for the nuclear deterrent (2026-12-31): only a human who does the sums could count warheads by it, and the AI never reads the building. Ask before adding another cost that gives a secret away.
 
-**Not seen in game yet** (`docs/testing/cultural-hegemony-playtest.md`). Its icon is Government Administration's until it has its own.
+**Seen in game** 2026-12-31 (a 1946 start, read in October 1946): 103 buildings for 103 countries, Great Britain and Russia buying exactly their multiplier plus 1 (times Britain's 1% throughput, since divided out), everyone else nothing. The deterrent's goods were seen the same day in a second 1946 game: the United States bought 2.00 sets in July and 2.50 in October, unit for unit, and its August log line took the cost of 2.25 off the bill. The market was short of some of them: the building still buys and pays for all of it, since a shortage only cuts output. A nuclear program's goods aren't seen yet (`docs/testing/cultural-hegemony-playtest.md`, `docs/testing/nuclear-playtest.md`). Its icon is Government Administration's until it has its own.

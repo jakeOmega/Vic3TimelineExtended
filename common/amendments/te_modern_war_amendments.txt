@@ -1,0 +1,42 @@
+﻿# General Mobilization (docs/systems/mod_systems/war.md, "Modern Wars"). Guided weapons, networks and drones shrink the draft to
+# fewer, longer trained soldiers; a country at war can call up the rest by law, at a price in legitimacy, war support and the
+# workers it takes. A decision attaches it (te_modern_war_decisions.txt), the AI in its monthly pulse, and te_mob_upkeep lifts
+# it at peace, since `possible` is read only when an amendment is added. The professional soldiers' law allows it, and so do the
+# mass armies; peasant levies, a warrior caste and hired companies have no rolls to call up from. Parent Mass Conscription: the
+# groups that want everyone to serve want this.
+amendment_general_mobilization = {
+	parent = law_mass_conscription
+
+	allowed_laws = {
+		law_professional_army
+		law_national_militia
+		law_mass_conscription
+		law_revolutionary_guard
+	}
+
+	modifier = {
+		state_conscription_rate_mult = 1.0
+		country_legitimacy_base_add = -10
+		state_migration_pull_mult = -0.25
+		country_amendment_lapses_at_peace_bool = yes
+	}
+
+	possible = {
+		te_mob_may_call = yes
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	# te_mob_ai_month ends it
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}

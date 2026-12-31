@@ -38,10 +38,10 @@ nuclear_program_effect_decrease_funding = {
 }
 
 # ----------------------------------------------------------------------------
-# The programme's weekly step: progress, warheads, development events.
+# The programme's weekly step: progress, the first bomb, development events.
 # ----------------------------------------------------------------------------
 # CALL-SITE CONTRACT. Advances state and is NOT idempotent within a week (it
-# adds progress and may build a warhead). Its one caller is je_nuclear_program's
+# adds progress and may build the first bomb). Its one caller is je_nuclear_program's
 # on_weekly_pulse, which calls it only while nuclear_program_has_programme
 # holds, and runs nuclear_program_refresh_state_effect straight after it.
 # Never call it from an event, a scripted GUI or a diplomatic action. ROOT is
@@ -70,110 +70,131 @@ nuclear_program_weekly_progress = {
 				value = 1
 				add = modifier:country_nuclear_program_progress_mult
 			}
+			multiply = nuclear_program_goods_factor
 		}
 	}
-	# An AI at its arsenal cap (nuclear_ai_stockpile_cap, twice what it wants)
-	# builds nothing and pays nothing (2026-11-07): France reached some 1,200
-	# warheads in an observer game, the funding buttons' race terms outweighing
-	# the decrease at any size. Its progress is kept, up to one warhead's
-	# worth, for when it falls below the cap. Logged once a hold.
+	# An AI at its arsenal cap (nuclear_ai_stockpile_cap) makes no more warheads
+	# (nd_pu_weekly), and its projects go on. Logged once a hold.
 	if = {
 		limit = { nuclear_program_ai_at_stockpile_cap = yes }
 		if = {
 			limit = { NOT = { has_variable = nd_ai_cap_held } }
 			set_variable = nd_ai_cap_held
-			debug_log = "TE_NUCLEAR: type=ai_stockpile_cap; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; stockpile=[THIS.Var('nuclear_weapon_stockpile').GetValue|0]; cap=[THIS.ScriptValue('nuclear_ai_stockpile_cap')|0]; desired=[THIS.ScriptValue('nuclear_ai_desired_stockpile')|0]; funding=[THIS.Var('nuclear_weapons_program_funding').GetValue|0]; innovation=[THIS.ScriptValue('nd_log_innovation')|0]; at_war=[THIS.ScriptValue('nd_log_at_war')|0] (an AI arsenal reached its cap: its programme builds nothing and is unfunded until the arsenal falls below it)"
-		}
-		if = {
-			limit = { var:nuclear_weapons_program_funding > 0 }
-			set_variable = {
-				name = nuclear_weapons_program_funding
-				value = 0
-			}
+			debug_log = "TE_NUCLEAR: type=ai_stockpile_cap; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; stockpile=[THIS.Var('nuclear_weapon_stockpile').GetValue|0]; cap=[THIS.ScriptValue('nuclear_ai_stockpile_cap')|0]; desired=[THIS.ScriptValue('nuclear_ai_desired_stockpile')|0]; works=[THIS.ScriptValue('nd_pu_levels')|0]; at_war=[THIS.ScriptValue('nd_log_at_war')|0] (an AI arsenal reached its cap: its plutonium only keeps it until the arsenal falls below it)"
 		}
 	}
 	else_if = {
 		limit = { has_variable = nd_ai_cap_held }
 		remove_variable = nd_ai_cap_held
 	}
-	# The week's warheads, at most nuclear_weapon_program_max_per_week: the loop
-	# otherwise runs until the engine's 1,000-pass limit stops it. Only on a
-	# Warheads focus: a project's progress builds its leg (below).
-	set_local_variable = { name = nd_built_this_week value = 0 }
-	while = {
+	# The bar holds no more than the project it builds.
+	if = {
+		limit = { var:nuclear_weapon_program_progress > nuclear_weapon_program_goal_value }
+		set_variable = {
+			name = nuclear_weapon_program_progress
+			value = nuclear_weapon_program_goal_value
+		}
+	}
+	# The first bomb: its design done, and one warhead's plutonium in the store
+	# (docs/systems/mod_systems/plutonium_works.md). Every warhead after it is
+	# nd_pu_weekly's.
+	if = {
 		limit = {
 			nd_focus_is_warheads = yes
+			var:nuclear_weapons_program_first_nuke_done = 0
 			var:nuclear_weapon_program_progress >= nuclear_weapon_program_goal_value
-			local_var:nd_built_this_week < nuclear_weapon_program_max_per_week
-			NOT = { nuclear_program_ai_at_stockpile_cap = yes }
+			nd_pu_store >= nd_pu_store_first
+			nuclear_program_ai_at_stockpile_cap = no
+			nd_pu_stopped = no
+			nd_at_arsenal_ceiling = no
 		}
-		change_local_variable = { name = nd_built_this_week add = 1 }
-		change_variable = {
-			name = nuclear_weapon_program_progress
-			subtract = nuclear_weapon_program_goal_value
-		}
+		change_variable = { name = nd_plutonium subtract = nd_pu_store_first }
+		set_variable = { name = nuclear_weapon_program_progress value = 0 }
 		change_variable = {
 			name = nuclear_weapon_stockpile
 			add = 1
 		}
+		set_variable = {
+			name = nuclear_weapons_program_first_nuke_done
+			value = 1
+		}
+		# The year of the first device, for the panel's "First
+		# device" row. `year` is a valid script value (see
+		# common/script_values/te_history_values.txt).
+		set_variable = {
+			name = nuclear_program_first_device_year
+			value = year
+		}
+		# Built outside the Non-Proliferation Treaty while it stood: a
+		# member that stays outside it keeps the Supranational standing
+		# case its programme carried (un_case_npt_standing_applies, #804).
 		if = {
-			limit = { var:nuclear_weapons_program_first_nuke_done = 0 }
-			set_variable = {
-				name = nuclear_weapons_program_first_nuke_done
-				value = 1
+			limit = {
+				un_propose_npt_in_force = yes
+				NOT = { has_variable = un_nonproliferation_modifier_on }
 			}
-			change_variable = {
-				name = nuclear_weapon_program_progress
-				multiply = nuclear_weapon_program_additional_nuke_progress_multiplier
+			set_variable = un_npt_built_outside
+		}
+		# Built as a party to it: a cause for sanctions while it is kept (te_sx_bomb_breach).
+		else_if = {
+			limit = { un_propose_npt_in_force = yes }
+			set_variable = te_sx_npt_broken
+		}
+		# Track whether this is the first nuclear power in the world
+		if = {
+			limit = { NOT = { has_global_variable = world_first_nuclear_weapon } }
+			set_variable = { name = is_world_first_nuclear_power value = yes }
+			# The nuclear taboo is born with the world's first warhead, here
+			# and only here (M1, final-review.md): every later first device
+			# (a second, third, … power's) must pass through harmlessly and
+			# leave the birth to the monthly seed (nd_taboo_seed_existing_world)
+			# for a save that predates the taboo — the seed reads
+			# world_first_nuclear_weapon, which this branch is the one to set.
+			nd_taboo_birth = yes
+		}
+		set_global_variable = { name = world_first_nuclear_weapon value = yes }
+		trigger_event = { id = nuclear_weapon_events.10 }
+		save_scope_as = first_nuke_country
+		every_country = {
+			limit = {
+				NOT = { THIS = scope:first_nuke_country }
 			}
-			# The year of the first device, for the panel's "First
-			# device" row. `year` is a valid script value (see
-			# common/script_values/te_history_values.txt).
-			set_variable = {
-				name = nuclear_program_first_device_year
-				value = year
+			trigger_event = { id = nuclear_weapon_events.9 days = 14 }
+		}
+		# An AI goes straight on to the hydrogen bomb.
+		if = {
+			limit = {
+				is_ai = yes
+				nd_has_hydrogen_bomb = no
 			}
-			# Built outside the Non-Proliferation Treaty while it stood: a
-			# member that stays outside it keeps the Supranational standing
-			# case its programme carried (un_case_npt_standing_applies, #804).
-			if = {
-				limit = {
-					un_propose_npt_in_force = yes
-					NOT = { has_variable = un_nonproliferation_modifier_on }
-				}
-				set_variable = un_npt_built_outside
-			}
-			# Built as a party to it: a cause for sanctions while it is kept (te_sx_bomb_breach).
-			else_if = {
-				limit = { un_propose_npt_in_force = yes }
-				set_variable = te_sx_npt_broken
-			}
-			# Track whether this is the first nuclear power in the world
-			if = {
-				limit = { NOT = { has_global_variable = world_first_nuclear_weapon } }
-				set_variable = { name = is_world_first_nuclear_power value = yes }
-				# The nuclear taboo is born with the world's first warhead, here
-				# and only here (M1, final-review.md): every later first device
-				# (a second, third, … power's) must pass through harmlessly and
-				# leave the birth to the monthly seed (nd_taboo_seed_existing_world)
-				# for a save that predates the taboo — the seed reads
-				# world_first_nuclear_weapon, which this branch is the one to set.
-				nd_taboo_birth = yes
-			}
-			set_global_variable = { name = world_first_nuclear_weapon value = yes }
-			trigger_event = { id = nuclear_weapon_events.10 }
-			save_scope_as = first_nuke_country
-			every_country = {
-				limit = {
-					NOT = { THIS = scope:first_nuke_country }
-				}
-				trigger_event = { id = nuclear_weapon_events.9 days = 14 }
-			}
+			nd_focus_set = { F = 4 }
 		}
 	}
-	# A project at its goal fields its leg, and the focus returns to Warheads
-	# with the warheads' parked progress (nd_field_leg). After the loop, so a
-	# warhead slot loaded at completion waits for next week's step.
+	# With the first bomb built and no project chosen the bar has nothing to
+	# hold: what is on it (a save from before the Works, an event's gift) was
+	# part of a warhead, and becomes that part's plutonium.
+	else_if = {
+		limit = {
+			nd_focus_is_warheads = yes
+			var:nuclear_weapons_program_first_nuke_done > 0
+			var:nuclear_weapon_program_progress > 0
+		}
+		if = {
+			limit = { NOT = { has_variable = nd_plutonium } }
+			set_variable = { name = nd_plutonium value = 0 }
+		}
+		change_variable = {
+			name = nd_plutonium
+			add = {
+				value = var:nuclear_weapon_program_progress
+				divide = nuclear_weapon_program_goal_value
+				multiply = nd_pu_warhead_cost
+			}
+		}
+		set_variable = { name = nuclear_weapon_program_progress value = 0 }
+	}
+	# A project at its goal is fielded, and no project is in focus until one is
+	# chosen (nd_field_leg).
 	if = {
 		limit = {
 			nd_focus_is_icbms = yes
@@ -188,26 +209,12 @@ nuclear_program_weekly_progress = {
 		}
 		nd_field_leg = { LEG = subs }
 	}
-	# More than one warhead in a week is rare (a warhead a week needs funding
-	# times 1 + the progress modifiers of 40), so the week says what drove it.
-	if = {
-		limit = { local_var:nd_built_this_week >= 2 }
-		set_variable = { name = nd_log_built value = local_var:nd_built_this_week }
-		debug_log = "TE_NUCLEAR: type=build_burst; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; built=[THIS.Var('nd_log_built').GetValue|0]; stockpile=[THIS.Var('nuclear_weapon_stockpile').GetValue|0]; funding=[THIS.Var('nuclear_weapons_program_funding').GetValue|0]; progress=[THIS.Var('nuclear_weapon_program_progress').GetValue|0]; progress_mult=[THIS.ScriptValue('nd_log_progress_mult')|2]; ai=[THIS.ScriptValue('nd_log_is_ai')|0]"
-		remove_variable = nd_log_built
-	}
-	# Progress the week's cap left over is dropped to one warhead's worth, so
-	# a figure gone wrong can't bank a backlog; the held AI's too.
-	if = {
-		limit = { var:nuclear_weapon_program_progress > nuclear_weapon_program_goal_value }
-		if = {
-			limit = { local_var:nd_built_this_week >= nuclear_weapon_program_max_per_week }
-			debug_log = "TE_NUCLEAR: type=build_cap; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; progress=[THIS.Var('nuclear_weapon_program_progress').GetValue|0]; stockpile=[THIS.Var('nuclear_weapon_stockpile').GetValue|0]; funding=[THIS.Var('nuclear_weapons_program_funding').GetValue|0]; progress_mult=[THIS.ScriptValue('nd_log_progress_mult')|2]; ai=[THIS.ScriptValue('nd_log_is_ai')|0] (a week's progress held more warheads than the weekly cap; the rest was dropped)"
+	else_if = {
+		limit = {
+			nd_focus_is_hydrogen = yes
+			var:nuclear_weapon_program_progress >= nuclear_weapon_program_goal_value
 		}
-		set_variable = {
-			name = nuclear_weapon_program_progress
-			value = nuclear_weapon_program_goal_value
-		}
+		nd_field_leg = { LEG = hydrogen }
 	}
 
 	# ---- Development events (only during first nuke, with active funding) ----
@@ -268,9 +275,10 @@ nuclear_program_weekly_progress = {
 # ----------------------------------------------------------------------------
 # The native bar reads nuclear_weapon_program_progress: the progress of the
 # focus in force. What isn't in focus waits in its own slot:
-#   nd_proj_warhead_progress   Warheads (focus 1, nd_prog_focus unset)
+#   nd_proj_warhead_progress   the first bomb's design (focus 1, nd_prog_focus unset)
 #   nd_proj_icbm_progress      the ICBM project (focus 2)
 #   nd_proj_sub_progress       the missile submarine project (focus 3)
+#   nd_proj_hydrogen_progress  the hydrogen bomb (focus 4)
 # INVARIANT: the slot of the focus in force exists only between an activation
 # (whose immediate parks the live figure before zeroing it, so the bar's goal
 # stays 100) and the next weekly pulse (nd_focus_restore loads it back). So a
@@ -293,6 +301,10 @@ nd_focus_park_live = {
 		else_if = {
 			limit = { nd_focus_is_submarines = yes }
 			nd_focus_park_into = { SLOT = nd_proj_sub_progress }
+		}
+		else_if = {
+			limit = { nd_focus_is_hydrogen = yes }
+			nd_focus_park_into = { SLOT = nd_proj_hydrogen_progress }
 		}
 		else = {
 			nd_focus_park_into = { SLOT = nd_proj_warhead_progress }
@@ -324,8 +336,8 @@ nd_focus_restore_slot = {
 	remove_variable = $SLOT$
 }
 
-# The one writer of nd_prog_focus. F = 1 Warheads | 2 ICBMs | 3 Missile
-# Submarines. Parks the live figure in the old focus's slot, loads the new
+# The one writer of nd_prog_focus. F = 1 no project | 2 ICBMs | 3 Missile
+# Submarines | 4 the hydrogen bomb. Parks the live figure in the old focus's slot, loads the new
 # focus's slot (or 0) and removes it, sets the focus, then refreshes the hold
 # once: a ceiling holds only a Warheads focus, so the hold's pause comes off
 # the moment a project is in focus and goes back on with Warheads
@@ -375,6 +387,18 @@ nd_focus_set_core = {
 		}
 		set_variable = { name = nd_prog_focus value = 3 }
 	}
+	else_if = {
+		limit = { local_var:nd_focus_new = 4 }
+		if = {
+			limit = { has_variable = nd_proj_hydrogen_progress }
+			set_variable = { name = nuclear_weapon_program_progress value = var:nd_proj_hydrogen_progress }
+			remove_variable = nd_proj_hydrogen_progress
+		}
+		else = {
+			set_variable = { name = nuclear_weapon_program_progress value = 0 }
+		}
+		set_variable = { name = nd_prog_focus value = 4 }
+	}
 	else = {
 		if = {
 			limit = { has_variable = nd_proj_warhead_progress }
@@ -391,7 +415,7 @@ nd_focus_set_core = {
 	}
 }
 
-# Ops 1-3 of nuclear_program_focus_sgui (F as nd_focus_set's). Behind a
+# Ops 1-4 of nuclear_program_focus_sgui (F as nd_focus_set's). Behind a
 # click-only marker: a tooltip walk writes nothing, so nd_focus_set's park and
 # load would read a focus and slots it never set, every frame.
 nd_focus_choose = {
@@ -406,11 +430,10 @@ nd_focus_choose = {
 	}
 }
 
-# A project at its goal: the leg is fielded (LEG = icbms | subs, the variable
-# holding the year, for the panel). The project's progress is spent, the week's
-# overflow with it, and the focus returns to Warheads with their parked
-# progress, which refreshes the hold: a ceiling holds warheads again. Then the
-# figures the leg changes: reach, the upkeep cache and the main rival's.
+# A project at its goal: it is fielded (LEG = icbms | subs | hydrogen, the
+# variable holding the year, for the panel). Its progress is spent and no project
+# is in focus, which refreshes the hold. Then the figures it changes: reach, the
+# upkeep cache and the main rival's. An AI chooses its next project at once.
 # Called from nuclear_program_weekly_progress only. Last, the notices
 # (nd_leg_notices_<leg>): fielding is public.
 nd_field_leg = {
@@ -421,6 +444,10 @@ nd_field_leg = {
 	nd_apply_posture_modifiers = yes
 	nd_refresh_main_rival = yes
 	debug_log = "TE_NUCLEAR: type=leg_fielded; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; leg=$LEG$; stockpile=[THIS.Var('nuclear_weapon_stockpile').GetValue|0]; funding=[THIS.Var('nuclear_weapons_program_funding').GetValue|0]; ai=[THIS.ScriptValue('nd_log_is_ai')|0]"
+	if = {
+		limit = { is_ai = yes }
+		nd_ai_choose_focus = yes
+	}
 	nd_leg_notices_$LEG$ = yes
 }
 
@@ -492,6 +519,32 @@ nd_leg_notices_subs = {
 	}
 }
 
+nd_leg_notices_hydrogen = {
+	save_scope_as = nd_leg_fielder
+	if = {
+		limit = { NOT = { has_global_variable = nd_headline_hydrogen_fielded } }
+		set_global_variable = nd_headline_hydrogen_fielded
+		every_country = {
+			limit = { is_ai = no }
+			post_notification = headlines_nd_hydrogen_fielded
+		}
+	}
+	trigger_event = { id = nuclear_weapon_events.37 }
+	every_country = {
+		limit = {
+			NOT = { THIS = scope:nd_leg_fielder }
+			NOT = { is_country_type = decentralized }
+			OR = {
+				any_rival_country = { THIS = scope:nd_leg_fielder }
+				any_rivaling_country = { THIS = scope:nd_leg_fielder }
+				nd_believed_armed = yes
+				any_neighbouring_state = { owner = scope:nd_leg_fielder }
+			}
+		}
+		trigger_event = { id = nuclear_weapon_events.37 days = 7 }
+	}
+}
+
 # ----------------------------------------------------------------------------
 # The arsenal watch (2026-11-07): a TE_NUCLEAR line each time an arsenal first
 # reaches 50 warheads, then 100, 200 and each doubling, whatever brought it
@@ -559,6 +612,15 @@ nuclear_program_refresh_state_effect = {
 		limit = { nuclear_program_is_frozen = yes }
 		set_variable = { name = nuclear_program_last_status value = 3 }
 	}
+	# The first bomb built and no project chosen: funding has nothing to do, so
+	# this comes before "unfunded".
+	else_if = {
+		limit = {
+			nd_focus_is_warheads = yes
+			var:nuclear_weapons_program_first_nuke_done ?= 1
+		}
+		set_variable = { name = nuclear_program_last_status value = 2 }
+	}
 	else_if = {
 		limit = {
 			has_variable = nuclear_weapons_program_funding
@@ -566,8 +628,8 @@ nuclear_program_refresh_state_effect = {
 		}
 		set_variable = { name = nuclear_program_last_status value = 0 }
 	}
-	# A delivery project in focus (9 ICBMs, 10 missile submarines), funded and
-	# free of a hold: the developing icon.
+	# A project in focus (9 ICBMs, 10 missile submarines, 11 the hydrogen bomb),
+	# funded and free of a hold: the developing icon.
 	else_if = {
 		limit = { nd_focus_is_icbms = yes }
 		set_variable = { name = nuclear_program_last_status value = 9 }
@@ -577,11 +639,8 @@ nuclear_program_refresh_state_effect = {
 		set_variable = { name = nuclear_program_last_status value = 10 }
 	}
 	else_if = {
-		limit = {
-			has_variable = nuclear_weapons_program_first_nuke_done
-			var:nuclear_weapons_program_first_nuke_done > 0
-		}
-		set_variable = { name = nuclear_program_last_status value = 2 }
+		limit = { nd_focus_is_hydrogen = yes }
+		set_variable = { name = nuclear_program_last_status value = 11 }
 	}
 	else = {
 		set_variable = { name = nuclear_program_last_status value = 1 }
