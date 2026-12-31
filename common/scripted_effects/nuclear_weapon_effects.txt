@@ -443,11 +443,11 @@ nd_field_leg = {
 	nd_apply_posture_modifiers = yes
 	nd_refresh_main_rival = yes
 	debug_log = "TE_NUCLEAR: type=leg_fielded; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; leg=$LEG$; stockpile=[THIS.Var('nuclear_weapon_stockpile').GetValue|0]; funding=[THIS.Var('nuclear_weapons_program_funding').GetValue|0]; ai=[THIS.ScriptValue('nd_log_is_ai')|0]"
-	nd_leg_notices_$LEG$ = yes
 	if = {
 		limit = { is_ai = yes }
 		nd_ai_choose_focus = yes
 	}
+	nd_leg_notices_$LEG$ = yes
 }
 
 # A leg fielded is public (2026-11-20 delivery spec §4.1, phase 2 plan D12):

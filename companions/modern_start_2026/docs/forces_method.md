@@ -121,6 +121,9 @@ The check `modern_start_supply_ships` in April and September says whether the po
   them or the nearest one its country owns. North Korea's single level is the least there is, and stands for an unknown number.
 - **Judgments:** doctrine, readiness, hardening and reliability. China and India have no first use, as they declare. The five
   recognized nuclear powers are at routine readiness, the other four recessed.
+- **Plutonium and hydrogen bombs:** each of the nine starts with one level of Plutonium Works, placed where its real works stand or stood,
+  and that is enough to keep its arsenal. The United States (1952), Russia (1953), Britain (1957), China (1967) and France (1968) have
+  the hydrogen bomb; India is halfway to one, on its disputed test of 1998, and North Korea three quarters.
 - **Former nuclear countries:** South Africa, Kazakhstan, Ukraine and Belarus count toward the nuclear taboo.
 
 The main mod's AI wants a few dozen warheads and would dismantle the rest. Five of its script values are therefore replaced: an AI

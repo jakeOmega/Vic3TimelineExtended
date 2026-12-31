@@ -751,7 +751,7 @@ class TestAI(unittest.TestCase):
 
     def test_arsenal_and_programme_read_the_taboo(self):
         self.assertIn("multiply = nd_taboo_ai_arsenal_factor",
-                      block(strip_comments(read(EXTRA_VALUES)), "nuclear_ai_desired_stockpile"))
+                      block(strip_comments(read(EXTRA_VALUES)), "nuclear_ai_peacetime_stockpile"))
         self.assertIn("nd_taboo_ai_restrains_programme = yes",
                       block(strip_comments(read(PROGRAM_BUTTONS)), "increase_funding_nuclear_program"))
         accept = block(block(strip_comments(read(TREATY_ARTICLES)), "nuclear_disarmament"), "inherent_accept_score")
