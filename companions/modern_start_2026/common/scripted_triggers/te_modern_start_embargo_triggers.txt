@@ -16,18 +16,6 @@ te_modern_start_embargo_stands = {
 				c:PER ?= scope:target_country
 			}
 		}
-		AND = {
-			c:SKO ?= this
-			OR = {
-				c:NKO ?= scope:target_country
-			}
-		}
-		AND = {
-			c:JAP ?= this
-			OR = {
-				c:NKO ?= scope:target_country
-			}
-		}
 	}
 }
 

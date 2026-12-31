@@ -10,6 +10,6 @@ USA,PER,act,https://en.wikipedia.org/wiki/US_Sanctions,nearly all trade
 GER,PER,kept,https://www.steptoe.com/en/news-publications/international-compliance-blog/the-eu-reimposes-nuclear-related-sanctions-on-iran.html,"the EU's market: oil, gas, petrochemicals and metals since September 29, 2025"
 GBR,PER,kept,https://www.intellinews.com/eu-and-uk-reimpose-nuclear-sanctions-on-iran-following-snapback-mechanism-activation-403653,"with the EU, by the same UN snapback"
 USA,NKO,act,https://en.wikipedia.org/wiki/US_Sanctions,nearly all trade
-SKO,NKO,kept,https://en.wikipedia.org/wiki/Sanctions_against_North_Korea,trade between the two suspended in 2010
-JAP,NKO,kept,https://rfa.org/english/korea/2025/04/08/north-korea-japan-trade-sancton-extension/,"all trade, extended for two years in April 2025"
+SKO,NKO,bomb,https://en.wikipedia.org/wiki/Sanctions_against_North_Korea,trade between the two suspended in 2010
+JAP,NKO,bomb,https://rfa.org/english/korea/2025/04/08/north-korea-japan-trade-sancton-extension/,"all trade, extended for two years in April 2025"
 USA,CUB,act,https://news.un.org/en/story/2025/10/1166213,the only country with an embargo
