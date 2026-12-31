@@ -1,6 +1,6 @@
 ﻿# The Sanctions Act: sanctions written into law (docs/systems/mod_systems/sanctions.md), as America's on Cuba were in 1996. Script
 # reads it (te_sx_has_act), so it carries no modifier and its description says what it does. Way in:
-# amendment_petition_events.33. Way out: its repeal, or another trade law.
+# amendment_petition_events.34. Way out: its repeal, or another trade law.
 amendment_sanctions_act = {
 	parent = law_protectionism
 

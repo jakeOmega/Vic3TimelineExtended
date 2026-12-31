@@ -47,7 +47,7 @@ The joint embargo ([organizations](organizations.md), motion 7) takes a cause wh
 
 ## The Sanctions Act
 
-`amendment_sanctions_act`, on Mercantilism, Protectionism or Free Trade. While it stands the country's sanctions cost no influence, stay when their cause is gone, and can be lifted neither by the government (`actor_can_break`) nor by an organization or the UN. After America's Helms-Burton Act of 1996. Way in: petition `amendment_petition_events.33`, 5% a year once sanctions have been kept for five years. Way out: its repeal, or another trade law. The AI repeals it only with nobody left under sanctions.
+`amendment_sanctions_act`, on Mercantilism, Protectionism or Free Trade. While it stands the country's sanctions cost no influence, stay when their cause is gone, and can be lifted neither by the government (`actor_can_break`) nor by an organization or the UN. After America's Helms-Burton Act of 1996. Way in: petition `amendment_petition_events.34`, 5% a year once sanctions have been kept for five years. Way out: its repeal, or another trade law. The AI repeals it only with nobody left under sanctions.
 
 ## How a Start Sets It
 

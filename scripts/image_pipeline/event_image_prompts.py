@@ -745,7 +745,7 @@ IMAGES = {
     "trade_war_sanctions": {
         "prompt": "A port with cargo ships being turned away: customs officials stamp DENIED on shipping manifests, crates sit impounded on the docks. Flag-draped containers from the sanctioned nation stack up. The economic warfare of trade embargoes.",
         "style": "oil painting, contemporary realism, industrial port",
-        "events": ["amendment_petition_events.33"],
+        "events": ["amendment_petition_events.34"],
     },
     "cyber_warfare_operations": {
         "prompt": "A military cyber operations center: rows of monitors displaying code, network maps, and intrusion alerts. Uniformed personnel in a dark room lit only by screens. Digital warfare being waged in silence.",

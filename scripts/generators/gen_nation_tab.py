@@ -376,6 +376,7 @@ NOT_ON_COUNTRY = {
     "colonial_pressure_movement_radicalism": "political movements",
     "gm_*": "je_grand_monuments, a monument's state or building",
     "nd_posture_*": "interest groups",
+    "te_party_led_unions_shift": "the Trade Unions, an interest group",
     # Previewed by an option (sr_site_choose_*); the entry declares them (#1404).
     "sr_colony_*": "je_space_race_solar_colonization", "sr_discovery_*": "je_space_race_solar_colonization",
     # A milestone's choice (the Moon's landing site, the probe's target, the orbital and Mars programs):

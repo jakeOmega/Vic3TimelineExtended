@@ -858,11 +858,10 @@ game: most are offered by enactment events as the price of passage, and most can
 also be asked for later, on a law already in force (see [Amendment
 petitions](#amendment-petitions)).
 
-Twelve amendments attach to base-game laws: the Spoils System, Corporate
+Thirteen amendments attach to base-game laws: the Spoils System, Corporate
 Security Powers, Civilian Oversight, First Past the Post, Worker Board Seats,
-the Sanctions Act,
-the three on citizenship (Naturalization by Residence, Citizenship Through
-Service and Citizenship by Investment) and the three on schools (Tuition-Free
+Party-Led Unions, the Sanctions Act, the three on citizenship (Naturalization by
+Residence, Citizenship Through Service and Citizenship by Investment) and the three on schools (Tuition-Free
 Higher Education, Guaranteed Places and Adult Education). Under the Legislated
 Tax Code rule's legislated settings the tax rates are amendments to the
 Legislated Tax Code law, and only tax bills change them (see [Taxation
@@ -895,6 +894,7 @@ Legislated Tax Code law, and only tax bills change them (see [Taxation
 | Spoils System | Appointed or Elected Bureaucrats | The sponsoring group gains 15% political strength; tax capacity −10%. Groups in government sponsor it, and so does any group led by a Jacksonian Democrat. The To the Victor Belong the Spoils event offers it while either law is enacted, sponsored by the strongest group in government |
 | First Past the Post | Landed, Wealth or Census Voting, Universal Suffrage, Anarchy | Interest groups join the two largest parties far more readily than any other (see [Two-party politics](#two-party-politics)); 25% less legitimacy lost to disagreement inside the government; −5 legitimacy. Members of the two largest parties sponsor it once those parties hold most of the clout, and on the same condition The Winner Takes All event offers it while a voting law is enacted |
 | Worker Board Seats | Right to Associate, Sectoral Bargaining | Trade Unions +5% political strength; 5% fewer radicals from movements; companies build 5% less efficiently. No firm breaks a strike, and displaced workers find other work faster. From Modern Management Techniques; not under Command Economy, Cooperative Ownership or Industry Banned. Judged as Sectoral Bargaining; the Trade Unions sponsor it, and the A Chair for the Workers event offers it |
+| Party-Led Unions | State-Controlled Unions under a Single-Party State | The Trade Unions' approval moves each month to the average of the other groups in government, by up to 10 points, up or down, so an unhappy ruling party has unhappy unions; 10% more radicals from movements. It lapses without the Single-Party State. Judged as Single-Party State; groups in government sponsor it, and The Names on the List event offers it while State-Controlled Unions is enacted |
 | Estate Duties | Primogeniture & Entail, Customary Inheritance, Forced Heirship, Freedom of Testation | Dynastic Wealth target −30; no standing revenue. From Political Agitation; not with the Birthright Endowment. Interest groups judge it as they judge Graduated Taxation; the Death Duties event offers it |
 | Perpetual Dynastic Trusts | Freedom of Testation | Dynastic Wealth target +30; Capitalists invest 10% more. From Globalization. Judged as Laissez-Faire; the Industrialists sponsor it, and The Trust That Never Ends event offers it |
 | Birthright Endowment | Primogeniture & Entail, Customary Inheritance, Forced Heirship, Freedom of Testation | Dynastic Wealth target −20, since its duty pays the stakes; qualifications +10%, education access +5%, Laborers, Farmers and Shopkeepers invest 10% more; institutions cost 5% more bureaucracy. From Universal Basic Income. It levies the estate duty itself, so it replaces Estate Duties. Judged as Old Age Pension; the A Stake at Twenty-One event offers it |

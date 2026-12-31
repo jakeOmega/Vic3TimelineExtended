@@ -122,6 +122,7 @@ you qualify.
 | Guaranteed Places (*What Comes After School*) | The same, with Compulsory Secondary Education | 2.5% | Intelligentsia, or Trade Unions |
 | Adult Education (*The Evening Class*) | The same | 2.5% | Trade Unions, or Intelligentsia |
 | Worker Board Seats (*After the Decision*) | Right to Associate or Sectoral Bargaining, with a labor movement at 5% support or the Trade Unions powerful or in government; from Modern Management Techniques on | 5% | Trade Unions |
+| Party-Led Unions (*One Party, One Union*) | State-Controlled Unions under a Single-Party State, with the ruling party's approval at least 3 above the Trade Unions' | 10% | The strongest governing group except the Trade Unions |
 
 Refusing Order in the Courts or Those Who Speak Up also costs up to 2 legitimacy
 for a few years, and refusing An Exemption for Faith costs the Devout 5 approval

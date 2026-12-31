@@ -340,6 +340,12 @@ te_ap_law_ok_worker_board_seats = {
 	NOT = { te_ap_enacting_in_labour_associations = yes }
 }
 
+te_ap_law_ok_party_led_unions = {
+	te_plu_laws_fit = yes
+	te_plu_attached = no
+	NOT = { te_ap_enacting_in_labour_associations = yes }
+}
+
 te_ap_law_ok_community_service = {
 	has_law = law_type:law_punishment_focused_criminal_justice
 	active_law:lawgroup_criminal_justice ?= {
