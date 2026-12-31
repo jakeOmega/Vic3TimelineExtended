@@ -1314,7 +1314,13 @@ te_pa_state_monthly = {
 		# key's modifier is removed and re-added at its local's multiplier while the local stands in its holder's state and its
 		# organization is open (te_pa_gen_lc_refresh, the one refresh site; te_pa_lc_on).
 		te_pa_gen_lc_each = { DO = te_pa_lc_state_one }
-		te_pa_gen_lc_each = { DO = te_pa_lc_sc_one }
+		# the self-check org_local_modifier, once a game
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_lc_done } }
+			set_local_variable = { name = te_pa_sc_lc_here value = 0 }
+			te_pa_gen_lc_each = { DO = te_pa_lc_sc_count }
+			te_pa_gen_lc_each = { DO = te_pa_lc_sc_one }
+		}
 		te_pa_gen_lc_refresh = yes
 	}
 	# Organizations A2b: a Union's Sabotage at a firm's seat ends where the state changes owner (A2b's review,

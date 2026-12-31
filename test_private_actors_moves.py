@@ -167,6 +167,9 @@ class FrameTest(unittest.TestCase):
             # The privileges spec (§ 5.6): an asked liability's actor is staged on its country before te_pa.480, which
             # reads it (its trigger asks that it still asks), and answers no move
             "te_pa_pv_ask_stage": "set_variable = { name = te_pa_pv_ask_actor value = scope:te_pa_pv_ask_on }",
+            # The self-check org_local_modifier: the hidden te_pa_org.40 reads the state's figures the arm wrote before
+            # it, and answers no move
+            "te_pa_lc_sc_one": "set_global_variable = { name = te_pa_sc_lc_before_s",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
