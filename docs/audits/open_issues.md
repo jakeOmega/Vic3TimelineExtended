@@ -343,6 +343,15 @@ Filtered from log triage via `docs/audits/mod_known_noise.md`.
 
 **Fix:** delete the stub at the next save-breaking cut, with its signature.
 
+### L40. Laws forced on the AI: the restated vanilla trigger logs a duplicated key
+**Files:** `common/scripted_triggers/00_a_te_vanilla_forced_law_fix.txt`
+
+**Problem (2026-12-31):** the mod restates vanilla's `ai_has_reasons_to_not_oppose_law` with its broken comparison put right, as a bare copy in a file that sorts before vanilla's `00_ai_triggers.txt` (the first bare definition of a scripted trigger wins). The engine then drops vanilla's copy and logs `Duplicated key ai_has_reasons_to_not_oppose_law will not be created from file: common/scripted_triggers/00_ai_triggers.txt` once per launch. That line is the override working. If it names the mod's file instead, the mod's copy lost.
+
+Filtered from log triage via `docs/audits/mod_known_noise.md`.
+
+**Fix:** none wanted while the override stands; delete both when vanilla fixes the trigger (`test_vanilla_forced_law_fix.py` says when).
+
 ---
 
 ## Vanilla 1.13.7 patch impact (2026-05-27)
