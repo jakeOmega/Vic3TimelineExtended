@@ -1761,7 +1761,7 @@ class PrivateTest(unittest.TestCase):
         """_true_state follows script values and triggers: what the stockpile
         feeds is true state, and what the world sees is not."""
         derived = _true_state()
-        for name in ("nd_stockpile", "nd_stockpile_capped", "nd_public_estimate_observed", "nd_upkeep_size_factor",
+        for name in ("nd_stockpile", "nd_upkeep_weekly_warheads", "nd_public_estimate_observed", "nd_upkeep_staff",
                      "nd_is_armed", "nd_armed_sgui", "nd_believed_stockpile", "nd_display_public_estimate"):
             self.assertIn(name, derived, name)
         for name in ("nd_believed_armed", "nd_under_an_umbrella", "nd_protects_anyone", "nd_is_guaranteed",

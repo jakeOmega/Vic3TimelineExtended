@@ -132,7 +132,8 @@ nd_taboo_ai_dismantle_burden = 0.3
 nd_taboo_ai_dismantle_line = 70
 nd_taboo_ai_accept_burden_weight = 60
 nd_taboo_ai_accept_taboo_weight = 0.6
-nd_taboo_civil_defence_units = 5
+nd_taboo_civil_defence_staff = 1	# wardens for every thousand people
+nd_taboo_civil_defence_goods = 0.05	# goods sets a week for every million people
 nd_taboo_protector_relations = 15
 nd_taboo_champion_relations = -5
 nd_taboo_quiet_relations = 5
@@ -1315,10 +1316,16 @@ nd_taboo_cooldown_cutoff_year = {
 	subtract = nd_taboo_event_cooldown_years
 }
 
-# Shelters and civil defence: 5 of the posture upkeep's units (1/100,000 of
-# GDP a week). Scope: country
+# Shelters and civil defense, by the people they cover: wardens' pay and
+# goods at the nuclear upkeep's prices (nuclear_deterrence_values.txt, UPKEEP).
+# Scope: country
 nd_taboo_civil_defence_weekly_value = {
-	value = gdp
-	divide = 100000
-	multiply = nd_taboo_civil_defence_units
+	value = nd_upkeep_staff_price
+	multiply = nd_taboo_civil_defence_staff
+	add = {
+		value = nd_upkeep_goods_price
+		multiply = nd_taboo_civil_defence_goods
+	}
+	multiply = total_population
+	divide = 1000000
 }
