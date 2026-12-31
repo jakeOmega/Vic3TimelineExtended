@@ -76,3 +76,12 @@ NAI = {
 NAI = {
 	BUILDING_PRIVATIZATION_CHANCE = 1.0		# vanilla 50
 }
+
+# When the AI cuts what the state pays its own workers. In seven test games nearly every country short of a 5% surplus paid "very low",
+# some 60% of what firms in the same rich countries paid, and universities there stood partly empty: 78% staffed in America by September
+# 2026 in the thirtieth. At normal pay they were 99.6% staffed. The three settings go together: docs/economy_method.md, "Government pay"
+NAI = {
+	WAGE_CUT_INCOME_RATIO_THRESHOLD = 0.85		# vanilla 1.05: cuts pay a level when income is under this part of spending
+	WAGE_RESTORE_INCOME_RATIO_THRESHOLD = 1.0	# vanilla 1.25: restores a level from here up
+	WAGE_CUT_SIGNIFICANT_DEBT_RATIO = 0.5		# vanilla 0.25 of the debt limit, which is where America opens
+}

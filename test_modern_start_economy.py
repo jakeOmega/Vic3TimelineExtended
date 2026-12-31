@@ -2,6 +2,7 @@
 
 import csv
 import importlib.util
+import json
 import re
 import sys
 import unittest
@@ -248,6 +249,21 @@ class MoneyTest(EconomyTest):
                 line = line.replace(f"{field}=", f"{field}=1 ")
             line = line.replace("[TimeKeeper.GetCurrentDate.GetString]", "January 1, 2026")
             self.assertEqual("USA", tool.LOG.search(line.replace("[THIS.GetCountry.GetTagName]", "USA"))[2])
+
+
+class GovernmentPayTest(unittest.TestCase):
+    def test_cuts_come_later_than_vanillas_and_a_restored_level_is_not_cut_again(self):
+        """The game ignores a define it doesn't know, so each has to be vanilla's by name. Going from very low to normal pay adds about
+        half to the state's wages, at most a tenth of spending in the test games, and that alone must not bring the next cut."""
+        vanilla = json.loads((REPO / "vanilla_parsed" / "defines.json").read_text(encoding="utf-8"))["NAI"]
+        ours = dict(re.findall(r"^\t(WAGE_\w+) = ([\d.]+)", script("defines/zz_te_modern_start_defines.txt"), flags=re.M))
+        self.assertEqual({"WAGE_CUT_INCOME_RATIO_THRESHOLD", "WAGE_RESTORE_INCOME_RATIO_THRESHOLD", "WAGE_CUT_SIGNIFICANT_DEBT_RATIO"}, set(ours))
+        self.assertLess(set(ours), set(vanilla))
+        cut, restore, debt = (float(ours[k]) for k in ("WAGE_CUT_INCOME_RATIO_THRESHOLD", "WAGE_RESTORE_INCOME_RATIO_THRESHOLD",
+                                                       "WAGE_CUT_SIGNIFICANT_DEBT_RATIO"))
+        self.assertLess(cut, float(vanilla["WAGE_CUT_INCOME_RATIO_THRESHOLD"]))
+        self.assertGreater(debt, float(vanilla["WAGE_CUT_SIGNIFICANT_DEBT_RATIO"]))
+        self.assertGreater(restore / (1 + 0.1 * 0.5), cut)
 
 
 class CompaniesTest(EconomyTest):
