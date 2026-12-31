@@ -1,0 +1,46 @@
+﻿# ============================================================================
+# THE SHARED THREAT: the measure
+# docs/systems/mod_systems/power_blocs.md § "The shared threat".
+# ============================================================================
+# For any group of countries: a power bloc of any identity, an international organization, an alliance. Fill the
+# temporary list te_threat_members with the group, then call this from country scope:
+#
+#   power_bloc = { every_power_bloc_member = { add_to_temporary_list = te_threat_members } }
+#   te_shared_threat_measure = yes
+#
+# It leaves local_var:te_thr_best, 0 to 100, and, where that is above 0, scope:te_threat_from, the outsider feared most.
+# It keeps nothing: the caller stores the figure and lets it fade (te_df_leader_pulse does, over five years). An
+# effect calls it once, since a temporary list can't be emptied. It walks the countries strong enough to matter, so a
+# monthly call for each group is the most to ask of it.
+te_shared_threat_measure = {
+	set_local_variable = { name = te_thr_best value = 0 }
+	set_local_variable = { name = te_thr_power value = 0 }
+	set_local_variable = { name = te_thr_weight value = 0 }
+	every_in_list = {
+		list = te_threat_members
+		change_local_variable = { name = te_thr_power add = te_thr_own_power }
+		change_local_variable = { name = te_thr_weight add = te_thr_own_prestige }
+	}
+	every_country = {
+		limit = {
+			NOT = { is_country_type = decentralized }
+			is_subject = no
+			te_thr_own_power >= te_thr_floor_power
+			NOT = { is_in_list = te_threat_members }
+		}
+		save_scope_as = te_thr_o
+		set_local_variable = { name = te_thr_sum value = 0 }
+		every_in_list = {
+			list = te_threat_members
+			change_local_variable = { name = te_thr_sum add = te_thr_fear_weighted }
+		}
+		if = {
+			limit = {
+				local_var:te_thr_sum > 0
+				te_thr_score > local_var:te_thr_best
+			}
+			set_local_variable = { name = te_thr_best value = te_thr_score }
+			save_scope_as = te_threat_from
+		}
+	}
+}

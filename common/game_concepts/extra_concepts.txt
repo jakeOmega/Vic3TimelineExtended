@@ -786,3 +786,11 @@ concept_te_spr_strain = {
 concept_te_non_alignment = {
 	shown_in_encyclopedia = no
 }
+
+# Diplomatic Framework (power_blocs.md)
+concept_te_shared_threat = {
+	texture = "gfx/interface/icons/notification_icons/power_bloc.dds"
+}
+concept_te_union_consent = {
+	texture = "gfx/interface/icons/notification_icons/power_bloc.dds"
+}

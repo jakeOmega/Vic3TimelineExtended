@@ -5,13 +5,16 @@ All four are run by the AI. Argentina, Brazil and the United States get the mode
 answers what the owner asked for (2026-12-31): an even modern war lasts, and an overwhelming attack is over quickly because the loser's
 war support collapses (`docs/systems/mod_systems/war.md`, "Modern Wars").
 
-**Before:** the owner's word for this launch, no other game open, and this branch deployed with the 1946 start. Read
+**Before:** the owner's word for this launch, no other game open, and a test copy of this branch: no
+deploy to the installed mod is needed. `scripts/analysis/qa_build_variant.py` writes the copy as a variant folder, which `start` loads over
+the installed mod with `--add-mod`, and a copy of the 1946 start's folder goes in with a second `--add-mod`. Read
 `.claude/skills/game-qa/SKILL.md` first. **Give all three setups at `start`:** one added to a running game has frozen it.
 
 ## Run
 
     P=docs/testing/probes/modern_wars_2026_12_31
     # with `start` as for any check in the 1946 start, as Sweden:
+    --add-mod '<variant folder>' --add-mod '<1946 start folder>' \
     --setup mw_setup=$P/mw_setup.txt --setup mw_war=$P/mw_war.txt --setup mw_list=$P/mw_list.txt
 
 1. `run-setup mw_setup`, `advance 35`, `run-setup mw_list`: the armies before the war. Note the battalions.

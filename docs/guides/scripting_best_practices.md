@@ -7425,6 +7425,15 @@ One bad line in a `common/defines/` block loses the later lines of the same bloc
 
 Vanilla's month names are plain loc keys (`JANUARY` ... `DECEMBER`), and a custom localization can name them, but `MAY` reads "Maya": the country tag has the same key. Use the mod's `te_month_may` for May. To print a deadline kept as a `te_history_month_index` (year × 12, January 0), take the month with `modulo = 12` and the year with `(index − month) / 12` (`te_pa_pledge_due_values.txt`), and print the year `|0`. `test_private_actors_pledge_je.py` checks the months.
 
+## A Bloc's Survival and Weakness Are Scripted Rules; Its Succession and Expulsions Are Defines for Every Bloc
+
+`common/scripted_rules/00_scripted_rules.txt` decides whether a leader may go on leading (`can_lead_power_bloc`, root a country: when it
+turns false the bloc ends) and whether a bloc is weak (`is_weak_power_bloc`, root the bloc: cohesion halved). Both can test the bloc's identity.
+Leverage to join is asked for by three separate gates in vanilla (invite, join, the treaty article), each replaceable. Leadership
+struggles, the AI's thresholds to leave and to expel, and the cohesion drift are defines, one figure for all blocs. An AI member's
+wish to leave is the *invitation's* `accept_score` run on itself, so a term added there moves both. Written up in
+`docs/systems/mod_systems/power_blocs.md` § "Diplomatic Framework" (2026-12-31, read from the 1.15.3 files; not yet watched in a game).
+
 ## Faster Advances Are `unit_occupation_mult`; the Provinces Captured and Lost Modifiers May Do Nothing (1.15)
 
 The 1.15 battle victory breakdown lists three things that decide how much ground a won battle takes: a base, the Unit State Occupation Modifier (`unit_occupation_mult`) and a minimum. `unit_provinces_captured_mult` and `unit_provinces_lost_mult` are still registered and still in vanilla's files, but no line of the breakdown reads them, so they are probably dead (read from the localization, 2026-12-31; not tested in a game). Use `unit_occupation_mult` for a unit or technology that is to advance faster, and `unit_army_defense_mult` for one that is to hold.
