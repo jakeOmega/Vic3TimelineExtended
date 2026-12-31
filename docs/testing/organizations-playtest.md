@@ -125,9 +125,19 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     On 2026-12-31 its size read as none; mended since, not seen: `error.log` has no `te_io_relief_effects.txt` line after an appeal's first month.
 42. The host goes to war: next month another member has the 15 prestige and the old host doesn't. A member that turns to Total War in a war is voted on once a year.
 43. The page with 60 or more members: it opens and scrolls without a stutter (every outsider is a possible member, more than any organization before it).
-49. Joint projects (2026-12-31), AI game to about 1900: `debug.log` has `project_begun`, and some years later `project_done` with the self-check
-    `te_io_joint_built` OK. If nothing begins, the holder of Sinai or Panama never sits down: raise its +40 in `te_io_why_joint`.
+44. Dues for poorer members (2026-12-30): what the page says you pay a year matches twelve months of the treasury, and the sums of all members'
+    payments and receipts come out even (console: read `te_io_dp` and `te_io_dq`, and one poor member's treasury across a month's pulse).
+45. The fund for members under attack: `te_io_fu` falls by what an attacked member gets, stops rising at five years of dues, and comes back to the members when
+    the dues are voted down and when the organization ends.
+46. The chair: a year apart, `debug.log` shows `TE_ORGANIZATIONS chair` with another country each time and none twice before all have had a turn. When the country in the chair is
+    annexed or has a revolution, somebody holds it within a month.
+47. Vetoes in an observer game: `TE_ORGANIZATIONS veto` appears now and then. If most big decisions die of one, lower the 1.5 in `te_io_veto_chance`.
+48. AI founders' sets: over an observer game not all new organizations have the same rules, and some with dues still find members. If those with dues empty out,
+    lower the 12 in `te_io_dues_view` and its copy.
+49. Joint projects (2026-12-31), AI game to about 1900: `debug.log` has `project_begun`, and some years later `project_done`. (The self-check
+    `te_io_joint_built` was OK for the tunnel and the station on 2026-12-31; a canal hasn't been seen.) If nothing begins, the holder of Sinai or Panama never sits down: raise its +40 in `te_io_why_joint`.
 50. A project in progress: the members' weekly payments (budget, Cultural Hegemony) add up to what the page's paid sum grows by, and they stop the month it is finished.
+    With its page open, `error.log` stays quiet: the page wrote 12,000 lines a second on 2026-12-31, mended since, not seen.
 51. The host leaves after the work is finished: the rewards are gone within a month, it has the 10 infamy once and not each month, and both sides of it are back if it rejoins.
 52. Shared intelligence (2026-12-31), two members: their bonus is the same three months running. If it creeps up, `te_ta_intelligence_own` isn't
     taking off `te_io_si_ic`, and the members are counting each other's gain.

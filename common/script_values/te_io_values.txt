@@ -130,6 +130,18 @@ te_io_strength_raw = {
 			add = 0.5
 		}
 	}
+	# Dues that pay for it (rule 16).
+	if = {
+		limit = { var:te_io_u_16 ?= 3 }
+		if = {
+			limit = { var:te_io_u_15 ?= 2 }
+			add = 0.25
+		}
+		else_if = {
+			limit = { var:te_io_u_15 ?= 3 }
+			add = 0.5
+		}
+	}
 }
 te_io_strength = {
 	value = te_io_strength_raw
@@ -1250,8 +1262,19 @@ te_io_why_veto = {
 		limit = { scope:te_io_o.var:te_io_u_2 = 3 }
 		add = 5
 	}
+	# Or a great power can stop it: good for them, less so for the rest.
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_2 = 4 }
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			add = 10
+		}
+		else = {
+			add = -5
+		}
+	}
 }
-# Only one may propose, and it isn't this one.
+# Only one may propose, and it isn't this one; or each has its turn, the small ones too.
 te_io_why_leader = {
 	value = 0
 	if = {
@@ -1260,6 +1283,17 @@ te_io_why_leader = {
 			NOT = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
 		}
 		add = -5
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_8 = 3 }
+		if = {
+			limit = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
+			add = -5
+		}
+		else_if = {
+			limit = { country_rank < rank_value:major_power }
+			add = 5
+		}
 	}
 }
 # Called less often.
@@ -1351,6 +1385,8 @@ te_io_why_asks = {
 		}
 	}
 }
+# What its dues cost it and what they do for it (te_io_rules_values.txt).
+te_io_why_dues = { value = te_io_dues_view }
 te_io_st_terms = {
 	value = te_io_why_say
 	add = te_io_why_door
@@ -1362,6 +1398,7 @@ te_io_st_terms = {
 	add = te_io_why_subjects
 	add = te_io_why_strength
 	add = te_io_why_asks
+	add = te_io_why_dues
 }
 # What a new rule on subjects would do to it. Under "none" a subject loses its seat and an
 # overlord a friend's; under "with their overlord" a subject loses its vote.
@@ -1460,7 +1497,10 @@ te_io_mul_for = {
 	else_if = {
 		limit = {
 			te_io_undoes = no
-			var:te_io_u_2 = 2
+			OR = {
+				var:te_io_u_2 = 2
+				var:te_io_u_2 = 4
+			}
 		}
 		value = 2
 	}
@@ -1594,6 +1634,18 @@ te_io_op_need = {
 			scope:te_io_o.var:te_io_mr = 9
 		}
 		add = te_io_subjects_new
+	}
+	# Who proposes, who may veto, and the dues.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 6
+			OR = {
+				scope:te_io_o.var:te_io_mr = 2
+				scope:te_io_o.var:te_io_mr = 8
+				scope:te_io_o.var:te_io_mr >= 15
+			}
+		}
+		add = te_io_order_need
 	}
 	# It has an embargo of its own on a member.
 	else_if = {
