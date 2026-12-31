@@ -302,7 +302,8 @@ country gives cause when it:
 - opened a war of aggression against a recognized country, until two years after
   that war ends;
 - ran a nuclear weapons program in the last year, unless a freeze or a
-  disarmament has ended it;
+  disarmament has ended it, or holds a bomb in breach of the Non-Proliferation
+  Treaty;
 - owes you for property it seized;
 - reached Pariah by its infamy and hasn't fallen below Infamous since.
 
@@ -321,6 +322,10 @@ half of it closed, the target has 30% less trade advantage, 15% less trade
 capacity and pays 20% more interest. A rival acting alone does little, so bring
 your organization (see [Acting against or embargoing a
 country](#acting-against-or-embargoing-a-country)).
+
+While either country sanctions the other, they can't sign trade privileges or
+investment rights with each other. If you already have such a treaty with a
+country, end it before you lay sanctions.
 
 When the cause is gone, AI countries lift theirs, and you are asked. Once you
 have kept sanctions for five years, a petition may offer the Sanctions Act, an

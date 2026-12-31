@@ -61,9 +61,19 @@ class EmbargoTest(unittest.TestCase):
         need, need_vanilla = pact.pop("requirement_to_maintain"), theirs["requirement_to_maintain"]
         self.assertEqual(len(need), len(need_vanilla))
         changed = [json.dumps(b) for a, b in zip(need, need_vanilla) if a != b]
-        self.assertEqual(len(changed), 2)
+        self.assertEqual(len(changed), 3)
         self.assertIn("has_diplomatic_relevance", changed[0])
         self.assertIn("relations_threshold:poor", changed[1])
+        self.assertIn("has_treaty_foreign_investment_rights_with", changed[2])
+        for a, b in zip(need, need_vanilla):
+            self.assertEqual("te_sx_stands" in json.dumps(a), a != b)
+        # On record they outlive the two treaties that rule an embargo out.
+        possible, theirs_possible = ours.pop("possible")[1], vanilla.pop("possible")[1]
+        waived = [one[1] for one in possible["OR"]]
+        for one in waived:
+            self.assertIn("te_sx_sanctions", one)
+        nots = [one["NOT"] for one in waived] + [possible["NOT"]]
+        self.assertEqual(nots, theirs_possible["NOT"])
         theirs = {k: v for k, v in theirs.items() if k != "requirement_to_maintain"}
         self.assertEqual(pact, theirs)
         for key in vanilla:
@@ -72,6 +82,15 @@ class EmbargoTest(unittest.TestCase):
 
     def test_sorts_before_a_companions_own(self):
         self.assertLess("te_embargo.txt", "te_modern_start_embargo.txt")
+
+
+class TreatiesTest(unittest.TestCase):
+    def test_no_deal_that_rules_an_embargo_out_is_signed_under_sanctions(self):
+        text = code("common/treaty_articles/133_members_deals.txt") + code("common/treaty_articles/134_ordinary_deals.txt")
+        for name in ("te_favored_nation", "te_freedom_of_establishment", "REPLACE:trade_privilege", "REPLACE:foreign_investment_rights"):
+            body = re.search(rf"^{name} = \{{(.*?)^\}}", text, re.M | re.S).group(1)
+            self.assertEqual(body.count("te_sx_may_deal = yes"), 1, name)
+            self.assertIn("te_sx_may_deal", re.search(r"^\tcan_ratify = \{(.*?)^\t\}", body, re.M | re.S).group(1), name)
 
 
 class CausesTest(unittest.TestCase):

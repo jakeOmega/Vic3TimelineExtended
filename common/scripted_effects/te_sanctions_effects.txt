@@ -5,7 +5,8 @@
 #
 # On the target:
 #   te_sx_c1     it holds land taken by war from te_sx_from, or took a country whole (te_sx_gone)
-#   te_sx_c2     its nuclear program runs, or did in the last year
+#   te_sx_c2     its nuclear program runs, or it holds a bomb in breach of the treaty, or did in the last year
+#   te_sx_npt_broken  it built its first bomb as a party to the treaty (nuclear_weapon_effects.txt)
 #   te_sx_c3     it owes for property it seized: te_nz_claimant
 #   te_sx_c4     its infamy reached Pariah and hasn't fallen below Infamous since
 #   te_sx_c5     it opened a war of aggression, which goes on or ended within te_sx_war_days
@@ -160,7 +161,10 @@ te_sx_causes = {
 	if = {
 		limit = {
 			has_game_rule = nuclear_weapons_enabled
-			nuclear_program_is_proliferating = yes
+			OR = {
+				nuclear_program_is_proliferating = yes
+				te_sx_bomb_breach = yes
+			}
 		}
 		set_variable = { name = te_sx_c2 days = te_sx_bomb_days }
 	}

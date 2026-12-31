@@ -60,6 +60,24 @@ te_sx_sanctions = {
 	has_variable_list = te_sx_on
 	is_target_in_variable_list = { name = te_sx_on target = $ON$ }
 }
+# A treaty being signed: neither of the two countries sanctions the other. Asked by the articles that rule an embargo out.
+te_sx_may_deal = {
+	scope:source_country = { NOT = { te_sx_sanctions = { ON = scope:target_country } } }
+	scope:target_country = { NOT = { te_sx_sanctions = { ON = scope:source_country } } }
+}
+# Country scope: it holds a bomb in breach of the Non-Proliferation Treaty: built outside it while it stood, and still outside,
+# or built as a party to it. One that was armed before the treaty holds its bomb lawfully.
+te_sx_bomb_breach = {
+	un_propose_npt_in_force = yes
+	has_modifier = nuclear_power
+	OR = {
+		has_variable = te_sx_npt_broken
+		AND = {
+			has_variable = un_npt_built_outside
+			NOT = { has_variable = un_nonproliferation_modifier_on }
+		}
+	}
+}
 # The embargo needs neither relevance nor bad relations, and the AI doesn't end it. ROOT = who lays it, scope:target_country.
 te_sx_stands = {
 	OR = {
