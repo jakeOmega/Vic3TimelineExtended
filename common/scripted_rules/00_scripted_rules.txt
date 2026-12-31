@@ -25,12 +25,20 @@ can_form_power_bloc = {
 
 # Root = Country
 can_lead_power_bloc = {
-	country_rank >= rank_value:major_power
+	# TE: a Diplomatic Framework stands on its members' combined weight, so it outlives a leader that has lost its rank
+	OR = {
+		country_rank >= rank_value:major_power
+		te_df_stands_together = { RANK = major_power }
+	}
 }
 
 # Root = Power Bloc
 is_weak_power_bloc = {
 	power_bloc_is_weak = yes
+	# TE: nor is it weak while the members together weigh as much as a great power
+	NOT = {
+		power_bloc_leader ?= { te_df_stands_together = { RANK = great_power } }
+	}
 }
 
 # Checks if any diplomatic play is possible against the target country

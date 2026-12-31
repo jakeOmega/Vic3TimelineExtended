@@ -5,6 +5,24 @@ What only the running game can show for the Creditors' Consortium and the Resear
 the play-test before a release works through it. Each self-check prints one `TE_SELF_CHECK OK|BROKEN <name>`
 line to `debug.log` once a game; the fallback for each is in its table.
 
+## Diplomatic Framework
+
+System: `docs/systems/mod_systems/power_blocs.md` § "Diplomatic Framework". A long AI run prints one
+`TE_DIPLOMATIC_FRAMEWORK census` line a year for each union, with every cohesion term.
+
+| # | Check | How | Expected |
+|---|---|---|---|
+| DF1 | AI members stay and AI leaders keep them | The census lines of a long run | Members don't fall away year after year at a cohesion of 20 to 40. If they do, raise `te_df_ai_belongs` |
+| DF2 | AI unions grow, but not without end | The same lines | A few entries a decade among neighbors. If none, lower `te_df_consent_share` or raise `te_df_opinion_base`; if a union takes in a continent in ten years, raise the weight of `te_df_pace` |
+| DF3 | The threat rises and fades | `threat=` in the lines around a great power's war | Up within a month of a war on a member's border, gone about five years after it |
+
+### Self-checks
+
+| Self-check | OK means | BROKEN means | Fallback |
+|---|---|---|---|
+| `df_tenure` | `tenure_in_current_power_bloc_years` reads as a value: a leader of a year or more reads at least 1 | It reads 0, so years together add nothing | Build `te_df_member_years` from comparisons, one `if` for each three years |
+| `df_standing` | The bloc stands a month after its leader fell below major power | The bloc was gone within the month, so the rule isn't read as expected (void if the leader dissolved it) | None in script: say in the identity's text that the leader's rank decides |
+
 ## Creditors' Consortium
 
 System: `docs/systems/mod_systems/power_blocs.md` § "Creditors' Consortium". Script: `te_creditors_consortium_*.txt`.
