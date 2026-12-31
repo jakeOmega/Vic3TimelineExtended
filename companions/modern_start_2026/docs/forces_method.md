@@ -93,8 +93,13 @@ Australia's, Canada's and North Korea's among them, had no shipyard, so they cou
 level at its naval base, which the economy model doesn't count. Run `tools/build_supply_ships.py` again after `build_economy.py`: it gives a yard only to
 those that still have none. A yard with a stopped queue does keep up the pool: Ukraine's 23 were still there after five months.
 
-Fleets and armies themselves open with full supplies. Not yet played: the check `modern_start_supply_ships` in February and September says whether the pools are kept
-up, and logs the idle ships of four countries. An AI that has over 1.5 times what it wants stops building, and over twice, scraps ten at a time.
+Fleets and armies themselves open with full supplies. In game 30, the first with these stocks, the United States still had all 4,100 on September 1, and the
+27 ships it kept 2,800 away from July on, with 1,534 of them, had full supplies and organization. The added yards cost little: in July Bahrain spent
+5,700 of its 66,000 a week on ships, the largest share, and still ran a surplus. New yards open empty, so a few pools shrank in January and grew again. Only
+North Korea's stayed smaller, 95 of 130: its yard has a fifth of its workers. That still carries its whole fleet 700 out, and the
+stock stays at 130, since a smaller one would shrink too. North Korea was past its debt limit by July in game 25 as well, without a yard.
+
+The check `modern_start_supply_ships` in April and September says whether the pools are kept up, and logs the idle ships of four countries. An AI that has over 1.5 times what it wants stops building, and over twice, scraps ten at a time.
 
 ## Nuclear weapons
 
