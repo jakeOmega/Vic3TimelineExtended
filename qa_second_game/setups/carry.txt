@@ -1,0 +1,12 @@
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			var:te_io_f ?= c:FRA
+			var:te_io_k ?= 4
+		}
+		save_scope_as = te_io_o
+		set_variable = { name = te_io_y value = 9000 }
+		set_variable = { name = te_io_ml value = 1 }
+	}
+}

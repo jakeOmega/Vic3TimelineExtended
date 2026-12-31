@@ -1,0 +1,19 @@
+c:FRA = {
+	set_variable = { name = te_io_pk value = 9 }
+	set_variable = { name = te_io_pb value = 5 }
+	te_io_draft = yes
+	remove_variable = te_io_pk
+	remove_variable = te_io_pb
+}
+scope:te_io_o = {
+	if = {
+		limit = { has_variable_list = te_io_w }
+		clear_variable_list = te_io_w
+	}
+}
+c:GBR = { save_scope_as = te_io_c }
+te_io_join = yes
+c:PRU = { save_scope_as = te_io_c }
+te_io_join = yes
+te_io_activate = yes
+debug_log = "TE_QA2 si founded"

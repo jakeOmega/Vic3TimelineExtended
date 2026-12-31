@@ -1,0 +1,16 @@
+every_country = {
+	limit = { has_variable = te_io_pa }
+	debug_log = "TE_QA2 hs attacked=[THIS.GetCountry.GetNameNoFormatting]"
+	if = {
+		limit = { has_variable_list = te_io_pn }
+		debug_log = "TE_QA2 hs sat_in_defense=yes"
+	}
+	if = {
+		limit = { has_variable_list = te_io_pc }
+		debug_log = "TE_QA2 hs called=yes"
+	}
+}
+every_country = {
+	limit = { has_war_with = c:RUS }
+	debug_log = "TE_QA2 hs at_war_with_russia=[THIS.GetCountry.GetNameNoFormatting]"
+}

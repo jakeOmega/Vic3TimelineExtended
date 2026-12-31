@@ -1,0 +1,18 @@
+c:GBR ?= {
+	random_scope_state = {
+		limit = { te_io_lies_1 = no }
+		save_scope_as = te_qa_far
+	}
+}
+if = {
+	limit = { exists = scope:te_qa_far }
+	c:USA = {
+		create_diplomatic_play = {
+			target_state = scope:te_qa_far
+			type = dp_conquer_state
+			escalation = 90
+		}
+	}
+	scope:te_qa_far = { debug_log = "TE_QA2 hs colony=[THIS.GetState.GetNameNoFormatting]" }
+}
+else = { debug_log = "TE_QA2 hs no colony" }

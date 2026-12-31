@@ -1,0 +1,22 @@
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = { te_io_is_joint = yes }
+		save_scope_as = te_io_o
+		debug_log = "TE_QA2 project work=[THIS.Var('te_io_jp').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] bill=[THIS.Var('te_io_jpb').GetValue|0] paid=[THIS.Var('te_io_jpd').GetValue|0] rate=[THIS.Var('te_io_jpr').GetValue|4] waiting=[THIS.Var('te_io_jpw').GetValue|0] finished=[THIS.Var('te_io_jpf').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		every_in_list = {
+			variable = te_io_m
+			set_variable = { name = te_qa_g value = gdp }
+			set_variable = { name = te_qa_l value = te_io_jp_level }
+			set_variable = { name = te_qa_p value = te_io_jp_paid }
+			set_variable = { name = te_qa_q value = te_io_jp_reward }
+			set_variable = { name = te_qa_e value = te_io_jp_effort }
+			debug_log = "TE_QA2 project_member=[THIS.GetCountry.GetNameNoFormatting] gdp=[THIS.Var('te_qa_g').GetValue|0] level=[THIS.Var('te_qa_l').GetValue|0] week=[THIS.Var('te_io_v_jpd').GetValue|2] paid=[THIS.Var('te_qa_p').GetValue|2] part=[THIS.Var('te_qa_e').GetValue|4] reward=[THIS.Var('te_qa_q').GetValue|4]"
+			remove_variable = te_qa_g
+			remove_variable = te_qa_l
+			remove_variable = te_qa_p
+			remove_variable = te_qa_q
+			remove_variable = te_qa_e
+		}
+	}
+}

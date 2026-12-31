@@ -1,0 +1,1 @@
+c:RUS = { set_variable = { name = te_io_ch_ag value = 1 days = 730 } }

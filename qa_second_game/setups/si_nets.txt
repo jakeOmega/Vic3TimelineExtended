@@ -1,0 +1,18 @@
+c:SPA = { save_scope_as = te_qa_t }
+c:GBR = {
+	covert_net_create = { TARGET = scope:te_qa_t }
+	every_in_list = {
+		variable = iw_nets
+		limit = { var:iw_target ?= scope:te_qa_t }
+		set_variable = { name = iw_net_strength value = 80 }
+	}
+}
+c:GBR = { save_scope_as = te_qa_t }
+c:AUS = {
+	covert_net_create = { TARGET = scope:te_qa_t }
+	every_in_list = {
+		variable = iw_nets
+		limit = { var:iw_target ?= scope:te_qa_t }
+		set_variable = { name = iw_net_strength value = 80 }
+	}
+}

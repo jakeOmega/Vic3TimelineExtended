@@ -1,0 +1,24 @@
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			var:te_io_f ?= c:FRA
+			var:te_io_k ?= 4
+		}
+		save_scope_as = te_io_o
+		set_variable = { name = te_io_u_16 value = 2 }
+		random_in_list = {
+			variable = te_io_m
+			limit = {
+				is_player = no
+				is_subject = no
+				country_rank < rank_value:major_power
+				NOT = { this = c:USA }
+			}
+			set_variable = { name = te_io_pa value = c:USA }
+			set_variable = { name = te_qa_g value = { value = gdp divide = 240 } }
+			debug_log = "TE_QA2 attacked=[THIS.GetCountry.GetNameNoFormatting] due=[THIS.Var('te_qa_g').GetValue|2]"
+			remove_variable = te_qa_g
+		}
+	}
+}

@@ -1,0 +1,19 @@
+c:FRA ?= {
+	random_scope_state = {
+		limit = {
+			te_io_lies_1 = yes
+			is_incorporated = yes
+			is_capital = no
+		}
+		save_scope_as = te_qa_near
+	}
+}
+c:RUS = {
+	create_diplomatic_play = {
+		target_state = scope:te_qa_near
+		type = dp_conquer_state
+		war = yes
+		escalation = 100
+	}
+}
+scope:te_qa_near = { debug_log = "TE_QA2 hs home=[THIS.GetState.GetNameNoFormatting]" }

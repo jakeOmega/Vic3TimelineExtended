@@ -1,0 +1,35 @@
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			var:te_io_f ?= c:FRA
+			var:te_io_k ?= 4
+		}
+		save_scope_as = te_io_o
+		set_variable = { name = te_qa_out value = 0 }
+		set_variable = { name = te_qa_in value = 0 }
+		every_in_list = {
+			variable = te_io_m
+			limit = { has_variable = te_qa_w }
+			set_variable = {
+				name = te_qa_d
+				value = { value = gold_reserves subtract = principal subtract = var:te_qa_w }
+			}
+			save_scope_as = te_qa_c
+			if = {
+				limit = { var:te_qa_d < 0 }
+				scope:te_io_o = { change_variable = { name = te_qa_out add = scope:te_qa_c.var:te_qa_d } }
+			}
+			else_if = {
+				limit = { var:te_qa_d > 0 }
+				scope:te_io_o = { change_variable = { name = te_qa_in add = scope:te_qa_c.var:te_qa_d } }
+			}
+			debug_log = "TE_QA2 member=[THIS.GetCountry.GetNameNoFormatting] change=[THIS.Var('te_qa_d').GetValue|2]"
+			remove_variable = te_qa_w
+			remove_variable = te_qa_d
+		}
+		debug_log = "TE_QA2 dues out=[THIS.Var('te_qa_out').GetValue|2] in=[THIS.Var('te_qa_in').GetValue|2] month=[THIS.Var('te_io_dp').GetValue|2] asked=[THIS.Var('te_io_dq').GetValue|4] date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_variable = te_qa_out
+		remove_variable = te_qa_in
+	}
+}

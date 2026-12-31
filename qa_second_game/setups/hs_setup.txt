@@ -1,0 +1,23 @@
+c:GBR ?= {
+	set_variable = { name = te_io_pk value = 1 }
+	set_variable = { name = te_io_pb value = 6 }
+	te_io_draft = yes
+	remove_variable = te_io_pk
+	remove_variable = te_io_pb
+}
+scope:te_io_o = {
+	set_variable = { name = te_io_rg value = 1 }
+	set_variable = { name = te_io_hr value = 1 }
+	set_variable = { name = te_io_u_4 value = 3 }
+	set_variable = { name = te_io_rd value = 100 }
+	set_variable = { name = te_io_nm value = 901 }
+	add_to_variable_list = { name = te_io_l target = c:GBR }
+	add_to_variable_list = { name = te_io_l target = c:BEL }
+	add_to_variable_list = { name = te_io_l target = c:FRA }
+}
+c:BEL = { save_scope_as = te_io_c }
+te_io_join = yes
+c:FRA = { save_scope_as = te_io_c }
+te_io_join = yes
+te_io_activate = yes
+debug_log = "TE_QA2 hs founded"

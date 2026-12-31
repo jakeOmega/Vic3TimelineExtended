@@ -1,0 +1,11 @@
+c:GBR = {
+	add_technology_researched = globalization
+	random_scope_state = {
+		limit = { state_region = s:STATE_HOME_COUNTIES }
+		if = {
+			limit = { can_construct_building = building_wonder_channel_tunnel }
+			debug_log = "TE_QA2 lock tunnel=open"
+		}
+		else = { debug_log = "TE_QA2 lock tunnel=locked" }
+	}
+}

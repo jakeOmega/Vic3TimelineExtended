@@ -1,0 +1,43 @@
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			var:te_io_f ?= c:FRA
+			var:te_io_k ?= 4
+		}
+		save_scope_as = te_io_o
+		every_in_list = {
+			variable = te_io_m
+			limit = { te_io_pays_dues = yes }
+			add_treasury = {
+				value = te_io_due_now
+				multiply = -1
+			}
+		}
+		if = {
+			limit = { var:te_io_u_16 = 1 }
+			every_in_list = {
+				variable = te_io_m
+				limit = {
+					te_io_brought = no
+					te_io_aid_now > 0
+				}
+				add_treasury = te_io_aid_now
+			}
+		}
+		else_if = {
+			limit = { var:te_io_u_16 = 2 }
+			if = {
+				limit = { NOT = { has_variable = te_io_fu } }
+				set_variable = { name = te_io_fu value = 0 }
+			}
+			change_variable = {
+				name = te_io_fu
+				add = {
+					value = var:te_io_dp
+					multiply = var:te_io_dq
+				}
+			}
+		}
+	}
+}

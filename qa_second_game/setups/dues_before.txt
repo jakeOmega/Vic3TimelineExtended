@@ -1,0 +1,30 @@
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			var:te_io_f ?= c:FRA
+			var:te_io_k ?= 4
+		}
+		save_scope_as = te_io_o
+		te_io_dues_mean = yes
+		te_io_dues_reckon = yes
+		every_in_list = {
+			variable = te_io_m
+			set_variable = {
+				name = te_qa_w
+				value = { value = gold_reserves subtract = principal }
+			}
+			set_variable = { name = te_qa_p value = te_io_due_now }
+			set_variable = { name = te_qa_a value = te_io_aid_now }
+			set_variable = { name = te_qa_u value = 0 }
+			if = {
+				limit = { is_country_type = unrecognized }
+				set_variable = { name = te_qa_u value = 1 }
+			}
+			debug_log = "TE_QA2 share=[THIS.GetCountry.GetNameNoFormatting] unrecognized=[THIS.Var('te_qa_u').GetValue|0] pays=[THIS.Var('te_qa_p').GetValue|2] gets=[THIS.Var('te_qa_a').GetValue|2]"
+			remove_variable = te_qa_p
+			remove_variable = te_qa_a
+			remove_variable = te_qa_u
+		}
+	}
+}

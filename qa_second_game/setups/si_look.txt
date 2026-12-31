@@ -1,0 +1,32 @@
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = { te_io_is_intel = yes }
+		save_scope_as = te_io_o
+		debug_log = "TE_QA2 pool members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		if = {
+			limit = { has_variable = te_io_si_lk }
+			debug_log = "TE_QA2 pool_leak=[THIS.Var('te_io_si_lk').GetCountry.GetNameNoFormatting]"
+		}
+		every_in_list = {
+			variable = te_io_m
+			set_variable = { name = te_qa_i value = intelligence_capacity_total }
+			set_variable = { name = te_qa_o value = te_ta_intelligence_own }
+			set_variable = { name = te_qa_s value = te_ta_intelligence_share }
+			set_variable = { name = te_qa_l value = te_io_si_level }
+			debug_log = "TE_QA2 pool_member=[THIS.GetCountry.GetNameNoFormatting] bonus=[THIS.Var('te_io_v_int').GetValue|2] capacity=[THIS.Var('te_qa_i').GetValue|2] own=[THIS.Var('te_qa_o').GetValue|2] share=[THIS.Var('te_qa_s').GetValue|3] level=[THIS.Var('te_qa_l').GetValue|1]"
+			remove_variable = te_qa_i
+			remove_variable = te_qa_o
+			remove_variable = te_qa_s
+			remove_variable = te_qa_l
+		}
+	}
+}
+every_country = {
+	limit = { has_variable_list = iw_ops }
+	every_in_list = {
+		variable = iw_ops
+		limit = { has_variable = iw_det_watch }
+		debug_log = "TE_QA2 op against=[THIS.Var('iw_target').GetCountry.GetNameNoFormatting] chance=[THIS.Var('iw_detect').GetValue|2] net=[THIS.Var('iw_det_net').GetValue|2] their_net=[THIS.Var('iw_det_their_net').GetValue|2] watch=[THIS.Var('iw_det_watch').GetValue|0]"
+	}
+}

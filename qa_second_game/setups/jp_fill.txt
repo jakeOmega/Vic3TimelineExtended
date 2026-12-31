@@ -1,0 +1,32 @@
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			te_io_is_joint = yes
+			has_variable = te_io_jpb
+			var:te_io_jpd > 0
+			NOT = { has_variable = te_io_jpf }
+		}
+		save_scope_as = te_io_o
+		set_variable = { name = te_qa_f value = { value = var:te_io_jpb divide = var:te_io_jpd } }
+		every_in_list = {
+			variable = te_io_m
+			if = {
+				limit = {
+					scope:te_io_o.var:te_io_jp = 3
+					has_variable = te_io_jpy_3
+				}
+				set_variable = { name = te_io_jpy_3 value = { value = var:te_io_jpy_3 multiply = scope:te_io_o.var:te_qa_f } }
+			}
+			if = {
+				limit = {
+					scope:te_io_o.var:te_io_jp = 4
+					has_variable = te_io_jpy_4
+				}
+				set_variable = { name = te_io_jpy_4 value = { value = var:te_io_jpy_4 multiply = scope:te_io_o.var:te_qa_f } }
+			}
+		}
+		set_variable = { name = te_io_jpd value = var:te_io_jpb }
+		remove_variable = te_qa_f
+	}
+}

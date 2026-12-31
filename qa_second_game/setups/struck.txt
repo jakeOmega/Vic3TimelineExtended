@@ -1,0 +1,1 @@
+c:BEL ?= { every_scope_state = { set_variable = { name = te_aw_city value = 0.5 } } }

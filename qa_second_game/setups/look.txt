@@ -1,0 +1,15 @@
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			var:te_io_f ?= c:FRA
+			var:te_io_k ?= 4
+		}
+		save_scope_as = te_io_o
+		debug_log = "TE_QA2 look members=[THIS.Var('te_io_n').GetValue|0] rules=[THIS.Var('te_io_u_1').GetValue|0],[THIS.Var('te_io_u_2').GetValue|0],[THIS.Var('te_io_u_3').GetValue|0],[THIS.Var('te_io_u_4').GetValue|0],[THIS.Var('te_io_u_5').GetValue|0],[THIS.Var('te_io_u_6').GetValue|0],[THIS.Var('te_io_u_7').GetValue|0],[THIS.Var('te_io_u_8').GetValue|0],[THIS.Var('te_io_u_9').GetValue|0],[THIS.Var('te_io_u_10').GetValue|0],[THIS.Var('te_io_u_11').GetValue|0],[THIS.Var('te_io_u_12').GetValue|0],[THIS.Var('te_io_u_13').GetValue|0],[THIS.Var('te_io_u_14').GetValue|0],[THIS.Var('te_io_u_15').GetValue|0],[THIS.Var('te_io_u_16').GetValue|0] chair=[THIS.Var('te_io_ch').GetCountry.GetNameNoFormatting] months=[THIS.Var('te_io_cm').GetValue|0] motion=[THIS.Var('te_io_mt').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		if = {
+			limit = { has_variable = te_io_fu }
+			debug_log = "TE_QA2 fund=[THIS.Var('te_io_fu').GetValue|2]"
+		}
+	}
+}

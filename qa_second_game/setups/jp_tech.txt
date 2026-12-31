@@ -1,0 +1,2 @@
+c:GBR = { add_technology_researched = globalization }
+c:FRA = { add_technology_researched = satellite_communications }
