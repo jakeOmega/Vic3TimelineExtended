@@ -237,6 +237,7 @@ te_df_join_votes_for = {
 # ---- What the AI makes of a seat. ROOT: the country invited, or a member asking itself whether to stay (the engine
 # asks both by the invitation's score); scope:actor, the leader ----
 te_df_ai_rank_floor = -20
+te_df_ai_attitude_floor = -50		# a sitting member on fair terms with the leader; vanilla's -1000 for a hostile one ends any bloc
 te_df_ai_gdp_cap_member = 30
 te_df_ai_gdp_cap_candidate = 60
 te_df_ai_cohesion_loss_floor = -40

@@ -86,8 +86,8 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
 
 - **The European Union** is a power bloc of 27 members led by Germany, its largest economy. It is a
   [Diplomatic Framework](../../../docs/player_guide/09-diplomacy.md) with a shared market, and takes no new members before 2028. Its treaties
-  hold it together for twenty years, and until 2046 no AI member of such a union plans to conquer another. The euro members adopt the shared currency on the first day.
-  Denmark gets its opt-out then. The AI in Czechia, Hungary, Poland, Romania and Sweden waits until 2028 at least, and then goes by
+  hold it together for twenty years. The euro members adopt the shared currency on the first day.
+  Denmark gets its opt-out in February. The AI in Czechia, Hungary, Poland, Romania and Sweden waits until 2028 at least, and then goes by
   what its people think of the euro.
 - **NATO, the CSTO, ASEAN and the African Union** are [international organizations](../../../docs/player_guide/09-diplomacy.md#international-organizations),
   so a country can sit in one and in a power bloc too. Each country's loyalty grows with its years
@@ -97,9 +97,10 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
   NATO calls its members for an attack on home soil in Europe, North America or Turkey. An attack on the Falklands calls nobody.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
-- **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. Ten count as [sanctions](../../../docs/player_guide/09-diplomacy.md#sanctions-with-a-cause):
-  those on Russia, for the land it took from Ukraine, last while Ukraine claims it, and the four American ones stand by the Sanctions
-  Act, so as the United States you must repeal it first. The AI keeps the other four for five years. You may end yours.
+- **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. Twelve count as [sanctions](../../../docs/player_guide/09-diplomacy.md#sanctions-with-a-cause):
+  those on Russia, for the land it took from Ukraine, last while Ukraine claims it, Japan's and South Korea's on North Korea last while it keeps
+  its bombs, and the four American ones stand by the Sanctions Act, so as the United States you must repeal it first. The AI keeps the other two,
+  Germany's and Britain's on Iran, for five years. You may end yours.
 - **The United Nations** opens with its members, five permanent seats and the conventions in force.
 
 ### Nuclear weapons

@@ -25,6 +25,14 @@ te_sx_cause_t = {
 		localization_key = te_sx_cause_5_over
 	}
 	text = {
+		trigger = {
+			has_variable = te_sx_c2
+			nuclear_program_is_proliferating = no
+			te_sx_bomb_breach = yes
+		}
+		localization_key = te_sx_cause_2_breach
+	}
+	text = {
 		trigger = { has_variable = te_sx_c2 }
 		localization_key = te_sx_cause_2
 	}

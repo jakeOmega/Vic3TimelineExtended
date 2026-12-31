@@ -88,6 +88,10 @@ te_favored_nation = {
 			NOT = { te_md_drafted = { TYPE = trade_privilege } }
 		}
 		custom_tooltip = {
+			text = te_sx_no_deal_tt
+			te_sx_may_deal = yes
+		}
+		custom_tooltip = {
 			text = te_md_no_privileges_tt
 			scope:source_country = {
 				NOT = { te_md_ordinary_elsewhere = { TYPE = trade_privilege } }
@@ -289,6 +293,10 @@ te_freedom_of_establishment = {
 		custom_tooltip = {
 			text = te_md_draft_tt
 			NOT = { te_md_drafted = { TYPE = foreign_investment_rights } }
+		}
+		custom_tooltip = {
+			text = te_sx_no_deal_tt
+			te_sx_may_deal = yes
 		}
 		custom_tooltip = {
 			text = te_md_no_rights_tt

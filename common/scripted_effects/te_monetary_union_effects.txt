@@ -630,6 +630,9 @@ te_mon_selfcheck_union_issuer = {
 # caller. ROOT must be this country (the discovery's contract) — true from the
 # monthly update, the dashboard sgui and te_union.1.
 te_mon_effect_union_adopt = {
+	# A country can't both use the currency and be exempt from it, at 5% of its
+	# influence. te_mon_union_sync_opt_out mends one that already does.
+	te_mon_effect_union_drop_opt_out = yes
 	set_variable = { name = te_mon_union_member value = 1 }
 	set_variable = { name = te_mon_arr_scan value = 1 }
 	te_monetary_discover_arrangements = yes
@@ -716,7 +719,7 @@ te_mon_effect_union_drop_opt_out = {
 }
 
 # Keep the amendment and the promise in step. A country out of the bloc, one
-# that leads it, or one in a bloc without a common currency has nothing to be
+# that leads it, one that has adopted the currency, or one in a bloc without a common currency has nothing to be
 # exempt from, so the promise lapses. A leader that has lost its dial for a
 # while does not end it. A new monetary law comes without the old one's
 # amendments, so the amendment is put back on Fiat Money or Digital Currency.

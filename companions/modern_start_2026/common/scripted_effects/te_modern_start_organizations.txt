@@ -85,8 +85,7 @@ te_modern_start_log_danger = {
 				has_variable = te_io_th
 				exists = var:te_io_tn
 			}
-			var:te_io_tn = { save_scope_as = te_modern_start_feared }
-			debug_log = "TE_MODERN_START shared_danger [TimeKeeper.GetCurrentDate.GetString] | [THIS.Var('te_io_nm').GetValue|0] fears [SCOPE.sCountry('te_modern_start_feared').GetNameNoFormatting] danger=[THIS.Var('te_io_th').GetValue|0]"
+			debug_log = "TE_MODERN_START shared_danger [TimeKeeper.GetCurrentDate.GetString] | [THIS.Var('te_io_nm').GetValue|0] fears [THIS.Var('te_io_tn').GetCountry.GetTagName] danger=[THIS.Var('te_io_th').GetValue|0]"
 		}
 	}
 }
