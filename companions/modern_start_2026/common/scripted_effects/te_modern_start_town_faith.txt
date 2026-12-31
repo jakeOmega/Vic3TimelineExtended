@@ -11,10 +11,12 @@ te_modern_start_religious_town_here = {
 				has_technology_researched = decolonization
 				NOT = { has_law_or_variant = law_type:law_state_religion }
 			}
-			b:building_urban_center ?= { NOT = { has_active_production_method = pm_decentralized_religious_structures } }
 		}
 		set_variable = { name = te_modern_start_keep_off value = flag:pm_secular_society }
-		te_activate_production_method = { BUILDING = building_urban_center PM = pm_decentralized_religious_structures }
+		if = {
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_decentralized_religious_structures } } }
+			te_activate_production_method = { BUILDING = building_urban_center PM = pm_decentralized_religious_structures }
+		}
 	}
 }
 

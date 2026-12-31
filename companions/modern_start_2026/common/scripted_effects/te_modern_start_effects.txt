@@ -182,11 +182,11 @@ te_modern_start_switch_on = {
 # State scope: the same in one state, unless it was given another method of its own (te_modern_start_religious_town_here)
 te_modern_start_switch_on_here = {
 	if = {
-		limit = {
-			NOT = { var:te_modern_start_keep_off ?= flag:$PM$ }
-			b:$BUILDING$ ?= { NOT = { has_active_production_method = $PM$ } }
+		limit = { NOT = { var:te_modern_start_keep_off ?= flag:$PM$ } }
+		if = {
+			limit = { b:$BUILDING$ ?= { NOT = { has_active_production_method = $PM$ } } }
+			te_activate_production_method = { BUILDING = $BUILDING$ PM = $PM$ }
 		}
-		te_activate_production_method = { BUILDING = $BUILDING$ PM = $PM$ }
 	}
 }
 
