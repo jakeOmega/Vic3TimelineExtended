@@ -106,6 +106,7 @@ je_covert_warfare = {
 			limit = { NOT = { has_variable = iw_funding_level } }
 			set_variable = { name = iw_funding_level value = 0 }
 		}
+		# REVIEWED 2026-12-31: counted from the states each time, so a re-run writes today's figure.
 		set_variable = { name = te_institution_level_bur value = te_pa_pv_bur_unit_now }
 		# Agency experience starts at 0 (slice 5). Also seeded by the monthly
 		# pass, for saves whose entry was already active.
