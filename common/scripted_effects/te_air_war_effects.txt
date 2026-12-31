@@ -696,6 +696,62 @@ te_aw_ai_close_bases = {
 		remove_variable = te_aw_broke
 	}
 }
+# At war with an enemy in reach, an AI country that knows Missile Defense Systems builds Military Bases, a level a month, and
+# puts batteries on all it has: the engine builds none, so raids met no ground defense. The level stands at once and its
+# construction comes out of the treasury, as Air Bases' do: half of those left to the government's queue never came (test game,
+# 2026-12-31). Scope: an AI country. A method stays on after the war, where it guards against missiles.
+te_aw_ai_order_batteries = {
+	if = {
+		limit = {
+			te_aw_ai_needs_wings = yes
+			has_technology_researched = missile_defense_systems
+			in_default = no
+		}
+		if = {
+			limit = {
+				te_aw_ai_batteries_wanted >= 1
+				te_aw_ai_can_afford_battery = yes
+				any_scope_state = { te_aw_battery_site = yes }
+			}
+			ordered_scope_state = {
+				limit = { te_aw_battery_site = yes }
+				order_by = te_aw_battery_site_rank
+				position = 0
+				check_range_bounds = no
+				# The owner's levels are set, not added.
+				set_variable = { name = te_mb_new_lv value = 1 }
+				if = {
+					limit = { exists = b:building_military_base }
+					change_variable = { name = te_mb_new_lv add = b:building_military_base.level }
+				}
+				extended_timeline_build_specified_building_level = {
+					SPEC_TYPE = building_military_base
+					SPEC_LEVEL = var:te_mb_new_lv
+					SPEC_OWNER = owner
+				}
+				remove_variable = te_mb_new_lv
+			}
+			add_treasury = {
+				value = te_aw_ai_battery_build
+				multiply = -1
+			}
+		}
+		every_scope_state = {
+			limit = {
+				exists = b:building_military_base
+				b:building_military_base.level >= 1
+			}
+			if = {
+				limit = { owner = { has_technology_researched = directed_energy_defenses } }
+				te_activate_production_method = { BUILDING = building_military_base PM = pm_directed_energy_point_defense }
+			}
+			else_if = {
+				limit = { nd_state_has_missile_defense = no }
+				te_activate_production_method = { BUILDING = building_military_base PM = pm_missile_defense_battery }
+			}
+		}
+	}
+}
 te_aw_ai_order_base = {
 	# One level, there at once and its construction paid from the treasury (te_aw_ai_level_build),
 	# as garrisons are: in the government's queue half the countries that ordered one never got
