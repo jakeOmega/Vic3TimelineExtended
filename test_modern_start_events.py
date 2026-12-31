@@ -111,6 +111,22 @@ class ModernStartOldEvents(unittest.TestCase):
         vanilla = json.loads((REPO / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8"))["law_monarchy"]
         self.assertEqual(json.loads(json.dumps(parser.data["law_monarchy"])), vanilla)
 
+    def test_old_decisions_are_hidden(self):
+        decisions = read("common/decisions/te_modern_start_retired_decisions.txt")
+        bodies = dict(re.findall(r"^REPLACE:(\w+) = \{\n(.*?)^\}", decisions, re.M | re.S))
+        self.assertEqual(set(bodies), {"skyscraper_decision", "revive_olympic_games_decision"})
+        for name, body in bodies.items():
+            for part in ("is_shown", "possible"):
+                self.assertRegex(body, part + r" = \{\s*always = no\s*\}", name)
+        vanilla = json.loads((REPO / "vanilla_parsed/common/decisions.json").read_text(encoding="utf-8"))
+        flags = {"decision_move_capital_to_buda": "budapest_made_capital_var", "mon_build_biljarda": "biljarda_built",
+                 "france_annex_savoy": "fra_annexed_savoy", "sell_savoy": "fra_annexed_savoy",
+                 "princely_state_decision": "princely_state_decision_taken"}
+        for name, flag in flags.items():
+            self.assertIn(flag, str(vanilla[name]["is_shown"] if "is_shown" in vanilla[name] else vanilla[name][1]["is_shown"]), name)
+            self.assertRegex(self.extra + self.effects, rf"set_(global_)?variable = {flag}\b", name)
+        self.assertLessEqual(set(bodies), set(vanilla))
+
     def test_what_can_still_happen_is_not_retired(self):
         for name in ("je_state_and_revolution", "je_abolish_monarchy", "je_social_revolution", "je_andean_federation"):
             self.assertNotIn(f"REPLACE:{name} ", self.entries)
