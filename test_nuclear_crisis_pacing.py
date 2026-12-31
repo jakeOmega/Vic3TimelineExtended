@@ -102,18 +102,17 @@ class TestTabooInThreats(unittest.TestCase):
                 self.assertIn(exempt, guard, f"{name}: {exempt}")
             self.assertRegex(guard, r"NOT = \{\s*AND = \{", name)
 
-    def test_carrying_out_a_threat_follows_the_taboo(self):
-        body = option_body(strip_comments(read(CRISIS_EVENTS)), "nuclear_crisis.4.g")
-        chance = block(body, "ai_chance")
-        factors = [float(f) for f in re.findall(r"factor = ([\d.]+)", chance)]
-        # The taboo rungs, falling from x1.8 below 10 to x0.75 from 50.
-        self.assertEqual(factors[:5], [1.8, 1.6, 1.25, 0.92, 0.75])
-        # At the AI's own price, so a run of its own first uses doesn't loosen it.
-        self.assertIn("nd_taboo_price_value < 25", chance)
-        self.assertNotIn("nd_taboo_value", chance)
-        # An insurgency is a fifth as likely, and the justification still zeroes last.
-        self.assertRegex(chance, r"is_revolutionary = yes\s*is_secessionist = yes\s*\}\s*\}\s*\}\s*factor = 0\.2")
-        self.assertRegex(chance, r"nd_ai_nuclear_use_justified = \{ ENEMY = scope:nd_target \} \} \}\s*factor = 0\s*\}\s*$")
+    def test_carrying_out_a_threat_waits_for_the_decision(self):
+        """The taboo and the rest are weighed once, in the roll at the deadline (nuclear_first_use_values.txt)."""
+        events = strip_comments(read(CRISIS_EVENTS))
+        for event, option in (("nuclear_crisis.4", "nuclear_crisis.4.g"), ("nuclear_crisis.7", "nuclear_crisis.7.a")):
+            self.assertIn("nd_ai_weigh_first_use = { ENEMY = scope:nd_target CHANCE = nd_ai_fu_deadline }",
+                          block(block(events, event), "immediate"))
+            chance = block(option_body(events, option), "ai_chance")
+            self.assertRegex(chance, r"trigger = \{ nd_ai_nuclear_use_justified = \{ ENEMY = scope:nd_target \} \}"
+                                     r"\s*add = 1000")
+            self.assertNotIn("nd_taboo", chance)
+            self.assertEqual(re.findall(r"(?:base|add) = (\d+)", chance), ["0", "1000"])
 
 
 class TestStrikeEligibilityRecord(unittest.TestCase):
@@ -121,7 +120,7 @@ class TestStrikeEligibilityRecord(unittest.TestCase):
         observer = strip_comments(read(OBSERVER))
         trace = block(observer, "nd_log_strike_eligibility")
         for gate in ("nd_doctrine_permits_strike", "nd_pledge_permits_strike", "nd_war_law_permits_strategic_strike",
-                     "nd_forces_assembled = yes", "nd_ai_nuclear_use_justified",
+                     "nd_forces_assembled = yes", "nd_ai_first_use_open",
                      "is_target_in_variable_list = { name = nd_sel_logged", "add_to_variable_list = { name = nd_sel_logged",
                      "clear_variable_list = nd_sel_logged", "action=strike_eligible"):
             self.assertIn(gate, trace, gate)
