@@ -1055,6 +1055,55 @@ amendment_worker_board_seats = {
 	amendment_activism_multiplier = 0.5
 }
 
+# Party-Led Unions - the ruling party of a one-party state appoints the leaders
+# of the state's unions, so the Trade Unions' approval follows the approval of
+# the groups in government (te_plu_* in te_party_led_unions_values.txt, applied
+# monthly by te_party_led_unions_monthly): the Soviet unions from the 1920s, the
+# All-China Federation of Trade Unions, Vietnam's and Cuba's union federations.
+# Grievances the unions no longer carry go to political movements instead.
+# Parent Single-Party State, as People's Tribunals: whoever backs the party's
+# monopoly backs this, and a government group that doesn't can repeal it. The
+# monthly pulse lifts it when the party loses its monopoly. A start date gives
+# it to a country in history:
+# docs/systems/mod_systems/labor_association_laws.md, Party-Led Unions.
+amendment_party_led_unions = {
+	parent = law_single_party_state
+
+	allowed_laws = {
+		law_corporatized_unions
+	}
+
+	modifier = {
+		state_radicals_from_political_movements_mult = 0.1
+	}
+
+	possible = {
+		has_law_or_variant = law_type:law_single_party_state
+	}
+
+	would_sponsor = {
+		is_in_government = yes
+		exists = scope:approval
+		scope:approval > 0
+	}
+
+	ai_will_revoke = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_single_party_state
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
 # ======================================================================
 #  POLICING
 #  Spec: docs/superpowers/archive/specs/2026-10-04-policing-laws-design.md
