@@ -9,6 +9,9 @@
 #   airlift                 months of flights from Iraq left
 #   british_left, abrogated, ismailia, command, base_ends       the British army in Egypt
 #   officers                1 the king has gone, 2 a republic, 3 they were caught, 4 a bargain, 5 they left office
+#   suez                    1 Egypt has taken the canal, 2 the British are landing, 3 closed
+#   suez_result             1 Britain withdrew, 2 no nationalization, 3 Britain holds the canal, 4 Britain let Egypt keep it
+#   suez_france, suez_israel    they are in the plan; suez_us 0 no answer, 1 stopped the money, 2 said nothing, 3 lent
 #   sudan, settled_SUD, settled_GHA, settled_maghreb            colonies whose question was answered
 #   libya                   1 promised, 2 free, 3 kept, 4 split; fezzan 1 joins, 2 French; libya_grant
 #   campaign, apartheid     South Africa; gold, jailed  the Gold Coast
@@ -959,6 +962,27 @@ te_meaf46_egypt_month = {
 		}
 		te_meaf46_send = { N = 42 EVENT = te_meaf46.42 TAG = EGY DAYS = 26 }
 	}
+	# Not while the British mean to stay and haven't been asked a second time
+	if = {
+		limit = {
+			game_date >= 1956.6.20
+			game_date < 1961.1.1
+			NOT = { has_global_variable = te_meaf46_sent_43 }
+			OR = {
+				has_global_variable = te_meaf46_british_left
+				has_global_variable = te_meaf46_base_ends
+				game_date >= 1957.6.20
+			}
+			exists = c:GBR
+			c:EGY ?= {
+				is_subject = no
+				is_revolutionary = no
+				is_at_war = no
+				te_meaf46_holds = { STATE = STATE_SINAI }
+			}
+		}
+		te_meaf46_send = { N = 43 EVENT = te_meaf46.43 TAG = EGY DAYS = 25 }
+	}
 	# The treaty goes when the two of them go to war, whatever our events say
 	if = {
 		limit = {
@@ -1006,6 +1030,147 @@ te_meaf46_abrogate = {
 	set_global_variable = te_meaf46_abrogated
 	te_ecw_add_entry = { JE = je_te_meaf46_canal }
 	c:GBR ?= { te_ecw_add_entry = { JE = je_te_meaf46_canal } }
+}
+
+# ---- Suez ----
+
+# Scope: Egypt. Ten weeks of conferences, and then the generals
+te_meaf46_take_canal = {
+	set_global_variable = { name = te_meaf46_suez value = 1 }
+	hidden_effect = {
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { has_global_variable = te_meaf46_sent_44 }
+			}
+			te_meaf46_send = { N = 44 EVENT = te_meaf46.44 TAG = FRA DAYS = 75 }
+		}
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { has_global_variable = te_meaf46_sent_46 }
+			}
+			te_meaf46_send = { N = 46 EVENT = te_meaf46.46 TAG = GBR DAYS = 90 }
+		}
+		debug_log = "TE_LATE_START Suez: Egypt takes the canal [TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Scope: France
+te_meaf46_bring_plan = {
+	set_global_variable = { name = te_meaf46_suez_france value = 1 }
+	hidden_effect = {
+		if = {
+			limit = {
+				exists = c:ISR
+				NOT = { has_global_variable = te_meaf46_sent_45 }
+			}
+			te_meaf46_send = { N = 45 EVENT = te_meaf46.45 TAG = ISR DAYS = 7 }
+		}
+	}
+}
+
+# Scope: Britain. The answers come before Britain is asked to stop
+te_meaf46_land_at_port_said = {
+	set_global_variable = { name = te_meaf46_suez value = 2 }
+	set_global_variable = { name = te_meaf46_suez_us value = 0 }
+	hidden_effect = {
+		if = {
+			limit = {
+				exists = c:USA
+				NOT = { has_global_variable = te_meaf46_sent_47 }
+			}
+			te_meaf46_send = { N = 47 EVENT = te_meaf46.47 TAG = USA DAYS = 8 }
+		}
+		if = {
+			limit = {
+				exists = c:RUS
+				NOT = { has_global_variable = te_meaf46_sent_48 }
+			}
+			te_meaf46_send = { N = 48 EVENT = te_meaf46.48 TAG = RUS DAYS = 11 }
+		}
+		if = {
+			limit = {
+				exists = c:EGY
+				NOT = { has_global_variable = te_meaf46_sent_150 }
+			}
+			te_meaf46_send = { N = 150 EVENT = te_meaf46.150 TAG = EGY DAYS = 12 }
+		}
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { has_global_variable = te_meaf46_sent_49 }
+			}
+			te_meaf46_send = { N = 49 EVENT = te_meaf46.49 TAG = GBR DAYS = 14 }
+		}
+		if = {
+			limit = { has_global_variable = te_meaf46_suez_israel }
+			debug_log = "TE_LATE_START Suez: Israel attacks across Sinai"
+			c:ISR ?= {
+				add_modifier = { name = te_meaf46_across_sinai months = 6 }
+				te_meaf46_relations = { TAG = EGY VALUE = -40 }
+			}
+		}
+		if = {
+			limit = { has_global_variable = te_meaf46_suez_france }
+			debug_log = "TE_LATE_START Suez: France lands with Britain"
+			c:FRA ?= {
+				change_infamy = 5
+				te_meaf46_relations = { TAG = EGY VALUE = -30 }
+			}
+		}
+		debug_log = "TE_LATE_START Suez: Britain lands [TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Scope: Britain
+te_meaf46_leave_canal_to_egypt = {
+	set_global_variable = { name = te_meaf46_suez value = 3 }
+	set_global_variable = { name = te_meaf46_suez_result value = 4 }
+	debug_log = "TE_LATE_START Suez: Britain doesn't land [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Scope: Egypt. The canal was closed from November 1956 to April 1957
+te_meaf46_close_canal = {
+	add_modifier = { name = te_meaf46_canal_closed months = 6 }
+	c:GBR ?= { add_modifier = { name = te_meaf46_canal_closed months = 6 } }
+	c:FRA ?= { add_modifier = { name = te_meaf46_canal_closed months = 6 } }
+}
+
+# Scope: Britain. What it and France pay is te_ls_pay_for_suez
+te_meaf46_leave_suez = {
+	set_global_variable = { name = te_meaf46_suez value = 3 }
+	set_global_variable = { name = te_meaf46_suez_result value = 1 }
+	te_meaf46_british_leave = yes
+	create_bidirectional_truce = { country = c:EGY months = 60 }
+	debug_log = "TE_LATE_START Suez: Britain withdraws us=[GetGlobalVariable('te_meaf46_suez_us').GetValue|0] [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Scope: Britain. France hears of the cease-fire on the telephone, Egypt has won, and Israel gives Sinai back for a way to the sea
+te_meaf46_partners_leave_suez = {
+	if = {
+		limit = { has_global_variable = te_meaf46_suez_france }
+		c:FRA ?= {
+			te_ls_pay_for_suez = { POINTS = 10 }
+			te_amer46_majority_falls = { BY = 10 }
+		}
+	}
+	c:EGY ?= { add_modifier = { name = te_meaf46_victory_at_suez months = 120 } }
+	if = {
+		limit = { has_global_variable = te_meaf46_suez_israel }
+		c:ISR ?= { add_modifier = { name = te_meaf46_road_to_eilat months = 120 } }
+	}
+}
+
+# Scope: Britain
+te_meaf46_hold_suez = {
+	set_global_variable = { name = te_meaf46_suez value = 3 }
+	set_global_variable = { name = te_meaf46_suez_result value = 3 }
+	c:EGY ?= {
+		te_ecw_drop_modifier = { NAME = te_meaf46_canal_tolls }
+		add_modifier = { name = te_meaf46_canal_taken_back months = 60 }
+	}
+	debug_log = "TE_LATE_START Suez: Britain holds the canal us=[GetGlobalVariable('te_meaf46_suez_us').GetValue|0] [TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # Scope: Egypt. Fuad II was six months old, and three regents signed for him

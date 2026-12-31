@@ -25,6 +25,7 @@ on_monthly_pulse = {
 		te_late_start_soviet_war_law
 		te_late_start_party_rule_ends
 		te_ls_germany_monthly
+		te_ls_standing_monthly
 	}
 }
 
@@ -79,6 +80,26 @@ te_late_start_war_memories_won = {
 				add_modifier = { name = te_late_start_war_memories months = 60 multiplier = 0.17 is_decaying = yes }
 			}
 		}
+	}
+}
+
+# What Britain's lost colonies and Suez cost, and the end of the Soviet bonus (docs/systems_method.md, "Standing")
+te_ls_standing_monthly = {
+	effect = {
+		te_ls_standing_month = yes
+	}
+}
+
+# ROOT = Britain or France, or whoever a revolution there has made them
+te_ls_standing_country = {
+	trigger = {
+		OR = {
+			c:GBR ?= this
+			c:FRA ?= this
+		}
+	}
+	effect = {
+		te_ls_standing_month_here = yes
 	}
 }
 
@@ -187,6 +208,22 @@ te_late_start_party_rule_ends = {
 				debug_log = "TE_LATE_START free speech in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
+		# Did starting with the Ministry of Urban Planning keep the Soviet farmers content? Their farm bonus comes on at an
+		# approval of 5 and seems to go off below 3. `enacting` is the number te_aip_law_enacting gives a law, 0 for none
+		c:RUS ?= {
+			if = {
+				limit = { game_date < 1956.1.1 }
+				debug_log = "TE_LATE_START Soviet farmers [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] approval=[THIS.ScriptValue('te_late_start_farmers_approval')|0] clout=[THIS.ScriptValue('te_late_start_farmers_clout')|2] planning=[THIS.ScriptValue('te_late_start_has_city_planning')|0] enacting=[THIS.ScriptValue('te_aip_law_enacting')|0] gdp=[THIS.ScriptValue('te_late_start_census_gdp')|0] made=[THIS.ScriptValue('te_late_start_budget_made')|0] used=[THIS.ScriptValue('te_late_start_budget_used')|0]"
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = te_late_start_raised_together }
+					has_law_or_variant = law_type:law_communal_child_rearing
+				}
+				set_variable = te_late_start_raised_together
+				debug_log = "TE_LATE_START Communal Child-Rearing in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
 		# The two laws that the AI of a Communist country doesn't take
 		every_country = {
 			limit = {
@@ -223,6 +260,7 @@ on_monthly_pulse_country = {
 		te_late_start_expectations
 		te_late_start_new_country
 		te_late_start_caudillos_again
+		te_ls_standing_country
 	}
 }
 
