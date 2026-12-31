@@ -421,6 +421,16 @@ class DayOneTest(unittest.TestCase):
         history = "".join(read(p) for p in (MOD / "common/history/characters").glob("*.txt"))
         self.assertEqual(len(married), history.count("set_variable = is_married"))
 
+    def test_the_old_democracies_are_not_asked_to_rig_a_vote(self):
+        """Jake, 2026-12-31: give them vanilla's Tradition of Free Elections. It attaches to a voting law on its list only."""
+        extra = read(MOD / "common/history/extra_history.txt")
+        block = extra.split("set_variable = free_elections_var")[0].rsplit("every_country = {", 1)[1]
+        old = set(re.findall(r"c:(\w+) \?= this", block))
+        self.assertLessEqual({"USA", "GBR", "FRA", "SWE", "CZH"}, old)
+        self.assertFalse({"ITA", "JAP", "SAF", "COS"} & old, "docs/nations_method.md says why not")
+        self.assertLessEqual(old, self.having("law_universal_suffrage"))
+        self.assertIn("late_start_free_elections", self.systems)
+
     def test_old_harvests_have_no_pioneer(self):
         """Jake, 2026-12-30: America was the first country with petrochemicals on day one. The main mod gives the land without
         the event for a technology that history hands out, so its check needs both technologies to be history's."""
