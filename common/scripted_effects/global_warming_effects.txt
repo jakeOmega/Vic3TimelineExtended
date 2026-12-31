@@ -633,8 +633,8 @@ gw_aerosol_update_mask_effect = {
 		set_global_variable = { name = gw_g_aerosol_target value = gw_aerosol_target_value }
 		set_global_variable = { name = gw_g_aerosol_mask value = gw_aerosol_mask_next }
 		gw_aerosol_goal_step_effect = yes
-		# The dust's part: last month's, less its decay, plus the inflow, held
-		# under the mask just written. The inflow is emptied only after.
+		# The dust's part: last month's, less its decay, plus the inflow, as the
+		# mask just written counted it. The inflow is emptied only after.
 		if = {
 			limit = {
 				OR = {
@@ -947,7 +947,7 @@ gw_aerosol_events_year_effect = {
 			}
 		}
 		if = {
-			limit = { gw_aerosol_mask >= 0.5 }
+			limit = { gw_aerosol_haze >= 0.5 }
 			every_country = {
 				limit = {
 					NOT = { has_variable = gw_haze_rains_cd }

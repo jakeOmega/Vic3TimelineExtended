@@ -2561,7 +2561,7 @@
  nd_exchange_terms_accepted_desc:0 "We admitted that our nuclear launch was a mistake, and paid for it."
  nd_exercise_cost:0 "Nuclear Exercises and Alerts"
  nd_exercise_cost_desc:0 "The cost of exercises, scrambles and emergency repairs to our nuclear forces."
- nd_fallout_tt:0 "Fallout settles on every neighboring state, whoever owns it, killing 1% of its people and adding #b Nuclear Fallout#! for a year. A neighbor that is neither side loses #R 15#! relations with the striker. The smoke and dust darken the sky worldwide, cooling the climate for a year or two."
+ nd_fallout_tt:0 "Fallout settles on every neighboring state, whoever owns it, killing 1% of its people and adding #b Nuclear Fallout#! for a year. A neighbor that is neither side loses #R 15#! relations with the striker. The smoke and dust darken the sky worldwide and cool the climate for years, cutting harvests in every country. The more warheads land, the worse the famine."
  nd_focus_terms_icbms_desc:0 "What an intercontinental missile force gives once it is fielded."
  nd_focus_terms_submarines_desc:0 "What missile submarines give once they are at sea."
  nd_guarantee_abandoned:0 "Abandoned a Nuclear Guarantee"

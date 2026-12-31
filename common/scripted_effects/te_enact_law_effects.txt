@@ -38,11 +38,17 @@
 # are queued in one effect, and whether a delayed event takes the saved scopes
 # as they stood when it was queued or shares them is unread. Under two names
 # each check finds its own law either way; te_enact_law_check reads both.
+# Saved scopes also pass to other countries: an event sent from the same effect,
+# or from an option of that chain, takes them along. So the country is marked
+# with $AS$_due, and a check leaves alone a name that isn't due here. In the 1946
+# start's game of 2026-12-31 West Germany's founding passed two laws and sent
+# East Germany its event, whose one law then gave it West Germany's second.
 te_enact_law_checked = {
 	hidden_effect = {
 		if = {
 			limit = { NOT = { has_law = $LAW$ } }
 			$LAW$ = { save_scope_as = $AS$ }
+			set_variable = { name = $AS$_due days = 3 }
 			if = {
 				limit = { te_enact_law_in_civil_war = yes }
 				trigger_event = { id = te_enact_law.3 days = 1 }
@@ -72,6 +78,7 @@ te_enact_law_check = {
 	if = {
 		limit = {
 			exists = scope:$AS$
+			has_variable = $AS$_due
 			te_enact_law_in_civil_war = no
 		}
 		if = {
@@ -107,6 +114,7 @@ te_enact_law_repair = {
 	if = {
 		limit = {
 			exists = scope:$AS$
+			has_variable = $AS$_due
 			NOT = { has_law = scope:$AS$ }
 		}
 		if = {
