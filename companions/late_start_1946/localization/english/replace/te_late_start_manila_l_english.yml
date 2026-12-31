@@ -1,0 +1,11 @@
+﻿l_english:
+ # Vanilla's story of Manila's cathedral begins with an earthquake. The ruins of 1946 are the battle's of February 1945: seven
+ # cathedrals had stood there, and the eighth was finished in 1958
+ je_manila_cathedral_reason:0 "$building_manila_cathedral_original$ is in ruins. As [SCOPE.sState('relevant_state').GetNameNoFormatting] recovers from the destruction around it, [GetPopType('clergymen').GetNameNoFormatting] of the [SCOPE.gsInterestGroup('relevant_ig').GetNameNoFormatting] have gathered funds and want to move forward with rebuilding the cathedral."
+ manila_cathedral.1.t:0 "A Cathedral in Ruins"
+ manila_cathedral.1.d:0 "The $building_manila_cathedral_original$ was destroyed in the battle for the city in February 1945, and most of the old walled town around it with it. [GetPopType('clergymen').GetName] of the [SCOPE.gsInterestGroup('relevant_ig').GetName] have issued a proposal to rebuild the cathedral. The group has collected a significant sum of money to be used in its construction."
+ manila_cathedral.1.f:0 "To the government, from the priests of the cathedral of Manila. An earthquake ruined our cathedral in 1863, and it took sixteen years to open another. That one stood until the battle. We know that people in this city are living under scraps of roofing iron, and that every sack of cement is spoken for. The money we have collected came in small sums, much of it from the provinces, and it was given for the cathedral. We ask for leave to clear the stones and set aside those that can be used again, and for an engineer to tell us which of the walls can stay."
+ manila_cathedral.2.t:0 "The Eighth $building_manila_cathedral_monument$"
+ seventh_manila_cathedral_loc:0 "Ninth"
+ eighth_manila_cathedral_loc:0 "Tenth"
+ MONUMENT_TRIVIA_building_manila_cathedral_ruins:0 "#header Manila Cathedral#!\n$TOOLTIP_DELIMITER$\nThe seventh cathedral on this site opened in 1879 and was destroyed in the battle for Manila in February 1945. Its ruins remain until reconstruction can begin."

@@ -1,5 +1,6 @@
 """What no single test of the 1946 start's event sets looks at: names that the engine takes for something else, a modifier that two
 events of one country both give, and texts and questions that the review of December 25, 2026 found wrong."""
+import csv
 import re
 import unittest
 from collections import defaultdict
@@ -320,6 +321,58 @@ class DayOneTest(unittest.TestCase):
             body = retired.split(f"\nREPLACE:{entry} = {{")[1].split("\n}")[0]
             for block in ("is_shown_when_inactive", "possible"):
                 self.assertRegex(body, block + r" = \{\s*always = no\s*\}", entry)
+
+    def test_events_of_another_time_stay_away(self):
+        """The game of December 30, 2026 logged each of these in 1946, or a country that could have got it."""
+        found = events()
+        for name in ("caudillo.1", "historical_events.1", "rubber_events.1", "suffragist_events.3", "suffragist_events.4", "amazon.2",
+                     "amazon.4", "utopian.1", "slave_revolt.1", "india_events.8"):
+            self.assertRegex(found[name], r"trigger = \{\s*always = no", name)
+        retired = read(MOD / "common/journal_entries/te_late_start_retired_entries.txt")
+        self.assertRegex(retired.split("\nREPLACE:je_boxer_rebellion = {")[1], r"is_shown_when_inactive = \{\s*always = no")
+        self.assertRegex(read(MOD / "common/decisions/te_late_start_retired_decisions.txt"),
+                         r"REPLACE:revive_olympic_games_decision = \{\s*is_shown = \{\s*always = no")
+        self.assertIn("\tset_global_variable = fra_annexed_savoy\n", read(MOD / "common/history/extra_history.txt"))
+        effect = self.systems.split("\nte_late_start_old_business = {")[1].split("\n}")[0]
+        for mark in ("budapest_made_capital_var", "princely_state_decision_taken"):
+            self.assertIn(f"set_variable = {mark}", effect)
+
+    def test_the_caudillos_are_gone_whenever_vanilla_brings_them(self):
+        """Vanilla's armed forces bring them to every Latin American country made in any year, a revolution's winner too."""
+        actions = read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt")
+        self.assertIn("\t\tevery_country = { te_late_start_no_caudillos = yes }\n", actions)
+        self.assertRegex(actions, r"on_monthly_pulse_country = \{\s*on_actions = \{[^}]*\bte_late_start_caudillos_again\b")
+        effect = self.systems.split("\nte_late_start_no_caudillos = {")[1].split("\n}")[0]
+        self.assertIn("remove_modifier = age_of_caudillos_modifier", effect)
+        self.assertIn("remove_ideology = ideology_caudillismo", effect)
+
+    def test_entries_the_main_mod_replaces_too_are_closed_in_the_last_file(self):
+        """Portugal's Regeneration was closed in a file read before the main mod's own REPLACE of it."""
+        def replaced(folder: Path) -> dict[str, str]:
+            return {name: path.name for path in sorted((folder / "common/journal_entries").glob("*.txt"))
+                    for name in re.findall(r"^REPLACE:(\w+)", read(path), re.M)}
+        main, ours = replaced(MOD.parents[1]), replaced(MOD)
+        both = set(main) & set(ours)
+        self.assertIn("je_portugal_regeneration", both)
+        for name in both - {"je_south_american_national_identity_emergence"}:     # its flag closes it as well
+            self.assertGreater(ours[name], main[name], name)
+
+    def test_married_monarchs_do_not_marry_again(self):
+        """Vanilla's royal wedding takes a ruler or heir without is_married for single."""
+        single = {("GBR", "Elizabeth"), ("BEL", "Charles"), ("BEL", "Baudouin"), ("BUL", "Simeon II"), ("ITA", "Vittorio Emanuele"),
+                  ("LUX", "Jean"), ("ROM", "Michael"), ("TNG", "Tupou IV")}
+        christian = {"ETH", "RHS", "SAF", "CAN", "AST", "NZL", "TNG", "GBR", "BEL", "BUL", "DEN", "GRE", "HUN", "ITA", "LUX", "NET",
+                     "NOR", "ROM", "SWE"}
+        with (MOD / "data/married.csv").open(encoding="utf-8") as table:
+            married = {(r["tag"], r["last"]) for r in csv.DictReader(table)}
+        crowned = set()
+        for path in (MOD / "data/leaders").glob("*.csv"):
+            with path.open(encoding="utf-8-sig") as table:
+                crowned |= {(r["tag"], r["last"]) for r in csv.DictReader(table)
+                            if r["tag"] in christian and {"ruler", "heir"} & set(r["roles"].split(";"))}
+        self.assertEqual(crowned - single, married)
+        history = "".join(read(p) for p in (MOD / "common/history/characters").glob("*.txt"))
+        self.assertEqual(len(married), history.count("set_variable = is_married"))
 
     def test_old_harvests_have_no_pioneer(self):
         """Jake, 2026-12-30: America was the first country with petrochemicals on day one. The main mod gives the land without

@@ -1,0 +1,19 @@
+﻿# Vanilla decisions about things done long before 1946, which no flag hides
+
+# Athens held the first modern Games in 1896. The main mod's Olympics read revive_olympics_decision_taken, which stays unset.
+REPLACE:revive_olympic_games_decision = {
+	is_shown = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+
+	when_taken = {
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
