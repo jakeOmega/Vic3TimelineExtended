@@ -12,3 +12,13 @@ with the commit that fixed it.
 - **Forming India fast.** A save from the decolonization era with India (`BHA`) formed is quickest; otherwise form it
   from the console as an Indian major power that holds the core.
 - **Logs.** Read `debug.log`, not `error.log`.
+
+## Regional unions need ten-year partners (2026-12-31)
+
+Every constituent must be the founder's subject, ten years in its bloc, or with it in a ten-year-old organization at 50 Each
+(`te_union_long_partner`), for players and the AI, in the formation and in the unification play.
+
+1. A long AI run past Decolonization: which regional unions form, and when. None by 2000 would mean the rule, or the AI's 75% cohesion
+   and outside great power on top of it, asks too much; the North American Union in the first years of the technology, too little.
+2. As the United States with allies in no bloc of yours: the Atlantic Union's unification play can't be started, and the
+   Nation Formation screen names the powers that fall short. Whether the engine shows that list is unverified.

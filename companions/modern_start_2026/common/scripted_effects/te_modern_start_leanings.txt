@@ -1,0 +1,50 @@
+﻿# How the American states lean (docs/leanings_method.md). te_modern_start_us_leanings, in te_modern_start_leanings_table.txt,
+# gives each state its leaning; common/interest_groups/zz_te_ig_attraction.txt reads it.
+
+# Each year, from on_yearly_pulse: half of a leaning is gone in some ten years, and all of it if the state changes hands
+te_modern_start_leanings_fade = {
+	every_state = {
+		limit = { has_variable = te_modern_start_leaning }
+		if = {
+			limit = { c:USA ?= owner }
+			change_variable = { name = te_modern_start_leaning subtract = 1 }
+			change_variable = { name = te_modern_start_leaning multiply = 0.93 }
+			change_variable = { name = te_modern_start_leaning add = 1 }
+		}
+		else = {
+			remove_variable = te_modern_start_leaning
+		}
+	}
+}
+
+# February 1, 2026: without a leaning, Wyoming's people back the Trade Unions more than Vermont's do
+te_modern_start_leanings_check = {
+	c:USA ?= {
+		ig:ig_trade_unions ?= { save_scope_as = te_modern_start_unions }
+	}
+	set_global_variable = { name = te_modern_start_unions_vt value = 0 }
+	set_global_variable = { name = te_modern_start_unions_wy value = 0 }
+	if = {
+		limit = { exists = scope:te_modern_start_unions }
+		s:STATE_VERMONT = {
+			region_state:USA ?= {
+				set_global_variable = { name = te_modern_start_unions_vt value = { value = "ig_state_pol_strength_share(scope:te_modern_start_unions)" } }
+			}
+		}
+		s:STATE_WYOMING = {
+			region_state:USA ?= {
+				set_global_variable = { name = te_modern_start_unions_wy value = { value = "ig_state_pol_strength_share(scope:te_modern_start_unions)" } }
+			}
+		}
+	}
+	if = {
+		limit = { global_var:te_modern_start_unions_vt > global_var:te_modern_start_unions_wy }
+		debug_log = "TE_SELF_CHECK OK modern_start_leanings unions vermont=[GetGlobalVariable('te_modern_start_unions_vt').GetValue|%1] wyoming=[GetGlobalVariable('te_modern_start_unions_wy').GetValue|%1]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_leanings (the Trade Unions should be stronger in Vermont than in Wyoming: the states' leanings do not reach their people) unions vermont=[GetGlobalVariable('te_modern_start_unions_vt').GetValue|%1] wyoming=[GetGlobalVariable('te_modern_start_unions_wy').GetValue|%1]"
+	}
+	remove_global_variable = te_modern_start_unions_vt
+	remove_global_variable = te_modern_start_unions_wy
+	clear_saved_scope = te_modern_start_unions
+}
