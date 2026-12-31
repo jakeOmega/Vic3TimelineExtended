@@ -944,9 +944,9 @@ one stands, the ordinary treaty isn't offered, and the reverse.
 Fellow members count elsewhere too. They lean toward each other's proposals at
 the [United Nations](10-united-nations.md). Members of a defense organization
 can sign a Nuclear Guarantee or Joint Military Exercises without an alliance. A
-trade or consultation organization that shares 50 authority counts as alignment
-for the [regional unions](#formable-countries), so an economic community can
-become a union without a shared bloc.
+trade or consultation organization that shares 50 authority and is ten years old
+is close enough for the [regional unions](#formable-countries), so an economic
+community can become a union without a shared bloc.
 
 Where the rules say so, a member that opens a diplomatic play against another
 loses its seat before the others are called, and so does one that goes to war on
@@ -1117,16 +1117,17 @@ region.
 The regional unions also need a world that pushes them together:
 
 - A top-three great power lies outside the region.
-- Every major power and independent minor power of the region is your ally or
-  subject, in your bloc, in a defensive pact or customs union with you, or
-  beside you in an [international organization](#international-organizations)
-  with Shared Authority at 50 Each.
+- Every major power and independent minor power of the region is your subject,
+  has been in a power bloc with you for ten years, or is beside you in a trade
+  or consultation [organization](#international-organizations) at least ten
+  years old with Shared Authority at 50 Each. An alliance or a defensive pact
+  isn't enough. This holds for unification plays too.
 - You have no rivalry or war with any of them.
 
 An AI country also waits until a great power from outside the region has more
-prestige than it does, and until it and all those powers, its own subjects
-aside, have spent ten years together in a power bloc with at least 75% cohesion,
-or in such an organization that is ten years old.
+prestige than it does. All those powers, its own subjects aside, must also be in
+one power bloc with at least 75% cohesion or in one such organization, not some
+in each.
 
 | Country | States needed | Also needs |
 |---|---|---|
