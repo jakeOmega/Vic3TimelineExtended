@@ -34,11 +34,14 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 | Defense | Multilateral Alliances | 100, and 5 for each member past the third | +10% unit experience, +10% training speed, +10 maneuvers; members are asked to stand with one that is attacked |
 | Trade | International Exchange Standards | 75, and 25 for each 100% of strength past the first | +10% trade advantage, +10% trade capacity |
 | Consultation | Multilateral Alliances | 50, and 1 for every 2 members past the tenth, to 75 | +3% prestige, +5% infamy decay, +10% speed of improving relations; members' relations rise 2 a year, to 50 |
+| Standards | Railways | none | +2% infrastructure, +2% trade capacity, for each standard adopted (§ Standards) |
+| A cause | nothing, Democracy or Rationalism, by the cause | none | +3 legitimacy, the rival cause's laws -10% to pass ([leagues.md](leagues.md)) |
+| Relief | Modern Nursing | none | +3% recovery for each convention kept ([red_cross.md](red_cross.md)) |
 
-- **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_3` mark
+- **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_4` mark
   the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one
   strength serves all. About 30% of the AI's pacts and markets are a council too.
-- **Strength** (`te_io_strength`, 0.5 to 3) comes from the rules (below); a bonus is `te_io_power_1` to `te_io_power_3`. Trade multiplies it by share / (share + 0.1) of world GDP,
+- **Strength** (`te_io_strength`, 0.5 to 3) comes from the rules (below); a bonus is `te_io_power_1` to `te_io_power_4`. Trade and standards multiply it by share / (share + 0.1) of world GDP,
   consultation by members / (members + 6).
 - **Only the best organization of each purpose counts** (`te_io_refresh`), so a second one adds a price and
   duties, and a bonus only where it is the better one.
@@ -67,7 +70,27 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 - **Names the world knows** (European Economic Community, Arab League and four more) take five members and, for the European ones and the
   Pan-American Union, major powers (`te_io_name_earned`, asked by `te_io_draft` once the willing are known). In a 1946 game Poland had
   founded the first.
-- **The emblem** (`te_io_em`, 1 to 16) is art of the United Nations panel. Its default is the first purpose's: swords, scales, dove.
+- **The emblem** (`te_io_em`, 1 to 16) is art of the United Nations panel. Its default is the first purpose's: swords, scales, dove, globe.
+
+**Purpose 5 is the Catholic Church's** ([catholic_church.md](catholic_church.md)): one body, which nobody founds. Name 501, emblem 17
+and basis 7 are its own.
+
+**Purpose 6 is a league for a cause** ([leagues.md](leagues.md)), founded with no other purpose beside it. Names 601 to 605 and 610 and
+basis 8 are its own.
+
+**Purpose 7 is the Red Cross** ([red_cross.md](red_cross.md)): one body, for anyone, with no other purpose beside it. Names 701 and 710,
+emblem 18 and motion 10 are its own. The next purpose is 8.
+
+### Adding a purpose
+
+Give it the next free number. `NewPurposeTest` lists the purposes and fails for each place that leaves one out:
+
+- **Script:** `te_io_tech_for_<k>`, `te_io_kind_open`, `te_io_shares_purpose`, `te_io_outdone`, `te_io_pick_open`; `te_io_power_<k>`,
+  `te_io_pk_<k>_now`, `te_io_pk_count`, `te_io_purposes`; `te_io_draft`, `te_io_pick_kind`, `te_io_ai_found`; its
+  modifier's part in `te_io_refresh` and in `gen_nation_tab.py`; op 10 + k in `te_io_pick_sgui`.
+- **What it asks of a member:** a line in `te_io_price` (none: the seat is free, `te_io_seat_free`), a reason to join
+  (`te_io_why_*`), and `te_io_opposes` if acting against a country should mean something to it.
+- **Words:** its names (100 x k + place), `te_io_kind_<k>_t`, `_gives_`, `_offers_`, `_seat_`, `_word_`, a button on the founding page.
 
 **No producers' organization (OPEC).** The first draft had one and the review of 2026-12-25 took it out. An export duty
 reaches only the member that owns its market, `state_export_advantage_mult` covers every good, and a cut in output
@@ -154,6 +177,34 @@ rules make 100%, and the sum is held between 50% and 300%:
 - The AI founds with the defaults and proposes changes to rules 11 to 13 alone. It votes on any by its relations with whoever
   moved it, and on rule 3 by what the change does to its own say.
 
+## Standards
+
+Purpose 4 (2026-12-30), after the International Telegraph Union of 1865 and the railway unions: the first purpose a country can
+found in the 1800s. Its members adopt one standard of each kind, and each is some member's own:
+
+| `S` | Standard | Its owner needs |
+|---|---|---|
+| 1 | Railway Gauge | Railways |
+| 2 | Telegraph Code | Electric Telegraph |
+| 3 | Prime Meridian | Steel Railway Cars |
+| 4 | Broadcasting Standard | Radio |
+| 5 | Network Protocols | Computer Networks |
+
+- **The motion** (9, `te_io_standard_move`) is always about the mover's own standard, `te_io_ms` its kind. It is a big decision under rule 2. To
+  an AI member it is worth half its relations with the owner, up to 30 for the size of the owner's economy beside the
+  largest member's (`te_io_tg`), 20 for an ally or bloc partner, -40 for a rival, and -25 where the voter has such a standard too and an economy at
+  least three quarters as large (`te_io_standard_vies`).
+- **Adopted** (`te_io_standard_adopt`), it stays: `te_io_sd_<S>` keeps the year and `te_io_so_<S>` the owner. The owner has 5% prestige for ten
+  years, every other member -5% bureaucracy for two. One that joins later changes over to all of them at once
+  (`te_io_catch_up`), so waiting outside saves nothing.
+- **The bonus** grows with each standard and with the members' share of the world's economy, so one union for the world beats several.
+- **No influence.** The change-over is the price. A country short of influence can sit in one, and a seat in one doesn't
+  make the player wait for the next (`te_io_can_pay`). Rule 9's subjects still cost their overlord.
+- **It opposes nobody:** a body for standards alone has no motion to act against a country (`te_io_opposes`).
+- **The AI** founds them mostly for the whole world, and one of its larger economies moves its own standard in an idle month (`te_io_ai_standard`).
+
+Every figure is a first proposal, not yet seen in game.
+
 ## Ties to Other Systems
 
 `te_io_refresh` points `te_io_o_def`, `te_io_o_trd` and `te_io_o_con` on a country to the organizations whose bonus it has.
@@ -173,7 +224,7 @@ A call to defend a member leaves out whoever a treaty, a bloc, a truce or an ove
 
 ## Votes
 
-One motion at a time (`te_io_motion`): admit, expel, act against, change a rule, embargo a country, lift that embargo. One vote a member unless rule 3 says otherwise. AI members vote by
+One motion at a time (`te_io_motion`): admit, expel, act against, change a rule, embargo a country, lift that embargo, adopt a standard. One vote a member unless rule 3 says otherwise. AI members vote by
 `te_io_opinion`. In an organization with no player they vote as it opens and it is settled at once. With one, they vote in
 the last of three months (`te_io_mo`, `te_io_ballot`), and until then the window says how each leans and why: the opinion is
 the sum of five parts (`te_io_op_rel`, `_need`, `_ties`, `_cost`, `_base`), read again each month. More for than
@@ -262,7 +313,7 @@ great powers aren't asked, since that system sorts them into sides itself.
   against. Need for defense is 20 for each rival shared with a member and -60 for each rival *among* the members, whichever
   of the two declared it, so rivals form sides instead of one pact. As an organization is
   founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`), and so does one whose stance
-  beside the others is below 0; for trade it is the members' share of world GDP, up to 25.
+  beside the others is below 0; for trade it is the members' share of world GDP, up to 25, for standards the same and 5, up to 20.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days between seats, since the figure lags),
   60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo.
 - **Whom it would have to defend** (`te_io_why_worst`, the owner, 2026-12-29: his game had two defense organizations of 55 and 53). Relations

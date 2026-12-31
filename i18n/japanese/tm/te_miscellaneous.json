@@ -58064,8 +58064,8 @@
   "ja": "#b 縮小#!\\n会社の目標は存続のため、なくても生きていけるものの支払いをやめます。四半期ごとに、報道、財団、研究所、最も弱い[Concept('concept_te_pa_concession','利権')]の順で保有資産を一つ手放します。支払いのない保有資産は、それぞれの速度で衰えます。存続が目標でなくなるか、救済配給で余裕ができれば、会社は再び支払います。"
  },
  "te_pa_det_rights_pledge": {
-  "en": "The government's pledge: a legal basis in [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] for [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] within #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! months[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reach')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]",
-  "ja": "政府の公約：#v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! か月以内に、[ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName]の[ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName]に対する法的根拠を得る[ScriptContainer.GetCustom('te_pa_rp_row_via')]。[Concept('concept_te_pa_reach','到達範囲')]：[ScriptContainer.GetCustom('te_pa_rp_row_word')]"
+  "en": "The government's pledge: a legal basis in [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] for [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] by #v [ScriptContainer.GetCustom('te_pa_r_rp_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_rp_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! months left)[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reach')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]",
+  "ja": "政府の公約：#v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_rp_due_y')|0]年[ScriptContainer.GetCustom('te_pa_r_rp_due_month')]#!までに（残り#v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#!か月）、[ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName]の[ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName]に対する法的根拠を得る[ScriptContainer.GetCustom('te_pa_rp_row_via')]。[Concept('concept_te_pa_reach','到達範囲')]：[ScriptContainer.GetCustom('te_pa_rp_row_word')]"
  },
  "te_pa_det_score_head": {
   "en": "Score",
@@ -64476,8 +64476,8 @@
   "ja": "我々は、民間人に対する組織の襲撃に責任があるとされている。我々はそれに対処しなかった。"
  },
  "te_pa_org_pl_page": {
-  "en": "Pledged: [ScriptContainer.GetCustom('te_pa_od_law_rpl')] in force within #v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! months",
-  "ja": "公約：[ScriptContainer.GetCustom('te_pa_od_law_rpl')]を#v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#!か月以内に施行"
+  "en": "Pledged: [ScriptContainer.GetCustom('te_pa_od_law_rpl')] in force by #v [ScriptContainer.GetCustom('te_pa_r_opl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_opl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! months left)",
+  "ja": "公約：[ScriptContainer.GetCustom('te_pa_od_law_rpl')]を#v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_opl_due_y')|0]年[ScriptContainer.GetCustom('te_pa_r_opl_due_month')]#!までに施行（残り#v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#!か月）"
  },
  "te_pa_org_pl_page_tt": {
   "en": "#b The government's pledge#!\\nThe government has pledged that this law will be in force by the deadline. Nothing enacts it: the law must be passed as any other. If the government keeps the pledge, the organization's Favor rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_kept_fv')|0]#!. If the government breaks it, the organization's Favor falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_broke_fv')|0]#! and its Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pl_broke_griev')|0]#!.",
@@ -65504,8 +65504,8 @@
   "ja": "投資協定"
  },
  "te_pa_pje_reason_law": {
-  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
-  "ja": "我々は国内の民間勢力の一つからの請願を受け入れ、その求める法律を制定する[concept_te_pa_pledge]を行いました。公約を果たせば、その勢力の好意が得られます。破れば、請願の拒否と見なされます。"
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition. Another law it likes at least as much, brought in since, also keeps the pledge.",
+  "ja": "我々は国内の民間勢力の一つからの請願を受け入れ、その求める法律を制定する[concept_te_pa_pledge]を行いました。公約を果たせば、その勢力の好意が得られます。破れば、請願の拒否と見なされます。その後に施行された別の法律でも、請願者が同等以上に好むものであれば公約は果たされます。"
  },
  "te_pa_pje_reason_protect": {
   "en": "We took up a petition from one of our companies and made a [concept_te_pa_pledge] to protect its concession abroad. A $corporate_concessions$ treaty that names the company keeps the concession from being expelled or driven out. Keeping the pledge earns the company's Favor. Breaking it lowers our prestige and every company's Connections.",
@@ -70132,24 +70132,24 @@
   "ja": "#b 請願#!\\n会社は政府に請願を行い、回答を待っている。概要の下の請願欄に求めている内容が表示され、プレイヤー自身のタブでは、そのボタンで回答できる。"
  },
  "te_pa_row_pledge_law": {
-  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] in force within #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months",
-  "ja": "政府の公約：[ScriptContainer.GetCustom('te_pa_row_pl_law')]を#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!か月以内に施行する"
+  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] in force by #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "ja": "政府の公約：[ScriptContainer.GetCustom('te_pa_row_pl_law')]を#v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]年[ScriptContainer.GetCustom('te_pa_r_pl_due_month')]#!までに施行する（残り#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!か月）"
  },
  "te_pa_row_pledge_law_begun": {
   "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_law')] is being enacted, and the firm speeds it at no cost",
   "ja": "政府の公約：[ScriptContainer.GetCustom('te_pa_row_pl_law')]が制定中で、会社は無償でこれを後押ししている"
  },
  "te_pa_row_pledge_lower": {
-  "en": "The government's pledge: the import tariff on [ScriptContainer.GetCustom('te_pa_row_pl_good')] no higher than [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] for #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! more months",
-  "ja": "政府の公約：[ScriptContainer.GetCustom('te_pa_row_pl_good')]の輸入関税を、あと#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!か月間、[ScriptContainer.GetCustom('te_pa_row_pl_level_name')]以下にとどめる"
+  "en": "The government's pledge: the import tariff on [ScriptContainer.GetCustom('te_pa_row_pl_good')] no higher than [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] until #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "ja": "政府の公約：[ScriptContainer.GetCustom('te_pa_row_pl_good')]の輸入関税を、#v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]年[ScriptContainer.GetCustom('te_pa_r_pl_due_month')]#!まで（残り#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!か月）、[ScriptContainer.GetCustom('te_pa_row_pl_level_name')]以下にとどめる"
  },
  "te_pa_row_pledge_none": {
   "en": "No pledge from the government",
   "ja": "政府からの公約なし"
  },
  "te_pa_row_pledge_raise": {
-  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] on imports of [ScriptContainer.GetCustom('te_pa_row_pl_good')] for #v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! more months",
-  "ja": "政府の公約：[ScriptContainer.GetCustom('te_pa_row_pl_good')]の輸入に対し、あと#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!か月間、[ScriptContainer.GetCustom('te_pa_row_pl_level_name')]とする"
+  "en": "The government's pledge: [ScriptContainer.GetCustom('te_pa_row_pl_level_name')] on imports of [ScriptContainer.GetCustom('te_pa_row_pl_good')] until #v [ScriptContainer.GetCustom('te_pa_r_pl_due_month')] [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#! months left)",
+  "ja": "政府の公約：[ScriptContainer.GetCustom('te_pa_row_pl_good')]の輸入に対し、#v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_pl_due_y')|0]年[ScriptContainer.GetCustom('te_pa_r_pl_due_month')]#!まで（残り#v [ScriptContainer.GetVariableValue('te_pa_r_pl_left')|0]#!か月）、[ScriptContainer.GetCustom('te_pa_row_pl_level_name')]とする"
  },
  "te_pa_row_pledge_tt": {
   "en": "#b A [Concept('concept_te_pa_pledge','Pledge')]#!\\nThe government took up this firm's [Concept('concept_te_pa_petition','petition')]. A pledged law must be being enacted or in force by the deadline, and while it is enacted the firm speeds it once a year at no cost. A pledged tariff must stay where it was set for five years. A pledge broken counts as a refusal: the firm's [Concept('concept_te_pa_grievance','Grievance')] rises by #v 1#! and it loses #v [ScriptContainer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! [Concept('concept_te_pa_connections','Connections')].",
@@ -78392,16 +78392,16 @@
   "ja": "締約国になると、漁業コストが5%を超える海盆では、#R 新たな海底ライセンスを取得できなくなる#!。そこで建設済みのレベルは、ライセンスを維持する。"
  },
  "un_seat_join_full_tt": {
-  "en": "#bold Permanent seat:#! all five seats on the [concept_un_security_council] are held, so joining does not seat us. A seat that falls vacant goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none.",
-  "ja": "#bold 常任理事国の議席：#![concept_un_security_council]の5議席がすべて埋まっているため、加盟しても議席は得られません。空席が出た場合は、議席を持たない[Concept('concept_great_power', '列強')]の加盟国のうち、[concept_prestige]が最も高い国に与えられます。"
+  "en": "#bold Permanent seat:#! all five seats on the [concept_un_security_council] are held, so joining does not seat us. A seat that falls vacant goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none, or to the [Concept('concept_major_power', 'Major Power')] with the most if no [Concept('concept_great_power', 'Great Power')] stands for it.",
+  "ja": "#bold 常任理事国の議席：#![concept_un_security_council]の5議席がすべて埋まっているため、加盟しても議席は得られません。空席が出た場合は、議席を持たない[Concept('concept_great_power', '列強')]の加盟国のうち、[concept_prestige]が最も高い国に与えられます。立候補する[Concept('concept_great_power', '列強')]がなければ、威信が最も高い[Concept('concept_major_power', '大国')]に与えられます。"
  },
  "un_seat_join_signing_tt": {
-  "en": "#bold Permanent seat:#! as a [Concept('concept_great_power', 'Great Power')], we stand for a permanent seat on the [concept_un_security_council]. Seats do not go to whoever signs first: when the signing period closes, a year after the founding, the open seats go to the [Concept('concept_great_power', 'Great Power')] members with the most [concept_prestige].",
-  "ja": "#bold 常任理事国の議席：#![Concept('concept_great_power', '列強')]として、我が国は[concept_un_security_council]の常任理事国の議席に立候補します。議席は最初に署名した国に与えられるのではありません：設立から1年後に署名期間が終了した時点で、空いている議席は[concept_prestige]が最も高い[Concept('concept_great_power', '列強')]の加盟国に与えられます。"
+  "en": "#bold Permanent seat:#! as a [Concept('concept_great_power', 'Great Power')] or [Concept('concept_major_power', 'Major Power')], we stand for a permanent seat on the [concept_un_security_council]. Seats do not go to whoever signs first: when the signing period closes, a year after the founding, the open seats go to the [Concept('concept_great_power', 'Great Power')] members with the most [concept_prestige], and any left over to [Concept('concept_major_power', 'Major Power')] members.",
+  "ja": "#bold 常任理事国の議席：#![Concept('concept_great_power', '列強')]または[Concept('concept_major_power', '大国')]として、我が国は[concept_un_security_council]の常任理事国の議席に立候補します。議席は最初に署名した国に与えられるのではありません：設立から1年後に署名期間が終了した時点で、空いている議席は[concept_prestige]が最も高い[Concept('concept_great_power', '列強')]の加盟国に与えられ、残った議席は[Concept('concept_major_power', '大国')]の加盟国に与えられます。"
  },
  "un_seat_join_vacant_tt": {
-  "en": "#bold Permanent seat:#! a seat on the [concept_un_security_council] stands open. At the start of each month it goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none — which could be us.",
-  "ja": "#bold 常任理事国の議席：#![concept_un_security_council]に空席があります。毎月初めに、議席を持たない[Concept('concept_great_power', '列強')]の加盟国のうち[concept_prestige]が最も高い国に与えられます。それは我が国かもしれません。"
+  "en": "#bold Permanent seat:#! a seat on the [concept_un_security_council] stands open. At the start of each month it goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none, or to the [Concept('concept_major_power', 'Major Power')] with the most if no [Concept('concept_great_power', 'Great Power')] stands for it. That could be us.",
+  "ja": "#bold 常任理事国の議席：#![concept_un_security_council]に空席があります。毎月初めに、議席を持たない[Concept('concept_great_power', '列強')]の加盟国のうち[concept_prestige]が最も高い国に与えられます。立候補する[Concept('concept_great_power', '列強')]がなければ、威信が最も高い[Concept('concept_major_power', '大国')]に与えられます。それは我が国かもしれません。"
  },
  "un_secure_commitment_action": {
   "en": "Seek a Vote Commitment: For",
@@ -79370,5 +79370,37 @@
  "youth_mental_health_funding_modifier": {
   "en": "Youth Mental Health Funding",
   "ja": "若者のメンタルヘルス資金"
+ },
+ "te_pa_pje_due_line_1": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_1_month')]#!"
+ },
+ "te_pa_pje_due_line_2": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_2_month')]#!"
+ },
+ "te_pa_pje_due_line_3": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_3_month')]#!"
+ },
+ "te_pa_pje_due_line_4": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_4_month')]#!"
+ },
+ "te_pa_pje_due_line_5": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_5_month')]#!"
+ },
+ "te_pa_pje_due_line_6": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_6_month')]#!"
+ },
+ "te_pa_ledger_verb_52_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
+  "ja": "は[ScriptContainer.GetCustom('te_pa_ledger_law')]に関する政府の公約が果たされたとみなす：現行の法律を同等以上に好んでいる"
+ },
+ "te_pa_ledger_verb_390_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
+  "ja": "は[ScriptContainer.GetCustom('te_pa_od_law_c')]に関する政府の公約が果たされたとみなす：現行の法律を同等以上に好んでいる"
  }
 }

@@ -1124,10 +1124,10 @@
 
 					# ---- Permanent Member eligibility re-check ----
 					# Seats are filled by prestige (un_seat_effects.txt). Here we track
-					# sub-GP duration: a permanent member that falls below GP rank for
-					# 10+ years (120 months) loses the seat, which the next month's
-					# un_seat_monthly_update gives to the great-power member with the
-					# most prestige. (Captures real instability — e.g., a former GP whose
+					# sub-GP duration: a permanent member that stays below GP rank for
+					# 10+ years (120 months) loses the seat, a major power only once a
+					# great power stands for it (un_permanent_member_eligibility_lost).
+					# The next month's un_seat_monthly_update fills it. (Captures real instability — e.g., a former GP whose
 					# collapse is permanent eventually loses its veto. See Q2 in the
 					# design doc.)
 					if = {

@@ -7150,6 +7150,9 @@
  te_io_events.1.b:0 "We will watch from outside."
  te_io_events.1.d_con:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a council whose members consult each other, and asks us to take a place in it."
  te_io_events.1.d_def:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it."
+ te_io_events.1.d_lg:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that share one of our laws, to win it a place in the rest of the world, and asks us to take a seat in it."
+ te_io_events.1.d_rc:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a society to nurse the wounded of every army and send help wherever disaster strikes. It asks us to take a seat beside friends and rivals alike."
+ te_io_events.1.d_std:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a union whose members keep the same standards, and asks us to take a place in it."
  te_io_events.1.d_trd:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for trade among its members, and asks us to take a place in it."
  te_io_events.1.f:0 "The envoy laid the draft charter on the table and said the founding members had left a line blank for us, between two signatures already dry."
  te_io_events.1.t:0 "An Invitation to Join"
@@ -7210,6 +7213,7 @@
  te_judiciary_events.33.b:0 "Declare an emergency."
  te_judiciary_events.33.d:0 "The election is over and the government has its majority, but a court has found that our leader won by corrupt practice and has voided the result. The [SCOPE.gsInterestGroup('te_jud_ruling_ig').GetName] say the judges have overturned the voters, and want the ruling ignored. The opposition is ready to contest the seat again."
  te_judiciary_events.33.f:0 "In June 1975 the Allahabad High Court found Indira Gandhi guilty of electoral malpractice in her own campaign, voided her election to parliament and barred her from elected office for six years. Less than two weeks later, on her advice, the president declared a state of emergency. Her opponents were arrested and the newspapers were censored, and the emergency lasted until 1977."
+ te_judiciary_events.33.f_early:0 "\"You want to know why I brought the petition, so I will tell you. I stood against the leader in that district and I lost, and my own lawyer said it would come to nothing. We asked the court for the district's pay ledgers. They showed eleven overseers drawing public wages for the whole of the campaign, and everyone in the district had seen those men going from door to door for the leader. The judge read the ledgers twice and put one question to each of the overseers. I never asked to be given the seat. I asked for the district to vote again, and that is what the judge ordered.\""
  te_judiciary_events.33.t:0 "The Voided Election"
  te_judiciary_events.34.a:0 "Necessity knows no law."
  te_judiciary_events.34.b:0 "The judges resign rather than say so."
@@ -7440,6 +7444,17 @@
  te_legislature_events.4.d:0 "The opponents of [SCOPE.sLaw('current_law_scope').GetName] have put down so many names to speak that the chamber can't reach a vote. The government can wait until the list is finished, end the debate by a vote of its own members, or accept changes to the bill that some opponents have offered to support."
  te_legislature_events.4.f:0 "The clerk turned the hourglass and wrote down the time. The member at the rostrum had reached the third of the reports they meant to read aloud, and held the page close, because the light was going. Most of the benches were empty. A man near the back slept with his coat over his knees. Two others passed a sheet of paper between them, each striking out a line and handing it back. An usher came in with a tray of cups and set one down beside the clerk, who moved the ledger to make room for it and kept listening for the end of the page."
  te_legislature_events.4.t:0 "The Long Debate"
+
+#
+# TE_LL
+#
+ te_ll.2.a:0 "Send all you can spare."
+ te_ll.2.a_tt:0 "We sign a treaty with $te_lend_lease$."
+ te_ll.2.b:0 "We will arm ourselves."
+ te_ll.2.b_tt:0 "We sign no treaty and receive no weapons."
+ te_ll.2.d:0 "[SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] will not join the war, but it offers to supply our army with weapons until the war is over. We would not have to pay for them. While the agreement lasts, [SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] gains influence over us."
+ te_ll.2.f:0 "The crates came with a printed inventory, and the quartermaster checked every line of it. At the bottom was a space marked \"Returned.\"\n\n\"What do I write here?\"\n\n\"Nothing yet.\"\n\n\"They want the shells back?\"\n\n\"They want us to sign that we were asked.\""
+ te_ll.2.t:0 "Arms on Loan"
 
 #
 # TE_LN
@@ -9023,8 +9038,8 @@
  un_vote.2.d_development_fund_failed:0 "The General Assembly has declined to found a World Development Fund. The vote failed [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]. The UN budget stays with the lending facility."
  un_vote.2.d_development_fund_passed:0 "The General Assembly has founded the World Development Fund. The resolution carried [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]. From next month it pays the members furthest below the members' average GDP per head, from the members' contributions to UN development programs and, as the charter allows, a share of the UN budget. Under the charter as it stands, its line is #v [ROOT.GetCountry.MakeScope.ScriptValue('un_disp_dev_fund_line_pct')|0]%#! of the average, and each reform will raise it."
  un_vote.2.d_expulsion_failed:0 "The motion to expel [SCOPE.sCountry('un_vote_target').GetName] fell short of the required #G 2/3 supermajority#!: [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] for, [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0] against. [SCOPE.sCountry('un_vote_target').GetName] keeps its seat, and its relations with us have worsened."
- un_vote.2.d_expulsion_passed:0 "The motion has carried by [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0], the #G 2/3 supermajority#! it needed. [SCOPE.sCountry('un_vote_target').GetName] forfeits its [concept_un_permanent_member] seat on the [concept_un_security_council]. No eligible [Concept('concept_great_power', 'Great Power')] member outside the Council can take it, so the seat stands open until one can."
- un_vote.2.d_expulsion_passed_promoted:0 "The motion has carried by [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0], the #G 2/3 supermajority#! it needed. [SCOPE.sCountry('un_vote_target').GetName] forfeits its [concept_un_permanent_member] seat on the [concept_un_security_council], and [SCOPE.sCountry('un_vote_promoted').GetName], the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] outside the Council, takes it."
+ un_vote.2.d_expulsion_passed:0 "The motion has carried by [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0], the #G 2/3 supermajority#! it needed. [SCOPE.sCountry('un_vote_target').GetName] forfeits its [concept_un_permanent_member] seat on the [concept_un_security_council]. No eligible [Concept('concept_great_power', 'Great Power')] or [Concept('concept_major_power', 'Major Power')] outside the Council can take it, so the seat stands open until one can."
+ un_vote.2.d_expulsion_passed_promoted:0 "The motion has carried by [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0], the #G 2/3 supermajority#! it needed. [SCOPE.sCountry('un_vote_target').GetName] forfeits its [concept_un_permanent_member] seat on the [concept_un_security_council], and [SCOPE.sCountry('un_vote_promoted').GetName], the next member in line for a seat, takes it."
  un_vote.2.d_failed:0 "The resolution we proposed has failed to win a majority in the General Assembly."
  un_vote.2.d_food_reserve_failed:0 "The General Assembly has declined to found a World Food Reserve. The vote failed [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]. UN aid missions go out with what their donors send and no more."
  un_vote.2.d_food_reserve_passed:0 "The General Assembly has founded the World Food Reserve. The resolution carried [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]. Members may now pledge grain from their Strategic Reserves, and the next UN aid mission will draw on what they pledge."
@@ -9319,6 +9334,7 @@
  world_war_events.2.t:0 "Shots at the Frontier"
  world_war_events.20.a:0 "Enter the war against the aggressors."
  world_war_events.20.b:0 "Provide material support only."
+ world_war_events.20.b_tt:0 "Sign $te_lend_lease$ with [SCOPE.sCountry('ww_main_defender').GetNameNoFormatting] and up to two countries on its side, if they are on terms with us and goods can reach them."
  world_war_events.20.c:0 "Maintain our neutrality."
  world_war_events.20.d:0 "A world war is being fought, and we are not in it. [SCOPE.sCountry('ww_main_aggressor').GetName] and its side are at war with [SCOPE.sCountry('ww_main_defender').GetName] and its own, and both sides want what we can give: our army, or our factories and our credit. We must decide whether to go to war against [SCOPE.sCountry('ww_main_aggressor').GetName], help without fighting, or stay out."
  world_war_events.20.d_no_side:0 "A world war is being fought, and we are not in it. Both sides want what we can give: our army, or our factories and our credit. While no great power of the defending side is at war with one of the aggressors, there is no front for us to join, but we can still decide whether to help without fighting or to stay out."

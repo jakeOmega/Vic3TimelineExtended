@@ -3,19 +3,21 @@
 # No scope. Runs once while history loads, at the end of common/history/extra_history.txt
 te_modern_start_forces_setup = {
 	debug_log = "TE_MODERN_START setup forces"
-	# Warheads in military stockpiles in January 2026, by SIPRI Yearbook 2026, chapter 8. Retired warheads are left out. YEAR is
+	# One warhead here stands for about 30 real ones, because the main mod gives one the effect of a volley and counts in dozens. The real
+	# military stockpiles of January 2026, by SIPRI Yearbook 2026, chapter 8, without retired warheads: USA 3,700, RUS 4,400, GBR 225,
+	# FRA 290, CHI 620, BHT 190, ISR 90, PAK 170, NKO 60. YEAR is
 	# the first test, for Israel the first weapon. The other columns are judgments: DOCTRINE 1 is no first use, 2 existential
 	# deterrence, 3 flexible response; READINESS 0 is recessed, warheads apart from their missiles and aircraft, and 1 routine;
 	# HARDENING runs from 0 to 3, RELIABILITY from 0 to 100
-	te_modern_start_arsenal = { TAG = USA WARHEADS = 3700 YEAR = 1945 DOCTRINE = 3 READINESS = 1 HARDENING = 3 RELIABILITY = 90 }
-	te_modern_start_arsenal = { TAG = RUS WARHEADS = 4400 YEAR = 1949 DOCTRINE = 3 READINESS = 1 HARDENING = 3 RELIABILITY = 90 }
-	te_modern_start_arsenal = { TAG = GBR WARHEADS = 225 YEAR = 1952 DOCTRINE = 2 READINESS = 1 HARDENING = 2 RELIABILITY = 90 }
-	te_modern_start_arsenal = { TAG = FRA WARHEADS = 290 YEAR = 1960 DOCTRINE = 2 READINESS = 1 HARDENING = 2 RELIABILITY = 90 }
-	te_modern_start_arsenal = { TAG = CHI WARHEADS = 620 YEAR = 1964 DOCTRINE = 1 READINESS = 1 HARDENING = 2 RELIABILITY = 85 }
-	te_modern_start_arsenal = { TAG = BHT WARHEADS = 190 YEAR = 1974 DOCTRINE = 1 READINESS = 0 HARDENING = 1 RELIABILITY = 75 }
-	te_modern_start_arsenal = { TAG = ISR WARHEADS = 90 YEAR = 1967 DOCTRINE = 2 READINESS = 0 HARDENING = 1 RELIABILITY = 85 }
-	te_modern_start_arsenal = { TAG = PAK WARHEADS = 170 YEAR = 1998 DOCTRINE = 3 READINESS = 0 HARDENING = 1 RELIABILITY = 75 }
-	te_modern_start_arsenal = { TAG = NKO WARHEADS = 60 YEAR = 2006 DOCTRINE = 3 READINESS = 0 HARDENING = 1 RELIABILITY = 50 }
+	te_modern_start_arsenal = { TAG = USA WARHEADS = 123 YEAR = 1945 DOCTRINE = 3 READINESS = 1 HARDENING = 3 RELIABILITY = 90 }
+	te_modern_start_arsenal = { TAG = RUS WARHEADS = 147 YEAR = 1949 DOCTRINE = 3 READINESS = 1 HARDENING = 3 RELIABILITY = 90 }
+	te_modern_start_arsenal = { TAG = GBR WARHEADS = 8 YEAR = 1952 DOCTRINE = 2 READINESS = 1 HARDENING = 2 RELIABILITY = 90 }
+	te_modern_start_arsenal = { TAG = FRA WARHEADS = 10 YEAR = 1960 DOCTRINE = 2 READINESS = 1 HARDENING = 2 RELIABILITY = 90 }
+	te_modern_start_arsenal = { TAG = CHI WARHEADS = 21 YEAR = 1964 DOCTRINE = 1 READINESS = 1 HARDENING = 2 RELIABILITY = 85 }
+	te_modern_start_arsenal = { TAG = BHT WARHEADS = 6 YEAR = 1974 DOCTRINE = 1 READINESS = 0 HARDENING = 1 RELIABILITY = 75 }
+	te_modern_start_arsenal = { TAG = ISR WARHEADS = 3 YEAR = 1967 DOCTRINE = 2 READINESS = 0 HARDENING = 1 RELIABILITY = 85 }
+	te_modern_start_arsenal = { TAG = PAK WARHEADS = 6 YEAR = 1998 DOCTRINE = 3 READINESS = 0 HARDENING = 1 RELIABILITY = 75 }
+	te_modern_start_arsenal = { TAG = NKO WARHEADS = 2 YEAR = 2006 DOCTRINE = 3 READINESS = 0 HARDENING = 1 RELIABILITY = 50 }
 	c:USA ?= { set_variable = { name = is_world_first_nuclear_power value = yes } }
 	set_global_variable = { name = world_first_nuclear_weapon value = yes }
 
@@ -36,43 +38,18 @@ te_modern_start_forces_setup = {
 	c:CHI ?= { set_variable = { name = nd_subs_fielded value = 2015 } }
 	c:BHT ?= { set_variable = { name = nd_subs_fielded value = 2018 } }
 
-	# Missile fields, ten launchers a level, where the silos and mobile launchers are: 400 American, 324 Russian and 475 Chinese.
-	# How many North Korea has isn't known. More than five levels in a state are more than a country can build in play
+	# Missile fields, ten missiles a level, at the same 30 to one: about 400 American, 324 Russian and 475 Chinese launchers make one,
+	# one and two levels. Each stands where that country has the most. How many North Korea has isn't known
 	set_global_variable = { name = nd_mf_seeded value = yes }
-	te_modern_start_missile_field = { TAG = USA STATE = MONTANA LEVELS = 13 }
-	te_modern_start_missile_field = { TAG = USA STATE = NORTH_DAKOTA LEVELS = 13 }
-	te_modern_start_missile_field = { TAG = USA STATE = WYOMING LEVELS = 5 }
-	te_modern_start_missile_field = { TAG = USA STATE = NEBRASKA LEVELS = 5 }
-	te_modern_start_missile_field = { TAG = USA STATE = COLORADO LEVELS = 4 }
-	te_modern_start_missile_field = { TAG = RUS STATE = SARATOV LEVELS = 5 }
-	te_modern_start_missile_field = { TAG = RUS STATE = TOMSK LEVELS = 7 }
-	te_modern_start_missile_field = { TAG = RUS STATE = CHELYABINSK LEVELS = 2 }
-	te_modern_start_missile_field = { TAG = RUS STATE = IRKUTSK LEVELS = 3 }
-	te_modern_start_missile_field = { TAG = RUS STATE = TULA LEVELS = 2 }
-	te_modern_start_missile_field = { TAG = RUS STATE = URAL LEVELS = 3 }
-	te_modern_start_missile_field = { TAG = RUS STATE = YAROSLAVL LEVELS = 4 }
-	te_modern_start_missile_field = { TAG = RUS STATE = KRASNOYARSK LEVELS = 2 }
-	te_modern_start_missile_field = { TAG = RUS STATE = NOVGOROD LEVELS = 2 }
-	te_modern_start_missile_field = { TAG = RUS STATE = CHUVASHIA LEVELS = 3 }
-	te_modern_start_missile_field = { TAG = CHI STATE = DZUNGARIA LEVELS = 12 }
-	te_modern_start_missile_field = { TAG = CHI STATE = GANSU LEVELS = 12 }
-	te_modern_start_missile_field = { TAG = CHI STATE = HINGGAN LEVELS = 9 }
-	te_modern_start_missile_field = { TAG = CHI STATE = HUNAN LEVELS = 2 }
-	te_modern_start_missile_field = { TAG = CHI STATE = XIAN LEVELS = 2 }
-	te_modern_start_missile_field = { TAG = CHI STATE = NINGXIA LEVELS = 2 }
-	te_modern_start_missile_field = { TAG = CHI STATE = BEIJING LEVELS = 1 }
-	te_modern_start_missile_field = { TAG = CHI STATE = SOUTHERN_MANCHURIA LEVELS = 1 }
-	te_modern_start_missile_field = { TAG = CHI STATE = HENAN LEVELS = 2 }
-	te_modern_start_missile_field = { TAG = CHI STATE = WESTERN_HUBEI LEVELS = 1 }
-	te_modern_start_missile_field = { TAG = CHI STATE = SICHUAN LEVELS = 1 }
-	te_modern_start_missile_field = { TAG = CHI STATE = YUNNAN LEVELS = 1 }
-	te_modern_start_missile_field = { TAG = CHI STATE = JIANGXI LEVELS = 1 }
+	te_modern_start_missile_field = { TAG = USA STATE = MONTANA LEVELS = 1 }
+	te_modern_start_missile_field = { TAG = RUS STATE = TOMSK LEVELS = 1 }
+	te_modern_start_missile_field = { TAG = CHI STATE = DZUNGARIA LEVELS = 1 }
+	te_modern_start_missile_field = { TAG = CHI STATE = GANSU LEVELS = 1 }
 	te_modern_start_missile_field = { TAG = NKO STATE = PYONGYANG LEVELS = 1 }
-	# Warheads that no missile field holds, for zz_te_modern_start_forces_values.txt
-	c:USA ?= { set_variable = { name = te_modern_start_unfielded value = 3300 } }
-	c:RUS ?= { set_variable = { name = te_modern_start_unfielded value = 4070 } }
-	c:CHI ?= { set_variable = { name = te_modern_start_unfielded value = 150 } }
-	c:NKO ?= { set_variable = { name = te_modern_start_unfielded value = 50 } }
+	# Warheads that no missile field holds, for zz_te_modern_start_forces_values.txt. North Korea's field holds all it has
+	c:USA ?= { set_variable = { name = te_modern_start_unfielded value = 113 } }
+	c:RUS ?= { set_variable = { name = te_modern_start_unfielded value = 137 } }
+	c:CHI ?= { set_variable = { name = te_modern_start_unfielded value = 1 } }
 
 	# Gave up the weapons on their soil: South Africa its own, the others the Soviet Union's
 	c:SAF ?= { set_variable = { name = nd_renounced value = 1991 } }
@@ -139,15 +116,15 @@ te_modern_start_forces_opening = {
 	}
 	if = {
 		limit = {
-			c:USA ?= { var:nuclear_weapon_stockpile = 3700 has_modifier = nuclear_power }
-			c:RUS ?= { var:nuclear_weapon_stockpile = 4400 has_modifier = nuclear_power }
-			c:GBR ?= { var:nuclear_weapon_stockpile = 225 has_modifier = nuclear_power }
-			c:FRA ?= { var:nuclear_weapon_stockpile = 290 has_modifier = nuclear_power }
-			c:CHI ?= { var:nuclear_weapon_stockpile = 620 has_modifier = nuclear_power }
-			c:BHT ?= { var:nuclear_weapon_stockpile = 190 has_modifier = nuclear_power }
-			c:ISR ?= { var:nuclear_weapon_stockpile = 90 has_modifier = nuclear_power }
-			c:PAK ?= { var:nuclear_weapon_stockpile = 170 has_modifier = nuclear_power }
-			c:NKO ?= { var:nuclear_weapon_stockpile = 60 has_modifier = nuclear_power }
+			c:USA ?= { var:nuclear_weapon_stockpile = 123 has_modifier = nuclear_power }
+			c:RUS ?= { var:nuclear_weapon_stockpile = 147 has_modifier = nuclear_power }
+			c:GBR ?= { var:nuclear_weapon_stockpile = 8 has_modifier = nuclear_power }
+			c:FRA ?= { var:nuclear_weapon_stockpile = 10 has_modifier = nuclear_power }
+			c:CHI ?= { var:nuclear_weapon_stockpile = 21 has_modifier = nuclear_power }
+			c:BHT ?= { var:nuclear_weapon_stockpile = 6 has_modifier = nuclear_power }
+			c:ISR ?= { var:nuclear_weapon_stockpile = 3 has_modifier = nuclear_power }
+			c:PAK ?= { var:nuclear_weapon_stockpile = 6 has_modifier = nuclear_power }
+			c:NKO ?= { var:nuclear_weapon_stockpile = 2 has_modifier = nuclear_power }
 		}
 		debug_log = "TE_SELF_CHECK OK modern_start_arsenals"
 	}
@@ -276,15 +253,15 @@ te_modern_start_forces_check = {
 	}
 	if = {
 		limit = {
-			c:USA ?= { nd_mf_capacity = 400 }
-			c:RUS ?= { nd_mf_capacity = 330 }
-			c:CHI ?= { nd_mf_capacity = 470 }
+			c:USA ?= { nd_mf_capacity = 10 }
+			c:RUS ?= { nd_mf_capacity = 10 }
+			c:CHI ?= { nd_mf_capacity = 20 }
 			c:NKO ?= { nd_mf_capacity = 10 }
 		}
 		debug_log = "TE_SELF_CHECK OK modern_start_missile_fields"
 	}
 	else = {
-		debug_log = "TE_SELF_CHECK BROKEN modern_start_missile_fields usa=[SCOPE.ScriptValue('te_modern_start_fields_usa')|0] rus=[SCOPE.ScriptValue('te_modern_start_fields_rus')|0] chi=[SCOPE.ScriptValue('te_modern_start_fields_chi')|0] (400, 330 and 470 expected: fields were lost or the AI built more)"
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_missile_fields usa=[SCOPE.ScriptValue('te_modern_start_fields_usa')|0] rus=[SCOPE.ScriptValue('te_modern_start_fields_rus')|0] chi=[SCOPE.ScriptValue('te_modern_start_fields_chi')|0] (10, 10 and 20 expected: fields were lost or the AI built more)"
 	}
 }
 

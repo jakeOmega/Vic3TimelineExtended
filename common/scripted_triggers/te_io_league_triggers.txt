@@ -1,0 +1,434 @@
+﻿# ============================================================================
+# LEAGUES FOR A CAUSE: triggers
+# (docs/systems/mod_systems/leagues.md)
+# ============================================================================
+
+# The organization is a league for a cause (purpose 6): only countries that have the law may sit, and it works to spread it.
+# Its cause is te_io_lg: 1 the old order, 2 the republic, 3 a godly state (of the faith te_io_lg_f), 4 separation of faith
+# and state. 1 and 2 are rivals, and so are 3 and 4. Scope: organization.
+te_io_is_league = { te_io_does = { K = 6 } }
+
+# ---- the causes --------------------------------------------------------------
+# The country has the law. Scope: country.
+te_io_lg_holds_1 = { has_law_or_variant = law_type:law_monarchy }
+te_io_lg_holds_2 = {
+	OR = {
+		has_law_or_variant = law_type:law_presidential_republic
+		has_law_or_variant = law_type:law_parliamentary_republic
+	}
+}
+te_io_lg_holds_3 = {
+	OR = {
+		has_law_or_variant = law_type:law_theocracy
+		AND = {
+			has_law_or_variant = law_type:law_state_religion
+			has_law_or_variant = law_type:law_religious_schools
+		}
+	}
+}
+te_io_lg_holds_4 = {
+	OR = {
+		has_law_or_variant = law_type:law_freedom_of_conscience
+		has_law_or_variant = law_type:law_total_separation
+	}
+}
+# Its state religion is that of scope:te_io_o, where the league is for one faith. Scope: country.
+te_io_lg_kin = {
+	trigger_if = {
+		limit = { scope:te_io_o = { var:te_io_lg ?= 3 } }
+		religion = scope:te_io_o.var:te_io_lg_f
+	}
+}
+# It has the law of scope:te_io_o's cause. Scope: country.
+te_io_lg_holds = {
+	OR = {
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 1 }
+			te_io_lg_holds_1 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 2 }
+			te_io_lg_holds_2 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 3 }
+			te_io_lg_holds_3 = yes
+			te_io_lg_kin = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 4 }
+			te_io_lg_holds_4 = yes
+		}
+	}
+}
+# It has the law of the rival cause. Scope: country, with scope:te_io_o.
+te_io_lg_holds_rival = {
+	OR = {
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 1 }
+			te_io_lg_holds_2 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 2 }
+			te_io_lg_holds_1 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 3 }
+			te_io_lg_holds_4 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 4 }
+			te_io_lg_holds_3 = yes
+		}
+	}
+}
+# A country the league could campaign in: one that lacks the law and is of some size. A league for one faith speaks to
+# the countries of that faith alone. Scope: country, with scope:te_io_o.
+te_io_lg_target = {
+	te_io_outsider = yes
+	NOT = { is_country_type = decentralized }
+	is_revolutionary = no
+	is_secessionist = no
+	country_rank >= rank_value:unrecognized_regional_power
+	te_io_lg_holds = no
+	te_io_lg_kin = yes
+}
+
+# ---- what a government thinks of it --------------------------------------------
+# An interest group in the government likes the law the country has, or dislikes it. Scope: country.
+te_io_lg_liked_1 = {
+	OR = {
+		AND = {
+			has_law_or_variant = law_type:law_monarchy
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_monarchy
+					value > neutral
+				}
+			}
+		}
+	}
+}
+te_io_lg_liked_2 = {
+	OR = {
+		AND = {
+			has_law_or_variant = law_type:law_presidential_republic
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_presidential_republic
+					value > neutral
+				}
+			}
+		}
+		AND = {
+			has_law_or_variant = law_type:law_parliamentary_republic
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_parliamentary_republic
+					value > neutral
+				}
+			}
+		}
+	}
+}
+te_io_lg_liked_3 = {
+	OR = {
+		AND = {
+			has_law_or_variant = law_type:law_theocracy
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_theocracy
+					value > neutral
+				}
+			}
+		}
+		AND = {
+			has_law_or_variant = law_type:law_state_religion
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_state_religion
+					value > neutral
+				}
+			}
+		}
+	}
+}
+te_io_lg_liked_4 = {
+	OR = {
+		AND = {
+			has_law_or_variant = law_type:law_freedom_of_conscience
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_freedom_of_conscience
+					value > neutral
+				}
+			}
+		}
+		AND = {
+			has_law_or_variant = law_type:law_total_separation
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_total_separation
+					value > neutral
+				}
+			}
+		}
+	}
+}
+te_io_lg_disliked_1 = {
+	OR = {
+		AND = {
+			has_law_or_variant = law_type:law_monarchy
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_monarchy
+					value < neutral
+				}
+			}
+		}
+	}
+}
+te_io_lg_disliked_2 = {
+	OR = {
+		AND = {
+			has_law_or_variant = law_type:law_presidential_republic
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_presidential_republic
+					value < neutral
+				}
+			}
+		}
+		AND = {
+			has_law_or_variant = law_type:law_parliamentary_republic
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_parliamentary_republic
+					value < neutral
+				}
+			}
+		}
+	}
+}
+te_io_lg_disliked_3 = {
+	OR = {
+		AND = {
+			has_law_or_variant = law_type:law_theocracy
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_theocracy
+					value < neutral
+				}
+			}
+		}
+		AND = {
+			has_law_or_variant = law_type:law_state_religion
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_state_religion
+					value < neutral
+				}
+			}
+		}
+	}
+}
+te_io_lg_disliked_4 = {
+	OR = {
+		AND = {
+			has_law_or_variant = law_type:law_freedom_of_conscience
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_freedom_of_conscience
+					value < neutral
+				}
+			}
+		}
+		AND = {
+			has_law_or_variant = law_type:law_total_separation
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_total_separation
+					value < neutral
+				}
+			}
+		}
+	}
+}
+# Scope: country, with scope:te_io_o.
+te_io_lg_liked = {
+	OR = {
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 1 }
+			te_io_lg_liked_1 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 2 }
+			te_io_lg_liked_2 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 3 }
+			te_io_lg_liked_3 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 4 }
+			te_io_lg_liked_4 = yes
+		}
+	}
+}
+# Scope: country, with scope:te_io_o.
+te_io_lg_disliked = {
+	OR = {
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 1 }
+			te_io_lg_disliked_1 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 2 }
+			te_io_lg_disliked_2 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 3 }
+			te_io_lg_disliked_3 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 4 }
+			te_io_lg_disliked_4 = yes
+		}
+	}
+}
+
+# ---- founding one ------------------------------------------------------------
+# The technology the cause picked (te_io_lg_k) takes: none for the two that are older than the game. Scope: country.
+te_io_lg_tech = {
+	trigger_if = {
+		limit = { var:te_io_lg_k ?= 2 }
+		has_technology_researched = democracy
+	}
+	trigger_else_if = {
+		limit = { var:te_io_lg_k ?= 4 }
+		has_technology_researched = rationalism
+	}
+}
+# The league is for the cause that scope:te_io_tl has picked, and where that is a godly state for its faith too.
+# Scope: organization.
+te_io_lg_picked = {
+	te_io_is_league = yes
+	exists = var:te_io_lg
+	exists = scope:te_io_tl.var:te_io_lg_k
+	var:te_io_lg = scope:te_io_tl.var:te_io_lg_k
+	trigger_if = {
+		limit = { var:te_io_lg = 3 }
+		var:te_io_lg_f ?= scope:te_io_tl.religion
+	}
+}
+# The country sits in no league for the cause it has picked. Scope: country.
+te_io_lg_free = {
+	save_temporary_scope_as = te_io_tl
+	NOT = {
+		global_var:te_io_store ?= {
+			has_variable_list = te_io_all
+			any_in_list = {
+				variable = te_io_all
+				te_io_lg_picked = yes
+				is_target_in_variable_list = { name = te_io_m target = scope:te_io_tl }
+			}
+		}
+	}
+}
+# The world has no league for cause $C$, nor for a godly state one of the country's own faith: the AI founds one of
+# each. Scope: country.
+te_io_lg_absent = {
+	save_temporary_scope_as = te_io_tl
+	NOT = {
+		global_var:te_io_store ?= {
+			has_variable_list = te_io_all
+			any_in_list = {
+				variable = te_io_all
+				var:te_io_lg ?= $C$
+				trigger_if = {
+					limit = { var:te_io_lg = 3 }
+					var:te_io_lg_f ?= scope:te_io_tl.religion
+				}
+			}
+		}
+	}
+}
+# An AI country would found one for cause $C$: it has the law and its government likes it. Scope: country.
+te_io_lg_ai_open = {
+	te_io_lg_holds_$C$ = yes
+	te_io_lg_absent = { C = $C$ }
+	te_io_lg_liked_$C$ = yes
+}
+te_io_lg_ai_any = {
+	OR = {
+		te_io_lg_ai_open = { C = 1 }
+		AND = {
+			has_technology_researched = democracy
+			te_io_lg_ai_open = { C = 2 }
+		}
+		te_io_lg_ai_open = { C = 3 }
+		AND = {
+			has_technology_researched = rationalism
+			te_io_lg_ai_open = { C = 4 }
+		}
+	}
+}
+
+# ---- beside the others ----------------------------------------------------------
+# It and scope:te_io_o are leagues for the same cause, and of one faith where that is a godly state. Two for different
+# causes are as different as a pact and a market. Scope: organization.
+te_io_lg_same = {
+	te_io_is_league = yes
+	scope:te_io_o = { te_io_is_league = yes }
+	var:te_io_lg ?= scope:te_io_o.var:te_io_lg
+	trigger_if = {
+		limit = { var:te_io_lg = 3 }
+		var:te_io_lg_f ?= scope:te_io_o.var:te_io_lg_f
+	}
+}
+# It speaks for a godly state of another faith than scope:te_io_o does, so the two can bear one name. Scope: organization.
+te_io_lg_other_faith = {
+	var:te_io_lg ?= 3
+	scope:te_io_o = { var:te_io_lg ?= 3 }
+	NOT = { var:te_io_lg_f ?= scope:te_io_o.var:te_io_lg_f }
+}
+# It began with its cause short of te_io_lg_close_from, so it can win it and close. One that began with most of the world
+# already guards what it has. Scope: organization.
+te_io_lg_can_win = {
+	has_variable = te_io_lg_0
+	var:te_io_lg_0 <= te_io_lg_close_from
+}
+# Some league stands. Scope: any.
+te_io_lg_any = {
+	global_var:te_io_store ?= {
+		has_variable_list = te_io_all
+		any_in_list = {
+			variable = te_io_all
+			te_io_is_league = yes
+		}
+	}
+}
+# For the buttons that take a seat: what the league asks. Scope: country, with scope:te_io_o.
+te_io_btn_cause = {
+	trigger_if = {
+		limit = { scope:te_io_o = { te_io_is_league = yes } }
+		custom_tooltip = {
+			text = te_io_need_cause
+			te_io_lg_holds = yes
+		}
+	}
+}

@@ -618,20 +618,6 @@ REPLACE:je_filipino_ethnogenesis = {
 	}
 }
 
-# Our Fortunate Regeneration. The Regeneration of 1851.
-REPLACE:je_portugal_regeneration = {
-	icon = "gfx/interface/icons/invention_icons/philosophical_pragmatism.dds"
-	group = je_group_historical_content
-
-	is_shown_when_inactive = {
-		always = no
-	}
-
-	possible = {
-		always = no
-	}
-}
-
 # Além-mar Africano. Leads to the Pink Map of 1886.
 REPLACE:je_portuguese_colonialism = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -965,6 +951,20 @@ REPLACE:je_south_american_national_identity_emergence = {
 REPLACE:je_urbanization_events_2 = {
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Boxers, 1900. Vanilla shows it to a China with Manchu among its primary cultures, and its definition of China has them.
+REPLACE:je_boxer_rebellion = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_qing
 
 	is_shown_when_inactive = {
 		always = no

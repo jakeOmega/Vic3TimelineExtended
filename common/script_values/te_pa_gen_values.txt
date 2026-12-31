@@ -32096,6 +32096,7 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_putoff_org_recog } add = 1 }
 	if = { limit = { has_variable = te_pa_putoff_org_terms } add = 1 }
 	if = { limit = { has_variable = te_pa_org_pl_ext } add = 1 }
+	if = { limit = { has_variable = te_pa_org_pl_from } add = 1 }
 	if = { limit = { has_variable = te_pa_org_talks_round } add = 1 }
 	if = { limit = { has_variable = te_pa_org_talks_a1 } add = 1 }
 	if = { limit = { has_variable = te_pa_org_talks_a2 } add = 1 }

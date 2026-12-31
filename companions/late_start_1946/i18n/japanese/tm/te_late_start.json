@@ -759,6 +759,10 @@
   "en": "Our garrison has stayed in northern Iran past the date in the treaty.",
   "ja": "我が駐屯軍は、条約の期限を過ぎてもイラン北部にとどまっている。"
  },
+ "te_late_start_central_america_room_tt": {
+  "en": "Our incorporated states in Central America hold fewer than a million people each on average",
+  "ja": "中央アメリカにある我が国の編入済みの州の人口は、平均で100万人未満である"
+ },
  "te_late_start_customs_share": {
   "en": "A Share of the Customs",
   "ja": "関税の分け前"
@@ -1270,6 +1274,10 @@
  "te_late_start_treaty_austrian_control": {
   "en": "The Control Agreement for Austria",
   "ja": "オーストリア管理協定"
+ },
+ "te_late_start_treaty_american_zone_transit": {
+  "en": "The Bremen Enclave Agreement",
+  "ja": "ブレーメン飛び地協定"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",

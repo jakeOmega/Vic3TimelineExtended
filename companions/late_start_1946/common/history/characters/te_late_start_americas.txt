@@ -17,7 +17,7 @@ CHARACTERS = {
 		create_character = { template = te_late_start_USA_robert_l_eichelberger on_created = { te_late_start_lives_on = { DAYS = 5642 } } }
 	}
 	c:CAN ?= {
-		create_character = { template = te_late_start_CAN_alexander_cambridge on_created = { te_late_start_lives_on = { DAYS = 3928 } } }
+		create_character = { template = te_late_start_CAN_alexander_cambridge on_created = { te_late_start_lives_on = { DAYS = 3928 } set_variable = is_married } }
 		create_character = { template = te_late_start_CAN_william_lyon_mackenzie_king on_created = { te_late_start_lives_on = { DAYS = 1558 } } }
 		create_character = { template = te_late_start_CAN_john_bracken on_created = { te_late_start_lives_on = { DAYS = 8372 } } }
 		create_character = { template = te_late_start_CAN_james_g_gardiner on_created = { te_late_start_lives_on = { DAYS = 5750 } } }

@@ -1,0 +1,79 @@
+﻿# ============================================================================
+# THE RED CROSS: buttons
+# (docs/systems/mod_systems/red_cross.md)
+# ============================================================================
+# te_io_rco: 1 give nothing to appeals, 2 our share, 3 double, 4 move the next convention. scope = the player's country,
+# scope:te_io_o the Red Cross, scope:te_io_c the player.
+te_io_rc_sgui = {
+	scope = country
+	saved_scopes = { te_io_rco te_io_o te_io_c }
+
+	is_shown = {
+		exists = scope:te_io_rco
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		scope:te_io_o = { te_io_is_relief = yes }
+		te_io_is_member = yes
+		trigger_if = {
+			limit = { scope:te_io_rco = 4 }
+			scope:te_io_o.te_io_rc_next > 0
+		}
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_rco
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		te_io_btn_own_seat = yes
+		trigger_if = {
+			limit = { scope:te_io_rco = 4 }
+			custom_tooltip = {
+				text = te_io_need_convention
+				te_io_rc_can_move = yes
+			}
+			te_io_btn_may_move = yes
+			te_io_btn_idle = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:te_io_rco
+				exists = scope:te_io_o
+				exists = scope:te_io_c
+			}
+			if = {
+				limit = { scope:te_io_rco = 4 }
+				if = {
+					limit = {
+						scope:te_io_o = { te_io_idle = yes }
+						te_io_rc_can_move = yes
+					}
+					save_scope_as = te_io_mover
+					te_io_rc_move = yes
+				}
+			}
+			else = {
+				set_variable = {
+					name = te_io_rcl
+					value = {
+						value = scope:te_io_rco
+						subtract = 1
+					}
+				}
+				# What comes in changes at once, and so does what we pay.
+				scope:te_io_o = {
+					if = {
+						limit = { te_io_rc_open = yes }
+						set_variable = { name = te_io_rcm value = te_io_rc_met }
+					}
+				}
+				trigger_event = { id = te_io_events.4 }
+			}
+			root = { te_io_window = yes }
+		}
+	}
+}

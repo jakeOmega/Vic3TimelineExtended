@@ -81,6 +81,14 @@ the reforms: [Mongolia](https://en.wikipedia.org/wiki/Mongolian_Cyrillic_alphabe
 [Communist China](https://en.wikipedia.org/wiki/Latinxua_Sin_Wenz). Turkey's and Indonesia's, and the Soviet spelling reform of
 1918, are from general knowledge.
 
+**The Tradition of Free Elections** (the owner, December 31, 2026). In the first event game twelve governments, France's and
+Belgium's among them, were asked on January 2 which party the state's men should help. `extra_history.txt` gives 18 old
+democracies vanilla's amendment, which rules that question out. It also adds 10 legitimacy and makes autocracy, oligarchy and
+technocracy harder to enact. The test was a government that doesn't rig the vote, and has not for a generation, leaving out foreign
+occupation and Uruguay's break of 1933 to 1942. Left out, and able to earn it in play: Italy, Japan and Austria, free again for months; Chile,
+where votes were bought until the ballot of 1958; Costa Rica, whose disputed votes of 1944 and 1948 ended in a civil war; South
+Africa, where few but white people could vote. All of this is from general knowledge.
+
 **Communist parties in power.** In the owner's game of December 27, 2026, played by the AI, the Soviet Union took Cooperative
 Ownership in July 1949, began to enact Anarchy in October 1951 and had it by August 1953. The save showed three causes, and
 Tito's fall in October 1949 (game C), after his AI passed Labour Suffrage, had the first of them too:
@@ -94,8 +102,15 @@ Tito's fall in October 1949 (game C), after his AI passed Labour Suffrage, had t
   needs to enact Anarchy. Until 1966 such a party fills those posts (`te_late_start_party_appoints`): 85% Vanguardists, 15% Communists.
 - In a Council Republic the AI gives Cooperative Ownership 400 and Command Economy 250. Until 1966 the AI doesn't take it while a
   Vanguardist rules a one-party state (`te_late_start_keeps_the_plan`). Yugoslavia may from June 1950, if it has left Moscow's bloc.
+- The trade unions want free speech, and Vanguardists have no view on it. In the owner's game of December 30, 2026 the Soviet AI
+  took vanilla's confrontation agenda from State and Revolution. That agenda favors the unions alone and counts the Nomenklatura's
+  dislike in a law's favor, so on May 24, 1950, under Stalin, it began to enact Protected Speech. Until 1966 the AI takes neither
+  that nor Right of Assembly while a Vanguardist rules a one-party state (`te_late_start_party_is_firm`). Censorship stays open to it.
+- In the same game Mongolia's AI ended single-party rule in February 1951. Choibalsan, a Vanguardist, still ruled, but the Rural Folk
+  under a Communist were the whole government, and it passed Labour Suffrage. The same trigger now keeps the AI from the five voting
+  laws. Labour Suffrage is the one that matters: Command Economy rules out the other four.
 
-The way out stays open: a Communist at the head of the unions or the state, Beria's among them, a revolution, or a player. The Red
+The way out stays open: a Communist at the head of the state, Beria among them, a revolution, or a player. The Red
 Army no longer opens with the Tsarist views that vanilla gives Russia's army in any campaign.
 
 **Migration laws decide who grows.** The game sends mass migrations of hundreds of thousands to whichever country takes them. With Border Inspection and Cultural Exclusion nobody is turned away, and in the long game of December 27, 2026 Denmark took in 1.35 million people by 1955 and Chile 1.98 million. So both western profiles have Migration Controls, and Border Inspection is given by name to the countries that did let people in (Britain, France).

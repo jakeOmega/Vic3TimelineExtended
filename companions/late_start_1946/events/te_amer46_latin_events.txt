@@ -258,6 +258,7 @@ te_amer46.4 = {
 			limit = { exists = c:GBR }
 			change_relations = { country = c:GBR value = 10 }
 		}
+		te_ls_notice = { TAG = GBR NOTE = railways }
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -1395,6 +1396,7 @@ te_amer46.21 = {
 		}
 		te_ecw_drop_modifier = { NAME = te_amer46_kept_a_friend }
 		add_modifier = { name = te_amer46_kept_a_friend months = 36 }
+		te_ls_notice = { TAG = BOL NOTE = wheat }
 		ai_chance = { base = 18 }
 	}
 
@@ -1414,6 +1416,7 @@ te_amer46.21 = {
 			change_relations = { country = c:BOL value = -20 }
 		}
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = BOL NOTE = stockholders }
 		ai_chance = { base = 7 }
 	}
 
@@ -1427,6 +1430,7 @@ te_amer46.21 = {
 			limit = { exists = c:BOL }
 			change_relations = { country = c:BOL value = -40 }
 		}
+		te_ls_notice = { TAG = BOL NOTE = tin }
 		ai_chance = { base = 3 }
 	}
 }
@@ -1690,6 +1694,7 @@ te_amer46.25 = {
 		}
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ls_notice_to = { WHO = scope:te_amer46_junta NOTE = junta }
 		ai_chance = { base = 2 }
 	}
 }

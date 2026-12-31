@@ -15,6 +15,8 @@ next monthly pulse. Design, with what two reviews changed:
 (`common/diplomatic_actions/te_proxy_war_actions.txt`), public, one-sided, 50 influence. The client gets
 Foreign Arms (`te_px_foreign_arms_modifier`, +10% offense and defense times the root of the backers' weights summed, at most
 two times) and a monthly payment. The enemy's relations with the backer fall each month. Either side can end it.
+Where goods can reach the client, weapons worth up to the payment are shipped too, and the backer is paid what they sell for
+([`lend_lease.md`](lend_lease.md)).
 
 - **The client is asked** (owner, 2026-12-28: it ends up owing an obligation). The menu's action is `te_px_offer_action`,
   which needs approval and has no pact. Accepted, it makes the pact by script (`te_px_arm`). An approval pact would be forced

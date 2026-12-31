@@ -145,6 +145,7 @@ GLOBAL = {
 	set_global_variable = indochina_intervention_happened
 	set_global_variable = je_spanish_new_world_dummy_happened_var
 	set_global_variable = budapest_founded_global_var
+	set_global_variable = fra_annexed_savoy
 	set_global_variable = suez_canal_complete
 	set_global_variable = panama_canal_complete
 	set_global_variable = ch_we_greek_games
@@ -281,6 +282,40 @@ GLOBAL = {
 	c:IDN ?= {
 		active_law:lawgroup_language_policy ?= {
 			add_amendment = { type = amendment_langreform_simplification sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+		}
+	}
+	# The old democracies hold vanilla's Tradition of Free Elections, as five countries do in its 1836, so their governments
+	# aren't asked which party the state's men should help (caciquismo.2). Occupation broke it in some of them, and the
+	# parties took it up again. Who is left out, and why: docs/nations_method.md.
+	every_country = {
+		limit = {
+			OR = {
+				c:USA ?= this
+				c:GBR ?= this
+				c:CAN ?= this
+				c:AST ?= this
+				c:NZL ?= this
+				c:IRE ?= this
+				c:SWI ?= this
+				c:SWE ?= this
+				c:NOR ?= this
+				c:DEN ?= this
+				c:ICL ?= this
+				c:FIN ?= this
+				c:NET ?= this
+				c:BEL ?= this
+				c:LUX ?= this
+				c:FRA ?= this
+				c:CZH ?= this
+				c:URU ?= this
+			}
+		}
+		set_variable = free_elections_var
+		active_law:lawgroup_distribution_of_power ?= {
+			add_amendment = {
+				type = amendment_tradition_of_free_elections
+				sponsor = PREV.ig:ig_intelligentsia
+			}
 		}
 	}
 	# What the war had destroyed (data/war_damage.csv), and what the two atomic bombs left

@@ -1,6 +1,6 @@
 # Vanilla events in a 1946 start
 
-An inventory with a recommendation for each event of Victoria 3 1.15.3. The 116 marked **Disable** have since been
+An inventory with a recommendation for each event of Victoria 3 1.15.3. The 127 marked **Disable** have since been
 switched off as their rows say; the pool triggers and the replaced events are still to be tried in the game. Optional ones
 stay, except those a flag for something else also closes.
 
@@ -8,14 +8,16 @@ Of vanilla's 2,407 events:
 
 | Recommendation | Events | Meaning |
 |---|---|---|
-| Already off | 843 | Can't fire in the 1946 start as it stands |
-| **Disable** | **116** | Would fire, and belongs to another century |
-| Optional | 27 | Dated in tone or unlikely, and harmless |
-| Keep | 779 | Generic, or fits 1946 |
-| Follows the entry | 575 | Only a journal entry that can still open fires it |
+| Already off | 845 | Can't fire in the 1946 start as it stands |
+| **Disable** | **127** | Would fire, and belongs to another century |
+| Optional | 23 | Dated in tone or unlikely, and harmless |
+| Keep | 777 | Generic, or fits 1946 |
+| Follows the entry | 568 | Only a journal entry that can still open fires it |
 | Follows the decision | 67 | Only a decision, a diplomatic action or a treaty article fires it |
 
-The work to disable all 116: 8 pools to close (which covers 63 of them), 15 flags to set and 20 events to replace. The remaining ones only follow from those.
+The first 116 took 8 pools to close (which covers 63 of them), 15 flags to set and 20 events to replace; the remaining ones only follow from those.
+
+**A year with every event logged (December 30, 2026)** showed nine more that don't belong, and corrected this list where script alone had misled it: `caudillo.1` was down as unable to fire, and First Flight's flag is set after history has handed out the technology that sends it. All ten are stubs now, and the tables below are from before: `caudillo.1`, `historical_events.1`, `rubber_events.1`, `suffragist_events.3` and `.4`, `amazon.2` and `.4`, `utopian.1`, `slave_revolt.1`, `india_events.8`. How to log a year: `docs/testing/event-counter-playtest.md`.
 
 The Conference of London is on the list: `treaty_of_london_events.1` needs only that the Netherlands exists, so it fires in the first month.
 
@@ -25,7 +27,7 @@ The table of all 2,407 events is [data/vanilla_events.csv](../data/vanilla_event
 
 1. **Set a flag** the event already reads, in `common/history/extra_history.txt`. This is how the companion closes entries today, and it is the safest. Each flag below was checked for what else reads it, in vanilla and in the main mod.
 2. **Close a pool.** Vanilla's timed events sit in named on_actions, and the pools below have no trigger of their own. The companion can add one in its own file: `tech_monthly_events = { trigger = { always = no } }`. Paradox's `_on_actions.md` allows a second file to add a trigger where the first has none. **We haven't tried it in the game**, so check the log after the first run. Never do this to `on_yearly_events` or the country pulses: they carry the main mod's events.
-3. **Replace the event** with a stub of the same id and `trigger = { always = no }`. The copy the game reads **last** wins. It reads the folders inside `events/` before the files beside them, and those from Z to A, so all 20 stubs sit in `events/00_te_late_start_retired_events.txt`. It logs a `Duplicated event ID` line for each stub, with the stub as the **new** location when it won. Hungary's king showed it: `hungary_events.13` fired in the six test games where vanilla's copy was the new one, and not in the second, where the stub was. Whether a name from `00_` puts the 12 beside vanilla's own files last hasn't been seen yet.
+3. **Replace the event** with a stub of the same id and `trigger = { always = no }`. The copy the game reads **last** wins. It reads the folders inside `events/` before the files beside them, and those from Z to A, so all the stubs sit in `events/00_te_late_start_retired_events.txt`. It logs a `Duplicated event ID` line for each stub, with the stub as the **new** location when it won. Hungary's king showed it: `hungary_events.13` fired in the six test games where vanilla's copy was the new one, and not in the second, where the stub was. Whether a name from `00_` puts the 12 beside vanilla's own files last hasn't been seen yet.
 
 ## Disable: whole pools
 

@@ -78,6 +78,7 @@ te_meaf46.91 = {
 			add_liberty_desire = 5
 		}
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_ls_notice = { TAG = MOR NOTE = juin }
 		ai_chance = { base = 12 }
 	}
 
@@ -89,6 +90,7 @@ te_meaf46.91 = {
 			add_liberty_desire = -10
 		}
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_ls_notice = { TAG = MOR NOTE = labonne }
 		ai_chance = { base = 4 }
 	}
 }
@@ -130,6 +132,7 @@ te_meaf46.92 = {
 		te_meaf46_relations = { TAG = TUN VALUE = -40 }
 		te_meaf46_relations = { TAG = EGY VALUE = -10 }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_ls_tell = { TAG = TUN EVENT = te_ls_told.23 WHAT = refused }
 		ai_chance = { base = 13 }
 	}
 
@@ -146,6 +149,7 @@ te_meaf46.92 = {
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		te_amer46_majority_falls = { BY = 10 }
 		te_meaf46_relations = { TAG = TUN VALUE = 30 }
+		te_ls_notice = { TAG = TUN NOTE = home_rule }
 		ai_chance = { base = 4 }
 	}
 }
@@ -241,6 +245,7 @@ te_meaf46.94 = {
 		te_meaf46_relations = { TAG = USA VALUE = -10 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_ls_tell = { TAG = MOR EVENT = te_ls_told.22 WHAT = exiled }
 		ai_chance = { base = 12 }
 	}
 
@@ -254,6 +259,7 @@ te_meaf46.94 = {
 		te_meaf46_relations = { TAG = MOR VALUE = 20 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_ls_notice = { TAG = MOR NOTE = glaoui }
 		ai_chance = { base = 6 }
 	}
 
@@ -265,6 +271,7 @@ te_meaf46.94 = {
 			add_liberty_desire = 10
 		}
 		te_meaf46_relations = { TAG = MOR VALUE = -20 }
+		te_ls_notice = { TAG = MOR NOTE = reforms }
 		ai_chance = { base = 3 }
 	}
 }
@@ -322,6 +329,7 @@ te_meaf46.95 = {
 		te_meaf46_relations = { TAG = USA VALUE = 5 }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_ls_notice = { TAG = TUN NOTE = home_rule }
 		ai_chance = {
 			base = 9
 			modifier = {
@@ -343,6 +351,7 @@ te_meaf46.95 = {
 		te_meaf46_relations = { TAG = TUN VALUE = -20 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_ls_notice = { TAG = TUN NOTE = paratroops }
 		ai_chance = { base = 5 }
 	}
 
@@ -354,6 +363,7 @@ te_meaf46.95 = {
 			te_meaf46_houses = { STATE = STATE_TUNISIA TAG = TUN LEVELS = 2 }
 		}
 		te_meaf46_relations = { TAG = TUN VALUE = 60 }
+		te_ls_tell = { TAG = TUN EVENT = te_ls_told.23 WHAT = free }
 		ai_chance = { base = 1 }
 	}
 }
@@ -448,6 +458,7 @@ te_meaf46.97 = {
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		te_amer46_majority_falls = { BY = 10 }
+		te_ls_tell = { TAG = MOR EVENT = te_ls_told.22 WHAT = returned }
 		ai_chance = { base = 14 }
 	}
 
@@ -455,6 +466,7 @@ te_meaf46.97 = {
 		name = te_meaf46.97.b
 		add_modifier = { name = te_meaf46_throne_council months = 24 }
 		c:MOR = { add_radicals = { value = large_radicals } }
+		te_ls_notice = { TAG = MOR NOTE = council }
 		ai_chance = { base = 3 }
 	}
 
@@ -470,6 +482,7 @@ te_meaf46.97 = {
 		te_meaf46_relations = { TAG = MOR VALUE = -40 }
 		te_meaf46_relations = { TAG = USA VALUE = -15 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_ls_tell = { TAG = MOR EVENT = te_ls_told.22 WHAT = away }
 		ai_chance = { base = 3 }
 	}
 }
@@ -525,6 +538,8 @@ te_meaf46.98 = {
 				set_global_variable = { name = te_meaf46_morocco value = 2 }
 			}
 		}
+		te_ls_tell_the_protected = { TAG = MOR EVENT = te_ls_told.22 WHAT = free }
+		te_ls_tell_the_protected = { TAG = TUN EVENT = te_ls_told.23 WHAT = free }
 		custom_tooltip = {
 			text = te_meaf46_tt_both_free
 			te_meaf46_free = { TAG = MOR FROM = FRA }
@@ -581,6 +596,8 @@ te_meaf46.98 = {
 		change_infamy = 8
 		te_meaf46_relations = { TAG = USA VALUE = -20 }
 		te_meaf46_relations = { TAG = EGY VALUE = -30 }
+		te_ls_tell_the_protected = { TAG = MOR EVENT = te_ls_told.22 WHAT = kept }
+		te_ls_tell_the_protected = { TAG = TUN EVENT = te_ls_told.23 WHAT = kept }
 		ai_chance = { base = 1 }
 	}
 }

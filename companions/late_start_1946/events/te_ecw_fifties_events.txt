@@ -220,6 +220,7 @@ te_ecw.66 = {
 		}
 		add_modifier = { name = te_ecw_secret_towns months = 60 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = USA NOTE = inspectors }
 		ai_chance = {
 			base = 3
 			modifier = {
@@ -369,6 +370,7 @@ te_ecw.68 = {
 			change_relations = { country = c:RUS value = 10 }
 		}
 		add_modifier = { name = te_ecw_unity_first months = 36 }
+		te_ls_notice = { TAG = FRA NOTE = pool }
 		ai_chance = { base = 2 }
 	}
 }
@@ -670,6 +672,7 @@ te_ecw.73 = {
 			change_relations = { country = c:PER value = 20 }
 		}
 		add_modifier = { name = te_ecw_let_abadan_go months = 48 }
+		te_ls_notice = { TAG = PER NOTE = abadan }
 		ai_chance = { base = 4 }
 	}
 
@@ -1222,6 +1225,7 @@ te_ecw.80 = {
 		}
 		c:RUS ?= { add_radicals = { value = 0.02 } }
 		add_modifier = { name = te_ecw_radio months = 24 }
+		te_ls_notice = { TAG = RUS NOTE = radio }
 		ai_chance = {
 			base = 4
 			modifier = {
@@ -1271,6 +1275,7 @@ te_ecw.81 = {
 			limit = { is_power_bloc_leader = yes }
 			power_bloc = { add_cohesion_number = 3 }
 		}
+		te_ls_tell = { TAG = GSV EVENT = te_ls_told.24 WHAT = tanks }
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -1299,6 +1304,7 @@ te_ecw.81 = {
 			text = te_ecw_tt_strikes_pay
 			te_ecw_strikes_pay = yes
 		}
+		te_ls_tell = { TAG = GSV EVENT = te_ls_told.24 WHAT = quotas }
 		ai_chance = { base = 6 }
 	}
 
@@ -1370,6 +1376,7 @@ te_ecw.82 = {
 		}
 		te_ecw_add_score = { BY = 5 }
 		add_modifier = { name = te_ecw_parcels months = 24 }
+		te_ls_notice = { TAG = GSV NOTE = parcels }
 		ai_chance = { base = 16 }
 	}
 
@@ -1395,6 +1402,7 @@ te_ecw.82 = {
 			change_relations = { country = c:RUS value = -25 }
 		}
 		add_modifier = { name = te_ecw_radio months = 24 }
+		te_ls_notice = { TAG = GSV NOTE = radio }
 		ai_chance = {
 			base = 2
 			modifier = {
@@ -1434,6 +1442,7 @@ te_ecw.83 = {
 			change_relations = { country = c:RUS value = -10 }
 		}
 		add_modifier = { name = te_ecw_firm_line months = 12 }
+		te_ls_notice = { TAG = RUS NOTE = one_germany }
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -1527,6 +1536,7 @@ te_ecw.84 = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = -15 }
 		}
+		te_ls_tell = { TAG = GUS EVENT = te_ls_told.25 WHAT = army }
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -1554,6 +1564,7 @@ te_ecw.84 = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = -20 }
 		}
+		te_ls_tell = { TAG = GUS EVENT = te_ls_told.25 WHAT = pact }
 		ai_chance = {
 			base = 14
 			modifier = {
@@ -1578,6 +1589,7 @@ te_ecw.84 = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = 10 }
 		}
+		te_ls_tell = { TAG = GUS EVENT = te_ls_told.25 WHAT = unarmed }
 		ai_chance = {
 			base = 4
 			modifier = {
@@ -1606,6 +1618,7 @@ te_ecw.84 = {
 			}
 		}
 		add_modifier = { name = te_ecw_garrison_on_rhine months = 48 }
+		te_ls_tell = { TAG = GUS EVENT = te_ls_told.25 WHAT = waits }
 		ai_chance = { base = 2 }
 	}
 }
@@ -1738,6 +1751,10 @@ te_ecw.86 = {
 		}
 		te_ecw_raise_tension = { BY = 5 }
 		add_modifier = { name = te_ecw_warsaw_command months = 60 }
+		if = {
+			limit = { c:GSV ?= { is_subject_of = c:RUS } }
+			te_ls_notice = { TAG = GSV NOTE = army_east }
+		}
 		ai_chance = { base = 20 }
 	}
 
@@ -1883,6 +1900,7 @@ te_ecw.87 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = -10 }
 		}
+		te_ls_tell = { TAG = AUS EVENT = te_ls_told.26 WHAT = news }
 		ai_chance = {
 			base = 10
 			modifier = {
@@ -2051,6 +2069,7 @@ te_ecw.91 = {
 			change_relations = { country = c:GUS value = 10 }
 		}
 		add_modifier = { name = te_ecw_garrison_on_rhine months = 60 }
+		te_ls_notice = { TAG = FRA NOTE = rhine }
 		ai_chance = { base = 20 }
 	}
 
@@ -2079,6 +2098,8 @@ te_ecw.91 = {
 			change_relations = { country = c:GUS value = -20 }
 		}
 		add_modifier = { name = te_ecw_garrison_on_rhine months = 60 }
+		te_ls_notice = { TAG = FRA NOTE = rhine }
+		te_ls_notice = { TAG = GUS NOTE = bonn_pays }
 		ai_chance = { base = 6 }
 	}
 
@@ -2102,6 +2123,8 @@ te_ecw.91 = {
 			change_relations = { country = c:RUS value = 10 }
 		}
 		add_modifier = { name = te_ecw_own_counsel months = 24 }
+		te_ls_notice = { TAG = FRA NOTE = rhine_no }
+		te_ls_notice = { TAG = GUS NOTE = nato_no }
 		ai_chance = {
 			base = 2
 			modifier = {

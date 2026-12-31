@@ -1,0 +1,263 @@
+﻿# ============================================================================
+# THE CATHOLIC CHURCH: values
+# (docs/systems/mod_systems/catholic_church.md)
+# ============================================================================
+
+# ---- Standing with Rome -------------------------------------------------------
+# From 0 to 100, kept as te_io_ch_st and moving a point a month toward the sum of these. Each is
+# a line of the breakdown. Scope: country.
+te_io_why_chbase = {
+	value = 45
+	if = {
+		limit = { te_io_ch_faithful = yes }
+		value = 50
+	}
+}
+# The Church's place in the state: under a state religion of another faith, less than none.
+te_io_why_chstate = {
+	value = 0
+	if = {
+		limit = { has_law_or_variant = law_type:law_state_atheism }
+		value = -40
+	}
+	else_if = {
+		limit = { te_io_ch_faithful = yes }
+		if = {
+			limit = { has_law_or_variant = law_type:law_state_religion }
+			value = 10
+		}
+		else_if = {
+			limit = { has_law_or_variant = law_type:law_total_separation }
+			value = -15
+		}
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_state_religion }
+		value = -10
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_freedom_of_conscience }
+		value = 5
+	}
+}
+te_io_why_chschool = {
+	value = 0
+	if = {
+		limit = {
+			te_io_ch_faithful = yes
+			has_law_or_variant = law_type:law_religious_schools
+		}
+		value = 10
+	}
+}
+# The pope's own country, or relations with it.
+te_io_why_chlead = {
+	value = 0
+	if = {
+		limit = { te_io_ch_leads = yes }
+		value = 20
+	}
+	else_if = {
+		limit = { global_var:te_io_ch_lead ?= { is_country_alive = yes } }
+		global_var:te_io_ch_lead = { save_temporary_scope_as = te_io_ch_tl }
+		add = {
+			value = "relations(scope:te_io_ch_tl)"
+			divide = 10
+			min = -10
+			max = 10
+			round = yes
+		}
+	}
+}
+# It took Rome from the pope, and hasn't settled with him.
+te_io_why_chrome = {
+	value = 0
+	if = {
+		limit = {
+			te_io_ch_holds_rome = yes
+			te_io_ch_leads = no
+			NOT = { has_variable = te_io_ch_co }
+		}
+		value = -20
+	}
+}
+# What the Church holds against it (te_io_ch_blame), fading by 3 a year.
+te_io_why_chblame = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_ch_sn }
+		subtract = var:te_io_ch_sn
+		round = yes
+	}
+}
+te_io_why_chad = {
+	value = 0
+	if = {
+		limit = { te_io_ch_condemned = yes }
+		value = -20
+	}
+}
+te_io_why_chgift = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_ch_gf }
+		value = 10
+	}
+}
+te_io_why_chpact = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_ch_co }
+		value = 10
+	}
+}
+te_io_ch_target = {
+	value = te_io_why_chbase
+	add = te_io_why_chstate
+	add = te_io_why_chschool
+	add = te_io_why_chlead
+	add = te_io_why_chrome
+	add = te_io_why_chblame
+	add = te_io_why_chad
+	add = te_io_why_chgift
+	add = te_io_why_chpact
+	min = te_io_ch_floor
+	max = 100
+}
+te_io_ch_floor = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_ch_co }
+		value = 50
+	}
+}
+
+# ---- what it gives and takes ---------------------------------------------------
+# Tenths, so that a point of Standing doesn't change a modifier each month. A country of another faith has
+# only its Catholics' mood by it (zz_te_io_church_movements.txt). Scope: country.
+te_io_ch_grace = {
+	value = 0
+	if = {
+		limit = {
+			te_io_ch_faithful = yes
+			var:te_io_ch_st > 50
+		}
+		value = var:te_io_ch_st
+		subtract = 50
+		divide = 5
+		round = yes
+		divide = 10
+	}
+}
+te_io_ch_gall = {
+	value = 0
+	if = {
+		limit = {
+			te_io_ch_faithful = yes
+			var:te_io_ch_st < 50
+		}
+		value = 50
+		subtract = var:te_io_ch_st
+		divide = 5
+		round = yes
+		divide = 10
+	}
+}
+te_io_ch_show_legit = {
+	value = te_io_ch_grace
+	subtract = te_io_ch_gall
+	multiply = 5
+}
+te_io_ch_show_devout = {
+	value = te_io_ch_grace
+	subtract = te_io_ch_gall
+	multiply = 3
+}
+te_io_ch_show_radical = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_ch_st }
+		value = 50
+		subtract = var:te_io_ch_st
+		multiply = 0.5
+		round = yes
+	}
+}
+te_io_ch_show_calm = {
+	value = te_io_ch_show_radical
+	multiply = -1
+}
+# Supporting the missions: a thousandth of GDP a year, by the week, in two figures so that it isn't set again each month.
+te_io_ch_gift_cost = {
+	value = gdp
+	divide = 52000
+	min = 10
+	if = {
+		limit = { gdp >= 52000000 }
+		divide = 100
+		round = yes
+		multiply = 100
+	}
+	else = {
+		divide = 10
+		round = yes
+		multiply = 10
+	}
+}
+te_io_ch_ai_reserve = {
+	value = te_io_ch_gift_cost
+	multiply = 104
+}
+te_io_mult_grace = { value = var:te_io_v_grace }
+te_io_mult_gall = { value = var:te_io_v_gall }
+te_io_mult_pact = { value = var:te_io_v_pact }
+te_io_mult_gift = { value = var:te_io_v_gift }
+
+# Years a concordat still binds.
+te_io_ch_co_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_ch_co }
+		value = var:te_io_ch_co
+		add = 10
+		subtract = year
+		min = 0
+	}
+}
+
+# ---- votes ---------------------------------------------------------------------
+# Thousands of Catholics who live there, for te_io_ch_n. Walks every pop: once a year. Scope: country.
+te_io_ch_flock = {
+	value = 0
+	every_scope_state = {
+		every_scope_pop = {
+			limit = { religion = rel:catholic }
+			add = total_size
+		}
+	}
+	divide = 1000
+	round = yes
+	min = 1
+}
+# The say those give it, less where Church and state are apart. Scope: country.
+te_io_ch_raw = {
+	value = 1
+	if = {
+		limit = { has_variable = te_io_ch_n }
+		value = var:te_io_ch_n
+	}
+	if = {
+		limit = { has_law_or_variant = law_type:law_freedom_of_conscience }
+		multiply = 0.75
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_total_separation }
+		multiply = 0.5
+	}
+	round = yes
+	min = 1
+}
+te_io_is_faith = {
+	value = 0
+	if = { limit = { te_io_is_church = yes } value = 1 }
+}

@@ -58,7 +58,8 @@ The map shows who controlled the land, not who claimed it.
 
 - Germany is four countries: the American Zone, the British Zone, the French Zone
   and the Soviet Zone, each a subject of the power that occupies it. Berlin is in
-  the Soviet Zone.
+  the Soviet Zone. The American Zone has a market of its own and trades abroad
+  through the British Zone, because its port, Bremen, has no land route to the rest.
 - Korea is two: North Korea under the Soviet Union and South Korea under the
   United States. Japan is an American puppet.
 - China is two: China, under the Nationalists, and Communist China. A truce holds
@@ -259,6 +260,12 @@ send a note about the Turkish Straits, Turkey decides how to answer, and then th
 United States decides whether to back it. Playing any of these countries, you get
 the question yourself.
 
+When another country's answer changes yours a great deal, an event tells you the next
+day: India hears what London decided about partition, and Japan what Washington did
+with its constitution. These events ask nothing. If an answer joins your country to
+another one, as with Newfoundland and Canada, you go on as the country it joined.
+Smaller changes, such as American arms or a new mark, come as a notice in the feed.
+
 ## Journal entries
 
 The longer stories have journal entries, in a section of the journal called The
@@ -342,11 +349,12 @@ story with nothing settled.
 
 Most campaigns see a war. It favors the Communists the longer it runs: the
 Nationalists' overstretch grows every four months, and each step costs their army
-4% of its strength and their government legitimacy. The Communists win back 20
-war support every month while less than two fifths of their land is occupied.
-From the tenth month Peasants at the Front adds 6% a month to their attack, up to
-90%. As the Nationalists, win early or settle. As the Communists, hold your ground
-for the first year.
+4% of its strength and their government legitimacy.
+
+The Communists win back 20 war support every month while less than two fifths of
+their land is occupied. From the tenth month Peasants at the Front adds 6% a month
+to their attack, up to 90%. As the Nationalists, win early or settle. As the
+Communists, hold your ground for the first year.
 
 The United States can ship arms to the Nationalists and the Soviet Union to the
 Communists. Either side can offer a line once every ten months. The war ends with
@@ -375,11 +383,13 @@ Person for 10. Each has a price at home.
 The War in Indochina begins the day after Vietnam chooses to fight, and
 occupation doesn't decide it. One side has to give up or the two have to agree.
 Vietnam wins back war support every month while less than a quarter of its land is
-occupied, or three fifths if it fights from the hills. After a year of war, either can Propose a Conference, once
-a year. After a year and a half France may set up a State of Vietnam under the
-former emperor, after two years the Communist powers may arm Hanoi, and from the
-third year the United States may pay part of the French bill. After four years, or
-sooner if its war support falls to 25, France is asked whether to go on.
+occupied, or three fifths if it fights from the hills.
+
+After a year of war, either can Propose a Conference, once a year. After a year
+and a half France may set up a State of Vietnam under the former emperor, after
+two years the Communist powers may arm Hanoi, and from the third year the United
+States may pay part of the French bill. After four years, or sooner if its war
+support falls to 25, France is asked whether to go on.
 
 At a conference France can offer everything north of the 17th parallel, leave
 altogether, or walk out. If Vietnam is divided, the south decides two years later
@@ -748,18 +758,21 @@ are few and your towns still damaged.
 | April 1955, and every two years while you stay | A Chancellor in Moscow | Whether to leave Austria, and at what price |
 | May 1955 | The Treaty in Warsaw | How to answer West Germany's sovereignty |
 
-First Lightning follows your nuclear program, not the calendar, so more funding
-brings it sooner. The party picks who leads your interest groups until 1966, except the Devout
-and the Landowners: most are Vanguardists, who want single-party rule, and about one in seven is a
-Communist, who would rather have Labour Suffrage. Yugoslavia, Albania, Mongolia and Communist China
-work the same way. Of Stalin's heirs, Malenkov and Khrushchev are Vanguardists and Beria is a
-Communist. Doctors save Stalin three times in ten, and the question comes
-back each March while he lives. Until March 1953 he returns to office if an election
-unseats him, as long as you keep the council republic and single-party rule. The
-quarrel with Tito needs both men in power and Yugoslavia in your bloc. If he defies you and
-you cut off his trade, you also renounce your pact with Yugoslavia, and the two of you
-have a truce of six years. If you spare him instead, your bloc loses 15 cohesion.
-Giving way to the strikers in East Germany costs it 10.
+First Lightning follows your nuclear program, not the calendar, so more funding brings it sooner.
+
+The party picks who leads your interest groups until 1966, except the Devout and the Landowners:
+most are Vanguardists, who want single-party rule, and about one in seven is a Communist, who would
+rather have Labour Suffrage. Yugoslavia, Albania, Mongolia and Communist China work the same way.
+
+Of Stalin's heirs, Malenkov and Khrushchev are Vanguardists and Beria is a Communist. Doctors save
+Stalin three times in ten, and the question comes back each March while he lives. Until March 1953
+he returns to office if an election unseats him, as long as you keep the council republic and
+single-party rule.
+
+The quarrel with Tito needs both men in power and Yugoslavia in your bloc. If he defies you and you
+cut off his trade, you also renounce your pact with Yugoslavia, and the two of you have a truce of
+six years. If you spare him instead, your bloc loses 15 cohesion. Giving way to the strikers in
+East Germany costs it 10.
 
 Your zone in Austria is worth keeping for a while. As long as your troops are there you have
 3% more output from your oil wells, 5 points of cohesion in your bloc and 0.1% of Austria's yearly GDP each month, and
@@ -904,7 +917,9 @@ from the east.
 
 In May 1949 the United States usually joins the three western zones into West
 Germany, which grows out of the American Zone, and the Soviet Zone becomes East
-Germany. West Germany is its own country under Adenauer, but the Occupation Statute
+Germany. If you play any of the western zones, you go on as West Germany. An event tells
+both Germanys, Britain, France and the superpower that didn't decide what has changed for
+them. West Germany is its own country under Adenauer, but the Occupation Statute
 binds it: it can't start a diplomatic play, join a power bloc or build atomic bombs. The
 United States, Britain and France each guarantee its independence and may station troops
 there. If the Americans agree in October 1954, the statute ends the next spring, and NATO
@@ -1127,7 +1142,8 @@ already have the technology for them:
 - Germany, Italy and Yugoslavia
 
 Nor does it take Cooperative Ownership in a Communist one-party state while a Vanguardist rules
-it. Yugoslavia may from June 1950, if it has left the Soviet bloc.
+it. Yugoslavia may from June 1950, if it has left the Soviet bloc. Under such a ruler the AI doesn't
+take Protected Speech, Right of Assembly or a voting law such as Labour Suffrage either.
 
 It may not give its power bloc Market Unification either, which would put all of NATO in one
 market.

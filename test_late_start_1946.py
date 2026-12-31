@@ -31,6 +31,7 @@ BY_HAND = (
     "common/history/countries/zz_te_late_start_war_memories.txt",
     "common/history/diplomacy/te_late_start_relations.txt",
     "common/history/diplomacy/te_late_start_truces.txt",
+    "common/history/diplomacy/te_late_start_zone_markets.txt",
     "common/history/treaties/te_late_start_treaties.txt",
     "common/history/power_blocs/te_late_start_power_blocs.txt",
     "common/character_templates/zz_te_late_start_executives.txt",
@@ -40,9 +41,11 @@ BY_HAND = (
     "localization/english/te_late_start_vietnam_l_english.yml",
     "localization/english/te_late_start_l_english.yml",
     "localization/english/replace/te_late_start_country_intros_l_english.yml",
+    "localization/english/replace/te_late_start_manila_l_english.yml",
     "localization/english/te_late_start_china_l_english.yml",
     "localization/english/te_ecw_l_english.yml",
-    "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml",
+    "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml", "localization/english/te_ls_notes_l_english.yml",
+    "localization/english/te_ls_told_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
     "localization/english/te_ecw_fifties_l_english.yml",
     "common/character_templates/te_meaf46_characters.txt",
@@ -127,6 +130,41 @@ class MapTablesTest(unittest.TestCase):
         vanilla = {f"common/history/{name}" for name in VANILLA_HISTORY}
         # These two set up any new game: every culture's fervor, and what conscripts fight with
         self.assertEqual({"common/history/cultures", "common/history/conscription"}, vanilla - dropped)
+
+
+class AmericanZoneTest(unittest.TestCase):
+    """The American zone's south has no land route to Bremen, so it has a market of its own and trades through the British zone."""
+
+    def read(self, name: str) -> str:
+        return (MOD / name).read_text(encoding="utf-8-sig")
+
+    def test_it_is_a_subject_before_it_gets_its_market(self):
+        folder = MOD / "common/history/diplomacy"
+        market = next(p.name for p in folder.iterdir() if "grant_own_market" in p.read_text(encoding="utf-8-sig"))
+        subject = next(p.name for p in folder.iterdir() if re.search(r"country = c:GUS\s+type = puppet", p.read_text(encoding="utf-8-sig")))
+        self.assertLess(subject, market)      # the game reads a folder's files in this order
+
+    def test_transit_ends_once_the_british_zone_is_ours(self):
+        self.assertIn("article = transit_rights source_country = c:GBR target_country = c:GUS",
+                      self.read("common/history/treaties/te_late_start_treaties.txt"))
+        joins = self.read("common/scripted_effects/te_late_start_settlements.txt").split("te_late_start_join_western_zones = {")[1].split("\n}")[0]
+        self.assertLess(joins.index("annex = c:GUK"), joins.index("te_ls_leave_treaties = { WITH = c:GBR ARTICLE = transit_rights }"))
+        self.assertLess(joins.index("ARTICLE = transit_rights"), joins.index("TAG = GFR"))
+
+    def test_only_the_overlords_reason_to_take_a_market_back_differs_from_vanilla(self):
+        """After a vanilla patch (python3 vanilla_parsed.py build) this fails if Grant Own Market changed: copy it again."""
+        parser = ParadoxFileParser()
+        parser.parse_file(str(MOD / "common/diplomatic_actions/te_late_start_own_market.txt"), apply_directives=False)
+        ours = next(entry for name, entry in parser.data.items() if name.endswith("grant_own_market"))
+        vanilla = json.loads((MOD.parents[1] / "vanilla_parsed/common/diplomatic_actions.json").read_text(encoding="utf-8"))["grant_own_market"]
+        ours, vanilla = (json.loads(json.dumps(entry)) for entry in (ours, vanilla))
+
+        def target(entry):
+            return entry[1]["ai"][1]["will_break"][1]["OR"][1]["AND"][1]["scope:target_country"]
+        self.assertEqual({"has_port_country": ["=", "yes"]}, target(vanilla)[1])
+        self.assertIn("is_in_same_market_area", json.dumps(target(ours)))
+        target(ours)[1] = target(vanilla)[1]
+        self.assertEqual(vanilla, ours)
 
 
 class ProblemsTest(unittest.TestCase):
@@ -1413,7 +1451,7 @@ class SystemsTest(unittest.TestCase):
         """The game keeps the copy it reads last: a folder's files come before those beside it, and those run from Z to A."""
         stubs = [p for p in (MOD / "events").rglob("*.txt") if "retired_events" in p.name]
         self.assertEqual([MOD / "events/00_te_late_start_retired_events.txt"], stubs)
-        self.assertEqual(22, stubs[0].read_text(encoding="utf-8-sig").count("always = no"))
+        self.assertEqual(32, stubs[0].read_text(encoding="utf-8-sig").count("always = no"))
 
     def test_remembered_living_standards_follow_the_incomes(self):
         with (MOD / "data" / "prewar_incomes.csv").open(encoding="utf-8") as f:
@@ -1620,6 +1658,9 @@ class PartyRuleTest(unittest.TestCase):
     """Communist parties in power want to rule alone (docs/nations_method.md, "Communist parties in power")."""
 
     COOPERATIVES = "law_cooperative_ownership"
+    VETOED = {COOPERATIVES: "te_late_start_keeps_the_plan", "law_protected_speech": "te_late_start_party_is_firm",
+              **dict.fromkeys(("law_right_of_assembly", "law_labour_suffrage", "law_universal_suffrage", "law_census_voting",
+                               "law_wealth_voting", "law_landed_voting"), "te_late_start_party_is_firm")}
 
     @staticmethod
     def leaders() -> list[dict[str, str]]:
@@ -1646,10 +1687,24 @@ class PartyRuleTest(unittest.TestCase):
     def test_the_veto_replaces_no_other(self):
         """INJECT would take the place of an ai_will_do that vanilla or the main mod has."""
         laws = json.loads((REPO / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8"))
-        self.assertNotIn("ai_will_do", laws[self.COOPERATIVES][1])
-        for path in (REPO / "common/laws").glob("*.txt"):
-            held = re.search(rf"^(?:\w+:)?{self.COOPERATIVES} = \{{.*?^\}}", path.read_text(encoding="utf-8-sig"), re.S | re.M)
-            self.assertNotIn("ai_will_do", held[0] if held else "", path.name)
+        ours = (MOD / "common/laws/zz_te_late_start_laws.txt").read_text(encoding="utf-8-sig")
+        texts = {path.name: path.read_text(encoding="utf-8-sig") for path in (REPO / "common/laws").glob("*.txt")}
+        self.assertEqual(set(self.VETOED), set(re.findall(r"^INJECT:(\w+) = \{", ours, re.M)))
+        for law, trigger in self.VETOED.items():
+            with self.subTest(law):
+                self.assertIn(f"INJECT:{law} = {{\n\tai_will_do = {{\n\t\tNOT = {{ {trigger} = yes }}\n", ours)
+                self.assertNotIn("ai_will_do", laws[law][1])
+                for name, text in texts.items():
+                    for held in re.findall(rf"^(?:\w+:)?{law} = \{{.*?^\}}", text, re.S | re.M):
+                        self.assertNotIn("ai_will_do", held, name)
+
+    def test_vanilla_still_has_the_views_that_free_speech(self):
+        """The unions want it, the Nomenklatura doesn't, and a Vanguardist has no view that would stop the AI."""
+        ideologies = json.loads((REPO / "vanilla_parsed/common/ideologies.json").read_text(encoding="utf-8"))
+        speech = {name: ideologies[f"ideology_{name}"][1].get("lawgroup_free_speech") for name in ("egalitarian", "managerial", "vanguardist")}
+        self.assertEqual("strongly_approve", speech["egalitarian"][1]["law_protected_speech"][1])
+        self.assertEqual("strongly_disapprove", speech["managerial"][1]["law_protected_speech"][1])
+        self.assertIsNone(speech["vanguardist"])
 
     def test_an_heir_keeps_his_own_views(self):
         """The party's rule for new leaders runs as he takes the group, so the mark comes first."""

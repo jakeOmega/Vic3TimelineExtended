@@ -191,7 +191,11 @@ SECTIONS = {
     "international": (
         # A country's seats in international organizations (te_io_apply)
         "te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_inf", "te_io_mod_charter", "te_io_mod_xdef",
-        "te_io_mod_xtrd", "te_io_mod_xcon", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace",
+        "te_io_mod_xtrd", "te_io_mod_xcon", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace", "te_io_mod_std",
+        "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_xfth",
+        *(f"te_io_mod_{part}{cause}" for cause in range(1, 5) for part in ("lg", "xlg", "t")),
+        "te_io_mod_rcw", "te_io_mod_rcp", "te_io_mod_rch", "te_io_mod_rcg", "te_io_mod_rcs", "te_io_mod_rct",
+        "te_io_mod_rce1", "te_io_mod_rce2", "te_io_mod_rce3",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
         # regime, membership's benefits, mandates, development grants and observers are declared on the
         # UN's entry since #1404, and the UN's absence and NPT disarmament are added to it:
@@ -539,8 +543,13 @@ SOURCE_GROUPS = {
     # Inflation and exchange-rate bands
     "inflation": ("te_inflation_band_*", "te_fx_*"),
     "sanctions": ("un_sanctions_enforcer_modifier",),
-    # Seats in international organizations (te_io_apply)
-    "organizations": ("te_io_mod_*",),
+    # Seats in international organizations (te_io_apply), the leagues for a cause, the Red Cross
+    "organizations": ("te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_std", "te_io_mod_inf",
+                      "te_io_mod_charter", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace", "te_io_mod_xdef", "te_io_mod_xtrd",
+                      "te_io_mod_xcon", "te_io_mod_xfth",
+                      "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact"),
+    "leagues": ("te_io_mod_lg*", "te_io_mod_xlg*", "te_io_mod_t1", "te_io_mod_t2", "te_io_mod_t3", "te_io_mod_t4"),
+    "red_cross": ("te_io_mod_rc*",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),
     # A founded religion's founder and settlement
@@ -732,13 +741,19 @@ NOT_A_ROW = {
     "country_military_goods_cost_mult": "Joint Exercises' own line",
     # A seat in an international organization (te_io_mod_*)
     "unit_experience_gain_mult": "Common Defense's own line, and the Organizations window",
+    "unit_recovery_rate_add": "the Red Cross's Conventions Kept's own line, and the Organizations window",
     "country_diplomatic_play_maneuvers_add": "Common Defense's own line, and the Organizations window",
     "state_trade_advantage_mult": "Common Trade's own line, and the Organizations window",
-    "state_trade_capacity_mult": "Common Trade's own line, and the Organizations window",
+    "state_trade_capacity_mult": "Common Trade's and Common Standards' own lines, and the Organizations window",
+    "state_infrastructure_mult": "Common Standards' own line, and the Organizations window",
     "state_tariff_import_add": "Tariffs Forgone on Imports' own line, and the Organizations window",
     "state_tariff_export_add": "Tariffs Forgone on Exports' own line, and the Organizations window",
     "country_infamy_generation_mult": "Pledged to Peace's own line, and the Organizations window",
     "country_improve_relations_speed_mult": "Standing Consultation's own line, and the Organizations window",
+    "country_war_support_battles_decrease_mult": "Condemned by the Church's own line, and the Organizations window",
+    # A league for a cause: its members, its campaigns and the tide (te_io_mod_lg*, xlg*, t*)
+    "country_enactment_success_chance_law_*_add": "the leagues' own lines, and the law panel's enactment",
+    "state_pop_support_movement_*_mult": "the leagues' Foreign Campaigns' own lines, and the Organizations window",
     # What a luminary's field gives (te_lum_field_*)
     "building_aerospace_industry_throughput_add": _LUM_FIELD,
     "building_chemical_plant_throughput_add": _LUM_FIELD,

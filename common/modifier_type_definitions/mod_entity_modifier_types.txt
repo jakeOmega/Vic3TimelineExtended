@@ -3999,6 +3999,79 @@ country_institution_cost_institution_ministry_of_intelligence_and_security_mult 
 
 # === Law-gated modifiers (enactment chance / lawgroup-impose for mod laws) ===
 
+# The leagues' causes (te_io_modifiers.txt)
+country_enactment_success_chance_law_monarchy_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_traditional_rules_of_war_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_war_crimes_forbidden_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_humanitarian_regulations_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_limited_war_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_presidential_republic_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_parliamentary_republic_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_theocracy_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_state_religion_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_religious_schools_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_freedom_of_conscience_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_total_separation_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
 country_enactment_success_chance_law_ministry_of_propaganda_add = {
 	decimals = 0
 	color = good

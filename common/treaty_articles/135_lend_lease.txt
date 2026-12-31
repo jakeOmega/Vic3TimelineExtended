@@ -1,0 +1,243 @@
+﻿# ============================================================================
+# TREATY ARTICLES: Lend-Lease and the shipments behind it
+# docs/systems/mod_systems/lend_lease.md
+#
+# te_lend_lease    the agreement. SOURCE = the donor, a power outside the world
+#                  war; TARGET = a country fighting it. Drafted by a player, or
+#                  signed by the entry's button and world_war_events.20.
+# te_arms_shipment the mark script puts beside a goods_transfer, so that it can
+#                  tell the shipments it made from the treaties players sign.
+# ============================================================================
+te_lend_lease = {
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/goods_transfer_treaties.dds"
+	kind = directed
+	# The goods are the cost: the donor hands back what they sell for
+	cost = 0
+
+	relations_progress_per_day = 0.5
+	relations_improvement_max = 50
+	max_target_involvement = 1000
+	target_involvement_applies_to = target_country
+
+	flags = {
+		can_be_renegotiated
+		giftable
+		friendly
+		show_in_lens
+	}
+
+	maintenance_paid_by = source_country
+	usage_limit = once_per_side
+
+	source_modifier = {
+		country_prestige_mult = 0.05
+	}
+	# Generated against the country whose block carries it (110_currency_peg.txt): the recipient
+	target_modifier = {
+		country_treaty_leverage_generation_add = 300
+	}
+
+	# Root is the source. The war itself is asked for below, so that an agreement in force never loses its article.
+	visible = {
+		te_world_war_on = yes
+		ww_era_reached = yes
+	}
+
+	possible = {
+		te_ll_may_lend = { CLIENT = scope:other_country }
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_ll_client_fights_tt
+				scope:target_country ?= { te_ll_can_be_client = yes }
+			}
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_ll_donor_outside_tt
+				scope:source_country ?= {
+					te_px_outside_war_of = { CLIENT = scope:target_country }
+				}
+			}
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			no_duplicate_treaty_article = { ARTICLE_TYPE = te_lend_lease }
+		}
+		custom_tooltip = {
+			text = te_ll_room_tt
+			scope:source_country = {
+				OR = {
+					te_ll_clients_now < te_ll_clients_max
+					te_ll_lends_to = { CLIENT = scope:target_country }
+				}
+			}
+		}
+	}
+
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_lend_lease_effects_desc
+		hidden_effect = {
+			scope:article_options = {
+				source_country = { te_sh_call = yes }
+			}
+		}
+	}
+
+	on_withdrawal = {}
+
+	ai = {
+		treaty_categories = { military_assistance }
+		article_ai_usage = { offer }
+
+		# The AI lends through the entry's button (te_ll_sign_up) and proposes none here
+		evaluation_chance = {
+			value = 0
+		}
+
+		inherent_accept_score = {
+			value = 0
+
+			# The other party (scope:other_country is not set here, #2359)
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+
+			# --- the DONOR: goods for nothing, for a war it has a side in -------
+			if = {
+				limit = { scope:source_country ?= this }
+				add = {
+					desc = "te_ln_ai_donor_base"
+					value = -40
+				}
+				if = {
+					limit = { te_ll_has_stake_with = { CLIENT = scope:target_country } }
+					add = {
+						desc = "te_ll_ai_stake"
+						value = 50
+					}
+				}
+				if = {
+					limit = { country_has_opposed_ideology = { TARGET = scope:target_country } }
+					add = {
+						desc = "TE_PX_ACCEPT_OPPOSED"
+						value = -30
+					}
+				}
+				if = {
+					limit = { scaled_debt >= te_ll_ai_debt_ceiling }
+					add = {
+						desc = "te_ai_backstop_own_debt"
+						value = -100
+					}
+				}
+			}
+			# --- the RECIPIENT -------------------------------------------------
+			else = {
+				add = {
+					desc = "te_ll_ai_goods"
+					value = 40
+				}
+			}
+
+			if = {
+				limit = { has_diplomatic_pact = { who = scope:te_treaty_partner type = rivalry } }
+				add = {
+					desc = "te_ai_arrangement_rivalry"
+					value = -1000
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+					}
+				}
+				add = {
+					desc = "AI_HOSTILE_ATTITUDE"
+					value = -50
+				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its goods.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
+	}
+}
+
+te_arms_shipment = {  # REVIEWED 2026-12-30 (involvement): the mark beside a shipment; the agreement or pact behind it carries the involvement
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/goods_transfer_treaties.dds"
+	kind = directed
+	cost = 0
+
+	flags = {
+		friendly
+	}
+
+	maintenance_paid_by = source_country
+	usage_limit = once_per_side
+
+	# The influence goods_transfer costs its source. The agreement is the cost, however many goods it takes.
+	source_modifier = {
+		country_influence_add = 10
+	}
+
+	# Never draftable: only while te_sh_sign is making one, toward that client (te_reparations' pattern)
+	visible = {
+		has_variable = te_sh_sending
+		var:te_sh_sending ?= scope:other_country
+	}
+
+	possible = {
+		has_variable = te_sh_sending
+		var:te_sh_sending ?= scope:other_country
+	}
+
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_arms_shipment_effects_desc
+	}
+
+	on_withdrawal = {}
+	on_break = {}
+
+	# Only script makes it. A shipment in force is worth keeping to both sides, whatever each thinks of the goods in it:
+	# te_sh_month ends it. Not in a renegotiation, where the score could buy something else.
+	ai = {
+		treaty_categories = { other }
+		article_ai_usage = { offer }
+		evaluation_chance = { value = 0 }
+		inherent_accept_score = {
+			value = 0
+			if = {
+				limit = {
+					exists = scope:is_treaty_active
+					NOT = { exists = scope:is_renegotiation }
+				}
+				add = {
+					desc = "te_sh_ai_shipment"
+					value = 1000
+				}
+			}
+		}
+	}
+}

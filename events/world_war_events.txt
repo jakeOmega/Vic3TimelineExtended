@@ -1182,11 +1182,18 @@ world_war_events.20 = {
 				add = 3
 			}
 		}
-		je:je_world_war = { add_modifier = {
-				name = ww_lend_lease_modifier
-				days = long_modifier_time
-				is_decaying = yes
-			} }
+		# The victim of the aggression first, then its side (lend_lease.md)
+		custom_tooltip = {
+			text = world_war_events.20.b_tt
+			if = {
+				limit = {
+					exists = scope:ww_main_defender
+					te_ll_suitable = { CLIENT = scope:ww_main_defender }
+				}
+				scope:ww_main_defender = { save_scope_as = te_ll_first }
+			}
+			te_ll_sign_up = yes
+		}
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		add_modifier = {
 			name = ww_late_entry_cooldown

@@ -301,6 +301,8 @@ te_late_start_join_western_zones = {
 		if = {
 			limit = { te_late_start_zone_is_held = { TAG = GUK BY = GBR } }
 			annex = c:GUK
+			# Hamburg is ours now
+			hidden_effect = { te_ls_leave_treaties = { WITH = c:GBR ARTICLE = transit_rights } }
 		}
 		if = {
 			limit = { te_late_start_zone_is_held = { TAG = GFR BY = FRA } }
@@ -310,6 +312,7 @@ te_late_start_join_western_zones = {
 }
 
 te_late_start_two_germanies = {
+	hidden_effect = { te_ls_told_zones_join = yes }
 	te_late_start_join_western_zones = yes
 	c:GUS ?= {
 		set_variable = te_late_start_divided_germany
@@ -320,9 +323,14 @@ te_late_start_two_germanies = {
 		}
 	}
 	c:GSV ?= { set_variable = te_late_start_divided_germany }
+	hidden_effect = { te_ls_told_two_germanies = yes }
 }
 
 te_late_start_one_germany = {
+	hidden_effect = {
+		te_ls_told_zones_join = yes
+		te_ls_told_east_joins = yes
+	}
 	te_late_start_join_western_zones = yes
 	c:GUS ?= {
 		if = {
@@ -344,6 +352,7 @@ te_late_start_one_germany = {
 			te_ls_leave_treaties = { WITH = c:FRA ARTICLE = military_access }
 		}
 		change_tag = GER
+		hidden_effect = { te_ls_told_one_germany = yes }
 	}
 }
 
@@ -377,7 +386,14 @@ te_late_start_hand_over_the_indies = {
 	s:STATE_WESTERN_NEW_GUINEA = { add_claim = c:IDN }
 }
 
-# Any scope: TAG joins the United Nations as a founding member, once. SEAT is yes for the permanent members.
+# Any scope, on day one: the main mod's own bar on founding the United Nations again too soon, for the two months in which
+# te_late_start_united_nations founds it, which then lifts the bar
+te_late_start_hold_un_founding = {
+	set_global_variable = { name = un_refounding_cooldown days = 62 }
+}
+
+# Any scope: TAG joins the United Nations as a founding member, once. SEAT is yes for the permanent members. A country that was
+# sent the charter, because another founded the United Nations first, answers it itself, and is seated once it has signed.
 te_late_start_join_un = {
 	if = {
 		limit = {
@@ -385,6 +401,10 @@ te_late_start_join_un = {
 				has_journal_entry = je_united_nations
 				un_membership_eligible = yes
 				NOT = { has_variable = te_late_start_un_member }
+				OR = {
+					NOT = { has_variable = un_charter_signed }
+					je:je_united_nations ?= { has_modifier = un_member_modifier }
+				}
 			}
 		}
 		c:$TAG$ = {
@@ -395,7 +415,11 @@ te_late_start_join_un = {
 				un_state_on = { MODIFIER = un_founding_member_modifier }
 			}
 			if = {
-				limit = { always = $SEAT$ }
+				limit = {
+					always = $SEAT$
+					NOT = { is_un_permanent_member = yes }
+					un_permanent_seats_vacant > 0
+				}
 				un_state_on = { MODIFIER = un_security_council_modifier }
 				un_state_on = { MODIFIER = un_permanent_member_modifier }
 				un_p5_display_refresh = yes

@@ -473,6 +473,11 @@ je_world_war = {
 					root = { set_variable = { name = ww_brink_rival value = prev } }
 				}
 			}
+			# Lend-Lease was a modifier on the donor until 1.9.0; it is a treaty now (lend_lease.md)
+			if = {
+				limit = { je:je_world_war = { has_modifier = ww_lend_lease_modifier } }
+				je:je_world_war = { remove_modifier = ww_lend_lease_modifier }
+			}
 			# ---- ACTIVE WAR PHASE: Track war duration for belligerents ----
 			if = {
 				limit = {
@@ -620,7 +625,6 @@ je_world_war = {
 				if = { limit = { je:je_world_war = { has_modifier = ww_rising_tensions_modifier } } je:je_world_war = { remove_modifier = ww_rising_tensions_modifier } }
 				if = { limit = { je:je_world_war = { has_modifier = ww_rearmament_modifier } } je:je_world_war = { remove_modifier = ww_rearmament_modifier } }
 				if = { limit = { je:je_world_war = { has_modifier = ww_appeasement_modifier } } je:je_world_war = { remove_modifier = ww_appeasement_modifier } }
-				if = { limit = { je:je_world_war = { has_modifier = ww_lend_lease_modifier } } je:je_world_war = { remove_modifier = ww_lend_lease_modifier } }
 			}
 			# ---- POST-WAR TIMER ----
 			# After peace, count months. Resolve after 3 years (36 months).

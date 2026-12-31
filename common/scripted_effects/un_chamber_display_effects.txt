@@ -1497,7 +1497,7 @@ un_chamber_position_term = {
 	}
 }
 
-# The candidate at position $POS$ of the prestige order (0 = the most), shown
+# The candidate at position $POS$ of the line for a seat (0 = the first), shown
 # when at least $NEED$ (= $POS$ + 1) candidates exist. How many positions to
 # show is un_chamber_council_block's to decide.
 # Parameters: $POS$, $NEED$
@@ -1512,7 +1512,7 @@ un_chamber_council_in_line = {
 		}
 		ordered_country = {
 			limit = { un_permanent_seat_candidate = yes }
-			order_by = un_prestige_order_value
+			order_by = un_seat_order_value
 			position = $POS$
 			custom_tooltip = je_un_chamber_council_in_line_entry
 		}

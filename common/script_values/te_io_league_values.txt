@@ -1,0 +1,250 @@
+﻿# ============================================================================
+# LEAGUES FOR A CAUSE: values
+# (docs/systems/mod_systems/leagues.md)
+# ============================================================================
+
+# ---- what can be tuned ------------------------------------------------------
+# The share of the world, in percent, at which a league has won and closes, and the most its cause may have had
+# at its founding for that to be a win.
+te_io_lg_close_at = 90
+te_io_lg_close_from = 60
+
+# ---- the league ----------------------------------------------------------------
+# What it gives its members: its rules' strength, less with few of them. Scope: organization.
+te_io_power_6 = {
+	value = te_io_strength
+	multiply = {
+		value = var:te_io_n
+		divide = {
+			value = var:te_io_n
+			add = 6
+		}
+	}
+	multiply = 10
+	round = yes
+	divide = 10
+}
+# How strong its campaign is: its rules' strength, times its members' economies as a share of theirs and the target's
+# together. Scope: organization, with te_io_ad.
+te_io_lg_push = {
+	value = te_io_strength
+	multiply = {
+		value = var:te_io_sh
+		divide = {
+			value = var:te_io_ad.gdp
+			divide = {
+				value = global_gdp_script_value
+				min = 1
+			}
+			add = var:te_io_sh
+			min = 0.0001
+		}
+	}
+	multiply = 10
+	round = yes
+	divide = 10
+	min = 0.1
+}
+# The people and the economies, in thousands, of the countries that have its law, and of all it speaks to.
+# Scope: organization, saved as te_io_o.
+te_io_lg_people = {
+	value = 0
+	every_country = {
+		limit = {
+			NOT = { is_country_type = decentralized }
+			te_io_lg_holds = yes
+		}
+		add = {
+			value = total_population
+			divide = 1000
+		}
+	}
+}
+te_io_lg_wealth = {
+	value = 0
+	every_country = {
+		limit = {
+			NOT = { is_country_type = decentralized }
+			te_io_lg_holds = yes
+		}
+		add = {
+			value = gdp
+			divide = 1000
+		}
+	}
+}
+te_io_lg_people_all = {
+	value = 0
+	every_country = {
+		limit = {
+			NOT = { is_country_type = decentralized }
+			te_io_lg_kin = yes
+		}
+		add = {
+			value = total_population
+			divide = 1000
+		}
+	}
+	min = 0.001
+}
+te_io_lg_wealth_all = {
+	value = 0
+	every_country = {
+		limit = {
+			NOT = { is_country_type = decentralized }
+			te_io_lg_kin = yes
+		}
+		add = {
+			value = gdp
+			divide = 1000
+		}
+	}
+	min = 0.001
+}
+# How much easier its law is to pass in a country without it, in points of a percent: 1 for each 5% of the world won,
+# 15 at most. Scope: organization.
+te_io_lg_tide = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_lg_w }
+		value = var:te_io_lg_w
+		divide = 5
+		floor = yes
+		max = 15
+	}
+}
+
+# Ten and twenty years ago (te_io_lg_honor).
+te_io_lg_10_ago = {
+	value = year
+	subtract = 10
+}
+te_io_lg_20_ago = {
+	value = year
+	subtract = 20
+}
+
+# ---- the page -----------------------------------------------------------------
+# 1 for a league. Scope: organization.
+te_io_is_cause = {
+	value = 0
+	if = { limit = { te_io_is_league = yes } value = 1 }
+}
+te_io_show_6_3 = {
+	value = te_io_power_6
+	multiply = 3
+}
+te_io_show_6_10 = {
+	value = te_io_power_6
+	multiply = 10
+}
+# The campaign's figures, 0 without one. Scope: organization.
+te_io_show_push_3 = {
+	value = 0
+	if = {
+		limit = { var:te_io_ad ?= { is_country_alive = yes } }
+		value = te_io_lg_push
+		multiply = 3
+	}
+}
+te_io_show_push_10 = {
+	value = 0
+	if = {
+		limit = { var:te_io_ad ?= { is_country_alive = yes } }
+		value = te_io_lg_push
+		multiply = 10
+	}
+}
+te_io_show_push_25 = {
+	value = 0
+	if = {
+		limit = { var:te_io_ad ?= { is_country_alive = yes } }
+		value = te_io_lg_push
+		multiply = 25
+	}
+}
+# What a campaign takes from the country a week: a thousandth of its economy over a year. Scope: country.
+te_io_lg_cost = { value = te_io_ch_gift_cost }
+
+# The founding page. Scope: country.
+te_io_pk_6_now = {
+	value = 0
+	if = { limit = { has_variable = te_io_pk_6 } add = 1 }
+}
+te_io_lg_k_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_pk_6
+			has_variable = te_io_lg_k
+		}
+		value = var:te_io_lg_k
+	}
+}
+# The first cause whose law the country has, the first of all where it has none.
+te_io_lg_first = {
+	value = 1
+	if = {
+		limit = { te_io_lg_holds_1 = yes }
+		value = 1
+	}
+	else_if = {
+		limit = { te_io_lg_holds_2 = yes }
+		value = 2
+	}
+	else_if = {
+		limit = { te_io_lg_holds_3 = yes }
+		value = 3
+	}
+	else_if = {
+		limit = { te_io_lg_holds_4 = yes }
+		value = 4
+	}
+}
+
+# ---- why a country wants in ------------------------------------------------------
+# What its government thinks of the law. Scope: country, with scope:te_io_o a league.
+te_io_lg_view = {
+	value = 0
+	if = {
+		limit = { te_io_lg_liked = yes }
+		add = 15
+	}
+	if = {
+		limit = { te_io_lg_disliked = yes }
+		add = -30
+	}
+}
+# What Rome thinks of its government, for a league of Catholic states: a tenth of its Standing over or under 50, doubled.
+te_io_lg_rome = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_io_o = {
+				var:te_io_lg ?= 3
+				var:te_io_lg_f ?= rel:catholic
+			}
+			has_variable = te_io_ch_st
+		}
+		value = var:te_io_ch_st
+		subtract = 50
+		divide = 5
+		round = yes
+	}
+}
+
+# ---- multipliers ------------------------------------------------------------------
+# Read against ROOT, as te_io_mult_def and the rest.
+te_io_mult_lg1 = { value = var:te_io_v_lg1 }
+te_io_mult_lg2 = { value = var:te_io_v_lg2 }
+te_io_mult_lg3 = { value = var:te_io_v_lg3 }
+te_io_mult_lg4 = { value = var:te_io_v_lg4 }
+te_io_mult_xlg1 = { value = var:te_io_v_xlg1 }
+te_io_mult_xlg2 = { value = var:te_io_v_xlg2 }
+te_io_mult_xlg3 = { value = var:te_io_v_xlg3 }
+te_io_mult_xlg4 = { value = var:te_io_v_xlg4 }
+te_io_mult_lgc = { value = var:te_io_v_lgc }
+te_io_mult_t1 = { value = var:te_io_v_t1 }
+te_io_mult_t2 = { value = var:te_io_v_t2 }
+te_io_mult_t3 = { value = var:te_io_v_t3 }
+te_io_mult_t4 = { value = var:te_io_v_t4 }

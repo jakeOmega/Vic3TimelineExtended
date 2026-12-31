@@ -1,5 +1,6 @@
 """What no single test of the 1946 start's event sets looks at: names that the engine takes for something else, a modifier that two
 events of one country both give, and texts and questions that the review of December 25, 2026 found wrong."""
+import csv
 import re
 import unittest
 from collections import defaultdict
@@ -180,6 +181,75 @@ class EventSetsTest(unittest.TestCase):
         one_germany = re.search(r"^te_late_start_one_germany = \{.*?^\}", settlements, re.M | re.S)[0]
         self.assertIn("te_ls_may_have_army = yes", one_germany)
 
+    def test_everyone_the_german_merger_changes_is_told(self):
+        """Jake, 2026-12-30: the American zone's player found new laws and a new map, and no word about it. Whoever plays a zone
+        that is annexed goes on in the country that takes it in, and the power that decided is not told of its own decision."""
+        settlements = read(MOD / "common/scripted_effects/te_late_start_settlements.txt")
+        told = read(MOD / "common/scripted_effects/te_ls_told.txt")
+        bodies = {m[1]: m[0] for m in re.finditer(r"^(\w+) = \{.*?^\}", settlements + "\n" + told, re.M | re.S)}
+        for name in ("te_late_start_two_germanies", "te_late_start_one_germany"):
+            body = bodies[name]
+            self.assertLess(body.index("te_ls_told_zones_join = yes"), body.index("te_late_start_join_western_zones = yes"), name)
+        one = bodies["te_late_start_one_germany"]
+        self.assertLess(one.index("te_ls_told_east_joins = yes"), one.index("annex = c:GSV"))
+        self.assertGreater(one.index("te_ls_told_one_germany = yes"), one.index("change_tag = GER"))
+        self.assertIn("te_ls_play_on_as = { TAG = GUS }", bodies["te_ls_told_zone_given"])
+        self.assertIn("c:GSV = { te_ls_play_on_as = { TAG = GUS } }", bodies["te_ls_told_east_joins"])
+        self.assertIn("NOT = { this = ROOT }", bodies["te_ls_told_superpower"])
+        sent = {f"te_ls_germany.{n}" for n in re.findall(r"te_ls_germany\.(\d+)", told)}
+        self.assertEqual({f"te_ls_germany.{n}" for n in range(5, 12)}, sent)
+        for event in sent:
+            self.assertNotIn("\n\ttrigger = {", self.events[event], f"{event}: false on the day it is sent, it would be dropped")
+            self.assertEqual(1, self.events[event].count("default_option = yes"), event)
+            self.assertNotRegex(self.events[event], r"\n\t\t(?:change_|add_|set_|remove_)", f"{event} only tells")
+
+    def test_a_country_changed_by_another_ones_choice_is_told(self):
+        """te_ls_told.1 to .28: each is sent, each text can be reached, and none of them does anything or can be dropped."""
+        script = "\n".join(read(p) for folder in ("events", "common/scripted_effects") for p in sorted((MOD / folder).glob("*.txt")))
+        told = {name: body for name, body in self.events.items() if name.startswith("te_ls_told.")}
+        self.assertEqual({f"te_ls_told.{n}" for n in range(1, 29)}, set(told))
+        sent = {}
+        for event, what in re.findall(r"te_ls_(?:tell|hear|tell_the_protected) = \{(?: TAG = \w+)? EVENT = (te_ls_told\.\d+) WHAT = (\w+) \}", script):
+            sent.setdefault(event, set()).add(what)
+        for event in re.findall(r"te_ls_play_on_as_told = \{ TAG = \w+ EVENT = (te_ls_told\.\d+) \}", script):
+            sent.setdefault(event, set())
+        self.assertEqual(set(told), set(sent))
+        for event, body in told.items():
+            with self.subTest(event):
+                self.assertNotIn("\n\ttrigger = {", body, "false on the day it is sent, it would be dropped")
+                self.assertEqual(1, body.count("default_option = yes"))
+                self.assertNotRegex(body, r"\n\t\t(?:change_|add_|set_|remove_)", "it only tells")
+                read_here = set(re.findall(r"has_variable = te_ls_told_(\w+)", body))
+                self.assertLessEqual(read_here, sent[event], "a text for something nobody sends")
+                texts = len(re.findall(rf"desc = {re.escape(event)}\.d", body))
+                self.assertLessEqual(len(sent[event] - {"news"}), max(texts, 1), "sent for something it has no text for")
+
+    def test_a_country_changed_a_little_gets_a_notice(self):
+        """Every te_ls_note_ is defined, has text and is sent, and nobody gets a notice and an event for one and the same option."""
+        notes = set(re.findall(r"^te_ls_note_(\w+) = \{", read(MOD / "common/messages/te_ls_told_messages.txt"), re.M))
+        text = read(MOD / "localization/english/te_ls_notes_l_english.yml")
+        for note in sorted(notes):
+            for part in ("name", "desc", "tooltip"):
+                self.assertIn(f"\n notification_te_ls_note_{note}_{part}:0 ", text)
+        sent = set()
+        for path in sorted((MOD / "events").glob("*.txt")):
+            for option in re.findall(r"^\toption = \{\n.*?^\t\}", read(path), re.M | re.S):
+                noticed = re.findall(r"te_ls_notice = \{ TAG = (\w+) NOTE = (\w+) \}", option)
+                sent |= {note for _, note in noticed} | set(re.findall(r"te_ls_notice_\w+ = \{(?: WHO = [\w:]+)? NOTE = (\w+) \}", option))
+                told = set(re.findall(r"te_ls_tell\w* = \{ TAG = (\w+)", option))
+                self.assertFalse(told & {tag for tag, _ in noticed}, option[:80])
+        self.assertEqual(notes, sent)
+
+    def test_whoever_plays_a_country_that_is_annexed_plays_on(self):
+        """An option that annexes a country by event first moves its player to the country that takes it in."""
+        for path in [*sorted((MOD / "events").glob("*.txt")), *sorted((MOD / "common/scripted_effects").glob("*.txt"))]:
+            text = read(path)
+            for found in re.finditer(r"\bannex(?:_with_incorporation)? = c:(\w+)", text):
+                if found[1] in ("GUK", "GFR", "GSV"):  # te_ls_told_zones_join and te_ls_told_east_joins, tested above
+                    continue
+                before = text[max(0, found.start() - 1200):found.start()]
+                self.assertRegex(before, r"play_as = c:|te_ls_play_on_as(?:_told)? = ", f"{path.name}: {found[0]}")
+
     def test_a_sorted_pick_says_how_many(self):
         """Without `max`, an `ordered_` effect runs for every match, and a scope saved in it is the last one, not the first."""
         for path in sorted((MOD / "common").rglob("*.txt")) + sorted((MOD / "events").glob("*.txt")):
@@ -298,6 +368,68 @@ class DayOneTest(unittest.TestCase):
             body = retired.split(f"\nREPLACE:{entry} = {{")[1].split("\n}")[0]
             for block in ("is_shown_when_inactive", "possible"):
                 self.assertRegex(body, block + r" = \{\s*always = no\s*\}", entry)
+
+    def test_events_of_another_time_stay_away(self):
+        """The game of December 30, 2026 logged each of these in 1946, or a country that could have got it."""
+        found = events()
+        for name in ("caudillo.1", "historical_events.1", "rubber_events.1", "suffragist_events.3", "suffragist_events.4", "amazon.2",
+                     "amazon.4", "utopian.1", "slave_revolt.1", "india_events.8"):
+            self.assertRegex(found[name], r"trigger = \{\s*always = no", name)
+        retired = read(MOD / "common/journal_entries/te_late_start_retired_entries.txt")
+        self.assertRegex(retired.split("\nREPLACE:je_boxer_rebellion = {")[1], r"is_shown_when_inactive = \{\s*always = no")
+        self.assertRegex(read(MOD / "common/decisions/te_late_start_retired_decisions.txt"),
+                         r"REPLACE:revive_olympic_games_decision = \{\s*is_shown = \{\s*always = no")
+        self.assertIn("\tset_global_variable = fra_annexed_savoy\n", read(MOD / "common/history/extra_history.txt"))
+        effect = self.systems.split("\nte_late_start_old_business = {")[1].split("\n}")[0]
+        for mark in ("budapest_made_capital_var", "princely_state_decision_taken"):
+            self.assertIn(f"set_variable = {mark}", effect)
+
+    def test_the_caudillos_are_gone_whenever_vanilla_brings_them(self):
+        """Vanilla's armed forces bring them to every Latin American country made in any year, a revolution's winner too."""
+        actions = read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt")
+        self.assertIn("\t\tevery_country = { te_late_start_no_caudillos = yes }\n", actions)
+        self.assertRegex(actions, r"on_monthly_pulse_country = \{\s*on_actions = \{[^}]*\bte_late_start_caudillos_again\b")
+        effect = self.systems.split("\nte_late_start_no_caudillos = {")[1].split("\n}")[0]
+        self.assertIn("remove_modifier = age_of_caudillos_modifier", effect)
+        self.assertIn("remove_ideology = ideology_caudillismo", effect)
+
+    def test_entries_the_main_mod_replaces_too_are_closed_in_the_last_file(self):
+        """Portugal's Regeneration was closed in a file read before the main mod's own REPLACE of it."""
+        def replaced(folder: Path) -> dict[str, str]:
+            return {name: path.name for path in sorted((folder / "common/journal_entries").glob("*.txt"))
+                    for name in re.findall(r"^REPLACE:(\w+)", read(path), re.M)}
+        main, ours = replaced(MOD.parents[1]), replaced(MOD)
+        both = set(main) & set(ours)
+        self.assertIn("je_portugal_regeneration", both)
+        for name in both - {"je_south_american_national_identity_emergence"}:     # its flag closes it as well
+            self.assertGreater(ours[name], main[name], name)
+
+    def test_married_monarchs_do_not_marry_again(self):
+        """Vanilla's royal wedding takes a ruler or heir without is_married for single."""
+        single = {("GBR", "Elizabeth"), ("BEL", "Charles"), ("BEL", "Baudouin"), ("BUL", "Simeon II"), ("ITA", "Vittorio Emanuele"),
+                  ("LUX", "Jean"), ("ROM", "Michael"), ("TNG", "Tupou IV")}
+        christian = {"ETH", "RHS", "SAF", "CAN", "AST", "NZL", "TNG", "GBR", "BEL", "BUL", "DEN", "GRE", "HUN", "ITA", "LUX", "NET",
+                     "NOR", "ROM", "SWE"}
+        with (MOD / "data/married.csv").open(encoding="utf-8") as table:
+            married = {(r["tag"], r["last"]) for r in csv.DictReader(table)}
+        crowned = set()
+        for path in (MOD / "data/leaders").glob("*.csv"):
+            with path.open(encoding="utf-8-sig") as table:
+                crowned |= {(r["tag"], r["last"]) for r in csv.DictReader(table)
+                            if r["tag"] in christian and {"ruler", "heir"} & set(r["roles"].split(";"))}
+        self.assertEqual(crowned - single, married)
+        history = "".join(read(p) for p in (MOD / "common/history/characters").glob("*.txt"))
+        self.assertEqual(len(married), history.count("set_variable = is_married"))
+
+    def test_the_old_democracies_are_not_asked_to_rig_a_vote(self):
+        """Jake, 2026-12-31: give them vanilla's Tradition of Free Elections. It attaches to a voting law on its list only."""
+        extra = read(MOD / "common/history/extra_history.txt")
+        block = extra.split("set_variable = free_elections_var")[0].rsplit("every_country = {", 1)[1]
+        old = set(re.findall(r"c:(\w+) \?= this", block))
+        self.assertLessEqual({"USA", "GBR", "FRA", "SWE", "CZH"}, old)
+        self.assertFalse({"ITA", "JAP", "SAF", "COS"} & old, "docs/nations_method.md says why not")
+        self.assertLessEqual(old, self.having("law_universal_suffrage"))
+        self.assertIn("late_start_free_elections", self.systems)
 
     def test_old_harvests_have_no_pioneer(self):
         """Jake, 2026-12-30: America was the first country with petrochemicals on day one. The main mod gives the land without

@@ -501,6 +501,21 @@ TREATIES = {
 			{ article = transit_rights source_country = c:ITA target_country = c:AUS }
 		}
 	}
+	# The American zone has the port of Bremen but no land route to it. The agreement of February 6, 1945 gave the Americans Bremen
+	# and Bremerhaven and had the British carry their stores to the south (https://history.state.gov/historicaldocuments/frus1945Malta/d344).
+	# Only a country with a market of its own may have transit rights (history/diplomacy/te_late_start_zone_markets.txt).
+	# te_late_start_join_western_zones ends the treaty once the British zone's coast is ours
+	create_treaty = {
+		name = te_late_start_treaty_american_zone_transit
+		first_country = c:GBR
+		second_country = c:GUS
+		is_draft = no
+		entered_into_force_on = 1945.2.6
+		binding_period = { years = 20 }
+		articles_to_create = {
+			{ article = transit_rights source_country = c:GBR target_country = c:GUS }
+		}
+	}
 	create_treaty = {
 		name = te_late_start_treaty_czechoslovak_transit
 		first_country = c:POL

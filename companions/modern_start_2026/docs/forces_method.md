@@ -76,19 +76,24 @@ whether it also holds ships that are *very* obsolete, such as the conventional c
   ([Yearbook 2026, chapter 8](https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf)): United States
   3,700, Russia 4,400, United Kingdom 225, France 290, China 620, India 190, Pakistan 170, Israel 90, North Korea 60. Retired
   warheads waiting to be taken apart are left out.
+- **One warhead in the game stands for about 30 real ones** (the owner's choice, December 2026), rounded: Russia 147, United States
+  123, China 21, France 10, United Kingdom 8, India 6, Pakistan 6, Israel 3, North Korea 2. The main mod is built around a few dozen: one
+  warhead on a city kills a tenth of its state, a strike is 25 at most, and upkeep stops rising at 50. At the real counts North Korea
+  could hit every American state and Britain paid as much for its number of warheads as the United States.
 - **Intercontinental missiles:** United States, Russia, China, North Korea. **Missile submarines:** United States, Russia, China,
   United Kingdom, France, India. SIPRI counts India's Agni-V as intermediate, and Israel's submarine cruise missiles as a possibility.
-- **Missile fields** hold ten launchers a level: 400 American, 330 Russian (324 counted) and 470 Chinese (475 counted). Places are
+- **Missile fields** hold ten missiles a level, at the same scale: about 400 American launchers, 324 Russian and 475 Chinese make one, one and
+  two levels, each where the country has the most (Montana, tied with North Dakota; Tomsk for Novosibirsk and Barnaul; Dzungaria for
+  Hami; Gansu for Yumen). China's hold nearly its whole arsenal, a larger share than in fact. Places are
   the Bulletin of the Atomic Scientists' ([Russia 2025](https://thebulletin.org/wp-content/uploads/2025/05/rbul_a_2494386_t0002-full.pdf),
   [China 2026](https://thebulletin.org/wp-content/uploads/2026/07/rbul_a_2691662_t0002.pdf)), moved to the game state that holds
-  them or the nearest one its country owns. How F. E. Warren's silos divide among Wyoming, Nebraska and Colorado is a guess, and
-  North Korea's single level stands for an unknown number.
+  them or the nearest one its country owns. North Korea's single level is the least there is, and stands for an unknown number.
 - **Judgments:** doctrine, readiness, hardening and reliability. China and India have no first use, as they declare. The five
   recognized nuclear powers are at routine readiness, the other four recessed.
 - **Former nuclear countries:** South Africa, Kazakhstan, Ukraine and Belarus count toward the nuclear taboo.
 
 The main mod's AI wants a few dozen warheads and would dismantle the rest. Five of its script values are therefore replaced: an AI
-country never cuts below its start arsenal, the nine do not disarm before 2046, and other AI countries build nothing before 2036.
+country never cuts below its start arsenal, builds at most half as many again before 2036 (and no more than the main mod's cap), the nine do not disarm before 2046, and other AI countries build nothing before 2036.
 Players are not held back.
 
 **No first strike by the AI before 2036.** In the fifth test game Russia fired a warhead on February 1, 2026. The main mod lets an AI
@@ -107,7 +112,7 @@ to end them, attacks someone they guarantee or strikes them in peacetime.
 
 ## Known limits
 
-- China's build-up will not happen by itself, because AI arsenals above the main mod's cap do not grow.
+- China's build-up is held to 31 warheads before 2036, about 930 real ones, and comes only as far as the main mod's AI wants it.
 - Against the untuned economy of the first tests, military goods take a large share of output in North Korea, Eritrea, western
   Libya, Israel, Taiwan and the RSF's territory. That is for the economy tuning to settle.
 - Aircraft are units in armies. The main mod's air wings come on top of them where its air war is on

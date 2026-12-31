@@ -983,6 +983,11 @@ te_aw_cities_infamy = {
 	value = te_aw_share_3
 	divide = 100
 	multiply = te_aw_infamy_full
+	# The world expects better of a member of the Red Cross.
+	if = {
+		limit = { te_io_rc_member = yes }
+		multiply = te_io_rc_bombs
+	}
 }
 te_aw_un_points = 2
 

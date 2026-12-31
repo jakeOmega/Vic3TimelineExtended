@@ -190,3 +190,17 @@ te_late_start_devastation_points = {
 	value = devastation
 	multiply = 100
 }
+
+# Country scope: how many people its incorporated states in Central America hold above a million each, vanilla's goal for Populating
+# Central America. 0 without such a state, and below 0 while there is room
+te_late_start_central_america_crowding = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			is_incorporated = yes
+			is_in_geographic_region = geographic_region_central_america
+		}
+		add = state_population
+		subtract = 1000000
+	}
+}

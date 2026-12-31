@@ -173,7 +173,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - `common/scripted_effects/te_late_start_conquest.txt`: until 1956 the AI drops its plans to conquer a neighbor once a month,
   except where a war was on its way in fact (`te_late_start_may_fight`). In the eighteenth test game the Soviet Union had
   annexed Persia and Brazil Uruguay by 1948.
-- `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
+- `common/journal_entries/te_late_start_retired_entries.txt` (with `zz_te_late_start_entries_read_last.txt` for those the main mod
+  replaces too), `common/decisions/te_late_start_retired_decisions.txt` and the flags at the end of `extra_history.txt` close
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
   explains the inventory they follow.
 - `common/scripted_effects/te_late_start_culture.txt`, `common/scripted_triggers/te_late_start_culture.txt` and

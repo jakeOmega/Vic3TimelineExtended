@@ -261,6 +261,125 @@ sagrada_familia.1 = {
 	}
 }
 
+namespace = caudillo
+
+# The Age of Caudillos: the first decades after independence from Spain. Vanilla gives every Latin American army the outlook
+# behind it, whatever the year; te_late_start_no_caudillos takes that away
+caudillo.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = historical_events
+
+# First Flight, 1903. Its flag (flight_discovered) is set in history too, but only after history has handed out military aviation
+historical_events.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = rubber_events
+
+# Rubber Rush: the end of the Amazon's monopoly, before 1914. The rubber is found all the same
+rubber_events.1 = {
+	type = state_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = suffragist_events
+
+# Arson Attack and Suffragist Killed: letter bombs and the Derby of 1913. The rest of the story fits countries where women
+# had no vote yet
+suffragist_events.3 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# Suffragist Killed
+suffragist_events.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = amazon
+
+# Hell on Earth: mutilation on rubber plantations, as in the Congo Free State
+amazon.2 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# The Most Dangerous Game: an aristocrat hunts a guest, after the story of 1924
+amazon.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = utopian
+
+# A Window to Utopia: the communes of the 1830s
+utopian.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = slave_revolt
+
+# Slave Schooner Mutiny
+slave_revolt.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = india_events
+
+# Phool Walon Ki Sair: the festival was stopped in the 1940s and revived later, and in September 1946 Delhi was a month from the
+# killings in Calcutta
+india_events.8 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
 namespace = french_pretenders
 
 # The New Monarchy. Before history sets a country's laws the game gives it the first law of each group it may have, monarchy

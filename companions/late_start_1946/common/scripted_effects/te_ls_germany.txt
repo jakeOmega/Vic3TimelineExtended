@@ -9,6 +9,16 @@ te_ls_germany_month = {
 	te_ls_germany_look = { TAG = GUS }
 	te_ls_germany_look = { TAG = GSV }
 	te_ls_germany_look = { TAG = GER }
+	# Fourteen months on: the pact binds America's AI for a year
+	if = {
+		limit = {
+			game_date >= 1947.3.1
+			game_date < 1947.4.1
+			c:GUS ?= { is_subject_of = c:USA }
+			c:USA ?= { is_ai = yes }
+		}
+		te_ls_check_zone_market = { WHEN = second_year }
+	}
 	if = {
 		limit = {
 			game_date >= 1950.1.1
@@ -181,8 +191,8 @@ te_ls_statute_begins = {
 	}
 	add_modifier = { name = te_ls_occupation_statute months = 240 }
 	te_ls_bonn_votes = yes
-	# It leaves the American market, and has traded through that alone. Sweden, with a seventh of its people, opens with 24
-	te_late_start_trading_houses = { STATE = STATE_ELBE TAG = GUS LEVELS = 24 }
+	# The British zone traded through Britain's market. With the 16 that Bavaria opened with, about what build_economy.py's traders() gives both zones
+	te_late_start_trading_houses = { STATE = STATE_ELBE TAG = GUS LEVELS = 14 }
 	# The treaties need two countries that are already independent of each other
 	trigger_event = { id = te_ls_germany.3 days = 2 }
 }
@@ -303,4 +313,35 @@ te_ls_warmer_relations = {
 		limit = { exists = c:$TAG$ }
 		change_relations = { country = c:$TAG$ value = $VALUE$ }
 	}
+}
+
+# No scope: the American zone reaches its own market, and the world's through the British zone
+te_ls_check_zone_market = {
+	set_global_variable = { name = te_ls_zone_access value = 0 }
+	set_global_variable = { name = te_ls_zone_world value = 0 }
+	set_global_variable = { name = te_ls_zone_cut_off value = 0 }
+	c:GUS ?= {
+		set_global_variable = { name = te_ls_zone_access value = capital.market_access }
+		set_global_variable = { name = te_ls_zone_world value = capital.world_market_access }
+		every_scope_state = {
+			limit = { is_isolated_from_market = yes }
+			change_global_variable = { name = te_ls_zone_cut_off add = 1 }
+		}
+	}
+	# Bremen is the one state cut off
+	if = {
+		limit = {
+			c:GUS ?= { is_junior_in_customs_union = no }
+			global_var:te_ls_zone_access > 0
+			global_var:te_ls_zone_world > 0
+			global_var:te_ls_zone_cut_off <= 1
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_american_zone_market_$WHEN$ access=[GetGlobalVariable('te_ls_zone_access').GetValue|2] world=[GetGlobalVariable('te_ls_zone_world').GetValue|2] cut_off=[GetGlobalVariable('te_ls_zone_cut_off').GetValue|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_american_zone_market_$WHEN$ (Bavaria should reach the zone's own market and the world's, and only Bremen be cut off. Access 0: America took the market back, or history/diplomacy/te_late_start_zone_markets.txt was not read. World 0: the transit treaty with Britain is gone or does nothing) access=[GetGlobalVariable('te_ls_zone_access').GetValue|2] world=[GetGlobalVariable('te_ls_zone_world').GetValue|2] cut_off=[GetGlobalVariable('te_ls_zone_cut_off').GetValue|0]"
+	}
+	remove_global_variable = te_ls_zone_access
+	remove_global_variable = te_ls_zone_world
+	remove_global_variable = te_ls_zone_cut_off
 }

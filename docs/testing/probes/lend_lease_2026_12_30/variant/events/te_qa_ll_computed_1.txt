@@ -1,0 +1,28 @@
+﻿# Is a computed quantity taken? (var:te_qa_order, 15)
+namespace = te_qa_ll_1
+te_qa_ll_1.1 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_variable = { name = te_qa_order value = 15 }
+		global_var:te_qa_a = { save_scope_as = te_qa_a }
+		global_var:te_qa_b = { save_scope_as = te_qa_b }
+		create_treaty = {
+			first_country = root
+			second_country = scope:te_qa_b
+			is_draft = no
+			articles_to_create = {
+				{
+					article = goods_transfer
+					source_country = root
+					target_country = scope:te_qa_b
+					inputs = {
+						{ goods = g:ammunition }
+						{ quantity = var:te_qa_order }
+					}
+				}
+			}
+		}
+		debug_log = "TE_QA_LL computed: B ammunition var:te_qa_order"
+	}
+}
