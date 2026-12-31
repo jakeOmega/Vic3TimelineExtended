@@ -42,6 +42,9 @@ Nigeria. Every other country gets a general one.
 Twenty-five countries have today's parties under their own names: those fifteen, and Australia, Canada, Indonesia, Ireland, Mexico,
 New Zealand, Pakistan, Poland, South Africa and Turkey. An interest group keeps its party until 2036 and chooses for itself afterward.
 
+American states lean as they voted in 2024: Vermont is Democratic and Wyoming Republican, though both are rural. The leaning acts on
+whom people support, so jobs, wages and leaders still move a state, and half of it is gone in about ten years.
+
 ## What is different
 
 ### The map
@@ -57,6 +60,9 @@ Two wars are being fought as the campaign opens: Russia against Ukraine, and Sud
 Their armies start at the front. For the first two years both sides hold their ground better than usual and an AI at war there doesn't
 lose heart, so neither war should be over in months. In every war of this start, battles kill far fewer people than in 1836, and a war goal takes
 about two years of holding the land to be enforced instead of 20 weeks.
+
+Every navy opens with enough supply ships for its fleets to put to sea at once, the United States with 4,100. An army overseas needs far
+more than a fleet, so build some before you send a large one.
 
 With the main mod's Strategic Air War on, 44 countries open with Air Bases and wings, the United States, China and Russia with the
 most. Ukraine has 30 levels of Military Bases with missile batteries, its air defense. While Russia fights Ukraine its wings also
@@ -78,6 +84,8 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
   years. The euro members adopt the shared currency in February 2026.
 - **NATO, the CSTO, ASEAN and the African Union** are [international organizations](../../../docs/player_guide/09-diplomacy.md#international-organizations),
   so a country can sit in one and in a power bloc too. The AI's founding members stay until 2036. You may leave at any time.
+  In all but the African Union, one vote against stops an admission or a big decision. Ukraine, Georgia and Bosnia and Herzegovina are welcome in NATO
+  if every member agrees. Attacking a fellow member costs your seat in NATO or the CSTO, and 10 infamy in the other two.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
 - **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. For five years the AI leaves them alone. You may end yours.
