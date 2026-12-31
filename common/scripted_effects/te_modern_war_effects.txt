@@ -100,7 +100,7 @@ te_mob_month = {
 
 # Monthly, a country at war that knows War Propaganda: the army strength of its side in its wars against its enemies'. Against
 # overwhelming odds home soil holds nobody up (te_mw_home_support), and with them on its side a country that has guided weapons
-# breaks through: a won battle takes up to three times the ground it would (owner, 2026-12-31: an overwhelming attack is over
+# breaks through: at full odds a won battle takes a whole state (owner, 2026-12-31: an overwhelming attack is over
 # quickly; in the first test game the United States needed seven months for one Mexican state).
 te_mw_weigh_sides = {
 	save_scope_as = te_mw_me

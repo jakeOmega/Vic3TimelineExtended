@@ -87,7 +87,8 @@ attacker with the same technology needs about a fifth more soldiers to win.
 
 **Overwhelming force.** When your side's armies are more than three times as
 strong as all your enemies' together and you have Precision Guided Munitions,
-won battles take more ground, up to +200% at ten times their strength. The same
+won battles take more ground, up to +300% at ten times their strength: enough
+to win a whole state in one battle. The same
 odds wear away what defending their own soil gives the other side.
 
 **General Mobilization** calls up the rest. It is a decision while you are at

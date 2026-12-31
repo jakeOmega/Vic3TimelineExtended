@@ -8,7 +8,9 @@ te_mw_collapse_full = -4
 te_mw_odds_from = 3
 te_mw_odds_full = 10
 # Extra ground a won battle takes at full odds, times te_mw_breakthrough_modifier's +100%.
-te_mw_breakthrough_full = 2
+# A state falls whole at 400 points; a win brings about 100, times 1 plus unit_occupation_mult. With guided weapons' 0.5 that is
+# 450 a win: one battle, one state (measured in the second test game, where 2 gave 350 and each state took two).
+te_mw_breakthrough_full = 3
 # SCOPE: country, both. te_mw_odds_against and te_mw_odds_for are this month's strengths compared (te_mw_weigh_sides), 0 to 1 here.
 te_mw_overwhelmed = {
 	value = 0

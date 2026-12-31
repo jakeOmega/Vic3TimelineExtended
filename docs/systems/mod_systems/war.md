@@ -109,13 +109,14 @@ Warfare) make a won battle take 25% more ground each (`unit_occupation_mult`).
 
 **Overwhelming odds.** Each month `te_mw_weigh_sides` compares the army power projection of a country's side in its wars with its
 enemies'. From three times the strength up to ten, home soil's war support fades to nothing for the weaker side, and a country with
-Precision-Guided Munitions on the stronger one gets `te_mw_breakthrough_modifier`, up to +200% occupation. Every enemy counts, so a
+Precision-Guided Munitions on the stronger one gets `te_mw_breakthrough_modifier`, up to +300% occupation: at full odds one won battle takes a state. Every enemy counts, so a
 country with one weak enemy and one strong gets nothing. Once the enemy holds any of its land, the weaker side is routed: up to −10
 war support a week (`te_mw_rout_support`).
 
 Two test games (1946 start, 2026-12-31) set these. Argentina and Brazil, equal, were still fighting after eight months in both, with
 nothing occupied. The United States, 59 times as strong as Mexico at the start, needed about eight months both times, with the first
-odds rules and without: a won battle takes one state's ground at most, and `enemy_occupation` weighs states by people and output, so
+odds rules (+200% occupation) and without: a state falls whole once wins add up to 400 points, a win brings about 100 times
+1 plus `unit_occupation_mult`, and +200% stopped at 350, two wins a state. Besides, `enemy_occupation` weighs states by people and output, so
 seven of Mexico's fifteen states read as 0.19. Land is too slow a measure of a lost war, hence the rout. **The rout is not seen in game yet.**
 
 **Home soil.** `te_mw_defends_home` holds for a country with an incorporated state (or itself) as an enemy's war goal, in a war

@@ -158,6 +158,8 @@ class WarSupportTests(unittest.TestCase):
         guided = 1 + sum(tech(t, "unit_occupation_mult") for t in BY_2026)
         each = number(_read("common/static_modifiers/te_modern_war_modifiers.txt"), "unit_occupation_mult")
         self.assertGreaterEqual((guided + each * number(VALUES, "te_mw_breakthrough_full")) / guided, 2)
+        # a state falls at 400 points and a win brings 100 of them, times this (read from the second test game's saves)
+        self.assertGreaterEqual(100 * (guided + each * number(VALUES, "te_mw_breakthrough_full")), 440)
         body = _block(EFFECTS, "te_mw_weigh_sides")
         self.assertLess(body.index("remove_modifier = te_mw_breakthrough_modifier"), body.index("add_modifier"))
         self.assertIn("has_technology_researched = precision_guided_munitions", body)

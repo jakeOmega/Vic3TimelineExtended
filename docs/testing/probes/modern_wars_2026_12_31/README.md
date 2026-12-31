@@ -46,7 +46,8 @@ Four weeks a step, because Mexico may fall in two months.
 - **Even:** still at war after eight months, nothing occupied, war support 80 and 100. Argentina built 2 Military Bases and Brazil 3, and
   their ground air defense rose to 1.6 and 2.4. Brazil's treasury fell from £5.3M to £0.09M meanwhile: watch it.
 - **Lopsided:** `overwhelmed` 1.00 and `breakthrough` 2.00 from the first month, and home soil 0. Mexico still held out about eight months:
-  war support 100 in April, 92 in July, 42 on October 1, peace in October. The United States won 15 of 19 battles, eight of them for no ground.
+  war support 100 in April, 92 in July, 42 on October 1, peace in October. The United States won 15 of 19 battles. Each state took two
+  wins, against three in the first run: +200% ground made a win worth 350 of the 400 points a state needs. It is +300% since.
 - A third run should show `te_mw_rout_support` ending the war with Mexico within about ten weeks of the first land lost.
 
 ## Read
@@ -58,7 +59,7 @@ Search every `debug.log` generation for `TE_QA_MW`, `mw_home_soil` and `mob_amen
 | `mw_home_soil` | OK | BROKEN: `is_target_of_wargoal` or the play's initiator doesn't answer in a war. Fallback: give the line to the play's target alone |
 | Brazil, the first months | "defends its own soil", `home` near 1.5, war support falling slowly or not at all | See above |
 | Brazil and Argentina after eight months | Both still at war, neither past about a quarter occupied | One overran the other: compare the battalions first. If they were about equal, drones' +50% is too little |
-| The United States, Mexico | `breakthrough` near 2 for the one from the second month, `overwhelmed` near 1 and `home` near 0 for the other. Argentina and Brazil: 0 | 0 for all: compare the `power` figures. If the odds are under three to one there, lower `te_mw_odds_from` |
+| The United States, Mexico | `breakthrough` near 3 for the one from the second month, `overwhelmed` near 1 and `home` near 0 for the other. Argentina and Brazil: 0 | 0 for all: compare the `power` figures. If the odds are under three to one there, lower `te_mw_odds_from` |
 | Mexico | `occupied` rising past 0.5 within three months, `collapse` below 0, war support at 25 or less within about two months of that, then peace | It holds out while overrun: raise `te_mw_collapse_full`. The front never moves: read whether the United States sent an army at all before changing a number |
 | "general mobilization" | Brazil or Argentina within a few months of having the smaller army or losing land; `mob_amendment` OK; the battalions grow after it | Never: read `te_mob_ai_wants` for them |
 | `ground_air_defense` | Rises for Brazil or Argentina if they are bombed and can pay | Nothing built in eight months: read `te_aw_ai_can_afford_battery` |
