@@ -4,6 +4,8 @@
 te_sx_bomb_days = 365
 # How long a country taken whole, whose claims are gone with it, stays a cause.
 te_sx_gone_days = 3650
+# How long a war of aggression stays a cause once it is over.
+te_sx_war_days = 730
 # The AI's yearly chance of laying the sanctions it wants.
 te_sx_ai_yearly = 30
 

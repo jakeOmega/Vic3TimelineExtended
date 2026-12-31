@@ -22739,6 +22739,8 @@
  te_sx_cause_2:0 "is building nuclear weapons"
  te_sx_cause_3:0 "has not paid for foreign property it seized"
  te_sx_cause_4:0 "has become a pariah by its aggression"
+ te_sx_cause_5:0 "is waging a war of aggression against another country"
+ te_sx_cause_5_over:0 "ended a war of aggression less than two years ago"
  te_sx_cause_none:0 "gives no cause for sanctions"
  te_sx_need_relations_tt:0 "Relations are Poor or worse, or the embargo is [concept_te_sanctions] with a cause"
  te_sx_need_relevance_tt:0 "They have diplomatic relevance to each other, or the embargo is [concept_te_sanctions] with a cause"
