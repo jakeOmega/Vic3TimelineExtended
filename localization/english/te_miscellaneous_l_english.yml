@@ -6729,7 +6729,7 @@
  gw_cond_warming_moderate:0 "Global warming has reached #v 1.0 °C#!"
  gw_consent_target_flies_tt:0 "The country receiving consent runs Aerosol Injection"
  gw_cs_set_on_climate_page_tt:0 "Set from the Mitigation Policies of the Global Warming journal entry"
- gw_emis_aerosol_dust_line:0 " Of the mask, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_nuclear_dust')|2] °C#! is smoke and dust from nuclear strikes. About a sixth of it settles each year."
+ gw_emis_aerosol_dust_line:0 " Of the mask, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_nuclear_dust')|2] °C#! is smoke and dust from nuclear strikes. About 17% of it settles each year."
  gw_emis_aerosol_dust_none:0 ""
  gw_emis_aerosol_label:0 "Aerosol Mask"
  gw_emis_aerosol_tt:0 "#b Aerosol mask:#! the haze in the stratosphere holds the [concept_temperature_anomaly] #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_mask')|2] °C#! below the #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_unmasked_temperature')|2] °C#! emissions have caused. #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_deployers')|0]#! countries fly it, heading for #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_target')|2] °C#!.[SelectLocalization(GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.ScriptValue('gw_nuclear_dust'), '(CFixedPoint)0'), 'gw_emis_aerosol_dust_line', 'gw_emis_aerosol_dust_none')]\n\nThe harms of warming read the masked temperature. Unrenewed, the haze falls out within a few years. The projection above assumes it stays."
