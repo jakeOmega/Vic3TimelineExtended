@@ -184,7 +184,7 @@ IMAGES = {
             "banking_cycle_events.36", "banking_cycle_events.40",
             "banking_cycle_events.48", "banking_cycle_events.68", "te_lolr.1",
             "te_lolr.2", "te_union.1", "un_events.35",
-            "te_union.2", "te_pa.2",
+            "te_union.2", "te_union.3", "te_union.4", "te_pa.2",
             "te_jud_docket_events.4",
         ],
     },

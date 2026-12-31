@@ -154,6 +154,61 @@ te_mon_union_debt_converged = {
 	scaled_debt < te_mon_union_debt_ceiling
 }
 
+# In the bloc long enough to be judged on it (2026-12-31). Whole years, so the
+# comparison is the engine's own.
+te_mon_union_years_met = {
+	tenure_in_current_power_bloc_years >= 2
+}
+
+# AN OPT-OUT (2026-12-31): the bloc's leader has agreed in writing that this
+# country keeps its own money. It is no holdout, so nobody can press it. The
+# variable is the promise; amendment_common_currency_opt_out is how it shows on
+# the monetary law, kept in step by te_mon_union_sync_opt_out.
+te_mon_union_has_opt_out = {
+	has_variable = te_mon_union_opt_out
+}
+
+# Is there still a common currency an opt-out could be from?
+te_mon_union_opt_out_stands = {
+	te_mon_bloc_union_tier_2_plus = yes
+	is_power_bloc_leader = no
+}
+
+# Less than half the people behind adopting: doing it anyway radicalizes some
+# (te_mon_union_adopt_radicals), and an opt-out can be asked for.
+te_mon_union_is_unpopular = {
+	te_mon_union_support < 50
+}
+
+# How the people see the leader's country. Relations with it, read at the two
+# ends only. The leader is saved first: a relations read needs a scope.
+te_mon_union_leader_is_liked = {
+	power_bloc ?= { power_bloc_leader = { save_temporary_scope_as = te_mon_us_leader } }
+	"relations(scope:te_mon_us_leader)" >= relations_threshold:cordial
+}
+te_mon_union_leader_is_disliked = {
+	power_bloc ?= { power_bloc_leader = { save_temporary_scope_as = te_mon_us_leader } }
+	"relations(scope:te_mon_us_leader)" <= relations_threshold:poor
+}
+
+# May this holdout ask the leader for an opt-out? The support line comes
+# through a tooltip of its own on the button.
+te_mon_union_can_ask_opt_out = {
+	custom_tooltip = {
+		text = te_mon_union_req_unpopular_tt
+		te_mon_union_is_unpopular = yes
+	}
+	custom_tooltip = {
+		text = te_mon_union_req_opt_cooldown_tt
+		NOT = {
+			AND = {
+				has_variable = te_mon_union_opt_cooldown
+				var:te_mon_union_opt_cooldown > 0
+			}
+		}
+	}
+}
+
 # Is the leader pressing for convergence? (the leader's toggle, read from a
 # member's side)
 te_mon_union_leader_is_pressing = {
@@ -167,10 +222,11 @@ te_mon_union_is_pressing = {
 	var:te_mon_union_pressing = 1
 }
 
-# A HOLDOUT: a member that could adopt but has not.
+# A HOLDOUT: a member that could adopt but has not, and has no opt-out.
 te_mon_union_is_holdout = {
 	te_mon_bloc_has_common_currency = yes
 	te_mon_is_union_member = no
+	te_mon_union_has_opt_out = no
 	te_mon_union_regime_fits = yes
 }
 
@@ -194,6 +250,10 @@ te_mon_union_can_adopt = {
 		te_mon_union_regime_fits = yes
 	}
 	custom_tooltip = {
+		text = te_mon_union_req_years_tt
+		te_mon_union_years_met = yes
+	}
+	custom_tooltip = {
 		text = te_mon_union_req_inflation_tt
 		te_mon_union_inflation_converged = yes
 	}
@@ -214,6 +274,10 @@ te_mon_union_can_adopt = {
 		}
 	}
 	custom_tooltip = {
+		text = te_mon_union_req_no_opt_out_tt
+		te_mon_union_has_opt_out = no
+	}
+	custom_tooltip = {
 		text = te_mon_union_req_not_member_tt
 		te_mon_is_union_member = no
 	}
@@ -222,6 +286,7 @@ te_mon_union_can_adopt = {
 # The criteria with no tooltips, for script (the Question's "newly met" test).
 te_mon_union_criteria_met = {
 	te_mon_union_regime_fits = yes
+	te_mon_union_years_met = yes
 	te_mon_union_inflation_converged = yes
 	OR = {
 		te_mon_union_debt_converged = yes

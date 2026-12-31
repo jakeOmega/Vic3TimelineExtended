@@ -858,9 +858,9 @@ game: most are offered by enactment events as the price of passage, and most can
 also be asked for later, on a law already in force (see [Amendment
 petitions](#amendment-petitions)).
 
-Thirteen amendments attach to base-game laws: the Spoils System, Corporate
+Fourteen amendments attach to base-game laws: the Spoils System, Corporate
 Security Powers, Civilian Oversight, First Past the Post, Worker Board Seats,
-Party-Led Unions, the Sanctions Act, the three on citizenship (Naturalization by
+Party-Led Unions, the Sanctions Act, the Common Currency Opt-Out, the three on citizenship (Naturalization by
 Residence, Citizenship Through Service and Citizenship by Investment) and the three on schools (Tuition-Free
 Higher Education, Guaranteed Places and Adult Education). Under the Legislated
 Tax Code rule's legislated settings the tax rates are amendments to the
@@ -875,6 +875,7 @@ Legislated Tax Code law, and only tax bills change them (see [Taxation
 | Citizenship Through Service | Sovereign Subjecthood, Racialized, Cultural, Assimilatory or Confessional Citizenship | Soldiers and officers have at least 60 acceptance. The Third Line of the Oath event offers it while one of those laws is enacted, sponsored by the Armed Forces |
 | Citizenship by Investment | Racialized, Cultural, Assimilatory or Confessional Citizenship | Aristocrats and capitalists have at least 60 acceptance. The A Schedule of Qualifying Property event offers it while one of those laws is enacted, sponsored by the Industrialists |
 | Sanctions Act | Mercantilism, Protectionism, Free Trade | Your [sanctions](09-diplomacy.md#sanctions-with-a-cause) cost no influence and stay in force until it is repealed |
+| Common Currency Opt-Out | Fiat Money, Digital Currency | Your bloc's leader can't press you to adopt the [common currency](04-banking.md#the-monetary-union-principle-group); −5% influence. Only the leader grants it |
 | Official Bilingualism | Multilingual Federalism, State-Led Language Reform | Weaker separatism, higher bureaucracy cost |
 | National Champion Exemption | Antitrust Enforcement, Regulated Utilities | Company output up, general output slightly down |
 | Worker Cooperative Preference | Antitrust Enforcement, Regulated Utilities | Trade Unions gain political strength, Industrialists lose it |

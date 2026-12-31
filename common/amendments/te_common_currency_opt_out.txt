@@ -1,0 +1,38 @@
+﻿# An opt-out from the power bloc's common currency (docs/systems/mod_systems/monetary_policy.md, phase 5b), as Denmark
+# negotiated from the euro in 1992. The promise is the country variable te_mon_union_opt_out; script keeps this amendment
+# in step with it (te_mon_union_sync_opt_out), on whichever of the two laws is in force. Ways in: the Banking tab's
+# button, the third option of te_union.1, the AI's monthly choice, and a start's te_mon_union_give_opt_out; the bloc's
+# leader answers the first three in te_union.3. Way out: the Banking tab's button. No parent, as Collective Governance's have none.
+amendment_common_currency_opt_out = {
+	allowed_laws = {
+		law_fiat_currency
+		law_digital_currency
+	}
+
+	# The price of standing apart: less of a say.
+	modifier = {
+		country_influence_mult = -0.05
+	}
+
+	# add_amendment checks this, so it must hold.
+	possible = {
+		always = yes
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		custom_tooltip = {
+			text = te_mon_union_opt_out_repeal_tt
+			te_mon_union_has_opt_out = no
+		}
+	}
+
+	amendment_activism_multiplier = 0
+}
