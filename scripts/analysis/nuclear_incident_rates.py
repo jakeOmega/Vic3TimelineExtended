@@ -116,9 +116,6 @@ class RiskModel:
         # sr_mod_bunker_redundancy read sr_mod_units_bunker, the posture's).
         self.values.update({k: v for k, _, v in parse_script(root / "common/script_values/sr_colony_module_values.txt")
                             if k.startswith("sr_mod_bunker_")})
-        # How far the victim's satellites cut belief in a false warning.
-        self.values.update({k: v for k, _, v in parse_script(root / "common/script_values/te_satellite_values.txt")
-                            if k == "te_sat_warning_factor"})
         self.triggers = {k: v for k, _, v in parse_script(root / "common/scripted_triggers/nuclear_deterrence_triggers.txt")}
         # The two sources of the precision-weapon fields (2026-11-20 delivery
         # spec §3.4): the technology, and the ICBM force declared while
@@ -422,7 +419,7 @@ class RiskModel:
                         if k == "add":
                             weight += float(v)
                         elif k == "factor":
-                            weight *= self.number(v, p)
+                            weight *= float(v)
         return weight
 
     def order_chance(self, p):

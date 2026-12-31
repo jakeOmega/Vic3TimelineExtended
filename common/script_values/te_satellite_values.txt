@@ -207,12 +207,6 @@ te_sat_share_up = {
 		max = 1
 	}
 }
-# A false warning is half as likely to be believed with every satellite up.
-te_sat_warning_factor = {
-	value = te_sat_share_up
-	multiply = -0.5
-	add = 1
-}
 
 # ---- The strike ----
 te_sat_attack = {

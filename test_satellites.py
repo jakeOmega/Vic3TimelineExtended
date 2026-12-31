@@ -119,7 +119,7 @@ class Wiring(unittest.TestCase):
         self.assertIn("multiply = te_sat_air_factor", block(read("common/script_values/te_air_war_values.txt"), "te_aw_effectiveness"))
         self.assertIn("multiply = te_sat_city_factor", block(read("common/script_values/te_air_war_values.txt"), "te_aw_stray"))
         self.assertEqual(read("common/script_values/nuclear_deterrence_values.txt").count("multiply = te_sat_share_up"), 2)
-        self.assertIn("factor = te_sat_warning_factor", read("events/nuclear_incident_events.txt"))
+        self.assertEqual(read("events/nuclear_incident_events.txt").count("te_sat_share_up >= "), 4)
 
 
 if __name__ == "__main__":

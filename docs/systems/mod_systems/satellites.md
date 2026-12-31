@@ -24,7 +24,7 @@ every figure is a first proposal.**
   industries' throughput +0.2%). It runs monthly, and on the target when a campaign opens.
 - **What reads it directly.** `te_aw_effectiveness` is multiplied by `te_sat_air_factor`: added to a +400% technology bonus,
   25% would be worth only 5%. `te_aw_stray` is multiplied by `te_sat_city_factor`. The two satellite terms of nuclear command
-  (reliability +5, redundancy +2) and the event weight for a false warning follow `te_sat_share_up`, the part of its
+  (reliability +5, redundancy +2) and the event weight for a false warning (four steps, since an `ai_chance` factor takes only a number) follow `te_sat_share_up`, the part of its
   technology's ceiling that is up; it is 1 with the space race off. A nuclear power that has Satellite Communications but no
   Space Program and no ally with one therefore gets none of the three.
 

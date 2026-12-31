@@ -245,15 +245,50 @@ nuclear_incident.1 = {
 				trigger = { ruler_is_cautious = yes }
 				factor = 0.5
 			}
+			# Half with every satellite up, less of it as they are lost. A factor here
+			# takes only a plain number, so it goes by steps of the share still up.
 			modifier = {
 				trigger = {
 					OR = {
 						has_technology_researched = recon_satellites
 						has_technology_researched = satellite_communications
 					}
+					te_sat_share_up >= 0.9
 				}
-				# Half with every satellite up, none of it with none.
-				factor = te_sat_warning_factor
+				factor = 0.5
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						has_technology_researched = recon_satellites
+						has_technology_researched = satellite_communications
+					}
+					te_sat_share_up >= 0.6
+					te_sat_share_up < 0.9
+				}
+				factor = 0.65
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						has_technology_researched = recon_satellites
+						has_technology_researched = satellite_communications
+					}
+					te_sat_share_up >= 0.3
+					te_sat_share_up < 0.6
+				}
+				factor = 0.8
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						has_technology_researched = recon_satellites
+						has_technology_researched = satellite_communications
+					}
+					te_sat_share_up >= 0.1
+					te_sat_share_up < 0.3
+				}
+				factor = 0.9
 			}
 			modifier = {
 				trigger = { nd_crisis_talks_open_either = yes }
