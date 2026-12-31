@@ -1141,6 +1141,20 @@ def grain_shares() -> dict[str, dict[str, float]]:
 
 
 @cache
+def graduates() -> dict[str, float]:
+    """{state: its people with a degree}, from data/graduates.csv, for the countries that have a table"""
+    return {r["state"]: float(r["graduates"]) for r in build_map.read_table(DATA / "graduates.csv")}
+
+
+def pupils(people: dict[str, float]) -> dict[str, float]:
+    """{state: the people its universities are counted for}: its own, or where graduates are counted, its part of them. A university teaches
+    a number of people, so a state where more have a degree has more of them."""
+    known = {s: graduates()[s] for s in people if s in graduates()}
+    each = sum(people[s] for s in known) / sum(known.values()) if known else 0.0
+    return {s: known[s] * each if s in known else n for s, n in people.items()}
+
+
+@cache
 def gold() -> dict[str, int]:
     """{country: the gold mines it works}, from data/gold.csv. The game turns gold into money, so no buyer asks
     for it."""
@@ -1687,10 +1701,11 @@ def settle(zone: Territory, trading: int = 0) -> dict[str, list[Site]]:
                     power[s][good] -= amount * levels[s]
             if building != "building_urban_center":     # the game sizes these itself
                 found[s].append(Site(building, levels[s], best.methods))
+    taught = pupils(states)
     for s, n in states.items():
         served = part_of[s]
         for building, total, recipe in offices(zone):
-            each = min(1.5, served.gdp / 4000) * n / 1e6 if building == "building_university" else total * n / zone.population
+            each = min(1.5, served.gdp / 4000) * taught[s] / 1e6 if building == "building_university" else total * n / zone.population
             if levels := round(each):
                 found[s].append(Site(building, levels, recipe.methods))
                 for good in ("electricity", "digital_access"):

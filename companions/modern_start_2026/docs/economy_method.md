@@ -42,6 +42,9 @@ countries, since the Congo is too poor in the plan to run more mines.
   services a level, more than market stalls do. Nearly every country opens with those now, and can change to LEDs once its people buy more.
   Planning services for only what people buy on the first day was tried and left out: it hardly changed the number of town centers, and cost Germany and
   Britain an eighth of the rest of their output.
+- **Universities** are 1.5 levels for a million people in rich countries, fewer in poor ones. Where `data/graduates.csv` counts a state's people with a degree, so
+  far only in the United States, the country's levels are shared by those instead: a level teaches a number of people, so more of them stand where more have
+  a degree. This moves some from Texas and Georgia to New York and Massachusetts.
 - **Headquarters** stand where their buildings do. Financial districts all opened in each country's largest state before, 14,743 of them in California, and
   its town centers with them.
 - **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one before it, poorer ones older ones too (`OLDER`), and

@@ -416,6 +416,16 @@ class ModernEconomyTest(EconomyTest):
             with self.subTest(tag):
                 self.assertAlmostEqual(size(tag), measured, delta=0.5)
 
+    def test_universities_stand_where_the_graduates_live(self):
+        rows = table("graduates.csv")
+        known = {r["key"] for r in table("sources/people.csv")}
+        self.assertEqual([], [r for r in rows if r["sources"] not in known])
+        held = {r["state"]: self.places[r["state"], "university"] for r in rows}
+        for r in rows:
+            fair = sum(held.values()) * float(r["graduates"]) / sum(float(x["graduates"]) for x in rows)
+            with self.subTest(r["state"]):
+                self.assertAlmostEqual(held[r["state"]], fair, delta=max(2.0, 0.1 * fair))
+
     def test_financial_districts_are_not_all_in_one_state(self):
         """Each one adds urbanization where it stands, and the town center that comes with it sells its services only there."""
         for tag in ("USA", "CHI", "GER", "GBR", "BHT"):

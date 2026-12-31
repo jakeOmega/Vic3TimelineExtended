@@ -317,7 +317,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 8 }
+					country = { country = "c:USA" levels = 6 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -2061,7 +2061,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 12 }
+					country = { country = "c:USA" levels = 11 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -2317,7 +2317,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 5 }
+					country = { country = "c:USA" levels = 3 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -4944,7 +4944,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 60 }
+					country = { country = "c:USA" levels = 64 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -4968,7 +4968,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_network_infrastructure"
 				add_ownership = {
-					company = { type = company_amazon country = "c:USA" levels = 75 }
+					company = { type = company_amazon country = "c:USA" levels = 76 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_high_bandwidth" "pm_automated_routing_protocols" "pm_maintenance_heavy" }
@@ -6333,7 +6333,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 9 }
+					country = { country = "c:USA" levels = 12 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -6601,7 +6601,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 6 }
+					country = { country = "c:USA" levels = 7 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -7609,7 +7609,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 1 }
+					country = { country = "c:USA" levels = 2 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -8631,7 +8631,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 36 }
+					country = { country = "c:USA" levels = 34 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -8655,8 +8655,8 @@ BUILDINGS = {
 			create_building = {
 				building = "building_network_infrastructure"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_FLORIDA" }
-					company = { type = company_amazon country = "c:USA" levels = 34 }
+					building = { type = "building_financial_district" country = "c:USA" levels = 14 region = "STATE_FLORIDA" }
+					company = { type = company_amazon country = "c:USA" levels = 32 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_high_bandwidth" "pm_automated_routing_protocols" "pm_maintenance_heavy" }
@@ -8941,7 +8941,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 17 }
+					country = { country = "c:USA" levels = 16 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -11773,7 +11773,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 19 }
+					country = { country = "c:USA" levels = 21 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -12065,7 +12065,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 11 }
+					country = { country = "c:USA" levels = 9 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -12317,7 +12317,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 5 }
+					country = { country = "c:USA" levels = 4 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -13367,7 +13367,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 5 }
+					country = { country = "c:USA" levels = 4 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -13627,7 +13627,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 7 }
+					country = { country = "c:USA" levels = 5 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -14897,7 +14897,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 7 }
+					country = { country = "c:USA" levels = 5 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -15689,7 +15689,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 10 }
+					country = { country = "c:USA" levels = 12 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -16029,7 +16029,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 11 }
+					country = { country = "c:USA" levels = 15 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -16937,7 +16937,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 15 }
+					country = { country = "c:USA" levels = 14 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -17501,7 +17501,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 9 }
+					country = { country = "c:USA" levels = 10 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -18057,7 +18057,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 4 }
+					country = { country = "c:USA" levels = 3 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -18337,7 +18337,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 10 }
+					country = { country = "c:USA" levels = 9 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -18361,7 +18361,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_network_infrastructure"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 8 region = "STATE_MISSOURI" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 7 region = "STATE_MISSOURI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_high_bandwidth" "pm_automated_routing_protocols" "pm_maintenance_heavy" }
@@ -18900,7 +18900,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 5 }
+					country = { country = "c:USA" levels = 4 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -19324,7 +19324,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 2 }
+					country = { country = "c:USA" levels = 3 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -19640,7 +19640,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 15 }
+					country = { country = "c:USA" levels = 18 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -20250,7 +20250,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 30 }
+					country = { country = "c:USA" levels = 37 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -20274,7 +20274,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_network_infrastructure"
 				add_ownership = {
-					company = { type = company_google country = "c:USA" levels = 35 }
+					company = { type = company_google country = "c:USA" levels = 36 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_high_bandwidth" "pm_automated_routing_protocols" "pm_maintenance_heavy" }
@@ -20306,7 +20306,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 138 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 139 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_centralized_control_systems" "pm_basic_emissions_control" "pm_maintenance_graded_standard" "pm_te_modern_start_natural_gas" }
@@ -21507,7 +21507,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 18 }
+					country = { country = "c:USA" levels = 16 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -21531,8 +21531,8 @@ BUILDINGS = {
 			create_building = {
 				building = "building_network_infrastructure"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_OHIO" }
-					company = { type = company_google country = "c:USA" levels = 7 }
+					building = { type = "building_financial_district" country = "c:USA" levels = 13 region = "STATE_OHIO" }
+					company = { type = company_google country = "c:USA" levels = 6 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_high_bandwidth" "pm_automated_routing_protocols" "pm_maintenance_heavy" }
@@ -21764,7 +21764,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 6 }
+					country = { country = "c:USA" levels = 5 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -21788,7 +21788,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_network_infrastructure"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_OKLAHOMA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_OKLAHOMA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_high_bandwidth" "pm_automated_routing_protocols" "pm_maintenance_heavy" }
@@ -23936,7 +23936,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 20 }
+					country = { country = "c:USA" levels = 21 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -24769,7 +24769,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 5 }
+					country = { country = "c:USA" levels = 4 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -29073,7 +29073,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 9 }
+					country = { country = "c:USA" levels = 7 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -29579,7 +29579,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 11 }
+					country = { country = "c:USA" levels = 10 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -29958,7 +29958,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 49 }
+					country = { country = "c:USA" levels = 42 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -31435,7 +31435,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 14 }
+					country = { country = "c:USA" levels = 16 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -31751,7 +31751,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 12 }
+					country = { country = "c:USA" levels = 14 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
@@ -31783,7 +31783,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_network_infrastructure"
 				add_ownership = {
-					company = { type = company_amazon country = "c:USA" levels = 12 }
+					company = { type = company_amazon country = "c:USA" levels = 13 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_high_bandwidth" "pm_automated_routing_protocols" "pm_maintenance_heavy" }
@@ -32889,7 +32889,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_university"
 				add_ownership = {
-					country = { country = "c:USA" levels = 3 }
+					country = { country = "c:USA" levels = 2 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
