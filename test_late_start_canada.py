@@ -31,7 +31,7 @@ class CanadaTest(unittest.TestCase):
 
     def test_every_text_exists_and_is_used(self):
         self.assertEqual(self.loc_lines, len(self.loc), "a line of the file is no entry, or a key is there twice")
-        wanted = set(re.findall(r"\b(?:title|desc|flavor|custom_tooltip|name) = (te_ls_canada[\w.]*)", self.script))
+        wanted = set(re.findall(r"\b(?:title|desc|flavor|custom_tooltip|name|text) = (te_ls_canada[\w.]*)", self.script))
         wanted -= set(re.findall(r"_variable = \{\s+name = (\w+)", self.script))
         self.assertEqual(wanted | {"te_ls_canada_sells_south_desc"}, set(self.loc))
 
@@ -45,6 +45,13 @@ class CanadaTest(unittest.TestCase):
         self.assertLess(sell.index("withdraw = "), sell.index("create_treaty = "))
         self.assertIn("te_ls_canada_can_sell_south = yes", self.effects["te_ls_canada_sell_south"])
         self.assertEqual(1, self.script.count("make_independent = yes"))
+
+    def test_the_promised_trade_centers_are_the_ones_it_gets(self):
+        """The tooltips and the guide give the number."""
+        levels = [int(n) for n in re.findall(r"te_ls_canada_trade_center = \{ STATE = \w+ LEVELS = (\d+) \}", self.effects["te_ls_canada_free"])]
+        for key in ("te_ls_canada_trade_centers_tt", "te_ls_canada_asks_with_pact_tt", "te_ls_canada_asks_without_pact_tt"):
+            self.assertIn(f"{sum(levels)} levels", self.loc[key])
+        self.assertIn(f"opens {sum(levels)}", read(MOD / "docs/player_guide.md"))
 
     def test_the_pact_waits_until_canada_is_no_subject(self):
         """A defensive pact between an overlord and its subject is void."""

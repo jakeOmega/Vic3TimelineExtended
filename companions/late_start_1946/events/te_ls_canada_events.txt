@@ -240,10 +240,11 @@ te_ls_canada.5 = {
 	immediate = {
 		te_ls_canada_treaty = yes
 		te_ls_canada_own_seat_in_nato = yes
+		te_ls_canada_hire_clerks = yes
 	}
 }
 
-# Self-checks late_start_canada_sells and late_start_canada_pact (docs/testing/late-start-1946-playtest.md), two months on
+# Self-checks late_start_canada_sells, late_start_canada_trade_centers and late_start_canada_pact (docs/testing/late-start-1946-playtest.md), two months on
 te_ls_canada.6 = {
 	type = country_event
 	hidden = yes
@@ -282,6 +283,32 @@ te_ls_canada.6 = {
 			}
 			remove_variable = te_ls_canada_oil_sold
 			remove_variable = te_ls_canada_oil_left
+		}
+		if = {
+			limit = { is_subject = no }
+			set_variable = {
+				name = te_ls_canada_trade_staff
+				value = {
+					value = 0
+					every_scope_state = {
+						limit = { b:building_trade_center ?= { level >= 1 } }
+						b:building_trade_center = {
+							add = {
+								value = level
+								multiply = occupancy
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = { var:te_ls_canada_trade_staff >= 12 }
+				debug_log = "TE_SELF_CHECK OK late_start_canada_trade_centers staffed levels=[THIS.Var('te_ls_canada_trade_staff').GetValue|1]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_canada_trade_centers staffed levels=[THIS.Var('te_ls_canada_trade_staff').GetValue|1]"
+			}
+			remove_variable = te_ls_canada_trade_staff
 		}
 		if = {
 			limit = {

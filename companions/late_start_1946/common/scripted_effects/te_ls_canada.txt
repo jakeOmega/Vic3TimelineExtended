@@ -48,7 +48,8 @@ te_ls_canada_ask_london = {
 
 # Any scope. A country made independent gets a market of its own at once, and its oil, grain and metals lose their British buyers:
 # in January 1965 of the test game of December 31, 2026 that cost Canada a third of its GDP. Nothing keeps it in Britain's market
-# (test game of the same day: four kinds of pact, none held), so it sells to the United States from the first week on (below)
+# (test game of the same day: four kinds of pact, none held), so it sells to the United States from the first week on (below) and gets
+# trade centers for the rest
 te_ls_canada_free = {
 	custom_tooltip = te_ls_canada_leaves_market_tt
 	c:CAN ?= {
@@ -63,6 +64,12 @@ te_ls_canada_free = {
 		}
 		make_independent = yes
 	}
+	custom_tooltip = {
+		text = te_ls_canada_trade_centers_tt
+		te_ls_canada_trade_center = { STATE = STATE_ONTARIO LEVELS = 10 }
+		te_ls_canada_trade_center = { STATE = STATE_QUEBEC LEVELS = 9 }
+		te_ls_canada_trade_center = { STATE = STATE_BRITISH_COLUMBIA LEVELS = 5 }
+	}
 	hidden_effect = {
 		set_global_variable = te_ls_canada_freed
 		set_global_variable = te_ls_canada_settled
@@ -73,6 +80,42 @@ te_ls_canada_free = {
 			trigger_event = { id = te_ls_canada.7 days = 365 }
 		}
 		debug_log = "TE_LATE_START CAN independent [TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope: the government's trade centers in STATE, unless it has some. In the second long game of December 31, 2026 Canada had one level
+# and got four in its first year, and its 5,500 cars a week had no buyer: 3 each, not 97. A level moves about 20 trades, and a trade
+# 9 cars by this method, so 24 levels move what it can't sell and still bring in tea and wine. They take the ships that its ports make
+te_ls_canada_trade_center = {
+	s:$STATE$.region_state:CAN ?= {
+		if = {
+			limit = { NOT = { has_building = building_trade_center } }
+			te_mark_script_pm_switch = yes
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = c:CAN levels = $LEVELS$ } }
+				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_advanced_1 } # REVIEWED 2026-12-31: a create_building parameter, as in te_late_start_trading_houses
+			}
+		}
+	}
+}
+
+# Country scope (Canada), two days later: clerks come to them before other employers, as everywhere (te_late_start_keep_trade_clerks)
+te_ls_canada_hire_clerks = {
+	every_scope_state = {
+		limit = {
+			b:building_trade_center ?= {
+				level >= 1
+				NOT = { has_modifier = te_late_start_trade_clerks }
+			}
+		}
+		b:building_trade_center = {
+			add_modifier = {
+				name = te_late_start_trade_clerks
+				years = 20
+			}
+		}
 	}
 }
 

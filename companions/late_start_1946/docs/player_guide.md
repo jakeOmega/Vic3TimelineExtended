@@ -895,8 +895,9 @@ These countries mostly answer for themselves in stories that others begin.
 
 A Canada that Britain sets free leaves Britain's market. Its oil, grain and metals lose their
 British buyers, and Britain has to find them elsewhere. For ten years Canada sells the United
-States by treaty most of what it can't use. With an alliance, Canada and Britain sign a
-defensive pact for 20 years. If Britain is in NATO, Canada takes a seat of its own there.
+States by treaty most of the oil, grain and metals it can't use. Its government also opens 24
+levels of Trade Centers, mainly to find new buyers for its cars. With an alliance, Canada and
+Britain sign a defensive pact for 20 years. If Britain is in NATO, Canada takes a seat of its own there.
 
 The Popular Front in Italy wins about once in fifteen campaigns if everyone does
 what they did, and three times in five if nobody interferes. If it governs, Italy

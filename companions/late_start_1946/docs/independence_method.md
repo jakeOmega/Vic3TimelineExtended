@@ -85,11 +85,9 @@ The game counts a dominion as a subject and holds its rank at minor power at the
 
 A country made independent gets a market of its own at once. In that long game Canada broke away in January 1965, and its
 GDP fell from 352 to 237 million by April. The two saves show where: its output of oil fell from 67 to 12 million a year, of nickel
-and cobalt from 27 to 4, of sulfur from 9 to a loss and of iron from 6 to nothing. Its 31 levels of trade centers were busy before and
-after. In a save of January 1951 Canada makes about 31,000 oil a week and uses 8,000; Britain uses 30,000 and makes 16,000;
-and Canada has three levels of trade centers. By a rough model of that save's prices, Canada's farms, mines and factories earn 125
-million a year in Britain's market, 30 in a market of their own, and 36 with 40 levels of trade centers. Morocco, the Sudan and
-Tunisia, which left larger markets in 1956 with trade centers given by script, lost half to four fifths of their GDP.
+and cobalt from 27 to 4, of sulfur from 9 to a loss and of iron from 6 to nothing. In a save of January 1951 Canada makes about 31,000 oil a week and uses 8,000; Britain uses 30,000 and makes 16,000;
+and Canada has three levels of trade centers. Morocco, the Sudan and Tunisia, which left larger markets in 1956 with two or three
+levels given by script, lost half to four fifths of their GDP.
 
 **No pact keeps it in Britain's market.** A test game of December 31, 2026 freed Canada, Australia, New Zealand and South Africa with
 four forms of market pact, and none held. Canada went from 53.8 million to 37.4 and was back
@@ -101,13 +99,28 @@ again every two weeks at first, then every three months, for ten years.
 
 - **Why America and not Britain:** a goods treaty overseas takes ships, about 0.3 for each unit of oil in the saves of 1965. 20,000
   oil a week would need some 6,000, and Canada makes 180. Across a land border it takes none.
-- **What it should save:** in the model of January 1951 Canada's farms, mines and factories earn 78 million a year in Britain's market, 30 alone
-  and 63 to 75 with the treaties, depending on how much of its output a treaty may move (a quarter or a half; the game doesn't
-  say). America's own output changes by less than half a percent: it uses 130,000 oil a week and its price is near base.
-- **What Britain loses:** its market made 30,000 of its oil in Canada. By the same model Britain's earn a tenth less (195 to 175 million).
 - **History:** in early 1950 the United States took three fifths of Canada's exports and Britain about a fifth. The pipeline from Alberta to
   Superior, Wisconsin, was completed that year.
-- The figures here use the model's own prices for Britain; the 125 million above uses the logged ones.
+- **It worked for what it covers.** In the second long game of that day a year after independence Canada's oil sold at 36 (39 before),
+  sulfur at 45 (45), iron at 38 (33) and fertilizer at 30 (30), and America's prices hardly moved.
+
+**What was left was cars, and that takes trade centers.** GDP still went from 149.9 million to 101 in nine days and stood at 128.8 a
+year later, where a Canada in Britain's market gained 16% in 1950. The car plants explain most of it: they made 6,000 a week, mostly
+for the British, at 97 each, then 3, then 48 with a third of the output gone. What they add to GDP fell from 18.7 million a year to 2.9.
+The world market paid 86 to 92 all along, but Canada had one level of trade centers, and four by January 1951, nearly full.
+
+- **More of them pay.** In April 1965, after it broke away in the first long game, Canada's 31 levels were full and brought in 318,000 a
+  week. An earlier version of this page took that for a sign that more wouldn't help, with a model that gave a level a third of what
+  it carries (about 20 trades, and 3 to 18 units of a good to each trade).
+- **24 levels**, in Ontario, Quebec and British Columbia, owned by the government (`te_ls_canada_trade_center`): 3,500 cars a week
+  take about 390 trades by the method Canada knows, of 480. They need about 190 ships a week and its ports make 180, so
+  ships are the next limit. They need 24,000 workers.
+- **What it should bring:** about 12 million a year by hand, or some 94% of the old GDP after a year. Hiring takes weeks, so the first
+  drop stays. The world market takes in few cars (America alone sells about 4,300 a week there), so their price will fall somewhat.
+- **Not cars, groceries or luxury clothes by treaty:** Americans pay less for them (cars 59 to 68) than they fetch in the world market, so
+  Canada's treasury would lose on what it buys at home.
+- **How big Canada should be:** its real GDP was 7.3% of America's in 1955 and 8.1% in 1965 (Maddison Project). In that game it had about 9
+  and 8%, against 12 to 13% inside Britain's market.
 
 ## Sources
 
