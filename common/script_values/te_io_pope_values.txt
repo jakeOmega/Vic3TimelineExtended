@@ -4,9 +4,16 @@
 # ============================================================================
 
 # ---- a cardinal, or the pope -----------------------------------------------------------
+# A pope who is somebody's ruler is as old as the game says he is.
 te_io_ca_age = {
 	value = 0
 	if = {
+		limit = {
+			var:te_io_po_ch ?= { is_character_alive = yes }
+		}
+		value = var:te_io_po_ch.age
+	}
+	else_if = {
 		limit = { has_variable = te_io_ca_b }
 		value = year
 		subtract = var:te_io_ca_b
@@ -137,11 +144,11 @@ te_io_ca_liking = {
 	value = 0
 	if = {
 		limit = { var:te_io_ca_t = scope:te_io_cx.var:te_io_ca_t }
-		add = 40
+		add = 30
 	}
 	else_if = {
 		limit = { te_io_ca_akin = yes }
-		add = 20
+		add = 15
 	}
 	if = {
 		limit = { var:te_io_ca_c ?= scope:te_io_cxc }

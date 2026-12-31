@@ -108,14 +108,14 @@ te_io_pope_events.3 = {
 		name = te_io_pope_events.3.a
 		custom_tooltip = te_io_po_door_tt
 		hidden_effect = {
-			global_var:te_io_church ?= {
-				if = {
-					limit = { te_io_po_vacant = yes }
+			if = {
+				limit = { te_io_po_still = yes }
+				global_var:te_io_church = {
 					set_variable = { name = te_io_po_door value = 1 }
 				}
+				te_io_ch_blame = { V = 5 }
 			}
 		}
-		hidden_effect = { te_io_ch_blame = { V = 5 } }
 		ai_chance = { base = 40 }
 	}
 
@@ -162,7 +162,12 @@ te_io_pope_events.4 = {
 	option = {
 		name = te_io_pope_events.4.b
 		custom_tooltip = te_io_po_press_tt
-		hidden_effect = { te_io_po_press = { CHANCE = 10 } }
+		hidden_effect = {
+			if = {
+				limit = { te_io_po_still = yes }
+				te_io_po_press = { CHANCE = 10 }
+			}
+		}
 		ai_chance = { base = 40 }
 	}
 
@@ -170,13 +175,16 @@ te_io_pope_events.4 = {
 		name = te_io_pope_events.4.c
 		custom_tooltip = te_io_po_note_tt
 		hidden_effect = {
-			te_io_po_press = { CHANCE = 25 }
-			random = {
-				chance = 35
-				te_io_ch_blame = { V = 10 }
-				if = {
-					limit = { is_player = yes }
-					trigger_event = { id = te_io_pope_events.10 days = 5 }
+			if = {
+				limit = { te_io_po_still = yes }
+				te_io_po_press = { CHANCE = 25 }
+				random = {
+					chance = 35
+					te_io_ch_blame = { V = 10 }
+					if = {
+						limit = { is_player = yes }
+						trigger_event = { id = te_io_pope_events.10 days = 5 }
+					}
 				}
 			}
 		}
@@ -201,14 +209,14 @@ te_io_pope_events.5 = {
 		name = te_io_pope_events.5.a
 		custom_tooltip = te_io_po_roof_tt
 		hidden_effect = {
-			global_var:te_io_church ?= {
-				if = {
-					limit = { te_io_po_vacant = yes }
+			if = {
+				limit = { te_io_po_still = yes }
+				global_var:te_io_church = {
 					set_variable = { name = te_io_po_roof value = 1 }
 				}
+				te_io_ch_blame = { V = 10 }
 			}
 		}
-		hidden_effect = { te_io_ch_blame = { V = 10 } }
 		ai_chance = { base = 30 }
 	}
 

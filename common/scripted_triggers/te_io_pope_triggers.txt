@@ -84,6 +84,14 @@ te_io_po_in = {
 # Scope: country, in scope:te_io_o.
 te_io_po_side_second = { te_io_po_warm_second > te_io_po_warm_first }
 
+# The conclave an event asks about still sits. Scope: any.
+te_io_po_still = {
+	global_var:te_io_church ?= {
+		te_io_po_vacant = yes
+		has_variable = te_io_po_x1
+	}
+}
+
 # ---- buttons ----------------------------------------------------------------------
 # Backing candidate $N$. Scope: country.
 te_io_po_can_back = {

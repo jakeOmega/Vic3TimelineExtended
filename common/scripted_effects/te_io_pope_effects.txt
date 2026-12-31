@@ -327,6 +327,7 @@ te_io_ca_pick = {
 		save_scope_as = te_io_o
 		root.var:te_io_ca_no$N$ ?= { save_scope_as = te_io_new }
 		te_io_ca_seat = yes
+		te_io_ca_tally = yes
 	}
 	remove_variable = te_io_ca_no$N$
 	te_io_ca_drafts_clear = yes
@@ -544,6 +545,7 @@ te_io_po_open = {
 		te_io_ca_draw = { HOW = te_io_ca_first }
 		te_io_ca_seat = yes
 	}
+	te_io_ca_tally = yes
 	set_variable = { name = te_io_po_k value = 0 }
 	te_io_po_stand = { N = 1 }
 	te_io_po_stand = { N = 2 }
@@ -599,11 +601,11 @@ te_io_ca_like = {
 	scope:te_io_o.var:te_io_po_xc$N$ = { save_scope_as = te_io_cxc }
 	set_variable = { name = te_io_ca_l$N$ value = te_io_ca_liking }
 	random_list = {
-		20 = { change_variable = { name = te_io_ca_l$N$ add = 3 } }
-		20 = { change_variable = { name = te_io_ca_l$N$ add = 8 } }
-		20 = { change_variable = { name = te_io_ca_l$N$ add = 13 } }
-		20 = { change_variable = { name = te_io_ca_l$N$ add = 18 } }
-		20 = { change_variable = { name = te_io_ca_l$N$ add = 23 } }
+		20 = { change_variable = { name = te_io_ca_l$N$ add = 0 } }
+		20 = { change_variable = { name = te_io_ca_l$N$ add = 10 } }
+		20 = { change_variable = { name = te_io_ca_l$N$ add = 20 } }
+		20 = { change_variable = { name = te_io_ca_l$N$ add = 30 } }
+		20 = { change_variable = { name = te_io_ca_l$N$ add = 40 } }
 	}
 }
 # He votes for whom he likes best of those still standing. Scope: cardinal, in scope:te_io_o.
@@ -915,9 +917,9 @@ te_io_po_take = {
 }
 
 # ---- what countries do about it -----------------------------------------------------------
-# Scope: country. Its own cardinals follow it, three in four.
+# Scope: country. Its own cardinals follow it, three in four. An event's answer may come when the conclave is over, or
+# the man has been sent away: then it counts for nothing.
 te_io_po_back = {
-	set_variable = { name = te_io_po_w value = $N$ }
 	save_scope_as = te_io_c
 	global_var:te_io_church ?= {
 		save_scope_as = te_io_o
@@ -927,6 +929,7 @@ te_io_po_back = {
 				has_variable_list = te_io_cas
 				te_io_po_in = { N = $N$ }
 			}
+			scope:te_io_c = { set_variable = { name = te_io_po_w value = $N$ } }
 			every_in_list = {
 				variable = te_io_cas
 				limit = { var:te_io_ca_c ?= scope:te_io_c }
@@ -1019,14 +1022,6 @@ te_io_po_locked_month = {
 			trigger_event = { id = te_io_pope_events.4 }
 		}
 	}
-	else_if = {
-		limit = { var:te_io_po_v = 4 }
-		te_io_po_find_rome = yes
-		scope:te_io_po_host ?= {
-			te_io_po_brief = yes
-			trigger_event = { id = te_io_pope_events.5 }
-		}
-	}
 	if = {
 		limit = {
 			var:te_io_po_v >= 5
@@ -1049,6 +1044,18 @@ te_io_po_locked_month = {
 		random = {
 			chance = te_io_po_plea_chance
 			te_io_po_settle = yes
+		}
+	}
+	# Only if they haven't settled just now.
+	if = {
+		limit = {
+			te_io_po_vacant = yes
+			var:te_io_po_v ?= 4
+		}
+		te_io_po_find_rome = yes
+		scope:te_io_po_host ?= {
+			te_io_po_brief = yes
+			trigger_event = { id = te_io_pope_events.5 }
 		}
 	}
 }

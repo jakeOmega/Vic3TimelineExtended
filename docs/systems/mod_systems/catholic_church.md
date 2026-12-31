@@ -10,7 +10,7 @@ window, votes and yearly log line, with purpose 5, basis 7, name 501 and emblem 
 are taken. `global_var:te_io_church` is it, and `te_io_is_church = yes` asks an organization.
 
 **Built so far (2026-12-30):** seats by faith, votes by believers, Standing with Rome, concordats, missions and condemning an
-attacker; since 2026-12-31 popes, cardinals and conclaves (below; not seen in game). **Still to come, agreed by the owner:** the questions of the age. Every
+attacker; since 2026-12-31 popes, cardinals and conclaves (below; seen in game the same day, February 1836 to January 1837). **Still to come, agreed by the owner:** the questions of the age. Every
 figure is a first proposal. Seen in game on 2026-12-30 (February 1836): the page, Standing, missions and a concordat. Not yet: condemning.
 
 **Files:** `te_io_church_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`, `scripted_guis`),
@@ -82,9 +82,11 @@ of `te_io_on_actions.txt`, and `test_te_io_pope.py`. The header of the effects f
 **Tempers** move a country's Standing (`te_io_why_chtemper`, each value also written in `te_io_pt_<n>_asks`; a test compares them). Besides, an Ultramontane makes
 every other part count 25% more, a Missionary halves the cost of the missions, a Mystic gives the Devout 10% political strength and a Liberationist moves three interest groups' approval.
 
-**The conclave.** It opens with the month after a death (`te_io_po_v` counts months). Three candidates of three tempers; each cardinal likes a candidate for his temper (40, or 20 in the same
-camp), his country (30, or a fifth of relations) and by chance. Ballots are hidden events, `.7`, four a month on some member. After the first the last man drops out; each week 15% of the
-others go to the leader and 5% leave him. Two thirds win. In a simulation about 1 in 13 is still open after two months.
+**The conclave.** It opens with the month after a death (`te_io_po_v` counts months). Three candidates of three tempers; each cardinal likes a candidate for his temper (30, or 15 in the same
+camp), his country (30, or a fifth of relations) and by chance (0 to 40). Ballots are hidden events, `.7`, four a month on some member. After the first the last man drops out; each week 15% of the
+others go to the leader and 5% leave him. Two thirds win. In a simulation about 1 in 6 ends on
+the first ballot and about 1 in 13 is still open after two months (`test_te_io_pope.py`). With 40, 20 and a narrower chance, 3 of 4 ended on the first ballot in the game: a College is mostly
+of one temper, and only one candidate shares it.
 
 | Month | What happens (`te_io_po_locked_month`) |
 |---|---|

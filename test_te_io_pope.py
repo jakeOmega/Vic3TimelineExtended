@@ -127,21 +127,30 @@ class ConclaveTest(unittest.TestCase):
         """The engine refuses `add = <script value>` in random_country's weight (scripting_best_practices.md)."""
         self.assertNotIn("weight = {", EFFECTS)
 
-    def test_a_locked_conclave_is_rare(self):
-        """The rules in small: about one in thirteen is still open after eight ballots; the owner asked for not too often."""
-        pull = int(re.search(r"value = (\d+)", block(VALUES, "te_io_po_pull")).group(1))
-        back = int(re.search(r"chance = (\d+)", block(EFFECTS, "te_io_po_sway")).group(1))
+    def test_few_conclaves_end_at_once_and_few_lock(self):
+        """The rules in small, with a College mostly of the last pope's temper and three candidates of three tempers: in the
+        game of 2026-12-31 three of four ended on the first ballot; the owner asked that locked ones be not too common."""
+        number = lambda pattern, text: int(re.search(pattern, text).group(1))
+        pull = number(r"value = (\d+)", block(VALUES, "te_io_po_pull"))
+        back = number(r"chance = (\d+)", block(EFFECTS, "te_io_po_sway"))
+        same, akin, home = map(int, re.findall(r"add = (\d+)", block(VALUES, "te_io_ca_liking"))[:3])
+        chance = [int(n) for n in re.findall(r"add = (\d+)", block(EFFECTS, "te_io_ca_like"))]
+        self.assertEqual(len(chance), 5)
         dice = random.Random(1)
         camp = {1: 0, 4: 0, 8: 0, 3: 1, 7: 1}
-        locked = 0
-        for _ in range(1500):
-            pope = dice.choice([1, 2, 3])
-            men = [(pope if dice.random() < 0.5 else dice.choice([1, 1, 2, 3, 2, dice.randint(4, 9)]), max(0, dice.randint(-5, 8)))
-                   for _ in range(20)]
-            stand = dice.sample(men, 3)
-            views = {(a, b): dice.randint(-15, 15) for a in range(9) for b in range(9)}
-            likes = [[(40 if m[0] == s[0] else 20 if camp.get(m[0], 2) == camp.get(s[0], 2) else 0)
-                      + (30 if m[1] == s[1] else views[m[1], s[1]]) + dice.randint(3, 23) for s in stand] for m in men]
+        lands = [0] * 35 + [1] * 12 + [2] * 10 + [3] * 12 + [4] * 10 + [5] * 8 + [6] * 13
+        first = locked = 0
+        for _ in range(3000):
+            pope = dice.choice([1, 1, 2, 3])
+            men = [(dice.choices([pope, dice.choices([1, 2, 3], [40, 30, 30])[0], dice.choice([4, 5, 6, 8])], [50, 33, 17])[0],
+                    dice.choice(lands)) for _ in range(20)]
+            stand: list = []
+            for _ in range(3):
+                fresh = [m for m in men if m[0] not in [s[0] for s in stand]]
+                stand.append(dice.choice(fresh or men))
+            views = {(a, b): dice.randint(-6, 12) for a in range(7) for b in range(7)}
+            likes = [[(same if m[0] == s[0] else akin if camp.get(m[0], 2) == camp.get(s[0], 2) else 0)
+                      + (home if m[1] == s[1] else views[m[1], s[1]]) + dice.choice(chance) for s in stand] for m in men]
             left = [0, 1, 2]
             votes = [max(left, key=lambda k, i=i: likes[i][k]) for i in range(20)]
             for ballot in range(1, 9):
@@ -151,13 +160,24 @@ class ConclaveTest(unittest.TestCase):
                     votes = [(lead if dice.random() * 100 < pull else v) if v != lead else (other if dice.random() * 100 < back else v)
                              for v in votes]
                 if max(map(votes.count, left)) >= 14:
+                    first += ballot == 1
                     break
                 if ballot == 1:
                     left.remove(min(left, key=votes.count))
                     votes = [v if v in left else max(left, key=lambda k, i=i: likes[i][k]) for i, v in enumerate(votes)]
             else:
                 locked += 1
-        self.assertTrue(0.02 < locked / 1500 < 0.15, locked / 1500)
+        self.assertTrue(0.04 < locked / 3000 < 0.12, locked / 3000)
+        self.assertLess(first / 3000, 0.25)
+
+    def test_an_answer_after_the_conclave_counts_for_nothing(self):
+        """Seen 2026-12-31: a choice left open until after the election marked a candidate of the next conclave as ours."""
+        back = block(EFFECTS, "te_io_po_back")
+        self.assertLess(back.index("te_io_po_in = {"), back.index("name = te_io_po_w"))
+        for number, asks in ((3, 1), (4, 2), (5, 1)):
+            self.assertEqual(block(EVENTS, f"te_io_pope_events.{number}").count("te_io_po_still = yes"), asks)
+        month = block(EFFECTS, "te_io_po_locked_month")
+        self.assertLess(month.rindex("te_io_po_settle"), month.index("te_io_pope_events.5"))
 
 
 class PageTest(unittest.TestCase):
