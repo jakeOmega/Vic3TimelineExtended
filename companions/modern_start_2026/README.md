@@ -21,6 +21,8 @@ What is in it:
   and astronauts (`data/luminaries.csv`, written by `tools/build_luminaries.py`), by the rules in the same file.
 - **Parties:** `data/parties.csv`, today's parties in 25 countries and the interest groups that belong to each until 2036, written by
   `tools/build_parties.py` ([docs/parties_method.md](docs/parties_method.md)).
+- **How the American states lean:** `data/us_leanings.csv`, from the vote of 2024, written by `tools/build_leanings.py`
+  ([docs/leanings_method.md](docs/leanings_method.md)).
 - **Flags:** `data/flags/`, 135 flags that vanilla lacks or has in an older version, drawn by `tools/build_flags.py`.
 - **People:** `data/people/`, by province from censuses and Eurostat, held to the UN's totals for January 1, 2026, with their
   cultures and faiths ([docs/population_method.md](docs/population_method.md)) and the UN's ages and sexes for the main mod's
@@ -35,7 +37,8 @@ What is in it:
   ([docs/services_method.md](docs/services_method.md)).
 - **Companies:** 85 in `data/companies.csv`, handed their buildings by `build_economy.py` ([docs/companies_method.md](docs/companies_method.md)).
 - **Armies and navies:** `data/forces/`, 168 countries with an army and about 45 with a navy, from published counts
-  ([docs/forces_method.md](docs/forces_method.md)). The armies fighting in Ukraine and Sudan start at the front.
+  ([docs/forces_method.md](docs/forces_method.md)). The armies fighting in Ukraine and Sudan start at the front. Each navy
+  opens with the supply ships to put to sea (`data/supply_ships.csv`).
 - **Air forces:** 131 wings in 44 countries, one for each 100 combat aircraft (`data/air_forces.csv`), Military Bases for
   Ukraine's air defense, and a modifier that keeps Russia's aircraft back while the two are at war. Needs the main mod's Strategic Air War on ([docs/air_forces_method.md](docs/air_forces_method.md)).
 - **Rebellions:** nine that were being fought that day, among them Myanmar's, al-Shabaab's and JNIM's. Needs the main mod's
@@ -81,12 +84,12 @@ What is in it:
 `common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (nine
 as the campaign opens, two in February, three in April 2026) and a census of every country each month of the first year
 (`TE_MODERN_START census`). The forces' own file and event add one line as the campaign opens (the arsenals), one on January 6
-(the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The air forces and the rebellions add one each in
-February, when the main mod has those systems on.
+(the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The supply ships add one in February and in
+September, and the air forces and the rebellions one each in February, when the main mod has those systems on.
 
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
 `build_map.py`, `build_nations.py`, `build_people.py`, `build_population.py`, `build_ages.py`, `build_money.py`, `build_budgets.py`,
-`build_economy.py` (about four minutes, on eight processes). `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py` and `build_parties.py` can run at any time; the last needs no game files.
+`build_economy.py` (about four minutes, on eight processes), `build_supply_ships.py`. `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py`, `build_parties.py` and `build_leanings.py` can run at any time; the last two need no game files.
 `VIC3_BASE_GAME` names the game's folder. The tool for war damage is still a copy of the 1946 start's and has no table here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
 
 ## Working on it side by side

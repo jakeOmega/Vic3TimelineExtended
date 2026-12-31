@@ -114,7 +114,7 @@ gets the defaults (`te_io_rules_fill`).
 | 1 Admission | Open to whom it is for, **majority**, two for each against, every member, the founder invites, closed |
 | 2 Big decisions | Majority, **two for each against**, every member. A change that takes strength away (`te_io_loosens`) is always a majority, so nothing locks an organization |
 | 3 Weight of a vote | **One each**, by rank (4, 3, 2, 1), by population, by GDP (both share out about 100), the member with the most prestige decides |
-| 4 When members are called | **Any attack**, one that demands land or independence, home soil occupied. Defense only |
+| 4 When members are called | **Any attack**, one that demands land or independence, one on home soil. Defense only |
 | 5 Staying out | Free, 25 relations, prestige too, and a vote on expelling it, **5 relations**. Defense only |
 | 6 Attacking a member | **Nothing**, the seat (**a start's organizations**), infamy (10), both |
 | 7 Leaving | Free, **10 relations with each member**, 5 infamy too |
@@ -137,7 +137,7 @@ rules make 100%, and the sum is held between 50% and 300%:
 | Other memberships | allowed, for defense, 25 | none alike 25 |
 | Shared authority | | 25 authority 50, 50 authority 100 |
 | Staying out (defense) | free 25 | 25 relations 10, prestige 25, a vote 50 |
-| When called (defense) | land 25, home soil 50 | |
+| When called (defense) | land 25, home soil 25 | |
 | Tariffs (trade) | | halved 25, none 50 |
 | Keeping the peace (consultation) | | 15% 25, 30% 50 |
 
@@ -174,9 +174,16 @@ rules make 100%, and the sum is held between 50% and 300%:
   `te_io_join` doesn't ask, so a start seats whom it likes.
 - **Votes for each vote against** are kept as `te_io_mx` with the motion (`te_io_mul_for`): 1, 2 or 1,000 for "every member".
 - **The later calls** (rule 4). A play's demands can't be read the day it opens, so `te_io_events.6` asks again a day later, and
-  the month's pulse after that, while the war lasts. Each organization calls once an attack (`te_io_pc`). Home soil is an
-  incorporated state half held by the attacker (`gm_state_tr_occupied_by`), and in an organization for a region the state has
-  to lie in it: NATO and the Falklands (the owner likes this one).
+  the month's pulse after that, while the war lasts. Each organization calls once an attack (`te_io_pc`),
+  and only one the country sat in when the attack opened (`te_io_pn`), so joining during a war brings nobody into it.
+- **Home soil** (`te_io_soil_struck`; the owner, 2026-12-31, after NATO's Article 5: at once, and not over the Falklands) is an incorporated
+  state, in the organization's region if it is for one. Until 2026-12-31 the call waited until the attacker held half of such a state; the choice kept its number, 3, so saves and starts
+  that have it get the new meaning, and it costs 25% strength where it cost 50. Script can't read which state a play's demand is for (`is_target_of_wargoal` answers in a war alone), so the call comes:
+  - at once, whatever is demanded, if every state of the member's is home soil;
+  - a day later, if the attacker demands the member itself (`te_io_att_ends`: annexation, subjection, a new government) and its capital is home soil;
+  - a day after the war begins, if one of its demands is for a home state. The engine marks the capital for any demand on a country, a humiliation too, so the capital counts only for a conquest
+    that names no other state;
+  - in the month the attacker holds half of a home state, whatever the war was for.
 - **A vote on expelling** (rule 5) waits in `te_io_q` until no other motion stands. A start's held members aren't queued.
 - The AI founds with the defaults and proposes changes to rules 11 to 13 alone. It votes on any by its relations with whoever
   moved it, and on rule 3 by what the change does to its own say.
@@ -238,7 +245,8 @@ against carries it, or two for each one against to expel, act against, embargo o
 motion waits one month after an admission, six after anything else carried, three after a defeat. A motion about a country that is gone, or has left or joined meanwhile, lapses.
 
 **The forecast** (`te_io_forecast`) counts who leans for (10 or more: at least a 70% chance of that vote), against (-10 or
-less) and neither, a player among the last. It is taken of the motion before the members and, while there is none, of each a
+less) and neither, a player among the last. Where every member must agree, whoever leans for votes for it (`te_io_yes_chance`; 2026-12-31): at 98% each, 31 members that all
+wanted a motion would have passed it 53 times in 100. It is taken of the motion before the members and, while there is none, of each a
 player could move: admitting, expelling or acting against a row's country in its hover.
 For those it sets `te_io_mt` for a moment and puts it back to 0. Whether that would carry is `te_io_margin_worst` and
 `te_io_margin_best`. The full lists of a council of 99 are a row for each of them, each asking every member.
@@ -360,13 +368,14 @@ runs in `te_io_events.4`, a hidden event of the country's own.
 ## Organizations a Start Date Has
 
 A campaign can begin with real organizations at their real size (asked for by the 2026 start, 2026-12-28). The rules above
-were made for bodies that grow from three members, so a companion mod may set five things on a draft. Nothing in this mod
+were made for bodies that grow from three members, so a companion mod may set six things on a draft. Nothing in this mod
 sets them, and an organization founded in play has none of them. The 2026 start's first
 game opened with four (2026-12-28).
 
 | On the draft | What it does | Without it |
 |---|---|---|
 | `te_io_sp` | A seat takes this much influence from every member, whatever its rank or their number | A defense of 32 takes 245, 490 from a major power and 980 from a great one |
+| `te_io_hr` | 1: home soil (rule 4, choice 3) lies only in the regions of `te_io_rg` and `te_io_rg_<n>`, for an organization that isn't for a part of the world. The draft gives `te_io_rg` the founder's continent, so set it too. Every state there counts, incorporated or not (Greenland, Bermuda), and the rule's hover on the page lists the regions | NATO: `te_io_rg` 1, `te_io_rg_21` 1 for Canada and the United States, `te_io_rg_41` 1 for Turkey's Asian states, which are in the Near East |
 | `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |

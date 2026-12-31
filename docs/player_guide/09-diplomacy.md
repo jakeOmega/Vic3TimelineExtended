@@ -807,7 +807,7 @@ described below.
 | Admission | Open to the countries it is for, a majority, two votes for each one against, every member, the founder's invitation, or closed |
 | Big decisions | A majority, two votes for each one against, or every member |
 | Weight of a vote | One each, by rank, by population, by GDP, or only the member with the most prestige |
-| When members are called | Any attack, one that demands land or independence, or once home soil is occupied |
+| When members are called | Any attack, one that demands land or independence, or one on home soil |
 | Staying out of a call | Free, or a loss of relations, then of prestige, then a vote on expelling the member |
 | Attacking a member | Nothing, the seat, infamy, or both |
 | Embargoing a member | Nothing, a vote on expelling it, or the seat |
@@ -837,7 +837,7 @@ takes away.
 | Embargoing a member | | A vote +25%, the seat +50% |
 | Other memberships | Allowed, for defense −25% | None alike +25% |
 | Staying out of a call | Free −25% | 25 relations +10%, prestige too +25%, a vote too +50% |
-| When members are called | Land or independence −25%, home soil −50% | |
+| When members are called | Land or independence −25%, an attack on home soil −25% | |
 | Tariffs | | Halved +25%, none +50% |
 | Keeping the peace | | 15% infamy +25%, 30% infamy +50% |
 
@@ -851,8 +851,9 @@ is much less willing to join, and so is one facing a high price for staying out
 or leaving. Admission works both ways: a country is readier to join if the rule
 can keep out countries it dislikes, and less ready if it has no say, because
 the door is open or the founder alone invites. An organization for your part of
-the world that answers only once home soil is occupied doesn't answer for a
-member's distant colonies.
+the world that answers only an attack on home soil doesn't answer for a
+member's distant colonies. If a member has land elsewhere too, the others may be
+called only when the war begins, once it is clear which states it is about.
 
 Subjects that come in with their overlord get the bonus but no vote. The overlord
 pays 5 influence for each, doubled for a major power and four times for a great
