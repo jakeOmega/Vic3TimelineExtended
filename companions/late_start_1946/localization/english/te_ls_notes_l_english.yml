@@ -273,3 +273,6 @@
  notification_te_ls_note_colony_lost_name:0 "A Colony Lost"
  notification_te_ls_note_colony_lost_desc:0 "London no longer rules [SCOPE.sStateRegion('te_ls_lost_land').GetName] or the country around it. Our prestige falls, and a little of it comes back in each year in which we lose no other large colony."
  notification_te_ls_note_colony_lost_tooltip:0 "#header $notification_te_ls_note_colony_lost_name$#!\n$notification_te_ls_note_colony_lost_desc$"
+ notification_te_ls_note_canadian_oil_name:0 "Oil from Over the Border"
+ notification_te_ls_note_canadian_oil_desc:0 "Canada is becoming independent and leaves Britain's market. It will sell us the oil, grain and metals that it can't use itself."
+ notification_te_ls_note_canadian_oil_tooltip:0 "#header $notification_te_ls_note_canadian_oil_name$#!\n$notification_te_ls_note_canadian_oil_desc$"
