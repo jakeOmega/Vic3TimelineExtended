@@ -15,7 +15,7 @@ What is in it:
   ratings, by one rule for every country ([docs/governments_method.md](docs/governments_method.md)), with technology by income.
   The game's "unrecognized" type goes to eleven governments that few others recognize or that fight for the capital; every other
   country is recognized.
-- **Research under way:** `data/research.csv`, 26 head starts of eleven countries on technologies they lead in, such as AI Agents
+- **Research under way:** `data/research.csv`, 25 head starts of eleven countries on technologies they lead in, such as AI Agents
   for the United States ([docs/research_method.md](docs/research_method.md)).
 - **Leaders:** `data/leaders/`, the 369 people who were head of state, head of government or heir that day, by one written rule
   ([docs/leaders_method.md](docs/leaders_method.md)). No event says or does anything in their name.

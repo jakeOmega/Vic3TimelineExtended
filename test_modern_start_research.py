@@ -31,17 +31,17 @@ class ModernStartResearchTest(unittest.TestCase):
     def test_points_are_a_share_of_the_eras_cost(self):
         points = {(tag, tech): n for tag, tech, _, n in self.tool.grants()}
         self.assertEqual(320_000, points["USA", "ai_agents"])
-        self.assertEqual(180_000, points["CHI", "generative_ai"])
+        self.assertEqual(135_000, points["SKO", "generative_ai"])
 
     def test_a_row_the_game_would_ignore_is_refused(self):
-        self.assertIn("needs generative_ai first", self.problems_with(technology="ai_agents"))
-        self.assertIn("opens with it", self.problems_with(technology="machine_learning"))
+        self.assertIn("needs generative_ai first", self.problems_with(tag="FRA", technology="ai_agents"))
+        self.assertIn("opens with it", self.problems_with(tag="FRA", technology="machine_learning"))
         self.assertIn("isn't between", self.problems_with(percent="90"))
         self.assertIn("source is missing", self.problems_with(sources=""))
 
     def test_a_row_that_is_nearly_done_is_refused(self):
-        with mock.patch.dict(self.tool.PACE, CHI=10_000):
-            self.assertIn("CHI generative_ai: less than 1 year", "\n".join(self.tool.problems()))
+        with mock.patch.dict(self.tool.PACE, SKO=10_000):
+            self.assertIn("SKO generative_ai: less than 1 year", "\n".join(self.tool.problems()))
 
     def test_it_runs_as_the_campaign_opens_and_is_checked_in_february(self):
         text = (MOD / "common/on_actions/zz_te_modern_start_on_actions.txt").read_text(encoding="utf-8-sig")

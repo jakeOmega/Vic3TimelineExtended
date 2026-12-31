@@ -87,7 +87,7 @@ None of that binds a player.
 ### Research under way
 
 Eleven countries open partway through technologies they lead in. The United States has 40% of AI Agents and of Autonomous Vehicles
-and a start on six more, and China has begun seven. The rest have one to three each: Russia, for example, has 40% of Advanced
+and a start on six more, and China has begun six. The rest have one to three each: Russia, for example, has 40% of Advanced
 Fission, Estonia 40% of Universal Digital Identity and Singapore 30% of Lab-Grown Food. The progress waits until you research the technology.
 
 ### Money, climate and space
