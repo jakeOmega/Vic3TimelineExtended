@@ -1,0 +1,10 @@
+﻿# Overnight log (test only). Upkeep in hundredths of a percent of GDP a year.
+te_onl2_nuc_pct100 = {
+	value = 0
+	if = {
+		limit = { gdp > 0 }
+		value = nd_upkeep_weekly
+		multiply = 520000
+		divide = gdp
+	}
+}

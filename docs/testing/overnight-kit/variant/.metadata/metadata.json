@@ -1,0 +1,10 @@
+{
+ "name": "te_overnight_log",
+ "id": "",
+ "version": "1.0",
+ "supported_game_version": "1.15.3",
+ "short_description": "Yearly and monthly log lines for the overnight test. Never published.",
+ "tags": [],
+ "relationships": [],
+ "game_custom_data": { "multiplayer_synchronized": true }
+}

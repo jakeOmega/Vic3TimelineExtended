@@ -1,0 +1,88 @@
+﻿# Overnight log (test only). One accessor form a line where it is unproven, so one bad line loses only itself.
+te_onl_month = {
+	if = {
+		limit = { NOT = { has_global_variable = te_onl_wait } }
+		set_global_variable = { name = te_onl_wait days = 355 }
+		te_onl_year = yes
+	}
+	every_country = {
+		limit = { has_variable = te_aw_war }
+		debug_log = "TE_ONL AWM t=[THIS.GetCountry.GetTagName] hits=[THIS.ScriptValue('te_onl_hits')|0] bombers=[THIS.ScriptValue('te_aw_bomber_wings')|1] lost=[THIS.ScriptValue('te_onl_lost')|2] killed=[THIS.ScriptValue('te_onl_kdead')|0] gdp=[THIS.ScriptValue('te_aip_gdp')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		var:te_aw_enemy ?= {
+			debug_log = "TE_ONL AWE enemy=[THIS.GetCountry.GetTagName]"
+		}
+	}
+	every_country = {
+		limit = { has_variable = te_aw_by }
+		debug_log = "TE_ONL AWV t=[THIS.GetCountry.GetTagName] ind=[THIS.ScriptValue('te_aw_w_ind_measure')|1] rail=[THIS.ScriptValue('te_aw_w_rail_measure')|1] defense=[THIS.ScriptValue('te_aw_defense_now')|1] interceptors=[THIS.ScriptValue('te_aw_interceptor_wings')|1] gdp=[THIS.ScriptValue('te_aip_gdp')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+te_onl_year = {
+	debug_log = "TE_ONL Y date=[TimeKeeper.GetCurrentDate.GetString]"
+	ordered_country = {
+		limit = { NOT = { is_country_type = decentralized } }
+		order_by = gdp
+		position = 0
+		debug_log = "TE_ONL W y=[THIS.ScriptValue('te_aip_year')|0] temp100=[THIS.ScriptValue('te_onl_temp')|0] mask100=[THIS.ScriptValue('te_onl_mask')|0] emis=[THIS.ScriptValue('greenhouse_gas_emissions_display')|0] emis_year=[THIS.ScriptValue('global_greenhouse_gas_emissions_script_value_display')|0] countries=[THIS.ScriptValue('te_onl_countries')|0] battalions=[THIS.ScriptValue('te_onl_battalions')|0] noarmy=[THIS.ScriptValue('te_onl_noarmy')|0] defaults=[THIS.ScriptValue('te_onl_defaults')|0] atwar=[THIS.ScriptValue('te_onl_wars')|0] rebelled=[THIS.ScriptValue('te_onl_rebs')|0]"
+	}
+	ordered_country = {
+		limit = { NOT = { is_country_type = decentralized } }
+		order_by = gdp
+		position = 0
+		debug_log = "TE_ONL D y=[THIS.ScriptValue('te_aip_year')|0] half=[THIS.ScriptValue('te_onl_half')|0] half_gar=[THIS.ScriptValue('te_onl_half_gar')|0] defaults=[THIS.ScriptValue('te_onl_defaults')|0] defaults_gar=[THIS.ScriptValue('te_onl_defaults_gar')|0]"
+	}
+	every_country = {
+		limit = {
+			NOT = { is_country_type = decentralized }
+			OR = {
+				te_aw_has_bases = yes
+				has_variable = te_aw_ordered
+			}
+		}
+		debug_log = "TE_ONL AW t=[THIS.GetCountry.GetTagName] y=[THIS.ScriptValue('te_aip_year')|0] levels=[THIS.ScriptValue('te_aw_levels')|0] queued=[THIS.ScriptValue('te_aw_levels_queued')|0] wanted=[THIS.ScriptValue('te_aw_ai_bases_wanted')|0] wings=[THIS.ScriptValue('te_aw_wings_now')|1] supply=[THIS.ScriptValue('te_aw_supply_share')|2] cost=[THIS.ScriptValue('te_aw_cost_week')|0] budget=[THIS.ScriptValue('te_aw_ai_budget')|0] net=[THIS.ScriptValue('te_onl_net')|0] debt=[THIS.ScriptValue('te_aip_debt_scaled')|2] gdp=[THIS.ScriptValue('te_aip_gdp')|0] default=[THIS.ScriptValue('te_onl_default')|0]"
+		debug_log = "TE_ONL AO t=[THIS.GetCountry.GetTagName] y=[THIS.ScriptValue('te_aip_year')|0] ind=[THIS.ScriptValue('te_aw_share_1')|0] rail=[THIS.ScriptValue('te_aw_share_2')|0] city=[THIS.ScriptValue('te_aw_share_3')|0] war=[THIS.ScriptValue('te_onl_war')|0] broke=[THIS.ScriptValue('te_onl_broke')|0] closed=[THIS.ScriptValue('te_onl_closed')|0]"
+	}
+	every_country = {
+		limit = { any_scope_state = { has_building = building_garrison } }
+		debug_log = "TE_ONL GAR t=[THIS.GetCountry.GetTagName] y=[THIS.ScriptValue('te_aip_year')|0] levels=[THIS.ScriptValue('te_onl_gar')|0] men=[THIS.ScriptValue('te_onl_gar_men')|0] income=[THIS.ScriptValue('te_aip_income')|0] net=[THIS.ScriptValue('te_onl_net')|0] debt=[THIS.ScriptValue('te_aip_debt_scaled')|2] default=[THIS.ScriptValue('te_onl_default')|0]"
+	}
+	every_country = {
+		limit = { any_scope_state = { has_variable = te_ins_s } }
+		debug_log = "TE_ONL INS t=[THIS.GetCountry.GetTagName] y=[THIS.ScriptValue('te_aip_year')|0] states=[THIS.ScriptValue('te_onl_ins_n')|0] sum=[THIS.ScriptValue('te_onl_ins_sum')|0]"
+	}
+	every_country = {
+		limit = { has_variable = te_ins_posture }
+		debug_log = "TE_ONL POS t=[THIS.GetCountry.GetTagName] y=[THIS.ScriptValue('te_aip_year')|0] posture=[THIS.ScriptValue('te_onl_posture')|0]"
+	}
+	every_country = {
+		limit = { has_variable = te_px_client }
+		debug_log = "TE_ONL ARMS t=[THIS.GetCountry.GetTagName] y=[THIS.ScriptValue('te_aip_year')|0]"
+	}
+	every_country = {
+		limit = { has_variable = te_px_rb_against }
+		debug_log = "TE_ONL ARMREB t=[THIS.GetCountry.GetTagName] y=[THIS.ScriptValue('te_aip_year')|0]"
+	}
+	every_state = {
+		limit = {
+			OR = {
+				has_variable = te_aw_ind
+				has_variable = te_aw_rail
+				has_variable = te_aw_city
+			}
+		}
+		debug_log = "TE_ONL HIT o=[THIS.GetState.GetOwner.GetTagName] s=[THIS.GetState.GetID] ind=[THIS.ScriptValue('te_onl_ind')|2] rail=[THIS.ScriptValue('te_onl_rail')|2] city=[THIS.ScriptValue('te_onl_city')|2]"
+	}
+	global_var:te_io_store ?= {
+		if = {
+			limit = { has_variable_list = te_io_all }
+			every_in_list = {
+				variable = te_io_all
+				debug_log = "TE_ONL ORG purpose=[THIS.Var('te_io_k').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] share=[THIS.Var('te_io_sh').GetValue|2] founded=[THIS.Var('te_io_y0').GetValue|0]"
+				var:te_io_f ?= {
+					debug_log = "TE_ONL ORGF founder=[THIS.GetCountry.GetTagName]"
+				}
+			}
+		}
+	}
+	debug_log = "TE_ONL YEND"
+}

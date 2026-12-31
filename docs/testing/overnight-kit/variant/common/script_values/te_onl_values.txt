@@ -1,0 +1,32 @@
+﻿# Overnight log (test only).
+te_onl_war = { value = 0 if = { limit = { is_at_war = yes } value = 1 } }
+te_onl_default = { value = 0 if = { limit = { in_default = yes } value = 1 } }
+te_onl_net = { value = income subtract = total_expenses }
+te_onl_broke = { value = 0 if = { limit = { has_variable = te_aw_broke } value = var:te_aw_broke } }
+te_onl_closed = { value = 0 if = { limit = { has_variable = te_aw_closed } value = 1 } }
+te_onl_hits = { value = 0 if = { limit = { has_variable = te_aw_hits } value = var:te_aw_hits } }
+te_onl_lost = { value = 0 if = { limit = { has_variable = te_aw_lost } value = var:te_aw_lost } }
+te_onl_kdead = { value = 0 if = { limit = { has_variable = te_aw_k_dead } value = var:te_aw_k_dead } }
+te_onl_ind = { value = 0 if = { limit = { has_variable = te_aw_ind } value = var:te_aw_ind } }
+te_onl_rail = { value = 0 if = { limit = { has_variable = te_aw_rail } value = var:te_aw_rail } }
+te_onl_city = { value = 0 if = { limit = { has_variable = te_aw_city } value = var:te_aw_city } }
+te_onl_gar = { value = 0 every_scope_state = { add = te_gar_levels } }
+te_onl_ins_n = { value = 0 every_scope_state = { limit = { has_variable = te_ins_s } add = 1 } }
+te_onl_ins_sum = { value = 0 every_scope_state = { limit = { has_variable = te_ins_s } add = var:te_ins_s } }
+te_onl_posture = { value = -1 if = { limit = { has_variable = te_ins_posture } value = var:te_ins_posture } }
+te_onl_io_n = { value = 0 if = { limit = { has_variable = te_io_n } value = var:te_io_n } }
+te_onl_io_k = { value = 0 if = { limit = { has_variable = te_io_k } value = var:te_io_k } }
+te_onl_io_sh = { value = 0 if = { limit = { has_variable = te_io_sh } value = var:te_io_sh } }
+te_onl_io_y0 = { value = 0 if = { limit = { has_variable = te_io_y0 } value = var:te_io_y0 } }
+te_onl_temp = { value = gw_unmasked_temperature multiply = 100 }
+te_onl_mask = { value = 0 if = { limit = { has_global_variable = gw_g_aerosol_mask } value = global_var:gw_g_aerosol_mask } multiply = 100 }
+te_onl_battalions = { value = 0 every_country = { limit = { NOT = { is_country_type = decentralized } } add = army_size } }
+te_onl_countries = { value = 0 every_country = { limit = { NOT = { is_country_type = decentralized } } add = 1 } }
+te_onl_noarmy = { value = 0 every_country = { limit = { NOT = { is_country_type = decentralized } army_size < 1 } add = 1 } }
+te_onl_defaults = { value = 0 every_country = { limit = { in_default = yes } add = 1 } }
+te_onl_wars = { value = 0 every_country = { limit = { is_at_war = yes } add = 1 } }
+te_onl_rebs = { value = 0 every_country = { limit = { has_variable = te_reb_open } add = 1 } }
+te_onl_gar_men = { value = 0 every_scope_state = { add = te_gar_soldiers } }
+te_onl_half = { value = 0 every_country = { limit = { scaled_debt >= 0.5 } add = 1 } }
+te_onl_half_gar = { value = 0 every_country = { limit = { scaled_debt >= 0.5 any_scope_state = { has_building = building_garrison } } add = 1 } }
+te_onl_defaults_gar = { value = 0 every_country = { limit = { in_default = yes any_scope_state = { has_building = building_garrison } } add = 1 } }
