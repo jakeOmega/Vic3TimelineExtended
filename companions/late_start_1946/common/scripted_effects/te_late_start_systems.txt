@@ -239,6 +239,69 @@ te_late_start_old_business = {
 	set_variable = national_anthem_var
 	set_variable = duels_banned
 	set_variable = oscar_wilde_var
+	# Two decisions: Hungary's capital is in Buda already, and the states of the Raj have their own story here (te_asia46_india.txt)
+	set_variable = budapest_made_capital_var
+	set_variable = princely_state_decision_taken
+}
+
+# Country scope. Vanilla gives every army in Latin America the outlook of the caudillos after independence, and the country a bonus
+# that multiplies its officers' political strength, whatever the year. Called as the campaign opens and by te_late_start_caudillos_again.
+te_late_start_no_caudillos = {
+	if = {
+		limit = { has_modifier = age_of_caudillos_modifier }
+		remove_modifier = age_of_caudillos_modifier
+	}
+	ig:ig_armed_forces ?= {
+		if = {
+			limit = { has_ideology = ideology:ideology_caudillismo }
+			remove_ideology = ideology_caudillismo
+		}
+	}
+}
+
+# No scope, two weeks in or later. Did the caudillos go, and are the monarchs of 1946 married (data/married.csv)?
+te_late_start_check_old_customs = {
+	if = {
+		limit = {
+			any_country = {
+				OR = {
+					has_modifier = age_of_caudillos_modifier
+					has_journal_entry = je_caudillo
+					ig:ig_armed_forces ?= { has_ideology = ideology:ideology_caudillismo }
+				}
+			}
+		}
+		every_country = {
+			limit = {
+				OR = {
+					has_modifier = age_of_caudillos_modifier
+					has_journal_entry = je_caudillo
+					ig:ig_armed_forces ?= { has_ideology = ideology:ideology_caudillismo }
+				}
+			}
+			debug_log = "TE_LATE_START caudillo [THIS.GetCountry.GetTagName]"
+		}
+		debug_log = "TE_SELF_CHECK BROKEN late_start_no_caudillos (the countries in the TE_LATE_START caudillo lines above still have vanilla's caudillos: it gave them after te_late_start_no_caudillos ran)"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK OK late_start_no_caudillos"
+	}
+	if = {
+		limit = {
+			c:GBR ?= { ruler ?= { has_template = te_late_start_GBR_king_george_vi } }
+			c:NOR ?= { heir ?= { has_template = te_late_start_NOR_crown_prince_olav } }
+		}
+		if = {
+			limit = {
+				c:GBR = { ruler = { has_variable = is_married } }
+				c:NOR = { heir = { has_variable = is_married } }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_married"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_married (George VI and Olav should count as married: on_created in history/characters doesn't keep the variable)"
+		}
+	}
 }
 
 # No scope, as the campaign opens. History keeps vanilla's The Dictatorship of the Proletariat (communism.2) from the five

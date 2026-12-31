@@ -198,6 +198,20 @@ on_monthly_pulse_country = {
 		te_late_start_money_month
 		te_late_start_expectations
 		te_late_start_new_country
+		te_late_start_caudillos_again
+	}
+}
+
+# A Latin American country founded during play, or the winner of a revolution there, gets vanilla's caudillos anew
+te_late_start_caudillos_again = {
+	trigger = {
+		OR = {
+			has_modifier = age_of_caudillos_modifier
+			ig:ig_armed_forces ?= { has_ideology = ideology:ideology_caudillismo }
+		}
+	}
+	effect = {
+		te_late_start_no_caudillos = yes
 	}
 }
 
@@ -236,6 +250,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_rebel_movements = yes
 		te_late_start_settled_revolutions = yes
 		te_late_start_no_old_kings = yes
+		every_country = { te_late_start_no_caudillos = yes }
 		te_late_start_old_harvests = yes
 		# Vanilla's election_contextual_events.4 kills a party leader over 60 during a campaign, the ruler too: Stalin was gone
 		# within a month in five test games of seven. Its own cooldown holds it off for two years
@@ -380,6 +395,7 @@ te_late_start_selfcheck_month = {
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN late_start_literacy (nearly all Americans and few Ethiopians should read: the game replaced the literacy of history/population, and te_late_start_people_again did not put it back)"
 			}
+			te_late_start_check_old_customs = yes
 			if = {
 				limit = {
 					c:ITA ?= { has_truce_with = c:FRA }

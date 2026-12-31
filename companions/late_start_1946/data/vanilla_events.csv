@@ -350,8 +350,8 @@ alaska.2,The … Purchase,alaska_events.txt,"entry je_alaska, je_sale_of_alaska"
 alaska.3,Failed … Purchase,alaska_events.txt,"entry je_alaska, je_sale_of_alaska",,already off,"Entry closed: je_alaska, je_sale_of_alaska",
 alaska.4,An Offer for Alaska,alaska_events.txt,"entry je_alaska, je_sale_of_alaska",,already off,"Entry closed: je_alaska, je_sale_of_alaska",
 amazon.1,The Devil's Railroad,amazon_events.txt,on_yearly_events; entry je_amazonas,any,optional,"Railway deaths in malarial jungle, in the tone of 1910",stub: redefine the event so it never fires
-amazon.2,Hell on Earth,amazon_events.txt,on_yearly_events; entry je_amazonas,any,optional,"Mutilation on rubber plantations, in the tone of the Congo Free State",stub: redefine the event so it never fires
-amazon.4,The Most Dangerous Game,amazon_events.txt,on_yearly_events,77 countries,optional,An aristocrat hunts a guest on an island (the 1924 story),stub: redefine the event so it never fires
+amazon.2,Hell on Earth,amazon_events.txt,on_yearly_events; entry je_amazonas,any,disable,"Mutilation on rubber plantations, in the tone of the Congo Free State",done: stub in 00_te_late_start_retired_events.txt
+amazon.4,The Most Dangerous Game,amazon_events.txt,on_yearly_events,77 countries,disable,An aristocrat hunts a guest on an island (the 1924 story),done: stub in 00_te_late_start_retired_events.txt
 fsa_events.1,A More Perfect Union,american_civil_war/00_fsa_events.txt,on_country_formed,,already off,Off until a country that vanilla can form exists. Its own conditions fail: c:FSA ?= this,
 acw_events.1,The Abolitionist's Martyrdom,american_civil_war/acw_events.txt,entry je_acw_countdown,,already off,Entry closed: je_acw_countdown,
 acw_events.2,The Fugitive Slave,american_civil_war/acw_events.txt,entry je_acw_countdown,,already off,Entry closed: je_acw_countdown,
@@ -586,7 +586,7 @@ brazilian_slavery.10,Slaves Escape from … Plantations,brazil/brazilian_slavery
 brazilian_slavery.11,The Aberdeen Act,brazil/brazilian_slavery.txt,entry je_aberdeen_act,,already off,Entry closed: je_aberdeen_act,
 brazilian_slavery.12,The Aberdeen Act,brazil/brazilian_slavery.txt,entry je_aberdeen_act,,already off,Entry closed: je_aberdeen_act,
 brazilian_slavery.13,A Peculiar Institution,brazil/brazilian_slavery.txt,entry je_matter_of_slavery,,already off,Entry closed: je_matter_of_slavery,
-caudillo.1,The Age of Caudillos,brazil/caudillo.txt,on_monthly_pulse_country,,already off,"Needs the caudillismo ideology, which only vanilla's start hands out",
+caudillo.1,The Age of Caudillos,brazil/caudillo.txt,on_monthly_pulse_country,16 countries,disable,"Vanilla's armed forces give every Latin American army the caudillismo ideology and the country a bonus, whatever the year (common/interest_groups/00_armed_forces.txt)",done: stub in 00_te_late_start_retired_events.txt; te_late_start_no_caudillos takes the ideology and the bonus away
 caudillo.2,The Last Caudillos,brazil/caudillo.txt,entry je_caudillo,any,follows the entry,Only je_caudillo can fire it. Entry inventory: can't open,
 caudillo.3,The Fist Clenches,brazil/caudillo.txt,entry je_caudillo,any,follows the entry,Only je_caudillo can fire it. Entry inventory: can't open,
 caudillo.4,Continuismo,brazil/caudillo.txt,entry je_caudillo,16 countries,follows the entry,Only je_caudillo can fire it. Entry inventory: can't open,
@@ -1089,7 +1089,7 @@ hispaniola_events.2,The Miracle of Saint Domingue,hispaniola_events.txt,entry je
 hispaniola_events.3,Haiti Requests Indemnity Renegotiation,hispaniola_events.txt,entry je_haitian_debt,,already off,Entry closed: je_haitian_debt,
 hispaniola_events.4,France Agrees to Indemnity Reduction,hispaniola_events.txt,entry je_haitian_debt,,already off,Entry closed: je_haitian_debt,
 hispaniola_events.5,France Refuses Indemnity Reduction,hispaniola_events.txt,entry je_haitian_debt,,already off,Entry closed: je_haitian_debt,
-historical_events.1,First Flight,historical_events.txt,on_acquired_technology,54 countries,disable,"The first powered flight, credited to the next country to research military aviation","flag: set global variable flight_discovered. The main mod's first-flight deed (te_lum_deed_flight) closes with it, which is right"
+historical_events.1,First Flight,historical_events.txt,on_acquired_technology,54 countries,disable,"The first powered flight, credited to the next country to research military aviation","done: stub in 00_te_late_start_retired_events.txt. Its flag flight_discovered is set too, but only after history has handed out the technology; the main mod's first-flight deed (te_lum_deed_flight) closes with it, which is right"
 after_revolution_technical.1,,iberia_events/after_revolution_technical.txt,entry je_devorismo,,already off,Entry closed: je_devorismo,
 carlist_war.1,The Royal Expedition,iberia_events/carlist_war_events.txt,entry je_the_first_carlist_war,,already off,Entry closed: je_the_first_carlist_war,
 carlist_war.2,The Embrace of Vergara,iberia_events/carlist_war_events.txt,entry je_the_first_carlist_war,,already off,Entry closed: je_the_first_carlist_war,
@@ -1147,7 +1147,7 @@ atocha_railway.1,A Revised Proposal,iberia_events/ip4_monument_events.txt,entry 
 atocha_railway.2,$building_estacion_de_madrid_atocha$ Inaugurated,iberia_events/ip4_monument_events.txt,entry je_atocha_railway,any,follows the entry,Only je_atocha_railway can fire it. Entry inventory: disable,
 gran_teatro.1,Expanding the Arts in $HUB_NAME_STATE_WESTERN_CUBA_city$,iberia_events/ip4_monument_events.txt,entry je_gran_teatro,CUB,follows the entry,Only je_gran_teatro can fire it. Entry inventory: disable,
 gran_teatro.2,Palacio del Centro Gallego,iberia_events/ip4_monument_events.txt,entry je_gran_teatro,any,follows the entry,Only je_gran_teatro can fire it. Entry inventory: disable,
-manila_cathedral.1,Earthquake at …,iberia_events/ip4_monument_events.txt,entry je_manila_cathedral,any,follows the entry,Only je_manila_cathedral can fire it. Entry inventory: rework,
+manila_cathedral.1,A Cathedral in Ruins,iberia_events/ip4_monument_events.txt,entry je_manila_cathedral,any,follows the entry,Only je_manila_cathedral can fire it. Entry inventory: rework,done: its text is about the battle of February 1945 (localization/english/replace/te_late_start_manila_l_english.yml)
 manila_cathedral.2,The Sixth $building_manila_cathedral_monument$,iberia_events/ip4_monument_events.txt,entry je_manila_cathedral,any,follows the entry,Only je_manila_cathedral can fire it. Entry inventory: rework,
 manila_cathedral.3,,iberia_events/ip4_monument_events.txt,on_harvest_condition_started_in_country,any,keep,Generic; judged with its batch,
 manila_cathedral.4,,iberia_events/ip4_monument_events.txt,on_building_built,any,keep,Generic; judged with its batch,
@@ -1334,7 +1334,7 @@ india_events.4,… Demands Return of the Koh-i-Noor,india_events/india_misc_even
 india_events.5,The Deccan Riots,india_events/india_misc_events.txt,ip2_misc_yearly_events,,already off,Its own conditions fail: c:BIC ?= this,
 india_events.6,The Hindu-… Conspiracy,india_events/india_misc_events.txt,ip2_misc_yearly_events,32 countries,keep,An independence conspiracy with a foreign power; close to the Indian National Army trials of 1945 and 1946,
 india_events.7,The … Conspiracy Trials,india_events/india_misc_events.txt,ip2_misc_yearly_events,32 countries,keep,An independence conspiracy with a foreign power; close to the Indian National Army trials of 1945 and 1946,
-india_events.8,Phool Walon Ki Sair,india_events/india_misc_events.txt,on_monthly_pulse_country,any,keep,A Delhi festival stopped in the 1940s and revived later,
+india_events.8,Phool Walon Ki Sair,india_events/india_misc_events.txt,on_monthly_pulse_country,any,disable,"A Delhi festival stopped in the 1940s and revived later. It came in September 1946, a month after the killings in Calcutta",done: stub in 00_te_late_start_retired_events.txt
 india_events.9,The Indian Army,india_events/india_misc_events.txt,ip2_misc_yearly_events,,already off,Its own conditions fail: c:BIC ?= this,
 india_events.10,The Dohnavur Fellowship,india_events/india_misc_events.txt,ip2_misc_yearly_events,,already off,Its own conditions fail: c:BIC ?= this,
 india_events.11,… Go Back,india_events/india_misc_events.txt,entry je_india_nationalism_britain,,already off,Entry closed: je_india_nationalism_britain,
@@ -1982,7 +1982,7 @@ romania.1,The Romanian Declaration of Union,romania_events.txt,entry je_unite_th
 romania.2,Our Declaration of Union,romania_events.txt,entry je_unite_the_principalities,,already off,Entry closed: je_unite_the_principalities,
 romania.3,"Awaken Thee, Romanian!",romania_events.txt,entry je_all_for_one,,already off,Entry closed: je_all_for_one,
 romania.4,The South Bessarabian Retrocession,romania_events.txt,entry je_all_for_one,,already off,Entry closed: je_all_for_one,
-wedding.1,The Royal Wedding,royal_wedding.txt,diplomatic action seek_royal_marriage,any,follows the decision,Only seek_royal_marriage can fire it,
+wedding.1,The Royal Wedding,royal_wedding.txt,diplomatic action seek_royal_marriage,any,follows the decision,Only seek_royal_marriage can fire it,done: the rulers and heirs married by 1946 are marked (data/married.csv)
 wedding.3,Abdication,royal_wedding.txt,character action abdicate_monarch,any,keep,Generic; judged with its batch,
 great_reformer.1,The Great Reformer,russia_events.txt,"entry je_great_reformer, je_tp_tsar_great_reform",,already off,"Entry closed: je_great_reformer, je_tp_tsar_great_reform",
 russia_monarchy.1,The Accession of Alexander II,russia_events.txt,on_new_ruler,,already off,Needs vanilla's Romanovs on the throne,
@@ -2108,7 +2108,7 @@ skyscraper.2,Touching the Sky,skyscraper_events.txt,entry je_skyscraper_construc
 slave_owner_paranoia_events.1,A Small Conspiracy,slave_owner_paranoia_events.txt,entry slave_owner_paranoia,any,follows the entry,Only slave_owner_paranoia can fire it. Entry inventory: keep,
 slave_owner_paranoia_events.2,Hidden Communities,slave_owner_paranoia_events.txt,entry slave_owner_paranoia,any,follows the entry,Only slave_owner_paranoia can fire it. Entry inventory: keep,
 slave_owner_paranoia_events.3,Visiting Abolitionist,slave_owner_paranoia_events.txt,entry slave_owner_paranoia,any,follows the entry,Only slave_owner_paranoia can fire it. Entry inventory: keep,
-slave_revolt.1,Slave Schooner Mutiny,slave_revolts.txt,on_yearly_events,ABU ARA BHU IMO KUW OMA QTR YEM,optional,"A slave ship mutiny, in the eight countries of the Gulf, Yemen and Bhutan that start without Slavery Banned",stub: redefine the event so it never fires
+slave_revolt.1,Slave Schooner Mutiny,slave_revolts.txt,on_yearly_events,ABU ARA BHU IMO KUW OMA QTR YEM,disable,"A slave ship mutiny, in the eight countries of the Gulf, Yemen and Bhutan that start without Slavery Banned",done: stub in 00_te_late_start_retired_events.txt
 slave_revolt.2,Escaping Fugitives,slave_revolts.txt,on_yearly_events,ABU ARA BHU IMO KUW OMA QTR YEM,keep,Generic; judged with its batch,
 slave_revolt.3,The … Insurrection,slave_revolts.txt,on_yearly_events,ABU ARA BHU IMO KUW OMA QTR YEM,keep,Generic; judged with its batch,
 slave_revolt.4,On Home Soil,slave_revolts.txt,on_yearly_events,,keep,Generic; judged with its batch,
@@ -2268,8 +2268,8 @@ strike.8,Strike: Keeping Promises,strike_events.txt,entry je_strike,any,follows 
 strike.9,Strike: Breaking the Strike,strike_events.txt,entry je_strike,any,follows the entry,Only je_strike can fire it. Entry inventory: keep,
 suffragist_events.1,Suffragists March,suffragist_events.txt,entry je_suffragists,17 countries,follows the entry,Only je_suffragists can fire it. Entry inventory: keep,
 suffragist_events.2,Suffragists Speak in …,suffragist_events.txt,entry je_suffragists,17 countries,follows the entry,Only je_suffragists can fire it. Entry inventory: keep,
-suffragist_events.3,Arson Attack,suffragist_events.txt,entry je_suffragists,17 countries,follows the entry,Only je_suffragists can fire it. Entry inventory: keep,
-suffragist_events.4,Suffragist Killed,suffragist_events.txt,entry je_suffragists,17 countries,follows the entry,Only je_suffragists can fire it. Entry inventory: keep,
+suffragist_events.3,Arson Attack,suffragist_events.txt,entry je_suffragists,17 countries,disable,"Letter bombs, as in Britain before 1914",done: stub in 00_te_late_start_retired_events.txt
+suffragist_events.4,Suffragist Killed,suffragist_events.txt,entry je_suffragists,17 countries,disable,"A death under the king's horse, as at the Derby of 1913",done: stub in 00_te_late_start_retired_events.txt
 suffragist_events.5,Hunger Strikes,suffragist_events.txt,entry je_suffragists,17 countries,follows the entry,Only je_suffragists can fire it. Entry inventory: keep,
 suffragist_events.6,The Cat and Mouse Act,suffragist_events.txt,entry je_suffragists,any,follows the entry,Only je_suffragists can fire it. Entry inventory: keep,
 suffragist_events.7,Declaration of the Rights of Woman,suffragist_events.txt,entry je_suffragists,17 countries,follows the entry,Only je_suffragists can fire it. Entry inventory: keep,
@@ -2320,7 +2320,7 @@ production_tech_events.501,Railroad Boom,tech_events/production_tech_events.txt,
 production_tech_events.600,The Mechanization of Farming,tech_events/production_tech_events.txt,tech_monthly_events,any,disable,"Marks the first use of a technology. The 1946 countries start with theirs researched, so this fires as news for decades-old things, one after another",pool: close tech_monthly_events
 production_tech_events.601,The Atmospheric Engine,tech_events/production_tech_events.txt,tech_monthly_events,any,disable,Atmospheric engines in the mines,pool: close tech_monthly_events
 production_tech_events.700,The Engines of Progress,tech_events/production_tech_events.txt,tech_monthly_events,any,disable,Steam engines become an industry,pool: close tech_monthly_events
-rubber_events.1,Rubber Rush,tech_events/rubber_events.txt,on_resource_discovered,,keep,Not for the plantations of 1946 (te_late_start_old_finds); a find in play still brings it,
+rubber_events.1,Rubber Rush,tech_events/rubber_events.txt,on_resource_discovered,,disable,"It celebrates the end of the Amazon's monopoly, before 1914. The rubber is found all the same",done: stub in 00_te_late_start_retired_events.txt
 rubber_events.2,,tech_events/rubber_events.txt,on_resource_discovered,,keep,Generic; judged with its batch,
 dan_society_tech_events.1,Filing Cabinets,tech_events/society_tech_events.txt,tech_monthly_events,,disable,Filing cabinets reach the civil service,pool: close tech_monthly_events
 dt_society_events.1,The Philosophy Department,tech_events/society_tech_events.txt,tech_monthly_events,any,disable,"Marks the first use of a technology. The 1946 countries start with theirs researched, so this fires as news for decades-old things, one after another",pool: close tech_monthly_events
@@ -2388,7 +2388,7 @@ urbanization_events.2,"Oh, City of Plenty",urbanization_events.txt,entry je_urba
 urbanization_events.4,Raising Concerns,urbanization_events.txt,entry je_urbanization_events_2,any,follows the entry,Only je_urbanization_events_2 can fire it. Entry inventory: closed,
 urbanization_events.5,Winds of Change,urbanization_events.txt,entry je_urbanization_events_2,any,follows the entry,Only je_urbanization_events_2 can fire it. Entry inventory: closed,
 urbanization_events.6,Inefficient Agriculture,urbanization_events.txt,entry je_urbanization_events_2,any,follows the entry,Only je_urbanization_events_2 can fire it. Entry inventory: closed,
-utopian.1,A Window to Utopia,utopians.txt,on_yearly_events,any,optional,"Utopian socialist colonies, if a character holds that ideology",stub: redefine the event so it never fires
+utopian.1,A Window to Utopia,utopians.txt,on_yearly_events,any,disable,"Utopian socialist colonies, if a character holds that ideology",done: stub in 00_te_late_start_retired_events.txt
 utopian.2,Without Illusions,utopians.txt,on_yearly_pulse_country,87 countries,optional,"Utopian socialist colonies, if a character holds that ideology",stub: redefine the event so it never fires
 vampire_panic.1,A Strange Superstition,vampire_panic_events.txt,on_yearly_events,51 countries,disable,"The New England vampire panic (1892), wherever antibiotics are missing. 51 countries",stub: redefine the event so it never fires
 veiled_protectorate.1,The Veiled Protectorate,veiled_protectorate_events.txt,entry je_veiled_protectorate,any,follows the entry,Only je_veiled_protectorate can fire it. Entry inventory: can't open,

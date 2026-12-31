@@ -12,7 +12,7 @@ CHARACTERS = {
 		create_character = { template = te_late_start_RUS_vladimir_tributs }
 	}
 	c:GBR ?= {
-		create_character = { template = te_late_start_GBR_king_george_vi }
+		create_character = { template = te_late_start_GBR_king_george_vi on_created = { set_variable = is_married } }
 		create_character = { template = te_late_start_GBR_princess_elizabeth }
 		create_character = { template = te_late_start_GBR_clement_attlee on_created = { te_late_start_lives_on = { DAYS = 7845 } } }
 		create_character = { template = te_late_start_GBR_winston_churchill on_created = { te_late_start_lives_on = { DAYS = 6858 } } }
@@ -85,8 +85,8 @@ CHARACTERS = {
 		create_character = { template = te_late_start_CZH_jozef_lettrich }
 	}
 	c:DEN ?= {
-		create_character = { template = te_late_start_DEN_king_christian_x on_created = { te_late_start_lives_on = { DAYS = 369 } } }
-		create_character = { template = te_late_start_DEN_crown_prince_frederik }
+		create_character = { template = te_late_start_DEN_king_christian_x on_created = { te_late_start_lives_on = { DAYS = 369 } set_variable = is_married } }
+		create_character = { template = te_late_start_DEN_crown_prince_frederik on_created = { set_variable = is_married } }
 		create_character = { template = te_late_start_DEN_knud_kristensen on_created = { te_late_start_lives_on = { DAYS = 6010 } } }
 		create_character = { template = te_late_start_DEN_hans_hedtoft }
 	}
@@ -97,14 +97,14 @@ CHARACTERS = {
 		create_character = { template = te_late_start_FIN_urho_kekkonen }
 	}
 	c:GRE ?= {
-		create_character = { template = te_late_start_GRE_archbishop_damaskinos on_created = { te_late_start_lives_on = { DAYS = 1130 } } }
-		create_character = { template = te_late_start_GRE_king_george_ii on_created = { te_late_start_lives_on = { DAYS = 350 } } }
+		create_character = { template = te_late_start_GRE_archbishop_damaskinos on_created = { te_late_start_lives_on = { DAYS = 1130 } set_variable = is_married } }
+		create_character = { template = te_late_start_GRE_king_george_ii on_created = { te_late_start_lives_on = { DAYS = 350 } set_variable = is_married } }
 		create_character = { template = te_late_start_GRE_themistoklis_sofoulis on_created = { te_late_start_lives_on = { DAYS = 1165 } } }
 		create_character = { template = te_late_start_GRE_konstantinos_tsaldaris on_created = { te_late_start_lives_on = { DAYS = 8979 } } }
 		create_character = { template = te_late_start_GRE_nikos_zachariadis }
 	}
 	c:HUN ?= {
-		create_character = { template = te_late_start_HUN_zoltan_tildy on_created = { te_late_start_lives_on = { DAYS = 5588 } } }
+		create_character = { template = te_late_start_HUN_zoltan_tildy on_created = { te_late_start_lives_on = { DAYS = 5588 } set_variable = is_married } }
 		create_character = { template = te_late_start_HUN_matyas_rakosi on_created = { te_late_start_lives_on = { DAYS = 9061 } } }
 		create_character = { template = te_late_start_HUN_jozsef_mindszenty on_created = { te_late_start_lives_on = { DAYS = 10612 } } }
 	}
@@ -117,27 +117,27 @@ CHARACTERS = {
 		create_character = { template = te_late_start_IRE_william_norton }
 	}
 	c:ITA ?= {
-		create_character = { template = te_late_start_ITA_prince_umberto }
+		create_character = { template = te_late_start_ITA_prince_umberto on_created = { set_variable = is_married } }
 		create_character = { template = te_late_start_ITA_prince_vittorio_emanuele }
 		create_character = { template = te_late_start_ITA_alcide_de_gasperi on_created = { te_late_start_lives_on = { DAYS = 3047 } } }
 		create_character = { template = te_late_start_ITA_palmiro_togliatti }
 		create_character = { template = te_late_start_ITA_pietro_nenni on_created = { te_late_start_lives_on = { DAYS = 12495 } } }
 	}
 	c:LUX ?= {
-		create_character = { template = te_late_start_LUX_grand_duchess_charlotte }
+		create_character = { template = te_late_start_LUX_grand_duchess_charlotte on_created = { set_variable = is_married } }
 		create_character = { template = te_late_start_LUX_prince_jean }
 		create_character = { template = te_late_start_LUX_pierre_dupong on_created = { te_late_start_lives_on = { DAYS = 2808 } } }
 	}
 	c:NET ?= {
-		create_character = { template = te_late_start_NET_queen_wilhelmina on_created = { te_late_start_lives_on = { DAYS = 6070 } } }
-		create_character = { template = te_late_start_NET_princess_juliana }
+		create_character = { template = te_late_start_NET_queen_wilhelmina on_created = { te_late_start_lives_on = { DAYS = 6070 } set_variable = is_married } }
+		create_character = { template = te_late_start_NET_princess_juliana on_created = { set_variable = is_married } }
 		create_character = { template = te_late_start_NET_wim_schermerhorn }
 		create_character = { template = te_late_start_NET_willem_drees on_created = { te_late_start_lives_on = { DAYS = 15369 } } }
 		create_character = { template = te_late_start_NET_carl_romme }
 	}
 	c:NOR ?= {
-		create_character = { template = te_late_start_NOR_king_haakon_vii on_created = { te_late_start_lives_on = { DAYS = 4176 } } }
-		create_character = { template = te_late_start_NOR_crown_prince_olav }
+		create_character = { template = te_late_start_NOR_king_haakon_vii on_created = { te_late_start_lives_on = { DAYS = 4176 } set_variable = is_married } }
+		create_character = { template = te_late_start_NOR_crown_prince_olav on_created = { set_variable = is_married } }
 		create_character = { template = te_late_start_NOR_einar_gerhardsen }
 		create_character = { template = te_late_start_NOR_c_j_hambro on_created = { te_late_start_lives_on = { DAYS = 6818 } } }
 	}
@@ -163,8 +163,8 @@ CHARACTERS = {
 		create_character = { template = te_late_start_SPA_juan_yague on_created = { te_late_start_lives_on = { DAYS = 2388 } } }
 	}
 	c:SWE ?= {
-		create_character = { template = te_late_start_SWE_king_gustaf_v on_created = { te_late_start_lives_on = { DAYS = 1657 } } }
-		create_character = { template = te_late_start_SWE_crown_prince_gustaf_adolf on_created = { te_late_start_lives_on = { DAYS = 10014 } } }
+		create_character = { template = te_late_start_SWE_king_gustaf_v on_created = { te_late_start_lives_on = { DAYS = 1657 } set_variable = is_married } }
+		create_character = { template = te_late_start_SWE_crown_prince_gustaf_adolf on_created = { te_late_start_lives_on = { DAYS = 10014 } set_variable = is_married } }
 		create_character = { template = te_late_start_SWE_per_albin_hansson on_created = { te_late_start_lives_on = { DAYS = 173 } } }
 		create_character = { template = te_late_start_SWE_osten_unden on_created = { te_late_start_lives_on = { DAYS = 10135 } } }
 		create_character = { template = te_late_start_SWE_bertil_ohlin }
