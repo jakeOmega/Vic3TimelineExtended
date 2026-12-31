@@ -968,13 +968,27 @@ class SecondRoundMapsTest(_RoomBranches, unittest.TestCase):
         lead = block(values, "te_jmap_own_lead")
         for var in ("te_dg_lv_priv", "te_dg_lv_self", "te_dg_lv_ctry"):
             self.assertIn(f"has_variable = {var}", block(lead, "limit"))
-        self.assertIn("te_demog_wc_capital_levels >= 1", lead, "Dynastic Wealth's own test for capital to own")
+        self.assertIn("te_jmap_own_levels >= 1", lead, "no capital, no holder")
         for name in ("te_jmap_own_lead_share", "te_jmap_own_priv_share", "te_jmap_own_self_share",
                      "te_jmap_own_ctry_share"):
-            self.assertIn("divide = { value = te_demog_wc_capital_levels min = 1 }", block(values, name), name)
+            self.assertIn("divide = { value = te_jmap_own_levels min = 1 }", block(values, name), name)
         walk = code("common/scripted_effects/te_demog_effects.txt")
         for var in ("priv", "self", "ctry"):
             self.assertIn(f"set_variable = {{ name = te_dg_lv_{var} value = local_var:te_dg_w_{var} }}", walk)
+
+    def test_ownership_leaves_out_urban_centers(self):
+        # the engine has them own themselves, so they would read as their workers' in every state (2026-12-31)
+        store = " ".join(block(code("common/scripted_effects/te_journal_map_effects.txt"), "te_jmap_walk_store").split())
+        self.assertIn("limit = { is_building_type = building_urban_center level > 0 } change_local_variable = "
+                      "{ name = te_jmap_w_urb add = te_demog_building_self_levels }", store)
+        self.assertIn("set_variable = { name = te_dg_lv_urb value = local_var:te_jmap_w_urb }", store)
+        values = code(VALUES)
+        self.assertIn("subtract = var:te_dg_lv_urb", block(values, "te_jmap_own_self_levels"))
+        self.assertIn("add = te_jmap_own_self_levels", block(values, "te_jmap_own_levels"))
+        for name in ("te_jmap_own_lead", "te_jmap_own_lead_share", "te_jmap_own_self_share"):
+            self.assertNotIn("var:te_dg_lv_self", block(values, name), name)
+        self.assertNotIn("te_dg_lv_urb", code("common/script_values/te_demog_values.txt"),
+                         "Dynastic Wealth keeps Urban Centers in its count")
 
     def test_the_walk_s_maps_wait_for_no_rule(self):
         every = sguis()
