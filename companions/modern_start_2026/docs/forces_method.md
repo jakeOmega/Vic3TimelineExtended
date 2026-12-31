@@ -123,10 +123,14 @@ The check `modern_start_supply_ships` in April and September says whether the po
   them or the nearest one its country owns. North Korea's single level is the least there is, and stands for an unknown number.
 - **Judgments:** doctrine, readiness, hardening and reliability. China and India have no first use, as they declare. The five
   recognized nuclear powers are at routine readiness, the other four recessed.
+- **Plutonium and hydrogen bombs:** each of the nine starts with one level of Plutonium Works, placed where its real works stand or stood,
+  and that is enough to keep its arsenal. The United States (1952), Russia (1955), Britain (1957), China (1967) and France (1968) have
+  the hydrogen bomb; India is a quarter of the way to one, on its disputed test of 1998, and
+  North Korea three quarters. The dates are the first two-stage tests. Each opens with less plutonium in store than a warhead takes.
 - **Former nuclear countries:** South Africa, Kazakhstan, Ukraine and Belarus count toward the nuclear taboo.
 
-The main mod's AI wants a few dozen warheads and would dismantle the rest. Five of its script values are therefore replaced: an AI
-country never cuts below its start arsenal, builds at most half as many again before 2036 (and no more than the main mod's cap), the nine do not disarm before 2046, and other AI countries build nothing before 2036.
+The main mod's AI wants a few dozen warheads and would dismantle the rest. Six of its script values are therefore replaced: an AI
+country never cuts below its start arsenal, builds only what it wants, up to a twentieth of its start arsenal more a year and half as many again before 2036, the nine do not disarm before 2046, and other AI countries run no program before 2036.
 Players are not held back.
 
 **No first strike by the AI before 2036.** In the fifth test game Russia fired a warhead on February 1, 2026. The main mod lets an AI

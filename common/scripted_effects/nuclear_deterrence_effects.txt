@@ -1016,6 +1016,16 @@ nd_authority_bind_check = {
 # warheads slot on a Warheads focus is an activation's park, waiting for the
 # weekly load-back, and stays. Then the authority's gate and reach.
 nd_delivery_remove_legs = {
+	# What it knows of the hydrogen bomb stays, a part-built one too; its
+	# plutonium goes with the warheads.
+	if = {
+		limit = { nd_focus_is_hydrogen = yes }
+		nd_focus_park_live = yes
+	}
+	if = {
+		limit = { has_variable = nd_plutonium }
+		remove_variable = nd_plutonium
+	}
 	if = {
 		limit = { has_variable = nd_prog_focus }
 		remove_variable = nd_prog_focus
@@ -2144,19 +2154,16 @@ nd_ai_review_posture = {
 # step picks range.
 #
 # The order, §4.5's, first that holds:
+#  0. the hydrogen bomb, until it has one: every warhead after it takes 40% of
+#     the plutonium, and ICBMs come twice as fast;
 #  1. range when the score is 1: no country that matters is in bomber reach;
-#  2. warheads below half the desired stockpile (nd_ai_focus_warheads_first),
-#     but range at war or in a crisis with a country out of reach. Skipped
-#     while an arsenal ceiling would hold a Warheads focus
-#     (nd_taboo_programme_should_be_held's ceiling half): warheads are the one
-#     thing it binds, so an AI under arms control goes on to build delivery
-#     (spec §2) and isn't paused for the rest of the game;
 #  3. range when the score is 0.5 or more (nd_ai_range_score_for_range);
 #  4. missile submarines when available and the AI is vulnerable to its main
 #     rival, or the rival's precision weapons find its silos
 #     (nd_main_rival_accuracy_mult above 1, nd_refresh_main_rival);
 #  5. range when the score is above 0;
-#  6. warheads.
+#  6. no project.
+# (Step 2 put warheads first while funding built them; plutonium does now.)
 # When 3 and 4 both hold, a war or crisis with a country out of reach puts
 # range first, else submarines. A score of 0 never builds range: the
 # India-Pakistan rule. Submarines count as available only while their upkeep is
@@ -2247,33 +2254,15 @@ nd_ai_choose_focus = {
 			set_local_variable = { name = nd_rf_want_subs value = 1 }
 		}
 		if = {
+			limit = { nd_proj_hydrogen_available = yes }
+			nd_ai_focus_pick = { F = 4 REASON = hydrogen_first }
+		}
+		else_if = {
 			limit = {
 				local_var:nd_rf_range > 0
 				var:nd_ai_range_score >= 1
 			}
 			nd_ai_focus_pick_range = { REASON = range_first }
-		}
-		else_if = {
-			limit = {
-				has_variable = nuclear_weapon_stockpile
-				var:nuclear_weapon_stockpile < nd_ai_focus_warheads_first
-				NOT = {
-					AND = {
-						nd_taboo_has_ceiling = yes
-						nd_stockpile >= nd_taboo_effective_ceiling_value
-					}
-				}
-			}
-			if = {
-				limit = {
-					local_var:nd_rf_range > 0
-					local_var:nd_rf_urgent > 0
-				}
-				nd_ai_focus_pick_range = { REASON = range_urgent }
-			}
-			else = {
-				nd_ai_focus_pick = { F = 1 REASON = warheads_short }
-			}
 		}
 		else_if = {
 			limit = {
@@ -2308,7 +2297,7 @@ nd_ai_choose_focus = {
 			nd_ai_focus_pick_range = { REASON = range_some }
 		}
 		else = {
-			nd_ai_focus_pick = { F = 1 REASON = warheads }
+			nd_ai_focus_pick = { F = 1 REASON = no_project }
 		}
 	}
 }
@@ -2325,7 +2314,7 @@ nd_ai_focus_pick_range = {
 	}
 }
 
-# F as nd_focus_set's (1 Warheads, 2 ICBMs, 3 Missile Submarines), set only
+# F as nd_focus_set's (1 no project, 2 ICBMs, 3 Missile Submarines, 4 the hydrogen bomb), set only
 # when it changes: an unchanged focus has nothing to park or load. Through
 # nd_focus_set_core, which leaves the hold to the monthly pass this review
 # runs in (one refresh a block; nd_focus_set_core's comment). Logged on
@@ -2347,6 +2336,10 @@ nd_ai_focus_pick = {
 				AND = {
 					local_var:nd_rf_pick = 3
 					NOT = { nd_focus_is_submarines = yes }
+				}
+				AND = {
+					local_var:nd_rf_pick = 4
+					NOT = { nd_focus_is_hydrogen = yes }
 				}
 			}
 		}
