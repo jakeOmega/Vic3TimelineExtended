@@ -119,6 +119,8 @@ GLOBAL = {
 	set_global_variable = indochina_intervention_happened
 	set_global_variable = je_spanish_new_world_dummy_happened_var
 	set_global_variable = budapest_founded_global_var
+	# The Treaty of Turin, 1860: France's decision to buy Savoy
+	set_global_variable = fra_annexed_savoy
 	set_global_variable = suez_canal_complete
 	set_global_variable = panama_canal_complete
 	set_global_variable = ch_we_greek_games
@@ -155,6 +157,8 @@ GLOBAL = {
 	c:PHI ?= { set_variable = manila_cathedral_earthquake }
 	# Lets India ask for the Koh-i-Noor back
 	c:GBR ?= { set_variable = koh_i_noor }
+	# The palace at Cetinje, built in 1838
+	c:MON ?= { set_variable = biljarda_built }
 	c:GRE ?= {
 		set_variable = je_greek_nationalism_complete
 		set_variable = revive_olympics_decision_taken
@@ -233,4 +237,6 @@ GLOBAL = {
 	te_modern_start_forces_setup = yes
 	te_modern_start_economy_setup = yes
 	te_modern_start_systems_setup = yes
+	# Before anybody votes: the game counts a first vote as it starts
+	te_modern_start_us_leanings = yes
 }

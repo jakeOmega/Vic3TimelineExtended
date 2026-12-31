@@ -105,7 +105,7 @@ te_io_strength_raw = {
 		}
 		else_if = {
 			limit = { var:te_io_u_4 ?= 3 }
-			add = -0.5
+			add = -0.25
 		}
 	}
 	if = {
@@ -1187,12 +1187,8 @@ te_io_why_calls = {
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
 		if = {
-			limit = { scope:te_io_o.var:te_io_u_4 = 2 }
+			limit = { scope:te_io_o.var:te_io_u_4 >= 2 }
 			add = 5
-		}
-		else_if = {
-			limit = { scope:te_io_o.var:te_io_u_4 = 3 }
-			add = 10
 		}
 	}
 }
@@ -2025,6 +2021,15 @@ te_io_yes_chance = {
 	add = 50
 	min = 2
 	max = 98
+	# Where every member must agree, whoever leans for it votes for it: at 98% each, one of 31
+	# would have stopped almost every other motion that all of them wanted.
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_mx >= 1000
+			te_io_opinion >= te_io_lean_at
+		}
+		value = 100
+	}
 }
 
 # ---- a member is attacked ---------------------------------------------------

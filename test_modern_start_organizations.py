@@ -1,6 +1,7 @@
 """companions/modern_start_2026: NATO, the CSTO, ASEAN and the African Union follow the main mod's recipe and names."""
 import csv
 import itertools
+import json
 import re
 import unittest
 from pathlib import Path
@@ -49,7 +50,7 @@ class ModernStartOrganizationsTest(unittest.TestCase):
             self.assertRegex(self.main, rf"(?m)^{name} = {{", name)
             self.assertIn(f"{name} = yes", script)
         header = self.main[:self.main.index("te_io_store_make = {")]
-        for name in ("te_io_pk", "te_io_pb", "te_io_nm", "te_io_sp", "te_io_hy", "te_io_d", "te_io_y0", "te_io_l", "te_io_fm"):
+        for name in ("te_io_pk", "te_io_pb", "te_io_nm", "te_io_sp", "te_io_hy", "te_io_y0", "te_io_l", "te_io_fm"):
             self.assertRegex(header, rf"\b{name}\b", name)
             self.assertRegex(script, rf"\b{name}\b", name)
         for text in re.split(r"(?m)^\t# ", block(self.table, "te_modern_start_found_organizations"))[1:]:
@@ -78,6 +79,52 @@ class ModernStartOrganizationsTest(unittest.TestCase):
                          {key: row["readiness"] for key, row in self.rows.items()})
         self.assertEqual(1, self.table.count("name = te_io_rd value = 80"))
         self.assertIn("var:te_io_rd", block(read(REPO / "common/script_values/te_io_values.txt"), "te_io_call_chance"))
+
+    def organization(self, name):
+        return re.split(rf"(?m)^\t# {name}$", self.table)[1].split("te_io_activate")[0]
+
+    def test_three_of_them_decide_by_consensus(self):
+        """Every member agrees is 4 for admission and 3 for big decisions, by the main mod's list of rules."""
+        header = self.main[:self.main.index("te_io_store_make = {")]
+        self.assertRegex(header, r"te_io_u_1  admission:[^\n]*\b2 majority \[2\][^\n]*\b4 every\n")
+        self.assertRegex(header, r"te_io_u_2  big decisions:[^\n]*\b2 two for each against \[2\], 3 every member agrees")
+        for name, rules in {"nato": (4, 3), "csto": (4, 3), "asean": (4, 3), "african_union": (2, 2)}.items():
+            text = self.organization(name)
+            for number, choice in enumerate(rules, 1):
+                self.assertIn(f"name = te_io_u_{number} value = {choice} }}", text, name)
+
+    def test_the_other_rules(self):
+        """Staying out (5): 3 prestige too, 5 a little. Attacking a member (6): 2 the seat, 3 infamy. Shared authority (11)."""
+        header = " ".join(self.main[:self.main.index("te_io_store_make = {")].replace("#", " ").split())
+        self.assertRegex(header, r"te_io_u_5 staying out \(defense\): [^\[]*3 prestige too[^\[]*5 a little of its relations")
+        self.assertRegex(header, r"te_io_u_6 attacking a member: .*?2 the seat, 3 infamy")
+        for name, rules in {"nato": (3, 2, 3), "csto": (5, 2, 2), "asean": (5, 3, 1), "african_union": (5, 3, 1)}.items():
+            text = self.organization(name)
+            for number, choice in zip((5, 6, 11), rules):
+                self.assertIn(f"name = te_io_u_{number} value = {choice} }}", text, name)
+        # A start's te_io_d would raise the price of staying out again (te_io_charter_end)
+        self.assertNotIn("name = te_io_d ", self.table)
+
+    def test_natos_territory_holds_every_members_capital(self):
+        """Its area is marked in the main mod's codes for parts of the world: Europe is 1, and its parts 11 to 16."""
+        text = self.organization("nato")
+        codes = set(re.findall(r"te_io_rg value = (\d+)", text)) | set(re.findall(r"te_io_rg_(\d+) value = 1", text))
+        self.assertEqual({"1", "21", "41"}, codes)
+        codes = codes - {"1"} | {str(part) for part in range(11, 17)}
+        lies = read(REPO / "common/scripted_triggers/te_io_triggers.txt")
+        regions = {name for code in codes for name in re.findall(r"region = sr:(\w+)", block(lies, f"te_io_lies_{code}"))}
+        states = {}
+        for name, entry in json.loads((REPO / "vanilla_parsed/common/strategic_regions.json").read_text(encoding="utf-8")).items():
+            states[name] = set(entry[1].get("states", ["=", []])[1])
+        for path in (REPO / "common/strategic_regions").glob("*.txt"):
+            for name, body in re.findall(r"(?ms)^REPLACE:(\w+) = {(.*?)^}", read(path)):
+                states[name] = set(re.search(r"states = {([^}]*)}", body)[1].split())
+        area = set().union(*(states[name] for name in regions))
+        with (MOD / "data/capitals.csv").open(encoding="utf-8", newline="") as f:
+            capitals = {row["tag"]: f"STATE_{row['state']}" for row in csv.DictReader(f)}
+        members = [self.rows["nato"]["founder"], *self.rows["nato"]["members"].split()]
+        self.assertEqual([], [tag for tag in members if capitals[tag] not in area])
+        self.assertNotIn("STATE_HAWAIIAN_ISLANDS", area)
 
     def test_no_two_members_have_an_embargo_between_them(self):
         with (MOD / "data/ties/embargoes.csv").open(encoding="utf-8", newline="") as f:
