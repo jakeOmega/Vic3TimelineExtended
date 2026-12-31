@@ -1016,8 +1016,9 @@ adds where the pop lives and how it is treated:
   fades as their acceptance rises.
 - **Clergy.** Literate pops back the Devout more in states with more clergy for
   their workers than the country has as a whole, and less in states with fewer.
-- **Church and state.** Under Total Separation, followers of any faith can back
-  the Devout, not only those of the state religion. A colonial administration
+  Clergy employed by manor houses don't count.
+- **Church and state.** Under Total Separation the Devout draws followers of every
+  faith, where other countries limit it to the state religion's. A colonial administration
   keeps the base game's rule.
 
 ### New ideologies

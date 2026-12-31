@@ -55,6 +55,7 @@ DESIGN_VALUES = {
     g.MINORITY: 6,
     g.MINORITY_CAP: 3,
     g.CLERGY: 25,
+    "te_ig_attraction_clergy_full": 0.002,
 }
 
 # The design's law modifiers (§ 6.4).
@@ -611,7 +612,7 @@ class ValuesAndLawsTest(unittest.TestCase):
     def test_every_value_the_terms_read_is_defined(self):
         code = "\n".join(line.split("#", 1)[0] for line in _read(COMMITTED).splitlines())
         used = set(re.findall(r"\b(te_ig_attraction_\w+)\b", code)) - set(g.NEW_DESCS)
-        self.assertEqual(used, set(DESIGN_VALUES) - {"te_ig_attraction_edu_half"})  # read by te_ig_attraction_edu_share
+        self.assertEqual(used, set(DESIGN_VALUES) - {"te_ig_attraction_edu_half", "te_ig_attraction_clergy_full"})  # the census's
 
     def test_the_laws_carry_their_modifiers(self):
         parser = ParadoxFileParser()
@@ -786,8 +787,13 @@ class RefreshTest(unittest.TestCase):
         text = _read(os.path.join(ROOT, "common", "scripted_effects", "te_demog_skills_effects.txt"))
         body = text[text.index("te_demog_sk_country = {"):]
         call = body.index("te_ig_attraction_refresh = yes")
-        for needed in ("P = clergymen", "A = letters", "A = science"):
+        for needed in ("A = letters", "A = science"):
             self.assertLess(body.index(needed), call)
+
+    def test_manor_house_clergy_do_not_count(self):
+        text = _read(os.path.join(ROOT, "common", "scripted_effects", "te_demog_skills_effects.txt"))
+        self.assertRegex(text, r"is_pop_type = clergymen\s+is_employed = yes\s+NOT = \{ pop_employment_building_group = bg_manor_houses \}")
+        self.assertIn("name = te_dg_towncl value = local_var:te_sk_towncl", text)
 
     def test_a_game_without_a_census_drops_them(self):
         text = _read(os.path.join(ROOT, "common", "on_actions", "te_demog_on_actions.txt"))

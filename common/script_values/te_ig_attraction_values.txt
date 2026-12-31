@@ -64,3 +64,5 @@ te_ig_attraction_minority_weight = 6
 te_ig_attraction_minority_cap = 3
 # The Devout gain this x the pop's literacy x the state's clergy figure (-0.5 to 2). Vanilla's literacy term is -15.
 te_ig_attraction_clergy_weight = 25
+# That figure counts in full where this share of the country's workforce is clergy outside manor houses, in part below it.
+te_ig_attraction_clergy_full = 0.002
