@@ -1157,10 +1157,14 @@ te_io_soil_struck = {
 		}
 	}
 }
-# Home soil: incorporated, and in the organization's part of the world if it has one. Scope: state,
-# with scope:te_io_o.
+# Home soil: incorporated, and in the organization's part of the world if it has one. Where a start names
+# the regions (te_io_hr), every state there counts: Greenland is Denmark's, incorporated or not. Scope:
+# state, with scope:te_io_o.
 te_io_soil = {
-	is_incorporated = yes
+	OR = {
+		is_incorporated = yes
+		scope:te_io_o = { has_variable = te_io_hr }
+	}
 	te_io_state_home = yes
 }
 # The one attacked sat in it when the attack opened: a country that joins during a war doesn't

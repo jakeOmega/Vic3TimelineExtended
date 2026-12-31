@@ -114,6 +114,8 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         triggers = read(REPO / "common/scripted_triggers/te_io_triggers.txt")
         self.assertIn("te_io_soil_struck = yes", block(triggers, "te_io_covers"))
         self.assertIn("has_variable = te_io_hr", block(triggers, "te_io_state_home"))
+        # Greenland, the Faroes and Bermuda are unincorporated and still home soil
+        self.assertIn("has_variable = te_io_hr", block(triggers, "te_io_soil"))
 
     def test_natos_territory_holds_every_members_capital(self):
         """Its area is marked in the main mod's codes for parts of the world: Europe is 1, and its parts 11 to 16."""

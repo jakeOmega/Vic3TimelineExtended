@@ -43,11 +43,12 @@ Jake agreed to these on December 27, 2026, from the
   of the world (`te_io_rg`, read because of `te_io_hr`: 1 Europe, 21 the United States and Canada, 41 the Middle East). Turkey's capital and most of its land lie in
   part 41, and no other member has land there. Hawaii, Puerto Rico, French Guiana and the Falklands are outside.
   NATO's calls are for an attack on home soil there (`called_for`), in the main mod's rule of December 31. If all of a member's land is home soil, the call comes as the play opens. That
-  is so for 27 of the 32. **Britain, France, the United States, the Netherlands and Denmark have other land**, so theirs comes a day later if the attacker
+  is so for 28 of the 32. **Britain, France, the United States and the Netherlands have other land**, so theirs comes a day later if the attacker
   demands the country itself, a day into a war for a home state, or once half of one is occupied. NATO's strength is 225%, not 250%. The odds of an answer don't read strength, so they
   stay as below.
-- **Greenland, the Faroes and Bermuda don't count yet**, though Article 6 covers them: they are unincorporated here, and the main mod's home soil has to be
-  incorporated. Asked of the main mod on December 31.
+- **Greenland, the Faroes and Bermuda count too**, as Article 6 has it, though they are unincorporated here: with `te_io_hr` every state in the
+  regions is home soil. They are the only unincorporated land a member has there on January 1, 2026, so no colony makes a wrong call. One that
+  a member takes there later would count.
 - **The CSTO keeps Any Attack.** Its members have next to no land outside their own part of the world, so home soil would change little and cost 25% strength.
 - **NATO stays for a named list**, not for a region (`te_io_b` 6). A region would leave Turkey out, or with part 41 make NATO as
   open to Iran and Saudi Arabia as to Ukraine.
@@ -113,11 +114,11 @@ All of these are lines in `debug.log`.
 | February 1, April 1, January 1, 2027 | `TE_MODERN_START seats_unpaid` | Few lines, and no more each time | Many `authority` lines for NATO's members, each short by less than 50: lower it to level 2 (25 authority; the odds stay at 95% for most) |
 | January 1, 2027 | `TE_SELF_CHECK modern_start_nato_hold` and the other three | OK | A member left although it should be held, unless it is gone, a subject, or (NATO and the CSTO) attacked a fellow member |
 | A week into any war against a member | `TE_SELF_CHECK modern_start_organization_fights` | OK, one line for each member that fights for another, the United States (`member=USA`) among them | BROKEN: it stood with the victim in the play and isn't in the war. The main mod's `te_io_answer` then needs `join_war` as the war starts |
-| Eight days into a war against Britain, France, the United States, the Netherlands or Denmark, if NATO was called only once it had begun | `TE_SELF_CHECK modern_start_organization_late` | OK | BROKEN: nobody came in. `join_war` in the main mod's `te_io_answer` has never been seen to work for the AI |
+| Eight days into a war against Britain, France, the United States or the Netherlands, if NATO was called only once it had begun | `TE_SELF_CHECK modern_start_organization_late` | OK | BROKEN: nobody came in. `join_war` in the main mod's `te_io_answer` has never been seen to work for the AI |
 | A day after a call | `TE_SELF_CHECK te_io_backers` | OK | The main mod's own check, `docs/testing/organizations-playtest.md` |
 
 No attack on a member may come by itself within a year. All of Estonia's land is home soil, so Russia against Estonia still calls NATO as the play
-opens, whatever is demanded. For the late call, have Russia demand a home state of Denmark. To force one, open a play by Russia against Estonia as
+opens, whatever is demanded. For the late call, have Russia demand a home state of Britain. To force one, open a play by Russia against Estonia as
 `docs/testing/probes/organizations_2026_12_28/org_attack.txt` does against Belgium, then let the game run until it is a war or
 Russia has backed down. All but one or two should answer, the United States among them.
 
