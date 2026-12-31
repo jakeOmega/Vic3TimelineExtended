@@ -216,6 +216,14 @@ te_io_events.4 = {
 	immediate = { te_io_refresh = yes }
 }
 
+# A month of the danger scope:te_io_o's members share. ROOT is one of them.
+te_io_events.13 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_danger_measure = yes }
+}
+
 te_io_events.5 = {
 	type = country_event
 	hidden = yes
