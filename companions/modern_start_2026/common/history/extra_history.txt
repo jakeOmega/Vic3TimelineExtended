@@ -233,4 +233,6 @@ GLOBAL = {
 	te_modern_start_forces_setup = yes
 	te_modern_start_economy_setup = yes
 	te_modern_start_systems_setup = yes
+	# Before anybody votes: the game counts a first vote as it starts
+	te_modern_start_us_leanings = yes
 }
