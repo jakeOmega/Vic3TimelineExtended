@@ -239,8 +239,8 @@ class MoneyTest(EconomyTest):
         event = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig")
         self.assertIn("te_mon_effect_union_adopt = yes", event.split("te_modern_start_nations.13 = {")[1])
         kept = set(re.findall(r"te_modern_start_keep_own_money = \{ TAG = (\w+) \}", script("scripted_effects/te_modern_start_economy.txt")))
-        self.assertEqual({"CZE", "DEN", "HUN", "POL", "ROM", "SWE"}, kept)
-        self.assertFalse(kept & adopters)
+        self.assertEqual({"CZE", "HUN", "POL", "ROM", "SWE"}, kept)
+        self.assertFalse((kept | {"DEN"}) & adopters)
         self.assertGreater(len(adopters), 15)
         self.assertEqual([], [t for t in sorted(adopters | {"GER"}) if self.money.rows()[t]["peg"]])
 
@@ -575,8 +575,23 @@ class ProductionMethods(unittest.TestCase):
 
     def test_members_with_their_own_money_are_held_back_before_the_ai_acts(self):
         setup = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_setup = {")[1].split("\n}")[0]
-        for tag in ("CZE", "DEN", "HUN", "POL", "ROM", "SWE"):
+        for tag in ("CZE", "HUN", "POL", "ROM", "SWE"):
             self.assertIn(f"te_modern_start_keep_own_money = {{ TAG = {tag} }}", setup)
+        self.assertIn("c:DEN ?= { te_mon_union_give_opt_out = yes }", setup)
+
+    def test_support_for_the_euro_waits_for_the_members(self):
+        """It counts them, so it is set after they adopt, for the six outside, and before the check reads it."""
+        text = script("scripted_effects/te_modern_start_economy.txt")
+        block = text.split("te_modern_start_euro_support = {")[1].split("\n}")[0]
+        self.assertIn("var:te_mon_union_adopters >= 15", block)
+        said = dict(re.findall(r"c:(\w+) \?= \{ te_mon_union_set_support = \{ TO = (\d+) \} \}", block))
+        self.assertEqual({"CZE", "DEN", "HUN", "POL", "ROM", "SWE"}, set(said))
+        names = {"CZE": "Czechia", "DEN": "Denmark", "HUN": "Hungary", "POL": "Poland", "ROM": "Romania", "SWE": "Sweden"}
+        method = (MOD / "docs/money_method.md").read_text(encoding="utf-8")
+        for tag, share in said.items():
+            self.assertIn(f"| {names[tag]} | {share}% |", method)
+        month = script("on_actions/zz_te_modern_start_on_actions.txt")
+        self.assertLess(month.index("te_modern_start_euro_support = yes"), month.index("te_modern_start_euro_check = yes"))
 
     def test_methods_need_no_power_on_the_opening_day(self):
         """The copies are the main mod's methods but for the need of electricity or digital access, and cover all in use."""

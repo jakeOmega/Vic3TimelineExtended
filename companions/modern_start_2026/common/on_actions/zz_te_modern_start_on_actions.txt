@@ -138,6 +138,11 @@ te_modern_start_month = {
 			te_modern_start_log_party_unions = yes
 			te_modern_start_town_clergy = yes
 		}
+		te_modern_start_euro_support = yes
+		if = {
+			limit = { game_date < 2029.1.2 }
+			te_modern_start_log_euro = yes
+		}
 		if = {
 			limit = {
 				NOT = { has_global_variable = te_modern_start_checked_year }
@@ -217,6 +222,7 @@ te_modern_start_month = {
 				game_date >= 2026.4.1
 			}
 			set_global_variable = { name = te_modern_start_checked value = 1 }
+			te_modern_start_euro_check = yes
 			if = {
 				limit = { any_country = { te_modern_start_is_cut_off = yes } }
 				debug_log = "TE_SELF_CHECK BROKEN modern_start_transit_holds (landlocked countries can't trade in April: the cut_off lines name them)"

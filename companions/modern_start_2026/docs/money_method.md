@@ -63,15 +63,46 @@ other by chance. **Look at the banking cycle in the next test game**, now that n
   El Salvador, Panama, East Timor and three Pacific states.
 - **Euro**, by a treaty with Germany: Denmark, Bosnia, Morocco, North Macedonia, Cape Verde, the Comoros, São Tomé and the
   two CFA franc zones. Kosovo and Montenegro use the euro without belonging to it. The members of the euro have no `peg`,
-  because the opening script has them adopt it in February. The AI took Czechia, Hungary, Poland and Sweden into it in the first month
-  of the thirteenth and fourteenth test games. An AI in any of the six members of the EU without it is now locked out for ten years.
+  because the opening script has them adopt it in February. The six members
+  of the EU without it are in the next section.
 - **Others**: Nepal and Bhutan to India, Lesotho, Eswatini and Namibia to South Africa, Brunei to Singapore, Kiribati, Nauru
   and Tuvalu to Australia, Abkhazia to Russia, Northern Cyprus to Turkey.
 
 The game asks a currency's anchor for a high rank only when a treaty is signed, so South Africa and Singapore should do.
 `modern_start_currency_areas` in the log says whether they did.
 
+## Outside the euro
+
+Six members of the EU keep their own money: Czechia, Denmark, Hungary, Poland, Romania and Sweden. The main mod weighs what a country's
+people think of the common currency, and this start gives it what the surveys found:
+
+| | For the euro | Survey |
+|---|---|---|
+| Hungary | 72% | Eurobarometer 104, October and November 2025 (`eb104_euro`) |
+| Romania | 59% | the same |
+| Poland | 45% | the same |
+| Sweden | 38% | Eurobarometer 106, October and November 2026 (`eb106_euro`) |
+| Denmark | 34% | the same |
+| Czechia | 30% | the same |
+
+The reports of 2025 that we could open give only the share against for the last three: 57%, 62% and 67%. A year later it was 57%, 59% and 65%, so
+the shares for it of that survey stand in. The question is the same: for or against "one single currency, the euro".
+
+- **When.** Support counts the members already in, so it is set once Germany has counted them, in March or April 2026
+  (`te_modern_start_euro_support`). It then drifts by 2 points a year toward what the main mod works out for the country.
+- **Denmark** opens with the opt-out it negotiated in 1992, an amendment on its monetary law. It also has its tie to the euro.
+- **The other five can't join before 2028.** The EU treaty asks for two years in the exchange-rate mechanism (Article 140), and
+  none of the five was in it, on January 1 or in the European Central Bank's report of June 2026 (`ecb_convergence_2026`). The main mod has no
+  such rule, so an AI in one of the five waits 24 months (`te_modern_start_keep_own_money`). A player doesn't have to.
+- **Why the wait stays.** By the main mod's score, an AI joins at any support above 35, and prices and debts keep nobody out but Romania: in the
+  thirtieth and thirty-first test games the others were within 1 point of Germany's inflation and owed under a tenth of their limit. Hungary, Poland
+  and Sweden would have joined in the spring of 2026. They may do so in January 2028, unless they tie their money to Germany's by a treaty first, as
+  Poland and Sweden did in the thirty-first. Czechia follows from mid-2028. Romania follows once its inflation is within 3 points of Germany's:
+  the gap was 4.8 in September 2026.
+
 ## In a test game
 
-Two months in, `modern_start_money`, `modern_start_central_banks` and `modern_start_currency_areas` report. `TE_MODERN_START money` lines come at the opening and
+Two months in, `modern_start_money`, `modern_start_central_banks` and `modern_start_currency_areas` report, and `modern_start_euro_outsiders` with them.
+`TE_MODERN_START euro` lines give each month until 2029 the six countries' support, the AI's score and whether they may join.
+`TE_MODERN_START money` lines come at the opening and
 each month of 2026, and `build_money.py game <debug logs>` lists them.
