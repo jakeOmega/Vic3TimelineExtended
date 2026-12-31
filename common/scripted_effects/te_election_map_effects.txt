@@ -3,11 +3,11 @@
 #
 # Script can't read a party's votes by state, nor which interest group a pop backs. It can read what every pop's vote
 # counts for (its profession, wealth, literacy and acceptance under the country's laws) and each group's share of the
-# political strength in a state, which has wealth in it as well as votes. So for each state te_el_state:
-#   1. walks the pops for each profession's strength (te_el_s_<profession>) and the part of it that is votes (te_el_v_);
+# political strength in a state, which is wealth alone: votes go to the parties, never into it. So for each state te_el_state:
+#   1. walks the pops for each profession's strength (te_el_s_<profession>) and, apart from it, its votes (te_el_v_);
 #   2. starts from the professions' usual groups (te_el_a_<group>_<profession>) and fits them, turn about, to each group's
 #      strength in the state and each profession's (te_el_fit), which gives each profession's groups there;
-#   3. applies those to the votes alone, so wealth counts only as far as the voting law lets it;
+#   3. applies those to the votes, so wealth counts only as far as the voting law lets it;
 #   4. sums each party's groups, by the party's momentum (te_el_party_votes), and stores the five largest.
 # It takes the voters of a profession to lean as its other members do.
 #
@@ -167,7 +167,9 @@ te_el_forget = {
 	te_el_drop = { V = te_el_f_s5 }
 }
 
-# State scope: each profession's political strength and its votes, thousands of people at a time.
+# State scope: each profession's political strength and its votes, thousands of people at a time. The strength leaves the
+# votes out, as the groups' shares it is fitted to do: with them in, the parties of the well-off polled some 10 points
+# too much (a 2026 save, 2026-12-31).
 te_el_walk = {
 	set_local_variable = { name = te_el_s_aristocrats value = 0 }
 	set_local_variable = { name = te_el_v_aristocrats value = 0 }
@@ -366,7 +368,6 @@ te_el_add = {
 		}
 	}
 	change_local_variable = { name = te_el_v_$K$ add = local_var:te_el_vote }
-	change_local_variable = { name = te_el_s_$K$ add = local_var:te_el_vote }
 	change_local_variable = {
 		name = te_el_s_$K$
 		add = {

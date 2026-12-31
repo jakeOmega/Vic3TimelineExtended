@@ -59,6 +59,13 @@ class CountTest(unittest.TestCase):
         self.assertGreater(checked, 10)
         self.assertEqual([n for n, r in rows.items() if r[4] == "unfree"], ["slaves"])
 
+    def test_a_professions_strength_leaves_its_votes_out(self):
+        """The groups' shares it is fitted to (ig_state_pol_strength_share) are wealth alone."""
+        added = re.findall(r"te_el_s_\$K\$\s*add = (local_var:\w+|\{[^}]*\})", body(text(EFFECTS), "te_el_add"))
+        self.assertEqual(len(added), 1)
+        self.assertIn("te_el_wealth_strength", added[0])
+        self.assertNotIn("te_el_vote", added[0])
+
     def test_every_profession_leans_somewhere(self):
         table = leans()
         professions = {row[0] for row in pop_rows().values()}
