@@ -149,7 +149,7 @@ A crisis has three stages: 1, a private warning; 2, confrontation (a public ulti
 **The taboo in coercion and execution (owner rulings 2026-10-06).** Both opening actions' `evaluation_chance` is multiplied by `nd_taboo_ai_use_factor` (×2 at 0, ×1 at 35, ×0.3 at 100), as the strike actions' is; a dispute in defence of a guaranteed country, our survival or our core is exempt, as retaliation is from the strike actions' factor. `nuclear_crisis.4.g` (carry out the threat) applies the same factor in literal rungs, adds +6 more under Warfighting below a taboo of 25 (the owner: a power that had just built the bomb used it at once), and is ×0.2 against a revolutionary or secessionist target (the run's one deliberate use was Germany's on Revolutionary Senegal, 1986, taboo 22). `nd_log_strike_eligibility` records, once per enemy per war, the first week the AI's wartime strategic strike is open to an armed country: the run had no deliberate wartime first strike in 45 years, so the next run should show whether that path ever opens.
 
 **The AI's threats that aren't in defence (owner, 2026-12-31).** Asked whether a claim on a nuclear power's land should be enough to open a crisis, after Russia's AI threatened Japan over Sakhalin in a 2026 test game, the owner kept it open to the player and ruled that the AI should do it "extremely rarely and only if everything else about the situation favors them/makes it likely to work". `nd_ai_would_warn` keeps its licences and then asks one of two things. `nd_ai_threat_is_defensive`: a guaranteed country, a peacetime strike, our existence (in a play or a war) or our core, which go out as before. Otherwise `nd_ai_coercion_favored`, for every other dispute, a play the target merely started included:
-- the taboo, at our price, below `nd_taboo_ai_loosen_line` (30);
+- the taboo, at our price, below `nd_taboo_ai_loosen_line` (30), or, for a threat over a program and nothing weightier (`nd_ai_threat_is_over_program`), the world's taboo at `nd_taboo_ai_nonproliferation_line` (50) or more. The owner the same day: "why not tie it to nuclear taboo? i.e. only make the threat at high taboo?" A freeze lasts ten years, so a threat in a new nuclear age decided who ever got the bomb. The AI's treaty and war-goal demands to end a program wait for the same 50;
 - the target not believed armed, and with no armed friend (`nd_has_armed_friend_against`: the crisis's own protectors, or an armed ally, defensive-pact or bloc partner, subject, or country on friendly relations);
 - the target's rank no higher than ours, our infamy below Infamous, no restraint government, no war with anyone else;
 - the threat backed (`nd_threat_backed`; outside a war that takes Compellence or Warfighting), and the pressure on the target at `nd_ai_coercion_pressure_line` (55) or more before the crisis opens, about 65 once the backed threat's +10 counts;
@@ -904,8 +904,30 @@ The owner: nuclear use should be somewhat rare, not extraordinarily rare: about 
 - **Now a first use is decided once, on a rare roll.** `nd_ai_first_use_open` keeps every old condition: the line the AI does not cross. `nd_ai_first_use_monthly` (from `nd_monthly_update`) rolls `nd_ai_weigh_first_use` for each enemy that passes it, at `nd_ai_fu_month` in 100,000. A success sets `nd_ai_first_use_on` to the enemy for two months, which `nd_ai_nuclear_use_justified` now also needs. The strike actions may act on it at once; if none has by the next monthly update, the script gives the order itself, so a decision is a strike and the total can be computed. Retaliation needs no decision.
 - **A crisis's deadline** (`nuclear_crisis.4`, and `.7` when the target chose war) rolls once more, at `nd_ai_fu_deadline` (25 times the month's chance, 50% at most). The options' `ai_chance` only reads the result: the taboo rungs and the insurgency's fifth moved into the value.
 - **The chance** (`nuclear_first_use_values.txt`): what is at stake, times the taboo's use factor squared, times the target's guarantor or armed friend, the treaty on either side (`un_nonproliferation_modifier_on`), everyone's arsenals that might answer (`nd_ai_fu_rivals_factor`), the last resort's tenth (§0.22), and who decides.
-- **The total** (`scripts/analysis/nuclear_first_use_odds.py`, which `test_nuclear_first_use.py` holds to the script and to the 1%): about 0.8% a year, 0.25% of it deliberate and 0.6% launches nobody meant (§8's incidents); 0.3% in a calm year, 6% in a year with an Acute crisis between nuclear powers, 15% in a year of war between two; about 3% in the bomb's first decade, at a taboo of 20. The chance per war is read from the script. How many wars, crises and rivals a world has is a guess, and moves the total from 0.2% to 2.5%.
+- **The total** (`scripts/analysis/nuclear_first_use_odds.py`, which `test_nuclear_first_use.py` holds to the script and to the 1%): about 0.8% a year, 0.25% of it deliberate and 0.6% launches nobody meant (§8's incidents); 0.3% in a calm year, 6% in a year with an Acute crisis between nuclear powers, 15% in a year of war between two; about 2.5% in the bomb's first decade, at a taboo of 20. The 6% and 15% are for the missile age, and the 15% for two sides under Central Authorization; §0.24 has the bomber age and delegation in a war. The chance per war is read from the script. How many wars, crises and rivals a world has is a guess, and moves the total from 0.2% to 2.5%.
 - **The rarer threats of 2026-12-31** (`nd_ai_coercion_favored`) take away most uses through a coercive crisis. They don't push the total too low, since most of it comes from wars and from launches nobody meant.
+
+### 0.24 False alarms in the bomber age (2026-12-31)
+
+The estimate in §0.23 first assumed missile-age forces on both sides and nobody delegating in a war. Before missiles few of an AI's warheads would survive a strike, so it delegated and its government gave the order more readily, and no satellite could check a warning: the risk was several times the estimate, highest in the years when a warning leaves the most time to check it. The owner, for every start date: turn false alarms down there, not off.
+
+Against an attacker with neither missile leg (`nd_has_only_bombers`), an AI:
+
+- never delegates: `nd_ai_review_posture` takes neither Delegation nor Launch on Warning while the main rival has only bombers (`nd_ai_main_rival_only_bombers`) and returns from them to Central. Automatic Retaliation stays open, since it answers a strike and not a warning. An AI that has delegated for another rival's missiles still decides on a warning of bombers itself (`nd_start_unconfirmed_warning`);
+- orders a launch on a warning a fifth as often (`nuclear_incident.1.c`'s `ai_chance`).
+
+A player's choices are unchanged. Either side launching at a false alarm, both at High Alert with one level of safeguards, no satellites and two surviving warheads (a guess):
+
+| Bombers only | Year of war | War that threatens either side | Eight-week Acute crisis |
+|---|---|---|---|
+| Before, neither had delegated | 27% | 44% | 9% |
+| Before, one had | 36% | 63% | 10% |
+| Before, both had | 45% | 75% | 12% |
+| Now | 6.5% | 11.5% | 2% |
+
+A bomber age with a war between nuclear powers every 14 years and an Acute crisis every 10 (a guess for a 1946 start) then has about 0.8% a year of false-alarm launches, where it had about 4.5%.
+
+**Not decided:** delegation in the missile age. A year of war there carries 11 to 19% if neither side has delegated, 25 to 47% if one has and 36 to 66% if both have. It is as it was.
 
 ## 1. Intent and owner requirements
 

@@ -75,9 +75,10 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         self.assertIn(f"namespace = {event}\n", read(MOD / "events/te_modern_start_organizations_events.txt"))
 
     def test_years_of_membership_stand_in_for_holds(self):
-        """Loyalty comes from the real years. te_io_hy or te_io_rd beside them would count it twice."""
-        for name in ("te_io_hy", "te_io_rd"):
-            self.assertNotIn(name, self.table)
+        """Loyalty comes from the real years. NATO alone has readiness beside them, for its newest members."""
+        self.assertNotIn("te_io_hy", self.table)
+        self.assertEqual({"nato": "20"}, {name: row["readiness"] for name, row in self.rows.items() if row["readiness"]})
+        self.assertEqual(["20"], re.findall(r"te_io_rd value = (\d+)", self.table))
         self.assertRegex(read(REPO / "common/scripted_effects/te_io_loyalty_effects.txt"), r"(?m)^te_io_seat_since = {")
         parts = re.split(r"(?m)^\t# (\w+)$", self.table)
         for name, text in zip(parts[1::2], parts[2::2]):

@@ -164,6 +164,7 @@ def organization_effects() -> str:
                   f"\t\t\tset_variable = {{ name = te_io_nm value = {row['code']} }}", f"\t\t\tset_variable = {{ name = te_io_sp value = {SEAT_INFLUENCE} }}",
                   f"\t\t\tset_variable = {{ name = te_io_y0 value = {row['founded']} }}",
                   *(f"\t\t\tset_variable = {{ name = te_io_u_{rule} value = {choices[row[column]]} }}" for column, (rule, choices) in RULES.items()),
+                  *([f"\t\t\tset_variable = {{ name = te_io_rd value = {row['readiness']} }}"] if row["readiness"] else []),
                   *territory(row["territory"].split()),
                   f"\t\t\tadd_to_variable_list = {{ name = te_io_l target = c:{row['founder']} }}", "\t\t}",
                   *(f"\t\tc:{tag} ?= {{ te_modern_start_take_seat = {{ CODE = {row['code']} }} }}" for tag in members),

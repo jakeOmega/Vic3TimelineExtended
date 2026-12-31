@@ -58,18 +58,17 @@ Jake agreed to these on December 27, 2026, from the
 - **How surely NATO's allies answer**: 40% by its rules, 0.4 for each point of relations with the victim and against each with the attacker,
   a point for each year that *both* have been members (30 at most), up to 20 for a danger they share, and 25 less for a member below a
   great power on another continent. 95% at best. Until December 31, 2026 the table added 80 for NATO, which made every pair 95% but Greece
-  and Turkey. Worked out for Russia attacking, at the start's relations, with a danger of 50 (10 points; the true figure is unknown until a game shows it):
+  and Turkey. Since the main mod counts the shorter of the two memberships, which left 24 of 31 for Finland, Sweden and North Macedonia, NATO has
+  20 again (`readiness`, the main mod's `te_io_rd`) until the rule counts the answering country's own years. Worked out for Russia attacking, at the
+  start's relations, with a danger of 50 (10 points; test game 33 showed 40 in February and 64 in April):
 
-  | Attacked | Of 31 allies, expected to answer | Lowest odds | The United States |
-  |---|---|---|---|
-  | Estonia | 27 | Turkey 59%, North Macedonia 68% | 95% |
-  | Poland, Norway | 28 | Turkey 64 to 67% | 95% |
-  | Finland, Sweden, North Macedonia | 24 | Turkey 39 to 43%, Hungary and Canada about 60% | 80 to 85% |
-  | Montenegro | 25 | | 83% |
+  | Attacked | Of 31 allies, expected to answer | Without the 20 |
+  |---|---|---|
+  | Estonia, Poland, Norway | 29 | 27 to 28 |
+  | Montenegro | 29 | 25 |
+  | Finland, Sweden, North Macedonia | 28 | 24 |
 
-  Without the danger it is 21 for Finland and Sweden, and 75% for the United States. So no attack goes unanswered, but newer members are
-  defended less surely, because the shorter of the two memberships counts. If only the answering country's own years counted, Finland and Sweden
-  would have 28 like Estonia (proposed to the main mod).
+  The least willing is Turkey, at 59 to 87%. The United States answers at 95%, the most the rules allow.
 - **The danger names one country.** It counts only against an attack by that one. Russia is likely to be it, but China has far more
   soldiers and the United States, NATO's strongest, opens at -30 with it, so it could come first. `TE_MODERN_START shared_danger` says which.
 - **NATO members begin at 30 with each other** where `data/ties/relations.csv` and the EU's figure don't cover them

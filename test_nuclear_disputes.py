@@ -511,12 +511,33 @@ class TestAICoercionIsRare(unittest.TestCase):
                           "nd_enemy_threatens_existence_in_play", "nd_core_threatened_by"])
 
     def test_what_must_favour_it(self):
-        for line in ("has_variable = nd_ai_coercion_window", "nd_taboo_price_value < nd_taboo_ai_loosen_line",
-                     "infamy < infamy_threshold:infamous", "nd_regime_is_restraint = no",
+        for line in ("has_variable = nd_ai_coercion_window", "infamy < infamy_threshold:infamous", "nd_regime_is_restraint = no",
                      "country_rank >= $TARGET$.country_rank", "nd_believed_armed = no",
                      "NOT = { nd_has_armed_friend_against = { AGAINST = scope:nd_issuer } }",
                      "nd_threat_backed = { TARGET = $TARGET$ }", "nd_yield_pressure_value >= nd_ai_coercion_pressure_line"):
             self.assertIn(line, self.favored)
+
+    def test_a_program_needs_a_high_taboo_and_the_rest_a_low_one(self):
+        self.assertIn("OR = { AND = { nd_ai_threat_is_over_program = { TARGET = $TARGET$ } nd_ai_upholds_nonproliferation = yes }"
+                      " AND = { NOT = { nd_ai_threat_is_over_program = { TARGET = $TARGET$ } }"
+                      " nd_taboo_price_value < nd_taboo_ai_loosen_line } }", self.favored)
+        self.assertEqual("nd_taboo_value >= nd_taboo_ai_nonproliferation_line",
+                         squash(block(self.triggers, "nd_ai_upholds_nonproliferation")).strip("{} "))
+        self.assertIn("AND = { nd_ai_upholds_nonproliferation = yes nd_dispute_proliferation_by = { TARGET = $TARGET$ }",
+                      squash(block(self.triggers, "nd_ai_would_warn")))
+
+    def test_a_threat_over_a_program_is_about_nothing_weightier(self):
+        body = squash(block(self.triggers, "nd_ai_threat_is_over_program"))
+        weightier = set(re.findall(r"nd_dispute_\w+", block(self.triggers, "nd_dispute_weightier_than_7")))
+        self.assertEqual(weightier - {"nd_dispute_proliferation_by"}, set(re.findall(r"NOT = \{ (nd_dispute_\w+)", body)))
+        self.assertTrue(re.search(r"^\W*nd_dispute_proliferation_by = ", body), body)
+
+    def test_demands_to_end_a_program_need_the_same_taboo(self):
+        values = strip_comments(read(ROOT / "common/script_values/extra_script_values.txt"))
+        for name in ("nuclear_program_pause_ai_demand_weight", "nuclear_disarmament_ai_demand_weight"):
+            body = squash(block(values, name))
+            held = body.index("limit = { nd_ai_upholds_nonproliferation = no } value = 0 }")
+            self.assertLess(held, body.index("nuclear_program_has_programme"), name)
 
     def test_armed_friends(self):
         body = squash(block(self.triggers, "nd_has_armed_friend_against"))

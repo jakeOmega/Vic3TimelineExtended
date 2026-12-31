@@ -21,6 +21,28 @@ te_aw_city_damage_modifier = {
 	state_tax_collection_mult = -0.25
 }
 
+# On a state whose reactors are shut down for the war (te_aw_rx_shut_down).
+te_aw_reactors_shut_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_nuclear_plant_throughput_add = -1
+}
+
+# On a state where a raid broke a reactor open (te_aw.6), fading.
+te_aw_meltdown_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_mortality_mult = 0.1
+	state_death_cause_chr_mult = 0.1
+	state_standard_of_living_add = -2
+	building_nuclear_plant_throughput_add = -0.5
+}
+
+# On a country with a nuclear program, x the share of its manufacturing lost to raids
+# (te_aw_slow_program).
+te_aw_slowed_program_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	country_nuclear_program_progress_mult = -0.5
+}
+
 # On a country, x the effectiveness of its aircraft (te_aw_rearm).
 te_aw_aircraft_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds

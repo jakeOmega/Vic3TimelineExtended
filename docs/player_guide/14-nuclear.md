@@ -1114,6 +1114,13 @@ either side. Under Central Authorization those figures come from the AI
 governments' launch orders; a player's government launches only on its own
 order.
 
+Those figures are for the missile age. Bombers take hours and can be called
+back, so an AI is a fifth as likely to answer a warning of an enemy that has
+neither ICBMs nor missile submarines, and never leaves that order to anyone
+else. Between two AI powers with only bombers and no satellites, a year of war
+carries about 7%, or 12% when it threatens either side, and an eight-week Acute
+crisis about 2%.
+
 Routine mishaps have their own monthly roll: 0.2% at Recessed, 0.5% at Routine,
 1% at Heightened and 2% at High Alert. After one, no other comes for five years.
 They do not replace a meaningful incident.
@@ -1667,7 +1674,8 @@ militarist regime or Warfighting and in a budget deficit.
 The AI moves to Automatic Retaliation, Launch on Warning (if militarist) or
 Delegation only when fewer than three of its warheads would survive its main
 rival and hardening could not change that, and back to Central once that
-passes.
+passes. It does not choose Launch on Warning or Delegation while its main rival
+has only bombers.
 
 The AI goes to High Alert in a war with an armed enemy, and in an Acute crisis
 when its armed opponent is at Heightened or higher or fewer than three of its
@@ -1746,7 +1754,7 @@ Over anything else (a claim, weapons or guarantees next door, covert operations,
 a bomb or an Orbital Battlestation being built, any other play or war) it
 threatens very rarely. It waits until all of this holds:
 
-- The taboo is below 30.
+- The taboo is below 30; over a bomb being built, it is 50 or more instead.
 - The target has no nuclear weapons, and no protector, ally, bloc partner,
   subject or friendly country that has them.
 - The target is of no higher rank, and likely to give way.
@@ -1757,7 +1765,8 @@ threatens very rarely. It waits until all of this holds:
 Even then, it has a one-in-twenty chance every six months of being willing to
 for the next six.
 
-From a taboo of 30, then, an AI threatens only in defense.
+From a taboo of 30, then, an AI threatens only in defense, and from 50 also over a
+rival's program.
 
 At each posture review the AI also weighs its arsenal. While its arsenal
 burdens it and it holds more than half again the stockpile it wants, it sets a
@@ -1784,7 +1793,8 @@ withdraws a nuclear umbrella, and demands disarmament or a program freeze from
 rivals and hostile countries. It makes either demand, in a treaty or as a war
 goal in a diplomatic play, only of a country with something to stop: a program,
 the rank of a major power or higher, or, for disarmament, an arsenal the world
-knows of. It presses hardest against a known arsenal or a program being funded.
+knows of. Below a taboo of 50 it demands nothing of a country without a known
+arsenal. It presses hardest against a known arsenal or a program being funded.
 
 The AI accepts a Nuclear Disarmament demand more readily when the taboo is
 above 50 or its own arsenal burdens it.

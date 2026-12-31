@@ -283,6 +283,18 @@ class ModernStartNations(unittest.TestCase):
                 entry[1].pop("ai_will_do")
             self.assertEqual(vanilla, copy)
 
+    def test_no_member_of_a_union_by_treaty_plans_to_conquer_another(self):
+        """Austria left the EU in January over its plan for Germany. The rule names no country, and runs before the AI first acts."""
+        rule = (MOD / "common/scripted_effects/te_modern_start_unions.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("te_df_sits_with", rule)
+        self.assertNotRegex(rule, r"(?m)^[^#\n]*\bc:[A-Z]{3}\b")
+        call = "te_modern_start_no_designs_in_unions = yes"
+        opening = (MOD / "common/scripted_effects/te_modern_start_nations.txt").read_text(encoding="utf-8-sig")
+        self.assertIn(call, opening)
+        self.assertIn("id = te_modern_start_nations.15 days = 1", opening)
+        event = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig").split("te_modern_start_nations.15 = {")[1]
+        self.assertIn(call, event)
+
     def test_only_the_ai_line_differs_from_vanillas_aotearoa(self):
         vanilla, ours = self.vanilla_copy("country_formation", "AOT", "common/country_formation/zz_te_modern_start_aotearoa.txt")
         self.assertEqual({"always": ["=", "no"]}, ours[1].pop("ai_will_do")[1])

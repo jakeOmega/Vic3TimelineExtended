@@ -66,3 +66,12 @@ INJECT:law_feudal_contracts = {
 		NOT = { te_ecw_is_communist = yes }
 	}
 }
+
+# Communal Child-Rearing takes a fifth off births. The Soviet AI began it in January 1946 in the games of December 31, 2026,
+# and had it in November 1950 in the one to 1966, but Stalin's family decree of July 1944 paid mothers of many children (from
+# general knowledge). His successors' AI may take it.
+INJECT:law_communal_child_rearing = {
+	ai_will_do = {
+		NOT = { te_late_start_stalin_rules = yes }
+	}
+}

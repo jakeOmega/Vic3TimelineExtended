@@ -1142,14 +1142,14 @@ def grain_shares() -> dict[str, dict[str, float]]:
 
 @cache
 def graduates() -> dict[str, float]:
-    """{state: its people with a degree}, from data/graduates.csv, for the countries that have a table"""
+    """{state: the percentage of its adults with a degree}, from data/graduates.csv, for the countries that have a table"""
     return {r["state"]: float(r["graduates"]) for r in build_map.read_table(DATA / "graduates.csv")}
 
 
 def pupils(people: dict[str, float]) -> dict[str, float]:
     """{state: the people its universities are counted for}: its own, or where graduates are counted, its part of them. A university teaches
     a number of people, so a state where more have a degree has more of them."""
-    known = {s: graduates()[s] for s in people if s in graduates()}
+    known = {s: n * graduates()[s] for s, n in people.items() if s in graduates()}
     each = sum(people[s] for s in known) / sum(known.values()) if known else 0.0
     return {s: known[s] * each if s in known else n for s, n in people.items()}
 

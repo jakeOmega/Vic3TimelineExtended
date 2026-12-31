@@ -29,6 +29,8 @@ What is in it:
   ([docs/leanings_method.md](docs/leanings_method.md)).
 - **Whose towns keep their clergy:** `data/religious_practice.csv`, from how many people worship every week, written by
   `tools/build_town_faith.py` ([docs/town_faith_method.md](docs/town_faith_method.md)).
+- **What the American states' people have learned:** `data/graduates.csv`, from how many have a degree, written by `tools/build_graduates.py`
+  ([docs/graduates_method.md](docs/graduates_method.md)).
 - **Flags:** `data/flags/`, 135 flags that vanilla lacks or has in an older version, drawn by `tools/build_flags.py`.
 - **People:** `data/people/`, by province from censuses and Eurostat, held to the UN's totals for January 1, 2026, with their
   cultures and faiths ([docs/population_method.md](docs/population_method.md)) and the UN's ages and sexes for the main mod's
@@ -57,7 +59,7 @@ What is in it:
   country builds a bomb before then (`common/script_values/zz_te_modern_start_forces_values.txt`).
 - **EU and NATO:** a union by treaty of 27 (the main mod's Diplomatic Framework) led by Germany, with a shared market and no new members before 2028.
   Leverage and the European Treaties modifier still hold it for 20 years, until a test game shows it can do without,
-  whose euro members adopt the shared currency in February, and a
+  whose euro members adopt the shared currency on the first day, and a
   defense treaty between the United States and each NATO ally, Japan, South Korea, Australia and the Philippines.
 - **Wars:** Russia and Ukraine, and Sudan's two governments, are at war as the campaign opens.
 - **UN, climate, space and expectations:** the UN with its members, permanent five and conventions, 1.4 °C of warming, who did what
@@ -98,7 +100,7 @@ September, and the air forces and the rebellions one each in February, when the 
 
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
 `build_map.py`, `build_nations.py`, `build_people.py`, `build_population.py`, `build_ages.py`, `build_money.py`, `build_budgets.py`,
-`build_economy.py` (about four minutes, on eight processes), `build_supply_ships.py`. `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py`, `build_research.py`, `build_parties.py`, `build_leanings.py` and `build_town_faith.py` can run at any time; the last three need no game files.
+`build_economy.py` (about four minutes, on eight processes), `build_supply_ships.py`. `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py`, `build_research.py`, `build_parties.py`, `build_leanings.py`, `build_town_faith.py` and `build_graduates.py` can run at any time; the last four need no game files.
 `VIC3_BASE_GAME` names the game's folder. The tool for war damage is still a copy of the 1946 start's and has no table here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
 
 ## Working on it side by side

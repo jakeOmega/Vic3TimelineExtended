@@ -13,6 +13,13 @@ months of war, and Israel and the Palestinians at +23.
 - **NATO members** neither covers have 30 with each other. In the twentieth test game Canada, Turkey, Iceland and others stood at 0 with
   most of their allies, and were the likeliest to refuse them.
 - **A pair left out** starts at 0, as before.
+- **No designs on a fellow member.** The AI chooses whom it would conquer by its strategy and by culture, whatever the bloc. Austria, German
+  by culture and out for land, had such a plan for Germany in test games 30 and 33. A plan makes a country hostile, which takes 1,000 off its
+  wish to stay, and at -600 it goes: in game 33 Austria left the EU on January 8. In game 30 the EU was a trade league, which a member can't leave so
+  easily. So in any union by treaty (the main mod's Diplomatic Framework, whoever leads it) an AI member's plan to conquer or dominate a
+  fellow member becomes friendship (`te_modern_start_no_designs_in_unions`): each day of January 2026, then each week until 2046. A
+  country that leaves the union, or a player, may plan what it likes. Unplayed. `TE_MODERN_START design dropped` names the two; more than a
+  handful of lines a year would mean that the AI keeps coming back to the plan.
 - **No rivalries are declared.** The main mod lets a nuclear power threaten a rival that claims its land, so a rivalry between India and
   Pakistan could open a nuclear crisis in the first months.
 - **Thailand and Cambodia** have a truce for a year, for the ceasefire of December 27, 2025
@@ -25,11 +32,14 @@ months of war, and Israel and the Palestinians at +23.
 ### Why each one stands
 
 The main mod counts an embargo as sanctions while its target gives cause ([the rules](../../../docs/systems/mod_systems/sanctions.md)).
-The table's `basis` says what each of the 14 rests on, and `te_modern_start_sanctions_causes` sets it as history loads. None of this
-has been played.
+The table's `basis` says what each of the 14 rests on, and `te_modern_start_sanctions_causes` sets it as history loads. In test game 33 all
+fourteen stood from January to September 2026.
 
 - **`land`, six:** Germany, Britain, Canada, Japan, Australia and Norway on Russia. Russia is on record as having taken land from
   Ukraine by war, and Ukraine claims it. They end when Russia gives it back or Ukraine drops its claims.
+  Russia is also on record as having opened a war of aggression on Ukraine
+  ([UN General Assembly resolution ES-11/1](https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_ES-11/1), March 2, 2022), a cause of its
+  own while the war goes on. The main mod counts a war begun before the start only where it is told (`ATTACKED` in the tool). No row rests on it alone.
 - **`act`, four:** the American ones, by the Sanctions Act on the trade law. Congress wrote the sanctions on Cuba into law in 1996
   ([Helms-Burton Act](https://en.wikipedia.org/wiki/Helms%E2%80%93Burton_Act)) and those on Iran, Russia and North Korea in 2017
   ([Public Law 115-44](https://www.congress.gov/115/plaws/publ44/PLAW-115publ44.htm)). In the game an Act covers all of a country's

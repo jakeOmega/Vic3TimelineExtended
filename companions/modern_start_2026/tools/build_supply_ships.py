@@ -58,6 +58,12 @@ def stock(row: dict[str, str]) -> int:
     return max(FEWEST, math.ceil(float(row["use"]) * AT_SEA * int(row["reach"]) / CARRIES / 10) * 10)
 
 
+def places() -> dict[str, str]:
+    """{country with a navy: where its yard goes if it opens with none}: the table's `yard`, else the base of its first fleet"""
+    named = {row["tag"]: row["yard"] for row in build_map.read_table(TABLE) if row["yard"]}
+    return {tag: named.get(tag, base) for tag, base in fleets().items()}
+
+
 def yard(tag: str) -> str:
     techs = build_people.nations()[tag][1]
     return next(method for tech, method in YARDS if tech in techs)
@@ -65,11 +71,12 @@ def yard(tag: str) -> str:
 
 def problems() -> list[str]:
     """What is wrong in the table, a line each."""
-    seen, navies, owners = [row["tag"] for row in build_map.read_table(TABLE)], fleets(), build_map.ownership()
+    seen, navies, owners = [row["tag"] for row in build_map.read_table(TABLE)], places(), build_map.ownership()
     found = [f"{t} is repeated" for t in sorted({t for t in seen if seen.count(t) > 1})]
     found += [f"{t} has a navy and no row" for t in sorted(set(navies) - set(seen))]
     found += [f"{t} has a row and no navy" for t in sorted(set(seen) - set(navies))]
-    for tag in sorted(set(navies) - builders()):
+    named = {row["tag"] for row in build_map.read_table(TABLE) if row["yard"]}
+    for tag in sorted((set(navies) - builders()) | (named & set(navies))):
         state = navies[tag]
         if state not in build_people.coasts() or tag not in {o.rstrip("*") for o in owners.get(state, ())}:
             found.append(f"{tag} can't have a shipyard in {state}")
@@ -78,7 +85,7 @@ def problems() -> list[str]:
 
 def outputs() -> dict[Path, str]:
     lines = [STAMP, "", "# No scope. Once, as the campaign opens (te_modern_start_forces_opening)", "te_modern_start_supply_ships = {"]
-    navies, have = fleets(), builders()
+    navies, have = places(), builders()
     for row in build_map.read_table(TABLE):
         tag = row["tag"]
         if tag not in have:

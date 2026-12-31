@@ -191,12 +191,61 @@ te_modern_start_nations.12 = {
 	}
 }
 
-# February 1: a member of the euro adopts it
+# As the campaign opens: a member of the euro adopts it
 te_modern_start_nations.13 = {
 	type = country_event
 	hidden = yes
 
 	immediate = {
 		te_mon_effect_union_adopt = yes
+		# While it looked like a member that stays out, it could be exempted: four were in test game 33, when they adopted in February
+		if = {
+			limit = { has_variable = te_mon_union_opt_out }
+			te_mon_effect_union_drop_opt_out = yes
+		}
+		if = {
+			limit = { has_variable = te_mon_union_lean }
+			set_variable = { name = te_mon_union_lean value = 0 }
+		}
+	}
+}
+
+# February 4: what surveys found in the countries outside the euro
+te_modern_start_nations.14 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_euro_support = yes
+		te_modern_start_euro_support_check = yes
+	}
+}
+
+# Each day of January, then each week until 2046: no member of a union by treaty plans to conquer another. By the United States, which
+# is there all game
+te_modern_start_nations.15 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_no_designs_in_unions = yes
+		if = {
+			limit = { game_date < 2026.2.1 }
+			trigger_event = { id = te_modern_start_nations.15 days = 1 }
+		}
+		else_if = {
+			limit = { game_date < 2046.1.1 }
+			trigger_event = { id = te_modern_start_nations.15 days = 7 }
+		}
+	}
+}
+
+# January 2: each state's skills by its graduates, once the census of the opening day has run
+te_modern_start_nations.16 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_graduates = yes
 	}
 }
