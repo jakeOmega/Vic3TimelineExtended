@@ -2516,9 +2516,21 @@ types colonial_empire_widget_types
 
 				# What the monthly limit takes off, so the rows add up to the total.
 				colonial_empire_pillar_row = {
+					visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('colonial_empire_disp_held'), '(CFixedPoint)0' )]"
 					tooltip = "je_colonial_empire_drift_cap_tt"
 					blockoverride "row_label" {
 						text = "je_colonial_empire_drift_cap"
+					}
+					blockoverride "row_value" {
+						text = "[Country.MakeScope.ScriptValue('colonial_stability_drift_cap_display')|=+2]"
+					}
+				}
+				# The same figure while the bar may not fall at all (colonial_empire_disp_held).
+				colonial_empire_pillar_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('colonial_empire_disp_held'), '(CFixedPoint)0' )]"
+					tooltip = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('colonial_empire_disp_held'), '(CFixedPoint)1' ), 'je_colonial_empire_drift_held_tt_empty', 'je_colonial_empire_drift_held_tt_start' )]"
+					blockoverride "row_label" {
+						text = "je_colonial_empire_drift_held"
 					}
 					blockoverride "row_value" {
 						text = "[Country.MakeScope.ScriptValue('colonial_stability_drift_cap_display')|=+2]"

@@ -1,0 +1,4 @@
+﻿te_qa_ll_order = {
+	value = 5
+	multiply = 3
+}

@@ -57,6 +57,8 @@ te_px_begin = {
 		set_variable = { name = te_px_months value = 0 }
 		set_variable = { name = te_px_weight value = te_px_weight_now }
 		te_px_refresh_client = yes
+		# the weapons themselves (te_ll_effects.txt)
+		te_sh_call = yes
 		scope:te_px_e = {
 			post_notification = te_px_enemy_armed_notice
 			if = {
@@ -238,6 +240,8 @@ te_px_month = {
 			debug_log = "TE_SELF_CHECK OK px_pact_on_rebels backer=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		change_variable = { name = te_px_months add = 1 }
+		# a pact from before the shipments, or one whose pass found nothing to do
+		set_variable = te_sh_active
 		set_variable = { name = te_px_weight value = te_px_weight_now }
 		set_variable = { name = te_px_pay value = te_px_pay_now }
 		add_treasury = {
