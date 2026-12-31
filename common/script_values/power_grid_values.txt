@@ -180,6 +180,65 @@ te_grid_state_efficiency_value = {
 	max = 1
 }
 
+# --- The lines -------------------------------------------------------------------
+
+# The part of its flow the state's lines still carry: 1, less up to 0.8 under raids on
+# infrastructure (te_aw_rail, the air war's). It cuts what the state sends and what it takes
+# alike (te_grid_surplus_value), so the grid's price is solved for what its lines can move.
+te_grid_bomb_cut = 0.8
+te_grid_lines_value = {
+	value = 1
+	if = {
+		limit = { has_variable = te_aw_rail }
+		subtract = {
+			value = var:te_aw_rail
+			multiply = te_grid_bomb_cut
+		}
+	}
+}
+# The share they have lost, for the tile and the hovers.
+te_grid_lines_lost_disp = {
+	value = 1
+	subtract = te_grid_lines_value
+}
+
+# What cuts them for a while (te_grid_cut_lines_effect), as a chance a month in percent.
+# SCOPE: a rebellion's seat, during its month: none at 40 Ground Held and 20 at 100, and a
+# quarter of it where one soldier in our garrisons stands for every 100 people.
+te_grid_rebels_chance = {
+	value = var:te_reb_held
+	subtract = 40
+	divide = 3
+	min = 0
+	multiply = {
+		value = te_reb_garrisons_all
+		multiply = -75
+		divide = {
+			value = te_reb_people_all
+			min = 1
+		}
+		add = 1
+		min = 0.25
+	}
+}
+# SCOPE: any; scope:iw_op the operation, x1 to x4 by its phase and priority.
+te_grid_sabotage_base = 10
+te_grid_sabotage_chance = {
+	value = scope:iw_op.covert_op_effect_mult
+	multiply = te_grid_sabotage_base
+}
+# SCOPE: a member of the grid being balanced, in a heatwave or extreme winds: half the
+# share of its demand the grid can't meet, 25 at most.
+te_grid_weather_chance = {
+	value = 1
+	subtract = global_var:te_grid_ratio
+	multiply = 50
+	min = 0
+	max = 25
+}
+# An outage by weather is reported from this many people.
+te_grid_weather_tells = 1000000
+
 # --- Undersea cables ------------------------------------------------------------
 
 # The state's Undersea Cable Range in Sea Nodes: its HVDC Undersea
@@ -365,6 +424,7 @@ te_grid_surplus_value = {
 			divide = var:te_grid_efficiency
 		}
 	}
+	multiply = te_grid_lines_value
 }
 
 # The state's target flow in Electricity sent, its flow at the solved price.

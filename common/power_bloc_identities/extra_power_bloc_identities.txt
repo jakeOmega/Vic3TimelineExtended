@@ -58,6 +58,11 @@
 		}
 
 		add = {
+			add = te_df_coh_principle
+			desc = TE_POWER_BLOC_COHESION_DF_PRINCIPLE
+		}
+
+		add = {
 			add = te_df_coh_legitimacy
 			desc = TE_POWER_BLOC_COHESION_DF_LEGITIMACY
 		}
