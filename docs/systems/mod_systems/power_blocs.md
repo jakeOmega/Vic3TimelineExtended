@@ -114,6 +114,12 @@ bloc's invitation to a member loses 20 plus its years. An AI
 leader expels by one threshold for every bloc, which low cohesion alone reached (5 a point under 40), so
 `POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD` is 250 in every game now, as both later starts already had it.
 
+**Members don't plot against one another.** The AI picks whom it would conquer or dominate by strategy and culture, whatever the
+bloc, and the plan makes it hostile, which takes 1,000 off its wish to stay. In the 2026 test games Austria left the EU over designs on
+Germany. Each month the leader's pulse turns such a plan of an AI member into friendship (`te_df_drop_schemes`), and a hostile
+attitude to the leader costs a member's wish to stay no more than 50. Both ask that nothing real stands between the two
+(`te_df_on_fair_terms`: no war, no rivalry, relations better than poor), so true enemies still part. The log prints `plan dropped`.
+
 **Running saves.** The engine keeps the years in a bloc, so a standing Framework has them at once. Its cohesion moves to the new target
 by at most a point a week. No migration is needed.
 
