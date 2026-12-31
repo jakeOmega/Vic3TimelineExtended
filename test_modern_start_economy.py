@@ -240,7 +240,10 @@ class MoneyTest(EconomyTest):
 
     def test_members_of_the_euro_have_no_peg(self):
         """The opening script has them adopt the euro, which a country with a peg can't."""
-        adopters = set(re.findall(r"c:(\w+) \?= \{ trigger_event = \{ id = te_modern_start_nations\.13 ", script("on_actions/zz_te_modern_start_on_actions.txt")))
+        text = script("scripted_effects/te_modern_start_economy.txt")
+        opening = text.split("\nte_modern_start_euro_members = {")[1].split("\n}")[0]
+        self.assertIn("te_modern_start_euro_members = yes", text.split("\nte_modern_start_economy_opening = {")[1].split("\n}")[0])
+        adopters = set(re.findall(r"c:(\w+) \?= \{ trigger_event = \{ id = te_modern_start_nations\.13 ", opening))
         event = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig")
         self.assertIn("te_mon_effect_union_adopt = yes", event.split("te_modern_start_nations.13 = {")[1])
         kept = set(re.findall(r"te_modern_start_keep_own_money = \{ TAG = (\w+) \}", script("scripted_effects/te_modern_start_economy.txt")))
@@ -597,7 +600,7 @@ class ProductionMethods(unittest.TestCase):
         for tag, share in said.items():
             self.assertIn(f"| {names[tag]} | {share}% |", method)
         month = script("on_actions/zz_te_modern_start_on_actions.txt")
-        self.assertLess(month.index("id = te_modern_start_nations.13 }"), month.index("id = te_modern_start_nations.14 days = 3 }"))
+        self.assertIn("id = te_modern_start_nations.14 days = 3 }", month)
         event = script_event("te_modern_start_nations.14")
         self.assertLess(event.index("te_modern_start_euro_support = yes"), event.index("te_modern_start_euro_support_check = yes"))
         check = text.split("te_modern_start_euro_support_check = {")[1].split("\n}")[0]

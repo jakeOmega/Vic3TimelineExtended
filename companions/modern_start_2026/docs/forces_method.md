@@ -164,6 +164,9 @@ that, because Ukraine's goal is Russian land by the main mod's reading and any d
 `00_a_te_modern_start_nuclear_triggers.txt` replaces the main mod's `nd_ai_would_warn`: the nine may still threaten whoever is out
 to end them, attacks someone they guarantee or strikes them in peacetime.
 
+Threats over a rival's bomb program aren't held. The main mod lets a great power make one while the nuclear taboo is at 50 or more
+(#3381), and the 2026 start opens above that, so a rare one is possible from the first day.
+
 ## Known limits
 
 - China's build-up is held to 31 warheads before 2036, about 930 real ones, and comes only as far as the main mod's AI wants it.

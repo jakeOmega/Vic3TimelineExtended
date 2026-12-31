@@ -63,7 +63,7 @@ other by chance. **Look at the banking cycle in the next test game**, now that n
   El Salvador, Panama, East Timor and three Pacific states.
 - **Euro**, by a treaty with Germany: Denmark, Bosnia, Morocco, North Macedonia, Cape Verde, the Comoros, São Tomé and the
   two CFA franc zones. Kosovo and Montenegro use the euro without belonging to it. The members of the euro have no `peg`,
-  because the opening script has them adopt it in February. The six members
+  because the opening script has them adopt it on the first day. The six members
   of the EU without it are in the next section.
 - **Others**: Nepal and Bhutan to India, Lesotho, Eswatini and Namibia to South Africa, Brunei to Singapore, Kiribati, Nauru
   and Tuvalu to Australia, Abkhazia to Russia, Northern Cyprus to Turkey.
@@ -88,13 +88,14 @@ people think of the common currency, and this start gives it what the surveys fo
 The reports of 2025 that we could open give only the share against for the last three: 57%, 62% and 67%. A year later it was 57%, 59% and 65%, so
 the shares for it of that survey stand in. The question is the same: for or against "one single currency, the euro".
 
-- **When.** Support counts the members already in, so it is set on February 4, 2026, three days after they adopt the euro
+- **When.** Support reads each country's money after its first month, so it is set on February 4, 2026
   (`te_modern_start_euro_support`). It then drifts by 2 points a year toward what the main mod works out for the country, and moves with the
   politics of its interest groups. In test game 33 Denmark's election of March 25 took it from 34 to 21, and Hungary's of April 13 from 71 to 66.
 - **Denmark** gets the opt-out it negotiated in 1992 on the same day, an amendment on its monetary law. Not earlier: in January its support
   reads 61, and from 60 the AI gives an opt-out up. It also has its tie to the euro.
-- **The euro's own members start clean.** Until they adopt, on February 1, they look like countries that stay out: in game 33 France,
-  Lithuania, Slovakia and Croatia held opt-outs all year. Adopting now takes the opt-out and the ill feeling away.
+- **The euro's own members start clean.** They adopt as the campaign opens (`te_modern_start_euro_members`), once
+  the main mod has set money up. Until game 33 they did so on February 1 and looked like countries that stay out in January: France,
+  Lithuania, Slovakia and Croatia held opt-outs all year. Adopting also takes the opt-out and the ill feeling away.
 - **The other five can't join before 2028.** The EU treaty asks for two years in the exchange-rate mechanism (Article 140), and
   none of the five was in it, on January 1 or in the European Central Bank's report of June 2026 (`ecb_convergence_2026`). The main mod has no
   such rule, so an AI in one of the five waits 24 months (`te_modern_start_keep_own_money`). A player doesn't have to.

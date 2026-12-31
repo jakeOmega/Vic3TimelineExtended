@@ -25,6 +25,7 @@ te_modern_start_economy_opening = {
 	te_modern_start_careful_investors = yes
 	te_modern_start_building_work = yes
 	te_modern_start_steady_unions = yes
+	te_modern_start_euro_members = yes
 	te_modern_start_free_to_join = { TAG = CZE }
 	te_modern_start_free_to_join = { TAG = DEN }
 	te_modern_start_free_to_join = { TAG = HUN }
@@ -34,6 +35,31 @@ te_modern_start_economy_opening = {
 	te_modern_start_budget_treasuries = yes
 	te_modern_start_economy_log_budgets = yes
 	te_modern_start_economy_log_money = yes
+}
+
+# No scope, as the campaign opens. The euro's members adopt it: the main mod has set every country's money up by now, as the game
+# started. By an event, whose root is the country: the main mod's effect compares its treaties' parties with root
+te_modern_start_euro_members = {
+	c:AUS ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:BEL ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:BUL ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:CRO ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:CYP ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:EST ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:FIN ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:FRA ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:GRE ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:IRE ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:ITA ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:LAT ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:LIT ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:LUX ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:MLT ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:NET ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:POR ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:SLV ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:SLO ?= { trigger_event = { id = te_modern_start_nations.13 } }
+	c:SPA ?= { trigger_event = { id = te_modern_start_nations.13 } }
 }
 
 # No scope. China's official unions stand by its government (te_modern_start_party_unions)
@@ -118,7 +144,7 @@ te_modern_start_keep_own_money = {
 	c:$TAG$ ?= { set_variable = { name = te_mon_union_lock_months value = 25 } }
 }
 
-# No scope, once, by te_modern_start_nations.14, three days after the euro's members adopt it. What surveys found of the euro in autumn
+# No scope, once, by te_modern_start_nations.14 on February 4, once each country's money has had its first month. What surveys found of the euro in autumn
 # 2025 (docs/money_method.md). Support counts the members already in, and te_mon_union_set_support counts them anew
 te_modern_start_euro_support = {
 	if = {

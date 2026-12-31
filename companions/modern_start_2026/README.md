@@ -59,7 +59,7 @@ What is in it:
   country builds a bomb before then (`common/script_values/zz_te_modern_start_forces_values.txt`).
 - **EU and NATO:** a union by treaty of 27 (the main mod's Diplomatic Framework) led by Germany, with a shared market and no new members before 2028.
   Leverage and the European Treaties modifier still hold it for 20 years, until a test game shows it can do without,
-  whose euro members adopt the shared currency in February, and a
+  whose euro members adopt the shared currency on the first day, and a
   defense treaty between the United States and each NATO ally, Japan, South Korea, Australia and the Philippines.
 - **Wars:** Russia and Ukraine, and Sudan's two governments, are at war as the campaign opens.
 - **UN, climate, space and expectations:** the UN with its members, permanent five and conventions, 1.4 °C of warming, who did what

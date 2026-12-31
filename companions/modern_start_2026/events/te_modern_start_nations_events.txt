@@ -191,14 +191,14 @@ te_modern_start_nations.12 = {
 	}
 }
 
-# February 1: a member of the euro adopts it
+# As the campaign opens: a member of the euro adopts it
 te_modern_start_nations.13 = {
 	type = country_event
 	hidden = yes
 
 	immediate = {
 		te_mon_effect_union_adopt = yes
-		# In January it looked like a member that stays out: in test game 33 Germany pressed four such, which refused and were let off
+		# While it looked like a member that stays out, it could be exempted: four were in test game 33, when they adopted in February
 		if = {
 			limit = { has_variable = te_mon_union_opt_out }
 			te_mon_effect_union_drop_opt_out = yes
