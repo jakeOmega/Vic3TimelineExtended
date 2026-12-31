@@ -101,8 +101,8 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
 Nine countries open with their arsenals. One warhead stands for about 30 real ones, since a single strike in this mod does the damage
 of many: Russia has 147, the United States 123, China 21, France 10, Britain 8, India and Pakistan 6 each, Israel 3 and North Korea 2.
 
-Until 2036 the AI keeps them, adds at most half as many again and never strikes first, and no other AI country builds a bomb.
-None of that binds a player.
+Until 2036 the AI keeps them, adds at most half as many again and threatens nobody over a war unless its own existence is at stake,
+and no other AI country builds a bomb. None of that binds a player. An AI may strike first, as in the main mod, but very rarely.
 
 ### Research under way
 
@@ -135,7 +135,7 @@ of June 2026 and the Olympic Games of July 2028, and Saudi Arabia for the World'
 |---|---|
 | Found a union such as Bharat, or free a whole empire at once | 2046 |
 | Found a new power bloc or a unified market | 2036 |
-| Strike first with nuclear weapons, or become a new nuclear power | 2036 |
+| Make nuclear threats over a war, or become a new nuclear power | 2036 |
 
 You may do any of these when the main mod's own conditions are met.
 

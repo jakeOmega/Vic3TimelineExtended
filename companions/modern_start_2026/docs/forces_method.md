@@ -109,7 +109,7 @@ The check `modern_start_supply_ships` in April and September says whether the po
   warheads waiting to be taken apart are left out.
 - **One warhead in the game stands for about 30 real ones** (the owner's choice, December 2026), rounded: Russia 147, United States
   123, China 21, France 10, United Kingdom 8, India 6, Pakistan 6, Israel 3, North Korea 2. The main mod is built around a few dozen: one
-  warhead on a city kills a tenth of its state, a strike is 25 at most, and upkeep stops rising at 50. At the real counts North Korea
+  warhead on a city kills a tenth of its state, a strike is 25 at most, and its upkeep then stopped rising at 50. At the real counts North Korea
   could hit every American state and Britain paid as much for its number of warheads as the United States.
 - **Intercontinental missiles:** United States, Russia, China, North Korea. **Missile submarines:** United States, Russia, China,
   United Kingdom, France, India. SIPRI counts India's Agni-V as intermediate, and Israel's submarine cruise missiles as a possibility.
@@ -127,13 +127,28 @@ The main mod's AI wants a few dozen warheads and would dismantle the rest. Five 
 country never cuts below its start arsenal, builds at most half as many again before 2036 (and no more than the main mod's cap), the nine do not disarm before 2046, and other AI countries build nothing before 2036.
 Players are not held back.
 
-**No first strike by the AI before 2036.** In the fifth test game Russia fired a warhead on February 1, 2026. The main mod lets an AI
-draw a new doctrine in the first month, and at war with a country that can't answer, the two boldest doctrines open an event
-(`nuclear_incident.50`, 8 percent a month) in which the AI may strike. The opening script sets the main mod's own waiting times for
-that event and for first use to ten years, and has the AI keep its doctrine of January 1 for two. The AI may still answer a strike,
-and a launch by mistake in a crisis stays possible. A country a player starts with has none of these limits. Each month until 2035
-the script puts the two waiting times back to a year where one is shorter or missing: the main mod cuts the second to six months
-after any use, and a country that a player leaves to the AI had neither.
+**How rarely the AI strikes first** is the main mod's rule since December 31, 2026, the same for every country: about 1% a year that
+anyone in the world uses one, averaged over decades (`nuclear_first_use_values.txt`, `scripts/analysis/nuclear_first_use_odds.py`).
+The start's two holds, which ruled a first strike out until 2036, are gone. Three things stay: the AI keeps its doctrine of January
+1 for two years, the limits on arsenals above, and the hold on threats below. The event that the holds shut
+(`nuclear_incident.50`) still opens, but its strike now waits for the same rare decision, and its ultimatum asks `nd_ai_would_warn`,
+so the hold on threats covers it.
+
+Worked out with that script for Russia against Ukraine, at a taboo of 68 (test game 30), both in the Non-Proliferation Treaty and
+Western arsenals against it: nothing while Russia isn't losing, else 0.2 to 0.4% a year (twice that under an aggressive ruler), and
+1 to 2% while a crisis with Ukraine is Acute.
+
+What to read in `debug.log` of a test game (not played yet):
+
+| Line | Expected |
+|---|---|
+| `TE_SELF_CHECK modern_start_no_nuclear_use`, April | OK. By chance BROKEN in about one start in 400 |
+| `TE_MODERN_START nuclear odds RUS enemy=UKR chance=N`, each month a nuclear AI may consider a strike | N in 100,000, about 15 to 65. The sum of a year's lines should stay under about 1,000, which is 1%. No line at all means nobody may consider one |
+| `TE_NUCLEAR: ... action=first_use_decided` | None in a year's game |
+| `TE_NUCLEAR: ... action=strategic_hit` or `strategic_miss` | None. With no `first_use_ordered` before it, a launch nobody meant or an answer |
+| `TE_SELF_CHECK nd_first_use_rivals` | OK, in the first war between nuclear countries. The main mod's own |
+
+One game says little about something this rare, so the sum of the odds is the evidence, not the absence of strikes.
 
 **No nuclear threats by the AI over a war before 2036** either. In April of the same game Russia opened a nuclear crisis with Ukraine,
 which yielded on June 1 and lost its war goal, the return of its land. Holding Russia to its opening doctrine doesn't stop
