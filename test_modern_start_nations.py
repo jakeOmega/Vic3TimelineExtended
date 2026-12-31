@@ -247,7 +247,7 @@ class ModernStartNations(unittest.TestCase):
         def block(text, trigger):
             return re.search(rf"^{trigger} = \{{\n.*?^\}}", text, flags=re.M | re.S)[0]
         leader = block(main, "te_is_major_union_power")
-        added = "\t# Added: the AI waits\n\tOR = {\n\t\tis_ai = no\n\t\tte_ai_may_count_bloc_years = yes\n\t}\n"
+        added = "\t# Added: everyone waits\n\tte_modern_start_neighbors_may_unite = yes\n"
         self.assertEqual(leader, block(copy, "te_is_major_union_power").replace(added, ""))
         self.assertIn(added, copy)
         # The others ask who is outside the region, which mustn't change with the wait
@@ -256,6 +256,34 @@ class ModernStartNations(unittest.TestCase):
             spelled = block(main, trigger).replace("\t\tNOT = { te_is_major_union_power = { REGION = $REGION$ } }",
                                                    f"\t\tNAND = {{\n{asked}\t\t}}")
             self.assertEqual(spelled, block(copy, trigger))
+
+    def test_no_union_takes_in_its_neighbors_at_once(self):
+        """The owner's United States could found the Atlantic Union in January 2026 and annex eight allies (2026-12-31)."""
+        triggers = (MOD / "common/scripted_triggers/00_a_te_modern_start_union_triggers.txt").read_text(encoding="utf-8-sig")
+        aligned = re.search(r"^te_union_bloc_aligned = \{\n.*?^\}", triggers, re.M | re.S)[0]
+        self.assertTrue(aligned.split("\n")[1].endswith("te_modern_start_neighbors_may_unite = yes"))
+        for treaty in ("alliance", "defensive_pact", "customs_union", "is_aligned_with_root"):
+            self.assertNotIn(treaty, re.sub(r"#.*", "", triggers))
+        main = (REPO / "common/country_formation/te_formable_countries.txt").read_text(encoding="utf-8-sig")
+        ours = "".join(path.read_text(encoding="utf-8-sig") for path in (MOD / "common/country_formation").glob("*.txt"))
+        added = "\t\t# Added: nobody joins in the first years\n\t\tte_modern_start_neighbors_may_unite = yes\n"
+        for tag, body in re.findall(r"^([A-Z]{3}) = \{\n(.*?)^\}", main, re.M | re.S):
+            if "is_major_formation = yes" not in body or tag == "UNE":  # needs technology of eras 11 and 12
+                continue
+            copy = re.search(rf"^REPLACE:{tag} = \{{\n(.*?)^\}}", ours, re.M | re.S)
+            with self.subTest(tag):
+                if "te_is_major_union_power" in body:
+                    self.assertIn("te_union_bloc_aligned", body.split("possible = {")[1])
+                    self.assertIsNone(copy)
+                else:
+                    self.assertIn(added, copy[1])
+                    self.assertEqual(body, copy[1].replace(added, ""))
+        for tag in ("SCA", "YUG"):
+            vanilla, copy = self.vanilla_copy("country_formation", tag, "common/country_formation/zz_te_modern_start_formations.txt")
+            self.assertEqual(["=", "yes"], copy[1]["can_be_formation_candidate"][1].pop("te_modern_start_neighbors_may_unite"))
+            for entry in (vanilla, copy):
+                entry[1].pop("ai_will_do")
+            self.assertEqual(vanilla, copy)
 
     def test_only_the_ai_line_differs_from_vanillas_aotearoa(self):
         vanilla, ours = self.vanilla_copy("country_formation", "AOT", "common/country_formation/zz_te_modern_start_aotearoa.txt")
