@@ -23,14 +23,15 @@ Virginia. The whole country was 55 to 45 for them, and 59 to 41 by December.
 
 - **The aim** is each party's share of the two-party vote for president in 2024, the last election before the start. The
   Republicans had 50.7% of it.
-- **The leanings** are fitted (`build_leanings.py fit`) so that the average of three saves of test game 25 (February, July and
-  December 1, 2026) meets the aim. A save lists how many of each pop back each group. Fit again when the parties, the
-  professions or the pull of the groups change much; the saves must come from a game without leanings.
-- Worked out on those saves: a state is off its aim by 3 points on average in February and by 2 in
-  December. The country as a whole opens at 48% Republican and stands at 52% in December.
-- **Out of reach:** Iowa, Nebraska, Vermont and the District of Columbia, where many people can't back the unions at all, as
-  farmers can't. Iowa comes out 5 points short of the aim, Nebraska 10, Vermont 10 in February and 16 in December, when it is a
-  tie, and the District 13 to 23. The others keep their real winner, or are close.
+- **The leanings** are fitted (`build_leanings.py fit`) so that the average of three saves of test game 33 (February, July and
+  September 2, 2026) meets the aim. That game had the main mod's pulls of schooling, minorities and faith, and no leanings. A save lists how many
+  of each pop back each group. Fit again when the parties, the professions or the pull of the groups change much.
+- Worked out on those saves, the average state is off its aim by 2.1 points in February, 0.8 in July and 1.8 in September, weighted by votes, and 50, 50 and
+  48 of 51 have their real winner. The country as a whole opens at 47% Democratic and stands at 51% in September.
+- **They are smaller than before.** A state's leaning is 1.6 times on average, up or down, and was 2.1 with the fit to test game 25; 40 states are within twice, 27
+  before.
+- **Out of reach:** Vermont and the District of Columbia, at the limit of 6. Vermont comes out 11 to 13 points short of the aim and is still Democratic, the
+  District 13 to 27 short.
 - Close states can fall to either party, as they should.
 - Territories have no leaning: they don't vote for president.
 
@@ -45,13 +46,35 @@ When the main mod changes what draws people to the groups, leanings fitted befor
    whole country, and the leaning left to fit. It changes nothing.
 3. If the states are close enough, drop the leanings. If not, `build_leanings.py fit SAVE...`, then `build_leanings.py`.
 
-To compare with, test game 25, before the new pulls: on February 1 the average state was 7.5 points off, weighted by votes, and 37 of 51
-had the right winner; on July 1, 10.8 points and 32. With the leanings, test game 30 was 2.3 points off on February 1 (50 of 51) and
-3.4 on July 1 (47).
+How far the game was from 2024 by itself, weighted by votes, and how many of 51 had the right winner:
+
+| Test game | February 1 | July 1 | September 2 |
+|---|---|---|---|
+| 25, before the main mod's new pulls | 7.5 points, 37 | 10.8, 32 | |
+| 33, with them | 7.4 points, 32 | 6.4, 34 | 6.2, 33 |
+
+With the old leanings, test game 30 was 2.3 points off on February 1 (50 of 51) and 3.4 on July 1 (47).
 
 `review --leanings` takes the table's leanings out of a game that had them. It is a rough look only: from game 30 it gives states that
 differ from game 25's by 6 points on average in February and 4 in July, some of it because the two versions differ. In February it takes
 out too much, most likely because people hadn't all moved yet.
+
+## What the leanings still stand in for
+
+What is left of the gap in game 33's July save, state by state, follows causes that could be modeled instead. Shares of the variance, by regression
+over the fifty states, each line with those above it:
+
+| Cause | Explained | In the game | In reality |
+|---|---|---|---|
+| Schooling | 41% | the pull of schooling ranges from 0.29 to 0.37 | 24 to 51% of a state's adults have a bachelor's degree |
+| Farming | 63% | too many farmers and peasants in the north: 27% in Vermont, 23% in Oregon | 1 to 3% |
+| Faith | 68% | the Devout and the clergy hardly differ by state | weekly worship ranges widely |
+
+Besides those, African Americans back the groups of the Democrats at 57%, where about 86% voted so (the District, Maryland, Delaware); Cuban Americans count
+as Caribbean and back them at 66% (Florida); and residents without citizenship count like voters (Texas).
+
+The first is a starting fact: each state's skills in Letters and Science from its people's real degrees. It would serve other countries as well, and the
+leanings could then be fitted again, smaller.
 
 ## The last election's date
 
@@ -61,8 +84,8 @@ vote, now close to 2024's.
 
 ## The check
 
-`TE_SELF_CHECK OK|BROKEN modern_start_leanings` on February 1, 2026: the unions are stronger in Vermont than in Wyoming, which is
-the other way round without leanings.
+`TE_SELF_CHECK OK|BROKEN modern_start_leanings` on February 1, 2026: the unions are at least half again as strong in Vermont as in
+Wyoming. With leanings they had 14.6% there and 6.4% in Wyoming (test game 30), without them 6.7 and 6.2% (test game 33).
 
 ## Source, December 31, 2026
 
