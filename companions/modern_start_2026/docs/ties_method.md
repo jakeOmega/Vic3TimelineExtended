@@ -22,6 +22,28 @@ months of war, and Israel and the Palestinians at +23.
 
 ## Embargoes
 
+### Why each one stands
+
+The main mod counts an embargo as sanctions while its target gives cause ([the rules](../../../docs/systems/mod_systems/sanctions.md)).
+The table's `basis` says what each of the 14 rests on, and `te_modern_start_sanctions_causes` sets it as history loads. None of this
+has been played.
+
+- **`land`, six:** Germany, Britain, Canada, Japan, Australia and Norway on Russia. Russia is on record as having taken land from
+  Ukraine by war, and Ukraine claims it. They end when Russia gives it back or Ukraine drops its claims.
+- **`act`, four:** the American ones, by the Sanctions Act on the trade law. Congress wrote the sanctions on Cuba into law in 1996
+  ([Helms-Burton Act](https://en.wikipedia.org/wiki/Helms%E2%80%93Burton_Act)) and those on Iran, Russia and North Korea in 2017
+  ([Public Law 115-44](https://www.congress.gov/115/plaws/publ44/PLAW-115publ44.htm)). In the game an Act covers all of a country's
+  sanctions. They cost no influence, and no government can lift them before it repeals the Act. The one on Russia has its cause too.
+- **`kept`, four:** Germany and Britain on Iran, Japan and South Korea on North Korea. All are about nuclear programs. The main mod
+  counts a weapons program only while it is funded. Iran isn't known to run one, and North Korea has its bombs but its AI spent
+  nothing on more in the thirtieth test game. So these stay as below, by the start's own Standing Sanctions for five years.
+  `te_modern_start_embargo_triggers.txt` restates one small trigger of the main mod, `te_sx_stands`, to let them stand.
+
+A cause that is missing shows after about two months: the AI lifts the sanctions, and the log has `TE_SANCTIONS cause_gone` with
+the pair.
+
+### The table and what it does
+
 `data/ties/embargoes.csv` lists the 14 embargoes in force on January 1, 2026, each with a source, and the same tool writes them to
 `common/history/diplomacy/te_modern_start_ties_embargoes.txt`.
 
@@ -40,7 +62,8 @@ months of war, and Israel and the Palestinians at +23.
   followed those shares, the targets would sell at prices about 6%, 5%, 2% and 2% worse. The makers lose no advantage. Real sanctions
   did far more: Russia's share of the EU's imports fell from 9.2% to 1.0%
   ([Eurostat's figures](https://sofiaglobe.com/2026/02/24/eurostat-90-drop-in-eu-imports-from-russia-between-q1-2022-and-q4-2025/)).
-- **Influence:** each embargo costs its maker 100. The Standing Sanctions modifier gives it back for five years.
+- **Influence:** each embargo costs its maker 100. The main mod gives back three quarters for sanctions and all of it under the Act. For the
+  four without a cause, the Standing Sanctions modifier gives it back for five years.
 - **How long they last:** an embargo made in play can't be broken for 12 months, but one made by script can, at once. The game's AI
   may end any of its own where relations aren't hostile (-80 or less) or its attitude is conciliatory, and only the American one on
   Iran begins that low. In the eighth test game six of the 14 were gone by March 1, 2026.
@@ -52,17 +75,17 @@ months of war, and Israel and the Palestinians at +23.
   of the action's rules it is the only one that sets them apart from the American one on Iran and from their own on Russia. In the
   ninth game's save of January 8 both had already stopped worsening relations, and the opening's grace on interests ended on
   January 31. How strong the overlap has to be isn't clear from the saves.
-  `common/diplomatic_actions/te_modern_start_embargo.txt` is the game's own action with all three rules lifted for the table's 14
-  while Standing Sanctions lasts, five years. A player may end theirs at any time. In the ninth game, with the AI's rule and the one
+  The main mod's embargo action lifts all three rules for whatever `te_sx_stands` holds: sanctions with a cause, and the four without
+  one while Standing Sanctions lasts, five years. A player may end theirs at any time, unless a Sanctions Act holds it. In the ninth game, with the AI's rule and the one
   on relations lifted, the other 12 stood until it stopped on July 1.
 - **When influence runs short:** in the twelfth game, whose commit had all of this, the United States ended its embargoes on Russia,
   Iran and North Korea at the end of February. The action's rules don't explain it: Iran at -80 is one even the game's own rule
   keeps. The likely cause is an influence deficit, in which the AI gives up pacts by a rule of its own that script can't reach. So
-  each month `te_modern_start_embargoes_keep` puts back any of the 14 that an AI maker lost, with 100 influence for two years to
+  each month `te_modern_start_embargoes_keep` puts back any of the four without a cause that an AI maker lost, with 100 influence for two years to
   pay for it, and writes `TE_MODERN_START embargo put back` to the log. A player's stays ended.
 - **Treaties that end one:** an embargo ends when its maker gets investment rights from the target. In the twenty-third test game Germany
   and Russia signed a treaty of April 7, 2026 with a trade privilege and those rights. Germany's embargo ended, and the monthly repair
-  leaves such a treaty alone. So while Standing Sanctions lasts, neither side of an embargo its holder keeps may agree to either article
+  leaves such a treaty alone. So neither side of sanctions, with a cause or by Standing Sanctions, may agree to either article
   (`common/treaty_articles/zz_te_modern_start_treaty_articles.txt`). A player ends the embargo first. Not played yet.
 - **To watch:** that slide in relations could make a war or a nuclear threat likelier, above all between Russia and the West. The
   self-check `modern_start_embargoes` in March and September 2026 names any that didn't last.

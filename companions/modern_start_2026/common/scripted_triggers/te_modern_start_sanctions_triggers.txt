@@ -1,5 +1,8 @@
-﻿# Country scope: do we hold an embargo on OTHER while Standing Sanctions lasts?
+﻿# Country scope: do we keep sanctions on OTHER, with a cause or by Standing Sanctions?
 te_modern_start_sanctions_on = {
-	has_modifier = te_modern_start_sanctions
+	OR = {
+		has_modifier = te_modern_start_sanctions
+		te_sx_sanctions = { ON = $OTHER$ }
+	}
 	has_diplomatic_pact = { who = $OTHER$ type = embargo is_initiator = yes }
 }

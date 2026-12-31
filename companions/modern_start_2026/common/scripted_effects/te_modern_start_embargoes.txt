@@ -80,23 +80,39 @@ te_modern_start_embargoes_check = {
 	}
 }
 
+# No scope, while history loads, after claims and embargoes: why the embargoes with a cause stand. What the main mod's
+# sanctions need to know (its docs/systems/mod_systems/sanctions.md). They are years old, so nobody is told of them as news
+te_modern_start_sanctions_causes = {
+	c:RUS ?= { te_sx_took_from = { WHOM = c:UKR } }
+	c:USA ?= {
+		active_law:lawgroup_trade_policy ?= {
+			add_amendment = { type = amendment_sanctions_act sponsor = PREV.ig:ig_armed_forces cooldown = 0 }
+		}
+	}
+	c:RUS ?= { set_variable = { name = te_sx_told days = 365 } }
+	c:PER ?= { set_variable = { name = te_sx_told days = 365 } }
+	c:NKO ?= { set_variable = { name = te_sx_told days = 365 } }
+	c:CUB ?= { set_variable = { name = te_sx_told days = 365 } }
+	c:USA ?= { te_sx_lay = { ON = c:RUS } }
+	c:USA ?= { te_sx_lay = { ON = c:PER } }
+	c:USA ?= { te_sx_lay = { ON = c:NKO } }
+	c:USA ?= { te_sx_lay = { ON = c:CUB } }
+	c:GER ?= { te_sx_lay = { ON = c:RUS } }
+	c:GBR ?= { te_sx_lay = { ON = c:RUS } }
+	c:CAN ?= { te_sx_lay = { ON = c:RUS } }
+	c:JAP ?= { te_sx_lay = { ON = c:RUS } }
+	c:AST ?= { te_sx_lay = { ON = c:RUS } }
+	c:NOR ?= { te_sx_lay = { ON = c:RUS } }
+}
+
 # No scope, each month. An AI short of influence ends pacts whatever their will_break says; in the twelfth test game the
-# United States gave up three embargoes in February 2026. Each comes back, with the influence it costs
+# United States gave up three embargoes in February 2026. Each without a cause comes back, with the influence it costs. The
+# main mod's AI may lay the others again (te_sx_ai_year)
 te_modern_start_embargoes_keep = {
-	te_modern_start_embargo_keep = { MAKER = USA TARGET = RUS }
-	te_modern_start_embargo_keep = { MAKER = USA TARGET = PER }
-	te_modern_start_embargo_keep = { MAKER = USA TARGET = NKO }
-	te_modern_start_embargo_keep = { MAKER = USA TARGET = CUB }
-	te_modern_start_embargo_keep = { MAKER = GER TARGET = RUS }
 	te_modern_start_embargo_keep = { MAKER = GER TARGET = PER }
-	te_modern_start_embargo_keep = { MAKER = GBR TARGET = RUS }
 	te_modern_start_embargo_keep = { MAKER = GBR TARGET = PER }
-	te_modern_start_embargo_keep = { MAKER = CAN TARGET = RUS }
-	te_modern_start_embargo_keep = { MAKER = JAP TARGET = RUS }
-	te_modern_start_embargo_keep = { MAKER = JAP TARGET = NKO }
-	te_modern_start_embargo_keep = { MAKER = AST TARGET = RUS }
-	te_modern_start_embargo_keep = { MAKER = NOR TARGET = RUS }
 	te_modern_start_embargo_keep = { MAKER = SKO TARGET = NKO }
+	te_modern_start_embargo_keep = { MAKER = JAP TARGET = NKO }
 }
 
 te_modern_start_embargo_keep = {

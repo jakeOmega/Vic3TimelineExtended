@@ -94,7 +94,9 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
   NATO calls its members for an attack on home soil in Europe, North America or Turkey. An attack on the Falklands calls nobody.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
-- **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. For five years the AI leaves them alone. You may end yours.
+- **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. Ten count as [sanctions](../../../docs/player_guide/09-diplomacy.md#sanctions-with-a-cause):
+  those on Russia, for the land it took from Ukraine, last while Ukraine claims it, and the four American ones stand by the Sanctions
+  Act, so as the United States you must repeal it first. The AI keeps the other four for five years. You may end yours.
 - **The United Nations** opens with its members, five permanent seats and the conventions in force.
 
 ### Nuclear weapons
