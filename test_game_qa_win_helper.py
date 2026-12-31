@@ -529,6 +529,13 @@ class CpuTest(BackendCase):
         self.assertEqual((reply["ok"], reply["cpu_s"], reply["at_ms"]), (True, 41.25, self.backend.now))
         self.assertEqual((self.backend.sent, self.backend.mouse), ([], []))
 
+    def test_each_thread_s_time_is_sent_and_left_out_when_unreadable(self):
+        self.assertEqual(self.call("cpu", pid=fakes.GAME_PID)["threads"], {"71": 9.5, "72": 3.0})
+        self.backend.threads = None
+        reply = self.call("cpu", pid=fakes.GAME_PID)
+        self.assertTrue(reply["ok"])
+        self.assertNotIn("threads", reply)
+
     def test_a_process_not_ours_or_reused_is_refused(self):
         self.assertEqual(self.call("cpu", pid=55)["error"], "not_ours")             # never started or adopted
         self.backend.creation[fakes.GAME_PID] = fakes.REUSED_CREATED                 # the game died; its id reused
@@ -1154,6 +1161,8 @@ class ProcessHelperTest(unittest.TestCase):
         ph = self.make(reply_line(cpu_s=12.5, at_ms=3_000_000))
         self.assertEqual(ph.cpu(7), helper.CpuReading(12.5, 3_000_000))
         self.assertEqual(self.sent(), [{"id": 1, "op": "cpu", "pid": 7}])
+        ph = self.make(reply_line(cpu_s=12.5, at_ms=5, threads={"71": 9.5}))
+        self.assertEqual(ph.cpu(7), helper.CpuReading(12.5, 5, {71: 9.5}))
 
     def test_wheel_and_drag_are_one_json_line_each(self):
         ph = self.make(reply_line(notches_done=3), reply_line(moves=12))

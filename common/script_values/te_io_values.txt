@@ -25,6 +25,9 @@ te_io_worst_most = -80
 # Relations a consultation's members grow toward.
 te_io_calm_to = 50
 
+# Years after its members refuse a rule that asks more of them before the AI proposes one again.
+te_io_ask_years = 5
+
 # ---- the organization -------------------------------------------------------
 # What its rules make it, 1 with the usual ones: each that binds the members tighter adds, each
 # that lets them go takes off. The option hovers give the same figures (test_te_organizations.py).
@@ -297,6 +300,11 @@ te_io_past_age = {
 	multiply = -1
 }
 
+# Years since its members refused a rule that asks more of them (te_io_rz).
+te_io_refused_for = {
+	value = year
+	subtract = var:te_io_rz
+}
 # Years since it was founded.
 te_io_age = {
 	value = year
