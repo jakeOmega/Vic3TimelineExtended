@@ -11355,9 +11355,17 @@
   "en": "We broke our pledge, and the petitioner counts it as a refusal.",
   "zh": "我们违背了承诺，请愿者视之为拒绝。"
  },
+ "je_te_pa_pledge_broken_if": {
+  "en": "The deadline passes with the pledge unkept",
+  "zh": "期限已过而承诺未履行"
+ },
  "je_te_pa_pledge_honored_conclusion_desc": {
   "en": "We moved against the country responsible, as we pledged. No treaty came of it, and the pledge is honored.",
   "zh": "正如承诺的那样，我们对责任国采取了行动。虽未换来条约，但承诺已兑现。"
+ },
+ "je_te_pa_pledge_honored_if": {
+  "en": "We move against a country that takes a concession we protect, though no treaty follows",
+  "zh": "我们对夺取我方所保护特许权的国家采取行动，即使未换来条约"
  },
  "je_te_pa_pledge_invalid_conclusion_desc": {
   "en": "The pledge no longer stands.",
@@ -11367,9 +11375,17 @@
   "en": "We kept our pledge.",
   "zh": "我们履行了承诺。"
  },
+ "je_te_pa_pledge_kept_if": {
+  "en": "We keep the pledge",
+  "zh": "我们履行承诺"
+ },
  "je_te_pa_pledge_moot_conclusion_desc": {
   "en": "The petitioner likes the law in force no less than the one we pledged. The pledge ends, and nothing is owed.",
   "zh": "请愿者对现行法律的好感不亚于我们承诺的法律。承诺就此终止，双方互不亏欠。"
+ },
+ "je_te_pa_pledge_moot_if": {
+  "en": "At the deadline, the petitioner likes the law in force no less than the one we pledged",
+  "zh": "期限届满时，请愿者对现行法律的好感不亚于我们承诺的法律"
  },
  "je_te_political_violence": {
   "en": "Political Violence",

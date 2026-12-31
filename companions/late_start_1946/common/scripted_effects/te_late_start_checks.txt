@@ -2405,6 +2405,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost ALB law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost ALB law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } }
 			debug_log = "TE_LATE_START law lost ALB law_militarized_police"
 		}
@@ -2485,6 +2489,10 @@ te_late_start_log_laws = {
 	}
 	c:BEL ?= {
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost BEL law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
 			debug_log = "TE_LATE_START law lost BEL law_pro_labor_ministry_of_labor"
 		}
@@ -2531,6 +2539,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost BUL law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost BUL law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_ministry_of_propaganda } }
 			debug_log = "TE_LATE_START law lost BUL law_ministry_of_propaganda"
 		}
@@ -2563,6 +2575,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost CHI law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost CHI law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_ministry_of_propaganda } }
 			debug_log = "TE_LATE_START law lost CHI law_ministry_of_propaganda"
 		}
@@ -2582,11 +2598,19 @@ te_late_start_log_laws = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost CLM law_fiat_currency"
 		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost CLM law_littoral_defense"
+		}
 	}
 	c:COS ?= {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost COS law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost COS law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_ministry_of_war } }
@@ -2601,6 +2625,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost CUB law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost CUB law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
@@ -2623,6 +2651,10 @@ te_late_start_log_laws = {
 	}
 	c:DEN ?= {
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost DEN law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
 			debug_log = "TE_LATE_START law lost DEN law_pro_labor_ministry_of_labor"
 		}
@@ -2635,6 +2667,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost DOM law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost DOM law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } }
@@ -2675,6 +2711,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost ECU law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost ECU law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_ministry_of_commerce } }
 			debug_log = "TE_LATE_START law lost ECU law_ministry_of_commerce"
 		}
@@ -2684,11 +2724,19 @@ te_late_start_log_laws = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost EGY law_fiat_currency"
 		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost EGY law_littoral_defense"
+		}
 	}
 	c:ELS ?= {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost ELS law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost ELS law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } }
@@ -2735,6 +2783,10 @@ te_late_start_log_laws = {
 	}
 	c:FIN ?= {
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost FIN law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
 			debug_log = "TE_LATE_START law lost FIN law_pro_labor_ministry_of_labor"
 		}
@@ -2749,6 +2801,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost GRE law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost GRE law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
@@ -2770,6 +2826,10 @@ te_late_start_log_laws = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost GUA law_fiat_currency"
 		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost GUA law_littoral_defense"
+		}
 	}
 	c:HAI ?= {
 		if = {
@@ -2779,6 +2839,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost HAI law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost HAI law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } }
@@ -2827,6 +2891,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost HON law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost HON law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } }
@@ -2913,6 +2981,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost IRE law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost IRE law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
 			debug_log = "TE_LATE_START law lost IRE law_pro_labor_ministry_of_labor"
 		}
@@ -2924,6 +2996,10 @@ te_late_start_log_laws = {
 		}
 	}
 	c:ITA ?= {
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost ITA law_littoral_defense"
+		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
 			debug_log = "TE_LATE_START law lost ITA law_pro_labor_ministry_of_labor"
@@ -2989,6 +3065,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost MEX law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost MEX law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
@@ -3067,6 +3147,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost NIC law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost NIC law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } }
 			debug_log = "TE_LATE_START law lost NIC law_militarized_police"
 		}
@@ -3106,6 +3190,10 @@ te_late_start_log_laws = {
 		}
 	}
 	c:NOR ?= {
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost NOR law_littoral_defense"
+		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
 			debug_log = "TE_LATE_START law lost NOR law_pro_labor_ministry_of_labor"
@@ -3147,6 +3235,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost PER law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost PER law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } }
 			debug_log = "TE_LATE_START law lost PER law_militarized_police"
 		}
@@ -3155,6 +3247,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost PEU law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost PEU law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } }
@@ -3167,6 +3263,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost PHI law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost PHI law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
 			debug_log = "TE_LATE_START law lost PHI law_pro_labor_ministry_of_labor"
 		}
@@ -3177,6 +3277,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost PNM law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost PNM law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_ministry_of_war } }
 			debug_log = "TE_LATE_START law lost PNM law_ministry_of_war"
 		}
@@ -3185,6 +3289,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost POL law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost POL law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_ministry_of_propaganda } }
@@ -3271,6 +3379,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost ROM law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost ROM law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_ministry_of_propaganda } }
 			debug_log = "TE_LATE_START law lost ROM law_ministry_of_propaganda"
 		}
@@ -3289,6 +3401,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost SAF law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost SAF law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
 			debug_log = "TE_LATE_START law lost SAF law_pro_labor_ministry_of_labor"
 		}
@@ -3297,6 +3413,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost SIA law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost SIA law_littoral_defense"
 		}
 	}
 	c:SKO ?= {
@@ -3315,6 +3435,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost SPA law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost SPA law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_ministry_of_propaganda } }
 			debug_log = "TE_LATE_START law lost SPA law_ministry_of_propaganda"
 		}
@@ -3328,6 +3452,10 @@ te_late_start_log_laws = {
 		}
 	}
 	c:SWE ?= {
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost SWE law_littoral_defense"
+		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
 			debug_log = "TE_LATE_START law lost SWE law_pro_labor_ministry_of_labor"
@@ -3377,6 +3505,10 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost TUR law_fiat_currency"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost TUR law_littoral_defense"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_ministry_of_propaganda } }
 			debug_log = "TE_LATE_START law lost TUR law_ministry_of_propaganda"
 		}
@@ -3394,6 +3526,10 @@ te_late_start_log_laws = {
 		}
 	}
 	c:URU ?= {
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost URU law_littoral_defense"
+		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
 			debug_log = "TE_LATE_START law lost URU law_pro_labor_ministry_of_labor"
@@ -3417,6 +3553,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost VNZ law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost VNZ law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } }
@@ -3451,6 +3591,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost YUG law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_littoral_defense } }
+			debug_log = "TE_LATE_START law lost YUG law_littoral_defense"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_ministry_of_culture } }

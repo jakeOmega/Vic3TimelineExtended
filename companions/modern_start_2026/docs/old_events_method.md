@@ -21,6 +21,15 @@ stay.
 
 A country founded or freed during play has no flags from history. `te_modern_start_new_country` gives it them in its first month.
 
+## Lines in the load log
+
+- **"Duplicated event ID"**, one for each replaced event. Expected.
+- **"Event X is orphaned"**, for an event whose only senders are closed here (`crime_events.11`, `can_aus.5`). It means that nothing can send
+  the event any more, which is the aim. Harmless. The main mod's `te_debug_*` events log it too.
+- **"is missing an activation_description trigger"** and **"will make every country in the world involved"** mean that a replaced entry lacks
+  `activation_description = { always = yes }`, or `should_be_involved = { always = no }` where its group belongs to no single country. They
+  did nothing in play, since such an entry never opens. Every replaced entry has them now, so a new line is a new entry without them.
+
 ## What the setup itself set off
 
 As a new game loads, giving a country its laws runs what each law does when it passes in play.
@@ -29,11 +38,13 @@ As a new game loads, giving a country its laws runs what each law does when it p
 |---|---|---|
 | The Dictatorship of the Proletariat, a Social Revolution and a movement against communism | China, Laos, Vietnam, North Korea, Cuba, Eritrea | A mark around the law holds the event back. They keep State and Revolution, the only way to the Five-Year Plans |
 | Stamp Out Monarchism | 142 republics | A mark around the law. A republic that throws out a king in play still gets it |
-| Divided Monarchists (France), the search for a king (Spain) | 2 | The event waits until the first day is over, and Spain's entry ends unseen |
+| Divided Monarchists (France), the search for a king (Spain) | 2 | Each country holds the law of monarchy for a moment as the game loads. The law now does this only after the first day (`common/laws/te_modern_start_monarchy.txt`) |
 | What kind of language reform? | China, Laos, Vietnam | History says which |
 | The caudillos' views and +50% strength for the army | 17 in Latin America | Taken away as the campaign opens, with the Tsarist views of Russia's army |
 
-The marks are written by `tools/build_nations.py`. `modern_start_settled_revolutions` and `modern_start_no_old_kings` check them.
+The marks are written by `tools/build_nations.py`. `modern_start_settled_revolutions` and `modern_start_no_old_kings` check them,
+and `modern_start_no_new_kings` checks France and Spain. A France that brings back its monarchy in play still gets Divided Monarchists, and the
+choice of dynasty where its ruler claims no throne.
 
 ## Closed besides those
 
@@ -48,25 +59,49 @@ Closed for 2026 only, or found at the same time as in 1946:
 - Winds of Change (182 countries)
 - Settlers from a troubled Europe (Argentina, Brazil, Colombia, Mexico)
 - Gran Colombia and the United Provinces of La Plata as living memories. Both countries can still be formed
-- The Sagrada Família, begun from its first stone. It can come back with the landmarks of 2026, which this start doesn't place yet
+- The Sagrada Família, begun from its first stone. It stands from the first day instead ([landmarks_method.md](landmarks_method.md))
 - The Status of the Vernacular (France, Spain), One Peninsula (Cape Verde), the Manila earthquake of 1863
 - Events: The Age of Caudillos (15 countries), The Great Train Robbery, Casey Jones, the Molasses Flood, The Devil's Railroad, the Congo's
   rubber terror, The Most Dangerous Game, The Beardless Hero, The Measure of a Skull, A Hysterical Claim, The Concert Interrupted, the brothel
   scandal of 1889, and the two about Utopian socialists
+
+## Decisions
+
+All 62 of vanilla's and the main mod's 26 were read against the countries of 2026.
+
+| Closed | Who saw it | How |
+|---|---|---|
+| Survey a Skyscraper Site | In test games 21 countries had taken it by February and 60 by December | Replaced. Its two entries and the building can't be reached any other way |
+| Revive the Olympic Games | Greece, greyed out | Replaced |
+| Designate Buda as Capital | Hungary, greyed out | Flag |
+| Build the Biljarda (1838) | Montenegro | Flag |
+| The Treaty of Turin (Savoy, 1860) | France, if Savoy ever changed hands | Flag |
+| Seek Sovereignty (from the Raj) | A subject of India, if there ever is one | Flag |
+
+The expeditions, Manifest Destiny, Budapest, Elevate Buddhism and the canal surveys had their flags already. The main mod's decisions are
+about our time and stay. Vanilla's others need a country, a law or a story that 2026 doesn't have, but for these, left open:
+
+- **Lowlands Land Reclamation** (Netherlands). The last big polder dates from 1968, though the Dutch still build land in the sea.
+- **Hold a Grand Exhibition** (a player only). World's fairs go on: Osaka in 2025, Riyadh in 2030.
+- **Depose Ruling Dynasty** (Spain), a coup by officers.
+- **Demand Return of the Koh-i-Noor** (India), opened here on purpose.
+- **Pandemic Response**, and the bans on liquor and opium, which need a pandemic or a ban first.
+
+**The Suez, Panama and Kiel canals are not placed.** The flags say that they are done, but this start has no canal building, and a strait
+opens only with one. The 1946 start places all three in `te_late_start_landmarks.txt`. It changes routes and trade, so it needs a test game.
 
 ## Left open
 
 - **State and Revolution** in the six council republics, for the Five-Year Plans. The AI doesn't start one before 2036.
 - **The Dictatorship of the Proletariat, Stamp Out Monarchism and The New Monarchy** for a revolution or a coronation during play.
 - **The Apparatus** (the rise of a nomenklatura), told as news in council republics.
-- **The Skyscraper Survey**, "taller than ever conceived", in 61 countries by December.
 - **Oil!, Rubber Rush and Gold Rush!** Fields and plantations at work for decades open with a rush in about 70, 63 and 2 states. It makes
   them produce more for years, so taking it away changes the economy and needs a test game of its own. The 1946 start does it with
   `te_late_start_old_finds`, a variable of 31 days set before each find.
 
 ## To check in a game
 
-- `TE_SELF_CHECK` lines `modern_start_settled_revolutions` and `modern_start_no_old_kings` say OK as the campaign opens.
-- China opens without The Dictatorship of the Proletariat, France without a choice of dynasty.
+- `TE_SELF_CHECK` lines `modern_start_settled_revolutions`, `modern_start_no_old_kings` and `modern_start_no_new_kings` say OK as the campaign opens.
+- China opens without The Dictatorship of the Proletariat, France without Divided Monarchists or a choice of dynasty.
 - A save of February 2026 has no `flag=caudillo.1`, and no open `je_scotland_yard`, `je_urbanization_events_2` or `je_the_red_scare`.
 - Latin American governments hold: their armies lose a third of the strength vanilla gave them.

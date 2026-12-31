@@ -1,0 +1,39 @@
+﻿# Vanilla decisions about things done long before 2026, which no flag hides. Those with a flag are closed in
+# common/history/extra_history.txt and te_modern_start_old_business. The whole list is in docs/old_events_method.md.
+
+# The first skyscraper, "taller than ever conceived", for any country with steel frames and concrete. Only this decision opens
+# the survey, the entry after it and the one building they lead to, so all of them close with it.
+REPLACE:skyscraper_decision = {
+	is_shown = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+
+	when_taken = {
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+# Athens held the first modern Games in 1896. Greece saw it greyed out: the flag only stops it, and the main mod's Olympics read it.
+REPLACE:revive_olympic_games_decision = {
+	is_shown = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+
+	when_taken = {
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

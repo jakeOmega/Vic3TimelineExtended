@@ -42,6 +42,9 @@ Nigeria. Every other country gets a general one.
 Twenty-five countries have today's parties under their own names: those fifteen, and Australia, Canada, Indonesia, Ireland, Mexico,
 New Zealand, Pakistan, Poland, South Africa and Turkey. An interest group keeps its party until 2036 and chooses for itself afterward.
 
+American states lean as they voted in 2024: Vermont is Democratic and Wyoming Republican, though both are rural. The leaning acts on
+whom people support, so jobs, wages and leaders still move a state, and half of it is gone in about ten years.
+
 ## What is different
 
 ### The map
@@ -58,6 +61,9 @@ Their armies start at the front. For the first two years both sides hold their g
 lose heart, so neither war should be over in months. In every war of this start, battles kill far fewer people than in 1836, and a war goal takes
 about two years of holding the land to be enforced instead of 20 weeks.
 
+Every navy opens with enough supply ships for its fleets to put to sea at once, the United States with 4,100. An army overseas needs far
+more than a fleet, so build some before you send a large one.
+
 With the main mod's Strategic Air War on, 44 countries open with Air Bases and wings, the United States, China and Russia with the
 most. Ukraine has 30 levels of Military Bases with missile batteries, its air defense. While Russia fights Ukraine its wings also
 count for less, in any other war too (Contested Skies).
@@ -65,12 +71,22 @@ count for less, in any other war too (Contested Skies).
 With the main mod's Rebellions on, nine are under way from January 11: two in Myanmar and one each in Pakistan, Somalia, Mali,
 Burkina Faso, Nigeria, Ethiopia and Colombia. Until 2028 they don't go home by themselves, whatever you offer. You can beat one from its second year.
 
+### Landmarks
+
+The world's famous buildings stand from the first day under whoever holds them: the Empire State Building, the Golden Gate Bridge,
+the Hoover Dam, CERN's Large Hadron Collider, the Svalbard Global Seed Vault and about seventy more. Most are one in the world, so
+nobody can build them again. The World Trade Center is today's One World Trade Center. With the main mod's Grand Monuments on, the great
+monuments stand too, the famous digs are done, and museums abroad hold what they hold today, the Parthenon's marbles among it.
+
 ### Blocs, organizations and treaties
 
 - **The European Union** is a power bloc of 27 members led by Germany, its largest economy. Its treaties hold it together for twenty
   years. The euro members adopt the shared currency in February 2026.
 - **NATO, the CSTO, ASEAN and the African Union** are [international organizations](../../../docs/player_guide/09-diplomacy.md#international-organizations),
   so a country can sit in one and in a power bloc too. The AI's founding members stay until 2036. You may leave at any time.
+  In all but the African Union, one vote against stops an admission or a big decision. Ukraine, Georgia and Bosnia and Herzegovina are welcome in NATO
+  if every member agrees. Attacking a fellow member costs your seat in NATO or the CSTO, and 10 infamy in the other two.
+  NATO calls its members for an attack on home soil in Europe, North America or Turkey. An attack on the Falklands calls nobody.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
 - **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. For five years the AI leaves them alone. You may end yours.
@@ -78,26 +94,58 @@ Burkina Faso, Nigeria, Ethiopia and Colombia. Until 2028 they don't go home by t
 
 ### Nuclear weapons
 
-Nine countries open with their arsenals. Until 2036 the AI keeps them, never strikes first, and no other AI country builds a bomb.
+Nine countries open with their arsenals. One warhead stands for about 30 real ones, since a single strike in this mod does the damage
+of many: Russia has 147, the United States 123, China 21, France 10, Britain 8, India and Pakistan 6 each, Israel 3 and North Korea 2.
+
+Until 2036 the AI keeps them, adds at most half as many again and never strikes first, and no other AI country builds a bomb.
 None of that binds a player.
+
+### Research under way
+
+Eleven countries open partway through technologies they lead in. The United States has 40% of AI Agents and of Autonomous Vehicles
+and a start on six more, and China has begun six. The rest have one to three each: Russia, for example, has 40% of Advanced
+Fission, Estonia 40% of Universal Digital Identity and Singapore 30% of Lab-Grown Food. The progress waits until you research the technology.
 
 ### Money, climate and space
 
 - Inflation, interest rates, currency pegs and public debts are those of the day. Many rich countries open deep in debt.
+- An independent central bank opens with the act it answers to in life. Most follow the Inflation Targeting Act, which leaves booms and slumps
+  alone. The United States, Australia and Argentina are among the nine with the Dual Mandate Act. No act can be repealed before 2031.
 - Venezuela, Iran and both sides in Sudan open with prices rising by more than half in a year. The hyperinflation crisis holds off for a
   year, so use the time.
 - The world opens 1.4 °C warmer, and countries are used to a little less than that. Farms feel it most.
 - The space race opens with what each country has done, America's Moon landing of 1969 among it. Going back to the Moon is still ahead.
+
+### Prizes and Games
+
+The Nobel Prize stands in Sweden with its past winners. The next hosts are those chosen in reality: the United States for the World Cup
+of June 2026 and the Olympic Games of July 2028, and Saudi Arabia for the World's Fair of October 2030. After those, countries bid.
 
 ### What the AI may not do
 
 | Limit on the AI | Until |
 |---|---|
 | Found a union such as Bharat, or free a whole empire at once | 2046 |
-| Found a regional union such as the Atlantic Union, a new power bloc, or a unified market | 2036 |
+| Found a new power bloc or a unified market | 2036 |
 | Strike first with nuclear weapons, or become a new nuclear power | 2036 |
 
 You may do any of these when the main mod's own conditions are met.
+
+### Uniting a region
+
+One limit binds you too. Before 2036 nobody can be a candidate to unite a region, so no neighbor joins a union of its own accord. A regional
+union, such as the Atlantic or the Latin Union, then needs the main mod's close ties too: every major power of the region, and every
+independent minor power, must be one of these.
+
+- Your subject.
+- A member of your power bloc, where you have both been for ten years.
+- With you in a trade or consultation organization at least ten years old whose Shared Authority is 50 Each.
+
+A defense treaty isn't enough, so NATO alone won't make an Atlantic Union. Found an economic community early, bring the others in and
+raise its Shared Authority. The Nation Formation screen names the countries that still fall short.
+
+India, Indonesia, China, Scandinavia and the Balkan and Yugoslav federations wait only for the year. If you hold enough of the land
+yourself, you may form one before then, without the neighbors.
 
 ## The events
 

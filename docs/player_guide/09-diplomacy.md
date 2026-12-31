@@ -816,7 +816,7 @@ Until you choose otherwise, an organization works as described below.
 | Admission | Open to the countries it is for, a majority, two votes for each one against, every member, the founder's invitation, or closed |
 | Big decisions | A majority, two votes for each one against, every member, or two for each one against with a veto for great powers |
 | Weight of a vote | One each, by rank, by population, by GDP, or only the member with the most prestige |
-| When members are called | Any attack, one that demands land or independence, or once home soil is occupied |
+| When members are called | Any attack, one that demands land or independence, or one on home soil |
 | Staying out of a call | Free, or a loss of relations, then of prestige, then a vote on expelling the member |
 | Attacking a member | Nothing, the seat, infamy, or both |
 | Embargoing a member | Nothing, a vote on expelling it, or the seat |
@@ -848,7 +848,7 @@ takes away.
 | Embargoing a member | | A vote +25%, the seat +50% |
 | Other memberships | Allowed, for defense −25% | None alike +25% |
 | Staying out of a call | Free −25% | 25 relations +10%, prestige too +25%, a vote too +50% |
-| When members are called | Land or independence −25%, home soil −50% | |
+| When members are called | Land or independence −25%, an attack on home soil −25% | |
 | Tariffs | | Halved +25%, none +50% |
 | Keeping the peace | | 15% infamy +25%, 30% infamy +50% |
 | Dues that pay for strength | | 0.1% of GDP +25%, 0.25% +50% |
@@ -863,8 +863,9 @@ is much less willing to join, and so is one facing a high price for staying out
 or leaving. Admission works both ways: a country is readier to join if the rule
 can keep out countries it dislikes, and less ready if it has no say, because
 the door is open or the founder alone invites. An organization for your part of
-the world that answers only once home soil is occupied doesn't answer for a
-member's distant colonies.
+the world that answers only an attack on home soil doesn't answer for a
+member's distant colonies. If a member has land elsewhere too, the others may be
+called only when the war begins, once it is clear which states it is about.
 
 Subjects that come in with their overlord get the bonus but no vote. The overlord
 pays 5 influence for each, doubled for a major power and four times for a great
@@ -978,9 +979,9 @@ one stands, the ordinary treaty isn't offered, and the reverse.
 Fellow members count elsewhere too. They lean toward each other's proposals at
 the [United Nations](10-united-nations.md). Members of a defense organization
 can sign a Nuclear Guarantee or Joint Military Exercises without an alliance. A
-trade or consultation organization that shares 50 authority counts as alignment
-for the [regional unions](#formable-countries), so an economic community can
-become a union without a shared bloc.
+trade or consultation organization that shares 50 authority and is ten years old
+is close enough for the [regional unions](#formable-countries), so an economic
+community can become a union without a shared bloc.
 
 Where the rules say so, a member that opens a diplomatic play against another
 loses its seat before the others are called, and so does one that goes to war on
@@ -1090,16 +1091,17 @@ region.
 The regional unions also need a world that pushes them together:
 
 - A top-three great power lies outside the region.
-- Every major power and independent minor power of the region is your ally or
-  subject, in your bloc, in a defensive pact or customs union with you, or
-  beside you in an [international organization](#international-organizations)
-  with Shared Authority at 50 Each.
+- Every major power and independent minor power of the region is your subject,
+  has been in a power bloc with you for ten years, or is beside you in a trade
+  or consultation [organization](#international-organizations) at least ten
+  years old with Shared Authority at 50 Each. An alliance or a defensive pact
+  isn't enough. This holds for unification plays too.
 - You have no rivalry or war with any of them.
 
 An AI country also waits until a great power from outside the region has more
-prestige than it does, and until it and all those powers, its own subjects
-aside, have spent ten years together in a power bloc with at least 75% cohesion,
-or in such an organization that is ten years old.
+prestige than it does. All those powers, its own subjects aside, must also be in
+one power bloc with at least 75% cohesion or in one such organization, not some
+in each.
 
 | Country | States needed | Also needs |
 |---|---|---|

@@ -34,7 +34,8 @@ nd_taboo_ai_dismantle_line = {
 	}
 }
 
-# The most warheads the AI builds: none before 2036 where there were none at the start. Players may at any time
+# The most warheads the AI builds. Before 2036, none where there were none at the start, and at most half as many again as at the
+# start for the nine, whose small arsenals the main mod's cap, up to 50, would let grow severalfold. Players may at any time
 nuclear_ai_stockpile_cap = {
 	value = nuclear_ai_desired_stockpile
 	multiply = 2
@@ -44,6 +45,17 @@ nuclear_ai_stockpile_cap = {
 			game_date < 2036.1.1
 		}
 		value = 0
+	}
+	if = {
+		limit = {
+			has_variable = te_modern_start_arsenal
+			game_date < 2036.1.1
+		}
+		max = {
+			value = var:te_modern_start_arsenal
+			multiply = 1.5
+			floor = yes
+		}
 	}
 }
 

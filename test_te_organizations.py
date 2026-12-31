@@ -295,7 +295,7 @@ class ButtonsTest(unittest.TestCase):
 RULES = {1: 6, 2: 4, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 4, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 3}
 # What each choice adds to an organization's strength, in percent; those of 4 and 5 for defense, of 12
 # for trade and of 13 for consultation alone, and of 15 while the dues pay for strength.
-STRENGTH = {(4, 2): -25, (4, 3): -50, (5, 1): -25, (5, 2): 10, (5, 3): 25, (5, 4): 50, (6, 2): 25, (6, 3): 25, (6, 4): 50,
+STRENGTH = {(4, 2): -25, (4, 3): -25, (5, 1): -25, (5, 2): 10, (5, 3): 25, (5, 4): 50, (6, 2): 25, (6, 3): 25, (6, 4): 50,
             (7, 1): -25, (7, 3): 25, (10, 3): 25, (11, 2): 50, (11, 3): 100, (12, 2): 25, (12, 3): 50, (13, 2): 25, (13, 3): 50, (14, 2): 25, (14, 3): 50,
             (15, 2): 25, (15, 3): 50}
 
@@ -598,6 +598,58 @@ class RulesTest(unittest.TestCase):
         self.assertLessEqual(mine, un)
 
 
+class HomeSoilTest(unittest.TestCase):
+    """Rule 4's third choice (the owner, 2026-12-31): an attack on home soil calls at once, one on a colony never."""
+
+    def test_what_is_asked_of_the_country_itself(self):
+        """te_io_att_ends names only goals on a whole country; a demand for a state may be for a colony."""
+        kinds = json.loads(Path("vanilla_parsed/lookup/war_goal_types.json").read_text(encoding="utf-8"))
+        ends = re.findall(r"TYPE = (\w+)", block(TRIGGERS, "te_io_att_ends"))
+        self.assertIn("annex_country", ends)
+        for name in ends:
+            if not name.startswith("te_"):
+                self.assertEqual(kinds[name]["body"][1]["target_type"][1], "country", name)
+
+    def test_the_capital_alone_proves_nothing(self):
+        """The engine marks the capital as a war's target for any demand on the country."""
+        struck = " ".join(block(TRIGGERS, "te_io_soil_struck").split())
+        self.assertIn("any_scope_state = { is_capital = no te_io_soil = yes is_target_of_wargoal = scope:te_io_att }", struck)
+        self.assertIn("NOT = { any_scope_state = { is_capital = no is_target_of_wargoal = scope:te_io_att } }", struck)
+
+    def test_a_war_asks_again_once_its_demands_can_be_read(self):
+        opened = " ".join(block(code("common/on_actions/te_io_on_actions.txt"), "te_io_war_opened").split())
+        self.assertIn("limit = { has_variable = te_io_pa } trigger_event = { id = te_io_events.6 days = 1 }", opened)
+        self.assertIn("te_io_soil_struck = yes", block(TRIGGERS, "te_io_covers"))
+
+    def test_joining_during_a_war_calls_nobody(self):
+        self.assertIn("te_io_sat_then = yes", block(EFFECTS, "te_io_call"))
+        note = block(EFFECTS, "te_io_attack_note")
+        self.assertLess(note.index("clear_variable_list = te_io_pn"), note.index("add_to_variable_list = { name = te_io_pn"))
+        opened = block(code("common/on_actions/te_io_on_actions.txt"), "te_io_play_opened")
+        self.assertLess(opened.index("te_io_attack_note = yes"), opened.index("te_io_call = yes"))
+        self.assertIn("clear_variable_list = te_io_pn", block(EFFECTS, "te_io_attack_over"))
+
+    def test_all_agree_when_all_lean_for_it(self):
+        chance = " ".join(block(VALUES, "te_io_yes_chance").split())
+        self.assertTrue(chance.endswith("limit = { scope:te_io_o.var:te_io_mx >= 1000 te_io_opinion >= te_io_lean_at } value = 100 }"), chance)
+        self.assertIn("value = 1000", block(VALUES, "te_io_mul_for"))
+
+    def test_it_keeps_to_every_region_the_organization_has(self):
+        self.assertIn("te_io_home_state = yes", block(TRIGGERS, "te_io_state_home"))
+        self.assertIn("has_variable = te_io_hr", block(TRIGGERS, "te_io_state_home"))
+        self.assertEqual({int(n) for n in re.findall(r"R = (\d+)", block(TRIGGERS, "te_io_home_state"))}, set(PLACES))
+        # Only a start's named regions count land that isn't incorporated.
+        self.assertIn("OR = { is_incorporated = yes scope:te_io_o = { has_variable = te_io_hr } } te_io_state_home = yes",
+                      " ".join(block(TRIGGERS, "te_io_soil").split()))
+        # And the page names each of them.
+        named = re.findall(r"te_io_soil_(\d+)_t'", LOC["te_io_u_4_3_here_tt"])
+        self.assertEqual(sorted(map(int, named)), sorted(PLACES))
+        words = code("common/customizable_localization/te_io_custom_loc.txt")
+        for n in PLACES:
+            self.assertIn(f"te_io_region_on = {{ R = {n} }}", block(words, f"te_io_soil_{n}_t"))
+            self.assertIn(f"$te_io_pick_region_{n}$", LOC[f"te_io_soil_{n}"])
+
+
 class AiRuleTest(unittest.TestCase):
     def test_the_rule_an_ai_moves_outlasts_the_draw(self):
         """Its number was saved as a scope in the random_list, so each AI motion on a rule had none (2026 test game, 2026-12-28)."""
@@ -850,6 +902,8 @@ class TiesTest(unittest.TestCase):
                 ("common/scripted_triggers/misc_triggers.txt", "te_treaty_parties_have_military_ties",
                  "te_io_defends_with"),
                 ("common/scripted_triggers/formable_gating_triggers.txt", "is_aligned_with_root", "te_io_unites_with"),
+                ("common/scripted_triggers/formable_gating_triggers.txt", "te_union_long_partner",
+                 "te_io_unites_long_with"),
                 ("common/scripted_triggers/formable_gating_triggers.txt", "te_union_ai_long_partners",
                  "te_io_union_ripe"),
                 ("common/script_values/un_dossier_values.txt", "un_lean_proposer", "te_io_sits_with"),
@@ -858,7 +912,7 @@ class TiesTest(unittest.TestCase):
                 self.assertIn(call, block(code(rel), name))
 
     def test_they_ask_only_a_variable_the_switch_leaves_unset(self):
-        for name in ("te_io_defends_with", "te_io_sits_with", "te_io_unites_with", "te_io_union_ripe"):
+        for name in ("te_io_defends_with", "te_io_sits_with", "te_io_unites_with", "te_io_unites_long_with", "te_io_union_ripe"):
             reads = re.findall(r"var:te_io_o_\w+ (\S+)", block(TRIGGERS, name))
             self.assertTrue(reads and set(reads) == {"?="}, name)
 

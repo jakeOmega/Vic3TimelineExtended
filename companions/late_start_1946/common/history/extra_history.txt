@@ -76,6 +76,10 @@ GLOBAL = {
 		set_variable = { name = is_world_first_nuclear_power value = yes }
 	}
 	set_global_variable = { name = world_first_nuclear_weapon value = yes }
+	# Hiroshima and Nagasaki. Without these the next strike is told as the first in history (nuclear_weapon_events.17), and
+	# the nuclear entry says that none was ever used in war. The years of restraint then count from 0 here
+	set_global_variable = { name = world_first_nuclear_weapon_used value = yes }
+	set_global_variable = { name = nd_taboo_last_use_year value = 1945 }
 	# Vanilla's flu pandemic (plague.1) waits for 1957 (te_late_start_flu_may_come): in the fifth long game of December 27,
 	# 2026 it broke out in 1949 and reached 131 states
 	set_global_variable = spanish_flu
@@ -282,6 +286,40 @@ GLOBAL = {
 	c:IDN ?= {
 		active_law:lawgroup_language_policy ?= {
 			add_amendment = { type = amendment_langreform_simplification sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+		}
+	}
+	# The old democracies hold vanilla's Tradition of Free Elections, as five countries do in its 1836, so their governments
+	# aren't asked which party the state's men should help (caciquismo.2). Occupation broke it in some of them, and the
+	# parties took it up again. Who is left out, and why: docs/nations_method.md.
+	every_country = {
+		limit = {
+			OR = {
+				c:USA ?= this
+				c:GBR ?= this
+				c:CAN ?= this
+				c:AST ?= this
+				c:NZL ?= this
+				c:IRE ?= this
+				c:SWI ?= this
+				c:SWE ?= this
+				c:NOR ?= this
+				c:DEN ?= this
+				c:ICL ?= this
+				c:FIN ?= this
+				c:NET ?= this
+				c:BEL ?= this
+				c:LUX ?= this
+				c:FRA ?= this
+				c:CZH ?= this
+				c:URU ?= this
+			}
+		}
+		set_variable = free_elections_var
+		active_law:lawgroup_distribution_of_power ?= {
+			add_amendment = {
+				type = amendment_tradition_of_free_elections
+				sponsor = PREV.ig:ig_intelligentsia
+			}
 		}
 	}
 	# What the war had destroyed (data/war_damage.csv), and what the two atomic bombs left

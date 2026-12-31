@@ -1,0 +1,43 @@
+﻿# The landmarks of January 1, 2026: common/scripted_effects/te_modern_start_landmarks.txt
+on_game_started_after_lobby = {
+	on_actions = {
+		te_modern_start_landmarks_opening
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_landmarks_month
+	}
+}
+
+te_modern_start_landmarks_opening = {
+	effect = {
+		te_modern_start_place_monuments = yes
+	}
+}
+
+te_modern_start_landmarks_month = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_landmarks_checked }
+				game_date >= 2026.1.15
+			}
+			set_global_variable = te_modern_start_landmarks_checked
+			te_modern_start_selfcheck_landmarks = yes
+			if = {
+				limit = { gm_system_enabled = yes }
+				te_modern_start_selfcheck_monuments = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_sagrada_familia_finished }
+				game_date >= 2026.6.10
+			}
+			set_global_variable = te_modern_start_sagrada_familia_finished
+			te_modern_start_finish_sagrada_familia = yes
+		}
+	}
+}

@@ -70,8 +70,8 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 11. Rules a founder picks (2026-12-28): the organization has them once it is founded, and a new founding page starts from the
     defaults again. With votes by population or GDP the members' votes add up to about 100.
 12. The later calls: under "Land or Independence" a play that demands a state calls the members a day after it opens and one
-    that demands money never does; under "Home Soil Occupied" they are called in the month the attacker holds half of a home
-    state, and join the war.
+    that demands money never does; under "Attack on Home Soil" (2026-12-31) a member with no other land has them called the day the play
+    opens, and one with colonies a day after a war for a home state begins, and never over a colony.
 13. Under "And a Vote", a member that stayed out comes up for expulsion once the motion before it is settled.
 14. An organization with two purposes: a member's influence cost is the sum of both prices and it holds both `te_io_mod_*`
     modifiers, at the strength the page shows for each.

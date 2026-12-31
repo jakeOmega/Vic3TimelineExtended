@@ -6451,8 +6451,8 @@ te_modern_start_log_laws = {
 	}
 	c:ARG ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost ARG law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost ARG law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -6539,12 +6539,12 @@ te_modern_start_log_laws = {
 	}
 	c:ATG ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost ATG law_cultural_exclusion"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 			debug_log = "TE_LATE_START law lost ATG law_monarchy"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost ATG law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -6561,8 +6561,8 @@ te_modern_start_log_laws = {
 	}
 	c:AUS ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost AUS law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost AUS law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -6627,12 +6627,12 @@ te_modern_start_log_laws = {
 	}
 	c:BEL ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
-			debug_log = "TE_LATE_START law lost BEL law_monarchy"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost BEL law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost BEL law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
+			debug_log = "TE_LATE_START law lost BEL law_monarchy"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -6759,12 +6759,12 @@ te_modern_start_log_laws = {
 	}
 	c:BLZ ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost BLZ law_cultural_exclusion"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 			debug_log = "TE_LATE_START law lost BLZ law_monarchy"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost BLZ law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -6781,8 +6781,8 @@ te_modern_start_log_laws = {
 	}
 	c:BOL ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost BOL law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost BOL law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -6891,8 +6891,8 @@ te_modern_start_log_laws = {
 	}
 	c:BRZ ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost BRZ law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost BRZ law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -6913,12 +6913,12 @@ te_modern_start_log_laws = {
 	}
 	c:BST ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost BST law_cultural_exclusion"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 			debug_log = "TE_LATE_START law lost BST law_monarchy"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost BST law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -6957,8 +6957,8 @@ te_modern_start_log_laws = {
 	}
 	c:BUL ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost BUL law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost BUL law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -7177,8 +7177,8 @@ te_modern_start_log_laws = {
 	}
 	c:CLM ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost CLM law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost CLM law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -7309,8 +7309,8 @@ te_modern_start_log_laws = {
 	}
 	c:CRO ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost CRO law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost CRO law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -7353,8 +7353,8 @@ te_modern_start_log_laws = {
 	}
 	c:CYP ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost CYP law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost CYP law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -7375,8 +7375,8 @@ te_modern_start_log_laws = {
 	}
 	c:CZE ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost CZE law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost CZE law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -7397,16 +7397,16 @@ te_modern_start_log_laws = {
 	}
 	c:DEN ?= {
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost DEN law_cultural_exclusion"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
 			debug_log = "TE_LATE_START law lost DEN law_freedom_of_conscience"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 			debug_log = "TE_LATE_START law lost DEN law_monarchy"
-		}
-		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost DEN law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -7441,8 +7441,8 @@ te_modern_start_log_laws = {
 	}
 	c:DMA ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost DMA law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost DMA law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -7485,8 +7485,8 @@ te_modern_start_log_laws = {
 	}
 	c:ECU ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost ECU law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost ECU law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -7533,8 +7533,8 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost ELS law_censorship"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost ELS law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost ELS law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -7595,8 +7595,8 @@ te_modern_start_log_laws = {
 	}
 	c:EST ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost EST law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost EST law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -7639,8 +7639,8 @@ te_modern_start_log_laws = {
 	}
 	c:FIN ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost FIN law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost FIN law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -7661,8 +7661,8 @@ te_modern_start_log_laws = {
 	}
 	c:FJI ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost FJI law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost FJI law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -7683,8 +7683,8 @@ te_modern_start_log_laws = {
 	}
 	c:FRA ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost FRA law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost FRA law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -7903,12 +7903,12 @@ te_modern_start_log_laws = {
 	}
 	c:GRD ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost GRD law_cultural_exclusion"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 			debug_log = "TE_LATE_START law lost GRD law_monarchy"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost GRD law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -7925,12 +7925,12 @@ te_modern_start_log_laws = {
 	}
 	c:GRE ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
-			debug_log = "TE_LATE_START law lost GRE law_freedom_of_conscience"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost GRE law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost GRE law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
+			debug_log = "TE_LATE_START law lost GRE law_freedom_of_conscience"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -7947,8 +7947,8 @@ te_modern_start_log_laws = {
 	}
 	c:GUA ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost GUA law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost GUA law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -7969,8 +7969,8 @@ te_modern_start_log_laws = {
 	}
 	c:GUY ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost GUY law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost GUY law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -8013,8 +8013,8 @@ te_modern_start_log_laws = {
 	}
 	c:HON ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost HON law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost HON law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -8079,12 +8079,12 @@ te_modern_start_log_laws = {
 	}
 	c:ICL ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
-			debug_log = "TE_LATE_START law lost ICL law_freedom_of_conscience"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost ICL law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost ICL law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
+			debug_log = "TE_LATE_START law lost ICL law_freedom_of_conscience"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -8189,8 +8189,8 @@ te_modern_start_log_laws = {
 	}
 	c:ITA ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost ITA law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost ITA law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -8211,12 +8211,12 @@ te_modern_start_log_laws = {
 	}
 	c:JAM ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost JAM law_cultural_exclusion"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 			debug_log = "TE_LATE_START law lost JAM law_monarchy"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost JAM law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -8299,12 +8299,12 @@ te_modern_start_log_laws = {
 	}
 	c:KNA ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost KNA law_cultural_exclusion"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 			debug_log = "TE_LATE_START law lost KNA law_monarchy"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost KNA law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -8431,8 +8431,8 @@ te_modern_start_log_laws = {
 	}
 	c:LAT ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost LAT law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost LAT law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -8497,12 +8497,12 @@ te_modern_start_log_laws = {
 	}
 	c:LCA ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost LCA law_cultural_exclusion"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 			debug_log = "TE_LATE_START law lost LCA law_monarchy"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost LCA law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -8563,8 +8563,8 @@ te_modern_start_log_laws = {
 	}
 	c:LIT ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost LIT law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost LIT law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -8585,12 +8585,12 @@ te_modern_start_log_laws = {
 	}
 	c:LUX ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
-			debug_log = "TE_LATE_START law lost LUX law_monarchy"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost LUX law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost LUX law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
+			debug_log = "TE_LATE_START law lost LUX law_monarchy"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -8673,8 +8673,8 @@ te_modern_start_log_laws = {
 	}
 	c:MEX ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost MEX law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost MEX law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -8783,12 +8783,12 @@ te_modern_start_log_laws = {
 	}
 	c:MLT ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
-			debug_log = "TE_LATE_START law lost MLT law_freedom_of_conscience"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost MLT law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost MLT law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
+			debug_log = "TE_LATE_START law lost MLT law_freedom_of_conscience"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -9047,12 +9047,12 @@ te_modern_start_log_laws = {
 	}
 	c:NET ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
-			debug_log = "TE_LATE_START law lost NET law_monarchy"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost NET law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost NET law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
+			debug_log = "TE_LATE_START law lost NET law_monarchy"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -9069,8 +9069,8 @@ te_modern_start_log_laws = {
 	}
 	c:NIC ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost NIC law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost NIC law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_outlawed_dissent } }
@@ -9135,8 +9135,8 @@ te_modern_start_log_laws = {
 	}
 	c:NMB ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost NMB law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost NMB law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -9157,12 +9157,12 @@ te_modern_start_log_laws = {
 	}
 	c:NOR ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
-			debug_log = "TE_LATE_START law lost NOR law_monarchy"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost NOR law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost NOR law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
+			debug_log = "TE_LATE_START law lost NOR law_monarchy"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -9311,8 +9311,8 @@ te_modern_start_log_laws = {
 	}
 	c:PEU ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost PEU law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost PEU law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -9355,8 +9355,8 @@ te_modern_start_log_laws = {
 	}
 	c:PNM ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost PNM law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost PNM law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -9377,8 +9377,8 @@ te_modern_start_log_laws = {
 	}
 	c:POL ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost POL law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost POL law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -9443,8 +9443,8 @@ te_modern_start_log_laws = {
 	}
 	c:PRG ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost PRG law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost PRG law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -9487,8 +9487,8 @@ te_modern_start_log_laws = {
 	}
 	c:ROM ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost ROM law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost ROM law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -9575,8 +9575,8 @@ te_modern_start_log_laws = {
 	}
 	c:SAF ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost SAF law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost SAF law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -9773,8 +9773,8 @@ te_modern_start_log_laws = {
 	}
 	c:SKO ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost SKO law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost SKO law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -9817,8 +9817,8 @@ te_modern_start_log_laws = {
 	}
 	c:SLO ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost SLO law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost SLO law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -9839,8 +9839,8 @@ te_modern_start_log_laws = {
 	}
 	c:SLV ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost SLV law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost SLV law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -9905,12 +9905,12 @@ te_modern_start_log_laws = {
 	}
 	c:SPA ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
-			debug_log = "TE_LATE_START law lost SPA law_monarchy"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost SPA law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost SPA law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
+			debug_log = "TE_LATE_START law lost SPA law_monarchy"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -9949,8 +9949,8 @@ te_modern_start_log_laws = {
 	}
 	c:STP ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost STP law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost STP law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -9993,12 +9993,12 @@ te_modern_start_log_laws = {
 	}
 	c:SWE ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
-			debug_log = "TE_LATE_START law lost SWE law_monarchy"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost SWE law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost SWE law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
+			debug_log = "TE_LATE_START law lost SWE law_monarchy"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -10015,8 +10015,8 @@ te_modern_start_log_laws = {
 	}
 	c:SWI ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost SWI law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost SWI law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
@@ -10059,12 +10059,12 @@ te_modern_start_log_laws = {
 	}
 	c:SYC ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
-			debug_log = "TE_LATE_START law lost SYC law_freedom_of_conscience"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost SYC law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost SYC law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
+			debug_log = "TE_LATE_START law lost SYC law_freedom_of_conscience"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -10367,16 +10367,16 @@ te_modern_start_log_laws = {
 	}
 	c:TVL ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost TVL law_cultural_exclusion"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
 			debug_log = "TE_LATE_START law lost TVL law_freedom_of_conscience"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 			debug_log = "TE_LATE_START law lost TVL law_monarchy"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost TVL law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -10389,8 +10389,8 @@ te_modern_start_log_laws = {
 	}
 	c:TWN ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
-			debug_log = "TE_LATE_START law lost TWN law_multicultural"
+			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
+			debug_log = "TE_LATE_START law lost TWN law_cultural_exclusion"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
@@ -10543,12 +10543,12 @@ te_modern_start_log_laws = {
 	}
 	c:VCT ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost VCT law_cultural_exclusion"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 			debug_log = "TE_LATE_START law lost VCT law_monarchy"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost VCT law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_protected_speech } }
@@ -10609,8 +10609,8 @@ te_modern_start_log_laws = {
 	}
 	c:VNZ ?= {
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_cultural_exclusion } }
-			debug_log = "TE_LATE_START law lost VNZ law_cultural_exclusion"
+			limit = { NOT = { has_law_or_variant = law_type:law_multicultural } }
+			debug_log = "TE_LATE_START law lost VNZ law_multicultural"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_outlawed_dissent } }

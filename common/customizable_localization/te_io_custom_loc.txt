@@ -4559,6 +4559,14 @@ te_io_now_4_t = {
 te_io_now_4_tt_t = {
 	type = container
 	random_valid = no
+	# A start's organization whose home soil lies in named regions alone (te_io_hr) lists them.
+	text = {
+		trigger = {
+			var:te_io_u_4 ?= 3
+			has_variable = te_io_hr
+		}
+		localization_key = te_io_u_4_3_here_tt
+	}
 	text = {
 		trigger = { var:te_io_u_4 ?= 1 }
 		localization_key = te_io_u_4_1_tt
@@ -6726,5 +6734,294 @@ te_io_ev_rc_kind_t = {
 	text = {
 		trigger = { var:te_io_ev_rck ?= 5 }
 		localization_key = te_io_rc_kind_5
+	}
+}
+# The regions where an attack on home soil counts, one line each (te_io_u_4_3_here_tt).
+te_io_soil_1_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 1 } }
+		localization_key = te_io_soil_1
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_11_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 11 } }
+		localization_key = te_io_soil_11
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_12_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 12 } }
+		localization_key = te_io_soil_12
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_13_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 13 } }
+		localization_key = te_io_soil_13
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_14_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 14 } }
+		localization_key = te_io_soil_14
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_15_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 15 } }
+		localization_key = te_io_soil_15
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_16_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 16 } }
+		localization_key = te_io_soil_16
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_2_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 2 } }
+		localization_key = te_io_soil_2
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_21_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 21 } }
+		localization_key = te_io_soil_21
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_22_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 22 } }
+		localization_key = te_io_soil_22
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_23_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 23 } }
+		localization_key = te_io_soil_23
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_3_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 3 } }
+		localization_key = te_io_soil_3
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_31_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 31 } }
+		localization_key = te_io_soil_31
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_32_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 32 } }
+		localization_key = te_io_soil_32
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_33_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 33 } }
+		localization_key = te_io_soil_33
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_34_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 34 } }
+		localization_key = te_io_soil_34
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_35_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 35 } }
+		localization_key = te_io_soil_35
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_4_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 4 } }
+		localization_key = te_io_soil_4
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_41_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 41 } }
+		localization_key = te_io_soil_41
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_42_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 42 } }
+		localization_key = te_io_soil_42
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_43_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 43 } }
+		localization_key = te_io_soil_43
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_44_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 44 } }
+		localization_key = te_io_soil_44
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_45_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 45 } }
+		localization_key = te_io_soil_45
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_soil_5_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_region_on = { R = 5 } }
+		localization_key = te_io_soil_5
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
 	}
 }

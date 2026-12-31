@@ -1,0 +1,34 @@
+﻿# The 2026 start: the American states' leanings fade each year, and their check in February 2026
+on_yearly_pulse = {
+	on_actions = {
+		te_modern_start_leanings_year
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_leanings_month
+	}
+}
+
+te_modern_start_leanings_year = {
+	effect = {
+		if = {
+			limit = { game_date >= 2026.12.1 }
+			te_modern_start_leanings_fade = yes
+		}
+	}
+}
+
+te_modern_start_leanings_month = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_leanings_checked }
+				game_date >= 2026.2.1
+			}
+			set_global_variable = te_modern_start_leanings_checked
+			te_modern_start_leanings_check = yes
+		}
+	}
+}

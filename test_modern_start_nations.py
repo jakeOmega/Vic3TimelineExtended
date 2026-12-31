@@ -247,9 +247,12 @@ class ModernStartNations(unittest.TestCase):
         def block(text, trigger):
             return re.search(rf"^{trigger} = \{{\n.*?^\}}", text, flags=re.M | re.S)[0]
         leader = block(main, "te_is_major_union_power")
-        added = "\t# Added: the AI waits\n\tOR = {\n\t\tis_ai = no\n\t\tte_ai_may_count_bloc_years = yes\n\t}\n"
+        added = "\t# Added: everyone waits\n\tte_modern_start_neighbors_may_unite = yes\n"
         self.assertEqual(leader, block(copy, "te_is_major_union_power").replace(added, ""))
-        self.assertIn(added, copy)
+        aligned = block(copy, "te_union_bloc_aligned")
+        self.assertTrue(aligned.startswith("te_union_bloc_aligned = {\n" + added))
+        self.assertEqual(block(main, "te_union_bloc_aligned"), aligned.replace(added, "", 1))
+        self.assertIn(added, block(copy, "te_is_major_union_power"))
         # The others ask who is outside the region, which mustn't change with the wait
         asked = "".join(f"\t\t{line}\n" for line in leader.split("\n")[1:-1])
         for trigger in ("te_union_external_pressure", "te_union_ai_outranked"):
@@ -257,11 +260,52 @@ class ModernStartNations(unittest.TestCase):
                                                    f"\t\tNAND = {{\n{asked}\t\t}}")
             self.assertEqual(spelled, block(copy, trigger))
 
+    def test_no_union_takes_in_its_neighbors_at_once(self):
+        """The owner's United States could found the Atlantic Union in January 2026 and annex eight allies (2026-12-31)."""
+        main = (REPO / "common/country_formation/te_formable_countries.txt").read_text(encoding="utf-8-sig")
+        ours = "".join(path.read_text(encoding="utf-8-sig") for path in (MOD / "common/country_formation").glob("*.txt"))
+        added = "\t\t# Added: nobody joins in the first years\n\t\tte_modern_start_neighbors_may_unite = yes\n"
+        for tag, body in re.findall(r"^([A-Z]{3}) = \{\n(.*?)^\}", main, re.M | re.S):
+            if "is_major_formation = yes" not in body or tag == "UNE":  # needs technology of eras 11 and 12
+                continue
+            copy = re.search(rf"^REPLACE:{tag} = \{{\n(.*?)^\}}", ours, re.M | re.S)
+            with self.subTest(tag):
+                if "te_is_major_union_power" in body:
+                    self.assertIn("te_union_bloc_aligned", body.split("possible = {")[1])
+                    self.assertIsNone(copy)
+                else:
+                    self.assertIn(added, copy[1])
+                    self.assertEqual(body, copy[1].replace(added, ""))
+        for tag in ("SCA", "YUG"):
+            vanilla, copy = self.vanilla_copy("country_formation", tag, "common/country_formation/zz_te_modern_start_formations.txt")
+            self.assertEqual(["=", "yes"], copy[1]["can_be_formation_candidate"][1].pop("te_modern_start_neighbors_may_unite"))
+            for entry in (vanilla, copy):
+                entry[1].pop("ai_will_do")
+            self.assertEqual(vanilla, copy)
+
     def test_only_the_ai_line_differs_from_vanillas_aotearoa(self):
         vanilla, ours = self.vanilla_copy("country_formation", "AOT", "common/country_formation/zz_te_modern_start_aotearoa.txt")
         self.assertEqual({"always": ["=", "no"]}, ours[1].pop("ai_will_do")[1])
         vanilla[1].pop("ai_will_do")
         self.assertEqual(vanilla, ours)
+
+    def test_laws_are_chosen_by_what_the_player_reads(self):
+        """Some keys are not the law's name: law_equal_inheritance is shown as Forced Heirship, and the United States held it."""
+        held = {}
+        for path in (MOD / "common/history/countries").glob("te_modern_start_*.txt"):       # not the 1946 start's build_nations
+            for tag, block in re.findall(r"^\tc:(\w+) \?= \{\n(.*?)^\t\}", path.read_text(encoding="utf-8-sig"), re.S | re.M):
+                held.setdefault(tag, set()).update(re.findall(r"activate_law = law_type:(law_\w+)", block))
+        self.assertLessEqual({"law_free_testation", "law_elected_bureaucrats", "law_unregulated_internet",
+                              "law_minimal_privacy_protection"}, held["USA"])
+        self.assertIn("law_equal_inheritance", held["FRA"])
+        self.assertEqual({"USA", "GBR", "FRA", "CHI", "BHT", "ITA", "JAP", "RUS"},
+                         {tag for tag, laws in held.items() if "law_professional_navy" in laws})     # shown as Capital Fleet
+        self.assertEqual({"GBR", "NZL", "NET"}, {tag for tag, laws in held.items() if "law_statutory_courts" in laws})
+        for tag, laws in held.items():      # Universal Citizenship is the right of soil, and needs the ministry
+            if "law_multicultural" in laws:
+                self.assertIn("law_ministry_of_refugee_affairs", laws, tag)
+        self.assertLessEqual({"USA", "CAN", "MEX", "BRZ", "ARG"}, {tag for tag, laws in held.items() if "law_multicultural" in laws})
+        self.assertIn("law_cultural_exclusion", held["ITA"])
 
     def test_the_law_weight_keeps_the_main_mods_part(self):
         def body(path):

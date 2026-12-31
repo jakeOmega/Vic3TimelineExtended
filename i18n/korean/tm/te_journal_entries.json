@@ -11351,9 +11351,17 @@
   "en": "We broke our pledge, and the petitioner counts it as a refusal.",
   "ko": "우리는 공약을 어겼고, 청원자는 이를 거절로 간주합니다."
  },
+ "je_te_pa_pledge_broken_if": {
+  "en": "The deadline passes with the pledge unkept",
+  "ko": "공약을 지키지 못한 채 기한이 지난다"
+ },
  "je_te_pa_pledge_honored_conclusion_desc": {
   "en": "We moved against the country responsible, as we pledged. No treaty came of it, and the pledge is honored.",
   "ko": "우리는 공약한 대로 책임 국가에 맞섰습니다. 조약은 맺어지지 않았지만 공약은 이행되었습니다."
+ },
+ "je_te_pa_pledge_honored_if": {
+  "en": "We move against a country that takes a concession we protect, though no treaty follows",
+  "ko": "우리가 보호하는 이권을 빼앗은 국가에 맞선다(조약이 맺어지지 않더라도)"
  },
  "je_te_pa_pledge_invalid_conclusion_desc": {
   "en": "The pledge no longer stands.",
@@ -11363,9 +11371,17 @@
   "en": "We kept our pledge.",
   "ko": "우리는 공약을 지켰습니다."
  },
+ "je_te_pa_pledge_kept_if": {
+  "en": "We keep the pledge",
+  "ko": "공약을 지킨다"
+ },
  "je_te_pa_pledge_moot_conclusion_desc": {
   "en": "The petitioner likes the law in force no less than the one we pledged. The pledge ends, and nothing is owed.",
   "ko": "청원자는 현행법을 우리가 공약한 법 못지않게 좋아합니다. 공약은 끝나고 더 이상의 의무는 없습니다."
+ },
+ "je_te_pa_pledge_moot_if": {
+  "en": "At the deadline, the petitioner likes the law in force no less than the one we pledged",
+  "ko": "기한이 되었을 때 청원자가 현행법을 우리가 공약한 법 못지않게 좋아한다"
  },
  "je_te_political_violence": {
   "en": "Political Violence",

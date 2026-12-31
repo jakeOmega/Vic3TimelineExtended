@@ -70,25 +70,56 @@ days. In the fifth test game 374 ships in April were 232 in September, and all 1
 as in the 1946 start. The lasting answer is later technologies in the ships' `is_obsolete`, in the main mod. Not yet played: see
 whether it also holds ships that are *very* obsolete, such as the conventional carriers and submarines of most countries.
 
+## Supply ships
+
+A fleet at sea and an army overseas live on supply ships, which wait in a pool of the country's. The game opens every country with none.
+Its shipyards build them, slowly: on February 1 of the twenty-fifth test game China had 343, Britain 14 and the United States none, and
+the American yards built none all year, because the AI had stopped the queue. In every December save of games 20 to 25 the
+27 American ships stationed abroad had run out of supplies and organization, both at zero.
+
+So each navy opens with enough for all its fleets to be at sea at once:
+
+- **What a fleet uses** (`use` in `data/supply_ships.csv`) is the supply its ships used in port in a week, read from saves: January 8 of the
+  ninth test game, December 1 of the twenty-fifth for Russia, whose fleets were moving in January. At sea it is five times that.
+- **Ships** = use at sea x distance / 500, what one carries, up to the next ten and at least 20. China's 30 ships off Arabia, 3,118 away, had 1,652 where
+  this gives 1,800, and nearer fleets often need less, because friendly ports on the way help.
+- **Distance** (`reach`) is a judgment: 3,000, about what the American and Chinese fleets sailed in those games, for the 14 navies
+  that send ships across oceans, and 1,000 for the others. The United States gets 4,100, China 2,660, Russia 1,830, Britain 450.
+- **Armies need far more.** At what its army uses at home, an American battalion of 5,000 men 2,800 away takes about 270 supply ships, so
+  4,100 carry about 75,000 men while the fleets stay in port. This is an estimate: no test game had an army overseas.
+
+A pool costs money, 1.2 a ship a week, and ship construction, 0.0075 points a ship, or it shrinks by up to a twentieth a week. About 20 navies,
+Australia's, Canada's and North Korea's among them, had no shipyard, so they could neither keep a pool nor repair a warship. Each opens with one
+level at its naval base, which the economy model doesn't count. Run `tools/build_supply_ships.py` again after `build_economy.py`: it gives a yard only to
+those that still have none. A yard with a stopped queue does keep up the pool: Ukraine's 23 were still there after five months.
+
+Fleets and armies themselves open with full supplies. Not yet played: the check `modern_start_supply_ships` in February and September says whether the pools are kept
+up, and logs the idle ships of four countries. An AI that has over 1.5 times what it wants stops building, and over twice, scraps ten at a time.
+
 ## Nuclear weapons
 
 - **Warheads** are SIPRI's military stockpiles for January 2026
   ([Yearbook 2026, chapter 8](https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf)): United States
   3,700, Russia 4,400, United Kingdom 225, France 290, China 620, India 190, Pakistan 170, Israel 90, North Korea 60. Retired
   warheads waiting to be taken apart are left out.
+- **One warhead in the game stands for about 30 real ones** (the owner's choice, December 2026), rounded: Russia 147, United States
+  123, China 21, France 10, United Kingdom 8, India 6, Pakistan 6, Israel 3, North Korea 2. The main mod is built around a few dozen: one
+  warhead on a city kills a tenth of its state, a strike is 25 at most, and upkeep stops rising at 50. At the real counts North Korea
+  could hit every American state and Britain paid as much for its number of warheads as the United States.
 - **Intercontinental missiles:** United States, Russia, China, North Korea. **Missile submarines:** United States, Russia, China,
   United Kingdom, France, India. SIPRI counts India's Agni-V as intermediate, and Israel's submarine cruise missiles as a possibility.
-- **Missile fields** hold ten launchers a level: 400 American, 330 Russian (324 counted) and 470 Chinese (475 counted). Places are
+- **Missile fields** hold ten missiles a level, at the same scale: about 400 American launchers, 324 Russian and 475 Chinese make one, one and
+  two levels, each where the country has the most (Montana, tied with North Dakota; Tomsk for Novosibirsk and Barnaul; Dzungaria for
+  Hami; Gansu for Yumen). China's hold nearly its whole arsenal, a larger share than in fact. Places are
   the Bulletin of the Atomic Scientists' ([Russia 2025](https://thebulletin.org/wp-content/uploads/2025/05/rbul_a_2494386_t0002-full.pdf),
   [China 2026](https://thebulletin.org/wp-content/uploads/2026/07/rbul_a_2691662_t0002.pdf)), moved to the game state that holds
-  them or the nearest one its country owns. How F. E. Warren's silos divide among Wyoming, Nebraska and Colorado is a guess, and
-  North Korea's single level stands for an unknown number.
+  them or the nearest one its country owns. North Korea's single level is the least there is, and stands for an unknown number.
 - **Judgments:** doctrine, readiness, hardening and reliability. China and India have no first use, as they declare. The five
   recognized nuclear powers are at routine readiness, the other four recessed.
 - **Former nuclear countries:** South Africa, Kazakhstan, Ukraine and Belarus count toward the nuclear taboo.
 
 The main mod's AI wants a few dozen warheads and would dismantle the rest. Five of its script values are therefore replaced: an AI
-country never cuts below its start arsenal, the nine do not disarm before 2046, and other AI countries build nothing before 2036.
+country never cuts below its start arsenal, builds at most half as many again before 2036 (and no more than the main mod's cap), the nine do not disarm before 2046, and other AI countries build nothing before 2036.
 Players are not held back.
 
 **No first strike by the AI before 2036.** In the fifth test game Russia fired a warhead on February 1, 2026. The main mod lets an AI
@@ -107,7 +138,7 @@ to end them, attacks someone they guarantee or strikes them in peacetime.
 
 ## Known limits
 
-- China's build-up will not happen by itself, because AI arsenals above the main mod's cap do not grow.
+- China's build-up is held to 31 warheads before 2036, about 930 real ones, and comes only as far as the main mod's AI wants it.
 - Against the untuned economy of the first tests, military goods take a large share of output in North Korea, Eritrea, western
   Libya, Israel, Taiwan and the RSF's territory. That is for the economy tuning to settle.
 - Aircraft are units in armies. The main mod's air wings come on top of them where its air war is on

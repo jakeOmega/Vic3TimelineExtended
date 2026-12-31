@@ -1,0 +1,106 @@
+﻿# The landmarks of January 1, 2026 (docs/landmarks_method.md). The buildings are laid down by history
+# (common/history/buildings/te_modern_start_landmarks.txt); this places the Grand Monuments as the campaign opens, from the lists
+# of te_modern_start_landmarks_table.txt, finishes the Sagrada Familia and checks the result. Called from
+# common/on_actions/zz_te_modern_start_landmarks_on_actions.txt.
+
+# No scope. history/extra_history.txt marks the main mod's own seeding as done, because half of its landmarks name owners of 1836.
+# With the rule off the marks go again: the tourism figures read them.
+te_modern_start_place_monuments = {
+	if = {
+		limit = { gm_system_enabled = yes }
+		te_modern_start_landmarks = yes
+		te_modern_start_trophies = yes
+		# The lists, then each holder's and claimant's refresh, as gm_seed_trophies ends
+		gm_trophy_pass = yes
+		every_country = {
+			limit = { has_variable = gm_tr_listed }
+			trigger_event = { id = monument_events.20 }
+		}
+		gm_monument_self_check = yes
+	}
+	else = {
+		remove_global_variable = gm_landmarks_seeded
+		remove_global_variable = gm_landmarks_seeded_2
+	}
+}
+
+# A monument to an order its country no longer has, called just before gm_seed_landmark places it: preserved as heritage from the
+# start. After would be too late: the seeding's own refresh (monument_events.20) runs inside it, finds a crown's monument in a
+# republic and opens a contest. Each of these stands alone in its state (build_landmarks.py checks), so the mark is never another's.
+te_modern_start_landmark_heritage = {
+	s:$STATE$.region_state:$TAG$ ?= {
+		if = {
+			limit = {
+				NOT = { has_building = building_grand_monument }
+			}
+			set_variable = gm_heritage
+		}
+	}
+}
+
+# No scope. The last tower was blessed on June 10, 2026, so the finished cathedral takes the place of the second stage. Whoever holds
+# Catalonia then gets it.
+te_modern_start_finish_sagrada_familia = {
+	random_state = {
+		limit = {
+			has_building = building_sagrada_familia_cathedral_2
+			NOT = { has_building = building_sagrada_familia_cathedral_3 }
+		}
+		owner = { set_variable = sagrada_familia_stage_complete_2_var }
+		remove_building = building_sagrada_familia_cathedral_2
+		create_building = {
+			building = building_sagrada_familia_cathedral_3
+			add_ownership = { country = { country = owner levels = 1 } }
+			reserves = 1
+		}
+	}
+}
+
+# ---- Self-checks, a month in ---------------------------------------------------
+
+te_modern_start_selfcheck_landmarks = {
+	te_modern_start_find_missing_landmarks = yes
+	if = {
+		limit = { has_global_variable = te_modern_start_landmark_missing }
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_landmarks (the TE_MODERN_START missing landmark lines above name what history did not build)"
+		remove_global_variable = te_modern_start_landmark_missing
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK OK modern_start_landmarks"
+	}
+}
+
+# One BROKEN line for each part that failed
+te_modern_start_selfcheck_monuments = {
+	if = {
+		limit = {
+			te_modern_start_temple_is_heritage = yes
+			te_modern_start_gate_stands = yes
+			te_modern_start_trophies_abroad = yes
+			te_modern_start_no_contest = yes
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_monuments"
+	}
+	else = {
+		if = {
+			limit = { te_modern_start_temple_is_heritage = no }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_monuments heritage (the Temple of Heaven should stand in Beijing with gm_heritage)"
+		}
+		if = {
+			limit = { te_modern_start_gate_stands = no }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_monuments landmark (the Brandenburg Gate should stand in Germany's Brandenburg)"
+		}
+		if = {
+			limit = { te_modern_start_trophies_abroad = no }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_monuments trophies (21 were placed abroad and fewer than 18 are left in gm_trophies)"
+		}
+		if = {
+			limit = { te_modern_start_no_contest = no }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_monuments contest (no monument should be contested a month in: the lines below name them)"
+			every_state = {
+				limit = { has_variable = gm_contested }
+				debug_log = "TE_MODERN_START contested monument [THIS.Var('gm_landmark').GetFlagName] in [THIS.GetState.GetNameNoFormatting] of [THIS.GetState.GetOwner.GetTagName]"
+			}
+		}
+	}
+}

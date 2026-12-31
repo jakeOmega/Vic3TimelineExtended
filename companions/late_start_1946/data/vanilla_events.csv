@@ -1138,7 +1138,7 @@ spa_economic_regeneration_events.4,Hacienda Demands Action,iberia_events/ip4_eco
 spa_economic_regeneration_events.5,Plus Ultra,iberia_events/ip4_economic_regeneration_events.txt,entry je_spa_economic_regeneration_master,any,follows the entry,Only je_spa_economic_regeneration_master can fire it. Entry inventory: disable,
 spa_economic_regeneration_events.6,Degeneration,iberia_events/ip4_economic_regeneration_events.txt,entry je_spa_economic_regeneration_master,any,follows the entry,Only je_spa_economic_regeneration_master can fire it. Entry inventory: disable,
 caciquismo.1,"Right Away, Boss",iberia_events/ip4_election_rigging.txt,on_election_campaign_start,93 countries,keep,Generic; judged with its batch,
-caciquismo.2,The Right Result,iberia_events/ip4_election_rigging.txt,on_election_campaign_start,93 countries,keep,Generic; judged with its batch,
+caciquismo.2,The Right Result,iberia_events/ip4_election_rigging.txt,on_election_campaign_start,93 countries,keep,Generic; the old democracies hold the Tradition of Free Elections (extra_history.txt) and never see it,
 lusofonia.1,Back in Order,iberia_events/ip4_lusosphere_events.txt,treaty article amend_succession,any,follows the decision,Only amend_succession can fire it,
 lusofonia.2,The $POR_ADJ$ Connection,iberia_events/ip4_lusosphere_events.txt,entry je_portugal_and_brazil,any,follows the entry,Only je_portugal_and_brazil can fire it. Entry inventory: disable,
 lusofonia.3,Pluricontinental,iberia_events/ip4_lusosphere_events.txt,entry je_portugal_united_kingdom,any,follows the entry,Only je_portugal_united_kingdom can fire it. Entry inventory: can't open,

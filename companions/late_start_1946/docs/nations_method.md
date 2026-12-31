@@ -50,6 +50,39 @@ no row here.
 6. **`election`** is the date of the next national election that was held, as `1948.11.2`. Leave it empty where none was
    coming or where the country has no vote.
 
+### Read the law's name and description, not its key
+
+Several laws were renamed and kept their keys so that saves still work. Until December 31, 2026 this start went by the keys, and gave 56
+countries, some of them inland, a "mighty battlefleet". The traps: `equal_inheritance` is Forced Heirship, `partible` is
+Customary Inheritance (no national rule), `professional_navy` is Capital Fleet, `national_supremacy` is Cultural Citizenship and
+`cultural_exclusion` is Assimilatory Citizenship. The names are in `localization/`, vanilla's in `vanilla_parsed/localization_english.json`.
+
+**Inheritance.** Did the law of January 1, 1946 reserve a share for the children?
+
+| Law | Who has it |
+|---|---|
+| Forced Heirship | Yes: most of Europe and South America, and countries where Islamic law fixed the shares |
+| Freedom of Testation | No: the lands of English law with Liberia, Mexico and Central America, and Siam since its code of 1935 |
+| Customary Inheritance | It depended on the place or the community: British India, Burma, Ceylon, the Indies, Indochina and its new governments, Korea, Sudan, Morocco (Berber custom beside Islamic law), Tangier, Ethiopia, Nepal, Bhutan, Tibet |
+| Primogeniture & Entail | One child took it all: Japan, where the next head of the house did until the reform of 1947, and Tonga |
+
+Japan's new constitution brings Forced Heirship in the game (`te_asia46.1` to `.3`). The Soviet decree of March 1945 let a will choose among the
+family but kept a share for minor children, so the Soviet Union keeps Forced Heirship. Louisiana and Scotland don't count. Least certain:
+Afghanistan, Oman, Yemen and the Maldives, where custom stood beside Islamic law; Nepal, whose code gave sons equal shares; Communist
+China and Mongolia, for which no source was read.
+
+**Navy.** By the ships in `data/forces/` and what they were for.
+
+| Law | Who has it |
+|---|---|
+| Capital Fleet | Battleships kept to impress: the United States, Britain, France, Argentina, Brazil, Chile |
+| Diplomatic Fleet | Cruisers or sloops that served far from home: the Netherlands, Portugal, Canada, Australia, New Zealand |
+| Jeune École | The Soviet Union: submarines and destroyers, and a building plan of light cruisers, destroyers and submarines |
+| Littoral Defense | Every other navy or coast guard. Italy and Turkey had old battleships, but Italy waited for its peace treaty and Turkey watched its straits |
+| Merchant Navy | No navy, or no coast. It is what the game gives a country by default |
+
+Most countries lack Littoral Defense's technology (Naval Convoy Defense). The game keeps a law that is ahead of it.
+
 ### Where no law fits
 
 Checked for all 103 countries on December 25, 2026. These were left as the nearest legal set, on purpose:
@@ -80,6 +113,14 @@ the reforms: [Mongolia](https://en.wikipedia.org/wiki/Mongolian_Cyrillic_alphabe
 [the Soviet Union](https://axl.cefan.ulaval.ca/europe/urss-decret-1938.htm),
 [Communist China](https://en.wikipedia.org/wiki/Latinxua_Sin_Wenz). Turkey's and Indonesia's, and the Soviet spelling reform of
 1918, are from general knowledge.
+
+**The Tradition of Free Elections** (the owner, December 31, 2026). In the first event game twelve governments, France's and
+Belgium's among them, were asked on January 2 which party the state's men should help. `extra_history.txt` gives 18 old
+democracies vanilla's amendment, which rules that question out. It also adds 10 legitimacy and makes autocracy, oligarchy and
+technocracy harder to enact. The test was a government that doesn't rig the vote, and has not for a generation, leaving out foreign
+occupation and Uruguay's break of 1933 to 1942. Left out, and able to earn it in play: Italy, Japan and Austria, free again for months; Chile,
+where votes were bought until the ballot of 1958; Costa Rica, whose disputed votes of 1944 and 1948 ended in a civil war; South
+Africa, where few but white people could vote. All of this is from general knowledge.
 
 **Communist parties in power.** In the owner's game of December 27, 2026, played by the AI, the Soviet Union took Cooperative
 Ownership in July 1949, began to enact Anarchy in October 1951 and had it by August 1953. The save showed three causes, and
