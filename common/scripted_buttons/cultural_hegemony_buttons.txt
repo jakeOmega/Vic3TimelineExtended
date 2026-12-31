@@ -33,17 +33,17 @@ ch_increase_program_funding_button = {
 
 	# Only while the budget can carry another step: out of default, and a
 	# weekly surplus (net_fixed_income, the affordability check vanilla's and
-	# the mod's AI blocks use) at least one level's cost, since each level adds
-	# ch_program_funding_cost_mult to the weekly bill (PR #510). There is no
-	# automatic step-down.
+	# the mod's AI blocks use) at least one level's art at today's price, and the
+	# art bill small beside the economy (ch_ai_can_buy_program_art). The button
+	# below steps it down once the bill grows too large.
 	ai_chance = {
 		value = 0
 		if = {
 			limit = {
 				in_default = no
-				net_fixed_income > ch_program_funding_cost_mult
 				# and influence to spare after the step's (2026-12-20)
 				influence >= ch_program_funding_ai_influence_start
+				ch_ai_can_buy_program_art = yes
 			}
 			if = {
 				limit = { has_variable = ch_total var:ch_total >= 10 }
@@ -92,6 +92,11 @@ ch_decrease_program_funding_button = {
 			limit = { influence < 0 }
 			add = te_ai_influence_deficit_repeal_weight
 		}
+		# and the art it buys can grow too dear (2026-12-31)
+		if = {
+			limit = { ch_ai_art_bill_too_high = yes }
+			add = 100
+		}
 	}
 
 	possible = {
@@ -136,7 +141,7 @@ ch_world_exposition_button = {
 			limit = {
 				OR = {
 					in_default = yes
-					net_fixed_income <= ch_program_funding_cost_mult
+					ch_ai_can_buy_program_art = no
 				}
 			}
 			multiply = 0
@@ -179,6 +184,11 @@ ch_disable_world_exposition_button = {
 		if = {
 			limit = { influence < 0 }
 			add = te_ai_influence_deficit_repeal_weight
+		}
+		# and the art it buys can grow too dear (2026-12-31)
+		if = {
+			limit = { ch_ai_art_bill_too_high = yes }
+			add = 100
 		}
 		if = {
 			limit = { in_default = yes }
@@ -362,8 +372,9 @@ ch_sponsor_orgs_button = {
 				has_global_variable = ch_rank_1
 				global_var:ch_rank_1 = root
 				in_default = no
-				net_fixed_income > ch_program_funding_cost_mult
 				influence >= ch_program_ai_influence_start
+				net_fixed_income > ch_sponsor_art_step_money
+				ch_ai_can_buy_sponsor_art = yes
 			}
 			add = 25
 		}
@@ -399,6 +410,7 @@ ch_disable_sponsor_orgs_button = {
 					in_default = yes
 					net_fixed_income < 0
 					influence < 0
+					ch_ai_art_bill_too_high = yes
 				}
 			}
 			add = 100

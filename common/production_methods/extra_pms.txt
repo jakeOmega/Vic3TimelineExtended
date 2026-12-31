@@ -4941,6 +4941,7 @@ pm_national_labs = {
 		workforce_scaled = {
 			state_skill_need_academics_add = 660.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pop_qualifications_mult = 0.3
+			state_people_taught_add = 450000
 		}
 	}
 
@@ -4989,6 +4990,7 @@ pm_academic_computing = {
 			state_skill_need_clerks_add = 60.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_skill_need_academics_add = 1440.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pop_qualifications_mult = 0.3
+			state_people_taught_add = 450000
 		}
 	}
 
@@ -5037,6 +5039,7 @@ pm_ai_assisted_research = {
 		workforce_scaled = {
 			state_skill_need_academics_add = 1320.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pop_qualifications_mult = 0.4
+			state_people_taught_add = 600000
 		}
 	}
 
@@ -22436,6 +22439,7 @@ pm_principle_advanced_research_4 = {
 	state_modifiers = {
 		workforce_scaled = {
 			state_pop_qualifications_mult = 0.05
+			state_people_taught_add = 75000
 		}
 	}
 
@@ -24123,6 +24127,7 @@ pm_eugenics_programs = {
 			state_birth_rate_mult = 0.1
 			state_loyalism_increases_full_acceptance_mult = 0.5
 			state_pop_qualifications_mult = 0.25
+			state_people_taught_add = 375000
 			country_radicalism_increases_violent_hostility_mult = 1
 			country_radicalism_increases_cultural_erasure_mult = 0.5
 		}
