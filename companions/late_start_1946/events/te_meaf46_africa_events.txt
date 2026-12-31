@@ -708,6 +708,7 @@ te_meaf46.74 = {
 		change_infamy = 5
 		te_meaf46_relations = { TAG = GHA VALUE = -60 }
 		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		te_ls_notice = { TAG = GHA NOTE = accra }
 		ai_chance = { base = 1 }
 	}
 }

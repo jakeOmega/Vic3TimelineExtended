@@ -337,6 +337,7 @@ te_asia46.25 = {
 		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_ls_notice = { TAG = PAK NOTE = crore_paid }
 		ai_chance = { base = 20 }
 	}
 
@@ -347,6 +348,7 @@ te_asia46.25 = {
 		te_asia46_relations = { TAG = PAK VALUE = 25 }
 		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_ls_notice = { TAG = PAK NOTE = crore_paid }
 		ai_chance = { base = 6 }
 	}
 
@@ -357,6 +359,7 @@ te_asia46.25 = {
 		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		add_radicals = { value = large_radicals }
+		te_ls_notice = { TAG = PAK NOTE = crore_kept }
 		ai_chance = { base = 1 }
 	}
 }

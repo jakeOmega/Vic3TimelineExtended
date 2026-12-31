@@ -134,7 +134,8 @@ te_late_start_party_appoints = {
 	}
 }
 
-# Dates the end of single-party rule and of the planned economy in the five council republics of 1946, once each
+# Dates the end of single-party rule, of the planned economy and of the ban on free speech in the five council republics of
+# 1946, once each
 te_late_start_party_rule_ends = {
 	effect = {
 		every_country = {
@@ -162,6 +163,17 @@ te_late_start_party_rule_ends = {
 				}
 				set_variable = te_late_start_left_the_plan
 				debug_log = "TE_LATE_START Cooperative Ownership in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = te_late_start_freed_speech }
+					OR = {
+						has_law_or_variant = law_type:law_protected_speech
+						has_law_or_variant = law_type:law_right_of_assembly
+					}
+				}
+				set_variable = te_late_start_freed_speech
+				debug_log = "TE_LATE_START free speech in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 	}
@@ -216,6 +228,7 @@ te_late_start_new_country = {
 # Does the campaign open on the new date, and did the setup reach the map?
 te_late_start_selfcheck_start = {
 	effect = {
+		te_late_start_hold_un_founding = yes
 		te_late_start_restore_rulers = yes
 		te_late_start_drop_conquests = yes
 		te_late_start_add_farmland = yes
@@ -259,6 +272,8 @@ te_late_start_selfcheck_start = {
 		c:GUS ?= {
 			te_ls_watch_germany = yes
 			te_ls_no_army = yes
+			# What build_economy.py's traders() gives the zone for the goods it lacks and has to spare
+			te_late_start_trading_houses = { STATE = STATE_BAVARIA TAG = GUS LEVELS = 16 }
 		}
 		c:GUK ?= { te_ls_no_army = yes }
 		c:GFR ?= { te_ls_no_army = yes }
@@ -368,6 +383,7 @@ te_late_start_selfcheck_month = {
 			te_late_start_log_laws = yes
 			te_late_start_log_barracks = { WHEN = month }
 			te_late_start_check_ties = yes
+			te_ls_check_zone_market = { WHEN = first_month }
 			te_late_start_check_war_damage_fades = yes
 			if = {
 				limit = {
@@ -610,6 +626,9 @@ te_late_start_selfcheck_punjab = {
 # founding waits for America's entry, and each founding member joins once it has its own. The invitations of a founding
 # in play (un_charter_invitations) are left out. A colony such as British India was a member too, but the mod only seats
 # countries with a foreign policy of their own.
+# te_late_start_hold_un_founding keeps everyone else from founding it first. In a game of December 30, 2026 Britain's AI had
+# done so in January 1946: no one joined from here, and France and China never had a permanent seat. If someone still
+# comes first, the five get their seats all the same.
 te_late_start_united_nations = {
 	effect = {
 		if = {
@@ -620,12 +639,20 @@ te_late_start_united_nations = {
 			}
 			c:USA = { un_found_organisation = { AUTHORITY = un_founding_authority } }
 			set_global_variable = te_late_start_un_founded
+			if = {
+				limit = { has_global_variable = un_refounding_cooldown }
+				remove_global_variable = un_refounding_cooldown
+			}
 		}
 		if = {
 			limit = {
 				game_date < 1947.1.1
-				has_global_variable = te_late_start_un_founded
 				has_global_variable = un_founded
+			}
+			# The founder has its seat already
+			if = {
+				limit = { NOT = { has_global_variable = te_late_start_un_founded } }
+				te_late_start_join_un = { TAG = USA SEAT = yes }
 			}
 			te_late_start_join_un = { TAG = GBR SEAT = yes }
 			te_late_start_join_un = { TAG = FRA SEAT = yes }
@@ -675,6 +702,27 @@ te_late_start_united_nations = {
 			te_late_start_join_un = { TAG = URU SEAT = no }
 			te_late_start_join_un = { TAG = VNZ SEAT = no }
 			te_late_start_join_un = { TAG = YUG SEAT = no }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.6.15
+				has_global_variable = un_founded
+				NOT = { has_global_variable = te_late_start_un_checked }
+			}
+			set_global_variable = te_late_start_un_checked
+			if = {
+				limit = {
+					c:USA ?= { is_un_permanent_member = yes }
+					c:GBR ?= { is_un_permanent_member = yes }
+					c:FRA ?= { is_un_permanent_member = yes }
+					c:RUS ?= { is_un_permanent_member = yes }
+					c:CHI ?= { is_un_permanent_member = yes }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_un_seats founder=[GetGlobalVariable('un_hq_country').GetCountry.GetTagName]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_un_seats (America, Britain, France, the Soviet Union and China should hold the permanent seats, unless a player refused the charter) founder=[GetGlobalVariable('un_hq_country').GetCountry.GetTagName]"
+			}
 		}
 	}
 }

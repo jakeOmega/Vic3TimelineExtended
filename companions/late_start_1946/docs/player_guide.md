@@ -58,7 +58,8 @@ The map shows who controlled the land, not who claimed it.
 
 - Germany is four countries: the American Zone, the British Zone, the French Zone
   and the Soviet Zone, each a subject of the power that occupies it. Berlin is in
-  the Soviet Zone.
+  the Soviet Zone. The American Zone has a market of its own and trades abroad
+  through the British Zone, because its port, Bremen, has no land route to the rest.
 - Korea is two: North Korea under the Soviet Union and South Korea under the
   United States. Japan is an American puppet.
 - China is two: China, under the Nationalists, and Communist China. A truce holds
@@ -258,6 +259,12 @@ An answer often lands on another country's desk. If you play the Soviet Union an
 send a note about the Turkish Straits, Turkey decides how to answer, and then the
 United States decides whether to back it. Playing any of these countries, you get
 the question yourself.
+
+When another country's answer changes yours a great deal, an event tells you the next
+day: India hears what London decided about partition, and Japan what Washington did
+with its constitution. These events ask nothing. If an answer joins your country to
+another one, as with Newfoundland and Canada, you go on as the country it joined.
+Smaller changes, such as American arms or a new mark, come as a notice in the feed.
 
 ## Journal entries
 
@@ -910,7 +917,9 @@ from the east.
 
 In May 1949 the United States usually joins the three western zones into West
 Germany, which grows out of the American Zone, and the Soviet Zone becomes East
-Germany. West Germany is its own country under Adenauer, but the Occupation Statute
+Germany. If you play any of the western zones, you go on as West Germany. An event tells
+both Germanys, Britain, France and the superpower that didn't decide what has changed for
+them. West Germany is its own country under Adenauer, but the Occupation Statute
 binds it: it can't start a diplomatic play, join a power bloc or build atomic bombs. The
 United States, Britain and France each guarantee its independence and may station troops
 there. If the Americans agree in October 1954, the statute ends the next spring, and NATO
@@ -1133,7 +1142,8 @@ already have the technology for them:
 - Germany, Italy and Yugoslavia
 
 Nor does it take Cooperative Ownership in a Communist one-party state while a Vanguardist rules
-it. Yugoslavia may from June 1950, if it has left the Soviet bloc.
+it. Yugoslavia may from June 1950, if it has left the Soviet bloc. Under such a ruler the AI doesn't
+take Protected Speech, Right of Assembly or a voting law such as Labour Suffrage either.
 
 It may not give its power bloc Market Unification either, which would put all of NATO in one
 market.

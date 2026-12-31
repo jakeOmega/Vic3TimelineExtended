@@ -319,6 +319,7 @@ te_ecw.31 = {
 			change_relations = { country = c:TUR value = 10 }
 		}
 		add_modifier = { name = te_ecw_notes_unanswered months = 24 }
+		te_ls_notice = { TAG = TUR NOTE = straits_left }
 		ai_chance = {
 			base = 10
 			modifier = {
@@ -341,6 +342,7 @@ te_ecw.31 = {
 			change_relations = { country = c:TUR value = -25 }
 		}
 		add_modifier = { name = te_ecw_army_on_the_border months = 36 }
+		te_ls_notice = { TAG = TUR NOTE = straits_pressed }
 		ai_chance = { base = 6 }
 	}
 }
@@ -492,6 +494,7 @@ te_ecw.33 = {
 			change_relations = { country = c:CZH value = -20 }
 		}
 		add_modifier = { name = te_ecw_wheat_kept_home months = 24 }
+		te_ls_notice = { TAG = CZH NOTE = grain }
 		ai_chance = { base = 20 }
 	}
 
@@ -602,6 +605,7 @@ te_ecw.34 = {
 			limit = { exists = c:CZH }
 			change_relations = { country = c:CZH value = -10 }
 		}
+		te_ls_notice = { TAG = CZH NOTE = machines }
 		ai_chance = { base = 5 }
 	}
 
@@ -1177,6 +1181,7 @@ te_ecw.42 = {
 			limit = { is_power_bloc_leader = yes }
 			power_bloc = { add_cohesion_number = 5 }
 		}
+		te_ls_notice = { TAG = YUG NOTE = trade }
 		ai_chance = { base = 20 }
 	}
 
@@ -1208,6 +1213,7 @@ te_ecw.42 = {
 			limit = { is_power_bloc_leader = yes }
 			power_bloc = { add_cohesion_number = 5 }
 		}
+		te_ls_notice = { TAG = YUG NOTE = border }
 		ai_chance = { base = 6 }
 	}
 

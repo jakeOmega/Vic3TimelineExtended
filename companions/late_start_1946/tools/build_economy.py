@@ -103,6 +103,7 @@ MEASURED = {"automobiles": 0.75, "steel": 0.35, "steamers": 1.0}
 UNKNOWN = {"steamers": ("RUS", "JAP", "GUK", "GUS", "GFR", "GSV")}     # they made no returns: left as they are
 YARD = 1.4e5                # the industrial workers from which a market with a port has a shipyard of its own, with 5,000 jobs
 APART = {"BUR", "GUK", "HND", "JAP", "PHI", "SKO"}     # subjects with a market of their own by 1952, who need one too
+OWN_MARKET = frozenset({"GUS"})     # subjects with a market of their own in 1946 (history/diplomacy/te_late_start_zone_markets.txt)
 FIRM = ("oil", "grain", *MEASURED)      # what a country delivers before its own people have enough
 FILLED = {"oil": 1, "grain": 1, "rubber": 1}         # the part of what countries lack that others sell them, 0.6 for other goods
 OIL = 0.6                   # the part of data/oil.csv the exporters pump: with more, Venezuela's falls a third under base
@@ -1050,7 +1051,7 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
     found: dict[str, list[Territory]] = defaultdict(list)
     for t in places:
         found[t.owner].append(t)
-    within = {t.owner: tag for tag, members in markets(places).items() for t in members}
+    within = {t.owner: tag for tag, members in markets(places, OWN_MARKET).items() for t in members}
     people: dict[str, float] = defaultdict(float)
     for t in places:
         people[t.owner] += t.population
@@ -1486,7 +1487,7 @@ def outputs() -> dict[Path, str]:
                 center[zone.owner], center[zone.owner + "="] = s, n
     center |= SEATS
     acres: dict[str, tuple[float, float]] = {}     # {state: the land its owners need together, the most any needs for its part}
-    houses = {tag: round(n) for tag, n in traders(flows, {t.owner: tag for tag, members in markets(places).items() for t in members}).items()}
+    houses = {tag: round(n) for tag, n in traders(flows, {t.owner: tag for tag, members in markets(places, OWN_MARKET).items() for t in members}).items()}
     people: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     wealth: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     built: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))

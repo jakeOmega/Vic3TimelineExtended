@@ -171,6 +171,7 @@ te_vietnam_leave_it_to_saigon = {
 te_vietnam_south_joins = {
 	if = {
 		limit = { exists = c:DAI exists = c:VNM }
+		c:DAI = { te_ls_play_on_as_told = { TAG = VNM EVENT = te_ls_told.28 } }
 		c:VNM = { annex = c:DAI }
 	}
 	else_if = {
@@ -180,8 +181,10 @@ te_vietnam_south_joins = {
 			c:INC = { set_capital = STATE_CAMBODIA }
 			s:STATE_MEKONG.region_state:INC = { set_state_owner = c:VNM }
 			c:INC = { set_variable = te_vietnam_cambodia_only }
+			te_ls_tell = { TAG = INC EVENT = te_ls_told.28 WHAT = cambodia }
 		}
 		else = {
+			c:INC = { te_ls_play_on_as_told = { TAG = VNM EVENT = te_ls_told.28 } }
 			c:VNM = { annex = c:INC }
 		}
 	}

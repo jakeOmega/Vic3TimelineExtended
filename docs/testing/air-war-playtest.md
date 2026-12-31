@@ -39,3 +39,5 @@ Logged once a game to `debug.log`.
     alone. With two separate wars, an ally from one should lose no interceptors to raids from the other. With many more
     bombers than the target has states for, "Then on to" names a second enemy, and its states are damaged the next month.
 11. **An older save.** One saved mid-raid keeps its order: the whole old share on that mission, the others at 0%.
+12. **The bases keep their staff** (2026-12-31). In an AI game of the 2026 start, `te_aw_supply_share` for China and France passes 0.9
+   after three months and stays there; it fell back to 0.26 and 0.20 before the jobs were made attractive.

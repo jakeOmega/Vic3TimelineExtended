@@ -389,6 +389,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_kashmir_line` | After a line is drawn Pakistan holds a part of Kashmir | `set_owner_of_provinces` in `te_asia46_kashmir_draw_line` |
 | `late_start_kashmir_war` | An ordered attack over Kashmir became a war. Silent in most games | As for `late_start_korea_war` |
 | `late_start_malaya_independent` | `create_country` made `MLY` | `te_asia46_new_malaya` |
+| `late_start_un_seats` | In June 1946 America, Britain, France, the Soviet Union and China hold the five permanent seats. In the owner's game of December 30, 2026 Britain's AI had founded the UN in January and France and China had none | `te_late_start_united_nations`; `founder=` names the headquarters' host, which should be `USA` |
 | `late_start_amer46_mccarthy`, `late_start_amer46_mccarthy_gone` | The month after his speech in Wheeling (February 1950 or later) McCarthy is an agitator who can't lead an interest group; one to two months after he leaves he is nowhere. No line if fear stayed under 30 or the president answered him | `companions/late_start_1946/docs/americas_home_method.md`, "Self-checks and log lines" |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
@@ -404,8 +405,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Party rule in the Communist states** (from December 28, unplayed). `TE_LATE_START single-party rule ended in` and
   `Cooperative Ownership in` date the change in the Soviet Union, Yugoslavia, Communist China, Mongolia and Albania. In an AI game
   neither should come for the Soviet Union before 1956 in most games. `party appoints` lines name the new leaders: none at all by 1950
-  means that `on_new_interest_group_leader` doesn't fire. A Soviet `Cooperative Ownership` line under a Vanguardist means that
-  the injected `ai_will_do` isn't read. Do the Soviet interest groups, happier with their laws now, still leave some unrest?
+  means that `on_new_interest_group_leader` doesn't fire. A Soviet `Cooperative Ownership` line under a Vanguardist means that the
+  injected `ai_will_do` isn't read. So does a `free speech in` line under one, or a `single-party rule ended in` line that comes
+  with a voting law (both from December 30). Do the Soviet interest groups, happier with their laws now, still leave some unrest?
 - **Yugoslavia's merge** (from December 28, unplayed). It is worked out at about 38 to 44 years, with "Memories of the War" on
   Yugoslavia from the start. After a Yugoslav civil war, does the winner still have the modifier, at about the strength the
   loser's had reached?
@@ -540,6 +542,10 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Money.** `TE_LATE_START money` lines come with each census, and `build_money.py game <every debug.log>` lists them.
   Hungary has a new currency and about 5% inflation from August 1946. The bank cycle stays near 50 until 1948. Pegs with
   high inflation, such as Mexico, Ecuador and Morocco, may break early.
+- **The American zone's market.** It held through 1946 in the test game of December 30, with access of 1.00 in the five southern states. Bremen, cut
+  off, fell from a standard of living of 13.0 to 9.9. Still to see: `late_start_american_zone_market_second_year` (March 1947) should be OK, since
+  America's AI is free to take the market back from January 1947. In May 1949
+  West Germany should trade through Hamburg. If its centers stand half empty, lower the 14 in `te_ls_statute_begins`.
 - **The loan.** Offered in the eighteenth game, where Congress refused it (2 in 22). As the US, `event te_late_start.26`, then as Britain `te_late_start.27`: Britain's debt falls by about 9% of
   its GDP and America's gold by the same sum. `event te_late_start.30` as the Netherlands ties its rate to America's.
 - **Newfoundland.** As Canada, `event te_late_start.19`: the first option takes it in as an incorporated state. The second,
@@ -592,3 +598,7 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Malaya** (a game to 1954 shows half of it). `TE_LATE_START Malaya` lines: expect the hold between 25 and 45 in 1950 to 1952 and rising after. If it
   is near 5 or above 80 by 1953, change `te_asia46_malaya_change`. As Britain, `event te_asia46.56`, second option, founds the country at once: does it
   have the Tunku, a flag and an army?
+- **The merger of the zones, told** (May 1949). As the British or the French Zone: do you go on as West Germany, with the event The Zones Become West Germany, instead of
+  losing the game (`te_ls_told.txt`)? As the United States, `event te_late_start.6` in the console brings the question at once.
+- **A country joined to another one, told** (March 1946 to 1956). As Azerbaijan (AZB), with `event te_late_start.2` given to Iran and its first option: do you go on as Iran, with the
+  event Iran's Army in Tabriz? The same helper moves the players of Trieste, Newfoundland, the Dutch East Indies, French Indochina and the losing side in China.

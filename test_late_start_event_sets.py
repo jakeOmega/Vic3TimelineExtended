@@ -181,6 +181,75 @@ class EventSetsTest(unittest.TestCase):
         one_germany = re.search(r"^te_late_start_one_germany = \{.*?^\}", settlements, re.M | re.S)[0]
         self.assertIn("te_ls_may_have_army = yes", one_germany)
 
+    def test_everyone_the_german_merger_changes_is_told(self):
+        """Jake, 2026-12-30: the American zone's player found new laws and a new map, and no word about it. Whoever plays a zone
+        that is annexed goes on in the country that takes it in, and the power that decided is not told of its own decision."""
+        settlements = read(MOD / "common/scripted_effects/te_late_start_settlements.txt")
+        told = read(MOD / "common/scripted_effects/te_ls_told.txt")
+        bodies = {m[1]: m[0] for m in re.finditer(r"^(\w+) = \{.*?^\}", settlements + "\n" + told, re.M | re.S)}
+        for name in ("te_late_start_two_germanies", "te_late_start_one_germany"):
+            body = bodies[name]
+            self.assertLess(body.index("te_ls_told_zones_join = yes"), body.index("te_late_start_join_western_zones = yes"), name)
+        one = bodies["te_late_start_one_germany"]
+        self.assertLess(one.index("te_ls_told_east_joins = yes"), one.index("annex = c:GSV"))
+        self.assertGreater(one.index("te_ls_told_one_germany = yes"), one.index("change_tag = GER"))
+        self.assertIn("te_ls_play_on_as = { TAG = GUS }", bodies["te_ls_told_zone_given"])
+        self.assertIn("c:GSV = { te_ls_play_on_as = { TAG = GUS } }", bodies["te_ls_told_east_joins"])
+        self.assertIn("NOT = { this = ROOT }", bodies["te_ls_told_superpower"])
+        sent = {f"te_ls_germany.{n}" for n in re.findall(r"te_ls_germany\.(\d+)", told)}
+        self.assertEqual({f"te_ls_germany.{n}" for n in range(5, 12)}, sent)
+        for event in sent:
+            self.assertNotIn("\n\ttrigger = {", self.events[event], f"{event}: false on the day it is sent, it would be dropped")
+            self.assertEqual(1, self.events[event].count("default_option = yes"), event)
+            self.assertNotRegex(self.events[event], r"\n\t\t(?:change_|add_|set_|remove_)", f"{event} only tells")
+
+    def test_a_country_changed_by_another_ones_choice_is_told(self):
+        """te_ls_told.1 to .28: each is sent, each text can be reached, and none of them does anything or can be dropped."""
+        script = "\n".join(read(p) for folder in ("events", "common/scripted_effects") for p in sorted((MOD / folder).glob("*.txt")))
+        told = {name: body for name, body in self.events.items() if name.startswith("te_ls_told.")}
+        self.assertEqual({f"te_ls_told.{n}" for n in range(1, 29)}, set(told))
+        sent = {}
+        for event, what in re.findall(r"te_ls_(?:tell|hear|tell_the_protected) = \{(?: TAG = \w+)? EVENT = (te_ls_told\.\d+) WHAT = (\w+) \}", script):
+            sent.setdefault(event, set()).add(what)
+        for event in re.findall(r"te_ls_play_on_as_told = \{ TAG = \w+ EVENT = (te_ls_told\.\d+) \}", script):
+            sent.setdefault(event, set())
+        self.assertEqual(set(told), set(sent))
+        for event, body in told.items():
+            with self.subTest(event):
+                self.assertNotIn("\n\ttrigger = {", body, "false on the day it is sent, it would be dropped")
+                self.assertEqual(1, body.count("default_option = yes"))
+                self.assertNotRegex(body, r"\n\t\t(?:change_|add_|set_|remove_)", "it only tells")
+                read_here = set(re.findall(r"has_variable = te_ls_told_(\w+)", body))
+                self.assertLessEqual(read_here, sent[event], "a text for something nobody sends")
+                texts = len(re.findall(rf"desc = {re.escape(event)}\.d", body))
+                self.assertLessEqual(len(sent[event] - {"news"}), max(texts, 1), "sent for something it has no text for")
+
+    def test_a_country_changed_a_little_gets_a_notice(self):
+        """Every te_ls_note_ is defined, has text and is sent, and nobody gets a notice and an event for one and the same option."""
+        notes = set(re.findall(r"^te_ls_note_(\w+) = \{", read(MOD / "common/messages/te_ls_told_messages.txt"), re.M))
+        text = read(MOD / "localization/english/te_ls_notes_l_english.yml")
+        for note in sorted(notes):
+            for part in ("name", "desc", "tooltip"):
+                self.assertIn(f"\n notification_te_ls_note_{note}_{part}:0 ", text)
+        sent = set()
+        for path in sorted((MOD / "events").glob("*.txt")):
+            for option in re.findall(r"^\toption = \{\n.*?^\t\}", read(path), re.M | re.S):
+                noticed = re.findall(r"te_ls_notice = \{ TAG = (\w+) NOTE = (\w+) \}", option)
+                sent |= {note for _, note in noticed} | set(re.findall(r"te_ls_notice_\w+ = \{(?: WHO = [\w:]+)? NOTE = (\w+) \}", option))
+                told = set(re.findall(r"te_ls_tell\w* = \{ TAG = (\w+)", option))
+                self.assertFalse(told & {tag for tag, _ in noticed}, option[:80])
+        self.assertEqual(notes, sent)
+
+    def test_whoever_plays_a_country_that_is_annexed_plays_on(self):
+        """An option that annexes a country by event first moves its player to the country that takes it in."""
+        for path in [*sorted((MOD / "events").glob("*.txt")), *sorted((MOD / "common/scripted_effects").glob("*.txt"))]:
+            text = read(path)
+            for found in re.finditer(r"\bannex(?:_with_incorporation)? = c:(\w+)", text):
+                if found[1] in ("GUK", "GFR", "GSV"):  # te_ls_told_zones_join and te_ls_told_east_joins, tested above
+                    continue
+                before = text[max(0, found.start() - 1200):found.start()]
+                self.assertRegex(before, r"play_as = c:|te_ls_play_on_as(?:_told)? = ", f"{path.name}: {found[0]}")
+
     def test_a_sorted_pick_says_how_many(self):
         """Without `max`, an `ordered_` effect runs for every match, and a scope saved in it is the last one, not the first."""
         for path in sorted((MOD / "common").rglob("*.txt")) + sorted((MOD / "events").glob("*.txt")):
