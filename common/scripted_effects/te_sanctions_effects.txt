@@ -76,7 +76,7 @@ te_sx_land_read = {
 		remove_variable = te_sx_vx
 	}
 	te_sx_causes = yes
-	debug_log = "TE_SANCTIONS land_taken by=[THIS.GetCountry.GetNameNoFormatting] cause=[THIS.GetCountry.MakeScope.Var('te_sx_c1').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	debug_log = "TE_SANCTIONS land_taken by=[THIS.GetCountry.GetTagName] cause=[THIS.GetCountry.MakeScope.Var('te_sx_c1').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # ROOT = a play that has just become a war. A cause for whoever opened it, and for nobody who joined it later.
@@ -239,6 +239,16 @@ te_sx_causes = {
 	}
 }
 
+# One line of debug.log for scope:te_sx_s and scope:te_sx_t. The other country goes through a variable, since a scope that
+# script saved prints blank (scripting_best_practices.md, debug_log).
+te_sx_note = {
+	scope:te_sx_s = {
+		set_variable = { name = te_sx_lo value = scope:te_sx_t }
+		debug_log = "TE_SANCTIONS $WHAT$ by=[THIS.GetCountry.GetTagName] on=[THIS.Var('te_sx_lo').GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_variable = te_sx_lo
+	}
+}
+
 # ---- laying and lifting -----------------------------------------------------------
 # scope:te_sx_s has an embargo on scope:te_sx_t, which has given cause: it is on record as sanctions.
 te_sx_record = {
@@ -268,7 +278,7 @@ te_sx_record = {
 				trigger_event = { id = te_sx_events.1 days = 2 }
 			}
 		}
-		debug_log = "TE_SANCTIONS laid by=[SCOPE.sCountry('te_sx_s').GetNameNoFormatting] on=[SCOPE.sCountry('te_sx_t').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		te_sx_note = { WHAT = laid }
 		# Last, since it goes through scope:te_sx_t itself.
 		scope:te_sx_s = { te_sx_refund = yes }
 	}
@@ -324,7 +334,7 @@ te_sx_forget = {
 # organization or the UN is theirs to lift. Scope: scope:te_sx_s, with scope:te_sx_t.
 te_sx_end = {
 	te_sx_forget = yes
-	debug_log = "TE_SANCTIONS cause_gone by=[SCOPE.sCountry('te_sx_s').GetNameNoFormatting] on=[SCOPE.sCountry('te_sx_t').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	te_sx_note = { WHAT = cause_gone }
 	if = {
 		limit = {
 			te_sx_in_joint = no
@@ -373,7 +383,7 @@ te_sx_maker_month = {
 							NOT = { has_war_with = scope:te_sx_t }
 							scope:te_sx_t = { te_sx_cause_for = { S = scope:te_sx_s } }
 						}
-						debug_log = "TE_SANCTIONS lost by=[SCOPE.sCountry('te_sx_s').GetNameNoFormatting] on=[SCOPE.sCountry('te_sx_t').GetNameNoFormatting] though the cause stands, date=[TimeKeeper.GetCurrentDate.GetString]"
+						te_sx_note = { WHAT = lost }
 					}
 				}
 				else_if = {
