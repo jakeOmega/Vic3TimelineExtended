@@ -13,11 +13,68 @@ te_modern_start_religious_town_here = {
 			}
 		}
 		set_variable = { name = te_modern_start_keep_off value = flag:pm_secular_society }
+		owner = { set_variable = te_modern_start_count_clergy }
 		if = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_decentralized_religious_structures } } }
 			te_activate_production_method = { BUILDING = building_urban_center PM = pm_decentralized_religious_structures }
 		}
 	}
+}
+
+# No scope, each month of 2026. The Devout's pull follows a state's town clergy (te_ig_attraction_refresh), and the opening census
+# counts them before these towns have hired any. The main mod counts again at a state's pulse in the second half of the year at the
+# earliest, so here they are counted as they are hired, by the main mod's own rule (te_demog_sk_walk_pop)
+te_modern_start_town_clergy = {
+	every_country = {
+		limit = { has_variable = te_modern_start_count_clergy }
+		set_local_variable = { name = te_sk_cw value = 0 }
+		every_scope_state = {
+			limit = {
+				has_variable = te_dg_sk_w
+				has_variable = te_dg_towncl
+			}
+			change_local_variable = { name = te_sk_cw add = var:te_dg_sk_w }
+			set_local_variable = { name = te_modern_start_clergy value = 0 }
+			every_scope_pop = {
+				limit = {
+					is_pop_type = clergymen
+					is_employed = yes
+					NOT = { pop_employment_building_group = bg_manor_houses }
+				}
+				change_local_variable = { name = te_modern_start_clergy add = workforce }
+			}
+			set_variable = { name = te_dg_towncl value = local_var:te_modern_start_clergy }
+		}
+		if = {
+			limit = { local_var:te_sk_cw > 0 }
+			te_ig_attraction_refresh = yes
+		}
+	}
+	set_global_variable = { name = te_modern_start_clergy_ut value = 0 }
+	set_global_variable = { name = te_modern_start_pull_ut value = 0 }
+	s:STATE_UTAH.region_state:USA ?= {
+		if = {
+			limit = { has_variable = te_dg_towncl }
+			set_global_variable = { name = te_modern_start_clergy_ut value = var:te_dg_towncl }
+		}
+		if = {
+			limit = { has_variable = te_ig_clergy }
+			set_global_variable = { name = te_modern_start_pull_ut value = var:te_ig_clergy }
+		}
+	}
+	set_global_variable = { name = te_modern_start_clergy_vt value = 0 }
+	set_global_variable = { name = te_modern_start_pull_vt value = 0 }
+	s:STATE_VERMONT.region_state:USA ?= {
+		if = {
+			limit = { has_variable = te_dg_towncl }
+			set_global_variable = { name = te_modern_start_clergy_vt value = var:te_dg_towncl }
+		}
+		if = {
+			limit = { has_variable = te_ig_clergy }
+			set_global_variable = { name = te_modern_start_pull_vt value = var:te_ig_clergy }
+		}
+	}
+	debug_log = "TE_MODERN_START town clergy date=[TimeKeeper.GetCurrentDate.GetString] utah=[GetGlobalVariable('te_modern_start_clergy_ut').GetValue|0] utah_pull=[GetGlobalVariable('te_modern_start_pull_ut').GetValue|2] vermont=[GetGlobalVariable('te_modern_start_clergy_vt').GetValue|0] vermont_pull=[GetGlobalVariable('te_modern_start_pull_vt').GetValue|2]"
 }
 
 # No scope. February 1, 2026: Utah's towns should have their clergy and Vermont's none. The variables have done their work by then

@@ -136,6 +136,7 @@ te_modern_start_month = {
 			te_modern_start_log_cut_off = yes
 			te_modern_start_log_poor = yes
 			te_modern_start_log_party_unions = yes
+			te_modern_start_town_clergy = yes
 		}
 		if = {
 			limit = {
