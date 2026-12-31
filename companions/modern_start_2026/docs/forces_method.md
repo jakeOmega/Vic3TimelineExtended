@@ -70,6 +70,32 @@ days. In the fifth test game 374 ships in April were 232 in September, and all 1
 as in the 1946 start. The lasting answer is later technologies in the ships' `is_obsolete`, in the main mod. Not yet played: see
 whether it also holds ships that are *very* obsolete, such as the conventional carriers and submarines of most countries.
 
+## Supply ships
+
+A fleet at sea and an army overseas live on supply ships, which wait in a pool of the country's. The game opens every country with none.
+Its shipyards build them, slowly: on February 1 of the twenty-fifth test game China had 343, Britain 14 and the United States none, and
+the American yards built none all year, because the AI had stopped the queue. In every December save of games 20 to 25 the
+27 American ships stationed abroad had run out of supplies and organization, both at zero.
+
+So each navy opens with enough for all its fleets to be at sea at once:
+
+- **What a fleet uses** (`use` in `data/supply_ships.csv`) is the supply its ships used in port in a week, read from saves: January 8 of the
+  ninth test game, December 1 of the twenty-fifth for Russia, whose fleets were moving in January. At sea it is five times that.
+- **Ships** = use at sea x distance / 500, what one carries, up to the next ten and at least 20. China's 30 ships off Arabia, 3,118 away, had 1,652 where
+  this gives 1,800, and nearer fleets often need less, because friendly ports on the way help.
+- **Distance** (`reach`) is a judgment: 3,000, about what the American and Chinese fleets sailed in those games, for the 14 navies
+  that send ships across oceans, and 1,000 for the others. The United States gets 4,100, China 2,660, Russia 1,830, Britain 450.
+- **Armies need far more.** At what its army uses at home, an American battalion of 5,000 men 2,800 away takes about 270 supply ships, so
+  4,100 carry about 75,000 men while the fleets stay in port. This is an estimate: no test game had an army overseas.
+
+A pool costs money, 1.2 a ship a week, and ship construction, 0.0075 points a ship, or it shrinks by up to a twentieth a week. About 20 navies,
+Australia's, Canada's and North Korea's among them, had no shipyard, so they could neither keep a pool nor repair a warship. Each opens with one
+level at its naval base, which the economy model doesn't count. Run `tools/build_supply_ships.py` again after `build_economy.py`: it gives a yard only to
+those that still have none. A yard with a stopped queue does keep up the pool: Ukraine's 23 were still there after five months.
+
+Fleets and armies themselves open with full supplies. Not yet played: the check `modern_start_supply_ships` in February and September says whether the pools are kept
+up, and logs the idle ships of four countries. An AI that has over 1.5 times what it wants stops building, and over twice, scraps ten at a time.
+
 ## Nuclear weapons
 
 - **Warheads** are SIPRI's military stockpiles for January 2026

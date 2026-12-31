@@ -23,7 +23,7 @@ class ModernStartForcesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Not build_economy, which needs SciPy: CI has none
-        with mock.patch.object(shared, "TOOLS", ("build_map", "build_nations", "build_people")):
+        with mock.patch.object(shared, "TOOLS", ("build_map", "build_nations", "build_people", "build_supply_ships")):
             cls.tools = shared.load_tools()
         cls.script = read(MOD / "common" / "scripted_effects" / "te_modern_start_forces.txt")
         cls.values = read(MOD / "common" / "script_values" / "zz_te_modern_start_forces_values.txt")
@@ -138,6 +138,22 @@ class ModernStartForcesTest(unittest.TestCase):
         self.assertEqual(AT_WAR, {row["tag"] for row in self.rows if row["front"]})
         for path in ("common/history/military_deployments/te_modern_start_forces.txt", "events/te_modern_start_forces_events.txt"):
             self.assertEqual(AT_WAR, set(re.findall(r"te_modern_start_to_front = \{ TAG = (\w+) \}", read(MOD / path))), path)
+
+    def test_every_navy_opens_with_supply_ships_and_a_shipyard(self):
+        tool = self.tools["build_supply_ships"]
+        self.assertEqual([], tool.problems())
+        for path, text in tool.outputs().items():
+            self.assertEqual(text, read(path), "run tools/build_supply_ships.py")
+        table = read(tool.GAME_FILE)
+        yards = set(re.findall(r"te_modern_start_navy_yard = \{ TAG = (\w+)", table))
+        self.assertEqual({row["tag"] for row in self.rows if row["kind"] == "fleet"}, set(re.findall(r"te_modern_start_supply = \{ TAG = (\w+)", table)))
+        self.assertEqual(set(tool.fleets()) - tool.builders(), yards)
+        self.assertIn("USA", tool.builders())
+
+    def test_supply_ships_carry_what_the_table_reckons_with(self):
+        types = json.loads((REPO / "vanilla_parsed" / "common" / "ship_types.json").read_text(encoding="utf-8"))
+        self.assertEqual(["=", str(self.tools["build_supply_ships"].CARRIES)],
+                         types["ship_type_supply_ship"][1]["modifier"][1]["ship_supply_capacity_add"])
 
     def test_every_force_names_a_source_or_says_why_not(self):
         self.assertEqual([], [f"{row['tag']} {row['name']}" for row in self.rows if not row["sources"] and not row["note"]])
