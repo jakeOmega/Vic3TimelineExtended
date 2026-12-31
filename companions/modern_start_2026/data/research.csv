@@ -1,0 +1,26 @@
+tag,technology,percent,sources,note
+SKO,generative_ai,30,ai_index_2026_ch1,"8 notable models in 2025, third in the world"
+FRA,generative_ai,20,ai_index_2026_ch1,One notable model in 2025
+GBR,generative_ai,20,ai_index_2026_ch1,One notable model in 2025
+USA,ai_agents,40,ai_index_2026_ch1;mckinsey_ai_2025,"The most notable models; in a worldwide survey 23% of organizations were scaling agents somewhere and 39% trying them"
+USA,autonomous_vehicles,40,waymo_2025;eweek_waymo_2025,"Waymo: over 14 million driverless trips in 2025, about 450,000 a week at the end"
+CHI,autonomous_vehicles,35,baidu_q3_2025,"Apollo Go: 250,000 driverless rides a week in October 2025, in 22 cities, some abroad"
+USA,quantum_computing,20,epo_oecd_quantum_2025,31% of patent families in 2020-2024 and about 60% of all funding
+CHI,quantum_computing,15,epo_oecd_quantum_2025,Next after Japan among the national filers
+JAP,quantum_computing,15,epo_oecd_quantum_2025,The second-largest national filer
+CAN,quantum_computing,10,epo_oecd_quantum_2025,The most specialized in quantum patents; second in funding
+GBR,quantum_computing,10,epo_oecd_quantum_2025,The second most specialized; third in funding
+CHI,quantum_communications,40,jamestown_quantum,"A fiber network of over 10,000 km and two satellites; the United States had neither"
+CHI,advanced_fission,40,power_china_nuclear,"A pebble-bed plant in commercial operation since December 2023, a thorium reactor since October 2023, a fast reactor on test"
+RUS,advanced_fission,40,wna_fast_reactors,"Two sodium-cooled fast reactors on the grid, and a lead-cooled one under construction since 2021"
+USA,advanced_fission,10,wna_fast_reactors,A sodium-cooled reactor whose construction permit came in 2026
+USA,fusion_power,10,f4e_fusion_2025,6.9 billion euros of private money by November 2025: 53% of the world's
+CHI,fusion_power,10,f4e_fusion_2025,4.4 billion euros: 34% of the world's
+USA,genetic_engineering,20,sciam_casgevy,The first approved CRISPR medicine is by Vertex of Boston and CRISPR Therapeutics of Switzerland
+GBR,genetic_engineering,15,sciam_casgevy,"The first country to approve a CRISPR medicine, in November 2023"
+USA,brain_computer_interfaces,10,rnz_bci_2025,"Neuralink and Synchron: about a dozen people with implants in America by mid-2025"
+CHI,brain_computer_interfaces,10,rnz_bci_2025,"Beinao-1: five people with implants by May 2025"
+SGP,lab-grown_food,30,gfi_cultivated_meat;vegconomist_approvals,"On sale; the first country to approve any, in 2020"
+USA,lab-grown_food,15,gfi_cultivated_meat,May be sold
+AST,lab-grown_food,15,gfi_cultivated_meat,May be sold
+EST,universal_digital_identity,40,e_estonia_eid;wp_estonia_2023,Every Estonian has a state-issued digital identity; over half of the votes of 2023 were cast online

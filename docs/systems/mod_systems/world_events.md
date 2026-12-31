@@ -43,6 +43,8 @@ the window, `te_wr_` a record, `te_wy_` a year of the calendar. Every variable i
   or humanitarian winner while we are at war. Accepting also costs 10 legitimacy for four years. Refusing keeps the
   legitimacy and forgoes the rest, upsets the Intelligentsia and takes 20 off our appeal to them. Any other win offers
   no refusal, since there would be no reason for one.
+- **Living people** a start places carry `te_wp_plain`: they win like anyone, but never awkwardly, and the event's flavor
+  isn't in their voice.
 - **Who is told** is decided in one place, the end of `te_wp_give`: the winner's player gets an event, every other
   player a feed message. The setting the owner may want goes there.
 
@@ -55,7 +57,7 @@ section and the top-bar alert Bids Open. It reads `GetPlayer` only.
   one a year), `te_we_shown` (records, newest first, 60 at most), `te_we_past_1` to `_4` (each card's last three) and
   `te_we_bid_<event>`. `te_we_month` rewrites it monthly. `te_we_ready` guards every read before the first month.
 - **The clock.** `te_we_month_on_action` (`on_monthly_pulse`) ticks the hosted events (`ch_we_monthly`), then writes the
-  calendar. The Fair and the Games are founded once any country knows Mass Media (the Electric Telegraph under the early
+  calendar. It marks no call for an event whose host is chosen, however far off. The Fair and the Games are founded once any country knows Mass Media (the Electric Telegraph under the early
   unlock), when Cultural Hegemony can open and someone can bid; until then a card says what it waits for.
 - **A card's state** is a script value: `te_we_<event>_mode` (0 not founded, 1 waiting, 2 bids open, 3 another host
   builds, 4 we build, 5 our year; the Games also 6, a host will be drawn since nobody can bid yet) and `te_wp_mode` (0 off, 1 waiting to be founded, 2 founded).

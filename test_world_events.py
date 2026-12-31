@@ -146,6 +146,12 @@ class WindowTest(unittest.TestCase):
             self.assertNotRegex(block(EFFECTS, name), r"var:te_wy_y = \{")
             self.assertRegex(block(EFFECTS, name), r"(?s)var:te_wy_y >= (\S+)\s*var:te_wy_y <= \1")
 
+    def test_a_chosen_host_leaves_no_call_on_the_calendar(self):
+        """The 1946 and 2026 starts choose some hosts more than ch_we_build_months ahead."""
+        self.assertRegex(block(EFFECTS, "te_we_mark"), r"global_var:ch_we_\$E\$_stage < 2")
+        calls = re.findall(r"te_we_mark = \{ E = (\w+) N = (\d) K = \d CYCLE", EFFECTS)
+        self.assertEqual(set(calls), {("fair", "1"), ("games", "2"), ("cup", "3")})
+
     def test_nothing_is_said_before_there_is_something_to_say(self):
         self.assertLess(block(CUSTOM, "te_wp_founder_line").index("te_wp_founder_none"),
                         block(CUSTOM, "te_wp_founder_line").index("te_wp_founder_gone"))

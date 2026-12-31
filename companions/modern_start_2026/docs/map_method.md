@@ -57,3 +57,25 @@ Left out so far: Kachin and the smaller armed groups of Myanmar, Transnistria an
 
 A claim covers a whole state region, so some reach land nobody disputes: Ukraine's reaches Russia's own Rostov oblast,
 Syria's reaches northwest Iraq, and China's on Arunachal Pradesh reaches Bhutan.
+
+## Canals
+
+Suez (Egypt), Panama (Panama) and Kiel (Germany) stand on January 1, 2026, in `common/history/buildings/te_modern_start_canals.txt`. In the
+saves of test games 10, 13, 20, 23 and 25 the list of straits held only the nine natural ones, so every ship between Asia and Europe went
+round Africa and every ship between the two American coasts round Cape Horn.
+
+- **Who owns and pays.** The state. Each canal employs 5,000 people and uses 10 tools and 15 coal a week. It gives its owner 100 prestige and
+  its state more immigrants.
+- **Tolls.** None at the start. A country charges tolls only where it has a naval fortification on the shore, and no canal state opens with
+  one, so ships pass free and the owners earn nothing. A save still lists `low_tolls` for every strait. An owner that builds one can charge
+  5% of the goods' value, doubled because one country holds both shores, raise the tolls, shut out warships or close the canal.
+- **Trade.** Distance makes trade centers choose nearer partners and use more merchant marine: 15% more for each multiple of the expected
+  distance. Shorter routes should move trade toward Asia with Europe, and need fewer supply ships.
+- **To check in a game.** `TE_SELF_CHECK OK modern_start_canals` as the campaign opens. In a save, `strait_manager` lists `canal_suez`,
+  `canal_panama` and `canal_kiel`. Then, against the last game without canals: Egypt's and Panama's income and GDP, trade centers losing
+  money, the price and demand of merchant marine, prices of oil and electronics in Europe, whether an AI closes a canal or sets high tolls,
+  and whether Russia, Ukraine, Israel or Iran is shut out of Suez.
+- **First game with canals (run 30, to September 5, 2026).** All three stayed open to everyone. Singapore was the only country with a naval
+  fortification on a strait, as in the games before. Its tolls at Malacca from Europe, Russia and the Mediterranean were about 540,000 a week
+  in July, against about 20,000 in runs 24 and 25, so ships between Asia and Europe now take Suez. No clear change beyond the spread between
+  games in the GDP of Egypt, Panama and Germany, European oil and electronics prices, merchant marine, or trade centers losing money.

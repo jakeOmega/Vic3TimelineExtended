@@ -1,0 +1,63 @@
+﻿# What the 2026 start's schools offer beyond the law. docs/services_method.md
+
+# No scope, while history loads. The main mod asks every country about free tuition, guaranteed places and adult education in its
+# first months (te_schooling_events.1 to .3): in the twenty-fifth test game 150, 23 and 102 AI countries took them up in 2026. By
+# then each had settled these questions, so they count as asked: the main mod's own second chance (te_edu_again_tuition_free and
+# the two after it) can bring each back once five years have passed
+te_modern_start_schooling = {
+	te_modern_start_schooling_acts = yes
+	every_country = {
+		set_variable = te_edu_offered_tuition_free
+		set_variable = te_edu_offered_guaranteed_places
+		set_variable = te_edu_offered_adult_education
+		set_variable = { name = te_ap_recent_petition years = 5 }
+	}
+}
+
+# Guaranteed Places needs the full demographics rule: without it the game refuses the amendment, and nobody is asked either
+te_modern_start_schooling_act = {
+	c:$TAG$ ?= {
+		active_law:lawgroup_education_system ?= {
+			add_amendment = { type = amendment_$ACT$ sponsor = PREV.ig:$SPONSOR$ cooldown = 60 }
+		}
+	}
+}
+
+# No scope, two months in
+te_modern_start_schools_selfcheck = {
+	if = {
+		limit = {
+			c:GER ?= {
+				te_modern_start_has_schooling = { ACT = tuition_free_higher_education }
+				te_modern_start_has_schooling = { ACT = adult_education }
+				OR = {
+					te_demog_effects_run = no
+					te_modern_start_has_schooling = { ACT = guaranteed_places }
+				}
+			}
+			c:PER ?= { te_modern_start_has_schooling = { ACT = tuition_free_higher_education } }
+			c:USA ?= {
+				te_modern_start_has_schooling = { ACT = adult_education }
+				NOR = {
+					te_modern_start_has_schooling = { ACT = tuition_free_higher_education }
+					te_modern_start_has_schooling = { ACT = guaranteed_places }
+				}
+			}
+			c:ITA ?= {
+				NOR = {
+					te_modern_start_has_schooling = { ACT = tuition_free_higher_education }
+					te_modern_start_has_schooling = { ACT = guaranteed_places }
+					te_modern_start_has_schooling = { ACT = adult_education }
+				}
+			}
+			c:CHI ?= {
+				has_any_langreform_academy_amendment = yes
+				has_any_langreform_minority_amendment = yes
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_schooling date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_schooling (Germany should have free tuition, guaranteed places and adult education, Iran free tuition, the United States adult education alone, Italy none, and China both a language academy and a policy on minorities: te_modern_start_schooling or history/extra_history.txt did not take, or the main mod asked again)"
+	}
+}

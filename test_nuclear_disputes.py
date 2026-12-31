@@ -491,6 +491,48 @@ class TestDeployment(unittest.TestCase):
                       " set_variable = { name = nd_crisis_dispute value = 2 } } }", body)
 
 
+class TestAICoercionIsRare(unittest.TestCase):
+    """Owner, 2026-12-31: the AI makes a threat that isn't in defence extremely rarely, and only when everything
+    about the situation favours it. The player's own action asks none of it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.triggers = strip_comments(read(TRIGGERS))
+        cls.favored = squash(block(cls.triggers, "nd_ai_coercion_favored"))
+
+    def test_every_threat_passes_one_of_the_two_gates(self):
+        self.assertIn("OR = { nd_ai_threat_is_defensive = { TARGET = $TARGET$ } nd_ai_coercion_favored = { TARGET = $TARGET$ } }",
+                      squash(block(self.triggers, "nd_ai_would_warn")))
+
+    def test_only_defence_is_exempt(self):
+        body = squash(block(self.triggers, "nd_ai_threat_is_defensive"))
+        self.assertEqual(re.findall(r"(nd_\w+) = \{ (?:TARGET|ENEMY)", body),
+                         ["nd_dispute_guarantee_against", "nd_dispute_peacetime_strike_by", "nd_enemy_threatens_existence",
+                          "nd_enemy_threatens_existence_in_play", "nd_core_threatened_by"])
+
+    def test_what_must_favour_it(self):
+        for line in ("has_variable = nd_ai_coercion_window", "nd_taboo_price_value < nd_taboo_ai_loosen_line",
+                     "infamy < infamy_threshold:infamous", "nd_regime_is_restraint = no",
+                     "country_rank >= $TARGET$.country_rank", "nd_believed_armed = no",
+                     "NOT = { nd_has_armed_friend_against = { AGAINST = scope:nd_issuer } }",
+                     "nd_threat_backed = { TARGET = $TARGET$ }", "nd_yield_pressure_value >= nd_ai_coercion_pressure_line"):
+            self.assertIn(line, self.favored)
+
+    def test_armed_friends(self):
+        body = squash(block(self.triggers, "nd_has_armed_friend_against"))
+        for line in ("nd_has_armed_guarantor_against = { AGAINST = $AGAINST$ }", "has_treaty_alliance_with",
+                     "has_treaty_defensive_pact_with", "is_in_same_power_bloc", "relations_threshold:friendly"):
+            self.assertIn(line, body)
+
+    def test_the_window_is_rolled_with_the_half_yearly_review(self):
+        body = squash(block(strip_comments(read(DETERRENCE_EFFECTS)), "nd_monthly_update"))
+        self.assertIn("nd_ai_review_posture = yes random = { chance = nd_ai_coercion_window_percent"
+                      " set_variable = { name = nd_ai_coercion_window value = 1 days = 180 } }", body)
+
+    def test_the_player_is_not_held_back(self):
+        self.assertNotIn("nd_ai_", block(self.triggers, "nd_can_open_crisis_against"))
+
+
 class TestAILicences(unittest.TestCase):
     """The AI's warnings over codes 7–10 (rulings R8, revised in the final
     review): licensed by the code the crisis would classify as, not the

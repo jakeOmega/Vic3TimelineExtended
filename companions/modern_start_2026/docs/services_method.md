@@ -1,7 +1,8 @@
 # Government services, 2026: the method
 
 `tools/build_services.py` gives each country the levels of its institutions and writes
-`common/history/countries/zz_te_modern_start_services.txt`. `build_services.py report` lists every country's levels, what
+`common/history/countries/zz_te_modern_start_services.txt`. It also writes `common/scripted_effects/te_modern_start_schooling_table.txt`
+from `data/schooling.csv`, what each country's schools offer beyond the law. `build_services.py report` lists every country's levels, what
 they cost and the offices they need. Treasuries are in `data/budgets.csv` ([budgets_method.md](budgets_method.md)), so the
 `treasury` column of `data/services.csv` stays blank.
 
@@ -43,6 +44,35 @@ start's: 1 is a service that barely runs, 2 one that reaches part of the country
 - The figures are each source's latest, mostly 2023 to 2025; a few small countries' are older. Sources are in
   `data/sources/services.csv`. Eight unrecognized governments have none, and their levels are judgments, as are North Korea's
   and Taiwan's.
+
+## Free universities, guaranteed places and adult education
+
+The main mod asks every country about these three in its first months (`te_schooling_events.1` to `.3`). In 2026 each had settled them long
+ago, so all three count as asked everywhere (`te_modern_start_schooling`). Each can come back from 2031, at the main mod's 2.5% a year.
+`data/schooling.csv` has the countries that open with an amendment, each with a source:
+
+- **`tuition`, Tuition-Free Higher Education (51 countries)**: public universities charge their own citizens no tuition for a first degree.
+  Fees for registration, for foreigners, for evening or English courses, or for studying too long don't count against it, and neither do
+  entrance exams that few pass. Left out, because many of their own students pay: Russia, Kenya, Uganda, Tanzania, Kazakhstan, Croatia,
+  Lithuania and other countries with free places for the best only; Chile and Trinidad and Tobago, by family income; France, Belgium,
+  Italy, Spain and Luxembourg, low but real fees; Britain, where only Scotland is free; Turkmenistan, which has let universities charge
+  since 2021. Qatar, Oman, Bahrain and Fiji are left out because no source found says either way. Libya, Iraq, the Emirates, Brunei,
+  Panama and North Korea rest on one source each.
+- **`adults`, Adult Education (51)**: a public open or distance university, or 15% or more of people from 25 to 64 in training in the last
+  four weeks (Eurostat, 2025). The United States has neither, but federal law pays for adult classes in every state. Iran's open
+  university is public too, but the amendment can't sit on Religious Schools. Many countries outside Europe have adult classes no source
+  here counts.
+- **`places`, Guaranteed Places (2)**: Germany and Austria, where the law gives a training place to those who find no apprenticeship. The
+  European Union's Youth Guarantee isn't enough: it is a recommendation, and a job offer meets it. The amendment needs the full
+  demographics rule and Compulsory Secondary Education.
+
+Tuition-Free Higher Education adds 15% to what universities do and to what the schools cost, Adult Education 10% to the schools' cost, and
+Guaranteed Places 30%.
+
+China, Vietnam and Laos have State-Led Language Reform, where the main mod also asks who keeps the standard and how to treat minority
+languages. China has a law on the standard language that the state enforces, and since January 1, 2026 no longer allows schooling in a
+minority language. Vietnam and Laos have scholars' institutes without such powers (a judgment), and teach in the national language alone,
+small pilots aside. `common/history/extra_history.txt` sets these by hand.
 
 ## What they cost
 

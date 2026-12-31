@@ -76,6 +76,10 @@ GLOBAL = {
 		set_variable = { name = is_world_first_nuclear_power value = yes }
 	}
 	set_global_variable = { name = world_first_nuclear_weapon value = yes }
+	# Hiroshima and Nagasaki. Without these the next strike is told as the first in history (nuclear_weapon_events.17), and
+	# the nuclear entry says that none was ever used in war. The years of restraint then count from 0 here
+	set_global_variable = { name = world_first_nuclear_weapon_used value = yes }
+	set_global_variable = { name = nd_taboo_last_use_year value = 1945 }
 	# Vanilla's flu pandemic (plague.1) waits for 1957 (te_late_start_flu_may_come): in the fifth long game of December 27,
 	# 2026 it broke out in 1949 and reached 131 states
 	set_global_variable = spanish_flu

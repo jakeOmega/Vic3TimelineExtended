@@ -649,6 +649,12 @@ te_late_start_united_nations = {
 				game_date < 1947.1.1
 				has_global_variable = un_founded
 			}
+			# The International Court of Justice is part of the Charter. Its judges were elected on February 6, 1946, and it
+			# first sat in April. The main mod founds it only with the first ruling that a country accepts
+			if = {
+				limit = { NOT = { has_global_variable = un_agency_icj } }
+				set_global_variable = un_agency_icj
+			}
 			# The founder has its seat already
 			if = {
 				limit = { NOT = { has_global_variable = te_late_start_un_founded } }
