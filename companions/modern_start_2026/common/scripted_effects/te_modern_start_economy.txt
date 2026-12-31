@@ -41,6 +41,50 @@ te_modern_start_steady_unions = {
 	}
 }
 
+# No scope, while history loads. The unions of these one-party states are the ruling party's: it leads the only federation there is
+# (docs/economy_method.md). The main mod then moves their approval toward the party's each month
+te_modern_start_party_led_unions = {
+	te_modern_start_party_leads_unions = { TAG = CHI }
+	te_modern_start_party_leads_unions = { TAG = VNM }
+	te_modern_start_party_leads_unions = { TAG = LAO }
+	te_modern_start_party_leads_unions = { TAG = CUB }
+	te_modern_start_party_leads_unions = { TAG = NKO }
+}
+
+te_modern_start_party_leads_unions = {
+	c:$TAG$ ?= {
+		active_law:lawgroup_labour_associations ?= {
+			add_amendment = { type = amendment_party_led_unions sponsor = PREV.ig:ig_trade_unions cooldown = 60 }
+		}
+	}
+}
+
+# No scope, monthly in the first year. For each country with such unions: what they show, what they would without the party, the
+# party's own approval and what it moved. For China also what they would show without te_modern_start_party_unions
+te_modern_start_log_party_unions = {
+	every_country = {
+		limit = { te_plu_attached = yes }
+		debug_log = "TE_MODERN_START party unions [THIS.GetCountry.GetTagName] show=[THIS.ScriptValue('te_modern_start_unions_show')|1] own=[THIS.ScriptValue('te_plu_unions_own')|1] party=[THIS.ScriptValue('te_plu_party_approval')|1] without_bonus=[THIS.ScriptValue('te_modern_start_unions_without_bonus')|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# No scope. February 1, 2026: do the five still have the amendment that history gave them?
+te_modern_start_party_unions_check = {
+	if = {
+		limit = {
+			c:CHI ?= { te_plu_attached = yes }
+			c:VNM ?= { te_plu_attached = yes }
+			c:LAO ?= { te_plu_attached = yes }
+			c:CUB ?= { te_plu_attached = yes }
+			c:NKO ?= { te_plu_attached = yes }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_party_unions"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_party_unions (China, Vietnam, Laos, Cuba or North Korea lacks Party-Led Unions: see which the TE_MODERN_START party unions lines leave out, and whether its laws still are Single-Party State and State-Controlled Unions)"
+	}
+}
+
 # No scope, while history loads. The act a central bank already answers to (data/mandates.csv). The bank runs it from the first
 # day, without the main mod's year of waiting, and lenders have long believed an inflation target. Without an act, the main mod
 # asks what the bank is for as the campaign opens (te_mandate.1)

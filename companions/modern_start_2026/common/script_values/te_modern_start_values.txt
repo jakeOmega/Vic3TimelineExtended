@@ -166,3 +166,28 @@ te_modern_start_community_start = -20
 
 # State scope; reads scope:te_modern_start_community, a culture. How far its community here stands from that acceptance
 te_modern_start_community_delta = { value = "cultural_acceptance_delta(scope:te_modern_start_community)" }
+
+# Country scope: the approval of the trade unions
+te_modern_start_unions_show = {
+	value = 0
+	ig:ig_trade_unions ?= { add = ig_approval }
+}
+
+# Country scope, with Party-Led Unions: the same if te_modern_start_party_unions (9 points) were gone and the party made up what it can
+te_modern_start_unions_without_bonus = {
+	value = te_plu_unions_own
+	if = {
+		limit = { ig:ig_trade_unions ?= { has_modifier = te_modern_start_party_unions } }
+		subtract = 9
+	}
+	add = {
+		value = te_plu_party_approval
+		subtract = te_plu_unions_own
+		if = {
+			limit = { ig:ig_trade_unions ?= { has_modifier = te_modern_start_party_unions } }
+			add = 9
+		}
+		min = -10
+		max = te_plu_max
+	}
+}

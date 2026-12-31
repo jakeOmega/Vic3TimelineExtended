@@ -204,6 +204,8 @@ GLOBAL = {
 	te_modern_start_central_bank_acts = yes
 	# Free universities, guaranteed places and adult education
 	te_modern_start_schooling = yes
+	# Whose unions the ruling party leads
+	te_modern_start_party_led_unions = yes
 	# Culture merges complete before the start: data/merged_cultures.csv, which the tools give the people, leaders and
 	# homelands by. Then the main mod's monthly upkeep, so that no country opens with a primary culture nobody has: the
 	# old parts of these nine, and the merged cultures the main mod adds to definitions such as Canada's.

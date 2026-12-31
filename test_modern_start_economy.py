@@ -612,5 +612,27 @@ class ProductionMethods(unittest.TestCase):
         self.assertEqual([], [t for t in tags if f"region_state:{t} " not in text])
 
 
+class PartyLedUnions(unittest.TestCase):
+    def test_the_five_have_the_laws_it_needs(self):
+        """Without either law the game leaves the amendment out and says nothing."""
+        effects = (MOD / "common/scripted_effects/te_modern_start_economy.txt").read_text(encoding="utf-8-sig")
+        tags = re.findall(r"te_modern_start_party_leads_unions = \{ TAG = (\w+) \}", effects)
+        self.assertEqual({"CHI", "VNM", "LAO", "CUB", "NKO"}, set(tags))
+        history = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/countries").glob("*.txt"))
+        for tag in tags:
+            block = "".join(re.findall(rf"^\tc:{tag} \?= \{{\n(.*?)^\t\}}", history, re.S | re.M))
+            for law in ("law_single_party_state", "law_corporatized_unions"):
+                self.assertIn(f"activate_law = law_type:{law}\n", block, tag)
+            self.assertGreater(len(re.findall(r"add_ruling_interest_group = yes", block)), 1, f"{tag}: nobody for the unions to follow")
+            self.assertIn(f"c:{tag} ?= {{ te_plu_attached = yes }}", effects)
+
+    def test_the_log_takes_off_chinas_whole_bonus(self):
+        modifiers = (MOD / "common/static_modifiers/te_modern_start_modifiers.txt").read_text(encoding="utf-8-sig")
+        bonus = re.search(r"^te_modern_start_party_unions = \{.*?interest_group_approval_add = (\d+)", modifiers, re.S | re.M)[1]
+        value = (MOD / "common/script_values/te_modern_start_values.txt").read_text(encoding="utf-8-sig").split(
+            "te_modern_start_unions_without_bonus = {")[1].split("\n}")[0]
+        self.assertEqual([bonus, bonus], re.findall(r"(?:subtract|add) = (\d+)", value))
+
+
 if __name__ == "__main__":
     unittest.main()
