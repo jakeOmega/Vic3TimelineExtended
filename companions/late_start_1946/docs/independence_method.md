@@ -91,15 +91,23 @@ and Canada has three levels of trade centers. By a rough model of that save's pr
 million a year in Britain's market, 30 in a market of their own, and 36 with 40 levels of trade centers. Morocco, the Sudan and
 Tunisia, which left larger markets in 1956 with trade centers given by script, lost half to four fifths of their GDP.
 
-So Canada stays in Britain's market, through a pact that only script makes (`te_ls_commonwealth_market`,
-`common/diplomatic_actions/te_ls_canada_market.txt`). It is made just before independence. Either country may end it after five
-years; the AI never does. It stands for the wheat contract of 1946, the imperial preference and the war's supply lines. The real
-Canada sent only about a fifth of its exports to Britain in early 1950 and three fifths to the United States: the game's Canada
-has grown its industry for the market it is in, and this keeps that market.
+**No pact keeps it in Britain's market.** A test game of December 31, 2026 freed Canada, Australia, New Zealand and South Africa with
+four forms of market pact, and none held. Canada went from 53.8 million to 37.4 and was back
+at 47.5 two months later, but that was in 1946, before it had built an industry for the British market.
 
-Whether the engine lets a pact hold an independent country in another's market isn't known (vanilla's two market pacts only give a
-subject its own), so there is a way out: two days after independence, if Canada isn't in Britain's market, Britain buys Canada's
-spare oil, grain, fertilizer and copper by treaty from two weeks on (`te_ls_canada_contracts`). It is unplayed as well.
+**So it sells to the United States by treaty** (`te_ls_canada_sell_south`, `.8`), from the first week on: nine tenths of the oil, grain,
+fertilizer, copper, sulfur and iron that Canada can't use, within what the two markets let a treaty move. The sizes are looked at
+again every two weeks at first, then every three months, for ten years.
+
+- **Why America and not Britain:** a goods treaty overseas takes ships, about 0.3 for each unit of oil in the saves of 1965. 20,000
+  oil a week would need some 6,000, and Canada makes 180. Across a land border it takes none.
+- **What it should save:** in the model of January 1951 Canada's farms, mines and factories earn 78 million a year in Britain's market, 30 alone
+  and 63 to 75 with the treaties, depending on how much of its output a treaty may move (a quarter or a half; the game doesn't
+  say). America's own output changes by less than half a percent: it uses 130,000 oil a week and its price is near base.
+- **What Britain loses:** its market made 30,000 of its oil in Canada. By the same model Britain's earn a tenth less (195 to 175 million).
+- **History:** in early 1950 the United States took three fifths of Canada's exports and Britain about a fifth. The pipeline from Alberta to
+  Superior, Wisconsin, was completed that year.
+- The figures here use the model's own prices for Britain; the 125 million above uses the logged ones.
 
 ## Sources
 
@@ -107,6 +115,7 @@ spare oil, grain, fertilizer and copper by treaty from two weeks on (`te_ls_cana
   [the act](https://justice.gc.ca/eng/rp-pr/csj-sjc/constitution/lawreg-loireg/p1t221.html),
   [the Judicial Committee](https://thecanadianencyclopedia.ca/en/article/judicial-committee-of-the-privy-council),
   [trade with Canada, debate of May 1, 1950](https://api.parliament.uk/historic-hansard/commons/1950/may/01/anglo-canadian-trade),
+  [the pipeline of 1950](https://history.alberta.ca/EnergyHeritage/oil/the-leduc-era-1947-to-1970s/scientific-advances-and-pipeline-technology/pipeline-technology.aspx),
   [the plebiscite of 1942](https://en.wikipedia.org/wiki/1942_Canadian_conscription_plebiscite) (Quebec 72% against)
 - Philippines: [Bell Trade Act](https://en.wikipedia.org/wiki/Bell_Trade_Act), [Juan Feleo](https://en.wikipedia.org/wiki/Juan_Feleo)
 - Transjordan: [Treaty of London (1946)](https://en.wikipedia.org/wiki/Treaty_of_London_(1946))

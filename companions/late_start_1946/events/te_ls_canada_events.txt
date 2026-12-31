@@ -2,7 +2,7 @@
 
 # Canada, December 1949. Its Parliament ended appeals to the Privy Council that month, and Westminster let it amend its own
 # constitution. The game calls a dominion a subject and holds its rank down, so this is where Canada becomes a country of its own.
-# Canada asks, Britain answers, and Canada keeps its place in Britain's market and, if it wants, an alliance.
+# Canada asks, Britain answers, and Canada leaves with an alliance, if it wants one, and sells to the United States.
 # Rules: common/scripted_effects/te_ls_canada.txt. Sources: docs/independence_method.md.
 
 # Canada: whether to ask for the rest
@@ -102,6 +102,7 @@ te_ls_canada.2 = {
 			custom_tooltip = te_ls_canada_treaty_tt
 		}
 		change_relations = { country = c:CAN value = 40 }
+		te_ls_notice = { TAG = USA NOTE = canadian_oil }
 		te_ls_canada_tell = { ANSWER = 1 EVENT = te_ls_canada.3 }
 		ai_chance = { base = 30 }
 	}
@@ -239,57 +240,79 @@ te_ls_canada.5 = {
 	immediate = {
 		te_ls_canada_treaty = yes
 		te_ls_canada_own_seat_in_nato = yes
-		te_ls_canada_check_market = yes
 	}
 }
 
-# Self-checks late_start_canada_market and late_start_canada_pact (docs/testing/late-start-1946-playtest.md), two months on
+# Self-checks late_start_canada_sells and late_start_canada_pact (docs/testing/late-start-1946-playtest.md), two months on
 te_ls_canada.6 = {
 	type = country_event
 	hidden = yes
 
 	immediate = {
 		if = {
-			limit = {
-				is_subject = no
-				c:GBR ?= {
-					market.owner ?= this
-					NOT = { has_war_with = ROOT }
+			limit = { te_ls_canada_can_sell_south = yes }
+			set_variable = {
+				name = te_ls_canada_oil_sold
+				value = {
+					value = 0
+					market.mg:oil ?= { add = treaty_exports }
+				}
+			}
+			set_variable = {
+				name = te_ls_canada_oil_left
+				value = {
+					value = 0
+					market.mg:oil ?= {
+						add = market_goods_sell_orders
+						subtract = market_goods_buy_orders
+					}
 				}
 			}
 			if = {
-				limit = { te_ls_canada_in_british_market = yes }
-				debug_log = "TE_SELF_CHECK OK late_start_canada_market"
+				limit = {
+					OR = {
+						var:te_ls_canada_oil_sold > var:te_ls_canada_oil_left
+						var:te_ls_canada_oil_left < 1000
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_canada_sells oil a week by treaty=[THIS.Var('te_ls_canada_oil_sold').GetValue|0] left over=[THIS.Var('te_ls_canada_oil_left').GetValue|0]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN late_start_canada_market (a free Canada isn't in Britain's market: te_ls_commonwealth_market doesn't hold it there, so its oil, nickel and sulfur have no buyers)"
+				debug_log = "TE_SELF_CHECK BROKEN late_start_canada_sells oil a week by treaty=[THIS.Var('te_ls_canada_oil_sold').GetValue|0] left over=[THIS.Var('te_ls_canada_oil_left').GetValue|0]"
+			}
+			remove_variable = te_ls_canada_oil_sold
+			remove_variable = te_ls_canada_oil_left
+		}
+		if = {
+			limit = {
+				is_subject = no
+				global_var:te_ls_canada_wants ?= 1
+				c:GBR ?= { NOT = { has_war_with = ROOT } }
 			}
 			if = {
-				limit = { global_var:te_ls_canada_wants ?= 1 }
-				if = {
-					limit = {
-						any_scope_treaty = {
-							binds = c:GBR
-							any_scope_article = { has_type = defensive_pact }
-						}
+				limit = {
+					any_scope_treaty = {
+						binds = c:GBR
+						any_scope_article = { has_type = defensive_pact }
 					}
-					debug_log = "TE_SELF_CHECK OK late_start_canada_pact"
 				}
-				else = {
-					debug_log = "TE_SELF_CHECK BROKEN late_start_canada_pact (no defensive pact with Britain two months after independence)"
-				}
+				debug_log = "TE_SELF_CHECK OK late_start_canada_pact"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_canada_pact (no defensive pact with Britain two months after independence)"
 			}
 		}
 	}
 }
 
-# Hidden, Canada, two weeks after te_ls_canada.5, only if the market pact didn't hold. No trigger.
+# Hidden, Canada, a week after it is freed and then again and again for ten years: what it sells to the United States. No trigger.
 te_ls_canada.8 = {
 	type = country_event
 	hidden = yes
 
 	immediate = {
-		te_ls_canada_contracts = yes
+		te_ls_canada_sell_south = yes
+		te_ls_canada_look_again = yes
 	}
 }
 

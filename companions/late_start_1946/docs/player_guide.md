@@ -893,10 +893,10 @@ These countries mostly answer for themselves in stories that others begin.
 | Canada | Spring 1949 | A Tenth Province | Whether to take Newfoundland |
 | Canada | December 1949 | The Judges in London | Ask for full independence with an alliance, ask for it without one, or stay a dominion |
 
-A Canada that Britain sets free goes on trading in Britain's market, where its oil, nickel
-and wheat are sold. With an alliance, the two sign a defensive pact for 20 years. After five years
-either of them can end the shared market. Canada's mines and wells then lose most of their
-buyers at once. If Britain is in NATO, Canada takes a seat of its own there.
+A Canada that Britain sets free leaves Britain's market. Its oil, grain and metals lose their
+British buyers, and Britain has to find them elsewhere. For ten years Canada sells the United
+States by treaty most of what it can't use. With an alliance, Canada and Britain sign a
+defensive pact for 20 years. If Britain is in NATO, Canada takes a seat of its own there.
 
 The Popular Front in Italy wins about once in fifteen campaigns if everyone does
 what they did, and three times in five if nobody interferes. If it governs, Italy

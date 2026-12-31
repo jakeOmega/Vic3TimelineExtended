@@ -240,3 +240,6 @@
  notification_te_ls_note_accra_name:0 "No Date for Accra"
  notification_te_ls_note_accra_desc:0 "Britain won't name a day for our independence. It says that the quarrel with Asante has to end first."
  notification_te_ls_note_accra_tooltip:0 "#header $notification_te_ls_note_accra_name$#!\n$notification_te_ls_note_accra_desc$"
+ notification_te_ls_note_canadian_oil_name:0 "Oil from Over the Border"
+ notification_te_ls_note_canadian_oil_desc:0 "Canada is becoming independent and leaves Britain's market. It will sell us the oil, grain and metals that it can't use itself."
+ notification_te_ls_note_canadian_oil_tooltip:0 "#header $notification_te_ls_note_canadian_oil_name$#!\n$notification_te_ls_note_canadian_oil_desc$"
