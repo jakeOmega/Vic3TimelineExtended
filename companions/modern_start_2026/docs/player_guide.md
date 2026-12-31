@@ -88,7 +88,8 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
   [Diplomatic Framework](../../../docs/player_guide/09-diplomacy.md) with a shared market, and takes no new members before 2028. Its treaties
   hold it together for twenty years. The euro members adopt the shared currency in February 2026.
 - **NATO, the CSTO, ASEAN and the African Union** are [international organizations](../../../docs/player_guide/09-diplomacy.md#international-organizations),
-  so a country can sit in one and in a power bloc too. The AI's founding members stay until 2036. You may leave at any time.
+  so a country can sit in one and in a power bloc too. Each country's loyalty grows with its years
+  of membership, counted from the real year it joined. You may leave at any time.
   In all but the African Union, one vote against stops an admission or a big decision. Ukraine, Georgia and Bosnia and Herzegovina are welcome in NATO
   if every member agrees. Attacking a fellow member costs your seat in NATO or the CSTO, and 10 infamy in the other two.
   NATO calls its members for an attack on home soil in Europe, North America or Turkey. An attack on the Falklands calls nobody.

@@ -50,11 +50,11 @@ class ModernStartOrganizationsTest(unittest.TestCase):
             self.assertRegex(self.main, rf"(?m)^{name} = {{", name)
             self.assertIn(f"{name} = yes", script)
         header = self.main[:self.main.index("te_io_store_make = {")]
-        for name in ("te_io_pk", "te_io_pb", "te_io_nm", "te_io_sp", "te_io_hy", "te_io_y0", "te_io_l", "te_io_fm"):
+        for name in ("te_io_pk", "te_io_pb", "te_io_nm", "te_io_sp", "te_io_y0", "te_io_l"):
             self.assertRegex(header, rf"\b{name}\b", name)
             self.assertRegex(script, rf"\b{name}\b", name)
         for text in re.split(r"(?m)^\t# ", block(self.table, "te_modern_start_found_organizations"))[1:]:
-            order = [text.index(step) for step in ("te_io_draft", "te_io_hy", "te_modern_start_take_seat", "te_io_activate")]
+            order = [text.index(step) for step in ("te_io_draft", "te_io_y0", "te_modern_start_take_seat", "te_io_activate")]
             self.assertEqual(sorted(order), order)
 
     def test_names_are_the_main_mods(self):
@@ -74,11 +74,20 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         event = re.search(r"trigger_event = { id = (\w+)\.1 ", war)[1]
         self.assertIn(f"namespace = {event}\n", read(MOD / "events/te_modern_start_organizations_events.txt"))
 
-    def test_nato_is_readier_than_the_charter_makes_it(self):
-        self.assertEqual({"nato": "80", "csto": "0", "asean": "0", "african_union": "0"},
-                         {key: row["readiness"] for key, row in self.rows.items()})
-        self.assertEqual(1, self.table.count("name = te_io_rd value = 80"))
-        self.assertIn("var:te_io_rd", block(read(REPO / "common/script_values/te_io_values.txt"), "te_io_call_chance"))
+    def test_years_of_membership_stand_in_for_holds(self):
+        """Loyalty comes from the real years. te_io_hy or te_io_rd beside them would count it twice."""
+        for name in ("te_io_hy", "te_io_rd"):
+            self.assertNotIn(name, self.table)
+        self.assertRegex(read(REPO / "common/scripted_effects/te_io_loyalty_effects.txt"), r"(?m)^te_io_seat_since = {")
+        parts = re.split(r"(?m)^\t# (\w+)$", self.table)
+        for name, text in zip(parts[1::2], parts[2::2]):
+            row = self.rows[name]
+            after = text.split("te_io_activate = yes")[1]
+            years = re.findall(r"c:(\w+) \?= { te_io_seat_since = { WHO = c:(\w+) YEAR = (\d+) } }", after)
+            self.assertEqual(row["joined"].split(), [f"{tag}={year}" for tag, who, year in years if tag == who])
+            self.assertIn(f"name = te_io_y0 value = {row['founded']} }}", text)
+        self.assertIn("SWE=2024", self.rows["nato"]["joined"])
+        self.assertEqual(20, len(self.rows["nato"]["joined"].split()))  # 12 founded it
 
     def organization(self, name):
         return re.split(rf"(?m)^\t# {name}$", self.table)[1].split("te_io_activate")[0]

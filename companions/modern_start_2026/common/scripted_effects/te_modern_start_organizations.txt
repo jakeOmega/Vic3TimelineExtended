@@ -26,8 +26,8 @@ te_modern_start_organizations_opening = {
 	te_modern_start_found_organizations = yes
 }
 
-# No scope: the organization named $CODE$ exists, and at least $SEATS$ of those it began with have sat in it without a break
-# (the main mod's te_io_fm, which drops whoever leaves). The lines before the check name the missing
+# No scope: the organization named $CODE$ exists, and at least $SEATS$ of those it began with sit in it
+# (the mark te_modern_start_take_seat leaves, and the main mod's te_io_m). The lines before the check name the missing
 te_modern_start_check_organization = {
 	if = {
 		limit = {
@@ -36,11 +36,12 @@ te_modern_start_check_organization = {
 				any_in_list = {
 					variable = te_io_all
 					var:te_io_nm = $CODE$
-					has_variable_list = te_io_fm
+					has_variable_list = te_io_m
 					any_in_list = {
-						variable = te_io_fm
+						variable = te_io_m
 						count >= $SEATS$
 						is_country_alive = yes
+						has_variable = te_modern_start_sat_in_$CODE$
 					}
 				}
 			}
@@ -58,8 +59,8 @@ te_modern_start_check_organization = {
 						any_in_list = {
 							variable = te_io_all
 							var:te_io_nm = $CODE$
-							has_variable_list = te_io_fm
-							is_target_in_variable_list = { name = te_io_fm target = scope:te_modern_start_seat }
+							has_variable_list = te_io_m
+							is_target_in_variable_list = { name = te_io_m target = scope:te_modern_start_seat }
 						}
 					}
 				}
@@ -67,6 +68,26 @@ te_modern_start_check_organization = {
 			debug_log = "TE_MODERN_START organization $CODE$ lost [THIS.GetCountry.GetTagName]"
 		}
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_$KEY$ (fewer than $SEATS$ founding members: the lines 'TE_MODERN_START organization' name who left. A country that is gone, became a subject or, in NATO or the CSTO, attacked a fellow member is right to be missing)"
+	}
+}
+
+# No scope, on the same days as the next: whom the members of NATO and the CSTO fear together, 0 to 100 (the main mod's te_io_th and
+# te_io_tn). A fifth of it goes on the odds that a member answers an attack by that country, and by no other
+te_modern_start_log_danger = {
+	global_var:te_io_store ?= {
+		every_in_list = {
+			variable = te_io_all
+			limit = {
+				OR = {
+					var:te_io_nm ?= 901
+					var:te_io_nm ?= 902
+				}
+				has_variable = te_io_th
+				exists = var:te_io_tn
+			}
+			var:te_io_tn = { save_scope_as = te_modern_start_feared }
+			debug_log = "TE_MODERN_START shared_danger [TimeKeeper.GetCurrentDate.GetString] | [THIS.Var('te_io_nm').GetValue|0] fears [SCOPE.sCountry('te_modern_start_feared').GetNameNoFormatting] danger=[THIS.Var('te_io_th').GetValue|0]"
+		}
 	}
 }
 

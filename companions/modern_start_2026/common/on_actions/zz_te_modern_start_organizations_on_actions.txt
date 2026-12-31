@@ -23,6 +23,7 @@ te_modern_start_organizations_month = {
 			te_modern_start_check_organizations_open = yes
 			te_modern_start_check_seats = yes
 			te_modern_start_log_seats_unpaid = yes
+			te_modern_start_log_danger = yes
 		}
 		else_if = {
 			limit = {
@@ -31,12 +32,14 @@ te_modern_start_organizations_month = {
 			}
 			set_global_variable = te_modern_start_seats_logged
 			te_modern_start_log_seats_unpaid = yes
+			te_modern_start_log_danger = yes
 		}
 		else_if = {
 			limit = { game_date >= 2027.1.1 }
 			set_global_variable = te_modern_start_organizations_checked_year
 			te_modern_start_check_organizations_hold = yes
 			te_modern_start_log_seats_unpaid = yes
+			te_modern_start_log_danger = yes
 		}
 	}
 }
