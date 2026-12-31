@@ -104,6 +104,7 @@ nuclear_program_weekly_progress = {
 			var:nuclear_weapons_program_first_nuke_done = 0
 			var:nuclear_weapon_program_progress >= nuclear_weapon_program_goal_value
 			nd_pu_store >= nd_pu_store_first
+			nuclear_program_ai_at_stockpile_cap = no
 			nd_pu_stopped = no
 			nd_at_arsenal_ceiling = no
 		}

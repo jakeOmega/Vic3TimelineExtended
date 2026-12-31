@@ -770,7 +770,7 @@ class TestAI(unittest.TestCase):
 
     def test_arsenal_review_reduces_and_lifts(self):
         review = monthly_part(self.taboo, "review")
-        reduce_at = review.index("set_variable = { name = nd_warhead_ceiling value = nuclear_ai_desired_stockpile }")
+        reduce_at = review.index("set_variable = { name = nd_warhead_ceiling value = nd_taboo_ai_reduce_target_value }")
         reduce_guard = review[review.rfind("limit", 0, reduce_at):reduce_at]
         self.assertIn("nd_taboo_burden_value > 0", reduce_guard)
         self.assertIn("nd_stockpile > nd_taboo_ai_reduce_line_value", reduce_guard)

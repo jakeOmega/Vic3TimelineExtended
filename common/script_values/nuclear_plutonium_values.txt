@@ -99,6 +99,17 @@ nd_pu_store_cap = {
 	}
 }
 
+# What the Works fill it to: the most, or one warhead's worth for an AI that builds
+# no more for now, so a small country doesn't pay years of full output for a
+# reserve, and a new wish isn't met by a dozen warheads in as many weeks.
+nd_pu_store_wanted = {
+	value = nd_pu_store_cap
+	if = {
+		limit = { nuclear_program_ai_at_stockpile_cap = yes }
+		value = nd_pu_store_first
+	}
+}
+
 # The share of full output the Works run at, 0 to 1: enough to fill the store
 # this month and to keep the arsenal, so a full store turns them down to upkeep
 # by themselves. nd_pu_monthly writes nd_pu_run from it.
@@ -109,7 +120,7 @@ nd_pu_run_wanted = {
 			nd_pu_stopped = no
 			nd_pu_capacity > 0
 		}
-		value = nd_pu_store_cap
+		value = nd_pu_store_wanted
 		subtract = nd_pu_store
 		min = 0
 		multiply = 12

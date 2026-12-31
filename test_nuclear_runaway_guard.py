@@ -56,12 +56,10 @@ class TestWeeklyStep(unittest.TestCase):
 
 
 class TestAiCap(unittest.TestCase):
-    def test_cap_is_twice_the_wish(self):
+    def test_cap_is_the_wish(self):
         body = block(strip_comments(read(EXTRA_VALUES)), "nuclear_ai_stockpile_cap")
-        self.assertIn("value = nuclear_ai_peacetime_stockpile", body)
-        self.assertIn("multiply = 2", body)
-        # An arms race may ask for more (test_plutonium_works.py).
-        self.assertGreater(body.index("min = nuclear_ai_arms_race_wish"), body.index("multiply = 2"))
+        # Above the wish it would build what the arsenal review then takes apart.
+        self.assertEqual(body.split(), ["value", "=", "nuclear_ai_desired_stockpile"])
 
     def test_the_trigger_holds_only_an_ai(self):
         body = block(strip_comments(read(TRIGGERS)), "nuclear_program_ai_at_stockpile_cap")

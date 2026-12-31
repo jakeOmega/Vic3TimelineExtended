@@ -106,6 +106,7 @@ nd_pu_ai_orders_works = {
 	nd_pu_may_build_works = yes
 	nd_pu_stopped = no
 	nd_pu_levels < nd_pu_ai_levels_wanted
+	nuclear_ai_stockpile_cap >= 1
 	in_default = no
 	te_aw_ai_is_broke = no
 	OR = {

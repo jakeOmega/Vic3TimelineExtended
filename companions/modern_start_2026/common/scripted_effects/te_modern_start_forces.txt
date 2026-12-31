@@ -38,16 +38,16 @@ te_modern_start_forces_setup = {
 	c:CHI ?= { set_variable = { name = nd_subs_fielded value = 2015 } }
 	c:BHT ?= { set_variable = { name = nd_subs_fielded value = 2018 } }
 
-	# Who has the hydrogen bomb, and since its first test: a warhead then takes 40% of the plutonium. India claimed one in 1998 and
-	# North Korea in 2017, and outside experts doubt both, so theirs are half and three quarters done. The bar runs to 100
+	# Who has the hydrogen bomb, and since its first two-stage test: a warhead then takes 40% of the plutonium. India claimed one in 1998 and
+	# North Korea in 2017, and outside experts doubt both, so theirs are a quarter and three quarters done. The bar runs to 100
 	set_global_variable = nd_pu_migrated
 	set_global_variable = nd_headline_hydrogen_fielded
 	c:USA ?= { set_variable = { name = nd_hydrogen_fielded value = 1952 } }
-	c:RUS ?= { set_variable = { name = nd_hydrogen_fielded value = 1953 } }
+	c:RUS ?= { set_variable = { name = nd_hydrogen_fielded value = 1955 } }
 	c:GBR ?= { set_variable = { name = nd_hydrogen_fielded value = 1957 } }
 	c:CHI ?= { set_variable = { name = nd_hydrogen_fielded value = 1967 } }
 	c:FRA ?= { set_variable = { name = nd_hydrogen_fielded value = 1968 } }
-	c:BHT ?= { set_variable = { name = nd_proj_hydrogen_progress value = 50 } }
+	c:BHT ?= { set_variable = { name = nd_proj_hydrogen_progress value = 25 } }
 	c:NKO ?= { set_variable = { name = nd_proj_hydrogen_progress value = 75 } }
 
 	# Missile fields, ten missiles a level, at the same 30 to one: about 400 American, 324 Russian and 475 Chinese launchers make one,
@@ -111,7 +111,8 @@ te_modern_start_missile_field = {
 	}
 }
 
-# A Plutonium Works, one level, where the country's own reactors stand or stood, and STORE warheads' worth of plutonium
+# A Plutonium Works, one level, where the country's own reactors stand or stood, and STORE warheads' worth of plutonium:
+# less than one warhead takes, so nobody opens by building, and enough for months of upkeep while the Works hires
 te_modern_start_plutonium = {
 	s:STATE_$STATE$.region_state:$TAG$ ?= {
 		create_building = {
@@ -129,16 +130,16 @@ te_modern_start_plutonium = {
 # No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
 te_modern_start_forces_opening = {
 	debug_log = "TE_MODERN_START opening forces"
-	# The Works that keep the nine arsenals: Savannah River, Mayak, Sellafield, La Hague, Jiuquan, Trombay, Dimona, Khushab, Yongbyon
-	te_modern_start_plutonium = { TAG = USA STATE = SOUTH_CAROLINA PM = pm_te_automated_reprocessing STORE = 5 }
-	te_modern_start_plutonium = { TAG = RUS STATE = CHELYABINSK PM = pm_te_automated_reprocessing STORE = 5 }
-	te_modern_start_plutonium = { TAG = GBR STATE = LANCASHIRE PM = pm_te_automated_reprocessing STORE = 5 }
-	te_modern_start_plutonium = { TAG = FRA STATE = NORMANDY PM = pm_te_automated_reprocessing STORE = 5 }
-	te_modern_start_plutonium = { TAG = CHI STATE = GANSU PM = pm_te_automated_reprocessing STORE = 1 }
-	te_modern_start_plutonium = { TAG = BHT STATE = BOMBAY PM = pm_te_production_piles STORE = 1 }
-	te_modern_start_plutonium = { TAG = ISR STATE = PALESTINE PM = pm_te_production_piles STORE = 1 }
-	te_modern_start_plutonium = { TAG = PAK STATE = PUNJAB PM = pm_te_production_piles STORE = 1 }
-	te_modern_start_plutonium = { TAG = NKO STATE = PYONGYANG PM = pm_te_production_piles STORE = 1 }
+	# The Works that keep the nine arsenals: Savannah River, Mayak, Sellafield, Marcoule, Jiuquan, Trombay, Dimona, Khushab, Yongbyon
+	te_modern_start_plutonium = { TAG = USA STATE = SOUTH_CAROLINA PM = pm_te_automated_reprocessing STORE = 0.3 }
+	te_modern_start_plutonium = { TAG = RUS STATE = CHELYABINSK PM = pm_te_automated_reprocessing STORE = 0.3 }
+	te_modern_start_plutonium = { TAG = GBR STATE = LANCASHIRE PM = pm_te_automated_reprocessing STORE = 0.3 }
+	te_modern_start_plutonium = { TAG = FRA STATE = LANGUEDOC PM = pm_te_automated_reprocessing STORE = 0.3 }
+	te_modern_start_plutonium = { TAG = CHI STATE = GANSU PM = pm_te_automated_reprocessing STORE = 0.3 }
+	te_modern_start_plutonium = { TAG = BHT STATE = BOMBAY PM = pm_te_production_piles STORE = 0.9 }
+	te_modern_start_plutonium = { TAG = ISR STATE = PALESTINE PM = pm_te_production_piles STORE = 0.9 }
+	te_modern_start_plutonium = { TAG = PAK STATE = PUNJAB PM = pm_te_production_piles STORE = 0.9 }
+	te_modern_start_plutonium = { TAG = NKO STATE = PYONGYANG PM = pm_te_production_piles STORE = 0.9 }
 	# As safe from a first strike as their silos, submarines and shelters can make them
 	every_country = {
 		limit = { has_variable = te_modern_start_arsenal }

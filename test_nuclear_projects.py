@@ -1001,7 +1001,8 @@ class TestFundingAiChance(unittest.TestCase):
     def test_the_funding_wanted(self):
         wanted = squash(block(strip_comments(read(EXTRA_VALUES)), "nuclear_ai_funding_wanted"))
         self.assertEqual(wanted, "value = 0 if = { limit = { var:nuclear_weapons_program_first_nuke_done = 0 } "
-                                 "value = nuclear_ai_first_bomb_funding } else_if = { limit = { nd_focus_is_project = yes } "
+                                 "if = { limit = { nuclear_ai_stockpile_cap >= 1 } value = nuclear_ai_first_bomb_funding } } "
+                                 "else_if = { limit = { nd_focus_is_project = yes } "
                                  "value = 1 if = { limit = { nd_has_plausible_attacker = yes } value = 3 } }")
         trigger = squash(block(strip_comments(read(NUKE_TRIGGERS)), "nd_focus_is_project"))
         self.assertEqual(trigger, "has_variable = nd_prog_focus")

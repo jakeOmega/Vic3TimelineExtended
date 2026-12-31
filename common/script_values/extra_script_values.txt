@@ -673,14 +673,14 @@ nuclear_ai_desired_stockpile = {
 	min = nuclear_ai_arms_race_wish
 }
 
-# The most an AI arsenal is built to (2026-11-07): twice what it wants outside an
-# arms race, so at most 50, or what the race asks for. Its Works then only keep
-# what it has (nuclear_program_ai_at_stockpile_cap). A player has no cap.
-# Country scope.
+# The most an AI arsenal is built to: what it wants, so at most 25 outside an arms
+# race. Not a figure above it: warheads come by themselves while there is
+# plutonium, and nd_taboo_ai_review_arsenal takes apart what is well past the wish.
+# Its Works then only keep what it has (nuclear_program_ai_at_stockpile_cap). A
+# player has no cap. A start may set a lower one, 0 for no program at all
+# (companions/modern_start_2026). Country scope.
 nuclear_ai_stockpile_cap = {
-	value = nuclear_ai_peacetime_stockpile
-	multiply = 2
-	min = nuclear_ai_arms_race_wish
+	value = nuclear_ai_desired_stockpile
 }
 
 # The most funding steps an AI puts in before its first bomb (2026-12-31), by
@@ -709,12 +709,16 @@ nuclear_ai_first_bomb_funding = {
 
 # The steps an AI wants now: the first bomb's, then for a project one while no
 # unfriendly power has the bomb and three once one does, and none without a
-# project. The two funding buttons read it.
+# project. Nothing for a first bomb it may not build (a cap of 0). The two
+# funding buttons read it.
 nuclear_ai_funding_wanted = {
 	value = 0
 	if = {
 		limit = { var:nuclear_weapons_program_first_nuke_done = 0 }
-		value = nuclear_ai_first_bomb_funding
+		if = {
+			limit = { nuclear_ai_stockpile_cap >= 1 }
+			value = nuclear_ai_first_bomb_funding
+		}
 	}
 	else_if = {
 		limit = { nd_focus_is_project = yes }

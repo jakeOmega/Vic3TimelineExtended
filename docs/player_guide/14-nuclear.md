@@ -1682,12 +1682,13 @@ stockpile it wants in five years.
 
 That stockpile grows with rank, innovation, war and a rival that seems to hold
 more, and shrinks as the taboo rises: about a third larger at 0 than at 40, and
-half the size at 100. The AI stops building at twice it, 50 warheads at most.
+half the size at 100, and is 25 warheads at most. The AI stops building there.
 
 An arms race lifts that limit. A nuclear great power whose main rival is another
 one aims for 10% more warheads than it believes the rival has, up to 300. A strong
 taboo lowers that limit, and an AI stops racing once its warheads and works cost
-1% of its GDP a year. From a taboo of 70, an AI at peace that faces no plausible
+1% of its GDP a year. When a race ends, it takes its extra warheads apart over
+years. From a taboo of 70, an AI at peace that faces no plausible
 attacker is far slower to fund a program.
 
 From its first device the AI works on the hydrogen bomb, then on range or

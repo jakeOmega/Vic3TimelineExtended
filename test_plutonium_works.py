@@ -130,8 +130,24 @@ class TestAI(unittest.TestCase):
         race = flat(TRIGGERS, "nd_in_arms_race")
         self.assertEqual(race.count("country_rank >= rank_value:great_power"), 2)
         self.assertIn("nd_believed_armed = yes", race)
-        for name in ("nuclear_ai_desired_stockpile", "nuclear_ai_stockpile_cap"):
-            self.assertTrue(flat(EXTRA_VALUES, name).endswith("min = nuclear_ai_arms_race_wish"), name)
+        self.assertTrue(flat(EXTRA_VALUES, "nuclear_ai_desired_stockpile").endswith("min = nuclear_ai_arms_race_wish"))
+
+    def test_an_ai_with_a_cap_of_0_runs_no_program(self):
+        self.assertIn("var:nuclear_weapons_program_first_nuke_done = 0 } if = { limit = { nuclear_ai_stockpile_cap >= 1 } "
+                      "value = nuclear_ai_first_bomb_funding } }", flat(EXTRA_VALUES, "nuclear_ai_funding_wanted"))
+        self.assertIn("nuclear_ai_stockpile_cap >= 1", flat(TRIGGERS, "nd_pu_ai_orders_works"))
+        step = flat(ROOT / "common/scripted_effects/nuclear_weapon_effects.txt", "nuclear_program_weekly_progress")
+        self.assertIn("nd_pu_store >= nd_pu_store_first nuclear_program_ai_at_stockpile_cap = no", step)
+
+    def test_a_race_that_ends_is_cut_back_by_degree(self):
+        target = flat(ROOT / "common/script_values/nuclear_taboo_values.txt", "nd_taboo_ai_reduce_target_value")
+        self.assertEqual(target, "value = nd_stockpile multiply = nd_taboo_ai_reduce_keep floor = yes "
+                                 "min = nuclear_ai_desired_stockpile")
+
+    def test_an_ai_that_builds_no_more_keeps_a_small_store(self):
+        self.assertIn("limit = { nuclear_program_ai_at_stockpile_cap = yes } value = nd_pu_store_first",
+                      flat(VALUES, "nd_pu_store_wanted"))
+        self.assertIn("value = nd_pu_store_wanted subtract = nd_pu_store min = 0", flat(VALUES, "nd_pu_run_wanted"))
 
     def test_the_works_it_orders(self):
         orders = flat(TRIGGERS, "nd_pu_ai_orders_works")
