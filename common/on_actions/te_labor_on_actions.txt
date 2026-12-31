@@ -14,3 +14,51 @@ te_wage_pact_yearly = {
 		250 = te_labor_events.1
 	}
 }
+
+# Party-Led Unions (te_party_led_unions_values.txt). Root = country, which the
+# modifier's multiplier needs. The one refresh site: a second run on the same day
+# would read the unions' approval before the first one's change shows in it.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_party_led_unions_monthly
+	}
+}
+
+te_party_led_unions_monthly = {
+	trigger = {
+		OR = {
+			te_plu_attached = yes
+			has_variable = te_plu_shift
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				te_plu_attached = yes
+				te_plu_laws_fit = yes
+			}
+			set_variable = { name = te_plu_shift value = te_plu_shift_due }
+			ig:ig_trade_unions ?= { remove_modifier = te_party_led_unions_shift }
+			if = {
+				limit = {
+					NOT = { var:te_plu_shift = 0 }
+				}
+				ig:ig_trade_unions ?= {
+					add_modifier = { name = te_party_led_unions_shift multiplier = var:te_plu_shift }
+				}
+			}
+		}
+		else = {
+			# The amendment left with its law or was repealed, or the party lost its monopoly:
+			# `possible` is read only when an amendment is added, so script lifts it.
+			ig:ig_trade_unions ?= { remove_modifier = te_party_led_unions_shift }
+			remove_variable = te_plu_shift
+			active_law:lawgroup_labour_associations ?= {
+				random_scope_amendment = {
+					limit = { amendment_type:amendment_party_led_unions ?= this.type }
+					remove_amendment = yes
+				}
+			}
+		}
+	}
+}
