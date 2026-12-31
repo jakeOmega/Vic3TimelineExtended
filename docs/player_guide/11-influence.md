@@ -1124,9 +1124,10 @@ Counterintelligence Support raises all three at once, by 8 each at base
 strength and up to 32 fully operational at priority 3.
 
 Against an agency of about 100 capacity, 10 points of defense add about 1.5
-points to its Detection Risk. The Intelligence Sharing Pact treaty article adds
-intelligence capacity and lends the weaker partner part of the stronger one's
-covert defenses.
+points to its Detection Risk. A seat in [shared
+intelligence](09-diplomacy.md#shared-intelligence) adds intelligence capacity
+and lends the weaker members part of the strongest one's covert defenses, as an
+Intelligence Sharing Pact does.
 
 ### When operations end
 
