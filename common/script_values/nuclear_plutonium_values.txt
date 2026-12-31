@@ -1,0 +1,311 @@
+﻿# ============================================================================
+# PLUTONIUM (docs/systems/mod_systems/plutonium_works.md; owner, 2026-12-31)
+# ============================================================================
+# The unit is one first-generation warhead's plutonium. A year has 52 weekly
+# steps. Country scope unless a line says otherwise. Every variable is read
+# behind has_variable: a country may have none of them.
+
+# ---- THE FIGURES, to tune in play ----
+nd_pu_upkeep_share = 0.01        # of a warhead's plutonium, used up each year
+nd_pu_store_full = 5             # the most kept, once armed
+nd_pu_store_first = 1            # the most kept before the first bomb: that bomb's
+nd_pu_hydrogen_part = 0.4        # of the plutonium a warhead takes, with the hydrogen bomb
+nd_pu_design_third = 33          # percent of the first bomb's design before a Works may be ordered
+nd_pu_levels_max_ai = 5          # the most levels an AI country orders
+nd_pu_ai_years = 5               # the years in which it means to reach the arsenal it wants
+nd_pu_ai_build_months = 12       # how long an AI country's level takes to build
+nd_pu_warheads_per_free_level = 15 # an old save's arsenals get one level for each this many
+
+# A level's goods a week at base prices, by method.
+nd_pu_goods_cost_1 = 10000
+nd_pu_goods_cost_2 = 14000
+nd_pu_goods_cost_3 = 19000
+
+# ---- WHAT A WARHEAD TAKES ----
+nd_pu_warhead_cost = {
+	value = 1
+	if = {
+		limit = { nd_has_hydrogen_bomb = yes }
+		value = nd_pu_hydrogen_part
+	}
+}
+
+# ---- THE WORKS ----
+# Built levels, staffed or not.
+nd_pu_levels = {
+	value = "country_has_building_type_levels(bt:building_te_plutonium_works)"
+}
+
+# State scope: what its Works make a year at full output. The modifier follows
+# staffing and shortages (self-check shortage_readable). None while its reactors
+# are shut down for the war.
+nd_pu_state_capacity = {
+	value = 0
+	if = {
+		limit = {
+			has_building = building_te_plutonium_works
+			NOT = { has_modifier = te_aw_reactors_shut_modifier }
+		}
+		add = modifier:state_te_plutonium_add
+	}
+	min = 0
+}
+
+# What our Works could make a year. Aid, inspections, sabotage and raids move
+# it as they move the program.
+nd_pu_capacity = {
+	value = 0
+	if = {
+		limit = { nd_pu_levels > 0 }
+		every_scope_state = {
+			limit = { has_building = building_te_plutonium_works }
+			add = nd_pu_state_capacity
+		}
+		multiply = {
+			value = 1
+			add = modifier:country_nuclear_program_progress_mult
+			min = 0
+		}
+	}
+	min = 0
+}
+
+# What the arsenal uses up in a year.
+nd_pu_need = {
+	value = 0
+	if = {
+		limit = { nd_is_armed = yes }
+		add = nd_stockpile
+		multiply = nd_pu_warhead_cost
+		multiply = nd_pu_upkeep_share
+	}
+	min = 0
+}
+
+nd_pu_store = {
+	value = 0
+	if = {
+		limit = { has_variable = nd_plutonium }
+		add = var:nd_plutonium
+	}
+	min = 0
+}
+
+nd_pu_store_cap = {
+	value = nd_pu_store_first
+	if = {
+		limit = { var:nuclear_weapons_program_first_nuke_done ?= 1 }
+		value = nd_pu_store_full
+	}
+}
+
+# The share of full output the Works run at, 0 to 1: enough to fill the store
+# this month and to keep the arsenal, so a full store turns them down to upkeep
+# by themselves. nd_pu_monthly writes nd_pu_run from it.
+nd_pu_run_wanted = {
+	value = 0
+	if = {
+		limit = {
+			nd_pu_stopped = no
+			nd_pu_capacity > 0
+		}
+		value = nd_pu_store_cap
+		subtract = nd_pu_store
+		min = 0
+		multiply = 12
+		add = nd_pu_need
+		divide = nd_pu_capacity
+		max = 1
+	}
+	min = 0
+}
+
+nd_pu_run_now = {
+	value = 1
+	if = {
+		limit = { has_variable = nd_pu_run }
+		value = var:nd_pu_run
+	}
+	if = {
+		limit = { nd_pu_stopped = yes }
+		value = 0
+	}
+}
+
+# What the Works make a year at the output they run at.
+nd_pu_output = {
+	value = nd_pu_capacity
+	multiply = nd_pu_run_now
+}
+
+# ---- DISPLAY ----
+nd_pu_display_need = {
+	value = nd_pu_store_cap
+	if = {
+		limit = { var:nuclear_weapons_program_first_nuke_done ?= 1 }
+		value = nd_pu_warhead_cost
+	}
+}
+
+nd_pu_display_run_pct = {
+	value = nd_pu_run_now
+	multiply = 100
+}
+
+# Months until the store holds the next warhead's plutonium (the first bomb's
+# before it), 0 when it never will. A store that already holds it says a tenth.
+nd_pu_months_to_next = {
+	value = 0
+	if = {
+		limit = { nd_pu_store >= nd_pu_display_need }
+		value = 0.1
+	}
+	else_if = {
+		limit = { nd_pu_net > 0 }
+		value = nd_pu_display_need
+		subtract = nd_pu_store
+		divide = nd_pu_net
+		multiply = 12
+		min = 0.1
+	}
+}
+
+# What a year adds to the store.
+nd_pu_net = {
+	value = nd_pu_output
+	subtract = nd_pu_need
+}
+
+# ---- THE AI ----
+# What a level makes a year, and costs a week, at the best method the country knows.
+nd_pu_ai_level_output = {
+	value = 0.7
+	if = {
+		limit = { has_technology_researched = nuclear_energy }
+		value = 1
+	}
+	if = {
+		limit = { has_technology_researched = robotics }
+		value = 1.4
+	}
+}
+nd_pu_ai_level_cost = {
+	value = nd_pu_goods_cost_1
+	if = {
+		limit = { has_technology_researched = nuclear_energy }
+		value = nd_pu_goods_cost_2
+	}
+	if = {
+		limit = { has_technology_researched = robotics }
+		value = nd_pu_goods_cost_3
+	}
+}
+
+# The plutonium a year it wants: enough to reach its wanted arsenal in
+# nd_pu_ai_years and to keep it.
+nd_pu_ai_rate_wanted = {
+	value = nuclear_ai_desired_stockpile
+	max = nuclear_ai_stockpile_cap
+	subtract = nd_stockpile
+	min = 0
+	multiply = nd_pu_warhead_cost
+	divide = nd_pu_ai_years
+	add = nd_pu_need
+}
+
+# The levels that takes, and one for the first bomb.
+nd_pu_ai_levels_wanted = {
+	value = 1
+	if = {
+		limit = { var:nuclear_weapons_program_first_nuke_done ?= 1 }
+		value = nd_pu_ai_rate_wanted
+		divide = nd_pu_ai_level_output
+		ceiling = yes
+	}
+	min = 1
+	max = nd_pu_levels_max_ai
+}
+
+# What its levels make on the first method: an AI moves on to a better one only
+# when it wants more than this.
+nd_pu_ai_rate_piles = {
+	value = nd_pu_levels
+	multiply = 0.7
+}
+
+# A month's part of a level's construction, as an Air Base's is priced (te_aw_ai_level_build).
+nd_pu_ai_build_month = {
+	value = 100
+	if = {
+		limit = { has_variable = te_construction_market_price_stabilizer }
+		value = var:te_construction_market_price_stabilizer
+	}
+	multiply = construction_cost_super_high
+	divide = nd_pu_ai_build_months
+}
+
+# What the deterrent costs a year against GDP: its upkeep, and every level it has at
+# full output. nuclear_ai_race_gdp_share is the most an AI races for.
+nd_pu_bill_share = {
+	value = 0
+	if = {
+		limit = { gdp > 0 }
+		value = nd_pu_levels
+		multiply = nd_pu_ai_level_cost
+		add = nd_upkeep_weekly
+		multiply = 52
+		divide = gdp
+	}
+}
+
+# The same with one more level.
+nd_pu_bill_share_next = {
+	value = nd_pu_bill_share
+	if = {
+		limit = { gdp > 0 }
+		add = {
+			value = nd_pu_ai_level_cost
+			multiply = 52
+			divide = gdp
+		}
+	}
+}
+
+# State scope: how good a site for a Works. Away from the coast, the border and
+# the bombers, with power and people, and beside one already there.
+nd_pu_site_rank = {
+	value = state_population
+	divide = 100000
+	max = 20
+	if = {
+		limit = { has_building = building_te_plutonium_works }
+		add = 15
+	}
+	if = {
+		limit = { is_coastal = no }
+		add = 30
+	}
+	if = {
+		limit = { is_capital = no }
+		add = 10
+	}
+	if = {
+		limit = { has_variable = te_aw_rx }
+		subtract = 40
+	}
+	if = {
+		limit = {
+			owner = { save_temporary_scope_as = nd_pu_site_owner }
+			any_neighbouring_state = { NOT = { owner = scope:nd_pu_site_owner } }
+		}
+		subtract = 20
+	}
+	sg:electricity ?= {
+		subtract = {
+			value = state_goods_pricier
+			multiply = 20
+			min = 0
+			max = 20
+		}
+	}
+}

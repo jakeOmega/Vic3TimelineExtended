@@ -3355,14 +3355,6 @@ nuclear_weapon_events.35 = {
 				desc = nuclear_weapon_events.35.d_own_place
 			}
 			triggered_desc = {
-				trigger = {
-					THIS = scope:nd_leg_fielder
-					nd_taboo_has_ceiling = yes
-					nd_stockpile >= nd_taboo_effective_ceiling_value
-				}
-				desc = nuclear_weapon_events.35.d_own_held
-			}
-			triggered_desc = {
 				trigger = { THIS = scope:nd_leg_fielder }
 				desc = nuclear_weapon_events.35.d_own
 			}
@@ -3420,14 +3412,6 @@ nuclear_weapon_events.36 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = {
-					THIS = scope:nd_leg_fielder
-					nd_taboo_has_ceiling = yes
-					nd_stockpile >= nd_taboo_effective_ceiling_value
-				}
-				desc = nuclear_weapon_events.36.d_own_held
-			}
-			triggered_desc = {
 				trigger = { THIS = scope:nd_leg_fielder }
 				desc = nuclear_weapon_events.36.d_own
 			}
@@ -3450,6 +3434,61 @@ nuclear_weapon_events.36 = {
 
 	option = {
 		name = nuclear_weapon_events.36.b
+		trigger = { NOT = { THIS = scope:nd_leg_fielder } }
+		default_option = yes
+		ai_chance = { base = 1 }
+	}
+}
+
+# The hydrogen bomb is built (nd_leg_notices_hydrogen): the builder at once, its
+# rivals, every armed country and its neighbors a week later.
+nuclear_weapon_events.37 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/nuclear_test_mushroom.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/mushroom_cloud.dds"
+
+	title = nuclear_weapon_events.37.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { THIS = scope:nd_leg_fielder }
+				desc = nuclear_weapon_events.37.d_own
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nuclear_weapon_events.37.d_world
+			}
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { THIS = scope:nd_leg_fielder }
+				desc = nuclear_weapon_events.37.f_own
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nuclear_weapon_events.37.f_world
+			}
+		}
+	}
+
+	duration = 3
+
+	option = {
+		name = nuclear_weapon_events.37.a
+		trigger = { THIS = scope:nd_leg_fielder }
+		default_option = yes
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = nuclear_weapon_events.37.b
 		trigger = { NOT = { THIS = scope:nd_leg_fielder } }
 		default_option = yes
 		ai_chance = { base = 1 }

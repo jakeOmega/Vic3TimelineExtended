@@ -30,8 +30,9 @@
 #   container_1  the overview: programme, warheads, crisis, credibility, the
 #                posture, the nuclear taboo
 #   container_3  the programme — only while there is one; sits directly above
-#                the native bar, which is progress toward the next warhead
-#   native bar   progress toward the next warhead
+#                the native bar
+#   native bar   progress toward the first bomb's design, or the project in
+#                focus
 #   container_4  the live sections (crisis, posture, forces, at home,
 #                reputation, the taboo, delivery and defence, the nuclear
 #                powers)
@@ -115,8 +116,8 @@ je_nuclear_program = {
 	}
 
 	progressbar = yes
-	# What the bar is progress toward: the next warhead, or the delivery project
-	# in focus (2026-11-20 delivery spec §4.1; nd_prog_focus_object).
+	# What the bar is progress toward: the first bomb, or the project in focus
+	# (2026-11-20 delivery spec §4.1; nd_prog_focus_object).
 	progress_desc = je_nuclear_program_progress
 
 	# Body single-sourced in common/scripted_triggers/nuke_triggers.txt. Once
@@ -365,6 +366,13 @@ je_nuclear_program = {
 			}
 			else_if = {
 				limit = {
+					nd_focus_is_hydrogen = yes
+					has_variable = nd_proj_hydrogen_progress
+				}
+				nd_focus_restore_slot = { SLOT = nd_proj_hydrogen_progress }
+			}
+			else_if = {
+				limit = {
 					nd_focus_is_warheads = yes
 					has_variable = nd_proj_warhead_progress
 				}
@@ -387,6 +395,10 @@ je_nuclear_program = {
 							nd_focus_is_submarines = yes
 							NOT = { nd_proj_subs_lasting = yes }
 						}
+						AND = {
+							nd_focus_is_hydrogen = yes
+							NOT = { nd_proj_hydrogen_lasting = yes }
+						}
 					}
 				}
 				nd_focus_set = { F = 1 }
@@ -408,6 +420,10 @@ je_nuclear_program = {
 				set_variable = {
 					name = nuclear_weapon_program_progress
 					value = 0
+				}
+				if = {
+					limit = { has_variable = nd_plutonium }
+					remove_variable = nd_plutonium
 				}
 				# Guarded: the entry no longer closes on disarmament, so this
 				# runs every week for a disarmed country.
@@ -446,6 +462,11 @@ je_nuclear_program = {
 					value = 0
 				}
 			}
+
+			# ==== PLUTONIUM ==================================================
+			# With a programme or without: a demoted power's Works keep its
+			# arsenal (nuclear_plutonium_effects.txt).
+			nd_pu_weekly = yes
 
 			# The one site that derives the programme's display state. After the
 			# programme block, so it sees this week's funding change, this

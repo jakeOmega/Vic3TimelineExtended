@@ -244,9 +244,12 @@ te_aw_ai_can_afford_base = {
 	}
 }
 
-# Scope: state. It has a Nuclear Plant.
+# Scope: state. It has a Nuclear Plant or a Plutonium Works, which runs reactors too.
 te_aw_has_reactor = {
-	b:building_nuclear_plant ?= { level >= 1 }
+	OR = {
+		b:building_nuclear_plant ?= { level >= 1 }
+		b:building_te_plutonium_works ?= { level >= 1 }
+	}
 }
 
 # Scope: state. One that isn't shut down for the war.

@@ -35,10 +35,12 @@ nd_taboo_ai_dismantle_line = {
 }
 
 # The most warheads the AI builds. Before 2036, none where there were none at the start, and at most half as many again as at the
-# start for the nine, whose small arsenals the main mod's cap, up to 50, would let grow severalfold. Players may at any time
+# start for the nine, whose small arsenals the main mod's cap, up to 50, would let grow severalfold. Up to that, America and
+# Russia race each other as in the main mod (nuclear_ai_arms_race_wish), to 300. Players may at any time
 nuclear_ai_stockpile_cap = {
-	value = nuclear_ai_desired_stockpile
+	value = nuclear_ai_peacetime_stockpile
 	multiply = 2
+	min = nuclear_ai_arms_race_wish
 	if = {
 		limit = {
 			NOT = { has_variable = te_modern_start_arsenal }

@@ -425,6 +425,24 @@ te_late_start_social_revolution = {
 	}
 }
 
+# ---- Plutonium ----
+
+# Any scope, as the campaign opens: the Hanford works in Washington State. Three levels make the plutonium of
+# 2.1 warheads a year
+te_late_start_plutonium_works = {
+	s:STATE_WASHINGTON.region_state:USA ?= {
+		if = {
+			limit = { NOT = { has_building = building_te_plutonium_works } }
+			create_building = {
+				building = building_te_plutonium_works
+				add_ownership = { country = { country = c:USA levels = 3 } }
+				reserves = 1
+				activate_production_methods = { pm_te_production_piles } # REVIEWED 2026-12-31: a create_building parameter, as te_late_start_air_base uses it
+			}
+		}
+	}
+}
+
 # ---- The air war (data/air_wings.csv, te_late_start_air_wings) ----
 
 # Country scope, that of TAG: LEVELS of Air Bases stand in STATE from the first day
