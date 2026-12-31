@@ -759,6 +759,8 @@ want in.
 | Trade | International Exchange Standards | 75 influence, and 25 for each 100% of strength past the first | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
 | Consultation | Multilateral Alliances | 50 influence, and 1 for every 2 members past the tenth, up to 75 | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
 | Standards | Railways | No influence, but bureaucracy while you change over | Infrastructure and trade capacity, growing with the standards adopted and the members' share of the world's GDP |
+| A cause | The law itself; Democracy for the republic, Rationalism for separation of faith and state | No influence | Legitimacy, and the rival cause's laws are less likely to pass, growing with the number of members |
+| Relief | Modern Nursing | No influence, but a share of each appeal | Units recover faster for each convention on war you keep |
 
 A major power pays twice the influence and a great power four times. You can
 belong to several organizations for the same purpose, if their rules allow it.
@@ -770,10 +772,10 @@ each costs 25% more.
 ### Founding an organization
 
 Found an Organization asks what the body is for and whom it is for. It can have
-several purposes, and members then get every bonus and pay every price. It can
-be for a region, your heritage, your former empire, the countries outside any
-bloc, or anyone. The page lists the countries that would join today, and you
-need at least two.
+several purposes, and members then get every bonus and pay every price; only a
+league for a cause and the Red Cross have no other. It can be for a region,
+your heritage, your former empire, the countries outside any bloc, or anyone.
+The page lists the countries that would join today, and you need at least two.
 
 A region is your whole continent at first. Press one of its parts, such as
 Western Europe or the Balkans, to narrow it, and add any other continents or
@@ -985,6 +987,66 @@ loses its seat before the others are called, and so does one that goes to war on
 the attacker's side. An organization with one member left ends. AI
 countries found, join, vote and leave by the same rules, and great powers found
 the most.
+
+### Leagues for a cause
+
+Leagues for a cause gather countries that share a law and work to spread it.
+Each cause has a rival:
+
+| Cause | The law its members keep | Rival |
+|---|---|---|
+| The Old Order | Monarchy | The Republic |
+| The Republic | Presidential or Parliamentary Republic | The Old Order |
+| A Godly State | Theocracy, or State Religion with Religious Schools, for one faith | Separation |
+| Separation of Faith and State | Freedom of Conscience or Total Separation | A Godly State |
+
+A country that gives up the law loses its seat. The Holy Alliance of Russia,
+Austria and Prussia stands from the start of an 1836 game.
+
+Instead of acting against a country, a league campaigns in one that lacks its
+law, for five years or until it takes the law. Movements there that want the
+law gain about 25% support, the law is about 10% likelier to pass, and the
+government loses prestige. All three grow with strict rules and shrink where
+the target's economy is large beside the members'. Each member pays 0.1% of its
+GDP a year.
+
+While a league stands, every 5% of the world under its law makes the law 1%
+likelier to pass everywhere else, up to 15%. At 90% the cause is won: the
+league closes, and for ten years its members have 10% more prestige, or up to
+30% for the longest seated. A league that began with over 60% of the world only
+guards what it has.
+
+### The Red Cross
+
+The Red Cross is for everyone, and the world has only one. Rivals and countries
+at war with each other sit in it side by side, and a seat takes no influence.
+Once a country has Modern Nursing it can found it.
+
+When famine, disease, an earthquake, a flood or bombing strikes a country, the
+members appeal for the one worst hit, for a year. Each member pays its share,
+at most 0.05% of its GDP a year, or chooses to give nothing or double. Deaths
+in the struck states fall by up to 30% as the money nears the need. Givers gain
+prestige, and better relations with the country they help.
+
+Members also agree on three conventions for war, one after the other, and your
+Rules of War law decides how many you keep:
+
+| Law | The wounded | Prisoners | Civilians |
+|---|---|---|---|
+| Total War | no | no | no |
+| Traditional Rules of War | yes | no | no |
+| War Crimes Forbidden | yes | yes | no |
+| Humanitarian Regulations, Limited War | yes | yes | yes |
+
+Each convention you keep makes your units recover about 3% faster, and with two
+you lose 10% less war support in battles. If you fall short, better laws are
+10% likelier to pass, and after five years you lose 2% prestige for each
+convention you lack. Under Total War you make 25% more infamy, and while you
+are at war the members vote each year on your seat. Bombing cities brings the
+same vote and half as much infamy again.
+
+The founder hosts the Red Cross, for 15 prestige. A host that goes to war hands
+the seat to a member at peace, usually a small one.
 
 ### The Catholic Church
 

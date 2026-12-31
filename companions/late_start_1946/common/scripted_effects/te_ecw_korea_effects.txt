@@ -25,6 +25,7 @@ te_ecw_found_south_korea = {
 		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
 		te_ecw_seat_ruler = { WHO = te_late_start_SKO_syngman_rhee }
 		set_global_variable = { name = te_ecw_korea value = 2 }
+		te_ls_hear = { EVENT = te_ls_told.13 WHAT = news }
 		trigger_event = { id = te_ecw.48 days = 220 popup = yes }
 		c:RUS ?= { trigger_event = { id = te_ecw.49 days = 20 popup = yes } }
 		c:USA ?= { trigger_event = { id = te_ecw.50 days = 300 popup = yes } }
@@ -44,6 +45,7 @@ te_ecw_found_north_korea = {
 		te_enact_law_checked = { LAW = law_type:law_command_economy AS = te_enact_law_2 }
 		te_ecw_seat_ruler = { WHO = te_late_start_NKO_il_sung_kim }
 		trigger_event = { id = te_ecw.62 days = 1 }
+		te_ls_hear = { EVENT = te_ls_told.14 WHAT = news }
 	}
 }
 
@@ -98,6 +100,13 @@ te_ecw_one_korea = {
 			}
 			change_tag = KOR
 			set_country_type = recognized
+			if = {
+				limit = { has_global_variable = te_ecw_korea_settling }
+				te_ls_hear = { EVENT = te_ls_told.15 WHAT = war }
+			}
+			else = {
+				te_ls_hear = { EVENT = te_ls_told.15 WHAT = agreed }
+			}
 		}
 	}
 }

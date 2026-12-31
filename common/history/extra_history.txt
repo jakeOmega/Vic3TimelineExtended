@@ -411,4 +411,8 @@ GLOBAL = {
 			set_variable = te_dg_frontier
 		}
 	}
+	# The Holy Alliance of 1815 stands as an international organization from the first month: Russia, Austria and Prussia
+	# (te_io_lg_holy_make). The mark is here so that an older save never makes one, and it lapses by itself where the
+	# organizations rule is off.
+	set_global_variable = { name = te_io_lg_holy value = 1 days = 100 }
 }

@@ -147,6 +147,9 @@ te_late_start.1 = {
 			limit = { c:KUR ?= { is_subject = no } }
 			create_diplomatic_pact = { country = c:KUR type = protectorate }
 		}
+		te_ls_tell = { TAG = PER EVENT = te_ls_told.3 WHAT = tabriz }
+		te_ls_tell = { TAG = AZB EVENT = te_ls_told.2 WHAT = moscow }
+		te_ls_tell = { TAG = KUR EVENT = te_ls_told.2 WHAT = moscow }
 		ai_chance = { base = 2 }
 	}
 
@@ -169,6 +172,7 @@ te_late_start.1 = {
 			change_relations = { country = c:GBR value = -40 }
 		}
 		add_modifier = { name = te_late_start_caspian_garrison months = 60 }
+		te_ls_tell = { TAG = PER EVENT = te_ls_told.3 WHAT = alone }
 		ai_chance = { base = 2 }
 	}
 }
@@ -197,9 +201,11 @@ te_late_start.2 = {
 		name = te_late_start.2.a
 		default_option = yes
 		custom_tooltip = te_late_start_tabriz_army
+		hidden_effect = { c:AZB ?= { te_ls_play_on_as_told = { TAG = PER EVENT = te_ls_told.1 } } }
 		annex = c:AZB
 		if = {
 			limit = { exists = c:KUR c:KUR = { is_subject = no } }
+			hidden_effect = { c:KUR ?= { te_ls_play_on_as_told = { TAG = PER EVENT = te_ls_told.1 } } }
 			annex = c:KUR
 		}
 		if = {
@@ -217,12 +223,14 @@ te_late_start.2 = {
 		if = {
 			limit = { exists = c:KUR c:KUR = { is_subject = no } }
 			create_diplomatic_pact = { country = c:KUR type = protectorate }
+			te_ls_tell = { TAG = KUR EVENT = te_ls_told.2 WHAT = tehran }
 		}
 		if = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = 20 }
 		}
 		ig:ig_armed_forces ?= { add_modifier = { name = te_late_start_army_overruled months = 60 } }
+		te_ls_tell = { TAG = AZB EVENT = te_ls_told.2 WHAT = tehran }
 		ai_chance = { base = 3 }
 	}
 }
@@ -272,6 +280,7 @@ te_late_start.3 = {
 
 	option = {
 		name = te_late_start.3.b
+		hidden_effect = { c:TRE ?= { te_ls_play_on_as = { TAG = ITA } } }
 		c:ITA = { annex = c:TRE }
 		if = {
 			limit = { exists = c:ITA }
@@ -285,11 +294,14 @@ te_late_start.3 = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = -20 }
 		}
+		te_ls_tell = { TAG = ITA EVENT = te_ls_told.4 WHAT = news }
+		te_ls_tell = { TAG = YUG EVENT = te_ls_told.5 WHAT = lost }
 		ai_chance = { base = 4 }
 	}
 
 	option = {
 		name = te_late_start.3.c
+		hidden_effect = { c:TRE ?= { te_ls_play_on_as = { TAG = YUG } } }
 		c:YUG = { annex = c:TRE }
 		if = {
 			limit = { exists = c:YUG }
@@ -303,6 +315,8 @@ te_late_start.3 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = -20 }
 		}
+		te_ls_tell = { TAG = YUG EVENT = te_ls_told.4 WHAT = news }
+		te_ls_tell = { TAG = ITA EVENT = te_ls_told.5 WHAT = lost }
 		ai_chance = { base = 1 }
 	}
 }
@@ -340,6 +354,7 @@ te_late_start.4 = {
 			limit = { exists = c:PAK }
 			change_relations = { country = c:PAK value = 30 }
 		}
+		te_ls_tell = { TAG = HND EVENT = te_ls_told.7 WHAT = partition }
 		ai_chance = { base = 40 }
 	}
 
@@ -357,6 +372,7 @@ te_late_start.4 = {
 			change_relations = { country = c:HND value = 20 }
 		}
 		add_modifier = { name = te_late_start_order_in_india months = 36 }
+		te_ls_tell = { TAG = HND EVENT = te_ls_told.7 WHAT = dominion }
 		ai_chance = { base = 2 }
 	}
 
@@ -378,6 +394,7 @@ te_late_start.4 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = -20 }
 		}
+		te_ls_tell = { TAG = HND EVENT = te_ls_told.7 WHAT = wait }
 		ai_chance = { base = 1 }
 	}
 }
@@ -588,6 +605,7 @@ te_late_start.6 = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = 10 }
 		}
+		te_ls_notice = { TAG = GUS NOTE = zones }
 		ai_chance = { base = 1 }
 	}
 }
@@ -681,6 +699,7 @@ te_late_start.8 = {
 			limit = { exists = c:IDN }
 			change_relations = { country = c:IDN value = 30 }
 		}
+		te_ls_tell = { TAG = IDN EVENT = te_ls_told.8 WHAT = signed }
 		ai_chance = { base = 20 }
 	}
 
@@ -706,6 +725,7 @@ te_late_start.8 = {
 			limit = { exists = c:AST }
 			change_relations = { country = c:AST value = -20 }
 		}
+		te_ls_tell = { TAG = IDN EVENT = te_ls_told.8 WHAT = refused }
 		ai_chance = { base = 4 }
 	}
 }
@@ -745,11 +765,14 @@ te_late_start.9 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = 20 }
 		}
+		te_ls_tell = { TAG = IDN EVENT = te_ls_told.9 WHAT = handed }
+		te_ls_tell = { TAG = DEI EVENT = te_ls_told.10 WHAT = news }
 		ai_chance = { base = 20 }
 	}
 
 	option = {
 		name = te_late_start.9.b
+		hidden_effect = { c:DEI ?= { te_ls_play_on_as = { TAG = IDN } } }
 		c:IDN = { annex = c:DEI }
 		if = {
 			limit = { exists = c:IDN }
@@ -760,6 +783,7 @@ te_late_start.9 = {
 			change_relations = { country = c:USA value = 20 }
 		}
 		ig:ig_armed_forces ?= { add_modifier = { name = te_late_start_army_overruled months = 60 } }
+		te_ls_tell = { TAG = IDN EVENT = te_ls_told.9 WHAT = whole }
 		ai_chance = { base = 3 }
 	}
 
@@ -776,6 +800,7 @@ te_late_start.9 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = -40 }
 		}
+		te_ls_tell = { TAG = IDN EVENT = te_ls_told.9 WHAT = held }
 		ai_chance = { base = 2 }
 	}
 }
@@ -1253,6 +1278,7 @@ te_late_start.19 = {
 	option = {
 		name = te_late_start.19.a
 		default_option = yes
+		hidden_effect = { c:NEW ?= { te_ls_play_on_as_told = { TAG = CAN EVENT = te_ls_told.11 } } }
 		annex_with_incorporation = c:NEW
 		te_late_start_unrest_in_newfoundland = yes
 		add_treasury = { value = gdp multiply = -0.004 }
@@ -1270,6 +1296,7 @@ te_late_start.19 = {
 			limit = { exists = c:GBR }
 			change_relations = { country = c:GBR value = -10 }
 		}
+		te_ls_tell = { TAG = NEW EVENT = te_ls_told.12 WHAT = news }
 		ai_chance = { base = 1 }
 	}
 }
@@ -1926,9 +1953,12 @@ te_late_start.35 = {
 	option = {
 		name = te_late_start.35.a
 		default_option = yes
+		hidden_effect = { c:TRE ?= { te_ls_play_on_as = { TAG = ITA } } }
 		c:ITA = { annex = c:TRE }
 		change_relations = { country = c:ITA value = 20 }
 		change_relations = { country = c:YUG value = 10 }
+		te_ls_tell = { TAG = ITA EVENT = te_ls_told.4 WHAT = news }
+		te_ls_tell = { TAG = YUG EVENT = te_ls_told.5 WHAT = lost }
 		ai_chance = { base = 20 }
 	}
 
@@ -1940,6 +1970,9 @@ te_late_start.35 = {
 		}
 		change_relations = { country = c:ITA value = -20 }
 		change_relations = { country = c:YUG value = -10 }
+		te_ls_tell = { TAG = TRE EVENT = te_ls_told.6 WHAT = news }
+		te_ls_tell = { TAG = ITA EVENT = te_ls_told.5 WHAT = free }
+		te_ls_tell = { TAG = YUG EVENT = te_ls_told.5 WHAT = free }
 		ai_chance = { base = 1 }
 	}
 
@@ -2084,6 +2117,7 @@ te_late_start.37 = {
 			change_relations = { country = c:USA value = -5 }
 		}
 		add_modifier = { name = te_late_start_oil_refused months = 24 }
+		te_ls_notice = { TAG = PER NOTE = baku }
 		ai_chance = { base = 14 }
 	}
 
@@ -2107,6 +2141,7 @@ te_late_start.37 = {
 			change_relations = { country = c:GBR value = -15 }
 		}
 		add_modifier = { name = te_late_start_autumn_maneuvers months = 24 }
+		te_ls_notice = { TAG = PER NOTE = aras }
 		ai_chance = { base = 2 }
 	}
 

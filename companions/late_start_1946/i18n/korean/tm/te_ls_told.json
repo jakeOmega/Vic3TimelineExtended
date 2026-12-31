@@ -1,0 +1,762 @@
+{
+ "te_ls_told.1.a": {
+  "en": "We answer to Tehran again. There is work in the north.",
+  "ko": "우리는 다시 테헤란을 따른다. 북부에 할 일이 있다."
+ },
+ "te_ls_told.1.d": {
+  "en": "Iran's army has come up the road from Zanjan, and hardly anyone stopped it. The governments in Tabriz and Mahabad are gone, and their land is Iranian again. Some of the ministers got across the Soviet border and some did not. The whole country is governed from Tehran now, the north included.",
+  "ko": "이란군이 잔잔에서 오는 길로 올라왔고, 막아선 사람은 거의 없었다. 타브리즈와 마하바드의 정부는 사라졌고 그 땅은 다시 이란의 것이다. 장관 가운데 몇은 소련 국경을 넘었고 몇은 넘지 못했다. 이제 북부를 포함한 온 나라를 테헤란이 다스린다."
+ },
+ "te_ls_told.1.f": {
+  "en": "\\\"They want the schoolbooks back, the ones in our own language. We were told to bring them to the square by Friday. I had forty on the register and thirty-one on the cart. The officer counted them twice and asked where the other nine were. I said that children lose things. He had children himself, he said, and he wrote down forty. Then he asked me if he could keep one, and he looked around before he put it in his coat.\\\"",
+  "ko": "“교과서를 돌려달랍니다. 우리말로 된 것들을요. 금요일까지 광장으로 가져오라고 했어요. 대장에는 마흔 권, 수레에는 서른한 권이 있었습니다. 장교가 두 번 세더니 나머지 아홉 권은 어디 있느냐고 물었어요. 아이들은 물건을 잃어버린다고 했지요. 자기도 아이가 있다면서 마흔이라고 적더군요. 그러고는 한 권 가져도 되느냐고 묻더니, 주위를 둘러보고 나서야 외투에 넣었습니다.”"
+ },
+ "te_ls_told.1.t": {
+  "en": "Iran's Army in Tabriz",
+  "ko": "타브리즈의 이란군"
+ },
+ "te_ls_told.10.a": {
+  "en": "We'll start again with what there is.",
+  "ko": "있는 것으로 다시 시작하겠다."
+ },
+ "te_ls_told.10.d": {
+  "en": "The Hague has given the Indies to Indonesia and kept western New Guinea. That is all we govern now. It has forests, an oil camp, some mission stations and hardly any roads. Indonesia claims it too. Clerks from Batavia arrive with every boat and ask where the office is.",
+  "ko": "헤이그가 동인도를 인도네시아에 주고 서뉴기니만 남겼다. 이제 우리가 다스리는 곳은 그것뿐이다. 숲과 석유 채굴장 하나, 선교소 몇 곳이 있고 길은 거의 없다. 인도네시아는 이곳의 영유권도 주장한다. 배가 올 때마다 바타비아의 서기들이 내려서 사무실이 어디냐고 묻는다."
+ },
+ "te_ls_told.10.f": {
+  "en": "\\\"I was head of the land registry in Surabaya, with eleven clerks. Here I have a table, and it belongs to the doctor. There's no register, because nobody has ever sold any land. I asked a man through two interpreters whose forest it was. He pointed for a long time, up the hill and down to the river, and at each place he said a name. I have started to write them down. I'm on the third notebook, and we haven't reached the river.\\\"",
+  "ko": "“저는 수라바야에서 토지 등기소장이었고 서기가 열한 명 있었습니다. 여기서는 탁자가 하나 있는데 그것도 의사 것입니다. 땅을 판 사람이 없으니 등기부도 없습니다. 통역을 둘 세워서 어떤 남자에게 저 숲이 누구 것이냐고 물었습니다. 남자는 언덕 위에서 강까지 오래도록 가리키면서, 자리마다 이름을 하나씩 댔습니다. 받아 적기 시작했습니다. 지금 세 권째인데 아직 강에 닿지 않았습니다.”"
+ },
+ "te_ls_told.10.t": {
+  "en": "What Is Left of the Indies",
+  "ko": "동인도에서 남은 것"
+ },
+ "te_ls_told.11.a": {
+  "en": "One more province. Send out the checks.",
+  "ko": "주가 하나 늘었다. 수표를 보내라."
+ },
+ "te_ls_told.11.d": {
+  "en": "The terms are agreed, and Newfoundland is a province of Canada. Nearly half of its voters were against it. Ottawa takes over most of the debt, the railway and the ferry, and every family with children gets a check each month. Our country now runs from St. John's to Vancouver Island.",
+  "ko": "조건이 합의되어 뉴펀들랜드는 캐나다의 주가 되었다. 투표한 사람의 거의 절반이 반대했다. 오타와가 빚의 대부분과 철도와 연락선을 떠맡고, 아이가 있는 집은 매달 수표를 받는다. 우리나라는 이제 세인트존스에서 밴쿠버섬까지 이어진다."
+ },
+ "te_ls_told.11.f": {
+  "en": "\\\"What's it for?\\\"\\n\\\"It's for the children. So much a month for each.\\\"\\nShe turned the check over. She had nine.\\n\\\"And what do we have to do?\\\"\\n\\\"Nothing.\\\"\\nHer husband said that there would be a catch in it. In St. John's they had hung black cloth from the windows. She put the check behind the clock, and they looked at it until supper. Then she asked him to write to Ottawa and find out if the tenth would count.",
+  "ko": "“이게 무슨 돈이래요?”\\n“아이들 몫이래. 하나에 매달 얼마씩.”\\n그는 수표를 뒤집어 보았다. 아이가 아홉이었다.\\n“그럼 우리는 뭘 해야 하는데요?”\\n“아무것도.”\\n남편은 무슨 속셈이 있을 거라고 했다. 세인트존스에서는 창문마다 검은 천을 내걸었다. 수표는 시계 뒤에 세워 두었고, 둘은 저녁때까지 그것을 바라보았다. 그러고는 오타와에 편지를 써서 열째도 쳐 주는지 알아봐 달라고 남편에게 부탁했다."
+ },
+ "te_ls_told.11.t": {
+  "en": "Newfoundland Joins Canada",
+  "ko": "뉴펀들랜드, 캐나다에 들어가다"
+ },
+ "te_ls_told.12.a": {
+  "en": "We ran the place once, and we can do it again.",
+  "ko": "한 번 꾸려 본 살림이다. 다시 할 수 있다."
+ },
+ "te_ls_told.12.d": {
+  "en": "Ottawa has turned down the terms, and our delegation has brought them home again. We will govern ourselves as a dominion instead, for the first time since we ran out of money in 1934. The merchants of St. John's are pleased. The villages that voted for Canada want to know who will pay for the railway.",
+  "ko": "오타와가 조건을 물리쳤고 우리 대표단은 그것을 도로 가지고 왔다. 우리는 대신 자치령으로서 스스로를 다스린다. 1934년에 돈이 떨어진 뒤로 처음이다. 세인트존스의 상인들은 기뻐한다. 캐나다에 표를 던진 마을들은 철도 비용을 누가 내느냐고 묻는다."
+ },
+ "te_ls_told.12.f": {
+  "en": "Notice in a shop window in Corner Brook.\\nMaple leaf flags are now half price. The large one has been sold.\\nPersons who paid a deposit on the large one should speak to Mr. Penney, and not to his wife.\\nWe still have the king, on plates and on mugs. The king is full price.\\nThe book on the Canadian provinces can be returned if it hasn't been opened. We will look at the pages.",
+  "ko": "코너브룩의 가게 진열창에 붙은 안내문.\\n단풍잎 깃발은 이제 반값입니다. 큰 것은 팔렸습니다.\\n큰 깃발에 계약금을 내신 분은 페니 씨에게 말씀하십시오. 부인에게는 말고.\\n국왕은 아직 있습니다. 접시와 머그잔으로 있습니다. 국왕은 제값입니다.\\n캐나다의 주들에 관한 책은 펼쳐 보지 않았으면 반품됩니다. 책장을 살펴보겠습니다."
+ },
+ "te_ls_told.12.t": {
+  "en": "Canada Says No",
+  "ko": "캐나다가 거절하다"
+ },
+ "te_ls_told.13.a": {
+  "en": "Leave the northern seats empty. They'll be needed.",
+  "ko": "북쪽 자리는 비워 두어라. 필요해질 것이다."
+ },
+ "te_ls_told.13.d": {
+  "en": "South Korea is an independent country. The north took no part in the vote, so our government says that it speaks for all of Korea and rules half of it. The American officers are packing, and most of their soldiers are to follow them. The line between north and south runs about fifty kilometers from Seoul.",
+  "ko": "남한은 독립국이다. 북쪽은 투표에 참여하지 않았으므로, 우리 정부는 한국 전체를 대표한다고 말하면서 절반을 다스린다. 미군 장교들은 짐을 싸고 있고 병사들도 대부분 뒤따를 예정이다. 남북을 가르는 선은 서울에서 오십 킬로미터쯤 떨어진 곳을 지난다."
+ },
+ "te_ls_told.13.f": {
+  "en": "The assembly had kept a hundred seats empty for the north, each with a card on it. By the second day people were putting their coats there. The speaker asked them to stop. On the third day the coats were back. It was a cold hall. He thought about it and ruled that coats could go on the last two rows, as those were for Hamgyong, which was the farthest off, and its members would need the most time to get there.",
+  "ko": "의회는 북쪽 몫으로 백 석을 비워 두고 자리마다 명패를 놓았다. 이튿날에는 사람들이 거기에 외투를 놓기 시작했다. 의장이 그러지 말라고 부탁했다. 사흘째에 외투가 돌아왔다. 추운 회의장이었다. 의장은 곰곰이 생각하더니 마지막 두 줄에는 외투를 놓아도 된다고 결정했다. 그 자리는 가장 먼 함경도 몫이라, 의원들이 도착하는 데 시간이 가장 많이 걸릴 터였다."
+ },
+ "te_ls_told.13.t": {
+  "en": "A Republic in the South",
+  "ko": "남쪽의 공화국"
+ },
+ "te_ls_told.14.a": {
+  "en": "The rest of the country will follow in time.",
+  "ko": "나머지 땅도 때가 되면 따라온다."
+ },
+ "te_ls_told.14.d": {
+  "en": "The north of Korea has a government of its own in Pyongyang. It says that it speaks for the whole country, and so does the one in Seoul. The Soviet army is going home and leaves a good part of its equipment behind. The mines, the mills and the power stations that the Japanese built belong to the state.",
+  "ko": "한반도 북쪽에 평양을 근거로 한 정부가 섰다. 나라 전체를 대표한다고 말하는데, 서울의 정부도 같은 말을 한다. 소련군은 장비의 상당 부분을 남기고 돌아간다. 일본인들이 지은 광산과 공장과 발전소는 국가의 것이다."
+ },
+ "te_ls_told.14.f": {
+  "en": "Instructions for the parade.\\nThe column forms up at five in the morning.\\nPortraits are carried level. The left pole has been shortened for Comrade Pak.\\nSchools bring paper flowers, because real ones wilt by ten.\\nThe works band knows four marches. Three of them may be played.\\nIf it rains, the parade takes place.\\nUmbrellas stay at home, on account of the photographs.\\nComrade Pak has asked to carry something else. This is refused.",
+  "ko": "행진 지침.\\n대열은 새벽 다섯 시에 정렬한다.\\n초상은 수평으로 든다. 박 동무를 위해 왼쪽 장대를 줄여 놓았다.\\n학교는 종이꽃을 가져온다. 생화는 열 시면 시든다.\\n공장 악대는 행진곡을 네 곡 안다. 그 가운데 세 곡을 연주해도 된다.\\n비가 오면 행진은 한다.\\n사진을 찍으므로 우산은 집에 둔다.\\n박 동무가 다른 것을 들게 해 달라고 요청했다. 불허한다."
+ },
+ "te_ls_told.14.t": {
+  "en": "A Republic in the North",
+  "ko": "북쪽의 공화국"
+ },
+ "te_ls_told.15.a": {
+  "en": "Open every road. There is one country to feed.",
+  "ko": "모든 길을 열어라. 먹여야 할 나라는 하나다."
+ },
+ "te_ls_told.15.d_agreed": {
+  "en": "The Americans offered one Korea, and Moscow agreed. The line across the country is gone, and both armies are going home. There is one government, in Seoul. It has to find room for two police forces, two sets of schoolbooks and people who have spent years calling each other traitors.",
+  "ko": "미국이 하나의 한국을 제안했고 모스크바가 동의했다. 나라를 가로지르던 선은 사라졌고 두 군대는 돌아간다. 정부는 서울에 하나뿐이다. 그 정부는 두 경찰과 두 벌의 교과서와, 여러 해 동안 서로를 반역자라 불러 온 사람들의 자리를 마련해야 한다."
+ },
+ "te_ls_told.15.d_war": {
+  "en": "The war is over, and there is one Korea. The other government is gone, and what was left of its army has handed in its rifles or gone into the hills. Hardly a bridge is standing. People are walking home along every road and asking after whoever may still be there.",
+  "ko": "전쟁이 끝났고 한국은 하나다. 다른 쪽 정부는 사라졌고, 남은 군대는 총을 내놓거나 산으로 들어갔다. 서 있는 다리가 거의 없다. 사람들은 길마다 집으로 걸어가며 아직 남아 있을지 모르는 이들의 소식을 묻는다."
+ },
+ "te_ls_told.15.f": {
+  "en": "For years the post office in Kaesong had put the letters for the other side into a storeroom, because the rules didn't say what else to do with them. Now there were eleven sacks. Two clerks emptied the first one onto the floor. One letter was to a brother about a wedding, and the couple must have had children by now. One asked for the return of a bicycle pump. They decided to deliver them all. The pump came back within the week.",
+  "ko": "개성 우체국은 여러 해 동안 저쪽으로 가는 편지를 창고에 넣어 두었다. 달리 어떻게 하라는 규정이 없었기 때문이다. 이제 열한 자루가 되었다. 직원 둘이 첫 자루를 바닥에 쏟았다. 한 통은 형에게 결혼식을 알리는 편지였는데, 그 부부는 지금쯤 아이가 있을 것이다. 한 통은 자전거 펌프를 돌려 달라는 것이었다. 둘은 모두 배달하기로 했다. 펌프는 그 주 안에 돌아왔다."
+ },
+ "te_ls_told.15.t": {
+  "en": "One Korea",
+  "ko": "하나의 한국"
+ },
+ "te_ls_told.16.a": {
+  "en": "We'll live with the answer we have been given.",
+  "ko": "주어진 답을 안고 살아가겠다."
+ },
+ "te_ls_told.16.d_door": {
+  "en": "The Americans have accepted most of what our cabinet asked for. We get an elected parliament, and the emperor's place is described in words that we chose. The article about war leaves a door open to an army one day. The newspapers call it a compromise.",
+  "ko": "미국은 우리 내각이 요구한 것을 대부분 받아들였다. 우리는 선거로 뽑는 의회를 갖고, 천황의 자리는 우리가 고른 말로 적힌다. 전쟁에 관한 조항은 언젠가 군대를 가질 문을 열어 둔다. 신문들은 타협이라고 부른다."
+ },
+ "te_ls_told.16.d_kept": {
+  "en": "The Americans have let the old constitution stand, with the few changes that our cabinet proposed. The emperor keeps his place above the law. The older ministers are relieved. The parties that had hoped for more are holding meetings about it, and the newspapers may not say that the general was of two minds.",
+  "ko": "미국은 우리 내각이 내놓은 몇 가지 수정만 넣고 옛 헌법을 그대로 두었다. 천황은 법 위의 자리를 지킨다. 나이 든 대신들은 한숨 돌렸다. 더 많은 것을 바랐던 정당들은 이 일로 집회를 열고 있고, 신문은 장군이 망설였다고 쓸 수 없다."
+ },
+ "te_ls_told.16.d_published": {
+  "en": "The Americans have had their draft printed in every newspaper, over the heads of our cabinet. Parliament is to be the highest power, the emperor is a symbol, and Japan gives up war. It is our constitution from now on. Everybody knows who wrote it, because it reads like a translation.",
+  "ko": "미국은 우리 내각을 제쳐 놓고 자기들의 초안을 모든 신문에 싣게 했다. 의회가 최고 권력이 되고, 천황은 상징이며, 일본은 전쟁을 포기한다. 이제부터 이것이 우리 헌법이다. 번역문처럼 읽히기 때문에 누가 썼는지는 모두가 안다."
+ },
+ "te_ls_told.16.d_republic": {
+  "en": "The Americans have abolished the throne. Japan is a republic, and Hirohito is a private citizen who studies jellyfish. Crowds have been standing in front of the palace since the morning, and some of the people in them are weeping. Our cabinet wasn't asked. There are men in the country who won't forgive it.",
+  "ko": "미국이 황위를 폐지했다. 일본은 공화국이고, 히로히토는 해파리를 연구하는 민간인이다. 아침부터 황궁 앞에 군중이 서 있고, 그 가운데 우는 사람들도 있다. 우리 내각은 질문조차 받지 않았다. 이 일을 용서하지 않을 사람들이 나라 안에 있다."
+ },
+ "te_ls_told.16.f": {
+  "en": "The newspaper reached the village at noon, and the barber read it aloud because he had the best voice. He read the first column twice. An old man under a hot towel asked if it said anything about rice. The barber looked. It didn't. \\\"Read it again, then,\\\" said a woman by the door, \\\"but slower, and leave out what the general thinks.\\\" The barber turned the page over to see how much of it that would leave.",
+  "ko": "신문은 정오에 마을에 닿았고, 목소리가 가장 좋은 이발사가 소리 내어 읽었다. 첫 단은 두 번 읽었다. 뜨거운 수건을 덮은 노인이 쌀 이야기가 있느냐고 물었다. 이발사가 찾아보았다. 없었다. “그럼 다시 읽어 봐요.” 문가의 여자가 말했다. “더 천천히, 장군 생각은 빼고.” 이발사는 그러면 얼마나 남는지 보려고 신문을 뒤집었다."
+ },
+ "te_ls_told.16.t": {
+  "en": "General MacArthur Has Decided",
+  "ko": "맥아더 장군의 결정"
+ },
+ "te_ls_told.17.a": {
+  "en": "Tell the ministries and the factories.",
+  "ko": "각 부처와 공장에 알려라."
+ },
+ "te_ls_told.17.d_peace": {
+  "en": "Washington wants to end the occupation soon. A peace treaty is to be discussed from September 1948. The American officers have started to ask about packing crates. Nobody here had expected it so early, and our foreign ministry is looking for people who have ever negotiated a treaty.",
+  "ko": "워싱턴은 점령을 빨리 끝내고 싶어 한다. 1948년 9월부터 강화 조약을 논의한다. 미군 장교들은 벌써 포장 상자를 알아보기 시작했다. 이렇게 이를 줄은 여기서 아무도 몰랐고, 우리 외무성은 조약을 협상해 본 사람을 찾고 있다."
+ },
+ "te_ls_told.17.d_rebuild": {
+  "en": "Washington has changed its mind about us. The Americans came to break up the great companies, and now they want the factories running again. The list of firms to be dissolved has been put away, and ships with cotton and coal are on their way. The unions have been told not to expect much.",
+  "ko": "워싱턴이 우리에 대한 생각을 바꾸었다. 미국은 큰 회사들을 해체하러 왔는데, 이제는 공장이 다시 돌아가기를 바란다. 해산할 회사 명단은 치워졌고, 면화와 석탄을 실은 배들이 오고 있다. 노동조합은 많은 것을 기대하지 말라는 말을 들었다."
+ },
+ "te_ls_told.17.d_reform": {
+  "en": "Washington has decided to go on with its reforms. The great family companies are to be broken up and their shares sold to whoever will buy them. The unions have cheered. The owners are asking their lawyers what they will still own at the end of the year.",
+  "ko": "워싱턴이 개혁을 계속하기로 했다. 재벌은 해체되고 주식은 사겠다는 사람 누구에게나 팔린다. 노동조합은 환호했다. 소유주들은 연말에 무엇이 자기 것으로 남느냐고 변호사들에게 묻고 있다."
+ },
+ "te_ls_told.17.f": {
+  "en": "The company's sign had been taken down from over the gate in the spring, as ordered. It lay behind the boiler house under a tarpaulin. The foreman asked the American captain what should become of it now. The captain telephoned. Put it up, somebody said. An hour later somebody else rang and said to wait. The foreman had it carried to the gate and leaned against the wall with its face turned in. That way, he said, they would be ready for either.",
+  "ko": "회사 간판은 봄에 명령대로 정문 위에서 내렸다. 보일러실 뒤에 방수포를 덮어 두었다. 작업반장이 미군 대위에게 이제 이것을 어떻게 하느냐고 물었다. 대위가 전화를 걸었다. 누군가가 걸라고 했다. 한 시간 뒤에 다른 누군가가 전화해서 기다리라고 했다. 반장은 간판을 정문까지 나르게 해서 앞면을 안쪽으로 돌려 벽에 기대 놓았다. 이러면 어느 쪽이든 준비가 된 셈이라고 했다."
+ },
+ "te_ls_told.17.t": {
+  "en": "What the Occupation Is For",
+  "ko": "점령은 무엇을 위한 것인가"
+ },
+ "te_ls_told.18.a": {
+  "en": "We'll ask again, and louder each time.",
+  "ko": "다시 요구하겠다. 매번 더 큰 소리로."
+ },
+ "te_ls_told.18.d_later": {
+  "en": "The Americans have put off the peace treaty for two years. Their generals would rather keep their bases than have to ask for them. In the Diet every party from the right to the Communists has said the same thing about it, which hasn't happened before. We stay under the occupation.",
+  "ko": "미국이 강화 조약을 이 년 미루었다. 장군들은 기지를 부탁해서 얻느니 그대로 쥐고 있고 싶어 한다. 의회에서는 우파부터 공산당까지 모든 정당이 같은 말을 했는데, 전에 없던 일이다. 우리는 점령 아래 남는다."
+ },
+ "te_ls_told.18.d_never": {
+  "en": "The Americans have refused us a peace treaty, and they don't say that the question will come back. We stay under their army. Old officers who had said nothing for years have started to give speeches, and students are going to hear them.",
+  "ko": "미국이 강화 조약을 거절했고, 이 문제가 다시 나올 것이라는 말도 하지 않는다. 우리는 그들의 군대 아래 남는다. 여러 해 동안 입을 다물었던 옛 장교들이 연설을 시작했고, 학생들이 들으러 간다."
+ },
+ "te_ls_told.18.f": {
+  "en": "The foreign ministry had ordered two hundred and forty menus with gold edges for the dinner after the signing. They arrived on the day of the news. There was to have been sea bream. The undersecretary asked if the date could be scraped off. The printer's boy held a menu against the window and said that it could, if they didn't mind it showing. They put the boxes on top of the cupboard, where somebody with a chair could reach them.",
+  "ko": "외무성은 조인식 뒤의 만찬에 쓸 금테 차림표를 이백사십 장 주문해 두었다. 그것이 소식이 온 날에 도착했다. 도미가 나올 예정이었다. 차관이 날짜를 긁어낼 수 있느냐고 물었다. 인쇄소 아이는 한 장을 창에 대 보더니, 자국이 보여도 괜찮다면 된다고 했다. 상자들은 찬장 위에 올려 두었다. 의자를 가져오면 손이 닿는 곳이었다."
+ },
+ "te_ls_told.18.t": {
+  "en": "No Peace Treaty",
+  "ko": "강화 조약은 없다"
+ },
+ "te_ls_told.19.a": {
+  "en": "Khartoum will govern itself from tomorrow.",
+  "ko": "내일부터 하르툼은 스스로를 다스린다."
+ },
+ "te_ls_told.19.b": {
+  "en": "They will hear from us again.",
+  "ko": "우리 소리를 다시 듣게 될 것이다."
+ },
+ "te_ls_told.19.d_free": {
+  "en": "Britain has set us free without waiting for Egypt or for a vote. The governor-general has had his hat with the feathers packed. Cairo says that the Sudan is Egyptian whatever London does. In the south, people are asking who will sit in the offices when the British have gone, and they have heard that it will be men from Khartoum.",
+  "ko": "영국은 이집트도 투표도 기다리지 않고 우리를 독립시켰다. 총독은 깃털 달린 모자를 싸게 했다. 카이로는 런던이 무엇을 하든 수단은 이집트 것이라고 한다. 남부 사람들은 영국인이 떠난 뒤 누가 관청에 앉느냐고 묻고, 하르툼 사람들일 거라는 말을 들었다."
+ },
+ "te_ls_told.19.d_kept": {
+  "en": "Britain has refused to name a date for our independence. The governor-general says that we aren't ready, and that Egypt would swallow us. The two great parties can't stand each other, and both have called their people into the streets of Omdurman.",
+  "ko": "영국은 우리의 독립 날짜를 정하기를 거부했다. 총독은 우리가 준비되지 않았고 이집트가 우리를 삼킬 것이라고 한다. 두 큰 정당은 서로를 견디지 못하는 사이인데, 둘 다 자기 사람들을 옴두르만 거리로 불러냈다."
+ },
+ "te_ls_told.19.f": {
+  "en": "\\\"I've worked at the palace in Khartoum for nineteen years. I know when there's news, because nobody finishes his tea. That morning I carried nine cups back to the kitchen, all full. The cook asked me which it was, yes or no. I told him to wait. If it's yes they shout in the corridor, and if it's no they close the doors. He stood there with the kettle in his hand, and we listened.\\\"",
+  "ko": "“하르툼 총독 관저에서 십구 년을 일했습니다. 소식이 있는 날은 압니다. 아무도 차를 다 마시지 않거든요. 그날 아침 저는 찻잔 아홉 개를 부엌으로 가져왔는데 모두 가득 차 있었습니다. 요리사가 어느 쪽이냐, 된다냐 안 된다냐 하고 물었어요. 기다리라고 했습니다. 된다면 복도에서 소리를 지르고, 안 된다면 문을 닫습니다. 요리사는 주전자를 든 채 서 있었고, 우리는 귀를 기울였습니다.”"
+ },
+ "te_ls_told.19.t": {
+  "en": "London Decides About the Sudan",
+  "ko": "런던이 수단을 결정하다"
+ },
+ "te_ls_told.2.a": {
+  "en": "Protection will do for now.",
+  "ko": "당분간은 보호받는 것으로 됐다."
+ },
+ "te_ls_told.2.d_moscow": {
+  "en": "The Soviets have announced that their troops are staying. Both governments in the north, the one in Tabriz and the one in Mahabad, are under Moscow's protection from now on. Iran can't send its army against us. Our ministers already went to the Soviet consulate for advice, and they will have to go more often.",
+  "ko": "소련이 자기네 군대가 남는다고 발표했다. 북부의 두 정부, 타브리즈와 마하바드는 이제부터 모스크바의 보호를 받는다. 이란은 우리에게 군대를 보낼 수 없다. 우리 장관들은 전에도 조언을 구하러 소련 영사관에 드나들었는데, 앞으로는 더 자주 가야 한다."
+ },
+ "te_ls_told.2.d_tehran": {
+  "en": "Iran has decided to leave us where we are. We keep our government, our schools and our language, and Tehran decides about war and foreign affairs. The army on the Zanjan road has been told to stand down. Its generals didn't want this, and they have said so in the newspapers.",
+  "ko": "이란은 우리를 지금 그대로 두기로 했다. 정부도 학교도 말도 우리 것으로 남고, 전쟁과 외교는 테헤란이 결정한다. 잔잔 길의 군대는 멈추라는 명령을 받았다. 장군들은 이를 바라지 않았고, 신문에 그렇게 말했다."
+ },
+ "te_ls_told.2.f": {
+  "en": "The question was about flags. Ours could stay up, that was agreed. The other one was to go beside it, and nobody had one. The tailor said that he could make it by evening if somebody brought him a picture. A clerk found one on a cigarette tin. It was small, and part of it had rusted away. The tailor asked what had been in that corner. The clerk held the tin to the light and told him to do his best, since nobody would be standing that close.",
+  "ko": "문제는 깃발이었다. 우리 깃발은 그대로 걸어도 된다고 합의가 되었다. 그 옆에 다른 깃발을 걸어야 하는데, 가진 사람이 없었다. 재단사는 누가 그림만 가져오면 저녁까지 만들 수 있다고 했다. 서기가 담뱃갑 깡통에서 하나를 찾아냈다. 작은 데다 일부는 녹슬어 없어졌다. 재단사가 그 구석에 무엇이 있었느냐고 물었다. 서기는 깡통을 빛에 비춰 보더니 알아서 잘해 보라고 했다. 그렇게 가까이 설 사람은 없을 테니까."
+ },
+ "te_ls_told.2.t": {
+  "en": "Under Somebody's Protection",
+  "ko": "누군가의 보호 아래"
+ },
+ "te_ls_told.20.a": {
+  "en": "Count them out through the gate.",
+  "ko": "정문을 나가는 수를 세어라."
+ },
+ "te_ls_told.20.b": {
+  "en": "They'll find it an uncomfortable base.",
+  "ko": "불편한 기지가 될 것이다."
+ },
+ "te_ls_told.20.d_leave": {
+  "en": "The British are leaving Egypt, all of them, and the treaty of 1936 is over. Convoys have been driving down to the docks at Port Said since the morning. People sit on the walls and count the trucks. There has been a British garrison in the country since 1882.",
+  "ko": "영국군이 한 명도 남김없이 이집트를 떠나고, 1936년의 조약은 끝났다. 아침부터 차량 행렬이 포트사이드의 부두로 내려간다. 사람들은 담장에 앉아 트럭을 센다. 이 나라에는 1882년부터 영국 수비대가 있었다."
+ },
+ "te_ls_told.20.d_stay": {
+  "en": "The British are staying. London says that the canal is too important to be left to us. By the evening stones were flying at the barracks. The students want to know what our government means to do about it, and so do some of our officers.",
+  "ko": "영국군은 남는다. 런던은 운하가 너무 중요해서 우리에게 맡길 수 없다고 한다. 저녁 무렵에는 병영으로 돌이 날아갔다. 학생들은 우리 정부가 어떻게 할 생각인지 알고 싶어 하고, 우리 장교 몇몇도 그렇다."
+ },
+ "te_ls_told.20.d_twenty": {
+  "en": "The British have agreed to leave the canal within twenty months. Contractors will look after their stores. For seven years they may come back if somebody attacks an Arab country or Turkey. Our newspapers print the date in large type and the rest in small.",
+  "ko": "영국이 스무 달 안에 운하를 떠나기로 했다. 창고는 도급업자들이 맡는다. 누가 아랍 국가나 터키를 공격하면 칠 년 동안은 돌아올 수 있다. 우리 신문들은 날짜를 큰 활자로, 나머지를 작은 활자로 찍는다."
+ },
+ "te_ls_told.20.f": {
+  "en": "The laundry in Ismailia had four hundred British shirts on the line when the news came. The owner's son asked if he should take them in. \\\"Are they dry?\\\" They weren't. \\\"Then they stay up until they're dry.\\\" There was a number in each collar, and he had never lost a shirt. He took out the book and added up what the regiment had owed him since the spring. This time, he thought, he would deliver them in person.",
+  "ko": "소식이 왔을 때 이스마일리아의 세탁소에는 영국군 셔츠 사백 장이 널려 있었다. 주인의 아들이 걷을까 물었다. “말랐니?” 마르지 않았다. “그럼 마를 때까지 그냥 둬라.” 옷깃마다 번호가 있었고, 주인은 셔츠를 잃어버린 적이 한 번도 없었다. 그는 장부를 꺼내 연대가 봄부터 밀린 돈을 더해 보았다. 이번에는 직접 배달하겠다고 생각했다."
+ },
+ "te_ls_told.20.t": {
+  "en": "The British and the Canal",
+  "ko": "영국군과 운하"
+ },
+ "te_ls_told.21.a": {
+  "en": "One river at last. Send engineers along with the flags.",
+  "ko": "마침내 하나의 강이다. 깃발과 함께 기술자도 보내라."
+ },
+ "te_ls_told.21.d": {
+  "en": "The Sudanese were asked, and they have chosen us. The Sudan leaves Britain and comes under our protection. Governments in Cairo have claimed it for seventy years, and few of their ministers ever went there. We will have to pay its officials. The south sent word that nobody had asked it.",
+  "ko": "수단 사람들은 질문을 받았고 우리를 택했다. 수단은 영국을 떠나 우리의 보호를 받는다. 카이로의 정부들은 칠십 년 동안 이 땅의 영유권을 주장했지만, 그곳에 가 본 장관은 드물다. 관리들의 봉급은 우리가 주어야 한다. 남부에서는 아무도 자기들에게 묻지 않았다는 전갈이 왔다."
+ },
+ "te_ls_told.21.f": {
+  "en": "The first official from Cairo got off the train at Khartoum in a wool suit. He had brought eleven crates of forms. The porter asked him what they were for. There was one for wells, the official said, and one for passports, and one for ordering more of the forms. It was forty-four degrees in the shade. The porter told him where he could buy a hat. Then he sat down on one of the crates and asked if there was a form for porters.",
+  "ko": "카이로에서 온 첫 관리는 모직 양복을 입고 하르툼에서 기차를 내렸다. 서식 용지를 열한 상자 가지고 왔다. 짐꾼이 무엇에 쓰는 거냐고 물었다. 우물용이 있고 여권용이 있고, 용지를 더 주문하는 용지도 있다고 관리가 말했다. 그늘에서도 사십사 도였다. 짐꾼은 모자를 살 수 있는 곳을 알려 주었다. 그러고는 상자 하나에 걸터앉아 짐꾼용 용지도 있느냐고 물었다."
+ },
+ "te_ls_told.21.t": {
+  "en": "The Sudan Chooses Egypt",
+  "ko": "수단이 이집트를 택하다"
+ },
+ "te_ls_told.22.a": {
+  "en": "Light every lamp in the city.",
+  "ko": "도시의 등불을 모두 켜라."
+ },
+ "te_ls_told.22.b": {
+  "en": "We can wait, and we won't forget.",
+  "ko": "기다릴 수 있다. 잊지는 않는다."
+ },
+ "te_ls_told.22.d_away": {
+  "en": "The French won't bring the Sultan back. They have landed more battalions at Casablanca instead, and soldiers are searching the villages around Oued Zem house by house. Ben Arafa still lives in the palace and hardly ever goes out.",
+  "ko": "프랑스는 술탄을 돌려보내지 않는다. 대신 카사블랑카에 대대를 더 상륙시켰고, 병사들이 우에드젬 둘레의 마을을 집집마다 뒤지고 있다. 벤 아라파는 아직 왕궁에 살며 거의 밖에 나오지 않는다."
+ },
+ "te_ls_told.22.d_exiled": {
+  "en": "The French have deposed Sultan Mohammed. They put him and his sons on an airplane in the heat of the afternoon, and he wasn't given time to dress. His old relative Ben Arafa is sultan now and never asked to be. In the old towns people say that they can see Mohammed's face in the moon.",
+  "ko": "프랑스가 술탄 무함마드를 폐위했다. 한낮의 더위 속에 술탄과 아들들을 비행기에 태우면서 옷을 갖춰 입을 시간도 주지 않았다. 이제 늙은 친척 벤 아라파가 술탄인데, 본인이 바란 적은 없다. 옛 시가지 사람들은 달에서 무함마드의 얼굴이 보인다고 말한다."
+ },
+ "te_ls_told.22.d_free": {
+  "en": "France has ended the treaty of 1912, and Morocco is independent. French officers are still with our army, and French farmers still own a good part of the plain. All of that is to be talked about in friendship. In Rabat there isn't a flag left to buy.",
+  "ko": "프랑스가 1912년의 조약을 끝냈고 모로코는 독립했다. 프랑스 장교들은 아직 우리 군대에 있고, 평야의 상당 부분은 여전히 프랑스인 농장주의 것이다. 이 모두를 우호 속에 이야기하기로 했다. 라바트에는 살 수 있는 깃발이 한 장도 남지 않았다."
+ },
+ "te_ls_told.22.d_kept": {
+  "en": "France has said no. There will be no date for our independence, and no more talks about one. The parties are meeting in cellars, and in Casablanca the shops have their shutters down. More troops came in through the port last night.",
+  "ko": "프랑스가 안 된다고 했다. 독립의 날짜는 없고, 그에 관한 회담도 더는 없다. 정당들은 지하실에서 모이고, 카사블랑카의 가게들은 덧문을 내렸다. 어젯밤 항구로 군대가 더 들어왔다."
+ },
+ "te_ls_told.22.d_returned": {
+  "en": "The French are bringing Mohammed V home. Ben Arafa has gone to Tangier with his luggage. The Glaoui, who had wanted the Sultan deposed, has been to see him and gone down on his knees. People have walked for three days to stand beside the road from the airfield.",
+  "ko": "프랑스가 무함마드 5세를 돌려보낸다. 벤 아라파는 짐을 들고 탕헤르로 갔다. 술탄의 폐위를 바랐던 글라위는 술탄을 찾아가 무릎을 꿇었다. 비행장에서 오는 길가에 서려고 사흘을 걸어온 사람들도 있다."
+ },
+ "te_ls_told.22.f": {
+  "en": "The water seller in Fez hears everything first, because he goes to every door. That day he went around twice. At the tanners' gate they wouldn't believe him, and they sent a boy to the post office. The boy came back and said that it was so, and that the man at the counter had been crying or had a cold. Then everybody wanted water. He was sold out by ten and went home to tell his wife, who had heard it from the baker.",
+  "ko": "페스의 물장수는 집집마다 다니기 때문에 무엇이든 가장 먼저 듣는다. 그날은 두 바퀴를 돌았다. 무두장이들의 문에서는 그의 말을 믿지 않고 소년을 우체국에 보냈다. 돌아온 소년은 정말이라고, 창구 직원이 울었거나 감기에 걸린 것 같더라고 했다. 그러자 모두가 물을 찾았다. 열 시에 물이 다 팔려 그는 아내에게 알리러 집으로 갔고, 아내는 이미 빵집 주인에게 들어 알고 있었다."
+ },
+ "te_ls_told.22.t": {
+  "en": "News From the French Residency",
+  "ko": "프랑스 총감부에서 온 소식"
+ },
+ "te_ls_told.23.a": {
+  "en": "We are free. Now for the treasury.",
+  "ko": "우리는 자유다. 이제 국고를 보자."
+ },
+ "te_ls_told.23.b": {
+  "en": "They have had our letter. They'll hear the rest.",
+  "ko": "편지는 받았을 것이다. 나머지는 귀로 듣게 될 것이다."
+ },
+ "te_ls_told.23.d_free": {
+  "en": "France has ended its protectorate, and Tunisia is independent. The French navy stays at Bizerte for the time being. Our ministers have been given the keys to the treasury and found very little in it.",
+  "ko": "프랑스가 보호 통치를 끝냈고 튀니지는 독립했다. 프랑스 해군은 당분간 비제르트에 남는다. 우리 장관들은 국고 열쇠를 받았는데, 안에는 든 것이 거의 없었다."
+ },
+ "te_ls_told.23.d_kept": {
+  "en": "Paris has refused to talk about our independence any longer, and it gives no date. Bands are gathering in the hills in the south, and French farmers have been told not to drive at night. The Bey's ministers haven't come to their offices today.",
+  "ko": "파리는 우리의 독립에 관해 더 이야기하기를 거부하고 날짜도 주지 않는다. 남부의 언덕에는 무장한 무리가 모이고, 프랑스인 농장주들은 밤에 차를 몰지 말라는 말을 들었다. 베이의 장관들은 오늘 집무실에 나오지 않았다."
+ },
+ "te_ls_told.23.d_refused": {
+  "en": "Paris has answered our ministers, and the answer is no. The letter says that the ties between France and Tunisia are final. The French who live here have had their way. Our nationalists say that there is nothing left to talk about, and the unions have called everybody out.",
+  "ko": "파리가 우리 장관들에게 답을 보냈고, 답은 안 된다는 것이다. 편지는 프랑스와 튀니지의 유대가 변할 수 없다고 한다. 이곳에 사는 프랑스인들의 뜻대로 되었다. 우리 민족주의자들은 더 이야기할 것이 없다고 하고, 노동조합은 모두에게 파업을 호소했다."
+ },
+ "te_ls_told.23.f": {
+  "en": "The envelope was heavy and had three seals on it, and the secretary cut it open with a fruit knife. He read the letter standing up. The others watched his face. \\\"Well?\\\" He asked for a chair first. Outside, a man was selling prickly pears and calling out the price, which had gone up since the morning. The secretary went back to the top of the page. This time he read it aloud, and he read the date and the address as well, to gain time.",
+  "ko": "봉투는 묵직했고 봉인이 세 개 찍혀 있었으며, 비서관은 과일칼로 그것을 뜯었다. 그는 선 채로 편지를 읽었다. 다른 사람들은 그의 얼굴을 보고 있었다. “어떻소?” 그는 먼저 의자를 달라고 했다. 밖에서는 한 남자가 선인장 열매를 팔며 값을 외쳤는데, 아침보다 올라 있었다. 비서관은 종이의 첫머리로 돌아갔다. 이번에는 소리 내어 읽었고, 시간을 벌려고 날짜와 주소까지 읽었다."
+ },
+ "te_ls_told.23.t": {
+  "en": "The Reply From Paris",
+  "ko": "파리에서 온 회답"
+ },
+ "te_ls_told.24.a": {
+  "en": "Everybody back to work, the government included.",
+  "ko": "모두 일터로 돌아가라. 정부도 마찬가지다."
+ },
+ "te_ls_told.24.d_quotas": {
+  "en": "The Soviets have called off the rise in the work quotas, and their tanks stayed in the yards. The strikers have gone home. Moscow told our ministers what the new course would be, and they have read it out as their own. It promises more bread, more shoes and fewer arrests.",
+  "ko": "소련이 작업 할당량 인상을 거두었고, 전차들은 차고를 나오지 않았다. 파업하던 사람들은 집으로 돌아갔다. 모스크바는 새 노선이 무엇인지 우리 장관들에게 일러 주었고, 장관들은 그것을 자기들 것처럼 읽었다. 빵과 신발을 늘리고 체포를 줄이겠다는 약속이다."
+ },
+ "te_ls_told.24.d_tanks": {
+  "en": "Soviet tanks have driven into Berlin and the other towns where people were on strike. By the evening the streets were empty. Our ministers have come back from the Soviet headquarters. They have been told to govern, and everybody has seen who will do it if they can't.",
+  "ko": "소련 전차가 베를린과 파업이 벌어진 도시들로 들어왔다. 저녁이 되자 거리는 비었다. 우리 장관들은 소련군 사령부에서 돌아왔다. 다스리라는 말을 들었고, 그들이 못하면 누가 하는지는 모두가 보았다."
+ },
+ "te_ls_told.24.f": {
+  "en": "Block 40, work log.\\nTuesday: no work.\\nWednesday: no work.\\nThursday: rain.\\nFriday: brigade complete, except for Krause and the younger Lehmann. Tuesday's mortar had set in the tub. Four men needed two hours to break it up. The foreman asks if this counts toward the quota.\\nSaturday: Krause is back. Nobody asked him anything. Mortar good.\\nMonday: a gentleman came to look at the work log. He was shown the mortar.",
+  "ko": "40동, 작업 일지.\\n화요일: 작업 없음.\\n수요일: 작업 없음.\\n목요일: 비.\\n금요일: 작업조 전원 출근, 크라우제와 작은 레만 제외. 화요일의 모르타르가 통 속에서 굳었다. 깨는 데 네 명이 두 시간 걸렸다. 이것도 할당량에 들어가느냐고 작업반장이 묻는다.\\n토요일: 크라우제 돌아옴. 아무도 아무것도 묻지 않음. 모르타르 양호.\\n월요일: 어떤 신사가 작업 일지를 보러 옴. 모르타르를 보여 줌."
+ },
+ "te_ls_told.24.t": {
+  "en": "After the Strikes",
+  "ko": "파업이 끝난 뒤"
+ },
+ "te_ls_told.25.a": {
+  "en": "We'll take what is offered and ask for the rest.",
+  "ko": "주는 것을 받고, 나머지도 요구하자."
+ },
+ "te_ls_told.25.d_army": {
+  "en": "The Americans want us to be a sovereign country with an army. The Occupation Statute is to end in about six months. We are to raise divisions of our own and join NATO, if France allows it. In every town there are meetings against it. The young men who would have to serve were children when the last army came home.",
+  "ko": "미국은 우리가 군대를 가진 주권 국가가 되기를 바란다. 점령 조례는 여섯 달쯤 뒤에 끝난다. 프랑스가 허락하면 우리는 우리 사단을 편성하고 북대서양 조약 기구에 들어간다. 도시마다 반대 집회가 열린다. 복무해야 할 젊은이들은 지난번 군대가 돌아왔을 때 아이였다."
+ },
+ "te_ls_told.25.d_pact": {
+  "en": "The Americans want us to be a sovereign country with an army. The Occupation Statute is to end in about six months, and we are to have a pact with them alone, for ten years. In every town there are meetings against it. The young men who would have to serve were children when the last army came home.",
+  "ko": "미국은 우리가 군대를 가진 주권 국가가 되기를 바란다. 점령 조례는 여섯 달쯤 뒤에 끝나고, 우리는 미국하고만 십 년짜리 조약을 맺는다. 도시마다 반대 집회가 열린다. 복무해야 할 젊은이들은 지난번 군대가 돌아왔을 때 아이였다."
+ },
+ "te_ls_told.25.d_unarmed": {
+  "en": "The Americans want to set us free. The Occupation Statute is to end in about six months. We are to have no army and no allies. Many people here are glad of it and say that they have carried rifles for long enough. Others have been looking at the map.",
+  "ko": "미국은 우리를 자유롭게 하려 한다. 점령 조례는 여섯 달쯤 뒤에 끝난다. 우리는 군대도 동맹국도 갖지 않는다. 이곳의 많은 사람들은 총은 멜 만큼 멨다며 반긴다. 지도를 들여다보는 사람들도 있다."
+ },
+ "te_ls_told.25.d_waits": {
+  "en": "The Americans have decided to leave the Occupation Statute as it is. We have governed ourselves for years, and our foreign policy still needs their consent. The opposition calls us a country on approval. Our government had hoped for more and can't say so.",
+  "ko": "미국은 점령 조례를 그대로 두기로 했다. 우리는 여러 해 동안 스스로를 다스려 왔지만 외교 정책에는 아직 그들의 동의가 필요하다. 야당은 우리를 시험 기간 중인 나라라고 부른다. 우리 정부는 더 많은 것을 바랐으나 그렇게 말할 수가 없다."
+ },
+ "te_ls_told.25.f": {
+  "en": "The town council had one item left, and it was past ten. Herr Voss wished to know what would become of the old barracks. At present there were two refugee families in it, a mushroom farm and a choir. The mayor said that it depended on Washington. Herr Voss said that mushrooms don't do well with uncertainty. It was agreed to write to Bonn. The choir asked if it could go on practicing until there was a reply.",
+  "ko": "시의회 안건이 하나 남았고 열 시가 넘었다. 포스 씨는 옛 병영이 어떻게 되는지 알고 싶어 했다. 지금은 난민 두 가족과 버섯 농장과 합창단이 들어 있다. 시장은 워싱턴에 달렸다고 했다. 포스 씨는 버섯이 불확실한 것을 잘 견디지 못한다고 했다. 본에 편지를 쓰기로 했다. 합창단은 답이 올 때까지 연습을 계속해도 되느냐고 물었다."
+ },
+ "te_ls_told.25.t": {
+  "en": "What America Offers Bonn",
+  "ko": "미국이 본에 제안한 것"
+ },
+ "te_ls_told.26.a": {
+  "en": "Keep the treaty. We'll ask again.",
+  "ko": "조약은 간직해 두어라. 다시 요구할 것이다."
+ },
+ "te_ls_told.26.d": {
+  "en": "The Soviets have refused to leave eastern Austria, so the Americans, the British and the French are staying as well. The oil from Zistersdorf goes on flowing east. Our chancellor had a treaty in his briefcase and has brought it home unsigned. Moscow may think about it again in about two years.",
+  "ko": "소련이 오스트리아 동부에서 떠나기를 거부했고, 그래서 미국과 영국과 프랑스도 남는다. 치스터스도르프의 석유는 계속 동쪽으로 흐른다. 우리 총리는 서류 가방에 넣어 간 조약을 서명받지 못한 채 도로 가져왔다. 두 해쯤 지나면 모스크바가 다시 생각해 볼지도 모른다."
+ },
+ "te_ls_told.26.f": {
+  "en": "The patrol in the middle of Vienna is four men in one car, an American, a Briton, a Frenchman and a Russian. The American drives. The Russian hasn't seen his wife for three years, and he can describe her kitchen in German. When they heard the news, nobody spoke as far as the opera. Then the Frenchman said that in that case he would have his shoes resoled here. The Russian knew a shoemaker, and they turned around.",
+  "ko": "빈 한복판의 순찰대는 차 한 대에 탄 네 사람, 미국인과 영국인과 프랑스인과 러시아인이다. 운전은 미국인이 한다. 러시아인은 삼 년째 아내를 보지 못했고, 아내의 부엌을 독일어로 설명할 수 있다. 소식을 듣고 나서 오페라 극장까지 아무도 말하지 않았다. 그러다 프랑스인이, 그렇다면 구두창은 여기서 갈아야겠다고 했다. 러시아인이 아는 구두장이가 있어서 차를 돌렸다."
+ },
+ "te_ls_told.26.t": {
+  "en": "Four Armies in Austria",
+  "ko": "오스트리아의 네 군대"
+ },
+ "te_ls_told.27.a": {
+  "en": "Show them the books, and then the mountains.",
+  "ko": "장부를 보여 주고, 그다음에 산을 보여 주어라."
+ },
+ "te_ls_told.27.b": {
+  "en": "Then we'll fight with what we have.",
+  "ko": "그럼 가진 것으로 싸우겠다."
+ },
+ "te_ls_told.27.d_help": {
+  "en": "The Americans will pay for our army. They have promised nothing beyond that, and they want to see receipts. Their officers will be here within the month. The first of them has asked for a map of the mountains and a list of everyone we pay.",
+  "ko": "미국이 우리 군대의 비용을 댄다. 그 밖에는 아무것도 약속하지 않았고, 영수증을 보고 싶어 한다. 미군 장교들이 이달 안에 온다. 첫 장교는 산악 지도와 우리가 돈을 주는 모든 사람의 명단을 달라고 했다."
+ },
+ "te_ls_told.27.d_none": {
+  "en": "The Americans have decided not to help us. Congress wants lower taxes. Our soldiers were last paid three weeks ago, and the partisans hold the mountains in the north. The government in Athens can go on for as long as somebody lends it money.",
+  "ko": "미국은 우리를 돕지 않기로 했다. 의회는 세금을 낮추고 싶어 한다. 우리 병사들이 마지막으로 봉급을 받은 것이 삼 주 전이고, 북부의 산은 빨치산이 쥐고 있다. 아테네의 정부는 누군가 돈을 빌려주는 동안에는 버틸 수 있다."
+ },
+ "te_ls_told.27.d_promise": {
+  "en": "The Americans have taken up our war. They will pay for our army, and their president has promised before Congress to defend us if anybody attacks. American officers are on their way to tell us how to spend the money. The first of them has already asked to see our books.",
+  "ko": "미국이 우리의 전쟁을 떠맡았다. 우리 군대의 비용을 대고, 대통령은 누가 공격하면 우리를 지키겠다고 의회 앞에서 약속했다. 돈을 어떻게 쓰는지 알려 줄 미군 장교들이 오고 있다. 첫 장교는 벌써 우리 장부를 보자고 했다."
+ },
+ "te_ls_told.27.f": {
+  "en": "The quartermaster at Ioannina read the telegram to his sergeant. \\\"It's about the Americans,\\\" he said. The sergeant asked if it mentioned boots. It mentioned freedom, twice. The quartermaster held it up to the lamp in case there was something on the back. They had three hundred pairs for nine hundred men, and a system. The sergeant went off to tell the men that there was news, and that it was still the second platoon's turn.",
+  "ko": "요안니나의 병참 장교가 부사관에게 전보를 읽어 주었다. “미국인들 이야기네.” 부사관은 군화 이야기가 있느냐고 물었다. 자유 이야기가 있었다. 두 번이나. 장교는 뒷면에 뭐가 있을까 싶어 전보를 등불에 비추어 보았다. 구백 명에 군화가 삼백 켤레였고, 순번을 정해 두었다. 부사관은 병사들에게 소식이 왔다고, 그리고 아직 2소대 차례라고 전하러 갔다."
+ },
+ "te_ls_told.27.t": {
+  "en": "Washington and the Greek War",
+  "ko": "워싱턴과 그리스의 전쟁"
+ },
+ "te_ls_told.28.a": {
+  "en": "One country, from the Chinese border to the Mekong.",
+  "ko": "중국 국경에서 메콩강까지, 하나의 나라다."
+ },
+ "te_ls_told.28.b": {
+  "en": "Phnom Penh, then. Pack the files.",
+  "ko": "그럼 프놈펜이다. 서류를 싸라."
+ },
+ "te_ls_told.28.d": {
+  "en": "Saigon and the Mekong are part of Vietnam, and the whole country is governed from Hanoi. The government that sat in the south has been dissolved. Some of its officials have been offered work, and some have been offered a ticket to Marseille. The rice of the delta can feed the north again.",
+  "ko": "사이공과 메콩강 유역은 베트남의 일부이고, 온 나라를 하노이가 다스린다. 남부에 있던 정부는 해산되었다. 관리 가운데 몇은 일자리를 제안받았고 몇은 마르세유로 가는 표를 제안받았다. 삼각주의 쌀이 다시 북부를 먹일 수 있다."
+ },
+ "te_ls_told.28.d_cambodia": {
+  "en": "France has given the south to Hanoi. Saigon has gone, with the rice and the rubber, and all that we still govern is Cambodia. Our offices are moving to Phnom Penh. The king there has sent us a polite note to ask how much room we will need.",
+  "ko": "프랑스가 남부를 하노이에 넘겼다. 사이공도 쌀도 고무도 사라졌고, 이제 우리가 다스리는 곳은 캄보디아뿐이다. 우리 관청은 프놈펜으로 옮긴다. 그곳의 국왕이 자리가 얼마나 필요하냐고 묻는 정중한 쪽지를 보내왔다."
+ },
+ "te_ls_told.28.f": {
+  "en": "In Saigon the street signs came down on a Monday. The workmen had the new plates in a handcart. A lady in slippers came out to the pavement and asked them where she lived now. They looked through the whole cart and couldn't find her street. For the moment she was to go on living there, the foreman said, and they would bring the name on Wednesday. She asked what she should tell the milkman. He said to tell him Wednesday, too.",
+  "ko": "사이공의 거리 표지판은 월요일에 내려졌다. 일꾼들은 손수레에 새 표지판을 싣고 있었다. 실내화를 신은 부인이 보도로 나와 자기가 이제 어디 사느냐고 물었다. 수레를 다 뒤져도 부인의 거리는 없었다. 작업반장은 우선 거기 그대로 살고 계시라고, 이름은 수요일에 가져오겠다고 했다. 부인은 우유 배달부에게 뭐라고 하느냐고 물었다. 그 사람에게도 수요일이라고 하시라고 했다."
+ },
+ "te_ls_told.28.t": {
+  "en": "The South Joins Hanoi",
+  "ko": "남부가 하노이로"
+ },
+ "te_ls_told.3.a": {
+  "en": "They signed a date. We'll read it out in New York.",
+  "ko": "날짜에 서명한 것은 그들이다. 뉴욕에서 읽어 주겠다."
+ },
+ "te_ls_told.3.d_alone": {
+  "en": "The treaty gave the Soviets a date to leave, and they have told us that they won't. There is no government in the north that could have asked them to stay. They hold the roads from the Caspian to Tabriz and say that it is for our own safety. Our envoy at the United Nations has asked to speak.",
+  "ko": "조약은 소련군이 떠날 날짜를 정해 두었지만, 그들은 떠나지 않겠다고 알려 왔다. 북부에는 남아 달라고 부탁할 만한 정부가 없다. 그들은 카스피해에서 타브리즈까지 도로를 쥐고서 우리의 안전을 위해서라고 말한다. 국제 연합의 우리 대표가 발언을 신청했다."
+ },
+ "te_ls_told.3.d_tabriz": {
+  "en": "The treaty gave the Soviets a date to leave, and they have told us that they won't. Tabriz and Mahabad are under Moscow's protection from now on, and our army can't go there without meeting Soviet tanks. Our envoy at the United Nations has asked to speak.",
+  "ko": "조약은 소련군이 떠날 날짜를 정해 두었지만, 그들은 떠나지 않겠다고 알려 왔다. 타브리즈와 마하바드는 이제부터 모스크바의 보호를 받으며, 우리 군대가 그리로 가면 소련 전차와 마주치게 된다. 국제 연합의 우리 대표가 발언을 신청했다."
+ },
+ "te_ls_told.3.f": {
+  "en": "Tehran to Qazvin: Report what you see.\\nQazvin to Tehran: Tanks.\\nTehran to Qazvin: Which way are they going?\\nQazvin to Tehran: They are not going. They are parked behind the garage, and the crews are doing their washing.\\nTehran to Qazvin: Ask them when they mean to leave.\\nQazvin to Tehran: Asked. They wanted to know if the cinema is open on Fridays.\\nTehran to Qazvin: What did you tell them?\\nQazvin to Tehran: That it is. They have bought tickets for the whole month.",
+  "ko": "테헤란에서 가즈빈으로: 보이는 것을 보고하라.\\n가즈빈에서 테헤란으로: 전차.\\n테헤란에서 가즈빈으로: 어느 쪽으로 가고 있나?\\n가즈빈에서 테헤란으로: 가고 있지 않다. 정비소 뒤에 세워 놓고 승무원들이 빨래를 하고 있다.\\n테헤란에서 가즈빈으로: 언제 떠날 생각인지 물어보라.\\n가즈빈에서 테헤란으로: 물었다. 금요일에 영화관이 여는지 알고 싶어 했다.\\n테헤란에서 가즈빈으로: 뭐라고 했나?\\n가즈빈에서 테헤란으로: 연다고 했다. 한 달 치 표를 사 갔다."
+ },
+ "te_ls_told.3.t": {
+  "en": "The Red Army Stays",
+  "ko": "붉은 군대는 남는다"
+ },
+ "te_ls_told.4.a": {
+  "en": "Put the city on our maps.",
+  "ko": "이 도시를 우리 지도에 넣어라."
+ },
+ "te_ls_told.4.d_ITA": {
+  "en": "The British have handed Trieste to us, with its port and its people, most of whom are Italian. The villages in the hills are Slovene. Crowds stood on the quay in the rain to see our soldiers land. Yugoslavia has not given up its claim.",
+  "ko": "영국이 트리에스테를 항구와 주민까지 우리에게 넘겼다. 주민은 대부분 이탈리아인이고, 언덕의 마을들은 슬로베니아인 마을이다. 우리 병사들이 내리는 것을 보려고 사람들이 비를 맞으며 부두에 섰다. 유고슬라비아는 영유권 주장을 버리지 않았다."
+ },
+ "te_ls_told.4.d_YUG": {
+  "en": "The British have handed Trieste to us. Our army held it for forty days in 1945 and had to leave, and now it is back. The villages around the city are Slovene and have put out flags. Most of the city is Italian and has closed its shutters. Italy has not given up its claim.",
+  "ko": "영국이 트리에스테를 우리에게 넘겼다. 우리 군대는 1945년에 이 도시를 사십 일 동안 지키다가 떠나야 했고, 이제 돌아왔다. 도시 둘레의 마을들은 슬로베니아인 마을이라 깃발을 내걸었다. 도시는 대부분 이탈리아인이라 덧문을 닫았다. 이탈리아는 영유권 주장을 버리지 않았다."
+ },
+ "te_ls_told.4.f": {
+  "en": "The harbormaster kept a list of what the British had left behind. One crane, working. One crane, not working. Eleven hundred blankets. A heavy iron roller, which was for a cricket field, and which he had been using on the road. A cat named Major, who had been drawing rations since the first winter and for whom there were papers. He signed for all of it. The cat didn't come when it was called by the name on the papers.",
+  "ko": "항만장은 영국인들이 두고 간 것을 목록으로 적었다. 기중기 한 대, 작동함. 기중기 한 대, 작동 안 함. 담요 천백 장. 무거운 쇠 롤러 하나, 본래 크리켓 경기장용인데 그가 도로에 써 왔다. 소령이라는 이름의 고양이 한 마리, 첫 겨울부터 배급을 받았고 서류도 있다. 그는 모두 서명하고 인수했다. 서류에 적힌 이름으로 불러도 고양이는 오지 않았다."
+ },
+ "te_ls_told.4.t": {
+  "en": "Trieste Is Ours",
+  "ko": "트리에스테는 우리 것이다"
+ },
+ "te_ls_told.5.a": {
+  "en": "We'll go on asking for it.",
+  "ko": "계속 요구할 것이다."
+ },
+ "te_ls_told.5.d_ITA": {
+  "en": "The British have given Trieste to Yugoslavia. Most of the city is Italian, and the trains from there are full of people with furniture. Every party in Rome has called it a betrayal. We keep our claim, and the newspapers print it on their maps.",
+  "ko": "영국이 트리에스테를 유고슬라비아에 주었다. 도시는 대부분 이탈리아인이고, 그곳에서 오는 기차는 가구를 든 사람들로 가득하다. 로마의 모든 정당이 배신이라고 했다. 우리는 영유권 주장을 유지하고, 신문들도 지도에 그렇게 찍는다."
+ },
+ "te_ls_told.5.d_YUG": {
+  "en": "The British have given Trieste to Italy. Our army took the city from the Germans in 1945 and was made to leave after forty days. Slovene villages that sent us their sons are on the wrong side of the line. In Belgrade a crowd has broken the windows of the British reading room. We keep our claim.",
+  "ko": "영국이 트리에스테를 이탈리아에 주었다. 우리 군대는 1945년에 독일군에게서 이 도시를 빼앗았다가 사십 일 만에 떠나야 했다. 아들들을 우리에게 보낸 슬로베니아 마을들이 선 저쪽에 남았다. 베오그라드에서는 군중이 영국 열람실의 유리창을 깼다. 우리는 영유권 주장을 유지한다."
+ },
+ "te_ls_told.5.d_free": {
+  "en": "The British have left Trieste, and they have given it to nobody. It is an independent country now, the size of a county. We still claim the city, and so does our neighbor on the other side of it. Ships of every flag may use the port. Neither of us was asked to agree.",
+  "ko": "영국이 트리에스테를 떠나면서 아무에게도 주지 않았다. 이제 군 하나 크기의 독립국이다. 우리는 여전히 이 도시의 영유권을 주장하고, 그 건너편의 이웃도 그렇다. 어느 나라 배든 항구를 쓸 수 있다. 우리 둘 중 누구도 동의하느냐는 질문을 받지 않았다."
+ },
+ "te_ls_told.5.f": {
+  "en": "\\\"Ana, the line goes behind the school, so you're still with us and the vineyard isn't. Father walked along it on Sunday with the map from the newspaper. He says that our well is on both sides. A man from the commission has painted a white stroke across the lid. We may draw water from it, he told us, but he didn't say from which half. Come when you can. Bring your papers and a bucket.\\\"",
+  "ko": "“아나에게. 선이 학교 뒤로 지나가서 너는 아직 우리 쪽이고 포도밭은 아니야. 아버지가 일요일에 신문에 난 지도를 들고 선을 따라 걸으셨어. 우리 우물은 양쪽에 다 있대. 위원회 사람이 뚜껑에 흰 줄을 그어 놓았어. 물은 길어도 된다는데 어느 쪽 절반에서인지는 말을 안 했어. 올 수 있을 때 와. 서류하고 양동이를 가지고.”"
+ },
+ "te_ls_told.5.t": {
+  "en": "Somebody Else's Trieste",
+  "ko": "남의 트리에스테"
+ },
+ "te_ls_told.6.a": {
+  "en": "We'll need a flag, some stamps and good manners.",
+  "ko": "깃발과 우표, 그리고 예의가 필요하다."
+ },
+ "te_ls_told.6.d": {
+  "en": "The British have gone home, and Trieste is an independent country. We have a port, a shipyard, an observatory and no army. Italy claims us, and so does Yugoslavia. Both say that they will leave us in peace while the matter is open.",
+  "ko": "영국인들은 집으로 돌아갔고 트리에스테는 독립국이다. 우리에게는 항구와 조선소와 천문대가 있고, 군대는 없다. 이탈리아가 우리 땅의 영유권을 주장하고 유고슬라비아도 그렇다. 둘 다 문제가 매듭지어지지 않은 동안에는 우리를 건드리지 않겠다고 한다."
+ },
+ "te_ls_told.6.f": {
+  "en": "The first meeting lasted until two in the morning. They agreed on the stamps. They agreed to go on using the lira until somebody thought of something better. The delegate for the Slovene villages asked who would answer the telephone if a foreign minister rang. Nobody had thought of that, so they had it moved to the porter's lodge. At half past two it rang. It was a man in Udine, who wanted the railway station.",
+  "ko": "첫 회의는 새벽 두 시까지 이어졌다. 우표는 합의했다. 누가 더 나은 것을 생각해 낼 때까지 리라를 계속 쓰는 것도 합의했다. 슬로베니아 마을 대표가 외무장관이 전화를 걸어 오면 누가 받느냐고 물었다. 아무도 생각하지 못한 일이라 전화기를 수위실로 옮기게 했다. 두 시 반에 전화가 울렸다. 우디네에 사는 남자였는데, 기차역을 찾고 있었다."
+ },
+ "te_ls_told.6.t": {
+  "en": "A Country With One City",
+  "ko": "도시 하나짜리 나라"
+ },
+ "te_ls_told.7.a": {
+  "en": "We'll count what we have and start to govern it.",
+  "ko": "가진 것을 세어 보고 다스리기 시작하자."
+ },
+ "te_ls_told.7.b": {
+  "en": "A year, then. We'll hold them to it.",
+  "ko": "그럼 일 년이다. 약속을 지키게 하겠다."
+ },
+ "te_ls_told.7.d_dominion": {
+  "en": "London has made India a dominion, in one piece. We govern ourselves at home under the king, and the viceroy stays on as governor-general. The Muslim League had asked for a country of its own and has been told no. In the Punjab and in Bengal its people are in the streets.",
+  "ko": "런던은 인도를 나누지 않고 자치령으로 만들었다. 우리는 국왕 아래에서 국내 일을 스스로 다스리고, 부왕은 총독으로 남는다. 무슬림 연맹은 자기들의 나라를 요구했으나 거절당했다. 펀자브와 벵골에서는 그 지지자들이 거리로 나왔다."
+ },
+ "te_ls_told.7.d_partition": {
+  "en": "We are independent, and we are not whole. Sindh, the northwest frontier, Baluchistan, the western Punjab and eastern Bengal are Pakistan now. Lahore is theirs and Amritsar is ours. Pakistan claims Kashmir as well. The army is being divided regiment by regiment, and the roads of the Punjab are full of people walking in both directions.",
+  "ko": "우리는 독립했지만 온전하지 않다. 신드, 북서 변경, 발루치스탄, 서부 펀자브, 동부 벵골은 이제 파키스탄이다. 라호르는 그들의 것이고 암리차르는 우리 것이다. 파키스탄은 카슈미르의 영유권도 주장한다. 군대는 연대별로 나뉘고 있고, 펀자브의 길은 양쪽으로 걷는 사람들로 가득하다."
+ },
+ "te_ls_told.7.d_wait": {
+  "en": "London has put off our independence. The viceroy read the statement on the radio, and it gave no date. The Congress and the Muslim League agree on very little, and both call it a broken promise. London says that it will look at the question again in a year.",
+  "ko": "런던이 우리의 독립을 미루었다. 부왕이 라디오에서 성명을 읽었는데 날짜는 없었다. 국민회의와 무슬림 연맹은 의견이 맞는 일이 드물지만, 둘 다 약속을 어겼다고 말한다. 런던은 일 년 뒤에 이 문제를 다시 살펴보겠다고 한다."
+ },
+ "te_ls_told.7.f": {
+  "en": "\\\"Did you hear it?\\\"\\n\\\"The radio was on. The dog barked through the middle.\\\"\\n\\\"Was there a date?\\\"\\n\\\"That was where the dog barked.\\\"\\nThey asked the man at the tea stall, who had heard all of it. He wiped two glasses and thought about it. There had been a great deal about responsibility, he said, and something about the king. He hadn't heard a date either, and he had been listening for one.",
+  "ko": "“들었나?”\\n“라디오는 켜 놨지. 한가운데서 개가 짖었어.”\\n“날짜가 있었나?”\\n“바로 거기서 개가 짖었다니까.”\\n두 사람은 전부 들은 찻집 주인에게 물었다. 주인은 잔 두 개를 닦으며 생각했다. 책임에 관한 말이 아주 많았고 국왕 이야기도 좀 있었다고 했다. 날짜는 자기도 듣지 못했는데, 그걸 들으려고 귀를 기울이고 있었다고 했다."
+ },
+ "te_ls_told.7.f_partition": {
+  "en": "Division of movable property, office of the deputy commissioner.\\nTypewriters, nine: five and four.\\nHat pegs, twelve: eight and four.\\nEncyclopedia: volumes A to K to them, the rest to us.\\nCeiling fans: stay where they are.\\nThe large table can't be divided. A carpenter has been asked for his opinion.\\nThe clerk, Mr. Sen, comes from the other side and wishes to stay. He isn't on either list. He has typed both of them.",
+  "ko": "동산 분할, 부판무관실.\\n타자기 아홉 대: 다섯 대와 네 대.\\n모자걸이 열두 개: 여덟 개와 네 개.\\n백과사전: A권에서 K권까지는 저쪽, 나머지는 우리.\\n천장 선풍기: 그대로 둔다.\\n큰 탁자는 나눌 수 없다. 목수에게 의견을 물어 두었다.\\n서기 센 씨는 저쪽 출신이며 남기를 원한다. 어느 명단에도 없다. 두 명단 모두 그가 타자로 쳤다."
+ },
+ "te_ls_told.7.t": {
+  "en": "London's Answer to India",
+  "ko": "인도에 대한 런던의 답"
+ },
+ "te_ls_told.8.a": {
+  "en": "Two years. We'll use every day of them.",
+  "ko": "이 년이다. 하루도 빠짐없이 쓰겠다."
+ },
+ "te_ls_told.8.b": {
+  "en": "Then they'll have to come and take it.",
+  "ko": "그럼 와서 빼앗아 보라지."
+ },
+ "te_ls_told.8.d_refused": {
+  "en": "The Dutch have refused to sign. They have taken over the ports from the British, and they claim Java and Sumatra for themselves. Their generals talk about the plantations as though they had already counted the sacks. There is no truce.",
+  "ko": "네덜란드가 서명을 거부했다. 그들은 영국에게서 항구를 넘겨받았고 자바와 수마트라의 영유권을 주장한다. 장군들은 벌써 자루를 다 세어 본 것처럼 농장 이야기를 한다. 휴전은 없다."
+ },
+ "te_ls_told.8.d_signed": {
+  "en": "The Dutch have signed. They recognize our republic on Java and Sumatra, and there will be no fighting for two years. The ports that the British held go back to them. We are to join a union under their crown, and no two of our ministers agree about what that means.",
+  "ko": "네덜란드가 서명했다. 자바와 수마트라의 우리 공화국을 인정하고, 이 년 동안 싸움은 없다. 영국이 쥐고 있던 항구들은 그들에게 돌아간다. 우리는 그 왕관 아래의 연합에 들어가게 되는데, 그것이 무슨 뜻인지 의견이 같은 장관은 둘도 없다."
+ },
+ "te_ls_told.8.f": {
+  "en": "The cabinet had the letter read out in Dutch, which they all understood, and then in Indonesian, which they all preferred. It was shorter in Indonesian. The minister of finance asked if something had been left out. Only the parts about friendship, the interpreter said. There was some discussion. Then he was told to put them back in, because they might be needed later, and to read the whole letter again from the beginning.",
+  "ko": "내각은 편지를 먼저 모두가 알아듣는 네덜란드어로, 다음에는 모두가 더 좋아하는 인도네시아어로 읽게 했다. 인도네시아어로는 더 짧았다. 재무장관이 빠진 것이 있느냐고 물었다. 우정에 관한 부분뿐이라고 통역이 말했다. 잠시 논의가 있었다. 그러고 나서 통역은 나중에 필요할지 모르니 그 부분을 도로 넣고, 편지 전체를 처음부터 다시 읽으라는 말을 들었다."
+ },
+ "te_ls_told.8.t": {
+  "en": "The Dutch Reply",
+  "ko": "네덜란드의 회답"
+ },
+ "te_ls_told.9.a": {
+  "en": "Send somebody to every island.",
+  "ko": "모든 섬에 사람을 보내라."
+ },
+ "te_ls_told.9.b": {
+  "en": "They can't hold it forever.",
+  "ko": "영원히 쥐고 있을 수는 없다."
+ },
+ "te_ls_told.9.d_handed": {
+  "en": "The Dutch are giving up the Indies. Borneo, Celebes, the Moluccas and the small islands are ours. They have kept western New Guinea, which we claim. Their officials are selling their cars. Our own officials have to be in forty places by the end of the month.",
+  "ko": "네덜란드가 동인도를 내놓는다. 보르네오와 셀레베스, 몰루카와 작은 섬들이 우리 것이다. 그들은 서뉴기니를 남겨 두었고, 우리는 그곳의 영유권을 주장한다. 네덜란드 관리들은 자동차를 팔고 있다. 우리 관리들은 이달 말까지 마흔 곳에 가 있어야 한다."
+ },
+ "te_ls_told.9.d_held": {
+  "en": "The Dutch have decided to keep what they still hold of the Indies. They say that the islands in the east don't want us. Our people there say something else. There have been arrests in Makassar, and the Americans have told The Hague that they are disappointed.",
+  "ko": "네덜란드는 동인도에서 아직 쥐고 있는 땅을 지키기로 했다. 동쪽 섬들이 우리를 원하지 않는다고 한다. 그곳의 우리 사람들은 다르게 말한다. 마카사르에서 체포된 사람들이 있고, 미국은 헤이그에 실망했다고 전했다."
+ },
+ "te_ls_told.9.d_whole": {
+  "en": "The Dutch are giving up the Indies, all of them, down to the last village in New Guinea. The colonial government in Batavia has closed its books and handed us the keys. There are thousands of islands with people on them, and on some of them nobody has heard about it yet.",
+  "ko": "네덜란드가 동인도를 뉴기니의 마지막 마을까지 모두 내놓는다. 바타비아의 식민 정부는 장부를 덮고 우리에게 열쇠를 건넸다. 사람이 사는 섬이 수천 개이고, 어떤 섬에서는 아직 아무도 이 소식을 듣지 못했다."
+ },
+ "te_ls_told.9.f": {
+  "en": "The map at the ministry was a Dutch one from 1938, and a boy stood on a ladder in front of it with a pot of red paint. \\\"That one?\\\" he asked each time. The secretary looked it up and said yes, or not yet. It took them most of the afternoon. At about four the boy pointed to a speck south of Timor. The secretary climbed up beside him, bent close and blew on it. It was a fly.",
+  "ko": "부처의 지도는 1938년에 나온 네덜란드 것이었고, 그 앞 사다리에 소년이 빨간 페인트 통을 들고 서 있었다. “저거요?” 소년은 매번 물었다. 비서관은 찾아보고 그렇다거나 아직이라고 했다. 오후가 거의 다 갔다. 네 시쯤 소년이 티모르 남쪽의 점 하나를 가리켰다. 비서관은 옆으로 올라가 몸을 바싹 숙이고 입김을 불었다. 파리였다."
+ },
+ "te_ls_told.9.t": {
+  "en": "The Rest of the Islands",
+  "ko": "나머지 섬들"
+ },
+ "te_ls_told_tt_army": {
+  "en": "We raise an army then, and we are asked to join NATO unless France objects.",
+  "ko": "그때 군대를 편성하며, 프랑스가 반대하지 않으면 북대서양 조약 기구 가입을 제안받습니다."
+ },
+ "te_ls_told_tt_army_pact": {
+  "en": "We raise an army then and sign a defensive pact with the United States for ten years.",
+  "ko": "그때 군대를 편성하고 미국과 10년 동안 방위 조약을 맺습니다."
+ },
+ "te_ls_told_tt_british_stay": {
+  "en": "British soldiers stay in Egypt, and many of our people turn radical.",
+  "ko": "영국 병사들이 이집트에 남고, 우리 국민 다수가 급진화합니다."
+ },
+ "te_ls_told_tt_draft": {
+  "en": "We adopt the American draft as our constitution.",
+  "ko": "미국의 초안을 우리 헌법으로 채택합니다."
+ },
+ "te_ls_told_tt_everyone_votes": {
+  "en": "Every adult can vote.",
+  "ko": "모든 성인이 투표할 수 있습니다."
+ },
+ "te_ls_told_tt_grant": {
+  "en": "The United States pays us a grant of 3% of our GDP.",
+  "ko": "미국이 우리 GDP의 3%에 해당하는 지원금을 줍니다."
+ },
+ "te_ls_told_tt_india_free": {
+  "en": "India is an independent country.",
+  "ko": "인도는 독립국입니다."
+ },
+ "te_ls_told_tt_india_wait": {
+  "en": "We stay under the viceroy, and a large part of the country turns radical. Britain will be asked again in a year.",
+  "ko": "우리는 부왕 아래 남고, 나라의 상당 부분이 급진화합니다. 1년 뒤에 영국에 다시 묻습니다."
+ },
+ "te_ls_told_tt_indies_claims": {
+  "en": "The Netherlands gains claims on Java and Sumatra, and there is no truce. The British hand their part of Java to the Dutch East Indies.",
+  "ko": "네덜란드가 자바와 수마트라의 영유권을 주장하며 휴전은 없습니다. 영국은 자바에서 맡은 지역을 네덜란드령 동인도에 넘깁니다."
+ },
+ "te_ls_told_tt_indies_held": {
+  "en": "The Dutch East Indies stay under the Netherlands, and their people turn radical.",
+  "ko": "네덜란드령 동인도는 네덜란드 아래 남고, 그 주민이 급진화합니다."
+ },
+ "te_ls_told_tt_indies_truce": {
+  "en": "We have a truce with the Netherlands for two years. The British hand their part of Java to the Dutch East Indies.",
+  "ko": "네덜란드와 2년 동안 휴전합니다. 영국은 자바에서 맡은 지역을 네덜란드령 동인도에 넘깁니다."
+ },
+ "te_ls_told_tt_indies_whole": {
+  "en": "Everything that the Dutch held in the Indies is part of Indonesia.",
+  "ko": "네덜란드가 동인도에서 가졌던 모든 것이 인도네시아의 일부입니다."
+ },
+ "te_ls_told_tt_new_guinea": {
+  "en": "We keep western New Guinea. Everything else that we governed belongs to Indonesia, which claims New Guinea as well.",
+  "ko": "우리는 서뉴기니를 유지합니다. 우리가 다스리던 나머지는 모두 인도네시아에 속하며, 인도네시아는 뉴기니의 영유권도 주장합니다."
+ },
+ "te_ls_told_tt_no_army": {
+  "en": "We raise no army and join no alliance.",
+  "ko": "군대를 편성하지 않고 어떤 동맹에도 들어가지 않습니다."
+ },
+ "te_ls_told_tt_one_korea": {
+  "en": "Korea is one independent country, with all the land that north and south held.",
+  "ko": "한국은 남과 북이 가졌던 모든 땅을 가진 하나의 독립국입니다."
+ },
+ "te_ls_told_tt_only_cambodia": {
+  "en": "We keep Cambodia. Everything that we held in the Mekong belongs to Vietnam.",
+  "ko": "우리는 캄보디아를 유지합니다. 메콩강 유역에서 우리가 가졌던 것은 모두 베트남에 속합니다."
+ },
+ "te_ls_told_tt_pakistan": {
+  "en": "Sindh, the northwest frontier, Baluchistan, the western Punjab and eastern Bengal belong to Pakistan, which also claims Kashmir.",
+  "ko": "신드, 북서 변경, 발루치스탄, 서부 펀자브, 동부 벵골은 파키스탄에 속하며, 파키스탄은 카슈미르의 영유권도 주장합니다."
+ },
+ "te_ls_told_tt_party_state": {
+  "en": "One party governs, and the state plans the economy.",
+  "ko": "하나의 정당이 통치하고 국가가 경제를 계획합니다."
+ },
+ "te_ls_told_tt_play_canada": {
+  "en": "Newfoundland is part of Canada, and Canada is the country we govern now.",
+  "ko": "뉴펀들랜드는 캐나다의 일부이며, 이제 우리가 다스리는 나라는 캐나다입니다."
+ },
+ "te_ls_told_tt_play_iran": {
+  "en": "Tabriz and Mahabad are part of Iran again, and Iran is the country we govern now.",
+  "ko": "타브리즈와 마하바드는 다시 이란의 일부이며, 이제 우리가 다스리는 나라는 이란입니다."
+ },
+ "te_ls_told_tt_south_joined": {
+  "en": "Vietnam holds everything that the government in the south held.",
+  "ko": "베트남은 남부의 정부가 가졌던 모든 것을 갖습니다."
+ },
+ "te_ls_told_tt_statute_six": {
+  "en": "The Occupation Statute ends in about six months.",
+  "ko": "점령 조례가 약 6개월 뒤에 끝납니다."
+ },
+ "te_ls_told_tt_still_occupied": {
+  "en": "The four powers stay. We still can't join a power bloc or an alliance. The Soviet Union will be asked again in about two years.",
+  "ko": "네 강대국이 남습니다. 우리는 여전히 세력 블록이나 동맹에 들어갈 수 없습니다. 약 2년 뒤에 소련에 다시 묻습니다."
+ },
+ "te_ls_told_tt_sultan_away": {
+  "en": "Mohammed V stays in exile.",
+  "ko": "무함마드 5세는 계속 망명 중입니다."
+ },
+ "te_ls_told_tt_tabriz_lost": {
+  "en": "The governments in Tabriz and Mahabad are protectorates of the Soviet Union.",
+  "ko": "타브리즈와 마하바드의 정부는 소련의 피보호국입니다."
+ },
+ "te_ls_told_tt_trieste_ITA": {
+  "en": "Trieste is part of Italy. We keep our claim.",
+  "ko": "트리에스테는 이탈리아의 일부입니다. 우리는 영유권 주장을 유지합니다."
+ },
+ "te_ls_told_tt_trieste_YUG": {
+  "en": "Trieste is part of Yugoslavia. We keep our claim.",
+  "ko": "트리에스테는 유고슬라비아의 일부입니다. 우리는 영유권 주장을 유지합니다."
+ },
+ "te_ls_told_tt_trieste_ours": {
+  "en": "Trieste is part of our country.",
+  "ko": "트리에스테는 우리나라의 일부입니다."
+ },
+ "te_ls_told_tt_two_claims": {
+  "en": "Italy and Yugoslavia keep their claims on us.",
+  "ko": "이탈리아와 유고슬라비아가 우리 땅에 대한 영유권 주장을 유지합니다."
+ },
+ "te_ls_told_tt_two_years": {
+  "en": "We stay under the occupation. The United States will be asked again in two years.",
+  "ko": "우리는 점령 아래 남습니다. 2년 뒤에 미국에 다시 묻습니다."
+ },
+ "te_ls_told_tt_under_iran": {
+  "en": "We are a protectorate of Iran.",
+  "ko": "우리는 이란의 피보호국입니다."
+ },
+ "te_ls_told_tt_under_moscow": {
+  "en": "We are a protectorate of the Soviet Union.",
+  "ko": "우리는 소련의 피보호국입니다."
+ },
+ "te_ls_told_tt_us_guards": {
+  "en": "The United States guarantees our independence for at least five years.",
+  "ko": "미국이 적어도 5년 동안 우리의 독립을 보장합니다."
+ },
+ "te_ls_told_tt_us_nothing": {
+  "en": "The United States sends nothing. If nobody else helps us, our government loses ground each month.",
+  "ko": "미국은 아무것도 보내지 않습니다. 다른 누구도 돕지 않으면 우리 정부가 매달 세력을 잃습니다."
+ },
+ "te_ls_told_tt_us_pays": {
+  "en": "The United States pays for our army, and our government gains ground each month.",
+  "ko": "미국이 우리 군대의 비용을 대고, 우리 정부가 매달 세력을 넓힙니다."
+ }
+}

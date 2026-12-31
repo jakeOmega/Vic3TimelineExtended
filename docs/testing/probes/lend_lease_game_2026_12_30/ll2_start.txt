@@ -1,0 +1,81 @@
+# The played country outside, and two countries at war (client A, client B). A's war is made the world war: A is a defender
+# and its largest enemy the aggressor. A gets Lend-Lease, B gets Send Arms.
+add_technology_researched = international_trade
+add_technology_researched = combined_arms
+save_scope_as = te_qa_root
+ordered_country = {
+	limit = {
+		NOT = { this = root }
+		is_at_war = yes
+		NOT = { has_war_with = scope:te_qa_root }
+		NOT = { is_country_type = decentralized }
+		is_junior_in_customs_union = no
+		any_scope_state = { has_port_state = yes }
+		NOT = { market = scope:te_qa_root.market }
+	}
+	order_by = gdp
+	max = 1
+	set_global_variable = { name = te_qa_a value = this }
+}
+ordered_country = {
+	limit = {
+		NOT = { this = root }
+		NOT = { global_var:te_qa_a ?= this }
+		is_at_war = yes
+		NOT = { has_war_with = scope:te_qa_root }
+		NOT = { is_country_type = decentralized }
+		is_junior_in_customs_union = no
+		any_scope_state = { has_port_state = yes }
+		NOT = { market = scope:te_qa_root.market }
+	}
+	order_by = gdp
+	max = 1
+	set_global_variable = { name = te_qa_b value = this }
+}
+global_var:te_qa_a ?= {
+	add_technology_researched = international_trade
+	debug_log = "TE_QA_LL client A is [THIS.GetCountry.GetNameNoFormatting] tag=[THIS.GetCountry.GetTagName]"
+}
+global_var:te_qa_b ?= {
+	add_technology_researched = international_trade
+	debug_log = "TE_QA_LL client B is [THIS.GetCountry.GetNameNoFormatting] tag=[THIS.GetCountry.GetTagName]"
+}
+global_var:te_qa_a = {
+	save_scope_as = te_qa_a
+	set_variable = ww_defender_side
+	ordered_enemy_in_war = {
+		order_by = gdp
+		max = 1
+		set_variable = ww_aggressor_side
+		debug_log = "TE_QA_LL the aggressor is [THIS.GetCountry.GetNameNoFormatting] tag=[THIS.GetCountry.GetTagName]"
+	}
+}
+if = {
+	limit = { te_ll_may_lend = { CLIENT = scope:te_qa_a } }
+	debug_log = "TE_QA_LL may lend to A: yes"
+}
+else = {
+	debug_log = "TE_QA_LL may lend to A: NO"
+}
+if = {
+	limit = { te_ll_suitable = { CLIENT = scope:te_qa_a } }
+	debug_log = "TE_QA_LL the button would pick A: yes"
+}
+else = {
+	debug_log = "TE_QA_LL the button would pick A: no"
+}
+save_scope_as = te_ll_donor
+scope:te_qa_a = { te_ll_sign = yes }
+if = {
+	limit = { exists = global_var:te_qa_b }
+	global_var:te_qa_b = { save_scope_as = te_qa_b }
+	if = {
+		limit = { te_px_may_arm = { CLIENT = scope:te_qa_b } }
+		te_px_arm = { CLIENT = scope:te_qa_b }
+		debug_log = "TE_QA_LL sends arms to B"
+	}
+	else = {
+		debug_log = "TE_QA_LL may arm B: NO"
+	}
+}
+debug_log = "TE_QA_LL start done"

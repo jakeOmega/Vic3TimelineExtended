@@ -693,6 +693,7 @@ te_ls_indep.11 = {
 		default_option = yes
 		te_ls_indep_grant = { FROM = GBR TO = BUR SHARE = 0.05 }
 		change_relations = { country = c:BUR value = 40 }
+		te_ls_notice = { TAG = BUR NOTE = debt_gone }
 		ai_chance = { base = 12 }
 	}
 
@@ -701,6 +702,7 @@ te_ls_indep.11 = {
 		change_relations = { country = c:BUR value = -15 }
 		c:BUR = { add_treasury = { value = c:BUR.gdp multiply = -0.02 } }
 		add_treasury = { value = c:BUR.gdp multiply = 0.02 }
+		te_ls_notice = { TAG = BUR NOTE = debt_due }
 		ai_chance = { base = 4 }
 	}
 

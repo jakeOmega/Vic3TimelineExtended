@@ -425,6 +425,7 @@ def problems() -> list[str]:
     known = {(r["tag"], r["first"], r["last"]) for rows in (*(build_nations.read_rows("leaders", g) for g in GROUPS),
              build_map.read_table(build_map.DATA / "culture" / "luminaries.csv")) for r in rows}
     found += [f"lifespans: no {first} {last} of {tag}" for tag, first, last in lifespans() if (tag, first, last) not in known]
+    found += [f"married: no {first} {last} of {tag}" for tag, first, last in married() if (tag, first, last) not in known]
     return found or [*barracks_problems(), *ship_name_problems(), *design_problems(), *air_wing_problems()]
 
 
@@ -432,6 +433,13 @@ def problems() -> list[str]:
 def lifespans() -> dict[tuple[str, str, str], str]:
     """{(country, first name, last name): the year or date of death} of the people old enough to be drawn an early death."""
     return {(r["tag"], r["first"], r["last"]): r["died"] for r in build_map.read_table(build_map.DATA / "lifespans.csv")}
+
+
+@cache
+def married() -> frozenset[tuple[str, str, str]]:
+    """The Christian rulers and heirs of the monarchies who had married by 1946, or never could. Only these can ask for vanilla's royal
+    wedding (seek_royal_marriage), which reads a variable on the character and takes everybody without it for single."""
+    return frozenset((r["tag"], r["first"], r["last"]) for r in build_map.read_table(build_map.DATA / "married.csv"))
 
 
 def kept_alive(row: dict[str, str]) -> int:
@@ -522,8 +530,11 @@ def outputs() -> dict[Path, str]:
                 made[leads] = template
             if "ruler" in roles:
                 rulers[tag] = template
-            if days := kept_alive(row):
-                lives[template] = f" on_created = {{ te_late_start_lives_on = {{ DAYS = {days} }} }}"
+            born = [f"te_late_start_lives_on = {{ DAYS = {days} }}"] if (days := kept_alive(row)) else []
+            if (tag, row["first"], row["last"]) in married():
+                born.append("set_variable = is_married")
+            if born:
+                lives[template] = f" on_created = {{ {' '.join(born)} }}"
             lines = [f"{template} = {{"]
             if row["first"]:
                 lines.append(f"\tfirst_name = {name(row['first'], tag)}")

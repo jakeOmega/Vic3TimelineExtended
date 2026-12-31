@@ -1,0 +1,34 @@
+{
+ "MONUMENT_TRIVIA_building_manila_cathedral_ruins": {
+  "en": "#header Manila Cathedral#!\\n$TOOLTIP_DELIMITER$\\nThe seventh cathedral on this site opened in 1879 and was destroyed in the battle for Manila in February 1945. Its ruins remain until reconstruction can begin.",
+  "ko": "#header 마닐라 대성당#!\\n$TOOLTIP_DELIMITER$\\n이 자리에 세워진 일곱 번째 대성당은 1879년에 문을 열었고, 1945년 2월 마닐라 전투에서 파괴되었습니다. 재건을 시작하기 전까지는 폐허만이 남아 있습니다."
+ },
+ "eighth_manila_cathedral_loc": {
+  "en": "Tenth",
+  "ko": "열 번째"
+ },
+ "je_manila_cathedral_reason": {
+  "en": "$building_manila_cathedral_original$ is in ruins. As [SCOPE.sState('relevant_state').GetNameNoFormatting] recovers from the destruction around it, [GetPopType('clergymen').GetNameNoFormatting] of the [SCOPE.gsInterestGroup('relevant_ig').GetNameNoFormatting] have gathered funds and want to move forward with rebuilding the cathedral.",
+  "ko": "$building_manila_cathedral_original$이 폐허가 되었습니다. [SCOPE.sState('relevant_state').GetNameNoFormatting](이)가 주변의 파괴를 딛고 회복하는 동안, [SCOPE.gsInterestGroup('relevant_ig').GetNameNoFormatting] 소속 [GetPopType('clergymen').GetNameNoFormatting]들이 자금을 모아 대성당 재건을 추진하고자 합니다."
+ },
+ "manila_cathedral.1.d": {
+  "en": "The $building_manila_cathedral_original$ was destroyed in the battle for the city in February 1945, and most of the old walled town around it with it. [GetPopType('clergymen').GetName] of the [SCOPE.gsInterestGroup('relevant_ig').GetName] have issued a proposal to rebuild the cathedral. The group has collected a significant sum of money to be used in its construction.",
+  "ko": "$building_manila_cathedral_original$은 1945년 2월 도시를 둘러싼 전투에서 파괴되었고, 성벽에 둘러싸인 구시가지도 대부분 함께 무너졌다. [SCOPE.gsInterestGroup('relevant_ig').GetName] 소속 [GetPopType('clergymen').GetName]들은 대성당 재건을 제안했다. 이들은 재건에 쓰일 상당한 액수의 자금을 모았다."
+ },
+ "manila_cathedral.1.f": {
+  "en": "To the government, from the priests of the cathedral of Manila. An earthquake ruined our cathedral in 1863, and it took sixteen years to open another. That one stood until the battle. We know that people in this city are living under scraps of roofing iron, and that every sack of cement is spoken for. The money we have collected came in small sums, much of it from the provinces, and it was given for the cathedral. We ask for leave to clear the stones and set aside those that can be used again, and for an engineer to tell us which of the walls can stay.",
+  "ko": "마닐라 대성당 사제들이 정부에 올립니다. 1863년 지진으로 우리 대성당이 무너졌고, 새 성당의 문을 여는 데 16년이 걸렸습니다. 그 성당은 이번 전투 때까지 서 있었습니다. 이 도시에 양철 조각 아래에서 사는 사람들이 있고, 시멘트 한 포대까지 모두 쓸 곳이 정해져 있다는 것을 저희도 압니다. 저희가 모은 돈은 적은 금액이 쌓인 것으로, 상당수가 지방에서 왔고 대성당을 위해 주신 것입니다. 돌을 치우고 다시 쓸 수 있는 것을 골라 둘 수 있도록 허락해 주시고, 어느 벽을 남길 수 있는지 알려 줄 기술자를 보내 주시기를 청합니다."
+ },
+ "manila_cathedral.1.t": {
+  "en": "A Cathedral in Ruins",
+  "ko": "폐허가 된 대성당"
+ },
+ "manila_cathedral.2.t": {
+  "en": "The Eighth $building_manila_cathedral_monument$",
+  "ko": "여덟 번째 $building_manila_cathedral_monument$"
+ },
+ "seventh_manila_cathedral_loc": {
+  "en": "Ninth",
+  "ko": "아홉 번째"
+ }
+}

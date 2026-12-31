@@ -224,7 +224,7 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 | Imperial Overreach | A penalty once your colonial states outnumber your other states by more than 1.5 to 1. |
 | Great Power pressure | Condemnation and support from great powers (see below). |
 | Colonial Acceptance | Up to −0.1 for each colony, by how many of its people are accepted below 40 (counting up to a million) and how far below: the full −0.1 at 0, half of it at 20. +0.5 for each overseas state where everyone is well accepted. |
-| Monthly limit | What the ±1 cap removed, if anything. |
+| Monthly limit | What the ±1 cap removed, if anything. The row reads Held steady while the bar would fall but can't: when no territory is left to free, or, in the first years of the 1946 and 2026 starts, for an AI empire whose stability is under 20. |
 
 Under the rows, Acceptance by State shows which states make up the Colonial
 Acceptance row: how many lower stability and how many raise it, then a row for

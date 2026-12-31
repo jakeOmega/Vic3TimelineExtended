@@ -1,0 +1,625 @@
+﻿# ============================================================================
+# LEND-LEASE AND ARMS SHIPMENTS - effects
+# docs/systems/mod_systems/lend_lease.md
+#
+# SHIPMENTS (te_sh_*). One engine for the goods behind Lend-Lease and Send Arms.
+# A shipment is a treaty made by script with two articles: goods_transfer, which
+# moves the goods, and te_arms_shipment, which marks the treaty as ours. One
+# treaty for each good and client. goods_transfer is a sale: the donor buys at
+# home and is paid what the goods fetch in the client's market. Lend-Lease hands
+# that money back each month. Send Arms doesn't need to: its payment is that money.
+#
+# Each month (te_sh_month) a donor signs what is missing, resizes what is far
+# from the wanted amount and ends what nothing stands behind. A new agreement
+# calls the same pass two days on (te_ll.1), without the money.
+# On the donor:
+#   te_sh_active   it has a shipment or an agreement: the pulse looks at it
+#   te_sh_to       list: the clients it ships to   te_sh_lent  how many by Lend-Lease
+#   te_sh_soon     timed: te_ll.1 is on its way    te_sh_sending  the client a treaty
+#   te_sh_signed   a shipment was signed (self-check)            is being made for
+#   te_sh_want_<good>, te_sh_now, te_sh_order, te_sh_price, te_sh_part,
+#   te_sh_bill, te_sh_budget, te_sh_due   workings, gone when the pass ends
+# ============================================================================
+
+# The month (te_ll_on_actions.txt). Scope: ROOT, the donor.
+te_sh_month = {
+	save_scope_as = te_sh_d
+	if = {
+		# An AI that can't afford it ends everything; the client keeps no claim.
+		limit = {
+			is_player = no
+			OR = {
+				in_default = yes
+				scaled_debt >= te_ll_ai_debt_ceiling
+			}
+			te_ll_clients_now > 0
+		}
+		te_ll_end_all = yes
+	}
+	else = {
+		te_sh_list = yes
+		every_in_list = {
+			variable = te_sh_to
+			save_scope_as = te_sh_c
+			scope:te_sh_d = {
+				te_sh_plan = yes
+				set_variable = { name = te_sh_due value = 0 }
+				te_sh_count = { GOOD = small_arms }
+				te_sh_count = { GOOD = ammunition }
+				te_sh_count = { GOOD = artillery }
+				te_sh_count = { GOOD = tanks }
+				te_sh_count = { GOOD = aeroplanes }
+				te_sh_hand_back = yes
+				te_sh_ship = yes
+			}
+		}
+		every_scope_treaty = {
+			limit = { te_sh_is_orphan = yes }
+			withdraw = { country = scope:te_sh_d }
+			scope:te_sh_d = { debug_log = "TE_SH ended a shipment with nothing behind it date=[TimeKeeper.GetCurrentDate.GetString]" }
+		}
+		if = {
+			limit = { has_variable_list = te_sh_to }
+			te_sh_self_check = yes
+		}
+		else = {
+			remove_variable = te_sh_active
+			remove_variable = te_sh_signed
+		}
+		te_sh_tidy = yes
+	}
+}
+
+# Two days after an agreement (te_ll.1): the first shipments. Scope: ROOT, the donor.
+te_sh_fill = {
+	save_scope_as = te_sh_d
+	te_sh_list = yes
+	every_in_list = {
+		variable = te_sh_to
+		save_scope_as = te_sh_c
+		scope:te_sh_d = {
+			te_sh_plan = yes
+			te_sh_ship = yes
+		}
+	}
+	te_sh_tidy = yes
+}
+
+# Scope: scope:te_sh_d; scope:te_sh_c, after te_sh_plan.
+te_sh_ship = {
+	if = {
+		limit = { te_sh_could_ship = yes }
+		te_sh_good = { GOOD = small_arms }
+		te_sh_good = { GOOD = ammunition }
+		te_sh_good = { GOOD = artillery }
+		te_sh_good = { GOOD = tanks }
+		te_sh_good = { GOOD = aeroplanes }
+	}
+}
+
+# Send te_ll.1, once however many ask. Scope: the donor.
+te_sh_call = {
+	set_variable = te_sh_active
+	if = {
+		limit = { NOT = { has_variable = te_sh_soon } }
+		set_variable = { name = te_sh_soon days = 4 }
+		trigger_event = { id = te_ll.1 days = 2 }
+	}
+}
+
+# Whom it ships to: every Lend-Lease client, and the one it sends arms to, once each. Scope: scope:te_sh_d.
+te_sh_list = {
+	if = {
+		limit = { has_variable_list = te_sh_to }
+		clear_variable_list = te_sh_to
+	}
+	set_variable = { name = te_sh_lent value = 0 }
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = te_lend_lease
+				source_country = scope:te_sh_d
+			}
+			target_country = { save_scope_as = te_sh_c }
+			scope:te_sh_d = {
+				add_to_variable_list = { name = te_sh_to target = scope:te_sh_c }
+				change_variable = { name = te_sh_lent add = 1 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			te_proxy_war_on = yes
+			has_variable = te_px_client
+			NAND = {
+				has_variable_list = te_sh_to
+				is_target_in_variable_list = { name = te_sh_to target = var:te_px_client }
+			}
+		}
+		add_to_variable_list = { name = te_sh_to target = var:te_px_client }
+	}
+}
+
+# What scope:te_sh_c is to get of each good (te_sh_want_<good>): a share of what its market uses, no more than the
+# donor can part with, and all of it together worth no more than the budget. Scope: scope:te_sh_d.
+te_sh_plan = {
+	set_variable = { name = te_sh_part value = te_sh_share }
+	if = {
+		limit = { te_ll_lends_to = { CLIENT = scope:te_sh_c } }
+		set_variable = { name = te_sh_budget value = te_ll_budget_month }
+	}
+	else = {
+		# Send Arms: by the backer's weight, and what gets past the enemy's hunt. Worth at most the month's payment.
+		set_variable = { name = te_sh_budget value = te_sh_px_budget }
+		if = {
+			limit = { has_variable = te_px_weight }
+			change_variable = { name = te_sh_part multiply = te_sh_px_part }
+		}
+		if = {
+			limit = { scope:te_sh_c = { has_variable = te_px_hunted } }
+			change_variable = { name = te_sh_part multiply = te_px_hunted_factor }
+		}
+	}
+	set_variable = { name = te_sh_bill value = 0 }
+	te_sh_want = { GOOD = small_arms }
+	te_sh_want = { GOOD = ammunition }
+	te_sh_want = { GOOD = artillery }
+	te_sh_want = { GOOD = tanks }
+	te_sh_want = { GOOD = aeroplanes }
+	if = {
+		limit = { var:te_sh_bill > var:te_sh_budget }
+		change_variable = { name = te_sh_want_small_arms multiply = te_sh_affordable }
+		change_variable = { name = te_sh_want_ammunition multiply = te_sh_affordable }
+		change_variable = { name = te_sh_want_artillery multiply = te_sh_affordable }
+		change_variable = { name = te_sh_want_tanks multiply = te_sh_affordable }
+		change_variable = { name = te_sh_want_aeroplanes multiply = te_sh_affordable }
+	}
+}
+
+te_sh_want = {
+	te_sh_price = { GOOD = $GOOD$ }
+	te_sh_read_now = { GOOD = $GOOD$ }
+	set_variable = {
+		name = te_sh_want_$GOOD$
+		value = {
+			value = 0
+			scope:te_sh_c = {
+				market ?= {
+					mg:$GOOD$ ?= {
+						add = market_goods_consumption
+					}
+				}
+			}
+			multiply = var:te_sh_part
+		}
+	}
+	# A small army still gets the least a treaty moves, where its share comes to half of that. Once it does, a share of
+	# a quarter is enough: the enemy hunting the convoys (te_px_hunted) takes four tenths off.
+	if = {
+		limit = {
+			var:te_sh_want_$GOOD$ < te_sh_least
+			OR = {
+				var:te_sh_want_$GOOD$ >= te_sh_half_least
+				AND = {
+					var:te_sh_now > 0
+					var:te_sh_want_$GOOD$ >= te_sh_quarter_least
+				}
+			}
+		}
+		set_variable = { name = te_sh_want_$GOOD$ value = te_sh_least }
+	}
+	set_variable = {
+		name = te_sh_want_$GOOD$
+		value = {
+			value = var:te_sh_want_$GOOD$
+			max = {
+				value = var:te_sh_now
+				scope:te_sh_c = {
+					market ?= {
+						mg:$GOOD$ ?= {
+							add = market_import_cap
+							subtract = treaty_imports
+						}
+					}
+				}
+			}
+			max = {
+				value = var:te_sh_now
+				scope:te_sh_d = {
+					market ?= {
+						mg:$GOOD$ ?= {
+							add = market_export_cap
+							subtract = treaty_exports
+						}
+					}
+				}
+			}
+			max = {
+				value = 0
+				scope:te_sh_d = {
+					market ?= {
+						mg:$GOOD$ ?= {
+							add = market_goods_production
+						}
+					}
+				}
+				multiply = te_sh_made_share
+				divide = {
+					value = var:te_sh_lent
+					min = 1
+				}
+			}
+			min = 0
+		}
+	}
+	change_variable = {
+		name = te_sh_bill
+		add = {
+			value = var:te_sh_want_$GOOD$
+			multiply = var:te_sh_price
+		}
+	}
+}
+
+# A month's worth of one unit a week, at the client's price: the base price, dearer or cheaper by its market.
+# Scope: scope:te_sh_d.
+te_sh_price = {
+	set_variable = {
+		name = te_sh_price
+		value = {
+			value = 1
+			add = {
+				value = 0
+				scope:te_sh_c = {
+					market ?= {
+						mg:$GOOD$ ?= {
+							add = market_goods_pricier
+						}
+					}
+				}
+				min = 0
+			}
+			subtract = {
+				value = 0
+				scope:te_sh_c = {
+					market ?= {
+						mg:$GOOD$ ?= {
+							add = market_goods_cheaper
+						}
+					}
+				}
+				min = 0
+			}
+			g:$GOOD$ = { multiply = base_price }
+			multiply = te_sh_weeks
+		}
+	}
+}
+
+# How much of one good is on its way to the client now. Scope: scope:te_sh_d.
+te_sh_read_now = {
+	set_variable = {
+		name = te_sh_now
+		value = {
+			value = 0
+			every_scope_treaty = {
+				limit = { te_sh_is_shipment_of = { GOOD = $GOOD$ } }
+				every_scope_article = {
+					limit = { has_type = goods_transfer }
+					add = input_quantity
+				}
+			}
+		}
+	}
+}
+
+# What one good's shipment fetched this month. Scope: scope:te_sh_d.
+te_sh_count = {
+	te_sh_price = { GOOD = $GOOD$ }
+	te_sh_read_now = { GOOD = $GOOD$ }
+	change_variable = {
+		name = te_sh_due
+		add = {
+			# a frozen treaty moves nothing, which script reads only from the client's imports by treaty
+			value = var:te_sh_now
+			max = {
+				value = 0
+				scope:te_sh_c = {
+					market ?= {
+						mg:$GOOD$ ?= {
+							add = treaty_imports
+						}
+					}
+				}
+			}
+			multiply = var:te_sh_price
+		}
+	}
+}
+
+# Lend-Lease is a gift: what the month's goods fetched goes back to the client. Scope: scope:te_sh_d.
+te_sh_hand_back = {
+	if = {
+		limit = {
+			var:te_sh_due > 0
+			te_ll_lends_to = { CLIENT = scope:te_sh_c }
+		}
+		add_treasury = {
+			value = var:te_sh_due
+			multiply = -1
+		}
+		scope:te_sh_c = {
+			add_treasury = scope:te_sh_d.var:te_sh_due
+			debug_log = "TE_SH the next line's money goes to [THIS.GetCountry.GetTagName]"
+		}
+		debug_log = "TE_SH handed back [THIS.Var('te_sh_due').GetValue|0] from [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# One good's shipment: signed where there is none, replaced where the wanted amount has moved far enough, ended where too
+# little is wanted. One block may end a treaty and sign the next (laptop, 2026-12-30). Scope: scope:te_sh_d; scope:te_sh_c.
+te_sh_good = {
+	te_sh_read_now = { GOOD = $GOOD$ }
+	set_variable = {
+		name = te_sh_order
+		value = {
+			value = var:te_sh_want_$GOOD$
+			round = yes
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				var:te_sh_order > te_sh_grow_line
+				var:te_sh_order < te_sh_shrink_line
+			}
+		}
+		if = {
+			limit = { var:te_sh_now > 0 }
+			random_scope_treaty = {
+				limit = { te_sh_is_shipment_of = { GOOD = $GOOD$ } }
+				withdraw = { country = scope:te_sh_d }
+			}
+			debug_log = "TE_SH ended $GOOD$ [THIS.Var('te_sh_now').GetValue|0], wanted [THIS.Var('te_sh_want_$GOOD$').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		if = {
+			limit = {
+				var:te_sh_order >= te_sh_least
+				# goods_transfer's own bar: the client already sends us this good
+				NOT = {
+					any_scope_treaty = {
+						any_scope_article = {
+							has_type = goods_transfer
+							source_country = scope:te_sh_c
+							input_goods = g:$GOOD$
+						}
+					}
+				}
+			}
+			te_sh_sign = { GOOD = $GOOD$ }
+		}
+	}
+}
+
+# The one place that makes a goods treaty. The variable lets te_arms_shipment be drafted. can_create_treaty asks about the
+# mark alone, with a binding period, without which it is never true: it takes no goods input, so te_sh_could_ship and te_sh_good ask goods_transfer's conditions, and te_sh_want
+# keeps to the markets' caps, which create_treaty doesn't. Its quantity takes a variable. Scope: scope:te_sh_d; scope:te_sh_c.
+te_sh_sign = {
+	set_variable = { name = te_sh_sending value = scope:te_sh_c }
+	if = {
+		limit = {
+			can_create_treaty = {
+				first_country = scope:te_sh_d
+				second_country = scope:te_sh_c
+				is_draft = no
+				binding_period = { months = 1 }
+				articles_to_create = {
+					{
+						article = te_arms_shipment
+						source_country = scope:te_sh_d
+						target_country = scope:te_sh_c
+					}
+				}
+			}
+		}
+		create_treaty = {
+			name = treaty_name_te_arms_shipment
+			first_country = scope:te_sh_d
+			second_country = scope:te_sh_c
+			is_draft = no
+			articles_to_create = {
+				{
+					article = goods_transfer
+					source_country = scope:te_sh_d
+					target_country = scope:te_sh_c
+					inputs = {
+						{ goods = g:$GOOD$ }
+						{ quantity = var:te_sh_order }
+					}
+				}
+				{
+					article = te_arms_shipment
+					source_country = scope:te_sh_d
+					target_country = scope:te_sh_c
+				}
+			}
+		}
+		set_variable = te_sh_signed
+		debug_log = "TE_SH signed $GOOD$ [THIS.Var('te_sh_order').GetValue|0] (was [THIS.Var('te_sh_now').GetValue|0]) from [THIS.GetCountry.GetTagName] to [THIS.Var('te_sh_sending').GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SH refused by the engine $GOOD$ from [THIS.GetCountry.GetTagName] to [THIS.Var('te_sh_sending').GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	remove_variable = te_sh_sending
+}
+
+# Once a game, a month after the first shipment was signed: does it stand? Scope: scope:te_sh_d.
+te_sh_self_check = {
+	if = {
+		limit = {
+			has_variable = te_sh_signed
+			NOT = { has_global_variable = te_selfcheck_arms_shipment }
+		}
+		set_global_variable = te_selfcheck_arms_shipment
+		if = {
+			limit = {
+				any_scope_treaty = {
+					any_scope_article = {
+						has_type = goods_transfer
+						source_country = scope:te_sh_d
+						input_quantity >= te_sh_least
+					}
+					any_scope_article = {
+						has_type = te_arms_shipment
+						source_country = scope:te_sh_d
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK arms_shipment donor=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN arms_shipment donor=[THIS.GetCountry.GetNameNoFormatting] (a shipment was signed and none stands a month later: docs/testing/lend-lease-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# The workings of a pass. Scope: scope:te_sh_d.
+te_sh_tidy = {
+	remove_variable = te_sh_now
+	remove_variable = te_sh_order
+	remove_variable = te_sh_price
+	remove_variable = te_sh_part
+	remove_variable = te_sh_bill
+	remove_variable = te_sh_budget
+	remove_variable = te_sh_due
+	remove_variable = te_sh_lent
+	remove_variable = te_sh_want_small_arms
+	remove_variable = te_sh_want_ammunition
+	remove_variable = te_sh_want_artillery
+	remove_variable = te_sh_want_tanks
+	remove_variable = te_sh_want_aeroplanes
+	clear_variable_list = te_sh_to
+}
+
+# ============================================================================
+# LEND-LEASE (te_ll_*). The article te_lend_lease is the whole record.
+# ============================================================================
+
+# Lend to up to te_ll_clients_max belligerents of one side: scope:te_ll_first where it is set and suitable
+# (world_war_events.20), else the largest suitable one, then others not at war with it. Scope: ROOT, the donor.
+te_ll_sign_up = {
+	save_scope_as = te_ll_donor
+	set_variable = {
+		name = te_ll_slots
+		value = {
+			value = te_ll_clients_max
+			subtract = te_ll_clients_now
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:te_ll_first } }
+		ordered_country = {
+			limit = {
+				te_ll_can_be_client = yes
+				save_temporary_scope_as = te_ll_t_one
+				ROOT = { te_ll_suitable = { CLIENT = scope:te_ll_t_one } }
+			}
+			order_by = te_ll_client_order
+			max = 1
+			save_scope_as = te_ll_first
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:te_ll_first
+			has_variable = te_ll_slots
+			var:te_ll_slots > 0
+		}
+		scope:te_ll_first = { te_ll_offer = yes }
+		ordered_country = {
+			limit = {
+				te_ll_can_be_client = yes
+				NOT = { this = scope:te_ll_first }
+				NOT = { has_war_with = scope:te_ll_first }
+				save_temporary_scope_as = te_ll_t_one
+				ROOT = { te_ll_suitable = { CLIENT = scope:te_ll_t_one } }
+			}
+			order_by = te_ll_client_order
+			max = 2
+			check_range_bounds = no
+			if = {
+				limit = { scope:te_ll_donor.var:te_ll_slots > 0 }
+				te_ll_offer = yes
+			}
+		}
+	}
+	remove_variable = te_ll_slots
+}
+
+# A player is asked (te_ll.2); an AI that te_ll_suitable let through takes it. Scope: the client; scope:te_ll_donor.
+te_ll_offer = {
+	scope:te_ll_donor = {
+		change_variable = { name = te_ll_slots add = -1 }
+	}
+	if = {
+		limit = { is_player = yes }
+		trigger_event = { id = te_ll.2 popup = yes }
+	}
+	else = {
+		te_ll_sign = yes
+	}
+}
+
+# The agreement, by script. Scope: the client; scope:te_ll_donor.
+te_ll_sign = {
+	save_scope_as = te_ll_client
+	if = {
+		limit = {
+			can_create_treaty = {
+				first_country = scope:te_ll_donor
+				second_country = scope:te_ll_client
+				is_draft = no
+				binding_period = { months = 1 }
+				articles_to_create = {
+					{
+						article = te_lend_lease
+						source_country = scope:te_ll_donor
+						target_country = scope:te_ll_client
+					}
+				}
+			}
+		}
+		create_treaty = {
+			name = treaty_name_te_lend_lease
+			first_country = scope:te_ll_donor
+			second_country = scope:te_ll_client
+			is_draft = no
+			articles_to_create = {
+				{
+					article = te_lend_lease
+					source_country = scope:te_ll_donor
+					target_country = scope:te_ll_client
+				}
+			}
+		}
+		# A treaty made by script may not run its articles' hooks: the shipments are called here too
+		scope:te_ll_donor = { te_sh_call = yes }
+	}
+	else = {
+		debug_log = "TE_LL lend-lease refused by the engine client=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# The donor ends every agreement, and the shipments with them: its next pass finds no client. Scope: the donor.
+te_ll_end_all = {
+	save_scope_as = te_ll_donor
+	every_scope_treaty = {
+		limit = {
+			any_scope_article = {
+				has_type = te_lend_lease
+				source_country = scope:te_ll_donor
+			}
+		}
+		withdraw = { country = scope:te_ll_donor }
+	}
+}

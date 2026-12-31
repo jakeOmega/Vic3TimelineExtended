@@ -47,7 +47,7 @@ class ChurchTest(unittest.TestCase):
 
     def test_the_month_leaves_out_what_it_never_does(self):
         month = flat(block(EFFECTS, "te_io_month"))
-        self.assertIn("limit = { te_io_is_church = yes } te_io_ch_sync = yes } else = { te_io_prune = yes", month)
+        self.assertIn("limit = { te_io_is_church = yes } te_io_ch_sync = yes } else = { te_io_lg_lapse = yes te_io_prune = yes", month)
         self.assertIn("limit = { te_io_is_church = yes } te_io_ch_month = yes } else = { te_io_org_month = yes }", month)
         own = block(CH_EFFECTS, "te_io_ch_month")
         for never in ("te_io_leave", "te_io_joint_month", "te_io_ai_move", "te_io_turned_month"):

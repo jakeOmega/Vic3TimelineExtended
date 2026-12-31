@@ -78392,16 +78392,16 @@
   "ja": "締約国になると、漁業コストが5%を超える海盆では、#R 新たな海底ライセンスを取得できなくなる#!。そこで建設済みのレベルは、ライセンスを維持する。"
  },
  "un_seat_join_full_tt": {
-  "en": "#bold Permanent seat:#! all five seats on the [concept_un_security_council] are held, so joining does not seat us. A seat that falls vacant goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none.",
-  "ja": "#bold 常任理事国の議席：#![concept_un_security_council]の5議席がすべて埋まっているため、加盟しても議席は得られません。空席が出た場合は、議席を持たない[Concept('concept_great_power', '列強')]の加盟国のうち、[concept_prestige]が最も高い国に与えられます。"
+  "en": "#bold Permanent seat:#! all five seats on the [concept_un_security_council] are held, so joining does not seat us. A seat that falls vacant goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none, or to the [Concept('concept_major_power', 'Major Power')] with the most if no [Concept('concept_great_power', 'Great Power')] stands for it.",
+  "ja": "#bold 常任理事国の議席：#![concept_un_security_council]の5議席がすべて埋まっているため、加盟しても議席は得られません。空席が出た場合は、議席を持たない[Concept('concept_great_power', '列強')]の加盟国のうち、[concept_prestige]が最も高い国に与えられます。立候補する[Concept('concept_great_power', '列強')]がなければ、威信が最も高い[Concept('concept_major_power', '大国')]に与えられます。"
  },
  "un_seat_join_signing_tt": {
-  "en": "#bold Permanent seat:#! as a [Concept('concept_great_power', 'Great Power')], we stand for a permanent seat on the [concept_un_security_council]. Seats do not go to whoever signs first: when the signing period closes, a year after the founding, the open seats go to the [Concept('concept_great_power', 'Great Power')] members with the most [concept_prestige].",
-  "ja": "#bold 常任理事国の議席：#![Concept('concept_great_power', '列強')]として、我が国は[concept_un_security_council]の常任理事国の議席に立候補します。議席は最初に署名した国に与えられるのではありません：設立から1年後に署名期間が終了した時点で、空いている議席は[concept_prestige]が最も高い[Concept('concept_great_power', '列強')]の加盟国に与えられます。"
+  "en": "#bold Permanent seat:#! as a [Concept('concept_great_power', 'Great Power')] or [Concept('concept_major_power', 'Major Power')], we stand for a permanent seat on the [concept_un_security_council]. Seats do not go to whoever signs first: when the signing period closes, a year after the founding, the open seats go to the [Concept('concept_great_power', 'Great Power')] members with the most [concept_prestige], and any left over to [Concept('concept_major_power', 'Major Power')] members.",
+  "ja": "#bold 常任理事国の議席：#![Concept('concept_great_power', '列強')]または[Concept('concept_major_power', '大国')]として、我が国は[concept_un_security_council]の常任理事国の議席に立候補します。議席は最初に署名した国に与えられるのではありません：設立から1年後に署名期間が終了した時点で、空いている議席は[concept_prestige]が最も高い[Concept('concept_great_power', '列強')]の加盟国に与えられ、残った議席は[Concept('concept_major_power', '大国')]の加盟国に与えられます。"
  },
  "un_seat_join_vacant_tt": {
-  "en": "#bold Permanent seat:#! a seat on the [concept_un_security_council] stands open. At the start of each month it goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none — which could be us.",
-  "ja": "#bold 常任理事国の議席：#![concept_un_security_council]に空席があります。毎月初めに、議席を持たない[Concept('concept_great_power', '列強')]の加盟国のうち[concept_prestige]が最も高い国に与えられます。それは我が国かもしれません。"
+  "en": "#bold Permanent seat:#! a seat on the [concept_un_security_council] stands open. At the start of each month it goes to the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] that holds none, or to the [Concept('concept_major_power', 'Major Power')] with the most if no [Concept('concept_great_power', 'Great Power')] stands for it. That could be us.",
+  "ja": "#bold 常任理事国の議席：#![concept_un_security_council]に空席があります。毎月初めに、議席を持たない[Concept('concept_great_power', '列強')]の加盟国のうち[concept_prestige]が最も高い国に与えられます。立候補する[Concept('concept_great_power', '列強')]がなければ、威信が最も高い[Concept('concept_major_power', '大国')]に与えられます。それは我が国かもしれません。"
  },
  "un_secure_commitment_action": {
   "en": "Seek a Vote Commitment: For",

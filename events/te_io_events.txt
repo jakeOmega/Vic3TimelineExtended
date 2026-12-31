@@ -37,6 +37,14 @@ te_io_events.1 = {
 				desc = te_io_events.1.d_std
 			}
 			triggered_desc = {
+				trigger = { scope:te_io_o ?= { te_io_is_league = yes } }
+				desc = te_io_events.1.d_lg
+			}
+			triggered_desc = {
+				trigger = { scope:te_io_o ?= { te_io_is_relief = yes } }
+				desc = te_io_events.1.d_rc
+			}
+			triggered_desc = {
 				trigger = { always = yes }
 				desc = te_io_events.1.d_con
 			}
@@ -234,6 +242,22 @@ te_io_events.8 = {
 	hidden = yes
 
 	immediate = { te_io_ch_refresh = yes }
+}
+
+# The country feels how much of the world has each cause's law: once a year, from te_io_lg_tides_turn.
+te_io_events.9 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_lg_tides_feel = yes }
+}
+
+# A month of the Red Cross's appeal for the country: from te_io_rc_send.
+te_io_events.10 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_rc_feel = yes }
 }
 
 # scope:te_io_o elects its chair in a month, from scope:te_io_cv1 to scope:te_io_cv3.

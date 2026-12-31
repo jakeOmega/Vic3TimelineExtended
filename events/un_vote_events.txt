@@ -1162,8 +1162,8 @@ un_vote.2 = {
 			name = un_display_oppose
 			value = scope:un_resolution.var:un_res_oppose
 		}
-		# Successful-expulsion promotion: pick the great-power member with the
-		# most prestige that holds no seat to fill the vacated one. Saved as
+		# Successful-expulsion promotion: pick the member next in line for a
+		# seat (un_seat_order_value) to fill the vacated one. Saved as
 		# scope so the description below and the option block below can
 		# reference it. Eligibility is un_permanent_seat_candidate (the same
 		# test un_seat_monthly_update fills every other open seat by), and
@@ -1183,7 +1183,7 @@ un_vote.2 = {
 					un_permanent_seat_candidate = yes
 					NOT = { this ?= scope:un_vote_target }
 				}
-				order_by = un_prestige_order_value
+				order_by = un_seat_order_value
 				max = 1
 				save_scope_as = un_vote_promoted
 				scope:un_resolution = { set_variable = { name = un_res_promoted value = scope:un_vote_promoted } }
@@ -1238,8 +1238,7 @@ un_vote.2 = {
 				# The overview's Security Council flags (un_overview_display_effects.txt).
 				un_p5_display_refresh = yes
 			}
-			# Seat the great-power member with the most prestige outside the
-			# Council (scope:un_vote_promoted was selected in the immediate
+			# Seat the member next in line for a seat (scope:un_vote_promoted was selected in the immediate
 			# block). No-op when no eligible candidate exists; the seat then
 			# stands open for un_seat_monthly_update.
 			if = {

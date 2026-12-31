@@ -95,3 +95,43 @@ te_io_msg_concordat = {
 	notification_type = feed
 	color = bad
 }
+
+# We gave up the law our seat in a league rested on.
+te_io_msg_lapsed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The country one of our leagues campaigned in has taken its law.
+te_io_msg_won_over = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# One of our leagues has won its cause and closed.
+te_io_msg_cause_won = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# The Red Cross has opened an appeal: for its members, and for the country it is for.
+te_io_msg_appeal = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# The Red Cross has a new host.
+te_io_msg_host = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}

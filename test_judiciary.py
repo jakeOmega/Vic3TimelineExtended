@@ -1058,8 +1058,16 @@ class LandmarkCasesTest(unittest.TestCase):
         events = _read(EVENTS)
         for n in CASES:
             event = _without_comments(_block(events, "te_judiciary_events.%d" % n))
+            # Which flavor text shows is not the case's trigger: .33's account of
+            # 1975 waits for its date, and the case itself comes at any time.
+            event = re.sub(r"\n\tflavor = \{\n.*?\n\t\}\n", "\n", event, flags=re.S)
             with self.subTest(event=n):
                 self.assertNotRegex(event, r"\bc:[A-Z]{3}\b|has_tag|game_date|current_date")
+
+    def test_the_account_of_1975_waits_for_its_date(self):
+        flavor = _block(_read(EVENTS), "te_judiciary_events.33").split("event_image")[0]
+        self.assertRegex(flavor, r"desc = te_judiciary_events\.33\.f\n\s*trigger = \{ game_date >= 1977\.4\.1 \}")
+        self.assertRegex(flavor, r"desc = te_judiciary_events\.33\.f_early\n\s*trigger = \{ always = yes \}")
 
     def test_each_case_is_dispatched(self):
         on_actions = _read(ON_ACTIONS)

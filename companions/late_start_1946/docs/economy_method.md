@@ -99,6 +99,10 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    stop buying after two shipments: a third would bring the price at home down to the world's. Every coastal state gets at least one port, because without one a state overseas is cut off from its market.
    A state whose buildings need electricity gets at least one power plant, and where people earned over $1,500 a year
    (1990 dollars) each state with one starts with a grid transfer station, the main mod's regional power grid.
+   The American zone's south can't reach its port, Bremen, by land, so in America's market its five states, with 15 million people,
+   were cut off, the only ones in the world on day one. The zone has a market of its own (`grant_own_market`, in
+   `history/diplomacy/te_late_start_zone_markets.txt`) and transit rights through the British zone. Its 16 trade centers come from
+   `traders()` but are built by script as the game opens (`OWN_MARKET`). Bremen, with 444,000 people, is the part cut off now.
    A split state's land and deposits are shared as the game does: a prime province counts five times, an impassable one
    not at all, and the result is rounded (matched against the first test game's log).
 6. **Owners.** The state owns public buildings, and all industry under state-run economies. Farms belong to landowners,

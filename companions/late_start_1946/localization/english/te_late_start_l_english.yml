@@ -19,6 +19,7 @@
  te_late_start_treaty_anglo_portuguese:0 "The Anglo-Portuguese Alliance"
  te_late_start_treaty_anglo_turkish:0 "The Tripartite Treaty of Ankara"
  te_late_start_treaty_austrian_control:0 "The Control Agreement for Austria"
+ te_late_start_treaty_american_zone_transit:0 "The Bremen Enclave Agreement"
  te_late_start_treaty_austrian_transit:0 "The Trieste Transit Agreement"
  te_late_start_treaty_bolivian_transit:0 "The Treaty of Peace and Friendship of 1904"
  te_late_start_treaty_bulgarian_armistice:0 "The Bulgarian Armistice"
@@ -363,3 +364,4 @@
  te_late_start_northern_company_desc:0 "We hold 51 shares in every hundred of a company that looks for oil in northern Iran."
  te_late_start_men_in_the_north:0 "Union Men on the Caspian"
  te_late_start_men_in_the_north_desc:0 "Some of the names on the list of engineers belong to other professions."
+ te_late_start_central_america_room_tt:0 "Our incorporated states in Central America hold fewer than a million people each on average"

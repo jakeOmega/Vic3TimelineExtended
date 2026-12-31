@@ -36,6 +36,8 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 | Trade | International Exchange Standards | 75, and 25 for each 100% of strength past the first | +10% trade advantage, +10% trade capacity |
 | Consultation | Multilateral Alliances | 50, and 1 for every 2 members past the tenth, to 75 | +3% prestige, +5% infamy decay, +10% speed of improving relations; members' relations rise 2 a year, to 50 |
 | Standards | Railways | none | +2% infrastructure, +2% trade capacity, for each standard adopted (§ Standards) |
+| A cause | nothing, Democracy or Rationalism, by the cause | none | +3 legitimacy, the rival cause's laws -10% to pass ([leagues.md](leagues.md)) |
+| Relief | Modern Nursing | none | +3% recovery for each convention kept ([red_cross.md](red_cross.md)) |
 
 - **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_4` mark
   the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one
@@ -72,7 +74,13 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 - **The emblem** (`te_io_em`, 1 to 16) is art of the United Nations panel. Its default is the first purpose's: swords, scales, dove, globe.
 
 **Purpose 5 is the Catholic Church's** ([catholic_church.md](catholic_church.md)): one body, which nobody founds. Name 501, emblem 17
-and basis 7 are its own. A purpose countries can found starts at 6.
+and basis 7 are its own.
+
+**Purpose 6 is a league for a cause** ([leagues.md](leagues.md)), founded with no other purpose beside it. Names 601 to 605 and 610 and
+basis 8 are its own.
+
+**Purpose 7 is the Red Cross** ([red_cross.md](red_cross.md)): one body, for anyone, with no other purpose beside it. Names 701 and 710,
+emblem 18 and motion 10 are its own. The next purpose is 8.
 
 ### Adding a purpose
 

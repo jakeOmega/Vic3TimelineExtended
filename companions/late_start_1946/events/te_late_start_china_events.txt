@@ -163,6 +163,7 @@ te_china_1946.3 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_chin
 		c:PCN ?= { add_modifier = { name = te_china_1946_japanese_arms days = 1095 } }
 		te_china_1946_relations = { TAG = RUS OTHER = PCN VALUE = 20 }
 		te_china_1946_relations = { TAG = RUS OTHER = CHI VALUE = -20 }
+		te_ls_notice = { TAG = PCN NOTE = depots }
 		ai_chance = {
 			base = 10
 		}
@@ -339,6 +340,7 @@ te_china_1946.6 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_chin
 		te_china_1946_strain = { WAY = subtract N = 15 }
 		c:CHI ?= { add_modifier = { name = te_china_1946_arms_stopped days = 300 } }
 		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = -20 }
+		te_ls_notice = { TAG = CHI NOTE = arms_held }
 		ai_chance = {
 			base = 10
 		}
@@ -352,6 +354,7 @@ te_china_1946.6 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_chin
 		set_variable = te_china_1946_backs_chiang
 		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = 20 }
 		te_china_1946_relations = { TAG = USA OTHER = PCN VALUE = -30 }
+		te_ls_notice = { TAG = CHI NOTE = arms_usa }
 		ai_chance = {
 			base = 3
 		}
@@ -845,6 +848,7 @@ te_china_1946.20 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_chi
 		set_variable = te_china_1946_backs_chiang
 		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = 20 }
 		te_china_1946_relations = { TAG = USA OTHER = PCN VALUE = -20 }
+		te_ls_notice = { TAG = CHI NOTE = arms_usa }
 		ai_chance = {
 			base = 8
 			modifier = {
@@ -858,6 +862,7 @@ te_china_1946.20 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_chi
 		name = te_china_1946.20.b
 		te_china_1946_stretch = { WAY = add N = 1 }
 		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = -20 }
+		te_ls_notice = { TAG = CHI NOTE = arms_none }
 		ai_chance = {
 			base = 5
 		}
@@ -910,6 +915,7 @@ te_china_1946.21 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_chi
 		set_variable = te_china_1946_backs_mao
 		te_china_1946_relations = { TAG = RUS OTHER = PCN VALUE = 20 }
 		te_china_1946_relations = { TAG = RUS OTHER = CHI VALUE = -20 }
+		te_ls_notice = { TAG = PCN NOTE = arms_rus }
 		ai_chance = {
 			base = 8
 			modifier = {

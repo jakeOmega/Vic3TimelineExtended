@@ -397,6 +397,10 @@ te_ecw.6 = {
 				te_ecw_drop_modifier = { NAME = te_late_start_no_strings }
 				add_modifier = { name = te_late_start_no_strings months = 60 }
 			}
+			te_ls_tell = { TAG = GRE EVENT = te_ls_told.27 WHAT = promise }
+		}
+		else = {
+			te_ls_tell = { TAG = GRE EVENT = te_ls_told.27 WHAT = help }
 		}
 		te_ecw_raise_tension = { BY = 10 }
 		if = {
@@ -445,6 +449,7 @@ te_ecw.6 = {
 			limit = { exists = c:GRE }
 			change_relations = { country = c:GRE value = 20 }
 		}
+		te_ls_tell = { TAG = GRE EVENT = te_ls_told.27 WHAT = help }
 		ai_chance = {
 			base = 3
 			modifier = {
@@ -467,6 +472,7 @@ te_ecw.6 = {
 			change_relations = { country = c:GRE value = -20 }
 		}
 		add_modifier = { name = te_ecw_taxpayers_spared months = 24 }
+		te_ls_tell = { TAG = GRE EVENT = te_ls_told.27 WHAT = none }
 		ai_chance = {
 			base = 1
 			modifier = {
@@ -1239,6 +1245,7 @@ te_ecw.17 = {
 			change_relations = { country = c:FRA value = -10 }
 		}
 		add_modifier = { name = te_ecw_taxpayers_spared months = 24 }
+		te_ls_notice_aid = { NOTE = aid_half }
 		ai_chance = { base = 3 }
 	}
 
@@ -1262,6 +1269,7 @@ te_ecw.17 = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = -10 }
 		}
+		te_ls_notice_aid = { NOTE = aid_arms }
 		ai_chance = {
 			base = 4
 			modifier = {
@@ -1295,6 +1303,7 @@ te_ecw.18 = {
 	option = {
 		name = te_ecw.18.a
 		default_option = yes
+		te_ls_notice_aid = { NOTE = aid_ends }
 		custom_tooltip = {
 			text = te_ecw_tt_aid_ends
 			te_ecw_end_aid = yes
@@ -1318,6 +1327,7 @@ te_ecw.18 = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = 10 }
 		}
+		te_ls_notice_aid = { NOTE = aid_on }
 		ai_chance = { base = 3 }
 	}
 }
@@ -1360,6 +1370,9 @@ te_ecw.19 = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = -15 }
 		}
+		te_ls_notice = { TAG = GUS NOTE = mark }
+		te_ls_notice = { TAG = GUK NOTE = mark }
+		te_ls_notice = { TAG = GFR NOTE = mark }
 		ai_chance = { base = 20 }
 	}
 
@@ -1378,6 +1391,9 @@ te_ecw.19 = {
 			change_relations = { country = c:RUS value = -5 }
 		}
 		add_modifier = { name = te_ecw_berlin_left_out months = 36 }
+		te_ls_notice = { TAG = GUS NOTE = mark }
+		te_ls_notice = { TAG = GUK NOTE = mark }
+		te_ls_notice = { TAG = GFR NOTE = mark }
 		ai_chance = { base = 2 }
 	}
 
@@ -1398,6 +1414,9 @@ te_ecw.19 = {
 			limit = { exists = c:GBR }
 			change_relations = { country = c:GBR value = -10 }
 		}
+		te_ls_notice = { TAG = GUS NOTE = old_mark }
+		te_ls_notice = { TAG = GUK NOTE = old_mark }
+		te_ls_notice = { TAG = GFR NOTE = old_mark }
 		ai_chance = { base = 1 }
 	}
 }
@@ -1484,6 +1503,7 @@ te_ecw.20 = {
 			change_relations = { country = c:USA value = -5 }
 		}
 		te_ecw_open_the_city = yes
+		te_ls_notice = { TAG = GSV NOTE = east_mark }
 		ai_chance = { base = 4 }
 	}
 
@@ -1789,6 +1809,7 @@ te_ecw.25 = {
 			change_global_variable = { name = te_ecw_berlin add = 12 }
 			c:GUS ?= { add_modifier = { name = te_ecw_lean_winter months = 12 } }
 		}
+		te_ls_notice = { TAG = GUS NOTE = winter }
 		ai_chance = { base = 5 }
 	}
 
