@@ -2,46 +2,90 @@
 # treaties, because a country can join only one bloc.
 POWER_BLOCS = {
 	c:GER ?= {
-		create_power_bloc = {
-			name = te_modern_start_eu
-			map_color = { 0 51 153 }
-			founding_date = 1993.11.1 # the Maastricht Treaty
-			identity = identity_trade_league
-			principle = principle_internal_trade_1
-			member = c:FRA
-			member = c:AUS
-			member = c:BEL
-			member = c:BUL
-			member = c:CRO
-			member = c:CYP
-			member = c:CZE
-			member = c:DEN
-			member = c:EST
-			member = c:FIN
-			member = c:GRE
-			member = c:HUN
-			member = c:IRE
-			member = c:ITA
-			member = c:LAT
-			member = c:LIT
-			member = c:LUX
-			member = c:MLT
-			member = c:NET
-			member = c:POL
-			member = c:POR
-			member = c:ROM
-			member = c:SLV
-			member = c:SLO
-			member = c:SPA
-			member = c:SWE
-		}
 		if = {
 			limit = { has_dlc_feature = power_bloc_features }
+			# A union by treaty: the main mod's Diplomatic Framework, whose cohesion grows with the years together, the shared currency,
+			# its governments' legitimacy and a danger they share. It has no shared market of its own: Market Unification II gives that
+			create_power_bloc = {
+				name = te_modern_start_eu
+				map_color = { 0 51 153 }
+				founding_date = 1993.11.1 # the Maastricht Treaty
+				identity = identity_diplomatic
+				principle = principle_multilateral_institutions_1
+				member = c:FRA
+				member = c:AUS
+				member = c:BEL
+				member = c:BUL
+				member = c:CRO
+				member = c:CYP
+				member = c:CZE
+				member = c:DEN
+				member = c:EST
+				member = c:FIN
+				member = c:GRE
+				member = c:HUN
+				member = c:IRE
+				member = c:ITA
+				member = c:LAT
+				member = c:LIT
+				member = c:LUX
+				member = c:MLT
+				member = c:NET
+				member = c:POL
+				member = c:POR
+				member = c:ROM
+				member = c:SLV
+				member = c:SLO
+				member = c:SPA
+				member = c:SWE
+			}
+			power_bloc = { add_principle = principle_market_unification_2 }
 			power_bloc = { add_principle = principle_monetary_union_2 }
+			# No country joined the real one in 2026, and none was expected to before 2028
+			power_bloc ?= { te_df_close_union = { UNTIL = 2028 } }
+		}
+		else = {
+			# Neither the framework nor its principles exist without the expansion, and a trade league shares a market by itself.
+			# The members are the ones above
+			create_power_bloc = {
+				name = te_modern_start_eu
+				map_color = { 0 51 153 }
+				founding_date = 1993.11.1 # the Maastricht Treaty
+				identity = identity_trade_league
+				principle = principle_internal_trade_1
+				member = c:FRA
+				member = c:AUS
+				member = c:BEL
+				member = c:BUL
+				member = c:CRO
+				member = c:CYP
+				member = c:CZE
+				member = c:DEN
+				member = c:EST
+				member = c:FIN
+				member = c:GRE
+				member = c:HUN
+				member = c:IRE
+				member = c:ITA
+				member = c:LAT
+				member = c:LIT
+				member = c:LUX
+				member = c:MLT
+				member = c:NET
+				member = c:POL
+				member = c:POR
+				member = c:ROM
+				member = c:SLV
+				member = c:SLO
+				member = c:SPA
+				member = c:SWE
+			}
 		}
 		add_modifier = { name = te_modern_start_eu_leader days = 7305 }
-		# In the second test game Spain and Cyprus left on the first day, and 17 members had by April: a trade league lets a
-		# member go once the bloc's hold on it is 30 or less, a new bloc has none, and 26 members cost it 26 cohesion.
+		# Stand-ins from the EU's years as a trade league, kept until a test game shows the union holding without them: in the second
+		# test game that league, new and without leverage, had lost 17 members by April. A framework asks for no leverage to stay in,
+		# but the AI still counts it. Take them away one at a time, by own_cohesion in the lines "TE_MODERN_START eu". Without
+		# te_modern_start_eu_treaties, add_cohesion_number should open the bloc near its own_cohesion, or it drifts there a point a week.
 		# The most hold a bloc can have on a country is 1,000
 		power_bloc ?= {
 			add_cohesion_number = 40

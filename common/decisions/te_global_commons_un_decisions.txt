@@ -34,13 +34,8 @@ te_decision_open_antarctic_station = {
 	}
 
 	when_taken = {
-		# Open a station. Its research and its upkeep at once; the monthly refresh
-		# keeps them. The decision's tooltip shows the research modifier and states
-		# the upkeep in words: the upkeep's multiplier is a variable set in this
-		# block, which a tooltip (which runs nothing) cannot read. The tooltip still
-		# evaluates the multiplier inside hidden_effect, so the add waits on
-		# has_variable: false while the tooltip is built, true once the set has run
-		# (214 'none' lines in one hover, 2026-10-24). A party's terms are
+		# Open a station. Its research at once, its goods from the next month
+		# (te_seat_civil_sets_wanted). A party's terms are
 		# re-read at its next monthly pulse, which gives it the treaty's station term.
 		# The country's first station is docket business while the treaty is not in
 		# force (un_docket_antarctic_candidate).
@@ -51,20 +46,6 @@ te_decision_open_antarctic_station = {
 		}
 		set_variable = { name = te_antarctic_station value = te_history_month_index }
 		custom_tooltip = te_antarctic_station_upkeep_tt
-		hidden_effect = {
-			set_variable = { name = te_antarctic_station_upkeep_cached value = te_antarctic_station_upkeep_value }
-			if = {
-				limit = { has_modifier = te_antarctic_station_upkeep }
-				remove_modifier = te_antarctic_station_upkeep
-			}
-			if = {
-				limit = { has_variable = te_antarctic_station_upkeep_cached }
-				add_modifier = {
-					name = te_antarctic_station_upkeep
-					multiplier = var:te_antarctic_station_upkeep_cached
-				}
-			}
-		}
 		if = {
 			limit = { te_antarctic_treaty_party = yes }
 			custom_tooltip = te_antarctic_station_treaty_term_tt

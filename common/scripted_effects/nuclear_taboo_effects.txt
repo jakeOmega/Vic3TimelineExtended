@@ -541,7 +541,7 @@ nd_taboo_country_monthly = {
 						nd_taboo_burden_value > 0
 						nd_stockpile > nd_taboo_ai_reduce_line_value
 					}
-					set_variable = { name = nd_warhead_ceiling value = nuclear_ai_desired_stockpile }
+					set_variable = { name = nd_warhead_ceiling value = nd_taboo_ai_reduce_target_value }
 					# Marks this ceiling as the review's own (M2, final-review.md), so the
 					# Lift branch below undoes only what the review itself set, not a
 					# player's own cut through a band event.
@@ -945,5 +945,6 @@ nd_taboo_opt_shelters = {
 		years = 10
 		multiplier = root.var:nd_taboo_civil_defence_cost_cached
 	}
+	custom_tooltip = nd_taboo_tt_shelters_goods
 	custom_tooltip = nd_taboo_tt_shelters_war_support
 }

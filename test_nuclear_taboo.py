@@ -751,7 +751,7 @@ class TestAI(unittest.TestCase):
 
     def test_arsenal_and_programme_read_the_taboo(self):
         self.assertIn("multiply = nd_taboo_ai_arsenal_factor",
-                      block(strip_comments(read(EXTRA_VALUES)), "nuclear_ai_desired_stockpile"))
+                      block(strip_comments(read(EXTRA_VALUES)), "nuclear_ai_peacetime_stockpile"))
         self.assertIn("nd_taboo_ai_restrains_programme = yes",
                       block(strip_comments(read(PROGRAM_BUTTONS)), "increase_funding_nuclear_program"))
         accept = block(block(strip_comments(read(TREATY_ARTICLES)), "nuclear_disarmament"), "inherent_accept_score")
@@ -770,7 +770,7 @@ class TestAI(unittest.TestCase):
 
     def test_arsenal_review_reduces_and_lifts(self):
         review = monthly_part(self.taboo, "review")
-        reduce_at = review.index("set_variable = { name = nd_warhead_ceiling value = nuclear_ai_desired_stockpile }")
+        reduce_at = review.index("set_variable = { name = nd_warhead_ceiling value = nd_taboo_ai_reduce_target_value }")
         reduce_guard = review[review.rfind("limit", 0, reduce_at):reduce_at]
         self.assertIn("nd_taboo_burden_value > 0", reduce_guard)
         self.assertIn("nd_stockpile > nd_taboo_ai_reduce_line_value", reduce_guard)
@@ -1146,6 +1146,16 @@ class TestBandEvents(unittest.TestCase):
         for n in ERODING:
             immediate = block(block(self.events, f"nuclear_taboo.{n}"), "immediate")
             self.assertIn("name = nd_taboo_civil_defence_cost_cached", immediate, n)
+        # The wardens in money, the shelters in goods: 12 steel and 10 tools, 1,000 at base price.
+        method = read(ROOT / "common/production_methods/te_seat_of_government_pms.txt")
+        purchase = block(strip_comments(read(ROOT / "common/static_modifiers/extra_modifiers.txt")), "te_seat_shelter_purchase")
+        total = 0
+        for good, base in (("steel", 50), ("tools", 40)):
+            units = (float(re.search(rf"goods_input_{good}_add = (\d+)", method).group(1))
+                     * float(re.search(rf"goods_input_{good}_mult = (\d+)", purchase).group(1)))
+            self.assertIn(f"nd_taboo_shelter_{good} = {{ value = nd_taboo_shelter_sets multiply = {units:g} }}", self.values)
+            total += units * base
+        self.assertEqual(total, 1000)
 
     def test_option_numbers_match_their_constants(self):
         for key, name in (("nd_taboo_tt_protector", "nd_taboo_protector_relations"),

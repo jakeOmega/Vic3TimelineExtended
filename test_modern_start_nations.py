@@ -283,6 +283,14 @@ class ModernStartNations(unittest.TestCase):
                 entry[1].pop("ai_will_do")
             self.assertEqual(vanilla, copy)
 
+    def test_the_eus_leader_opens_on_fair_terms_with_austria(self):
+        """The main mod ends a member's plan to conquer a fellow member only on fair terms. Austria left the EU in January over its plan for Germany."""
+        text = (MOD / "common/history/diplomacy/te_modern_start_relations.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(text, r"set_relations = \{ country = c:AUS value = [2-9]\d \}")
+        rule = (REPO / "common/scripted_effects/te_diplomatic_framework_effects.txt").read_text(encoding="utf-8-sig")
+        pulse = rule.split("te_df_leader_pulse = {")[1].split("\n}")[0]
+        self.assertIn("te_df_drop_schemes = yes", pulse)
+
     def test_only_the_ai_line_differs_from_vanillas_aotearoa(self):
         vanilla, ours = self.vanilla_copy("country_formation", "AOT", "common/country_formation/zz_te_modern_start_aotearoa.txt")
         self.assertEqual({"always": ["=", "no"]}, ours[1].pop("ai_will_do")[1])

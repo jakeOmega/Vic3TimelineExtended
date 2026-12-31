@@ -784,7 +784,7 @@ class FundingTableTest(unittest.TestCase):
 
     def test_every_figure_is_read_never_typed(self):
         for n in range(1, 6):
-            self.assertIn(f"ScriptValue('covert_disp_cost_at_{n}')|D]", self.loc[f"je_iw_fund_tbl_cost_{n}"], n)
+            self.assertIn(f"ScriptValue('covert_disp_cost_at_{n}')|0]", self.loc[f"je_iw_fund_tbl_cost_{n}"], n)
         for n in range(2, 6):
             self.assertIn(f"ScriptValue('covert_funding_detect_reduction_at_{n}')", self.loc[f"je_iw_fund_tbl_stealth_{n}"])
             self.assertIn(f"ScriptValue('covert_funding_ci_ic_at_{n}')", self.loc[f"je_iw_fund_tbl_capacity_{n}"])
@@ -800,7 +800,7 @@ class FundingTableTest(unittest.TestCase):
         values = _read(VALUES)
         per = values[values.index("covert_disp_cost_per_level = {"):]
         per = per[:per.index("\n}\n")]
-        for term in ("value = covert_priority_cost_units", "add = 1", "multiply = covert_operations_cost_scale"):
+        for term in ("value = covert_bur_per_level",):
             self.assertIn(term, per)
         for n in range(1, 6):
             block = values[values.index(f"covert_disp_cost_at_{n} = {{"):]

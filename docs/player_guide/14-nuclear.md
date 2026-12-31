@@ -1,7 +1,8 @@
 # Nuclear weapons
 
 Once you research the Nuclear Weapons technology, a great power can fund a
-weapons program that turns research into warheads. Holding warheads brings a
+weapons program: research designs the first bomb, and Plutonium Works make
+what every warhead is built from. Holding warheads brings a
 posture to choose (when you would use them, how ready they stand and who may
 launch), a standing bill, the risk of accidents, and crises in which you
 threaten others or are threatened. Strikes, civil wars that split an arsenal,
@@ -50,7 +51,7 @@ the reading in a word and one figure beneath it; hover a box for the detail.
 - From the world's first warhead, the nuclear taboo: a bar, the score and its target with the monthly change ("62 → 68 (+0.40/mo)"), and an arrow for the direction. The solid bar runs to the lower of the score and its target, and a pale stretch to the higher. The stretch is pale rather than green or red because a stronger taboo cuts both ways: it weighs on an arsenal and on threats, and shields countries without one. Hover it for the target's breakdown.
 
 The Program sits directly above the entry's progress bar, which is progress
-toward your next warhead. The other sections follow below the bar. Every
+toward your first bomb or the project you chose. The other sections follow below the bar. Every
 section starts open. The "?" at the right of the tab's header, and at the top
 of the journal entry, opens the Help page, How Nuclear Weapons Work, with one
 heading per topic. Doctrine, readiness and launch authority each open their
@@ -75,8 +76,9 @@ posture, its upkeep and its accidents.
 
 ## Building a nuclear arsenal
 
-The program spends weekly innovation on warheads. It is slow to reach the first
-device and much faster afterwards.
+The first bomb takes a design, paid for in weekly innovation, and plutonium.
+After it, warheads come from plutonium alone, and innovation pays for the
+hydrogen bomb, ICBMs and missile submarines.
 
 ### Who can run a weapons program
 
@@ -95,62 +97,65 @@ Strong tier or higher and the IAEA exists (see [UN authority
 tiers](10-united-nations.md#un-authority-tiers)). A Nuclear Program Freeze
 holds funding at zero, and so does an arsenal ceiling, your own, a Nuclear Arms
 Limitation treaty's or the UN Prohibition Treaty's, while you hold at least
-that many warheads and funding builds warheads. Losing the rank that qualified
+that many warheads and have no project. Losing the rank that qualified
 you zeroes funding the same week.
 
 Intercontinental Ballistic Missiles and Advanced Submarine Technology don't
 put missiles or submarines in the field. Each opens a project that your
 program builds (below).
 
-### Program funding and warhead production
+### Program funding and projects
 
 Program funding is a stepper in The Program. Each step costs 100 weekly
 innovation, taken out of your research, and you can add a step only while your
 innovation is above 100. Each step also takes 16 steel, 20 engines, 20 tools and 40
 electricity a week, about £4,000 at base prices, which the Seat of Government in
 your capital buys. A shortage slows the program: each good costs nothing until it
-is half again above its base price, and 15% of the progress at twice base. A warhead needs 100 progress, and a program finishes
-at most three warheads in a week.
+is half again above its base price, and 15% of the progress at twice base. The
+first bomb's design and each project take 100 progress.
 
-| Stage | Progress per funding step | Example |
+| What funding builds | Progress per funding step | At 5 steps (500 innovation a week) |
 |---|---|---|
-| First device | 1 every four weeks | 5 steps (500 innovation a week) finish it in 80 weeks, about 18½ months |
-| Series production | 10 every four weeks | 5 steps then build a warhead every 8 weeks |
-| ICBM project | 1 every four weeks | 5 steps field the ICBM force in 80 weeks |
-| Missile submarine project | 1 every four weeks | 5 steps put the first submarines to sea in 80 weeks |
+| The first bomb's design | 1.2 every four weeks | 68 weeks, about 16 months |
+| Hydrogen bomb | 0.5 every four weeks | 160 weeks, about 3 years |
+| ICBMs | 1 every four weeks, or 0.5 without the hydrogen bomb | 80 or 160 weeks |
+| Missile submarines | 1 every four weeks | 80 weeks |
 
 From the first device on, What Funding Builds, at the end of The Program,
-chooses what funding builds: Warheads, ICBMs or Submarines. Choosing is free at
-any time, and a project keeps its progress while you build something else. Each
-row gives its progress and the months it needs at current funding, or what
-holds it; the Warheads row says when your ceiling holds them, whatever is in
-focus. A grayed Choose button lists what a project lacks.
+chooses the project: the Hydrogen Bomb, ICBMs, Submarines or No Project.
+Choosing is free at any time, and a project keeps its progress while you work on
+another. Each row gives its progress and the months it needs at current funding,
+or what holds it. A grayed Choose button lists what a project lacks. With no
+project, or once the first bomb's design is done, funding costs nothing.
+
+The **hydrogen bomb** needs only a first bomb. Once built, each warhead takes 40%
+of the plutonium to make and to keep, with its damage unchanged, and ICBMs
+develop twice as fast.
 
 Hover the ICBMs or Submarines row for what fielding the leg would change: the
 share of your warheads exposed to a first strike, what the leg reaches and, for
 ICBMs, the launch authorities it opens and the ICBM Force's attack and
 counterforce figures. The hover then gives your survivability target and the
-countries in reach now and with the leg, the submarines' upkeep at sea, and the
-warheads you would not build in the months the project takes. Without a coastal
-state the Submarines row gives none of these, since boats would stay in port.
+countries in reach now and with the leg, and the submarines' upkeep at sea.
+Without a coastal state the Submarines row gives none of these, since boats
+would stay in port.
 
 ICBMs need the Intercontinental Ballistic Missiles technology. Submarines need
 Advanced Submarine Technology, Guided Missiles and a coastal state.
 
-When a project reaches 100 its leg is fielded and the focus returns to
-warheads. A fielded leg stays until a Nuclear Disarmament article or a
-completed dismantling takes it away, and submarines lapse while you hold no
-coastal state, returning with one.
+When a project reaches 100 it is done, and you choose the next. Fielded missiles
+and submarines stay until a Nuclear Disarmament article or a completed
+dismantling takes them away, and submarines lapse while you hold no coastal
+state, returning with one.
 
-An arsenal ceiling holds warheads only, so a project runs at a ceiling, and the
-hold comes back when it is done. A freeze, a disarmament treaty, dismantling or
-the loss of your rank holds a project as it holds warheads, and the project
-stays in focus for when the hold lifts.
+An arsenal ceiling holds new warheads only, so a project runs at a ceiling. A
+freeze, a disarmament treaty, dismantling or the loss of your rank holds a
+project too, and it stays chosen for when the hold lifts.
 
-Fielding a leg is public. You get "Missiles in Their Silos" or "Submarines at
-Sea", and a week later so do your rivals, every country believed armed and your
-neighbors. The world's first to field each leg makes the headlines. Nuclear
-Powers shows each country's legs as icons after its launch authority, bombers
+Finishing a project is public. You get "Missiles in Their Silos", "Submarines at
+Sea" or "The Hydrogen Bomb", and a week later so do your rivals, every country
+believed armed and your neighbors. The world's first of each makes the
+headlines. Nuclear Powers shows each country's legs as icons after its launch authority, bombers
 always and ICBMs and missile submarines once fielded, and another country's
 National Info has a Delivery cell: its legs, and whether they reach every
 country, every coast or only as far as its bombers. What a program is
@@ -160,11 +165,38 @@ A Nuclear Program Aid article doubles the rate or more, covert sabotage slows
 it, United Nations inspections slow it (by a quarter at the UN's middle tier of
 enforcement, more at the higher tiers), and after any nuclear use every funded
 program gets +25%, fading over five years (The Bomb Has Been Used). These apply
-to a project as well.
+to projects and to your Plutonium Works as well.
 
 Events can bring a laboratory accident, a discovery with civilian uses, or
 anti-nuclear protests. Most of the accident's and the discovery's choices cost
 5 to 25 points of progress toward the first device, never taking it below zero.
+
+### Plutonium Works and warheads
+
+Plutonium Works are the main limit on how many warheads you have. They are a
+government building, 2,000 construction a level, that you can order once a third
+of the first bomb's design is done.
+
+| Production method | Technology | Plutonium a year, per level | Goods a week, at base price |
+|---|---|---|---|
+| Production Piles | Nuclear Weapons | 0.7 warheads' worth | £10,000 |
+| Production Reactors | Nuclear Energy | 1 warhead's worth | £14,000 |
+| Automated Reprocessing | Robotics | 1.4 warheads' worth | £19,000 |
+
+They buy steel, tools, lead, electricity, sulfur and explosives. A level short of
+staff or goods makes less.
+
+- The first bomb needs its design and one warhead's plutonium. One level makes that in about 17 months, so order it early.
+- After it, a warhead is built each time the store holds enough, at most one a week.
+- Each warhead uses up 1% of its plutonium a year. If your works can't replace that, the store empties and warheads are lost one by one.
+- The store holds five warheads' worth. When it is full, the works make only what your arsenal uses up, and buy fewer goods.
+
+The Program shows your works with what they make a year, and the plutonium in
+store with the months to the next warhead. At an arsenal ceiling the works keep
+the warheads you have. A freeze or a disarmament stops them.
+
+An enemy's air raid can break a Plutonium Works open as it can a Nuclear Plant
+(see [Strategic air war](13-military.md#strategic-air-war)).
 
 ### The first device and the world's reaction
 
@@ -179,7 +211,7 @@ the nuclear taboo costs](#what-the-nuclear-taboo-costs)).
 A later program is noticed at 75 progress on its first device: the great
 powers, its rivals and its neighbors get "A Bomb Nearly Built". A nuclear power
 can answer with a public ultimatum, or with a public denunciation where no
-crisis can be opened.
+crisis can be opened. The AI does either only at a taboo of 50 or more.
 
 When another country already threatens the proliferator over the bomb, a
 nuclear power can [back that demand](#backing-another-countrys-demand) instead.
@@ -1494,10 +1526,9 @@ dismantle.
 Warheads above the ceiling are taken apart, a tenth of the excess a month and
 at least one, and each strengthens the taboo a little.
 
-While you hold at least as many warheads as the ceiling, Program Held stops
-your program: funding goes to zero and can't be raised, and the overview's
-program icon reads At Ceiling ("Development is held at our arsenal ceiling." on
-hover). Raising the ceiling above your stock, or lifting it, costs nothing and
+While you hold at least as many warheads as the ceiling, no more are built, though
+your works keep the ones you have and a project goes on. With no project, Program
+Held sets funding to zero, and the overview's program icon reads At Ceiling. Raising the ceiling above your stock, or lifting it, costs nothing and
 releases the program at once, unless a treaty's ceiling still holds you.
 
 Dismantle the Arsenal needs warheads, peace, no nuclear crisis and no civil
@@ -1614,8 +1645,10 @@ decides which options you see.
 | Put more into our own program | Falling | You hold none and could add a funding step | One more funding step |
 | Build shelters and civil defense | Falling | You hold none | Civil Defense, below |
 
-Build shelters and civil defense gives Civil Defense for ten years. It costs a
-weekly sum set when you choose it, about 0.26% of your GDP a year, and halves the
+Build shelters and civil defense gives Civil Defense for ten years. It costs
+the wardens' pay, about 0.08% of your GDP a year, set when you choose it, and
+steel and tools for the shelters, about £10,000 a week for every 50 million
+people. It halves the
 war-support drain of facing a nuclear-armed enemy without the bomb (see [War
 support from mod systems](13-military.md#war-support-from-mod-systems)). These
 events and The Last Warhead are listed in [Nuclear taboo event
@@ -1658,27 +1691,33 @@ nobody has the bomb, it funds every step its innovation allows. Once someone
 does, it funds one step if a friend is armed or nobody armed threatens it, two
 if only an unfriendly power is, and three at war or in a nuclear crisis with one.
 
-The AI funds its program toward a target stockpile that grows with rank,
-innovation, war and a rival that seems to hold more, and shrinks as the taboo
-rises: about a third larger at 0 than at 40, and half the size at 100.
+It orders its first Plutonium Works as soon as it may. Each level takes it a year,
+paid for from its treasury, and it builds up to five levels, enough to reach the
+stockpile it wants in five years.
 
-A war and a rival that seems bigger can carry it past that target, but never
-past twice it (at most 50 warheads): there it stops funding warheads until its
-arsenal falls below, but keeps funding a project. From a taboo of 70, an AI at
-peace that faces no plausible attacker is far slower to fund a program.
+That stockpile grows with rank, innovation, war and a rival that seems to hold
+more, and shrinks as the taboo rises: about a third larger at 0 than at 40, and
+half the size at 100, and is 25 warheads at most. The AI stops building there.
 
-From its first device the AI chooses what its funding builds at each posture
-review. It builds range first when its bombers reach none of the countries it
+An arms race lifts that limit. A nuclear great power whose main rival is another
+one aims for 10% more warheads than it believes the rival has, up to 300. A strong
+taboo lowers that limit, and an AI stops racing once its warheads and works cost
+1% of its GDP a year. When a race ends, it takes its extra warheads apart over
+years. From a taboo of 70, an AI at peace that faces no plausible
+attacker is far slower to fund a program.
+
+From its first device the AI works on the hydrogen bomb, then on range or
+submarines, at one funding step, or three when an armed country threatens it. It
+chooses again at each posture review, and with nothing left to build it funds
+nothing. It builds range first when its bombers reach none of the countries it
 must deter (its rivals, war enemies, crisis opponent and armed antagonistic
-countries), and warheads while it holds fewer than half the stockpile it wants,
-unless an arsenal ceiling holds its warheads, when it builds delivery instead.
+countries).
 
 The AI goes to sea when fewer than three of its warheads would survive its main
 rival or that rival's precision weapons threaten its silos, and builds range
 when some of those countries are out of bomber reach. Range is submarines when
 every such country out of reach has a coast and submarines are open to it,
-otherwise ICBMs. An AI whose enemies are all within bomber reach builds
-warheads.
+otherwise ICBMs.
 
 ### How the AI sets its posture
 

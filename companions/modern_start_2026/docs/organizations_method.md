@@ -25,8 +25,11 @@ Jake agreed to these on December 27, 2026, from the
 
 - **A seat costs 50 influence**, for every member alike. By the main mod's own price a NATO seat would cost 245, and 490 for
   a great power.
-- **The AI's founding members stay until 2036**, the year of the start's other AI limits. A player may leave at any time. A
-  member of NATO or the CSTO that attacks another loses its seat, and in all four so does one that loses its own foreign policy.
+- **Loyalty comes from years of membership**, by the main mod's rule since December 31, 2026, and not from a hold until 2036 as before.
+  `founded` and `joined` in the table give each member's real year: up to 30 years count, a point each, on wanting to stay and on
+  answering a call. By the start's relations and rules, every member of the four wants its seat by 30 points or more; the lowest are East Timor
+  (31), Morocco (32), South Sudan (40), Sweden (41) and Finland (42). Under 0 the AI may leave, and influence below 0
+  takes 100. No member was that short in the thirtieth test game. A player may leave at any time. A member of NATO or the CSTO that attacks another loses its seat, and in all four so does one that loses its own foreign policy.
 - **Attacking a member of ASEAN or the African Union costs 10 infamy, not the seat** (Jake, December 31, 2026). Thailand and Cambodia fought in
   2025, and both stayed. Strength is the same either way. NATO and the CSTO keep the seat as the price, or an attacker could sit in
   the same defense as its victim.
@@ -52,11 +55,22 @@ Jake agreed to these on December 27, 2026, from the
 - **The CSTO keeps Any Attack.** Its members have next to no land outside their own part of the world, so home soil would change little and cost 25% strength.
 - **NATO stays for a named list**, not for a region (`te_io_b` 6). A region would leave Turkey out, or with part 41 make NATO as
   open to Iran and Saudi Arabia as to Ukraine.
-- **NATO's allies answer a call with near-certain odds, 95% at best.** Charter level 3 costs each member 50 authority and alone gives
-  70% to two countries at 0 with each other and with the attacker, and 45% to a small power on another continent. So the table's
-  `readiness` adds 80 for NATO (50 until December 28, when level 3 came to give 30 points of its own instead of 60): 95% for every pair at the start but Greece and Turkey, 87%. Bad relations with the victim, good ones
-  with the attacker or a war of its own still lower it. The CSTO has none.
-  The main mod's `te_io_call_chance` reads it as `te_io_rd`.
+- **How surely NATO's allies answer**: 40% by its rules, 0.4 for each point of relations with the victim and against each with the attacker,
+  a point for each year that *both* have been members (30 at most), up to 20 for a danger they share, and 25 less for a member below a
+  great power on another continent. 95% at best. Until December 31, 2026 the table added 80 for NATO, which made every pair 95% but Greece
+  and Turkey. Since the main mod counts the shorter of the two memberships, which left 24 of 31 for Finland, Sweden and North Macedonia, NATO has
+  20 again (`readiness`, the main mod's `te_io_rd`) until the rule counts the answering country's own years. Worked out for Russia attacking, at the
+  start's relations, with a danger of 50 (10 points; test game 33 showed 40 in February and 64 in April):
+
+  | Attacked | Of 31 allies, expected to answer | Without the 20 |
+  |---|---|---|
+  | Estonia, Poland, Norway | 29 | 27 to 28 |
+  | Montenegro | 29 | 25 |
+  | Finland, Sweden, North Macedonia | 28 | 24 |
+
+  The least willing is Turkey, at 59 to 87%. The United States answers at 95%, the most the rules allow.
+- **The danger names one country.** It counts only against an attack by that one. Russia is likely to be it, but China has far more
+  soldiers and the United States, NATO's strongest, opens at -30 with it, so it could come first. `TE_MODERN_START shared_danger` says which.
 - **NATO members begin at 30 with each other** where `data/ties/relations.csv` and the EU's figure don't cover them
   ([ties_method.md](ties_method.md)). At 0, seven of them wanted a looser charter by the main mod's rule, which any of them could have
   put to a vote.
@@ -111,8 +125,9 @@ All of these are lines in `debug.log`.
 |---|---|---|---|
 | February 1, 2026 | `TE_SELF_CHECK modern_start_nato_open`, `_csto_open`, `_asean_open`, `_african_union_open` | OK | `TE_MODERN_START organization <code> lost` names who has no seat. 901 is NATO, 902 the CSTO, 903 ASEAN, 904 the African Union |
 | February 1, 2026 | `TE_SELF_CHECK modern_start_seats` | OK: Estonia and Egypt pay for their seats and have the bonus | The main mod's `te_io_refresh` didn't run for a member |
-| February 1, April 1, January 1, 2027 | `TE_MODERN_START seats_unpaid` | Few lines, and no more each time | Many `authority` lines for NATO's members, each short by less than 50: lower it to level 2 (25 authority; the odds stay at 95% for most) |
-| January 1, 2027 | `TE_SELF_CHECK modern_start_nato_hold` and the other three | OK | A member left although it should be held, unless it is gone, a subject, or (NATO and the CSTO) attacked a fellow member |
+| February 1, April 1, January 1, 2027 | `TE_MODERN_START seats_unpaid` | Few lines, and no more each time | Many `authority` lines for NATO's members, each short by less than 50: lower it to level 2 (25 authority) |
+| January 1, 2027 | `TE_SELF_CHECK modern_start_nato_hold` and the other three | OK | A member left, unless it is gone, a subject, or (NATO and the CSTO) attacked a fellow member: its loyalty was too low, or its influence ran out |
+| February 1, April 1, January 1, 2027 | `TE_MODERN_START shared_danger` | 901 (NATO) fears Russia, 40 or more | It fears China, or nobody: nothing is added against Russia, and Finland and Sweden can count on some 21 of 31 |
 | A week into any war against a member | `TE_SELF_CHECK modern_start_organization_fights` | OK, one line for each member that fights for another, the United States (`member=USA`) among them | BROKEN: it stood with the victim in the play and isn't in the war. The main mod's `te_io_answer` then needs `join_war` as the war starts |
 | Eight days into a war against Britain, France, the United States or the Netherlands, if NATO was called only once it had begun | `TE_SELF_CHECK modern_start_organization_late` | OK | BROKEN: nobody came in. `join_war` in the main mod's `te_io_answer` has never been seen to work for the AI |
 | A day after a call | `TE_SELF_CHECK te_io_backers` | OK | The main mod's own check, `docs/testing/organizations-playtest.md` |
@@ -120,7 +135,7 @@ All of these are lines in `debug.log`.
 No attack on a member may come by itself within a year. All of Estonia's land is home soil, so Russia against Estonia still calls NATO as the play
 opens, whatever is demanded. For the late call, have Russia demand a home state of Britain. To force one, open a play by Russia against Estonia as
 `docs/testing/probes/organizations_2026_12_28/org_attack.txt` does against Belgium, then let the game run until it is a war or
-Russia has backed down. All but one or two should answer, the United States among them.
+Russia has backed down. About 27 of 31 should answer, the United States among them (24 for Finland or Sweden).
 
 Worth a look on the screen: the window from the Nation tab lists all four by name, playing a member that isn't the founder (Poland)
 brings no invitation on the first day, and memory at the same date is no higher than in the run before.

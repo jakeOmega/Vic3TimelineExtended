@@ -129,12 +129,13 @@ nd_taboo_ai_arsenal_cut = 0.5
 nd_taboo_ai_programme_restraint_line = 70
 nd_taboo_ai_programme_restraint_factor = 0.25
 nd_taboo_ai_reduce_margin = 1.5
+nd_taboo_ai_reduce_keep = 0.8
 nd_taboo_ai_dismantle_burden = 0.3
 nd_taboo_ai_dismantle_line = 70
 nd_taboo_ai_accept_burden_weight = 60
 nd_taboo_ai_accept_taboo_weight = 0.6
-nd_taboo_civil_defence_staff = 1	# wardens for every thousand people
-nd_taboo_civil_defence_goods = 0.05	# goods sets a week for every million people
+nd_taboo_civil_defence_staff = 0.5	# wardens for every thousand people
+nd_taboo_civil_defence_goods = 0.2	# shelter goods sets a week for every million people
 nd_taboo_protector_relations = 15
 nd_taboo_champion_relations = -5
 nd_taboo_quiet_relations = 5
@@ -1134,6 +1135,16 @@ nd_taboo_ai_reduce_line_value = {
 	multiply = nd_taboo_ai_reduce_margin
 }
 
+# What one review trims it to: what it wants, but at least four fifths of what it
+# holds. An arms race that ends, or a rival that changes, moves the wish from
+# hundreds to a few dozen at once, and the arsenal follows over years.
+nd_taboo_ai_reduce_target_value = {
+	value = nd_stockpile
+	multiply = nd_taboo_ai_reduce_keep
+	floor = yes
+	min = nuclear_ai_desired_stockpile
+}
+
 # The disarmament article's acceptance terms for the country asked to give
 # its arsenal up. Scope: country
 nd_taboo_ai_accept_burden_value = {
@@ -1317,16 +1328,23 @@ nd_taboo_cooldown_cutoff_year = {
 	subtract = nd_taboo_event_cooldown_years
 }
 
-# Shelters and civil defense, by the people they cover: wardens' pay and
-# goods at the nuclear upkeep's prices (nuclear_deterrence_values.txt, UPKEEP).
+# Shelters and civil defense, by the people they cover: the wardens' pay
+# (nuclear_deterrence_values.txt, UPKEEP), in money, and goods, which the Seat of
+# Government buys while the modifier lasts (te_seat_shelter_purchase). A set is 12
+# steel and 10 tools, 1,000 at base price. The pay follows our wages, so the
+# option never comes free to a rich country.
 # Scope: country
 nd_taboo_civil_defence_weekly_value = {
 	value = nd_upkeep_staff_price
 	multiply = nd_taboo_civil_defence_staff
-	add = {
-		value = nd_upkeep_goods_price
-		multiply = nd_taboo_civil_defence_goods
-	}
 	multiply = total_population
 	divide = 1000000
 }
+
+nd_taboo_shelter_sets = {
+	value = total_population
+	divide = 1000000
+	multiply = nd_taboo_civil_defence_goods
+}
+nd_taboo_shelter_steel = { value = nd_taboo_shelter_sets multiply = 12 }
+nd_taboo_shelter_tools = { value = nd_taboo_shelter_sets multiply = 10 }

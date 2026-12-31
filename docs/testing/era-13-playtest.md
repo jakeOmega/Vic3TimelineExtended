@@ -93,6 +93,11 @@ shock.
    Record when the first AI deploys and whether a termination shock happens.
 10. **Civil war.** A revolution that wins in a deploying country keeps the
     policy (the row stays lit within a month) and its cost.
+11. **The haze's goods.** With Aerosol Injection flying, the capital's Seat of
+    Government buys 8 sulfur, 8 oil, 1 aeroplane and 2 engines for each of
+    `gw_aerosol_sets_wanted` (option **n**'s `our_sets=`), and nothing a month
+    after the policy ends. Note the aeroplane price before and a year after:
+    if a great power's haze doubles it, move aeroplanes to engines in the set.
 
 ## Phase 3: Terraforming
 

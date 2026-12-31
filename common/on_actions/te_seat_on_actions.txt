@@ -17,7 +17,7 @@ te_seat_monthly_on_action = {
 }
 
 # A new building's method buys 1 unit of art and one goods set each of the
-# deterrent and the program until script says otherwise: start it at nothing.
+# deterrent, the program, the haze and a world event until script says otherwise: start it at nothing.
 on_building_built = {
 	on_actions = {
 		te_seat_on_building_built
@@ -34,6 +34,8 @@ te_seat_on_building_built = {
 		add_modifier = { name = te_seat_art_purchase multiplier = -1 }
 		add_modifier = { name = te_seat_nuclear_purchase multiplier = -1 }
 		add_modifier = { name = te_seat_program_purchase multiplier = -1 }
+		add_modifier = { name = te_seat_haze_purchase multiplier = -1 }
+		add_modifier = { name = te_seat_event_purchase multiplier = -1 }
 	}
 }
 

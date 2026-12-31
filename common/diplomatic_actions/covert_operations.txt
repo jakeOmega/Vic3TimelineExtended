@@ -8,7 +8,7 @@
 # 2026-10-12): mild 25, moderate 50, severe 100, war 0, which the engine
 # doubles for a great power and raises by half for a major one, as for any
 # pact. Vanilla's coup and separatism actions cost 100. The money ladder
-# (covert_operations_cost_scale) is the agency's budget and stays.
+# (covert_bur_per_level, bureaucracy) is the agency's budget and stays.
 # test_international_influence_costs.py holds the table.
 # Core effects are applied via pact modifiers (auto-active while pact exists).
 # Complex state/movement-scoped effects supplement pact modifiers via JE pulse.

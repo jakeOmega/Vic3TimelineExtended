@@ -53,8 +53,7 @@ keep the main mod's names.
 - **Groups with a leader:** `data/leaders/`.
 - **Groups without one:** where a source settled it, it is in the row. The rest, mostly farmers, landowners, business and the devout,
   are placed by judgment from the parties' own positions. They hold little clout in most of these countries.
-- **Least certain:** the unions of Taiwan (no source found, placed by seats), Ireland and Ukraine; Ireland's middle classes, whose
-  leader is an independent; Nigeria's groups other than the unions.
+- **Least certain:** the unions of Taiwan (no source found, placed by seats), Ireland and Ukraine; Ireland's middle classes; Nigeria's groups other than the unions.
 - **Against the vote, on purpose:** France's unions are with the Socialists, though most manual workers voted for the National Rally;
   Poland's farmers are with the party that is theirs by name.
 - **Left out for want of a type:** Japan's Democratic Party for the People (27 seats), Brazil's PSD and União, Indonesia's NasDem and PAN,
