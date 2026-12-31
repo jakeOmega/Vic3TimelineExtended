@@ -122,13 +122,21 @@ class PartyLedUnionsTests(unittest.TestCase):
                                                            "te_ap_law_ok_party_led_unions"))
 
     def test_only_the_country_pulse_applies_the_shift(self):
-        """The multiplier reads ROOT, and a second run on one day would count the shift twice."""
+        """ROOT holds the multiplier's variable, and a second run on one day would count the shift twice."""
         adds = [p.relative_to(ROOT).as_posix() for folder in ("common", "events") for p in (ROOT / folder).rglob("*.txt")
                 if re.search(r"add_modifier = \{ name = te_party_led_unions_shift", p.read_text(encoding="utf-8-sig"))]
         self.assertEqual(adds, ["common/on_actions/te_labor_on_actions.txt"])
         text = _read("common/on_actions/te_labor_on_actions.txt")
         hook = re.search(r"^(\w+) = \{\n\ton_actions = \{\n\t\tte_party_led_unions_monthly", text, re.M)
         self.assertEqual(hook.group(1), "on_monthly_pulse_country")
+
+    def test_a_multiplier_on_an_interest_group_names_the_variables_holder(self):
+        """A bare var: is read on the interest group, which lacks it, and the modifier counts as 1 (2026-12-31)."""
+        bare = re.compile(r"\big:\w+ \??= \{\s*(?:remove_modifier = \w+\s*)?add_modifier = \{[^{}]*multiplier = var:")
+        found = [p.relative_to(ROOT).as_posix() for folder in ("common", "events") for p in (ROOT / folder).rglob("*.txt")
+                 if bare.search(p.read_text(encoding="utf-8-sig"))]
+        self.assertEqual(found, [])
+        self.assertIn("multiplier = root.var:te_plu_shift", _read("common/on_actions/te_labor_on_actions.txt"))
 
     def test_the_limit_is_the_same_both_ways_and_in_the_text(self):
         values = _read("common/script_values/te_party_led_unions_values.txt")
