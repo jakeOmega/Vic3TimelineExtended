@@ -4443,6 +4443,55 @@ te_io_ch_pact_t = {
 		localization_key = te_io_ch_pact_none
 	}
 }
+# What a concordat promises, and what breaks it: the two change with a council (te_io_ch_keeps).
+te_io_ch_vow_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_global_variable = te_io_ch_council }
+		localization_key = te_io_ch_vow_free
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ch_vow_law
+	}
+}
+te_io_ch_breach_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_global_variable = te_io_ch_council }
+		localization_key = te_io_ch_breach_free
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ch_breach_law
+	}
+}
+te_io_ch_need_law_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_global_variable = te_io_ch_council }
+		localization_key = te_io_ch_need_law_free
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ch_need_law_two
+	}
+}
+te_io_ch_broke_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_global_variable = te_io_ch_council }
+		localization_key = te_io_ch_broke_free
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ch_broke_law
+	}
+}
 te_io_ch_end_t = {
 	type = country
 	random_valid = no

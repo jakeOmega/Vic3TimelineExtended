@@ -192,7 +192,7 @@ is hit, with any part of it that another country owns.
 
 2026-12-31, tie 12 of the ties between systems. Every figure is a first proposal.
 
-- **Marking.** While an attacker lists its enemies, each enemy state with a Nuclear Plant that it reaches at 0.5 or better (`te_aw_rx_reach`)
+- **Marking.** While an attacker lists its enemies, each enemy state with a Nuclear Plant or [Plutonium Works](plutonium_works.md) that it reaches at 0.5 or better (`te_aw_rx_reach`)
   gets `te_aw_rx` for 62 days (`te_aw_rx_mark`). A player is told once a war (`te_aw_reactors_reached_notice`).
 - **The risk** (`te_aw_rx_risk`, at the end of each state's raid). 20% (`te_aw_rx_melt`) times the damage the raid did, so 3% to 5% for a full
   month on infrastructure, half that on industry or cities. The Ministry of Consumer Protection halves it at level 3 and

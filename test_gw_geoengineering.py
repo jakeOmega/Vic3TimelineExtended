@@ -190,22 +190,24 @@ class MaskStepTest(unittest.TestCase):
         cls.rate = float(cls.values["gw_aerosol_mask_rate"])
         cls.cap = float(cls.values["gw_aerosol_max_mask"])
         cls.per_gdp = float(cls.values["gw_aerosol_degrees_per_world_gdp"])
-        cls.stock_cap = float(cls.values["gw_reflector_max"])
+        cls.dust_cap = float(cls.values["gw_nuclear_dust_max"])
+        cls.dust_rate = float(cls.values["gw_nuclear_dust_rate"])
         cls.dust_city = float(cls.values["gw_nuclear_dust_city"])
 
-    def step(self, mask, target, inflow=0.0):
-        gap = target - mask
+    def step(self, haze, target):
+        """The haze's step: the mask is this plus the dust's."""
+        gap = target - haze
         move = gap * self.rate
         if gap > 0:
             move = min(max(move, 0.01), gap)
         elif gap < 0:
             move = max(min(move, -0.01), gap)
-        return min(max(_round((mask + move + inflow) * 100) / 100, 0), self.stock_cap)
+        return max(_round((haze + move) * 100) / 100, 0)
 
-    def dust_step(self, dust, new_mask, inflow=0.0):
+    def dust_step(self, dust, inflow=0.0):
         if dust > 0:
-            dust -= max(dust * self.rate, 0.01)
-        return min(max(_round((dust + inflow) * 100) / 100, 0), new_mask)
+            dust -= max(dust * self.dust_rate, 0.01)
+        return min(max(_round((dust + inflow) * 100) / 100, 0), self.dust_cap)
 
     def target(self, share, unmasked):
         return _round(min(share * self.per_gdp, self.cap, unmasked) * 100) / 100
@@ -219,14 +221,16 @@ class MaskStepTest(unittest.TestCase):
         self.assertIn("value = gw_aerosol_mask_gap multiply = gw_aerosol_mask_rate "
                       "if = { limit = { gw_aerosol_mask_gap > 0 } min = 0.01 max = gw_aerosol_mask_gap } "
                       "else_if = { limit = { gw_aerosol_mask_gap < 0 } max = -0.01 min = gw_aerosol_mask_gap } "
-                      "add = gw_aerosol_mask add = gw_reflector_inflow multiply = 100 round = yes divide = 100 "
-                      "min = 0 max = gw_reflector_max", nxt)
+                      "add = gw_aerosol_haze multiply = 100 round = yes divide = 100 "
+                      "min = 0 add = gw_nuclear_dust_next", nxt)
+        self.assertEqual(self.values["gw_aerosol_haze"],
+                         {"value": "gw_aerosol_mask", "subtract": "gw_nuclear_dust", "min": "0"})
         dust = text[text.index("gw_nuclear_dust_next = {"):]
         dust = re.sub(r"\s+", " ", dust[: dust.index("\n}")])
         self.assertIn("value = gw_nuclear_dust if = { limit = { gw_nuclear_dust > 0 } subtract = { value = gw_nuclear_dust "
-                      "multiply = gw_aerosol_mask_rate min = 0.01 } } add = gw_reflector_inflow multiply = 100 round = yes "
-                      "divide = 100 min = 0 max = gw_aerosol_mask", dust)
-        self.assertEqual(self.values["gw_aerosol_mask_gap"], {"value": "gw_aerosol_target", "subtract": "gw_aerosol_mask"})
+                      "multiply = gw_nuclear_dust_rate min = 0.01 } } add = gw_reflector_inflow multiply = 100 round = yes "
+                      "divide = 100 min = 0 max = gw_nuclear_dust_max", dust)
+        self.assertEqual(self.values["gw_aerosol_mask_gap"], {"value": "gw_aerosol_target", "subtract": "gw_aerosol_haze"})
         target = text[text.index("gw_aerosol_target_value = {"):]
         target = re.sub(r"\s+", " ", target[: target.index("\n}")])
         self.assertIn("add = global_var:gw_g_aerosol_gdp divide = global_var:gw_g_gdp_sum "
@@ -264,30 +268,40 @@ class MaskStepTest(unittest.TestCase):
                 self.assertLess(mask, 1.5 * 0.1)   # nearly all within three
         self.assertLess(months, 72)
 
-    def test_twenty_cities_cool_a_degree_for_a_year_or_two(self):
-        """A war's dust rides the same stock and decays at the haze's rate."""
-        mask = self.step(0.0, 0.0, inflow=20 * self.dust_city)
-        dust = self.dust_step(0.0, mask, inflow=20 * self.dust_city)
-        self.assertEqual((mask, dust), (1.0, 1.0))
-        for month in range(1, 37):
-            mask = self.step(mask, 0.0)
-            dust = self.dust_step(dust, mask)
-            self.assertLessEqual(dust, mask)
-            if month == 12:
-                self.assertLess(mask, 0.4)
-            if month == 24:
-                self.assertLess(mask, 0.2)
-        self.assertLess(mask, 0.1)
+    def test_a_war_s_dust_lasts_for_years(self):
+        """Fifty cities (25 a side) cool four degrees, half of it still there after three and a half years."""
+        dust = self.dust_step(0.0, inflow=50 * self.dust_city)
+        self.assertEqual(dust, 4.0)
+        for _ in range(42):
+            dust = self.dust_step(dust)
+        self.assertGreater(dust, 2.0)
+        for _ in range(240):
+            dust = self.dust_step(dust)
+        self.assertEqual(dust, 0.0)   # the hundredth floor clears it
 
-    def test_dust_adds_to_a_haze_and_the_stock_is_capped(self):
-        mask = 1.0
-        for _ in range(3):
-            mask = self.step(mask, 1.0, inflow=1.5)
-        self.assertEqual(mask, self.stock_cap)
-        # Once the war's dust clears, the deployers' haze settles back at its target.
-        for _ in range(120):
-            mask = self.step(mask, 1.0)
-        self.assertEqual(mask, 1.0)
+    def test_the_dust_is_capped_and_leaves_the_haze_alone(self):
+        dust = self.dust_step(0.0, inflow=600 * self.dust_city)
+        self.assertEqual(dust, self.dust_cap)
+        # The haze's step reads no dust, so the deployers' haze is what it would be in peace.
+        self.assertEqual(self.step(1.0, 1.0), 1.0)
+
+    def test_the_famine_matches_the_studies(self):
+        """Xia et al. 2022: about half the world's crops after 500 modern warheads (50 of ours), nine tenths after
+        4,400. A single bomb stays a small matter."""
+        from scripts.analysis import nuclear_winter_model as winter
+        now = winter.new()
+        self.assertAlmostEqual(winter.summary(50, now)["peak"], 50, delta=5)
+        self.assertAlmostEqual(winter.summary(600, now)["peak"], 90, delta=5)
+        self.assertLess(winter.summary(2, now)["peak"], 3)
+
+    def test_the_guide_states_the_cold_of_a_nuclear_war(self):
+        from scripts.analysis import nuclear_winter_model as winter
+        guide = (ROOT / "docs/player_guide/14-nuclear.md").read_text(encoding="utf-8")
+        for cities, line in ((2, "| 2 | 0.2 °C | −{0} points |"), (10, "| 10 | 0.8 °C | −{0} points |"),
+                             (50, "| 50 | 4 °C | −{0} points; still −{3} after three years |"),
+                             (90, "| 90 or more | 7 °C | −{0} points; still −{5} after five years |")):
+            points = [winter.points_per_degree() * dust for dust in winter.dust_path(cities, winter.new())]
+            self.assertIn(line.format(*(round(points[12 * year]) for year in range(6))), guide)
 
     def test_the_mask_always_moves(self):
         """Without the hundredth floor a small gap rounds to no step at all."""
@@ -423,7 +437,8 @@ class PolicyTest(unittest.TestCase):
         # Declared at the mask, whoever flies it, for a monsoon-region country (#1404); the mask is
         # quantized to 0.01, so 0 is its only "off" reading.
         self.assertEqual(_declared()["gw_aerosol_monsoon_modifier"], {
-            "value": "0", "if": {"limit": {"gw_country_in_monsoon_region": "yes"}, "add": "gw_aerosol_mask"}})
+            "value": "0", "if": {"limit": {"gw_country_in_monsoon_region": "yes"}, "add": "gw_aerosol_mask",
+                                    "max": "gw_aerosol_monsoon_mask_max"}})
         monsoon = load(MODIFIERS)["gw_aerosol_monsoon_modifier"]
         warming = load(MODIFIERS)["global_warming"]
         # Per degree masked: -5% farms, part of the relief a cooler climate brings farms through Local Climate's

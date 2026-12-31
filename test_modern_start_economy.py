@@ -470,6 +470,21 @@ class ModernEconomyTest(EconomyTest):
                 self.assertGreater(len(held), 5)
                 self.assertLess(max(held.values()), 0.3 * held.total())
 
+    def test_every_large_country_keeps_highways(self):
+        """Railways do the same work, so a plan once left America, France and Britain without a single highway."""
+        for tag in ("USA", "GER", "FRA", "GBR", "ITA", "SPA", "CAN", "JAP", "CHI"):
+            with self.subTest(tag):
+                self.assertGreater(self.levels[tag, "highway"], 10)
+                self.assertGreater(self.levels[tag, "railway"], 10)
+
+    def test_no_large_state_is_left_without_work(self):
+        """The part of people without a job may differ between a country's states by where the land is, not by where the plan began."""
+        parts = {(r["country"], r["state"]): float(r["jobless"]) for r in table("jobless.csv")}
+        for tag, states in (("USA", "NEBRASKA CALIFORNIA OHIO TEXAS WASHINGTON"), ("CAN", "QUEBEC ONTARIO BRITISH_COLUMBIA")):
+            found = [parts[tag, state] for state in states.split()]
+            with self.subTest(tag):
+                self.assertLess(max(found) - min(found), 0.15)
+
     def most(self, building, among=6):
         """The countries with the most levels of a building, largest first."""
         found = Counter({tag: n for (tag, b), n in self.levels.items() if b == building})

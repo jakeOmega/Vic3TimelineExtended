@@ -85,7 +85,7 @@ about 30% of what you could before them.
 Drones favor whoever holds the ground, but only a country that has them. An
 attacker with the same technology needs about a fifth more soldiers to win.
 
-**Overwhelming force.** When your side's armies are more than three times as
+**Overwhelming force.** When your side's armies are more than five times as
 strong as all your enemies' together and you have Precision Guided Munitions,
 won battles take more ground, up to +300% at ten times their strength: enough
 to win a whole state in one battle. The same
@@ -352,9 +352,9 @@ The mod adds weekly lines to the war support breakdown.
 | Enemy communications disruption | An enemy in this war runs a communications-disruption operation against you | −0.25 |
 | Enemy nuclear arsenal | An enemy has nuclear weapons, you don't, and neither a nuclear-armed guarantor nor your overlord's nuclear umbrella covers you | −0.25 |
 | Shelters and civil defense | Enemy nuclear arsenal applies and you have Civil Defense, from a [nuclear taboo event](14-nuclear.md#nuclear-taboo-events) | +0.125 |
-| Defending our own soil | You know War Propaganda, an enemy who attacked you wants your incorporated land or your country, and less than half of it is occupied | +1.5, falling to 0 as half the country is lost, or as the enemies' armies grow from three to ten times as strong as your side's |
+| Defending our own soil | You know War Propaganda, an enemy who attacked you wants your incorporated land or your country, and less than half of it is occupied | +1.5, falling to 0 as half the country is lost, or as the enemies' armies grow from five to ten times as strong as your side's |
 | Most of the country is lost | You know War Propaganda and more than half your country is occupied | Up to −4 |
-| Invaded against overwhelming odds | You know War Propaganda, enemies hold some of your land, and their armies are more than three times as strong as your side's | Up to −10, at ten times as strong |
+| Invaded against overwhelming odds | You know War Propaganda, enemies hold some of your land, and their armies are more than five times as strong as your side's | Up to −10, at ten times as strong |
 | General Mobilization | You called one ([Modern wars](#modern-wars)) | −0.75, or −0.25 while you defend your own soil |
 | Our cities are bombed | An enemy's bombers damage your [cities](#strategic-air-war) | Up to −3 at first, easing to −1 over a year |
 | Resistance in the land we occupy | You occupy an enemy's land and its people [resist](#resistance-in-occupied-land) | Up to −0.5 |
@@ -433,11 +433,11 @@ doubles what its base adds, Directed Energy Point Defense triples it, and either
 halves the damage in its state. Damage takes about eight months of full
 raids to build up, and a state at war repairs 4% of it a month.
 
-A raid on a state with a Nuclear Plant may break a reactor open, which poisons
-the state for years and costs the attacker 5 infamy. A full month of raids on
+A raid on a state with a Nuclear Plant or Plutonium Works may break a reactor
+open, which poisons the state for years and costs the attacker 5 infamy. A full month of raids on
 infrastructure does so in 3% to 5% of cases, other missions half as often. The
 Air War tab can shut down every reactor within the enemy's reach: they make no
-power, and can't melt down. Lost factories also slow a nuclear program, by up to
+power or plutonium, and can't melt down. Lost factories also slow a nuclear program, by up to
 half.
 
 Under the Specialized doctrine, wings take a year to change between bombing and

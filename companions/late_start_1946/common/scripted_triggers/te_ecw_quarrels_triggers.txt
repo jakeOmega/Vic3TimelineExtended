@@ -32,6 +32,16 @@ te_ecw_zone_without_a_plan = {
 	}
 }
 
+# Country scope: such a zone once it has its plan. Its AI doesn't bring private industry back while Moscow rules it
+te_ecw_zone_keeps_its_plan = {
+	is_subject = yes
+	has_law_or_variant = law_type:law_command_economy
+	overlord ?= {
+		c:RUS ?= this
+		has_radical_leftist_economy = yes
+	}
+}
+
 te_ecw_koreas_stand = {
 	c:SKO ?= { is_subject = no }
 	c:NKO ?= { is_subject = no }

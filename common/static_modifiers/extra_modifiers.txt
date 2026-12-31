@@ -9240,6 +9240,18 @@ te_seat_program_steel_purchase = {
 	goods_input_steel_mult = 1
 }
 
+# A Plutonium Works that doesn't need its full output, on the building, x the
+# share it runs at less 1, so always 0 or less (nd_pu_monthly).
+te_plutonium_works_idle = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	goods_input_steel_mult = 1
+	goods_input_tools_mult = 1
+	goods_input_lead_mult = 1
+	goods_input_electricity_mult = 1
+	goods_input_sulfur_mult = 1
+	goods_input_explosives_mult = 1
+}
+
 # Sponsor Kindred Organizations' influence, declared at 1 while it runs;
 # ch_program_influence_cost restates it for the gate.
 ch_sponsor_orgs_influence = {

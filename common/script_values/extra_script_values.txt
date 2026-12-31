@@ -418,30 +418,50 @@ institution_ministry_of_the_environment_pollution_generation = {
 	multiply = modifier:state_pollution_generation_mult
 }
 
-nuclear_weapon_program_additional_nuke_progress_multiplier = 10
-# A project in focus (ICBMs, missile submarines) runs at the first device's
-# rate: 20 months to its goal at 5 funding steps, ten warheads' worth of
-# effort (2026-11-20 delivery spec §4.1). Only warheads after the first get the
-# series rate.
+# What a funding step adds in a month to the project in focus, of the 100 the
+# bar holds (docs/systems/mod_systems/plutonium_works.md). Focus 1 is the first
+# bomb's design, 85 steps' months beside its plutonium, and nothing after it:
+# warheads are made of plutonium alone. 2 ICBMs, 100, twice that without the
+# hydrogen bomb's lighter warhead. 3 missile submarines, 100. 4 the hydrogen
+# bomb, 200.
+nd_proj_rate_1 = {
+	value = 1
+	divide = 0.85
+	if = {
+		limit = { var:nuclear_weapons_program_first_nuke_done ?= 1 }
+		value = 0
+	}
+}
+nd_proj_rate_2 = {
+	value = 1
+	if = {
+		limit = { nd_has_hydrogen_bomb = no }
+		value = 0.5
+	}
+}
+nd_proj_rate_3 = 1
+nd_proj_rate_4 = 0.5
+nd_proj_rate_in_focus = {
+	value = nd_proj_rate_1
+	if = {
+		limit = { nd_focus_is_icbms = yes }
+		value = nd_proj_rate_2
+	}
+	else_if = {
+		limit = { nd_focus_is_submarines = yes }
+		value = nd_proj_rate_3
+	}
+	else_if = {
+		limit = { nd_focus_is_hydrogen = yes }
+		value = nd_proj_rate_4
+	}
+}
 nuclear_weapon_program_monthly_progress = {
 	value = var:nuclear_weapons_program_funding
-	if = {
-		limit = {
-			var:nuclear_weapons_program_first_nuke_done > 0
-			nd_focus_is_warheads = yes
-		}
-		multiply = nuclear_weapon_program_additional_nuke_progress_multiplier
-	}
+	multiply = nd_proj_rate_in_focus
 }
 nuclear_weapon_program_funding_step = 100
 nuclear_weapon_program_goal_value = 100
-# The most warheads a programme finishes in one week (2026-11-07). The weekly
-# step finishes one for every goal its progress holds, in a while loop the
-# engine stops only at 1,000 passes, so a progress figure gone wrong could arm
-# a country in a week. Well above what funding buys: a warhead a week needs
-# funding times (1 + its progress modifiers) of 40. Progress past the cap is
-# dropped to one warhead's worth, and the week logs TE_NUCLEAR type=build_cap.
-nuclear_weapon_program_max_per_week = 3
 
 # The goods a funding step takes a week, in sets (2026-12-31). A set is 4 steel, 5
 # engines, 5 tools and 10 electricity, 1,000 at base price. The Seat of
@@ -461,6 +481,7 @@ nuclear_program_goods_sets = {
 		limit = {
 			nuclear_program_has_programme = yes
 			has_variable = nuclear_weapons_program_funding
+			nuclear_program_funding_idle = no
 		}
 		add = var:nuclear_weapons_program_funding
 		multiply = nuclear_program_goods_per_step
@@ -503,7 +524,8 @@ nuclear_weapons_program_current_cost = {
 	multiply = nuclear_weapon_program_funding_step
 }
 
-nuclear_ai_desired_stockpile = {
+# What an AI country wants outside an arms race, 1 to 25.
+nuclear_ai_peacetime_stockpile = {
 	value = 1
 
 	if = {
@@ -618,25 +640,54 @@ nuclear_ai_desired_stockpile = {
 	round = yes
 }
 
-# The most an AI arsenal is built to (2026-11-07): twice what it wants, so at
-# most 50. The funding buttons' race terms (a rival believed to hold more than
-# us, a war) can carry an AI past its wish, which is their purpose, but nothing
-# stopped them: at war with a rival believed bigger, the increase outweighs
-# the decrease however large the arsenal, and France built some 1,200 warheads
-# in an observer game. At the cap the AI's programme stops building and its
-# funding goes to 0 (nuclear_program_weekly_progress), and the increase button
-# is worth nothing to it. A player has no cap. Country scope.
+# THE ARMS RACE (owner, 2026-12-31): an armed great power whose main rival is an
+# armed great power aims 10% above what the world thinks that rival holds, up to
+# 300, so two of them climb together for as long as they can pay: it stops where
+# it stands once its deterrent and its Works would cost over 1% of GDP a year. A
+# strong taboo lowers the 300, as it lowers every wish. 0 outside a race.
+nuclear_ai_race_lead = 1.1
+nuclear_ai_race_max = 300
+nuclear_ai_race_gdp_share = 0.01
+nuclear_ai_arms_race_wish = {
+	value = 0
+	if = {
+		limit = { nd_in_arms_race = yes }
+		var:nd_main_rival = { add = nd_shown_public_estimate }
+		multiply = nuclear_ai_race_lead
+		max = {
+			value = nd_taboo_ai_arsenal_factor
+			max = 1
+			multiply = nuclear_ai_race_max
+		}
+		if = {
+			limit = { nd_pu_bill_share > nuclear_ai_race_gdp_share }
+			max = nd_stockpile
+		}
+		ceiling = yes
+	}
+	min = 0
+}
+
+nuclear_ai_desired_stockpile = {
+	value = nuclear_ai_peacetime_stockpile
+	min = nuclear_ai_arms_race_wish
+}
+
+# The most an AI arsenal is built to: what it wants, so at most 25 outside an arms
+# race. Not a figure above it: warheads come by themselves while there is
+# plutonium, and nd_taboo_ai_review_arsenal takes apart what is well past the wish.
+# Its Works then only keep what it has (nuclear_program_ai_at_stockpile_cap). A
+# player has no cap. A start may set a lower one, 0 for no program at all
+# (companions/modern_start_2026). Country scope.
 nuclear_ai_stockpile_cap = {
 	value = nuclear_ai_desired_stockpile
-	multiply = 2
 }
 
 # The most funding steps an AI puts in before its first bomb (2026-12-31), by
 # how much it needs one: every step its innovation allows while nobody has the
 # bomb; one while a friend has it, or no one it has to fear; two with only an
 # unfriendly power armed, and three in a war or a crisis with one. A step is 1
-# progress a month of the 100. After the first bomb nuclear_ai_desired_stockpile
-# decides alone. Country scope; read by the two funding buttons.
+# month of the 85 its design takes. Country scope; read by nuclear_ai_funding_wanted.
 nuclear_ai_first_bomb_funding = {
 	value = 1000
 	if = {
@@ -652,6 +703,29 @@ nuclear_ai_first_bomb_funding = {
 				limit = { nuclear_program_faces_armed_enemy = yes }
 				value = 3
 			}
+		}
+	}
+}
+
+# The steps an AI wants now: the first bomb's, then for a project one while no
+# unfriendly power has the bomb and three once one does, and none without a
+# project. Nothing for a first bomb it may not build (a cap of 0). The two
+# funding buttons read it.
+nuclear_ai_funding_wanted = {
+	value = 0
+	if = {
+		limit = { var:nuclear_weapons_program_first_nuke_done = 0 }
+		if = {
+			limit = { nuclear_ai_stockpile_cap >= 1 }
+			value = nuclear_ai_first_bomb_funding
+		}
+	}
+	else_if = {
+		limit = { nd_focus_is_project = yes }
+		value = 1
+		if = {
+			limit = { nd_has_plausible_attacker = yes }
+			value = 3
 		}
 	}
 }
@@ -754,13 +828,18 @@ nuclear_program_display_funding = {
 }
 
 # Guarded twin of nuclear_weapons_program_current_cost: weekly innovation the
-# programme is spending right now.
+# programme is spending right now: nothing while there is nothing to spend it on
+# (nuclear_program_funding_idle). je_nuclear_program declares it as the cost.
 nuclear_program_display_weekly_cost = {
 	value = nuclear_program_display_funding
 	multiply = nuclear_weapon_program_funding_step
+	if = {
+		limit = { nuclear_program_funding_idle = yes }
+		value = 0
+	}
 }
 
-# Progress still to run before the next warhead, out of
+# Progress still to run on the bar, out of
 # nuclear_weapon_program_goal_value.
 nuclear_program_display_progress_remaining = {
 	value = nuclear_weapon_program_goal_value
@@ -772,8 +851,7 @@ nuclear_program_display_progress_remaining = {
 }
 
 # Monthly progress exactly as je_nuclear_program's on_weekly_pulse computes it
-# before dividing by four: the base rate (funding, times ten once the first
-# device is done) scaled by (1 + country_nuclear_program_progress_mult): +1
+# before dividing by four: the base rate (funding at the focus's rate) scaled by (1 + country_nuclear_program_progress_mult): +1
 # while the nuclear_program_aid treaty article applies, and negative while
 # covert_nuclear_sabotage runs against the country (covert slice 6).
 nuclear_program_display_monthly_progress = {
@@ -814,18 +892,35 @@ nuclear_program_display_weekly_progress_floor = {
 	min = 0.01
 }
 
-# Months until the next warhead at the current rate. Zero — which the panel
-# renders as a dash — whenever the programme is not gaining progress at all,
-# which is also the only case where the floor above would kick in.
+# Months until what the program works toward is done: a project in focus, or the
+# next warhead (nd_pu_months_to_next). The first bomb waits for the slower of its
+# two lines, the design and the plutonium. 0, which the panel says is not
+# progressing, when one of them stands still.
 nuclear_program_display_months_to_next = {
 	value = 0
 	if = {
-		limit = {
-			has_variable = nuclear_weapons_program_funding
-			var:nuclear_weapons_program_funding >= 1
-			NOT = { modifier:country_nuclear_program_pause_bool = yes }
-			NOT = { modifier:country_nuclear_disarmament_bool = yes }
+		limit = { NOT = { var:nuclear_weapons_program_first_nuke_done ?= 1 } }
+		if = {
+			limit = {
+				nd_pu_months_to_next > 0
+				OR = {
+					nd_display_proj_months_1 > 0
+					nuclear_program_display_progress_remaining <= 0
+				}
+			}
+			value = nd_display_proj_months_1
+			min = nd_pu_months_to_next
 		}
+	}
+	else_if = {
+		limit = { nd_focus_is_warheads = yes }
+		if = {
+			limit = { nd_pu_builds_warheads = yes }
+			value = nd_pu_months_to_next
+		}
+	}
+	else_if = {
+		limit = { nuclear_program_display_progressing = yes }
 		# Weeks to go, then calendar months (52 weeks to 12 months).
 		add = nuclear_program_display_progress_remaining
 		divide = nuclear_program_display_weekly_progress_floor
@@ -935,12 +1030,14 @@ nuclear_program_display_defense_rating = {
 # The programme's state as one code, for the overview's programme icon
 # (nuclear_overview_widget.gui). The same order as nuclear_program_status_line
 # (nuclear_program_custom_loc.txt), so the icon and the status line agree:
-#   0 unfunded   1 first device under development   2 series production
+#   0 unfunded   1 first device under development   2 first device built, no
+#   project chosen
 #   3 frozen by a pause treaty   4 held at the arsenal ceiling   5 dismantling
 #   6 no programme (no science, or not the standing)   7 renounced   8 disarmed
 #   9 building the ICBM force   10 building missile submarines (a project in
 #   focus, 2026-11-20 delivery spec §4.1; the developing icon)
-# 0-5, 9 and 10 are nuclear_program_last_status, whose only writer is
+#   11 building the hydrogen bomb
+# 0-5 and 9-11 are nuclear_program_last_status, whose only writer is
 # nuclear_program_refresh_state_effect; 1 stands in for a save or a first week
 # that has not written it yet (the status line's generic branch). Later `if`s
 # win, as the status line's earlier branches do.
@@ -968,14 +1065,15 @@ nuclear_program_display_state = {
 # The Focus rows (2026-11-20 delivery spec §5.4; phase 2 plan D11): each
 # focus's progress and its months to finish at current funding, whether or not
 # it is the focus in force, so a player can weigh one against another. Display
-# only, guarded like the values above. N = 1 Warheads (toward the next
-# warhead), 2 the ICBM project, 3 the missile submarine project. A focus not in
+# only, guarded like the values above. N = 1 the first bomb's design (nothing
+# after it), 2 the ICBM project, 3 the missile submarine project, 4 the hydrogen
+# bomb. A focus not in
 # force waits in its slot (nd_focus_set); the one in force reads the live
 # figure, plus its own slot in the week between an activation and the weekly
 # load-back, when the live figure is 0 (nd_focus_restore).
 # ----------------------------------------------------------------------------
 
-# The focus in force as a code, 1 for Warheads (nd_prog_focus unset): the row
+# The focus in force as a code, 1 for no project (nd_prog_focus unset): the row
 # it tints.
 nd_display_prog_focus = {
 	value = 1
@@ -1036,11 +1134,24 @@ nd_display_proj_progress_3 = {
 	max = nuclear_weapon_program_goal_value
 }
 
-# The same as a share of the goal, for the rows' percentages.
-nd_display_proj_share_1 = {
-	value = nd_display_proj_progress_1
-	divide = nuclear_weapon_program_goal_value
+nd_display_proj_progress_4 = {
+	value = 0
+	if = {
+		limit = {
+			nd_focus_is_hydrogen = yes
+			has_variable = nuclear_weapon_program_progress
+		}
+		add = var:nuclear_weapon_program_progress
+	}
+	if = {
+		limit = { has_variable = nd_proj_hydrogen_progress }
+		add = var:nd_proj_hydrogen_progress
+	}
+	min = 0
+	max = nuclear_weapon_program_goal_value
 }
+
+# The same as a share of the goal, for the rows' percentages.
 
 nd_display_proj_share_2 = {
 	value = nd_display_proj_progress_2
@@ -1052,34 +1163,15 @@ nd_display_proj_share_3 = {
 	divide = nuclear_weapon_program_goal_value
 }
 
-# Progress a calendar month at current funding on a Warheads focus: the weekly
-# step's rate (nuclear_weapon_program_monthly_progress and the pulse's
-# multiplier) over 52 ÷ 12 weeks (nuclear_program_pulse_month_factor),
-# whatever the focus in force.
-nd_display_proj_monthly_1 = {
-	value = 0
-	if = {
-		limit = {
-			has_variable = nuclear_weapons_program_funding
-			has_variable = nuclear_weapons_program_first_nuke_done
-		}
-		add = var:nuclear_weapons_program_funding
-		if = {
-			limit = { var:nuclear_weapons_program_first_nuke_done > 0 }
-			multiply = nuclear_weapon_program_additional_nuke_progress_multiplier
-		}
-		multiply = {
-			value = 1
-			add = modifier:country_nuclear_program_progress_mult
-		}
-		multiply = nuclear_program_goods_factor
-		multiply = nuclear_program_pulse_month_factor
-	}
-	min = 0
+nd_display_proj_share_4 = {
+	value = nd_display_proj_progress_4
+	divide = nuclear_weapon_program_goal_value
 }
 
-# The same on a project: the first device's rate, with no series multiplier.
-nd_display_proj_monthly_project = {
+# Progress a calendar month at current funding, before a focus's own rate
+# (nd_proj_rate_N): the weekly step's rate over 52 ÷ 12 weeks
+# (nuclear_program_pulse_month_factor).
+nd_display_proj_monthly = {
 	value = 0
 	if = {
 		limit = { has_variable = nuclear_weapons_program_funding }
@@ -1094,19 +1186,21 @@ nd_display_proj_monthly_project = {
 	min = 0
 }
 
-# Months to finish at current funding: to the next warhead (1) or to the leg
-# fielded (2, 3). 0, which the rows print as not progressing, whenever the
+# Months to finish at current funding: the design (1), the leg fielded (2, 3) or
+# the hydrogen bomb (4). 0, which the rows print as not progressing, whenever the
 # programme gains nothing at all (nuclear_program_display_progressing).
 nd_display_proj_months_1 = {
 	value = 0
 	if = {
 		limit = {
 			nuclear_program_display_progressing = yes
-			nd_display_proj_monthly_1 > 0
+			nd_display_proj_monthly > 0
+			nd_proj_rate_1 > 0
 		}
 		value = nuclear_weapon_program_goal_value
 		subtract = nd_display_proj_progress_1
-		divide = nd_display_proj_monthly_1
+		divide = nd_display_proj_monthly
+		divide = nd_proj_rate_1
 	}
 	min = 0
 }
@@ -1116,11 +1210,13 @@ nd_display_proj_months_2 = {
 	if = {
 		limit = {
 			nuclear_program_display_progressing = yes
-			nd_display_proj_monthly_project > 0
+			nd_display_proj_monthly > 0
+			nd_proj_rate_2 > 0
 		}
 		value = nuclear_weapon_program_goal_value
 		subtract = nd_display_proj_progress_2
-		divide = nd_display_proj_monthly_project
+		divide = nd_display_proj_monthly
+		divide = nd_proj_rate_2
 	}
 	min = 0
 }
@@ -1130,57 +1226,30 @@ nd_display_proj_months_3 = {
 	if = {
 		limit = {
 			nuclear_program_display_progressing = yes
-			nd_display_proj_monthly_project > 0
+			nd_display_proj_monthly > 0
+			nd_proj_rate_3 > 0
 		}
 		value = nuclear_weapon_program_goal_value
 		subtract = nd_display_proj_progress_3
-		divide = nd_display_proj_monthly_project
+		divide = nd_display_proj_monthly
+		divide = nd_proj_rate_3
 	}
 	min = 0
 }
 
-# Warheads a calendar month at current funding on a Warheads focus, at most the
-# weekly cap's (nuclear_weapon_program_max_per_week, 52 ÷ 12 weeks a month).
-nd_display_warheads_monthly_cap = {
-	value = nuclear_weapon_program_max_per_week
-	multiply = 52
-	divide = 12
-}
-
-nd_display_warheads_monthly = {
-	value = nd_display_proj_monthly_1
-	divide = nuclear_weapon_program_goal_value
-	max = nd_display_warheads_monthly_cap
-}
-
-# The room an arsenal ceiling leaves (nd_taboo_effective_ceiling_value less the
-# stockpile, at least 0); with no ceiling, more than any project's months
-# could build.
-nd_display_ceiling_room = {
-	value = 1000000
+nd_display_proj_months_4 = {
+	value = 0
 	if = {
-		limit = { nd_taboo_has_ceiling = yes }
-		value = nd_taboo_effective_ceiling_value
-		subtract = nd_stockpile
-		min = 0
+		limit = {
+			nuclear_program_display_progressing = yes
+			nd_display_proj_monthly > 0
+			nd_proj_rate_4 > 0
+		}
+		value = nuclear_weapon_program_goal_value
+		subtract = nd_display_proj_progress_4
+		divide = nd_display_proj_monthly
+		divide = nd_proj_rate_4
 	}
-}
-
-# The warheads a project's months to finish won't build (phase 2 plan D16):
-# those months at the Warheads focus's rate, and no more than a ceiling would
-# let us build anyway, since it holds warheads only. N = 2 ICBMs, 3 missile
-# submarines; 0 while the project isn't progressing.
-nd_proj_forgone_warheads_2 = {
-	value = nd_display_proj_months_2
-	multiply = nd_display_warheads_monthly
-	max = nd_display_ceiling_room
-	min = 0
-}
-
-nd_proj_forgone_warheads_3 = {
-	value = nd_display_proj_months_3
-	multiply = nd_display_warheads_monthly
-	max = nd_display_ceiling_room
 	min = 0
 }
 
@@ -1443,7 +1512,7 @@ temperature_anomaly_display = {
 # The same, without the floor: what Climate Dislocation reads
 # (climate_dislocation_values.txt). Injection alone never masks more than the
 # warming there is, so the two differ only once a nuclear war's dust pushes the
-# mask past it (gw_reflector_max): the world is then colder than 1836, which no
+# mask past it (gw_nuclear_dust_max): the world is then colder than 1836, which no
 # harm of warming should read as warming, but farms built for a warmer world do.
 gw_felt_temperature_signed = {
 	value = gw_unmasked_temperature
