@@ -15,6 +15,10 @@
 # still rearming don't buy yet. state_te_aw_aircraft_add shows the bonus, and the
 # wings get it from te_aw_rearm: test_air_war.py holds the two together.
 #
+# Each crew's building_job_attractiveness_mult keeps the base staffed, as at the Grid
+# Transfer Station: pops take these jobs over others and stay in them. Without it
+# China's bases fell from half staffed to a quarter in a game of the 2026 start.
+#
 # NOT A CHOICE (owner, 2026-12-29): each crew is unlocked by itself alone, so the
 # panel offers the one in place and nobody can go back to a cheaper one. Script
 # alone moves the bases, up or down (te_aw_set_crews), which works on a locked
@@ -34,6 +38,9 @@ pm_air_base = {
 			goods_input_aeroplanes_add = 10
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 2
+		}
+		unscaled = {
+			building_job_attractiveness_mult = 5
 		}
 		level_scaled = {
 			building_employment_soldiers_add = 200
@@ -64,6 +71,9 @@ pm_air_base_jets = { # REVIEWED 2026-12-30 (good_unlock_order): script sets this
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 20
 			goods_input_electronic_components_add = 12
+		}
+		unscaled = {
+			building_job_attractiveness_mult = 5
 		}
 		level_scaled = {
 			building_employment_soldiers_add = 200
@@ -98,6 +108,9 @@ pm_air_base_supersonic = { # REVIEWED 2026-12-30 (good_unlock_order): script set
 			goods_input_radios_add = 44
 			goods_input_electronic_components_add = 30
 		}
+		unscaled = {
+			building_job_attractiveness_mult = 5
+		}
 		level_scaled = {
 			building_employment_soldiers_add = 200
 			building_employment_officers_add = 100
@@ -130,6 +143,9 @@ pm_air_base_stealth = { # REVIEWED 2026-12-30 (good_unlock_order): script sets t
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 84
 			goods_input_electronic_components_add = 60
+		}
+		unscaled = {
+			building_job_attractiveness_mult = 5
 		}
 		level_scaled = {
 			building_employment_soldiers_add = 200
@@ -164,6 +180,9 @@ pm_air_base_aerospace = { # REVIEWED 2026-12-30 (good_unlock_order): script sets
 			goods_input_radios_add = 222
 			goods_input_electronic_components_add = 180
 		}
+		unscaled = {
+			building_job_attractiveness_mult = 5
+		}
 		level_scaled = {
 			building_employment_soldiers_add = 200
 			building_employment_officers_add = 100
@@ -196,6 +215,9 @@ pm_air_base_orbital = { # REVIEWED 2026-12-30 (good_unlock_order): script sets t
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 400
 			goods_input_electronic_components_add = 346
+		}
+		unscaled = {
+			building_job_attractiveness_mult = 5
 		}
 		level_scaled = {
 			building_employment_soldiers_add = 200

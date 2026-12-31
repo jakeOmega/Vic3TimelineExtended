@@ -46,6 +46,11 @@ modifier for the country's mix of wings (`te_aw_bill_*`).
 A level employs 1,000: the 300 who fly (200 soldiers, 100 officers) and 700 ground crew, 600 machinists and 100
 engineers, then 400 and 300 from jets and 200 and 500 from stealth aircraft.
 
+A base hires a tenth of its jobs a week, so a new one is about 35% staffed after a month, 70% after two and full after three.
+**The jobs are very attractive** (`building_job_attractiveness_mult = 5` on every crew, 2026-12-31): in an AI game of the 2026
+start the American bases filled at that pace, but China's went from 50% on March 1 to 27% on May 1 and France's from 50% to
+20%, with throughput at 100%, so no good was short: they lost their staff. Not yet seen in game.
+
 **Crews** are one method for each step of `te_aw_tech_target`, listing the step's bonus (`state_te_aw_aircraft_add`, for show)
 and its goods (§ What a Wing Costs). They are no choice (owner, 2026-12-29: a cheaper crew could be picked again
 each month). Each is unlocked by itself alone, so the panel offers only the one in place, and `te_aw_set_crews` moves the
