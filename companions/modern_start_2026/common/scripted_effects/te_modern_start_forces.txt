@@ -131,12 +131,75 @@ te_modern_start_forces_opening = {
 	else = {
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_arsenals (a country does not have the warheads te_modern_start_forces_setup gave it)"
 	}
+	te_modern_start_supply_ships = yes
 	# The armies at war stand at the front from the day before (common/history/military_deployments). Two later tries, in case the
 	# fronts were not there yet, and a check
 	c:RUS ?= {
 		trigger_event = { id = te_modern_start_forces.1 days = 1 }
 		trigger_event = { id = te_modern_start_forces.1 days = 3 }
 		trigger_event = { id = te_modern_start_forces.2 days = 5 }
+	}
+}
+
+# Supply ships in the country's pool, for its fleets at sea and its armies overseas. The game opens every country with none. How many each
+# gets is in te_modern_start_supply_ships_table.txt, written by tools/build_supply_ships.py. The variable is for the check
+te_modern_start_supply = {
+	c:$TAG$ ?= {
+		add_supply_ships = $SHIPS$
+		set_variable = { name = te_modern_start_supply_ships value = $SHIPS$ }
+	}
+}
+
+# A shipyard for a navy that has none. A pool costs ship construction every week, and a country that makes none loses its ships
+te_modern_start_navy_yard = {
+	s:STATE_$STATE$.region_state:$TAG$ ?= {
+		create_building = {
+			building = building_shipyard
+			add_ownership = { country = { country = c:$TAG$ levels = 1 } }
+			reserves = 1
+			activate_production_methods = { "$PM$" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+		}
+	}
+}
+
+# No scope. In February and in September 2026: do the shipyards keep up the supply ships? No trigger reads how many a country has, so the
+# line gives the numbers of four
+te_modern_start_supply_ships_check = {
+	if = {
+		limit = {
+			any_country = {
+				count >= 40
+				has_variable = te_modern_start_supply_ships
+			}
+			NOT = {
+				any_country = {
+					has_variable = te_modern_start_supply_ships
+					supply_ship_maintenance_fulfillment < 0.95
+				}
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_supply_ships date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_supply_ships (a country the start gave supply ships makes too little ship construction to keep them, and loses them week by week: the lines after this name each)"
+		every_country = {
+			limit = {
+				has_variable = te_modern_start_supply_ships
+				supply_ship_maintenance_fulfillment < 0.95
+			}
+			debug_log = "TE_MODERN_START supply ships not kept up [THIS.GetCountry.GetTagName] has=[THIS.GetCountry.GetNumSupplyShips]"
+		}
+	}
+	every_country = {
+		limit = {
+			OR = {
+				this = c:USA
+				this = c:CHI
+				this = c:GBR
+				this = c:AST
+			}
+		}
+		debug_log = "TE_MODERN_START supply ships [THIS.GetCountry.GetTagName] idle=[THIS.GetCountry.GetNumSupplyShips]"
 	}
 }
 

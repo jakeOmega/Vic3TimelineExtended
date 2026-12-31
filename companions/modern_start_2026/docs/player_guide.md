@@ -58,6 +58,9 @@ Their armies start at the front. For the first two years both sides hold their g
 lose heart, so neither war should be over in months. In every war of this start, battles kill far fewer people than in 1836, and a war goal takes
 about two years of holding the land to be enforced instead of 20 weeks.
 
+Every navy opens with enough supply ships for its fleets to put to sea at once, the United States with 4,100. An army overseas needs far
+more than a fleet, so build some before you send a large one.
+
 With the main mod's Strategic Air War on, 44 countries open with Air Bases and wings, the United States, China and Russia with the
 most. Ukraine has 30 levels of Military Bases with missile batteries, its air defense. While Russia fights Ukraine its wings also
 count for less, in any other war too (Contested Skies).
