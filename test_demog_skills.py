@@ -265,7 +265,7 @@ class TestNames(unittest.TestCase):
         types = set(json.loads((VANILLA / "modifier_types.json").read_text(encoding="utf-8")))
         named = set(re.findall(r"modifier:(\w+)", VALUES.read_text(encoding="utf-8-sig")))
         self.assertGreater(len(named), 30)
-        types |= _mod_names("modifier_type_definitions", r"^(country_(?:(?:em|m)igrant_skill|refugee_intake)_mult) = \{")
+        types |= _mod_names("modifier_type_definitions", r"^(country_(?:(?:em|m)igrant_skill|refugee_intake)_mult|state_people_taught_add) = \{")
         self.assertEqual(sorted(named - types), [])
 
     def test_no_calendar(self):
@@ -573,7 +573,7 @@ class TestModifierTypes(unittest.TestCase):
         read = {f"state_skill_{a}_training_mult" for a in SKILLS} | {f"state_skill_need_{p}_add" for p in PROFESSIONS} \
             | {f"state_skill_level_{p}_mult" for p in PROFESSIONS} \
             | {"country_migrant_skill_mult", "country_emigrant_skill_mult", "country_immigrant_family_add",
-               "country_refugee_intake_mult", "state_adult_training_add"}
+               "country_refugee_intake_mult", "state_adult_training_add", "state_people_taught_add"}
         self.assertEqual(named, read)
         text = EFFECTS.read_text(encoding="utf-8-sig")
         self.assertIn("modifier:state_skill_$A$_training_mult", text)
@@ -585,6 +585,29 @@ class TestModifierTypes(unittest.TestCase):
         self.assertIn("modifier:country_emigrant_skill_mult", _body(values, "te_demog_sk_leaver_extra"))
         demog = (ROOT / "common" / "script_values" / "te_demog_values.txt").read_text(encoding="utf-8-sig")
         self.assertIn("owner.modifier:country_immigrant_family_add", _body(demog, "te_demog_family_law"))
+
+    def test_a_building_that_trains_by_the_level_says_how_many_it_teaches(self):
+        """state_people_taught_add stands beside every per-level state_pop_qualifications_mult, at te_demog_k_sk_taught a
+        whole point: without it a large state's levels would count whole. A wonder is one building and keeps its percentage."""
+        unit = _constants()["te_demog_k_sk_taught"]
+        vanilla = json.loads((ROOT / "vanilla_parsed" / "common" / "pms.json").read_text(encoding="utf-8"))
+        trains, taught = {}, {}
+        for name, (_, body) in vanilla.items():
+            for scale in body.get("state_modifiers", [0, {}])[1].values():
+                if "state_pop_qualifications_mult" in scale[1]:
+                    trains[name] = float(scale[1]["state_pop_qualifications_mult"][1])
+        for path in sorted((ROOT / "common" / "production_methods").glob("*.txt")):
+            name = None
+            for line in path.read_text(encoding="utf-8-sig").splitlines():
+                top = re.match(r"(?:\w+:)?(\w+) = \{", line)
+                name = top.group(1) if top else name
+                for key, found in (("state_pop_qualifications_mult", trains), ("state_people_taught_add", taught)):
+                    m = re.match(rf"\s+{key} = ([\d.]+)", line)
+                    if m:
+                        found[name] = float(m.group(1))
+        self.assertIn("pm_scholastic_education", trains)
+        trains.pop("pm_wonder_international_space_station")
+        self.assertEqual(taught, {name: q * unit for name, q in trains.items()})
 
     def test_the_tooltips_give_the_rise_as_a_percentage(self):
         """A method's figure counts jobs; its tooltip says what it comes to, as a share of the 1836 level."""
@@ -652,6 +675,13 @@ def targets(pops, q=0.0, mu=None, k=None):
             / k[f"te_demog_k_sk_u_{a}"] for a, c in _coefficients(k).items()}
 
 
+def training(q, taught=0.0, people=1.0, k=None):
+    """te_demog_sk_training: the qualifications modifiers' sum, its per-level part counted over the state's people."""
+    k = k or _constants()
+    per_head = taught / people
+    return q - taught / k["te_demog_k_sk_taught"] + per_head / (1 + per_head / k["te_demog_k_sk_taught_max"])
+
+
 def foreign_share(nets):
     """The share of its states' migration that crossed a country's border, signed (te_demog_sk_foreign_share)."""
     came, left = sum(n for n in nets if n > 0), -sum(n for n in nets if n < 0)
@@ -705,6 +735,26 @@ class TestModel(unittest.TestCase):
         while s > 0.5:
             s, years = step(s, 0.0, 0.025), years + 1
         self.assertIn(years, range(26, 30))
+
+    def test_a_university_counts_over_the_states_people(self):
+        """The same levels a head give the same training, whatever the state's size, and never more than the top."""
+        def level(n, people, q=0.3, other=0.0):
+            return training(other + n * q, n * q * 1.5e6, people)
+        self.assertAlmostEqual(level(1, 0.65e6), level(60, 39e6))          # Vermont and California, 2026
+        self.assertLess(level(60, 39e6), 0.6)                              # it was +1,800%
+        self.assertAlmostEqual(level(0, 5e6, other=0.25), 0.25)            # laws keep their plain percentage
+        self.assertAlmostEqual(level(2, 10e6, other=-0.2) - level(2, 10e6), -0.2)
+        self.assertLess(level(50, 1e5), 3)
+        self.assertGreater(level(3, 2e6), level(2, 2e6))
+        self.assertAlmostEqual(level(1, 1.5e6, q=0.1), 0.1, delta=0.005)   # the average 1836 University's state
+
+    def test_the_script_takes_it_so(self):
+        values, effects = VALUES.read_text(encoding="utf-8-sig"), EFFECTS.read_text(encoding="utf-8-sig")
+        body = re.sub(r"\s+", " ", _body(values, "te_demog_sk_training"))
+        self.assertIn("subtract = { value = modifier:state_people_taught_add divide = { value = te_demog_k_sk_taught min = 1 } }", body)
+        self.assertIn("add = te_demog_sk_taught", body)
+        self.assertLess(effects.index("name = te_sk_training value = te_demog_sk_training"), effects.index("te_demog_sk_store_area = { A = letters }"))
+        self.assertNotIn("modifier:state_pop_qualifications_mult", _body(effects, "te_demog_sk_store_area"))
 
     def test_serfs_learn_next_to_nothing(self):
         free, serf = targets([(1.0, 1.0, features(0.5, 8))]), targets([(1.0, 1.0, features(0.5, 8, serf=True))])
