@@ -1,0 +1,28 @@
+﻿# Parties and their positions (te_party_views_effects.txt). Design: docs/systems/mod_systems/party_views.md.
+
+on_game_started_after_lobby = {
+	on_actions = {
+		te_party_views_on_game_started_after_lobby
+	}
+}
+
+# Root = Country.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_party_views_country_pulse
+	}
+}
+
+te_party_views_on_game_started_after_lobby = {
+	effect = {
+		every_country = {
+			te_party_views_refresh = yes
+		}
+	}
+}
+
+te_party_views_country_pulse = {
+	effect = {
+		te_party_views_refresh = yes
+	}
+}

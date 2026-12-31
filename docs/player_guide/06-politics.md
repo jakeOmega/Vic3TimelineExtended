@@ -1060,6 +1060,25 @@ old parties trade names at the first election from 1932 on with the Trade
 Unions on the liberal side, or from 1964 in any case. A name changes nothing
 else about the party.
 
+### What draws a group to a party
+
+Every party has positions on some of fifteen issues, such as the franchise, church
+and state, workers' rights, immigration and the environment. A group is drawn to
+the parties that agree with it, by up to 15 affiliation either way. Its leader's
+views count three times as much as the group's own, so a new leader can take the
+group to another party: the Petite Bourgeoisie is Conservative by habit, but goes
+Liberal under a Liberal leader and Socialist under a State Socialist. A Moderate has
+no views, and leaves it to the group's.
+
+The issue of the day is the one your political movements care about most. For a
+year it counts extra, so a strong movement can turn a group near the line, the way
+an environmental movement brings an Environmentalist's Petite Bourgeoisie to the
+Greens. The party affiliation tooltip shows both lines and names the issue.
+
+The more people vote, the more this matters: not at all under Landed Voting, a
+quarter under Wealth Voting, half under Census Voting, and in full under wider
+suffrage.
+
 ### Two-party politics
 
 The First Past the Post amendment gives each seat to whoever tops the poll, so a
