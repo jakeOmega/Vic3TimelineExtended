@@ -176,8 +176,8 @@
   "ko": "공동 육아"
  },
  "law_communal_child_rearing_desc": {
-  "en": "The family is a relic of bourgeois individualism. To ensure absolute equality of opportunity and loyalty to the state above all, children will be raised collectively by the state in public crèches and dormitories. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
-  "ko": "가족은 부르주아 개인주의의 유물입니다. 절대적인 기회의 평등과 무엇보다 국가에 대한 충성을 보장하기 위해, 아이들은 공립 탁아소와 기숙사에서 국가가 공동으로 양육합니다. 아이를 공동으로 키우는 $building_state_youth_centers$ 없이는 일하는 부모가 아이를 덜 낳습니다."
+  "en": "Children are raised in common, in public crèches and dormitories, instead of by their parents. All are housed, fed and taught alike, whatever their parents earn, and mothers are free to work. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
+  "ko": "아이들은 부모가 아니라 공립 탁아소와 기숙사에서 공동으로 양육됩니다. 부모의 소득과 관계없이 모든 아이가 똑같은 숙식과 교육을 받으며, 어머니는 일하러 나갈 수 있습니다. 아이를 공동으로 키우는 $building_state_youth_centers$ 없이는 일하는 부모가 아이를 덜 낳습니다."
  },
  "law_comprehensive_rights": {
   "en": "Anti-Discrimination Laws",

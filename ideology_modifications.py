@@ -2006,12 +2006,14 @@ modifications = {
             ("law_open_source_genetics", "approve"),
             ("law_state_eugenics_program", "approve"),
         ],
+        # Communal Child-Rearing belongs to those who would do without the family or the state: utopians, anarchists,
+        # feminists and the communist movement. Ruling communists kept the family and paid for births (owner, 2026-12-31).
         "lawgroup_family_reproductive_policy": [
             ("law_traditional_family_structure", "strongly_disapprove"),
-            ("law_pro_natalist_subsidies", "neutral"),
+            ("law_pro_natalist_subsidies", "approve"),
             ("law_state_sponsored_family_planning", "approve"),
             ("law_population_control_measures", "approve"),
-            ("law_communal_child_rearing", "strongly_approve"),
+            ("law_communal_child_rearing", "neutral"),
         ],
         "lawgroup_language_policy": language_reformist,
         "lawgroup_antitrust": antitrust_command_coop,
@@ -2183,6 +2185,13 @@ modifications = {
             ("law_hereditary_bureaucrats", "strongly_disapprove"),
         ],
         "lawgroup_policing": private_policing_strongly_disapprove,
+        "lawgroup_family_reproductive_policy": [
+            ("law_traditional_family_structure", "disapprove"),
+            ("law_pro_natalist_subsidies", "strongly_disapprove"),
+            ("law_state_sponsored_family_planning", "approve"),
+            ("law_population_control_measures", "strongly_disapprove"),
+            ("law_communal_child_rearing", "approve"),
+        ],
     },
     "ideology_laissez_faire": {
         "lawgroup_army_model": pmc_strongly_approve + [
@@ -2545,7 +2554,7 @@ modifications = {
             ("law_pro_natalist_subsidies", "neutral"),
             ("law_state_sponsored_family_planning", "neutral"),
             ("law_population_control_measures", "disapprove"),
-            ("law_communal_child_rearing", "strongly_approve"),
+            ("law_communal_child_rearing", "neutral"),
         ],
         "lawgroup_financial_regulation": finreg_communist,
         "lawgroup_language_policy": language_reformist,
@@ -3608,7 +3617,7 @@ modifications = {
             ("law_pro_natalist_subsidies", "neutral"),
             ("law_state_sponsored_family_planning", "neutral"),
             ("law_population_control_measures", "disapprove"),
-            ("law_communal_child_rearing", "strongly_approve"),
+            ("law_communal_child_rearing", "approve"),
         ],
         "lawgroup_language_policy": language_reformist,
         "lawgroup_antitrust": antitrust_command_coop,
@@ -3649,7 +3658,7 @@ modifications = {
             ("law_pro_natalist_subsidies", "strongly_disapprove"),
             ("law_state_sponsored_family_planning", "approve"),
             ("law_population_control_measures", "strongly_disapprove"),
-            ("law_communal_child_rearing", "neutral"),
+            ("law_communal_child_rearing", "approve"),
         ],
         "lawgroup_language_policy": language_technologist,
         "lawgroup_antitrust": antitrust_command_coop,
@@ -3684,7 +3693,7 @@ modifications = {
             ("law_pro_natalist_subsidies", "neutral"),
             ("law_state_sponsored_family_planning", "approve"),
             ("law_population_control_measures", "approve"),
-            ("law_communal_child_rearing", "strongly_approve"),
+            ("law_communal_child_rearing", "approve"),
         ],
         "lawgroup_policing": private_policing_disapprove + [
             ("law_no_police", "strongly_disapprove"),
@@ -4503,6 +4512,13 @@ modifications = {
         "lawgroup_distribution_of_power": [
             ("law_algorithmic_governance", "disapprove"),
             ("law_liquid_democracy", "strongly_approve"),
+        ],
+        "lawgroup_family_reproductive_policy": [
+            ("law_traditional_family_structure", "disapprove"),
+            ("law_pro_natalist_subsidies", "neutral"),
+            ("law_state_sponsored_family_planning", "approve"),
+            ("law_population_control_measures", "strongly_disapprove"),
+            ("law_communal_child_rearing", "strongly_approve"),
         ],
     },
     "ideology_military_absolutist": {
