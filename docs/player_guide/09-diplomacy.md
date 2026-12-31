@@ -299,10 +299,21 @@ country gives cause when it:
 
 - holds land it took by war from a recognized country that still claims it, or
   took such a country whole in the last ten years;
+- opened a war of aggression against a recognized country, until two years after
+  that war ends;
 - ran a nuclear weapons program in the last year, unless a freeze or a
-  disarmament has ended it;
+  disarmament has ended it, or holds a bomb in breach of the Non-Proliferation
+  Treaty;
 - owes you for property it seized;
 - reached Pariah by its infamy and hasn't fallen below Infamous since.
+
+Only the country that opened the diplomatic play counts as the aggressor. Nobody
+who defends themselves or joins either side does. It is no aggression to unify a
+region, fight for independence, liberate a country, contain a threat, carry out
+a UN mandate, take back land the enemy took from you by war, or go to war on a
+country that is waging a war of aggression itself. A claim alone doesn't excuse
+a war, though AI countries sanction a war for claimed land only a third as
+often, unless they were the one attacked.
 
 Sanctions cost a quarter of an embargo's influence. You can lay them without
 bad relations or diplomatic relevance, and they stay while the cause does,
@@ -313,13 +324,17 @@ capacity and pays 20% more interest. A rival acting alone does little, so bring
 your organization (see [Acting against or embargoing a
 country](#acting-against-or-embargoing-a-country)).
 
+While either country sanctions the other, they can't sign trade privileges or
+investment rights with each other. If you already have such a treaty with a
+country, end it before you lay sanctions.
+
 When the cause is gone, AI countries lift theirs, and you are asked. Once you
 have kept sanctions for five years, a petition may offer the Sanctions Act, an
 amendment to your trade law. Under it they cost no influence and outlast their
 cause, but you can't lift them without repealing it.
 
-To be rid of sanctions, remove the cause: give the land back, agree to a freeze,
-settle the claim or let your infamy fall.
+To be rid of sanctions, remove the cause: end the war and wait two years, give
+the land back, agree to a freeze, settle the claim or let your infamy fall.
 
 ## Seizing a strait
 

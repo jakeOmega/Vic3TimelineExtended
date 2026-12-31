@@ -4,8 +4,12 @@
 te_sx_bomb_days = 365
 # How long a country taken whole, whose claims are gone with it, stays a cause.
 te_sx_gone_days = 3650
+# How long a war of aggression stays a cause once it is over.
+te_sx_war_days = 730
 # The AI's yearly chance of laying the sanctions it wants.
 te_sx_ai_yearly = 30
+# Out of 100, how often it follows through where all it has against the country is a war on a friend for claimed land.
+te_sx_ai_claim_share = 33
 
 # The influence given back to a country for its sanctions. An embargo costs twice te_io_joint_cover, and sanctions a
 # quarter of that, or nothing under the Act. A joint embargo's seat already gives half back (te_io_price_due).

@@ -873,7 +873,11 @@ banking_mon_union_leave = {
 	# it would print as raw script (button_reason_audit).
 	is_valid = { hidden_trigger = { te_mon_is_union_member = yes } }
 	effect = {
-		custom_tooltip = te_mon_union_leave_effect_tt
+		if = {
+			limit = { te_mon_has_valid_peg_article = yes }
+			custom_tooltip = te_mon_union_leave_pegged_effect_tt
+		}
+		else = { custom_tooltip = te_mon_union_leave_effect_tt }
 		hidden_effect = { te_mon_effect_union_exit = yes }
 	}
 }

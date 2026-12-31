@@ -83,6 +83,10 @@ REPLACE:trade_privilege = {
 	}
 
 	can_ratify = {
+		custom_tooltip = {
+			text = te_sx_no_deal_tt
+			te_sx_may_deal = yes
+		}
 		scope:source_country = { is_junior_in_customs_union = no }
 		scope:target_country = { is_junior_in_customs_union = no }
 
@@ -588,6 +592,10 @@ REPLACE:foreign_investment_rights = {
 	}
 
 	can_ratify = {
+		custom_tooltip = {
+			text = te_sx_no_deal_tt
+			te_sx_may_deal = yes
+		}
 		scope:target_country = {
 			has_strategic_region_interest_tier = {
 				strategic_region = scope:source_country.capital.region

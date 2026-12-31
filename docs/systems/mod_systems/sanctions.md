@@ -13,19 +13,23 @@ An embargo in the base game is a mood. The AI ends it once relations aren't host
 | Variable | Cause | Stands until |
 |---|---|---|
 | `te_sx_c1` | It took land by war from a recognized country (`te_sx_from`): a war goal enforced in a play about conquest, annexation, a treaty port or a strait | It holds no state that country claims, or that country is gone. One taken whole counts for ten years (`te_sx_gone`) |
-| `te_sx_c2` | Its nuclear program runs (`nuclear_program_is_proliferating`) | A freeze or a disarmament, at once, or a year without funding |
+| `te_sx_c2` | Its nuclear program runs (`nuclear_program_is_proliferating`), or it holds a bomb in breach of the Non-Proliferation Treaty (`te_sx_bomb_breach`) | A freeze or a disarmament, at once, or a year without funding. A breach: a year after it gives the bomb up or, if it built it outside, joins |
 | `te_sx_c3` | It owes a claimant for property it seized ([Nationalization](nationalization.md)). For the claimant alone | The claim is settled or lapses |
 | `te_sx_c4` | Its infamy reached Pariah | Infamy falls below Infamous |
+| `te_sx_c5` | It opened a war of aggression (`te_sx_play_aggression`) on `te_sx_av` | Two years after the war with that country ends (`te_sx_war_days`) |
 
 - **Land goes by claims.** Conquering an incorporated state gives its old owner a claim, so nothing is written on states, which vanish when they merge. Taking back one's own (`return_state`) is no cause. Script can't read which goal was enforced, only what the play was about, so a humiliation in a conqueror's war counts where the loser also claims something the winner holds.
 - **Only recognized countries' land counts**, as with the dues of the organizations: a colonial war in 1850 brought nobody sanctions.
+- **Aggression is opening a play that becomes a war on a recognized country** (`te_sx_war_opened`), whatever is taken. Only the play's initiator counts: never who is attacked, nor who joins either side, since script can't tell an ally's promise from greed. Not aggression: a civil war or a subject's war on its overlord; what the organizations don't count as an attack (`te_io_play_no_attack`: unification, a UN mandate, a nationalization's decree); liberation, independence, more autonomy, leaving a bloc, containing a threat; a war on a country that is waging one itself (`te_sx_aw`); and taking one's land back from who took it by war (`te_sx_from`). A claim alone excuses nothing. One victim is kept, the last.
+- **A breach** is a first bomb built while the treaty stood, either outside it (`un_npt_built_outside`, the UN's own mark) by a country still outside, or as a party to it (`te_sx_npt_broken`). A freeze doesn't end it. Who was armed before the treaty is in no breach.
 - **A new cause** is one more variable in `te_sx_causes`, `te_sx_any_cause`, `te_sx_cause_for`, `te_sx_ai_cares` and `te_sx_cause_t`, with its text.
 
 ## What Makes an Embargo Sanctions
 
 Any embargo does, however it was laid: the diplomatic action, an organization's vote, the UN, an event. `te_sx_accept` records it at once and `te_sx_maker_month` finds the rest within a month, also one whose target gives cause later. On record (`te_sx_on` on the one side, `te_sx_by` on the other):
 
-- **It stands** (`te_sx_stands`, in the replaced action): neither diplomatic relevance nor poor relations are needed, to lay it or to keep it, and the AI's `will_break` is off. The other rules still end it: a trade privilege, investment rights, a treaty port, a customs union, war.
+- **It stands** (`te_sx_stands`, in the replaced action): neither diplomatic relevance nor poor relations are needed, to lay it or to keep it, and the AI's `will_break` is off. The other rules still end it: a treaty port, a customs union, war.
+- **No deal beside it.** While either of two countries sanctions the other, neither trade privileges nor investment rights can be signed or renewed between them, nor the members' versions (`te_sx_may_deal` in the articles' `can_ratify`). A treaty of the two that already stands no longer ends sanctions on record, but does keep a government from laying new ones; a start's `te_sx_lay` isn't stopped by it.
 - **It costs a quarter** of an embargo's influence. The pact's own price can't depend on a cause, so `te_sx_upkeep` gives the rest back, by rank (`te_sx_back_one`, from `te_io_joint_cover`). In a joint embargo the seat already gives half back.
 - **It bites by degree**: `te_sx_bite` on the target, times the share of the world's economy, its own left out, that keeps the sanctions (`te_sx_share`; a customs union's leader counts for its juniors, who can lay none). At 50%: -30% trade advantage, -15% trade capacity, +20% interest. This is beside what the engine's embargo does.
 - **When the cause is gone** (`te_sx_end`) the AI lifts it, unless relations are hostile, and a player is asked (`te_sx_events.2`). Nothing ends within two months of being recorded (`te_sx_fresh`).
@@ -34,14 +38,14 @@ Any embargo does, however it was laid: the diplomatic action, an organization's 
 
 ## The AI
 
-Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with. Never on a friend, and only with half an embargo's influence to spare. An AI deep in influence deficit still drops pacts by a rule script can't reach; the log says so (`TE_SANCTIONS lost`), and it may lay them again a year later.
+Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with; a war of aggression on itself, an ally or a friend. A war on an ally or a friend opened to take land the attacker claims (a return play, `te_sx_ac`) moves it a third as often (`te_sx_ai_claim_share`), unless something else does too (`te_sx_ai_cares_fully`; the owner, 2026-12-31: a cause still, but with a lower chance). Never on a friend, and only with half an embargo's influence to spare. An AI deep in influence deficit still drops pacts by a rule script can't reach; the log says so (`TE_SANCTIONS lost`), and it may lay them again a year later.
 
 ## Organizations
 
 The joint embargo ([organizations](organizations.md), motion 7) takes a cause where there is one:
 
 - a member's embargo stands whatever its relations with the target (`te_io_joint_stands`);
-- the vote weighs the cause at +10 instead of the usual wariness of -20, and lifting it at -40 while it stands (`te_io_op_base`), where weariness grows otherwise;
+- the vote weighs the cause at +10 instead of the usual wariness of -20, or at -5 where it is only a war for claimed land, and lifting it at -40 while it stands (`te_io_op_base`), where weariness grows otherwise;
 - an AI member moves one on a country it cares about sanctioning, a rival or not (`te_io_ai_move`);
 - one laid for a cause ends with it (`te_io_jc`, `te_io_joint_month`), with no vote.
 
@@ -55,6 +59,7 @@ Who sanctions whom on day one is a starting fact. In a start's history, after it
 
 ```
 c:AAA = { te_sx_took_from = { WHOM = c:BBB } }		# AAA holds land it took from BBB, which claims it
+c:FFF = { te_sx_attacked = { WHOM = c:GGG } }		# FFF opened the war on GGG; after the war is made
 c:CCC = { te_sx_lay = { ON = c:AAA } }			# CCC sanctions AAA: makes the embargo if there is none
 c:DDD = {						# DDD's sanctions stand in law, cause or no cause
 	te_sx_lay = { ON = c:EEE }
@@ -64,7 +69,9 @@ c:DDD = {						# DDD's sanctions stand in law, cause or no cause
 }
 ```
 
-- **Land** needs the call above and the claim. The others are read from the game itself: a nuclear program needs its funding (`nuclear_weapons_program_funding` 1 or more and a progress variable), seized property its claim (`te_nz_claimant`), a pariah its infamy.
+- **Land** needs the call above and the claim.
+- **A war of aggression** needs its call where the war is under way on day one, after the war is made: the cause then lasts as long as the war and two years. For a war already over it lasts two years from the start. Where it was opened for land the attacker claims, add `set_variable = { name = te_sx_ac value = 1 }`. A play that becomes a war later is read by itself.
+- **The others** are read from the game itself: a nuclear program needs its funding (`nuclear_weapons_program_funding` 1 or more and a progress variable), a bomb in breach the treaty in force (`un_agency_iaea`), the `nuclear_power` modifier and `set_variable = un_npt_built_outside` (never joined) or `te_sx_npt_broken` (joined, then built), seized property its claim (`te_nz_claimant`), a pariah its infamy.
 - **`te_sx_lay` doesn't ask for a cause**, so a missing one shows two months on, when the AI lifts it: `TE_SANCTIONS cause_gone` in debug.log names the pair.
 - **Every sanction needs a cause of the table, or the Act.** An old quarrel with none (Cuba's) is what the Act is for.
 - **The event** to a target comes in the first days for a player. To leave it out, set `te_sx_told` on the target with `days = 365` first.
@@ -72,8 +79,8 @@ c:DDD = {						# DDD's sanctions stand in law, cause or no cause
 
 ## Civil Wars
 
-A revolution's winner inherits no lists, so `te_sx_repair_after_civil_war` writes the land the nation took, and the land taken from it, on the winner. Its embargoes are found again by the monthly pass. The Act goes with the trade law if the winner's lacks it.
+A revolution's winner inherits no lists, so `te_sx_repair_after_civil_war` writes the land the nation took, and the land taken from it, on the winner, and makes the winner whom the nation's attacker attacked. The nation's own attack is in variables, which are inherited. Its embargoes are found again by the monthly pass. The Act goes with the trade law if the winner's lacks it.
 
 ## Reading the Log
 
-`TE_SANCTIONS laid | cause_gone | lost | land_taken` with the countries and the date. Play-test: `docs/testing/organizations-playtest.md`, items 60 to 63.
+`TE_SANCTIONS laid | cause_gone | lost | land_taken | attacked` with the countries and the date. Play-test: `docs/testing/organizations-playtest.md`, items 60 to 63 and 66.

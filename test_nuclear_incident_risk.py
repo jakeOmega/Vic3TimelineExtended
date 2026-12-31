@@ -453,6 +453,52 @@ class TestLaunchUnderAttack(unittest.TestCase):
             self.assertIn(needle, chance)
 
 
+class TestBomberAge(unittest.TestCase):
+    """Owner, 2026-12-31: against an attacker with only bombers an AI never
+    delegates, and orders a launch on a warning a fifth as often."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.model = RiskModel()
+        cls.effects = strip_comments(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"))
+
+    def test_either_missile_leg_ends_it(self):
+        trigger = self.model.triggers["nd_has_only_bombers"]
+        for icbms, submarines in ((False, False), (True, False), (False, True)):
+            self.assertEqual(self.model.condition(trigger, Posture(icbms=icbms, missile_submarines=submarines)),
+                             not (icbms or submarines))
+
+    def test_the_order_weighs_a_fifth(self):
+        order = self.model.warning_options["nuclear_incident.1.c"]
+        for p in (Posture(war=True), Posture(readiness=3, stage=3, danger=80, survivors=2)):
+            self.assertAlmostEqual(self.model.option_weight(order, replace(p, suspect_only_bombers=True)),
+                                   self.model.option_weight(order, p) / 5)
+
+    def test_the_risk_is_small_but_real(self):
+        side = self.model.bomber_age(Posture(readiness=3))
+        crisis = replace(side, stage=3, danger=80)
+        for risk, low, high in ((self.model.war_year(side, side, 2), 0.04, 0.09),
+                                (self.model.war_year(side, side, 3), 0.08, 0.15),
+                                (self.model.acute_crisis(crisis, crisis), 0.01, 0.03)):
+            self.assertTrue(low < risk < high, risk)
+
+    def test_the_ai_never_delegates_against_bombers(self):
+        review = block(self.effects, "nd_ai_review_posture")
+        limits = re.findall(r"limit = \{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\s*(?:random = \{\s*chance = \d+\s*)?"
+                            r"nd_set_authority = \{ A = (\d)", review)
+        for authority in "23":
+            chosen = [limit for limit, a in limits if a == authority]
+            self.assertEqual(len(chosen), 1)
+            self.assertIn("nd_ai_main_rival_only_bombers = no", chosen[0])
+        self.assertTrue(any("nd_ai_main_rival_only_bombers = yes" in limit and "nd_authority_delegated_or_warning = yes" in limit
+                            for limit, a in limits if a == "1"))
+
+    def test_an_ai_government_decides_on_a_warning_of_bombers(self):
+        warning = " ".join(block(self.effects, "nd_start_unconfirmed_warning").split())
+        self.assertIn("NOT = { AND = { is_ai = yes scope:nd_warning_suspect = { nd_has_only_bombers = yes } } } "
+                      "OR = { nd_authority_launch_on_warning = yes", warning)
+
+
 class TestSpecBands(unittest.TestCase):
     """The rework spec's calibration targets (§2.1, §2.3): no posture is safe,
     and recklessness is not free."""

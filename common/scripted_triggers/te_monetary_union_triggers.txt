@@ -133,12 +133,24 @@ te_mon_union_regime_fits = {
 	te_mon_is_command = no
 	NOT = { te_mon_is_dollarised = yes }
 	NOT = { te_mon_is_on_currency_board = yes }
-	# Nor a treaty pegger. Kind 2 would simply outrank its kind 1 — and then a
-	# bloc that lost tier 2 would drop it back to the PEG rather than to nothing,
-	# which the discovery's exit test (kind_new = 0) would never see: a member
-	# flag left set for ever, and an exit nobody paid for. One arrangement at a
-	# time; leave the treaty first.
-	NOT = { te_mon_has_anchor_peg = yes }
+	# Nor pegged by treaty to a third country's money. A peg to the leader's own
+	# is a step towards this currency and does not stand in its way (2026-12-31).
+	# Kind 2 outranks the treaty's kind 1 while the member is in. When it leaves,
+	# or the currency ends, the discovery charges the exit BEFORE it looks for a
+	# peg, and the country goes back to the peg if the treaty still stands.
+	NOT = { te_mon_is_pegged_outside_bloc = yes }
+}
+
+# A treaty pegger whose anchor is not its bloc's leader.
+te_mon_is_pegged_outside_bloc = {
+	te_mon_has_anchor_peg = yes
+	NOT = { te_mon_is_pegged_to_leader = yes }
+}
+te_mon_is_pegged_to_leader = {
+	te_mon_has_anchor_peg = yes
+	is_in_power_bloc = yes
+	exists = var:te_mon_anchor
+	var:te_mon_anchor = power_bloc.power_bloc_leader
 }
 
 # Headline inflation within 3pp of the leader's. Both guarded: either side may
@@ -168,8 +180,10 @@ te_mon_union_has_opt_out = {
 	has_variable = te_mon_union_opt_out
 }
 
-# Is there still a common currency an opt-out could be from?
+# Is there still a common currency an opt-out could be from, and has the
+# country kept out of it? Adopting ends the promise.
 te_mon_union_opt_out_stands = {
+	te_mon_is_union_member = no
 	te_mon_bloc_union_tier_2_plus = yes
 	is_power_bloc_leader = no
 }

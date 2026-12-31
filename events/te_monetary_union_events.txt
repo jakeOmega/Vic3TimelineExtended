@@ -118,6 +118,11 @@ te_union.2 = {
 	title = te_union.2.t
 	desc = {
 		first_valid = {
+			# Still pegged by treaty: the rate goes on following the anchor's.
+			triggered_desc = {
+				trigger = { te_mon_has_valid_peg_article = yes }
+				desc = te_union.2.d_pegged
+			}
 			triggered_desc = {
 				trigger = {
 					has_variable = te_union_exit_from
@@ -155,7 +160,13 @@ te_union.2 = {
 		name = te_union.2.a
 		default_option = yes
 		ai_chance = { base = 1 }
-		custom_tooltip = { text = te_union.2.a.tt }
+		if = {
+			limit = { te_mon_has_valid_peg_article = yes }
+			custom_tooltip = { text = te_union.2.a.tt_pegged }
+		}
+		else = {
+			custom_tooltip = { text = te_union.2.a.tt }
+		}
 		# The lines te_mon_effect_union_exit_costs ran, shown and not run
 		# again. The pool hit and the radicals are in the tooltip above: shown
 		# as effects they would be worked out afresh on a pool already cut.

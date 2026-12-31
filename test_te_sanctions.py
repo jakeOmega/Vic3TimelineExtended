@@ -61,9 +61,19 @@ class EmbargoTest(unittest.TestCase):
         need, need_vanilla = pact.pop("requirement_to_maintain"), theirs["requirement_to_maintain"]
         self.assertEqual(len(need), len(need_vanilla))
         changed = [json.dumps(b) for a, b in zip(need, need_vanilla) if a != b]
-        self.assertEqual(len(changed), 2)
+        self.assertEqual(len(changed), 3)
         self.assertIn("has_diplomatic_relevance", changed[0])
         self.assertIn("relations_threshold:poor", changed[1])
+        self.assertIn("has_treaty_foreign_investment_rights_with", changed[2])
+        for a, b in zip(need, need_vanilla):
+            self.assertEqual("te_sx_stands" in json.dumps(a), a != b)
+        # On record they outlive the two treaties that rule an embargo out.
+        possible, theirs_possible = ours.pop("possible")[1], vanilla.pop("possible")[1]
+        waived = [one[1] for one in possible["OR"]]
+        for one in waived:
+            self.assertIn("te_sx_sanctions", one)
+        nots = [one["NOT"] for one in waived] + [possible["NOT"]]
+        self.assertEqual(nots, theirs_possible["NOT"])
         theirs = {k: v for k, v in theirs.items() if k != "requirement_to_maintain"}
         self.assertEqual(pact, theirs)
         for key in vanilla:
@@ -74,8 +84,17 @@ class EmbargoTest(unittest.TestCase):
         self.assertLess("te_embargo.txt", "te_modern_start_embargo.txt")
 
 
+class TreatiesTest(unittest.TestCase):
+    def test_no_deal_that_rules_an_embargo_out_is_signed_under_sanctions(self):
+        text = code("common/treaty_articles/133_members_deals.txt") + code("common/treaty_articles/134_ordinary_deals.txt")
+        for name in ("te_favored_nation", "te_freedom_of_establishment", "REPLACE:trade_privilege", "REPLACE:foreign_investment_rights"):
+            body = re.search(rf"^{name} = \{{(.*?)^\}}", text, re.M | re.S).group(1)
+            self.assertEqual(body.count("te_sx_may_deal = yes"), 1, name)
+            self.assertIn("te_sx_may_deal", re.search(r"^\tcan_ratify = \{(.*?)^\t\}", body, re.M | re.S).group(1), name)
+
+
 class CausesTest(unittest.TestCase):
-    CAUSES = {"te_sx_c1", "te_sx_c2", "te_sx_c3", "te_sx_c4"}
+    CAUSES = {"te_sx_c1", "te_sx_c2", "te_sx_c3", "te_sx_c4", "te_sx_c5"}
 
     def test_every_cause_is_read_everywhere(self):
         for text, name in ((TRIGGERS, "te_sx_any_cause"), (TRIGGERS, "te_sx_cause_for"), (CUSTOM, "te_sx_cause_t"),
@@ -85,6 +104,25 @@ class CausesTest(unittest.TestCase):
     def test_seized_property_is_the_claimants(self):
         self.assertRegex(block(TRIGGERS, "te_sx_cause_for"),
                          r"AND = \{\s*has_variable = te_sx_c3\s*var:te_nz_claimant \?= \$S\$")
+
+    def test_only_who_opened_the_war_is_the_aggressor(self):
+        body = block(EFFECTS, "te_sx_war_opened")
+        self.assertEqual(re.findall(r"(\S+) = \{\s*trigger_event", body), ["scope:initiator"])
+        self.assertNotIn("_ally", body)
+        excused = block(TRIGGERS, "te_sx_play_aggression").split("NOR = {")[1]
+        for name in ("te_io_play_no_attack", "dp_contain_threat", "dp_independence", "te_sx_aw", "te_sx_from"):
+            self.assertIn(name, excused)
+
+    def test_a_war_for_claimed_land_is_a_cause_the_ai_heeds_less(self):
+        """The owner, 2026-12-31. Both roads, its own sanctions and an organization's, ask the same."""
+        self.assertNotIn("te_sx_ac", block(TRIGGERS, "te_sx_any_cause") + block(TRIGGERS, "te_sx_cause_for"))
+        for body in (block(EFFECTS, "te_sx_ai_year"), block(IO_EFFECTS, "te_io_ai_move")):
+            self.assertRegex(body, r"te_sx_ai_cares_fully = yes[^¤]*chance = te_sx_ai_claim_share")
+
+    def test_a_war_of_aggression_outlasts_the_war_by_a_set_time(self):
+        """te_sx_c5 is only ever set for a time, and set anew only while the war is on."""
+        for name in ("te_sx_attacked", "te_sx_causes"):
+            self.assertEqual(re.findall(r"name = te_sx_c5 (\S+ = \S+)", block(EFFECTS, name)), ["days = te_sx_war_days"])
 
     def test_nothing_names_a_country(self):
         for path in FILES:

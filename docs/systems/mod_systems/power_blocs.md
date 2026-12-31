@@ -85,6 +85,7 @@ identity in `extra_power_bloc_identities.txt`.
 | Base | 15 |
 | Years together | 0.5 for each year of the members' average, to 30 years (15) |
 | Common currency | 10 times the share of members that use the bloc's currency |
+| Monetary Union | takes back what the principle pays for each member besides the leader (1 from tier II, 2 at tier V), so the currency counts once |
 | Legitimacy | 0.25 times the average of every member's government |
 | Shared threat | up to 20 |
 | Size | −0.5 a member |
@@ -112,6 +113,12 @@ relations with all the members, a neighbor among them, the shared threat, and fo
 bloc's invitation to a member loses 20 plus its years. An AI
 leader expels by one threshold for every bloc, which low cohesion alone reached (5 a point under 40), so
 `POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD` is 250 in every game now, as both later starts already had it.
+
+**Members don't plot against one another.** The AI picks whom it would conquer or dominate by strategy and culture, whatever the
+bloc, and the plan makes it hostile, which takes 1,000 off its wish to stay. In the 2026 test games Austria left the EU over designs on
+Germany. Each month the leader's pulse turns such a plan of an AI member into friendship (`te_df_drop_schemes`), and a hostile
+attitude to the leader costs a member's wish to stay no more than 50. Both ask that nothing real stands between the two
+(`te_df_on_fair_terms`: no war, no rivalry, relations better than poor), so true enemies still part. The log prints `plan dropped`.
 
 **Running saves.** The engine keeps the years in a bloc, so a standing Framework has them at once. Its cohesion moves to the new target
 by at most a point a week. No migration is needed.

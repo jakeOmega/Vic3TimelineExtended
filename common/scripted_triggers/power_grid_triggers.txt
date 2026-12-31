@@ -21,7 +21,7 @@ te_grid_state_has_station = {
 # balancing's loops over has_building). A Power Grid Disruption
 # (state_power_grid_disrupted_bool) cuts the connection while it lasts: a
 # boolean only takes yes, so an outage can't take the connection away and
-# grants its own line instead. Nothing grants it yet. The once-a-game
+# grants its own line instead (te_grid_cut_lines_effect). The once-a-game
 # self-checks grid_connection and grid_connection_unstaffed read whether the
 # method's line reaches this read (te_grid_connection_selfcheck_effect).
 te_grid_state_connected = {
@@ -64,9 +64,10 @@ te_grid_station_staffed = {
 # grids looks for. It moves nothing this month (Idle, or an order under a unit
 # a week, which the tab's Flow reads as 0), or it isn't fully staffed (under
 # 99.5%, where the table's Staff turns red; the station is ordered to move more
-# to make up the gap, down to a fifth staffed).
+# to make up the gap, down to a fifth staffed), or bombs have hit its lines.
 te_grid_station_wants_a_look = {
 	OR = {
+		te_grid_lines_value < 0.98
 		NOT = { te_grid_electricity_moved_disp > 0 }
 		te_grid_station_staffing_disp < 0.995
 	}
