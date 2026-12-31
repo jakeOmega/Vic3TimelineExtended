@@ -1,0 +1,16 @@
+﻿# The Seat of Government (te_seat_of_government_effects.txt): what it buys.
+# Scope: country.
+
+# Fine art, in units a week. A system that wants its cost paid in art adds its
+# own line here.
+te_seat_art_units = {
+	value = ch_programs_art_units
+	min = 0
+}
+
+# The multiplier on te_seat_art_purchase. The method's own line is 1 unit, so -1
+# is no purchase at all.
+te_seat_art_mult = {
+	value = te_seat_art_units
+	subtract = 1
+}

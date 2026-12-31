@@ -944,3 +944,114 @@ te_meaf46_seven_years_over = {
 	country_military_goods_cost_mult = -0.05
 	country_influence_mult = 0.05
 }
+
+# Suez
+te_meaf46_canal_tolls = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+	country_legitimacy_base_add = 5
+	state_tax_collection_mult = 0.02
+}
+
+te_meaf46_half_the_tolls = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_tax_collection_mult = 0.02
+	country_legitimacy_base_add = -3
+}
+
+te_meaf46_canal_under_a_board = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.1
+	country_legitimacy_base_add = -5
+}
+
+te_meaf46_french_planes = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_defense_mult = 0.05
+}
+
+te_meaf46_users_association = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.1
+}
+
+te_meaf46_across_sinai = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.1
+	building_group_bg_manufacturing_throughput_add = -0.03
+}
+
+te_meaf46_kept_the_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = -0.05
+}
+
+te_meaf46_run_on_sterling = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_trade_capacity_mult = -0.05
+	country_influence_mult = -0.1
+}
+
+te_meaf46_looked_away = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.1
+}
+
+te_meaf46_rocket_letters = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = 0.05
+}
+
+te_meaf46_wheat_for_egypt = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_meaf46_prime_minister_gone = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -10
+}
+
+te_meaf46_holds_the_canal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.1
+	country_influence_mult = -0.2
+	country_prestige_mult = 0.05
+}
+
+te_meaf46_port_said_fights = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 5
+}
+
+te_meaf46_army_saved = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_defense_mult = 0.05
+	country_legitimacy_base_add = -5
+}
+
+te_meaf46_canal_closed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_trade_capacity_mult = -0.05
+}
+
+te_meaf46_victory_at_suez = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.1
+	country_influence_mult = 0.1
+}
+
+te_meaf46_road_to_eilat = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_trade_capacity_mult = 0.05
+	country_prestige_mult = 0.05
+}
+
+te_meaf46_canal_taken_back = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -10
+	country_prestige_mult = -0.05
+}

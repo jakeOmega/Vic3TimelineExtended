@@ -8,7 +8,7 @@
 
 | Self-check | When it logs | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
-| `reb_civil_war_handover` | a movement with a rebellion starts its civil war | the start's hook matched the movement and gave the uprising its fighters | the war began and the seat still held its record: the hook read the movement before the engine linked it to the war | call `te_reb_on_uprising` a day later, from a hidden event |
+| `reb_civil_war_handover` | a movement with a rebellion starts its civil war | the start's hook matched the movement and gave the uprising its fighters | the war began and the seat still held its record: the hook read the movement before the engine linked it to the war. Before 2026-12-31 it also logged for a revolution at full progress with no uprising (Moluccas, false) | call `te_reb_on_uprising` a day later, from a hidden event |
 | `gar_order_builds` | the month after the order first added soldiers | the garrison has the levels asked for | it has none, or another number | `create_building` with `level =` on a state with none, and one level a month |
 | `gar_order_cuts` | the month after the order's first cut | the garrison has the levels asked for | it kept its levels or is gone | never cut; leave spare levels to the player |
 | `gar_arms_hold` | the month after the first garrison took up new weapons | it still runs the method script gave it | the engine moved it back | leave the methods ungated by themselves (drop `unlocking_production_methods`) and let the month set them again |

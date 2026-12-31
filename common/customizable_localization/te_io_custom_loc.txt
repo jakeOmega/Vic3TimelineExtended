@@ -463,6 +463,62 @@ te_io_name = {
 		localization_key = te_io_nm_710
 	}
 	text = {
+		trigger = { var:te_io_nm = 801 }
+		localization_key = te_io_nm_801
+	}
+	text = {
+		trigger = { var:te_io_nm = 802 }
+		localization_key = te_io_nm_802
+	}
+	text = {
+		trigger = { var:te_io_nm = 803 }
+		localization_key = te_io_nm_803
+	}
+	text = {
+		trigger = { var:te_io_nm = 804 }
+		localization_key = te_io_nm_804
+	}
+	text = {
+		trigger = { var:te_io_nm = 805 }
+		localization_key = te_io_nm_805
+	}
+	text = {
+		trigger = { var:te_io_nm = 806 }
+		localization_key = te_io_nm_806
+	}
+	text = {
+		trigger = { var:te_io_nm = 810 }
+		localization_key = te_io_nm_810
+	}
+	text = {
+		trigger = { var:te_io_nm = 1101 }
+		localization_key = te_io_nm_1101
+	}
+	text = {
+		trigger = { var:te_io_nm = 1102 }
+		localization_key = te_io_nm_1102
+	}
+	text = {
+		trigger = { var:te_io_nm = 1103 }
+		localization_key = te_io_nm_1103
+	}
+	text = {
+		trigger = { var:te_io_nm = 1104 }
+		localization_key = te_io_nm_1104
+	}
+	text = {
+		trigger = { var:te_io_nm = 1105 }
+		localization_key = te_io_nm_1105
+	}
+	text = {
+		trigger = { var:te_io_nm = 1109 }
+		localization_key = te_io_nm_1109
+	}
+	text = {
+		trigger = { var:te_io_nm = 1110 }
+		localization_key = te_io_nm_1110
+	}
+	text = {
 		trigger = { var:te_io_nm = 901 }
 		localization_key = te_io_nm_901
 	}
@@ -964,6 +1020,62 @@ te_io_ev_name = {
 		localization_key = te_io_ev_nm_710
 	}
 	text = {
+		trigger = { var:te_io_ev_nm ?= 801 }
+		localization_key = te_io_nm_801
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 802 }
+		localization_key = te_io_nm_802
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 803 }
+		localization_key = te_io_nm_803
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 804 }
+		localization_key = te_io_nm_804
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 805 }
+		localization_key = te_io_nm_805
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 806 }
+		localization_key = te_io_nm_806
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 810 }
+		localization_key = te_io_ev_nm_810
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 1101 }
+		localization_key = te_io_nm_1101
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 1102 }
+		localization_key = te_io_nm_1102
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 1103 }
+		localization_key = te_io_nm_1103
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 1104 }
+		localization_key = te_io_nm_1104
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 1105 }
+		localization_key = te_io_nm_1105
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 1109 }
+		localization_key = te_io_nm_1109
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 1110 }
+		localization_key = te_io_ev_nm_1110
+	}
+	text = {
 		trigger = { var:te_io_ev_nm ?= 901 }
 		localization_key = te_io_nm_901
 	}
@@ -1098,6 +1210,14 @@ te_io_word_t = {
 	text = {
 		trigger = { var:te_io_k ?= 7 }
 		localization_key = te_io_word_7
+	}
+	text = {
+		trigger = { var:te_io_k ?= 8 }
+		localization_key = te_io_word_8
+	}
+	text = {
+		trigger = { var:te_io_k ?= 9 }
+		localization_key = te_io_word_9
 	}
 }
 te_io_adj_t = {
@@ -1535,6 +1655,14 @@ te_io_ev_word_t = {
 		trigger = { var:te_io_ev_k ?= 7 }
 		localization_key = te_io_word_7
 	}
+	text = {
+		trigger = { var:te_io_ev_k ?= 8 }
+		localization_key = te_io_word_8
+	}
+	text = {
+		trigger = { var:te_io_ev_k ?= 9 }
+		localization_key = te_io_word_9
+	}
 }
 te_io_ev_adj_t = {
 	type = country
@@ -1914,6 +2042,14 @@ te_io_kind_t = {
 	text = {
 		trigger = { te_io_is_relief = yes }
 		localization_key = te_io_kind_7
+	}
+	text = {
+		trigger = { te_io_is_joint = yes }
+		localization_key = te_io_kind_8
+	}
+	text = {
+		trigger = { te_io_is_intel = yes }
+		localization_key = te_io_kind_9
 	}
 	text = {
 		trigger = { always = yes }
@@ -2624,6 +2760,14 @@ te_io_seat_t = {
 		localization_key = te_io_seat_7
 	}
 	text = {
+		trigger = { te_io_is_joint = yes }
+		localization_key = te_io_seat_8
+	}
+	text = {
+		trigger = { te_io_is_intel = yes }
+		localization_key = te_io_seat_9
+	}
+	text = {
 		trigger = { has_variable = te_io_sp }
 		localization_key = te_io_seat_fixed
 	}
@@ -2927,6 +3071,30 @@ te_io_why_fit_t = {
 	text = {
 		trigger = { has_variable = te_io_why_fit }
 		localization_key = te_io_why_fit_not
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_years_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_years }
+		localization_key = te_io_why_years
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_danger_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_danger has_variable = te_io_fw_danger }
+		localization_key = te_io_why_danger
 	}
 	text = {
 		trigger = { always = yes }
@@ -3377,6 +3545,10 @@ te_io_lean_2_t = {
 		localization_key = te_io_lean_need_rule
 	}
 	text = {
+		trigger = { var:te_io_lm = 4 }
+		localization_key = te_io_lean_need_years
+	}
+	text = {
 		trigger = { var:te_io_lm = 10 }
 		localization_key = te_io_lean_need_convention
 	}
@@ -3467,6 +3639,16 @@ te_io_lean_5_t = {
 	text = {
 		trigger = { var:te_io_lm = 1 }
 		localization_key = te_io_lean_base_admit
+	}
+	# What te_io_op_base gives a cause: -40 against lifting it, 10 for laying it.
+	text = {
+		trigger = {
+			OR = {
+				AND = { var:te_io_lm = 8 var:te_io_l5 <= -40 }
+				AND = { var:te_io_lm = 7 var:te_io_l5 > 0 }
+			}
+		}
+		localization_key = te_io_lean_base_cause
 	}
 	text = {
 		trigger = { var:te_io_lm = 8 }
@@ -6736,6 +6918,240 @@ te_io_ev_rc_kind_t = {
 		localization_key = te_io_rc_kind_5
 	}
 }
+
+# ---- joint projects (joint_projects.md) ----
+te_io_why_joint_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_joint }
+		localization_key = te_io_why_joint
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_gives_8_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_is_joint = yes }
+		localization_key = te_io_gives_8_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_offers_8_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_is_joint = yes }
+		localization_key = te_io_offers_8_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+# What the work gives a member that paid its part, and which work it is. Scope: organization.
+te_io_jp_gift_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_jp ?= 1 }
+		localization_key = te_io_jp_gift_1
+	}
+	text = {
+		trigger = { var:te_io_jp ?= 2 }
+		localization_key = te_io_jp_gift_2
+	}
+	text = {
+		trigger = { var:te_io_jp ?= 3 }
+		localization_key = te_io_jp_gift_3
+	}
+	text = {
+		trigger = { var:te_io_jp ?= 4 }
+		localization_key = te_io_jp_gift_4
+	}
+	text = {
+		trigger = { var:te_io_jp ?= 5 }
+		localization_key = te_io_jp_gift_5
+	}
+	text = {
+		trigger = { var:te_io_jp ?= 6 }
+		localization_key = te_io_jp_gift_6
+	}
+}
+te_io_jp_work_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_jp ?= 1 }
+		localization_key = te_io_jp_c_1
+	}
+	text = {
+		trigger = { var:te_io_jp ?= 2 }
+		localization_key = te_io_jp_c_2
+	}
+	text = {
+		trigger = { var:te_io_jp ?= 3 }
+		localization_key = te_io_jp_c_3
+	}
+	text = {
+		trigger = { var:te_io_jp ?= 4 }
+		localization_key = te_io_jp_c_4
+	}
+	text = {
+		trigger = { var:te_io_jp ?= 5 }
+		localization_key = te_io_jp_c_5
+	}
+	text = {
+		trigger = { var:te_io_jp ?= 6 }
+		localization_key = te_io_jp_c_6
+	}
+}
+# Its page: how far the work is. Scope: organization.
+te_io_jp_line_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_jp_runs = yes }
+		localization_key = te_io_jp_line_runs
+	}
+	text = {
+		trigger = { te_io_jp_done = yes }
+		localization_key = te_io_jp_line_lost
+	}
+	text = {
+		trigger = { NOT = { has_variable = te_io_jps } }
+		localization_key = te_io_jp_line_no_site
+	}
+	text = {
+		trigger = { te_io_jp_hosted = no }
+		localization_key = te_io_jp_line_no_host
+	}
+	text = {
+		trigger = { NOT = { has_variable = te_io_jpb } }
+		localization_key = te_io_jp_line_new
+	}
+	text = {
+		trigger = { has_variable = te_io_jpr var:te_io_jpr > 0 }
+		localization_key = te_io_jp_line_pace
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_jp_line_still
+	}
+}
+# What we pay and have paid. Scope: country, with te_io_vo the page's organization.
+te_io_jp_ours_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_jp_seated = no }
+		localization_key = te_io_jp_ours_out
+	}
+	text = {
+		trigger = { has_variable = te_io_vo var:te_io_vo = { te_io_jp_done = yes } }
+		localization_key = te_io_jp_ours_done
+	}
+	text = {
+		trigger = { te_io_jp_level_now <= 0 }
+		localization_key = te_io_jp_ours_none
+	}
+	text = {
+		trigger = { te_io_jp_level_now = 1 }
+		localization_key = te_io_jp_ours_share
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_jp_ours_double
+	}
+}
+
+# ---- shared intelligence (shared_intelligence.md) ----
+te_io_why_intel_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_intel }
+		localization_key = te_io_why_intel
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_gives_9_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_is_intel = yes }
+		localization_key = te_io_gives_9_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_offers_9_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_is_intel = yes }
+		localization_key = te_io_offers_9_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_acts_9_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_is_intel = yes }
+		localization_key = te_io_acts_9_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+# Its page: whether one of them lets others read it. Scope: organization.
+te_io_si_leak_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_si_lk ?= { is_country_alive = yes } }
+		localization_key = te_io_si_leak
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_si_leak_none
+	}
+}
+# What we share and have. Scope: country, with te_io_vo the page's organization.
+te_io_si_ours_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_io_si_seated = no }
+		localization_key = te_io_si_ours_out
+	}
+	text = {
+		trigger = { has_variable = te_io_si_guard }
+		localization_key = te_io_si_ours_half
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_si_ours_all
+	}
+}
+
 # The regions where an attack on home soil counts, one line each (te_io_u_4_3_here_tt).
 te_io_soil_1_t = {
 	type = container

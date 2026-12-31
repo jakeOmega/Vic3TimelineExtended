@@ -1,0 +1,346 @@
+﻿# ============================================================================
+# DIPLOMATIC FRAMEWORK (identity_diplomatic): figures
+# docs/systems/mod_systems/power_blocs.md § "Diplomatic Framework". The identity is in
+# common/power_bloc_identities/extra_power_bloc_identities.txt.
+# ============================================================================
+
+# ---- Cohesion. SCOPE: the leader ----
+te_df_coh_base = 15
+te_df_years_full = 30				# years together that count
+te_df_coh_per_year = 0.5
+te_df_coh_currency_full = 10		# with every member on one currency
+te_df_coh_per_legitimacy = 0.25
+te_df_coh_threat_full = 20			# fear alone holds nobody together
+te_df_coh_per_member = -0.5
+
+# SCOPE: country, a member. One line each, because a bare read inside a bloc's loop gives nothing.
+te_df_member_years = {
+	value = tenure_in_current_power_bloc_years
+	min = 0
+	max = te_df_years_full
+}
+te_df_member_legitimacy = {
+	value = legitimacy
+}
+te_df_members = {
+	value = 1
+	if = {
+		limit = { is_in_power_bloc = yes }
+		value = power_bloc.num_power_bloc_members
+	}
+	min = 1
+}
+te_df_avg_years = {
+	value = 0
+	power_bloc ?= {
+		every_power_bloc_member = { add = te_df_member_years }
+	}
+	divide = te_df_members
+}
+te_df_avg_legitimacy = {
+	value = 0
+	power_bloc ?= {
+		every_power_bloc_member = { add = te_df_member_legitimacy }
+	}
+	divide = te_df_members
+}
+te_df_currency_share = {
+	value = 0
+	power_bloc ?= {
+		every_power_bloc_member = {
+			limit = { te_df_uses_common_currency = yes }
+			add = 1
+		}
+	}
+	divide = te_df_members
+}
+te_df_coh_years = {
+	value = te_df_avg_years
+	multiply = te_df_coh_per_year
+}
+te_df_coh_currency = {
+	value = te_df_currency_share
+	multiply = te_df_coh_currency_full
+}
+# Monetary Union from tier II pays cohesion for each member besides the leader (power_bloc_cohesion_per_member_add,
+# 1, and 2 at tier V), for the same currency that te_df_coh_currency counts by its users. A principle's block takes no
+# condition, so the union takes that back and the currency counts once. Keep the two figures as the principles have them.
+te_df_mon_per_member = 1
+te_df_mon_per_member_5 = 2
+te_df_coh_principle = {
+	value = 0
+	if = {
+		limit = { te_mon_bloc_union_tier_5 = yes }
+		value = te_df_mon_per_member_5
+	}
+	else_if = {
+		limit = { te_mon_bloc_union_tier_2_plus = yes }
+		value = te_df_mon_per_member
+	}
+	multiply = {
+		value = te_df_members
+		subtract = 1
+	}
+	multiply = -1
+}
+te_df_coh_legitimacy = {
+	value = te_df_avg_legitimacy
+	multiply = te_df_coh_per_legitimacy
+}
+te_df_threat_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_df_threat }
+		value = var:te_df_threat
+	}
+}
+te_df_coh_threat = {
+	value = te_df_threat_now
+	divide = 100
+	multiply = te_df_coh_threat_full
+}
+te_df_coh_size = {
+	value = te_df_members
+	multiply = te_df_coh_per_member
+}
+
+# ---- The shared threat (te_shared_threat_effects.txt) ----
+te_df_threat_fade = -1.67			# a month: five years from 100 to 0
+te_df_threat_alarm = 50				# at this the members, and the outsider, are told
+te_df_threat_calm = 25				# below this they can be told again
+te_df_threat_faded = {
+	value = te_df_threat_now
+	add = te_df_threat_fade
+	min = 0
+}
+
+# ---- Standing ----
+te_df_combined_prestige = {
+	value = 0
+	power_bloc ?= {
+		every_power_bloc_member = { add = te_thr_own_prestige }
+	}
+}
+
+# ---- Consent. SCOPE: a member; scope:te_df_cand, the candidate ----
+te_df_consent_share = 0.666			# two thirds of the members
+te_df_opinion_base = 10
+te_df_opinion_rivalry = -50
+te_df_opinion_menace = -100
+te_df_opinion_same_fear = 20
+te_df_opinion_per_entry = -10		# for each country let in lately
+te_df_opinion_entries_max = -60
+te_df_entry_fade = -0.0278			# a month: each entry weighs on the members for three years
+te_df_opinion_infamy_from = 25
+te_df_pace_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_df_pace }
+		value = var:te_df_pace
+	}
+}
+te_df_pace_after_entry = {
+	value = te_df_pace_now
+	add = 1
+}
+te_df_pace_faded = {
+	value = te_df_pace_now
+	multiply = {
+		value = 1
+		add = te_df_entry_fade
+	}
+}
+te_df_regard = {
+	value = "relations(scope:te_df_cand)"
+}
+te_df_opinion = {
+	value = te_df_opinion_base
+	add = te_df_regard
+	if = {
+		limit = { has_diplomatic_pact = { who = scope:te_df_cand type = rivalry } }
+		add = te_df_opinion_rivalry
+	}
+	if = {
+		limit = { scope:te_df_cand.infamy > te_df_opinion_infamy_from }
+		subtract = {
+			value = scope:te_df_cand.infamy
+			subtract = te_df_opinion_infamy_from
+		}
+	}
+	if = {
+		limit = { has_variable = te_df_menace }
+		if = {
+			limit = { var:te_df_menace ?= scope:te_df_cand }
+			add = te_df_opinion_menace
+		}
+		else_if = {
+			limit = {
+				te_df_threat_now >= te_df_threat_calm
+				te_df_fears_the_same = { C = scope:te_df_cand }
+			}
+			add = te_df_opinion_same_fear
+		}
+	}
+	add = {
+		value = te_df_pace_now
+		multiply = te_df_opinion_per_entry
+		min = te_df_opinion_entries_max
+	}
+}
+
+# SCOPE: the bloc; scope:te_df_cand, the candidate. A subject follows its overlord and has no vote.
+te_df_votes = {
+	value = 0
+	every_power_bloc_member = {
+		limit = { te_df_has_vote = yes }
+		add = 1
+	}
+}
+te_df_votes_for = {
+	value = 0
+	every_power_bloc_member = {
+		limit = {
+			te_df_has_vote = yes
+			te_df_would_admit = yes
+		}
+		add = 1
+	}
+}
+te_df_votes_share = {
+	value = te_df_votes_for
+	divide = {
+		value = te_df_votes
+		min = 1
+	}
+}
+
+# For the two actions' tooltips. ROOT is the country acting: the leader that invites, or the country that asks.
+te_df_invite_votes = {
+	value = 0
+	power_bloc ?= { add = te_df_votes }
+}
+te_df_invite_votes_for = {
+	value = 0
+	scope:target_country = { save_temporary_scope_as = te_df_cand }
+	power_bloc ?= { add = te_df_votes_for }
+}
+te_df_join_votes = {
+	value = 0
+	scope:target_country.power_bloc ?= { add = te_df_votes }
+}
+te_df_join_votes_for = {
+	value = 0
+	root = { save_temporary_scope_as = te_df_cand }
+	scope:target_country.power_bloc ?= { add = te_df_votes_for }
+}
+
+# ---- What the AI makes of a seat. ROOT: the country invited, or a member asking itself whether to stay (the engine
+# asks both by the invitation's score); scope:actor, the leader ----
+te_df_ai_rank_floor = -20
+te_df_ai_gdp_cap_member = 30
+te_df_ai_gdp_cap_candidate = 60
+te_df_ai_cohesion_loss_floor = -40
+te_df_ai_members_agree = 50
+te_df_ai_fair_cohesion = 25			# what a young union has; vanilla judges a bloc by 50
+te_df_ai_neighbor = 20
+te_df_ai_threat_full = 40
+te_df_ai_open_door = 30
+te_df_ai_belongs = 60
+te_df_ai_leaving_for_another = 20	# and a point for each year: what another bloc's invitation is up against
+
+te_df_ai_regard = {
+	value = 0
+	root = { save_temporary_scope_as = te_df_cand }
+	scope:actor.power_bloc ?= {
+		every_power_bloc_member = {
+			limit = { NOT = { this = root } }
+			add = te_df_regard
+		}
+	}
+	divide = scope:actor.te_df_members
+	subtract = 20
+	multiply = 0.5
+	min = -40
+	max = 40
+}
+te_df_ai_seat_score = {
+	value = 0
+	add = {
+		desc = "DIPLOMATIC_ACCEPTANCE_COHESION"
+		value = "scope:actor.power_bloc.current_cohesion_number"
+		subtract = te_df_ai_fair_cohesion
+		min = -25
+		max = 30
+	}
+	add = {
+		desc = "TE_DIPLOMATIC_ACCEPTANCE_DF_REGARD"
+		value = te_df_ai_regard
+	}
+	if = {
+		limit = {
+			scope:actor.power_bloc ?= {
+				any_power_bloc_member = {
+					NOT = { this = root }
+					is_adjacent_to_country = root
+				}
+			}
+		}
+		add = {
+			desc = "TE_DIPLOMATIC_ACCEPTANCE_DF_NEIGHBOR"
+			value = te_df_ai_neighbor
+		}
+	}
+	else = {
+		add = {
+			desc = "TE_DIPLOMATIC_ACCEPTANCE_DF_FAR"
+			value = te_df_ai_neighbor
+			multiply = -1
+		}
+	}
+	if = {
+		limit = {
+			scope:actor = { te_df_threat_now > 0 }
+			te_df_fears_menace_of = { L = scope:actor }
+		}
+		add = {
+			desc = "TE_DIPLOMATIC_ACCEPTANCE_DF_THREAT"
+			value = scope:actor.te_df_threat_now
+			divide = 100
+			multiply = te_df_ai_threat_full
+		}
+	}
+}
+# The invitation's own two: joining is easy to be asked into, and leaving is a wrench that grows with the years.
+te_df_ai_invited_score = {
+	value = 0
+	if = {
+		limit = { te_df_sits_with = { L = scope:actor } }
+		add = {
+			desc = "TE_DIPLOMATIC_ACCEPTANCE_DF_BELONGS"
+			value = te_df_ai_belongs
+			add = te_df_member_years
+		}
+	}
+	else = {
+		add = {
+			desc = "TE_DIPLOMATIC_ACCEPTANCE_DF_OPEN_DOOR"
+			value = te_df_ai_open_door
+		}
+	}
+}
+
+# ---- The log ----
+te_df_log_cohesion = {
+	value = 0
+	if = {
+		limit = { is_in_power_bloc = yes }
+		value = "power_bloc.current_cohesion_number"
+	}
+}
+te_df_log_target = {
+	value = 0
+	if = {
+		limit = { is_in_power_bloc = yes }
+		value = "power_bloc.target_cohesion_number"
+	}
+}

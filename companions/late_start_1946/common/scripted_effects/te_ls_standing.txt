@@ -1,0 +1,125 @@
+﻿# Standing after the first day: what Britain loses with each large colony, what Suez costs Britain and France, and how the
+# Soviet Union's bonus for the war fades (docs/systems_method.md, "Standing").
+# Countries: te_ls_empire_points and te_ls_suez_points are the percentages of prestige lost, te_ls_*_applied what the modifier
+#   carries, te_ls_*_year a year in which nothing heals. Kept in variables because a revolution's winner inherits those.
+# Global: te_ls_lost_<colony>, each once; te_ls_berlin_fades
+
+# Any scope, each month
+te_ls_standing_month = {
+	if = {
+		limit = {
+			game_date >= 1955.12.1
+			NOT = { has_global_variable = te_ls_berlin_fades }
+		}
+		set_global_variable = te_ls_berlin_fades
+		c:RUS ?= {
+			if = {
+				limit = { has_modifier = te_late_start_took_berlin }
+				remove_modifier = te_late_start_took_berlin
+				add_modifier = { name = te_late_start_took_berlin months = 120 is_decaying = yes }
+			}
+		}
+	}
+	c:GBR ?= {
+		te_ls_watch_colony = { LAND = STATE_DELHI COLONY = india POINTS = 15 FRIENDLY = 12 }
+		te_ls_watch_colony = { LAND = STATE_PEGU COLONY = burma POINTS = 5 FRIENDLY = 4 }
+		te_ls_watch_colony = { LAND = STATE_CEYLON COLONY = ceylon POINTS = 5 FRIENDLY = 4 }
+		te_ls_watch_colony = { LAND = STATE_BLUE_NILE COLONY = sudan POINTS = 5 FRIENDLY = 4 }
+		te_ls_watch_colony = { LAND = STATE_MALAYA COLONY = malaya POINTS = 5 FRIENDLY = 4 }
+		te_ls_watch_colony = { LAND = STATE_GOLD_COAST COLONY = gold_coast POINTS = 5 FRIENDLY = 4 }
+		te_ls_watch_colony = { LAND = STATE_YORUBA_STATES COLONY = nigeria POINTS = 5 FRIENDLY = 4 }
+		te_ls_watch_colony = { LAND = STATE_TANGANYIKA COLONY = tanganyika POINTS = 5 FRIENDLY = 4 }
+		te_ls_watch_colony = { LAND = STATE_UGANDA COLONY = uganda POINTS = 5 FRIENDLY = 4 }
+		te_ls_watch_colony = { LAND = STATE_KENYA COLONY = kenya POINTS = 5 FRIENDLY = 4 }
+	}
+}
+
+# Scope and ROOT: Britain or France, each month. A multiplier is read against ROOT, and the month's global pulse has none
+te_ls_standing_month_here = {
+	te_ls_heal = { WHAT = empire BY = 0.5 }
+	te_ls_carry = { WHAT = empire MODIFIER = te_late_start_empire_lost }
+	te_ls_heal = { WHAT = suez BY = 1 }
+	te_ls_carry = { WHAT = suez MODIFIER = te_late_start_after_suez }
+}
+
+# Scope: Britain. Once neither it nor a subject of it holds the colony's main state, that costs POINTS, or FRIENDLY if whoever
+# holds it now is in Britain's bloc or on good terms with it
+te_ls_watch_colony = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_ls_lost_$COLONY$ }
+			NOT = { te_ls_rules = { LAND = $LAND$ } }
+		}
+		set_global_variable = te_ls_lost_$COLONY$
+		if = {
+			limit = { NOT = { has_variable = te_ls_empire_points } }
+			set_variable = { name = te_ls_empire_points value = 0 }
+		}
+		if = {
+			limit = { te_ls_parted_as_friends = { LAND = $LAND$ } }
+			change_variable = { name = te_ls_empire_points add = $FRIENDLY$ }
+		}
+		else = {
+			change_variable = { name = te_ls_empire_points add = $POINTS$ }
+		}
+		set_variable = { name = te_ls_empire_year days = 365 }
+		s:$LAND$ = { save_scope_as = te_ls_lost_land }
+		post_notification = te_ls_note_colony_lost
+		debug_log = "TE_LATE_START Britain has lost $COLONY$ points=[THIS.Var('te_ls_empire_points').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Country scope: points come back once a year, from a year after the last loss on
+te_ls_heal = {
+	if = {
+		limit = {
+			has_variable = te_ls_$WHAT$_points
+			var:te_ls_$WHAT$_points > 0
+			NOT = { has_variable = te_ls_$WHAT$_year }
+		}
+		change_variable = { name = te_ls_$WHAT$_points subtract = $BY$ }
+		clamp_variable = { name = te_ls_$WHAT$_points min = 0 max = 100 }
+		set_variable = { name = te_ls_$WHAT$_year days = 365 }
+	}
+}
+
+# Country scope, which is also ROOT: the modifier carries the points. Also when a revolution's winner has inherited the points
+# without it. The points stay at 0 once they are gone, since the engine goes on reading them for the multiplier
+te_ls_carry = {
+	if = {
+		limit = {
+			has_variable = te_ls_$WHAT$_points
+			NOT = { has_variable = te_ls_$WHAT$_applied }
+		}
+		set_variable = { name = te_ls_$WHAT$_applied value = 0 }
+	}
+	if = {
+		limit = {
+			has_variable = te_ls_$WHAT$_points
+			OR = {
+				NOT = { var:te_ls_$WHAT$_applied = var:te_ls_$WHAT$_points }
+				AND = {
+					var:te_ls_$WHAT$_points > 0
+					NOT = { has_modifier = $MODIFIER$ }
+				}
+			}
+		}
+		te_ecw_drop_modifier = { NAME = $MODIFIER$ }
+		set_variable = { name = te_ls_$WHAT$_applied value = var:te_ls_$WHAT$_points }
+		if = {
+			limit = { var:te_ls_$WHAT$_points > 0 }
+			add_modifier = { name = $MODIFIER$ multiplier = root.var:te_ls_$WHAT$_points }
+		}
+	}
+}
+
+# Country scope: Suez costs this country POINTS percent of its prestige, one less each year
+te_ls_pay_for_suez = {
+	te_ecw_drop_modifier = { NAME = te_late_start_after_suez }
+	add_modifier = { name = te_late_start_after_suez multiplier = $POINTS$ }
+	hidden_effect = {
+		set_variable = { name = te_ls_suez_points value = $POINTS$ }
+		set_variable = { name = te_ls_suez_applied value = $POINTS$ }
+		set_variable = { name = te_ls_suez_year days = 365 }
+	}
+}

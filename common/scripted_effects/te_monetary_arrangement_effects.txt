@@ -856,6 +856,10 @@ te_mon_clear_backstop_rows = {
 		clear_variable_list = te_mon_bs_union_dormant
 	}
 	if = {
+		limit = { has_variable_list = te_mon_bs_union_optout }
+		clear_variable_list = te_mon_bs_union_optout
+	}
+	if = {
 		limit = { has_variable_list = te_mon_bs_union_holdout }
 		clear_variable_list = te_mon_bs_union_holdout
 	}

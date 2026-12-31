@@ -194,7 +194,13 @@ te_pa_org_frozen = {
 # random_civil_war): a civil war object exists while the revolution only brews (progress 0 to 1, vanilla's
 # can_abdicate_alert reads one at 0.5 to 1), and while it brews the organization acts as its stage allows (§ 9.2); one
 # that fizzles was never an uprising, so it leaves no defeat. scope:te_pa_org_mv is the movement, saved by the caller.
+# Full progress alone is not a war: Moluccas' revolution stood at 1 for six months with no uprising in the field (test
+# game, 2026-12-31). So it joins only once rebels stand against its country (nd_in_civil_war), and stays by progress.
 te_pa_org_in_uprising = {
+	OR = {
+		var:te_pa_org_cw ?= 1
+		owner ?= { nd_in_civil_war = yes }
+	}
 	OR = {
 		civil_war ?= { civil_war_progress >= 1 }
 		owner ?= {

@@ -555,8 +555,8 @@ class LunarMoonByChoiceTest(unittest.TestCase):
         self.assertRegex(_block(_block(decisions, "te_decision_space_mission_solar"), "is_shown"),
                          r"OR = \{\s*NOT = \{ has_variable = sr_completed_solar_colonization \}\s*"
                          r"sr_sites_late_open = yes\s*\}")
-        # its income check, as the mission decisions' (review R2)
-        self.assertIn("net_fixed_income > 0", _block(decision, "ai_chance"))
+        # its money check, as a climb's (review R2; a surplus until 2026-12-31)
+        self.assertIn("sr_ai_space_overstretched = no", _block(decision, "ai_chance"))
         # it stops again once the Moon is full, keeping one Interplanetary Trade Networks
         entry = _strip(_raw("common", "journal_entries", "je_space_race.txt"))
         pulse = _block(_block(entry, "je_space_race_solar_colonization"), "on_monthly_pulse")

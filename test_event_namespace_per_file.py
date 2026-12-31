@@ -52,7 +52,7 @@ class OneNamespacePerFile(unittest.TestCase):
     def test_the_monetary_arrangement_events_were_split_by_namespace(self):
         homes = {
             "te_monetary_arrangement_events.txt": ("te_lolr", {"te_lolr.1", "te_lolr.2"}),
-            "te_monetary_union_events.txt": ("te_union", {"te_union.1", "te_union.2"}),
+            "te_monetary_union_events.txt": ("te_union", {"te_union.1", "te_union.2", "te_union.3", "te_union.4"}),
         }
         for name, (namespace, events) in homes.items():
             with self.subTest(file=name):

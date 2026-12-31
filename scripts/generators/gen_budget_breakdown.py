@@ -57,12 +57,13 @@ SOURCES = {
                                        "te_ops_generals_paid",
                                        # What answering a rebellion costs, beside it (rebellions.md).
                                        "te_reb_cost_modifier")),
+        # The cultural programs buy art through the Seat of Government, so they are in the government's goods.
         # A world event's host pays while it builds (ch_world_event_modifiers.txt).
-        "culture": ("Cultural Hegemony", ("ch_cultural_program_funding_cost", "ch_world_exposition_cost", "ch_sponsor_orgs_cost",
-                                          "ch_we_fair_building", "ch_we_games_building", "ch_we_cup_building",
+        "culture": ("Cultural Hegemony", ("ch_we_fair_building", "ch_we_games_building", "ch_we_cup_building",
                                           # The Catholic Church's missions, a league's campaigns and gifts to the Red Cross's
-                                          # appeals: too small for a row of their own (catholic_church.md, leagues.md, red_cross.md).
-                                          "te_io_mod_gift", "te_io_mod_lgc", "te_io_mod_rcd")),
+                                          # appeals: too small for a row of their own (catholic_church.md, leagues.md, red_cross.md). A share
+                                          # in a joint project beside them (joint_projects.md).
+                                          "te_io_mod_gift", "te_io_mod_lgc", "te_io_mod_rcd", "te_io_mod_jpd")),
         # Support Colonial Empire's upkeep (decol_support_modifiers.txt) is an
         # overlord's colonial spending beside its own programmes'.
         "colonial": ("Colonial Development", ("colonial_development_investment_expense_modifier",

@@ -1,0 +1,630 @@
+﻿# Business services: twelve industries buy services from the town centers of their state (owner, 2026-12-31).
+#
+# Services are a local good that until now almost only people bought, so a rich state with many town centers
+# and few customers sold them for next to nothing and the towns laid their people off. A level pays for
+# accountants, agencies, haulers and support lines and makes a little more of its main good.
+#
+# The rule for the figures (test_business_services.py holds it):
+# - the extra goods are worth 40 to 50 a unit of services at base prices, so the contract stops paying when
+#   services cost about half again their base price of 30: industry buys where services go begging and leaves
+#   them to people where they are scarce;
+# - at base prices it adds 4 to 13% to what the best main method of its time earns;
+# - nobody is hired for it: the jobs are in the town centers.
+# Nothing here is open before era 6, so the first hundred years are the base game's.
+# docs/systems/mod_systems/production_methods.md, section "Business services", has the sizes and why.
+
+pm_no_business_services = {
+	texture = "gfx/interface/icons/production_method_icons/local_business.dds"
+}
+
+pm_contracted_services_building_food_industry = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 10
+			# Output goods
+			goods_output_groceries_add = 15
+		}
+	}
+}
+
+pm_outsourced_services_building_food_industry = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 15
+			# Output goods
+			goods_output_groceries_add = 22
+		}
+	}
+}
+
+pm_integrated_services_building_food_industry = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 20
+			# Output goods
+			goods_output_groceries_add = 30
+		}
+	}
+}
+
+pm_contracted_services_building_automotive_industry = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 35
+			# Output goods
+			goods_output_automobiles_add = 16
+		}
+	}
+}
+
+pm_outsourced_services_building_automotive_industry = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 50
+			# Output goods
+			goods_output_automobiles_add = 23
+		}
+	}
+}
+
+pm_integrated_services_building_automotive_industry = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 65
+			# Output goods
+			goods_output_automobiles_add = 30
+		}
+	}
+}
+
+pm_contracted_services_building_electrics_industry = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 10
+			# Output goods
+			goods_output_telephones_add = 6
+		}
+	}
+}
+
+pm_outsourced_services_building_electrics_industry = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 15
+			# Output goods
+			goods_output_telephones_add = 10
+		}
+	}
+}
+
+pm_integrated_services_building_electrics_industry = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 65
+			# Output goods
+			goods_output_telephones_add = 42
+		}
+	}
+}
+
+pm_contracted_services_building_electrics_industry_radio = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 30
+			# Output goods
+			goods_output_radios_add = 17
+		}
+	}
+}
+
+pm_outsourced_services_building_electrics_industry_radio = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 45
+			# Output goods
+			goods_output_radios_add = 25
+		}
+	}
+}
+
+pm_integrated_services_building_electrics_industry_radio = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 60
+			# Output goods
+			goods_output_radios_add = 34
+		}
+	}
+}
+
+pm_contracted_services_building_electrics_industry_appliances = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 25
+			# Output goods
+			goods_output_consumer_appliances_add = 14
+		}
+	}
+}
+
+pm_outsourced_services_building_electrics_industry_appliances = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 40
+			# Output goods
+			goods_output_consumer_appliances_add = 22
+		}
+	}
+}
+
+pm_integrated_services_building_electrics_industry_appliances = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 55
+			# Output goods
+			goods_output_consumer_appliances_add = 31
+		}
+	}
+}
+
+pm_contracted_services_building_synthetics_plant_opium = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 20
+			# Output goods
+			goods_output_opium_add = 18
+		}
+	}
+}
+
+pm_outsourced_services_building_synthetics_plant_opium = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 50
+			# Output goods
+			goods_output_opium_add = 45
+		}
+	}
+}
+
+pm_integrated_services_building_synthetics_plant_opium = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 65
+			# Output goods
+			goods_output_opium_add = 58
+		}
+	}
+}
+
+pm_contracted_services_building_software_industry = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 10
+			# Output goods
+			goods_output_digital_assets_add = 4
+		}
+	}
+}
+
+pm_outsourced_services_building_software_industry = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 150
+			# Output goods
+			goods_output_digital_assets_add = 68
+		}
+	}
+}
+
+pm_integrated_services_building_software_industry = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 435
+			# Output goods
+			goods_output_digital_assets_add = 195
+		}
+	}
+}
+
+pm_contracted_services_building_electronic_components_and_semiconductor_industry = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 20
+			# Output goods
+			goods_output_electronic_components_add = 11
+		}
+	}
+}
+
+pm_outsourced_services_building_electronic_components_and_semiconductor_industry = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 35
+			# Output goods
+			goods_output_electronic_components_add = 20
+		}
+	}
+}
+
+pm_integrated_services_building_electronic_components_and_semiconductor_industry = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 120
+			# Output goods
+			goods_output_electronic_components_add = 67
+		}
+	}
+}
+
+pm_contracted_services_building_robotics_industry = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 25
+			# Output goods
+			goods_output_robotics_add = 14
+		}
+	}
+}
+
+pm_outsourced_services_building_robotics_industry = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 45
+			# Output goods
+			goods_output_robotics_add = 25
+		}
+	}
+}
+
+pm_integrated_services_building_robotics_industry = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 65
+			# Output goods
+			goods_output_robotics_add = 36
+		}
+	}
+}
+
+pm_contracted_services_building_tooling_workshop = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 15
+			# Output goods
+			goods_output_tools_add = 17
+		}
+	}
+}
+
+pm_outsourced_services_building_tooling_workshop = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 20
+			# Output goods
+			goods_output_tools_add = 22
+		}
+	}
+}
+
+pm_integrated_services_building_tooling_workshop = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 50
+			# Output goods
+			goods_output_tools_add = 56
+		}
+	}
+}
+
+pm_contracted_services_building_motor_industry = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 20
+			# Output goods
+			goods_output_engines_add = 15
+		}
+	}
+}
+
+pm_outsourced_services_building_motor_industry = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 30
+			# Output goods
+			goods_output_engines_add = 22
+		}
+	}
+}
+
+pm_integrated_services_building_motor_industry = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 60
+			# Output goods
+			goods_output_engines_add = 45
+		}
+	}
+}
+
+pm_contracted_services_building_steel_mill = {
+	texture = "gfx/interface/icons/production_method_icons/regional_business.dds"
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 25
+			# Output goods
+			goods_output_steel_add = 22
+		}
+	}
+}
+
+pm_outsourced_services_building_steel_mill = {
+	texture = "gfx/interface/icons/production_method_icons/mass_marketing.dds"
+
+	unlocking_technologies = {
+		supply_chain_management
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 35
+			# Output goods
+			goods_output_steel_add = 31
+		}
+	}
+}
+
+pm_integrated_services_building_steel_mill = {
+	texture = "gfx/interface/icons/production_method_icons/cat_suitcase_gold_p4.dds"
+
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_services_add = 45
+			# Output goods
+			goods_output_steel_add = 40
+		}
+	}
+}

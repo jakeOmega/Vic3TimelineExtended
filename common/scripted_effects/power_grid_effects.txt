@@ -254,6 +254,7 @@ te_grid_world_update_effect = {
 			limit = { has_building = building_grid_transfer_station }
 			clear_variable_list = te_grid_cable_links
 			te_grid_connection_selfcheck_effect = yes
+			te_grid_cut_selfcheck_effect = yes
 			if = {
 				limit = { te_grid_station_online = yes }
 				set_variable = te_grid_pending
@@ -1427,6 +1428,7 @@ te_grid_balance_region_effect = {
 		variable = te_grid_region
 		te_grid_set_station_flow_effect = yes
 		te_grid_store_idle_reason_effect = yes
+		te_grid_weather_effect = yes
 	}
 
 	# Once the orders are set, the grid's record for the Power Grids tab, and its
@@ -1867,6 +1869,65 @@ te_grid_read_throughput_effect = {
 		if = {
 			limit = { has_variable = te_grid_factor }
 			change_variable = { name = te_grid_factor divide = te_grid_station_throughput_value }
+		}
+	}
+}
+
+# State scope, its station online. Cuts the state off its grid for a while
+# (state_power_grid_disrupted_bool), from the next balancing on. $WHY$ is rebels,
+# sabotage or weather, whose modifier says so on the state. A state already cut off
+# isn't online, so no two run at once. A state's undersea cable is cut with it.
+te_grid_cut_lines_effect = {
+	add_modifier = { name = te_grid_cut_$WHY$_modifier days = $DAYS$ }
+	set_variable = { name = te_grid_cut_new value = yes days = 7 }
+	save_scope_as = te_grid_cut_state
+}
+
+# State scope, a member of the grid being balanced, its order set. Great heat and storms bring
+# down the lines of a grid that is short of power. 40 days from the 1st, so the next
+# balancing leaves it out and the one after takes it back.
+te_grid_weather_effect = {
+	if = {
+		limit = {
+			te_grid_weather_chance > 0
+			var:te_grid_command > 0
+			OR = {
+				has_harvest_condition = heatwave
+				has_harvest_condition = extreme_winds
+			}
+		}
+		random = {
+			chance = te_grid_weather_chance
+			te_grid_cut_lines_effect = { WHY = weather DAYS = 40 }
+			if = {
+				limit = { state_population >= te_grid_weather_tells }
+				owner = { post_notification = te_grid_cut_weather_notice }
+			}
+		}
+	}
+}
+
+# State scope, with a station. TE_SELF_CHECK grid_cut, once a game: a state whose lines were cut
+# more than a week ago isn't connected.
+#   BROKEN  the modifier's boolean doesn't reach the state's read, so outages do nothing.
+te_grid_cut_selfcheck_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_grid_cut_checked }
+			NOT = { has_variable = te_grid_cut_new }
+			OR = {
+				has_modifier = te_grid_cut_rebels_modifier
+				has_modifier = te_grid_cut_sabotage_modifier
+				has_modifier = te_grid_cut_weather_modifier
+			}
+		}
+		set_global_variable = te_grid_cut_checked
+		if = {
+			limit = { te_grid_state_connected = no }
+			debug_log = "TE_SELF_CHECK OK grid_cut state=[THIS.GetState.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN grid_cut state=[THIS.GetState.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString] (its lines are cut, yet it reads as connected)"
 		}
 	}
 }

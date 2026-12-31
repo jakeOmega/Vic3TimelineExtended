@@ -830,7 +830,7 @@ covert_operation_cost_mult = {
 
 # Detection chance per month for active operations
 # Factors: base risk, funding reduction, the target's funding counter, target counterintelligence (IC + type defense), operation priority, efficiency lead
-# Formula: raw = base - funding_reduction + target_funding_counter - network + target_defense_penalty + their_network + priority_penalty,
+# Formula: raw = base - funding_reduction + target_funding_counter - network + target_defense_penalty + their_network + watch_points + priority_penalty,
 # final = raw × covert_detection_efficiency_factor (1 - (our efficiency - theirs), 0.2 to 1.5), clamped [covert_ops_detection_floor, covert_ops_detection_ceiling]
 # var:target_max_ic, var:target_type_defense, var:iw_tgt_funding_staging and var:iw_tgt_eff_staging must be set before evaluating.
 covert_operation_detection_chance = {
@@ -879,6 +879,8 @@ covert_operation_detection_chance = {
 	# hears of the operation. Staged per operation by
 	# covert_op_refresh_detection; 0 without one.
 	add = covert_net_catch_penalty
+	# Those the target shares intelligence with watch for us (shared_intelligence.md).
+	add = te_io_si_watch_points
 	# Priority: a busier operation is more exposed (before efficiency, so
 	# better tradecraft still hides most of it)
 	add = covert_op_priority_detect_penalty

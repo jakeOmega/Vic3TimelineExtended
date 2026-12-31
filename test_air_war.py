@@ -25,7 +25,7 @@ LOC = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization
 DAMAGE = {"te_aw_ind", "te_aw_rail", "te_aw_city"}
 TOLL = "te_aw_toll"
 # Timed, so they go by themselves.
-STATE_VARS = DAMAGE | {TOLL, "te_aw_rng", "te_aw_seen", "te_aw_nm", "te_aw_nf", "te_aw_ns"}
+STATE_VARS = DAMAGE | {TOLL, "te_aw_rng", "te_aw_seen", "te_aw_nm", "te_aw_nf", "te_aw_ns", "te_aw_rx"}
 MISSION_STATE_VARS = ("te_aw_nw", "te_aw_nb", "te_aw_nd")
 MISSIONS = {1: "industry", 2: "rail", 3: "cities"}
 # From before missions (2026-12-29): read once in an old save, and cleared.
@@ -87,9 +87,9 @@ class TeardownTests(unittest.TestCase):
         cleared = set(re.findall(r"remove_variable = (te_aw_\w+)", end))
         lists = _per_mission(re.findall(r"add_to_variable_list = \{ name = (te_aw_\w+)", EFFECTS))
         self.assertEqual(lists, set(re.findall(r"clear_variable_list = (te_aw_\w+)", end)))
-        # Kept past the last base it closed: it runs out by itself, and holds back the next order.
+        # The timed two run out by themselves, and hold back the next order; the _lv two are a state's, gone at once.
         on_states = STATE_VARS | {f"{var}_{k}" for var in MISSION_STATE_VARS for k in MISSIONS}
-        self.assertEqual(used - on_states - {"te_aw_closed", "te_aw_left_lv"}, cleared - OLD_VARS)
+        self.assertEqual(used - on_states - {"te_aw_closed", "te_aw_left_lv", "te_aw_new_lv", "te_aw_ai_built_lately", "te_aw_rx_open"}, cleared - OLD_VARS)
 
     def test_a_state_drops_its_damage_with_the_rule(self):
         body = _block(EFFECTS, "te_aw_state_month")
@@ -110,10 +110,10 @@ class TeardownTests(unittest.TestCase):
 class ModifierTests(unittest.TestCase):
     def test_one_site_each_and_dropped_first(self):
         names = [n for n in re.findall(r"^(te_aw_\w+_modifier) = \{", MODIFIERS, re.M) if "_buys_" not in n]
-        self.assertEqual(len(names), 5)
+        self.assertEqual(len(names), 8)
         for name in names:
             with self.subTest(modifier=name):
-                self.assertEqual(EFFECTS.count(f"name = {name}\n"), 1)
+                self.assertEqual(len(re.findall(rf"\bname = {name}\b", EFFECTS + EVENTS)), 1)
         state = _block(EFFECTS, "te_aw_refresh_state")
         self.assertLess(state.index("te_aw_drop_state_modifiers"), state.index("add_modifier"))
         for effect in ("te_aw_rearm", "te_aw_buy"):
@@ -153,8 +153,20 @@ class AirBaseTests(unittest.TestCase):
         # Outside te_aw_runs, which asks for a base or an enemy that bombs.
         self.assertLess(pulse.index("te_aw_ai_order_bases"), pulse.index("te_aw_runs"))
         order = _block(EFFECTS, "te_aw_ai_order_base")
-        self.assertIn("te_aw_may_build_base = yes", order)
-        self.assertIn("start_building_construction = building_air_base", order)
+        for gate in ("te_aw_ai_can_afford_base = yes", "te_aw_ai_cost_next <= te_aw_ai_budget",
+                     "te_aw_ai_bases_short >= 1"):
+            self.assertIn(gate, order)
+
+    def test_an_ai_base_skips_the_queue_and_is_paid_for(self):
+        """Half the countries that ordered one through the queue never got it (test game, 2026-12-31)."""
+        order = _block(EFFECTS, "te_aw_ai_order_base")
+        self.assertNotIn("start_building_construction", order)
+        self.assertIn("SPEC_LEVEL = var:te_aw_new_lv", order)
+        self.assertRegex(order, r"add_treasury = \{\s*value = te_aw_ai_level_build\s*multiply = -1")
+        self.assertIn("multiply = construction_cost_medium", _block(VALUES, "te_aw_ai_level_build"))
+        # One a month at most, every second month in peace.
+        self.assertEqual(_block(EFFECTS, "te_aw_ai_order_bases").count("te_aw_ai_order_base = yes"), 1)
+        self.assertIn("name = te_aw_ai_built_lately value = 1 days = 45", order)
 
     def test_a_broke_ai_country_closes_bases(self):
         """Gradually, and far past the debt at which it stops ordering (owner, 2026-12-29)."""
@@ -402,6 +414,34 @@ class ThisWarTests(unittest.TestCase):
                     self.assertIn(f'"{key}"', PANEL)
                     for value in re.findall(r"ScriptValue\('(\w+)'\)", _text(key)):
                         self.assertIn(f"\n{value} = {{", VALUES)
+
+
+class ReactorTests(unittest.TestCase):
+    def test_only_a_running_reactor_in_a_country_without_a_meltdown(self):
+        self.assertIn("NOT = { has_modifier = te_aw_reactors_shut_modifier }", _block(TRIGGERS, "te_aw_reactor_runs"))
+        risk = _block(EFFECTS, "te_aw_rx_risk")
+        self.assertIn("te_aw_reactor_runs = yes", risk)
+        self.assertIn("te_aw_has_meltdown = no", risk)
+        # Set for every mission, before anything else overwrites what the raid did.
+        self.assertEqual(_block(EFFECTS, "te_aw_hit_state").count("name = te_aw_rx_hit value = local_var:te_aw_done"), 2)
+
+    def test_the_text_says_the_chance_of_a_full_raid(self):
+        full = _value("te_aw_hit_full") * _value("te_aw_rx_melt")
+        self.assertAlmostEqual(full, 3)
+        self.assertLess(full * 1.6, 5)
+        for key in ("te_aw_rx_ours_tt", "te_aw_rx_foe_tt"):
+            self.assertIn("#v 3%#! to #v 5%#!", _text(key))
+        self.assertIn(f"#N {_value('te_aw_rx_infamy'):.0f}#!", _text("te_aw_rx_foe_tt"))
+
+    def test_the_order_runs_out_and_is_never_lifted_early(self):
+        self.assertEqual(EFFECTS.count("remove_modifier = te_aw_reactors_shut_modifier"), 1)
+        self.assertNotIn("remove_modifier", _block(SGUIS, "te_aw_reactors_sgui"))
+        self.assertIn("name = te_aw_reactors_shut_modifier months = 2", _block(EFFECTS, "te_aw_rx_shut_down"))
+
+    def test_the_program_panel_leaves_the_bombing_out_of_foreign_help(self):
+        shown = _block(_read("common/script_values/extra_script_values.txt"), "nuclear_program_display_aid_bonus")
+        cut = -_modifier("te_aw_slowed_program_modifier")["country_nuclear_program_progress_mult"]
+        self.assertIn(f"multiply = {cut * 100:.0f}", shown)
 
 
 class PaceTests(unittest.TestCase):
@@ -671,7 +711,8 @@ class InfamyTests(unittest.TestCase):
     def test_cities_alone_cost_infamy_and_less_than_fades(self):
         """Infamy fades by 5 a year (BASE_YEARLY_INFAMY_DECAY_RATE), so bombing alone never makes a country infamous."""
         self.assertLess(_value("te_aw_infamy_full") * 12, 5)
-        self.assertEqual(EFFECTS.count("change_infamy"), 1)
+        # The other is a reactor broken open, once per meltdown (te_aw_rx_risk).
+        self.assertEqual(re.findall(r"change_infamy = (\w+)", EFFECTS), ["te_aw_cities_infamy", "te_aw_rx_infamy"])
         for key in ("te_aw_industry_button_tt", "te_aw_rail_button_tt"):
             self.assertIn("costs no [concept_infamy]", _text(key))
         self.assertNotIn("costs no [concept_infamy]", _text("te_aw_cities_button_tt"))
@@ -711,11 +752,15 @@ class PanelTests(unittest.TestCase):
                 ("te_aw_row_output", "te_aw_industry_damage_modifier", "building_group_bg_manufacturing_throughput_add", 100),
                 ("te_aw_row_infra", "te_aw_rail_damage_modifier", "state_infrastructure_mult", 100),
                 ("te_aw_row_railway", "te_aw_rail_damage_modifier", "building_railway_throughput_add", 100),
+                ("te_aw_row_power", "te_aw_rail_damage_modifier", "building_group_bg_power_throughput_add", 100),
                 ("te_aw_row_taxes", "te_aw_city_damage_modifier", "state_tax_collection_mult", 100),
                 ("te_aw_row_sol", "te_aw_city_damage_modifier", "state_standard_of_living_add", 1)):
             with self.subTest(row=row):
                 shown = float(re.search(r"multiply = ([\d.]+)", _block(VALUES, row))[1])
                 self.assertAlmostEqual(shown, -_modifier(modifier)[line] * unit)
+        lines = float(re.search(r"multiply = ([\d.]+)", _block(VALUES, "te_aw_row_lines"))[1])
+        cut = re.search(r"^te_grid_bomb_cut = ([\d.]+)", _read("common/script_values/power_grid_values.txt"), re.M)
+        self.assertAlmostEqual(lines, float(cut[1]) * 100)
         self.assertIn("100%", _text("te_aw_order_industry_does"))
         self.assertIn("80%", _text("te_aw_order_rail_does"))
         self.assertIn("25%", _text("te_aw_order_cities_does"))

@@ -1,0 +1,184 @@
+﻿# ============================================================================
+# DIPLOMATIC FRAMEWORK (identity_diplomatic): effects
+# docs/systems/mod_systems/power_blocs.md § "Diplomatic Framework".
+# ============================================================================
+# Every member carries the union's figures, not the leader alone and not the bloc, so they survive a change of leader and
+# a revolution (a winner inherits variables):
+#   te_df_threat, te_df_menace   the shared threat, 0 to 100, and whom it comes from
+#   te_df_alarm                  the members have been told of it
+#   te_df_pace                   countries let in lately, each fading over three years
+#   te_df_closed_until           the year the union takes members again (a start sets it)
+#   te_df_low                    the leader has lost its rank
+
+# SCOPE: country, the leader. Once a month.
+te_df_leader_pulse = {
+	power_bloc = {
+		every_power_bloc_member = { add_to_temporary_list = te_threat_members }
+	}
+	te_shared_threat_measure = yes
+	set_local_variable = { name = te_df_new_threat value = te_df_threat_faded }
+	set_local_variable = { name = te_df_new_pace value = te_df_pace_faded }
+	save_scope_as = te_df_host
+
+	# A danger is felt at once and forgotten slowly.
+	if = {
+		limit = {
+			local_var:te_thr_best > 0
+			local_var:te_thr_best >= local_var:te_df_new_threat
+		}
+		set_local_variable = { name = te_df_new_threat value = local_var:te_thr_best }
+		every_in_list = {
+			list = te_threat_members
+			set_variable = { name = te_df_menace value = scope:te_threat_from }
+		}
+	}
+	every_in_list = {
+		list = te_threat_members
+		set_variable = { name = te_df_threat value = local_var:te_df_new_threat }
+		set_variable = { name = te_df_pace value = local_var:te_df_new_pace }
+	}
+
+	if = {
+		limit = {
+			local_var:te_df_new_threat >= te_df_threat_alarm
+			NOT = { has_variable = te_df_alarm }
+			has_variable = te_df_menace
+			exists = var:te_df_menace
+		}
+		var:te_df_menace = {
+			save_scope_as = te_df_foe
+			post_notification = te_df_msg_feared
+		}
+		every_in_list = {
+			list = te_threat_members
+			set_variable = te_df_alarm
+			post_notification = te_df_msg_threat
+		}
+	}
+	else_if = {
+		limit = {
+			local_var:te_df_new_threat < te_df_threat_calm
+			has_variable = te_df_alarm
+		}
+		every_in_list = {
+			list = te_threat_members
+			remove_variable = te_df_alarm
+		}
+	}
+
+	# The union outlives its leader's rank (te_df_stands_together).
+	if = {
+		limit = { country_rank < rank_value:major_power }
+		if = {
+			limit = { NOT = { has_variable = te_df_low } }
+			every_in_list = {
+				list = te_threat_members
+				post_notification = te_df_msg_low_leader
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_global_variable = te_sc_df_standing } }
+			set_global_variable = te_sc_df_standing
+			debug_log = "TE_SELF_CHECK OK df_standing (the union of [THIS.GetCountry.GetNameNoFormatting] stands a month after its leader fell below major power)"
+		}
+		set_variable = te_df_low
+	}
+	else_if = {
+		limit = { has_variable = te_df_low }
+		remove_variable = te_df_low
+	}
+	te_df_check_tenure = yes
+}
+
+# SCOPE: country, the leader. Once a game: does tenure_in_current_power_bloc_years read as a value?
+te_df_check_tenure = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_sc_df_tenure }
+			tenure_in_current_power_bloc_years >= 1
+		}
+		set_global_variable = te_sc_df_tenure
+		if = {
+			limit = { te_df_avg_years > 0 te_df_member_years >= 1 }
+			debug_log = "TE_SELF_CHECK OK df_tenure (leader years=[SCOPE.ScriptValue('te_df_member_years')|1], members' average=[SCOPE.ScriptValue('te_df_avg_years')|1])"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN df_tenure (leader years=[SCOPE.ScriptValue('te_df_member_years')|1], members' average=[SCOPE.ScriptValue('te_df_avg_years')|1] after a year or more: years together add no cohesion; see docs/testing/power-bloc-identities-playtest.md)"
+		}
+	}
+}
+
+# SCOPE: country, the leader. One line a year for the log of a long run.
+te_df_census = {
+	debug_log = "TE_DIPLOMATIC_FRAMEWORK census leader=[THIS.GetCountry.GetNameNoFormatting] members=[SCOPE.ScriptValue('te_df_members')|0] cohesion=[SCOPE.ScriptValue('te_df_log_cohesion')|0] target=[SCOPE.ScriptValue('te_df_log_target')|0] years=[SCOPE.ScriptValue('te_df_coh_years')|1] currency=[SCOPE.ScriptValue('te_df_coh_currency')|1] principle=[SCOPE.ScriptValue('te_df_coh_principle')|1] legitimacy=[SCOPE.ScriptValue('te_df_coh_legitimacy')|1] threat=[SCOPE.ScriptValue('te_df_coh_threat')|1] size=[SCOPE.ScriptValue('te_df_coh_size')|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# SCOPE: country that has left the union, or whose union has ended.
+te_df_forget = {
+	if = {
+		limit = {
+			has_variable = te_df_low
+			is_in_power_bloc = no
+			NOT = { has_global_variable = te_sc_df_standing }
+		}
+		set_global_variable = te_sc_df_standing
+		debug_log = "TE_SELF_CHECK BROKEN df_standing ([THIS.GetCountry.GetNameNoFormatting] fell below major power and its union was gone within a month; BROKEN is void if it dissolved the union or left it; see docs/testing/power-bloc-identities-playtest.md)"
+	}
+	remove_variable = te_df_threat
+	remove_variable = te_df_menace
+	remove_variable = te_df_alarm
+	remove_variable = te_df_pace
+	remove_variable = te_df_closed_until
+	remove_variable = te_df_low
+	clear_variable_list = te_df_opposed
+	clear_variable_list = te_df_backed
+}
+
+# SCOPE: any. $C$ is about to join the bloc $L$ leads. If that is a union, its members learn who let whom in and by how
+# many votes, and so does the country let in. Called just before join_power_bloc.
+te_df_tell_of_entry = {
+	hidden_effect = {
+		if = {
+			limit = { $L$ = { te_df_leads_union = yes } }
+			$C$ = {
+				save_scope_as = te_df_cand
+				post_notification = te_df_msg_admitted
+			}
+			$L$ = {
+				save_scope_as = te_df_host
+				set_variable = { name = te_df_for value = power_bloc.te_df_votes_for days = 30 }
+				set_variable = { name = te_df_of value = power_bloc.te_df_votes days = 30 }
+				set_variable = { name = te_df_pace value = te_df_pace_after_entry }
+				power_bloc = {
+					every_power_bloc_member = {
+						set_variable = { name = te_df_pace value = scope:te_df_host.var:te_df_pace }
+						# The message reads the player's own copy.
+						set_variable = { name = te_df_for value = scope:te_df_host.var:te_df_for days = 30 }
+						set_variable = { name = te_df_of value = scope:te_df_host.var:te_df_of days = 30 }
+						post_notification = te_df_msg_entry
+					}
+				}
+			}
+		}
+	}
+}
+
+# SCOPE: the power bloc. For a start's history file, after create_power_bloc: the union takes no new members before the
+# year $UNTIL$. (A union's years together come from the bloc's founding_date.)
+te_df_close_union = {
+	every_power_bloc_member = {
+		set_variable = { name = te_df_closed_until value = $UNTIL$ }
+	}
+}
+
+# SCOPE: country, a member. What it will say when $C$ asks to come in.
+te_df_say = {
+	custom_tooltip = te_df_say_$NEW$_tt
+	hidden_effect = {
+		if = {
+			limit = { te_df_has_said = { S = $OLD$ C = $C$ } }
+			remove_list_variable = { name = te_df_$OLD$ target = $C$ }
+		}
+		add_to_variable_list = { name = te_df_$NEW$ target = $C$ }
+	}
+}
