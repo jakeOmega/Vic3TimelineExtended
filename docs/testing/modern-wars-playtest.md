@@ -1,8 +1,8 @@
 # Modern wars: play-test
 
 The shrinking draft, General Mobilization, drones on the defense, home soil and collapse in war support, and missile batteries against
-bombers (`docs/systems/mod_systems/war.md`, "Modern Wars"). The pull request stays a draft until an even and a lopsided war have
-been played: [the setups for one short game](probes/modern_wars_2026_12_31/README.md).
+bombers (`docs/systems/mod_systems/war.md`, "Modern Wars"). An even and a lopsided war were played three
+times on 2026-12-31: [the setups and what they showed](probes/modern_wars_2026_12_31/README.md).
 
 ## Self-checks
 

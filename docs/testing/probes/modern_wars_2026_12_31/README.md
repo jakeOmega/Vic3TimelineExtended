@@ -1,8 +1,8 @@
 # Modern wars: an even one and a lopsided one, side by side
 
 One launch, about 50 minutes: the 1946 start as Sweden, where Argentina and Brazil are about equal and the United States and Mexico are not.
-All four are run by the AI. Argentina, Brazil and the United States get the modern weapon technologies, Mexico does not. Run once,
-before overwhelming odds were a rule (below). It answers what the owner asked for (2026-12-31): an even modern war lasts, and an overwhelming attack is over quickly because the loser's
+All four are run by the AI. Argentina, Brazil and the United States get the modern weapon technologies, Mexico does not. Run three
+times (below). It answers what the owner asked for (2026-12-31): an even modern war lasts, and an overwhelming attack is over quickly because the loser's
 war support collapses (`docs/systems/mod_systems/war.md`, "Modern Wars").
 
 **Before:** the owner's word for this launch, no other game open, and a test copy of this branch: no
@@ -48,7 +48,14 @@ Four weeks a step, because Mexico may fall in two months.
 - **Lopsided:** `overwhelmed` 1.00 and `breakthrough` 2.00 from the first month, and home soil 0. Mexico still held out about eight months:
   war support 100 in April, 92 in July, 42 on October 1, peace in October. The United States won 15 of 19 battles. Each state took two
   wins, against three in the first run: +200% ground made a win worth 350 of the 400 points a state needs. It is +300% since.
-- A third run should show `te_mw_rout_support` ending the war with Mexico within about ten weeks of the first land lost.
+
+## Third run (2026-12-31, on e3b11b8f8, the numbers as they are)
+
+- **Lopsided: over in four months.** First land lost in early May, peace about June 27, the regime change enforced. Mexico's war support
+  stayed over 90 until then, 50 to 60 on May 28, 30 to 40 on June 13. Five significant battles instead of 19.
+- **Even:** still at war in late October, Brazil 6% occupied, war support 83 and 96 on October 1. Argentina mobilized in March, Brazil in July.
+- Brazil's treasury fell from £5.8M to £1.5M. `mw_home_soil` and `mob_amendment` read OK. No script errors.
+- `rout` prints before any land is lost; the war support line applies only once some is.
 
 ## Read
 

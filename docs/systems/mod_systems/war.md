@@ -87,7 +87,7 @@ The worst-case mod-added negative `decrease` sum is −0.60 (`/modifier-grants/c
 
 From the 2026 start's special rules, made general (owner, 2026-12-31): an even war between modern armies lasts, and an
 overwhelming attack still wins quickly, because the loser's war support collapses. No rule names a country.
-`test_modern_wars.py` runs both wars on the script's numbers. One test game has run: `docs/testing/probes/modern_wars_2026_12_31/`.
+`test_modern_wars.py` runs both wars on the script's numbers. Three test games have run: `docs/testing/probes/modern_wars_2026_12_31/`.
 
 **The draft.** Five vanilla technologies add 0.2 each to `state_conscription_rate_mult`, so from War Propaganda a country drafts
 twice what its law says. Modern weapons need fewer, longer trained soldiers: Precision-Guided Munitions takes 0.4 back, Network
@@ -113,11 +113,13 @@ Precision-Guided Munitions on the stronger one gets `te_mw_breakthrough_modifier
 country with one weak enemy and one strong gets nothing. Once the enemy holds any of its land, the weaker side is routed: up to −10
 war support a week (`te_mw_rout_support`).
 
-Two test games (1946 start, 2026-12-31) set these. Argentina and Brazil, equal, were still fighting after eight months in both, with
-nothing occupied. The United States, 59 times as strong as Mexico at the start, needed about eight months both times, with the first
-odds rules (+200% occupation) and without: a state falls whole once wins add up to 400 points, a win brings about 100 times
-1 plus `unit_occupation_mult`, and +200% stopped at 350, two wins a state. Besides, `enemy_occupation` weighs states by people and output, so
-seven of Mexico's fifteen states read as 0.19. Land is too slow a measure of a lost war, hence the rout. **The rout is not seen in game yet.**
+Three test games (1946 start, 2026-12-31) set these. Argentina and Brazil, equal, were still fighting after eight months in all three,
+with 6% occupied at most. The United States, about 60 times as strong as Mexico at the start, needed seven to eight months in the first
+two, without the odds and with weaker ones (+200% occupation, no rout), and four with the numbers here: the first land fell in May, ten
+weeks after the declaration, and Mexico gave in seven to eight weeks later with 10% occupied. Two facts behind that: a state falls whole
+once wins add up to 400 points, and a win brings about 100 times 1 plus `unit_occupation_mult`, so +200% still took two wins a state; and
+`enemy_occupation` weighs states by people and output, so seven of Mexico's fifteen states read as 0.19, too slow a measure of a lost
+war. `te_mw_collapse_support` has not been seen in game: no country lost half its weight.
 
 **Home soil.** `te_mw_defends_home` holds for a country with an incorporated state (or itself) as an enemy's war goal, in a war
 that neither it nor its side started. Whoever joins a defender without being a target gets nothing, and neither side of a
