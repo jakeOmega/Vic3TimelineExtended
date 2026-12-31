@@ -310,7 +310,13 @@ te_reb_seat_month = {
 		te_reb_leave = yes
 	}
 	else_if = {
-		limit = { var:te_reb_mv = { te_reb_in_civil_war = yes } }
+		# A revolution can stand at full progress for months with no uprising (Moluccas, one state, its
+		# capital: December 1975 to July 1976 in the 2026-12-31 game). Until rebels stand against the owner
+		# there is no war, and the rebellion goes on.
+		limit = {
+			var:te_reb_mv = { te_reb_in_civil_war = yes }
+			owner = { nd_in_civil_war = yes }
+		}
 		# te_reb_on_uprising should have closed it as the war began
 		debug_log = "TE_SELF_CHECK BROKEN reb_civil_war_handover seat=[THIS.GetState.GetNameNoFormatting] (its movement's war has begun and the seat still holds the record: on_revolution_start and on_secession_start did not match it) date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_reb_clear = yes

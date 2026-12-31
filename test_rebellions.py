@@ -249,6 +249,11 @@ class HookTests(unittest.TestCase):
         in_war = _block(TRIGGERS, "te_reb_in_civil_war")
         self.assertIn("civil_war ?= {", in_war)
         self.assertIn("political_movement ?= { this = scope:te_reb_t_mv }", in_war)
+        # a revolution at full progress that never broke out leaves the seat its record (Moluccas, 2026-12-31)
+        month = _block(EFFECTS, "te_reb_seat_month")
+        limit = month[:month.index("BROKEN reb_civil_war_handover")].rsplit("limit = {", 1)[1]
+        self.assertIn("te_reb_in_civil_war = yes", limit)
+        self.assertIn("owner = { nd_in_civil_war = yes }", limit)
         # a colony's war of independence ends in its own record
         self.assertIn("remove_modifier = te_reb_veterans_modifier",
                       _block(_read("common/scripted_effects/decolonization_war_effects.txt"), "decol_iw_clear_slot"))
