@@ -3,6 +3,7 @@ import csv
 import json
 import re
 import struct
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -265,6 +266,7 @@ class ModernStartNations(unittest.TestCase):
 
     def test_laws_are_chosen_by_what_the_player_reads(self):
         """Some keys are not the law's name: law_equal_inheritance is shown as Forced Heirship, and the United States held it."""
+        sys.path.insert(0, str(MOD / "tools"))
         import build_nations
         held = {row["tag"]: set(build_nations.nation_laws(row).values())
                 for group in build_nations.GROUPS for row in build_nations.read_rows("nations", group)}

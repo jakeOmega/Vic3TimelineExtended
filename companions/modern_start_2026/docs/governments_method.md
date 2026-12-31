@@ -29,7 +29,7 @@ an oligarchy.
 | Army | Conscription in force: mass conscription. Otherwise a professional army |
 | Speech | V-Dem's freedom of expression: 0.70 and Freedom House's Free, protected speech; 0.50, right of assembly; 0.25, censorship; lower, outlawed dissent. Small states that V-Dem leaves out go by Freedom House |
 | Women | The World Bank's Women, Business and the Law score: 80, protected class; 45, women's suffrage; 10, women own property; lower, no women's rights |
-| LGBTQ people | Criminalized: active persecution. Marriage, adoption, full protection from discrimination and gender recognition: full equality. Marriage, or a civil union or a ban on all discrimination: Anti-Discrimination Laws (`law_comprehensive_rights`). A ban on some, as EU employment law is: basic protections. Otherwise legal limbo. A country without the technology gets the nearest law it can have |
+| LGBTQ people | Criminalized: active persecution. Marriage, adoption, full protection from discrimination and gender recognition: full equality. Marriage, or a ban on all discrimination: Anti-Discrimination Laws (`law_comprehensive_rights`). A ban on some, as EU employment law is: basic protections. Otherwise legal limbo. A country without the technology gets the nearest law it can have |
 | Inheritance | See below |
 | Navy | The Todd and Lindberg ranks: 1 to 3, Capital Fleet; 4, Diplomatic Fleet; the rest, Littoral Defense. Landlocked countries hold the last, which the game doesn't show them |
 | Courts | Constitutional Review in a democracy, but Statutory Courts in the United Kingdom, New Zealand and the Netherlands, where no court can strike down an act of parliament |
@@ -40,8 +40,8 @@ an oligarchy.
 ### Choose a law by what the player reads
 
 **A law's key is often not its name.** Several laws were renamed and kept their keys so that saves still work, so read the title and
-the description in `localization/` (vanilla's are in `vanilla_parsed/localization_english.json`) before giving a law to a country. The first version of this start gave
-`law_equal_inheritance` to 189 countries, the United States among them, and the game calls it Forced Heirship. The other traps:
+the description in `localization/` (vanilla's are in `vanilla_parsed/localization_english.json`) before
+giving a law to a country. The first version of this start gave `law_equal_inheritance` to 189 countries, the United States among them, and the game calls it Forced Heirship. The other traps:
 
 | Key | What the game calls it |
 |---|---|
@@ -62,7 +62,8 @@ One question decides: may a parent leave a grown child who can work out of the w
 | Customary Inheritance | It depends on where you live or which community you belong to: Nigeria, Indonesia, Myanmar, South Sudan, Burundi, Lesotho, Eswatini, and Pacific islands where custom holds most land |
 | Primogeniture & Entail | Tonga: under its constitution land passes to the eldest son, and nobody can sell it |
 
-A federation or a plural system goes by the rule for most of its people: Louisiana and Scotland don't count. The least certain are Belarus, Armenia, Abkhazia and
+A federation or a plural system goes by the rule for most of its people: Louisiana and Scotland don't count.
+The least certain are Belarus, Armenia, Abkhazia and
 Central Asia (taken from Russia's code, whose model they share), Ethiopia and Eritrea, and the customary group outside Indonesia and Myanmar, for which no source was read.
 
 `ruling` names the interest group of the person who governs, from the leaders' table, and a partner. In the countries of
