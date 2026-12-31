@@ -10,7 +10,7 @@ for path in sys.argv[1:]:
     first = {}
     for l in open(path, encoding="utf-8", errors="replace"):
         if "Could not find item in store backend" in l: dlc += 1
-        if "TE_NUCLEAR:" in l: b = l.split("TE_NUCLEAR:", 1)[1].strip(); nukes[re.sub(r"[0-9.,]+", "#", b)[:60]] += 1; ("crisis_open" in b or "nuclear_use" in b) and print("  ", b[:240])
+        if "TE_NUCLEAR:" in l: b = l.split("TE_NUCLEAR:", 1)[1].strip(); nukes[re.sub(r"[0-9.,]+", "#", b)[:60]] += 1; ("crisis_open" in b or "nuclear_use" in b or "type=upkeep" in b) and print("  ", b[:420])
         if "TE_ORGANIZATIONS " in l:
             b = l.split("TE_ORGANIZATIONS ", 1)[1].strip(); orgs[b.split()[0].split("=")[0]] += 1
             if not b.startswith(("census", "joined")): print("   ORG", b[:240])
