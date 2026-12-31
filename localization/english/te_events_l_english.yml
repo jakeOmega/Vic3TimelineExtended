@@ -7151,6 +7151,7 @@
  te_io_events.1.d_con:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a council whose members consult each other, and asks us to take a place in it."
  te_io_events.1.d_def:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it."
  te_io_events.1.d_lg:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that share one of our laws, to win it a place in the rest of the world, and asks us to take a seat in it."
+ te_io_events.1.d_rc:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a society to nurse the wounded of every army and send help wherever disaster strikes. It asks us to take a seat beside friends and rivals alike."
  te_io_events.1.d_std:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a union whose members keep the same standards, and asks us to take a place in it."
  te_io_events.1.d_trd:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for trade among its members, and asks us to take a place in it."
  te_io_events.1.f:0 "The envoy laid the draft charter on the table and said the founding members had left a line blank for us, between two signatures already dry."

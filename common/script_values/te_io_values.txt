@@ -580,6 +580,11 @@ te_io_st_rel = {
 	}
 	multiply = 0.5
 	round = yes
+	# Rivals sit side by side in the Red Cross.
+	if = {
+		limit = { scope:te_io_o = { te_io_is_relief = yes } }
+		value = 0
+	}
 }
 te_io_st_fit = {
 	value = -40
@@ -671,6 +676,30 @@ te_io_why_rome = {
 		add = te_io_lg_rome
 	}
 }
+# What it thinks of rules for war, and whether it knows modern nursing. Scope: country, with scope:te_io_o.
+te_io_why_relief = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_relief = yes } }
+		add = 30
+		if = {
+			limit = { te_io_rc_level <= 0 }
+			add = -50
+		}
+		else_if = {
+			limit = { te_io_rc_level = 2 }
+			add = 5
+		}
+		else_if = {
+			limit = { te_io_rc_level >= 3 }
+			add = 15
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = modern_nursing } }
+			add = -25
+		}
+	}
+}
 te_io_st_need = {
 	value = te_io_why_shared
 	add = te_io_why_rival
@@ -679,6 +708,7 @@ te_io_st_need = {
 	add = te_io_why_standards
 	add = te_io_why_cause
 	add = te_io_why_rome
+	add = te_io_why_relief
 }
 
 # What speaks against it. Another of the same purpose, unless this one has the better bonus or
@@ -747,6 +777,7 @@ te_io_why_war = {
 	if = {
 		limit = {
 			scope:te_io_o = {
+				te_io_is_relief = no
 				any_in_list = { variable = te_io_m has_war_with = scope:te_io_c }
 			}
 		}
@@ -1410,6 +1441,14 @@ te_io_op_rel = {
 			multiply = 0.5
 		}
 	}
+	# A convention is judged by what it says, and little by whose idea it is.
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 10 }
+		add = {
+			value = "relations(scope:te_io_subj)"
+			multiply = 0.2
+		}
+	}
 	# An embargo keeps relations down by itself, so they count for less in lifting one.
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 8 }
@@ -1532,6 +1571,10 @@ te_io_op_need = {
 			add = 15
 		}
 	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 10 }
+		add = te_io_rc_view
+	}
 	# A standard is worth keeping for the trade it opens: that of the largest economy among them the most.
 	else_if = {
 		limit = {
@@ -1566,6 +1609,28 @@ te_io_op_ties = {
 		if = {
 			limit = { has_diplomatic_pact = { who = scope:te_io_subj type = rivalry } }
 			add = -60
+		}
+	}
+	# The Red Cross judges how it wages war, and not on whom.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 4
+			scope:te_io_o = { te_io_is_relief = yes }
+		}
+		if = {
+			limit = {
+				scope:te_io_subj = { te_io_rc_level <= 0 }
+			}
+			add = 30
+		}
+		if = {
+			limit = {
+				scope:te_io_subj = {
+					has_variable = te_aw_city_run
+					var:te_aw_city_run > 0
+				}
+			}
+			add = 30
 		}
 	}
 	else_if = {
@@ -1739,7 +1804,10 @@ te_io_op_base = {
 		}
 	}
 	else_if = {
-		limit = { scope:te_io_o.var:te_io_mt >= 3 }
+		limit = {
+			scope:te_io_o.var:te_io_mt >= 3
+			scope:te_io_o.var:te_io_mt <= 9
+		}
 		add = -20
 	}
 }
@@ -2094,6 +2162,7 @@ te_io_pk_count = {
 	add = te_io_pk_3_now
 	add = te_io_pk_4_now
 	add = te_io_pk_6_now
+	add = te_io_pk_7_now
 }
 # The parts of the world chosen: the founder's own continent whole, or, narrowed (te_io_pf), its own
 # part of it; and any others.

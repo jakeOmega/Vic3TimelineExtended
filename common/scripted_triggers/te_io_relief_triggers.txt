@@ -1,0 +1,122 @@
+﻿# ============================================================================
+# THE RED CROSS: triggers
+# (docs/systems/mod_systems/red_cross.md)
+# ============================================================================
+
+# The organization is the Red Cross (purpose 7): it raises money for countries struck by a disaster, and its members agree
+# on limits to war. Scope: organization.
+te_io_is_relief = { te_io_does = { K = 7 } }
+
+# The world has none yet. Scope: any.
+te_io_rc_absent = {
+	NOT = {
+		global_var:te_io_store ?= {
+			has_variable_list = te_io_all
+			any_in_list = {
+				variable = te_io_all
+				te_io_is_relief = yes
+			}
+		}
+	}
+}
+# The country sits in it. Scope: country.
+te_io_rc_member = {
+	save_temporary_scope_as = te_io_tr
+	has_variable = te_io_v_seat
+	global_var:te_io_store ?= {
+		has_variable_list = te_io_all
+		any_in_list = {
+			variable = te_io_all
+			te_io_is_relief = yes
+			is_target_in_variable_list = { name = te_io_m target = scope:te_io_tr }
+		}
+	}
+}
+# For the founding page's button. Scope: country, with scope:te_io_o.
+te_io_btn_relief = {
+	trigger_if = {
+		limit = { scope:te_io_o = { te_io_is_relief = yes } }
+		custom_tooltip = {
+			text = te_io_need_relief
+			te_io_rc_absent = yes
+		}
+	}
+}
+# An AI country would found it: at peace, no great power, and no believer in total war. Scope: country.
+te_io_rc_ai_would = {
+	te_io_tech_for = { K = 7 }
+	te_io_rc_absent = yes
+	is_at_war = no
+	country_rank < rank_value:great_power
+	te_io_rc_level >= 1
+}
+
+# ---- what an appeal is for ------------------------------------------------------
+# The state is struck: 1 a famine, 2 an epidemic, 3 an earthquake, 4 a flood or a storm, 5 bombed cities. Scope: state.
+te_io_rc_struck_1 = {
+	any_scope_pop = {
+		is_in_severe_starvation = yes
+		total_size >= 5000
+	}
+}
+te_io_rc_struck_2 = {
+	state_region = { has_harvest_condition = disease_outbreak }
+}
+te_io_rc_struck_3 = {
+	state_region = {
+		OR = {
+			has_harvest_condition = earthquake
+			has_harvest_condition = tsunami
+		}
+	}
+}
+te_io_rc_struck_4 = {
+	state_region = {
+		OR = {
+			has_harvest_condition = flood
+			has_harvest_condition = cyclone
+			has_harvest_condition = wildfire
+		}
+	}
+}
+te_io_rc_struck_5 = {
+	has_variable = te_aw_city
+	var:te_aw_city >= 0.1
+}
+te_io_rc_struck = {
+	OR = {
+		te_io_rc_struck_5 = yes
+		te_io_rc_struck_2 = yes
+		te_io_rc_struck_3 = yes
+		te_io_rc_struck_4 = yes
+		te_io_rc_struck_1 = yes
+	}
+}
+# The members can appeal for the country: some state of it is struck, and they haven't in the last three years. Scope: country.
+te_io_rc_calls = {
+	NOT = { is_country_type = decentralized }
+	NOT = { has_variable = te_io_rcc }
+	any_scope_state = { te_io_rc_struck = yes }
+}
+# An appeal is open. Scope: organization.
+te_io_rc_open = {
+	has_variable = te_io_rct
+	var:te_io_rca ?= { is_country_alive = yes }
+}
+# The country pays for the appeal in hand: it isn't for itself. Scope: country, with scope:te_io_o.
+te_io_rc_gives = {
+	save_temporary_scope_as = te_io_tg
+	te_io_brought = no
+	te_io_rc_giving > 0
+	scope:te_io_o = {
+		te_io_rc_open = yes
+		NOT = { var:te_io_rca ?= scope:te_io_tg }
+	}
+}
+
+# ---- conventions ----------------------------------------------------------------
+# The country could move the next one: it keeps to it already. Scope: country, with scope:te_io_o.
+te_io_rc_can_move = {
+	scope:te_io_o.te_io_rc_next > 0
+	te_io_rc_level >= scope:te_io_o.te_io_rc_next
+}
