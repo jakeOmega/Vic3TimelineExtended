@@ -4,8 +4,8 @@ te_mw_home_full = 1.5
 # Where the pull of home is spent, and the slide to the end begins: this part of the country in enemy hands.
 te_mw_home_fade = 0.5
 te_mw_collapse_full = -4
-# Overwhelming odds: from three times the other side's army strength they begin to tell, at ten times nothing holds.
-te_mw_odds_from = 3
+# Overwhelming odds: from five times the other side's army strength they begin to tell, at ten times nothing holds.
+te_mw_odds_from = 5
 te_mw_odds_full = 10
 # Extra ground a won battle takes at full odds, times te_mw_breakthrough_modifier's +100%.
 # A state falls whole at 400 points; a win brings about 100, times 1 plus unit_occupation_mult. With guided weapons' 0.5 that is
