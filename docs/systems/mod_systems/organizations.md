@@ -496,3 +496,8 @@ while other notices overwrite those, so they name countries (saved scopes) and t
 ## On the Map
 
 The map button beside an organization's name shows it in the Map Room (119): members, subjects brought in, whom it acts against and whom it votes on ([`journal_map_modes.md`](journal_map_modes.md) § The Systems' Maps).
+
+## A Danger the Members Share
+
+`te_io_threat` says whether an organization stands against a country. How much its members *fear* an outsider together has a measure of its
+own, `te_shared_threat_measure` (`power_blocs.md` § "The shared threat"), which takes any list of countries. Organizations don't read it yet.
