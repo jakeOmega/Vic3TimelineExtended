@@ -1272,28 +1272,50 @@ class DuesTest(unittest.TestCase):
 
     @staticmethod
     def month(members, use, rate, fund=0.0):
-        """te_io_dues_reckon and te_io_dues_collect in numbers. members: (gdp, people, in default)."""
+        """te_io_dues_reckon and te_io_dues_collect in numbers. members: (gdp, people, in default) and, for an
+        unrecognized one, True."""
+        known = [not any(m[3:]) for m in members]
+        members = [m[:3] for m in members]
         mean = sum(g for g, _, _ in members) / sum(p for _, p, _ in members)
         dues = sum(g / 1200 * rate for g, _, d in members if not d)
         lags = [max(p * mean - g, 0) for g, p, _ in members]
-        aid = [min(lag / max(sum(lags), 1e-9) * dues, g / 600) for lag, (g, _, _) in zip(lags, members)]
+        every, theirs = sum(lags), sum(lag for lag, k in zip(lags, known) if k)
+        rest = 1 + (theirs - every) / max(every, 1e-9) * 0.1
+        part = [lag / max(theirs, 1e-9) * rest if k else lag / max(every, 1e-9) * 0.1 for lag, k in zip(lags, known)]
+        aid = [min(p * dues, g / 600) for p, (g, _, _) in zip(part, members)]
         asked = {1: sum(aid) / dues, 2: (dues * 60 - fund) / dues, 3: 1}[use]
         asked = min(max(asked, 0), 1)
         return dues * asked, aid, asked
 
     def test_what_is_paid_is_what_is_got(self):
         for members in ([(5e8, 2e7, False), (1e7, 3e7, False), (9e7, 1e7, True)], [(1e9, 1e6, False), (1e6, 5e5, False)],
-                        [(1e8, 1e7, False), (2e8, 2e7, False)]):
+                        [(1e8, 1e7, False), (2e8, 2e7, False)],
+                        [(5e8, 2e7, False), (1e8, 3e8, False, True), (9e6, 3e6, False)],
+                        [(5e8, 2e7, False), (1e8, 3e8, False, True)]):
             for rate in (0.1, 0.25):
                 paid, aid, _ = self.month(members, 1, rate)
                 self.assertAlmostEqual(paid, sum(aid), places=2)
         self.assertEqual(self.month([(1e8, 1e7, False)], 2, 0.1, fund=1e8 / 1200 * 0.1 * 60)[0], 0)
 
+    def test_an_unrecognized_member_gets_a_tenth_of_its_share(self):
+        rich, poor, vast = (3e9, 2e7, False), (5e8, 2e7, False), (1e9, 1e8, False)
+        _, before, _ = self.month([rich, poor, vast], 1, 0.1)
+        paid, after, _ = self.month([rich, poor, vast + (True,)], 1, 0.1)
+        self.assertAlmostEqual(after[2], before[2] / 10, places=4)
+        self.assertGreater(after[1], before[1])
+        self.assertAlmostEqual(paid, sum(after), places=2)
+        # With no recognized member to take the rest, everyone pays less.
+        self.assertLess(self.month([rich, vast + (True,)], 1, 0.1)[2], 0.11)
+        self.assertRegex(VALUES, r"te_io_unrec_part = 0\.1\b")
+        self.assertIn("a tenth", LOC["te_io_u_16_1_tt"])
+        for name in ("te_io_aid_now", "te_io_dues_good_1"):
+            self.assertIn("limit = { is_country_type = unrecognized }", " ".join(block(VALUES, name).split()))
+
     def test_the_script_is_that_sum(self):
         one = lambda name: " ".join(block(VALUES, name).split())
         self.assertEqual(one("te_io_due_full"), "value = gdp divide = 1200 multiply = scope:te_io_o.te_io_dues_rate")
         self.assertEqual(one("te_io_due_now"), "value = te_io_due_full multiply = scope:te_io_o.var:te_io_dq")
-        self.assertIn("multiply = scope:te_io_o.var:te_io_dp max = te_io_aid_most", one("te_io_aid_now"))
+        self.assertIn("multiply = scope:te_io_o.var:te_io_dp } max = te_io_aid_most", one("te_io_aid_now"))
         self.assertEqual(one("te_io_aid_most"), "value = gdp divide = 600")
         self.assertIn("add = te_io_aid_now } divide = var:te_io_dp", one("te_io_dues_asked"))
         self.assertIn("min = 0 max = 1", one("te_io_dues_asked"))

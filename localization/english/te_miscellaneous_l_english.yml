@@ -14261,7 +14261,7 @@
  te_io_u_15_tt:0 "#header $te_io_u_15$#!\nWhat each member pays from its treasury every month. A country in [concept_default] pays nothing."
  te_io_u_16:0 "Dues Pay For"
  te_io_u_16_1:0 "Poorer Members"
- te_io_u_16_1_tt:0 "#header $te_io_u_16$: $te_io_u_16_1$#!\nThe dues go to every member with less [concept_gdp] per person than the members have together. The more people a member has and the further behind it is, the larger its part. A member gets at most #positive_value 2%#! of its GDP a year. If the poorer members can take no more, the dues fall."
+ te_io_u_16_1_tt:0 "#header $te_io_u_16$: $te_io_u_16_1$#!\nThe dues go to every member with less [concept_gdp] per person than the members have together. The more people a member has and the further behind it is, the larger its part. An [concept_unrecognized_power] gets only #v a tenth#! of its part, and recognized members share the rest. A member gets at most #positive_value 2%#! of its GDP a year. If the poorer members can take no more, the dues fall."
  te_io_u_16_2:0 "Members Attacked"
  te_io_u_16_2_tt:0 "#header $te_io_u_16$: $te_io_u_16_2$#!\nThe dues fill a fund. While a member is under attack, the fund pays it #positive_value 5%#! of its [concept_gdp] a year. The fund holds at most five years of dues, and a full fund asks for none. If the fund ends, its money returns to the members, by the size of their economies."
  te_io_u_16_3:0 "Strength"

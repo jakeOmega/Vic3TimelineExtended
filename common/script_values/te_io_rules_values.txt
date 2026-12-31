@@ -219,15 +219,52 @@ te_io_lag_sum = {
 		add = te_io_lag
 	}
 }
+# The same of the recognized members alone.
+te_io_lag_known_sum = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = {
+			te_io_brought = no
+			NOT = { is_country_type = unrecognized }
+		}
+		add = te_io_lag
+	}
+}
+# The part of its share that an unrecognized member gets (owner, 2026-12-31: China shouldn't take most
+# of the dues in the 1800s, but may once it is recognized).
+te_io_unrec_part = 0.1
 # A poorer member's part of the month's dues, by its people and how far behind they are, at most
-# 2% of its own GDP a year. Scope: country, with scope:te_io_o.
+# 2% of its own GDP a year. An unrecognized one gets a tenth of that part, and the recognized ones share
+# the rest. Scope: country, with scope:te_io_o.
 te_io_aid_now = {
 	value = te_io_lag
-	divide = {
-		value = scope:te_io_o.var:te_io_dg
-		min = 1
+	if = {
+		limit = { is_country_type = unrecognized }
+		divide = {
+			value = scope:te_io_o.var:te_io_dg
+			min = 1
+		}
+		multiply = te_io_unrec_part
+		multiply = scope:te_io_o.var:te_io_dp
 	}
-	multiply = scope:te_io_o.var:te_io_dp
+	else = {
+		divide = {
+			value = scope:te_io_o.var:te_io_dh
+			min = 1
+		}
+		multiply = {
+			value = scope:te_io_o.var:te_io_dh
+			subtract = scope:te_io_o.var:te_io_dg
+			divide = {
+				value = scope:te_io_o.var:te_io_dg
+				min = 1
+			}
+			multiply = te_io_unrec_part
+			add = 1
+		}
+		multiply = scope:te_io_o.var:te_io_dp
+	}
 	max = te_io_aid_most
 }
 te_io_aid_most = {
@@ -312,6 +349,10 @@ te_io_dues_good_1 = {
 	value = te_io_behind
 	multiply = 80
 	max = 50
+	if = {
+		limit = { is_country_type = unrecognized }
+		multiply = te_io_unrec_part
+	}
 	if = {
 		limit = { te_io_behind <= 0 }
 		value = {

@@ -204,6 +204,8 @@ proposal, not yet seen in game.
   A member in default pays nothing, and neither does a subject that came in with its overlord.
 - **Poorer members:** shared by people times how far GDP per person falls short of the members' together (`te_io_lag`), at most 2% of a member's own GDP a year. If
   they can't take it all, everyone's dues fall (`te_io_dq`).
+  An unrecognized member gets a tenth of its share (`te_io_unrec_part`), and the recognized ones divide the rest; if there are none, the dues fall to what the unrecognized get.
+  Otherwise China took more than half the pot in 1836 (owner, 2026-12-31). It still pays its dues in full.
 - **Members under attack:** a fund (`te_io_fu`) of at most five years of dues pays one that is attacked (`te_io_pa`) 5% of its GDP a year. It goes back by
   the size of the members' economies when the dues or their use change, or the organization ends.
 - **Strength** was the owner's idea (2026-12-30).

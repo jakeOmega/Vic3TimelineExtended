@@ -886,7 +886,7 @@ they do depends on what the members chose:
 
 | Dues pay for | What happens to the money |
 |---|---|
-| Poorer members | It goes to those with less GDP per person than the members have together, up to 2% of a member's GDP a year |
+| Poorer members | It goes to those with less GDP per person than the members have together, up to 2% of a member's GDP a year. An unrecognized member gets a tenth of its share, and the recognized ones divide the rest |
 | Members under attack | It builds up a fund of up to five years of dues, and an attacked member draws 5% of its GDP a year while the money lasts. The fund is shared out again if the members drop it |
 | Strength | The organization spends it on itself, and nobody gets it back |
 

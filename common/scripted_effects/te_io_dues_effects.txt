@@ -10,6 +10,7 @@
 #   te_io_dq   the part of it that is asked, 0 to 1: a full fund asks nothing, and the poorer
 #              members can take only so much
 #   te_io_dg   how far the poorer members fall short of te_io_ga, together, in thousands
+#   te_io_dh   the part of that which is the recognized members'
 #   te_io_fu   the fund for members under attack
 # The money goes from treasury to treasury, so no sum is rounded. What dues pay for strength is
 # spent. Every effect here reads scope:te_io_o.
@@ -50,6 +51,7 @@ te_io_dues_month = {
 te_io_dues_reckon = {
 	set_variable = { name = te_io_dp value = te_io_dues_sum }
 	set_variable = { name = te_io_dg value = te_io_lag_sum }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_count sets it before there can be dues
+	set_variable = { name = te_io_dh value = te_io_lag_known_sum }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_count sets it before there can be dues
 	set_variable = { name = te_io_dq value = te_io_dues_asked }  # REVIEWED 2026-12-30 (tooltip_walk_new): the lines above set what it reads
 }
 te_io_dues_collect = {
