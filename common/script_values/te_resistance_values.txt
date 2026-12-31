@@ -81,6 +81,33 @@ te_ins_st_kin_now = {
 	}
 	max = 1
 }
+# The occupier's culture, in points before raids and reprisals (te_ins_st_culture): its share of
+# the world's culture, in percent, x its reach into the occupied country, and 5 more where it kept
+# a Cultural Institute until the war (ch_institute_war_hosts). The institute counts in the reach as
+# well, as it did while it stood. SCOPE: state; scope:te_ins_e, which is scope:ch_reach_src too.
+te_ins_culture_institute = 5
+te_ins_culture_most = 15
+te_ins_st_culture_now = {
+	value = 0
+	if = {
+		limit = {
+			te_cultural_hegemony_on = yes
+			scope:te_ins_e = { has_variable = ch_total }
+		}
+		value = owner.ch_reach_from_src
+		if = {
+			limit = { te_ins_had_institute = yes }
+			add = ch_institute_reach
+		}
+		multiply = scope:te_ins_e.var:ch_total
+		if = {
+			limit = { te_ins_had_institute = yes }
+			add = te_ins_culture_institute
+		}
+	}
+	min = 0
+	max = te_ins_culture_most
+}
 te_ins_st_poor_now = {
 	value = 0
 	every_scope_pop = {
@@ -157,6 +184,41 @@ te_ins_st_kin = {
 	value = te_ins_st_kin_share
 	multiply = -40
 }
+# The occupier's culture, less what it has used up: all of it once half the city is bombed out, or
+# once reprisals have raised the lowest level by 15 (18 months of them). With kin it takes off no
+# more than kin can alone.
+te_ins_culture_bombed_out = 0.5
+te_ins_culture_floor_out = 15
+te_ins_st_culture_left = {
+	value = 1
+	subtract = {
+		value = te_aw_city_now
+		divide = te_ins_culture_bombed_out
+	}
+	subtract = {
+		value = te_ins_st_floor
+		divide = te_ins_culture_floor_out
+	}
+	min = 0
+}
+te_ins_st_culture_room = {
+	value = te_ins_st_kin
+	add = 40
+	min = 0
+}
+te_ins_st_culture_points = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_s_culture }
+		value = var:te_ins_s_culture
+		multiply = te_ins_st_culture_left
+	}
+	max = te_ins_st_culture_room
+}
+te_ins_st_culture = {
+	value = te_ins_st_culture_points
+	multiply = -1
+}
 # Rebellions' cover (te_reb_ground_generated.txt), 0 to 15.
 te_ins_st_ground = {
 	value = te_reb_ground_now
@@ -213,6 +275,7 @@ te_ins_st_base = {
 	value = te_ins_st_land
 	add = te_ins_st_people
 	add = te_ins_st_kin
+	add = te_ins_st_culture
 	add = te_ins_st_ground
 	add = te_ins_st_army
 	add = te_ins_st_arms
@@ -529,6 +592,13 @@ te_ins_a_kin_now = {
 		value = var:te_ins_a_kin
 	}
 }
+te_ins_a_culture_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_a_culture }
+		value = var:te_ins_a_culture
+	}
+}
 te_ins_a_ground_now = {
 	value = 0
 	if = {
@@ -623,6 +693,7 @@ te_ins_a_limit_now = {
 	subtract = te_ins_a_land_now
 	subtract = te_ins_a_people_now
 	subtract = te_ins_a_kin_now
+	subtract = te_ins_a_culture_now
 	subtract = te_ins_a_ground_now
 	subtract = te_ins_a_army_now
 	subtract = te_ins_a_arms_now
@@ -785,6 +856,13 @@ te_ins_w_a_kin = {
 	if = {
 		limit = { exists = var:te_ins_worst_in }
 		value = var:te_ins_worst_in.te_ins_a_kin_now
+	}
+}
+te_ins_w_a_culture = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_a_culture_now
 	}
 }
 te_ins_w_a_ground = {

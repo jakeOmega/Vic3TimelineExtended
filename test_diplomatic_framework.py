@@ -109,8 +109,18 @@ class CohesionTest(unittest.TestCase):
         cohesion = bare(body[body.index("\tcohesion = {"):body.index("\tai_weight = {")])
         terms = Counter(re.findall(r"add = (te_df_coh_\w+)", cohesion))
         self.assertEqual(terms, Counter({f"te_df_coh_{t}": 1 for t in
-                                         ("base", "years", "currency", "legitimacy", "threat", "size")}))
+                                         ("base", "years", "currency", "principle", "legitimacy", "threat", "size")}))
         self.assertNotIn("power_bloc_cohesion_per_member_add", body, "te_df_coh_size counts the members")
+
+    def test_the_currency_counts_once(self):
+        """What Monetary Union pays a member, the union takes back at the same tier."""
+        principles = text(COMMON / "power_bloc_principles" / "extra_power_bloc_principles.txt")
+        for tier in range(1, 6):
+            paid = re.search(r"power_bloc_cohesion_per_member_add = (\d+)",
+                             bare(block(principles, f"principle_monetary_union_{tier}")))
+            taken = {1: 0, 5: self.c["te_df_mon_per_member_5"]}.get(tier, self.c["te_df_mon_per_member"])
+            with self.subTest(tier=tier):
+                self.assertEqual(float(paid.group(1)) if paid else 0, taken)
 
     def test_the_threat_fades_over_five_years(self):
         self.assertAlmostEqual(100 / -self.c["te_df_threat_fade"], 60, delta=1)

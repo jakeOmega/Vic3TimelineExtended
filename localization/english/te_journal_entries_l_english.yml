@@ -3265,7 +3265,7 @@
  je_te_air_war_invalid_conclusion_desc:0 "The war is over, or bombers no longer reach anyone in it."
  je_te_air_war_no_reach:0 "Our bombers can't reach any enemy."
  je_te_air_war_no_wings:0 "We have no [concept_te_aw_wing] of our own. Only our Military Bases, and the wings of neighbors who fight beside us, defend our states."
- je_te_air_war_reason:0 "Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide how many of its [concept_te_aw_wing] will bomb an enemy, and how many will stay home to meet the enemy's.\n\nTheir missions are set in the Military panel's $te_military_tab_air_war$ tab."
+ je_te_air_war_reason:0 "Bombers can pass over the armies and strike the factories, railways, power stations and cities behind them. Each government must decide how many of its [concept_te_aw_wing] will bomb an enemy, and how many will stay home to meet the enemy's.\n\nTheir missions are set in the Military panel's $te_military_tab_air_war$ tab."
  je_te_cease_fire_line:0 "The Cease-Fire Line"
  je_te_cease_fire_line_invalid_conclusion_desc:0 "The cease-fire line is gone."
  je_te_cease_fire_line_reason:0 "An armistice stopped a war without settling it. Soldiers of both countries still stand on either side of the line, and neither government has said that the line is its border."
