@@ -8442,6 +8442,24 @@
  te_treaty_ai.3.t:0 "A Donor's Second Thoughts"
 
 #
+# TE_TV
+#
+ te_tv.1.a:0 "Let them film"
+ te_tv.1.b:0 "Send them with the troops"
+ te_tv.1.c:0 "Keep them away"
+ te_tv.1.d:0 "Our people are watching the war with [ROOT.GetCountry.MakeScope.Var('te_tv_foe_who').GetCountry.GetName], and many of them now object to how we fight it. Their [concept_te_conduct] figure for us is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_own_now')|0]#!, and what the enemy has done excuses only part of it.\n\nThis costs us [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support] a week. The army asks what the cameras may film."
+ te_tv.1.e:0 "Decide it for every war"
+ te_tv.1.e_tt:0 "We choose an order that stands in every war. It can be changed in the Nation tab, under Governance."
+ te_tv.1.f:0 "The film arrived by courier in the morning and was shown that evening, after the weather. It ran for four minutes: a street with no roofs, a line of people with buckets, and a woman who told the reporter the names of her neighbors."
+ te_tv.1.t:0 "Pictures from the Front"
+ te_tv.2.a:0 "They may film in every war"
+ te_tv.2.b:0 "They travel with the troops"
+ te_tv.2.c:0 "No cameras at the front"
+ te_tv.2.d:0 "The army wants one rule for reporters at the front, in this war and in later ones. It would stand until we change it in the Nation tab, and we would not be asked again."
+ te_tv.2.f:0 "The draft order is two pages long. The first sets out who may issue a pass, and the second lists what may not be photographed: maps, radio sets, the wounded before their families are told."
+ te_tv.2.t:0 "The Order for the Cameras"
+
+#
 # TE_UNION
 #
  te_union.1.a:0 "Our future is in the union."

@@ -42,6 +42,7 @@ Vanilla 1.14 computes each country's weekly war support change in `common/script
 | Resistance | root occupies `var:te_ins_worst_in`, which fights in `scope:war`: "Resistance in the land we occupy" | −0.5 x that country's Resistance / 100, in full once half its people are held |
 | Resistance | root is occupied and its occupier fights in `scope:war`: "Fighting on under occupation" | +1 x the share of its people held x Resistance / 100 |
 | Strategic air war | root's cities are bombed by `var:te_aw_by`, which fights in `scope:war`: "Our cities are bombed" ([air_war.md](air_war.md)) | national city damage (0 to 1) x −3 at first, fading to −1 over a year |
+| War in the News | root's Conduct is worse than two thirds of the worst enemy's in `scope:war`: "War in the News" ([war_news.md](war_news.md)) | -0.5 x objection / 100 x War Reporting, at most -0.5 |
 | Modern wars | root knows War Propaganda, defends its own soil in `scope:war` (`te_mw_defends_home`) and less than half of it is occupied: "Defending our own soil" ([Modern Wars](#modern-wars)) | +1.5, falling to 0 as `enemy_occupation` reaches half |
 | Modern wars | root knows War Propaganda and more than half of it is occupied: "Most of the country is lost" | 0 at half, −4 when all of it is |
 | Modern wars | an enemy holds some of root's land and `te_mw_odds_against` is over 3: "Invaded against overwhelming odds" | 0 at three times root's side's army strength, −10 at ten times |

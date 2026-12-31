@@ -156,6 +156,7 @@ INJECT:law_protected_speech = {
 	modifier = {
 		country_colonial_stability_drift_add = -0.2
 		country_colonial_garrison_effectiveness_add = -0.4
+		country_te_war_reporting_mult = 0.25
 	}
 }
 

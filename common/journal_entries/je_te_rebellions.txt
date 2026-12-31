@@ -34,7 +34,7 @@ je_te_rebellions = {
 	}
 	scaling_modifiers_while_active = {
 		modifier = te_reb_campaign_modifier
-		value = { value = te_reb_v_campaign }
+		value = { value = te_tv_campaign_felt }
 	}
 
 	status_desc = {

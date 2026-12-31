@@ -1702,6 +1702,7 @@ law_state_secrets = {
 		# Private Actors (the owner, 2026-12-04: "state secrets should reduce it"), a first guess: the yearly chance
 		# that a captured regulator is exposed (te_pa_expose_reg_value, te_pa_trust_values.txt)
 		country_captured_regulator_exposure_add = -10
+		country_te_war_reporting_mult = -0.15
 	}
 
 	ai_enact_weight_modifier = {
@@ -1761,6 +1762,7 @@ law_freedom_of_information = {
 		# regulators"), a first guess, half Open Government's: the yearly chance that a captured regulator is exposed
 		# (te_pa_expose_reg_value)
 		country_captured_regulator_exposure_add = 5
+		country_te_war_reporting_mult = 0.1
 	}
 
 	ai_enact_weight_modifier = {
@@ -1802,6 +1804,7 @@ law_open_government = {
 		country_pv_pat_legit_add = 3
 		country_pv_media_cost_mult = 0.25
 		country_pv_media_legit_add = 2
+		country_te_war_reporting_mult = 0.1
 	}
 
 	ai_enact_weight_modifier = {
@@ -3798,6 +3801,7 @@ law_state_controlled_internet = {
 		country_war_support_battles_decrease_mult = -0.2
 		country_pv_media_cost_mult = -0.25
 		country_pv_thr_cost_mult = -0.25
+		country_te_war_reporting_mult = -0.2
 	}
 
 	ai_enact_weight_modifier = {
@@ -5099,6 +5103,7 @@ law_ministry_of_propaganda = {
 		country_war_support_battles_decrease_mult = -0.15
 		country_pv_media_cost_mult = -0.25
 		country_pv_thr_cost_mult = -0.25
+		country_te_war_reporting_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
