@@ -99,6 +99,14 @@ Fleets and armies themselves open with full supplies. In game 30, the first with
 North Korea's stayed smaller, 95 of 130: its yard has a fifth of its workers. That still carries its whole fleet 700 out, and the
 stock stays at 130, since a smaller one would shrink too. North Korea was past its debt limit by July in game 25 as well, without a yard.
 
+**In test game 33 two pools shrank all year**, North Korea's from 130 to 31 and Iran's from 110 to 29, because their yards stood nearly empty:
+
+- **Iran** had opened with a full shipyard in Fars until the economy was worked out again for that game (PR 3401), which left it without one. So it
+  got a yard at its fleet's base in Laristan, where everybody already has a job: 1% of its posts were filled. The `yard` column of
+  `data/supply_ships.csv` now names Fars for Iran, for as long as the economy gives it none. The other new yards fill about half their posts, which is enough.
+- **North Korea** lacks the goods a yard needs (three quarters of them in July) and is past its debt limit, so 13% of the posts are filled.
+  That is the country as it is, and stays. 31 ships carry its whole fleet about 240 out. The check will go on naming it.
+
 The check `modern_start_supply_ships` in April and September says whether the pools are kept up, and logs the idle ships of four countries. An AI that has over 1.5 times what it wants stops building, and over twice, scraps ten at a time.
 
 ## Nuclear weapons
