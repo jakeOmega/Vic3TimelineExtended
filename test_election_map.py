@@ -65,6 +65,8 @@ class CountTest(unittest.TestCase):
         self.assertEqual(len(added), 1)
         self.assertIn("te_el_wealth_strength", added[0])
         self.assertNotIn("te_el_vote", added[0])
+        # It scales every profession alike, and at 0 it would blank the map
+        self.assertNotIn("state_political_strength_from_wealth_mult", text(EFFECTS))
 
     def test_every_profession_leans_somewhere(self):
         table = leans()

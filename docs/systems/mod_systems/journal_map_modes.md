@@ -866,8 +866,8 @@ of the state's people (the tenth pass).
   shares without them, and the parties of the well-off polled 8 to 13 points too much: in the 2026 start's US the
   Republicans had 59% of New York against a real 52%. Without them the mean error by state is 3.7 points in the US, 3 to 4 in
   France, Germany and Australia, 6.6 in Britain and 8.8 in Japan.
-- On a model of made-up states it named the right leader in 87% (Landed Voting, rich country) to 99% of them
-  (Universal Suffrage, poor one), where strength alone managed 29% to 96%.
+- On a model of made-up states in 1900 it names the right leader in 91% under Wealth Voting, 89% under Census and Landed
+  Voting and 85% under Universal Suffrage; with the votes in the strengths it was 86%, 64%, 84% and 37%.
 
 ## The See-Through Page
 

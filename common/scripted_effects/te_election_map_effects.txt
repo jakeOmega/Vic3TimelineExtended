@@ -169,7 +169,8 @@ te_el_forget = {
 
 # State scope: each profession's political strength and its votes, thousands of people at a time. The strength leaves the
 # votes out, as the groups' shares it is fitted to do: with them in, the parties of the well-off polled some 10 points
-# too much (a 2026 save, 2026-12-31).
+# too much (a 2026 save, 2026-12-31). state_political_strength_from_wealth_mult is left out: it scales a state's professions
+# alike, so it changes no share, and laws can take it to 0, which would blank the map.
 te_el_walk = {
 	set_local_variable = { name = te_el_s_aristocrats value = 0 }
 	set_local_variable = { name = te_el_v_aristocrats value = 0 }
@@ -202,7 +203,6 @@ te_el_walk = {
 	set_local_variable = { name = te_el_s_slaves value = 0 }
 	set_local_variable = { name = te_el_v_slaves value = 0 }
 	set_local_variable = { name = te_el_deps value = modifier:state_dependent_political_participation_add }
-	set_local_variable = { name = te_el_rich value = { value = 1 add = modifier:state_political_strength_from_wealth_mult min = 0 } }
 	every_scope_pop = {
 		if = {
 			limit = { pop_acceptance >= acceptance_status_5 }
@@ -372,7 +372,6 @@ te_el_add = {
 		name = te_el_s_$K$
 		add = {
 			value = te_el_wealth_strength
-			multiply = local_var:te_el_rich
 			multiply = local_var:te_el_n
 		}
 	}
