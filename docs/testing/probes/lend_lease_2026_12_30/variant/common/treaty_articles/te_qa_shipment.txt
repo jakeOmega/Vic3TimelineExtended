@@ -1,0 +1,18 @@
+﻿# The mod's te_arms_shipment, without its gate: does it sign beside a goods_transfer, and give the influence back?
+te_qa_shipment = {
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/goods_transfer_treaties.dds"
+	kind = directed
+	cost = 0
+	flags = { friendly }
+	maintenance_paid_by = source_country
+	usage_limit = once_per_side
+	source_modifier = {
+		country_influence_add = 10
+	}
+	ai = {
+		treaty_categories = { other }
+		article_ai_usage = { offer }
+		evaluation_chance = { value = 0 }
+		inherent_accept_score = { value = 1000 }
+	}
+}

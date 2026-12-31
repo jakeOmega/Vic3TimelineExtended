@@ -181,7 +181,7 @@
  te_px_offer_action_proposal_declined_desc:0 "[TARGET_COUNTRY.GetName] has refused our arms."
  te_px_offer_action_proposal_declined_name:0 "Arms Refused"
  te_px_offer_action_proposal_notification_desc:0 "[INITIATOR_COUNTRY.GetName] offers us arms and money for our war."
- te_px_offer_action_proposal_notification_effects_desc:0 "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation]."
+ te_px_offer_action_proposal_notification_effects_desc:0 "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. Weapons are shipped to our [concept_market] where goods can reach it. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation]."
  te_px_offer_action_proposal_notification_name:0 "Arms Offered"
  te_px_rebels_action_pact_desc:0 "[SCOPE.sCountry('country').GetName] is arming rebels in [SCOPE.sCountry('target_country').GetName]."
  te_rc_technology_embargo_pact_desc:0 "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo."

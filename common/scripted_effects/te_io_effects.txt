@@ -2025,7 +2025,8 @@ te_io_motion_end = {
 # A motion settled goes on the organization's record, te_io_hl, newest last and five at
 # most, while a player may read it: a container with what it was (te_io_mt), whom it was
 # about (te_io_mw), the votes (te_io_y, te_io_x), the year, whether it carried (te_io_hc) and
-# the list of who voted against (te_io_vn). The country it was about remembers: 5 better
+# the list of who voted against (te_io_vn); te_io_hg marks a league's, as a record has no
+# purpose of its own. The country it was about remembers: 5 better
 # with each that voted its way, 5 worse with the rest. Scope: organization, saved as te_io_o,
 # with scope:te_io_c the country it is about.
 te_io_record = {
@@ -2063,6 +2064,10 @@ te_io_record_fill = {
 		if = {
 			limit = { scope:te_io_o = { has_variable = te_io_ms } }
 			set_variable = { name = te_io_ms value = scope:te_io_o.var:te_io_ms }
+		}
+		if = {
+			limit = { scope:te_io_o = { te_io_is_league = yes } }
+			set_variable = { name = te_io_hg value = 1 }
 		}
 	}
 	set_variable = { name = te_io_hq value = te_io_past_next }

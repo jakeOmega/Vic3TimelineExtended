@@ -7,3 +7,46 @@ INJECT:law_cooperative_ownership = {
 		NOT = { te_late_start_keeps_the_plan = yes }
 	}
 }
+
+# In the owner's game of December 30, 2026 Stalin's AI began Protected Speech in May 1950. State and Revolution had given it
+# vanilla's confrontation agenda, which listens to the trade unions alone, and they want free speech. Vanguardists have no
+# view on it. Censorship stays open to the AI.
+INJECT:law_protected_speech = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}
+INJECT:law_right_of_assembly = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}
+
+# In the same game Mongolia's AI passed Labour Suffrage by February 1951 and ended single-party rule, though Choibalsan, a
+# Vanguardist, still ruled: a Communist led the Rural Folk, the only group in its government. Command Economy rules out the
+# other four, so they matter only to party states without it.
+INJECT:law_labour_suffrage = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}
+INJECT:law_universal_suffrage = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}
+INJECT:law_census_voting = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}
+INJECT:law_wealth_voting = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}
+INJECT:law_landed_voting = {
+	ai_will_do = {
+		NOT = { te_late_start_party_is_firm = yes }
+	}
+}

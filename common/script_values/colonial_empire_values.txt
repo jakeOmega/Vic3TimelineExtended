@@ -1236,6 +1236,26 @@ colonial_stability_drift_cap_display = {
 	subtract = colonial_stability_drift_uncapped_display
 }
 
+# Whether that row is the floor's doing and not the cap's: the bar would fall
+# but may not (colonial_stability_drift_floor is 0). 0 no, 1 because no
+# territory is left to free, 2 because a later start holds an AI's empire
+# together. The widget then names the row Held steady, since "Monthly limit"
+# over +1.06 and a change of 0 read as a fault (owner, 2026-12-30).
+colonial_empire_disp_held = {
+	value = 0
+	if = {
+		limit = {
+			colonial_stability_drift_uncapped_display < 0
+			colonial_stability_drift_floor >= 0
+		}
+		value = 2
+		if = {
+			limit = { colonial_empire_holds_no_territory = yes }
+			value = 1
+		}
+	}
+}
+
 # ============================================================================
 # DISPLAY-ONLY READS
 #

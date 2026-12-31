@@ -1,0 +1,16 @@
+﻿# Lend-Lease and arms shipments (docs/systems/mod_systems/lend_lease.md). The pulse runs whatever the rules say, so that
+# a save's shipments end.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_sh_monthly_country
+	}
+}
+
+te_sh_monthly_country = {
+	trigger = {
+		has_variable = te_sh_active
+	}
+	effect = {
+		te_sh_month = yes
+	}
+}

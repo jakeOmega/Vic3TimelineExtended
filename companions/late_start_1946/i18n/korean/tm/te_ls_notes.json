@@ -1,0 +1,962 @@
+{
+ "notification_te_ls_note_abadan_desc": {
+  "en": "Britain has accepted that the oil is ours. We have paid it for the refinery and the fields.",
+  "ko": "영국이 석유가 우리 것임을 받아들였습니다. 정유소와 유전의 값은 우리가 치렀습니다."
+ },
+ "notification_te_ls_note_abadan_name": {
+  "en": "Britain Lets Abadan Go",
+  "ko": "영국이 아바단을 놓아주다"
+ },
+ "notification_te_ls_note_abadan_tooltip": {
+  "en": "#header $notification_te_ls_note_abadan_name$#!\\n$notification_te_ls_note_abadan_desc$",
+  "ko": "#header $notification_te_ls_note_abadan_name$#!\\n$notification_te_ls_note_abadan_desc$"
+ },
+ "notification_te_ls_note_accra_desc": {
+  "en": "Britain won't name a day for our independence. It says that the quarrel with Asante has to end first.",
+  "ko": "영국이 우리의 독립 날짜를 정하지 않습니다. 먼저 아샨티와의 다툼이 끝나야 한다고 말합니다."
+ },
+ "notification_te_ls_note_accra_name": {
+  "en": "No Date for Accra",
+  "ko": "아크라에 날짜는 없다"
+ },
+ "notification_te_ls_note_accra_tooltip": {
+  "en": "#header $notification_te_ls_note_accra_name$#!\\n$notification_te_ls_note_accra_desc$",
+  "ko": "#header $notification_te_ls_note_accra_name$#!\\n$notification_te_ls_note_accra_desc$"
+ },
+ "notification_te_ls_note_aid_arms_desc": {
+  "en": "The United States wants its aid spent on our army. We still get the money, but it no longer goes to our industry, our homes or our debts.",
+  "ko": "미국은 원조를 우리 군대에 쓰기를 바랍니다. 돈은 계속 받지만 더는 산업이나 주택이나 빚에 쓰이지 않습니다."
+ },
+ "notification_te_ls_note_aid_arms_name": {
+  "en": "American Aid for the Army",
+  "ko": "미국의 원조는 군대로"
+ },
+ "notification_te_ls_note_aid_arms_tooltip": {
+  "en": "#header $notification_te_ls_note_aid_arms_name$#!\\n$notification_te_ls_note_aid_arms_desc$",
+  "ko": "#header $notification_te_ls_note_aid_arms_name$#!\\n$notification_te_ls_note_aid_arms_desc$"
+ },
+ "notification_te_ls_note_aid_ends_desc": {
+  "en": "The four years of American aid are over. We pay for ourselves from now on.",
+  "ko": "4년간의 미국 원조가 끝났습니다. 이제부터는 우리 힘으로 치릅니다."
+ },
+ "notification_te_ls_note_aid_ends_name": {
+  "en": "The Last American Shipment",
+  "ko": "미국의 마지막 선적"
+ },
+ "notification_te_ls_note_aid_ends_tooltip": {
+  "en": "#header $notification_te_ls_note_aid_ends_name$#!\\n$notification_te_ls_note_aid_ends_desc$",
+  "ko": "#header $notification_te_ls_note_aid_ends_name$#!\\n$notification_te_ls_note_aid_ends_desc$"
+ },
+ "notification_te_ls_note_aid_half_desc": {
+  "en": "The United States has cut its aid to Europe in half, and ours with it.",
+  "ko": "미국이 유럽 원조를 절반으로 줄였고, 우리 몫도 절반이 되었습니다."
+ },
+ "notification_te_ls_note_aid_half_name": {
+  "en": "American Aid Is Halved",
+  "ko": "미국의 원조가 절반으로"
+ },
+ "notification_te_ls_note_aid_half_tooltip": {
+  "en": "#header $notification_te_ls_note_aid_half_name$#!\\n$notification_te_ls_note_aid_half_desc$",
+  "ko": "#header $notification_te_ls_note_aid_half_name$#!\\n$notification_te_ls_note_aid_half_desc$"
+ },
+ "notification_te_ls_note_aid_on_desc": {
+  "en": "The United States goes on with its aid to Europe for two more years, at half the sum.",
+  "ko": "미국이 유럽 원조를 절반의 금액으로 2년 더 이어 갑니다."
+ },
+ "notification_te_ls_note_aid_on_name": {
+  "en": "Two More Years of Aid",
+  "ko": "원조 2년 연장"
+ },
+ "notification_te_ls_note_aid_on_tooltip": {
+  "en": "#header $notification_te_ls_note_aid_on_name$#!\\n$notification_te_ls_note_aid_on_desc$",
+  "ko": "#header $notification_te_ls_note_aid_on_name$#!\\n$notification_te_ls_note_aid_on_desc$"
+ },
+ "notification_te_ls_note_aras_desc": {
+  "en": "The Soviet Union is holding maneuvers on our border, because we refused it our oil. Its divisions are camped there.",
+  "ko": "우리가 석유를 거절했다고 소련이 우리 국경에서 기동 훈련을 합니다. 소련 사단들이 그곳에 진을 치고 있습니다."
+ },
+ "notification_te_ls_note_aras_name": {
+  "en": "Maneuvers on the Aras",
+  "ko": "아라스강의 기동 훈련"
+ },
+ "notification_te_ls_note_aras_tooltip": {
+  "en": "#header $notification_te_ls_note_aras_name$#!\\n$notification_te_ls_note_aras_desc$",
+  "ko": "#header $notification_te_ls_note_aras_name$#!\\n$notification_te_ls_note_aras_desc$"
+ },
+ "notification_te_ls_note_arms_held_desc": {
+  "en": "The United States is holding back its arms until we keep the truce.",
+  "ko": "우리가 휴전을 지킬 때까지 미국이 무기를 내주지 않습니다."
+ },
+ "notification_te_ls_note_arms_held_name": {
+  "en": "American Arms Stopped",
+  "ko": "미국 무기가 멈추다"
+ },
+ "notification_te_ls_note_arms_held_tooltip": {
+  "en": "#header $notification_te_ls_note_arms_held_name$#!\\n$notification_te_ls_note_arms_held_desc$",
+  "ko": "#header $notification_te_ls_note_arms_held_name$#!\\n$notification_te_ls_note_arms_held_desc$"
+ },
+ "notification_te_ls_note_arms_none_desc": {
+  "en": "The United States has turned down our request for arms and credit.",
+  "ko": "미국이 무기와 차관을 달라는 우리 요청을 거절했습니다."
+ },
+ "notification_te_ls_note_arms_none_name": {
+  "en": "No More American Arms",
+  "ko": "미국 무기는 더 없다"
+ },
+ "notification_te_ls_note_arms_none_tooltip": {
+  "en": "#header $notification_te_ls_note_arms_none_name$#!\\n$notification_te_ls_note_arms_none_desc$",
+  "ko": "#header $notification_te_ls_note_arms_none_name$#!\\n$notification_te_ls_note_arms_none_desc$"
+ },
+ "notification_te_ls_note_arms_rus_desc": {
+  "en": "The Soviet Union is giving us the arms that we asked for. It would like us to say nothing about it.",
+  "ko": "소련이 우리가 부탁한 무기를 줍니다. 이 일은 입 밖에 내지 않기를 바랍니다."
+ },
+ "notification_te_ls_note_arms_rus_name": {
+  "en": "Soviet Arms",
+  "ko": "소련 무기"
+ },
+ "notification_te_ls_note_arms_rus_tooltip": {
+  "en": "#header $notification_te_ls_note_arms_rus_name$#!\\n$notification_te_ls_note_arms_rus_desc$",
+  "ko": "#header $notification_te_ls_note_arms_rus_name$#!\\n$notification_te_ls_note_arms_rus_desc$"
+ },
+ "notification_te_ls_note_arms_usa_desc": {
+  "en": "The United States is sending us arms for two years.",
+  "ko": "미국이 2년 동안 우리에게 무기를 보냅니다."
+ },
+ "notification_te_ls_note_arms_usa_name": {
+  "en": "American Arms",
+  "ko": "미국 무기"
+ },
+ "notification_te_ls_note_arms_usa_tooltip": {
+  "en": "#header $notification_te_ls_note_arms_usa_name$#!\\n$notification_te_ls_note_arms_usa_desc$",
+  "ko": "#header $notification_te_ls_note_arms_usa_name$#!\\n$notification_te_ls_note_arms_usa_desc$"
+ },
+ "notification_te_ls_note_army_east_desc": {
+  "en": "The Soviet Union has brought its allies together in one treaty, under one command. We get an army of our own, and it serves under that command.",
+  "ko": "소련이 동맹국들을 하나의 조약과 하나의 사령부 아래 모았습니다. 우리는 자신의 군대를 갖게 되고, 그 군대는 이 사령부를 따릅니다."
+ },
+ "notification_te_ls_note_army_east_name": {
+  "en": "An Army of Our Own",
+  "ko": "우리 자신의 군대"
+ },
+ "notification_te_ls_note_army_east_tooltip": {
+  "en": "#header $notification_te_ls_note_army_east_name$#!\\n$notification_te_ls_note_army_east_desc$",
+  "ko": "#header $notification_te_ls_note_army_east_name$#!\\n$notification_te_ls_note_army_east_desc$"
+ },
+ "notification_te_ls_note_austria_free_desc": {
+  "en": "Germany has made Austria an independent country again, as we demanded.",
+  "ko": "독일이 우리가 요구한 대로 오스트리아를 다시 독립국으로 만들었습니다."
+ },
+ "notification_te_ls_note_austria_free_name": {
+  "en": "Germany Gives Up Austria",
+  "ko": "독일이 오스트리아를 내놓다"
+ },
+ "notification_te_ls_note_austria_free_tooltip": {
+  "en": "#header $notification_te_ls_note_austria_free_name$#!\\n$notification_te_ls_note_austria_free_desc$",
+  "ko": "#header $notification_te_ls_note_austria_free_name$#!\\n$notification_te_ls_note_austria_free_desc$"
+ },
+ "notification_te_ls_note_austria_kept_desc": {
+  "en": "We demanded that Austria should be independent again. Germany has refused.",
+  "ko": "우리는 오스트리아가 다시 독립해야 한다고 요구했습니다. 독일은 거부했습니다."
+ },
+ "notification_te_ls_note_austria_kept_name": {
+  "en": "Germany Keeps Austria",
+  "ko": "독일이 오스트리아를 내놓지 않다"
+ },
+ "notification_te_ls_note_austria_kept_tooltip": {
+  "en": "#header $notification_te_ls_note_austria_kept_name$#!\\n$notification_te_ls_note_austria_kept_desc$",
+  "ko": "#header $notification_te_ls_note_austria_kept_name$#!\\n$notification_te_ls_note_austria_kept_desc$"
+ },
+ "notification_te_ls_note_austria_ward_desc": {
+  "en": "Germany has given Austria a government of its own, but keeps it under its protection. We had demanded more.",
+  "ko": "독일이 오스트리아에 자신의 정부를 주었지만 독일의 보호 아래 둡니다. 우리가 요구한 것은 그 이상이었습니다."
+ },
+ "notification_te_ls_note_austria_ward_name": {
+  "en": "Germany Keeps a Hand on Austria",
+  "ko": "독일이 오스트리아에서 손을 떼지 않다"
+ },
+ "notification_te_ls_note_austria_ward_tooltip": {
+  "en": "#header $notification_te_ls_note_austria_ward_name$#!\\n$notification_te_ls_note_austria_ward_desc$",
+  "ko": "#header $notification_te_ls_note_austria_ward_name$#!\\n$notification_te_ls_note_austria_ward_desc$"
+ },
+ "notification_te_ls_note_baku_desc": {
+  "en": "Radio Baku calls on our people to get rid of their government, because we refused the Soviets our oil. Some of them listen.",
+  "ko": "우리가 소련에 석유를 거절했다고 바쿠 라디오가 우리 국민에게 정부를 몰아내라고 호소합니다. 귀를 기울이는 사람도 있습니다."
+ },
+ "notification_te_ls_note_baku_name": {
+  "en": "A Voice From Baku",
+  "ko": "바쿠에서 온 목소리"
+ },
+ "notification_te_ls_note_baku_tooltip": {
+  "en": "#header $notification_te_ls_note_baku_name$#!\\n$notification_te_ls_note_baku_desc$",
+  "ko": "#header $notification_te_ls_note_baku_name$#!\\n$notification_te_ls_note_baku_desc$"
+ },
+ "notification_te_ls_note_bonn_pays_desc": {
+  "en": "We may join NATO, and Britain keeps four divisions on the Rhine. We have had to pay for them.",
+  "ko": "우리는 북대서양 조약 기구에 들어갈 수 있고, 영국은 라인강에 4개 사단을 둡니다. 그 비용은 우리가 냈습니다."
+ },
+ "notification_te_ls_note_bonn_pays_name": {
+  "en": "Bonn Pays for the British",
+  "ko": "본이 영국군 비용을 내다"
+ },
+ "notification_te_ls_note_bonn_pays_tooltip": {
+  "en": "#header $notification_te_ls_note_bonn_pays_name$#!\\n$notification_te_ls_note_bonn_pays_desc$",
+  "ko": "#header $notification_te_ls_note_bonn_pays_name$#!\\n$notification_te_ls_note_bonn_pays_desc$"
+ },
+ "notification_te_ls_note_border_desc": {
+  "en": "The Soviet Union has broken with us and moved troops up to our borders. Its advisers have gone home, and there is shooting at night.",
+  "ko": "소련이 우리와 갈라서고 우리 국경까지 군대를 옮겼습니다. 고문들은 귀국했고, 밤이면 총소리가 납니다."
+ },
+ "notification_te_ls_note_border_name": {
+  "en": "Moscow Moves Its Troops",
+  "ko": "모스크바가 군대를 움직이다"
+ },
+ "notification_te_ls_note_border_tooltip": {
+  "en": "#header $notification_te_ls_note_border_name$#!\\n$notification_te_ls_note_border_desc$",
+  "ko": "#header $notification_te_ls_note_border_name$#!\\n$notification_te_ls_note_border_desc$"
+ },
+ "notification_te_ls_note_bread_desc": {
+  "en": "Britain is sending our zone less grain for a year. Bread is rationed there, and its own people come first.",
+  "ko": "영국이 1년 동안 우리 점령 지구로 보내는 곡물을 줄입니다. 그곳에서도 빵은 배급이고, 자국민이 먼저입니다."
+ },
+ "notification_te_ls_note_bread_name": {
+  "en": "Less Bread From London",
+  "ko": "런던에서 오는 빵이 줄다"
+ },
+ "notification_te_ls_note_bread_tooltip": {
+  "en": "#header $notification_te_ls_note_bread_name$#!\\n$notification_te_ls_note_bread_desc$",
+  "ko": "#header $notification_te_ls_note_bread_name$#!\\n$notification_te_ls_note_bread_desc$"
+ },
+ "notification_te_ls_note_brigade_desc": {
+  "en": "[SCOPE.sCountry('te_ls_who').GetName] has sent us a brigade of volunteers, and money.",
+  "ko": "의용병 여단과 돈이 도착했습니다. 보낸 나라: [SCOPE.sCountry('te_ls_who').GetName]."
+ },
+ "notification_te_ls_note_brigade_name": {
+  "en": "A Brigade From Abroad",
+  "ko": "외국에서 온 여단"
+ },
+ "notification_te_ls_note_brigade_tooltip": {
+  "en": "#header $notification_te_ls_note_brigade_name$#!\\n$notification_te_ls_note_brigade_desc$",
+  "ko": "#header $notification_te_ls_note_brigade_name$#!\\n$notification_te_ls_note_brigade_desc$"
+ },
+ "notification_te_ls_note_china_guns_desc": {
+  "en": "China is sending us guns for two years. It isn't sending any soldiers.",
+  "ko": "중국이 2년 동안 우리에게 무기를 보냅니다. 병사는 보내지 않습니다."
+ },
+ "notification_te_ls_note_china_guns_name": {
+  "en": "Guns From China",
+  "ko": "중국에서 온 총"
+ },
+ "notification_te_ls_note_china_guns_tooltip": {
+  "en": "#header $notification_te_ls_note_china_guns_name$#!\\n$notification_te_ls_note_china_guns_desc$",
+  "ko": "#header $notification_te_ls_note_china_guns_name$#!\\n$notification_te_ls_note_china_guns_desc$"
+ },
+ "notification_te_ls_note_council_desc": {
+  "en": "France brings back neither of the two sultans. A council is to sit in the palace, and people here are angry about it.",
+  "ko": "프랑스는 두 술탄 가운데 누구도 데려오지 않습니다. 왕궁에는 평의회가 들어서고, 이곳 사람들은 그 일로 분노하고 있습니다."
+ },
+ "notification_te_ls_note_council_name": {
+  "en": "A Council of the Throne",
+  "ko": "왕좌 평의회"
+ },
+ "notification_te_ls_note_council_tooltip": {
+  "en": "#header $notification_te_ls_note_council_name$#!\\n$notification_te_ls_note_council_desc$",
+  "ko": "#header $notification_te_ls_note_council_name$#!\\n$notification_te_ls_note_council_desc$"
+ },
+ "notification_te_ls_note_crore_kept_desc": {
+  "en": "India won't pay us our share of the old treasury while there is fighting in Kashmir.",
+  "ko": "카슈미르에서 싸움이 이어지는 한, 인도는 옛 국고에서 우리 몫을 지급하지 않습니다."
+ },
+ "notification_te_ls_note_crore_kept_name": {
+  "en": "Delhi Keeps the Fifty-Five Crore",
+  "ko": "델리가 55크로르를 내주지 않다"
+ },
+ "notification_te_ls_note_crore_kept_tooltip": {
+  "en": "#header $notification_te_ls_note_crore_kept_name$#!\\n$notification_te_ls_note_crore_kept_desc$",
+  "ko": "#header $notification_te_ls_note_crore_kept_name$#!\\n$notification_te_ls_note_crore_kept_desc$"
+ },
+ "notification_te_ls_note_crore_paid_desc": {
+  "en": "India has paid us our share of the old treasury, although the quarrel over Kashmir goes on.",
+  "ko": "카슈미르를 둘러싼 다툼이 이어지는데도 인도가 옛 국고에서 우리 몫을 지급했습니다."
+ },
+ "notification_te_ls_note_crore_paid_name": {
+  "en": "Delhi Pays the Fifty-Five Crore",
+  "ko": "델리가 55크로르를 지급하다"
+ },
+ "notification_te_ls_note_crore_paid_tooltip": {
+  "en": "#header $notification_te_ls_note_crore_paid_name$#!\\n$notification_te_ls_note_crore_paid_desc$",
+  "ko": "#header $notification_te_ls_note_crore_paid_name$#!\\n$notification_te_ls_note_crore_paid_desc$"
+ },
+ "notification_te_ls_note_debt_due_desc": {
+  "en": "Britain wants to be paid for the administration it set up in 1945. We have had to pay.",
+  "ko": "영국이 1945년에 세운 행정 기구의 비용을 내라고 합니다. 우리는 낼 수밖에 없었습니다."
+ },
+ "notification_te_ls_note_debt_due_name": {
+  "en": "London Wants Its Money",
+  "ko": "런던이 돈을 요구하다"
+ },
+ "notification_te_ls_note_debt_due_tooltip": {
+  "en": "#header $notification_te_ls_note_debt_due_name$#!\\n$notification_te_ls_note_debt_due_desc$",
+  "ko": "#header $notification_te_ls_note_debt_due_name$#!\\n$notification_te_ls_note_debt_due_desc$"
+ },
+ "notification_te_ls_note_debt_gone_desc": {
+  "en": "Britain has written off most of what we owed. It is sending officers to train our army.",
+  "ko": "영국이 우리 빚의 대부분을 탕감했습니다. 우리 군대를 훈련할 장교들도 보냅니다."
+ },
+ "notification_te_ls_note_debt_gone_name": {
+  "en": "London Writes Off the Debt",
+  "ko": "런던이 빚을 탕감하다"
+ },
+ "notification_te_ls_note_debt_gone_tooltip": {
+  "en": "#header $notification_te_ls_note_debt_gone_name$#!\\n$notification_te_ls_note_debt_gone_desc$",
+  "ko": "#header $notification_te_ls_note_debt_gone_name$#!\\n$notification_te_ls_note_debt_gone_desc$"
+ },
+ "notification_te_ls_note_depots_desc": {
+  "en": "The Soviet army is going home, and it has left the Japanese depots to us.",
+  "ko": "소련군이 돌아가면서 일본군 병기고를 우리에게 남겼습니다."
+ },
+ "notification_te_ls_note_depots_name": {
+  "en": "The Japanese Depots",
+  "ko": "일본군 병기고"
+ },
+ "notification_te_ls_note_depots_tooltip": {
+  "en": "#header $notification_te_ls_note_depots_name$#!\\n$notification_te_ls_note_depots_desc$",
+  "ko": "#header $notification_te_ls_note_depots_name$#!\\n$notification_te_ls_note_depots_desc$"
+ },
+ "notification_te_ls_note_dunkirk_desc": {
+  "en": "France has signed the treaty of fifty years. If Germany attacks one of us again, the other comes to its aid.",
+  "ko": "프랑스가 50년짜리 조약에 서명했습니다. 독일이 우리 가운데 한쪽을 다시 공격하면 다른 쪽이 도우러 갑니다."
+ },
+ "notification_te_ls_note_dunkirk_name": {
+  "en": "France Signs at Dunkirk",
+  "ko": "프랑스가 됭케르크에서 서명하다"
+ },
+ "notification_te_ls_note_dunkirk_no_desc": {
+  "en": "France has turned down the treaty of fifty years. It wants to be on good terms with Moscow as well.",
+  "ko": "프랑스가 50년짜리 조약을 거절했습니다. 모스크바와도 잘 지내고 싶어 합니다."
+ },
+ "notification_te_ls_note_dunkirk_no_name": {
+  "en": "France Won't Sign",
+  "ko": "프랑스가 서명하지 않다"
+ },
+ "notification_te_ls_note_dunkirk_no_tooltip": {
+  "en": "#header $notification_te_ls_note_dunkirk_no_name$#!\\n$notification_te_ls_note_dunkirk_no_desc$",
+  "ko": "#header $notification_te_ls_note_dunkirk_no_name$#!\\n$notification_te_ls_note_dunkirk_no_desc$"
+ },
+ "notification_te_ls_note_dunkirk_ruhr_desc": {
+  "en": "France has signed the treaty of fifty years. In return we back its claim to coal from the Ruhr, and people here don't like it.",
+  "ko": "프랑스가 50년짜리 조약에 서명했습니다. 그 대가로 우리는 루르의 석탄에 대한 프랑스의 요구를 지지하며, 국민은 이를 달가워하지 않습니다."
+ },
+ "notification_te_ls_note_dunkirk_ruhr_name": {
+  "en": "France Signs, at a Price",
+  "ko": "프랑스가 값을 받고 서명하다"
+ },
+ "notification_te_ls_note_dunkirk_ruhr_tooltip": {
+  "en": "#header $notification_te_ls_note_dunkirk_ruhr_name$#!\\n$notification_te_ls_note_dunkirk_ruhr_desc$",
+  "ko": "#header $notification_te_ls_note_dunkirk_ruhr_name$#!\\n$notification_te_ls_note_dunkirk_ruhr_desc$"
+ },
+ "notification_te_ls_note_dunkirk_tooltip": {
+  "en": "#header $notification_te_ls_note_dunkirk_name$#!\\n$notification_te_ls_note_dunkirk_desc$",
+  "ko": "#header $notification_te_ls_note_dunkirk_name$#!\\n$notification_te_ls_note_dunkirk_desc$"
+ },
+ "notification_te_ls_note_east_mark_desc": {
+  "en": "The Soviets have printed a mark for our zone, now that the western zones have one of their own.",
+  "ko": "서쪽 점령 지구들이 자기 마르크를 갖게 되자, 소련이 우리 점령 지구의 마르크를 찍어 냈습니다."
+ },
+ "notification_te_ls_note_east_mark_name": {
+  "en": "A Mark for the East",
+  "ko": "동쪽의 마르크"
+ },
+ "notification_te_ls_note_east_mark_tooltip": {
+  "en": "#header $notification_te_ls_note_east_mark_name$#!\\n$notification_te_ls_note_east_mark_desc$",
+  "ko": "#header $notification_te_ls_note_east_mark_name$#!\\n$notification_te_ls_note_east_mark_desc$"
+ },
+ "notification_te_ls_note_emperor_desc": {
+  "en": "The Americans have had the emperor named in the judgment of the tribunal. He keeps his throne, and many of our people are angry.",
+  "ko": "미국이 재판소의 판결문에 천황의 이름을 올리게 했습니다. 천황은 황위를 지키지만, 많은 국민이 분노하고 있습니다."
+ },
+ "notification_te_ls_note_emperor_name": {
+  "en": "The Emperor in the Judgment",
+  "ko": "판결문에 오른 천황"
+ },
+ "notification_te_ls_note_emperor_tooltip": {
+  "en": "#header $notification_te_ls_note_emperor_name$#!\\n$notification_te_ls_note_emperor_desc$",
+  "ko": "#header $notification_te_ls_note_emperor_name$#!\\n$notification_te_ls_note_emperor_desc$"
+ },
+ "notification_te_ls_note_friends_desc": {
+  "en": "[SCOPE.sCountry('te_ls_who').GetName] has sent us weapons, and money to use them.",
+  "ko": "무기와 그것을 쓸 돈이 도착했습니다. 보낸 나라: [SCOPE.sCountry('te_ls_who').GetName]."
+ },
+ "notification_te_ls_note_friends_name": {
+  "en": "Weapons From Friends",
+  "ko": "우방에서 온 무기"
+ },
+ "notification_te_ls_note_friends_tooltip": {
+  "en": "#header $notification_te_ls_note_friends_name$#!\\n$notification_te_ls_note_friends_desc$",
+  "ko": "#header $notification_te_ls_note_friends_name$#!\\n$notification_te_ls_note_friends_desc$"
+ },
+ "notification_te_ls_note_glaoui_desc": {
+  "en": "France has told the Glaoui to go back to Marrakesh. The Sultan stays on his throne.",
+  "ko": "프랑스가 글라위에게 마라케시로 돌아가라고 했습니다. 술탄은 왕좌에 남습니다."
+ },
+ "notification_te_ls_note_glaoui_name": {
+  "en": "The Glaoui Sent Home",
+  "ko": "글라위가 돌려보내지다"
+ },
+ "notification_te_ls_note_glaoui_tooltip": {
+  "en": "#header $notification_te_ls_note_glaoui_name$#!\\n$notification_te_ls_note_glaoui_desc$",
+  "ko": "#header $notification_te_ls_note_glaoui_name$#!\\n$notification_te_ls_note_glaoui_desc$"
+ },
+ "notification_te_ls_note_grain_desc": {
+  "en": "The Soviet Union has stopped its grain and its ore trains. It doesn't like our new government.",
+  "ko": "소련이 곡물과 광석 열차를 멈추었습니다. 우리 새 정부가 마음에 들지 않는 것입니다."
+ },
+ "notification_te_ls_note_grain_name": {
+  "en": "No More Soviet Grain",
+  "ko": "소련의 곡물이 끊기다"
+ },
+ "notification_te_ls_note_grain_tooltip": {
+  "en": "#header $notification_te_ls_note_grain_name$#!\\n$notification_te_ls_note_grain_desc$",
+  "ko": "#header $notification_te_ls_note_grain_name$#!\\n$notification_te_ls_note_grain_desc$"
+ },
+ "notification_te_ls_note_guns_only_desc": {
+  "en": "The United States is sending us guns and money. It isn't sending any soldiers.",
+  "ko": "미국이 우리에게 무기와 돈을 보냅니다. 병사는 보내지 않습니다."
+ },
+ "notification_te_ls_note_guns_only_name": {
+  "en": "Guns, and No Soldiers",
+  "ko": "총은 오지만 병사는 오지 않는다"
+ },
+ "notification_te_ls_note_guns_only_tooltip": {
+  "en": "#header $notification_te_ls_note_guns_only_name$#!\\n$notification_te_ls_note_guns_only_desc$",
+  "ko": "#header $notification_te_ls_note_guns_only_name$#!\\n$notification_te_ls_note_guns_only_desc$"
+ },
+ "notification_te_ls_note_heavy_guns_desc": {
+  "en": "The American troops are leaving our country. They are leaving us weapons that work.",
+  "ko": "미군이 우리나라를 떠납니다. 쓸 만한 무기를 남겨 두고 갑니다."
+ },
+ "notification_te_ls_note_heavy_guns_name": {
+  "en": "The Americans Leave Us Guns",
+  "ko": "미국이 무기를 남기다"
+ },
+ "notification_te_ls_note_heavy_guns_tooltip": {
+  "en": "#header $notification_te_ls_note_heavy_guns_name$#!\\n$notification_te_ls_note_heavy_guns_desc$",
+  "ko": "#header $notification_te_ls_note_heavy_guns_name$#!\\n$notification_te_ls_note_heavy_guns_desc$"
+ },
+ "notification_te_ls_note_home_rule_desc": {
+  "en": "France has promised us home rule. Our own government is to be formed in June 1955.",
+  "ko": "프랑스가 우리에게 자치를 약속했습니다. 우리 자신의 정부는 1955년 6월에 구성됩니다."
+ },
+ "notification_te_ls_note_home_rule_name": {
+  "en": "Home Rule for Tunisia",
+  "ko": "튀니지의 자치"
+ },
+ "notification_te_ls_note_home_rule_tooltip": {
+  "en": "#header $notification_te_ls_note_home_rule_name$#!\\n$notification_te_ls_note_home_rule_desc$",
+  "ko": "#header $notification_te_ls_note_home_rule_name$#!\\n$notification_te_ls_note_home_rule_desc$"
+ },
+ "notification_te_ls_note_indochina_desc": {
+  "en": "The United States is paying for two years of our war in Indochina. We get its money and its arms.",
+  "ko": "미국이 인도차이나에서 벌이는 우리 전쟁의 2년 치 비용을 냅니다. 우리는 미국의 돈과 무기를 받습니다."
+ },
+ "notification_te_ls_note_indochina_name": {
+  "en": "America Pays for Indochina",
+  "ko": "미국이 인도차이나 비용을 내다"
+ },
+ "notification_te_ls_note_indochina_tooltip": {
+  "en": "#header $notification_te_ls_note_indochina_name$#!\\n$notification_te_ls_note_indochina_desc$",
+  "ko": "#header $notification_te_ls_note_indochina_name$#!\\n$notification_te_ls_note_indochina_desc$"
+ },
+ "notification_te_ls_note_inspectors_desc": {
+  "en": "The Soviet Union has accepted our plan for control of the atom. For ten years its inspectors work here, and ours work there.",
+  "ko": "소련이 원자력 통제에 관한 우리 계획을 받아들였습니다. 10년 동안 그들의 사찰단이 이곳에서, 우리 사찰단이 그곳에서 일합니다."
+ },
+ "notification_te_ls_note_inspectors_name": {
+  "en": "The Soviets Accept the Count",
+  "ko": "소련이 사찰을 받아들이다"
+ },
+ "notification_te_ls_note_inspectors_tooltip": {
+  "en": "#header $notification_te_ls_note_inspectors_name$#!\\n$notification_te_ls_note_inspectors_desc$",
+  "ko": "#header $notification_te_ls_note_inspectors_name$#!\\n$notification_te_ls_note_inspectors_desc$"
+ },
+ "notification_te_ls_note_juin_desc": {
+  "en": "France is sending us General Juin. He is to make the Sultan sign what is put in front of him.",
+  "ko": "프랑스가 쥐앵 장군을 보냅니다. 술탄이 앞에 놓인 것에 서명하게 만드는 것이 그의 임무입니다."
+ },
+ "notification_te_ls_note_juin_name": {
+  "en": "General Juin Comes to Rabat",
+  "ko": "쥐앵 장군이 라바트에 오다"
+ },
+ "notification_te_ls_note_juin_tooltip": {
+  "en": "#header $notification_te_ls_note_juin_name$#!\\n$notification_te_ls_note_juin_desc$",
+  "ko": "#header $notification_te_ls_note_juin_name$#!\\n$notification_te_ls_note_juin_desc$"
+ },
+ "notification_te_ls_note_junta_desc": {
+  "en": "The United States doesn't recognize our government. It is stopping its arms and its credits for two years.",
+  "ko": "미국이 우리 정부를 승인하지 않습니다. 2년 동안 무기와 차관을 중단합니다."
+ },
+ "notification_te_ls_note_junta_name": {
+  "en": "Not Recognized in Washington",
+  "ko": "워싱턴의 불승인"
+ },
+ "notification_te_ls_note_junta_tooltip": {
+  "en": "#header $notification_te_ls_note_junta_name$#!\\n$notification_te_ls_note_junta_desc$",
+  "ko": "#header $notification_te_ls_note_junta_name$#!\\n$notification_te_ls_note_junta_desc$"
+ },
+ "notification_te_ls_note_labonne_desc": {
+  "en": "France is leaving its Resident, Labonne, in Rabat for another year. We get the schools that he promised.",
+  "ko": "프랑스가 총감 라본을 라바트에 1년 더 둡니다. 약속받은 학교들을 얻게 됩니다."
+ },
+ "notification_te_ls_note_labonne_name": {
+  "en": "Another Year for Labonne",
+  "ko": "라본에게 1년 더"
+ },
+ "notification_te_ls_note_labonne_tooltip": {
+  "en": "#header $notification_te_ls_note_labonne_name$#!\\n$notification_te_ls_note_labonne_desc$",
+  "ko": "#header $notification_te_ls_note_labonne_name$#!\\n$notification_te_ls_note_labonne_desc$"
+ },
+ "notification_te_ls_note_last_regiment_desc": {
+  "en": "The American troops are leaving our country, and they have made no promise to come back.",
+  "ko": "미군이 우리나라를 떠납니다. 돌아오겠다는 약속은 하지 않았습니다."
+ },
+ "notification_te_ls_note_last_regiment_name": {
+  "en": "The Last Regiment Leaves",
+  "ko": "마지막 연대가 떠나다"
+ },
+ "notification_te_ls_note_last_regiment_tooltip": {
+  "en": "#header $notification_te_ls_note_last_regiment_name$#!\\n$notification_te_ls_note_last_regiment_desc$",
+  "ko": "#header $notification_te_ls_note_last_regiment_name$#!\\n$notification_te_ls_note_last_regiment_desc$"
+ },
+ "notification_te_ls_note_machines_desc": {
+  "en": "The United States has stopped selling us machines. It doesn't like our new government.",
+  "ko": "미국이 우리에게 기계를 팔지 않습니다. 우리 새 정부가 마음에 들지 않는 것입니다."
+ },
+ "notification_te_ls_note_machines_name": {
+  "en": "America Sells Us No Machines",
+  "ko": "미국이 기계를 팔지 않다"
+ },
+ "notification_te_ls_note_machines_tooltip": {
+  "en": "#header $notification_te_ls_note_machines_name$#!\\n$notification_te_ls_note_machines_desc$",
+  "ko": "#header $notification_te_ls_note_machines_name$#!\\n$notification_te_ls_note_machines_desc$"
+ },
+ "notification_te_ls_note_mark_desc": {
+  "en": "The Americans have brought in a new mark in the three western zones of Germany. There are goods in the shop windows again.",
+  "ko": "미국이 독일 서쪽의 세 점령 지구에 새 마르크를 들여왔습니다. 진열창에 다시 물건이 놓여 있습니다."
+ },
+ "notification_te_ls_note_mark_name": {
+  "en": "The New Mark",
+  "ko": "새 마르크"
+ },
+ "notification_te_ls_note_mark_tooltip": {
+  "en": "#header $notification_te_ls_note_mark_name$#!\\n$notification_te_ls_note_mark_desc$",
+  "ko": "#header $notification_te_ls_note_mark_name$#!\\n$notification_te_ls_note_mark_desc$"
+ },
+ "notification_te_ls_note_nato_no_desc": {
+  "en": "Britain won't promise France any divisions on the Rhine, and France won't have us in NATO without them.",
+  "ko": "영국은 라인강의 사단을 프랑스에 약속하지 않고, 프랑스는 그것 없이는 우리의 북대서양 조약 기구 가입을 허락하지 않습니다."
+ },
+ "notification_te_ls_note_nato_no_name": {
+  "en": "Not Asked to Join NATO",
+  "ko": "북대서양 조약 기구 초청은 없다"
+ },
+ "notification_te_ls_note_nato_no_tooltip": {
+  "en": "#header $notification_te_ls_note_nato_no_name$#!\\n$notification_te_ls_note_nato_no_desc$",
+  "ko": "#header $notification_te_ls_note_nato_no_name$#!\\n$notification_te_ls_note_nato_no_desc$"
+ },
+ "notification_te_ls_note_no_date_desc": {
+  "en": "We asked when the occupation would end. The Americans say that they will choose the date themselves.",
+  "ko": "점령이 언제 끝나는지 물었습니다. 미국은 날짜는 자기들이 정하겠다고 합니다."
+ },
+ "notification_te_ls_note_no_date_name": {
+  "en": "No Date From the Americans",
+  "ko": "미국이 날짜를 주지 않다"
+ },
+ "notification_te_ls_note_no_date_tooltip": {
+  "en": "#header $notification_te_ls_note_no_date_name$#!\\n$notification_te_ls_note_no_date_desc$",
+  "ko": "#header $notification_te_ls_note_no_date_name$#!\\n$notification_te_ls_note_no_date_desc$"
+ },
+ "notification_te_ls_note_no_gallows_desc": {
+  "en": "The Americans have let the men sentenced by the tribunal live. They go to prison.",
+  "ko": "미국이 재판소에서 형을 받은 사람들의 목숨을 살려 주었습니다. 그들은 감옥에 갑니다."
+ },
+ "notification_te_ls_note_no_gallows_name": {
+  "en": "No Hangings in Tokyo",
+  "ko": "도쿄에 교수형은 없다"
+ },
+ "notification_te_ls_note_no_gallows_tooltip": {
+  "en": "#header $notification_te_ls_note_no_gallows_name$#!\\n$notification_te_ls_note_no_gallows_desc$",
+  "ko": "#header $notification_te_ls_note_no_gallows_name$#!\\n$notification_te_ls_note_no_gallows_desc$"
+ },
+ "notification_te_ls_note_no_state_desc": {
+  "en": "France has decided not to found a Vietnamese state under the former emperor. Some of our people had hoped for it.",
+  "ko": "프랑스가 옛 황제를 앞세운 베트남 국가를 세우지 않기로 했습니다. 우리 가운데에는 그것을 바라던 사람들도 있었습니다."
+ },
+ "notification_te_ls_note_no_state_name": {
+  "en": "The South Stays a Colony",
+  "ko": "남부는 식민지로 남는다"
+ },
+ "notification_te_ls_note_no_state_tooltip": {
+  "en": "#header $notification_te_ls_note_no_state_name$#!\\n$notification_te_ls_note_no_state_desc$",
+  "ko": "#header $notification_te_ls_note_no_state_name$#!\\n$notification_te_ls_note_no_state_desc$"
+ },
+ "notification_te_ls_note_old_mark_desc": {
+  "en": "The Americans have put off the new mark. Our zone has to go on with money that nobody wants.",
+  "ko": "미국이 새 마르크를 미루었습니다. 우리 점령 지구는 아무도 원치 않는 돈으로 버텨야 합니다."
+ },
+ "notification_te_ls_note_old_mark_name": {
+  "en": "The Old Mark Stays",
+  "ko": "옛 마르크 그대로"
+ },
+ "notification_te_ls_note_old_mark_tooltip": {
+  "en": "#header $notification_te_ls_note_old_mark_name$#!\\n$notification_te_ls_note_old_mark_desc$",
+  "ko": "#header $notification_te_ls_note_old_mark_name$#!\\n$notification_te_ls_note_old_mark_desc$"
+ },
+ "notification_te_ls_note_one_germany_desc": {
+  "en": "The United States has turned down our offer of one neutral Germany. Germany stays in two halves.",
+  "ko": "미국이 중립적인 하나의 독일이라는 우리 제안을 거절했습니다. 독일은 둘로 나뉜 채 남습니다."
+ },
+ "notification_te_ls_note_one_germany_name": {
+  "en": "Washington Says No to One Germany",
+  "ko": "워싱턴이 하나의 독일을 거절하다"
+ },
+ "notification_te_ls_note_one_germany_tooltip": {
+  "en": "#header $notification_te_ls_note_one_germany_name$#!\\n$notification_te_ls_note_one_germany_desc$",
+  "ko": "#header $notification_te_ls_note_one_germany_name$#!\\n$notification_te_ls_note_one_germany_desc$"
+ },
+ "notification_te_ls_note_pacific_desc": {
+  "en": "The United States has brought us into its treaty for the Pacific. If one member is attacked, the others are asked what they will do.",
+  "ko": "미국이 우리를 태평양 조약에 넣었습니다. 회원국 하나가 공격받으면 나머지는 어떻게 하겠느냐는 질문을 받습니다."
+ },
+ "notification_te_ls_note_pacific_name": {
+  "en": "A Treaty for the Pacific",
+  "ko": "태평양 조약"
+ },
+ "notification_te_ls_note_pacific_tooltip": {
+  "en": "#header $notification_te_ls_note_pacific_name$#!\\n$notification_te_ls_note_pacific_desc$",
+  "ko": "#header $notification_te_ls_note_pacific_name$#!\\n$notification_te_ls_note_pacific_desc$"
+ },
+ "notification_te_ls_note_paratroops_desc": {
+  "en": "France has sent paratroops to our country. It says that it will talk to us afterward.",
+  "ko": "프랑스가 우리나라에 공수부대를 보냈습니다. 이야기는 그다음에 하겠다고 합니다."
+ },
+ "notification_te_ls_note_paratroops_name": {
+  "en": "Paratroops in Tunis",
+  "ko": "튀니스의 공수부대"
+ },
+ "notification_te_ls_note_paratroops_tooltip": {
+  "en": "#header $notification_te_ls_note_paratroops_name$#!\\n$notification_te_ls_note_paratroops_desc$",
+  "ko": "#header $notification_te_ls_note_paratroops_name$#!\\n$notification_te_ls_note_paratroops_desc$"
+ },
+ "notification_te_ls_note_parcels_desc": {
+  "en": "The United States is giving food to anybody from our country who comes to fetch it. People stand in line for it, and more of them turn radical.",
+  "ko": "미국이 우리나라에서 받으러 오는 사람이면 누구에게나 식량을 줍니다. 사람들이 줄을 서고, 급진화하는 이가 늘어납니다."
+ },
+ "notification_te_ls_note_parcels_name": {
+  "en": "Parcels for Our People",
+  "ko": "우리 국민에게 주는 꾸러미"
+ },
+ "notification_te_ls_note_parcels_tooltip": {
+  "en": "#header $notification_te_ls_note_parcels_name$#!\\n$notification_te_ls_note_parcels_desc$",
+  "ko": "#header $notification_te_ls_note_parcels_name$#!\\n$notification_te_ls_note_parcels_desc$"
+ },
+ "notification_te_ls_note_partisans_desc": {
+  "en": "More partisans have come over the parallel from North Korea. In the southern hills the police lock their gates at night.",
+  "ko": "북한에서 빨치산이 더 많이 위도선을 넘어왔습니다. 남부 산악 지대의 경찰은 밤이면 정문을 잠급니다."
+ },
+ "notification_te_ls_note_partisans_name": {
+  "en": "Partisans From the North",
+  "ko": "북쪽에서 온 빨치산"
+ },
+ "notification_te_ls_note_partisans_tooltip": {
+  "en": "#header $notification_te_ls_note_partisans_name$#!\\n$notification_te_ls_note_partisans_desc$",
+  "ko": "#header $notification_te_ls_note_partisans_name$#!\\n$notification_te_ls_note_partisans_desc$"
+ },
+ "notification_te_ls_note_pilots_desc": {
+  "en": "The Soviet Union has sent us pilots. It denies it, and so do we.",
+  "ko": "소련이 우리에게 조종사들을 보냈습니다. 소련은 부인하고, 우리도 부인합니다."
+ },
+ "notification_te_ls_note_pilots_name": {
+  "en": "Pilots Nobody Talks About",
+  "ko": "아무도 말하지 않는 조종사들"
+ },
+ "notification_te_ls_note_pilots_tooltip": {
+  "en": "#header $notification_te_ls_note_pilots_name$#!\\n$notification_te_ls_note_pilots_desc$",
+  "ko": "#header $notification_te_ls_note_pilots_name$#!\\n$notification_te_ls_note_pilots_desc$"
+ },
+ "notification_te_ls_note_pool_desc": {
+  "en": "West Germany won't put its coal and steel together with ours. There will be no pool.",
+  "ko": "서독은 자기네 석탄과 철강을 우리 것과 합치지 않겠다고 합니다. 공동체는 생기지 않습니다."
+ },
+ "notification_te_ls_note_pool_name": {
+  "en": "Bonn Says No to the Pool",
+  "ko": "본이 공동체를 거절하다"
+ },
+ "notification_te_ls_note_pool_tooltip": {
+  "en": "#header $notification_te_ls_note_pool_name$#!\\n$notification_te_ls_note_pool_desc$",
+  "ko": "#header $notification_te_ls_note_pool_name$#!\\n$notification_te_ls_note_pool_desc$"
+ },
+ "notification_te_ls_note_powers_desc": {
+  "en": "The American command is handing part of its daily work back to our ministries. It names no date for the end of the occupation.",
+  "ko": "미군 사령부가 일상 업무의 일부를 우리 부처에 돌려주고 있습니다. 점령이 끝나는 날짜는 말하지 않습니다."
+ },
+ "notification_te_ls_note_powers_name": {
+  "en": "More Work for Our Ministries",
+  "ko": "우리 부처의 일이 늘다"
+ },
+ "notification_te_ls_note_powers_tooltip": {
+  "en": "#header $notification_te_ls_note_powers_name$#!\\n$notification_te_ls_note_powers_desc$",
+  "ko": "#header $notification_te_ls_note_powers_name$#!\\n$notification_te_ls_note_powers_desc$"
+ },
+ "notification_te_ls_note_radio_desc": {
+  "en": "An American station tells our people every evening what our newspapers leave out. More of them turn radical.",
+  "ko": "미국 방송국이 우리 신문에 나오지 않는 이야기를 저녁마다 국민에게 들려줍니다. 급진화하는 이가 늘어납니다."
+ },
+ "notification_te_ls_note_radio_name": {
+  "en": "An American Radio Station",
+  "ko": "미국 라디오 방송국"
+ },
+ "notification_te_ls_note_radio_tooltip": {
+  "en": "#header $notification_te_ls_note_radio_name$#!\\n$notification_te_ls_note_radio_desc$",
+  "ko": "#header $notification_te_ls_note_radio_name$#!\\n$notification_te_ls_note_radio_desc$"
+ },
+ "notification_te_ls_note_raids_desc": {
+  "en": "Egypt is sending money and volunteers against us, but not its army. The raids across the border will last a year.",
+  "ko": "이집트가 우리를 상대로 돈과 의용병을 보내지만 군대는 보내지 않습니다. 국경을 넘는 습격이 1년 동안 이어집니다."
+ },
+ "notification_te_ls_note_raids_name": {
+  "en": "Raids From Egypt",
+  "ko": "이집트에서 온 습격"
+ },
+ "notification_te_ls_note_raids_tooltip": {
+  "en": "#header $notification_te_ls_note_raids_name$#!\\n$notification_te_ls_note_raids_desc$",
+  "ko": "#header $notification_te_ls_note_raids_name$#!\\n$notification_te_ls_note_raids_desc$"
+ },
+ "notification_te_ls_note_railways_desc": {
+  "en": "Argentina has bought the railways that British companies built there. The money has been paid to us.",
+  "ko": "아르헨티나가 영국 회사들이 그곳에 지은 철도를 사들였습니다. 대금은 우리에게 지급되었습니다."
+ },
+ "notification_te_ls_note_railways_name": {
+  "en": "Argentina Buys Its Railways",
+  "ko": "아르헨티나가 철도를 사들이다"
+ },
+ "notification_te_ls_note_railways_tooltip": {
+  "en": "#header $notification_te_ls_note_railways_name$#!\\n$notification_te_ls_note_railways_desc$",
+  "ko": "#header $notification_te_ls_note_railways_name$#!\\n$notification_te_ls_note_railways_desc$"
+ },
+ "notification_te_ls_note_reforms_desc": {
+  "en": "France lets the Sultan stay on his throne, but he has to sign its reforms.",
+  "ko": "프랑스가 술탄을 왕좌에 남겨 두지만, 술탄은 프랑스의 개혁안에 서명해야 합니다."
+ },
+ "notification_te_ls_note_reforms_name": {
+  "en": "The Sultan Has to Sign",
+  "ko": "술탄은 서명해야 한다"
+ },
+ "notification_te_ls_note_reforms_tooltip": {
+  "en": "#header $notification_te_ls_note_reforms_name$#!\\n$notification_te_ls_note_reforms_desc$",
+  "ko": "#header $notification_te_ls_note_reforms_name$#!\\n$notification_te_ls_note_reforms_desc$"
+ },
+ "notification_te_ls_note_rhine_desc": {
+  "en": "Britain has promised to keep four divisions and an air force on the Rhine. West Germany may join NATO now.",
+  "ko": "영국이 라인강에 4개 사단과 공군을 계속 두겠다고 약속했습니다. 이제 서독이 북대서양 조약 기구에 들어올 수 있습니다."
+ },
+ "notification_te_ls_note_rhine_name": {
+  "en": "Four Divisions on the Rhine",
+  "ko": "라인강의 4개 사단"
+ },
+ "notification_te_ls_note_rhine_no_desc": {
+  "en": "Britain has refused to promise us divisions on the Rhine. Without them we won't let West Germany into NATO.",
+  "ko": "영국이 라인강의 사단을 우리에게 약속하기를 거부했습니다. 그 사단이 없으면 우리는 서독을 북대서양 조약 기구에 들이지 않겠습니다."
+ },
+ "notification_te_ls_note_rhine_no_name": {
+  "en": "Britain Won't Be Tied",
+  "ko": "영국이 매이기를 거부하다"
+ },
+ "notification_te_ls_note_rhine_no_tooltip": {
+  "en": "#header $notification_te_ls_note_rhine_no_name$#!\\n$notification_te_ls_note_rhine_no_desc$",
+  "ko": "#header $notification_te_ls_note_rhine_no_name$#!\\n$notification_te_ls_note_rhine_no_desc$"
+ },
+ "notification_te_ls_note_rhine_tooltip": {
+  "en": "#header $notification_te_ls_note_rhine_name$#!\\n$notification_te_ls_note_rhine_desc$",
+  "ko": "#header $notification_te_ls_note_rhine_name$#!\\n$notification_te_ls_note_rhine_desc$"
+ },
+ "notification_te_ls_note_stockholders_desc": {
+  "en": "The United States wouldn't send a sack of wheat before the owners of the mines were paid. We have paid them from the treasury.",
+  "ko": "미국은 광산 주인들이 돈을 받기 전에는 밀을 한 자루도 보내려 하지 않았습니다. 우리는 국고에서 그들에게 지급했습니다."
+ },
+ "notification_te_ls_note_stockholders_name": {
+  "en": "The Mines First, Then the Wheat",
+  "ko": "광산이 먼저, 밀은 그다음"
+ },
+ "notification_te_ls_note_stockholders_tooltip": {
+  "en": "#header $notification_te_ls_note_stockholders_name$#!\\n$notification_te_ls_note_stockholders_desc$",
+  "ko": "#header $notification_te_ls_note_stockholders_name$#!\\n$notification_te_ls_note_stockholders_desc$"
+ },
+ "notification_te_ls_note_straits_left_desc": {
+  "en": "The Soviet Union has stopped asking us for a share in the defense of the Straits.",
+  "ko": "소련이 해협 방어에 참여하겠다는 요구를 그만두었습니다."
+ },
+ "notification_te_ls_note_straits_left_name": {
+  "en": "The Soviets Leave the Straits Alone",
+  "ko": "소련이 해협에서 손을 떼다"
+ },
+ "notification_te_ls_note_straits_left_tooltip": {
+  "en": "#header $notification_te_ls_note_straits_left_name$#!\\n$notification_te_ls_note_straits_left_desc$",
+  "ko": "#header $notification_te_ls_note_straits_left_name$#!\\n$notification_te_ls_note_straits_left_desc$"
+ },
+ "notification_te_ls_note_straits_pressed_desc": {
+  "en": "The Soviet Union is holding its exercises where we can see them. We need more men on that border for three years.",
+  "ko": "소련이 우리 눈에 보이는 곳에서 훈련을 합니다. 3년 동안 그 국경에 더 많은 병력이 필요합니다."
+ },
+ "notification_te_ls_note_straits_pressed_name": {
+  "en": "Soviet Maneuvers on Our Border",
+  "ko": "우리 국경의 소련군 훈련"
+ },
+ "notification_te_ls_note_straits_pressed_tooltip": {
+  "en": "#header $notification_te_ls_note_straits_pressed_name$#!\\n$notification_te_ls_note_straits_pressed_desc$",
+  "ko": "#header $notification_te_ls_note_straits_pressed_name$#!\\n$notification_te_ls_note_straits_pressed_desc$"
+ },
+ "notification_te_ls_note_strike_desc": {
+  "en": "The American command hasn't forbidden the general strike. For four months the trains, the mills and the ministries will hardly work.",
+  "ko": "미군 사령부가 총파업을 금지하지 않았습니다. 4개월 동안 철도와 공장과 부처가 거의 멈춥니다."
+ },
+ "notification_te_ls_note_strike_name": {
+  "en": "The Americans Allow the Strike",
+  "ko": "미국이 파업을 허용하다"
+ },
+ "notification_te_ls_note_strike_tooltip": {
+  "en": "#header $notification_te_ls_note_strike_name$#!\\n$notification_te_ls_note_strike_desc$",
+  "ko": "#header $notification_te_ls_note_strike_name$#!\\n$notification_te_ls_note_strike_desc$"
+ },
+ "notification_te_ls_note_sudan_free_desc": {
+  "en": "The Sudan has become an independent country. We had claimed it for ourselves.",
+  "ko": "수단이 독립국이 되었습니다. 우리는 그곳의 영유권을 주장해 왔습니다."
+ },
+ "notification_te_ls_note_sudan_free_name": {
+  "en": "The Sudan Is Independent",
+  "ko": "수단이 독립하다"
+ },
+ "notification_te_ls_note_sudan_free_tooltip": {
+  "en": "#header $notification_te_ls_note_sudan_free_name$#!\\n$notification_te_ls_note_sudan_free_desc$",
+  "ko": "#header $notification_te_ls_note_sudan_free_name$#!\\n$notification_te_ls_note_sudan_free_desc$"
+ },
+ "notification_te_ls_note_sudan_left_desc": {
+  "en": "The Sudan has chosen to be independent, of Egypt and of us.",
+  "ko": "수단이 이집트에서도 우리에게서도 독립하기로 했습니다."
+ },
+ "notification_te_ls_note_sudan_left_name": {
+  "en": "The Sudan Chooses Independence",
+  "ko": "수단이 독립을 택하다"
+ },
+ "notification_te_ls_note_sudan_left_tooltip": {
+  "en": "#header $notification_te_ls_note_sudan_left_name$#!\\n$notification_te_ls_note_sudan_left_desc$",
+  "ko": "#header $notification_te_ls_note_sudan_left_name$#!\\n$notification_te_ls_note_sudan_left_desc$"
+ },
+ "notification_te_ls_note_sudan_lost_desc": {
+  "en": "The Sudan has left us and joined Egypt. Our officials are packing.",
+  "ko": "수단이 우리를 떠나 이집트에 들어갔습니다. 우리 관리들은 짐을 싸고 있습니다."
+ },
+ "notification_te_ls_note_sudan_lost_name": {
+  "en": "The Sudan Chooses Egypt",
+  "ko": "수단이 이집트를 택하다"
+ },
+ "notification_te_ls_note_sudan_lost_tooltip": {
+  "en": "#header $notification_te_ls_note_sudan_lost_name$#!\\n$notification_te_ls_note_sudan_lost_desc$",
+  "ko": "#header $notification_te_ls_note_sudan_lost_name$#!\\n$notification_te_ls_note_sudan_lost_desc$"
+ },
+ "notification_te_ls_note_sudan_stays_desc": {
+  "en": "The Sudan has chosen to be a British dominion. It doesn't join Egypt.",
+  "ko": "수단이 영국의 자치령이 되기로 했습니다. 이집트에는 들어가지 않습니다."
+ },
+ "notification_te_ls_note_sudan_stays_name": {
+  "en": "The Sudan Becomes a Dominion",
+  "ko": "수단이 자치령이 되다"
+ },
+ "notification_te_ls_note_sudan_stays_tooltip": {
+  "en": "#header $notification_te_ls_note_sudan_stays_name$#!\\n$notification_te_ls_note_sudan_stays_desc$",
+  "ko": "#header $notification_te_ls_note_sudan_stays_name$#!\\n$notification_te_ls_note_sudan_stays_desc$"
+ },
+ "notification_te_ls_note_sudan_waits_desc": {
+  "en": "Britain is giving us a government of our own for three years. In December 1955 we choose between Egypt and independence.",
+  "ko": "영국이 3년 동안 우리에게 자신의 정부를 허락합니다. 1955년 12월에 이집트와 독립 가운데 하나를 고릅니다."
+ },
+ "notification_te_ls_note_sudan_waits_name": {
+  "en": "Three Years, Then a Choice",
+  "ko": "3년, 그다음에 선택"
+ },
+ "notification_te_ls_note_sudan_waits_tooltip": {
+  "en": "#header $notification_te_ls_note_sudan_waits_name$#!\\n$notification_te_ls_note_sudan_waits_desc$",
+  "ko": "#header $notification_te_ls_note_sudan_waits_name$#!\\n$notification_te_ls_note_sudan_waits_desc$"
+ },
+ "notification_te_ls_note_tin_desc": {
+  "en": "The United States is going to buy its tin from Malaya and not from us. It was our best customer.",
+  "ko": "미국은 앞으로 주석을 우리가 아니라 말라야에서 삽니다. 미국은 우리의 최대 고객이었습니다."
+ },
+ "notification_te_ls_note_tin_name": {
+  "en": "America Buys Its Tin Elsewhere",
+  "ko": "미국이 주석을 다른 데서 사다"
+ },
+ "notification_te_ls_note_tin_tooltip": {
+  "en": "#header $notification_te_ls_note_tin_name$#!\\n$notification_te_ls_note_tin_desc$",
+  "ko": "#header $notification_te_ls_note_tin_name$#!\\n$notification_te_ls_note_tin_desc$"
+ },
+ "notification_te_ls_note_trade_desc": {
+  "en": "The Soviet Union has broken with us. Its advisers have gone home, and nothing that we ordered there will arrive.",
+  "ko": "소련이 우리와 갈라섰습니다. 고문들은 귀국했고, 그곳에 주문한 물건은 하나도 오지 않습니다."
+ },
+ "notification_te_ls_note_trade_name": {
+  "en": "Moscow Stops the Trade",
+  "ko": "모스크바가 무역을 끊다"
+ },
+ "notification_te_ls_note_trade_tooltip": {
+  "en": "#header $notification_te_ls_note_trade_name$#!\\n$notification_te_ls_note_trade_desc$",
+  "ko": "#header $notification_te_ls_note_trade_name$#!\\n$notification_te_ls_note_trade_desc$"
+ },
+ "notification_te_ls_note_wages_desc": {
+  "en": "The American command has told our cabinet to find money for higher wages. We have paid, and there is no strike.",
+  "ko": "미군 사령부가 우리 내각에 임금을 올릴 돈을 마련하라고 했습니다. 우리는 돈을 냈고 파업은 없습니다."
+ },
+ "notification_te_ls_note_wages_name": {
+  "en": "Higher Wages, by Order",
+  "ko": "명령에 따른 임금 인상"
+ },
+ "notification_te_ls_note_wages_tooltip": {
+  "en": "#header $notification_te_ls_note_wages_name$#!\\n$notification_te_ls_note_wages_desc$",
+  "ko": "#header $notification_te_ls_note_wages_name$#!\\n$notification_te_ls_note_wages_desc$"
+ },
+ "notification_te_ls_note_wheat_desc": {
+  "en": "The United States is sending us wheat for four years, although we have taken over the mines.",
+  "ko": "우리가 광산을 넘겨받았는데도 미국은 4년 동안 우리에게 밀을 보냅니다."
+ },
+ "notification_te_ls_note_wheat_name": {
+  "en": "Wheat From America",
+  "ko": "미국에서 온 밀"
+ },
+ "notification_te_ls_note_wheat_tooltip": {
+  "en": "#header $notification_te_ls_note_wheat_name$#!\\n$notification_te_ls_note_wheat_desc$",
+  "ko": "#header $notification_te_ls_note_wheat_name$#!\\n$notification_te_ls_note_wheat_desc$"
+ },
+ "notification_te_ls_note_winter_desc": {
+  "en": "The Americans have asked our people to hold on with less while Berlin is blockaded. It will last a year.",
+  "ko": "베를린이 봉쇄된 동안 더 적은 것으로 견뎌 달라고 미국이 우리 국민에게 부탁했습니다. 1년 동안 이어집니다."
+ },
+ "notification_te_ls_note_winter_name": {
+  "en": "Four Hours of Light a Day",
+  "ko": "하루 네 시간의 불빛"
+ },
+ "notification_te_ls_note_winter_tooltip": {
+  "en": "#header $notification_te_ls_note_winter_name$#!\\n$notification_te_ls_note_winter_desc$",
+  "ko": "#header $notification_te_ls_note_winter_name$#!\\n$notification_te_ls_note_winter_desc$"
+ },
+ "notification_te_ls_note_zones_desc": {
+  "en": "The Americans are leaving the zones as they are. There will be no German state for now, and 20% of our people turn radical.",
+  "ko": "미국이 점령 지구를 그대로 둡니다. 당분간 독일 국가는 없으며, 우리 국민의 5분의 1이 급진화합니다."
+ },
+ "notification_te_ls_note_zones_name": {
+  "en": "The Zones Stay",
+  "ko": "점령 지구는 그대로다"
+ },
+ "notification_te_ls_note_zones_tooltip": {
+  "en": "#header $notification_te_ls_note_zones_name$#!\\n$notification_te_ls_note_zones_desc$",
+  "ko": "#header $notification_te_ls_note_zones_name$#!\\n$notification_te_ls_note_zones_desc$"
+ }
+}

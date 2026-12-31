@@ -1283,7 +1283,18 @@ te_judiciary_events.33 = {
 
 	title = te_judiciary_events.33.t
 	desc = te_judiciary_events.33.d
-	flavor = te_judiciary_events.33.f
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_judiciary_events.33.f
+				trigger = { game_date >= 1977.4.1 } # The account ends in March 1977
+			}
+			triggered_desc = {
+				desc = te_judiciary_events.33.f_early
+				trigger = { always = yes }
+			}
+		}
+	}
 
 	event_image = { video = "southamerica_election" }
 

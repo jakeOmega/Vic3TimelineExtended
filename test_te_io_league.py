@@ -178,6 +178,8 @@ class WordsTest(unittest.TestCase):
         self.assertIn("limit = { scope:op ?= 5 } te_io_is_league = yes", row)
         custom = flat(block(CUSTOM, "te_io_motion_t"))
         self.assertLess(custom.index("te_io_motion_5_cause"), custom.index("localization_key = te_io_motion_5 "))
+        # A past motion's record has no te_io_k, so it says itself that it was a league's.
+        self.assertRegex(custom, r"has_variable = te_io_hg\s+AND = \{\s+has_variable = te_io_k\s+te_io_is_league = yes")
 
 
 if __name__ == "__main__":

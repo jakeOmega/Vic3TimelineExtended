@@ -28755,6 +28755,10 @@
   "en": "In June 1975 the Allahabad High Court found Indira Gandhi guilty of electoral malpractice in her own campaign, voided her election to parliament and barred her from elected office for six years. Less than two weeks later, on her advice, the president declared a state of emergency. Her opponents were arrested and the newspapers were censored, and the emergency lasted until 1977.",
   "zh": "1975年6月，安拉阿巴德高等法院认定英迪拉·甘地在自己的竞选中犯有选举舞弊罪，宣布其议会选举无效，并禁止她担任民选公职六年。不到两周后，总统依她的建议宣布进入紧急状态。她的对手被逮捕，报纸受到审查，紧急状态一直持续到1977年。"
  },
+ "te_judiciary_events.33.f_early": {
+  "en": "\\\"You want to know why I brought the petition, so I will tell you. I stood against the leader in that district and I lost, and my own lawyer said it would come to nothing. We asked the court for the district's pay ledgers. They showed eleven overseers drawing public wages for the whole of the campaign, and everyone in the district had seen those men going from door to door for the leader. The judge read the ledgers twice and put one question to each of the overseers. I never asked to be given the seat. I asked for the district to vote again, and that is what the judge ordered.\\\"",
+  "zh": "“你们想知道我为什么提起诉讼，那我就告诉你们。我在那个选区与领导人竞选，输了，连我自己的律师都说不会有什么结果。我们请求法院调取该区的薪饷账册。账册显示，有十一名监工在整个竞选期间都领着公家的工钱，而全区的人都看见过他们挨家挨户为领导人拉票。法官把账册读了两遍，向每个监工各问了一个问题。我从没要求把席位给我。我要求的是让这个选区重新投票，法官也是这样裁定的。”"
+ },
  "te_judiciary_events.33.t": {
   "en": "The Voided Election",
   "zh": "被宣布无效的选举"
@@ -34872,12 +34876,12 @@
   "zh": "驱逐[SCOPE.sCountry('un_vote_target').GetName]的动议未达到所需的 #G 三分之二绝对多数#!：赞成[ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0]，反对[ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]。[SCOPE.sCountry('un_vote_target').GetName]保住了席位，它与我们的关系已经恶化。"
  },
  "un_vote.2.d_expulsion_passed": {
-  "en": "The motion has carried by [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0], the #G 2/3 supermajority#! it needed. [SCOPE.sCountry('un_vote_target').GetName] forfeits its [concept_un_permanent_member] seat on the [concept_un_security_council]. No eligible [Concept('concept_great_power', 'Great Power')] member outside the Council can take it, so the seat stands open until one can.",
-  "zh": "动议以[ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0]比[ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]获得通过，达到了所需的 #G 三分之二绝对多数#!。[SCOPE.sCountry('un_vote_target').GetName]交出了其在[concept_un_security_council]的[concept_un_permanent_member]席位。理事会之外没有符合条件的[Concept('concept_great_power', '列强')]成员可以接任，因此席位暂时空缺，直至出现符合条件者。"
+  "en": "The motion has carried by [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0], the #G 2/3 supermajority#! it needed. [SCOPE.sCountry('un_vote_target').GetName] forfeits its [concept_un_permanent_member] seat on the [concept_un_security_council]. No eligible [Concept('concept_great_power', 'Great Power')] or [Concept('concept_major_power', 'Major Power')] outside the Council can take it, so the seat stands open until one can.",
+  "zh": "动议以[ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0]比[ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]获得通过，达到了所需的 #G 三分之二绝对多数#!。[SCOPE.sCountry('un_vote_target').GetName]交出了其在[concept_un_security_council]的[concept_un_permanent_member]席位。理事会之外没有符合条件的[Concept('concept_great_power', '列强')]或[Concept('concept_major_power', '主要政权')]可以接任，因此席位暂时空缺，直至出现符合条件者。"
  },
  "un_vote.2.d_expulsion_passed_promoted": {
-  "en": "The motion has carried by [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0], the #G 2/3 supermajority#! it needed. [SCOPE.sCountry('un_vote_target').GetName] forfeits its [concept_un_permanent_member] seat on the [concept_un_security_council], and [SCOPE.sCountry('un_vote_promoted').GetName], the [Concept('concept_great_power', 'Great Power')] member with the most [concept_prestige] outside the Council, takes it.",
-  "zh": "动议以[ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0]比[ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]获得通过，达到了所需的 #G 三分之二绝对多数#!。[SCOPE.sCountry('un_vote_target').GetName]交出了其在[concept_un_security_council]的[concept_un_permanent_member]席位，由理事会之外[concept_prestige]最高的[Concept('concept_great_power', '列强')]成员[SCOPE.sCountry('un_vote_promoted').GetName]接任。"
+  "en": "The motion has carried by [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0], the #G 2/3 supermajority#! it needed. [SCOPE.sCountry('un_vote_target').GetName] forfeits its [concept_un_permanent_member] seat on the [concept_un_security_council], and [SCOPE.sCountry('un_vote_promoted').GetName], the next member in line for a seat, takes it.",
+  "zh": "动议以[ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0]比[ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]获得通过，达到了所需的 #G 三分之二绝对多数#!。[SCOPE.sCountry('un_vote_target').GetName]交出了其在[concept_un_security_council]的[concept_un_permanent_member]席位，由席位顺位中的下一个成员[SCOPE.sCountry('un_vote_promoted').GetName]接任。"
  },
  "un_vote.2.d_failed": {
   "en": "The resolution we proposed has failed to win a majority in the General Assembly.",

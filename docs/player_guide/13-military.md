@@ -410,7 +410,8 @@ the action's tooltip lists each condition that isn't met.
 - The country you arm gets Foreign Arms: +10% offense and defense when your GDP
   equals its largest enemy's, and at most +20% however many countries help. The
   arms count half when supplies can't reach it. It also receives 0.05% of your
-  GDP each month.
+  GDP each month. Where goods can reach it, weapons worth up to that much are
+  shipped from your market to its own, and what they sell for comes back to you.
 - Your relations with its largest enemy fall by 6 a month, down to −40. That
   enemy can protest, demand that you stop, or hunt your shipments, which cuts
   the arms to 60% for a year. If you break off yourself, you can arm nobody for
@@ -492,7 +493,7 @@ first of two: once it is over, every great power gets the entry again when it
 has Combined Arms, for a second one. Switching the rule from early to late
 closes the entry of a great power without Combined Arms until it researches it.
 
-<!-- screenshot: The Gathering Storm journal entry at high tension, with the Begin Rearmament and Provide Lend-Lease buttons -->
+<!-- screenshot: The Gathering Storm journal entry at high tension, with the Begin Rearmament button -->
 
 ### Ideological camps
 
@@ -537,24 +538,22 @@ shows what each of these adds now.
 |---|---|---|
 | 20 | The great powers watch each other warily | Pursue Appeasement |
 | 30 | Tensions are rising | Begin Rearmament, the event The Strong Note, and Rising Global Tensions (+25 maneuvers in your plays, faster escalation as aggressor, +5% military goods cost, +10% prestige from army power projection) |
-| 40 | Tensions are rising | Provide Lend-Lease, the event Shots at the Frontier |
+| 40 | Tensions are rising | The event Shots at the Frontier |
 | 50 | High tension | The event A Friend Under Pressure |
 | 70 | Crisis: war is imminent | The Brink of War event can come |
 
 ### Preparing for the world war
 
-Three leadup policies sit on the entry as buttons, each with a matching button
-to end it.
+Two leadup policies sit on the entry as buttons, each with a matching button to
+end it.
 
 | Button | Needs | Modifier while active |
 |---|---|---|
 | Begin Rearmament | Tension 30, not appeasing | +10% army offense and defense, +20% prestige from army power projection, +15% military goods cost. Armed Forces approve. |
 | Pursue Appeasement | Democracy, tension 20, not rearming | +50 influence, +10% relations improvement speed, −5% military goods cost. Intelligentsia approve, Armed Forces disapprove. |
-| Provide Lend-Lease | Major power, tension 40 or a world war under way, not at war | +50 influence, +15% prestige, +15% military goods cost. Industrialists approve. |
 
 The AI rearms when it is fascist or authoritarian and tension is high; AI
-democracies appease between 30 and 70. An AI great power that stays out of a
-world war leans strongly toward providing Lend-Lease.
+democracies appease between 30 and 70.
 
 Leadup events come at random, each over an opposed great-power rival: demands
 that it renounce its system, a border incident, or a diplomatic crisis when it
@@ -613,8 +612,8 @@ list](19-appendix-events.md#world-war-event-list).
 Great powers that stayed out receive The Hour of Decision. Entering joins the
 defender's side with Fresh Forces for five years (+20% army offense, +10%
 defense, +20% morale recovery), plus Arsenal of Democracy for a democracy. You
-can instead send material support (Lend-Lease Program for ten years) or stay
-neutral. AI democracies and communists join readily against a fascist aggressor.
+can instead send material support, which is Lend-Lease to the defender and its
+side, or stay neutral. AI democracies and communists join readily against a fascist aggressor.
 
 A player great power outside the war need not wait for the event. While a great
 power still fights on each side, the entry's Enter the War button joins the
@@ -623,6 +622,29 @@ Arsenal of Democracy. Entering by either route, and every answer to The Hour of
 Decision, brings Recent Intervention Decision, which keeps the button
 unavailable for a year. A power that has already made its peace in the war
 can't enter again, and AI powers enter only through The Hour of Decision.
+
+### Lend-Lease
+
+A major power outside the world war can arm a country that is fighting it.
+**Lend-Lease** is a treaty article, so you choose the country and it has to
+accept. The entry's Provide Lend-Lease button signs with up to three
+belligerents at once: countries that fight your rival or an opposed ideology and
+are on terms with you, the largest economies first. The Industrialists approve.
+
+- Small arms, ammunition, artillery, tanks and aeroplanes leave your market for
+  theirs. A country gets about a third of what its market uses of each at most, and you
+  part with at most a fifth of what yours makes. The amounts change with the war,
+  a month at a time.
+- You pay for the goods at home and the country you help gets them free, up to 1%
+  of your GDP a year in all. Your own army's weapons cost more as the goods leave.
+- You gain 5% prestige for each country, three at most, and leverage over it.
+- Goods need a way there: a port on each side, or a common border. A country that
+  shares your market gets nothing.
+
+It ends when that country's war does, when you join the war, or when either side
+leaves the treaty. An AI great power that stays out usually lends to whoever
+fights its enemies, and stops when it is deep in debt. If you are the one
+fighting, it asks you first.
 
 ### Winning and losing the world war
 

@@ -2687,7 +2687,16 @@ te_io_motion_t = {
 		localization_key = te_io_motion_4
 	}
 	text = {
-		trigger = { var:te_io_mt = 5 te_io_is_league = yes }
+		trigger = {
+			var:te_io_mt = 5
+			OR = {
+				has_variable = te_io_hg
+				AND = {
+					has_variable = te_io_k
+					te_io_is_league = yes
+				}
+			}
+		}
 		localization_key = te_io_motion_5_cause
 	}
 	text = {

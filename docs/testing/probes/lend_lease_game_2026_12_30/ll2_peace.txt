@@ -1,0 +1,10 @@
+# A's world war ends: its agreement should end by itself, and its shipments at our next monthly pass.
+global_var:te_qa_a = {
+	remove_variable = ww_defender_side
+	ordered_enemy_in_war = {
+		order_by = gdp
+		max = 1
+		remove_variable = ww_aggressor_side
+	}
+}
+debug_log = "TE_QA_LL peace done"

@@ -1,0 +1,12 @@
+﻿# The American zone keeps its own market. Its five southern states can't reach Bremen by land, so in the American market they
+# were cut off with a market access of 0. Vanilla's 1836 start does the same for Luxembourg under the Dutch king. The zone trades
+# through the British one by treaty (history/treaties). By hand. This file has to sort after te_late_start_subjects_europe.txt, which
+# makes the zone a subject.
+DIPLOMACY = {
+	c:USA ?= {
+		create_diplomatic_pact = {
+			country = c:GUS
+			type = grant_own_market
+		}
+	}
+}

@@ -1,0 +1,34 @@
+{
+ "MONUMENT_TRIVIA_building_manila_cathedral_ruins": {
+  "en": "#header Manila Cathedral#!\\n$TOOLTIP_DELIMITER$\\nThe seventh cathedral on this site opened in 1879 and was destroyed in the battle for Manila in February 1945. Its ruins remain until reconstruction can begin.",
+  "zh": "#header 马尼拉主教座堂#!\\n$TOOLTIP_DELIMITER$\\n此地的第七座主教座堂于1879年启用，1945年2月毁于马尼拉战役。在重建开始之前，这里只剩废墟。"
+ },
+ "eighth_manila_cathedral_loc": {
+  "en": "Tenth",
+  "zh": "第十"
+ },
+ "je_manila_cathedral_reason": {
+  "en": "$building_manila_cathedral_original$ is in ruins. As [SCOPE.sState('relevant_state').GetNameNoFormatting] recovers from the destruction around it, [GetPopType('clergymen').GetNameNoFormatting] of the [SCOPE.gsInterestGroup('relevant_ig').GetNameNoFormatting] have gathered funds and want to move forward with rebuilding the cathedral.",
+  "zh": "$building_manila_cathedral_original$已成废墟。在[SCOPE.sState('relevant_state').GetNameNoFormatting]从周围的破坏中恢复之际，[SCOPE.gsInterestGroup('relevant_ig').GetNameNoFormatting]的[GetPopType('clergymen').GetNameNoFormatting]已筹集资金，希望推进主教座堂的重建。"
+ },
+ "manila_cathedral.1.d": {
+  "en": "The $building_manila_cathedral_original$ was destroyed in the battle for the city in February 1945, and most of the old walled town around it with it. [GetPopType('clergymen').GetName] of the [SCOPE.gsInterestGroup('relevant_ig').GetName] have issued a proposal to rebuild the cathedral. The group has collected a significant sum of money to be used in its construction.",
+  "zh": "1945年2月，$building_manila_cathedral_original$在争夺该城的战斗中被毁，周围有城墙环绕的老城也大半化为瓦砾。[SCOPE.gsInterestGroup('relevant_ig').GetName]的[GetPopType('clergymen').GetName]已提出重建主教座堂的提案。该团体已筹集到一大笔资金，用于教堂的建设。"
+ },
+ "manila_cathedral.1.f": {
+  "en": "To the government, from the priests of the cathedral of Manila. An earthquake ruined our cathedral in 1863, and it took sixteen years to open another. That one stood until the battle. We know that people in this city are living under scraps of roofing iron, and that every sack of cement is spoken for. The money we have collected came in small sums, much of it from the provinces, and it was given for the cathedral. We ask for leave to clear the stones and set aside those that can be used again, and for an engineer to tell us which of the walls can stay.",
+  "zh": "马尼拉主教座堂众神父致政府：1863年的地震毁了我们的主教座堂，过了十六年，新的一座才得以启用。那一座一直屹立到这场战斗。我们知道，这座城里还有人住在残破的铁皮下，每一袋水泥也都已有了去处。我们筹到的钱都是一笔笔小额捐款，其中许多来自外省，是为主教座堂而捐的。我们请求准许清理石料，把还能用的挑出来，并请派一位工程师来，告诉我们哪些墙可以保留。"
+ },
+ "manila_cathedral.1.t": {
+  "en": "A Cathedral in Ruins",
+  "zh": "沦为废墟的主教座堂"
+ },
+ "manila_cathedral.2.t": {
+  "en": "The Eighth $building_manila_cathedral_monument$",
+  "zh": "第八$building_manila_cathedral_monument$"
+ },
+ "seventh_manila_cathedral_loc": {
+  "en": "Ninth",
+  "zh": "第九"
+ }
+}
