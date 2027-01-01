@@ -104,7 +104,7 @@
 # organizations it sits in, for its panel (te_io_country_list); te_io_jn
 # for the month after it takes a seat (a player: three days, and only if the seat takes influence). Those with te_io_v_seat are looked at each
 # month. On a player's: te_io_due (a vote waits), te_io_vo and the list te_io_view (the
-# organization shown), te_io_mine (ours), te_io_rm, te_io_rc and te_io_rh (the page's rows,
+# organization shown), te_io_mine (ours), te_io_iv (list: those that invite us, each for three months) with te_io_ivd while there is one, te_io_rm, te_io_rc and te_io_rh (the page's rows,
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
 # te_io_nh (how many the last two would hold), te_io_qn, te_io_qb, te_io_qp, te_io_qe and te_io_qu (the
 # name's pattern, body and place, the emblem and the culture picked), te_io_pk (the first purpose) and te_io_pk_1 to te_io_pk_4 (each chosen), te_io_pb, te_io_pr_1 to
@@ -1367,11 +1367,62 @@ te_io_activate = {
 				te_io_st_against > -200  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				"relations(scope:te_io_fo)" >= 0
 			}
-			trigger_event = { id = te_io_events.1 }
+			te_io_invite = yes
 		}
 		else = {
 			te_io_tell = { MSG = te_io_msg_founded }
 		}
+	}
+}
+
+# scope:te_io_o asks the country in: a notice and an alert lead to its page, where its rules can be read, and the country
+# accepts or declines there (te_io_invited_sgui) within three months. A start that takes a player in later calls it too.
+# Scope: country, a player, with scope:te_io_fo, the founder.
+te_io_invite = {
+	te_io_invite_forget = yes
+	add_to_variable_list = { name = te_io_iv target = scope:te_io_o days = 92 }
+	set_variable = { name = te_io_ivd value = 1 days = 92 }
+	te_io_tell = { MSG = te_io_msg_invited }
+}
+te_io_invite_forget = {
+	if = {
+		limit = { te_io_invited = yes }
+		remove_list_variable = { name = te_io_iv target = scope:te_io_o }
+	}
+}
+# The alert goes out with the last invitation: one may have lapsed, or its organization ended. Scope: country.
+te_io_invites_due = {
+	if = {
+		limit = {
+			has_variable = te_io_ivd
+			trigger_if = {
+				limit = { has_variable_list = te_io_iv }
+				NOT = { any_in_list = { variable = te_io_iv has_tag = te_io_org } }
+			}
+		}
+		remove_variable = te_io_ivd
+	}
+}
+# scope:te_io_c accepts its invitation: a seat at once, whatever the rules say of admission.
+te_io_invite_accept = {
+	te_io_join = yes
+	scope:te_io_o = {
+		te_io_count = yes
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				is_player = yes
+				NOT = { this = scope:te_io_c }
+			}
+			te_io_ev_set = yes
+			set_variable = { name = te_io_ev_s value = scope:te_io_c }
+			post_notification = te_io_msg_joined
+		}
+	}
+	te_io_catch_up = yes
+	te_io_members_refresh = yes
+	scope:te_io_c = {
+		debug_log = "TE_ORGANIZATIONS accepted country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 
@@ -1383,7 +1434,10 @@ te_io_join = {
 			add_to_variable_list = { name = te_io_m target = scope:te_io_c }
 		}
 		te_io_seat_since = { WHO = scope:te_io_c YEAR = year }
-		scope:te_io_c = { te_io_seat_mark = yes }
+		scope:te_io_c = {
+			te_io_invite_forget = yes
+			te_io_seat_mark = yes
+		}
 		te_io_sa_enter = yes
 	}
 }
@@ -1494,6 +1548,11 @@ te_io_dissolve = {
 			limit = { te_io_is_member = yes }
 			te_io_tell = { MSG = te_io_msg_ended }
 		}
+	}
+	every_country = {
+		limit = { te_io_invited = yes }
+		te_io_invite_forget = yes
+		te_io_invites_due = yes
 	}
 	every_country = {
 		limit = { has_variable = te_io_vo }
@@ -4004,6 +4063,8 @@ te_io_teardown = {
 			limit = { has_variable_list = te_io_mine }
 			clear_variable_list = te_io_mine
 		}
+		te_io_list_forget = { L = te_io_iv }
+		te_io_var_forget = { N = te_io_ivd }
 		if = {
 			limit = { has_variable = te_io_vo }
 			remove_variable = te_io_vo
@@ -4015,7 +4076,7 @@ te_io_teardown = {
 # ---- notices ----------------------------------------------------------------
 # What a notice says: its text reads the player's own variables, since no text
 # reaches a container by name. An event stays open while other notices come, so
-# events .1 and .2 name no organization. Scope: country, a player.
+# event .2 names no organization. Scope: country, a player.
 te_io_ev_set = {
 	set_variable = { name = te_io_ev_nm value = scope:te_io_o.var:te_io_nm }
 	set_variable = { name = te_io_ev_f value = scope:te_io_o.var:te_io_f }
@@ -4107,6 +4168,7 @@ te_io_tell_members = {
 te_io_window = {
 	save_scope_as = te_io_c
 	te_io_votes_due = yes
+	te_io_invites_due = yes
 	if = {
 		limit = {
 			NOT = { var:te_io_vo ?= { has_tag = te_io_org } }

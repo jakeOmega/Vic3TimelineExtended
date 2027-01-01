@@ -739,6 +739,7 @@ types te_organizations_types
 			size = { 316 50 }
 			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
 			onclick = "[GetVariableSystem.Clear('te_io_page')]"
+			block "item_click" {}
 			down = "[And( GetScriptedGui('te_io_viewed_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End ), Not( GetVariableSystem.HasValue('te_io_page', 'found') ) )]"
 			tooltip = "te_io_country_item_tt"
 
@@ -2753,6 +2754,65 @@ types te_organizations_types
 				}
 				te_jmap_io_map_button = {
 					parentanchor = vcenter
+				}
+			}
+		}
+
+		### It invites us (te_io_invite): the answer is given here, where its rules can be read (owner, 2027-01-01).
+		widget = {
+			datacontext = "[GetScriptedGui('te_io_invited_sgui')]"
+			visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
+			size = { 1396 54 }
+			background = {
+				using = entry_bg_simple
+			}
+
+			textbox = {
+				position = { 14 13 }
+				size = { 1060 28 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				text = "te_io_page_invited"
+			}
+			flowcontainer = {
+				position = { -14 0 }
+				parentanchor = right|vcenter
+				direction = horizontal
+				spacing = 10
+
+				te_lum_view_button = {
+					blockoverride "view_size" {
+						size = { 130 34 }
+					}
+					blockoverride "view_datacontext" {
+						datacontext = "[GetScriptedGui('te_io_invited_sgui')]"
+					}
+					blockoverride "view_click" {
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
+						tooltip = "[Concatenate( Localize('te_io_btn_accept_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End ) ) )]"
+					}
+					blockoverride "view_text" {
+						text = "te_io_btn_accept"
+					}
+				}
+				te_lum_view_button = {
+					blockoverride "view_size" {
+						size = { 130 34 }
+					}
+					blockoverride "view_datacontext" {
+						datacontext = "[GetScriptedGui('te_io_invited_sgui')]"
+					}
+					blockoverride "view_click" {
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
+						tooltip = "[Concatenate( Localize('te_io_btn_decline_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End ) ) )]"
+					}
+					blockoverride "view_text" {
+						text = "te_io_btn_decline"
+					}
 				}
 			}
 		}
@@ -6070,6 +6130,31 @@ types te_organizations_types
 									}
 									blockoverride "view_text" {
 										text = "te_io_btn_new"
+									}
+								}
+								### Those that invite us: a click shows the rules too, which are what we decide by.
+								textbox = {
+									visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_io_iv') ) )]"
+									size = { 316 26 }
+									align = left|nobaseline
+									fontsize_min = 13
+									elide = right
+									using = te_nation_fontsize_heading
+									default_format = "#title"
+									text = "te_io_sec_invited"
+								}
+								flowcontainer = {
+									direction = vertical
+									spacing = 4
+									datamodel = "[GetPlayer.MakeScope.GetList('te_io_iv')]"
+
+									item = {
+										te_io_list_item = {
+											datacontext = "[Scope.GetScriptContainer]"
+											blockoverride "item_click" {
+												onclick = "[GetVariableSystem.Set('te_io_rules_open', 'yes')]"
+											}
+										}
 									}
 								}
 								textbox = {

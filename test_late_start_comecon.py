@@ -63,7 +63,7 @@ class ComeconTest(unittest.TestCase):
         for name in ("te_ls_comecon_found", "te_ls_comecon_take_in"):
             joins = self.effects[name].index("te_io_join = yes")
             self.assertIn("limit = { is_ai = yes }", self.effects[name][:joins])
-        self.assertIn("te_io_events.1", self.effects["te_ls_comecon_take_in"])
+        self.assertIn("te_io_invite = yes", self.effects["te_ls_comecon_take_in"])
 
     def test_the_deals_go_both_ways_between_two_members(self):
         """te_favored_nation ends when either side has no seat, and a subject shares its overlord's market."""

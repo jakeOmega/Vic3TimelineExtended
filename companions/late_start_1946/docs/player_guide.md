@@ -521,7 +521,8 @@ Once both Koreas are independent, the north asks itself each spring from 1950 to
 with the south makes an attack much less likely.
 
 The war is fought on the map, with all of Korea as the prize. The United States is
-asked to join within days. A Communist China on the Yalu is asked after four
+asked to join within days. Britain, the Soviet Union, Japan and China are told when
+the war begins and how it ends. A Communist China on the Yalu is asked after four
 months, or as soon as the north has lost 30% of its land. Britain, France
 and Turkey can send a brigade without entering the war.
 

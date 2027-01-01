@@ -559,7 +559,7 @@ te_ls_orgs_take_ukusa_seat = {
 # ---- GATT --------------------------------------------------------------------
 
 # Scope: the United States. The AI countries among the other 22 are put down as willing, so te_io_activate seats each that can pay and has no
-# quarrel with a member. It asks a player (te_io_events.1). Who is missed may ask for a seat later. Each sets its own tariffs (rule 12): the
+# quarrel with a member. It asks a player (te_io_invite). Who is missed may ask for a seat later. Each sets its own tariffs (rule 12): the
 # members can vote to halve the highest, which is what a later round would be
 te_ls_orgs_found_gatt = {
 	te_ls_orgs_draft = { PURPOSE = 2 CODE = 912 }
@@ -623,7 +623,7 @@ te_ls_orgs_open_to = {
 				te_io_outsider = yes
 			}
 			scope:te_io_o.var:te_io_f ?= { save_scope_as = te_io_fo }
-			trigger_event = { id = te_io_events.1 popup = yes }
+			te_io_invite = yes
 		}
 	}
 }

@@ -1,5 +1,5 @@
 ﻿# The 1946 start: a feed notice for a country that somebody else's decision changes a little. A larger change gets an event
-# (te_ls_told.1 to .29, te_ls_germany.5 to .11). Sent by te_ls_notice and its siblings in common/scripted_effects/te_ls_told.txt
+# (te_ls_told.1 to .30, te_ls_germany.5 to .11). Sent by te_ls_notice and its siblings in common/scripted_effects/te_ls_told.txt
 te_ls_note_bread = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
