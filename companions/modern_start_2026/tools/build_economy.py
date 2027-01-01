@@ -919,6 +919,17 @@ def needs(wealth: float) -> dict[str, float]:
 
 @cache
 @cache
+@cache
+def lone_office(tag: str) -> str:
+    """The method of a small country's only office, by the same count of its levels as officials()."""
+    own = [t for t in territories() if t.owner == tag]
+    income = sum(t.population * t.gdp for t in own) / 1e9
+    inside = sum(n for t in own for s, n in t.people.items() if s in build_services.incorporated()[tag])
+    command = "law_command_economy" in build_nations.nation_laws(build_services.nations()[tag]).values()
+    return build_services.lone_office(tag, round(income * (7 if command else 1.5)), inside)
+
+
+@cache
 def officials(tag: str, one: float) -> tuple[float, float]:
     """(The offices per million people that carry a country's services when each level makes `one` bureaucracy, what
     economies of scale add to each). It counts the levels the state owns from the country's income, since they are not set
@@ -947,8 +958,13 @@ def offices(t: Territory) -> list[tuple[str, float, Recipe]]:
     if schools := ways("building_university", t.techs, t.laws, t.income):
         found.append(("building_university", min(1.5, t.gdp / 4000) * t.population / 1e6, schools[-1]))
     if desks := ways(build_services.OFFICE, t.techs, t.laws, t.income):
-        makes = next(n for m, n in build_services.OFFICE_METHODS.items() if m in desks[-1].methods)
-        each, more = officials(t.owner, makes)
+        older = lone_office(t.owner)
+        if older and (known := ways(build_services.OFFICE, t.techs, t.laws, t.income, base=older)):
+            desks = known
+            each, more = 1e6 / sum(z.population for z in territories() if z.owner == t.owner), 0.0
+        else:
+            makes = next(n for m, n in build_services.OFFICE_METHODS.items() if m in desks[-1].methods)
+            each, more = officials(t.owner, makes)
         goods = {good: n * (1 + more) for good, n in desks[-1].goods.items()}
         found.append((build_services.OFFICE, each * t.population / 1e6, replace(desks[-1], goods=goods)))
     return found
