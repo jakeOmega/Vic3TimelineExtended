@@ -448,7 +448,11 @@ class TreatyTest(unittest.TestCase):
 
     def test_a_ban_binds_the_signers_subjects(self):
         self.assertIn("OR = { gw_aerosol_signed_ban = yes any_overlord_or_above = { gw_aerosol_signed_ban = yes } }", self.triggers)
-        self.assertIn("gw_aerosol_signed_ban = no } post_notification = gw_aerosol_bound_by_overlord_notice", self.effects)
+        self.assertIn("gw_aerosol_signed_ban = no } if = { limit = { gw_aerosol_own_effort > 0 } "
+                      "post_notification = gw_aerosol_bound_by_overlord_notice } "
+                      "else = { post_notification = gw_aerosol_ended_by_overlord_notice }", self.effects)
+        # Only the signer's own treaty keeps the article open to renegotiation.
+        self.assertIn("OR = { gw_policy_aerosol_injection_active = yes gw_aerosol_signed_ban = yes }", self.articles)
 
     def test_the_events_test_again_when_due(self):
         """A country may have accepted the haze, consented or begun to fly its own while the event waited."""

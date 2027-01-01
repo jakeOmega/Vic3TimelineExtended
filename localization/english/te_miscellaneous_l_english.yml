@@ -455,7 +455,7 @@
  GW_PUBLIC_TRANSIT_DESC:0 "Fund urban transit [concept_infrastructure].\n[GetStaticModifier('public_transit_modifier').GetDesc]$te_pa_gen_ps_sys_public_transit$"
  GW_PUBLIC_TRANSIT_ROW:0 "Public Transit"
  GW_REMOVE_AEROSOL_INJECTION:0 "End Stratospheric Aerosol Injection"
- GW_REMOVE_AEROSOL_INJECTION_DESC:0 "Ends the policy and its purchases, about @money!#v [GetPlayer.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|D]#! a week at today's prices:\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$"
+ GW_REMOVE_AEROSOL_INJECTION_DESC:0 "Ends the policy. The last month flown is still to be paid for, so its purchases, about @money!#v [GetPlayer.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|D]#! a week at today's prices, can go on for up to two months:\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$"
  GW_REMOVE_CAPTURE_STANDARD:0 "Lower the Capture Standard"
  GW_REMOVE_CAPTURE_STANDARD_DESC:0 "Ends the Capture Standard. Owners may again run eligible sources with any capture level, or none.$te_pa_gen_ps_sys_capture_standard$"
  GW_REMOVE_CARBON_REMOVAL:0 "End Atmospheric Carbon Removal Support"

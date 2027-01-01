@@ -886,7 +886,14 @@ gw_aerosol_deployer_month_effect = {
 				is_player = yes
 				gw_aerosol_signed_ban = no
 			}
-			post_notification = gw_aerosol_bound_by_overlord_notice
+			# Standing by, it has nothing to wind down: the policy ends below.
+			if = {
+				limit = { gw_aerosol_own_effort > 0 }
+				post_notification = gw_aerosol_bound_by_overlord_notice
+			}
+			else = {
+				post_notification = gw_aerosol_ended_by_overlord_notice
+			}
 		}
 	}
 	if = {
@@ -1113,6 +1120,13 @@ gw_aerosol_clear_mask_effect = {
 		gw_aerosol_clear_effort_effect = { N = 4 }
 		gw_aerosol_clear_effort_effect = { N = 5 }
 		gw_aerosol_clear_effort_effect = { N = 6 }
+	}
+	# The goods follow gw_aerosol_effort (gw_aerosol_gov_demand_scale), and no
+	# count sets it back to 0 under this rule: without this they are bought for
+	# good, the policy repealed or not.
+	every_country = {
+		limit = { has_variable = gw_aerosol_effort }
+		remove_variable = gw_aerosol_effort
 	}
 }
 
