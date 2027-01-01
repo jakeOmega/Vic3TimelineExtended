@@ -412,6 +412,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_ports` | In January 1948 at most three countries with a market of their own and three ports have less than a quarter of them staffed while ships cost a quarter over base. Idle ports with cheap ships are no fault: every coastal state gets one. BROKEN in the twenty-fifth game, before the price was asked. The `TE_LATE_START ports` lines beside each census give levels, staff, ports short of an input and the prices of steamers and merchant marine; `read_census.py` lists the idle ones | The shipyards stopped too (no steel or engines), or oil is what's missing. Then start ports there on a method that needs no steamers |
 | `late_start_builders` | In January 1950 at least two thirds of Nationalist China's construction sectors have staff. Silent if it has under 20 or a player | See the `TE_LATE_START builders` lines. Mostly on steel frames: the AI still doesn't go by profit, or the main mod's `13_construction.txt` won over the companion's. Then give the methods an `ai_value`, or keep steel frames from poor countries. On iron frames and empty: another cause |
 | `late_start_israel` | Two months after it is founded Israel still has nine of its twelve barracks; `army_size` on the line counts the battalions with men in them | The AI closed them: see whether `te_ai_army_floor` is set and read by the main mod's `wanted_army_size_script_value`. Twelve gone at once: `create_military_formation` in `te_late_start_partition_palestine` was refused |
+| `late_start_german_firms` | In January 1950 West Germany still has Volkswagen and Bayer, if the British zone had them when it joined | No free company slot, or `add_company` right after `annex` does nothing. See "Volkswagen and Bayer in 1949" below |
 | `late_start_west_germany` | In January 1950 West Germany is its own country under the Occupation Statute, guaranteed by America, Britain and France | The three `West Germany guaranteed by` lines before it say whose treaty is missing. A guarantee ends if its giver ranks below West Germany, and may be refused where relations are poor |
 | `late_start_austria` | In January 1947 Austria is occupied, in no bloc or alliance, and paid the Soviet Union last month; `pays=` is the sum | An alliance: `country_disallow_aggressive_plays_bool` came too late to stop it. A bloc: 1,000 leverage resistance wasn't enough. Neither: `te_ecw_austria_month` |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
@@ -451,6 +452,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **Volkswagen and Bayer in 1949** (from January 1, 2027, unplayed). The line `founded again in West Germany` should come for each as the
+  zones join, and both should still stand a year later with at least five levels. With neither that line nor the company, `add_company`
+  doesn't work in the same effect as `annex`: move `te_ls_british_zone_firms_after` to the next monthly pulse.
 - **Party rule in the Communist states** (from December 28, unplayed). `TE_LATE_START single-party rule ended in` and
   `Cooperative Ownership in` date the change in the Soviet Union, Yugoslavia, Communist China, Mongolia and Albania. In an AI game
   neither should come for the Soviet Union before 1956 in most games. `party appoints` lines name the new leaders: none at all by 1950

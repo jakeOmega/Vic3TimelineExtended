@@ -117,6 +117,14 @@ percent either way, because trade in it settles differently after any change. No
 whatever the companies need, are: South Africa without gold; Chile and Austria without arms factories. Fifteen more companies are a few
 levels short of five, in Cuba, Brazil, Sweden, Switzerland, Denmark, the German zones and elsewhere.
 
+## When the German zones join
+
+In test games the British zone's ordinary companies passed to West Germany in 1949, up to its limit, while Volkswagen and Bayer were
+dissolved and their works left to themselves. So `te_late_start_join_western_zones` closes the zone's ordinary companies first, to
+free slots, and founds the two again after the annexation if they are gone (`te_ls_found_again` in `te_ls_germany.txt`). Each gets
+five new levels, Volkswagen of car plants in Hannover and Bayer of chemical plants in North Rhine. Their old levels stay with the works:
+script can only move a number of levels written out beforehand, and emptying an owner's share has crashed the game.
+
 ## To check in the game
 
 1. `TE_SELF_CHECK OK late_start_companies` in the first month and in January 1947.

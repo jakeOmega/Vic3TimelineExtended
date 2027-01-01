@@ -28,6 +28,36 @@ te_ls_germany_month = {
 		te_ls_log_guarantee = { TAG = USA }
 		te_ls_log_guarantee = { TAG = GBR }
 		te_ls_log_guarantee = { TAG = FRA }
+		if = {
+			limit = {
+				c:GUS = {
+					trigger_if = {
+						limit = { has_variable = te_ls_had_volkswagen }
+						has_company = company_type:company_volkswagen
+					}
+					trigger_if = {
+						limit = { has_variable = te_ls_had_bayer }
+						has_company = company_type:company_bayer
+					}
+					OR = {
+						has_variable = te_ls_had_volkswagen
+						has_variable = te_ls_had_bayer
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_german_firms"
+		}
+		else_if = {
+			limit = {
+				c:GUS = {
+					OR = {
+						has_variable = te_ls_had_volkswagen
+						has_variable = te_ls_had_bayer
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK BROKEN late_start_german_firms (West Germany has lost Volkswagen or Bayer: a 'founded again' line in May 1949 means that it closed since, none that there was no free slot or that add_company did nothing)"
+		}
 		# The truces of the war just over (te_late_start_truces.txt) should outlast the merger and independence, to September 1950
 		if = {
 			limit = {
@@ -344,4 +374,75 @@ te_ls_check_zone_market = {
 	remove_global_variable = te_ls_zone_access
 	remove_global_variable = te_ls_zone_world
 	remove_global_variable = te_ls_zone_cut_off
+}
+
+# Volkswagen and Bayer, companies of the British zone. In three test games West Germany got the zone's ordinary companies when it
+# annexed it, up to its limit, and both of these were dissolved. Whether the game leaves them out or only puts them last isn't known.
+# te_ls_had_<firm>, on the American zone: the British zone had the firm, so West Germany should.
+
+# Country scope (the American zone), just before it takes in the British one. The British zone's other companies close, so that
+# there is room.
+te_ls_british_zone_firms_before = {
+	c:GUK ?= {
+		if = {
+			limit = { has_company = company_type:company_volkswagen }
+			c:GUS = { set_variable = te_ls_had_volkswagen }
+		}
+		if = {
+			limit = { has_company = company_type:company_bayer }
+			c:GUS = { set_variable = te_ls_had_bayer }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_company = company_type:company_volkswagen
+					has_company = company_type:company_bayer
+				}
+			}
+			every_company = {
+				limit = {
+					NOR = {
+						is_company_type = company_type:company_volkswagen
+						is_company_type = company_type:company_bayer
+					}
+				}
+				te_pa_clear_before_removal = yes
+				owner ?= { remove_company = prev.type }
+			}
+		}
+	}
+}
+
+# Country scope (the American zone), just after
+te_ls_british_zone_firms_after = {
+	te_ls_found_again = { FIRM = volkswagen STATE = STATE_HANNOVER PLANT = building_automotive_industry FOUNDED = 1937.5.28 }
+	te_ls_found_again = { FIRM = bayer STATE = STATE_NORTH_RHINE PLANT = building_chemical_plant FOUNDED = 1863.8.1 }
+}
+
+# Country scope. Founds company_FIRM again if the annexation dissolved it. What it owned belongs to the works themselves by
+# now, so it gets five new levels of PLANT, the fewest the game lets a company live with.
+te_ls_found_again = {
+	if = {
+		limit = {
+			has_variable = te_ls_had_$FIRM$
+			NOT = { has_company = company_type:company_$FIRM$ }
+			num_companies < max_num_companies
+			any_scope_state = { state_region = s:$STATE$ }
+		}
+		add_company = company_type:company_$FIRM$
+		company:company_$FIRM$ ?= {
+			set_company_establishment_date = $FOUNDED$
+			set_company_state_region = s:$STATE$
+		}
+		random_scope_state = {
+			limit = { state_region = s:$STATE$ }
+			create_building = {
+				building = $PLANT$
+				add_ownership = {
+					company = { type = company_$FIRM$ country = c:GUS levels = 5 }
+				}
+			}
+		}
+		debug_log = "TE_LATE_START $FIRM$ founded again in West Germany date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 }

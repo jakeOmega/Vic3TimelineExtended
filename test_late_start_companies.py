@@ -216,5 +216,39 @@ class HomeFirstTest(unittest.TestCase):
             self.assertRegex((root / path).read_text(encoding="utf-8-sig"), rf"te_start_keeps_companies_home = \{{\s+always = {answer}\s+\}}")
 
 
+class GermanFirmsTest(unittest.TestCase):
+    """Volkswagen and Bayer are founded again if West Germany loses them as it annexes the British zone."""
+
+    def setUp(self):
+        folder = MOD / "common/scripted_effects"
+        self.germany = (folder / "te_ls_germany.txt").read_text(encoding="utf-8-sig")
+        self.joins = (folder / "te_late_start_settlements.txt").read_text(encoding="utf-8-sig") \
+            .split("te_late_start_join_western_zones = {")[1].split("\n}")[0]
+        self.calls = re.findall(r"te_ls_found_again = \{ FIRM = (\w+) STATE = (\w+) PLANT = (\w+) FOUNDED = ([\d.]+) \}", self.germany)
+
+    def test_it_happens_around_the_annexation_and_before_the_french_zone(self):
+        order = [self.joins.index(s) for s in ("te_ls_british_zone_firms_before", "annex = c:GUK",
+                                               "te_ls_british_zone_firms_after", "annex = c:GFR")]
+        self.assertEqual(sorted(order), order)
+
+    def test_they_are_the_british_zones_own_firms(self):
+        start = (MOD / "common/history/countries/zz_te_late_start_companies.txt").read_text(encoding="utf-8-sig")
+        zone = start.split("c:GUK ?= {")[1].split("\n\t}")[0]
+        rows = re.findall(r"company:company_(\w+) = \{\s+set_company_establishment_date = ([\d.]+)\s+set_company_state_region = s:(\w+)", zone)
+        known = {(firm, state, date) for firm, date, state in rows}
+        self.assertEqual({"volkswagen", "bayer"}, {firm for firm, *_ in self.calls})
+        for firm, state, plant, date in self.calls:
+            self.assertIn((firm, state, date), known)
+            self.assertIn(f"set_variable = te_ls_had_{firm} }}", self.germany)
+
+    def test_they_get_a_plant_they_may_own_and_enough_levels(self):
+        types = load_tool("build_companies")
+        self.assertIn(f"levels = {types.LEAST} }}", self.germany.split("te_ls_found_again = {\n")[1])
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (REPO / "common/company_types").glob("*.txt"))
+        vanilla = json.dumps(json.loads((REPO / "vanilla_parsed/common/company_types.json").read_text(encoding="utf-8")))
+        for firm, _, plant, _ in self.calls:
+            self.assertTrue(re.search(rf"company_{firm} = \{{.*?{plant}", text, re.S) or plant in vanilla.split(f'"company_{firm}"')[1][:6000])
+
+
 if __name__ == "__main__":
     unittest.main()
