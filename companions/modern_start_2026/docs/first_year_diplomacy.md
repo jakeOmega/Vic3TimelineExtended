@@ -48,7 +48,7 @@ leave the same save. The goal didn't enforce itself: it stood at 1 of 100 on Jan
 ## Wars and alliances of the long game, 2027 to January 2031
 
 Read from sixteen saves and the log of the long test game (c8f51a6fc), which didn't have the quarrel rule. Four wars or demands between countries began in
-four years. "Stopped" says what the rule would do by the relations and claims in the saves; it hasn't been played.
+four years. "Stopped" says what the rule would do by the relations and claims in the saves; this game didn't have it.
 
 | Case | How it came about | Stopped by the rule |
 |---|---|---|
@@ -70,6 +70,32 @@ four years. "Stopped" says what the rule would do by the relations and claims in
 - **Embargoes:** Britain lost its own on Russia and North Korea on March 1, 2028, and Germany its own on Russia on August 29, at relations of -100. The log says
   `TE_SANCTIONS lost`, so the cause still stood. Too little influence is the likely reason, not recorded. About 30 countries ended theirs on North Korea in
   October 2029 (`cause_gone`).
+
+## The first year with the quarrel rule
+
+Game 38 (dab9284c9, January 1, 2026 to January 2, 2027) is the first with the rule. It also drafts infantry only (#3536).
+
+- **No new wars, no land taken, no government overthrown.** A revolution was building in Vietnam (12% on January 1, 2027).
+- **Rivalries:** six pairs, all on poor terms: Germany and Japan with Russia, Yemen with the Houthis, Sudan and South Sudan with the RSF, Syria with
+  the northeast. All 14 embargoes of day one stand. Among the new ones: Pakistan on India, Afghanistan on
+  Pakistan, Taiwan on China, Russia on Britain and Japan, and the US and Venezuela on each other. Nobody else embargoed North Korea.
+- **Pacts:** 11 new defensive ones since February, all in Europe (Britain with Germany and Turkey, Germany with Poland and Spain). One was lost, Belgium's with France, signed
+  after July and gone by December, at relations of 50. Why isn't recorded; both are in NATO.
+
+**Ukraine held better than in the long game, but Russia still outgrew it:**
+
+| January 1, 2027 | Long game | Game 38 |
+|---|---|---|
+| Russia's strength over Ukraine's | 6.5 | 3.2 |
+| Occupied | 8% | 3% |
+| Ukraine's men, regular and drafted | 76,000 and 48,000 | 176,000 and 67,000 |
+| Russia's men, regular and drafted | 245,000 and 243,000 | 245,000 and 244,000 |
+| Months of help for war support under 75 so far | 3 | 1 |
+
+- Russia's regular army didn't grow. Its drafted men did, from 8,000 in February to 256,000 in October, then stopped, and the ratio has stood between 3.0 and 3.4 since.
+- Men explain a ratio of 2.0. Most of the rest is likely experience and equipment: Russia's drafted battalions are at level 4.4, Ukraine's at 3.0, and only
+  Russia's army has extra supplies, flamethrowers and chemical weapons switched on.
+- Ukraine's war support fell from 98 in October to 81 in December and under 75 on January 1. So the same peace is still possible in 2027, but later and less likely.
 
 ## How to read it in a save
 
