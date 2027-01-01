@@ -126,8 +126,8 @@ te_war_aid_payment = {
 	kind = directed
 	cost = 0
 
-	relations_progress_per_day = 0.2
-	relations_improvement_max = 50
+	# No relations_progress_per_day: better relations make a giver give more (te_wa_ties), so paying would feed itself. The
+	# thanks come at the peace (te_wa_settle).
 	max_target_involvement = 500
 	target_involvement_applies_to = target_country
 
