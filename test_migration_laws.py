@@ -53,7 +53,7 @@ class MigrationLawTests(unittest.TestCase):
 
     def test_the_base_games_laws_are_unchanged(self):
         """FILE replaces the base game's: port what a patch changes in these three, or adds to the group. Ours add one
-        line, the unions' bonus in the AI's weight (test_ai_law_weights.py)."""
+        line, the interest groups' bonuses in the AI's weight (test_ai_law_weights.py)."""
         snapshot = vanilla_parsed.decode(json.loads((ROOT / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8")))
         ours = parser_for("laws")
         ours.parse_file(str(ROOT / FILE), apply_directives=False)

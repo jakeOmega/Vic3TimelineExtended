@@ -10,12 +10,12 @@
   half its own terms and 100 off the engine's base while the country holds No Workers' Rights, Child Labor Allowed
   or No Health System. A law in a vanilla group carries neither.
 
-- The unions' bonus. Every law an AI can pick reads te_ai_ig_bonus_law_weight exactly once: the mod's own groups
+- Interest groups' bonuses. Every law an AI can pick reads te_ai_ig_bonus_law_weight exactly once: the mod's own groups
   through te_ai_mod_law_group_offset, trap 3's three through their weights, every other law on a line of its field
   (vanilla's in common/laws/ai_ig_bonus_law_injections.txt, which gen_ai_ig_bonus_laws.py writes).
 
 The numbers and why: docs/systems/mod_systems/ai.md § AI Law Weights: Literacy and the Mod's Groups, and
-§ AI Law Weights: The Unions' Bonus.
+§ AI Law Weights: Interest Groups' Bonuses.
 """
 
 import json
@@ -307,9 +307,9 @@ class LiteracyLawWeights(unittest.TestCase):
                 self.assertEqual(rest, {k: v for k, v in decoded[law][1].items() if k != "ai_enact_weight_modifier"})
 
 
-# ---- the unions' bonus ------------------------------------------------------------------------------------------
+# ---- interest groups' bonuses ------------------------------------------------------------------------------------------
 
-class UnionBonusWeights(unittest.TestCase):
+class GroupBonusWeights(unittest.TestCase):
     LINE = ("add", "te_ai_ig_bonus_law_weight")
     # Vanilla's two laws without the field, and the two carriers no AI can enact.
     WITHOUT = {"law_subjecthood", "law_colonial_administration", "law_te_tax_code", "law_te_probe_carrier"}
@@ -354,13 +354,16 @@ class UnionBonusWeights(unittest.TestCase):
 
     def test_the_size_and_the_trigger(self):
         values = strip_comments(VALUES.read_text(encoding="utf-8-sig"))
-        for name, value in (("UNION_BONUS_LAW_CUT", -40), ("IG_BONUS_SAFE_APPROVAL", 11), ("IG_BONUS_SAFE_APPROVAL_STRONG", 17)):
+        for name, value in (("UNION_BONUS_LAW_CUT", -40), ("IG_BONUS_LAW_CUT", -20), ("IG_BONUS_LAW_FLOOR", -80),
+                            ("IG_BONUS_SAFE_APPROVAL", 11), ("IG_BONUS_SAFE_APPROVAL_STRONG", 17)):
             self.assertRegex(values, rf"(?m)^TE_AI_{name} = {value}$")
         self.assertEqual(norm(block_text(values, "te_ai_ig_bonus_law_weight")), norm("""
-            value = 0 every_interest_group = { limit = { is_interest_group_type = ig_trade_unions
-            te_ai_law_costs_ig_bonus = yes } add = te_ai_ig_bonus_law_cut }"""))
+            value = 0 every_interest_group = { limit = { te_ai_law_costs_ig_bonus = yes }
+            add = te_ai_ig_bonus_law_cut } min = TE_AI_IG_BONUS_LAW_FLOOR"""))
         self.assertEqual(norm(block_text(values, "te_ai_ig_bonus_law_cut")), norm("""
-            value = TE_AI_UNION_BONUS_LAW_CUT if = { limit = { is_powerful = yes } multiply = 2 }
+            value = TE_AI_IG_BONUS_LAW_CUT
+            if = { limit = { is_interest_group_type = ig_trade_unions } value = TE_AI_UNION_BONUS_LAW_CUT }
+            if = { limit = { is_powerful = yes } multiply = 2 }
             else_if = { limit = { ig_counts_as_marginal = yes } multiply = 0.5 }"""))
         trigger = norm(block_text(strip_comments(TRIGGERS.read_text(encoding="utf-8-sig")), "te_ai_law_costs_ig_bonus"))
         self.assertEqual(trigger.count("law = scope:law.type"), 2)      # scope:law is a law, the stance takes its type
@@ -369,7 +372,11 @@ class UnionBonusWeights(unittest.TestCase):
 
     def test_vanilla_still_gives_the_bonus_and_forecasts_the_loss_this_way(self):
         common = ROOT / "vanilla_parsed/common"
-        trait = unwrap(json.loads((common / "interest_group_traits.json").read_text())["ig_trait_industrial_organizers"])
+        traits = json.loads((common / "interest_group_traits.json").read_text())
+        for group, entry in json.loads((common / "interest_groups.json").read_text()).items():      # one happy bonus each
+            happy = [t for t in unwrap(unwrap(entry)["traits"]) if unwrap(unwrap(traits[t]).get("min_approval", "")) == "happy"]
+            self.assertEqual(len(happy), 1, group)
+        trait = unwrap(traits["ig_trait_industrial_organizers"])
         self.assertEqual(unwrap(trait["min_approval"]), "happy")
         self.assertIn("building_group_bg_manufacturing_throughput_add", unwrap(trait["modifier"]))
         forecast = repr(json.loads((common / "script_values.json").read_text())["law_approval_including_negative_hit"])
