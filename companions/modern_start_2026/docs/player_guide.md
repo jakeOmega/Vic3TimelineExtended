@@ -119,7 +119,8 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
   its bombs, and the four American ones stand by the Sanctions Act, so as the United States you must repeal it first. The AI keeps the other two,
   Germany's and Britain's on Iran, for five years. You may end yours.
 - **The United Nations** opens with its members, five permanent seats and the conventions in force. The
-  [World Food Reserve](../../../docs/player_guide/10-united-nations.md) stands from the first day, in the place of the World Food Programme.
+  [World Food Reserve](../../../docs/player_guide/10-united-nations.md) and the World Development Fund stand from the
+  first day, in the place of the World Food Programme and of the UN's and World Bank's funds for poor countries. The Fund pays out only what members give.
 
 ### Nuclear weapons
 
