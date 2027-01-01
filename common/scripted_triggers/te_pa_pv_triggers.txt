@@ -33,6 +33,32 @@ te_pa_pv_ai_room = {
 	te_pa_gen_pv_priv_w <= te_pa_pv_ai_room_$W$
 }
 
+# Country scope, an AI government's. It can pay the authority of a privilege or oversight ID (te_pa_pv_ai_need_<ID>). The
+# cheap test first: the spare walks every actor.
+te_pa_pv_ai_can_pay = {
+	authority >= te_pa_pv_ai_need_$ID$
+	te_pa_pv_ai_auth_spare >= te_pa_pv_ai_need_$ID$
+}
+
+# Actor scope. The newest of them (te_pa_pv_ai_newest) is the one in VAR.
+te_pa_pv_ai_newest_is = {
+	has_variable = $VAR$
+	var:$VAR$ >= te_pa_pv_ai_newest
+}
+
+# Actor scope, a firm or an organization. It holds something an AI government granted for authority, and may give up
+# when it is short (te_pa_pv_ai_shed).
+te_pa_pv_ai_shed_fit = {
+	has_variable = te_pa_init
+	OR = {
+		has_variable = te_pa_pv_champ
+		has_variable = te_pa_pv_seat
+		has_variable = te_pa_pv_proc
+		has_variable = te_pa_pv_ovs
+		has_variable = te_pa_pv_pat
+	}
+}
+
 # Company scope (scope:te_pa_home its country, an AI government's). A firm an AI government would name its champion
 # (§ 10): Favored (privileges only to Favored actors), with a cartel, not a champion yet, room for a weight-2 privilege
 # (so not chartered: a chartered firm's cartel is lawful already), and no grant to it in the last ten years
