@@ -956,8 +956,8 @@
   "ko": "토머스 페인이 1797년에 제안한 대로, 상속 재산에 세금을 물려 모든 청년에게 자본금을 지급하는 [concept_amendment]입니다. 세금을 직접 부과하므로 상속세를 대체합니다. 세금이 자본금 지급에 맞춰 정해지므로 [concept_inheritance_concentration]의 목표치를 #v 20#! 낮추며, 이는 상속세보다 적습니다."
  },
  "amendment_cb_dual_mandate_desc": {
-  "en": "An [concept_amendment] making the independent central bank answer for jobs as well as prices, as the Federal Reserve has since 1978. The bank moves to the $banking_dash_mon_mandate_dual$ 12 months after the act passes, and leans against booms and slumps as they come. On a convertible gold standard it defends the peg instead.",
-  "ko": "1978년 이후의 연방준비제도처럼, 독립 중앙은행이 물가뿐 아니라 고용에도 책임지게 하는 [concept_amendment]입니다. 법안이 통과되고 12개월 뒤 은행은 $banking_dash_mon_mandate_dual$로 전환하며, 호황과 불황이 올 때마다 그에 맞서 움직입니다. 태환 금본위제에서는 대신 고정환율을 방어합니다."
+  "en": "An [concept_amendment] making the independent central bank answer for jobs as well as prices, as the Federal Reserve has since 1977. The bank moves to the $banking_dash_mon_mandate_dual$ 12 months after the act passes, and leans against booms and slumps as they come. On a convertible gold standard it defends the peg instead.",
+  "ko": "1977년 이후의 연방준비제도처럼, 독립 중앙은행이 물가뿐 아니라 고용에도 책임지게 하는 [concept_amendment]입니다. 법안이 통과되고 12개월 뒤 은행은 $banking_dash_mon_mandate_dual$로 전환하며, 호황과 불황이 올 때마다 그에 맞서 움직입니다. 태환 금본위제에서는 대신 고정환율을 방어합니다."
  },
  "amendment_cb_inflation_targeting_desc": {
   "en": "An [concept_amendment] giving the independent central bank a narrow mandate: it answers for prices alone, as the Bundesbank did. The bank moves to $banking_dash_mon_mandate_inflation$ 12 months after the act passes, and lenders come to believe it more than any other rule. On a convertible gold standard it defends the peg instead.",
