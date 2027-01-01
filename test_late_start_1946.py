@@ -1281,7 +1281,10 @@ class FormationsTest(unittest.TestCase):
                 else:
                     self.assertEqual(["=", {"is_ai": ["=", "no"], "te_ai_may_found_unions": ["=", "yes"]}], candidate.pop("OR"))
                 if tag == "GER":
+                    self.assertEqual(["=", {"NOT": ["=", {"c:LUX": ["?=", "this"]}]}], mine.pop("potential"))
                     self.assertEqual(["=", {"has_modifier": ["=", "te_ls_occupation_statute"]}], candidate.pop("NOT"))
+                if tag == "ITA":
+                    self.assertEqual(["?=", "this"], mine["potential"][1]["NOR"][1].pop("c:TRE"))
                 self.assertEqual(theirs, mine)
 
 

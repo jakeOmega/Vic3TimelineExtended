@@ -130,6 +130,18 @@ te_budget_air_base_cost = {
 	}
 }
 
+# The Seat of Government (te_seat_of_government_effects.txt), in the capital: its
+# wages and everything it buys. What each system buys through it is estimated by
+# te_budget_seat_<purpose>_actual (generated), and together they never pass this.
+te_budget_seat_actual = {
+	value = 0
+	capital ?= {
+		b:building_te_seat_of_government ?= {
+			add = { value = weekly_profit multiply = -1 min = 0 }
+		}
+	}
+}
+
 te_budget_produced_bureaucracy = { value = produced_bureaucracy min = 0 }
 
 te_budget_institution_pool = {
