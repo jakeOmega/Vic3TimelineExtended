@@ -1,0 +1,42 @@
+"""companions/modern_start_2026: the log goes on after the first year, and nothing else does with it."""
+import re
+import unittest
+
+import conftest  # noqa: F401  (stands in for the game's paths)
+from test_modern_start_2026 import MOD
+
+
+def read(path):
+    return path.read_text(encoding="utf-8-sig")
+
+
+class ModernStartLaterYearsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = read(MOD / "common" / "scripted_effects" / "te_modern_start_later_years.txt")
+        cls.pulse = read(MOD / "common" / "on_actions" / "zz_te_modern_start_later_years_on_actions.txt")
+        cls.all = "\n".join(read(path) for path in (MOD / "common" / "scripted_effects").glob("*.txt"))
+
+    def test_every_log_it_calls_is_there(self):
+        called = re.findall(r"^\t+(te_modern_start_\w+) = (?:yes|\{ TAG)", self.effects, flags=re.M)
+        self.assertGreaterEqual(len(called), 12)
+        for name in called:
+            self.assertRegex(self.all, rf"(?m)^{name} = \{{", name)
+
+    def test_it_starts_where_the_first_year_ends(self):
+        economy = read(MOD / "common" / "on_actions" / "zz_te_modern_start_economy_on_actions.txt")
+        self.assertIn("game_date < 2027.1.2", economy)
+        self.assertIn("game_date >= 2027.1.15", self.pulse)
+
+    def test_it_changes_nothing_of_the_game(self):
+        for change in ("add_modifier", "add_treasury", "add_war_war_support", "set_variable", "trigger_event", "create_"):
+            self.assertNotIn(change, self.effects + self.pulse)
+
+    def test_the_front_line_is_the_first_years(self):
+        lines = re.findall(r'debug_log = "TE_MODERN_START front \$TAG\$ \[[^\n]*', self.all)
+        self.assertEqual(2, len(lines))
+        self.assertEqual(1, len(set(lines)))
+
+
+if __name__ == "__main__":
+    unittest.main()

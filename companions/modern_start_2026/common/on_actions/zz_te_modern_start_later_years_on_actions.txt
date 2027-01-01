@@ -1,0 +1,23 @@
+﻿# The 2026 start after its first year: the lines other files print each month of 2026 go on once a quarter, so that a game of several years
+# can be read from debug.log. Nothing here changes the game
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_later_quarters
+	}
+}
+
+# January, April, July and October. `month` counts from 0. January 1, 2027 still belongs to the first year
+te_modern_start_later_quarters = {
+	trigger = {
+		game_date >= 2027.1.15
+		OR = {
+			month = 0
+			month = 3
+			month = 6
+			month = 9
+		}
+	}
+	effect = {
+		te_modern_start_log_later_quarter = yes
+	}
+}
