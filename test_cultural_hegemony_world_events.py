@@ -398,10 +398,12 @@ class GreeceTests(unittest.TestCase):
         self.assertRegex(mode, r"NOT = \{ has_global_variable = ch_we_bids_on \} \}\s*value = 6")
         gui = read(ROOT / "gui/te_world_events.gui")
         self.assertEqual(gui.count("ScriptValue('te_we_games_mode'), '(CFixedPoint)6'"), 1)
-        self.assertIn('text = "te_we_games_draw"', gui)
+        # the rule is the hover of the card's one line, "Host: Drawn by Lot", since the window review
+        self.assertRegex(gui, r'tooltip = "te_we_games_draw"[^}]*(?:\}[^}]*){2}text = "te_we_games_drawn"')
         month = block(read(ROOT / "common/scripted_effects/te_world_event_effects.txt"), "te_we_month")
         self.assertRegex(month, r"(?s)NOT = \{ has_global_variable = ch_we_bids_on \} \}.*?name = te_wy_b2 value = 0")
-        self.assertIn("A host is drawn in", loc()["te_we_games_l6"])
+        # "Label: N", since "in N months" read "in 1 months"
+        self.assertIn("Months to the draw: ", loc()["te_we_games_l6"])
 
 
 class BoycottTests(unittest.TestCase):

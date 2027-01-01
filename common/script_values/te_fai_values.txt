@@ -227,6 +227,7 @@ te_fai_catch_up_ctl = {
 }
 
 # The AI Safety Accord. te_fai_safety_accord_effects_desc quotes these.
+te_fai_accord_min_share = 0.5
 te_fai_accord_cap = {
 	value = 1
 	if = {
@@ -495,6 +496,17 @@ te_fai_loss_chance = {
 	subtract = 45
 	min = 0
 	divide = 30
+}
+
+# Months before control can be lost, for the entry's status line.
+te_fai_grace_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_grace }
+		# Its last month is the one in which it reads 0, and the roll comes the month after.
+		value = var:te_fai_grace
+		add = 1
+	}
 }
 
 # `random` may cut a chance's fraction, so each roll is nested: 10% outside, ten

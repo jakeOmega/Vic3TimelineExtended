@@ -97,6 +97,35 @@ class StockKeptWithoutHubTests(unittest.TestCase):
         self.assertNotIn("st_res_je_invalid_effect", EFFECTS)
 
 
+class SalesFollowTheStockTests(unittest.TestCase):
+    """The refresh books income and market orders from the rates, so the clamp to the stock comes first (R1, 2027-01-01:
+    one stored unit and a 1,000 step was paid for 1,000)."""
+
+    def test_every_refresh_follows_a_clamp(self):
+        refreshed = 0
+        for name, text in (("st_res_effects", EFFECTS), ("un_economy_events", _read("events", "un_economy_events.txt"))):
+            lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+            for i, line in enumerate(lines):
+                if line == "st_res_refresh_hub_flow_effect = yes":
+                    refreshed += 1
+                    with self.subTest(file=name, after=lines[max(0, i - 3):i]):
+                        self.assertEqual(lines[i - 1], "st_res_clamp_stockpiles_effect = yes")
+        self.assertEqual(refreshed, 11)
+
+    def test_the_clamp_reads_nothing_the_refresh_writes(self):
+        values = _read("common", "script_values", "st_res_script_values.txt")
+        bounds = set(re.findall(r"(?:min|max) = (st_res_\w+)", _block(EFFECTS, "st_res_clamp_stockpiles_with_hub_effect")))
+        self.assertIn("st_res_artillery_max_withdrawable", bounds)
+        for bound in bounds:
+            with self.subTest(bound=bound):
+                self.assertNotIn("_cached", _block(values, bound))
+
+    def test_a_stockpile_that_ran_dry_still_says_so(self):
+        # The clamp has zeroed its release by the time the status is read.
+        status = _block(EFFECTS, "st_res_set_good_status_effect")
+        self.assertRegex(status, r"rate <= 0\s*OR = \{\s*var:st_res_\$GOOD\$_rate < 0\s*var:st_res_\$GOOD\$_last_delta < 0\s*\}")
+
+
 class NothingTradesWithoutHubTests(unittest.TestCase):
     """Every flow gate tests the staffing cache, so with no hub it must read 0."""
 

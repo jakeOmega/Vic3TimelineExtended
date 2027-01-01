@@ -259,6 +259,26 @@ class GermanFirmsTest(unittest.TestCase):
             self.assertIn(f"te_ls_note_firm = {{ FIRM = {firm} }}", self.germany)
             self.assertIn(f"te_ls_has_kept_firm = {{ FIRM = {firm} }}", self.germany)
 
+    def test_an_ai_closes_ordinary_companies_to_make_room(self):
+        """Game U: six companies of seven, so a test for a free slot kept Bayer and the steel trust out."""
+        before = self.germany.split("te_ls_british_zone_firms_before = {\n")[1].split("\n}")[0]
+        self.assertIn("is_ai = yes", before)
+        self.assertEqual(1, before.count("te_ls_is_ordinary_company = yes"))
+        self.assertNotIn("max_num_companies", self.germany.split("te_ls_found_again = {\n")[1].split("\n}")[0])
+
+    def test_the_ordinary_companies_are_all_listed(self):
+        text = (MOD / "common/scripted_triggers/te_ls_germany.txt").read_text(encoding="utf-8-sig")
+        listed = re.findall(r"company_type:company_(\w+)", text.split("te_ls_is_ordinary_company = {")[1].split("\n}")[0])
+        self.assertEqual(sorted(n for n in load_tool("build_companies").rosters() if n.startswith("basic_")), sorted(listed))
+
+    def test_ig_farben_stays_closed_until_1966_in_this_start_alone(self):
+        types = (REPO / "common/company_types/extra_companies_flavored.txt").read_text(encoding="utf-8-sig")
+        block = types.split("\ncompany_ig_farben = {")[1].split("\n}")[0]
+        self.assertRegex(block, r"limit = \{ te_start_has_seized_ig_farben = yes \}\s+game_date >= 1966\.1\.1")
+        for root, answer in ((REPO, "no"), (REPO / "companions/modern_start_2026", "no"), (MOD, "yes")):
+            text = (root / "common/scripted_triggers/te_start_date_triggers.txt").read_text(encoding="utf-8-sig")
+            self.assertRegex(text, rf"te_start_has_seized_ig_farben = \{{\s+always = {answer}\s+\}}")
+
     def test_they_get_a_plant_they_may_own_and_enough_levels(self):
         types = load_tool("build_companies")
         self.assertIn(f"levels = {types.LEAST} }}", self.germany.split("te_ls_found_again = {\n")[1])

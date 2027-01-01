@@ -10,7 +10,7 @@
 #   te_coup_war_ending a Regime Change was enforced here, and its war may not be over yet
 #   te_coup_campaign_old  two years after a change of government: the long campaign was
 #                      an earlier government's
-#   te_rec_new         five years after a coup, a revolution or a secession
+#   te_rec_new         five years after a coup, a revolution, a secession or a Regime Change
 #   te_rec_vote_gone   the coup ended the vote here, and it hasn't come back
 #   te_rec_coup_seen   1: the coup whose modifier still runs has been dealt with;
 #                      2: and another has begun since

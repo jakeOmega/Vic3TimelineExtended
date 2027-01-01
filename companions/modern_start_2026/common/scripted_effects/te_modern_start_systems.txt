@@ -19,6 +19,11 @@ te_modern_start_systems_opening = {
 	te_modern_start_award_milestones = yes
 	te_modern_start_organizations_opening = yes
 	te_modern_start_selfcheck_canals = yes
+	# Players' Security Council seats, which history filled before there was a player. Left to the monthly pulse, all five would be vacant in January
+	if = {
+		limit = { te_united_nations_on = yes }
+		un_p5_display_refresh = yes
+	}
 	s:STATE_NEW_YORK.region_state:USA ?= {
 		if = {
 			limit = {

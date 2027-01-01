@@ -531,8 +531,8 @@ lease.
 
 No country barred by the Antarctic Treaty can lease Southern claims or receive
 them, and Sponsor Contractors protects no leased claims. AI countries offer
-claims they are unlikely to use soon, and ask for them when they are short of
-claims and the Deep-Sea Mine's metals sell above base price.
+claims they are unlikely to use soon, though a larger lease costs more, and ask
+for them when they are short of claims and the Deep-Sea Mine's metals sell above base price.
 
 An overlord can take its subject's unused claims with Administer Seabed Claims,
 an action like Raise Subject Payments: no approval, and not on a protectorate or
@@ -561,11 +561,11 @@ The Ocean Basins table has a row for each basin:
 | Free | Your claims there, green where you have coast to build on at full throughput |
 | Pool | A bar of the whole pool, from your mines and claims to rivals' mines and the rivals' claims a buildup could win |
 | Weight | Your share of the basin's claim weight |
-| +1 license | About how much more naval power projection would win you one more license at the next sharing, a figure that is enough and often more than needed |
+| Navy for +1 | About how much more naval power projection would win you one more license at the next sharing, a figure that is enough and often more than needed |
 
-Click a basin to see its claimants with a share of five licenses or more, largest
-share first, each with its mines, claims and share of the weight, and your own row
-with its Relinquish button.
+Click a basin to see its claimants: your own row first, with its Relinquish
+button, then each with a share of five licenses or more, largest share first,
+with its mines, claims and share of the weight.
 
 A Seabed Licenses tile on each of your coastal states' panels shows that state's
 basin, the licenses its mines hold and how many are long-haul, your unused claims in
@@ -782,8 +782,8 @@ engineers and professionals (the Orbital Battlestation's also takes officers), a
 it uses Advanced Materials, Electronic Components and other high-tech goods,
 plus Launch Capacity for the Space Elevator, Orbital Solar Collector and Orbital
 Battlestation.
-3. Progress builds monthly in proportion to how fully the site is staffed. It
-stops completely in any month the site is short of an input good, so a supply
+3. Progress builds weekly in proportion to how fully the site is staffed. It
+stops completely in any week the site is short of an input good, so a supply
 gap stalls the whole project. Hover over the site to see its progress.
 4. When progress reaches 100%, the site disappears and the megaproject gains a
 level (or appears at level 1). To add another level, build a new site in the
@@ -1000,8 +1000,8 @@ button, on its card in the state view and under Awaiting Dedication, holds the
 dedication ceremony. The button is grayed while any of its levels are under
 construction: let them finish or cancel them first. The dedication finishes the
 monument at the levels built: a Grand Monument stands in its place at level 1,
-and the state card and its row under Our Monuments show "Finished: 15 levels ·
-Age: +3.2". Damage to its building never shrinks it.
+and the state card and its row under Our Monuments show "Finished: 15
+levels" and "Grandeur from Age: +3.2". Damage to its building never shrinks it.
 
 A finished monument grows grander with the years: by 2% of the grandeur it was
 dedicated with a year, so it doubles its grandeur in fifty years and triples it
@@ -1274,7 +1274,7 @@ it pass loses it for good.
 
 The AI gets the same offers. It seizes one unless it is below a major power, at
 war, in hard times, has more than a year of government construction queued or
-is in debt, and then queues the levels itself, at most 100 at a time; once those
+owes more than a quarter of its credit limit, and then queues the levels itself, at most 100 at a time; once those
 are dedicated it queues what is still missing.
 
 #### Historical opportunities
@@ -1586,7 +1586,8 @@ which stops your dig with its progress kept; the host can then finish the dig
 itself. A war can enforce a concession but not a permit. An AI host signs a
 permit far more readily than a concession, and hardly ever a concession once it
 has researched Pan-nationalism. A major AI power with Empiricism asks for one
-now and then.
+now and then. An AI gives nothing for a site where another power already holds
+the right to dig.
 
 ### Vanity backlash
 

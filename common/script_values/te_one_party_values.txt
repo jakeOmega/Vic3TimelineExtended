@@ -206,6 +206,42 @@ te_ops_t_rival_police = {
 	}
 }
 
+# ROOT = a country whose war is won, scope:enemy_country the other side's leader. What the
+# win adds to the targets, 0 to 10: in full against a country with half our economy or
+# half our people, whichever share is larger, and in proportion below that. An enemy that
+# the peace left nothing of can't be measured any more and counts half.
+te_ops_win_points = {
+	value = 5
+	if = {
+		limit = { scope:enemy_country ?= { is_country_alive = yes } }
+		multiply = 0
+		add = te_ops_enemy_economy
+		min = te_ops_enemy_people
+		multiply = 20
+	}
+	round = yes
+	min = 0
+	max = 10
+}
+te_ops_win_share = {
+	value = te_ops_win_points
+	divide = 10
+}
+te_ops_enemy_economy = {
+	value = scope:enemy_country.gdp
+	divide = {
+		value = gdp
+		min = 1
+	}
+}
+te_ops_enemy_people = {
+	value = scope:enemy_country.total_population
+	divide = {
+		value = total_population
+		min = 1
+	}
+}
+
 # Our own measures.
 te_ops_t_measures_party = {
 	value = 0
@@ -226,8 +262,11 @@ te_ops_t_measures_party = {
 		add = 15
 	}
 	if = {
-		limit = { has_modifier = te_ops_war_won }
-		add = 10
+		limit = {
+			has_modifier = te_ops_war_won
+			has_variable = te_ops_win
+		}
+		add = var:te_ops_win
 	}
 	if = {
 		limit = { has_modifier = te_ops_war_lost }
@@ -250,8 +289,11 @@ te_ops_t_measures_army = {
 		add = 15
 	}
 	if = {
-		limit = { has_modifier = te_ops_war_won }
-		add = 10
+		limit = {
+			has_modifier = te_ops_war_won
+			has_variable = te_ops_win
+		}
+		add = var:te_ops_win
 	}
 	if = {
 		limit = { has_modifier = te_ops_war_lost }

@@ -452,6 +452,8 @@ te_nationalization.10 = {
 		}
 		add_modifier = { name = te_nz_boycott_kept days = normal_modifier_time }
 		change_relations = { country = scope:te_nz_host value = -20 }
+		# Not the button's doing (te_nz_watch)
+		hidden_effect = { scope:te_nz_host = { te_nz_forget_watch = yes } }
 		ai_chance = {
 			base = 25
 			modifier = {
@@ -482,6 +484,8 @@ te_nationalization.10 = {
 			}
 		}
 		change_relations = { country = scope:te_nz_host value = -30 }
+		# Not the button's doing (te_nz_watch)
+		hidden_effect = { scope:te_nz_host = { te_nz_forget_watch = yes } }
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -681,6 +685,8 @@ te_nationalization.12 = {
 		if = {
 			limit = { te_nz_claim_stands = yes }
 			change_relations = { country = scope:te_nz_host value = -10 }
+			# Not the button's doing (te_nz_watch)
+			hidden_effect = { scope:te_nz_host = { te_nz_forget_watch = yes } }
 		}
 		ai_chance = {
 			base = 40

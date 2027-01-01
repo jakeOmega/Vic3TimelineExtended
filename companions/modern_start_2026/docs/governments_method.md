@@ -37,7 +37,7 @@ an oligarchy.
 | Language | Several languages official by region or state: Multilingual Federalism. Done so far for Belgium, Switzerland, Canada, Ethiopia, India, South Africa, Spain and Iraq; the others weren't compared |
 | Internet | Net neutrality only where a rule is in force. The United States' was struck down on January 2, 2025 |
 | Hungary | EU law binds it, so it shares the other members' laws on trade, data and the internet |
-| Next election | The next national vote that decides who governs, on its real date. A date known only by month is set to the 15th. Where Wikipedia's list has no date fixed yet it gives the latest one the law allows, and so do we. The law is that of January 1, 2026: Zimbabwe's vote is due in 2028, though an amendment of July 2026 moved it to 2030. Blank where no vote is due |
+| Next election | The next national vote that decides who governs, on its real date. A date known only by month is set to the 15th. Where Wikipedia's list has no date fixed yet it gives the latest one the law allows, and so do we. The law is that of January 1, 2026: Zimbabwe's vote is due in 2028, though an amendment of July 2026 moved it to 2030. Blank where no vote is due; a one-party state without one (Eritrea, Nicaragua, Venezuela, Western Sahara) gets January 1, 2036, because its law calls a vote after three months, and all four voted on April 1 in test games 36 and 37 |
 
 ### Laws from facts
 

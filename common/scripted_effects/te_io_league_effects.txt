@@ -532,7 +532,7 @@ te_io_lg_ai_campaign = {
 			save_scope_as = te_io_c
 			save_scope_as = te_io_subj
 		}
-		te_io_motion = { M = 5 }
+		te_io_ai_motion = { M = 5 }
 	}
 }
 

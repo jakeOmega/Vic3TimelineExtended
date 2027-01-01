@@ -608,6 +608,17 @@ class StateActionsTest(unittest.TestCase):
         self.assertIn("te_pa_sa_backers_apply = { SIZE = $SIZE$ }", cost)
         self.assertIn("add_loyalists_in_state", cost)  # a hated firm is popular to break
 
+    def test_a_hated_firm_pays_loyalists_once_a_year(self):
+        # Impose and Lift have no wait, so each pair of clicks won loyalists again (2027-01-01)
+        cost = block(ACTIONS_EFFECTS, "te_pa_sa_cost")
+        self.assertRegex(cost, r"NOT = \{ scope:te_pa_act_firm = \{ has_variable = te_pa_sa_loyal_wait \} \}\s*\}\s*"
+                               r"add_loyalists_in_state = \{[^}]*\}\s*scope:te_pa_act_firm = \{ "
+                               r"set_variable = \{ name = te_pa_sa_loyal_wait value = 1 days = 365 \} \}")
+        self.assertEqual(cost.count("add_loyalists_in_state"), 1)
+        # the hover says so instead of promising them
+        self.assertIn("custom_tooltip = te_pa_sa_no_loyalists_tt", cost[cost.index("else_if = {"):])
+        self.assertIn("te_pa_drop = { VAR = te_pa_sa_loyal_wait }", block(ACTIONS_EFFECTS, "te_pa_actions_clear"))
+
     def test_the_backers_cost_is_a_ladder_of_literals(self):
         # Review A's 5: a timed modifier's multiplier is read again after the effect, when scope:te_pa_act_firm is
         # gone; a script value that reads it would then read 0. So the size picks a rung, and each rung is a literal.

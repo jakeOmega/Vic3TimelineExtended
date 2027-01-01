@@ -311,15 +311,9 @@ decol_leave_overlord_plays_on_action = {
 
 on_monthly_pulse_state = {
 	on_actions = {
+		# The megaproject sites run weekly: wonder_events.40.
 		sr_resort_state_on_action
 		te_homeland_monthly
-		space_elevator_on_action
-		solar_collector_on_action
-		orbital_battlestation_on_action
-		mind_upload_nexus_on_action
-		antimatter_facility_on_action
-		nanofabrication_center_on_action
-		consciousness_network_on_action
 		pollution_on_action
 		war_propaganda_on_action
 		state_yearly_cultural_acceptance_add_on_action
@@ -1026,58 +1020,6 @@ gw_market_join_on_action = {
 			if = {
 				limit = { has_journal_entry = je_global_warming }
 				gw_drop_fossil_fuel_tariffs_effect = yes
-			}
-		}
-	}
-}
-
-space_elevator_on_action = {
-	effect = {
-		if = {
-			limit = {
-				has_building = building_space_elevator_construction_site
-			}
-			# wonder_events.2.a's halt (#1621): while the owner holds the timed
-			# variable the site stands paused and gets no tick; the month
-			# after it runs out, the site goes back to the speed it had.
-			if = {
-				limit = { owner = { has_variable = space_elevator_halt } }
-				space_elevator_halt_site = yes
-			}
-			else = {
-				space_elevator_resume_site = yes
-				generic_wonder_construction_base = { WONDER = space_elevator MAX_LEVEL = 20 REBUILD = yes }
-			}
-			every_scope_building = {
-				limit = {
-					is_building_type = building_space_elevator_construction_site
-				}
-				remove_modifier = space_elevator_progress
-				add_modifier = {
-					name = space_elevator_progress
-					multiplier = root.var:space_elevator_progress_var
-				}
-			}
-		}
-	}
-}
-
-solar_collector_on_action = {
-	effect = {
-		if = {
-			limit = {
-				has_building = building_solar_collector_construction_site
-			}
-			generic_wonder_construction_base = { WONDER = solar_collector MAX_LEVEL = 10 REBUILD = no }
-			every_scope_building = {
-				limit = {
-					is_building_type = building_solar_collector_construction_site
-				}
-				remove_modifier = solar_collector_progress
-				add_modifier = {
-					name = solar_collector_progress
-					multiplier = root.var:solar_collector_progress_var
-				}
 			}
 		}
 	}
@@ -3782,83 +3724,6 @@ world_war_events_on_action = {
 	}
 }
 
-orbital_battlestation_on_action = {
-	effect = {
-		if = {
-			limit = {
-				has_building = building_orbital_battlestation_construction_site
-			}
-			generic_wonder_construction_base = { WONDER = orbital_battlestation MAX_LEVEL = 5 REBUILD = no }
-			every_scope_building = {
-				limit = {
-					is_building_type = building_orbital_battlestation_construction_site
-				}
-				remove_modifier = orbital_battlestation_progress
-				add_modifier = {
-					name = orbital_battlestation_progress
-					multiplier = root.var:orbital_battlestation_progress_var
-				}
-			}
-		}
-	}
-}
-
-mind_upload_nexus_on_action = {
-	effect = {
-		if = {
-			limit = {
-				has_building = building_mind_upload_nexus_construction_site
-			}
-			generic_wonder_construction_base = { WONDER = mind_upload_nexus MAX_LEVEL = 5 REBUILD = yes }
-			# demographics' uploaded minds: a level the site just added is a new building with none of the Nexus's
-			# modifiers; under Full scale it at once rather than at the next monthly refresh (te_demog_um_effects.txt)
-			if = {
-				limit = {
-					te_demog_effects_run = yes
-					has_building = building_mind_upload_nexus
-					b:building_mind_upload_nexus = { NOT = { has_modifier = te_demog_um_nexus_out_digital_assets } }
-				}
-				te_demog_um_nexus_refresh = yes
-			}
-			every_scope_building = {
-				limit = {
-					is_building_type = building_mind_upload_nexus_construction_site
-				}
-				remove_modifier = mind_upload_nexus_progress
-				add_modifier = {
-					name = mind_upload_nexus_progress
-					multiplier = root.var:mind_upload_nexus_progress_var
-				}
-			}
-		}
-	}
-}
-
-#==================================================
-# Antimatter Facility Construction On-Action
-#==================================================
-
-antimatter_facility_on_action = {
-	effect = {
-		if = {
-			limit = {
-				has_building = building_antimatter_facility_construction_site
-			}
-			generic_wonder_construction_base = { WONDER = antimatter_facility MAX_LEVEL = 10 REBUILD = yes }
-			every_scope_building = {
-				limit = {
-					is_building_type = building_antimatter_facility_construction_site
-				}
-				remove_modifier = antimatter_facility_progress
-				add_modifier = {
-					name = antimatter_facility_progress
-					multiplier = root.var:antimatter_facility_progress_var
-				}
-			}
-		}
-	}
-}
-
 #==================================================
 # Overbuild Protection - removes excess sub-buildings
 # when slot modifier goes negative (race condition fix).
@@ -3909,56 +3774,6 @@ overbuild_protection_on_action = {
 		}
 		else = {
 			remove_variable = overbuild_solar_receiver_months
-		}
-	}
-}
-
-#==================================================
-# Nanofabrication Center Construction On-Action
-#==================================================
-
-nanofabrication_center_on_action = {
-	effect = {
-		if = {
-			limit = {
-				has_building = building_nanofabrication_center_construction_site
-			}
-			generic_wonder_construction_base = { WONDER = nanofabrication_center MAX_LEVEL = 10 REBUILD = yes }
-			every_scope_building = {
-				limit = {
-					is_building_type = building_nanofabrication_center_construction_site
-				}
-				remove_modifier = nanofabrication_center_progress
-				add_modifier = {
-					name = nanofabrication_center_progress
-					multiplier = root.var:nanofabrication_center_progress_var
-				}
-			}
-		}
-	}
-}
-
-#==================================================
-# Consciousness Network Construction On-Action
-#==================================================
-
-consciousness_network_on_action = {
-	effect = {
-		if = {
-			limit = {
-				has_building = building_consciousness_network_construction_site
-			}
-			generic_wonder_construction_base = { WONDER = consciousness_network MAX_LEVEL = 10 REBUILD = no }
-			every_scope_building = {
-				limit = {
-					is_building_type = building_consciousness_network_construction_site
-				}
-				remove_modifier = consciousness_network_progress
-				add_modifier = {
-					name = consciousness_network_progress
-					multiplier = root.var:consciousness_network_progress_var
-				}
-			}
 		}
 	}
 }

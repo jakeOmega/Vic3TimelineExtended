@@ -49,6 +49,8 @@ class World(Script):
         raw.update(definitions(LAW_WEIGHT_TRIGGERS))
         self.triggers.update({k: self.rw(v) for k, v in raw.items()})
         self.values.update(definitions(LAW_WEIGHT_VALUES))
+        # The groups' bonuses read interest groups, which the interpreter has none of.
+        self.values['te_ai_ig_bonus_law_weight'] = parse_body('value = 0')
 
     def rw(self, body):
         """has_law / has_technology_researched -> boolean inputs the interpreter reads."""

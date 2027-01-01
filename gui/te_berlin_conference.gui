@@ -1,0 +1,2237 @@
+﻿### The Berlin Conference window (docs/systems/mod_systems/congresses.md): while the
+### delegations bargain, three columns, where we stand, what is on the table and the region
+### clicked on; for the ten years after, the reserved regions. Instanced by gui/te_popups.gui
+### (te_popup = berlin_conference); opened from the alert Claims Unspent, the Nation tab and
+### the diplomacy panel. The mock-up it follows is linked in the system doc.
+###
+### DATA. GetPlayer throughout. Lists on the player (te_bc_l_*, te_bc_sel), rewritten after
+### every change (te_bc_rows). A matter is a script container; what it means to us is a
+### te_bc_v_ script value with the matter as root and us as scope:te_bc_c.
+###
+### WIDTHS. 1576 inside: 420, 710 and 410, with 18 between.
+
+types te_berlin_conference_types
+{
+	### A button: the scripted GUI, its click and its words from the instance.
+	type te_bc_button = button {
+		using = default_button_action
+		block "button_size" {
+			size = { 140 32 }
+		}
+		block "button_click" {}
+
+		textbox = {
+			size = { 100% 100% }
+			align = center|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			block "button_text" {}
+		}
+	}
+
+	### A delegation: standing, claims left, and what signing today is worth to it.
+	type te_bc_seat_row = widget {
+		size = { 420 42 }
+		visible = "[Country.IsValid]"
+
+		widget = {
+			position = { 8 11 }
+			size = { 32 22 }
+			tiny_flag = {
+			}
+		}
+		textbox = {
+			position = { 46 10 }
+			size = { 130 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_seat_name"
+		}
+		textbox = {
+			position = { 180 10 }
+			size = { 54 22 }
+			align = center|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			tooltip = "te_bc_seat_standing_tt"
+			text = "te_bc_seat_standing"
+		}
+		textbox = {
+			position = { 238 10 }
+			size = { 54 22 }
+			align = center|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			tooltip = "te_bc_seat_claims_tt"
+			text = "te_bc_seat_claims"
+		}
+		textbox = {
+			visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_bc_v_signs'), '(CFixedPoint)1' )]"
+			position = { 292 10 }
+			size = { 120 22 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			tooltip = "te_bc_seat_sum_tt"
+			text = "te_bc_seat_signs"
+		}
+		textbox = {
+			visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_bc_v_signs'), '(CFixedPoint)0' )]"
+			position = { 292 10 }
+			size = { 120 22 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			tooltip = "te_bc_seat_sum_tt"
+			text = "te_bc_seat_walks"
+		}
+		textbox = {
+			visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_bc_v_signs'), '(CFixedPoint)2' )]"
+			position = { 292 10 }
+			size = { 120 22 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			tooltip = "te_bc_seat_sum_tt"
+			text = "te_bc_seat_decides"
+		}
+	}
+
+	### A region whose outposts change hands.
+	type te_bc_out_row = widget {
+		size = { 710 42 }
+
+		button = {
+			datacontext = "[GetScriptedGui('te_bc_select_sgui')]"
+			size = { 540 42 }
+			using = default_button_action
+			tooltip = "te_bc_row_tt"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+		}
+		textbox = {
+			position = { 12 10 }
+			size = { 150 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_region"
+		}
+		flowcontainer = {
+			position = { 170 10 }
+			direction = horizontal
+			spacing = 4
+			datamodel = "[ScriptContainer.MakeScope.GetList('te_bc_from')]"
+
+			item = {
+				tiny_flag = {
+					datacontext = "[Scope.GetCountry]"
+				}
+			}
+		}
+		widget = {
+			visible = "[ScriptContainer.MakeScope.Var('te_cong_out').IsSet]"
+			position = { 276 10 }
+			size = { 32 22 }
+			tiny_flag = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_cong_out').GetCountry]"
+			}
+		}
+		textbox = {
+			position = { 312 10 }
+			size = { 120 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_out_to"
+		}
+		textbox = {
+			position = { 436 10 }
+			size = { 100 22 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_people"
+		}
+		textbox = {
+			visible = "[EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_ours'), '(CFixedPoint)1' )]"
+			position = { 552 10 }
+			size = { 146 22 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_gain"
+		}
+		te_bc_button = {
+			position = { 556 5 }
+			datacontext = "[GetScriptedGui('te_bc_keep_sgui')]"
+			visible = "[EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_cedes'), '(CFixedPoint)1' )]"
+			blockoverride "button_size" {
+				size = { 146 32 }
+			}
+			blockoverride "button_click" {
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+				tooltip = "[Concatenate( Localize('te_bc_keep_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End ) ) )]"
+				down = "[EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_kept'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "button_text" {
+				text = "[SelectLocalization( EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_kept'), '(CFixedPoint)1' ), 'te_bc_kept', 'te_bc_keep' )]"
+			}
+		}
+	}
+
+	### A matter the host rules on.
+	type te_bc_rule_row = widget {
+		size = { 710 42 }
+
+		button = {
+			datacontext = "[GetScriptedGui('te_bc_select_sgui')]"
+			size = { 540 42 }
+			using = default_button_action
+			tooltip = "te_bc_row_tt"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+		}
+		textbox = {
+			position = { 12 10 }
+			size = { 150 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_region"
+		}
+		widget = {
+			visible = "[ScriptContainer.MakeScope.Var('te_cong_a').IsSet]"
+			position = { 170 10 }
+			size = { 32 22 }
+			tiny_flag = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_cong_a').GetCountry]"
+			}
+		}
+		textbox = {
+			position = { 206 10 }
+			size = { 46 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_case_a"
+		}
+		widget = {
+			visible = "[ScriptContainer.MakeScope.Var('te_cong_b').IsSet]"
+			position = { 256 10 }
+			size = { 32 22 }
+			tiny_flag = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_cong_b').GetCountry]"
+			}
+		}
+		textbox = {
+			visible = "[ScriptContainer.MakeScope.Var('te_cong_cb').IsSet]"
+			position = { 292 10 }
+			size = { 46 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_case_b"
+		}
+		widget = {
+			visible = "[ScriptContainer.MakeScope.Var('te_cong_out').IsSet]"
+			position = { 346 10 }
+			size = { 32 22 }
+			tiny_flag = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_cong_out').GetCountry]"
+			}
+		}
+		textbox = {
+			visible = "[ScriptContainer.MakeScope.Var('te_cong_out').IsSet]"
+			position = { 382 10 }
+			size = { 156 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_leans_to"
+		}
+		textbox = {
+			visible = "[Not( ScriptContainer.MakeScope.Var('te_cong_out').IsSet )]"
+			position = { 346 10 }
+			size = { 192 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_leans_split"
+		}
+		te_bc_button = {
+			position = { 556 5 }
+			datacontext = "[GetScriptedGui('te_bc_press_sgui')]"
+			visible = "[And( EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_side'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)1' ) )]"
+			blockoverride "button_size" {
+				size = { 146 32 }
+			}
+			blockoverride "button_click" {
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+				tooltip = "[Concatenate( Localize('te_bc_press_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End ) ) )]"
+				down = "[EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_pressed'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "button_text" {
+				text = "[SelectLocalization( EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_pressed'), '(CFixedPoint)1' ), 'te_bc_pressed', 'te_bc_press' )]"
+			}
+		}
+	}
+
+	### An open region.
+	type te_bc_open_row = widget {
+		size = { 710 42 }
+
+		button = {
+			datacontext = "[GetScriptedGui('te_bc_select_sgui')]"
+			size = { 540 42 }
+			using = default_button_action
+			tooltip = "te_bc_row_tt"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+		}
+		textbox = {
+			position = { 12 10 }
+			size = { 150 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_region"
+		}
+		textbox = {
+			position = { 170 10 }
+			size = { 130 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "[SelectLocalization( GreaterThan_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_near'), '(CFixedPoint)2' ), 'te_bc_near_foot', SelectLocalization( GreaterThan_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_near'), '(CFixedPoint)0' ), 'te_bc_near_next', 'te_bc_near_none' ) )]"
+		}
+		flowcontainer = {
+			position = { 310 10 }
+			direction = horizontal
+			spacing = 4
+			datamodel = "[ScriptContainer.MakeScope.GetList('te_cong_bids')]"
+
+			item = {
+				tiny_flag = {
+					datacontext = "[Scope.GetCountry]"
+				}
+			}
+		}
+		textbox = {
+			visible = "[IsDataModelEmpty( ScriptContainer.MakeScope.GetList('te_cong_bids') )]"
+			position = { 310 10 }
+			size = { 110 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_nobody"
+		}
+		widget = {
+			visible = "[ScriptContainer.MakeScope.Var('te_cong_win').IsSet]"
+			position = { 430 10 }
+			size = { 32 22 }
+			tiny_flag = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_cong_a').GetCountry]"
+			}
+		}
+		textbox = {
+			visible = "[ScriptContainer.MakeScope.Var('te_cong_win').IsSet]"
+			position = { 466 10 }
+			size = { 74 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_leads"
+		}
+		textbox = {
+			visible = "[Not( Or( ScriptContainer.MakeScope.Var('te_cong_win').IsSet, IsDataModelEmpty( ScriptContainer.MakeScope.GetList('te_cong_bids') ) ) )]"
+			position = { 430 10 }
+			size = { 110 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_disputed"
+		}
+		te_bc_button = {
+			position = { 556 5 }
+			datacontext = "[GetScriptedGui('te_bc_stake_sgui')]"
+			blockoverride "button_size" {
+				size = { 146 32 }
+			}
+			blockoverride "button_click" {
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+				tooltip = "[Concatenate( Localize('te_bc_stake_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End ) ) )]"
+				down = "[EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_bid'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "button_text" {
+				text = "[SelectLocalization( EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_bid'), '(CFixedPoint)1' ), 'te_bc_staked', SelectLocalization( EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_reach'), '(CFixedPoint)1' ), 'te_bc_stake', 'te_bc_out_of_reach' ) )]"
+			}
+		}
+	}
+
+	### A last corner that passes to us.
+	type te_bc_corner_row = widget {
+		size = { 410 36 }
+
+		textbox = {
+			position = { 12 7 }
+			size = { 240 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_region"
+		}
+		textbox = {
+			position = { 252 7 }
+			size = { 146 22 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_people"
+		}
+	}
+
+	### A state of the region shown on the right.
+	type te_bc_state_row = widget {
+		size = { 410 42 }
+		visible = "[State.IsValid]"
+
+		widget = {
+			position = { 8 4 }
+			size = { 32 22 }
+			tiny_flag = {
+				datacontext = "[State.GetOwner]"
+			}
+		}
+		textbox = {
+			position = { 46 4 }
+			size = { 280 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_state_owner"
+		}
+		textbox = {
+			position = { 330 4 }
+			size = { 68 22 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_state_share"
+		}
+		widget = {
+			position = { 12 28 }
+			size = { 386 10 }
+			default_progressbar_horizontal = {
+				size = { 100% 100% }
+				blockoverride "values" {
+					value = "[FixedPointToFloat( State.MakeScope.ScriptValue('te_bc_v_state_share') )]"
+					min = 0
+					max = 100
+				}
+			}
+		}
+	}
+
+	### The region shown on the right: who holds it, who would win it, what we can do.
+	type te_bc_detail = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 10
+		minimumsize = { 410 -1 }
+
+		widget = {
+			size = { 410 34 }
+			background = {
+				using = entry_bg_simple
+			}
+			textbox = {
+				position = { 12 5 }
+				size = { 260 26 }
+				align = left|nobaseline
+				using = te_nation_fontsize_heading
+				fontsize_min = 13
+				elide = right
+				default_format = "#title"
+				text = "te_bc_region"
+			}
+			textbox = {
+				position = { 248 7 }
+				size = { 150 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)2' ), 'te_bc_kind_open', 'te_bc_kind_split' )]"
+			}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			max_update_rate = 10
+			datamodel = "[GetPlayer.MakeScope.GetList('te_bc_sel_states')]"
+
+			item = {
+				te_bc_state_row = {
+					datacontext = "[Scope.GetState]"
+				}
+			}
+		}
+
+		flowcontainer = {
+			visible = "[ScriptContainer.MakeScope.Var('te_cong_a').IsSet]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 0
+			minimumsize = { 410 -1 }
+			widget = {
+				size = { 410 34 }
+				tooltip = "te_bc_sec_case_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 5 }
+					size = { 260 26 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					text = "te_bc_sec_case"
+				}
+			}
+			widget = {
+				size = { 410 28 }
+				widget = {
+					visible = "[ScriptContainer.MakeScope.Var('te_cong_a').IsSet]"
+					position = { 286 3 }
+					size = { 32 22 }
+					tiny_flag = {
+						datacontext = "[ScriptContainer.MakeScope.Var('te_cong_a').GetCountry]"
+					}
+				}
+				widget = {
+					visible = "[ScriptContainer.MakeScope.Var('te_cong_b').IsSet]"
+					position = { 366 3 }
+					size = { 32 22 }
+					tiny_flag = {
+						datacontext = "[ScriptContainer.MakeScope.Var('te_cong_b').GetCountry]"
+					}
+				}
+			}
+			widget = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)1' )]"
+				size = { 410 28 }
+				textbox = {
+					position = { 12 3 }
+					size = { 230 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					tooltip = "te_bc_part_split1_tt"
+					text = "te_bc_part_split1"
+				}
+				textbox = {
+					position = { 242 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_a1"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_has_b'), '(CFixedPoint)1' )]"
+					position = { 322 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_b1"
+				}
+			}
+			widget = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)1' )]"
+				size = { 410 28 }
+				textbox = {
+					position = { 12 3 }
+					size = { 230 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					tooltip = "te_bc_part_split2_tt"
+					text = "te_bc_part_split2"
+				}
+				textbox = {
+					position = { 242 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_a2"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_has_b'), '(CFixedPoint)1' )]"
+					position = { 322 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_b2"
+				}
+			}
+			widget = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)1' )]"
+				size = { 410 28 }
+				textbox = {
+					position = { 12 3 }
+					size = { 230 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					tooltip = "te_bc_part_split3_tt"
+					text = "te_bc_part_split3"
+				}
+				textbox = {
+					position = { 242 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_a3"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_has_b'), '(CFixedPoint)1' )]"
+					position = { 322 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_b3"
+				}
+			}
+			widget = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)1' )]"
+				size = { 410 28 }
+				textbox = {
+					position = { 12 3 }
+					size = { 230 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					tooltip = "te_bc_part_split4_tt"
+					text = "te_bc_part_split4"
+				}
+				textbox = {
+					position = { 242 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_a4"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_has_b'), '(CFixedPoint)1' )]"
+					position = { 322 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_b4"
+				}
+			}
+			widget = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)2' )]"
+				size = { 410 28 }
+				textbox = {
+					position = { 12 3 }
+					size = { 230 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					tooltip = "te_bc_part_open1_tt"
+					text = "te_bc_part_open1"
+				}
+				textbox = {
+					position = { 242 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_a1_n"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_has_b'), '(CFixedPoint)1' )]"
+					position = { 322 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_b1_n"
+				}
+			}
+			widget = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)2' )]"
+				size = { 410 28 }
+				textbox = {
+					position = { 12 3 }
+					size = { 230 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					tooltip = "te_bc_part_open2_tt"
+					text = "te_bc_part_open2"
+				}
+				textbox = {
+					position = { 242 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_a2"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_has_b'), '(CFixedPoint)1' )]"
+					position = { 322 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_b2"
+				}
+			}
+			widget = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)2' )]"
+				size = { 410 28 }
+				textbox = {
+					position = { 12 3 }
+					size = { 230 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					tooltip = "te_bc_part_open3_tt"
+					text = "te_bc_part_open3"
+				}
+				textbox = {
+					position = { 242 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_a3_n"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_has_b'), '(CFixedPoint)1' )]"
+					position = { 322 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_b3_n"
+				}
+			}
+			widget = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)2' )]"
+				size = { 410 28 }
+				textbox = {
+					position = { 12 3 }
+					size = { 230 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					tooltip = "te_bc_part_open4_tt"
+					text = "te_bc_part_open4"
+				}
+				textbox = {
+					position = { 242 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_a4"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_has_b'), '(CFixedPoint)1' )]"
+					position = { 322 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_part_b4"
+				}
+			}
+			widget = {
+				size = { 410 28 }
+				textbox = {
+					position = { 12 3 }
+					size = { 230 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					tooltip = "te_bc_sec_case_tt"
+					text = "te_bc_part_case"
+				}
+				textbox = {
+					position = { 242 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_case_a"
+				}
+				textbox = {
+					visible = "[ScriptContainer.MakeScope.Var('te_cong_cb').IsSet]"
+					position = { 322 3 }
+					size = { 76 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_case_b"
+				}
+			}
+		}
+		widget = {
+			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)2' ), And( EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_bid'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_reach'), '(CFixedPoint)1' ) ) )]"
+			size = { 410 28 }
+			textbox = {
+				position = { 12 3 }
+				size = { 386 22 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				tooltip = "te_bc_hope_tt"
+				text = "te_bc_hope_row"
+			}
+		}
+		widget = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_objected'), '(CFixedPoint)1' )]"
+			size = { 410 28 }
+			textbox = {
+				position = { 12 3 }
+				size = { 386 22 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_bc_objected_row"
+			}
+		}
+		widget = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)2' )]"
+			size = { 410 40 }
+			te_bc_button = {
+				position = { 12 2 }
+				datacontext = "[GetScriptedGui('te_bc_stake_sgui')]"
+				blockoverride "button_size" {
+					size = { 190 36 }
+				}
+				blockoverride "button_click" {
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+					tooltip = "[Concatenate( Localize('te_bc_stake_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End ) ) )]"
+					down = "[EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_bid'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "button_text" {
+					text = "[SelectLocalization( EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_bid'), '(CFixedPoint)1' ), 'te_bc_staked', SelectLocalization( EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_reach'), '(CFixedPoint)1' ), 'te_bc_stake', 'te_bc_out_of_reach' ) )]"
+				}
+			}
+			te_bc_button = {
+				position = { 208 2 }
+				datacontext = "[GetScriptedGui('te_bc_object_sgui')]"
+				blockoverride "button_size" {
+					size = { 190 36 }
+				}
+				blockoverride "button_click" {
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+					tooltip = "[Concatenate( Localize('te_bc_object_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End ) ) )]"
+				}
+				blockoverride "button_text" {
+					text = "te_bc_object"
+				}
+			}
+		}
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_can_rule'), '(CFixedPoint)1' )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			minimumsize = { 410 -1 }
+			widget = {
+				size = { 410 34 }
+				tooltip = "te_bc_sec_ruling_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 5 }
+					size = { 260 26 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					text = "te_bc_sec_ruling"
+				}
+			}
+			widget = {
+				size = { 410 40 }
+				te_bc_button = {
+					position = { 12 3 }
+					datacontext = "[GetScriptedGui('te_bc_rule_1_sgui')]"
+					blockoverride "button_size" {
+						size = { 180 32 }
+					}
+					blockoverride "button_click" {
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+						tooltip = "[Concatenate( Localize('te_bc_rule_side_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End ) ) )]"
+						down = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_said'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "button_text" {
+						text = "te_bc_for_a"
+					}
+				}
+				textbox = {
+					position = { 204 8 }
+					size = { 194 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_rule_1_row"
+				}
+			}
+			widget = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_objected'), '(CFixedPoint)0' )]"
+				size = { 410 40 }
+				te_bc_button = {
+					position = { 12 3 }
+					datacontext = "[GetScriptedGui('te_bc_rule_2_sgui')]"
+					blockoverride "button_size" {
+						size = { 180 32 }
+					}
+					blockoverride "button_click" {
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+						tooltip = "[Concatenate( Localize('te_bc_rule_side_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End ) ) )]"
+						down = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_said'), '(CFixedPoint)2' )]"
+					}
+					blockoverride "button_text" {
+						text = "te_bc_for_b"
+					}
+				}
+				textbox = {
+					position = { 204 8 }
+					size = { 194 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_rule_2_row"
+				}
+			}
+			widget = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_has_neutral'), '(CFixedPoint)1' )]"
+				size = { 410 40 }
+				te_bc_button = {
+					position = { 12 3 }
+					datacontext = "[GetScriptedGui('te_bc_rule_3_sgui')]"
+					blockoverride "button_size" {
+						size = { 180 32 }
+					}
+					blockoverride "button_click" {
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+						tooltip = "[Concatenate( Localize('te_bc_rule_neutral_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End ) ) )]"
+						down = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_said'), '(CFixedPoint)3' )]"
+					}
+					blockoverride "button_text" {
+						text = "te_bc_for_neutral"
+					}
+				}
+				textbox = {
+					position = { 204 8 }
+					size = { 194 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_rule_3_row"
+				}
+			}
+			widget = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_objected'), '(CFixedPoint)0' )]"
+				size = { 410 40 }
+				te_bc_button = {
+					position = { 12 3 }
+					datacontext = "[GetScriptedGui('te_bc_rule_4_sgui')]"
+					blockoverride "button_size" {
+						size = { 180 32 }
+					}
+					blockoverride "button_click" {
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End )]"
+						tooltip = "[Concatenate( Localize('te_bc_rule_leave_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_m', ScriptContainer.MakeScope ).End ) ) )]"
+						down = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_bc_v_said'), '(CFixedPoint)4' )]"
+					}
+					blockoverride "button_text" {
+						text = "te_bc_leave_split"
+					}
+				}
+				textbox = {
+					position = { 204 8 }
+					size = { 194 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_rule_4_row"
+				}
+			}
+		}
+		flowcontainer = {
+			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_bc_m_k'), '(CFixedPoint)2' ), Or( EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_bid'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( GuiScope.SetRoot( ScriptContainer.MakeScope ).AddScope( 'te_bc_c', GetPlayer.MakeScope ).ScriptValue('te_bc_v_reach'), '(CFixedPoint)1' ) ) )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 0
+			minimumsize = { 410 -1 }
+			widget = {
+				size = { 410 34 }
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 5 }
+					size = { 260 26 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					text = "te_bc_sec_if_staked"
+				}
+			}
+			widget = {
+				size = { 410 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 386 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_if_1"
+				}
+			}
+			widget = {
+				size = { 410 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 386 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_if_2"
+				}
+			}
+			widget = {
+				size = { 410 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 386 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_if_3"
+				}
+			}
+		}
+	}
+
+	### After the signing: a region reserved for somebody.
+	type te_bc_after_row = widget {
+		size = { 560 42 }
+
+		textbox = {
+			position = { 12 10 }
+			size = { 190 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_region"
+		}
+		widget = {
+			visible = "[ScriptContainer.MakeScope.Var('te_cong_out').IsSet]"
+			position = { 210 10 }
+			size = { 32 22 }
+			tiny_flag = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_cong_out').GetCountry]"
+			}
+		}
+		textbox = {
+			position = { 248 10 }
+			size = { 130 22 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_bc_out_to"
+		}
+		textbox = {
+			position = { 380 10 }
+			size = { 70 22 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			tooltip = "te_bc_after_land_tt"
+			text = "te_bc_after_land"
+		}
+		textbox = {
+			position = { 454 10 }
+			size = { 94 22 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			tooltip = "te_bc_after_left_tt"
+			text = "te_bc_after_left"
+		}
+	}
+
+	### Left: where we stand.
+	type te_bc_left = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 10
+		minimumsize = { 420 -1 }
+
+		widget = {
+			size = { 420 194 }
+			widget = {
+				position = { 0 0 }
+				size = { 206 92 }
+				tooltip = "te_bc_cell_host_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 6 }
+					size = { 182 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_cell_host"
+				}
+				textbox = {
+					position = { 12 30 }
+					size = { 182 28 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#v"
+					text = "te_bc_cell_host_v"
+				}
+				textbox = {
+					position = { 12 62 }
+					size = { 182 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_cell_host_s"
+				}
+			}
+			widget = {
+				position = { 214 0 }
+				size = { 206 92 }
+				tooltip = "te_bc_cell_when_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 6 }
+					size = { 182 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_cell_when"
+				}
+				textbox = {
+					position = { 12 30 }
+					size = { 182 28 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#v"
+					text = "te_bc_cell_when_v"
+				}
+				textbox = {
+					position = { 12 62 }
+					size = { 182 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_cell_when_s"
+				}
+			}
+			widget = {
+				position = { 0 100 }
+				size = { 206 92 }
+				tooltip = "te_bc_cell_standing_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 6 }
+					size = { 182 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_cell_standing"
+				}
+				textbox = {
+					position = { 12 30 }
+					size = { 182 28 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#v"
+					text = "te_bc_cell_standing_v"
+				}
+				textbox = {
+					position = { 12 62 }
+					size = { 182 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_cell_standing_s"
+				}
+			}
+			widget = {
+				position = { 214 100 }
+				size = { 206 92 }
+				tooltip = "te_bc_cell_claims_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 6 }
+					size = { 182 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_cell_claims"
+				}
+				textbox = {
+					position = { 12 30 }
+					size = { 182 28 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#v"
+					text = "te_bc_cell_claims_v"
+				}
+				textbox = {
+					position = { 12 62 }
+					size = { 182 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_cell_claims_s"
+				}
+			}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 0
+			minimumsize = { 420 -1 }
+			widget = {
+				size = { 420 34 }
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 5 }
+					size = { 270 26 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					text = "te_bc_sec_seats"
+				}
+			}
+			widget = {
+				size = { 420 26 }
+				textbox = {
+					position = { 46 2 }
+					size = { 130 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_power"
+				}
+				textbox = {
+					position = { 172 2 }
+					size = { 70 22 }
+					align = center|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_standing"
+				}
+				textbox = {
+					position = { 238 2 }
+					size = { 54 22 }
+					align = center|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_claims"
+				}
+				textbox = {
+					position = { 292 2 }
+					size = { 120 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_signs"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				max_update_rate = 10
+				datamodel = "[GetPlayer.MakeScope.GetList('te_bc_l_seats')]"
+
+				item = {
+					te_bc_seat_row = {
+						datacontext = "[Scope.GetCountry]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 0
+			minimumsize = { 420 -1 }
+			widget = {
+				size = { 420 34 }
+				tooltip = "te_bc_sec_act_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 5 }
+					size = { 270 26 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					text = "te_bc_sec_act"
+				}
+			}
+			widget = {
+				size = { 420 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 270 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_gain"
+				}
+				textbox = {
+					position = { 282 2 }
+					size = { 126 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_gain_v"
+				}
+			}
+			widget = {
+				size = { 420 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 270 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_cede"
+				}
+				textbox = {
+					position = { 282 2 }
+					size = { 126 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_cede_v"
+				}
+			}
+			widget = {
+				size = { 420 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 270 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_people"
+				}
+				textbox = {
+					position = { 282 2 }
+					size = { 126 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_people_v"
+				}
+			}
+			widget = {
+				size = { 420 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 270 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_corners"
+				}
+				textbox = {
+					position = { 282 2 }
+					size = { 126 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_corners_v"
+				}
+			}
+			widget = {
+				size = { 420 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 270 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_regions"
+				}
+				textbox = {
+					position = { 282 2 }
+					size = { 126 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_regions_v"
+				}
+			}
+			widget = {
+				size = { 420 26 }
+				tooltip = "te_bc_led_money_tt"
+				textbox = {
+					position = { 12 2 }
+					size = { 270 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_money"
+				}
+				textbox = {
+					position = { 282 2 }
+					size = { 126 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_money_v"
+				}
+			}
+			widget = {
+				size = { 420 26 }
+				tooltip = "te_bc_seat_our_sum_tt"
+				textbox = {
+					position = { 12 2 }
+					size = { 270 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_sum"
+				}
+				textbox = {
+					position = { 282 2 }
+					size = { 126 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_sum_v"
+				}
+			}
+			widget = {
+				size = { 420 26 }
+				tooltip = "te_bc_led_share_tt"
+				textbox = {
+					position = { 12 2 }
+					size = { 270 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_share"
+				}
+				textbox = {
+					position = { 282 2 }
+					size = { 126 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_led_share_v"
+				}
+			}
+		}
+		widget = {
+			size = { 420 40 }
+			te_bc_button = {
+				position = { 12 0 }
+				datacontext = "[GetScriptedGui('te_bc_answer_sgui')]"
+				blockoverride "button_size" {
+					size = { 194 38 }
+				}
+				blockoverride "button_click" {
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+					tooltip = "[Concatenate( Localize('te_bc_walk_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_walk'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "button_text" {
+					text = "te_bc_walk"
+				}
+			}
+			te_bc_button = {
+				position = { 214 0 }
+				datacontext = "[GetScriptedGui('te_bc_answer_sgui')]"
+				blockoverride "button_size" {
+					size = { 194 38 }
+				}
+				blockoverride "button_click" {
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+					tooltip = "[Concatenate( Localize('te_bc_sign_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ) ) )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_walk'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "button_text" {
+					text = "te_bc_sign"
+				}
+			}
+		}
+	}
+
+	### Middle: what is on the table.
+	type te_bc_middle = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 10
+		minimumsize = { 710 -1 }
+
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 0
+			minimumsize = { 710 -1 }
+			widget = {
+				size = { 710 34 }
+				tooltip = "te_bc_sec_out_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 5 }
+					size = { 560 26 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					text = "te_bc_sec_out"
+				}
+			}
+			widget = {
+				visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_out') ) )]"
+				size = { 710 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 150 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_region"
+				}
+				textbox = {
+					position = { 170 2 }
+					size = { 90 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_from"
+				}
+				textbox = {
+					position = { 276 2 }
+					size = { 150 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_to"
+				}
+				textbox = {
+					position = { 436 2 }
+					size = { 100 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_people"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				max_update_rate = 10
+				datamodel = "[GetPlayer.MakeScope.GetList('te_bc_l_out')]"
+
+				item = {
+					te_bc_out_row = {
+						datacontext = "[Scope.GetScriptContainer]"
+					}
+				}
+			}
+			widget = {
+				visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_out') )]"
+				size = { 710 30 }
+				textbox = {
+					position = { 12 4 }
+					size = { 686 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_none_out"
+				}
+			}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 0
+			minimumsize = { 710 -1 }
+			widget = {
+				size = { 710 34 }
+				tooltip = "te_bc_sec_rule_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 5 }
+					size = { 560 26 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					text = "te_bc_sec_rule"
+				}
+			}
+			widget = {
+				visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_rule') ) )]"
+				size = { 710 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 150 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_region"
+				}
+				textbox = {
+					position = { 170 2 }
+					size = { 160 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_case"
+				}
+				textbox = {
+					position = { 346 2 }
+					size = { 190 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_leans"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				max_update_rate = 10
+				datamodel = "[GetPlayer.MakeScope.GetList('te_bc_l_rule')]"
+
+				item = {
+					te_bc_rule_row = {
+						datacontext = "[Scope.GetScriptContainer]"
+					}
+				}
+			}
+			widget = {
+				visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_rule') )]"
+				size = { 710 30 }
+				textbox = {
+					position = { 12 4 }
+					size = { 686 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_none_rule"
+				}
+			}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 0
+			minimumsize = { 710 -1 }
+			widget = {
+				size = { 710 34 }
+				tooltip = "te_bc_sec_open_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 5 }
+					size = { 560 26 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					text = "te_bc_sec_open"
+				}
+			}
+			widget = {
+				visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_open') ) )]"
+				size = { 710 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 150 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_region"
+				}
+				textbox = {
+					position = { 170 2 }
+					size = { 130 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_near"
+				}
+				textbox = {
+					position = { 310 2 }
+					size = { 110 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_wanted"
+				}
+				textbox = {
+					position = { 430 2 }
+					size = { 110 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_leads"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				max_update_rate = 10
+				datamodel = "[GetPlayer.MakeScope.GetList('te_bc_l_open')]"
+
+				item = {
+					te_bc_open_row = {
+						datacontext = "[Scope.GetScriptContainer]"
+					}
+				}
+			}
+			widget = {
+				visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_open') )]"
+				size = { 710 30 }
+				textbox = {
+					position = { 12 4 }
+					size = { 686 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_none_open"
+				}
+			}
+		}
+	}
+
+	### Right: the region clicked on, and the corners that come to us by themselves.
+	type te_bc_right = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 10
+		minimumsize = { 410 -1 }
+
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			max_update_rate = 10
+			datamodel = "[GetPlayer.MakeScope.GetList('te_bc_sel')]"
+
+			item = {
+				te_bc_detail = {
+					datacontext = "[Scope.GetScriptContainer]"
+				}
+			}
+		}
+		widget = {
+			visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_sel') )]"
+			size = { 410 60 }
+			background = {
+				using = entry_bg_simple
+			}
+			textbox = {
+				position = { 12 8 }
+				size = { 386 44 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				multiline = yes
+				text = "te_bc_pick_region"
+			}
+		}
+		flowcontainer = {
+			visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_corner') ) )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 0
+			minimumsize = { 410 -1 }
+			widget = {
+				size = { 410 34 }
+				tooltip = "te_bc_sec_corners_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 5 }
+					size = { 260 26 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					text = "te_bc_sec_corners"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				max_update_rate = 10
+				datamodel = "[GetPlayer.MakeScope.GetList('te_bc_l_corner')]"
+
+				item = {
+					te_bc_corner_row = {
+						datacontext = "[Scope.GetScriptContainer]"
+					}
+				}
+			}
+		}
+	}
+
+	### After the signing: the reserved regions, ours and the others', and what is still to pay.
+	type te_bc_after = flowcontainer {
+		direction = horizontal
+		spacing = 18
+
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 10
+			minimumsize = { 560 -1 }
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 0
+				minimumsize = { 560 -1 }
+				widget = {
+					size = { 560 34 }
+					tooltip = "te_bc_sec_ours_tt"
+					background = {
+						using = entry_bg_simple
+					}
+					textbox = {
+						position = { 12 5 }
+						size = { 410 26 }
+						align = left|nobaseline
+						using = te_nation_fontsize_heading
+						fontsize_min = 13
+						elide = right
+						default_format = "#title"
+						text = "te_bc_sec_ours"
+					}
+				}
+				widget = {
+					visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_out') ) )]"
+					size = { 560 26 }
+					textbox = {
+						position = { 12 2 }
+						size = { 190 22 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						elide = right
+						text = "te_bc_col_region"
+					}
+					textbox = {
+						position = { 210 2 }
+						size = { 160 22 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						elide = right
+						text = "te_bc_col_holder"
+					}
+					textbox = {
+						position = { 380 2 }
+						size = { 70 22 }
+						align = right|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						elide = right
+						text = "te_bc_col_land"
+					}
+					textbox = {
+						position = { 454 2 }
+						size = { 94 22 }
+						align = right|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						elide = right
+						text = "te_bc_col_left"
+					}
+				}
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					max_update_rate = 10
+					datamodel = "[GetPlayer.MakeScope.GetList('te_bc_l_out')]"
+
+					item = {
+						te_bc_after_row = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
+					}
+				}
+				widget = {
+					visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_out') )]"
+					size = { 560 30 }
+					textbox = {
+						position = { 12 4 }
+						size = { 536 22 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						elide = right
+						text = "te_bc_none_ours"
+					}
+				}
+			}
+			widget = {
+				visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_due'), '(CFixedPoint)0' ) )]"
+				size = { 560 30 }
+				textbox = {
+					position = { 12 4 }
+					size = { 536 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					tooltip = "te_bc_due_tt"
+					text = "te_bc_due_row"
+				}
+			}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 0
+			minimumsize = { 560 -1 }
+			widget = {
+				size = { 560 34 }
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 5 }
+					size = { 410 26 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					text = "te_bc_sec_theirs"
+				}
+			}
+			widget = {
+				visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_open') ) )]"
+				size = { 560 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 190 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_region"
+				}
+				textbox = {
+					position = { 210 2 }
+					size = { 160 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_holder"
+				}
+				textbox = {
+					position = { 380 2 }
+					size = { 70 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_land"
+				}
+				textbox = {
+					position = { 454 2 }
+					size = { 94 22 }
+					align = right|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_col_left"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				max_update_rate = 10
+				datamodel = "[GetPlayer.MakeScope.GetList('te_bc_l_open')]"
+
+				item = {
+					te_bc_after_row = {
+						datacontext = "[Scope.GetScriptContainer]"
+					}
+				}
+			}
+			widget = {
+				visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_open') )]"
+				size = { 560 30 }
+				textbox = {
+					position = { 12 4 }
+					size = { 536 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_none_theirs"
+				}
+			}
+		}
+	}
+
+	### The way in, on the Nation tab, while there is something to see (te_bc_v_phase).
+	type te_nation_berlin_conference = flowcontainer {
+		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_bc_v_phase'), '(CFixedPoint)0' )]"
+		direction = vertical
+
+		flowcontainer = {
+			using = te_own_country_only
+
+			button = {
+				using = default_button_action
+				size = { 234 34 }
+				tooltip = "te_bc_open_tt"
+				onclick = "[GetVariableSystem.Set('te_popup', 'berlin_conference')]"
+
+				textbox = {
+					size = { 100% 100% }
+					align = center|nobaseline
+					using = te_nation_fontsize_row
+					text = "te_bc_title"
+				}
+			}
+		}
+	}
+
+	type te_berlin_conference_popup = te_ui_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'berlin_conference')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_bc_title"
+		}
+		blockoverride "popup_size" {
+			size = { 1680 90% }
+		}
+		blockoverride "popup_list" {
+			flowcontainer = {
+				datacontext = "[GetPlayer]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 10
+
+				widget = {
+					size = { 1576 34 }
+					textbox = {
+						position = { 0 5 }
+						size = { 1380 22 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						elide = right
+						text = "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_phase'), '(CFixedPoint)3' ), 'te_bc_sub_after', SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_phase'), '(CFixedPoint)2' ), 'te_bc_sub_bargain', 'te_bc_sub_none' ) )]"
+					}
+
+					### A hover, not a Help page: te_popup holds one popup, so a page would close this window.
+					textbox = {
+						position = { 1400 5 }
+						size = { 176 22 }
+						align = right|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						elide = right
+						tooltip = "te_bc_how_tt"
+						text = "te_bc_how"
+					}
+				}
+				flowcontainer = {
+					visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_phase'), '(CFixedPoint)2' )]"
+					direction = horizontal
+					spacing = 18
+
+					te_bc_left = {}
+					te_bc_middle = {}
+					te_bc_right = {}
+				}
+				te_bc_after = {
+					visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_phase'), '(CFixedPoint)3' )]"
+				}
+			}
+		}
+	}
+}

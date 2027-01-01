@@ -153,7 +153,7 @@ With the International Organizations rule on, its window holds five real ones.
 | Arab League | The first day | Egypt, Syria, Transjordan, Iraq, Saudi Arabia, Lebanon and Yemen. Other Arab states may ask later | Consultation |
 | International Red Cross | The first day | 56 countries, with Switzerland as the host. The conventions on the wounded and on prisoners are in force, the one on civilians isn't. The Soviet Union is outside | Relief and limits to war |
 | UKUSA Agreement | March 1946 | The United States and Britain. Canada is asked in 1949, Australia and New Zealand in 1956 | Shared intelligence, with the Covert Warfare rule on |
-| GATT | January 1948 | The United States and those of 22 other countries that can pay for a seat. More may ask from 1950, 1951, 1953 and 1955 | Trade: about 7% more trade advantage and trade capacity |
+| GATT | January 1948 | The United States and those of 22 other countries that can pay for a seat. More are asked in 1950, 1951, 1953 and 1955 | Trade: about 7% more trade advantage and trade capacity |
 | Comecon | January 1949 | Moscow and its Communist friends | Trade |
 
 A seat costs 25 influence, except in the Red Cross, where it is free. If you play a member of
@@ -262,7 +262,7 @@ Several of the main mod's systems open with a history behind them.
 | Culture merges | The American, German, Italian and French merges are complete. Yugoslavia's takes about 40 years under its starting laws: Memories of the War slow it by 60%, fading until 1976, and Federal System and Multilingual Federalism by 55% |
 | Air War | Thirteen countries have Air Bases with their wings already formed: 40 wings in the Soviet Union, 30 in the United States, 18 in Britain and six or fewer elsewhere. American and British wings take two years to change over to jets |
 | Rebellions | From February 1946 the Soviet Union faces one in Eastern Galicia and one in Lithuania, and Poland one in Lesser Poland. Until the wars that this start's own events tell are over, no others begin in Greece, Palestine, Luzon, Hyderabad, Tenasserim, Malaya, Kenya and Algeria |
-| Companies | About a hundred companies stand in 45 countries. The United States, Britain, France and Japan use every slot they have. Until 1966 a real company can only be founded at home, which takes incorporated land in the region of its headquarters, and one founded later than 1966 waits for its real year. Samsung, for example, is for the Koreas alone until 1966, and Intel for the United States until 1968. Afterwards anyone may found it |
+| Companies | About a hundred companies stand in 45 countries. The United States, Britain, France and Japan use every slot they have. Until 1966 a real company can only be founded at home, which takes incorporated land in the region of its headquarters, and one founded later than 1966 waits for its real year. Samsung, for example, is for the Koreas alone until 1966, and Intel for the United States until 1968. Afterwards anyone may found it. IG Farben, seized by the Allies, is closed to everyone until 1966. If you play the American zone and take in the British one, Volkswagen, Bayer and the steel trust come with it even if you have no slot left: being over the limit cuts all your companies' bonuses, so close some of your own |
 
 The base game's journal entries and events about the nineteenth century are
 closed. Its flu pandemic can't break out before 1957.
@@ -285,9 +285,9 @@ the question yourself.
 
 When another country's answer changes yours a great deal, an event tells you the next
 day: India hears what London decided about partition, and Japan what Washington did
-with its constitution. These events ask nothing. On the two largest, partition and the
-founding of West Germany, India, Britain and France are asked what they want before the
-decision is made. If an answer joins your country to
+with its constitution. These events ask nothing. On the largest, India, Indonesia, Britain
+and France are asked what they want before partition, the Dutch withdrawal and the founding
+of West Germany are decided. If an answer joins your country to
 another one, as with Newfoundland and Canada, you go on as the country it joined.
 Smaller changes, such as American arms or a new mark, come as a notice in the feed.
 
@@ -689,6 +689,24 @@ August 1961 East Germany chooses between closing the city, filling its shops for
 the wall. Behind it nobody can leave East Germany, which builds 5% faster with 5 less legitimacy and 15% less influence. The wall stands until East Germany
 is no longer Communist or leaves Moscow's camp, and then East Germany is asked about the gate.
 
+**Cuba, 1956 to 1962.** If Batista took power in 1952 and is still there, Castro lands in December 1956. What Cuba and the United States do about
+the rebels decides how strong they are on New Year's Eve of 1958, when Batista leaves, hands over to his generals or fights on. He survives one
+time in five if the rebels hold the middle of the island, and three times in four if they are still in the mountains.
+
+With Castro in office, Cuba chooses in June 1960 between Moscow's oil and a place on neither side. If it turns to Moscow, it becomes a one-party state
+with a planned economy, and the United States may land the exiles in April 1961: one chance in ten, or four in five with the marines and 20 infamy.
+A Cuba on neither side is left alone by both.
+
+In June 1962 Moscow may offer rockets, if both powers have nuclear weapons, and Cuba has to agree. The rockets are a real treaty of nuclear basing with
+a defensive pact. In October the United States finds them:
+
+| America's answer | What follows |
+|---|---|
+| A quarantine | Moscow answers in six days. It usually takes the rockets home, and may run the line or keep them there |
+| Turkey's rockets for Cuba's, in private | Only if Turkey is in your bloc. Moscow usually agrees, and Turkey hears of it |
+| An ultimatum | A nuclear crisis, as in the main guide |
+| Live with it | The rockets stay. You have 8% less prestige until they leave, for ten years at most |
+
 ### The Two Protectorates
 
 Morocco and Tunisia ask France for independence. France decides about both in March
@@ -784,6 +802,9 @@ a recovery program, an airlift, a NATO and a West Germany.
 | November 1956, if Moscow's army put Hungary down | Budapest Is Calling | Visas for refugees, a promise of help, or silence |
 | December 1958 | The Note About Berlin | Talks at Camp David, a bigger garrison, or leave the city |
 | August 1961, if the wall goes up | The Sector Line | The vice president and a battle group, a note, or bulldozers |
+| March 1958, if Batista is fighting rebels | Rifles for Havana | Stop the arms, send them, or ask Batista to leave |
+| April 1961, if Cuba has turned to Moscow | The Brigade at Puerto Cabezas | Land the exiles, land the marines too, or send them home |
+| October 1962, if there are rockets on Cuba | Two Photographs of a Field | A quarantine, a private offer over Turkey, an ultimatum, or live with it |
 
 Questions at home come up beside these. These are the ones with the longest reach.
 
@@ -845,6 +866,8 @@ are few and your towns still damaged.
 | November 1956 | A Letter to London | Whether to threaten Britain with rockets over Egypt |
 | November 1958 | Six Months for Berlin | An ultimatum, letters to Bonn, or goods for East Germany |
 | August 1961, if East Germany asks | Wire First | Let it close the city, refuse and pay, or sign its peace too |
+| June 1962, if Cuba is with you and both powers are armed | Agricultural Specialists | Offer Cuba rockets in secret or in the open, or send tractors |
+| October 1962, if America has found them | The Ships in Mid-Ocean | Take the rockets home, run the line, or keep what is there |
 
 First Lightning follows your nuclear program, not the calendar. Fund the design, and order a Plutonium Works as soon as
 you can: the bomb needs both. With the funding you start with and an early Works it comes about the middle of 1949.
@@ -944,6 +967,9 @@ Punjab and eastern Bengal. If you answer "not yet", much of India turns against 
 and the question returns in a year. If you stay in Palestine or on the canal, or suspend the
 Gold Coast's constitution, the question returns once, after two years. If you join NATO, your subjects join with you.
 
+**Building Licenses** halve what goes into your investment pool until the end of 1950, and fade away by November 1954. Your
+investors build about half as much meanwhile, so what you want early your government has to build. Laissez-Faire ends them at once.
+
 ### France
 
 Your government spans Communists, Socialists and Christian Democrats. Who sits in
@@ -991,7 +1017,7 @@ These countries mostly answer for themselves in stories that others begin.
 
 | Country | When | Event | What you decide |
 |---|---|---|---|
-| Netherlands | November 1946 | Talks With the Republic | A truce with Indonesia, or preparing for war |
+| Netherlands | November 1946 | Talks With the Republic | A treaty and a truce with Indonesia, or preparing for war. If Indonesia won't sign, a shorter truce, or giving up all of the Indies if that is what it asked for |
 | Netherlands | November 1949 | The Last Flag in the Indies | Hand over the islands, with or without New Guinea, or stay |
 | Belgium | February 1948 | Not Another Dunkirk | Sign a treaty of five for the Low Countries, take Britain's promise alone, or stay neutral |
 | Italy | May 1946 | The May King | Keep the government out of the vote on the king, or speak for one side |
@@ -1145,6 +1171,9 @@ Pakistan have to live with theirs. The last two have [Kashmir](#kashmir) between
 | Burma | January 1949 | The Karen Want a State | Fight, share power, or let them go |
 | Ceylon | August 1948 | Who Is a Citizen | The status of the Tamils who work the estates |
 | Pakistan | September 1947 | Trucks on the Abbottabad Road | Let the tribesmen into Kashmir, ask for a vote, or send the army |
+| Indonesia | October 1946 | What Will We Sign? | Tell the Dutch: a union for Java and Sumatra, all of the Indies or nothing, or only a truce |
+| Indonesia | August 1949 | The Price of the Islands | Carry the colonial debt, carry it only for New Guinea, or pay nothing |
+| Indonesia | If the Dutch keep the Indies | The Dutch Stay | Wait two years, or send envoys and have them asked again in six months |
 | British India | May 1947 | What Will India Accept? | Tell London: two countries, one India in three groups of provinces, or one India with a strong center |
 | British India | If London puts it off | London Names No Date | Wait a year, or strike and be asked again in four months |
 | India | September 1947 | The Maharaja's Letter | Fly in troops, ask the people first, or attack Pakistan |
@@ -1156,6 +1185,11 @@ British India can be played, as Britain's colony. What you tell London in May 19
 binding, but the AI weighs it: three groups of provinces usually get you one free India,
 with less authority and 10% less in taxes for ten years. A strong center gets you one India
 about one time in three, as a dominion, and radicals at once.
+
+As Indonesia, you can't make the Dutch agree, but what you ask for changes what they can
+answer. Without a treaty in 1946 their navy stops your ships, for 25% less trade capacity,
+for one or two years. In 1949 the debt takes 7% of your taxes for six years. Refuse it and
+they are about as likely to stay as to go, and a second refusal to leave is final.
 
 If you do nothing about the stolen guns in Burma, nothing stops the men who come for
 the council. A guard stops them half the time, and arresting U Saw settles it.
@@ -1226,6 +1260,12 @@ wins.
 | Colombia | June 1953 | The General Is Sent For | A general, another officer, or both parties |
 | Costa Rica | March 1948 | A Fire in the Ballot Room | Honor the vote, repeat it, or annul it and face a war |
 | Cuba | March 1952 | Camp Columbia, 2:43 a.m. | Give way to Batista, arm the students, or bargain |
+| Cuba | December 1956, if Batista rules | Eighty-Two Men on a Boat for Twelve | Bomb the mountains, ring them with the army, or hold a vote |
+| Cuba | December 1958 | New Year's Eve at Camp Columbia | Whether Batista leaves, hands over to the generals, or fights on |
+| Cuba | June 1960, under Castro | Sugar for Oil | Take the refineries and turn to Moscow, or stand on neither side |
+| Cuba | April 1961, if exiles landed | Twelve Hundred Prisoners, or The Brigade in Havana | What to do with the prisoners, or with the land if the exiles won |
+| Cuba | June 1962, if Moscow offers | Forty Rockets for the Island | Take the rockets in secret or openly, or refuse |
+| Cuba | November 1962, if the rockets left | Nobody Asked Havana | Five demands, a better price for sugar, or a letter to Washington |
 | Guatemala | June 1952 | Decree 900 | A land reform, with or without a fair price for the company |
 | Guatemala | June 1954 | The Voice of Liberation | Resign, arm the unions, or give the land back |
 | Venezuela | November 1948 | The Officers' List | Refuse the officers, call a strike, or share power |
@@ -1346,6 +1386,17 @@ mod's rules while their own events are still to come.
 ### Never
 
 The AI never forms Scandinavia. You still can.
+
+### What a planned economy does
+
+An AI country with a Command Economy, such as the Soviet Union, spends money it can't
+use otherwise on Construction Sectors and on its best-earning factories and mines. In a country
+of yours nobody does that for you: watch the treasury and keep your queue full.
+
+### Reserves go home
+
+An AI country that is at peace sends its reserves home after six months. Yours stay called
+up until you stand them down.
 
 ### Nations nobody can form
 

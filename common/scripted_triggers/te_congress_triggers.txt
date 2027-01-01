@@ -1,0 +1,390 @@
+﻿# ============================================================================
+# CONGRESSES AND THE BERLIN CONFERENCE: triggers
+# (docs/systems/mod_systems/congresses.md)
+# ============================================================================
+# te_cong_ is the meeting, whatever it is about. te_bc_ is the agenda for Africa.
+
+# Scope: any. The one switch for the whole system. Off until the owner turns it on.
+te_bc_on = {
+	always = no
+}
+
+# ---- the meeting --------------------------------------------------------------
+
+# Scope: country. A country that can sit at a congress.
+te_cong_sovereign = {
+	is_country_alive = yes
+	is_subject = no
+	is_revolutionary = no
+	is_country_type = recognized
+}
+
+# Scope: country. Has a seat at the table.
+te_cong_seated = {
+	has_variable = te_cong_standing
+	is_target_in_global_variable_list = { name = te_cong_seats target = this }
+}
+
+# Scope: country. Can no longer sit: gone, a subject, in revolution, or at war with
+# another delegation. A war elsewhere keeps nobody away.
+te_cong_must_leave = {
+	OR = {
+		te_cong_sovereign = no
+		has_revolution = yes
+		any_in_global_list = {
+			variable = te_cong_seats
+			has_war_with = prev
+		}
+	}
+}
+
+# Scope: country. Would not sign: a player says so, an AI goes by its sum. A host signs.
+te_cong_walks_ai = {
+	is_player = no
+	NOT = { this = global_var:te_cong_host }
+	te_cong_sum < 0
+}
+
+# Scope: country. Could take land two others can't agree on. The sides are in the
+# global list te_cong_sides; te_cong_stake is what a country has at stake.
+te_cong_neutral = {
+	te_cong_sovereign = yes
+	country_rank >= rank_value:minor_power
+	NOT = { country_rank >= rank_value:great_power }
+	is_coastal = yes
+	NOT = { has_variable = te_cong_stake }
+	is_at_war = no
+	in_default = no
+	trigger_if = {
+		limit = { exists = scope:te_cong_m }
+		NOT = {
+			scope:te_cong_m = { is_target_in_variable_list = { name = te_cong_refused target = prev } }
+		}
+	}
+	NOT = {
+		any_in_global_list = {
+			variable = te_cong_sides
+			OR = {
+				has_diplomatic_pact = { who = prev type = rivalry }
+				prev = { has_diplomatic_pact = { who = prev type = rivalry } }
+			}
+		}
+	}
+}
+
+# ---- who holds what -----------------------------------------------------------
+
+# Scope: state. $POWER$ or a subject of it owns this.
+te_bc_of = {
+	owner = {
+		OR = {
+			this = $POWER$
+			top_overlord ?= $POWER$
+		}
+	}
+}
+
+# Scope: state. Held by a recognized power or by a subject of one.
+te_bc_of_any_power = {
+	owner = {
+		OR = {
+			AND = {
+				is_subject = no
+				is_country_type = recognized
+			}
+			top_overlord ?= { is_country_type = recognized }
+		}
+	}
+}
+
+# Scope: state. Held by a power itself or by its colony, so a conference could move
+# it. A protected kingdom's or a settler republic's land never moves.
+te_bc_colonial_land = {
+	owner = {
+		OR = {
+			AND = {
+				is_subject = no
+				is_country_type = recognized
+			}
+			is_country_type = colonial
+		}
+	}
+}
+
+# Scope: state.
+te_bc_stateless = {
+	owner = { is_country_type = decentralized }
+}
+
+# ---- the agenda for Africa ----------------------------------------------------
+
+# Scope: country. It may colonize, so it can stake a region.
+te_bc_colonizes = {
+	OR = {
+		has_law_or_variant = law_type:law_colonial_resettlement
+		has_law_or_variant = law_type:law_colonial_exploitation
+		has_law_or_variant = law_type:law_colonial_slavery
+	}
+	institution_investment_level = { institution = institution_colonial_affairs value >= 1 }
+}
+
+# Scope: country. Holds land, itself or through a subject, in $COUNT$ regions or more.
+te_bc_in_regions = {
+	save_temporary_scope_as = te_bc_who
+	any_state_region_in_subsaharan_africa = {
+		count >= $COUNT$
+		any_scope_state = { te_bc_of = { POWER = scope:te_bc_who } }
+	}
+}
+
+# Scope: country. Invited.
+te_bc_invited = {
+	te_cong_sovereign = yes
+	OR = {
+		te_bc_in_regions = { COUNT = 1 }
+		AND = {
+			country_rank >= rank_value:great_power
+			te_bc_colonizes = yes
+		}
+	}
+}
+
+# Scope: none. Is it time? No date: half the regions have a foothold, two powers hold
+# land in three or more, and one of them knows Civilizing Mission.
+te_bc_ripe = {
+	NOT = { has_global_variable = te_bc_held }
+	NOT = { has_global_variable = te_bc_rest }
+	NOT = { has_global_variable = te_cong_phase }
+	NOT = { has_global_variable = un_founded }
+	any_country = {
+		has_technology_researched = civilizing_mission
+		te_cong_sovereign = yes
+		te_bc_in_regions = { COUNT = 3 }
+	}
+	any_country = {
+		count >= 2
+		te_cong_sovereign = yes
+		te_bc_in_regions = { COUNT = 3 }
+	}
+	any_state_region_in_subsaharan_africa = {
+		percent >= 0.5
+		any_scope_state = { te_bc_of_any_power = yes }
+	}
+}
+
+# Scope: state, scope:te_cong_m the matter, scope:te_bc_out who the region goes to. It
+# would change hands: a delegation's colonial land, no capital, and nobody keeps it.
+te_bc_moves = {
+	te_bc_colonial_land = yes
+	NOT = { te_bc_of = { POWER = scope:te_bc_out } }
+	NOT = { owner.capital ?= this }
+	save_temporary_scope_as = te_bc_s
+	any_in_global_list = {
+		variable = te_cong_seats
+		save_temporary_scope_as = te_bc_k
+		scope:te_bc_s = { te_bc_of = { POWER = scope:te_bc_k } }
+		scope:te_cong_m = {
+			NOT = { is_target_in_variable_list = { name = te_cong_keep target = scope:te_bc_k } }
+		}
+	}
+}
+
+# ---- what a delegation may do. Scope: country, scope:te_bc_m the matter --------
+te_bc_at_table = {
+	custom_tooltip = {
+		text = te_bc_at_table_tt
+		global_var:te_cong_phase ?= 2
+		te_cong_seated = yes
+		exists = scope:te_bc_m
+	}
+}
+te_bc_has_claim = {
+	custom_tooltip = {
+		text = te_bc_need_claim_tt
+		var:te_cong_claims >= 1
+	}
+}
+# Within reach: a foothold or land next door, or it holds nothing in Africa, asks for
+# nothing else, and this is a coast nobody has touched.
+te_bc_reaches = {
+	save_temporary_scope_as = te_bc_c
+	scope:te_bc_m.var:te_bc_m_r = {
+		OR = {
+			te_bc_near > 0
+			AND = {
+				NOT = { has_variable = te_bc_foot }
+				any_scope_state = { is_coastal = yes }
+				NOT = {
+					any_state_region_in_subsaharan_africa = { var:te_bc_holder ?= scope:te_bc_c }
+				}
+				NOT = {
+					any_in_global_list = {
+						variable = te_cong_table
+						NOT = { this = scope:te_bc_m }
+						is_target_in_variable_list = { name = te_cong_bids target = scope:te_bc_c }
+					}
+				}
+			}
+		}
+	}
+}
+te_bc_has_bid = {
+	scope:te_bc_m = { is_target_in_variable_list = { name = te_cong_bids target = prev } }
+}
+te_bc_can_stake = {
+	te_bc_at_table = yes
+	custom_tooltip = {
+		text = te_bc_row_open_tt
+		scope:te_bc_m.var:te_bc_m_k = 2
+	}
+	trigger_if = {
+		limit = { te_bc_has_bid = no }
+		te_bc_has_claim = yes
+		custom_tooltip = {
+			text = te_bc_need_reach_tt
+			te_bc_reaches = yes
+		}
+	}
+}
+te_bc_has_kept = {
+	scope:te_bc_m = { is_target_in_variable_list = { name = te_cong_keep target = prev } }
+}
+# It has land here that would pass to another.
+te_bc_cedes_here = {
+	save_temporary_scope_as = te_bc_c
+	scope:te_bc_m = {
+		var:te_bc_m_k = 1
+		has_variable = te_cong_win
+		NOT = { var:te_cong_win = scope:te_bc_c }
+		var:te_bc_m_r = {
+			any_scope_state = {
+				te_bc_colonial_land = yes
+				te_bc_of = { POWER = scope:te_bc_c }
+				NOT = { owner.capital ?= this }
+			}
+		}
+	}
+}
+te_bc_can_keep = {
+	te_bc_at_table = yes
+	custom_tooltip = {
+		text = te_bc_keep_side_tt
+		te_bc_cedes_here = yes
+	}
+	trigger_if = {
+		limit = { te_bc_has_kept = no }
+		te_bc_has_claim = yes
+	}
+}
+te_bc_has_pressed = {
+	scope:te_bc_m = { is_target_in_variable_list = { name = te_cong_press target = prev } }
+}
+# A side in a dispute over a region both hold. A pressed case can win outright, and
+# the press can still be taken back.
+te_bc_can_press = {
+	te_bc_at_table = yes
+	trigger_if = {
+		limit = { te_bc_has_pressed = no }
+		custom_tooltip = {
+			text = te_bc_press_side_tt
+			scope:te_bc_m = {
+				var:te_bc_m_k = 1
+				NOT = { has_variable = te_cong_win }
+				OR = {
+					var:te_cong_a ?= prev
+					var:te_cong_b ?= prev
+				}
+			}
+		}
+		te_bc_has_claim = yes
+	}
+}
+# Great powers may object anywhere, others only next door, and only where there is a
+# foothold to hand over. Once each.
+te_bc_can_object = {
+	te_bc_at_table = yes
+	save_temporary_scope_as = te_bc_c
+	custom_tooltip = {
+		text = te_bc_object_winner_tt
+		scope:te_bc_m = {
+			var:te_bc_m_k = 2
+			has_variable = te_cong_win
+			NOT = { var:te_cong_win = scope:te_bc_c }
+		}
+	}
+	custom_tooltip = {
+		text = te_bc_object_foothold_tt
+		scope:te_bc_m = { te_bc_winner_has_foot = yes }
+	}
+	custom_tooltip = {
+		text = te_bc_object_near_tt
+		OR = {
+			country_rank >= rank_value:great_power
+			scope:te_bc_m.var:te_bc_m_r = { te_bc_near > 0 }
+		}
+	}
+	custom_tooltip = {
+		text = te_bc_object_once_tt
+		NOT = { has_variable = te_cong_objected }
+		scope:te_bc_m = { NOT = { has_variable = te_cong_objector } }
+	}
+	custom_tooltip = {
+		text = te_bc_object_host_tt
+		NOT = { this = global_var:te_cong_host }
+	}
+}
+# Scope: matter.
+te_bc_winner_has_foot = {
+	trigger_if = {
+		limit = {
+			has_variable = te_cong_win
+			var:te_bc_m_r = { has_variable = te_bc_foot }
+		}
+		var:te_cong_win = { save_temporary_scope_as = te_bc_f }
+		var:te_bc_m_r = { var:te_bc_foot = scope:te_bc_f }
+	}
+	trigger_else = { always = no }
+}
+# Scope: country, a player's. The host rules, except on its own dispute.
+te_bc_can_rule = {
+	te_bc_at_table = yes
+	custom_tooltip = {
+		text = te_bc_rule_host_tt
+		this = global_var:te_cong_host
+		scope:te_bc_m = {
+			has_variable = te_cong_case_open
+			NOT = { var:te_cong_a ?= prev }
+			NOT = { var:te_cong_b ?= prev }
+		}
+	}
+}
+
+# Scope: country. An AI minds the winner of scope:te_bc_m: a rival, or whoever holds the
+# most unless they are friends.
+te_bc_ai_minds = {
+	save_temporary_scope_as = te_bc_c
+	scope:te_bc_m.var:te_cong_win = {
+		OR = {
+			has_diplomatic_pact = { who = scope:te_bc_c type = rivalry }
+			scope:te_bc_c = { has_diplomatic_pact = { who = prev type = rivalry } }
+			AND = {
+				this = global_var:te_cong_largest
+				"relations(scope:te_bc_c)" < 50
+			}
+		}
+	}
+}
+
+# ---- for the events. Scope: country -------------------------------------------
+te_bc_is_asked = {
+	global_var:te_cong_phase ?= 1
+	global_var:te_cong_host ?= { this = root }
+}
+te_bc_is_offered = {
+	global_var:te_cong_phase ?= 3
+	exists = scope:te_bc_m
+	scope:te_bc_m ?= {
+		has_variable = te_bc_m_asked
+		var:te_cong_neutral ?= root
+	}
+}

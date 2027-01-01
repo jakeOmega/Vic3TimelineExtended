@@ -310,6 +310,15 @@ te_io_org_month = {
 		}
 		random = {
 			chance = 25
+			scope:te_io_c = {
+				if = {
+					limit = { te_io_embargo_on = yes }
+					debug_log = "TE_ORGANIZATIONS left_embargoed country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_ORGANIZATIONS left country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
 			te_io_leave = yes
 		}
 	}
@@ -1792,12 +1801,11 @@ te_io_ask_in = {
 		te_io_motion = { M = 1 }
 	}
 }
-# scope:te_io_mover moves that rule scope:te_io_rn become scope:te_io_rc.
-te_io_rule_move = {
+# What a motion that rule scope:te_io_rn become scope:te_io_rc would change, before it is moved.
+te_io_rule_set = {
 	scope:te_io_o = {
 		set_variable = { name = te_io_mr value = scope:te_io_rn }
 		set_variable = { name = te_io_mv value = scope:te_io_rc }
-		debug_log = "TE_ORGANIZATIONS rule_moved rule=[THIS.Var('te_io_mr').GetValue|0] to=[THIS.Var('te_io_mv').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_io_rule_gain = yes
 		set_variable = { name = te_io_wx value = 0 }
 		if = {
@@ -1812,7 +1820,54 @@ te_io_rule_move = {
 			}
 		}
 	}
+}
+# scope:te_io_mover moves that rule scope:te_io_rn become scope:te_io_rc.
+te_io_rule_move = {
+	te_io_rule_set = yes
+	scope:te_io_o = {
+		debug_log = "TE_ORGANIZATIONS rule_moved rule=[THIS.Var('te_io_mr').GetValue|0] to=[THIS.Var('te_io_mv').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 	te_io_motion = { M = 6 }
+}
+# The same by an AI member: only where the votes might carry it (te_io_ai_motion).
+te_io_ai_rule_move = {
+	te_io_rule_set = yes
+	te_io_motion_kind = { M = 6 }
+	te_io_forecast = yes
+	if = {
+		limit = {
+			scope:te_io_o = { te_io_margin_best >= 0 }
+		}
+		scope:te_io_o = { te_io_forecast_clear = yes }
+		te_io_rule_move = yes
+	}
+	else = {
+		scope:te_io_o = { te_io_forecast_clear = yes }
+		te_io_motion_kind = { M = 0 }
+		scope:te_io_o = {
+			te_io_var_forget = { N = te_io_mr }
+			te_io_var_forget = { N = te_io_mv }
+			te_io_var_forget = { N = te_io_mg }
+			te_io_var_forget = { N = te_io_wx }
+		}
+	}
+}
+# An AI's motion of kind $M$ on scope:te_io_subj: not where no split of the undecided would carry it, or the
+# members' votes go on motions that were lost before they were moved. Scope: none, with scope:te_io_o idle.
+te_io_ai_motion = {
+	te_io_motion_kind = { M = $M$ }
+	te_io_forecast = yes
+	if = {
+		limit = {
+			scope:te_io_o = { te_io_margin_best >= 0 }
+		}
+		scope:te_io_o = { te_io_forecast_clear = yes }
+		te_io_motion = { M = $M$ }
+	}
+	else = {
+		scope:te_io_o = { te_io_forecast_clear = yes }
+		te_io_motion_kind = { M = 0 }
+	}
 }
 # A member that stayed out of a call is put to the vote (rule 5), by nobody in particular.
 # Scope: organization, idle, saved as te_io_o.
@@ -2530,9 +2585,6 @@ te_io_standard_adopt = {
 		}
 		te_io_change_over = yes
 	}
-	scope:te_io_c = {
-		add_modifier = { name = te_io_standard_bearer months = 120 }
-	}
 	debug_log = "TE_ORGANIZATIONS standard_adopted standard=[THIS.Var('te_io_ms').GetValue|0] owner=[THIS.Var('te_io_mw').GetCountry.GetNameNoFormatting] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 te_io_standard_put = {
@@ -2540,6 +2592,14 @@ te_io_standard_put = {
 		limit = { var:te_io_ms ?= $S$ }
 		set_variable = { name = te_io_sd_$S$ value = year }
 		set_variable = { name = te_io_so_$S$ value = scope:te_io_c }
+		# The honor comes once for each standard, however many unions adopt it.
+		scope:te_io_c = {
+			if = {
+				limit = { NOT = { has_variable = te_io_hb_$S$ } }
+				set_variable = { name = te_io_hb_$S$ value = year }
+				add_modifier = { name = te_io_standard_bearer months = 120 }
+			}
+		}
 	}
 }
 # Two years of changing over. Those of several standards run side by side. Scope: country.
@@ -2897,7 +2957,7 @@ te_io_ai_rule = {
 			}
 		}
 		save_scope_value_as = { name = te_io_rc value = scope:te_io_dt }
-		te_io_rule_move = yes
+		te_io_ai_rule_move = yes
 	}
 	else_if = {
 		limit = {
@@ -2911,7 +2971,7 @@ te_io_ai_rule = {
 				subtract = 1
 			}
 		}
-		te_io_rule_move = yes
+		te_io_ai_rule_move = yes
 	}
 	else = {
 		scope:te_io_o = { remove_variable = te_io_mr }
@@ -3018,7 +3078,7 @@ te_io_ai_move = {
 							}
 							save_scope_as = te_io_c
 							save_scope_as = te_io_subj
-							te_io_motion = { M = 5 }
+							te_io_ai_motion = { M = 5 }
 						}
 					}
 				}
@@ -3087,7 +3147,7 @@ te_io_ai_move = {
 							}
 							save_scope_as = te_io_c
 							save_scope_as = te_io_subj
-							te_io_motion = { M = 7 }
+							te_io_ai_motion = { M = 7 }
 						}
 					}
 				}
@@ -3123,12 +3183,12 @@ te_io_ai_move = {
 							limit = {
 								scope:te_io_mover = { te_sx_ai_cares_fully = yes }
 							}
-							te_io_motion = { M = 7 }
+							te_io_ai_motion = { M = 7 }
 						}
 						else = {
 							random = {
 								chance = te_sx_ai_claim_share
-								te_io_motion = { M = 7 }
+								te_io_ai_motion = { M = 7 }
 							}
 						}
 					}
@@ -3886,6 +3946,13 @@ te_io_teardown = {
 	every_country = {
 		limit = { has_modifier = te_io_forsaken }
 		remove_modifier = te_io_forsaken
+	}
+	every_country = {
+		te_io_var_forget = { N = te_io_hb_1 }
+		te_io_var_forget = { N = te_io_hb_2 }
+		te_io_var_forget = { N = te_io_hb_3 }
+		te_io_var_forget = { N = te_io_hb_4 }
+		te_io_var_forget = { N = te_io_hb_5 }
 	}
 	# A country can hold several of each, one for every standard.
 	every_country = {

@@ -1,8 +1,9 @@
 ﻿# Country scope: whose ruler has which title (common/government_types/00_te_late_start_government_types.txt)
 
 # What vanilla asks of nearly every monarchy's type
+# A Social Monarchy keeps its titles, as vanilla's own do
 te_late_start_crowned = {
-	has_law = law_type:law_monarchy
+	country_has_monarchy_law = yes
 	NOT = { has_law_or_variant = law_type:law_technocracy }
 	NOT = { is_subject_type = subject_type_crown_land }
 	has_gov_regency = no
@@ -28,7 +29,8 @@ te_late_start_british_governor = {
 	}
 }
 
-# The events seat Nkrumah or Danquah, Tunku Abdul Rahman, Senanayake and Aung San: heads of government under a monarch who isn't shown
+# The events seat Nkrumah or Danquah, Tunku Abdul Rahman, Senanayake and Aung San: heads of government under a monarch who isn't shown.
+# Ceylon and Burma have theirs only once they are free: as dominions they keep a governor general
 te_late_start_led_by_premier = {
 	OR = {
 		AND = {
@@ -37,8 +39,13 @@ te_late_start_led_by_premier = {
 		}
 		c:GHA ?= this
 		c:MLY ?= this
-		c:CEY ?= this
-		c:BUR ?= this
+		AND = {
+			OR = {
+				c:CEY ?= this
+				c:BUR ?= this
+			}
+			is_subject = no
+		}
 	}
 	te_late_start_british_governor = no
 }

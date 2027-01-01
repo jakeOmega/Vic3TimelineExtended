@@ -230,6 +230,14 @@ te_ct_credit_now = {
 		limit = { te_ct_granted = { G = credit } }
 		value = te_ct_credit
 	}
+	# te_ct.7's year: only while the forces sent home stay there (te_ct_month ends it for good).
+	else_if = {
+		limit = {
+			te_ct_granted = { G = home }
+			te_ct_v_effort <= 0
+		}
+		value = te_ct_credit
+	}
 }
 
 # ---------------------------------------------------------------------------
@@ -561,8 +569,8 @@ te_ct_ai_wait = 6
 te_ct_ai_doctrine_wait = 24
 te_ct_ai_since_look = { value = te_history_month_index subtract = te_ct_v_ai_month }
 te_ct_ai_since_doctrine = { value = te_history_month_index subtract = te_ct_v_doc_month }
-# The Effort it wants: by Threat, one less in debt or short of authority under a doctrine that holds some, none in
-# default.
+# The Effort it wants: by Threat, one less in debt, or short of what its doctrine takes (authority, or bureaucracy under
+# any but Extraordinary Powers), none in default.
 te_ct_ai_effort = {
 	value = 0
 	if = { limit = { in_default = yes } value = 0 }
@@ -577,6 +585,10 @@ te_ct_ai_effort = {
 					AND = {
 						te_ct_authority_held > 0
 						te_pa_free_authority < 0
+					}
+					AND = {
+						te_ct_is_powers = no
+						bureaucracy < 0
 					}
 				}
 			}

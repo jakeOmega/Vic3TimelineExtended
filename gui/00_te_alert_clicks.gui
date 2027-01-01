@@ -91,6 +91,7 @@ types te_alert_clicks {
 		te_alert_click_ch_picker = {}
 		te_alert_click_ch_softpower = {}
 		te_alert_click_organizations = {}
+		te_alert_click_berlin_conference = {}
 		### END MOD ###
 	}
 
@@ -272,6 +273,12 @@ types te_alert_clicks {
 		onclick = "[GetVariableSystem.Clear( 'te_io_page' )]"
 		onclick = "[GetScriptedGui('te_io_open_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'organizations' )]"
+	}
+
+	### Claims Unspent: the Berlin Conference window.
+	type te_alert_click_berlin_conference = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_bc_claims_unspent_name' ) ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'berlin_conference' )]"
 	}
 
 	### Unused Seabed Claims: the Seabed tab, whose Ocean Basins table gives

@@ -101,16 +101,8 @@ types te_pa_movement_types
 					align = left|nobaseline
 					using = te_pa_fontsize_row
 					default_format = "#title"
+					tooltip = "te_pa_fb_act_head_tt"
 					text = "te_pa_fb_act_head"
-				}
-				textbox = {
-					autoresize = yes
-					multiline = yes
-					maximumsize = { 610 -1 }
-					minimumsize = { 610 -1 }
-					align = left|nobaseline
-					using = te_pa_fontsize_row
-					text = "te_pa_fb_act_intro"
 				}
 				flowcontainer = {
 					datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
@@ -580,6 +572,8 @@ types te_pa_movement_types
 	###   y 58   an organization's aim this year (its concept's link).
 	###   y 82   its resources: Funds as the money, Connections and Standing
 	###          over slim bars (te_pa_rx_currency, the firm card's cell).
+	###          The labels are plain (te_pa_plain_l_*): the currencies' concepts
+	###          describe the firms.
 	###   y 116  an organization's holdings, a chip each with its strength.
 	### Every key it reaches is the movement's own (the reach test's text set):
 	### no concept of the firms' and nothing that says "firm".
@@ -772,7 +766,10 @@ types te_pa_movement_types
 					tooltip = "te_pa_ma_row_funds_tt"
 				}
 				blockoverride "cur_label" {
-					text = "te_pa_ma_page_funds"
+					text = "te_pa_plain_l_funds"
+				}
+				blockoverride "cur_figure" {
+					text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_funds'), '(CFixedPoint)999' ), 'te_pa_rx_funds', 'te_pa_rx_funds_small' )]"
 				}
 				blockoverride "cur_bar" {}
 			}
@@ -782,7 +779,10 @@ types te_pa_movement_types
 					tooltip = "te_pa_ma_row_conn_tt"
 				}
 				blockoverride "cur_label" {
-					text = "te_pa_ma_page_conn"
+					text = "te_pa_plain_l_conn"
+				}
+				blockoverride "cur_figure" {
+					text = "te_pa_rx_conn"
 				}
 				blockoverride "cur_values" {
 					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
@@ -795,7 +795,10 @@ types te_pa_movement_types
 					tooltip = "te_pa_ma_row_stand_tt"
 				}
 				blockoverride "cur_label" {
-					text = "te_pa_ma_page_stand"
+					text = "te_pa_plain_l_stand"
+				}
+				blockoverride "cur_figure" {
+					text = "te_pa_rx_stand"
 				}
 				blockoverride "cur_values" {
 					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
@@ -1811,7 +1814,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_base'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_base')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_base')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -1827,7 +1830,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_temper'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_temper')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_temper')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -1843,7 +1846,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_voice_ideo'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_voice_ideo')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_voice_ideo')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -1859,7 +1862,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_griev'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_griev')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_griev')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -1875,7 +1878,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_lockout'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_lockout')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_lockout')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -1891,7 +1894,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_activism'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_activism')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_activism')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -1907,7 +1910,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_loyalty'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_loyalty')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_loyalty')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -1923,7 +1926,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_friction'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_friction')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_friction')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -1939,7 +1942,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_enacting'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_enacting')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_enacting')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -1955,7 +1958,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_repress'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_repress')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_repress')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -1971,7 +1974,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_outrage'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_outrage')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_outrage')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -1987,7 +1990,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_hardship'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_hardship')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_hardship')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2003,7 +2006,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_share'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_share')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_share')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2019,7 +2022,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_demand'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_demand')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_demand')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2035,7 +2038,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_recog'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_recog')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_recog')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2051,7 +2054,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_burden'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_burden')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_burden')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2067,7 +2070,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_grant'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_grant')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_grant')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2083,7 +2086,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_deal'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_deal')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_deal')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2099,7 +2102,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_favor'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_favor')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_favor')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2115,7 +2118,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_defeat'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_defeat')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_defeat')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2131,7 +2134,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_convict'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_convict')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_convict')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2147,7 +2150,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_warming'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_warming')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_warming')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2163,7 +2166,7 @@ types te_pa_movement_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_foreign'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_foreign')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_foreign')|=-0]"
 				}
 			}
 		}
@@ -2178,8 +2181,8 @@ types te_pa_movement_types
 			}
 			blockoverride "bar_marks" {
 				te_pa_page_mark = {
-					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_line_up'), '(CFixedPoint)0' )]"
-					size = { 260 22 }
+					visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_line_up'), '(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_line_up'), '(CFixedPoint)100' ) ) )]"
+					size = { 220 22 }
 					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_line_up') )]"
 					max = 100
 					blockoverride "mark_tooltip" {
@@ -2188,7 +2191,7 @@ types te_pa_movement_types
 				}
 				te_pa_page_mark = {
 					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_line_down'), '(CFixedPoint)0' )]"
-					size = { 260 22 }
+					size = { 220 22 }
 					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_line_down') )]"
 					max = 100
 					blockoverride "mark_tooltip" {
@@ -2948,10 +2951,16 @@ types te_pa_movement_types
 							text = "te_pa_osa_prosecute_btn"
 						}
 					}
-					### Foreign backing PR 3: shown only while the cultural
-					### hegemon backs the organization openly.
+				}
+				### Foreign backing PR 3: shown only while the cultural hegemon backs
+				### the organization openly; on a row of its own, since a row holds two
+				### (2 x 236 + 8 = 480).
+				flowcontainer = {
+					visible = "[ScriptContainer.MakeScope.Var('te_pa_r_ob_by').IsSet]"
+					direction = horizontal
+					ignoreinvisible = yes
+
 					te_pa_action_button = {
-						visible = "[ScriptContainer.MakeScope.Var('te_pa_r_ob_by').IsSet]"
 						datacontext = "[GetScriptedGui('te_pa_osa_obar_sgui')]"
 						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"

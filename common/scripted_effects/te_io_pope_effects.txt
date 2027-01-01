@@ -15,7 +15,7 @@
 # While the chair is empty te_io_po_v counts the months, and te_io_ca_t is 0:
 #   te_io_po_x1 to 3 the candidates, te_io_po_n1 to 3 their votes, te_io_po_k the ballots so far,
 #   te_io_po_xc, xt and xa their country, temper and age for the page, te_io_po_door and te_io_po_roof what the city did
-# On a country: te_io_ca_n its cardinals, te_io_po_w whom it backs, te_io_po_ct it courted the others this month,
+# On a country: te_io_ca_n its cardinals, te_io_po_w whom it backs, te_io_po_wt it told its cardinals so this month, te_io_po_ct it courted the others this month,
 #   te_io_pe_* what an event's text names.
 # ============================================================================
 
@@ -515,8 +515,14 @@ te_io_po_vacant_month = {
 	else = {
 		change_variable = { name = te_io_po_v add = 1 }
 		every_country = {
-			limit = { has_variable = te_io_po_ct }
-			remove_variable = te_io_po_ct
+			limit = {
+				OR = {
+					has_variable = te_io_po_ct
+					has_variable = te_io_po_wt
+				}
+			}
+			te_io_var_forget = { N = te_io_po_ct }
+			te_io_var_forget = { N = te_io_po_wt }
 		}
 		te_io_po_locked_month = yes
 	}
@@ -727,6 +733,7 @@ te_io_po_drop_one = {
 	every_country = {
 		limit = { var:te_io_po_w ?= $N$ }
 		remove_variable = te_io_po_w
+		te_io_var_forget = { N = te_io_po_wt }
 	}
 }
 te_io_po_win = {
@@ -801,8 +808,10 @@ te_io_po_shut = {
 			OR = {
 				has_variable = te_io_po_w
 				has_variable = te_io_po_ct
+				has_variable = te_io_po_wt
 			}
 		}
+		te_io_var_forget = { N = te_io_po_wt }
 		te_io_var_forget = { N = te_io_po_w }
 		te_io_var_forget = { N = te_io_po_ct }
 	}
@@ -938,7 +947,10 @@ te_io_po_back = {
 				has_variable_list = te_io_cas
 				te_io_po_in = { N = $N$ }
 			}
-			scope:te_io_c = { set_variable = { name = te_io_po_w value = $N$ } }
+			scope:te_io_c = {
+				set_variable = { name = te_io_po_w value = $N$ }
+				set_variable = { name = te_io_po_wt value = 1 }
+			}
 			every_in_list = {
 				variable = te_io_cas
 				limit = { var:te_io_ca_c ?= scope:te_io_c }

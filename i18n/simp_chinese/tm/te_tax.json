@@ -1068,20 +1068,20 @@
   "zh": "承诺使固定收入保持高于固定支出。"
  },
  "te_tax_offer_prom_health": {
-  "en": "Promise $institution_health_system$ one level higher than it stands.",
-  "zh": "承诺使$institution_health_system$比现有等级高一级。"
+  "en": "Promise [GetPlayer.GetCustom('te_institution_name_health_system')] one level higher than it stands.",
+  "zh": "承诺使[GetPlayer.GetCustom('te_institution_name_health_system')]比现有等级高一级。"
  },
  "te_tax_offer_prom_health_maint": {
-  "en": "Promise to keep $institution_health_system$ at the level it has reached.",
-  "zh": "承诺使$institution_health_system$保持在已达到的等级。"
+  "en": "Promise to keep [GetPlayer.GetCustom('te_institution_name_health_system')] at the level it has reached.",
+  "zh": "承诺使[GetPlayer.GetCustom('te_institution_name_health_system')]保持在已达到的等级。"
  },
  "te_tax_offer_prom_schools": {
-  "en": "Promise $institution_schools$ one level higher than it stands.",
-  "zh": "承诺使$institution_schools$比现有等级高一级。"
+  "en": "Promise [GetPlayer.GetCustom('te_institution_name_schools')] one level higher than it stands.",
+  "zh": "承诺使[GetPlayer.GetCustom('te_institution_name_schools')]比现有等级高一级。"
  },
  "te_tax_offer_prom_schools_maint": {
-  "en": "Promise to keep $institution_schools$ at the level it has reached.",
-  "zh": "承诺使$institution_schools$保持在已达到的等级。"
+  "en": "Promise to keep [GetPlayer.GetCustom('te_institution_name_schools')] at the level it has reached.",
+  "zh": "承诺使[GetPlayer.GetCustom('te_institution_name_schools')]保持在已达到的等级。"
  },
  "te_tax_open_budget": {
   "en": "Open Budget",

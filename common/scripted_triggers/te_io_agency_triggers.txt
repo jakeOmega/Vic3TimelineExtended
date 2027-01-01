@@ -39,6 +39,16 @@ te_io_sa_sits = {
 		te_io_is_agency = yes
 	}
 }
+# It sits in one with a program (te_sat_has_program). Scope: country.
+te_io_sa_shares = {
+	te_io_on = yes
+	has_variable_list = te_io_in
+	any_in_list = {
+		variable = te_io_in
+		te_io_is_agency = yes
+		te_io_sa_hosted = yes
+	}
+}
 # A player past Mars, whose own program goes on beside the agency's. The AI never runs both. Scope: country.
 te_io_sa_past_mars = {
 	is_ai = no

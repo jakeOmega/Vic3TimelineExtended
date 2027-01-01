@@ -1,0 +1,28 @@
+﻿# What counts as a quarrel between two countries of 2026 (te_modern_start_drop_unfounded_plans, docs/ties_method.md)
+
+# Scope: the country planned against; scope:te_modern_start_planner, the one that plans. Poor relations, a war or a play between
+# them, a claim on its land, or a rivalry with a player. A rivalry between two AIs is no quarrel by itself: on fair terms it
+# comes of the plan
+te_modern_start_has_quarrel_with_planner = {
+	OR = {
+		"relations(scope:te_modern_start_planner)" <= relations_threshold:poor
+		has_war_with = scope:te_modern_start_planner
+		is_diplomatic_play_enemy_of = scope:te_modern_start_planner
+		AND = {
+			is_player = yes
+			OR = {
+				has_diplomatic_pact = { who = scope:te_modern_start_planner type = rivalry }
+				scope:te_modern_start_planner = { has_diplomatic_pact = { who = prev type = rivalry } }
+			}
+		}
+		any_scope_state = { has_claim_by = scope:te_modern_start_planner }
+	}
+}
+
+# Scope: the country that plans, an AI; scope:te_modern_start_planned_against, the other
+te_modern_start_plans_conquest = {
+	OR = {
+		has_secret_goal = { who = scope:te_modern_start_planned_against secret_goal = conquer }
+		has_secret_goal = { who = scope:te_modern_start_planned_against secret_goal = dominate }
+	}
+}

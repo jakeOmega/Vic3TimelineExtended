@@ -76,7 +76,7 @@ te_ins_pacification_button = {
 			limit = {
 				te_ins_ai_cruel = no
 				gold_reserves > te_ins_ai_reserve_all
-				net_fixed_income > te_ins_pay_all
+				te_ins_ai_can_carry = { PAY = te_ins_pay_all }
 				authority >= te_ins_authority_all
 			}
 			add = 40
@@ -230,7 +230,7 @@ te_ins_neglected_button = {
 				te_ins_ai_cruel = no
 				te_ins_pay_neglected > 0
 				gold_reserves > te_ins_ai_reserve_neglected
-				net_fixed_income > te_ins_pay_neglected
+				te_ins_ai_can_carry = { PAY = te_ins_pay_neglected }
 				OR = {
 					gold_reserves <= te_ins_ai_reserve_all
 					authority < te_ins_authority_all

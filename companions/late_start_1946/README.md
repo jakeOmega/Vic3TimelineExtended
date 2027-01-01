@@ -194,8 +194,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   Philippines, Burma and Ceylon on their real dates, with other answers than history's.
   [docs/independence_method.md](docs/independence_method.md) has the dates, the answers and what follows.
   The `te_ls_canada` files do the same for Canada in December 1949, and sell what it can't use to the United States.
-- The `te_ls_terms` and `te_ls_india` files ask those others decided about before the decision: France and Britain about their zones in
-  1949, West Germany about its industry, and British India about partition. [docs/cold_war_method.md](docs/cold_war_method.md) and
+- The `te_ls_terms`, `te_ls_india` and `te_ls_indonesia` files ask those others decided about before the decision: France and Britain about their zones in
+  1949, West Germany about its industry, British India about partition, and Indonesia about its treaties with the Dutch. [docs/cold_war_method.md](docs/cold_war_method.md) and
   [docs/asia_method.md](docs/asia_method.md) have the answers and the AI's weights.
 - The `te_meaf46` files: the Middle East and Africa to 1962, with the war of 1948, Egypt's officers and the canal base,
   Libya, apartheid, the Gold Coast, Kenya, Tunisia, Morocco and the war in Algeria.
@@ -206,7 +206,7 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - The `te_annals46` files: one-off events from little-known laws and acts, 1946 to 1959, for players alone. They share the main
   mod's limit of two a campaign (`docs/systems/mod_systems/annals.md`). `FAR`, the Faroe Islands, is a country of its own there.
   [docs/annals_method.md](docs/annals_method.md) has the dates, the AI's weights and the sources.
-- The `te_thaw46` files: the large questions after 1955, Hungary's rising of 1956 and the Berlin Wall.
+- The `te_thaw46` files: the large questions after 1955, Hungary's rising of 1956, the Berlin Wall, and Cuba from Castro's landing to the rockets.
   [docs/after_1955_method.md](docs/after_1955_method.md) has the checks, the AI's weights and the sources.
 - `events/00_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do
   the same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).

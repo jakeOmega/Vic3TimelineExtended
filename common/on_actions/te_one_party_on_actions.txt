@@ -102,9 +102,26 @@ te_ops_won_war_on_action = {
 		exists = scope:benefitted_from_wargoal
 		NOT = { has_variable = te_nz_got }
 	}
+	# By the enemy's size (te_ops_win_points): a win over a country too small to count
+	# brings nothing, and a smaller win doesn't replace a larger one that still counts.
 	effect = {
-		remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_won }
-		add_modifier = { name = te_ops_war_won years = 3 }
+		if = {
+			limit = {
+				te_ops_win_points >= 1
+				OR = {
+					NOT = { has_modifier = te_ops_war_won }
+					NOT = { has_variable = te_ops_win }
+					te_ops_win_points >= var:te_ops_win
+				}
+			}
+			set_variable = { name = te_ops_win value = te_ops_win_points }
+			remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_won }
+			add_modifier = {
+				name = te_ops_war_won
+				multiplier = te_ops_win_share
+				years = 3
+			}
+		}
 	}
 }
 

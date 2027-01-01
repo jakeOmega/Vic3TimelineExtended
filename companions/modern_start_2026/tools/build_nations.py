@@ -30,6 +30,7 @@ CATEGORIES = ("production", "military", "society")
 INTEREST_GROUPS = ("armed_forces", "devout", "industrialists", "intelligentsia", "landowners", "petty_bourgeoisie",
                    "rural_folk", "trade_unions")
 # Groups only one culture's countries use
+NO_VOTE_DUE = "2036.1.1"     # the next election of a one-party state without one in the table
 SPECIAL_LAWGROUPS = {"lawgroup_edo_social_system", "lawgroup_caste_hegemony"}
 
 
@@ -381,6 +382,10 @@ def render(group: str) -> str:
             lines.append(f"\t\tset_state_religion = rel:{state_religions()[row['tag']]}")
         if row["election"]:
             lines.append(f"\t\tset_next_election_date = {row['election']}")
+        elif "law_single_party_state" in nation_laws(row).values():
+            # The law calls a vote three months on when it passes, so these four voted on April 1, 2026 in the test games, and their
+            # governments lost the lock that keeps them
+            lines.append(f"\t\tset_next_election_date = {NO_VOTE_DUE}")
         lines += [f"\t\tig:ig_{i} ?= {{ add_ruling_interest_group = yes }}" for i in build_map.tags(row["ruling"])]
         # The engine forms other governments as the game opens: te_modern_start_seat_governments puts these back
         lines += [f"\t\tadd_to_variable_list = {{ name = te_modern_start_government target = ig:ig_{i} }}"

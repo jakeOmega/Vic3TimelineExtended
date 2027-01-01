@@ -16,7 +16,7 @@ Virginia. The whole country was 55 to 45 for them, and 59 to 41 by December.
 - It acts on whom people support, so a pop's job, its wealth, leaders and events still count, and so do votes, clout and law.
 - `common/interest_groups/zz_te_ig_attraction.txt` replaces the main mod's file of that name, with one term more in each group.
   Run the tool again when the main mod's changes; the test says when. No other country's people have a leaning.
-- Each year it moves 7% of the way to 1, so half is gone in about ten years. A state that changes hands loses it.
+- Each year it moves 7% of the way to 1, so half is gone in about ten years. A state that changes hands loses it, but not one held by rebels in a civil war.
 - It goes with the groups, not the parties: should the unions leave the Democrats, their states follow the unions.
 
 ## The numbers

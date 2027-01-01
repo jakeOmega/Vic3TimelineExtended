@@ -4152,7 +4152,11 @@ end_aerosol_injection_ai_demand_weight = {
 	value = 0
 	if = {
 		limit = {
-			scope:source_country = { gw_aerosol_own_effort > 0 }
+			scope:source_country = {
+				gw_aerosol_own_effort > 0
+				# Bound already, by its own treaty or an overlord's: nothing to ask.
+				gw_aerosol_bound_to_end = no
+			}
 			scope:target_country = { gw_aerosol_objects_to_haze = yes }
 		}
 		value = 1
@@ -4226,6 +4230,21 @@ population_transfer_pop_ratio_score = {
 	multiply = 500 # 1% → 0.01 * 500 = 5
 	min = 0
 	max = 50
+}
+
+# What the source loses by it: -10 for each percent of its own people who would
+# go past the first, so -10 at 2%, -90 at 10% and -190 at 20%. Its other terms
+# come to +100 at most, with unrest, harsh laws and friendship all in play.
+population_transfer_source_loss_score = {
+	value = population_transfer_number
+	divide = {
+		value = scope:source_country.te_demog_total_population
+		min = 1
+	}
+	multiply = 100
+	subtract = 1
+	multiply = -10
+	max = 0
 }
 
 # State Collapse's status line (je_state_collapse, country scope): the weeks

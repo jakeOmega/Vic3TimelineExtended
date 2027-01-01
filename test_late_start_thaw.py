@@ -81,6 +81,83 @@ class ThawTest(unittest.TestCase):
         self.assertIn("te_ecw_berlin_result value = 2", self.option("te_thaw46.21.c"))
         self.assertIn("global_var:te_ecw_berlin_result ?= 2", self.body("te_thaw46_berlin_is_open"))
 
+    def sent(self, number: int) -> str:
+        """The block of the monthly pulse that sends Cuba's event."""
+        month = re.search(r"^te_thaw46_cuba_month = \{\n(.*?)^\}", self.pulse, re.M | re.S)[1]
+        return next(block for block in re.split(r"\n\t\tif = \{", month) if f"set_global_variable = te_thaw46_sent_{number}\n" in block)
+
+    def tip(self, name: str) -> str:
+        return re.search(rf"^ te_thaw46_tt_{name}:0 \"(.*)\"", self.loc, re.M)[1]
+
+    def test_batistas_odds_are_those_the_tooltip_gives(self):
+        fights = self.body("te_thaw46_batista_fights_on")
+        self.assertEqual(["20", "80"], re.findall(r"^\t\t(\d+) = \{", fights, re.M))
+        self.assertEqual(["55", "-55"], re.findall(r"add = (-?\d+)", fights))
+        self.assertEqual(2, fights.count("limit = { global_var:te_thaw46_sierra < 45 }"))
+        self.assertRegex(self.tip("fight_on"), "middle of the island, Batista survives one time in five.*in the mountains, three times in four")
+
+    def test_the_rebels_strength_follows_both_decisions(self):
+        """The picture on New Year's Eve has to be the one that the two tooltips promise."""
+        start = {o: int(re.search(r"te_thaw46_sierra value = (\d+)", self.option(f"te_thaw46.40.{o}"))[1]) for o in "ab"}
+        change = {o: int(re.search(r"te_thaw46_sierra add = (-?\d+)", self.option(f"te_thaw46.41.{o}"))[1]) for o in "abc"}
+        strong = {a + b for a in start for b in change if start[a] + change[b] >= 45}
+        self.assertEqual({"aa", "ac", "ba"}, strong)
+
+    def test_the_landings_odds_are_those_the_tooltips_give(self):
+        self.assertIn("{ WINS = 10 LOSES = 90 }", self.option("te_thaw46.45.a"))
+        self.assertIn("one time in ten", self.tip("brigade"))
+        self.assertIn("{ WINS = 80 LOSES = 20 }", self.option("te_thaw46.45.b"))
+        self.assertIn("four times in five", self.tip("brigade_marines"))
+
+    def test_castro_keeps_his_office_through_the_laws(self):
+        turns = self.body("te_thaw46_cuba_turns")
+        self.assertIn("trigger_event = { id = te_thaw46.51 days = 3 }", turns)
+        self.assertIn("te_ecw_seat_ruler = { WHO = te_thaw46_CUB_fidel_castro }", self.body("te_thaw46.51"))
+
+    def test_a_cuba_on_neither_side_is_left_alone(self):
+        for option in ("te_thaw46.44.b", "te_thaw46.44.c", "te_thaw46.50.c"):
+            self.assertIn("te_thaw46_cuba value = 4", self.option(option))
+        self.assertIn("global_var:te_thaw46_cuba ?= 3", self.sent(45))
+        self.assertIn("global_var:te_thaw46_cuba ?= 3", self.body("te_thaw46_can_send_rockets"))
+
+    def test_what_comes_after_the_revolution_needs_castro(self):
+        """The text is about him, so a Cuba that has lost him gets none of it."""
+        for number in (44, 45):
+            self.assertIn("te_thaw46_castro_rules = yes", self.sent(number))
+        for number in (44, 45, 46, 50, 53):
+            self.assertIn("te_thaw46_castro_rules = yes", self.body(f"te_thaw46.{number}"))
+        self.assertIn("te_thaw46_castro_rules = yes", self.body("te_thaw46_can_send_rockets"))
+
+    def test_rockets_need_two_armed_powers_and_cubas_consent(self):
+        can_send = self.body("te_thaw46_can_send_rockets")
+        for line in ("nd_is_armed = yes", "nd_believed_armed = yes", "te_ecw_powers_at_war = no", "te_ecw_is_communist = yes"):
+            self.assertIn(line, can_send)
+        for option in "ab":
+            self.assertNotIn("te_thaw46_rockets_to_cuba", self.option(f"te_thaw46.47.{option}"))
+            self.assertIn("te_thaw46_rockets_to_cuba = yes", self.option(f"te_thaw46.53.{option}"))
+        self.assertNotIn("te_thaw46_rockets_to_cuba", self.option("te_thaw46.53.c"))
+
+    def test_the_crisis_needs_the_treaty_itself(self):
+        """If the treaty was never signed, or has ended, there is nothing to find on a photograph."""
+        for block in (self.sent(48), self.body("te_thaw46.48"), self.body("te_thaw46.49")):
+            self.assertIn("te_thaw46_rockets_stand = yes", block)
+
+    def test_an_ultimatum_opens_a_crisis_only_where_one_can_open(self):
+        for block in (self.option("te_thaw46.48.c"), self.body("te_thaw46_runs_the_line")):
+            self.assertIn("nd_crisis_open = { TARGET = c:RUS PUBLIC = yes }", block)
+            self.assertLess(block.index("nd_can_open_crisis_against = { TARGET = c:RUS }"), block.index("nd_crisis_open"))
+
+    def test_turkeys_rockets_are_offered_only_if_they_are_there(self):
+        self.assertIn("trigger = {\n\t\t\tte_thaw46_rockets_in_turkey = yes", self.option("te_thaw46.48.b"))
+        for text in re.findall(r"^ (te_thaw46\.4[789]\.\w+):0 \"(.*)\"", self.loc, re.M):
+            if "Turkey" in text[1]:
+                self.assertIn(text[0], {"te_thaw46.47.d_turkey", "te_thaw46.49.d_quiet", "te_thaw46.49.d_turkey", "te_thaw46.48.b"})
+
+    def test_the_rockets_next_door_leave_with_the_treaty(self):
+        month = re.search(r"^te_thaw46_cuba_month = \{\n(.*?)^\}", self.pulse, re.M | re.S)[1]
+        self.assertRegex(month.split("effect = {")[0], r"OR = \{\s+game_date < 1963\.1\.1\s+c:USA \?= \{ has_modifier = te_thaw46_rockets_next_door \}")
+        self.assertRegex(month, r"limit = \{ te_thaw46_rockets_stand = no \}\s+c:USA \?= \{ te_ecw_drop_modifier = \{ NAME = te_thaw46_rockets_next_door \} \}")
+
 
 if __name__ == "__main__":
     unittest.main()

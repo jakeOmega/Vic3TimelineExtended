@@ -8,7 +8,8 @@ te_sx_gone_days = 3650
 te_sx_war_days = 730
 # The AI's yearly chance of laying the sanctions it wants.
 te_sx_ai_yearly = 30
-# Out of 100, how often it follows through where all it has against the country is a war on a friend for claimed land.
+# Out of 100, how often it follows through where all it has against the country is a war on a friend for claimed land,
+# or a country taken whole in which it had no stake.
 te_sx_ai_claim_share = 33
 
 # The influence given back to a country for its sanctions. An embargo costs twice te_io_joint_cover, and sanctions a

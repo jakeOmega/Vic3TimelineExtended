@@ -625,7 +625,7 @@ te_ins_occupier_month = {
 				is_ai = yes
 				te_gar_on = yes
 				te_ins_burden_share >= 0.3
-				net_fixed_income > 0
+				te_ins_ai_can_carry = { PAY = 0 }
 			}
 			set_variable = te_ins_mp_order
 		}

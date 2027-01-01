@@ -131,6 +131,26 @@ class TestState(unittest.TestCase):
         self.assertIn("exists = scope:victim_of_wargoal", lost)
         self.assertIn("NOT = { scope:enemy_country ?= { has_variable = te_nz_got } }", lost)
 
+    def test_a_win_counts_by_the_enemys_size(self):
+        points = VALUES["te_ops_win_points"]
+        self.assertRegex(points, r"min = te_ops_enemy_people\s*multiply = 20")
+        self.assertRegex(points, r"min = 0\s*max = 10")
+        won = ON_ACTIONS["te_ops_won_war_on_action"]
+        self.assertIn("te_ops_win_points >= var:te_ops_win", won)
+        self.assertIn("multiplier = te_ops_win_share", won)
+        for target in ("te_ops_t_measures_party", "te_ops_t_measures_army"):
+            self.assertIn("add = var:te_ops_win", VALUES[target])
+        self.assertIn("remove_variable = te_ops_win\n", EFFECTS["te_ops_close"])
+
+    def test_a_defeat_goes_with_the_leader_it_brought_down(self):
+        body = EFFECTS["te_ops_new_leader"]
+        spared = body[:body.index("te_ops_clear_leader_marks")]
+        self.assertIn("NOT = { has_variable = te_ops_mourning }", spared)
+        for name in ("te_ops_war_lost", "te_ops_land_lost"):
+            self.assertIn(f"MODIFIER = {name} ", spared)
+        # The mark is read before it is cleared.
+        self.assertLess(body.index("te_ops_mourning"), body.index("te_ops_settled = yes"))
+
     def test_the_self_check_asks_for_the_character_seated(self):
         """The pulse marks whoever rules, so the mark would let the check pass when the change failed."""
         self.assertIn("te_ops_check_who value = scope:$WHO$", EFFECTS["te_ops_look_later"])

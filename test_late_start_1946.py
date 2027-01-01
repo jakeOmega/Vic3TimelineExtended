@@ -27,7 +27,7 @@ MOD = REPO / "companions" / "late_start_1946"
 ECONOMY = ("pops", "population", "buildings", "production_methods")
 # Written by hand, unlike everything else in the history and localization folders
 BY_HAND = (
-    "common/history/countries/zz_te_late_start_standing.txt", "common/history/extra_history.txt",
+    "common/history/countries/zz_te_late_start_licenses.txt", "common/history/countries/zz_te_late_start_standing.txt", "common/history/extra_history.txt",
     "common/history/countries/zz_te_late_start_war_memories.txt",
     "common/history/diplomacy/te_late_start_relations.txt",
     "common/history/diplomacy/te_late_start_truces.txt",
@@ -46,7 +46,7 @@ BY_HAND = (
     "localization/english/te_ecw_l_english.yml",
     "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml", "localization/english/te_ls_notes_l_english.yml",
     "localization/english/te_late_start_titles_l_english.yml", "localization/english/te_ls_told_l_english.yml", "localization/english/te_ls_canada_l_english.yml",
-    "localization/english/te_ls_terms_l_english.yml", "localization/english/te_ls_india_l_english.yml",
+    "localization/english/te_ls_terms_l_english.yml", "localization/english/te_ls_india_l_english.yml", "localization/english/te_ls_indonesia_l_english.yml",
     "localization/english/te_ls_comecon_l_english.yml", "localization/english/te_ls_orgs_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
     "localization/english/te_ecw_fifties_l_english.yml",
@@ -1485,12 +1485,45 @@ class SystemsTest(unittest.TestCase):
         for name in ("te_late_start_empire_lost", "te_late_start_after_suez"):
             self.assertRegex(modifiers, rf"(?m)^{name} = \{{\n\ticon = \S+\n\tcountry_prestige_mult = -0\.01\n\}}")
 
+    def test_the_plan_knows_what_each_building_costs(self):
+        """Every building the plan can weigh it can also order, at the cost its definition has (docs/economy_method.md, "The plan")."""
+        effects = (MOD / "common/scripted_effects/te_ls_plan.txt").read_text(encoding="utf-8-sig")
+        values = (MOD / "common/script_values/te_ls_plan.txt").read_text(encoding="utf-8-sig")
+        weighed = re.findall(r"te_ls_plan_weigh = \{ BUILDING = (\w+) \}", effects)
+        self.assertEqual(weighed, re.findall(r"te_ls_plan_order_level = \{ BUILDING = (\w+) \}", effects))
+        self.assertEqual(len(set(weighed)), len(weighed))
+        said = {name: int(cost) for names, cost in re.findall(r"limit = \{\n((?:(?!limit).)*?)\n\t\t\}\n\t\tvalue = (\d+)", values, re.S)
+                for name in re.findall(r"is_building_type = (\w+)", names)}
+        self.assertLessEqual(set(said), set(weighed))
+        classes = {"low": 200, "medium": 400, "high": 600, "very_high": 800, "super_high": 2000}
+        vanilla = json.loads((REPO / "vanilla_parsed/common/buildings.json").read_text(encoding="utf-8"))
+        mod = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted((REPO / "common/buildings").glob("*.txt")))
+        for name in weighed:
+            blocks = re.findall(rf"^(?:\w+:)?{name} = \{{\n(.*?)^\}}", mod, re.M | re.S)
+            ours = re.search(r"^\trequired_construction = construction_cost_(\w+)", "".join(blocks), re.M)
+            cost = ours[1] if ours else vanilla[name][1]["required_construction"][1].removeprefix("construction_cost_")
+            with self.subTest(name):
+                self.assertEqual(classes[cost], said.get(name, 600))
+
     def test_the_soviet_bonus_fades_before_it_would_end(self):
         """Given for 120 months on January 1, 1946, it must still be there on the pulse that puts the fading one in its place."""
         effects = (MOD / "common/scripted_effects/te_ls_standing.txt").read_text(encoding="utf-8-sig")
         self.assertIn("game_date >= 1955.12.1\n", effects)
         self.assertLess(effects.index("remove_modifier = te_late_start_took_berlin"),
                         effects.index("add_modifier = { name = te_late_start_took_berlin months = 120 is_decaying = yes }"))
+
+    def test_british_building_licenses_end_in_november_1954(self):
+        """Whole to 1951, then fading over what is left of their months (docs/economy_method.md, "British building licenses")."""
+        history = (MOD / "common/history/countries/zz_te_late_start_licenses.txt").read_text(encoding="utf-8-sig")
+        effects = (MOD / "common/scripted_effects/te_ls_licenses.txt").read_text(encoding="utf-8-sig")
+        whole = int(re.search(r"te_late_start_building_licenses months = (\d+) \}", history)[1])
+        fading = int(re.search(r"te_late_start_building_licenses months = (\d+) is_decaying = yes", effects)[1])
+        november_1954 = (1954 - 1946) * 12 + 10
+        self.assertEqual(whole, november_1954)
+        self.assertIn("game_date >= 1951.1.1\n", effects)
+        self.assertEqual((1951 - 1946) * 12 + fading, november_1954)
+        self.assertLess(effects.rindex("remove_modifier = te_late_start_building_licenses"),
+                        effects.index("add_modifier = { name = te_late_start_building_licenses"))
 
     def test_rebellions_under_way_have_their_movement_and_land(self):
         """Each rebel movement is made on day one and seated in February, on land the country holds."""

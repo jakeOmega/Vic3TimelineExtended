@@ -884,7 +884,7 @@ te_pa_pv_appr_apply = {
 
 # ---------------------------------------------------------------------------
 # An AI government (§ 10): at most one privilege an actor, privileges only to Favored actors, a grant once made not
-# reconsidered for ten years, nothing revoked but by a law
+# reconsidered for ten years, nothing revoked but by a law or a lasting shortage of authority
 # ---------------------------------------------------------------------------
 
 # Country scope, the quarter (te_pa_quarter, after te_pa_sa_ai_quarter; scope:te_pa_home the country). At most one grant
@@ -898,14 +898,17 @@ te_pa_pv_appr_apply = {
 #   Patronage Appointments: to its Militant organization whose group governs (one it Favors, te_pa_org_ai_posture), the
 #   most militant first;
 #   Special Oversight (package 3), coerced: on its Restrained firm with the most Market Power at the notice's line.
+# Each only where its authority covers it (te_pa_pv_ai_can_pay), so a dear one it can't pay falls through to a cheaper.
 te_pa_pv_ai_quarter = {
 	if = {
 		limit = { is_ai = yes }
+		te_pa_pv_ai_shed = yes
 		if = {
 			limit = {
 				te_pa_pv_champ_law = yes
 				te_pa_pv_champ_n < te_pa_pv_ai_champ_most
 				any_company = { te_pa_pv_ai_champ_fit = yes }
+				te_pa_pv_ai_can_pay = { ID = champ }
 			}
 			ordered_company = {
 				limit = { te_pa_pv_ai_champ_fit = yes }
@@ -919,6 +922,7 @@ te_pa_pv_ai_quarter = {
 			limit = {
 				te_pa_pv_seat_law = yes
 				any_company = { te_pa_pv_ai_seat_fit = yes }
+				te_pa_pv_ai_can_pay = { ID = seat }
 			}
 			ordered_company = {
 				limit = { te_pa_pv_ai_seat_fit = yes }
@@ -936,6 +940,7 @@ te_pa_pv_ai_quarter = {
 					has_law = law_type:law_ministry_of_war
 				}
 				any_company = { te_pa_pv_ai_proc_fit = yes }
+				te_pa_pv_ai_can_pay = { ID = proc }
 			}
 			ordered_company = {
 				limit = { te_pa_pv_ai_proc_fit = yes }
@@ -949,6 +954,7 @@ te_pa_pv_ai_quarter = {
 			limit = {
 				te_pa_pv_seat_law = yes
 				any_political_movement = { te_pa_pv_ai_pat_fit = yes }
+				te_pa_pv_ai_can_pay = { ID = pat }
 			}
 			ordered_political_movement = {
 				limit = { te_pa_pv_ai_pat_fit = yes }
@@ -961,7 +967,10 @@ te_pa_pv_ai_quarter = {
 		# Package 3 (§ 10): a Restrained firm at the Market Power notice's line is put under oversight, coerced (an AI
 		# government negotiates no liability).
 		else_if = {
-			limit = { any_company = { te_pa_pv_ai_ovs_fit = yes } }
+			limit = {
+				any_company = { te_pa_pv_ai_ovs_fit = yes }
+				te_pa_pv_ai_can_pay = { ID = ovs }
+			}
 			ordered_company = {
 				limit = { te_pa_pv_ai_ovs_fit = yes }
 				order_by = te_pa_v_power
@@ -971,6 +980,79 @@ te_pa_pv_ai_quarter = {
 			}
 			te_pa_pv_impose_coerced = { ID = ovs VAR = te_pa_pv_ovs VERB = 501 KIND = firm }
 		}
+	}
+}
+
+# Country scope (ROOT, scope:te_pa_home), te_pa_pv_ai_quarter's first step. An AI government whose authority has read
+# below 0 for te_pa_pv_ai_short_quarters quarters running gives up its newest privilege or oversight, a privilege at its
+# revocation cost as a player's, and one more each quarter until it is out. The actor's ten years (te_pa_pv_ai_again)
+# run on, so it isn't granted again at once. A bloc's or a network's privilege stays: theirs are few.
+te_pa_pv_ai_shed = {
+	if = {
+		limit = {
+			authority < 0
+			has_variable = te_pa_pv_s_auth
+			var:te_pa_pv_s_auth > 0
+		}
+		if = {
+			limit = { NOT = { has_variable = te_pa_pv_ai_short } }
+			set_variable = { name = te_pa_pv_ai_short value = 0 }
+		}
+		change_variable = { name = te_pa_pv_ai_short add = 1 }
+		if = {
+			limit = { var:te_pa_pv_ai_short >= te_pa_pv_ai_short_quarters }
+			ordered_company = {
+				limit = { te_pa_pv_ai_shed_fit = yes }
+				order_by = te_pa_pv_ai_newest
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_act_firm
+				save_scope_as = te_pa_pv_shed
+			}
+			ordered_political_movement = {
+				limit = {
+					te_pa_pv_ai_shed_fit = yes
+					trigger_if = {
+						limit = { exists = scope:te_pa_pv_shed }
+						te_pa_pv_ai_newest > scope:te_pa_pv_shed.te_pa_pv_ai_newest
+					}
+				}
+				order_by = te_pa_pv_ai_newest
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_act_firm
+				save_scope_as = te_pa_pv_shed
+			}
+			if = {
+				limit = { exists = scope:te_pa_pv_shed }
+				if = {
+					limit = { scope:te_pa_pv_shed = { te_pa_pv_ai_newest_is = { VAR = te_pa_pv_pat } } }
+					te_pa_pv_revoke = { ID = pat VAR = te_pa_pv_pat VERB = 492 }
+				}
+				else_if = {
+					limit = { scope:te_pa_pv_shed = { te_pa_pv_ai_newest_is = { VAR = te_pa_pv_ovs } } }
+					te_pa_pv_lift = { ID = ovs VAR = te_pa_pv_ovs VERB = 502 }
+				}
+				else_if = {
+					limit = { scope:te_pa_pv_shed = { te_pa_pv_ai_newest_is = { VAR = te_pa_pv_seat } } }
+					te_pa_pv_revoke = { ID = seat VAR = te_pa_pv_seat VERB = 486 }
+				}
+				else_if = {
+					limit = { scope:te_pa_pv_shed = { te_pa_pv_ai_newest_is = { VAR = te_pa_pv_champ } } }
+					te_pa_pv_revoke = { ID = champ VAR = te_pa_pv_champ VERB = 481 }
+				}
+				else = {
+					scope:te_pa_pv_shed = {
+						te_pa_pv_revoke_cost = { ID = proc }
+						te_pa_pv_proc_end = { VERB = 488 }
+					}
+				}
+				clear_saved_scope = te_pa_pv_shed
+			}
+		}
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_pv_ai_short }
 	}
 }
 

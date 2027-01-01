@@ -18984,8 +18984,8 @@
   "ko": "자원자들을 투입하라."
  },
  "society_technology_events.23.c": {
-  "en": "Send in the emergency teams of the $institution_ministry_of_consumer_protection$.",
-  "ko": "$institution_ministry_of_consumer_protection$의 긴급 대응반을 투입하라."
+  "en": "Send in the emergency teams of the [ROOT.GetCountry.GetCustom('te_institution_name_ministry_of_consumer_protection')].",
+  "ko": "[ROOT.GetCountry.GetCustom('te_institution_name_ministry_of_consumer_protection')]의 긴급 대응반을 투입하라."
  },
  "society_technology_events.23.d": {
   "en": "A reactor at the nuclear plant in [SCOPE.sState('meltdown_state').GetName] has broken open, and a cloud of radioactive material is drifting from the site. The towns downwind must be evacuated. Inside the plant the breach is still open, and sealing it means sending workers into radiation that will kill some of them.",

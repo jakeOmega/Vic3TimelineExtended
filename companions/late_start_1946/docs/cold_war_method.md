@@ -213,7 +213,7 @@ only while the country is still a monarchy and not Communist.
 
 - **Waiting in Greece** is the promise of November 1945, when London and the government of Sofoulis put the vote off to 1948. The question
   comes once more in March 1948, with no third way out. Paul comes home if George II has died by then.
-- **The war in Greece** reads two answers, the fair vote and the open prisons: the government's hold rises by 0.5 more a month
+- **The war in Greece** reads two answers, the fair vote and the open prisons: the government's hold rises by 0.5 more a month for each
   (`te_ecw_front_change`). The real course changes nothing, so the war still ends near its date.
 - **Hungary can have a king** (Jake, January 1, 2027; `.40` to `.42`): from July 1946, while it is a kingdom at peace, not Communist, nobody's
   subject and outside Moscow's camp, and again five years after a refusal, up to 1966. Otto comes in two months with his brother Robert as

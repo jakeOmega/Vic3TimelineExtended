@@ -75,3 +75,21 @@ te_fai_use_name = {
 		localization_key = te_fai_use_service
 	}
 }
+
+# A line of the entry's status: whether our AI Safety Accords count for us. Empty without one.
+te_fai_accord_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_fai_has_accord = yes }
+		localization_key = te_fai_accord_line_counts
+	}
+	text = {
+		trigger = { te_fai_holds_accord = yes }
+		localization_key = te_fai_accord_line_idle
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_fai_accord_line_none
+	}
+}

@@ -82,7 +82,7 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 12. The later calls: under "Land or Independence" a play that demands a state calls the members a day after it opens and one
     that demands money never does; under "Attack on Home Soil" (2026-12-31) a member with no other land has them called the day the play
     opens, and one with colonies a day after a war for a home state begins, and never over a colony.
-13. Under "And a Vote", a member that stayed out comes up for expulsion once the motion before it is settled.
+13. Under "Relations, Prestige, Vote", a member that stayed out comes up for expulsion once the motion before it is settled.
 14. An organization with two purposes: a member's influence cost is the sum of both prices and it holds both `te_io_mod_*`
     modifiers, at the strength the page shows for each.
 15. Names built from parts, above all with "Our Capital" and "Our Culture": the same in the list, on the page and in a notice, and
@@ -173,6 +173,8 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     Nobody but great powers alone in the race: lower the 15 in `te_io_why_agency`.
 70. The host is annexed (leaving was seen 2027-01-01) with a milestone half done: `agency_host` names another member, which has a Space Program the same month and the same progress within two (`sr_progress_<m>` against
     `te_io_sap_<m>`). Progress back at 0: its entry opened after the copy was given, so give it again in `te_io_sa_count`.
+71. A country taken whole (2027-01-01), an AI game: `debug.log` has `TE_SANCTIONS swallowed` five days after one is annexed by war, none after a revolution or a unification, and with the UN standing some `laid` on the taker
+    in the next years. `friends=0` every time: the friends can't be read as the goal is enforced, so note them when the war opens (`te_sx_war_opened`). Most of the world on one taker: lower `te_sx_ai_claim_share`.
 71. A revolution in a member that has part of a milestone's reward (`te_io_saq_<m>`): the winner has its modifier once, with the same part.
 72. A joint project begun early (2027-01-01), an AI game past Directed Energy Defenses, or the 2026 start once it has ITER: `debug.log` has `project_research` with quarters 1 to 4, and the members'
     Fusion Power research jumps by about 2.5% each time. `project_done` comes only after the host has the technology, and a fully paid project is not given up after ten years.
@@ -184,3 +186,5 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     `debug.log` has a few `congress_called` with both `congress_kept` and `congress_refused` after them. More than half kept means the AI comes too readily: lower the 50 in `te_io_pm_yes`.
 76. A campaign of the league for peace in an attacker: its war support breakdown has a line The League for Peace in the war it opened and not in others, and both are gone the month after the war. Not seen on 2027-01-01: the members voted the
     campaign down, most for want of gold in reserve (#3489 has them go by debt), and now lean 15 more toward one.
+77. Embargoes between fellow members (2027-01-01), a 2026 game run by the AI for a year: `debug.log` has `TE_ORGANIZATIONS left country=` for each AI member that gives a seat up, or
+    `left_embargoed` where a member's embargo stands against it. China is still in the RCEP in January 2027, whoever embargoes it. Many `left_embargoed` lines: lower `te_io_embargo_most` (100).

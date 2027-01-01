@@ -137,6 +137,10 @@ way out of objecting, or into it. One each: the bill wrong at the cap (the ident
 live temperature read against a stored target, dust ignored, monsoon countries objecting to a haze they want, nearly
 every AI objecting, and three of the six events with no real choice (dropped).
 
+**2027-01-01, a hunt for edge cases.** The goods are bought for the effort of the last monthly step, whatever goal was picked
+since; a country objects to at most what the haze itself hides; the delayed events test their conditions again. Details:
+`global_warming.md`.
+
 ## 10. Tests and checks
 
 `test_gw_aerosol_goal.py` runs the script's target and effort against a Python model over a grid: efforts × capacities

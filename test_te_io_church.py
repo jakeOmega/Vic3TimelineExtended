@@ -209,8 +209,9 @@ class ButtonsTest(unittest.TestCase):
 
     def test_the_rules_are_hidden_on_its_page(self):
         page = GUI[GUI.index("type te_io_org_page ="):GUI.index("type te_io_found_page =")]
-        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)0'"), 3)
-        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)1'"), 11)  # three here, five of test_te_io_pope.py, three of test_te_io_questions.py
+        # The boxes of facts and gifts, the two of the rules and the Wants to Stay head.
+        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)0'"), 4)
+        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)1'"), 6)  # the facts' line, the Standing beside the pope, three of test_te_io_questions.py, the Standing head
 
 
 class MovementsTest(unittest.TestCase):

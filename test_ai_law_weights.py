@@ -10,17 +10,26 @@
   half its own terms and 100 off the engine's base while the country holds No Workers' Rights, Child Labor Allowed
   or No Health System. A law in a vanilla group carries neither.
 
-The numbers and why: docs/systems/mod_systems/ai.md § AI Law Weights: Literacy and the Mod's Groups.
+- Interest groups' bonuses. Every law an AI can pick reads te_ai_ig_bonus_law_weight exactly once: the mod's own groups
+  through te_ai_mod_law_group_offset, trap 3's three through their weights, every other law on a line of its field
+  (vanilla's in common/laws/ai_ig_bonus_law_injections.txt, which gen_ai_ig_bonus_laws.py writes).
+
+The numbers and why: docs/systems/mod_systems/ai.md § AI Law Weights: Literacy and the Mod's Groups, and
+§ AI Law Weights: Interest Groups' Bonuses.
 """
 
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "scripts/generators"))
+import gen_ai_ig_bonus_laws as union_laws  # noqa: E402
+
 LAW_FILES = sorted((ROOT / "common/laws").glob("*.txt"))
 LAW_GROUP_FILES = sorted((ROOT / "common/law_groups").glob("*.txt"))
 INJECTIONS = ROOT / "common/laws/ai_literacy_law_injections.txt"
@@ -193,7 +202,7 @@ class ModLawGroupHalving(unittest.TestCase):
                          "value = TE_AI_MOD_LAW_GROUP_FACTOR }")
         self.assertEqual(norm(block_text(text, "te_ai_mod_law_group_offset")),
                          "value = 0 if = { limit = { te_ai_social_laws_unreformed = yes } "
-                         "value = TE_AI_MOD_LAW_GROUP_CUT }")
+                         "value = TE_AI_MOD_LAW_GROUP_CUT } add = te_ai_ig_bonus_law_weight")
 
     def test_the_trigger_names_the_three_unreformed_laws(self):
         text = strip_comments(TRIGGERS.read_text(encoding="utf-8-sig"))
@@ -259,15 +268,16 @@ class LiteracyLawWeights(unittest.TestCase):
     def test_schools_at_the_cap_child_labour_only_from_child_labor_allowed(self):
         self.assertEqual(norm(block_text(self.values, "te_ai_literacy_law_weight")),
                          "value = 0 if = { limit = { te_ai_research_at_innovation_cap = yes } "
-                         "value = TE_AI_LITERACY_LAW_WEIGHT }")
+                         "value = TE_AI_LITERACY_LAW_WEIGHT } add = te_ai_ig_bonus_law_weight")
         # never from Compulsory Secondary Education, a step back (#629)
         self.assertEqual(norm(block_text(self.values, "te_ai_primary_school_law_weight")),
                          "value = 0 if = { limit = { te_ai_research_at_innovation_cap = yes "
                          "NOT = { has_law_or_variant = law_type:law_compulsory_secondary_education } } "
-                         "value = TE_AI_LITERACY_LAW_WEIGHT }")
+                         "value = TE_AI_LITERACY_LAW_WEIGHT } add = te_ai_ig_bonus_law_weight")
         self.assertEqual(norm(block_text(self.values, "te_ai_end_child_labor_weight")),
                          "value = 0 if = { limit = { te_ai_research_at_innovation_cap = yes "
-                         "has_law_or_variant = law_type:law_child_labor_allowed } value = TE_AI_LITERACY_LAW_WEIGHT }")
+                         "has_law_or_variant = law_type:law_child_labor_allowed } value = TE_AI_LITERACY_LAW_WEIGHT } "
+                         "add = te_ai_ig_bonus_law_weight")
 
     def test_the_cap_is_the_build_passs_share_with_a_cap_read(self):
         triggers = strip_comments(TRIGGERS.read_text(encoding="utf-8-sig"))
@@ -295,6 +305,83 @@ class LiteracyLawWeights(unittest.TestCase):
                 self.assertEqual(merged["ai_enact_weight_modifier"], normalized[law]["ai_enact_weight_modifier"])
                 rest = {k: v for k, v in merged.items() if k != "ai_enact_weight_modifier"}
                 self.assertEqual(rest, {k: v for k, v in decoded[law][1].items() if k != "ai_enact_weight_modifier"})
+
+
+# ---- interest groups' bonuses ------------------------------------------------------------------------------------------
+
+class GroupBonusWeights(unittest.TestCase):
+    LINE = ("add", "te_ai_ig_bonus_law_weight")
+    # Vanilla's two laws without the field, and the two carriers no AI can enact.
+    WITHOUT = {"law_subjecthood", "law_colonial_administration", "law_te_tax_code", "law_te_probe_carrier"}
+
+    def test_the_generated_file_is_current(self):
+        self.assertEqual(union_laws.build(), union_laws.OUT.read_text(encoding="utf-8-sig"),
+                         "run scripts/generators/gen_ai_ig_bonus_laws.py")
+        self.assertLess(union_laws.OUT.name, "kai_")
+
+    def test_every_law_reads_it_once(self):
+        groups, reads, laws = mod_law_groups(), {}, set(vanilla_laws())
+        for name, _, block in law_entries():
+            law = name.split(":")[-1]
+            laws.add(law)
+            weight = field(block, "ai_enact_weight_modifier")
+            for line in [(k, v) for k, _, v in entries(weight)] if isinstance(weight, (dict, list)) else []:
+                if line in (self.LINE, HALVING[1], ("add", TARGETS.get(law))):
+                    reads[law] = reads.get(law, 0) + 1
+            if field(block, "group") in groups:
+                self.assertNotIn(self.LINE, [(k, v) for k, _, v in entries(weight)], f"{law}: twice, with the offset")
+        self.assertEqual(reads, dict.fromkeys(laws - self.WITHOUT, 1))
+
+    def test_each_inject_restates_vanillas_field_and_adds_the_line(self):
+        parser = ParadoxFileParser()
+        parser.parse_file(str(union_laws.OUT), apply_directives=False)
+        decoded = vanilla_decoded()
+        self.assertGreater(len(parser.data), 120)
+        for name, entry in parser.data.items():
+            with self.subTest(law=name):
+                self.assertEqual(list(entry[1]), ["ai_enact_weight_modifier"])
+                restated = dict(entry[1]["ai_enact_weight_modifier"][1])
+                self.assertEqual(restated.pop("add"), ("=", self.LINE[1]))
+                self.assertEqual(restated, decoded[name.split(":")[1]][1]["ai_enact_weight_modifier"][1])
+
+    def test_no_later_file_sets_an_injected_law(self):
+        injected = {name.split(":")[1] for name, _, _ in entries(parse(union_laws.OUT))}
+        for name, file, block in law_entries():
+            if file != union_laws.OUT.name and name.split(":")[-1] in injected:
+                with self.subTest(law=name, file=file):
+                    self.assertTrue(name.startswith("INJECT:"))
+                    self.assertIsNone(field(block, "ai_enact_weight_modifier"))
+
+    def test_the_size_and_the_trigger(self):
+        values = strip_comments(VALUES.read_text(encoding="utf-8-sig"))
+        for name, value in (("UNION_BONUS_LAW_CUT", -40), ("IG_BONUS_LAW_CUT", -20), ("IG_BONUS_LAW_FLOOR", -80),
+                            ("IG_BONUS_SAFE_APPROVAL", 11), ("IG_BONUS_SAFE_APPROVAL_STRONG", 17)):
+            self.assertRegex(values, rf"(?m)^TE_AI_{name} = {value}$")
+        self.assertEqual(norm(block_text(values, "te_ai_ig_bonus_law_weight")), norm("""
+            value = 0 every_interest_group = { limit = { te_ai_law_costs_ig_bonus = yes }
+            add = te_ai_ig_bonus_law_cut } min = TE_AI_IG_BONUS_LAW_FLOOR"""))
+        self.assertEqual(norm(block_text(values, "te_ai_ig_bonus_law_cut")), norm("""
+            value = TE_AI_IG_BONUS_LAW_CUT
+            if = { limit = { is_interest_group_type = ig_trade_unions } value = TE_AI_UNION_BONUS_LAW_CUT }
+            if = { limit = { is_powerful = yes } multiply = 2 }
+            else_if = { limit = { ig_counts_as_marginal = yes } multiply = 0.5 }"""))
+        trigger = norm(block_text(strip_comments(TRIGGERS.read_text(encoding="utf-8-sig")), "te_ai_law_costs_ig_bonus"))
+        self.assertEqual(trigger.count("law = scope:law.type"), 2)      # scope:law is a law, the stance takes its type
+        self.assertIn("ig_approval < TE_AI_IG_BONUS_SAFE_APPROVAL law_enactment_stance", trigger)
+        self.assertIn("ig_approval < TE_AI_IG_BONUS_SAFE_APPROVAL_STRONG law_enactment_stance", trigger)
+
+    def test_vanilla_still_gives_the_bonus_and_forecasts_the_loss_this_way(self):
+        common = ROOT / "vanilla_parsed/common"
+        traits = json.loads((common / "interest_group_traits.json").read_text())
+        for group, entry in json.loads((common / "interest_groups.json").read_text()).items():      # one happy bonus each
+            happy = [t for t in unwrap(unwrap(entry)["traits"]) if unwrap(unwrap(traits[t]).get("min_approval", "")) == "happy"]
+            self.assertEqual(len(happy), 1, group)
+        trait = unwrap(traits["ig_trait_industrial_organizers"])
+        self.assertEqual(unwrap(trait["min_approval"]), "happy")
+        self.assertIn("building_group_bg_manufacturing_throughput_add", unwrap(trait["modifier"]))
+        forecast = repr(json.loads((common / "script_values.json").read_text())["law_approval_including_negative_hit"])
+        self.assertIn("'add': ['=', '-5']", forecast)
+        self.assertIn("'add': ['=', '-10']", forecast)
 
 
 if __name__ == "__main__":

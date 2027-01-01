@@ -149,7 +149,7 @@ class AiReviewTests(unittest.TestCase):
         trig = _block(_read("common", "scripted_triggers", "st_res_triggers.txt"), "st_res_ai_wants_stockpile")
         self.assertIn("taking_loans = no", trig)
         self.assertIn("in_default = no", trig)
-        self.assertRegex(trig, r"OR = \{\s*var:st_res_ai_stance \?= 1\s*scaled_gold_reserves >= st_res_ai_stockpile_min_reserves\s*\}")
+        self.assertRegex(trig, r"OR = \{\s*var:st_res_ai_stance \?= 1\s*AND = \{\s*scaled_gold_reserves >= st_res_ai_stockpile_min_reserves\s*net_fixed_income > 0\s*\}\s*\}")
 
     def test_a_reset_reserve_is_reviewed_afresh(self):
         self.assertIn("remove_variable = st_res_ai_stance", _block(EFFECTS, "st_res_reset_vars_effect"))

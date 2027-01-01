@@ -107,6 +107,10 @@
 ###                      the Cultural Hegemony tab, the Nation tab's
 ###                      Luminaries section and the alert Bids Open. It reads
 ###                      GetPlayer only.
+###   berlin_conference  the Berlin Conference (te_berlin_conference_popup,
+###                      gui/te_berlin_conference.gui): the bargaining, then the
+###                      reserved regions. From the Nation tab, the diplomacy
+###                      panel and the alert Claims Unspent.
 ###   organizations      Organizations (te_organizations_popup,
 ###                      gui/te_organizations.gui): the world's international
 ###                      organizations, ours, and the page that founds one. From
@@ -180,6 +184,8 @@ widget = {
 	te_lum_world_popup = {}
 	### World Events (te_world_events.gui).
 	te_world_events_popup = {}
+	### The Berlin Conference (te_berlin_conference.gui).
+	te_berlin_conference_popup = {}
 	### Organizations (te_organizations.gui).
 	te_organizations_popup = {}
 	### Popup settings (te_popup_settings.gui).

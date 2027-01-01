@@ -504,6 +504,8 @@ NOT_ON_COUNTRY = {
     # Private Actors' organizations (slice B1): a March let through and the revulsion after a head of state's killing,
     # on the organization's movement
     "te_pa_org_march": "political movements", "te_pa_org_revulsion": "political movements",
+    # The Berlin Conference's reserved regions, a state modifier for the ten years (te_bc_speed)
+    "te_bc_reserved_modifier": "states",
     # Cultural Friction's four, state modifiers from the state pulse (te_fric_state_refresh)
     "te_fric_*": "states",
     "te_reserve_cadre_*": "states",

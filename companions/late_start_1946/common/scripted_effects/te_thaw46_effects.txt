@@ -4,6 +4,12 @@
 #						6 let be, 7 the crowds went home
 #   te_thaw46_berlin	1 six months' notice, 2 talks, 3 a bigger garrison, 4 a free city, 5 the wall, 6 full shops, 7 arrests, 8 left alone
 #   te_thaw46_wall		the wall stands
+#   te_thaw46_cuba		1 war in the mountains, 2 Castro, 3 Castro with Moscow, 4 Cuba on neither side, 5 a vote, 6 Batista stays, 7 Castro
+#						overthrown by the landing
+#   te_thaw46_sierra	the rebels' strength, 45 and over holds the middle of the island. te_thaw46_broker: a friend asked Batista to leave
+#   te_thaw46_landed, te_thaw46_cuba_asks	the exiles landed and lost, and Cuba asked Moscow for more
+#   te_thaw46_rockets	1 sent in secret, 2 in the open
+#   te_thaw46_crisis	1 quarantine, 2 a quiet offer, 3 an ultimatum, 4 the rockets stay, 5 they went home
 
 # Scope: Hungary. Where the Communists govern, the reformer takes office. Elsewhere the cabinet is new and its head isn't
 te_thaw46_new_government = {
@@ -220,4 +226,160 @@ te_thaw46_bulldozers = {
 			add_modifier = { name = te_thaw46_protest_note months = 24 }
 		}
 	}
+}
+
+# Scope: Cuba. Batista is exiled last, so that no one else is picked in between
+te_thaw46_castro_enters = {
+	set_global_variable = { name = te_thaw46_cuba value = 2 }
+	te_amer46_joins = { IG = ig_rural_folk }
+	te_amer46_joins = { IG = ig_intelligentsia }
+	te_amer46_leaves = { IG = ig_armed_forces }
+	te_ecw_seat_heir = { WHO = te_thaw46_CUB_fidel_castro }
+	te_amer46_goes_abroad = { WHO = te_amer46_CUB_fulgencio_batista }
+	te_ls_notice = { TAG = USA NOTE = castro }
+	debug_log = "TE_LATE_START Cuba: Castro in Havana [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Scope: Cuba
+te_thaw46_generals_take_over = {
+	set_global_variable = { name = te_thaw46_cuba value = 5 }
+	te_amer46_joins = { IG = ig_petty_bourgeoisie }
+	te_amer46_goes_abroad = { WHO = te_amer46_CUB_fulgencio_batista }
+}
+
+# Scope: Cuba
+te_thaw46_batista_fights_on = {
+	random_list = {
+		20 = {
+			modifier = {
+				if = {
+					limit = { global_var:te_thaw46_sierra < 45 }
+					add = 55
+				}
+			}
+			set_global_variable = { name = te_thaw46_cuba value = 6 }
+			add_modifier = { name = te_thaw46_batista_holds_on months = 60 }
+		}
+		80 = {
+			modifier = {
+				if = {
+					limit = { global_var:te_thaw46_sierra < 45 }
+					add = -55
+				}
+			}
+			te_thaw46_castro_enters = yes
+		}
+	}
+}
+
+# Scope: Cuba. The one-party state goes first, so the planned economy meets no backlash
+te_thaw46_cuba_turns = {
+	set_global_variable = { name = te_thaw46_cuba value = 3 }
+	te_enact_law_checked = { LAW = law_type:law_single_party_state AS = te_enact_law }
+	te_enact_law_checked = { LAW = law_type:law_command_economy AS = te_enact_law_2 }
+	te_amer46_joins = { IG = ig_trade_unions }
+	te_amer46_leaves = { IG = ig_industrialists }
+	te_amer46_leaves = { IG = ig_landowners }
+	if = {
+		limit = {
+			is_in_power_bloc = yes
+			is_power_bloc_leader = no
+			is_in_same_power_bloc = c:USA
+		}
+		leave_power_bloc = yes
+	}
+	te_ls_leave_treaties = { WITH = c:USA ARTICLE = defensive_pact }
+	add_modifier = { name = te_thaw46_sugar_for_oil months = 120 }
+	hidden_effect = {
+		ruler ?= {
+			if = {
+				limit = { has_template = te_thaw46_CUB_fidel_castro }
+				set_ideology = ideology:ideology_vanguardist
+			}
+		}
+		trigger_event = { id = te_thaw46.51 days = 3 }
+		debug_log = "TE_LATE_START Cuba: with Moscow [TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Scope: the United States. WINS and LOSES are weights
+te_thaw46_brigade_lands = {
+	random_list = {
+		$WINS$ = {
+			set_global_variable = { name = te_thaw46_cuba value = 7 }
+			c:CUB ?= {
+				te_enact_law_checked = { LAW = law_type:law_census_voting AS = te_enact_law }
+				te_enact_law_checked = { LAW = law_type:law_interventionism AS = te_enact_law_2 }
+				te_amer46_joins = { IG = ig_petty_bourgeoisie }
+				te_amer46_leaves = { IG = ig_trade_unions }
+				te_ecw_drop_modifier = { NAME = te_thaw46_sugar_for_oil }
+				te_amer46_goes_abroad = { WHO = te_thaw46_CUB_fidel_castro }
+				capital ?= { add_devastation = 10 }
+				add_radicals = { value = 0.15 }
+				te_meaf46_relations = { TAG = USA VALUE = 120 }
+				te_meaf46_relations = { TAG = RUS VALUE = -60 }
+			}
+			hidden_effect = {
+				c:CUB ?= { trigger_event = { id = te_thaw46.54 days = 7 popup = yes } }
+			}
+			te_ls_notice = { TAG = RUS NOTE = landing_won_far }
+			debug_log = "TE_LATE_START Cuba: the landing won [TimeKeeper.GetCurrentDate.GetString]"
+		}
+		$LOSES$ = {
+			set_global_variable = te_thaw46_landed
+			add_modifier = { name = te_thaw46_bay_of_pigs months = 36 }
+			hidden_effect = {
+				c:CUB ?= { trigger_event = { id = te_thaw46.46 days = 5 popup = yes } }
+			}
+		}
+	}
+}
+
+# Scope: Cuba. The main mod's own article, so its alarm times, its false alarms and its crises all count the rockets
+te_thaw46_rockets_to_cuba = {
+	create_treaty = {
+		name = te_thaw46_treaty_cuba
+		first_country = c:RUS
+		second_country = c:CUB
+		is_draft = no
+		binding_period = { years = 1 }
+		articles_to_create = {
+			{ article = nuclear_basing source_country = c:RUS target_country = c:CUB }
+			{ article = defensive_pact }
+		}
+	}
+	hidden_effect = { debug_log = "TE_LATE_START Cuba: rockets sent [TimeKeeper.GetCurrentDate.GetString]" }
+}
+
+# Scope: the Soviet Union
+te_thaw46_rockets_go_home = {
+	set_global_variable = { name = te_thaw46_crisis value = 5 }
+	te_ls_leave_treaties = { WITH = c:CUB ARTICLE = nuclear_basing }
+	hidden_effect = {
+		c:CUB ?= { trigger_event = { id = te_thaw46.50 days = 4 popup = yes } }
+		trigger_event = { id = te_thaw46.55 days = 3 }
+		debug_log = "TE_LATE_START Cuba: rockets withdrawn [TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Scope: the Soviet Union
+te_thaw46_runs_the_line = {
+	random_list = {
+		50 = {
+			set_global_variable = { name = te_thaw46_crisis value = 4 }
+			c:USA ?= { add_modifier = { name = te_thaw46_rockets_next_door months = 120 } }
+		}
+		50 = {
+			set_global_variable = { name = te_thaw46_crisis value = 3 }
+			hidden_effect = {
+				c:USA ?= {
+					if = {
+						limit = { nd_can_open_crisis_against = { TARGET = c:RUS } }
+						nd_crisis_open = { TARGET = c:RUS PUBLIC = yes }
+					}
+				}
+			}
+		}
+	}
+	te_ls_notice = { TAG = USA NOTE = line_run }
 }

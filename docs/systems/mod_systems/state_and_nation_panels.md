@@ -134,7 +134,7 @@ Names with no effect, picked by law, language or faith, each with a neutral defa
 | `ch_we_event_name`, `ch_we_fair_this_name` (`ch_world_event_custom_loc.txt`) | A World's Fair's own name, from `ch_we_fair_kind` ([Cultural Hegemony](cultural_hegemony.md)) |
 | `te_imperial_summit_name` | `te_pb_summit.1`'s Sovereign Empire option; the modifier stays Imperial Conference |
 
-Every ministry has a `dynamic_name` block of its own (`extra_institutions.txt`), and treaties and the European Union theirs (`te_dynamic_treaty_names.txt`, `te_formable_countries.txt`).
+Every ministry has a `dynamic_name` block of its own (`extra_institutions.txt`). The engine shows it only in the Institutions tab, so other text about a country's own ministry reads the same names as `[<country>.GetCustom('te_institution_name_<x>')]`, generated from those blocks by `gen_budget_breakdown.py` (the Budget breakdown, Tax Code promises, Demographics, aid treaties); general explanations and law names keep the neutral name. Treaties and the European Union have theirs (`te_dynamic_treaty_names.txt`, `te_formable_countries.txt`).
 
 A static modifier's text has no country of its own, so its crew word reads `GetPlayer`. Ship names are separate: `common/ship_name_definitions/98_te_national_ship_names.txt` gives the mod's 19 ship types vanilla's list for the same navy and class, plus carrier and submarine lists of the mod's own; other navies use the fallbacks in `99_`. `test_national_names.py`.
 

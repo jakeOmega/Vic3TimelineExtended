@@ -15,18 +15,34 @@
 # industry. Called only while te_solar_expansion_on.
 sr_site_econ_step = {
 	# The first step of a colony: one that had people before the economy ever ran
-	# has a Balanced colony's industry; one founded since has none.
+	# has a Balanced colony's industry; one founded since has none. An economy
+	# switched off and on again begins anew: a colony that grew meanwhile has at
+	# least as much, and keeps more if it had it.
 	if = {
-		limit = { NOT = { has_global_variable = sr_site_ind_$KEY$ } }
+		limit = {
+			OR = {
+				NOT = { has_global_variable = sr_site_ind_$KEY$ }
+				NOT = { has_global_variable = sr_econ_begun }
+			}
+		}
 		if = {
 			limit = { NOT = { has_global_variable = sr_econ_begun } }
 			set_global_variable = {
 				name = sr_site_ind_$KEY$
-				value = { value = global_var:sr_site_pop_$KEY$ multiply = sr_econ_target_balanced }
+				value = {
+					value = global_var:sr_site_pop_$KEY$
+					multiply = sr_econ_target_balanced
+					min = sr_site_ind_value_$KEY$
+				}
 			}
 			set_global_variable = {
 				name = sr_site_native_$KEY$
-				value = { value = global_var:sr_site_pop_$KEY$ multiply = sr_econ_first_native }
+				value = {
+					value = global_var:sr_site_pop_$KEY$
+					multiply = sr_econ_first_native
+					min = sr_site_native_value_$KEY$
+					max = global_var:sr_site_pop_$KEY$
+				}
 			}
 		}
 		else = {

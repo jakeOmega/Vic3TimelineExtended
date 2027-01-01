@@ -1,0 +1,10 @@
+﻿# Country scope: the investment pool over 24 weeks of its income, about 1 where nothing is taken away (te_ls_licenses_check)
+te_ls_licenses_pool_filled = {
+	value = 0
+	if = {
+		limit = { investment_pool_gross_income > 0 }
+		value = investment_pool
+		divide = investment_pool_gross_income
+		divide = 24
+	}
+}

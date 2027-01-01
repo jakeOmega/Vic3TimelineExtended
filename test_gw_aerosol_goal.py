@@ -83,6 +83,8 @@ class World:
                 ok = value in self.vars
             elif key == "has_global_variable":
                 ok = value in self.globals
+            elif key == "has_journal_entry":
+                ok = True
             elif key == SWITCH:
                 ok = self.switch == (value == "yes")
             elif key == "gw_policy_aerosol_injection_active":
@@ -216,13 +218,69 @@ class TargetTest(unittest.TestCase):
             self.assertNotIn("gw_aerosol_mask", str(World.VALUES[name]))
 
 
+def _fly(world):
+    """The step's last part: the country's share, stored for the month."""
+    world.vars["gw_aerosol_effort"] = world.number("gw_aerosol_effort_value")
+
+
 class CountryTest(unittest.TestCase):
+    def test_a_goal_raised_between_the_step_and_the_purchase_flies_nothing_free(self):
+        """The haze is counted on the 1st and the goods are bought on the country's own day."""
+        world, *_ = _step(3.0, (0, 1.0, 0, 0, 0, 0))
+        world.vars.update(gw_aerosol_goal=2, gw_aerosol_injection_policy=1)
+        world.given["gdp"] = PER_DEGREE
+        _fly(world)
+        self.assertAlmostEqual(world.number("gw_aerosol_sets_wanted"), 500)
+        world.vars["gw_aerosol_goal"] = 6                                    # stands by from the next step
+        self.assertAlmostEqual(world.number("gw_aerosol_sets_wanted"), 500)
+        del world.vars["gw_aerosol_injection_policy"], world.vars["gw_aerosol_goal"]
+        self.assertAlmostEqual(world.number("gw_aerosol_sets_wanted"), 500)  # ended: the month is owed
+        del world.vars["gw_aerosol_effort"]
+        self.assertEqual(world.number("gw_aerosol_sets_wanted"), 0)
+
+    def test_with_the_switch_off_an_ended_month_is_owed_too(self):
+        """Live play: repealed before the country's own day and adopted again before the 1st."""
+        world = World(3.0, {"gw_g_aerosol_target": 1.0}, {"gw_aerosol_injection_policy": 1}, switch=False,
+                      given={"gdp": PER_DEGREE, "gw_aerosol_world_capacity": 2.0, "gw_aerosol_target": 1.0})
+        _fly(world)
+        flying = world.number("gw_aerosol_sets_wanted")
+        self.assertAlmostEqual(flying, 250)   # half its fleet, as the other half of the world's
+        del world.vars["gw_aerosol_injection_policy"]
+        world.given["gw_aerosol_world_capacity"] = 0                         # nobody else flies
+        self.assertAlmostEqual(world.number("gw_aerosol_sets_wanted"), flying)
+        del world.vars["gw_aerosol_effort"]
+        self.assertEqual(world.number("gw_aerosol_sets_wanted"), 0)
+        step = _text(EFFECTS).split("gw_aerosol_goal_step_effect = {\n", 1)[1].split("\n}", 1)[0]
+        self.assertIn("\n\tevery_country = {\n\t\tlimit = { gw_policy_aerosol_injection_active = yes }\n"
+                      "\t\tset_variable = { name = gw_aerosol_effort", step)   # outside the switch
+
+    def test_the_step_stores_and_drops_the_effort(self):
+        step = _text(EFFECTS).split("gw_aerosol_goal_step_effect = {\n", 1)[1].split("\n}", 1)[0]
+        store = step.index("name = gw_aerosol_effort value = gw_aerosol_effort_value")
+        drop = step.index("remove_variable = gw_aerosol_effort")
+        self.assertLess(step.index("N = 6"), store)
+        self.assertLess(store, drop)
+        self.assertLess(drop, step.index("gw_aerosol_deployer_month_effect"))
+
+    def test_a_wind_down_starts_from_todays_effort(self):
+        """Not its square: the effort stays as flown until the next step."""
+        world, *_ = _step(2.0, (0, 0, 1.0, 0, 0, 0))
+        world.vars.update(gw_aerosol_goal=3)
+        _fly(world)
+        world.vars["gw_aerosol_wind"] = world.number("gw_aerosol_own_effort")
+        self.assertAlmostEqual(world.number("gw_aerosol_own_effort"), 0.5)
+        after, *_ = _step(2.0, (0, 0, 1.0 * world.number("gw_aerosol_weight"), 0, 0, 0))
+        after.vars.update(world.vars)
+        _fly(after)
+        self.assertAlmostEqual(after.number("gw_aerosol_own_effort"), 0.5)
+
     def test_the_goods_follow_the_effort(self):
         world, *_ = _step(2.0, (0, 0, 2.0, 0, 0, 0))
         world.vars["gw_aerosol_goal"] = 3
         world.given["gdp"] = 2 * PER_DEGREE
         self.assertEqual(world.number("gw_aerosol_cost_now_value"), 0)       # no policy, no goods
         world.vars["gw_aerosol_injection_policy"] = 1
+        _fly(world)
         self.assertAlmostEqual(world.number("gw_aerosol_own_effort"), 0.25)
         self.assertAlmostEqual(world.number("gw_aerosol_sets_wanted"), 250)  # half a degree
         self.assertAlmostEqual(world.number("gw_aerosol_cost_now_value"), 250000)
@@ -267,6 +325,7 @@ class CountryTest(unittest.TestCase):
     def test_the_wind_down_ends_after_its_years(self):
         world, *_ = _step(3.0, (0, 0.9, 0, 0, 0, 0))
         world.vars["gw_aerosol_goal"] = 2
+        _fly(world)
         step = world.number("gw_aerosol_wind_step_value")
         world.vars.update(gw_aerosol_wind_step=step, gw_aerosol_wind=world.number("gw_aerosol_own_effort"))
         years = World.VALUES["gw_aerosol_wind_years"]
@@ -290,6 +349,17 @@ class ObjectionTest(unittest.TestCase):
     def test_the_gap_reads_the_felt_climate_without_the_dust(self):
         world = World(3.0, {"gw_g_aerosol_mask": 2.5}, {"gw_aerosol_pref": 2.5}, dust=1.0)
         self.assertAlmostEqual(world.number("gw_aerosol_cold_gap"), 1.0)     # 1.5 of haze: felt 1.5
+
+    def test_a_country_objects_only_to_what_the_haze_did(self):
+        """A 1 °C world is too cold for a country that prefers 2.5 °C, haze or no haze."""
+        thin = World(1.0, {"gw_g_aerosol_mask": 0.1}, {"gw_aerosol_pref": 2.5})
+        self.assertAlmostEqual(thin.number("gw_aerosol_cold_gap"), 1.6)
+        self.assertAlmostEqual(thin.number("gw_aerosol_haze_gap"), 0.1)
+        deep = World(3.0, {"gw_g_aerosol_mask": 1.5}, {"gw_aerosol_pref": 2.5})
+        self.assertAlmostEqual(deep.number("gw_aerosol_haze_gap"), 1.0)
+        objects = _text(TRIGGERS).split("\ngw_aerosol_objects_to_haze = {", 1)[1].split("\n}", 1)[0]
+        self.assertIn("gw_aerosol_haze_gap >= gw_aerosol_objection_min_gap", objects)
+        self.assertIn("value = gw_aerosol_haze_gap", _text(GOAL).split("gw_aerosol_objection_loss = {", 1)[1])
 
     def test_the_figures_in_the_hover(self):
         values = load(GOAL)
@@ -375,6 +445,31 @@ class TreatyTest(unittest.TestCase):
         self.assertIn("scope:gw_haze_claimant = { add_treasury = scope:gw_haze_bill gw_haze_accept_effect = yes", events)
         objects = self.triggers.split(" gw_aerosol_objects_to_haze = {", 1)[1]
         self.assertIn("NOT = { has_variable = gw_haze_accepted }", objects[:600])
+
+    def test_a_ban_binds_the_signers_subjects(self):
+        self.assertIn("OR = { gw_aerosol_signed_ban = yes any_overlord_or_above = { gw_aerosol_signed_ban = yes } }", self.triggers)
+        self.assertIn("gw_aerosol_signed_ban = no } if = { limit = { gw_aerosol_own_effort > 0 } "
+                      "post_notification = gw_aerosol_bound_by_overlord_notice } "
+                      "else = { post_notification = gw_aerosol_ended_by_overlord_notice }", self.effects)
+        # Only the signer's own treaty keeps the article open to renegotiation.
+        self.assertIn("OR = { gw_policy_aerosol_injection_active = yes gw_aerosol_signed_ban = yes }", self.articles)
+
+    def test_the_events_test_again_when_due(self):
+        """A country may have accepted the haze, consented or begun to fly its own while the event waited."""
+        events = " ".join(strip_comments(_text("events/te_geoengineering_events.txt")).split())
+        self.assertIn("gw_haze_flier_flies = yes gw_haze_rains_may_fail = yes }", events)
+        self.assertIn("gw_aerosol_objects_to_haze = yes NOT = { gw_aerosol_consents_to = { FLIER = scope:gw_haze_flier } } }",
+                      events)
+        self.assertIn("gw_haze_rains_may_fail = yes", self.effects)
+        rains = self.triggers.split(" gw_haze_rains_may_fail = {", 1)[1].split(" } gw_", 1)[0]
+        for line in ("has_variable = gw_haze_accepted", "gw_policy_aerosol_injection_active = yes",
+                     "FLIER = scope:gw_haze_flier"):
+            self.assertIn(line, rains)
+
+    def test_a_flier_gets_one_bill_and_hears_of_a_protest(self):
+        bill = self.effects.split(" gw_haze_send_bill_effect = {", 1)[1]
+        self.assertTrue(bill.strip().startswith("if = { limit = { gw_haze_flier_can_be_billed = yes }"))
+        self.assertEqual(_text("events/te_geoengineering_events.txt").count("post_notification = gw_haze_protest_notice"), 2)
 
     def test_both_articles_hide_behind_the_switch(self):
         shown = "visible = { te_geoengineering_politics_on = yes has_game_rule = global_warming_enabled }"
