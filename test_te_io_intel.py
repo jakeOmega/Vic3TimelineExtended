@@ -79,7 +79,7 @@ class SeatTest(unittest.TestCase):
 
     def test_its_names_keep_off_a_companions(self):
         base = flat(block(IO_VALUES, "te_io_name_base"))
-        self.assertIn("multiply = 100 if = { limit = { te_io_is_intel = yes } add = 200 }", base)
+        self.assertIn("multiply = 100 if = { limit = { OR = { te_io_is_intel = yes te_io_is_agency = yes } } add = 200 }", base)
         for n in (*range(1101, 1106), 1109, 1110):
             self.assertIn(f"te_io_nm_{n}", LOC)
 

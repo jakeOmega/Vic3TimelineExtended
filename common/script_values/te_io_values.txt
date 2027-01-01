@@ -227,13 +227,18 @@ te_io_power_4 = {
 }
 # The Church condemns at one strength.
 te_io_power_5 = { value = 1 }
-# What a name's code starts from: 100 for each purpose, and 1100 for shared intelligence, since the nine hundreds are a companion
+# What a name's code starts from: 100 for each purpose, and 1100 for shared intelligence and 1200 for a space agency, since the nine hundreds are a companion
 # mod's (te_io_name). Scope: organization.
 te_io_name_base = {
 	value = var:te_io_k
 	multiply = 100
 	if = {
-		limit = { te_io_is_intel = yes }
+		limit = {
+			OR = {
+				te_io_is_intel = yes
+				te_io_is_agency = yes
+			}
+		}
 		add = 200
 	}
 }
@@ -663,7 +668,7 @@ te_io_why_shared = {
 		max = 40
 	}
 }
-# A rival among the members keeps it out of a common defense or shared intelligence, whichever of the two
+# A rival among the members keeps it out of a common defense, shared intelligence or a space agency, whichever of the two
 # declared it.
 te_io_why_rival = {
 	value = 0
@@ -673,6 +678,7 @@ te_io_why_rival = {
 				OR = {
 					te_io_does = { K = 1 }
 					te_io_does = { K = 9 }
+					te_io_does = { K = 10 }
 				}
 			}
 		}
@@ -808,6 +814,54 @@ te_io_why_intel = {
 		}
 	}
 }
+# What it gains by a shared agency: a program it couldn't pay for alone, against its share of the bill. One that has been to Mars, or a great power
+# that pays for its own, has little use for it. Scope: country, with scope:te_io_o.
+te_io_why_agency = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_agency = yes } }
+		add = 15
+		if = {
+			limit = { sr_may_race = no }
+			add = -100
+		}
+		if = {
+			limit = { gold_reserves <= 0 }
+			add = -40
+		}
+		if = {
+			limit = { has_variable = sr_completed_mars_landing }
+			# A member goes its own way once it can pay for colonies.
+			if = {
+				limit = {
+					OR = {
+						te_io_outsider = yes
+						sr_ai_mission_room_solar >= 0
+					}
+				}
+				add = -100
+			}
+		}
+		else_if = {
+			limit = { te_io_sa_next_room < 0 }
+			add = 20
+		}
+		else_if = {
+			limit = { country_rank >= rank_value:great_power }
+			add = -50
+		}
+		if = {
+			limit = {
+				te_io_sa_expected_share > te_io_sa_purse_twice
+			}
+			add = -100
+		}
+		else_if = {
+			limit = { te_io_sa_expected_share > te_io_sa_purse }
+			add = -40
+		}
+	}
+}
 # The years it has sat there, and the outsider that the members of a common defense fear together (te_io_loyalty_values.txt).
 te_io_why_years = {
 	value = 0
@@ -839,6 +893,7 @@ te_io_st_need = {
 	add = te_io_why_relief
 	add = te_io_why_joint
 	add = te_io_why_intel
+	add = te_io_why_agency
 }
 
 # What speaks against it. Another of the same purpose, unless this one has the better bonus or
@@ -1609,6 +1664,14 @@ te_io_op_rel = {
 			multiply = 0.2
 		}
 	}
+	# So is a mission or a missions rule; a host is judged by who it is.
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 11 }
+		add = {
+			value = "relations(scope:te_io_subj)"
+			multiply = 0.2
+		}
+	}
 	# An embargo keeps relations down by itself, so they count for less in lifting one.
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 8 }
@@ -1755,6 +1818,10 @@ te_io_op_need = {
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 10 }
 		add = te_io_rc_view
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 11 }
+		add = te_io_sa_view
 	}
 	# An applicant to shared intelligence is worth what its agency knows.
 	else_if = {
@@ -2405,6 +2472,7 @@ te_io_pk_count = {
 	add = te_io_pk_7_now
 	add = te_io_pk_8_now
 	add = te_io_pk_9_now
+	add = te_io_pk_10_now
 }
 # The parts of the world chosen: the founder's own continent whole, or, narrowed (te_io_pf), its own
 # part of it; and any others.

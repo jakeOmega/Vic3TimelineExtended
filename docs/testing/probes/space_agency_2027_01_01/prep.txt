@@ -1,0 +1,17 @@
+debug_log = "QA ran: prep"
+c:GBR = { add_technology_researched = rocketry add_technology_researched = guided_missiles }
+c:ITA ?= { add_technology_researched = rocketry add_technology_researched = guided_missiles }
+c:FRA = {
+	add_technology_researched = rocketry
+	add_technology_researched = guided_missiles
+	if = {
+		limit = { sr_has_space_program = no }
+		capital = {
+			create_building = {
+				building = building_space_program
+				level = 1
+				activate_production_methods = { pm_earth_orbit }
+			}
+		}
+	}
+}

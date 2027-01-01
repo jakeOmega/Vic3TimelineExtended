@@ -1,0 +1,14 @@
+debug_log = "QA ran: pay_share"
+c:FRA = { set_variable = { name = te_io_sal value = 1 } }
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			te_io_is_agency = yes
+			var:te_io_f ?= c:GBR
+		}
+		save_scope_as = te_io_o
+		te_io_sa_split = yes
+		te_io_members_refresh = yes
+	}
+}
