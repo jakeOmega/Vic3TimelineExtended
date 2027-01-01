@@ -1,0 +1,608 @@
+﻿# ============================================================================
+# CONGRESSES AND THE BERLIN CONFERENCE: effects
+# (docs/systems/mod_systems/congresses.md)
+# ============================================================================
+# THIS BUILD MOVES NOTHING. te_bc_draft works the conference out as the AI would play
+# it, writes it to debug.log as TE_BC lines and clears up after itself, all in one day.
+# A region is named from inside one of its states, the form known to print.
+# From the console, in any game: effect te_bc_draft = yes
+#
+# THE MEETING (te_cong_), whatever it is about
+#   global list te_cong_seats   the delegations
+#   global list te_cong_sides   who a neutral must get on with, for one ruling
+#   te_cong_host, te_cong_largest, te_cong_navy_top   globals
+#   on a country: te_cong_stake (what it has at stake, set by the agenda; absent is
+#   nothing), te_cong_standing, te_cong_claims, te_cong_case, te_cong_liked
+# THE AGENDA FOR AFRICA (te_bc_)
+#   te_bc_held   it has met. The only thing left behind.
+#   on a country: te_bc_land, _people, _works, _sphere, _bid, _bid_near
+#   on a state region: te_bc_holder, _foot, _staked, _disputed, _objected, list
+#   te_bc_neighbors; global list te_bc_open
+# ============================================================================
+
+# ---- the meeting --------------------------------------------------------------
+
+# Scope: none, after the agenda has listed te_cong_seats and set te_cong_stake on every
+# country with one. Standing, and the host: the strongest great power with nothing at
+# stake, else the strongest that isn't the largest.
+te_cong_open = {
+	set_global_variable = { name = te_cong_navy_top value = 0 }
+	every_in_global_list = {
+		variable = te_cong_seats
+		if = {
+			limit = { naval_power_projection > global_var:te_cong_navy_top }
+			set_global_variable = { name = te_cong_navy_top value = naval_power_projection }
+		}
+	}
+	every_in_global_list = {
+		variable = te_cong_seats
+		set_variable = { name = te_cong_standing value = te_cong_standing_calc }
+	}
+	ordered_in_global_list = {
+		variable = te_cong_seats
+		limit = { has_variable = te_cong_stake }
+		order_by = var:te_cong_stake
+		max = 1
+		set_global_variable = { name = te_cong_largest value = this }
+	}
+	ordered_country = {
+		limit = {
+			te_cong_sovereign = yes
+			country_rank >= rank_value:great_power
+			NOT = { has_variable = te_cong_stake }
+			is_at_war = no
+			in_default = no
+		}
+		order_by = prestige
+		max = 1
+		set_global_variable = { name = te_cong_host value = this }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cong_host } }
+		ordered_country = {
+			limit = {
+				te_cong_sovereign = yes
+				country_rank >= rank_value:great_power
+				NOT = { this = global_var:te_cong_largest }
+				is_at_war = no
+				in_default = no
+			}
+			order_by = prestige
+			max = 1
+			set_global_variable = { name = te_cong_host value = this }
+		}
+	}
+}
+
+# Scope: any, after the sides are in te_cong_sides. Saves scope:te_cong_pick, the neutral
+# the sides like best, or leaves it unset.
+te_cong_pick_neutral = {
+	clear_saved_scope = te_cong_pick
+	every_country = {
+		limit = { te_cong_neutral = yes }
+		save_scope_as = te_cong_cand
+		set_variable = { name = te_cong_liked value = 0 }
+		every_in_global_list = {
+			variable = te_cong_sides
+			save_scope_as = te_cong_side
+			scope:te_cong_cand = {
+				change_variable = { name = te_cong_liked add = "relations(scope:te_cong_side)" }
+			}
+		}
+	}
+	ordered_country = {
+		limit = { has_variable = te_cong_liked }
+		order_by = var:te_cong_liked
+		max = 1
+		save_scope_as = te_cong_pick
+		debug_log = "TE_BC:     neutral asked first: [THIS.GetCountry.GetTagName], relations with the sides add up to [THIS.ScriptValue('te_bc_log_liked')|0]"
+	}
+	every_country = {
+		limit = { has_variable = te_cong_liked }
+		remove_variable = te_cong_liked
+	}
+}
+
+# Scope: any, with te_cong_case set on the sides in te_cong_sides. What an AI host would
+# do. $NEUTRAL$ yes or no: is there a foothold a neutral could be given?
+te_cong_rule = {
+	ordered_in_global_list = {
+		variable = te_cong_sides
+		order_by = var:te_cong_case
+		max = 1
+		save_scope_as = te_cong_first
+	}
+	ordered_in_global_list = {
+		variable = te_cong_sides
+		limit = { NOT = { this = scope:te_cong_first } }
+		order_by = var:te_cong_case
+		max = 1
+		save_scope_as = te_cong_second
+	}
+	every_in_global_list = {
+		variable = te_cong_sides
+		debug_log = "TE_BC:     side [THIS.GetCountry.GetTagName], case [THIS.ScriptValue('te_bc_log_case')|1]"
+	}
+	if = {
+		limit = {
+			always = $NEUTRAL$
+			scope:te_cong_first.var:te_cong_case < {
+				value = scope:te_cong_second.var:te_cong_case
+				add = te_cong_clear_lead
+			}
+		}
+		te_cong_pick_neutral = yes
+		if = {
+			limit = { NOT = { exists = scope:te_cong_pick } }
+			debug_log = "TE_BC:     too close to call and no neutral to be had"
+		}
+	}
+	else = {
+		scope:te_cong_first = {
+			debug_log = "TE_BC:     an AI host gives it to [THIS.GetCountry.GetTagName]"
+		}
+	}
+}
+
+# ---- the agenda for Africa: the day ---------------------------------------------
+
+# Scope: none.
+te_bc_draft = {
+	te_bc_clear = yes
+	set_global_variable = te_bc_held
+	set_global_variable = { name = te_bc_n_regions value = 0 }
+	set_global_variable = { name = te_bc_n_links value = 0 }
+	set_global_variable = { name = te_bc_n_matters value = 0 }
+	debug_log = "TE_BC: the draft begins. Nothing in it changes the game"
+	every_country = {
+		limit = { te_bc_invited = yes }
+		save_scope_as = te_bc_c
+		add_to_global_variable_list = { name = te_cong_seats target = this }
+		if = {
+			limit = { te_bc_in_regions = { COUNT = 1 } }
+			set_variable = { name = te_cong_stake value = te_bc_regions_calc }
+		}
+	}
+	te_cong_open = yes
+	global_var:te_cong_host ?= {
+		debug_log = "TE_BC: host [THIS.GetCountry.GetTagName]"
+	}
+	every_in_global_list = {
+		variable = te_cong_seats
+		set_variable = { name = te_cong_claims value = te_bc_claims_calc }
+		debug_log = "TE_BC: seat [THIS.GetCountry.GetTagName], regions [THIS.ScriptValue('te_bc_log_stake')|0], standing [THIS.ScriptValue('te_bc_log_standing')|1], claims [THIS.ScriptValue('te_bc_log_claims')|0]"
+	}
+	every_state_region_in_subsaharan_africa = {
+		save_scope_as = te_bc_r
+		change_global_variable = { name = te_bc_n_regions add = 1 }
+		te_bc_read_region = yes
+	}
+	# Delegations pick in turns, one region a round each, all at once
+	while = {
+		count = 12
+		te_bc_round = yes
+	}
+	te_bc_object = yes
+	every_in_global_list = {
+		variable = te_bc_open
+		limit = {
+			NOT = { has_variable = te_bc_holder }
+			NOT = { has_variable = te_bc_disputed }
+		}
+		random_scope_state = {
+			debug_log = "TE_BC: nobody stakes [THIS.GetState.GetNameNoFormatting]"
+		}
+	}
+	if = {
+		limit = { global_var:te_bc_n_matters < te_bc_matters_min }
+		debug_log = "TE_BC: too few matters, this conference would not have met"
+	}
+	# The engine could fail to list neighbors or read navies without a word
+	# (written from inside a country: the pulse itself has no scope for a line to read)
+	global_var:te_cong_largest = {
+		if = {
+			limit = {
+				global_var:te_bc_n_regions > 0
+				global_var:te_bc_n_links > 0
+				global_var:te_cong_navy_top > 0
+			}
+			debug_log = "TE_SELF_CHECK OK berlin_draft regions=[THIS.ScriptValue('te_bc_log_g_regions')|0] links=[THIS.ScriptValue('te_bc_log_g_links')|0] navy=[THIS.ScriptValue('te_bc_log_g_navy')|0] matters=[THIS.ScriptValue('te_bc_log_g_matters')|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN berlin_draft regions=[THIS.ScriptValue('te_bc_log_g_regions')|0] links=[THIS.ScriptValue('te_bc_log_g_links')|0] navy=[THIS.ScriptValue('te_bc_log_g_navy')|0] matters=[THIS.ScriptValue('te_bc_log_g_matters')|0]"
+		}
+	}
+	debug_log = "TE_BC: the draft ends"
+	te_bc_clear = yes
+}
+
+# Scope: state region, saved as scope:te_bc_r. Split, held, open or none of these.
+te_bc_read_region = {
+	set_global_variable = { name = te_bc_t_land value = 0 }
+	set_global_variable = { name = te_bc_t_people value = 0 }
+	set_global_variable = { name = te_bc_t_works value = 0 }
+	set_global_variable = { name = te_bc_t_standing value = 0 }
+	clear_global_variable_list = te_cong_sides
+	clear_saved_scope = te_bc_w
+	every_in_global_list = {
+		variable = te_cong_seats
+		save_scope_as = te_bc_c
+		set_variable = { name = te_bc_land value = te_bc_land_calc }
+		set_variable = { name = te_bc_people value = te_bc_people_calc }
+		set_variable = { name = te_bc_works value = te_bc_works_calc }
+		set_variable = { name = te_bc_sphere value = te_bc_sphere_calc }
+		if = {
+			limit = { var:te_bc_land > 0 }
+			add_to_global_variable_list = { name = te_cong_sides target = this }
+			change_global_variable = { name = te_bc_t_land add = var:te_bc_land }
+			change_global_variable = { name = te_bc_t_people add = var:te_bc_people }
+			change_global_variable = { name = te_bc_t_works add = var:te_bc_works }
+			change_global_variable = { name = te_bc_t_standing add = var:te_cong_standing }
+		}
+	}
+	if = {
+		limit = {
+			any_in_global_list = {
+				variable = te_cong_sides
+				count >= 2
+			}
+		}
+		te_bc_split_region = yes
+	}
+	# One colonizer, or none and a protector
+	else = {
+		ordered_in_global_list = {
+			variable = te_cong_seats
+			limit = { var:te_bc_sphere > 0 }
+			order_by = {
+				value = var:te_bc_land
+				multiply = 1000
+				add = var:te_bc_sphere
+			}
+			max = 1
+			save_scope_as = te_bc_w
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = te_bc_disputed } }
+		if = {
+			limit = {
+				exists = scope:te_bc_w
+				scope:te_bc_w.var:te_bc_sphere >= {
+					value = num_provinces
+					multiply = te_bc_held_share
+				}
+			}
+			set_variable = { name = te_bc_holder value = scope:te_bc_w }
+			if = {
+				limit = {
+					te_bc_stateless_land > 0
+					scope:te_bc_w.var:te_bc_land >= {
+						value = num_provinces
+						multiply = 0.5
+					}
+				}
+				te_bc_corner = yes
+			}
+		}
+		else_if = {
+			limit = {
+				te_bc_stateless_land >= {
+					value = num_provinces
+					multiply = te_bc_open_share
+				}
+			}
+			te_bc_open_region = yes
+		}
+	}
+}
+
+# Scope: as above, two colonizers or more.
+te_bc_split_region = {
+	change_global_variable = { name = te_bc_n_matters add = 1 }
+	every_in_global_list = {
+		variable = te_cong_sides
+		set_variable = { name = te_cong_case value = te_bc_hold_calc }
+	}
+	ordered_in_global_list = {
+		variable = te_cong_sides
+		order_by = var:te_cong_case
+		max = 1
+		save_scope_as = te_bc_w
+	}
+	if = {
+		limit = { scope:te_bc_w.var:te_cong_case < te_cong_clear_case }
+		clear_saved_scope = te_bc_w
+		# A protected kingdom with more land than all the colonies breaks the tie
+		ordered_in_global_list = {
+			variable = te_cong_seats
+			limit = {
+				var:te_bc_sphere > {
+					value = var:te_bc_land
+					add = global_var:te_bc_t_land
+				}
+			}
+			order_by = {
+				value = var:te_bc_sphere
+				subtract = var:te_bc_land
+			}
+			max = 1
+			save_scope_as = te_bc_w
+		}
+	}
+	if = {
+		limit = { exists = scope:te_bc_w }
+		random_scope_state = {
+			debug_log = "TE_BC: split region [THIS.GetState.GetNameNoFormatting]"
+		}
+		scope:te_bc_w = {
+			debug_log = "TE_BC:     goes to [THIS.GetCountry.GetTagName]"
+		}
+		every_in_global_list = {
+			variable = te_cong_sides
+			debug_log = "TE_BC:     side [THIS.GetCountry.GetTagName], hold [THIS.ScriptValue('te_bc_log_case')|1]"
+		}
+		every_scope_state = {
+			limit = {
+				te_bc_colonial_land = yes
+				te_bc_of_any_power = yes
+				NOT = { te_bc_of = { POWER = scope:te_bc_w } }
+			}
+			if = {
+				limit = { owner.capital ?= this }
+				debug_log = "TE_BC:     stays, a capital: [THIS.GetState.GetOwner.GetTagName]"
+			}
+			else_if = {
+				limit = { is_under_colonization = yes }
+				debug_log = "TE_BC:     MOVES from [THIS.GetState.GetOwner.GetTagName], provinces [THIS.ScriptValue('te_bc_log_provinces')|0], people [THIS.ScriptValue('te_bc_log_people')|0], still being colonized"
+			}
+			else = {
+				debug_log = "TE_BC:     MOVES from [THIS.GetState.GetOwner.GetTagName], provinces [THIS.ScriptValue('te_bc_log_provinces')|0], people [THIS.ScriptValue('te_bc_log_people')|0]"
+			}
+		}
+	}
+	else = {
+		set_variable = te_bc_disputed
+		random_scope_state = {
+			debug_log = "TE_BC: DISPUTE over [THIS.GetState.GetNameNoFormatting]"
+		}
+		te_cong_rule = { NEUTRAL = yes }
+	}
+}
+
+# Scope: as above. scope:te_bc_w holds half of it and peoples without a state the rest.
+te_bc_corner = {
+	change_global_variable = { name = te_bc_n_matters add = 1 }
+	random_scope_state = {
+		debug_log = "TE_BC: last corner of [THIS.GetState.GetNameNoFormatting]"
+	}
+	scope:te_bc_w = {
+		debug_log = "TE_BC:     passes to [THIS.GetCountry.GetTagName]"
+	}
+	every_scope_state = {
+		limit = { te_bc_stateless = yes }
+		debug_log = "TE_BC:     provinces [THIS.ScriptValue('te_bc_log_provinces')|0], people [THIS.ScriptValue('te_bc_log_people')|0]"
+	}
+}
+
+# Scope: as above.
+te_bc_open_region = {
+	change_global_variable = { name = te_bc_n_matters add = 1 }
+	add_to_global_variable_list = { name = te_bc_open target = this }
+	if = {
+		limit = { exists = scope:te_bc_w }
+		set_variable = { name = te_bc_foot value = scope:te_bc_w }
+	}
+	every_neighbouring_state = {
+		limit = {
+			NOT = { state_region = scope:te_bc_r }
+			is_in_geographic_region = geographic_region_subsaharan_africa
+		}
+		state_region = {
+			save_scope_as = te_bc_n
+			scope:te_bc_r = {
+				if = {
+					limit = {
+						NOT = { is_target_in_variable_list = { name = te_bc_neighbors target = scope:te_bc_n } }
+					}
+					add_to_variable_list = { name = te_bc_neighbors target = scope:te_bc_n }
+					change_global_variable = { name = te_bc_n_links add = 1 }
+				}
+			}
+		}
+	}
+}
+
+# ---- the agenda for Africa: the stakes ------------------------------------------
+
+# Scope: none. Each delegation with a claim left bids for the nearest region, then each
+# region goes to the only bidder, to a clear case, or to the host.
+te_bc_round = {
+	every_in_global_list = {
+		variable = te_cong_seats
+		remove_variable = te_bc_bid
+		if = {
+			limit = { var:te_cong_claims >= 1 }
+			save_scope_as = te_bc_c
+			ordered_in_global_list = {
+				variable = te_bc_open
+				limit = { te_bc_may_bid_here = yes }
+				order_by = te_bc_near
+				max = 1
+				save_scope_as = te_bc_r
+				scope:te_bc_c = {
+					set_variable = { name = te_bc_bid value = scope:te_bc_r }
+					set_variable = { name = te_bc_bid_near value = scope:te_bc_r.te_bc_near }
+				}
+			}
+		}
+	}
+	every_in_global_list = {
+		variable = te_bc_open
+		limit = {
+			NOT = { has_variable = te_bc_holder }
+			NOT = { has_variable = te_bc_disputed }
+		}
+		save_scope_as = te_bc_r
+		clear_global_variable_list = te_cong_sides
+		set_global_variable = { name = te_bc_t_near value = 0 }
+		set_global_variable = { name = te_bc_t_standing value = 0 }
+		every_in_global_list = {
+			variable = te_cong_seats
+			limit = { var:te_bc_bid ?= scope:te_bc_r }
+			add_to_global_variable_list = { name = te_cong_sides target = this }
+			change_global_variable = { name = te_bc_t_near add = var:te_bc_bid_near }
+			change_global_variable = { name = te_bc_t_standing add = var:te_cong_standing }
+		}
+		if = {
+			limit = {
+				any_in_global_list = {
+					variable = te_cong_sides
+					always = yes
+				}
+			}
+			every_in_global_list = {
+				variable = te_cong_sides
+				set_variable = { name = te_cong_case value = te_bc_case_calc }
+			}
+			ordered_in_global_list = {
+				variable = te_cong_sides
+				order_by = var:te_cong_case
+				max = 1
+				save_scope_as = te_bc_w
+			}
+			if = {
+				limit = {
+					OR = {
+						scope:te_bc_w.var:te_cong_case >= te_cong_clear_case
+						NOT = {
+							any_in_global_list = {
+								variable = te_cong_sides
+								count >= 2
+							}
+						}
+					}
+				}
+				set_variable = { name = te_bc_holder value = scope:te_bc_w }
+				set_variable = te_bc_staked
+				random_scope_state = {
+					debug_log = "TE_BC: stake on [THIS.GetState.GetNameNoFormatting]"
+				}
+				scope:te_bc_w = {
+					change_variable = { name = te_cong_claims add = -1 }
+					debug_log = "TE_BC:     by [THIS.GetCountry.GetTagName], claims left [THIS.ScriptValue('te_bc_log_claims')|0]"
+				}
+				every_in_global_list = {
+					variable = te_cong_sides
+					limit = { NOT = { this = scope:te_bc_w } }
+					debug_log = "TE_BC:     ahead of [THIS.GetCountry.GetTagName], case [THIS.ScriptValue('te_bc_log_case')|1]"
+				}
+			}
+			else = {
+				set_variable = te_bc_disputed
+				every_in_global_list = {
+					variable = te_cong_sides
+					change_variable = { name = te_cong_claims add = -1 }
+				}
+				random_scope_state = {
+					debug_log = "TE_BC: DISPUTE over the stake on [THIS.GetState.GetNameNoFormatting]"
+				}
+				if = {
+					limit = { has_variable = te_bc_foot }
+					te_cong_rule = { NEUTRAL = yes }
+				}
+				else = {
+					te_cong_rule = { NEUTRAL = no }
+				}
+			}
+		}
+	}
+}
+
+# Scope: none. Each delegation, strongest first, may object once, to the largest stake
+# it minds. The host then confirms the stake or gives the region to a neutral.
+te_bc_object = {
+	ordered_in_global_list = {
+		variable = te_cong_seats
+		limit = { te_bc_colonizes = yes }
+		order_by = var:te_cong_standing
+		max = 20
+		check_range_bounds = no
+		save_scope_as = te_bc_c
+		ordered_in_global_list = {
+			variable = te_bc_open
+			limit = { te_bc_may_object_here = yes }
+			order_by = num_provinces
+			max = 1
+			set_variable = te_bc_objected
+			random_scope_state = {
+				debug_log = "TE_BC: OBJECTION to the stake on [THIS.GetState.GetNameNoFormatting]"
+			}
+			var:te_bc_holder = { save_scope_as = te_bc_w }
+			clear_global_variable_list = te_cong_sides
+			add_to_global_variable_list = { name = te_cong_sides target = scope:te_bc_w }
+			add_to_global_variable_list = { name = te_cong_sides target = scope:te_bc_c }
+			scope:te_bc_w = {
+				debug_log = "TE_BC:     held by [THIS.GetCountry.GetTagName]"
+			}
+			scope:te_bc_c = {
+				debug_log = "TE_BC:     objector [THIS.GetCountry.GetTagName]"
+			}
+			if = {
+				limit = {
+					global_var:te_cong_host ?= {
+						NOT = { this = scope:te_bc_c }
+						NOT = { this = scope:te_bc_w }
+						"relations(scope:te_bc_c)" > "relations(scope:te_bc_w)"
+					}
+				}
+				debug_log = "TE_BC:     an AI host upholds it"
+				te_cong_pick_neutral = yes
+			}
+			else = {
+				debug_log = "TE_BC:     an AI host confirms the stake"
+			}
+		}
+	}
+}
+
+# ---- clearing up --------------------------------------------------------------
+
+# Scope: none. Everything but te_bc_held.
+te_bc_clear = {
+	every_country = {
+		remove_variable = te_cong_stake
+		remove_variable = te_cong_standing
+		remove_variable = te_cong_claims
+		remove_variable = te_cong_case
+		remove_variable = te_cong_liked
+		remove_variable = te_bc_land
+		remove_variable = te_bc_people
+		remove_variable = te_bc_works
+		remove_variable = te_bc_sphere
+		remove_variable = te_bc_bid
+		remove_variable = te_bc_bid_near
+	}
+	every_state_region_in_subsaharan_africa = {
+		remove_variable = te_bc_holder
+		remove_variable = te_bc_foot
+		remove_variable = te_bc_staked
+		remove_variable = te_bc_disputed
+		remove_variable = te_bc_objected
+		clear_variable_list = te_bc_neighbors
+	}
+	clear_global_variable_list = te_cong_seats
+	clear_global_variable_list = te_cong_sides
+	clear_global_variable_list = te_bc_open
+	remove_global_variable = te_cong_host
+	remove_global_variable = te_cong_largest
+	remove_global_variable = te_cong_navy_top
+	remove_global_variable = te_bc_t_land
+	remove_global_variable = te_bc_t_people
+	remove_global_variable = te_bc_t_works
+	remove_global_variable = te_bc_t_standing
+	remove_global_variable = te_bc_t_near
+	remove_global_variable = te_bc_n_regions
+	remove_global_variable = te_bc_n_links
+	remove_global_variable = te_bc_n_matters
+}

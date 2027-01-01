@@ -52,6 +52,7 @@ SCAN_ROOTS = ["common", "events", "gui", "localization/english", "map_data", "gf
 # the entries the drift check diffs against `docs/auto_generated_files.md`.
 EXCLUDED_REGISTRY_GLOBS = [
     "common/ideologies/modified.txt",
+    "common/laws/ai_ig_bonus_law_injections.txt",
     "common/interest_groups/zz_te_ig_female_chance.txt",
     "common/interest_groups/zz_te_ig_attraction.txt",
     "common/interest_groups/00_devout.txt",

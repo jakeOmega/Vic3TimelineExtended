@@ -344,6 +344,9 @@ class UpdateWiringTest(unittest.TestCase):
         clear = clear[: clear.index("\n}")]
         for var in ("gw_g_aerosol_mask", "gw_g_reflector_inflow", "gw_g_reflector_nuclear"):
             self.assertIn(f"remove_global_variable = {var}", clear)
+        # The goods stop too, outside the block that runs once (rule switched off mid-game).
+        self.assertIn("\n\tevery_country = {\n\t\tlimit = { has_variable = gw_aerosol_effort }\n"
+                      "\t\tremove_variable = gw_aerosol_effort\n\t}", clear)
 
     def test_termination_shock_is_an_announcement(self):
         events = load(EVENTS)

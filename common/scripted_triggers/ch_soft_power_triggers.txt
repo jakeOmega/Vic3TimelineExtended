@@ -42,6 +42,17 @@ ch_act_festival_extra = {
 	}
 }
 
+# Country scope. An AI bloc leader that can hold the Cultural Accord's price
+# keeps its stock for it: it spent at 60% of its cap on lesser acts and never
+# reached it.
+ch_ai_saves_for_accord = {
+	is_ai = yes
+	is_power_bloc_leader = yes
+	NOT = { has_variable = ch_act_accord }
+	power_bloc ?= { num_mandates < ch_accord_mandate_max }
+	ch_soft_power_cap >= ch_cost_accord
+}
+
 ch_act_accord_extra = {
 	custom_tooltip = {
 		text = ch_act_bloc_leader_tt

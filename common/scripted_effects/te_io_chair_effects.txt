@@ -416,7 +416,7 @@ te_io_ai_order = {
 			scope:te_io_o = { te_io_rule_stands = no }
 			te_io_op_need >= te_io_order_at
 		}
-		te_io_rule_move = yes
+		te_io_ai_rule_move = yes
 	}
 	else = {
 		scope:te_io_o = {

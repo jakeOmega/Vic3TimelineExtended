@@ -47,7 +47,7 @@ end_aerosol_injection = {  # REVIEWED 2026-12-24 (involvement): an imposed restr
 			text = gw_ban_source_flies_tt
 			OR = {
 				gw_policy_aerosol_injection_active = yes
-				gw_aerosol_bound_to_end = yes
+				gw_aerosol_signed_ban = yes
 			}
 		}
 		custom_tooltip = {

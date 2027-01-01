@@ -43,13 +43,15 @@ ch_soft_power_monthly = {
 				set_variable = { name = ch_soft_power value = ch_soft_power_cap }
 			}
 		}
-		# The AI spends on itself once its stock is nearly full: a trailing
+		# The AI spends on itself once its stock is nearly full, unless it saves
+		# for the Cultural Accord (ch_ai_saves_for_accord, taken below): a trailing
 		# country on a Cultural Renaissance, an infamous one at peace on
 		# Rehabilitation, any other bloc member on a Bloc Cultural Festival. Its acts
 		# abroad are the diplomatic actions' own.
 		if = {
 			limit = {
 				is_ai = yes
+				ch_ai_saves_for_accord = no
 				var:ch_soft_power >= {
 					value = ch_soft_power_cap
 					multiply = 0.9

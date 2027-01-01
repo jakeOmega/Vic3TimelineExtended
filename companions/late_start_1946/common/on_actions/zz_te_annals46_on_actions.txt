@@ -82,6 +82,20 @@ te_annals46_month = {
 			}
 		}
 
+		# Home rule came on April 1, 1948, if the Løgting was dissolved in 1946
+		if = {
+			limit = {
+				game_date >= 1948.4.1
+				c:DEN ?= { has_variable = te_annals46_home_rule_promised }
+			}
+			c:DEN = {
+				remove_variable = te_annals46_home_rule_promised
+				s:STATE_ICELAND.region_state:DEN ?= {
+					add_modifier = { name = te_annals46_home_rule months = 120 }
+				}
+			}
+		}
+
 		# Byrnes handed Rasmussen the memorandum on December 14, 1946. An American player is asked what it should say, and Denmark
 		# hears that, whoever plays it. Otherwise a Danish player finds the offer on the table
 		if = {

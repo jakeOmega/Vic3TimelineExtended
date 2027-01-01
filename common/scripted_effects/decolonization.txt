@@ -2550,6 +2550,7 @@ decol_free_offered_subject = {
 	scope:decol_offer_subject = {
 		post_notification = colonial_independence_granted_notice
 		decol_clear_subject_pressure = yes
+		te_sg_clear_land = yes		# a promised date is met early
 		decol_mark_former_colony = { OVERLORD = root }
 		make_independent = yes
 	}

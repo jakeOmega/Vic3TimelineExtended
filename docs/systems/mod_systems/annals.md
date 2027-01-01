@@ -34,15 +34,15 @@ may be before the chamber for only a few months.
 | Event | When it can come | After | Weight |
 |---|---|---|---|
 | `te_annals.1` A Tax on the Childless | A traditional or pro-natalist family law, and a shrinking population or a generation lost in a war less than six years ago | The Soviet Union, from 1941 to its end, and Poland from 1946 | 12 |
-| `te_annals.2` Half of Everything | A war ended less than five years ago and two states lie in ruins, in a country where property is private | West Germany, 1952 | 25 |
+| `te_annals.2` Half of Everything | A war ended less than five years ago and two states lie in ruins, in a country where property is private. The 1946 start counts the world war until May 1950 | West Germany, 1952 | 25 |
 | `te_annals.3` The Clergy and the Minister | Charity hospitals, and public health insurance being enacted against a clergy that matters | Ireland, 1951 | monthly |
 | `te_annals.4` Peanuts by the Million Acres, then `.5` Less Than the Seed (7 in 10) or `.6` Oil for Every Kitchen (3 in 10) | One of the fifteen richest countries, with Mechanized Farming and a thinly farmed hot colony | Britain in Tanganyika, 1947 to 1951 | 6 |
 | `te_annals.7` The Drinker's Booklet | Before 1946. Identification Documents, a clergy that matters, and no Muslim state religion | Sweden, 1919 to 1955 | 3 |
 | `te_annals.8` The Match Factory | Before 1946. Chemical works, without Worker Protections, before Plastics | Finland's ban of 1872, the treaty of 1906 | 2 |
-| `te_annals.9` The Week Without Sunday | Before 1946. Command Economy and Shift Work | The Soviet Union, 1929 | 12 |
+| `te_annals.9` The Week Without Sunday | Before 1946. Command Economy and Shift Work, in a Christian or atheist country | The Soviet Union, 1929 | 12 |
 | `te_annals.10` Everyone Needs a Surname | Before 1946. Central Archives, and a primary culture without hereditary surnames | Japan 1875, Siam 1913, Persia 1925, Turkey 1934 | 3 |
-| `te_annals.11` An Island of Droppings | Before 1946. Intensive Agriculture but not Nitrogen Fixation, a port, and a small coastal country where we have an interest | The American act of 1856 | 2 |
-| `te_annals.12` The Village Nobody Owned | Before 1946. Prussia or Germany with the Rhineland, Belgium with Wallonia | Neutral Moresnet, 1816 to 1920 | 3 |
+| `te_annals.11` An Island of Droppings | Before 1946. Intensive Agriculture but not Nitrogen Fixation, a port, and a small coastal country where we have an interest, outside Europe, Canada and northern Asia | The American act of 1856 | 2 |
+| `te_annals.12` The Village Nobody Owned | 1888 to 1945. Prussia or Germany with North Rhine, Belgium with Wallonia | Neutral Moresnet, 1816 to 1920 | 3 |
 | `te_annals.13` A Man With a Red Flag | Before 1946. Railways and the first car works, before Paved Roads | Britain, 1865 to 1896 | 6 |
 | `te_annals.14` Everyone to the Right | Paved Roads, car works and a neighbor, in one of eight countries that did drive on the left. Sweden until 1967, the others before 1946 | Sweden, 1967 | 6 |
 | `te_annals.15` The Commission's Report | The United Nations exists, in a small country with serfdom or slavery | Liberia, 1930 | 15 |
