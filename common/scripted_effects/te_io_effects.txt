@@ -2181,12 +2181,12 @@ te_io_motion_close = {
 		else_if = {
 			limit = { te_io_carried = yes }
 			te_io_record = { C = 1 }
-			te_io_tell_members = { MSG = te_io_msg_carried }
+			te_io_tell_vote_members = { HOW = carried }
 			set_variable = { name = te_io_mc value = 6 }
 			if = {
 				limit = { var:te_io_mt = 1 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				set_variable = { name = te_io_mc value = 1 }
-				te_io_tell_applicant = { MSG = te_io_msg_carried }
+				te_io_tell_vote_applicant = { HOW = carried }
 				if = {
 					limit = { scope:te_io_c = { te_io_may_sit = yes } }
 					te_io_join = yes
@@ -2242,7 +2242,7 @@ te_io_motion_close = {
 		}
 		else = {
 			te_io_record = { C = 0 }
-			te_io_tell_members = { MSG = te_io_msg_failed }
+			te_io_tell_vote_members = { HOW = failed }
 			# The members won't be asked for more again soon (te_io_asked_lately).
 			if = {
 				limit = {
@@ -2255,7 +2255,7 @@ te_io_motion_close = {
 			}
 			if = {
 				limit = { var:te_io_mt = 1 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
-				te_io_tell_applicant = { MSG = te_io_msg_failed }
+				te_io_tell_vote_applicant = { HOW = failed }
 			}
 			# The AI doesn't move to expel it again soon (te_io_spared_lately).
 			if = {
@@ -4049,6 +4049,35 @@ te_io_ev_copy = {
 te_io_tell = {
 	te_io_ev_set = yes
 	post_notification = $MSG$
+}
+# How a vote ended ($HOW$: carried or failed), as the player chose under Popups (te_pop_io_votes,
+# popup_settings.md): in the feed, on screen (0) or not at all (2). Scope: country, a player.
+te_io_tell_vote = {
+	if = {
+		limit = { te_pop_now_io_votes = 0 }
+		te_io_tell = { MSG = te_io_msg_$HOW$_toast }
+	}
+	else_if = {
+		limit = { te_pop_now_io_votes = 1 }
+		te_io_tell = { MSG = te_io_msg_$HOW$ }
+	}
+}
+te_io_tell_vote_members = {
+	scope:te_io_o = {
+		every_in_list = {
+			variable = te_io_m
+			limit = { is_player = yes }
+			te_io_tell_vote = { HOW = $HOW$ }
+		}
+	}
+}
+te_io_tell_vote_applicant = {
+	scope:te_io_c = {
+		if = {
+			limit = { is_player = yes }
+			te_io_tell_vote = { HOW = $HOW$ }
+		}
+	}
 }
 # The country a motion to admit was about, which sits in no list to be told from.
 te_io_tell_applicant = {

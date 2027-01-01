@@ -211,6 +211,63 @@ types te_popup_settings_types
 					}
 				}
 			}
+			te_pop_row = {
+				visible = "[GetScriptedGui('te_pop_row_io_votes_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				blockoverride "row_name" {
+					text = "te_pop_name_io_votes"
+					tooltip = "te_pop_name_io_votes_tt"
+				}
+				blockoverride "row_buttons" {
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 90 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)40' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_io_votes'), '(CFixedPoint)0' )]"
+							tooltip = "te_pop_screen_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_screen"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 110 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)41' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_io_votes'), '(CFixedPoint)1' )]"
+							tooltip = "te_pop_notice_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_notice"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 80 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)42' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_io_votes'), '(CFixedPoint)2' )]"
+							tooltip = "te_pop_none_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_none"
+						}
+					}
+				}
+			}
 		}
 	}
 }

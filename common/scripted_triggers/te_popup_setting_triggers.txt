@@ -6,9 +6,12 @@ te_pop_shows_reb_start = { te_reb_on = yes }
 
 te_pop_shows_debris = { sr_space_race_on = yes te_debris_uses_orbit = yes }
 
+te_pop_shows_io_votes = { te_io_on = yes }
+
 te_pop_any = {
 	OR = {
 		te_pop_shows_debris = yes
+		te_pop_shows_io_votes = yes
 		te_pop_shows_px_stake = yes
 		te_pop_shows_reb_start = yes
 	}

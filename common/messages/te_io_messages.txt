@@ -33,6 +33,20 @@ te_io_msg_failed = {
 	color = neutral
 }
 
+# The same two on screen, for a player who asks for it under Popups (te_io_tell_vote).
+te_io_msg_carried_toast = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = toast
+	color = neutral
+}
+te_io_msg_failed_toast = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = toast
+	color = neutral
+}
+
 # We were attacked, and one of ours has asked its members to stand with us.
 te_io_msg_called = {
 	type = country

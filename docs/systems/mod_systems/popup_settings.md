@@ -2,7 +2,7 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-The player chooses, for each kind of event that has a row, whether it comes as its popup, as a notification or not at all (owner, 2026-12-28). The window is `te_popup_settings_popup` (`gui/te_popup_settings.gui`), opened by Popups beside Map Room in the Timeline Extended window. The button hides while no row shows, so it would go with Rebellions and Proxy Warfare. Seen in game 2026-12-28. Tests: `test_popup_settings.py`.
+The player chooses, for each kind of event that has a row, whether it comes as its popup, as a notification or not at all (owner, 2026-12-28). The window is `te_popup_settings_popup` (`gui/te_popup_settings.gui`), opened by Popups beside Map Room in the Timeline Extended window. The button hides while no row shows, so it would go with Organizations, Rebellions, Proxy Warfare and orbital debris. Seen in game 2026-12-28. Tests: `test_popup_settings.py`.
 
 ## How It Works
 
@@ -13,6 +13,7 @@ The player chooses, for each kind of event that has a row, whether it comes as i
 | `px_stake` | `te_px.1`, Whose War Is It? | we arm neither; Send Arms stays in the diplomatic actions |
 | `reb_start` | `te_reb.1`, The Rising | Hold the Towns; the entry's four answers |
 | `debris` | none: `te_sat_campaign_notice` and `te_debris_climb_notice` | Orbital debris: a notification or neither, so no `te_pop_tell` (`satellites.md`) |
+| `io_votes` | none: `te_io_tell_vote` | How an organization's vote ended: 0 a toast, absent the feed, 2 neither (Jake, 2027-01-01; `organizations.md`). No event, since its text would be overwritten by the next notice |
 
 ## Adding a Kind
 
