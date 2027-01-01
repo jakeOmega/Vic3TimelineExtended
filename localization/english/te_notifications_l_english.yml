@@ -372,6 +372,8 @@
  notification_gw_haze_bill_paid_notice_name:0 "Our Claim Over the Haze Is Paid"
  notification_gw_haze_bill_refused_notice_desc:0 "The country flying the largest haze refuses to pay for the harm we say it has done us."
  notification_gw_haze_bill_refused_notice_name:0 "Our Claim Over the Haze Is Refused"
+ notification_gw_haze_protest_notice_desc:0 "[SCOPE.sCountry('gw_haze_claimant').GetName] blames us for what our haze does to its climate. Our relations have fallen."
+ notification_gw_haze_protest_notice_name:0 "A Protest Against Our Haze"
  notification_headlines_nd_hydrogen_fielded_desc:0 "[SCOPE.sCountry('nd_leg_fielder').GetName] has set off the world's first hydrogen bomb. A warhead of this kind takes less than half the plutonium of the older design."
  notification_headlines_nd_hydrogen_fielded_name:0 "#b THE FIRST HYDROGEN BOMB IS TESTED #!"
  notification_headlines_nd_hydrogen_fielded_tooltip:0 "#header $notification_headlines_nd_hydrogen_fielded_name$#!\n$TOOLTIP_DELIMITER$\n$notification_headlines_nd_hydrogen_fielded_desc$"
