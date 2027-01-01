@@ -389,8 +389,8 @@ law_universal_basic_income = {
 			add = te_ai_unstaffed_institution_law_weight
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -460,8 +460,8 @@ law_post-scarcity = {
 			add = te_ai_unstaffed_institution_law_weight
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -5569,8 +5569,8 @@ law_protected_class = {
 	ai_enact_weight_modifier = {
 		value = 0
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -5649,8 +5649,8 @@ law_neocameralism = {
 			add = 750
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 
 	ai_impose_chance = {
@@ -5819,8 +5819,8 @@ law_direct_democracy = {
 			add = 750
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 
 	# Same weight as before: the old Council Republic multiplier could never
@@ -5883,8 +5883,8 @@ law_neocolonialism = {
 			add = te_ai_unstaffed_institution_law_weight
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 
 	ai_impose_chance = {
@@ -5986,8 +5986,8 @@ law_contracted_administration = {
 			add = 750
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -6064,8 +6064,8 @@ law_automated_bureaucracy = {
 			add = 750
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -6186,8 +6186,8 @@ law_algorithmic_governance = {
 			add = 750
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 
 	ai_impose_chance = {
@@ -6317,8 +6317,8 @@ law_liquid_democracy = {
 			add = 750
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 
 	# Spread from Universal Suffrage only, as vanilla's egalitarian agenda
@@ -6415,8 +6415,8 @@ law_private_military_contractors = {
 			add = 400
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -6490,8 +6490,8 @@ law_littoral_defense = {
 			add = 400
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -6568,8 +6568,8 @@ law_auxiliary_fleet = {
 			add = 400
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -6689,7 +6689,7 @@ law_private_policing = {
 			add = te_ai_unstaffed_institution_law_weight
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }

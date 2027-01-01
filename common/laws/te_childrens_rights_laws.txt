@@ -74,7 +74,7 @@ law_compulsory_secondary_education = {
 			add = te_ai_unstaffed_institution_law_weight
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }

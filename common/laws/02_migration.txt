@@ -49,8 +49,8 @@ law_no_migration_controls = {
 			add = 750
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -110,8 +110,8 @@ law_border_inspection = {
 			add = 750
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -152,8 +152,8 @@ law_guest_workers = {
 			add = 750
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -192,8 +192,8 @@ law_selective_immigration = {
 			add = 750
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -252,8 +252,8 @@ law_migration_controls = {
 			add = 1000
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -318,8 +318,8 @@ law_national_quotas = {
 			add = 750
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -380,7 +380,7 @@ law_closed_borders = {
 			add = 10000 # Top priority for Imperial Marriage JE is to enact this law
 		}
 
-		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
-		add = te_ai_union_bonus_law_weight
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }

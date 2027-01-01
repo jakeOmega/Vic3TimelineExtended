@@ -10,9 +10,9 @@
   half its own terms and 100 off the engine's base while the country holds No Workers' Rights, Child Labor Allowed
   or No Health System. A law in a vanilla group carries neither.
 
-- The unions' bonus. Every law an AI can pick reads te_ai_union_bonus_law_weight exactly once: the mod's own groups
+- The unions' bonus. Every law an AI can pick reads te_ai_ig_bonus_law_weight exactly once: the mod's own groups
   through te_ai_mod_law_group_offset, trap 3's three through their weights, every other law on a line of its field
-  (vanilla's in common/laws/ai_union_bonus_law_injections.txt, which gen_ai_union_bonus_laws.py writes).
+  (vanilla's in common/laws/ai_ig_bonus_law_injections.txt, which gen_ai_ig_bonus_laws.py writes).
 
 The numbers and why: docs/systems/mod_systems/ai.md § AI Law Weights: Literacy and the Mod's Groups, and
 § AI Law Weights: The Unions' Bonus.
@@ -28,7 +28,7 @@ from paradox_file_parser import ParadoxFileParser
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts/generators"))
-import gen_ai_union_bonus_laws as union_laws  # noqa: E402
+import gen_ai_ig_bonus_laws as union_laws  # noqa: E402
 
 LAW_FILES = sorted((ROOT / "common/laws").glob("*.txt"))
 LAW_GROUP_FILES = sorted((ROOT / "common/law_groups").glob("*.txt"))
@@ -202,7 +202,7 @@ class ModLawGroupHalving(unittest.TestCase):
                          "value = TE_AI_MOD_LAW_GROUP_FACTOR }")
         self.assertEqual(norm(block_text(text, "te_ai_mod_law_group_offset")),
                          "value = 0 if = { limit = { te_ai_social_laws_unreformed = yes } "
-                         "value = TE_AI_MOD_LAW_GROUP_CUT } add = te_ai_union_bonus_law_weight")
+                         "value = TE_AI_MOD_LAW_GROUP_CUT } add = te_ai_ig_bonus_law_weight")
 
     def test_the_trigger_names_the_three_unreformed_laws(self):
         text = strip_comments(TRIGGERS.read_text(encoding="utf-8-sig"))
@@ -268,16 +268,16 @@ class LiteracyLawWeights(unittest.TestCase):
     def test_schools_at_the_cap_child_labour_only_from_child_labor_allowed(self):
         self.assertEqual(norm(block_text(self.values, "te_ai_literacy_law_weight")),
                          "value = 0 if = { limit = { te_ai_research_at_innovation_cap = yes } "
-                         "value = TE_AI_LITERACY_LAW_WEIGHT } add = te_ai_union_bonus_law_weight")
+                         "value = TE_AI_LITERACY_LAW_WEIGHT } add = te_ai_ig_bonus_law_weight")
         # never from Compulsory Secondary Education, a step back (#629)
         self.assertEqual(norm(block_text(self.values, "te_ai_primary_school_law_weight")),
                          "value = 0 if = { limit = { te_ai_research_at_innovation_cap = yes "
                          "NOT = { has_law_or_variant = law_type:law_compulsory_secondary_education } } "
-                         "value = TE_AI_LITERACY_LAW_WEIGHT } add = te_ai_union_bonus_law_weight")
+                         "value = TE_AI_LITERACY_LAW_WEIGHT } add = te_ai_ig_bonus_law_weight")
         self.assertEqual(norm(block_text(self.values, "te_ai_end_child_labor_weight")),
                          "value = 0 if = { limit = { te_ai_research_at_innovation_cap = yes "
                          "has_law_or_variant = law_type:law_child_labor_allowed } value = TE_AI_LITERACY_LAW_WEIGHT } "
-                         "add = te_ai_union_bonus_law_weight")
+                         "add = te_ai_ig_bonus_law_weight")
 
     def test_the_cap_is_the_build_passs_share_with_a_cap_read(self):
         triggers = strip_comments(TRIGGERS.read_text(encoding="utf-8-sig"))
@@ -310,13 +310,13 @@ class LiteracyLawWeights(unittest.TestCase):
 # ---- the unions' bonus ------------------------------------------------------------------------------------------
 
 class UnionBonusWeights(unittest.TestCase):
-    LINE = ("add", "te_ai_union_bonus_law_weight")
+    LINE = ("add", "te_ai_ig_bonus_law_weight")
     # Vanilla's two laws without the field, and the two carriers no AI can enact.
     WITHOUT = {"law_subjecthood", "law_colonial_administration", "law_te_tax_code", "law_te_probe_carrier"}
 
     def test_the_generated_file_is_current(self):
         self.assertEqual(union_laws.build(), union_laws.OUT.read_text(encoding="utf-8-sig"),
-                         "run scripts/generators/gen_ai_union_bonus_laws.py")
+                         "run scripts/generators/gen_ai_ig_bonus_laws.py")
         self.assertLess(union_laws.OUT.name, "kai_")
 
     def test_every_law_reads_it_once(self):
@@ -354,16 +354,18 @@ class UnionBonusWeights(unittest.TestCase):
 
     def test_the_size_and_the_trigger(self):
         values = strip_comments(VALUES.read_text(encoding="utf-8-sig"))
-        for name, value in (("LAW_CUT", -150), ("SAFE_APPROVAL", 11), ("SAFE_APPROVAL_STRONG", 17)):
-            self.assertRegex(values, rf"(?m)^TE_AI_UNION_BONUS_{name} = {value}$")
-        self.assertEqual(norm(block_text(values, "te_ai_union_bonus_law_weight")), norm("""
-            value = 0 if = { limit = { te_ai_law_costs_union_bonus = yes } add = TE_AI_UNION_BONUS_LAW_CUT
-            if = { limit = { ig:ig_trade_unions = { is_powerful = yes } } multiply = 2 }
-            else_if = { limit = { ig:ig_trade_unions = { ig_counts_as_marginal = yes } } multiply = 0.5 } }"""))
-        trigger = norm(block_text(strip_comments(TRIGGERS.read_text(encoding="utf-8-sig")), "te_ai_law_costs_union_bonus"))
+        for name, value in (("UNION_BONUS_LAW_CUT", -40), ("IG_BONUS_SAFE_APPROVAL", 11), ("IG_BONUS_SAFE_APPROVAL_STRONG", 17)):
+            self.assertRegex(values, rf"(?m)^TE_AI_{name} = {value}$")
+        self.assertEqual(norm(block_text(values, "te_ai_ig_bonus_law_weight")), norm("""
+            value = 0 every_interest_group = { limit = { is_interest_group_type = ig_trade_unions
+            te_ai_law_costs_ig_bonus = yes } add = te_ai_ig_bonus_law_cut }"""))
+        self.assertEqual(norm(block_text(values, "te_ai_ig_bonus_law_cut")), norm("""
+            value = TE_AI_UNION_BONUS_LAW_CUT if = { limit = { is_powerful = yes } multiply = 2 }
+            else_if = { limit = { ig_counts_as_marginal = yes } multiply = 0.5 }"""))
+        trigger = norm(block_text(strip_comments(TRIGGERS.read_text(encoding="utf-8-sig")), "te_ai_law_costs_ig_bonus"))
         self.assertEqual(trigger.count("law = scope:law.type"), 2)      # scope:law is a law, the stance takes its type
-        self.assertIn("ig_approval < TE_AI_UNION_BONUS_SAFE_APPROVAL law_enactment_stance", trigger)
-        self.assertIn("ig_approval < TE_AI_UNION_BONUS_SAFE_APPROVAL_STRONG law_enactment_stance", trigger)
+        self.assertIn("ig_approval < TE_AI_IG_BONUS_SAFE_APPROVAL law_enactment_stance", trigger)
+        self.assertIn("ig_approval < TE_AI_IG_BONUS_SAFE_APPROVAL_STRONG law_enactment_stance", trigger)
 
     def test_vanilla_still_gives_the_bonus_and_forecasts_the_loss_this_way(self):
         common = ROOT / "vanilla_parsed/common"

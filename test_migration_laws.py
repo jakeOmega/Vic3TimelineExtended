@@ -59,7 +59,7 @@ class MigrationLawTests(unittest.TestCase):
         ours.parse_file(str(ROOT / FILE), apply_directives=False)
         for law in VANILLA:
             weight = ours.data[law][1]["ai_enact_weight_modifier"][1]
-            self.assertEqual(weight.pop("add"), ("=", "te_ai_union_bonus_law_weight"), law)
+            self.assertEqual(weight.pop("add"), ("=", "te_ai_ig_bonus_law_weight"), law)
             self.assertEqual(ours.data[law], snapshot[law], law)
         self.assertEqual([law for law, body in snapshot.items() if "'lawgroup_migration'" in str(body)], list(VANILLA))
 

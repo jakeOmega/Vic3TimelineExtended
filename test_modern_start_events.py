@@ -105,7 +105,7 @@ class ModernStartOldEvents(unittest.TestCase):
         self.assertEqual(len(weight), 1)
         self.assertIn(weight[0], re.sub(r"\s+", " ", ours), "copy the main mod's AI weight into our law")
         line = "\t\tcountry_legislative_override_capacity_add = 1\n"
-        union = "\t\tadd = te_ai_union_bonus_law_weight\n"
+        union = "\t\tadd = te_ai_ig_bonus_law_weight\n"
         self.assertEqual((ours.count(line), ours.count(union)), (1, 1))
         parser = ParadoxFileParser()
         with tempfile.TemporaryDirectory() as folder:
