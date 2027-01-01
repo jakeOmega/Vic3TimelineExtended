@@ -126,7 +126,7 @@ te_io_mod_poor = {
 te_io_mod_gift = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_expenses_add = 1
-	country_te_budget_expense_culture_add = 1
+	country_te_budget_expense_organizations_add = 1
 }
 # Condemned by the Church.
 te_io_mod_xfth = {
@@ -242,7 +242,7 @@ te_io_pm_failed = {
 te_io_mod_lgc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_expenses_add = 1
-	country_te_budget_expense_culture_add = 1
+	country_te_budget_expense_organizations_add = 1
 }
 # The tide: how much of the world has each cause's law, a point for each 5% (te_io_lg_tide).
 te_io_mod_t1 = {
@@ -291,7 +291,7 @@ te_io_mod_rch = {
 te_io_mod_rcd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_expenses_add = 1
-	country_te_budget_expense_culture_add = 1
+	country_te_budget_expense_organizations_add = 1
 }
 # For giving: once for a share, twice for double, and twice that with all three conventions kept.
 te_io_mod_rcg = {
@@ -340,7 +340,7 @@ te_io_rc_relief = {
 te_io_mod_jpd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_expenses_add = 1
-	country_te_budget_expense_culture_add = 1
+	country_te_budget_expense_organizations_add = 1
 }
 # Each finished work, times how well the member paid its part (te_io_jp_effort).
 te_io_mod_jp1 = {
@@ -372,6 +372,19 @@ te_io_mod_jp6 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_weekly_innovation_mult = 0.05
 	country_prestige_mult = 0.02
+}
+
+# ---- dues (te_io_dues_bill) ----
+# What it pays its organizations, and what they pay it: pounds a week, all of them together.
+te_io_mod_dud = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_organizations_add = 1
+}
+te_io_mod_dug = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_tax_income_add = 1
+	country_te_budget_income_organizations_add = 1
 }
 
 # ---- shared intelligence (te_io_intel_effects.txt) ----

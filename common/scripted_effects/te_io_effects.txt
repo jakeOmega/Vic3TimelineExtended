@@ -196,6 +196,7 @@ te_io_month = {
 			}
 		}
 	}
+	te_io_dues_bill = yes
 	every_country = {
 		limit = { has_variable = te_io_sao }
 		te_io_sa_collect = yes
@@ -3995,6 +3996,7 @@ te_io_teardown = {
 	te_io_jp_teardown = yes
 	te_io_si_teardown = yes
 	te_io_sa_teardown = yes
+	te_io_dues_bill = yes
 	every_country = {
 		limit = { has_variable = te_io_v_seat }
 		te_io_refresh = yes
