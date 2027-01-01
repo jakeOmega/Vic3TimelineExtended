@@ -132,8 +132,8 @@ te_io_jp_wealth = {
 te_io_jp_span = {
 	value = te_io_jp_years
 	if = {
-		limit = { has_variable = te_io_jpn }
-		value = var:te_io_jpn
+		limit = { has_variable = te_io_jpn }  # REVIEWED 2027-01-01: the 2026 start, a companion, sets it
+		value = var:te_io_jpn  # REVIEWED 2027-01-01: the 2026 start, a companion, sets it
 	}
 	min = te_io_jp_years
 }
