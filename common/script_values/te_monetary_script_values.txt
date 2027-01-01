@@ -72,7 +72,8 @@
 #                                                   `var:`, so it can never
 #                                                   return 'none'. Never removed,
 #                                                   like the rest.
-#   te_neutral_rate         1 to 6      HIDDEN      r*, the natural rate (§8)
+#   te_neutral_rate         -1 to 6     HIDDEN      r*, the natural rate (§8): 1 to
+#                                                   6, less te_mon_ageing_term
 #   te_neutral_error        +/-1.5      HIDDEN      the country's estimate error
 #                                                   (+/-0.5 under CBI); mandates
 #                                                   and the displayed band use
@@ -510,6 +511,51 @@ te_mon_era_base = {
 			}
 		}
 		subtract = 0.5
+	}
+}
+
+
+# --- What an old population takes off the neutral rate (§8) -----------------
+
+# An ageing country saves more and invests less, so its neutral rate is lower:
+#
+#   ageing_term = clamp( 12 x (share aged 65 and over - 0.10) , 0 , 2 )
+#
+# 0.12pp for each point of the population past a tenth. Published models put
+# ageing's pull on the euro area's rate at 1 to 1.5pp as its share rises from
+# 13% (1985) to 24% (2030). With the era base and the growth term this lands on
+# the central banks' own 2024-26 estimates: about 0.4 for the euro area (the ECB's
+# -0.5 to 0.5, or 1 with its widest models), -0.3 for Japan (the Bank of
+# Japan's -0.9 to 0.5). docs/audits/banking_cycle_simulation.md §33.
+#
+# Below a tenth it is exactly 0, which is every country before about 1900, and
+# the share is a yearly census figure of the country's own, not a date. Only
+# under Demographics: Full: Display Only promises no effects, and without the
+# census there is no share to read.
+#
+# Subtracted AFTER the neutral rate's own 1-to-6 clamp, so a young country's
+# rate is what it was before this existed, to the digit.
+te_mon_ageing_from = {
+	value = 0.1
+}
+
+te_mon_ageing_per_share = {
+	value = 12
+}
+
+te_mon_ageing_max = {
+	value = 2
+}
+
+te_mon_ageing_term = {
+	value = 0
+	if = {
+		limit = { te_demog_effects_run = yes }
+		value = te_demog_ms_old_share
+		subtract = te_mon_ageing_from
+		multiply = te_mon_ageing_per_share
+		min = 0
+		max = te_mon_ageing_max
 	}
 }
 

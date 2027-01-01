@@ -2849,7 +2849,7 @@ te_monetary_update_rate_paid = {
 # Scope: country.
 #
 #   real_rate    = policy_rate - headline_inflation
-#   neutral_rate = clamp( era_base + growth_term + walk , 1 , 6 )
+#   neutral_rate = clamp( era_base + growth_term + walk , 1 , 6 ) - ageing_term
 #   stance_gap   = clamp( real_rate - neutral_rate , -10 , +10 )   [0 if no dial]
 #
 # THE GAP IS REAL, NOT NOMINAL (§8). The neutral rate is a real rate, so the
@@ -2954,6 +2954,9 @@ te_monetary_update_stance = {
 		limit = { var:te_neutral_rate > 6 }
 		set_variable = { name = te_neutral_rate value = 6 }
 	}
+	# An old population's rate is lower, by up to 2pp: 0 until a tenth of the
+	# people are 65 or over. After the clamp, so it reaches under 1.
+	change_variable = { name = te_neutral_rate subtract = te_mon_ageing_term }
 
 	# --- the estimation error's bound ---------------------------------------
 	# Re-applied every month whether or not the walk advanced, so a country that
