@@ -128,7 +128,7 @@ te_io_rc_giving = {
 	}
 }
 # The same on the Red Cross's page, for the pressed button: a country whose overlord brought it gives nothing. Scope: country.
-te_io_rc_giving_now = {
+te_io_rc_giving_pressed = {
 	value = 0
 	if = {
 		limit = { te_io_rc_own_seat_now = yes }

@@ -133,9 +133,9 @@ class AppealTest(unittest.TestCase):
     def test_the_page_asks_nothing_of_who_pays_nothing(self):
         self.assertIn("te_io_rc_asked_now = yes", block(VALUES, "te_io_rc_share_now"))
         # The sentence on what we give is gone: the pressed button says it, so the value behind it has the seat test.
-        self.assertIn("limit = { te_io_rc_own_seat_now = yes }", flat(block(VALUES, "te_io_rc_giving_now")))
+        self.assertIn("limit = { te_io_rc_own_seat_now = yes }", flat(block(VALUES, "te_io_rc_giving_pressed")))
         gui = code("gui/te_organizations.gui")
-        self.assertEqual(gui.count("ScriptValue('te_io_rc_giving_now')"), 3)
+        self.assertEqual(gui.count("ScriptValue('te_io_rc_giving_pressed')"), 3)
         self.assertNotIn("ScriptValue('te_io_rc_giving')", gui)
 
     def test_the_share_and_the_need_add_up(self):
