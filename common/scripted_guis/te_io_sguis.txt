@@ -405,6 +405,42 @@ te_io_open_sgui = {
 	}
 }
 
+# The alert Vote Open: the window on the organization whose motion waits for our vote, the one
+# settled soonest if several do. With none waiting any more, the one last shown.
+te_io_open_vote_sgui = {
+	scope = country
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	effect = {
+		save_scope_as = te_io_c
+		if = {
+			limit = {
+				global_var:te_io_store ?= { has_variable_list = te_io_all }
+			}
+			global_var:te_io_store = {
+				ordered_in_list = {
+					variable = te_io_all
+					limit = { te_io_waits = { C = te_io_c } }
+					order_by = te_io_vote_urgency
+					max = 1
+					check_range_bounds = no
+					save_scope_as = te_io_pick
+					scope:te_io_c = {
+						set_variable = { name = te_io_vo value = scope:te_io_pick }
+						remove_variable = te_io_xm
+						remove_variable = te_io_xc
+						remove_variable = te_io_xh
+					}
+				}
+			}
+		}
+		te_io_window = yes
+	}
+}
+
 # Shows te_io_o in the window.
 te_io_view_sgui = {
 	scope = country

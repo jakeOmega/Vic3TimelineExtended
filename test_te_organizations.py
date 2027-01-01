@@ -925,6 +925,14 @@ class SubjectsTest(unittest.TestCase):
 class VotesTest(unittest.TestCase):
     """te_io_needed against the text: more for than against, or two for each one against."""
 
+    def test_the_alert_opens_the_organization_it_is_about(self):
+        """Vote Open is lit by te_io_waits, so its click picks by the same test, and before the window is drawn."""
+        alert = block(EFFECTS, "te_io_votes_due")
+        click = block(SGUIS, "te_io_open_vote_sgui")
+        for body in (alert, click):
+            self.assertIn("te_io_waits = { C = te_io_c }", body)
+        self.assertLess(click.index("name = te_io_vo value = scope:te_io_pick"), click.index("te_io_window = yes"))
+
     @staticmethod
     def needed(motion, against):
         return max(against * 2 if motion in (2, 4, 5) else against + 1, 1)

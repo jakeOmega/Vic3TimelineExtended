@@ -545,7 +545,8 @@ instead. A league has a bar with a mark at 90% where it can win, and a joint pro
 The rules are a row of buttons each, on the founding page and, folded under Show Rules, on an organization's. A player who can't move a change now, as one who isn't a member or while a motion stands, reads a list of the rules in force instead (`te_io_rules_read`): disabled buttons don't show which one is pressed. While a motion on a rule stands, that rule's row says what is proposed, and the motion box names the rule, the choice in force and what the change does to the strength (`te_io_prop`, `te_io_show_gain`).
 
 `te_organizations_popup` (`te_popup` = `organizations`) opens from the Nation tab's International section, the foot of
-the Diplomacy panel's Overview and the alert Vote Open: the list on the left, the chosen organization's page beside it, and
+the Diplomacy panel's Overview and the alert Vote Open (on the organization whose vote waits for us, the one settled soonest
+if several do: `te_io_open_vote_sgui`): the list on the left, the chosen organization's page beside it, and
 the founding page (`te_io_page` = `found`). It has the Private Actors window's size (owner, 2026-12-28), and its list and page
 scroll apart. Each of the page's three lists opens on its first rows (12, 12 and 6) under a Show All with the count
 (`te_io_more_sgui`). The script makes the rest only while it is on: a row weighs its country against every member, so all
