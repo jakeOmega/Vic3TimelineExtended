@@ -285,7 +285,9 @@ class ButtonsTest(unittest.TestCase):
         found = set()
         rules = GUI[GUI.index("type te_io_rules ="):]
         rules = rules[:rules.index("\n\t}\n")]  # its calls take the same scopes as te_io_act_sgui
-        for call in re.findall(r"Execute\( (GuiScope[^\n]*?\.End) \)", rules if sgui == "te_io_rule_sgui" else GUI.replace(rules, "")):
+        # Nor the choice on newcomers, whose calls take those of the founding page or of a name's button.
+        rest = re.sub(r"GetScriptedGui\('te_io_auto_sgui'\)\]\"\s*\}.*?\"view_text\"", "", GUI.replace(rules, ""), flags=re.S)
+        for call in re.findall(r"Execute\( (GuiScope[^\n]*?\.End) \)", rules if sgui == "te_io_rule_sgui" else rest):
             names = set(re.findall(r"AddScope\( '(\w+)'", call))
             op = re.search(r"\(CFixedPoint\)(\d+)", call)
             if names == set(block(SGUIS, sgui).split("saved_scopes = {")[1].split("}")[0].split()) and op:
@@ -566,6 +568,7 @@ class NamesTest(unittest.TestCase):
         ops = {int(n) for n in re.findall(r"onclick = \"\[ScriptedGui\.Execute\( GuiScope\.SetRoot\( GetPlayer\.MakeScope \)"
                                           r"\.AddScope\( 'op', MakeScopeValue\( '\(CFixedPoint\)(\d+)' \) \)\.AddScope\( 'te_io_o', "
                                           r"ScriptContainer\.MakeScope \)\.End \)", GUI)}
+        ops -= {20}  # te_io_auto_sgui's As Elsewhere
         self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 46), *range(51, 67)})
         emblem = GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")]
         art = re.findall(r"texture = \"(gfx/[^\"]+)\"", emblem)
@@ -959,12 +962,40 @@ class VotesTest(unittest.TestCase):
     """te_io_needed against the text: more for than against, or two for each one against."""
 
     def test_the_alert_opens_the_organization_it_is_about(self):
-        """Vote Open is lit by te_io_waits, so its click picks by the same test, and before the window is drawn."""
+        """Vote Open is lit by te_io_wants_us, so its click picks by the same test, and before the window is drawn."""
         alert = block(EFFECTS, "te_io_votes_due")
         click = block(SGUIS, "te_io_open_vote_sgui")
         for body in (alert, click):
-            self.assertIn("te_io_waits = { C = te_io_c }", body)
+            self.assertIn("te_io_wants_us = { C = te_io_c }", body)
+        self.assertIn("te_io_waits = { C = $C$ }", block(TRIGGERS, "te_io_wants_us"))
         self.assertLess(click.index("name = te_io_vo value = scope:te_io_pick"), click.index("te_io_window = yes"))
+
+    def test_an_automatic_vote_waits_for_the_ballot_and_only_admits(self):
+        """Cast beside the AI members' votes, while te_io_mo stands, so it can be overruled and asked for until then."""
+        ballot = block(EFFECTS, "te_io_ballot")
+        self.assertLess(ballot.index("te_io_auto_cast = yes"), ballot.index("remove_variable = te_io_mo"))
+        self.assertEqual(EFFECTS.count("te_io_auto_cast = yes"), 1)
+        on = block(TRIGGERS, "te_io_auto_on")
+        for need in ("var:te_io_mt ?= 1", "has_variable = te_io_mo", "is_player = yes"):
+            self.assertIn(need, on)
+        for rank, k in (("great", 1), ("major", 2)):
+            self.assertRegex(on, rf"var:te_io_ag \?= {k} \}}\s*\}}\s*country_rank < rank_value:{rank}_power")
+        cast = block(EFFECTS, "te_io_auto_cast")
+        self.assertRegex(cast, r"te_io_auto_for = \{ C = te_io_c \}[\s}]*te_io_vote = \{ L = te_io_vy N = te_io_y \}")
+        self.assertRegex(cast, r"te_io_auto_against = \{ C = te_io_c \}[\s}]*te_io_vote = \{ L = te_io_vn N = te_io_x \}")
+
+    def test_an_automatic_vote_is_for_or_against_never_both(self):
+        self.assertIn("te_io_auto_foe = no", block(TRIGGERS, "te_io_auto_for"))
+        self.assertIn("te_io_auto_foe = yes", block(TRIGGERS, "te_io_auto_against"))
+
+    def test_every_choice_on_newcomers_has_its_button_and_outlives_a_revolution(self):
+        ops = [int(n) for n in re.findall(r"te_io_auto_sgui'\)\]\"\s*\}\s*blockoverride \"view_click\" \{\s*onclick = [^\n]*CFixedPoint\)(\d+)'", GUI)]
+        self.assertEqual(sorted(ops), [0, 1, 2, 10, 11, 12, 20, 21, 22, 23])
+        press = block(SGUIS, "te_io_auto_sgui")
+        self.assertIn("te_io_votes_due = yes", press)
+        for k in range(3):
+            self.assertRegex(press, rf"scope:op = {21 + k} \}}\s*add_to_variable_list = \{{ name = te_io_aa_{k} ")
+            self.assertIn(f"te_io_heir = {{ L = te_io_aa_{k} }}", block(EFFECTS, "te_io_repair_after_civil_war"))
 
     @staticmethod
     def needed(motion, against):
@@ -985,7 +1016,7 @@ class VotesTest(unittest.TestCase):
     def test_ai_members_hold_their_votes_only_for_a_player(self):
         opened = block(EFFECTS, "te_io_motion_open")
         self.assertRegex(opened, r"any_in_list = \{ variable = te_io_m is_player = yes \}\s*\}\s*"
-                                 r"set_variable = \{ name = te_io_mo value = 1 \}\s*te_io_ask_all = yes\s*\}\s*else = \{\s*te_io_ballot = yes")
+                                 r"set_variable = \{ name = te_io_mo value = 1 \}\s*te_io_ask_all = yes\s*te_io_auto_tell = yes\s*\}\s*else = \{\s*te_io_ballot = yes")
         # Nothing closes early while they wait, and they vote before the months run out.
         self.assertRegex(block(EFFECTS, "te_io_motion_check"), r"NOR = \{\s*has_variable = te_io_mo")
         self.assertRegex(block(EFFECTS, "te_io_motion_month"), r"has_variable = te_io_mo\s*var:te_io_ml <= 1")

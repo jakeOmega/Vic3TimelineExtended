@@ -193,3 +193,5 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 79. The price of founding (2027-01-01), a 1936 or later game run by the AI for ten years: AI countries still found organizations, defense, trade or consultation among them, at near the nine in ten years of the game of 2026-12-25
     (`census` lines). `TE_ORGANIZATIONS cant_afford` and `not_founded` with `influence` under `price` say who couldn't pay. Many of them and few foundings: lower 500 and 250 in `te_io_founding`,
     `te_io_founding_small`, `te_io_found_cost` and `te_io_ai_can_found`.
+80. Automatic votes (2027-01-01), as a member with a player's seat in an organization that votes on entry: Newcomers set to All but Foes, still asked about great powers. A minor power's motion
+    lights no alert, and its result says we voted automatically; a great power's lights it. An AI's request for our vote on the first says what the choice would do with it.
