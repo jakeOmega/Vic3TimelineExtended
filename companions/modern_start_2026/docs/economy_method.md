@@ -51,6 +51,28 @@ countries, since the Congo is too poor in the plan to run more mines.
   research in nearly every university, and the naval focus in every shipyard, which sells a fifth fewer ships. It now takes what `CHOSEN` says and stops if a group isn't there. Buildings the game puts up itself open on the first
   method of each group. Barracks and financial districts get theirs by script (`te_modern_start_barracks.txt`): publicly traded districts have as many jobs as
   private ones and pay no shopkeepers. `UNCHOSEN` names the rest with the reason, and a test finds any that are missing.
+- **Newer methods where incomes are high.** From an income of 16,000 (1990 dollars), food factories pack in flexible packaging and loggers use debarkers and
+  chippers. The balance can't see why they would, as the older methods have more jobs. In a trial in the plan alone on December 31, 2026, food factories fell from 482 to 283 levels
+  in the United States and 6% in the world, with 2% more groceries, and camps 27% in the world. Jobs moved by less than 1% in most countries, 1.4% in Spain and Poland for wood and
+  2.4% for food.
+- **Town centers keep theirs.** The same trial gave them covered markets or arcades, and then arcades or malls. Each level sells more for the same staff, people don't
+  buy enough more, and nobody else hires the rest: America's plan put 5 million on rice farms. They would have to want more services first, which is the main mod's
+  `pop_needs`. National output is fixed in the plan, so the table can't show a gain in it:
+
+  | | Covered markets or arcades: jobs, services | Arcades or malls: jobs, services |
+  |---|---|---|
+  | United States | -6%, -3% | -9%, +7% |
+  | Poland | -16%, +17% | -15%, +30% |
+  | Canada | -13%, +25% | -17%, +33% |
+  | South Korea | -10%, +29% | -8%, +48% |
+  | Japan | -10%, +27% | -5%, +48% |
+  | Russia | -9%, +30% | -8%, +46% |
+  | Germany | 0%, -19% | 0%, -14% |
+  | Britain | 0%, -7% | 0%, -2% |
+  | World | -1.3%, -0.3% | -1.2%, +6.6% |
+
+- **Company flagships** ([flagships_method.md](flagships_method.md)) raise the output of other buildings in their state. Real output already counts those plants, so the plan counts the
+  bonuses too, fully staffed, and opens with fewer levels there. `estimate_economy.py` leaves out the bonuses on single goods, a tenth of Taiwan's chips.
 - **Industry that buys services.** Twelve industries can pay a town center for accountants, haulers and agencies and make a little more for it (the
   main mod's Business Services). `contracts` gives them out state by state. `data/service_prices.csv` has what services sold at on July 1 of the
   thirty-third test game, when nobody had such a contract, and from that comes how much each town center makes beyond what its people buy.

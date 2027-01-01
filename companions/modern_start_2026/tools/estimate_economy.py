@@ -113,12 +113,12 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
     """{country: its buildings}, with the town centers and owners' offices the game adds."""
     found: dict[tuple, Group] = {}
 
-    def add(tag: str, building: str, methods: tuple[str, ...], levels: float, lost: float) -> None:
+    def add(tag: str, building: str, methods: tuple[str, ...], levels: float, lost: float, state: str = "") -> None:
         key = (tag, building, methods)
         if key not in found:
             found[key] = group(*key)
         found[key].levels += levels
-        found[key].bonus += levels * (model.scale(tag, building, levels) + model.extra(tag, building) - lost)
+        found[key].bonus += levels * (model.scale(tag, building, levels, state) + model.extra(tag, building) + model.flagship(tag, state, building) - lost)
 
     urban: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     losses: dict[str, float] = {}
@@ -136,7 +136,7 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
                 levels = sum(int(n) for n in re.findall(r"levels = (\d+)", part))
                 chosen = re.search(r"activate_production_methods = \{([^}]*)\}", part)
                 methods = tuple(re.findall(r'"(\w[\w-]*)"', chosen[1] if chosen else ""))
-                add(tag, building, methods if power else without_power(building, methods), levels, lost)
+                add(tag, building, methods if power else without_power(building, methods), levels, lost, state)
                 for owner, n in re.findall(r'type = "?(\w+)"? country = "c:\w+" levels = (\d+)', part):
                     if owner in OWNERS:
                         add(tag, owner, owner_method(owner), int(n), 0.0)
@@ -147,7 +147,7 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
     for m in re.finditer(r"c:(\w+) \?= \{(.*?)\n\t\}", text, re.S):
         methods = tuple(re.findall(r"building_type = building_urban_center production_method = ([\w-]+)", m[2]))
         for state, amount in urban[m[1]].items() if methods else ():
-            add(m[1], "building_urban_center", methods, amount / model.town_size(m[1]), losses[state])
+            add(m[1], "building_urban_center", methods, amount / model.town_size(m[1]), losses[state], state)
     countries: dict[str, list[Group]] = defaultdict(list)
     for g in found.values():
         g.goods = {good: n * (1 + g.bonus / g.levels) for good, n in g.goods.items()} if g.levels else g.goods

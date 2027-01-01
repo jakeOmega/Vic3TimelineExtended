@@ -480,6 +480,22 @@ class ModernEconomyTest(EconomyTest):
                     self.assertIn(f"te_modern_start_switch_on = {{ BUILDING = {building} PM = {method} }}", text)
                     self.assertNotIn(building, self.tools["build_economy"].UNCHOSEN)
 
+    def test_rich_countries_pack_food_and_cut_wood_the_new_way(self):
+        model = self.tools["build_economy"]
+        nation = next(z for z in model.zones() if z.owner == "USA")
+        for building, new in (("building_food_industry", "pm_flexible_packaging"), ("building_logging_camp", "pm_debarkers_and_chippers")):
+            for gdp, all_new in ((model.MODERN, True), (model.MODERN - 1, False)):
+                with self.subTest(building, gdp=gdp):
+                    found = model.recipes(building, nation.techs, nation.laws, gdp)
+                    self.assertTrue(found)
+                    self.assertEqual(all(new in r.methods for r in found), all_new)
+
+    def test_the_plan_counts_what_flagships_add(self):
+        model, chips = self.tools["build_economy"], "building_electronic_components_and_semiconductor_industry"
+        self.assertEqual(model.flagship("TWN", "FORMOSA", chips), 0.5)
+        self.assertEqual(model.flagship("AST", "WESTERN_AUSTRALIA", "building_iron_mine"), 0.5, "for a whole group of buildings")
+        self.assertEqual(model.flagship("CHI", "FORMOSA", chips), 0)
+
     def test_universities_teach_as_laws_allow(self):
         """Military research makes nothing more for its soldiers and officers, and was there only as the last in the list."""
         found = Counter(re.findall(r"pm_(military_research|secular_academia|religious_academia)\b",

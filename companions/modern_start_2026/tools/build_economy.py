@@ -34,6 +34,7 @@ DATA = ROOT / "data"
 sys.path[:0] = [str(REPO), str(Path(__file__).resolve().parent)]
 
 import build_companies  # noqa: E402
+import build_flagships  # noqa: E402
 import build_map  # noqa: E402
 import build_nations  # noqa: E402
 import build_people  # noqa: E402
@@ -210,6 +211,9 @@ SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_met
           "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 2.8, "fertilizer": 1.2}
 # Tech metals opened the thirty-third test game with 2% fewer than were used, and by September the AI had opened enough rare earth mines for 21% more, nearly
 # all of them in America. With 25% more in the thirty-fourth it opened as many, for their profit. Mines open at nine tenths of what they are asked for
+MODERN = 16000              # the income from which food factories pack in film and not in jars, and loggers work with debarkers and chippers. The
+                            # balance can't see why they would: it weighs jobs, and the older methods have more. docs/economy_method.md has what
+                            # the same does to town centers, which keep theirs
 BUILDERS = 1.1              # construction a week for a million people with an income of 1,000 dollars, beyond repairs. At 1.45 the sites of the
                             # twenty-first test game asked for 93,000 in February and got 82,000. At 1.75, in the twenty-second, builders kept
                             # three quarters of their crews and sold at 0.73 of the base price. At 1.5, in the twenty-third, with investors who
@@ -312,6 +316,8 @@ def recipes(building: str, techs: frozenset[str], laws: frozenset[str], gdp: flo
     steps = next(steps for most, steps in OLDER if gdp < most) if worked else (0,)
     if building in PLANTATIONS or building == CARS:
         steps = (1, 0)
+    elif building == "building_logging_camp" and gdp >= MODERN:
+        steps = (0,)
     found = {r.methods: r for behind in steps for r in ways(building, techs, laws, gdp, behind)}
     return [r for r in found.values() if any(v > 0 for v in r.goods.values())][-64:]
 
@@ -386,6 +392,8 @@ def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float,
             else:
                 kinds = {tuple(sorted(g for g, n in method(name).goods.items() if n > 0)): name for name in allowed}
                 picked = list(kinds.values())
+                if group == "pmg_canning" and gdp >= MODERN and "pm_flexible_packaging" in allowed:
+                    picked = ["pm_flexible_packaging"]
             longer += [(*combo, name) if name else combo for name in picked]
         combos = longer
     found = []
@@ -794,6 +802,7 @@ def at_scale(t: Territory) -> None:
     levels: dict[str, float] = defaultdict(float)
     bonus: dict[str, float] = defaultdict(float)
     towns: dict[str, float] = defaultdict(float)
+    mults: dict[tuple[str, str], float] = defaultdict(float)
     for state, sites in settle(t).items():
         here: dict[str, float] = defaultdict(float)
         for site in sites:
@@ -802,12 +811,17 @@ def at_scale(t: Territory) -> None:
         here["building_urban_center"] = towns[state]
         for building, n in here.items():
             levels[building] += n
-            bonus[building] += n * scale(t.owner, building, n)
+            bonus[building] += n * (scale(t.owner, building, n, state) + flagship(t.owner, state, building))
+            for good in method_goods(building):
+                mults[building, good] += n * flagship_mult(t.owner, state, good)
     for i, r in enumerate(t.recipes):
         n = levels[r.building]
         throughput = 1 + (bonus[r.building] / n if n else 0.0) + extra(t.owner, r.building) - t.damage
         plain_one = next(x for x in kinds_of(t, r.building) if x.methods == r.methods)
         goods = {g: x * throughput for g, x in plain_one.goods.items()}
+        for g in goods:
+            if goods[g] > 0 and n:
+                goods[g] *= 1 + mults[r.building, g] / n
         if r.building == "building_urban_center":
             goods["services"] *= 1 + build_services.modifiers(t.owner)["goods_output_services_mult"] + KEEN_SHOPS
         t.recipes[i] = replace(r, goods=goods)
@@ -1581,9 +1595,46 @@ def most_scale(tag: str) -> float:
     return 20 + sum(n for tech, n in growth("building_economy_of_scale_level_cap_add").items() if tech in known)
 
 
-def scale(tag: str, building: str, levels: float) -> float:
+def scale(tag: str, building: str, levels: float, state: str = "") -> float:
     """What economies of scale add to each level's output and inputs, where this many stand in one state."""
-    return SCALE * max(0.0, min(levels - 1, most_scale(tag))) if scales(building) else 0.0
+    most = most_scale(tag) + flagships().get((tag, state), {}).get("building_economy_of_scale_level_cap_add", 0.0)
+    return SCALE * max(0.0, min(levels - 1, most)) if scales(building) else 0.0
+
+
+@cache
+def flagships() -> dict[tuple[str, str], dict[str, float]]:
+    """{(country, state): {modifier: what the company flagships that stand there give it}}, fully staffed. Real output already counts those
+    plants, so a plan without their bonuses would see Taiwan's chips jump by half as TSMC's fab hires."""
+    found: dict[tuple[str, str], dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    for row in build_flagships.standing():
+        given = found[build_flagships.founded()[row["company"]], row["state"]]
+        for name in build_flagships.flagships()[row["company"]][1]:
+            block = game()["PMs"][name]
+            for part in (body(block["state_modifiers"]) if "state_modifiers" in block else {}).values():
+                for key, value in body(part).items():
+                    given[key] += float(body(value))
+    return found
+
+
+def flagship(tag: str, state: str, building: str) -> float:
+    """What the flagships of a state add to the output and inputs of a building there."""
+    given = flagships().get((tag, state))
+    kinds = [building, *(f"building_group_{g}" for g in groups_of(building))] if given else []
+    return sum(given.get(f"{kind}_throughput_add", 0.0) for kind in kinds)
+
+
+def flagship_mult(tag: str, state: str, good: str) -> float:
+    """What they add to what every building there makes of one good."""
+    return flagships().get((tag, state), {}).get(f"goods_output_{good}_mult", 0.0)
+
+
+@cache
+def method_goods(building: str) -> tuple[str, ...]:
+    """The goods some flagship raises by itself and a building can make."""
+    raised = {m[1] for given in flagships().values() for key in given if (m := re.fullmatch(r"goods_output_(\w+)_mult", key))}
+    groups = plain(game()["Buildings"][building], "production_method_groups")
+    made = {g for group in groups for n in plain(game()["PM Groups"][group], "production_methods") for g, a in method(n).goods.items() if a > 0}
+    return tuple(sorted(raised & made))
 
 
 @cache
