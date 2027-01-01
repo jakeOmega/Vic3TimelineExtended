@@ -22909,6 +22909,12 @@ pm_power_bloc_statue_cultural = {
 			state_assimilation_mult = 0.25
 		}
 	}
+
+	building_modifiers = {
+		level_scaled = {
+			building_employment_academics_add = 500
+		}
+	}
 }
 
 pm_power_bloc_statue_diplomatic = {

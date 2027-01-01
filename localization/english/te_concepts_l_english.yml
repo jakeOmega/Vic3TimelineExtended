@@ -2624,6 +2624,7 @@
  nd_upkeep_cost_desc:0 "The staff and goods that keep our nuclear forces: custody, readiness, safeguards, hardening, missile fields and submarines."
  nd_wc_arrow:0 "→"
  nd_weapons_accident_contamination_desc:0 "An accident with nuclear weapons has contaminated this state."
+ nd_wf_support_desc:0 "Fears a nuclear war"
  nd_withdraw_umbrella_action_action_notification_break_desc:0 "[INITIATOR_COUNTRY.GetName] counts us under its nuclear umbrella again."
  nd_withdraw_umbrella_action_action_notification_desc:0 "[INITIATOR_COUNTRY.GetName] no longer counts us under its nuclear umbrella. Our [concept_liberty_desire] grows while it stays withdrawn."
  nd_withdraw_umbrella_action_desc:0 "Stop counting this [concept_subject] under our nuclear umbrella. An attacker will no longer fear our arsenal on its behalf, and we will no longer be asked to answer threats against it. But a subject left to face the bomb alone will want to be free of us."
