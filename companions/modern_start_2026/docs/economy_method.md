@@ -157,6 +157,16 @@ countries, since the Congo is too poor in the plan to run more mines.
   in some thirty countries, France losing it and India gaining it, and Italy lost it within the second. It is much of why one economy gives
   different games. China's unions stood at -3 until July and 14 in December, which gave some 3 points of the world's growth by itself, so for ten
   years they are held up (`te_modern_start_party_unions`): the ruling party runs them.
+- **Government pay.** Universities and wonders lost staff in rich countries though people with the right training were plentiful. In the July and
+  later saves of the twentieth to twenty-fifth and the thirtieth test games, universities were 99.6% staffed where the state paid normally and 96% where the
+  AI had cut pay to "very low", and Germany's stood at 70 to 86%. Italy, Poland and Britain were mostly full in games where they paid normally and
+  often not where they had cut. It is a pattern, not proof: America's were 99% full on very low pay in the twenty-second, and a save doesn't say why
+  someone left. The AI cuts under a 5% surplus or over a quarter of the debt limit, where America opens, and restores only at a 25%
+  surplus. So here it cuts at a deficit of 15% or half the limit, and restores once the budget balances (`WAGE_CUT_...` and
+  `WAGE_RESTORE_...` in `zz_te_modern_start_defines.txt`). Normal pay costs about 1.6% of America's spending and 3% of Germany's. Replayed on the
+  games' monthly budgets, a rough check, fewer countries went back and forth than under vanilla's settings, and none more neared its debt limit.
+  Played in the thirty-fourth game, universities stayed 99 to 100% full in all 14 countries checked and debt was no worse. Unhappy staff leave by
+  moving to another state, and some do at normal pay too (`docs/guides/hiring_and_empty_buildings.md`), so a dip can still come.
 - **Party-led unions.** The main mod's Party-Led Unions amendment is the general form of that: each month the unions' approval moves to the
   ruling party's, by 10 points at most. Five countries open with it (`te_modern_start_party_led_unions`), those where one party leads the only
   federation there is: [China](https://en.wikipedia.org/wiki/All-China_Federation_of_Trade_Unions),
