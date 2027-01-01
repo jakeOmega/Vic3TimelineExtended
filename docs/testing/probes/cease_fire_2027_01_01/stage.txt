@@ -1,0 +1,27 @@
+debug_log = "QA ran: stage [TimeKeeper.GetCurrentDate.GetString]"
+# Sardinia stands at a line with Tuscany, of the same people: it must outlive Sardinia's armistice with France
+te_cfl_open_line = { A = c:SAR B = c:TUS }
+every_country = {
+	limit = { OR = { this = c:FRA this = c:SAR this = c:AUS this = c:RUS this = c:PER this = c:GRE this = c:TUR } }
+	debug_log = "QA infamy before [THIS.GetCountry.GetNameNoFormatting] [THIS.GetCountry.MakeScope.ScriptValue('te_cfl_infamy_now')|2]"
+}
+c:SAR = {
+	random_scope_state = { limit = { state_region = s:STATE_SARDINIA } save_scope_as = qa_sardinia }
+	random_scope_state = { limit = { state_region = s:STATE_SAVOY } save_scope_as = qa_savoy }
+}
+c:PER = { random_scope_state = { limit = { state_region = s:STATE_TABRIZ } save_scope_as = qa_tabriz } }
+c:TUR = { ordered_scope_state = { limit = { is_capital = no } order_by = state_population max = 1 save_scope_as = qa_turkish } }
+# war A: France for the island, a war of its own. War B: Austria for Savoy, which France will occupy
+c:FRA = { create_diplomatic_play = { target_country = c:SAR type = dp_conquer_state target_state = scope:qa_sardinia war = yes escalation = 100 } }
+c:AUS = { create_diplomatic_play = { target_country = c:SAR type = dp_conquer_state target_state = scope:qa_savoy war = yes escalation = 100 } }
+# war C: Russia for Tabriz; what it occupies besides is not paid for
+c:RUS = { create_diplomatic_play = { target_country = c:PER type = dp_conquer_state target_state = scope:qa_tabriz war = yes escalation = 100 } }
+# war D: little Greece begins it, Britain comes in for it
+c:GRE = {
+	create_diplomatic_play = { target_country = c:TUR type = dp_conquer_state target_state = scope:qa_turkish }
+	random_diplomatic_play = {
+		limit = { initiator ?= { this = c:GRE } target ?= { this = c:TUR } }
+		add_initiator_backers = { c:GBR }
+		set_war = yes
+	}
+}

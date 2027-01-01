@@ -45,10 +45,20 @@ te_cfl_begin_signing = {
 		te_cfl_drop_marks = yes
 		te_cfl_mark_land = { OWNER = scope:te_cfl_a HOLDER = scope:te_cfl_b }
 		te_cfl_mark_land = { OWNER = scope:te_cfl_b HOLDER = scope:te_cfl_a }
-		te_cfl_log_allies = { SIGNER = scope:te_cfl_a ENEMY = scope:te_cfl_b }
-		te_cfl_log_allies = { SIGNER = scope:te_cfl_b ENEMY = scope:te_cfl_a }
+		if = {
+			limit = {
+				scope:te_cfl_a = { has_war_with = scope:te_cfl_b }
+			}
+			te_cfl_log_allies = { SIGNER = scope:te_cfl_a ENEMY = scope:te_cfl_b }
+			te_cfl_log_allies = { SIGNER = scope:te_cfl_b ENEMY = scope:te_cfl_a }
+		}
 		te_cfl_stop_war = yes
 	}
+}
+
+# Scope: country.
+te_cfl_log_signing = {
+	debug_log = "TE_CFL signing [THIS.GetCountry.GetNameNoFormatting] infamy=[THIS.GetCountry.MakeScope.ScriptValue('te_cfl_infamy_now')|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # Any scope. For the play-test: who fights beside $SIGNER$ as the offer is taken, and whether it has a say.
@@ -230,8 +240,9 @@ te_cfl_sign = {
 	}
 	te_cfl_note_foes = { SIGNER = scope:te_cfl_a }
 	te_cfl_note_foes = { SIGNER = scope:te_cfl_b }
-	# For the play-test: does the peace give back half the infamy of a war goal it drops? (te_cfl.91 reads it again)
-	debug_log = "TE_CFL signing a=[SCOPE.sCountry('te_cfl_a').GetNameNoFormatting] infamy=[SCOPE.sCountry('te_cfl_a').MakeScope.ScriptValue('te_cfl_infamy_now')|2] b=[SCOPE.sCountry('te_cfl_b').GetNameNoFormatting] infamy=[SCOPE.sCountry('te_cfl_b').MakeScope.ScriptValue('te_cfl_infamy_now')|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+	# For the play-test. THIS, because a debug_log can't name a scope saved in the same effect.
+	scope:te_cfl_a = { te_cfl_log_signing = yes }
+	scope:te_cfl_b = { te_cfl_log_signing = yes }
 	scope:te_cfl_play = { end_play = yes }
 	scope:te_cfl_a = { trigger_event = { id = te_cfl.91 days = 1 } }
 	scope:te_cfl_b = { trigger_event = { id = te_cfl.91 days = 1 } }

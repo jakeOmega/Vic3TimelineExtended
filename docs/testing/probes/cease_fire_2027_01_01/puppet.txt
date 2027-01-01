@@ -1,0 +1,11 @@
+debug_log = "QA ran: puppet [TimeKeeper.GetCurrentDate.GetString]"
+# Luxembourg is the Netherlands' subject in 1836: whom does a play against it name as its target?
+if = {
+	limit = { exists = c:LUX }
+	if = {
+		limit = { c:LUX = { is_subject = yes } }
+		debug_log = "QA puppet: Luxembourg is a subject"
+	}
+	c:PRU = { create_diplomatic_play = { target_country = c:LUX type = dp_humiliation } }
+}
+else = { debug_log = "QA puppet: no Luxembourg" }
