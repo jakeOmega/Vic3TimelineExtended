@@ -571,7 +571,7 @@ class TestExits(unittest.TestCase):
 
     def test_every_ceiling_change_refreshes_the_hold(self):
         sguis = strip_comments(read(DETERRENCE_SGUIS))
-        for op in (60, 61, 62, 64):  # lower, raise, lift, halt the dismantling
+        for op in (60, 61, 62, 64, 65, 66):  # lower, raise, lift, halt the dismantling, the shift steps
             self.assertIn("nd_taboo_refresh_held = yes", panel_op(sguis, op), op)
         self.assertIn("nd_taboo_refresh_held = yes", block(self.taboo, "nd_taboo_dismantle_start"))
         refresh = block(self.taboo, "nd_taboo_refresh_held")
@@ -592,7 +592,7 @@ class TestExits(unittest.TestCase):
         sguis = strip_comments(read(DETERRENCE_SGUIS))
         for part in ("is_valid", "effect"):
             ops = sgui_ops(sguis, "nd_posture_sgui", part)
-            for op in range(60, 65):
+            for op in range(60, 67):
                 self.assertIn(op, ops, f"{part} lacks op {op}")
 
     def test_readiness_stays_in_storage_while_dismantling(self):
@@ -792,7 +792,7 @@ class TestAI(unittest.TestCase):
 
     def test_ceiling_marker_cleared_by_every_other_writer(self):
         sguis = strip_comments(read(DETERRENCE_SGUIS))
-        for op in (60, 61, 62):  # lower, raise, lift
+        for op in (60, 61, 62, 65, 66):  # lower, raise, lift, the shift steps
             self.assertIn("remove_variable = nd_ai_ceiling_from_review", panel_op(sguis, op), op)
         for name, body in (("complete", monthly_part(self.taboo, "complete")),
                            ("nd_taboo_opt_cut_arsenal", block(self.taboo, "nd_taboo_opt_cut_arsenal"))):
