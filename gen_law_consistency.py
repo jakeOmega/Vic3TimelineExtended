@@ -553,6 +553,10 @@ def parse_ideologies(vanilla=None):
     for ideology_id, value in parser.data.items():
         if not isinstance(ideology_id, str) or not ideology_id.startswith("ideology_"):
             continue
+        # What a Church council answered (te_io_question_ideologies.txt): one group
+        # holds it, for a while, so it says nothing about how alike two laws are.
+        if ideology_id.startswith("ideology_te_qu_"):
+            continue
         body = _string_value(value)
         if not isinstance(body, dict):
             continue
