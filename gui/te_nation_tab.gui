@@ -981,6 +981,8 @@ types te_nation_widget_types
 			### How many organizations it sits in, and on our own tab the way to
 			### their window (gui/te_organizations.gui).
 			te_nation_organizations = {}
+			### While the Berlin Conference meets or its act is in force (gui/te_berlin_conference.gui).
+			te_nation_berlin_conference = {}
 			te_nation_types_international = {}
 		}
 	}

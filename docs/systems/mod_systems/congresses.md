@@ -4,12 +4,10 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 ## Berlin Conference (`te_bc_on`)
 
-Behind its switch, off: `te_bc_on = { always = no }` in `common/scripted_triggers/te_congress_triggers.txt`. **So far it only
-writes to the log.** With the switch on, the conference is worked out once as AI powers would play it and printed to `debug.log`
-as `TE_BC` lines. No land, money, claim or relation changes, and there is no window, event or text. The design, with the
-figures measured from saves and what is still to build, is in the owner's design document
+Behind its switch, off: `te_bc_on = { always = no }` in `common/scripted_triggers/te_congress_triggers.txt`. Not yet seen in game.
+The design, with the figures measured from saves, is in the owner's design document
 ([Berlin Conference design](https://claude.ai/artifact/BZdjecN41pv4ijnFGP61BR), which only the owner can open), with a
-[mock-up of the window](https://claude.ai/artifact/EvAUCHEAWfPdJFjAZhfv2A). Not yet seen in game.
+[mock-up of the window](https://claude.ai/artifact/EvAUCHEAWfPdJFjAZhfv2A). The header of `te_congress_effects.txt` lists every variable.
 
 ### The idea
 
@@ -51,13 +49,49 @@ wait for most of Africa to be colonized: in two AI games recognized powers held 
 - **Ruling**: the stronger side from a lead of 10, else a **neutral**: recognized, independent, coastal, minor or major, at peace, nothing at
   stake, no rivalry with a side; the one the sides like best.
 
+### The meeting, month by month
+
+| When | What happens |
+|---|---|
+| Ripe | The host is asked (`berlin_conference.1`; an AI accepts). A great power that declines passes it to the next |
+| Day one | AIs stake, keep and press. Players are told (`.2`) and have the window |
+| Each month | Delegations at war with another one, in revolution or no longer independent leave; AIs stake again. No host, or fewer than two holders, and it fails |
+| Two months left | AIs object |
+| One month left | AIs spend what is left. Players say whether they will sign (`.3`), and can change it in the window until the day |
+| The day | Walkouts, in up to three rounds since each one changes the act; signed if the signatories hold 50% of the powers' land (`.4`), else it fails (`.6`) |
+
+**What signing is worth** to a government: +4 a state gained, -3 a state ceded, +2 a corner, +6 a region reserved, -2 a ruling lost, +2 for
+staying, and relations with the host over 25. Below 0 an AI walks out. The host always signs. Whoever walks out keeps its land and loses 20
+relations with each signatory.
+
+Everything is worked out again after every change (`te_bc_settle`), so the window always shows the act as it stands.
+
+### The act (`te_bc_enact`)
+
+- **Split regions**: each losing power's states pass by `set_state_owner` (`te_bc_pass`), to the winner's own colony there if it has one
+  (`te_bc_find_receiver`). Kept outposts and land of anyone who left stay. The receiver pays what the buildings cost to build, over 12 months.
+- **Last corners** pass the same way, free; half their people become radicals.
+- **Open regions** are reserved for 120 months: the other delegations' claims go, the holder gets one and 2,500 involvement, and its colonies
+  there grow 50% faster (`te_bc_reserved_modifier`). What keeps
+  others out is vanilla's own rule: where a country with a claim is Engaged, only claimants may colonize. With no land there at the end the holder loses its claim and is told.
+- **A neutral** accepts (an AI always, a player by `.5`) or the next one is asked. It gets a colonial country of its own made from the land that
+  would have moved (`te_bc_free_state`), and the region is reserved for it.
+- **Relations**: the host +20 and -20 with the sides of a ruling, +10 with a neutral and -5 with each side; an objection -15.
+
+A revolution's winner inherits `te_cong_id`, by which `te_bc_find_heir` hands it the reservation. When the last one runs out and the last
+bill is paid, `te_bc_clear` removes everything but `te_bc_held`. Switching the system off does the same at once.
+
+### The window
+
+`gui/te_berlin_conference.gui` (`te_popup` = `berlin_conference`), from the Nation tab, the diplomacy panel and the alert Claims Unspent.
+Matters are script containers; the lists on the player are rewritten by `te_bc_rows`, and by `te_bc_rows_after` once the act is in force.
+Each button's scripted GUI reads the trigger the AI's own move goes by.
+
 ### Reading the log
 
-`grep TE_BC debug.log`. The lines under a heading are indented. From the console, `effect te_bc_draft = yes` prints a draft of any
-game at any date, switch or no switch. `TE_SELF_CHECK OK|BROKEN berlin_draft` says whether regions, neighbors and navies could be read at all.
+`grep TE_BC debug.log`. The lines under a heading are indented. `event berlin_conference.90` in the console calls the conference in any game
+with the switch on, ripe or not. The self-checks are in the [play-test list](../../testing/berlin-conference-playtest.md).
 
 ### To build next
 
-The act (transfers, payments, claims, the ten-year limit, refusals, the neutral's colony), the window, then the African countries' answers,
-news, the player guide and translations. Test first whether `set_state_owner` moves a state that is still being colonized: treaties refuse one,
-and 5 of the 8 states that would have moved in 1881 were.
+The African countries' answers, news for countries not at the table, the player guide and translations.
