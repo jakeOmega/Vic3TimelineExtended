@@ -1267,7 +1267,7 @@ monarchist movements, or stirs them up. Standing moves by a point a month:
 
 | Raises it | Lowers it |
 |---|---|
-| State Religion and Religious Schools, 10 each, in a Catholic country | Total Separation 15; State Atheism 40; another faith's State Religion 10 |
+| In a Catholic country, State Religion and Religious Schools, 10 each; in any other, Freedom of Conscience, 5 | Total Separation in a Catholic country 15; State Atheism 40; another faith's State Religion 10 |
 | Being the pope's own country, a Catholic theocracy that holds Lazio, 20 | Holding Lazio without being the pope's country or having a concordat, 20 |
 | Good relations with that country, up to 10 | Poor relations with it, up to 10 |
 | Supporting the missions, for 0.1% of GDP a year, 10 | Attacking a Catholic country, 15, fading over five years |

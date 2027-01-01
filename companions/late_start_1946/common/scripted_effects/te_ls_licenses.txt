@@ -1,0 +1,53 @@
+﻿# British building licenses, 1946 to November 1954 (docs/economy_method.md, "British building licenses"). The start gives the
+# modifier (history/countries/zz_te_late_start_licenses.txt).
+# Global: te_ls_licenses_ease, they have begun to fade; te_ls_licenses_read, the self-check has run
+
+# Any scope, each month: whole to the end of 1950, then fading to nothing in November 1954. A government of free markets ends them
+# at once. A revolution's winner has no licenses, since it inherits no modifiers
+te_ls_licenses_month = {
+	c:GBR ?= {
+		if = {
+			limit = {
+				has_modifier = te_late_start_building_licenses
+				has_law_or_variant = law_type:law_laissez_faire
+			}
+			remove_modifier = te_late_start_building_licenses
+			set_global_variable = te_ls_licenses_ease
+			debug_log = "TE_LATE_START licenses: ended by law [TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else_if = {
+			limit = {
+				game_date >= 1951.1.1
+				NOT = { has_global_variable = te_ls_licenses_ease }
+				has_modifier = te_late_start_building_licenses
+			}
+			set_global_variable = te_ls_licenses_ease
+			remove_modifier = te_late_start_building_licenses
+			add_modifier = { name = te_late_start_building_licenses months = 46 is_decaying = yes }
+		}
+		te_ls_licenses_check = yes
+	}
+}
+
+# Scope: Britain, once, two years in. The main mod spends a 24th of the investment pool a week, so the pool settles near 24 weeks of
+# what comes in, and near half of that while half is taken away
+te_ls_licenses_check = {
+	if = {
+		limit = {
+			game_date >= 1948.1.1
+			game_date < 1949.1.1
+			NOT = { has_global_variable = te_ls_licenses_read }
+			has_modifier = te_late_start_building_licenses
+			has_journal_entry = je_banking_cycle
+			investment_pool_gross_income > 0
+		}
+		set_global_variable = te_ls_licenses_read
+		if = {
+			limit = { te_ls_licenses_pool_filled < 0.7 }
+			debug_log = "TE_SELF_CHECK OK late_start_licenses pool_filled=[THIS.ScriptValue('te_ls_licenses_pool_filled')|2] purchase=[THIS.ScriptValue('te_construction_market_private_use_target')|0] [TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_licenses (British investors save and spend as if there were no licenses) pool_filled=[THIS.ScriptValue('te_ls_licenses_pool_filled')|2] purchase=[THIS.ScriptValue('te_construction_market_private_use_target')|0] [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}

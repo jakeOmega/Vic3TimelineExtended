@@ -435,6 +435,9 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_soviet_zone_NKO`, `late_start_soviet_zone_GSV` | In March 1948, and a year and a half after East Germany is founded (January 1951 at the earliest), the country, if still a Soviet subject, has a planned economy and a liberty desire below 75 | `planned=0`: `te_ecw.95` or `te_ls_germany.6` didn't pass the law, or something took it back (Societal Tremors did in the first game). `planned=1`: another term is at work, support for its independence from abroad first; then calm it with a modifier. Look at its GDP too, since the law ends private investment |
 | `late_start_north_sells` | Two months after North Korea is founded it has at least three contracts with the Soviet Union, and iron leaves by treaty; the line gives both | The `TE_LATE_START NKO sells RUS` lines give each order. None: `create_treaty` was refused, or the markets don't touch. Contracts but no iron: the treaty is over a market's cap and frozen, so lower the 0.9 in `te_ls_contract` (Canada uses it too) |
 | `late_start_north_output` | A year after independence North Korea's GDP is at least 0.8 of what it was under Moscow; the line gives both. It halved in games Q and T | With `late_start_north_sells` OK, see what else lost its buyers. Tools and steel that no longer come: a contract the other way |
+| `late_start_plan` | A year and a half after the Soviet AI first orders Construction Sectors it has more of them; the line gives both counts and the number ordered. No line in a game where it never has idle money | The levels wait in the queue or were refused: see whether the government queue grew, then build them with `create_building` and charge the treasury |
+| `late_start_reserves_home` | Three months after the first AI country sent its reserves home, at peace, none is called up again and it has conscription centers. No line in a game where no reserves outstay a war by six months | Called up again: the engine wants them for a reason of its own, so look at the formations' flags in a save. No centers: build them with `create_building` |
+| `late_start_licenses` | In January 1948 Britain's investment pool holds under 70% of 24 weeks of its income (about 50% is expected, about 90% without the licenses). No line with the banking rule off, or if Britain took Laissez-Faire | The modifier doesn't reach the pool: see whether `banking_weekly_investment_pool_add` ran for Britain, then halve the private purchase instead |
 | `late_start_comecon` | In March or April 1949 Comecon has at least three members, one Trade Privileges deal stands, and the Soviet Union has the trade bonus (about 0.9); the line gives all three and the Soviet influence left | `members` low: see `te_ls_comecon_is_founder`. `deals=0`: `te_favored_nation` was refused; use the ordinary `trade_privilege` in `te_ls_comecon_sign`. `TE_LATE_START Comecon member short of influence` names a member to give a free seat (`te_io_sp`). BROKEN also if a player founder joined alone |
 | `late_start_arab_league` | In February 1946 the Arab League has at least six of its seven members and Egypt has the bonus (about 0.7) | `members` low: the `member` lines name who is there; see `te_ls_orgs_seat`. Gone: the first draft failed, so look for `Arab League opened` |
 | `late_start_red_cross` | In February 1946 the Red Cross has at least 45 members and Switzerland is its host | The same. Many members leaving in the first year: read their laws on war |
@@ -468,9 +471,12 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   come down. Is oil in America or Britain's market dearer in 1947 than in those games?
 - **Electricity by state** (from January 1, 2027, unplayed). In a save from early 1946, Britain's railways should be a mix of diesel and
   electric trains as planned (`te_late_start_power_on`), not nearly all electric. Brazil, 1.2 to 1.5 times too rich in every game, should come down.
-- **Volkswagen and Bayer in 1949** (from January 1, 2027, unplayed). The line `founded again in West Germany` should come for each, and
-  for the steel trust, as the zones join, and all three should still stand a year later with at least five levels. With neither that line nor the company, `add_company`
-  doesn't work in the same effect as `annex`: move `te_ls_british_zone_firms_after` to the next monthly pulse.
+- **Volkswagen and Bayer in 1949** (game U, January 1, 2027: Volkswagen came back and stood in 1955, Bayer and the steel trust didn't,
+  because West Germany had six companies of seven; fixed the same day, unplayed). The line `founded again in West Germany` should come for
+  all three as the zones join, and all three should stand a year later with at least five levels. No line `West Germany has more companies
+  than its limit` should come in an AI game: one means that too few ordinary companies closed. No save before 1966 should have IG Farben.
+  If `late_start_german_firms` is BROKEN: a full company limit no longer keeps a firm out, so a `founded again` line for the missing one
+  means that it closed since, and none that `add_company` failed.
 - **Party rule in the Communist states** (from December 28, unplayed). `TE_LATE_START single-party rule ended in` and
   `Cooperative Ownership in` date the change in the Soviet Union, Yugoslavia, Communist China, Mongolia and Albania. In an AI game
   neither should come for the Soviet Union before 1956 in most games. `party appoints` lines name the new leaders: none at all by 1950
@@ -704,16 +710,29 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Standing** (a game to 1961, and the census lines' `prestige=`). The Soviet Union should be ahead of Britain from about 1950. `the Soviet Union has the bomb`
   should be dated 1949 or 1950: if it is later, look for a nuclear crisis over the program. `Britain has lost` lines name each colony with
   the points so far: India once, about June 1947, and none for a colony that is still Britain's or for one that Britain never held.
+- **The Soviet plan** (a game to 1956, `TE_LATE_START plan:` lines and the saves). Do Construction Sectors pass 102, and do tools, automobiles and mines grow? Is the Soviet treasury
+  well under the £185M of game T in April 1957? If `idle_points` stays high with `ordered` rising, the queue isn't paid for; if Soviet tools or steel sell under three quarters of
+  their base price, order less (`te_ls_plan_order_best`). Communist China and Yugoslavia use it too.
+- **Reserves** (`TE_LATE_START reserves:` lines). Does anybody attack a country in the month it has none? Reserves out for years with no such line mean an army is still marked as mobilized,
+  which holds the rule back (`te_ai_conscript_refresh_may`).
 - **Suez** (July 1956 to November 1956, `TE_LATE_START Suez:` lines). Do Egypt, France, Israel and Britain decide in that order, and do Britain and France
   carry `te_late_start_after_suez` a year later, at 19 and 9? As Britain, `event te_meaf46.46` needs `set_global_variable = { name = te_meaf46_suez value = 1 }` first.
+  Since January 1, 2027 each of Egypt's answers logs a line, also where Britain left in 1946 (`te_meaf46_left_in_1946`): the canal should still be
+  taken about 8 times in 10 then, and Britain land about every other time.
 - **Little-known laws** (`TE_ANNALS` lines, a player's country only). As Denmark, `event te_annals46.6` needs `set_global_variable = { name = te_annals46_greenland value = 1 }` first. Lease: does
   the treaty of 20 years stand, and is the Greenland money paid by both sides? Sell: does Greenland change hands with no war or claim left? If you let the Faroe Islands go, do they keep a market and food?
 - **Little-known laws, the cap and the long waits.** As Denmark from the start, no third one by 1956 (`te_annals_count` stays at 2). As Britain, clearing all of it in January 1947: does
   Thirty-Six Million Pounds come about the end of 1950? In any other start, does the harvest (`te_annals.5` or `.6`) come two years after the full plan, and not at all if the colony was lost?
+- **Answers that used to do nothing** (the review of January 1, 2027). As Britain with Iran's wells taken, offer half (`te_ecw.73`, third option): does Britain get Half of Iran's
+  Oil once Iran accepts? As Hungary, `event te_crown46.1`, first option: does Tildy stay in office from day to day, with no other president in between? As Italy in May 1950 or
+  Japan in September 1955, with GATT standing: does the invitation come?
 - **Little-known laws, the second batch.** `event te_annals.11` in an 1836 game as Britain: does it name a small coastal country, and not an inland or a great one? As the United States,
   `event te_annals46.19`: do only the Indian peoples gain radicals? As Switzerland, `event te_annals46.25`, second option, a few times: does a win make women's suffrage law?
 - **Asked before the decision** (from January 1, 2027, unplayed; `TE_LATE_START` lines `India answers`, `about its zone:`). In an AI game: does India answer about May 10, 1947 and London decide in June, and do France
   and Britain answer about April 5, 1949 and America decide in May? If London or Washington is never asked, `te_ls_india_answering` or `te_ls_zone_answering` was not cleared.
+- **Indonesia, asked before the Dutch** (from January 1, 2027, unplayed; lines `Indonesia answers`). In an AI game: does Indonesia answer about October 14, 1946 and August 23, 1949, and do the Dutch decide in
+  November both times? As the Netherlands, refuse in 1949: does Indonesia get The Dutch Stay, and does the question come back after six months or two years, with Indonesia asked first? Does the Dutch East Indies
+  stay a colony in between, or does the AI's yearly review free it?
 - **A zone kept out.** As France, `event te_ls_terms.1` in April 1949, third option: West Germany should be founded without the French zone, with no offer of one Germany. Two years later
   (`event te_ls_terms.3`, first option) the zone should join that day, and as the French Zone you should go on as West Germany.
 - **Hungary, 1956** (`TE_LATE_START Hungary:` lines, November 1956). Does the rising come, and does the AI's Moscow answer it? As the Soviet Union, `event te_thaw46.4` needs

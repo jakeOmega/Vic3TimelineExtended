@@ -134,6 +134,19 @@ un_mandate_create = {
 			}
 			add_to_global_variable_list = { name = un_mandate_registry target = scope:un_mandate_new }
 			set_variable = { name = un_mandate_current value = scope:un_mandate_new }
+			# An AI that can win turns to the war it asked for, rather than wait
+			# for its next pick of a strategy while the mandate runs out.
+			if = {
+				limit = {
+					is_ai = yes
+					is_at_war = no
+					army_power_projection >= {
+						value = scope:un_mnd_target_scope.army_power_projection
+						multiply = 0.75
+					}
+				}
+				set_strategy = ai_strategy_un_mandate
+			}
 		}
 	}
 }

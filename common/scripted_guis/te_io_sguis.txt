@@ -428,6 +428,20 @@ te_io_view_sgui = {
 	}
 }
 
+# Read only: te_io_o is the organization whose page the window shows, whose row in the list is pressed.
+te_io_viewed_sgui = {
+	scope = country
+	saved_scopes = { te_io_o }
+
+	is_shown = {
+		exists = scope:te_io_o
+		has_variable = te_io_vo
+		var:te_io_vo = scope:te_io_o
+	}
+
+	ai_is_valid = { always = no }
+}
+
 # Shows one of the page's lists whole, or its first rows again. te_io_ls: 1 the members,
 # 2 those that could join, 3 those at odds with a member.
 te_io_more_sgui = {

@@ -647,7 +647,8 @@ class DisplayTests(unittest.TestCase):
         row = re.findall(r"GetVariableValue\('iw_det_tgt_fund'\)\|(\w+)\]", self.loc["je_iw_op_row_det_table"])
         self.assertEqual(row, ["1"])
         names = r"ScriptValue\('covert_funding_counter_\w+'\)"
-        for key in ("je_iw_ci_counter", "je_iw_ci_counter_tt", "iw_increase_funding_effect_tt",
+        # je_iw_ci_counter picks a dash at 0 and je_iw_ci_counter_some, which prints the figure, above it.
+        for key in ("je_iw_ci_counter_some", "je_iw_ci_counter_tt", "iw_increase_funding_effect_tt",
                     "iw_decrease_funding_effect_tt", "concept_funding_stealth_desc", "concept_operation_detection_desc"):
             found = re.findall(names + r"\|(\w+)\]", self.loc[key])
             self.assertTrue(found, key)
@@ -665,7 +666,8 @@ class DisplayTests(unittest.TestCase):
             self.assertIn(cancel, self.loc[key], key)
             self.assertIn(f"lead counts {words[share]}", self.loc[key], key)
         # The row value and the steppers say the figure is the most our funding adds.
-        self.assertIn("up to", self.loc["je_iw_ci_counter"])
+        self.assertIn("je_iw_ci_counter_some", self.loc["je_iw_ci_counter"])
+        self.assertIn("Up to", self.loc["je_iw_ci_counter_some"])
         for key in ("iw_increase_funding_effect_tt", "iw_decrease_funding_effect_tt"):
             self.assertIn("Risk added to foreign operations against us: up to", self.loc[key], key)
 

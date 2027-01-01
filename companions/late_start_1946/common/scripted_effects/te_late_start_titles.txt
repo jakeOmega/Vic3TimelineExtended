@@ -8,7 +8,7 @@ te_late_start_governors_general = {
 	c:HUN ?= {
 		if = {
 			limit = {
-				NOT = { has_law = law_type:law_monarchy }
+				country_has_monarchy_law = no
 				NOT = { has_variable = te_crown46_has_king }
 			}
 			set_variable = te_crown46_has_king

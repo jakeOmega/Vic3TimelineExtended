@@ -677,11 +677,13 @@ gw_aerosol_update_mask_effect = {
 
 # ---- The temperature to hold (te_geoengineering_politics_on) ----------------
 # gw_aerosol_goal_values.txt has the rule. All of it is inert with the switch
-# off.
+# off but gw_aerosol_effort, which the last month's goods are bought for.
 #
 #   country  gw_aerosol_goal          1 to 6, the goal in half degrees
 #            gw_aerosol_wind          the share of its capacity a wind-down has left
 #            gw_aerosol_wind_step     what each month takes off that
+#            gw_aerosol_effort        the share of its fleet flown at the last step,
+#                                     which the goods are bought for
 #            gw_aerosol_flown         effort summed over the year's months, for January
 #            gw_aerosol_counted_*     its part of the last count (the goal hovers)
 #            gw_aerosol_wind_bound    the wind-down is a treaty's, at the treaty's pace
@@ -764,8 +766,9 @@ gw_aerosol_refresh_pref_effect = {
 	}
 }
 
-# After the target is stored: where the world settles, each class's effort, and
-# then every deployer's month. Scope: any (gw_aerosol_update_mask_effect)
+# After the target is stored: where the world settles, each class's effort, each
+# deployer's share (with the switch off too), and then every deployer's month.
+# Scope: any (gw_aerosol_update_mask_effect)
 gw_aerosol_goal_step_effect = {
 	if = {
 		limit = { te_geoengineering_politics_on = yes }
@@ -776,6 +779,24 @@ gw_aerosol_goal_step_effect = {
 		gw_aerosol_store_effort_effect = { N = 4 ABOVE = 2.006 AT = 1.994 }
 		gw_aerosol_store_effort_effect = { N = 5 ABOVE = 2.506 AT = 2.494 }
 		gw_aerosol_store_effort_effect = { N = 6 ABOVE = 3.006 AT = 2.994 }
+	}
+	# Each deployer's share, kept until the next step, and dropped a step after
+	# the policy ended: the month it last flew is still to be paid for. With the
+	# switch off too, or ending it after the haze is counted and adopting it again
+	# before the next count would fly free.
+	every_country = {
+		limit = { gw_policy_aerosol_injection_active = yes }
+		set_variable = { name = gw_aerosol_effort value = gw_aerosol_effort_value }
+	}
+	every_country = {
+		limit = {
+			has_variable = gw_aerosol_effort
+			NOT = { gw_policy_aerosol_injection_active = yes }
+		}
+		remove_variable = gw_aerosol_effort
+	}
+	if = {
+		limit = { te_geoengineering_politics_on = yes }
 		if = {
 			limit = { month = 0 }
 			gw_aerosol_objections_year_effect = yes
@@ -859,6 +880,21 @@ gw_aerosol_deployer_month_effect = {
 		set_variable = { name = gw_aerosol_wind_step value = gw_aerosol_ban_step_value }
 		set_variable = { name = gw_aerosol_wind value = gw_aerosol_own_effort }
 		set_variable = { name = gw_aerosol_wind_bound value = yes }
+		# Its overlord signed, not it: tell it.
+		if = {
+			limit = {
+				is_player = yes
+				gw_aerosol_signed_ban = no
+			}
+			# Standing by, it has nothing to wind down: the policy ends below.
+			if = {
+				limit = { gw_aerosol_own_effort > 0 }
+				post_notification = gw_aerosol_bound_by_overlord_notice
+			}
+			else = {
+				post_notification = gw_aerosol_ended_by_overlord_notice
+			}
+		}
 	}
 	if = {
 		limit = {
@@ -941,11 +977,7 @@ gw_aerosol_events_year_effect = {
 			every_country = {
 				limit = {
 					NOT = { has_variable = gw_haze_rains_cd }
-					NOT = { has_variable = gw_haze_accepted }
-					gw_country_in_monsoon_region = yes
-					NOT = { is_country_type = decentralized }
-					NOT = { gw_policy_aerosol_injection_active = yes }
-					NOT = { gw_aerosol_consents_to = { FLIER = scope:gw_haze_flier } }
+					gw_haze_rains_may_fail = yes
 				}
 				random = {
 					chance = 15
@@ -962,15 +994,23 @@ gw_aerosol_events_year_effect = {
 }
 
 # A claim on scope:gw_haze_flier for the harm its haze does, at most one in five
-# years (gw_haze_flier_can_be_billed). Scope: country, the claimant (te_geoengineering.1, .2)
+# years (gw_haze_flier_can_be_billed). Tested again here: several countries get
+# their event on the same day, and the first to answer takes the flier's one bill.
+# Scope: country, the claimant (te_geoengineering.1, .2)
 gw_haze_send_bill_effect = {
-	custom_tooltip = {
-		text = gw_haze_send_bill_tt
-		save_scope_as = gw_haze_claimant
-		scope:gw_haze_flier = {
-			set_variable = { name = gw_haze_billed_cd value = yes years = 5 }
-			trigger_event = { id = te_geoengineering.3 days = 10 }
+	if = {
+		limit = { gw_haze_flier_can_be_billed = yes }
+		custom_tooltip = {
+			text = gw_haze_send_bill_tt
+			save_scope_as = gw_haze_claimant
+			scope:gw_haze_flier = {
+				set_variable = { name = gw_haze_billed_cd value = yes years = 5 }
+				trigger_event = { id = te_geoengineering.3 days = 10 }
+			}
 		}
+	}
+	else = {
+		custom_tooltip = gw_haze_bill_late_tt
 	}
 }
 
@@ -1030,7 +1070,8 @@ gw_aerosol_stop_winding_effect = {
 	}
 }
 
-# The policy has ended. gw_aerosol_flown stays for January's objections.
+# The policy has ended. gw_aerosol_flown stays for January's objections, and
+# gw_aerosol_effort for the last month's goods.
 gw_aerosol_clear_goal_effect = {
 	gw_aerosol_stop_winding_effect = yes
 	if = {
@@ -1079,6 +1120,13 @@ gw_aerosol_clear_mask_effect = {
 		gw_aerosol_clear_effort_effect = { N = 4 }
 		gw_aerosol_clear_effort_effect = { N = 5 }
 		gw_aerosol_clear_effort_effect = { N = 6 }
+	}
+	# The goods follow gw_aerosol_effort (gw_aerosol_gov_demand_scale), and no
+	# count sets it back to 0 under this rule: without this they are bought for
+	# good, the policy repealed or not.
+	every_country = {
+		limit = { has_variable = gw_aerosol_effort }
+		remove_variable = gw_aerosol_effort
 	}
 }
 

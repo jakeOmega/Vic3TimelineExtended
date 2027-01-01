@@ -2510,7 +2510,7 @@ class CommissionLifeTests(unittest.TestCase):
                       "ai_chance = { base = 0 }", ev)
         declines = squash(block(self.t, "gm_com_ai_declines"))
         for s_ in ("is_at_war = yes", "gm_country_hard_times = yes",
-                   "scaled_debt > 0",
+                   "scaled_debt > gm_com_ai_debt_max",
                    # The engine's estimate knows nothing of a market game's purchase (#2152).
                    "AND = { te_free_market_construction_off = yes construction_queue_government_duration >= 52 }",
                    "AND = { te_free_market_construction_on = yes gm_com_ai_build_weeks > gm_com_time_weeks }"):
@@ -2789,7 +2789,8 @@ class UsabilityTests(unittest.TestCase):
     def test_the_panel_says_where_and_what_counts(self):
         sec = squash(raw_block_at(read(WIDGET), r"type te_gm_sec_commission\s*=\s*flowcontainer\s*\{"))
         self.assertIn('text = "gm_je_com_where_line"', sec)
-        self.assertIn("ScriptValue('gm_disp_com_building'), '(CFixedPoint)1' )]\" text = \"gm_je_com_building\"", sec)
+        self.assertIn("ScriptValue('gm_disp_com_building'), '(CFixedPoint)1' )]\" tooltip = \"gm_je_com_building_tt\" "
+                      "text = \"gm_je_com_building\"", sec)
         L = loc()
         self.assertIn("'gm_je_com_where_line_fixed', 'gm_je_com_where_line_any'", L["gm_je_com_where_line"])
         for rel in (WIDGET, "gui/te_state_panel_widgets.gui"):
@@ -6140,7 +6141,9 @@ class SignatureNameTests(unittest.TestCase):
         line = ('gm_tr_line = { visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('
                 "'gm_tr_disp_has_sig'), '(CFixedPoint)1' )]\" "
                 'tooltip = "gm_tr_sig_tt" text = "gm_tr_row_sig" }')
-        self.assertEqual(squash(gui).count(line), 4, "the three trophy rows and a monument beside another")
+        self.assertEqual(squash(gui).count(line), 3, "the three trophy rows")
+        # A monument beside another is laid out as a state's own (gm_row_line, 364 wide).
+        self.assertEqual(squash(gui).count(line.replace("gm_tr_line", "gm_row_line")), 1, "a monument beside another")
         self.assertEqual(L["gm_tr_row_sig"], "[ScriptContainer.GetCustom('gm_tr_sig_line')]")
         for key in ("gm_tr_sig_line_on", "gm_tr_sig_line_dormant", "gm_tr_sig_tt"):
             self.assertNotIn("State.", L[key].replace("GetState.", ""), key)
@@ -7868,7 +7871,7 @@ class SitesFinalReviewTests(unittest.TestCase):
         # 1836's wealth the AI queues the rest once its site is dedicated.
         body = squash(block(read(COM_EFFECTS), "gm_com_monthly"))
         self.assertIn("if = { limit = { has_variable = gm_com_open is_ai = yes gm_com_levels_to_go > 0 "
-                      "is_at_war = no gm_country_hard_times = no NOT = { scaled_debt > 0 } "
+                      "is_at_war = no gm_country_hard_times = no NOT = { scaled_debt > gm_com_ai_debt_max } "
                       "NOT = { any_scope_state = { has_building = building_grand_monument_site } } } "
                       "gm_com_ai_queue = yes }", body)
 

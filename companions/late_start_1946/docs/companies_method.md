@@ -40,7 +40,8 @@ Three kinds of country needed an answer of their own:
 - **State-run economies.** The Soviet companies are state plants, under their Soviet names. The state gives up their levels,
   and the game then runs the headquarters with officials and pays the state most of the profit.
 - **Germany.** Works that ran under Allied orders: Bayer, BASF, Volkswagen and Siemens. IG Farben and Krupp were seized, so
-  they stay out. So was the steel trust, but it is one of the seven.
+  they stay out, and until 1966 nobody can found IG Farben (`te_start_has_seized_ig_farben`): in four test games the American zone's AI
+  had founded it by 1949, in two of them by April 1946. The steel trust was seized too, but it is one of the seven.
 - **Japan.** The four great family groups are whole, because their breakup was approved in November 1945 and not begun.
 
 Only company types that the game or the main mod already has are used, since a new one would need Private Actors, prestige
@@ -142,12 +143,17 @@ levels short of five, in Cuba, Brazil, Sweden, Switzerland, Denmark, the German 
 
 ## When the German zones join
 
-In test games the British zone's ordinary companies passed to West Germany in 1949, up to its limit, while Volkswagen and Bayer were
-dissolved and their works left to themselves. So `te_late_start_join_western_zones` closes the zone's ordinary companies first, to
-free slots, and founds these two and the steel trust again after the annexation if they are gone (`te_ls_found_again` in
-`te_ls_germany.txt`). Each gets five new levels: Volkswagen of car plants in Hannover, Bayer of chemical plants in North Rhine and the
-trust of steel mills in the Ruhr. Their old levels stay with the works:
-script can only move a number of levels written out beforehand, and emptying an owner's share has crashed the game.
+In test games the British zone's ordinary companies passed to West Germany in 1949, nine in all where its limit was seven, while
+Volkswagen and Bayer were dissolved and their works left to themselves. So `te_late_start_join_western_zones` closes the British zone's
+ordinary companies first, and founds these two and the steel trust again after the annexation if they are gone
+(`te_ls_found_again` in `te_ls_germany.txt`). Each gets five new levels: Volkswagen of car plants in Hannover, Bayer of chemical plants
+in North Rhine and the trust of steel mills in the Ruhr. Their old levels stay with the works: script can only move a number of levels
+written out beforehand, and emptying an owner's share has crashed the game.
+
+West Germany's limit is seven: six technologies and the trust-busting law. In game U the American zone already had six companies, so only
+Volkswagen came back. Now an AI also closes as many of its own ordinary companies as the three need slots, and their works carry on
+without them. A player keeps everything, gets the three on top and may be over the limit, which cuts every company's bonuses, until
+something closes.
 
 ## To check in the game
 

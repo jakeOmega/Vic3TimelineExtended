@@ -282,24 +282,7 @@ un_global_authority_on_action = {
 				}
 				remove_variable = un_fr_pledged
 			}
-			set_global_variable = { name = un_fr_pledgers value = 0 }
-			set_global_variable = { name = un_fr_pledged_grain value = 0 }
-			set_global_variable = { name = un_fr_holders value = 0 }
-			set_global_variable = { name = un_fr_holders_grain value = 0 }
-			every_country = {
-				limit = {
-					un_member_represented = yes
-					un_food_reserve_can_store_grain = yes
-					un_food_reserve_holds_grain = yes
-				}
-				change_global_variable = { name = un_fr_holders add = 1 }
-				change_global_variable = { name = un_fr_holders_grain add = var:st_res_grain_stored }
-				if = {
-					limit = { has_variable = un_fr_pledged }
-					change_global_variable = { name = un_fr_pledgers add = 1 }
-					change_global_variable = { name = un_fr_pledged_grain add = var:st_res_grain_stored }
-				}
-			}
+			un_food_reserve_figures = yes
 
 			# Headquarters upkeep: a live member hosts, and exactly one HQ
 			# building stands, in the host's territory (un_hq_effects.txt).

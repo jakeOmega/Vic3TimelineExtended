@@ -1,0 +1,35 @@
+﻿# What Indonesia asks of the Netherlands in 1946 and 1949 (events/te_ls_indonesia_events.txt)
+
+# Any scope: the Republic stands and the Dutch still govern the rest of the islands
+te_ls_indies_are_two = {
+	exists = c:NET
+	c:DEI ?= {
+		is_subject_of = c:NET
+		NOT = { has_war_with = c:NET }
+	}
+	c:IDN ?= {
+		is_subject = no
+		NOT = { has_war_with = c:NET }
+	}
+}
+
+# Any scope: nobody has asked the Republic yet what it will sign (te_ls_indonesia.1)
+te_ls_indonesia_to_be_asked = {
+	NOT = { has_global_variable = te_ls_indonesia_asked }
+	NOT = { has_global_variable = te_late_start_sent_8 }
+	te_ls_indies_are_two = yes
+}
+
+# Any scope: nor for its terms at The Hague (te_ls_indonesia.2)
+te_ls_the_hague_to_be_asked = {
+	NOT = { has_global_variable = te_ls_the_hague_asked }
+	NOT = { has_global_variable = te_late_start_sent_9 }
+	NOT = { has_global_variable = te_late_start_later_indies }
+	te_ls_indies_are_two = yes
+}
+
+# Any scope: the Republic would sign for Java and Sumatra, or hasn't been asked
+te_ls_indonesia_will_sign = {
+	NOT = { global_var:te_ls_indonesia_answer ?= 2 }
+	NOT = { global_var:te_ls_indonesia_answer ?= 3 }
+}

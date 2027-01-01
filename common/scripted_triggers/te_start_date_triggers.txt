@@ -85,3 +85,8 @@ te_start_runs_organizations = {
 te_start_keeps_companies_home = {
 	always = no
 }
+
+# Any scope. Is IG Farben (company_ig_farben) seized and broken up as the campaign starts? Then nobody founds it before 1966.
+te_start_has_seized_ig_farben = {
+	always = no
+}

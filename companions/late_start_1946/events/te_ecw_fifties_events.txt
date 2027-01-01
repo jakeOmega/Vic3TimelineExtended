@@ -595,6 +595,7 @@ te_ecw.72 = {
 			text = te_ecw_tt_oil_half
 			te_ecw_settle_oil = { RESULT = 2 }
 		}
+		te_ls_notice = { TAG = GBR NOTE = iran_half }
 		if = {
 			limit = { exists = c:GBR }
 			change_relations = { country = c:GBR value = 15 }
@@ -750,12 +751,19 @@ te_ecw.74 = {
 			limit = { exists = c:GBR }
 			change_relations = { country = c:GBR value = -10 }
 		}
+		# This question can come three times
+		hidden_effect = { te_ecw_drop_modifier = { NAME = te_ecw_economy_without_oil } }
 		add_modifier = { name = te_ecw_economy_without_oil months = 36 }
 		ai_chance = { base = 16 }
 	}
 
 	option = {
 		name = te_ecw.74.b
+		# With the boycott on, the entry tells Britain
+		if = {
+			limit = { NOT = { global_var:te_ecw_oil ?= 1 } }
+			te_ls_notice = { TAG = GBR NOTE = iran_half }
+		}
 		custom_tooltip = {
 			text = te_ecw_tt_oil_half
 			te_ecw_settle_oil = { RESULT = 2 }
@@ -789,6 +797,8 @@ te_ecw.74 = {
 		}
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		# This question can come three times
+		hidden_effect = { te_ecw_drop_modifier = { NAME = te_ecw_full_powers } }
 		add_modifier = { name = te_ecw_full_powers months = 24 }
 		ai_chance = {
 			base = 4

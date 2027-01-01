@@ -2,8 +2,8 @@
 # history sets the country's own law. In France that opened Divided Monarchists, with its Republican Unrest, for the first days of 2026,
 # and in Spain the search for a king. So here on_activate asks for te_past_start_date where vanilla asks for any day after January 1,
 # 1836. A France or Spain that crowns someone in play still gets its entry, and France its choice of dynasty.
-# Otherwise the law is vanilla's with the line the main mod adds (common/laws/legislative_override_capacity.txt), because a REPLACE
-# drops every INJECT. test_modern_start_events.py compares the three.
+# Otherwise the law is vanilla's with the two lines the main mod adds (common/laws/legislative_override_capacity.txt and
+# ai_ig_bonus_law_injections.txt), because a REPLACE drops every INJECT. test_modern_start_events.py compares the three.
 REPLACE:law_monarchy = {
 	group = lawgroup_governance_principles
 
@@ -219,6 +219,7 @@ REPLACE:law_monarchy = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+		add = te_ai_ig_bonus_law_weight
 	}
 
 	ai_impose_chance = {

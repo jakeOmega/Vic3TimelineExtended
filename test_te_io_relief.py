@@ -133,7 +133,11 @@ class AppealTest(unittest.TestCase):
 
     def test_the_page_asks_nothing_of_who_pays_nothing(self):
         self.assertIn("te_io_rc_asked_now = yes", block(VALUES, "te_io_rc_share_now"))
-        self.assertIn("te_io_rc_own_seat_now = no", block(CUSTOM, "te_io_rc_ours_t"))
+        # The sentence on what we give is gone: the pressed button says it, so the value behind it has the seat test.
+        self.assertIn("limit = { te_io_rc_own_seat_now = yes }", flat(block(VALUES, "te_io_rc_giving_pressed")))
+        gui = code("gui/te_organizations.gui")
+        self.assertEqual(gui.count("ScriptValue('te_io_rc_giving_pressed')"), 3)
+        self.assertNotIn("ScriptValue('te_io_rc_giving')", gui)
 
     def test_the_share_and_the_need_add_up(self):
         """A flood of a million among half a billion is met in full by a fifth of the cap; a famine of 100 million isn't."""

@@ -52,7 +52,10 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
   shares China and India gain 20 points, the United States 13 and Germany 2. Really the United States emits more than India.
 - **Who emits:** by an estimate from the opening buildings at full staff and the main mod's count of December 29, 2026, China gives off about 19%
   of the world's emissions, the United States 13%, the European Union 11%, India 9% and Russia 5%, of 311 (thousand, as the entry shows them).
-  Really these are about 31%, 13%, 6%, 8% and 5%. No country has a factor of its own. China burns too little coal for electricity here.
+  Really these are about 27%, 11%, 6%, 8% and 5% of greenhouse gases in 2023. No country has a factor of its own. China burns too little coal for
+  electricity here. The thirty-seventh test game's April save gave 22%, 11%, 8%, 9% and 5% of 326: China makes 16% of the world's electricity
+  there and about a third really, which is nearly all of its gap. `scripts/analysis/emissions_report.py` prints the table from any plain-text
+  save; the main mod's `docs/systems/mod_systems/global_warming.md` has the comparison by sector.
   Since then the flat 15% cut for countries with Renewable Investment has gone, and the rare earth, nickel and lithium mines burn more oil. By the same opening
   buildings that is about 11% and 4% more from the world's industry. China's share of that stays the largest (16%, America 13.5%).
 - **The capture law's cost:** the same count estimates it as a share of GDP, and the AI loses 4 points for each percent, 30 at
