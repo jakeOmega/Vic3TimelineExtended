@@ -483,6 +483,8 @@ te_meaf46_one_palestine = {
 			limit = { is_subject = yes }
 			make_independent = yes
 		}
+		# The country would keep the monarchy of the one it is cut from
+		te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
 		trigger_event = { id = te_late_start.34 days = 1 }
 	}
 	te_meaf46_houses = { STATE = STATE_PALESTINE TAG = PAL LEVELS = 1 }

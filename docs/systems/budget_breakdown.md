@@ -215,6 +215,23 @@ With F the summed deficit of the country's Air Bases (`te_budget_air_base_actual
 A country without an Air Base has a zero row, which is hidden. The Overview tab is the engine's and still counts them as
 government buildings.
 
+## Seat of Government
+
+The building ([seat_of_government.md](mod_systems/seat_of_government.md)) buys goods for several systems, and the engine
+pays for it through the civil getters. Each purchase is listed on its own system's row (owner, 2027-01-01), as a line of
+that row's hover, shown only while it is bought. `SEAT_PURCHASES` in the generator is the whole list.
+
+Script can't read what a building paid for one good, so each purchase is an estimate: the order (the variable its refresh
+effect sets each month) × the goods in a set at the capital state's prices × the building's `occupancy`. With E the sum
+of the estimates and F the building's weekly deficit (`te_budget_seat_actual`):
+
+- Scale = min(E, F, max(Overview civil expenses − A − Space Program cost − Air Base cost, 0)) ÷ E
+- Each purchase = its estimate × Scale, added to its row
+- Other Civil Buildings gives up the same amounts, so the building's wages (100 people) and any difference stay there
+
+Additional Expenses takes off each row's modifier charges alone (`scope:<row>_0`), since a building's cost was never in it.
+A save from before this stores `yes` in some of the variables until the next month begins, and those lines are wrong until then.
+
 ## Files and regeneration
 
 `scripts/generators/gen_budget_breakdown.py` contains the income/expense
@@ -229,7 +246,7 @@ rules are in `common/script_values/te_budget_values.txt`; the panel layout is in
 `gui/te_budget_breakdown.gui`.
 
 Each section binds the engine getters into a `TopScope`. The administration,
-Space Program and Air Base building sums, military support-building deficits, total institution levels,
+Space Program, Air Base and Seat of Government building sums, the Seat's purchases and their scale, military support-building deficits, total institution levels,
 allocated pool and positive chart total are passed as value scopes before the charts are drawn, so nested cumulative
 values do not scan buildings or repeatedly recalculate the whole denominator.
 There are no effects, saved variables, pulse hooks or journal-entry dependencies.

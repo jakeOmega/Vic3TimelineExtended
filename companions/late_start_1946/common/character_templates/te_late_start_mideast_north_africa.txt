@@ -76,7 +76,7 @@ te_late_start_TUR_salih_omurtak = {
 	traits = { meticulous basic_defensive_strategist }
 }
 te_late_start_EGY_king_farouk_of_egypt = {
-	first_name = te_late_start_king_farouk
+	first_name = te_late_start_farouk
 	last_name = te_late_start_of_egypt
 	historical = yes
 	birth_date = 1920.2.11
@@ -89,7 +89,7 @@ te_late_start_EGY_king_farouk_of_egypt = {
 	traits = { hedonist expensive_tastes }
 }
 te_late_start_EGY_prince_mohammed_ali_tewfik = {
-	first_name = te_late_start_prince_mohammed_ali
+	first_name = te_late_start_mohammed_ali
 	last_name = te_late_start_tewfik
 	historical = yes
 	birth_date = 1875.11.9
@@ -152,7 +152,7 @@ te_late_start_EGY_ahmed_ali_al_mwawi = {
 	traits = { cautious basic_offensive_planner }
 }
 te_late_start_IRQ_king_faisal_ii_of_iraq = {
-	first_name = te_late_start_king_faisal_ii
+	first_name = te_late_start_faisal_ii
 	last_name = te_late_start_of_iraq
 	historical = yes
 	birth_date = 1935.5.2
@@ -165,7 +165,7 @@ te_late_start_IRQ_king_faisal_ii_of_iraq = {
 	traits = { trait_child }
 }
 te_late_start_IRQ_prince_abd_al_ilah_of_hejaz = {
-	first_name = te_late_start_prince_abd_al_ilah
+	first_name = te_late_start_abd_al_ilah
 	last_name = te_late_start_of_hejaz
 	historical = yes
 	birth_date = 1913.11.14
@@ -346,8 +346,8 @@ te_late_start_LEB_fouad_chehab = {
 	traits = { honorable basic_defensive_strategist }
 }
 te_late_start_EOT_emir_abdullah_of_transjordan = {
-	first_name = te_late_start_emir_abdullah
-	last_name = te_late_start_of_transjordan
+	first_name = te_late_start_abdullah
+	last_name = te_late_start_bin_al_hussein
 	historical = yes
 	birth_date = 1882.2.2
 	noble = yes
@@ -359,8 +359,8 @@ te_late_start_EOT_emir_abdullah_of_transjordan = {
 	traits = { ambitious experienced_diplomat }
 }
 te_late_start_EOT_prince_talal_of_transjordan = {
-	first_name = te_late_start_prince_talal
-	last_name = te_late_start_of_transjordan
+	first_name = te_late_start_talal
+	last_name = te_late_start_bin_abdullah
 	historical = yes
 	birth_date = 1909.2.26
 	noble = yes
@@ -399,7 +399,7 @@ te_late_start_EOT_john_bagot_glubb = {
 	traits = { tactful experienced_defensive_strategist }
 }
 te_late_start_PER_shah_mohammad_reza_pahlavi = {
-	first_name = te_late_start_shah_mohammad_reza
+	first_name = te_late_start_mohammad_reza
 	last_name = te_late_start_pahlavi
 	historical = yes
 	birth_date = 1919.10.26
@@ -412,7 +412,7 @@ te_late_start_PER_shah_mohammad_reza_pahlavi = {
 	traits = { cautious ambitious }
 }
 te_late_start_PER_prince_ali_reza_pahlavi = {
-	first_name = te_late_start_prince_ali_reza
+	first_name = te_late_start_ali_reza
 	last_name = te_late_start_pahlavi
 	historical = yes
 	birth_date = 1922.3.1
@@ -569,7 +569,7 @@ te_late_start_KUR_mustafa_barzani = {
 	traits = { brave mountain_commander experienced_offensive_planner }
 }
 te_late_start_ARA_king_abdulaziz_al_saud = {
-	first_name = te_late_start_king_abdulaziz
+	first_name = te_late_start_abdulaziz
 	last_name = te_late_start_al_saud
 	historical = yes
 	birth_date = 1876.1.15
@@ -582,8 +582,8 @@ te_late_start_ARA_king_abdulaziz_al_saud = {
 	traits = { charismatic experienced_political_operator }
 }
 te_late_start_ARA_crown_prince_saud_bin_abdulaziz = {
-	first_name = te_late_start_crown_prince_saud
-	last_name = te_late_start_bin_abdulaziz
+	first_name = te_late_start_saud
+	last_name = te_late_start_al_saud
 	historical = yes
 	birth_date = 1902.1.12
 	noble = yes
@@ -621,7 +621,7 @@ te_late_start_ARA_prince_mansour_bin_abdulaziz = {
 	traits = { innovative }
 }
 te_late_start_YEM_imam_yahya_hamid_ed_din = {
-	first_name = te_late_start_imam_yahya
+	first_name = te_late_start_yahya
 	last_name = te_late_start_hamid_ed_din
 	historical = yes
 	birth_date = 1869.6.18
@@ -634,8 +634,8 @@ te_late_start_YEM_imam_yahya_hamid_ed_din = {
 	traits = { pious cautious experienced_political_operator }
 }
 te_late_start_YEM_prince_ahmad_bin_yahya = {
-	first_name = te_late_start_prince_ahmad
-	last_name = te_late_start_bin_yahya
+	first_name = te_late_start_ahmad
+	last_name = te_late_start_hamid_ed_din
 	historical = yes
 	birth_date = 1891.6.18
 	heir = yes
@@ -647,7 +647,7 @@ te_late_start_YEM_prince_ahmad_bin_yahya = {
 	traits = { cruel brave }
 }
 te_late_start_OMA_sultan_said_bin_taimur = {
-	first_name = te_late_start_sultan_said
+	first_name = te_late_start_said
 	last_name = te_late_start_bin_taimur
 	historical = yes
 	birth_date = 1910.8.13
@@ -661,7 +661,7 @@ te_late_start_OMA_sultan_said_bin_taimur = {
 	traits = { cautious reserved }
 }
 te_late_start_OMA_prince_qaboos_bin_said = {
-	first_name = te_late_start_prince_qaboos
+	first_name = te_late_start_qaboos
 	last_name = te_late_start_bin_said
 	historical = yes
 	birth_date = 1940.11.18
@@ -675,7 +675,7 @@ te_late_start_OMA_prince_qaboos_bin_said = {
 	traits = { trait_child }
 }
 te_late_start_IMO_imam_muhammad_al_khalili = {
-	first_name = te_late_start_imam_muhammad
+	first_name = te_late_start_muhammad
 	last_name = te_late_start_al_khalili
 	historical = yes
 	birth_date = 1878.7.1
@@ -688,7 +688,7 @@ te_late_start_IMO_imam_muhammad_al_khalili = {
 	traits = { pious honorable }
 }
 te_late_start_ABU_sheikh_shakhbut_al_nahyan = {
-	first_name = te_late_start_sheikh_shakhbut
+	first_name = te_late_start_shakhbut
 	last_name = te_late_start_al_nahyan
 	historical = yes
 	birth_date = 1905.6.1
@@ -701,7 +701,7 @@ te_late_start_ABU_sheikh_shakhbut_al_nahyan = {
 	traits = { cautious reserved }
 }
 te_late_start_QTR_sheikh_abdullah_al_thani = {
-	first_name = te_late_start_sheikh_abdullah
+	first_name = te_late_start_abdullah
 	last_name = te_late_start_al_thani
 	historical = yes
 	birth_date = 1880.2.11
@@ -714,8 +714,8 @@ te_late_start_QTR_sheikh_abdullah_al_thani = {
 	traits = { cautious }
 }
 te_late_start_QTR_sheikh_hamad_bin_abdullah = {
-	first_name = te_late_start_sheikh_hamad
-	last_name = te_late_start_bin_abdullah
+	first_name = te_late_start_hamad
+	last_name = te_late_start_al_thani
 	historical = yes
 	birth_date = 1896.7.1
 	noble = yes
@@ -727,7 +727,7 @@ te_late_start_QTR_sheikh_hamad_bin_abdullah = {
 	traits = { ambitious }
 }
 te_late_start_KUW_sheikh_ahmad_al_jaber_al_sabah = {
-	first_name = te_late_start_sheikh_ahmad
+	first_name = te_late_start_ahmad
 	last_name = te_late_start_al_jaber_al_sabah
 	historical = yes
 	birth_date = 1885.7.1
@@ -740,7 +740,7 @@ te_late_start_KUW_sheikh_ahmad_al_jaber_al_sabah = {
 	traits = { cautious basic_diplomat }
 }
 te_late_start_KUW_sheikh_abdullah_al_salim_al_sabah = {
-	first_name = te_late_start_sheikh_abdullah
+	first_name = te_late_start_abdullah
 	last_name = te_late_start_al_salim_al_sabah
 	historical = yes
 	birth_date = 1895.7.1
@@ -753,7 +753,7 @@ te_late_start_KUW_sheikh_abdullah_al_salim_al_sabah = {
 	traits = { tactful reserved }
 }
 te_late_start_BHN_sheikh_salman_al_khalifa = {
-	first_name = te_late_start_sheikh_salman
+	first_name = te_late_start_salman
 	last_name = te_late_start_al_khalifa
 	historical = yes
 	birth_date = 1894.10.10
@@ -766,8 +766,8 @@ te_late_start_BHN_sheikh_salman_al_khalifa = {
 	traits = { tactful }
 }
 te_late_start_BHN_sheikh_isa_bin_salman = {
-	first_name = te_late_start_sheikh_isa
-	last_name = te_late_start_bin_salman
+	first_name = te_late_start_isa
+	last_name = te_late_start_al_khalifa
 	historical = yes
 	birth_date = 1933.6.3
 	noble = yes
@@ -791,8 +791,8 @@ te_late_start_BHN_charles_belgrave = {
 	traits = { meticulous master_bureaucrat }
 }
 te_late_start_AFG_king_mohammed_zahir_shah = {
-	first_name = te_late_start_king_mohammed
-	last_name = te_late_start_zahir_shah
+	first_name = te_late_start_mohammed_zahir
+	last_name = te_late_start_shah
 	historical = yes
 	birth_date = 1914.10.15
 	noble = yes
@@ -804,7 +804,7 @@ te_late_start_AFG_king_mohammed_zahir_shah = {
 	traits = { cautious aesthete }
 }
 te_late_start_AFG_prince_ahmad_shah_khan = {
-	first_name = te_late_start_prince_ahmad_shah
+	first_name = te_late_start_ahmad_shah
 	last_name = te_late_start_khan
 	historical = yes
 	birth_date = 1934.9.23
@@ -858,7 +858,7 @@ te_late_start_AFG_mohammed_daoud_khan = {
 	traits = { ruthless basic_offensive_planner }
 }
 te_late_start_NEP_king_tribhuvan_shah = {
-	first_name = te_late_start_king_tribhuvan
+	first_name = te_late_start_tribhuvan
 	last_name = te_late_start_shah
 	historical = yes
 	birth_date = 1906.6.30
@@ -871,7 +871,7 @@ te_late_start_NEP_king_tribhuvan_shah = {
 	traits = { reserved hedonist }
 }
 te_late_start_NEP_prince_mahendra_shah = {
-	first_name = te_late_start_prince_mahendra
+	first_name = te_late_start_mahendra
 	last_name = te_late_start_shah
 	historical = yes
 	birth_date = 1920.6.11
@@ -911,7 +911,7 @@ te_late_start_NEP_mohan_shumsher_jang_bahadur_rana = {
 	traits = { imperious basic_defensive_strategist }
 }
 te_late_start_BHU_king_jigme_wangchuck = {
-	first_name = te_late_start_king_jigme
+	first_name = te_late_start_jigme
 	last_name = te_late_start_wangchuck
 	historical = yes
 	birth_date = 1905.7.1
@@ -924,7 +924,7 @@ te_late_start_BHU_king_jigme_wangchuck = {
 	traits = { meticulous }
 }
 te_late_start_BHU_prince_jigme_dorji_wangchuck = {
-	first_name = te_late_start_prince_jigme_dorji
+	first_name = te_late_start_jigme_dorji
 	last_name = te_late_start_wangchuck
 	historical = yes
 	birth_date = 1928.5.2
@@ -1020,8 +1020,8 @@ te_late_start_SUD_ismail_al_azhari = {
 	traits = { inspirational_orator ambitious }
 }
 te_late_start_MOR_sultan_mohammed_v_of_morocco = {
-	first_name = te_late_start_sultan_mohammed_v
-	last_name = te_late_start_of_morocco
+	first_name = te_late_start_mohammed_v
+	last_name = te_late_start_alaoui
 	historical = yes
 	birth_date = 1909.8.10
 	noble = yes
@@ -1033,8 +1033,8 @@ te_late_start_MOR_sultan_mohammed_v_of_morocco = {
 	traits = { tactful persistent }
 }
 te_late_start_MOR_prince_hassan_of_morocco = {
-	first_name = te_late_start_prince_hassan
-	last_name = te_late_start_of_morocco
+	first_name = te_late_start_hassan
+	last_name = te_late_start_alaoui
 	historical = yes
 	birth_date = 1929.7.9
 	noble = yes
@@ -1070,7 +1070,7 @@ te_late_start_MOR_thami_el_glaoui = {
 	traits = { ruthless experienced_political_operator }
 }
 te_late_start_TUN_bey_muhammad_viii_al_amin = {
-	first_name = te_late_start_bey_muhammad_viii
+	first_name = te_late_start_muhammad_viii
 	last_name = te_late_start_al_amin
 	historical = yes
 	birth_date = 1881.9.4
@@ -1083,8 +1083,8 @@ te_late_start_TUN_bey_muhammad_viii_al_amin = {
 	traits = { reserved elder }
 }
 te_late_start_TUN_prince_ezzeddine_bey = {
-	first_name = te_late_start_prince_ezzeddine
-	last_name = te_late_start_bey
+	first_name = te_late_start_ezzeddine
+	last_name = te_late_start_al_husayni
 	historical = yes
 	birth_date = 1882.4.6
 	noble = yes

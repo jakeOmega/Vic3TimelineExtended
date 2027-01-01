@@ -524,6 +524,20 @@ te_cfl_faded_notice = {
 	color = good
 }
 
+te_cfl_war_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_cfl_no_line_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
 te_cfl_recognized_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
@@ -3257,4 +3271,20 @@ te_party_split_notice = {
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
 	notification_type = feed
 	color = neutral
+}
+
+# Grand Monuments: Build Missing Levels queued more on the opportunity's site, and the
+# same site stopped short with nothing queued (gm_com_monthly; scope:gm_com_auto_site).
+gm_com_topped_up_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = toast
+	color = neutral
+}
+
+gm_com_short_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = toast
+	color = bad
 }

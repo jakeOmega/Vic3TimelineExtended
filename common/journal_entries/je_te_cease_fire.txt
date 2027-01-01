@@ -62,7 +62,7 @@ je_te_cease_fire_line = {
 			te_cfl_stands = no
 		}
 		effect = {
-			te_cfl_clear = yes
+			te_cfl_end_fallen_line = yes
 		}
 	}
 

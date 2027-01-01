@@ -2485,7 +2485,7 @@ class CommissionLifeTests(unittest.TestCase):
     def test_the_offer(self):
         ev = squash(raw_block_at(read(EVENTS), r"(?m)^monument_events\.21\s*=\s*\{"))
         self.assertIn("trigger = { has_variable = gm_com_offered has_variable = gm_com_source }", ev)
-        self.assertEqual(ev.count("option = {"), 3)
+        self.assertEqual(ev.count("option = {"), 4)
         self.assertEqual(ev.count("default_option = yes"), 1)
         # Seizing is the default: letting it pass, or running out, costs nothing.
         # A historical opportunity's tooltip is a key of its own, chosen in
@@ -2746,6 +2746,36 @@ class UsabilityTests(unittest.TestCase):
                          "value = var:gm_com_target subtract = gm_com_progress min = 0 }")
         gui = read(WIDGET)
         self.assertIn("GetScriptedGui('gm_com_raise_sgui')", gui)
+
+    def test_dedicate_when_ready_and_build_missing_levels(self):
+        """Workshop request, 2027-01-01: two standing choices, acted on before the month's clock."""
+        monthly = squash(block(self.e, "gm_com_monthly"))
+        self.assertLess(monthly.index("id = monument_events.37"), monthly.index("name = gm_com_months_left add = -1"))
+        self.assertIn("limit = { has_variable = gm_com_open is_ai = no", monthly)
+        self.assertIn("limit = { scope:gm_com_auto_site = { gm_state_com_site_short <= 0 } } "
+                      "if = { limit = { has_variable = gm_com_auto_dedicate }", monthly)
+        self.assertIn("var:gm_com_months_left <= 0 NOT = { has_variable = gm_com_dedicating }", monthly)
+        top_up = monthly[monthly.index("has_variable = gm_com_auto_build gm_new_monuments_allowed"):]
+        for s_ in ("gm_country_hard_times = no", "NOT = { has_variable = gm_com_raise_pending }",
+                   "gm_state_can_build_site = yes", "gm_com_queue_levels = yes"):
+            self.assertIn(s_, top_up)
+        clear = squash(block(self.e, "gm_com_clear"))
+        ev = squash(raw_block_at(self.events, r"(?m)^monument_events\.37\s*=\s*\{"))
+        self.assertIn("name = gm_ceremony_mode value = flag:site } gm_state_dedicate_as_opportunity_asks = yes", ev)
+        offer = squash(raw_block_at(self.events, r"(?m)^monument_events\.21\s*=\s*\{"))
+        sguis, gui, L = read(SGUIS), read(WIDGET), loc()
+        for name in ("gm_com_auto_dedicate", "gm_com_auto_build"):
+            self.assertNotIn(name, clear, "a standing choice outlasts the opportunity")
+            self.assertEqual(offer.count(f"set_variable = {name}"), 2)
+            self.assertIn(f"limit = {{ has_variable = {name} }}", squash(block(sguis, name + "_sgui")))
+            self.assertIn(f"GetScriptedGui('{name}_sgui')", gui)
+            for key in (name + "_on_tt", name + "_off_tt", name.replace("gm_com", "gm_je_com")):
+                self.assertIn(key, L)
+        self.assertIn("b:building_grand_monument_site ?= { te_construction_market_building_queued_levels <= 0 }",
+                      squash(block(self.t, "gm_state_com_site_ready")))
+        # What the site would be dedicated with counts as the real count does.
+        now = squash(block(read(COM_VALUES), "gm_state_site_grandeur_now"))
+        self.assertIn("value = gm_state_site_level subtract = var:gm_site_counted multiply = gm_world_rate_value", now)
 
     def test_where_it_builds_is_refreshed_not_read_back(self):
         refresh = squash(block(read(EFFECTS), "gm_country_refresh"))
@@ -7391,7 +7421,14 @@ class OpportunityGrandeurTests(unittest.TestCase):
                          "value = 0 if = { limit = { has_variable = gm_com_open has_variable = gm_com_target } "
                          "value = var:gm_com_target subtract = gm_com_progress min = 0 }")
         self.assertEqual(self.body("gm_com_levels_to_go"),
-                         "value = gm_com_grandeur_to_go divide = gm_world_rate_value ceiling = yes max = 100")
+                         "value = gm_com_grandeur_to_go subtract = gm_com_sites_grandeur min = 0 "
+                         "divide = gm_world_rate_value ceiling = yes max = 100")
+        # A standing site's finished levels are not queued a second time (2027-01-01).
+        self.assertEqual(self.body("gm_com_sites_grandeur"),
+                         "value = 0 every_scope_state = { limit = { gm_state_has_site = yes "
+                         "gm_state_ceremony_offers_opportunity = yes } add = gm_state_site_grandeur_now }")
+        self.assertIn("text = gm_com_raise_enough_tt gm_com_levels_to_go > 0",
+                      squash(block(read(COM_TRIGGERS), "gm_com_can_raise")))
         self.assertEqual(self.body("gm_com_target_levels"),
                          "value = 0 if = { limit = { has_variable = gm_com_target } value = var:gm_com_target "
                          "divide = gm_world_rate_value ceiling = yes max = 100 }")

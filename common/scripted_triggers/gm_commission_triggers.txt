@@ -205,6 +205,19 @@ gm_state_ceremony_offers_opportunity = {
 	owner = { gm_country_com_gate_holds = yes }
 }
 
+# State scope. A construction site here could be dedicated now as the open
+# opportunity asks: what Dedicate When Ready and Build Missing Levels look for
+# (gm_com_monthly, monument_events.37). The opportunity's tests first, so a
+# country's other states stop early. Nothing may be queued either, by the
+# engine's own count: no click confirms this, and a level still waiting would
+# be lost by the dedication or queued again by the top-up.
+gm_state_com_site_ready = {
+	gm_state_has_site = yes
+	gm_state_ceremony_offers_opportunity = yes
+	gm_state_dedicate_ready = yes
+	b:building_grand_monument_site ?= { te_construction_market_building_queued_levels <= 0 }
+}
+
 gm_state_ceremony_for_commission = {
 	gm_state_ceremony_answers_commission = yes
 	owner = { var:gm_com_dedication = flag:$KEY$ }
@@ -326,6 +339,10 @@ gm_com_can_raise = {
 	custom_tooltip = {
 		text = gm_com_raise_nowhere_tt
 		has_variable = gm_com_build_where
+	}
+	custom_tooltip = {
+		text = gm_com_raise_enough_tt
+		gm_com_levels_to_go > 0
 	}
 }
 

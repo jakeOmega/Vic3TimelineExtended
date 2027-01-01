@@ -120,6 +120,12 @@ class AppealTest(unittest.TestCase):
         self.assertIn("te_io_rc_unfeel = yes", block(EFFECTS, "te_io_rc_teardown"))
         self.assertIn("te_io_rc_teardown = yes", block(IO_EFFECTS, "te_io_teardown"))
 
+    def test_an_ai_gives_by_its_debt_and_not_its_gold(self):
+        self.assertIn("value = var:te_io_rcl } if = { limit = { is_player = no } multiply = te_io_sa_means }", flat(block(VALUES, "te_io_rc_giving")))
+        need = block(IO_VALUES, "te_io_op_cost")    # a league's campaign
+        self.assertIn("value = te_io_sa_means subtract = 1 multiply = 60", flat(need))
+        self.assertNotIn("gold_reserves", EFFECTS + VALUES + need)
+
     def test_the_share_and_the_need_add_up(self):
         """A flood of a million among half a billion is met in full by a fifth of the cap; a famine of 100 million isn't."""
         def met(struck, members=500e6, level=1):

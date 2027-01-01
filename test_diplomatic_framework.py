@@ -65,6 +65,18 @@ class GatesTest(unittest.TestCase):
                 self.assertLess(body.index("te_df_tell_of_entry"), body.rindex("join_power_bloc = "),
                                 "the votes are counted before the country is a member")
 
+    def test_rank_alone_shuts_nobody_out(self):
+        """Every country has 250 to 1,000 leverage resistance by rank, so only the bool may say who is barred."""
+        enter = block(bare(text(COMMON / "scripted_triggers" / "te_diplomatic_framework_triggers.txt")), "te_df_may_enter")
+        self.assertIn("country_cannot_join_power_bloc_bool = yes", enter)
+        self.assertNotIn("leverage_resistance", enter)
+        folder = ROOT / "companions/late_start_1946/common/static_modifiers"
+        for name, file in (("te_ecw_four_powers", "te_ecw_fifties_modifiers.txt"),
+                           ("te_ecw_austria_is_free", "te_ecw_fifties_modifiers.txt"),
+                           ("te_ls_occupation_statute", "te_late_start_modifiers.txt")):
+            with self.subTest(modifier=name):
+                self.assertIn("country_cannot_join_power_bloc_bool = yes", block(bare(text(folder / file)), name))
+
     def test_no_union_is_joined_by_force(self):
         play = text(COMMON / "diplomatic_plays" / "te_diplomatic_framework_plays.txt")
         goal = text(COMMON / "war_goal_types" / "te_diplomatic_framework_war_goal.txt")
@@ -141,6 +153,74 @@ class CohesionTest(unittest.TestCase):
         self.assertAlmostEqual(1 / -self.c["te_df_entry_fade"], 36, delta=1)
 
 
+class LeavingABlocTest(unittest.TestCase):
+    """What a country gives up in its present bloc, whichever bloc asks (power_blocs.md, "Leaving One Bloc for Another")."""
+
+    TIES = COMMON / "script_values" / "te_bloc_ties_values.txt"
+
+    def setUp(self):
+        self.c = constants()
+        self.t = {k: float(v) for k, v in re.findall(r"(?m)^(te_tie_\w+) = (-?[\d.]+)", text(self.TIES))}
+
+    def score(self, rest, relations, bloc=None):
+        """A union's invitation. ``rest``: every line this model leaves alone. ``bloc``: the present one."""
+        c, t = self.c, self.t
+        total = rest + 10 + relations * c["te_df_ai_relations_weight"]
+        if not (bloc and bloc["union"]):
+            total += c["te_df_ai_open_door"]
+        if bloc:
+            fair = c["te_df_ai_fair_cohesion"] if bloc["union"] else t["te_tie_fair_cohesion"]
+            low = bloc["cohesion"] - fair
+            if bloc["union"]:
+                low = max(-25, min(50, low))
+            else:
+                low *= 2 if bloc["cohesion"] < 20 else 1.5 if bloc["cohesion"] < 40 else 1
+            ties = (t["te_tie_market"] * bloc["market"] + t["te_tie_currency"] * bloc["currency"]
+                    + min(bloc["years"], c["te_df_years_full"])
+                    + min(t["te_tie_neighbors_max"], t["te_tie_per_neighbor"] * bloc["neighbors"]))
+            regard = max(t["te_tie_regard_min"], min(t["te_tie_regard_max"], (bloc["members"] + bloc["leader"]) / 2))
+            total -= low + ties * max(0, min(1, bloc["cohesion"] / fair)) + regard
+        return total
+
+    # Jake's case: reluctance, both blocs' other lines, ideology, rank, GDP and attitude. Without the relations.
+    REST = -100 + 9 + 2 - 20 + 25 + 30 - 8 + 50
+
+    def test_the_cases(self):
+        def bloc(**k):
+            return dict({"union": False, "cohesion": 50, "market": 1, "currency": 0, "years": 10, "neighbors": 1,
+                         "members": 0, "leader": 0}, **k)
+        cases = {
+            "estonia in the EU": (bloc(union=True, cohesion=100, currency=1, years=33, members=30, leader=30), -137),
+            "in no bloc": (None, 53),
+            "a failing bloc": (bloc(cohesion=20, years=3), 85),
+            "at odds with its leader": (bloc(leader=-60), 43),
+            "a sound bloc": (bloc(members=30, leader=30), -17),
+        }
+        for name, (present, expected) in cases.items():
+            with self.subTest(case=name):
+                got = self.score(self.REST, 50, present)
+                self.assertAlmostEqual(got, expected, delta=1)
+
+    def test_every_way_in_weighs_it_and_has_the_bar(self):
+        for name, path in GatesTest.COPIES.items():
+            with self.subTest(entry=name):
+                body = bare(block(text(path), "join_power_bloc" if name == "article" else name))
+                self.assertIn("te_tie_not_held = yes", body[:body.index("trigger_else = {")])
+                if name != "join_power_bloc":   # there the AI asked is the leader
+                    self.assertEqual(len(re.findall(r"add = te_tie_score\b", body)), 1)
+
+    def test_the_bar_is_the_games_own(self):
+        """A union takes whom the present bloc would let go. The texts name vanilla's figure, so they follow it."""
+        triggers = bare(text(COMMON / "scripted_triggers" / "te_bloc_ties_triggers.txt"))
+        self.assertIn("can_leave_power_bloc = yes", block(triggers, "te_tie_not_held"))
+        vanilla = (ROOT / "vanilla_parsed/common/power_bloc_identities.json").read_text(encoding="utf-8")
+        figures = set(re.findall(r'"<=",\s*"(\d+)"', vanilla))
+        self.assertEqual(figures, {"30"}, "vanilla's can_leave has changed: the three texts and te_tie_check_leaving say 30")
+        loc = text(ROOT / "localization/english/te_miscellaneous_l_english.yml")
+        for way in ("invite", "join", "article"):
+            self.assertIn("#v 30#! or less", re.search(rf"(?m)^ te_tie_{way}_leverage_tt:.*$", loc).group(0))
+
+
 class SharedThreatTest(unittest.TestCase):
     def test_it_knows_nothing_of_the_union(self):
         """Any bloc or organization may use it."""
@@ -160,7 +240,7 @@ class SharedThreatTest(unittest.TestCase):
 
 class ParseTest(unittest.TestCase):
     def test_the_files_parse_balanced(self):
-        for path in sorted(COMMON.rglob("te_diplomatic_framework_*.txt")) + sorted(COMMON.rglob("te_shared_threat_*.txt")):
+        for path in sorted(COMMON.rglob("te_diplomatic_framework_*.txt")) + sorted(COMMON.rglob("te_shared_threat_*.txt")) + sorted(COMMON.rglob("te_bloc_ties_*.txt")):
             with self.subTest(file=path.name):
                 code = bare(text(path))
                 self.assertEqual(code.count("{"), code.count("}"))

@@ -98,6 +98,7 @@ te_cfl.1 = {
 
 	option = {
 		name = te_cfl.1.b
+		trigger = { te_cfl_worth_fortifying = yes }
 		ai_chance = {
 			base = 1
 			modifier = {

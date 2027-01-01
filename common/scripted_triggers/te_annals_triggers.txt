@@ -1,0 +1,235 @@
+﻿# Events from little-known laws and acts (docs/systems/mod_systems/annals.md). A player sees two of them a campaign at most,
+# ten years apart, and the AI none. Their count, timer and marks are variables, so the winner of a revolution keeps them.
+#   te_annals_count         how many this country has had
+#   te_annals_wait          for ten years after each
+#   te_annals_had_<idea>    for good: childless, burden, clergy, groundnuts, booklet, matches, week, surname, guano, moresnet, red_flag,
+#                           right, commission
+# A later start with dated ones of its own (companions/late_start_1946, te_annals46) counts them here too.
+
+# Country scope. Room for one tied to a real date, which doesn't wait for the ten years
+te_annals_has_room = {
+	is_player = yes
+	is_revolutionary = no
+	NOT = { is_country_type = decentralized }
+	NOT = { var:te_annals_count ?= 2 }
+}
+
+# Country scope. Room for one of the general ones
+te_annals_ready = {
+	te_annals_has_room = yes
+	NOT = { has_variable = te_annals_wait }
+}
+
+# ---- What each general one needs (country scope) ----
+
+# A law that wants families to have children, and too few of them: the population fell last year, or a generation died in a war
+# that the census counted less than six years ago
+te_annals_can_childless = {
+	NOT = { has_variable = te_annals_had_childless }
+	OR = {
+		has_law = law_type:law_traditional_family_structure
+		has_law = law_type:law_pro_natalist_subsidies
+	}
+	has_technology_researched = central_archives
+	OR = {
+		te_demog_ms_ai_shrinking = yes
+		AND = {
+			has_variable = te_dg_wv_lost
+			var:te_dg_wv_lost >= te_annals_six_years_ago
+		}
+	}
+}
+
+# A war that ended less than five years ago and left two states or more in ruins. Somebody still owns things, so not where
+# nobody may
+te_annals_can_burden = {
+	NOT = { has_variable = te_annals_had_burden }
+	is_at_war = no
+	has_variable = te_annals_war_recent
+	has_technology_researched = central_archives
+	NOR = {
+		has_law = law_type:law_command_economy
+		has_law = law_type:law_cooperative_ownership
+	}
+	any_scope_state = {
+		count >= 2
+		is_incorporated = yes
+		devastation >= 0.15
+	}
+}
+
+# The hospitals are the clergy's, and a law is going through that would make them the state's
+te_annals_can_clergy = {
+	NOT = { has_variable = te_annals_had_clergy }
+	has_law = law_type:law_charitable_health_system
+	is_enacting_law = law_type:law_public_health_insurance
+	ig:ig_devout ?= {
+		is_marginal = no
+		NOT = { law_stance = { law = law_type:law_public_health_insurance value > neutral } }
+	}
+}
+
+# One of the fifteen richest countries, with tractors and an empty hot country to send them to
+te_annals_can_groundnuts = {
+	NOT = { has_variable = te_annals_had_groundnuts }
+	is_at_war = no
+	has_technology_researched = mechanized_farming
+	gdp_per_capita_ranking <= 15
+	any_scope_state = { te_annals_empty_land = yes }
+}
+
+# State scope: a colony with land to spare where sugar or cotton grows
+te_annals_empty_land = {
+	is_incorporated = no
+	free_arable_land > 40
+	devastation < 0.1
+	OR = {
+		has_potential_resource = building_sugar_plantation
+		has_potential_resource = building_cotton_plantation
+	}
+}
+
+# ---- Of the years before 1946; a later start has dated ones instead ----
+
+te_annals_before_1946 = { game_date < 1946.1.1 }
+
+# A temperance movement with the clergy behind it, where drink is no sin to most
+te_annals_can_booklet = {
+	NOT = { has_variable = te_annals_had_booklet }
+	te_annals_before_1946 = yes
+	has_technology_researched = identification_documents
+	NOR = {
+		country_has_state_religion = rel:sunni
+		country_has_state_religion = rel:shiite
+		country_has_state_religion = rel:ibadi
+	}
+	ig:ig_devout ?= { is_marginal = no }
+}
+
+# Matches are made by the million and nobody looks after the people who make them
+te_annals_can_matches = {
+	NOT = { has_variable = te_annals_had_matches }
+	te_annals_before_1946 = yes
+	has_technology_researched = chemical_bleaching
+	NOT = { has_technology_researched = plastics }
+	NOT = { has_law = law_type:law_worker_protections }
+	any_scope_state = { has_building = building_chemical_plant }
+}
+
+# A planned economy whose factories already work in shifts
+te_annals_can_week = {
+	NOT = { has_variable = te_annals_had_week }
+	te_annals_before_1946 = yes
+	has_law = law_type:law_command_economy
+	has_technology_researched = shift_work
+}
+
+# A people without hereditary surnames, and a state that has begun to keep files
+te_annals_can_surname = {
+	NOT = { has_variable = te_annals_had_surname }
+	te_annals_before_1946 = yes
+	has_technology_researched = central_archives
+	any_primary_culture = {
+		OR = {
+			this = cu:turkish # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
+			this = cu:persian # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
+			this = cu:thai # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
+			this = cu:japanese # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
+			this = cu:mongol
+			this = cu:burmese # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
+			this = cu:misri # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
+			this = cu:amhara
+			this = cu:cm_ethiopian
+		}
+	}
+}
+
+# A sea power that farms with fertilizer, before it can be made from air
+te_annals_can_guano = {
+	NOT = { has_variable = te_annals_had_guano }
+	te_annals_before_1946 = yes
+	has_technology_researched = intensive_agriculture
+	NOT = { has_technology_researched = nitrogen_fixation }
+	country_rank >= rank_value:minor_power
+	any_scope_state = { has_building = building_port }
+	any_country = { te_annals_guano_rival = yes }
+}
+
+# Country scope, ROOT the one that would claim the island: a small country on a coast where ROOT has an interest
+te_annals_guano_rival = {
+	NOT = { THIS = ROOT }
+	is_subject = no
+	is_revolutionary = no
+	NOT = { is_country_type = decentralized }
+	country_rank <= rank_value:minor_power
+	NOT = { has_war_with = ROOT }
+	any_scope_state = { is_coastal = yes }
+	ROOT = { has_interest_marker_in_region = PREV.capital.region }
+}
+
+# Prussia, or the Germany it became, across the road from a free Belgium
+te_annals_can_moresnet = {
+	NOT = { has_variable = te_annals_had_moresnet }
+	te_annals_before_1946 = yes
+	OR = {
+		c:PRU ?= this
+		c:NGF ?= this
+		c:GER ?= this
+	}
+	any_scope_state = { state_region = s:STATE_RHINELAND }
+	c:BEL ?= {
+		is_subject = no
+		NOT = { has_war_with = ROOT }
+		any_scope_state = { state_region = s:STATE_WALLONIA }
+	}
+}
+
+# The first cars, and the railways that would rather not meet them
+te_annals_can_red_flag = {
+	NOT = { has_variable = te_annals_had_red_flag }
+	te_annals_before_1946 = yes
+	has_technology_researched = combustion_engine
+	NOT = { has_technology_researched = paved_roads }
+	any_scope_state = { has_building = building_railway }
+	any_scope_state = { has_building = building_automotive_industry }
+}
+
+# One of the countries that kept to the left once their neighbors didn't. Sweden was the last of them
+te_annals_can_right = {
+	NOT = { has_variable = te_annals_had_right }
+	has_technology_researched = paved_roads
+	any_scope_state = { has_building = building_automotive_industry }
+	any_neighbouring_state = { NOT = { owner = ROOT } }
+	OR = {
+		AND = {
+			c:SWE ?= this
+			game_date < 1967.9.1
+		}
+		AND = {
+			te_annals_before_1946 = yes
+			OR = {
+				c:AUS ?= this
+				c:HUN ?= this
+				c:CZH ?= this
+				c:POR ?= this
+				c:ARG ?= this
+				c:URU ?= this
+				c:CHI ?= this
+			}
+		}
+	}
+}
+
+# People who may not leave their master, in a country too small to be left alone about it
+te_annals_can_commission = {
+	NOT = { has_variable = te_annals_had_commission }
+	has_global_variable = un_founded
+	is_subject = no
+	country_rank <= rank_value:minor_power
+	OR = {
+		has_law = law_type:law_serfdom
+		has_law = law_type:law_debt_slavery
+		has_law = law_type:law_slave_trade
+		has_law = law_type:law_legacy_slavery
+	}
+}

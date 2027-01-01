@@ -1672,6 +1672,42 @@ monument_events.21 = {
 		ai_chance = { base = 0 }
 	}
 
+	# The same, and both standing choices on (gm_com_monthly): the monument is
+	# finished and dedicated without another click. Not offered once both are on.
+	option = {
+		name = monument_events.21.d
+		trigger = {
+			is_ai = no
+			exists = scope:gm_com_build_state
+			NAND = {
+				has_variable = gm_com_auto_dedicate
+				has_variable = gm_com_auto_build
+			}
+		}
+		if = {
+			limit = { var:gm_com_source = flag:historical }
+			custom_tooltip = {
+				text = gm_com_accept_hist_auto_tt
+				gm_com_accept = yes
+				set_variable = { name = gm_com_raise_pending value = yes days = 7 }
+				set_variable = gm_com_auto_dedicate
+				set_variable = gm_com_auto_build
+				trigger_event = { id = monument_events.27 }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = gm_com_accept_auto_tt
+				gm_com_accept = yes
+				set_variable = { name = gm_com_raise_pending value = yes days = 7 }
+				set_variable = gm_com_auto_dedicate
+				set_variable = gm_com_auto_build
+				trigger_event = { id = monument_events.27 }
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
 	option = {
 		name = monument_events.21.b
 		custom_tooltip = {
@@ -1999,6 +2035,34 @@ monument_events.27 = {
 				remove_variable = gm_com_raise_levels
 			}
 		}
+	}
+}
+
+# ============================================================================
+# Event 37: Dedicate When Ready
+# ============================================================================
+# Hidden plumbing. From gm_com_monthly, for a player who chose it: ROOT is the
+# state of a construction site that completes the open opportunity. Its
+# dedication as the ceremony's "As the opportunity asks" makes it
+# (monument_events.2), with the same mode and scopes and nothing asked. The
+# style, form and name are still the player's (monument_events.11, .24, .25).
+monument_events.37 = {
+	type = state_event
+	hidden = yes
+
+	trigger = {
+		gm_system_enabled = yes
+		gm_state_com_site_ready = yes
+	}
+
+	immediate = {
+		save_scope_as = monument_state
+		owner = {
+			save_scope_as = gm_com_country
+			gm_com_save_scopes = yes
+		}
+		set_variable = { name = gm_ceremony_mode value = flag:site }
+		gm_state_dedicate_as_opportunity_asks = yes
 	}
 }
 

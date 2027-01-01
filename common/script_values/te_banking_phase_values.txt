@@ -1,0 +1,265 @@
+﻿# What the banking cycle does to the economy, by cycle value.
+#
+# Each phase has its full figures at its midpoint (5, 17.5, 32.5, 67.5, 81.5 and
+# 94; Stable's are 0, at 50), and between two midpoints a figure slides in a
+# straight line from one to the other. Below 5 and above 94 it is flat. Until
+# 2027-01-01 a figure jumped at the phase's edge: services went from nothing to
+# +25% in the month a country reached 60. Midpoints keep the average over a
+# century where it was (banking_cycle_simulation.md §32).
+#
+# Country scope. The caller guards var:finance_cycle_value.
+
+# How much of each phase's figures applies, 0 to 1. At any cycle value at most two
+# are above 0, and the rest of the whole is Stable's nothing.
+banking_phase_weight_panic = {
+	value = 0
+	if = {
+		limit = {
+			var:finance_cycle_value <= 5
+		}
+		add = {
+			value = 1
+		}
+	}
+	else_if = {
+		limit = {
+			var:finance_cycle_value > 5
+			var:finance_cycle_value < 17.5
+		}
+		add = {
+			value = 17.5
+			subtract = var:finance_cycle_value
+			divide = 12.5
+		}
+	}
+}
+
+banking_phase_weight_downturn = {
+	value = 0
+	if = {
+		limit = {
+			var:finance_cycle_value > 5
+			var:finance_cycle_value <= 17.5
+		}
+		add = {
+			value = var:finance_cycle_value
+			subtract = 5
+			divide = 12.5
+		}
+	}
+	else_if = {
+		limit = {
+			var:finance_cycle_value > 17.5
+			var:finance_cycle_value < 32.5
+		}
+		add = {
+			value = 32.5
+			subtract = var:finance_cycle_value
+			divide = 15
+		}
+	}
+}
+
+banking_phase_weight_stagnation = {
+	value = 0
+	if = {
+		limit = {
+			var:finance_cycle_value > 17.5
+			var:finance_cycle_value <= 32.5
+		}
+		add = {
+			value = var:finance_cycle_value
+			subtract = 17.5
+			divide = 15
+		}
+	}
+	else_if = {
+		limit = {
+			var:finance_cycle_value > 32.5
+			var:finance_cycle_value < 50
+		}
+		add = {
+			value = 50
+			subtract = var:finance_cycle_value
+			divide = 17.5
+		}
+	}
+}
+
+banking_phase_weight_expansion = {
+	value = 0
+	if = {
+		limit = {
+			var:finance_cycle_value > 50
+			var:finance_cycle_value <= 67.5
+		}
+		add = {
+			value = var:finance_cycle_value
+			subtract = 50
+			divide = 17.5
+		}
+	}
+	else_if = {
+		limit = {
+			var:finance_cycle_value > 67.5
+			var:finance_cycle_value < 81.5
+		}
+		add = {
+			value = 81.5
+			subtract = var:finance_cycle_value
+			divide = 14
+		}
+	}
+}
+
+banking_phase_weight_boom = {
+	value = 0
+	if = {
+		limit = {
+			var:finance_cycle_value > 67.5
+			var:finance_cycle_value <= 81.5
+		}
+		add = {
+			value = var:finance_cycle_value
+			subtract = 67.5
+			divide = 14
+		}
+	}
+	else_if = {
+		limit = {
+			var:finance_cycle_value > 81.5
+			var:finance_cycle_value < 94
+		}
+		add = {
+			value = 94
+			subtract = var:finance_cycle_value
+			divide = 12.5
+		}
+	}
+}
+
+banking_phase_weight_frenzy = {
+	value = 0
+	if = {
+		limit = {
+			var:finance_cycle_value > 81.5
+			var:finance_cycle_value <= 94
+		}
+		add = {
+			value = var:finance_cycle_value
+			subtract = 81.5
+			divide = 12.5
+		}
+	}
+	else_if = {
+		limit = {
+			var:finance_cycle_value > 94
+		}
+		add = {
+			value = 1
+		}
+	}
+}
+
+# ----- The figures, in percentage points at each phase's midpoint -----
+# scripts/analysis/banking_cycle_sim.py reads them from here.
+
+# Services output. A command economy has none.
+banking_phase_services_pct = {
+	value = 0
+	if = {
+		limit = { banking_is_market_economy = yes }
+		add = { value = banking_phase_weight_panic multiply = -50 }
+		add = { value = banking_phase_weight_downturn multiply = -25 }
+		add = { value = banking_phase_weight_stagnation multiply = -10 }
+		add = { value = banking_phase_weight_expansion multiply = 25 }
+		add = { value = banking_phase_weight_boom multiply = 35 }
+		add = { value = banking_phase_weight_frenzy multiply = 50 }
+	}
+	else_if = {
+		limit = { banking_is_cooperative_economy = yes }
+		add = { value = banking_phase_weight_panic multiply = -35 }
+		add = { value = banking_phase_weight_downturn multiply = -20 }
+		add = { value = banking_phase_weight_stagnation multiply = -10 }
+		add = { value = banking_phase_weight_expansion multiply = 15 }
+		add = { value = banking_phase_weight_boom multiply = 25 }
+		add = { value = banking_phase_weight_frenzy multiply = 35 }
+	}
+}
+
+# Manufacturing throughput, the same in every economy.
+banking_phase_factories_pct = {
+	value = 0
+	add = { value = banking_phase_weight_panic multiply = -20 }
+	add = { value = banking_phase_weight_downturn multiply = -10 }
+	add = { value = banking_phase_weight_stagnation multiply = -5 }
+	add = { value = banking_phase_weight_expansion multiply = 5 }
+	add = { value = banking_phase_weight_boom multiply = 10 }
+	add = { value = banking_phase_weight_frenzy multiply = 15 }
+}
+
+# Points off or onto the share of income capitalists put into the investment pool.
+banking_phase_contribution_pct = {
+	value = 0
+	if = {
+		limit = { banking_is_market_economy = yes }
+		add = { value = banking_phase_weight_panic multiply = -25 }
+		add = { value = banking_phase_weight_downturn multiply = -10 }
+		add = { value = banking_phase_weight_expansion multiply = 5 }
+		add = { value = banking_phase_weight_boom multiply = 10 }
+		add = { value = banking_phase_weight_frenzy multiply = 15 }
+	}
+}
+
+# The country's risk premium.
+banking_phase_risk_pct = {
+	value = 0
+	if = {
+		limit = { banking_is_market_economy = yes }
+		add = { value = banking_phase_weight_panic multiply = 2 }
+		add = { value = banking_phase_weight_downturn multiply = 1 }
+		add = { value = banking_phase_weight_stagnation multiply = 0.4 }
+	}
+}
+
+# Goods used in construction.
+banking_phase_construction_pct = {
+	value = 0
+	if = {
+		limit = { banking_is_command_economy = yes }
+		add = { value = banking_phase_weight_panic multiply = 10 }
+		add = { value = banking_phase_weight_downturn multiply = 5 }
+		add = { value = banking_phase_weight_stagnation multiply = 2 }
+		add = { value = banking_phase_weight_expansion multiply = -3 }
+		add = { value = banking_phase_weight_boom multiply = -5 }
+		add = { value = banking_phase_weight_frenzy multiply = -8 }
+	}
+}
+
+# Bureaucracy.
+banking_phase_bureaucracy_pct = {
+	value = 0
+	if = {
+		limit = { banking_is_command_economy = yes }
+		add = { value = banking_phase_weight_panic multiply = -15 }
+		add = { value = banking_phase_weight_downturn multiply = -8 }
+		add = { value = banking_phase_weight_stagnation multiply = -4 }
+		add = { value = banking_phase_weight_expansion multiply = 4 }
+		add = { value = banking_phase_weight_boom multiply = 8 }
+		add = { value = banking_phase_weight_frenzy multiply = 12 }
+	}
+}
+
+# The cooperative pool's share of its weekly gross income.
+banking_phase_coop_pool_pct = {
+	value = 0
+	if = {
+		limit = { banking_is_cooperative_economy = yes }
+		add = { value = banking_phase_weight_panic multiply = -36 }
+		add = { value = banking_phase_weight_downturn multiply = -18 }
+		add = { value = banking_phase_weight_stagnation multiply = -7.2 }
+		add = { value = banking_phase_weight_expansion multiply = 7.2 }
+		add = { value = banking_phase_weight_boom multiply = 14.4 }
+		add = { value = banking_phase_weight_frenzy multiply = 24 }
+	}
+}

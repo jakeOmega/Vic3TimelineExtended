@@ -536,30 +536,6 @@ REPLACE:pm_arc_welding_shipbuilding = {
 		}
 	}
 }
-REPLACE:pm_arcades = {
-	texture = "gfx/interface/icons/production_method_icons/arcades.dds"
-	unlocking_technologies = { elevator }
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_glass_add = 2
-			goods_input_steel_add = 1
-			goods_input_copper_add = 1
-			goods_input_electricity_add = 1
-			goods_output_services_add = 30
-		}
-		level_scaled = {
-			building_employment_laborers_add = 0
-			building_employment_clerks_add = 3000
-			building_employment_shopkeepers_add = 1000
-		}
-	}
-	state_modifiers = {
-		workforce_scaled = {
-			state_skill_need_clerks_add = 300.0
-			state_skill_need_shopkeepers_add = 200.0
-		}
-	}
-}
 REPLACE:pm_assembly_lines_building_arms_industry = {
 	texture = "gfx/interface/icons/production_method_icons/assembly_lines.dds"
 	state_modifiers = {
@@ -1209,17 +1185,19 @@ REPLACE:pm_continuous_miners_building_lithium_mine = {
 	unlocking_technologies = { transistors }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74
+			state_greenhouse_gas_emissions_add = 7.83
 			state_pollution_generation_add = 15
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_tools_add = 25
-			goods_input_oil_add = 10
-			goods_input_electricity_add = 30
-			goods_input_engines_add = 20
+			goods_input_oil_add = 45
+			goods_input_electricity_add = 50
+			goods_input_engines_add = 35
 			goods_input_electronic_components_add = 30
+			goods_input_sulfur_add = 14
+			goods_input_fertilizer_add = 30
 			goods_output_tech_metals_add = 171
 			goods_output_glass_add = 19
 			goods_output_fertilizer_add = 25.3
@@ -1263,17 +1241,19 @@ REPLACE:pm_continuous_miners_building_nickel_cobalt_mine = {
 	unlocking_technologies = { transistors }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74
+			state_greenhouse_gas_emissions_add = 7.83
 			state_pollution_generation_add = 15
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_tools_add = 25
-			goods_input_oil_add = 10
-			goods_input_electricity_add = 30
-			goods_input_engines_add = 20
+			goods_input_oil_add = 45
+			goods_input_electricity_add = 50
+			goods_input_engines_add = 35
 			goods_input_electronic_components_add = 30
+			goods_input_sulfur_add = 14
+			goods_input_fertilizer_add = 30
 			goods_output_iron_add = 228
 			goods_output_tech_metals_add = 76
 		}
@@ -1289,17 +1269,19 @@ REPLACE:pm_continuous_miners_building_rare_earth_metals_mine = {
 	unlocking_technologies = { transistors }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74
+			state_greenhouse_gas_emissions_add = 7.83
 			state_pollution_generation_add = 15
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_tools_add = 25
-			goods_input_oil_add = 10
-			goods_input_electricity_add = 30
-			goods_input_engines_add = 20
+			goods_input_oil_add = 45
+			goods_input_electricity_add = 50
+			goods_input_engines_add = 35
 			goods_input_electronic_components_add = 30
+			goods_input_sulfur_add = 14
+			goods_input_fertilizer_add = 30
 			goods_output_tech_metals_add = 152
 			goods_output_fertilizer_add = 50.7
 			goods_output_glass_add = 38
@@ -2449,16 +2431,18 @@ REPLACE:pm_high_pressure_hydraulic_pump_building_lithium_mine = {
 	unlocking_technologies = { modern_materials }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74
+			state_greenhouse_gas_emissions_add = 3.65
 			state_pollution_generation_add = 15
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_tools_add = 20
-			goods_input_oil_add = 10
-			goods_input_electricity_add = 30
+			goods_input_tools_add = 25
+			goods_input_oil_add = 21
+			goods_input_electricity_add = 40
 			goods_input_engines_add = 10
+			goods_input_sulfur_add = 6
+			goods_input_fertilizer_add = 12
 			goods_output_tech_metals_add = 81
 			goods_output_glass_add = 9
 			goods_output_fertilizer_add = 12
@@ -2503,16 +2487,18 @@ REPLACE:pm_high_pressure_hydraulic_pump_building_nickel_cobalt_mine = {
 	unlocking_technologies = { modern_materials }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74
+			state_greenhouse_gas_emissions_add = 3.65
 			state_pollution_generation_add = 15
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_tools_add = 20
-			goods_input_oil_add = 10
-			goods_input_electricity_add = 30
+			goods_input_tools_add = 25
+			goods_input_oil_add = 21
+			goods_input_electricity_add = 40
 			goods_input_engines_add = 10
+			goods_input_sulfur_add = 6
+			goods_input_fertilizer_add = 12
 			goods_output_iron_add = 108
 			goods_output_tech_metals_add = 36
 		}
@@ -2529,16 +2515,18 @@ REPLACE:pm_high_pressure_hydraulic_pump_building_rare_earth_metals_mine = {
 	unlocking_technologies = { modern_materials }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74
+			state_greenhouse_gas_emissions_add = 3.65
 			state_pollution_generation_add = 15
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_tools_add = 20
-			goods_input_oil_add = 10
-			goods_input_electricity_add = 30
+			goods_input_tools_add = 25
+			goods_input_oil_add = 21
+			goods_input_electricity_add = 40
 			goods_input_engines_add = 10
+			goods_input_sulfur_add = 6
+			goods_input_fertilizer_add = 12
 			goods_output_tech_metals_add = 72
 			goods_output_fertilizer_add = 24
 			goods_output_glass_add = 18
@@ -4258,20 +4246,23 @@ REPLACE:pm_smart_miners_building_lithium_mine = {
 	unlocking_technologies = { internet_of_things }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74
+			state_greenhouse_gas_emissions_add = 9.57
 			state_pollution_generation_add = 10
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_tools_add = 35
-			goods_input_oil_add = 10
-			goods_input_electricity_add = 30
+			goods_input_oil_add = 55
+			goods_input_electricity_add = 70
 			goods_input_engines_add = 30
 			goods_input_electronic_components_add = 30
 			goods_input_robotics_add = 50
 			goods_input_digital_access_add = 20
 			goods_input_telephones_add = 20
+			goods_input_digital_assets_add = 42
+			goods_input_sulfur_add = 30
+			goods_input_fertilizer_add = 60
 			goods_output_tech_metals_add = 450
 			goods_output_glass_add = 50
 			goods_output_fertilizer_add = 66.7
@@ -4318,20 +4309,23 @@ REPLACE:pm_smart_miners_building_nickel_cobalt_mine = {
 	unlocking_technologies = { internet_of_things }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74
+			state_greenhouse_gas_emissions_add = 9.57
 			state_pollution_generation_add = 10
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_tools_add = 35
-			goods_input_oil_add = 10
-			goods_input_electricity_add = 30
+			goods_input_oil_add = 55
+			goods_input_electricity_add = 70
 			goods_input_engines_add = 30
 			goods_input_electronic_components_add = 30
 			goods_input_robotics_add = 50
 			goods_input_digital_access_add = 20
 			goods_input_telephones_add = 20
+			goods_input_digital_assets_add = 42
+			goods_input_sulfur_add = 30
+			goods_input_fertilizer_add = 60
 			goods_output_iron_add = 600
 			goods_output_tech_metals_add = 200
 		}
@@ -4347,20 +4341,23 @@ REPLACE:pm_smart_miners_building_rare_earth_metals_mine = {
 	unlocking_technologies = { internet_of_things }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74
+			state_greenhouse_gas_emissions_add = 9.57
 			state_pollution_generation_add = 10
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_tools_add = 35
-			goods_input_oil_add = 10
-			goods_input_electricity_add = 30
+			goods_input_oil_add = 55
+			goods_input_electricity_add = 70
 			goods_input_engines_add = 30
 			goods_input_electronic_components_add = 30
 			goods_input_robotics_add = 50
 			goods_input_digital_access_add = 20
 			goods_input_telephones_add = 20
+			goods_input_digital_assets_add = 42
+			goods_input_sulfur_add = 30
+			goods_input_fertilizer_add = 60
 			goods_output_tech_metals_add = 400
 			goods_output_fertilizer_add = 133.3
 			goods_output_glass_add = 100

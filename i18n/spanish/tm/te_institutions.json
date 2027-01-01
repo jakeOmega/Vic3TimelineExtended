@@ -31,6 +31,14 @@
   "en": "No [GetInstitutionType('institution_ministry_of_the_environment').GetName]",
   "es": "Sin [GetInstitutionType('institution_ministry_of_the_environment').GetName]"
  },
+ "institution_health_system_hhs": {
+  "en": "Department of Health and Human Services",
+  "es": "Departamento de Salud y Servicios Humanos"
+ },
+ "institution_health_system_nhs": {
+  "en": "National Health Service",
+  "es": "Servicio Nacional de Salud"
+ },
  "institution_migration_controls": {
   "en": "Migration Controls",
   "es": "Controles de migración"
@@ -127,6 +135,14 @@
   "en": "National Intelligence Agency",
   "es": "Agencia Nacional de Inteligencia"
  },
+ "institution_ministry_of_intelligence_and_security_bnd": {
+  "en": "Federal Intelligence Service (BND)",
+  "es": "Servicio Federal de Inteligencia (BND)"
+ },
+ "institution_ministry_of_intelligence_and_security_cia": {
+  "en": "Central Intelligence Agency",
+  "es": "Agencia Central de Inteligencia"
+ },
  "institution_ministry_of_intelligence_and_security_committee": {
   "en": "Committee for State Security",
   "es": "Comité para la Seguridad del Estado"
@@ -135,9 +151,41 @@
   "en": "The nation's intelligence services, gathering secrets and running covert operations.",
   "es": "Los servicios de inteligencia de la nación, que recopilan secretos y llevan a cabo operaciones encubiertas."
  },
+ "institution_ministry_of_intelligence_and_security_dgse": {
+  "en": "DGSE",
+  "es": "DGSE"
+ },
  "institution_ministry_of_intelligence_and_security_directorate": {
   "en": "Directorate of State Security",
   "es": "Dirección de Seguridad del Estado"
+ },
+ "institution_ministry_of_intelligence_and_security_fsb": {
+  "en": "Federal Security Service (FSB)",
+  "es": "Servicio Federal de Seguridad (FSB)"
+ },
+ "institution_ministry_of_intelligence_and_security_isi": {
+  "en": "Inter-Services Intelligence (ISI)",
+  "es": "Inteligencia Interservicios (ISI)"
+ },
+ "institution_ministry_of_intelligence_and_security_kgb": {
+  "en": "KGB",
+  "es": "KGB"
+ },
+ "institution_ministry_of_intelligence_and_security_mi6": {
+  "en": "Secret Intelligence Service (MI6)",
+  "es": "Servicio Secreto de Inteligencia (MI6)"
+ },
+ "institution_ministry_of_intelligence_and_security_mossad": {
+  "en": "Mossad",
+  "es": "Mosad"
+ },
+ "institution_ministry_of_intelligence_and_security_mss": {
+  "en": "Ministry of State Security",
+  "es": "Ministerio de Seguridad del Estado"
+ },
+ "institution_ministry_of_intelligence_and_security_raw": {
+  "en": "Research and Analysis Wing",
+  "es": "Ala de Investigación y Análisis"
  },
  "institution_ministry_of_international_aid": {
   "en": "Ministry of International Aid",
@@ -362,5 +410,17 @@
  "institution_national_bank_state_bank": {
   "en": "State Bank",
   "es": "Banco Estatal"
+ },
+ "institution_schools_department": {
+  "en": "Department of Education",
+  "es": "Departamento de Educación"
+ },
+ "institution_workplace_safety_hse": {
+  "en": "Health and Safety Executive",
+  "es": "Dirección de Salud y Seguridad"
+ },
+ "institution_workplace_safety_osha": {
+  "en": "OSHA",
+  "es": "OSHA"
  }
 }

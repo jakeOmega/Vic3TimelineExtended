@@ -858,7 +858,7 @@ The consistency walk already covered this pair, so a country that arrived at it 
 
 ## Government Types: No Modifiers, First Match Wins
 
-A `common/government_types/` entry carries only `transfer_of_power`, `possible`, ruler/heir titles, `new_leader_on_reform_government` and the two `on_*government_type_change` hooks, and **no modifier block** (true of all 444 vanilla types). A per-combination effect has to live on a law, an amendment or a static modifier; the government type only names the result and picks the succession. Resolution appears to be **first match in load order**: vanilla puts `gov_papal_commune` first in `05_council_republics.txt` because `gov_soviet_republic` would also match. That is inferred rather than tested in-game. Vanilla's `0*_` files load before mod files named with letters, so order a family most-specific-first with a catch-all last, and key mod types on a mod law so no vanilla type competes (`timeline_extended_governments.txt`: Noble Commonwealth before Patrician Council, `gov_collective_governance` last). A mod type for a *vanilla* law (a tag-specific ruler title) has to load before vanilla's generic types instead, so its file's name sorts before theirs (§ "Load Order", fact 2): `00_te_byzantium_government_types.txt` loads after `00_chiefdoms.txt` and before `01_monarchies.txt`. Each hereditary one excludes regencies (`has_gov_regency = no`), or it takes vanilla's regency types' place; unread in game (`docs/testing/country-names-playtest.md`, Byzantium).
+A `common/government_types/` entry carries only `transfer_of_power`, `possible`, ruler/heir titles, `new_leader_on_reform_government` and the two `on_*government_type_change` hooks, and **no modifier block** (true of all 444 vanilla types). A per-combination effect has to live on a law, an amendment or a static modifier; the government type only names the result and picks the succession. Resolution appears to be **first match in load order**: vanilla puts `gov_papal_commune` first in `05_council_republics.txt` because `gov_soviet_republic` would also match. That is inferred rather than tested in-game. Vanilla's `0*_` files load before mod files named with letters, so order a family most-specific-first with a catch-all last, and key mod types on a mod law so no vanilla type competes (`timeline_extended_governments.txt`: Noble Commonwealth before Patrician Council, `gov_collective_governance` last). A mod type for a *vanilla* law (a tag-specific ruler title) has to load before vanilla's generic types instead, so its file's name sorts before theirs (§ "Load Order", fact 2): `00_te_byzantium_government_types.txt` loads after `00_chiefdoms.txt` and before `01_monarchies.txt`. Each hereditary one excludes regencies (`has_gov_regency = no`), or it takes vanilla's regency types' place; unread in game (`docs/testing/country-names-playtest.md`, Byzantium). **A country may match no type at all**: vanilla has none for a monarchy of tier `city_state` outside Europe, so Kuwait, Qatar and six island realms of the 2026 start opened with no government type and no ruler title (read in a save: the country has no `government=` line). A ruler's title is written before the name, so a character's own name must leave it out ("King King Charles III").
 
 ## Industry-Ban Triggers for New Buildings
 
@@ -3044,7 +3044,7 @@ Script values (`common/script_values/`) evaluate mathematical expressions with t
 - `sr_has_space_program`, `sr_has_running_milestone`
 
 **`wonder_triggers.txt`** — Wonder building checks:
-- `state_is_in_recognized_continent`, `continent_has_no_building_of_type`, `building_unique_per_owner_potential`
+- `state_is_in_recognized_continent`, `continent_has_no_building_of_type`, `building_unique_per_owner_potential`, `te_wonder_not_elsewhere`
 
 **`combined_arms_triggers.txt`** — Combat unit classification:
 - `combat_unit_is_infantry_group`, `combat_unit_is_artillery_group`, `combat_unit_is_cavalry_group`, etc.
@@ -3611,7 +3611,7 @@ Since vanilla 1.15 a system's standing modifiers are declared on its entry with 
 | System | JE Name | Modifiers |
 |---|---|---|
 | Nuclear Weapons | `je_nuclear_program` | none added since #1404 (all declared) |
-| Banking Cycle | `je_banking_cycle` | All intervention tools (13 market, 8 command, 8 cooperative). Declared since #1404: the 18 phase modifiers, the six bubble inertia tiers, fiscal policy, `planning_treasury_pool_balance`, the two external charges and `banking_stance_band_1..5` |
+| Banking Cycle | `je_banking_cycle` | All intervention tools (13 market, 8 command, 8 cooperative). Declared since #1404: the 18 phase modifiers, the seven `financial_cycle_econ_*`, the six bubble inertia tiers, fiscal policy, `planning_treasury_pool_balance`, the two external charges and `banking_stance_band_1..5` |
 | Global Warming | `je_global_warming` | none added since #1466 (all declared) |
 | Covert Warfare | `je_covert_warfare` | none added since #1404 (all declared) |
 | World War | `je_world_war` | 10 modifiers: `ww_rising_tensions`, `ww_rearmament`, `ww_appeasement`, `ww_lend_lease`, `ww_total_war_economy`, `ww_war_propaganda`, `ww_wartime_rationing`, `ww_home_front_strain`, `ww_prolonged_war_exhaustion`, and `ww_air_raid_relief` (decaying, from `world_war_events.11.a`; a copy of the strain modifier until #1617, which kept the pulse from adding the standing one). NOT: `ww_fresh_forces`, `ww_arsenal_of_democracy` (event-applied one-time bonuses) |
@@ -5829,6 +5829,10 @@ The fix is a cadence split, not a cache: **snapshot exactly what iterates, and r
 
 Vanilla's `common/journal_entries/journal_entries.md` says `current_value` and `goal_add_value` are evaluated **once, when the entry activates**, and added together to form the goal. So a JE that wants a fixed absolute target writes `goal_add_value = { value = TARGET subtract = <the same script value as current_value> }` — which reads like a bug and is not. `je_global_warming` uses `4 - temperature_anomaly_display` so its goal is pinned at exactly 4.0 °C however warm the world was when the entry activated; a flat `value = 4` would make the goal `4 + anomaly_at_activation` and drift between saves. Leave a comment saying so, or the next reader will "fix" it.
 
+## On a Campaign's First Day Several Sums Still Read 0, and a Journal Entry Is Looked At Before the Lobby
+
+Living standards (`average_sol`, `global_average_sol`), a country's investment pool income, many countries' GDP and the laws' modifier sums can read 0 on the first day, and a country's first monthly pulse can fall on that day. A figure stored then under a long lock stays wrong: the cultural census of 1836 kept living standards of 0 for 180 days until it asked for `global_average_sol > 0` (2027-01-01). Guard a first reading on the input being above 0. The engine looks at journal entries after history and before `on_game_started_after_lobby`; one whose conditions come true later opens up to two weeks in, so let history's variable open it. Anything that should show from the start goes in `te_first_days_effects.txt` (`docs/systems/mod_systems/first_days.md`).
+
 ## A Second Way to Activate a Journal Entry Changes What `has_journal_entry` Means
 
 A journal entry activates when **both** `is_shown_when_inactive` and `possible` hold (vanilla `journal_entries.md`), so a new activation path goes into both, as an `OR`. That changes the meaning of every `has_journal_entry = je_x` in the mod, which until then also meant "the entry's original condition holds". Before adding the path, list the readers (`git grep -n "has_journal_entry = je_x"`) and check each still needs its original condition. #660 opened `je_global_warming` for a restrictive Resource Transition law with the Global Warming rule **off**; the climate readers turned out to need warming independently (`has_modifier = global_warming`, `temperature_anomaly_display >= 0.5`), so nothing climate fires, but the panel's climate sections had to gate on the rule themselves (`gw_rule_enabled_sgui`), and the Market tab's gates, which read the rule, had to accept the new path. Mirror the change in any one-line copy of `possible` (`gw_entry_unlocked`, pinned word for word by `MarketTabTest`).
@@ -7228,6 +7232,11 @@ by a launch without `-debug_mode` (the part-1 launch above) before it merges, si
 `start` all pass a build that hangs here. When the owner's load hangs, revert the last merge first, then bisect by
 overlaying its files on the commit before it.
 
+**A third case, 2026-12-31: only under `-scripted_tests`.** #3447 and #3449 hung at the same line in every launch with
+that flag and in none without it. The QA harness passes it to make a fresh save; a player's game never has it. The
+facts, and the launch to use instead, are in `.claude/skills/game-qa/SKILL.md`, "A load that hangs only when `start`
+makes a fresh save".
+
 ## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
 
 `=` and `?=` between two scopes of different types (a political movement and a company, a country and a lobby) are not
@@ -7424,11 +7433,13 @@ him needs `set_character_immortal = yes`, as vanilla's history files give Franci
 his day lives 30 to 180 days more (`GUARANTEED_SURVIVABILITY_DAYS_*`). Stalin died in March 1950 in a 1946 test game this way. The 1946
 start keeps everyone born by 1892 this way until the year they really died (`te_late_start_lives_on`).
 
-## `country_cannot_join_power_bloc_bool` Does Nothing: `country_leverage_resistance_add` Keeps a Country Out of Blocs
+## Keep a Country Out of Blocs With Both `country_cannot_join_power_bloc_bool` and `country_leverage_resistance_add`
 
-Nothing in vanilla or the mod reads the bool (1.15.3); it only tells the player. Joining, being invited and the treaty article all ask for
+Vanilla never reads the bool (1.15.3), so for an ordinary bloc it only tells the player. Joining, being invited and the treaty article all ask for
 leverage, so a large `country_leverage_resistance_add` (1,000 in the 1946 start's `te_ecw_four_powers`) does the work. Script that puts a
-country in a bloc doesn't ask for leverage and still can. Found on 2026-12-27; not yet watched in a game.
+country in a bloc doesn't ask for leverage and still can. A Diplomatic Framework asks for no leverage and reads the bool (`te_df_may_enter`). Don't test
+`modifier:country_leverage_resistance_add` for it: every country has 250, 500, 750 or 1,000 by rank and 25 for each million people, so
+"under 500" shut out every minor power and above (2026-12-31).
 
 ## A Define the Engine Refuses Takes What Follows in Its Block With It
 

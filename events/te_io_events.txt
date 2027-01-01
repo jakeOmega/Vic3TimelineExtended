@@ -18,6 +18,7 @@
 
 # scope:te_io_o is the organization, whose first members are in it already.
 te_io_events.1 = {
+	# REVIEWED 2027-01-01 (system_ungated): the space program's text shows only for an agency, founded under sr_space_race_on alone
 	type = country_event
 	placement = root
 
@@ -37,6 +38,10 @@ te_io_events.1 = {
 				desc = te_io_events.1.d_std
 			}
 			triggered_desc = {
+				trigger = { scope:te_io_o ?= { te_io_is_peace = yes } }
+				desc = te_io_events.1.d_pm
+			}
+			triggered_desc = {
 				trigger = { scope:te_io_o ?= { te_io_is_league = yes } }
 				desc = te_io_events.1.d_lg
 			}
@@ -47,6 +52,10 @@ te_io_events.1 = {
 			triggered_desc = {
 				trigger = { scope:te_io_o ?= { te_io_is_joint = yes } }
 				desc = te_io_events.1.d_jp
+			}
+			triggered_desc = {
+				trigger = { scope:te_io_o ?= { te_io_is_agency = yes } }
+				desc = te_io_events.1.d_sa
 			}
 			triggered_desc = {
 				trigger = { always = yes }
@@ -378,5 +387,35 @@ te_io_events.12 = {
 			limit = { has_variable = te_io_jpc }
 			remove_variable = te_io_jpc
 		}
+	}
+}
+
+# A country's part of what a shared space agency's milestones give (te_io_sa_rewards). ROOT is the country, which add_modifier reads
+# its multipliers against.
+te_io_events.14 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_sa_rewards = yes }
+}
+
+# The agency has reached a milestone: for its members, when players. The host has the milestone's own event.
+te_io_events.15 = {
+	type = country_event
+	placement = root
+
+	title = te_io_events.15.t
+	desc = te_io_events.15.d
+	flavor = te_io_events.15.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_io_events.15.a
+		default_option = yes
+		custom_tooltip = te_io_events.15.a_tt
 	}
 }

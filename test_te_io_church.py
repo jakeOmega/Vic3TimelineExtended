@@ -12,6 +12,7 @@ CH_SGUIS = code("common/scripted_guis/te_io_church_sguis.txt")
 MOVEMENTS = code("common/script_values/zz_te_io_church_movements.txt")
 EVENTS = code("events/te_io_events.txt")
 PO_VALUES = code("common/script_values/te_io_pope_values.txt")
+QU_VALUES = code("common/script_values/te_io_question_values.txt")
 PARTS = ("grace", "gall", "pact", "gift")
 RULES = {1: 6, 2: 4, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 4, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 3}
 
@@ -74,7 +75,7 @@ class StandingTest(unittest.TestCase):
 
     def test_every_reason_is_in_the_sum_the_row_and_both_hovers(self):
         parts = self.whys(CH_VALUES, "te_io_ch_target")
-        self.assertEqual(sorted(parts), sorted(re.findall(r"^(te_io_why_ch\w+) = \{", CH_VALUES + PO_VALUES, re.M)))
+        self.assertEqual(sorted(parts), sorted(re.findall(r"^(te_io_why_ch\w+) = \{", CH_VALUES + PO_VALUES + QU_VALUES, re.M)))
         self.assertEqual(parts, re.findall(r"te_io_why = \{ N = ch\w+ V = (te_io_why_ch\w+) \}", block(EFFECTS, "te_io_row")))
         for part in parts:
             name = part.removeprefix("te_io_why_")
@@ -203,7 +204,7 @@ class ButtonsTest(unittest.TestCase):
     def test_the_rules_are_hidden_on_its_page(self):
         page = GUI[GUI.index("type te_io_org_page ="):GUI.index("type te_io_found_page =")]
         self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)0'"), 3)
-        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)1'"), 8)  # three here, five of test_te_io_pope.py
+        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)1'"), 11)  # three here, five of test_te_io_pope.py, three of test_te_io_questions.py
 
 
 class MovementsTest(unittest.TestCase):

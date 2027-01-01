@@ -1,0 +1,149 @@
+﻿# ============================================================================
+# SHARED SPACE AGENCIES: triggers
+# (docs/systems/mod_systems/space_agency.md)
+# ============================================================================
+
+# The organization runs one Space Program for its members (purpose 10). Scope: organization.
+te_io_is_agency = {
+	te_io_does = { K = 10 }
+}
+
+# ---- the host ----------------------------------------------------------------
+# The country could host: a member with a vote, recognized, with the technology, that hasn't just pulled a program down for want of
+# money. Scope: country, with scope:te_io_o.
+te_io_sa_can_host = {
+	is_country_alive = yes
+	te_io_outsider = no
+	te_io_brought = no
+	sr_may_race = yes
+	has_technology_researched = guided_missiles
+	exists = capital
+	NOT = { has_variable = sr_ai_program_demolished }
+}
+# It has a host that can still be one. Scope: organization, saved as te_io_o.
+te_io_sa_hosted = {
+	has_variable_list = te_io_m
+	var:te_io_sah ?= { te_io_sa_can_host = yes }
+}
+# The country hosts an agency. Scope: country.
+te_io_sa_hosts = {
+	te_io_on = yes
+	has_variable = te_io_sa_h
+}
+# It sits in one (te_io_in, te_io_refresh). Scope: country.
+te_io_sa_sits = {
+	te_io_on = yes
+	has_variable_list = te_io_in
+	any_in_list = {
+		variable = te_io_in
+		te_io_is_agency = yes
+	}
+}
+# A player past Mars, whose own program goes on beside the agency's. The AI never runs both. Scope: country.
+te_io_sa_past_mars = {
+	is_ai = no
+	has_variable = sr_completed_mars_landing
+}
+# It may have a Space Program of its own (te_decision_found_space_program, and the building itself). Scope: country.
+te_io_sa_may_run = {
+	custom_tooltip = {
+		text = te_io_sa_own_tt
+		OR = {
+			te_io_sa_sits = no
+			te_io_sa_hosts = yes
+			te_io_sa_past_mars = yes
+		}
+	}
+}
+# It shares in what the running program gives: it has none of its own. Scope: country.
+te_io_sa_counts = {
+	has_variable = te_io_sas
+	OR = {
+		te_io_sa_hosts = yes
+		sr_has_space_program = no
+	}
+}
+# No host for ten years, or no Space Race: it ends (te_io_month). Scope: organization.
+te_io_sa_over = {
+	te_io_is_agency = yes
+	OR = {
+		sr_space_race_on = no
+		var:te_io_saw ?= { this >= te_io_sa_patience }
+	}
+}
+
+# ---- the page and founding -----------------------------------------------------
+te_io_btn_agency = {
+	trigger_if = {
+		limit = { scope:te_io_o = { te_io_is_agency = yes } }
+		custom_tooltip = {
+			text = te_io_need_race
+			sr_space_race_on = yes
+		}
+		custom_tooltip = {
+			text = te_io_need_recognized
+			sr_may_race = yes
+		}
+	}
+}
+# A dearer mission is open to the host, and takes a vote. Scope: organization, saved as te_io_o.
+te_io_sa_next_open = {
+	te_io_is_agency = yes
+	NOT = { has_variable = te_io_saa }
+	te_io_sa_hosted = yes
+	var:te_io_sam <= 2
+	var:te_io_sah ?= { te_io_sa_open_to > scope:te_io_o.var:te_io_sam }
+}
+# The country could be proposed as the next host: itself, or, by the host, another member. Scope: country, with scope:te_io_o.
+te_io_sa_offers_host = {
+	trigger_if = {
+		limit = { te_io_sa_hosts = yes }
+		save_temporary_scope_as = te_io_tc
+		scope:te_io_o = {
+			any_in_list = {
+				variable = te_io_m
+				NOT = { this = scope:te_io_tc }
+				te_io_sa_can_host = yes
+			}
+		}
+	}
+	trigger_else = { te_io_sa_can_host = yes }
+}
+# The country has a seat of its own in the agency on its page. Scope: country.
+te_io_sa_seated = {
+	has_variable = te_io_vo
+	has_variable = te_io_sas
+	save_temporary_scope_as = te_io_sat_c
+	var:te_io_vo = {
+		has_variable_list = te_io_m
+		is_target_in_variable_list = { name = te_io_m target = scope:te_io_sat_c }
+	}
+}
+
+# ---- the AI ----------------------------------------------------------------------
+# An AI country starts one where the next mission is more than it would spend alone. Scope: country.
+te_io_sa_ai_would = {
+	sr_space_race_on = yes
+	sr_may_race = yes
+	is_at_war = no
+	te_io_sa_means >= 1
+	te_io_tech_for = { K = 10 }
+	te_io_free_for = { K = 10 }
+	NOT = { has_variable = sr_completed_mars_landing }
+	te_io_sa_next_room < 0
+}
+# Its part of the next mission's bill is within what it would spend. Scope: member, with scope:te_io_o.
+te_io_sa_affords_next = {
+	te_io_brought = no
+	scope:te_io_o = { te_io_sa_next_open = yes }
+	te_io_sa_next_share <= te_io_sa_purse
+}
+
+# It is among those who would join the draft. Scope: country, with scope:te_io_o.
+te_io_sa_listed = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		has_variable_list = te_io_w
+		is_target_in_variable_list = { name = te_io_w target = scope:te_io_tc }
+	}
+}

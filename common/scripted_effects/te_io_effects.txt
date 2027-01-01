@@ -37,6 +37,8 @@
 #   te_io_ms, te_io_tg   a motion to adopt one: which, and the GDP of the largest member economy
 #   te_io_kd   list: the members asked for their vote on the motion (te_io_ask_struck)
 #   te_io_mw   the country the motion is about
+#   te_io_mb   the member that moved to expel it, none where the rules did (te_io_expel_moved)
+#   te_io_es, te_io_ez   the member it last refused to expel, and the year
 #   te_io_ml, te_io_mc   months left to vote, months until the next motion
 #   te_io_vy, te_io_vn   lists: who voted for and against; te_io_y, te_io_x
 #              their counts
@@ -98,7 +100,7 @@
 # modifiers te_io_mod_<x> were last set to; te_io_o_<x>, the organization whose
 # bonus it has, which the rest of the mod asks after (te_io_triggers.txt); the list te_io_in, the
 # organizations it sits in, for its panel (te_io_country_list); te_io_jn
-# for the month after it takes a seat. Those with te_io_v_seat are looked at each
+# for the month after it takes a seat (a player: three days, and only if the seat takes influence). Those with te_io_v_seat are looked at each
 # month. On a player's: te_io_due (a vote waits), te_io_vo and the list te_io_view (the
 # organization shown), te_io_mine (ours), te_io_rm, te_io_rc and te_io_rh (the page's rows,
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
@@ -168,6 +170,7 @@ te_io_month = {
 									te_io_is_intel = yes
 									te_covert_warfare_on = no
 								}
+								te_io_sa_over = yes
 							}
 						}
 						add_to_temporary_list = te_io_doomed
@@ -225,9 +228,11 @@ te_io_org_month = {
 		te_io_name_capital = yes
 	}
 	te_io_lg_month = yes
+	te_io_pm_month = yes
 	te_io_rc_month = yes
 	te_io_jp_month = yes
 	te_io_si_month = yes
+	te_io_sa_month = yes
 	if = {
 		limit = { var:te_io_am > 0 }
 		change_variable = { name = te_io_am add = -1 }
@@ -741,6 +746,7 @@ te_io_draft = {
 			te_io_lg_draft = yes
 			te_io_rc_draft = yes
 			te_io_jp_draft = yes
+			te_io_sa_draft = yes
 			if = {
 				limit = { var:te_io_b = 1 }
 				te_io_picked = { P = te_io_pr_1 O = te_io_rg_1 }
@@ -974,7 +980,12 @@ te_io_parts_forget_5 = {
 te_io_name_pick = {
 	set_variable = { name = te_io_nm value = 10 }
 	if = {
-		limit = { te_io_is_intel = yes }
+		limit = {
+			OR = {
+				te_io_is_intel = yes
+				te_io_is_agency = yes
+			}
+		}
 		te_io_si_name = yes
 	}
 	else_if = {
@@ -1017,6 +1028,11 @@ te_io_name_pick = {
 	else_if = {
 		limit = { te_io_is_league = yes }
 		set_variable = { name = te_io_nm value = var:te_io_lg }
+		# 605 is the Holy Alliance's.
+		if = {
+			limit = { var:te_io_lg = 5 }
+			set_variable = { name = te_io_nm value = 6 }
+		}
 	}
 	else_if = {
 		limit = { te_io_is_relief = yes }
@@ -1121,6 +1137,11 @@ te_io_name_parts = {
 		limit = { te_io_is_intel = yes }
 		set_variable = { name = te_io_nb value = 5 }
 		set_variable = { name = te_io_em value = 20 }
+	}
+	else_if = {
+		limit = { te_io_is_agency = yes }
+		set_variable = { name = te_io_nb value = 2 }
+		set_variable = { name = te_io_em value = 21 }
 	}
 	set_variable = { name = te_io_nl value = 1 }
 	if = {
@@ -1264,6 +1285,7 @@ te_io_name_picked = {
 te_io_activate = {
 	scope:te_io_o = {
 		te_io_rules_late = yes
+		te_io_sa_open = yes
 		if = {
 			limit = { has_variable_list = te_io_w }
 			every_in_list = {
@@ -1300,6 +1322,10 @@ te_io_activate = {
 		te_io_count = yes
 		te_io_seats_open = yes
 		te_io_chair_settle = yes
+		if = {
+			limit = { te_io_is_agency = yes }
+			te_io_sa_split = yes
+		}
 		var:te_io_f = {
 			save_scope_as = te_io_fo
 			te_io_seat_mark = yes
@@ -1343,17 +1369,20 @@ te_io_join = {
 		}
 		te_io_seat_since = { WHO = scope:te_io_c YEAR = year }
 		scope:te_io_c = { te_io_seat_mark = yes }
+		te_io_sa_enter = yes
 	}
 }
 # Has the country looked at each month (te_io_month), and keeps it from a second
 # seat before the first is paid for.
 te_io_seat_mark = {
-	# An AI looks at seats once a month; a player waits only for the figure.
+	# An AI looks at seats once a month; a player waits only for the figure, and not at all after
+	# a seat that takes no influence.
 	if = {
 		limit = { is_ai = yes }
 		set_variable = { name = te_io_jn value = 1 days = 32 }
 	}
-	else = {
+	else_if = {
+		limit = { scope:te_io_o = { te_io_seat_free = no } }
 		set_variable = { name = te_io_jn value = 1 days = 3 }
 	}
 	if = {
@@ -1393,6 +1422,7 @@ te_io_part_goodwill = {
 }
 te_io_seat_empty = {
 	te_io_joint_leave = yes
+	te_io_sa_exit = yes
 	# Its subjects go with it, where they came in with it.
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_9 = 4 }
@@ -1420,6 +1450,7 @@ te_io_seat_empty = {
 			remove_list_variable = { name = te_io_fm target = scope:te_io_c }
 		}
 		te_io_count = yes
+		te_io_sa_settle = yes
 	}
 	scope:te_io_c = { trigger_event = { id = te_io_events.4 } }
 }
@@ -1432,6 +1463,7 @@ te_io_dissolve = {
 		te_io_act_end = yes
 		te_io_joint_end = yes
 		te_io_jp_drop = yes
+		te_io_sa_drop = yes
 	}
 	every_country = {
 		limit = {
@@ -1513,6 +1545,7 @@ te_io_refresh = {
 	te_io_lg_zero = yes
 	te_io_rc_zero = yes
 	te_io_jp_zero = yes
+	te_io_sa_zero = yes
 	te_io_forget = { N = def }
 	te_io_forget = { N = trd }
 	te_io_forget = { N = con }
@@ -1557,6 +1590,7 @@ te_io_refresh = {
 						te_io_rc_seat = yes
 						te_io_jp_seat = yes
 						te_io_si_seat = yes
+						te_io_sa_seat = yes
 					}
 				}
 				else_if = {
@@ -1616,6 +1650,7 @@ te_io_refresh = {
 	te_io_rc_put = yes
 	te_io_jp_put = yes
 	te_io_si_put = yes
+	te_io_sa_put = yes
 	if = {
 		limit = {
 			var:te_io_v_seat <= 0
@@ -1627,6 +1662,7 @@ te_io_refresh = {
 			var:te_io_v_xlg2 <= 0
 			var:te_io_v_xlg3 <= 0
 			var:te_io_v_xlg4 <= 0
+			var:te_io_v_xlg5 <= 0
 		}
 		remove_variable = te_io_v_seat
 	}
@@ -1814,6 +1850,7 @@ te_io_motion_open = {
 			scope:te_io_mover = { save_scope_as = te_io_c }
 			te_io_vote = { L = te_io_vy N = te_io_y }
 		}
+		te_io_expel_moved = yes
 		if = {
 			limit = { var:te_io_mt = 1 }  # REVIEWED 2026-12-28 (tooltip_walk_new): te_io_motion_kind sets it first
 			te_io_pledges_cast = yes
@@ -1831,6 +1868,51 @@ te_io_motion_open = {
 			te_io_ballot = yes
 		}
 		te_io_motion_check = yes
+	}
+}
+# Moving to expel a member costs relations with it at once, whatever comes of the vote, and it is
+# told who moved it. A vote that the rules ask for has no mover (te_io_put_to_vote names the
+# country itself), and costs nobody this. Scope: organization, saved as te_io_o, its motion set.
+te_io_expel_moved = {
+	if = {
+		limit = {
+			var:te_io_mt = 4  # REVIEWED 2027-01-01 (tooltip_walk_new): te_io_motion_kind sets it first
+			NOT = { scope:te_io_mover = { this = scope:te_io_subj } }
+		}
+		set_variable = { name = te_io_mb value = scope:te_io_mover }
+		scope:te_io_mover = {
+			change_relations = { country = scope:te_io_subj value = te_io_expel_move_relations }
+		}
+		scope:te_io_subj = {
+			if = {
+				limit = { is_player = yes }
+				set_variable = { name = te_io_ev_mb value = scope:te_io_mover }
+				te_io_tell = { MSG = te_io_msg_expel_moved }
+			}
+		}
+		debug_log = "TE_ORGANIZATIONS expel_moved by=[THIS.Var('te_io_mb').GetCountry.GetNameNoFormatting] member=[THIS.Var('te_io_mw').GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+# An AI member weighs moving to expel scope:te_io_subj: not one it has relations of $BELOW$ or better
+# with, nor one the members refused to expel lately, and not where no split of the undecided would
+# carry it, since moving costs it relations either way. Scope: organization, saved as te_io_o, idle.
+te_io_ai_expel = {
+	if = {
+		limit = {
+			te_io_spared_lately = no
+			scope:te_io_mover = { "relations(scope:te_io_subj)" < $BELOW$ }
+		}
+		te_io_motion_kind = { M = 4 }
+		te_io_forecast = yes
+		if = {
+			limit = { te_io_margin_best >= 0 }  # REVIEWED 2027-01-01 (tooltip_walk_new): te_io_forecast sets what it reads
+			te_io_forecast_clear = yes
+			te_io_motion = { M = 4 }
+		}
+		else = {
+			te_io_forecast_clear = yes
+			te_io_motion_kind = { M = 0 }
+		}
 	}
 }
 # Whoever promised scope:te_io_subj its vote by treaty casts it, players too: the vote is part
@@ -2034,6 +2116,7 @@ te_io_motion_close = {
 							var:te_io_mt = 4  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 							var:te_io_mt = 9  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
 							var:te_io_mt = 10  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+							var:te_io_mt = 11  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
 						}
 						NOT = { te_io_is_member = yes }
 					}
@@ -2112,6 +2195,14 @@ te_io_motion_close = {
 				limit = { var:te_io_mt = 10 }  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
 				te_io_rc_adopt = yes
 			}
+			else_if = {
+				limit = { var:te_io_mt = 11 }  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
+				if = {
+					limit = { te_io_is_joint = yes }
+					te_io_jp_adopt = yes
+				}
+				else = { te_io_sa_adopt = yes }
+			}
 		}
 		else = {
 			te_io_record = { C = 0 }
@@ -2130,6 +2221,12 @@ te_io_motion_close = {
 				limit = { var:te_io_mt = 1 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				te_io_tell_applicant = { MSG = te_io_msg_failed }
 			}
+			# The AI doesn't move to expel it again soon (te_io_spared_lately).
+			if = {
+				limit = { var:te_io_mt = 4 }  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
+				set_variable = { name = te_io_es value = scope:te_io_c }
+				set_variable = { name = te_io_ez value = year }
+			}
 		}
 	}
 	te_io_motion_end = yes
@@ -2144,6 +2241,7 @@ te_io_motion_end = {
 	te_io_var_forget = { N = te_io_mg }
 	te_io_var_forget = { N = te_io_ms }
 	te_io_var_forget = { N = te_io_tg }
+	te_io_var_forget = { N = te_io_mb }
 	te_io_votes_clear = yes
 	te_io_ask_over = yes
 	te_io_count = yes
@@ -2155,7 +2253,8 @@ te_io_motion_end = {
 # about (te_io_mw), the votes (te_io_y, te_io_x), the year, whether it carried (te_io_hc) and
 # the list of who voted against (te_io_vn); te_io_hg marks a league's, as a record has no
 # purpose of its own. The country it was about remembers: 5 better
-# with each that voted its way, 5 worse with the rest. Scope: organization, saved as te_io_o,
+# with each that voted its way, 5 worse with the rest, or 10 with each that voted to expel it. Whoever
+# moved that has paid already (te_io_expel_moved). Scope: organization, saved as te_io_o,
 # with scope:te_io_c the country it is about.
 te_io_record = {
 	if = {
@@ -2244,6 +2343,7 @@ te_io_remember = {
 				var:te_io_mt = 8  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
 				var:te_io_mt = 9  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
 				var:te_io_mt = 10  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 11  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
 			}
 		}
 		if = {
@@ -2253,10 +2353,16 @@ te_io_remember = {
 					var:te_io_mt = 8  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
 					var:te_io_mt = 9  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
 					var:te_io_mt = 10  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+					var:te_io_mt = 11  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
 				}
 			}
 			te_io_remember_list = { L = te_io_vy V = 5 }
 			te_io_remember_list = { L = te_io_vn V = -5 }
+		}
+		else_if = {
+			limit = { var:te_io_mt = 4 }  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
+			te_io_remember_list = { L = te_io_vy V = te_io_expel_vote_relations }
+			te_io_remember_list = { L = te_io_vn V = 5 }
 		}
 		else = {
 			te_io_remember_list = { L = te_io_vy V = -5 }
@@ -2269,7 +2375,10 @@ te_io_remember_list = {
 		limit = { has_variable_list = $L$ }
 		every_in_list = {
 			variable = $L$
-			limit = { NOT = { this = scope:te_io_c } }
+			limit = {
+				NOT = { this = scope:te_io_c }
+				te_io_moved_expulsion = no
+			}
 			change_relations = { country = scope:te_io_c value = $V$ }
 		}
 	}
@@ -2910,7 +3019,7 @@ te_io_ai_move = {
 						}
 						any_in_list = { variable = te_io_m this = scope:te_io_subj }
 					}
-					te_io_motion = { M = 4 }
+					te_io_ai_expel = { BELOW = 0 }
 				}
 			}
 			4 = {
@@ -2953,6 +3062,16 @@ te_io_ai_move = {
 			10 = {
 				trigger = { te_io_is_intel = yes }
 				te_io_si_ai_cut = yes
+			}
+			# Who hosts a joint project, while that is still open.
+			40 = {
+				trigger = { te_io_jp_site_open = yes }
+				te_io_jp_ai_bid = yes
+			}
+			# A shared agency's next mission.
+			10 = {
+				trigger = { te_io_sa_next_open = yes }
+				te_io_sa_ai_move = yes
 			}
 			# A standard of its own for all of them.
 			10 = {
@@ -3129,9 +3248,18 @@ te_io_ai_found = {
 			trigger = { te_io_jp_ai_any = yes }
 			te_io_jp_ai_pick = yes
 		}
+		# One begun before its technology is known.
+		20 = {
+			trigger = { te_io_jp_ai_early = yes }
+			te_io_jp_ai_pick_early = yes
+		}
 		40 = {
 			trigger = { te_io_si_ai_would = yes }
 			set_variable = { name = te_io_pk value = 9 }
+		}
+		40 = {
+			trigger = { te_io_sa_ai_would = yes }
+			set_variable = { name = te_io_pk value = 10 }
 		}
 	}
 	random_list = {
@@ -3185,6 +3313,7 @@ te_io_ai_found = {
 					var:te_io_pk = 7
 					var:te_io_pk = 8
 					var:te_io_pk = 9
+					var:te_io_pk = 10
 				}
 				has_technology_researched = multilateral_alliances
 				te_io_free_for = { K = 3 }
@@ -3510,6 +3639,8 @@ te_io_attacked_fellow = {
 					OR = {
 						var:te_io_u_6 = 2
 						var:te_io_u_6 = 4
+						# Nobody builds rockets with a country it is at war with.
+						te_io_is_agency = yes
 					}
 				}
 				te_io_part = yes
@@ -3615,6 +3746,10 @@ te_io_repair_after_civil_war = {
 				variable = te_io_all
 				save_scope_as = te_io_o
 				if = {
+					limit = { var:te_io_sah ?= scope:te_cw_loser }
+					set_variable = { name = te_io_sah value = scope:te_io_c }
+				}
+				if = {
 					limit = { is_target_in_variable_list = { name = te_io_m target = scope:te_cw_loser } }
 					remove_list_variable = { name = te_io_m target = scope:te_cw_loser }
 					te_io_join = yes
@@ -3662,6 +3797,7 @@ te_io_repair_after_civil_war = {
 			}
 		}
 		trigger_event = { id = te_io_events.4 }
+		trigger_event = { id = te_io_events.14 }
 	}
 }
 
@@ -3690,6 +3826,7 @@ te_io_standard_heir = {
 # Every organization ends and every modifier comes off. Scope: none.
 te_io_teardown = {
 	# While the Church still stands: its cardinals are known by its list alone.
+	te_io_qu_teardown = yes
 	te_io_po_teardown = yes
 	if = {
 		limit = { has_global_variable = te_jmap_io_org }
@@ -3721,6 +3858,7 @@ te_io_teardown = {
 	te_io_rc_teardown = yes
 	te_io_jp_teardown = yes
 	te_io_si_teardown = yes
+	te_io_sa_teardown = yes
 	every_country = {
 		limit = { has_variable = te_io_v_seat }
 		te_io_refresh = yes
@@ -4262,6 +4400,7 @@ te_io_row = {
 					te_io_why = { N = chgift V = te_io_why_chgift }
 					te_io_why = { N = chpact V = te_io_why_chpact }
 					te_io_why = { N = chtemper V = te_io_why_chtemper }
+					te_io_why = { N = chcouncil V = te_io_why_chcouncil }
 					set_variable = { name = te_io_rs value = scope:te_io_c.var:te_io_ch_st }
 				}
 			}
@@ -4280,6 +4419,7 @@ te_io_row = {
 				te_io_why = { N = relief V = te_io_why_relief }
 				te_io_why = { N = joint V = te_io_why_joint }
 				te_io_why = { N = intel V = te_io_why_intel }
+				te_io_why = { N = agency V = te_io_why_agency }
 				te_io_why = { N = other V = te_io_why_other }
 				te_io_why = { N = clash V = te_io_why_clash }
 				te_io_why = { N = influence V = te_io_why_influence }
