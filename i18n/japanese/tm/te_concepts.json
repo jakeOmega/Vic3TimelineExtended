@@ -2996,8 +2996,8 @@
   "ja": "治安維持のため植民地領に軍が駐留しており、我が国が動かせる軍事力が減っている。"
  },
  "colonial_overreach_tt": {
-  "en": "Imperial overreach (colonies vs. metropole size)",
-  "ja": "帝国の過剰拡張（植民地と本国の規模の比較）"
+  "en": "Imperial overreach (people in colonies vs. people at home)",
+  "ja": "帝国の過剰拡張（植民地の人口と本国の人口の比較）"
  },
  "colonial_pressure_movement_radicalism_desc": {
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
@@ -3544,8 +3544,8 @@
   "ja": "帝国の過剰拡張"
  },
  "concept_colonial_overreach_desc": {
-  "en": "The strain of holding more overseas colonies than the metropole can support. Once our colonial states outnumber our other states by too wide a margin, the excess drains [concept_colonial_stability] every month. A larger metropole can hold a larger empire.",
-  "ja": "本国が支えられる以上の海外植民地を抱えることによる負担。植民地の州が自国のほかの州を大きく上回ると、超過分が毎月[concept_colonial_stability]を消耗させる。本国が大きいほど、大きな帝国を保てる。"
+  "en": "The strain of holding larger colonies than the metropole can support. Once more people live in our colonies than in the rest of our country, it drains [concept_colonial_stability] every month. At twice as many it takes half of #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!, and it never takes more than the full amount. The number and size of states do not matter.\\n\\nColonial [Concept('concept_subject','subjects')] add to the strain. We count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! of the people in a colony, or in a puppet or vassal overseas whose people are unlike ours. In a chartered company, or a protectorate of that kind, we count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!. Dominions add nothing.",
+  "ja": "本国が支えられる以上に大きな植民地を抱えることによる負担。植民地に住む人々が自国のほかの地域の人々より多くなると、毎月[concept_colonial_stability]を消耗させる。2倍になると消耗は#v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!の半分となり、最大でもその全量を超えることはない。州の数や大きさは関係しない。\\n\\n植民地の[Concept('concept_subject','従属国')]も負担を増やす。植民地、または住民が我々と異なる海外の傀儡国や属国では、人口の#v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#!を数える。特許会社や、同様の保護国では、#v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!を数える。自治領は何も加えない。"
  },
  "concept_colonial_stability": {
   "en": "Colonial Stability",
@@ -14474,6 +14474,170 @@
  "tactical_nuke_aftermath_desc": {
   "en": "The aftermath of a tactical [concept_nuclear_strike].",
   "ja": "戦術[concept_nuclear_strike]の余波です。"
+ },
+ "te_annals_advisers": {
+  "en": "Foreign Advisers",
+  "ja": "外国人顧問"
+ },
+ "te_annals_advisers_desc": {
+  "en": "Foreign advisers sit in our ministries and read the files.",
+  "ja": "外国人顧問が我が国の省庁に席を置き、書類に目を通しています。"
+ },
+ "te_annals_asked_and_no_desc": {
+  "en": "The voters were asked, and they will go on driving on the left.",
+  "ja": "有権者は意見を問われ、これからも左側を走ります。"
+ },
+ "te_annals_booklet": {
+  "en": "Spirits by Booklet",
+  "ja": "手帳制の蒸留酒"
+ },
+ "te_annals_booklet_desc": {
+  "en": "Every bottle of spirits is stamped into its buyer's booklet, and a clerk adds it up.",
+  "ja": "蒸留酒は一瓶ごとに買い手の手帳に判が押され、係員が合計します。"
+ },
+ "te_annals_child_grants_desc": {
+  "en": "The state pays families a little for each child.",
+  "ja": "国が子供一人ごとに、家族へ少額を支給します。"
+ },
+ "te_annals_childless_tax_desc": {
+  "en": "People who have no children pay part of their wages for it.",
+  "ja": "子供のいない人々は、賃金の一部をそのために納めます。"
+ },
+ "te_annals_cleared_land_desc": {
+  "en": "Local farmers have taken over the land cleared for peanuts.",
+  "ja": "落花生のために開墾した土地は、地元の農民が引き継ぎました。"
+ },
+ "te_annals_clearing": {
+  "en": "Bush Being Cleared",
+  "ja": "藪の開墾"
+ },
+ "te_annals_clearing_desc": {
+  "en": "Tractors are clearing land here for peanuts, and the hands come from the farms nearby.",
+  "ja": "ここではトラクターが落花生のために土地を切り開いており、人手は近くの農家から来ています。"
+ },
+ "te_annals_dry": {
+  "en": "A Dry Country",
+  "ja": "禁酒の国"
+ },
+ "te_annals_dry_desc": {
+  "en": "Spirits are banned. They are still to be had, at the back door and at a price.",
+  "ja": "蒸留酒は禁止されています。それでも裏口で、値を払えば手に入ります。"
+ },
+ "te_annals_guano_bought_desc": {
+  "en": "Ships bring home fertilizer from an island that we pay to dig on.",
+  "ja": "金を払って掘らせてもらう島から、船が肥料を運んできます。"
+ },
+ "te_annals_guano_claimed_desc": {
+  "en": "Ships bring home fertilizer from an island of birds that we took.",
+  "ja": "我々が手に入れた鳥の島から、船が肥料を運んできます。"
+ },
+ "te_annals_hardship_fund_desc": {
+  "en": "A small fund helps the families whom the war left with least.",
+  "ja": "戦争でほとんど何も残らなかった家族を、小さな基金が支えます。"
+ },
+ "te_annals_licensed": {
+  "en": "Number Plates and Licenses",
+  "ja": "ナンバープレートと免許"
+ },
+ "te_annals_licensed_desc": {
+  "en": "Every car has a number, and every driver has a paper to show.",
+  "ja": "どの車にも番号があり、どの運転者にも見せる書類があります。"
+ },
+ "te_annals_local_farmers_desc": {
+  "en": "The farmers here have been lent money for seed, tools and wells.",
+  "ja": "ここの農民は、種、道具、井戸の資金を借りました。"
+ },
+ "te_annals_matches_banned_desc": {
+  "en": "Matches cost a little more, and the people who make them keep their jaws.",
+  "ja": "マッチは少し高くなり、作る人々は顎を失わずに済みます。"
+ },
+ "te_annals_matches_inspected_desc": {
+  "en": "The match factories have washrooms, a dentist and an inspector who sends word before he comes.",
+  "ja": "マッチ工場には洗面所と歯科医があり、来る前に知らせをよこす検査官もいます。"
+ },
+ "te_annals_matches_left_desc": {
+  "en": "White phosphorus is still used in the match factories.",
+  "ja": "マッチ工場では、今も黄リンが使われています。"
+ },
+ "te_annals_means_test_desc": {
+  "en": "Patients are asked what they earn before anyone asks what hurts.",
+  "ja": "患者は、どこが痛むかより先に、いくら稼いでいるかを聞かれます。"
+ },
+ "te_annals_moresnet_divided_desc": {
+  "en": "The line runs through the village, and half of the mine is ours.",
+  "ja": "境界線は村の中を通り、鉱山の半分は我々のものです。"
+ },
+ "te_annals_moresnet_taken_desc": {
+  "en": "The zinc mine that nobody owned has an owner now.",
+  "ja": "誰のものでもなかった亜鉛鉱山に、持ち主ができました。"
+ },
+ "te_annals_no_sunday_desc": {
+  "en": "The factories never stop, and families have no day of rest together.",
+  "ja": "工場は決して止まらず、家族がそろって休む日はありません。"
+ },
+ "te_annals_officials_gone_desc": {
+  "en": "The officials whom the commission named have been dismissed.",
+  "ja": "委員会が名指しした役人たちは罷免されました。"
+ },
+ "te_annals_oilseed_estates_desc": {
+  "en": "Companies bought the cleared land and run it as estates.",
+  "ja": "会社が開墾地を買い取り、大農園として経営しています。"
+ },
+ "te_annals_oilseed_farms_desc": {
+  "en": "The state grows peanuts here on a great scale.",
+  "ja": "国がここで大規模に落花生を栽培しています。"
+ },
+ "te_annals_one_register_desc": {
+  "en": "Every family has a surname now, chosen from the state's own list.",
+  "ja": "今ではどの家族にも、国が用意した一覧から選んだ姓があります。"
+ },
+ "te_annals_open_road_desc": {
+  "en": "Cars may go as fast as they can, and some of them do.",
+  "ja": "車は出せるだけの速さで走ってよく、実際にそうする車もあります。"
+ },
+ "te_annals_own_losses_desc": {
+  "en": "Those who lost their homes in the war were told to manage by themselves.",
+  "ja": "戦争で家を失った人々は、自力で何とかするようにと言われました。"
+ },
+ "te_annals_own_names_desc": {
+  "en": "Every family has a surname now, in whatever language it speaks.",
+  "ja": "今ではどの家族にも、それぞれの話す言葉で付けた姓があります。"
+ },
+ "te_annals_red_flag_desc": {
+  "en": "Cars follow a man on foot, and the trains are faster.",
+  "ja": "車は歩く人の後をついて行き、鉄道のほうが速く走ります。"
+ },
+ "te_annals_scheme_agreed_desc": {
+  "en": "The clergy have stopped opposing the health bill.",
+  "ja": "聖職者は医療法案への反対をやめました。"
+ },
+ "te_annals_scheme_unchanged_desc": {
+  "en": "The government stands by its health bill against the clergy.",
+  "ja": "政府は聖職者に抗して、医療法案を堅持しています。"
+ },
+ "te_annals_shared_burden_desc": {
+  "en": "Those who kept their property through the war pay half its value to those who lost theirs.",
+  "ja": "戦争を経て財産が残った人々は、その価値の半分を、財産を失った人々に支払います。"
+ },
+ "te_annals_sixth_day_desc": {
+  "en": "Everybody rests on the same day, once in six.",
+  "ja": "全員が同じ日に、六日に一度休みます。"
+ },
+ "te_annals_stood_alone_desc": {
+  "en": "The government threw out the commission's report, and it is being read abroad.",
+  "ja": "政府は委員会の報告書を突き返し、報告書は国外で読まれています。"
+ },
+ "te_annals_to_the_right_desc": {
+  "en": "Cars and trucks cross the border without changing sides.",
+  "ja": "乗用車もトラックも、通行する側を変えずに国境を越えます。"
+ },
+ "te_annals_trial_plot_desc": {
+  "en": "Our agricultural officers are finding out what grows here.",
+  "ja": "我が国の農業官が、ここで何が育つかを調べています。"
+ },
+ "te_annals_written_off_desc": {
+  "en": "The government spent a fortune on peanuts and has none to show.",
+  "ja": "政府は落花生に大金をつぎ込み、見せられる成果は何もありません。"
  },
  "te_antarctic_station_heroic_desc": {
   "en": "Our station on the Antarctic ice carries on the work of the first winterers, whose names the world still knows.",
