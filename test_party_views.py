@@ -118,6 +118,11 @@ class RefreshTest(unittest.TestCase):
             self.assertRegex(text, rf"(?m)^{pulse} = \{{")
         self.assertEqual(2, len(re.findall("te_party_views_refresh = yes", text)))
 
+    def test_a_civil_wars_winner_keeps_no_issue(self):
+        """The merge can leave it both sides' issues, and each party would read its own first."""
+        won = read("common/on_actions/te_civil_war_on_actions.txt").split("te_civil_war_on_won = {", 1)[1]
+        self.assertEqual(list(g.ISSUES), re.findall(r"remove_variable = te_party_issue_(\w+)", won))
+
     def test_the_split_is_counted_once_a_campaign(self):
         text = read("common/on_actions/te_party_views_on_actions.txt")
         opened, refresh, closed = (text.index(line) for line in ("set_variable = te_party_split_open", "\t\tte_party_views_refresh = yes\n\t\tif",
