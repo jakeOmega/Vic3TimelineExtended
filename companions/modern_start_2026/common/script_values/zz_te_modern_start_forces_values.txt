@@ -178,3 +178,9 @@ te_modern_start_strength_rsf = {
 		add = c:RSF.te_modern_start_strength_now
 	}
 }
+
+# Front scope: how many states it touches, so that te_modern_start_to_front finds a war's main front
+te_modern_start_front_states = {
+	value = 0
+	every_scope_state = { add = 1 }
+}
