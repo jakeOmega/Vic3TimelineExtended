@@ -310,6 +310,15 @@ te_io_org_month = {
 		}
 		random = {
 			chance = 25
+			scope:te_io_c = {
+				if = {
+					limit = { te_io_embargo_on = yes }
+					debug_log = "TE_ORGANIZATIONS left_embargoed country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_ORGANIZATIONS left country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
 			te_io_leave = yes
 		}
 	}

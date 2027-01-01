@@ -423,7 +423,7 @@ What holds an organization together and brings its members to each other's defen
   founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`), and so does one whose stance
   beside the others is below 0; for trade it is the members' share of world GDP, up to 25, for standards the same and 5, up to 20.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days after a seat that takes influence, since the figure lags),
-  60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo.
+  60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo (a member outside a common defense: up to 100, by degree).
 - **Whom it would have to defend** (`te_io_why_worst`, the owner, 2026-12-29: his game had two defense organizations of 55 and 53). Relations
   with the member it likes least, below 30 (`te_io_worst_at`), count against a common defense point for point, to 80: a stranger at 0 takes
   30. A sitting member weighs half, or every pact would come apart with its members' moods. Trade and consultation don't ask.
@@ -435,7 +435,10 @@ What holds an organization together and brings its members to each other's defen
   `te_io_st_need`, `te_io_st_against` or `te_io_st_terms`, in the row, and in `te_io_why_all` with its words; the test holds them together.
 - **An embargo keeps two countries apart** (`te_io_embargoed`), for every purpose: no AI country asks in or is asked, a player's
   Apply button is shut, and a motion to admit lapses if one has begun. If it comes between two members, the one it was laid
-  on wants to leave and the one that laid it doesn't, so sanctions don't empty a council. A player stays until voted out,
+  on wants to leave and the one that laid it doesn't, so sanctions don't empty a council. In a common defense it loses the full 200.
+  Elsewhere it loses 100 times the part of the others' economy that embargoes it (`te_io_embargo_weight`), so one member's quarrel
+  rarely drives another out and most of the group's does: Japan's alone cost the RCEP China in a 2026 game (2027-01-01). Nor does the
+  AI embargo a fellow member for its laws alone (`te_io_fellow`, [sanctions.md](sanctions.md)). A player stays until voted out,
   and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count. The Red Cross and a joint
   project that is research (the collider, the reactor) take no notice of embargoes (`te_io_heeds_embargoes`), as ITER kept Russia.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
