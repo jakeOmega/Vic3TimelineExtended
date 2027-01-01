@@ -693,7 +693,7 @@ covert_priority_cost_units = {
 
 # ---- What the agency costs: bureaucracy (2026-12-31, was 0.26% of GDP a year for each unit and level) ----
 # Bureaucracy grows with the people a country administers, so the price is in shares of one institution level's
-# (te_pa_pv_bur_unit_now: 1 for each 100,000 people in incorporated states, at least 10; the owner's rule for grants,
+# (te_pa_pv_bur_unit_now: 1 for each 100,000 people in incorporated states, at least 1; the owner's rule for grants,
 # 2026-12-08). The entries that charge by it store it each month as te_institution_level_bur, so no frame walks the
 # states; before the first month it is read off the whole population.
 # Scope: country

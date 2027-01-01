@@ -95,6 +95,80 @@ te_ecw_china_can_join = {
 	}
 }
 
+# Country scope: a China on the Yalu that isn't Communist, with no war of its own (te_ecw.96)
+te_ecw_other_china_can_join = {
+	c:CHI ?= this
+	te_ecw_is_communist = no
+	is_subject = no
+	is_at_war = no
+	exists = c:NKO
+	is_adjacent_to_country = c:NKO
+}
+
+# Country scope: such a China has a reason to side with the north, whatever its laws say: a quarrel with the south or with the United
+# States, or friends in Pyongyang or Moscow. Poor is -20, cordial 20 and amicable 50
+te_ecw_china_may_help_north = {
+	OR = {
+		te_ecw_china_is_against_the_south = yes
+		AND = {
+			exists = c:USA
+			OR = {
+				"relations(c:USA)" < relations_threshold:poor
+				has_diplomatic_pact = { who = c:USA type = rivalry }
+				c:USA = { has_diplomatic_pact = { who = prev type = rivalry } }
+			}
+		}
+		AND = {
+			exists = c:SKO
+			OR = {
+				"relations(c:SKO)" < relations_threshold:poor
+				has_diplomatic_pact = { who = c:SKO type = rivalry }
+				c:SKO = { has_diplomatic_pact = { who = prev type = rivalry } }
+			}
+		}
+		AND = {
+			NOT = {
+				AND = {
+					exists = c:USA
+					"relations(c:USA)" >= relations_threshold:amicable
+				}
+			}
+			OR = {
+				AND = {
+					exists = c:NKO
+					"relations(c:NKO)" >= relations_threshold:amicable
+				}
+				AND = {
+					exists = c:RUS
+					"relations(c:RUS)" >= relations_threshold:amicable
+				}
+			}
+		}
+	}
+}
+
+# Country scope: the same, and strongly enough for the AI to act on it
+te_ecw_china_is_against_the_south = {
+	OR = {
+		te_ecw_in_moscows_camp = yes
+		AND = {
+			exists = c:RUS
+			has_treaty_defensive_pact_with = { TARGET = c:RUS }
+		}
+		AND = {
+			exists = c:NKO
+			has_treaty_defensive_pact_with = { TARGET = c:NKO }
+		}
+		AND = {
+			exists = c:USA
+			OR = {
+				"relations(c:USA)" < relations_threshold:cold
+				has_diplomatic_pact = { who = c:USA type = rivalry }
+			}
+		}
+	}
+}
+
 # Any scope: a Communist China next to North Korea, busy elsewhere or not
 te_ecw_communist_china_on_yalu = {
 	any_country = {
