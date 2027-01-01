@@ -170,5 +170,51 @@ class ShareOutTest(unittest.TestCase):
         self.assertEqual({}, self.share(NORRLAND__iron_mine=4))
 
 
+class HomeFirstTest(unittest.TestCase):
+    """A company founded after January 1, 1946 is kept for its home until the year it was founded (te_company_home_first)."""
+
+    @classmethod
+    def setUpClass(cls):
+        text = (REPO / "common/company_types/extra_companies_flavored.txt").read_text(encoding="utf-8-sig")
+        cls.companies = {}
+        for head, name, body in re.findall(r"((?:^#[^\n]*\n)+)^company_(\w+) = \{\n(.*?)^\}", text, re.M | re.S):
+            years = [] if "Oblique ref" in head else re.findall(r"\((\d{4})[),;]", head)  # a novel's year isn't a founding
+            rule = re.search(r"^\tattainable = \{\n\t\tte_company_home_first = \{ HOME = (\w+) UNTIL = (\d{4})\.1\.1 \}", body, re.M)
+            seat = re.search(r"preferred_headquarters = \{(.*?)\}", body, re.S)
+            cls.companies[name] = (int(years[0]) if years else None, rule and rule.groups(), re.sub("#.*", "", seat[1]).split() if seat else [])
+        cls.text = text
+
+    def test_every_real_company_of_the_future_has_it(self):
+        ruled = {name for name, (_, rule, _) in self.companies.items() if rule}
+        self.assertEqual(len(ruled), self.text.count("te_company_home_first"))
+        # Sony is of May 1946. BHP's comment gives the merger of 2001, but the firm is of 1885 and starts in Australia.
+        self.assertEqual({name for name, (year, _, _) in self.companies.items() if year and year > 1946} - {"bhp_group"}, ruled)
+
+    def test_until_the_year_in_its_comment(self):
+        for name, (year, rule, _) in self.companies.items():
+            if rule:
+                with self.subTest(name):
+                    self.assertEqual(1967 if name == "hyundai" else year, int(rule[1]))
+
+    def test_home_is_its_seat_and_somebody_governs_it_in_1946(self):
+        states = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/states").glob("*.txt"))
+        for name, (_, rule, seat) in self.companies.items():
+            if rule:
+                with self.subTest(name):
+                    self.assertIn(rule[0], seat)
+                    region = re.search(rf"^\ts:{rule[0]} = \{{(.*?)^\t\}}", states, re.M | re.S)[1]
+                    parts = region.split("create_state")[1:]
+                    self.assertTrue([p for p in parts if "state_type = unincorporated" not in p])
+
+    def test_no_stranger_starts_with_one(self):
+        picks = {r["type"] for r in csv.DictReader((MOD / "data/companies.csv").open(encoding="utf-8")) if r["status"] == "pick"}
+        self.assertEqual(set(), picks & {name for name, (_, rule, _) in self.companies.items() if rule})
+
+    def test_only_this_start_turns_it_on(self):
+        path = "common/scripted_triggers/te_start_date_triggers.txt"
+        for root, answer in ((REPO, "no"), (REPO / "companions/modern_start_2026", "no"), (MOD, "yes")):
+            self.assertRegex((root / path).read_text(encoding="utf-8-sig"), rf"te_start_keeps_companies_home = \{{\s+always = {answer}\s+\}}")
+
+
 if __name__ == "__main__":
     unittest.main()
