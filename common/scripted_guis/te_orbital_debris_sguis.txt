@@ -1,9 +1,10 @@
 ﻿# ============================================================================
-# ORBITAL DEBRIS AND THE ANTI-SATELLITE STRIKE — scripted GUIs (display only)
+# ORBITAL DEBRIS AND THE ANTI-SATELLITE STRIKE — scripted GUIs
 # ============================================================================
 # The Orbit section of the Timeline Extended window's Space Race tab
 # (te_sr_sec_orbit, gui/journal_entry_widgets/space_race_widget.gui), rooted on
-# the player (GetPlayer). Neither has an action: te_asat_strike_ready_sgui is
+# the player (GetPlayer), and the Satellite Network's orders at the end. The
+# first two have no action: te_asat_strike_ready_sgui is
 # read through IsValid / IsValidTooltip / ExecuteTooltip, te_asat_record_sgui
 # through ExecuteTooltip, and neither is Executed. The rules stay where they
 # are: the strike is te_asat_strike_action (common/diplomatic_actions/), which
@@ -13,9 +14,7 @@
 # Our Strike: whether we could strike at all (is_valid: what the action needs
 # of the striker, the lines of its own `potential` and `possible`), and on
 # hover whom we could strike now: every country at war with us that has
-# something in orbit to hit (te_asat_has_orbital_assets), each struck by
-# anyone in the last 12 months marked with when it opens again
-# (te_asat_struck_recently). Scope: country (the player).
+# satellites (te_asat_has_orbital_assets). Scope: country (the player).
 te_asat_strike_ready_sgui = {
 	scope = country
 
@@ -52,13 +51,7 @@ te_asat_strike_ready_sgui = {
 					has_war_with = ROOT
 					te_asat_has_orbital_assets = yes
 				}
-				if = {
-					limit = { te_asat_struck_recently = yes }
-					custom_tooltip = te_asat_targets_entry_cooldown
-				}
-				else = {
-					custom_tooltip = te_asat_targets_entry
-				}
+				custom_tooltip = te_asat_targets_entry
 			}
 		}
 		else = {
@@ -100,6 +93,146 @@ te_asat_record_sgui = {
 		}
 		else = {
 			custom_tooltip_no_bullet = te_asat_record_none
+		}
+	}
+}
+
+# The Satellite Network's orders. scope:op is 0 no extra launches, 1 a point a month less,
+# 2 one more, 3 whatever keeps it full, 4 halt the campaign against the enemy shown or go
+# on with it. The month's pulse places the order, so that nothing goes up before it is
+# bought. Scope: country (the player).
+te_sat_order_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		sr_space_race_on = yes
+		has_variable = te_sat_net
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = { scope:op = 4 }
+			custom_tooltip = {
+				text = te_sat_op_campaign_need_tt
+				te_sat_d_foe_state >= 2
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:op = 1 }
+			custom_tooltip = {
+				text = te_sat_op_less_need_tt
+				has_variable = te_sat_limit
+			}
+		}
+		trigger_else = {
+			always = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { scope:op = 0 }
+			custom_tooltip = {
+				text = te_sat_op_off_tt
+				if = {
+					limit = { has_variable = te_sat_limit }
+					remove_variable = te_sat_limit
+				}
+			}
+		}
+		else_if = {
+			limit = { scope:op = 1 }
+			custom_tooltip = {
+				text = te_sat_op_less_tt
+				if = {
+					limit = {
+						has_variable = te_sat_limit
+						var:te_sat_limit >= te_sat_no_limit
+					}
+					set_variable = { name = te_sat_limit value = te_sat_need_whole }
+				}
+				else_if = {
+					limit = { has_variable = te_sat_limit }
+					change_variable = { name = te_sat_limit subtract = 1 }
+				}
+				if = {
+					limit = {
+						has_variable = te_sat_limit
+						var:te_sat_limit <= 0
+					}
+					remove_variable = te_sat_limit
+				}
+			}
+		}
+		else_if = {
+			limit = { scope:op = 2 }
+			custom_tooltip = {
+				text = te_sat_op_more_tt
+				if = {
+					limit = { NOT = { has_variable = te_sat_limit } }
+					set_variable = { name = te_sat_limit value = 0 }
+				}
+				change_variable = { name = te_sat_limit add = 1 }
+			}
+		}
+		else_if = {
+			limit = { scope:op = 3 }
+			custom_tooltip = {
+				text = te_sat_op_full_tt
+				set_variable = { name = te_sat_limit value = te_sat_no_limit }
+			}
+		}
+		else_if = {
+			limit = {
+				scope:op = 4
+				te_sat_d_foe_state = 2
+			}
+			custom_tooltip = {
+				text = te_sat_op_halt_tt
+				remove_list_variable = { name = te_sat_campaigns target = var:te_sat_foe }
+			}
+		}
+		else_if = {
+			limit = {
+				scope:op = 4
+				te_sat_d_foe_state = 3
+			}
+			custom_tooltip = {
+				text = te_sat_op_resume_tt
+				add_to_variable_list = { name = te_sat_campaigns target = var:te_sat_foe }
+			}
+		}
+	}
+}
+
+# Who left debris in orbit by striking satellites, this year and last: the debris row's hover.
+# Scope: country (nothing of it is read).
+te_sat_debris_sgui = {
+	scope = country
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	effect = {
+		if = {
+			limit = {
+				any_country = { te_sat_debris_tally >= 0.05 }
+			}
+			custom_tooltip_no_bullet = te_sat_debris_intro
+			every_country = {
+				limit = { te_sat_debris_tally >= 0.05 }
+				custom_tooltip = te_sat_debris_entry
+			}
 		}
 	}
 }

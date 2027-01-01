@@ -1268,10 +1268,12 @@ class OrbitTest(unittest.TestCase):
         self.assertIn("te_sr_debris_row = {}", body)
         self.assertEqual(re.findall(r'text = "(?:\[SelectLocalization\( Country\.IsLocalPlayer, \')?'
                                     r'(je_space_race_widget_orbit_\w+_label)', body),
-                         [f"je_space_race_widget_orbit_{r}_label" for r in ("satellites", "strikes", "moratorium", "strike")])
-        # "Our Satellites" is the player's; another country's reads "Satellites" (I3)
-        self.assertIn("text = \"[SelectLocalization( Country.IsLocalPlayer, 'je_space_race_widget_orbit_satellites_label', "
-                      "'je_space_race_widget_orbit_satellites_ni_label' )]\"", body)
+                         [f"je_space_race_widget_orbit_{r}_label" for r in ("strikes", "moratorium", "strike")])
+        # the network, the enemy's and the order for launches; the last two are the player's own
+        self.assertEqual(re.findall(r'text = "((?:te_orbit|concept)_\w+)"', body)[:6],
+                         ["concept_te_satellite_network", "te_orbit_net_value", "te_orbit_foe_label", "te_orbit_foe_value",
+                          "te_orbit_launch_label", "te_orbit_launch_value"])
+        self.assertIn("using = te_own_country_only", body[:body.index("te_orbit_foe_label")])
         self.assertNotIn("JournalEntry", body)
 
     def test_debris_shows_once_in_the_tab(self):
@@ -1308,19 +1310,10 @@ class OrbitTest(unittest.TestCase):
                 self.assertNotIn("GetPlayer", _loc(key))
                 self.assertIn("Country.", _loc(key))
 
-    def test_the_satellite_codes_match_the_hover(self):
-        values = _read(os.path.join(REPO, "common", "script_values", "te_orbital_debris_values.txt"))
-        body = _strip_comments(_block(values, "te_asat_disp_satellites"))
-        self.assertEqual(re.findall(r"value = (\d)", body), ["0", "3", "2", "1"])
-        hover = _loc("te_orbit_satellites_tt")
-        for code, word in ((3, "disrupted"), (2, "cooldown"), (1, "exposed"), (0, "none")):
-            self.assertIn(f"'(CFixedPoint){code}' ), 'te_orbit_satellites_tt_{word}' )", hover)
-            self.assertTrue(_loc(f"te_orbit_satellites_tt_{word}"))
-
     def test_the_strike_records_who_struck_whom(self):
-        effect = _read(os.path.join(REPO, "common", "scripted_effects", "te_orbital_debris_effects.txt"))
+        effect = _read(os.path.join(REPO, "common", "scripted_effects", "te_satellite_effects.txt"))
         strike = _block(effect, "te_asat_strike_effect")
-        self.assertIn("set_global_variable = { name = te_asat_last_striker value = ROOT }", strike)
+        self.assertIn("set_global_variable = { name = te_asat_last_striker value = scope:te_asat_striker }", strike)
         self.assertIn("set_global_variable = { name = te_asat_last_target value = scope:te_asat_target }", strike)
         sguis = _read(os.path.join(REPO, "common", "scripted_guis", "te_orbital_debris_sguis.txt"))
         record = _block(sguis, "te_asat_record_sgui")
@@ -2411,11 +2404,10 @@ class PrivateTest(unittest.TestCase):
                   "je_space_race_widget_ov_worlds_tt_theirs", "te_window_space_race_idle_note_theirs",
                   "je_space_race_widget_colonies_header", "je_space_race_widget_colonies_held_label",
                   "je_space_race_widget_colonies_held_figure", "je_space_race_widget_colonies_brief_empty",
-                  "je_space_race_widget_orbit_satellites_ni_label", "je_space_race_widget_orbit_strikes_label",
+                  "je_space_race_widget_orbit_strikes_label",
                   "je_space_race_widget_orbit_moratorium_label", "te_debris_row", "te_debris_row_tt",
-                  "te_debris_row_tt_cleaners_ni", "te_orbit_satellites_tt_ni", "te_orbit_strikes_tt",
+                  "te_debris_row_tt_cleaners_ni", "te_orbit_net_tt_ni", "te_orbit_strikes_tt",
                   "te_orbit_moratorium_tt_ni", "je_space_race_widget_profile_solar_colonization_ni"]
-        shown += [f"te_orbit_satellites_tt_{w}_ni" for w in ("disrupted", "cooldown", "exposed", "none")]
         shown += [f"je_space_race_widget_prog_{m}_ni" for m in ROW if m not in ("interstellar", "solar_colonization")]
         shown += ["je_space_race_widget_prog_solar_colonization"]
         shown += [f"je_space_race_widget_prog_interstellar_{n}_ni" for n in range(4)]
@@ -2428,7 +2420,6 @@ class PrivateTest(unittest.TestCase):
                 "je_space_race_widget_powers_others", "te_orbit_strike_tt"]
         mine += [f"je_space_race_widget_reward_{m}" for m in RACING]
         mine += [k[:-len("_ni")] for k in shown if k.endswith("_ni")]
-        mine += ["je_space_race_widget_orbit_satellites_label"]
         # what an overview passes to the guarded cells and bar row through a
         # blockoverride (the exact progress, the risk, the approach's cost):
         # the walk follows the override to its block (#1368)
@@ -2507,7 +2498,7 @@ class PrivateTest(unittest.TestCase):
         for key in ("je_space_race_widget_band_tt", "je_space_race_widget_band_suborbital",
                     "je_space_race_widget_prog_suborbital", "je_space_race_widget_prog_suborbital_ni",
                     "je_space_race_widget_prog_interstellar_2", "je_space_race_widget_power_prog_suborbital",
-                    "te_orbit_satellites_tt_ni", "te_debris_row_tt", "je_space_race_widget_ov_first_claimed"):
+                    "te_orbit_net_tt_ni", "te_debris_row_tt", "je_space_race_widget_ov_first_claimed"):
             self.assertIn(key, keys)
         self.assertTrue(self.EXACT.match("sr_disp_progress_frac_suborbital"))
         self.assertFalse(self.EXACT.match("sr_disp_progress_frac_interstellar_results"))
@@ -2517,12 +2508,7 @@ class PrivateTest(unittest.TestCase):
     # panel reads a neutral twin, <key>_ni, chosen on Country.IsLocalPlayer
     # where the key is used. The phrase pinned is the one the twin drops.
     OURS = {
-        "je_space_race_widget_orbit_satellites_label": "Our Satellites",
-        "te_orbit_satellites_tt": "#header Our Satellites#!",
-        "te_orbit_satellites_tt_disrupted": "has disrupted our orbital network",
-        "te_orbit_satellites_tt_cooldown": "We were struck",
-        "te_orbit_satellites_tt_exposed": "at war with us",
-        "te_orbit_satellites_tt_none": "We have nothing in orbit",
+        "te_orbit_net_tt": "What our forces get",
         "te_asat_moratorium_detail_bound": "In force, and we are a party",
         "te_asat_moratorium_detail_not_bound": "In force, but we are not a party",
         "te_debris_row_tt_cleaners": "Ours: #v [Country.MakeScope.ScriptValue('te_debris_removal_country')|2]#!",
@@ -2543,23 +2529,14 @@ class PrivateTest(unittest.TestCase):
                 self.assertNotIn("JournalEntry", loc[key])
                 self.assertNotIn("GetPlayer", loc[key])
         # the twins, and where each is chosen
-        label = "je_space_race_widget_orbit_satellites"
-        self.assertEqual(loc[f"{label}_ni_label"], "Satellites")
-        self.assertIn(f"SelectLocalization( Country.IsLocalPlayer, '{label}_label', '{label}_ni_label' )", gui)
-        for key in ("te_orbit_satellites_tt", "te_orbit_moratorium_tt", "je_space_race_widget_ov_programme_tt",
+        for key in ("te_orbit_net_tt", "te_orbit_moratorium_tt", "je_space_race_widget_ov_programme_tt",
                     "je_space_race_widget_ov_idle_tt", "je_space_race_widget_profile_solar_colonization") + tuple(
                     f"je_space_race_widget_prog_{m}" for m in ROW[:6]) + tuple(
                     f"je_space_race_widget_prog_interstellar_{n}" for n in range(4)):
             with self.subTest(dispatch=key):
                 self.assertIn(f"tooltip = \"[SelectLocalization( Country.IsLocalPlayer, '{key}', '{key}_ni' )]\"", gui)
                 self.assertIn(f"{key}_ni", loc)
-        for word in ("disrupted", "cooldown", "exposed", "none"):
-            with self.subTest(sub=word):
-                self.assertIn(f"'te_orbit_satellites_tt_{word}' )", loc["te_orbit_satellites_tt"])
-                self.assertIn(f"'te_orbit_satellites_tt_{word}_ni' )", loc["te_orbit_satellites_tt_ni"])
-                self.assertNotRegex(loc[f"te_orbit_satellites_tt_{word}_ni"], r"\b(we|We|us|our|Our)\b")
-        self.assertEqual(loc["te_orbit_satellites_tt_ni"].replace("_ni'", "'"),
-                         loc["te_orbit_satellites_tt"].replace("#header Our Satellites#!", "#header Satellites#!"))
+        self.assertEqual(loc["te_orbit_net_tt_ni"], loc["te_orbit_net_tt"].replace("our forces", "its forces"))
         self.assertIn("[AddLocalizationIf( Country.IsLocalPlayer, 'te_debris_row_tt_cleaners' )]"
                       "[AddLocalizationIf( Not( Country.IsLocalPlayer ), 'te_debris_row_tt_cleaners_ni' )]",
                       loc["te_debris_row_tt_cleaners_line"])
@@ -2642,9 +2619,10 @@ class ScriptTooltipTest(unittest.TestCase):
             found |= set(self.TOOLTIP.findall(unguarded(self.types[name].body, self.view.skip[name])))
         for key in panel_loc_keys(PrivateTest.ROOT, self.types, self.loc):
             found |= set(self.TOOLTIP.findall(self.loc[key]))
-        self.assertEqual(found, {"te_asat_record_sgui"})
-        printed = set(self.PRINTS.findall(self.sguis["te_asat_record_sgui"]))
-        self.assertEqual(printed, {"te_asat_record_last", "te_asat_record_last_unnamed", "te_asat_record_none"})
+        self.assertEqual(found, {"te_asat_record_sgui", "te_sat_debris_sgui"})
+        printed = set(self.PRINTS.findall(self.sguis["te_asat_record_sgui"] + self.sguis["te_sat_debris_sgui"]))
+        self.assertEqual(printed, {"te_asat_record_last", "te_asat_record_last_unnamed", "te_asat_record_none",
+                                   "te_sat_debris_intro", "te_sat_debris_entry"})
         reads = {k: READ.findall(self.loc[k]) for k in loc_closure(printed, self.loc, own=False)}
         self.assertEqual({k: r for k, r in reads.items() if r}, {})
 

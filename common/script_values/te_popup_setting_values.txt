@@ -1,4 +1,12 @@
 ﻿# Popup settings: what stands, 0 the popup, 1 a notification, 2 neither.
+# Orbital debris has no popup: a notification unless switched off.
+te_pop_now_debris = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pop_debris }
+		value = var:te_pop_debris
+	}
+}
 te_pop_now_px_stake = {
 	value = 0
 	if = {

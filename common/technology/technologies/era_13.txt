@@ -160,6 +160,8 @@ antimatter_production = {
 	}
 
 	modifier = {
+		# The Satellite Network's ceiling (docs/systems/mod_systems/satellites.md)
+		country_te_satellite_ceiling_add = 15
 		building_aerospace_industry_throughput_add = 0.25
 		military_formation_army_movement_speed_mult = 1
 		ship_hull_damage_mult = 0.20

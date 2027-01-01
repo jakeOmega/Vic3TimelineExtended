@@ -610,7 +610,8 @@ nd_reliability_target_unclamped = {
 	}
 	if = {
 		limit = { has_technology_researched = satellite_communications }
-		add = 5
+		# As far as the satellites are up (te_satellite_values.txt).
+		add = { value = 5 multiply = te_sat_share_up }
 	}
 	# A Nuclear Command Center on a colony (colony management design § 7):
 	# 0 without the space race.
@@ -1341,7 +1342,7 @@ nd_redundancy_command_public = {
 	value = 0
 	if = {
 		limit = { has_technology_researched = satellite_communications }
-		add = 2
+		add = { value = 2 multiply = te_sat_share_up }
 	}
 	if = {
 		limit = { has_technology_researched = mainframe_computers }

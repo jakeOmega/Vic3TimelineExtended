@@ -14104,12 +14104,12 @@ types space_race_widget_types
 		}
 	}
 
-	### Orbit: what the anti-satellite strike and debris mean for us now
+	### Orbit: what satellites, strikes on them and debris mean for us now
 	### (Global Commons § 6), for a player between milestones too. Orbital
 	### debris (Mission Control's own row, which reads only globals and the
-	### player), our satellites, the strikes so far, the Moratorium and our own
-	### strike; each row's hover gives the detail. A live section, open by
-	### default. The figures: te_orbital_debris_values.txt (te_asat_disp_*), the
+	### player), our Satellite Network and the enemy's, the order for launches,
+	### the strikes so far, the Moratorium and our own strike; each row's hover gives the detail. A live section, open by
+	### default. The figures: te_satellite_values.txt (te_sat_d_*), the
 	### words: te_orbital_debris_custom_loc.txt, the hovers' lists:
 	### common/scripted_guis/te_orbital_debris_sguis.txt.
 	type te_sr_sec_orbit = flowcontainer {
@@ -14137,13 +14137,138 @@ types space_race_widget_types
 			visible = "[Not(GetVariableSystem.Exists('sr_panel_orbit_closed'))]"
 
 			te_sr_debris_row = {}
-			te_sr_value_row = {
-				tooltip = "[SelectLocalization( Country.IsLocalPlayer, 'te_orbit_satellites_tt', 'te_orbit_satellites_tt_ni' )]"
-				blockoverride "row_label" {
-					text = "[SelectLocalization( Country.IsLocalPlayer, 'je_space_race_widget_orbit_satellites_label', 'je_space_race_widget_orbit_satellites_ni_label' )]"
+			### The Satellite Network (te_satellite_values.txt): ours, the enemy's we
+			### strike or could, and the order for extra launches.
+			te_sr_ov_bar_row = {
+				tooltip = "[SelectLocalization( Country.IsLocalPlayer, 'te_orbit_net_tt', 'te_orbit_net_tt_ni' )]"
+				blockoverride "bar_label" {
+					text = "concept_te_satellite_network"
 				}
-				blockoverride "row_value" {
-					text = "te_orbit_satellites_value"
+				blockoverride "bar_value" {
+					value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_sat_d_bar') )]"
+				}
+				blockoverride "bar_text" {
+					text = "te_orbit_net_value"
+				}
+			}
+			flowcontainer = {
+				using = te_own_country_only
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+
+				te_sr_ov_bar_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_sat_d_foe_state'), '(CFixedPoint)0' )]"
+					tooltip = "te_orbit_foe_tt"
+					blockoverride "bar_label" {
+						text = "te_orbit_foe_label"
+					}
+					blockoverride "bar_value" {
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_sat_d_foe_bar') )]"
+					}
+					blockoverride "bar_text" {
+						text = "te_orbit_foe_value"
+					}
+				}
+				te_sr_value_row = {
+					visible = "[GetScriptedGui('te_sat_order_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					tooltip = "te_orbit_launch_tt"
+					blockoverride "row_label" {
+						text = "te_orbit_launch_label"
+					}
+					blockoverride "row_value" {
+						text = "te_orbit_launch_value"
+					}
+				}
+				flowcontainer = {
+					visible = "[GetScriptedGui('te_sat_order_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 6
+					margin = { 4 2 }
+
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 70 28 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_sat_order_sgui')]"
+						}
+						blockoverride "view_click" {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ) ) )]"
+							down = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_sat_d_setting'), '(CFixedPoint)0' )]"
+						}
+						blockoverride "view_text" {
+							text = "te_sat_op_off"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 40 28 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_sat_order_sgui')]"
+						}
+						blockoverride "view_click" {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+						}
+						blockoverride "view_text" {
+							text = "te_sat_op_less"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 40 28 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_sat_order_sgui')]"
+						}
+						blockoverride "view_click" {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
+						}
+						blockoverride "view_text" {
+							text = "te_sat_op_more"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 110 28 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_sat_order_sgui')]"
+						}
+						blockoverride "view_click" {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+							down = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_sat_d_setting'), '(CFixedPoint)2' )]"
+						}
+						blockoverride "view_text" {
+							text = "te_sat_op_full"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 150 28 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_sat_order_sgui')]"
+						}
+						blockoverride "view_click" {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+						}
+						blockoverride "view_text" {
+							text = "te_sat_op_campaign"
+						}
+					}
 				}
 			}
 			te_sr_value_row = {

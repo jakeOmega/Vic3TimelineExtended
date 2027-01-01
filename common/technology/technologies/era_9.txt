@@ -298,6 +298,8 @@ network_centric_warfare = {
 	category = military
 
 	modifier = {
+		# The Satellite Network's ceiling (docs/systems/mod_systems/satellites.md)
+		country_te_satellite_ceiling_add = 10
 		state_skill_level_officers_mult = 0.1
 		country_weekly_innovation_max_add = 100
 		state_building_barrack_max_level_add = 50
