@@ -105,6 +105,20 @@ the shares for it of that survey stand in. The question is the same: for or agai
   2026, and it may do so in January 2028. Romania follows once its inflation is within 3 points of Germany's: the gap was 4.8 in
   September 2026. Poland, Sweden and Czechia join only if their people or their governments come round.
 
+## Growth, for the central banks
+
+The main mod raises or lowers the rate a central bank takes for normal by a quarter of each point that the last year's growth is off 2%, at most
+1.5 points either way. It notes a country's GDP on the country's yearly day, which falls anywhere in the year, and compares it a year later; until
+then growth counts for nothing.
+
+The opening takes two months to settle. In the thirty-sixth test game the median country gained 6.3% in January, lost 0.1% in February and stayed
+flat after that; the world gained 6.2%, 1.4% and then about 0.3% a month. A yearly day before March would count that as growth a year later: India,
+Indonesia, Tajikistan and Uzbekistan have theirs in January. So on March 1 those countries' noted GDP is forgotten, and their next yearly day, in
+early 2027, notes a new one. March rather than February, because China and a few others still grew 3% in February.
+
+The census keeps its own copy of last year's GDP, to tell how far capital outgrows the economy. That one is noted again on March 1 instead, so
+those few countries' first reading covers about ten months.
+
 ## In a test game
 
 Two months in, `modern_start_money`, `modern_start_central_banks` and `modern_start_currency_areas` report, `modern_start_euro_support` on

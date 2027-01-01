@@ -37,6 +37,14 @@ te_modern_start_economy_month = {
 			# China's credit went from 4,733M on February 1 to 11,557M on April 1 in the sixth test game
 			te_modern_start_budget_treasuries = yes
 		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_growth_from_here }
+				game_date >= 2026.2.15
+			}
+			set_global_variable = te_modern_start_growth_from_here
+			te_modern_start_measure_growth_from_here = yes
+		}
 		te_modern_start_economy_log_budgets = yes
 		te_modern_start_economy_log_money = yes
 	}
