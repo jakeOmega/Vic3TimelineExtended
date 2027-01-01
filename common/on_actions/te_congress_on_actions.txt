@@ -1,0 +1,23 @@
+﻿# ============================================================================
+# CONGRESSES AND THE BERLIN CONFERENCE: hooks
+# (docs/systems/mod_systems/congresses.md)
+# ============================================================================
+# With the switch off, one trigger a month and nothing else.
+
+on_monthly_pulse = {
+	on_actions = { te_bc_month_on_action te_bc_off_on_action }
+}
+te_bc_month_on_action = {
+	trigger = {
+		te_bc_on = yes
+		te_bc_ripe = yes
+	}
+	effect = { te_bc_draft = yes }
+}
+te_bc_off_on_action = {
+	trigger = {
+		te_bc_on = no
+		has_global_variable = te_bc_held
+	}
+	effect = { remove_global_variable = te_bc_held }
+}
