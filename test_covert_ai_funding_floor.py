@@ -117,6 +117,23 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r"\bcovert_ai_funding_floor\b", values)), 1)
         self.assertNotIn("is_player", _top_level_block(values + "\n", "covert_ai_funding_floor = {"))
 
+    def test_a_raise_asks_for_its_bureaucracy(self):
+        """What the country pays for is last month's level (or a held raise), never the level just wanted:
+        counting that one, the cap let every raise through and cut it a month later."""
+        values = code(VALUES) + "\n"
+        staffed = _top_level_block(values, "covert_ai_funding_staffed = {")
+        self.assertIn("add = covert_ai_funding_paid_level", staffed)
+        self.assertNotIn("covert_funding_charged_level", staffed)
+        ev = Evaluator()
+        now = {"iw_funding_level_before": 1, "iw_funding_level": 3}
+        self.assertEqual(ev.value("covert_ai_funding_paid_level", Country(variables=now)), 1)
+        self.assertEqual(ev.value("covert_ai_funding_paid_level", Country(variables={"iw_funding_level": 2})), 2)
+        self.assertEqual(ev.value("covert_ai_funding_paid_level", Country()), 0)
+        # Read while the staged level is still set, and logged before the cut overwrites what was wanted.
+        cut = self.pulse.index("set_variable = { name = iw_funding_level value = covert_ai_funding_staffed }")
+        self.assertLess(self.pulse.index("TE_COVERT_FUNDING short_of_bureaucracy"), cut)
+        self.assertLess(cut, self.pulse.index("covert_funding_record_if_raised = yes"))
+
 
 class TriggerTests(unittest.TestCase):
     def setUp(self):
