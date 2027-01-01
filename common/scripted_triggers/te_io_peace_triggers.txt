@@ -1,0 +1,104 @@
+﻿# ============================================================================
+# THE LEAGUE FOR PEACE: triggers
+# (docs/systems/mod_systems/leagues.md, "The League for Peace")
+# ============================================================================
+
+# The fifth cause of a league: its members are known by what they do and not by a law. Scope: organization.
+te_io_is_peace = {
+	te_io_is_league = yes
+	var:te_io_lg ?= 5
+}
+# It has opened no war for ten years. Scope: country.
+te_io_lg_holds_5 = {
+	NOT = { has_variable = te_io_pm_w }
+	trigger_if = {
+		limit = { has_variable = te_io_pm_y }
+		var:te_io_pm_y <= te_io_lg_10_ago
+	}
+}
+# Somebody in the government speaks for peace, or for the army. Scope: country.
+te_io_lg_liked_5 = {
+	OR = {
+		ruler ?= { te_io_pm_dove = yes }
+		any_interest_group = {
+			is_in_government = yes
+			leader ?= { te_io_pm_dove = yes }
+		}
+	}
+}
+te_io_lg_disliked_5 = {
+	OR = {
+		ruler ?= { has_ideology = ideology:ideology_jingoist_leader }
+		any_interest_group = {
+			is_in_government = yes
+			OR = {
+				is_interest_group_type = ig_armed_forces
+				leader ?= { has_ideology = ideology:ideology_jingoist_leader }
+			}
+		}
+	}
+}
+# Scope: character.
+te_io_pm_dove = {
+	OR = {
+		has_ideology = ideology:ideology_pacifist
+		has_ideology = ideology:ideology_humanitarian
+	}
+}
+# Two great powers are at war with each other. Scope: any.
+te_io_pm_great_war = {
+	any_country = {
+		country_rank = rank_value:great_power
+		is_at_war = yes
+		any_enemy_in_war = { country_rank = rank_value:great_power }
+	}
+}
+# A play that one country opens to take something from another: no civil war, no subject's bid for freedom, nothing the
+# mod opens and wins at once, and no nuclear exchange. Scope: play.
+te_io_pm_attack = {
+	te_io_play_no_attack = no
+	NOT = { is_diplomatic_play_type = dp_nuclear_exchange }
+	target ?= {
+		is_revolutionary = no
+		is_secessionist = no
+		save_temporary_scope_as = te_io_pm_tt
+	}
+	initiator ?= {
+		is_revolutionary = no
+		is_secessionist = no
+		NOT = { is_subject_of = scope:te_io_pm_tt }
+	}
+}
+# It can call a congress between scope:te_io_att and scope:te_io_target. Scope: organization.
+te_io_pm_ready = {
+	te_io_is_peace = yes
+	var:te_io_n >= 3
+	NOT = { has_variable = te_io_pm_z }
+	NOT = { has_variable = te_io_pm_a }
+}
+# A member that could host it. Scope: country, with scope:te_io_o.
+te_io_pm_can_host = {
+	te_io_brought = no
+	is_at_war = no
+	NOT = { this = scope:te_io_att }
+	NOT = { this = scope:te_io_target }
+}
+# The crisis the event is about can still be settled. Scope: any.
+te_io_pm_open_still = {
+	exists = scope:te_io_att
+	exists = scope:te_io_target
+	any_diplomatic_play = {
+		is_war = no
+		initiator ?= { this = scope:te_io_att }
+		target ?= { this = scope:te_io_target }
+	}
+}
+# And the congress about it still sits. Scope: any.
+te_io_pm_sits = {
+	scope:te_io_o ?= {
+		has_tag = te_io_org
+		var:te_io_pm_a ?= scope:te_io_att
+		var:te_io_pm_b ?= scope:te_io_target
+	}
+	te_io_pm_open_still = yes
+}

@@ -760,6 +760,15 @@ te_io_po_elect = {
 	te_io_po_shut = yes
 	te_io_po_become = yes
 	te_io_po_name = yes
+	# A council his predecessor called goes on, and he has a mind of his own.
+	if = {
+		limit = { has_variable = te_io_qu_c }
+		set_variable = { name = te_io_qu_pv value = 2 }
+		random = {
+			chance = te_io_qu_lean_temper
+			set_variable = { name = te_io_qu_pv value = 1 }
+		}
+	}
 	te_io_po_seat = yes
 	te_io_ca_tally = yes
 	every_country = {

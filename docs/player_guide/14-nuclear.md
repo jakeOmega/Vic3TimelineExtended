@@ -1438,7 +1438,7 @@ The band is named beside the score and marks where the taboo's effects start.
 
 Each month the taboo moves toward its target by a small part of the gap, never
 more than one point, so it closes about half of a gap in two years. The
-target is the sum of seven parts, which the breakdown lists:
+target is the sum of eight parts, which the breakdown lists:
 
 | Part | Range | What sets it |
 |---|---|---|
@@ -1448,6 +1448,7 @@ target is the sum of seven parts, which the breakdown lists:
 | Restraint | 0 to +15 | Non-use pledges in force (up to +5); countries that gave up an arsenal and have not armed again (up to +10) and countries bound by a Nuclear Arms Limitation treaty, both weighted by rank |
 | United Nations | 0 to +18 | The Non-Proliferation Treaty (up to 8), the Physical Protection convention (up to 4) and the Treaty on the Prohibition of Nuclear Weapons (up to 6), in proportion to UN authority |
 | World campaigns | −10 to +10 | Countries that spend Soft Power on a World Campaign to ban the bomb, less those that campaign for deterrence, each by its share of world culture (see [Soft Power](11-influence.md#soft-power)) |
+| Catholic Church | −2.5 to +5 | What a council said of nuclear war (see [Questions of the age](09-diplomacy.md#questions-of-the-age)), by the rank of the Catholic countries |
 | Ledger | −30 to +10 | The record of what the world has done lately, which halves every four years |
 
 Base and a full tradition make 55. With no use and nothing else moving it, the

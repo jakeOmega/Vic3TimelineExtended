@@ -1,0 +1,53 @@
+﻿# An invaded AI country's army (docs/systems/mod_systems/ai.md, "An Invaded AI's Army"). SCOPE: country.
+
+te_ai_army_barracks = { value = "country_has_building_type_levels(bt:building_barrack)" }
+
+# The barracks it went to war with: counted the day the war began, or now if that was over two months ago.
+te_ai_army_hold_start = {
+	value = te_ai_army_barracks
+	if = {
+		limit = { has_variable = te_ai_army_before }
+		min = var:te_ai_army_before
+	}
+}
+
+# An AI cuts military spending while fixed income is under 1.05 times fixed expenses
+# (NAI.MONEY_SPENDING_MAX_RATIO_TO_REMOVE_SHOULD_HAVE), which is a surplus of 4.8% of income. Read at 6%, before it starts.
+te_ai_army_tight_line = {
+	value = fixed_income
+	multiply = 0.06
+}
+
+# The barracks it should want. An AI short of money cuts to half its wish and stops there
+# (NAI.MONEY_SPENDING_MILITARY_CRITICAL_THRESHOLD, 0.5), so while it is short the wish is twice what it must keep. With money it
+# would build up to that, so then the wish is only what it has to keep.
+te_ai_army_hold_wish = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ai_army_hold }
+		add = var:te_ai_army_hold
+	}
+	if = {
+		limit = { net_fixed_income < te_ai_army_tight_line }
+		multiply = 2
+	}
+}
+
+# What is left to hold once a state is gone: never more than it still has.
+te_ai_army_hold_left = {
+	value = te_ai_army_barracks
+	if = {
+		limit = { has_variable = te_ai_army_hold }
+		max = var:te_ai_army_hold
+	}
+}
+
+# The self-check's line: nine-tenths of the barracks held.
+te_ai_army_hold_ok = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ai_army_hold }
+		add = var:te_ai_army_hold
+	}
+	multiply = 0.9
+}

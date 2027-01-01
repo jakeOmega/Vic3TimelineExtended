@@ -224,6 +224,14 @@ wanted_army_size_script_value = {
 		limit = { has_variable = te_ai_army_floor }
 		min = var:te_ai_army_floor
 	}
+	# An AI country fighting on its own soil keeps the barracks it went to war with (te_ai_army_hold_on_actions.txt)
+	if = {
+		limit = {
+			has_variable = te_ai_army_hold
+			is_at_war = yes
+		}
+		min = te_ai_army_hold_wish
+	}
 	# And one that others keep down has no more than this
 	if = {
 		limit = { has_variable = te_ai_army_ceiling }

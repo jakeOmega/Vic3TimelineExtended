@@ -321,6 +321,10 @@ nd_taboo_breakdown_sgui = {
 			custom_tooltip_no_bullet = nd_taboo_bd_restraint
 			custom_tooltip_no_bullet = nd_taboo_bd_un
 			custom_tooltip_no_bullet = nd_taboo_bd_campaigns
+			if = {
+				limit = { has_global_variable = te_io_qu_a_5 }
+				custom_tooltip_no_bullet = nd_taboo_bd_church
+			}
 			custom_tooltip_no_bullet = nd_taboo_bd_ledger
 			custom_tooltip_no_bullet = nd_taboo_bd_target
 		}
