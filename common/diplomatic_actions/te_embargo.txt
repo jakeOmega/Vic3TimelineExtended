@@ -1,7 +1,7 @@
 ﻿# The game's own embargo, with room for sanctions that have a cause (docs/systems/mod_systems/sanctions.md). What differs
 # from vanilla: te_sx_stands in the rules on relevance, relations and investment rights and in the AI's will_break,
-# te_sx_sanctions in possible (sanctions on record outlive both treaties), te_sx_accept, actor_can_break, and the poor
-# relations and relevance will_propose asks for itself.
+# te_sx_sanctions in possible (sanctions on record outlive both treaties), te_sx_accept, actor_can_break, the poor
+# relations and relevance will_propose asks for itself, and te_io_fellow there.
 # test_te_sanctions.py holds the rest to vanilla_parsed/.
 REPLACE:embargo = {
 	groups = { general }
@@ -290,11 +290,15 @@ REPLACE:embargo = {
 						type = embargo
 					}
 				}
-				scope:target_country = {
-					OR = {
-						has_radical_leftist_economy = yes
-						has_radical_leftist_government = yes
+				# Not a fellow member for its laws alone: Japan embargoed China within the RCEP (2027-01-01).
+				AND = {
+					scope:target_country = {
+						OR = {
+							has_radical_leftist_economy = yes
+							has_radical_leftist_government = yes
+						}
 					}
+					NOT = { te_io_fellow = { C = scope:target_country } }
 				}
 			}
 		}
