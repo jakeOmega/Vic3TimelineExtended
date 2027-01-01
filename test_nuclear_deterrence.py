@@ -335,11 +335,10 @@ class TestWarLawGate(unittest.TestCase):
     def test_the_government_launch_order_passes_every_deliberate_gate(self):
         """nuclear_incident.1.c is the government's own order (owner ruling
         2026-09-26): the same gates as nuke_diplo_action, shown greyed, except
-        that a launch under attack passes the doctrine in a war or an Acute
-        crisis with the suspect unless it is No First Use (owner, 2026-10-28)."""
+        that a launch under attack passes the doctrine unless it is No First
+        Use (owner, 2026-10-28; at peace too since 2027-01-01)."""
         body = option_body(strip_comments(read(INCIDENT_EVENTS)), "nuclear_incident.1.c")
-        for gate in ("nd_launch_under_attack_context = { SUSPECT = scope:nd_warning_suspect }",
-                     "nd_launch_under_attack_doctrine = { SUSPECT = scope:nd_warning_suspect }",
+        for gate in ("nd_launch_under_attack_doctrine = { SUSPECT = scope:nd_warning_suspect }",
                      "nd_pledge_permits_strike = { ENEMY = scope:nd_warning_suspect }",
                      "nd_war_law_permits_strategic_strike = yes",
                      "nd_forces_assembled = yes",
@@ -692,7 +691,7 @@ class TestReviewFixesPhase1(unittest.TestCase):
         # temporary nd_sv_enemy (2026-10-31: blocked twice a frame).
         self.assertIn("save_scope_as = nd_sv_enemy", store)
         self.assertGreater(store.index("clear_saved_scope = nd_sv_enemy"), store.index("nd_survivors_vs_saved"))
-        warning = block(self.effects, "nd_start_unconfirmed_warning")
+        warning = block(self.effects, "nd_answer_warning")
         self.assertIn("name = nd_survivors_vs_suspect value = nd_survivors_vs_saved", warning)
         self.assertLess(warning.index("nd_survivors_vs_suspect"), warning.index("id = nuclear_incident.1 "))
         body = block(self.iev, "nuclear_incident.1")
@@ -714,7 +713,7 @@ class TestReviewFixesPhase1(unittest.TestCase):
     def test_the_governments_order_is_narrated_as_deliberate(self):
         body = block(self.iev, "nuclear_incident.1")
         order = body[body.index("name = nuclear_incident.1.c"):]
-        self.assertLess(order.index("save_scope_as = nd_deliberate_response"), order.index("nd_launch_or_intercept"))
+        self.assertLess(order.index("save_scope_as = nd_deliberate_response"), order.index("nd_launch_on_warning"))
 
     def test_high_alert_only_over_an_armed_crisis_opponent(self):
         review = block(self.effects, "nd_ai_review_posture")
@@ -3599,7 +3598,7 @@ class TestAutomaticRetaliation(unittest.TestCase):
         self.assertIn("nd_strike_from_incident_of = { KIND = system }", block(self.t, "nd_strike_from_incident"))
 
     def test_warnings_route_to_the_government(self):
-        warn = block(strip_comments(read(EFFECTS)), "nd_start_unconfirmed_warning")
+        warn = block(strip_comments(read(EFFECTS)), "nd_answer_warning")
         self.assertIn("nd_authority_launch_on_warning = yes", warn)
         self.assertNotIn("nd_authority_automatic", warn)
 
@@ -4874,9 +4873,9 @@ class TestDecisionHovers(unittest.TestCase):
                       "if = { limit = { nd_doctrine_nfu = yes } custom_tooltip = nd_tt_incident_false_pledge } }", effects)
         self.assertIn("limit = { nd_was_struck_by = { ENEMY = scope:target_country } }",
                       squash(block(strip_comments(read(EXTRA_EFFECTS)), "nuclear_first_strike")))
-        self.assertLess(effects.index("nd_tt_incident_false_price"), effects.index("nd_launch_or_intercept"))
+        self.assertLess(effects.index("nd_tt_incident_false_price"), effects.index("nd_launch_on_warning"))
         wait = loc_value("nd_tt_incident_wait_survivors")
-        self.assertIn("ROOT.GetCountry.MakeScope.Var('nd_survivors_vs_suspect').GetValue", wait)
+        self.assertIn("ROOT.GetCountry.MakeScope.Var('nd_warning_at_risk').GetValue", wait)
         price = loc_value("nd_tt_incident_false_price")
         for value in ("nd_taboo_infamy_strategic", "nd_taboo_world_relations_strategic"):
             self.assertIn(f"ScriptValue('{value}')", price, value)

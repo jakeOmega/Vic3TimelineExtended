@@ -3829,7 +3829,7 @@
 # NUCLEAR_INCIDENT
 #
  nuclear_incident.1.a:0 "Trust the duty officer. We wait for a second confirmation."
- nuclear_incident.1.a.tt:0 "Nothing is launched; the inquiry into the warning follows in a few days."
+ nuclear_incident.1.a.tt:0 "Nothing is launched. In a few days we will know what the warning was. If it was true, their strike lands."
  nuclear_incident.1.b:0 "Put the forces on alert, and let them see that we are ready."
  nuclear_incident.1.c:0 "Give the launch order. If the warning is true, there is no later."
  nuclear_incident.1.d:0 "Our early-warning network is reporting what it reads as the opening of an attack from [SCOPE.sCountry('nd_warning_suspect').GetName]. The second channel, which should see whatever the first one sees, has confirmed nothing. The duty officer has passed the warning up with a written objection: an attack would not begin like this. The decision is the government's, and it must be made before a real attack would arrive."

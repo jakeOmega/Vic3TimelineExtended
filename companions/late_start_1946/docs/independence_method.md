@@ -55,6 +55,9 @@ Nothing is sent after 1954.
 - Freed countries leave a large market and get trade centers at once, like India: the Philippines 6, Burma 5, Transjordan 1,
   and Ceylon 4 if it leaves altogether. A dominion stays in the British market. `tools/estimate_economy.py --apart` gave the
   Philippines, Burma and Transjordan a GDP near today's with 5, 4 and 1.
+- The main mod gives every new country trade centers a week after independence (`te_nct_*`), less all it has by then. Ours are given
+  on the day itself, so nobody gets them twice and the rule only adds what is missing. Give them any later and it would. Only Japan is
+  kept out of the rule (`docs/asia_method.md`).
 - The grants are a share of the receiver's yearly output (a tenth, a twentieth for Burma), chosen by hand.
 - Kachin is mostly Burmese in the game's borders, so only the Shan states can stay British.
 - The Karen country is Tenasserim, the one state where the Karen are a large share and the capital isn't.

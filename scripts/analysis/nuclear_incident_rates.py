@@ -128,7 +128,7 @@ class RiskModel:
         statics = {k: v for k, _, v in parse_script(root / "common/static_modifiers/nuclear_deterrence_modifiers.txt")}
         self.icbm_force = {k: float(v) for k, _, v in statics["nd_icbm_force"] if k != "icon"}
         effects = {k: v for k, _, v in parse_script(root / "common/scripted_effects/nuclear_deterrence_effects.txt")}
-        self.warning_quiet_weeks = self._warning_quiet_days(effects["nd_start_unconfirmed_warning"]) // 7
+        self.warning_quiet_weeks = self._warning_quiet_days(effects["nd_answer_warning"]) // 7
         self.families = next(v for k, _, v in effects["nd_fire_incident_family"] if k == "random_list")
         events = {k: v for k, _, v in parse_script(root / "events/nuclear_incident_events.txt")}
         accident = next(v for k, _, v in events["nuclear_incident.30"] if k == "immediate")
@@ -210,9 +210,7 @@ class RiskModel:
             # No pledge and no Rules of War ban in these scenarios.
             "nd_pledge_permits_strike": lambda: True,
             "nd_war_law_permits_strategic_strike": lambda: True,
-            # The launch under attack (nuclear_incident.1.c): a war with the
-            # suspect or an Acute crisis against it, and no No First Use.
-            "nd_launch_under_attack_context": lambda: p.war or p.stage >= 3,
+            # The launch under attack (nuclear_incident.1.c): no No First Use.
             "nd_launch_under_attack_doctrine": lambda: p.doctrine != 1,
             "nd_crisis_talks_open_either": lambda: p.talks,
             "nd_believed_armed": lambda: p.believed_armed,
@@ -253,11 +251,6 @@ class RiskModel:
                 continue
             if key == "scope:nd_sv_enemy":
                 answers.append(self.condition(value, p.enemy, crisis))
-                continue
-            if key == "scope:nd_warning_suspect":
-                missiles = not p.suspect_only_bombers
-                suspect = replace(p, icbms=missiles, missile_submarines=missiles)
-                answers.append(self.condition(value, suspect, crisis))
                 continue
             if key == "exists" and value == "scope:nd_hold_suspect":
                 answers.append(True)  # every benchmark has a suspected attacker
@@ -351,11 +344,23 @@ class RiskModel:
             return self.number("nd_incident_permille_whole", p) / 1000
         return self.number("nd_incident_weekly_percent", p) / 100
 
+    @classmethod
+    def _family_name(cls, effects):
+        """The family an entry's log names. The two that most often come to
+        nothing log later: one inside its roll, one in the effect it calls."""
+        for key, _, value in effects:
+            if key == "nd_start_unconfirmed_warning":
+                return "unconfirmed_warning"
+            if key == "debug_log" and "type=incident" in value:
+                return re.search(r"family=(\w+);", value)[1]
+            if key == "random":
+                return cls._family_name(value)
+        raise ValueError("an incident family names itself nowhere")
+
     def family_weights(self, p, crisis):
         weights = {}
         for weight, _, effects in self.families:
-            record = next(v for k, _, v in effects if k == "debug_log" and "type=incident" in v)
-            family = re.search(r"family=(\w+);", record)[1]
+            family = self._family_name(effects)
             modifiers = next((v for k, _, v in effects if k == "modifier"), [])
             weights[family] = self.arithmetic(modifiers, p, float(weight), crisis)
         return weights
@@ -391,7 +396,9 @@ class RiskModel:
         before the chance that someone in the chain halts it."""
         weights = self.weights(p)
         warning_automatic = self.warning_is_automatic(p)
-        dangerous = weights["isolated_commander"] + (weights["unconfirmed_warning"] if warning_automatic else 0)
+        # Most false alarms are caught before anyone who could launch hears of them.
+        dangerous = (weights["isolated_commander"] * self.number("nd_alarm_credible_percent", p) / 100
+                     + (weights["unconfirmed_warning"] * self.believable(p) if warning_automatic else 0))
         if p.authority == 4 and (p.war or p.stage >= 3 or (p.readiness == 3 and p.plausible_attacker)):
             total, explosive = 0.0, 0.0
             for base, _, effects in self.accident_draw:
@@ -433,11 +440,32 @@ class RiskModel:
         total = sum(weights.values())
         return weights["nuclear_incident.1.c"] / total if total else 0.0
 
+    def believable(self, p):
+        """The share of false warnings that reach anyone who could launch. The
+        rest are caught first and nobody hears of them."""
+        share = self.number("nd_alarm_credible_percent", p) / 100
+        if p.suspect_only_bombers:
+            share *= self.number("nd_alarm_credible_bombers_percent", p) / 100
+        return share
+
+    def warning_week(self, p):
+        """Chance a week of a false warning somebody has to answer, and its
+        chance of ending in a launch."""
+        share = (1 - self.number("nd_hold_chance", p) / 100 if self.warning_is_automatic(p)
+                 else self.order_chance(p))
+        return self.probability(p) * self.weights(p)["unconfirmed_warning"] * self.believable(p), share
+
+    def warnings(self, p, weeks):
+        """False warnings one side is expected to see over the weeks."""
+        if p.war and not p.stage and not self.warning_is_automatic(p):
+            return self.war_weeks(p, p.war_band, weeks)[1]
+        return weeks * self.warning_week(p)[0]
+
     def launch_chance_week(self, p):
         """Chance a week that this side launches without a real attack: an unheld
         launch nobody ordered, or the government's order on a false warning."""
         weights = self.weights(p)
-        to_government = 0.0 if self.warning_is_automatic(p) else weights["unconfirmed_warning"]
+        to_government = 0.0 if self.warning_is_automatic(p) else weights["unconfirmed_warning"] * self.believable(p)
         return self.probability(p) * (self.unheld_share(p) + to_government * self.order_chance(p))
 
     def near_miss_ratio(self, p):
@@ -454,8 +482,8 @@ class RiskModel:
     def acute_crisis(self, a, b, weeks=8):
         return self.pair_chance(a, b, weeks)
 
-    def war_year(self, a, b, band):
-        return 1 - math.prod(1 - self.war_weeks(p, band)[0] for p in (a, b))
+    def war_year(self, a, b, band, years=1):
+        return 1 - math.prod(1 - self.war_weeks(p, band, 52 * years)[0] for p in (a, b))
 
     def war_weeks(self, p, band, weeks=52):
         """One side of a war outside a crisis: its chance of launching, and the
@@ -464,7 +492,7 @@ class RiskModel:
         p = replace(p, war=True, war_band=band, stage=0, danger=0)
         quiet = replace(p, warning_quiet=True)
         launch, launch_quiet = self.launch_chance_week(p), self.launch_chance_week(quiet)
-        warned = 0.0 if self.warning_is_automatic(p) else self.probability(p) * self.weights(p)["unconfirmed_warning"]
+        warned = 0.0 if self.warning_is_automatic(p) else self.warning_week(p)[0]
         held_back = warned * (1 - self.order_chance(p))
         # state[n]: no launch yet, n quiet weeks left.
         state = [1.0] + [0.0] * self.warning_quiet_weeks
@@ -497,6 +525,13 @@ class RiskModel:
         return self.at_reliability_target(replace(
             p, icbms=False, missile_submarines=False, satellite_communications=False, second_warning_source=False,
             missile_defense=False, mainframe=False, survivors=2, survivability=25, suspect_only_bombers=True))
+
+    def as_played(self, p):
+        """The posture as AIs hold it in a game, not rested: Compellence, and the
+        strain of Heightened in calm, of a crisis, or of a long war at High
+        Alert. In a war that threatens a side it draws the 3.3 false alarms a
+        year counted for each of two powers in the 1946 game of 2026-12-31."""
+        return replace(p, doctrine=4, reliability=70, strain=75 if p.war else 40)
 
     def peace(self, p, years):
         quiet, incidents, orders = 1.0, 0.0, 0.0
