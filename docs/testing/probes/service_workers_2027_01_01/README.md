@@ -13,10 +13,10 @@ Two short launches from one save of the 2026 start. Nothing else needs playing. 
 
 Start as Germany with `--save te_qa_copy_sw`, `--add-mod` for `sw_off` and for the 2026 start, and both setups: `--setup sw_vote=…/sw_vote.txt --setup sw_list=…/sw_list.txt`.
 
-1. `run-setup sw_list`, then `advance 65`, `run-setup sw_list`.
+1. `run-setup sw_vote`, `run-setup sw_list`, `advance 35`, `run-setup sw_list`, `advance 30`, `run-setup sw_list`: the same votes and dates as launch 2, so that the parties' shares can be compared.
 2. Picture of the politics panel's overview. `stop`.
 
-**Right if** the log has `TE_SELF_CHECK OK service_workers_absent`, each country lists eight groups both times, the panel shows eight, and error.log has no line with `service_workers`.
+**Right if** the log has `TE_SELF_CHECK OK service_workers_absent`, each country lists eight groups each time, the panel shows eight, and error.log has no line with `service_workers`.
 
 ## Launch 2: the rule on
 

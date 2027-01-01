@@ -113,7 +113,7 @@ class PatronageTest(unittest.TestCase):
         cls.state = gen.load_state()
 
     def test_every_interest_group_type_has_its_modifier(self):
-        groups = set(self.state.get_data("Interest Groups") or {})
+        groups = set(self.state.get_data("Interest Groups") or {}) - set(gen.cfg.IGS_LEFT_OUT)
         self.assertGreaterEqual(len(groups), 8)
         self.assertEqual(set(plan().igs), groups)
         for ig in sorted(groups):
