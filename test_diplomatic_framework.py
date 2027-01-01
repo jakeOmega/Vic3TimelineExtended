@@ -65,6 +65,18 @@ class GatesTest(unittest.TestCase):
                 self.assertLess(body.index("te_df_tell_of_entry"), body.rindex("join_power_bloc = "),
                                 "the votes are counted before the country is a member")
 
+    def test_rank_alone_shuts_nobody_out(self):
+        """Every country has 250 to 1,000 leverage resistance by rank, so only the bool may say who is barred."""
+        enter = block(bare(text(COMMON / "scripted_triggers" / "te_diplomatic_framework_triggers.txt")), "te_df_may_enter")
+        self.assertIn("country_cannot_join_power_bloc_bool = yes", enter)
+        self.assertNotIn("leverage_resistance", enter)
+        folder = ROOT / "companions/late_start_1946/common/static_modifiers"
+        for name, file in (("te_ecw_four_powers", "te_ecw_fifties_modifiers.txt"),
+                           ("te_ecw_austria_is_free", "te_ecw_fifties_modifiers.txt"),
+                           ("te_ls_occupation_statute", "te_late_start_modifiers.txt")):
+            with self.subTest(modifier=name):
+                self.assertIn("country_cannot_join_power_bloc_bool = yes", block(bare(text(folder / file)), name))
+
     def test_no_union_is_joined_by_force(self):
         play = text(COMMON / "diplomatic_plays" / "te_diplomatic_framework_plays.txt")
         goal = text(COMMON / "war_goal_types" / "te_diplomatic_framework_war_goal.txt")

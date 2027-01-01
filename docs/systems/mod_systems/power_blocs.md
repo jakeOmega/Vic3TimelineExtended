@@ -129,7 +129,8 @@ by at most a point a week. No migration is needed.
 - `power_bloc ?= { te_df_close_union = { UNTIL = 2028 } }` right after it: the union takes no members before that year.
 - `add_cohesion_number` for the opening cohesion, which otherwise drifts to its target from wherever the engine starts it.
 - The threat needs nothing: the first monthly pulse measures it, and it rises at once. Relations, rivalries and wars are what it reads.
-- `country_leverage_resistance_add` of 500 or more still keeps a country out of every bloc (`te_df_may_enter`).
+- A modifier with `country_cannot_join_power_bloc_bool = yes` keeps a country out of every union (`te_df_may_enter`), and a large
+  `country_leverage_resistance_add` beside it out of every other bloc. The resistance alone says nothing: rank gives 250 to 1,000.
 - The common currency counts through the monetary system (`te_mon_is_union_adopter`), so the start's own currency setup carries it.
 
 **What the engine doesn't allow** for one identity:
