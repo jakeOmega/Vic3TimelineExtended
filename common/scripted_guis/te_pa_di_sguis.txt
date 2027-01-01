@@ -31,6 +31,20 @@ te_pa_di_open_sgui = {
 	}
 }
 
+# Display only: the Covert tab's picker lists this row (an actor of ours an investigation can watch and none watches),
+# whether or not one can be opened now. te_pa_di_open_sgui's is_valid grays its button and says why.
+te_pa_di_pick_listed_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = {
+		te_pa_on = yes
+		te_pa_di_row_is_target = no
+		te_pa_di_row_kind_ok = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+}
+
 te_pa_di_stop_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row }

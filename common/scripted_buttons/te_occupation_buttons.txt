@@ -69,6 +69,7 @@ te_occ_punish_button = {
 		custom_tooltip = te_occ_punish_button_tt
 		hidden_effect = {
 			te_occ_set_course = { N = 1 }
+			var:te_occ_focus ?= { set_variable = te_occ_was_punished }
 		}
 	}
 }

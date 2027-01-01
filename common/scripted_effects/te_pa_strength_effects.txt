@@ -125,7 +125,8 @@ te_pa_strength_unpaid = {
 }
 
 # Company scope, te_pa_quarter's walk after the holdings' quarters: the reserves, then the points, in Funds in the goal's
-# order (te_pa_strength_buy_order) and the captured regulator's in Connections. A retrenching firm buys none.
+# order (te_pa_strength_buy_order) and the captured regulator's in Connections. A retrenching firm buys
+# only its Offshore Subsidiary's.
 te_pa_strength_buy_quarter = {
 	if = {
 		limit = { te_pa_retrenching = no }
@@ -144,6 +145,14 @@ te_pa_strength_buy_quarter = {
 		te_pa_strength_trend = { H = press }
 	}
 	else = {
+		if = {
+			limit = {
+				te_pa_retrenching = yes
+				te_pa_v_off > 0
+			}
+			set_variable = { name = te_pa_st_reserve value = te_pa_st_reserve_value }
+			te_pa_strength_buy = { H = off N = te_pa_buy_points_quarter }
+		}
 		te_pa_strength_trend = { H = cartel }
 		te_pa_strength_trend = { H = reg }
 		te_pa_strength_trend = { H = press }

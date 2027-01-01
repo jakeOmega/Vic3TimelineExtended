@@ -1,0 +1,7 @@
+﻿# Country scope: some of its reserves are called up. A conscription center has staff only while they are
+te_ls_reserves_out = {
+	any_scope_state = {
+		has_building = building_conscription_center
+		b:building_conscription_center = { occupancy > 0.05 }
+	}
+}

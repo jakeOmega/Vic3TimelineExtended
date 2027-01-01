@@ -781,6 +781,25 @@ gm_disp_policy_months_left = {
 	}
 }
 
+# Country scope, display only: which policy is in force, for the button drawn
+# pressed: 1 Cultural Promotion (also with none chosen), 2 Open, 3 State
+# Ceremonial, 4 Public Education. The tests are gm_policy_name's.
+gm_disp_policy_code = {
+	value = 1
+	if = {
+		limit = { gm_policy_is = { P = open STANDARD = no } }
+		value = 2
+	}
+	else_if = {
+		limit = { gm_policy_is = { P = ceremonial STANDARD = no } }
+		value = 3
+	}
+	else_if = {
+		limit = { gm_policy_is = { P = education STANDARD = no } }
+		value = 4
+	}
+}
+
 # ---- National sums (§2.3, §2.4), country scope ---------------------------------
 # Standing grandeur: every monument that is not contested (prestige, cultural pull),
 # and the trophies this country holds (gm_trophy_values.txt).
@@ -2367,6 +2386,34 @@ gm_disp_national_any = {
 					has_variable = gm_s_ig_trade_unions
 					NOT = { var:gm_s_ig_trade_unions = 0 }
 				}
+			}
+		}
+		value = 1
+	}
+}
+
+# Country scope, display only: 1 while a unique dedication has a row in National
+# Effects (gm_display_sig_*), for the heading over them.
+gm_disp_sig_any = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				NOT = { gm_display_sig_antiquity = 0 }
+				NOT = { gm_display_sig_archive = 0 }
+				NOT = { gm_display_sig_throne = 0 }
+				NOT = { gm_display_sig_royal_pantheon = 0 }
+				NOT = { gm_display_sig_martial_glory = 0 }
+				NOT = { gm_display_sig_liberty = 0 }
+				NOT = { gm_display_sig_grande_armee = 0 }
+				NOT = { gm_display_sig_mandate_of_heaven = 0 }
+				NOT = { gm_display_sig_glory_of_athens = 0 }
+				NOT = { gm_display_sig_to_victory = 0 }
+				NOT = { gm_display_sig_unknown_soldier = 0 }
+				NOT = { gm_display_sig_concert_of_nations = 0 }
+				NOT = { gm_display_sig_conquerors_of_space = 0 }
+				NOT = { gm_display_sig_olympic = 0 }
+				NOT = { gm_display_sig_heroes = 0 }
 			}
 		}
 		value = 1

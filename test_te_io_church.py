@@ -209,8 +209,9 @@ class ButtonsTest(unittest.TestCase):
 
     def test_the_rules_are_hidden_on_its_page(self):
         page = GUI[GUI.index("type te_io_org_page ="):GUI.index("type te_io_found_page =")]
-        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)0'"), 3)
-        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)1'"), 11)  # three here, five of test_te_io_pope.py, three of test_te_io_questions.py
+        # The strength and the two of the rules; since 2027-01-01 also the facts without the Church's hover and the Wants to Stay head.
+        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)0'"), 5)
+        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)1'"), 13)  # two more since 2027-01-01: the facts with their hover, and the Standing head  # three here, five of test_te_io_pope.py, three of test_te_io_questions.py
 
 
 class MovementsTest(unittest.TestCase):

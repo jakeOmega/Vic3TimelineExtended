@@ -60,12 +60,12 @@ types te_reb_widget_types
 		}
 	}
 
-	### An answer's forecast, under its button.
+	### An answer's forecast, under its button. At 17, 114 holds 12 characters ("Calms down").
 	type te_reb_answer_word = textbox {
-		size = { 114 22 }
+		size = { 114 24 }
 		align = center|nobaseline
 		elide = right
-		fontsize = 15
+		fontsize = 17
 	}
 
 	### One rebellion. The hosting item sets its State.
@@ -224,6 +224,10 @@ types te_reb_widget_types
 		}
 
 		### Under each answer, where it leaves things two years on (te_reb_fc_v_*).
+		te_ct_line = {
+			text = "te_reb_fc_caption"
+			tooltip = "te_reb_fc_note"
+		}
 		flowcontainer = {
 			direction = horizontal
 			spacing = 5
@@ -253,31 +257,40 @@ types te_reb_widget_types
 		}
 	}
 
-	### One state that needs a garrison. The hosting item sets its State. 170 + 160 +
-	### 126 and two gaps of 8 = 472.
+	### One state that needs a garrison. The hosting item sets its State; the head row
+	### gives its own words and hover. 200 + 144 + 112 and two gaps of 8 = 472: a state's
+	### name runs to 21 characters.
 	type te_gar_row = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
 		spacing = 8
 		margin = { 4 2 }
-		tooltip = "te_gar_row_tt"
+		block "gar_tooltip" {
+			tooltip = "te_gar_row_tt"
+		}
 
 		te_ct_text = {
-			minimumsize = { 170 -1 }
-			maximumsize = { 170 -1 }
-			text = "te_gar_row_state"
+			minimumsize = { 200 -1 }
+			maximumsize = { 200 -1 }
+			block "gar_state" {
+				text = "te_gar_row_state"
+			}
 		}
 		te_ct_text = {
-			minimumsize = { 160 -1 }
-			maximumsize = { 160 -1 }
+			minimumsize = { 144 -1 }
+			maximumsize = { 144 -1 }
 			align = right|nobaseline
-			text = "te_gar_row_soldiers"
+			block "gar_soldiers" {
+				text = "te_gar_row_soldiers"
+			}
 		}
 		te_ct_text = {
-			minimumsize = { 126 -1 }
-			maximumsize = { 126 -1 }
+			minimumsize = { 112 -1 }
+			maximumsize = { 112 -1 }
 			align = right|nobaseline
-			text = "te_gar_row_word"
+			block "gar_word" {
+				text = "te_gar_row_word"
+			}
 		}
 	}
 
@@ -296,6 +309,20 @@ types te_reb_widget_types
 				}
 			}
 			te_jmap_gar_map_button = {}
+		}
+		te_gar_row = {
+			blockoverride "gar_tooltip" {
+				tooltip = "te_gar_head_tt"
+			}
+			blockoverride "gar_state" {
+				text = "te_gar_head_state"
+			}
+			blockoverride "gar_soldiers" {
+				text = "te_gar_head_soldiers"
+			}
+			blockoverride "gar_word" {
+				text = "te_gar_head_word"
+			}
 		}
 		flowcontainer = {
 			direction = vertical
@@ -333,7 +360,7 @@ types te_reb_widget_types
 				text = "te_gar_order_name"
 			}
 			blockoverride "doctrine_text" {
-				text = "te_gar_order_text"
+				text = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_gar_order_shown'), '(CFixedPoint)1' ), 'te_gar_order_on_word', 'te_gar_order_off_word' )]"
 			}
 		}
 	}
@@ -364,27 +391,34 @@ types te_reb_widget_types
 
 		te_gar_section = {}
 
-		te_ct_heading = {
-			blockoverride "heading_text" {
-				text = "te_reb_home_heading"
+		### Nothing to show while the entry stands for garrisons alone.
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			visible = "[Or( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_reb_list') ) ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_reb_v_campaign'), '(CFixedPoint)0' ) )]"
+
+			te_ct_heading = {
+				blockoverride "heading_text" {
+					text = "te_reb_home_heading"
+				}
 			}
-		}
-		te_ct_figure = {
-			tooltip = "te_reb_campaign_tt"
-			blockoverride "figure_name" {
-				text = "te_reb_campaign_label"
+			te_ct_figure = {
+				tooltip = "te_reb_campaign_tt"
+				blockoverride "figure_name" {
+					text = "te_reb_campaign_label"
+				}
+				blockoverride "figure_value" {
+					text = "te_reb_campaign_value"
+				}
 			}
-			blockoverride "figure_value" {
-				text = "te_reb_campaign_value"
-			}
-		}
-		te_ct_figure = {
-			tooltip = "te_reb_bill_tt"
-			blockoverride "figure_name" {
-				text = "te_reb_bill_label"
-			}
-			blockoverride "figure_value" {
-				text = "te_reb_bill_value"
+			te_ct_figure = {
+				tooltip = "te_reb_bill_tt"
+				blockoverride "figure_name" {
+					text = "te_reb_bill_label"
+				}
+				blockoverride "figure_value" {
+					text = "te_reb_bill_value"
+				}
 			}
 		}
 	}

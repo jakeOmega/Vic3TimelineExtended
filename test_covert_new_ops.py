@@ -334,6 +334,8 @@ class CultivateAssetsTests(unittest.TestCase):
             gui,
         )
         self.assertIn("covert_net_cultivate_mult", _loc()["je_iw_op_row_cultivate_detail"])
+        # The rest of what it does is the line's hover, inside a datamodel item (gotcha #24).
+        self.assertNotIn("JournalEntry", _loc()["je_iw_op_row_cultivate_detail_tt"])
 
 
 class DebugHarnessTests(unittest.TestCase):

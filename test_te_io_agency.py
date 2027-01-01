@@ -261,7 +261,7 @@ class ProgramTest(unittest.TestCase):
             self.assertIn(f"name = te_io_sap_{m} value = 0", block(EFFECTS, "te_io_sa_draft"))
             self.assertIn(f"te_io_sa_part_{m} = {{ value = var:te_io_saq_{m} }}", VALUES)
             self.assertIn(f"divide = sr_{m}_goal", VALUES)
-            self.assertIn(f"te_io_sa_ms_{m}_t", LOC["te_io_sa_marks"])
+            self.assertIn(f"te_io_sa_ms_{m}_t", LOC[f"te_io_sa_ms_{m}_line"])  # a cell with a bar for each since 2027-01-01, no more one line for all
 
     def test_research_speed_comes_in_full_beside_the_part(self):
         """part x the reward's own speed + the rest of it, in hundredths."""
