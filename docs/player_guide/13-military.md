@@ -523,6 +523,33 @@ friend, or that armed the rebels before, are asked whom to arm. The AI arms the
 enemies of countries it is hostile to when it is at peace and can afford a year of
 payments.
 
+### War Aid
+
+A country attacked for its own land doesn't have to pay for the war alone. Once it
+has less than two years of credit left, its friends send it money each week, more as
+the credit runs down. AI countries do this by themselves.
+
+- At half a year of credit, the aid covers everything the country would borrow.
+  All foreign money together pays at most two thirds of its military spending.
+- A friend gives up to 4% of its income. How much depends on its relations with the
+  defender, on an alliance, a shared power bloc or a border with the attacker, and on
+  how it gets on with the attacker. Money it already sends counts toward the limit,
+  and a country short of credit itself gives less or nothing.
+- The money fades when the war looks lost: against five to ten times the army
+  strength, or with 25% to 50% of the country occupied. Friends also tire, by 10% a
+  year, down to half.
+- Civil wars and wars of independence get none, and neither does whoever started
+  the war.
+
+If you are attacked, your friends ask once whether you want it. Saying yes gives
+them leverage over you, and after the war you owe an obligation to any that paid a
+tenth of the aid for six months or more. If you are the friend, you are asked when
+the defender has under a year of credit left and your money would make a
+difference. Your answer is a **War Aid** treaty holding the most you will pay a
+week, which you can also sign, change or end yourself. Paying costs you relations
+with the attacker, a little each month. If you are the attacker, you get a message
+when the money starts and when it has grown by half.
+
 ## Resistance in occupied land
 
 A state is occupied once enemies hold half of it, and its people then resist,
