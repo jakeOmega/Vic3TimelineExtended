@@ -95,7 +95,8 @@ continent_has_no_building_of_type = {
 # State scope: standard "unique per owner" potential guard.
 # True if this state already has the building OR the owner doesn't have one anywhere.
 # For the UN and power-bloc HQs (unique = no), where this guard is what limits
-# the owner to one. A build-anywhere wonder takes te_wonder_not_elsewhere.
+# the owner to one. A build-anywhere wonder takes te_wonder_not_elsewhere,
+# which holds this one too.
 building_unique_per_owner_potential = {
 	OR = {
 		exists = b:$BUILDING_TYPE$
@@ -120,4 +121,6 @@ te_wonder_not_elsewhere = {
 		exists = b:$BUILDING_TYPE$
 		NOT = { has_global_variable = te_stands_$BUILDING_TYPE$ }
 	}
+	# One this country is still building has no mark yet: its other states stay closed
+	building_unique_per_owner_potential = { BUILDING_TYPE = $BUILDING_TYPE$ }
 }

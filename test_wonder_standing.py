@@ -22,6 +22,12 @@ class WonderStandingTest(unittest.TestCase):
         self.assertEqual(anywhere, guarded)
         self.assertEqual(anywhere, marked)
 
+    def test_a_lost_wonder_can_be_built_again_and_a_second_one_not_begun(self):
+        effects, triggers = read("scripted_effects/te_wonder_standing_effects.txt"), read("scripted_triggers/wonder_triggers.txt")
+        self.assertRegex(effects, r"else_if = \{\s+limit = \{ has_global_variable = te_stands_\$BUILDING_TYPE\$ \}\s+remove_global_variable")
+        guard = re.search(r"^te_wonder_not_elsewhere = \{(.*?)^\}", triggers, re.M | re.S)[1]
+        self.assertIn("building_unique_per_owner_potential = { BUILDING_TYPE = $BUILDING_TYPE$ }", guard)
+
 
 if __name__ == "__main__":
     unittest.main()
