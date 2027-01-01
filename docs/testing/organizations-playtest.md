@@ -173,6 +173,8 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     Nobody but great powers alone in the race: lower the 15 in `te_io_why_agency`.
 70. The host is annexed (leaving was seen 2027-01-01) with a milestone half done: `agency_host` names another member, which has a Space Program the same month and the same progress within two (`sr_progress_<m>` against
     `te_io_sap_<m>`). Progress back at 0: its entry opened after the copy was given, so give it again in `te_io_sa_count`.
+71. A country taken whole (2027-01-01), an AI game: `debug.log` has `TE_SANCTIONS swallowed` five days after one is annexed by war, none after a revolution or a unification, and with the UN standing some `laid` on the taker
+    in the next years. `friends=0` every time: the friends can't be read as the goal is enforced, so note them when the war opens (`te_sx_war_opened`). Most of the world on one taker: lower `te_sx_ai_claim_share`.
 71. A revolution in a member that has part of a milestone's reward (`te_io_saq_<m>`): the winner has its modifier once, with the same part.
 72. A joint project begun early (2027-01-01), an AI game past Directed Energy Defenses, or the 2026 start once it has ITER: `debug.log` has `project_research` with quarters 1 to 4, and the members'
     Fusion Power research jumps by about 2.5% each time. `project_done` comes only after the host has the technology, and a fully paid project is not given up after ten years.
