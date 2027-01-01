@@ -1261,8 +1261,8 @@
   "de": "Preis- und Kreditkontrollen"
  },
  "te_late_start_price_controls_desc": {
-  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending. An AI country's bank also keeps its rate where it was in 1946.",
-  "de": "Die Kriegsämter setzen noch immer die Preise fest, teilen Waren zu und genehmigen Kredite. Solange sie das tun, nährt ein Zinssatz unter der Inflation die Kreditvergabe nicht. Zudem lässt die Bank eines KI-Landes ihren Zinssatz dort, wo er 1946 stand."
+  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending, and a central bank left to itself keeps its 1946 rate. When they end, inflation settles at 6% or less, unless the government sets the rate itself or prices are in hyperinflation.",
+  "de": "Die Kriegsämter setzen noch immer die Preise fest, teilen Waren zu und genehmigen Kredite. Solange sie das tun, nährt ein Zinssatz unter der Inflation die Kreditvergabe nicht, und eine sich selbst überlassene Zentralbank behält ihren Zinssatz von 1946 bei. Wenn sie enden, pendelt sich die Inflation bei höchstens 6 % ein, es sei denn, die Regierung legt den Zinssatz selbst fest oder es herrscht Hyperinflation."
  },
  "te_late_start_red_army": {
   "en": "The Red Army Stays",

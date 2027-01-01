@@ -570,6 +570,20 @@ te_io_price = {
 	}
 }
 
+# What founding scope:te_io_o takes, by its dearest purpose: te_io_founding or te_io_founding_small, which fade over
+# five years. The seat comes on top. Scope: country.
+te_io_found_cost = {
+	value = 250
+	if = {
+		limit = { scope:te_io_o = { te_io_founds_dear = yes } }
+		value = 500
+	}
+}
+te_io_found_price = {
+	value = te_io_found_cost
+	add = te_io_price
+}
+
 # What the seat takes in the end: a member that keeps up the organization's embargo has half
 # the pact's influence taken off (te_io_joint_start). Scope: country, with scope:te_io_o.
 te_io_price_due = {
@@ -1903,9 +1917,12 @@ te_io_op_need = {
 			}
 			add = 15
 		}
-		# The league for peace campaigns only in a country at war by its own doing.
+		# The league for peace, in a country at war by its own doing. Warheads alone don't count for more.
 		else_if = {
-			limit = { scope:te_io_o = { te_io_is_peace = yes } }
+			limit = {
+				scope:te_io_o = { te_io_is_peace = yes }
+				scope:te_io_subj = { has_variable = te_io_pm_w }
+			}
 			add = 15
 		}
 	}

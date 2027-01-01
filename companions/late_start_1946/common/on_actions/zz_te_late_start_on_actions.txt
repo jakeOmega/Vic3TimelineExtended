@@ -553,7 +553,7 @@ te_late_start_selfcheck_month = {
 						c:FRA ?= {
 							var:te_inflation > 20
 							OR = {
-								is_player = yes
+								te_late_start_rate_by_hand = yes
 								var:te_policy_rate < 3
 							}
 						}

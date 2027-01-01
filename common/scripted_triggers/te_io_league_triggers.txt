@@ -152,13 +152,13 @@ te_io_lg_target = {
 	is_revolutionary = no
 	is_secessionist = no
 	country_rank >= rank_value:unrecognized_regional_power
-	te_io_lg_holds = no
 	te_io_lg_kin = yes
-	# A league for peace: one fighting a war it opened.
+	# A league for peace: one fighting a war it opened, or one with nuclear warheads, however peaceful.
 	trigger_if = {
 		limit = { scope:te_io_o = { var:te_io_lg ?= 5 } }
-		has_variable = te_io_pm_w
+		te_io_pm_cause = yes
 	}
+	trigger_else = { te_io_lg_holds = no }
 }
 
 # ---- what a government thinks of it --------------------------------------------

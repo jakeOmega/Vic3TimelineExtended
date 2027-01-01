@@ -4522,6 +4522,10 @@ te_io_odds_t = {
 		localization_key = te_io_odds_faith
 	}
 	text = {
+		trigger = { has_variable = te_io_ro var:te_io_ro = { te_io_is_peace = yes } var:te_io_rx ?= { NOT = { has_variable = te_io_pm_w } } }
+		localization_key = te_io_odds_warheads
+	}
+	text = {
 		trigger = { has_variable = te_io_ro var:te_io_ro = { te_io_is_peace = yes } }
 		localization_key = te_io_odds_peace
 	}
@@ -8233,5 +8237,18 @@ te_io_sa_won_part_t = {
 	text = {
 		trigger = { always = yes }
 		localization_key = te_io_sa_won_ours
+	}
+}
+# Why a campaign of the league for peace is over.
+te_io_pm_over_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = nuclear_weapon_stockpile }
+		localization_key = te_io_pm_over_warheads
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_pm_over_war
 	}
 }

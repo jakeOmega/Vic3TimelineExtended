@@ -1185,7 +1185,7 @@ te_io_found_sgui = {
 			text = te_io_need_unbound
 			te_io_unbound = yes
 		}
-		te_io_btn_influence = yes
+		te_io_btn_found = yes
 		custom_tooltip = {
 			text = te_io_need_members
 			te_io_found_enough = yes
@@ -1210,6 +1210,7 @@ te_io_found_sgui = {
 			set_variable = { name = te_io_vo value = scope:te_io_o }
 			te_io_picks_forget = yes
 			te_io_activate = yes
+			te_io_found_charge = yes
 			root = { te_io_window = yes }
 		}
 	}

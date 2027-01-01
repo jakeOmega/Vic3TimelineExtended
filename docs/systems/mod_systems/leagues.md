@@ -83,9 +83,12 @@ Cause 5 (`te_io_is_peace`), asked for by the owner on 2026-12-30. `te_io_peace_e
 leader, else any member. Each side answers two weeks later, in `te_io_peace_events.2`. If both come, `end_play` ends the crisis with nothing won, and a five-year truce follows; an AI comes with 50% between equal armies, less when
 stronger, 20 more when attacked (`te_io_pm_yes`). Who stays away pays for two years (`te_io_pm_refused`), and the host gains or loses prestige by how it went. An answer after war has begun changes nothing (`te_io_pm_sits`).
 
-**A campaign** is motion 5 as for every league, but only in a country fighting a war it opened, and it ends with that war. Beside `te_io_mod_xlg5` it takes 0.5 war support, times `te_io_lg_push`, at each step in that war
-(`te_io_pm_tire`), which works before there is an anti-war movement. An AI member leans 15 more toward one than in
-another league (`te_io_op_need`).
+**A campaign** is motion 5 as for every league, but only in a country fighting a war it opened or one with nuclear warheads (`te_io_pm_cause`). It ends when neither is so, or after five years as any campaign. Beside `te_io_mod_xlg5` it takes 0.5 war support, times `te_io_lg_push`, at each step in that war
+(`te_io_pm_tire`), which works before there is an anti-war movement. An AI member leans 15 more toward one against an attacker than in
+another league (`te_io_op_need`), and picks an attacker before a country that only has warheads.
+
+**Warheads** (2027-01-01, the owner's suggestion). The league's members without warheads raise the nuclear taboo's target by their `nd_taboo_rank_weight`, 5 at most (`te_io_pm_taboo`, as the Church's word does). A country with
+warheads may sit in the league; it adds nothing to the taboo, and as a member it can't be campaigned against.
 
 **The long peace.** `te_io_pm_q` counts the months without a war between two great powers, from the founding. From ten years each member has 1% prestige, and 1% more a year up to 15% (`te_io_pm_honor`). Such a
 war sets the count to 0. The league never closes, and has no tide.

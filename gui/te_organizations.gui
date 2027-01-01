@@ -6016,6 +6016,17 @@ types te_organizations_types
 						tooltip = "te_io_draft_willing_tt"
 						text = "te_io_draft_willing"
 					}
+					### What it costs us, above the button that spends it.
+					textbox = {
+						autoresize = yes
+						multiline = yes
+						minimumsize = { 1396 -1 }
+						maximumsize = { 1396 -1 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						tooltip = "te_io_draft_cost_tt"
+						text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_io_pq'), '(CFixedPoint)0' ), 'te_io_draft_cost_seat', 'te_io_draft_cost' )]"
+					}
 					te_lum_view_button = {
 						blockoverride "view_size" {
 							size = { 240 38 }

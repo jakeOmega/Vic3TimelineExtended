@@ -633,7 +633,14 @@ te_io_lg_ai_campaign = {
 		limit = {
 			is_subject = no
 			te_io_lg_target = yes
-			te_io_lg_holds_rival = yes
+			OR = {
+				te_io_lg_holds_rival = yes
+				# The league for peace: an attacker before a country that only has warheads.
+				AND = {
+					scope:te_io_o = { te_io_is_peace = yes }
+					has_variable = te_io_pm_w
+				}
+			}
 			"relations(scope:te_io_mover)" < 20
 		}
 		save_scope_as = te_io_lg_to

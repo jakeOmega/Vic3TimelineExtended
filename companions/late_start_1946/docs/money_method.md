@@ -28,16 +28,23 @@ a rate near 50%, and the simulator (`scripts/analysis/banking_cycle_sim.py`) the
 Real governments kept rates far below inflation and held lending down by controls. So each country has price and credit
 controls, shown as a modifier, until `until` (January 1, 1948 if empty):
 
-- An AI bank keeps its 1946 rate. A player starts with the bank in hand and may change the rate at any time.
+- A bank left to itself keeps its 1946 rate: an AI's, and a player's while it is delegated, which it is at the start. A player may
+  take control and set the rate at any time, and gets the 1946 rate back by delegating again.
 - A rate below inflation doesn't feed the banking cycle, in the country or in those whose money follows it.
-- Nor does an AI bank's rate above inflation starve it. Britain's 2% did: prices fell in 1946, which made 2% dear money, so the
-  cycle went from 50 to 14 within a year and prices to -10%, the lowest the main mod counts. They stayed there from 1949 to 1955, in
+- Nor does a rate above inflation starve it, unless a player set it by hand. Britain's 2% did: prices fell in 1946, which made 2% dear money,
+  so the cycle went from 50 to 14 within a year and prices to -10%, the lowest the main mod counts. They stayed there from 1949 to 1955, in
   the twenty-fifth game and in the long six-systems game, and so did those of most of the sterling area.
 - What started Britain's fall seems to be the opening itself: goods find their price level in the first weeks, and the main mod compares
   each month with a three-year average. Britain set out with 3.1% and had -0.8% a month later. Until July 1946 the average follows the
   market, for a player too.
-- When they end under an AI, inflation comes down to at most 6% and what people expect to 3%. Falling prices go to 0% and what people
-  expect to at least 1%. A player has to do it.
+- When they end, inflation comes down to at most 6% and what people expect to 3%. Falling prices go to 0% and what people
+  expect to at least 1%. A player who sets the rate by hand has to do it.
+
+At first a player started with the rate in hand. Left untouched, that was the worst start of all: in 60 simulated games
+of 12 years for each country, without wars, the forgotten low rate gave France, Italy and Japan about 4 crashes, and America and
+Britain more than 2. Delegating without these rules gives no crash but 4 to 5 years of slump in France, Italy and Japan, with rates
+near 45%; holding the rate and not settling prices gives the same slump later. With both, France has 1 crash and 4 months of slump and
+a highest rate of 10%, Japan half a crash, and Italy, Greece and Poland almost none.
 
 In 150 simulated games of each kind the banks stay calm while the controls last, and high-inflation countries have a
 downturn, without a crash, about two years after they end. Countries whose prices were falling crash about 1950 in some

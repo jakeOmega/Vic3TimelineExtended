@@ -16,6 +16,13 @@ te_io_lg_holds_5 = {
 		var:te_io_pm_y <= te_io_lg_10_ago
 	}
 }
+# A league for peace can campaign in it: it fights a war it opened, or it has nuclear warheads. Scope: country.
+te_io_pm_cause = {
+	OR = {
+		has_variable = te_io_pm_w
+		nd_is_armed = yes
+	}
+}
 # Somebody in the government speaks for peace, or for the army. Scope: country.
 te_io_lg_liked_5 = {
 	OR = {

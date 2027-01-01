@@ -128,6 +128,15 @@ te_late_start_under_controls = {
 	}
 }
 
+# Country scope: does a player steer our interest rate? No for an AI, for a player whose bank is delegated or independent, and
+# for one without a rate of their own, whose money follows another's.
+te_late_start_rate_by_hand = {
+	is_player = yes
+	te_mon_has_dial = yes
+	has_variable = te_mon_delegated
+	te_mon_mandate_runs_bank = no
+}
+
 # Country scope: is our money tied to TAG's?
 te_late_start_tied_to = {
 	te_mon_is_anchored = yes

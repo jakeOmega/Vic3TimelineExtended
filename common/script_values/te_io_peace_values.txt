@@ -117,3 +117,24 @@ te_io_mult_lg5 = { value = var:te_io_v_lg5 }
 te_io_mult_xlg5 = { value = var:te_io_v_xlg5 }
 te_io_mult_pmb = { value = var:te_io_v_pmb }
 te_io_mult_pmh = { value = var:te_io_v_pmh }
+
+# What the League for Peace adds to the nuclear taboo (nd_taboo_part_league_value): the weight of its members that have
+# no warheads of their own. Scope: any.
+te_io_pm_taboo = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_io_store }
+		global_var:te_io_store = {
+			every_in_list = {
+				variable = te_io_all
+				limit = { te_io_is_peace = yes }
+				every_in_list = {
+					variable = te_io_m
+					limit = { nd_is_armed = no }
+					add = nd_taboo_rank_weight
+				}
+			}
+		}
+		max = nd_taboo_league_cap
+	}
+}

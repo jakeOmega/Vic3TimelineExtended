@@ -1156,8 +1156,8 @@
   "ru": "Контроль цен и кредита"
  },
  "te_late_start_price_controls_desc": {
-  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending. An AI country's bank also keeps its rate where it was in 1946.",
-  "ru": "Учреждения военного времени по-прежнему устанавливают цены, распределяют товары и одобряют займы. Пока они это делают, процентная ставка ниже инфляции не подстёгивает кредитование. Банк страны под управлением ИИ также держит ставку на уровне 1946 года."
+  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending, and a central bank left to itself keeps its 1946 rate. When they end, inflation settles at 6% or less, unless the government sets the rate itself or prices are in hyperinflation.",
+  "ru": "Учреждения военного времени по-прежнему устанавливают цены, распределяют товары и одобряют займы. Пока они это делают, процентная ставка ниже инфляции не подстёгивает кредитование, а центральный банк, которому доверено решать самому, держит ставку 1946 года. Когда контроль закончится, инфляция установится на уровне не выше 6%, если только правительство не задаёт ставку само и в стране нет гиперинфляции."
  },
  "te_late_start_red_army": {
   "en": "The Red Army Stays",

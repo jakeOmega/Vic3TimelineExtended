@@ -1568,6 +1568,18 @@ class SystemsTest(unittest.TestCase):
         self.assertIn("name = te_basket_avg value = var:te_basket_index", hold)
         self.assertIn("var:te_inflation_core < 0", end)
 
+    def test_a_players_bank_is_held_and_settled_like_an_ais(self):
+        """Players opened with the rate in hand: one left at its low 1946 figure brings crash after crash."""
+        text = re.sub(r"#.*", "", (MOD / "common/scripted_effects/te_late_start_money.txt").read_text(encoding="utf-8-sig"))
+        self.assertNotIn("te_mon_delegated", text)
+        hold, end = (text.split(f"\n{name} = {{")[1].split("\n}")[0]
+                     for name in ("te_late_start_hold_money", "te_late_start_end_controls"))
+        self.assertNotIn("is_player", hold)
+        self.assertEqual(2, hold.count("te_late_start_rate_by_hand = no"))
+        self.assertEqual(2, end.count("var:te_late_start_controls_end = 1\n\t\t\tte_late_start_rate_by_hand = no"))
+        main = (REPO / "common/scripted_effects/te_monetary_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(main, r"NOT = \{ has_variable = te_mon_delegated \} \}\s+set_variable = \{ name = te_mon_delegated value = 1 \}")
+
     def test_one_party_rulers_stand_no_early_vote(self):
         """A campaign seated another ruler in place of each of these in the long test games."""
         for tag, year in {"RUS": 1954, "MGL": 1954, "CHI": 1954, "YUG": 1953, "DOM": 1952, "TUR": 1950}.items():

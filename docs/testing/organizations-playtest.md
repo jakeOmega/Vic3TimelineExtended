@@ -190,6 +190,11 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     `left_embargoed` where a member's embargo stands against it. China is still in the RCEP in January 2027, whoever embargoes it. Many `left_embargoed` lines: lower `te_io_embargo_most` (100).
 78. Sanctions in a customs union (2027-01-01), a 2026 game run by the AI: each `TE_SANCTIONS lost` is followed by `lost_why`. Where members with half the union want them, `for_members` names the leader, which then keeps them, and the members'
     influence shows Share of the Union’s Sanctions. An AI with `union=0` has `laid` again within months, unless its influence stays short. `lost` and `laid` for one pair every month: raise what `te_sx_ai_can` asks.
+79. The price of founding (2027-01-01), a 1936 or later game run by the AI for ten years: AI countries still found organizations, defense, trade or consultation among them, at near the nine in ten years of the game of 2026-12-25
+    (`census` lines). `TE_ORGANIZATIONS cant_afford` and `not_founded` with `influence` under `price` say who couldn't pay. Many of them and few foundings: lower 500 and 250 in `te_io_founding`,
+    `te_io_founding_small`, `te_io_found_cost` and `te_io_ai_can_found`.
 80. The new causes (2027-01-01), a new 1836 game run by the AI for 60 years: the yearly `TE_ORGANIZATIONS cause=` lines show one for abolition (8) within about twenty years, with `share` rising from some 65, and in time free
     trade (10) and free enterprise (7); socialism (6) only once some country has one of its laws. None for abolition: its government test (`te_io_lg_liked_8`) is too narrow. Over 100 members in any: too wide.
 81. The abolition league wins (`cause_won cause=8`, at 95): no AI founds another one afterward.
+82. The League for Peace against warheads (2027-01-01), an AI game past 1950 with such a league: the monthly `TE_TABOO: score` line has `league` above 0 and never above 5. `act_begun` lines name armed countries
+    too, and the `act_over` for one at peace comes five years later, not within the month.
