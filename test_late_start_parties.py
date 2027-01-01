@@ -1,6 +1,7 @@
 """The 1946 start's parties: the table holds together, and the parties written are vanilla's with ours on top. No game
 install needed."""
 
+import csv
 import json
 import re
 import unittest
@@ -80,7 +81,54 @@ class PartiesTest(unittest.TestCase):
     def test_moved_before_the_cabinets_are_seated(self):
         """A party governs whole."""
         events = (MOD / "events" / "te_late_start_events.txt").read_text(encoding="utf-8-sig")
-        self.assertRegex(events, r"te_late_start_join_parties = yes\s+te_late_start_seat_cabinets = yes")
+        self.assertRegex(events, r"te_late_start_join_parties = yes\s+te_late_start_only_party = yes\s+te_late_start_seat_cabinets = yes")
+
+    def test_one_party_states_have_the_cabinet_in_the_rulers_party(self):
+        """Only the ruler's party is legal, so a minister outside it would govern without a party, or not at all."""
+        leaders = [row for path in (MOD / "data" / "leaders").glob("*.csv") for row in csv.DictReader(path.open(encoding="utf-8"))]
+        rulers = {row["tag"]: row["interest_group"] for row in leaders if "ruler" in row["roles"].split(";")}
+        one_party = set()
+        for path in (MOD / "common" / "history" / "countries").glob("*.txt"):
+            for tag, body in re.findall(r"^\tc:(\w+) \?= \{(.*?)^\t\}", path.read_text(encoding="utf-8-sig"), re.M | re.S):
+                if "law_type:law_single_party_state" in body:
+                    one_party.add(tag)
+        self.assertLessEqual({"RUS", "YUG", "ALB", "MGL", "PCN", "CHI", "TUR", "DOM"}, one_party)
+        # Two republics that fell within the year have no rows
+        for tag in sorted(one_party - {"AZB", "KUR"}):
+            cabinet = self.tool.nations()[tag]["ruling"].split(";")
+            self.assertIn(rulers[tag], cabinet, tag)
+            self.assertEqual({self.home(tag, rulers[tag])}, {self.home(tag, group) for group in cabinet}, tag)
+            self.assertIsNotNone(self.home(tag, rulers[tag]), tag)
+
+    def test_no_country_shows_one_name_twice(self):
+        """Jake's China had two parties named Kuomintang. Of two rows with one name, one shows it only while the other has no members."""
+        parties = (MOD / self.tool.WEIGHTS).read_text(encoding="utf-8-sig")
+        rows = {(row["tag"], row["party"]): row for row in self.tool.table()}
+        twins = self.tool.namesakes()
+        self.assertEqual("military", twins["CHI", "fascist"])
+        shown = [(tag, row["name"]) for (tag, party), row in rows.items() if (tag, party) not in twins]
+        self.assertEqual(len(shown), len(set(shown)))
+        for (tag, party), first in twins.items():
+            entry = parties.split(f"desc = {self.tool.loc_key(rows[tag, party])}\n")[1].split("triggered_desc")[0]
+            self.assertIn(f"NOT = {{ py:{first}_party ?= {{ party_has_members = yes }} }}", entry)
+            self.assertIn(f"\tc:{tag} ?= THIS", "\n".join(self.tool.name_lines(party)).split("OR = {")[1])
+
+    def test_a_second_party_is_ended_in_a_running_campaign(self):
+        effects = (MOD / "common" / "scripted_effects" / "te_late_start_cabinets.txt").read_text(encoding="utf-8-sig")
+        end = effects.split("te_late_start_end_second_parties = {")[1].split("\n}\n")[0]
+        self.assertIn("NOT = { has_variable = te_late_start_party_named }", end)
+        self.assertIn("te_late_start_has_second_party = yes", end)
+        actions = (MOD / "common" / "on_actions" / "zz_te_late_start_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(actions, r"te_late_start_end_second_parties = yes\s+te_late_start_hold_parties = yes")
+
+    def test_the_ruling_party_is_held_in_office(self):
+        """An AI drops groups its strategy is against, the ruler's too. A player is never held."""
+        effects = (MOD / "common" / "scripted_effects" / "te_late_start_cabinets.txt").read_text(encoding="utf-8-sig")
+        hold = effects.split("te_late_start_hold_party = {")[1].split("\n}\n")[0]
+        self.assertIn("is_player = no", hold.split("add_ruling_interest_group")[0])
+        self.assertRegex(hold, r"else_if = \{\s+limit = \{ has_modifier = te_late_start_party_governs \}\s+remove_modifier")
+        actions = (MOD / "common" / "on_actions" / "zz_te_late_start_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("te_late_start_party_holds\n", actions.split("on_monthly_pulse = {")[1].split("\n}\n")[0])
 
 
 if __name__ == "__main__":

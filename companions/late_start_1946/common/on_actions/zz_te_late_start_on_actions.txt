@@ -24,6 +24,7 @@ on_monthly_pulse = {
 		te_late_start_flu_may_come
 		te_late_start_soviet_war_law
 		te_late_start_party_rule_ends
+		te_late_start_party_holds
 		te_ls_germany_monthly
 		te_ls_standing_monthly
 		te_ls_licenses_monthly
@@ -182,6 +183,15 @@ te_late_start_party_appoints = {
 			15 = { set_ideology = ideology:ideology_communist_leader }
 		}
 		debug_log = "TE_LATE_START party appoints [THIS.GetCharacter.GetFullNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# A one-party state has one party, and that of each one-party state of 1946 stays in government while the AI plays it
+# (te_late_start_cabinets.txt)
+te_late_start_party_holds = {
+	effect = {
+		te_late_start_end_second_parties = yes
+		te_late_start_hold_parties = yes
 	}
 }
 

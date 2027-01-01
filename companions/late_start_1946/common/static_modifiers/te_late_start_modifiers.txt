@@ -44,6 +44,12 @@ te_late_start_stalins_order = {
 	country_legitimacy_base_add = 25
 }
 
+# On the AI's one-party states of 1946 (te_late_start_hold_party): their government can't be reformed without the party
+te_late_start_party_governs = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_block_government_reform_bool = yes
+}
+
 # On the United States until August 1959. In the nineteenth test game its three territories, none with full rights, pulled the
 # empire's stability from 50 to 26 by 1948. Hawaii rose in February 1949, the empire fell apart in 1951, and each time every
 # other empire lost stability too

@@ -279,3 +279,21 @@ te_late_start_keeps_the_plan = {
 		}
 	}
 }
+
+# Country scope: a one-party state has a party beside its ruler's, so the law never named the only legal one. Rebels have a party of
+# their own, and that one doesn't count
+te_late_start_has_second_party = {
+	has_law_or_variant = law_type:law_single_party_state
+	is_revolutionary = no
+	ruler ?= {
+		interest_group ?= {
+			has_party = yes
+			is_insurrectionary = no
+			save_temporary_scope_as = te_late_start_rulers_group
+		}
+	}
+	any_interest_group = {
+		is_insurrectionary = no
+		party ?= { NOT = { has_party_member = scope:te_late_start_rulers_group } }
+	}
+}
