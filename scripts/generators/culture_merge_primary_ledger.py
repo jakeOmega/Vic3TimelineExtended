@@ -29,7 +29,8 @@ Dispositions:
 ``mirrored``   the mod restates the vanilla entity with the merged cultures
                beside the parts: a trigger in ``TRIGGER_OVERRIDES``, or a
                government type whose title belonged to the whole merged people
-               (``restated_government_types``). No hold.
+               (``restated_government_types``) or to one nation of it
+               (``nation_government_types``). No hold.
 ``entries``    belongs to journal entries: the part is held while **any** country
                has one of them running, whenever that is, since the entry could
                not finish without the part. Any country, because an entry also
@@ -66,6 +67,8 @@ vanilla patch that adds a read has to be classified here before it lands.
 
 from __future__ import annotations
 
+import functools
+import json
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -74,6 +77,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import culture_merge_primary_reads as reads  # noqa: E402
 import culture_merges_config as cfg  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
 
 COSMETIC, COMPANY, MOOT, MIRRORED, ENTRIES, UNFORMED, CASE = (
     "cosmetic", "company", "moot", "mirrored", "entries", "unformed", "case",
@@ -100,8 +105,8 @@ def restated_government_types(inventory: dict | None = None) -> dict[str, list[s
     to the whole merged people (Kaiser names North and South German, so a German country keeps it), and no country
     gains a title that was another nation's. The French republics name French alone of Latin's core cultures, the
     Swahili sultanates Swahili alone of East African's, Folkhemmet Swedish alone of Scandinavian's: a Latin Spain
-    would become a French Third Republic, so those are left to vanilla and fall back with the part. Only a merge's
-    own new culture, never one further up the chain (Anglophone for the American types), for the same reason."""
+    would become a French Third Republic, so those need the nation picked out (``nation_government_types``). Only a
+    merge's own new culture, never one further up the chain (Anglophone for the American types), for the same reason."""
     inventory = reads.load() if inventory is None else inventory
     named: dict[str, set[str]] = {}
     for row in inventory["reads"]:
@@ -118,7 +123,61 @@ def restated_government_types(inventory: dict | None = None) -> dict[str, list[s
     return found
 
 
-_RESTATED_TYPES: dict[str, list[str]] | None = None
+# A type that names one nation but is not restated. Vanilla's general presidential democracy excludes Brazil's
+# oligarchic republic by repeating its conditions; that type comes first in load order, so the exclusion decides
+# nothing, and the commonest republic in the game is not worth an override.
+NATION_TYPES_LEFT: tuple[str, ...] = ("gov_presidential_democracy",)
+
+
+@functools.lru_cache(maxsize=None)
+def vanilla_homelands() -> dict[str, tuple[str, ...]]:
+    """State region -> the cultures whose homeland it is at vanilla's start (the committed snapshot)."""
+    files = json.loads((ROOT / "vanilla_parsed/history/states.json").read_text(encoding="utf-8"))
+    return {region: tuple(row.get("homelands", ())) for rows in files.values() for region, row in rows.items()}
+
+
+def nation_results(part: str) -> dict[str, tuple[str, ...]]:
+    """Merged culture -> the cultures whose homelands don't count, for a country of that culture to be known as
+    ``part``'s nation by its capital (#1564). The parts' homelands outlive a merge, so a capital in a homeland of the
+    part is the nation's own, unless another people of the same merge shares it: Helsinki is a Swedish homeland and a
+    Finnish one, and a European Finland is not Sweden. Those neighbors are listed, and a homeland of theirs doesn't
+    count. A people that merges into the part itself (Occitan into French) is no neighbor. A merged culture under which
+    the part has no homeland to itself is left out: nothing tells its nation from its neighbors' (Swahili shares Kenya
+    and Zanzibar with Kikuyu, Lacustrine Bantu and Sukuma)."""
+    homes = [set(cultures) - {part} for cultures in vanilla_homelands().values() if part in cultures]
+    found: dict[str, tuple[str, ...]] = {}
+    for result in sorted(cfg.successors_of(part)):
+        if not any(merge.result == result and merge.new is not None for merge in cfg.MERGES):
+            continue
+        shared = [
+            {c for c in others if result in cfg.successors_of(c) and part not in cfg.successors_of(c)} for others in homes
+        ]
+        if any(not neighbors for neighbors in shared):
+            found[result] = tuple(sorted(set().union(*shared)))
+    return found
+
+
+def nation_government_types(inventory: dict | None = None) -> dict[str, str]:
+    """Vanilla government type -> the one part it names, for the types restated for that nation alone (#1564): the
+    French monarchies and republics, Folkhemmet, the shogunate. Every merged culture up the chain counts, unlike in
+    ``restated_government_types``: the capital says which nation it is, however wide the culture."""
+    inventory = reads.load() if inventory is None else inventory
+    named: dict[str, set[str]] = {}
+    for row in inventory["reads"]:
+        if row["file"].startswith("common/government_types/"):
+            named.setdefault(row["entity"], set()).add(row["part"])
+    whole = restated_government_types(inventory)
+    found: dict[str, str] = {}
+    for name in inventory.get("government_types", {}):
+        if name in whole or name in NATION_TYPES_LEFT or len(named[name]) != 1:
+            continue
+        (part,) = named[name]
+        if nation_results(part):
+            found[name] = part
+    return found
+
+
+_RESTATED_TYPES: dict[str, str] | None = None
 
 
 @dataclass(frozen=True)
@@ -381,9 +440,12 @@ def classify(row: dict) -> Disposition | None:
     file, entity = row["file"], row["entity"]
     if file.startswith("common/government_types/"):
         if _RESTATED_TYPES is None:
-            _RESTATED_TYPES = restated_government_types()
+            _RESTATED_TYPES = dict.fromkeys(restated_government_types(), "restated with the merged culture")
+            _RESTATED_TYPES.update(
+                dict.fromkeys(nation_government_types(), "restated with the merged culture and the nation's capital")
+            )
         if entity in _RESTATED_TYPES:
-            return Disposition(MIRRORED, why="restated with the merged culture")
+            return Disposition(MIRRORED, why=_RESTATED_TYPES[entity])
     by_field = _by_field(file, set(row.get("blocks", ())))
     if by_field is not None:
         return by_field
