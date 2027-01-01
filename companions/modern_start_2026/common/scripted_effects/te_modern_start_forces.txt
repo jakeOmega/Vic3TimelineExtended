@@ -243,15 +243,11 @@ te_modern_start_supply_ships_check = {
 	}
 }
 
-# No scope. Mobilizes TAG's army of the war (data/forces, column front) and puts it on that war's longest front, by the states it
-# touches, unless it stands on one. Sudan's war has two, and the AI may leave an army where it opens: in test game 36 a random front sent all
-# of Sudan's to the pocket in Darfur, and the RSF walked to Port Sudan unopposed
+# No scope. Mobilizes TAG's army of the war (data/forces, column front) and puts it on a front of that war, unless it stands on one
 te_modern_start_to_front = {
 	c:$TAG$ ?= {
 		random_scope_war = {
-			ordered_scope_front = {
-				order_by = te_modern_start_front_states
-				position = 0
+			random_scope_front = {
 				save_temporary_scope_as = te_modern_start_front
 				c:$TAG$ = {
 					var:te_modern_start_front_army ?= {
@@ -259,9 +255,6 @@ te_modern_start_to_front = {
 							limit = { NOT = { is_on_front = yes } }
 							fully_mobilize_army = yes
 							teleport_to_front = scope:te_modern_start_front
-							scope:te_modern_start_front = {
-								debug_log = "TE_MODERN_START to_front $TAG$ states=[SCOPE.ScriptValue('te_modern_start_front_states')|0]"
-							}
 						}
 					}
 				}

@@ -25,11 +25,7 @@
   other 554,000 at home. **Ukraine** has 900,000; The Military Balance has 677,000.
 - **Sudan's** army has 200,000 and the **RSF** 150,000, the middle of the 100,000 to 200,000 usually given.
 - The four armies marked `front` start mobilized and at the front (`common/history/military_deployments/`, as vanilla starts
-  Mexico's in Texas). A hidden event tries again on January 2 and 4 and checks on January 6. It has said OK in every game since the 34th.
-- **Which front.** Sudan's war has two: the long one through Kordofan, and a pocket of one province that the army holds in Darfur.
-  Until test game 36 each army went to a random one, and the AI may leave it there. In games 34 and 35 Sudan's stood on the long front and the
-  war froze; in 36 all of it stood at the pocket, Kordofan was empty, and the RSF held 96% of Sudan on May 1. Each now goes to the front
-  that touches the most states. Not played yet: `TE_MODERN_START to_front SUD states=N` should say 3 or more.
+  Mexico's in Texas). A hidden event tries again on January 2 and 4 and checks on January 6. Not yet seen in the game.
 
 - **Conscripts:** a battalion of these armies stands for 5,000 men, but the game drafts a thousand at a time. In the fifth test
   game Russia had 1,602 battalions of conscripts by September 2026 beside 253 of regulars, and Ukraine 459 beside 179. The armies
