@@ -37,6 +37,14 @@
 			}
 			add = 0.3
 		}
+		# An owner that shares its profits was promised its property for ten years (te_nz_deal).
+		if = {
+			limit = {
+				te_nz_on = yes
+				has_variable = te_nz_deal
+			}
+			max = 0.3
+		}
 	}
 	institution_scores = {
 		# Colonial Affairs does one thing, speed the growth of colonies in progress (vanilla's institution modifier),

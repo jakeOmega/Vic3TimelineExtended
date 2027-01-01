@@ -34827,6 +34827,134 @@
   "en": "from putting its reserves at another's disposal",
   "ru": "из-за того, что она отдаёт свои резервы в чужое распоряжение"
  },
+ "te_annals_asked_and_no": {
+  "en": "The Voters Kept Left",
+  "ru": "Избиратели остались слева"
+ },
+ "te_annals_child_grants": {
+  "en": "Payments for Children",
+  "ru": "Выплаты на детей"
+ },
+ "te_annals_childless_tax": {
+  "en": "Tax on the Childless",
+  "ru": "Налог на бездетность"
+ },
+ "te_annals_cleared_land": {
+  "en": "Cleared Land Given Out",
+  "ru": "Раздача расчищенной земли"
+ },
+ "te_annals_guano_bought": {
+  "en": "Guano by Contract",
+  "ru": "Гуано по договору"
+ },
+ "te_annals_guano_claimed": {
+  "en": "Our Guano Island",
+  "ru": "Наш гуановый остров"
+ },
+ "te_annals_hardship_fund": {
+  "en": "War Hardship Fund",
+  "ru": "Фонд помощи пострадавшим от войны"
+ },
+ "te_annals_local_farmers": {
+  "en": "Loans to Local Farmers",
+  "ru": "Ссуды местным фермерам"
+ },
+ "te_annals_matches_banned": {
+  "en": "White Phosphorus Banned",
+  "ru": "Запрет белого фосфора"
+ },
+ "te_annals_matches_inspected": {
+  "en": "Inspected Match Factories",
+  "ru": "Спичечные фабрики под надзором"
+ },
+ "te_annals_matches_left": {
+  "en": "Cheap Matches",
+  "ru": "Дешёвые спички"
+ },
+ "te_annals_means_test": {
+  "en": "Free for the Poor Only",
+  "ru": "Бесплатно только бедным"
+ },
+ "te_annals_moresnet_divided": {
+  "en": "Moresnet Divided",
+  "ru": "Раздел Мореснета"
+ },
+ "te_annals_moresnet_taken": {
+  "en": "Moresnet Annexed",
+  "ru": "Мореснет аннексирован"
+ },
+ "te_annals_no_sunday": {
+  "en": "The Continuous Week",
+  "ru": "Непрерывная неделя"
+ },
+ "te_annals_officials_gone": {
+  "en": "The Named Officials",
+  "ru": "Названные чиновники"
+ },
+ "te_annals_oilseed_estates": {
+  "en": "Private Oilseed Estates",
+  "ru": "Частные масличные хозяйства"
+ },
+ "te_annals_oilseed_farms": {
+  "en": "Public Oilseed Farms",
+  "ru": "Государственные масличные фермы"
+ },
+ "te_annals_one_register": {
+  "en": "One Register of Names",
+  "ru": "Единый реестр фамилий"
+ },
+ "te_annals_open_road": {
+  "en": "An Open Road",
+  "ru": "Свободная дорога"
+ },
+ "te_annals_own_losses": {
+  "en": "No Help for the Bombed Out",
+  "ru": "Разбомблённым без помощи"
+ },
+ "te_annals_own_names": {
+  "en": "Names of Their Own",
+  "ru": "Собственные фамилии"
+ },
+ "te_annals_red_flag": {
+  "en": "The Red Flag Law",
+  "ru": "Закон о красном флаге"
+ },
+ "te_annals_scheme_agreed": {
+  "en": "A Bill the Clergy Accept",
+  "ru": "Законопроект, приемлемый для духовенства"
+ },
+ "te_annals_scheme_unchanged": {
+  "en": "The Minister’s Own Bill",
+  "ru": "Законопроект самого министра"
+ },
+ "te_annals_shared_burden": {
+  "en": "The Shared Burden",
+  "ru": "Общее бремя"
+ },
+ "te_annals_sixth_day": {
+  "en": "One Day in Six",
+  "ru": "Один день из шести"
+ },
+ "te_annals_stood_alone": {
+  "en": "The Report Refused",
+  "ru": "Доклад отвергнут"
+ },
+ "te_annals_to_the_right": {
+  "en": "Driving on the Right",
+  "ru": "Правостороннее движение"
+ },
+ "te_annals_trial_plot": {
+  "en": "Peanut Trial Plot",
+  "ru": "Опытный арахисовый участок"
+ },
+ "te_annals_tt_harvest": {
+  "en": "The first harvest comes in two years. It may fail.",
+  "ru": "Первый урожай — через два года. Он может не удаться."
+ },
+ "te_annals_written_off": {
+  "en": "The Peanut Scandal",
+  "ru": "Арахисовый скандал"
+ },
  "te_antarctic_denounce_case_tt": {
   "en": "#R The denunciation goes on our record#! (+10 to the case the Assembly could make against us)",
   "ru": "#R Денонсация попадёт в наш послужной список#! (+10 к весомости дела, которое Ассамблея могла бы возбудить против нас)"
@@ -45523,13 +45651,13 @@
   "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
   "ru": "[GetPlayer.GetCustom('te_io_ev_body_t')] [GetPlayer.GetCustom('te_io_ev_of_t')]"
  },
- "te_io_ev_nq_3": {
-  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
-  "ru": "[GetPlayer.GetCustom('te_io_ev_body_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] [GetPlayer.GetCustom('te_io_ev_of_t')]"
- },
  "te_io_ev_nq_2": {
   "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_of_t')]",
   "ru": "[GetPlayer.GetCustom('te_io_ev_body_t')] [GetPlayer.GetCustom('te_io_ev_of_t')]"
+ },
+ "te_io_ev_nq_3": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
+  "ru": "[GetPlayer.GetCustom('te_io_ev_body_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] [GetPlayer.GetCustom('te_io_ev_of_t')]"
  },
  "te_io_ev_nq_4": {
   "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_states_t')] States",
@@ -46287,17 +46415,29 @@
   "en": "Alliance of Sahel States",
   "ru": "Альянс государств Сахеля"
  },
+ "te_io_nm_908": {
+  "en": "Comecon",
+  "ru": "СЭВ"
+ },
+ "te_io_nm_911": {
+  "en": "UKUSA Agreement",
+  "ru": "Соглашение UKUSA"
+ },
+ "te_io_nm_912": {
+  "en": "GATT",
+  "ru": "ГАТТ"
+ },
  "te_io_nq_1": {
   "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
+  "ru": "[ScriptContainer.GetCustom('te_io_body_t')] [ScriptContainer.GetCustom('te_io_of_t')]"
+ },
+ "te_io_nq_2": {
+  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_of_t')]",
   "ru": "[ScriptContainer.GetCustom('te_io_body_t')] [ScriptContainer.GetCustom('te_io_of_t')]"
  },
  "te_io_nq_3": {
   "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_word_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
   "ru": "[ScriptContainer.GetCustom('te_io_body_t')] [ScriptContainer.GetCustom('te_io_word_t')] [ScriptContainer.GetCustom('te_io_of_t')]"
- },
- "te_io_nq_2": {
-  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_of_t')]",
-  "ru": "[ScriptContainer.GetCustom('te_io_body_t')] [ScriptContainer.GetCustom('te_io_of_t')]"
  },
  "te_io_nq_4": {
   "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_states_t')] States",
@@ -61283,6 +61423,10 @@
   "en": "sees the government keep its pledge: [ScriptContainer.GetCustom('te_pa_od_law_c')] is in force",
   "ru": "видит, как правительство выполняет обязательство: закон [ScriptContainer.GetCustom('te_pa_od_law_c')] действует"
  },
+ "te_pa_ledger_verb_390_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
+  "ru": "считает обязательство правительства по закону «[ScriptContainer.GetCustom('te_pa_od_law_c')]» выполненным: действующий закон нравится не меньше"
+ },
  "te_pa_ledger_verb_391": {
   "en": "has the government's pledge to enact [ScriptContainer.GetCustom('te_pa_od_law_c')] broken",
   "ru": "видит, как правительство нарушает обязательство принять закон [ScriptContainer.GetCustom('te_pa_od_law_c')]"
@@ -61870,6 +62014,10 @@
  "te_pa_ledger_verb_529": {
   "en": "is put under [concept_te_pa_pv_thr] by the government",
   "ru": "подвергается [Concept('concept_te_pa_pv_thr','точечному ограничению')] со стороны правительства"
+ },
+ "te_pa_ledger_verb_52_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
+  "ru": "считает обязательство правительства по закону «[ScriptContainer.GetCustom('te_pa_ledger_law')]» выполненным: действующий закон нравится не меньше"
  },
  "te_pa_ledger_verb_53": {
   "en": "sees the government keep its pledge on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] for five years",
@@ -65666,6 +65814,30 @@
  "te_pa_pje_demand_tt": {
   "en": "A diplomatic play opens against the country the pledge names. Against the country that holds the concession, the play demands a $corporate_concessions$ article that names the company, at half the usual infamy. Against the home of a rival company that drove the concession out, the play is a humiliation.",
   "ru": "Начинается дипломатическая игра против страны, указанной в обязательстве. Против страны, в которой находится концессия, игра требует статью «$corporate_concessions$», в которой названа компания, за половину обычной дурной славы. Против страны происхождения конкурирующей компании, вытеснившей концессию, игра требует унижения."
+ },
+ "te_pa_pje_due_line_1": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!"
+ },
+ "te_pa_pje_due_line_2": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!"
+ },
+ "te_pa_pje_due_line_3": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!"
+ },
+ "te_pa_pje_due_line_4": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!"
+ },
+ "te_pa_pje_due_line_5": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!"
+ },
+ "te_pa_pje_due_line_6": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
+  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!"
  },
  "te_pa_pje_ext_once_tt": {
   "en": "No delay has been announced for this pledge yet",
@@ -79602,37 +79774,5 @@
  "youth_mental_health_funding_modifier": {
   "en": "Youth Mental Health Funding",
   "ru": "Финансирование психического здоровья молодёжи"
- },
- "te_pa_pje_due_line_1": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!",
-  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!"
- },
- "te_pa_pje_due_line_2": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!",
-  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!"
- },
- "te_pa_pje_due_line_3": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!",
-  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!"
- },
- "te_pa_pje_due_line_4": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!",
-  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!"
- },
- "te_pa_pje_due_line_5": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!",
-  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!"
- },
- "te_pa_pje_due_line_6": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
-  "ru": "\\n\\nСрок: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!"
- },
- "te_pa_ledger_verb_52_as_good": {
-  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
-  "ru": "считает обязательство правительства по закону «[ScriptContainer.GetCustom('te_pa_ledger_law')]» выполненным: действующий закон нравится не меньше"
- },
- "te_pa_ledger_verb_390_as_good": {
-  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
-  "ru": "считает обязательство правительства по закону «[ScriptContainer.GetCustom('te_pa_od_law_c')]» выполненным: действующий закон нравится не меньше"
  }
 }

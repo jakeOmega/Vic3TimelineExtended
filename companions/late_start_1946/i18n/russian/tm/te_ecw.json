@@ -1409,7 +1409,7 @@
  },
  "te_ecw_tt_blockade_lifted_effect": {
   "en": "The western powers stay in Berlin. We lose prestige for three years, and our power bloc draws closer together.",
-  "ru": "Западные державы остаются в Берлине. Мы на три года теряем часть престижа, а наш силовой блок сплачивается теснее."
+  "ru": "Западные державы остаются в Берлине. Мы на три года теряем часть престижа, а наш блок государств сплачивается теснее."
  },
  "te_ecw_tt_blockade_stakes": {
   "en": "If we open the roads again while the western powers are still in the city, East Germany will have for five years:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]",
@@ -1549,7 +1549,7 @@
  },
  "te_ecw_tt_join_moscow": {
   "en": "We join the Soviet Union's power bloc.",
-  "ru": "Мы вступаем в силовой блок страны Советский Союз."
+  "ru": "Мы вступаем в блок государств страны Советский Союз."
  },
  "te_ecw_tt_join_program": {
   "en": "We join the recovery program. American money arrives each month once the program starts.",
@@ -1621,7 +1621,7 @@
  },
  "te_ecw_tt_out_of_the_bloc": {
   "en": "We leave the Soviet Union's power bloc.",
-  "ru": "Мы выходим из силового блока страны Советский Союз."
+  "ru": "Мы выходим из блока государств страны Советский Союз."
  },
  "te_ecw_tt_output_up_30": {
   "en": "Our output per person has grown by 30% since the first payment",
