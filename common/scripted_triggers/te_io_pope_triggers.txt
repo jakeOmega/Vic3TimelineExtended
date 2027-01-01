@@ -103,6 +103,10 @@ te_io_po_can_back = {
 		text = te_io_po_need_other
 		NOT = { var:te_io_po_w ?= $N$ }
 	}
+	custom_tooltip = {
+		text = te_io_po_need_turn
+		NOT = { has_variable = te_io_po_wt }
+	}
 }
 te_io_po_can_court = {
 	custom_tooltip = {

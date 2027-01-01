@@ -7,7 +7,7 @@
 # in will_propose, and a low evaluation_chance.
 #
 # Needs: at war with the target, Guided Missiles (era 7; the Soviet and US
-# tests of 1968-1985), our own Space Program, a target with satellites
+# tests of 1968-1985), a Space Program of our own or our agency's, a target with satellites
 # (te_asat_has_orbital_assets), and the target not
 # already in one of our campaigns. The space
 # race rule (debris belongs to the space race).
@@ -50,7 +50,7 @@ te_asat_strike_action = {
 		}
 		custom_tooltip = {
 			text = te_asat_tt_own_program
-			sr_has_space_program = yes
+			te_sat_has_program = yes
 		}
 		custom_tooltip = {
 			text = te_asat_tt_target_in_orbit

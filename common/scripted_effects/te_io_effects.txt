@@ -2576,9 +2576,6 @@ te_io_standard_adopt = {
 		}
 		te_io_change_over = yes
 	}
-	scope:te_io_c = {
-		add_modifier = { name = te_io_standard_bearer months = 120 }
-	}
 	debug_log = "TE_ORGANIZATIONS standard_adopted standard=[THIS.Var('te_io_ms').GetValue|0] owner=[THIS.Var('te_io_mw').GetCountry.GetNameNoFormatting] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 te_io_standard_put = {
@@ -2586,6 +2583,14 @@ te_io_standard_put = {
 		limit = { var:te_io_ms ?= $S$ }
 		set_variable = { name = te_io_sd_$S$ value = year }
 		set_variable = { name = te_io_so_$S$ value = scope:te_io_c }
+		# The honor comes once for each standard, however many unions adopt it.
+		scope:te_io_c = {
+			if = {
+				limit = { NOT = { has_variable = te_io_hb_$S$ } }
+				set_variable = { name = te_io_hb_$S$ value = year }
+				add_modifier = { name = te_io_standard_bearer months = 120 }
+			}
+		}
 	}
 }
 # Two years of changing over. Those of several standards run side by side. Scope: country.
@@ -3932,6 +3937,13 @@ te_io_teardown = {
 	every_country = {
 		limit = { has_modifier = te_io_forsaken }
 		remove_modifier = te_io_forsaken
+	}
+	every_country = {
+		te_io_var_forget = { N = te_io_hb_1 }
+		te_io_var_forget = { N = te_io_hb_2 }
+		te_io_var_forget = { N = te_io_hb_3 }
+		te_io_var_forget = { N = te_io_hb_4 }
+		te_io_var_forget = { N = te_io_hb_5 }
 	}
 	# A country can hold several of each, one for every standard.
 	every_country = {
