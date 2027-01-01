@@ -1,0 +1,231 @@
+﻿# The main mod's acts on central banks and schools, each with one change: when the AI repeals it (ai_will_revoke, marked MOD). The
+# main mod asks whether any group in government dislikes the law the act stands for: the gold standard for an inflation target,
+# public schools for free tuition. In 2026 that is every government with trade unions or a religious party in it, and in the long
+# test game 60 acts went in January 2031, the month their protection ended. Here the reasons are the real ones:
+# - a central bank's task goes when a powerful group in government is against the bank's independence;
+# - a school act goes when a powerful group against it comes to power. Groups that governed as the campaign opened had lived with
+#   the act for years (te_modern_start_lived_with_acts).
+# So the acts need no date. test_modern_start_acts.py compares the rest with the main mod. docs/later_years.md
+
+REPLACE:amendment_cb_inflation_targeting = {
+	parent = law_gold_standard
+
+	allowed_laws = {
+		law_central_bank_independence
+	}
+
+	# The mandates exist only under the full monetary system.
+	possible = {
+		te_mon_full_system = yes
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_industrialists
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {	# MOD
+		any_interest_group = {
+			is_in_government = yes
+			is_powerful = yes
+			law_stance = {
+				law = law_type:law_central_bank_independence
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+REPLACE:amendment_cb_dual_mandate = {
+	parent = law_directed_credit_development_banks
+
+	allowed_laws = {
+		law_central_bank_independence
+	}
+
+	possible = {
+		te_mon_full_system = yes
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_trade_unions
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {	# MOD
+		any_interest_group = {
+			is_in_government = yes
+			is_powerful = yes
+			law_stance = {
+				law = law_type:law_central_bank_independence
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+REPLACE:amendment_tuition_free_higher_education = {
+	parent = law_public_schools
+
+	allowed_laws = {
+		law_religious_schools
+		law_public_schools
+	}
+
+	modifier = {
+		building_university_throughput_add = 0.15
+		state_school_years_add = 0.5	# the census: half the young stay a year more
+		country_institution_cost_institution_schools_mult = 0.15
+		country_wealth_concentration_public_goods_add = -5	# Wealth Concentration's public goods term
+	}
+
+	possible = {
+		has_technology_researched = civil_rights_movement
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_intelligentsia
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {	# MOD
+		any_interest_group = {
+			is_in_government = yes
+			is_powerful = yes
+			NOT = { has_variable = te_modern_start_lived_with_acts }
+			law_stance = {
+				law = law_type:law_public_schools
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+REPLACE:amendment_guaranteed_places = {
+	parent = law_compulsory_secondary_education
+
+	allowed_laws = {
+		law_religious_schools
+		law_private_schools
+		law_public_schools
+	}
+
+	modifier = {
+		state_skill_letters_training_mult = 0.2
+		state_skill_science_training_mult = 0.2
+		state_skill_mechanics_training_mult = 0.2
+		state_school_years_add = 1	# the census: work from 18 beside Compulsory Secondary Education
+		country_institution_cost_institution_schools_mult = 0.3
+	}
+
+	possible = {
+		has_technology_researched = knowledge_economy
+		te_edu_places_fit = yes
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_intelligentsia
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {	# MOD
+		any_interest_group = {
+			is_in_government = yes
+			is_powerful = yes
+			NOT = { has_variable = te_modern_start_lived_with_acts }
+			law_stance = {
+				law = law_type:law_compulsory_secondary_education
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+REPLACE:amendment_adult_education = {
+	parent = law_public_schools
+
+	allowed_laws = {
+		law_public_schools
+	}
+
+	modifier = {
+		state_adult_training_add = 0.02	# the census: adults close another 2% of each skill's gap a year
+		country_institution_cost_institution_schools_mult = 0.1
+	}
+
+	possible = {
+		has_technology_researched = television_broadcasting
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_trade_unions
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {	# MOD
+		any_interest_group = {
+			is_in_government = yes
+			is_powerful = yes
+			NOT = { has_variable = te_modern_start_lived_with_acts }
+			law_stance = {
+				law = law_type:law_public_schools
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
