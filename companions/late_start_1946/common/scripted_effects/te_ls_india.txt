@@ -1,0 +1,65 @@
+﻿# What British India will accept, asked before London sets a date (events/te_ls_india_events.txt, docs/asia_method.md, "India's
+# answer"). Global variables:
+#   te_ls_india_asked       the question has gone out. Taken away when London puts the answer off, so that it comes again
+#   te_ls_india_answering   it is on India's desk. London isn't asked before it is answered (100 days at most)
+#   te_ls_india_answer      1 two countries, 2 one India of three groups of provinces, 3 one India with a strong center
+
+# Any scope, monthly
+te_ls_ask_india = {
+	set_global_variable = te_ls_india_asked
+	set_global_variable = { name = te_ls_india_answering value = yes days = 100 }
+	c:HND = { trigger_event = { id = te_ls_india.1 days = 9 popup = yes } }
+}
+
+# Any scope, in an option of te_ls_india.1
+te_ls_india_answers = {
+	set_global_variable = { name = te_ls_india_answer value = $ANSWER$ }
+	if = {
+		limit = { has_global_variable = te_ls_india_answering }
+		remove_global_variable = te_ls_india_answering
+	}
+	debug_log = "TE_LATE_START India answers $ANSWER$ (1 two countries, 2 three groups, 3 a strong center) date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Country scope (India): the League calls its people into the streets, as on August 16, 1946
+te_ls_india_league_marches = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_SINDH
+				state_region = s:STATE_PUNJAB
+				state_region = s:STATE_WEST_BENGAL
+				state_region = s:STATE_EAST_BENGAL
+			}
+		}
+		add_radicals_in_state = { value = 0.15 }
+	}
+}
+
+# Any scope: the Cabinet Mission's plan of May 16, 1946. India is free and whole, and its center has little to govern with
+te_ls_federate_india = {
+	c:HND ?= {
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+		set_country_type = recognized
+		add_modifier = { name = te_ls_provinces_first months = 120 }
+		add_radicals = { value = 0.05 }
+	}
+	# The centers of te_late_start_partition_india, all of them India's
+	te_late_start_trading_houses = { STATE = STATE_WEST_BENGAL TAG = HND LEVELS = 40 }
+	te_late_start_trading_houses = { STATE = STATE_BOMBAY TAG = HND LEVELS = 40 }
+	te_late_start_trading_houses = { STATE = STATE_SINDH TAG = HND LEVELS = 10 }
+	te_late_start_trading_houses = { STATE = STATE_EAST_BENGAL TAG = HND LEVELS = 10 }
+	debug_log = "TE_LATE_START India free in one piece [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope: India won't wait the year, and London looks at the question again in four months
+te_ls_india_hurries_london = {
+	if = {
+		limit = { has_global_variable = te_late_start_india_put_off }
+		remove_global_variable = te_late_start_india_put_off
+	}
+	set_global_variable = { name = te_late_start_india_put_off value = yes days = 120 }
+}

@@ -843,6 +843,30 @@
   "en": "Both Banks of the River",
   "zh": "约旦河两岸"
  },
+ "te_meaf46.150.a": {
+  "en": "Hand out the rifles, and sink the ships.",
+  "zh": "发放步枪，凿沉船只。"
+ },
+ "te_meaf46.150.b": {
+  "en": "Save the army. The United Nations will stop them.",
+  "zh": "保住军队。联合国会制止他们。"
+ },
+ "te_meaf46.150.d": {
+  "en": "British planes have bombed our airfields for five nights. This morning paratroops came down beside Port Said, and there are warships off the beach. We have trucks full of rifles that could be in the town within the hour. Forty old ships loaded with cement are tied up along the canal, and if we sank them nothing could pass for months. The generals would rather save the army for Cairo.",
+  "zh": "英国飞机已经连续五夜轰炸我国机场。今天早晨伞兵降落在塞得港旁，海滩外停着军舰。我们有几卡车步枪，一小时内就能运进城。运河边系泊着四十艘装满水泥的旧船，如果把它们凿沉，几个月内什么也过不去。将军们宁愿把军队留下来保开罗。"
+ },
+ "te_meaf46.150.d_israel": {
+  "en": "British planes have bombed our airfields for five nights. This morning paratroops came down beside Port Said, and there are warships off the beach. The army in Sinai is on its way back with Israeli tanks behind it. We have trucks full of rifles that could be in the town within the hour. Forty old ships loaded with cement are tied up along the canal, and if we sank them nothing could pass for months. The generals would rather save the army for Cairo.",
+  "zh": "英国飞机已经连续五夜轰炸我国机场。今天早晨伞兵降落在塞得港旁，海滩外停着军舰。西奈的军队正在撤回，后面跟着以色列坦克。我们有几卡车步枪，一小时内就能运进城。运河边系泊着四十艘装满水泥的旧船，如果把它们凿沉，几个月内什么也过不去。将军们宁愿把军队留下来保开罗。"
+ },
+ "te_meaf46.150.f": {
+  "en": "Heard on the stairs of a building near the harbor, on the morning of the landing.\\n\\n\\\"Fill the bath. Fill everything.\\\"\\n\\n\\\"They gave my son a rifle and nobody has shown him how it opens.\\\"\\n\\n\\\"The schoolteacher will. He's doing the whole street, floor by floor.\\\"\\n\\n\\\"I counted eighty of them and then I stopped.\\\"\\n\\n\\\"Is the baker open?\\\"\\n\\n\\\"He's on the roof with the others.\\\"",
+  "zh": "登陆当天早晨，港口附近一栋楼的楼梯上听到的话。\\n\\n“把浴缸灌满。能装水的全装满。”\\n\\n“他们给了我儿子一支步枪，可没人教他怎么拉开枪机。”\\n\\n“学校的老师会教。他正一层一层地教整条街的人。”\\n\\n“我数到八十个就不数了。”\\n\\n“面包铺开门了吗？”\\n\\n“老板和其他人在屋顶上呢。”"
+ },
+ "te_meaf46.150.t": {
+  "en": "Parachutes over Port Said",
+  "zh": "塞得港上空的降落伞"
+ },
  "te_meaf46.16.a": {
   "en": "The colonel has the keys. Let him try.",
   "zh": "钥匙在上校手里。让他试试。"
@@ -1406,6 +1430,198 @@
  "te_meaf46.42.t": {
   "en": "Guns for Cotton",
   "zh": "棉花换大炮"
+ },
+ "te_meaf46.43.a": {
+  "en": "The canal is ours. Pay the shareholders yesterday's price.",
+  "zh": "运河是我们的。按昨天的价格付给股东。"
+ },
+ "te_meaf46.43.b": {
+  "en": "Half of the tolls, and they keep it until 1968.",
+  "zh": "通行费对半分，运河归他们到1968年。"
+ },
+ "te_meaf46.43.c": {
+  "en": "Let the countries that use it run it together.",
+  "zh": "让使用运河的国家共同经营。"
+ },
+ "te_meaf46.43.d": {
+  "en": "The Suez Canal runs through our country and belongs to a company in Paris. The British government is its largest shareholder. The company takes in about a hundred million dollars a year, gives us three million of it, and has a contract until 1968. We need the money for a dam at Aswan, and this month the Americans and the British said that they won't lend it. The tolls would build the dam. The pilots who take the ships through are nearly all foreigners.",
+  "zh": "苏伊士运河流经我国，却属于巴黎的一家公司。英国政府是它最大的股东。该公司每年收入约一亿美元，其中给我们三百万，合同到1968年为止。我们需要钱在阿斯旺建大坝，而本月美国人和英国人表示不肯贷款。通行费就能建起大坝。引领船只通过的领航员几乎全是外国人。"
+ },
+ "te_meaf46.43.d_garrison": {
+  "en": "The Suez Canal runs through our country and belongs to a company in Paris. The British government is its largest shareholder. The company takes in about a hundred million dollars a year, gives us three million of it, and has a contract until 1968. We need the money for a dam at Aswan, and this month the Americans and the British said that they won't lend it. The tolls would build the dam. There are still British soldiers in camp beside the canal.",
+  "zh": "苏伊士运河流经我国，却属于巴黎的一家公司。英国政府是它最大的股东。该公司每年收入约一亿美元，其中给我们三百万，合同到1968年为止。我们需要钱在阿斯旺建大坝，而本月美国人和英国人表示不肯贷款。通行费就能建起大坝。运河边的军营里至今还驻着英国士兵。"
+ },
+ "te_meaf46.43.f": {
+  "en": "The engineer had an envelope on his knee and a radio on the dashboard. They were to open the envelope when the man on the radio said the name of the Frenchman who dug the canal. The speech was long, and people kept laughing at it.\\n\\n\\\"Was that it?\\\" asked the driver.\\n\\n\\\"No. That was somebody from the bank.\\\"\\n\\nThen the name came, and it came again, and again after that, in case one of the radios was bad. They crossed the street to the company's offices. The night clerk was doing a crossword. He asked them to wait for the manager. They said that they would, and sat down at the desks.",
+  "zh": "工程师膝上放着一个信封，仪表板上放着一台收音机。约定好，收音机里的人念到挖运河的那个法国人的名字时，他们就拆开信封。讲话很长，人们不停地为它发笑。\\n\\n“是这个吗？”司机问。\\n\\n“不是。那是银行里的什么人。”\\n\\n然后那个名字来了，又来了一遍，之后又来了一遍，怕有哪台收音机不好使。他们穿过街道走进公司的办公室。值夜班的职员正在做填字游戏。他请他们等经理来。他们说好，就在办公桌前坐下了。"
+ },
+ "te_meaf46.43.t": {
+  "en": "The Frenchman's Canal",
+  "zh": "法国人的运河"
+ },
+ "te_meaf46.44.a": {
+  "en": "Take it to London, and tell nobody else.",
+  "zh": "拿去给伦敦看，别告诉其他任何人。"
+ },
+ "te_meaf46.44.b": {
+  "en": "No plan. The shareholders can hire a lawyer.",
+  "zh": "不搞什么计划。股东们可以请律师。"
+ },
+ "te_meaf46.44.d": {
+  "en": "Egypt took the Suez Canal in July, and ten weeks of conferences haven't moved it. General Challe has a plan. Israel would attack across the Sinai desert. We and the British would tell both armies to keep away from the canal, and land there when Egypt refused. The Israelis are willing to talk. The British have to be asked, and they would have to deny it afterward.",
+  "zh": "埃及七月收走了苏伊士运河，十个星期的会议也没能让它挪动分毫。沙勒将军有个计划。以色列越过西奈沙漠发起进攻。我们和英国人要求两军撤离运河，等埃及拒绝后就在那里登陆。以色列人愿意谈。英国人还得去问，而且事后他们必须矢口否认。"
+ },
+ "te_meaf46.44.d_algeria": {
+  "en": "Egypt took the Suez Canal in July, and ten weeks of conferences haven't moved it. Cairo's radio tells the Algerians every night to fight us, and the army is sure that their rifles come from there too. General Challe has a plan. Israel would attack across the Sinai desert. We and the British would tell both armies to keep away from the canal, and land there when Egypt refused. The British would have to deny it afterward.",
+  "zh": "埃及七月收走了苏伊士运河，十个星期的会议也没能让它挪动分毫。开罗电台每天晚上号召阿尔及利亚人打我们，军方确信他们的步枪也来自那里。沙勒将军有个计划。以色列越过西奈沙漠发起进攻。我们和英国人要求两军撤离运河，等埃及拒绝后就在那里登陆。事后英国人必须矢口否认。"
+ },
+ "te_meaf46.44.d_alone": {
+  "en": "Egypt took the Suez Canal in July, and ten weeks of conferences haven't moved it. General Challe has a plan. Our paratroops and the British would come down at Port Said on the same morning and be at the other end of the canal in a week. We can't do it without the British airfields on Cyprus. London hasn't made up its mind.",
+  "zh": "埃及七月收走了苏伊士运河，十个星期的会议也没能让它挪动分毫。沙勒将军有个计划。我国和英国的伞兵同一天早晨在塞得港降落，一星期内到达运河另一端。没有塞浦路斯的英国机场，我们办不到。伦敦还没有拿定主意。"
+ },
+ "te_meaf46.44.f": {
+  "en": "For the caretaker of the house at Sèvres, if the meeting goes ahead.\\n\\nThe guests will come in separate cars and will leave in them. Please have the cars put in the orchard and not in the street. The first party will have been flying all night and will want eggs and a bed. The gentlemen from London won't give their names and won't stay to dinner. The cook has the week off, so we count on your wife. Nobody is to use the typewriter in the kitchen until the last evening. If the neighbors ask, the family's son is home from the army.",
+  "zh": "如果会面照常举行，致色佛尔那所房子的看门人。\\n\\n客人分乘不同的汽车来，走时也乘原车。请把车停在果园里，别停在街上。第一批客人是飞了一整夜来的，要鸡蛋和床。伦敦来的先生们不通报姓名，也不留下吃晚饭。厨师这星期休假，所以我们指望尊夫人了。最后一晚之前，任何人不得使用厨房里的打字机。邻居若问起，就说这家的儿子从军队回来了。"
+ },
+ "te_meaf46.44.t": {
+  "en": "The General's Plan",
+  "zh": "将军的计划"
+ },
+ "te_meaf46.45.a": {
+  "en": "We'll go first, if they sign for it.",
+  "zh": "他们签字，我们就先动手。"
+ },
+ "te_meaf46.45.b": {
+  "en": "Not for them. But we'll buy their planes.",
+  "zh": "不替他们打。不过我们买他们的飞机。"
+ },
+ "te_meaf46.45.d": {
+  "en": "The French have asked us to begin a war. Our army would cross the Sinai desert toward the canal. A day later Britain and France would order both sides to draw back from it, and would land there when Egypt refused. Their planes would deal with Egypt's bombers, which could otherwise reach our cities. We could open the Gulf of Aqaba, where Egyptian guns stop our ships. The British don't want it known that they ever spoke to us.",
+  "zh": "法国人请我们挑起一场战争。我军越过西奈沙漠向运河推进。一天后，英法命令双方撤离运河，等埃及拒绝后就在那里登陆。他们的飞机会对付埃及的轰炸机，否则那些轰炸机能飞到我们的城市。我们可以打开亚喀巴湾，那里埃及的大炮拦着我们的船只。英国人不想让人知道他们跟我们谈过。"
+ },
+ "te_meaf46.45.f": {
+  "en": "\\\"They came for the van on Friday. I sell ice cream from it in Netanya, it's got a cow on the side and a bell. I asked the boy with the clipboard what the army wants with a cow. He said it holds four hundred liters of water. He gave me a form, and under condition he'd put good, and I made him write very good. My nephew got his papers the same evening. A neighbor brought them around by hand. His mother asked which border, and the neighbor said the eastern one, everybody was saying the eastern one. He packed the wool hat and left the raincoat on the hook, and she put it in the bag when he wasn't looking.\\\"",
+  "zh": "“星期五他们来征那辆货车。我在内塔尼亚开它卖冰淇淋，车身上画着一头牛，还挂着个铃铛。我问拿夹板的小伙子，军队要一头牛干什么。他说它能装四百升水。他给我一张表，车况一栏他填了‘良好’，我让他改成‘很好’。我侄子当天晚上收到了征召令。是一个邻居亲手送上门的。他母亲问是哪边的边境，邻居说东边，人人都说是东边。他把羊毛帽装进包里，雨衣留在挂钩上，她趁他不注意塞了进去。”"
+ },
+ "te_meaf46.45.t": {
+  "en": "Across the Sinai Desert",
+  "zh": "越过西奈沙漠"
+ },
+ "te_meaf46.46.a": {
+  "en": "Land, and say that it's to keep the peace.",
+  "zh": "登陆，就说是为了维持和平。"
+ },
+ "te_meaf46.46.b": {
+  "en": "Found an association of the countries that use it.",
+  "zh": "组建一个运河使用国协会。"
+ },
+ "te_meaf46.46.c": {
+  "en": "Egypt has it. Pay Egypt the tolls.",
+  "zh": "归埃及了。通行费付给埃及。"
+ },
+ "te_meaf46.46.d": {
+  "en": "Egypt took the Suez Canal in July. Eighteen countries met in London and asked it to let an international board run the canal, and it refused. Most of the oil that western Europe burns comes that way. The chiefs of staff can put paratroops on Port Said in twelve days, with a fleet behind them. They can't keep the ships waiting past the end of autumn. The Americans have told us that they won't shoot their way through.",
+  "zh": "埃及七月收走了苏伊士运河。十八个国家在伦敦开会，要求它让一个国际委员会管理运河，它拒绝了。西欧所烧石油的大部分走这条路。参谋长们能在十二天内把伞兵送到塞得港，后面跟着一支舰队。但他们无法让舰船等到秋天结束以后。美国人告诉我们，他们不会靠开枪打过去。"
+ },
+ "te_meaf46.46.d_france": {
+  "en": "Egypt took the Suez Canal in July. Eighteen countries met in London and asked it to let an international board run the canal, and it refused. Most of the oil that western Europe burns comes that way. The French want to land at Port Said together with us, and they have paratroops waiting on Cyprus. The chiefs of staff can't keep the ships ready past the end of autumn. The Americans have told us that they won't shoot their way through.",
+  "zh": "埃及七月收走了苏伊士运河。十八个国家在伦敦开会，要求它让一个国际委员会管理运河，它拒绝了。西欧所烧石油的大部分走这条路。法国人想和我们一起在塞得港登陆，他们的伞兵已在塞浦路斯待命。参谋长们无法让舰船在秋天结束以后继续待命。美国人告诉我们，他们不会靠开枪打过去。"
+ },
+ "te_meaf46.46.d_israel": {
+  "en": "Egypt took the Suez Canal in July. Eighteen countries met in London and asked it to let an international board run the canal, and it refused. Most of the oil that western Europe burns comes that way. The French have brought us a plan that has to stay secret for good. Israel attacks across Sinai. We and the French call on both sides to stop, and land at Port Said to keep them apart. The Americans have told us that they won't shoot their way through.",
+  "zh": "埃及七月收走了苏伊士运河。十八个国家在伦敦开会，要求它让一个国际委员会管理运河，它拒绝了。西欧所烧石油的大部分走这条路。法国人给我们带来一个必须永远保密的计划。以色列越过西奈进攻。我们和法国人要求双方停手，并在塞得港登陆把他们隔开。美国人告诉我们，他们不会靠开枪打过去。"
+ },
+ "te_meaf46.46.f": {
+  "en": "Loaded at Southampton, for what the newspapers call an exercise:\\n\\nTanks, brought to the docks by a furniture remover, whose men stopped for tea at four.\\nSand-colored paint, for trucks that were painted green in June.\\nMaps of Port Said, with the tram lines marked.\\nA piano, by mistake. Sent back.\\nReservists who left the army in 1952, with their own socks.\\nA letter to the War Office from the wife of one of them, asking who is to do the milking.",
+  "zh": "在南安普敦装船，用于报纸所称的一次演习：\\n\\n坦克，由一家家具搬运公司运到码头，工人四点停下喝茶。\\n沙色油漆，用于六月刚漆成绿色的卡车。\\n塞得港地图，标有电车线路。\\n钢琴一架，装错了。已退回。\\n1952年退伍的预备役军人，自带袜子。\\n其中一人的妻子写给陆军部的信，问由谁来挤牛奶。"
+ },
+ "te_meaf46.46.t": {
+  "en": "Before the Winter Storms",
+  "zh": "赶在冬季风暴之前"
+ },
+ "te_meaf46.47.a": {
+  "en": "Not a dollar and not a barrel until they stop.",
+  "zh": "他们不停手，一美元、一桶油也不给。"
+ },
+ "te_meaf46.47.b": {
+  "en": "Say nothing, and let them finish it.",
+  "zh": "什么也不说，让他们干完。"
+ },
+ "te_meaf46.47.c": {
+  "en": "They're our allies. Lend them the money.",
+  "zh": "他们是我们的盟友。把钱借给他们。"
+ },
+ "te_meaf46.47.d": {
+  "en": "British planes are bombing Egypt, and a British fleet is on its way to Port Said. London didn't tell us. The pound is falling, and Britain will soon have to ask the International Monetary Fund for dollars, which it can't get without our vote. If the canal closes, its oil will have to come from us as well. The United Nations is about to vote on a cease-fire. Some of our own generals would like to see the landing succeed, if it's quick.",
+  "zh": "英国飞机正在轰炸埃及，一支英国舰队正开往塞得港。伦敦事先没有告诉我们。英镑在下跌，英国很快就得向国际货币基金组织要美元，而没有我们的一票它拿不到。如果运河关闭，它的石油也得靠我们供应。联合国即将就停火表决。我国一些将军倒希望登陆成功，只要够快。"
+ },
+ "te_meaf46.47.f": {
+  "en": "\\\"How much have they lost?\\\"\\n\\n\\\"Fifty million last week. It'll be more this week.\\\"\\n\\n\\\"And they want how much?\\\"\\n\\n\\\"A billion, from the Fund. They'd like it by Friday.\\\"\\n\\n\\\"What does the secretary say?\\\"\\n\\n\\\"He says that they can have it on the day they stop shooting. He says it very nicely.\\\"\\n\\n\\\"They were in the next landing craft to my brother's, in '44.\\\"\\n\\n\\\"I know. Mine too.\\\" He put a sheet of paper in the typewriter. \\\"Do you want to do the cable, or should I?\\\"",
+  "zh": "“他们亏了多少？”\\n\\n“上星期五千万。这星期还要多。”\\n\\n“他们要多少？”\\n\\n“十亿，向基金组织要。希望星期五之前拿到。”\\n\\n“部长怎么说？”\\n\\n“他说，停火那天他们就能拿到。说得很客气。”\\n\\n“四四年，他们就在我弟弟旁边那艘登陆艇上。”\\n\\n“我知道。我弟弟也是。”他往打字机里装了一张纸。“电报你起草，还是我来？”"
+ },
+ "te_meaf46.47.t": {
+  "en": "The Pound on Monday",
+  "zh": "星期一的英镑"
+ },
+ "te_meaf46.48.a": {
+  "en": "Ask them how they'd like rockets on London.",
+  "zh": "问问他们，伦敦挨火箭滋味如何。"
+ },
+ "te_meaf46.48.b": {
+  "en": "Protest, and send wheat to Alexandria.",
+  "zh": "提出抗议，往亚历山大港运小麦。"
+ },
+ "te_meaf46.48.c": {
+  "en": "It's not our canal. Stay out of it.",
+  "zh": "又不是我们的运河。别掺和。"
+ },
+ "te_meaf46.48.d": {
+  "en": "The British are landing in Egypt, and Egypt has asked us for help. We can't get an army there. The marshals say that only a few of our rockets could reach London, and that London doesn't know how few. We could send the prime minister a letter and ask how Britain would feel if rockets fell on it. Every capital would read that letter, and Washington might believe it.",
+  "zh": "英国人正在埃及登陆，埃及向我们求援。我们没法把军队派到那里。元帅们说，我们的火箭只有少数几枚能打到伦敦，而伦敦不知道有多么少。我们可以给首相写封信，问问如果火箭落到英国头上，英国作何感想。各国首都都会读到这封信，华盛顿也许会信以为真。"
+ },
+ "te_meaf46.48.d_no_bomb": {
+  "en": "The British are landing in Egypt, and Egypt has asked us for help. We can't get an army there. The marshals point out that Britain has friends with atomic bombs and that we have none. We could speak for Egypt at the United Nations and send it wheat. Or we could keep out of it, and remind the British of that when we next want something from them.",
+  "zh": "英国人正在埃及登陆，埃及向我们求援。我们没法把军队派到那里。元帅们指出，英国的朋友有原子弹，而我们一颗也没有。我们可以在联合国替埃及说话，给它运去小麦。或者置身事外，下次有求于英国人时提醒他们这一点。"
+ },
+ "te_meaf46.48.f": {
+  "en": "The interpreter got the letter at eleven at night, and it had to be in English by one. She had worked on herring treaties until then. There was a word in the fourth paragraph that could be a rocket or a missile, and she telephoned upstairs to ask. A voice told her to use the one that the English newspapers use. She asked how to address the prime minister. The voice said that he was to be addressed with respect. She typed it out twice, because the first ribbon was faint. At ten to one a man with a motorcycle helmet under his arm signed for both copies.",
+  "zh": "翻译员晚上十一点拿到信，一点前必须译成英文。在此之前她一直做鲱鱼条约。第四段有个词既可以是火箭也可以是导弹，她打电话上楼去问。一个声音告诉她用英国报纸用的那个。她问该怎样称呼首相。那声音说称呼时要带敬意。她打了两遍，因为第一条色带太淡。差十分一点，一个腋下夹着摩托车头盔的男人签收了两份。"
+ },
+ "te_meaf46.48.t": {
+  "en": "A Letter to London",
+  "zh": "致伦敦的一封信"
+ },
+ "te_meaf46.49.a": {
+  "en": "Cease fire at midnight, and bring them home.",
+  "zh": "午夜停火，接他们回家。"
+ },
+ "te_meaf46.49.b": {
+  "en": "Two more days, and we have all of it.",
+  "zh": "再给两天，整条运河就是我们的。"
+ },
+ "te_meaf46.49.d": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The bank has been selling dollars to hold up the pound and doesn't have many left. The Americans haven't told us what they mean to do. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "zh": "我军占领了塞得港，正沿运河推进。两天后就能到苏伊士。银行一直在抛售美元维持英镑，手头已所剩不多。美国人还没告诉我们他们打算怎么办。联合国以压倒多数通过了停火决议，国内一半人反对这场战争。"
+ },
+ "te_meaf46.49.d_dollars": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The chancellor says that we'll run out of dollars before the new year. The Americans will block every loan until we cease fire, and they won't sell us oil. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "zh": "我军占领了塞得港，正沿运河推进。两天后就能到苏伊士。财政大臣说，新年之前我们的美元就会用光。在我们停火之前，美国人将阻止一切贷款，也不卖给我们石油。联合国以压倒多数通过了停火决议，国内一半人反对这场战争。"
+ },
+ "te_meaf46.49.d_loan": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The Americans have lent us enough dollars to hold up the pound, and they would like it to be over soon. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "zh": "我军占领了塞得港，正沿运河推进。两天后就能到苏伊士。美国人借给我们足够的美元维持英镑，他们希望此事早点了结。联合国以压倒多数通过了停火决议，国内一半人反对这场战争。"
+ },
+ "te_meaf46.49.d_silence": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The bank has been selling dollars to hold up the pound and doesn't have many left. The Americans have said nothing in public, and nothing in private either. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "zh": "我军占领了塞得港，正沿运河推进。两天后就能到苏伊士。银行一直在抛售美元维持英镑，手头已所剩不多。美国人公开什么也没说，私下也什么都没说。联合国以压倒多数通过了停火决议，国内一半人反对这场战争。"
+ },
+ "te_meaf46.49.f": {
+  "en": "Log of a signals truck on the road south of Port Said:\\n\\n1710. Leading tanks at the twentieth mile. Road clear ahead except for a donkey.\\n1725. Asked brigade how far we go tonight. Brigade is asking.\\n1740. Donkey claimed by its owner.\\n1810. Asked again. Told to stay by the set.\\n1835. The BBC says that there will be a statement. Asked brigade if that means us. Brigade is asking.\\n1900. Tea.",
+  "zh": "塞得港以南公路上一辆通信车的记录：\\n\\n17:10。先头坦克到达第二十英里处。前方道路畅通，只有一头驴。\\n17:25。询问旅部今晚走多远。旅部正在请示。\\n17:40。驴被主人认领。\\n18:10。再次询问。奉命守在电台旁。\\n18:35。BBC说将有一项声明。询问旅部是否指我们。旅部正在请示。\\n19:00。喝茶。"
+ },
+ "te_meaf46.49.t": {
+  "en": "Midnight, London Time",
+  "zh": "伦敦时间午夜"
  },
  "te_meaf46.5.a": {
   "en": "Accept. The men need water and sleep.",
@@ -2331,6 +2547,14 @@
   "en": "The Algerian Assembly has an opposition, and it speaks good French.",
   "zh": "阿尔及利亚议会有了一个反对派，而且说得一口好法语。"
  },
+ "te_meaf46_across_sinai": {
+  "en": "Across Sinai",
+  "zh": "越过西奈"
+ },
+ "te_meaf46_across_sinai_desc": {
+  "en": "The reserves are in the desert, and so are the milk trucks.",
+  "zh": "预备役军人在沙漠里，运奶车也是。"
+ },
  "te_meaf46_algeria_bar": {
   "en": "The FLN's Strength",
   "zh": "民族解放阵线的实力"
@@ -2406,6 +2630,14 @@
  "te_meaf46_army_of_the_frontiers_desc": {
   "en": "The best-dressed soldiers in Algeria decide who governs it.",
   "zh": "阿尔及利亚军装最整齐的士兵决定由谁掌权。"
+ },
+ "te_meaf46_army_saved": {
+  "en": "Behind the Canal",
+  "zh": "运河之后"
+ },
+ "te_meaf46_army_saved_desc": {
+  "en": "We pulled the army back and left Port Said to its police.",
+  "zh": "我们撤回军队，把塞得港交给当地警察。"
  },
  "te_meaf46_as_before": {
   "en": "As Before",
@@ -2543,6 +2775,14 @@
   "en": "People who fled Palestine live in tents outside our towns.",
   "zh": "逃离巴勒斯坦的人们住在我们城镇外的帐篷里。"
  },
+ "te_meaf46_canal_closed": {
+  "en": "The Canal Is Closed",
+  "zh": "运河关闭"
+ },
+ "te_meaf46_canal_closed_desc": {
+  "en": "Forty sunken ships block the Suez Canal, and tankers go around Africa.",
+  "zh": "四十艘沉船堵住苏伊士运河，油轮绕道非洲。"
+ },
  "te_meaf46_canal_garrison": {
   "en": "The Canal Garrison",
   "zh": "运河驻军"
@@ -2586,6 +2826,30 @@
  "te_meaf46_canal_struggle_desc": {
   "en": "Egyptians refuse to work for the British base and raid it at night.",
   "zh": "埃及人拒绝为英军基地做工，并在夜间袭击基地。"
+ },
+ "te_meaf46_canal_taken_back": {
+  "en": "The Canal Taken Back",
+  "zh": "收回运河"
+ },
+ "te_meaf46_canal_taken_back_desc": {
+  "en": "The British hold the Suez Canal and take its tolls.",
+  "zh": "英国人控制苏伊士运河并收取通行费。"
+ },
+ "te_meaf46_canal_tolls": {
+  "en": "Tolls for Egypt",
+  "zh": "归埃及的通行费"
+ },
+ "te_meaf46_canal_tolls_desc": {
+  "en": "We have taken over the Suez Canal. The ships that pass through it pay us.",
+  "zh": "我们接管了苏伊士运河。过往船只向我们付费。"
+ },
+ "te_meaf46_canal_under_a_board": {
+  "en": "The Canal Board",
+  "zh": "运河委员会"
+ },
+ "te_meaf46_canal_under_a_board_desc": {
+  "en": "We gave the Suez Canal to a board of the countries that use it. We have one seat.",
+  "zh": "我们把苏伊士运河交给了一个由使用国组成的委员会。我们有一个席位。"
  },
  "te_meaf46_case_at_the_un": {
   "en": "Our Case at the United Nations",
@@ -2771,6 +3035,14 @@
   "en": "The strength of the forest fighters in Kenya, from 0 to 100. The emergency is over at 0.",
   "zh": "肯尼亚丛林战士的实力，范围0至100。降至0时紧急状态结束。"
  },
+ "te_meaf46_french_planes": {
+  "en": "French Fighters",
+  "zh": "法国战斗机"
+ },
+ "te_meaf46_french_planes_desc": {
+  "en": "France sold us jet fighters while it was planning its war without us.",
+  "zh": "法国一边策划撇开我们的战争，一边向我们出售喷气式战斗机。"
+ },
  "te_meaf46_frozen_shops": {
   "en": "Frozen Property",
   "zh": "冻结财产"
@@ -2859,6 +3131,14 @@
   "en": "The armistice in Palestine holds.",
   "zh": "巴勒斯坦的停战协定仍然有效。"
  },
+ "te_meaf46_half_the_tolls": {
+  "en": "Half the Tolls",
+  "zh": "通行费对半分"
+ },
+ "te_meaf46_half_the_tolls_desc": {
+  "en": "The Suez Canal Company gives us half of what the ships pay, until its contract ends.",
+  "zh": "在合同期满之前，苏伊士运河公司把船只缴费的一半交给我们。"
+ },
  "te_meaf46_hand_on_cairo": {
   "en": "A Hand on Cairo",
   "zh": "按住开罗的手"
@@ -2906,6 +3186,14 @@
  "te_meaf46_hofmeyrs_reforms_desc": {
   "en": "Africans in the cities are getting rights step by step.",
   "zh": "城市里的非洲人正逐步获得权利。"
+ },
+ "te_meaf46_holds_the_canal": {
+  "en": "Port Said to Suez",
+  "zh": "从塞得港到苏伊士"
+ },
+ "te_meaf46_holds_the_canal_desc": {
+  "en": "We took the Suez Canal back and keep an army on both sides of it.",
+  "zh": "我们夺回了苏伊士运河，并在两岸驻军。"
  },
  "te_meaf46_house_searches": {
   "en": "House Searches",
@@ -2958,6 +3246,14 @@
  "te_meaf46_kenya_talks_header": {
   "en": "#title Will be settled when:\\n#!",
   "zh": "#title 将在以下情况下解决：\\n#!"
+ },
+ "te_meaf46_kept_the_charter": {
+  "en": "The Same Law for Allies",
+  "zh": "盟友一视同仁"
+ },
+ "te_meaf46_kept_the_charter_desc": {
+  "en": "We voted against Britain at the United Nations and stopped its loans.",
+  "zh": "我们在联合国投票反对英国，并停掉了给它的贷款。"
  },
  "te_meaf46_king_bargains": {
   "en": "The King’s Bargain",
@@ -3026,6 +3322,14 @@
  "te_meaf46_line_header": {
   "en": "#title Will end in an armistice when:\\n#!",
   "zh": "#title 将在以下情况下以停战协定告终：\\n#!"
+ },
+ "te_meaf46_looked_away": {
+  "en": "Suez on Our Conscience",
+  "zh": "良心上的苏伊士"
+ },
+ "te_meaf46_looked_away_desc": {
+  "en": "We could have stopped the British at Suez, and we didn't.",
+  "zh": "我们本可以在苏伊士阻止英国人，却没有这么做。"
  },
  "te_meaf46_loud_parliament": {
   "en": "A Loud Parliament",
@@ -3407,6 +3711,14 @@
   "en": "Officers who planned a coup are in prison, and the army is being searched for more.",
   "zh": "密谋政变的军官已经入狱，军队中正在搜捕更多同党。"
  },
+ "te_meaf46_port_said_fights": {
+  "en": "Port Said",
+  "zh": "塞得港"
+ },
+ "te_meaf46_port_said_fights_desc": {
+  "en": "The people of Port Said were given rifles and fought in the streets.",
+  "zh": "塞得港人民领到步枪，在街头作战。"
+ },
  "te_meaf46_prague_arms": {
   "en": "Tanks for Cotton",
   "zh": "棉花换坦克"
@@ -3414,6 +3726,14 @@
  "te_meaf46_prague_arms_desc": {
   "en": "Czechoslovakia sells us tanks and jet aircraft for cotton.",
   "zh": "捷克斯洛伐克向我们出售坦克和喷气式飞机，以棉花偿付。"
+ },
+ "te_meaf46_prime_minister_gone": {
+  "en": "A Change of Prime Minister",
+  "zh": "首相更迭"
+ },
+ "te_meaf46_prime_minister_gone_desc": {
+  "en": "The prime minister sent the army to Suez, brought it back and has resigned.",
+  "zh": "首相把军队派到苏伊士，又把它撤回，然后辞了职。"
  },
  "te_meaf46_protectorates_over": {
   "en": "The Protectorates Ended",
@@ -3542,6 +3862,30 @@
  "te_meaf46_right_of_return_desc": {
   "en": "We gave up the canal base and may use it again in a war.",
   "zh": "我们放弃了运河基地，一旦开战仍可重新使用。"
+ },
+ "te_meaf46_road_to_eilat": {
+  "en": "The Way to Eilat",
+  "zh": "通往埃拉特之路"
+ },
+ "te_meaf46_road_to_eilat_desc": {
+  "en": "We gave Sinai back, and United Nations soldiers keep the Gulf of Aqaba open to our ships.",
+  "zh": "我们交还了西奈，联合国士兵保证亚喀巴湾对我国船只开放。"
+ },
+ "te_meaf46_rocket_letters": {
+  "en": "A Letter About Rockets",
+  "zh": "一封谈火箭的信"
+ },
+ "te_meaf46_rocket_letters_desc": {
+  "en": "We asked the British what they would do if rockets fell on London, and then they stopped.",
+  "zh": "我们问英国人，如果火箭落到伦敦他们会怎么办，然后他们就停手了。"
+ },
+ "te_meaf46_run_on_sterling": {
+  "en": "The Run on Sterling",
+  "zh": "抛售英镑"
+ },
+ "te_meaf46_run_on_sterling_desc": {
+  "en": "Everybody is selling pounds. The United States won't lend us dollars to buy them back.",
+  "zh": "人人都在抛售英镑。美国不肯借给我们美元把它们买回来。"
  },
  "te_meaf46_sebha_airstrip": {
   "en": "The Airstrip at Sebha",
@@ -3915,9 +4259,25 @@
   "en": "The devout are very angry for a long time.",
   "zh": "虔信者长期极为愤怒。"
  },
+ "te_meaf46_tt_canal_accepted": {
+  "en": "Egypt keeps the Suez Canal.",
+  "zh": "苏伊士运河归埃及保有。"
+ },
+ "te_meaf46_tt_canal_board": {
+  "en": "An international board runs the Suez Canal.",
+  "zh": "由一个国际委员会管理苏伊士运河。"
+ },
  "te_meaf46_tt_canal_over": {
   "en": "The British army has left Egypt.",
   "zh": "英军已撤出埃及。"
+ },
+ "te_meaf46_tt_canal_stays": {
+  "en": "The Suez Canal Company keeps the canal until 1968.",
+  "zh": "苏伊士运河公司继续持有运河至1968年。"
+ },
+ "te_meaf46_tt_canal_taken": {
+  "en": "We take over the Suez Canal. France and Britain decide within three months what to do about it.",
+  "zh": "我们接管苏伊士运河。法国和英国将在三个月内决定如何应对。"
  },
  "te_meaf46_tt_country_seats": {
   "en": "The National Party's chance of winning in May goes down to about 47%.",
@@ -3934,6 +4294,14 @@
  "te_meaf46_tt_divide_palestine": {
   "en": "We annex Israel. Transjordan gets the coast, Galilee and the west bank, and we keep Gaza and the Negev.",
   "zh": "我们吞并以色列。外约旦得到沿海地区、加利利和约旦河西岸，我们保有加沙和内盖夫。"
+ },
+ "te_meaf46_tt_dollars_lent": {
+  "en": "Britain gets 1% of its GDP and is likelier to go on to Suez.",
+  "zh": "英国得到相当于其GDP 1%的款项，更有可能进军苏伊士。"
+ },
+ "te_meaf46_tt_dollars_stop": {
+  "en": "Britain gets no loans while it is fighting in Egypt. It decides within a week whether to cease fire.",
+  "zh": "英国在埃及作战期间得不到任何贷款。它将在一周内决定是否停火。"
  },
  "te_meaf46_tt_egypt_arms": {
   "en": "The FLN's strength in Algeria grows by 0.25 more each month.",
@@ -4103,6 +4471,10 @@
   "en": "The forest fighters lose 20 points of strength at once.",
   "zh": "丛林战士立即失去20点实力。"
  },
+ "te_meaf46_tt_hold_suez": {
+  "en": "We hold the Suez Canal and take its tolls from Egypt.",
+  "zh": "我们控制苏伊士运河，从埃及手中拿走其通行费。"
+ },
  "te_meaf46_tt_home_guard": {
   "en": "The forest fighters lose one more point of strength a month.",
   "zh": "丛林战士每月额外失去1点实力。"
@@ -4126,6 +4498,10 @@
  "te_meaf46_tt_ismailia": {
   "en": "The barracks are taken by force. Cairo hears of it tomorrow.",
   "zh": "营房被武力攻占。开罗明天就会得知。"
+ },
+ "te_meaf46_tt_israel_crosses": {
+  "en": "If Britain lands in Egypt, our army attacks across Sinai.",
+  "zh": "如果英国在埃及登陆，我军将越过西奈发起进攻。"
  },
  "te_meaf46_tt_join": {
   "en": "We join the war against Israel on Egypt's side. Until it is settled we have:\\n[GetStaticModifier('te_meaf46_no_single_command').GetDesc]",
@@ -4154,6 +4530,14 @@
  "te_meaf46_tt_king_shot": {
   "en": "The king is shot dead.",
   "zh": "国王中枪身亡。"
+ },
+ "te_meaf46_tt_land_at_port_said": {
+  "en": "We land at Port Said in twelve days. The United States and the Soviet Union may answer, and then we decide whether to go on.",
+  "zh": "我们将在十二天后于塞得港登陆。美国和苏联可能作出反应，届时我们再决定是否继续。"
+ },
+ "te_meaf46_tt_leave_suez": {
+  "en": "Our troops leave Egypt, and Egypt keeps the Suez Canal.",
+  "zh": "我军撤离埃及，苏伊士运河归埃及保有。"
  },
  "te_meaf46_tt_libya_free": {
   "en": "Libya becomes an independent country, with the Fezzan if France agreed to that.",
@@ -4230,6 +4614,10 @@
  "te_meaf46_tt_no_commission": {
   "en": "There is no commission. The Gold Coast will still ask for a constitution.",
   "zh": "不派委员会。黄金海岸仍会要求制定宪法。"
+ },
+ "te_meaf46_tt_nobody_stops_them": {
+  "en": "Britain is likelier to go on to Suez.",
+  "zh": "英国更有可能进军苏伊士。"
  },
  "te_meaf46_tt_nothing_changes": {
   "en": "The National Party's chance of winning in May goes down to about 58%.",
@@ -4339,6 +4727,10 @@
   "en": "We pay 2% of our yearly output for their homes.",
   "zh": "我们为他们的家园支付年产值的2%。"
  },
+ "te_meaf46_tt_plan_for_london": {
+  "en": "If Britain sends its army to the canal, ours goes too.",
+  "zh": "如果英国向运河出兵，我国军队也一同前往。"
+ },
  "te_meaf46_tt_plot_stopped": {
   "en": "The army's plot against the government is over.",
   "zh": "军队反对政府的密谋到此终结。"
@@ -4362,6 +4754,10 @@
  "te_meaf46_tt_sadawi": {
   "en": "Bashir al-Sadawi becomes president.",
   "zh": "巴希尔·萨达维成为总统。"
+ },
+ "te_meaf46_tt_ships_sunk": {
+  "en": "The Suez Canal is closed for six months.",
+  "zh": "苏伊士运河关闭六个月。"
  },
  "te_meaf46_tt_small_israel": {
   "en": "Israel keeps the coast and Galilee. We take Gaza and the Negev.",
@@ -4539,6 +4935,22 @@
   "en": "United Nations inspectors visit South West Africa.",
   "zh": "联合国视察员到访西南非洲。"
  },
+ "te_meaf46_users_association": {
+  "en": "The Canal Users’ Association",
+  "zh": "运河使用国协会"
+ },
+ "te_meaf46_users_association_desc": {
+  "en": "We founded an association of the countries that use the Suez Canal. Egypt won't deal with it.",
+  "zh": "我们组建了一个苏伊士运河使用国协会。埃及不肯和它打交道。"
+ },
+ "te_meaf46_victory_at_suez": {
+  "en": "Victory at Suez",
+  "zh": "苏伊士大捷"
+ },
+ "te_meaf46_victory_at_suez_desc": {
+  "en": "The British landed at Port Said and had to leave again. The canal is still ours.",
+  "zh": "英国人在塞得港登陆，又不得不离开。运河仍是我们的。"
+ },
  "te_meaf46_voice_of_the_arabs": {
   "en": "The Voice of the Arabs",
   "zh": "阿拉伯之声"
@@ -4594,6 +5006,14 @@
  "te_meaf46_war_won_desc": {
   "en": "Our side won the war for Palestine.",
   "zh": "我方赢得了巴勒斯坦战争。"
+ },
+ "te_meaf46_wheat_for_egypt": {
+  "en": "Wheat for Egypt",
+  "zh": "给埃及的小麦"
+ },
+ "te_meaf46_wheat_for_egypt_desc": {
+  "en": "Our ships brought wheat to Alexandria while Egypt was being bombed.",
+  "zh": "埃及遭受轰炸时，我们的船把小麦运到了亚历山大港。"
  },
  "te_meaf46_wind_from_accra": {
   "en": "News from Accra",

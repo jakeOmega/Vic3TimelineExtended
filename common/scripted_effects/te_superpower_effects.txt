@@ -25,6 +25,9 @@
 # ON ANY: te_spr_barred (timed, 10 years) it gave the stance up; te_spr_out
 #   (timed, past the event's three months) how it ended for it, read by te_spr.5: 1 settled, 2 it
 #   outlasted the other, 3 it fell out.
+# A REVOLUTION'S WINNER inherits no modifiers, and te_spr_repair_after_civil_war takes
+#   te_spr_barred off it, so the old government's promises don't bind the new one: it may
+#   declare at once, and the ten years after a settled rivalry (te_spr_settled) end.
 # SCOPES. te_spr_scopes saves scope:te_spr_a and scope:te_spr_b.
 # ============================================================================
 
@@ -124,6 +127,13 @@ te_spr_begin = {
 	debug_log = "TE_SPR: a rivalry opens between [GetGlobalVariable('te_spr_a').GetCountry.GetNameNoFormatting] and [GetGlobalVariable('te_spr_b').GetCountry.GetNameNoFormatting], strain [GetGlobalVariable('te_spr_strain').GetValue|0], date=[TimeKeeper.GetCurrentDate.GetString]"
 	scope:te_spr_ca = { trigger_event = { id = te_spr.1 } }
 	scope:te_spr_cb = { trigger_event = { id = te_spr.1 } }
+	every_country = {
+		limit = {
+			is_player = yes
+			te_spr_can_declare = yes
+		}
+		post_notification = te_spr_open_notice
+	}
 	te_spr_show = yes
 }
 
@@ -312,11 +322,24 @@ te_spr_neutrals = {
 		}
 		# Taken by force is no choice of its own
 		else_if = {
-			limit = { is_subject = yes }
+			limit = {
+				OR = {
+					is_subject = yes
+					te_spr_occupied = yes
+				}
+			}
 			te_spr_clear_neutral = yes
+			if = {
+				limit = { is_player = yes }
+				post_notification = te_spr_lapsed_notice
+			}
 		}
 		else = {
 			te_spr_go_over = yes
+			if = {
+				limit = { is_player = yes }
+				trigger_event = { id = te_spr.6 }
+			}
 		}
 	}
 	every_country = {
@@ -378,7 +401,8 @@ te_spr_clear_neutral = {
 
 # ---- courting ----------------------------------------------------------------------
 
-# The largest neutral that leans to one of the two: the other is asked.
+# The largest neutral that leans to one of the two: the other is asked, if it may
+# court it (te_spr_courtable).
 te_spr_court = {
 	if = {
 		limit = {
@@ -389,8 +413,14 @@ te_spr_court = {
 			limit = {
 				has_variable = te_spr_lean
 				OR = {
-					var:te_spr_lean >= te_spr_lean_line
-					var:te_spr_lean <= te_spr_lean_line_b
+					AND = {
+						var:te_spr_lean >= te_spr_lean_line
+						te_spr_courtable = { BY = scope:te_spr_b }
+					}
+					AND = {
+						var:te_spr_lean <= te_spr_lean_line_b
+						te_spr_courtable = { BY = scope:te_spr_a }
+					}
 				}
 			}
 			order_by = total_population
@@ -536,6 +566,14 @@ te_spr_tell_end = {
 	debug_log = "TE_SPR: the rivalry ends after [GetGlobalVariable('te_spr_age').GetValue|0] months, strain [GetGlobalVariable('te_spr_strain').GetValue|0], date=[TimeKeeper.GetCurrentDate.GetString]"
 	scope:te_spr_a ?= { trigger_event = { id = te_spr.5 } }
 	scope:te_spr_b ?= { trigger_event = { id = te_spr.5 } }
+	# Their stance goes with it (te_spr_clear), at no price
+	every_country = {
+		limit = {
+			is_player = yes
+			has_variable = te_spr_na
+		}
+		post_notification = te_spr_neutral_over_notice
+	}
 }
 
 te_spr_clear_pole = {

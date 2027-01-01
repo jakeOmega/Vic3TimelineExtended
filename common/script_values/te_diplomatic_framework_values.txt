@@ -170,7 +170,11 @@ te_df_opinion = {
 	if = {
 		limit = { has_variable = te_df_menace }
 		if = {
-			limit = { var:te_df_menace ?= scope:te_df_cand }
+			# The name outlasts the fear (te_df_leader_pulse).
+			limit = {
+				te_df_threat_now > 0
+				var:te_df_menace ?= scope:te_df_cand
+			}
 			add = te_df_opinion_menace
 		}
 		else_if = {

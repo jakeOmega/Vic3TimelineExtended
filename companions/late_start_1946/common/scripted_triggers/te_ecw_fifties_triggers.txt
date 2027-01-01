@@ -109,6 +109,7 @@ te_ecw_germany_can_be_one = {
 	exists = c:USA
 	exists = c:RUS
 	te_ecw_powers_at_war = no
+	te_ls_nobody_keeps_a_zone = yes
 	NOT = { has_global_variable = te_ecw_neutral_germany }
 	c:GSV ?= { is_subject_of = c:RUS }
 	c:GUS ?= {

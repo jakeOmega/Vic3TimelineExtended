@@ -539,12 +539,37 @@ class TestTrueWarnings(unittest.TestCase):
         launch = block(self.effects, "nd_launch_on_warning")
         days = {k: int(v) for k, v in re.findall(r"id = (nuclear_incident\.[78]) days = (\d+)", launch[launch.index("else_if"):])}
         answer = int(re.search(r"id = nuclear_incident\.8 days = (\d+)", launch[:launch.index("else_if")])[1])
-        decides = int(re.search(r"duration = (\d+)", block(self.events, "nuclear_incident.1"))[1])
         lands, warned = days["nuclear_incident.8"], days["nuclear_incident.7"]
-        self.assertLess(warned + decides, lands + 1, "it decides before the strike lands")
+        self.assertLess(warned, lands, "it is warned before the strike lands")
         self.assertGreater(warned + answer, lands, "an immediate answer still lands second")
         body = block(self.events, "nuclear_incident.8")
         self.assertLess(body.index("name = nuked_by_country"), body.index("nd_launch_or_intercept"))
+
+    def test_an_unanswered_warning_closes_when_the_strike_lands(self):
+        # An event's duration is in months, so it can't end the decision itself.
+        warning = block(self.events, "nuclear_incident.1")
+        self.assertIn("has_variable = nd_warning_over", block(warning, "cancellation_trigger"))
+        self.assertEqual(warning.count("NOT = { has_variable = nd_warning_over }"), 3)
+        months = int(re.search(r"duration = (\d+)", warning)[1])
+        lands = block(self.events, "nuclear_incident.8")
+        kept = int(re.search(r"name = nd_warning_over value = 1 days = (\d+)", lands)[1])
+        self.assertGreater(kept, months * 31)
+        self.assertLess(lands.index("nd_true_warning_losses"), lands.index("nd_warning_over"))
+        self.assertIn("remove_variable = nd_warning_over", block(self.effects, "nd_answer_warning"))
+
+    def test_an_answer_sets_off_no_automatic_retaliation(self):
+        lands = block(self.events, "nuclear_incident.8")
+        self.assertLess(lands.index("save_scope_as = nd_answered_launcher"), lands.index("nd_launch_or_intercept"))
+        triggers = strip_comments(read(ROOT / "common/scripted_triggers/nuclear_deterrence_triggers.txt"))
+        self.assertIn("NOT = { scope:nd_answered_launcher ?= THIS }", block(triggers, "nd_auto_answers_strike"))
+
+    def test_only_a_hit_destroys_warheads_on_the_ground(self):
+        losses = block(self.effects, "nd_true_warning_losses")
+        self.assertIn("var:nd_strike_hit_today ?= scope:nd_incoming_victim", losses)
+        self.assertNotIn("nuked_by_country", losses)
+        record = block(self.effects, "nd_record_nuclear_use")
+        hit = record[record.index("has_variable = nd_strike_landed"):]
+        self.assertLess(hit.index("remove_variable = nd_strike_landed"), hit.index("name = nd_strike_hit_today"))
 
     def test_no_inquiry_follows_a_true_warning(self):
         self.assertIn("NOT = { nd_warning_cause_is = { C = 9 } }", block(self.events, "nuclear_incident.3"))

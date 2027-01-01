@@ -1,0 +1,53 @@
+﻿# What Britain and France want for their zones in 1949 (events/te_ls_terms_events.txt)
+
+# Any scope: the power BY still governs the zone TAG and won't let it join the American one
+te_ls_keeps_zone = {
+	te_late_start_zone_is_held = { TAG = $TAG$ BY = $BY$ }
+	c:$BY$ ?= { has_variable = te_ls_keeps_zone }
+}
+
+# Any scope: the power BY still governs the zone TAG and lets it go if America leads
+te_ls_zone_will_join = {
+	te_late_start_zone_is_held = { TAG = $TAG$ BY = $BY$ }
+	c:$BY$ ?= { NOT = { has_variable = te_ls_keeps_zone } }
+}
+
+# Any scope. One Germany takes all of its zones, so either of the two can stand in its way
+te_ls_nobody_keeps_a_zone = {
+	NOT = { te_ls_keeps_zone = { TAG = GUK BY = GBR } }
+	NOT = { te_ls_keeps_zone = { TAG = GFR BY = FRA } }
+}
+
+# Any scope: neither of them still has the question on its desk
+te_ls_allies_have_answered = {
+	NOT = { c:GBR ?= { has_variable = te_ls_zone_answering } }
+	NOT = { c:FRA ?= { has_variable = te_ls_zone_answering } }
+}
+
+# Any scope: one of them has put a condition in writing
+te_ls_allies_have_terms = {
+	OR = {
+		c:GBR ?= { has_variable = te_ls_wants_plants }
+		c:FRA ?= { has_variable = te_ls_wants_ruhr }
+	}
+}
+
+# Country scope (West Germany): others still decide about its industry
+te_ls_industry_is_watched = {
+	OR = {
+		has_modifier = te_ls_ruhr_authority
+		has_modifier = te_ls_plants_gone
+	}
+}
+
+# Any scope: British India hasn't said yet what it will accept (te_ls_india.1)
+te_ls_india_to_be_asked = {
+	NOT = { has_global_variable = te_ls_india_asked }
+	NOT = { has_global_variable = te_late_start_sent_4 }
+	NOT = { has_global_variable = te_late_start_india_put_off }
+	exists = c:GBR
+	c:HND ?= {
+		is_subject_of = c:GBR
+		NOT = { has_war_with = c:GBR }
+	}
+}

@@ -15,7 +15,9 @@
 #   te_io_jpv   list: who has asked to host it
 #   te_io_jpx   the members have given it up, or the finished work is gone (te_io_jp_over)
 #   te_io_jpf   the year it was finished; te_io_jph, the host it serves its members under
-# On a country, for work <p>: te_io_jpl_<p>, what the player pays (te_io_jp_level); te_io_jpy_<p>, paid in; te_io_jpq_<p>, its part
+#   te_io_jpz   the host that gave up its seat of its own will since, until te_io_jp_watch has seen it
+# On a country, for work <p>: te_io_jpl_<p>, what the player pays (te_io_jp_level); te_io_jpk_<p>, what this month takes from it a week (te_io_jp_ask);
+#   te_io_jpy_<p>, paid in; te_io_jpq_<p>, its part
 #   of the reward; te_io_jpe_<p>, the steps of research it has ever had from it, which outlives the project; te_io_jp_k, the work picked on the founding page; te_io_v_jpd and te_io_v_jp<p> with their te_io_a_ (te_io_apply).
 # Global: te_io_jpw_<p>, the work stands somewhere.
 # ============================================================================
@@ -213,6 +215,15 @@ te_io_jp_month = {
 				}
 				change_variable = { name = te_io_jpw add = 1 }
 			}
+			every_in_list = {
+				variable = te_io_m
+				te_io_jp_ask = { P = 1 }
+				te_io_jp_ask = { P = 2 }
+				te_io_jp_ask = { P = 3 }
+				te_io_jp_ask = { P = 4 }
+				te_io_jp_ask = { P = 5 }
+				te_io_jp_ask = { P = 6 }
+			}
 		}
 	}
 }
@@ -228,14 +239,11 @@ te_io_jp_price = {
 # The months to go, for its page, which has no scope:te_io_o to count them with and would count every member each frame. Again when
 # the player changes what it pays (te_io_jp_sgui). Scope: organization, saved as te_io_o.
 te_io_jp_time = { set_variable = { name = te_io_jpm value = te_io_jp_left } }
-# What the last month brought in, at the share it was asked for.
+# What the last month brought in: what was taken from each, te_io_jpk_<p>.
 te_io_jp_collect = {
 	every_in_list = {
 		variable = te_io_m
-		limit = { te_io_jp_pays = yes }
-		scope:te_io_o = {
-			change_variable = { name = te_io_jpd add = PREV.te_io_jp_month_paid }
-		}
+		save_scope_as = te_io_jp_by
 		te_io_jp_credit = { P = 1 }
 		te_io_jp_credit = { P = 2 }
 		te_io_jp_credit = { P = 3 }
@@ -246,12 +254,44 @@ te_io_jp_collect = {
 }
 te_io_jp_credit = {
 	if = {
-		limit = { scope:te_io_o.var:te_io_jp = $P$ }
+		limit = {
+			scope:te_io_o.var:te_io_jp = $P$
+			has_variable = te_io_jpk_$P$
+		}
+		scope:te_io_o = {
+			change_variable = {
+				name = te_io_jpd
+				add = {
+					value = scope:te_io_jp_by.var:te_io_jpk_$P$
+					multiply = 52
+					divide = 12
+				}
+			}
+		}
 		if = {
 			limit = { NOT = { has_variable = te_io_jpy_$P$ } }
 			set_variable = { name = te_io_jpy_$P$ value = 0 }
 		}
-		change_variable = { name = te_io_jpy_$P$ add = te_io_jp_month_paid }
+		change_variable = {
+			name = te_io_jpy_$P$
+			add = {
+				value = var:te_io_jpk_$P$
+				multiply = 52
+				divide = 12
+			}
+		}
+	}
+}
+# What the month to come takes, fixed for all of it: a choice made on the way (te_io_jp_choose) counts from the next, so that a
+# member is credited with what it was charged. Scope: member, with scope:te_io_o.
+te_io_jp_ask = {
+	if = {
+		limit = { scope:te_io_o.var:te_io_jp = $P$ }
+		set_variable = { name = te_io_jpk_$P$ value = 0 }
+		if = {
+			limit = { te_io_jp_pays = yes }
+			set_variable = { name = te_io_jpk_$P$ value = te_io_jp_due }
+		}
 	}
 }
 # What is learned on the way: at each quarter of the bill, every member that has all that leads to the work's technology and not that
@@ -367,11 +407,13 @@ te_io_jp_move_host = {
 	}
 	te_io_motion = { M = 11 }
 }
-# The members have agreed. Scope: organization, saved as te_io_o, with scope:te_io_c, whom it was about.
+# The members have agreed. A vote begun in time counts, though more than a quarter of the bill is paid by its end (te_io_jp_site_open).
+# Scope: organization, saved as te_io_o, with scope:te_io_c, whom it was about.
 te_io_jp_adopt = {
 	if = {
 		limit = {
-			te_io_jp_site_open = yes
+			te_io_jp_research = yes
+			te_io_jp_done = no
 			scope:te_io_c = {
 				te_io_jp_can_host = yes
 				exists = capital
@@ -515,8 +557,15 @@ te_io_jp_raise = {
 		set_global_variable = { name = te_io_jpw_$P$ value = 1 }
 	}
 }
+# scope:te_io_c, the host of a finished work, gives up its seat by its own choice. From te_io_leave.
+te_io_jp_walk_out = {
+	if = {
+		limit = { scope:te_io_o.var:te_io_jph ?= scope:te_io_c }
+		scope:te_io_o = { set_variable = { name = te_io_jpz value = scope:te_io_c } }
+	}
+}
 # A finished work serves its members only while its host sits with them. A host that walks out answers to every one of them; one that
-# has lost the land doesn't.
+# has lost the land or was put out doesn't.
 te_io_jp_watch = {
 	if = {
 		limit = { te_io_jp_hosted = yes }
@@ -531,7 +580,10 @@ te_io_jp_watch = {
 			}
 			var:te_io_jps.owner = { save_scope_as = te_io_c }  # REVIEWED 2026-12-31 (tooltip_walk_new): the limit tests it
 			if = {
-				limit = { var:te_io_jph ?= scope:te_io_c }
+				limit = {
+					var:te_io_jph ?= scope:te_io_c
+					var:te_io_jpz ?= scope:te_io_c
+				}
 				every_in_list = {
 					variable = te_io_m
 					limit = { NOT = { this = scope:te_io_c } }
@@ -544,6 +596,7 @@ te_io_jp_watch = {
 		}
 		remove_variable = te_io_jph
 	}
+	te_io_var_forget = { N = te_io_jpz }
 }
 # The members give up on a work that stands already or has waited ten years for a host, and on a finished one that is gone. From
 # te_io_month, before it looks for organizations to end. Scope: organization, saved as te_io_o.
@@ -651,6 +704,7 @@ te_io_jp_drop_one = {
 }
 te_io_jp_forget = {
 	te_io_var_forget = { N = te_io_jpl_$P$ }
+	te_io_var_forget = { N = te_io_jpk_$P$ }
 	te_io_var_forget = { N = te_io_jpy_$P$ }
 	te_io_var_forget = { N = te_io_jpq_$P$ }
 }
@@ -682,16 +736,28 @@ te_io_jp_zero = {
 te_io_jp_seat = {
 	if = {
 		limit = { scope:te_io_o = { te_io_is_joint = yes } }
-		if = {
-			limit = { te_io_jp_pays = yes }
-			change_variable = { name = te_io_v_jpd add = te_io_jp_due }
-		}
+		te_io_jp_charge = { P = 1 }
+		te_io_jp_charge = { P = 2 }
+		te_io_jp_charge = { P = 3 }
+		te_io_jp_charge = { P = 4 }
+		te_io_jp_charge = { P = 5 }
+		te_io_jp_charge = { P = 6 }
 		te_io_jp_reap = { P = 1 }
 		te_io_jp_reap = { P = 2 }
 		te_io_jp_reap = { P = 3 }
 		te_io_jp_reap = { P = 4 }
 		te_io_jp_reap = { P = 5 }
 		te_io_jp_reap = { P = 6 }
+	}
+}
+te_io_jp_charge = {
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = $P$
+			scope:te_io_o = { te_io_jp_done = no }
+			has_variable = te_io_jpk_$P$
+		}
+		change_variable = { name = te_io_v_jpd add = var:te_io_jpk_$P$ }
 	}
 }
 te_io_jp_reap = {

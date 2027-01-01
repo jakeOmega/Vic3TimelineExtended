@@ -48,10 +48,11 @@ te_coup_has_reason = {
 }
 
 # Scope: country. It lost a war in the last five years, and a war goal with it (the
-# base game's mark). A new government isn't blamed for the war of the one before.
+# base game's mark). A new government isn't blamed for the war of the one before, nor
+# one that a Regime Change put in office for the war that did it.
 te_coup_war_lost = {
 	has_variable = recently_lost_war
-	NOT = { has_variable = te_rec_new }
+	NOT = { has_variable = te_coup_war_old }
 }
 
 # Scope: country. A revolution is halfway to breaking out.
@@ -62,11 +63,18 @@ te_coup_revolution_near = {
 	}
 }
 
-# Scope: country. The army has fought a rebellion for two years (rebellions.md).
+# Scope: country. The army has fought a rebellion for two years and still does
+# (rebellions.md). The count of months falls slowly afterwards, and a revolution's winner
+# inherits it, so it isn't enough alone.
 te_coup_long_campaign = {
 	te_reb_on = yes
 	has_variable = te_reb_campaign_months
 	var:te_reb_campaign_months >= 24
+	NOT = { has_variable = te_coup_campaign_old }
+	any_scope_state = {
+		te_reb_is_seat = yes
+		te_reb_uses_force = yes
+	}
 }
 
 # Scope: country. A coup for one of those reasons could start now. The base game's

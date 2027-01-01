@@ -455,6 +455,30 @@
   "en": "The South Joins Hanoi",
   "zh": "南方归入河内"
  },
+ "te_ls_told.29.a": {
+  "en": "Clear the wrecks and open it to everyone.",
+  "zh": "清除沉船，向所有人开放。"
+ },
+ "te_ls_told.29.b": {
+  "en": "They've taken it once. They can lose it again.",
+  "zh": "他们拿走过一回。也能再丢一回。"
+ },
+ "te_ls_told.29.d_lost": {
+  "en": "The British didn't stop at Port Said. They hold both banks of the canal down to Suez, and an office of theirs collects the tolls. Our army is on the road to Cairo and hasn't been attacked there. London says that it will talk to a government that it can trust, and it hasn't said who should be in it.",
+  "zh": "英国人没有止步于塞得港。他们控制着运河两岸直到苏伊士，由他们的一个办事处收取通行费。我军正在开往开罗的路上，在那里没有受到攻击。伦敦说它愿意同一个它信得过的政府谈判，却没有说政府里该有谁。"
+ },
+ "te_ls_told.29.d_won": {
+  "en": "The British have stopped firing and are going home. United Nations soldiers in blue helmets will stand between us until the last of them has sailed. A good part of Port Said's harbor quarter has burned down. The canal is still ours.",
+  "zh": "英国人已经停火，正在回国。在他们最后一人启航之前，头戴蓝盔的联合国士兵将站在我们之间。塞得港港区有很大一片被烧毁了。运河仍是我们的。"
+ },
+ "te_ls_told.29.f": {
+  "en": "The diver from the salvage company had a list of wrecks and a school map to mark them on. The harbor master's clerk went through it with him. This one was a dredger. That one was a ferry, and her captain would like to have the bell. The third was no wreck at all, only a crane that had been in the water since before the war. \\\"Shall we leave that?\\\" asked the diver. The clerk said that if they were lifting things anyway, he had been writing to people about that crane for eleven years.",
+  "zh": "打捞公司的潜水员带着一张沉船清单和一张标记用的学校地图。港务长的文书陪他逐条核对。这一艘是挖泥船。那一艘是渡轮，船长想把船钟要回去。第三处根本不是沉船，只是一台战前就泡在水里的起重机。“这个就别管了吧？”潜水员问。文书说，反正他们都在往上捞东西，为那台起重机他已经写了十一年的信。"
+ },
+ "te_ls_told.29.t": {
+  "en": "The Landing Is Over",
+  "zh": "登陆结束了"
+ },
  "te_ls_told.3.a": {
   "en": "They signed a date. We'll read it out in New York.",
   "zh": "日期是他们签过字的。我们到纽约去念给大家听。"
@@ -710,6 +734,14 @@
  "te_ls_told_tt_still_occupied": {
   "en": "The four powers stay. We still can't join a power bloc or an alliance. The Soviet Union will be asked again in about two years.",
   "zh": "四大国继续留驻。我国仍然不能加入国家集团或同盟。大约两年后会再次询问苏联。"
+ },
+ "te_ls_told_tt_suez_lost": {
+  "en": "Britain holds the Suez Canal and takes its tolls.",
+  "zh": "英国控制苏伊士运河并收取通行费。"
+ },
+ "te_ls_told_tt_suez_won": {
+  "en": "The British leave Egypt. The Suez Canal and its tolls stay ours.",
+  "zh": "英国人撤离埃及。苏伊士运河及其通行费仍归我们。"
  },
  "te_ls_told_tt_sultan_away": {
   "en": "Mohammed V stays in exile.",

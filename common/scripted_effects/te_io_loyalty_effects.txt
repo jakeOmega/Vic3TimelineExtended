@@ -120,6 +120,17 @@ te_io_seat_shaken = {
 			every_in_list = {
 				variable = te_io_se
 				limit = { var:te_io_sx ?= scope:te_io_c }
+				# Only te_io_years_full of them count, so those beyond it can't pay for this.
+				if = {
+					limit = { te_io_seat_years > te_io_years_full }  # REVIEWED 2027-01-01 (tooltip_walk_new): a seat's year is set as the seat is made
+					set_variable = {
+						name = te_io_sy
+						value = {
+							value = year
+							subtract = te_io_years_full
+						}
+					}
+				}
 				change_variable = { name = te_io_sy add = te_io_years_lost }
 				# Never less than none.
 				if = {
