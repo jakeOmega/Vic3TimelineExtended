@@ -131,14 +131,15 @@ te_annals_can_surname = {
 	has_technology_researched = central_archives
 	any_primary_culture = {
 		OR = {
-			this = cu:turkish
-			this = cu:persian
-			this = cu:thai
-			this = cu:japanese
+			this = cu:turkish # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
+			this = cu:persian # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
+			this = cu:thai # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
+			this = cu:japanese # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
 			this = cu:mongol
-			this = cu:burmese
-			this = cu:misri
+			this = cu:burmese # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
+			this = cu:misri # REVIEWED 2027-01-01 (culture_merge_ref): a wider merged people takes in others who have surnames or a naming law of their own
 			this = cu:amhara
+			this = cu:cm_ethiopian
 		}
 	}
 }
