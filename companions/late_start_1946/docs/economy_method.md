@@ -22,6 +22,14 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    Each country only uses methods its technology and laws allow; poor ones use older methods than their technology does.
    Methods from the newest technology era are left out but for a few (`IN_USE`), and so are oil-fired power and
    electric arc steel (`NOT_YET`), because factories had not changed over by 1946. The game's AI and players switch to them from there.
+   America alone starts with about twenty of the newest methods (`AHEAD`): catalytic cracking, kraft paper, electrified drilling,
+   draglines, centralized traffic control and the like, which it ran by 1946 or within a year or two. Started on the older ones like
+   everyone else, it made 84% more by January 1951 than in April 1946 (games S and T; about 20% in fact), and 53 points of that
+   came from its AI switching methods in place. The same real income now takes 8,549 levels instead of 9,316. Running every building on the best method
+   its technology allows would now add 42% to its output instead of 67%; what is left is mostly steel, offices and textiles,
+   whose next methods did come later. The price is that 81% of its workers have jobs by the calculator instead of 91%, and 19% are peasants instead of
+   9% (18% of Americans lived on farms in 1946, from memory). Left alone, the program spent those hands on mines dug without explosives, half again as many
+   builders or 350 aeroplane factories, so for a country ahead it may not (`ways`, `most_builders`, `glut`).
    What armies and fleets use, from `data/forces/`, is part of that, so rerun this after a change there.
    A country's buildings may add no more value than its real income allows, less what its peasants grow
    (`Territory.output`), so jobs give way where the game's methods make too much for the workers a poor country had. The
@@ -54,7 +62,7 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    they use sell up to six tenths of it (`OIL`: with more, the calculator has Venezuela's oil fall a third under base). Half of
    what exported oil earns doesn't count against the seller's own income, since foreign companies took it (`ABROAD`). `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
    For America, Canada and Britain it is also known by field: `data/oil_fields.csv` has the barrels of each state (the Bureau of Mines'
-   Minerals Yearbook for 1947), a level for each 14,700 barrels a day (`RIG`). They have rigs nowhere else at the start, and only these
+   Minerals Yearbook for 1947), a level for each 14,700 barrels a day (`RIG`), or 23,500 for America's electrified rigs. They have rigs nowhere else at the start, and only these
    deposits are found. Left to the size of vanilla's deposits, California had no wells and the Dakotas had 24, half of Canada's stood in
    Ontario, and Britain's stood in East Anglia and Lancashire instead of Trinidad and Brunei. A state with a rig has its whole deposit
    found on the first day, so in test games S and T (to 1951) Ontario grew to 36 to 46 rigs and pumped 6 to 8.5% of the world's oil. The other countries still go by the
