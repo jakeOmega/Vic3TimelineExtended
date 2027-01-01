@@ -27,6 +27,11 @@ WEIGHED = {
     "te_thaw46.21": {"a": ["ig_armed_forces"], "b": ["TAG = RUS VALUE = -25"], "c": ["te_thaw46_left_berlin", "ig_armed_forces"]},
     "te_thaw46.22": {"b": ["add_treasury", "ig_armed_forces"], "c": ["te_thaw46_arrests_on_the_trains", "add_radicals"]},
     "te_thaw46.23": {"a": ["te_thaw46_wall_in_berlin"], "b": ["add_treasury", "add_cohesion_number = -3"], "c": ["change_infamy = 6"]},
+    "te_thaw46.40": {"a": ["ig_intelligentsia"], "b": ["add_treasury", "add_radicals"], "c": ["ig_armed_forces"]},
+    "te_thaw46.44": {"a": ["TAG = USA VALUE = -70", "ig_industrialists"], "b": ["ig_landowners"], "c": ["te_thaw46_loan_from_new_york", "add_radicals"]},
+    "te_thaw46.45": {"a": ["change_infamy = 5"], "b": ["change_infamy = 20", "te_thaw46_marines_in_havana"], "c": ["te_thaw46_brigade_in_miami", "ig_armed_forces"]},
+    "te_thaw46.48": {"a": ["TAG = RUS VALUE = -30"], "b": ["TAG = TUR VALUE = -25", "ig_armed_forces"], "c": ["change_infamy = 5"], "e": ["te_thaw46_rockets_next_door"]},
+    "te_thaw46.49": {"a": ["ig_armed_forces", "TAG = CUB VALUE = -45"], "b": ["change_infamy = 6"], "c": ["add_treasury", "TAG = USA VALUE = -45"]},
     "te_thaw46.8": {"a": ["ig_industrialists"], "b": ["ig_trade_unions"], "c": ["ig_intelligentsia"]},
     "te_ecw.3": {"a": ["te_ecw_londons_client"]},
     "te_ecw.12": {"a": ["te_ecw_dollars_well_spent"], "b": ["te_ecw_dollars_well_spent"]},
@@ -320,6 +325,8 @@ class EventSetsTest(unittest.TestCase):
                 sent |= {note for _, note in noticed} | set(re.findall(r"te_ls_notice_\w+ = \{(?: WHO = [\w:]+)? NOTE = (\w+) \}", option))
                 told = set(re.findall(r"te_ls_tell\w* = \{ TAG = (\w+)", option))
                 self.assertFalse(told & {tag for tag, _ in noticed}, option[:80])
+        # What chance decides is told where it is drawn
+        sent |= set(re.findall(r"te_ls_notice = \{ TAG = \w+ NOTE = (\w+) \}", read(MOD / "common/scripted_effects/te_thaw46_effects.txt")))
         sent |= set(re.findall(r"post_notification = te_ls_note_(\w+)", read(MOD / "common/scripted_effects/te_ls_standing.txt")))
         self.assertEqual(notes, sent)
 

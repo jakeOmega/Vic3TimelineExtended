@@ -63,3 +63,45 @@ Sources, read on January 1, 2027: [Berlin Crisis of 1961](https://en.wikipedia.o
 [Berlin Wall](https://en.wikipedia.org/wiki/Berlin_Wall) (the six months, August 13, 3.5 million gone or 20% of the people, Ulbricht on June 15, the vice president and General Clay
 on August 19, the battle group of 1,500, the bulldozers). From general knowledge, not looked up: the numbers of posts and tons of wire, the visit of 1959,
 and how many people crossed to work.
+
+## Cuba, 1956 to 1962
+
+`te_thaw46.40` to `.55`, `events/te_thaw46_cuba_events.txt`. It goes on from the coup of 1952 (`te_amer46.23`): Batista has to rule an autocracy, and the Moncada
+barracks have to have been attacked. From 1960 every event needs Castro in office, because the text is about him.
+
+| Event | To | When | The AI's weights |
+|---|---|---|---|
+| Eighty-Two Men on a Boat for Twelve | Cuba | December 2, 1956 | bomb the mountains 18, ring them 3, a vote 2 |
+| Rifles for Havana | United States | March 14, 1958 | stop the arms 18, send them 4, ask Batista to leave 2 |
+| New Year's Eve at Camp Columbia | Cuba | December 31, 1958 | rebels strong: leave 20, generals 2, fight on 2. Rebels weak: 4, 2, 15. The generals get 8 more if America asked him to leave |
+| Sugar for Oil | Cuba | June 28, 1960 | take the refineries 20, neither side 3, a loan 1 |
+| The Brigade at Puerto Cabezas | United States | April 1961 | land 14, land with the marines 2, send them home 4 |
+| Twelve Hundred Prisoners | Cuba | five days later, if they lost | trade them 14, ask Moscow for more 6, trials 2 |
+| The Brigade in Havana | Cuba | a week later, if they won | the old owners return 12, the land stays shared 7 |
+| Agricultural Specialists | Soviet Union | June 10, 1962 | rockets in secret 14 (19 if Cuba asked), in the open 1, tractors 4 |
+| Forty Rockets for the Island | Cuba | six days later | take them 15, take them openly 3, refuse 2 |
+| Two Photographs of a Field | United States | October 16, 1962 | quarantine 18, a private offer over Turkey 3, ultimatum 1, live with it 1 |
+| The Ships in Mid-Ocean | Soviet Union | four or six days later | take them home 18, keep them 2, run the line 1 |
+| Nobody Asked Havana | Cuba | four days later | five demands 14, a price for sugar 5, a letter to Washington 2 |
+
+By these weights, in a game where Batista rules in 1956, Castro comes to power about seven times in ten, Cuba turns to Moscow six times in ten, and there are
+rockets on the island in a little over a third. Each step is mostly the historical one, and there are six of them.
+
+**The rebels' strength** is one number, `te_thaw46_sierra`: 50 or 30 after the landing, then 20 more, 15 fewer or 5 more by what America does. At 45 and over they
+hold the middle of the island at the end of 1958. So bombs need American rifles too to keep them down, and a ring fails if America stops the arms.
+
+**The rockets are the main mod's own treaty article**, `nuclear_basing`, with a defensive pact. So its alarm times, its false alarms and its crises all count them, and
+an ultimatum is its own nuclear crisis, offered only where that system would allow one. The treaty binds for a year, and script withdraws from it without penalties.
+Nothing is found in October if the treaty isn't there. Turkey's rockets are in the text and the offer only if Turkey is in America's bloc.
+
+**The two laws** of 1960 pass at once. A law that changes the government can take the ruler with it, so `te_thaw46.51` puts Castro back three days later, and
+`TE_SELF_CHECK late_start_cuba_turns` looks a month on. `late_start_cuba_rockets` looks whether the treaty is gone after the rockets are called home.
+
+**What is a guess.** Every size and every chance: one in ten for the brigade and four in five with the marines, one in five and three in four for Batista, and even odds for
+ships that run the line. The rockets are put in place by October whatever else happens.
+
+Sources, read on January 1, 2027: [Cuban Revolution](https://en.wikipedia.org/wiki/Cuban_Revolution) (82 men on the Granma, at most 20 who got away, the embargo of March 14, 1958),
+[Bay of Pigs Invasion](https://en.wikipedia.org/wiki/Bay_of_Pigs_Invasion) (over 1,400 men, April 17 to 20, 500 tractors asked for, 1,113 prisoners for $53 million),
+[Cuban Missile Crisis](https://en.wikipedia.org/wiki/Cuban_Missile_Crisis) (the quarantine of October 22, 43,000 Soviet troops, the promise not to land, Turkey's rockets in secret) and
+[Operation Anadyr](https://en.wikipedia.org/wiki/Operation_Anadyr) (ski boots, fleece parkas and farm experts as cover). From general knowledge, not looked up: the 1,950 rifles on the dock, the party at Camp
+Columbia, the three million tons of sugar, and the walk by the sea in Bulgaria.
