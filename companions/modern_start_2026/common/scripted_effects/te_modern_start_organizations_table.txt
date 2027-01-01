@@ -486,6 +486,108 @@ te_modern_start_found_organizations = {
 			scope:te_io_o = { te_io_sa_start_milestone = { M = probe } }
 		}
 	}
+	# iter
+	c:FRA ?= {
+		set_variable = { name = te_io_pk value = 8 }
+		set_variable = { name = te_io_pb value = 6 }
+		set_variable = { name = te_io_jp_k value = 6 }
+		te_io_draft = yes
+		remove_variable = te_io_pk
+		remove_variable = te_io_pb
+		remove_variable = te_io_jp_k
+		set_variable = te_modern_start_sat_in_915
+		scope:te_io_o = {
+			set_variable = { name = te_io_nm value = 915 }
+			add_to_variable_list = { name = te_io_l target = c:FRA }
+			set_variable = { name = te_io_y0 value = 2006 }
+			set_variable = { name = te_io_u_1 value = 4 }
+			set_variable = { name = te_io_u_2 value = 3 }
+			set_variable = { name = te_io_u_6 value = 1 }
+			set_variable = { name = te_io_u_11 value = 1 }
+			set_variable = { name = te_io_jps value = s:STATE_PROVENCE.region_state:FRA }
+			set_variable = { name = te_io_jpb value = 10000000 }
+			set_variable = { name = te_io_jpn value = 20 }
+			set_variable = { name = te_io_jpd value = 5999999 }
+		}
+		c:GER ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:ITA ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:SPA ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:NET ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:BEL ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:AUS ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:SWE ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:DEN ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:FIN ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:POL ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:IRE ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:GRE ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:POR ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:CZE ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:ROM ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:HUN ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:LUX ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:EST ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:LAT ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:LIT ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:SLV ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:SLO ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:BUL ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:CRO ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:CYP ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:MLT ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:USA ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:RUS ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:CHI ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:JAP ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:SKO ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:BHT ?= { te_modern_start_take_seat = { CODE = 915 } }
+		c:SWI ?= { te_modern_start_take_seat = { CODE = 915 } }
+		te_io_activate = yes
+		c:ROM ?= { te_io_seat_since = { WHO = c:ROM YEAR = 2007 } }
+		c:BUL ?= { te_io_seat_since = { WHO = c:BUL YEAR = 2007 } }
+		c:CRO ?= { te_io_seat_since = { WHO = c:CRO YEAR = 2013 } }
+		c:SWI ?= { te_io_seat_since = { WHO = c:SWI YEAR = 2026 } }
+		c:FRA ?= { set_variable = { name = te_io_jpy_6 value = 886424 } }
+		c:GER ?= { set_variable = { name = te_io_jpy_6 value = 462386 } }
+		c:ITA ?= { set_variable = { name = te_io_jpy_6 value = 276577 } }
+		c:SPA ?= { set_variable = { name = te_io_jpy_6 value = 202518 } }
+		c:NET ?= { set_variable = { name = te_io_jpy_6 value = 116856 } }
+		c:BEL ?= { set_variable = { name = te_io_jpy_6 value = 66048 } }
+		c:AUS ?= { set_variable = { name = te_io_jpy_6 value = 51015 } }
+		c:SWE ?= { set_variable = { name = te_io_jpy_6 value = 58775 } }
+		c:DEN ?= { set_variable = { name = te_io_jpy_6 value = 39424 } }
+		c:FIN ?= { set_variable = { name = te_io_jpy_6 value = 27819 } }
+		c:POL ?= { set_variable = { name = te_io_jpy_6 value = 156356 } }
+		c:IRE ?= { set_variable = { name = te_io_jpy_6 value = 58128 } }
+		c:GRE ?= { set_variable = { name = te_io_jpy_6 value = 32877 } }
+		c:POR ?= { set_variable = { name = te_io_jpy_6 value = 38412 } }
+		c:CZE ?= { set_variable = { name = te_io_jpy_6 value = 47308 } }
+		c:ROM ?= { set_variable = { name = te_io_jpy_6 value = 66951 } }
+		c:HUN ?= { set_variable = { name = te_io_jpy_6 value = 34207 } }
+		c:LUX ?= { set_variable = { name = te_io_jpy_6 value = 7709 } }
+		c:EST ?= { set_variable = { name = te_io_jpy_6 value = 5014 } }
+		c:LAT ?= { set_variable = { name = te_io_jpy_6 value = 5907 } }
+		c:LIT ?= { set_variable = { name = te_io_jpy_6 value = 11973 } }
+		c:SLV ?= { set_variable = { name = te_io_jpy_6 value = 19171 } }
+		c:SLO ?= { set_variable = { name = te_io_jpy_6 value = 9120 } }
+		c:BUL ?= { set_variable = { name = te_io_jpy_6 value = 20585 } }
+		c:CRO ?= { set_variable = { name = te_io_jpy_6 value = 14614 } }
+		c:CYP ?= { set_variable = { name = te_io_jpy_6 value = 4766 } }
+		c:MLT ?= { set_variable = { name = te_io_jpy_6 value = 3059 } }
+		c:USA ?= { set_variable = { name = te_io_jpy_6 value = 546000 } }
+		c:RUS ?= { set_variable = { name = te_io_jpy_6 value = 546000 } }
+		c:CHI ?= { set_variable = { name = te_io_jpy_6 value = 546000 } }
+		c:JAP ?= { set_variable = { name = te_io_jpy_6 value = 546000 } }
+		c:SKO ?= { set_variable = { name = te_io_jpy_6 value = 546000 } }
+		c:BHT ?= { set_variable = { name = te_io_jpy_6 value = 546000 } }
+		c:FRA ?= { set_variable = { name = te_io_jpe_6 value = 30 } }
+		c:GER ?= { set_variable = { name = te_io_jpe_6 value = 30 } }
+		c:USA ?= { set_variable = { name = te_io_jpe_6 value = 8 } }
+		c:RUS ?= { set_variable = { name = te_io_jpe_6 value = 30 } }
+		c:CHI ?= { set_variable = { name = te_io_jpe_6 value = 6 } }
+		c:JAP ?= { set_variable = { name = te_io_jpe_6 value = 30 } }
+		c:SKO ?= { set_variable = { name = te_io_jpe_6 value = 30 } }
+	}
 }
 
 # No scope. In February 2026: does each still have all its founding members?
@@ -507,6 +609,7 @@ te_modern_start_check_organizations_open = {
 		limit = { sr_space_race_on = yes }
 		te_modern_start_check_organization = { KEY = space_agency_open CODE = 1201 SEATS = 23 }
 	}
+	te_modern_start_check_organization = { KEY = iter_open CODE = 915 SEATS = 34 }
 }
 
 # No scope. In January 2027: does each still have all its founding members?
@@ -528,4 +631,5 @@ te_modern_start_check_organizations_hold = {
 		limit = { sr_space_race_on = yes }
 		te_modern_start_check_organization = { KEY = space_agency_hold CODE = 1201 SEATS = 23 }
 	}
+	te_modern_start_check_organization = { KEY = iter_hold CODE = 915 SEATS = 34 }
 }
