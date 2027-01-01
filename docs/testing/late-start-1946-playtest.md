@@ -471,9 +471,12 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   come down. Is oil in America or Britain's market dearer in 1947 than in those games?
 - **Electricity by state** (from January 1, 2027, unplayed). In a save from early 1946, Britain's railways should be a mix of diesel and
   electric trains as planned (`te_late_start_power_on`), not nearly all electric. Brazil, 1.2 to 1.5 times too rich in every game, should come down.
-- **Volkswagen and Bayer in 1949** (from January 1, 2027, unplayed). The line `founded again in West Germany` should come for each, and
-  for the steel trust, as the zones join, and all three should still stand a year later with at least five levels. With neither that line nor the company, `add_company`
-  doesn't work in the same effect as `annex`: move `te_ls_british_zone_firms_after` to the next monthly pulse.
+- **Volkswagen and Bayer in 1949** (game U, January 1, 2027: Volkswagen came back and stood in 1955, Bayer and the steel trust didn't,
+  because West Germany had six companies of seven; fixed the same day, unplayed). The line `founded again in West Germany` should come for
+  all three as the zones join, and all three should stand a year later with at least five levels. No line `West Germany has more companies
+  than its limit` should come in an AI game: one means that too few ordinary companies closed. No save before 1966 should have IG Farben.
+  If `late_start_german_firms` is BROKEN: a full company limit no longer keeps a firm out, so a `founded again` line for the missing one
+  means that it closed since, and none that `add_company` failed.
 - **Party rule in the Communist states** (from December 28, unplayed). `TE_LATE_START single-party rule ended in` and
   `Cooperative Ownership in` date the change in the Soviet Union, Yugoslavia, Communist China, Mongolia and Albania. In an AI game
   neither should come for the Soviet Union before 1956 in most games. `party appoints` lines name the new leaders: none at all by 1950
