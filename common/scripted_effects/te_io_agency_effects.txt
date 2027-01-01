@@ -26,7 +26,7 @@
 #   te_io_say_<m>   its part of the progress, in the milestone's own points
 #   te_io_saq_<m>, te_io_saf_<m>, te_io_sax_<m>   the part of the reward it has; it was the world's first; the research speed
 #                beside it, as a part of the reward's. They outlive its seat.
-#   te_io_san_<m>   it has just been reached: the notice's (te_io_events.15)
+#   te_io_san_<m>, te_io_sa_won   it has just been reached, and our part of its reward in hundredths: the notice's (te_io_events.15)
 #   te_io_sa_gone   its own program closed as it joined, so nobody reports a loss
 #   te_io_sa_k   the missions rule picked on the founding page: 1 a vote each time, 2 always the most advanced
 # ============================================================================
@@ -660,7 +660,15 @@ te_io_sa_award = {
 		trigger_event = { id = te_io_events.14 }
 		if = {
 			limit = { is_player = yes }
-			te_io_ev_set = yes
+			set_variable = {
+				name = te_io_sa_won
+				value = {
+					value = var:te_io_saq_$M$
+					multiply = 100
+					round = yes
+				}
+				days = 30
+			}
 			trigger_event = { id = te_io_events.15 }
 		}
 	}

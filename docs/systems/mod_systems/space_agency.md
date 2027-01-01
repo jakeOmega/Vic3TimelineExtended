@@ -7,7 +7,8 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 An international organization ([organizations.md](organizations.md)) whose members run one Space Program together, up to Mars: purpose 10, with no
 other beside it, for any circle a founder picks. It uses the same container, window, rules, votes and AI. `te_io_is_agency = yes` asks an
 organization, `te_io_sa_hosts = yes` and `te_io_sa_sits = yes` a country. The owner's idea (2027-01-01), whose rulings are marked below; every
-figure is a first proposal, and none of it has been seen in game.
+figure is a first proposal. Seen in a game of eight months from 1957 (2027-01-01, `docs/testing/probes/space_agency_2027_01_01/README.md`): founding, the bill, a
+shared milestone and the host leaving.
 
 Several can exist, and a country sits in one. Founding takes Guided Missiles, a recognized country and the Space Race rule; with that rule off
 any agency closes the next month. A seat takes no influence.
