@@ -7,6 +7,15 @@ te_pop_now_debris = {
 		value = var:te_pop_debris
 	}
 }
+# The end of an organization's vote has none either: 0 is a notification on screen, 1 (unless
+# chosen) one in the feed.
+te_pop_now_io_votes = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pop_io_votes }
+		value = var:te_pop_io_votes
+	}
+}
 te_pop_now_px_stake = {
 	value = 0
 	if = {

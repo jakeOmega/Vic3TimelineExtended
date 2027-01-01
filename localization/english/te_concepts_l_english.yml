@@ -4481,6 +4481,7 @@
  te_pop_intro:0 "Choose how we hear of each of these. With a notification or nothing, the event takes its usual course, and the same actions stay open to us in the panels and menus."
  te_pop_none:0 "Nothing"
  te_pop_notice:0 "Notification"
+ te_pop_screen:0 "On Screen"
  te_pop_title:0 "Popups"
  te_prc_ceilings_modifier_desc:0 "The government has set the highest price that common goods may be sold for."
  te_prc_empty_shelves_modifier_desc:0 "Producers are waiting for controls to end, and we have refused to end them."
