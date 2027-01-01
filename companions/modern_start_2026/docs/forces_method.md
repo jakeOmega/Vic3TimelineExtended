@@ -27,6 +27,12 @@
 - The four armies marked `front` start mobilized and at the front (`common/history/military_deployments/`, as vanilla starts
   Mexico's in Texas). A hidden event tries again on January 2 and 4 and checks on January 6. Not yet seen in the game.
 
+- **Officer academies.** The game opens all barracks on no organized training, with 3% officers, and in the thirty-fifth test game the AI had moved only 192 of
+  4,041 levels by December. Every country has the technology for officer academies, so its barracks open on them
+  (`common/history/production_methods/te_modern_start_barracks.txt`): 30% officers, 59% more pay (about 2,600 a week for Ukraine, 4,900 for Russia), training at 26 a level
+  instead of 8, and more weight for the armed forces in politics. There are enough people who qualify: 1.86 million for 48,600 posts in Ukraine, 6.5 million for 68,300 in Russia.
+  Pakistan's barracks, moved by the AI in the thirty-fourth, stood at 85% staff in February and 100% in July. Not played yet: both sides replace their losses faster, so watch the
+  front, Ukraine's staffing in January and February, and the lines `TE_MODERN_START barracks`. Conscription centers keep the first method.
 - **Conscripts:** a battalion of these armies stands for 5,000 men, but the game drafts a thousand at a time. In the fifth test
   game Russia had 1,602 battalions of conscripts by September 2026 beside 253 of regulars, and Ukraine 459 beside 179. The armies
   above already count the men drafted for the war, so the four countries draft a fifth for five years

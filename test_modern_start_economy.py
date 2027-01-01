@@ -470,6 +470,16 @@ class ModernEconomyTest(EconomyTest):
                 groups = economy.plain(economy.game()["Buildings"][building], "production_method_groups")
                 self.assertTrue(any(len(self.may_use(usa, g)) > 1 for g in groups) or "headquarter" in building)
 
+    def test_barracks_and_districts_get_their_methods_by_script(self):
+        """While history loads, and again as the campaign opens for any that were not there yet."""
+        for name in ("history/production_methods/te_modern_start_barracks.txt", "scripted_effects/te_modern_start_forces.txt"):
+            text = script(name)
+            for building, method in (("building_barrack", "pm_officer_academies"),
+                                     ("building_financial_district", "pm_financial_district_publicly_traded")):
+                with self.subTest(name, building=building):
+                    self.assertIn(f"te_modern_start_switch_on = {{ BUILDING = {building} PM = {method} }}", text)
+                    self.assertNotIn(building, self.tools["build_economy"].UNCHOSEN)
+
     def test_universities_teach_as_laws_allow(self):
         """Military research makes nothing more for its soldiers and officers, and was there only as the last in the list."""
         found = Counter(re.findall(r"pm_(military_research|secular_academia|religious_academia)\b",

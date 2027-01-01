@@ -79,10 +79,8 @@ CHOSEN = {"pmg_university_academia": ("pm_secular_academia", "pm_religious_acade
           "pmg_shipyard_focus": ("pm_focus_balanced_production",)}
 # Buildings that open on the first method of a group though they may use others, with the reason. The game puts most of them up itself
 UNCHOSEN = {
-    "building_barrack": "come with their battalions: no organized training. Officer academies would fit 2026, but ten times the officers have to be found",
-    "building_conscription_center": "the same as barracks",
+    "building_conscription_center": "come with the armies: no organized training, as they stand empty until a war",
     "building_army_logistics_center": "come with the armies: basic supply",
-    "building_financial_district": "come with the shares in other buildings: privately owned. Publicly traded would fit 2026",
     "building_company_headquarter": "come with their company: privately owned",
     "building_company_regional_headquarter": "the same as headquarters",
     "building_air_base": "the main mod picks each base's crews by technology (te_modern_start_air.txt)",
