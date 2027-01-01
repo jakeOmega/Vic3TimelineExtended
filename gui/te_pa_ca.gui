@@ -231,7 +231,8 @@ types te_pa_ca_types
 
 			textbox = {
 				parentanchor = left|vcenter
-				size = { 106 22 }
+				size = { 106 44 }
+				multiline = yes
 				fontsize_min = 13
 				elide = right
 				align = left|nobaseline
@@ -261,6 +262,8 @@ types te_pa_ca_types
 	###   y 58   its aim, the page's line.
 	###   y 82   its resources: Funds as the money, Connections and Standing
 	###          over slim bars (te_pa_rx_currency, the firm card's cell).
+	###          The labels are plain (te_pa_plain_l_*): the currencies' concepts
+	###          describe the firms.
 	type te_pa_ca_row_expanded = widget {
 		size = { 480 116 }
 
@@ -417,7 +420,10 @@ types te_pa_ca_types
 					tooltip = "te_pa_ca_row_funds_tt"
 				}
 				blockoverride "cur_label" {
-					text = "te_pa_ca_page_funds"
+					text = "te_pa_plain_l_funds"
+				}
+				blockoverride "cur_figure" {
+					text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_funds'), '(CFixedPoint)999' ), 'te_pa_rx_funds', 'te_pa_rx_funds_small' )]"
 				}
 				blockoverride "cur_bar" {}
 			}
@@ -427,7 +433,10 @@ types te_pa_ca_types
 					tooltip = "te_pa_ca_row_conn_tt"
 				}
 				blockoverride "cur_label" {
-					text = "te_pa_ca_page_conn"
+					text = "te_pa_plain_l_conn"
+				}
+				blockoverride "cur_figure" {
+					text = "te_pa_rx_conn"
 				}
 				blockoverride "cur_values" {
 					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
@@ -440,7 +449,10 @@ types te_pa_ca_types
 					tooltip = "te_pa_ca_row_stand_tt"
 				}
 				blockoverride "cur_label" {
-					text = "te_pa_ca_page_stand"
+					text = "te_pa_plain_l_stand"
+				}
+				blockoverride "cur_figure" {
+					text = "te_pa_rx_stand"
 				}
 				blockoverride "cur_values" {
 					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
@@ -1044,15 +1056,74 @@ types te_pa_ca_types
 			tooltip = "te_pa_ca_rb_single_tt"
 			text = "te_pa_ca_rb_single"
 		}
-		te_pa_line = {
+		### Each reason's pull on its states beside how far it holds them: one
+		### line a reason, in one order.
+		flowcontainer = {
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_states_n'), '(CFixedPoint)1' )]"
-			tooltip = "te_pa_ca_rb_pull_tt"
-			text = "te_pa_ca_rb_pull"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_states_n'), '(CFixedPoint)1' )]"
-			tooltip = "te_pa_ca_rb_hold_most_tt"
-			text = "te_pa_ca_rb_hold_most"
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_pa_ca_rb_tie_row = {
+				blockoverride "tie_label" {
+					text = "te_pa_ca_rb_tie_h_reason"
+				}
+				blockoverride "tie_pull" {
+					tooltip = "te_pa_ca_rb_pull_tt"
+					text = "te_pa_ca_rb_tie_h_pull"
+				}
+				blockoverride "tie_hold" {
+					tooltip = "te_pa_ca_rb_hold_most_tt"
+					text = "te_pa_ca_rb_tie_h_hold"
+				}
+			}
+			te_pa_ca_rb_tie_row = {
+				blockoverride "tie_label" {
+					text = "te_pa_ca_rb_tie_land"
+				}
+				blockoverride "tie_pull" {
+					tooltip = "te_pa_ca_rb_pull_tt"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_c_geo')|0]"
+				}
+				blockoverride "tie_hold" {
+					tooltip = "te_pa_ca_rb_hold_most_tt"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_hd_geo')|=+1]"
+				}
+			}
+			te_pa_ca_rb_tie_row = {
+				blockoverride "tie_label" {
+					text = "te_pa_ca_rb_tie_way"
+				}
+				blockoverride "tie_pull" {
+					tooltip = "te_pa_ca_rb_pull_tt"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_c_prof')|0]"
+				}
+				blockoverride "tie_hold" {
+					tooltip = "te_pa_ca_rb_hold_most_tt"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_hd_prof')|=+1]"
+				}
+			}
+			te_pa_ca_rb_tie_row = {
+				blockoverride "tie_label" {
+					text = "te_pa_ca_rb_tie_heritage"
+				}
+				blockoverride "tie_pull" {
+					tooltip = "te_pa_ca_rb_pull_tt"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_c_cult')|0]"
+				}
+				blockoverride "tie_hold" {
+					tooltip = "te_pa_ca_rb_hold_most_tt"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_hd_cult')|=+1]"
+				}
+			}
+			te_pa_ca_rb_tie_row = {
+				blockoverride "tie_label" {
+					text = "te_pa_ca_rb_tie_habit"
+				}
+				blockoverride "tie_pull" {
+					tooltip = "te_pa_ca_rb_pull_tt"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_c_stick')|0]"
+				}
+			}
 		}
 		te_pa_line = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_hr_cu_on')]"
@@ -1406,7 +1477,7 @@ types te_pa_ca_types
 			blockoverride "heading_toggle" {
 				te_pa_expand_toggle = {
 					onclick = "[GetVariableSystem.Toggle('te_pa_ca_rb_states_closed')]"
-					tooltip = "te_pa_roster_fold_tt"
+					tooltip = "te_pa_ca_rb_states_fold_tt"
 					blockoverride "toggle_closed" {
 						visible = "[GetVariableSystem.Exists('te_pa_ca_rb_states_closed')]"
 					}
@@ -1416,6 +1487,7 @@ types te_pa_ca_types
 				}
 			}
 			blockoverride "heading_text" {
+				position = { 28 0 }
 				text = "te_pa_ca_rb_states_head"
 			}
 		}
@@ -1489,6 +1561,39 @@ types te_pa_ca_types
 					}
 				}
 			}
+		}
+	}
+
+	### One reason in What Holds It Together (te_pa_ca_page_rb_cohesion): its
+	### name, its pull on the bloc's states and how far it holds them. 200 +
+	### 4 + 80 + 4 + 80 = 368 of the column's 480.
+	type te_pa_ca_rb_tie_row = flowcontainer {
+		direction = horizontal
+		spacing = 4
+
+		textbox = {
+			size = { 200 22 }
+			fontsize_min = 13
+			elide = right
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "tie_label" {}
+		}
+		textbox = {
+			size = { 80 22 }
+			fontsize_min = 13
+			elide = right
+			align = right|nobaseline
+			using = te_pa_fontsize_row
+			block "tie_pull" {}
+		}
+		textbox = {
+			size = { 80 22 }
+			fontsize_min = 13
+			elide = right
+			align = right|nobaseline
+			using = te_pa_fontsize_row
+			block "tie_hold" {}
 		}
 	}
 
@@ -2136,7 +2241,8 @@ types te_pa_ca_types
 
 	### A Regional Bloc's directive (step 3; its row the datacontext): the one its seat holds
 	### (te_pa_r_rb_dir, custom loc te_rb_dir_name) or none, what each does on its line's hover,
-	### and the buttons that issue one as a decree at the seat or withdraw it (te_rb_sguis.txt).
+	### and the buttons that issue one or withdraw it (te_rb_sguis.txt). The one in force is drawn pressed
+	### (te_pa_current_mark), its hover the line's: the issuing button's would say only why it can't be issued.
 	type te_pa_ca_page_rb_directive = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -2168,9 +2274,11 @@ types te_pa_ca_types
 
 				flowcontainer = {
 					direction = horizontal
+					ignoreinvisible = yes
 					spacing = 6
 
 				te_rb_act_button = {
+					visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)1' ) )]"
 					datacontext = "[GetScriptedGui('te_rb_dir_pat_sgui')]"
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -2179,7 +2287,17 @@ types te_pa_ca_types
 						text = "te_rb_dir_pat_btn"
 					}
 				}
+				te_pa_current_mark = {
+					blockoverride "mark_size" { size = { 156 28 } }
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)1' )]"
+					tooltip = "te_pa_ca_rb_dir_tt"
+					blockoverride "mark_text" {
+						max_width = 148
+						text = "te_rb_dir_pat_btn"
+					}
+				}
 				te_rb_act_button = {
+					visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)2' ) )]"
 					datacontext = "[GetScriptedGui('te_rb_dir_dev_sgui')]"
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -2188,7 +2306,17 @@ types te_pa_ca_types
 						text = "te_rb_dir_dev_btn"
 					}
 				}
+				te_pa_current_mark = {
+					blockoverride "mark_size" { size = { 156 28 } }
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)2' )]"
+					tooltip = "te_pa_ca_rb_dir_tt"
+					blockoverride "mark_text" {
+						max_width = 148
+						text = "te_rb_dir_dev_btn"
+					}
+				}
 				te_rb_act_button = {
+					visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)3' ) )]"
 					datacontext = "[GetScriptedGui('te_rb_dir_com_sgui')]"
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -2197,17 +2325,37 @@ types te_pa_ca_types
 						text = "te_rb_dir_com_btn"
 					}
 				}
+				te_pa_current_mark = {
+					blockoverride "mark_size" { size = { 156 28 } }
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)3' )]"
+					tooltip = "te_pa_ca_rb_dir_tt"
+					blockoverride "mark_text" {
+						max_width = 148
+						text = "te_rb_dir_com_btn"
+					}
+				}
 				}
 				flowcontainer = {
 					direction = horizontal
+					ignoreinvisible = yes
 					spacing = 6
 
 				te_rb_act_button = {
+					visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)4' ) )]"
 					datacontext = "[GetScriptedGui('te_rb_dir_gar_sgui')]"
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 					tooltip = "te_rb_dir_gar_btn_tt"
 					blockoverride "action_text" {
+						text = "te_rb_dir_gar_btn"
+					}
+				}
+				te_pa_current_mark = {
+					blockoverride "mark_size" { size = { 156 28 } }
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)4' )]"
+					tooltip = "te_pa_ca_rb_dir_tt"
+					blockoverride "mark_text" {
+						max_width = 148
 						text = "te_rb_dir_gar_btn"
 					}
 				}

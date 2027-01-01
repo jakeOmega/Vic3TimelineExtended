@@ -262,7 +262,7 @@ found in the 1800s. Its members adopt one standard of each kind, and each is som
   an AI member it is worth half its relations with the owner, up to 30 for the size of the owner's economy beside the
   largest member's (`te_io_tg`), 20 for an ally or bloc partner, -40 for a rival, and -25 where the voter has such a standard too and an economy at
   least three quarters as large (`te_io_standard_vies`).
-- **Adopted** (`te_io_standard_adopt`), it stays: `te_io_sd_<S>` keeps the year and `te_io_so_<S>` the owner. The owner has 5% prestige for ten
+- **Adopted** (`te_io_standard_adopt`), it stays: `te_io_sd_<S>` keeps the year and `te_io_so_<S>` the owner. The owner has, once for each standard however many unions adopt it (`te_io_hb_<S>`; owner, 2027-01-01), 5% prestige for ten
   years, every other member -5% bureaucracy for two. One that joins later changes over to all of them at once
   (`te_io_catch_up`), so waiting outside saves nothing.
 - **The bonus** grows with each standard and with the members' share of the world's economy, so one union for the world beats several.

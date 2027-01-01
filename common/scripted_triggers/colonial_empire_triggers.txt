@@ -1246,9 +1246,17 @@ colonial_empire_possible_free_subject = {
 # A chartered company or a protectorate has no looser kind of subject to
 # become; its only way out is independence. Vanilla's autonomy cooldown
 # applies, as for da_increase_autonomy_of_subject: the effect leaves the same
-# catalyst, so this and vanilla's action cannot be chained.
+# catalyst, so this and vanilla's action cannot be chained. Nor one promised
+# independence: a dominion has no row here, so the date couldn't be seen.
 colonial_empire_possible_dominion_subject = {
 	colonial_empire_subject_action_base = { CAPITAL = $CAPITAL$ }
+	trigger_if = {
+		limit = { te_sg_runs = yes }
+		custom_tooltip = {
+			text = te_sg_not_promised_tt
+			$CAPITAL$ = { owner = { te_sg_subject_kept = no } }
+		}
+	}
 	custom_tooltip = {
 		text = CE_SUBJECT_CAN_BECOME_DOMINION
 		$CAPITAL$ = {
@@ -1291,11 +1299,13 @@ colonial_empire_holds_no_territory = {
 			var:colonial_empire_colony_count ?= 0
 			var:colonial_empire_eligible_count ?= 0
 		}
-		# Every territory left is promised its independence
+		# Every territory left is promised its independence, and has its own ministers
+		# already: promising alone doesn't hold the bar up
 		AND = {
 			te_sg_runs = yes
 			has_variable = te_sg_open
 			var:te_sg_count_states ?= 0
+			var:te_sg_count_waiting ?= 0
 		}
 	}
 }

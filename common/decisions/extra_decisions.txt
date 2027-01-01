@@ -105,6 +105,11 @@ secularization_campaign = {
 imperial_federation_act_iron_fist = {
 	is_shown = {
 		has_journal_entry = je_colonial_empire
+		# One-shot: the entry concludes on this variable, but only at its next
+		# update, and each further take would stack the permanent modifier. A
+		# revolution's winner inherits the variable (and the modifier is put
+		# back from it, decol_repair_after_civil_war).
+		NOT = { has_variable = imperial_federation_taken }
 	}
 
 	possible = {
@@ -113,6 +118,14 @@ imperial_federation_act_iron_fist = {
 		custom_tooltip = {
 			text = imperial_federation_act_solidified_tt
 			colonial_solidified_months_value >= colonial_empire_federation_months
+		}
+		# An empire that is letting go isn't a federation (te_self_government_triggers.txt)
+		trigger_if = {
+			limit = { te_sg_runs = yes }
+			custom_tooltip = {
+				text = te_sg_none_promised_tt
+				NOT = { has_variable = te_sg_open }
+			}
 		}
 		# Power and scale
 		country_rank >= rank_value:great_power
@@ -181,12 +194,21 @@ imperial_federation_act_iron_fist = {
 imperial_federation_act_civilizing_mission = {
 	is_shown = {
 		has_journal_entry = je_colonial_empire
+		NOT = { has_variable = imperial_federation_taken } # one-shot, as the Iron-Fist Act above
 	}
 
 	possible = {
 		custom_tooltip = {
 			text = imperial_federation_act_solidified_tt
 			colonial_solidified_months_value >= colonial_empire_federation_months
+		}
+		# An empire that is letting go isn't a federation (te_self_government_triggers.txt)
+		trigger_if = {
+			limit = { te_sg_runs = yes }
+			custom_tooltip = {
+				text = te_sg_none_promised_tt
+				NOT = { has_variable = te_sg_open }
+			}
 		}
 		country_rank >= rank_value:great_power
 		any_scope_state = {  # colonial_state_count >= 4, listing the colonies

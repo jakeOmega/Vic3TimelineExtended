@@ -144,16 +144,17 @@ te_rc_refresh_after_grants = {
 # contributions change, since the pool read live is the one that landed.
 te_rc_leader_pulse = {
 	save_scope_as = te_rc_leader
+	# A member that left a standing Commons and founded this one before the entry
+	# or the monthly pulse saw it leave is a leaver all the same.
+	te_rc_detect_leaver = yes
 	# A leader is no member: a member that took the lead drops its marks.
+	# Institutes Left Behind stays: founding a Commons brings no one else's
+	# laboratories back (2027-01-01), and te_rc_monthly_country keeps it fading.
 	remove_variable = te_rc_member
 	remove_variable = te_rc_leader
 	remove_variable = te_rc_contributed
 	remove_variable = te_rc_gross
 	remove_variable = te_rc_production
-	if = {
-		limit = { has_variable = te_rc_ilb_months }
-		te_rc_end_institutes_left_behind = yes
-	}
 	if = {
 		limit = { NOT = { has_journal_entry = je_research_commons } }
 		add_journal_entry = { type = je_research_commons }
@@ -311,8 +312,8 @@ te_rc_entry_ended = {
 	te_rc_detect_leaver = yes
 }
 
-# Country scope: a former member found outside any Commons, penalized only if
-# its Commons still stands. Also the monthly pulse's backstop, should the
+# Country scope: a former member found outside any Commons, or leading one of
+# its own (te_rc_leader_pulse), penalized only if its Commons still stands. Also the monthly pulse's backstop, should the
 # entry not have ended (a revolution's winner outside the bloc, which inherits
 # te_rc_member and te_rc_leader but not the entry's state).
 te_rc_detect_leaver = {
@@ -365,8 +366,8 @@ te_rc_ilb_refresh = {
 	}
 }
 
-# Country scope: Institutes Left Behind ends (run out, or the country joined a
-# Commons again).
+# Country scope: Institutes Left Behind ends (run out, or the country joined
+# another's Commons).
 te_rc_end_institutes_left_behind = {
 	remove_variable = te_rc_ilb_months
 	remove_variable = te_rc_ilb_new

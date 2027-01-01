@@ -81,18 +81,20 @@ te_occ_note_regime_change = {
 		debug_log = "TE_OCC: Regime Change enforced by [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		scope:target_country = { debug_log = "TE_OCC: Regime Change enforced on [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]" }
 	}
-	# The army doesn't blame the government it brings in for this war or an older campaign
-	# (coups_recognition.md). The goal can come long before the peace, so the war's end is
+	# The government it brings in is new, so other countries may refuse it, but not the one
+	# that installed it (coups_recognition.md). The army doesn't blame it for this war or an
+	# older campaign (te_rec_open). The goal can come long before the peace, so the war's end is
 	# told apart from the next lost war's (te_coup_lost_war).
 	if = {
 		limit = {
 			te_coup_on = yes
 			exists = scope:target_country
 		}
+		save_scope_as = te_rec_installer
 		scope:target_country = {
-			set_variable = te_coup_war_old
+			te_rec_open = yes
+			add_to_variable_list = { name = te_rec_settled target = scope:te_rec_installer }
 			set_variable = { name = te_coup_war_ending days = 365 }
-			set_variable = { name = te_coup_campaign_old days = 730 }
 		}
 	}
 }

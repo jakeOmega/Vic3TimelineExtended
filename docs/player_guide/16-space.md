@@ -1475,7 +1475,9 @@ Marineris Colony. The colony moves when the treaty comes into force and stays
 moved when the treaty ends, with its specialization and its discoveries. The
 article costs no influence, and a treaty can carry it once for each colony, in
 either direction, so two countries can swap colonies, or sell one for a Money
-Transfer. It can also be demanded as a war goal, for 5 maneuvers and 10 infamy.
+Transfer. A receiver that breaks the treaty inside its binding period pays 25 to
+50 infamy and up to 100 relations. The article can also be demanded as a war
+goal, for 5 maneuvers and 10 infamy.
 
 AI powers in the race ask for colonies; an AI that holds a colony with no space
 program of its own offers it. Any AI accepts a cession when the rest of the

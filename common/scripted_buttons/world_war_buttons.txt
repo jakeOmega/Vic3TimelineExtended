@@ -471,7 +471,7 @@ ww_wartime_rationing_button = {
 			add = 50
 		}
 		if = {
-			limit = { te_prc_runs = yes }
+			limit = { te_prc_sets_war_rationing = yes }
 			multiply = 0
 		}
 	}
@@ -483,7 +483,7 @@ ww_wartime_rationing_button = {
 			is_at_war = yes
 		}
 		trigger_if = {
-			limit = { te_prc_runs = yes }
+			limit = { te_prc_sets_war_rationing = yes }
 			te_prc_worth_holding = yes
 			te_prc_unlocked = yes
 		}
@@ -491,7 +491,7 @@ ww_wartime_rationing_button = {
 
 	effect = {
 		if = {
-			limit = { te_prc_runs = yes }
+			limit = { te_prc_sets_war_rationing = yes }
 			custom_tooltip = {
 				text = te_prc_to_rationing_tt
 				te_prc_choose_stage = { N = 2 }

@@ -1891,7 +1891,8 @@ the Nuclear Program only with the standing to run a program, below a taboo of
 toward it.
 
 An armed AI proposes Nuclear Arms Limitation when the taboo is 50 or more or
-its arsenal burdens it, at a ceiling of three quarters of the larger arsenal.
+its arsenal burdens it, and no such treaty holds it yet, at a ceiling of three
+quarters of the larger arsenal.
 
 The AI usually declines to answer for a protégé that struck first, never
 withdraws a nuclear umbrella, and demands disarmament or a program freeze from

@@ -34,7 +34,7 @@ LADDER = {
         {RECOVERY: 0.05, ACCESS: 0.01, ABSORBED: -0.01}, {}),
     4: ({COST: -0.4, SPREAD: 0.1, MALARIA: 0.5, FAMILY: -0.2},
         {RECOVERY: 0.05, ACCESS: 0.01, ABSORBED: -0.01}, {AID: 1.0}),
-    5: ({COST: -0.5, SPREAD: 0.1, MALARIA: 0.5, FAMILY: -0.3, PRICE: 0.25},
+    5: ({COST: -0.4, SPREAD: 0.1, MALARIA: 0.5, FAMILY: -0.3, PRICE: 0.25},
         {RECOVERY: 0.05, ACCESS: 0.015, ABSORBED: -0.015}, {AID: 1.0}),
 }
 # What the ladder carried until 2026-11-14 and the census has no use for.
@@ -138,6 +138,28 @@ class TestHealthcareAid(unittest.TestCase):
         body = _entry(self.ARTICLES.read_text(encoding="utf-8-sig"), "healthcare_aid")
         self.assertNotRegex(body, r"\bstate_mortality_mult\b")
         self.assertNotIn("state_death_cause_", body)
+
+
+class InstitutionCostSumsTest(unittest.TestCase):
+    """A bloc's cost cut adds to the provider law's and the language reform's (2027-01-01)."""
+
+    @staticmethod
+    def _cut(path, name, institution):
+        body = _entry((ROOT / path).read_text(encoding="utf-8-sig"), name)
+        return float(re.search(rf"country_institution_cost_institution_{institution}_mult = (-?[\d.]+)", str(body)).group(1))
+
+    def test_the_principles_take_forty_points_at_most(self):
+        for group, tiers, institution in (("education", (3, 4, 5), "schools"), ("healthcare", (4, 5), "health_system"),
+                                          ("internal_trade", (4, 5), "ministry_of_commerce"),
+                                          ("external_trade", (4, 5), "ministry_of_commerce"),
+                                          ("market_unification", (4, 5), "ministry_of_commerce")):
+            for tier in tiers:
+                with self.subTest(group=group, tier=tier):
+                    self.assertEqual(self._cut(PRINCIPLES, f"principle_{group}_{tier}", institution), -0.4)
+
+    def test_the_language_amendments_take_ten(self):
+        for name in ("constructed", "national_script"):
+            self.assertEqual(self._cut("common/amendments/extra_amendments.txt", f"amendment_langreform_{name}", "schools"), -0.1)
 
 
 if __name__ == "__main__":

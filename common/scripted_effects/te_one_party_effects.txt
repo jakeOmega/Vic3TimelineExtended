@@ -15,6 +15,8 @@
 #    te_ops_chosen        the one the party chose over the leader, while .6 asks (timed)
 #    te_ops_mourning      a leader's death is being settled (timed)
 #    te_ops_reseating     the game just seated somebody; .13 looks who should rule (timed)
+#    te_ops_win           what the last war won adds to two targets, 1 to 10; read
+#                         only beside te_ops_war_won
 #    te_ops_style_lock, te_ops_purge_lock   button cooldowns (timed)
 #    te_ops_check         what te_one_party.11 looks at: 1 a congress, 2 a takeover
 #    te_ops_check_who     the character it expects to find in office
@@ -63,6 +65,10 @@ te_ops_close = {
 	remove_variable = te_ops_police
 	remove_variable = te_ops_style
 	remove_variable = te_ops_months
+	if = {
+		limit = { has_variable = te_ops_win }
+		remove_variable = te_ops_win
+	}
 	te_ops_drop_timers = yes
 	te_ops_stop_rewards = yes
 	if = {
@@ -427,8 +433,15 @@ te_ops_cap = {
 
 # Country scope, the new leader in scope:te_ops_new. They take over what backing
 # the last one had, $START$ at most in each pillar, so losing the office never
-# leaves the country with a stronger leader. Personal Rule ends with the person.
+# leaves the country with a stronger leader. Personal Rule ends with the person. Where a
+# plot, a vote, a coup or the like replaced them, a lost war was theirs to answer for and
+# goes with them; after a death it still weighs on the party.
 te_ops_new_leader = {
+	if = {
+		limit = { NOT = { has_variable = te_ops_mourning } }
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_lost }
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_land_lost }
+	}
 	te_ops_clear_leader_marks = yes
 	scope:te_ops_new = { set_variable = te_ops_leads }
 	set_variable = { name = te_ops_months value = 0 }
