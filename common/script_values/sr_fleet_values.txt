@@ -207,6 +207,52 @@ sr_sc_keeper_score = {
 sr_sc_ai_base_levels = { value = 2 }
 sr_sc_ai_max_levels = { value = 10 }
 
+# What an AI pays for a level it places by script (sr_ai_order_space_forces),
+# and what it can spare. A level's week at base prices: Orbital Shipyards'
+# inputs, the fleets' maintenance line and wages; a base's, its Spacers' wages.
+sr_sc_ai_level_week = { value = 150000 }
+sr_pers_ai_level_week = { value = 2000 }
+# Its construction: very high (800 points) and low (200) at the construction
+# market's price, or 100 a point without one.
+sr_ai_point_price = {
+	value = 100
+	if = {
+		limit = { has_variable = te_construction_market_price_stabilizer }
+		value = var:te_construction_market_price_stabilizer
+	}
+}
+sr_sc_ai_level_build = {
+	value = sr_ai_point_price
+	multiply = construction_cost_very_high
+}
+sr_pers_ai_level_build = {
+	value = sr_ai_point_price
+	multiply = construction_cost_low
+}
+# The part of its weekly surplus a level may take, twice that at war, and the
+# surplus of the weeks that pay for building it.
+sr_ai_forces_surplus_week = {
+	value = net_fixed_income
+	multiply = 0.25
+	if = { limit = { is_at_war = yes } multiply = 2 }
+}
+sr_ai_forces_surplus_build = {
+	value = net_fixed_income
+	multiply = 13
+}
+sr_ai_forces_debt_max = { value = 0.25 }
+# State scope. Where a base goes: where the people are, spread out.
+sr_pers_ai_site_rank = {
+	value = state_population
+	if = {
+		limit = { exists = b:building_space_forces_base }
+		subtract = {
+			value = b:building_space_forces_base.level
+			multiply = 200000
+		}
+	}
+}
+
 # Country scope. The AI's cap, and its Space Command levels built and queued.
 sr_sc_ai_cap = {
 	value = sr_sc_ai_base_levels

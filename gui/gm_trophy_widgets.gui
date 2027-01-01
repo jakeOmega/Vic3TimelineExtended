@@ -2294,6 +2294,7 @@ types gm_trophy_widget_types
 				}
 				gm_tr_line = {
 					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_tr_disp_home_owned'), '(CFixedPoint)1' )]"
+					tooltip = "gm_tr_row_home_tt"
 					text = "gm_tr_row_home"
 				}
 			}
@@ -3028,57 +3029,81 @@ types gm_trophy_widget_types
 			ignoreinvisible = yes
 			spacing = 8
 
-			gm_tr_picture = {}
+			### Its picture and status, as a state's own monument has them
+			### (gm_monument_row; ageing spec 2026-10-16 §4.3): a code each.
+			widget = {
+				size = { 108 116 }
+
+				widget = {
+					size = { 96 96 }
+					parentanchor = top|hcenter
+					gm_tr_picture = {}
+				}
+				gm_row_status = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), '(CFixedPoint)2' )]"
+					tooltip = "gm_je_status_upheld_tt"
+					blockoverride "status_texture" {
+						texture = "gfx/interface/icons/gm_icons/status_upheld.dds"
+					}
+					blockoverride "status_word" {
+						text = "gm_status_fits"
+					}
+				}
+				gm_row_status = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), '(CFixedPoint)3' )]"
+					tooltip = "gm_je_status_heritage_tt"
+					blockoverride "status_texture" {
+						texture = "gfx/interface/icons/gm_icons/status_heritage.dds"
+					}
+					blockoverride "status_word" {
+						text = "gm_status_heritage"
+					}
+				}
+				gm_row_status = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), '(CFixedPoint)4' )]"
+					tooltip = "gm_je_status_contested_tt"
+					blockoverride "status_texture" {
+						texture = "gfx/interface/icons/gm_icons/status_contested.dds"
+					}
+					blockoverride "status_word" {
+						text = "gm_status_contested"
+					}
+				}
+			}
 
 			flowcontainer = {
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 2
 
-				gm_tr_line = {
+				gm_row_line = {
 					using = gm_fontsize_heading
 					text = "gm_tr_row_title"
 				}
-				gm_tr_line = {
+				gm_row_line = {
 					text = "gm_mon_row_detail"
 				}
 				### Its unique dedication (signatures spec §3): the parent named on
 				### its own line, what it gives on hover.
-				gm_tr_line = {
+				gm_row_line = {
 					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_tr_disp_has_sig'), '(CFixedPoint)1' )]"
 					tooltip = "gm_tr_sig_tt"
 					text = "gm_tr_row_sig"
 				}
-				### Its status (ageing spec 2026-10-16 §4.3), a code each.
-				gm_tr_line = {
-					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), '(CFixedPoint)2' )]"
-					tooltip = "gm_je_status_upheld_tt"
-					text = "gm_mon_row_status_upheld"
-				}
-				gm_tr_line = {
-					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), '(CFixedPoint)3' )]"
-					tooltip = "gm_je_status_heritage_tt"
-					text = "gm_mon_row_status_heritage"
-				}
-				gm_tr_line = {
-					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), '(CFixedPoint)4' )]"
-					tooltip = "gm_je_status_contested_tt"
-					text = "gm_mon_row_status_contested"
-				}
-				gm_tr_line = {
+				gm_row_line = {
 					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_tr_disp_is_landmark'), '(CFixedPoint)1' )]"
 					tooltip = "gm_tr_row_landmark_tt"
 					text = "gm_row_landmark"
 				}
-				### Its grandeur: its levels and its years, with how the
-				### building sums the levels on hover.
-				gm_tr_line = {
-					tooltip = "gm_mon_row_value_tt"
-					text = "gm_mon_row_value"
-				}
 				### Where it stands, for the journal entry's list (the state
 				### card is in that state already): the instance's override.
 				block "mon_where" {}
+				### Its grandeur: its levels and its years, with how the
+				### building sums the levels on hover.
+				gm_row_line = {
+					tooltip = "gm_mon_row_value_tt"
+					text = "gm_mon_row_value"
+				}
 			}
 		}
 

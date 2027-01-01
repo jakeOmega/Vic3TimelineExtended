@@ -248,6 +248,7 @@ class WordsTest(unittest.TestCase):
     def test_every_motion_has_words(self):
         self.assertEqual(set(re.findall(r"te_io_motion = \{ M = (\d) \}", EFFECTS + SGUIS)), set("1456789"))
         self.assertEqual(self.codes("te_io_motion_t", "te_io_mt"), set(range(1, 12)))  # 10: te_io_relief_effects.txt, 11: te_io_agency_effects.txt
+        self.assertEqual(self.codes("te_io_past_motion_t", "te_io_mt"), set(range(1, 12)))
         self.assertEqual(self.codes("te_io_ev_what", "te_io_ev_mt"), set(range(1, 12)))
         self.assertEqual(self.codes("te_io_ask_what", "te_io_aqm"), set(range(1, 12)) - {2, 3})
 

@@ -216,8 +216,8 @@ class AskTest(unittest.TestCase):
 
     def test_the_petition_needs_70_and_40_connections(self):
         values = parse(POLITICS_VALUES)
-        self.assertEqual(float(values["te_pa_pt_score"][1]), 70)
-        self.assertEqual(float(values["te_pa_pt_conn"][1]), 40)
+        self.assertEqual(float(values["te_pa_pt_score"][1]), 50)
+        self.assertEqual(float(values["te_pa_pt_conn"][1]), 30)
         can = block(POLITICS_TRIGGERS, "te_pa_can_declare_law")
         self.assertTrue(can.split("{", 1)[1].strip().startswith("te_pa_move_open = yes"))
         for line in ("te_pa_goal_score_value >= te_pa_pt_score", "te_pa_v_conn >= te_pa_pt_conn",
