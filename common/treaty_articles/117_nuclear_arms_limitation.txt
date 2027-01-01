@@ -156,18 +156,13 @@ nuclear_arms_limitation = {  # REVIEWED 2026-11-03 (involvement): a shared ceili
 					value = nd_taboo_ai_arms_lopsided_value
 				}
 			}
-			# evaluation_chance does not hold every second treaty: two countries under a ceiling signed a lower one in a
-			# 2026 game (perhaps a renegotiation), so a second cut is held here as well.
+			# evaluation_chance does not keep the article out of every treaty an AI builds, so a second, lower ceiling is
+			# held here as well.
 			if = {
-				limit = {
-					has_variable = nd_treaty_ceiling
-					nd_stockpile > var:nd_treaty_ceiling
-					exists = scope:article.input_quantity
-					scope:article.input_quantity < var:nd_treaty_ceiling
-				}
+				limit = { nd_taboo_ai_arms_again_value < 0 }
 				add = {
 					desc = "nd_taboo_ai_arms_unfinished"
-					value = nd_taboo_arms_ai_unfinished
+					value = nd_taboo_ai_arms_again_value
 				}
 			}
 		}

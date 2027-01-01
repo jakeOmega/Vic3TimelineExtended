@@ -45,7 +45,12 @@ class RarelyUsedSystems(unittest.TestCase):
         self.assertEqual(score(123, 31, rival=True), 0)
         article = block(flat("common/treaty_articles/117_nuclear_arms_limitation.txt"), "inherent_accept_score")
         self.assertIn("value = nd_taboo_ai_arms_lopsided_value", article)
-        self.assertIn("nd_stockpile > var:nd_treaty_ceiling", article)
+        self.assertIn("value = nd_taboo_ai_arms_again_value", article)
+        again = block(values, "nd_taboo_ai_arms_again_value")
+        self.assertIn("scope:article.input_quantity < var:nd_treaty_ceiling", again)
+        self.assertIn("nd_taboo_arms_other_party_is_ai = yes } value = nd_taboo_arms_ai_again }", again)
+        self.assertLessEqual(number["nd_taboo_arms_ai_again"], -1000)
+        self.assertLess(score(123, 8) * number["nd_taboo_arms_ai_between_ais"], -800)
         whole = flat("common/treaty_articles/117_nuclear_arms_limitation.txt")
         self.assertIn("limit = { has_variable = nd_treaty_ceiling } min = var:nd_treaty_ceiling",
                       block(whole, "quantity_input_value"))

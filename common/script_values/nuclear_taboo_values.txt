@@ -156,7 +156,9 @@ nd_taboo_arms_ai_parity_weight = 60	# times the share of our arsenal we would re
 nd_taboo_arms_ai_peer_share = 0.5	# a cut is worth making with a party that holds at least this share of our arsenal ...
 nd_taboo_arms_ai_rival_factor = 2	# ... a rival's warheads counting this many times over
 nd_taboo_arms_ai_lopsided_weight = -100	# times the shortfall: a party with no warheads brings all of it
+nd_taboo_arms_ai_between_ais = 10	# ... times this where the other party is an AI too, so no bundled article outweighs it
 nd_taboo_arms_ai_unfinished = -50	# a lower ceiling before the last treaty's cuts are done
+nd_taboo_arms_ai_again = -1000	# a lower ceiling between two AIs while a treaty ceiling stands
 nd_taboo_un_npt_weight = 8
 nd_taboo_un_cppnm_weight = 4
 nd_taboo_un_tpnw_weight = 6	# the Treaty on the Prohibition of Nuclear Weapons (redesign phase 7, §0.12 item 8)
@@ -1360,7 +1362,33 @@ nd_taboo_ai_arms_lopsided_value = {
 		add = 1
 		min = 0
 		multiply = nd_taboo_arms_ai_lopsided_weight
+		if = {
+			limit = { nd_taboo_arms_other_party_is_ai = yes }
+			multiply = nd_taboo_arms_ai_between_ais
+		}
 		round = yes
+	}
+}
+
+# A lower ceiling while a treaty ceiling stands. Two AIs never agree one: in that 2026 game a second treaty, the sides
+# swapped and four other articles beside it, took the ceiling to 77 with the first still in force. With a player the AI
+# only wants its last cuts done first. Scope: the evaluating country.
+nd_taboo_ai_arms_again_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = nd_treaty_ceiling
+			exists = scope:article.input_quantity
+			scope:article.input_quantity < var:nd_treaty_ceiling
+		}
+		if = {
+			limit = { nd_taboo_arms_other_party_is_ai = yes }
+			value = nd_taboo_arms_ai_again
+		}
+		else_if = {
+			limit = { nd_stockpile > var:nd_treaty_ceiling }
+			value = nd_taboo_arms_ai_unfinished
+		}
 	}
 }
 
