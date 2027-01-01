@@ -1,4 +1,5 @@
 ﻿# Little-known laws and acts (events/te_annals46_events.txt, docs/annals_method.md). All are timed
+# A mortality line has its cause of death beside it (DEATH_CAUSE_TAGS in scripts/analysis/demographics_params.py)
 
 te_annals46_one_roll = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
@@ -92,6 +93,7 @@ te_annals46_hardship_fund = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	country_legitimacy_base_add = 3
 	state_mortality_mult = -0.01
+	state_death_cause_inf_mult = -0.01
 }
 
 te_annals46_own_losses = {
@@ -108,12 +110,14 @@ te_annals46_letters_printed = {
 te_annals46_scheme_kept = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_mortality_mult = -0.02
+	state_death_cause_inf_mult = -0.02
 	country_legitimacy_base_add = -3
 }
 
 te_annals46_means_test = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_mortality_mult = -0.01
+	state_death_cause_inf_mult = -0.01
 }
 
 te_annals46_clearing = {
