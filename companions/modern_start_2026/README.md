@@ -66,7 +66,8 @@ What is in it:
 - **UN, climate, space and expectations:** the UN with its members, permanent five and conventions, 1.4 °C of warming, who did what
   in space, no collapse of today's overseas territories, and people who expect the living standards they have. Defense treaties
   outside NATO, Russia's alliance among them ([docs/systems_method.md](docs/systems_method.md)).
-- **Organizations:** NATO, the CSTO, ASEAN and the African Union in the main mod's International Organizations, which this start
+- **Organizations:** NATO, the CSTO, ASEAN, the African Union, ANZUS, Five Eyes, the Gulf Cooperation Council, Mercosur, RCEP and the
+  Red Cross in the main mod's International Organizations, which this start
   switches on whatever the game rule says ([docs/organizations_method.md](docs/organizations_method.md)).
 - **Disputes in motion** as events: Venezuela's claim on Guyana, the Nile dam, the treaty of Armenia and Azerbaijan,
   southern Yemen, the return to the Moon, and Bougainville
