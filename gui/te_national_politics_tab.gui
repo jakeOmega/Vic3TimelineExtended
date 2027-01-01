@@ -251,7 +251,8 @@ types te_national_politics_widget_types
 				}
 				te_nation_row = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_jud_paper'), '(CFixedPoint)0' )]"
-					text = "te_nation_jud_ceiling_paper_row"
+					text = "te_np_jud_ceiling_paper_row"
+					tooltip = "te_np_jud_ceiling_paper_tt"
 				}
 				te_nation_row = {
 					text = "te_np_jud_growth_row"
@@ -301,6 +302,7 @@ types te_national_politics_widget_types
 			te_nation_note = {
 				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_state'), '(CFixedPoint)0' )]"
 				text = "te_np_lc_no_court"
+				tooltip = "te_np_lc_no_court_tt"
 			}
 			te_nation_note = {
 				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_state'), '(CFixedPoint)1' )]"
@@ -804,7 +806,7 @@ types te_national_politics_widget_types
 				}
 
 				### The drag or cohesion each law would make of today's figure, before relief;
-				### each bar its size, the figure signed.
+				### each bar its size, the figure signed (a drag red, cohesion green).
 				te_np_card_subheader = {
 					text = "te_np_sub_by_law"
 				}
@@ -1005,6 +1007,11 @@ types te_national_politics_widget_types
 
 				te_np_card_subheader = {
 					text = "te_np_sub_effects"
+				}
+				### An empty pool under a law with no modifier holds none of the three.
+				te_nation_note = {
+					visible = "[Not( Or( Country.HasTimedModifier('te_automation_displacement'), Or( Country.HasTimedModifier('te_automation_robot_tax'), Country.HasTimedModifier('te_automation_dividend') ) ) )]"
+					text = "te_np_auto_no_effects"
 				}
 				### The three scaled modifiers at their current scale (also in
 				### the Nation tab's Economy list).

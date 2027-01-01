@@ -160,6 +160,11 @@ class WiringTest(unittest.TestCase):
         for sgui in ("te_pa_di_stop_sgui", "te_pa_di_up_sgui", "te_pa_di_down_sgui", "te_pa_di_open_sgui"):
             self.assertIn(f"GetScriptedGui('{sgui}')", widget)
         self.assertEqual(widget.count("te_pa_di_covert_panel = {}"), 1)
+        # With no free slot the picker still lists the actors, each Investigate grayed with its reason.
+        pick = widget[widget.index("type te_pa_di_pick_row ="):]
+        pick = pick[:pick.index("\n\t}\n")]
+        self.assertRegex(pick, r'''\t\tvisible = "\[GetScriptedGui\('te_pa_di_pick_listed_sgui'\)\.IsShown''')
+        self.assertRegex(pick, r'enabled = "\[ScriptedGui\.IsValid')
         for rows in ("te_pa_rows", "te_pa_ma_rows", "te_pa_ca_rows"):
             self.assertEqual(widget.count(f"GetList('{rows}')"), 2, rows)
 

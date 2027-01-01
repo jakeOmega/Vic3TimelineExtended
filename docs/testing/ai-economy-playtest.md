@@ -161,7 +161,7 @@ technologies already grant, and the tile's breakdown shows it.
 
 | Check | Expect | If it fails |
 |---|---|---|
-| **The AI builds it.** Observer run to about 1900; count AI Public Housing levels in the states with the highest crowding ratio (`building="building_public_housing"` records under `building_manager` in a plain-text save). | Some levels in the most crowded states, none in states below their threshold. | None anywhere: the construction AI ignores the value (`scripting_best_practices.md` § AI and Cost-Only Buildings); add a monthly AI pass that queues a level in the most crowded state with `start_building_construction`, as the Grid Transfer Station's does. |
+| **The AI builds it.** Observer run to about 1900; count AI Public Housing levels in the states with the highest crowding ratio (`building="building_public_housing"` records under `building_manager` in a plain-text save). | Some levels in the most crowded states, none in states below their threshold. | None anywhere: the construction pass (`te_ai_build_pass_queue_public_housing`, since 2027-01-01) never reaches its last entry; move Public Housing up its order. |
 
 ## Harness run, 2026-11-11 (1.15.1)
 

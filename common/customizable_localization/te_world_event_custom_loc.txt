@@ -122,12 +122,8 @@ te_wp_ours_tag = {
 	type = character
 	random_valid = no
 	text = {
-		trigger = { owner ?= { is_player = yes } has_variable = te_wp_pct }
-		localization_key = te_wp_ours_short
-	}
-	text = {
 		trigger = { owner ?= { is_player = yes } }
-		localization_key = te_wp_ours_out
+		localization_key = te_wp_ours_short
 	}
 	text = {
 		trigger = { always = yes }

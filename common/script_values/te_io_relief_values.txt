@@ -127,6 +127,14 @@ te_io_rc_giving = {
 		multiply = te_io_sa_means
 	}
 }
+# The same on the Red Cross's page, for the pressed button: a country whose overlord brought it gives nothing. Scope: country.
+te_io_rc_giving_pressed = {
+	value = 0
+	if = {
+		limit = { te_io_rc_own_seat_now = yes }
+		value = te_io_rc_giving
+	}
+}
 # A share, in thousandths of a member's economy a year: as asked, and as limited. Scope: organization with an appeal.
 te_io_rc_people = {
 	value = 0

@@ -1858,7 +1858,7 @@ st_res_ai_seed_policies_effect = {
 # week. Country scope; weekly pulse only, after st_res_ai_seed_policies_effect.
 #
 # While the AI can afford to (st_res_ai_wants_stockpile: no default, no loans,
-# and a quarter of its gold reserves' limit in hand to start), its six military
+# and a tenth of its gold reserves' limit in hand and a surplus to start), its six military
 # goods run the Stockpile policy on the Stockpile preset: buy at or near base
 # price in peace, release into a war's price spike. When it cannot, they go
 # back to Stabilize Prices on Conservative, where seeding put them. Grain and

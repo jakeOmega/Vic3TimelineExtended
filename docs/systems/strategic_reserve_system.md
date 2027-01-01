@@ -478,7 +478,7 @@ Reserve policies close that second gap without giving the AI a UI path. `st_res_
 
 | Stance (`st_res_ai_stance`) | When | Military goods |
 |---|---|---|
-| 1 Stockpile | `st_res_ai_wants_stockpile`: not in default, not taking loans, and either already stockpiling or holding at least `st_res_ai_stockpile_min_reserves` (25%) of its gold reserves' limit | Stockpile policy on the Stockpile preset: buy at or below +5%, sell above +20% at war |
+| 1 Stockpile | `st_res_ai_wants_stockpile`: not in default, not taking loans, and either already stockpiling or with a weekly surplus and holding at least `st_res_ai_stockpile_min_reserves` (25%) of its gold reserves' limit | Stockpile policy on the Stockpile preset: buy at or below +5%, sell above +20% at war |
 | 2 Stabilize (absent reads as 2) | otherwise | Stabilize Prices on Conservative, where seeding put them |
 
 Grain, chemicals and conductive metals stay on Stabilize Prices on Conservative throughout. Starting to stockpile needs money in hand, carrying on only needs no borrowing, so a treasury near the line does not flip the stance week to week. The goods are rewritten only when the stance changes, so a settled AI pays a trigger and a comparison a week; each change logs a `TE_ST_RES:` line. A locked good is set too, ready for the week it unlocks (the evaluator treats it as Manual until then).

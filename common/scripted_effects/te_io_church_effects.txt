@@ -223,7 +223,7 @@ te_io_ch_ai_move = {
 			}
 			random = {
 				chance = 25
-				te_io_motion = { M = 5 }
+				te_io_ai_motion = { M = 5 }
 			}
 		}
 	}

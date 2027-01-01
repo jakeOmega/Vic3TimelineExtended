@@ -944,6 +944,9 @@ Punjab and eastern Bengal. If you answer "not yet", much of India turns against 
 and the question returns in a year. If you stay in Palestine or on the canal, or suspend the
 Gold Coast's constitution, the question returns once, after two years. If you join NATO, your subjects join with you.
 
+**Building Licenses** halve what goes into your investment pool until the end of 1950, and fade away by November 1954. Your
+investors build about half as much meanwhile, so what you want early your government has to build. Laissez-Faire ends them at once.
+
 ### France
 
 Your government spans Communists, Socialists and Christian Democrats. Who sits in
@@ -1346,6 +1349,17 @@ mod's rules while their own events are still to come.
 ### Never
 
 The AI never forms Scandinavia. You still can.
+
+### What a planned economy does
+
+An AI country with a Command Economy, such as the Soviet Union, spends money it can't
+use otherwise on Construction Sectors and on its best-earning factories and mines. In a country
+of yours nobody does that for you: watch the treasury and keep your queue full.
+
+### Reserves go home
+
+An AI country that is at peace sends its reserves home after six months. Yours stay called
+up until you stand them down.
 
 ### Nations nobody can form
 
