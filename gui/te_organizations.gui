@@ -3248,7 +3248,7 @@ types te_organizations_types
 			}
 		}
 
-		### A league's page: how much of the world its cause has, and a mark at the share it wins at (te_io_lg_close_at, 90%).
+		### A league's page: how much of the world its cause has, and a mark at the share it wins at (te_io_lg_at: 90%, 95% for abolition).
 		flowcontainer = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_cause'), '(CFixedPoint)1' )]"
 			direction = vertical
@@ -3293,6 +3293,13 @@ types te_organizations_types
 					icon = {
 						visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_lg_mark_on'), '(CFixedPoint)1' )]"
 						position = { 596 0 }
+						size = { 3 21 }
+						texture = "gfx/interface/backgrounds/white.dds"
+						color = { 0.94 0.90 0.80 1.0 }
+					}
+					icon = {
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_lg_mark_on'), '(CFixedPoint)2' )]"
+						position = { 629 0 }
 						size = { 3 21 }
 						texture = "gfx/interface/backgrounds/white.dds"
 						color = { 0.94 0.90 0.80 1.0 }
@@ -5036,6 +5043,92 @@ types te_organizations_types
 				}
 				blockoverride "view_text" {
 					text = "te_io_lg_c_5"
+				}
+			}
+		}
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_pk_6_now'), '(CFixedPoint)1' )]"
+			direction = horizontal
+			spacing = 8
+
+			te_lum_view_button = {
+				blockoverride "view_size" {
+					size = { 180 34 }
+				}
+				blockoverride "view_datacontext" {
+					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)66' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_lg_k_now'), '(CFixedPoint)6' )]"
+					tooltip = "te_io_lg_c_6_tt"
+				}
+				blockoverride "view_text" {
+					text = "te_io_lg_c_6"
+				}
+			}
+			te_lum_view_button = {
+				blockoverride "view_size" {
+					size = { 220 34 }
+				}
+				blockoverride "view_datacontext" {
+					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)67' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_lg_k_now'), '(CFixedPoint)7' )]"
+					tooltip = "te_io_lg_c_7_tt"
+				}
+				blockoverride "view_text" {
+					text = "te_io_lg_c_7"
+				}
+			}
+			te_lum_view_button = {
+				blockoverride "view_size" {
+					size = { 180 34 }
+				}
+				blockoverride "view_datacontext" {
+					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)68' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_lg_k_now'), '(CFixedPoint)8' )]"
+					tooltip = "te_io_lg_c_8_tt"
+				}
+				blockoverride "view_text" {
+					text = "te_io_lg_c_8"
+				}
+			}
+			te_lum_view_button = {
+				blockoverride "view_size" {
+					size = { 180 34 }
+				}
+				blockoverride "view_datacontext" {
+					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)69' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_lg_k_now'), '(CFixedPoint)9' )]"
+					tooltip = "te_io_lg_c_9_tt"
+				}
+				blockoverride "view_text" {
+					text = "te_io_lg_c_9"
+				}
+			}
+			te_lum_view_button = {
+				blockoverride "view_size" {
+					size = { 180 34 }
+				}
+				blockoverride "view_datacontext" {
+					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)70' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_lg_k_now'), '(CFixedPoint)10' )]"
+					tooltip = "te_io_lg_c_10_tt"
+				}
+				blockoverride "view_text" {
+					text = "te_io_lg_c_10"
 				}
 			}
 		}

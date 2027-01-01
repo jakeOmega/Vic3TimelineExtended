@@ -451,6 +451,26 @@ te_io_name = {
 		localization_key = te_io_nm_606
 	}
 	text = {
+		trigger = { var:te_io_nm = 607 }
+		localization_key = te_io_nm_607
+	}
+	text = {
+		trigger = { var:te_io_nm = 608 }
+		localization_key = te_io_nm_608
+	}
+	text = {
+		trigger = { var:te_io_nm = 609 }
+		localization_key = te_io_nm_609
+	}
+	text = {
+		trigger = { var:te_io_nm = 611 }
+		localization_key = te_io_nm_611
+	}
+	text = {
+		trigger = { var:te_io_nm = 612 }
+		localization_key = te_io_nm_612
+	}
+	text = {
 		trigger = { var:te_io_nm = 605 }
 		localization_key = te_io_nm_605
 	}
@@ -1070,6 +1090,26 @@ te_io_ev_name = {
 	text = {
 		trigger = { var:te_io_ev_nm ?= 606 }
 		localization_key = te_io_nm_606
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 607 }
+		localization_key = te_io_nm_607
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 608 }
+		localization_key = te_io_nm_608
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 609 }
+		localization_key = te_io_nm_609
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 611 }
+		localization_key = te_io_nm_611
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 612 }
+		localization_key = te_io_nm_612
 	}
 	text = {
 		trigger = { var:te_io_ev_nm ?= 605 }
@@ -2178,6 +2218,26 @@ te_io_kind_t = {
 	text = {
 		trigger = { var:te_io_lg ?= 5 }
 		localization_key = te_io_lg_c_5
+	}
+	text = {
+		trigger = { var:te_io_lg ?= 6 }
+		localization_key = te_io_lg_c_6
+	}
+	text = {
+		trigger = { var:te_io_lg ?= 7 }
+		localization_key = te_io_lg_c_7
+	}
+	text = {
+		trigger = { var:te_io_lg ?= 8 }
+		localization_key = te_io_lg_c_8
+	}
+	text = {
+		trigger = { var:te_io_lg ?= 9 }
+		localization_key = te_io_lg_c_9
+	}
+	text = {
+		trigger = { var:te_io_lg ?= 10 }
+		localization_key = te_io_lg_c_10
 	}
 	text = {
 		trigger = { te_io_is_relief = yes }
@@ -7082,6 +7142,10 @@ te_io_gives_6_t = {
 		localization_key = te_io_gives_6_pm
 	}
 	text = {
+		trigger = { te_io_lg_no_rival = yes }
+		localization_key = te_io_gives_6_b_s
+	}
+	text = {
 		trigger = { te_io_is_league = yes }
 		localization_key = te_io_gives_6_s
 	}
@@ -7114,6 +7178,14 @@ te_io_acts_6_t = {
 		localization_key = te_io_acts_6_pm
 	}
 	text = {
+		trigger = { var:te_io_lg ?= 7 }
+		localization_key = te_io_acts_6_b_s
+	}
+	text = {
+		trigger = { te_io_lg_no_rival = yes }
+		localization_key = te_io_acts_6_b_s
+	}
+	text = {
 		trigger = { te_io_is_league = yes }
 		localization_key = te_io_acts_6_s
 	}
@@ -7141,6 +7213,26 @@ te_io_lg_laws_t = {
 	text = {
 		trigger = { var:te_io_lg ?= 4 }
 		localization_key = te_io_lg_laws_4
+	}
+	text = {
+		trigger = { var:te_io_lg ?= 6 }
+		localization_key = te_io_lg_laws_6
+	}
+	text = {
+		trigger = { var:te_io_lg ?= 7 }
+		localization_key = te_io_lg_laws_7
+	}
+	text = {
+		trigger = { var:te_io_lg ?= 8 }
+		localization_key = te_io_lg_laws_8
+	}
+	text = {
+		trigger = { var:te_io_lg ?= 9 }
+		localization_key = te_io_lg_laws_9
+	}
+	text = {
+		trigger = { var:te_io_lg ?= 10 }
+		localization_key = te_io_lg_laws_10
 	}
 }
 # How it ends, if it can.
@@ -7176,6 +7268,14 @@ te_io_lg_about_t = {
 		localization_key = te_io_pm_line_tt
 	}
 	text = {
+		trigger = { var:te_io_lg ?= 7 }
+		localization_key = te_io_lg_line_fe_tt
+	}
+	text = {
+		trigger = { var:te_io_lg ?= 8 }
+		localization_key = te_io_lg_line_ab_tt
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_lg_line_tt
 	}
@@ -7191,6 +7291,10 @@ te_io_lg_line_t = {
 	text = {
 		trigger = { var:te_io_lg ?= 3 }
 		localization_key = te_io_lg_line_faith
+	}
+	text = {
+		trigger = { OR = { var:te_io_lg ?= 7 var:te_io_lg ?= 9 } }
+		localization_key = te_io_lg_line_laws
 	}
 	text = {
 		trigger = { always = yes }

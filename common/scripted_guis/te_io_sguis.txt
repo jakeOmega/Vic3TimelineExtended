@@ -828,6 +828,26 @@ te_io_pick_sgui = {
 				te_io_lg_pick_cause = { C = 5 }
 			}
 			else_if = {
+				limit = { scope:op = 66 }
+				te_io_lg_pick_cause = { C = 6 }
+			}
+			else_if = {
+				limit = { scope:op = 67 }
+				te_io_lg_pick_cause = { C = 7 }
+			}
+			else_if = {
+				limit = { scope:op = 68 }
+				te_io_lg_pick_cause = { C = 8 }
+			}
+			else_if = {
+				limit = { scope:op = 69 }
+				te_io_lg_pick_cause = { C = 9 }
+			}
+			else_if = {
+				limit = { scope:op = 70 }
+				te_io_lg_pick_cause = { C = 10 }
+			}
+			else_if = {
 				limit = { scope:op = 31 }
 				te_io_pick_region = { R = 1 }
 			}

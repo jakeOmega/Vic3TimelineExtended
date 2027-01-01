@@ -2439,6 +2439,7 @@ te_io_lg_bar_on = {
 te_io_lg_mark_on = {
 	value = 0
 	if = { limit = { te_io_lg_can_win = yes } value = 1 }
+	if = { limit = { te_io_lg_can_win = yes var:te_io_lg = 8 } value = 2 }
 }
 te_io_jp_bar_on = {
 	value = 0

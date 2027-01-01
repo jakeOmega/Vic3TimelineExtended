@@ -11,11 +11,11 @@
 #   te_io_lg_w   the share of the world its cause has, in percent: the mean of te_io_lg_p, people, and te_io_lg_g,
 #                economies, each once a year; te_io_lg_0 is what it was at the founding
 #   te_io_lg_x   it has won; te_io_lg_old, it is older than the game (the Holy Alliance)
-# On a country: te_io_v_lg1 to te_io_v_lg4, te_io_v_xlg1 to te_io_v_xlg4, te_io_v_lgc and te_io_v_t1 to te_io_v_t4 with their te_io_a_
+# On a country: te_io_v_lg<n>, te_io_v_xlg<n> and te_io_v_t<n> for each cause, te_io_v_lgl, the legitimacy of its strongest, and te_io_v_lgc, with their te_io_a_
 #   (te_io_apply): its leagues' bonuses, the campaigns in it, what it pays for its leagues' own, and the tide of each
-#   cause; te_io_lg_j_1 to te_io_lg_j_4, the year it joined one; te_io_lg_k, the cause picked on the founding page.
+#   cause; te_io_lg_j_<n>, the year it joined one; te_io_lg_k, the cause picked on the founding page.
 # Global: te_io_lg_holy, for a game's first months in 1836 (common/history/extra_history.txt); te_io_lg_tides, some country
-# may feel a tide.
+# may feel a tide; te_io_lg_freed, a league for abolition has won.
 # ============================================================================
 
 # ---- founding ---------------------------------------------------------------
@@ -38,15 +38,37 @@ te_io_lg_draft = {
 		set_variable = { name = te_io_lg_0 value = var:te_io_lg_w }
 	}
 }
-# Its emblem by its cause: the helmet, the ballot box, the dove (peace has it too), the quill. Scope: organization, a draft.
+# Its emblem by its cause: the helmet, the ballot box (the vote has it too), the dove (peace has it too), the hands that break
+# free, the coins, the sheaf of grain, the scales, and the quill. Scope: organization, a draft.
 te_io_lg_emblem = {
 	if = {
 		limit = { var:te_io_lg ?= 1 }
 		set_variable = { name = te_io_em value = 5 }
 	}
 	else_if = {
-		limit = { var:te_io_lg ?= 2 }
+		limit = {
+			OR = {
+				var:te_io_lg ?= 2
+				var:te_io_lg ?= 9
+			}
+		}
 		set_variable = { name = te_io_em value = 14 }
+	}
+	else_if = {
+		limit = { var:te_io_lg ?= 6 }
+		set_variable = { name = te_io_em value = 8 }
+	}
+	else_if = {
+		limit = { var:te_io_lg ?= 7 }
+		set_variable = { name = te_io_em value = 7 }
+	}
+	else_if = {
+		limit = { var:te_io_lg ?= 8 }
+		set_variable = { name = te_io_em value = 6 }
+	}
+	else_if = {
+		limit = { var:te_io_lg ?= 10 }
+		set_variable = { name = te_io_em value = 2 }
 	}
 	else_if = {
 		limit = {
@@ -148,6 +170,38 @@ te_io_lg_ai_pick = {
 		1 = {
 			trigger = { te_io_lg_ai_open = { C = 5 } }
 			set_variable = { name = te_io_lg_k value = 5 }
+		}
+		1 = {
+			trigger = {
+				has_technology_researched = socialism
+				te_io_lg_ai_open = { C = 6 }
+			}
+			set_variable = { name = te_io_lg_k value = 6 }
+		}
+		1 = {
+			trigger = {
+				has_technology_researched = international_trade
+				te_io_lg_ai_open = { C = 7 }
+			}
+			set_variable = { name = te_io_lg_k value = 7 }
+		}
+		1 = {
+			trigger = {
+				te_io_lg_slaves_left = yes
+				te_io_lg_ai_open = { C = 8 }
+			}
+			set_variable = { name = te_io_lg_k value = 8 }
+		}
+		1 = {
+			trigger = { te_io_lg_ai_open = { C = 9 } }
+			set_variable = { name = te_io_lg_k value = 9 }
+		}
+		1 = {
+			trigger = {
+				has_technology_researched = international_trade
+				te_io_lg_ai_open = { C = 10 }
+			}
+			set_variable = { name = te_io_lg_k value = 10 }
 		}
 	}
 }
@@ -268,7 +322,7 @@ te_io_lg_year = {
 				if = {
 					limit = {
 						te_io_lg_can_win = yes
-						var:te_io_lg_w >= te_io_lg_close_at
+						var:te_io_lg_w >= te_io_lg_at
 					}
 					add_to_temporary_list = te_io_lg_done
 				}
@@ -287,6 +341,10 @@ te_io_lg_year = {
 te_io_lg_win = {
 	set_variable = { name = te_io_lg_x value = 1 }
 	if = {
+		limit = { var:te_io_lg ?= 8 }
+		set_global_variable = { name = te_io_lg_freed value = 1 }
+	}
+	if = {
 		limit = { has_variable_list = te_io_m }
 		every_in_list = {
 			variable = te_io_m
@@ -295,6 +353,11 @@ te_io_lg_win = {
 			te_io_lg_honor = { C = 2 }
 			te_io_lg_honor = { C = 3 }
 			te_io_lg_honor = { C = 4 }
+			te_io_lg_honor = { C = 6 }
+			te_io_lg_honor = { C = 7 }
+			te_io_lg_honor = { C = 8 }
+			te_io_lg_honor = { C = 9 }
+			te_io_lg_honor = { C = 10 }
 			if = {
 				limit = { is_player = yes }
 				te_io_tell = { MSG = te_io_msg_cause_won }
@@ -357,6 +420,11 @@ te_io_lg_tides_feel = {
 	set_variable = { name = te_io_v_t2 value = 0 }
 	set_variable = { name = te_io_v_t3 value = 0 }
 	set_variable = { name = te_io_v_t4 value = 0 }
+	set_variable = { name = te_io_v_t6 value = 0 }
+	set_variable = { name = te_io_v_t7 value = 0 }
+	set_variable = { name = te_io_v_t8 value = 0 }
+	set_variable = { name = te_io_v_t9 value = 0 }
+	set_variable = { name = te_io_v_t10 value = 0 }
 	if = {
 		limit = {
 			te_io_on = yes
@@ -377,6 +445,11 @@ te_io_lg_tides_feel = {
 						te_io_lg_tide_in = { C = 2 }
 						te_io_lg_tide_in = { C = 3 }
 						te_io_lg_tide_in = { C = 4 }
+						te_io_lg_tide_in = { C = 6 }
+						te_io_lg_tide_in = { C = 7 }
+						te_io_lg_tide_in = { C = 8 }
+						te_io_lg_tide_in = { C = 9 }
+						te_io_lg_tide_in = { C = 10 }
 					}
 				}
 			}
@@ -386,10 +459,20 @@ te_io_lg_tides_feel = {
 	te_io_apply = { N = t2 }
 	te_io_apply = { N = t3 }
 	te_io_apply = { N = t4 }
+	te_io_apply = { N = t6 }
+	te_io_apply = { N = t7 }
+	te_io_apply = { N = t8 }
+	te_io_apply = { N = t9 }
+	te_io_apply = { N = t10 }
 	te_io_lg_tide_tidy = { N = t1 }
 	te_io_lg_tide_tidy = { N = t2 }
 	te_io_lg_tide_tidy = { N = t3 }
 	te_io_lg_tide_tidy = { N = t4 }
+	te_io_lg_tide_tidy = { N = t6 }
+	te_io_lg_tide_tidy = { N = t7 }
+	te_io_lg_tide_tidy = { N = t8 }
+	te_io_lg_tide_tidy = { N = t9 }
+	te_io_lg_tide_tidy = { N = t10 }
 }
 te_io_lg_tide_in = {
 	if = {
@@ -414,11 +497,22 @@ te_io_lg_zero = {
 	set_variable = { name = te_io_v_lg2 value = 0 }
 	set_variable = { name = te_io_v_lg3 value = 0 }
 	set_variable = { name = te_io_v_lg4 value = 0 }
+	set_variable = { name = te_io_v_lg6 value = 0 }
+	set_variable = { name = te_io_v_lg7 value = 0 }
+	set_variable = { name = te_io_v_lg8 value = 0 }
+	set_variable = { name = te_io_v_lg9 value = 0 }
+	set_variable = { name = te_io_v_lg10 value = 0 }
 	set_variable = { name = te_io_v_xlg1 value = 0 }
 	set_variable = { name = te_io_v_xlg2 value = 0 }
 	set_variable = { name = te_io_v_xlg3 value = 0 }
 	set_variable = { name = te_io_v_xlg4 value = 0 }
+	set_variable = { name = te_io_v_xlg6 value = 0 }
+	set_variable = { name = te_io_v_xlg7 value = 0 }
+	set_variable = { name = te_io_v_xlg8 value = 0 }
+	set_variable = { name = te_io_v_xlg9 value = 0 }
+	set_variable = { name = te_io_v_xlg10 value = 0 }
 	set_variable = { name = te_io_v_lgc value = 0 }
+	set_variable = { name = te_io_v_lgl value = 0 }
 	set_variable = { name = te_io_v_lg5 value = 0 }
 	set_variable = { name = te_io_v_xlg5 value = 0 }
 	set_variable = { name = te_io_v_pmb value = 0 }
@@ -431,8 +525,18 @@ te_io_lg_seat = {
 		te_io_lg_take = { N = lg2 C = 2 V = te_io_power_6 }
 		te_io_lg_take = { N = lg3 C = 3 V = te_io_power_6 }
 		te_io_lg_take = { N = lg4 C = 4 V = te_io_power_6 }
+		te_io_lg_take = { N = lg6 C = 6 V = te_io_power_6 }
+		te_io_lg_take = { N = lg7 C = 7 V = te_io_power_6 }
+		te_io_lg_take = { N = lg8 C = 8 V = te_io_power_6 }
+		te_io_lg_take = { N = lg9 C = 9 V = te_io_power_6 }
+		te_io_lg_take = { N = lg10 C = 10 V = te_io_power_6 }
 		te_io_lg_take = { N = lg5 C = 5 V = te_io_power_6 }
 		te_io_lg_take = { N = pmh C = 5 V = te_io_pm_honor }
+		# However many leagues it sits in, the strongest alone gives legitimacy.
+		if = {
+			limit = { var:te_io_v_lgl < scope:te_io_o.te_io_power_6 }
+			set_variable = { name = te_io_v_lgl value = scope:te_io_o.te_io_power_6 }
+		}
 		if = {
 			limit = { scope:te_io_o = { te_io_is_peace = yes } }
 			set_variable = { name = te_io_v_pmb value = 1 }
@@ -456,6 +560,11 @@ te_io_lg_struck = {
 		te_io_lg_take = { N = xlg2 C = 2 V = te_io_lg_push }
 		te_io_lg_take = { N = xlg3 C = 3 V = te_io_lg_push }
 		te_io_lg_take = { N = xlg4 C = 4 V = te_io_lg_push }
+		te_io_lg_take = { N = xlg6 C = 6 V = te_io_lg_push }
+		te_io_lg_take = { N = xlg7 C = 7 V = te_io_lg_push }
+		te_io_lg_take = { N = xlg8 C = 8 V = te_io_lg_push }
+		te_io_lg_take = { N = xlg9 C = 9 V = te_io_lg_push }
+		te_io_lg_take = { N = xlg10 C = 10 V = te_io_lg_push }
 		te_io_lg_take = { N = xlg5 C = 5 V = te_io_lg_push }
 	}
 }
@@ -473,11 +582,22 @@ te_io_lg_put = {
 	te_io_apply = { N = lg2 }
 	te_io_apply = { N = lg3 }
 	te_io_apply = { N = lg4 }
+	te_io_apply = { N = lg6 }
+	te_io_apply = { N = lg7 }
+	te_io_apply = { N = lg8 }
+	te_io_apply = { N = lg9 }
+	te_io_apply = { N = lg10 }
 	te_io_apply = { N = xlg1 }
 	te_io_apply = { N = xlg2 }
 	te_io_apply = { N = xlg3 }
 	te_io_apply = { N = xlg4 }
+	te_io_apply = { N = xlg6 }
+	te_io_apply = { N = xlg7 }
+	te_io_apply = { N = xlg8 }
+	te_io_apply = { N = xlg9 }
+	te_io_apply = { N = xlg10 }
 	te_io_apply = { N = lgc }
+	te_io_apply = { N = lgl }
 	te_io_apply = { N = lg5 }
 	te_io_apply = { N = xlg5 }
 	te_io_apply = { N = pmb }
@@ -486,6 +606,11 @@ te_io_lg_put = {
 	te_io_lg_since = { C = 2 }
 	te_io_lg_since = { C = 3 }
 	te_io_lg_since = { C = 4 }
+	te_io_lg_since = { C = 6 }
+	te_io_lg_since = { C = 7 }
+	te_io_lg_since = { C = 8 }
+	te_io_lg_since = { C = 9 }
+	te_io_lg_since = { C = 10 }
 }
 # Since when it has sat in a league for cause $C$.
 te_io_lg_since = {
@@ -544,10 +669,20 @@ te_io_lg_teardown = {
 		te_io_lg_end_tide = { N = t2 }
 		te_io_lg_end_tide = { N = t3 }
 		te_io_lg_end_tide = { N = t4 }
+		te_io_lg_end_tide = { N = t6 }
+		te_io_lg_end_tide = { N = t7 }
+		te_io_lg_end_tide = { N = t8 }
+		te_io_lg_end_tide = { N = t9 }
+		te_io_lg_end_tide = { N = t10 }
 		te_io_var_forget = { N = te_io_lg_j_1 }
 		te_io_var_forget = { N = te_io_lg_j_2 }
 		te_io_var_forget = { N = te_io_lg_j_3 }
 		te_io_var_forget = { N = te_io_lg_j_4 }
+		te_io_var_forget = { N = te_io_lg_j_6 }
+		te_io_var_forget = { N = te_io_lg_j_7 }
+		te_io_var_forget = { N = te_io_lg_j_8 }
+		te_io_var_forget = { N = te_io_lg_j_9 }
+		te_io_var_forget = { N = te_io_lg_j_10 }
 		te_io_var_forget = { N = te_io_lg_k }
 		te_io_var_forget = { N = te_io_pm_y }
 		te_io_var_forget = { N = te_io_pm_w }
@@ -561,6 +696,10 @@ te_io_lg_teardown = {
 	if = {
 		limit = { has_global_variable = te_io_lg_tides }
 		remove_global_variable = te_io_lg_tides
+	}
+	if = {
+		limit = { has_global_variable = te_io_lg_freed }
+		remove_global_variable = te_io_lg_freed
 	}
 }
 te_io_lg_end_tide = {

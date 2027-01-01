@@ -42,7 +42,7 @@ class SeatTest(unittest.TestCase):
     def test_the_windows_figures_are_the_modifiers(self):
         shown = {name: float(re.search(r"multiply = ([\d.]+)$", flat(block(LEAGUE_VALUES, f"te_io_show_{name}")).rstrip(" }")).group(1))
                  for name in ("6_3", "push_3", "push_25")}
-        self.assertEqual(figure("te_io_mod_lg5", "country_legitimacy_base_add"), shown["6_3"])
+        self.assertEqual(figure("te_io_mod_lgl", "country_legitimacy_base_add"), shown["6_3"])
         self.assertEqual(figure("te_io_mod_xlg5", "country_prestige_mult"), -shown["push_3"] / 100)
         for field in ("country_war_support_casualties_mult", "state_pop_support_movement_anti_war_mult"):
             self.assertEqual(figure("te_io_mod_xlg5", field), shown["push_25"] / 100)

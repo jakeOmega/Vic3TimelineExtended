@@ -15,12 +15,24 @@ organization, and `te_io_lg` says which cause:
 | 3 A Godly State | Theocracy, or State Religion with Religious Schools | 4 | nothing | 603 |
 | 4 Separation of Faith and State | Freedom of Conscience or Total Separation | 3 | Rationalism | 604 |
 | 5 Peace | none: has opened no war for ten years | none | nothing | 606 |
+| 6 Socialism | Council Republic, Command Economy or Cooperative Ownership | 7 | Socialism | 607 |
+| 7 Free Enterprise | 3 points of free enterprise laws (below) | 6 | International Trade | 608 |
+| 8 Abolition | Slavery Banned | none | nothing | 609 |
+| 9 The Vote | Universal Suffrage (or Liquid Democracy) and Women's Suffrage (or Protected Class) | none | nothing: the laws take their own | 611 |
+| 10 Free Trade | Free Trade | none | International Trade | 612 |
 
 A godly league is for one faith, its founder's (`te_io_lg_f`), and counts and speaks to countries of that state religion alone
 (`te_io_lg_kin`). Name 605 is the Holy Alliance, 610 the fallback where a name is taken.
-Peace goes by conduct, and has a section of its own below; the sections before it are about the other four.
+Peace goes by conduct, and has a section of its own below; the sections before it are about the others.
 
-**Not built:** the other causes of the ideas doc. Every figure is a first proposal, and none of it has been seen in game (2026-12-30).
+**Free enterprise is a score** (`te_io_fe_points`; the owner asked on 2027-01-01 that Interventionism can qualify): Laissez-Faire 2, and 1 each for Interventionism, Free Trade, Commercialized Agriculture, Freedom of Contract
+or Trust Busting, and Private Health Insurance; 3 are needed (`te_io_fe_need`), and a socialist law leaves none. By the starts' laws that is 6 small trading states in 1836 (Britain joins them with Free Trade), 20 countries in
+1946 with the United States, Britain and the Low Countries among them, and 56 in 2026. Its campaigns and tide push five of the laws: not Interventionism, which would undo Laissez-Faire, nor Trust Busting.
+
+**Abolition starts ahead.** Slavery Banned holds over about 61% of the world's people in 1836 (China, Russia and most of Europe), so it wins at 95% if it began at 80% or less. Once it has won (`te_io_lg_freed`), or with under ten
+slave-holding countries left, the AI founds no other (`te_io_lg_slaves_left`).
+
+**Not built:** self-rule for colonies, climate and the rest of the ideas doc. Every figure is a first proposal, and causes 6 to 10 have not been seen in game (2027-01-01).
 
 **Files:** `te_io_league_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`), the modifiers at the end of
 `te_io_modifiers.txt`, `te_io_events.9`, `te_io_peace_*` with `te_io_peace_events` and `test_te_io_peace.py` for cause 5, the mark in `common/history/extra_history.txt` and `test_te_io_league.py`.
@@ -30,7 +42,9 @@ Peace goes by conduct, and has a section of its own below; the sections before i
 - **The law is the seat** (`te_io_may_sit`). Who gives it up is out within the month; a player is told first (`te_io_lg_lapse`).
 - **No influence**, and the door is open by default. The other rules are the founder's as usual.
 - **Members** have +3 legitimacy, and the rival cause's laws are 10% less likely to pass there, times `te_io_power_6`: the rules'
-  strength x members / (members + 6). Only the best league of a cause counts.
+  strength x members / (members + 6). Only the best league of a cause counts. A cause without a rival has the laws it stands against instead: the four kinds of slavery; Autocracy, Oligarchy and Single-Party State;
+  Mercantilism, Protectionism and Isolationism.
+- **The legitimacy is a modifier of its own** (`te_io_mod_lgl`), from the strongest of a country's leagues: a Western country of 2026 could sit in six.
 - **The AI's stance** adds what its government thinks of the law (`te_io_lg_view`, +15 liked, -30 disliked) and, for a Catholic godly
   league, its Standing with Rome (`te_io_lg_rome`, -10 to +10).
 - **Two leagues for one cause** clash as two of one purpose do; two for different causes don't (`te_io_lg_same`).
@@ -50,7 +64,7 @@ The window's button is a second one on the same row (op 5 of `te_io_row_sgui`), 
 - `te_io_lg_tally`, once a year and at the founding: the share of the world's people and economy under the law, and their mean `te_io_lg_w`.
 - **The tide**: while a league stands, its law is 1% likelier to pass for each 5% of the world won, 15% at most, in every
   country without it (`te_io_events.9`, a country's own event because `add_modifier` reads its multiplier against ROOT).
-- **It closes at 90%** (`te_io_lg_close_at`) if it began at 60% or less (`te_io_lg_close_from`). A league for a law most of the world
+- **It closes at 90%** (`te_io_lg_close_at`) if it began at 60% or less (`te_io_lg_close_from`); `te_io_lg_at` and `te_io_lg_from` give a cause's own. A league for a law most of the world
   already has guards it instead and never closes. Each member then has +10% prestige for ten years, twice that after ten years in a
   league for the cause, three times after twenty (`te_io_lg_honor`).
 
