@@ -295,20 +295,35 @@ class InstitutionNamesTest(unittest.TestCase):
                 for key in keys:
                     self.assertTrue(key.startswith(name + "_") and key in loc, key)
 
-    def test_the_american_republic_has_its_own_names(self):
-        """Owner, 2026-12-31: the CIA, Health and Human Services, the Department of Education and OSHA."""
+    def test_the_covert_tab_names_the_same_agency(self):
+        """A country's own agency (owner, 2026-12-31) is picked by the same test in the institution and the Covert tab."""
         text = _strip_comments(_text("common/institutions/extra_institutions.txt"))
         names = _strip_comments(_text("common/customizable_localization/te_national_names_custom_loc.txt"))
+        found = re.findall(r"desc = institution_ministry_of_intelligence_and_security_(\w+)\s+trigger = (\{.*\})",
+                           _top(text, "institution_ministry_of_intelligence_and_security"))
+        national = {key: rule for key, rule in found if "?= THIS" in rule}
+        self.assertEqual(set(national), {"cia", "kgb", "mss", "mi6", "fsb", "dgse", "bnd", "mossad", "raw", "isi"})
+        covert = {"cia": "american", "mi6": "english"}
+        for key, rule in national.items():
+            with self.subTest(agency=key):
+                if key == "dgse":  # the Deuxieme Bureau until France has the institution
+                    rule = rule[:-1] + "has_institution = institution_ministry_of_intelligence_and_security }"
+                self.assertRegex(names, rf"trigger = {re.escape(rule)}\s+"
+                                        rf"localization_key = te_covert_agency_name_{covert.get(key, key)}\n")
+        order = [key for key, _ in found]
+        self.assertLess(order.index("kgb"), order.index("committee"))
+        self.assertLess(order.index("mss"), order.index("committee"))
+        self.assertEqual(order[-1], "agency")
+
+    def test_america_and_britain_name_their_offices(self):
+        text = _strip_comments(_text("common/institutions/extra_institutions.txt"))
         loc = _all_loc()
-        rule = re.search(r"trigger = (\{.*\})\s+localization_key = te_covert_agency_name_american", names).group(1)
-        self.assertIn("c:USA ?= THIS", rule)
-        for key in ("institution_ministry_of_intelligence_and_security_cia", "institution_health_system_hhs",
-                    "institution_schools_department", "institution_workplace_safety_osha"):
+        for key, tag in (("institution_health_system_hhs", "USA"), ("institution_health_system_nhs", "GBR"),
+                         ("institution_schools_department", "USA"), ("institution_workplace_safety_osha", "USA"),
+                         ("institution_workplace_safety_hse", "GBR")):
             with self.subTest(key=key):
                 self.assertIn(key, loc)
-                self.assertRegex(text, rf"desc = {key}\s+trigger = {re.escape(rule)}")
-        keys = re.findall(r"desc = (\w+)", _top(text, "institution_ministry_of_intelligence_and_security"))
-        self.assertEqual([k.rsplit("_", 1)[1] for k in keys], ["committee", "directorate", "cia", "agency"])
+                self.assertRegex(text, rf"desc = {key}\s+trigger = \{{ c:{tag} \?= THIS ")
 
     def test_the_laws_it_reads_exist(self):
         text = _strip_comments(_text("common/institutions/extra_institutions.txt"))

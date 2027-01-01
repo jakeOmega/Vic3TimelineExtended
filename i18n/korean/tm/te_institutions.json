@@ -35,6 +35,10 @@
   "en": "Department of Health and Human Services",
   "ko": "보건복지부"
  },
+ "institution_health_system_nhs": {
+  "en": "National Health Service",
+  "ko": "국민보건서비스"
+ },
  "institution_migration_controls": {
   "en": "Migration Controls",
   "ko": "이주 통제"
@@ -131,6 +135,10 @@
   "en": "National Intelligence Agency",
   "ko": "국가정보원"
  },
+ "institution_ministry_of_intelligence_and_security_bnd": {
+  "en": "Federal Intelligence Service (BND)",
+  "ko": "연방정보국(BND)"
+ },
  "institution_ministry_of_intelligence_and_security_cia": {
   "en": "Central Intelligence Agency",
   "ko": "중앙정보국"
@@ -143,9 +151,41 @@
   "en": "The nation's intelligence services, gathering secrets and running covert operations.",
   "ko": "비밀을 수집하고 비밀 작전을 수행하는 국가의 정보기관입니다."
  },
+ "institution_ministry_of_intelligence_and_security_dgse": {
+  "en": "DGSE",
+  "ko": "대외안보총국(DGSE)"
+ },
  "institution_ministry_of_intelligence_and_security_directorate": {
   "en": "Directorate of State Security",
   "ko": "국가보안총국"
+ },
+ "institution_ministry_of_intelligence_and_security_fsb": {
+  "en": "Federal Security Service (FSB)",
+  "ko": "연방보안국(FSB)"
+ },
+ "institution_ministry_of_intelligence_and_security_isi": {
+  "en": "Inter-Services Intelligence (ISI)",
+  "ko": "군정보국(ISI)"
+ },
+ "institution_ministry_of_intelligence_and_security_kgb": {
+  "en": "KGB",
+  "ko": "KGB"
+ },
+ "institution_ministry_of_intelligence_and_security_mi6": {
+  "en": "Secret Intelligence Service (MI6)",
+  "ko": "비밀정보국(MI6)"
+ },
+ "institution_ministry_of_intelligence_and_security_mossad": {
+  "en": "Mossad",
+  "ko": "모사드"
+ },
+ "institution_ministry_of_intelligence_and_security_mss": {
+  "en": "Ministry of State Security",
+  "ko": "국가안전부"
+ },
+ "institution_ministry_of_intelligence_and_security_raw": {
+  "en": "Research and Analysis Wing",
+  "ko": "연구분석부(RAW)"
  },
  "institution_ministry_of_international_aid": {
   "en": "Ministry of International Aid",
@@ -374,6 +414,10 @@
  "institution_schools_department": {
   "en": "Department of Education",
   "ko": "교육부"
+ },
+ "institution_workplace_safety_hse": {
+  "en": "Health and Safety Executive",
+  "ko": "보건안전청"
  },
  "institution_workplace_safety_osha": {
   "en": "OSHA",

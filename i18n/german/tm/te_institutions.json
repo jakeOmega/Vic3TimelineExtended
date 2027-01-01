@@ -35,6 +35,10 @@
   "en": "Department of Health and Human Services",
   "de": "Ministerium für Gesundheit und Soziale Dienste"
  },
+ "institution_health_system_nhs": {
+  "en": "National Health Service",
+  "de": "National Health Service"
+ },
  "institution_migration_controls": {
   "en": "Migration Controls",
   "de": "Migrationskontrollen"
@@ -131,6 +135,10 @@
   "en": "National Intelligence Agency",
   "de": "Nationaler Nachrichtendienst"
  },
+ "institution_ministry_of_intelligence_and_security_bnd": {
+  "en": "Federal Intelligence Service (BND)",
+  "de": "Bundesnachrichtendienst"
+ },
  "institution_ministry_of_intelligence_and_security_cia": {
   "en": "Central Intelligence Agency",
   "de": "Central Intelligence Agency"
@@ -143,9 +151,41 @@
   "en": "The nation's intelligence services, gathering secrets and running covert operations.",
   "de": "Der Geheimdienst der Nation, der Geheimnisse sammelt und verdeckte Operationen durchführt."
  },
+ "institution_ministry_of_intelligence_and_security_dgse": {
+  "en": "DGSE",
+  "de": "DGSE"
+ },
  "institution_ministry_of_intelligence_and_security_directorate": {
   "en": "Directorate of State Security",
   "de": "Direktion für Staatssicherheit"
+ },
+ "institution_ministry_of_intelligence_and_security_fsb": {
+  "en": "Federal Security Service (FSB)",
+  "de": "Föderaler Sicherheitsdienst (FSB)"
+ },
+ "institution_ministry_of_intelligence_and_security_isi": {
+  "en": "Inter-Services Intelligence (ISI)",
+  "de": "Inter-Services Intelligence (ISI)"
+ },
+ "institution_ministry_of_intelligence_and_security_kgb": {
+  "en": "KGB",
+  "de": "KGB"
+ },
+ "institution_ministry_of_intelligence_and_security_mi6": {
+  "en": "Secret Intelligence Service (MI6)",
+  "de": "Secret Intelligence Service (MI6)"
+ },
+ "institution_ministry_of_intelligence_and_security_mossad": {
+  "en": "Mossad",
+  "de": "Mossad"
+ },
+ "institution_ministry_of_intelligence_and_security_mss": {
+  "en": "Ministry of State Security",
+  "de": "Ministerium für Staatssicherheit"
+ },
+ "institution_ministry_of_intelligence_and_security_raw": {
+  "en": "Research and Analysis Wing",
+  "de": "Research and Analysis Wing"
  },
  "institution_ministry_of_international_aid": {
   "en": "Ministry of International Aid",
@@ -374,6 +414,10 @@
  "institution_schools_department": {
   "en": "Department of Education",
   "de": "Bildungsministerium"
+ },
+ "institution_workplace_safety_hse": {
+  "en": "Health and Safety Executive",
+  "de": "Health and Safety Executive"
  },
  "institution_workplace_safety_osha": {
   "en": "OSHA",

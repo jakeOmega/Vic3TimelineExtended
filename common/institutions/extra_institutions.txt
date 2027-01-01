@@ -235,9 +235,18 @@ institution_ministry_of_the_environment = {
 institution_ministry_of_intelligence_and_security = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_intelligence_and_security.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_intelligence_and_security.dds"
-	# 1.15 dynamic_name (#1451): follows the form of government; America's republic has the CIA.
+	# 1.15 dynamic_name (#1451): a country's own agency, else by the form of government.
+	# te_covert_agency_name (te_national_names_custom_loc.txt) makes the same tests.
 	dynamic_name = {
 		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_intelligence_and_security_kgb
+				trigger = { c:RUS ?= THIS has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_intelligence_and_security_mss
+				trigger = { OR = { c:CHI ?= THIS c:ZHO ?= THIS } has_law = law_type:law_council_republic }
+			}
 			triggered_desc = {
 				desc = institution_ministry_of_intelligence_and_security_committee
 				trigger = { has_law = law_type:law_council_republic }
@@ -249,6 +258,34 @@ institution_ministry_of_intelligence_and_security = {
 			triggered_desc = {
 				desc = institution_ministry_of_intelligence_and_security_cia
 				trigger = { c:USA ?= THIS OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_intelligence_and_security_mi6
+				trigger = { c:GBR ?= THIS NOR = { has_law = law_type:law_council_republic has_law = law_type:law_corporate_state has_law_or_variant = law_type:law_theocracy } }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_intelligence_and_security_fsb
+				trigger = { c:RUS ?= THIS OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_intelligence_and_security_dgse
+				trigger = { c:FRA ?= THIS OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_intelligence_and_security_bnd
+				trigger = { c:GER ?= THIS OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } NOT = { has_law = law_type:law_single_party_state } }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_intelligence_and_security_mossad
+				trigger = { c:ISR ?= THIS NOR = { has_law = law_type:law_council_republic has_law = law_type:law_corporate_state has_law_or_variant = law_type:law_theocracy } }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_intelligence_and_security_raw
+				trigger = { OR = { c:HND ?= THIS c:BHT ?= THIS c:BHA ?= THIS } OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_intelligence_and_security_isi
+				trigger = { c:PAK ?= THIS NOR = { has_law = law_type:law_council_republic has_law = law_type:law_corporate_state has_law_or_variant = law_type:law_theocracy } }
 			}
 			triggered_desc = {
 				desc = institution_ministry_of_intelligence_and_security_agency
@@ -556,7 +593,7 @@ INJECT:institution_schools = {
 	}
 }
 
-# Names only: the American republic's own names for these two and for the schools above. OSHA is short because its full
+# Names only: America's and Britain's own names (America's for the schools above). OSHA is short because its full
 # name would likely be cut off in the Institutions tab's heading.
 INJECT:institution_health_system = {
 	dynamic_name = {
@@ -564,6 +601,10 @@ INJECT:institution_health_system = {
 			triggered_desc = {
 				desc = institution_health_system_hhs
 				trigger = { c:USA ?= THIS OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } }
+			}
+			triggered_desc = {
+				desc = institution_health_system_nhs
+				trigger = { c:GBR ?= THIS has_law_or_variant = law_type:law_public_health_insurance }
 			}
 		}
 	}
@@ -575,6 +616,10 @@ INJECT:institution_workplace_safety = {
 			triggered_desc = {
 				desc = institution_workplace_safety_osha
 				trigger = { c:USA ?= THIS OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } }
+			}
+			triggered_desc = {
+				desc = institution_workplace_safety_hse
+				trigger = { c:GBR ?= THIS NOR = { has_law = law_type:law_council_republic has_law = law_type:law_corporate_state has_law_or_variant = law_type:law_theocracy } }
 			}
 		}
 	}

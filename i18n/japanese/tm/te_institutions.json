@@ -35,6 +35,10 @@
   "en": "Department of Health and Human Services",
   "ja": "保健福祉省"
  },
+ "institution_health_system_nhs": {
+  "en": "National Health Service",
+  "ja": "国民保健サービス"
+ },
  "institution_migration_controls": {
   "en": "Migration Controls",
   "ja": "移住規制"
@@ -131,6 +135,10 @@
   "en": "National Intelligence Agency",
   "ja": "国家情報局"
  },
+ "institution_ministry_of_intelligence_and_security_bnd": {
+  "en": "Federal Intelligence Service (BND)",
+  "ja": "連邦情報局（BND）"
+ },
  "institution_ministry_of_intelligence_and_security_cia": {
   "en": "Central Intelligence Agency",
   "ja": "中央情報局"
@@ -143,9 +151,41 @@
   "en": "The nation's intelligence services, gathering secrets and running covert operations.",
   "ja": "機密を収集し、秘密工作を行う、国の情報機関。"
  },
+ "institution_ministry_of_intelligence_and_security_dgse": {
+  "en": "DGSE",
+  "ja": "対外治安総局（DGSE）"
+ },
  "institution_ministry_of_intelligence_and_security_directorate": {
   "en": "Directorate of State Security",
   "ja": "国家保安総局"
+ },
+ "institution_ministry_of_intelligence_and_security_fsb": {
+  "en": "Federal Security Service (FSB)",
+  "ja": "連邦保安庁（FSB）"
+ },
+ "institution_ministry_of_intelligence_and_security_isi": {
+  "en": "Inter-Services Intelligence (ISI)",
+  "ja": "軍統合情報局（ISI）"
+ },
+ "institution_ministry_of_intelligence_and_security_kgb": {
+  "en": "KGB",
+  "ja": "KGB"
+ },
+ "institution_ministry_of_intelligence_and_security_mi6": {
+  "en": "Secret Intelligence Service (MI6)",
+  "ja": "秘密情報部（MI6）"
+ },
+ "institution_ministry_of_intelligence_and_security_mossad": {
+  "en": "Mossad",
+  "ja": "モサド"
+ },
+ "institution_ministry_of_intelligence_and_security_mss": {
+  "en": "Ministry of State Security",
+  "ja": "国家安全部"
+ },
+ "institution_ministry_of_intelligence_and_security_raw": {
+  "en": "Research and Analysis Wing",
+  "ja": "調査分析局（RAW）"
  },
  "institution_ministry_of_international_aid": {
   "en": "Ministry of International Aid",
@@ -374,6 +414,10 @@
  "institution_schools_department": {
   "en": "Department of Education",
   "ja": "教育省"
+ },
+ "institution_workplace_safety_hse": {
+  "en": "Health and Safety Executive",
+  "ja": "安全衛生庁"
  },
  "institution_workplace_safety_osha": {
   "en": "OSHA",
