@@ -8567,6 +8567,11 @@
  te_spr.5.d_won:0 "The other superpower can no longer match us. Our ambassadors notice it first: they are asked what we want, and seldom what the other side will say. We are still at the head of our own bloc."
  te_spr.5.f:0 "Inventory of the end rooms, on closing the section.\n\nOne map of the world, on boards, with holes. Four boxes of pins, sorted by color. Two filing cabinets, to go to the archive unopened. A photograph of a round table with nobody at it. A telephone without a dial, which rings at one other desk only. The engineers have asked whether to disconnect it, and nobody in the building has the authority to say. It has been left on the windowsill, plugged in."
  te_spr.5.t:0 "The End of the Rivalry"
+ te_spr.6.a:0 "Send both of them the letter, and keep it short."
+ te_spr.6.d_bloc:0 "We are in a power bloc now, and a country in a bloc can't call itself non-aligned. The foreign ministry has taken back the declaration we made to [SCOPE.sCountry('te_spr_a').GetName] and [SCOPE.sCountry('te_spr_b').GetName]. Both governments had it in writing, and both have asked for the withdrawal in writing too."
+ te_spr.6.d_pact:0 "We are bound to defend one of the two superpowers now, and a country with such a promise can't call itself non-aligned. The foreign ministry has taken back the declaration we made to [SCOPE.sCountry('te_spr_a').GetName] and [SCOPE.sCountry('te_spr_b').GetName]. Both governments had it in writing, and both have asked for the withdrawal in writing too."
+ te_spr.6.f:0 "Remarks heard in the capital on the day the declaration was withdrawn.\n\n\"We sell to both of them. I have written to our buyers on each side to say that the contracts stand, and that nothing else has been decided about trade.\"\n\n\"I never liked the speeches about standing apart. A country needs friends who have promised to come when it calls.\"\n\n\"My pupils learned last term that we would stay out of it. The textbook still says so, and I will have to explain that to them on Monday.\"\n\n\"I keep the list of embassies. We are to be moved from one page to another, and I have asked which page.\""
+ te_spr.6.t:0 "The Declaration Withdrawn"
 
 #
 # TE_SX_EVENTS

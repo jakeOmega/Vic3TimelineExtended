@@ -1,4 +1,5 @@
-﻿# Superpower rivalry (docs/systems/mod_systems/superpower_rivalry.md): what became of our proposal.
+﻿# Superpower rivalry (docs/systems/mod_systems/superpower_rivalry.md): what became of our proposal, and
+# what the rivalry does to a country outside the blocs.
 te_spr_summit_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
@@ -10,4 +11,32 @@ te_spr_no_summit_notice = {
 	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
 	notification_type = feed
 	color = bad
+}
+# It could declare Non-Alignment
+te_spr_open_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+# The rivalry, and its Non-Alignment with it
+te_spr_neutral_over_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+# Made a subject or occupied: the stance goes, at no price
+te_spr_lapsed_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+# te_spr.3.a, to the neutral: scope:te_spr_helper sent it money
+te_spr_help_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
 }
