@@ -17,11 +17,12 @@ class ModernStartLaterYearsTest(unittest.TestCase):
         cls.pulse = read(MOD / "common" / "on_actions" / "zz_te_modern_start_later_years_on_actions.txt")
         cls.all = "\n".join(read(path) for path in (MOD / "common" / "scripted_effects").glob("*.txt"))
 
-    def test_every_log_it_calls_is_there(self):
+    def test_everything_it_calls_is_there(self):
         called = re.findall(r"^\t+(te_modern_start_\w+) = (?:yes|\{ TAG)", self.effects, flags=re.M)
         self.assertGreaterEqual(len(called), 12)
-        for name in called:
-            self.assertRegex(self.all, rf"(?m)^{name} = \{{", name)
+        triggers = read(MOD / "common" / "scripted_triggers" / "te_modern_start_later_years_triggers.txt")
+        there = set(re.findall(r"^(\w+) = \{", self.all + "\n" + triggers, flags=re.M))
+        self.assertEqual(set(), set(called) - there)
 
     def test_it_starts_where_the_first_year_ends(self):
         economy = read(MOD / "common" / "on_actions" / "zz_te_modern_start_economy_on_actions.txt")
@@ -72,6 +73,17 @@ class ModernStartLaterYearsTest(unittest.TestCase):
         self.assertEqual({"SUD", "RSF"}, set(re.findall(r"c:(\w+) \?= \{ add_modifier = \{ name = te_modern_start_static_front days = 730 \}", setup)))
         self.assertEqual({"SUD", "RSF"}, set(re.findall(r"te_modern_start_static_front_follows = \{ TAG = (\w+)", self.pulse)))
         self.assertIn("game_date >= 2027.11.1", self.effects)
+
+
+    def test_no_date_unties_the_euros_currencies(self):
+        """Each of them ran out of its binding years long ago; the rest still bind."""
+        treaties = read(MOD / "common" / "history" / "treaties" / "te_modern_start_money_treaties.txt")
+        ends = {}
+        for area, year, years in re.findall(r"name = te_modern_start_treaty_(\w+).*?entered_into_force_on = (\d+)\..*?years = (\d+)", treaties, flags=re.S):
+            ends.setdefault(area, set()).add(int(year) + int(years))
+        self.assertLess(max(ends.pop("euro_peg")), 2026)
+        self.assertGreater(min(min(years) for years in ends.values()), 2026)
+        self.assertEqual(23, treaties.count("te_modern_start_treaty_euro_peg"))
 
 
 if __name__ == "__main__":

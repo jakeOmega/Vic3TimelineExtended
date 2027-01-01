@@ -7,6 +7,7 @@ on_monthly_pulse = {
 		te_modern_start_fronts_go_on
 		te_modern_start_aid_follows_the_war
 		te_modern_start_static_fronts
+		te_modern_start_euro_ties_month
 	}
 }
 
@@ -55,5 +56,11 @@ te_modern_start_static_fronts = {
 	effect = {
 		te_modern_start_static_front_follows = { TAG = SUD ENEMY = RSF }
 		te_modern_start_static_front_follows = { TAG = RSF ENEMY = SUD }
+	}
+}
+
+te_modern_start_euro_ties_month = {
+	effect = {
+		te_modern_start_euro_ties = yes
 	}
 }

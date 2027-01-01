@@ -56,7 +56,7 @@ other by chance. **Look at the banking cycle in the next test game**, now that n
 
 ## Currency areas
 
-`peg` ties a currency to another by the main mod's `currency_peg` treaty, one treaty for each. All bind until about 2031.
+`peg` ties a currency to another by the main mod's `currency_peg` treaty, one treaty for each. All but the euro's bind until about 2031 ([later_years.md](later_years.md)).
 
 - **Dollar**: the Gulf states, Jordan, Lebanon, Iraq, Turkmenistan, Djibouti, the Maldives, the Bahamas, Barbados, Belize and the
   Eastern Caribbean. Kuwait's basket is left floating. `dollars` means the country uses the dollar itself: Ecuador,

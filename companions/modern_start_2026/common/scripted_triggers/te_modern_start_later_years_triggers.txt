@@ -28,3 +28,15 @@ te_modern_start_is_opening_aid = {
 		}
 	}
 }
+
+# Scope: country. Its money follows the euro by a treaty with Germany
+te_modern_start_follows_euro = {
+	save_temporary_scope_as = te_modern_start_follower
+	any_scope_treaty = {
+		any_scope_article = {
+			has_type = currency_peg
+			source_country = scope:te_modern_start_follower
+			target_country = c:GER
+		}
+	}
+}

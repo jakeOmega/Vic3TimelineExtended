@@ -22,7 +22,8 @@ What this start holds in place for a time, and when each hold ends. Worked out o
 | the end of its war | fewer men to draft in Russia, Ukraine and Sudan, and no General Mobilization | `te_modern_start_draft_follows_one` | with the war, whenever that is |
 | December 31, 2030 | the AI keeps obsolete ships | `OBSOLETE_SHIP_DISBAND_GRACE_DAYS` | all navies, by vanilla's limits at most 5 ships or 5% at a time |
 | December 31, 2030 | Germany's and Britain's influence for embargoes without a cause | `te_modern_start_sanctions` | at once |
-| January 1, 2031 | 23 currencies tied to the euro may leave it | `te_modern_start_money_treaties.txt` | together. Four others in February, the dollar's twenty on June 1 |
+| its cause | 23 currencies tied to the euro | `te_modern_start_euro_ties` | each by itself: a currency crisis or a war (the main mod), a quarrel with Germany or a euro far too dear (the game's AI, below -50), or a new government that wants its own money for a year |
+| 2031 | the other currencies tied to another | `te_modern_start_money_treaties.txt` | four in February, the dollar's twenty on June 1 stop binding. The AI then leaves only for the same reasons |
 | January 1, 2031 | the AI leaves federal and unitary laws alone | `zz_te_modern_start_law_weights.txt` | at once |
 | January 2031 | amendments of the start can't be repealed | `cooldown = 60` | each by vote |
 | January 1, 2036 | parties' groups, regional unions, new blocs, arsenals, threats over a war | `te_start_date_triggers.txt`, `te_modern_start_parties.txt`, forces values | see their own documents |
@@ -47,3 +48,11 @@ Test game 37 unless named.
 `te_modern_start_log_later_quarter` prints the first year's monthly lines each January, April, July and October from April 2027 on, with
 `in_default` and `weak_government` lines for countries that can't pay or can't govern (legitimacy under 25). `draft free again` says that one of the two
 opening wars has ended for a country. Unplayed.
+
+## Would the ties to the euro hold without a binding date?
+
+By the script, yes. An AI leaves an unbound treaty at an acceptance below -50. A small country in a calm tie is near -15 (`110_currency_peg.txt`: -25, and
+10 for a greater partner), before what the game adds for how the two get on. A euro too dear for it takes off 2 a point from 5 points on, 40 at most.
+On December 1, 2026 of test game 37 that was 9.9 points for São Tomé, under 1 for three others and nothing for the other nineteen, and confidence
+in all 23 ties was between 95 and 100. So the date in 2031 would hardly have untied many, only those with a reason by then, all at once. Look for
+`TE_MODERN_START euro tie` and, in the money lines, `tied=0`.
