@@ -7766,12 +7766,7 @@ BUILDINGS = {
 		}
 	}
 	s:STATE_EAST_ANGLIA = {
-		region_state:GBR = { owner = { te_late_start_old_finds = yes } }
 		region_state:GBR = {
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
@@ -7811,14 +7806,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
-			}
-			create_building = {
-				building = "building_oil_rig"
-				add_ownership = {
-					company = { type = company_bp country = "c:GBR" levels = 3 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_rye_farm"
@@ -14605,12 +14592,7 @@ BUILDINGS = {
 		}
 	}
 	s:STATE_LANCASHIRE = {
-		region_state:GBR = { owner = { te_late_start_old_finds = yes } }
 		region_state:GBR = {
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
@@ -14666,15 +14648,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
-			}
-			create_building = {
-				building = "building_oil_rig"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_HOME_COUNTIES" }
-					company = { type = company_bp country = "c:GBR" levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_rye_farm"

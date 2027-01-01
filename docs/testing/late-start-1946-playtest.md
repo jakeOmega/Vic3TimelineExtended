@@ -461,6 +461,12 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **Oil on its real fields** (from January 1, 2027, unplayed). America, Canada and Britain start with rigs only in the states of
+  `data/oil_fields.csv`. In a save from January 1951, Canada should pump 1 to 3% of the world's oil (15.4% in game T), none of it in
+  Ontario unless the game found oil there since. Canada's GDP per person, 1.65 to 2.19 times its real place among the countries in games S and T, should
+  come down. Is oil in America or Britain's market dearer in 1947 than in those games?
+- **Electricity by state** (from January 1, 2027, unplayed). In a save from early 1946, Britain's railways should be a mix of diesel and
+  electric trains as planned (`te_late_start_power_on`), not nearly all electric. Brazil, 1.2 to 1.5 times too rich in every game, should come down.
 - **Volkswagen and Bayer in 1949** (from January 1, 2027, unplayed). The line `founded again in West Germany` should come for each, and
   for the steel trust, as the zones join, and all three should still stand a year later with at least five levels. With neither that line nor the company, `add_company`
   doesn't work in the same effect as `annex`: move `te_ls_british_zone_firms_after` to the next monthly pulse.
@@ -619,6 +625,12 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **The United Nations.** Founded in the first months with about 50 members and five permanent ones.
 - **A refusal asked again.** Refuse a South Korean state (`te_ecw.45`) or stay in Palestine (`te_late_start.5`): the same
   question should come once more, two years later, with its second text, and never a third time.
+- **Storylines that other storylines cut off** (January 1, 2027, counted over the logged long games; unplayed). North Korea stayed
+  Moscow's puppet in S, U and H, so no Korean War could come: Moscow is now asked again (`te_ecw.49`) in late summer 1950. NATO is
+  asked about again in 1951 after a refusal. France was driven out of Vietnam in 20 to 29 months in six games with a still front,
+  and Israel lost four wars of five the same way: `TE_LATE_START Vietnam: Paris holds on` lines should run to month 48 or 72, and
+  then come a conference or a collapse. The `Palestine month=` lines should now end in an armistice or an Israeli win about as
+  often as a defeat. If France or Israel never loses, lower the 15 in `te_vietnam_paris_holds` or the 20 in `te_meaf46_israel_holds`.
 - **A pact for West Germany.** Without NATO, `event te_ecw.84` and the pact: West Germany should have a defensive pact with
   the United States the day after it is independent.
 - **The settlements.** India, Palestine and Germany split along the right states (`event te_late_start.4`, `.5`, `.6`).
