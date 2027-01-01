@@ -1311,6 +1311,17 @@ mod's rules while their own events are still to come.
 
 The AI never forms Scandinavia. You still can.
 
+### What a planned economy does
+
+An AI country with a Command Economy, such as the Soviet Union, spends money it can't
+use otherwise on Construction Sectors and on its best-earning factories and mines. In a country
+of yours nobody does that for you: watch the treasury and keep your queue full.
+
+### Reserves go home
+
+An AI country that is at peace sends its reserves home after six months. Yours stay called
+up until you stand them down.
+
 ### Nations nobody can form
 
 These limits apply to you too. The Nation Formation tab leaves out what made no sense in

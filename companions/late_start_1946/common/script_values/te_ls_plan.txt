@@ -1,0 +1,69 @@
+﻿# What a planned economy's money can build (common/scripted_effects/te_ls_plan.txt; docs/economy_method.md, "The plan")
+
+# Country scope: construction points a week the government can pay for and its queue can't take. At the main mod's own sums
+# (te_construction_market_ai_values.txt), so a country without a surplus or with debts has none
+te_ls_plan_idle_points = {
+	value = 0
+	if = {
+		limit = { has_variable = te_construction_market_price_stabilizer }
+		value = te_construction_market_ai_affordable_purchase
+		subtract = te_construction_market_public_queue_cap
+		min = 0
+	}
+}
+
+# Building scope: points a level costs (test_late_start_1946.py holds these to the buildings' required_construction)
+te_ls_plan_cost = {
+	value = 600
+	if = {
+		limit = {
+			OR = {
+				is_building_type = building_coal_mine
+				is_building_type = building_iron_mine
+				is_building_type = building_sulfur_mine
+				is_building_type = building_lead_mine
+				is_building_type = building_copper_mine
+				is_building_type = building_oil_rig
+			}
+		}
+		value = 400
+	}
+	else_if = {
+		limit = {
+			OR = {
+				is_building_type = building_steel_mill
+				is_building_type = building_chemical_plant
+				is_building_type = building_explosives_factory
+				is_building_type = building_motor_industry
+				is_building_type = building_automotive_industry
+				is_building_type = building_synthetics_plant
+			}
+		}
+		value = 800
+	}
+	else_if = {
+		limit = {
+			is_building_type = building_electrics_industry
+		}
+		value = 2000
+	}
+}
+
+# Building scope: what a level earns in a week for each point it costs
+te_ls_plan_return = {
+	value = weekly_profit
+	divide = {
+		value = level
+		min = 1
+	}
+	divide = te_ls_plan_cost
+}
+
+# Country scope, for the log
+te_ls_plan_sector_levels = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_construction_sector }
+		add = level
+	}
+}

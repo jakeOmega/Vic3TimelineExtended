@@ -1437,6 +1437,26 @@ class SystemsTest(unittest.TestCase):
         for name in ("te_late_start_empire_lost", "te_late_start_after_suez"):
             self.assertRegex(modifiers, rf"(?m)^{name} = \{{\n\ticon = \S+\n\tcountry_prestige_mult = -0\.01\n\}}")
 
+    def test_the_plan_knows_what_each_building_costs(self):
+        """Every building the plan can weigh it can also order, at the cost its definition has (docs/economy_method.md, "The plan")."""
+        effects = (MOD / "common/scripted_effects/te_ls_plan.txt").read_text(encoding="utf-8-sig")
+        values = (MOD / "common/script_values/te_ls_plan.txt").read_text(encoding="utf-8-sig")
+        weighed = re.findall(r"te_ls_plan_weigh = \{ BUILDING = (\w+) \}", effects)
+        self.assertEqual(weighed, re.findall(r"te_ls_plan_order_level = \{ BUILDING = (\w+) \}", effects))
+        self.assertEqual(len(set(weighed)), len(weighed))
+        said = {name: int(cost) for names, cost in re.findall(r"limit = \{\n((?:(?!limit).)*?)\n\t\t\}\n\t\tvalue = (\d+)", values, re.S)
+                for name in re.findall(r"is_building_type = (\w+)", names)}
+        self.assertLessEqual(set(said), set(weighed))
+        classes = {"low": 200, "medium": 400, "high": 600, "very_high": 800, "super_high": 2000}
+        vanilla = json.loads((REPO / "vanilla_parsed/common/buildings.json").read_text(encoding="utf-8"))
+        mod = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted((REPO / "common/buildings").glob("*.txt")))
+        for name in weighed:
+            blocks = re.findall(rf"^(?:\w+:)?{name} = \{{\n(.*?)^\}}", mod, re.M | re.S)
+            ours = re.search(r"^\trequired_construction = construction_cost_(\w+)", "".join(blocks), re.M)
+            cost = ours[1] if ours else vanilla[name][1]["required_construction"][1].removeprefix("construction_cost_")
+            with self.subTest(name):
+                self.assertEqual(classes[cost], said.get(name, 600))
+
     def test_the_soviet_bonus_fades_before_it_would_end(self):
         """Given for 120 months on January 1, 1946, it must still be there on the pulse that puts the fading one in its place."""
         effects = (MOD / "common/scripted_effects/te_ls_standing.txt").read_text(encoding="utf-8-sig")

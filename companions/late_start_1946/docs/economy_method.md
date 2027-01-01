@@ -213,6 +213,35 @@ By the owner's experience of games that began in 1836, oil, automobiles, tools, 
 stage, farms and food moderately, power little, and steel, engines, textiles, furniture, shipyards and most arms hardly
 at all. A big difference is a warning, not a mistake in itself.
 
+## The plan
+
+In a market economy investors order most new buildings, from the investment pool. A command economy has next to no pool, so
+its government has to, and the AI's hardly does. Read from the saves of games Q, S and T:
+
+- **No builders.** The Soviet Union had 102 Construction Sectors in April 1946 and still 102 in April 1957 (T) and April 1965 (Q),
+  99% staffed in 1957 and earning five times what its average building did. Yugoslavia stayed at 18, and Communist China at 132
+  from 1950 to 1957. Britain went from 105 to 275 and 406, America from 252 to 673 and 832. The main mod gives a sector a high `ai_value`, and
+  why the engine doesn't act on it for a government isn't known.
+- **Hardly any factories.** From October 1949 to April 1957 (T) Soviet tooling workshops stayed at 140, paper mills at 251, glassworks at 95,
+  explosives at 11 and automobile plants at 26, all staffed and making money. Universities went from 186 to 456.
+- **So the money lay idle.** In T the treasury grew from about £13M in 1952 to £185M in April 1957. The queue held 14 levels then,
+  which can take 840 points a week, and the government could have paid for about 2,400 (worked out from the save).
+
+`common/scripted_effects/te_ls_plan.txt` does what the planners did. Each month an AI with a command economy and money its queue
+can't use (`te_ls_plan_idle_points`, by the main mod's own sums) orders:
+
+1. up to three Construction Sectors, while the construction good costs at least 95% of its base price and under a tenth of the sectors are under way;
+2. two, four or six levels of the factories and mines that earn most for what they cost to build, each fully staffed and
+   profitable, never more than a level and a twentieth of a kind at once.
+
+It stops by itself: with no idle money nothing is ordered, and a good made in plenty stops earning. It gives no bonus and no
+free building, and it applies to every AI with a command economy. A player's country is left alone.
+
+**What it should do, an estimate, unplayed.** About 1,000 more points a week in the 1950s are worth some £15M to £25M of Soviet GDP
+for each year they go on. That is a good deal beside £378M in January 1955 (game U) and doesn't reach Britain's £680M. The rest is Britain: from 1946 to 1957 its real output grew 24% and the Soviet Union's 118%
+(Maddison Project, [Our World in Data](https://ourworldindata.org/grapher/gdp-maddison-project-database)), and game T's grew about 106% and 150% at base prices. Before 1949 it does next to nothing,
+since the Soviet budget has no surplus then. The self-check `late_start_plan` and the monthly lines `TE_LATE_START plan:` say what it ordered.
+
 ## Tuning after a test
 
 Rich small countries come out poor in money, though their people live nearly as well as Americans do. At base prices
