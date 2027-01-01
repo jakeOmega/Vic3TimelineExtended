@@ -44,6 +44,12 @@ class CompaniesTest(unittest.TestCase):
         founded = set(re.findall(r"add_company = company_type:company_(\w+)", self.after[self.tool.COUNTRIES]))
         self.assertEqual({name for _, name in has}, founded)
 
+    def test_the_seven_the_owner_asked_for_start(self):
+        asked = {(c.country, c.type) for c in self.tool.companies() if c.status == "asked"}
+        self.assertEqual({("JAP", "toyota"), ("JAP", "ajinomoto"), ("USA", "pfizer"), ("FRA", "dassault_aviation"),
+                          ("GBR", "jardine_matheson"), ("SWE", "ikea"), ("GUK", "thyssen")}, asked)
+        self.assertLessEqual(asked, set(self.tool.owned({p: self.after[p] for p in self.before})))
+
     def test_the_state_keeps_its_railways_ports_and_offices(self):
         for path in self.before:
             for m in self.tool.BLOCK.finditer(self.after[path]):
@@ -146,7 +152,7 @@ class ProblemsTest(unittest.TestCase):
 
     def test_too_many(self):
         for r in self.rows:
-            if r["type"] in ("united_fruit", "pfizer"):
+            if r["type"] == "united_fruit":
                 r["status"] = "pick"
         self.assertIn("USA has 8 companies and room for 7", self.problems("us_steel"))
 
@@ -171,44 +177,55 @@ class ShareOutTest(unittest.TestCase):
 
 
 class HomeFirstTest(unittest.TestCase):
-    """A company founded after January 1, 1946 is kept for its home until the year it was founded (te_company_home_first)."""
+    """A real company is kept for its home until 1966, or until the year it was founded if that is later (te_company_home_first)."""
 
     @classmethod
     def setUpClass(cls):
-        text = (REPO / "common/company_types/extra_companies_flavored.txt").read_text(encoding="utf-8-sig")
+        cls.text = (REPO / "common/company_types/extra_companies_flavored.txt").read_text(encoding="utf-8-sig")
         cls.companies = {}
-        for head, name, body in re.findall(r"((?:^#[^\n]*\n)+)^company_(\w+) = \{\n(.*?)^\}", text, re.M | re.S):
-            years = [] if "Oblique ref" in head else re.findall(r"\((\d{4})[),;]", head)  # a novel's year isn't a founding
+        for head, name, body in re.findall(r"((?:^#[^\n]*\n)*)^company_(\w+) = \{\n(.*?)^\}", cls.text, re.M | re.S):
+            real = "Oblique ref" not in head and "sci-fi" not in head       # a novel's year isn't a founding
+            years = re.findall(r"\((\d{4})[),;-]", head) if real else []
             rule = re.search(r"^\tattainable = \{\n\t\tte_company_home_first = \{ HOME = (\w+) UNTIL = (\d{4})\.1\.1 \}", body, re.M)
             seat = re.search(r"preferred_headquarters = \{(.*?)\}", body, re.S)
-            cls.companies[name] = (int(years[0]) if years else None, rule and rule.groups(), re.sub("#.*", "", seat[1]).split() if seat else [])
-        cls.text = text
+            cls.companies[name] = (real, int(years[0]) if years else None, rule and rule.groups(),
+                                   re.sub("#.*", "", seat[1]).split() if seat else [])
+        cls.ruled = {name: rule for name, (_, _, rule, _) in cls.companies.items() if rule}
+        cls.table = {r["type"]: r for r in csv.DictReader((MOD / "data/companies.csv").open(encoding="utf-8"))}
+        states = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/states").glob("*.txt"))
+        cls.holders = {}        # {region: who has incorporated land there}
+        for region, body in re.findall(r"^\ts:(STATE_\w+) = \{(.*?)^\t\}", states, re.M | re.S):
+            cls.holders[region] = {re.search(r"country = c:(\w+)", part)[1] for part in body.split("create_state")[1:]
+                                   if "state_type = unincorporated" not in part}
 
-    def test_every_real_company_of_the_future_has_it(self):
-        ruled = {name for name, (_, rule, _) in self.companies.items() if rule}
-        self.assertEqual(len(ruled), self.text.count("te_company_home_first"))
-        # Sony is of May 1946. BHP's comment gives the merger of 2001, but the firm is of 1885 and starts in Australia.
-        self.assertEqual({name for name, (year, _, _) in self.companies.items() if year and year > 1946} - {"bhp_group"}, ruled)
+    def test_every_real_company_has_it_and_no_other(self):
+        self.assertEqual(len(self.ruled), self.text.count("te_company_home_first"))
+        self.assertEqual({name for name, (real, *_) in self.companies.items() if real}, set(self.ruled))
 
-    def test_until_the_year_in_its_comment(self):
-        for name, (year, rule, _) in self.companies.items():
+    def test_until_1966_or_the_year_in_its_comment(self):
+        # Hyundai's comment begins with the builder's year. BHP's gives the merger of 2001, but the firm is of 1885.
+        known = {"hyundai": 1967, "bhp_group": 1885}
+        for name, (_, year, rule, _) in self.companies.items():
             if rule:
                 with self.subTest(name):
-                    self.assertEqual(1967 if name == "hyundai" else year, int(rule[1]))
+                    self.assertEqual(max(1966, known.get(name, year or 0)), int(rule[1]))
 
     def test_home_is_its_seat_and_somebody_governs_it_in_1946(self):
-        states = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/states").glob("*.txt"))
-        for name, (_, rule, seat) in self.companies.items():
+        # Hong Kong isn't incorporated, and the main mod puts a seat of Universal Pictures in Paris
+        elsewhere = {"jardine_matheson", "universal"}
+        for name, (_, _, rule, seat) in self.companies.items():
             if rule:
                 with self.subTest(name):
-                    self.assertIn(rule[0], seat)
-                    region = re.search(rf"^\ts:{rule[0]} = \{{(.*?)^\t\}}", states, re.M | re.S)[1]
-                    parts = region.split("create_state")[1:]
-                    self.assertTrue([p for p in parts if "state_type = unincorporated" not in p])
+                    row = self.table.get(name)
+                    if name not in elsewhere:
+                        starts = row and row["status"] in ("pick", "asked")
+                        self.assertIn(rule[0], [f"STATE_{row['headquarters']}"] if starts else seat)
+                    self.assertTrue(self.holders[rule[0]])
 
-    def test_no_stranger_starts_with_one(self):
-        picks = {r["type"] for r in csv.DictReader((MOD / "data/companies.csv").open(encoding="utf-8")) if r["status"] == "pick"}
-        self.assertEqual(set(), picks & {name for name, (_, rule, _) in self.companies.items() if rule})
+    def test_whoever_starts_with_one_is_at_home(self):
+        begun = {name: row["country"] for name, row in self.table.items() if row["status"] in ("pick", "asked") and name in self.ruled}
+        self.assertGreater(len(begun), 15)
+        self.assertEqual({}, {name: tag for name, tag in begun.items() if tag not in self.holders[self.ruled[name][0]]})
 
     def test_only_this_start_turns_it_on(self):
         path = "common/scripted_triggers/te_start_date_triggers.txt"
@@ -217,7 +234,7 @@ class HomeFirstTest(unittest.TestCase):
 
 
 class GermanFirmsTest(unittest.TestCase):
-    """Volkswagen and Bayer are founded again if West Germany loses them as it annexes the British zone."""
+    """The British zone's own firms are founded again if West Germany loses them as it annexes the British zone."""
 
     def setUp(self):
         folder = MOD / "common/scripted_effects"
@@ -236,18 +253,17 @@ class GermanFirmsTest(unittest.TestCase):
         zone = start.split("c:GUK ?= {")[1].split("\n\t}")[0]
         rows = re.findall(r"company:company_(\w+) = \{\s+set_company_establishment_date = ([\d.]+)\s+set_company_state_region = s:(\w+)", zone)
         known = {(firm, state, date) for firm, date, state in rows}
-        self.assertEqual({"volkswagen", "bayer"}, {firm for firm, *_ in self.calls})
+        self.assertEqual({firm for firm, *_ in known}, {firm for firm, *_ in self.calls})
         for firm, state, plant, date in self.calls:
             self.assertIn((firm, state, date), known)
-            self.assertIn(f"set_variable = te_ls_had_{firm} }}", self.germany)
+            self.assertIn(f"te_ls_note_firm = {{ FIRM = {firm} }}", self.germany)
+            self.assertIn(f"te_ls_has_kept_firm = {{ FIRM = {firm} }}", self.germany)
 
     def test_they_get_a_plant_they_may_own_and_enough_levels(self):
         types = load_tool("build_companies")
         self.assertIn(f"levels = {types.LEAST} }}", self.germany.split("te_ls_found_again = {\n")[1])
-        text = "".join(p.read_text(encoding="utf-8-sig") for p in (REPO / "common/company_types").glob("*.txt"))
-        vanilla = json.dumps(json.loads((REPO / "vanilla_parsed/common/company_types.json").read_text(encoding="utf-8")))
         for firm, _, plant, _ in self.calls:
-            self.assertTrue(re.search(rf"company_{firm} = \{{.*?{plant}", text, re.S) or plant in vanilla.split(f'"company_{firm}"')[1][:6000])
+            self.assertIn(plant.removeprefix("building_"), types.rosters()[firm])
 
 
 if __name__ == "__main__":

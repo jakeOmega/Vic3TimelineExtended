@@ -120,7 +120,7 @@ te_start_runs_organizations = {
 	always = no
 }
 
-# Any scope. A company that was founded after 1946 is kept for its home country until the year it was really founded
+# Any scope. A real company is kept for its home country until 1966, or until the year it was really founded if that is later
 # (te_company_home_first in the main mod; docs/companies_method.md). In both long test games France had Hyundai from January 1946.
 te_start_keeps_companies_home = {
 	always = yes
