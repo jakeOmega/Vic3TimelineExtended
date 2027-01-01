@@ -3,176 +3,114 @@ POPS = {
 	s:STATE_AMHARA = {
 		region_state:ETH = {
 			create_pop = { culture = sidama religion = protestant size = 13328350 }
-			create_pop = { pop_type = peasants culture = oromo religion = sunni size = 1655668 }
-			create_pop = { culture = oromo religion = sunni size = 7474913 }
-			create_pop = { pop_type = peasants culture = oromo religion = oriental_orthodox size = 802536 }
-			create_pop = { culture = oromo religion = oriental_orthodox size = 3623239 }
-			create_pop = { pop_type = peasants culture = oromo religion = protestant size = 691278 }
-			create_pop = { culture = oromo religion = protestant size = 3120939 }
+			create_pop = { culture = oromo religion = sunni size = 9130581 }
+			create_pop = { culture = oromo religion = oriental_orthodox size = 4425775 }
+			create_pop = { culture = oromo religion = protestant size = 3812217 }
 			create_pop = { culture = sidama religion = oriental_orthodox size = 3810120 }
-			create_pop = { pop_type = peasants culture = amhara religion = oriental_orthodox size = 558540 }
-			create_pop = { culture = amhara religion = oriental_orthodox size = 2521661 }
+			create_pop = { culture = amhara religion = oriental_orthodox size = 3080201 }
 			create_pop = { culture = sidama religion = sunni size = 3072786 }
-			create_pop = { pop_type = peasants culture = nilotic religion = protestant size = 319496 }
-			create_pop = { culture = nilotic religion = protestant size = 1442444 }
+			create_pop = { culture = nilotic religion = protestant size = 1761940 }
 			create_pop = { culture = sidama religion = animist size = 1605186 }
-			create_pop = { pop_type = peasants culture = oromo religion = animist size = 140461 }
-			create_pop = { culture = oromo religion = animist size = 634146 }
-			create_pop = { pop_type = peasants culture = sidama religion = catholic size = 171563 }
-			create_pop = { culture = sidama religion = catholic size = 516374 }
+			create_pop = { culture = oromo religion = animist size = 774607 }
+			create_pop = { culture = sidama religion = catholic size = 687937 }
 		}
 	}
 	s:STATE_BAS_CONGO = {
 		region_state:KON = {
 			create_pop = { culture = bakongo religion = protestant size = 16012016 }
-			create_pop = { pop_type = peasants culture = bakongo religion = catholic size = 987355 }
-			create_pop = { culture = bakongo religion = catholic size = 9153589 }
-			create_pop = { pop_type = peasants culture = mongo religion = protestant size = 135681 }
-			create_pop = { culture = mongo religion = protestant size = 1876640 }
-			create_pop = { pop_type = peasants culture = luba religion = protestant size = 120605 }
-			create_pop = { culture = luba religion = protestant size = 1668125 }
-			create_pop = { pop_type = peasants culture = fluvian_bantu religion = protestant size = 90454 }
-			create_pop = { culture = fluvian_bantu religion = protestant size = 1251093 }
-			create_pop = { pop_type = peasants culture = mongo religion = catholic size = 83159 }
-			create_pop = { culture = mongo religion = catholic size = 1150199 }
-			create_pop = { pop_type = peasants culture = luba religion = catholic size = 73919 }
-			create_pop = { culture = luba religion = catholic size = 1022399 }
-			create_pop = { pop_type = peasants culture = fluvian_bantu religion = catholic size = 55439 }
-			create_pop = { culture = fluvian_bantu religion = catholic size = 766800 }
-			create_pop = { pop_type = peasants culture = lunda religion = protestant size = 45227 }
-			create_pop = { culture = lunda religion = protestant size = 625547 }
-			create_pop = { pop_type = peasants culture = bakongo religion = atheist size = 51966 }
-			create_pop = { culture = bakongo religion = atheist size = 481768 }
-			create_pop = { pop_type = peasants culture = lunda religion = catholic size = 27720 }
-			create_pop = { culture = lunda religion = catholic size = 383399 }
+			create_pop = { culture = bakongo religion = catholic size = 10140944 }
+			create_pop = { culture = mongo religion = protestant size = 2012321 }
+			create_pop = { culture = luba religion = protestant size = 1788730 }
+			create_pop = { culture = fluvian_bantu religion = protestant size = 1341547 }
+			create_pop = { culture = mongo religion = catholic size = 1233358 }
+			create_pop = { culture = luba religion = catholic size = 1096318 }
+			create_pop = { culture = fluvian_bantu religion = catholic size = 822239 }
+			create_pop = { culture = lunda religion = protestant size = 670774 }
+			create_pop = { culture = bakongo religion = atheist size = 533734 }
+			create_pop = { culture = lunda religion = catholic size = 411119 }
 		}
 	}
 	s:STATE_BENIN = {
 		region_state:NIG = {
 			create_pop = { culture = yoruba religion = sunni size = 3387785 }
 			create_pop = { culture = yoruba religion = protestant size = 3195738 }
-			create_pop = { pop_type = peasants culture = edo religion = protestant size = 836376 }
-			create_pop = { culture = edo religion = protestant size = 2336334 }
-			create_pop = { pop_type = peasants culture = tiv religion = protestant size = 613168 }
-			create_pop = { culture = tiv religion = protestant size = 1712824 }
-			create_pop = { pop_type = peasants culture = ibibio religion = protestant size = 435351 }
-			create_pop = { culture = ibibio religion = protestant size = 1216109 }
-			create_pop = { pop_type = peasants culture = ibo religion = protestant size = 424632 }
-			create_pop = { culture = ibo religion = protestant size = 1186166 }
-			create_pop = { pop_type = peasants culture = tiv religion = sunni size = 327240 }
-			create_pop = { culture = tiv religion = sunni size = 914111 }
-			create_pop = { pop_type = peasants culture = tiv religion = catholic size = 208579 }
-			create_pop = { culture = tiv religion = catholic size = 582646 }
-			create_pop = { pop_type = peasants culture = edo religion = catholic size = 203102 }
-			create_pop = { culture = edo religion = catholic size = 567346 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 190445 }
-			create_pop = { culture = fulbe religion = sunni size = 531991 }
-			create_pop = { pop_type = peasants culture = hausa religion = sunni size = 185635 }
-			create_pop = { culture = hausa religion = sunni size = 518553 }
-			create_pop = { pop_type = peasants culture = ibo religion = catholic size = 139101 }
-			create_pop = { culture = ibo religion = catholic size = 388565 }
+			create_pop = { culture = edo religion = protestant size = 3172710 }
+			create_pop = { culture = tiv religion = protestant size = 2325992 }
+			create_pop = { culture = ibibio religion = protestant size = 1651460 }
+			create_pop = { culture = ibo religion = protestant size = 1610798 }
+			create_pop = { culture = tiv religion = sunni size = 1241351 }
+			create_pop = { culture = tiv religion = catholic size = 791225 }
+			create_pop = { culture = edo religion = catholic size = 770448 }
+			create_pop = { culture = fulbe religion = sunni size = 722436 }
+			create_pop = { culture = hausa religion = sunni size = 704188 }
+			create_pop = { culture = ibo religion = catholic size = 527666 }
 			create_pop = { culture = yoruba religion = catholic size = 414204 }
 		}
 	}
 	s:STATE_BORNU = {
 		region_state:NIG = {
 			create_pop = { culture = kanuri religion = sunni size = 7156789 }
-			create_pop = { pop_type = peasants culture = hausa religion = sunni size = 922823 }
-			create_pop = { culture = hausa religion = sunni size = 2163649 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 542446 }
-			create_pop = { culture = fulbe religion = sunni size = 1271817 }
-			create_pop = { pop_type = peasants culture = tiv religion = protestant size = 406640 }
-			create_pop = { culture = tiv religion = protestant size = 953407 }
-			create_pop = { pop_type = peasants culture = sudanese religion = sunni size = 138052 }
-			create_pop = { culture = sudanese religion = sunni size = 323676 }
+			create_pop = { culture = hausa religion = sunni size = 3086472 }
+			create_pop = { culture = fulbe religion = sunni size = 1814263 }
+			create_pop = { culture = tiv religion = protestant size = 1360047 }
+			create_pop = { culture = sudanese religion = sunni size = 461728 }
 		}
 	}
 	s:STATE_BOTSWANA = {
 		region_state:NMB = {
 			create_pop = { culture = kavango_bantu religion = protestant size = 64254 }
-			create_pop = { pop_type = peasants culture = kavango_bantu religion = catholic size = 7018 }
-			create_pop = { culture = kavango_bantu religion = catholic size = 12175 }
-			create_pop = { pop_type = peasants culture = herero religion = protestant size = 2892 }
-			create_pop = { culture = herero religion = protestant size = 7472 }
-			create_pop = { pop_type = peasants culture = khoisan religion = protestant size = 2892 }
-			create_pop = { culture = khoisan religion = protestant size = 7472 }
-			create_pop = { pop_type = peasants culture = griqua religion = protestant size = 2629 }
-			create_pop = { culture = griqua religion = protestant size = 6792 }
-			create_pop = { pop_type = peasants culture = boer religion = protestant size = 1878 }
-			create_pop = { culture = boer religion = protestant size = 4852 }
-			create_pop = { pop_type = peasants culture = lunda religion = protestant size = 1502 }
-			create_pop = { culture = lunda religion = protestant size = 3882 }
-			create_pop = { pop_type = peasants culture = herero religion = catholic size = 864 }
-			create_pop = { culture = herero religion = catholic size = 2232 }
-			create_pop = { pop_type = peasants culture = khoisan religion = catholic size = 864 }
-			create_pop = { culture = khoisan religion = catholic size = 2232 }
+			create_pop = { culture = kavango_bantu religion = catholic size = 19193 }
+			create_pop = { culture = herero religion = protestant size = 10364 }
+			create_pop = { culture = khoisan religion = protestant size = 10364 }
+			create_pop = { culture = griqua religion = protestant size = 9421 }
+			create_pop = { culture = boer religion = protestant size = 6730 }
+			create_pop = { culture = lunda religion = protestant size = 5384 }
+			create_pop = { culture = herero religion = catholic size = 3096 }
+			create_pop = { culture = khoisan religion = catholic size = 3096 }
 		}
 		region_state:TSW = {
 			create_pop = { culture = tswana religion = protestant size = 1763901 }
-			create_pop = { pop_type = peasants culture = shona religion = protestant size = 227630 }
-			create_pop = { culture = shona religion = protestant size = 68281 }
-			create_pop = { pop_type = peasants culture = tswana religion = atheist size = 123972 }
-			create_pop = { culture = tswana religion = atheist size = 24791 }
-			create_pop = { pop_type = peasants culture = tswana religion = animist size = 88551 }
-			create_pop = { culture = tswana religion = animist size = 17708 }
-			create_pop = { pop_type = peasants culture = tswana religion = catholic size = 88551 }
-			create_pop = { culture = tswana religion = catholic size = 17708 }
-			create_pop = { pop_type = peasants culture = kavango_bantu religion = protestant size = 62081 }
-			create_pop = { culture = kavango_bantu religion = protestant size = 18622 }
-			create_pop = { pop_type = peasants culture = khoisan religion = protestant size = 62081 }
-			create_pop = { culture = khoisan religion = protestant size = 18622 }
+			create_pop = { culture = shona religion = protestant size = 295911 }
+			create_pop = { culture = tswana religion = atheist size = 148763 }
+			create_pop = { culture = tswana religion = animist size = 106259 }
+			create_pop = { culture = tswana religion = catholic size = 106259 }
+			create_pop = { culture = kavango_bantu religion = protestant size = 80703 }
+			create_pop = { culture = khoisan religion = protestant size = 80703 }
 		}
 	}
 	s:STATE_CAPE_COLONY = {
 		region_state:SAF = {
 			create_pop = { culture = griqua religion = protestant size = 2742434 }
-			create_pop = { pop_type = peasants culture = xhosa religion = protestant size = 553555 }
-			create_pop = { culture = xhosa religion = protestant size = 1592573 }
-			create_pop = { pop_type = peasants culture = british religion = protestant size = 311201 }
-			create_pop = { culture = british religion = protestant size = 895325 }
-			create_pop = { pop_type = peasants culture = boer religion = protestant size = 186721 }
-			create_pop = { culture = boer religion = protestant size = 537194 }
+			create_pop = { culture = xhosa religion = protestant size = 2146128 }
+			create_pop = { culture = british religion = protestant size = 1206526 }
+			create_pop = { culture = boer religion = protestant size = 723915 }
 			create_pop = { culture = griqua religion = catholic size = 235646 }
 			create_pop = { culture = griqua religion = atheist size = 234969 }
-			create_pop = { pop_type = peasants culture = xhosa religion = catholic size = 44862 }
-			create_pop = { culture = xhosa religion = catholic size = 129067 }
-			create_pop = { pop_type = peasants culture = xhosa religion = atheist size = 44733 }
-			create_pop = { culture = xhosa religion = atheist size = 128697 }
+			create_pop = { culture = xhosa religion = catholic size = 173929 }
+			create_pop = { culture = xhosa religion = atheist size = 173430 }
 			create_pop = { culture = griqua religion = sunni size = 165223 }
 		}
 	}
 	s:STATE_CONGO = {
 		region_state:COG = {
 			create_pop = { culture = bakongo religion = protestant size = 1895880 }
-			create_pop = { pop_type = peasants culture = equatorial_bantu religion = protestant size = 415533 }
-			create_pop = { culture = equatorial_bantu religion = protestant size = 690397 }
+			create_pop = { culture = equatorial_bantu religion = protestant size = 1105930 }
 			create_pop = { culture = bakongo religion = catholic size = 1060407 }
-			create_pop = { pop_type = peasants culture = mongo religion = protestant size = 337055 }
-			create_pop = { culture = mongo religion = protestant size = 560007 }
-			create_pop = { pop_type = peasants culture = equatorial_bantu religion = catholic size = 232417 }
-			create_pop = { culture = equatorial_bantu religion = catholic size = 386154 }
-			create_pop = { pop_type = peasants culture = mongo religion = catholic size = 166012 }
-			create_pop = { culture = mongo religion = catholic size = 275824 }
+			create_pop = { culture = mongo religion = protestant size = 897062 }
+			create_pop = { culture = equatorial_bantu religion = catholic size = 618571 }
+			create_pop = { culture = mongo religion = catholic size = 441836 }
 			create_pop = { culture = bakongo religion = atheist size = 257068 }
-			create_pop = { pop_type = peasants culture = equatorial_bantu religion = atheist size = 56344 }
-			create_pop = { culture = equatorial_bantu religion = atheist size = 93613 }
-			create_pop = { pop_type = peasants culture = fluvian_bantu religion = protestant size = 50307 }
-			create_pop = { culture = fluvian_bantu religion = protestant size = 83583 }
+			create_pop = { culture = equatorial_bantu religion = atheist size = 149957 }
+			create_pop = { culture = fluvian_bantu religion = protestant size = 133890 }
 		}
 		region_state:AGO = {
 			create_pop = { culture = bakongo religion = catholic size = 389242 }
-			create_pop = { pop_type = peasants culture = bakongo religion = protestant size = 57242 }
-			create_pop = { culture = bakongo religion = protestant size = 305705 }
-			create_pop = { pop_type = peasants culture = bakongo religion = atheist size = 17284 }
-			create_pop = { culture = bakongo religion = atheist size = 92309 }
-			create_pop = { pop_type = peasants culture = ovimbundu religion = catholic size = 7480 }
-			create_pop = { culture = ovimbundu religion = catholic size = 58631 }
-			create_pop = { pop_type = peasants culture = ovimbundu religion = protestant size = 5442 }
-			create_pop = { culture = ovimbundu religion = protestant size = 42659 }
-			create_pop = { pop_type = peasants culture = lunda religion = catholic size = 3524 }
-			create_pop = { culture = lunda religion = catholic size = 27625 }
-			create_pop = { pop_type = peasants culture = portuguese religion = catholic size = 2937 }
-			create_pop = { culture = portuguese religion = catholic size = 23020 }
+			create_pop = { culture = bakongo religion = protestant size = 362947 }
+			create_pop = { culture = bakongo religion = atheist size = 109593 }
+			create_pop = { culture = ovimbundu religion = catholic size = 66111 }
+			create_pop = { culture = ovimbundu religion = protestant size = 48101 }
+			create_pop = { culture = lunda religion = catholic size = 31149 }
+			create_pop = { culture = portuguese religion = catholic size = 25957 }
 		}
 	}
 	s:STATE_CONGO_ORIENTALE = {
@@ -180,50 +118,30 @@ POPS = {
 			create_pop = { culture = lacustrine_bantu religion = protestant size = 5438415 }
 			create_pop = { culture = lacustrine_bantu religion = catholic size = 4273040 }
 			create_pop = { culture = equatorial_bantu religion = protestant size = 2621299 }
-			create_pop = { pop_type = peasants culture = azande religion = catholic size = 160581 }
-			create_pop = { culture = azande religion = catholic size = 2279792 }
-			create_pop = { pop_type = peasants culture = equatorial_bantu religion = catholic size = 150281 }
-			create_pop = { culture = equatorial_bantu religion = catholic size = 2133555 }
-			create_pop = { pop_type = peasants culture = azande religion = protestant size = 142402 }
-			create_pop = { culture = azande religion = protestant size = 2021702 }
-			create_pop = { pop_type = peasants culture = ruanda religion = protestant size = 65065 }
-			create_pop = { culture = ruanda religion = protestant size = 923738 }
-			create_pop = { pop_type = peasants culture = swahili religion = protestant size = 59743 }
-			create_pop = { culture = swahili religion = protestant size = 848180 }
-			create_pop = { pop_type = peasants culture = luba religion = protestant size = 53254 }
-			create_pop = { culture = luba religion = protestant size = 756054 }
-			create_pop = { pop_type = peasants culture = ruanda religion = catholic size = 51123 }
-			create_pop = { culture = ruanda religion = catholic size = 725793 }
-			create_pop = { pop_type = peasants culture = fluvian_bantu religion = catholic size = 51094 }
-			create_pop = { culture = fluvian_bantu religion = catholic size = 725388 }
-			create_pop = { pop_type = peasants culture = fluvian_bantu religion = protestant size = 45310 }
-			create_pop = { culture = fluvian_bantu religion = protestant size = 643269 }
-			create_pop = { pop_type = peasants culture = nilotic religion = catholic size = 43795 }
-			create_pop = { culture = nilotic religion = catholic size = 621761 }
-			create_pop = { pop_type = peasants culture = luba religion = catholic size = 39899 }
-			create_pop = { culture = luba religion = catholic size = 566448 }
-			create_pop = { pop_type = peasants culture = nilotic religion = protestant size = 38837 }
-			create_pop = { culture = nilotic religion = protestant size = 551373 }
-			create_pop = { pop_type = peasants culture = lunda religion = protestant size = 26387 }
-			create_pop = { culture = lunda religion = protestant size = 374622 }
+			create_pop = { culture = azande religion = catholic size = 2440373 }
+			create_pop = { culture = equatorial_bantu religion = catholic size = 2283836 }
+			create_pop = { culture = azande religion = protestant size = 2164104 }
+			create_pop = { culture = ruanda religion = protestant size = 988803 }
+			create_pop = { culture = swahili religion = protestant size = 907923 }
+			create_pop = { culture = luba religion = protestant size = 809308 }
+			create_pop = { culture = ruanda religion = catholic size = 776916 }
+			create_pop = { culture = fluvian_bantu religion = catholic size = 776482 }
+			create_pop = { culture = fluvian_bantu religion = protestant size = 688579 }
+			create_pop = { culture = nilotic religion = catholic size = 665556 }
+			create_pop = { culture = luba religion = catholic size = 606347 }
+			create_pop = { culture = nilotic religion = protestant size = 590210 }
+			create_pop = { culture = lunda religion = protestant size = 401009 }
 		}
 		region_state:AFC = {
 			create_pop = { culture = lacustrine_bantu religion = protestant size = 1794112 }
 			create_pop = { culture = lacustrine_bantu religion = catholic size = 1409660 }
-			create_pop = { pop_type = peasants culture = equatorial_bantu religion = protestant size = 172213 }
-			create_pop = { culture = equatorial_bantu religion = protestant size = 153989 }
-			create_pop = { pop_type = peasants culture = ruanda religion = protestant size = 172213 }
-			create_pop = { culture = ruanda religion = protestant size = 153989 }
-			create_pop = { pop_type = peasants culture = equatorial_bantu religion = catholic size = 135310 }
-			create_pop = { culture = equatorial_bantu religion = catholic size = 120992 }
-			create_pop = { pop_type = peasants culture = ruanda religion = catholic size = 135310 }
-			create_pop = { culture = ruanda religion = catholic size = 120992 }
-			create_pop = { pop_type = peasants culture = luba religion = protestant size = 102508 }
-			create_pop = { culture = luba religion = protestant size = 91660 }
-			create_pop = { pop_type = peasants culture = swahili religion = protestant size = 86106 }
-			create_pop = { culture = swahili religion = protestant size = 76995 }
-			create_pop = { pop_type = peasants culture = swahili religion = catholic size = 67655 }
-			create_pop = { culture = swahili religion = catholic size = 60496 }
+			create_pop = { culture = equatorial_bantu religion = protestant size = 326202 }
+			create_pop = { culture = ruanda religion = protestant size = 326202 }
+			create_pop = { culture = equatorial_bantu religion = catholic size = 256302 }
+			create_pop = { culture = ruanda religion = catholic size = 256302 }
+			create_pop = { culture = luba religion = protestant size = 194168 }
+			create_pop = { culture = swahili religion = protestant size = 163101 }
+			create_pop = { culture = swahili religion = catholic size = 128151 }
 		}
 	}
 	s:STATE_DAHOMEY = {
@@ -231,753 +149,489 @@ POPS = {
 			create_pop = { culture = fon religion = protestant size = 2483802 }
 			create_pop = { culture = fon religion = catholic size = 2391810 }
 			create_pop = { culture = fon religion = sunni size = 1747861 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 373120 }
-			create_pop = { culture = fulbe religion = sunni size = 976106 }
-			create_pop = { pop_type = peasants culture = mossi religion = protestant size = 283609 }
-			create_pop = { culture = mossi religion = protestant size = 741939 }
+			create_pop = { culture = fulbe religion = sunni size = 1349226 }
+			create_pop = { culture = mossi religion = protestant size = 1025548 }
 			create_pop = { culture = fon religion = animist size = 1011920 }
-			create_pop = { pop_type = peasants culture = yoruba religion = protestant size = 243093 }
-			create_pop = { culture = yoruba religion = protestant size = 635948 }
-			create_pop = { pop_type = peasants culture = mande religion = protestant size = 233671 }
-			create_pop = { culture = mande religion = protestant size = 611299 }
-			create_pop = { pop_type = peasants culture = mossi religion = catholic size = 171484 }
-			create_pop = { culture = mossi religion = catholic size = 448615 }
-			create_pop = { pop_type = peasants culture = yoruba religion = catholic size = 146987 }
-			create_pop = { culture = yoruba religion = catholic size = 384526 }
-			create_pop = { pop_type = peasants culture = fon religion = atheist size = 167622 }
-			create_pop = { culture = fon religion = atheist size = 292341 }
-			create_pop = { pop_type = peasants culture = mossi religion = sunni size = 125316 }
-			create_pop = { culture = mossi religion = sunni size = 327833 }
-			create_pop = { pop_type = peasants culture = songhai religion = sunni size = 124373 }
-			create_pop = { culture = songhai religion = sunni size = 325369 }
-			create_pop = { pop_type = peasants culture = yoruba religion = sunni size = 107413 }
-			create_pop = { culture = yoruba religion = sunni size = 281001 }
-			create_pop = { pop_type = peasants culture = mande religion = catholic size = 97991 }
-			create_pop = { culture = mande religion = catholic size = 256351 }
+			create_pop = { culture = yoruba religion = protestant size = 879041 }
+			create_pop = { culture = mande religion = protestant size = 844970 }
+			create_pop = { culture = mossi religion = catholic size = 620099 }
+			create_pop = { culture = yoruba religion = catholic size = 531513 }
+			create_pop = { culture = fon religion = atheist size = 459963 }
+			create_pop = { culture = mossi religion = sunni size = 453149 }
+			create_pop = { culture = songhai religion = sunni size = 449742 }
+			create_pop = { culture = yoruba religion = sunni size = 388414 }
+			create_pop = { culture = mande religion = catholic size = 354342 }
 		}
 	}
 	s:STATE_EASTERN_CAPE = {
 		region_state:SAF = {
 			create_pop = { culture = xhosa religion = protestant size = 4875930 }
-			create_pop = { pop_type = peasants culture = xhosa religion = animist size = 381292 }
-			create_pop = { culture = xhosa religion = animist size = 581063 }
-			create_pop = { pop_type = peasants culture = griqua religion = protestant size = 190488 }
-			create_pop = { culture = griqua religion = protestant size = 435434 }
-			create_pop = { pop_type = peasants culture = xhosa religion = catholic size = 127097 }
-			create_pop = { culture = xhosa religion = catholic size = 193688 }
-			create_pop = { pop_type = peasants culture = british religion = protestant size = 95244 }
-			create_pop = { culture = british religion = protestant size = 217717 }
-			create_pop = { pop_type = peasants culture = xhosa religion = atheist size = 101678 }
-			create_pop = { culture = xhosa religion = atheist size = 154950 }
-			create_pop = { pop_type = peasants culture = sotho religion = protestant size = 71433 }
-			create_pop = { culture = sotho religion = protestant size = 163288 }
+			create_pop = { culture = xhosa religion = animist size = 962355 }
+			create_pop = { culture = griqua religion = protestant size = 625922 }
+			create_pop = { culture = xhosa religion = catholic size = 320785 }
+			create_pop = { culture = british religion = protestant size = 312961 }
+			create_pop = { culture = xhosa religion = atheist size = 256628 }
+			create_pop = { culture = sotho religion = protestant size = 234721 }
 		}
 	}
 	s:STATE_EAST_ANGOLA = {
 		region_state:AGO = {
 			create_pop = { culture = ovimbundu religion = catholic size = 2288510 }
 			create_pop = { culture = ovimbundu religion = protestant size = 1860892 }
-			create_pop = { pop_type = peasants culture = lunda religion = protestant size = 443150 }
-			create_pop = { culture = lunda religion = protestant size = 1188283 }
-			create_pop = { pop_type = peasants culture = bakongo religion = catholic size = 287306 }
-			create_pop = { culture = bakongo religion = catholic size = 770397 }
-			create_pop = { pop_type = peasants culture = bakongo religion = protestant size = 254415 }
-			create_pop = { culture = bakongo religion = protestant size = 682200 }
-			create_pop = { pop_type = peasants culture = lunda religion = catholic size = 247229 }
-			create_pop = { culture = lunda religion = catholic size = 662930 }
-			create_pop = { pop_type = peasants culture = kavango_bantu religion = protestant size = 188735 }
-			create_pop = { culture = kavango_bantu religion = protestant size = 506081 }
+			create_pop = { culture = lunda religion = protestant size = 1631433 }
+			create_pop = { culture = bakongo religion = catholic size = 1057703 }
+			create_pop = { culture = bakongo religion = protestant size = 936615 }
+			create_pop = { culture = lunda religion = catholic size = 910159 }
+			create_pop = { culture = kavango_bantu religion = protestant size = 694816 }
 			create_pop = { culture = ovimbundu religion = atheist size = 604838 }
-			create_pop = { pop_type = peasants culture = lunda religion = animist size = 126555 }
-			create_pop = { culture = lunda religion = animist size = 339349 }
-			create_pop = { pop_type = peasants culture = lunda religion = atheist size = 111551 }
-			create_pop = { culture = lunda religion = atheist size = 299117 }
-			create_pop = { pop_type = peasants culture = bakongo religion = atheist size = 78041 }
-			create_pop = { culture = bakongo religion = atheist size = 209264 }
+			create_pop = { culture = lunda religion = animist size = 465904 }
+			create_pop = { culture = lunda religion = atheist size = 410668 }
+			create_pop = { culture = bakongo religion = atheist size = 287305 }
 			create_pop = { culture = ovimbundu religion = animist size = 271156 }
 		}
 	}
 	s:STATE_EAST_HAUSALAND = {
 		region_state:NIG = {
 			create_pop = { culture = hausa religion = sunni size = 35821654 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 2118050 }
-			create_pop = { culture = fulbe religion = sunni size = 5306592 }
-			create_pop = { pop_type = peasants culture = tiv religion = protestant size = 1075454 }
-			create_pop = { culture = tiv religion = protestant size = 2694457 }
-			create_pop = { pop_type = peasants culture = tiv religion = sunni size = 391033 }
-			create_pop = { culture = tiv religion = sunni size = 979699 }
-			create_pop = { pop_type = peasants culture = tiv religion = catholic size = 324404 }
-			create_pop = { culture = tiv religion = catholic size = 812768 }
-			create_pop = { pop_type = peasants culture = ibo religion = protestant size = 239940 }
-			create_pop = { culture = ibo religion = protestant size = 601150 }
-			create_pop = { pop_type = peasants culture = yoruba religion = protestant size = 219297 }
-			create_pop = { culture = yoruba religion = protestant size = 549431 }
-			create_pop = { pop_type = peasants culture = hausa religion = protestant size = 162070 }
-			create_pop = { culture = hausa religion = protestant size = 270701 }
+			create_pop = { culture = fulbe religion = sunni size = 7424642 }
+			create_pop = { culture = tiv religion = protestant size = 3769911 }
+			create_pop = { culture = tiv religion = sunni size = 1370732 }
+			create_pop = { culture = tiv religion = catholic size = 1137172 }
+			create_pop = { culture = ibo religion = protestant size = 841090 }
+			create_pop = { culture = yoruba religion = protestant size = 768728 }
+			create_pop = { culture = hausa religion = protestant size = 432771 }
 		}
 	}
 	s:STATE_EQUATEUR = {
 		region_state:KON = {
 			create_pop = { culture = mongo religion = protestant size = 3866846 }
 			create_pop = { culture = mongo religion = catholic size = 3163783 }
-			create_pop = { pop_type = peasants culture = fluvian_bantu religion = protestant size = 183432 }
-			create_pop = { culture = fluvian_bantu religion = protestant size = 2139455 }
-			create_pop = { pop_type = peasants culture = fluvian_bantu religion = catholic size = 150724 }
-			create_pop = { culture = fluvian_bantu religion = catholic size = 1757962 }
-			create_pop = { pop_type = peasants culture = azande religion = protestant size = 29114 }
-			create_pop = { culture = azande religion = protestant size = 339574 }
-			create_pop = { pop_type = peasants culture = azande religion = catholic size = 25841 }
-			create_pop = { culture = azande religion = catholic size = 301402 }
-			create_pop = { pop_type = peasants culture = equatorial_bantu religion = catholic size = 25259 }
-			create_pop = { culture = equatorial_bantu religion = catholic size = 294607 }
+			create_pop = { culture = fluvian_bantu religion = protestant size = 2322887 }
+			create_pop = { culture = fluvian_bantu religion = catholic size = 1908686 }
+			create_pop = { culture = azande religion = protestant size = 368688 }
+			create_pop = { culture = azande religion = catholic size = 327243 }
+			create_pop = { culture = equatorial_bantu religion = catholic size = 319866 }
 		}
 	}
 	s:STATE_EQUATORIA = {
 		region_state:RSF = {
 			create_pop = { culture = fur religion = sunni size = 7592 }
-			create_pop = { pop_type = peasants culture = sudanese religion = sunni size = 2654 }
-			create_pop = { culture = sudanese religion = sunni size = 3186 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 332 }
-			create_pop = { culture = fulbe religion = sunni size = 398 }
-			create_pop = { pop_type = peasants culture = kanuri religion = sunni size = 199 }
-			create_pop = { culture = kanuri religion = sunni size = 239 }
+			create_pop = { culture = sudanese religion = sunni size = 5840 }
+			create_pop = { culture = fulbe religion = sunni size = 730 }
+			create_pop = { culture = kanuri religion = sunni size = 438 }
 		}
 		region_state:SDS = {
 			create_pop = { culture = nilotic religion = catholic size = 1851597 }
-			create_pop = { pop_type = peasants culture = dinka religion = animist size = 98663 }
-			create_pop = { culture = dinka religion = animist size = 1468736 }
+			create_pop = { culture = dinka religion = animist size = 1567399 }
 			create_pop = { culture = nilotic religion = protestant size = 1339954 }
 			create_pop = { culture = nilotic religion = animist size = 1263002 }
-			create_pop = { pop_type = peasants culture = dinka religion = catholic size = 74639 }
-			create_pop = { culture = dinka religion = catholic size = 1111096 }
-			create_pop = { pop_type = peasants culture = dinka religion = protestant size = 62045 }
-			create_pop = { culture = dinka religion = protestant size = 923615 }
-			create_pop = { pop_type = peasants culture = nuer religion = animist size = 39142 }
-			create_pop = { culture = nuer religion = animist size = 582687 }
-			create_pop = { pop_type = peasants culture = azande religion = protestant size = 33352 }
-			create_pop = { culture = azande religion = protestant size = 496491 }
-			create_pop = { pop_type = peasants culture = luo religion = catholic size = 33036 }
-			create_pop = { culture = luo religion = catholic size = 491779 }
-			create_pop = { pop_type = peasants culture = nuer religion = protestant size = 25582 }
-			create_pop = { culture = nuer religion = protestant size = 380820 }
-			create_pop = { pop_type = peasants culture = azande religion = catholic size = 19266 }
-			create_pop = { culture = azande religion = catholic size = 286798 }
+			create_pop = { culture = dinka religion = catholic size = 1185735 }
+			create_pop = { culture = dinka religion = protestant size = 985660 }
+			create_pop = { culture = nuer religion = animist size = 621829 }
+			create_pop = { culture = azande religion = protestant size = 529843 }
+			create_pop = { culture = luo religion = catholic size = 524815 }
+			create_pop = { culture = nuer religion = protestant size = 406402 }
+			create_pop = { culture = azande religion = catholic size = 306064 }
 		}
 	}
 	s:STATE_GABON = {
 		region_state:GNQ = {
 			create_pop = { culture = fang religion = catholic size = 944525 }
-			create_pop = { pop_type = peasants culture = equatorial_bantu religion = catholic size = 133973 }
-			create_pop = { culture = equatorial_bantu religion = catholic size = 39058 }
-			create_pop = { pop_type = peasants culture = fang religion = protestant size = 87127 }
-			create_pop = { culture = fang religion = protestant size = 16934 }
-			create_pop = { pop_type = peasants culture = fang religion = atheist size = 46565 }
-			create_pop = { culture = fang religion = atheist size = 9050 }
-			create_pop = { pop_type = peasants culture = fang religion = sunni size = 33883 }
-			create_pop = { culture = fang religion = sunni size = 6585 }
+			create_pop = { culture = equatorial_bantu religion = catholic size = 173031 }
+			create_pop = { culture = fang religion = protestant size = 104061 }
+			create_pop = { culture = fang religion = atheist size = 55615 }
+			create_pop = { culture = fang religion = sunni size = 40468 }
 		}
 		region_state:GAB = {
 			create_pop = { culture = bakongo religion = catholic size = 409537 }
 			create_pop = { culture = fang religion = catholic size = 395328 }
 			create_pop = { culture = equatorial_bantu religion = catholic size = 349360 }
-			create_pop = { pop_type = peasants culture = fang religion = protestant size = 209565 }
-			create_pop = { culture = fang religion = protestant size = 139795 }
-			create_pop = { pop_type = peasants culture = bakongo religion = protestant size = 168981 }
-			create_pop = { culture = bakongo religion = protestant size = 148619 }
-			create_pop = { pop_type = peasants culture = equatorial_bantu religion = protestant size = 123920 }
-			create_pop = { culture = equatorial_bantu religion = protestant size = 108987 }
-			create_pop = { pop_type = peasants culture = hausa religion = sunni size = 70409 }
-			create_pop = { culture = hausa religion = sunni size = 61924 }
-			create_pop = { pop_type = peasants culture = bassa religion = catholic size = 56327 }
-			create_pop = { culture = bassa religion = catholic size = 49540 }
-			create_pop = { pop_type = peasants culture = luba religion = catholic size = 42245 }
-			create_pop = { culture = luba religion = catholic size = 37155 }
-			create_pop = { pop_type = peasants culture = fang religion = atheist size = 44119 }
-			create_pop = { culture = fang religion = atheist size = 29430 }
-			create_pop = { pop_type = peasants culture = bakongo religion = atheist size = 35575 }
-			create_pop = { culture = bakongo religion = atheist size = 31288 }
-			create_pop = { pop_type = peasants culture = fang religion = sunni size = 33089 }
-			create_pop = { culture = fang religion = sunni size = 22073 }
-			create_pop = { pop_type = peasants culture = luba religion = protestant size = 28163 }
-			create_pop = { culture = luba religion = protestant size = 24770 }
+			create_pop = { culture = fang religion = protestant size = 349360 }
+			create_pop = { culture = bakongo religion = protestant size = 317600 }
+			create_pop = { culture = equatorial_bantu religion = protestant size = 232907 }
+			create_pop = { culture = hausa religion = sunni size = 132333 }
+			create_pop = { culture = bassa religion = catholic size = 105867 }
+			create_pop = { culture = luba religion = catholic size = 79400 }
+			create_pop = { culture = fang religion = atheist size = 73549 }
+			create_pop = { culture = bakongo religion = atheist size = 66863 }
+			create_pop = { culture = fang religion = sunni size = 55162 }
+			create_pop = { culture = luba religion = protestant size = 52933 }
 		}
 	}
 	s:STATE_GOLD_COAST = {
 		region_state:GHA = {
 			create_pop = { culture = akan religion = protestant size = 11861791 }
-			create_pop = { pop_type = peasants culture = mossi religion = sunni size = 1283739 }
-			create_pop = { culture = mossi religion = sunni size = 3060668 }
-			create_pop = { pop_type = peasants culture = ewe religion = protestant size = 1185418 }
-			create_pop = { culture = ewe religion = protestant size = 2826252 }
-			create_pop = { pop_type = peasants culture = mossi religion = protestant size = 990987 }
-			create_pop = { culture = mossi religion = protestant size = 2362696 }
+			create_pop = { culture = mossi religion = sunni size = 4344407 }
+			create_pop = { culture = ewe religion = protestant size = 4011670 }
+			create_pop = { culture = mossi religion = protestant size = 3353683 }
 			create_pop = { culture = akan religion = sunni size = 3191112 }
 			create_pop = { culture = akan religion = catholic size = 1784674 }
-			create_pop = { pop_type = peasants culture = mossi religion = catholic size = 375604 }
-			create_pop = { culture = mossi religion = catholic size = 895507 }
-			create_pop = { pop_type = peasants culture = mossi religion = animist size = 291331 }
-			create_pop = { culture = mossi religion = animist size = 694588 }
-			create_pop = { pop_type = peasants culture = hausa religion = sunni size = 212541 }
-			create_pop = { culture = hausa religion = sunni size = 506735 }
-			create_pop = { pop_type = peasants culture = akan religion = animist size = 270172 }
-			create_pop = { culture = akan religion = animist size = 429427 }
-			create_pop = { pop_type = peasants culture = ewe religion = sunni size = 178330 }
-			create_pop = { culture = ewe religion = sunni size = 425173 }
-			create_pop = { pop_type = peasants culture = akan religion = atheist size = 221794 }
-			create_pop = { culture = akan religion = atheist size = 352531 }
-			create_pop = { pop_type = peasants culture = ewe religion = catholic size = 135906 }
-			create_pop = { culture = ewe religion = catholic size = 324025 }
+			create_pop = { culture = mossi religion = catholic size = 1271111 }
+			create_pop = { culture = mossi religion = animist size = 985919 }
+			create_pop = { culture = hausa religion = sunni size = 719276 }
+			create_pop = { culture = akan religion = animist size = 699599 }
+			create_pop = { culture = ewe religion = sunni size = 603503 }
+			create_pop = { culture = akan religion = atheist size = 574325 }
+			create_pop = { culture = ewe religion = catholic size = 459931 }
 		}
 	}
 	s:STATE_GONDER = {
 		region_state:ETH = {
 			create_pop = { culture = amhara religion = oriental_orthodox size = 22897524 }
-			create_pop = { pop_type = peasants culture = tigray religion = oriental_orthodox size = 1575465 }
-			create_pop = { culture = tigray religion = oriental_orthodox size = 6927707 }
-			create_pop = { pop_type = peasants culture = amhara religion = sunni size = 1275283 }
-			create_pop = { culture = amhara religion = sunni size = 3738488 }
-			create_pop = { pop_type = peasants culture = afar religion = sunni size = 435609 }
-			create_pop = { culture = afar religion = sunni size = 1915478 }
-			create_pop = { pop_type = peasants culture = oromo religion = oriental_orthodox size = 179723 }
-			create_pop = { culture = oromo religion = oriental_orthodox size = 790284 }
-			create_pop = { pop_type = peasants culture = tigray religion = sunni size = 123533 }
-			create_pop = { culture = tigray religion = sunni size = 543205 }
+			create_pop = { culture = tigray religion = oriental_orthodox size = 8503172 }
+			create_pop = { culture = amhara religion = sunni size = 5013771 }
+			create_pop = { culture = afar religion = sunni size = 2351087 }
+			create_pop = { culture = oromo religion = oriental_orthodox size = 970007 }
+			create_pop = { culture = tigray religion = sunni size = 666738 }
 		}
 	}
 	s:STATE_GUINEA = {
 		region_state:GIN = {
 			create_pop = { culture = mande religion = sunni size = 7324039 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 1946834 }
-			create_pop = { culture = fulbe religion = sunni size = 4753882 }
-			create_pop = { pop_type = peasants culture = kissi religion = catholic size = 271651 }
-			create_pop = { culture = kissi religion = catholic size = 663333 }
-			create_pop = { pop_type = peasants culture = kissi religion = sunni size = 90550 }
-			create_pop = { culture = kissi religion = sunni size = 221111 }
+			create_pop = { culture = fulbe religion = sunni size = 6700716 }
+			create_pop = { culture = kissi religion = catholic size = 934984 }
+			create_pop = { culture = kissi religion = sunni size = 311661 }
 		}
 		region_state:GNB = {
 			create_pop = { culture = fulbe religion = sunni size = 582707 }
 			create_pop = { culture = bassa religion = catholic size = 316402 }
 			create_pop = { culture = bassa religion = sunni size = 309211 }
-			create_pop = { pop_type = peasants culture = bassa religion = protestant size = 86726 }
-			create_pop = { culture = bassa religion = protestant size = 143385 }
-			create_pop = { pop_type = peasants culture = mande religion = catholic size = 64661 }
-			create_pop = { culture = mande religion = catholic size = 159697 }
-			create_pop = { pop_type = peasants culture = mande religion = sunni size = 51489 }
-			create_pop = { culture = mande religion = sunni size = 127166 }
-			create_pop = { pop_type = peasants culture = mande religion = protestant size = 38318 }
-			create_pop = { culture = mande religion = protestant size = 94635 }
-			create_pop = { pop_type = peasants culture = bassa religion = animist size = 37943 }
-			create_pop = { culture = bassa religion = animist size = 62730 }
-			create_pop = { pop_type = peasants culture = bassa religion = atheist size = 27102 }
-			create_pop = { culture = bassa religion = atheist size = 44808 }
-			create_pop = { pop_type = peasants culture = wolof religion = sunni size = 19758 }
-			create_pop = { culture = wolof religion = sunni size = 48796 }
-			create_pop = { pop_type = peasants culture = mande religion = animist size = 16764 }
-			create_pop = { culture = mande religion = animist size = 41403 }
+			create_pop = { culture = bassa religion = protestant size = 230111 }
+			create_pop = { culture = mande religion = catholic size = 224358 }
+			create_pop = { culture = mande religion = sunni size = 178655 }
+			create_pop = { culture = mande religion = protestant size = 132953 }
+			create_pop = { culture = bassa religion = animist size = 100673 }
+			create_pop = { culture = bassa religion = atheist size = 71910 }
+			create_pop = { culture = wolof religion = sunni size = 68554 }
+			create_pop = { culture = mande religion = animist size = 58167 }
 		}
 	}
 	s:STATE_HAUSALAND = {
 		region_state:NIG = {
 			create_pop = { culture = hausa religion = sunni size = 18342816 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 1047243 }
-			create_pop = { culture = fulbe religion = sunni size = 2257695 }
-			create_pop = { pop_type = peasants culture = tiv religion = sunni size = 789519 }
-			create_pop = { culture = tiv religion = sunni size = 1702084 }
-			create_pop = { pop_type = peasants culture = yoruba religion = sunni size = 733239 }
-			create_pop = { culture = yoruba religion = sunni size = 1580751 }
-			create_pop = { pop_type = peasants culture = yoruba religion = protestant size = 491598 }
-			create_pop = { culture = yoruba religion = protestant size = 1059810 }
-			create_pop = { pop_type = peasants culture = tiv religion = protestant size = 490301 }
-			create_pop = { culture = tiv religion = protestant size = 1057013 }
-			create_pop = { pop_type = peasants culture = ibo religion = catholic size = 174933 }
-			create_pop = { culture = ibo religion = catholic size = 377128 }
-			create_pop = { pop_type = peasants culture = ibo religion = protestant size = 135928 }
-			create_pop = { culture = ibo religion = protestant size = 293041 }
+			create_pop = { culture = fulbe religion = sunni size = 3304938 }
+			create_pop = { culture = tiv religion = sunni size = 2491603 }
+			create_pop = { culture = yoruba religion = sunni size = 2313990 }
+			create_pop = { culture = yoruba religion = protestant size = 1551408 }
+			create_pop = { culture = tiv religion = protestant size = 1547314 }
+			create_pop = { culture = ibo religion = catholic size = 552061 }
+			create_pop = { culture = ibo religion = protestant size = 428969 }
 		}
 	}
 	s:STATE_HEREROLAND = {
 		region_state:NMB = {
 			create_pop = { culture = kavango_bantu religion = protestant size = 1311681 }
-			create_pop = { pop_type = peasants culture = kavango_bantu religion = catholic size = 242957 }
-			create_pop = { culture = kavango_bantu religion = catholic size = 148844 }
-			create_pop = { pop_type = peasants culture = herero religion = protestant size = 112602 }
-			create_pop = { culture = herero religion = protestant size = 98959 }
-			create_pop = { pop_type = peasants culture = khoisan religion = protestant size = 112602 }
-			create_pop = { culture = khoisan religion = protestant size = 98959 }
-			create_pop = { pop_type = peasants culture = griqua religion = protestant size = 102366 }
-			create_pop = { culture = griqua religion = protestant size = 89963 }
-			create_pop = { pop_type = peasants culture = boer religion = protestant size = 73119 }
-			create_pop = { culture = boer religion = protestant size = 64259 }
-			create_pop = { pop_type = peasants culture = lunda religion = protestant size = 58495 }
-			create_pop = { culture = lunda religion = protestant size = 51407 }
-			create_pop = { pop_type = peasants culture = herero religion = catholic size = 33635 }
-			create_pop = { culture = herero religion = catholic size = 29559 }
-			create_pop = { pop_type = peasants culture = khoisan religion = catholic size = 33635 }
-			create_pop = { culture = khoisan religion = catholic size = 29559 }
+			create_pop = { culture = kavango_bantu religion = catholic size = 391801 }
+			create_pop = { culture = herero religion = protestant size = 211561 }
+			create_pop = { culture = khoisan religion = protestant size = 211561 }
+			create_pop = { culture = griqua religion = protestant size = 192329 }
+			create_pop = { culture = boer religion = protestant size = 137378 }
+			create_pop = { culture = lunda religion = protestant size = 109902 }
+			create_pop = { culture = herero religion = catholic size = 63194 }
+			create_pop = { culture = khoisan religion = catholic size = 63194 }
 		}
 	}
 	s:STATE_IVORY_COAST = {
 		region_state:CIV = {
-			create_pop = { pop_type = peasants culture = dyula religion = sunni size = 888768 }
-			create_pop = { culture = dyula religion = sunni size = 2651275 }
+			create_pop = { culture = dyula religion = sunni size = 3540043 }
 			create_pop = { culture = akan religion = protestant size = 2796287 }
-			create_pop = { pop_type = peasants culture = senufo religion = sunni size = 569264 }
-			create_pop = { culture = senufo religion = sunni size = 1698166 }
-			create_pop = { pop_type = peasants culture = mossi religion = sunni size = 425479 }
-			create_pop = { culture = mossi religion = sunni size = 1269240 }
+			create_pop = { culture = senufo religion = sunni size = 2267430 }
+			create_pop = { culture = mossi religion = sunni size = 1694719 }
 			create_pop = { culture = akan religion = catholic size = 1565921 }
-			create_pop = { pop_type = peasants culture = kru religion = protestant size = 382931 }
-			create_pop = { culture = kru religion = protestant size = 1142316 }
+			create_pop = { culture = kru religion = protestant size = 1525247 }
 			create_pop = { culture = akan religion = atheist size = 1230366 }
-			create_pop = { pop_type = peasants culture = mande religion = sunni size = 275710 }
-			create_pop = { culture = mande religion = sunni size = 822468 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 144189 }
-			create_pop = { culture = fulbe religion = sunni size = 430129 }
-			create_pop = { pop_type = peasants culture = senufo religion = protestant size = 139346 }
-			create_pop = { culture = senufo religion = protestant size = 415680 }
-			create_pop = { pop_type = peasants culture = senufo religion = atheist size = 127484 }
-			create_pop = { culture = senufo religion = atheist size = 380297 }
-			create_pop = { pop_type = peasants culture = senufo religion = catholic size = 118856 }
-			create_pop = { culture = senufo religion = catholic size = 354558 }
-			create_pop = { pop_type = peasants culture = mande religion = protestant size = 107221 }
-			create_pop = { culture = mande religion = protestant size = 319848 }
+			create_pop = { culture = mande religion = sunni size = 1098178 }
+			create_pop = { culture = fulbe religion = sunni size = 574318 }
+			create_pop = { culture = senufo religion = protestant size = 555026 }
+			create_pop = { culture = senufo religion = atheist size = 507781 }
+			create_pop = { culture = senufo religion = catholic size = 473414 }
+			create_pop = { culture = mande religion = protestant size = 427069 }
 		}
 	}
 	s:STATE_KASAI = {
 		region_state:KON = {
 			create_pop = { culture = luba religion = protestant size = 8928622 }
-			create_pop = { pop_type = peasants culture = luba religion = catholic size = 578100 }
-			create_pop = { culture = luba religion = catholic size = 5887454 }
-			create_pop = { pop_type = peasants culture = lunda religion = protestant size = 58925 }
-			create_pop = { culture = lunda religion = protestant size = 897713 }
-			create_pop = { pop_type = peasants culture = mongo religion = protestant size = 45831 }
-			create_pop = { culture = mongo religion = protestant size = 698221 }
-			create_pop = { pop_type = peasants culture = lunda religion = catholic size = 42670 }
-			create_pop = { culture = lunda religion = catholic size = 650068 }
-			create_pop = { pop_type = peasants culture = mongo religion = catholic size = 33188 }
-			create_pop = { culture = mongo religion = catholic size = 505608 }
+			create_pop = { culture = luba religion = catholic size = 6465554 }
+			create_pop = { culture = lunda religion = protestant size = 956638 }
+			create_pop = { culture = mongo religion = protestant size = 744052 }
+			create_pop = { culture = lunda religion = catholic size = 692738 }
+			create_pop = { culture = mongo religion = catholic size = 538796 }
 		}
 	}
 	s:STATE_KATANGA = {
 		region_state:KON = {
 			create_pop = { culture = luba religion = protestant size = 6383075 }
-			create_pop = { pop_type = peasants culture = luba religion = catholic size = 770175 }
-			create_pop = { culture = luba religion = catholic size = 3852052 }
-			create_pop = { pop_type = peasants culture = lunda religion = protestant size = 370121 }
-			create_pop = { culture = lunda religion = protestant size = 2724703 }
-			create_pop = { pop_type = peasants culture = lunda religion = catholic size = 268018 }
-			create_pop = { culture = lunda religion = catholic size = 1973062 }
-			create_pop = { pop_type = peasants culture = swahili religion = protestant size = 39884 }
-			create_pop = { culture = swahili religion = protestant size = 293610 }
+			create_pop = { culture = luba religion = catholic size = 4622227 }
+			create_pop = { culture = lunda religion = protestant size = 3094824 }
+			create_pop = { culture = lunda religion = catholic size = 2241080 }
+			create_pop = { culture = swahili religion = protestant size = 333494 }
 		}
 	}
 	s:STATE_KAZEMBE = {
 		region_state:ZMB = {
 			create_pop = { culture = luba religion = protestant size = 3241602 }
-			create_pop = { pop_type = peasants culture = chewa religion = protestant size = 195543 }
-			create_pop = { culture = chewa religion = protestant size = 1459014 }
-			create_pop = { pop_type = peasants culture = luba religion = catholic size = 170496 }
-			create_pop = { culture = luba religion = catholic size = 854279 }
-			create_pop = { pop_type = peasants culture = chewa religion = catholic size = 65035 }
-			create_pop = { culture = chewa religion = catholic size = 485245 }
-			create_pop = { pop_type = peasants culture = nguni religion = protestant size = 54911 }
-			create_pop = { culture = nguni religion = protestant size = 409708 }
-			create_pop = { pop_type = peasants culture = lunda religion = protestant size = 32949 }
-			create_pop = { culture = lunda religion = protestant size = 245844 }
-			create_pop = { pop_type = peasants culture = nguni religion = catholic size = 18304 }
-			create_pop = { culture = nguni religion = catholic size = 136569 }
+			create_pop = { culture = chewa religion = protestant size = 1654557 }
+			create_pop = { culture = luba religion = catholic size = 1024775 }
+			create_pop = { culture = chewa religion = catholic size = 550280 }
+			create_pop = { culture = nguni religion = protestant size = 464619 }
+			create_pop = { culture = lunda religion = protestant size = 278793 }
+			create_pop = { culture = nguni religion = catholic size = 154873 }
 		}
 		region_state:MWI = {
 			create_pop = { culture = chewa religion = protestant size = 4267228 }
-			create_pop = { pop_type = peasants culture = lomwe religion = protestant size = 699501 }
-			create_pop = { culture = lomwe religion = protestant size = 1112859 }
-			create_pop = { pop_type = peasants culture = yao religion = sunni size = 494199 }
-			create_pop = { culture = yao religion = sunni size = 786237 }
-			create_pop = { pop_type = peasants culture = nguni religion = protestant size = 452563 }
-			create_pop = { culture = nguni religion = protestant size = 719997 }
+			create_pop = { culture = lomwe religion = protestant size = 1812360 }
+			create_pop = { culture = yao religion = sunni size = 1280436 }
+			create_pop = { culture = nguni religion = protestant size = 1172560 }
 			create_pop = { culture = chewa religion = catholic size = 1049693 }
-			create_pop = { pop_type = peasants culture = tonga religion = protestant size = 362050 }
-			create_pop = { culture = tonga religion = protestant size = 575998 }
-			create_pop = { pop_type = peasants culture = lomwe religion = catholic size = 160369 }
-			create_pop = { culture = lomwe religion = catholic size = 255135 }
+			create_pop = { culture = tonga religion = protestant size = 938048 }
+			create_pop = { culture = lomwe religion = catholic size = 415504 }
 			create_pop = { culture = chewa religion = sunni size = 311367 }
-			create_pop = { pop_type = peasants culture = yao religion = protestant size = 94133 }
-			create_pop = { culture = yao religion = protestant size = 149759 }
-			create_pop = { pop_type = peasants culture = sena religion = protestant size = 90513 }
-			create_pop = { culture = sena religion = protestant size = 143999 }
+			create_pop = { culture = yao religion = protestant size = 243892 }
+			create_pop = { culture = sena religion = protestant size = 234512 }
 		}
 	}
 	s:STATE_KENYA = {
 		region_state:KEN = {
 			create_pop = { culture = kikuyu religion = protestant size = 12704669 }
 			create_pop = { culture = kikuyu religion = catholic size = 4626596 }
-			create_pop = { pop_type = peasants culture = somali religion = sunni size = 1068367 }
-			create_pop = { culture = somali religion = sunni size = 2622074 }
-			create_pop = { pop_type = peasants culture = swahili religion = protestant size = 596327 }
-			create_pop = { culture = swahili religion = protestant size = 1463554 }
-			create_pop = { pop_type = peasants culture = swahili religion = sunni size = 502943 }
-			create_pop = { culture = swahili religion = sunni size = 1234365 }
-			create_pop = { pop_type = peasants culture = luo religion = protestant size = 381117 }
-			create_pop = { culture = luo religion = protestant size = 935369 }
-			create_pop = { pop_type = peasants culture = lacustrine_bantu religion = protestant size = 335282 }
-			create_pop = { culture = lacustrine_bantu religion = protestant size = 822876 }
-			create_pop = { pop_type = peasants culture = oromo religion = sunni size = 279014 }
-			create_pop = { culture = oromo religion = sunni size = 684778 }
-			create_pop = { pop_type = peasants culture = maasai religion = protestant size = 246487 }
-			create_pop = { culture = maasai religion = protestant size = 604950 }
-			create_pop = { pop_type = peasants culture = swahili religion = catholic size = 158247 }
-			create_pop = { culture = swahili religion = catholic size = 388384 }
+			create_pop = { culture = somali religion = sunni size = 3690441 }
+			create_pop = { culture = swahili religion = protestant size = 2059881 }
+			create_pop = { culture = swahili religion = sunni size = 1737308 }
+			create_pop = { culture = luo religion = protestant size = 1316486 }
+			create_pop = { culture = lacustrine_bantu religion = protestant size = 1158158 }
+			create_pop = { culture = oromo religion = sunni size = 963792 }
+			create_pop = { culture = maasai religion = protestant size = 851437 }
+			create_pop = { culture = swahili religion = catholic size = 546631 }
 		}
 	}
 	s:STATE_LIBERIA = {
 		region_state:LIB = {
 			create_pop = { culture = bassa religion = protestant size = 1835688 }
-			create_pop = { pop_type = peasants culture = mande religion = protestant size = 215191 }
-			create_pop = { culture = mande religion = protestant size = 1207210 }
-			create_pop = { pop_type = peasants culture = kru religion = protestant size = 115544 }
-			create_pop = { culture = kru religion = protestant size = 937220 }
-			create_pop = { pop_type = peasants culture = mande religion = sunni size = 100871 }
-			create_pop = { culture = mande religion = sunni size = 565879 }
-			create_pop = { pop_type = peasants culture = kissi religion = protestant size = 38515 }
-			create_pop = { culture = kissi religion = protestant size = 312406 }
-			create_pop = { pop_type = peasants culture = afro_american religion = protestant size = 19257 }
-			create_pop = { culture = afro_american religion = protestant size = 156204 }
-			create_pop = { pop_type = peasants culture = bassa religion = catholic size = 16777 }
-			create_pop = { culture = bassa religion = catholic size = 136089 }
-			create_pop = { pop_type = peasants culture = mande religion = catholic size = 20174 }
-			create_pop = { culture = mande religion = catholic size = 113176 }
+			create_pop = { culture = mande religion = protestant size = 1422401 }
+			create_pop = { culture = kru religion = protestant size = 1052764 }
+			create_pop = { culture = mande religion = sunni size = 666750 }
+			create_pop = { culture = kissi religion = protestant size = 350921 }
+			create_pop = { culture = afro_american religion = protestant size = 175461 }
+			create_pop = { culture = bassa religion = catholic size = 152866 }
+			create_pop = { culture = mande religion = catholic size = 133350 }
 		}
 	}
 	s:STATE_LINDI = {
 		region_state:TZA = {
 			create_pop = { culture = swahili religion = sunni size = 5745747 }
-			create_pop = { pop_type = peasants culture = makua religion = sunni size = 352369 }
-			create_pop = { culture = makua religion = sunni size = 1232939 }
-			create_pop = { pop_type = peasants culture = lacustrine_bantu religion = protestant size = 343106 }
-			create_pop = { culture = lacustrine_bantu religion = protestant size = 1200529 }
+			create_pop = { culture = makua religion = sunni size = 1585308 }
+			create_pop = { culture = lacustrine_bantu religion = protestant size = 1543635 }
 			create_pop = { culture = swahili religion = catholic size = 1372135 }
-			create_pop = { pop_type = peasants culture = yao religion = sunni size = 297756 }
-			create_pop = { culture = yao religion = sunni size = 1041849 }
-			create_pop = { pop_type = peasants culture = lacustrine_bantu religion = catholic size = 275310 }
-			create_pop = { culture = lacustrine_bantu religion = catholic size = 963311 }
-			create_pop = { pop_type = peasants culture = sukuma religion = protestant size = 264742 }
-			create_pop = { culture = sukuma religion = protestant size = 926331 }
-			create_pop = { pop_type = peasants culture = nyamwezi religion = protestant size = 264035 }
-			create_pop = { culture = nyamwezi religion = protestant size = 923856 }
+			create_pop = { culture = yao religion = sunni size = 1339605 }
+			create_pop = { culture = lacustrine_bantu religion = catholic size = 1238621 }
+			create_pop = { culture = sukuma religion = protestant size = 1191073 }
+			create_pop = { culture = nyamwezi religion = protestant size = 1187891 }
 			create_pop = { culture = swahili religion = protestant size = 1038921 }
-			create_pop = { pop_type = peasants culture = sukuma religion = catholic size = 212354 }
-			create_pop = { culture = sukuma religion = catholic size = 743026 }
-			create_pop = { pop_type = peasants culture = nyamwezi religion = catholic size = 211647 }
-			create_pop = { culture = nyamwezi religion = catholic size = 740551 }
-			create_pop = { pop_type = peasants culture = maasai religion = protestant size = 206095 }
-			create_pop = { culture = maasai religion = protestant size = 721125 }
-			create_pop = { pop_type = peasants culture = makua religion = catholic size = 139362 }
-			create_pop = { culture = makua religion = catholic size = 487628 }
-			create_pop = { pop_type = peasants culture = lacustrine_bantu religion = sunni size = 138166 }
-			create_pop = { culture = lacustrine_bantu religion = sunni size = 483444 }
-			create_pop = { pop_type = peasants culture = yao religion = catholic size = 119163 }
-			create_pop = { culture = yao religion = catholic size = 416951 }
-			create_pop = { pop_type = peasants culture = sukuma religion = sunni size = 104584 }
-			create_pop = { culture = sukuma religion = sunni size = 365937 }
-			create_pop = { pop_type = peasants culture = nyamwezi religion = sunni size = 100585 }
-			create_pop = { culture = nyamwezi religion = sunni size = 351945 }
+			create_pop = { culture = sukuma religion = catholic size = 955380 }
+			create_pop = { culture = nyamwezi religion = catholic size = 952198 }
+			create_pop = { culture = maasai religion = protestant size = 927220 }
+			create_pop = { culture = makua religion = catholic size = 626990 }
+			create_pop = { culture = lacustrine_bantu religion = sunni size = 621610 }
+			create_pop = { culture = yao religion = catholic size = 536114 }
+			create_pop = { culture = sukuma religion = sunni size = 470521 }
+			create_pop = { culture = nyamwezi religion = sunni size = 452530 }
 		}
 	}
 	s:STATE_LOURENCO_MARQUES = {
 		region_state:MOZ = {
 			create_pop = { culture = tonga religion = protestant size = 5033605 }
-			create_pop = { pop_type = peasants culture = tonga religion = atheist size = 202175 }
-			create_pop = { culture = tonga religion = atheist size = 974430 }
-			create_pop = { pop_type = peasants culture = tonga religion = catholic size = 189201 }
-			create_pop = { culture = tonga religion = catholic size = 911900 }
-			create_pop = { pop_type = peasants culture = shona religion = protestant size = 54918 }
-			create_pop = { culture = shona religion = protestant size = 397031 }
-			create_pop = { pop_type = peasants culture = sena religion = protestant size = 50524 }
-			create_pop = { culture = sena religion = protestant size = 365269 }
-			create_pop = { pop_type = peasants culture = nguni religion = protestant size = 44310 }
-			create_pop = { culture = nguni religion = protestant size = 320343 }
-			create_pop = { pop_type = peasants culture = tonga religion = sunni size = 51625 }
-			create_pop = { culture = tonga religion = sunni size = 248818 }
-			create_pop = { pop_type = peasants culture = tonga religion = animist size = 40543 }
-			create_pop = { culture = tonga religion = animist size = 195407 }
+			create_pop = { culture = tonga religion = atheist size = 1176605 }
+			create_pop = { culture = tonga religion = catholic size = 1101101 }
+			create_pop = { culture = shona religion = protestant size = 451949 }
+			create_pop = { culture = sena religion = protestant size = 415793 }
+			create_pop = { culture = nguni religion = protestant size = 364653 }
+			create_pop = { culture = tonga religion = sunni size = 300443 }
+			create_pop = { culture = tonga religion = animist size = 235950 }
 		}
 	}
 	s:STATE_MOCAMBIQUE = {
 		region_state:MWI = {
 			create_pop = { culture = chewa religion = protestant size = 3920263 }
-			create_pop = { pop_type = peasants culture = lomwe religion = protestant size = 573464 }
-			create_pop = { culture = lomwe religion = protestant size = 1091535 }
-			create_pop = { pop_type = peasants culture = yao religion = sunni size = 405153 }
-			create_pop = { culture = yao religion = sunni size = 771171 }
-			create_pop = { pop_type = peasants culture = nguni religion = protestant size = 371019 }
-			create_pop = { culture = nguni religion = protestant size = 706201 }
+			create_pop = { culture = lomwe religion = protestant size = 1664999 }
+			create_pop = { culture = yao religion = sunni size = 1176324 }
+			create_pop = { culture = nguni religion = protestant size = 1077220 }
 			create_pop = { culture = chewa religion = catholic size = 964344 }
-			create_pop = { pop_type = peasants culture = tonga religion = protestant size = 296816 }
-			create_pop = { culture = tonga religion = protestant size = 564960 }
-			create_pop = { pop_type = peasants culture = lomwe religion = catholic size = 131473 }
-			create_pop = { culture = lomwe religion = catholic size = 250246 }
+			create_pop = { culture = tonga religion = protestant size = 861776 }
+			create_pop = { culture = lomwe religion = catholic size = 381719 }
 			create_pop = { culture = chewa religion = sunni size = 286050 }
-			create_pop = { pop_type = peasants culture = yao religion = protestant size = 77172 }
-			create_pop = { culture = yao religion = protestant size = 146890 }
-			create_pop = { pop_type = peasants culture = sena religion = protestant size = 74204 }
-			create_pop = { culture = sena religion = protestant size = 141240 }
+			create_pop = { culture = yao religion = protestant size = 224062 }
+			create_pop = { culture = sena religion = protestant size = 215444 }
 		}
 		region_state:MOZ = {
 			create_pop = { culture = makua religion = catholic size = 4723334 }
 			create_pop = { culture = makua religion = sunni size = 4268924 }
-			create_pop = { pop_type = peasants culture = lomwe religion = catholic size = 99767 }
-			create_pop = { culture = lomwe religion = catholic size = 1599441 }
-			create_pop = { pop_type = peasants culture = sena religion = catholic size = 92734 }
-			create_pop = { culture = sena religion = catholic size = 1486697 }
-			create_pop = { pop_type = peasants culture = makua religion = atheist size = 115191 }
-			create_pop = { culture = makua religion = atheist size = 1233266 }
-			create_pop = { pop_type = peasants culture = makua religion = protestant size = 112070 }
-			create_pop = { culture = makua religion = protestant size = 1199853 }
-			create_pop = { pop_type = peasants culture = yao religion = sunni size = 72007 }
-			create_pop = { culture = yao religion = sunni size = 1154404 }
-			create_pop = { pop_type = peasants culture = lomwe religion = protestant size = 42951 }
-			create_pop = { culture = lomwe religion = protestant size = 688589 }
-			create_pop = { pop_type = peasants culture = makua religion = animist size = 59711 }
-			create_pop = { culture = makua religion = animist size = 639286 }
-			create_pop = { pop_type = peasants culture = lomwe religion = atheist size = 39779 }
-			create_pop = { culture = lomwe religion = atheist size = 637732 }
-			create_pop = { pop_type = peasants culture = swahili religion = sunni size = 31890 }
-			create_pop = { culture = swahili religion = sunni size = 511255 }
-			create_pop = { pop_type = peasants culture = lomwe religion = sunni size = 28483 }
-			create_pop = { culture = lomwe religion = sunni size = 456636 }
+			create_pop = { culture = lomwe religion = catholic size = 1699208 }
+			create_pop = { culture = sena religion = catholic size = 1579431 }
+			create_pop = { culture = makua religion = atheist size = 1348457 }
+			create_pop = { culture = makua religion = protestant size = 1311923 }
+			create_pop = { culture = yao religion = sunni size = 1226411 }
+			create_pop = { culture = lomwe religion = protestant size = 731540 }
+			create_pop = { culture = makua religion = animist size = 698997 }
+			create_pop = { culture = lomwe religion = atheist size = 677511 }
+			create_pop = { culture = swahili religion = sunni size = 543145 }
+			create_pop = { culture = lomwe religion = sunni size = 485119 }
 		}
 	}
 	s:STATE_NAMAQUALAND = {
 		region_state:NMB = {
 			create_pop = { culture = kavango_bantu religion = protestant size = 145656 }
 			create_pop = { culture = kavango_bantu religion = catholic size = 43508 }
-			create_pop = { pop_type = peasants culture = herero religion = protestant size = 22606 }
-			create_pop = { culture = herero religion = protestant size = 887 }
-			create_pop = { pop_type = peasants culture = khoisan religion = protestant size = 22606 }
-			create_pop = { culture = khoisan religion = protestant size = 887 }
-			create_pop = { pop_type = peasants culture = griqua religion = protestant size = 20551 }
-			create_pop = { culture = griqua religion = protestant size = 806 }
-			create_pop = { pop_type = peasants culture = boer religion = protestant size = 14679 }
-			create_pop = { culture = boer religion = protestant size = 576 }
-			create_pop = { pop_type = peasants culture = lunda religion = protestant size = 11743 }
-			create_pop = { culture = lunda religion = protestant size = 461 }
-			create_pop = { pop_type = peasants culture = herero religion = catholic size = 6752 }
-			create_pop = { culture = herero religion = catholic size = 265 }
-			create_pop = { pop_type = peasants culture = khoisan religion = catholic size = 6752 }
-			create_pop = { culture = khoisan religion = catholic size = 265 }
+			create_pop = { culture = herero religion = protestant size = 23493 }
+			create_pop = { culture = khoisan religion = protestant size = 23493 }
+			create_pop = { culture = griqua religion = protestant size = 21357 }
+			create_pop = { culture = boer religion = protestant size = 15255 }
+			create_pop = { culture = lunda religion = protestant size = 12204 }
+			create_pop = { culture = herero religion = catholic size = 7017 }
+			create_pop = { culture = khoisan religion = catholic size = 7017 }
 		}
 	}
 	s:STATE_NIGERIA = {
 		region_state:NIG = {
 			create_pop = { culture = tiv religion = protestant size = 11140808 }
-			create_pop = { pop_type = peasants culture = hausa religion = sunni size = 1854575 }
-			create_pop = { culture = hausa religion = sunni size = 4891130 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 1166055 }
-			create_pop = { culture = fulbe religion = sunni size = 3075275 }
+			create_pop = { culture = hausa religion = sunni size = 6745705 }
+			create_pop = { culture = fulbe religion = sunni size = 4241330 }
 			create_pop = { culture = tiv religion = catholic size = 3980012 }
-			create_pop = { pop_type = peasants culture = tiv religion = sunni size = 652450 }
-			create_pop = { culture = tiv religion = sunni size = 1147150 }
-			create_pop = { pop_type = peasants culture = ibo religion = protestant size = 194645 }
-			create_pop = { culture = ibo religion = protestant size = 513344 }
-			create_pop = { pop_type = peasants culture = ibibio religion = protestant size = 114027 }
-			create_pop = { culture = ibibio religion = protestant size = 300728 }
+			create_pop = { culture = tiv religion = sunni size = 1799600 }
+			create_pop = { culture = ibo religion = protestant size = 707989 }
+			create_pop = { culture = ibibio religion = protestant size = 414755 }
 		}
 	}
 	s:STATE_NIGER_DELTA = {
 		region_state:NIG = {
 			create_pop = { culture = ibo religion = catholic size = 16961207 }
 			create_pop = { culture = ibo religion = protestant size = 16003132 }
-			create_pop = { pop_type = peasants culture = ibibio religion = protestant size = 3851606 }
-			create_pop = { culture = ibibio religion = protestant size = 8771319 }
-			create_pop = { pop_type = peasants culture = edo religion = protestant size = 1032126 }
-			create_pop = { culture = edo religion = protestant size = 2350476 }
-			create_pop = { pop_type = peasants culture = ibibio religion = catholic size = 865254 }
-			create_pop = { culture = ibibio religion = catholic size = 1970456 }
-			create_pop = { pop_type = peasants culture = edo religion = catholic size = 259628 }
-			create_pop = { culture = edo religion = catholic size = 591253 }
-			create_pop = { pop_type = peasants culture = ibo religion = animist size = 290534 }
-			create_pop = { culture = ibo religion = animist size = 441091 }
-			create_pop = { pop_type = peasants culture = yoruba religion = protestant size = 191404 }
-			create_pop = { culture = yoruba religion = protestant size = 435886 }
-			create_pop = { pop_type = peasants culture = ibibio religion = animist size = 146867 }
-			create_pop = { culture = ibibio religion = animist size = 334461 }
+			create_pop = { culture = ibibio religion = protestant size = 12622925 }
+			create_pop = { culture = edo religion = protestant size = 3382602 }
+			create_pop = { culture = ibibio religion = catholic size = 2835710 }
+			create_pop = { culture = edo religion = catholic size = 850881 }
+			create_pop = { culture = ibo religion = animist size = 731625 }
+			create_pop = { culture = yoruba religion = protestant size = 627290 }
+			create_pop = { culture = ibibio religion = animist size = 481328 }
 		}
 	}
 	s:STATE_NORTHERN_CAPE = {
 		region_state:SAF = {
 			create_pop = { culture = tswana religion = protestant size = 1128936 }
 			create_pop = { culture = griqua religion = protestant size = 645686 }
-			create_pop = { pop_type = peasants culture = boer religion = protestant size = 153177 }
-			create_pop = { culture = boer religion = protestant size = 3773 }
-			create_pop = { pop_type = peasants culture = xhosa religion = protestant size = 134365 }
-			create_pop = { culture = xhosa religion = protestant size = 3310 }
-			create_pop = { pop_type = peasants culture = sotho religion = protestant size = 109508 }
-			create_pop = { culture = sotho religion = protestant size = 2698 }
-			create_pop = { pop_type = peasants culture = khoisan religion = protestant size = 87336 }
-			create_pop = { culture = khoisan religion = protestant size = 2151 }
-			create_pop = { pop_type = peasants culture = tswana religion = catholic size = 70896 }
-			create_pop = { culture = tswana religion = catholic size = 1164 }
+			create_pop = { culture = boer religion = protestant size = 156950 }
+			create_pop = { culture = xhosa religion = protestant size = 137675 }
+			create_pop = { culture = sotho religion = protestant size = 112206 }
+			create_pop = { culture = khoisan religion = protestant size = 89487 }
+			create_pop = { culture = tswana religion = catholic size = 72060 }
 		}
 	}
 	s:STATE_NORTH_ANGOLA = {
 		region_state:AGO = {
 			create_pop = { culture = bakongo religion = catholic size = 5278645 }
-			create_pop = { pop_type = peasants culture = bakongo religion = protestant size = 1818870 }
-			create_pop = { culture = bakongo religion = protestant size = 3101262 }
-			create_pop = { pop_type = peasants culture = bakongo religion = atheist size = 549280 }
-			create_pop = { culture = bakongo religion = atheist size = 936548 }
-			create_pop = { pop_type = peasants culture = ovimbundu religion = catholic size = 297888 }
-			create_pop = { culture = ovimbundu religion = catholic size = 707498 }
-			create_pop = { pop_type = peasants culture = ovimbundu religion = protestant size = 211350 }
-			create_pop = { culture = ovimbundu religion = protestant size = 501966 }
-			create_pop = { pop_type = peasants culture = lunda religion = catholic size = 125538 }
-			create_pop = { culture = lunda religion = catholic size = 298157 }
-			create_pop = { pop_type = peasants culture = portuguese religion = catholic size = 104709 }
-			create_pop = { culture = portuguese religion = catholic size = 248689 }
+			create_pop = { culture = bakongo religion = protestant size = 4920132 }
+			create_pop = { culture = bakongo religion = atheist size = 1485828 }
+			create_pop = { culture = ovimbundu religion = catholic size = 1005386 }
+			create_pop = { culture = ovimbundu religion = protestant size = 713316 }
+			create_pop = { culture = lunda religion = catholic size = 423695 }
+			create_pop = { culture = portuguese religion = catholic size = 353398 }
 		}
 	}
 	s:STATE_NORTH_CAMEROON = {
 		region_state:CMR = {
 			create_pop = { culture = tiv religion = protestant size = 2705152 }
 			create_pop = { culture = tiv religion = catholic size = 2290621 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 565020 }
-			create_pop = { culture = fulbe religion = sunni size = 1158669 }
-			create_pop = { pop_type = peasants culture = sara religion = sunni size = 206929 }
-			create_pop = { culture = sara religion = sunni size = 424342 }
-			create_pop = { pop_type = peasants culture = kanuri religion = sunni size = 193995 }
-			create_pop = { culture = kanuri religion = sunni size = 397821 }
-			create_pop = { pop_type = peasants culture = sara religion = catholic size = 159176 }
-			create_pop = { culture = sara religion = catholic size = 326417 }
-			create_pop = { pop_type = peasants culture = sara religion = protestant size = 159176 }
-			create_pop = { culture = sara religion = protestant size = 326417 }
-			create_pop = { pop_type = peasants culture = kanuri religion = catholic size = 149227 }
-			create_pop = { culture = kanuri religion = catholic size = 306016 }
-			create_pop = { pop_type = peasants culture = kanuri religion = protestant size = 149227 }
-			create_pop = { culture = kanuri religion = protestant size = 306016 }
+			create_pop = { culture = fulbe religion = sunni size = 1723689 }
+			create_pop = { culture = sara religion = sunni size = 631271 }
+			create_pop = { culture = kanuri religion = sunni size = 591816 }
+			create_pop = { culture = sara religion = catholic size = 485593 }
+			create_pop = { culture = sara religion = protestant size = 485593 }
+			create_pop = { culture = kanuri religion = catholic size = 455243 }
+			create_pop = { culture = kanuri religion = protestant size = 455243 }
 			create_pop = { culture = tiv religion = animist size = 335761 }
-			create_pop = { pop_type = peasants culture = hausa religion = sunni size = 108700 }
-			create_pop = { culture = hausa religion = sunni size = 222907 }
-			create_pop = { pop_type = peasants culture = bassa religion = protestant size = 105131 }
-			create_pop = { culture = bassa religion = protestant size = 215589 }
+			create_pop = { culture = hausa religion = sunni size = 331607 }
+			create_pop = { culture = bassa religion = protestant size = 320720 }
 			create_pop = { culture = tiv religion = sunni size = 296966 }
-			create_pop = { pop_type = peasants culture = fang religion = catholic size = 90113 }
-			create_pop = { culture = fang religion = catholic size = 184791 }
-			create_pop = { pop_type = peasants culture = bassa religion = catholic size = 81661 }
-			create_pop = { culture = bassa religion = catholic size = 167459 }
+			create_pop = { culture = fang religion = catholic size = 274904 }
+			create_pop = { culture = bassa religion = catholic size = 249120 }
 		}
 	}
 	s:STATE_NORTH_MADAGASCAR = {
 		region_state:MAD = {
 			create_pop = { culture = malagasy religion = protestant size = 9881131 }
-			create_pop = { pop_type = peasants culture = malagasy religion = catholic size = 662204 }
-			create_pop = { culture = malagasy religion = catholic size = 6350957 }
-			create_pop = { pop_type = peasants culture = malagasy religion = animist size = 175289 }
-			create_pop = { culture = malagasy religion = animist size = 1681136 }
-			create_pop = { pop_type = peasants culture = malagasy religion = atheist size = 171121 }
-			create_pop = { culture = malagasy religion = atheist size = 1641162 }
+			create_pop = { culture = malagasy religion = catholic size = 7013161 }
+			create_pop = { culture = malagasy religion = animist size = 1856425 }
+			create_pop = { culture = malagasy religion = atheist size = 1812283 }
 		}
 	}
 	s:STATE_OROMIA = {
 		region_state:ETH = {
 			create_pop = { culture = oromo religion = sunni size = 13453426 }
-			create_pop = { pop_type = peasants culture = somali religion = sunni size = 2458525 }
-			create_pop = { culture = somali religion = sunni size = 10327290 }
-			create_pop = { pop_type = peasants culture = amhara religion = oriental_orthodox size = 1438661 }
-			create_pop = { culture = amhara religion = oriental_orthodox size = 6043245 }
+			create_pop = { culture = somali religion = sunni size = 12785815 }
+			create_pop = { culture = amhara religion = oriental_orthodox size = 7481906 }
 			create_pop = { culture = oromo religion = oriental_orthodox size = 7091615 }
 			create_pop = { culture = oromo religion = protestant size = 4367038 }
-			create_pop = { pop_type = peasants culture = sidama religion = oriental_orthodox size = 377068 }
-			create_pop = { culture = sidama religion = oriental_orthodox size = 1583915 }
-			create_pop = { pop_type = peasants culture = amhara religion = sunni size = 291197 }
-			create_pop = { culture = amhara religion = sunni size = 1223205 }
-			create_pop = { pop_type = peasants culture = oromo religion = animist size = 248222 }
-			create_pop = { culture = oromo religion = animist size = 695123 }
-			create_pop = { pop_type = peasants culture = sidama religion = protestant size = 178422 }
-			create_pop = { culture = sidama religion = protestant size = 749478 }
-			create_pop = { pop_type = peasants culture = tigray religion = oriental_orthodox size = 146362 }
-			create_pop = { culture = tigray religion = oriental_orthodox size = 614809 }
+			create_pop = { culture = sidama religion = oriental_orthodox size = 1960983 }
+			create_pop = { culture = amhara religion = sunni size = 1514402 }
+			create_pop = { culture = oromo religion = animist size = 943345 }
+			create_pop = { culture = sidama religion = protestant size = 927900 }
+			create_pop = { culture = tigray religion = oriental_orthodox size = 761171 }
 		}
 	}
 	s:STATE_OUTER_HAUSALAND = {
 		region_state:NER = {
 			create_pop = { culture = hausa religion = sunni size = 14861738 }
-			create_pop = { pop_type = peasants culture = songhai religion = sunni size = 585633 }
-			create_pop = { culture = songhai religion = sunni size = 5085144 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 275034 }
-			create_pop = { culture = fulbe religion = sunni size = 2388164 }
-			create_pop = { pop_type = peasants culture = tuareg religion = sunni size = 250986 }
-			create_pop = { culture = tuareg religion = sunni size = 2179347 }
-			create_pop = { pop_type = peasants culture = kanuri religion = sunni size = 201562 }
-			create_pop = { culture = kanuri religion = sunni size = 1750191 }
+			create_pop = { culture = songhai religion = sunni size = 5670777 }
+			create_pop = { culture = fulbe religion = sunni size = 2663198 }
+			create_pop = { culture = tuareg religion = sunni size = 2430333 }
+			create_pop = { culture = kanuri religion = sunni size = 1951753 }
 		}
 	}
 	s:STATE_RIFT_VALLEY = {
 		region_state:KEN = {
 			create_pop = { culture = lacustrine_bantu religion = protestant size = 7513104 }
-			create_pop = { pop_type = peasants culture = maasai religion = protestant size = 1484521 }
-			create_pop = { culture = maasai religion = protestant size = 5767028 }
-			create_pop = { pop_type = peasants culture = luo religion = protestant size = 831007 }
-			create_pop = { culture = luo religion = protestant size = 3228274 }
-			create_pop = { pop_type = peasants culture = kikuyu religion = protestant size = 548519 }
-			create_pop = { culture = kikuyu religion = protestant size = 2130871 }
+			create_pop = { culture = maasai religion = protestant size = 7251549 }
+			create_pop = { culture = luo religion = protestant size = 4059281 }
+			create_pop = { culture = kikuyu religion = protestant size = 2679390 }
 			create_pop = { culture = lacustrine_bantu religion = catholic size = 2105794 }
-			create_pop = { pop_type = peasants culture = maasai religion = catholic size = 394620 }
-			create_pop = { culture = maasai religion = catholic size = 1533007 }
-			create_pop = { pop_type = peasants culture = luo religion = catholic size = 233609 }
-			create_pop = { culture = luo religion = catholic size = 907520 }
-			create_pop = { pop_type = peasants culture = nilotic religion = protestant size = 212161 }
-			create_pop = { culture = nilotic religion = protestant size = 824198 }
-			create_pop = { pop_type = peasants culture = kikuyu religion = catholic size = 146162 }
-			create_pop = { culture = kikuyu religion = catholic size = 567805 }
+			create_pop = { culture = maasai religion = catholic size = 1927627 }
+			create_pop = { culture = luo religion = catholic size = 1141129 }
+			create_pop = { culture = nilotic religion = protestant size = 1036359 }
+			create_pop = { culture = kikuyu religion = catholic size = 713967 }
 		}
 	}
 	s:STATE_SENEGAL = {
 		region_state:SEN = {
 			create_pop = { culture = wolof religion = sunni size = 7495323 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 1430127 }
-			create_pop = { culture = fulbe religion = sunni size = 4026557 }
-			create_pop = { pop_type = peasants culture = senufo religion = sunni size = 832074 }
-			create_pop = { culture = senufo religion = sunni size = 2342724 }
-			create_pop = { pop_type = peasants culture = mande religion = sunni size = 416037 }
-			create_pop = { culture = mande religion = sunni size = 1171362 }
-			create_pop = { pop_type = peasants culture = bassa religion = sunni size = 260023 }
-			create_pop = { culture = bassa religion = sunni size = 732101 }
+			create_pop = { culture = fulbe religion = sunni size = 5456684 }
+			create_pop = { culture = senufo religion = sunni size = 3174798 }
+			create_pop = { culture = mande religion = sunni size = 1587399 }
+			create_pop = { culture = bassa religion = sunni size = 992124 }
 			create_pop = { culture = wolof religion = catholic size = 441672 }
 		}
 		region_state:GMB = {
 			create_pop = { culture = mande religion = sunni size = 1141240 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 200116 }
-			create_pop = { culture = fulbe religion = sunni size = 598752 }
-			create_pop = { pop_type = peasants culture = wolof religion = sunni size = 121499 }
-			create_pop = { culture = wolof religion = sunni size = 363528 }
-			create_pop = { pop_type = peasants culture = bassa religion = sunni size = 78617 }
-			create_pop = { culture = bassa religion = sunni size = 235224 }
-			create_pop = { pop_type = peasants culture = senufo religion = sunni size = 28588 }
-			create_pop = { culture = senufo religion = sunni size = 85536 }
+			create_pop = { culture = fulbe religion = sunni size = 798868 }
+			create_pop = { culture = wolof religion = sunni size = 485027 }
+			create_pop = { culture = bassa religion = sunni size = 313841 }
+			create_pop = { culture = senufo religion = sunni size = 114124 }
 		}
 	}
 	s:STATE_SIERRA_LEONE = {
 		region_state:SIL = {
 			create_pop = { culture = mande religion = sunni size = 3266601 }
-			create_pop = { pop_type = peasants culture = kissi religion = sunni size = 779065 }
-			create_pop = { culture = kissi religion = sunni size = 2345509 }
+			create_pop = { culture = kissi religion = sunni size = 3124574 }
 			create_pop = { culture = mande religion = protestant size = 697062 }
-			create_pop = { pop_type = peasants culture = kissi religion = protestant size = 166245 }
-			create_pop = { culture = kissi religion = protestant size = 500510 }
-			create_pop = { pop_type = peasants culture = bassa religion = sunni size = 90660 }
-			create_pop = { culture = bassa religion = sunni size = 272948 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 90660 }
-			create_pop = { culture = fulbe religion = sunni size = 272948 }
+			create_pop = { culture = kissi religion = protestant size = 666755 }
+			create_pop = { culture = bassa religion = sunni size = 363608 }
+			create_pop = { culture = fulbe religion = sunni size = 363608 }
 			create_pop = { culture = mande religion = catholic size = 217832 }
-			create_pop = { pop_type = peasants culture = kissi religion = catholic size = 51952 }
-			create_pop = { culture = kissi religion = catholic size = 156409 }
+			create_pop = { culture = kissi religion = catholic size = 208361 }
 		}
 	}
 	s:STATE_SOMALILAND = {
 		region_state:SOM = {
 			create_pop = { culture = somali religion = sunni size = 13148640 }
-			create_pop = { pop_type = peasants culture = swahili religion = sunni size = 93533 }
-			create_pop = { culture = swahili religion = sunni size = 1049827 }
+			create_pop = { culture = swahili religion = sunni size = 1143360 }
 		}
 		region_state:SOL = {
 			create_pop = { culture = somali religion = sunni size = 5685000 }
@@ -987,504 +641,323 @@ POPS = {
 		region_state:AGO = {
 			create_pop = { culture = ovimbundu religion = catholic size = 3696549 }
 			create_pop = { culture = ovimbundu religion = protestant size = 2606892 }
-			create_pop = { pop_type = peasants culture = kavango_bantu religion = catholic size = 604705 }
-			create_pop = { culture = kavango_bantu religion = catholic size = 1263763 }
-			create_pop = { pop_type = peasants culture = kavango_bantu religion = protestant size = 327549 }
-			create_pop = { culture = kavango_bantu religion = protestant size = 684538 }
-			create_pop = { pop_type = peasants culture = ovimbundu religion = atheist size = 389981 }
-			create_pop = { culture = ovimbundu religion = atheist size = 548494 }
-			create_pop = { pop_type = peasants culture = herero religion = catholic size = 247461 }
-			create_pop = { culture = herero religion = catholic size = 517165 }
-			create_pop = { pop_type = peasants culture = ovimbundu religion = animist size = 240482 }
-			create_pop = { culture = ovimbundu religion = animist size = 338230 }
-			create_pop = { pop_type = peasants culture = kavango_bantu religion = animist size = 176372 }
-			create_pop = { culture = kavango_bantu religion = animist size = 368598 }
-			create_pop = { pop_type = peasants culture = bakongo religion = catholic size = 164991 }
-			create_pop = { culture = bakongo religion = catholic size = 344812 }
-			create_pop = { pop_type = peasants culture = kavango_bantu religion = atheist size = 151176 }
-			create_pop = { culture = kavango_bantu religion = atheist size = 315941 }
+			create_pop = { culture = kavango_bantu religion = catholic size = 1868468 }
+			create_pop = { culture = kavango_bantu religion = protestant size = 1012087 }
+			create_pop = { culture = ovimbundu religion = atheist size = 938475 }
+			create_pop = { culture = herero religion = catholic size = 764626 }
+			create_pop = { culture = ovimbundu religion = animist size = 578712 }
+			create_pop = { culture = kavango_bantu religion = animist size = 544970 }
+			create_pop = { culture = bakongo religion = catholic size = 509803 }
+			create_pop = { culture = kavango_bantu religion = atheist size = 467117 }
 		}
 	}
 	s:STATE_SOUTH_CAMEROON = {
 		region_state:CMR = {
 			create_pop = { culture = fang religion = catholic size = 3126194 }
-			create_pop = { pop_type = peasants culture = bassa religion = catholic size = 697335 }
-			create_pop = { culture = bassa religion = catholic size = 1724059 }
-			create_pop = { pop_type = peasants culture = bassa religion = protestant size = 543391 }
-			create_pop = { culture = bassa religion = protestant size = 1343456 }
-			create_pop = { pop_type = peasants culture = tiv religion = catholic size = 542429 }
-			create_pop = { culture = tiv religion = catholic size = 1341076 }
+			create_pop = { culture = bassa religion = catholic size = 2421394 }
+			create_pop = { culture = bassa religion = protestant size = 1886847 }
+			create_pop = { culture = tiv religion = catholic size = 1883505 }
 			create_pop = { culture = fang religion = protestant size = 1763131 }
-			create_pop = { pop_type = peasants culture = tiv religion = protestant size = 415397 }
-			create_pop = { culture = tiv religion = protestant size = 1027008 }
-			create_pop = { pop_type = peasants culture = hausa religion = sunni size = 110805 }
-			create_pop = { culture = hausa religion = sunni size = 273951 }
-			create_pop = { pop_type = peasants culture = ibibio religion = protestant size = 85206 }
-			create_pop = { culture = ibibio religion = protestant size = 210661 }
+			create_pop = { culture = tiv religion = protestant size = 1442405 }
+			create_pop = { culture = hausa religion = sunni size = 384756 }
+			create_pop = { culture = ibibio religion = protestant size = 295867 }
 		}
 		region_state:GNQ = {
 			create_pop = { culture = fang religion = catholic size = 461403 }
-			create_pop = { pop_type = peasants culture = equatorial_bantu religion = catholic size = 40535 }
-			create_pop = { culture = equatorial_bantu religion = catholic size = 43991 }
-			create_pop = { pop_type = peasants culture = fang religion = protestant size = 29495 }
-			create_pop = { culture = fang religion = protestant size = 21339 }
-			create_pop = { pop_type = peasants culture = fang religion = atheist size = 15763 }
-			create_pop = { culture = fang religion = atheist size = 11405 }
-			create_pop = { pop_type = peasants culture = fang religion = sunni size = 11470 }
-			create_pop = { culture = fang religion = sunni size = 8299 }
+			create_pop = { culture = equatorial_bantu religion = catholic size = 84526 }
+			create_pop = { culture = fang religion = protestant size = 50834 }
+			create_pop = { culture = fang religion = atheist size = 27168 }
+			create_pop = { culture = fang religion = sunni size = 19769 }
 		}
 		region_state:STP = {
 			create_pop = { culture = afro_brazilian religion = catholic size = 109170 }
-			create_pop = { pop_type = peasants culture = bakongo religion = catholic size = 11536 }
-			create_pop = { culture = bakongo religion = catholic size = 33952 }
-			create_pop = { pop_type = peasants culture = portuguese religion = catholic size = 9229 }
-			create_pop = { culture = portuguese religion = catholic size = 27161 }
+			create_pop = { culture = bakongo religion = catholic size = 45488 }
+			create_pop = { culture = portuguese religion = catholic size = 36390 }
 			create_pop = { culture = afro_brazilian religion = atheist size = 18923 }
-			create_pop = { pop_type = peasants culture = afro_brazilian religion = protestant size = 5897 }
-			create_pop = { culture = afro_brazilian religion = protestant size = 11570 }
-			create_pop = { pop_type = peasants culture = bakongo religion = atheist size = 2000 }
-			create_pop = { culture = bakongo religion = atheist size = 5885 }
-			create_pop = { pop_type = peasants culture = bakongo religion = protestant size = 1846 }
-			create_pop = { culture = bakongo religion = protestant size = 5432 }
+			create_pop = { culture = afro_brazilian religion = protestant size = 17467 }
+			create_pop = { culture = bakongo religion = atheist size = 7885 }
+			create_pop = { culture = bakongo religion = protestant size = 7278 }
 		}
 	}
 	s:STATE_SOUTH_MADAGASCAR = {
 		region_state:MAD = {
 			create_pop = { culture = malagasy religion = protestant size = 6038720 }
-			create_pop = { pop_type = peasants culture = malagasy religion = catholic size = 445538 }
-			create_pop = { culture = malagasy religion = catholic size = 3840461 }
-			create_pop = { pop_type = peasants culture = malagasy religion = animist size = 117937 }
-			create_pop = { culture = malagasy religion = animist size = 1016592 }
-			create_pop = { pop_type = peasants culture = malagasy religion = atheist size = 115132 }
-			create_pop = { culture = malagasy religion = atheist size = 992420 }
+			create_pop = { culture = malagasy religion = catholic size = 4285999 }
+			create_pop = { culture = malagasy religion = animist size = 1134529 }
+			create_pop = { culture = malagasy religion = atheist size = 1107552 }
 		}
 		region_state:CMO = {
 			create_pop = { culture = swahili religion = sunni size = 872902 }
-			create_pop = { pop_type = peasants culture = malagasy religion = sunni size = 7742 }
-			create_pop = { culture = malagasy religion = sunni size = 10256 }
+			create_pop = { culture = malagasy religion = sunni size = 17998 }
 		}
 	}
 	s:STATE_TANGANYIKA = {
 		region_state:TZA = {
 			create_pop = { culture = lacustrine_bantu religion = protestant size = 6081734 }
 			create_pop = { culture = lacustrine_bantu religion = catholic size = 5353830 }
-			create_pop = { pop_type = peasants culture = sukuma religion = protestant size = 552880 }
-			create_pop = { culture = sukuma religion = protestant size = 4397235 }
-			create_pop = { pop_type = peasants culture = sukuma religion = catholic size = 443836 }
-			create_pop = { culture = sukuma religion = catholic size = 3529971 }
-			create_pop = { pop_type = peasants culture = nyamwezi religion = protestant size = 243098 }
-			create_pop = { culture = nyamwezi religion = protestant size = 1933433 }
-			create_pop = { pop_type = peasants culture = maasai religion = protestant size = 220015 }
-			create_pop = { culture = maasai religion = protestant size = 1749854 }
+			create_pop = { culture = sukuma religion = protestant size = 4950115 }
+			create_pop = { culture = sukuma religion = catholic size = 3973807 }
+			create_pop = { culture = nyamwezi religion = protestant size = 2176531 }
+			create_pop = { culture = maasai religion = protestant size = 1969869 }
 			create_pop = { culture = lacustrine_bantu religion = sunni size = 1932734 }
-			create_pop = { pop_type = peasants culture = nyamwezi religion = catholic size = 196010 }
-			create_pop = { culture = nyamwezi religion = catholic size = 1558930 }
-			create_pop = { pop_type = peasants culture = sukuma religion = sunni size = 195029 }
-			create_pop = { culture = sukuma religion = sunni size = 1551127 }
-			create_pop = { pop_type = peasants culture = sukuma religion = animist size = 186180 }
-			create_pop = { culture = sukuma religion = animist size = 1480747 }
-			create_pop = { pop_type = peasants culture = swahili religion = sunni size = 155445 }
-			create_pop = { culture = swahili religion = sunni size = 1236306 }
+			create_pop = { culture = nyamwezi religion = catholic size = 1754940 }
+			create_pop = { culture = sukuma religion = sunni size = 1746156 }
+			create_pop = { culture = sukuma religion = animist size = 1666927 }
+			create_pop = { culture = swahili religion = sunni size = 1391751 }
 			create_pop = { culture = lacustrine_bantu religion = animist size = 889851 }
-			create_pop = { pop_type = peasants culture = maasai religion = catholic size = 96373 }
-			create_pop = { culture = maasai religion = catholic size = 766487 }
-			create_pop = { pop_type = peasants culture = nyamwezi religion = sunni size = 86605 }
-			create_pop = { culture = nyamwezi religion = sunni size = 688796 }
-			create_pop = { pop_type = peasants culture = nyamwezi religion = animist size = 77756 }
-			create_pop = { culture = nyamwezi religion = animist size = 618417 }
-			create_pop = { pop_type = peasants culture = luo religion = catholic size = 62962 }
-			create_pop = { culture = luo religion = catholic size = 500759 }
+			create_pop = { culture = maasai religion = catholic size = 862860 }
+			create_pop = { culture = nyamwezi religion = sunni size = 775401 }
+			create_pop = { culture = nyamwezi religion = animist size = 696173 }
+			create_pop = { culture = luo religion = catholic size = 563721 }
 		}
 		region_state:RWD = {
 			create_pop = { culture = ruanda religion = protestant size = 8102545 }
-			create_pop = { pop_type = peasants culture = ruanda religion = catholic size = 1543903 }
-			create_pop = { culture = ruanda religion = catholic size = 4348857 }
-			create_pop = { pop_type = peasants culture = ruanda religion = atheist size = 115793 }
-			create_pop = { culture = ruanda religion = atheist size = 326164 }
-			create_pop = { pop_type = peasants culture = ruanda religion = sunni size = 77195 }
-			create_pop = { culture = ruanda religion = sunni size = 217443 }
+			create_pop = { culture = ruanda religion = catholic size = 5892760 }
+			create_pop = { culture = ruanda religion = atheist size = 441957 }
+			create_pop = { culture = ruanda religion = sunni size = 294638 }
 		}
 		region_state:BRD = {
 			create_pop = { culture = rundi religion = catholic size = 9317952 }
-			create_pop = { pop_type = peasants culture = rundi religion = protestant size = 506664 }
-			create_pop = { culture = rundi religion = protestant size = 3861126 }
-			create_pop = { pop_type = peasants culture = rundi religion = animist size = 67555 }
-			create_pop = { culture = rundi religion = animist size = 514817 }
-			create_pop = { pop_type = peasants culture = rundi religion = sunni size = 33778 }
-			create_pop = { culture = rundi religion = sunni size = 257408 }
+			create_pop = { culture = rundi religion = protestant size = 4367790 }
+			create_pop = { culture = rundi religion = animist size = 582372 }
+			create_pop = { culture = rundi religion = sunni size = 291186 }
 		}
 	}
 	s:STATE_TOGO = {
 		region_state:GHA = {
 			create_pop = { culture = ewe religion = protestant size = 700969 }
-			create_pop = { pop_type = peasants culture = mossi religion = protestant size = 118896 }
-			create_pop = { culture = mossi religion = protestant size = 63648 }
-			create_pop = { pop_type = peasants culture = akan religion = protestant size = 115725 }
-			create_pop = { culture = akan religion = protestant size = 61951 }
+			create_pop = { culture = mossi religion = protestant size = 182544 }
+			create_pop = { culture = akan religion = protestant size = 177676 }
 			create_pop = { culture = ewe religion = catholic size = 153337 }
-			create_pop = { pop_type = peasants culture = ewe religion = animist size = 104935 }
-			create_pop = { culture = ewe religion = animist size = 37449 }
-			create_pop = { pop_type = peasants culture = ewe religion = sunni size = 72647 }
-			create_pop = { culture = ewe religion = sunni size = 25927 }
-			create_pop = { pop_type = peasants culture = akan religion = catholic size = 22194 }
-			create_pop = { culture = akan religion = catholic size = 11881 }
-			create_pop = { pop_type = peasants culture = akan religion = animist size = 20609 }
-			create_pop = { culture = akan religion = animist size = 11032 }
+			create_pop = { culture = ewe religion = animist size = 142384 }
+			create_pop = { culture = ewe religion = sunni size = 98574 }
+			create_pop = { culture = akan religion = catholic size = 34075 }
+			create_pop = { culture = akan religion = animist size = 31641 }
 		}
 		region_state:TGO = {
 			create_pop = { culture = mossi religion = catholic size = 1288335 }
-			create_pop = { pop_type = peasants culture = ewe religion = catholic size = 278167 }
-			create_pop = { culture = ewe religion = catholic size = 980206 }
+			create_pop = { culture = ewe religion = catholic size = 1258373 }
 			create_pop = { culture = mossi religion = animist size = 1090269 }
-			create_pop = { pop_type = peasants culture = ewe religion = animist size = 235402 }
-			create_pop = { culture = ewe religion = animist size = 829512 }
+			create_pop = { culture = ewe religion = animist size = 1064914 }
 			create_pop = { culture = mossi religion = protestant size = 792262 }
-			create_pop = { pop_type = peasants culture = ewe religion = protestant size = 171059 }
-			create_pop = { culture = ewe religion = protestant size = 602779 }
+			create_pop = { culture = ewe religion = protestant size = 773838 }
 			create_pop = { culture = mossi religion = sunni size = 743200 }
-			create_pop = { pop_type = peasants culture = ewe religion = sunni size = 160466 }
-			create_pop = { culture = ewe religion = sunni size = 565450 }
-			create_pop = { pop_type = peasants culture = akan religion = catholic size = 128911 }
-			create_pop = { culture = akan religion = catholic size = 454256 }
-			create_pop = { pop_type = peasants culture = yoruba religion = protestant size = 86875 }
-			create_pop = { culture = yoruba religion = protestant size = 306129 }
+			create_pop = { culture = ewe religion = sunni size = 725916 }
+			create_pop = { culture = akan religion = catholic size = 583167 }
+			create_pop = { culture = yoruba religion = protestant size = 393004 }
 			create_pop = { culture = mossi religion = atheist size = 310727 }
-			create_pop = { pop_type = peasants culture = ewe religion = atheist size = 67090 }
-			create_pop = { culture = ewe religion = atheist size = 236411 }
-			create_pop = { pop_type = peasants culture = hausa religion = sunni size = 65156 }
-			create_pop = { culture = hausa religion = sunni size = 229597 }
-			create_pop = { pop_type = peasants culture = akan religion = animist size = 44839 }
-			create_pop = { culture = akan religion = animist size = 158002 }
+			create_pop = { culture = ewe religion = atheist size = 303501 }
+			create_pop = { culture = hausa religion = sunni size = 294753 }
+			create_pop = { culture = akan religion = animist size = 202841 }
 		}
 	}
 	s:STATE_TRANSVAAL = {
 		region_state:SAF = {
 			create_pop = { culture = sotho religion = protestant size = 6893038 }
-			create_pop = { pop_type = peasants culture = zulu religion = protestant size = 1095392 }
-			create_pop = { culture = zulu religion = protestant size = 4153832 }
-			create_pop = { pop_type = peasants culture = tswana religion = protestant size = 888236 }
-			create_pop = { culture = tswana religion = protestant size = 3368278 }
-			create_pop = { pop_type = peasants culture = nguni religion = protestant size = 721069 }
-			create_pop = { culture = nguni religion = protestant size = 2734361 }
-			create_pop = { pop_type = peasants culture = tonga religion = protestant size = 625849 }
-			create_pop = { culture = tonga religion = protestant size = 2373281 }
-			create_pop = { pop_type = peasants culture = boer religion = protestant size = 372808 }
-			create_pop = { culture = boer religion = protestant size = 1413723 }
-			create_pop = { pop_type = peasants culture = xhosa religion = protestant size = 329737 }
-			create_pop = { culture = xhosa religion = protestant size = 1250395 }
-			create_pop = { pop_type = peasants culture = british religion = protestant size = 264592 }
-			create_pop = { culture = british religion = protestant size = 1003357 }
-			create_pop = { pop_type = peasants culture = shona religion = protestant size = 244748 }
-			create_pop = { culture = shona religion = protestant size = 928110 }
+			create_pop = { culture = zulu religion = protestant size = 5249224 }
+			create_pop = { culture = tswana religion = protestant size = 4256514 }
+			create_pop = { culture = nguni religion = protestant size = 3455430 }
+			create_pop = { culture = tonga religion = protestant size = 2999130 }
+			create_pop = { culture = boer religion = protestant size = 1786531 }
+			create_pop = { culture = xhosa religion = protestant size = 1580132 }
+			create_pop = { culture = british religion = protestant size = 1267949 }
+			create_pop = { culture = shona religion = protestant size = 1172858 }
 			create_pop = { culture = sotho religion = animist size = 811926 }
-			create_pop = { pop_type = peasants culture = griqua religion = protestant size = 112051 }
-			create_pop = { culture = griqua religion = protestant size = 424906 }
+			create_pop = { culture = griqua religion = protestant size = 536957 }
 			create_pop = { culture = sotho religion = atheist size = 461916 }
 			create_pop = { culture = sotho religion = catholic size = 432509 }
-			create_pop = { pop_type = peasants culture = hindustani religion = hindu size = 66148 }
-			create_pop = { culture = hindustani religion = hindu size = 250839 }
+			create_pop = { culture = hindustani religion = hindu size = 316987 }
 		}
 		region_state:SWZ = {
 			create_pop = { culture = nguni religion = protestant size = 1101362 }
-			create_pop = { pop_type = peasants culture = nguni religion = atheist size = 59500 }
-			create_pop = { culture = nguni religion = atheist size = 27124 }
-			create_pop = { pop_type = peasants culture = nguni religion = catholic size = 34000 }
-			create_pop = { culture = nguni religion = catholic size = 15499 }
-			create_pop = { pop_type = peasants culture = tonga religion = protestant size = 15153 }
-			create_pop = { culture = tonga religion = protestant size = 10362 }
+			create_pop = { culture = nguni religion = atheist size = 86624 }
+			create_pop = { culture = nguni religion = catholic size = 49499 }
+			create_pop = { culture = tonga religion = protestant size = 25515 }
 		}
 	}
 	s:STATE_UBANGI_SHARI = {
 		region_state:CAF = {
 			create_pop = { culture = sara religion = protestant size = 1470440 }
 			create_pop = { culture = sara religion = catholic size = 844721 }
-			create_pop = { pop_type = peasants culture = fluvian_bantu religion = protestant size = 102588 }
-			create_pop = { culture = fluvian_bantu religion = protestant size = 571364 }
-			create_pop = { pop_type = peasants culture = azande religion = protestant size = 81951 }
-			create_pop = { culture = azande religion = protestant size = 456428 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 59727 }
-			create_pop = { culture = fulbe religion = sunni size = 332651 }
-			create_pop = { pop_type = peasants culture = fluvian_bantu religion = catholic size = 58934 }
-			create_pop = { culture = fluvian_bantu religion = catholic size = 328230 }
+			create_pop = { culture = fluvian_bantu religion = protestant size = 673952 }
+			create_pop = { culture = azande religion = protestant size = 538379 }
+			create_pop = { culture = fulbe religion = sunni size = 392378 }
+			create_pop = { culture = fluvian_bantu religion = catholic size = 387164 }
 			create_pop = { culture = sara religion = animist size = 375431 }
-			create_pop = { pop_type = peasants culture = azande religion = catholic size = 37503 }
-			create_pop = { culture = azande religion = catholic size = 208874 }
-			create_pop = { pop_type = peasants culture = fluvian_bantu religion = animist size = 26193 }
-			create_pop = { culture = fluvian_bantu religion = animist size = 145880 }
-			create_pop = { pop_type = peasants culture = baguirmi religion = sunni size = 25597 }
-			create_pop = { culture = baguirmi religion = sunni size = 142565 }
-			create_pop = { pop_type = peasants culture = hausa religion = sunni size = 25597 }
-			create_pop = { culture = hausa religion = sunni size = 142565 }
-			create_pop = { pop_type = peasants culture = kanuri religion = sunni size = 25597 }
-			create_pop = { culture = kanuri religion = sunni size = 142565 }
+			create_pop = { culture = azande religion = catholic size = 246377 }
+			create_pop = { culture = fluvian_bantu religion = animist size = 172073 }
+			create_pop = { culture = baguirmi religion = sunni size = 168162 }
+			create_pop = { culture = hausa religion = sunni size = 168162 }
+			create_pop = { culture = kanuri religion = sunni size = 168162 }
 		}
 	}
 	s:STATE_UGANDA = {
 		region_state:BUG = {
 			create_pop = { culture = lacustrine_bantu religion = protestant size = 12236850 }
 			create_pop = { culture = lacustrine_bantu religion = catholic size = 10153982 }
-			create_pop = { pop_type = peasants culture = baganda religion = protestant size = 625343 }
-			create_pop = { culture = baganda religion = protestant size = 3535186 }
-			create_pop = { pop_type = peasants culture = luo religion = protestant size = 588558 }
-			create_pop = { culture = luo religion = protestant size = 3327234 }
+			create_pop = { culture = baganda religion = protestant size = 4160529 }
+			create_pop = { culture = luo religion = protestant size = 3915792 }
 			create_pop = { culture = lacustrine_bantu religion = sunni size = 3645019 }
-			create_pop = { pop_type = peasants culture = baganda religion = catholic size = 518901 }
-			create_pop = { culture = baganda religion = catholic size = 2933453 }
-			create_pop = { pop_type = peasants culture = luo religion = catholic size = 488378 }
-			create_pop = { culture = luo religion = catholic size = 2760896 }
-			create_pop = { pop_type = peasants culture = nilotic religion = protestant size = 404633 }
-			create_pop = { culture = nilotic religion = protestant size = 2287474 }
-			create_pop = { pop_type = peasants culture = nilotic religion = catholic size = 335760 }
-			create_pop = { culture = nilotic religion = catholic size = 1898116 }
-			create_pop = { pop_type = peasants culture = azande religion = protestant size = 238710 }
-			create_pop = { culture = azande religion = protestant size = 1349477 }
-			create_pop = { pop_type = peasants culture = baganda religion = sunni size = 186272 }
-			create_pop = { culture = baganda religion = sunni size = 1053034 }
-			create_pop = { pop_type = peasants culture = luo religion = sunni size = 175315 }
-			create_pop = { culture = luo religion = sunni size = 991091 }
-			create_pop = { pop_type = peasants culture = azande religion = catholic size = 152618 }
-			create_pop = { culture = azande religion = catholic size = 862780 }
-			create_pop = { pop_type = peasants culture = nilotic religion = sunni size = 120529 }
-			create_pop = { culture = nilotic religion = sunni size = 681375 }
-			create_pop = { pop_type = peasants culture = ruanda religion = protestant size = 78266 }
-			create_pop = { culture = ruanda religion = protestant size = 442451 }
+			create_pop = { culture = baganda religion = catholic size = 3452354 }
+			create_pop = { culture = luo religion = catholic size = 3249274 }
+			create_pop = { culture = nilotic religion = protestant size = 2692107 }
+			create_pop = { culture = nilotic religion = catholic size = 2233876 }
+			create_pop = { culture = azande religion = protestant size = 1588187 }
+			create_pop = { culture = baganda religion = sunni size = 1239306 }
+			create_pop = { culture = luo religion = sunni size = 1166406 }
+			create_pop = { culture = azande religion = catholic size = 1015398 }
+			create_pop = { culture = nilotic religion = sunni size = 801904 }
+			create_pop = { culture = ruanda religion = protestant size = 520717 }
 		}
 	}
 	s:STATE_VOLTA = {
 		region_state:MOS = {
 			create_pop = { culture = mossi religion = sunni size = 9303656 }
 			create_pop = { culture = mossi religion = catholic size = 3917744 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 407278 }
-			create_pop = { culture = fulbe religion = sunni size = 1649412 }
-			create_pop = { pop_type = peasants culture = mossi religion = animist size = 476496 }
-			create_pop = { culture = mossi religion = animist size = 1286489 }
-			create_pop = { pop_type = peasants culture = mande religion = sunni size = 330576 }
-			create_pop = { culture = mande religion = sunni size = 1338783 }
-			create_pop = { pop_type = peasants culture = senufo religion = sunni size = 257115 }
-			create_pop = { culture = senufo religion = sunni size = 1041275 }
-			create_pop = { pop_type = peasants culture = bambara religion = sunni size = 242427 }
-			create_pop = { culture = bambara religion = sunni size = 981793 }
-			create_pop = { pop_type = peasants culture = mossi religion = protestant size = 317664 }
-			create_pop = { culture = mossi religion = protestant size = 857659 }
-			create_pop = { pop_type = peasants culture = mande religion = catholic size = 105793 }
-			create_pop = { culture = mande religion = catholic size = 428445 }
-			create_pop = { pop_type = peasants culture = dyula religion = sunni size = 96971 }
-			create_pop = { culture = dyula religion = sunni size = 392717 }
-			create_pop = { pop_type = peasants culture = tuareg religion = sunni size = 96971 }
-			create_pop = { culture = tuareg religion = sunni size = 392717 }
-			create_pop = { pop_type = peasants culture = senufo religion = catholic size = 82283 }
-			create_pop = { culture = senufo religion = catholic size = 333235 }
+			create_pop = { culture = fulbe religion = sunni size = 2056690 }
+			create_pop = { culture = mossi religion = animist size = 1762985 }
+			create_pop = { culture = mande religion = sunni size = 1669359 }
+			create_pop = { culture = senufo religion = sunni size = 1298390 }
+			create_pop = { culture = bambara religion = sunni size = 1224220 }
+			create_pop = { culture = mossi religion = protestant size = 1175323 }
+			create_pop = { culture = mande religion = catholic size = 534238 }
+			create_pop = { culture = dyula religion = sunni size = 489688 }
+			create_pop = { culture = tuareg religion = sunni size = 489688 }
+			create_pop = { culture = senufo religion = catholic size = 415518 }
 		}
 	}
 	s:STATE_VRYSTAAT = {
 		region_state:SAF = {
 			create_pop = { culture = sotho religion = protestant size = 1980222 }
-			create_pop = { pop_type = peasants culture = boer religion = protestant size = 136838 }
-			create_pop = { culture = boer religion = protestant size = 80974 }
-			create_pop = { pop_type = peasants culture = xhosa religion = protestant size = 136838 }
-			create_pop = { culture = xhosa religion = protestant size = 80974 }
-			create_pop = { pop_type = peasants culture = tswana religion = protestant size = 117290 }
-			create_pop = { culture = tswana religion = protestant size = 69406 }
-			create_pop = { pop_type = peasants culture = sotho religion = catholic size = 99072 }
-			create_pop = { culture = sotho religion = catholic size = 39083 }
-			create_pop = { pop_type = peasants culture = zulu religion = protestant size = 78193 }
-			create_pop = { culture = zulu religion = protestant size = 46271 }
-			create_pop = { pop_type = peasants culture = sotho religion = animist size = 82560 }
-			create_pop = { culture = sotho religion = animist size = 32569 }
-			create_pop = { pop_type = peasants culture = sotho religion = atheist size = 49536 }
-			create_pop = { culture = sotho religion = atheist size = 19542 }
-			create_pop = { pop_type = peasants culture = griqua religion = protestant size = 39097 }
-			create_pop = { culture = griqua religion = protestant size = 23135 }
+			create_pop = { culture = boer religion = protestant size = 217812 }
+			create_pop = { culture = xhosa religion = protestant size = 217812 }
+			create_pop = { culture = tswana religion = protestant size = 186696 }
+			create_pop = { culture = sotho religion = catholic size = 138155 }
+			create_pop = { culture = zulu religion = protestant size = 124464 }
+			create_pop = { culture = sotho religion = animist size = 115129 }
+			create_pop = { culture = sotho religion = atheist size = 69078 }
+			create_pop = { culture = griqua religion = protestant size = 62232 }
 		}
 	}
 	s:STATE_WADDAI = {
 		region_state:TCD = {
 			create_pop = { culture = sara religion = protestant size = 4793007 }
 			create_pop = { culture = sara religion = catholic size = 4121490 }
-			create_pop = { pop_type = peasants culture = sudanese religion = sunni size = 171418 }
-			create_pop = { culture = sudanese religion = sunni size = 1693799 }
-			create_pop = { pop_type = peasants culture = fur religion = sunni size = 102441 }
-			create_pop = { culture = fur religion = sunni size = 1012226 }
-			create_pop = { pop_type = peasants culture = teda religion = sunni size = 97577 }
-			create_pop = { culture = teda religion = sunni size = 964171 }
-			create_pop = { pop_type = peasants culture = kanuri religion = sunni size = 67673 }
-			create_pop = { culture = kanuri religion = sunni size = 668683 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 47776 }
-			create_pop = { culture = fulbe religion = sunni size = 472079 }
-			create_pop = { pop_type = peasants culture = sara religion = animist size = 52646 }
-			create_pop = { culture = sara religion = animist size = 346803 }
-			create_pop = { pop_type = peasants culture = baguirmi religion = sunni size = 35285 }
-			create_pop = { culture = baguirmi religion = sunni size = 348656 }
-			create_pop = { pop_type = peasants culture = sara religion = sunni size = 42554 }
-			create_pop = { culture = sara religion = sunni size = 280317 }
+			create_pop = { culture = sudanese religion = sunni size = 1865217 }
+			create_pop = { culture = fur religion = sunni size = 1114667 }
+			create_pop = { culture = teda religion = sunni size = 1061748 }
+			create_pop = { culture = kanuri religion = sunni size = 736356 }
+			create_pop = { culture = fulbe religion = sunni size = 519855 }
+			create_pop = { culture = sara religion = animist size = 399449 }
+			create_pop = { culture = baguirmi religion = sunni size = 383941 }
+			create_pop = { culture = sara religion = sunni size = 322871 }
 		}
 		region_state:CMR = {
 			create_pop = { culture = fulbe religion = sunni size = 1626390 }
 			create_pop = { culture = sara religion = sunni size = 683412 }
-			create_pop = { pop_type = peasants culture = kanuri religion = sunni size = 51370 }
-			create_pop = { culture = kanuri religion = sunni size = 589329 }
-			create_pop = { pop_type = peasants culture = sara religion = catholic size = 60129 }
-			create_pop = { culture = sara religion = catholic size = 465573 }
-			create_pop = { pop_type = peasants culture = sara religion = protestant size = 60129 }
-			create_pop = { culture = sara religion = protestant size = 465573 }
-			create_pop = { pop_type = peasants culture = kanuri religion = catholic size = 39515 }
-			create_pop = { culture = kanuri religion = catholic size = 453330 }
-			create_pop = { pop_type = peasants culture = kanuri religion = protestant size = 39515 }
-			create_pop = { culture = kanuri religion = protestant size = 453330 }
-			create_pop = { pop_type = peasants culture = baguirmi religion = sunni size = 17387 }
-			create_pop = { culture = baguirmi religion = sunni size = 199465 }
-			create_pop = { pop_type = peasants culture = hausa religion = sunni size = 17387 }
-			create_pop = { culture = hausa religion = sunni size = 199465 }
+			create_pop = { culture = kanuri religion = sunni size = 640699 }
+			create_pop = { culture = sara religion = catholic size = 525702 }
+			create_pop = { culture = sara religion = protestant size = 525702 }
+			create_pop = { culture = kanuri religion = catholic size = 492845 }
+			create_pop = { culture = kanuri religion = protestant size = 492845 }
+			create_pop = { culture = baguirmi religion = sunni size = 216852 }
+			create_pop = { culture = hausa religion = sunni size = 216852 }
 		}
 	}
 	s:STATE_WINDWARD_COAST = {
 		region_state:CIV = {
 			create_pop = { culture = dyula religion = sunni size = 3111696 }
-			create_pop = { pop_type = peasants culture = akan religion = protestant size = 493390 }
-			create_pop = { culture = akan religion = protestant size = 1607717 }
-			create_pop = { pop_type = peasants culture = senufo religion = sunni size = 332134 }
-			create_pop = { culture = senufo religion = sunni size = 1491909 }
-			create_pop = { pop_type = peasants culture = mossi religion = sunni size = 231869 }
-			create_pop = { culture = mossi religion = sunni size = 1041529 }
-			create_pop = { pop_type = peasants culture = akan religion = catholic size = 276298 }
-			create_pop = { culture = akan religion = catholic size = 900322 }
-			create_pop = { pop_type = peasants culture = kru religion = protestant size = 208682 }
-			create_pop = { culture = kru religion = protestant size = 937376 }
-			create_pop = { pop_type = peasants culture = akan religion = atheist size = 217092 }
-			create_pop = { culture = akan religion = atheist size = 707395 }
-			create_pop = { pop_type = peasants culture = mande religion = sunni size = 150251 }
-			create_pop = { culture = mande religion = sunni size = 674911 }
-			create_pop = { pop_type = peasants culture = fulbe religion = sunni size = 86803 }
-			create_pop = { culture = fulbe religion = sunni size = 389908 }
-			create_pop = { pop_type = peasants culture = senufo religion = atheist size = 83868 }
-			create_pop = { culture = senufo religion = atheist size = 376728 }
-			create_pop = { pop_type = peasants culture = senufo religion = protestant size = 82107 }
-			create_pop = { culture = senufo religion = protestant size = 368815 }
-			create_pop = { pop_type = peasants culture = senufo religion = catholic size = 77110 }
-			create_pop = { culture = senufo religion = catholic size = 346370 }
-			create_pop = { pop_type = peasants culture = senufo religion = animist size = 60348 }
-			create_pop = { culture = senufo religion = animist size = 271074 }
-			create_pop = { pop_type = peasants culture = mande religion = protestant size = 58431 }
-			create_pop = { culture = mande religion = protestant size = 262465 }
+			create_pop = { culture = akan religion = protestant size = 2101107 }
+			create_pop = { culture = senufo religion = sunni size = 1824043 }
+			create_pop = { culture = mossi religion = sunni size = 1273398 }
+			create_pop = { culture = akan religion = catholic size = 1176620 }
+			create_pop = { culture = kru religion = protestant size = 1146058 }
+			create_pop = { culture = akan religion = atheist size = 924487 }
+			create_pop = { culture = mande religion = sunni size = 825162 }
+			create_pop = { culture = fulbe religion = sunni size = 476711 }
+			create_pop = { culture = senufo religion = atheist size = 460596 }
+			create_pop = { culture = senufo religion = protestant size = 450922 }
+			create_pop = { culture = senufo religion = catholic size = 423480 }
+			create_pop = { culture = senufo religion = animist size = 331422 }
+			create_pop = { culture = mande religion = protestant size = 320896 }
 		}
 	}
 	s:STATE_YORUBA_STATES = {
 		region_state:NIG = {
 			create_pop = { culture = yoruba religion = protestant size = 18990384 }
-			create_pop = { pop_type = peasants culture = yoruba religion = sunni size = 4122777 }
-			create_pop = { culture = yoruba religion = sunni size = 8876593 }
-			create_pop = { pop_type = peasants culture = ibo religion = catholic size = 423859 }
-			create_pop = { culture = ibo religion = catholic size = 1342584 }
-			create_pop = { pop_type = peasants culture = ibo religion = protestant size = 346793 }
-			create_pop = { culture = ibo religion = protestant size = 1098479 }
-			create_pop = { pop_type = peasants culture = hausa religion = sunni size = 240829 }
-			create_pop = { culture = hausa religion = sunni size = 762832 }
-			create_pop = { pop_type = peasants culture = yoruba religion = catholic size = 310702 }
-			create_pop = { culture = yoruba religion = catholic size = 668961 }
-			create_pop = { pop_type = peasants culture = ibibio religion = protestant size = 192663 }
-			create_pop = { culture = ibibio religion = protestant size = 610266 }
-			create_pop = { pop_type = peasants culture = yoruba religion = animist size = 239002 }
-			create_pop = { culture = yoruba religion = animist size = 514585 }
-			create_pop = { pop_type = peasants culture = edo religion = protestant size = 177594 }
-			create_pop = { culture = edo religion = protestant size = 562536 }
-			create_pop = { pop_type = peasants culture = edo religion = sunni size = 111400 }
-			create_pop = { culture = edo religion = sunni size = 352863 }
+			create_pop = { culture = yoruba religion = sunni size = 12999370 }
+			create_pop = { culture = ibo religion = catholic size = 1766443 }
+			create_pop = { culture = ibo religion = protestant size = 1445272 }
+			create_pop = { culture = hausa religion = sunni size = 1003661 }
+			create_pop = { culture = yoruba religion = catholic size = 979663 }
+			create_pop = { culture = ibibio religion = protestant size = 802929 }
+			create_pop = { culture = yoruba religion = animist size = 753587 }
+			create_pop = { culture = edo religion = protestant size = 740130 }
+			create_pop = { culture = edo religion = sunni size = 464263 }
 		}
 	}
 	s:STATE_ZAMBEZI = {
 		region_state:ZIM = {
 			create_pop = { culture = shona religion = protestant size = 11034978 }
-			create_pop = { pop_type = peasants culture = nguni religion = protestant size = 734929 }
-			create_pop = { culture = nguni religion = protestant size = 2058736 }
-			create_pop = { pop_type = peasants culture = shona religion = atheist size = 487124 }
-			create_pop = { culture = shona religion = atheist size = 909709 }
-			create_pop = { pop_type = peasants culture = shona religion = catholic size = 292274 }
-			create_pop = { culture = shona religion = catholic size = 545826 }
-			create_pop = { pop_type = peasants culture = shona religion = animist size = 243562 }
-			create_pop = { culture = shona religion = animist size = 454854 }
-			create_pop = { pop_type = peasants culture = tonga religion = protestant size = 91866 }
-			create_pop = { culture = tonga religion = protestant size = 257342 }
+			create_pop = { culture = nguni religion = protestant size = 2793665 }
+			create_pop = { culture = shona religion = atheist size = 1396833 }
+			create_pop = { culture = shona religion = catholic size = 838100 }
+			create_pop = { culture = shona religion = animist size = 698416 }
+			create_pop = { culture = tonga religion = protestant size = 349208 }
 		}
 	}
 	s:STATE_ZAMBEZIA = {
 		region_state:MOZ = {
 			create_pop = { culture = sena religion = protestant size = 1576473 }
-			create_pop = { pop_type = peasants culture = shona religion = protestant size = 78300 }
-			create_pop = { culture = shona religion = protestant size = 1133081 }
+			create_pop = { culture = shona religion = protestant size = 1211381 }
 			create_pop = { culture = sena religion = atheist size = 1030811 }
-			create_pop = { pop_type = peasants culture = chewa religion = protestant size = 57090 }
-			create_pop = { culture = chewa religion = protestant size = 826150 }
-			create_pop = { pop_type = peasants culture = shona religion = atheist size = 48078 }
-			create_pop = { culture = shona religion = atheist size = 695736 }
+			create_pop = { culture = chewa religion = protestant size = 883240 }
+			create_pop = { culture = shona religion = atheist size = 743814 }
 			create_pop = { culture = sena religion = catholic size = 553869 }
-			create_pop = { pop_type = peasants culture = chewa religion = atheist size = 35681 }
-			create_pop = { culture = chewa religion = atheist size = 516344 }
-			create_pop = { pop_type = peasants culture = chewa religion = catholic size = 26166 }
-			create_pop = { culture = chewa religion = catholic size = 378652 }
-			create_pop = { pop_type = peasants culture = shona religion = catholic size = 21061 }
-			create_pop = { culture = shona religion = catholic size = 304774 }
+			create_pop = { culture = chewa religion = atheist size = 552025 }
+			create_pop = { culture = chewa religion = catholic size = 404818 }
+			create_pop = { culture = shona religion = catholic size = 325835 }
 			create_pop = { culture = sena religion = animist size = 274883 }
-			create_pop = { pop_type = peasants culture = shona religion = animist size = 12821 }
-			create_pop = { culture = shona religion = animist size = 185529 }
+			create_pop = { culture = shona religion = animist size = 198350 }
 		}
 	}
 	s:STATE_ZAMBIA = {
 		region_state:ZMB = {
 			create_pop = { culture = luba religion = protestant size = 5222969 }
-			create_pop = { pop_type = peasants culture = tonga religion = protestant size = 872774 }
-			create_pop = { culture = tonga religion = protestant size = 2978605 }
-			create_pop = { pop_type = peasants culture = chewa religion = protestant size = 362003 }
-			create_pop = { culture = chewa religion = protestant size = 1235445 }
+			create_pop = { culture = tonga religion = protestant size = 3851379 }
+			create_pop = { culture = chewa religion = protestant size = 1597448 }
 			create_pop = { culture = luba religion = catholic size = 1338937 }
-			create_pop = { pop_type = peasants culture = lunda religion = protestant size = 226646 }
-			create_pop = { culture = lunda religion = protestant size = 773500 }
-			create_pop = { pop_type = peasants culture = tonga religion = catholic size = 139191 }
-			create_pop = { culture = tonga religion = catholic size = 475032 }
-			create_pop = { pop_type = peasants culture = kavango_bantu religion = protestant size = 102305 }
-			create_pop = { culture = kavango_bantu religion = protestant size = 349147 }
-			create_pop = { pop_type = peasants culture = sotho religion = protestant size = 92500 }
-			create_pop = { culture = sotho religion = protestant size = 315684 }
-			create_pop = { pop_type = peasants culture = nguni religion = protestant size = 81844 }
-			create_pop = { culture = nguni religion = protestant size = 279318 }
+			create_pop = { culture = lunda religion = protestant size = 1000146 }
+			create_pop = { culture = tonga religion = catholic size = 614223 }
+			create_pop = { culture = kavango_bantu religion = protestant size = 451452 }
+			create_pop = { culture = sotho religion = protestant size = 408184 }
+			create_pop = { culture = nguni religion = protestant size = 361162 }
 		}
 	}
 	s:STATE_ZANZIBAR = {
 		region_state:TZA = {
 			create_pop = { culture = swahili religion = sunni size = 8999611 }
-			create_pop = { pop_type = peasants culture = swahili religion = catholic size = 554318 }
-			create_pop = { culture = swahili religion = catholic size = 1037450 }
-			create_pop = { pop_type = peasants culture = swahili religion = protestant size = 554318 }
-			create_pop = { culture = swahili religion = protestant size = 1037450 }
-			create_pop = { pop_type = peasants culture = lacustrine_bantu religion = sunni size = 139125 }
-			create_pop = { culture = lacustrine_bantu religion = sunni size = 390577 }
-			create_pop = { pop_type = peasants culture = sukuma religion = sunni size = 69563 }
-			create_pop = { culture = sukuma religion = sunni size = 195288 }
+			create_pop = { culture = swahili religion = catholic size = 1591768 }
+			create_pop = { culture = swahili religion = protestant size = 1591768 }
+			create_pop = { culture = lacustrine_bantu religion = sunni size = 529702 }
+			create_pop = { culture = sukuma religion = sunni size = 264851 }
 		}
 	}
 	s:STATE_ZULULAND = {
 		region_state:SAF = {
 			create_pop = { culture = zulu religion = protestant size = 8221441 }
-			create_pop = { pop_type = peasants culture = zulu religion = animist size = 428676 }
-			create_pop = { culture = zulu religion = animist size = 861422 }
-			create_pop = { pop_type = peasants culture = zulu religion = catholic size = 272793 }
-			create_pop = { culture = zulu religion = catholic size = 548178 }
-			create_pop = { pop_type = peasants culture = british religion = protestant size = 164075 }
-			create_pop = { culture = british religion = protestant size = 494561 }
-			create_pop = { pop_type = peasants culture = hindustani religion = hindu size = 164075 }
-			create_pop = { culture = hindustani religion = hindu size = 494561 }
-			create_pop = { pop_type = peasants culture = tamil religion = hindu size = 131260 }
-			create_pop = { culture = tamil religion = hindu size = 395649 }
-			create_pop = { pop_type = peasants culture = zulu religion = atheist size = 155882 }
-			create_pop = { culture = zulu religion = atheist size = 313244 }
-			create_pop = { pop_type = peasants culture = xhosa religion = protestant size = 98445 }
-			create_pop = { culture = xhosa religion = protestant size = 296737 }
+			create_pop = { culture = zulu religion = animist size = 1290098 }
+			create_pop = { culture = zulu religion = catholic size = 820971 }
+			create_pop = { culture = british religion = protestant size = 658636 }
+			create_pop = { culture = hindustani religion = hindu size = 658636 }
+			create_pop = { culture = tamil religion = hindu size = 526909 }
+			create_pop = { culture = zulu religion = atheist size = 469126 }
+			create_pop = { culture = xhosa religion = protestant size = 395182 }
 		}
 		region_state:BST = {
 			create_pop = { culture = sotho religion = protestant size = 1266725 }
-			create_pop = { pop_type = peasants culture = sotho religion = catholic size = 330438 }
-			create_pop = { culture = sotho religion = catholic size = 621987 }
-			create_pop = { pop_type = peasants culture = sotho religion = animist size = 54522 }
-			create_pop = { culture = sotho religion = animist size = 102628 }
+			create_pop = { culture = sotho religion = catholic size = 952425 }
+			create_pop = { culture = sotho religion = animist size = 157150 }
 		}
 	}
 }
