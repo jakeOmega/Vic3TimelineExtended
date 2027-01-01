@@ -48,6 +48,9 @@ law_no_migration_controls = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -106,6 +109,9 @@ law_border_inspection = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -145,6 +151,9 @@ law_guest_workers = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -182,6 +191,9 @@ law_selective_immigration = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -239,6 +251,9 @@ law_migration_controls = {
 			}
 			add = 1000
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -302,6 +317,9 @@ law_national_quotas = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -361,5 +379,8 @@ law_closed_borders = {
 			}
 			add = 10000 # Top priority for Imperial Marriage JE is to enact this law
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
