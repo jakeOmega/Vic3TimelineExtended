@@ -4,6 +4,7 @@
 #   te_ai_army_hold          barracks it keeps; wanted_army_size_script_value reads it through te_ai_army_hold_wish
 #   te_ai_army_hold_states   states it had when last counted: barracks lost with a state aren't asked for again
 #   te_ai_army_hold_tight    months held while in debt and short of money, for the self-check
+#   te_ai_army_hold_checked  the self-check has printed for it
 #   te_ai_army_hold_lapsed   it defaulted in this war: no more holding before peace
 
 # ROOT = the play.
@@ -88,24 +89,25 @@ te_ai_army_hold_monthly = {
 				}
 				change_variable = { name = te_ai_army_hold_tight add = 1 }
 			}
-			# TE_SELF_CHECK ai_army_hold, once a game: half a year in debt and short of money, and the barracks still stand.
-			# The global holds the army it wants, for the line
+			# TE_SELF_CHECK ai_army_hold, once a country: half a year in debt and short of money, and the barracks still stand.
+			# The global holds the army it wants, for the line alone
 			if = {
 				limit = {
-					NOT = { has_global_variable = te_ai_army_hold_checked }
+					NOT = { has_variable = te_ai_army_hold_checked }
 					has_variable = te_ai_army_hold_tight
 					var:te_ai_army_hold_tight >= 6
 					var:te_ai_army_hold >= 10
 					NOT = { has_variable = te_ai_army_ceiling }
 					NOT = { has_variable = te_ta_army_limit }
 				}
-				set_global_variable = { name = te_ai_army_hold_checked value = wanted_army_size_script_value }
+				set_variable = te_ai_army_hold_checked
+				set_global_variable = { name = te_ai_army_hold_asked value = wanted_army_size_script_value }
 				if = {
 					limit = { te_ai_army_barracks >= te_ai_army_hold_ok }
-					debug_log = "TE_SELF_CHECK OK ai_army_hold country=[THIS.GetCountry.GetNameNoFormatting] held=[THIS.Var('te_ai_army_hold').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0] wish=[GetGlobalVariable('te_ai_army_hold_checked').GetValue|0]"
+					debug_log = "TE_SELF_CHECK OK ai_army_hold country=[THIS.GetCountry.GetNameNoFormatting] held=[THIS.Var('te_ai_army_hold').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0] wish=[GetGlobalVariable('te_ai_army_hold_asked').GetValue|0]"
 				}
 				else = {
-					debug_log = "TE_SELF_CHECK BROKEN ai_army_hold country=[THIS.GetCountry.GetNameNoFormatting] held=[THIS.Var('te_ai_army_hold').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0] wish=[GetGlobalVariable('te_ai_army_hold_checked').GetValue|0]: short of money on its own soil, it cut them anyway"
+					debug_log = "TE_SELF_CHECK BROKEN ai_army_hold country=[THIS.GetCountry.GetNameNoFormatting] held=[THIS.Var('te_ai_army_hold').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0] wish=[GetGlobalVariable('te_ai_army_hold_asked').GetValue|0]: short of money on its own soil, it cut them anyway"
 				}
 			}
 		}
