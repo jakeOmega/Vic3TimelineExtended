@@ -1,0 +1,130 @@
+﻿# ============================================================================
+# WHAT A COUNTRY WOULD LEAVE BEHIND IN ITS POWER BLOC
+# docs/systems/mod_systems/power_blocs.md § "Leaving One Bloc for Another". Vanilla weighs the present bloc by its
+# cohesion alone. Every way into any bloc adds te_tie_score: the invitation, the request (the AI asks itself by the
+# invitation's score) and the treaty article.
+# ============================================================================
+
+te_tie_market = 20
+te_tie_currency = 20
+te_tie_per_neighbor = 10
+te_tie_neighbors_max = 20
+te_tie_regard_min = -60				# a hostile bloc is one to get out of
+te_tie_regard_max = 40
+te_tie_fair_cohesion = 50			# vanilla's middle; te_df_ai_fair_cohesion for a union
+
+# For the tooltips of te_tie_not_held, which a union asks. SCOPE: country, a member. Its bloc's leverage over it, less the next bloc's or what is unclaimed.
+te_tie_leverage = {
+	value = 0
+	save_temporary_scope_as = te_tie_c
+	if = {
+		limit = { te_tie_by_leverage = yes }
+		value = "power_bloc.leverage_advantage(scope:te_tie_c)"
+	}
+	min = 0
+}
+# For the invitation's tooltip. ROOT is the country acting.
+te_tie_invite_leverage = {
+	value = scope:target_country.te_tie_leverage
+}
+
+# SCOPE: country, a member. 1 in a bloc that works, falling to 0 as its cohesion does: a failing bloc has less to lose.
+te_tie_hold = {
+	value = "power_bloc.current_cohesion_number"
+	if = {
+		limit = { te_df_in_union = yes }
+		divide = te_df_ai_fair_cohesion
+	}
+	else = {
+		divide = te_tie_fair_cohesion
+	}
+	min = 0
+	max = 1
+}
+
+# ROOT: the country that would leave.
+te_tie_neighbors = {
+	value = 0
+	power_bloc ?= {
+		every_power_bloc_member = {
+			limit = {
+				NOT = { this = root }
+				is_adjacent_to_country = root
+			}
+			add = te_tie_per_neighbor
+		}
+	}
+	max = te_tie_neighbors_max
+}
+# Half its average relations with the other members, and half its relations with the leader.
+te_tie_regard = {
+	value = 0
+	root = { save_temporary_scope_as = te_df_cand }
+	power_bloc ?= {
+		every_power_bloc_member = {
+			limit = { NOT = { this = root } }
+			add = te_df_regard
+		}
+	}
+	divide = {
+		value = te_df_members
+		subtract = 1
+		min = 1
+	}
+	if = {
+		limit = { is_power_bloc_leader = no }
+		power_bloc ?= {
+			power_bloc_leader ?= { add = te_df_regard }
+		}
+	}
+	multiply = 0.5
+	min = te_tie_regard_min
+	max = te_tie_regard_max
+}
+
+# ROOT: the country that would leave; scope:actor, the leader of the bloc it would join. Every line reads scope:target, the
+# same country, for its bloc's name.
+te_tie_score = {
+	value = 0
+	if = {
+		limit = {
+			is_in_power_bloc = yes
+			NOT = { is_in_same_power_bloc = scope:actor }
+		}
+		if = {
+			limit = { te_tie_shares_market = yes }
+			add = {
+				desc = "TE_DIPLOMATIC_ACCEPTANCE_TIE_MARKET"
+				value = te_tie_market
+				multiply = te_tie_hold
+				multiply = -1
+			}
+		}
+		if = {
+			limit = { te_df_uses_common_currency = yes }
+			add = {
+				desc = "TE_DIPLOMATIC_ACCEPTANCE_TIE_CURRENCY"
+				value = te_tie_currency
+				multiply = te_tie_hold
+				multiply = -1
+			}
+		}
+		add = {
+			desc = "TE_DIPLOMATIC_ACCEPTANCE_TIE_YEARS"
+			value = te_df_member_years
+			multiply = te_tie_hold
+			multiply = -1
+		}
+		add = {
+			desc = "TE_DIPLOMATIC_ACCEPTANCE_TIE_NEIGHBORS"
+			value = te_tie_neighbors
+			multiply = te_tie_hold
+			multiply = -1
+		}
+		add = {
+			desc = "TE_DIPLOMATIC_ACCEPTANCE_TIE_REGARD"
+			value = te_tie_regard
+			multiply = -1
+		}
+	}
+}

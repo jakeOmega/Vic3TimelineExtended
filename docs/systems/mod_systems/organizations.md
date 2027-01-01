@@ -310,7 +310,19 @@ For those it sets `te_io_mt` for a moment and puts it back to 0. Whether that wo
 
 **The record** (`te_io_record`): while a player is a member, the last five motions stay on the page with the votes and who was
 against. In every organization the country a motion was about gains 5 relations with each member that voted its way and
-loses 5 with the rest, whether or not it carried. The mover gains and loses nothing, so motions can't buy goodwill.
+loses 5 with the rest, whether or not it carried. A mover counts as one that voted for; one that asks for its own seat, or moves a rule,
+gains and loses nothing, so motions can't buy goodwill.
+
+**Moving to expel a member** (`te_io_expel_moved`; the owner, 2027-01-01: "If the United States proposed kicking Germany out of NATO
+... that would reduce relations between the two") costs the mover 25 relations with it at once (`te_io_expel_move_relations`), whether or
+not it carries, and a player's country is told who moved it. Each other member that votes for it loses 10 instead of 5
+(`te_io_expel_vote_relations`). The mover (`te_io_mb`) pays no more at the close.
+
+- **A vote the rules ask for** (rules 5 and 14, the Red Cross's) has no mover, so nobody pays the 25; its votes cost the same 10.
+- **The AI weighs it** (`te_io_ai_expel`). It moves only against a member it has relations below 0 with itself (below 50 for one that leaks shared
+  intelligence), and only where the members who lean neither way could still carry it.
+- **No snowball.** Worse relations make the next motion likelier, so after a refusal the AI doesn't move to expel the same member from that
+  organization for five years (`te_io_spared_lately`, `te_io_ask_years`). Only the last refusal is remembered.
 
 **Acting against a country** (`te_io_act_start`) is the motion that gives a group something to do. The target is an outsider
 that some member has as a rival or is at war with (`te_io_threat`). For five years a common defense's members answer

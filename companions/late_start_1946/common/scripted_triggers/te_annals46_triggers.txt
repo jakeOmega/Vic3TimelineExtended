@@ -1,0 +1,121 @@
+﻿# Little-known laws and acts (docs/annals_method.md)
+
+# State scope: French land whose people voted for deputies in Paris on a roll of their own from 1946 to 1956, apart from the
+# citizens of French law: Equatorial Africa, Cameroon and Madagascar. (Algeria too, which te_meaf46 tells)
+te_annals46_two_roll_land = {
+	OR = {
+		state_region = s:STATE_CONGO
+		state_region = s:STATE_GABON
+		state_region = s:STATE_UBANGI_SHARI
+		state_region = s:STATE_CHAD
+		state_region = s:STATE_WADDAI
+		state_region = s:STATE_NORTH_CAMEROON
+		state_region = s:STATE_SOUTH_CAMEROON
+		state_region = s:STATE_NORTH_MADAGASCAR
+		state_region = s:STATE_SOUTH_MADAGASCAR
+	}
+}
+
+# State scope: French land with one roll for everybody who might vote: West Africa and Togo
+te_annals46_one_roll_land = {
+	OR = {
+		state_region = s:STATE_SENEGAL
+		state_region = s:STATE_GUINEA
+		state_region = s:STATE_IVORY_COAST
+		state_region = s:STATE_WINDWARD_COAST
+		state_region = s:STATE_VOLTA
+		state_region = s:STATE_DAHOMEY
+		state_region = s:STATE_TOGO
+		state_region = s:STATE_OUTER_HAUSALAND
+		state_region = s:STATE_NIGER
+		state_region = s:STATE_TIMBUKTU
+		state_region = s:STATE_EASTERN_MALI
+		state_region = s:STATE_WESTERN_MALI
+		state_region = s:STATE_MAURITANIA
+		state_region = s:STATE_INNER_MAURITANIA
+	}
+}
+
+# State scope
+te_annals46_french_africa = {
+	OR = {
+		te_annals46_two_roll_land = yes
+		te_annals46_one_roll_land = yes
+	}
+}
+
+# Country scope: France, with land of both kinds
+te_annals46_holds_africa = {
+	is_subject = no
+	is_revolutionary = no
+	any_scope_state = { te_annals46_two_roll_land = yes }
+	any_scope_state = { te_annals46_one_roll_land = yes }
+}
+
+# State scope
+te_annals46_congo = {
+	OR = {
+		state_region = s:STATE_BAS_CONGO
+		state_region = s:STATE_EQUATEUR
+		state_region = s:STATE_KASAI
+		state_region = s:STATE_KATANGA
+		state_region = s:STATE_CONGO_ORIENTALE
+	}
+}
+
+# Country scope: Belgium
+te_annals46_holds_congo = {
+	is_subject = no
+	is_revolutionary = no
+	any_scope_state = { state_region = s:STATE_BAS_CONGO }
+}
+
+# Country scope: Denmark, a kingdom that has the Faroe Islands, which are its part of the state of Iceland
+te_annals46_holds_faroes = {
+	is_subject = no
+	is_revolutionary = no
+	has_law = law_type:law_monarchy
+	exists = s:STATE_ICELAND.region_state:DEN
+}
+
+# Any scope: nothing stands between Washington and a talk with the Danes about Greenland
+te_annals46_greenland_is_danish = {
+	exists = s:STATE_GREENLAND.region_state:DEN
+	c:DEN ?= {
+		is_subject = no
+		is_revolutionary = no
+		is_at_war = no
+	}
+	c:USA ?= {
+		is_subject = no
+		is_revolutionary = no
+		NOT = { has_war_with = c:DEN }
+	}
+}
+
+# Country scope. The American zone becomes West Germany in 1949
+te_annals46_is_west_germany = {
+	c:GUS ?= this
+	has_variable = te_late_start_divided_germany
+	is_revolutionary = no
+	NOR = {
+		has_law = law_type:law_command_economy
+		has_law = law_type:law_cooperative_ownership
+	}
+}
+
+# State scope: Kongwa and Nachingwea
+te_annals46_tanganyika = {
+	OR = {
+		state_region = s:STATE_TANGANYIKA
+		state_region = s:STATE_LINDI
+	}
+}
+
+# Country scope: Britain
+te_annals46_holds_tanganyika = {
+	is_subject = no
+	is_revolutionary = no
+	any_scope_state = { state_region = s:STATE_TANGANYIKA }
+	any_scope_state = { state_region = s:STATE_LINDI }
+}

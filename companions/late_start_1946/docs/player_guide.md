@@ -289,6 +289,11 @@ with its constitution. These events ask nothing. If an answer joins your country
 another one, as with Newfoundland and Canada, you go on as the country it joined.
 Smaller changes, such as American arms or a new mark, come as a notice in the feed.
 
+A few events are about laws and plans that most people have forgotten, such as Britain's
+peanut farms in Tanganyika or the American offer for Greenland. They are marked with a star
+in the tables below. They come up only for a player, each once, and no more than two in a
+campaign. A second part that follows from your first answer doesn't count.
+
 ## Journal entries
 
 The longer stories have journal entries, in a section of the journal called The
@@ -719,6 +724,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | July 1946 | A Loan to Britain | Whether to lend 9% of Britain's GDP |
 | August 1946 | A Battleship to Istanbul | How far to back Turkey, if Moscow asks for bases and Turkey refuses |
 | December 1946 | The Trains in Winter | Whether your zone takes more expelled Germans |
+| December 1946 | A Price for Greenland * | Offer Denmark gold for the island, ask for a lease on the bases, or ask for nothing. Denmark usually refuses |
 | April 1947 | Two Countries on a Map | Help for Greece and Turkey, only if Britain has stopped paying |
 | June 1947 | Commencement Day | A recovery program for all of Europe, for the west, at half price, or none |
 | August 1947 | A Treaty at Petrópolis | A treaty of defense for the Americas, the same with your weapons, or another delay |
@@ -784,6 +790,7 @@ are few and your towns still damaged.
 | March 1946 | A Speech in Missouri | How to answer Churchill |
 | April 1946 | The Red Army Goes Home | Who gets Manchuria's cities, villages and arms depots |
 | August 1946 | Bases on the Bosporus | Whether to press Turkey over the Straits |
+| September 1946 | The Childless Pay Six Percent * | Keep the wartime tax on people without children, strike it out, or pay mothers instead |
 | June 1947 | Invited to Paris | Whether you and your allies may take American money |
 | November 1947 | Null and Void, or Engineers for the Caspian | How to take a broken promise of oil, or whom to send if Iran keeps it |
 | Three months into China's war | What the Comrades Ask For | Arms for the Chinese Communists |
@@ -862,6 +869,7 @@ Meanwhile the empire asks its questions one after another.
 | October 1946 | The Citadel Above Cairo | Pull back to the canal, leave Egypt, or stay in Cairo |
 | December 1946 | The Trains in Winter | Whether your zone takes more expelled Germans |
 | January 1947 | A Visitor from Rangoon | Independence for Burma |
+| January 1947 | Three Million Acres of Peanuts * | Clear all of it, start with one farm, or lend the money to Tanganyika's own farmers |
 | February 1947 | Whose City Is Trieste? | A free territory under your troops, Italy or Yugoslavia |
 | February 1947 | Fifty Years with France | An alliance against Germany, one against anyone, or neither |
 | March 1947 | A Note for Washington | Whether to go on paying for Greece's war |
@@ -879,6 +887,7 @@ Meanwhile the empire asks its questions one after another.
 | April 1950 | General Briggs's Plan | Guarded villages or more patrols in Malaya |
 | May 1950 | The French Plan | Whether to join the coal and steel pool |
 | If the Americans fight in Korea | A Brigade for Korea | Soldiers, a hospital, or nothing |
+| January 1951 | Thirty-Six Million Pounds | What to do about the peanuts, if you cleared all of it |
 | February 1951 | The Member for Accra Central | Who governs the Gold Coast, if you called an election there |
 | Spring 1951 | The Flag over Abadan | A boycott, a payment, or half the profits, if Iran takes the oil |
 | Late 1951 | Not Invited | How to take Australia's treaty with the United States |
@@ -911,6 +920,7 @@ government.
 | January 1946 | The Armor Room | Let de Gaulle go, call him back, or let him write the constitution |
 | March 1946 | The Fleet Off Haiphong | A free state in the French Union, recognition, or neither |
 | May 1946 | One Chamber or Two | What constitution to ask the country for |
+| May 1946 | One Roll or Two * | Whether settlers and Africans vote for the same deputies |
 | June 1946 | A Republic in Saigon | Whether the south becomes a republic of its own |
 | September 1946 | The Conference at Fontainebleau | What to sign with Hanoi |
 | Winter 1946 | The Customs Boat, or The Treaty Is Ready | A war or a treaty, by how the talks stand |
@@ -925,6 +935,7 @@ government.
 | May 1950 | An Authority for Coal and Steel | Whether to pool coal and steel with Germany |
 | Spring 1951 | A Treaty Without a Text | What kind of pool to sign |
 | December 1951 | A Note for the Bey | Home rule for Tunisia, or a refusal |
+| November 1952 | The Forty-Hour Week | A labor code for Africa, one with higher wages, or a strike, if you were asked about the rolls |
 | August 1953 | The Pasha's Petition | Whether to exile the Sultan of Morocco |
 | July 1954 | A Flight to Carthage | Home rule, troops or freedom for Tunisia, if you refused before |
 | November 1954 | All Saints' Day, or The Deputies from Algiers | A war in Algeria, or an offer of home rule |
@@ -948,6 +959,10 @@ These countries mostly answer for themselves in stories that others begin.
 | Netherlands | November 1946 | Talks With the Republic | A truce with Indonesia, or preparing for war |
 | Netherlands | November 1949 | The Last Flag in the Indies | Hand over the islands, with or without New Guinea, or stay |
 | Belgium | February 1948 | Not Another Dunkirk | Sign a treaty of five for the Low Countries, take Britain's promise alone, or stay neutral |
+| Belgium | May 1952 | The Silverware Inspection * | How a Congolese may become a Belgian's equal before the law |
+| Denmark | September 1946 | By 161 Votes * | Dissolve the islands' parliament, let the Faroe Islands go, or offer home rule |
+| Denmark | December 1946 | The Memorandum From Washington * | Refuse the Americans Greenland, lease them the bases, or sell |
+| Ireland | April 1951 | The Bishops and the Doctor * | Drop free care for mothers, pass it, or add a test of means |
 | Italy | March 1948 | The Eighteenth of April | How to fight the election |
 | Italy | April 1948 | The Center Holds, or Garibaldi's List | What to do with the result |
 | Austria | 1955, or whenever Moscow leaves | Austria Is Free | Neutrality, NATO, or no promise |
@@ -985,6 +1000,7 @@ from the east.
 | American and British Zones | June 1946 | A Room in Every House | Where to put the people arriving |
 | Soviet Zone | October 1946 | A Room in Every House | The same |
 | West Germany | Late May 1950 | A Letter from Paris | Whether to pool coal and steel with France |
+| West Germany | June 1952 | The Equalization of Burdens * | Take half of what owners kept, over thirty years, for those who lost everything, set up a small fund, or do nothing |
 
 In May 1949 the United States usually joins the three western zones into West
 Germany, which grows out of the American Zone, and the Soviet Zone becomes East
@@ -1007,6 +1023,7 @@ Czechoslovakia and Hungary also decide the fate of the Germans who still live th
 | Czechoslovakia | February 1946 | Trains to Bavaria | How many of about two million Germans to expel |
 | Hungary | February 1946 | Who Counts as German? | The same, for a smaller number |
 | Poland | March 1946 | The Germans East of the Oder | The same, for about two million |
+| Poland | September 1946 | The Childless Pay Six Percent * | Keep the new tax on people without children, strike it out, or pay mothers instead |
 | Greece | November 1946 | The Mountains Again | Who pays for the war against the partisans |
 | Yugoslavia, Albania, Bulgaria | December 1946 | Mules at the Border | Whether to arm the Greek partisans |
 | Czechoslovakia | February 1948 | Twelve Resignations | Let the Communists take over, turn them out, or bargain |

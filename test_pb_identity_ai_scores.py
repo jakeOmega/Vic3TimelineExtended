@@ -116,7 +116,7 @@ class IdentityScoreScopesTest(unittest.TestCase):
                 term = next(v for k, _, v in body if k == "add")
                 self.assertIn(("desc", "=", '"DIPLOMATIC_ACCEPTANCE_DIPLOMATIC_RELATIONS"'), term)
                 self.assertIn(("value", "=", "10"), term)
-                self.assertIn(("add", "=", relations), term)
+                self.assertIn(("add", "=", [("value", "=", relations), ("multiply", "=", "te_df_ai_relations_weight")]), term)
 
 
 if __name__ == "__main__":
