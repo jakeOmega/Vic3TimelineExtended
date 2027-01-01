@@ -240,7 +240,7 @@ class WordsTest(unittest.TestCase):
         world's standards, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in PURPOSES for rg in PLACES} | {100 * k + 10 for k in PURPOSES}
-        want |= {306, 307, 308, 409, 501, *range(601, 607), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210} | set(range(901, 916)) | {1000}
+        want |= {306, 307, 308, 409, 501, *range(601, 607), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210} | set(range(901, 918)) | {1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
         self.assertEqual(self.codes("te_io_told_name", "te_io_nm"), want)
@@ -442,6 +442,12 @@ class StandardsTest(unittest.TestCase):
         """By invitation and by a vote. Not the founders, who have no standards yet, nor a country back after a revolution."""
         callers = re.findall(r"^(\w+) = \{(?:(?!^\}).)*?te_io_catch_up = yes", EFFECTS, re.M | re.S)
         self.assertEqual(set(callers), {"te_io_ask_in", "te_io_invite_accept", "te_io_motion_close"})
+
+    def test_a_standard_older_than_the_campaign_costs_a_newcomer_nothing(self):
+        """Only a companion mod's start marks one so. This mod never sets it."""
+        one = block(EFFECTS, "te_io_catch_up_one")
+        self.assertLess(one.index("NOT = { has_variable = te_io_sq_$S$ }"), one.index("te_io_change_over = yes"))
+        self.assertNotIn("name = te_io_sq_", EFFECTS)
 
     def test_the_teardown_takes_every_copy_off(self):
         body = block(EFFECTS, "te_io_teardown")
