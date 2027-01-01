@@ -424,10 +424,10 @@ te_io_jp_double_now = {
 		max = te_io_jp_alone_now
 	}
 }
-# A week of the whole bill over te_io_jp_years: the most that one payer alone is asked for.
+# A week of the whole bill over te_io_jp_span: the most that one payer alone is asked for.
 te_io_jp_alone_now = {
 	value = var:te_io_vo.var:te_io_jpb
-	divide = te_io_jp_years
+	divide = var:te_io_vo.te_io_jp_span
 	divide = 52
 }
 te_io_jp_level_now = {
