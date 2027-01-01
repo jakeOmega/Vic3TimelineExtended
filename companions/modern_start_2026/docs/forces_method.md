@@ -13,6 +13,7 @@
   are set for the United States only. Tank and aircraft counts are GlobalFirepower's for 2026. Higher shares made armies cost far
   more than they do: the American one took 14 percent of the country's output.
 - **Unit types** are the best the country's technology allows, except armored infantry and stealth marines, left out for cost.
+  Where an army's own are older than that, `types` names them: North Korea's 1.28 million men are squad infantry, heavy tanks and siege artillery.
 - **Where the men are raised** is a guess from population and known garrisons.
 - **From memory:** El Salvador and Burkina Faso, whose listed figures are a slip or out of date, and the two governments of
   Yemen, for which no published count was found. The `note` column says so for each.

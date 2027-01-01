@@ -186,7 +186,8 @@ DUG = {"coal": {"building_coal_mine": 0.93, "building_graphite_mine": 0.07},
 # What a country digs a large part of and still buys abroad on balance: its mines make no more than it uses itself, or this many times its
 # real part of the world's if that is more. Otherwise China, with its real steel and cars, gave up its rice fields for the income it had from
 # selling these, coal above all (sources in docs/economy_method.md)
-BUYERS = {"CHI": dict.fromkeys(("coal", "iron", "copper", "lead", "sulfur"), 0.0)}
+# North Korea can't sell its own: a resolution of the United Nations of 2017 bans it, and in the long test game 19 coal mines sold for a fiftieth of their cost
+BUYERS = {"CHI": dict.fromkeys(("coal", "iron", "copper", "lead", "sulfur"), 0.0), "NKO": dict.fromkeys(("coal", "iron", "lead"), 0.0)}
 # Factories whose places data/industry.csv has: {good: (building, its products there, the part of each country's own use that
 # is made at home whatever the table says)}, so that no industry leans on trade alone
 MADE = {"electronic_components": ("building_electronic_components_and_semiconductor_industry", ("semiconductor_capacity",), 0.5),    # at 0.2 Korea shipped more chips than the centers of its buyers carry

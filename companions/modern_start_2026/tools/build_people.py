@@ -140,6 +140,13 @@ def split(total: int, weights: dict[str, float]) -> dict[str, int]:
     return {k: n for k, n in whole.items() if n}
 
 
+def oldest(row: dict[str, str], kind: str) -> tuple[str, ...]:
+    """The unit types of a kind, from the one the row says its army has: its technology allows North Korea tanks that it doesn't have."""
+    held = dict(part.split("=") for part in build_map.tags(row.get("types") or ""))
+    options = UNITS[kind]
+    return options[options.index(held[kind]):] if kind in held else options
+
+
 def battalions(row: dict[str, str]) -> dict[tuple[str, str], int]:
     """{(state, unit type): battalions} of an army row."""
     _, techs, _ = nations()[row["tag"]]
@@ -149,8 +156,8 @@ def battalions(row: dict[str, str]) -> dict[tuple[str, str], int]:
     homes = split(total, amounts(row["raised"]) or {row["base"]: 1})
     found: dict[tuple[str, str], int] = defaultdict(int)
     line = [unit for kind, n in kinds.items()
-            for unit in [best("unit", "combat_unit_type_", UNITS[kind], techs)
-                         or best("unit", "combat_unit_type_", UNITS["infantry"], techs)] * n]
+            for unit in [best("unit", "combat_unit_type_", oldest(row, kind), techs)
+                         or best("unit", "combat_unit_type_", oldest(row, "infantry"), techs)] * n]
     slots = [state for state, n in homes.items() for _ in range(n)]
     # Deal the units out evenly, so that every home state raises some of each kind
     step = next(k for k in range(max(1, int(total * 0.618)), total + 2) if _coprime(k, total))
@@ -369,6 +376,8 @@ def force_problems(row: dict[str, str]) -> list[str]:
         if not re.fullmatch(r"\d+(\.\d+)?", row["men"]) or not float(row["men"]):
             found.append(f"men {row['men']!r} is not a number of thousands")
         found += [f"no kind of unit {k!r}" for k in amounts(row["mix"]) if k not in MIXES]
+        found += [f"no unit type {part!r}" for part in build_map.tags(row.get("types") or "")
+                  if part.partition("=")[2] not in UNITS.get(part.partition("=")[0], ())]
         found += [f"its technology allows no {k} units" for k in amounts(row["mix"])
                   if k == "stealth" and not best("unit", "combat_unit_type_", UNITS[k], nations()[tag][1])]
         if sum(amounts(row["mix"]).values()) > 80:
