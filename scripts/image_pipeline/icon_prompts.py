@@ -2345,6 +2345,11 @@ ICONS: dict[str, dict[str, dict]] = {
         "league_book": {"subject": "a thick open book with blue covers and a green ribbon, its pages blank", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
         "league_three_crowns": {"subject": "three small golden crowns stacked in a triangle on a blue cushion", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
         "league_plow": {"subject": "an old iron plow with a polished silver blade and pale wooden handles", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+        "league_gear_wheat": {"subject": "a big golden cogwheel with a thick sheaf of wheat standing in front of it", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+        "league_shop": {"subject": "a small cream market stall with a green and white striped awning and baskets of fruit", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+        "league_open_lock": {"subject": "a big golden padlock with its shackle open, hanging on a thick silver chain", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+        "league_raised_hand": {"subject": "a raised open hand with a cream shirt cuff, palm facing forward", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+        "league_open_gate": {"subject": "two wide golden iron gates standing open between two cream stone posts", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
     },
     "org_relief": {
         "relief_nurse_lamp": {"subject": "a round brass lantern with a warm orange glow behind dark blue glass", "seed": None, "now": f"{_GI}/un_icons/agency_who.dds"},
