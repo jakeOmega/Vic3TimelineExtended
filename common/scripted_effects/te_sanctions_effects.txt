@@ -283,8 +283,11 @@ te_sx_record = {
 			}
 		}
 		te_sx_note = { WHAT = laid }
-		# Last, since it goes through scope:te_sx_t itself.
-		scope:te_sx_s = { te_sx_refund = yes }
+		# A day later, in an effect of its own: has_modifier doesn't see a copy added earlier in the same one, so two refunds
+		# in one effect both stay. ROOT is then the country, which the multiplier is read against.
+		scope:te_sx_s = {
+			trigger_event = { id = te_sx_events.5 days = 1 }
+		}
 	}
 }
 # A country that has just laid an embargo on ON, by whatever road.
@@ -450,7 +453,8 @@ te_sx_maker_month = {
 		te_pa_drop = { VAR = te_sx_m }
 	}
 }
-# The influence its sanctions give back. The one place te_sx_upkeep is set. Scope: scope:te_sx_s.
+# The influence its sanctions give back. The one place te_sx_upkeep is set. Only once in an effect, and only where ROOT is the country:
+# the month and te_sx_events.5. Scope: scope:te_sx_s.
 te_sx_refund = {
 	if = {
 		limit = { has_modifier = te_sx_upkeep }

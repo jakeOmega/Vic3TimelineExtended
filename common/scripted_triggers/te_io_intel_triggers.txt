@@ -38,9 +38,11 @@ te_io_si_watched = {
 		any_in_list = {
 			variable = te_io_in
 			te_io_is_intel = yes
-			save_temporary_scope_as = te_io_si_p
 			OR = {
-				scope:te_io_si_w = { var:te_io_si_al ?= scope:te_io_si_p }
+				AND = {
+					has_variable_list = te_io_si_al
+					is_target_in_variable_list = { name = te_io_si_al target = scope:te_io_si_w }
+				}
 				var:te_io_ad ?= scope:te_io_si_w
 			}
 		}

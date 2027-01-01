@@ -65,6 +65,7 @@ te_io_jp_sgui = {
 				}
 				save_scope_as = te_io_mover
 				save_scope_as = te_io_subj
+				te_io_chair_debt = yes
 				te_io_jp_move_host = yes
 			}
 			trigger_event = { id = te_io_events.4 }

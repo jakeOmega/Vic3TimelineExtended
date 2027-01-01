@@ -299,7 +299,7 @@ the last of three months (`te_io_mo`, `te_io_ballot`), and until then the window
 the sum of five parts (`te_io_op_rel`, `_need`, `_ties`, `_cost`, `_base`), read again each month. More for than
 against carries it, or two for each one against to expel, act against, embargo or change a rule, unless rules 1 and
 2 say otherwise (`te_io_needed`). The next
-motion waits one month after an admission, six after anything else carried, three after a defeat. A motion about a country that is gone, or has left or joined meanwhile, lapses.
+motion waits one month after an admission, six after anything else carried, three after a defeat. A motion about a country that is gone, or has left or joined meanwhile, lapses, and so does a league's campaign against one that no longer gives it cause (`te_io_lapses`). No veto is used on a motion that lapses.
 
 **The forecast** (`te_io_forecast`) counts who leans for (10 or more: at least a 70% chance of that vote), against (-10 or
 less) and neither, a player among the last. Where every member must agree, whoever leans for votes for it (`te_io_yes_chance`; 2026-12-31): at 98% each, 31 members that all
@@ -379,6 +379,8 @@ where the attacker sees it and can still back down, or the war if it has begun (
 relations at the first level, 25 and `te_io_forsaken` (-10% prestige for five years) above it, or what rule 5 says (`te_io_duty`). When the war starts, members
 fighting on the attacker's side lose their seats beside the target too.
 
+`te_io_pa` holds the latest attacker alone. When that attack ends and an earlier one goes on, `te_io_call_again` takes the earlier one up again, so relief from the fund and calls over home soil last as long as the war.
+
 Civil wars call nobody. Nor does a play that is no attack (`te_io_play_no_attack`), which puts nobody out either: a
 unification or leadership play (`te_io_play_unifies`, vanilla's and ours; Arabia's and Ethiopia's annex one country for
 infamy, so they do count), the enforcement of a UN mandate, and the play a nationalization decree opens and wins at once. In the World War's opening play the
@@ -401,7 +403,7 @@ What holds an organization together and brings its members to each other's defen
 - **A danger shared.** In a common defense, `te_shared_threat_measure` ([`power_blocs.md`](power_blocs.md) § "The shared threat") runs each month and leaves how much the
   members fear one outsider (`te_io_th`, 0 to 100, and `te_io_tn`). It rises at once and fades over five years. It gives up to 20 points to wanting to stay, except for a member on cordial
   terms with that country, and up to 20 on answering a call against that country alone. The page shows it.
-- **What loses years.** Leaving loses all of them. Staying out of a call takes five where rule 5 costs 25 relations or more (`te_io_seat_shaken`), so those who don't come are defended less readily themselves.
+- **What loses years.** Leaving loses all of them. Staying out of a call takes five where rule 5 costs 25 relations or more (`te_io_seat_shaken`), off the 30 that count however long it has sat there, so those who don't come are defended less readily themselves.
 - **A revolution's winner** keeps the old government's years (`te_io_seat_heir`).
 - **Saves from before this** count every member from the founding: nobody had kept the year it joined.
 - **In the log:** the January `census` line has the members' average `years` (not capped) and the `danger`.

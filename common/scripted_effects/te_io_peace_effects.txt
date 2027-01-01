@@ -10,7 +10,8 @@
 #   te_io_pm_sa, te_io_pm_sb   they have said they will come
 #   te_io_pm_z     for a year after a congress, none can be called
 # On a country:
-#   te_io_pm_y     the year it last opened a war; te_io_pm_w, on whom, while that war lasts
+#   te_io_pm_y     the year it last opened a war; te_io_pm_w, on whom, while that war lasts (the
+#                  first, while it fights several it opened)
 #   te_io_v_lg5, te_io_v_xlg5, te_io_v_pmb, te_io_v_pmh   (te_io_apply) a seat, a campaign, the bond, the honor of a long peace
 #   te_io_ev_pa, te_io_ev_pb   what a notice names
 # ============================================================================
@@ -19,11 +20,19 @@
 te_io_pm_war_note = {
 	target = { save_scope_as = te_io_pm_on }
 	initiator = {
+		save_scope_as = te_io_pm_us
 		set_variable = { name = te_io_pm_y value = year }
-		set_variable = { name = te_io_pm_w value = scope:te_io_pm_on }
+		if = {
+			limit = {
+				NOT = {
+					var:te_io_pm_w ?= { has_war_with = scope:te_io_pm_us }
+				}
+			}
+			set_variable = { name = te_io_pm_w value = scope:te_io_pm_on }
+		}
 	}
 }
-# The month of every country that opened a war: is it over? Scope: none.
+# The month of every country that opened a war: is it over, and does it fight another that it opened? Scope: none.
 te_io_pm_wars_over = {
 	every_country = {
 		limit = { has_variable = te_io_pm_w }
@@ -35,8 +44,23 @@ te_io_pm_wars_over = {
 				}
 			}
 			remove_variable = te_io_pm_w
-			# Ten years from the end of it.
-			set_variable = { name = te_io_pm_y value = year }
+			random_diplomatic_play = {
+				limit = {
+					is_war = yes
+					initiator ?= { this = scope:te_io_pm_us }
+					target ?= { has_war_with = scope:te_io_pm_us }
+					te_io_pm_attack = yes
+				}
+				target = { save_scope_as = te_io_pm_on }
+				scope:te_io_pm_us = {
+					set_variable = { name = te_io_pm_w value = scope:te_io_pm_on }
+				}
+			}
+			# Ten years from the end of the last.
+			if = {
+				limit = { NOT = { has_variable = te_io_pm_w } }
+				set_variable = { name = te_io_pm_y value = year }
+			}
 		}
 	}
 }

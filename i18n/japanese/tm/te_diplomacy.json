@@ -304,8 +304,8 @@
   "ja": "外交の枠組み"
  },
  "identity_diplomatic_desc": {
-  "en": "This Identity is founded on [Concept('concept_power_bloc_principle', 'principles')] of collective security, shared prosperity, and respect for international law.",
-  "ja": "このアイデンティティは、集団安全保障、共有された繁栄、国際法の尊重という[Concept('concept_power_bloc_principle', '原則')]に基づいています。"
+  "en": "A union by treaty. Countries join by the [concept_te_union_consent], and may leave. [concept_power_bloc_cohesion] starts low and grows with the years the members spend together, a common currency and the [concept_legitimacy] of every member's government. A [concept_te_shared_threat] raises it further. The bloc stands for as long as the combined [concept_prestige] of its members is that of a major power, even if its [concept_power_bloc_leader] is weaker.",
+  "ja": "条約による連合です。国は[concept_te_union_consent]によって加盟し、離脱することもできます。[concept_power_bloc_cohesion]は低い状態から始まり、加盟国が共に過ごした年数、共通通貨、各加盟国政府の[concept_legitimacy]によって高まります。[concept_te_shared_threat]があればさらに高まります。このブロックは、[concept_power_bloc_leader]がより弱くても、加盟国の[concept_prestige]の合計が大国並みである限り存続します。"
  },
  "intelligence_sharing_pact": {
   "en": "Intelligence Sharing Pact",
@@ -631,6 +631,22 @@
   "en": "Asked for Our Vote",
   "ja": "投票の要請"
  },
+ "te_io_ch_pact": {
+  "en": "We have had a concordat since [GetPlayer.MakeScope.Var('te_io_ch_co').GetValue|0].",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ch_co').GetValue|0]年から政教条約を結んでいます。"
+ },
+ "te_io_ch_pact_none": {
+  "en": "We have no concordat.",
+  "ja": "政教条約は結んでいません。"
+ },
+ "te_io_mod_pact": {
+  "en": "Concordat with Rome",
+  "ja": "ローマとの政教条約"
+ },
+ "te_io_si_pact_closed": {
+  "en": "Agencies share intelligence through an international organization now. A pact in force lasts until its treaty ends.",
+  "ja": "諜報機関は現在、国際機構を通じて情報を共有しています。発効中の協定は、その条約が終了するまで続きます。"
+ },
  "te_jmap_tt_reach_bombers_subject_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
   "ja": "#b [THIS.GetState.GetName]#!\\nあなたの爆撃機の射程内：従属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!に隣接しています。"
@@ -688,8 +704,8 @@
   "ja": "[INITIATOR_COUNTRY.GetName]が、我が国の戦争のために武器と資金の提供を申し出ています。"
  },
  "te_px_offer_action_proposal_notification_effects_desc": {
-  "en": "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
-  "ja": "受け入れると、我が軍は外国の兵器で戦い、我が国の[concept_treasury]は毎月資金を受け取ります。武器と資金は戦争が続く間供与され、いつでも返上できます。戦争終結時に我々がなお敵から独立を保っていれば、[INITIATOR_COUNTRY.GetName]との関係が改善し、[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]か月分の武器供与を受けた後は、同国に[concept_obligation]を負います。"
+  "en": "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. Weapons are shipped to our [concept_market] where goods can reach it. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "ja": "受け入れると、我が軍は外国の兵器で戦い、我が国の[concept_treasury]は毎月資金を受け取ります。商品が届く場所には、武器が我が国の[concept_market]に輸送されます。武器と資金は戦争が続く間供与され、いつでも返上できます。戦争終結時に我々がなお敵から独立を保っていれば、[INITIATOR_COUNTRY.GetName]との関係が改善し、[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]か月分の武器供与を受けた後は、同国に[concept_obligation]を負います。"
  },
  "te_px_offer_action_proposal_notification_name": {
   "en": "Arms Offered",

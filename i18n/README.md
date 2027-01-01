@@ -246,6 +246,14 @@ The twenty-third update pass (2026-12-30) is in two halves, because the test gam
 - **Give a system one name in its game rule and its journal entry.** Chinese and Korean had one word for the Air War in the rule and another in the journal entry, because the prompt gave the journal entry's name only as a glossary line. List the rule's name among the settled words.
 - **A German adjective call in mid-sentence needs `|l`** (`[X.GetAdjectiveNoFormatting|l]en Regierung`). The base game's adjectives are capitalized.
 
+The twenty-fourth update pass (2027-01-01) brought all six languages up together after the 1.9 releases: 2,092 keys and about 35,000 words of English each, 231 of them stale. The largest families were the Catholic Church and its popes, the new kinds of international organization, the small history events (`te_annals`), sanctions, war reporting, satellites and the plutonium works. Four agents proofread the English first and found about 15 plain mistakes. A file of context notes (what each family of keys is, where a label is used, which inserted pieces must agree) and a list of the 373 names just translated went to every agent. One agent per language did the names and short labels (404 lines, about 1.5 minutes), then three per language did the rest, 9,900 to 11,200 words each, all 18 at once in 4 to 10 minutes. Merge rejected no line, and about 50 lines were corrected by script. What the pass adds:
+
+- **Split the content by system, not by file order.** Each system's labels, tooltips, notices and events then sit with one agent, which left almost no names to reconcile.
+- **Put a sentence made of pieces together in every language before the merge is done.** "The [organization] has voted [to adopt the] [railway gauge]" is four keys; a short script that fills them in showed a Spanish "ha aprobado en votación para adoptar" that no single line reveals.
+- **Say which "state" is meant.** "Clergy in the State" came back as the national government in three languages.
+- **A modifier name keeps its curly apostrophe (’).** The engine pastes such names into a quoted argument, and `loc_render_audit` fails on a straight one, so a proofreader must leave it alone.
+- **A list of regnal names is a table.** The 97 popes were written by script from twelve names per language and a numeral rule (VI, 六世, 6世, 6세).
+
 `merge` also drops every TM entry, in every file, whose key the English no longer has. In a feature branch that translates only its own files (`prepare --files te_tax`), revert the other TM files it pruned (`git checkout -- i18n/<language>/tm/<file>.json`) so the pruning lands with a translation pass instead.
 
 Runs are resumable: whatever has merged is done, and `prepare` only offers what is still missing or stale. The merge check passes 97% of the base game's own English/German pairs unchanged; what it rejects there is vanilla German that has drifted from its English.

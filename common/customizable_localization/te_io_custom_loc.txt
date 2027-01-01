@@ -7158,7 +7158,12 @@ te_io_rc_ours_t = {
 		localization_key = te_io_rc_ours_out
 	}
 	text = {
-		trigger = { te_io_rc_giving <= 0 }
+		trigger = {
+			OR = {
+				te_io_rc_giving <= 0
+				te_io_rc_own_seat_now = no
+			}
+		}
 		localization_key = te_io_rc_ours_none
 	}
 	text = {
