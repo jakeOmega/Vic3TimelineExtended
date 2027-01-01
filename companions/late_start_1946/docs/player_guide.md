@@ -296,6 +296,11 @@ of West Germany are decided. If an answer joins your country to
 another one, as with Newfoundland and Canada, you go on as the country it joined.
 Smaller changes, such as American arms or a new mark, come as a notice in the feed.
 
+The largest events reach you wherever you play. You get an event when a war begins in
+China, Greece, Palestine, Vietnam or Korea, when Berlin is cut off, and when the rockets
+on Cuba become public, and another when it is over. Partitions, new countries, risings,
+alliances and the Soviet bomb come as a notice.
+
 A few events come from laws and plans that most people have forgotten. They come up only for
 a player, each once, and no more than two in a campaign. More than twenty countries have one.
 The tables below leave them out, so that they can surprise you.
@@ -526,6 +531,13 @@ asked to join within days. Britain, the Soviet Union, Japan and China are told w
 the war begins and how it ends. A Communist China on the Yalu is asked after four
 months, or as soon as the north has lost 30% of its land. Britain, France
 and Turkey can send a brigade without entering the war.
+
+Any other China on the Yalu is asked after three months, or sooner if a side is losing,
+whether or not the Americans came. It can fight for the south, stay out, or ask the Korea
+that is losing whether it wants an armistice. It can also arm the north or fight beside it if it
+has a reason to: relations below -20 with the United States or South Korea, a rivalry
+with either, relations of 50 or more with North Korea or Moscow while those with the
+United States are below 50, or a defensive pact or a power bloc with Moscow.
 
 After six months you can Offer an Armistice, once every 200 days. Each side
 then keeps the land it holds, with a truce of five years. Whoever wins outright
@@ -1218,6 +1230,8 @@ China's story is in [its own section](#china-the-truce-and-the-war), and Korea's
 | North Korea | August 1946 | What the Japanese Left | Nothing: Moscow gives you Command Economy, unless you have left it |
 | South Korea | February 1949 | Whose Rice Fields | Land reform |
 | North Korea | April, 1950 to 1953 | South of the Parallel, then Four in the Morning | Whether to attack |
+| Communist China | When the Americans fight in Korea | Across the Yalu | Volunteers for the north, guns, or nothing |
+| China, if it isn't Communist | Three months into the war in Korea | The Far Bank of the Yalu | Fight for the south, stay out, ask for an armistice, or help the north |
 | Japan | February 1946 | The Garden of the Foreign Minister | Take the American constitution, bargain, or refuse |
 | Japan | March 1949 | The Banker from Detroit | A harsh budget, if the Americans chose to rebuild |
 | Japan | July 1950 | Seventy-Five Thousand Policemen | A police reserve, an army or neither, in a tense world |

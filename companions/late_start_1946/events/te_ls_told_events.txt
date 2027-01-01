@@ -1157,8 +1157,8 @@ te_ls_told.29 = {
 	}
 }
 
-# The war in Korea has begun: the Soviet Union, Britain, Japan and both Chinas (te_ecw_korea_war_begins). America is asked what it
-# will do (te_ecw.54). All of them hear how it ends (te_ecw.60)
+# The war in Korea has begun: the Soviet Union, Britain, Japan, both Chinas, and every player elsewhere (te_ecw_korea_war_begins).
+# America is asked what it will do (te_ecw.54). All of them hear how it ends (te_ecw.60, te_ls_world.7)
 te_ls_told.30 = {
 	type = country_event
 	placement = ROOT
@@ -1193,6 +1193,73 @@ te_ls_told.30 = {
 		name = te_ls_told.30.a
 		default_option = yes
 		custom_tooltip = te_ls_told_tt_korea_war
+		ai_chance = { base = 10 }
+	}
+}
+
+# The war in Greece has begun: the Soviet Union and Britain, and every player elsewhere (te_ecw_begin_greek_war). They hear how it ends (te_ecw.11,
+# te_ls_world.8)
+te_ls_told.31 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.31.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.31.d_moscow
+				trigger = { has_variable = te_ls_told_moscow }
+			}
+			triggered_desc = {
+				desc = te_ls_told.31.d_world
+				trigger = { has_variable = te_ls_told_world }
+			}
+			desc = te_ls_told.31.d
+		}
+	}
+	flavor = te_ls_told.31.f
+
+	event_image = { texture = "gfx/event_pictures/resistance_underground.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.31.a
+		default_option = yes
+		custom_tooltip = te_ls_told_tt_greek_war
+		ai_chance = { base = 10 }
+	}
+}
+
+# Berlin is cut off: Britain and France, and every player elsewhere (te_ecw_lay_blockade). They hear how it ends (te_ecw.27, te_ls_world.9)
+te_ls_told.32 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.32.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.32.d_world
+				trigger = { has_variable = te_ls_told_world }
+			}
+			desc = te_ls_told.32.d
+		}
+	}
+	flavor = te_ls_told.32.f
+
+	event_image = { texture = "gfx/event_pictures/war_weariness_homefront.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.32.a
+		default_option = yes
+		custom_tooltip = te_ls_told_tt_blockade
 		ai_chance = { base = 10 }
 	}
 }
