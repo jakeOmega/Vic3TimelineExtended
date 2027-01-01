@@ -24,7 +24,7 @@ decides by relations, need and rivalry.
 
 **Files:** `te_io_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`, `on_actions`, `scripted_guis`,
 `customizable_localization`, `static_modifiers`, `messages`, `modifier_type_definitions`), `events/te_io_events.txt`, the
-alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.py`. The variables are listed at the head of
+alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and `test_te_organizations.py`. The variables are listed at the head of
 `te_io_effects.txt`, and those of the chair, the veto, dues and the ready-made sets at the head of `te_io_chair_effects.txt`,
 `te_io_dues_effects.txt` and `te_io_sets_effects.txt`.
 
@@ -525,6 +525,7 @@ te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever c
   those whose bonus isn't the best.
 - **A government the UN doesn't recognize may sit** (`te_io_can_act`), so the African Union can have the Sahrawi Republic.
 - **The announcement** goes to players outside it, and not on the campaign's first day. A member is never asked to join.
+  One that the organization is for and whose relations with the founder aren't negative is invited (below), and the rest are only told.
 - **Regional unions:** `te_io_union_ripe` reads the founding year too, and says no while `te_ai_may_count_bloc_years` does.
 - The AI founds no more of a purpose once the world has four (`te_io_max`), those of the start among them.
 - The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this. Its Comecon does, in January 1949, and so
@@ -542,6 +543,11 @@ mark is fixed by what the motion needs, for only votes cast count: half, two thi
 and Lift Embargo are in the head. The facts and the gifts are a box each. The Church's page has our Standing beside the pope
 instead. A league has a bar with a mark at 90% where it can win, and a joint project one of its bill.
 
+**An invitation is answered on the page** (the owner, 2027-01-01: the event that asked before couldn't show the rules). `te_io_invite` posts a
+toast, puts the organization on the player's list `te_io_iv` for 92 days and lights the alert Invitation to Join (`te_io_ivd`), whose click opens
+that page with its rules unfolded (`te_io_open_invite_sgui`). The window lists it under Invitations, and Accept and Decline stand under its name
+in Apply's place (`te_io_invited_sgui`). Accepting takes no vote, whatever rule 1 says, and asks the rest that applying does. AI countries decide in `te_io_activate`.
+
 The rules are a row of buttons each, on the founding page and, folded under Show Rules, on an organization's. A player who can't move a change now, as one who isn't a member or while a motion stands, reads a list of the rules in force instead (`te_io_rules_read`): disabled buttons don't show which one is pressed. While a motion on a rule stands, that rule's row says what is proposed, and the motion box names the rule, the choice in force and what the change does to the strength (`te_io_prop`, `te_io_show_gain`).
 
 `te_organizations_popup` (`te_popup` = `organizations`) opens from the Nation tab's International section, the foot of
@@ -556,8 +562,8 @@ The founding page lists every willing country, each asked unless the player leav
 says why (`te_io_draft_choose`). AI founders ask everyone willing.
 A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), because a container becomes a data context only
 as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. The members that an embargo stands between the player and are listed under the buttons (`te_io_embargoes`). Notices and events
-can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`; the two events stay open
-while other notices overwrite those, so they name countries (saved scopes) and the purpose, not the organization.
+can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`; the event of a call stays open
+while other notices overwrite those, so it names countries (saved scopes), not the organization.
 
 ## On the Map
 
