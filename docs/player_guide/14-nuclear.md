@@ -1530,11 +1530,11 @@ ceiling stepper, Lift the arsenal ceiling with its Lift button, Dismantle the
 arsenal with Begin, and Halt the dismantling with Halt.
 
 The **arsenal ceiling** is the most warheads you will hold. The minus button
-sets one below your stock, or lowers the one you have, by 1 warhead up to 10,
-by 5 up to 50 and by 25 above that, and the plus button raises it by the same
-steps. Each button's tooltip gives the burden of the bomb and the weekly upkeep
-at the new ceiling, against now. It goes no lower than 1; below that you
-dismantle.
+sets one below your stock, or lowers the one you have, by 1 warhead, and the
+plus button raises it by 1. Shift-click either to move it 10% at a time, and at
+least 5. Each button's tooltip gives the burden of the bomb and the weekly
+upkeep one warhead away, against now. The ceiling goes no lower than 1; below
+that you dismantle.
 
 Warheads above the ceiling are taken apart, a tenth of the excess a month and
 at least one, and each strengthens the taboo a little.
