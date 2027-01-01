@@ -1,0 +1,75 @@
+﻿# An AI country trains no battalions three or more eras behind what it can field (owner, 2027-01-01).
+# docs/systems/mod_systems/ai.md, "An AI Army Within Its Means". Country scope. Each is the can_build gate of the unit types named
+# in its comment (common/combat_unit_types/extra_combat_units.txt): the engine gives a formation the last type of a group
+# its country can build, and some AI formations sat on Irregular Infantry and Hussars with 1990s technology, so every
+# conscript they raised was one. Players are never gated. The technologies are those of types
+# no law bars (Peasant Levies bars the motorized ones) and, for infantry, a draft can raise, so that something newer is always
+# left; Shrapnel Artillery has no such successor and no gate. test_ai_army_means.py derives them.
+
+# irregular_infantry, line_infantry
+te_ai_outgrew_line_infantry = {
+	is_ai = yes
+	OR = {
+		has_technology_researched = trench_works  # era 4
+		has_technology_researched = nco_training  # era 5
+		has_technology_researched = combined_arms  # era 6
+	}
+}
+
+# skirmish_infantry
+te_ai_outgrew_skirmish_infantry = {
+	is_ai = yes
+	OR = {
+		has_technology_researched = nco_training  # era 5
+		has_technology_researched = combined_arms  # era 6
+	}
+}
+
+# cannon_artillery, mobile_artillery
+te_ai_outgrew_field_guns = {
+	is_ai = yes
+	OR = {
+		has_technology_researched = defense_in_depth  # era 4
+	}
+}
+
+# hussars, dragoons, cuirassiers, lancers
+te_ai_outgrew_horses = {
+	is_ai = yes
+	OR = {
+		has_technology_researched = mobile_armor  # era 5
+	}
+}
+
+# low_tier_marines
+te_ai_outgrew_low_tier_marines = {
+	is_ai = yes
+	OR = {
+		has_technology_researched = landing_craft  # era 4
+		has_technology_researched = combined_arms  # era 6
+	}
+}
+
+# mid_tier_marines
+te_ai_outgrew_mid_tier_marines = {
+	is_ai = yes
+	OR = {
+		has_technology_researched = combined_arms  # era 6
+	}
+}
+
+# An AI at peace that runs a deficit with a quarter of its credit used (or has been short of money since): its army is held
+# to what it can pay for (te_ai_army_means_on_actions.txt). Not in a diplomatic play, which may become a war.
+te_ai_army_short_of_money = {
+	is_ai = yes
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	is_diplomatic_play_undecided_participant = no
+	OR = {
+		has_variable = te_ai_army_means
+		scaled_debt >= 0.25
+		has_modifier = declared_bankruptcy
+	}
+	net_fixed_income < te_ai_army_tight_line
+	army_size >= 3
+}
