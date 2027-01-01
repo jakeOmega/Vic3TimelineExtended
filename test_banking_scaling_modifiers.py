@@ -37,12 +37,15 @@ FISCAL = "financial_cycle_government_fiscal_policy_effect"
 INERTIA = tuple(f"bubble_inertia_{band}{suffix}" for suffix in ("", "_coop")
                 for band in ("moderate", "high", "extreme"))
 PHASE_KEYS = tuple(f"financial_cycle_phase_{p}{s}" for s in ECONOMIES.values() for p in PHASES)
+# What the cycle does to the economy, a modifier a figure: sliding with the cycle value, not by phase.
+ECON = tuple(f"financial_cycle_econ_{n}" for n in ("services", "factories", "contribution", "risk", "construction",
+                                                   "bureaucracy", "coop_pool"))
 STANCE = tuple(f"banking_stance_band_{n}" for n in range(1, 6))
 POOL = "planning_treasury_pool_balance"
 CHARGES = {"banking_external_sterilization_charge": "sterilize_inflows",
            "banking_external_import_charge": "emergency_import_financing"}
 HAVEN = "banking_safe_haven_inflow"     # Banking proposal item 4: one unit per index point of inflow
-ROSTER = (FISCAL,) + INERTIA + PHASE_KEYS + STANCE + (POOL,) + tuple(CHARGES) + (HAVEN,)
+ROSTER = (FISCAL,) + INERTIA + PHASE_KEYS + ECON + STANCE + (POOL,) + tuple(CHARGES) + (HAVEN,)
 
 # Gone with the refresh (design § 4.0 rule 5): the effects that removed and re-added the keys, and the stance
 # band's tracker and its one-time heal.
@@ -103,7 +106,8 @@ class Country:
         self.tools = set(tools)
         self.stubs = dict(stubs or {})
         self.triggers = definitions("common/scripted_triggers/market_triggers.txt")
-        self.values = definitions("common/script_values/extra_script_values.txt")
+        self.values = {**definitions("common/script_values/extra_script_values.txt"),
+                       **definitions("common/script_values/te_banking_phase_values.txt")}
 
     def number(self, operand):
         if isinstance(operand, list):
@@ -197,7 +201,7 @@ class RosterTest(unittest.TestCase):
         for law in ECONOMIES:
             dormant = Country(law=law, stubs=stubs, bubble_pressure=80, te_mon_stance_band=1,
                               ce_pool_balance_cached=500)
-            for modifier in (FISCAL,) + INERTIA + PHASE_KEYS + STANCE + (POOL,):
+            for modifier in (FISCAL,) + INERTIA + PHASE_KEYS + ECON + STANCE + (POOL,):
                 with self.subTest(law=law, modifier=modifier):
                     self.assertEqual(dormant.declared(modifier), 0)
 

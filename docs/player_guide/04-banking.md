@@ -84,15 +84,18 @@ parts, and hover a figure in it for the modifiers behind it.
 
 ### The seven banking cycle phases
 
-Each phase applies a modifier every month. The low phases hurt output and drain
-bubble pressure; the high phases raise output and build it.
+The low phases hurt output and drain bubble pressure; the high phases raise
+output and build it. Bubble pressure changes at the phase's edge. Everything
+else slides with the cycle value: the figures below are for the middle of each
+phase, and between two middles they move in a straight line. At 60, where an
+Expansion begins, services output is at +14%, and it reaches +25% at 67.5.
 
 | Phase | Cycle value | Effects in a market economy |
 |---|---|---|
 | Panic | under 10 | Services output −50%, manufacturing throughput −20%, capitalists' investment-pool contribution −25%, +2 points of risk premium, bubble −7 a month |
 | Downturn | 10–24 | Services −25%, manufacturing −10%, capitalists' contribution −10%, +1 point of risk premium, bubble −3 a month |
 | Stagnation | 25–39 | Services −10%, manufacturing −5%, +0.4 points of risk premium, bubble −1 a month |
-| Stable | 40–59 | None |
+| Stable | 40–59 | None at 50 |
 | Expansion | 60–74 | Services +25%, manufacturing +5%, capitalists' contribution +5%, bubble +3 a month |
 | Boom | 75–87 | Services +35%, manufacturing +10%, capitalists' contribution +10%, bubble +4 a month |
 | Frenzy | 88 and up | Services +50%, manufacturing +15%, capitalists' contribution +15%, bubble +8 a month |
