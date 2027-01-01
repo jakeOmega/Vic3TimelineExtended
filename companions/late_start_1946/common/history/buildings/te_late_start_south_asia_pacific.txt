@@ -4748,6 +4748,10 @@ BUILDINGS = {
 	s:STATE_NORTH_BORNEO = {
 		region_state:GBR = { owner = { te_late_start_old_finds = yes } }
 		region_state:GBR = {
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -4772,6 +4776,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_condensing_engine_pump_building_gold_mine" "pm_dynamite_building_gold_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_gold_mine" "pm_carbon_capture_na_steam_automation_building_gold_mine" }
+			}
+			create_building = {
+				building = "building_oil_rig"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_steam_derricks" "pm_road_carts" "pm_shallow_well" "pm_maintenance_heavy" "pm_no_carbon_capture_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_rubber_plantation"
