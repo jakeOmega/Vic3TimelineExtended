@@ -583,12 +583,32 @@ te_io_name = {
 		localization_key = te_io_nm_908
 	}
 	text = {
+		trigger = { var:te_io_nm = 909 }
+		localization_key = te_io_nm_909
+	}
+	text = {
+		trigger = { var:te_io_nm = 910 }
+		localization_key = te_io_nm_910
+	}
+	text = {
 		trigger = { var:te_io_nm = 911 }
 		localization_key = te_io_nm_911
 	}
 	text = {
 		trigger = { var:te_io_nm = 912 }
 		localization_key = te_io_nm_912
+	}
+	text = {
+		trigger = { var:te_io_nm = 913 }
+		localization_key = te_io_nm_913
+	}
+	text = {
+		trigger = { var:te_io_nm = 914 }
+		localization_key = te_io_nm_914
+	}
+	text = {
+		trigger = { var:te_io_nm = 915 }
+		localization_key = te_io_nm_915
 	}
 	text = {
 		trigger = { var:te_io_nm = 1000 var:te_io_np = 1 }
@@ -1184,12 +1204,32 @@ te_io_ev_name = {
 		localization_key = te_io_nm_908
 	}
 	text = {
+		trigger = { var:te_io_ev_nm ?= 909 }
+		localization_key = te_io_nm_909
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 910 }
+		localization_key = te_io_nm_910
+	}
+	text = {
 		trigger = { var:te_io_ev_nm ?= 911 }
 		localization_key = te_io_nm_911
 	}
 	text = {
 		trigger = { var:te_io_ev_nm ?= 912 }
 		localization_key = te_io_nm_912
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 913 }
+		localization_key = te_io_nm_913
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 914 }
+		localization_key = te_io_nm_914
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 915 }
+		localization_key = te_io_nm_915
 	}
 	text = {
 		trigger = { var:te_io_ev_nm ?= 1000 var:te_io_ev_np ?= 1 }
@@ -3150,6 +3190,18 @@ te_io_would_t = {
 }
 
 # What the figure means: the willing of a draft have been asked in turn, and stay out only below 0.
+te_io_unsworn_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_ru }
+		localization_key = te_io_unsworn_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
 te_io_row_at_t = {
 	type = container
 	random_valid = no
@@ -7158,7 +7210,12 @@ te_io_rc_ours_t = {
 		localization_key = te_io_rc_ours_out
 	}
 	text = {
-		trigger = { te_io_rc_giving <= 0 }
+		trigger = {
+			OR = {
+				te_io_rc_giving <= 0
+				te_io_rc_own_seat_now = no
+			}
+		}
 		localization_key = te_io_rc_ours_none
 	}
 	text = {

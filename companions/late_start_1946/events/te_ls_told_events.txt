@@ -204,7 +204,7 @@ te_ls_told.6 = {
 	}
 }
 
-# India: partition, a dominion, or another year (te_late_start.4)
+# India: partition, a dominion, or one free country (te_late_start.4). Another year is te_ls_india.2, which asks India something
 te_ls_told.7 = {
 	type = country_event
 	placement = ROOT
@@ -217,10 +217,10 @@ te_ls_told.7 = {
 				trigger = { has_variable = te_ls_told_partition }
 			}
 			triggered_desc = {
-				desc = te_ls_told.7.d_dominion
-				trigger = { has_variable = te_ls_told_dominion }
+				desc = te_ls_told.7.d_groups
+				trigger = { has_variable = te_ls_told_groups }
 			}
-			desc = te_ls_told.7.d_wait
+			desc = te_ls_told.7.d_dominion
 		}
 	}
 	flavor = {
@@ -242,9 +242,13 @@ te_ls_told.7 = {
 	option = {
 		name = te_ls_told.7.a
 		default_option = yes
-		trigger = { OR = { has_variable = te_ls_told_partition has_variable = te_ls_told_dominion } }
 		if = {
-			limit = { has_variable = te_ls_told_partition }
+			limit = {
+				OR = {
+					has_variable = te_ls_told_partition
+					has_variable = te_ls_told_groups
+				}
+			}
 			custom_tooltip = te_ls_told_tt_india_free
 		}
 		if = {
@@ -252,16 +256,13 @@ te_ls_told.7 = {
 			custom_tooltip = te_ls_told_tt_pakistan
 		}
 		if = {
+			limit = { has_variable = te_ls_told_groups }
+			custom_tooltip = te_ls_tt_india_has_groups
+		}
+		if = {
 			limit = { has_variable = te_ls_told_dominion }
 			custom_tooltip = te_late_start_india_dominion
 		}
-		ai_chance = { base = 10 }
-	}
-
-	option = {
-		name = te_ls_told.7.b
-		trigger = { has_variable = te_ls_told_wait }
-		custom_tooltip = te_ls_told_tt_india_wait
 		ai_chance = { base = 10 }
 	}
 }

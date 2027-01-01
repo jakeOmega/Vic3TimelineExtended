@@ -1,0 +1,1166 @@
+{
+ "FAR": {
+  "en": "Faroe Islands",
+  "zh": "法罗群岛"
+ },
+ "FAR_ADJ": {
+  "en": "Faroese",
+  "zh": "法罗"
+ },
+ "te_annals46.1.a": {
+  "en": "Two rolls where the settlers want them, one elsewhere.",
+  "zh": "白人移民要两本的地方给两本，别处一本。"
+ },
+ "te_annals46.1.b": {
+  "en": "One roll everywhere. They are all citizens.",
+  "zh": "各地都只用一本名册。他们都是公民。"
+ },
+ "te_annals46.1.c": {
+  "en": "Settle nothing before the next election.",
+  "zh": "下次选举之前什么也不定。"
+ },
+ "te_annals46.1.d": {
+  "en": "The people of the overseas territories are French citizens now, and we must decide how they vote. In West Africa and Togo all the voters will share one roll. In Equatorial Africa, Cameroon and Madagascar the settlers want a roll of their own. A few thousand people under French civil law would choose some of the deputies there, and everyone else would share the rest. The African deputies in Paris want one roll everywhere.",
+  "zh": "海外领地的人民现在是法国公民了，我们必须决定他们如何投票。在西非和多哥，所有选民将列入同一本名册。在赤道非洲、喀麦隆和马达加斯加，白人移民想单独立一本。那里几千名适用法国民法的人将选出一部分议员，其余所有人分享剩下的名额。巴黎的非洲议员要求各地一律只用一本名册。"
+ },
+ "te_annals46.1.f": {
+  "en": "To the officers in charge of polling in Chad, a draft instruction.\\nTwo boxes will stand on the table. The first is for voters of the first roll and the second is for voters of the second. No paper may pass from one to the other, and a paper found in the wrong box is void. The first roll has 835 names and elects ten members of the council. The second has 27,919 names and elects twenty. An officer who is asked about this should answer that the rolls are laid down by law.",
+  "zh": "致乍得各投票站主管官员，指示草案。\\n桌上摆放两只票箱。第一只供第一名册选民使用，第二只供第二名册选民使用。任何票纸不得从一只箱子转入另一只，投错箱子的票纸一律作废。第一名册登记835人，选出十名议会议员。第二名册登记27,919人，选出二十名。官员如被问及此事，应答复：名册系依法设立。"
+ },
+ "te_annals46.1.t": {
+  "en": "One Roll or Two",
+  "zh": "一本名册还是两本"
+ },
+ "te_annals46.10.a": {
+  "en": "Let the minister go, and the scheme with him.",
+  "zh": "让部长走人，方案也一起走。"
+ },
+ "te_annals46.10.b": {
+  "en": "Pass it as he wrote it, and answer the bishops.",
+  "zh": "按他的原案通过，再给主教们答复。"
+ },
+ "te_annals46.10.c": {
+  "en": "Keep the scheme, with a test of means.",
+  "zh": "保留方案，加上经济状况审查。"
+ },
+ "te_annals46.10.d": {
+  "en": "The Minister for Health, a young doctor, wants free care for every mother and for every child under sixteen, whatever the family earns. The bishops have written to the Taoiseach. They hold that the state may help those who can't pay and should leave the rest to their families, and they worry about what a public doctor might tell a mother. The doctors worry about their fees. Most of the cabinet would let the minister go. A test of means would bring the bishops around.",
+  "zh": "卫生部长是位年轻医生，他要让每一位母亲和每一个十六岁以下的孩子免费就医，不论家里收入多少。主教们已致信总理。他们认为，国家可以帮助付不起钱的人，其余的应交给各自的家庭；他们还担心公家医生会对做母亲的说些什么。医生们担心的是自己的诊费。内阁多数人宁可让部长走人。加上一项经济状况审查，主教们就会回心转意。"
+ },
+ "te_annals46.10.f": {
+  "en": "Remarks on the church steps after Mass.\\n\\\"Free for everybody. Even the Hanlons, with the two motorcars.\\\"\\n\\\"My first was born in the kitchen, with the pump frozen.\\\"\\n\\\"His Lordship knows more about it than I do. I have only had the seven.\\\"\\n\\\"I paid the doctor four pounds, and he came when it was over.\\\"\\n\\\"They should ask the midwife. She has been in all our kitchens.\\\"",
+  "zh": "弥撒后教堂台阶上的议论。\\n“人人免费。连汉隆家也是，他们可有两辆汽车。”\\n“我头一个孩子是在厨房里生的，那天水泵还冻住了。”\\n“这种事主教大人比我懂。我不过生了七个。”\\n“我付了医生四镑，他是等生完了才到的。”\\n“该去问问接生婆。咱们谁家的厨房她没进过。”"
+ },
+ "te_annals46.10.t": {
+  "en": "The Bishops and the Doctor",
+  "zh": "主教与医生"
+ },
+ "te_annals46.11.a": {
+  "en": "Clear all of it, and start this year.",
+  "zh": "全部开垦，今年就动工。"
+ },
+ "te_annals46.11.b": {
+  "en": "One farm first. Then we shall see.",
+  "zh": "先办一个农场。看看再说。"
+ },
+ "te_annals46.11.c": {
+  "en": "Lend the money to Tanganyika's own farmers.",
+  "zh": "把钱贷给坦噶尼喀本地农民。"
+ },
+ "te_annals46.11.d": {
+  "en": "Fats are still rationed, and housewives are tired of it. A plan on the cabinet table would clear three million acres of bush in Tanganyika, plant them with peanuts and ship the oil home. It would take about 25 million pounds and as many war-surplus tractors as we can find. The mission that drew it up was in Africa for nine weeks. Some of the officers in Tanganyika would begin with a single farm. Others would lend the money to the people who farm there already.",
+  "zh": "油脂仍在配给，主妇们早就烦透了。内阁桌上摆着一项计划：在坦噶尼喀开垦三百万英亩灌木地，种上花生，把油运回国内。这需要大约2500万英镑，外加能搜罗到的所有战争剩余拖拉机。拟订计划的考察团在非洲待了九个星期。坦噶尼喀的一些官员主张先办一个农场。另一些主张把钱贷给已经在那里种地的人。"
+ },
+ "te_annals46.11.f": {
+  "en": "Men wanted for East Africa.\\nDrivers, fitters and foremen are needed for two years to clear land for the groundnut scheme. Former tank crews are welcome, as some of the tractors used to be tanks. There will be tents until the houses are built. Water comes by road. The beer has not arrived, but it has left Mombasa. Applicants should say whether they have seen a groundnut growing. It is not a condition of employment.",
+  "zh": "东非招工。\\n现招募驾驶员、装配工和工头，为期两年，为花生计划开荒。欢迎原坦克兵应征，因为部分拖拉机原本就是坦克。房屋建成之前住帐篷。用水由公路运来。啤酒尚未运到，但已从蒙巴萨发出。应征者请说明是否见过花生生长。此项并非录用条件。"
+ },
+ "te_annals46.11.t": {
+  "en": "Three Million Acres of Peanuts",
+  "zh": "三百万英亩花生"
+ },
+ "te_annals46.12.a": {
+  "en": "Write it off, and say so in the House.",
+  "zh": "认赔了结，在下院说清楚。"
+ },
+ "te_annals46.12.b": {
+  "en": "One more try, with more money.",
+  "zh": "追加经费，再试一次。"
+ },
+ "te_annals46.12.c": {
+  "en": "Stop, and leave the cleared land to local farmers.",
+  "zh": "停办，开出的地留给当地农民。"
+ },
+ "te_annals46.12.d": {
+  "en": "The groundnut scheme has used up more than 36 million pounds. Three million acres were to be cleared in Tanganyika, and not one in ten has been. The soil sets hard when the rains stop, and it wore the plows away. Most of the surplus tractors broke down in their first year. All the harvests together come to less than the seed we sent out. The minister has to tell the House of Commons something.",
+  "zh": "花生计划已经花掉了3600多万英镑。原定在坦噶尼喀开垦三百万英亩，实际开出的不到十分之一。雨一停，土地就结成硬块，把犁都磨坏了。大部分剩余拖拉机第一年就趴了窝。历年收成加在一起，还不如我们运出去的种子多。大臣总得对下院有个交代。"
+ },
+ "te_annals46.12.f": {
+  "en": "\\\"I drove a tank from Normandy to the Elbe, and then they gave me a tractor that had been one. You lean on a baobab with it and nothing happens, and then it all goes at once, and there are bees in it. The bees were the worst. In the wet the ground is soup, and in the dry it rings when you hit it. I kept one nut from the first harvest. My mother has it on the mantelpiece in an egg cup.\\\"",
+  "zh": "“我开着坦克从诺曼底一直打到易北河，后来他们给我一台拖拉机，就是坦克改的。你开着它顶一棵猴面包树，纹丝不动，忽然整个儿倒下来，里头全是蜜蜂。蜜蜂最要命。雨季地里是一锅粥，旱季一锤下去当当响。头一茬收成我留了一颗花生。我妈把它放在壁炉台上，装在蛋杯里。”"
+ },
+ "te_annals46.12.t": {
+  "en": "Thirty-Six Million Pounds",
+  "zh": "三千六百万英镑"
+ },
+ "te_annals46.13.a": {
+  "en": "Strike out the penalty. Let them call in Arabic.",
+  "zh": "删去刑罚。让他们用阿拉伯语宣礼。"
+ },
+ "te_annals46.13.b": {
+  "en": "It stays in Turkish, and the penalty stays too.",
+  "zh": "仍用土耳其语，刑罚也保留。"
+ },
+ "te_annals46.13.c": {
+  "en": "Keep the law, and tell the police to be deaf.",
+  "zh": "法律保留，叫警察装聋。"
+ },
+ "te_annals46.13.d": {
+  "en": "Since 1932 the call to prayer has been given in Turkish. It has sounded from every minaret in words that the state wrote for it, and since 1941 a man who calls it in Arabic can be sent to prison for it. Ramadan is about to begin. Deputies from the villages have brought in a bill that would strike out the penalty and let each mosque choose. The army and the schoolteachers see in it the first stone taken out of the wall that Atatürk built.",
+  "zh": "自1932年起，宣礼一直用土耳其语。每一座宣礼塔上传出的都是国家为它写好的词句；自1941年起，用阿拉伯语宣礼者可以判处监禁。斋月即将开始。来自乡村的议员提出一项议案，要删去这项刑罚，让各清真寺自行选择。军队和教师们认为，这是在从阿塔图尔克筑起的墙上抽走第一块石头。"
+ },
+ "te_annals46.13.f": {
+  "en": "\\\"My father was the muezzin here, and he was fined twice. He used to go up, call it in Turkish as he was told, and come down. Then he stood in the yard and said the old words to the wall, quite low. I learned them from behind the door. Now they say that I may have to call it on Friday in front of everybody. I know it well. I have only ever whispered it.\\\"",
+  "zh": "“我父亲是这里的宣礼员，被罚过两次款。他总是上去，照吩咐用土耳其语念完，再下来。然后他站在院子里，对着墙把老词念一遍，声音很低。我是在门后学会的。现在他们说，星期五我也许得当着大家的面念。我记得很熟。只是从来都是悄声念的。”"
+ },
+ "te_annals46.13.t": {
+  "en": "The Call to Prayer",
+  "zh": "宣礼声"
+ },
+ "te_annals46.14.a": {
+  "en": "Nine of them, and three from the losing side.",
+  "zh": "九个人，其中三个给败选一方。"
+ },
+ "te_annals46.14.b": {
+  "en": "One president. Somebody has to decide.",
+  "zh": "一位总统。总得有人拍板。"
+ },
+ "te_annals46.14.c": {
+  "en": "Nine, but all of them from the winning party.",
+  "zh": "九个人，但全部来自胜选党。"
+ },
+ "te_annals46.14.d": {
+  "en": "Uruguay has been thinking about presidents. It has had strong ones and would like to have no more of them. The two large parties have agreed on a new constitution in which nine people would do the president's work together. Six would come from the party that wins and three from the party that loses. The chair would go around among the winners. The voters are to decide this month. Critics ask who will answer the telephone when there is a fire.",
+  "zh": "乌拉圭一直在琢磨总统这件事。它出过几位强势总统，不想再要了。两大政党商定了一部新宪法，由九个人共同承担总统的工作。六人来自胜选党，三人来自败选党。主席一职由胜方成员轮流担任。选民本月投票决定。批评者问：失火的时候，谁来接电话？"
+ },
+ "te_annals46.14.f": {
+  "en": "A joke going around the cafés on the avenue.\\nNine councillors are in a boat and it begins to sink. The chairman asks for a motion. The majority is for bailing and the minority is for swimming. A compromise is found, which is to form a committee on boats. An old man at the next table has heard it. \\\"Laugh,\\\" he says. \\\"I have lived under one man who made up his mind very quickly.\\\"",
+  "zh": "大道旁咖啡馆里流传的一个笑话。\\n九位委员坐在一条船上，船开始下沉。主席请大家提出动议。多数派主张舀水，少数派主张游泳。最后达成妥协：成立一个船只委员会。邻桌一位老人听见了。“笑吧，”他说，“我可是在一个拿主意非常快的人手底下过过日子的。”"
+ },
+ "te_annals46.14.t": {
+  "en": "A Country Without a President",
+  "zh": "没有总统的国家"
+ },
+ "te_annals46.15.a": {
+  "en": "Every family gets its land, as we promised.",
+  "zh": "说到做到，家家分到土地。"
+ },
+ "te_annals46.15.b": {
+  "en": "Get them land, and pay the owners what it is worth.",
+  "zh": "给他们弄到地，按实价付给业主。"
+ },
+ "te_annals46.15.c": {
+  "en": "Build houses in the towns. We need workers there.",
+  "zh": "在城镇盖房。我们那儿缺工人。"
+ },
+ "te_annals46.15.d": {
+  "en": "Finland gave up Karelia, and the people of Karelia came with us. More than four hundred thousand of them left their farms behind. The law promises them land, and the soldiers who came home as well. To find it, the state takes fields and forest from large estates, parishes and companies, and pays with bonds that prices are eating up. The owners say that this is robbery with a receipt. Cutting good farms into small ones will cost us some grain as well.",
+  "zh": "芬兰割让了卡累利阿，卡累利阿人跟着我们走了。四十多万人撇下了自己的农场。法律许诺给他们土地，复员回家的士兵也有份。为了凑出土地，国家从大庄园、教区和公司手里征收田地和森林，用正被物价蚕食的债券偿付。业主们说这是开了收据的抢劫。把好农场切成小块，也会让我们少收一些粮食。"
+ },
+ "te_annals46.15.f": {
+  "en": "Lot 17. Four hectares of field, nine of forest, a share in the ditch.\\nGiven to a family of six from Salmi parish, with one horse and two cows. They have built the sauna and live in it. The house will come next, if there are nails.\\nThe former owner came by and said where the field floods. Then he stood for a while.\\nThe grandmother asks if the lake has a name. She had another one and would like to know what to call this.",
+  "zh": "第17号地块。耕地四公顷，林地九公顷，水沟一份。\\n分给萨尔米教区来的一户六口，带一匹马、两头牛。他们盖好了桑拿房，人就住在里面。房子以后再盖，如果有钉子的话。\\n原主人来过，指了指地里哪处会淹水。然后站了一会儿。\\n老祖母问这湖有没有名字。她原来有另一个湖，想知道该怎么称呼这一个。"
+ },
+ "te_annals46.15.t": {
+  "en": "Land for the Karelians",
+  "zh": "给卡累利阿人土地"
+ },
+ "te_annals46.16.a": {
+  "en": "Discharge them. They can wait in the camps.",
+  "zh": "让他们退役。就在营里等着。"
+ },
+ "te_annals46.16.b": {
+  "en": "They served us. Give them houses, work and passports.",
+  "zh": "他们为我们效过力。给房子、工作和护照。"
+ },
+ "te_annals46.16.c": {
+  "en": "Tell Jakarta to let Ambon go.",
+  "zh": "告诉雅加达，放安汶走。"
+ },
+ "te_annals46.16.d": {
+  "en": "The Dutch army in the Indies had soldiers from the Moluccas, and they fought for us to the end. Indonesia is free now, and they will not serve it. They want a republic of their own on Ambon, and Jakarta has sent troops against it. We have brought 12,500 of them, with their wives and children, to Rotterdam. Everyone has been told that it is for a few months. The barracks that stand empty were camps in the war.",
+  "zh": "东印度的荷兰军队里有来自摩鹿加的士兵，他们为我们战斗到底。如今印度尼西亚独立了，他们不肯为它效力。他们想在安汶建立自己的共和国，雅加达已派兵镇压。我们把他们中的12,500人连同妻儿接到了鹿特丹。所有人都被告知只待几个月。那些空着的营房在战争中是集中营。"
+ },
+ "te_annals46.16.f": {
+  "en": "Notice handed out on the gangway.\\nWelcome to the Netherlands. You will go by bus. Keep your children by the hand.\\nYou are discharged from the army as of today. Your sergeant has the papers.\\nThere is a stove in each room. Coal is given out on Tuesdays.\\nYou don't need to look for work, as your stay is temporary.\\nA word is written at the bottom in pencil, in a child's hand. It is the Malay for snow, with a question mark.",
+  "zh": "舷梯上散发的通知。\\n欢迎来到荷兰。请乘公共汽车。请牵好你的孩子。\\n自今日起，你已从军队退役。证件在你的中士处。\\n每间屋子有一只炉子。星期二发煤。\\n你无须找工作，因为你只是暂住。\\n纸的下端有一个铅笔写的词，是孩子的笔迹：马来语的“雪”，后面打了个问号。"
+ },
+ "te_annals46.16.t": {
+  "en": "The Soldiers From Ambon",
+  "zh": "安汶来的士兵"
+ },
+ "te_annals46.17.a": {
+  "en": "We have no colonies. We have provinces.",
+  "zh": "我们没有殖民地。我们有的是省。"
+ },
+ "te_annals46.17.b": {
+  "en": "Then the people in them are citizens, all of them.",
+  "zh": "那么省里的人就都是公民，一个不落。"
+ },
+ "te_annals46.17.c": {
+  "en": "A colony is nothing to be ashamed of. Keep the word.",
+  "zh": "有殖民地没什么丢人的。这个词照用。"
+ },
+ "te_annals46.17.d": {
+  "en": "The United Nations has begun to ask about colonies, and Portugal has been looking for an answer. The ministry of colonies has found one. We have none. A law would turn Angola, Mozambique and the rest into overseas provinces, as much a part of Portugal as the Algarve. Very little else would change there. A few thousand Africans have papers that make them citizens, and millions have not. Some officers in Lisbon ask whether a province can have people in it who aren't citizens.",
+  "zh": "联合国开始过问殖民地问题，葡萄牙一直在找一个答复。殖民地部找到了：我们没有殖民地。只需一部法律，把安哥拉、莫桑比克等地改为海外省，同阿尔加维一样都是葡萄牙的一部分。那里别的几乎不会有什么变化。几千名非洲人持有公民身份证件，数百万人没有。里斯本的一些官员问：一个省里，可以住着不是公民的人吗？"
+ },
+ "te_annals46.17.f": {
+  "en": "Circular to all offices.\\nFrom the first of the month the word \\\"colony\\\" is not to be used. Write \\\"province\\\". For \\\"colonial\\\" write \\\"overseas\\\". The Colonial School, the Colonial Garden and the Colonial Bulletin have new names, listed below. Stamps in stock may be used up. Forms in stock may be used up, if the word is crossed out with a ruler.\\nThe rules on labor are not affected.",
+  "zh": "致各机关通令。\\n自下月一日起，不得使用“殖民地”一词。应写“省”。“殖民地的”一律改写“海外的”。殖民学校、殖民花园和《殖民公报》启用新名称，见下表。库存印章可用完为止。库存表格可用完为止，但须用直尺将该词划去。\\n劳工条例不受影响。"
+ },
+ "te_annals46.17.t": {
+  "en": "No More Colonies",
+  "zh": "再没有殖民地"
+ },
+ "te_annals46.18.a": {
+  "en": "Repeal it, and pass a law on repeat offenders.",
+  "zh": "废除它，另订惩治累犯的法律。"
+ },
+ "te_annals46.18.b": {
+  "en": "Repeal it, and give them land and schools.",
+  "zh": "废除它，给他们土地和学校。"
+ },
+ "te_annals46.18.c": {
+  "en": "Repeal it, and put nothing in its place.",
+  "zh": "废除它，什么也不用替代。"
+ },
+ "te_annals46.18.d": {
+  "en": "In 1871 the British wrote a law that made whole communities criminals by birth. Thirteen million people in India are under it today, in well over a hundred communities. Grown men have to report to the police every week and may not travel without a pass, whether or not they have ever done anything. The law is to go. The provinces' police chiefs want another that would let them watch anyone convicted more than once. Most of those to be released have no land and no schooling.",
+  "zh": "1871年，英国人定了一部法律，让整个整个的群体生来就是罪犯。今天印度有一千三百万人受其管辖，分属一百多个群体。成年男子每星期得到警察局报到，没有通行证不得远行，不管他们有没有干过任何事。这部法律要废除了。各省警察首长想另立一部，以便监视任何被定罪一次以上的人。即将获释的人大多没有土地，也没上过学。"
+ },
+ "te_annals46.18.f": {
+  "en": "Register of a police station, one page.\\nName. Father's name. Tribe. Offense: none. Reported Monday. Reported Monday. Reported Monday. Absent, wife in labor, warned. Reported Monday.\\nSon entered at the age of fifteen. Offense: none. Reported Monday.\\nThe page goes back to 1931. In the column for remarks somebody wrote, in the third year, \\\"Quiet man. Mends our chairs.\\\"",
+  "zh": "一所警察局的登记簿，其中一页。\\n姓名。父名。部落。罪名：无。星期一报到。星期一报到。星期一报到。缺席，妻子临产，已予警告。星期一报到。\\n其子年满十五，登记在册。罪名：无。星期一报到。\\n这一页从1931年记起。第三年的备注栏里有人写道：“此人安分。替我们修椅子。”"
+ },
+ "te_annals46.18.t": {
+  "en": "Born Criminals",
+  "zh": "生来是罪犯"
+ },
+ "te_annals46.19.a": {
+  "en": "Carry it out, tribe by tribe.",
+  "zh": "照此执行，一个部落一个部落地办。"
+ },
+ "te_annals46.19.b": {
+  "en": "We signed treaties. We will keep them.",
+  "zh": "条约是我们签的。我们要守约。"
+ },
+ "te_annals46.19.c": {
+  "en": "Only where the tribe itself votes for it.",
+  "zh": "只有部落自己投票赞成才办。"
+ },
+ "te_annals46.19.d": {
+  "en": "The House has passed a resolution on the Indian tribes, and the Senate has agreed. It says that they should be freed from federal supervision as soon as possible, and it names the first of them. What would end is the recognition of the tribe itself. With it would go the clinics, the schools and the protection of its land, which could then be taxed and sold. Much of that land is good timber. The treaties had promised all this for good. Most of the tribes have not been asked.",
+  "zh": "众议院通过了一项关于印第安部落的决议，参议院已表同意。决议称应尽快使他们摆脱联邦监管，并点名了首批部落。要终结的是对部落本身的承认。随之取消的还有诊所、学校以及对部落土地的保护，这些土地以后可以征税和出售。其中许多是上好的林地。当年的条约许诺这一切永远有效。大多数部落没有被征求过意见。"
+ },
+ "te_annals46.19.f": {
+  "en": "A woman speaks at a hearing in Wisconsin.\\n\\\"We have a sawmill. We have a hospital, and we pay for it from the sawmill. We cut so much each year, and the forest is as big as it was when my grandfather signed. You say that this will make us free. I have read it three times and I can't find the part where we get something. I would like you to show me the page.\\\"",
+  "zh": "威斯康星州一场听证会上，一位妇女发言。\\n“我们有一座锯木厂。我们有一所医院，经费是锯木厂挣出来的。我们每年只砍那么一定的量，森林还跟我祖父签字时一样大。你们说这样做会让我们自由。我读了三遍，找不到哪一段说我们能得到什么。请你把那一页指给我看。”"
+ },
+ "te_annals46.19.t": {
+  "en": "The End of the Tribes",
+  "zh": "部落的终结"
+ },
+ "te_annals46.2.a": {
+  "en": "Pass the code. Wages stay where they are.",
+  "zh": "通过法典。工资照旧。"
+ },
+ "te_annals46.2.b": {
+  "en": "Pass the code, and raise the lowest wages by a fifth.",
+  "zh": "通过法典，最低工资提高五分之一。"
+ },
+ "te_annals46.2.c": {
+  "en": "Wait for them to go back to work.",
+  "zh": "等他们复工再说。"
+ },
+ "te_annals46.2.d": {
+  "en": "The labor code for the overseas territories has been before parliament for years. Dockers, railwaymen and clerks across French West Africa have now gone on strike to have it passed. It would cut the working week from 48 hours to 40, give paid leave and let unions bargain. The unions also want the lowest wages raised by a fifth, so that nobody takes home less for working shorter hours. The trading companies say that they can afford neither.",
+  "zh": "海外领地的劳动法典已在议会里躺了好几年。如今，法属西非各地的码头工人、铁路工人和职员纷纷罢工，要求通过这部法典。它将把每周工时从48小时减到40小时，给予带薪假期，并允许工会进行集体谈判。工会还要求把最低工资提高五分之一，免得有人因工时缩短而少拿钱回家。贸易公司说这两样他们都负担不起。"
+ },
+ "te_annals46.2.f": {
+  "en": "Heard at a union meeting in Dakar.\\n\\\"They work forty hours in Marseille and forty-eight here. It is the same crane.\\\"\\n\\\"If they cut the hours and leave the wage, I go home with less. My wife can count.\\\"\\n\\\"The foreman says that he is with us. He said it very quietly.\\\"\\n\\\"Who feeds the children on the third day? I want that written down first.\\\"\\n\\\"Put the railway on the list. Without the railway they will just wait.\\\"",
+  "zh": "达喀尔一次工会集会上的话。\\n“马赛人干四十小时，这里干四十八小时。用的可是同一台吊车。”\\n“要是减了工时不动工钱，我拿回家的就少了。我老婆是会数数的。”\\n“工头说他站在我们这边。他说得很小声。”\\n“第三天谁来喂孩子？这条我要先写下来。”\\n“把铁路也列上。没有铁路，他们就只会干等着。”"
+ },
+ "te_annals46.2.t": {
+  "en": "The Forty-Hour Week",
+  "zh": "每周四十小时"
+ },
+ "te_annals46.20.a": {
+  "en": "Move the families. They can hold the islands for us.",
+  "zh": "把人家迁过去。让他们替我们守岛。"
+ },
+ "te_annals46.20.b": {
+  "en": "Send police and a supply ship. Leave the families at home.",
+  "zh": "派警察和补给船。让人家留在家乡。"
+ },
+ "te_annals46.20.c": {
+  "en": "Leave the islands as they are.",
+  "zh": "岛屿一切照旧。"
+ },
+ "te_annals46.20.d": {
+  "en": "There are islands in the High Arctic where no Canadian lives, and American airmen come and go. Officials in Ottawa would like to see people there. They propose to take some Inuit families from Inukjuak, where hunting has been poor, and land them about 2,000 kilometers to the north. The families would be told that the game is plentiful and that they can come home after two years. They have never lived where the sun is gone for months. A police post with a ship to supply it would cost far more.",
+  "zh": "高纬度北极地区有些岛屿，没有一个加拿大人居住，美国飞行员却来来往往。渥太华的官员希望那里有人。他们提议从猎物不丰的伊努朱亚克迁走一些因纽特人家，把他们送到北边大约2,000公里处。将告诉这些人家：那里猎物很多，两年后可以回乡。他们从未在太阳几个月不露面的地方生活过。设一个警察哨所，再配一艘补给船，花费要大得多。"
+ },
+ "te_annals46.20.f": {
+  "en": "A woman remembers.\\n\\\"They said there would be animals. They said that we would all be together. On the ship they told us that some would go to one place and some to another, and the women began to cry, and then the dogs. They left us on a beach of stones. We had tents. It got dark in November and stayed dark. After two years my father asked about going home. They said that he could, if he found somebody else to take his place.\\\"",
+  "zh": "一位妇女的回忆。\\n“他们说那边有野物。他们说我们大家会在一起。到了船上他们才告诉我们，一些人去一个地方，一些人去另一个地方，女人们哭了起来，接着狗也叫了。他们把我们丢在一片石头滩上。我们有帐篷。十一月天黑了，就一直黑着。两年后我父亲问起回家的事。他们说可以，只要他找到别人来顶他的位置。”"
+ },
+ "te_annals46.20.t": {
+  "en": "Families Moved North",
+  "zh": "北迁的人家"
+ },
+ "te_annals46.21.a": {
+  "en": "Two hundred miles, and everything that swims in them.",
+  "zh": "两百海里，里头会游的都归我们。"
+ },
+ "te_annals46.21.b": {
+  "en": "Three miles are enough. We need friends with navies.",
+  "zh": "三海里够了。我们需要有海军的朋友。"
+ },
+ "te_annals46.21.c": {
+  "en": "Claim a little more, and sell licenses to fish there.",
+  "zh": "多划一点，在那里出售捕鱼许可证。"
+ },
+ "te_annals46.21.d": {
+  "en": "Foreign ships are fishing and whaling off our coast, and by the old rule there is nothing to be done about it. A country owns the sea for three miles, which is as far as a cannon once could shoot. Our lawyers propose to claim two hundred. They found the figure on a map in a magazine, which showed how far out the neutral zone of the last war had run. No other country has ever asked for so much. The great naval powers will not like it.",
+  "zh": "外国船只在我国近海捕鱼捕鲸，按老规矩，我们拿它们毫无办法。一国拥有三海里的海域，那是当年一门大炮打得到的距离。我们的法学家提议主张两百海里。这个数字是他们在一本杂志的地图上找到的，图上标着上次大战的中立区向外延伸了多远。从来没有哪个国家要过这么多。海军强国是不会高兴的。"
+ },
+ "te_annals46.21.f": {
+  "en": "\\\"Three miles I can see. What's at two hundred?\\\"\\n\\\"Water.\\\"\\n\\\"And how will they know that it's ours?\\\"\\n\\\"We'll tell them.\\\"\\n\\\"Who will? There's the one patrol boat, and Hernández is painting it.\\\"\\n\\\"They will have it in writing.\\\"\\n\\\"Well, I am for it. My father used to fill the boat before breakfast. Now there are lights out there all night, like a town.\\\"",
+  "zh": "“三海里我看得见。两百海里那儿有什么？”\\n“水。”\\n“那他们怎么知道那是我们的？”\\n“我们告诉他们。”\\n“谁去告诉？巡逻艇就那么一条，埃尔南德斯还在给它刷漆。”\\n“会给他们书面通知。”\\n“行，我赞成。我父亲那会儿，早饭前就能装满一船。现在外头整夜灯火通明，像座城。”"
+ },
+ "te_annals46.21.t": {
+  "en": "Two Hundred Miles",
+  "zh": "两百海里"
+ },
+ "te_annals46.22.a": {
+  "en": "Close them all, from midnight.",
+  "zh": "午夜起全部关闭。"
+ },
+ "te_annals46.22.b": {
+  "en": "Leave them open. The tables pay for hospitals.",
+  "zh": "照开不误。赌桌养着医院呢。"
+ },
+ "te_annals46.22.c": {
+  "en": "Spare the spa hotels and close the rest.",
+  "zh": "放过温泉旅馆，其余关掉。"
+ },
+ "te_annals46.22.d": {
+  "en": "Brazil has about seventy casinos, and the best singers in the country sing in them. The church wants them closed. So, it is said, does the President's wife. A decree lies ready that would end all gambling at midnight. About 55,000 people work in them as waiters, croupiers, cooks and musicians, and they would be out of work tomorrow. The states would lose what they take from the tables. Some deputies would spare a few hotels at the hot springs.",
+  "zh": "巴西大约有七十家赌场，全国最好的歌手都在里面献唱。教会要求关闭它们。据说总统夫人也是这个意思。一道法令已经拟好，午夜起禁绝一切赌博。约有55,000人在赌场里当侍者、荷官、厨师和乐手，明天就会失业。各州将失去从赌桌上抽取的收入。一些议员想给温泉区的几家旅馆网开一面。"
+ },
+ "te_annals46.22.f": {
+  "en": "At the roulette table nearest the door a man had won eleven times and would not leave. The band had been told to stop at midnight, and the bandleader had taken off his watch and put it in the piano. A cook came out in her apron to look at the chandeliers. She had worked under them for nine years, she said, and had never seen them from this side. At ten past twelve somebody asked the croupier what he would do now. He was still holding the ball.",
+  "zh": "靠门最近的那张轮盘赌桌上，一个男人连赢了十一把，不肯走。乐队接到通知午夜停奏，乐队指挥摘下手表，放进了钢琴里。一位厨娘系着围裙出来看枝形吊灯。她说，她在这些灯底下干了九年活，还从没从这一面看过它们。十二点十分，有人问荷官今后打算做什么。他手里还捏着那颗球。"
+ },
+ "te_annals46.22.t": {
+  "en": "The Last Night of the Casinos",
+  "zh": "赌场的最后一夜"
+ },
+ "te_annals46.23.a": {
+  "en": "A kingdom, and the king can wait.",
+  "zh": "先立王国，国王不急。"
+ },
+ "te_annals46.23.b": {
+  "en": "Talk to Don Juan. He may be worth something abroad.",
+  "zh": "跟唐胡安谈谈。他在国外也许有点用处。"
+ },
+ "te_annals46.23.c": {
+  "en": "The Movement needs no king, now or later.",
+  "zh": "国民运动不需要国王，现在不要，将来也不要。"
+ },
+ "te_annals46.23.d": {
+  "en": "Spain has no king, and the government would like it to be a kingdom. A law is to be put to the vote. It would make the head of state ruler for life and let him name a king to follow him, when he sees fit. The royal heir, Don Juan, lives by the sea in Portugal and has written against it. The men of the Falange did not fight for any king. Abroad it is hoped that the whole question will end in something easier to shake hands with.",
+  "zh": "西班牙没有国王，政府却希望它是个王国。一部法律即将付诸公投。它规定国家元首终身执政，并可在他认为适当的时候指定一位国王继位。王位继承人唐胡安住在葡萄牙海边，已撰文反对。长枪党人当年可不是为哪个国王打仗的。在国外，人们则希望整个问题最后能变出个握起手来不那么为难的局面。"
+ },
+ "te_annals46.23.f": {
+  "en": "The ballot paper asks whether the citizen approves of the law. It has a space for yes. In the village school the teacher sits behind the glass bowl with two guards and the list. A man asks who the king will be. The teacher says that it isn't known yet. He asks when it will be known. The teacher says that this isn't known either. The man thinks about it, votes, and has his ration card stamped to show that he did.",
+  "zh": "选票上问公民是否赞成这部法律。上面有一个填“是”的地方。村里的学校里，教师坐在玻璃票缸后面，身旁是两名宪警和花名册。一个男人问国王将是谁。教师说现在还不知道。他问什么时候能知道。教师说这也不知道。男人想了想，投了票，让人在配给证上盖了章，证明他投过了。"
+ },
+ "te_annals46.23.t": {
+  "en": "A Kingdom Without a King",
+  "zh": "没有国王的王国"
+ },
+ "te_annals46.24.a": {
+  "en": "Crown the grandson. He is the king now.",
+  "zh": "给孙子加冕。现在他是国王。"
+ },
+ "te_annals46.24.b": {
+  "en": "Bring the king home, and share the government.",
+  "zh": "迎国王回来，共组政府。"
+ },
+ "te_annals46.24.c": {
+  "en": "Send the uncles to talk to him, and some money.",
+  "zh": "派叔叔们去跟他谈，再带些钱。"
+ },
+ "te_annals46.24.d": {
+  "en": "King Tribhuvan set out this morning to shoot tigers, with his sons and a picnic. On the way his cars turned in at the gate of the Indian embassy, and it was closed behind them. He is a king who signs what the Rana prime ministers put before him, as his fathers did for a hundred years. One small grandson was left behind in the palace. India will not give the others back. In Delhi they would like to see the king, his Congress party and the Ranas share a government.",
+  "zh": "特里布万国王今天早晨带着儿子们和野餐食盒出门打虎。半路上，他的车队拐进了印度大使馆的大门，门随即在身后关上。他这位国王，一向是拉纳家族的首相呈上什么就签什么，他的父辈们一百年来都是如此。一个年幼的孙子被留在了王宫里。印度不肯把其他人交回来。德里方面希望看到国王、他的大会党和拉纳家族共组政府。"
+ },
+ "te_annals46.24.f": {
+  "en": "Report of the officer of the escort.\\nWe were told the hunt would go by the embassy road, which is not the way to any tiger. His Majesty drove himself. At the gate he sounded his horn twice, and it opened at once. The crown prince waved to us. We waited for an hour. Then a servant came out with the lunch baskets and said that we should eat them, as it would be a pity. I have brought back the baskets and count all of them correct.",
+  "zh": "护卫队长的报告。\\n我们接到通知，猎队将走大使馆那条路，走那条路是碰不到任何老虎的。陛下亲自驾车。到了门口他按了两声喇叭，门立刻开了。王储向我们挥了挥手。我们等了一个小时。随后一个仆人拎着午餐篮子出来，说不吃可惜，让我们吃掉。我已把篮子带回，清点无缺。"
+ },
+ "te_annals46.24.t": {
+  "en": "The King's Hunting Trip",
+  "zh": "国王出猎"
+ },
+ "te_annals46.25.a": {
+  "en": "Put it to the men, and let them answer.",
+  "zh": "交给男人表决，让他们回答。"
+ },
+ "te_annals46.25.b": {
+  "en": "Campaign for it in every valley.",
+  "zh": "到每一条山谷去为它宣传。"
+ },
+ "te_annals46.25.c": {
+  "en": "Let each canton decide for itself.",
+  "zh": "让各州自行决定。"
+ },
+ "te_annals46.25.d": {
+  "en": "Women in Switzerland work, pay taxes and manage farms, and they can't vote. The federal council has proposed to let them. It needs the consent of the voters and the cantons, and all the voters are men. Nobody expects it to pass. In the small valleys they still vote by raising a hand in the square, and say that there is no room for more hands. Two or three cantons in the west would let women vote at home, whatever the country decides.",
+  "zh": "瑞士的妇女做工、纳税、经营农场，却不能投票。联邦委员会提议给她们投票权。这需要选民和各州同意，而选民全是男人。没有人指望它能通过。小山谷里至今仍在广场上举手表决，他们说广场上容不下更多的手了。西部有两三个州打算不管全国如何决定，都让妇女在本州投票。"
+ },
+ "te_annals46.25.f": {
+  "en": "Overheard at a polling place, by the women serving the coffee.\\n\\\"I'm for it, but my wife says she has enough to do.\\\"\\n\\\"Did you ask her, or did you tell her?\\\"\\n\\\"If they come to the assembly, who will cook on Sundays?\\\"\\n\\\"Mine runs the post office. I vote on her wages.\\\"\\n\\\"So what will you put?\\\"\\n\\\"It's a secret ballot.\\\"\\n\\\"Your wife is standing behind you.\\\"",
+  "zh": "端咖啡的妇女们在投票站听到的话。\\n“我是赞成的，可我老婆说她要干的事已经够多了。”\\n“你是问了她，还是告诉了她？”\\n“要是她们都来开公民大会，星期天谁做饭？”\\n“我老婆管着邮局。我是靠她的工资投票的。”\\n“那你打算怎么投？”\\n“这是无记名投票。”\\n“你老婆就站在你身后。”"
+ },
+ "te_annals46.25.t": {
+  "en": "The Men Vote",
+  "zh": "男人投票"
+ },
+ "te_annals46.26.a": {
+  "en": "Find it, bring it back, and prosecute nobody.",
+  "zh": "找回来，送回去，谁也不起诉。"
+ },
+ "te_annals46.26.b": {
+  "en": "Find them, and put them before a judge.",
+  "zh": "抓到他们，交给法官。"
+ },
+ "te_annals46.26.c": {
+  "en": "Stop the search. It was theirs to begin with.",
+  "zh": "别搜了。本来就是他们的。"
+ },
+ "te_annals46.26.d": {
+  "en": "Somebody has stolen the Stone of Scone. It lay under the coronation chair in Westminster Abbey for 650 years, since Edward I carried it off from Scotland, and on Christmas morning it was gone. There are scratches across the floor and a wristwatch left behind. The police have closed the border with Scotland, which hasn't been done in four centuries, and are searching the cars. In Glasgow they are singing about it. It weighs as much as two men and can't have gone far.",
+  "zh": "有人偷走了斯昆石。自从爱德华一世把它从苏格兰搬走，它在威斯敏斯特教堂的加冕椅下躺了650年，圣诞节早晨却不见了。地面上有几道划痕，还落下了一块手表。警方封锁了与苏格兰的边界——这是四百年来头一回——正在搜查过往汽车。格拉斯哥的人们为此唱起了歌。这石头有两个人那么重，走不了多远。"
+ },
+ "te_annals46.26.f": {
+  "en": "Items handed in to the police since Christmas Day:\\n- A stone, from a garden in Perth. Too small.\\n- A stone, from a lady in Leeds, who says that it hums.\\n- Eleven letters confessing to the theft, four of them from the same man.\\n- A drawing of the thieves, by a boy of seven. All of them have beards and one is a horse.\\n- A stone, left on the steps of the police station at night, with a note that says \\\"Not this one either.\\\"",
+  "zh": "圣诞节以来上缴警方的物品：\\n- 石头一块，来自珀斯一座花园。太小。\\n- 石头一块，来自利兹一位女士，她说它会哼哼。\\n- 认罪信十一封，其中四封出自同一人。\\n- 一名七岁男孩画的窃贼像。个个长着胡子，其中一个是马。\\n- 石头一块，夜间放在警察局台阶上，附有字条：“也不是这块。”"
+ },
+ "te_annals46.26.t": {
+  "en": "The Stolen Stone",
+  "zh": "失窃的石头"
+ },
+ "te_annals46.3.a": {
+  "en": "Give the card to those who pass the visit.",
+  "zh": "通过家访的人发给证件。"
+ },
+ "te_annals46.3.b": {
+  "en": "Anyone who has finished school gets it. No visits.",
+  "zh": "凡毕业者一律发给。不搞家访。"
+ },
+ "te_annals46.3.c": {
+  "en": "No card. The law stays as it is.",
+  "zh": "不发证件。法律照旧。"
+ },
+ "te_annals46.3.d": {
+  "en": "A Congolese clerk or teacher has no way to be judged under the same law as a Belgian. A draft decree would allow it to those who can show that they live as Belgians do. A commission would visit the home, as it has already done in a few trial cases. It would look at the linen and the silverware, and ask which language the children hear and whether husband and wife eat together. Congolese associations say that a school certificate should be enough.",
+  "zh": "一个刚果籍的职员或教师，无论如何也无法与比利时人适用同一部法律受审。一项法令草案打算给予这种资格，条件是能证明自己过着比利时人那样的生活。委员会将上门家访，在几个试点案例中已经这样做过。他们要查看床单桌布和银餐具，问孩子们在家听的是哪种语言，夫妻是否同桌吃饭。刚果人的社团说，有一张学校文凭就应该够了。"
+ },
+ "te_annals46.3.f": {
+  "en": "\\\"They came on a Tuesday, three of them, and the lady went straight into the kitchen. My wife had borrowed nothing. I want that understood. They counted the forks. They unfolded the sheets. They asked my son in French what he had eaten at noon, and when he told them they wrote down fish. I have kept the company's books for fourteen years. The chairman shook my hand at the door and said that there would be a letter.\\\"",
+  "zh": "“他们是星期二来的，一共三个人，那位女士径直进了厨房。我妻子什么也没向别人借过。这一点我要说清楚。他们数了叉子。他们抖开了床单。他们用法语问我儿子中午吃了什么，他回答了，他们就记下：鱼。我给公司记了十四年账。主任委员在门口跟我握了手，说会有信来的。”"
+ },
+ "te_annals46.3.t": {
+  "en": "The Silverware Inspection",
+  "zh": "查验银餐具"
+ },
+ "te_annals46.4.a": {
+  "en": "Dissolve the Løgting. Home rule can come after the election.",
+  "zh": "解散勒格廷。自治的事选后再说。"
+ },
+ "te_annals46.4.b": {
+  "en": "They have voted. Let them go.",
+  "zh": "他们已经投过票了。让他们走吧。"
+ },
+ "te_annals46.4.c": {
+  "en": "Offer them home rule now, without another vote.",
+  "zh": "现在就给他们自治，不再投票。"
+ },
+ "te_annals46.4.d": {
+  "en": "The Faroe Islands have voted to leave Denmark by 5,660 votes to 5,499. Another 481 papers were blank or spoiled. The islands' parliament, the Løgting, is as divided as the voters, and its speaker takes the result for independence. The King can dissolve it and call an election, which the parties that want to stay expect to win, and we could talk about home rule afterward. We could also accept the count, or offer home rule now and ask nobody to vote again.",
+  "zh": "法罗群岛以5,660票对5,499票通过了脱离丹麦的决定。另有481张是空白票或废票。群岛议会勒格廷同选民一样意见分裂，议长认定结果就是独立。国王可以解散议会、举行选举，主张留下的各党预计能够胜选，自治问题可以事后再谈。我们也可以承认计票结果，或者现在就提出给予自治，不让任何人再投一次票。"
+ },
+ "te_annals46.4.f": {
+  "en": "Papers set aside by the counters:\\n- One with a cross against both answers.\\n- One with a cross against neither, and a drawing of a sheep.\\n- One that says, in a clear hand, that this was not the question.\\n- One signed by all nine men of a fishing boat, who add that they are agreed.\\n- One folded around a receipt for rope.\\nAll of them are void. With the blank papers they come to 481.",
+  "zh": "计票员另置一旁的票：\\n- 一张在两个答案上都打了叉。\\n- 一张两个都没打叉，画了一只羊。\\n- 一张字迹清楚地写着：问题不该这么问。\\n- 一张由一条渔船上的九个人全体签名，并注明大家意见一致。\\n- 一张里面包着一张买缆绳的收据。\\n以上全部作废。连同空白票，共481张。"
+ },
+ "te_annals46.4.t": {
+  "en": "By 161 Votes",
+  "zh": "161票之差"
+ },
+ "te_annals46.5.a": {
+  "en": "Offer them the gold, for all of it.",
+  "zh": "出黄金，整个买下。"
+ },
+ "te_annals46.5.b": {
+  "en": "Ask only for a lease on the bases.",
+  "zh": "只要求租用基地。"
+ },
+ "te_annals46.5.c": {
+  "en": "The island is Danish. Ask for nothing.",
+  "zh": "这个岛是丹麦的。什么也别要。"
+ },
+ "te_annals46.5.d": {
+  "en": "American airmen and weathermen have been in Greenland since 1941, when Denmark was occupied and its envoy in Washington signed an agreement on his own authority. The Danes now ask when we are leaving. Our generals would rather stay. The State Department has drafted an offer for the Danish foreign minister, who is in New York: a hundred million dollars in gold for the whole island. We could also ask only for the land around the bases, on a lease of 99 years.",
+  "zh": "自1941年起，美国的飞行员和气象员就驻在格陵兰，当时丹麦被占领，其驻华盛顿公使自作主张签了协定。如今丹麦人问我们什么时候走。我们的将军们宁愿留下。国务院起草了一份给丹麦外交大臣的报价——他此刻正在纽约：用价值一亿美元的黄金买下整个岛。我们也可以只要求租借基地周围的土地，租期99年。"
+ },
+ "te_annals46.5.f": {
+  "en": "From a planning paper, what the island is good for:\\n- Weather. A storm over its coast is over the North Atlantic shipping lanes two days later.\\n- Airfields. The short way between Moscow and New York passes near it.\\n- Cryolite, which aluminum smelters need. The mine at Ivigtut is the only large one.\\n- About twenty thousand people live there. The paper has no heading for them, and they are entered here.\\n- Ice, which covers more than four-fifths of it and has no known use.",
+  "zh": "摘自一份规划文件，该岛的用处：\\n- 气象。掠过其海岸的风暴，两天后就到北大西洋航线上。\\n- 机场。莫斯科与纽约之间的捷径从它附近经过。\\n- 冰晶石，炼铝厂离不了它。伊维赫图特的矿是唯一的大矿。\\n- 岛上住着大约两万人。本文件没有为他们设标题，姑且记在此处。\\n- 冰，覆盖全岛五分之四以上，尚无已知用途。"
+ },
+ "te_annals46.5.t": {
+  "en": "A Price for Greenland",
+  "zh": "格陵兰的价钱"
+ },
+ "te_annals46.6.a": {
+  "en": "We owe the Americans a great deal, but not this.",
+  "zh": "我们欠美国人很多，但不能拿这个还。"
+ },
+ "te_annals46.6.b": {
+  "en": "They may lease the bases. The island stays Danish.",
+  "zh": "基地可以租。岛还是丹麦的。"
+ },
+ "te_annals46.6.bases": {
+  "en": "Our foreign minister has brought home a memorandum from the Americans. They want a lease of 99 years on the land around their bases in Greenland. Their airfields and weather stations have been there since 1941, and we had expected them to go home after the war. They offer to pay. The Greenlanders have not been asked.",
+  "zh": "我国外交大臣从美国人那里带回一份备忘录。他们要租借格陵兰基地周围的土地，租期99年。他们的机场和气象站从1941年起就在那里，我们原以为战后他们会回家。他们表示愿意付钱。格陵兰人还没有被征求过意见。"
+ },
+ "te_annals46.6.c": {
+  "en": "Sell it. We can't guard it, and we can use the gold.",
+  "zh": "卖了吧。我们守不住，黄金倒正用得上。"
+ },
+ "te_annals46.6.d": {
+  "en": "Our foreign minister has brought home a memorandum from the Americans. They offer a hundred million dollars in gold for Greenland. If we won't sell, they would take a lease of 99 years on the land around their bases. Their airfields and weather stations have been there since 1941, and we had expected them to go home after the war. The Greenlanders have not been asked.",
+  "zh": "我国外交大臣从美国人那里带回一份备忘录。他们愿出价值一亿美元的黄金买下格陵兰。如果我们不卖，他们要租借基地周围的土地，租期99年。他们的机场和气象站从1941年起就在那里，我们原以为战后他们会回家。格陵兰人还没有被征求过意见。"
+ },
+ "te_annals46.6.f": {
+  "en": "\\\"How large is it?\\\"\\n\\\"About fifty times Denmark.\\\"\\n\\\"And how many people?\\\"\\n\\\"Twenty thousand or so, all along the coast.\\\"\\n\\\"Then what do the Americans want with it?\\\"\\n\\\"The air above it, as far as I can tell.\\\"\\n\\\"Can we lease them that?\\\"\\n\\\"They would need somewhere to land.\\\"",
+  "zh": "“它有多大？”\\n“大约有五十个丹麦那么大。”\\n“有多少人？”\\n“两万左右，都住在沿海。”\\n“那美国人要它干什么？”\\n“照我看，是要它上头的天空。”\\n“那个我们能租给他们吗？”\\n“他们总得有个地方降落。”"
+ },
+ "te_annals46.6.t": {
+  "en": "The Memorandum From Washington",
+  "zh": "华盛顿来的备忘录"
+ },
+ "te_annals46.7.a": {
+  "en": "Send word to the men at the airfield.",
+  "zh": "给机场上的弟兄们捎个话。"
+ },
+ "te_annals46.7.d": {
+  "en": "Denmark won't part with Greenland, by sale or by lease. Its foreign minister was polite about it. Our airmen and weathermen are still on the island under the agreement of 1941, and nobody in Copenhagen has told them to pack.",
+  "zh": "丹麦不肯放手格陵兰，卖也不行，租也不行。其外交大臣说得很客气。我们的飞行员和气象员仍依据1941年的协定留在岛上，哥本哈根也没有人叫他们收拾行李。"
+ },
+ "te_annals46.7.f": {
+  "en": "At the airfield the wind has taken the roof off the mess hall again. Two men lean on the new sheet while a third drives in the nails with his mittens on. The mail plane is nine days late. Inside, by the stove, hangs a calendar from a feed store in Ohio. The days are crossed out up to the middle of last week. Under it the cook has set out every pot that he owns, and the snow is melting into them.",
+  "zh": "机场上，大风又掀掉了食堂的屋顶。两个人压着新铁皮，第三个人戴着连指手套钉钉子。邮政飞机晚了九天。屋里炉子旁挂着一本俄亥俄州某饲料店送的日历，日子一直划到上星期三。日历下面，炊事员把他所有的锅都摆了出来，雪水正往锅里滴。"
+ },
+ "te_annals46.7.leased": {
+  "en": "Denmark has agreed to a lease on our bases in Greenland. The island stays Danish, and our planes, weather stations and troops stay where they are. The first payment has been made. Denmark asks that its flag fly beside ours at each of the airfields.",
+  "zh": "丹麦同意把我们在格陵兰的基地租给我们。该岛仍属丹麦，我们的飞机、气象站和部队原地不动。首笔款项已经支付。丹麦要求在每个机场上，其国旗与我国国旗并排悬挂。"
+ },
+ "te_annals46.7.sold": {
+  "en": "Denmark has sold us Greenland. The gold has been moved to its account, and the island is ours, with its ice, its airfields and some twenty thousand people who were Danish subjects last week. The Department of the Interior asks which of its offices is to answer their letters.",
+  "zh": "丹麦已把格陵兰卖给我们。黄金已划到丹麦账上，这个岛归我们了，连同它的冰、机场和大约两万名上星期还是丹麦臣民的人。内政部来问，他们的来信该由部里哪个司局答复。"
+ },
+ "te_annals46.7.t": {
+  "en": "Copenhagen's Answer",
+  "zh": "哥本哈根的答复"
+ },
+ "te_annals46.8.a": {
+  "en": "Keep it. We need the children and the money.",
+  "zh": "保留。我们既要孩子，也要钱。"
+ },
+ "te_annals46.8.b": {
+  "en": "The war is over. Strike the tax out.",
+  "zh": "仗打完了。把这税勾掉。"
+ },
+ "te_annals46.8.c": {
+  "en": "Replace it with allowances for mothers.",
+  "zh": "改发母亲津贴。"
+ },
+ "te_annals46.8.d": {
+  "en": "Since November 1941 men of 20 to 50 and women of 20 to 45 who have no children have paid a tax on their wages. It was raised to 6 percent in 1944, and parents of one or two now pay a little as well. The war is over, and many of those who pay lost a husband, a wife or the years in which they would have had a child. The planners would like to keep the money. Allowances for mothers would do more, and would cost us instead.",
+  "zh": "自1941年11月起，20至50岁的男子和20至45岁的女子，凡没有子女的，都要从工资里缴一笔税。1944年税率提高到6%，如今只有一两个孩子的父母也要缴一点。战争结束了，缴税的人当中许多失去了丈夫、妻子，或是本可以生儿育女的那几年。计划部门想保住这笔钱。母亲津贴的效果会更大，只是要由我们来掏钱。"
+ },
+ "te_annals46.8.f": {
+  "en": "\\\"We have been married for six years, and he was away for four of them. Now he sleeps in the day and I work in the day. They take it out at the pay office, before I see the envelope. The girl at the window is sorry about it, because she pays it too. I asked her how long it goes on. She looked it up for me, and said that in my case it would be until I am forty-five.\\\"",
+  "zh": "“我们结婚六年了，其中四年他不在家。现在他白天睡觉，我白天上班。钱在会计室就扣掉了，还没等我见到工资袋。窗口的姑娘很过意不去，因为她自己也缴。我问她这要缴到什么时候。她替我查了查，说照我的情况，要缴到我四十五岁。”"
+ },
+ "te_annals46.8.poland": {
+  "en": "Since the first of January grown men and women who are unmarried or have no children have paid more income tax than their neighbors. Poland lost about a sixth of its people in the war, and the government wants cradles filled. Many of those who pay lost a husband, a wife or the years in which they would have had a child. Allowances for mothers would do more, and would cost us instead.",
+  "zh": "从一月一日起，未婚或没有子女的成年男女要比邻居多缴所得税。波兰在战争中失去了大约六分之一的人口，政府想让摇篮里都躺上孩子。缴税的人当中许多失去了丈夫、妻子，或是本可以生儿育女的那几年。母亲津贴的效果会更大，只是要由我们来掏钱。"
+ },
+ "te_annals46.8.t": {
+  "en": "The Childless Pay Six Percent",
+  "zh": "无子女者缴百分之六"
+ },
+ "te_annals46.9.a": {
+  "en": "Half of it, over thirty years.",
+  "zh": "收一半，分三十年。"
+ },
+ "te_annals46.9.b": {
+  "en": "A small fund, for those in real need.",
+  "zh": "设一笔小基金，救济真正困难的人。"
+ },
+ "te_annals46.9.c": {
+  "en": "Nobody can be paid back for a war.",
+  "zh": "战争的账是赔不了的。"
+ },
+ "te_annals46.9.d": {
+  "en": "Some families came through the war with a house and a workshop. Others were bombed out, or were driven from the east with what they could carry, and many of them still live in barracks. A bill before the Bundestag would value all the property that survived and take half of it, in installments over thirty years, for those who lost theirs. Farmers and factory owners call it confiscation. A smaller fund would spare them and leave most of the claims unpaid.",
+  "zh": "有些人家熬过了战争，房子和作坊都还在。另一些人家被炸得一无所有，或是带着拎得动的一点东西从东部被赶出来，许多人至今还住在营房里。联邦议院面前的一项议案打算给所有幸存的财产估价，收走一半，分三十年缴清，交给失去财产的人。农场主和工厂主称之为没收。设一笔较小的基金可以放过他们，但大部分索赔将得不到偿付。"
+ },
+ "te_annals46.9.f": {
+  "en": "Claim for loss. Sheet 3, household goods.\\nKitchen, complete. Sewing machine, Singer, bought in 1931. Four beds with bedding. Eleven hens.\\nForty fruit trees, pears and plums. Officer's note: trees are land, see Sheet 5.\\nOne bicycle. Officer's note: two were claimed on Sheet 2.\\nOne piano, which was not ours. We were keeping it for the Levy family and nobody came for it. Officer's note: not claimable. Ask the claimant for the address.",
+  "zh": "损失申报表。第3页，家用物品。\\n厨房一间，设备齐全。缝纫机一台，胜家牌，1931年购。床四张，带铺盖。母鸡十一只。\\n果树四十棵，梨树和李树。经办员批注：树属土地，见第5页。\\n自行车一辆。经办员批注：第2页申报了两辆。\\n钢琴一架，不是我们的。我们是替莱维一家保管，一直没人来取。经办员批注：不得申报。请向申报人索取地址。"
+ },
+ "te_annals46.9.t": {
+  "en": "The Equalization of Burdens",
+  "zh": "负担均衡"
+ },
+ "te_annals46_a_fifth_more": {
+  "en": "A Fifth More Pay",
+  "zh": "工资增加五分之一"
+ },
+ "te_annals46_a_fifth_more_desc": {
+  "en": "The lowest wages rose by a fifth when the hours were cut.",
+  "zh": "工时缩短的同时，最低工资提高了五分之一。"
+ },
+ "te_annals46_ambon_quarrel": {
+  "en": "The Quarrel Over Ambon",
+  "zh": "安汶之争"
+ },
+ "te_annals46_ambon_quarrel_desc": {
+  "en": "We asked Jakarta to give up Ambon, and it took offense.",
+  "zh": "我们要求雅加达放弃安汶，对方大为不快。"
+ },
+ "te_annals46_arctic_posts": {
+  "en": "Arctic Police Posts",
+  "zh": "北极警察哨所"
+ },
+ "te_annals46_arctic_posts_desc": {
+  "en": "Police and a supply ship keep up our claim to the northern islands.",
+  "zh": "警察和一艘补给船维持着我们对北方岛屿的主权主张。"
+ },
+ "te_annals46_by_canton": {
+  "en": "Votes for Women by Canton",
+  "zh": "各州自定女性投票权"
+ },
+ "te_annals46_by_canton_desc": {
+  "en": "Women vote in a few western cantons, and nowhere else.",
+  "zh": "西部几个州的妇女可以投票，别处都不行。"
+ },
+ "te_annals46_by_consent": {
+  "en": "Termination by Consent",
+  "zh": "经同意的终止"
+ },
+ "te_annals46_by_consent_desc": {
+  "en": "A tribe's recognition ends only if its members vote for it, and few do.",
+  "zh": "只有部落成员投票赞成，才终止对该部落的承认，而赞成的寥寥无几。"
+ },
+ "te_annals46_camps": {
+  "en": "The Moluccan Camps",
+  "zh": "摩鹿加人营地"
+ },
+ "te_annals46_camps_desc": {
+  "en": "Moluccan soldiers and their families wait in camps for a journey home that nobody is planning.",
+  "zh": "摩鹿加士兵和家眷在营地里等着一趟无人筹划的归程。"
+ },
+ "te_annals46_casinos_few": {
+  "en": "Casinos at the Springs Only",
+  "zh": "仅限温泉区开赌"
+ },
+ "te_annals46_casinos_few_desc": {
+  "en": "The casinos in the city are closed. Those at the hot springs are full.",
+  "zh": "城里的赌场关了。温泉区的赌场座无虚席。"
+ },
+ "te_annals46_casinos_shut": {
+  "en": "The Casinos Closed",
+  "zh": "赌场关闭"
+ },
+ "te_annals46_casinos_shut_desc": {
+  "en": "Waiters, croupiers and musicians are looking for other work.",
+  "zh": "侍者、荷官和乐手正在另谋生计。"
+ },
+ "te_annals46_childless_tax": {
+  "en": "Tax on the Childless",
+  "zh": "无子女税"
+ },
+ "te_annals46_childless_tax_desc": {
+  "en": "The wartime tax on people without children is still collected.",
+  "zh": "战时向无子女者征收的税仍在征收。"
+ },
+ "te_annals46_citizens_overseas": {
+  "en": "Citizens Overseas",
+  "zh": "海外公民"
+ },
+ "te_annals46_citizens_overseas_desc": {
+  "en": "Everyone here is a citizen of Portugal and can't be made to work.",
+  "zh": "这里人人都是葡萄牙公民，不得强迫其劳动。"
+ },
+ "te_annals46_cleared_land": {
+  "en": "Cleared Land Given Out",
+  "zh": "分发开垦地"
+ },
+ "te_annals46_cleared_land_desc": {
+  "en": "Local farmers have taken over the land cleared for groundnuts.",
+  "zh": "当地农民接手了为种花生而开垦的土地。"
+ },
+ "te_annals46_clearing": {
+  "en": "The Groundnut Army",
+  "zh": "花生大军"
+ },
+ "te_annals46_clearing_desc": {
+  "en": "Tractors are clearing bush here, and the hands come from the farms nearby.",
+  "zh": "拖拉机正在这里清除灌木，人手来自附近的农家。"
+ },
+ "te_annals46_dissolved": {
+  "en": "A Vote Set Aside",
+  "zh": "被搁置的投票"
+ },
+ "te_annals46_dissolved_desc": {
+  "en": "The King dissolved the Faroese parliament after its islands voted to leave.",
+  "zh": "法罗群岛投票决定脱离之后，国王解散了群岛议会。"
+ },
+ "te_annals46_envoys": {
+  "en": "Envoys to the Embassy",
+  "zh": "赴使馆的使者"
+ },
+ "te_annals46_envoys_desc": {
+  "en": "The king is still abroad, and the palace keeps sending him uncles.",
+  "zh": "国王仍未回来，王宫不断给他派叔叔去。"
+ },
+ "te_annals46_equal_before_the_judge": {
+  "en": "Equal Before the Judge",
+  "zh": "法官面前人人平等"
+ },
+ "te_annals46_equal_before_the_judge_desc": {
+  "en": "Anyone here who has finished school is tried under the same law as a Belgian.",
+  "zh": "这里凡是念完学校的人，都与比利时人适用同一部法律受审。"
+ },
+ "te_annals46_ezan_arabic": {
+  "en": "The Call in Arabic",
+  "zh": "阿拉伯语宣礼"
+ },
+ "te_annals46_ezan_arabic_desc": {
+  "en": "The minarets are heard in Arabic again.",
+  "zh": "宣礼塔上又响起了阿拉伯语。"
+ },
+ "te_annals46_ezan_turkish": {
+  "en": "The Call in Turkish",
+  "zh": "土耳其语宣礼"
+ },
+ "te_annals46_ezan_turkish_desc": {
+  "en": "Calling to prayer in Arabic is still punished.",
+  "zh": "用阿拉伯语宣礼仍要受罚。"
+ },
+ "te_annals46_ezan_unpunished": {
+  "en": "A Law Nobody Enforces",
+  "zh": "无人执行的法律"
+ },
+ "te_annals46_ezan_unpunished_desc": {
+  "en": "The law forbids the call in Arabic, and the police don't hear it.",
+  "zh": "法律禁止阿拉伯语宣礼，而警察听不见。"
+ },
+ "te_annals46_gambling_banned": {
+  "en": "Gambling Banned",
+  "zh": "禁赌"
+ },
+ "te_annals46_gambling_banned_desc": {
+  "en": "The roulette wheels have been sold or sunk.",
+  "zh": "轮盘不是卖掉了，就是沉了底。"
+ },
+ "te_annals46_hardship_fund": {
+  "en": "War Hardship Fund",
+  "zh": "战争困难救济基金"
+ },
+ "te_annals46_hardship_fund_desc": {
+  "en": "A small fund helps those whom the war left with least.",
+  "zh": "一笔小基金帮助战争中损失得最惨的人。"
+ },
+ "te_annals46_home_rule": {
+  "en": "Faroese Home Rule",
+  "zh": "法罗自治"
+ },
+ "te_annals46_home_rule_desc": {
+  "en": "The islands keep most of their taxes and run their own affairs.",
+  "zh": "群岛保留大部分税款，自行管理内部事务。"
+ },
+ "te_annals46_infant_king": {
+  "en": "The Infant King",
+  "zh": "幼主"
+ },
+ "te_annals46_infant_king_desc": {
+  "en": "A small boy wears the crown, and no other country has recognized him.",
+  "zh": "一个小男孩戴着王冠，还没有别的国家承认他。"
+ },
+ "te_annals46_kingdom": {
+  "en": "A Kingdom Without a King",
+  "zh": "没有国王的王国"
+ },
+ "te_annals46_kingdom_desc": {
+  "en": "Spain is a kingdom by law, and its king is to be named later.",
+  "zh": "西班牙在法律上是王国，国王日后再指定。"
+ },
+ "te_annals46_labor_code": {
+  "en": "The Overseas Labor Code",
+  "zh": "海外劳动法典"
+ },
+ "te_annals46_labor_code_desc": {
+  "en": "The working week is 40 hours here, with paid leave and the right to bargain.",
+  "zh": "这里每周工作40小时，享有带薪假期和集体谈判权。"
+ },
+ "te_annals46_land_and_schools": {
+  "en": "Land and Schools for the Released",
+  "zh": "获释者的土地和学校"
+ },
+ "te_annals46_land_and_schools_desc": {
+  "en": "Communities once listed as criminal are getting fields and schoolrooms.",
+  "zh": "曾被列为罪犯的群体正在得到田地和教室。"
+ },
+ "te_annals46_leased": {
+  "en": "American Bases in Greenland",
+  "zh": "美国在格陵兰的基地"
+ },
+ "te_annals46_leased_desc": {
+  "en": "Foreign planes land in Greenland, and we learn of it afterward.",
+  "zh": "外国飞机在格陵兰降落，我们事后才知道。"
+ },
+ "te_annals46_let_them_go": {
+  "en": "The Faroes Let Go",
+  "zh": "放走法罗"
+ },
+ "te_annals46_let_them_go_desc": {
+  "en": "Denmark accepted a vote that it had lost by 161 papers.",
+  "zh": "丹麦接受了一场以161票之差输掉的投票。"
+ },
+ "te_annals46_letters_printed": {
+  "en": "The Minister’s Letters",
+  "zh": "部长的信件"
+ },
+ "te_annals46_letters_printed_desc": {
+  "en": "The minister gave the bishops' letters to the newspapers as he left.",
+  "zh": "部长离职时把主教们的来信交给了报纸。"
+ },
+ "te_annals46_licences": {
+  "en": "Fishing Licenses",
+  "zh": "捕鱼许可证"
+ },
+ "te_annals46_licences_desc": {
+  "en": "Foreign boats pay us to fish off our coast.",
+  "zh": "外国渔船向我们付钱，在我国近海捕鱼。"
+ },
+ "te_annals46_local_farmers": {
+  "en": "Loans to Local Farmers",
+  "zh": "当地农民贷款"
+ },
+ "te_annals46_local_farmers_desc": {
+  "en": "The farmers here have been lent money for seed, tools and wells.",
+  "zh": "这里的农民得到了购置种子、农具和打井的贷款。"
+ },
+ "te_annals46_means_test": {
+  "en": "Free Care for Poor Mothers",
+  "zh": "贫困母亲免费医疗"
+ },
+ "te_annals46_means_test_desc": {
+  "en": "Mothers and children are treated free if the family earns little.",
+  "zh": "家庭收入微薄的母亲和儿童免费就医。"
+ },
+ "te_annals46_men_said_no": {
+  "en": "The Men Said No",
+  "zh": "男人说不"
+ },
+ "te_annals46_men_said_no_desc": {
+  "en": "Swiss men voted against letting Swiss women vote.",
+  "zh": "瑞士男人投票反对让瑞士女人投票。"
+ },
+ "te_annals46_mothers_grants": {
+  "en": "Allowances for Mothers",
+  "zh": "母亲津贴"
+ },
+ "te_annals46_mothers_grants_desc": {
+  "en": "The state pays mothers for each child.",
+  "zh": "国家按子女人数向母亲发放津贴。"
+ },
+ "te_annals46_moved_north": {
+  "en": "Families in the High Arctic",
+  "zh": "高纬度北极地区的人家"
+ },
+ "te_annals46_moved_north_desc": {
+  "en": "Inuit families were landed on the northern islands and have not been taken home.",
+  "zh": "因纽特人家被送上北方岛屿，至今没有接回。"
+ },
+ "te_annals46_new_farms": {
+  "en": "Small Farms for Karelians",
+  "zh": "卡累利阿人的小农场"
+ },
+ "te_annals46_new_farms_desc": {
+  "en": "Karelians and veterans are clearing small farms of their own.",
+  "zh": "卡累利阿人和退伍军人正在开垦自己的小农场。"
+ },
+ "te_annals46_new_streets": {
+  "en": "Houses for Karelians",
+  "zh": "卡累利阿人的住房"
+ },
+ "te_annals46_new_streets_desc": {
+  "en": "Karelian farmers live in new streets in the towns and work in the factories.",
+  "zh": "卡累利阿农民住进了城镇的新街区，在工厂里做工。"
+ },
+ "te_annals46_nine": {
+  "en": "The Council of Nine",
+  "zh": "九人委员会"
+ },
+ "te_annals46_nine_desc": {
+  "en": "Nine people share the president's work, and three of them lost the election.",
+  "zh": "九个人分担总统的工作，其中三个是选输了的。"
+ },
+ "te_annals46_offenders_law": {
+  "en": "Watching Repeat Offenders",
+  "zh": "监视累犯"
+ },
+ "te_annals46_offenders_law_desc": {
+  "en": "The old list of criminal tribes is gone, and a new list of offenders has many of the same names.",
+  "zh": "旧的犯罪部落名单没有了，新的罪犯名单上有许多同样的名字。"
+ },
+ "te_annals46_oilseed_farms": {
+  "en": "The Kongwa Farms",
+  "zh": "孔瓜农场"
+ },
+ "te_annals46_oilseed_farms_desc": {
+  "en": "The last attempt worked, and groundnuts are shipped from here at last.",
+  "zh": "最后一次尝试成功了，这里终于运出了花生。"
+ },
+ "te_annals46_one_president": {
+  "en": "One President",
+  "zh": "一位总统"
+ },
+ "te_annals46_one_president_desc": {
+  "en": "The country kept its president when it might have had nine.",
+  "zh": "这个国家本可以有九位总统，结果还是保留了一位。"
+ },
+ "te_annals46_one_roll": {
+  "en": "One Roll Overseas",
+  "zh": "海外单一名册"
+ },
+ "te_annals46_one_roll_desc": {
+  "en": "Africans and settlers choose their deputies together, and those deputies now hold the balance in Paris.",
+  "zh": "非洲人和白人移民一起选举议员，这些议员如今在巴黎举足轻重。"
+ },
+ "te_annals46_own_losses": {
+  "en": "No Equalization",
+  "zh": "不搞负担均衡"
+ },
+ "te_annals46_own_losses_desc": {
+  "en": "The bombed out and the expelled were told to manage by themselves.",
+  "zh": "遭轰炸和被驱逐的人被告知自谋生路。"
+ },
+ "te_annals46_provinces": {
+  "en": "Overseas Provinces",
+  "zh": "海外省"
+ },
+ "te_annals46_provinces_desc": {
+  "en": "The colonies have been renamed, and our delegates can say that there are none.",
+  "zh": "殖民地改了名，我们的代表可以说一个殖民地也没有了。"
+ },
+ "te_annals46_scheme_kept": {
+  "en": "Free Care for Mothers",
+  "zh": "母亲免费医疗"
+ },
+ "te_annals46_scheme_kept_desc": {
+  "en": "Mothers and children are treated free, whatever the family earns.",
+  "zh": "母亲和儿童一律免费就医，不论家庭收入多少。"
+ },
+ "te_annals46_settled_soldiers": {
+  "en": "Moluccan Veterans Settled",
+  "zh": "摩鹿加老兵安家"
+ },
+ "te_annals46_settled_soldiers_desc": {
+  "en": "The Moluccan soldiers have houses, work and passports.",
+  "zh": "摩鹿加士兵有了房子、工作和护照。"
+ },
+ "te_annals46_shared_burden": {
+  "en": "Equalization of Burdens",
+  "zh": "负担均衡"
+ },
+ "te_annals46_shared_burden_desc": {
+  "en": "Owners whose property survived the war are paying half its value to those who lost theirs.",
+  "zh": "财产熬过战争的业主，正把其价值的一半付给失去财产的人。"
+ },
+ "te_annals46_shared_cabinet": {
+  "en": "A Shared Cabinet",
+  "zh": "联合内阁"
+ },
+ "te_annals46_shared_cabinet_desc": {
+  "en": "The king is home, and the Ranas share the ministries with his friends.",
+  "zh": "国王回来了，拉纳家族与国王的朋友们分掌各部。"
+ },
+ "te_annals46_sold": {
+  "en": "Greenland Sold",
+  "zh": "出售格陵兰"
+ },
+ "te_annals46_sold_desc": {
+  "en": "The government sold most of the kingdom's land for gold.",
+  "zh": "政府为了黄金卖掉了王国的大部分土地。"
+ },
+ "te_annals46_still_colonies": {
+  "en": "Colonies by Name",
+  "zh": "仍称殖民地"
+ },
+ "te_annals46_still_colonies_desc": {
+  "en": "We still call them colonies, and other delegates ask about them.",
+  "zh": "我们照旧称之为殖民地，别国代表不断追问。"
+ },
+ "te_annals46_stone_back": {
+  "en": "The Stone Returned",
+  "zh": "石头归位"
+ },
+ "te_annals46_stone_back_desc": {
+  "en": "The Stone of Scone is back in the Abbey, mended with cement.",
+  "zh": "斯昆石回到了教堂里，用水泥补过了。"
+ },
+ "te_annals46_stone_gone": {
+  "en": "The Stone in Scotland",
+  "zh": "留在苏格兰的石头"
+ },
+ "te_annals46_stone_gone_desc": {
+  "en": "The Stone of Scone is somewhere in Scotland, and nobody in London is looking for it.",
+  "zh": "斯昆石在苏格兰某处，伦敦没有人在找它。"
+ },
+ "te_annals46_strikes": {
+  "en": "Strikes for the Labor Code",
+  "zh": "争取劳动法典的罢工"
+ },
+ "te_annals46_strikes_desc": {
+  "en": "Dockers, railwaymen and plantation hands stop work again and again.",
+  "zh": "码头工人、铁路工人和种植园雇工一次又一次停工。"
+ },
+ "te_annals46_struck_off": {
+  "en": "Struck Off the Register",
+  "zh": "从登记簿上勾销"
+ },
+ "te_annals46_struck_off_desc": {
+  "en": "Thirteen million people no longer report to the police.",
+  "zh": "一千三百万人不再向警察报到。"
+ },
+ "te_annals46_talks_in_estoril": {
+  "en": "Talks With Don Juan",
+  "zh": "与唐胡安会谈"
+ },
+ "te_annals46_talks_in_estoril_desc": {
+  "en": "Envoys have been seen at the house of the royal heir in Portugal.",
+  "zh": "有人看见特使出入王位继承人在葡萄牙的住所。"
+ },
+ "te_annals46_termination": {
+  "en": "Termination",
+  "zh": "终止承认"
+ },
+ "te_annals46_termination_desc": {
+  "en": "Tribes named by Congress are losing their recognition, and their land can be sold.",
+  "zh": "被国会点名的部落正在失去联邦承认，其土地可以出售。"
+ },
+ "te_annals46_the_card": {
+  "en": "Equality by Inspection",
+  "zh": "家访定平等"
+ },
+ "te_annals46_the_card_desc": {
+  "en": "Congolese who want equal rights must first show an official their kitchen.",
+  "zh": "想要平等权利的刚果人，得先请官员看看自家的厨房。"
+ },
+ "te_annals46_three_miles": {
+  "en": "Three Miles of Sea",
+  "zh": "三海里海域"
+ },
+ "te_annals46_three_miles_desc": {
+  "en": "Foreign fleets fish just outside the three miles that we claim.",
+  "zh": "外国船队就在我们主张的三海里外捕鱼。"
+ },
+ "te_annals46_treaty_greenland": {
+  "en": "The Greenland Bases",
+  "zh": "格陵兰基地"
+ },
+ "te_annals46_trial_plot": {
+  "en": "Groundnut Trial Farm",
+  "zh": "花生试验农场"
+ },
+ "te_annals46_trial_plot_desc": {
+  "en": "Agricultural officers are finding out what grows here.",
+  "zh": "农业官员正在摸索这里能长什么。"
+ },
+ "te_annals46_tt_ask_for_bases": {
+  "en": "Denmark will be asked to lease the land around the bases. If it agrees, we pay.",
+  "zh": "我们将要求丹麦出租基地周围的土地。如果丹麦同意，由我们付款。"
+ },
+ "te_annals46_tt_ask_nothing": {
+  "en": "Denmark keeps Greenland and isn't asked.",
+  "zh": "丹麦保有格陵兰，我们不向它提出要求。"
+ },
+ "te_annals46_tt_ask_to_buy": {
+  "en": "Denmark will be asked to sell Greenland, or to lease the bases. If it agrees, we pay.",
+  "zh": "我们将要求丹麦出售格陵兰，或出租基地。如果丹麦同意，由我们付款。"
+ },
+ "te_annals46_tt_greenland_sold": {
+  "en": "#v Greenland#! becomes American.",
+  "zh": "#v 格陵兰#!归美国所有。"
+ },
+ "te_annals46_tt_groundnuts": {
+  "en": "In four years we will see what came of it.",
+  "zh": "四年后见分晓。"
+ },
+ "te_annals46_tt_no_rolls": {
+  "en": "The voting rules overseas stay as they are.",
+  "zh": "海外的投票规则保持不变。"
+ },
+ "te_annals46_tt_one_roll": {
+  "en": "Settlers and Africans vote for the same deputies everywhere.",
+  "zh": "各地的白人移民和非洲人选举相同的议员。"
+ },
+ "te_annals46_tt_two_rolls": {
+  "en": "In Equatorial Africa, Cameroon and Madagascar the settlers vote for deputies of their own. West Africa and Togo have one roll.",
+  "zh": "在赤道非洲、喀麦隆和马达加斯加，白人移民单独选举自己的议员。西非和多哥只用一本名册。"
+ },
+ "te_annals46_two_hundred_miles": {
+  "en": "Two Hundred Miles of Sea",
+  "zh": "两百海里海域"
+ },
+ "te_annals46_two_hundred_miles_desc": {
+  "en": "Foreign boats are told to leave, as far out as our one patrol boat can go.",
+  "zh": "在我们唯一那艘巡逻艇到得了的范围内，外国渔船被勒令离开。"
+ },
+ "te_annals46_winners_council": {
+  "en": "The Winners’ Council",
+  "zh": "胜者委员会"
+ },
+ "te_annals46_winners_council_desc": {
+  "en": "The winning party fills all nine seats, and the other half of the country has none.",
+  "zh": "九个席位全归胜选党，国家的另一半一席也没有。"
+ },
+ "te_annals46_written_off": {
+  "en": "The Groundnut Scandal",
+  "zh": "花生丑闻"
+ },
+ "te_annals46_written_off_desc": {
+  "en": "The government spent a fortune on peanuts and has none to show.",
+  "zh": "政府在花生上花了一大笔钱，什么也拿不出来。"
+ }
+}

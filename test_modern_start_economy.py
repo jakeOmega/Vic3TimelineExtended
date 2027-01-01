@@ -433,6 +433,56 @@ class ModernEconomyTest(EconomyTest):
                     cls.places[state, m[1]] += n
                     cls.sites[tag, state, m[1]] += n
 
+    def may_use(self, zone, group):
+        """The methods of a group that a country may use."""
+        economy = self.tools["build_economy"]
+        entry = economy.game()["PM Groups"].get(group)
+        known = [(n, economy.method(n)) for n in economy.plain(entry, "production_methods")] if entry else []
+        return [n for n, m in known if set(m.techs) <= zone.techs and (not m.laws or zone.laws & set(m.laws))
+                and not zone.laws & set(m.barred) and not m.special]
+
+    def test_somebody_chose_every_opening_method(self):
+        """Without one in its file a building opens on the first method of each group: no organized training, no canning, private owners.
+        Jake found several of those in January 2027. Each is set in the files, or named with its reason in UNCHOSEN."""
+        economy = self.tools["build_economy"]
+        zones = {z.owner: z for z in economy.zones()}
+        left: Counter = Counter()
+        for path in sorted((MOD / "common").rglob("*.txt")):
+            tag = ""
+            for part in re.split(r"(?=region_state:\w+ = \{|create_building = \{)", path.read_text(encoding="utf-8-sig")):
+                if m := re.match(r"region_state:(\w+)", part):
+                    tag = m[1]
+                elif m := re.match(r'create_building = \{\s*building = "?(building_\w+)', part):
+                    chosen = {a or b for a, b in re.findall(r'"([\w-]+)"|\b(pm_[\w-]+)', part)}
+                    zone = zones.get(tag, zones["USA"])
+                    for group in economy.plain(economy.game()["Buildings"][m[1]], "production_method_groups"):
+                        options = self.may_use(zone, group)
+                        if len(options) > 1 and not chosen & set(options) and "$PM$" not in part:
+                            left[m[1]] += 1
+        self.assertEqual({}, {b: n for b, n in left.items() if b not in economy.UNCHOSEN})
+
+    def test_what_the_game_puts_up_itself_is_named(self):
+        """Barracks, headquarters and the like stand in no file of ours."""
+        economy = self.tools["build_economy"]
+        usa = next(z for z in economy.zones() if z.owner == "USA")
+        for building in economy.UNCHOSEN:
+            with self.subTest(building):
+                groups = economy.plain(economy.game()["Buildings"][building], "production_method_groups")
+                self.assertTrue(any(len(self.may_use(usa, g)) > 1 for g in groups) or "headquarter" in building)
+
+    def test_universities_teach_as_laws_allow(self):
+        """Military research makes nothing more for its soldiers and officers, and was there only as the last in the list."""
+        found = Counter(re.findall(r"pm_(military_research|secular_academia|religious_academia)\b",
+                                   "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))))
+        self.assertEqual(0, found["military_research"])
+        self.assertGreater(found["secular_academia"], found["religious_academia"])
+
+    def test_shipyards_sell_what_the_plan_counts(self):
+        """The naval focus sells a fifth fewer ships, which the plan doesn't know: by December of the thirty-fifth test game they were short."""
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
+        self.assertIn("pm_focus_balanced_production", text)
+        self.assertNotIn("pm_focus_naval_production", text)
+
     def test_town_centers_are_counted_as_the_game_counts_them(self):
         """Measured in the February save of the twenty-ninth test game: urbanization a level of a town center."""
         size = self.tools["build_economy"].town_size

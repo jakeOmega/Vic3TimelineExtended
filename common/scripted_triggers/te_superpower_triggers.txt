@@ -59,13 +59,21 @@ te_spr_detente_with = {
 # ---- what one of the two is doing to the other --------------------------------
 # Scope: one of the two, with scope:te_spr_foe the other.
 
+# Send Arms against the other or a friend of it, or Arm the Rebels inside one.
+# proxy_war.md clears either record once the war, the rebellion or the pact is over.
 te_spr_does_arms = {
-	has_variable = te_px_client
-	var:te_px_enemy ?= {
-		OR = {
-			this = scope:te_spr_foe
-			te_px_stands_with = { US = scope:te_spr_foe }
+	OR = {
+		AND = {
+			has_variable = te_px_client
+			var:te_px_enemy ?= { te_spr_foe_or_friend = yes }
 		}
+		var:te_px_rb_against ?= { te_spr_foe_or_friend = yes }
+	}
+}
+te_spr_foe_or_friend = {
+	OR = {
+		this = scope:te_spr_foe
+		te_px_stands_with = { US = scope:te_spr_foe }
 	}
 }
 
@@ -110,15 +118,26 @@ te_spr_free = {
 	is_secessionist = no
 	NOT = { is_country_type = decentralized }
 	is_in_power_bloc = no
+	te_spr_occupied = no
 	te_spr_no_pact = yes
 }
 
+# Scope: country. One of the two occupies it after a Regime Change (occupation.md).
+# It is no subject then, and no freer than one. False while that system is off.
+te_spr_occupied = {
+	te_occ_stands = yes
+	var:te_occ_power ?= { has_variable = te_spr_is }
+}
+
+# An organization for defense binds as a defensive pact does (organizations.md).
 te_spr_no_pact = {
 	NOR = {
 		has_treaty_alliance_with = { TARGET = global_var:te_spr_a }
 		has_treaty_defensive_pact_with = { TARGET = global_var:te_spr_a }
+		te_io_defends_with = { TARGET = global_var:te_spr_a }
 		has_treaty_alliance_with = { TARGET = global_var:te_spr_b }
 		has_treaty_defensive_pact_with = { TARGET = global_var:te_spr_b }
+		te_io_defends_with = { TARGET = global_var:te_spr_b }
 	}
 }
 
@@ -160,6 +179,44 @@ te_spr_has_tie_with = {
 te_spr_has_council = {
 	has_variable = te_io_o_con
 	var:te_io_o_con ?= { var:te_io_b ?= 4 }
+}
+
+# ---- courting ----------------------------------------------------------------------
+
+# Scope: country, a rivalry running. $BY$, a saved scope or ROOT and one of the two,
+# may court it: non-aligned, at war with neither, and $BY$ doesn't refuse its
+# government (coups_recognition.md).
+te_spr_courtable = {
+	has_variable = te_spr_na
+	NOR = {
+		has_war_with = global_var:te_spr_a
+		has_war_with = global_var:te_spr_b
+	}
+	NOT = { te_rec_refused_by = { WHO = $BY$ } }
+}
+
+# te_spr.3 and .4 wait up to three months for an answer. They close, and do nothing, once
+# these no longer hold: the rivalry over, one of the two gone or replaced by its
+# revolution, the neutral gone or no longer one.
+# ROOT = the one asked to court scope:te_spr_n.
+te_spr_court_stands = {
+	te_spr_runs = yes
+	var:te_spr_foe ?= scope:te_spr_ahead
+	scope:te_spr_ahead ?= { is_country_alive = yes }
+	scope:te_spr_n ?= {
+		is_country_alive = yes
+		te_spr_courtable = { BY = ROOT }
+	}
+}
+# ROOT = the neutral that scope:te_spr_presser leans on.
+te_spr_press_stands = {
+	te_spr_runs = yes
+	scope:te_spr_presser ?= {
+		is_country_alive = yes
+		var:te_spr_foe ?= scope:te_spr_ahead
+	}
+	scope:te_spr_ahead ?= { is_country_alive = yes }
+	te_spr_courtable = { BY = scope:te_spr_presser }
 }
 
 # ---- a summit --------------------------------------------------------------------

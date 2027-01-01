@@ -58,6 +58,10 @@ class EmbargoTest(unittest.TestCase):
         pact, theirs = ours["pact"][1], vanilla["pact"][1]
         self.assertIn("te_sx_act_holds", json.dumps(pact.pop("actor_can_break")))
         self.assertIn("te_sx_stands", json.dumps(ours["ai"][1]["will_break"][1].pop("NOT")))
+        # What the pact waives for a cause, the AI's everyday proposal still asks: it embargoed a communist ally (2026-12-31).
+        propose = ours["ai"][1]["will_propose"][1]
+        self.assertEqual(propose.pop("scope:target_country.relations:root"), ["<=", "relations_threshold:poor"])
+        self.assertEqual(propose.pop("has_diplomatic_relevance"), ["=", "scope:target_country"])
         need, need_vanilla = pact.pop("requirement_to_maintain"), theirs["requirement_to_maintain"]
         self.assertEqual(len(need), len(need_vanilla))
         changed = [json.dumps(b) for a, b in zip(need, need_vanilla) if a != b]
@@ -151,6 +155,13 @@ class UpkeepTest(unittest.TestCase):
             self.assertEqual(len(re.findall(rf"name = {name} multiplier", everywhere)), 1)
             body = block(EFFECTS, home)
             self.assertLess(body.index(f"remove_modifier = {name}"), body.index(f"name = {name} multiplier"))
+
+    def test_the_refund_runs_once_in_an_effect(self):
+        """Two in one effect leave two copies, since has_modifier doesn't see the first."""
+        calls = {name for name in re.findall(r"(?m)^(te_sx_\w+) = \{", EFFECTS) if "te_sx_refund = yes" in block(EFFECTS, name)}
+        self.assertEqual(calls, {"te_sx_maker_month"})
+        self.assertEqual(block(EFFECTS, "te_sx_maker_month").count("te_sx_refund = yes"), 1)
+        self.assertIn("id = te_sx_events.5 days = 1", block(EFFECTS, "te_sx_record"))
 
     def test_a_quarter_is_left_to_pay(self):
         """The pact costs twice te_io_joint_cover (JointEmbargoTest)."""

@@ -73,6 +73,57 @@ te_ops_rival_here = {
 	}
 }
 
+# Scope: country. An open plot or purge still has both its sides. The game may have seated
+# the rival over the leader's head, at an election or a reform of the government: the
+# party puts the leader back in two days (.8, .13), so that alone settles no plot.
+te_ops_plot_stands = {
+	OR = {
+		te_ops_rival_here = yes
+		AND = {
+			has_variable = te_ops_rival
+			save_temporary_scope_as = te_ops_here
+			var:te_ops_rival ?= {
+				is_ruler_of_own_country = yes
+				owner ?= scope:te_ops_here
+			}
+			te_ops_leader_here = yes
+		}
+	}
+}
+
+# Scope: country. The leader the pillars belong to is alive and here, in office or not.
+te_ops_leader_here = {
+	any_scope_character = {
+		has_variable = te_ops_leads
+		is_character_alive = yes
+		is_in_exile_pool = no
+		is_in_void = no
+	}
+}
+
+# Scope: country. The vote against the leader (.6) still has both the one the party chose
+# and the one it passed over. Who rules meanwhile doesn't matter: a reform of the
+# government may seat a third.
+te_ops_vote_stands = {
+	has_variable = te_ops_chosen
+	save_temporary_scope_as = te_ops_here
+	var:te_ops_chosen ?= {
+		is_character_alive = yes
+		is_in_exile_pool = no
+		is_in_void = no
+		owner ?= scope:te_ops_here
+	}
+	te_ops_leader_here = yes
+}
+
+# Scope: country. An election or a death is being settled.
+te_ops_changing = {
+	OR = {
+		has_variable = te_ops_awaiting
+		has_variable = te_ops_mourning
+	}
+}
+
 # Scope: country. The laws let the state execute its own.
 te_ops_may_execute = {
 	OR = {
@@ -101,15 +152,10 @@ te_ops_leader_passed_over = {
 	var:te_ops_months >= 1 # not on the day the entry opened: a start date may still be seating its rulers
 	exists = ruler
 	ruler = { NOT = { has_variable = te_ops_leads } }
-	NOT = { has_variable = te_ops_awaiting }
+	te_ops_changing = no
 	NOT = { has_variable = keep_current_ruler_var }
 	NOT = { has_variable = te_ops_own_succession } # REVIEWED 2026-12-25: a companion mod's start date sets it; docs/systems/mod_systems/one_party_leadership.md
-	any_scope_character = {
-		has_variable = te_ops_leads
-		is_character_alive = yes
-		is_in_exile_pool = no
-		is_in_void = no
-	}
+	te_ops_leader_here = yes
 }
 
 # Scope: country. The base game's coup is running or being announced. It has its
@@ -129,7 +175,7 @@ te_ops_coup_on = {
 te_ops_busy = {
 	OR = {
 		te_ops_coup_on = yes
-		has_variable = te_ops_awaiting
+		te_ops_changing = yes
 		has_variable = te_ops_plot_open
 	}
 }

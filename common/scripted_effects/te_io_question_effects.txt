@@ -9,7 +9,7 @@
 # On the Church:
 #   te_io_qus                   the questions that have come up, a container each (tag te_io_question): te_io_qu_id the
 #                               number, and for the page te_io_qu_ra the answer, te_io_qu_ry the year, te_io_qu_rs it is
-#                               before a council
+#                               before a council; te_io_qu_rp the pope (te_io_po_id) whose council answered it
 #   te_io_qu_c                  the question before the council, te_io_qu_t the months it still sits,
 #   te_io_qu_v1, te_io_qu_v2    how many cardinals say yes and no, te_io_qu_pv what the pope says
 #   te_io_qu_z                  months until the next can be called
@@ -196,6 +196,18 @@ te_io_qu_open = {
 			te_io_qu_brief = yes
 			trigger_event = { id = te_io_pope_events.11 }
 		}
+		# The pope's own country says what he does, whatever its laws.
+		else_if = {
+			limit = {
+				te_io_ch_leads = yes
+				scope:te_io_o.var:te_io_qu_pv ?= 1
+			}
+			te_io_qu_back = { V = 1 }
+		}
+		else_if = {
+			limit = { te_io_ch_leads = yes }
+			te_io_qu_back = { V = 2 }
+		}
 		else_if = {
 			limit = { te_io_qu_home > 0 }
 			te_io_qu_back = { V = 1 }
@@ -286,13 +298,16 @@ te_io_qu_close = {
 	te_io_qu_shut = yes
 	set_variable = { name = te_io_qu_z value = 96 }
 }
-# The answer is written down, if $Q$ was the question. Scope: the Church.
+# The answer is written down, if $Q$ was the question. Scope: the Church, saved as te_io_o.
 te_io_qu_write = {
 	if = {
 		limit = { var:te_io_qu_c = $Q$ }
 		set_global_variable = { name = te_io_qu_a_$Q$ value = var:te_io_qu_r }
 		set_global_variable = { name = te_io_qu_y_$Q$ value = year }
 		te_io_qu_watch = { Q = $Q$ }
+		var:te_io_qu_up_$Q$ ?= {
+			set_variable = { name = te_io_qu_rp value = scope:te_io_o.var:te_io_po_id }
+		}
 	}
 }
 # Nothing is left of the council. Scope: the Church.

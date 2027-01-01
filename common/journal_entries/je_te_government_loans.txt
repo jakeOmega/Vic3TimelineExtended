@@ -38,6 +38,7 @@ je_te_government_loans = {
 	scripted_button = te_ln_pay_off_button
 	scripted_button = te_ln_terms_button
 	scripted_button = te_ln_repudiate_button
+	scripted_button = te_ln_forgive_button
 
 	outcome = {
 		flags = { hidden invalid_outcome }

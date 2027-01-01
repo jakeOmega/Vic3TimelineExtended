@@ -53,6 +53,7 @@ te_io_rc_sgui = {
 						te_io_rc_can_move = yes
 					}
 					save_scope_as = te_io_mover
+					te_io_chair_debt = yes
 					te_io_rc_move = yes
 				}
 			}
