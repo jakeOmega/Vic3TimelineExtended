@@ -302,6 +302,15 @@ class PageTest(unittest.TestCase):
         self.assertIn("te_io_why_agency = {", IO_VALUES)
         self.assertIn("te_io_why_agency", LOC["te_io_why_agency"])
 
+    def test_the_notice_of_a_milestone_stands_while_it_waits(self):
+        """te_io_ev_* is rewritten by the next organization's news, and named another one in the first game (2027-01-01)."""
+        texts = [LOC[key] for key in LOC if key.startswith("te_io_events.15.")]
+        self.assertTrue(texts)
+        for text in texts:
+            self.assertNotIn("te_io_ev_", text)
+        self.assertIn("te_io_sa_won'", LOC["te_io_events.15.a_tt"])
+        self.assertIn("name = te_io_sa_won ", flat(block(EFFECTS, "te_io_sa_award")))
+
 
 if __name__ == "__main__":
     unittest.main()
