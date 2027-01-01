@@ -461,6 +461,12 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **Oil on its real fields** (from January 1, 2027, unplayed). America, Canada and Britain start with rigs only in the states of
+  `data/oil_fields.csv`. In a save from January 1951, Canada should pump 1 to 3% of the world's oil (15.4% in game T), none of it in
+  Ontario unless the game found oil there since. Canada's GDP per person, 1.65 to 2.19 times its real place among the countries in games S and T, should
+  come down. Is oil in America or Britain's market dearer in 1947 than in those games?
+- **Electricity by state** (from January 1, 2027, unplayed). In a save from early 1946, Britain's railways should be a mix of diesel and
+  electric trains as planned (`te_late_start_power_on`), not nearly all electric. Brazil, 1.2 to 1.5 times too rich in every game, should come down.
 - **Volkswagen and Bayer in 1949** (game U, January 1, 2027: Volkswagen came back and stood in 1955, Bayer and the steel trust didn't,
   because West Germany had six companies of seven; fixed the same day, unplayed). The line `founded again in West Germany` should come for
   all three as the zones join, and all three should stand a year later with at least five levels. No line `West Germany has more companies
