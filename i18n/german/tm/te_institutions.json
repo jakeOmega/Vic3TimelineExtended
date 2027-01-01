@@ -31,6 +31,10 @@
   "en": "No [GetInstitutionType('institution_ministry_of_the_environment').GetName]",
   "de": "Kein [GetInstitutionType('institution_ministry_of_the_environment').GetName]"
  },
+ "institution_health_system_hhs": {
+  "en": "Department of Health and Human Services",
+  "de": "Ministerium für Gesundheit und Soziale Dienste"
+ },
  "institution_migration_controls": {
   "en": "Migration Controls",
   "de": "Migrationskontrollen"
@@ -126,6 +130,10 @@
  "institution_ministry_of_intelligence_and_security_agency": {
   "en": "National Intelligence Agency",
   "de": "Nationaler Nachrichtendienst"
+ },
+ "institution_ministry_of_intelligence_and_security_cia": {
+  "en": "Central Intelligence Agency",
+  "de": "Central Intelligence Agency"
  },
  "institution_ministry_of_intelligence_and_security_committee": {
   "en": "Committee for State Security",
@@ -362,5 +370,13 @@
  "institution_national_bank_state_bank": {
   "en": "State Bank",
   "de": "Staatsbank"
+ },
+ "institution_schools_department": {
+  "en": "Department of Education",
+  "de": "Bildungsministerium"
+ },
+ "institution_workplace_safety_osha": {
+  "en": "OSHA",
+  "de": "OSHA"
  }
 }

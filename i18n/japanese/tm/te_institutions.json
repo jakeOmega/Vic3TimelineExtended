@@ -31,6 +31,10 @@
   "en": "No [GetInstitutionType('institution_ministry_of_the_environment').GetName]",
   "ja": "[GetInstitutionType('institution_ministry_of_the_environment').GetName]なし"
  },
+ "institution_health_system_hhs": {
+  "en": "Department of Health and Human Services",
+  "ja": "保健福祉省"
+ },
  "institution_migration_controls": {
   "en": "Migration Controls",
   "ja": "移住規制"
@@ -126,6 +130,10 @@
  "institution_ministry_of_intelligence_and_security_agency": {
   "en": "National Intelligence Agency",
   "ja": "国家情報局"
+ },
+ "institution_ministry_of_intelligence_and_security_cia": {
+  "en": "Central Intelligence Agency",
+  "ja": "中央情報局"
  },
  "institution_ministry_of_intelligence_and_security_committee": {
   "en": "Committee for State Security",
@@ -362,5 +370,13 @@
  "institution_national_bank_state_bank": {
   "en": "State Bank",
   "ja": "国家銀行"
+ },
+ "institution_schools_department": {
+  "en": "Department of Education",
+  "ja": "教育省"
+ },
+ "institution_workplace_safety_osha": {
+  "en": "OSHA",
+  "ja": "OSHA"
  }
 }

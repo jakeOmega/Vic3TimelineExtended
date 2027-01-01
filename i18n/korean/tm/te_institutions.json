@@ -31,6 +31,10 @@
   "en": "No [GetInstitutionType('institution_ministry_of_the_environment').GetName]",
   "ko": "[GetInstitutionType('institution_ministry_of_the_environment').GetName] 없음"
  },
+ "institution_health_system_hhs": {
+  "en": "Department of Health and Human Services",
+  "ko": "보건복지부"
+ },
  "institution_migration_controls": {
   "en": "Migration Controls",
   "ko": "이주 통제"
@@ -126,6 +130,10 @@
  "institution_ministry_of_intelligence_and_security_agency": {
   "en": "National Intelligence Agency",
   "ko": "국가정보원"
+ },
+ "institution_ministry_of_intelligence_and_security_cia": {
+  "en": "Central Intelligence Agency",
+  "ko": "중앙정보국"
  },
  "institution_ministry_of_intelligence_and_security_committee": {
   "en": "Committee for State Security",
@@ -362,5 +370,13 @@
  "institution_national_bank_state_bank": {
   "en": "State Bank",
   "ko": "국가은행"
+ },
+ "institution_schools_department": {
+  "en": "Department of Education",
+  "ko": "교육부"
+ },
+ "institution_workplace_safety_osha": {
+  "en": "OSHA",
+  "ko": "OSHA"
  }
 }

@@ -43,6 +43,11 @@ te_covert_agency_name = {
 		}
 		localization_key = te_covert_agency_name_council
 	}
+	# The same test as the institution's own name (extra_institutions.txt), so the two agree.
+	text = {
+		trigger = { c:USA ?= THIS OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } }
+		localization_key = te_covert_agency_name_american
+	}
 	text = {
 		trigger = {
 			OR = {

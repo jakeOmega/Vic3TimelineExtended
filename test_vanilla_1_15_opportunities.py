@@ -295,6 +295,21 @@ class InstitutionNamesTest(unittest.TestCase):
                 for key in keys:
                     self.assertTrue(key.startswith(name + "_") and key in loc, key)
 
+    def test_the_american_republic_has_its_own_names(self):
+        """Owner, 2026-12-31: the CIA, Health and Human Services, the Department of Education and OSHA."""
+        text = _strip_comments(_text("common/institutions/extra_institutions.txt"))
+        names = _strip_comments(_text("common/customizable_localization/te_national_names_custom_loc.txt"))
+        loc = _all_loc()
+        rule = re.search(r"trigger = (\{.*\})\s+localization_key = te_covert_agency_name_american", names).group(1)
+        self.assertIn("c:USA ?= THIS", rule)
+        for key in ("institution_ministry_of_intelligence_and_security_cia", "institution_health_system_hhs",
+                    "institution_schools_department", "institution_workplace_safety_osha"):
+            with self.subTest(key=key):
+                self.assertIn(key, loc)
+                self.assertRegex(text, rf"desc = {key}\s+trigger = {re.escape(rule)}")
+        keys = re.findall(r"desc = (\w+)", _top(text, "institution_ministry_of_intelligence_and_security"))
+        self.assertEqual([k.rsplit("_", 1)[1] for k in keys], ["committee", "directorate", "cia", "agency"])
+
     def test_the_laws_it_reads_exist(self):
         text = _strip_comments(_text("common/institutions/extra_institutions.txt"))
         laws = set(re.findall(r"law_type:(\w+)", text))

@@ -31,6 +31,10 @@
   "en": "No [GetInstitutionType('institution_ministry_of_the_environment').GetName]",
   "ru": "Отсутствует: [GetInstitutionType('institution_ministry_of_the_environment').GetName]"
  },
+ "institution_health_system_hhs": {
+  "en": "Department of Health and Human Services",
+  "ru": "Министерство здравоохранения и социальных служб"
+ },
  "institution_migration_controls": {
   "en": "Migration Controls",
   "ru": "Миграционный контроль"
@@ -126,6 +130,10 @@
  "institution_ministry_of_intelligence_and_security_agency": {
   "en": "National Intelligence Agency",
   "ru": "Национальное разведывательное управление"
+ },
+ "institution_ministry_of_intelligence_and_security_cia": {
+  "en": "Central Intelligence Agency",
+  "ru": "Центральное разведывательное управление"
  },
  "institution_ministry_of_intelligence_and_security_committee": {
   "en": "Committee for State Security",
@@ -362,5 +370,13 @@
  "institution_national_bank_state_bank": {
   "en": "State Bank",
   "ru": "Государственный банк"
+ },
+ "institution_schools_department": {
+  "en": "Department of Education",
+  "ru": "Министерство образования"
+ },
+ "institution_workplace_safety_osha": {
+  "en": "OSHA",
+  "ru": "OSHA"
  }
 }
