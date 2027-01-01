@@ -90,6 +90,7 @@ te_late_start_led_by_president = {
 	OR = {
 		c:CZH ?= this
 		c:FIN ?= this
+		c:HUN ?= this
 		c:IDN ?= this
 		c:LEB ?= this
 		c:POL ?= this
