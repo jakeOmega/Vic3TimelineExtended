@@ -50,6 +50,7 @@ CONVENTIONS_KEPT = {1: 1864, 2: 1929, 3: 1949}
 ITER_WORK, ITER_STATE, ITER_BILL, ITER_PAID = 6, "s:STATE_PROVENCE.region_state:FRA", 10_000_000, 0.6
 # Percent of the cost: Europe's, and each other signatory's. France gives a fifth of Europe's as the host, and the EU's budget the rest
 ITER_EUROPE, ITER_OTHERS, ITER_HOST = 45.4, {tag: 9.1 for tag in ("USA", "RUS", "CHI", "JAP", "SKO", "BHT")}, 0.2
+ITER_YEARS = 20  # the whole bill is spread over these, not the main mod's four: eight are left, to 2034, when it is to begin
 ITER_BACK = "SWI"  # what it paid until 2020 isn't counted
 # A membership of "all" takes whoever may sit. The start has 202 countries, and a few may be subjects or gone when it is checked
 NEARLY_ALL = 190
@@ -227,6 +228,7 @@ def project(row: dict[str, str]) -> list[str]:
     if row["purpose"] != "project":
         return []
     return [f"\t\t\tset_variable = {{ name = te_io_jps value = {ITER_STATE} }}", f"\t\t\tset_variable = {{ name = te_io_jpb value = {ITER_BILL} }}",
+            f"\t\t\tset_variable = {{ name = te_io_jpn value = {ITER_YEARS} }}",
             f"\t\t\tset_variable = {{ name = te_io_jpd value = {sum(iter_payments(row).values())} }}"]
 
 

@@ -128,14 +128,23 @@ te_io_jp_wealth = {
 	}
 	min = 1
 }
-# One share, in thousandths of an economy a year: the bill over te_io_jp_years, or the most they can be asked for. With nobody
+# The years the whole bill is spread over: a start may give a work already under way more of them (te_io_jpn). Scope: organization.
+te_io_jp_span = {
+	value = te_io_jp_years
+	if = {
+		limit = { has_variable = te_io_jpn }
+		value = var:te_io_jpn
+	}
+	min = te_io_jp_years
+}
+# One share, in thousandths of an economy a year: the bill over te_io_jp_span, or the most they can be asked for. With nobody
 # paying it is 0. Scope: organization, saved as te_io_o.
 te_io_jp_rate = {
 	value = 0
 	if = {
 		limit = { te_io_jp_pledged > 0 }
 		value = var:te_io_jpb
-		divide = te_io_jp_years
+		divide = te_io_jp_span
 		divide = {
 			value = te_io_jp_pledged
 			min = 1
