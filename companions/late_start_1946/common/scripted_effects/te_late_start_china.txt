@@ -314,6 +314,7 @@ te_china_1946_war_begins = {
 		set_global_variable = { name = te_china_1946_stretch_clock value = yes days = 120 }
 		te_china_1946_war_modifiers = yes
 		add_contextless_journal_entry = je_te_china_1946_war
+		te_ls_world_tell = { EVENT = te_ls_world.1 KNOWS = te_ls_knows_of_china }
 		debug_log = "TE_SELF_CHECK OK late_start_china_war date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
@@ -774,6 +775,7 @@ te_china_1946_one_government = {
 te_china_1946_end = {
 	set_global_variable = { name = te_china_1946_phase value = 4 }
 	set_global_variable = { name = te_china_1946_ending value = $ENDING$ }
+	te_ls_world_china_ends = yes
 	debug_log = "TE_LATE_START China ending=$ENDING$ strain=[GetGlobalVariable('te_china_1946_strain').GetValue|0] war_months=[GetGlobalVariable('te_china_1946_war_months').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	c:CHI ?= {
 		if = {
