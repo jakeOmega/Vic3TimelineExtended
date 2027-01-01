@@ -51,13 +51,7 @@ amendment_habeas_corpus_suspension = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_secret_police
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_secret_police }
 	}
 
 	can_repeal = {
@@ -106,13 +100,7 @@ amendment_judicial_elections = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_universal_suffrage
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_universal_suffrage }
 	}
 
 	can_repeal = {
@@ -158,13 +146,7 @@ amendment_mixed_commercial_courts = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_free_trade
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_free_trade }
 	}
 
 	can_repeal = {
@@ -209,13 +191,7 @@ amendment_jury_trials = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_guaranteed_liberties
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_guaranteed_liberties }
 	}
 
 	can_repeal = {
@@ -260,13 +236,7 @@ amendment_military_tribunals = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_outlawed_dissent
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_outlawed_dissent }
 	}
 
 	can_repeal = {
@@ -316,13 +286,7 @@ amendment_peoples_tribunals = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_single_party_state
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_single_party_state }
 	}
 
 	can_repeal = {
@@ -370,13 +334,7 @@ amendment_human_in_the_loop = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_strong_privacy_rights
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_strong_privacy_rights }
 	}
 
 	can_repeal = {
