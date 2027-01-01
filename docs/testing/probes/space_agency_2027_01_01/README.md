@@ -21,7 +21,7 @@ In `~/src/Vic3TimelineExtended-qa` (`git status` first; someone's uncommitted wo
 4. `*_1957.4.1.v3` from `C:\vic3te-data\nuclear_war_save_1957` copied into `save games` as `te_qa_copy_agency_19570401.v3`; `cmp` the two.
 
 ## Start
-`python3 -m game_qa start --permission "..." --as FRA --slow-load 3 --owner-confirmed-busy --unresponsive-s 120 --capture --save te_qa_copy_agency_19570401 --add-mod 'C:\vic3te-data\variants\agency' --add-mod 'C:\vic3te-data\variants\agency_1946' --add-mod 'C:\vic3te-data\variants\agency_console'` and one `--setup NAME=FILE` for each file in `setups/` (twelve). Drop `--capture` if the verb refuses it beside the console folder.
+`python3 -m game_qa start --permission "..." --as FRA --slow-load 3 --owner-confirmed-busy --unresponsive-s 120 --capture --save te_qa_copy_agency_19570401 --add-mod 'C:\vic3te-data\variants\agency' --add-mod 'C:\vic3te-data\variants\agency_1946' --add-mod 'C:\vic3te-data\variants\agency_console'` and one `--setup NAME=FILE` for each `.txt` file beside this one (twelve). Drop `--capture` if the verb refuses it beside the console folder.
 The save came from main 3b318796, which is older than this branch. If it won't load on this build, report it; don't try another save.
 
 ## Steps
@@ -46,7 +46,7 @@ France is the player's member, Britain the host, Italy the AI member. After ever
 If time runs short: 2, 3, 6, 7, 9, 10 matter most.
 
 ## End
-`stop`, always. Report the numbers of each step, every distinct error line that names the files above, the peak of memory, and the pictures, into this folder. Copy debug.log and error.log out of the run folder first. Then remove only what this check made: the three variant folders and `te_qa_copy_agency_19570401.v3`. Tell the coordinator that the laptop is free.
+`stop`, always. Report the numbers of each step, every distinct error line that names the files above, the peak of memory, and the pictures, to the thread. Copy debug.log and error.log out of the run folder first. Then remove only what this check made: the three variant folders and `te_qa_copy_agency_19570401.v3`. Tell the coordinator that the laptop is free.
 
 ## Added 02:18Z 2027-01-01 (coordinator)
 - The 1957 save loaded on the laptop in the war aversion game, peak 49.1 GB of 55.3. A Church game hung while loading at the game-rules line, perhaps with only about 1 GB of RAM free: read free memory right before the launch, and don't launch under 6 GB.
