@@ -280,6 +280,33 @@ te_io_show_4_2 = {
 	value = te_io_power_4
 	multiply = 2
 }
+# The vote we cast on the motion of the organization on the page: 1 for, 2 against, 0 none yet. Only
+# the page reads it. Scope: country.
+te_io_cast_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			save_temporary_scope_as = te_io_cst
+			var:te_io_vo = {
+				has_variable_list = te_io_vy
+				is_target_in_variable_list = { name = te_io_vy target = scope:te_io_cst }
+			}
+		}
+		value = 1
+	}
+	else_if = {
+		limit = {
+			has_variable = te_io_vo
+			save_temporary_scope_as = te_io_cst
+			var:te_io_vo = {
+				has_variable_list = te_io_vn
+				is_target_in_variable_list = { name = te_io_vn target = scope:te_io_cst }
+			}
+		}
+		value = 2
+	}
+}
 te_io_show_share = {
 	value = var:te_io_sh
 	multiply = 100

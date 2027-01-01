@@ -651,6 +651,10 @@ te_io_sa_k_now = {
 te_io_sa_show_suborbital = {
 	value = 0
 	if = {
+		limit = { has_variable = te_io_sad_suborbital }
+		value = 100
+	}
+	else_if = {
 		limit = { has_variable = te_io_sap_suborbital }
 		value = var:te_io_sap_suborbital
 		multiply = 100
@@ -662,6 +666,10 @@ te_io_sa_show_suborbital = {
 te_io_sa_show_orbital = {
 	value = 0
 	if = {
+		limit = { has_variable = te_io_sad_orbital }
+		value = 100
+	}
+	else_if = {
 		limit = { has_variable = te_io_sap_orbital }
 		value = var:te_io_sap_orbital
 		multiply = 100
@@ -673,6 +681,10 @@ te_io_sa_show_orbital = {
 te_io_sa_show_moon_landing = {
 	value = 0
 	if = {
+		limit = { has_variable = te_io_sad_moon_landing }
+		value = 100
+	}
+	else_if = {
 		limit = { has_variable = te_io_sap_moon_landing }
 		value = var:te_io_sap_moon_landing
 		multiply = 100
@@ -684,6 +696,10 @@ te_io_sa_show_moon_landing = {
 te_io_sa_show_probe = {
 	value = 0
 	if = {
+		limit = { has_variable = te_io_sad_probe }
+		value = 100
+	}
+	else_if = {
 		limit = { has_variable = te_io_sap_probe }
 		value = var:te_io_sap_probe
 		multiply = 100
@@ -695,6 +711,10 @@ te_io_sa_show_probe = {
 te_io_sa_show_mars_landing = {
 	value = 0
 	if = {
+		limit = { has_variable = te_io_sad_mars_landing }
+		value = 100
+	}
+	else_if = {
 		limit = { has_variable = te_io_sap_mars_landing }
 		value = var:te_io_sap_mars_landing
 		multiply = 100
@@ -710,6 +730,23 @@ te_io_sa_pay_now = {
 		limit = { has_variable = te_io_sau }
 		value = var:te_io_sau
 	}
+}
+# What our share and twice it would come to a week at the present rate, for the two buttons.
+te_io_sa_share_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			var:te_io_vo = { has_variable = te_io_sar }
+		}
+		value = gdp
+		divide = 52000
+		multiply = var:te_io_vo.var:te_io_sar
+	}
+}
+te_io_sa_double_now = {
+	value = te_io_sa_share_now
+	multiply = 2
 }
 te_io_sa_back_now = {
 	value = 0
