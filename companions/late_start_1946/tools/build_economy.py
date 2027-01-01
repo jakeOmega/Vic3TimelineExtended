@@ -118,8 +118,7 @@ BUILDERS = 0.8              # the part of the new building wants() counts that e
                             # Communist China's sectors could not cover their wages (tools/estimate_economy.py)
 BULLION = 10                # the tonnes of gold a year for which a country gets a mine, so that the Rand's have room
 BARREL = 9.5                # the oil that stands for a thousand barrels a day, so that America's wells about cover its use
-
-
+RIG = 14.7                  # the thousand barrels a day that a level stands for in data/oil_fields.csv, so that America has 323
 KILOTONNES = 10.25          # the rubber a level grows in a year, so that Malaya's 40 levels, all the state has room for, make its 410,000 tons
 
 
@@ -403,6 +402,8 @@ class Territory:
             return sum(round(land_of(s) * self.share[s]) for s in self.people if building in regions()[s]["grows"])
         if building == "building_rubber_plantation":
             return sum(rubber().get((self.owner, s), 0) for s in self.people)
+        if building == "building_oil_rig" and self.owner in oil_fields():
+            return sum(oil_fields()[self.owner].get(s, 0) for s in self.people)
         if building in WILD | MINES:
             return sum(round(regions()[s]["caps"].get(building, 0) * self.share[s]) for s in self.people)
         if building == "building_art_academy":      # few buy art, and it is no place to count spare workers
@@ -709,8 +710,10 @@ def solve(members: list[Territory], foreign: dict[str, float], sold: dict[str, f
     rigs = lil_matrix((1, n))
     for j, t in enumerate(members):
         for i, r in enumerate(t.recipes, starts[j]):
-            if r.building == "building_oil_rig":
+            if r.building == "building_oil_rig" and t.owner not in oil_fields():     # theirs are set
                 rigs[0, i] = r.goods["oil"]
+    first = members[0].owner
+    oil = sum(wells()[tag] for tag in {t.owner for t in members} - oil_fields().keys()) if first in oil_fields() else wells()[first]
     # What a country has at least: its companies' own works, the builders it needs to grow, and in the big ones the mills
     # that dressed the poor
     floors: list[tuple[list[int], float]] = []
@@ -778,7 +781,7 @@ def solve(members: list[Territory], foreign: dict[str, float], sold: dict[str, f
         most[2::3] = 1e9            # town centers come with the rest, whatever the table says
         ceilings = np.concatenate([-targets, most, caps, acres, workers,
                                    [t.output + pumped * t.population for t in members], offices_towns,
-                                   [wells()[members[0].owner]], [-few for _, few in floors]])
+                                   [oil], [-few for _, few in floors]])
         bounds = [(least[i], v) for i, v in enumerate(top)] + [(0.65, 1.1)] * m + [(0, v) for v in bearable] \
             + [(0, None)] * (2 * rows) + [(0, 0.4 * v) for v in targets] + [(0, None)] * (3 * m)
         answer = linprog(cost, below.tocsr(), ceilings, equal.tocsr(), -imports, bounds, method="highs")
@@ -799,6 +802,24 @@ def solve(members: list[Territory], foreign: dict[str, float], sold: dict[str, f
 def wells() -> dict[str, float]:
     """{country: the oil it pumped in 1946}, from data/oil.csv. One not in it pumped none."""
     return defaultdict(float, {r["tag"]: BARREL * float(r["kbd"]) for r in build_map.read_table(DATA / "oil.csv")})
+
+
+@cache
+def oil_fields() -> dict[str, dict[str, int]]:
+    """{country: {state: the levels of its oil rigs}}, from the barrels that the fields of America, Canada and Britain pumped in
+    1946 (data/oil_fields.csv). They have rigs nowhere else: by the size of vanilla's deposits, Canada's first rigs stood in
+    Ontario and Britain's in East Anglia, and a state with a rig has its whole deposit found on the first day. Ontario alone
+    pumped up to a twelfth of the world's oil by 1951."""
+    fields: dict[str, dict[str, float]] = defaultdict(dict)
+    for r in build_map.read_table(DATA / "oil_fields.csv"):
+        fields[r["tag"]][r["state"]] = float(r["thousand_barrels"])
+    found = {}
+    for tag, pumped in fields.items():
+        share = {s: t.share[s] for t in territories() if t.owner == tag for s in pumped if s in t.people}
+        deposits = {s: round(regions()[s]["caps"]["building_oil_rig"] * n) for s, n in share.items()}
+        rest = spread(wells()[tag] / BARREL / RIG - len(pumped), pumped, {s: n - 1 for s, n in deposits.items()})
+        found[tag] = {s: 1 + n for s, n in rest.items()}
+    return found
 
 
 @cache
@@ -855,8 +876,10 @@ def freight(books: dict[str, dict[str, tuple[float, float]]]) -> dict[str, dict[
 
 @cache
 def standing() -> dict[tuple[str, str, str], int]:
-    """{(country, building, state): levels}: what is built whatever the balance says, the works, the yards and the rubber."""
+    """{(country, building, state): levels}: what is built whatever the balance says, the works, the yards, the rubber and
+    the oil that is known by field."""
     grown = {(tag, "building_rubber_plantation", s): n for (tag, s), n in rubber().items()}
+    grown |= {(tag, "building_oil_rig", s): n for tag, fields in oil_fields().items() for s, n in fields.items()}
     return {(tag, "building_shipyard", s): 1 for tag, s in yards().items()} | grown | works()
 
 
@@ -1341,7 +1364,13 @@ def town_methods(zone: Territory) -> tuple[str, ...]:
 
 def power_on(places: list[Territory], sites: dict[tuple[str, str], list[Site]]) -> list[str]:
     """The effect that puts back the methods that need electricity. As the campaign opens no power plant has run yet, so the
-    game puts each building on the first method of its group instead (the fifth test game's prices show it)."""
+    game puts each building on the first method of its group instead (the fifth test game's prices show it). A country goes over
+    to its most used method at once only where all its buildings of the kind use electricity: until January 1, 2027 it always did, and 201
+    levels of Britain's railways and 156 of America's motor works, planned for diesel in some states, went electric too."""
+    stand: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for (tag, state), rows in sites.items():
+        for site in rows:
+            stand[tag, site.building].add(state)
     wanted: dict[str, dict[str, dict[str, set[str]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(set)))
     for (tag, state), rows in sites.items():
         for site in rows:
@@ -1357,7 +1386,7 @@ def power_on(places: list[Territory], sites: dict[tuple[str, str], list[Site]]) 
         for key, methods in sorted(groups.items()):
             building = key.split()[0]
             for i, (name, states) in enumerate(sorted(methods.items(), key=lambda e: (-len(e[1]), e[0]))):
-                if i == 0:
+                if i == 0 and set().union(*methods.values()) == stand[tag, building]:
                     lines.append(f"\t\tte_late_start_run_on = {{ BUILDING = {building} PM = {name} }}")
                 else:
                     for state in states:

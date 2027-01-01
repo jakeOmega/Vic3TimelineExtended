@@ -58,6 +58,10 @@ class EmbargoTest(unittest.TestCase):
         pact, theirs = ours["pact"][1], vanilla["pact"][1]
         self.assertIn("te_sx_act_holds", json.dumps(pact.pop("actor_can_break")))
         self.assertIn("te_sx_stands", json.dumps(ours["ai"][1]["will_break"][1].pop("NOT")))
+        # What the pact waives for a cause, the AI's everyday proposal still asks: it embargoed a communist ally (2026-12-31).
+        propose = ours["ai"][1]["will_propose"][1]
+        self.assertEqual(propose.pop("scope:target_country.relations:root"), ["<=", "relations_threshold:poor"])
+        self.assertEqual(propose.pop("has_diplomatic_relevance"), ["=", "scope:target_country"])
         need, need_vanilla = pact.pop("requirement_to_maintain"), theirs["requirement_to_maintain"]
         self.assertEqual(len(need), len(need_vanilla))
         changed = [json.dumps(b) for a, b in zip(need, need_vanilla) if a != b]

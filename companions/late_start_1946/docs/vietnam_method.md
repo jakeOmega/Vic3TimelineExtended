@@ -35,8 +35,10 @@ twenty-third the log only says that there was neither a war nor a treaty.
 Vietnam opens the play `dp_te_vietnam_war`, built like the main mod's `dp_te_independence_war`. Its goal is the south;
 France's is Vietnam as a protectorate. Occupation enforces neither. A
 hidden event the next day turns the play into a war (`te_late_start.32`), as in China and Korea. Vietnam first chooses the hills
-or the cities. It regains 10 war support a month while less than a quarter of its land is occupied, or 60% from the hills. The
-figures are guesses taken from China's war.
+or the cities. It regains 10 war support a month while less than a quarter of its land is occupied, or 60% from the hills. France regains 15
+in a month that starts at 40 or less, for four years, or six once America pays, while it holds the south and less than a quarter of it
+is occupied. Without that, war support drained by itself: in six test games France was driven out after 20 to 29 months, though none of
+Vietnam's land was ever occupied, and most of the table below never came. One other ended in a division, after 20 months. The figures are guesses taken from China's war. France's is unplayed.
 
 | Months | Who | What |
 |---|---|---|

@@ -912,7 +912,12 @@ BUILDINGS = {
 		}
 	}
 	s:STATE_ARKANSAS = {
+		region_state:USA = { owner = { te_late_start_old_finds = yes } }
 		region_state:USA = {
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
@@ -920,6 +925,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_slaughterhouses" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
+			}
+			create_building = {
+				building = "building_oil_rig"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:USA" levels = 7 region = "STATE_NEW_YORK" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_steam_derricks" "pm_road_carts" "pm_shallow_well" "pm_maintenance_heavy" "pm_no_carbon_capture_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_aerospace_industry"
@@ -2261,7 +2274,12 @@ BUILDINGS = {
 		}
 	}
 	s:STATE_CALIFORNIA = {
+		region_state:USA = { owner = { te_late_start_old_finds = yes } }
 		region_state:USA = {
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_cotton_plantation"
 				add_ownership = {
@@ -2285,6 +2303,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
+			}
+			create_building = {
+				building = "building_oil_rig"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:USA" levels = 80 region = "STATE_NEW_YORK" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_arms_industry"
@@ -3000,7 +3026,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
@@ -4364,12 +4390,7 @@ BUILDINGS = {
 		}
 	}
 	s:STATE_FLORIDA = {
-		region_state:USA = { owner = { te_late_start_old_finds = yes } }
 		region_state:USA = {
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
@@ -4401,14 +4422,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_compression_ignition_tractors" "pm_no_precision_environmental_management" }
-			}
-			create_building = {
-				building = "building_oil_rig"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 19 region = "STATE_NEW_YORK" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_sugar_plantation"
@@ -6892,7 +6905,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 32 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 25 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
@@ -7961,7 +7974,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 20 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
@@ -9895,7 +9908,12 @@ BUILDINGS = {
 		}
 	}
 	s:STATE_MISSISSIPPI = {
+		region_state:USA = { owner = { te_late_start_old_finds = yes } }
 		region_state:USA = {
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
@@ -9911,6 +9929,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_slaughterhouses" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
+			}
+			create_building = {
+				building = "building_oil_rig"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_NEW_YORK" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_steam_derricks" "pm_road_carts" "pm_shallow_well" "pm_maintenance_heavy" "pm_no_carbon_capture_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_aerospace_industry"
@@ -9987,12 +10013,7 @@ BUILDINGS = {
 		}
 	}
 	s:STATE_MISSOURI = {
-		region_state:USA = { owner = { te_late_start_old_finds = yes } }
 		region_state:USA = {
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_lead_mine"
 				add_ownership = {
@@ -10024,14 +10045,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_compression_ignition_tractors" "pm_no_precision_environmental_management" }
-			}
-			create_building = {
-				building = "building_oil_rig"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_tobacco_plantation"
@@ -10261,7 +10274,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
@@ -10309,12 +10322,7 @@ BUILDINGS = {
 		}
 	}
 	s:STATE_NEBRASKA = {
-		region_state:USA = { owner = { te_late_start_old_finds = yes } }
 		region_state:USA = {
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
@@ -10338,14 +10346,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_compression_ignition_tractors" "pm_no_precision_environmental_management" }
-			}
-			create_building = {
-				building = "building_oil_rig"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_tooling_workshop"
@@ -11748,12 +11748,7 @@ BUILDINGS = {
 		}
 	}
 	s:STATE_NORTH_DAKOTA = {
-		region_state:USA = { owner = { te_late_start_old_finds = yes } }
 		region_state:USA = {
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
@@ -11777,14 +11772,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
-			}
-			create_building = {
-				building = "building_oil_rig"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_university"
@@ -11966,7 +11953,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 18 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 29 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
@@ -12233,7 +12220,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 50 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 37 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
@@ -12375,10 +12362,6 @@ BUILDINGS = {
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_copper_mine"
 				add_ownership = {
@@ -12402,14 +12385,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
-			}
-			create_building = {
-				building = "building_oil_rig"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_sulfur_mine"
@@ -13435,7 +13410,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 32 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
@@ -16678,10 +16653,6 @@ BUILDINGS = {
 	s:STATE_SOUTH_DAKOTA = {
 		region_state:USA = { owner = { te_late_start_old_finds = yes } }
 		region_state:USA = {
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -16718,14 +16689,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
-			}
-			create_building = {
-				building = "building_oil_rig"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_university"
@@ -17104,7 +17067,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 16 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 52 region = "STATE_NEW_YORK" }
 					company = { type = company_standard_oil country = "c:USA" levels = 48 }
 				}
 				reserves = 1
@@ -17615,10 +17578,6 @@ BUILDINGS = {
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
-			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_copper_mine"
 				add_ownership = {
@@ -17650,14 +17609,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_compression_ignition_tractors" "pm_no_precision_environmental_management" }
-			}
-			create_building = {
-				building = "building_oil_rig"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_university"
@@ -18599,7 +18550,16 @@ BUILDINGS = {
 		}
 	}
 	s:STATE_WEST_INDIES = {
+		region_state:FRA = { owner = { te_late_start_old_finds = yes } }
+		region_state:GBR = { owner = { te_late_start_old_finds = yes } }
+		region_state:NET = { owner = { te_late_start_old_finds = yes } }
+		region_state:USA = { owner = { te_late_start_old_finds = yes } }
+		region_state:VNZ = { owner = { te_late_start_old_finds = yes } }
 		region_state:GBR = {
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_coffee_plantation"
 				add_ownership = {
@@ -18607,6 +18567,15 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "coffee_plantation_wet_process_mechanical" "coffee_plantation_mechanical_drying" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
+			}
+			create_building = {
+				building = "building_oil_rig"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					company = { type = company_bp country = "c:GBR" levels = 2 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_combustion_derricks" "pm_road_carts" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_tobacco_plantation"
@@ -19260,7 +19229,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 9 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
