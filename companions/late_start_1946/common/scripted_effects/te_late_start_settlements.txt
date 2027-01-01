@@ -300,7 +300,9 @@ te_late_start_join_western_zones = {
 	c:GUS ?= {
 		if = {
 			limit = { te_late_start_zone_is_held = { TAG = GUK BY = GBR } }
+			hidden_effect = { te_ls_british_zone_firms_before = yes }
 			annex = c:GUK
+			hidden_effect = { te_ls_british_zone_firms_after = yes }
 			# Hamburg is ours now
 			hidden_effect = { te_ls_leave_treaties = { WITH = c:GBR ARTICLE = transit_rights } }
 		}

@@ -138,7 +138,11 @@ GLOBAL = {
 		set_variable = japan_restoration_complete
 		set_variable = elevate_buddhism_decision_taken
 	}
-	c:USA ?= { set_variable = manifested_destiny }
+	c:USA ?= {
+		set_variable = manifested_destiny
+		# The main mod's Elections map: Republicans red, Democrats blue
+		set_variable = te_el_red_blue
+	}
 	c:SPA ?= { set_variable = sagrada_familia_stage_complete_1_var }
 	c:NET ?= { set_variable = treaty_of_london_initiation_var }
 	c:DEN ?= { set_variable = national_romanticism }
@@ -158,7 +162,11 @@ GLOBAL = {
 	# Vanilla has the earthquake of 1863 in the first year of any campaign
 	c:PHI ?= { set_variable = manila_cathedral_earthquake }
 	# Lets India ask for the Koh-i-Noor back
-	c:GBR ?= { set_variable = koh_i_noor }
+	c:GBR ?= {
+		set_variable = koh_i_noor
+		# The main mod's Elections map: Britain's parties in their own colors
+		set_variable = te_el_british_colors
+	}
 	# The palace at Cetinje, built in 1838
 	c:MON ?= { set_variable = biljarda_built }
 	c:GRE ?= {

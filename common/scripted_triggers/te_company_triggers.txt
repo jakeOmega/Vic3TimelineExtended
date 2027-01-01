@@ -70,12 +70,12 @@ te_company_flagship_builder_owns_state = {
 	}
 }
 
-# Country scope, first in the attainable of every flavored company that was really founded after January 1, 1946
-# (extra_companies_flavored.txt). The mod's companies are tied to no country. Only where te_start_keeps_companies_home says so
-# (the 1946 start) does the country need incorporated land in HOME, the state region of the company's headquarters, until
-# UNTIL, January 1 of the year it was founded. It stands in attainable, not possible, because the AI plans and builds for a
-# company it can attain. Incorporated, because Portugal's Macau is a part of Guangdong. Not a homeland of the country's
-# culture, because California is no homeland of the Americans.
+# Country scope, first in the attainable of every flavored company that is real (extra_companies_flavored.txt). The mod's
+# companies are tied to no country. Only where te_start_keeps_companies_home says so (the 1946 start) does the country need
+# incorporated land in HOME, the state region of the company's headquarters, until UNTIL: January 1, 1966, or January 1 of the
+# year it was founded if that is later. It stands in attainable, not possible, because the AI plans and builds for a company it
+# can attain. Incorporated, because Portugal's Macau is a part of Guangdong. Not a homeland of the country's culture, because
+# California is no homeland of the Americans.
 te_company_home_first = {
 	trigger_if = {
 		limit = { te_start_keeps_companies_home = yes }
