@@ -420,6 +420,12 @@ class TestLaunchUnderAttack(unittest.TestCase):
         p = self.model.as_played(Posture(readiness=2))
         self.assertTrue(45 < 1 / (2 * self.model.warnings(p, 52)) < 80, "a calm pair: one in about 60 years")
 
+    def test_the_guide_gives_the_filter(self):
+        figures = [self.model.number("nd_alarm_credible_percent", p) for p in
+                   (Posture(), Posture(stage=2, danger=50), Posture(war=True))]
+        guide = " ".join(read(ROOT / "docs/player_guide/14-nuclear.md").split())
+        self.assertIn("{:.0f}% of them at peace, {:.0f}% in a crisis and {:.0f}% in a war outside one".format(*figures), guide)
+
     def test_a_war_matches_the_1946_game(self):
         # 20 false warnings in 73 country-months of the US-Soviet war, before
         # the filter: 3.3 a year for each side.
