@@ -2148,21 +2148,21 @@ pm_high_pressure_hydraulic_pump_building_tech_metals_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			# Input goods
-			goods_input_tools_add = 30                           # Price:   40, Total cost:  1200.0 (26.67%)
-			goods_input_oil_add = 21                             # Price:   40, Total cost:   840.0 (18.67%)
-			goods_input_electricity_add = 40                     # Price:   30, Total cost:  1200.0 (26.67%)
-			goods_input_engines_add = 10                         # Price:   60, Total cost:   600.0 (13.33%)
-			goods_input_sulfur_add = 6                           # Price:   50, Total cost:   300.0 (6.67%)
-			goods_input_fertilizer_add = 12                      # Price:   30, Total cost:   360.0 (8.00%)
+			goods_input_tools_add = 25                           # Price:   40, Total cost:  1000.0 (23.26%)
+			goods_input_oil_add = 21                             # Price:   40, Total cost:   840.0 (19.53%)
+			goods_input_electricity_add = 40                     # Price:   30, Total cost:  1200.0 (27.91%)
+			goods_input_engines_add = 10                         # Price:   60, Total cost:   600.0 (13.95%)
+			goods_input_sulfur_add = 6                           # Price:   50, Total cost:   300.0 (6.98%)
+			goods_input_fertilizer_add = 12                      # Price:   30, Total cost:   360.0 (8.37%)
 			# Output goods
 			goods_output_tech_metals_add = 90                    # Price:   80, Total cost:  7200.0 (100.00%)
-			# Total input cost: 4500.0
+			# Total input cost: 4300.0
 			# Total output cost: 7200.0
-			# Profit: 2700.0
-			# Profit margin: 60.00%
-			# Zero profit price multiplier: 0.62
+			# Profit: 2900.0
+			# Profit margin: 67.44%
+			# Zero profit price multiplier: 0.60
 			# Employment: 5250
-			# Wage breakeven: 0.51
+			# Wage breakeven: 0.55
 		}
 
 		level_scaled = {

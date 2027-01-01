@@ -63,10 +63,13 @@ class TechMetalsEquipment(unittest.TestCase):
                 self.assertTrue(self.techs(pm), f"{pm} has no technology")
                 self.assertEqual(self.techs(pm), self.techs(twin))
 
-    def test_each_newer_pump_earns_more(self):
-        """The processing these mines buy must not send the AI back to an older pump."""
+    def test_the_ai_moves_to_each_newer_pump(self):
+        """The AI counts only part of a newer method's profit (0.9), so it has to earn about 11% more than the one before."""
+        part = float(re.search(r"PRODUCTION_METHOD_STICKINESS_UPGRADE = ([\d.]+)", _read("common", "defines", "zz_te_ai_defines.txt"))[1])
         profits = [float(re.search(r"# Profit: ([-\d.]+)", self.mod_pms[pm])[1]) for pm in self.methods]
-        self.assertEqual(profits, sorted(profits))
+        for pm, old, new in zip(self.methods[1:], profits, profits[1:]):
+            with self.subTest(pm=pm):
+                self.assertGreater(part * new, old)
 
     def test_the_mines_buy_their_processing(self):
         for pm in self.methods:
