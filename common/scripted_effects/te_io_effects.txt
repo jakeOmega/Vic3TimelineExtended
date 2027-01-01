@@ -2699,7 +2699,7 @@ te_io_catch_up_one = {
 		limit = {
 			scope:te_io_o = {
 				has_variable = te_io_sd_$S$
-				NOT = { has_variable = te_io_sq_$S$ }  # REVIEWED 2027-01-01 (dangling_name): only a start date sets it, as the 1946 one does
+				NOT = { has_variable = te_io_sq_$S$ }  # REVIEWED 2027-01-01: only a start date sets it, as the 1946 one does
 				NOT = { var:te_io_so_$S$ ?= scope:te_io_c }
 			}
 		}
