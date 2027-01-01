@@ -77,6 +77,10 @@ countries, since the Congo is too poor in the plan to run more mines.
 
 - **Company flagships** ([flagships_method.md](flagships_method.md)) raise the output of other buildings in their state. Real output already counts those plants, so the plan counts the
   bonuses too, fully staffed, and opens with fewer levels there. `estimate_economy.py` leaves out the bonuses on single goods, a tenth of Taiwan's chips.
+- **Medicines** come from drug works, not poppy fields, in every country that knows how to build them. Left to choose, the plan grew nearly all of China's in the
+  field once its land went to small farms.
+- **South Sudan's ministries** bring more town centers than its income has room for. Where that happens, a plan may pass the country's income by the least that
+  lets them stand: 25% there.
 - **Industry that buys services.** Twelve industries can pay a town center for accountants, haulers and agencies and make a little more for it (the
   main mod's Business Services). `contracts` gives them out state by state. `data/service_prices.csv` has what services sold at on July 1 of the
   thirty-third test game, when nobody had such a contract, and from that comes how much each town center makes beyond what its people buy.

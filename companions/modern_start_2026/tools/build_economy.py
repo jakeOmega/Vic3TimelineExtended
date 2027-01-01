@@ -691,6 +691,8 @@ class Territory:
 
     def cap(self, building: str) -> float:
         """The most levels its land allows."""
+        if building == "building_opium_plantation" and recipes("building_synthetics_plant_opium", self.techs, self.laws, self.income):
+            return 0        # medicines come from drug works wherever they are known. Left to choose, the plan grew nearly all of China's in the field
         if building in FARMS:
             return sum(round(land_of(s) * self.share[s]) for s in self.people if building in regions()[s]["grows"])
         if building in MINES:
@@ -1166,6 +1168,18 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
                 eased[-2 * len(mined):-len(mined)] *= part
                 answer = linprog(cost, below.tocsr(), eased, equal.tocsr(), -imports, bounds, method="highs")
                 print(f"{members[0].owner}: {part:.0%} of its real industries", file=sys.stderr)
+        if not answer.success:
+            # The game sets towns by what stands, offices too. South Sudan's ministries bring more town centers than its income has room for, so
+            # its plan may pass its income by the least that lets them stand
+            over = 6 * m + len(kinds) * m + 2 * m
+            slack = csr_matrix((-np.ones(m), (over + np.arange(m), np.arange(m))), shape=(below.shape[0], m))
+            least_over = linprog(np.concatenate([np.zeros(len(cost)), np.ones(m)]), hstack([below, slack]).tocsr(), ceilings,
+                                 hstack([equal, csr_matrix((rows, m))]).tocsr(), -imports, bounds + [(0, None)] * m, method="highs")
+            if least_over.success:
+                eased = ceilings.copy()
+                eased[over:over + m] += 1.001 * least_over.x[-m:] + 1
+                answer = linprog(cost, below.tocsr(), eased, equal.tocsr(), -imports, bounds, method="highs")
+                print(f"{members[0].owner}: {least_over.x[-m:].sum() / sum(t.output for t in members):.1%} over its income for its towns", file=sys.stderr)
         if not answer.success:
             raise ValueError(f"{members[0].owner}'s market has no solution: {answer.message}")
         x, living = answer.x[:n], answer.x[n:n + m]
