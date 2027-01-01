@@ -190,6 +190,22 @@ class TestMortality(unittest.TestCase):
         self.assertAlmostEqual(infection(crowding=0.95) / plain, 1.95)
         self.assertAlmostEqual(infection(crowding=1.45) / plain, 2.0)
         self.assertFalse(hasattr(P, "CROWDING_INFECTION_MAX"))
+
+    def test_medicine_and_public_health_cut_what_crowding_adds(self):
+        # 2027-01-01: a 2026 start's packed cities buried several times the infants their neighbors did
+        def added(access, treatment, public, crowding=1.0):
+            inp = M.Inputs(sol=20, literacy=0.0, crowding=crowding, public_health=public,
+                           medicine={"access": access, "infection": treatment, "maternal": 0.0, "chronic": 0.0})
+            return M.cause_factors(inp)["infection"]["crowding"] - 1
+        self.assertAlmostEqual(added(0.4, 0.0, 0.0), 1.0)                 # neither: the whole penalty
+        self.assertAlmostEqual(added(0.5, 0.4, 0.0), 0.8)                 # medicine's share
+        self.assertAlmostEqual(added(0.4, 0.0, 0.43), 0.57)               # public health's
+        self.assertAlmostEqual(added(1.0, 0.9, 0.4), 0.1 * 0.6)           # a rich modern state
+        self.assertAlmostEqual(added(1.0, 0.9, 0.4, crowding=13.0), 0.1 * 0.6)
+
+    def test_the_ministry_works_through_crowding(self):
+        def infection(**kw):
+            return M.cause_multipliers(M.Inputs(sol=12, literacy=0.3, **kw))["infection"]
         # the Ministry of Urban Planning works through crowding itself (+10% tolerance a level), not as a gate
         ministry = {"institution_ministry_of_urban_planning": 3}
         self.assertAlmostEqual(infection(crowding=0.1, institutions=ministry), infection(crowding=0.1))

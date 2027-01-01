@@ -633,9 +633,17 @@ CROWDING_INFECTION_PER_PULL = 1.0        # infection rises by the share migratio
 # Sindh's 91 in a runaway game), which crowding times poverty outran in a sane one: Bukey Orda at 1.589 and a standard
 # of living near 6 read a life expectancy of 4.63, which hands the state to the engine's rates, and it grew again.
 CROWDING_INFECTION_PULL_MAX = 1.0
+# ... and medicine and public health cut it (2027-01-01): the added share is x the state's own medicine and public-health
+# factors, so what treatment, sewers and safe milk prevent, crowding can't spread either. In 1836 both are near 1 and
+# nothing changes; in a rich modern state about a tenth is left. Without it a 2026 start's Abu Dhabi, on its five units
+# of farmland, lost 14 years of life expectancy to crowding (72 to 58; 3 at today's cap), and packed rich cities buried
+# twice the infants their neighbors did.
 # The runaway tripwire's sign 6, on the uncapped input te_dg_in_crowd. No sane state reached it: the most crowded of
-# the 2020, 1940 and 1926 saves read 1.64.
+# the 2020, 1940 and 1926 saves read 1.64. The 2026 start does, in city states on a few units of farmland (Abu Dhabi), so
+# since 2027-01-01 the sign also asks for growth of the state's own: births over deaths adding this share of last year's
+# people, net migration and people who came with land left out. Above what any sane state's births do in a year (3-3.5%).
 RUNAWAY_CROWDING_PULL = 5.0
+RUNAWAY_NATURAL_GROWTH = 0.04
 
 # ---- Causes of Death (owner, 2026-10-11; docs/superpowers/archive/plans/2026-10-11-demographics-causes-of-death.md) ----
 # Each cause's multiplier is the product of these factors, in this order. The generator writes one script value per
