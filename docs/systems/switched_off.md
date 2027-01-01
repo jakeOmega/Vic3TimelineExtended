@@ -81,6 +81,7 @@ Always no in this mod, and not candidates for switching on. A companion mod with
 | A subject with a settlement to come | The AI's monthly review doesn't free it before the event that decides its future | `te_awaits_scripted_settlement` |
 | Land whose war of independence events tell | The general rules start no second rising there | `te_state_awaits_scripted_settlement` |
 | A start that has international organizations | They run whatever the game rule says | `te_start_runs_organizations` |
+| A company founded after the start is kept for its home country until its real year ([ai.md](mod_systems/ai.md)) | The 1946 start says yes | `te_start_keeps_companies_home` |
 
 ## Retired, kept so that saves load
 
