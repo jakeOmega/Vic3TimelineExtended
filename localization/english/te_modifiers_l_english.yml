@@ -1838,8 +1838,6 @@
  state_people_taught_add_desc:0 "How many people this teaches to twice their skill. The census counts them against everyone in the state, so a [GetBuildingType('building_university').GetName] does far more for a small state than for a crowded one. Each further level adds a little less. This takes the place of the same building's Qualifications bonus when the census works out Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  state_pollution_generation_mult:0 "Generated [concept_pollution_system]"
  state_pollution_generation_mult_desc:0 "A percentage change to the amount of [concept_generated_pollution] generated in this state"
- state_pop_support_movement_anti_communist_mult:0 "$movement_anti_communist_name$ [concept_pop] Attraction"
- state_pop_support_movement_anti_communist_mult_desc:0 "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_anti_communist_name$."
  state_pop_support_movement_anti_war_mult:0 "$movement_anti_war_name$ [concept_pop] Attraction"
  state_pop_support_movement_anti_war_mult_desc:0 "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_anti_war_name$."
  state_pop_support_movement_civil_rights_mult:0 "$movement_civil_rights_name$ [concept_pop] Attraction"

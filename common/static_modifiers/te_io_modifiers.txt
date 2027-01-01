@@ -253,7 +253,6 @@ te_io_mod_xlg7 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_prestige_mult = -0.03
 	state_pop_support_movement_liberal_mult = 0.25
-	state_pop_support_movement_anti_communist_mult = 0.25
 	state_pop_support_movement_orleanist_mult = 0.25
 	country_enactment_success_chance_law_laissez_faire_add = 0.1
 	country_enactment_success_chance_law_free_trade_add = 0.1

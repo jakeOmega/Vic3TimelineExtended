@@ -77,13 +77,3 @@ state_pop_support_movement_minority_rights_mult = {
 		ai_value = 0
 	}
 }
-
-# The base game's own movement, but its engine list has no such type for it.
-state_pop_support_movement_anti_communist_mult = {
-	decimals = 0
-	color = neutral
-	percent = yes
-	game_data = {
-		ai_value = 0
-	}
-}
