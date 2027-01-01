@@ -237,3 +237,56 @@ te_modern_start_check_newer_organizations = {
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_newer_organizations (Kuwait should have the bonus for defense and trade from the Gulf Cooperation Council, Brazil the one for trade from Mercosur, both the Red Cross's, and Switzerland host it unless it is at war)"
 	}
 }
+
+# No scope, in April 2026: France runs the European Space Agency's program, and every member has its part of the probes' reward.
+# The lines before it say what the program costs and who pays. The bill waits for the program's staff, so not before
+te_modern_start_check_space_agency = {
+	if = {
+		limit = { sr_space_race_on = yes }
+		te_modern_start_log_space_agency = yes
+		if = {
+			limit = {
+				c:FRA ?= {
+					te_io_sa_hosts = yes
+					sr_has_space_program = yes
+				}
+				NOT = {
+					any_country = {
+						has_variable = te_modern_start_sat_in_1201
+						NAND = {
+							has_variable = sr_completed_probe
+							has_modifier = sr_probe
+							has_modifier = te_io_mod_sr_probe
+						}
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_space_agency"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_space_agency (France should host the European Space Agency and have its Space Program, and every founding member a part of the probe's reward: te_io_sa_open found no host, the AI closed the program, or te_io_sa_start_milestone did not run)"
+		}
+	}
+}
+
+# No scope, in April 2026 and January 2027: pounds a week. A member without gold reserves pays nothing, by the main mod's rule
+te_modern_start_log_space_agency = {
+	global_var:te_io_store ?= {
+		every_in_list = {
+			variable = te_io_all
+			limit = {
+				var:te_io_nm ?= 1201
+				has_variable = te_io_sab
+			}
+			debug_log = "TE_MODERN_START space_agency [TimeKeeper.GetCurrentDate.GetString] | bill=[THIS.Var('te_io_sab').GetValue|0] mission=[THIS.Var('te_io_sam').GetValue|0]"
+		}
+	}
+	every_country = {
+		limit = {
+			has_variable = te_io_sau
+			has_variable = te_modern_start_sat_in_1201
+			var:te_io_sau > 0
+		}
+		debug_log = "TE_MODERN_START space_agency [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] pays=[THIS.Var('te_io_sau').GetValue|0]"
+	}
+}

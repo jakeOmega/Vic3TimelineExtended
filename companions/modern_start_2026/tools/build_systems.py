@@ -32,12 +32,16 @@ SMALLEST_LOSS = 0.3
 
 # International organizations (docs/systems/mod_systems/organizations.md): te_io_pk's codes, what a seat costs every member, and the
 # year until which the AI's founding members are held, as for the start's other AI limits.
-PURPOSES = {"defense": 1, "trade": 2, "consultation": 3, "relief": 7, "intelligence": 9}
+PURPOSES = {"defense": 1, "trade": 2, "consultation": 3, "relief": 7, "intelligence": 9, "space": 10}
+# The main mod closes these in a month while their game rule is off
+NEEDS_RULE = {"intelligence": "te_covert_warfare_on", "space": "sr_space_race_on"}
 # {column: (the number of the rule, {choice: its number})}, te_io_u_<rule>. An empty cell leaves the main mod's default. `level` is rule 11, Shared Authority, as it stands
 RULES = {"admission": (1, {"majority": 2, "every_member": 4}), "big_decisions": (2, {"two_to_one": 2, "every_member": 3}),
          "called_for": (4, {"any_attack": 1, "home_soil": 3}), "staying_out": (5, {"little": 5, "relations": 2, "prestige": 3}), "attacking_a_member": (6, {"nothing": 1, "seat": 2, "infamy": 3}),
          "others": (10, {"allowed": 1, "none_for_defense": 2}), "level": (11, {"1": 1, "2": 2, "3": 3})}
 SEAT_INFLUENCE = 50
+# The space agency: its emblem, the mission its host flies (1 is Earth orbit), and what its members had reached together before the start
+AGENCY_EMBLEM, AGENCY_MISSION, AGENCY_MILESTONES = 21, 1, ("probe",)
 # What the Red Cross has adopted: the convention for prisoners in 1929 and the one for civilians in 1949. The first, for the wounded, is of 1864
 CONVENTIONS_KEPT = {1: 1864, 2: 1929, 3: 1949}
 # A membership of "all" takes whoever may sit. The start has 202 countries, and a few may be subjects or gone when it is checked
@@ -169,11 +173,47 @@ def suspended(row: dict[str, str]) -> list[tuple[str, str]]:
 
 
 def unless_off(row: dict[str, str], lines: list[str]) -> list[str]:
-    """Shared intelligence needs the Covert Warfare rule: with it off the main mod would close the organization in a month."""
-    if row["purpose"] != "intelligence":
+    """Nothing is founded, or looked for, where the game rule its purpose needs is off."""
+    needed = [NEEDS_RULE[purpose] for purpose in row["purpose"].split() if purpose in NEEDS_RULE]
+    if not needed:
         return lines
     tabs = lines[0][:len(lines[0]) - len(lines[0].lstrip("\t"))]
-    return [f"{tabs}if = {{", f"{tabs}\tlimit = {{ te_covert_warfare_on = yes }}", *(f"\t{line}" for line in lines), f"{tabs}}}"]
+    return [f"{tabs}if = {{", f"{tabs}\tlimit = {{ {needed[0]} = yes }}", *(f"\t{line}" for line in lines), f"{tabs}}}"]
+
+
+def economies() -> dict[str, float]:
+    """{country: its GDP in the economy tables}, all its territories together."""
+    found: dict[str, list[float]] = {}
+    for path in sorted((MOD / "data" / "economy").glob("*.csv")):
+        for row in build_map.read_table(path):
+            if row["gdp"]:  # a head
+                found.setdefault(row["owner"], []).append(float(row["gdp"]) * float(row["population"]))
+    return {tag: math.fsum(parts) for tag, parts in found.items()}
+
+
+def agency_parts(row: dict[str, str]) -> dict[str, float]:
+    """{member: its part of what the agency did before the start}, by the size of its economy, as the main mod's own rule has it.
+    Counted here because most countries' GDP still reads 0 in the game as the campaign opens."""
+    size = economies()
+    members = [row["founder"], *listed(row)]
+    whole = math.fsum(size[tag] for tag in members)
+    return {tag: round(size[tag] / whole, 4) for tag in members}
+
+
+def agency(row: dict[str, str]) -> list[str]:
+    """What the draft of a space agency needs. Its founder is the host. A vote each time it could go further: an AI's draft draws that at random."""
+    return [f"\t\t\tset_variable = {{ name = te_io_em value = {AGENCY_EMBLEM} }}", f"\t\t\tset_variable = {{ name = te_io_sam value = {AGENCY_MISSION} }}",
+            "\t\t\tte_io_var_forget = { N = te_io_saa }"] if row["purpose"] == "space" else []
+
+
+def reached_together(row: dict[str, str]) -> list[str]:
+    if row["purpose"] != "space":
+        return []
+    lines = []
+    for milestone in AGENCY_MILESTONES:
+        lines += [f"\t\tc:{tag} ?= {{ set_variable = {{ name = te_io_saq_{milestone} value = {part} }} }}" for tag, part in agency_parts(row).items()]
+        lines.append(f"\t\tscope:te_io_o = {{ te_io_sa_start_milestone = {{ M = {milestone} }} }}")
+    return lines
 
 
 def rules(row: dict[str, str]) -> list[str]:
@@ -192,17 +232,19 @@ def founding(row: dict[str, str]) -> list[str]:
             f"\t\t\tset_variable = {{ name = te_io_nm value = {row['code']} }}", *(open_to_all() if row["members"] == "all" else for_a_list(row)),
             f"\t\t\tset_variable = {{ name = te_io_y0 value = {row['founded']} }}", *rules(row),
             *([f"\t\t\tset_variable = {{ name = te_io_rd value = {row['readiness']} }}"] if row["readiness"] else []),
-            *territory(row["territory"].split()), "\t\t}",
+            *territory(row["territory"].split()), *agency(row), "\t\t}",
             *([f"\t\tte_modern_start_seat_everyone = {{ CODE = {row['code']} }}"] if row["members"] == "all" else []),
             *(f"\t\tc:{tag} ?= {{ te_modern_start_take_seat = {{ CODE = {row['code']} }} }}" for tag in listed(row)),
             *(f"\t\tc:{tag} ?= {{ te_modern_start_may_take_seat = yes }}" for tag in row["may_join"].split()),
             "\t\tte_io_activate = yes",
             *(f"\t\tc:{tag} ?= {{ te_io_seat_since = {{ WHO = c:{tag} YEAR = {year} }} }}" for tag, year in joined(row).items()),
-            *(f"\t\tte_io_duty_suspend = {{ BY = c:{by} WHO = c:{who} }}" for by, who in suspended(row))]
+            *(f"\t\tte_io_duty_suspend = {{ BY = c:{by} WHO = c:{who} }}" for by, who in suspended(row)),
+            *reached_together(row)]
 
 
 def for_a_list(row: dict[str, str]) -> list[str]:
-    return [f"\t\t\tset_variable = {{ name = te_io_sp value = {SEAT_INFLUENCE} }}",
+    """A seat in a space agency takes no influence, whatever te_io_sp says."""
+    return [*([] if row["purpose"] == "space" else [f"\t\t\tset_variable = {{ name = te_io_sp value = {SEAT_INFLUENCE} }}"]),
             f"\t\t\tadd_to_variable_list = {{ name = te_io_l target = c:{row['founder']} }}"]
 
 

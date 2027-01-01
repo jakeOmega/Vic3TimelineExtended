@@ -1,0 +1,359 @@
+﻿# The titles of 2026's rulers (docs/leaders_method.md, "Titles"). A ruler's title belongs to the government type, and the game takes the
+# first type whose `possible` holds, in load order. Vanilla picks a monarch's by the country's size and a prime minister's is always
+# Chancellor, so Canada's governor-general was a queen, Jamaica's a prince, and Jordan's king an emir. This file's name sorts after
+# vanilla's 00_chiefdoms.txt and before its other types, which still take every country not named here.
+# A type has no effects, only titles and the succession, and each keeps the succession of the vanilla type it stands in for.
+# The names and descriptions are vanilla's wherever its words still fit. Parliamentary republics: zz_te_modern_start_government_types.txt
+
+# The realms whose monarch is Britain's. The ruler is the one who stands in for the monarch, and the heir the next to be appointed
+# (te_modern_start_governors_general)
+gov_te_modern_start_realm = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_GOVERNOR_GENERAL"
+	female_ruler = "RULER_TITLE_GOVERNOR_GENERAL"
+
+	male_heir = "RULER_TITLE_TE_MODERN_START_DESIGNATE"
+	female_heir = "RULER_TITLE_TE_MODERN_START_DESIGNATE"
+
+	possible = {
+		te_modern_start_british_realm = yes
+		has_law = law_type:law_monarchy
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# Kings whom vanilla calls Emperor, Emir, Hakim, Sultan or Prince
+gov_te_modern_start_kingdom = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_CROWN_PRINCE"
+	female_heir = "RULER_TITLE_TE_MODERN_START_CROWN_PRINCESS"
+
+	possible = {
+		OR = {
+			c:ARA ?= this
+			c:EOT ?= this
+			c:BHN ?= this
+			c:MOR ?= this
+			c:SWZ ?= this
+			c:BST ?= this
+			c:TNG ?= this
+		}
+		country_has_voting_franchise = yes
+		has_law = law_type:law_monarchy
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_te_modern_start_kingdom_absolute = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_CROWN_PRINCE"
+	female_heir = "RULER_TITLE_TE_MODERN_START_CROWN_PRINCESS"
+
+	possible = {
+		OR = {
+			c:ARA ?= this
+			c:EOT ?= this
+			c:BHN ?= this
+			c:MOR ?= this
+			c:SWZ ?= this
+			c:BST ?= this
+			c:TNG ?= this
+		}
+		country_has_voting_franchise = no
+		has_law = law_type:law_monarchy
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# Vanilla has no type at all for a monarchy as small as these outside Europe
+gov_te_modern_start_emirate = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_EMIR"
+	female_ruler = "RULER_TITLE_EMIRA"
+
+	male_heir = "RULER_TITLE_CROWN_PRINCE"
+	female_heir = "RULER_TITLE_TE_MODERN_START_CROWN_PRINCESS"
+
+	possible = {
+		OR = {
+			c:KUW ?= this
+			c:QTR ?= this
+		}
+		has_law = law_type:law_monarchy
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# The Taliban's leader is their emir
+gov_te_modern_start_islamic_emirate = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_EMIR"
+	female_ruler = "RULER_TITLE_EMIRA"
+
+	possible = {
+		c:AFG ?= this
+		has_law_or_variant = law_type:law_theocracy
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# The Houthis' is no ayatollah
+gov_te_modern_start_movement = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_TE_MODERN_START_LEADER"
+	female_ruler = "RULER_TITLE_TE_MODERN_START_LEADER"
+
+	possible = {
+		c:HOU ?= this
+		has_law_or_variant = law_type:law_theocracy
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# Presidents whom vanilla calls General: al-Sharaa holds no rank, Kiir governs as a civilian, and Randrianirina is a colonel
+gov_te_modern_start_military_presidency = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		OR = {
+			c:SYR ?= this
+			c:SDS ?= this
+			c:MAD ?= this
+		}
+		OR = {
+			has_law_or_variant = law_type:law_presidential_republic
+			has_law_or_variant = law_type:law_autocracy
+		}
+		NOT = { has_law_or_variant = law_type:law_monarchy }
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+		country_has_voting_franchise = no
+		ig:ig_armed_forces ?= { is_in_government = yes }
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# Who leads a communist party has a title of their own in each
+gov_te_modern_start_party_state = {
+	transfer_of_power = presidential_elective
+
+	male_ruler = "RULER_GENERAL_SECRETARY"
+	female_ruler = "RULER_GENERAL_SECRETARY"
+
+	possible = {
+		OR = {
+			c:CHI ?= this
+			c:VNM ?= this
+			c:LAO ?= this
+			c:NKO ?= this
+		}
+		has_law_or_variant = law_type:law_council_republic
+		has_law_or_variant = law_type:law_single_party_state
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+gov_te_modern_start_party_state_cuba = {
+	transfer_of_power = presidential_elective
+
+	male_ruler = "RULER_TITLE_TE_FIRST_SECRETARY"
+	female_ruler = "RULER_TITLE_TE_FIRST_SECRETARY"
+
+	possible = {
+		c:CUB ?= this
+		has_law_or_variant = law_type:law_council_republic
+		has_law_or_variant = law_type:law_single_party_state
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+gov_te_modern_start_party_state_eritrea = {
+	transfer_of_power = presidential_elective
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		c:ERI ?= this
+		has_law_or_variant = law_type:law_council_republic
+		has_law_or_variant = law_type:law_single_party_state
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+# Presidents whom parliament chooses, and Switzerland's
+gov_te_modern_start_parliamentary_presidency = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		OR = {
+			c:GUY ?= this
+			c:SRN ?= this
+			c:TSW ?= this
+			c:NRU ?= this
+			c:MHL ?= this
+			c:MCR ?= this
+			c:SWI ?= this
+			c:TGO ?= this
+		}
+		has_law_or_variant = law_type:law_parliamentary_republic
+		country_has_voting_franchise = yes
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+		NOT = { has_law_or_variant = law_type:law_single_party_state }
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+# South Africa's too. Vanilla's type for it, a parliamentary democracy, keeps the leader when the government is reformed
+gov_te_modern_start_parliamentary_presidency_south_africa = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		c:SAF ?= this
+		has_law_or_variant = law_type:law_parliamentary_republic
+		country_has_voting_franchise = yes
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+		NOT = { has_law_or_variant = law_type:law_single_party_state }
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+# The two whose head of government is a chancellor
+gov_te_modern_start_chancellor = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_CHANCELLOR"
+	female_ruler = "RULER_TITLE_CHANCELLOR"
+
+	possible = {
+		OR = {
+			c:GER ?= this
+			c:AUS ?= this
+		}
+		has_law_or_variant = law_type:law_parliamentary_republic
+		country_has_voting_franchise = yes
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+		NOT = { has_law_or_variant = law_type:law_single_party_state }
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}

@@ -1,0 +1,173 @@
+﻿# ============================================================================
+# THE AI'S FEAR OF NUCLEAR WAR: how much
+# ============================================================================
+# Strengths agreed with Jake 2027-01-01, in the units of vanilla's own terms (NAI defines,
+# DIPLO_PLAY_*): friendly relations are 50, an ally attacked 50, a power bloc partner 25,
+# an obligation called in 100; neutrality, which the wish to join must beat,
+# starts at 50 to 100. Shares of joins before and after:
+# scripts/analysis/nuclear_caution_model.py.
+# ============================================================================
+
+# ---- joining a side with a country believed armed against it ---------------
+nd_wf_fear_no_tie = 68            # a friend at most: joins 1 to 5% of the time (Jake)
+nd_wf_fear_close = 55             # next door, or in a region of pervasive interest
+nd_wf_fear_attacking_ally = 50    # an ally that started it
+nd_wf_fear_bloc = 40              # a power bloc partner with no pact
+nd_wf_fear_bound = 15             # a country we promised to defend
+nd_wf_key_region_tier = 4         # Pervasive; 5 is Hegemonic
+
+nd_wf_factor_pariah = 0.66        # the side's leader is a pariah
+nd_wf_factor_outgunned = 0.66     # none of them has a tenth of our warheads
+nd_wf_factor_unarmed = 0.6       # we have no bomb ourselves
+
+# ---- starting a play -------------------------------------------------------
+# Everyday ambitions are worth 0.5 to 10 in aggression, national causes 25 and up.
+nd_wf_aggression_armed = -12
+nd_wf_aggression_cause = 0.5      # times this where they hold our claim or homeland
+nd_wf_aggression_protected = 0.5  # times this where only their protector has the bomb
+# Recklessness is how strong the AI thinks it is, 1 by default; it wants parity.
+nd_wf_recklessness_armed = -0.5
+nd_wf_recklessness_protected = -0.25
+
+# ---- backing down ----------------------------------------------------------
+nd_wf_boldness_initiator = -125   # the engine rolls each term from none to all of it
+nd_wf_boldness_target = -60
+
+# Country scope: ten times the arsenal the world thinks this country has.
+nd_wf_believed_tenfold = {
+	value = nd_believed_stockpile
+	multiply = 10
+}
+
+# Country scope, in diplomatic_play_support: what the fear takes off our wish to join
+# scope:country. 0 with no bomb against it, for our own land, and between overlord
+# and subject.
+nd_wf_support = {
+	value = 0
+	if = {
+		limit = {
+			nd_wf_joins_against_bomb = yes
+			NOT = { nd_wf_own_stake = { ENEMY = scope:enemy_country } }
+			NOT = { nd_wf_overlord_quarrel = { TARGET = scope:country } }
+		}
+		if = {
+			limit = {
+				nd_wf_weighs_attacker = no
+				nd_wf_bound_to_defend = yes
+			}
+			add = nd_wf_fear_bound
+		}
+		else_if = {
+			limit = { is_in_same_power_bloc = scope:country }
+			add = nd_wf_fear_bloc
+		}
+		else_if = {
+			limit = { nd_wf_allied = yes }
+			add = nd_wf_fear_attacking_ally
+		}
+		else_if = {
+			limit = { nd_wf_close_to_us = yes }
+			add = nd_wf_fear_close
+		}
+		else = {
+			add = nd_wf_fear_no_tie
+		}
+		if = {
+			limit = { scope:enemy_country.infamy >= infamy_threshold:pariah }
+			multiply = nd_wf_factor_pariah
+		}
+		if = {
+			limit = { nd_is_armed = no }
+			multiply = nd_wf_factor_unarmed
+		}
+		else_if = {
+			limit = { nd_wf_joins_against_match = no }
+			multiply = nd_wf_factor_outgunned
+		}
+		multiply = -1
+	}
+}
+
+# Country scope, in aggression: scope:target_country is whom we might open a play against.
+nd_wf_aggression = {
+	value = 0
+	if = {
+		limit = {
+			scope:target_country ?= { nd_believed_armed = yes }
+			NOT = { nd_wf_overlord_quarrel = { TARGET = scope:target_country } }
+		}
+		add = nd_wf_aggression_armed
+	}
+	else_if = {
+		limit = {
+			exists = scope:target_country
+			NOT = { nd_wf_overlord_quarrel = { TARGET = scope:target_country } }
+			nd_wf_protected_by_bomb = { TARGET = scope:target_country }
+		}
+		add = nd_wf_aggression_armed
+		multiply = nd_wf_aggression_protected
+	}
+	if = {
+		limit = { nd_is_armed = no }
+		multiply = nd_wf_factor_unarmed
+	}
+	if = {
+		limit = {
+			exists = scope:target_country
+			nd_wf_has_cause = { TARGET = scope:target_country }
+		}
+		multiply = nd_wf_aggression_cause
+	}
+}
+
+# Country scope, in recklessness: the same two cases.
+nd_wf_recklessness = {
+	value = 0
+	if = {
+		limit = {
+			scope:target_country ?= { nd_believed_armed = yes }
+			NOT = { nd_wf_overlord_quarrel = { TARGET = scope:target_country } }
+		}
+		add = nd_wf_recklessness_armed
+	}
+	else_if = {
+		limit = {
+			exists = scope:target_country
+			NOT = { nd_wf_overlord_quarrel = { TARGET = scope:target_country } }
+			nd_wf_protected_by_bomb = { TARGET = scope:target_country }
+		}
+		add = nd_wf_recklessness_protected
+	}
+}
+
+# Country scope, in diplomatic_play_boldness: a party to a play that would rather give
+# way than fight a nuclear war. Nothing for its own land or freedom.
+nd_wf_boldness = {
+	value = 0
+	if = {
+		limit = {
+			nd_wf_faces_bomb_in_play = yes
+			NOT = { scope:diplomatic_play = { nd_wf_play_is_existential = yes } }
+		}
+		if = {
+			limit = {
+				save_temporary_scope_as = nd_wf_self
+				scope:diplomatic_play = { initiator_is = scope:nd_wf_self }
+			}
+			add = nd_wf_boldness_initiator
+		}
+		else_if = {
+			limit = {
+				save_temporary_scope_as = nd_wf_self
+				scope:diplomatic_play = { target_is = scope:nd_wf_self }
+				scope:diplomatic_play.initiator = { save_temporary_scope_as = nd_wf_foe }
+				NOT = { nd_wf_own_stake = { ENEMY = scope:nd_wf_foe } }
+			}
+			add = nd_wf_boldness_target
+		}
+		if = {
+			limit = { nd_is_armed = no }
+			multiply = nd_wf_factor_unarmed
+		}
+	}
+}

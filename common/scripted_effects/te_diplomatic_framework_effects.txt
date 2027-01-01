@@ -89,6 +89,42 @@ te_df_leader_pulse = {
 	}
 	te_df_drop_schemes = yes
 	te_df_check_tenure = yes
+	te_tie_check_leaving = yes
+}
+
+# SCOPE: country, a union's leader. Once a game: does can_leave_power_bloc say what the identity's can_leave does?
+te_tie_check_leaving = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_sc_tie_leaving }
+			any_country = {
+				te_tie_checkable = yes
+				te_tie_leverage > 30
+			}
+		}
+		set_global_variable = te_sc_tie_leaving
+		if = {
+			limit = {
+				any_country = {
+					te_tie_checkable = yes
+					OR = {
+						AND = {
+							te_tie_leverage > 30
+							can_leave_power_bloc = yes
+						}
+						AND = {
+							te_tie_leverage <= 30
+							can_leave_power_bloc = no
+						}
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK BROKEN tie_leaving (a member's can_leave_power_bloc doesn't follow a Leverage Advantage of 30; see docs/testing/power-bloc-identities-playtest.md)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK OK tie_leaving (every member of a vanilla bloc may leave at a Leverage Advantage of 30 or less, and no other)"
+		}
+	}
 }
 
 # SCOPE: country, the leader, inside te_df_leader_pulse (te_threat_members). Countries bound by treaty don't plot against

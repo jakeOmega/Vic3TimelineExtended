@@ -88,3 +88,31 @@ nd_country_monthly_cleanup_on_action = {
 		nd_country_monthly_cleanup = yes
 	}
 }
+
+# Root = the diplomatic play that became a war (te_io_on_actions.txt reads it the same way). One line for each
+# country believed armed that enters a war with another on the other side, to count how often the AI's fear of
+# nuclear war (nuclear_caution_values.txt) is overcome.
+on_diplo_play_war_start = {
+	on_actions = { nd_wf_log_war }
+}
+
+nd_wf_log_war = {
+	effect = {
+		save_scope_as = nd_wf_play
+		every_scope_play_involved = {
+			limit = {
+				nd_believed_armed = yes
+				save_temporary_scope_as = nd_wf_self
+				any_enemy_in_diplo_play = {
+					nd_believed_armed = yes
+					OR = {
+						this = scope:nd_wf_play.initiator
+						is_diplomatic_play_involved_with = scope:nd_wf_play.initiator
+					}
+					is_diplomatic_play_enemy_of = scope:nd_wf_self
+				}
+			}
+			debug_log = "TE_NUCLEAR: type=armed_war; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]"
+		}
+	}
+}

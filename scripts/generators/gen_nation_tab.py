@@ -1,4 +1,4 @@
-"""Generate the Nation tab's name filters and counts.
+﻿"""Generate the Nation tab's name filters and counts.
 
 Spec: docs/superpowers/archive/specs/2026-10-17-national-modifiers-tab-design.md § 4.
 
@@ -171,6 +171,8 @@ SECTIONS = {
         "sr_first_*", "sr_suborbital", "sr_orbital", "sr_moon_landing", "sr_moon_base",
         "sr_mars_landing", "sr_interstellar_probe", "sr_probe", "sr_probe_*_data", "sr_probe_*_data_shared",
         "sr_commercial_space_dividend",
+        # The research speed of a shared space agency's milestones (te_io_sa_research)
+        "te_io_mod_sr_*",
         # Orbital debris and its clearance
         "te_orbital_debris", "te_debris_*",
         # The Satellite Network
@@ -202,6 +204,8 @@ SECTIONS = {
         "te_io_mod_rce1", "te_io_mod_rce2", "te_io_mod_rce3",
         *(f"te_io_mod_jp{work}" for work in range(1, 7)),
         "te_io_mod_int",
+        "te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap",
+        "te_io_mod_sagx", "te_io_mod_sapx",
         # Sanctions with a cause (te_sx_target_month, te_sx_refund)
         "te_sx_bite", "te_sx_upkeep",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
@@ -573,6 +577,8 @@ SOURCE_GROUPS = {
     "red_cross": ("te_io_mod_rc*",),
     "joint_projects": ("te_io_mod_jp*",),
     "shared_intelligence": ("te_io_mod_int",),
+    "space_agency": ("te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap", "te_io_mod_sagx", "te_io_mod_sapx",
+                     "te_io_mod_sr_*"),
     "caused_sanctions": ("te_sx_*",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),

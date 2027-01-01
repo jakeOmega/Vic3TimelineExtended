@@ -397,6 +397,95 @@ te_modern_start_found_organizations = {
 		te_modern_start_seat_everyone = { CODE = 701 }
 		te_io_activate = yes
 	}
+	# space_agency
+	c:FRA ?= {
+		if = {
+			limit = { sr_space_race_on = yes }
+			set_variable = { name = te_io_pk value = 10 }
+			set_variable = { name = te_io_pb value = 6 }
+			te_io_draft = yes
+			remove_variable = te_io_pk
+			remove_variable = te_io_pb
+			set_variable = te_modern_start_sat_in_1201
+			scope:te_io_o = {
+				set_variable = { name = te_io_nm value = 1201 }
+				add_to_variable_list = { name = te_io_l target = c:FRA }
+				set_variable = { name = te_io_y0 value = 1975 }
+				set_variable = { name = te_io_u_1 value = 4 }
+				set_variable = { name = te_io_u_2 value = 2 }
+				set_variable = { name = te_io_u_11 value = 1 }
+				set_variable = { name = te_io_em value = 21 }
+				set_variable = { name = te_io_sam value = 1 }
+				te_io_var_forget = { N = te_io_saa }
+			}
+			c:BEL ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:DEN ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:GER ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:ITA ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:NET ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:SPA ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:SWE ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:SWI ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:GBR ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:IRE ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:AUS ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:NOR ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:FIN ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:POR ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:GRE ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:LUX ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:CZE ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:ROM ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:POL ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:EST ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:HUN ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:SLO ?= { te_modern_start_take_seat = { CODE = 1201 } }
+			c:LAT ?= { te_modern_start_may_take_seat = yes }
+			c:LIT ?= { te_modern_start_may_take_seat = yes }
+			c:SLV ?= { te_modern_start_may_take_seat = yes }
+			c:CYP ?= { te_modern_start_may_take_seat = yes }
+			c:BUL ?= { te_modern_start_may_take_seat = yes }
+			c:CRO ?= { te_modern_start_may_take_seat = yes }
+			c:MLT ?= { te_modern_start_may_take_seat = yes }
+			te_io_activate = yes
+			c:AUS ?= { te_io_seat_since = { WHO = c:AUS YEAR = 1986 } }
+			c:NOR ?= { te_io_seat_since = { WHO = c:NOR YEAR = 1986 } }
+			c:FIN ?= { te_io_seat_since = { WHO = c:FIN YEAR = 1995 } }
+			c:POR ?= { te_io_seat_since = { WHO = c:POR YEAR = 2000 } }
+			c:GRE ?= { te_io_seat_since = { WHO = c:GRE YEAR = 2005 } }
+			c:LUX ?= { te_io_seat_since = { WHO = c:LUX YEAR = 2005 } }
+			c:CZE ?= { te_io_seat_since = { WHO = c:CZE YEAR = 2008 } }
+			c:ROM ?= { te_io_seat_since = { WHO = c:ROM YEAR = 2011 } }
+			c:POL ?= { te_io_seat_since = { WHO = c:POL YEAR = 2012 } }
+			c:EST ?= { te_io_seat_since = { WHO = c:EST YEAR = 2015 } }
+			c:HUN ?= { te_io_seat_since = { WHO = c:HUN YEAR = 2015 } }
+			c:SLO ?= { te_io_seat_since = { WHO = c:SLO YEAR = 2025 } }
+			c:FRA ?= { set_variable = { name = te_io_saq_probe value = 0.1337 } }
+			c:BEL ?= { set_variable = { name = te_io_saq_probe value = 0.0259 } }
+			c:DEN ?= { set_variable = { name = te_io_saq_probe value = 0.0154 } }
+			c:GER ?= { set_variable = { name = te_io_saq_probe value = 0.181 } }
+			c:ITA ?= { set_variable = { name = te_io_saq_probe value = 0.1083 } }
+			c:NET ?= { set_variable = { name = te_io_saq_probe value = 0.0457 } }
+			c:SPA ?= { set_variable = { name = te_io_saq_probe value = 0.0793 } }
+			c:SWE ?= { set_variable = { name = te_io_saq_probe value = 0.023 } }
+			c:SWI ?= { set_variable = { name = te_io_saq_probe value = 0.0267 } }
+			c:GBR ?= { set_variable = { name = te_io_saq_probe value = 0.1334 } }
+			c:IRE ?= { set_variable = { name = te_io_saq_probe value = 0.0228 } }
+			c:AUS ?= { set_variable = { name = te_io_saq_probe value = 0.02 } }
+			c:NOR ?= { set_variable = { name = te_io_saq_probe value = 0.0182 } }
+			c:FIN ?= { set_variable = { name = te_io_saq_probe value = 0.0109 } }
+			c:POR ?= { set_variable = { name = te_io_saq_probe value = 0.015 } }
+			c:GRE ?= { set_variable = { name = te_io_saq_probe value = 0.0129 } }
+			c:LUX ?= { set_variable = { name = te_io_saq_probe value = 0.003 } }
+			c:CZE ?= { set_variable = { name = te_io_saq_probe value = 0.0185 } }
+			c:ROM ?= { set_variable = { name = te_io_saq_probe value = 0.0262 } }
+			c:POL ?= { set_variable = { name = te_io_saq_probe value = 0.0612 } }
+			c:EST ?= { set_variable = { name = te_io_saq_probe value = 0.002 } }
+			c:HUN ?= { set_variable = { name = te_io_saq_probe value = 0.0134 } }
+			c:SLO ?= { set_variable = { name = te_io_saq_probe value = 0.0036 } }
+			scope:te_io_o = { te_io_sa_start_milestone = { M = probe } }
+		}
+	}
 }
 
 # No scope. In February 2026: does each still have all its founding members?
@@ -414,6 +503,10 @@ te_modern_start_check_organizations_open = {
 	te_modern_start_check_organization = { KEY = mercosur_open CODE = 913 SEATS = 5 }
 	te_modern_start_check_organization = { KEY = rcep_open CODE = 914 SEATS = 14 }
 	te_modern_start_check_organization = { KEY = red_cross_open CODE = 701 SEATS = 190 }
+	if = {
+		limit = { sr_space_race_on = yes }
+		te_modern_start_check_organization = { KEY = space_agency_open CODE = 1201 SEATS = 23 }
+	}
 }
 
 # No scope. In January 2027: does each still have all its founding members?
@@ -431,4 +524,8 @@ te_modern_start_check_organizations_hold = {
 	te_modern_start_check_organization = { KEY = mercosur_hold CODE = 913 SEATS = 5 }
 	te_modern_start_check_organization = { KEY = rcep_hold CODE = 914 SEATS = 14 }
 	te_modern_start_check_organization = { KEY = red_cross_hold CODE = 701 SEATS = 190 }
+	if = {
+		limit = { sr_space_race_on = yes }
+		te_modern_start_check_organization = { KEY = space_agency_hold CODE = 1201 SEATS = 23 }
+	}
 }
