@@ -1216,7 +1216,7 @@ there before the 1970s, so no AI stops the Soviet or the British bomb that way. 
 Until January 1, 1966, the AI may not form these countries, although some
 already have the technology for them:
 
-- India, Indonesia and China, as unions of their regions
+- China, for the side of the civil war that isn't China already
 - the Balkan Federation
 - Germany, Italy and Yugoslavia
 
@@ -1265,8 +1265,21 @@ mod's rules while their own events are still to come.
 
 ### Never
 
-The AI never forms Scandinavia, or the India that the base game lets a country form
-before Decolonization is researched. You still can.
+The AI never forms Scandinavia. You still can.
+
+### Nations nobody can form
+
+These limits apply to you too. The Nation Formation tab leaves out what made no sense in
+1946:
+
+- **The nation you already are.** India, Indonesia and China have no nation of their own
+  name to form. The Communists can form China until they win the civil war, and the
+  Nationalists once only Formosa is left to them.
+- **Somebody else's nation.** New Zealand can't form Australia, for example, or
+  Afghanistan Pakistan.
+- **States of the distant past.** The Roman and Frankish empires, Byzantium, the
+  Confederation of the Rhine, the North and South German Federations, Central Europe
+  and the Celtic Union are gone.
 
 ### What this means for your plans
 

@@ -11,7 +11,7 @@
 #   te_io_jpb, te_io_jpd   the bill and what is paid of it, in pounds; te_io_jpr, one share this month (te_io_jp_rate)
 #   te_io_jpm   months to go at this pace (te_io_jp_time)
 #   te_io_jpw   months it has waited for a host
-#   te_io_jpx   the members have given it up (te_io_jp_over)
+#   te_io_jpx   the members have given it up, or the finished work is gone (te_io_jp_over)
 #   te_io_jpf   the year it was finished; te_io_jph, the host it serves its members under
 # On a country, for work <p>: te_io_jpl_<p>, what the player pays (te_io_jp_level); te_io_jpy_<p>, paid in; te_io_jpq_<p>, its part
 #   of the reward; te_io_jp_k, the work picked on the founding page; te_io_v_jpd and te_io_v_jp<p> with their te_io_a_ (te_io_apply).
@@ -64,6 +64,7 @@ te_io_jp_unpick = {
 }
 # An AI country settles on a work it could start (te_io_jp_ai_any). Scope: country.
 te_io_jp_ai_pick = {
+	te_io_jp_scan = yes
 	set_variable = { name = te_io_pk value = 8 }
 	random_list = {
 		1 = {
@@ -92,8 +93,8 @@ te_io_jp_ai_pick = {
 		}
 	}
 }
-# Which works stand already, built by one country in an older save or with the rule off. Once a year, and as a player picks one.
-# Scope: any.
+# Which works stand already, built by one country in an older save or with the rule off. One that is gone may be built again. Once a
+# year, and as a country picks one. Scope: any.
 te_io_jp_scan = {
 	te_io_jp_scan_one = { P = 1 B = suez_canal }
 	te_io_jp_scan_one = { P = 2 B = panama_canal }
@@ -111,6 +112,17 @@ te_io_jp_scan_one = {
 			}
 		}
 		set_global_variable = { name = te_io_jpw_$P$ value = 1 }
+	}
+	else_if = {
+		limit = {
+			has_global_variable = te_io_jpw_$P$
+			NOT = {
+				any_country = {
+					any_scope_state = { has_building = building_$B$ }
+				}
+			}
+		}
+		remove_global_variable = te_io_jpw_$P$
 	}
 }
 
@@ -377,8 +389,8 @@ te_io_jp_watch = {
 		remove_variable = te_io_jph
 	}
 }
-# The members give up on a work that stands already or has waited ten years for a host. From te_io_month, before it looks for
-# organizations to end. Scope: organization, saved as te_io_o.
+# The members give up on a work that stands already or has waited ten years for a host, and on a finished one that is gone. From
+# te_io_month, before it looks for organizations to end. Scope: organization, saved as te_io_o.
 te_io_jp_over = {
 	te_io_jp_over_one = { P = 1 }
 	te_io_jp_over_one = { P = 2 }
@@ -401,6 +413,54 @@ te_io_jp_over = {
 			limit = { is_player = yes }
 			te_io_ev_set = yes
 			post_notification = te_io_msg_work_over
+		}
+	}
+	te_io_jp_stand = { P = 1 B = suez_canal }
+	te_io_jp_stand = { P = 2 B = panama_canal }
+	te_io_jp_stand = { P = 3 B = wonder_channel_tunnel }
+	te_io_jp_stand = { P = 4 B = wonder_international_space_station }
+	te_io_jp_stand = { P = 5 B = wonder_large_hadron_collider }
+	te_io_jp_stand = { P = 6 B = wonder_iter }
+}
+# A finished work isn't where it was: its state was merged into another, which has it now, or it is gone, and another may be begun.
+te_io_jp_stand = {
+	if = {
+		limit = {
+			te_io_is_joint = yes
+			te_io_jp_done = yes
+			var:te_io_jp ?= $P$
+			NOT = {
+				var:te_io_jps ?= { has_building = building_$B$ }
+			}
+		}
+		random_country = {
+			limit = {
+				any_scope_state = { has_building = building_$B$ }
+			}
+			random_scope_state = {
+				limit = { has_building = building_$B$ }
+				save_scope_as = te_io_jp_at
+			}
+		}
+		if = {
+			limit = {
+				scope:te_io_jp_at ?= { has_building = building_$B$ }
+			}
+			set_variable = { name = te_io_jps value = scope:te_io_jp_at }
+		}
+		else = {
+			set_variable = { name = te_io_jpx value = 1 }
+			if = {
+				limit = { has_global_variable = te_io_jpw_$P$ }
+				remove_global_variable = te_io_jpw_$P$
+			}
+			every_in_list = {
+				variable = te_io_m
+				limit = { is_player = yes }
+				te_io_ev_set = yes
+				post_notification = te_io_msg_work_gone
+			}
+			debug_log = "TE_ORGANIZATIONS project_gone work=[THIS.Var('te_io_jp').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }

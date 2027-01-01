@@ -19,9 +19,10 @@ REPLACE:BHT = {
 	# Vanilla: always yes
 	ai_will_do = { always = no }
 
-	# From the main mod
+	# From the main mod, but for India, which already is this nation, and Malaya, for its Tamils
 	potential = {
 		NOT = { has_technology_researched = decolonization }
+		NOR = { c:HND ?= this c:MLY ?= this }
 	}
 
 	# Vanilla has no rule on independence
@@ -81,6 +82,9 @@ REPLACE:GER = {
 		has_technology_researched = nationalism
 		te_ai_may_found_unions = yes
 	}
+
+	# Vanilla has none. Luxembourg is no Germany
+	potential = { NOT = { c:LUX ?= this } }
 
 	possible = {
 		OR = {
@@ -151,6 +155,7 @@ REPLACE:ITA = {
 			c:AUS ?= this
 			c:KUK ?= this
 			c:HRE ?= this
+			c:TRE ?= this # Added: Trieste
 		}
 	}
 

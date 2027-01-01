@@ -76,7 +76,7 @@ Reference for the gameplay systems the mod adds, one file per system in [`mod_sy
 | [Era Themes](mod_systems/era_themes.md) | The mod's entries in the game's Theme menu (interface skin, paper map, table): the generator that draws them, the readability rules and how the game combines the images | Era Themes |
 | [Standard of Living Expectations](mod_systems/sol_expectations.md) | Adaptive standard-of-living expectations, their loyalist and radical effects, and the Petty Bourgeoisie's and Trade Unions' attraction against them | SoL Expectations System<br>Interest Group Attraction |
 | [Cultural Hegemony](mod_systems/cultural_hegemony.md) | Global cultural influence and the ideology drift it drives abroad; the Technocratic Movement, which a technocratic cultural power makes likely, and its twin, the Corpocratic Movement | Cultural Hegemony System<br>The Technocratic Movement<br>The Corpocratic Movement |
-| [Seat of Government](mod_systems/seat_of_government.md) | The small building in every capital that buys goods for the state's programs, so a cost can be goods and not a share of GDP | Where It Is<br>What It Buys<br>Adding a Good<br>What Others Can See |
+| [Seat of Government](mod_systems/seat_of_government.md) | The small building in every capital that buys goods for the state's programs, so a cost can be goods and not a share of GDP | Where It Is<br>What It Buys<br>Adding a Good<br>Adding a Purchase<br>What Others Can See |
 | [Grand Monuments](mod_systems/grand_monuments.md) | Monuments as political instruments: raising them, their legacy, archaeology, trophies | Grand Monuments (Political Instrument) |
 
 ## Diplomacy, war and intelligence
