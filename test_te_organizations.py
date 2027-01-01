@@ -155,6 +155,7 @@ class ModifierTest(unittest.TestCase):
                          | {f"rc{part}" for part in ("w", "p", "h", "d", "g", "f", "s", "t", "e1", "e2", "e3")}  # test_te_io_relief.py
                          | {"jpd", *(f"jp{work}" for work in range(1, 7))}  # test_te_io_joint.py
                          | {"int"}  # test_te_io_intel.py
+                         | {"dud", "dug"}  # DuesTest
                          | {"sam", "sah", "sai", "saj", "sag", "sap", "sagx", "sapx", "sr_moon_landing", "sr_probe", "sr_mars_landing"})  # test_te_io_agency.py
 
     def test_the_windows_figures_are_the_modifiers(self):
@@ -1569,7 +1570,7 @@ class VetoTest(unittest.TestCase):
 
 
 class DuesTest(unittest.TestCase):
-    """Money moves between treasuries and is neither made nor lost, but for what buys strength."""
+    """Money moves between budgets and is neither made nor lost, but for what buys strength."""
 
     @staticmethod
     def month(members, use, rate, fund=0.0):
@@ -1625,13 +1626,40 @@ class DuesTest(unittest.TestCase):
             self.assertNotIn("round", one(name))
         # The same members on both sides of each sum.
         collect = " ".join(block(EFFECTS, "te_io_dues_collect").split())
-        self.assertIn("limit = { te_io_pays_dues = yes } add_treasury = { value = te_io_due_now multiply = -1 }", collect)
+        self.assertIn("limit = { te_io_pays_dues = yes } te_io_dues_add = { N = te_io_wd V = te_io_due_now }", collect)
         self.assertIn("limit = { te_io_pays_dues = yes } add = te_io_due_full", one("te_io_dues_sum"))
-        self.assertIn("limit = { te_io_brought = no te_io_aid_now > 0 } add_treasury = te_io_aid_now", collect)
+        self.assertIn("limit = { te_io_brought = no te_io_aid_now > 0 } te_io_dues_add = { N = te_io_wg V = te_io_aid_now }", collect)
+
+    def test_dues_are_in_the_budget_and_charged_once(self):
+        """The month's sums become weekly lines, both by the same part; only a fund given back is paid at once."""
+        dues = code("common/scripted_effects/te_io_dues_effects.txt")
+        self.assertEqual(re.findall(r"add_treasury = (\S+)", dues), ["te_io_refund_now"])
+        week = " ".join(block(EFFECTS, "te_io_dues_week").split())
+        self.assertIn("value = { value = var:$M$ multiply = 84 divide = 365 }", week)
+        self.assertTrue(week.startswith("set_variable = { name = te_io_v_$N$ value = 0 }"))
+        bill = block(EFFECTS, "te_io_dues_bill")
+        apply = block(EFFECTS, "te_io_dues_apply")
+        for var, name, native in (("te_io_wd", "dud", "country_expenses_add"), ("te_io_wg", "dug", "country_tax_income_add")):
+            self.assertIn(f"te_io_dues_week = {{ M = {var} N = {name} }}", bill)
+            self.assertIn(f"has_variable = te_io_v_{name}", bill)
+            self.assertIn(f"te_io_apply = {{ N = {name} }}", apply)
+            self.assertIn(f"{native} = 1", block(code("common/static_modifiers/te_io_modifiers.txt"), f"te_io_mod_{name}"))
+        # A multiplier is read against ROOT, which the month's pulse lacks: £1 a week, without a word in the log.
+        self.assertIn("trigger_event = { id = te_io_events.16 }", bill)
+        self.assertNotIn("te_io_apply", bill)
+        self.assertIn("te_io_dues_apply = yes", block(code("events/te_io_events.txt"), "te_io_events.16"))
+        # After every organization's month, and as the rule is switched off.
+        month = block(EFFECTS, "te_io_month")
+        self.assertGreater(month.index("te_io_dues_bill = yes"), month.index("te_io_org_month = yes"))
+        self.assertIn("te_io_dues_bill = yes", block(EFFECTS, "te_io_teardown"))
+        # War Aid reads the fund's relief from the budget, so it isn't taken off the gap again.
+        aid = code("common/script_values/te_wa_values.txt")
+        self.assertNotIn("te_io_", block(aid, "te_wa_by_script_now"))
+        self.assertNotIn("te_wa_relief_now", block(aid, "te_wa_gap_now"))
 
     def test_what_the_fund_pays_leaves_it(self):
         pay = " ".join(block(EFFECTS, "te_io_fund_pay").split())
-        self.assertIn("add_treasury = scope:te_io_paid", pay)
+        self.assertIn("te_io_dues_add = { N = te_io_wg V = scope:te_io_paid }", pay)
         self.assertIn("name = te_io_fu subtract = scope:te_io_paid", pay)
         self.assertIn("max = scope:te_io_o.te_io_fund_now", block(VALUES, "te_io_relief_now"))
 
