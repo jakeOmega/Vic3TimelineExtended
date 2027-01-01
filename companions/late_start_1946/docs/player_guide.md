@@ -751,6 +751,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | Summer 1952, May 1954 | Three Dollars an Acre, then A Cargo of Czech Rifles | How far to go against Guatemala, if it has taken an American company's land |
 | 1953 | A Plan for Tehran | A coup in Iran, if the boycott still runs |
 | After Stalin's death | The Morning Bulletin from Moscow | How to treat his successors |
+| August 1953 | The End of the Tribes * | Carry out Congress's resolution, keep the treaties, or ask each tribe |
 | Summer 1953 | Tanks in the Leipziger Strasse | How to answer the rising in East Germany |
 | October 1954 | Twelve Divisions | A sovereign West Germany, in NATO or outside it |
 | November 1956 | The Pound on Monday | Whether to stop a British landing in Egypt |
@@ -887,6 +888,7 @@ Meanwhile the empire asks its questions one after another.
 | April 1950 | General Briggs's Plan | Guarded villages or more patrols in Malaya |
 | May 1950 | The French Plan | Whether to join the coal and steel pool |
 | If the Americans fight in Korea | A Brigade for Korea | Soldiers, a hospital, or nothing |
+| December 1950 | The Stolen Stone * | Whether to prosecute whoever took the Stone of Scone |
 | January 1951 | Thirty-Six Million Pounds | What to do about the peanuts, if you cleared all of it |
 | February 1951 | The Member for Accra Central | Who governs the Gold Coast, if you called an election there |
 | Spring 1951 | The Flag over Abadan | A boycott, a payment, or half the profits, if Iran takes the oil |
@@ -960,6 +962,12 @@ These countries mostly answer for themselves in stories that others begin.
 | Netherlands | November 1949 | The Last Flag in the Indies | Hand over the islands, with or without New Guinea, or stay |
 | Belgium | February 1948 | Not Another Dunkirk | Sign a treaty of five for the Low Countries, take Britain's promise alone, or stay neutral |
 | Belgium | May 1952 | The Silverware Inspection * | How a Congolese may become a Belgian's equal before the law |
+| Netherlands | March 1951 | The Soldiers From Ambon * | Camps, houses or a quarrel with Indonesia, for the Moluccan soldiers who fought for you |
+| Portugal | June 1951 | No More Colonies * | Rename the colonies, make everyone in them a citizen, or neither |
+| Spain | June 1947 | A Kingdom Without a King * | A kingdom with no king yet, talks with the heir, or no king at all |
+| Switzerland | January 1959 | The Men Vote * | How to put votes for women to the men. A campaign wins three times in ten |
+| Finland | May 1946 | Land for the Karelians * | How to find farms for 400,000 refugees |
+| Canada | June 1953 | Families Moved North * | Whether to move Inuit families to the High Arctic to hold it |
 | Denmark | September 1946 | By 161 Votes * | Dissolve the islands' parliament, let the Faroe Islands go, or offer home rule |
 | Denmark | December 1946 | The Memorandum From Washington * | Refuse the Americans Greenland, lease them the bases, or sell |
 | Ireland | April 1951 | The Bishops and the Doctor * | Drop free care for mothers, pass it, or add a test of means |
@@ -1051,6 +1059,7 @@ Egypt. The war of 1948 and the canal have [journal entries](#the-war-for-palesti
 | Iran | December 1946 | The Road to Tabriz | Retake the northwest, or let it govern itself |
 | Iran | October 1947 | Fifty-One Shares in a Hundred | Whether the Soviet Union gets the northern oil it was promised for leaving |
 | Turkey | Spring 1947 | Money for the Straits | Whether to take an American grant |
+| Turkey | June 1950 | The Call to Prayer * | Allow it in Arabic, keep it in Turkish, or stop enforcing the law |
 | Egypt | May 1948 | The Mandate Ends | Invade Israel, send volunteers, or stay out |
 | Syria, Lebanon, Iraq, Saudi Arabia | May 1948 | The Border Tonight | Whether to join Egypt's war |
 | Transjordan | May 1948 | The King and the Legion | Hold the hills, go to the sea, or stay out |
@@ -1098,6 +1107,8 @@ Pakistan have to live with theirs. The last two have [Kashmir](#kashmir) between
 | India | October 1947 | His Exalted Highness | A year for Hyderabad, accession now, or its own country |
 | India | January 1948 | A Bomb in the Garden | How to guard Gandhi |
 | India | September 1948 | The Year Runs Out | Take Hyderabad, close its roads, or let it vote |
+| India | August 1949 | Born Criminals * | What follows the law that made 13 million people criminals by birth |
+| Nepal | November 1950 | The King's Hunting Trip * | Crown a child, share the government, or send envoys |
 
 If you do nothing about the stolen guns in Burma, nothing stops the men who come for
 the council. A guard stops them half the time, and arresting U Saw settles it.
@@ -1163,13 +1174,16 @@ wins.
 | Bolivia | May 1951 | Elected from Buenos Aires | Honor the vote, or a junta |
 | Bolivia | April 1952 | Three Days in April | Give way to the revolution, fight it, or share power |
 | Bolivia | October 1952 | Patiño, Hochschild and Aramayo | Whether to take the tin mines |
+| Brazil | April 1946 | The Last Night of the Casinos * | Close them all, none, or all but a few |
 | Brazil | August 1954 | Tonelero Street | How Vargas leaves, or whether he stays |
+| Chile, Peru | June 1947 | Two Hundred Miles * | How much of the sea to claim |
 | Colombia | February 1948 | The March of Silence | Whether to protect Gaitán |
 | Colombia | June 1953 | The General Is Sent For | A general, another officer, or both parties |
 | Costa Rica | March 1948 | A Fire in the Ballot Room | Honor the vote, repeat it, or annul it and face a war |
 | Cuba | March 1952 | Camp Columbia, 2:43 a.m. | Give way to Batista, arm the students, or bargain |
 | Guatemala | June 1952 | Decree 900 | A land reform, with or without a fair price for the company |
 | Guatemala | June 1954 | The Voice of Liberation | Resign, arm the unions, or give the land back |
+| Uruguay | December 1951 | A Country Without a President * | A council of nine, one president, or a council of the winners |
 | Venezuela | November 1948 | The Officers' List | Refuse the officers, call a strike, or share power |
 
 Perón falls in 1955 only if he has quarreled with the Church. Gaitán is shot 70 times

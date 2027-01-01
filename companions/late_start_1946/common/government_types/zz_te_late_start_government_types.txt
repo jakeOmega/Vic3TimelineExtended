@@ -1,0 +1,70 @@
+﻿# The head of government of a parliamentary republic is a prime minister, in France, Ireland and Iceland in 1946 and nearly everywhere founded
+# since, where vanilla says Chancellor. Germany, Austria and those led by a president have types of their own
+# (00_te_late_start_government_types.txt).
+# REPLACE keeps vanilla's place in the order, after the technocracies and dictatorships. Otherwise all three are vanilla's, which
+# test_late_start_titles.py compares
+
+REPLACE:gov_parliamentary_oligarchy = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_PRIME_MINISTER"
+	female_ruler = "RULER_TITLE_PRIME_MINISTER"
+
+	possible = {
+		has_law_or_variant = law_type:law_parliamentary_republic
+		country_has_voting_franchise = no
+		NOT = { has_journal_entry = je_russia_provisional_government }
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+REPLACE:gov_parliamentary_single_party_state = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_PRIME_MINISTER"
+	female_ruler = "RULER_TITLE_PRIME_MINISTER"
+
+	possible = {
+		has_law_or_variant = law_type:law_parliamentary_republic
+		has_law_or_variant = law_type:law_single_party_state
+		NOT = { has_journal_entry = je_russia_provisional_government }
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+REPLACE:gov_parliamentary_democracy = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_PRIME_MINISTER"
+	female_ruler = "RULER_TITLE_PRIME_MINISTER"
+
+	possible = {
+		has_law_or_variant = law_type:law_parliamentary_republic
+		country_has_voting_franchise = yes
+		NOT = {
+			has_law_or_variant = law_type:law_single_party_state
+		}
+		NOT = { has_journal_entry = je_russia_provisional_government }
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
