@@ -1907,6 +1907,26 @@ te_late_start.33 = {
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN late_start_israel (Israel has fewer than 9 barracks two months after its founding: create_military_formation was refused, the land for Transjordan took some, or the AI closed them in spite of te_ai_army_floor) army_size=[THIS.ScriptValue('te_aip_army')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
+		# The first check of the titles comes before the two that change with the date
+		if = {
+			limit = {
+				has_government_type = gov_parliamentary_democracy
+				OR = {
+					NOT = { c:ITA ?= { ruler ?= { has_template = te_late_start_ITA_prince_umberto } } }
+					NOT = { c:ITA ?= { has_government_type = gov_te_late_start_lieutenancy } }
+				}
+				NOT = {
+					c:EOT ?= {
+						is_subject = no
+						has_government_type = gov_te_late_start_emirate
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_titles_later date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_titles_later (Israel isn't the republic te_late_start_partition_palestine makes it, or the title of Italy's or Transjordan's ruler didn't change when its condition did: the game may read a government type again only after a new law) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
 	}
 }
 

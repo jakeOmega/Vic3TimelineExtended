@@ -197,6 +197,40 @@ size is a judgment.
 | Show Our Strength (the entry's button) | For two years, 5% more prestige, 2 more approval from the Armed Forces and 5% dearer military goods. The Soviet Union, whose May Day and November parades were for the people at home too, also gains 5 legitimacy and pays 8%: consumer goods lost out to the military there. Both pay 5 tension and 10 relations |
 | `.85` Germans in uniform | Agreeing angers French unions, the army for a while, and the street |
 
+## Three crowns
+
+`te_crown46.1` to `.33` (events, effects, triggers, modifiers and on-action in files of that name). Each is sent in its own month of 1946 and
+only while the country is still a monarchy and not Communist.
+
+| Country | What happened | What the game does |
+|---|---|---|
+| Hungary | The Assembly proclaimed the republic on February 1, 1946, with Tildy as president | The AI does so 4 times in 5. If the people are asked, in June, the republic wins 60 to 40: a guess, as nobody polled them |
+| Italy | The republic had 54.3% on June 2 and 3. The king's ministers took over his powers on the night of June 12, before the high court's ruling of June 18, and he flew to Portugal on the 13th | The republic wins 70 times in 100, 90 if the government speaks for it and 45 if it speaks for the king. De Gasperi leads it if the Devout are in the government |
+| Greece | The king had 68.4% on September 1, 1946, in a vote the observers called unfair and thought he would have won anyway. George II came home on September 27 and died on April 1, 1947, and his brother Paul followed | The king wins 95 times in 100, or 70 without the bands. Paul is his heir. Sofoulis leads a republic if the Intelligentsia is in the government |
+
+- **Waiting in Greece** is the promise of November 1945, when London and the government of Sofoulis put the vote off to 1948. The question
+  comes once more in March 1948, with no third way out. Paul comes home if George II has died by then.
+- **The war in Greece** reads two answers, the fair vote and the open prisons: the government's hold rises by 0.5 more a month
+  (`te_ecw_front_change`). The real course changes nothing, so the war still ends near its date.
+- **Hungary can have a king** (Jake, January 1, 2027; `.40` to `.42`): from July 1946, while it is a kingdom at peace, not Communist, nobody's
+  subject and outside Moscow's camp, and again five years after a refusal, up to 1966. Otto comes in two months with his brother Robert as
+  heir, and costs 40 relations with Moscow, 20 each with Prague, Belgrade and Bucharest, and 5 tension. A prince from the north, whom the
+  game names, costs the Church's approval and some legitimacy. The AI leaves the throne empty 14 times in 19.
+- **The ruler of Hungary is called Prime Minister until `te_crown46_has_king` is set**, by either king or by any month as a republic, so that
+  a monarchy brought back by law has a king too.
+- **Changing the ruler takes three days.** The law goes first, the game picks a head of government of its own, and `te_crown46.30` seats ours and sends
+  the king abroad when he no longer rules.
+
+Sources, read on January 1, 2027: the votes in [Italy](https://en.wikipedia.org/wiki/1946_Italian_institutional_referendum) and
+[Greece](https://en.wikipedia.org/wiki/1946_Greek_referendum), [George II](https://en.wikipedia.org/wiki/George_II_of_Greece),
+[Paul](https://en.wikipedia.org/wiki/Paul_of_Greece), the [Second Hungarian Republic](https://en.wikipedia.org/wiki/Second_Hungarian_Republic),
+[Mindszenty's opposition](https://www.mdpi.com/2077-1444/16/10/1219), and the delay to 1948 in
+[the American embassy's telegram](https://history.state.gov/historicaldocuments/frus1945v08/d145) and
+[Time](https://time.com/archive/6789967/greece-a-king-is-postponed/). [Otto von Habsburg](https://en.wikipedia.org/wiki/Otto_von_Habsburg) and the
+[Holy Crown](https://en.wikipedia.org/wiki/Hungarian_crown_jewels), in American hands from 1945 to 1978. From memory too: Charles's two
+attempts of 1921 and Robert's dates (1915 to 1996). From memory: how the cardinal argued, the lipstick on the Italian ballots, the Kossuth arms on the
+forint, and which Hungarian districts would have voted for the crown. The people in the flavor texts are invented.
+
 ## Defaults picked for the owner to change
 
 - The coup in Iran, Beria and a neutral Germany are all possible for the AI, the last two rarely unless tension is low.

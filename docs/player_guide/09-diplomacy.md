@@ -1301,6 +1301,29 @@ sixth the cardinals settle on somebody neither side wanted.
 If your country loses Rome or stops being a theocracy, the pope stays pope but
 no longer rules you.
 
+#### Questions of the age
+
+Now and then a pope calls a council to settle one question, yes or no. The
+cardinals argue for a year and vote, and the answer holds in every Catholic
+country until a later pope's council gives another. It changes which laws the
+Devout want, what Rome holds against you, and a few interest groups' approval.
+
+| Question | Comes up with | Yes | No |
+|---|---|---|---|
+| Is slavery a sin? | A Catholic country with slavery | The Devout want it banned; keeping it costs 15 Standing | The Devout accept Legacy Slavery |
+| Can a state be separate from the Church? | Nationalism | Total Separation stops costing Standing; a concordat takes 10 authority, earns 5 Standing and allows any law but State Atheism | Freedom of Conscience costs 5 Standing, Total Separation 10 more; the Devout grow stronger |
+| Do workers have rights the Church defends? | Socialism | The Devout back unions and relief, and draw people from the Trade Unions; No Workers' Rights costs 10 Standing | The Devout oppose both, and the Trade Unions draw people from them |
+| May a couple plan its family? | Contraceptive Pill | Births fall about 5%; the Intelligentsia are pleased | Births rise about 5%; family planning laws cost 10 Standing |
+| Can a nuclear war be just? | Nuclear Weapons | The [nuclear taboo](14-nuclear.md#what-moves-the-nuclear-taboo) weakens a little | The taboo strengthens; Compellence or Warfighting costs an armed country 10 Standing |
+| May we remake the human body? | Human Augmentation | The Devout stop fighting augmentation | The Devout want Human Purity; augmentation beyond healing costs 10 Standing |
+
+Cardinals of an old temper tend to say no and those of a new one yes, except
+about nuclear war. Your laws sway your own cardinals. Argue for an answer on the
+Church's page and most of them follow you, and 100 Soft Power a month wins over
+some of the others. If the pope rules your country, you decide when to call a
+council and on what, at most once in about nine years, and his word sways the
+rest.
+
 ## Formable countries
 
 The mod adds thirty formable countries. Thirteen form the ordinary way, and are

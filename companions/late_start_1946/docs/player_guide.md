@@ -971,6 +971,8 @@ These countries mostly answer for themselves in stories that others begin.
 | Denmark | September 1946 | By 161 Votes * | Dissolve the islands' parliament, let the Faroe Islands go, or offer home rule |
 | Denmark | December 1946 | The Memorandum From Washington * | Refuse the Americans Greenland, lease them the bases, or sell |
 | Ireland | April 1951 | The Bishops and the Doctor * | Drop free care for mothers, pass it, or add a test of means |
+| Italy | May 1946 | The May King | Keep the government out of the vote on the king, or speak for one side |
+| Italy | June 1946 | The Hall of the Wolf, or The House of Savoy Stays | Let the vote stand, and how fast. The republic wins seven times in ten if you kept out of it |
 | Italy | March 1948 | The Eighteenth of April | How to fight the election |
 | Italy | April 1948 | The Center Holds, or Garibaldi's List | What to do with the result |
 | Austria | 1955, or whenever Moscow leaves | Austria Is Free | Neutrality, NATO, or no promise |
@@ -1029,9 +1031,16 @@ Czechoslovakia and Hungary also decide the fate of the Germans who still live th
 | Country | When | Event | What you decide |
 |---|---|---|---|
 | Czechoslovakia | February 1946 | Trains to Bavaria | How many of about two million Germans to expel |
+| Hungary | February 1946 | The Empty Throne | Become a republic under Tildy, ask the voters in June, or stay a kingdom without a king |
+| Hungary | June 1946 | The Republic Has It, or The Crown Has It | What to do with the answer, if you asked |
+| Hungary | July 1946 or later, while it is a kingdom at peace and outside the Eastern Bloc | The Last King's Son | Leave the throne empty, invite Otto von Habsburg, or look for a prince in the north. Otto angers Moscow, Czechoslovakia, Yugoslavia and Romania |
+| Hungary | Two months after that | A King Without a Crown | Wait for the crown from the Americans, or let Otto swear an oath without it |
+| Hungary | Four months after that | A Prince From the North | Crown the prince, whom the Church dislikes, or write to Otto after all |
 | Hungary | February 1946 | Who Counts as German? | The same, for a smaller number |
 | Poland | March 1946 | The Germans East of the Oder | The same, for about two million |
 | Poland | September 1946 | The Childless Pay Six Percent * | Keep the new tax on people without children, strike it out, or pay mothers instead |
+| Greece | August 1946 | The King in London | Vote on the king now, vote without the royalist bands, or wait for March 1948. A fair vote helps in the war that follows, and the king may lose it |
+| Greece | September 1946 | The King Comes Home, or No King for Athens | Bring him back, with or without an amnesty, or become a republic |
 | Greece | November 1946 | The Mountains Again | Who pays for the war against the partisans |
 | Yugoslavia, Albania, Bulgaria | December 1946 | Mules at the Border | Whether to arm the Greek partisans |
 | Czechoslovakia | February 1948 | Twelve Resignations | Let the Communists take over, turn them out, or bargain |

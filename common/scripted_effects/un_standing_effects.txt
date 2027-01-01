@@ -134,6 +134,15 @@ un_standing_suspend = {
 	set_variable = { name = un_standing_suspended days = $DAYS$ }
 }
 
+# Scope: country (a member). Its first score, from the monthly pulse below and,
+# in a start that opens with a UN, its first days (te_first_days_events.txt).
+un_standing_seed = {
+	if = {
+		limit = { NOT = { has_variable = un_standing } }
+		set_variable = { name = un_standing value = un_standing_neutral_start }
+	}
+}
+
 # ============================================================================
 # THE MONTHLY PULSE
 # ============================================================================
@@ -152,10 +161,7 @@ un_standing_country_pulse = {
 		# "leaving" in the docs — frozen, not reset, so a disgraced member cannot
 		# launder its record by resigning and rejoining).
 		# Scope: country
-		if = {
-			limit = { NOT = { has_variable = un_standing } }
-			set_variable = { name = un_standing value = un_standing_neutral_start }
-		}
+		un_standing_seed = yes
 		# Advance the rolling year and reset the programme budget every twelfth pulse.
 		# Scope: country
 		if = {

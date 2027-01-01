@@ -28,7 +28,7 @@ WEAPON_EFFECTS = ROOT / "common/scripted_effects/nuclear_weapon_effects.txt"
 JE = ROOT / "common/journal_entries/je_nuclear_program.txt"
 
 # The target's parts, in the order nd_taboo_target_sum adds them.
-PARTS = ["base", "tradition", "postures", "restraint", "un", "campaigns", "ledger"]
+PARTS = ["base", "tradition", "postures", "restraint", "un", "campaigns", "church", "ledger"]
 NEW_FILES = [TABOO_VALUES, TABOO_EFFECTS, TABOO_TRIGGERS, TABOO_ON_ACTIONS]
 
 
