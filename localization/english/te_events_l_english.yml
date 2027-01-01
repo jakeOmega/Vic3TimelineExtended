@@ -3276,6 +3276,7 @@
  monument_events.21.a:0 "Seize the opportunity"
  monument_events.21.b:0 "Let it pass"
  monument_events.21.c:0 "Seize it and start building"
+ monument_events.21.d:0 "Seize it, build it and dedicate it when ready"
  monument_events.21.d_centenary:0 "[ROOT.GetCountry.GetCustom('gm_com_centenary_years')] years have passed since [ROOT.GetCountry.GetName] was founded, and the [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] want the anniversary marked: [ROOT.GetCountry.GetCustom('gm_com_form_phrase')] To the Nation in [SCOPE.sState('gm_com_where').GetNameNoFormatting], raised within [ROOT.GetCountry.GetCustom('gm_com_time_words')]."
  monument_events.21.d_centenary_anywhere:0 "[ROOT.GetCountry.GetCustom('gm_com_centenary_years')] years have passed since [ROOT.GetCountry.GetName] was founded, and the [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] want the anniversary marked: [ROOT.GetCountry.GetCustom('gm_com_form_phrase')] To the Nation, raised within [ROOT.GetCountry.GetCustom('gm_com_time_words')]."
  monument_events.21.d_defeat:0 "The war is lost. The [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] ask that the dead at least be honored: a memorial to the fallen, raised within [ROOT.GetCountry.GetCustom('gm_com_time_words')]."
@@ -7271,6 +7272,7 @@
  te_io_events.1.d_def:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it."
  te_io_events.1.d_jp:0 "[SCOPE.sCountry('te_io_fo').GetName] proposes to build a great work together with other countries and share what it gives by what each has paid. It asks us to take a seat and a part of the bill."
  te_io_events.1.d_lg:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that share one of our laws, to win it a place in the rest of the world, and asks us to take a seat in it."
+ te_io_events.1.d_pm:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that promise to open no wars and to help settle other people's, and asks us to make the same promise."
  te_io_events.1.d_rc:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a society to nurse the wounded of every army and send help wherever disaster strikes. It asks us to take a seat beside friends and rivals alike."
  te_io_events.1.d_sa:0 "[SCOPE.sCountry('te_io_fo').GetName] proposes one space program for several countries, with the bill and the glory shared by what each pays. It asks us to take a seat and close any program of our own."
  te_io_events.1.d_std:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a union whose members keep the same standards, and asks us to take a place in it."
@@ -7296,6 +7298,25 @@
  te_io_events.2.t:0 "An Ally Calls"
 
 #
+# TE_IO_PEACE_EVENTS
+#
+ te_io_peace_events.1.a:0 "Send the invitations."
+ te_io_peace_events.1.b:0 "It is not our quarrel."
+ te_io_peace_events.1.d:0 "[SCOPE.sCountry('te_io_att').GetName] has made demands of [SCOPE.sCountry('te_io_target').GetName], and it could come to war. The members of our league for peace look to us to invite both to a congress."
+ te_io_peace_events.1.f:0 "\"The hall is ours from Tuesday, and the hotel will keep the two delegations on separate floors. I have written both invitations in the same words, on the same paper, so that neither can complain of the other's. They need your signature.\""
+ te_io_peace_events.1.t:0 "A Crisis the League Could Settle"
+ te_io_peace_events.2.a:0 "We will take our seat at the table."
+ te_io_peace_events.2.b:0 "We have nothing to discuss."
+ te_io_peace_events.2.d:0 "[SCOPE.sCountry('te_io_pm_host').GetName] invites us and [SCOPE.sCountry('te_io_pm_other').GetName] to a congress of the League for Peace. If both sides come, all demands are dropped and there is no war. If either stays away, the congress is over before it begins."
+ te_io_peace_events.2.f:0 "Arrangements agreed for the hall: a round table, so that nobody sits at its head. Two doors, opened at the same moment. No flags. The interpreters to be paid by the host, and to be searched by both sides."
+ te_io_peace_events.2.t:0 "An Invitation to the Congress"
+ te_io_peace_events.3.a:0 "So that is settled."
+ te_io_peace_events.3.d_failed:0 "[SCOPE.sCountry('te_io_pm_away').GetName] sent nobody to the congress, so there was nothing to settle and the crisis goes on."
+ te_io_peace_events.3.d_kept:0 "Both [SCOPE.sCountry('te_io_att').GetName] and [SCOPE.sCountry('te_io_target').GetName] came to the congress. The demands are dropped, and the crisis is over."
+ te_io_peace_events.3.f:0 "The caretaker's report lists forty chairs returned to the school next door, two inkwells broken, and one pair of gloves, left on the table, which nobody has claimed."
+ te_io_peace_events.3.t:0 "How the Congress Ended"
+
+#
 # TE_IO_POPE_EVENTS
 #
  te_io_pope_events.1.a:0 "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]."
@@ -7309,6 +7330,16 @@
  te_io_pope_events.10.d:0 "The guards searched the laundry on its way into the conclave, and found our letter in a sleeve. The cardinals have read it aloud to each other."
  te_io_pope_events.10.f:0 "Report of the captain of the guard.\n\nAt six in the morning the laundry was searched, as it is every day. In the collar of one shirt was a folded paper with a foreign seal. The laundress says that she starches as her mother taught her. The paper was carried to the cardinals unopened, and the eldest read it to the rest. He was asked to read the last line again. The guard on the laundry door has been doubled, and the basket is kept as evidence."
  te_io_pope_events.10.t:0 "The Message Was Found"
+ te_io_pope_events.11.a:0 "We argue for yes."
+ te_io_pope_events.11.b:0 "We argue for no."
+ te_io_pope_events.11.c:0 "The cardinals will answer."
+ te_io_pope_events.11.d:0 "[GetPlayer.GetCustom('te_io_pe_name_t')] has called the bishops to Rome to settle one question: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! They will argue for a year. Then the cardinals vote, and the answer will hold in every Catholic country. The pope himself leans to #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. Today #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! cardinals would say yes and #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! no.\n\n[GetPlayer.GetCustom('te_io_qe_side_t')]\n\n[GetPlayer.GetCustom('te_io_qe_tt_t')]"  # REVIEWED 2027-01-01 (faith_scene): sent only to Catholic countries
+ te_io_pope_events.11.f:0 "[GetPlayer.GetCustom('te_io_qe_flavor_t')]"
+ te_io_pope_events.11.t:0 "A Council Is Called"
+ te_io_pope_events.12.a:0 "So it is taught."
+ te_io_pope_events.12.d:0 "For a year the council argued over one question: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! Its answer is #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. The vote was #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! for yes and #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! for no. It will be read from every pulpit in our country on Sunday, and it holds until another pope's council says otherwise."  # REVIEWED 2027-01-01 (faith_scene): sent only to Catholic countries
+ te_io_pope_events.12.f:0 "The porter found forty-one umbrellas in the cloakroom when the bishops had gone, nine pairs of spectacles and a set of teeth. He also found the papers. They were under the seats, folded small, in eleven languages that he could tell apart and some that he couldn't. He had been told to burn them. On the top one somebody had drawn a careful picture of the man who sat in front of him, asleep."  # REVIEWED 2027-01-01 (faith_scene): sent only to Catholic countries
+ te_io_pope_events.12.t:0 "The Council Has Answered"
  te_io_pope_events.2.a:0 "We send our congratulations."
  te_io_pope_events.2.d:0 "The cardinals have elected a cardinal of [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] from [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag]. He takes the name [GetPlayer.GetCustom('te_io_pe_name_t')], and those who know him have one word for his temper: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!."
  te_io_pope_events.2.d_cmp:0 "The long conclave is over. Neither side could win, so the cardinals have elected a cardinal of [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] from [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag], whom nobody had thought of. He takes the name [GetPlayer.GetCustom('te_io_pe_name_t')], and those who know him have one word for his temper: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!."

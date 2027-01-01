@@ -214,6 +214,66 @@ gm_com_raise_sgui = {
 	}
 }
 
+# The two standing choices (gm_com_monthly acts on them each month): dedicate a
+# site by itself once it completes the opportunity, and queue what it lacks when
+# its work stops short. Two, because only the second spends. Neither ends with
+# the opportunity. The offer's monument_events.21.d turns both on.
+gm_com_auto_dedicate_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = gm_com_open
+	}
+
+	effect = {
+		if = {
+			limit = { has_variable = gm_com_auto_dedicate }
+			custom_tooltip = {
+				text = gm_com_auto_dedicate_off_tt
+				remove_variable = gm_com_auto_dedicate
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = gm_com_auto_dedicate_on_tt
+				set_variable = gm_com_auto_dedicate
+			}
+		}
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+gm_com_auto_build_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = gm_com_open
+	}
+
+	effect = {
+		if = {
+			limit = { has_variable = gm_com_auto_build }
+			custom_tooltip = {
+				text = gm_com_auto_build_off_tt
+				remove_variable = gm_com_auto_build
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = gm_com_auto_build_on_tt
+				set_variable = gm_com_auto_build
+			}
+		}
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
 # ---- Names (v2 §3.3) ------------------------------------------------------------
 # Rename the row's monument: the form (if its skin offers more than one) and
 # the namesake again, at no cost, the current name each event's default. Not

@@ -1082,6 +1082,7 @@ Each cause has a rival:
 | The Republic | Presidential or Parliamentary Republic | The Old Order |
 | A Godly State | Theocracy, or State Religion with Religious Schools, for one faith | Separation |
 | Separation of Faith and State | Freedom of Conscience or Total Separation | A Godly State |
+| Peace | None: they have opened no war for ten years | None |
 
 A country that gives up the law loses its seat. The Holy Alliance of Russia,
 Austria and Prussia stands from the start of an 1836 game.
@@ -1098,6 +1099,23 @@ likelier to pass everywhere else, up to 15%. At 90% the cause is won: the
 league closes, and for ten years its members have 10% more prestige, or up to
 30% for the longest seated. A league that began with over 60% of the world only
 guards what it has.
+
+The league for peace works differently. Its members can't start a diplomatic
+play or join the side that started one, though they may defend themselves and
+others. Leave it before you attack; once you open a war you can't return until
+ten years after it ends. At home the Intelligentsia approve, the Armed Forces
+resent the seat, and losses in a war cost you more war support.
+
+- **Congresses.** When one country makes demands of another, a league of three
+  or more members can invite both to a congress, once a year at most. If both
+  come, the crisis ends with nothing gained and a five-year truce. Whoever stays
+  away loses prestige and war support. You may be asked to host, which earns 10%
+  prestige if it works and costs 5% if it doesn't.
+- **Campaigns.** The league campaigns only in a country fighting a war it
+  opened. Its people tire of that war sooner.
+- **The long peace.** After ten years without a war between great powers, each
+  member has 1% more prestige, rising by 1% a year to 15%. Such a war starts the
+  count again.
 
 ### The Red Cross
 
@@ -1299,6 +1317,29 @@ sixth the cardinals settle on somebody neither side wanted.
 
 If your country loses Rome or stops being a theocracy, the pope stays pope but
 no longer rules you.
+
+#### Questions of the age
+
+Now and then a pope calls a council to settle one question, yes or no. The
+cardinals argue for a year and vote, and the answer holds in every Catholic
+country until a later pope's council gives another. It changes which laws the
+Devout want, what Rome holds against you, and a few interest groups' approval.
+
+| Question | Comes up with | Yes | No |
+|---|---|---|---|
+| Is slavery a sin? | A Catholic country with slavery | The Devout want it banned; keeping it costs 15 Standing | The Devout accept Legacy Slavery |
+| Can a state be separate from the Church? | Nationalism | Total Separation stops costing Standing; a concordat takes 10 authority, earns 5 Standing and allows any law but State Atheism | Freedom of Conscience costs 5 Standing, Total Separation 10 more; the Devout grow stronger |
+| Do workers have rights the Church defends? | Socialism | The Devout back unions and relief, and draw people from the Trade Unions; No Workers' Rights costs 10 Standing | The Devout oppose both, and the Trade Unions draw people from them |
+| May a couple plan its family? | Contraceptive Pill | Births fall about 5%; the Intelligentsia are pleased | Births rise about 5%; family planning laws cost 10 Standing |
+| Can a nuclear war be just? | Nuclear Weapons | The [nuclear taboo](14-nuclear.md#what-moves-the-nuclear-taboo) weakens a little | The taboo strengthens; Compellence or Warfighting costs an armed country 10 Standing |
+| May we remake the human body? | Human Augmentation | The Devout stop fighting augmentation | The Devout want Human Purity; augmentation beyond healing costs 10 Standing |
+
+Cardinals of an old temper tend to say no and those of a new one yes, except
+about nuclear war. Your laws sway your own cardinals. Argue for an answer on the
+Church's page and most of them follow you, and 100 Soft Power a month wins over
+some of the others. If the pope rules your country, you decide when to call a
+council and on what, at most once in about nine years, and his word sways the
+rest.
 
 ## Formable countries
 

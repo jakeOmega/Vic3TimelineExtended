@@ -6851,7 +6851,7 @@ pm_carbon_capture_na_mining_equipment_building_lithium_mine = {
 	unlocking_production_methods = { pm_condensing_engine_pump_building_lithium_mine }
 }
 
-pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil5 = {
+pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { clean_energy_technologies }
@@ -6859,20 +6859,20 @@ pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil5 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.21750
+			state_greenhouse_gas_emissions_add = -0.61
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 1
+			goods_input_engines_add = 2
+			goods_input_steel_add = 2
+			goods_input_fertilizer_add = 2
+			goods_input_electricity_add = 3
 		}
 	}
 }
 
-pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil5 = {
+pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { carbon_capture_and_storage }
@@ -6880,97 +6880,221 @@ pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil5 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.43500
+			state_greenhouse_gas_emissions_add = -1.22
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 3
+			goods_input_electricity_add = 6
 		}
 	}
 }
 
-pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil5 = {
+pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { modern_material_science }
 	unlocking_production_methods = { pm_diesel_pump_building_lithium_mine }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.65250
+			state_greenhouse_gas_emissions_add = -1.83
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 3
+			goods_input_electricity_add = 6
 		}
 	}
 }
 
-pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil10 = {
+pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { clean_energy_technologies }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_lithium_mine pm_continuous_miners_building_lithium_mine pm_smart_miners_building_lithium_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_lithium_mine }
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.44
+			state_greenhouse_gas_emissions_add = -0.91
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 4
+			goods_input_electricity_add = 5
 		}
 	}
 }
 
-pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil10 = {
+pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { carbon_capture_and_storage }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_lithium_mine pm_continuous_miners_building_lithium_mine pm_smart_miners_building_lithium_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_lithium_mine }
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.87
+			state_greenhouse_gas_emissions_add = -1.83
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 4
+			goods_input_engines_add = 4
+			goods_input_steel_add = 4
+			goods_input_fertilizer_add = 5
+			goods_input_electricity_add = 8
 		}
 	}
 }
 
-pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil10 = {
+pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { modern_material_science }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_lithium_mine pm_continuous_miners_building_lithium_mine pm_smart_miners_building_lithium_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_lithium_mine }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.31
+			state_greenhouse_gas_emissions_add = -2.74
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 4
+			goods_input_engines_add = 4
+			goods_input_steel_add = 4
+			goods_input_fertilizer_add = 5
+			goods_input_electricity_add = 9
+		}
+	}
+}
+
+pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { clean_energy_technologies }
+	unlocking_production_methods = { pm_continuous_miners_building_lithium_mine }
+	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -1.96
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 6
+			goods_input_steel_add = 6
+			goods_input_fertilizer_add = 8
+			goods_input_electricity_add = 10
+		}
+	}
+}
+
+pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { carbon_capture_and_storage }
+	unlocking_production_methods = { pm_continuous_miners_building_lithium_mine }
+	disallowing_laws = { law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -3.92
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 8
+			goods_input_steel_add = 9
+			goods_input_fertilizer_add = 10
+			goods_input_electricity_add = 18
+		}
+	}
+}
+
+pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_material_science }
+	unlocking_production_methods = { pm_continuous_miners_building_lithium_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -5.87
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 8
+			goods_input_steel_add = 9
+			goods_input_fertilizer_add = 10
+			goods_input_electricity_add = 20
+		}
+	}
+}
+
+pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { clean_energy_technologies }
+	unlocking_production_methods = { pm_smart_miners_building_lithium_mine }
+	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -2.39
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 7
+			goods_input_steel_add = 8
+			goods_input_fertilizer_add = 9
+			goods_input_electricity_add = 13
+		}
+	}
+}
+
+pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { carbon_capture_and_storage }
+	unlocking_production_methods = { pm_smart_miners_building_lithium_mine }
+	disallowing_laws = { law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -4.79
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 10
+			goods_input_steel_add = 11
+			goods_input_fertilizer_add = 13
+			goods_input_electricity_add = 22
+		}
+	}
+}
+
+pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_material_science }
+	unlocking_production_methods = { pm_smart_miners_building_lithium_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -7.18
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 10
+			goods_input_steel_add = 11
+			goods_input_fertilizer_add = 13
+			goods_input_electricity_add = 24
 		}
 	}
 }
@@ -7249,7 +7373,7 @@ pm_carbon_capture_na_mining_equipment_building_nickel_cobalt_mine = {
 	unlocking_production_methods = { pm_condensing_engine_pump_building_nickel_cobalt_mine }
 }
 
-pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil5 = {
+pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { clean_energy_technologies }
@@ -7257,20 +7381,20 @@ pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil5 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.21750
+			state_greenhouse_gas_emissions_add = -0.61
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 1
+			goods_input_engines_add = 2
+			goods_input_steel_add = 2
+			goods_input_fertilizer_add = 2
+			goods_input_electricity_add = 3
 		}
 	}
 }
 
-pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil5 = {
+pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { carbon_capture_and_storage }
@@ -7278,97 +7402,221 @@ pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil5 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.43500
+			state_greenhouse_gas_emissions_add = -1.22
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 3
+			goods_input_electricity_add = 6
 		}
 	}
 }
 
-pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil5 = {
+pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { modern_material_science }
 	unlocking_production_methods = { pm_diesel_pump_building_nickel_cobalt_mine }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.65250
+			state_greenhouse_gas_emissions_add = -1.83
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 3
+			goods_input_electricity_add = 6
 		}
 	}
 }
 
-pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil10 = {
+pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { clean_energy_technologies }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_nickel_cobalt_mine pm_continuous_miners_building_nickel_cobalt_mine pm_smart_miners_building_nickel_cobalt_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_nickel_cobalt_mine }
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.44
+			state_greenhouse_gas_emissions_add = -0.91
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 4
+			goods_input_electricity_add = 5
 		}
 	}
 }
 
-pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil10 = {
+pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { carbon_capture_and_storage }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_nickel_cobalt_mine pm_continuous_miners_building_nickel_cobalt_mine pm_smart_miners_building_nickel_cobalt_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_nickel_cobalt_mine }
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.87
+			state_greenhouse_gas_emissions_add = -1.83
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 4
+			goods_input_engines_add = 4
+			goods_input_steel_add = 4
+			goods_input_fertilizer_add = 5
+			goods_input_electricity_add = 8
 		}
 	}
 }
 
-pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil10 = {
+pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { modern_material_science }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_nickel_cobalt_mine pm_continuous_miners_building_nickel_cobalt_mine pm_smart_miners_building_nickel_cobalt_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_nickel_cobalt_mine }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.31
+			state_greenhouse_gas_emissions_add = -2.74
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 4
+			goods_input_engines_add = 4
+			goods_input_steel_add = 4
+			goods_input_fertilizer_add = 5
+			goods_input_electricity_add = 9
+		}
+	}
+}
+
+pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { clean_energy_technologies }
+	unlocking_production_methods = { pm_continuous_miners_building_nickel_cobalt_mine }
+	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -1.96
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 6
+			goods_input_steel_add = 6
+			goods_input_fertilizer_add = 8
+			goods_input_electricity_add = 10
+		}
+	}
+}
+
+pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { carbon_capture_and_storage }
+	unlocking_production_methods = { pm_continuous_miners_building_nickel_cobalt_mine }
+	disallowing_laws = { law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -3.92
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 8
+			goods_input_steel_add = 9
+			goods_input_fertilizer_add = 10
+			goods_input_electricity_add = 18
+		}
+	}
+}
+
+pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_material_science }
+	unlocking_production_methods = { pm_continuous_miners_building_nickel_cobalt_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -5.87
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 8
+			goods_input_steel_add = 9
+			goods_input_fertilizer_add = 10
+			goods_input_electricity_add = 20
+		}
+	}
+}
+
+pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { clean_energy_technologies }
+	unlocking_production_methods = { pm_smart_miners_building_nickel_cobalt_mine }
+	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -2.39
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 7
+			goods_input_steel_add = 8
+			goods_input_fertilizer_add = 9
+			goods_input_electricity_add = 13
+		}
+	}
+}
+
+pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { carbon_capture_and_storage }
+	unlocking_production_methods = { pm_smart_miners_building_nickel_cobalt_mine }
+	disallowing_laws = { law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -4.79
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 10
+			goods_input_steel_add = 11
+			goods_input_fertilizer_add = 13
+			goods_input_electricity_add = 22
+		}
+	}
+}
+
+pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_material_science }
+	unlocking_production_methods = { pm_smart_miners_building_nickel_cobalt_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -7.18
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 10
+			goods_input_steel_add = 11
+			goods_input_fertilizer_add = 13
+			goods_input_electricity_add = 24
 		}
 	}
 }
@@ -7386,7 +7634,7 @@ pm_carbon_capture_na_mining_equipment_building_platinum_group_metals_mine = {
 	unlocking_production_methods = { pm_condensing_engine_pump_building_platinum_group_metals_mine }
 }
 
-pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil5 = {
+pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { clean_energy_technologies }
@@ -7394,20 +7642,20 @@ pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_o
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.21750
+			state_greenhouse_gas_emissions_add = -0.61
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 1
+			goods_input_engines_add = 2
+			goods_input_steel_add = 2
+			goods_input_fertilizer_add = 2
+			goods_input_electricity_add = 3
 		}
 	}
 }
 
-pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil5 = {
+pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { carbon_capture_and_storage }
@@ -7415,97 +7663,221 @@ pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_o
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.43500
+			state_greenhouse_gas_emissions_add = -1.22
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 3
+			goods_input_electricity_add = 6
 		}
 	}
 }
 
-pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil5 = {
+pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { modern_material_science }
 	unlocking_production_methods = { pm_diesel_pump_building_platinum_group_metals_mine }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.65250
+			state_greenhouse_gas_emissions_add = -1.83
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 3
+			goods_input_electricity_add = 6
 		}
 	}
 }
 
-pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil10 = {
+pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { clean_energy_technologies }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_platinum_group_metals_mine pm_continuous_miners_building_platinum_group_metals_mine pm_smart_miners_building_platinum_group_metals_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_platinum_group_metals_mine }
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.44
+			state_greenhouse_gas_emissions_add = -0.91
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 4
+			goods_input_electricity_add = 5
 		}
 	}
 }
 
-pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil10 = {
+pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { carbon_capture_and_storage }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_platinum_group_metals_mine pm_continuous_miners_building_platinum_group_metals_mine pm_smart_miners_building_platinum_group_metals_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_platinum_group_metals_mine }
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.87
+			state_greenhouse_gas_emissions_add = -1.83
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 4
+			goods_input_engines_add = 4
+			goods_input_steel_add = 4
+			goods_input_fertilizer_add = 5
+			goods_input_electricity_add = 8
 		}
 	}
 }
 
-pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil10 = {
+pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { modern_material_science }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_platinum_group_metals_mine pm_continuous_miners_building_platinum_group_metals_mine pm_smart_miners_building_platinum_group_metals_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_platinum_group_metals_mine }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.31
+			state_greenhouse_gas_emissions_add = -2.74
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 4
+			goods_input_engines_add = 4
+			goods_input_steel_add = 4
+			goods_input_fertilizer_add = 5
+			goods_input_electricity_add = 9
+		}
+	}
+}
+
+pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { clean_energy_technologies }
+	unlocking_production_methods = { pm_continuous_miners_building_platinum_group_metals_mine }
+	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -1.96
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 6
+			goods_input_steel_add = 6
+			goods_input_fertilizer_add = 8
+			goods_input_electricity_add = 10
+		}
+	}
+}
+
+pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { carbon_capture_and_storage }
+	unlocking_production_methods = { pm_continuous_miners_building_platinum_group_metals_mine }
+	disallowing_laws = { law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -3.92
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 8
+			goods_input_steel_add = 9
+			goods_input_fertilizer_add = 10
+			goods_input_electricity_add = 18
+		}
+	}
+}
+
+pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_material_science }
+	unlocking_production_methods = { pm_continuous_miners_building_platinum_group_metals_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -5.87
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 8
+			goods_input_steel_add = 9
+			goods_input_fertilizer_add = 10
+			goods_input_electricity_add = 20
+		}
+	}
+}
+
+pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { clean_energy_technologies }
+	unlocking_production_methods = { pm_smart_miners_building_platinum_group_metals_mine }
+	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -2.39
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 7
+			goods_input_steel_add = 8
+			goods_input_fertilizer_add = 9
+			goods_input_electricity_add = 13
+		}
+	}
+}
+
+pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { carbon_capture_and_storage }
+	unlocking_production_methods = { pm_smart_miners_building_platinum_group_metals_mine }
+	disallowing_laws = { law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -4.79
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 10
+			goods_input_steel_add = 11
+			goods_input_fertilizer_add = 13
+			goods_input_electricity_add = 22
+		}
+	}
+}
+
+pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_material_science }
+	unlocking_production_methods = { pm_smart_miners_building_platinum_group_metals_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -7.18
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 10
+			goods_input_steel_add = 11
+			goods_input_fertilizer_add = 13
+			goods_input_electricity_add = 24
 		}
 	}
 }
@@ -7784,7 +8156,7 @@ pm_carbon_capture_na_mining_equipment_building_rare_earth_metals_mine = {
 	unlocking_production_methods = { pm_condensing_engine_pump_building_rare_earth_metals_mine }
 }
 
-pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil5 = {
+pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { clean_energy_technologies }
@@ -7792,20 +8164,20 @@ pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil5 
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.21750
+			state_greenhouse_gas_emissions_add = -0.61
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 1
+			goods_input_engines_add = 2
+			goods_input_steel_add = 2
+			goods_input_fertilizer_add = 2
+			goods_input_electricity_add = 3
 		}
 	}
 }
 
-pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil5 = {
+pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { carbon_capture_and_storage }
@@ -7813,97 +8185,221 @@ pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil5 
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.43500
+			state_greenhouse_gas_emissions_add = -1.22
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 3
+			goods_input_electricity_add = 6
 		}
 	}
 }
 
-pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil5 = {
+pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil14 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { modern_material_science }
 	unlocking_production_methods = { pm_diesel_pump_building_rare_earth_metals_mine }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.65250
+			state_greenhouse_gas_emissions_add = -1.83
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 1
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 3
+			goods_input_electricity_add = 6
 		}
 	}
 }
 
-pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil10 = {
+pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { clean_energy_technologies }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_rare_earth_metals_mine pm_continuous_miners_building_rare_earth_metals_mine pm_smart_miners_building_rare_earth_metals_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_rare_earth_metals_mine }
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.44
+			state_greenhouse_gas_emissions_add = -0.91
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1
-			goods_input_steel_add = 1
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_fertilizer_add = 4
+			goods_input_electricity_add = 5
 		}
 	}
 }
 
-pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil10 = {
+pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { carbon_capture_and_storage }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_rare_earth_metals_mine pm_continuous_miners_building_rare_earth_metals_mine pm_smart_miners_building_rare_earth_metals_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_rare_earth_metals_mine }
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.87
+			state_greenhouse_gas_emissions_add = -1.83
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 4
+			goods_input_engines_add = 4
+			goods_input_steel_add = 4
+			goods_input_fertilizer_add = 5
+			goods_input_electricity_add = 8
 		}
 	}
 }
 
-pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil10 = {
+pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil21 = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_technologies = { modern_material_science }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_rare_earth_metals_mine pm_continuous_miners_building_rare_earth_metals_mine pm_smart_miners_building_rare_earth_metals_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_rare_earth_metals_mine }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.31
+			state_greenhouse_gas_emissions_add = -2.74
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 4
+			goods_input_engines_add = 4
+			goods_input_steel_add = 4
+			goods_input_fertilizer_add = 5
+			goods_input_electricity_add = 9
+		}
+	}
+}
+
+pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { clean_energy_technologies }
+	unlocking_production_methods = { pm_continuous_miners_building_rare_earth_metals_mine }
+	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -1.96
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 6
+			goods_input_steel_add = 6
+			goods_input_fertilizer_add = 8
+			goods_input_electricity_add = 10
+		}
+	}
+}
+
+pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { carbon_capture_and_storage }
+	unlocking_production_methods = { pm_continuous_miners_building_rare_earth_metals_mine }
+	disallowing_laws = { law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -3.92
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 8
+			goods_input_steel_add = 9
+			goods_input_fertilizer_add = 10
+			goods_input_electricity_add = 18
+		}
+	}
+}
+
+pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil45 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_material_science }
+	unlocking_production_methods = { pm_continuous_miners_building_rare_earth_metals_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -5.87
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 8
+			goods_input_steel_add = 9
+			goods_input_fertilizer_add = 10
+			goods_input_electricity_add = 20
+		}
+	}
+}
+
+pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { clean_energy_technologies }
+	unlocking_production_methods = { pm_smart_miners_building_rare_earth_metals_mine }
+	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -2.39
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 7
+			goods_input_steel_add = 8
+			goods_input_fertilizer_add = 9
+			goods_input_electricity_add = 13
+		}
+	}
+}
+
+pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { carbon_capture_and_storage }
+	unlocking_production_methods = { pm_smart_miners_building_rare_earth_metals_mine }
+	disallowing_laws = { law_capture_standard_3 }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -4.79
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 10
+			goods_input_steel_add = 11
+			goods_input_fertilizer_add = 13
+			goods_input_electricity_add = 22
+		}
+	}
+}
+
+pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil55 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_material_science }
+	unlocking_production_methods = { pm_smart_miners_building_rare_earth_metals_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -7.18
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 10
+			goods_input_steel_add = 11
+			goods_input_fertilizer_add = 13
+			goods_input_electricity_add = 24
 		}
 	}
 }
