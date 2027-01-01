@@ -40,6 +40,7 @@ option reads `te_has_renounced_plays`. China's and Vietnam's wars don't, being o
 | The Italian vote (`.35` to `.39`) | March 1948, Italy independent, voting and not Communist | Italy stops voting before April 18 |
 | Tito and Stalin (`.40` to `.44`) | March 1948 to 1952, Yugoslavia in the Soviet bloc, **both men alive and ruling** | Yugoslavia or the bloc is gone |
 | North Korea's works (`.95`) | August 1946 to July 1947, the north a Soviet subject without a planned economy | sent once |
+| The zones of 1949 (`te_ls_terms.1` to `.5`) | April 1949, the British or French zone still theirs, before America is asked about West Germany | The zone changes hands. West Germany is asked about its industry from November 1949 to 1952, if anybody watches it |
 | Korea (`.45` to `.63`) | April 1948 to 1950, the south an American subject and the north a Soviet one | either Korea is gone, or a subject again |
 | The Soviet bomb (`.64` to `.66`) | **the month after the Soviet program's first device**, on no date at all, if the Americans have one and the two are at peace. The AI may not threaten the program below a nuclear taboo of 50 (`nd_ai_upholds_nonproliferation`), decades away | each answer |
 | Coal and steel (`.67` to `.71`) | May 1950 to 1953, France free and West Germany (or one Germany) in the west | West Germany says no |
@@ -345,3 +346,31 @@ hold it now:
   (`te_ls_germany.1`). In the Moscow Declaration of November 1, 1943 the three Allies called the union of 1938 null and
   void; France's committee joined on November 16. The State Treaty of May 15, 1955 forbade another union (article 4). If
   any of them wants Austria free, Germany answers (`te_ls_germany.2`): let it go, keep it as a protectorate, or refuse.
+
+### What the two allies want
+
+Since December 30, 2026 Britain and France hear what America decided about their zones. Now they are asked first (`te_ls_terms_events.txt`).
+In April 1949 each is asked what it wants for its zone, and America's question of May (`te_late_start.6`) waits for both answers, up to 100 days.
+
+| Who | Answers, with the AI's weights | What it costs |
+|---|---|---|
+| France (`.1`) | the zone for an authority over the Ruhr (40), for nothing (6), or not at all (1) | the authority: 15 relations with West Germany. Nothing asked: the army and the petite bourgeoisie. Kept: 30 relations with America, 15 with Britain, and two years of paying for it |
+| Britain (`.2`) | the zone with the list of plants cut short (40), after the plants are taken (6), or not at all (1) | cut short: the industrialists. The plants: 25 relations with West Germany. Kept: as France |
+| America (`te_late_start.6`) | West Germany on those terms (20), or on none (2), beside the two answers it had | on none: 25 relations with each ally that set any |
+| West Germany (`.5`, November 22, 1949) | sign on the Petersberg (20) or refuse (3) | sign: legitimacy and the unions. Refuse: the controls stay, and relations with both |
+
+- **The terms are requests.** America may turn them down, and the zone joins all the same. Only keeping the zone holds it back.
+- **A zone kept out** leaves a smaller West Germany, or none if both are kept. Its holder is asked once more after two years (`.3`; 20 to 1 for letting go),
+  and the zone then joins at once. While one is kept nobody can agree on one neutral Germany, since that took all four powers.
+- **The Ruhr authority** ends with the coal and steel pool, as it did in 1952. If France takes the firmer hold of `te_ecw.67` instead, that replaces it.
+- With the AI on both sides the zones all join in 96 games of 100, and the authority stands in about 76 (the weights above; America's other answers left out).
+
+Left out: the Saar, which France joined to its economy; the High Commission; the Military Security Board. The size of every modifier is a guess.
+
+Sources, read on January 1, 2027: the ministers' agreements of April 8, 1949
+([FRUS 1949, III, 66](https://history.state.gov/historicaldocuments/frus1949v03/d66)), which confirm the accords on the plants and the Ruhr Authority;
+Wikipedia on the [London Six-Power Conference](https://en.wikipedia.org/wiki/London_6-Power_Conference) (France's conditions), the
+[International Authority for the Ruhr](https://en.wikipedia.org/wiki/International_Authority_for_the_Ruhr), the
+[Petersberg Agreement](https://en.wikipedia.org/wiki/Petersberg_Agreement) (three votes of fifteen, "Chancellor of the Allies") and the
+[plans for German industry](https://en.wikipedia.org/wiki/Allied_plans_for_German_industry_after_World_War_II) (706 plants by 1950). The
+people in the flavor texts are invented.
