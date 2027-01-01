@@ -664,3 +664,25 @@ treaty_name_te_arms_shipment = {
 		value = 120
 	}
 }
+
+treaty_name_te_war_aid = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_war_aid
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_te_war_aid_payment = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_war_aid_payment
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
