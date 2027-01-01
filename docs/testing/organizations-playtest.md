@@ -190,3 +190,6 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     `left_embargoed` where a member's embargo stands against it. China is still in the RCEP in January 2027, whoever embargoes it. Many `left_embargoed` lines: lower `te_io_embargo_most` (100).
 78. Sanctions in a customs union (2027-01-01), a 2026 game run by the AI: each `TE_SANCTIONS lost` is followed by `lost_why`. Where members with half the union want them, `for_members` names the leader, which then keeps them, and the members'
     influence shows Share of the Union’s Sanctions. An AI with `union=0` has `laid` again within months, unless its influence stays short. `lost` and `laid` for one pair every month: raise what `te_sx_ai_can` asks.
+79. The price of founding (2027-01-01), a 1936 or later game run by the AI for ten years: AI countries still found organizations, defense, trade or consultation among them, at near the nine in ten years of the game of 2026-12-25
+    (`census` lines). `TE_ORGANIZATIONS cant_afford` and `not_founded` with `influence` under `price` say who couldn't pay. Many of them and few foundings: lower 500 and 250 in `te_io_founding`,
+    `te_io_founding_small`, `te_io_found_cost` and `te_io_ai_can_found`.

@@ -358,11 +358,11 @@ te_pa_pv_proc_due_value = {
 
 # Bureaucracy is a capacity that grows with the people a country administers, so a flat figure was nothing to a great
 # power and ruinous to a small one. A grant's bureaucracy base in PV_GRANTS is a share of one institution level in its
-# country: vanilla's new institution takes 1 bureaucracy for each 100,000 people in incorporated states, at least 10
-# (STATE_BUREAUCRACY_POP_MULTIPLE; te_ai_new_institution_bureaucracy's rule). The generator multiplies each bureaucracy
+# country: vanilla's new institution takes 1 bureaucracy for each 100,000 people in incorporated states, at least 1
+# (STATE_BUREAUCRACY_POP_MULTIPLE, and the mod's MINIMUM_INVESTMENT_COST; te_ai_new_institution_bureaucracy's rule). The generator multiplies each bureaucracy
 # base by te_pa_pv_bur_scale_value (gen_private_actors._pv_upk); a law's price then applies as on any axis.
 te_pa_pv_bur_pop_per = 100000
-te_pa_pv_bur_unit_min = 10
+te_pa_pv_bur_unit_min = 1
 # Country scope. One level's bureaucracy now, from a walk of the incorporated states. Vanilla's own figure,
 # cached_ai_incorporated_population, is kept for AI countries only. te_pa_pv_refresh_now caches it monthly, and at each
 # grant, as te_pa_pv_bur_unit, which the actors read, so the walk runs once a country a month and never in a frame.

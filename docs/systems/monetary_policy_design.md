@@ -2983,8 +2983,8 @@ stability and *Take Control* is the deliberate act. The seed was 0 before: a fia
 country whose dial was never touched sat at its seeded whole point while inflation drifted
 (the drift is intended) and the cycle took the maximum loose-money push every month —
 35–50 crashes a century against 5–10 for any steered dial
-(`docs/audits/banking_cycle_simulation.md` F5, §4). Only the seed changed; the toggle, the
-§14 clear and the AI's monthly write are as before, and an existing save keeps its value.
+(`docs/audits/banking_cycle_simulation.md` F5, §4). Only the seed changed; the toggle and
+the AI's monthly write are as before, and an existing save keeps its value.
 
 **AI.** AI countries are always delegated. Mandate by rule: gold standard → peg defence;
 at war with `scaled_debt` under 0.5 → growth; otherwise the dual mandate. Since #799 the rule waits
@@ -3812,9 +3812,12 @@ Cooperative ownership runs the full system (§5.3); its existing
 `cooperative_credit_expansion` interest field converts under §7.5. Command economy keeps its
 `ce_*` plan tools unchanged, pays administered rate + premium, and is excluded from the
 world rate, gold flows and inflation until repressed inflation is designed.
-`te_banking_law_change_cleanup` (`common/on_actions/extra_on_actions.txt:34-61`) must clear
-delegation and monetisation on entering command economy, **without removing any variable
-that backs a multiplier**.
+`te_banking_law_change_cleanup` (`common/on_actions/extra_on_actions.txt`) must clear
+monetisation on entering command economy, **without removing any variable that backs a
+multiplier**. Delegation is kept (owner, 2027-01-01): a player who leaves the plan finds the
+rate with whoever held it before, the bank unless they took it by hand. It was cleared until
+then, so step 0 puts a save made under a command economy back to delegated, once
+(`te_mon_delegated_kept`).
 
 ---
 
