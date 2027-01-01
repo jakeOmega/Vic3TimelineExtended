@@ -223,17 +223,18 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 | World campaigns | Countries that spend Soft Power on a World Campaign against colonialism drain every empire alike, and those that defend it add to it, at most 0.75 a month either way (see [Soft Power](11-influence.md#soft-power)). |
 | Imperial Overreach | A penalty once your colonial states outnumber your other states by more than 1.5 to 1. |
 | Great Power pressure | Condemnation and support from great powers (see below). |
-| Colonial Acceptance | Up to −0.1 for each colony, by how many of its people are accepted below 40 (counting up to a million) and how far below: the full −0.1 at 0, half of it at 20. +0.5 for each overseas state where everyone is well accepted. |
+| Colonial Acceptance | An average over everyone in your overseas states, so a big one counts for more and the number of them doesn't matter. Up to −2 for the colonies' people accepted below 40, by how far below: −2 if everyone were at 0, −1 at 20. Up to +1 for the people of states where everyone is accepted above 60, by how far above: +1 if all were at 80 or more. |
 | Monthly limit | What the ±1 cap removed, if anything. The row reads Held steady while the bar would fall but can't: when no territory is left to free, or, in the first years of the 1946 and 2026 starts, for an AI empire whose stability is under 20. |
 
 Under the rows, Acceptance by State shows which states make up the Colonial
 Acceptance row: how many lower stability and how many raise it, then a row for
 each with its least accepted people, their acceptance and its effect a month.
 The least accepted come first, and Show More lists those past the first eight.
-A colony lowers stability by how many of its people are accepted below 40, and
-how far below; hover the row for the number. One where this comes to almost
-nothing isn't listed. An overseas state raises it once everyone there is
-accepted at 60 or more. States between the two aren't listed.
+A colony lowers stability by how far its people are accepted below 40; hover the
+row for their number. An overseas state raises it once everyone there is
+accepted above 60. States between the two, and those too small to matter, aren't
+listed. Another well-accepted colony helps only if its people are better accepted
+than the average of the rest.
 
 Colonial Exploitation and Colonial Resettlement raise the bar; No Colonial
 Affairs and Neocolonialism lower it. The harshest minority-rights laws drain it

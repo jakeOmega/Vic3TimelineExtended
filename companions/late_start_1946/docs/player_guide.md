@@ -239,7 +239,7 @@ Several of the main mod's systems open with a history behind them.
 |---|---|
 | United Nations | Founded in the first months, with its real founding members, five permanent seats and the International Court of Justice |
 | Nuclear Weapons | The United States has two warheads and three levels of Plutonium Works, works on the hydrogen bomb, and nuclear weapons were last used in war in 1945. The Soviet Union and Britain have none: at the pace the AI keeps, their first bombs come about 1949 and 1952 |
-| Colonial Empire | Colonial Stability is 50 for the United States, 45 for Britain, 40 for France and 30 for the Netherlands |
+| Colonial Empire | Colonial Stability is 50 for the United States, 45 for Britain, 40 for France and 30 for the Netherlands. The peoples of France's colonies start with 15 less acceptance than its laws give them, which fades by 1 a year: French law treated them as citizens, but French rule didn't. The West Indies, Guiana and Réunion are spared |
 | Covert warfare | Agent networks are in place. The strongest are Soviet ones in Britain and Chinese Communist ones in China |
 | Space race | The United States, the Soviet Union and Britain have a head start on guided rockets |
 | State and Revolution | The Soviet Union, Mongolia, Yugoslavia, Albania and Communist China have the entry from the first day; the last three have Social Revolution too |

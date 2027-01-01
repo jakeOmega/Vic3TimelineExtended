@@ -359,8 +359,8 @@ To retune a term, change only its leaf (or the named constant it multiplies by).
 | `_garrison` | policies | Garrison level ≥ 1 | `modifier:country_colonial_garrison_effectiveness_add` × level ÷ 3 | `colonial_garrison_aggregate_tt` |
 | `_assim` | policies | Assimilation level ≥ 1 | `modifier:country_colonial_assim_effectiveness_add` × level ÷ 3 | `colonial_assim_aggregate_tt` |
 | `_invest` | policies | Investment level ≥ 1 | `modifier:country_colonial_invest_effectiveness_add` × level ÷ 3 | `colonial_invest_aggregate_tt` |
-| `_low_acceptance` | acceptance | colonies whose own ministers don't govern them (`colonial_state_acceptance_weighs`); 0 where nobody is below 40 | `colonial_low_acceptance_weight` × `colonial_low_acceptance_per_colony` (**-0.1**); each colony weighs its people accepted below 40 ÷ `colonial_low_acceptance_full_people` (**1,000,000**), at most 1, × how far below 40 they are on average, as a share of 40 | `colonial_low_acceptance_tt` |
-| `_high_acceptance` | acceptance | high-acceptance colonies > 0 (`colonial_state_high_acceptance`) | count × `colonial_high_acceptance_per_state` (**+0.5**) | `colonial_high_acceptance_tt` |
+| `_low_acceptance` | acceptance | colonies whose own ministers don't govern them (`colonial_state_acceptance_weighs`); 0 where nobody is below 40 | `colonial_low_acceptance_full` (**-2**) × the average over the people overseas (`colonial_overseas_people`) of how far below 40 they are, as a share of 40 | `colonial_low_acceptance_tt` |
+| `_high_acceptance` | acceptance | overseas territories with nobody below 60 (`colonial_state_high_acceptance`) | `colonial_high_acceptance_full` (**+1**) × the average over the same people of how far above 60 they are, whole from 80 | `colonial_high_acceptance_tt` |
 | `_war` | domestic | at war | **-0.5** | `colonial_war_penalty_tt` |
 | `_independence_war` | domestic | a war of independence on record (§ Wars of Independence) | wars × `decol_iw_bar_drain_per_war` (**-0.5**), each conceded one at `decol_iw_bar_drain_per_war_in_talks` (**-0.25**) instead | `colonial_independence_war_penalty_tt` |
 | `_revolution` | domestic | revolution | **-1.0** | `colonial_revolution_penalty_tt` |
@@ -378,25 +378,32 @@ The numbers were set against 1946, with the model (`decol_pacing_sim.py --share`
 
 | Empire (1836 start, programmes +0.5 and the rest +0.15 a month) | Territories | Kept after 10 / 20 / 30 / 40 years |
 |---|---|---|
-| The first country, 17 unaccepted at a weight of 0.45 | 28 | 28 / 28 / 28 / 28 |
+| The first country, 17 unaccepted, 0.45 of the way from 40 to 0 | 28 | 28 / 28 / 28 / 28 |
 | The same, condemned (the rest at -0.4) | 28 | 28 / 28 / 28 / 28 |
 | The first country, 40 unaccepted at 0.6 (Britain's of 1952) | 44 | 44 / 44 / 44 / 44 |
-| The same, condemned | 44 | 43 / 33 / 30 / 30 |
+| The same, condemned | 44 | 44 / 44 / 44 / 44 |
 | 60% of the first's prestige, 17 at 0.45 | 28 | 28 / 28 / 28 / 28 |
-| The same, condemned | 28 | 27 / 19 / 7 / 7 |
-| 60%, 40 at 0.6 | 44 | 23 / 13 / 13 / 13 |
-| 35%, 40 at 0.6 | 44 | 23 / 9 / 3 / 2 |
-| 35%, 9 at 0.45 | 15 | 14 / 3 / 3 / 2 |
+| The same, condemned | 28 | 28 / 28 / 27 / 25 |
+| 60%, 40 at 0.6, beside 20 states at home | 44 | 43 / 20 / 9 / 9 |
+| The same without overextension | 44 | 44 / 44 / 43 / 42 |
+| 35%, 40 at 0.6 | 44 | 24 / 5 / 3 / 1 |
+| 35%, 9 at 0.45 | 15 | 8 / 3 / 1 / 1 |
 | 5%, seven territories | 7 | 1 / 0 / 0 / 0 |
 | 5%, nine territories | 9 | 2 / 0 / 0 / 0 |
+| 5%, seven territories, everyone accepted at 80 | 7 | 7 / 7 / 1 / 1 |
+| 12%, fifteen territories, everyone accepted at 80 | 15 | 15 / 15 / 15 / 15 |
 
-The weight is `colonial_state_low_acceptance_weight`'s, below; the table was run again with it on 2026-12-28.
+Run again on 2027-01-01 for the average below. Overextension is left out except where the row names the states at home.
 
 The model leaves out the AI's Planned Full Decolonization, which three condemning great powers or three badly unaccepted colonies can still bring.
 
-**Acceptance counts people, by degree (2026-12-28).** Until that day a colony took -0.4 for a single severely unaccepted pop, so a few thousand people in Ryukyu cost the United States what millions in India cost Britain. It then took the whole -0.4 from a million people below 20 and in proportion below. The 1946 start's test game to 1961 showed what the line at 20 did: Britain replaced Cultural Exclusion with Cultural Citizenship in 1952, which took 20 acceptance from nearly everybody, 39 of its 40 colonies crossed the line together, and its term went from 0 to -11.06 for the rest of the game. The owner chose anger by degree. A colony's weight (`colonial_state_low_acceptance_weight`) is now how far below 40 its unaccepted people are on average, as a share of 40, times their number over a million, at most 1. The number is capped and not the product, so a law still counts in a colony of nine million.
+**Acceptance is an average over the people overseas (2027-01-01).** The owner: "Large empires should probably lean a bit towards collapse, but it should be through that overextension term, not through the acceptance of their people term." Until that day each colony took up to -0.1 by its unaccepted people and each well accepted territory gave a flat +0.5, whatever its size and whether its people stood at 60 or at 100. In the 1946 start's test game T France's African colonies passed 60 together at the end of 1950, and 27 of them took the term from about 0 to **+13.5** a month. Now both ends divide by `colonial_overseas_people`, everyone in a territory overseas (`colonial_state_overseas_territory`, which colonies and well accepted territories both are): -2 if all stood at 0, nothing from 40 to 60, +1 if all stood at 80. So another colony raises the term only if its people are accepted better than the average, and a tiny one barely moves it. An empire whose only colony is tiny and unaccepted does take the full figure. A territory with one pop below 60 adds nothing, as before. Where ministers govern on a promised date the colony's people stay in the average and take nothing off.
 
-`colonial_low_acceptance_per_colony` went from -0.4 to **-0.1** with it, since far more people count. Weights in that game, by the save's laws and communities:
+What it did to January 1946, by that save's people: Britain (43 colonies, its people 0.38 of the way down) from -1.15 to **-0.8**, France from -0.15 to **-0.1**, and to -0.9 with the penalty its colonial peoples open with in the 1946 start. `colonial_low_acceptance_full` was set at the same scale as the prestige term's two ends.
+
+**Before that, by degree (2026-12-28).** Until that day a colony took -0.4 for a single severely unaccepted pop, so a few thousand people in Ryukyu cost the United States what millions in India cost Britain. It then took the whole -0.4 from a million people below 20 and in proportion below. The 1946 start's test game to 1961 showed what the line at 20 did: Britain replaced Cultural Exclusion with Cultural Citizenship in 1952, which took 20 acceptance from nearly everybody, 39 of its 40 colonies crossed the line together, and its term went from 0 to -11.06 for the rest of the game. The owner chose anger by degree. A colony's weight was from then how far below 40 its unaccepted people are on average, as a share of 40, times their number over a million, at most 1. The number is capped and not the product, so a law still counts in a colony of nine million.
+
+Its weight a colony went from -0.4 to -0.1 with it, since far more people count. Weights in that game, by the save's laws and communities:
 
 | Country | Colonies | Weight, old | Term, old | Weight, new | Term, new |
 |---|---|---|---|---|---|
@@ -407,7 +414,7 @@ The model leaves out the AI's Planned Full Decolonization, which three condemnin
 
 With the game's other terms unchanged, Britain's bar would have fallen from 45 in 1946 to 24 in 1948 and 19 in 1950, where the 1946 start holds it until 1956, and to 0 in 1957; France's the same year; America's would have stayed at 100. `colonial_low_acceptance_count`, the plain count of colonies with anybody below 20, still feeds the AI weights and events, and `decol_iw_can_declare` still asks for somebody below 20.
 
-**Per-territory weight.** The four named constants in the rows above (the acceptance weights, the overreach scale and its free ratio) are also read by the Colonial Holdings list's hover, `colonial_territory_disp_weight`: a territory's own acceptance term plus the overreach term now less the term without it (from the monthly `colonial_empire_colony_count` / `_metropole_count`), so the hover says what releasing it would take off the bar. Retune the constant, not the leaf.
+**Per-territory weight.** The four named constants in the rows above (the acceptance term's two ends, the overreach scale and its free ratio) are also read by the Colonial Holdings list's hover, `colonial_territory_disp_weight`: each of the two terms now less the same term without the territory (acceptance from `colonial_empire_d_acceptance`, `colonial_empire_overseas_people` and the territory's part, `colonial_territory_acceptance_part`, which is also its figure in Acceptance by State; overreach from the monthly `colonial_empire_colony_count` / `_metropole_count`), so the hover says what releasing it would take off the bar. Retune the constant, not the leaf.
 
 **Great-power terms scale with relative prestige.** Each condemning or supporting great power is weighted by its prestige divided by the empire's (floored at 1), clamped to **[0.25, 2.0]** — `colonial_gp_condemnation_weight` / `colonial_gp_support_weight` sum those weights. A peer great power therefore contributes the table's figure (-0.45 / +0.3), one with double the empire's prestige or more contributes twice that, and one with a quarter or less contributes a quarter. Net effect: the most prestigious empires shrug off condemnation from lesser powers, while small colonial holders (Portugal, Belgium, the Netherlands) feel superpower condemnation at up to -0.9/month each.
 

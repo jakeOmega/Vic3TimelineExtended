@@ -24,9 +24,10 @@ territory; Fight is a war that the rebels win half the time. The limit of three 
 (common/script_values/decol_pacing_values.txt and the others named below) where the script holds them.
 
 With --share the bar isn't pressed all the way down but moves by its own terms (owner, 2026-12-28): the prestige term
-at that share of the first country's prestige, the severely unaccepted territories still held at --people each (the
-weight of one: its people accepted below 40 over a million, at most 1, times how far below 40 they are, as a share of
-40), and --other for the rest (programmes, laws, interest groups, condemnation), clamped to the monthly cap. Sixty
+at that share of the first country's prestige, the acceptance term averaged over the territories held (since
+2027-01-01, each of the same size: a severely unaccepted one at --people, how far below 40 its people are as a share
+of 40; any other at --accepted, how far from 60 to 80 they are), overextension against --metropole states that are no
+colonies, and --other for the rest (programmes, laws, interest groups, condemnation), clamped to the monthly cap. Sixty
 months at 100 end the entry. This is the model the prestige term was set with: an empire at 1 mostly stays, one at
 0.05 mostly goes. It leaves out the AI's Planned Full Decolonization unless --planned-at is given.
 
@@ -78,27 +79,37 @@ class Params:
     before: bool = False
     # The bar's own terms, with `share` given (None: pressed, the bar falls at the cap).
     share: float | None = None  # colonial_prestige_share
-    other: float = 0.0  # every term but prestige and low acceptance
+    other: float = 0.0  # every term but prestige, acceptance and overextension
     programmes: float = 0.0  # the part of `other` the programmes give, gone once the entry has ended
-    people: float = 0.45  # colonial_state_low_acceptance_weight of a severely unaccepted territory
+    people: float = 0.45  # how unaccepted a severely unaccepted territory's people are: 1 at 0, nothing at 40
+    accepted: float = 0.0  # how accepted every other territory's people are: nothing at 60, 1 at 80
+    metropole: int | None = None  # metropole_state_count; None leaves overextension out
     prestige_gain: float = 2.0  # colonial_prestige_gain
     prestige_loss: float = -2.0  # colonial_prestige_loss
-    low_acceptance: float = -0.1  # colonial_low_acceptance_per_colony
+    low_acceptance: float = -2.0  # colonial_low_acceptance_full
+    high_acceptance: float = 1.0  # colonial_high_acceptance_full
+    overreach: float = -0.4  # colonial_overreach_per_ratio
+    overreach_free: float = 1.5  # colonial_overreach_free_ratio
     secured_months: int = 60  # months at 100 that end the entry
 
-    def uncapped(self, held_pressured: int) -> float:
+    def uncapped(self, held: int, held_pressured: int) -> float:
         if self.share is None:
             return -self.cap
-        total = self.prestige_loss + (self.prestige_gain - self.prestige_loss) * self.share
-        return total + self.other + self.low_acceptance * self.people * held_pressured
+        total = self.prestige_loss + (self.prestige_gain - self.prestige_loss) * self.share + self.other
+        if held:
+            total += self.low_acceptance * self.people * held_pressured / held
+            total += self.high_acceptance * self.accepted * (held - held_pressured) / held
+        if self.metropole is not None:
+            total += self.overreach * max(0.0, held / max(self.metropole, 1) - self.overreach_free)
+        return total
 
-    def drift(self, held_pressured: int) -> float:
+    def drift(self, held: int, held_pressured: int) -> float:
         """The bar's change in a month while the empire holds a territory."""
-        return max(-self.cap, min(self.cap, self.uncapped(held_pressured)))
+        return max(-self.cap, min(self.cap, self.uncapped(held, held_pressured)))
 
-    def wave_goes_on(self, held_pressured: int) -> bool:
+    def wave_goes_on(self, held: int, held_pressured: int) -> bool:
         """decol_wave_drift_now < 0: the bar would fall without the programmes."""
-        return self.uncapped(held_pressured) - self.programmes < 0
+        return self.uncapped(held, held_pressured) - self.programmes < 0
 
     @classmethod
     def from_script(cls, **kw) -> "Params":
@@ -107,7 +118,10 @@ class Params:
         p.cap = _script_value(bar, "colonial_stability_drift_cap")
         p.prestige_gain = _script_value(bar, "colonial_prestige_gain")
         p.prestige_loss = _script_value(bar, "colonial_prestige_loss")
-        p.low_acceptance = _script_value(bar, "colonial_low_acceptance_per_colony")
+        p.low_acceptance = _script_value(bar, "colonial_low_acceptance_full")
+        p.high_acceptance = _script_value(bar, "colonial_high_acceptance_full")
+        p.overreach = _script_value(bar, "colonial_overreach_per_ratio")
+        p.overreach_free = _script_value(bar, "colonial_overreach_free_ratio")
         pace = "common/script_values/decol_pacing_values.txt"
         p.wave_size = int(_script_value(pace, "decol_wave_size"))
         p.wave_more_days = int(_script_value(pace, "decol_wave_more_days"))
@@ -176,7 +190,7 @@ def run(p: Params, territories: int, pressured: int, rng: random.Random, horizon
                 more_next = day + p.wave_more_days
         if more_next is not None and day >= more_next:
             candidates = [t for t in held if day - declared_recently.get(t, -10**9) >= 3650]
-            if candidates and not entry and p.wave_goes_on(sum(t in pressured_ids for t in held)):
+            if candidates and not entry and p.wave_goes_on(len(held), sum(t in pressured_ids for t in held)):
                 answer_declaration(candidates[0])
                 more_next = day + p.wave_more_days
             else:
@@ -184,7 +198,7 @@ def run(p: Params, territories: int, pressured: int, rng: random.Random, horizon
                 next_declaration = day + p.pool_spacing_days
         if entry:
             if held:
-                bar = min(100.0, bar + p.drift(sum(t in pressured_ids for t in held)))
+                bar = min(100.0, bar + p.drift(len(held), sum(t in pressured_ids for t in held)))
             months_at_100 = months_at_100 + 1 if bar >= 100 else 0
             if months_at_100 >= p.secured_months:
                 break  # the empire is secured
@@ -253,11 +267,15 @@ def main() -> None:
     ap.add_argument("--other", type=float, default=0.0, help="with --share: every other term's sum a month")
     ap.add_argument("--programmes", type=float, default=0.0, help="with --share: how much of --other the programmes "
                                                                    "give, gone once a collapse ends the entry")
-    ap.add_argument("--people", type=float, default=0.45, help="with --share: the weight of each severely unaccepted "
-                                                               "territory (its people and their acceptance), at most 1")
+    ap.add_argument("--people", type=float, default=0.45, help="with --share: how unaccepted the people of each severely "
+                                                               "unaccepted territory are, at most 1")
+    ap.add_argument("--accepted", type=float, default=0.0, help="with --share: how accepted every other territory's "
+                                                                "people are, from 0 at 60 to 1 at 80")
+    ap.add_argument("--metropole", type=int, default=None, help="with --share: the states that are no colonies, for "
+                                                                "overextension (left out without it)")
     a = ap.parse_args()
     p = Params.from_script(before=a.before, share=a.share, other=a.other, people=a.people,
-                           programmes=a.programmes)
+                           programmes=a.programmes, accepted=a.accepted, metropole=a.metropole)
     s = summarize(p, a.territories, a.pressured, a.runs, planned_at_year=a.planned_at)
     print(f"{'before' if a.before else 'after'}: {a.territories} territories, {a.pressured} severely unaccepted, "
           f"{s['runs']} runs")

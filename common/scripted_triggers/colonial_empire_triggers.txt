@@ -457,14 +457,23 @@ colonial_state_unincorporated_signal = {
 	is_incorporated = no
 }
 
-# The two acceptance terms of the bar, per state (colonial_low_acceptance_weight
-# and colonial_high_acceptance_count count them; the Colonial Holdings list's
-# per-territory weight reads them one at a time). Scope: state.
+# A territory overseas, colony or not: separated, no homeland of our own, past
+# the smallest size. The acceptance term is averaged over the people of these
+# (colonial_overseas_people). Scope: state.
+colonial_state_overseas_territory = {
+	NOT = { is_homeland_of_country_cultures = owner }
+	state_population >= colonial_territory_min_population
+	is_separated_from_capital = yes
+}
+
+# The two sides of the bar's acceptance term, per state (colonial_low_acceptance_weight
+# and colonial_high_acceptance_weight sum them; the panel's per-state figures
+# read them one at a time). Scope: state.
 #
-# A colony whose unaccepted people drain the bar, by how many they are and how
-# unaccepted (colonial_state_low_acceptance_weight, 0 where nobody is below
-# acceptance_status_3), unless its own ministers govern it on a promised date
-# (te_self_government_triggers.txt).
+# A colony whose unaccepted people drain the bar, by their share of the people
+# overseas and how unaccepted they are (colonial_acceptance_weighted_people, 0
+# where nobody is below acceptance_status_3), unless its own ministers govern it
+# on a promised date (te_self_government_triggers.txt).
 colonial_state_acceptance_weighs = {
 	te_sg_state_has_ministers = no
 	is_overseas_colonial_state = yes
@@ -488,11 +497,10 @@ colonial_state_low_acceptance_weighs = {
 }
 
 # A separated territory where everyone is well accepted (no one below
-# acceptance_status_4, vanilla's 60): it steadies the bar, colony or not.
+# acceptance_status_4, vanilla's 60): it steadies the bar, colony or not, by
+# how far above that they are (colonial_acceptance_raised_people).
 colonial_state_high_acceptance = {
-	NOT = { is_homeland_of_country_cultures = owner }
-	state_population >= colonial_territory_min_population
-	is_separated_from_capital = yes
+	colonial_state_overseas_territory = yes
 	NOT = {
 		any_scope_pop = {
 			pop_acceptance < acceptance_status_4

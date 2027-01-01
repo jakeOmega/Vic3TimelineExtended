@@ -1361,29 +1361,46 @@ class AcceptanceByStateTest(unittest.TestCase):
         self.assertGreater(body.index("te_ce_acceptance_list = {}"), body.index("colonial_stability_drift_total_display"))
 
     def test_the_rows_add_up_to_the_bars_term(self):
-        """The bar counts states by two triggers; each row's figure reads the
-        same two triggers and the same two constants. A colony weighs by its
-        unaccepted people, each by how far below 40 (owner, 2026-12-28)."""
-        term = _block(self.values, "colonial_territory_disp_weight_acceptance")
-        by_people = r"\{\s*value = colonial_state_low_acceptance_weight\s*multiply = colonial_low_acceptance_per_colony\s*\}"
-        for trig, const, added, count, leaf in (
-                ("colonial_state_acceptance_weighs", "colonial_low_acceptance_per_colony", by_people,
+        """Both are averages over the people overseas (owner, 2027-01-01): the bar sums the people of two kinds of state
+        and divides once, each row divides its own part of the same sums by the same people."""
+        part = " ".join(_block(self.values, "colonial_territory_acceptance_part").split())
+        for trig, people, full, weight, leaf in (
+                ("colonial_state_acceptance_weighs", "colonial_acceptance_weighted_people", "colonial_low_acceptance_full",
                  "colonial_low_acceptance_weight", "colonial_stability_term_low_acceptance"),
-                ("colonial_state_high_acceptance", "colonial_high_acceptance_per_state", "colonial_high_acceptance_per_state",
-                 "colonial_high_acceptance_count", "colonial_stability_term_high_acceptance")):
+                ("colonial_state_high_acceptance", "colonial_acceptance_raised_people", "colonial_high_acceptance_full",
+                 "colonial_high_acceptance_weight", "colonial_stability_term_high_acceptance")):
             with self.subTest(trigger=trig):
-                self.assertRegex(term, rf"limit = \{{ {trig} = yes \}}\s*add = {added}")
-                self.assertIn(f"value = {count}", _block(self.values, leaf))
-                self.assertIn(f"limit = {{ {trig} = yes }}", _block(self.values, count))
-                self.assertIn(f"multiply = {const}", _block(self.values, leaf))
-        self.assertIn("add = colonial_state_low_acceptance_weight", _block(self.values, "colonial_low_acceptance_weight"))
-        one = " ".join(_block(self.values, "colonial_state_low_acceptance_weight").split())
-        self.assertIn("value = colonial_acceptance_weighted_people divide = { value = colonial_acceptance_unaccepted_people "
-                      "min = colonial_low_acceptance_full_people }", one)
-        people = " ".join(_block(self.values, "colonial_acceptance_weighted_people").split())
+                self.assertIn(f"limit = {{ {trig} = yes }} add = {{ value = {people} multiply = {full} }}", part)
+                self.assertIn(f"limit = {{ {trig} = yes }} add = {people}", " ".join(_block(self.values, weight).split()))
+                self.assertEqual(f"value = {weight} divide = {{ value = colonial_overseas_people min = 1 }} multiply = {full}",
+                                 " ".join(_block(self.values, leaf).split()).strip("{} "))
+        self.assertIn("divide = { value = owner.var:colonial_empire_overseas_people min = 1 }", part)
+        low = " ".join(_block(self.values, "colonial_acceptance_weighted_people").split())
         self.assertIn("limit = { pop_acceptance < acceptance_status_3 } add = { value = acceptance_status_3 subtract = pop_acceptance "
-                      "divide = acceptance_status_3 max = 1 multiply = total_size }", people)
-        self.assertIn("value = colonial_territory_disp_weight_acceptance", self.mark)
+                      "divide = acceptance_status_3 max = 1 multiply = total_size }", low)
+        high = " ".join(_block(self.values, "colonial_acceptance_raised_people").split())
+        self.assertIn("add = { value = pop_acceptance subtract = acceptance_status_4 divide = { value = acceptance_status_5 "
+                      "subtract = acceptance_status_4 } max = 1 multiply = total_size }", high)
+        self.assertIn("value = colonial_territory_acceptance_part", self.mark)
+
+    def test_the_average_is_over_every_state_that_enters_it(self):
+        """A colony and a well accepted territory are both overseas territories, so neither side can pass its full value."""
+        triggers = _read(TRIGGERS)
+        overseas = _block(triggers, "colonial_state_overseas_territory")
+        colony = _block(triggers, "is_overseas_colonial_state")
+        for test in ("is_homeland_of_country_cultures = owner", "state_population >= colonial_territory_min_population",
+                     "is_separated_from_capital = yes"):
+            self.assertIn(test, overseas)
+            self.assertIn(test, colony)
+        self.assertIn("colonial_state_overseas_territory = yes", _block(triggers, "colonial_state_high_acceptance"))
+        self.assertIn("limit = { colonial_state_overseas_territory = yes }", _block(self.values, "colonial_overseas_people"))
+
+    def test_the_people_overseas_are_stored_before_the_rows_read_them(self):
+        refresh = _block(_read(DISPLAY), "colonial_empire_refresh_display")
+        stored = refresh.index("name = colonial_empire_overseas_people value = colonial_overseas_people")
+        self.assertLess(refresh.index("name = colonial_empire_d_acceptance"), stored)
+        self.assertLess(stored, refresh.index("colonial_acceptance_mark_state = yes"))
+        self.assertIn("remove_variable = colonial_empire_overseas_people", _block(_read(DECOLONIZATION), "colonial_empire_je_cleanup_effect"))
 
     def test_the_list_is_rebuilt_for_players_least_accepted_first(self):
         refresh = _block(_read(DISPLAY), "colonial_empire_refresh_display")
@@ -1461,7 +1478,8 @@ class ReleaseBlocTest(unittest.TestCase):
     def test_the_sums_read_each_states_own_tests(self):
         for value in ("colonial_territory_disp_gdp", "colonial_territory_disp_population",
                       "colonial_territory_disp_colony", "colonial_territory_disp_indigenous",
-                      "colonial_territory_disp_disparity", "colonial_territory_disp_weight_acceptance"):
+                      "colonial_territory_disp_disparity", "colonial_territory_acceptance_part",
+                      "colonial_territory_overseas_people"):
             with self.subTest(value=value):
                 self.assertIn(f"value = {value} }}", self.member)
 
