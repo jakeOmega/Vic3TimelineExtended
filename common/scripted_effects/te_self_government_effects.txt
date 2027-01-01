@@ -68,9 +68,12 @@ te_sg_promise_subject = {
 	save_scope_as = te_sg_empire
 	set_variable = te_sg_open
 	scope:te_sg_land = {
+		# marks of another overlord's promise, or of an older one of ours
+		te_sg_clear_land = yes
 		set_variable = { name = te_sg_left value = $MONTHS$ }
 		set_variable = { name = te_sg_total value = $MONTHS$ }
 		set_variable = { name = te_sg_by value = scope:te_sg_empire }
+		post_notification = te_sg_promised_notice
 	}
 	te_sg_after_promise = yes
 }
@@ -105,10 +108,20 @@ te_sg_after_promise = {
 
 # Scope: the empire, with te_sg_open; scope:te_sg_empire.
 te_sg_month = {
-	# A state whose territory has left us is held to nothing. Not while a civil war of our
-	# own decides whose the territory is.
+	# Not while a civil war of our own decides whose the territory is.
 	if = {
 		limit = { colonial_in_own_civil_war = no }
+		# Where only the seat has left us, one of the states promised with it takes the
+		# record over: giving one state away doesn't end the promise to the rest.
+		every_scope_state = {
+			limit = {
+				te_sg_state_kept = yes
+				NOT = { var:te_sg_seat ?= { te_sg_is_seat = yes owner = scope:te_sg_empire } }
+			}
+			te_sg_take_over_seat = yes
+		}
+		te_sg_drop_lost = yes
+		# A state whose record is gone is held to nothing.
 		every_scope_state = {
 			limit = {
 				te_sg_state_kept = yes
@@ -126,7 +139,66 @@ te_sg_month = {
 		te_sg_count_down = yes
 	}
 	te_sg_refresh = yes
-	te_sg_day_comes = yes
+	if = {
+		limit = { te_sg_days_wait = no }
+		te_sg_day_comes = yes
+	}
+}
+
+# The seat of this state's promise is no longer ours: take its record over, for every state
+# promised with it. Run on each such state; after the first, the seat is ours again and the
+# test fails. Scope: state; scope:te_sg_empire.
+te_sg_take_over_seat = {
+	if = {
+		limit = {
+			var:te_sg_seat ?= {
+				has_variable = te_sg_left
+				has_variable = te_sg_total
+				var:te_sg_by ?= scope:te_sg_empire
+				NOT = { owner ?= scope:te_sg_empire }
+			}
+		}
+		save_scope_as = te_sg_heir
+		var:te_sg_seat = { save_scope_as = te_sg_lost_seat }
+		set_variable = { name = te_sg_left value = scope:te_sg_lost_seat.var:te_sg_left }
+		set_variable = { name = te_sg_total value = scope:te_sg_lost_seat.var:te_sg_total }
+		if = {
+			limit = { scope:te_sg_lost_seat = { has_variable = te_sg_trust } }
+			set_variable = te_sg_trust
+		}
+		if = {
+			limit = { scope:te_sg_lost_seat = { has_variable = te_sg_put_off } }
+			set_variable = te_sg_put_off
+		}
+		scope:te_sg_empire = {
+			every_scope_state = {
+				limit = { var:te_sg_seat ?= scope:te_sg_lost_seat }
+				set_variable = { name = te_sg_seat value = scope:te_sg_heir }
+			}
+		}
+		scope:te_sg_lost_seat = { te_sg_clear_state = yes }
+	}
+}
+
+# Land and subjects that left us without the promised day keep no mark of it, or the old date
+# would run on if they came back. Scope: the empire; scope:te_sg_empire.
+te_sg_drop_lost = {
+	every_state = {
+		limit = {
+			has_variable = te_sg_by
+			var:te_sg_by ?= scope:te_sg_empire
+			NOT = { owner ?= scope:te_sg_empire }
+		}
+		te_sg_clear_state = yes
+	}
+	every_country = {
+		limit = {
+			has_variable = te_sg_by
+			var:te_sg_by ?= scope:te_sg_empire
+			NOT = { is_direct_subject_of = scope:te_sg_empire }
+		}
+		te_sg_clear_land = yes
+	}
 }
 
 # Scope: the seat or the subject.
@@ -294,11 +366,13 @@ te_sg_independence = {
 
 # Two more years, once. Scope: the empire; scope:te_sg_place or scope:te_sg_land.
 te_sg_put_off_now = {
+	save_scope_as = te_sg_empire
 	if = {
 		limit = { exists = scope:te_sg_land }
 		scope:te_sg_land = {
 			te_sg_two_more_years = yes
 			add_liberty_desire = 10
+			post_notification = te_sg_put_off_notice
 		}
 	}
 	else = {
@@ -324,6 +398,7 @@ te_sg_break = {
 			te_sg_clear_land = yes
 			set_variable = { name = te_sg_broken value = yes days = 3650 }
 			add_liberty_desire = 30
+			post_notification = te_sg_broken_notice
 		}
 	}
 	else = {
@@ -406,8 +481,10 @@ te_sg_clear_record = {
 	remove_variable = te_sg_asked
 }
 
-# Nothing is promised any more, or the switch or the rule is off. Scope: the empire.
+# Nothing is promised any more, or the switch or the rule is off. Scope: the empire;
+# scope:te_sg_empire.
 te_sg_close = {
+	te_sg_drop_lost = yes
 	every_scope_state = {
 		limit = { has_variable = te_sg_seat }
 		te_sg_clear_state = yes

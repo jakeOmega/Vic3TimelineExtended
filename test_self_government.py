@@ -118,6 +118,30 @@ class Record(unittest.TestCase):
         self.assertIn("colonial_in_own_civil_war = no", _block(EFFECTS, "te_sg_refresh"))
         self.assertEqual(_block(EFFECTS, "te_sg_after_civil_war").count("var:te_sg_by ?= scope:te_cw_loser"), 4)
 
+    def test_what_leaves_us_keeps_no_date(self):
+        month = _block(EFFECTS, "te_sg_month")
+        self.assertLess(month.index("te_sg_take_over_seat = yes"), month.index("te_sg_drop_lost = yes"))
+        self.assertIn("te_sg_drop_lost = yes", _block(EFFECTS, "te_sg_close"))
+        self.assertIn("overlord ?= { has_variable = te_sg_open }", _block(TRIGGERS, "te_sg_subject_kept"))
+        promise = _block(EFFECTS, "te_sg_promise_subject")
+        self.assertLess(promise.index("te_sg_clear_land = yes"), promise.index("name = te_sg_left"))
+        takeover = _block(EFFECTS, "te_sg_take_over_seat")
+        for name in ("left", "total", "trust", "put_off"):
+            self.assertRegex(takeover, rf"set_variable = (\{{ name = )?te_sg_{name}\b")
+
+    def test_the_day_waits_for_wars_and_overlords(self):
+        self.assertIn("has_war_with = root", _block(TRIGGERS, "te_sg_subject_is_due"))
+        self.assertRegex(_block(EFFECTS, "te_sg_month"), r"te_sg_days_wait = no \}\s+te_sg_day_comes = yes")
+
+    def test_an_empire_letting_go_is_no_federation(self):
+        for path in ("iron_fist", "civilizing_mission"):
+            act = _block("common/decisions/extra_decisions.txt", f"imperial_federation_act_{path}")
+            self.assertIn("NOT = { has_variable = te_sg_open }", act)
+
+    def test_the_subject_is_told(self):
+        for effect, notice in (("te_sg_promise_subject", "promised"), ("te_sg_put_off_now", "put_off"), ("te_sg_break", "broken")):
+            self.assertIn(f"post_notification = te_sg_{notice}_notice", _block(EFFECTS, effect))
+
     def test_a_promised_subject_is_not_annexed(self):
         self.assertIn(
             "te_sg_subject_kept = no",

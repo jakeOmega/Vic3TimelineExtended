@@ -23043,6 +23043,7 @@
  te_sg_break_tt:0 "The promise is withdrawn.\n• We lose #R 10#! [concept_colonial_stability].\n• We can promise nobody a date for #v 5#! years, and this territory or subject for #v 10#! years.\n• In a territory, many people become radicals, and their [concept_political_movement] gains #R 15%#! [concept_activism] for #v 5#! years.\n• A subject gains #R 30#! [concept_liberty_desire]."
  te_sg_can_use_trust_tt:0 "We must be a member of the United Nations with an active seat"
  te_sg_independence_tt:0 "It becomes independent today. The longer its road, the more [concept_legitimacy] its government starts with."
+ te_sg_none_promised_tt:0 "We must have no promise of independence open"
  te_sg_not_broken_here_tt:0 "We must not have broken a promise here in the last #v 10#! years"
  te_sg_not_promised_tt:0 "We must not have promised it independence"
  te_sg_not_put_off_tt:0 "The day must not have been put off before"

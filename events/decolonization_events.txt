@@ -6016,7 +6016,16 @@ decolonization_events.70 = {
 	# Neocolonialism and as a great power that wants to keep its sphere.
 	option = {
 		name = decolonization_events.70.g
-		trigger = { is_subject = no }
+		trigger = {
+			is_subject = no
+			# nor with a promised neighbor that would leave with it, as .402.e
+			NOT = {
+				any_scope_state = {
+					te_sg_state_kept = yes
+					has_variable = decolonization_region_1_marker
+				}
+			}
+		}
 		ai_chance = {
 			base = 2
 			modifier = {
