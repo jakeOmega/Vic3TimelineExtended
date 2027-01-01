@@ -244,7 +244,7 @@ class CountryTest(unittest.TestCase):
                       given={"gdp": PER_DEGREE, "gw_aerosol_world_capacity": 2.0, "gw_aerosol_target": 1.0})
         _fly(world)
         flying = world.number("gw_aerosol_sets_wanted")
-        self.assertAlmostEqual(flying, 500)
+        self.assertAlmostEqual(flying, 250)   # half its fleet, as the other half of the world's
         del world.vars["gw_aerosol_injection_policy"]
         world.given["gw_aerosol_world_capacity"] = 0                         # nobody else flies
         self.assertAlmostEqual(world.number("gw_aerosol_sets_wanted"), flying)
