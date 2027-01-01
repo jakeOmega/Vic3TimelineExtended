@@ -187,10 +187,11 @@ SMALL = 5e5                 # the people below which a state has no power grid o
 # Coal had 1.25 and lead 1.2, and opened the thirteenth test game a quarter to a third below their base price
 # Software opened the twenty-first at 1.15 and fertilizer at 1.12, and the AI built both all year. At 1.6 software opened the
 # twenty-third at 1.02, and the AI made 74% more by December and brought it to 0.81. At 2.1, in the twenty-sixth, 0.91, 38% and 0.80. More chips than this cost Taiwan a quarter of its output in the estimate
-SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_metals": 1.45, "sulfur": 1.1, "iron": 1.0,
+SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_metals": 1.2, "sulfur": 1.1, "iron": 1.0,
           "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 2.8, "fertilizer": 1.2}
 # Tech metals opened the thirty-third test game with 2% fewer than were used, and by September the AI had opened enough rare earth mines for 21% more, nearly
-# all of them in America. With 19% more to begin with, as in the games before, it opened none. Mines open at nine tenths of what they are asked for
+# all of them in America. With 25% more in the thirty-fourth it opened as many, for their profit. Now that they buy their processing, China's income has room for
+# the mines asked for: at 1.45 the plan made 46% more than it used. Mines open at nine tenths of what they are asked for
 BUILDERS = 1.1              # construction a week for a million people with an income of 1,000 dollars, beyond repairs. At 1.45 the sites of the
                             # twenty-first test game asked for 93,000 in February and got 82,000. At 1.75, in the twenty-second, builders kept
                             # three quarters of their crews and sold at 0.73 of the base price. At 1.5, in the twenty-third, with investors who
