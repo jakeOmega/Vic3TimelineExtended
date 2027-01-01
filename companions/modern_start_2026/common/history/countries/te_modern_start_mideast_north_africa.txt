@@ -600,7 +600,7 @@ COUNTRIES = {
 		remove_variable = monarchy_stamped_out_var
 		activate_law = law_type:law_single_party_state
 		activate_law = law_type:law_cultural_exclusion
-		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_total_separation
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_mass_conscription
 		activate_law = law_type:law_littoral_defense
@@ -1561,7 +1561,7 @@ COUNTRIES = {
 		activate_law = law_type:law_unregulated_donations
 		activate_law = law_type:law_central_bank_independence
 		activate_law = law_type:law_state_sponsored_family_planning
-		activate_law = law_type:law_civic_monolingualism
+		activate_law = law_type:law_multilingual_federalism
 		activate_law = law_type:law_freedom_of_contract
 		activate_law = law_type:law_ministry_of_foreign_affairs
 		activate_law = law_type:law_ministry_of_war
@@ -1592,10 +1592,10 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:shiite
 		set_next_election_date = 2029.12.15
+		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_devout }
-		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:ISR ?= {
 		set_country_type = recognized
@@ -2072,7 +2072,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:shiite
-		set_next_election_date = 2028.5.15
+		set_next_election_date = 2026.5.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
@@ -3806,7 +3806,7 @@ COUNTRIES = {
 		activate_law = law_type:law_cultural_exclusion
 		activate_law = law_type:law_total_separation
 		activate_law = law_type:law_appointed_bureaucrats
-		activate_law = law_type:law_professional_army
+		activate_law = law_type:law_mass_conscription
 		activate_law = law_type:law_littoral_defense
 		activate_law = law_type:law_national_guard
 		activate_law = law_type:law_interventionism
@@ -3868,9 +3868,9 @@ COUNTRIES = {
 		set_state_religion = rel:sunni
 		set_next_election_date = 2030.10.15
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
-		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:TUN ?= {
 		set_country_type = recognized
@@ -4009,7 +4009,7 @@ COUNTRIES = {
 		remove_variable = monarchy_stamped_out_var
 		activate_law = law_type:law_single_party_state
 		activate_law = law_type:law_cultural_exclusion
-		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_total_separation
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_mass_conscription
 		activate_law = law_type:law_littoral_defense
