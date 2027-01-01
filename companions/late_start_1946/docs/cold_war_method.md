@@ -67,6 +67,23 @@ them and have no event of their own.
 
 ## The figures
 
+**Who hears of it.** Moscow and London are told when the war in Greece begins (`te_ls_told.31`), London and Paris when Berlin is cut
+off (`te_ls_told.32`), since all of them hear how it ends (`.11`, `.27`).
+
+Every other player hears of the largest events too, wherever they play. Jake asked for this on January 1, 2027, after playing a
+China that was never told of Korea's war: better to tell a country that isn't concerned than to leave out one that is. The wars in
+China, Greece, Palestine, Vietnam and Korea, the blockade of Berlin and the rockets on Cuba send an event when they begin and
+another when they end (`te_ls_world.1` to `.11`, and `te_ls_told.30` to `.32` for three of the beginnings). Partitions, new
+countries, risings, pacts, the Soviet bomb and Stalin's death send a notice in the feed (`te_ls_note_world_...`). None of them asks
+or changes anything. AI countries get none, since nobody would read them.
+
+- The helpers are `te_ls_world_tell`, `te_ls_world_note` and `te_ls_world_new_country` in `common/scripted_effects/te_ls_world.txt`.
+- Each names a trigger from `common/scripted_triggers/te_ls_world.txt` that lists who has heard already: whoever decided it, and
+  whoever gets an event or notice of their own. A new notice to one country has to be added there. `test_late_start_event_sets.py`
+  checks this.
+- What is secret stays secret. If Washington offers Moscow a quiet trade over Cuba, the world hears neither of the crisis nor of its end.
+- A war in Vietnam that is overtaken by something else, and one in Palestine that ends without a result, send no news of their end.
+
 **Greece.** The government's hold starts at 50 and moves each month by -1, +1.5 for Britain, +4 for America (+6 after a
 year), +1 if Greece pays alone, -1.5 for Yugoslav arms and -0.5 each for Albanian and Bulgarian, and +2 when none of the
 three sends any, so that a cut-off war runs down. After
@@ -145,8 +162,19 @@ about two times in three, more often with the bomb and a Communist China next do
 Americans signed a pact with the south. So war comes in most games, and not always in 1950. It is a real war on the map:
 
 - The north opens a play that becomes a war the next day, as China's chain does, with one goal on each side: all of Korea.
+- Moscow, Britain, Japan and both Chinas are told the next day that it has begun (`te_ls_told.30`), and all of them how it ends
+  (`.60`), with France and Turkey if they were asked for a brigade.
 - The United States is asked three days in, Moscow, Britain, France and Turkey once the Americans fight, and a Communist
   China on the Yalu after four months or once the north has lost 30% of its land. Each may join, send help or stay out.
+- A China on the Yalu that isn't Communist is asked after three months, or once the north has lost 30% of its land or the south 50%,
+  with the Americans in or not (`.96`). Jake asked for this on January 1, 2027, and for a way to side with the north too: a China can
+  quarrel with Washington without being Communist, as Beijing did with Moscow. So the north's side opens on relations and ties, not laws
+  (`te_ecw_china_may_help_north`): relations below -20 with the United States or the south, a rivalry with either, relations of 50 or more
+  with the north or Moscow while those with Washington are below 50, Moscow's bloc, or a defensive pact with Moscow or Pyongyang.
+  The AI takes it only on the strongest of these (`te_ecw_china_is_against_the_south`): Moscow's bloc, such a pact, a rivalry with the
+  United States, or relations with it below -50. Then it arms the north 10, fights for it 6 (12 once half of it is lost) and stays out 12.
+  Otherwise it stays out 12, fights for the south 5 (10 once half of it is lost) or asks for an armistice 4. Chiang offered the Americans
+  [33,000 men for Korea](https://www.taipeitimes.com/News/editorials/archives/2010/06/30/2003476734) in June 1950, and they declined.
 - After a year, or six months if a side has lost 35% of its land, somebody is offered an armistice, and again every 200
   days. A player can offer one from the entry after six months. Each side keeps the states that it holds.
 - Whoever wins takes in the other and becomes Korea (`KOR`). A player of the loser carries on as Korea.

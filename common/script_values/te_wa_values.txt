@@ -75,7 +75,7 @@ te_wa_transfers_now = {
 		}
 	}
 }
-# What script pays it by the month, which its budget doesn't show: Send Arms, and its organizations' funds (te_io_fund_pay).
+# What script pays it by the month, which its budget doesn't show: Send Arms.
 te_wa_by_script_now = {
 	value = 0
 	every_country = {
@@ -85,6 +85,11 @@ te_wa_by_script_now = {
 		}
 		add = var:te_px_pay
 	}
+	divide = te_sh_weeks
+}
+# What its organizations' funds pay it (te_io_fund_pay), which its budget does show.
+te_wa_relief_now = {
+	value = 0
 	if = {
 		limit = {
 			has_variable = te_io_pa

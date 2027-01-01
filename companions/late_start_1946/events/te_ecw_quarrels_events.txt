@@ -1182,6 +1182,7 @@ te_ecw.42 = {
 			power_bloc = { add_cohesion_number = 5 }
 		}
 		te_ls_notice = { TAG = YUG NOTE = trade }
+		te_ls_world_note = { NOTE = belgrade KNOWS = te_ls_knows_of_belgrade }
 		ai_chance = { base = 20 }
 	}
 
@@ -1214,6 +1215,7 @@ te_ecw.42 = {
 			power_bloc = { add_cohesion_number = 5 }
 		}
 		te_ls_notice = { TAG = YUG NOTE = border }
+		te_ls_world_note = { NOTE = belgrade KNOWS = te_ls_knows_of_belgrade }
 		ai_chance = { base = 6 }
 	}
 

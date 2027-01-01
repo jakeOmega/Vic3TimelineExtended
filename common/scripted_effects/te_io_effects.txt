@@ -43,9 +43,13 @@
 #   te_io_vy, te_io_vn   lists: who voted for and against; te_io_y, te_io_x
 #              their counts
 #   te_io_mo   set while the AI members have yet to vote
+#   te_io_va   list: the players whose vote was cast for them by their own standing choice (te_io_auto_cast)
+#   te_io_aa_0, te_io_aa_1, te_io_aa_2   lists: the players with a choice of their own here on votes
+#              to admit a country: ask, friends in and foes out, all but foes (te_io_auto_set)
 #   te_io_hl, te_io_hq   list: the last motions settled, containers tagged te_io_past
 #              (te_io_record), and the number of the newest
 #   te_io_pq   what a seat takes, or would, from the player looking at its page
+#   te_io_fc   on a draft: what founding it takes from the player (te_io_found_cost)
 #   te_io_fy, te_io_fn, te_io_fz   while its page is drawn: how many lean for, against, neither
 #   te_io_mx   votes for that each vote against takes, by the motion (te_io_mul_for)
 #   te_io_mr, te_io_mv, te_io_mg   a motion to change a rule: which, to what, and what that does to
@@ -89,20 +93,22 @@
 #   te_io_tq   list: members whose embargo on another has been answered under rule 14
 #   te_io_w, te_io_wn    while a draft: the countries willing to join; te_io_wx, those of them the
 #              player leaves out
-# Only a companion mod sets the next four, on a draft, for an organization its start
+# Only a companion mod sets the next five, on a draft, for an organization its start
 # date has; none has them in this mod's own start, and what reads them tests first.
 #   te_io_l    list: the countries it is for, when te_io_b is 6
 #   te_io_sp   a seat's influence, the same for every member (te_io_price)
 #   te_io_rd   points more that a member answers a call to defend another (te_io_call_chance)
 #   te_io_hy   the year until which its founding members are held to it (te_io_held)
 #   te_io_fm   list: those founding members, written by te_io_activate
+#   te_io_sq_1 to te_io_sq_5   that standard is older than the campaign: who joins uses it already, and
+#              doesn't change over to it (te_io_catch_up_one)
 # ON A COUNTRY: te_io_v_<x>, what its seats give now, and te_io_a_<x>, what its
 # modifiers te_io_mod_<x> were last set to; te_io_o_<x>, the organization whose
 # bonus it has, which the rest of the mod asks after (te_io_triggers.txt); the list te_io_in, the
 # organizations it sits in, for its panel (te_io_country_list); te_io_jn
 # for the month after it takes a seat (a player: three days, and only if the seat takes influence). Those with te_io_v_seat are looked at each
-# month. On a player's: te_io_due (a vote waits), te_io_vo and the list te_io_view (the
-# organization shown), te_io_mine (ours), te_io_rm, te_io_rc and te_io_rh (the page's rows,
+# month. On a player's: te_io_av and te_io_ag (its choice on votes to admit, everywhere, and about whom it is still asked: te_io_auto_on), te_io_due (a vote waits), te_io_vo and the list te_io_view (the
+# organization shown), te_io_mine (ours), te_io_iv (list: those that invite us, each for three months) with te_io_ivd while there is one, te_io_rm, te_io_rc and te_io_rh (the page's rows,
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
 # te_io_nh (how many the last two would hold), te_io_qn, te_io_qb, te_io_qp, te_io_qe and te_io_qu (the
 # name's pattern, body and place, the emblem and the culture picked), te_io_pk (the first purpose) and te_io_pk_1 to te_io_pk_4 (each chosen), te_io_pb, te_io_pr_1 to
@@ -112,7 +118,9 @@
 # te_io_ec their number and te_io_ef the first.
 # On a member while a vote is open: te_io_aq, the organization whose motion it can ask others to
 # vote on, with te_io_aqm and te_io_aqs, the motion's kind and whom it is about, and te_io_aqr and te_io_aqv,
-# the rule it would change and to what, and te_io_aqn, the standard it would adopt, for texts. te_io_pg
+# the rule it would change and to what, and te_io_aqn, the standard it would adopt, for texts.
+# te_io_told, te_io_told_f, te_io_told_ns, te_io_told_nu and te_io_told_lg_f are its name (te_io_told_name), which a country
+# no player rules also carries for an open event, 120 days (te_io_ev_carry). te_io_pg
 # on whoever has ever promised a vote by treaty (te_io_pledged).
 # On whoever is attacked: te_io_pa (by whom), te_io_pc (list: the organizations that have
 # called their members), te_io_pn (list: those it sat in when the attack opened, which alone may) and, while it is asked about again, te_io_late.
@@ -196,6 +204,7 @@ te_io_month = {
 			}
 		}
 	}
+	te_io_dues_bill = yes
 	every_country = {
 		limit = { has_variable = te_io_sao }
 		te_io_sa_collect = yes
@@ -1365,11 +1374,62 @@ te_io_activate = {
 				te_io_st_against > -200  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				"relations(scope:te_io_fo)" >= 0
 			}
-			trigger_event = { id = te_io_events.1 }
+			te_io_invite = yes
 		}
 		else = {
 			te_io_tell = { MSG = te_io_msg_founded }
 		}
+	}
+}
+
+# scope:te_io_o asks the country in: a notice and an alert lead to its page, where its rules can be read, and the country
+# accepts or declines there (te_io_invited_sgui) within three months. A start that takes a player in later calls it too.
+# Scope: country, a player, with scope:te_io_fo, the founder.
+te_io_invite = {
+	te_io_invite_forget = yes
+	add_to_variable_list = { name = te_io_iv target = scope:te_io_o days = 92 }
+	set_variable = { name = te_io_ivd value = 1 days = 92 }
+	te_io_tell = { MSG = te_io_msg_invited }
+}
+te_io_invite_forget = {
+	if = {
+		limit = { te_io_invited = yes }
+		remove_list_variable = { name = te_io_iv target = scope:te_io_o }
+	}
+}
+# The alert goes out with the last invitation: one may have lapsed, or its organization ended. Scope: country.
+te_io_invites_due = {
+	if = {
+		limit = {
+			has_variable = te_io_ivd
+			trigger_if = {
+				limit = { has_variable_list = te_io_iv }
+				NOT = { any_in_list = { variable = te_io_iv has_tag = te_io_org } }
+			}
+		}
+		remove_variable = te_io_ivd
+	}
+}
+# scope:te_io_c accepts its invitation: a seat at once, whatever the rules say of admission.
+te_io_invite_accept = {
+	te_io_join = yes
+	scope:te_io_o = {
+		te_io_count = yes
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				is_player = yes
+				NOT = { this = scope:te_io_c }
+			}
+			te_io_ev_set = yes
+			set_variable = { name = te_io_ev_s value = scope:te_io_c }
+			post_notification = te_io_msg_joined
+		}
+	}
+	te_io_catch_up = yes
+	te_io_members_refresh = yes
+	scope:te_io_c = {
+		debug_log = "TE_ORGANIZATIONS accepted country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 
@@ -1381,7 +1441,10 @@ te_io_join = {
 			add_to_variable_list = { name = te_io_m target = scope:te_io_c }
 		}
 		te_io_seat_since = { WHO = scope:te_io_c YEAR = year }
-		scope:te_io_c = { te_io_seat_mark = yes }
+		scope:te_io_c = {
+			te_io_invite_forget = yes
+			te_io_seat_mark = yes
+		}
 		te_io_sa_enter = yes
 	}
 }
@@ -1401,6 +1464,24 @@ te_io_seat_mark = {
 	if = {
 		limit = { NOT = { has_variable = te_io_v_seat } }
 		set_variable = { name = te_io_v_seat value = 0 }
+	}
+}
+
+# The founder pays for the diplomacy of it, once (te_io_found_cost). Whoever founds one in play calls it after
+# te_io_activate; an organization a start date has, or a companion mod's history opens, costs nothing. Scope: the founder,
+# with scope:te_io_o.
+te_io_found_charge = {
+	if = {
+		limit = { scope:te_io_o = { te_io_founds_dear = yes } }
+		add_modifier = { name = te_io_founding days = normal_modifier_time is_decaying = yes }
+	}
+	else = {
+		add_modifier = { name = te_io_founding_small days = normal_modifier_time is_decaying = yes }
+	}
+	# The figure lags: a player waits before the next, though the seat itself be free (te_io_seat_mark).
+	if = {
+		limit = { is_player = yes }
+		set_variable = { name = te_io_jn value = 1 days = 3 }
 	}
 }
 
@@ -1492,6 +1573,11 @@ te_io_dissolve = {
 			limit = { te_io_is_member = yes }
 			te_io_tell = { MSG = te_io_msg_ended }
 		}
+	}
+	every_country = {
+		limit = { te_io_invited = yes }
+		te_io_invite_forget = yes
+		te_io_invites_due = yes
 	}
 	every_country = {
 		limit = { has_variable = te_io_vo }
@@ -1923,6 +2009,7 @@ te_io_motion_open = {
 			}
 			set_variable = { name = te_io_mo value = 1 }
 			te_io_ask_all = yes
+			te_io_auto_tell = yes
 		}
 		else = {
 			te_io_ballot = yes
@@ -1991,9 +2078,78 @@ te_io_pledges_cast = {
 		}
 	}
 }
+# scope:te_io_c has no more choice $K$ of its own here (te_io_auto_sgui). Scope: organization.
+te_io_auto_drop = {
+	if = {
+		limit = { te_io_auto_own = { C = te_io_c K = $K$ } }
+		remove_list_variable = { name = te_io_aa_$K$ target = scope:te_io_c }
+	}
+}
+# A player that leaves votes to admit a country to its standing choice is told as one opens which way it
+# goes (te_io_auto_for), unless Popups say not. Scope: organization, saved as te_io_o, with scope:te_io_subj.
+te_io_auto_tell = {
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = yes }
+		save_scope_as = te_io_c
+		if = {
+			limit = {
+				scope:te_io_o = {
+					te_io_waits = { C = te_io_c }
+					te_io_auto_for = { C = te_io_c }
+				}
+			}
+			set_variable = { name = te_io_ev_av value = 1 }
+			set_variable = { name = te_io_ev_ar value = te_io_auto_relations }
+			te_io_tell_vote = { HOW = auto }
+		}
+		else_if = {
+			limit = {
+				scope:te_io_o = {
+					te_io_waits = { C = te_io_c }
+					te_io_auto_against = { C = te_io_c }
+				}
+			}
+			set_variable = { name = te_io_ev_av value = 2 }
+			te_io_tell_vote = { HOW = auto }
+		}
+	}
+}
+# Those votes are cast beside the AI members', not as the motion opens: a vote cast stands, and only a
+# member that hasn't voted is asked for its vote. Relations count as they are now. Whoever has no
+# answer is asked for the month that is left. Scope: as te_io_ballot.
+te_io_auto_cast = {
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = yes }
+		save_scope_as = te_io_c
+		if = {
+			limit = {
+				scope:te_io_o = {
+					te_io_waits = { C = te_io_c }
+					te_io_auto_for = { C = te_io_c }
+				}
+			}
+			te_io_vote = { L = te_io_vy N = te_io_y }
+			scope:te_io_o = { add_to_variable_list = { name = te_io_va target = scope:te_io_c } }
+		}
+		else_if = {
+			limit = {
+				scope:te_io_o = {
+					te_io_waits = { C = te_io_c }
+					te_io_auto_against = { C = te_io_c }
+				}
+			}
+			te_io_vote = { L = te_io_vn N = te_io_x }
+			scope:te_io_o = { add_to_variable_list = { name = te_io_va target = scope:te_io_c } }
+		}
+	}
+}
 # The AI members vote, by te_io_opinion. Scope: organization, saved as te_io_o, with
 # scope:te_io_subj the country the motion is about.
 te_io_ballot = {
+	# Before te_io_mo goes: it is what holds these votes back.
+	te_io_auto_cast = yes
 	remove_variable = te_io_mo
 	every_in_list = {
 		variable = te_io_m
@@ -2062,6 +2218,7 @@ te_io_votes_clear = {
 		clear_variable_list = te_io_kd
 	}
 	te_io_list_forget = { L = te_io_vl }
+	te_io_list_forget = { L = te_io_va }
 	te_io_var_forget = { N = te_io_vt }
 }
 
@@ -2081,6 +2238,7 @@ te_io_ask_about = {
 	set_variable = { name = te_io_aqm value = scope:te_io_o.var:te_io_mt }  # REVIEWED 2026-12-28 (tooltip_walk_new): only while a motion stands
 	set_variable = { name = te_io_aqs value = scope:te_io_o.var:te_io_mw }  # REVIEWED 2026-12-28 (tooltip_walk_new): only while a motion stands
 	te_io_ask_rule = { O = te_io_o }
+	te_io_ask_named = { O = te_io_o }
 }
 # Which rule that motion would change, and to what, or which standard it would adopt. Scope: country.
 te_io_ask_rule = {
@@ -2094,6 +2252,20 @@ te_io_ask_rule = {
 		set_variable = { name = te_io_aqn value = scope:$O$.var:te_io_ms }
 	}
 }
+# What te_io_told_name reads for that organization's name. Scope: country.
+te_io_ask_named = {
+	set_variable = { name = te_io_told value = scope:$O$ }
+	set_variable = { name = te_io_told_f value = scope:$O$.var:te_io_f }
+	te_io_ask_name_part = { O = $O$ N = ns }
+	te_io_ask_name_part = { O = $O$ N = nu }
+	te_io_ask_name_part = { O = $O$ N = lg_f }
+}
+te_io_ask_name_part = {
+	if = {
+		limit = { scope:$O$ = { has_variable = te_io_$N$ } }
+		set_variable = { name = te_io_told_$N$ value = scope:$O$.var:te_io_$N$ }
+	}
+}
 te_io_ask_forget = {
 	remove_variable = te_io_aq
 	remove_variable = te_io_aqm
@@ -2101,6 +2273,11 @@ te_io_ask_forget = {
 	te_io_var_forget = { N = te_io_aqr }
 	te_io_var_forget = { N = te_io_aqv }
 	te_io_var_forget = { N = te_io_aqn }
+	te_io_var_forget = { N = te_io_told }
+	te_io_var_forget = { N = te_io_told_f }
+	te_io_var_forget = { N = te_io_told_ns }
+	te_io_var_forget = { N = te_io_told_nu }
+	te_io_var_forget = { N = te_io_told_lg_f }
 }
 # The vote it could ask about is over: another that is open, or none. Scope: organization,
 # saved as te_io_o, whose motion is gone.
@@ -2125,6 +2302,7 @@ te_io_ask_over = {
 					set_variable = { name = te_io_aqm value = scope:te_io_an.var:te_io_mt }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit asks for an open motion
 					set_variable = { name = te_io_aqs value = scope:te_io_an.var:te_io_mw }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit asks for an open motion
 					te_io_ask_rule = { O = te_io_an }
+					te_io_ask_named = { O = te_io_an }
 				}
 			}
 		}
@@ -2143,16 +2321,27 @@ te_io_ask_struck = {
 		}
 		te_io_vote = { L = $L$ N = $N$ }
 		scope:te_io_ab = {
+			te_io_ask_answered = yes
 			set_owes_obligation_to = { country = scope:te_io_c setting = yes }
 		}
 		scope:te_io_o = { te_io_motion_check = yes }
+	}
+}
+# The answer's notice names the organization as any other does, since the vote may end with it.
+# Scope: the asker.
+te_io_ask_answered = {
+	if = {
+		limit = { is_player = yes }
+		te_io_ev_set = yes
 	}
 }
 # It refused: nobody asks it again in this vote. Scope: the asker.
 te_io_ask_refused = {
 	if = {
 		limit = { te_io_ask_open = { C = target_country } }
-		var:te_io_aq = {
+		var:te_io_aq = { save_scope_as = te_io_o }
+		te_io_ask_answered = yes
+		scope:te_io_o = {
 			add_to_variable_list = { name = te_io_kd target = scope:target_country }
 		}
 	}
@@ -2619,6 +2808,7 @@ te_io_catch_up_one = {
 		limit = {
 			scope:te_io_o = {
 				has_variable = te_io_sd_$S$
+				NOT = { has_variable = te_io_sq_$S$ }  # REVIEWED 2027-01-01: only a start date sets it, as the 1946 one does
 				NOT = { var:te_io_so_$S$ ?= scope:te_io_c }
 			}
 		}
@@ -2894,7 +3084,7 @@ te_io_joint_month = {
 	}
 }
 
-# Whether a vote waits for the player anywhere. Scope: country.
+# Whether a vote waits for the player anywhere, one its standing choice won't cast. Scope: country.
 te_io_votes_due = {
 	save_scope_as = te_io_c
 	set_variable = { name = te_io_due value = 0 }
@@ -2904,7 +3094,7 @@ te_io_votes_due = {
 				has_variable_list = te_io_all
 				any_in_list = {
 					variable = te_io_all
-					te_io_waits = { C = te_io_c }
+					te_io_wants_us = { C = te_io_c }
 				}
 			}
 		}
@@ -3344,6 +3534,7 @@ te_io_ai_found = {
 				limit = { var:te_io_pk = 1 }
 				any_rival_country = { is_country_alive = yes }
 			}
+			te_io_ai_can_found = yes
 		}
 		# Some markets and pacts are a council too.
 		if = {
@@ -3373,23 +3564,33 @@ te_io_ai_found = {
 		if = {
 			limit = {
 				exists = scope:te_io_o
-				te_io_can_pay = yes
+				te_io_can_found = yes
 				scope:te_io_o.var:te_io_wn >= te_io_found_min
 			}
 			te_io_activate = yes
+			te_io_found_charge = yes
 		}
 		else_if = {
 			limit = { exists = scope:te_io_o }
 			# Several lines a year: whether the willing or the influence were wanting (docs/testing/organizations-playtest.md).
 			set_variable = { name = te_io_lw value = scope:te_io_o.var:te_io_wn }
 			set_variable = { name = te_io_li value = influence }
-			set_variable = { name = te_io_lp value = te_io_price }
+			set_variable = { name = te_io_lp value = te_io_found_price }
 			debug_log = "TE_ORGANIZATIONS not_founded country=[THIS.GetCountry.GetNameNoFormatting] purpose=[THIS.Var('te_io_pk').GetValue|0] basis=[THIS.Var('te_io_pb').GetValue|0] willing=[THIS.Var('te_io_lw').GetValue|0] influence=[THIS.Var('te_io_li').GetValue|0] price=[THIS.Var('te_io_lp').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 			remove_variable = te_io_lw
 			remove_variable = te_io_li
 			remove_variable = te_io_lp
 			scope:te_io_o = { destroy_container = yes }
 		}
+	}
+	else_if = {
+		limit = {
+			te_io_ai_can_found = no
+			te_io_kind_open = yes
+			te_io_pick_open = yes
+			te_io_room = yes
+		}
+		debug_log = "TE_ORGANIZATIONS cant_afford country=[THIS.GetCountry.GetNameNoFormatting] purpose=[THIS.Var('te_io_pk').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	remove_variable = te_io_pk
 	remove_variable = te_io_pb
@@ -3503,6 +3704,7 @@ te_io_call_members = {
 		save_scope_as = te_io_c
 		if = {
 			limit = { is_player = yes }
+			te_io_ev_carry = yes
 			trigger_event = { id = te_io_events.2 }
 		}
 		else = {
@@ -3834,6 +4036,9 @@ te_io_repair_after_civil_war = {
 				te_io_heir = { L = te_io_tq }
 				te_io_heir = { L = te_io_cd }
 				te_io_heir = { L = te_io_cl }
+				te_io_heir = { L = te_io_aa_0 }
+				te_io_heir = { L = te_io_aa_1 }
+				te_io_heir = { L = te_io_aa_2 }
 				if = {
 					limit = { var:te_io_ch ?= scope:te_cw_loser }
 					set_variable = { name = te_io_ch value = scope:te_io_c }
@@ -3936,6 +4141,7 @@ te_io_teardown = {
 	te_io_jp_teardown = yes
 	te_io_si_teardown = yes
 	te_io_sa_teardown = yes
+	te_io_dues_bill = yes
 	every_country = {
 		limit = { has_variable = te_io_v_seat }
 		te_io_refresh = yes
@@ -3955,12 +4161,14 @@ te_io_teardown = {
 		te_io_var_forget = { N = te_io_hb_4 }
 		te_io_var_forget = { N = te_io_hb_5 }
 	}
-	# A country can hold several of each, one for every standard.
+	# A country can hold several of each, one for every standard or founding.
 	every_country = {
 		limit = {
 			OR = {
 				has_modifier = te_io_changing_over
 				has_modifier = te_io_standard_bearer
+				has_modifier = te_io_founding
+				has_modifier = te_io_founding_small
 			}
 		}
 		while = {
@@ -3972,6 +4180,16 @@ te_io_teardown = {
 			count = 20
 			limit = { has_modifier = te_io_standard_bearer }
 			remove_modifier = te_io_standard_bearer
+		}
+		while = {
+			count = 20
+			limit = { has_modifier = te_io_founding }
+			remove_modifier = te_io_founding
+		}
+		while = {
+			count = 20
+			limit = { has_modifier = te_io_founding_small }
+			remove_modifier = te_io_founding_small
 		}
 	}
 	every_country = {
@@ -4001,6 +4219,10 @@ te_io_teardown = {
 			limit = { has_variable_list = te_io_mine }
 			clear_variable_list = te_io_mine
 		}
+		te_io_list_forget = { L = te_io_iv }
+		te_io_var_forget = { N = te_io_ivd }
+		te_io_var_forget = { N = te_io_av }
+		te_io_var_forget = { N = te_io_ag }
 		if = {
 			limit = { has_variable = te_io_vo }
 			remove_variable = te_io_vo
@@ -4011,8 +4233,8 @@ te_io_teardown = {
 
 # ---- notices ----------------------------------------------------------------
 # What a notice says: its text reads the player's own variables, since no text
-# reaches a container by name. An event stays open while other notices come, so
-# events .1 and .2 name no organization. Scope: country, a player.
+# reaches a container by name. An event stays open while other notices come, so its
+# name is carried elsewhere (te_io_ev_carry). Scope: country, a player.
 te_io_ev_set = {
 	set_variable = { name = te_io_ev_nm value = scope:te_io_o.var:te_io_nm }
 	set_variable = { name = te_io_ev_f value = scope:te_io_o.var:te_io_f }
@@ -4038,6 +4260,30 @@ te_io_ev_set = {
 	te_io_var_forget = { N = te_io_ev_vt }
 	te_io_ev_copy = { N = vt }
 }
+# The name of scope:te_io_o for an event's text, on a country no player rules, saved as
+# te_io_carrier: a notice, or another organization's event, would write over the player's own.
+te_io_ev_carry = {
+	random_country = {
+		limit = {
+			is_player = no
+			NOT = { has_variable = te_io_told }
+		}
+		save_scope_as = te_io_carrier
+		set_variable = { name = te_io_told value = scope:te_io_o days = 120 }
+		set_variable = { name = te_io_told_f value = scope:te_io_o.var:te_io_f days = 120 }
+		te_io_ev_carry_part = { N = ns }
+		te_io_ev_carry_part = { N = nu }
+		te_io_ev_carry_part = { N = lg_f }
+	}
+}
+te_io_ev_carry_part = {
+	if = {
+		limit = {
+			scope:te_io_o = { has_variable = te_io_$N$ }
+		}
+		set_variable = { name = te_io_told_$N$ value = scope:te_io_o.var:te_io_$N$ days = 120 }
+	}
+}
 te_io_ev_copy = {
 	if = {
 		limit = {
@@ -4062,11 +4308,36 @@ te_io_tell_vote = {
 		te_io_tell = { MSG = te_io_msg_$HOW$ }
 	}
 }
+# For the notice of how a vote ended: whether our standing choice cast our vote, and which way (te_io_ev_av,
+# as te_io_auto_tell has it). Scope: country, a player, with scope:te_io_o.
+te_io_auto_mark = {
+	te_io_var_forget = { N = te_io_ev_av }
+	save_scope_as = te_io_ap
+	if = {
+		limit = {
+			scope:te_io_o = {
+				has_variable_list = te_io_va
+				is_target_in_variable_list = { name = te_io_va target = scope:te_io_ap }
+			}
+		}
+		set_variable = { name = te_io_ev_av value = 2 }
+		if = {
+			limit = {
+				scope:te_io_o = {
+					has_variable_list = te_io_vy
+					is_target_in_variable_list = { name = te_io_vy target = scope:te_io_ap }
+				}
+			}
+			set_variable = { name = te_io_ev_av value = 1 }
+		}
+	}
+}
 te_io_tell_vote_members = {
 	scope:te_io_o = {
 		every_in_list = {
 			variable = te_io_m
 			limit = { is_player = yes }
+			te_io_auto_mark = yes
 			te_io_tell_vote = { HOW = $HOW$ }
 		}
 	}
@@ -4075,6 +4346,7 @@ te_io_tell_vote_applicant = {
 	scope:te_io_c = {
 		if = {
 			limit = { is_player = yes }
+			te_io_auto_mark = yes
 			te_io_tell_vote = { HOW = $HOW$ }
 		}
 	}
@@ -4104,6 +4376,7 @@ te_io_tell_members = {
 te_io_window = {
 	save_scope_as = te_io_c
 	te_io_votes_due = yes
+	te_io_invites_due = yes
 	if = {
 		limit = {
 			NOT = { var:te_io_vo ?= { has_tag = te_io_org } }
@@ -4678,6 +4951,7 @@ te_io_draft_show = {
 		limit = { exists = scope:te_io_o }
 		te_io_draft_choose = yes
 		scope:te_io_o = { set_variable = { name = te_io_pq value = scope:te_io_pl.te_io_price } }
+		scope:te_io_o = { set_variable = { name = te_io_fc value = scope:te_io_pl.te_io_found_cost } }
 		# The page's buttons read scope:te_io_o, which is this one's.
 		set_variable = { name = te_io_dr value = scope:te_io_o }
 		add_to_variable_list = { name = te_io_dl target = scope:te_io_o }

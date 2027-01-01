@@ -13,7 +13,7 @@ The player chooses, for each kind of event that has a row, whether it comes as i
 | `px_stake` | `te_px.1`, Whose War Is It? | we arm neither; Send Arms stays in the diplomatic actions |
 | `reb_start` | `te_reb.1`, The Rising | Hold the Towns; the entry's four answers |
 | `debris` | none: `te_sat_campaign_notice` and `te_debris_climb_notice` | Orbital debris: a notification or neither, so no `te_pop_tell` (`satellites.md`) |
-| `io_votes` | none: `te_io_tell_vote` | How an organization's vote ended: 0 a toast, absent the feed, 2 neither (Jake, 2027-01-01; `organizations.md`). No event, since its text would be overwritten by the next notice |
+| `io_votes` | none: `te_io_tell_vote` | How an organization's vote ended: 0 a toast, absent the feed, 2 neither (Jake, 2027-01-01; `organizations.md`). No event, since its text would be overwritten by the next notice. The notice of an automatic vote as it opens follows it too |
 
 ## Adding a Kind
 

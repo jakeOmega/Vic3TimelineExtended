@@ -290,6 +290,7 @@ te_monetary_inherit_central_bank = {
 	# that may not monetise -> 0).
 	te_mon_cw_take = { VAR = te_policy_rate_target }
 	te_mon_cw_take = { VAR = te_mon_delegated }
+	te_mon_cw_take = { VAR = te_mon_delegated_kept }
 	te_mon_cw_take = { VAR = te_mon_mandate }
 	# The mandate's history with it (#799): the mandate the last pulse settled,
 	# so taking the loser's mandate is not read as a change and charged; the

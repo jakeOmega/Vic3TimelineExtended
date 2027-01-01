@@ -92,34 +92,10 @@ te_banking_law_change_cleanup = {
 			}
 		}
 
-		# Monetary policy (§14). A command economy has no dial and no delegation
-		# — the rate is administered — so entering one clears the delegation
-		# toggle. This sits OUTSIDE the journal-entry check above on purpose:
-		# the monetary plumbing runs for every country, with or without
-		# je_banking_cycle and with or without banking_system_enabled.
-		#
-		# Only the toggle is cleared. No monetary variable is ever removed here:
-		# te_rate_paid_applied backs a live add_modifier multiplier, and the
-		# rest are re-derived by the next monthly update anyway.
-		#
-		# THE TWO-PART TEST is the OMO branch's above and the monetisation
-		# branch's below, for the same timing reason: this on-action fires while
-		# the new law is still "considered being enacted", so te_mon_is_command
-		# reads the OLD law and on the very enactment that brings the plan in it
-		# answers "no". is_enacting_law names the law about to land, which is the
-		# case the comment above describes — "entering one clears the delegation
-		# toggle" — and without it the toggle only cleared for a country that was
-		# already a command economy and happened to enact some other law later.
-		if = {
-			limit = {
-				OR = {
-					te_mon_is_command = yes
-					is_enacting_law = law_type:law_command_economy
-				}
-				has_variable = te_mon_delegated
-			}
-			set_variable = { name = te_mon_delegated value = 0 }
-		}
+		# Monetary policy (§14). Entering a command economy leaves te_mon_delegated
+		# alone: the dial is out of use there (te_mon_has_dial), and the player who
+		# leaves the plan finds the rate with whoever held it before, the bank unless
+		# they took it by hand (owner, 2027-01-01; it was cleared to 0 until then).
 
 		# Monetisation (§11, §14). Printing money to pay the government needs a
 		# currency the state can create, a bank to create it through and a

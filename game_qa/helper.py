@@ -62,6 +62,7 @@ class Desk:
     front: str | None
     screensaver: bool
     desktop: str | None
+    woke: bool = False      # this look was asked to end a screen saver, and did
 
     @property
     def away(self) -> bool:
@@ -94,8 +95,10 @@ class Helper(Protocol):
     def move(self, pid: int, x: int, y: int) -> None: ...
     # move: the cursor left on (x, y) of the client area, nothing pressed (a hover); aimed and refused as click is.
     def presence(self) -> Presence: ...
-    def desk(self, keep_awake: bool = False) -> Desk: ...
-    # desk: sends nothing. `keep_awake` keeps the display on until the helper ends.
+    def desk(self, keep_awake: bool = False, wake: bool = False) -> Desk: ...
+    # desk: sends nothing, unless `wake`: a screen saver is ended now, and before every later call that needs the
+    # screen (win_helper.NEEDS_SCREEN), which is refused screen_away, nothing sent, when it will not end.
+    # `keep_awake` keeps the display on until the helper ends; with `wake`, only the PC.
     def cpu(self, pid: int) -> CpuReading: ...
     # cpu: read only; refused not_ours unless this helper launched or adopted the process and it still has that
     # creation time.
@@ -233,9 +236,9 @@ class ProcessHelper:
         return Presence((int(r["cursor"][0]), int(r["cursor"][1])), int(r["foreground"]),
                         None if mine is None else (int(mine[0]), int(mine[1])))
 
-    def desk(self, keep_awake: bool = False) -> Desk:
-        r = self._call("desk", keep_awake=keep_awake)
-        return Desk(r["front"], bool(r["screensaver"]), r["desktop"])
+    def desk(self, keep_awake: bool = False, wake: bool = False) -> Desk:
+        r = self._call("desk", keep_awake=keep_awake, wake=wake)
+        return Desk(r["front"], bool(r["screensaver"]), r["desktop"], bool(r.get("woke")))
 
     def screenshot(self, pid: int, path: Path, max_width: int = 1600,
                    box: tuple[int, int, int, int] | None = None) -> Path:

@@ -722,6 +722,7 @@ te_io_sa_award = {
 				}
 				days = 30
 			}
+			te_io_ev_carry = yes
 			trigger_event = { id = te_io_events.15 }
 		}
 	}

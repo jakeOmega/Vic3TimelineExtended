@@ -4,6 +4,14 @@
 # ============================================================================
 # Each reads the player's te_io_ev_* (te_io_ev_set).
 
+# One invites us in. The alert te_io_invitation leads to its page.
+te_io_msg_invited = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = toast
+	color = neutral
+}
+
 # Another country has founded one we were not asked to join.
 te_io_msg_founded = {
 	type = country
@@ -41,6 +49,20 @@ te_io_msg_carried_toast = {
 	color = neutral
 }
 te_io_msg_failed_toast = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = toast
+	color = neutral
+}
+
+# A vote to admit a country has opened, and our standing choice will cast ours (te_io_auto_tell).
+te_io_msg_auto = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+te_io_msg_auto_toast = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
 	notification_type = toast

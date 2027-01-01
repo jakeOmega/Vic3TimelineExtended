@@ -625,6 +625,7 @@ te_thaw46.48 = {
 		te_meaf46_relations = { TAG = RUS VALUE = -30 }
 		add_radicals = { value = 0.01 }
 		te_ls_notice = { TAG = CUB NOTE = quarantine }
+		te_ls_world_crisis_begins = { KNOWS = te_ls_knows_of_rockets }
 		ai_chance = { base = 18 }
 	}
 
@@ -658,6 +659,7 @@ te_thaw46.48 = {
 		}
 		change_infamy = 5
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ls_world_crisis_begins = { KNOWS = te_ls_knows_of_rockets_kept }
 		ai_chance = { base = 1 }
 	}
 
@@ -756,6 +758,7 @@ te_thaw46.49 = {
 		te_meaf46_relations = { TAG = USA VALUE = -45 }
 		te_meaf46_relations = { TAG = TUR VALUE = -20 }
 		te_ls_notice = { TAG = USA NOTE = rockets_kept }
+		te_ls_world_crisis_ends = { KNOWS = te_ls_knows_of_rockets_kept }
 		ai_chance = { base = 2 }
 	}
 }

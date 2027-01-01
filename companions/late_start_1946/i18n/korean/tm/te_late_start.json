@@ -1156,8 +1156,8 @@
   "ko": "가격 및 신용 통제"
  },
  "te_late_start_price_controls_desc": {
-  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending. An AI country's bank also keeps its rate where it was in 1946.",
-  "ko": "전시 관청들이 여전히 가격을 정하고 상품을 배급하며 대출을 승인합니다. 그러는 동안에는 물가 상승률보다 낮은 금리가 대출을 늘리지 않습니다. AI 국가의 은행은 금리도 1946년 수준으로 유지합니다."
+  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending, and a central bank left to itself keeps its 1946 rate. When they end, inflation settles at 6% or less, unless the government sets the rate itself or prices are in hyperinflation.",
+  "ko": "전시 관청들이 여전히 가격을 정하고 상품을 배급하며 대출을 승인합니다. 그러는 동안에는 물가 상승률보다 낮은 금리가 대출을 늘리지 않으며, 금리 결정을 맡은 중앙은행은 1946년 금리를 유지합니다. 통제가 끝나면 정부가 직접 금리를 정하거나 초인플레이션 상태인 경우를 제외하고 물가 상승률이 6% 이하로 안정됩니다."
  },
  "te_late_start_red_army": {
   "en": "The Red Army Stays",
