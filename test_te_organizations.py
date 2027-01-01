@@ -1280,6 +1280,30 @@ class FoundingTest(unittest.TestCase):
                       block(code("common/scripted_triggers/te_io_triggers.txt"), "te_io_free_for"))
         self.assertRegex(pick, r"limit = \{ var:te_io_pb = 4 \}\s*is_in_power_bloc = no")
 
+    def test_founding_costs_what_the_page_says(self):
+        """500 influence, as a power bloc, with defense, trade or consultation; 250 for the rest (owner, 2027-01-01)."""
+        cost = block(VALUES, "te_io_found_cost")
+        ai = block(TRIGGERS, "te_io_ai_can_found")
+        for name, figure in (("te_io_founding", 500), ("te_io_founding_small", 250)):
+            self.assertRegex(block(MODIFIERS, name), rf"country_influence_cost_add = {figure}\b")
+            self.assertRegex(cost, rf"value = {figure}\b")
+            self.assertRegex(ai, rf"influence >= {figure}\b")
+            self.assertIn(f"#negative_value {figure}#!", LOC["te_io_draft_cost_tt"])
+            self.assertIn(f"{name}_desc", LOC)
+            self.assertIn(f"remove_modifier = {name}\n", block(EFFECTS, "te_io_teardown"))
+        dear = re.findall(r"K = (\d+)", block(TRIGGERS, "te_io_founds_dear"))
+        self.assertEqual(dear, ["1", "2", "3"])
+        self.assertEqual(re.findall(r"var:te_io_pk = (\d+)", ai), dear)
+
+    def test_only_a_founding_in_play_is_charged(self):
+        """A start's organizations open through te_io_activate, which charges nobody."""
+        self.assertNotIn("te_io_found_charge", block(EFFECTS, "te_io_activate"))
+        for text, name in ((SGUIS, "te_io_found_sgui"), (EFFECTS, "te_io_ai_found")):
+            self.assertRegex(block(text, name), r"te_io_activate = yes\s+te_io_found_charge = yes", name)
+        self.assertIn("te_io_btn_found = yes", block(SGUIS, "te_io_found_sgui"))
+        self.assertIn("te_io_can_found = yes", block(EFFECTS, "te_io_ai_found"))
+        self.assertRegex(block(EFFECTS, "te_io_found_charge"), r"name = te_io_jn value = 1 days = 3")
+
     def test_who_is_left_out_is_listed_and_not_weighed(self):
         text = code("common/scripted_effects/te_io_effects.txt")
         self.assertIn("add_to_variable_list = { name = te_io_wx target = scope:te_io_c }", block(text, "te_io_draft"))

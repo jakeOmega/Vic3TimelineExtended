@@ -56,6 +56,11 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
   holds: each defense calls, and each refusal costs. The AI takes 40 off its wish for each other seat of a purpose
   (`te_io_why_other`), unless this one's bonus is the better (`te_io_outdone`) or a member here stands against a rival of its that no
   member there does (`te_io_leaves_bare`). It founds none for a purpose it already has a seat for (`te_io_free_for`).
+- **Founding has a price of its own** (the owner, 2027-01-01: they could be spammed). `te_io_found_cost` is 500 influence with defense, trade
+  or consultation among its purposes, and 250 for any other, whatever the founder's rank; the split by kind is Claude's. A power bloc takes 500 from its leader for as long as it leads.
+  An organization's seats already take influence for good, so its founding fades over five years instead, as the UN's does (`un_founding_cost_modifier`): `te_io_founding` or `te_io_founding_small`,
+  one for each founding, kept if the organization ends. The founder needs that much available and its seat's price too (`te_io_can_found`). `te_io_found_charge` is called
+  by the page's button and by `te_io_ai_found`, not by `te_io_activate`, so what a start date has, or a companion mod opens later, costs nothing.
 - **A seat's price** (`te_io_price`) is doubled for a major power and four times for a great one (the owner, 2026-12-28: the
   top power makes about 12,000 influence in 1953, so 200 was nothing to it). It grows with what makes the seat worth more:
   members to defend, a deeper common market, a bigger council. That is the soft cap on size.
@@ -413,7 +418,8 @@ What holds an organization together and brings its members to each other's defen
 
 - **Founding** (`te_io_ai_found`): 3% a month for a great power, 2% for a major, 1% for a minor. It picks a purpose and
   a circle, unless it already sits in one for that purpose or would gather the unaligned from inside a bloc
-  (`te_io_pick_open`), draws up a draft and sounds out every country it is for; two must be willing (`te_io_stance` of 30). Defense
+  (`te_io_pick_open`), draws up a draft and sounds out every country it is for; two must be willing (`te_io_stance` of 30). It drafts
+  nothing it couldn't pay the founding of (`te_io_ai_can_found`, logged as `cant_afford`), and keeps none it can't pay with its seat. Defense
   takes a rival. It founds no more of a purpose once the world has four (`te_io_max`); a player always may.
 - **Relations** are read as `"relations(scope:X)"`, from the one country to the other. `scope:X.relations:this` is X with
   itself, always 0, and every figure below ran on it until 2026-12-25.

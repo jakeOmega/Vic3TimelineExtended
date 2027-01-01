@@ -1640,6 +1640,45 @@ te_io_can_pay = {
 	}
 }
 
+# Founding it costs what a power bloc does (te_io_found_cost). Scope: organization.
+te_io_founds_dear = {
+	OR = {
+		te_io_does = { K = 1 }
+		te_io_does = { K = 2 }
+		te_io_does = { K = 3 }
+	}
+}
+# The country can found scope:te_io_o and take its own seat there. Founding always takes influence, so the
+# figure must have caught up with the last one founded or joined (te_io_jn). Scope: country.
+te_io_can_found = {
+	NOT = { has_variable = te_io_jn }
+	influence >= te_io_found_price
+}
+te_io_btn_found = {
+	custom_tooltip = {
+		text = te_io_need_settled
+		NOT = { has_variable = te_io_jn }
+	}
+	custom_tooltip = {
+		text = te_io_need_found_influence
+		influence >= te_io_found_price
+	}
+}
+# An AI country drafts none that it couldn't pay for, seat aside. Scope: country, with te_io_pk.
+te_io_ai_can_found = {
+	influence >= 250
+	trigger_if = {
+		limit = {
+			OR = {
+				var:te_io_pk = 1
+				var:te_io_pk = 2
+				var:te_io_pk = 3
+			}
+		}
+		influence >= 500
+	}
+}
+
 # The rule clicked (te_io_rn, te_io_rc) is the one in force already. Scope: organization.
 te_io_rule_stands = {
 	OR = {
