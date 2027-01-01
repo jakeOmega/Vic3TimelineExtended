@@ -60,6 +60,8 @@ FACTORIES = {f"building_{b}" for b in (
     "aerospace_industry munition_plant electronic_components_and_semiconductor_industry robotics_industry "
     "electrics_industry_appliances").split()}
 MODERN_SERVICES = {f"building_{b}" for b in "software_industry network_infrastructure tourism_industry".split()}
+TRAFFIC = 0.8               # the part of a state's highway transportation that it has to buy, or a highway goes: every economic law subsidizes highways, and
+                            # in the long test game 284 of 2,192 sold theirs for nothing
 ROADS = {"building_highway", "building_airport"}        # a few in each state, as technology allows
 HIGHWAYS = 0.5              # the least part of the highways its technology allows that a country opens with. Railways do the same work at nearly the
                             # same cost, so a plan took all of them or none: America had 264 in one and none in the next
@@ -734,6 +736,28 @@ class Territory:
                    if (known := recipes(b, self.techs, self.laws, self.income)))
         most = MINERS * WORKING * self.people[state] / max(1.0, jobs)
         return round(share * min(whole, caps[building] * most))
+
+
+def fewer_highways(tag: str, sites: list[Site], local: dict[str, float], spare: float) -> float:
+    """Takes away the highways whose transportation nobody in the state buys, as long as its infrastructure lasts, and returns what
+    infrastructure goes with them. local holds what the state still lacks of each good that can't leave it."""
+    lost = 0.0
+    if build_companies.needed()[tag, "highway"]:
+        return lost
+    for site in [b for b in sites if b.building == "building_highway"]:
+        each = sum(method(m).goods.get("transportation", 0) for m in site.methods)
+        carries = sum(method(m).infrastructure for m in site.methods)
+        while site.levels and each > 0 and -local["transportation"] > (1 - TRAFFIC) * each * site.levels and lost + carries <= spare:
+            site.levels -= 1
+            lost += carries
+            local["transportation"] += each
+            for m in site.methods:          # and what it used itself
+                for good, amount in method(m).goods.items():
+                    if good in LOCAL and amount < 0:
+                        local[good] += amount
+        if not site.levels:
+            sites.remove(site)
+    return lost
 
 
 @cache
@@ -1975,6 +1999,7 @@ def settle(zone: Territory, trading: int = 0) -> dict[str, list[Site]]:
                        sum(v for t, v in growth("state_infrastructure_from_population_add").items() if t in zone.techs) * n / 1e5)
         base += sum(growth("state_infrastructure_add").get(t, 0) for t in zone.techs)
         base += sum(method(m).infrastructure * b.levels for b in found[s] if b.building in ROADS for m in b.methods)
+        base -= fewer_highways(zone.owner, found[s], power[s], base - need)
         if rail:
             levels = max((need - base) / max(1, rail[-1].infrastructure), power[s]["transportation"] / rail[-1].goods["transportation"])
             if round(levels) > 0:

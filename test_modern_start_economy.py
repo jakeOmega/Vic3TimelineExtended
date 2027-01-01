@@ -607,6 +607,20 @@ class ModernEconomyTest(EconomyTest):
                 self.assertGreater(len(held), 5)
                 self.assertLess(max(held.values()), 0.3 * held.total())
 
+    def test_highways_nobody_uses_go(self):
+        economy = self.tools["build_economy"]
+        ways = next(r for r in economy.recipes("building_highway", frozenset(economy.build_nations.nation_techs(
+            next(r for r in economy.build_nations.read_rows("nations", "europe") if r["tag"] == "GER"))), frozenset(), 40000)).methods
+        each = sum(economy.method(m).goods.get("transportation", 0) for m in ways)
+        self.assertGreater(each, 0)
+        for bought, spare, left in ((0.1, 1e6, 0), (2.5, 1e6, 3), (4, 1e6, 4), (0.1, 0, 4)):
+            sites = [economy.Site("building_highway", 4, ways)]
+            local = defaultdict(float, {"transportation": (bought - 4) * each})
+            lost = economy.fewer_highways("SMO", sites, local, spare)
+            self.assertEqual(left, sum(b.levels for b in sites), (bought, spare))
+            self.assertAlmostEqual((bought - left) * each, local["transportation"])
+            self.assertEqual(left == 4, lost == 0)
+
     def test_every_large_country_keeps_highways(self):
         """Railways do the same work, so a plan once left America, France and Britain without a single highway."""
         for tag in ("USA", "GER", "FRA", "GBR", "ITA", "SPA", "CAN", "JAP", "CHI"):

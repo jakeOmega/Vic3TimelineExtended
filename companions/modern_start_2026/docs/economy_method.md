@@ -151,6 +151,9 @@ countries, since the Congo is too poor in the plan to run more mines.
   in Canada and 24 to 15 in France.
 - **Highways and railways** do the same work at nearly the same cost, so a plan took all of one or none. Every country now opens with at least half of the highways its
   technology allows (`HIGHWAYS`), if a fiftieth of its workers can staff them. The few small markets that then have no plan go without.
+  State by state, highways then go until the state buys at least four fifths of their transportation (`TRAFFIC`), which can't leave it, as long as there is
+  infrastructure to spare. Every country's economic law subsidizes highways, so those without buyers drained the treasury from the first day: in the long test
+  game 284 of 2,192 levels, in 63 countries, sold theirs for nothing and took half of all highway subsidies.
   Two games on one economy have differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says
   little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since
