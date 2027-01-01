@@ -51,7 +51,7 @@ je_te_political_violence = {
 	}
 	scaling_modifiers_while_active = {
 		modifier = te_ct_doctrine_cost
-		value = { value = te_ct_cost_week }
+		value = { value = te_ct_bur_now }
 	}
 	scaling_modifiers_while_active = {
 		modifier = te_ct_doctrine_authority
@@ -97,6 +97,8 @@ je_te_political_violence = {
 
 	on_monthly_pulse = {
 		effect = {
+			# An institution level's bureaucracy, which the doctrine's is counted in (te_ct_bur_level).
+			set_variable = { name = te_institution_level_bur value = te_pa_pv_bur_unit_now }
 			te_ct_month = yes
 			scope:journal_entry = {
 				set_bar_progress = { name = te_ct_threat_bar value = root.var:te_ct_threat }

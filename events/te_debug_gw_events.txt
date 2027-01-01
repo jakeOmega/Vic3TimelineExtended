@@ -333,7 +333,7 @@ te_debug_gw.1 = { # REVIEWED 2026-09-18: console-only test event (`event te_debu
 		gw_aerosol_update_mask_effect = yes
 		gw_aerosol_update_mask_effect = yes
 		gw_aerosol_update_mask_effect = yes
-		debug_log = "GW_AEROSOL: mask=[GetGlobalVariable('gw_g_aerosol_mask').GetValue] target=[GetGlobalVariable('gw_g_aerosol_target').GetValue] deployers=[GetGlobalVariable('gw_g_n_aerosol_injection').GetValue] world_gdp=[GetGlobalVariable('gw_g_gdp_sum').GetValue] their_gdp=[GetGlobalVariable('gw_g_aerosol_gdp').GetValue] nuclear_dust=[SCOPE.ScriptValue('gw_nuclear_dust')|2]"
+		debug_log = "GW_AEROSOL: mask=[GetGlobalVariable('gw_g_aerosol_mask').GetValue] target=[GetGlobalVariable('gw_g_aerosol_target').GetValue] deployers=[GetGlobalVariable('gw_g_n_aerosol_injection').GetValue] fleets_can_hide=[GetGlobalVariable('gw_g_aerosol_capacity').GetValue] our_sets=[SCOPE.ScriptValue('gw_aerosol_sets_wanted')|1] nuclear_dust=[SCOPE.ScriptValue('gw_nuclear_dust')|2]"
 	}
 
 	# ---- Climate Dislocation ----------------------------------------------

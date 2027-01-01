@@ -1,0 +1,57 @@
+﻿# North Korea sells the Soviet Union what its mines, forests and farms make beyond its own needs (events/te_ls_comecon_events.txt,
+# te_ls_north.1; docs/cold_war_method.md, "Trade in the bloc"). It leaves Moscow's market on the day it is founded, and in the test game of
+# December 31, 2026 its GDP then halved within a quarter. Variables on North Korea:
+#   te_ls_north_selling   for ten years: the sizes are looked at again, every two weeks at first, then every three months
+#   te_ls_north_rounds    how often they have been
+#   te_ls_north_output    its GDP on its last day under Moscow, for the check a year later
+
+# Country scope (North Korea)
+te_ls_north_sells = {
+	if = {
+		limit = { te_ls_can_sell_across = { WITH = RUS } }
+		te_ls_contract = { GOOD = iron WITH = RUS NAME = te_ls_north_contract LEAST = 30 }
+		te_ls_contract = { GOOD = lead WITH = RUS NAME = te_ls_north_contract LEAST = 30 }
+		te_ls_contract = { GOOD = coal WITH = RUS NAME = te_ls_north_contract LEAST = 30 }
+		te_ls_contract = { GOOD = wood WITH = RUS NAME = te_ls_north_contract LEAST = 30 }
+		te_ls_contract = { GOOD = fish WITH = RUS NAME = te_ls_north_contract LEAST = 30 }
+		te_ls_contract = { GOOD = meat WITH = RUS NAME = te_ls_north_contract LEAST = 30 }
+		te_ls_contract = { GOOD = tobacco WITH = RUS NAME = te_ls_north_contract LEAST = 30 }
+		te_ls_contract = { GOOD = opium WITH = RUS NAME = te_ls_north_contract LEAST = 30 }
+	}
+	# What the treaties cost in influence, handed back
+	if = {
+		limit = { has_modifier = te_ls_north_contracts }
+		remove_modifier = te_ls_north_contracts
+	}
+	te_ls_count_contracts = { WITH = RUS }
+	if = {
+		limit = { var:te_ls_contracts > 0 }
+		add_modifier = {
+			name = te_ls_north_contracts
+			multiplier = var:te_ls_contracts
+			days = 3650
+		}
+	}
+	remove_variable = te_ls_contracts
+}
+
+# Country scope (North Korea): the next look, while the ten years last
+te_ls_north_looks_again = {
+	if = {
+		limit = { NOT = { has_variable = te_ls_north_rounds } }
+		set_variable = { name = te_ls_north_rounds value = 0 }
+		set_variable = { name = te_ls_north_selling value = yes days = 3650 }
+	}
+	change_variable = { name = te_ls_north_rounds add = 1 }
+	if = {
+		limit = {
+			has_variable = te_ls_north_selling
+			is_subject = no
+		}
+		if = {
+			limit = { var:te_ls_north_rounds <= 4 }
+			trigger_event = { id = te_ls_north.1 days = 14 }
+		}
+		else = { trigger_event = { id = te_ls_north.1 days = 91 } }
+	}
+}

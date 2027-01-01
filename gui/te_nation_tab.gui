@@ -443,6 +443,104 @@ types te_nation_widget_types
 		}
 	}
 
+	### Cameras at the front: the standing order (War in the News,
+	### docs/systems/mod_systems/war_news.md), from the first technology that
+	### shows a war at home. The player's own.
+	type te_nation_cameras = flowcontainer {
+		visible = "[GetScriptedGui('te_tv_policy_shows_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+		direction = vertical
+		ignoreinvisible = yes
+		margin_top = 6
+
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 6
+
+			te_nation_row = {
+				text = "te_tv_policy_row"
+				tooltip = "te_tv_policy_row_tt"
+			}
+			flowcontainer = {
+				direction = horizontal
+				spacing = 6
+				te_lum_view_button = {
+					blockoverride "view_size" {
+						size = { 237 28 }
+					}
+					blockoverride "view_datacontext" {
+						datacontext = "[GetScriptedGui('te_tv_policy_sgui')]"
+					}
+					blockoverride "view_click" {
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+						enabled = "[Country.IsLocalPlayer]"
+						down = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tv_policy_now'), '(CFixedPoint)0' )]"
+						tooltip = "te_tv_policy_ask_tt"
+					}
+					blockoverride "view_text" {
+						text = "te_tv_policy_ask"
+					}
+				}
+				te_lum_view_button = {
+					blockoverride "view_size" {
+						size = { 237 28 }
+					}
+					blockoverride "view_datacontext" {
+						datacontext = "[GetScriptedGui('te_tv_policy_sgui')]"
+					}
+					blockoverride "view_click" {
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+						enabled = "[Country.IsLocalPlayer]"
+						down = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tv_policy_now'), '(CFixedPoint)1' )]"
+						tooltip = "te_tv_policy_film_tt"
+					}
+					blockoverride "view_text" {
+						text = "te_tv_policy_film"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = horizontal
+				spacing = 6
+				te_lum_view_button = {
+					blockoverride "view_size" {
+						size = { 237 28 }
+					}
+					blockoverride "view_datacontext" {
+						datacontext = "[GetScriptedGui('te_tv_policy_sgui')]"
+					}
+					blockoverride "view_click" {
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+						enabled = "[Country.IsLocalPlayer]"
+						down = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tv_policy_now'), '(CFixedPoint)2' )]"
+						tooltip = "te_tv_policy_reporters_tt"
+					}
+					blockoverride "view_text" {
+						text = "te_tv_policy_reporters"
+					}
+				}
+				te_lum_view_button = {
+					blockoverride "view_size" {
+						size = { 237 28 }
+					}
+					blockoverride "view_datacontext" {
+						datacontext = "[GetScriptedGui('te_tv_policy_sgui')]"
+					}
+					blockoverride "view_click" {
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+						enabled = "[Country.IsLocalPlayer]"
+						down = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tv_policy_now'), '(CFixedPoint)3' )]"
+						tooltip = "te_tv_policy_away_tt"
+					}
+					blockoverride "view_text" {
+						text = "te_tv_policy_away"
+					}
+				}
+			}
+		}
+	}
+
 	### ----------------------------------------------------------------------
 	### GOVERNANCE: Legislative Override Capacity, the Algorithmic Mandate,
 	### and the type rows (authority and bureaucracy, legitimacy and laws,
@@ -559,6 +657,8 @@ types te_nation_widget_types
 					}
 				}
 			}
+
+			te_nation_cameras = {}
 
 			te_nation_types_governance = {}
 		}

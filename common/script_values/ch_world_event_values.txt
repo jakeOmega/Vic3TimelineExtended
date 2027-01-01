@@ -16,12 +16,17 @@ ch_we_refund_3 = 250
 ch_we_bid_weight_1 = 20
 ch_we_bid_weight_2 = 50
 ch_we_bid_weight_3 = 100
-# The winner pays this share of GDP at once, by its bid, and a weekly share
-# while it builds.
-ch_we_lump_share_1 = 0.004
-ch_we_lump_share_2 = 0.008
-ch_we_lump_share_3 = 0.016
-ch_we_weekly_share = 0.0002
+# The winner's Seat of Government buys goods for the 45 months it builds (owner,
+# 2026-12-31: goods, not a share of GDP): so many sets a week, by its bid, for
+# every billion people in the world, since it builds for the world's crowds. A set
+# is 6 steel, 5 glass, 10 services and 1 fine art, 1,000 at base price. A serious
+# bid at the 2026 start's 8.2 billion is 6.4 million in all: 1% of Britain's GDP,
+# 0.1% of the United States', 13% of a country of 50 million.
+ch_we_sets_per_billion_1 = 2.5
+ch_we_sets_per_billion_2 = 4
+ch_we_sets_per_billion_3 = 6
+# What an incident of the build costs, once: a share of GDP, so that paying
+# isn't the plain choice for a large economy.
 ch_we_incident_share = 0.002
 # The raw Cultural Pull a host gains in its year, the least boycotts and
 # setbacks can leave of it, and what each recount takes off (recounts come about
@@ -59,24 +64,160 @@ ch_we_reputation_factor = {
 	}
 }
 
-ch_we_lump_1 = {
-	value = gdp
-	multiply = ch_we_lump_share_1
+ch_we_sets_1 = {
+	value = global_population
+	divide = 1000000000
+	multiply = ch_we_sets_per_billion_1
 }
 
-ch_we_lump_2 = {
-	value = gdp
-	multiply = ch_we_lump_share_2
+ch_we_sets_2 = {
+	value = global_population
+	divide = 1000000000
+	multiply = ch_we_sets_per_billion_2
 }
 
-ch_we_lump_3 = {
-	value = gdp
-	multiply = ch_we_lump_share_3
+ch_we_sets_3 = {
+	value = global_population
+	divide = 1000000000
+	multiply = ch_we_sets_per_billion_3
 }
 
-ch_we_weekly_cost = {
+# A good's price against its base, read as the nuclear deterrent's are
+# (nd_upkeep_steel_up, ch_art_price_up). Services are local: the capital's price.
+ch_we_glass_up = { value = 0 market ?= { mg:glass ?= { add = market_goods_pricier } } min = 0 }
+ch_we_glass_down = { value = 0 market ?= { mg:glass ?= { add = market_goods_cheaper } } min = 0 }
+ch_we_services_up = { value = 0 capital ?= { sg:services ?= { add = state_goods_pricier } } min = 0 }
+ch_we_services_down = { value = 0 capital ?= { sg:services ?= { add = state_goods_cheaper } } min = 0 }
+
+# One set at today's prices: 6 steel (300 at base), 5 glass (200), 10 services
+# (300) and 1 fine art (200).
+ch_we_set_price = {
+	value = 1000
+	add = { value = nd_upkeep_steel_up subtract = nd_upkeep_steel_down multiply = 300 }
+	add = { value = ch_we_glass_up subtract = ch_we_glass_down multiply = 200 }
+	add = { value = ch_we_services_up subtract = ch_we_services_down multiply = 300 }
+	add = { value = ch_art_price_up subtract = ch_art_price_down multiply = 200 }
+	min = 0
+}
+
+ch_we_cost_1 = {
+	value = ch_we_sets_1
+	multiply = ch_we_set_price
+}
+
+ch_we_cost_2 = {
+	value = ch_we_sets_2
+	multiply = ch_we_set_price
+}
+
+ch_we_cost_3 = {
+	value = ch_we_sets_3
+	multiply = ch_we_set_price
+}
+
+# The most the AI bids for: goods worth 1% of its GDP a year.
+ch_we_ai_bill_max = {
 	value = gdp
-	multiply = ch_we_weekly_share
+	multiply = 0.01
+	divide = 52
+}
+
+ch_we_steel_1 = { value = ch_we_sets_1 multiply = 6 }
+ch_we_glass_1 = { value = ch_we_sets_1 multiply = 5 }
+ch_we_services_1 = { value = ch_we_sets_1 multiply = 10 }
+ch_we_fine_art_1 = { value = ch_we_sets_1 multiply = 1 }
+ch_we_steel_2 = { value = ch_we_sets_2 multiply = 6 }
+ch_we_glass_2 = { value = ch_we_sets_2 multiply = 5 }
+ch_we_services_2 = { value = ch_we_sets_2 multiply = 10 }
+ch_we_fine_art_2 = { value = ch_we_sets_2 multiply = 1 }
+ch_we_steel_3 = { value = ch_we_sets_3 multiply = 6 }
+ch_we_glass_3 = { value = ch_we_sets_3 multiply = 5 }
+ch_we_services_3 = { value = ch_we_sets_3 multiply = 10 }
+ch_we_fine_art_3 = { value = ch_we_sets_3 multiply = 1 }
+
+# The sets a host buys a week for each event, by the bid that won it (var:ch_we_
+# fair_tier, set by ch_we_tick): none for a host without a bid, and none for a
+# revolution's winner, which inherits the variable but isn't the host.
+ch_we_fair_sets = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_we_fair_tier
+			has_global_variable = ch_we_fair_stage
+			global_var:ch_we_fair_stage = 2
+			has_global_variable = ch_we_fair_host
+			exists = global_var:ch_we_fair_host
+			global_var:ch_we_fair_host = this
+		}
+		if = {
+			limit = { var:ch_we_fair_tier = 1 }
+			add = ch_we_sets_1
+		}
+		else_if = {
+			limit = { var:ch_we_fair_tier = 2 }
+			add = ch_we_sets_2
+		}
+		else = {
+			add = ch_we_sets_3
+		}
+	}
+}
+
+ch_we_games_sets = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_we_games_tier
+			has_global_variable = ch_we_games_stage
+			global_var:ch_we_games_stage = 2
+			has_global_variable = ch_we_games_host
+			exists = global_var:ch_we_games_host
+			global_var:ch_we_games_host = this
+		}
+		if = {
+			limit = { var:ch_we_games_tier = 1 }
+			add = ch_we_sets_1
+		}
+		else_if = {
+			limit = { var:ch_we_games_tier = 2 }
+			add = ch_we_sets_2
+		}
+		else = {
+			add = ch_we_sets_3
+		}
+	}
+}
+
+ch_we_cup_sets = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_we_cup_tier
+			has_global_variable = ch_we_cup_stage
+			global_var:ch_we_cup_stage = 2
+			has_global_variable = ch_we_cup_host
+			exists = global_var:ch_we_cup_host
+			global_var:ch_we_cup_host = this
+		}
+		if = {
+			limit = { var:ch_we_cup_tier = 1 }
+			add = ch_we_sets_1
+		}
+		else_if = {
+			limit = { var:ch_we_cup_tier = 2 }
+			add = ch_we_sets_2
+		}
+		else = {
+			add = ch_we_sets_3
+		}
+	}
+}
+
+# All of them: what the Seat of Government buys (te_seat_event_refresh).
+ch_we_sets_now = {
+	value = ch_we_fair_sets
+	add = ch_we_games_sets
+	add = ch_we_cup_sets
 }
 
 ch_we_incident_cost = {

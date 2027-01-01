@@ -190,142 +190,34 @@ te_ls_canada_quebec_trusts = {
 # hardly moves. goods_transfer is a sale: Canada's treasury buys at home and is paid the American price. Variables on Canada:
 #   te_ls_canada_selling   for ten years: the sizes are looked at again, every two weeks at first, then every three months
 #   te_ls_canada_rounds    how often they have been
-#   te_ls_canada_now, te_ls_canada_want   within one look
+# How a treaty is written is in te_ls_contracts.txt.
 
 # Country scope (Canada)
 te_ls_canada_sell_south = {
 	if = {
-		limit = { te_ls_canada_can_sell_south = yes }
-		te_ls_canada_sell = { GOOD = oil }
-		te_ls_canada_sell = { GOOD = grain }
-		te_ls_canada_sell = { GOOD = fertilizer }
-		te_ls_canada_sell = { GOOD = copper }
-		te_ls_canada_sell = { GOOD = sulfur }
-		te_ls_canada_sell = { GOOD = iron }
+		limit = { te_ls_can_sell_across = { WITH = USA } }
+		te_ls_contract = { GOOD = oil WITH = USA NAME = te_ls_canada_contract LEAST = 100 }
+		te_ls_contract = { GOOD = grain WITH = USA NAME = te_ls_canada_contract LEAST = 100 }
+		te_ls_contract = { GOOD = fertilizer WITH = USA NAME = te_ls_canada_contract LEAST = 100 }
+		te_ls_contract = { GOOD = copper WITH = USA NAME = te_ls_canada_contract LEAST = 100 }
+		te_ls_contract = { GOOD = sulfur WITH = USA NAME = te_ls_canada_contract LEAST = 100 }
+		te_ls_contract = { GOOD = iron WITH = USA NAME = te_ls_canada_contract LEAST = 100 }
 	}
 	# What the treaties cost in influence, handed back
 	if = {
 		limit = { has_modifier = te_ls_canada_sells_south }
 		remove_modifier = te_ls_canada_sells_south
 	}
-	set_variable = {
-		name = te_ls_canada_now
-		value = {
-			value = 0
-			every_scope_treaty = {
-				limit = { te_ls_canada_is_contract = yes }
-				add = 1
-			}
-		}
-	}
+	te_ls_count_contracts = { WITH = USA }
 	if = {
-		limit = { var:te_ls_canada_now > 0 }
+		limit = { var:te_ls_contracts > 0 }
 		add_modifier = {
 			name = te_ls_canada_sells_south
-			multiplier = var:te_ls_canada_now
+			multiplier = var:te_ls_contracts
 			days = 3650
 		}
 	}
-	remove_variable = te_ls_canada_now
-}
-
-# Country scope (Canada). The order grows by nine tenths of what is still left over and shrinks if Canada runs short, within
-# nine tenths of what both markets let a treaty move: create_treaty signs more than that, and the game then freezes it
-te_ls_canada_sell = {
-	set_variable = {
-		name = te_ls_canada_now
-		value = {
-			value = 0
-			every_scope_treaty = {
-				limit = { te_ls_canada_is_contract_for = { GOOD = $GOOD$ } }
-				every_scope_article = {
-					limit = { has_type = goods_transfer }
-					add = input_quantity
-				}
-			}
-		}
-	}
-	set_variable = {
-		name = te_ls_canada_want
-		value = {
-			value = 0
-			market ?= {
-				mg:$GOOD$ ?= {
-					add = market_goods_sell_orders
-					subtract = market_goods_buy_orders
-				}
-			}
-			multiply = 0.9
-			add = var:te_ls_canada_now
-			max = {
-				value = 0
-				market ?= {
-					mg:$GOOD$ ?= {
-						add = market_export_cap
-						subtract = treaty_exports
-					}
-				}
-				add = var:te_ls_canada_now
-				multiply = 0.9
-			}
-			max = {
-				value = 0
-				c:USA.market ?= {
-					mg:$GOOD$ ?= {
-						add = market_import_cap
-						subtract = treaty_imports
-					}
-				}
-				add = var:te_ls_canada_now
-				multiply = 0.9
-			}
-			min = 0
-			round = yes
-		}
-	}
-	# A new treaty only for a change worth it: a fifth of the order, and 100 units at least
-	if = {
-		limit = {
-			OR = {
-				AND = {
-					var:te_ls_canada_want >= { value = var:te_ls_canada_now add = 100 }
-					var:te_ls_canada_want >= { value = var:te_ls_canada_now multiply = 1.2 }
-				}
-				AND = {
-					var:te_ls_canada_want <= { value = var:te_ls_canada_now subtract = 100 }
-					var:te_ls_canada_want <= { value = var:te_ls_canada_now multiply = 0.8 }
-				}
-			}
-		}
-		random_scope_treaty = {
-			limit = { te_ls_canada_is_contract_for = { GOOD = $GOOD$ } }
-			withdraw = { country = c:CAN }
-		}
-		if = {
-			limit = { var:te_ls_canada_want >= 100 }
-			create_treaty = {
-				name = te_ls_canada_contract
-				first_country = c:CAN
-				second_country = c:USA
-				is_draft = no
-				binding_period = { years = 10 }
-				articles_to_create = {
-					{
-						article = goods_transfer
-						source_country = c:CAN
-						target_country = c:USA
-						inputs = {
-							{ goods = g:$GOOD$ }
-							{ quantity = var:te_ls_canada_want }
-						}
-					}
-				}
-			}
-		}
-		debug_log = "TE_LATE_START CAN sells America $GOOD$ [THIS.Var('te_ls_canada_want').GetValue|0] a week (was [THIS.Var('te_ls_canada_now').GetValue|0]) date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
-	remove_variable = te_ls_canada_now
-	remove_variable = te_ls_canada_want
+	remove_variable = te_ls_contracts
 }
 
 # Country scope (Canada): the next look, while the ten years last

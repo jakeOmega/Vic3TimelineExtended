@@ -1146,6 +1146,16 @@ class TestBandEvents(unittest.TestCase):
         for n in ERODING:
             immediate = block(block(self.events, f"nuclear_taboo.{n}"), "immediate")
             self.assertIn("name = nd_taboo_civil_defence_cost_cached", immediate, n)
+        # The wardens in money, the shelters in goods: 12 steel and 10 tools, 1,000 at base price.
+        method = read(ROOT / "common/production_methods/te_seat_of_government_pms.txt")
+        purchase = block(strip_comments(read(ROOT / "common/static_modifiers/extra_modifiers.txt")), "te_seat_shelter_purchase")
+        total = 0
+        for good, base in (("steel", 50), ("tools", 40)):
+            units = (float(re.search(rf"goods_input_{good}_add = (\d+)", method).group(1))
+                     * float(re.search(rf"goods_input_{good}_mult = (\d+)", purchase).group(1)))
+            self.assertIn(f"nd_taboo_shelter_{good} = {{ value = nd_taboo_shelter_sets multiply = {units:g} }}", self.values)
+            total += units * base
+        self.assertEqual(total, 1000)
 
     def test_option_numbers_match_their_constants(self):
         for key, name in (("nd_taboo_tt_protector", "nd_taboo_protector_relations"),

@@ -12,13 +12,10 @@
 #   te_debris_removal_month, te_debris_cleaners, te_debris_top_cleaner,
 #   te_debris_programs (global)           te_debris_global_monthly
 #   te_asat_last_strike_month, te_asat_strikes_total, te_asat_last_striker,
-#   te_asat_last_target (global)          te_asat_strike_effect
-#   te_asat_struck_month (country)        te_asat_strike_effect, on the target
+#   te_asat_last_target (global)          te_asat_strike_effect (te_satellite_effects.txt)
 #   te_orbital_debris, te_debris_cleaner_prestige (country modifiers)
 #                                         te_debris_country_monthly, their one
 #                                         refresh site
-#   te_orbital_network_disrupted (country modifier, timed)
-#                                         te_asat_strike_effect
 #   infamy (the striker's)                te_asat_strike_action's accept_effect
 #   te_ribbon_strike_damage (building modifier, timed)
 #                                         te_orbital_debris.1's options
@@ -111,6 +108,7 @@ te_debris_global_monthly = {
 	sr_battery_sweep_step = yes
 	# 4. The ceiling (and the floor at 0 the low pool may have crossed).
 	te_debris_clamp_pools = yes
+	te_debris_tell_climb = yes
 	# 5. The panel's readings.
 	set_global_variable = { name = te_debris_cleaners value = 0 }
 	if = {
@@ -239,80 +237,6 @@ te_debris_country_monthly = {
 			}
 		}
 	}
-	te_asat_rebuild_disruption = yes
-}
-
-# Orbital Network Disrupted is a timed modifier, which a revolution's winner
-# doesn't inherit (CLAUDE.md, "the winner continues the nation"). The strike
-# records its end month and strength (te_asat_disrupted_until, _factor): while
-# it should still run and is missing, put the rest of it back; once it is
-# over, clear the record. Scope: country
-te_asat_rebuild_disruption = {
-	if = {
-		limit = { has_variable = te_asat_disrupted_until }
-		if = {
-			limit = { te_history_month_index >= var:te_asat_disrupted_until }
-			remove_variable = te_asat_disrupted_until
-			if = {
-				limit = { has_variable = te_asat_disrupted_factor }
-				remove_variable = te_asat_disrupted_factor
-			}
-		}
-		else_if = {
-			limit = { NOT = { has_modifier = te_orbital_network_disrupted } }
-			# The months left at 30 days each, a literal per month: add_modifier's
-			# days reads a computed script value as 0 (scripting_best_practices.md,
-			# "Modifier & Cooldown Duration Units"). Twelve months is the longest
-			# a strike disrupts (te_asat_disruption_days).
-			if = {
-				limit = { te_asat_disruption_months_left <= 1 }
-				add_modifier = { name = te_orbital_network_disrupted days = 30 multiplier = te_asat_disruption_factor_held }
-			}
-			else_if = {
-				limit = { te_asat_disruption_months_left <= 2 }
-				add_modifier = { name = te_orbital_network_disrupted days = 60 multiplier = te_asat_disruption_factor_held }
-			}
-			else_if = {
-				limit = { te_asat_disruption_months_left <= 3 }
-				add_modifier = { name = te_orbital_network_disrupted days = 90 multiplier = te_asat_disruption_factor_held }
-			}
-			else_if = {
-				limit = { te_asat_disruption_months_left <= 4 }
-				add_modifier = { name = te_orbital_network_disrupted days = 120 multiplier = te_asat_disruption_factor_held }
-			}
-			else_if = {
-				limit = { te_asat_disruption_months_left <= 5 }
-				add_modifier = { name = te_orbital_network_disrupted days = 150 multiplier = te_asat_disruption_factor_held }
-			}
-			else_if = {
-				limit = { te_asat_disruption_months_left <= 6 }
-				add_modifier = { name = te_orbital_network_disrupted days = 180 multiplier = te_asat_disruption_factor_held }
-			}
-			else_if = {
-				limit = { te_asat_disruption_months_left <= 7 }
-				add_modifier = { name = te_orbital_network_disrupted days = 210 multiplier = te_asat_disruption_factor_held }
-			}
-			else_if = {
-				limit = { te_asat_disruption_months_left <= 8 }
-				add_modifier = { name = te_orbital_network_disrupted days = 240 multiplier = te_asat_disruption_factor_held }
-			}
-			else_if = {
-				limit = { te_asat_disruption_months_left <= 9 }
-				add_modifier = { name = te_orbital_network_disrupted days = 270 multiplier = te_asat_disruption_factor_held }
-			}
-			else_if = {
-				limit = { te_asat_disruption_months_left <= 10 }
-				add_modifier = { name = te_orbital_network_disrupted days = 300 multiplier = te_asat_disruption_factor_held }
-			}
-			else_if = {
-				limit = { te_asat_disruption_months_left <= 11 }
-				add_modifier = { name = te_orbital_network_disrupted days = 330 multiplier = te_asat_disruption_factor_held }
-			}
-			else = {
-				add_modifier = { name = te_orbital_network_disrupted days = 360 multiplier = te_asat_disruption_factor_held }
-			}
-		}
-	}
 }
 
 # te_orbital_debris at multiplier = the index, on a country that uses orbit.
@@ -332,99 +256,6 @@ te_debris_refresh_penalty = {
 		}
 		add_modifier = { name = te_orbital_debris multiplier = te_debris_index }
 	}
-}
-
-# ---- The anti-satellite strike ----------------------------------------------------
-
-# The strike itself, but for the infamy: te_asat_strike_action's
-# accept_effect, inside its hidden_effect (the action prints its own preview
-# and applies the infamy, te_asat_infamy, as a visible effect).
-# Scope: the striker (ROOT), with scope:target_country the struck country.
-te_asat_strike_effect = {
-	scope:target_country = {
-		save_scope_as = te_asat_target
-	}
-	# The target's network: remove-then-add, so a strike never stacks a second
-	# copy (the cooldown already prevents one).
-	scope:te_asat_target = {
-		if = {
-			limit = { has_modifier = te_orbital_network_disrupted }
-			remove_modifier = te_orbital_network_disrupted
-		}
-		if = {
-			limit = {
-				modifier:country_sr_mars_mission_program_bool = yes
-				any_scope_building = { is_building_type = building_orbital_battlestation }
-			}
-			add_modifier = {
-				name = te_orbital_network_disrupted
-				days = te_asat_disruption_days_short
-				multiplier = te_asat_battlestation_factor
-			}
-		}
-		else_if = {
-			limit = { modifier:country_sr_mars_mission_program_bool = yes }
-			add_modifier = {
-				name = te_orbital_network_disrupted
-				days = te_asat_disruption_days_short
-			}
-		}
-		else_if = {
-			limit = { any_scope_building = { is_building_type = building_orbital_battlestation } }
-			add_modifier = {
-				name = te_orbital_network_disrupted
-				days = te_asat_disruption_days
-				multiplier = te_asat_battlestation_factor
-			}
-		}
-		else = {
-			add_modifier = {
-				name = te_orbital_network_disrupted
-				days = te_asat_disruption_days
-			}
-		}
-		set_variable = { name = te_asat_struck_month value = te_history_month_index }
-		# The same disruption in variables, which a revolution's winner
-		# inherits where it gets no modifiers: te_asat_rebuild_disruption
-		# puts the rest of it back.
-		set_variable = { name = te_asat_disrupted_until value = te_asat_disruption_end_month }
-		set_variable = { name = te_asat_disrupted_factor value = 1 }
-		if = {
-			limit = { any_scope_building = { is_building_type = building_orbital_battlestation } }
-			set_variable = { name = te_asat_disrupted_factor value = te_asat_battlestation_factor }
-		}
-	}
-	# The struck country hears who did it and for how long (#1559). The
-	# action's own message may reach it too (should_notify_third_parties), but
-	# that names neither the modifier nor its length, and whether the engine
-	# sends it to the target is unverified (global-commons-playtest.md).
-	save_scope_as = te_asat_striker
-	scope:te_asat_target = { trigger_event = { id = te_orbital_debris.2 popup = yes } }
-	# The striker's costs: the UN case and every other user of orbit. The
-	# infamy (te_asat_infamy) is the action's own visible effect.
-	un_dossier_record = { RECORD = asat POINTS = te_asat_case_points }
-	every_country = {
-		limit = {
-			NOT = { THIS = ROOT }
-			te_debris_uses_orbit = yes
-		}
-		change_relations = { country = ROOT value = te_asat_relations }
-	}
-	# The debris everyone shares.
-	te_debris_add = { LOW = te_asat_debris_low HIGH = te_asat_debris_high }
-	# The records the UN phase reads.
-	set_global_variable = { name = te_asat_last_strike_month value = te_history_month_index }
-	# Who struck whom, for the Orbit section's hover (te_asat_record_sgui, the
-	# Space Race tab of the Timeline Extended window). Display only.
-	set_global_variable = { name = te_asat_last_striker value = ROOT }
-	set_global_variable = { name = te_asat_last_target value = scope:te_asat_target }
-	if = {
-		limit = { NOT = { has_global_variable = te_asat_strikes_total } }
-		set_global_variable = { name = te_asat_strikes_total value = 0 }
-	}
-	change_global_variable = { name = te_asat_strikes_total add = 1 }
-	# The UN phase's hook (te_asat_un_hooks.txt): the Moratorium's docket.
-	te_asat_un_on_strike = yes
 }
 
 # ---- Cleanup ------------------------------------------------------------------------

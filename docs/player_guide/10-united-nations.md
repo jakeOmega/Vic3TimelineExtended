@@ -1013,8 +1013,8 @@ members lean for it, great powers with Deep-Sea Mines against.
 
 Any country with Space Exploration can take the decision Open an Antarctic
 Research Station. A station gives +2% research speed and +25 innovation cap for
-a weekly upkeep of a tenth of a percent of GDP a year, never less than 1,000 a
-week. The first station in the world, or one opened by a country with a
+oil, engines, tools and electronic components worth about £10,000 a week, the
+same for every country. The first station in the world, or one opened by a country with a
 Norwegian, British, Argentine, Chilean, Australian or Japanese primary culture,
 is a Heroic-Age Station instead: +1% research speed, +15 innovation cap and +2%
 prestige.

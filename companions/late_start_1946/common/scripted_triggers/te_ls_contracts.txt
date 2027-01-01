@@ -1,0 +1,32 @@
+﻿# Sales to a neighbor by treaty (common/scripted_effects/te_ls_contracts.txt).
+
+# Country scope, ROOT the same: the buyer is there, across the land border and in another market. A country with no states
+# crashes the game when a market is asked about, so that comes first
+te_ls_can_sell_across = {
+	is_country_alive = yes
+	is_subject = no
+	c:$WITH$ ?= {
+		is_country_alive = yes
+		NOT = { has_war_with = ROOT }
+	}
+	NOT = { market = c:$WITH$.market }
+	market = { is_adjacent_to_market = c:$WITH$.market }
+}
+
+# Treaty scope: scope:te_ls_seller sells goods to the buyer
+te_ls_is_contract = {
+	any_scope_article = {
+		has_type = goods_transfer
+		source_country = scope:te_ls_seller
+		target_country = c:$WITH$
+	}
+}
+
+te_ls_is_contract_for = {
+	any_scope_article = {
+		has_type = goods_transfer
+		source_country = scope:te_ls_seller
+		target_country = c:$WITH$
+		input_goods = g:$GOOD$
+	}
+}

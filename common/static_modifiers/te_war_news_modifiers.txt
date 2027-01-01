@@ -1,0 +1,20 @@
+﻿# War in the News (docs/systems/mod_systems/war_news.md).
+
+# On a country at war, x its people's objection and War Reporting (te_tv_protest), renewed each month.
+te_tv_protest_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_pop_support_movement_anti_war_mult = 0.4
+}
+
+# The order for the cameras while a war lasts (te_tv_apply).
+te_tv_reporters_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_te_war_reporting_mult = -0.25
+	country_authority_cost_add = 50
+}
+te_tv_away_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_te_war_reporting_mult = -0.5
+	country_authority_cost_add = 100
+	country_legitimacy_base_add = -5
+}

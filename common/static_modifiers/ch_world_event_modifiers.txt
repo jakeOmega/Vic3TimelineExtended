@@ -4,7 +4,8 @@
 # awarded by bid. docs/systems/mod_systems/cultural_hegemony.md § World Events.
 # ============================================================================
 
-# On a host while it builds, at ch_we_weekly_cost.
+# On a host while it builds, in a save from before 2026-12-31: ch_we_tick takes it
+# off, and the host buys goods instead (ch_we_sets_now).
 ch_we_fair_building = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
