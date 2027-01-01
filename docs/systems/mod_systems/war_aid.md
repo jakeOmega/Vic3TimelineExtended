@@ -39,7 +39,7 @@ An AI giver's limit is 4% of its `fixed_income`, times three factors:
 |---|---|
 | Relations with the defender | 1 for every 2, up to 40, and -1 for every 2 below 0 |
 | Alliance, defensive pact, guarantee or stationed forces, or one power bloc | 30, once |
-| None of those, and a border or a shared sea coast with the attacker | up to 30, whole at relations of -40 with it and none at 0 |
+| None of those, and a border or a shared sea coast with the attacker | up to 30, whole at relations of -30 with it and none at 0 |
 | None of the first, and its defense organization fears the attacker | 15 at least |
 | Relations with the attacker below 0 | 1 for every 5, up to 20 |
 | It sits in an organization with the defender | 10 |
@@ -83,4 +83,12 @@ defenders at once earns gratitude from the first only.
 `TE_WAR_AID month` prints once a month for each defender, aid or not: weeks left, what it borrows without the aid, what
 it gets, income, spending, military spending, debt and cash. **Saved or spent:** if `borrows_without_it` stays level as `gets` grows, the AI saves the
 aid. If it grows by as much, the AI spends it. `signed`, `ended`, `stopped`, `refused`, `pledged` and `over` lines name the giver or the country.
-Self-check `war_aid`. Not seen in game yet: `docs/testing/war-aid-playtest.md`.
+Self-check `war_aid`. Play-test list:
+`docs/testing/war-aid-playtest.md`.
+
+## Seen in game
+
+The first 2026 game (run 36, January to December, before the fixes below) made the treaties and moved the money. Ukraine's aid began in April at 450,504 a
+week and reached 1.2 million in November, from 25 countries, and its credit still fell from 102 weeks in March to 22 in November: the aid delays the
+end and doesn't prevent it, as the 2/3 cap means it to. Two faults showed and are fixed, not yet seen working: Sudan's RSF got aid in what is a civil war,
+and countries with ties of a fraction of a point paid. China paid Ukraine only for its border with Russia, its friend.

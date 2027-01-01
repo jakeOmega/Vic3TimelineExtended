@@ -25,7 +25,7 @@ te_wa_least = 100
 te_wa_income_share = 0.04
 # An alliance or the like; a border with the attacker, whole from these relations with it
 te_wa_tie_points = 30
-te_wa_border_cold = -40
+te_wa_border_cold = -30
 # Ties that count for nothing, and the least that count whole
 te_wa_ties_none = 10
 te_wa_ties_full = 20
