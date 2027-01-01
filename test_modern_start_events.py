@@ -31,7 +31,8 @@ class ModernStartOldEvents(unittest.TestCase):
                 cls.countries[m[1]] = cls.countries.get(m[1], "") + m[2]
         cls.extra = read("common/history/extra_history.txt")
         cls.effects = read("common/scripted_effects/te_modern_start_old_events.txt")
-        cls.entries = read("common/journal_entries/te_modern_start_retired_entries.txt")
+        cls.entries = read("common/journal_entries/te_modern_start_retired_entries.txt") + read(
+            "common/journal_entries/zz_te_modern_start_entries_read_last.txt")
         cls.events = read("events/00_te_modern_start_retired_events.txt")
 
     def having(self, law: str) -> set[str]:
@@ -91,6 +92,25 @@ class ModernStartOldEvents(unittest.TestCase):
                 self.assertRegex(body, r"should_be_involved = \{\s*always = no\s*\}", name)
         self.assertLessEqual({"je_scotland_yard", "je_urbanization_events_2", "je_the_red_scare", "je_communism_1", "je_gran_colombia",
                               "je_la_plata", "je_south_america_migration", "je_central_america_migration", "je_sagrada_familia"}, set(bodies))
+
+    def test_an_entry_the_main_mod_replaces_too_is_read_after_it(self):
+        """Of two REPLACEs the game is taken to keep the one in the file whose name sorts last."""
+        last = {}
+        for folder in (REPO, MOD):
+            for path in (folder / "common/journal_entries").glob("*.txt"):
+                for name in re.findall(r"^REPLACE:(\w+) = \{", path.read_text(encoding="utf-8-sig"), re.M):
+                    last[name] = max(last.get(name, ("", "")), (path.name, str(folder)))
+        for name in re.findall(r"^REPLACE:(\w+) = \{", self.entries, re.M):
+            self.assertEqual(str(MOD), last[name][1], name)
+
+    def test_a_one_party_state_without_a_vote_due_is_not_sent_to_the_polls(self):
+        """The law calls an election three months on as it passes, and history runs what a law does."""
+        for tag in self.having("law_single_party_state"):
+            body = self.countries[tag]
+            self.assertIn("set_next_election_date = ", body.split("law_type:law_single_party_state")[1], tag)
+
+    def test_state_atheism_starts_no_campaign(self):
+        self.assertRegex(block(self.effects, "te_modern_start_old_events_opening"), r"\tremove_modifier = antireligious_policies")
 
     def test_the_law_of_monarchy_waits_for_the_first_day_to_end(self):
         """Every country holds it for a moment as the game loads. Otherwise it is vanilla's, with the main mod's line."""

@@ -13,5 +13,22 @@ te_modern_start_new_country = {
 	effect = {
 		te_modern_start_old_business = yes
 		te_modern_start_old_armies = yes
+		# Its investors are as careful as everyone's by now (te_modern_start_careful_investors, which fades over forty years)
+		if = {
+			limit = { game_date < 2031.1.1 }
+			add_modifier = { name = te_modern_start_thrift months = 480 is_decaying = yes }
+		}
+		else_if = {
+			limit = { game_date < 2041.1.1 }
+			add_modifier = { name = te_modern_start_thrift multiplier = 0.75 months = 360 is_decaying = yes }
+		}
+		else_if = {
+			limit = { game_date < 2051.1.1 }
+			add_modifier = { name = te_modern_start_thrift multiplier = 0.5 months = 240 is_decaying = yes }
+		}
+		else_if = {
+			limit = { game_date < 2061.1.1 }
+			add_modifier = { name = te_modern_start_thrift multiplier = 0.25 months = 120 is_decaying = yes }
+		}
 	}
 }
