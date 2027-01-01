@@ -18,6 +18,13 @@ APART = {
 # The answer that had no price, or no reason to give it, before the review of December 27, 2026, and what it brings now.
 # docs/*_method.md say why
 WEIGHED = {
+    "te_ecw.97": {"a": ["add_treasury", "te_ecw_volunteers", "c:USA value = -50"], "b": ["c:NKO value = -30"], "c": ["c:RUS value = -30", "c:USA value = -15"],
+                  "e": ["ig_trade_unions", "add_radicals", "c:NKO value = -80"]},
+    "te_ls_hongkong.1": {"a": ["te_ls_hk_garrison", "c:USA value = -10"], "b": ["te_ls_hk_fortress", "VALUE = -30"], "c": ["ig_armed_forces", "ig_industrialists"],
+                         "e": ["VALUE = -20", "ig_industrialists"]},
+    "te_ls_hongkong.2": {"a": ["ig_armed_forces"], "b": ["te_ls_hk_border_shut", "VALUE = -25"], "c": ["VALUE = -40", "change_infamy = 5"]},
+    "te_ls_hongkong.3": {"a": ["te_ls_hk_london_terms"], "b": ["ig_armed_forces"]},
+    "te_ls_hongkong.4": {"a": ["add_claim", "te_ls_hk_garrison"], "b": ["te_ls_hk_given_up", "ig_armed_forces"]},
     "te_ecw.96": {"a": ["te_ecw_divisions_in_korea", "ig_trade_unions", "c:NKO value = -60"], "b": ["c:SKO value = -20", "c:USA value = -15"],
                   "c": ["ig_armed_forces", "add_treasury"], "e": ["add_treasury", "c:SKO value = -40"],
                   "g": ["te_ecw_divisions_in_korea", "ig_landowners", "c:USA value = -60"]},
@@ -401,6 +408,13 @@ class EventSetsTest(unittest.TestCase):
                 checked += bool(told)
         self.assertGreater(checked, 15)
 
+    def test_hong_kong_is_asked_about_once_and_answered(self):
+        """Each of Britain's four answers sends China the event that fits it, and only a demand comes back to London."""
+        self.assertEqual([("1", "2"), ("2", "2"), ("3", "3"), ("4", "2")],
+                         re.findall(r"te_ls_hk_answer = \{ ANSWER = (\d) EVENT = te_ls_hongkong\.(\d) \}", self.events["te_ls_hongkong.1"]))
+        self.assertEqual(["te_ls_hongkong.2"], [name for name, body in self.events.items() if "id = te_ls_hongkong.4 " in body])
+        self.assertIn("NOT = { has_global_variable = te_ls_hk_sent }", read(MOD / "common/scripted_effects/te_ls_hongkong.txt").split("te_ls_hk_month = {")[1].split("\n}")[0])
+
     def test_every_war_that_the_world_hears_of_ends(self):
         """A player who was told that a war began is told how it ended."""
         every = "\n".join(read(p) for p in sorted((MOD / "common/scripted_effects").glob("*.txt")))
@@ -418,7 +432,7 @@ class EventSetsTest(unittest.TestCase):
                 if found[1] in ("GUK", "GFR", "GSV"):  # te_ls_told_zones_join and te_ls_told_east_joins, tested above
                     continue
                 before = text[max(0, found.start() - 1200):found.start()]
-                self.assertRegex(before, r"play_as = c:|te_ls_play_on_as(?:_told)? = ", f"{path.name}: {found[0]}")
+                self.assertRegex(before, r"play_as = (?:c|scope):|te_ls_play_on_as(?:_told)? = ", f"{path.name}: {found[0]}")
 
     def test_a_sorted_pick_says_how_many(self):
         """Without `max`, an `ordered_` effect runs for every match, and a scope saved in it is the last one, not the first."""

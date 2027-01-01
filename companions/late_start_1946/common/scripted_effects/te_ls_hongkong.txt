@@ -1,0 +1,162 @@
+﻿# Hong Kong once the Communists govern China (events/te_ls_hongkong_events.txt, docs/china_method.md). Global variables:
+#   te_ls_hk_sent    Britain has been asked, once a game
+#   te_ls_hk_china   the China over the river
+#   te_ls_hk	     Britain's answer: 1 recognized them and stayed, 2 sent the battalions, 3 offered it back, 4 gave it a government of its own
+
+# Any scope, monthly. Chinese regular troops reached the river on October 17, 1949, and Britain recognized their government on January 6, 1950
+te_ls_hk_month = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_ls_hk_sent }
+			te_ls_hk_is_british = yes
+			any_country = { te_ls_hk_is_the_china_over_the_river = yes }
+		}
+		set_global_variable = te_ls_hk_sent
+		random_country = {
+			limit = { te_ls_hk_is_the_china_over_the_river = yes }
+			set_global_variable = { name = te_ls_hk_china value = this }
+		}
+		c:GBR = { trigger_event = { id = te_ls_hongkong.1 days = 40 popup = yes } }
+		debug_log = "TE_LATE_START Hong Kong: the Communists are at the river date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# ROOT: Britain. ANSWER as te_ls_hk above; EVENT goes to the China over the river
+te_ls_hk_answer = {
+	hidden_effect = {
+		set_global_variable = { name = te_ls_hk value = $ANSWER$ }
+		global_var:te_ls_hk_china ?= { trigger_event = { id = $EVENT$ days = 30 popup = yes } }
+		debug_log = "TE_LATE_START Hong Kong: Britain's answer $ANSWER$ date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# ROOT: Britain. Relations with the China over the river
+te_ls_hk_relations = {
+	if = {
+		limit = { exists = global_var:te_ls_hk_china }
+		change_relations = { country = global_var:te_ls_hk_china value = $VALUE$ }
+	}
+}
+
+# ROOT: China
+te_ls_hk_relations_of_china = {
+	if = {
+		limit = { exists = c:GBR }
+		change_relations = { country = c:GBR value = $VALUE$ }
+	}
+}
+
+# ROOT: Britain. The Nationalists, where they have a government of their own left, lose its recognition
+te_ls_hk_nationalists_are_dropped = {
+	if = {
+		limit = {
+			exists = c:CHI
+			NOT = { global_var:te_ls_hk_china ?= c:CHI }
+		}
+		change_relations = { country = c:CHI value = -25 }
+	}
+}
+
+# ROOT: Britain. The Governor's plan of 1946 went only as far as an elected council for the city. This is a dominion
+te_ls_hk_governs_itself = {
+	create_country = {
+		tag = HKG
+		origin = ROOT
+		state = s:STATE_SHAOZHOU.region_state:GBR
+	}
+	hidden_effect = {
+		c:HKG ?= {
+			if = {
+				limit = { is_subject = no }
+				c:GBR = {
+					create_diplomatic_pact = {
+						country = c:HKG
+						type = colony
+					}
+				}
+			}
+			every_scope_state = { set_state_type = incorporated }
+			te_ls_indep_dominion = yes
+			# Its share of Britain's debt
+			trigger_event = { id = te_late_start.34 days = 1 }
+		}
+		te_late_start_trading_houses = { STATE = STATE_SHAOZHOU TAG = HKG LEVELS = 5 }
+		if = {
+			limit = { c:HKG ?= { is_subject_of = c:GBR } }
+			debug_log = "TE_SELF_CHECK OK late_start_hong_kong_dominion [TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_hong_kong_dominion (create_country made no HKG, or it isn't Britain's subject)"
+		}
+	}
+	te_ls_world_note = { NOTE = hong_kong_self KNOWS = te_ls_knows_of_hong_kong }
+}
+
+# Any scope: the city goes to the China over the river
+te_ls_hk_goes_to_china = {
+	global_var:te_ls_hk_china ?= { save_scope_as = te_ls_hk_new_owner }
+	if = {
+		limit = { c:HKG ?= { is_subject_of = c:GBR } }
+		c:HKG = {
+			if = {
+				limit = { is_player = yes }
+				play_as = scope:te_ls_hk_new_owner
+			}
+		}
+		scope:te_ls_hk_new_owner ?= { annex_with_incorporation = c:HKG }
+	}
+	else = {
+		c:GBR ?= {
+			every_scope_state = {
+				limit = { state_region = s:STATE_SHAOZHOU }
+				set_state_owner = scope:te_ls_hk_new_owner
+			}
+		}
+	}
+	hidden_effect = {
+		scope:te_ls_hk_new_owner ?= {
+			every_scope_state = {
+				limit = {
+					state_region = s:STATE_SHAOZHOU
+					is_incorporated = no
+				}
+				set_state_type = incorporated
+			}
+		}
+		if = {
+			limit = { te_ls_hk_answers_to_london = no }
+			debug_log = "TE_SELF_CHECK OK late_start_hong_kong_returned [TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_hong_kong_returned (set_state_owner left the city with London)"
+		}
+	}
+	te_ls_world_note = { NOTE = hong_kong_returned KNOWS = te_ls_knows_of_hong_kong }
+}
+
+# ROOT: China. What London asked for the city: ten years for its firms and its traders
+te_ls_hk_london_terms = {
+	if = {
+		limit = {
+			exists = c:GBR
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		custom_tooltip = {
+			text = te_ls_hk_tt_terms
+			create_treaty = {
+				name = te_ls_hk_treaty
+				first_country = c:GBR
+				second_country = ROOT
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = foreign_investment_rights source_country = ROOT target_country = c:GBR }
+					{ article = trade_privilege source_country = ROOT target_country = c:GBR }
+				}
+			}
+		}
+	}
+}

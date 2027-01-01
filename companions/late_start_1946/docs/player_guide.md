@@ -539,6 +539,13 @@ has a reason to: relations below -20 with the United States or South Korea, a ri
 with either, relations of 50 or more with North Korea or Moscow while those with the
 United States are below 50, or a defensive pact or a power bloc with Moscow.
 
+A Communist China that has fallen out with Moscow is asked at that time too, with other
+answers. It has fallen out if its relations with Moscow are below -20 or the two are rivals, and it
+is outside Moscow's bloc and has no defensive pact with it. It can fight for the north, stay out, or offer
+the north guns if it breaks with Moscow. It can even fight for the south, unless its relations
+with the United States or South Korea are below -20, it is a rival of either, or a pact or
+a truce ties it to the north.
+
 After six months you can Offer an Armistice, once every 200 days. Each side
 then keeps the land it holds, with a truce of five years. Whoever wins outright
 takes in the other half and becomes Korea. If you play the losing half, you carry on
@@ -963,6 +970,8 @@ Meanwhile the empire asks its questions one after another.
 | April 1949 | Our Own Bloc or Theirs | Join NATO and wind up your bloc, take a pact, or decline |
 | November 1949 | Half a Vote from Haiti | One free Libya, a divided one, or none |
 | December 1949 | A Letter from Ottawa | Independence for Canada, if it asks: now, in two years, or never |
+| When Communists hold the coast around Hong Kong, late 1949 at the real pace | The Other Bank of the River | Recognize them and stay, send every battalion, offer it back, or a dominion |
+| If China demands it | The Note About Hong Kong | Keep it, which gives China a claim, or give it up |
 | April 1950 | General Briggs's Plan | Guarded villages or more patrols in Malaya |
 | May 1950 | The French Plan | Whether to join the coal and steel pool |
 | If the Americans fight in Korea | A Brigade for Korea | Soldiers, a hospital, or nothing |
@@ -1231,7 +1240,11 @@ China's story is in [its own section](#china-the-truce-and-the-war), and Korea's
 | South Korea | February 1949 | Whose Rice Fields | Land reform |
 | North Korea | April, 1950 to 1953 | South of the Parallel, then Four in the Morning | Whether to attack |
 | Communist China | When the Americans fight in Korea | Across the Yalu | Volunteers for the north, guns, or nothing |
+| Communist China, fallen out with Moscow | Three months into the war in Korea | Another Party's War | Fight for the north, stay out, offer it guns if it leaves Moscow, or fight for the south |
+| North Korea | If that China offers guns | Guns From the Other Neighbor | Whether to leave Moscow's camp for them |
 | China, if it isn't Communist | Three months into the war in Korea | The Far Bank of the Yalu | Fight for the south, stay out, ask for an armistice, or help the north |
+| A Communist China | When it holds the coast around Hong Kong | The Lights Across the River | Leave Hong Kong alone, close the border, or demand it back |
+| A Communist China | If Britain offers Hong Kong | London's Offer | Take it, or leave it British for now |
 | Japan | February 1946 | The Garden of the Foreign Minister | Take the American constitution, bargain, or refuse |
 | Japan | March 1949 | The Banker from Detroit | A harsh budget, if the Americans chose to rebuild |
 | Japan | July 1950 | Seventy-Five Thousand Policemen | A police reserve, an army or neither, in a tense world |
