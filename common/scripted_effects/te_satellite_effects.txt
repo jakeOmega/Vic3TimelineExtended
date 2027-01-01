@@ -11,7 +11,7 @@ te_sat_monthly = {
 		limit = {
 			sr_space_race_on = yes
 			has_technology_researched = guided_missiles
-			sr_has_space_program = yes
+			te_sat_has_program = yes
 		}
 		if = {
 			limit = { NOT = { has_variable = te_sat_net } }
@@ -35,7 +35,7 @@ te_sat_monthly = {
 		set_variable = { name = te_sat_order value = te_sat_order_wanted }
 		te_sat_refresh = yes
 	}
-	# No Space Program, or the space race switched off: the satellites are gone.
+	# No Space Program, own or shared, or the space race switched off: the satellites are gone.
 	else_if = {
 		limit = {
 			OR = {

@@ -128,7 +128,7 @@ A council settles one question, and the answer, yes or no, holds in every Cathol
 - **Calling one** (`te_io_qu_month`): 3% a month, two years after the start at the earliest and eight after the last council. Six times in ten the pope takes the question his temper holds dear, if it is open
   (`te_io_qu_row_dear`). He doesn't call one to hear the answer there already is. A player whom the pope rules calls them himself, from the question's line on the page.
 - **The vote** takes a year. A cardinal says yes with a chance of 25, 50 or 75 by his camp (turned round for question 5), moved by his country's laws (`te_io_qu_home_<q>`) and 15 by the pope's word.
-  Three in four of a country's cardinals follow it; the pope's own country, if no player has it, says what he thinks; Soft Power wins 15% of the others. An empty chair stops the clock. A tie goes to the pope.
+  Three in four of a country's cardinals follow it; the pope's own country, if no player has it, says what he thinks; Soft Power wins 15% of the others. A country tells its cardinals once a month, in councils and conclaves alike, and the pope's change of answer sways others once a council (owner, 2027-01-01). An empty chair stops the clock. A tie goes to the pope.
 - **Starts:** answers are globals, so a start sets `te_io_qu_a_<q>` (1 yes, 2 no) and, if it likes, `te_io_qu_y_<q>` (the year) before there is a Church. Without a year any pope may reopen it, and with one any pope elected in a later year; after a council it goes by the pope himself (`te_io_qu_rp`).
   `te_io_ch_hold_council` sets the answer to question 2.
 

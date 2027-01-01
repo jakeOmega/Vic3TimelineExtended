@@ -124,6 +124,7 @@ class SwitchTest(unittest.TestCase):
                           ("08_zz_te_wonders.txt", "te_io_jp_alone"),
                           ("extra_decisions.txt", "te_io_sa_may_run"),  # a member has no program of its own (test_te_io_agency.py)
                           ("sr_ai_mission_budget_triggers.txt", "te_io_sa_may_run"),
+                          ("te_orbital_debris_triggers.txt", "te_io_sa_shares"),  # its members keep their satellites
                           ("extra_treaty_articles.txt", "te_io_si_no_pact"), ("treaty_article_effects.txt", "te_io_si_member"),
                           ("treaty_article_effects.txt", "te_io_si_shield"), ("treaty_article_events.txt", "te_io_si_member"),
                           ("treaty_article_events.txt", "te_io_is_intel"),  # test_te_io_intel.py
@@ -428,7 +429,7 @@ class StandardsTest(unittest.TestCase):
         self.assertIn("country_bureaucracy_mult = -0.05", over)
         self.assertIn("country_prestige_mult = 0.05", bearer)
         self.assertIn("te_io_changing_over months = 24", block(EFFECTS, "te_io_change_over"))
-        self.assertIn("te_io_standard_bearer months = 120", block(EFFECTS, "te_io_standard_adopt"))
+        self.assertIn("te_io_standard_bearer months = 120", block(EFFECTS, "te_io_standard_put"))
         for words in ("+5%#! [concept_prestige] for ten years", "-5%#! [concept_bureaucracy] for two years"):
             self.assertIn(words, LOC["te_io_sec_standards_tt"])
         self.assertIn("-5%#! [concept_bureaucracy] for two years", LOC["te_io_seat_4"])
