@@ -14,7 +14,7 @@ te_cfl_fortify_button = {
 			limit = {
 				te_cfl_tension_now >= 60
 				authority >= 100
-				var:te_cfl_other ?= { army_power_projection > 0 }
+				te_cfl_worth_fortifying = yes
 			}
 			add = 30
 		}
@@ -24,6 +24,10 @@ te_cfl_fortify_button = {
 		custom_tooltip = {
 			text = te_cfl_posture_lock_tt
 			NOT = { has_variable = te_cfl_posture_lock }
+		}
+		custom_tooltip = {
+			text = te_cfl_worth_fortifying_tt
+			te_cfl_worth_fortifying = yes
 		}
 	}
 
