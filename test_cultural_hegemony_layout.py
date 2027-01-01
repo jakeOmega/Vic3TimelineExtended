@@ -1118,7 +1118,7 @@ class FundingCapTest(unittest.TestCase):
         self.assertNotIn("#tooltippable", cell)  # style guide rule 3
         loc = _loc()
         tip = loc["je_ch_widget_funding_value_tt"]
-        for part in ("institution_ministry_of_culture", "mass_media", "television",
+        for part in ("te_institution_name_ministry_of_culture", "mass_media", "television",
                      "GetValueWithBreakdownFor('country_cultural_program_max_funding_add')"):
             self.assertIn(part, tip)
         self.assertIn("institution_ministry_of_culture", loc["je_ch_how_programmes"])
