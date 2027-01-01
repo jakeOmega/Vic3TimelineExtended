@@ -369,6 +369,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_people` | US and Indian population | `common/history/pops` |
 | `late_start_settled_revolutions` | As the campaign opens, the Soviet Union has State and Revolution without The Dictatorship of the Proletariat having come | `add_journal_entry` failed that early: call `te_late_start_settled_revolutions` from the first monthly pulse. If the event came after all, the variable around the law in `common/history/countries` didn't hold |
 | `late_start_no_old_kings` | As the campaign opens, no country has Stamp Out Monarchism (`je_abolish_monarchy`) | `activate_law` in history runs a law's `on_activate` later than the mark around it: give the entry a hidden outcome that ends it before 1946.1.2, as `je_spain_provisional_government` has |
+| `late_start_colonial_peoples` | In February 1946 the Mossi of Upper Volta stand about 15 points below what France's laws give them; the line prints that and their acceptance, about 22 | No community exists yet as the campaign opens: the check adds the penalty again, so read a save of March. In a save after a French law that raises acceptance, a delta near -25 says the law's phase-in adds to the penalty; one near -15 or -10 that it replaces it, and the peoples get near 60 sooner than `systems_method.md` says |
 | `late_start_no_caudillos` | Two weeks in or later, no country has vanilla's caudillos: the ideology, the bonus or The Age of Caudillos (`je_caudillo`) | Vanilla's armed forces group gives them after the campaign opens: leave it to `te_late_start_caudillos_again` on the monthly pulse, or empty `age_of_caudillos_modifier` with a `REPLACE` |
 | `late_start_married` | George VI and Olav carry `is_married`, so they can't have a royal wedding | `on_created` in `common/history/characters` doesn't keep the variable: set it as the campaign opens instead |
 | `late_start_free_elections` | Sweden and the United States hold the Tradition of Free Elections, so no government there is asked to rig a vote (The Right Result) | The amendment given in `extra_history.txt` doesn't stay on the voting law: give it as the campaign opens instead |
@@ -467,6 +468,10 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Ways to the sea** (from December 31, unplayed). Each January `TE_LATE_START ways to the sea` counts the ten transit treaties and
   Switzerland's ships, 11 in all, and 10 once the western zones are one country and the American one no longer needs Britain's ports, after a `tie gone` line for each that is missing. `FRA SWI` should stand past October 1959 and `ITA AUS` and
   `POL CZH` past December 1965, and Swiss GDP shouldn't drop. A war or a revolution may still end one: does the AI sign it again?
+- **Companies of the future** (from January 1, 2027, unplayed). In a save from a long game,
+  `scripts/analysis/pa_save_scan.py SAVE --csv OUT` lists every company and its owner. Before 1967 only a Korea may have Hyundai, and
+  before 1982 only India JSW Steel: France had the first from January 1946 in two games, and the Soviet Union or America the second.
+  A stranger with either means that the test in `attainable` doesn't hold the AI back. What did France found in Hyundai's place?
 - **Yugoslavia's merge** (from December 28, unplayed). It is worked out at about 38 to 44 years, with "Memories of the War" on
   Yugoslavia from the start. After a Yugoslav civil war, does the winner still have the modifier, at about the strength the
   loser's had reached?

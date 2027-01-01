@@ -227,3 +227,10 @@ te_late_start_has_city_planning = {
 		add = 1
 	}
 }
+
+# How far below the laws' acceptance the peoples of France's colonies open (te_late_start_colonial_peoples). It takes back the 15 that
+# separation of church and state gives every faith, and leaves them where the laws of Britain, Belgium and the Netherlands leave theirs
+te_late_start_colonial_peoples_start = -15
+
+# State scope; reads scope:te_late_start_community, a culture. How far its community here stands from the laws' acceptance
+te_late_start_community_delta = { value = "cultural_acceptance_delta(scope:te_late_start_community)" }

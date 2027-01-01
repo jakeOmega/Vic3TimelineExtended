@@ -411,7 +411,7 @@ ce_protectorate_state_borders_linked = {
 
 # Whether a country's states need the monthly separation pass
 # (ce_separation_step, colonial_geography_effects.txt): it holds a
-# non-homeland state large enough to be a colony, or a protectorate.
+# non-homeland state large enough to be a colony, or a subject the pass marks.
 # Scope: country.
 ce_needs_separation = {
 	NOT = { is_country_type = decentralized }
@@ -422,7 +422,18 @@ ce_needs_separation = {
 			NOT = { is_homeland_of_country_cultures = owner }
 		}
 		any_subject_or_below = {
-			is_subject_type = subject_type_protectorate
+			ce_subject_needs_mark = yes
 		}
+	}
+}
+
+# The subjects the separation pass marks (ce_subject_separated): every kind but
+# the three that are colonial, or aren't, by their type alone. Scope: country (a
+# subject).
+ce_subject_needs_mark = {
+	NOR = {
+		is_subject_type = subject_type_colony
+		is_subject_type = subject_type_chartered_company
+		is_subject_type = subject_type_dominion
 	}
 }

@@ -47,6 +47,32 @@ Decolonization needs Intergovernmental Organizations, so France and the Netherla
 open National Labs, some laws and the main mod's decolonization events, and let subjects want freedom a little more. No
 building starts differently.
 
+### The peoples of France's colonies
+
+Every non-European people of a French colony opens 15 points of acceptance below what the laws give it
+(`te_late_start_colonial_peoples`, January 1, 2027). The penalty is the game's own for a people new to a state and fades by a point a year.
+
+By the laws alone they stand at 37 to 40 in January 1946, and the peoples of the British, Belgian and Dutch colonies at 22 to 28.
+The whole difference is separation of church and state, which gives every faith as much as the French. In the colonies France
+went on paying for and overseeing Islam [20], and its subjects were treated much as Britain's were:
+
+- All became citizens on June 1, 1946 [21], but kept a civil status of their own, and only listed groups could vote. Most territories' own
+  assemblies had two electoral colleges. The vote for everybody and one college came with the framework law of June 1956 [22].
+- Algeria's assembly of 1947 had 60 seats for the one and a half million of the first college and 60 for the other eight million, and its
+  first election was rigged [23].
+
+With the penalty they open at 22 to 25, next to Britain's. In test game T France passed 60 in almost every colony at the end of 1950:
+37, +10 from a new language law (March 1947), +10 from its minority protection amendment, +10 from the Universal Declaration,
+less what was still being phased in. The same laws now give about 47 in 1951, 52 in 1956 and 60 about 1964. That assumes a law's phase-in adds
+to the penalty, which no game has shown.
+
+- **Left out:** the West Indies, Guiana and Reunion. Their people had been citizens since 1848, and a law of March 19, 1946 made them
+  departments [24].
+- **Algeria's Jews are in it,** though they had been citizens since 1870. People assimilate into the most accepted people of their heritage in
+  the state, so Algeria's Muslims would otherwise turn into them.
+- Morocco, Tunisia and Indochina are countries of their own here, with their own laws, so nothing changes there.
+- The start's stability term for France goes from about -0.1 to -0.9 a month; Britain's is about -0.8.
+
 ## Spies
 
 Networks and experience only. No operation runs, because each costs influence and money, and whom to
@@ -243,3 +269,8 @@ Algeria to 1963. Kashmir is fought between two countries, which Rebellions doesn
 17. Wikipedia, Ukrainian Insurgent Army: https://en.wikipedia.org/wiki/Ukrainian_Insurgent_Army
 18. Wikipedia, Lithuanian partisans: https://en.wikipedia.org/wiki/Lithuanian_partisans
 19. Wikipedia, Anti-communist resistance in Poland: https://en.wikipedia.org/wiki/Anti-communist_resistance_in_Poland_(1944%E2%80%931953)
+20. BnF, L'Algérie et Madagascar, on the law of 1905 in the colonies: https://classes.bnf.fr/pdf/Laic7_Algerie_Madagascar.pdf
+21. Law 46-940 of May 7, 1946: https://mjp.univ-perp.fr/france/loi1946-940.htm
+22. Law 56-619 of June 23, 1956: https://mjp.univ-perp.fr/france/loi1956-619.htm
+23. Wikipedia, Algerian Assembly: https://en.wikipedia.org/wiki/Algerian_Assembly, and its election of 1948: https://en.wikipedia.org/wiki/1948_Algerian_Assembly_election
+24. Law 46-451 of March 19, 1946: https://mjp.univ-perp.fr/france/loi1946-451.htm
