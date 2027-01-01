@@ -1,0 +1,201 @@
+﻿# ============================================================================
+# THE AI'S FEAR OF NUCLEAR WAR: what it asks of a play or a target
+# ============================================================================
+# Jake, 2027-01-01: nuclear powers are averse to fighting each other, though
+# never barred from it; joining such a war with no pact is strange. Read by
+# nuclear_caution_values.txt, which every political agenda adds to its choices in
+# plays (common/ai_strategies/te_ai_nuclear_caution_strategies.txt). AI only:
+# the engine asks a strategy for nobody else. Nothing here counts with the nuclear
+# rule off, since nobody is then believed armed. They run for every AI country in
+# every play, so the cheap tests come first.
+# Design: docs/systems/mod_systems/nuclear.md, "The AI's fear of nuclear war".
+# ============================================================================
+
+# Country scope, in diplomatic_play_support: does a country believed armed stand on
+# the side we would fight, as its leader or a backer?
+# Expects scope:country (the side we weigh) and scope:enemy_country.
+nd_wf_joins_against_bomb = {
+	save_temporary_scope_as = nd_wf_self
+	scope:enemy_country = {
+		OR = {
+			nd_believed_armed = yes
+			any_cobelligerent_in_diplo_play = {
+				nd_believed_armed = yes
+				NOT = { this = scope:nd_wf_self }
+				is_diplomatic_play_enemy_of = scope:country
+			}
+		}
+	}
+}
+
+# Country scope, in diplomatic_play_support: has one of those countries at least a
+# tenth of our warheads, by the world's estimate? Without one, they could hurt us
+# far less than we them.
+nd_wf_joins_against_match = {
+	save_temporary_scope_as = nd_wf_self
+	scope:enemy_country = {
+		OR = {
+			nd_wf_matches = { US = scope:nd_wf_self }
+			any_cobelligerent_in_diplo_play = {
+				NOT = { this = scope:nd_wf_self }
+				is_diplomatic_play_enemy_of = scope:country
+				nd_wf_matches = { US = scope:nd_wf_self }
+			}
+		}
+	}
+}
+
+# Country scope: is this country believed armed, with at least a tenth of $US$'s warheads?
+nd_wf_matches = {
+	nd_believed_armed = yes
+	nd_wf_believed_tenfold >= $US$.nd_stockpile
+}
+
+# Country scope: would $ENEMY$'s side take our land or our independence, or are we
+# at war with it already? Then the danger is there whatever we choose.
+nd_wf_own_stake = {
+	OR = {
+		has_war_with = $ENEMY$
+		nd_enemy_threatens_existence_in_play = { ENEMY = $ENEMY$ }
+		$ENEMY$ = {
+			OR = {
+				play_side_has_war_goal_of_type_against = { type = conquer_state target = PREV }
+				play_side_has_war_goal_of_type_against = { type = return_state target = PREV }
+				play_side_has_war_goal_of_type_against = { type = take_treaty_port target = PREV }
+				play_side_has_war_goal_of_type_against = { type = te_seize_strait target = PREV }
+				play_side_has_war_goal_of_type_against = { type = liberate_country target = PREV }
+			}
+		}
+	}
+}
+
+# Any scope, in diplomatic_play_support: is scope:country the side that began the play?
+# Vanilla reads scope:is_initiator both as unset and as no for the defender.
+nd_wf_weighs_attacker = {
+	exists = scope:is_initiator
+	NOT = { scope:is_initiator = no }
+}
+
+# Country scope, in diplomatic_play_support: are we promised to scope:country
+# whoever began it?
+nd_wf_allied = {
+	has_treaty_alliance_with = { TARGET = scope:country }
+}
+
+# Country scope, in diplomatic_play_support: are we promised to defend scope:country?
+nd_wf_bound_to_defend = {
+	OR = {
+		nd_wf_allied = yes
+		has_treaty_defensive_pact_with = { TARGET = scope:country }
+		te_io_defends_with = { TARGET = scope:country }
+		AND = {
+			save_temporary_scope_as = nd_wf_self
+			scope:country = {
+				OR = {
+					has_treaty_guarantee_independence_with = { TARGET = scope:nd_wf_self }
+					nd_is_guaranteed_by_treaty = { GUARANTOR = scope:nd_wf_self }
+				}
+			}
+		}
+	}
+}
+
+# Country scope, in diplomatic_play_support: is scope:country next door, or is the
+# region of its capital one where our interest is Pervasive or Hegemonic?
+nd_wf_close_to_us = {
+	save_temporary_scope_as = nd_wf_self
+	OR = {
+		has_strategic_adjacency = scope:country
+		scope:country.capital.region ?= {
+			save_temporary_scope_as = nd_wf_region
+			scope:nd_wf_self = {
+				has_strategic_region_interest_tier = {
+					strategic_region = scope:nd_wf_region
+					value >= nd_wf_key_region_tier
+				}
+			}
+		}
+	}
+}
+
+# Country scope: is $TARGET$ sworn a defense by a country believed armed, other than us?
+nd_wf_protected_by_bomb = {
+	save_temporary_scope_as = nd_wf_self
+	$TARGET$ = {
+		save_temporary_scope_as = nd_wf_target
+		OR = {
+			nd_has_armed_guarantor_against = { AGAINST = scope:nd_wf_self }
+			any_scope_treaty = {
+				any_scope_article = {
+					OR = {
+						has_type = alliance
+						has_type = defensive_pact
+						has_type = guarantee_independence
+					}
+					OR = {
+						nd_wf_armed_party = { SIDE = source_country }
+						nd_wf_armed_party = { SIDE = target_country }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Treaty article scope; expects scope:nd_wf_self and scope:nd_wf_target.
+nd_wf_armed_party = {
+	$SIDE$ = {
+		nd_believed_armed = yes
+		NOT = { this = scope:nd_wf_self }
+		NOT = { this = scope:nd_wf_target }
+	}
+}
+
+# Country scope: a cause of our own against $TARGET$: our claim or our people's
+# homeland in its hands.
+nd_wf_has_cause = {
+	save_temporary_scope_as = nd_wf_self
+	$TARGET$ = {
+		any_scope_state = {
+			OR = {
+				has_claim_by = scope:nd_wf_self
+				is_homeland_of_country_cultures = scope:nd_wf_self
+			}
+		}
+	}
+}
+
+# Country scope: a subject and its overlord, whose quarrel the fear leaves alone.
+nd_wf_overlord_quarrel = {
+	save_temporary_scope_as = nd_wf_self
+	OR = {
+		is_subject_of = $TARGET$
+		$TARGET$ = { is_subject_of = scope:nd_wf_self }
+	}
+}
+
+# Country scope, in diplomatic_play_boldness: a country believed armed stands against
+# us in scope:diplomatic_play, which isn't a war yet.
+nd_wf_faces_bomb_in_play = {
+	save_temporary_scope_as = nd_wf_self
+	scope:diplomatic_play ?= { is_war = no }
+	any_enemy_in_diplo_play = {
+		nd_believed_armed = yes
+		OR = {
+			this = scope:diplomatic_play.initiator
+			is_diplomatic_play_involved_with = scope:diplomatic_play.initiator
+		}
+		NOT = { has_war_with = scope:nd_wf_self }
+	}
+}
+
+# Diplomatic play scope: a fight for a country's own existence or freedom.
+nd_wf_play_is_existential = {
+	OR = {
+		is_diplomatic_play_type = dp_revolution
+		is_diplomatic_play_type = dp_secession
+		is_diplomatic_play_type = dp_independence
+		is_diplomatic_play_type = dp_te_independence_war
+		is_diplomatic_play_type = dp_te_colonial_uprising
+	}
+}
