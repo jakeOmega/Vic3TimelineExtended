@@ -11104,6 +11104,7 @@
  te_ct_effort_lower_tt:0 "Our [concept_te_ct_effort] falls by #v 1#!"
  te_ct_effort_not_full_tt:0 "Our [concept_te_ct_effort] is below 3"
  te_ct_effort_not_zero_tt:0 "Our [concept_te_ct_effort] is above 0"
+ te_ct_effort_raise_home_tt:0 "We lose the #R 5#! [concept_legitimacy] won by sending the forces home"
  te_ct_effort_raise_tt:0 "Our [concept_te_ct_effort] rises by #v 1#!"
  te_ct_effort_value:0 "#v [Country.MakeScope.ScriptValue('te_ct_v_effort')|0]#! of 3"
  te_ct_entry_unlocked_tt:0 "An extremist group in our country is in hiding or armed"

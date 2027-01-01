@@ -347,7 +347,7 @@ te_ct.7 = {
 			text = te_ct.7.a_tt
 			set_variable = { name = te_ct_effort value = 0 }
 			te_ct_move = { M = resent BY = -15 }
-			te_ct_grant = { G = credit MONTHS = 12 }
+			te_ct_grant = { G = home MONTHS = 12 }
 		}
 		ai_chance = { base = 1 }
 	}

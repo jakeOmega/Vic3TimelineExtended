@@ -230,6 +230,14 @@ te_ct_credit_now = {
 		limit = { te_ct_granted = { G = credit } }
 		value = te_ct_credit
 	}
+	# te_ct.7's year: only while the forces sent home stay there (te_ct_month ends it for good).
+	else_if = {
+		limit = {
+			te_ct_granted = { G = home }
+			te_ct_v_effort <= 0
+		}
+		value = te_ct_credit
+	}
 }
 
 # ---------------------------------------------------------------------------

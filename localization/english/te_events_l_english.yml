@@ -6268,7 +6268,7 @@
  te_ct.6.f:0 "From the letters received this week, as sorted by the clerk who opens them:\n\nA school asks for a guard at its gate, because parents have begun to keep children at home.\nA market town asks whether its fair may go ahead, since the stallholders must pay for their places by the end of the month.\nA carter offers to report anyone he does not recognize, and encloses a list of forty names to begin with.\nA widow asks that nobody be punished on her husband's account until the right person is found.\nA hotel keeper asks what he should tell his guests, who are leaving."
  te_ct.6.t:0 "What Is Being Done"
  te_ct.7.a:0 "Thank them, and send them home."
- te_ct.7.a_tt:0 "Our [concept_te_ct_effort] becomes #v 0#!\n[concept_te_ct_resentment] falls by #G 15#!\n[concept_legitimacy] rises by #G 5#! for a year"
+ te_ct.7.a_tt:0 "Our [concept_te_ct_effort] becomes #v 0#!\n[concept_te_ct_resentment] falls by #G 15#!\n[concept_legitimacy] rises by #G 5#! for a year, or until we raise Effort again"
  te_ct.7.b:0 "It is quiet because they are there."
  te_ct.7.b_tt:0 "[concept_te_ct_foil] rises by #G 5%#! for two years\n[concept_te_ct_resentment] rises by #R 5#!\nOur [concept_te_ct_doctrine] goes on costing what it does"
  te_ct.7.d:0 "The groups that once filled our reports are quiet, and people have stopped talking about attacks. The security measures are still in place, with their staff, their budget and their files. The treasury asks whether all of it is needed. The officers answer that it is quiet because they are there."

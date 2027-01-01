@@ -65,6 +65,14 @@ te_ct_month = {
 		limit = { te_ct_v_threat >= 40 }
 		set_variable = te_ct_peak
 	}
+	# Effort raised again within the year of te_ct.7.a: its Legitimacy is gone (owner, 2027-01-01).
+	if = {
+		limit = {
+			has_variable = te_ct_home_until
+			te_ct_v_effort > 0
+		}
+		remove_variable = te_ct_home_until
+	}
 	if = {
 		limit = { is_ai = no }
 		te_ct_leak = yes
@@ -519,6 +527,7 @@ te_ct_close = {
 	remove_variable = te_ct_quiet_until
 	remove_variable = te_ct_vow_until
 	remove_variable = te_ct_credit_until
+	remove_variable = te_ct_home_until
 	remove_variable = te_ct_soft_until
 	remove_variable = te_ct_buried_until
 }

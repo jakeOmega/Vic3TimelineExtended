@@ -274,7 +274,11 @@ class EventTest(unittest.TestCase):
         self.assertAlmostEqual(value("te_ct_bur_now", grants=["hunt"], unit=400), 100, delta=1)
         self.assertEqual(value("te_ct_fear_cut", grants=["vow"]), 1.25)
         self.assertEqual(value("te_ct_soft_now", grants=["soft"]), 2)
-        self.assertEqual(value("te_ct_credit_now", grants=["credit"]), 5)
+        self.assertEqual(value("te_ct_credit_now", grants=["credit"], effort=3), 5)
+        self.assertEqual(value("te_ct_credit_now", grants=["home"], effort=0), 5)
+        self.assertEqual(value("te_ct_credit_now", grants=["home", "credit"], effort=0), 5)
+        self.assertEqual(value("te_ct_credit_now", grants=["home"], effort=1), 0)
+        self.assertRegex(code(EFFECTS), r"has_variable = te_ct_home_until\s+te_ct_v_effort > 0\s+\}\s+remove_variable = te_ct_home_until")
         self.assertAlmostEqual(value("te_ct_firm_fear", fear=50, legitimacy=60), -12)
 
     def test_a_grant_never_cuts_a_longer_one_short(self):
