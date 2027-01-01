@@ -843,6 +843,30 @@
   "en": "Both Banks of the River",
   "es": "Las dos orillas del río"
  },
+ "te_meaf46.150.a": {
+  "en": "Hand out the rifles, and sink the ships.",
+  "es": "Repartir los fusiles, y hundir los barcos."
+ },
+ "te_meaf46.150.b": {
+  "en": "Save the army. The United Nations will stop them.",
+  "es": "Salvar el ejército. Las Naciones Unidas los detendrán."
+ },
+ "te_meaf46.150.d": {
+  "en": "British planes have bombed our airfields for five nights. This morning paratroops came down beside Port Said, and there are warships off the beach. We have trucks full of rifles that could be in the town within the hour. Forty old ships loaded with cement are tied up along the canal, and if we sank them nothing could pass for months. The generals would rather save the army for Cairo.",
+  "es": "Los aviones británicos llevan cinco noches bombardeando nuestros aeródromos. Esta mañana han caído paracaidistas junto a Puerto Saíd, y hay buques de guerra frente a la playa. Tenemos camiones llenos de fusiles que podrían estar en la ciudad antes de una hora. Cuarenta barcos viejos cargados de cemento están amarrados a lo largo del canal, y si los hundiéramos no pasaría nada durante meses. Los generales preferirían reservar el ejército para El Cairo."
+ },
+ "te_meaf46.150.d_israel": {
+  "en": "British planes have bombed our airfields for five nights. This morning paratroops came down beside Port Said, and there are warships off the beach. The army in Sinai is on its way back with Israeli tanks behind it. We have trucks full of rifles that could be in the town within the hour. Forty old ships loaded with cement are tied up along the canal, and if we sank them nothing could pass for months. The generals would rather save the army for Cairo.",
+  "es": "Los aviones británicos llevan cinco noches bombardeando nuestros aeródromos. Esta mañana han caído paracaidistas junto a Puerto Saíd, y hay buques de guerra frente a la playa. El ejército del Sinaí está de regreso con los carros israelíes a la espalda. Tenemos camiones llenos de fusiles que podrían estar en la ciudad antes de una hora. Cuarenta barcos viejos cargados de cemento están amarrados a lo largo del canal, y si los hundiéramos no pasaría nada durante meses. Los generales preferirían reservar el ejército para El Cairo."
+ },
+ "te_meaf46.150.f": {
+  "en": "Heard on the stairs of a building near the harbor, on the morning of the landing.\\n\\n\\\"Fill the bath. Fill everything.\\\"\\n\\n\\\"They gave my son a rifle and nobody has shown him how it opens.\\\"\\n\\n\\\"The schoolteacher will. He's doing the whole street, floor by floor.\\\"\\n\\n\\\"I counted eighty of them and then I stopped.\\\"\\n\\n\\\"Is the baker open?\\\"\\n\\n\\\"He's on the roof with the others.\\\"",
+  "es": "Oído en la escalera de una casa cercana al puerto, la mañana del desembarco.\\n\\n—Llena la bañera. Llénalo todo.\\n\\n—A mi hijo le han dado un fusil y nadie le ha enseñado cómo se abre.\\n\\n—El maestro lo hará. Está recorriendo toda la calle, piso por piso.\\n\\n—Conté ochenta y dejé de contar.\\n\\n—¿Está abierta la panadería?\\n\\n—El panadero está en la azotea con los demás."
+ },
+ "te_meaf46.150.t": {
+  "en": "Parachutes over Port Said",
+  "es": "Paracaídas sobre Puerto Saíd"
+ },
  "te_meaf46.16.a": {
   "en": "The colonel has the keys. Let him try.",
   "es": "El coronel tiene las llaves. Que pruebe."
@@ -1406,6 +1430,198 @@
  "te_meaf46.42.t": {
   "en": "Guns for Cotton",
   "es": "Cañones por algodón"
+ },
+ "te_meaf46.43.a": {
+  "en": "The canal is ours. Pay the shareholders yesterday's price.",
+  "es": "El canal es nuestro. Pagar a los accionistas el precio de ayer."
+ },
+ "te_meaf46.43.b": {
+  "en": "Half of the tolls, and they keep it until 1968.",
+  "es": "La mitad de los peajes, y que lo tengan hasta 1968."
+ },
+ "te_meaf46.43.c": {
+  "en": "Let the countries that use it run it together.",
+  "es": "Que los países que lo usan lo administren juntos."
+ },
+ "te_meaf46.43.d": {
+  "en": "The Suez Canal runs through our country and belongs to a company in Paris. The British government is its largest shareholder. The company takes in about a hundred million dollars a year, gives us three million of it, and has a contract until 1968. We need the money for a dam at Aswan, and this month the Americans and the British said that they won't lend it. The tolls would build the dam. The pilots who take the ships through are nearly all foreigners.",
+  "es": "El canal de Suez atraviesa nuestro país y pertenece a una compañía de París. El gobierno británico es su mayor accionista. La compañía ingresa unos cien millones de dólares al año, nos da tres de ellos y tiene una concesión hasta 1968. Necesitamos el dinero para una presa en Asuán, y este mes los estadounidenses y los británicos han dicho que no lo prestarán. Los peajes construirían la presa. Los prácticos que guían los barcos son casi todos extranjeros."
+ },
+ "te_meaf46.43.d_garrison": {
+  "en": "The Suez Canal runs through our country and belongs to a company in Paris. The British government is its largest shareholder. The company takes in about a hundred million dollars a year, gives us three million of it, and has a contract until 1968. We need the money for a dam at Aswan, and this month the Americans and the British said that they won't lend it. The tolls would build the dam. There are still British soldiers in camp beside the canal.",
+  "es": "El canal de Suez atraviesa nuestro país y pertenece a una compañía de París. El gobierno británico es su mayor accionista. La compañía ingresa unos cien millones de dólares al año, nos da tres de ellos y tiene una concesión hasta 1968. Necesitamos el dinero para una presa en Asuán, y este mes los estadounidenses y los británicos han dicho que no lo prestarán. Los peajes construirían la presa. Todavía hay soldados británicos acampados junto al canal."
+ },
+ "te_meaf46.43.f": {
+  "en": "The engineer had an envelope on his knee and a radio on the dashboard. They were to open the envelope when the man on the radio said the name of the Frenchman who dug the canal. The speech was long, and people kept laughing at it.\\n\\n\\\"Was that it?\\\" asked the driver.\\n\\n\\\"No. That was somebody from the bank.\\\"\\n\\nThen the name came, and it came again, and again after that, in case one of the radios was bad. They crossed the street to the company's offices. The night clerk was doing a crossword. He asked them to wait for the manager. They said that they would, and sat down at the desks.",
+  "es": "El ingeniero tenía un sobre en la rodilla y una radio en el salpicadero. Debían abrir el sobre cuando el hombre de la radio dijera el nombre del francés que excavó el canal. El discurso fue largo, y la gente no paraba de reírse con él.\\n\\n—¿Era eso? —preguntó el chófer.\\n\\n—No. Ese era uno del banco.\\n\\nEntonces llegó el nombre, y llegó otra vez, y otra más después, por si alguna radio iba mal. Cruzaron la calle hasta las oficinas de la compañía. El empleado de noche hacía un crucigrama. Les pidió que esperaran al director. Dijeron que lo harían, y se sentaron en las mesas de trabajo."
+ },
+ "te_meaf46.43.t": {
+  "en": "The Frenchman's Canal",
+  "es": "El canal del francés"
+ },
+ "te_meaf46.44.a": {
+  "en": "Take it to London, and tell nobody else.",
+  "es": "Llevarlo a Londres, y no decírselo a nadie más."
+ },
+ "te_meaf46.44.b": {
+  "en": "No plan. The shareholders can hire a lawyer.",
+  "es": "Sin plan. Que los accionistas contraten a un abogado."
+ },
+ "te_meaf46.44.d": {
+  "en": "Egypt took the Suez Canal in July, and ten weeks of conferences haven't moved it. General Challe has a plan. Israel would attack across the Sinai desert. We and the British would tell both armies to keep away from the canal, and land there when Egypt refused. The Israelis are willing to talk. The British have to be asked, and they would have to deny it afterward.",
+  "es": "Egipto tomó el canal de Suez en julio, y diez semanas de conferencias no lo han movido. El general Challe tiene un plan. Israel atacaría a través del desierto del Sinaí. Nosotros y los británicos diríamos a los dos ejércitos que se alejaran del canal, y desembarcaríamos allí cuando Egipto se negara. Los israelíes están dispuestos a hablar. A los británicos hay que preguntárselo, y tendrían que negarlo después."
+ },
+ "te_meaf46.44.d_algeria": {
+  "en": "Egypt took the Suez Canal in July, and ten weeks of conferences haven't moved it. Cairo's radio tells the Algerians every night to fight us, and the army is sure that their rifles come from there too. General Challe has a plan. Israel would attack across the Sinai desert. We and the British would tell both armies to keep away from the canal, and land there when Egypt refused. The British would have to deny it afterward.",
+  "es": "Egipto tomó el canal de Suez en julio, y diez semanas de conferencias no lo han movido. La radio de El Cairo dice cada noche a los argelinos que nos combatan, y el ejército está seguro de que sus fusiles también vienen de allí. El general Challe tiene un plan. Israel atacaría a través del desierto del Sinaí. Nosotros y los británicos diríamos a los dos ejércitos que se alejaran del canal, y desembarcaríamos allí cuando Egipto se negara. Los británicos tendrían que negarlo después."
+ },
+ "te_meaf46.44.d_alone": {
+  "en": "Egypt took the Suez Canal in July, and ten weeks of conferences haven't moved it. General Challe has a plan. Our paratroops and the British would come down at Port Said on the same morning and be at the other end of the canal in a week. We can't do it without the British airfields on Cyprus. London hasn't made up its mind.",
+  "es": "Egipto tomó el canal de Suez en julio, y diez semanas de conferencias no lo han movido. El general Challe tiene un plan. Nuestros paracaidistas y los británicos caerían sobre Puerto Saíd la misma mañana y llegarían al otro extremo del canal en una semana. No podemos hacerlo sin los aeródromos británicos de Chipre. Londres no se ha decidido."
+ },
+ "te_meaf46.44.f": {
+  "en": "For the caretaker of the house at Sèvres, if the meeting goes ahead.\\n\\nThe guests will come in separate cars and will leave in them. Please have the cars put in the orchard and not in the street. The first party will have been flying all night and will want eggs and a bed. The gentlemen from London won't give their names and won't stay to dinner. The cook has the week off, so we count on your wife. Nobody is to use the typewriter in the kitchen until the last evening. If the neighbors ask, the family's son is home from the army.",
+  "es": "Para el guarda de la casa de Sèvres, si la reunión sigue adelante.\\n\\nLos invitados llegarán en coches separados y se marcharán en ellos. Sírvase meter los coches en el huerto y no dejarlos en la calle. El primer grupo habrá volado toda la noche y querrá huevos y una cama. Los señores de Londres no darán su nombre ni se quedarán a cenar. La cocinera tiene la semana libre, así que contamos con su esposa. Nadie debe usar la máquina de escribir de la cocina hasta la última noche. Si preguntan los vecinos, el hijo de la familia ha vuelto del ejército."
+ },
+ "te_meaf46.44.t": {
+  "en": "The General's Plan",
+  "es": "El plan del general"
+ },
+ "te_meaf46.45.a": {
+  "en": "We'll go first, if they sign for it.",
+  "es": "Iremos primero, si lo firman."
+ },
+ "te_meaf46.45.b": {
+  "en": "Not for them. But we'll buy their planes.",
+  "es": "Por ellos, no. Pero compraremos sus aviones."
+ },
+ "te_meaf46.45.d": {
+  "en": "The French have asked us to begin a war. Our army would cross the Sinai desert toward the canal. A day later Britain and France would order both sides to draw back from it, and would land there when Egypt refused. Their planes would deal with Egypt's bombers, which could otherwise reach our cities. We could open the Gulf of Aqaba, where Egyptian guns stop our ships. The British don't want it known that they ever spoke to us.",
+  "es": "Los franceses nos han pedido que empecemos una guerra. Nuestro ejército cruzaría el desierto del Sinaí hacia el canal. Un día después Gran Bretaña y Francia ordenarían a ambas partes retirarse de él, y desembarcarían allí cuando Egipto se negara. Sus aviones se ocuparían de los bombarderos egipcios, que de otro modo podrían alcanzar nuestras ciudades. Podríamos abrir el golfo de Áqaba, donde los cañones egipcios detienen nuestros barcos. Los británicos no quieren que se sepa que llegaron a hablar con nosotros."
+ },
+ "te_meaf46.45.f": {
+  "en": "\\\"They came for the van on Friday. I sell ice cream from it in Netanya, it's got a cow on the side and a bell. I asked the boy with the clipboard what the army wants with a cow. He said it holds four hundred liters of water. He gave me a form, and under condition he'd put good, and I made him write very good. My nephew got his papers the same evening. A neighbor brought them around by hand. His mother asked which border, and the neighbor said the eastern one, everybody was saying the eastern one. He packed the wool hat and left the raincoat on the hook, and she put it in the bag when he wasn't looking.\\\"",
+  "es": "«El viernes vinieron a por la furgoneta. Vendo helados con ella en Netanya, lleva una vaca en el costado y una campanilla. Le pregunté al chico del portapapeles para qué quiere el ejército una vaca. Dijo que le caben cuatrocientos litros de agua. Me dio un impreso, y en estado iba a poner bueno, y le hice escribir muy bueno. A mi sobrino le llegaron los papeles la misma tarde. Un vecino los llevó en mano. Su madre preguntó a qué frontera, y el vecino dijo que a la del este, todo el mundo decía que a la del este. Él metió el gorro de lana y dejó el impermeable en la percha, y ella se lo puso en la bolsa cuando no miraba»."
+ },
+ "te_meaf46.45.t": {
+  "en": "Across the Sinai Desert",
+  "es": "A través del desierto del Sinaí"
+ },
+ "te_meaf46.46.a": {
+  "en": "Land, and say that it's to keep the peace.",
+  "es": "Desembarcar, y decir que es para mantener la paz."
+ },
+ "te_meaf46.46.b": {
+  "en": "Found an association of the countries that use it.",
+  "es": "Fundar una asociación de los países que lo usan."
+ },
+ "te_meaf46.46.c": {
+  "en": "Egypt has it. Pay Egypt the tolls.",
+  "es": "Es de Egipto. Pagar a Egipto los peajes."
+ },
+ "te_meaf46.46.d": {
+  "en": "Egypt took the Suez Canal in July. Eighteen countries met in London and asked it to let an international board run the canal, and it refused. Most of the oil that western Europe burns comes that way. The chiefs of staff can put paratroops on Port Said in twelve days, with a fleet behind them. They can't keep the ships waiting past the end of autumn. The Americans have told us that they won't shoot their way through.",
+  "es": "Egipto tomó el canal de Suez en julio. Dieciocho países se reunieron en Londres y le pidieron que dejara administrar el canal a una junta internacional, y se negó. La mayor parte del petróleo que quema Europa Occidental llega por ahí. Los jefes de Estado Mayor pueden poner paracaidistas sobre Puerto Saíd en doce días, con una flota detrás. No pueden mantener los barcos esperando más allá del final del otoño. Los estadounidenses nos han dicho que no se abrirán paso a tiros."
+ },
+ "te_meaf46.46.d_france": {
+  "en": "Egypt took the Suez Canal in July. Eighteen countries met in London and asked it to let an international board run the canal, and it refused. Most of the oil that western Europe burns comes that way. The French want to land at Port Said together with us, and they have paratroops waiting on Cyprus. The chiefs of staff can't keep the ships ready past the end of autumn. The Americans have told us that they won't shoot their way through.",
+  "es": "Egipto tomó el canal de Suez en julio. Dieciocho países se reunieron en Londres y le pidieron que dejara administrar el canal a una junta internacional, y se negó. La mayor parte del petróleo que quema Europa Occidental llega por ahí. Los franceses quieren desembarcar en Puerto Saíd junto con nosotros, y tienen paracaidistas esperando en Chipre. Los jefes de Estado Mayor no pueden mantener los barcos listos más allá del final del otoño. Los estadounidenses nos han dicho que no se abrirán paso a tiros."
+ },
+ "te_meaf46.46.d_israel": {
+  "en": "Egypt took the Suez Canal in July. Eighteen countries met in London and asked it to let an international board run the canal, and it refused. Most of the oil that western Europe burns comes that way. The French have brought us a plan that has to stay secret for good. Israel attacks across Sinai. We and the French call on both sides to stop, and land at Port Said to keep them apart. The Americans have told us that they won't shoot their way through.",
+  "es": "Egipto tomó el canal de Suez en julio. Dieciocho países se reunieron en Londres y le pidieron que dejara administrar el canal a una junta internacional, y se negó. La mayor parte del petróleo que quema Europa Occidental llega por ahí. Los franceses nos han traído un plan que tiene que permanecer en secreto para siempre. Israel ataca a través del Sinaí. Nosotros y los franceses pedimos a ambas partes que se detengan, y desembarcamos en Puerto Saíd para separarlas. Los estadounidenses nos han dicho que no se abrirán paso a tiros."
+ },
+ "te_meaf46.46.f": {
+  "en": "Loaded at Southampton, for what the newspapers call an exercise:\\n\\nTanks, brought to the docks by a furniture remover, whose men stopped for tea at four.\\nSand-colored paint, for trucks that were painted green in June.\\nMaps of Port Said, with the tram lines marked.\\nA piano, by mistake. Sent back.\\nReservists who left the army in 1952, with their own socks.\\nA letter to the War Office from the wife of one of them, asking who is to do the milking.",
+  "es": "Cargado en Southampton, para lo que los periódicos llaman unas maniobras:\\n\\nCarros de combate, traídos a los muelles por una empresa de mudanzas, cuyos hombres pararon a tomar el té a las cuatro.\\nPintura de color arena, para camiones que se pintaron de verde en junio.\\nPlanos de Puerto Saíd, con las líneas de tranvía marcadas.\\nUn piano, por error. Devuelto.\\nReservistas que dejaron el ejército en 1952, con sus propios calcetines.\\nUna carta al Ministerio de la Guerra de la esposa de uno de ellos, preguntando quién va a ordeñar."
+ },
+ "te_meaf46.46.t": {
+  "en": "Before the Winter Storms",
+  "es": "Antes de las tormentas de invierno"
+ },
+ "te_meaf46.47.a": {
+  "en": "Not a dollar and not a barrel until they stop.",
+  "es": "Ni un dólar ni un barril hasta que paren."
+ },
+ "te_meaf46.47.b": {
+  "en": "Say nothing, and let them finish it.",
+  "es": "No decir nada, y dejar que terminen."
+ },
+ "te_meaf46.47.c": {
+  "en": "They're our allies. Lend them the money.",
+  "es": "Son nuestros aliados. Prestarles el dinero."
+ },
+ "te_meaf46.47.d": {
+  "en": "British planes are bombing Egypt, and a British fleet is on its way to Port Said. London didn't tell us. The pound is falling, and Britain will soon have to ask the International Monetary Fund for dollars, which it can't get without our vote. If the canal closes, its oil will have to come from us as well. The United Nations is about to vote on a cease-fire. Some of our own generals would like to see the landing succeed, if it's quick.",
+  "es": "Aviones británicos están bombardeando Egipto, y una flota británica va camino de Puerto Saíd. Londres no nos avisó. La libra se hunde, y Gran Bretaña pronto tendrá que pedir dólares al Fondo Monetario Internacional, que no puede obtener sin nuestro voto. Si el canal se cierra, su petróleo también tendrá que venir de nosotros. Las Naciones Unidas están a punto de votar un alto el fuego. A algunos de nuestros generales les gustaría que el desembarco tuviera éxito, si es rápido."
+ },
+ "te_meaf46.47.f": {
+  "en": "\\\"How much have they lost?\\\"\\n\\n\\\"Fifty million last week. It'll be more this week.\\\"\\n\\n\\\"And they want how much?\\\"\\n\\n\\\"A billion, from the Fund. They'd like it by Friday.\\\"\\n\\n\\\"What does the secretary say?\\\"\\n\\n\\\"He says that they can have it on the day they stop shooting. He says it very nicely.\\\"\\n\\n\\\"They were in the next landing craft to my brother's, in '44.\\\"\\n\\n\\\"I know. Mine too.\\\" He put a sheet of paper in the typewriter. \\\"Do you want to do the cable, or should I?\\\"",
+  "es": "—¿Cuánto han perdido?\\n\\n—Cincuenta millones la semana pasada. Esta serán más.\\n\\n—¿Y cuánto quieren?\\n\\n—Mil millones, del Fondo. Les gustaría tenerlos el viernes.\\n\\n—¿Qué dice el secretario?\\n\\n—Dice que pueden tenerlos el día en que dejen de disparar. Lo dice con mucha amabilidad.\\n\\n—Iban en la lancha de desembarco de al lado de la de mi hermano, en el 44.\\n\\n—Lo sé. La del mío también. —Metió una hoja en la máquina de escribir—. ¿Quieres redactar tú el cable, o lo hago yo?"
+ },
+ "te_meaf46.47.t": {
+  "en": "The Pound on Monday",
+  "es": "La libra el lunes"
+ },
+ "te_meaf46.48.a": {
+  "en": "Ask them how they'd like rockets on London.",
+  "es": "Preguntarles si les gustaría ver cohetes sobre Londres."
+ },
+ "te_meaf46.48.b": {
+  "en": "Protest, and send wheat to Alexandria.",
+  "es": "Protestar, y enviar trigo a Alejandría."
+ },
+ "te_meaf46.48.c": {
+  "en": "It's not our canal. Stay out of it.",
+  "es": "No es nuestro canal. No meterse."
+ },
+ "te_meaf46.48.d": {
+  "en": "The British are landing in Egypt, and Egypt has asked us for help. We can't get an army there. The marshals say that only a few of our rockets could reach London, and that London doesn't know how few. We could send the prime minister a letter and ask how Britain would feel if rockets fell on it. Every capital would read that letter, and Washington might believe it.",
+  "es": "Los británicos están desembarcando en Egipto, y Egipto nos ha pedido ayuda. No podemos hacer llegar un ejército. Los mariscales dicen que solo unos pocos de nuestros cohetes podrían alcanzar Londres, y que Londres no sabe lo pocos que son. Podríamos enviar una carta al primer ministro y preguntarle qué le parecería a Gran Bretaña que le cayeran cohetes encima. Todas las capitales leerían esa carta, y puede que Washington se la creyera."
+ },
+ "te_meaf46.48.d_no_bomb": {
+  "en": "The British are landing in Egypt, and Egypt has asked us for help. We can't get an army there. The marshals point out that Britain has friends with atomic bombs and that we have none. We could speak for Egypt at the United Nations and send it wheat. Or we could keep out of it, and remind the British of that when we next want something from them.",
+  "es": "Los británicos están desembarcando en Egipto, y Egipto nos ha pedido ayuda. No podemos hacer llegar un ejército. Los mariscales señalan que Gran Bretaña tiene amigos con bombas atómicas y que nosotros no tenemos ninguna. Podríamos hablar a favor de Egipto en las Naciones Unidas y enviarle trigo. O podríamos mantenernos al margen, y recordárselo a los británicos la próxima vez que queramos algo de ellos."
+ },
+ "te_meaf46.48.f": {
+  "en": "The interpreter got the letter at eleven at night, and it had to be in English by one. She had worked on herring treaties until then. There was a word in the fourth paragraph that could be a rocket or a missile, and she telephoned upstairs to ask. A voice told her to use the one that the English newspapers use. She asked how to address the prime minister. The voice said that he was to be addressed with respect. She typed it out twice, because the first ribbon was faint. At ten to one a man with a motorcycle helmet under his arm signed for both copies.",
+  "es": "La intérprete recibió la carta a las once de la noche, y tenía que estar en inglés a la una. Hasta entonces había trabajado en tratados sobre el arenque. Había en el cuarto párrafo una palabra que podía ser un cohete o un misil, y telefoneó arriba para preguntar. Una voz le dijo que usara la que usan los periódicos ingleses. Preguntó cómo dirigirse al primer ministro. La voz dijo que había que dirigirse a él con respeto. Lo pasó a máquina dos veces, porque la primera cinta marcaba poco. A la una menos diez, un hombre con un casco de motorista bajo el brazo firmó la entrega de las dos copias."
+ },
+ "te_meaf46.48.t": {
+  "en": "A Letter to London",
+  "es": "Una carta a Londres"
+ },
+ "te_meaf46.49.a": {
+  "en": "Cease fire at midnight, and bring them home.",
+  "es": "Alto el fuego a medianoche, y que vuelvan a casa."
+ },
+ "te_meaf46.49.b": {
+  "en": "Two more days, and we have all of it.",
+  "es": "Dos días más, y lo tenemos entero."
+ },
+ "te_meaf46.49.d": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The bank has been selling dollars to hold up the pound and doesn't have many left. The Americans haven't told us what they mean to do. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "es": "Nuestras tropas ocupan Puerto Saíd y avanzan canal abajo. Podrían estar en Suez en dos días. El banco ha estado vendiendo dólares para sostener la libra y no le quedan muchos. Los estadounidenses no nos han dicho qué piensan hacer. Las Naciones Unidas han votado por gran mayoría un alto el fuego, y medio país está en contra de la guerra."
+ },
+ "te_meaf46.49.d_dollars": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The chancellor says that we'll run out of dollars before the new year. The Americans will block every loan until we cease fire, and they won't sell us oil. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "es": "Nuestras tropas ocupan Puerto Saíd y avanzan canal abajo. Podrían estar en Suez en dos días. El ministro de Hacienda dice que nos quedaremos sin dólares antes de año nuevo. Los estadounidenses bloquearán todos los préstamos hasta que cesemos el fuego, y no nos venderán petróleo. Las Naciones Unidas han votado por gran mayoría un alto el fuego, y medio país está en contra de la guerra."
+ },
+ "te_meaf46.49.d_loan": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The Americans have lent us enough dollars to hold up the pound, and they would like it to be over soon. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "es": "Nuestras tropas ocupan Puerto Saíd y avanzan canal abajo. Podrían estar en Suez en dos días. Los estadounidenses nos han prestado dólares suficientes para sostener la libra, y les gustaría que esto acabara pronto. Las Naciones Unidas han votado por gran mayoría un alto el fuego, y medio país está en contra de la guerra."
+ },
+ "te_meaf46.49.d_silence": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The bank has been selling dollars to hold up the pound and doesn't have many left. The Americans have said nothing in public, and nothing in private either. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "es": "Nuestras tropas ocupan Puerto Saíd y avanzan canal abajo. Podrían estar en Suez en dos días. El banco ha estado vendiendo dólares para sostener la libra y no le quedan muchos. Los estadounidenses no han dicho nada en público, y tampoco en privado. Las Naciones Unidas han votado por gran mayoría un alto el fuego, y medio país está en contra de la guerra."
+ },
+ "te_meaf46.49.f": {
+  "en": "Log of a signals truck on the road south of Port Said:\\n\\n1710. Leading tanks at the twentieth mile. Road clear ahead except for a donkey.\\n1725. Asked brigade how far we go tonight. Brigade is asking.\\n1740. Donkey claimed by its owner.\\n1810. Asked again. Told to stay by the set.\\n1835. The BBC says that there will be a statement. Asked brigade if that means us. Brigade is asking.\\n1900. Tea.",
+  "es": "Diario de un camión de transmisiones en la carretera al sur de Puerto Saíd:\\n\\n17:10. Carros de cabeza en la milla veinte. Carretera despejada por delante salvo por un burro.\\n17:25. Preguntado a la brigada hasta dónde vamos esta noche. La brigada está preguntando.\\n17:40. Burro reclamado por su dueño.\\n18:10. Preguntado otra vez. Orden de no moverse de la radio.\\n18:35. La BBC dice que habrá un comunicado. Preguntado a la brigada si eso va por nosotros. La brigada está preguntando.\\n19:00. Té."
+ },
+ "te_meaf46.49.t": {
+  "en": "Midnight, London Time",
+  "es": "Medianoche, hora de Londres"
  },
  "te_meaf46.5.a": {
   "en": "Accept. The men need water and sleep.",
@@ -2331,6 +2547,14 @@
   "en": "The Algerian Assembly has an opposition, and it speaks good French.",
   "es": "La Asamblea Argelina tiene una oposición, y habla un buen francés."
  },
+ "te_meaf46_across_sinai": {
+  "en": "Across Sinai",
+  "es": "A través del Sinaí"
+ },
+ "te_meaf46_across_sinai_desc": {
+  "en": "The reserves are in the desert, and so are the milk trucks.",
+  "es": "Los reservistas están en el desierto, y las furgonetas de la leche también."
+ },
  "te_meaf46_algeria_bar": {
   "en": "The FLN's Strength",
   "es": "Fuerza del FLN"
@@ -2406,6 +2630,14 @@
  "te_meaf46_army_of_the_frontiers_desc": {
   "en": "The best-dressed soldiers in Algeria decide who governs it.",
   "es": "Los soldados mejor vestidos de Argelia deciden quién la gobierna."
+ },
+ "te_meaf46_army_saved": {
+  "en": "Behind the Canal",
+  "es": "Tras el canal"
+ },
+ "te_meaf46_army_saved_desc": {
+  "en": "We pulled the army back and left Port Said to its police.",
+  "es": "Replegamos el ejército y dejamos Puerto Saíd en manos de su policía."
  },
  "te_meaf46_as_before": {
   "en": "As Before",
@@ -2543,6 +2775,14 @@
   "en": "People who fled Palestine live in tents outside our towns.",
   "es": "Quienes huyeron de Palestina viven en tiendas a las afueras de nuestras ciudades."
  },
+ "te_meaf46_canal_closed": {
+  "en": "The Canal Is Closed",
+  "es": "El canal está cerrado"
+ },
+ "te_meaf46_canal_closed_desc": {
+  "en": "Forty sunken ships block the Suez Canal, and tankers go around Africa.",
+  "es": "Cuarenta barcos hundidos bloquean el canal de Suez, y los petroleros rodean África."
+ },
  "te_meaf46_canal_garrison": {
   "en": "The Canal Garrison",
   "es": "La guarnición del canal"
@@ -2586,6 +2826,30 @@
  "te_meaf46_canal_struggle_desc": {
   "en": "Egyptians refuse to work for the British base and raid it at night.",
   "es": "Los egipcios se niegan a trabajar para la base británica y la asaltan de noche."
+ },
+ "te_meaf46_canal_taken_back": {
+  "en": "The Canal Taken Back",
+  "es": "El canal recuperado"
+ },
+ "te_meaf46_canal_taken_back_desc": {
+  "en": "The British hold the Suez Canal and take its tolls.",
+  "es": "Los británicos ocupan el canal de Suez y cobran sus peajes."
+ },
+ "te_meaf46_canal_tolls": {
+  "en": "Tolls for Egypt",
+  "es": "Peajes para Egipto"
+ },
+ "te_meaf46_canal_tolls_desc": {
+  "en": "We have taken over the Suez Canal. The ships that pass through it pay us.",
+  "es": "Nos hemos hecho con el canal de Suez. Los barcos que lo cruzan nos pagan."
+ },
+ "te_meaf46_canal_under_a_board": {
+  "en": "The Canal Board",
+  "es": "La junta del canal"
+ },
+ "te_meaf46_canal_under_a_board_desc": {
+  "en": "We gave the Suez Canal to a board of the countries that use it. We have one seat.",
+  "es": "Entregamos el canal de Suez a una junta de los países que lo usan. Tenemos un puesto."
  },
  "te_meaf46_case_at_the_un": {
   "en": "Our Case at the United Nations",
@@ -2771,6 +3035,14 @@
   "en": "The strength of the forest fighters in Kenya, from 0 to 100. The emergency is over at 0.",
   "es": "La fuerza de los combatientes del bosque en Kenia, de 0 a 100. La emergencia termina en 0."
  },
+ "te_meaf46_french_planes": {
+  "en": "French Fighters",
+  "es": "Cazas franceses"
+ },
+ "te_meaf46_french_planes_desc": {
+  "en": "France sold us jet fighters while it was planning its war without us.",
+  "es": "Francia nos vendió cazas a reacción mientras planeaba su guerra sin nosotros."
+ },
  "te_meaf46_frozen_shops": {
   "en": "Frozen Property",
   "es": "Bienes bloqueados"
@@ -2859,6 +3131,14 @@
   "en": "The armistice in Palestine holds.",
   "es": "El armisticio en Palestina se mantiene."
  },
+ "te_meaf46_half_the_tolls": {
+  "en": "Half the Tolls",
+  "es": "La mitad de los peajes"
+ },
+ "te_meaf46_half_the_tolls_desc": {
+  "en": "The Suez Canal Company gives us half of what the ships pay, until its contract ends.",
+  "es": "La Compañía del Canal de Suez nos da la mitad de lo que pagan los barcos, hasta que termine su concesión."
+ },
  "te_meaf46_hand_on_cairo": {
   "en": "A Hand on Cairo",
   "es": "Una mano sobre El Cairo"
@@ -2906,6 +3186,14 @@
  "te_meaf46_hofmeyrs_reforms_desc": {
   "en": "Africans in the cities are getting rights step by step.",
   "es": "Los africanos de las ciudades van obteniendo derechos paso a paso."
+ },
+ "te_meaf46_holds_the_canal": {
+  "en": "Port Said to Suez",
+  "es": "De Puerto Saíd a Suez"
+ },
+ "te_meaf46_holds_the_canal_desc": {
+  "en": "We took the Suez Canal back and keep an army on both sides of it.",
+  "es": "Recuperamos el canal de Suez y mantenemos un ejército en sus dos orillas."
  },
  "te_meaf46_house_searches": {
   "en": "House Searches",
@@ -2958,6 +3246,14 @@
  "te_meaf46_kenya_talks_header": {
   "en": "#title Will be settled when:\\n#!",
   "es": "#title Se resolverá cuando:\\n#!"
+ },
+ "te_meaf46_kept_the_charter": {
+  "en": "The Same Law for Allies",
+  "es": "La misma ley para los aliados"
+ },
+ "te_meaf46_kept_the_charter_desc": {
+  "en": "We voted against Britain at the United Nations and stopped its loans.",
+  "es": "Votamos contra Gran Bretaña en las Naciones Unidas y detuvimos sus préstamos."
  },
  "te_meaf46_king_bargains": {
   "en": "The King’s Bargain",
@@ -3026,6 +3322,14 @@
  "te_meaf46_line_header": {
   "en": "#title Will end in an armistice when:\\n#!",
   "es": "#title Terminará en un armisticio cuando:\\n#!"
+ },
+ "te_meaf46_looked_away": {
+  "en": "Suez on Our Conscience",
+  "es": "Suez en nuestra conciencia"
+ },
+ "te_meaf46_looked_away_desc": {
+  "en": "We could have stopped the British at Suez, and we didn't.",
+  "es": "Pudimos haber detenido a los británicos en Suez, y no lo hicimos."
  },
  "te_meaf46_loud_parliament": {
   "en": "A Loud Parliament",
@@ -3407,6 +3711,14 @@
   "en": "Officers who planned a coup are in prison, and the army is being searched for more.",
   "es": "Los oficiales que planeaban un golpe están en prisión, y se buscan más en el ejército."
  },
+ "te_meaf46_port_said_fights": {
+  "en": "Port Said",
+  "es": "Puerto Saíd"
+ },
+ "te_meaf46_port_said_fights_desc": {
+  "en": "The people of Port Said were given rifles and fought in the streets.",
+  "es": "La gente de Puerto Saíd recibió fusiles y combatió en las calles."
+ },
  "te_meaf46_prague_arms": {
   "en": "Tanks for Cotton",
   "es": "Tanques por algodón"
@@ -3414,6 +3726,14 @@
  "te_meaf46_prague_arms_desc": {
   "en": "Czechoslovakia sells us tanks and jet aircraft for cotton.",
   "es": "Checoslovaquia nos vende tanques y aviones a reacción a cambio de algodón."
+ },
+ "te_meaf46_prime_minister_gone": {
+  "en": "A Change of Prime Minister",
+  "es": "Cambio de primer ministro"
+ },
+ "te_meaf46_prime_minister_gone_desc": {
+  "en": "The prime minister sent the army to Suez, brought it back and has resigned.",
+  "es": "El primer ministro envió el ejército a Suez, lo hizo volver y ha dimitido."
  },
  "te_meaf46_protectorates_over": {
   "en": "The Protectorates Ended",
@@ -3542,6 +3862,30 @@
  "te_meaf46_right_of_return_desc": {
   "en": "We gave up the canal base and may use it again in a war.",
   "es": "Entregamos la base del canal y podemos volver a usarla en caso de guerra."
+ },
+ "te_meaf46_road_to_eilat": {
+  "en": "The Way to Eilat",
+  "es": "El camino a Eilat"
+ },
+ "te_meaf46_road_to_eilat_desc": {
+  "en": "We gave Sinai back, and United Nations soldiers keep the Gulf of Aqaba open to our ships.",
+  "es": "Devolvimos el Sinaí, y soldados de las Naciones Unidas mantienen el golfo de Áqaba abierto a nuestros barcos."
+ },
+ "te_meaf46_rocket_letters": {
+  "en": "A Letter About Rockets",
+  "es": "Una carta sobre cohetes"
+ },
+ "te_meaf46_rocket_letters_desc": {
+  "en": "We asked the British what they would do if rockets fell on London, and then they stopped.",
+  "es": "Preguntamos a los británicos qué harían si cayeran cohetes sobre Londres, y entonces se detuvieron."
+ },
+ "te_meaf46_run_on_sterling": {
+  "en": "The Run on Sterling",
+  "es": "Huida de la libra"
+ },
+ "te_meaf46_run_on_sterling_desc": {
+  "en": "Everybody is selling pounds. The United States won't lend us dollars to buy them back.",
+  "es": "Todo el mundo está vendiendo libras. Estados Unidos no nos presta dólares para recomprarlas."
  },
  "te_meaf46_sebha_airstrip": {
   "en": "The Airstrip at Sebha",
@@ -3915,9 +4259,25 @@
   "en": "The devout are very angry for a long time.",
   "es": "Los devotos están muy enfadados durante mucho tiempo."
  },
+ "te_meaf46_tt_canal_accepted": {
+  "en": "Egypt keeps the Suez Canal.",
+  "es": "Egipto se queda con el canal de Suez."
+ },
+ "te_meaf46_tt_canal_board": {
+  "en": "An international board runs the Suez Canal.",
+  "es": "Una junta internacional administra el canal de Suez."
+ },
  "te_meaf46_tt_canal_over": {
   "en": "The British army has left Egypt.",
   "es": "El ejército británico ha abandonado Egipto."
+ },
+ "te_meaf46_tt_canal_stays": {
+  "en": "The Suez Canal Company keeps the canal until 1968.",
+  "es": "La Compañía del Canal de Suez conserva el canal hasta 1968."
+ },
+ "te_meaf46_tt_canal_taken": {
+  "en": "We take over the Suez Canal. France and Britain decide within three months what to do about it.",
+  "es": "Nos hacemos con el canal de Suez. Francia y Gran Bretaña deciden antes de tres meses qué hacer al respecto."
  },
  "te_meaf46_tt_country_seats": {
   "en": "The National Party's chance of winning in May goes down to about 47%.",
@@ -3934,6 +4294,14 @@
  "te_meaf46_tt_divide_palestine": {
   "en": "We annex Israel. Transjordan gets the coast, Galilee and the west bank, and we keep Gaza and the Negev.",
   "es": "Nos anexionamos Israel. Transjordania recibe la costa, Galilea y la orilla occidental, y nosotros nos quedamos con Gaza y el Néguev."
+ },
+ "te_meaf46_tt_dollars_lent": {
+  "en": "Britain gets 1% of its GDP and is likelier to go on to Suez.",
+  "es": "Gran Bretaña recibe el 1% de su PIB y es más probable que siga hasta Suez."
+ },
+ "te_meaf46_tt_dollars_stop": {
+  "en": "Britain gets no loans while it is fighting in Egypt. It decides within a week whether to cease fire.",
+  "es": "Gran Bretaña no recibe préstamos mientras combata en Egipto. Antes de una semana decide si cesa el fuego."
  },
  "te_meaf46_tt_egypt_arms": {
   "en": "The FLN's strength in Algeria grows by 0.25 more each month.",
@@ -4103,6 +4471,10 @@
   "en": "The forest fighters lose 20 points of strength at once.",
   "es": "Los combatientes del bosque pierden enseguida 20 puntos de fuerza."
  },
+ "te_meaf46_tt_hold_suez": {
+  "en": "We hold the Suez Canal and take its tolls from Egypt.",
+  "es": "Ocupamos el canal de Suez y le quitamos sus peajes a Egipto."
+ },
  "te_meaf46_tt_home_guard": {
   "en": "The forest fighters lose one more point of strength a month.",
   "es": "Los combatientes del bosque pierden un punto más de fuerza al mes."
@@ -4126,6 +4498,10 @@
  "te_meaf46_tt_ismailia": {
   "en": "The barracks are taken by force. Cairo hears of it tomorrow.",
   "es": "El cuartel se toma por la fuerza. El Cairo se entera mañana."
+ },
+ "te_meaf46_tt_israel_crosses": {
+  "en": "If Britain lands in Egypt, our army attacks across Sinai.",
+  "es": "Si Gran Bretaña desembarca en Egipto, nuestro ejército ataca a través del Sinaí."
  },
  "te_meaf46_tt_join": {
   "en": "We join the war against Israel on Egypt's side. Until it is settled we have:\\n[GetStaticModifier('te_meaf46_no_single_command').GetDesc]",
@@ -4154,6 +4530,14 @@
  "te_meaf46_tt_king_shot": {
   "en": "The king is shot dead.",
   "es": "El rey muere a tiros."
+ },
+ "te_meaf46_tt_land_at_port_said": {
+  "en": "We land at Port Said in twelve days. The United States and the Soviet Union may answer, and then we decide whether to go on.",
+  "es": "Desembarcamos en Puerto Saíd dentro de doce días. Estados Unidos y la Unión Soviética pueden responder, y entonces decidiremos si seguimos."
+ },
+ "te_meaf46_tt_leave_suez": {
+  "en": "Our troops leave Egypt, and Egypt keeps the Suez Canal.",
+  "es": "Nuestras tropas abandonan Egipto, y Egipto se queda con el canal de Suez."
  },
  "te_meaf46_tt_libya_free": {
   "en": "Libya becomes an independent country, with the Fezzan if France agreed to that.",
@@ -4230,6 +4614,10 @@
  "te_meaf46_tt_no_commission": {
   "en": "There is no commission. The Gold Coast will still ask for a constitution.",
   "es": "No hay comisión. Costa del Oro seguirá pidiendo una constitución."
+ },
+ "te_meaf46_tt_nobody_stops_them": {
+  "en": "Britain is likelier to go on to Suez.",
+  "es": "Es más probable que Gran Bretaña siga hasta Suez."
  },
  "te_meaf46_tt_nothing_changes": {
   "en": "The National Party's chance of winning in May goes down to about 58%.",
@@ -4339,6 +4727,10 @@
   "en": "We pay 2% of our yearly output for their homes.",
   "es": "Pagamos el 2% de nuestra producción anual por sus casas."
  },
+ "te_meaf46_tt_plan_for_london": {
+  "en": "If Britain sends its army to the canal, ours goes too.",
+  "es": "Si Gran Bretaña envía su ejército al canal, el nuestro también va."
+ },
  "te_meaf46_tt_plot_stopped": {
   "en": "The army's plot against the government is over.",
   "es": "La conjura del ejército contra el gobierno ha terminado."
@@ -4362,6 +4754,10 @@
  "te_meaf46_tt_sadawi": {
   "en": "Bashir al-Sadawi becomes president.",
   "es": "Bashir al-Sadawi pasa a ser presidente."
+ },
+ "te_meaf46_tt_ships_sunk": {
+  "en": "The Suez Canal is closed for six months.",
+  "es": "El canal de Suez queda cerrado durante seis meses."
  },
  "te_meaf46_tt_small_israel": {
   "en": "Israel keeps the coast and Galilee. We take Gaza and the Negev.",
@@ -4539,6 +4935,22 @@
   "en": "United Nations inspectors visit South West Africa.",
   "es": "Inspectores de las Naciones Unidas visitan África del Sudoeste."
  },
+ "te_meaf46_users_association": {
+  "en": "The Canal Users’ Association",
+  "es": "La Asociación de Usuarios del Canal"
+ },
+ "te_meaf46_users_association_desc": {
+  "en": "We founded an association of the countries that use the Suez Canal. Egypt won't deal with it.",
+  "es": "Fundamos una asociación de los países que usan el canal de Suez. Egipto no quiere tratos con ella."
+ },
+ "te_meaf46_victory_at_suez": {
+  "en": "Victory at Suez",
+  "es": "Victoria en Suez"
+ },
+ "te_meaf46_victory_at_suez_desc": {
+  "en": "The British landed at Port Said and had to leave again. The canal is still ours.",
+  "es": "Los británicos desembarcaron en Puerto Saíd y tuvieron que marcharse. El canal sigue siendo nuestro."
+ },
  "te_meaf46_voice_of_the_arabs": {
   "en": "The Voice of the Arabs",
   "es": "La Voz de los Árabes"
@@ -4594,6 +5006,14 @@
  "te_meaf46_war_won_desc": {
   "en": "Our side won the war for Palestine.",
   "es": "Nuestro bando ganó la guerra por Palestina."
+ },
+ "te_meaf46_wheat_for_egypt": {
+  "en": "Wheat for Egypt",
+  "es": "Trigo para Egipto"
+ },
+ "te_meaf46_wheat_for_egypt_desc": {
+  "en": "Our ships brought wheat to Alexandria while Egypt was being bombed.",
+  "es": "Nuestros barcos llevaron trigo a Alejandría mientras bombardeaban Egipto."
  },
  "te_meaf46_wind_from_accra": {
   "en": "News from Accra",
