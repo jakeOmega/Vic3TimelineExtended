@@ -5,9 +5,10 @@
 # The source gives the target one of its colonies, named by its world's site
 # building type (building_sr_site_<key>, never built:
 # common/buildings/sr_site_buildings_generated.txt). The colony moves at entry
-# into force and for good (sr_cede_colony_apply, generated): no lease, nothing
-# on break or withdrawal, as vanilla's state_transfer. Its people, modules,
-# specialization and discoveries go with the world. A treaty can carry it once
+# into force and for good (sr_cede_colony_apply, generated): no lease, and it
+# stays the receiver's when the treaty ends. A receiver that breaks the treaty
+# inside its binding period pays relations and infamy, as vanilla's
+# state_transfer charges (on_break below). Its people, modules, specialization and discoveries go with the world. A treaty can carry it once
 # per side per colony, so it cedes several, or swaps them. Enforceable, so a
 # war's winner can impose it; giftable. Simple and full colonies only
 # (sr_colonies_contested_enabled).
@@ -59,6 +60,54 @@ te_cede_colony = {  # REVIEWED 2026-11-03 (involvement): a one-off concession, l
 				exists = scope:sr_cede_target
 			}
 			sr_cede_colony_apply = yes
+		}
+	}
+
+	# Broken inside the binding period by the country that got the colony:
+	# vanilla's state transfer's price, 50 relations and 50 more a year left (100
+	# at most), and 25 infamy and 1 more a year left (50 at most). Vanilla charges
+	# whichever side breaks; here the giver pays nothing (the ship transfer's
+	# test), since the colony is gone and a break is its only answer to a buyer
+	# that stops keeping its side. A withdrawal after the binding period
+	# (on_withdrawal) is free.
+	on_withdrawal = {}
+	on_break = {
+		scope:withdrawing_country = {
+			if = {
+				limit = { scope:target_country ?= this }
+				change_relations = {
+					country = scope:non_withdrawing_country
+					value = {
+						value = -50
+						add = {
+							value = -50
+							multiply = {
+								value = scope:treaty_options.remaining_binding_period
+								min = 365
+								divide = 365
+							}
+						}
+						max = -50
+						min = -100
+					}
+				}
+				change_infamy = {
+					value = {
+						value = 25
+						add = {
+							value = 25
+							multiply = {
+								value = scope:treaty_options.remaining_binding_period
+								min = 365
+								divide = 365
+								divide = 25
+							}
+						}
+						min = 25
+						max = 50
+					}
+				}
+			}
 		}
 	}
 

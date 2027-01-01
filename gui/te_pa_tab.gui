@@ -268,7 +268,7 @@ types te_pa_tab_types
 								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_orgs'), '(CFixedPoint)0' ), 'te_pa_ov_org_word', 'te_pa_ov_org_word_none' )]"
 							}
 							blockoverride "fig" {
-								text = "te_pa_ov_org_fig"
+								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_orgs'), '(CFixedPoint)0' ), 'te_pa_ov_org_fig', 'te_pa_empty' )]"
 							}
 						}
 						te_pa_ov_cell = {
@@ -280,10 +280,10 @@ types te_pa_tab_types
 								text = "te_pa_ov_rb_cap"
 							}
 							blockoverride "word" {
-								text = "te_pa_ov_rb_word"
+								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' ), 'te_pa_ov_rb_word', 'te_pa_ov_top_fig_none' )]"
 							}
 							blockoverride "fig" {
-								text = "te_pa_ov_rb_fig"
+								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' ), 'te_pa_ov_rb_fig', 'te_pa_empty' )]"
 							}
 						}
 					}
@@ -880,7 +880,7 @@ types te_pa_tab_types
 		te_pa_row_stand_cell = {
 			position = { 160 0 }
 			blockoverride "stand_posture_tt" {
-				tooltip = "te_pa_row_posture_tt"
+				tooltip = "te_pa_roster_posture_tt"
 			}
 			blockoverride "stand_fv" {
 				tooltip = "te_pa_row_fv_tt"
@@ -1484,7 +1484,7 @@ types te_pa_tab_types
 		te_pa_rx_posture = {
 			position = { 320 4 }
 			blockoverride "rx_posture_tt" {
-				tooltip = "te_pa_row_posture_tt"
+				tooltip = "te_pa_roster_posture_tt"
 			}
 		}
 		widget = {
@@ -2268,6 +2268,7 @@ types te_pa_tab_types
 					}
 					te_pa_line = {
 						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_months_value'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_box_months_tt"
 						text = "te_pa_pol_pt_months"
 					}
 					flowcontainer = {
@@ -2607,7 +2608,10 @@ types te_pa_tab_types
 				### ledger does, and starts closed (te_pa_ab_here_open,
 				### te_pa_ab_out_open), since a host of many concessions, or a home of
 				### many firms abroad, lists dozens. Its header keeps the count; with
-				### none, the one line that says so shows open or closed.
+				### none, the one line that says so shows open or closed. An entry:
+				### its names and its two figures, two lines, with its state's and its
+				### firm's arrows at their end (432 + 4 + 20 + 4 + 20 = 480), then its
+				### basis and subsidy.
 				te_pa_list_header = {
 					blockoverride "left_text" {
 						text = "te_pa_ab_here_sub"
@@ -2646,16 +2650,16 @@ types te_pa_tab_types
 							ignoreinvisible = yes
 							spacing = 2
 
-							te_pa_line = {
-								tooltip = "te_pa_ab_row_tt"
-								text = "te_pa_ab_here_row"
-							}
-							te_pa_line = {
-								tooltip = "te_pa_ab_line2_tt"
-								text = "te_pa_ab_here_line2"
-							}
-							te_pa_links_row = {
-								blockoverride "links" {
+							te_pa_linked_line = {
+								blockoverride "linked_width" {
+									minimumsize = { 432 -1 }
+									maximumsize = { 432 -1 }
+								}
+								blockoverride "linked_text" {
+									tooltip = "te_pa_ab_row_tt"
+									text = "te_pa_ab_here_row"
+								}
+								blockoverride "linked_goto" {
 									te_pa_state_goto = {
 										datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState]"
 									}
@@ -2677,6 +2681,10 @@ types te_pa_tab_types
 										}
 									}
 								}
+							}
+							te_pa_line = {
+								tooltip = "te_pa_ab_line2_tt"
+								text = "te_pa_ab_here_line2"
 							}
 							widget = {
 								using = te_own_country_only
@@ -2742,16 +2750,16 @@ types te_pa_tab_types
 							direction = vertical
 							ignoreinvisible = yes
 
-							te_pa_line = {
-								tooltip = "te_pa_ab_row_tt"
-								text = "te_pa_ab_out_row"
-							}
-							te_pa_line = {
-								tooltip = "te_pa_ab_line2_tt"
-								text = "te_pa_ab_out_line2"
-							}
-							te_pa_links_row = {
-								blockoverride "links" {
+							te_pa_linked_line = {
+								blockoverride "linked_width" {
+									minimumsize = { 432 -1 }
+									maximumsize = { 432 -1 }
+								}
+								blockoverride "linked_text" {
+									tooltip = "te_pa_ab_row_tt"
+									text = "te_pa_ab_out_row"
+								}
+								blockoverride "linked_goto" {
 									te_pa_state_goto = {
 										datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState]"
 									}
@@ -2773,6 +2781,10 @@ types te_pa_tab_types
 										}
 									}
 								}
+							}
+							te_pa_line = {
+								tooltip = "te_pa_ab_line2_tt"
+								text = "te_pa_ab_out_line2"
 							}
 						}
 					}
@@ -2903,7 +2915,7 @@ types te_pa_tab_types
 			maximumsize = { 352 26 }
 			align = left|nobaseline
 			using = te_pa_fontsize_row
-			default_format = "#title"
+			default_format = "#header"
 			block "aw_name" {}
 		}
 		widget = {
@@ -3107,9 +3119,9 @@ types te_pa_tab_types
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_pa_note = {
+				te_pa_line = {
 					tooltip = "te_pa_brief_intro_tt"
-					text = "te_pa_brief_intro"
+					text = "te_pa_brief_months"
 				}
 				te_pa_note = {
 					visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_pa_brief') )]"
@@ -3153,12 +3165,9 @@ types te_pa_tab_types
 
 					te_pa_subheader = {
 						blockoverride "subheader_text" {
+							tooltip = "te_pa_bs_intro_tt"
 							text = "te_pa_bs_sub"
 						}
-					}
-					te_pa_note = {
-						tooltip = "te_pa_bs_intro_tt"
-						text = "te_pa_bs_intro"
 					}
 					te_pa_line = {
 						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_kb'), '(CFixedPoint)0' )]"
@@ -3579,9 +3588,6 @@ types te_pa_tab_types
 				ignoreinvisible = yes
 				spacing = 6
 
-				te_pa_note = {
-					text = "te_pa_doc_pop_intro"
-				}
 				te_pa_subheader = {
 					blockoverride "subheader_text" {
 						text = "te_pa_doc_pop_pick"
@@ -3711,9 +3717,6 @@ types te_pa_tab_types
 						tooltip = "te_pa_doc_pop_rules_tt"
 					}
 				}
-				te_pa_note = {
-					text = "te_pa_doc_pop_rules_note"
-				}
 				te_pa_dr_check = {
 					onclick = "[GetScriptedGui('te_pa_dr_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 					tooltip = "te_pa_dr_cartel_tt"
@@ -3794,9 +3797,6 @@ types te_pa_tab_types
 					blockoverride "check_text" {
 						text = "te_pa_dr_gov"
 					}
-				}
-				te_pa_note = {
-					text = "te_pa_doc_pop_hand_note"
 				}
 				te_pa_subheader = {
 					blockoverride "subheader_text" {

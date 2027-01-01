@@ -110,6 +110,10 @@ te_io_qu_can_back = {
 		text = te_io_qu_need_other
 		NOT = { var:te_io_qu_w ?= $V$ }
 	}
+	custom_tooltip = {
+		text = te_io_po_need_turn
+		NOT = { has_variable = te_io_qu_wt }
+	}
 }
 te_io_qu_can_court = {
 	custom_tooltip = {

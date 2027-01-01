@@ -39,11 +39,13 @@ te_sg_state_has_ministers = {
 	has_variable = te_sg_ministers
 }
 
-# Scope: country. A direct subject whose overlord has promised it independence.
+# Scope: country. A direct subject whose overlord has promised it independence. Nothing is
+# promised once the overlord's record is closed, as for a state.
 te_sg_subject_kept = {
 	te_sg_runs = yes
 	has_variable = te_sg_left
 	var:te_sg_by ?= overlord
+	overlord ?= { has_variable = te_sg_open }
 }
 
 # ---- Who may promise ----
@@ -136,24 +138,32 @@ te_sg_is_outpost = {
 	}
 }
 
-# Scope: state. A territory the AI may promise next. A player may promise an outpost too.
+# Scope: state. A territory the AI may promise next. A player may promise an outpost too, or
+# land whose own settlement a later start still has to tell (te_start_date_triggers.txt).
 te_sg_ai_state_next = {
 	te_sg_state_can_be_promised = yes
 	te_sg_is_outpost = no
+	te_state_awaits_scripted_settlement = no
 }
 
 # Scope: a direct subject the AI promises a date: restless, and with no dominion open to it
-# (decol_ai_subject_to_raise comes first, at 50).
+# (decol_ai_subject_to_raise comes first, at 50; an empire that exploits its colonies raises
+# none, decol_ai_review_subjects). Scope for the overlord: ROOT.
 te_sg_ai_subject_next = {
 	te_sg_subject_can_be_promised = yes
 	liberty_desire >= 60
-	decol_ai_subject_to_raise = no
+	te_awaits_scripted_settlement = no
+	OR = {
+		decol_ai_subject_to_raise = no
+		root = { has_law_or_variant = law_type:law_colonial_exploitation }
+	}
 	is_subject_of_and_not_being_freed = overlord
 	NOT = { is_diplomatic_play_enemy_of = root }
 }
 
 # ---- The day ----
-# Scope: state; and a direct subject.
+# Scope: state; and a direct subject, whose day waits while it fights us (ROOT): a date kept
+# in the middle of its war of independence would be recorded as a war lost.
 te_sg_is_due = {
 	te_sg_is_seat = yes
 	te_sg_left_display <= 0
@@ -163,6 +173,18 @@ te_sg_subject_is_due = {
 	te_sg_subject_kept = yes
 	te_sg_left_display <= 0
 	NOT = { has_variable = te_sg_asked }
+	NOT = { is_diplomatic_play_enemy_of = root }
+	NOT = { has_war_with = root }
+}
+# Scope: an AI empire. No day comes now; the promises wait at 0 months. It lets no colony go
+# through its own civil war while the empire holds, nor without its overlord's word where
+# that is a player (both in colonial_empire_triggers.txt).
+te_sg_days_wait = {
+	is_ai = yes
+	OR = {
+		decol_overlord_decides = yes
+		colonial_ai_holds_colonies_in_civil_war = yes
+	}
 }
 
 # ---- The events' target: scope:te_sg_land (a subject) or scope:te_sg_place (a territory) ----

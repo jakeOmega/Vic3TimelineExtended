@@ -82,7 +82,48 @@ return_cultural_property = {  # REVIEWED 2026-11-03 (involvement): a one-off con
 	}
 
 	on_withdrawal = {}
-	on_break = {}
+	# Broken inside the binding period by the country that got its property back: vanilla's
+	# ship transfer's price (31_ship_transfer.txt), 5 relations and 5 infamy a
+	# year left, 5 to 100 and 5 to 50. It took the trophies at once, so it can't walk
+	# away from what it owes for it in the same treaty. The giver pays nothing
+	# here, whoever it breaks with. A withdrawal after the binding period
+	# (on_withdrawal) is free.
+	on_break = {
+		scope:withdrawing_country = {
+			if = {
+				limit = { scope:target_country ?= this }
+				change_relations = {
+					country = scope:non_withdrawing_country
+					value = {
+						add = {
+							value = -5
+							multiply = {
+								value = scope:treaty_options.remaining_binding_period
+								min = 365
+								divide = 365
+							}
+						}
+						max = -5
+						min = -100
+					}
+				}
+				change_infamy = {
+					value = {
+						add = {
+							value = 5
+							multiply = {
+								value = scope:treaty_options.remaining_binding_period
+								min = 365
+								divide = 365
+							}
+						}
+						min = 5
+						max = 50
+					}
+				}
+			}
+		}
+	}
 
 	ai = {
 		treaty_categories = { other }

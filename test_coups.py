@@ -98,9 +98,12 @@ class TestCoup(unittest.TestCase):
         # te_rec_new would excuse a war that the new government loses itself.
         self.assertNotIn("te_rec_new", lost)
         regime_change = _blocks(_read("common", "scripted_effects", "te_occupation_effects.txt"))["te_occ_note_regime_change"]
-        for body in (EFFECTS["te_rec_open"], regime_change.split("te_coup_on = yes")[1]):
-            self.assertIn("set_variable = te_coup_war_old", body)
-            self.assertIn("name = te_coup_campaign_old days = 730", body)
+        self.assertIn("set_variable = te_coup_war_old", EFFECTS["te_rec_open"])
+        self.assertIn("name = te_coup_campaign_old days = 730", EFFECTS["te_rec_open"])
+        # A Regime Change makes a new government too, and whoever installed it can't refuse it:
+        # te_rec_open empties the list, so the installer goes on it afterwards.
+        ours = regime_change.split("te_coup_on = yes")[1]
+        self.assertLess(ours.index("te_rec_open = yes"), ours.index("name = te_rec_settled target = scope:te_rec_installer"))
         hook = ON_ACTIONS["te_coup_lost_war"]
         self.assertIn("te_coup_on = yes", hook)
         self.assertIn("exists = scope:victim_of_wargoal", hook)

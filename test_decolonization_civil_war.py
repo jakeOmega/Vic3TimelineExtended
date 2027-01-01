@@ -189,6 +189,13 @@ class RecordTests(unittest.TestCase):
                 self.assertRegex(_block(_block(DECISIONS, decision), "when_taken"),
                                  r"set_variable\s*=\s*" + record + r"\b")
 
+    def test_an_act_is_taken_once(self):
+        # Nothing in `possible` changes on taking, and each take stacks a permanent modifier.
+        for decision in ("imperial_federation_act_iron_fist", "imperial_federation_act_civilizing_mission"):
+            with self.subTest(decision=decision):
+                self.assertRegex(_block(_block(DECISIONS, decision), "is_shown"),
+                                 r"NOT\s*=\s*\{\s*has_variable\s*=\s*imperial_federation_taken\s*\}")
+
     def test_the_pulse_reads_programme_levels(self):
         # has_modifier can't see a declared modifier; the level variables are
         # the programmes' state. So the month counters and the assimilation

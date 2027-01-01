@@ -662,6 +662,76 @@ te_ta_anchor_strength = {
 	}
 }
 
+# The provider (source) of a Swap Line or Lender of Last Resort: every ward's
+# GDP, a line counting half a guarantee (2027-01-01; each was a flat +1% and +2%
+# prestige a ward). Against te_ta_backstop's 15%, a ward with 1.5% of the world's
+# GDP gives about the old 2% for a guarantee, and one with 0.1% gives 0.15%.
+te_ta_backstop_partner_share = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = lender_of_last_resort
+				source_country ?= root
+			}
+			target_country = { add = te_ta_gdp_share }
+		}
+		every_scope_article = {
+			limit = {
+				has_type = swap_line
+				source_country ?= root
+			}
+			target_country = {
+				add = {
+					value = te_ta_gdp_share
+					multiply = 0.5
+				}
+			}
+		}
+	}
+}
+te_ta_backstop_strength = {
+	value = te_ta_backstop_partner_share
+	divide = {
+		value = te_ta_backstop_partner_share
+		add = te_ta_partner_half
+	}
+}
+
+# Free Port Concession, Religious Mission Rights and Minority Protection, the
+# side that gains them (target): a point a state, two for a protected minority,
+# on the same curve with half the cap at three points (2027-01-01; they were a
+# flat +3%, +3% and +5% prestige a state). Against te_ta_concessions' 12%: one
+# mission +3%, two +4.8%, ten +9.2%; one protected minority +4.8%.
+te_ta_concessions_half = 3
+te_ta_concessions_held = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				OR = {
+					has_type = free_port_concession
+					has_type = religious_mission_rights
+					has_type = minority_protection
+				}
+				target_country ?= root
+			}
+			add = 1
+			if = {
+				limit = { has_type = minority_protection }
+				add = 1
+			}
+		}
+	}
+}
+te_ta_concessions_strength = {
+	value = te_ta_concessions_held
+	divide = {
+		value = te_ta_concessions_held
+		add = te_ta_concessions_half
+	}
+}
+
 # The AI's view of one partner, in the PARTNER's scope: -5 for a tiny one, 0
 # at a quarter of the curve, +5 at half, +15 at most. The anchor of a peg takes
 # on no obligation, so it loses nothing by a small pegger. Nothing until the

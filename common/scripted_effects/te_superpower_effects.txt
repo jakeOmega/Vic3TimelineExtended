@@ -22,7 +22,8 @@
 #   te_spr_na            it has taken the stance
 #   te_spr_st_a, te_spr_st_b, te_spr_lean, te_spr_w   standing with each, the
 #                        first less the second, its Weight
-# ON ANY: te_spr_barred (timed, 10 years) it gave the stance up; te_spr_out
+# ON ANY: te_spr_barred (timed, 10 years) it gave the stance up; te_spr_enforcer
+#   (timed, two months) who last enforced a war goal against a non-aligned country; te_spr_out
 #   (timed, past the event's three months) how it ended for it, read by te_spr.5: 1 settled, 2 it
 #   outlasted the other, 3 it fell out.
 # A REVOLUTION'S WINNER inherits no modifiers, and te_spr_repair_after_civil_war takes
@@ -267,8 +268,11 @@ te_spr_add_strain = {
 	clamp_global_variable = { name = te_spr_strain min = 0 max = 100 }
 }
 
-# One point a month toward the level; two points up while they are at war with each
-# other, when nothing is settled either.
+# One point a month toward the level, but none up for two years after a summit
+# (te_spr_thaw); two points up while they are at war with each other, when nothing is
+# settled either. A month counts toward the end at te_spr_calm_line or under, or in a
+# détente between two that are no longer hostile, so that a pair with no quarrel left
+# doesn't hold the place of one that has.
 te_spr_drift = {
 	if = {
 		limit = {
@@ -276,6 +280,7 @@ te_spr_drift = {
 		}
 		if = {
 			limit = {
+				NOT = { has_global_variable = te_spr_thaw }
 				global_var:te_spr_strain <= {
 					value = te_spr_level_calc
 					subtract = 1
@@ -299,8 +304,16 @@ te_spr_drift = {
 	}
 	if = {
 		limit = {
-			global_var:te_spr_strain <= te_spr_calm_line
 			te_spr_at_peace = yes
+			OR = {
+				global_var:te_spr_strain <= te_spr_calm_line
+				AND = {
+					global_var:te_spr_strain <= te_spr_detente_line
+					scope:te_spr_a = {
+						NOT = { te_spr_facing = { TARGET = scope:te_spr_b } }
+					}
+				}
+			}
 		}
 		change_global_variable = { name = te_spr_calm add = 1 }
 	}
@@ -326,6 +339,7 @@ te_spr_neutrals = {
 				OR = {
 					is_subject = yes
 					te_spr_occupied = yes
+					te_spr_forced_in = yes
 				}
 			}
 			te_spr_clear_neutral = yes
@@ -379,8 +393,8 @@ te_spr_declare = {
 	}
 }
 
-# Scope: a non-aligned country that gives the stance up, by its button, a bloc or a
-# pact. One price whatever the reason.
+# Scope: a non-aligned country that gives the stance up, by its button, a bloc it chose
+# or a pact. One price whatever the reason.
 te_spr_go_over = {
 	custom_tooltip = {
 		text = te_spr_go_over_tt
@@ -397,12 +411,14 @@ te_spr_clear_neutral = {
 	remove_variable = te_spr_st_b
 	remove_variable = te_spr_lean
 	remove_variable = te_spr_w
+	remove_variable = te_spr_enforcer
 }
 
 # ---- courting ----------------------------------------------------------------------
 
 # The largest neutral that leans to one of the two: the other is asked, if it may
-# court it (te_spr_courtable).
+# court it (te_spr_courtable). The one asked about last time sits the next turn out, so
+# that the largest isn't the only one ever courted.
 te_spr_court = {
 	if = {
 		limit = {
@@ -412,6 +428,7 @@ te_spr_court = {
 		ordered_country = {
 			limit = {
 				has_variable = te_spr_lean
+				NOT = { global_var:te_spr_last_asked ?= this }
 				OR = {
 					AND = {
 						var:te_spr_lean >= te_spr_lean_line
@@ -430,6 +447,7 @@ te_spr_court = {
 		if = {
 			limit = { exists = scope:te_spr_n }
 			set_global_variable = { name = te_spr_courting days = 730 }
+			set_global_variable = { name = te_spr_last_asked value = scope:te_spr_n days = 1095 }
 			if = {
 				limit = { scope:te_spr_n.var:te_spr_lean > 0 }
 				scope:te_spr_a = { save_scope_as = te_spr_ahead }
@@ -481,6 +499,7 @@ te_spr_summit_held = {
 	custom_tooltip = {
 		text = te_spr_summit_held_tt
 		te_spr_add_strain = { N = -10 }
+		set_global_variable = { name = te_spr_thaw days = 730 }
 	}
 	change_relations = { country = scope:te_spr_host value = 10 }
 	save_scope_as = te_spr_guest
@@ -619,6 +638,8 @@ te_spr_clear = {
 	remove_global_variable = te_spr_scare
 	remove_global_variable = te_spr_met
 	remove_global_variable = te_spr_courting
+	remove_global_variable = te_spr_last_asked
+	remove_global_variable = te_spr_thaw
 }
 
 # The switch went off: also the timed modifiers, which would run on for up to ten

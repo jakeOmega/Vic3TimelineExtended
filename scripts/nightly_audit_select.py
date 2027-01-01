@@ -105,6 +105,7 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/scripted_effects/te_journal_map_ranges_generated.txt",
     "common/scripted_guis/te_journal_map_picks_generated.txt",
     "gui/journal_entry_widgets/te_map_room_picks_generated.gui",
+    "common/customizable_localization/te_journal_map_picks_generated.txt",
     "common/script_values/te_journal_map_classes_generated.txt",
     "common/scripted_effects/te_journal_map_classes_generated.txt",
     "common/named_colors/te_journal_map_classes_generated.txt",
@@ -207,6 +208,7 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/script_values/te_budget_generated_values.txt",
     "common/modifier_type_definitions/te_budget_generated_types.txt",
     "gui/te_budget_generated_charts.gui",
+    "common/customizable_localization/te_institution_names_generated_custom_loc.txt",
     "common/script_values/te_nation_generated_values.txt",
     "common/scripted_effects/te_nation_generated_effects.txt",
     "gui/te_nation_generated.gui",
@@ -256,6 +258,7 @@ EXCLUDED_GLOBS = EXCLUDED_REGISTRY_GLOBS + ALWAYS_EXCLUDED_GLOBS
 # Keep this list aligned with the registry's "wholly regenerated" vs "partially
 # managed" distinction. Drift check uses this to suppress noise.
 INTENTIONALLY_NOT_EXCLUDED = {
+    "common/institutions/extra_institutions.txt": "input to gen_budget_breakdown.py (the dynamic_name blocks); hand-authored",
     "localization/english/te_*_l_english.yml": "strings hand-authored; organize_loc.py only sorts/categorizes",
     "common/production_methods/extra_pms.txt": "PM bodies hand-authored; only cost-comment headers managed by pm_costs.py",
     "common/production_methods/unique_pms.txt": "PM bodies hand-authored; only cost-comment headers managed by pm_costs.py",

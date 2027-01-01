@@ -17,7 +17,7 @@ Owner, 2026-12-31. Every figure is a first proposal except the weekly cost, whic
 
 - Aid, sabotage, inspections and raids move the output as they move the program: `country_nuclear_program_progress_mult`.
 - An air raid can break one open as it can a Nuclear Plant (`te_aw_has_reactor`), and the air war's reactor shutdown stops it.
-- `nd_pu_stopped`: a freeze, a disarmament, a dismantling, or no program and no arsenal. A ceiling doesn't stop them, because the arsenal still needs its upkeep.
+- `nd_pu_stopped`: a freeze, a disarmament, a dismantling, a civil war in which the arsenal was taken apart (`nd_cw_gave_up`, until it is over), or no program and no arsenal. A ceiling doesn't stop them, because the arsenal still needs its upkeep.
 
 ## The Store
 

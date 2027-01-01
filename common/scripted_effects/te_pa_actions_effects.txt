@@ -15,6 +15,7 @@
 #   te_pa_suit_immune_until  no suit before this month (it won)   te_pa_cartel_barred_until  no cartel before it (it lost)
 #   te_pa_levy            the month the state began levying its rents (the privileges spec's stamp, § 4.3)
 #   te_pa_audit_found     an audit's finding, staged
+#   te_pa_sa_loyal_wait   for 365 days after an action won loyalists at its seat: another wins none
 #   te_pa_case_press      a cartel suit's pressure, 1 or 2 (unset: none)  te_pa_case_press_sum, _n  its tally: the
 #                         authority pressed each month, summed, and the months counted
 #   te_pa_case_press_floor  the lowest level held since the last tally, 0-2, which the next one credits
@@ -38,7 +39,8 @@
 
 # Country scope (ROOT), scope:te_pa_act_firm the firm. SIZE full or half. Above te_pa_sa_cost_line, its executive's
 # interest group loses approval for five years and its seat's pops radicalize, both in proportion to its Standing;
-# below it the action wins loyalists at the seat. A newer cost replaces an older one on the same group, so a run of
+# below it the action wins loyalists at the seat, at most once in 12 months a firm (te_pa_sa_loyal_wait): imposing a
+# liability or a levy has no wait and lifting one is free, so each pair of clicks paid again (2027-01-01). A newer cost replaces an older one on the same group, so a run of
 # actions costs no more than the largest. The approval is whole points (te_pa_sa_backers_apply); where it rounds to
 # none, at or under the line or a little above it, no modifier is applied and our own line says the move costs no
 # approval (the engine would print a half point as "-0").
@@ -64,8 +66,16 @@ te_pa_sa_cost = {
 		else = {
 			var:te_pa_seat ?= {
 				if = {
-					limit = { owner ?= root }
+					limit = {
+						owner ?= root
+						NOT = { scope:te_pa_act_firm = { has_variable = te_pa_sa_loyal_wait } }
+					}
 					add_loyalists_in_state = { value = te_pa_sa_loyalists_$SIZE$ }
+					scope:te_pa_act_firm = { set_variable = { name = te_pa_sa_loyal_wait value = 1 days = 365 } }
+				}
+				else_if = {
+					limit = { owner ?= root }
+					custom_tooltip = te_pa_sa_no_loyalists_tt
 				}
 			}
 		}
@@ -912,6 +922,7 @@ te_pa_actions_clear = {
 	te_pa_drop = { VAR = te_pa_cartel_barred_until }
 	te_pa_drop = { VAR = te_pa_audit_again }
 	te_pa_drop = { VAR = te_pa_audit_found }
+	te_pa_drop = { VAR = te_pa_sa_loyal_wait }
 	te_pa_drop = { VAR = te_pa_levy }
 	te_pa_drop = { VAR = te_pa_move_why }
 	te_pa_drop = { VAR = te_pa_posture_hand }

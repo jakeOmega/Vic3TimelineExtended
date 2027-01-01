@@ -93,15 +93,49 @@ enforce_emissions_reduction = {  # REVIEWED 2026-11-03 (involvement): an imposed
 			text = gw_treaty_source_has_technologies_tt
 			gw_has_emissions_treaty_technologies = yes
 		}
+		# One such treaty a source: each copy would waive the 750 authority again
+		# for policies charged once. A war goal checks this and not can_ratify, so
+		# a third country can't press a second copy either. A treaty with this same
+		# country passes here, for its renegotiation; can_ratify tells the draft
+		# that replaces it from a second one.
+		custom_tooltip = {
+			text = gw_treaty_source_not_already_bound_tt
+			NOT = {
+				any_scope_treaty = {
+					NOT = { binds = scope:other_country }
+					any_scope_article = {
+						has_type = enforce_emissions_reduction
+						source_country = root
+					}
+				}
+			}
+		}
 		scope:other_country = {
 			NOT = { is_country_type = decentralized }
 		}
 	}
 
 	can_ratify = {
+		# Not already the source of this article, with anyone, but for the treaty
+		# this draft renegotiates (Lender of Last Resort's walk).
 		custom_tooltip = {
-			text = DUPLICATE_ARTICLE_SAME_INPUTS
-			no_duplicate_treaty_article = { ARTICLE_TYPE = enforce_emissions_reduction }
+			text = gw_treaty_source_not_already_bound_tt
+			scope:source_country = {
+				NOT = {
+					any_scope_treaty = {
+						hidden_trigger = {
+							OR = {
+								scope:treaty = { is_renegotiation = no }
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = {
+							has_type = enforce_emissions_reduction
+							source_country = scope:source_country
+						}
+					}
+				}
+			}
 		}
 		# `possible`'s technology test again, with the side fixed explicitly.
 		custom_tooltip = {
@@ -113,9 +147,6 @@ enforce_emissions_reduction = {  # REVIEWED 2026-11-03 (involvement): an imposed
 	on_entry_into_force = {
 		scope:article_options = {
 			source_country = {
-				# Set treaty flag so remove buttons are blocked
-				set_variable = has_emissions_reduction_treaty
-
 				# Force only the source country's policies, including for market
 				# members, through the adopt effects the panel's buttons call: each
 				# sets the policy's country variable, which je_global_warming's
@@ -158,17 +189,8 @@ enforce_emissions_reduction = {  # REVIEWED 2026-11-03 (involvement): an imposed
 		}
 	}
 
-	on_break = {
-		scope:article.source_country ?= {
-			remove_variable = has_emissions_reduction_treaty
-		}
-	}
-
-	on_withdrawal = {
-		scope:article.source_country ?= {
-			remove_variable = has_emissions_reduction_treaty
-		}
-	}
+	# The Repeal lock needs no hook: gw_bound_by_emissions_treaty reads the
+	# treaties in force.
 
 	# Non-fulfillment: if the source removes any emission policy, treaty freezes.
 	# The policies live on the source's je_global_warming, so a source without

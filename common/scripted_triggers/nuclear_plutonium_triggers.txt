@@ -33,6 +33,11 @@ nd_pu_stopped = {
 		nuclear_program_is_frozen = yes
 		modifier:country_nuclear_disarmament_bool = yes
 		nd_taboo_is_dismantling = yes
+		# Its arsenal was taken apart in a civil war that goes on (nd_cw_dismantle_as).
+		AND = {
+			has_variable = nd_cw_gave_up
+			nd_in_civil_war = yes
+		}
 		# No arsenal to keep, and no program or one held at a ceiling.
 		AND = {
 			nd_is_armed = no

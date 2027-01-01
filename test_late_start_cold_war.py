@@ -192,7 +192,7 @@ class ColdWarTest(unittest.TestCase):
                 for law in re.finditer(given % radical, body):
                     found.append(name)
                     self.assertRegex(body[:law.start()], safe, f"{name}: {law[0]}")
-        self.assertEqual({"te_ecw_found_north_korea", "te_ecw_prague_turns", "te_ecw_zone_gets_a_plan", "te_thaw46_seat_kadar"}, set(found))
+        self.assertEqual({"te_ecw_found_north_korea", "te_ecw_prague_turns", "te_ecw_zone_gets_a_plan", "te_thaw46_seat_kadar", "te_thaw46_cuba_turns"}, set(found))
 
     def front_wins(self, *facts: str) -> float:
         """The Popular Front's chance in te_ecw_italy_counts when each of `facts` holds."""

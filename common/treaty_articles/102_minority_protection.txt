@@ -39,9 +39,8 @@ minority_protection = {
 		country_authority_cost_add = 200
 	}
 
-	target_modifier = {
-		country_prestige_mult = 0.05
-	}
+	# The target's prestige is te_ta_concessions, from te_treaty_amounts.1: each
+	# further state adds less. It was a flat +5% a state until 2027-01-01.
 
 	visible = {
 		always = yes
@@ -109,6 +108,12 @@ minority_protection = {
 	}
 
 	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_ta_concessions_tt
+		hidden_effect = {
+			scope:article_options ?= {
+				target_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
 		scope:article_options = {
 			if = {
 				limit = { exists = input_state }

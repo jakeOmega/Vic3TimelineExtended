@@ -55,6 +55,12 @@ own reach the country only from a ruler. Its text gives the field's bonus to the
 field (`te_lum_field_<field>`), on top of what their kind gives. One counts 1, a World Prize laureate 2, one Kept In 0.5
 (`te_lum_worth`); `te_lum_fd_<field>` is the country's sum.
 
+**Each further scientist counts for less** (2027-01-01, against hoarding them in one country). The first two count in full
+and x past them as x / (1 + 0.21x) (`te_lum_falls`, `te_lum_full`, `te_lum_fall_rate`), so research speed is +5%, +10%,
++14%, +17% and +19% for one to five, +25% for ten, and never above +34%. The same holds within each of the six
+scientist fields, so ten physicists give +25% production research. It works on the sums, not on each scientist in turn,
+because the count runs in the order the player picked for the panel. Artists, stars and pioneers add up in full.
+
 | Field | Bonus | Field | Bonus |
 |---|---|---|---|
 | Physicist | +5% production research | Composer | +2% influence |
