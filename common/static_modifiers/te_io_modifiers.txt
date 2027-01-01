@@ -339,3 +339,56 @@ te_io_mod_int = {
 	country_institution_impact_institution_ministry_of_intelligence_and_security_mult = 0.2
 	country_institution_cost_institution_ministry_of_intelligence_and_security_mult = 0.2
 }
+
+# ---- shared space agencies (te_io_agency_effects.txt) ----
+# One of each, times what te_io_sa_seat works out: a member's payments and the host's repayments, in money and in innovation, and
+# what the running program gives, which the host's building has in full, so the members' part comes off the host's.
+te_io_mod_sam = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_space_add = 1
+}
+te_io_mod_sah = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_tax_income_add = 1
+	country_te_budget_income_space_agency_add = 1
+}
+te_io_mod_sai = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_weekly_innovation_add = -1
+}
+te_io_mod_saj = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_add = 1
+}
+te_io_mod_sag = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_add = 1
+	country_weekly_innovation_max_add = 1
+}
+te_io_mod_sap = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_add = 1
+}
+te_io_mod_sagx = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_weekly_innovation_add = -1
+	country_weekly_innovation_max_add = -1
+}
+te_io_mod_sapx = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_add = -1
+}
+# The research speed a part of a milestone's reward leaves out, in hundredths (te_io_sa_research_<m>).
+te_io_mod_sr_moon_landing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.01
+}
+te_io_mod_sr_probe = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.01
+}
+te_io_mod_sr_mars_landing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.01
+}

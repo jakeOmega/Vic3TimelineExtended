@@ -1,0 +1,12 @@
+﻿# The Faroe Islands, which te_annals46_found_the_faroes founds if Denmark accepts the vote of September 1946 (docs/annals_method.md).
+# The game draws them as one province of Iceland's state and has no people of their own: theirs count as Icelandic
+FAR = { # Faroe Islands
+	color = { 118 168 178 }
+
+	country_type = recognized
+
+	tier = principality
+
+	cultures = { icelandic }
+	capital = STATE_ICELAND
+}

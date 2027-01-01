@@ -1,0 +1,113 @@
+﻿# ============================================================================
+# SHARED SPACE AGENCIES: buttons
+# (docs/systems/mod_systems/space_agency.md)
+# ============================================================================
+# te_io_sao: 1 pay nothing, 2 our share, 3 double, 4 move the next mission, 5 move another host, 6 move the other missions rule.
+# scope = the player's country, scope:te_io_o the agency, scope:te_io_c the player.
+te_io_sa_sgui = {
+	scope = country
+	saved_scopes = { te_io_sao te_io_o te_io_c }
+
+	is_shown = {
+		exists = scope:te_io_sao
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		scope:te_io_o = { te_io_is_agency = yes }
+		te_io_is_member = yes
+		trigger_if = {
+			# The host pays whatever the others leave.
+			limit = { scope:te_io_sao <= 3 }
+			NOT = {
+				scope:te_io_o = { var:te_io_sah ?= scope:te_io_c }
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_sao = 4 }
+			scope:te_io_o = { te_io_sa_next_open = yes }
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_sao = 5 }
+			te_io_sa_offers_host = yes
+		}
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_sao
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		te_io_btn_own_seat = yes
+		trigger_if = {
+			limit = { scope:te_io_sao >= 4 }
+			te_io_btn_may_move = yes
+			te_io_btn_idle = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:te_io_sao
+				exists = scope:te_io_o
+				exists = scope:te_io_c
+			}
+			if = {
+				limit = { scope:te_io_sao <= 3 }
+				set_variable = {
+					name = te_io_sal
+					value = {
+						value = scope:te_io_sao
+						subtract = 1
+					}
+				}
+				scope:te_io_o = {
+					te_io_sa_split = yes
+					te_io_members_refresh = yes
+				}
+			}
+			else_if = {
+				limit = {
+					scope:te_io_o = { te_io_idle = yes }
+				}
+				save_scope_as = te_io_mover
+				save_scope_as = te_io_subj
+				if = {
+					limit = { scope:te_io_sao = 4 }
+					scope:te_io_o = { te_io_sa_move_mission = yes }
+				}
+				else_if = {
+					limit = { scope:te_io_sao = 5 }
+					# The host names the member with the largest economy among those able to.
+					if = {
+						limit = {
+							scope:te_io_o = { var:te_io_sah ?= scope:te_io_c }
+						}
+						scope:te_io_o = {
+							ordered_in_list = {
+								variable = te_io_m
+								limit = {
+									NOT = { this = scope:te_io_c }
+									te_io_sa_can_host = yes
+								}
+								order_by = gdp
+								max = 1
+								check_range_bounds = no
+								save_scope_as = te_io_subj
+							}
+						}
+					}
+					te_io_sa_move = { C = 14 }
+				}
+				else_if = {
+					limit = {
+						scope:te_io_o = { has_variable = te_io_saa }
+					}
+					te_io_sa_move = { C = 15 }
+				}
+				else = { te_io_sa_move = { C = 16 } }
+			}
+			root = { te_io_window = yes }
+		}
+	}
+}

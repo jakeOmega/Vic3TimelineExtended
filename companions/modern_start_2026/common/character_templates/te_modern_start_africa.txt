@@ -132,8 +132,8 @@ te_modern_start_BRD_prime_niyongabo = {
 	ideology = ideology_moderate
 }
 te_modern_start_BST_king_letsie_iii = {
-	first_name = te_modern_start_king
-	last_name = te_modern_start_letsie_iii
+	first_name = te_modern_start_letsie_iii
+	last_name = te_modern_start_seeiso
 	historical = yes
 	birth_date = 1963.7.17
 	noble = yes
@@ -159,7 +159,7 @@ te_modern_start_BST_sam_matekane = {
 	traits = { basic_political_operator basic_entrepreneur }
 }
 te_modern_start_BST_prince_lerotholi_seeiso = {
-	first_name = te_modern_start_prince_lerotholi
+	first_name = te_modern_start_lerotholi
 	last_name = te_modern_start_seeiso
 	historical = yes
 	birth_date = 2007.4.18
@@ -1176,8 +1176,8 @@ te_modern_start_STP_joao_pedro_cravid = {
 	ideology = ideology_moderate
 }
 te_modern_start_SWZ_king_mswati_iii = {
-	first_name = te_modern_start_king
-	last_name = te_modern_start_mswati_iii
+	first_name = te_modern_start_mswati_iii
+	last_name = te_modern_start_dlamini
 	historical = yes
 	birth_date = 1968.4.19
 	noble = yes

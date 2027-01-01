@@ -40,3 +40,24 @@ te_modern_start_can_be_seated = {
 		leader ?= { has_variable = te_modern_start_ruler }
 	}
 }
+
+# Country scope: is its monarch Britain's? New Zealand keeps the tie as Aotearoa
+te_modern_start_british_realm = {
+	OR = {
+		c:CAN ?= this
+		c:AST ?= this
+		c:NZL ?= this
+		c:AOT ?= this
+		c:JAM ?= this
+		c:PPU ?= this
+		c:SLB ?= this
+		c:BAH ?= this
+		c:BLZ ?= this
+		c:ATG ?= this
+		c:GRD ?= this
+		c:KNA ?= this
+		c:LCA ?= this
+		c:VCT ?= this
+		c:TVL ?= this
+	}
+}
