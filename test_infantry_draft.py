@@ -33,6 +33,16 @@ class TestInfantryDraft(unittest.TestCase):
         newest = {max((u for u in units if u["group"] == g), key=lambda u: u["era"])["name"] for g in ("infantry", "marines")}
         self.assertEqual(set(re.findall(r"unit_type:combat_unit_type_(\w+)", spared)), newest)
 
+    def test_an_ai_that_drafts_asks_for_infantry_only(self):
+        # Seen in game 2027-01-01: asked for a group the draft can't supply, the AI drafts nobody.
+        block = re.search(r"\tcombat_unit_group_weights = \{.*?\n\t\}", text("common/ai_strategies/edited_default_strategy.txt"), re.S)[0]
+        gate = "if = {\n\t\t\t\tlimit = { te_ai_drafts_infantry_only = yes }\n\t\t\t\tmultiply = 0\n\t\t\t}\n\t\t}"
+        for group in model.GROUPS:
+            body = re.search(rf"combat_unit_group_{group} = \{{.*?\n\t\t\}}", block, re.S)[0]
+            self.assertEqual(body.endswith(gate), group != "infantry", group)
+        trigger = text("common/scripted_triggers/te_infantry_draft_triggers.txt")
+        self.assertIn("has_technology_researched = guided_missiles", trigger)
+
     def test_the_weights_and_the_table_are_current(self):
         block = re.search(r"\tcombat_unit_group_weights = \{.*?\n\t\}", text("common/ai_strategies/edited_default_strategy.txt"), re.S)[0]
         for group, weight in zip(model.GROUPS, model.WEIGHTS):

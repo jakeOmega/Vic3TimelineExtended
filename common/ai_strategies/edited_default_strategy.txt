@@ -342,6 +342,9 @@
 	# Using this value in other strategies will function additively
 	# root = country
 	# scope:military_formation = military formation
+	# The AI adds the group a formation is shortest of. From Guided Missiles drafted men can only be infantry, and an AI
+	# that asks for artillery then drafts nobody: so at war or in a diplomatic play every other group's weight is 0
+	# (te_ai_drafts_infantry_only; docs/systems/mod_systems/war.md, "Infantry Draft").
 	combat_unit_group_weights = {
 		combat_unit_group_infantry = {
 			value = 100
@@ -385,6 +388,10 @@
 				limit = { has_law_or_variant = law_type:law_professional_army }
 				multiply = 1.25
 			}
+			if = {
+				limit = { te_ai_drafts_infantry_only = yes }
+				multiply = 0
+			}
 		}
 		combat_unit_group_cavalry = {
 			value = 20
@@ -405,6 +412,10 @@
 				limit = { has_law_or_variant = law_type:law_peasant_levies }
 				multiply = 1.5
 			}
+			if = {
+				limit = { te_ai_drafts_infantry_only = yes }
+				multiply = 0
+			}
 		}
 		# Naval combat_unit_groups removed in 1.13 (ships are no longer combat_unit_types).
 		# Ship AI preferences now live in vanilla's ai_ship_category_weights /
@@ -416,12 +427,24 @@
 				limit = { has_technology_researched = navigation }
 				add = 5
 			}
+			if = {
+				limit = { te_ai_drafts_infantry_only = yes }
+				multiply = 0
+			}
 		}
 		combat_unit_group_tanks = {
 			value = 20
+			if = {
+				limit = { te_ai_drafts_infantry_only = yes }
+				multiply = 0
+			}
 		}
 		combat_unit_group_aircraft = {
 			value = 10
+			if = {
+				limit = { te_ai_drafts_infantry_only = yes }
+				multiply = 0
+			}
 		}
 	}
 	# Inert: an INJECT can't change a key vanilla's subsidies block already
