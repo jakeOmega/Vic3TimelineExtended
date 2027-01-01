@@ -826,6 +826,7 @@ want in.
 | Relief | Modern Nursing | No influence, but a share of each appeal | Units recover faster for each convention on war you keep |
 | A joint project | The technology of the work | No influence, but a share of the bill | What the finished work gives, by how much of your part you paid |
 | Shared intelligence | Intergovernmental Organizations | 60 influence, and the Ministry of Intelligence and Security | Up to +12 intelligence capacity and a stronger intelligence ministry at the usual rules |
+| A space agency | Guided Missiles | No influence, but a share of the bill | A part of what one space program earns, by what you paid |
 
 A major power pays twice the influence and a great power four times. You can
 belong to several organizations for the same purpose, if their rules allow it.
@@ -838,8 +839,8 @@ each costs 25% more.
 
 Found an Organization asks what the body is for and whom it is for. It can have
 several purposes, and members then get every bonus and pay every price; only a
-league for a cause, the Red Cross, a joint project and shared intelligence have
-no other. It can be
+league for a cause, the Red Cross, a joint project, shared intelligence and a
+space agency have no other. It can be
 for a region, your heritage, your former empire, the countries outside any
 bloc, or anyone. The page lists the countries that would join today, and you
 need at least two, except for a joint project, which you can build alone.
@@ -858,7 +859,8 @@ the others enough may leave. An outsider to the circle can still apply, but the
 members are much less likely to have it.
 
 Two countries can't join the same organization while one has an embargo on the
-other. If the embargo comes later, an AI member under it soon leaves. An
+other. If the embargo comes later, an AI member under it soon leaves. The Red
+Cross, the collider and the fusion reactor are open to both all the same. An
 organization's page lists the members an embargo stands between you and.
 
 ### Rules of an organization
@@ -1141,8 +1143,8 @@ work is built once in the world, and its organization is for anyone.
 | Panama Canal | Civilizing Mission | Panama | +10% trade capacity |
 | Channel Tunnel | Globalization | Home Counties | +10% trade advantage |
 | International Space Station | Satellite Communications | The founder's capital | +0.3 Space Race progress a month |
-| Large Hadron Collider | World Wide Web | The founder's capital | +10% innovation |
-| ITER Fusion Reactor | Fusion Power | The founder's capital | +5% innovation |
+| Large Hadron Collider | World Wide Web | The host's state with the most universities | +10% innovation |
+| ITER Fusion Reactor | Fusion Power | The host's state with the most nuclear plants | +5% innovation |
 
 Each also gives 2% prestige. The host is the country that holds the land: all of
 Sinai, Panama or the Home Counties, or for a canal a treaty port there. Work
@@ -1158,6 +1160,17 @@ pay more and you have up to 150%. A country that joins later gets nothing.
 The host keeps the building, but the members have their rewards only while it is
 a member. A host that walks out loses 50 relations with each of them and gains
 10 infamy.
+
+**The collider and the reactor can begin early**, once you have every technology
+that leads to theirs: Fiber Optics and Computer Networks for the collider,
+Directed Energy Defenses for the reactor. A member without the technology then
+gains 2.5% of its research at each quarter of the bill for paying its share,
+10% in all and 15% at most. Paid in full, the work waits at no cost until its
+host has the technology.
+
+The founder hosts these two unless the members vote for another that asks,
+which each can do once, before a quarter of the bill is paid. The host pays
+double its share.
 
 With the International Organizations rule on, the four wonders in the table can
 only be built this way. The canals can still be built through their own
@@ -1190,6 +1203,36 @@ Ministry of Intelligence and Security. It needs the Covert Warfare rule.
   share everything.
 
 You can spy on a fellow member, but if you are caught you lose your seat.
+
+### Space agencies
+
+Members of a space agency run one [Space Program](16-space.md#the-space-program-building)
+together, as far as Mars. You need to be a recognized country, and you can sit in
+only one.
+
+- **The host** has the building and flies the missions: it picks the approach and
+  the funding, and setbacks are its own. The founder hosts first. If it leaves
+  or falls, the member with the largest economy that has Guided Missiles takes
+  over with the same progress, and the members can vote to move the program.
+- **The bill** for Launch Capacity is the real one, split by the size of your
+  economies, and so is the innovation the missions take. The host pays the
+  staff. You can pay nothing, your share or double. The others then cover what
+  is missing, up to twice their usual share, and the host pays any rest.
+- **The missions.** Pick at the founding, or change by vote: a vote before each
+  costlier mission, or always the most advanced one the host can fly. Fewer
+  countries join under the second.
+- **What you get** follows what you paid: a part of the program's prestige,
+  innovation and innovation cap, and of each milestone's reward. Research speed
+  comes in full if you paid your share. Pay at least half your share toward a
+  milestone and it counts as yours. A world first is won once, and shared.
+- **Your own program** closes when you join, and where it was further along the
+  agency takes over its progress. Once you have been to Mars you can run your
+  own again beside the agency's, for the colonies, but then you have no part of
+  what the agency's running program gives.
+
+If you leave, you keep the milestones you have and nothing of the running
+program. A host that leaves keeps the building and the part of each unfinished
+milestone it paid for. Attack a fellow member and you lose your seat.
 
 ### The Catholic Church
 

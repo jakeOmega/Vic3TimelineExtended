@@ -79,10 +79,11 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
 |---|---|---|
 | A person in space, and in orbit | Russia (Gagarin, 1961) | United States, China: the only others to launch their own crews |
 | Moon landing | United States (Apollo 11, 1969) | nobody |
-| Deep-space probe | United States (Pioneer 10, past Jupiter in 1973) | Russia, China, Japan, India, and Germany, France, Italy and Britain for Europe's agency [4] |
+| Deep-space probe | United States (Pioneer 10, past Jupiter in 1973) | Russia, China, Japan, India, and the 23 members of the European Space Agency together [4] |
 
 Russia, the United States and China open with a Space Program, on its cheapest mission. It employs 40,000 and costs a lot,
-so the AI may close one it can't afford. India and others can found theirs.
+so the AI may close one it can't afford. India and others can found theirs. France runs the European Space Agency's, and its members share
+the cost and what it gives ([organizations_method.md](organizations_method.md)).
 
 ## Colonial empires
 

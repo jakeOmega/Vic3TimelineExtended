@@ -50,7 +50,8 @@ class SeatTest(unittest.TestCase):
 
     def test_rivals_and_enemies_sit_side_by_side(self):
         for trigger in ("te_io_embargo_on", "te_io_embargoed"):
-            self.assertIn("scope:te_io_o = { te_io_is_relief = no }", block(IO_TRIGGERS, trigger))
+            self.assertIn("scope:te_io_o = { te_io_heeds_embargoes = yes }", block(IO_TRIGGERS, trigger))
+        self.assertIn("te_io_is_relief = no", block(IO_TRIGGERS, "te_io_heeds_embargoes"))
         self.assertIn("te_io_is_relief = no", block(IO_VALUES, "te_io_why_war"))
         # A vote on a seat asks how a member fights before it asks whom.
         ties = block(IO_VALUES, "te_io_op_ties")

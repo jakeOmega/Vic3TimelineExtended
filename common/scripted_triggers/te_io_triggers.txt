@@ -381,6 +381,10 @@ te_io_shares_purpose = {
 			te_io_does = { K = 9 }
 			scope:te_io_o = { te_io_does = { K = 9 } }
 		}
+		AND = {
+			te_io_does = { K = 10 }
+			scope:te_io_o = { te_io_does = { K = 10 } }
+		}
 		te_io_lg_same = yes
 	}
 }
@@ -395,6 +399,7 @@ te_io_kind_open = {
 	te_io_kind_open_for = { K = 7 }
 	te_io_kind_open_for = { K = 8 }
 	te_io_kind_open_for = { K = 9 }
+	te_io_kind_open_for = { K = 10 }
 }
 te_io_kind_open_for = {
 	trigger_if = {
@@ -417,6 +422,7 @@ te_io_tech_for_6 = { te_io_lg_tech = yes }
 te_io_tech_for_7 = { has_technology_researched = modern_nursing }
 te_io_tech_for_8 = { te_io_jp_tech = yes }
 te_io_tech_for_9 = { has_technology_researched = intergovernmental_organizations }
+te_io_tech_for_10 = { has_technology_researched = guided_missiles }
 
 # ---- standards (te_io_standard_move) ----------------------------------------
 # What a country needs to have a standard of its own of each kind.
@@ -586,6 +592,11 @@ te_io_clashes = {
 	OR = {
 		var:te_io_u_10 ?= 3
 		scope:te_io_o = { var:te_io_u_10 ?= 3 }
+		# A country has one space program.
+		AND = {
+			te_io_is_agency = yes
+			scope:te_io_o = { te_io_is_agency = yes }
+		}
 		AND = {
 			te_io_does = { K = 1 }
 			scope:te_io_o = { te_io_does = { K = 1 } }
@@ -715,6 +726,10 @@ te_io_pick_open = {
 		limit = { var:te_io_pk = 9 }
 		te_io_free_for = { K = 9 }
 	}
+	trigger_else_if = {
+		limit = { var:te_io_pk = 10 }
+		te_io_free_for = { K = 10 }
+	}
 	trigger_else = {
 		te_io_free_for = { K = 4 }
 	}
@@ -809,6 +824,7 @@ te_io_about_itself = {
 		var:te_io_mt = 6
 		var:te_io_mt = 9
 		var:te_io_mt = 10
+		var:te_io_mt = 11
 	}
 }
 
@@ -866,9 +882,15 @@ te_io_outsider = {
 	}
 }
 
-# A member of scope:te_io_o has an embargo on the country in scope. The Red Cross takes no notice of them. Scope: country.
+# Embargoes keep two countries apart in it. Not in the Red Cross, nor in a joint project that is research: science goes on through
+# sanctions, as ITER has with Russia in it since 2022. Scope: organization.
+te_io_heeds_embargoes = {
+	te_io_is_relief = no
+	te_io_jp_research = no
+}
+# A member of scope:te_io_o has an embargo on the country in scope. Scope: country.
 te_io_embargo_on = {
-	scope:te_io_o = { te_io_is_relief = no }
+	scope:te_io_o = { te_io_heeds_embargoes = yes }
 	save_temporary_scope_as = te_io_tc
 	scope:te_io_o = {
 		any_in_list = {
@@ -880,7 +902,7 @@ te_io_embargo_on = {
 # An embargo stands between the country in scope and a member, whichever laid it.
 # Scope: country.
 te_io_embargoed = {
-	scope:te_io_o = { te_io_is_relief = no }
+	scope:te_io_o = { te_io_heeds_embargoes = yes }
 	save_temporary_scope_as = te_io_tc
 	OR = {
 		te_io_embargo_on = yes
@@ -940,7 +962,7 @@ te_io_seat_clear = {
 
 # A member of scope:te_io_o has the country in scope as a rival, or is at war with it. For the
 # Church, it attacked a Catholic country in the last two years (te_io_ch_ag). For a league, it
-# lacks the law (te_io_lg_target). For the Red Cross and a joint project, nobody is.
+# lacks the law (te_io_lg_target). For the Red Cross, a joint project and a space agency, nobody is.
 te_io_threat = {
 	trigger_if = {
 		limit = { scope:te_io_o = { te_io_is_church = yes } }
@@ -952,13 +974,14 @@ te_io_threat = {
 		limit = { scope:te_io_o = { te_io_is_league = yes } }
 		te_io_lg_target = yes
 	}
-	# The Red Cross stands against nobody, nor does a joint project.
+	# The Red Cross stands against nobody, nor does a joint project or a space agency.
 	trigger_else_if = {
 		limit = {
 			scope:te_io_o = {
 				OR = {
 					te_io_is_relief = yes
 					te_io_is_joint = yes
+					te_io_is_agency = yes
 				}
 			}
 		}

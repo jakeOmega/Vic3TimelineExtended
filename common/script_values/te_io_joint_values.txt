@@ -10,6 +10,8 @@ te_io_jp_patience = 120 # months without a host before the members give up
 te_io_jp_part_most = 1.5 # the most a member's reward can be, for one that paid well past its part
 te_io_jp_breach_relations = -50 # a host that walks out with the finished work, with each member
 te_io_jp_breach_infamy = 10
+te_io_jp_research_steps = 10 # of a quarter of a percent of the technology (te_io_jp_teach), for a full share at each quarter of the bill
+te_io_jp_research_most = 60 # of them a country can ever have from one work: 15%
 
 # ---- the bill ---------------------------------------------------------------------
 # In construction: what a canal or a wonder costs, and twice that for the three meant to be shared. Scope: organization.
@@ -27,16 +29,36 @@ te_io_jp_bill = {
 	min = 1000
 	round = yes
 }
-# What a member chose: 0 nothing, 1 its share, 2 double. An AI pays its share while it has money. Scope: country, with
-# scope:te_io_o.
+# A quarter of it. Scope: organization with a bill.
+te_io_jp_quarter = {
+	value = var:te_io_jpb
+	multiply = 0.25
+}
+# The paid sum at which the next quarter's research is given. Scope: organization with a bill and te_io_jpg.
+te_io_jp_next_quarter = {
+	value = var:te_io_jpg
+	add = 1
+	multiply = te_io_jp_quarter
+}
+te_io_jp_gdp_half = {
+	value = gdp
+	multiply = 0.5
+}
+# What a member chose: 0 nothing, 1 its share, 2 double. An AI pays what its debt leaves of its share (te_io_sa_means, which a
+# shared space agency asks too). The host of the collider or the reactor pays double, a player too. Scope: country, with scope:te_io_o.
 te_io_jp_level = {
 	value = 1
 	if = {
 		limit = { is_player = no }
+		value = te_io_sa_means
 		if = {
-			limit = { gold_reserves <= 0 }
-			value = 0
+			limit = { te_io_jp_hosts = yes }
+			multiply = 2
 		}
+	}
+	else_if = {
+		limit = { te_io_jp_hosts = yes }
+		value = 2
 	}
 	else_if = {
 		limit = {
@@ -198,6 +220,81 @@ te_io_jp_effort = {
 	min = 0
 	max = te_io_jp_part_most
 }
+# The steps of research a member has at this quarter of the bill (te_io_jpg), by how well it has paid its part so far, and no more than
+# are left to it. Scope: country, with scope:te_io_o.
+te_io_jp_research_now = {
+	value = te_io_jp_effort
+	multiply = 4
+	divide = {
+		value = scope:te_io_o.var:te_io_jpg
+		min = 1
+	}
+	max = te_io_jp_part_most
+	multiply = te_io_jp_research_steps
+	round = yes
+	max = te_io_jp_research_left
+}
+te_io_jp_research_left = {
+	value = te_io_jp_research_most
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 5
+			has_variable = te_io_jpe_5
+		}
+		subtract = var:te_io_jpe_5
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 6
+			has_variable = te_io_jpe_6
+		}
+		subtract = var:te_io_jpe_6
+	}
+	min = 0
+}
+# The state a host would give it: its universities for the collider, its nuclear plants for the reactor, which are what each improves.
+# Scope: state, with scope:te_io_o.
+te_io_jp_site_worth = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 5
+			has_building = building_university
+		}
+		add = b:building_university.level
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 6
+			has_building = building_nuclear_plant
+		}
+		add = b:building_nuclear_plant.level
+	}
+}
+# What a member thinks of another's wish to host (motion 11, code 17), beside its relations with it. Scope: member, with
+# scope:te_io_o and scope:te_io_subj.
+te_io_jp_view = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_ms ?= 17 }
+		if = {
+			limit = { this = scope:te_io_subj }
+			add = 40
+		}
+		else_if = {
+			limit = { te_io_jp_holds = yes }
+			add = -40
+		}
+		# te_io_op_base has a fifth of the relations already.
+		else = {
+			add = {
+				value = "relations(scope:te_io_subj)"
+				multiply = 0.3
+			}
+			subtract = 10
+		}
+	}
+}
 # The part of the reward it holds, fixed as the work was finished. Scope: country, with scope:te_io_o.
 te_io_jp_reward = {
 	value = 0
@@ -305,6 +402,10 @@ te_io_jp_double_now = {
 te_io_jp_level_now = {
 	value = 1
 	if = {
+		limit = { te_io_jp_hosts_now = yes }
+		value = 2
+	}
+	else_if = {
 		limit = {
 			has_variable = te_io_vo
 			var:te_io_vo = { has_variable = te_io_jp }
@@ -498,6 +599,14 @@ te_io_jp_first = {
 	else_if = {
 		limit = { te_io_jp_ai_open = { P = 1 T = colonization } }
 		value = 1
+	}
+	else_if = {
+		limit = { te_io_jp_ai_early_open = { P = 6 T = fusion_power } }
+		value = 6
+	}
+	else_if = {
+		limit = { te_io_jp_ai_early_open = { P = 5 T = world_wide_web } }
+		value = 5
 	}
 }
 
