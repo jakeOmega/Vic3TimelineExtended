@@ -13,7 +13,8 @@ te_prc_on = {
 # Scope: country. One that can control its prices: it has inflation to hold down
 # (not a command economy, whose prices are set already), its own money, and the
 # Banking rule that works inflation out. A rising's rebels keep no record, so if
-# they win they take over the old government's.
+# they win they take over the old government's. Nor do secessionists while they
+# fight: a parent that won could be left with controls it never chose.
 te_prc_runs = {
 	te_prc_on = yes
 	te_mon_full_system = yes
@@ -21,6 +22,7 @@ te_prc_runs = {
 	te_mon_is_dollarised = no
 	has_variable = te_inflation
 	is_revolutionary = no
+	is_secessionist = no
 	NOT = { is_country_type = decentralized }
 }
 

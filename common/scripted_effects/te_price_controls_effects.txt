@@ -109,6 +109,11 @@ te_prc_set_stage = {
 		set_variable = { name = te_prc_out value = 0 }
 	}
 	set_variable = { name = te_prc_stage value = $N$ }
+	# The World War entry's own rationing, from before this system ran here
+	if = {
+		limit = { je:je_world_war ?= { has_modifier = ww_wartime_rationing_modifier } }
+		je:je_world_war = { remove_modifier = ww_wartime_rationing_modifier }
+	}
 	if = {
 		limit = { te_prc_controlled = yes }
 		set_variable = { name = te_prc_lock days = te_prc_lock_days }
@@ -231,10 +236,15 @@ te_prc_events = {
 }
 
 # Nothing is left to come out, the money itself is new, or the system no longer
-# runs here. Scope: country, any; does nothing without a record.
+# runs here. Controls that were on can't return for a year, as if they had been
+# lifted. Scope: country, any; does nothing without a record.
 te_prc_end = {
 	if = {
 		limit = { has_variable = te_prc_stage }
+		if = {
+			limit = { te_prc_controlled = yes }
+			set_variable = { name = te_prc_lock days = te_prc_return_days }
+		}
 		te_prc_drop_modifiers = yes
 		te_prc_drop_release = yes
 		te_prc_drop_event_modifiers = yes
