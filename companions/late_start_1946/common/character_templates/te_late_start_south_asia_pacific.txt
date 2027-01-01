@@ -461,7 +461,7 @@ te_late_start_CEY_n_m_perera = {
 	traits = { persistent basic_political_operator }
 }
 te_late_start_MLD_sultan_abdul_majeed_didi = {
-	first_name = te_late_start_sultan_abdul_majeed
+	first_name = te_late_start_abdul_majeed
 	last_name = te_late_start_didi
 	historical = yes
 	birth_date = 1873.8.29
@@ -679,8 +679,8 @@ te_late_start_PHI_rafael_jalandoni = {
 	traits = { meticulous basic_defensive_strategist }
 }
 te_late_start_TNG_queen_salote_tupou_iii = {
-	first_name = te_late_start_queen_salote
-	last_name = te_late_start_tupou_iii
+	first_name = te_late_start_salote_tupou_iii
+	last_name = te_late_start_of_tonga
 	historical = yes
 	birth_date = 1900.3.13
 	female = yes
@@ -694,8 +694,8 @@ te_late_start_TNG_queen_salote_tupou_iii = {
 	traits = { charismatic experienced_political_operator }
 }
 te_late_start_TNG_prince_siaosi_tupou_iv = {
-	first_name = te_late_start_prince_siaosi
-	last_name = te_late_start_tupou_iv
+	first_name = te_late_start_siaosi_taufaahau
+	last_name = te_late_start_of_tonga
 	historical = yes
 	birth_date = 1918.7.4
 	noble = yes

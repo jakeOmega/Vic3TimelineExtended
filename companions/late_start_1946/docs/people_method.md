@@ -44,7 +44,8 @@ One row a person: `tag,first,last,roles,born,female,culture,religion,interest_gr
    that ruled alone are `vanguardist` (`nations_method.md`, "Communist parties in power"). One to three traits, separated by `;`, among them at most one
    of each skill.
 7. Only people alive on that day, in the post they held that day. Those jailed or in exile are left out.
-8. Names in plain English spelling with their accents. The first name can hold a title (`King`, `Sir Alan`).
+8. Names in plain English spelling with their accents. The first name can hold a title that isn't the office (`Sir Alan`). A ruler or heir
+   whose name here starts with `King`, `Prince` and so on needs a row in `data/royal_names.csv` (see "Titles").
 
 ### What has been checked
 
@@ -67,6 +68,37 @@ single, and takes everybody without the variable `is_married` for single: in the
 in the first year. So each Christian ruler or heir of a monarchy who had married by 1946, was widowed or divorced, or as an
 archbishop never could, has a row with the spouse. Elizabeth, Regent Charles, Jean, Michael and Siaosi were single and have none, nor do
 the children. A new Christian ruler or heir needs a row or a place in that list (`test_late_start_event_sets.py`).
+
+### Titles
+
+The game writes TITLE FIRST LAST and takes the title from the government type, which vanilla picks by law, culture and the size of the
+country: a monarchy as big as Canada has a king, a smaller one a prince, and every parliamentary republic a chancellor.
+`common/government_types/` names the offices of 1946 where that is wrong, and `common/scripted_triggers/te_late_start_titles.txt` the countries:
+
+| Countries | Vanilla's title | Title here |
+|---|---|---|
+| Canada, Australia, New Zealand, South Africa; later India, Pakistan and the colonies Britain frees that keep its monarch | King, Prince, Raja | Governor-General |
+| Southern Rhodesia, Newfoundland; Burma and Ceylon as colonies | Prince, King; Governor-General | Governor |
+| French Indochina; Tangier | Governor-General; President | High Commissioner; Administrator |
+| Greece and Belgium; Italy until May 9, 1946 | King | Regent; Lieutenant of the Realm |
+| Hungary as a kingdom; Ghana, Malaya, Ceylon and Burma once independent | King, Prince | Prime Minister |
+| Saudi Arabia, Egypt, Nepal, Tonga; Transjordan once independent | Emperor, Khedive, Maharaja, Princess, Prince | King or Queen |
+| Transjordan as a mandate; Kuwait and Qatar | Prince; none and Emir | Emir; Sheikh |
+| Czechoslovakia, Finland, Indonesia, Lebanon, Poland, Switzerland, Syria, Vietnam | Chancellor | President |
+| Other parliamentary republics, except Germany and Austria | Chancellor | Prime Minister |
+| The occupiers' generals in Korea and East Germany; Haiti; Portugal | President; General; President | General; President; Prime Minister |
+
+- **A title follows the law, and for a stand-in the person.** A realm that becomes a republic takes the title of its new laws. Greece and
+  Belgium have a king again when the regent is gone, and Korea a president when the general is.
+- **Names leave the title out**, or the game would say King King George VI, and name a princess's son William Elizabeth: the last name is the
+  family's. `data/royal_names.csv` has the name shown. The leaders' tables keep the old form, because templates, `lifespans.csv` and
+  `married.csv` are keyed by it and saved games look it up. An heir's own children take the last name given there.
+- **A governor general has no children in line.** The game gives every monarchy an heir of the ruler's family. Someone of 58 made up by the
+  game waits for the post instead, in the realms, the two governors' colonies and the kingdoms led by a prime minister
+  (`te_late_start_governors_general`, every month).
+- **Left as they are:** Franco (Jefe), Stalin (Premier), Hoxha, Tito, Mao and Choibalsan (Chairman), the Sultan of Morocco, the Bey of Tunis,
+  the Hakim of Bahrain. De Gaulle is shown as Prime Minister, which he was as well as head of state. Laos's Prince Phetsarath keeps
+  his rank in his name, as his title is Prime Minister. Hungary stays a kingdom, as no event founds the republic of February 1, 1946.
 
 ## Forces: `data/forces/<group>.csv`
 

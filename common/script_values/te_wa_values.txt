@@ -23,6 +23,12 @@ te_wa_lost_gone = 0.5
 te_wa_least = 100
 # Of a giver's own weekly income, at 100 points of closeness
 te_wa_income_share = 0.04
+# An alliance or the like; a border with the attacker, whole from these relations with it
+te_wa_tie_points = 30
+te_wa_border_cold = -30
+# Ties that count for nothing, and the least that count whole
+te_wa_ties_none = 10
+te_wa_ties_full = 20
 # Its own credit left, in years: gives nothing at the first, all it would at the second
 te_wa_own_years_none = 2
 te_wa_own_years_full = 5
@@ -164,15 +170,34 @@ te_wa_worth = {
 }
 
 # ---- reading a giver. SCOPE: the giver; scope:te_wa_c, and scope:te_wa_e where there is an attacker ----
-# How close it is to the defender in this war, 0 to 100.
-te_wa_points = {
+# How much the attacker threatens it, 0 to 30: a border with a country it is on bad terms with (is_adjacent_to_country counts
+# sea coasts, so a neighbor alone means little), or its defense organization fears the attacker (te_io_danger_now).
+te_wa_threat = {
 	value = 0
-	add = {
-		value = "relations(scope:te_wa_c)"
-		divide = 2
+	if = {
+		limit = {
+			exists = scope:te_wa_e
+			is_adjacent_to_country = scope:te_wa_e
+		}
+		value = "relations(scope:te_wa_e)"
+		divide = te_wa_border_cold
 		min = 0
-		max = 40
+		max = 1
+		multiply = te_wa_tie_points
 	}
+	if = {
+		limit = {
+			exists = scope:te_wa_e
+			var:te_io_o_def ?= { var:te_io_tn ?= scope:te_wa_e }
+		}
+		min = 15
+	}
+}
+# What ties it to the defender in this war, 0 to 100.
+te_wa_ties = {
+	value = "relations(scope:te_wa_c)"
+	divide = 2
+	max = 40
 	if = {
 		limit = {
 			OR = {
@@ -183,21 +208,12 @@ te_wa_points = {
 					binds = scope:te_wa_c
 					any_scope_article = { te_md_is_guarantee = yes }
 				}
-				AND = {
-					exists = scope:te_wa_e
-					is_adjacent_to_country = scope:te_wa_e
-				}
 			}
 		}
-		add = 30
+		add = te_wa_tie_points
 	}
-	# Its own defense organization fears the attacker (te_io_danger_now)
-	else_if = {
-		limit = {
-			exists = scope:te_wa_e
-			var:te_io_o_def ?= { var:te_io_tn ?= scope:te_wa_e }
-		}
-		add = 15
+	else = {
+		add = te_wa_threat
 	}
 	if = {
 		limit = { exists = scope:te_wa_e }
@@ -226,6 +242,19 @@ te_wa_points = {
 	}
 	min = 0
 	max = 100
+}
+# Nobody pays for a country it hardly knows: the ties count for nothing up to 10, and whole from 20. In the first 2026 test game
+# 17 great and small powers sent a little each to one side of Sudan's war.
+te_wa_points = {
+	value = te_wa_ties
+	subtract = te_wa_ties_none
+	divide = {
+		value = te_wa_ties_full
+		subtract = te_wa_ties_none
+	}
+	min = 0
+	max = 1
+	multiply = te_wa_ties
 }
 # The War Aid it pays, to anyone.
 te_wa_pays_now = {
