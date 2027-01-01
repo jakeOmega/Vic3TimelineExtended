@@ -4711,6 +4711,7 @@
  te_war_aid_payment_article_short_desc:0 "[SOURCE_COUNTRY.GetNameNoFormatting] helps [TARGET_COUNTRY.GetNameNoFormatting] pay for its defense"
  te_war_aid_payment_desc:0 "Money sent to a country defending its own land."
  te_war_aid_payment_effects_desc:0 "• The target country gets back the 25 [concept_influence] that the money transfer costs it.\n• The payment is made, changed and ended by $te_war_aid$ each month. One canceled by a player's country that pays it is sent again while that country's pledge stands. If a player's country cancels one it receives, all $te_war_aid$ to it stops, and its friends don't offer again for a year."
+ te_we_boycotting:0 "#v We are boycotting this event.#!"
  te_we_off:0 "This game has no Cultural Hegemony."
  te_we_open:0 "Open World Events"
  te_we_standing:0 "When bids are next called"
