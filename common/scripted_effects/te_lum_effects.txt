@@ -29,7 +29,8 @@
 #                      and what it comes to in points; for ten years
 # On the country: te_lum_n_sci, te_lum_n_art, te_lum_n_star, te_lum_n_pio (how many live here),
 # te_lum_athlete (a star athlete does), te_lum_b_sci, te_lum_b_art, te_lum_b_star
-# (what they count for: a Kept In one is half, a laureate two), te_lum_b_pio (the
+# (what they count for: a Kept In one is half, a laureate two, and scientists past
+# two fall off, te_lum_falls), te_lum_b_pio (the
 # pioneers' Prestige, in percent), te_lum_b_astro, te_lum_b_phys (physicists for the bomb), te_lum_pa (an aviator, yearly),
 # te_lum_exp_c, te_lum_exp_n (the leader of the expedition under way, and how many
 # were completed when it left), te_lum_flew (our first flight has been marked), te_lum_mine (list,
@@ -1306,6 +1307,41 @@ te_lum_count = {
 						}
 					}
 					set_variable = { name = te_lum_alert value = scope:te_lum_counting }
+				}
+			}
+		}
+		te_lum_falls = { VAR = te_lum_b_sci }
+		te_lum_falls = { VAR = te_lum_fd_physicist }
+		te_lum_falls = { VAR = te_lum_fd_chemist }
+		te_lum_falls = { VAR = te_lum_fd_biologist }
+		te_lum_falls = { VAR = te_lum_fd_mathematician }
+		te_lum_falls = { VAR = te_lum_fd_physician }
+		te_lum_falls = { VAR = te_lum_fd_engineer }
+	}
+}
+
+# Each further scientist counts for less: the first two in full, x past them as
+# x / (1 + 0.21x), so ten count for about five (+25% research speed) and no number
+# for seven. Worked on the sum, not on each in turn: the count runs in the order
+# the player chose for the panel, which must not move the bonus. VAR is a sum
+# te_lum_count_one or te_lum_field_one made this pass. Scope: country.
+te_lum_falls = {
+	if = {
+		limit = { has_variable = $VAR$ }
+		if = {
+			limit = { var:$VAR$ > te_lum_full }
+			set_variable = {
+				name = $VAR$
+				value = {
+					value = var:$VAR$
+					subtract = te_lum_full
+					divide = {
+						value = var:$VAR$
+						subtract = te_lum_full
+						multiply = te_lum_fall_rate
+						add = 1
+					}
+					add = te_lum_full
 				}
 			}
 		}

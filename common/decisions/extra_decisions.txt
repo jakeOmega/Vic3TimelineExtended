@@ -105,6 +105,11 @@ secularization_campaign = {
 imperial_federation_act_iron_fist = {
 	is_shown = {
 		has_journal_entry = je_colonial_empire
+		# One-shot: the entry concludes on this variable, but only at its next
+		# update, and each further take would stack the permanent modifier. A
+		# revolution's winner inherits the variable (and the modifier is put
+		# back from it, decol_repair_after_civil_war).
+		NOT = { has_variable = imperial_federation_taken }
 	}
 
 	possible = {
@@ -189,6 +194,7 @@ imperial_federation_act_iron_fist = {
 imperial_federation_act_civilizing_mission = {
 	is_shown = {
 		has_journal_entry = je_colonial_empire
+		NOT = { has_variable = imperial_federation_taken } # one-shot, as the Iron-Fist Act above
 	}
 
 	possible = {

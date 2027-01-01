@@ -62,7 +62,7 @@ principle_internal_trade_4 = {
 		building_port_throughput_add = 0.1
 		country_port_connection_cost_mult = -0.25
 		country_enactment_success_chance_law_ministry_of_commerce_add = 0.1
-		country_institution_cost_institution_ministry_of_commerce_mult = -0.5
+		country_institution_cost_institution_ministry_of_commerce_mult = -0.4
 	}
 
 	power_bloc_modifier = {
@@ -97,7 +97,7 @@ principle_internal_trade_5 = {
 		building_port_throughput_add = 0.1
 		country_port_connection_cost_mult = -0.25
 		country_enactment_success_chance_law_ministry_of_commerce_add = 0.1
-		country_institution_cost_institution_ministry_of_commerce_mult = -0.5
+		country_institution_cost_institution_ministry_of_commerce_mult = -0.4
 	}
 
 	power_bloc_modifier = {
@@ -135,7 +135,7 @@ principle_market_unification_4 = {
 
 	member_modifier = {
 		state_infrastructure_mult = 0.2
-		country_institution_cost_institution_ministry_of_commerce_mult = -0.5
+		country_institution_cost_institution_ministry_of_commerce_mult = -0.4
 		country_ship_group_supply_ships_construction_efficiency_add = 0.1
 	}
 
@@ -175,7 +175,7 @@ principle_market_unification_5 = {
 
 	member_modifier = {
 		state_infrastructure_mult = 0.3
-		country_institution_cost_institution_ministry_of_commerce_mult = -0.5
+		country_institution_cost_institution_ministry_of_commerce_mult = -0.4
 		country_ship_group_supply_ships_construction_efficiency_add = 0.1
 	}
 
@@ -629,7 +629,7 @@ principle_external_trade_4 = {
 		country_interest_tier_pervasive_trade_advantage_mult = 0.15
 		country_interest_tier_hegemonic_trade_advantage_mult = 0.2
 		country_enactment_success_chance_law_ministry_of_commerce_add = 0.1
-		country_institution_cost_institution_ministry_of_commerce_mult = -0.5
+		country_institution_cost_institution_ministry_of_commerce_mult = -0.4
 		country_influence_add = 100
 		goods_input_merchant_marine_mult = -0.25
 	}
@@ -664,7 +664,7 @@ principle_external_trade_5 = {
 		country_interest_tier_hegemonic_trade_advantage_mult = 0.4
 		country_max_companies_add = 1
 		country_enactment_success_chance_law_ministry_of_commerce_add = 0.1
-		country_institution_cost_institution_ministry_of_commerce_mult = -0.5
+		country_institution_cost_institution_ministry_of_commerce_mult = -0.4
 		country_influence_add = 150
 		goods_input_merchant_marine_mult = -0.30
 	}
@@ -2178,7 +2178,7 @@ principle_education_3 = {
 	member_modifier = {
 		state_education_access_add = 0.05
 		country_institution_size_change_speed_institution_schools_mult = 0.5
-		country_institution_cost_institution_schools_mult = -0.5
+		country_institution_cost_institution_schools_mult = -0.4
 		country_disallow_law_no_schools_bool = yes
 		country_enactment_success_chance_law_compulsory_primary_school_add = 0.2
 		state_assimilation_mult = 0.05
@@ -2216,7 +2216,7 @@ principle_education_4 = {
 	member_modifier = {
 		# Modifiers from previous level(s)
 		country_institution_size_change_speed_institution_schools_mult = 0.5
-		country_institution_cost_institution_schools_mult = -0.5
+		country_institution_cost_institution_schools_mult = -0.4
 		country_disallow_law_no_schools_bool = yes
 		country_enactment_success_chance_law_compulsory_primary_school_add = 0.2
 
@@ -2268,7 +2268,7 @@ principle_education_5 = {
 	member_modifier = {
 		# Modifiers from previous level(s)
 		country_institution_size_change_speed_institution_schools_mult = 0.5
-		country_institution_cost_institution_schools_mult = -0.5
+		country_institution_cost_institution_schools_mult = -0.4
 		country_disallow_law_no_schools_bool = yes
 		country_enactment_success_chance_law_compulsory_primary_school_add = 0.2
 		state_education_access_add = 0.1
@@ -3430,7 +3430,7 @@ principle_healthcare_5 = {
 
 	member_modifier = {
 		# Modifiers from previous level(s)
-		country_institution_cost_institution_health_system_mult = -0.5
+		country_institution_cost_institution_health_system_mult = -0.4
 		state_medical_diffusion_add = 0.1
 		state_malaria_control_add = 0.5
 		country_family_policy_upkeep_mult = -0.3

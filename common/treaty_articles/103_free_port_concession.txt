@@ -33,9 +33,8 @@ free_port_concession = {
 	source_modifier = {
 	}
 
-	target_modifier = {
-		country_prestige_mult = 0.03
-	}
+	# The target's prestige is te_ta_concessions, from te_treaty_amounts.1: each
+	# further state adds less. It was a flat +3% a state until 2027-01-01.
 
 	visible = {
 		always = yes
@@ -85,6 +84,12 @@ free_port_concession = {
 	}
 
 	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_ta_concessions_tt
+		hidden_effect = {
+			scope:article_options ?= {
+				target_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
 		scope:article_options = {
 			if = {
 				limit = { exists = input_state }

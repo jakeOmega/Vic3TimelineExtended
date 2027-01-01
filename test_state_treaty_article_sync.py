@@ -132,8 +132,9 @@ class StateInputArticleRoster(unittest.TestCase):
                 force = _body(articles[name], "on_entry_into_force")
                 self.assertIn(effect, force)
                 self.assertFalse(_modifiers_added(force), "a one-shot article adds no modifier")
+                # A break may cost the receiver relations and infamy (test_treaty_exploits.py), never touch the state.
                 for hook in ("on_break", "on_withdrawal"):
-                    self.assertEqual(_body(articles[name], hook).strip(), "", hook)
+                    self.assertNotIn("input_state", _body(articles[name], hook), hook)
 
 
     def test_a_live_article_leaves_nothing_on_the_state(self):

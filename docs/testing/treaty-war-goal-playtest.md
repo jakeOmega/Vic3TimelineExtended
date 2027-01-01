@@ -31,6 +31,12 @@ already has (`company_valid_trigger`).
 | **No empty demands.** Watch AI plays and wars for a while (observer, or a save where great powers fight), and hover each enforce goal. | No Forced Disarmament of a country with under 10 battalions and flotillas and no arms industry; no Free Port Concession in a state without a port or in the demander's own market; no Religious Mission Rights in a state of the missionary's faith; no Minority Protection where the protector's people and faith aren't discriminated; no Seize or Disband Company of a company under 5 levels; no Emissions Reduction of a country under 1% of world emissions; no Imposed Currency Peg of a pegged country, nor Debt Receivership of one already under a receivership. Forced Disarmament, Free Port and Emissions Reduction fall mostly on large economies. | As Privatization's "No empty demands": the engine ignores `wargoal_score_multiplier` for goals added to a running play, and the fix is a large negative `inherent_accept_score` term for the demander when the weight is 0. |
 | **Still demanded where it matters.** A great-power AI at war with a rival that has a large army, or with an Agrarian neighbor whose border state holds Barracks. | The AI sometimes adds Forced Disarmament or a Demilitarized Zone, as before. | `scope:source_country` or `scope:target_country` isn't bound where the engine reads the weights, so they are 0 for everyone. The nuclear and Privatization weights read the same scopes: drop the fields from every article together and keep the `possible` tests. |
 
+## Breaking a one-off treaty (2027-01-01)
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The receiver pays.** Get a colony (or a company) by a treaty with a binding period and a Money Transfer the other way, then hover the break button. | The penalties list the article's own infamy and relations beside the Money Transfer's. The giver's side of the same treaty lists none for the article. | `scope:target_country` isn't bound in `on_break`: read `scope:article_options.target_country`, as Renunciation of War does. |
+
 ## Renunciation of War (2026-12-25)
 
 A country bound by the article starts no diplomatic play and joins no side that started one

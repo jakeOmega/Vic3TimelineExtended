@@ -2339,7 +2339,7 @@ charter reforms' own teeth), §5.3 (convention regimes, the ICC indictment), §7
       `country_greenhouse_gas_emissions_mult` counts). It gets −8% × E emissions and −2% × E
       heavy-industry throughput. A low emitter (no market to lead, or under 2%) gets adaptation
       aid: a fifth of the `global_warming` modifier's harm per degree, inverted, × the anomaly ×
-      E. `has_emissions_reduction_treaty` is left to the treaty article that owns it.
+      E. The Emissions Reduction treaty's repeal lock is left to the article.
     - **NPT:** threshold states (running `je_nuclear_program` with no bomb) get
       `country_nuclear_program_progress_mult` −0.25 × E. States without the bomb get the
       security guarantee, `state_nuclear_weapon_defense_chance_add` +0.05 × E.
@@ -3425,7 +3425,7 @@ but its effect is multiplied by `E` and it names who pays.
 
 | Convention | Winners | Losers / cost | Hook |
 |---|---|---|---|
-| **Climate (UNEP)** | vulnerable, low-emission states: less warming damage | high emitters: a binding `country_greenhouse_gas_emissions_mult` cut, paid in industrial output | Emissions read the **market leader's** modifier only (`gw_emission_multiplier_script_value`), so the accord must bind at market-leader level. It can also set `has_emissions_reduction_treaty`, which locks policy repeal |
+| **Climate (UNEP)** | vulnerable, low-emission states: less warming damage | high emitters: a binding `country_greenhouse_gas_emissions_mult` cut, paid in industrial output | Emissions read the **market leader's** modifier only (`gw_emission_multiplier_script_value`), so the accord must bind at market-leader level. Repeal is locked only by an Emissions Reduction treaty in force (`gw_bound_by_emissions_treaty`) |
 | **NPT (IAEA)** | non-nuclear states get a security guarantee | nuclear-threshold states: inspections apply `country_nuclear_program_progress_mult` −(0.25 × `E`); at Supranational, a non-signatory proliferator is an automatic sanctions case | the nuclear system's modifier types; strike effects for the order pillar |
 | **Law of the Sea (ITLOS)** | coastal and trading states: port connection cost, a merchant-marine throughput edge | naval powers lose freedom of action; **pirates**: vanilla `country_piracy_income_add` and `character_piracy_goods_capacity_mult` cut for members; piracy counts toward the dossier | vanilla piracy (`non_piracy_agreement` / `abandon_piracy` articles) |
 | **Human rights (UNHRC)** | acceptance, as today, × `E` | members holding ethnostate, slavery or outlawed-dissent laws: standing and legitimacy pressure; authoritarian interest groups dislike it | law triggers; `ig_approval_effect` |
