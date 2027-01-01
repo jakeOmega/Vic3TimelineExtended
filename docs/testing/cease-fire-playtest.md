@@ -57,19 +57,28 @@ In all three games:
 
 - **Still untested**: the offer itself (the diplomatic action, its text and an AI's answer), allies that are asked, and the world war rule.
 
+## The game of 2027-01-01
+
+Four staged wars from February to July 1836, on the laptop (setups and steps: `docs/testing/probes/cease_fire_2027_01_01/`). No self-check was BROKEN and no error
+named these files.
+
+- **No infamy is refunded as `end_play` drops a goal**: Russia stood at 7.89 before and the day after, and paid nothing more for Tabriz, which its goal had paid for.
+  A goal that script gives costs infamy like any other.
+- **A third country's goal keeps the land**: Savoy, held by France and wanted by Austria in a war of its own, would have stayed, and the offer said so.
+- **The offer reads well**: the states, the infamy, the line that stays, and the AI's reasons, which add up to the wish. (Its closing text promised a line in every
+  case. Mended, not seen again.)
+- **An ally with the larger army is asked**: Britain, fighting for Greece. It refused, the war went on, and nothing was left pending. Fourteen of its colonies were
+  listed with it. Mended: a subject isn't asked when its overlord fights there too. Not seen again.
+- **A play against a puppet names the overlord as its target** (Prussia's on Luxembourg: the Netherlands).
+- The wishes: Sardinia toward France -20, France -120, Persia toward Russia -61, Russia -53.
+
 ## Questions for the next game
 
-The changes of 2027-01-01 (`cease_fire_lines.md` § "What the search for edge cases changed") rest on the script and the base game's files alone. In the order of what they could change:
-
-1. **Is infamy refunded as the war ends?** `TE_CFL signing` logs each signer's infamy just before `end_play`, `TE_CFL day_after` the day after. If a country with a
-   war goal on land it keeps gets half of that goal's infamy back, it pays half a conquest for it: then bill the other half in `te_cfl_take_land`.
-2. **Does an AI offer now, and how often?** Offers, answers and lines in each decade from 1836. The aim is under "What the AI does" below.
-3. **The offer itself**, never opened in a game: each of its lines reads well, and the AI's answer lists its reasons, with no raw key.
-4. **An ally with the larger army, or an overlord**, is listed and asked (`TE_CFL ally`, `must_agree=1`).
-5. **An attacked puppet**: who is the target of the play, it or its overlord, so who can be offered an armistice?
-6. **A third country's goal**: stage a war of A on B and one of C on B for a state that A occupies. A's armistice leaves that state with B, and C's war goes on with its goal.
-7. **Who controls a state** that two allies took together? Whoever it is, only a signer keeps it.
-8. **An older line through a divided people**: a second armistice logs `TE_CFL no_line`, and the first line's entry is still there.
+1. **Does an AI offer now, and how often?** Offers, answers and lines in each decade from 1836. The aim is under "What the AI does" below.
+2. **An older line through a divided people**: a second armistice logs `TE_CFL no_line`, and the first line's entry is still there. Staged, but France won that
+   war outright before the signing.
+3. **Land the taker had no goal for** costs the full infamy the offer names.
+4. **Who controls a state** that two allies took together? Whoever it is, only a signer keeps it.
 
 ## To look at
 
