@@ -59,6 +59,13 @@ WATCH_INTERVAL_S = 5.0    # between looks; a heartbeat is recorded at each
 # WATCH_RECORDING_S of the last heartbeat is refused.
 WATCH_MAX_INTERVAL_S = 10.0
 WATCH_LOOK_TRIES = 5      # failed looks in a row after which `watch` stops, recording no exit
+# On a PC whose paths.local.json has `"game_qa_patient_looks": true` (or VIC3_QA_PATIENT_LOOKS=1), a failed look is
+# tried again after each of these waits before it counts, and a retry that lists the games within PATIENT_LIMIT_S of
+# the look's start stands for it. Everywhere else one failed look holds the run. The owner's rule for the laptop,
+# 2027-01-01: they rarely play there, and one failure in 1,355 looks had held a run twice that day. The limit is under
+# what a game takes to start, load, write a save and close again, so none can come and go unseen inside it.
+PATIENT_WAITS_S = (1.0, 1.0, 2.0)
+PATIENT_LIMIT_S = 60.0
 # A `started` or `heartbeat` younger than this, with no `game_exited`: `watch` is still recording, and a
 # restore now would judge the game's exit writes against the last heartbeat. Three default intervals.
 WATCH_RECORDING_S = 15.0
@@ -69,7 +76,7 @@ WATCH_RESUME_GAP_S = 15.0
 # nobody looked whether another game ran.
 WATCH_FIRST_GAP_S = 120.0
 # The `watch` entries: a journal with one of them has been followed before, so a new `watch` is a resume.
-_WATCH_EVENTS = ("watching", "watch_resumed", "heartbeat", "look_failed", "other_game")
+_WATCH_EVENTS = ("watching", "watch_resumed", "heartbeat", "look_failed", "look_retried", "other_game")
 OTHER_AGAIN = "other_game_seen_again"   # an `other_game` listed at a later look (journaled once per game)
 UNCONFIRMED = "other_game_unconfirmed"  # an `other_game` that does not hold by itself (`_unconfirmed`, #2194)
 RELEASED = "owner_released"             # `release`: the owner judged the `other_game`s and failed looks before it
@@ -107,6 +114,7 @@ _PLAYSET_STAYS = (f"the playset this wrote into {PLAYSET_FILE} stays the run's u
                   "once no game is running, puts the owner's back")
 _VERDICTS = ("restored", "held")
 _sleep = time.sleep       # patched in tests
+_clock = time.monotonic   # patched in tests
 
 
 class UnknownSnapshotError(LookupError):
@@ -850,7 +858,9 @@ def cmd_watch(args) -> tuple[dict, int]:
 
     A look that fails, or that cannot read the run's game's start time, is not
     taken for an exit: `watch` looks again, and after WATCH_LOOK_TRIES such
-    looks in a row it stops without recording one. A look that finds the game
+    looks in a row it stops without recording one. On a PC set to patient looks
+    (PATIENT_WAITS_S) a failed look is first tried again at once; a retry that
+    works stands for it, journaled `look_retried`, which holds nothing. A look that finds the game
     gone after a failed look since the last heartbeat records no exit either:
     the game may have exited at any time in that stretch, and someone may have
     played since.
@@ -955,6 +965,7 @@ class _Looks:
         self.watch = 1 + sum(1 for e in journal if e.get("event") in ("watching", "watch_resumed"))
         self.number = 0
         self.activity = force.LogActivity(snap, user) if user is not None else None
+        self.waits = PATIENT_WAITS_S if _patient_looks() else ()
 
     def mark(self) -> dict:
         """The fields of each entry of a look: this run of `watch` by its number and its process (two run by hand at
@@ -965,17 +976,16 @@ class _Looks:
         """The running games, or None (journaled as `look_failed`) when the look failed, or when it lists the run's
         game's pid with a start time it could not read (that may still be the run's game). Each game in the listing
         other than the run's is recorded as `other_game` the first time it is seen, and as OTHER_AGAIN the first
-        time it is seen at a later look."""
+        time it is seen at a later look. With patient looks a failed listing is tried again first (`_list`)."""
         self.number += 1
         mark = self.mark()
         if self.activity is not None:
             self.activity.look()            # never raises: a record it cannot write is `stop --force`'s refusal
-        try:
-            games = gate.list_games()
-        except gate.GateError as exc:
-            _record(self.snap, "look_failed", why=f"the process listing failed: {str(exc)[:200]}", **mark)
-            return None
         unknown_self = gate.ProcId(self.proc.pid, gate.UNKNOWN_START)
+        games, why = self._list(unknown_self, mark)
+        if games is None:
+            _record(self.snap, "look_failed", why=why, **mark)
+            return None
         for game in games:
             if game == self.proc or game == unknown_self:
                 continue
@@ -987,9 +997,44 @@ class _Looks:
                 _record(self.snap, OTHER_AGAIN, pid=game.pid, created=game.created, **mark)
                 self.again.add(key)
         if unknown_self in games:
-            _record(self.snap, "look_failed", why=f"the start time of pid {self.proc.pid} could not be read", **mark)
+            _record(self.snap, "look_failed", why=why, **mark)
             return None
         return games
+
+    def _list(self, unknown_self: gate.ProcId, mark: dict) -> tuple[list[gate.ProcId] | None, str]:
+        """One look's listing and why it failed ("" when it did not): None when no listing finished, or one that holds
+        the run's game with no start time. A failure is tried again after each of `self.waits`; the first good listing
+        within PATIENT_LIMIT_S of the look's start is the look's, journaled `look_retried` with the first failure. A
+        process with no start time but another pid is no failure: it is recorded as another game, as ever."""
+        began, tries, first = _clock(), 0, ""
+        while True:
+            tries += 1
+            games = None
+            try:
+                games = gate.list_games()
+                why = f"the start time of pid {self.proc.pid} could not be read" if unknown_self in games else ""
+            except gate.GateError as exc:
+                why = f"the process listing failed: {str(exc)[:200]}"
+            first = first or why
+            took = _clock() - began
+            if not why and tries > 1:
+                if took > PATIENT_LIMIT_S:
+                    return None, f"{first}; it worked again only after {took:.0f} s"
+                _record(self.snap, "look_retried", why=first, tries=tries, took_s=round(took, 1), **mark)
+            if not why or tries > len(self.waits) or took > PATIENT_LIMIT_S:
+                return games, why
+            _sleep(self.waits[tries - 1])
+
+
+def _patient_looks() -> bool:
+    """Whether this PC is set to try a failed look again (PATIENT_WAITS_S). Unset or unreadable: no."""
+    import path_constants
+
+    try:
+        value = path_constants._resolve("game_qa_patient_looks", "VIC3_QA_PATIENT_LOOKS", optional=True)
+    except Exception:
+        return False
+    return value is True or str(value).strip().lower() in ("1", "true", "yes")
 
 
 def _key(entry: dict) -> tuple[str, str]:

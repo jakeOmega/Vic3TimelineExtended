@@ -55,7 +55,7 @@ stops the day the Papal States fall; it stays for a country without a Standing.
   costs 20, ending it early 15. Once a council has said that a state can be separate from the Church (`te_io_ch_hold_council`, a global flag, until another says otherwise) it stands under any law but State Atheism, as after the
   Second Vatican Council, and takes 10 authority and gives 5 Standing instead of 50 and 10 (`te_io_ch_pact_cost`, `te_io_ch_pact_gain`); 50 is still the least. A later start calls the effect in its set-up.
 - **Missions** (`te_io_ch_gf`): a thousandth of GDP a year, until stopped. In the budget's Breakdown
-  it is part of Cultural Hegemony's spending.
+  it is part of International Organizations.
 - **The AI** signs where its Standing is below 45 or it holds Rome, with 100 authority free (2% a month), and gives to the missions with two years'
   cost in reserve (1% a month), stopping when its reserves run out. A gift out of
   savings, so it asks for gold, where a member's share of a bill goes by debt (`te_io_sa_means`).

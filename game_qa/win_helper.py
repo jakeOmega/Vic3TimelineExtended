@@ -60,6 +60,14 @@ window is there (its file name alone), whether a screen saver runs, and the
 name of the desktop that takes the input (`Default`, unless a saver, the lock
 screen or an elevation prompt has its own). With `keep_awake` it also asks
 Windows to keep the display on until this helper ends; no setting is changed.
+With `wake` it ends a running screen saver first, and from then on so does every
+request that needs the screen (`NEEDS_SCREEN`), before anything else: a small
+move of the mouse there and back, then Shift, then, only for a window that is a
+Windows screen saver's own (a `.scr` program), the close message Windows itself
+sends one. Each is tried only while the saver is still up. The moves and the key
+are the helper's own input, noted in `SENT_FILE` like the rest, so a guard does
+not take them for a person. What does not end is `screen_away`, with nothing of
+the request done. The lock screen is never touched.
 """
 from __future__ import annotations
 
@@ -82,6 +90,11 @@ from datetime import datetime, timedelta, timezone
 LOOPBACK = "127.0.0.1"
 ALLOWANCE_MS = 50           # input this soon after our own key-up is still ours
 SENT_FILE = "te_qa_last_sent_input.json"      # in the temp folder; person_guard.ps1 reads it
+SAVER_TRY_MS = 800            # how long each way of ending a screen saver is given before the next
+SAVER_POLL_MS = 100
+SAVER_SETTLE_MS = 500         # after it has gone, for the windows under it to be drawn again
+NUDGE_PIXELS = 60             # a screen saver ignores a move of a few pixels
+SCAN_LSHIFT = 0x2A
 SENT_KEPT = 100              # how many requests that sent input it lists
 DEFAULT_MAX_WIDTH = 1600
 DEFAULT_RECV_TIMEOUT_MS = 1000
@@ -96,6 +109,7 @@ CLICK_HOLD_MS = 60            # between the button going down and up
 
 INPUT_MOUSE = 0
 INPUT_KEYBOARD = 1
+MOUSEEVENTF_MOVE = 0x0001
 MOUSEEVENTF_LEFTDOWN = 0x0002     # not the keyboard flags below, whose values these share
 MOUSEEVENTF_LEFTUP = 0x0004
 MOUSEEVENTF_WHEEL = 0x0800
@@ -289,6 +303,7 @@ class State:
         self.last_sent_tick: int | None = None      # tick at which it last sent a key (None: never)
         self.last_foreign_tick: int | None = None   # tick of the latest input it did not send
         self.helper_cursor: tuple[int, int] | None = None     # where its last click left the cursor, in screen pixels
+        self.wake_saver = False     # end a screen saver before a request that needs the screen (`desk` with `wake`)
         self.sock = None                            # the TCP relay's connection, if open
 
 
@@ -653,11 +668,53 @@ def _op_presence(req, backend, state):
             "helper_cursor": None if mine is None else list(mine)}
 
 
+def _saver_up(backend) -> bool:
+    """Whether a screen saver has the screen: Windows says one runs, or the program in front is one (`.scr`; one
+    started by hand may not set Windows' flag)."""
+    return backend.screensaver_running() or (backend.front_program() or "").lower().endswith(".scr")
+
+
+def _end_saver(backend, state: State) -> bool:
+    """End a running screen saver (the module docstring has the ways, in order); whether none is up afterwards. Every
+    input sent is recorded as the helper's own. One way failing (input blocked) leaves the next to try."""
+    if not _saver_up(backend):
+        return True
+    _observe(backend, state)
+    for way in (backend.nudge_mouse, backend.tap_shift, backend.close_saver):
+        try:
+            way()
+        except OSError:
+            pass
+        finally:
+            if way != backend.close_saver:
+                state.last_sent_tick = backend.tick()
+        for _ in range(SAVER_TRY_MS // SAVER_POLL_MS):
+            backend.sleep(SAVER_POLL_MS)
+            if not _saver_up(backend):
+                backend.sleep(SAVER_SETTLE_MS)
+                return True
+    return False
+
+
+def _need_screen(backend, state: State) -> None:
+    """For a request in NEEDS_SCREEN, once `desk` was asked to `wake`: no screen saver is up, or `screen_away`, whose
+    fields say that nothing of the request went out."""
+    if state.wake_saver and not _end_saver(backend, state):
+        raise _Refusal("screen_away", "a screen saver is up (in front: %s) and did not end"
+                       % (backend.front_program() or "unknown"), steps_done=0, chars_sent=0, notches_done=0,
+                       pressed=False)
+
+
 def _op_desk(req, backend, state):
+    woke = False
+    if req.get("wake") is True:
+        state.wake_saver = True
+        woke = _saver_up(backend) and _end_saver(backend, state)
     if req.get("keep_awake") is True:
-        backend.keep_awake()
-    return {"front": backend.front_program(), "screensaver": backend.screensaver_running(),
-            "desktop": backend.input_desktop()}
+        # A display kept on may keep the saver away for good, so a run that lets one come up keeps only the PC awake.
+        backend.keep_awake(display=not state.wake_saver)
+    return {"front": backend.front_program(), "screensaver": _saver_up(backend),
+            "desktop": backend.input_desktop(), "woke": woke}
 
 
 def _op_cpu(req, backend, state):
@@ -783,6 +840,10 @@ _OPS = {
 }
 
 
+# The requests that read the screen or send input: with a screen saver up they would see it, or be lost to it.
+NEEDS_SCREEN = frozenset({"focus", "keys", "click", "wheel", "drag", "move", "presence", "screenshot"})
+
+
 def handle(req, backend, state: State) -> dict:
     """One request to one reply. Never raises: a backend failure becomes `backend_error`."""
     rid = req.get("id") if isinstance(req, dict) else None
@@ -793,6 +854,8 @@ def handle(req, backend, state: State) -> dict:
         fn = _OPS.get(op) if isinstance(op, str) else None
         if fn is None:
             raise _Refusal("unknown_op", "unknown op %r" % (op,))
+        if op in NEEDS_SCREEN:
+            _need_screen(backend, state)
         return {"id": rid, "ok": True, **fn(req, backend, state)}
     except _Refusal as r:
         out = {"id": rid, "ok": False, "error": r.code}
@@ -806,8 +869,17 @@ def handle(req, backend, state: State) -> dict:
 
 def note_sent(sent: list[list[int]], folder: str | None = None) -> None:
     """Write when the helper itself sent input, [from, to] in ticks a request, where a guard can read it, whole or not
-    at all."""
+    at all. What another helper noted there (`wake-screen` beside a session) is kept, except what is later than our
+    latest: that is from before Windows last started."""
     path = os.path.join(folder or tempfile.gettempdir(), SENT_FILE)
+    try:
+        with open(path, encoding="ascii") as f:
+            others = [[int(a), int(b)] for a, b in json.load(f)["sent"]]
+    except (OSError, ValueError, KeyError, TypeError):
+        others = []
+    latest = max(b for _a, b in sent)
+    sent = sorted([list(w) for w in sent] + [w for w in others if w not in sent and w[1] <= latest],
+                  key=lambda w: w[1])[-SENT_KEPT:]
     with open(path + ".new", "w", encoding="ascii") as f:
         json.dump({"sent": sent}, f)
     os.replace(path + ".new", path)
@@ -888,6 +960,8 @@ class WindowsBackend:
     DESKTOP_READOBJECTS = 0x0001
     UOI_NAME = 2
     ES_AWAKE = 0x80000003                   # ES_CONTINUOUS | ES_DISPLAY_REQUIRED | ES_SYSTEM_REQUIRED
+    ES_AWAKE_SCREEN_FREE = 0x80000001       # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+    WM_CLOSE = 0x0010
 
     def __init__(self) -> None:
         self._user32 = ctypes.WinDLL("user32", use_last_error=True)
@@ -927,6 +1001,7 @@ class WindowsBackend:
         sig(u.IsIconic, i32, ptr)
         sig(u.SendInput, uint, uint, c.POINTER(INPUT), i32)
         sig(u.keybd_event, None, c.c_ubyte, c.c_ubyte, u32, c.c_size_t)
+        sig(u.PostMessageW, i32, ptr, uint, c.c_size_t, c.c_ssize_t)
         sig(u.SetCursorPos, i32, i32, i32)
         sig(u.GetCursorPos, i32, c.POINTER(POINT))
         sig(u.WindowFromPoint, ptr, POINT)
@@ -1153,9 +1228,34 @@ class WindowsBackend:
         finally:
             self._user32.CloseDesktop(desktop)
 
-    def keep_awake(self) -> None:
-        """Keep the display on for as long as this thread, the helper's only one, lives."""
-        self._kernel32.SetThreadExecutionState(self.ES_AWAKE)
+    def keep_awake(self, display: bool = True) -> None:
+        """Keep the PC awake, and with `display` the display on, for as long as this thread, the helper's only one,
+        lives."""
+        self._kernel32.SetThreadExecutionState(self.ES_AWAKE if display else self.ES_AWAKE_SCREEN_FREE)
+
+    def nudge_mouse(self) -> None:
+        """Move the mouse NUDGE_PIXELS and back as a hand would (SendInput, which a screen saver sees), and leave the
+        cursor where it was."""
+        try:
+            at = self.cursor_pos()
+        except OSError:
+            at = None
+        try:
+            for turn in (NUDGE_PIXELS, -NUDGE_PIXELS):
+                self._send_mouse_input(MOUSEEVENTF_MOVE, dx=turn, dy=turn)
+                time.sleep(0.05)
+        finally:
+            if at is not None:
+                self._user32.SetCursorPos(*at)
+
+    def tap_shift(self) -> None:
+        self.send_scan(SCAN_LSHIFT)
+
+    def close_saver(self) -> None:
+        """Ask the window in front to close, only if its program is a Windows screen saver (`.scr`)."""
+        hwnd = self._user32.GetForegroundWindow()
+        if hwnd and (self.front_program() or "").lower().endswith(".scr"):
+            self._user32.PostMessageW(hwnd, self.WM_CLOSE, 0, 0)
 
     # -- input
 
@@ -1200,7 +1300,11 @@ class WindowsBackend:
     def send_mouse(self, flags: int, data: int = 0) -> None:
         """One mouse event (a MOUSEEVENTF_* flag) at the cursor, where it is; `data` is the wheel's turn
         (a multiple of WHEEL_DELTA, negative towards the user), 0 for a button."""
+        self._send_mouse_input(flags, data)
+
+    def _send_mouse_input(self, flags: int, data: int = 0, dx: int = 0, dy: int = 0) -> None:
         item = INPUT()
+        item.mi.dx, item.mi.dy = dx, dy
         item.type = INPUT_MOUSE
         item.mi.dwFlags = flags
         item.mi.mouseData = data & 0xFFFFFFFF     # a DWORD on the wire, read as a signed turn

@@ -429,10 +429,13 @@ class Console:
     # ---- keys
 
     def _call(self, fn, *args):
-        """A call of the helper, its errors as `ConsoleError("helper: <code>")`."""
+        """A call of the helper, its errors as `ConsoleError("helper: <code>")`; `screen_away` (a screen saver that
+        did not end, nothing sent) keeps its name."""
         try:
             return fn(*args)
         except HelperError as e:
+            if e.code == "screen_away":
+                raise ConsoleError("screen_away", e.detail) from e
             raise ConsoleError("helper: " + e.code, e.detail) from e
 
     def _require_window(self) -> Window:
@@ -514,8 +517,8 @@ class Console:
                 self._helper.keys(self._proc.pid, steps)
                 return
             except HelperError as e:
-                if e.code == "bad_text":
-                    raise ConsoleError("bad_text", e.detail) from e
+                if e.code in ("bad_text", "screen_away"):      # refused before the first step
+                    raise ConsoleError(e.code, e.detail) from e
                 if e.code != "not_foreground":
                     # It failed partway, and nothing says how far: the line may hold text, an Enter may have gone out.
                     if any("text" in step for step in steps):

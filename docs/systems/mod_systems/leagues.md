@@ -55,7 +55,7 @@ Motion 5, acting against a country, is here a campaign in it, for 60 months or u
 an outsider without the law, not decentralized or insignificant (`te_io_lg_target`), and need not be a rival. The movements there that
 want the law have +25% support, the law is 10% likelier to pass, and prestige falls by 3%, all times `te_io_lg_push`: strength x the
 members' share of the members' and target's GDP together. Each member pays a thousandth of its GDP a year (`te_io_mod_lgc`, in the
-budget's Cultural Hegemony row) and loses 15 relations with the target.
+budget's International Organizations row) and loses 15 relations with the target.
 
 The window's button is a second one on the same row (op 5 of `te_io_row_sgui`), since op 3 is hidden for a league.
 

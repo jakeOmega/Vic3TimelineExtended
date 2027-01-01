@@ -832,3 +832,10 @@ te_ls_note_rockets_kept = {
 	notification_type = feed
 	color = bad
 }
+
+te_ls_note_one_party = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
