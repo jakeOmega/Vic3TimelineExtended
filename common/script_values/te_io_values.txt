@@ -3159,3 +3159,10 @@ te_io_support_given = {
 	max = 25
 	round = yes
 }
+
+# Higher the sooner the motion is settled, for the alert's click (te_io_open_vote_sgui).
+# Scope: organization.
+te_io_vote_urgency = {
+	value = 0
+	subtract = var:te_io_ml  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
+}
