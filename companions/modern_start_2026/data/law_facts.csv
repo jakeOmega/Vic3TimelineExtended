@@ -1,0 +1,191 @@
+tag,leaving_age,competition,ministries,top_tax,tax_source,large_farms,farm_source,note
+ABU,18,yes,environment;science;culture;labor,0,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+AFG,16,no,environment;culture;labor;religion,20,te_pit_2026,no,,"Has an environment agency under the head of government, no environment ministry. No figure for farmland: taken to be small farms"
+AGO,15,yes,environment;science;culture;labor,25,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+ALB,15,yes,environment;culture,23,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+ALD,16,yes,environment;science;culture;labor;religion,35,te_pit_2026,6.7,owid_farm_sizes,
+ARA,15,yes,environment;culture;labor;religion,0,pwc_pit_2026,no,owid_farm_average,Farms average 16.7 ha (2000)
+ARG,18,yes,culture,35,pwc_pit_2026,yes,owid_farm_average,"Has a culture secretariat or commission under the head of government, no culture ministry. Farms average 582 ha (2000)"
+ARM,18,yes,environment;science;culture;labor,20,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+AST,17,yes,environment;science;culture;labor,45,pwc_pit_2026,yes,owid_farm_average,Farms average 3243 ha (2000)
+ATG,16,no,environment;science;culture;labor,0,wp_tax_rates,no,owid_farm_average,Farms average 0.4 ha (1980)
+AUS,18,yes,environment;science;culture;labor,55,pwc_pit_2026,15.1,estat_farm_sizes_2020,
+AZB,15,yes,environment;science;culture;labor,25,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+BAH,17,no,environment;culture;labor,0,pwc_pit_2026,0.0,owid_farm_sizes,
+BEL,18,yes,environment;science;culture;labor,50,pwc_pit_2026,29.5,estat_farm_sizes_2020,
+BEN,12,no,environment;science;culture;labor,35,wp_tax_rates,no,,No figure for farmland: taken to be small farms
+BGD,11,yes,environment;science;culture;labor;religion,30,pwc_pit_2026,no,owid_farm_average,Farms average 0.3 ha (2000)
+BHN,15,no,environment;labor;religion,0,pwc_pit_2026,no,owid_farm_average,Farms average 4.4 ha (1980)
+BHT,14,yes,environment;science;culture;labor,39,pwc_pit_2026,0.0,owid_farm_sizes,
+BHU,,no,labor,25,wp_tax_rates,no,,No figure for farmland: taken to be small farms
+BLZ,13,no,environment;science;culture;labor,25,wp_tax_rates,no,owid_farm_average,Farms average 23.0 ha (1980)
+BOL,18,no,environment;culture;labor,13,pwc_pit_2026,79.3,bo_census_2013,Census of 2013
+BOS,15,yes,,10,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+BRB,16,yes,environment;science;culture;labor,27.5,pwc_pit_2026,41.6,owid_farm_sizes,
+BRD,,no,environment;science;culture;labor,35,wp_tax_rates,no,,No figure for farmland: taken to be small farms
+BRU,15,no,culture;religion,0,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+BRZ,18,yes,environment;science;culture;labor,27.5,pwc_pit_2026,yes,owid_farm_average,Farms average 73 ha (2000)
+BST,13,no,environment;science;culture;labor,30,te_pit_2026,no,owid_farm_average,Farms average 1.4 ha (1990)
+BUG,13,yes,environment;science;labor,40,pwc_pit_2026,0.0,owid_farm_sizes,
+BUL,16,yes,environment;science;culture;labor,10,pwc_pit_2026,75.1,estat_farm_sizes_2020,
+BUR,10,no,environment;science;culture;labor;religion,25,pwc_pit_2026,0.0,owid_farm_sizes,
+BYE,17,yes,environment;science;culture;labor,13,te_pit_2026,90,wp_agriculture_belarus,Agricultural organizations
+CAF,16,no,environment;science;culture;labor,50,wp_tax_rates,no,owid_farm_average,Farms average 0.9 ha (1980)
+CAM,,no,environment;science;culture;labor;religion,20,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+CAN,16,yes,environment;science;culture;labor,54.8,pwc_pit_2026,yes,owid_farm_average,Farms average 273 ha (2000)
+CEY,16,yes,environment;science;culture;labor;religion,36,te_pit_2026,no,owid_farm_average,Farms average 0.5 ha (2000)
+CHI,15,yes,environment;science;culture;labor,45,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+CHL,18,yes,environment;science;culture;labor,40,pwc_pit_2026,yes,owid_farm_average,Farms average 84 ha (2000)
+CIV,16,no,environment;science;culture;labor,32,pwc_pit_2026,0.0,owid_farm_sizes,
+CLM,17,yes,environment;science;culture;labor,39,pwc_pit_2026,yes,oxfam_colombia,The largest 1% of holdings hold 81% of the land
+CMO,12,no,environment;science;culture;labor;religion,30,trbc_pit_2026,no,,No figure for farmland: taken to be small farms
+CMR,12,yes,environment;science;culture;labor,38.5,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+COG,16,no,environment;science;culture;labor,40,pwc_pit_2026,no,owid_farm_average,Farms average 1.0 ha (1980)
+COS,17,yes,environment;science;culture;labor;religion,25,pwc_pit_2026,no,owid_farm_average,Farms average 38.3 ha (1970)
+CPV,16,yes,environment;science;culture,27.5,pwc_pit_2026,no,owid_farm_average,Farms average 1.0 ha (2000)
+CRO,15,yes,environment;science;culture;labor,36,pwc_pit_2026,42.9,estat_farm_sizes_2020,
+CUB,15,no,environment;science;culture;labor,50,wp_tax_rates,no,,No figure for farmland: taken to be small farms
+CYP,15,yes,environment;science;culture;labor,35,pwc_pit_2026,20.7,estat_farm_sizes_2020,
+CZE,15,yes,environment;culture;labor,23,pwc_pit_2026,86.4,estat_farm_sizes_2020,
+DEN,16,yes,environment;science;culture;labor;religion,60.5,pwc_pit_2026,75.3,estat_farm_sizes_2020,
+DJI,16,no,environment;science;culture;labor;religion,30,trbc_pit_2026,no,,No figure for farmland: taken to be small farms
+DMA,17,no,environment;culture;labor,35,wp_tax_rates,9.6,owid_farm_sizes,
+DOM,18,yes,environment;science;culture;labor,25,pwc_pit_2026,no,owid_farm_average,Farms average 9.0 ha (1970)
+ECU,18,yes,environment;culture;labor,37,pwc_pit_2026,19.1,owid_farm_sizes,
+EGY,18,yes,environment;science;culture;labor;religion,27.5,pwc_pit_2026,0.0,owid_farm_sizes,
+ELS,16,yes,environment;science;culture;labor,30,pwc_pit_2026,no,owid_farm_average,Farms average 4.6 ha (1970)
+EOT,16,yes,environment;science;culture;labor;religion,30,pwc_pit_2026,10.6,owid_farm_sizes,
+ERI,14,no,environment;labor,33,trbc_pit_2026,no,,No figure for farmland: taken to be small farms
+EST,16,yes,environment;science;culture,22,pwc_pit_2026,80.0,estat_farm_sizes_2020,
+ETH,15,yes,environment;science;culture;labor,35,pwc_pit_2026,0.0,owid_farm_sizes,"Has an environment agency under the head of government, no environment ministry"
+FIN,18,yes,environment;science;culture;labor,52,pwc_pit_2026,43.3,estat_farm_sizes_2020,
+FJI,,yes,environment;culture;labor,39,pwc_pit_2026,22.4,owid_farm_sizes,
+FRA,16,yes,environment;science;culture;labor,45,pwc_pit_2026,67.8,estat_farm_sizes_2020,
+GAB,16,no,environment;science;culture;labor,35,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+GBR,16,yes,environment;science;culture;labor,45,pwc_pit_2026,75.0,estat_farm_sizes_2013,
+GEO,15,yes,environment;science;culture;labor,20,pwc_pit_2026,5.9,owid_farm_sizes,
+GER,19,yes,environment;science;culture;labor,45,pwc_pit_2026,61.7,estat_farm_sizes_2020,
+GHA,15,no,environment;science;culture;labor;religion,35,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+GIN,13,no,environment;science;culture;labor;religion,20,te_pit_2026,0.0,owid_farm_sizes,
+GMB,16,yes,environment;science;culture;labor,35,te_pit_2026,no,,No figure for farmland: taken to be small farms
+GNB,15,no,environment;science;culture;labor,20,trbc_pit_2026,no,owid_farm_average,Farms average 1.1 ha (1990)
+GNQ,13,no,environment;culture;labor,25,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+GRD,17,no,environment;culture;labor;religion,28,,0.0,owid_farm_sizes,Tax rate from memory
+GRE,15,yes,environment;culture;labor;religion,44,pwc_pit_2026,31.7,estat_farm_sizes_2020,
+GUA,16,yes,environment;science;culture;labor,7,pwc_pit_2026,8.0,owid_farm_sizes,"Has a research council or secretariat under the head of government, no science ministry"
+GUY,12,yes,culture;labor,35,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+HAI,12,no,environment;culture;labor;religion,30,wp_tax_rates,no,,No figure for farmland: taken to be small farms
+HON,17,yes,environment;culture;labor,25,pwc_pit_2026,0.0,owid_farm_sizes,
+HUN,17,yes,science;culture,15,pwc_pit_2026,65.0,estat_farm_sizes_2020,
+ICL,16,yes,environment;science;culture,46.3,pwc_pit_2026,98.6,estat_farm_sizes_2013,
+IDN,16,yes,environment;science;culture;labor;religion,35,pwc_pit_2026,0.0,owid_farm_sizes,
+IRE,16,yes,environment;science;culture;labor,40,pwc_pit_2026,27.5,estat_farm_sizes_2020,
+IRQ,12,yes,environment;science;culture;labor,15,pwc_pit_2026,no,owid_farm_average,Farms average 9.7 ha (1970)
+ISR,18,yes,environment;science;culture;labor;religion,50,pwc_pit_2026,no,owid_farm_average,Farms average 14.2 ha (1990)
+ITA,18,yes,environment;science;culture;labor,43,pwc_pit_2026,29.6,estat_farm_sizes_2020,
+JAM,12,yes,environment;science;culture;labor,30,pwc_pit_2026,9.2,owid_farm_sizes,
+JAP,15,yes,environment;science;culture;labor,45,pwc_pit_2026,0.0,owid_farm_sizes,
+KAZ,15,yes,environment;science;culture;labor,15,pwc_pit_2026,yes,,"No figure read: taken to be like Russia, with enterprises and farms of hundreds of hectares"
+KEN,18,yes,environment;culture;labor,35,pwc_pit_2026,no,owid_farm_average,Farms average 2.5 ha (1980)
+KNA,17,no,environment;labor,0,wp_tax_rates,no,,No figure for farmland: taken to be small farms
+KON,12,no,environment;science;culture;labor,40,pwc_pit_2026,no,owid_farm_average,Farms average 0.5 ha (1990)
+KOS,,yes,environment;science;culture;labor,10,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+KUW,15,yes,environment;science;culture;religion,0,pwc_pit_2026,no,,"Has an environment agency under the head of government, no environment ministry. No figure for farmland: taken to be small farms"
+KYR,16,yes,environment;science;culture;labor,10,wp_tax_rates,27.2,owid_farm_sizes,
+LAO,15,no,environment;culture,25,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+LAT,16,yes,environment;science;culture,36,pwc_pit_2026,63.8,estat_farm_sizes_2020,
+LBY,15,no,environment;science;culture;labor,10,pwc_pit_2026,no,owid_farm_average,Farms average 10.2 ha (2000)
+LCA,15,no,environment;science;culture;labor,30,pwc_pit_2026,0.0,owid_farm_sizes,
+LEB,16,no,environment;science;culture;labor,25,pwc_pit_2026,0.0,owid_farm_sizes,"Has a research council or secretariat under the head of government, no science ministry"
+LIB,12,no,environment;culture;labor,25,pwc_pit_2026,no,,"Has an environment agency under the head of government, no environment ministry. No figure for farmland: taken to be small farms"
+LIT,17,yes,environment;science;culture;labor,32,pwc_pit_2026,54.9,estat_farm_sizes_2020,
+LUX,16,yes,environment;science;culture;labor,42,pwc_pit_2026,63.2,estat_farm_sizes_2020,
+MAD,11,no,environment;science;culture;labor,20,pwc_pit_2026,no,owid_farm_average,Farms average 0.9 ha (2000)
+MAL,16,no,environment;science;culture;labor;religion,40,trbc_pit_2026,no,owid_farm_average,Farms average 3.3 ha (1980)
+MCR,14,no,environment;culture,10,,no,,Tax rate from memory. No figure for farmland: taken to be small farms
+MEX,18,yes,environment;science;culture;labor,35,pwc_pit_2026,no,owid_farm_average,Farms average 41.4 ha (1990)
+MGL,18,yes,environment;culture;labor,20,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+MHL,18,no,environment;culture;labor,12,wp_tax_rates,no,,No figure for farmland: taken to be small farms
+MKD,19,yes,environment;science;culture;labor,10,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+MLD,16,no,environment;culture;labor;religion,15,wp_tax_rates,no,,No figure for farmland: taken to be small farms
+MLT,16,yes,environment;science;culture;labor,35,pwc_pit_2026,0,estat_farm_sizes_2020,
+MLY,12,yes,environment;science;culture;labor;religion,30,pwc_pit_2026,yes,,No figure read: oil palm estates are taken to hold more than smallholders
+MOL,16,yes,environment;science;culture;labor,12,pwc_pit_2026,63.4,md_census_2011,Census of 2011
+MON,15,yes,environment;science;culture;labor,15,pwc_pit_2026,40.2,estat_farm_sizes_2013,
+MOR,15,yes,environment;science;culture;labor;religion,37,pwc_pit_2026,8.7,owid_farm_sizes,
+MOS,16,no,environment;science;culture;labor,25,wp_tax_rates,0.0,owid_farm_sizes,
+MOZ,,yes,environment;culture;labor;religion,32,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+MRT,15,no,environment;science;culture;labor;religion,40,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+MUS,17,yes,environment;science;culture;labor,20,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+MWI,14,yes,environment;science;culture;labor,40,te_pit_2026,no,owid_farm_average,Farms average 0.7 ha (1990)
+NEP,13,no,environment;science;culture;labor,36,wp_tax_rates,0.0,owid_farm_sizes,
+NER,,no,environment;science;culture;labor;religion,35,trbc_pit_2026,no,,No figure for farmland: taken to be small farms
+NET,18,yes,environment;science;culture;labor,49.5,pwc_pit_2026,26.7,estat_farm_sizes_2020,
+NIC,12,yes,environment;labor,30,pwc_pit_2026,23.9,owid_farm_sizes,
+NIG,15,yes,environment;science;culture;labor,25,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+NKO,18,no,environment;science;culture;labor,0,,no,,Tax rate from memory. No figure for farmland: taken to be small farms
+NMB,14,yes,environment;science;culture;labor,37,pwc_pit_2026,57,landportal_namibia,All of the usable farmland that is not communal
+NOR,16,yes,environment;science;culture;labor,39.8,pwc_pit_2026,13.7,estat_farm_sizes_2020,
+NRU,18,no,environment,20,,no,,Tax rate from memory. No figure for farmland: taken to be small farms
+NZL,16,yes,environment;science;culture;labor,39,pwc_pit_2026,yes,owid_farm_average,Farms average 223 ha (2000)
+OMA,16,yes,environment;science;culture;labor;religion,0,pwc_pit_2026,no,,"Has an environment agency under the head of government, no environment ministry. No figure for farmland: taken to be small farms"
+PAK,17,yes,environment;science;culture;labor;religion,45,pwc_pit_2026,0.0,owid_farm_sizes,
+PAL,16,no,environment;science;culture;labor;religion,15,pwc_pit_2026,no,,"Has an environment agency under the head of government, no environment ministry. No figure for farmland: taken to be small farms"
+PER,15,yes,environment;science;culture;labor;religion,35,wp_tax_rates,7.0,owid_farm_sizes,
+PEU,17,yes,environment;science;culture;labor,30,pwc_pit_2026,0.0,owid_farm_sizes,"Has a research council or secretariat under the head of government, no science ministry"
+PHI,18,yes,environment;science;culture;labor,35,pwc_pit_2026,0.0,owid_farm_sizes,"Has a culture secretariat or commission under the head of government, no culture ministry"
+PNM,15,yes,environment;science;culture;labor,25,pwc_pit_2026,35.6,owid_farm_sizes,"Has a research council or secretariat under the head of government, no science ministry"
+POL,15,yes,environment;science;culture;labor,36,pwc_pit_2026,23.2,estat_farm_sizes_2020,
+POR,18,yes,environment;science;culture;labor,53,pwc_pit_2026,58.3,estat_farm_sizes_2020,
+PPU,,yes,environment;science;culture;labor;religion,42,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+PRG,18,yes,environment;science;culture;labor,10,pwc_pit_2026,yes,owid_farm_average,"Has a culture secretariat or commission under the head of government, no culture ministry. Farms average 78 ha (1990)"
+QTR,18,yes,environment;culture;labor;religion,0,pwc_pit_2026,54.6,owid_farm_sizes,
+ROM,17,yes,environment;science;culture;labor,10,pwc_pit_2026,47.8,estat_farm_sizes_2020,
+RUS,18,yes,environment;science;culture;labor,22,te_pit_2026,61,wp_agriculture_russia,Corporate farms in 2013
+RWD,12,yes,environment;science;culture;labor,30,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+SAF,16,yes,environment;science;culture;labor,45,pwc_pit_2026,yes,za_census_2017,Commercial farms hold 46 million ha
+SDS,14,no,environment;science;culture;labor;religion,15,trbc_pit_2026,no,,No figure for farmland: taken to be small farms
+SEN,17,yes,environment;science;culture;labor,43,pwc_pit_2026,0.0,owid_farm_sizes,
+SER,15,yes,environment;science;culture;labor,20,pwc_pit_2026,0.0,owid_farm_sizes,
+SGP,12,yes,environment;science;culture;labor,24,pwc_pit_2026,no,,"Has a research council or secretariat under the head of government, no science ministry. No figure for farmland: taken to be small farms"
+SIA,15,yes,environment;science;culture;labor,35,pwc_pit_2026,0.0,owid_farm_sizes,
+SIL,15,no,environment;science;culture;labor,30,te_pit_2026,no,owid_farm_average,Farms average 1.6 ha (1980)
+SKO,15,yes,environment;science;culture;labor,45,pwc_pit_2026,no,owid_farm_average,Farms average 1.1 ha (1990)
+SLB,,no,environment;culture;labor;religion,40,trbc_pit_2026,no,,No figure for farmland: taken to be small farms
+SLO,15,yes,environment;science;culture;labor,50,pwc_pit_2026,7.6,estat_farm_sizes_2020,
+SLV,16,yes,environment;science;culture;labor,35,pwc_pit_2026,88.6,estat_farm_sizes_2020,
+SOM,14,no,environment;culture;labor;religion,18,wp_tax_rates,no,,No figure for farmland: taken to be small farms
+SPA,16,yes,environment;science;culture;labor,47,pwc_pit_2026,57.8,estat_farm_sizes_2020,
+SRN,13,no,environment;science;culture;labor,38,te_pit_2026,no,owid_farm_average,Farms average 7.5 ha (1980)
+STP,12,no,environment;science;culture;labor,25,trbc_pit_2026,no,,No figure for farmland: taken to be small farms
+SUD,14,no,science;culture;labor;religion,15,te_pit_2026,no,,No figure for farmland: taken to be small farms
+SWE,16,yes,environment;science;culture;labor,52,pwc_pit_2026,62.8,estat_farm_sizes_2020,
+SWI,15,yes,environment;science,43.2,pwc_pit_2026,1.6,estat_farm_sizes_2013,
+SWZ,13,yes,environment;culture;labor,33,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+SYC,17,yes,environment;culture;labor,15,te_pit_2026,no,,No figure for farmland: taken to be small farms
+SYR,15,no,environment;science;culture;labor;religion,22,te_pit_2026,no,owid_farm_average,Farms average 6.5 ha (1980)
+TCD,16,no,environment;science;culture,30,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+TGO,16,no,environment;science;culture;labor,35,trbc_pit_2026,no,owid_farm_average,Farms average 2.0 ha (2000)
+TJI,16,yes,environment;science;culture;labor,12,te_pit_2026,no,,No figure for farmland: taken to be small farms
+TLS,15,no,environment;science;culture,10,,no,,Tax rate from memory. No figure for farmland: taken to be small farms
+TNG,19,no,environment;labor,20,trbc_pit_2026,no,owid_farm_average,Farms average 2.6 ha (2000)
+TRC,18,no,environment;culture;labor,10,,no,,Tax rate from memory. No figure for farmland: taken to be small farms
+TSW,,yes,environment;science;culture;labor,25,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+TTO,12,yes,culture;labor,30,pwc_pit_2026,3.8,owid_farm_sizes,
+TUN,15,yes,environment;science;culture;labor;religion,40,pwc_pit_2026,no,owid_farm_average,Farms average 10.5 ha (2000)
+TUR,18,yes,environment;science;culture;labor,40,pwc_pit_2026,2.5,owid_farm_sizes,
+TVL,15,no,environment;labor,30,trbc_pit_2026,no,,No figure for farmland: taken to be small farms
+TWN,,yes,environment;science;culture;labor,40,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+TZA,14,yes,environment;science;culture;labor,30,pwc_pit_2026,no,owid_farm_average,Farms average 2.4 ha (2000)
+UKR,17,yes,environment;science;culture,18,pwc_pit_2026,yes,ua_farm_sizes_2020,"Enterprises of over 50 ha farm some 20 million ha, over half of the land farmed"
+URU,18,yes,environment;science;culture;labor,36,pwc_pit_2026,yes,owid_farm_average,"Has a research council or secretariat under the head of government, no science ministry. Farms average 287 ha (2000)"
+USA,18,yes,environment;science;culture;labor,37,pwc_pit_2026,yes,owid_farm_average,"Agencies under the president stand for environment (EPA), science (NSF, NASA) and culture (the National Endowments). Farms average 178 ha (2000)"
+UZB,18,yes,environment;science;culture;labor,12,pwc_pit_2026,no,,No figure for farmland: taken to be small farms
+VCT,17,no,environment;culture;labor,28,,0.0,owid_farm_sizes,Tax rate from memory
+VNM,15,yes,environment;science;culture;religion,35,pwc_pit_2026,no,owid_farm_average,Farms average 0.7 ha (2000)
+VNT,,no,environment,0,wp_tax_rates,no,,No figure for farmland: taken to be small farms
+VNZ,20,yes,environment;science;culture;labor,34,pwc_pit_2026,yes,owid_farm_average,Farms average 60 ha (2000)
+WSM,13,no,environment;culture;labor,27,te_pit_2026,0.0,owid_farm_sizes,
+YEM,15,yes,environment;science;culture;labor;religion,15,wp_tax_rates,0.0,owid_farm_sizes,
+ZIM,13,yes,environment;science;culture;labor,41.2,te_pit_2026,no,,No figure for farmland: taken to be small farms
+ZMB,14,yes,environment;science;culture;labor;religion,37,pwc_pit_2026,no,,No figure for farmland: taken to be small farms

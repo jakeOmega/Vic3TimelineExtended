@@ -52,7 +52,7 @@ What is in it:
 - **Companies:** 85 in `data/companies.csv`, handed their buildings by `build_economy.py` ([docs/companies_method.md](docs/companies_method.md)).
 - **Company flagships:** the 60 that stand, such as Apple Park and TSMC's Fab 18 (`data/flagships.csv`, written by
   `tools/build_flagships.py`; run it after `build_economy.py`; [docs/flagships_method.md](docs/flagships_method.md)).
-- **Armies and navies:** `data/forces/`, 168 countries with an army and about 45 with a navy, from published counts
+- **Armies and navies:** `data/forces/`, 168 countries with an army and 54 with a navy, from published counts
   ([docs/forces_method.md](docs/forces_method.md)). The armies fighting in Ukraine and Sudan start at the front. Each navy
   opens with the supply ships to put to sea (`data/supply_ships.csv`).
 - **Air forces:** 131 wings in 44 countries, one for each 100 combat aircraft (`data/air_forces.csv`), Military Bases for
@@ -65,7 +65,7 @@ What is in it:
 - **EU and NATO:** a union by treaty of 27 (the main mod's Diplomatic Framework) led by Germany, with a shared market and no new members before 2028.
   Leverage and the European Treaties modifier still hold it for 20 years, until a test game shows it can do without,
   whose euro members adopt the shared currency on the first day, and a
-  defense treaty between the United States and each NATO ally, Japan, South Korea, Australia and the Philippines.
+  defense treaty between the United States and each NATO ally, Japan, South Korea, Australia, the Philippines and Thailand.
 - **Wars:** Russia and Ukraine, and Sudan's two governments, are at war as the campaign opens.
 - **UN, climate, space and expectations:** the UN with its members, permanent five and conventions, 1.4 °C of warming, who did what
   in space, no collapse of today's overseas territories, and people who expect the living standards they have. Defense treaties
@@ -101,8 +101,8 @@ What is in it:
   content of the 1800s, with `common/journal_entries/` and `events/00_te_modern_start_retired_events.txt`
   ([docs/old_events_method.md](docs/old_events_method.md)).
 
-`common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (nine
-as the campaign opens, five in February, three in April 2026) and a census of every country each month of the first year
+`common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (eight
+as the campaign opens, three in February and eight in April 2026, one in January 2027) and a census of every country each month of the first year
 (`TE_MODERN_START census`). The forces' own file and event add one line as the campaign opens (the arsenals), one on January 6
 (the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The supply ships add one in April and in
 September, and the air forces and the rebellions one each in February, when the main mod has those systems on.
