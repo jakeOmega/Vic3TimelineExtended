@@ -1,0 +1,70 @@
+{
+ "te_ls_comecon.1.a": {
+  "en": "Found the council. They get their one vote each.",
+  "ru": "Основать совет. Пусть получат по своему голосу."
+ },
+ "te_ls_comecon.1.b": {
+  "en": "We will go on seeing them one at a time.",
+  "ru": "Будем и дальше принимать их по одному."
+ },
+ "te_ls_comecon.1.d": {
+  "en": "Our friends in Eastern Europe each trade with us by a treaty of their own, and very little with one another. Their delegates are in Moscow this week and ask for something more regular. We could found a council for mutual economic assistance with them. Each country would have one vote, and nothing would be decided without all of them. The other way is to go on as we have, and to name our price to each capital separately.",
+  "ru": "Каждый из наших друзей в Восточной Европе торгует с нами по своему договору, а друг с другом — очень мало. Их делегаты на этой неделе в Москве и просят чего-то более упорядоченного. Мы могли бы основать с ними совет экономической взаимопомощи. У каждой страны был бы один голос, и ничего не решалось бы без согласия всех. Другой путь — продолжать как прежде и называть свою цену каждой столице по отдельности."
+ },
+ "te_ls_comecon.1.f": {
+  "en": "To the housekeeper of the fourth floor.\\n\\nThe delegations keep their rooms until Saturday. The Bulgarian comrades have asked for a second lamp, because they are copying tables at night. The Hungarian adding machine is to be plugged in at the end of the corridor and nowhere else, since it put out the lights on Tuesday. Tea at eleven and at four, for thirty. There is a crate of Romanian apples in the linen room, a present. Please give them out evenly and write down who has had some.",
+  "ru": "Кастелянше четвёртого этажа.\\n\\nДелегации занимают номера до субботы. Болгарские товарищи попросили вторую лампу, потому что по ночам переписывают таблицы. Венгерскую счётную машину включать в конце коридора и нигде больше, поскольку во вторник из-за неё погас свет. Чай в одиннадцать и в четыре, на тридцать человек. В бельевой стоит ящик румынских яблок, в подарок. Раздайте их поровну и запишите, кто получил."
+ },
+ "te_ls_comecon.1.t": {
+  "en": "One Vote for Each",
+  "ru": "По голосу каждому"
+ },
+ "te_ls_comecon_deals_tt": {
+  "en": "Within two months we exchange [Concept('concept_trade_privilege','$concept_trade_privileges$')] with each independent member for ten years. They cost neither side any influence.",
+  "ru": "В течение двух месяцев мы обмениваемся с каждым независимым членом [Concept('concept_trade_privilege','$concept_trade_privileges|q$')|l] на десять лет. Ни одной из сторон они не стоят влияния."
+ },
+ "te_ls_comecon_founded_tt": {
+  "en": "We found Comecon, an international organization for trade, with our Communist friends among Bulgaria, Czechoslovakia, Hungary, Poland and Romania. A seat costs each member 25 [concept_influence] and raises its [concept_trade_advantage] and trade capacity with every country. Albania may join from February 1949 and East Germany from September 1950.",
+  "ru": "Мы основываем СЭВ — международную торговую организацию — с нашими друзьями-коммунистами из числа Болгарии, Чехословакии, Венгрии, Польши и Румынии. Место стоит каждому члену 25 ед. [Concept('concept_influence','влияния')] и повышает его [concept_trade_advantage|l] и торговый потенциал в торговле с любой страной. Албания может вступить с февраля 1949 года, а Восточная Германия — с сентября 1950 года."
+ },
+ "te_ls_comecon_influence": {
+  "en": "Comecon Trade Agreements",
+  "ru": "Торговые соглашения СЭВ"
+ },
+ "te_ls_comecon_influence_desc": {
+  "en": "The influence that our trade agreements inside Comecon take, returned to us.",
+  "ru": "Влияние, которое отнимают наши торговые соглашения внутри СЭВ, возвращённое нам."
+ },
+ "te_ls_comecon_none_tt": {
+  "en": "We found no council. Bulgaria, Czechoslovakia, Hungary, Poland and Romania resent it, where they are our Communist friends.",
+  "ru": "Мы не основываем никакого совета. Болгария, Чехословакия, Венгрия, Польша и Румыния обижены — те из них, что входят в число наших друзей-коммунистов."
+ },
+ "te_ls_comecon_own_prices": {
+  "en": "Prices Set in Moscow",
+  "ru": "Цены устанавливают в Москве"
+ },
+ "te_ls_comecon_own_prices_desc": {
+  "en": "We name the price of Polish coal and Romanian oil to each government alone, and no other government hears it from us.",
+  "ru": "Цену на польский уголь и румынскую нефть мы называем каждому правительству наедине, и ни одно другое её от нас не слышит."
+ },
+ "te_ls_comecon_treaty": {
+  "en": "Comecon Trade Agreement",
+  "ru": "Торговое соглашение СЭВ"
+ },
+ "te_ls_north_contract": {
+  "en": "Soviet-Korean Supply Contract",
+  "ru": "Советско-корейский контракт на поставки"
+ },
+ "te_ls_north_contracts": {
+  "en": "Contracts with the Soviet Union",
+  "ru": "Контракты с Советским Союзом"
+ },
+ "te_ls_north_contracts_desc": {
+  "en": "We sell the Soviet Union what our mines, forests and farms make beyond our own needs. This is the influence that the contracts take, returned to us.",
+  "ru": "Мы продаём Советскому Союзу то, что наши рудники, леса и фермы дают сверх наших собственных нужд. Это влияние, которое отнимают контракты, возвращённое нам."
+ },
+ "te_ls_north_sells_tt": {
+  "en": "We have left the Soviet [concept_market]. From next week we sell the Soviet Union, by treaty and overland, the ore, coal, timber, fish and other raw goods that we can't use.",
+  "ru": "Мы покинули советский [concept_market|l]. Со следующей недели мы по договору и сушей продаём Советскому Союзу руду, уголь, лес, рыбу и другое сырьё, которое не можем использовать."
+ }
+}

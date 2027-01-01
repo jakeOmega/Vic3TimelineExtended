@@ -23611,6 +23611,362 @@
   "en": "Inside Our Networks",
   "es": "En el interior de nuestras redes"
  },
+ "te_annals.1.a": {
+  "en": "Those without children will pay a little more.",
+  "es": "Quienes no tengan hijos pagarán un poco más."
+ },
+ "te_annals.1.b": {
+  "en": "If we want children, we can help to feed them.",
+  "es": "Si queremos niños, podemos ayudar a darles de comer."
+ },
+ "te_annals.1.c": {
+  "en": "Leave their bedrooms alone.",
+  "es": "Dejemos en paz sus alcobas."
+ },
+ "te_annals.1.d": {
+  "en": "The country is short of people, and the newspapers have found someone to blame: the bachelor, and the couple who never got around to it. A bill before us would take a share of the wages of every grown man and married woman without a child, and stop taking it on the day one is born. The Treasury likes it. We could also pay families to have more children, which costs money, or decide that this is nobody's business.",
+  "es": "Al país le falta gente, y los periódicos ya tienen a quién echar la culpa: al soltero y a la pareja que nunca se puso a ello. Un proyecto de ley que tenemos delante se llevaría una parte del salario de todo hombre adulto y mujer casada sin hijos, y dejaría de cobrarla el día en que naciera uno. A Hacienda le gusta. También podríamos pagar a las familias para que tengan más hijos, lo que cuesta dinero, o decidir que esto no es asunto de nadie."
+ },
+ "te_annals.1.f": {
+  "en": "Letters received at the ministry since the bill was printed:\\n- A man of 44 asks if a long engagement counts. His has lasted nineteen years.\\n- A woman of 45 asks whether the tax ends on her birthday or the day after.\\n- Two brothers keep their widowed mother, and want her entered as a dependent.\\n- A couple whose son died in the spring ask which line of the form is theirs.\\n- A schoolteacher has thirty-one children from eight until three, and encloses their names.\\n- A landlord would like to see the list of those who apply.",
+  "es": "Cartas recibidas en el ministerio desde que se imprimió el proyecto:\\n- Un hombre de 44 años pregunta si cuenta un noviazgo largo. El suyo ha durado diecinueve años.\\n- Una mujer de 45 pregunta si el impuesto termina el día de su cumpleaños o al día siguiente.\\n- Dos hermanos mantienen a su madre viuda y quieren inscribirla como persona a su cargo.\\n- Un matrimonio cuyo hijo murió en primavera pregunta qué línea del impreso le corresponde.\\n- Una maestra tiene treinta y un niños de ocho a tres, y adjunta sus nombres.\\n- A un casero le gustaría ver la lista de solicitantes."
+ },
+ "te_annals.1.t": {
+  "en": "A Tax on the Childless",
+  "es": "Un impuesto a los sin hijos"
+ },
+ "te_annals.10.a": {
+  "en": "Everyone picks from our list, in our language.",
+  "es": "Todos escogen de nuestra lista, en nuestra lengua."
+ },
+ "te_annals.10.b": {
+  "en": "Any name they like, in any language they speak.",
+  "es": "El nombre que quieran, en la lengua que hablen."
+ },
+ "te_annals.10.c": {
+  "en": "They have always known who they are.",
+  "es": "Siempre han sabido quiénes son."
+ },
+ "te_annals.10.d": {
+  "en": "Most of our people have a name of their own and no other. In a large town there may be four hundred men whom the tax office can tell apart only by their fathers, their trades or their limps. The registrars want a law that gives every family two years to choose a surname and hand it down. They would also like to say what a proper name sounds like. Those who speak another language at home have noticed that part.",
+  "es": "La mayoría de nuestra gente tiene un nombre de pila y ningún otro. En una ciudad grande puede haber cuatrocientos hombres a los que Hacienda solo distingue por sus padres, sus oficios o sus cojeras. Los encargados del registro quieren una ley que dé a cada familia dos años para elegir un apellido y transmitirlo. También querrían dictar cómo suena un nombre como es debido. Quienes hablan otra lengua en casa se han fijado en esa parte."
+ },
+ "te_annals.10.f": {
+  "en": "A registrar writes to the district office.\\n\\\"I have done eleven villages and send you the lists. In the first the headman chose for everybody, and there are now sixty families called Headman. In the third they asked me for ideas, and I regret to say that I was hungry. You will find Bread, Plum, Goat and two kinds of Onion. One old man wished to be called what his wife calls him. I have left the space empty and would be glad of advice.\\\"",
+  "es": "Un encargado del registro escribe a la oficina del distrito.\\n«He hecho once aldeas y les envío las listas. En la primera, el alcalde eligió por todos, y ahora hay sesenta familias que se apellidan Alcalde. En la tercera me pidieron ideas, y lamento decir que yo tenía hambre. Encontrarán Pan, Ciruela, Cabra y dos clases de Cebolla. Un anciano quería llamarse como lo llama su mujer. He dejado el espacio en blanco y agradecería consejo»."
+ },
+ "te_annals.10.t": {
+  "en": "Everyone Needs a Surname",
+  "es": "Todos necesitan un apellido"
+ },
+ "te_annals.11.a": {
+  "en": "Raise our flag on it, birds and all.",
+  "es": "Izar en ella nuestra bandera, con pájaros y todo."
+ },
+ "te_annals.11.b": {
+  "en": "Pay [SCOPE.sCountry('te_annals_rival').GetName] for the right to dig.",
+  "es": "Pagar a [SCOPE.sCountry('te_annals_rival').GetName] por el derecho a excavar."
+ },
+ "te_annals.11.c": {
+  "en": "It is theirs. Let them have it.",
+  "es": "Es suya. Que se la queden."
+ },
+ "te_annals.11.d": {
+  "en": "A captain has come home with a sack of gray powder from an island where nobody lives except birds. It is their droppings, many meters deep, and there is hardly a better fertilizer to be had. He asks us to declare the island ours, so that no one can chase his men off it. [SCOPE.sCountry('te_annals_rival').GetName] says that the island is its own. We could take it, or buy the digging rights, or tell the captain to look for other birds.",
+  "es": "Un capitán ha vuelto a casa con un saco de polvo gris de una isla donde no viven más que pájaros. Son sus excrementos, de muchos metros de espesor, y apenas existe mejor fertilizante. Nos pide que declaremos la isla nuestra, para que nadie pueda echar de allí a sus hombres. [SCOPE.sCountry('te_annals_rival').GetName] dice que la isla es suya. Podríamos quedárnosla, o comprar los derechos de excavación, o decirle al capitán que se busque otros pájaros."
+ },
+ "te_annals.11.f": {
+  "en": "Report of the ship's surgeon on the island.\\n1. It can be smelled before it can be seen.\\n2. It is about a mile long. I walked around it in an hour with a cloth over my face.\\n3. Nothing grows. There is no water. The men who dig would have to be brought everything, including the wish to stay.\\n4. The birds do not move aside.\\n5. I brought some of it home and put it on my wife's roses. She says I may go again.",
+  "es": "Informe del cirujano del barco sobre la isla.\\n1. Se la huele antes de verla.\\n2. Mide cosa de una milla. La rodeé en una hora con un paño en la cara.\\n3. No crece nada. No hay agua. A los hombres que excaven habría que llevárselo todo, incluidas las ganas de quedarse.\\n4. Los pájaros no se apartan.\\n5. Me llevé un poco a casa y se lo eché a los rosales de mi mujer. Dice que puedo volver a ir."
+ },
+ "te_annals.11.t": {
+  "en": "An Island of Droppings",
+  "es": "Una isla de excrementos"
+ },
+ "te_annals.12.a": {
+  "en": "Leave it alone. It has never done any harm.",
+  "es": "Dejarlo en paz. Nunca ha hecho ningún daño."
+ },
+ "te_annals.12.b": {
+  "en": "All of it is ours, and always was.",
+  "es": "Todo es nuestro, y siempre lo fue."
+ },
+ "te_annals.12.c": {
+  "en": "Draw the line through the middle, and pay for the mine.",
+  "es": "Trazar la línea por el medio, y pagar por la mina."
+ },
+ "te_annals.12.d": {
+  "en": "Between us and Belgium lies a village that belongs to neither. When the border was drawn nobody would give up its zinc mine, so it was left out, with a mayor, one policeman and a few hundred families who pay hardly any tax. It was meant to last for a year or two. The mine has less in it every year, and young men who don't care to be soldiers have been moving in. Officials on both sides ask whether it is time to settle the matter.",
+  "es": "Entre nosotros y Bélgica hay un pueblo que no es de ninguno de los dos. Cuando se trazó la frontera, nadie quiso renunciar a su mina de zinc, así que quedó fuera, con un alcalde, un policía y unos pocos centenares de familias que apenas pagan impuestos. Iba a durar un año o dos. La mina da menos cada año, y se han ido instalando allí jóvenes a los que no les apetece ser soldados. Los funcionarios de ambos lados preguntan si no es hora de zanjar el asunto."
+ },
+ "te_annals.12.f": {
+  "en": "\\\"How do you arrest a man there?\\\"\\n\\\"You ask the policeman.\\\"\\n\\\"And if he won't?\\\"\\n\\\"Then you wait until the man goes to the shop. The shop is ours.\\\"\\n\\\"Whose law do they have?\\\"\\n\\\"The French Emperor's. Nobody has given them a newer one.\\\"\\n\\\"And what do they want to be?\\\"\\n\\\"The doctor wants them to have a country of their own, with a language that he learned from a book. The others would like to be left as they are.\\\"",
+  "es": "«¿Cómo se detiene allí a un hombre?».\\n«Se le pide al policía».\\n«¿Y si no quiere?».\\n«Entonces se espera a que el hombre vaya a la tienda. La tienda es nuestra».\\n«¿Qué ley tienen?».\\n«La del emperador de los franceses. Nadie les ha dado otra más nueva».\\n«¿Y qué quieren ser?».\\n«El médico quiere que tengan un país propio, con una lengua que ha aprendido en un libro. Los demás querrían que los dejaran como están»."
+ },
+ "te_annals.12.t": {
+  "en": "The Village Nobody Owned",
+  "es": "El pueblo que no era de nadie"
+ },
+ "te_annals.13.a": {
+  "en": "Every car goes behind a man with a red flag.",
+  "es": "Todo automóvil irá detrás de un hombre con una bandera roja."
+ },
+ "te_annals.13.b": {
+  "en": "Let them drive. The horses will get used to it.",
+  "es": "Que circulen. Los caballos ya se acostumbrarán."
+ },
+ "te_annals.13.c": {
+  "en": "Number plates, a license, and a limit on their speed.",
+  "es": "Matrículas, un permiso y un límite de velocidad."
+ },
+ "te_annals.13.d": {
+  "en": "There are motorcars on the roads now, a few hundred of them, and there have been complaints. Horses bolt. Hens die. The railway companies and the coachmen ask us for a law they have admired elsewhere. Each car would keep to a walking pace, and a man on foot would go ahead of it with a red flag. The car makers say that nobody will buy a machine that has to follow a man. Some officials suggest number plates and a speed limit.",
+  "es": "Ya hay automóviles en las carreteras, unos cientos, y ha habido quejas. Los caballos se desbocan. Las gallinas mueren. Las compañías de ferrocarril y los cocheros nos piden una ley que han admirado en otra parte. Cada automóvil iría al paso, y un hombre a pie caminaría delante con una bandera roja. Los fabricantes dicen que nadie comprará una máquina que tiene que ir detrás de un hombre. Algunos funcionarios proponen matrículas y un límite de velocidad."
+ },
+ "te_annals.13.f": {
+  "en": "Statement of Constable 41.\\nAt ten past four I saw a motorcar come down the hill at what I took to be fifteen miles an hour. I raised my hand. The driver raised his. I pursued on foot as far as the bridge, and then borrowed the baker's bicycle. I found the car stopped at the ford with two hens on the seat. The driver said that they had got in by themselves. He asked me to push. I did push, and it went.",
+  "es": "Declaración del agente 41.\\nA las cuatro y diez vi un automóvil que bajaba la cuesta a lo que calculé en quince millas por hora. Levanté la mano. El conductor levantó la suya. Lo perseguí a pie hasta el puente, y luego tomé prestada la bicicleta del panadero. Encontré el automóvil parado en el vado, con dos gallinas en el asiento. El conductor dijo que se habían subido ellas solas. Me pidió que empujara. Y empujé, y arrancó."
+ },
+ "te_annals.13.t": {
+  "en": "A Man With a Red Flag",
+  "es": "Un hombre con una bandera roja"
+ },
+ "te_annals.14.a": {
+  "en": "All of us, on one night, at five in the morning.",
+  "es": "Todos a la vez, en una sola noche, a las cinco de la mañana."
+ },
+ "te_annals.14.b": {
+  "en": "Ask the voters first, and do as they say.",
+  "es": "Preguntar antes a los electores, y hacer lo que digan."
+ },
+ "te_annals.14.c": {
+  "en": "The left will do. Paint arrows at the border.",
+  "es": "La izquierda nos sirve. Pintar flechas en la frontera."
+ },
+ "te_annals.14.d": {
+  "en": "We drive on the left. Our neighbors drive on the right, and where the roads meet, everyone has to change over and some forget. Most of the cars sold here have the wheel on the wrong side for our roads, so nobody can see around a truck. The road engineers want us to change in a single night. Every sign, bus door and tram stop would have to be moved. Most voters, if asked, would say that the left has always been good enough.",
+  "es": "Circulamos por la izquierda. Nuestros vecinos circulan por la derecha, y donde se juntan las carreteras todos tienen que cambiar de lado y algunos se olvidan. La mayoría de los automóviles que se venden aquí llevan el volante en el lado equivocado para nuestras carreteras, así que nadie ve lo que hay delante de un camión. Los ingenieros de caminos quieren que cambiemos en una sola noche. Habría que mover cada señal, cada puerta de autobús y cada parada de tranvía. La mayoría de los electores, si se les preguntara, diría que la izquierda siempre ha estado bastante bien."
+ },
+ "te_annals.14.f": {
+  "en": "Notice to everyone who uses the roads.\\nAt one o'clock all cars leave the roads, except ambulances and the trucks with the signs. At ten to five everything stops where it is. It then crosses slowly to the other side and waits. At five it may go on. Drivers are asked not to be clever. Cows that are walked to milking along a public road should be walked on the other side too, and may take some days to agree.",
+  "es": "Aviso a todos los usuarios de las carreteras.\\nA la una, todos los automóviles abandonarán las carreteras, salvo las ambulancias y los camiones de las señales. A las cinco menos diez, todo se detendrá donde esté. A continuación cruzará despacio al otro lado y esperará. A las cinco podrá seguir. Se ruega a los conductores que no se pasen de listos. Las vacas que van a ordeñar por una vía pública deberán ir también por el otro lado, y puede que tarden unos días en estar de acuerdo."
+ },
+ "te_annals.14.t": {
+  "en": "Everyone to the Right",
+  "es": "Todos a la derecha"
+ },
+ "te_annals.15.a": {
+  "en": "Let their advisers in, and open the files.",
+  "es": "Dejar entrar a sus asesores, y abrir los expedientes."
+ },
+ "te_annals.15.b": {
+  "en": "The officials they name will go. We will do the rest ourselves.",
+  "es": "Los funcionarios que señalan se irán. El resto lo haremos nosotros."
+ },
+ "te_annals.15.c": {
+  "en": "No foreigner will tell us how our people work.",
+  "es": "Ningún extranjero nos dirá cómo trabaja nuestra gente."
+ },
+ "te_annals.15.d": {
+  "en": "Three strangers spent four months in our country for the United Nations, and their report has been printed. It says that people here are held to labor they can't leave, and that officials take money for handing them over. It names the officials. It gives the price of a man. Newspapers abroad have copied out the worst pages. The commission wants foreign advisers in our ministries, and some governments hint that they would stop knowing us if we refuse.",
+  "es": "Tres desconocidos han pasado cuatro meses en nuestro país por encargo de las Naciones Unidas, y su informe ya está impreso. Dice que aquí se retiene a gente en trabajos que no puede dejar, y que hay funcionarios que cobran por entregarla. Nombra a los funcionarios. Da el precio de un hombre. Los periódicos extranjeros han copiado las peores páginas. La comisión quiere asesores extranjeros en nuestros ministerios, y algunos gobiernos dan a entender que dejarían de conocernos si nos negamos."
+ },
+ "te_annals.15.f": {
+  "en": "From the evidence, witness 31.\\n\\\"The soldiers came to the village and told the chief they wanted twelve. We hid in the swamp for two days. Then they took the chief, and his brother asked us to come out. We walked for six days. I was told it was for a road. I worked on a farm for a man I never saw. It was fourteen months. When I came home they asked me for the tax for the year I was away.\\\"",
+  "es": "De las declaraciones, testigo 31.\\n«Los soldados llegaron a la aldea y le dijeron al jefe que querían doce. Nos escondimos dos días en el pantano. Entonces se llevaron al jefe, y su hermano nos pidió que saliéramos. Caminamos seis días. Me dijeron que era para una carretera. Trabajé en una finca para un hombre al que nunca vi. Fueron catorce meses. Cuando volví a casa, me pidieron el impuesto del año que estuve fuera»."
+ },
+ "te_annals.15.t": {
+  "en": "The Commission's Report",
+  "es": "El informe de la comisión"
+ },
+ "te_annals.2.a": {
+  "en": "Those who still have a house will help those who don't.",
+  "es": "Quienes aún tienen casa ayudarán a quienes no la tienen."
+ },
+ "te_annals.2.b": {
+  "en": "A fund for the worst cases, and nothing more.",
+  "es": "Un fondo para los casos más graves, y nada más."
+ },
+ "te_annals.2.c": {
+  "en": "Everyone bears what the war did to them.",
+  "es": "Que cada cual cargue con lo que le hizo la guerra."
+ },
+ "te_annals.2.d": {
+  "en": "The war flattened some streets and missed others. One family still has its house and its workshop, and the family across the road has a receipt for furniture that burned. A bill would put a value on everything that came through the war, take half of it from the owners in small installments over many years, and give it to those who lost theirs. The owners say that they fired on nobody's house. A fund for the worst cases would cost us money and them nothing.",
+  "es": "La guerra arrasó unas calles y pasó de largo por otras. Una familia conserva su casa y su taller, y la de enfrente tiene un recibo de unos muebles que ardieron. Un proyecto de ley pondría valor a todo lo que salió entero de la guerra, quitaría la mitad a sus dueños en pequeños plazos a lo largo de muchos años y se la daría a quienes perdieron lo suyo. Los propietarios dicen que ellos no dispararon contra la casa de nadie. Un fondo para los casos más graves nos costaría dinero a nosotros y a ellos nada."
+ },
+ "te_annals.2.f": {
+  "en": "Heard in the line outside a valuation office.\\n\\\"We lost the shop and the stock. I have the ledger, if they will take a ledger.\\\"\\n\\\"My roof is whole because I was up on it with buckets of sand for eleven nights.\\\"\\n\\\"He said half. I asked him which half, and he wrote that down.\\\"\\n\\\"My sister's husband sold his place the week before. Ask him how he knew.\\\"\\n\\\"I only want the price of a stove.\\\"",
+  "es": "Oído en la cola ante una oficina de tasación.\\n«Perdimos la tienda y las existencias. Tengo el libro de cuentas, si aceptan un libro de cuentas».\\n«Mi tejado está entero porque me pasé once noches subido a él con cubos de arena».\\n«Dijo la mitad. Le pregunté qué mitad, y apuntó eso».\\n«El marido de mi hermana vendió su casa la semana antes. Pregúntele cómo lo sabía».\\n«Yo solo quiero lo que cuesta una estufa»."
+ },
+ "te_annals.2.t": {
+  "en": "Half of Everything",
+  "es": "La mitad de todo"
+ },
+ "te_annals.3.a": {
+  "en": "The bill goes forward as it is written.",
+  "es": "El proyecto de ley sigue adelante tal como está escrito."
+ },
+ "te_annals.3.b": {
+  "en": "Add a test of means, and keep the peace.",
+  "es": "Añadir una prueba de recursos, y tener la fiesta en paz."
+ },
+ "te_annals.3.c": {
+  "en": "Withdraw it. We can't fight the clergy over this.",
+  "es": "Retirarlo. No podemos pelearnos con el clero por esto."
+ },
+ "te_annals.3.d": {
+  "en": "The health bill now going through would let anybody walk into a hospital and be treated, without paying and without proving that they are poor. Many of those hospitals belong to the clergy, who run them on gifts. Their leaders have written to us. They ask who will decide what a public doctor tells a young mother, and they say the state should leave families who can pay to look after themselves. Doctors with private patients agree. A test of means would satisfy all of them.",
+  "es": "El proyecto de ley de sanidad que se está tramitando permitiría a cualquiera entrar en un hospital y ser atendido, sin pagar y sin demostrar que es pobre. Muchos de esos hospitales son del clero, que los sostiene con donativos. Sus dirigentes nos han escrito. Preguntan quién decidirá lo que un médico del Estado le dice a una madre joven, y sostienen que el Estado debe dejar que las familias que pueden pagar se cuiden solas. Los médicos con pacientes privados están de acuerdo. Una prueba de recursos los contentaría a todos."
+ },
+ "te_annals.3.f": {
+  "en": "\\\"I have the admissions desk. My first question is what hurts, and my second is what they earn. Under a certain wage they go up the left-hand stairs and pay nothing. Over it they go up the right-hand stairs and are sent a bill. People lie about it in both directions. A man told me in the autumn that he was doing well, because his wife was standing next to him, and she sold the clock to pay us.\\\"",
+  "es": "«Yo llevo el mostrador de ingresos. Mi primera pregunta es qué les duele, y la segunda, cuánto ganan. Por debajo de cierto jornal suben por la escalera de la izquierda y no pagan nada. Por encima, suben por la de la derecha y se les envía la factura. La gente miente sobre ello en los dos sentidos. Un hombre me dijo en otoño que le iba bien, porque tenía a su mujer al lado, y ella vendió el reloj para pagarnos»."
+ },
+ "te_annals.3.t": {
+  "en": "The Clergy and the Minister",
+  "es": "El clero y el ministro"
+ },
+ "te_annals.4.a": {
+  "en": "Order the tractors. We can test the soil as we go.",
+  "es": "Encargar los tractores. Ya analizaremos el suelo sobre la marcha."
+ },
+ "te_annals.4.b": {
+  "en": "One trial plot first.",
+  "es": "Primero una parcela experimental."
+ },
+ "te_annals.4.c": {
+  "en": "Pay the farmers who are already there.",
+  "es": "Pagar a los agricultores que ya están allí."
+ },
+ "te_annals.4.d": {
+  "en": "Cooking oil costs more than people like to pay, and a company director back from [SCOPE.sState('te_annals_state').GetName] has an answer. There is empty land there, he says. With enough tractors we could clear the bush, plant peanuts by the million acres and have oil for every kitchen in two years. The soil has not been tested. Our own agricultural officers would rather begin with a trial plot, or pay the farmers already there to grow more.",
+  "es": "El aceite de cocina cuesta más de lo que a la gente le gusta pagar, y el director de una compañía, recién llegado de [SCOPE.sState('te_annals_state').GetName], tiene la solución. Dice que allí hay tierra vacía. Con tractores suficientes podríamos desbrozar el monte, plantar millones de acres de cacahuetes y tener aceite para todas las cocinas en dos años. No se ha analizado el suelo. Nuestros propios peritos agrícolas preferirían empezar con una parcela experimental, o pagar a los agricultores que ya están allí para que produzcan más."
+ },
+ "te_annals.4.f": {
+  "en": "From the report of the survey party.\\nWe were in the country for nine weeks and saw most of it from the road. The soil is red, and it was soft when we came, after the rains. We are told that it sets hard in the dry months, but we could not stay for them. Water was brought to us in drums. The local farmers grow peanuts on small plots and move the plots every few years. We did not learn why. We recommend eighty farms of thirty thousand acres each, and that the tractors be ordered now, as there is a long wait for them.",
+  "es": "Del informe de la comisión de reconocimiento.\\nEstuvimos nueve semanas en el país y vimos la mayor parte desde la carretera. La tierra es roja, y estaba blanda cuando llegamos, después de las lluvias. Nos dicen que se endurece en los meses secos, pero no pudimos quedarnos a verlos. Nos traían el agua en bidones. Los agricultores locales cultivan cacahuetes en parcelas pequeñas y las cambian de sitio cada pocos años. No averiguamos por qué. Recomendamos ochenta granjas de treinta mil acres cada una, y que se encarguen ya los tractores, pues hay que esperarlos mucho."
+ },
+ "te_annals.4.t": {
+  "en": "Peanuts by the Million Acres",
+  "es": "Cacahuetes por millones de acres"
+ },
+ "te_annals.5.a": {
+  "en": "Write it off, and say so before the newspapers do.",
+  "es": "Darlo por perdido, y decirlo antes de que lo digan los periódicos."
+ },
+ "te_annals.5.b": {
+  "en": "One more season, and the same money again.",
+  "es": "Una temporada más, y otra vez el mismo dinero."
+ },
+ "te_annals.5.c": {
+  "en": "Leave the cleared land to the farmers next door.",
+  "es": "Dejar la tierra desbrozada a los agricultores vecinos."
+ },
+ "te_annals.5.d": {
+  "en": "The first harvest from [SCOPE.sState('te_annals_state').GetName] is in, and it weighs less than the seed we planted. Roots broke the plows. The ground set hard as soon as the rains stopped, and there are more tractors in the repair yard than in the fields. The director asks for one more season and the same sum again. The Treasury asks us to stop. We could also leave the cleared land to the farmers who live beside it, with a little money for wells.",
+  "es": "Ha llegado la primera cosecha de [SCOPE.sState('te_annals_state').GetName], y pesa menos que la semilla que plantamos. Las raíces rompieron los arados. El suelo se endureció como una piedra en cuanto cesaron las lluvias, y hay más tractores en el taller que en los campos. El director pide una temporada más y otra vez la misma suma. Hacienda nos pide que paremos. También podríamos dejar la tierra desbrozada a los agricultores que viven al lado, con algo de dinero para pozos."
+ },
+ "te_annals.5.f": {
+  "en": "\\\"How many are running?\\\"\\n\\\"Out of how many?\\\"\\n\\\"Out of all of them.\\\"\\n\\\"Six. Seven, if you count the one that tows the others.\\\"\\n\\\"The minister's office wants a figure for acres cleared.\\\"\\n\\\"Cleared, or cleared and still clear? It grows back.\\\"\\n\\\"There is only one box on the form.\\\"\\n\\\"Then put down the first one, and the date.\\\"",
+  "es": "«¿Cuántos funcionan?».\\n«¿De cuántos?».\\n«Del total».\\n«Seis. Siete, si cuentas el que remolca a los otros».\\n«El despacho del ministro quiere una cifra de acres desbrozados».\\n«¿Desbrozados, o desbrozados y que sigan limpios? El monte vuelve a crecer».\\n«En el impreso solo hay una casilla».\\n«Entonces pon la primera, y la fecha»."
+ },
+ "te_annals.5.t": {
+  "en": "Less Than the Seed",
+  "es": "Menos que la semilla"
+ },
+ "te_annals.6.a": {
+  "en": "Keep the farms public, and keep clearing.",
+  "es": "Mantener las granjas en manos públicas, y seguir desbrozando."
+ },
+ "te_annals.6.b": {
+  "en": "Sell while the price is good.",
+  "es": "Vender mientras el precio sea bueno."
+ },
+ "te_annals.6.d": {
+  "en": "The peanuts came up. The rains in [SCOPE.sState('te_annals_state').GetName] arrived on time, the plows held, and the first ships are loading more than the planners had promised us. The managers want to keep the farms in public hands and go on clearing. Private companies would buy the land from us now, at a good price. They mean to move off the people who graze their cattle along its edge.",
+  "es": "Los cacahuetes han salido. Las lluvias llegaron a su tiempo a [SCOPE.sState('te_annals_state').GetName], los arados aguantaron y los primeros barcos están cargando más de lo que nos habían prometido los planificadores. Los gerentes quieren mantener las granjas en manos públicas y seguir desbrozando. Unas compañías privadas nos comprarían la tierra ahora, a buen precio. Piensan echar a la gente que apacienta su ganado en las lindes."
+ },
+ "te_annals.6.f": {
+  "en": "The mill at the port runs all night. Men white with dust to the elbows tip sacks into the hopper, and the sacks still to come are stacked four deep along the quay. Boys go around them with brooms, because the clerk pays by weight for whatever is swept up. Somebody has kept the tally in chalk on the wall of the shed. The first columns are neat. Farther along the figures are larger and the writing is worse, and at the corner they have started on the door.",
+  "es": "El molino del puerto trabaja toda la noche. Hombres blancos de polvo hasta los codos vuelcan sacos en la tolva, y los sacos que faltan por llegar se apilan de cuatro en cuatro a lo largo del muelle. Los muchachos los rodean con escobas, porque el pagador paga al peso todo lo que se barre. Alguien ha llevado la cuenta con tiza en la pared del cobertizo. Las primeras columnas son pulcras. Más allá, las cifras son más grandes y la letra peor, y en la esquina han empezado por la puerta."
+ },
+ "te_annals.6.t": {
+  "en": "Oil for Every Kitchen",
+  "es": "Aceite para todas las cocinas"
+ },
+ "te_annals.7.a": {
+  "en": "A booklet for each of them, and a stamp for each bottle.",
+  "es": "Una cartilla para cada uno, y un sello por cada botella."
+ },
+ "te_annals.7.b": {
+  "en": "Ban it. A little poison is still poison.",
+  "es": "Prohibirlo. Un poco de veneno sigue siendo veneno."
+ },
+ "te_annals.7.c": {
+  "en": "What a man drinks is not our business.",
+  "es": "Lo que beba un hombre no es asunto nuestro."
+ },
+ "te_annals.7.d": {
+  "en": "The temperance societies want spirits banned. The distillers, and most of the men who drink, want to be left alone. A doctor has proposed something in between. Everyone allowed to buy spirits would get a booklet, a clerk would stamp it at each purchase, and after so much in a month the shop would serve them no more. A committee in each town would decide who gets a booklet and how large a ration. We would need a good many clerks.",
+  "es": "Las sociedades de templanza quieren que se prohíban los licores. Los destiladores, y la mayoría de los hombres que beben, quieren que los dejen en paz. Un médico ha propuesto un término medio. Todo el que esté autorizado a comprar licor recibiría una cartilla, un empleado la sellaría en cada compra y, pasada cierta cantidad al mes, la tienda no le serviría más. En cada ciudad, un comité decidiría quién recibe cartilla y de cuánto es la ración. Nos harían falta muchos empleados."
+ },
+ "te_annals.7.f": {
+  "en": "Decisions of a town committee, first week.\\nMr. A., carpenter, two liters. Mr. B., director of the savings bank, four liters, since he entertains. Mr. C., widower, two liters, to be looked at again if the neighbors write again. Mrs. D., refused, as her husband has a booklet. Mr. D., her husband, one liter. He was asked who had drunk the rest. Miss E., teacher, half a liter for cherries. She brought the cherries.",
+  "es": "Acuerdos de un comité municipal, primera semana.\\nSr. A., carpintero, dos litros. Sr. B., director de la caja de ahorros, cuatro litros, porque recibe invitados. Sr. C., viudo, dos litros, a revisar si los vecinos vuelven a escribir. Sra. D., denegada, pues su marido tiene cartilla. Sr. D., su marido, un litro. Se le preguntó quién se había bebido el resto. Srta. E., maestra, medio litro para las cerezas. Trajo las cerezas."
+ },
+ "te_annals.7.t": {
+  "en": "The Drinker's Booklet",
+  "es": "La cartilla del bebedor"
+ },
+ "te_annals.8.a": {
+  "en": "No more white phosphorus, whatever a match costs.",
+  "es": "Se acabó el fósforo blanco, cueste lo que cueste una cerilla."
+ },
+ "te_annals.8.b": {
+  "en": "Washrooms, a dentist, and an inspector twice a year.",
+  "es": "Lavabos, un dentista y un inspector dos veces al año."
+ },
+ "te_annals.8.c": {
+  "en": "People need matches, and people need work.",
+  "es": "La gente necesita cerillas, y la gente necesita trabajo."
+ },
+ "te_annals.8.d": {
+  "en": "Most of our matches are tipped with white phosphorus, which lights on any wall and costs next to nothing. The people who dip them breathe its fumes, and after some years of that their teeth loosen and the jawbone rots. Doctors have asked us to forbid it. There is a safer kind of phosphorus, but matches made with it cost more and strike only on the box. The owners offer washrooms and a dentist instead.",
+  "es": "La mayoría de nuestras cerillas llevan en la cabeza fósforo blanco, que prende en cualquier pared y no cuesta casi nada. Quienes las mojan en él respiran sus vapores, y al cabo de unos años se les aflojan los dientes y se les pudre la quijada. Los médicos nos han pedido que lo prohibamos. Hay una clase de fósforo más segura, pero las cerillas hechas con ella cuestan más y solo prenden en la caja. Los dueños ofrecen en su lugar lavabos y un dentista."
+ },
+ "te_annals.8.f": {
+  "en": "\\\"They look at our teeth on the first Monday. If you have a bad one you're sent home until it is out, without pay, so we don't say. My sister had a toothache in March. By summer she kept a scarf round her face, and nobody would sit by her at table because of the smell. At night, when she took it off, her chin shone a little. I thought it was the lamp.\\\"",
+  "es": "«Nos miran los dientes el primer lunes. Si tienes uno malo, te mandan a casa hasta que te lo quiten, sin paga, así que no decimos nada. A mi hermana le dolía una muela en marzo. Para el verano llevaba un pañuelo tapándole la cara, y nadie quería sentarse a su lado a la mesa por el olor. Por la noche, cuando se lo quitaba, la barbilla le brillaba un poco. Yo creía que era la lámpara»."
+ },
+ "te_annals.8.t": {
+  "en": "The Match Factory",
+  "es": "La fábrica de cerillas"
+ },
+ "te_annals.9.a": {
+  "en": "Five colors, and the machines never stop.",
+  "es": "Cinco colores, y las máquinas no paran nunca."
+ },
+ "te_annals.9.b": {
+  "en": "One day of rest in six, the same for everybody.",
+  "es": "Un día de descanso de cada seis, el mismo para todos."
+ },
+ "te_annals.9.c": {
+  "en": "They keep their Sunday, and the machines rest too.",
+  "es": "Conservan su domingo, y las máquinas descansan también."
+ },
+ "te_annals.9.d": {
+  "en": "Once a week every machine in the country stands still, and the planners hate to see it. They propose to do away with the common day of rest. The workers would be divided into five groups, each with a color of its own. Every day one group would rest and the other four would work, so that no factory ever stopped. Husbands and wives in different factories would not often rest on the same day. The machines would have no rest at all.",
+  "es": "Una vez por semana, todas las máquinas del país se quedan quietas, y los planificadores no soportan verlo. Proponen suprimir el día de descanso común. Los obreros se dividirían en cinco grupos, cada uno con su color. Cada día descansaría un grupo y los otros cuatro trabajarían, de modo que ninguna fábrica parase nunca. Los maridos y mujeres de fábricas distintas no descansarían a menudo el mismo día. Las máquinas no descansarían en absoluto."
+ },
+ "te_annals.9.f": {
+  "en": "A notice on a factory gate.\\nYellow rests today. Pink rests tomorrow. Anyone who doesn't know their color should ask the timekeeper.\\nRequests to change color so as to match a wife or husband go to Window 3. Window 3 is closed today, as the clerk is Yellow.\\nThe choir will meet when a day can be found on which it has both tenors and basses.\\nWhoever uses Lathe 14 on Green's day is to stop adjusting it. Its own operator can't get it back.",
+  "es": "Un aviso en la puerta de una fábrica.\\nHoy descansa el amarillo. Mañana descansa el rosa. Quien no sepa cuál es su color, que pregunte al listero.\\nLas peticiones de cambio de color para coincidir con la mujer o el marido se presentan en la ventanilla 3. La ventanilla 3 está hoy cerrada, porque el empleado es amarillo.\\nEl coro se reunirá cuando se encuentre un día en que tenga a la vez tenores y bajos.\\nQuien use el torno 14 el día del verde, que deje de ajustarlo. Su operario no consigue devolverlo a como estaba."
+ },
+ "te_annals.9.t": {
+  "en": "The Week Without Sunday",
+  "es": "La semana sin domingo"
+ },
  "te_aw.1.a": {
   "en": "Dig shelters in every city.",
   "es": "Que se excaven refugios en todas las ciudades."

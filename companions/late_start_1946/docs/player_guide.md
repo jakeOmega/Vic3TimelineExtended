@@ -1071,6 +1071,7 @@ Czechoslovakia and Hungary also decide the fate of the Germans who still live th
 | Poland | September 1946 | The Childless Pay Six Percent * | Keep the new tax on people without children, strike it out, or pay mothers instead |
 | Greece | August 1946 | The King in London | Vote on the king now, vote without the royalist bands, or wait for March 1948. A fair vote helps in the war that follows, and the king may lose it |
 | Greece | September 1946 | The King Comes Home, or No King for Athens | Bring him back, with or without an amnesty, or become a republic |
+| Greece | April 1947 | The King's Study | George II dies, if he reigns, and his brother Paul follows. A state funeral or a small one |
 | Greece | November 1946 | The Mountains Again | Who pays for the war against the partisans |
 | Yugoslavia, Albania, Bulgaria | December 1946 | Mules at the Border | Whether to arm the Greek partisans |
 | Czechoslovakia | February 1948 | Twelve Resignations | Let the Communists take over, turn them out, or bargain |

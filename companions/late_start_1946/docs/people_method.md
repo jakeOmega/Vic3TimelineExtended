@@ -90,6 +90,11 @@ country: a monarchy as big as Canada has a king, a smaller one a prince, and eve
 
 - **A title follows the law, and for a stand-in the person.** A realm that becomes a republic takes the title of its new laws. Greece and
   Belgium have a king again when the regent is gone, and Korea a president when the general is.
+- **The game keeps the type it has while that type still fits**, even if one listed earlier fits too, and history gives a country its laws
+  before it has a ruler or an overlord. So a type here must fit from the first moment, or the one that comes before it must stop fitting.
+  In the test game of January 1, 2027 the types of the two regents and the lieutenant asked who rules, and all three were kings all game.
+  They ask for a variable now: `te_late_start_stand_in_gone`, set in the month the stand-in no longer rules (`te_late_start_stand_ins_leave`).
+  `test_late_start_titles.py` picks each type as history does and again on January 1.
 - **Names leave the title out**, or the game would say King King George VI, and name a princess's son William Elizabeth: the last name is the
   family's. `data/royal_names.csv` has the name shown. The leaders' tables keep the old form, because templates, `lifespans.csv` and
   `married.csv` are keyed by it and saved games look it up. An heir's own children take the last name given there.

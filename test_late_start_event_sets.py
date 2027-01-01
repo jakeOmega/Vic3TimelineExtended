@@ -72,6 +72,7 @@ WEIGHED = {
     "te_crown46.11": {"a": ["ig_landowners", "te_crown46_in_the_south"], "b": ["ig_trade_unions", "te_crown46_in_the_north"], "c": ["te_crown46_against_the_vote", "add_radicals"]},
     "te_crown46.20": {"a": ["ig_trade_unions", "te_crown46_bands_at_the_polls"], "b": ["ig_landowners", "ig_armed_forces"]},
     "te_crown46.21": {"a": ["ig_trade_unions"], "b": ["ig_landowners", "ig_armed_forces"]},
+    "te_crown46.23": {"a": ["add_treasury"], "b": ["ig_landowners"]},
     "te_crown46.40": {"a": ["ig_landowners"], "b": ["te_crown46_write_to_otto"], "c": ["ig_devout"]},
     "te_crown46.41": {"a": ["ig_devout", "te_crown46_objects"], "b": ["ig_devout", "te_crown46_oath_of_office"]},
     "te_crown46.42": {"a": ["ig_devout", "te_crown46_stranger_king"]},
