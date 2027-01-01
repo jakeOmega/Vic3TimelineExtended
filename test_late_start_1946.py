@@ -46,6 +46,7 @@ BY_HAND = (
     "localization/english/te_ecw_l_english.yml",
     "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml", "localization/english/te_ls_notes_l_english.yml",
     "localization/english/te_late_start_titles_l_english.yml", "localization/english/te_ls_told_l_english.yml", "localization/english/te_ls_canada_l_english.yml",
+    "localization/english/te_ls_terms_l_english.yml", "localization/english/te_ls_india_l_english.yml",
     "localization/english/te_ls_comecon_l_english.yml", "localization/english/te_ls_orgs_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
     "localization/english/te_ecw_fifties_l_english.yml",
@@ -521,6 +522,30 @@ class EconomyTest(unittest.TestCase):
         self.assertIn("pm_electric_sewing_machines", electric)
         self.assertEqual(set(), electric - set(re.findall(r"PM = ([\w-]+)", power)))
 
+    def test_electricity_goes_only_where_the_plan_has_it(self):
+        """te_late_start_power_on gives a whole country a method only if all its buildings of the kind are to run on electricity."""
+        text = (MOD / "common" / "scripted_effects" / "te_late_start_power.txt").read_text(encoding="utf-8-sig")
+        text = text.partition("te_late_start_power_on = {")[2]
+        wide, here = defaultdict(set), defaultdict(set)
+        for state, tag, inner in re.findall(r"\n\t(?:s:STATE_(\w+)\.region_state|c):(\w+) \?= \{(.*?)\n\t\}", text, re.S):
+            pairs = set(re.findall(r"BUILDING = (\w+) PM = ([\w-]+)", inner))
+            (here[tag, state] if state else wide[tag]).update(pairs)
+        groups = {}
+        for group in self.game.get_data("PM Groups").values():
+            names = set(group[1]["production_methods"][1])
+            groups |= dict.fromkeys(names, names)
+        checked, wrong = 0, []
+        for state, tag, inner in blocks("buildings"):
+            for part in inner.split("create_building")[1:]:
+                building = re.search(r'building = "(\w+)"', part)[1]
+                own = set(re.findall(r'"([\w-]+)"', part.partition("activate_production_methods")[2].partition("}")[0]))
+                for name in (pm for b, pm in wide[tag] if b == building):
+                    checked += 1
+                    if name not in own and not any((building, pm) in here[tag, state] for pm in own & groups[name]):
+                        wrong.append((tag, state, building, name))
+        self.assertGreater(checked, 500)
+        self.assertEqual([], wrong)
+
     def test_no_building_is_given_a_method_twice(self):
         """A method given to a building that runs it is listed twice, and the building works and employs twice over. So every
         switch goes through te_late_start_run_on_here, which asks first, and no history file makes one."""
@@ -554,6 +579,27 @@ class EconomyTest(unittest.TestCase):
         for tag in ("VNZ", "PER", "ARA", "MEX"):
             self.assertGreater(levels[tag], 0, tag)
         self.assertGreater(levels["USA"], sum(levels.values()) / 2)
+
+    def test_oil_rigs_stand_on_the_fields_of_1946(self):
+        """data/oil_fields.csv: its countries have rigs, and oil found, in those states and nowhere else."""
+        rows = self.build.read_table(MOD / "data" / "oil_fields.csv")
+        keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "oil.csv")}
+        self.assertEqual(set(), {k for r in rows for k in self.build.tags(r["sources"])} - keys)
+        fields = {(r["tag"], r["state"]): float(r["thousand_barrels"]) for r in rows}
+        tags = {tag for tag, _ in fields}
+        built, found = Counter(), set()
+        for state, owner, text in blocks("buildings"):
+            if owner in tags:
+                if "force_resource_discovery = building_oil_rig" in text:
+                    found.add((owner, state))
+                for part in text.split("create_building")[1:]:
+                    if "building_oil_rig" in part:
+                        built[owner, state] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        self.assertEqual(set(fields), set(built))
+        self.assertEqual(set(fields), found)
+        most = {tag: max((s for t, s in fields if t == tag), key=lambda s: fields[tag, s]) for tag in tags}
+        for tag, state in most.items():
+            self.assertEqual(built[tag, state], max(n for (t, _), n in built.items() if t == tag), tag)
 
     def test_the_known_works_stand(self):
         """data/works.csv: each names a real country, state, building and source, and is in the files."""

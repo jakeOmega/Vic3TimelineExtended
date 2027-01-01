@@ -81,7 +81,12 @@ come from this checkout's goods in load order (goods_order), so a save from a
 build with other goods reads the wrong names. Built for the triage that read
 every Construction Site by age with a scratch scanner, the third session to
 write one (#933, #1050). On a 1948 save of 16,959 buildings, one type reads in
-about 10 s and 700 MB of memory (the 275 MB gamestate is read whole).
+about 10 s and 700 MB of memory (the 275 MB gamestate is read whole). A
+plain-text save (debug mode, the harness's games) gives the same rows, read line
+by line (#3341). Its keys for throughput, the start date and the two goods blocks
+are inferred, no such save having been at hand: a WARNING names the keys used,
+or, for a figure no building of the save holds under a known key, prints `-`,
+lists the keys it did not know and leaves that figure out of --diff.
 
 --companies reads the companies instead (#2159): each one's id, type, owner,
 variables and variable lists, a company reference shown with the type it
@@ -337,6 +342,14 @@ check_save_history_order.py).
             was tools, and the sites' input was index 61, construction.
             The owner is the state's (0x2840 of its record); a building keeps none
             of its own that this tool decodes (0x2fd0 = { <id> } is not decoded).
+            A plain-text save: building_manager={ database={ <id>={ building= levels= state= staffing=
+            production_methods={ "<pm>" ... } timed_modifiers={ modifiers={ { id= modifier= multiplier= start_date=
+            [end_date=] } } } ... } } }, names other readers take from real text saves (save_world_report.py,
+            demographics_save_inputs.py), figures as plain decimals and dates as Y.M.D. previous_staffing (employees),
+            goods_cost and goods_sales are the names econ_save_series.py records for 0x5607, 0x2d15 and 0x5606; no
+            reader had taken them from a text save. A good's quantity is `value`, the text of token 0x02d2 in a
+            variable's `type=value`. Not confirmed: the text names of 0x2a6f, 0x5808, 0x2fce and 0x2fcf
+            (TEXT_BUILDING_INFERRED holds what is tried); 0x304f's is not needed, as it is its block's only block.
 
   companies, script containers (#2159; read on the owner's 1882 game, a 1.15.2 save, 2026-11-28)
             0x5c81 = { 0x05ab = { u32:<id> = { 0x2840 = u32:<owner>  0x5c80 = "<type>"  0x0555 = { ... } ... } } }
@@ -1569,6 +1582,11 @@ def _fx(v):
     return v[1] / FIXED if isinstance(v, tuple) and v[0] == "fx" else None
 
 
+def _float(text):
+    number = _number(text)
+    return None if number is None else float(number)
+
+
 def _count(v):
     return v[1] if isinstance(v, tuple) and v[0] in ("fx", "int") else None
 
@@ -1596,15 +1614,27 @@ class BuildingFilters:
         return True
 
 
+# A building's figures in a plain-text save: the field, then the keys tried for it. The inferred ones have not been seen
+# in a text save, so the reader says which it used and, where none is there, which keys it did not know (#3341).
+TEXT_BUILDING_KEYS = {"levels": ("levels",), "staffing": ("staffing",), "employees": ("previous_staffing",),
+                      "goods_cost": ("goods_cost",), "goods_sales": ("goods_sales",)}
+TEXT_BUILDING_INFERRED = {"throughput": ("throughput",),
+                          "started": ("construction_date", "creation_date", "built_date", "start_date"),
+                          "inputs": ("input_goods", "inputs"), "outputs": ("output_goods", "outputs")}
+
+
 class BuildingSave:
     """One save's buildings of the asked types (BINARY LAYOUT § buildings). Records of other types are skipped by
     the type string right after their header, unparsed."""
+
+    unread = frozenset()    # fields the reader found no key for (TextBuildingSave)
 
     def __init__(self, path, filters, goods=None):
         self.path = Path(path)
         self.filters = filters
         self.blob = read_gamestate(path)
         self.hours = save_hours(path, self.blob)
+        self.date = save_date(path, self.blob)
         self.tags = {cid: tag for _, cid, tag, _ in country_headers(self.blob)}
         heads, _end, self.warning = state_headers(self.blob)
         self._state_at = {sid: start for start, sid in heads}
@@ -1707,6 +1737,116 @@ class BuildingSave:
         return out
 
 
+def _number(text):
+    """A plain-text figure as the binary reader gives it: an int where it is whole, else a float; None for none."""
+    try:
+        value = float(text)
+    except (TypeError, ValueError):
+        return None
+    return int(value) if value.is_integer() else value
+
+
+class TextBuildingSave(BuildingSave):
+    """BuildingSave's rows from a plain-text save (#3341), read line by line in one pass."""
+
+    def __init__(self, path, filters, goods=None):  # not super's: there is no binary gamestate to decode
+        from save_world_report import date_hours  # imports this module
+
+        self._date_hours = date_hours
+        self.path, self.filters = Path(path), filters
+        self.goods = known_goods() if goods is None else list(goods)
+        self.hours, self.date, self.tags, self._states, self._rows = None, "?", {}, {}, {}
+        found, keys, self.count = {}, set(), 0
+        sections = {b"country_manager", b"states", b"building_manager"}
+        pss = _pss()
+        with open(path, "rb") as handle:
+            for section, rid, fields, blocks in pss.text_records(handle, sections, (), every_block={b"building_manager"}):
+                if section == "date":
+                    self.date, self.hours = rid, date_hours(rid)
+                elif section == "country_manager":
+                    tag = fields.get("definition", "").strip('"')
+                    if tag:
+                        self.tags[rid] = tag
+                elif section == "states":
+                    self._states[rid] = (fields.get("region", "").strip('"') or None, pss.text_int(fields, "country"))
+                elif "production_methods" in blocks:    # as in a binary save, what makes the record a building
+                    self.count += 1
+                    keys.update(fields, blocks)
+                    if fields.get("building", "").strip('"') in filters.types:
+                        found[rid] = (fields, blocks)
+        known = {**TEXT_BUILDING_KEYS, **TEXT_BUILDING_INFERRED}
+        self.key_of = {name: next((k for k in tried if k in keys), None) for name, tried in known.items()}
+        self.unread = frozenset(name for name, key in self.key_of.items() if key is None) if self.count else frozenset()
+        self.unknown_keys = sorted(keys - {k for tried in known.values() for k in tried}
+                                   - {"building", "state", "production_methods", "timed_modifiers"})
+        for bid, (fields, blocks) in found.items():
+            self._rows[bid] = self.text_row(bid, fields, {k: pss.parse_text(v)[0][1] for k, v in blocks.items()})
+
+    def state(self, sid):
+        return self._states.get(sid, (None, None))
+
+    def text_goods(self, block):
+        """goods_of's {good: quantity}: the goods are the one block inside an inputs or outputs block."""
+        listed = next((v for k, v in block or [] if k is not None and isinstance(v, list)), None)
+        if listed is None:
+            return None
+        child = _pss().text_child
+        return {self.good(int(k)) if k.isdigit() else k: _float(child(entry, "value"))
+                for k, entry in listed if k is not None and isinstance(entry, list)}
+
+    def text_date(self, text):
+        hours = self._date_hours(text.strip('"')) if text else None
+        return hours, fmt_hours(hours) if hours is not None else None
+
+    def text_row(self, bid, fields, blocks):
+        child = _pss().text_child
+        sid = _pss().text_int(fields, "state")
+        sid = None if sid in (NO_STATE, -1) else sid
+        region, owner = self.state(sid)
+        value = {name: fields.get(key) for name, key in self.key_of.items()}
+        built, started = self.text_date(value["started"])
+        modifiers = [{"name": child(entry, "modifier"), "multiplier": _float(child(entry, "multiplier")),
+                      "start": self.text_date(child(entry, "start_date"))[1],
+                      "end": self.text_date(child(entry, "end_date"))[1]}
+                     for _, entry in child(blocks.get("timed_modifiers"), "modifiers") or [] if isinstance(entry, list)]
+        return {
+            "id": bid,
+            "type": fields["building"].strip('"'),
+            "state": sid,
+            "region": region,
+            "tag": self.tags.get(owner, "gone") if owner is not None else "none",
+            "levels": _number(value["levels"]),
+            "staffing": _float(value["staffing"]),
+            "employees": _number(value["employees"]),
+            "throughput": _float(value["throughput"]),
+            "started": started,
+            "age_weeks": round((self.hours - built) / HOURS_A_WEEK, 1)
+            if built is not None and self.hours is not None else None,
+            "pms": [v for k, v in blocks["production_methods"] if k is None and isinstance(v, str)],
+            "inputs": self.text_goods(blocks.get(self.key_of["inputs"])),
+            "outputs": self.text_goods(blocks.get(self.key_of["outputs"])),
+            "goods_cost": _float(value["goods_cost"]),
+            "goods_sales": _float(value["goods_sales"]),
+            "modifiers": modifiers,
+        }
+
+    def warnings(self):
+        if not self.count:
+            return ["no building database (building_manager={ database={ ... } }) in the save; buildings not read"]
+        out = [] if self._states else ["no state database (states={ database={ ... } }) in the save; owners not read"]
+        inferred = [f"{name} from `{self.key_of[name]}`" for name in TEXT_BUILDING_INFERRED if name not in self.unread]
+        if inferred:
+            out.append("plain-text keys inferred, not checked against a binary save: " + ", ".join(inferred))
+        if self.unread:
+            out.append(f"no building of the save holds a known key for {', '.join(sorted(self.unread))}; not read. "
+                       f"Keys not known: {', '.join(self.unknown_keys) or 'none'}")
+        return out
+
+
+def open_buildings(path, filters, goods=None):
+    return (TextBuildingSave if is_plain_text(path) else BuildingSave)(path, filters, goods)
+
+
 def building_order(row):
     return row["tag"], row["region"] or "", row["id"]
 
@@ -1747,14 +1887,14 @@ def building_lines(row, indent="  "):
 
 
 def report_buildings(save_path, filters, as_json=False, goods=None):
-    save = BuildingSave(save_path, filters, goods)
+    save = open_buildings(save_path, filters, goods)
     rows = sorted(save.select().values(), key=building_order)
     if as_json:
-        print(json.dumps({"save": str(save_path), "date": save_date(save_path, save.blob), "hours": save.hours,
+        print(json.dumps({"save": str(save_path), "date": save.date, "hours": save.hours,
                           "types": filters.asked, "warnings": save.warnings(), "traps": BUILDING_TRAPS,
                           "buildings": rows}, indent=1))
         return
-    print(f"{save_path}  [{save_date(save_path, save.blob)}]  {', '.join(filters.asked)}: "
+    print(f"{save_path}  [{save.date}]  {', '.join(filters.asked)}: "
           f"{len(save.rows())} buildings, {len(rows)} shown")
     for warning in save.warnings():
         print(f"  WARNING: {warning}")
@@ -1764,16 +1904,18 @@ def report_buildings(save_path, filters, as_json=False, goods=None):
         print(f"\n  {BUILDING_TRAPS}")
 
 
-def building_changes(p, q):
-    """What changed on one building between two rows, as lines."""
+def building_changes(p, q, unread=frozenset()):
+    """What changed on one building between two rows, as lines; the fields one of the saves could not give left out."""
     ch = []
     for field in ("type", "tag", "region", "levels", "staffing", "employees", "throughput", "started", "goods_cost",
                   "goods_sales"):
-        if p[field] != q[field]:
+        if field not in unread and p[field] != q[field]:
             ch.append(f"{field}: {_num(p[field]) if not isinstance(p[field], str) else p[field]} -> "
                       f"{_num(q[field]) if not isinstance(q[field], str) else q[field]}")
     ch += [f"+pm {x}" for x in q["pms"] if x not in p["pms"]] + [f"-pm {x}" for x in p["pms"] if x not in q["pms"]]
     for side in ("inputs", "outputs"):
+        if side in unread:
+            continue
         a, z = p[side] or {}, q[side] or {}
         for good in [*a, *(g for g in z if g not in a)]:
             if good not in z:
@@ -1796,9 +1938,9 @@ def building_changes(p, q):
 
 def diff_buildings(before, after, filters, goods=None):
     """Per building id: gone, new, or what changed on it; a building is compared if it matches in either save."""
-    a, z = BuildingSave(before, filters, goods), BuildingSave(after, filters, goods)
+    a, z = open_buildings(before, filters, goods), open_buildings(after, filters, goods)
     wanted = set(a.select()) | set(z.select())
-    print(f"BEFORE {before}  [{save_date(before, a.blob)}]\nAFTER  {after}  [{save_date(after, z.blob)}]\n")
+    print(f"BEFORE {before}  [{a.date}]\nAFTER  {after}  [{z.date}]\n")
     for label, save in (("BEFORE", a), ("AFTER", z)):
         for warning in save.warnings():
             print(f"WARNING ({label}): {warning}\n")
@@ -1813,7 +1955,7 @@ def diff_buildings(before, after, filters, goods=None):
             new += 1
             print("\n".join([f"== {building_title(q)}", "   new:", *building_lines(q, "   ")[1:]]) + "\n")
         else:
-            ch = building_changes(p, q)
+            ch = building_changes(p, q, a.unread | z.unread)
             if ch:
                 changed += 1
                 print(f"== {building_title(q)}\n" + "\n".join(f"     {c}" for c in ch) + "\n")
@@ -2250,7 +2392,7 @@ def main(argv):
                         help="with --states or --buildings: a state id or region name, STATE_ optional (repeatable)")
     parser.add_argument("--buildings", action="append", default=[], metavar="TYPE",
                         help="read the buildings of this type instead (building_ optional, repeatable; #1788), with "
-                             "--owner, --state, --json and --diff. Two traps: " + BUILDING_TRAPS.replace("%", "%%"))
+                             "--owner, --state, --json and --diff; plain-text saves too. Two traps: " + BUILDING_TRAPS.replace("%", "%%"))
     parser.add_argument("--companies", action="store_true",
                         help="read the companies instead (#2159): type, owner, variables and lists, with --owner, "
                              "--type, --var, --sort, --json and --diff; plain-text saves too")
@@ -2286,7 +2428,7 @@ def main(argv):
     try:
         return run_args(args, parser)
     except PlainTextSave as exc:  # a debug-mode save: say what it is, not a traceback
-        print(f"{exc}\n--companies, --containers, --globals, --movements, --journal and --institutions read "
+        print(f"{exc}\n--buildings, --companies, --containers, --globals, --movements, --journal and --institutions read "
               "plain-text saves, and so do --laws, --law and --law-conflicts.")
         return 1
 

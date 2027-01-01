@@ -5,7 +5,7 @@ mods, this one to `Vic3TimelineExtended_1946Start` beside the main mod's folder:
 `python3 companions/late_start_1946/tools/build_mod.py OUT` writes this one alone to the mod folder `OUT`.
 
 How to play it: [docs/player_guide.md](docs/player_guide.md). A new dated event, journal entry or AI limit gets its row there in the
-same change.
+same change, except for the events from little-known laws (`te_annals`), which the guide only mentions.
 The draft of its Workshop page, and what to do before the first upload: [docs/workshop_description.md](docs/workshop_description.md).
 
 The repository holds the English text only, as for the main mod. The game shows raw keys for text the player's language
@@ -194,6 +194,9 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   Philippines, Burma and Ceylon on their real dates, with other answers than history's.
   [docs/independence_method.md](docs/independence_method.md) has the dates, the answers and what follows.
   The `te_ls_canada` files do the same for Canada in December 1949, and sell what it can't use to the United States.
+- The `te_ls_terms` and `te_ls_india` files ask those others decided about before the decision: France and Britain about their zones in
+  1949, West Germany about its industry, and British India about partition. [docs/cold_war_method.md](docs/cold_war_method.md) and
+  [docs/asia_method.md](docs/asia_method.md) have the answers and the AI's weights.
 - The `te_meaf46` files: the Middle East and Africa to 1962, with the war of 1948, Egypt's officers and the canal base,
   Libya, apartheid, the Gold Coast, Kenya, Tunisia, Morocco and the war in Algeria.
   [docs/middle_east_africa_method.md](docs/middle_east_africa_method.md) has the events, the AI's weights and the sources.
