@@ -561,11 +561,11 @@ The Ocean Basins table has a row for each basin:
 | Free | Your claims there, green where you have coast to build on at full throughput |
 | Pool | A bar of the whole pool, from your mines and claims to rivals' mines and the rivals' claims a buildup could win |
 | Weight | Your share of the basin's claim weight |
-| +1 license | About how much more naval power projection would win you one more license at the next sharing, a figure that is enough and often more than needed |
+| Navy for +1 | About how much more naval power projection would win you one more license at the next sharing, a figure that is enough and often more than needed |
 
-Click a basin to see its claimants with a share of five licenses or more, largest
-share first, each with its mines, claims and share of the weight, and your own row
-with its Relinquish button.
+Click a basin to see its claimants: your own row first, with its Relinquish
+button, then each with a share of five licenses or more, largest share first,
+with its mines, claims and share of the weight.
 
 A Seabed Licenses tile on each of your coastal states' panels shows that state's
 basin, the licenses its mines hold and how many are long-haul, your unused claims in

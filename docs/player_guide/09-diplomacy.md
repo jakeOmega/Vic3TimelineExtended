@@ -1017,7 +1017,8 @@ the organization's page. The others weigh their relations with you and the size
 of your economy, and a member with a standard to offer and an economy near
 yours is harder to win over.
 
-If yours is adopted you have 5% more prestige for ten years. Every other member
+If yours is adopted you have 5% more prestige for ten years, once for each
+standard however many unions adopt it. Every other member
 has 5% less bureaucracy for two years while it changes over. An adopted
 standard stays, and a country that joins later changes over to all of them at
 once.
@@ -1316,7 +1317,8 @@ Standing. If the pope rules your country, you pick from three.
 
 **The conclave.** When a pope dies three candidates stand, and the cardinals vote
 once a week until one has two thirds. Back a candidate and most of your own
-cardinals follow you. For 100 Soft Power a month you can court the others. Most
+cardinals follow you; you can tell them once a month. For 100 Soft Power a month
+you can court the others. Most
 conclaves end within a month or two. Until then the Church condemns nobody.
 
 About one conclave in thirteen locks. Whoever holds Rome may then shut the doors
@@ -1346,10 +1348,10 @@ Devout want, what Rome holds against you, and a few interest groups' approval.
 
 Cardinals of an old temper tend to say no and those of a new one yes, except
 about nuclear war. Your laws sway your own cardinals. Argue for an answer on the
-Church's page and most of them follow you, and 100 Soft Power a month wins over
+Church's page, once a month at most, and most of them follow you; 100 Soft Power a month wins over
 some of the others. If the pope rules your country, you decide when to call a
-council and on what, at most once in about nine years, and his word sways the
-rest.
+council and on what, at most once in about nine years, and the first time
+he changes his answer some of the rest follow him.
 
 ## Formable countries
 

@@ -337,7 +337,7 @@ Orbit gathers your satellites, strikes on them and debris:
 | Extra Launches | Your order for replacements, with buttons to change it and one to halt or resume your strikes. |
 | Anti-Satellite Strikes So Far | The strikes since the game began. Hover it for who struck whom last, and when. |
 | Anti-Satellite Moratorium | Not Adopted, Bound or Not Bound (see [The anti-satellite moratorium](10-united-nations.md#the-anti-satellite-moratorium)). |
-| Our Anti-Satellite Strike | Ready once you have Guided Missiles and a Space Program. Hover it for what is missing, or for the countries at war with you that have satellites, and how strong their networks are. |
+| Our Anti-Satellite Strike | Ready once you have Guided Missiles and a Space Program, your own or your space agency's. Hover it for what is missing, or for the countries at war with you that have satellites, and how strong their networks are. |
 
 Another country's National Info shows its Space Race tab too, less its
 approach, setback risk, Mission Control, Rivals and strike row. Its progress
@@ -2481,8 +2481,8 @@ surplus covers the method's Launch Capacity.
 
 ### The Satellite Network
 
-A country with a Space Program has a Satellite Network, with a strength from 0 to
-100. Technology sets its ceiling:
+A country with a Space Program, its own or its space agency's, has a Satellite
+Network, with a strength from 0 to 100. Technology sets its ceiling:
 
 | Technology | Era | Ceiling |
 |---|---|---|
