@@ -862,7 +862,7 @@ te_io_why_agency = {
 			}
 		}
 		else_if = {
-			limit = { te_io_sa_next_room < 0 }
+			limit = { te_io_sa_next_room_with < 0 }
 			add = 20
 		}
 		else_if = {

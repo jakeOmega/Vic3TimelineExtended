@@ -286,6 +286,24 @@ class HookTest(unittest.TestCase):
         self.assertIn("te_io_sa_hosts = no", DECISIONS)
         self.assertIn("is_ai = no", block(TRIGGERS, "te_io_sa_past_mars"))
 
+    def test_a_host_gets_its_progress_after_the_agency_has_ended(self):
+        drop = block(EFFECTS, "te_io_sa_drop")
+        self.assertLess(drop.index("te_io_sa_forget"), drop.index("te_io_sa_owe"), "forgetting takes what it is owed")
+        for m in MILESTONES:
+            self.assertIn(f"te_io_sa_owe = {{ M = {m} }}", drop)
+            self.assertIn(f"te_io_sa_collect_one = {{ M = {m} }}", block(EFFECTS, "te_io_sa_collect"))
+            self.assertIn(f"N = te_io_sao_{m} }}", block(EFFECTS, "te_io_sa_forget"))
+        self.assertIn("has_variable = sr_active_$M$", block(EFFECTS, "te_io_sa_collect_one"))
+        month = block(IO_EFFECTS, "te_io_month")
+        self.assertLess(month.index("te_io_dissolve = yes"), month.index("te_io_sa_collect = yes"))
+
+    def test_a_member_is_judged_by_the_agencys_mission(self):
+        """Its own program is closed, so by its own the next one is always Earth Orbit."""
+        self.assertIn("te_io_sa_next_room_with < 0", block(IO_VALUES, "te_io_why_agency"))
+        room = flat(block(VALUES, "te_io_sa_next_room_with"))
+        self.assertIn("te_io_outsider = no", room)
+        self.assertIn("limit = { scope:te_io_o.var:te_io_sam <= 1 } value = sr_ai_mission_room_moon", room)
+
     def test_an_organization_without_a_host_ends(self):
         self.assertIn("te_io_sa_over = yes", block(IO_EFFECTS, "te_io_month"))
         self.assertIn("te_io_sa_patience = 120", VALUES)

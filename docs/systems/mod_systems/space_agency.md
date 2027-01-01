@@ -30,7 +30,8 @@ progress become the agency's (`te_io_sa_open`); the founder gets a program if it
 - **The members can vote to move it** (the owner, motion 11). The old host stays a member, and all the progress moves.
 - **With no possible host** nobody pays, and progress waits ten years (`te_io_sa_patience`).
 - The agency keeps a copy of the progress (`te_io_sap_<m>`), and `te_io_sae_<m>` says the host has still to be given it: its journal entries open
-  some time after its program does, and close with it.
+  some time after its program does, and close with it. An agency that ends first, as one of two does the month after its host leaves, writes that
+  progress on the host (`te_io_sao_<m>`, for a year), which gets it once the entry is open (`te_io_sa_collect`).
 - A host can't close its program by decision. It gives up its seat first.
 
 ## Missions
@@ -80,7 +81,7 @@ A member that attacks another loses its seat that month.
 ## The AI
 
 - **Founds** where its next mission costs more than it would spend alone (`te_io_sa_ai_would`); picks the most advanced rule in 1 case of 4.
-- **Joins** by `te_io_why_agency`: +15, +20 if it couldn't pay for the next mission alone; -50 for a great power that could, down to -40 as its debt grows, -40 or
+- **Joins** by `te_io_why_agency`: +15, +20 if it couldn't pay for the next mission alone (for a member the one after the agency's, `te_io_sa_next_room_with`); -50 for a great power that could, down to -40 as its debt grows, -40 or
   -100 if its share is over 10% or 20% of fixed income, -100 for an outsider that has been to Mars. Rivals among the members count as for defense.
 - **Votes** by `te_io_sa_view`: for a dearer mission only if its part is within 10% of fixed income.
 - **As host**, its mission budget counts only its own part of the bill (`te_io_sa_own_part`) and flies what was agreed to ([ai.md](ai.md) § Space Program Mission Budget).
