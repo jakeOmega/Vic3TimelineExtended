@@ -1,4 +1,4 @@
-"""companions/modern_start_2026: NATO, the CSTO, ASEAN and the African Union follow the main mod's recipe and names."""
+"""companions/modern_start_2026: NATO, the CSTO, ASEAN, the African Union, ANZUS and Five Eyes follow the main mod's recipe and names."""
 import csv
 import itertools
 import json
@@ -30,7 +30,7 @@ class ModernStartOrganizationsTest(unittest.TestCase):
 
     def test_members_are_counted(self):
         seats = {name: 1 + len(row["members"].split()) for name, row in self.rows.items()}
-        self.assertEqual({"nato": 32, "csto": 5, "asean": 11, "african_union": 48}, seats)
+        self.assertEqual({"nato": 32, "csto": 5, "asean": 11, "african_union": 48, "anzus": 3, "five_eyes": 5}, seats)
         self.assertEqual(7, len(self.rows["african_union"]["may_join"].split()))
 
     def test_every_ally_with_a_treaty_sits_in_nato(self):
@@ -115,17 +115,40 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         # A start's te_io_d would raise the price of staying out again (te_io_charter_end)
         self.assertNotIn("name = te_io_d ", self.table)
 
-    def test_only_nato_waits_for_an_attack_on_home_soil(self):
+    def test_nato_and_anzus_wait_for_an_attack_on_home_soil(self):
         """Rule 4, choice 3, and te_io_hr, which has a named list keep to its regions. The main mod must read both."""
-        for name in self.rows:
-            text = self.organization(name)
-            self.assertIn(f"name = te_io_u_4 value = {3 if name == 'nato' else 1} }}", text, name)
-            self.assertEqual(name == "nato", "name = te_io_hr value = 1" in text, name)
+        for name, row in self.rows.items():
+            text, home = self.organization(name), name in ("nato", "anzus")
+            if row["purpose"] != "intelligence":
+                self.assertIn(f"name = te_io_u_4 value = {3 if home else 1} }}", text, name)
+            self.assertEqual(home, "name = te_io_hr value = 1" in text, name)
         triggers = read(REPO / "common/scripted_triggers/te_io_triggers.txt")
         self.assertIn("te_io_soil_struck = yes", block(triggers, "te_io_covers"))
         self.assertIn("has_variable = te_io_hr", block(triggers, "te_io_state_home"))
         # Greenland, the Faroes and Bermuda are unincorporated and still home soil
         self.assertIn("has_variable = te_io_hr", block(triggers, "te_io_soil"))
+
+    def test_the_united_states_is_not_called_for_new_zealand(self):
+        """One way, as in 1986, and after the seats are made. The main mod's call must ask, and the page say so."""
+        self.assertEqual(["\t\tte_io_duty_suspend = { BY = c:USA WHO = c:NZL }"], [line for line in self.table.splitlines() if "te_io_duty_suspend" in line])
+        anzus = re.split(r"(?m)^\t# anzus$", self.table)[1]
+        self.assertLess(anzus.index("te_io_activate"), anzus.index("te_io_duty_suspend"))
+        with (MOD / "data/ties/relations.csv").open(encoding="utf-8", newline="") as f:
+            relations = {(row["first"], row["second"]): int(row["value"]) for row in csv.DictReader(f)}
+        back = re.search(r"(?m)^te_io_duty_back = (\d+)", read(REPO / "common/script_values/te_io_loyalty_values.txt"))[1]
+        self.assertLess(relations["USA", "NZL"], int(back))
+        self.assertIn(f"80; they open at {relations['USA', 'NZL']}", " ".join(read(MOD / "docs/player_guide.md").split()))
+
+    def test_five_eyes_have_the_ministry_a_seat_asks_for(self):
+        """And nothing is founded where the main mod would close it at once."""
+        self.assertIn("limit = { te_covert_warfare_on = yes }", self.organization("five_eyes"))
+        laws = {}
+        for path in (MOD / "common/history/countries").glob("te_modern_start_*.txt"):
+            for tag, body in re.findall(r"(?ms)^\tc:(\w+) \?= {$(.*?)^\t}", read(path)):
+                laws[tag] = laws.get(tag, "") + body
+        row = self.rows["five_eyes"]
+        for tag in (row["founder"], *row["members"].split()):
+            self.assertIn("activate_law = law_type:law_ministry_of_intelligence_and_security", laws[tag], tag)
 
     def test_natos_territory_holds_every_members_capital(self):
         """Its area is marked in the main mod's codes for parts of the world: Europe is 1, and its parts 11 to 16."""

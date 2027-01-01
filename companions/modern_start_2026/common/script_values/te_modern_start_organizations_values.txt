@@ -2,3 +2,7 @@
 te_modern_start_authority_left = {
 	value = authority
 }
+# The same for influence
+te_modern_start_influence_left = {
+	value = influence
+}

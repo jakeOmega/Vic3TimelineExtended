@@ -32,11 +32,11 @@ SMALLEST_LOSS = 0.3
 
 # International organizations (docs/systems/mod_systems/organizations.md): te_io_pk's codes, what a seat costs every member, and the
 # year until which the AI's founding members are held, as for the start's other AI limits.
-PURPOSES = {"defense": 1, "trade": 2, "consultation": 3}
-# {column: (the number of the rule, {choice: its number})}, te_io_u_<rule>. `level` is rule 11, Shared Authority, as it stands
+PURPOSES = {"defense": 1, "trade": 2, "consultation": 3, "intelligence": 9}
+# {column: (the number of the rule, {choice: its number})}, te_io_u_<rule>. An empty cell leaves the main mod's default. `level` is rule 11, Shared Authority, as it stands
 RULES = {"admission": (1, {"majority": 2, "every_member": 4}), "big_decisions": (2, {"two_to_one": 2, "every_member": 3}),
-         "called_for": (4, {"any_attack": 1, "home_soil": 3}), "staying_out": (5, {"little": 5, "prestige": 3}), "attacking_a_member": (6, {"seat": 2, "infamy": 3}),
-         "level": (11, {"1": 1, "2": 2, "3": 3})}
+         "called_for": (4, {"any_attack": 1, "home_soil": 3}), "staying_out": (5, {"little": 5, "relations": 2, "prestige": 3}), "attacking_a_member": (6, {"seat": 2, "infamy": 3}),
+         "others": (10, {"allowed": 1}), "level": (11, {"1": 1, "2": 2, "3": 3})}
 SEAT_INFLUENCE = 50
 
 
@@ -84,10 +84,11 @@ def problems() -> list[str]:
         if len({*seated, *invited}) < len(seated) + len(invited):
             found.append(f"{row['name']}: a country is named twice")
         for column, (_, choices) in RULES.items():
-            if row[column] not in choices:
+            if row[column] and row[column] not in choices:
                 found.append(f"{row['name']}: no such choice for {column} as {row[column]}")
         found += [f"{row['name']}: {tag} joined in {year}, but isn't a later member" for tag, year in joined(row).items()
                   if tag not in row["members"].split() or not int(row["founded"]) < year <= 2025]
+        found += [f"{row['name']}: {tag} isn't a member" for pair in suspended(row) for tag in pair if tag not in seated]
         if row["purpose"] not in PURPOSES:
             found.append(f"{row['name']}: no such purpose as {row['purpose']}")
         if not row["sources"]:
@@ -153,28 +154,44 @@ def joined(row: dict[str, str]) -> dict[str, int]:
     return {tag: int(year) for tag, year in (pair.split("=") for pair in row["joined"].split())}
 
 
+def suspended(row: dict[str, str]) -> list[tuple[str, str]]:
+    """(a member that has suspended its duty, the member it no longer defends)."""
+    return [tuple(pair.split(">")) for pair in row["suspended"].split()]
+
+
+def unless_off(row: dict[str, str], lines: list[str]) -> list[str]:
+    """Shared intelligence needs the Covert Warfare rule: with it off the main mod would close the organization in a month."""
+    if row["purpose"] != "intelligence":
+        return lines
+    tabs = lines[0][:len(lines[0]) - len(lines[0].lstrip("\t"))]
+    return [f"{tabs}if = {{", f"{tabs}\tlimit = {{ te_covert_warfare_on = yes }}", *(f"\t{line}" for line in lines), f"{tabs}}}"]
+
+
 def organization_effects() -> str:
     """The main mod's recipe, "Organizations a Start Date Has", once for each row."""
     lines = [HEADER + "# No scope: today's organizations, by the main mod's recipe. As the campaign opens", "te_modern_start_found_organizations = {"]
     for row in organizations():
         members = row["members"].split()
-        lines += [f"\t# {row['name']}", f"\tc:{row['founder']} ?= {{", f"\t\tset_variable = {{ name = te_io_pk value = {PURPOSES[row['purpose']]} }}",
+        found = [f"\t\tset_variable = {{ name = te_io_pk value = {PURPOSES[row['purpose']]} }}",
                   "\t\tset_variable = { name = te_io_pb value = 6 }", "\t\tte_io_draft = yes", "\t\tremove_variable = te_io_pk",
                   "\t\tremove_variable = te_io_pb", f"\t\tset_variable = te_modern_start_sat_in_{row['code']}", "\t\tscope:te_io_o = {",
                   f"\t\t\tset_variable = {{ name = te_io_nm value = {row['code']} }}", f"\t\t\tset_variable = {{ name = te_io_sp value = {SEAT_INFLUENCE} }}",
                   f"\t\t\tset_variable = {{ name = te_io_y0 value = {row['founded']} }}",
-                  *(f"\t\t\tset_variable = {{ name = te_io_u_{rule} value = {choices[row[column]]} }}" for column, (rule, choices) in RULES.items()),
+                  *(f"\t\t\tset_variable = {{ name = te_io_u_{rule} value = {choices[row[column]]} }}" for column, (rule, choices) in RULES.items() if row[column]),
                   *([f"\t\t\tset_variable = {{ name = te_io_rd value = {row['readiness']} }}"] if row["readiness"] else []),
                   *territory(row["territory"].split()),
                   f"\t\t\tadd_to_variable_list = {{ name = te_io_l target = c:{row['founder']} }}", "\t\t}",
                   *(f"\t\tc:{tag} ?= {{ te_modern_start_take_seat = {{ CODE = {row['code']} }} }}" for tag in members),
                   *(f"\t\tc:{tag} ?= {{ te_modern_start_may_take_seat = yes }}" for tag in row["may_join"].split()),
                   "\t\tte_io_activate = yes",
-                  *(f"\t\tc:{tag} ?= {{ te_io_seat_since = {{ WHO = c:{tag} YEAR = {year} }} }}" for tag, year in joined(row).items()), "\t}"]
+                  *(f"\t\tc:{tag} ?= {{ te_io_seat_since = {{ WHO = c:{tag} YEAR = {year} }} }}" for tag, year in joined(row).items()),
+                  *(f"\t\tte_io_duty_suspend = {{ BY = c:{by} WHO = c:{who} }}" for by, who in suspended(row))]
+        lines += [f"\t# {row['name']}", f"\tc:{row['founder']} ?= {{", *unless_off(row, found), "\t}"]
     for when, text in (("open", "In February 2026"), ("hold", "In January 2027")):
         lines += ["}", "", f"# No scope. {text}: does each still have all its founding members?", f"te_modern_start_check_organizations_{when} = {{"]
-        lines += [f"\tte_modern_start_check_organization = {{ KEY = {row['name']}_{when} CODE = {row['code']} SEATS = {1 + len(row['members'].split())} }}"
-                  for row in organizations()]
+        for row in organizations():
+            lines += unless_off(row, [f"\tte_modern_start_check_organization = {{ KEY = {row['name']}_{when} CODE = {row['code']} "
+                                      f"SEATS = {1 + len(row['members'].split())} }}"])
     return "\n".join([*lines, "}", ""])
 
 

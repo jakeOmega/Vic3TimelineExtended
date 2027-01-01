@@ -1,6 +1,6 @@
-# NATO, the CSTO, ASEAN and the African Union
+# NATO, the CSTO, ASEAN, the African Union, ANZUS and Five Eyes
 
-Four real organizations open with the campaign, in the main mod's
+Six real organizations open with the campaign, in the main mod's
 [International Organizations](../../../docs/systems/mod_systems/organizations.md). A country can sit in several, beside its one
 power bloc. The table is `data/systems/organizations.csv`; `tools/build_systems.py` writes
 `te_modern_start_organizations_table.txt` from it, by the main mod's recipe for a start date. First played in the twentieth test
@@ -12,6 +12,8 @@ game, January to December 2026: see "What the first game showed".
 | CSTO | Defense | 25 | 5: Russia, Belarus, Kazakhstan, Kyrgyzstan, Tajikistan. Armenia froze its part in 2024 and stays out [2] | the same |
 | ASEAN | Consultation | None | 11, with East Timor since October 2025 [3] | the same |
 | African Union | Consultation | None | 48, the Sahrawi Republic among them [4] | those, and the seven that were suspended after coups: Burkina Faso, Guinea, Guinea-Bissau, Madagascar, Mali, Niger and Sudan |
+| ANZUS | Defense | None | 3: the United States, Australia, New Zealand [9] | the same |
+| Five Eyes | Shared intelligence | None | 5: the United States, Britain, Canada, Australia, New Zealand [11] | the same |
 
 Any other country may still apply and is much less welcome.
 
@@ -84,6 +86,31 @@ Jake agreed to these on December 27, 2026, from the
 Later, if these hold: BRICS, the Gulf Cooperation Council, the Arab League and the Alliance of Sahel States. The main mod has names
 for all four.
 
+## ANZUS and Five Eyes
+
+Added January 1, 2027, at Jake's word, and not played yet.
+
+- **The gap between the United States and New Zealand** is in the rules. In 1986 the United States suspended its obligations to New Zealand, over its ban on nuclear
+  ships. Australia's ties to both stand, and New Zealand's own word to the United States was never withdrawn [9]. So a call for New Zealand reaches Australia alone, and
+  one for Australia or the United States reaches both others. This is the main mod's `te_io_duty_suspend`, asked for by `suspended` in the table.
+  It ends at relations of 80. They open at 50. The two have drawn closer since 2010, and whether the treaty binds them again is unclear [9]; this file takes it as still suspended.
+- **ANZUS calls for home soil** in Oceania (with Hawaii and Micronesia) and the United States. Articles IV and V name an attack in the Pacific on a member's
+  own territory, its islands there or its forces there [10]. Ships and bases can't be told apart from other targets here, and the American East Coast counts, as it did in 2001.
+- **Staying out costs 25 relations**, between NATO's price and the CSTO's: each acts "in accordance with its constitutional processes".
+- **Nobody shares authority**, since ANZUS has no common command, and the United States, Canada and Australia were short of it at times in the test games.
+- **Other memberships are allowed** in ANZUS, as the United States sits in NATO. NATO keeps the main mod's default, which bars a second defense
+  organization to whoever comes in and not to whoever sits there. So the United States' two seats stand, but the page says otherwise of NATO. Allowing them would cost NATO 25% strength.
+- **ANZUS is at 85% strength.** The United States has its bonus from NATO, the stronger one; for Australia and New Zealand ANZUS is the only one.
+- **Five Eyes** is the main mod's shared intelligence ([shared_intelligence.md](../../../docs/systems/mod_systems/shared_intelligence.md)): capacity from what the others know, networks that
+  count for each other, a watch on whoever is caught in one of them, and the seat lost for spying on a fellow member. All five have the ministry it asks for.
+  Nothing is founded with the Covert Warfare rule off, since the main mod would close it within a month.
+- **Years:** the UKUSA Agreement is of March 5, 1946. Canada joined in 1948, Australia and New Zealand in 1956 [11]. All are past the 30 years that count.
+- **Each seat costs 50 influence**, like the others. By the main mod's price the United States would pay 400 for ANZUS and 240 for Five Eyes before the
+  rise for a second defense. The United States now pays 150 in all for its seats, Britain and Canada 100, Australia and New Zealand 100. No member was short of influence on the
+  days the test games looked; the margin isn't known, so `TE_MODERN_START five_eyes` prints it in April.
+- **Canada opens at 70 with Australia and New Zealand.** The table had nothing for those pairs, which meant 0.
+- **With ANZUS the world has three defense organizations**, so the AI may found one more, not two.
+
 ## Could Ukraine join NATO?
 
 By the relations the start gives (2026-12-31, worked out from the script and not played):
@@ -123,10 +150,12 @@ All of these are lines in `debug.log`.
 
 | When | Line | Right | Otherwise |
 |---|---|---|---|
-| February 1, 2026 | `TE_SELF_CHECK modern_start_nato_open`, `_csto_open`, `_asean_open`, `_african_union_open` | OK | `TE_MODERN_START organization <code> lost` names who has no seat. 901 is NATO, 902 the CSTO, 903 ASEAN, 904 the African Union |
+| February 1, 2026 | `TE_SELF_CHECK modern_start_nato_open`, `_csto_open`, `_asean_open`, `_african_union_open`, `_anzus_open`, `_five_eyes_open` | OK | `TE_MODERN_START organization <code> lost` names who has no seat. 901 is NATO, 902 the CSTO, 903 ASEAN, 904 the African Union, 909 ANZUS, 910 Five Eyes |
+| February 1, 2026 | `TE_SELF_CHECK modern_start_anzus` | OK: no call for New Zealand reaches the United States | `te_io_duty_suspend` found no seat to mark |
+| April 1, 2026 | `TE_SELF_CHECK modern_start_five_eyes` | OK, with five `TE_MODERN_START five_eyes` lines: influence left above 0, and capacity above 0 | The line with capacity 0 names who has no bonus. Influence near 0: such a member may leave, so lower `SEAT_INFLUENCE` for it |
 | February 1, 2026 | `TE_SELF_CHECK modern_start_seats` | OK: Estonia and Egypt pay for their seats and have the bonus | The main mod's `te_io_refresh` didn't run for a member |
 | February 1, April 1, January 1, 2027 | `TE_MODERN_START seats_unpaid` | Few lines, and no more each time | Many `authority` lines for NATO's members, each short by less than 50: lower it to level 2 (25 authority) |
-| January 1, 2027 | `TE_SELF_CHECK modern_start_nato_hold` and the other three | OK | A member left, unless it is gone, a subject, or (NATO and the CSTO) attacked a fellow member: its loyalty was too low, or its influence ran out |
+| January 1, 2027 | `TE_SELF_CHECK modern_start_nato_hold` and the other five | OK | A member left, unless it is gone, a subject, or (NATO and the CSTO) attacked a fellow member: its loyalty was too low, or its influence ran out |
 | February 1, April 1, January 1, 2027 | `TE_MODERN_START shared_danger` | 901 (NATO) fears Russia, 40 or more | It fears China, or nobody: nothing is added against Russia, and Finland and Sweden can count on some 21 of 31 |
 | A week into any war against a member | `TE_SELF_CHECK modern_start_organization_fights` | OK, one line for each member that fights for another, the United States (`member=USA`) among them | BROKEN: it stood with the victim in the play and isn't in the war. The main mod's `te_io_answer` then needs `join_war` as the war starts |
 | Eight days into a war against Britain, France, the United States or the Netherlands, if NATO was called only once it had begun | `TE_SELF_CHECK modern_start_organization_late` | OK | BROKEN: nobody came in. `join_war` in the main mod's `te_io_answer` has never been seen to work for the AI |
@@ -153,3 +182,6 @@ States, Ukraine's row on NATO's page says why it doesn't want in, and how each m
 6. https://zakonpravo.kz/en/on-the-ratification-of-the-charter-of-the-collective-security-treaty-organization (the Charter, Articles 12, 19 and 20)
 7. https://jus.uio.no/english/services/library/treaties/14/14-03/asean_charter.html
 8. https://www.jus.uio.no/english/services/library/treaties/01/1-01/african_union_constitutive_act.xml
+9. https://en.wikipedia.org/wiki/ANZUS
+10. https://avalon.law.yale.edu/20th_century/usmu002.asp (the treaty, Articles IV, V, VII and VIII)
+11. https://en.wikipedia.org/wiki/Five_Eyes

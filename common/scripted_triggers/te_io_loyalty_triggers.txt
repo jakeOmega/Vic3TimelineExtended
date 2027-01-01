@@ -27,3 +27,27 @@ te_io_shares_danger = {
 		"relations(scope:te_io_tc)" < relations_threshold:cordial
 	}
 }
+# Scope: a seat. The member that has suspended its duty to this one (te_io_sz) still has: it sits in scope:te_io_o, and
+# the two aren't on good enough terms to take it up again (te_io_duty_back).
+te_io_seat_suspended = {
+	has_variable = te_io_sz
+	var:te_io_sx ?= { save_temporary_scope_as = te_io_tq }
+	var:te_io_sz ?= {
+		is_country_alive = yes
+		te_io_outsider = no
+		"relations(scope:te_io_tq)" < te_io_duty_back
+	}
+}
+# Scope: a member. It has suspended its duty to scope:te_io_target, so a call to defend that one passes it by.
+te_io_unsworn = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		has_variable_list = te_io_se
+		any_in_list = {
+			variable = te_io_se
+			var:te_io_sx ?= scope:te_io_target
+			var:te_io_sz ?= scope:te_io_tc
+			te_io_seat_suspended = yes
+		}
+	}
+}

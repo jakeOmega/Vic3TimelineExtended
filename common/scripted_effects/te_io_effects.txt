@@ -4326,6 +4326,24 @@ te_io_row = {
 				set_variable = { name = te_io_rv value = 2 }
 			}
 		}
+		# Another member has suspended its duty to this one.
+		if = {
+			limit = {
+				te_io_is_member = yes
+				scope:te_io_o = { has_variable_list = te_io_se }
+			}
+			scope:te_io_o = {
+				every_in_list = {
+					variable = te_io_se
+					limit = {
+						var:te_io_sx ?= scope:te_io_c
+						te_io_seat_suspended = yes
+					}
+					save_scope_as = te_io_st
+					scope:te_io_rw = { set_variable = { name = te_io_ru value = scope:te_io_st.var:te_io_sz } }
+				}
+			}
+		}
 		# A member yet to vote: how it leans, by its parts.
 		if = {
 			limit = {

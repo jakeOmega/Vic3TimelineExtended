@@ -13965,6 +13965,8 @@
  te_io_nm_906:0 "Gulf Cooperation Council"
  te_io_nm_907:0 "Alliance of Sahel States"
  te_io_nm_908:0 "Comecon"
+ te_io_nm_909:0 "ANZUS"
+ te_io_nm_910:0 "Five Eyes"
  te_io_now_10_tt:0 "[ScriptContainer.GetCustom('te_io_now_10_tt_t')]"
  te_io_now_11_tt:0 "[ScriptContainer.GetCustom('te_io_now_11_tt_t')]"
  te_io_now_12_tt:0 "[ScriptContainer.GetCustom('te_io_now_12_tt_t')]"
@@ -14439,7 +14441,7 @@
  te_io_region_of_5:0 "the Pacific"
  te_io_row_at:0 "At $te_io_join_at_n$ it would join."
  te_io_row_at_first:0 "It would join beside the others listed, unless this falls below 0."
- te_io_row_member_tt:0 "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\n[ScriptContainer.GetCustom('te_io_stay_why_t')][ScriptContainer.GetCustom('te_io_lean_parts_t')][ScriptContainer.GetCustom('te_io_would_t')]"  # REVIEWED 2026-12-28 (long_tooltip): the reasons behind a figure, a line only for each that is not 0, usually three to five of twenty
+ te_io_row_member_tt:0 "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\n[ScriptContainer.GetCustom('te_io_stay_why_t')][ScriptContainer.GetCustom('te_io_unsworn_t')][ScriptContainer.GetCustom('te_io_lean_parts_t')][ScriptContainer.GetCustom('te_io_would_t')]"  # REVIEWED 2026-12-28 (long_tooltip): the reasons behind a figure, a line only for each that is not 0, usually three to five of twenty
  te_io_row_name:0 "[ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]"
  te_io_row_odds_tt:0 "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\n[ScriptContainer.GetCustom('te_io_odds_t')][ScriptContainer.GetCustom('te_io_would_t')]"
  te_io_row_standing:0 "Standing: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
@@ -14767,6 +14769,7 @@
  te_io_u_9_4_tt:0 "#header $te_io_u_9$: $te_io_u_9_4$#!\nAny subject can join, and a member's subjects come in with it at once. They have the bonus and no vote, and they leave when it does. It pays #negative_value 5#! [concept_influence] for each, twice that as a major power and four times as a great one. Countries with subjects are readier to join."
  te_io_u_9_tt:0 "#header $te_io_u_9$#!\nWhether another country's subjects can be members."
  te_io_unites_with_tt:0 "Is a fellow member of a trade or consultation organization whose $te_io_u_11$ is $te_io_u_11_3$"
+ te_io_unsworn_line:0 "\n\n[ScriptContainer.MakeScope.Var('te_io_ru').GetCountry.GetNameNoFlag] has suspended its duty to defend it. No call for its defense reaches that country until their relations are #v 80#! or better."
  te_io_verdict_1:0 "It would likely carry."
  te_io_verdict_2:0 "It could go either way."
  te_io_verdict_3:0 "It would likely fail."
