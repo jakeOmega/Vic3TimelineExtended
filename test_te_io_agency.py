@@ -228,6 +228,15 @@ class MeansTest(unittest.TestCase):
         self.assertIn("name = te_io_saq_$M$ value = te_io_sa_start_part", flat(block(EFFECTS, "te_io_sa_start_milestone")))
 
 
+class ChoiceTest(unittest.TestCase):
+    def test_a_choice_to_pay_counts_from_the_next_month(self):
+        """Paying double on the last day of a month alone counted as a month of it."""
+        buttons = (ROOT / "common/scripted_guis/te_io_agency_sguis.txt").read_text(encoding="utf-8-sig")
+        self.assertNotIn("te_io_sa_split", buttons)
+        for button in ("none", "share", "double"):
+            self.assertIn("from next month", LOC[f"te_io_sa_btn_{button}_tt"])
+
+
 class ProgramTest(unittest.TestCase):
     def test_the_running_programs_figures_are_the_methods(self):
         for name, mission, tier in (("earth_orbit", 1, "= 1"), ("moon_mission", 2, "= 2"), ("mars_mission", 3, ">= 3")):

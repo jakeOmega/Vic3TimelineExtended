@@ -44,7 +44,7 @@ Motion 11 has a code in `te_io_ms`: 12 the Moon Mission, 13 the Mars Mission, 14
 
 ## The Bill
 
-`te_io_sa_split`, monthly and when a player changes what it pays. The bill is real: units x throughput x staffing x the host's market price for
+`te_io_sa_split`, monthly. What a player chooses to pay counts from the next one, so a member is credited with what it was billed. The bill is real: units x throughput x staffing x the host's market price for
 Launch Capacity. The members repay the host their part by the size of their economies, so the total is what one country would pay. The host
 pays the building's wages itself.
 

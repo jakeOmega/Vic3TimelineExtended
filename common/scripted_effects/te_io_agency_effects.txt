@@ -423,7 +423,7 @@ te_io_sa_gain = {
 	set_variable = { name = te_io_sap_$M$ value = scope:te_io_sac.var:sr_progress_$M$ }
 	remove_variable = te_io_sag
 }
-# The bill and everyone's part of it. Again as a player changes what it pays. Scope: organization, saved as te_io_o.
+# The bill and everyone's part of it, for the month to come. What a player has chosen to pay counts from here. Scope: organization, saved as te_io_o.
 te_io_sa_split = {
 	if = {
 		limit = { te_io_sa_hosted = yes }
