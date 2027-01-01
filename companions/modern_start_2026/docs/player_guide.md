@@ -151,7 +151,7 @@ The game shows a smaller share while you lack earlier technologies in the same c
 ### Prizes and Games
 
 The Nobel Prize stands in Sweden with its past winners. The next hosts are those chosen in reality: the United States for the World Cup
-of June 2026 and the Olympic Games of July 2028, and Saudi Arabia for the World's Fair of October 2030. After those, countries bid.
+of June 2026 (Canada and Mexico share it in life, but the game has one host) and the Olympic Games of July 2028, and Saudi Arabia for the World's Fair of October 2030. After those, countries bid.
 
 ### What the AI may not do
 
