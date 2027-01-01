@@ -32,6 +32,9 @@ did not send itself: the system reports the latest input of any kind, so the
 helper remembers when it sent its own and discounts input at that moment.
 (Over a remote-desktop session it reads 0 to 31 ms continuously, which is why
 the console decides whether someone is at the machine from `presence` instead.)
+The times of its own latest input are also kept in `SENT_FILE` in the temp folder,
+so a guard in another process (`person_guard.ps1`), which sees only the system's
+one clock, can tell the helper's typing from a person's.
 
 `click` moves the cursor to a point of the game's client area and presses the
 left button there, under the same rule as `keys` (the game's window in front),
@@ -71,12 +74,15 @@ import socket
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 import zlib
 from datetime import datetime, timedelta, timezone
 
 LOOPBACK = "127.0.0.1"
 ALLOWANCE_MS = 50           # input this soon after our own key-up is still ours
+SENT_FILE = "te_qa_last_sent_input.json"      # in the temp folder; person_guard.ps1 reads it
+SENT_KEPT = 100              # how many requests that sent input it lists
 DEFAULT_MAX_WIDTH = 1600
 DEFAULT_RECV_TIMEOUT_MS = 1000
 RECV_BYTES = 65536
@@ -798,8 +804,21 @@ def handle(req, backend, state: State) -> dict:
         return {"id": rid, "ok": False, "error": "backend_error", "detail": repr(e)}
 
 
-def serve(stdin, stdout, backend, state: State) -> None:
-    """Answer JSON lines from `stdin` on `stdout` (binary streams) until `stdin` closes."""
+def note_sent(sent: list[list[int]], folder: str | None = None) -> None:
+    """Write when the helper itself sent input, [from, to] in ticks a request, where a guard can read it, whole or not
+    at all."""
+    path = os.path.join(folder or tempfile.gettempdir(), SENT_FILE)
+    with open(path + ".new", "w", encoding="ascii") as f:
+        json.dump({"sent": sent}, f)
+    os.replace(path + ".new", path)
+
+
+def serve(stdin, stdout, backend, state: State, note=None) -> None:
+    """Answer JSON lines from `stdin` on `stdout` (binary streams) until `stdin` closes. `note(sent)` is told of
+    the helper's own input before the request that sent it is answered; one that fails (the file is being read) is
+    told again at the next request, and never fails a request."""
+    sent: list[list[int]] = []
+    unnoted = False
     try:
         while True:
             raw = stdin.readline()
@@ -812,7 +831,17 @@ def serve(stdin, stdout, backend, state: State) -> None:
             except ValueError:
                 reply = {"ok": False, "error": "bad_json"}
             else:
+                began, before = backend.tick(), state.last_sent_tick
                 reply = handle(req, backend, state)
+                if state.last_sent_tick != before:
+                    sent = (sent + [[began, state.last_sent_tick]])[-SENT_KEPT:]
+                    unnoted = True
+            if note is not None and unnoted:
+                try:
+                    note(sent)
+                    unnoted = False
+                except OSError:
+                    pass
             try:
                 line = json.dumps(reply)
             except (TypeError, ValueError) as e:
@@ -827,7 +856,7 @@ def main(stdin=None, stdout=None, backend=None) -> None:
     backend = backend if backend is not None else make_backend()
     stdin = stdin if stdin is not None else sys.stdin
     stdout = stdout if stdout is not None else sys.stdout
-    serve(stdin.buffer, stdout.buffer, backend, State())
+    serve(stdin.buffer, stdout.buffer, backend, State(), note_sent)
 
 
 def make_backend():
