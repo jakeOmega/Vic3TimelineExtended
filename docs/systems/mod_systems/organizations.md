@@ -293,7 +293,7 @@ A call to defend a member leaves out whoever a treaty, a bloc, a truce or an ove
 
 ## Votes
 
-One motion at a time (`te_io_motion`): admit, expel, act against, change a rule, embargo a country, lift that embargo, adopt a standard. One vote a member unless rule 3 says otherwise. AI members vote by
+One motion at a time (`te_io_motion`; an AI member's through `te_io_ai_motion` or `te_io_ai_rule_move`, which since 2027-01-01 move nothing that no split of the undecided would carry): admit, expel, act against, change a rule, embargo a country, lift that embargo, adopt a standard. One vote a member unless rule 3 says otherwise. AI members vote by
 `te_io_opinion`. In an organization with no player they vote as it opens and it is settled at once. With one, they vote in
 the last of three months (`te_io_mo`, `te_io_ballot`), and until then the window says how each leans and why: the opinion is
 the sum of five parts (`te_io_op_rel`, `_need`, `_ties`, `_cost`, `_base`), read again each month. More for than
@@ -436,7 +436,8 @@ What holds an organization together and brings its members to each other's defen
 - **An embargo keeps two countries apart** (`te_io_embargoed`), for every purpose: no AI country asks in or is asked, a player's
   Apply button is shut, and a motion to admit lapses if one has begun. If it comes between two members, the one it was laid
   on wants to leave and the one that laid it doesn't, so sanctions don't empty a council. A player stays until voted out,
-  and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count.
+  and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count. The Red Cross and a joint
+  project that is research (the collider, the reactor) take no notice of embargoes (`te_io_heeds_embargoes`), as ITER kept Russia.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
   stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first. One whose
   authority has run out proposes to share no more, and counts 60 against it.
@@ -476,7 +477,7 @@ game opened with four (2026-12-28).
 | `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
-| `te_io_nm` = 901 to 908, 911, 912 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon, UKUSA Agreement, GATT. 306 is the Arab League, 701 the International Red Cross. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
+| `te_io_nm` = 901 to 914 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon, ANZUS, Five Eyes, UKUSA Agreement, GATT, Mercosur, RCEP. 306 is the Arab League, 701 the International Red Cross. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
 
 In the start's effect, with `te_start_runs_organizations` answered yes in its copy of `te_start_date_triggers.txt`:
 
@@ -506,6 +507,12 @@ te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever c
 - **Years instead of holds:** with `te_io_y0` and those calls, a 77-year-old alliance starts with its first members at the full 30 points of loyalty and readiness, and 20 more
   against the country they fear once the first month has measured it. That is what `te_io_rd` = 50 gave, so leave out `te_io_rd` and `te_io_hy`, or it counts twice.
 
+- **A duty suspended:** `te_io_duty_suspend = { BY = c:USA WHO = c:NZL }`, after `te_io_activate`, keeps both seats. A call to defend
+  the second still asks the first, but the rules move it no more (`te_io_unsworn`: no points from rule 5 in `te_io_duty_chance`) and staying out costs it nothing. It runs one way, ends while their relations are 80 or better (`te_io_duty_back`), and the
+  member's hover on the page says so. A seat holds one such member. For ANZUS, where the United States has done so since 1986.
+- **The Red Cross at a start:** draft it with `te_io_pk` 7 and `te_io_pb` 6, so that it sounds nobody out, then set `te_io_b` = 5 (for anyone), `te_io_rv_1` to
+  `te_io_rv_3`, the years of the conventions in force, and `te_io_u_6` = 1, and seat everyone with `te_io_join`. Leave out `te_io_sp`: with it the free seat takes influence.
+- **Several purposes:** set `te_io_pk_<k>` on the founder beside `te_io_pk` before the draft and remove it after. The first names it and counts toward `te_io_max`.
 - **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_14` on it beside the rest, for example
   `te_io_u_1` = 4 and `te_io_u_4` = 3 for NATO.
 - **What still ends a held seat:** the member's own attack on another, the loss of its foreign policy (`te_io_can_act`), a

@@ -55,7 +55,7 @@ The AI waits until the third month and then keeps an answer three years (`te_reb
 
 ## The Forecast
 
-Under each answer the panel says where it leaves things two years on: Goes on, Calms down, Beaten or Risks civil war (`te_reb_fc_v_*`), with the Ground Held and activism behind it in the tooltip. The Rising's options say the same figures. It is one sum from today's figures, not a run of the months: it can't see a Sweep, a new backer or a law, and it warns of a civil war from 98% activism. `forecast` in `rebellion_model.py` is the same sum, and `test_rebellions.py` holds it to the month-by-month model.
+Under each answer, below the caption "Expected in Two Years", the panel says where it leaves things: Goes on, Calms down, Beaten or Civil war (`te_reb_fc_v_*`), with the Ground Held and activism behind it in the tooltip. The Rising's options say the same figures. It is one sum from today's figures, not a run of the months: it can't see a Sweep, a new backer or a law, and it warns of a civil war from 98% activism. `forecast` in `rebellion_model.py` is the same sum, and `test_rebellions.py` holds it to the month-by-month model.
 
 ## How One Ends
 

@@ -392,7 +392,8 @@ class StateGatedTest(unittest.TestCase):
         # Our Monuments: the empty-state line shows exactly when the list is empty.
         mon = _squash(_type_body(gui, "te_gm_sec_monuments"))
         self.assertIn("gm_text = { visible = \"[EqualTo_CFixedPoint( Country.MakeScope"
-                      ".ScriptValue('gm_display_count'), '(CFixedPoint)0' )]\" text = \"gm_je_monuments_none\" }", mon)
+                      ".ScriptValue('gm_display_count'), '(CFixedPoint)0' )]\" tooltip = \"gm_je_monuments_none_tt\" "
+                      "text = \"gm_je_monuments_none\" }", mon)
         # ... and when every monument is contested, in the section above.
         self.assertIn("ScriptValue('gm_disp_count_listed_rest'), '(CFixedPoint)0' ) )]\" "
                       "text = \"gm_je_monuments_all_awaiting\" }", mon)
@@ -598,11 +599,24 @@ class PolicyLayoutTest(unittest.TestCase):
     def test_four_buttons_two_to_a_row(self):
         nat = _squash(_type_body(_gui(), "te_gm_sec_national"))
         tail = nat.split('text = "gm_je_sub_policy"', 1)[1]
-        rows = re.findall(r"flowcontainer = \{ direction = horizontal spacing = 8 parentanchor = hcenter "
-                          r"((?:gm_policy_button = \{.*?\} \} )+)\}", tail)
+        rows = re.findall(r"flowcontainer = \{ direction = horizontal ignoreinvisible = yes spacing = 8 parentanchor = hcenter "
+                          r"((?:gm_policy_(?:button|mark) = \{.*?\} \} )+)\}", tail)
         self.assertEqual([r.count("gm_policy_button = {") for r in rows], [2, 2])
-        order = re.findall(r"GetScriptedGui\('gm_policy_(\w+)_sgui'\)", tail)
-        self.assertEqual(order, ["open", "ceremonial", "culture", "education"])
+        # Each button has a stand-in, drawn pressed while its policy is in force (2027-01-01 review):
+        # exactly one of the two shows, on the code gm_disp_policy_code gives that policy.
+        pairs = re.findall(r"gm_policy_(button|mark) = \{ visible = \"\[(NotEqualTo|EqualTo)_CFixedPoint\( "
+                           r"Country\.MakeScope\.ScriptValue\('gm_disp_policy_code'\), '\(CFixedPoint\)(\d)' \)\]\" "
+                           r"blockoverride \"policy_context\" \{ datacontext = "
+                           r"\"\[GetScriptedGui\('gm_policy_(\w+)_sgui'\)\]\" \}", " ".join(rows))
+        self.assertEqual(pairs, [row for code, p in (("2", "open"), ("3", "ceremonial"), ("1", "culture"), ("4", "education"))
+                                 for row in (("button", "NotEqualTo", code, p), ("mark", "EqualTo", code, p))])
+        code = _squash(_block(_read(os.path.join(REPO, "common", "script_values", "gm_values.txt")), "gm_disp_policy_code"))
+        self.assertTrue(code.startswith("value = 1 "), "Cultural Promotion while none is chosen")
+        self.assertEqual(re.findall(r"P = (\w+) STANDARD = no \} \} value = (\d)", code),
+                         [("open", "2"), ("ceremonial", "3"), ("education", "4")])
+        mark = _squash(_type_body(_gui(), "gm_policy_mark"))
+        self.assertIn("size = { 230 28 } margin_top = 2 down = yes", mark)
+        self.assertNotIn("onclick", mark)
         button = _squash(_type_body(_gui(), "gm_policy_button"))
         self.assertIn("size = { 230 28 }", button)
 
@@ -1301,7 +1315,8 @@ class LabelBudgetTest(unittest.TestCase):
 
     def _fits(self, key, cell, data=""):
         width, font = cell
-        text = _rendered(self.loc[key], self.loc, data)
+        # A label of two lines (a unique dedication over its effect) is as wide as its longer one.
+        text = max(_rendered(self.loc[key], self.loc, data).split("\\n"), key=len)
         need = len(text) * UNITS[font] * MARGIN
         self.assertLessEqual(need, width, f"{key}: {text!r} needs {need:.0f} of {width} ({font})")
 
@@ -1391,7 +1406,10 @@ class LabelBudgetTest(unittest.TestCase):
     def test_policy_buttons(self):
         (cell,) = _cells(_type_body(self.gui, "gm_policy_button"))
         keys = re.findall(r'"policy_text" \{ text = "(\w+)" \}', _type_body(self.gui, "te_gm_sec_national"))
-        self.assertEqual(len(keys), 4)
+        # Each on its button and on the stand-in drawn while it is in force (gm_policy_mark), of one width.
+        self.assertEqual(_cells(_type_body(self.gui, "gm_policy_mark")), [cell])
+        self.assertEqual(len(keys), 8)
+        self.assertEqual(len(set(keys)), 4)
         for key in keys:
             self._fits(key, cell)
 
@@ -1690,10 +1708,13 @@ class AgeingPanelTests(unittest.TestCase):
         loc = _loc()
         trophy_gui = _read("gui/gm_trophy_widgets.gui")
         site = _type_body(trophy_gui, "gm_mon_row_site")
-        for code, key in ((2, "upheld"), (3, "heritage"), (4, "contested")):
-            self.assertIn(f"ScriptValue('gm_mon_status_code'), '(CFixedPoint){code}'", site)
-            self.assertIn(f'text = "gm_mon_row_status_{key}"', site)
-            self.assertIn(f"gm_mon_row_status_{key}", loc)
+        # The same badge and word a state's own monument has (2027-01-01 review; text lines before).
+        for code, key, word in ((2, "upheld", "fits"), (3, "heritage", "heritage"), (4, "contested", "contested")):
+            self.assertIn(f"gm_row_status = {{ visible = \"[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue("
+                          f"'gm_mon_status_code'), '(CFixedPoint){code}' )]\" tooltip = \"gm_je_status_{key}_tt\" "
+                          f"blockoverride \"status_texture\" {{ texture = \"{ICONS[code]}\" }} "
+                          f"blockoverride \"status_word\" {{ text = \"gm_status_{word}\" }} }}", _squash(site))
+            self.assertIn(f"gm_status_{word}", loc)
         self.assertIn('block "mon_choices" {}', site)
         self.assertIn("ScriptValue('gm_mon_grandeur')", loc["gm_mon_row_value"])
         button = _type_body(trophy_gui, "gm_mon_choice_button")
@@ -1718,7 +1739,15 @@ class SignatureRowsTest(unittest.TestCase):
         self.assertEqual(positions, sorted(positions))
         self.assertLess(nat.find('tooltip = "gm_je_tt_industrial"'), positions[0])
         self.assertLess(positions[-1], nat.find('text = "gm_je_sub_approval"'))
+        # Under a heading of their own, shown while one is in force; each label names what it raises.
+        self.assertIn("gm_subheader = { visible = \"[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_sig_any'), "
+                      "'(CFixedPoint)1' )]\" blockoverride \"subheader_text\" { text = \"gm_je_sub_signatures\" } }",
+                      nat[:positions[0]])
+        any_sig = _squash(_block(_read(os.path.join(REPO, "common", "script_values", "gm_values.txt")), "gm_disp_sig_any"))
+        self.assertEqual(sorted(re.findall(r"gm_display_sig_(\w+) = 0", any_sig)), sorted(SIG_ROWS))
+        loc = _loc()
         for k in SIG_ROWS:
+            self.assertEqual(loc[f"gm_je_lbl_sig_{k}"].count("\\n"), 1, k)
             self.assertIn(f"gm_step_row = {{ visible = \"[NotEqualTo_CFixedPoint( Country.MakeScope"
                           f".ScriptValue('gm_display_sig_{k}'), '(CFixedPoint)0' )]\" tooltip = \"gm_je_tt_sig_{k}\"",
                           nat, k)

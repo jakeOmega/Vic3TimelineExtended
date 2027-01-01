@@ -315,15 +315,6 @@ te_pa_off_ledger = {
 	}
 }
 
-# Company scope, retrenchment's step (te_pa_retrench_step, te_pa_relief_effects.txt): its stage, as te_pa_retrench_cut
-# sets one, with its line KNOWN only once the subsidiary is (verb 294). The row's retrenchment line for this stage reads
-# as the Data Platform's (te_pa_row_retrench, te_pa_custom_loc.txt), so neither gives it away.
-te_pa_off_retrench_cut = {
-	set_variable = { name = te_pa_retrench value = te_pa_retrench_off }
-	set_variable = { name = te_pa_retrench_month value = te_history_month_index }
-	te_pa_off_ledger = { VERB = 294 }
-}
-
 # Company scope, the quarter (te_pa_late_firm_quarter): the strength step; at 0 it has ended (verb 293).
 te_pa_off_quarter = {
 	if = {

@@ -487,3 +487,7 @@ gm_disp_com_auto_build = {
 		value = 1
 	}
 }
+
+# An AI takes an opportunity with debts up to this share of its credit limit (none at all until 2027-01-01, which ruled
+# out most AI great and major powers).
+gm_com_ai_debt_max = 0.25

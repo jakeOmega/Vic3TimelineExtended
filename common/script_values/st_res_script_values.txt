@@ -2232,10 +2232,11 @@ st_res_policy_stockpile_peace_release = { value = 50 }
 
 # The AI puts its military goods on Stockpile while it can afford to
 # (st_res_ai_review_policies_effect): no default, no loans, and at least this
-# share of its gold reserves' limit in hand to start. Once stockpiling it
+# share of its gold reserves' limit in hand, with a weekly surplus, to start.
+# (0.25 until 2027-01-01: few AI treasuries hold that much.) Once stockpiling it
 # carries on until it defaults or borrows, so a treasury hovering near the
 # line does not flip the policy back and forth.
-st_res_ai_stockpile_min_reserves = { value = 0.25 }
+st_res_ai_stockpile_min_reserves = { value = 0.10 }
 
 # Price smoothing. The policies act on a running (exponential) average of the
 # market price rather than this week's reading: every weekly tick the average

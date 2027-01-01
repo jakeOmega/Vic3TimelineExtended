@@ -882,9 +882,15 @@ te_io_outsider = {
 	}
 }
 
-# A member of scope:te_io_o has an embargo on the country in scope. The Red Cross takes no notice of them. Scope: country.
+# Embargoes keep two countries apart in it. Not in the Red Cross, nor in a joint project that is research: science goes on through
+# sanctions, as ITER has with Russia in it since 2022. Scope: organization.
+te_io_heeds_embargoes = {
+	te_io_is_relief = no
+	te_io_jp_research = no
+}
+# A member of scope:te_io_o has an embargo on the country in scope. Scope: country.
 te_io_embargo_on = {
-	scope:te_io_o = { te_io_is_relief = no }
+	scope:te_io_o = { te_io_heeds_embargoes = yes }
 	save_temporary_scope_as = te_io_tc
 	scope:te_io_o = {
 		any_in_list = {
@@ -896,7 +902,7 @@ te_io_embargo_on = {
 # An embargo stands between the country in scope and a member, whichever laid it.
 # Scope: country.
 te_io_embargoed = {
-	scope:te_io_o = { te_io_is_relief = no }
+	scope:te_io_o = { te_io_heeds_embargoes = yes }
 	save_temporary_scope_as = te_io_tc
 	OR = {
 		te_io_embargo_on = yes

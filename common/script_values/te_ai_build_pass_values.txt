@@ -92,6 +92,14 @@ te_ai_build_pass_highway_weeks = {
 		min = 1
 	}
 }
+te_ai_build_pass_public_housing_weeks = {
+	value = construction_cost_high
+	multiply = var:te_construction_market_price_stabilizer
+	divide = {
+		value = net_fixed_income
+		min = 1
+	}
+}
 te_ai_build_pass_airport_weeks = {
 	value = construction_cost_super_high
 	multiply = var:te_construction_market_price_stabilizer
@@ -201,6 +209,7 @@ te_ai_build_pass_industrial_floor = {
 # Aviation on; power bloc principles, a company and production methods add more).
 te_ai_build_pass_highway_cap = { value = modifier:state_building_highway_max_level_add }
 te_ai_build_pass_airport_cap = { value = modifier:state_building_airport_max_level_add }
+te_ai_build_pass_public_housing_cap = { value = modifier:state_building_public_housing_max_level_add }
 
 # Country scope: how long a level the pass queued may stay queued before it is counted as waiting
 # (te_construction_market_ai_values.txt, THE PASS, WAITING): 24 months for a railway, 36 for a highway or an
@@ -222,7 +231,7 @@ te_ai_build_pass_waiting_months = {
 }
 
 # Country scope: the levels of the kind the pass last queued (te_ai_build_pass_pending_kind: 1 a university, 2 a
-# Government Administration, 3 a railway, 4 a power plant, 5 a highway, 6 an airport) in the state it queued it in
+# Government Administration, 3 a railway, 4 a power plant, 5 a highway, 6 an airport, 7 public housing) in the state it queued it in
 # (te_ai_build_pass_pending_state), built and still in a queue. Read in that one state: investors build railways,
 # plants, highways and airports too, and a level of theirs elsewhere in the country is not the pass's. A state the
 # country has lost reads what stands there and nothing queued; a state gone reads nothing.
@@ -301,6 +310,19 @@ te_ai_build_pass_tracked_levels = {
 			every_scope_building = {
 				limit = {
 					is_building_type = building_airport
+				}
+				add = level
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			var:te_ai_build_pass_pending_kind = 7
+		}
+		var:te_ai_build_pass_pending_state ?= {
+			every_scope_building = {
+				limit = {
+					is_building_type = building_public_housing
 				}
 				add = level
 			}
@@ -387,6 +409,19 @@ te_ai_build_pass_tracked_queued = {
 			}
 		}
 	}
+	else_if = {
+		limit = {
+			var:te_ai_build_pass_pending_kind = 7
+		}
+		var:te_ai_build_pass_pending_state ?= {
+			every_scope_building = {
+				limit = {
+					is_building_type = building_public_housing
+				}
+				add = te_construction_market_building_queued_levels
+			}
+		}
+	}
 }
 
 # The self-check's reads (TE_SELF_CHECK ai_build_pass). The cohort: the levels it follows, the first this many the
@@ -446,3 +481,4 @@ te_ai_build_pass_down_railway_g = { value = global_var:te_ai_build_pass_down_rai
 te_ai_build_pass_down_power_plant_g = { value = global_var:te_ai_build_pass_down_power_plant }
 te_ai_build_pass_down_highway_g = { value = global_var:te_ai_build_pass_down_highway }
 te_ai_build_pass_down_airport_g = { value = global_var:te_ai_build_pass_down_airport }
+te_ai_build_pass_down_public_housing_g = { value = global_var:te_ai_build_pass_down_public_housing }

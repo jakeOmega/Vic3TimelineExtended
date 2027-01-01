@@ -240,13 +240,14 @@ class WordsTest(unittest.TestCase):
         world's standards, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in PURPOSES for rg in PLACES} | {100 * k + 10 for k in PURPOSES}
-        want |= {306, 307, 308, 409, 501, *range(601, 607), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210} | set(range(901, 909)) | {911, 912, 1000}
+        want |= {306, 307, 308, 409, 501, *range(601, 607), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210} | set(range(901, 916)) | {1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
 
     def test_every_motion_has_words(self):
         self.assertEqual(set(re.findall(r"te_io_motion = \{ M = (\d) \}", EFFECTS + SGUIS)), set("1456789"))
         self.assertEqual(self.codes("te_io_motion_t", "te_io_mt"), set(range(1, 12)))  # 10: te_io_relief_effects.txt, 11: te_io_agency_effects.txt
+        self.assertEqual(self.codes("te_io_past_motion_t", "te_io_mt"), set(range(1, 12)))
         self.assertEqual(self.codes("te_io_ev_what", "te_io_ev_mt"), set(range(1, 12)))
         self.assertEqual(self.codes("te_io_ask_what", "te_io_aqm"), set(range(1, 12)) - {2, 3})
 
@@ -672,12 +673,26 @@ class HomeSoilTest(unittest.TestCase):
 
 
 class AiRuleTest(unittest.TestCase):
+    def test_an_ai_moves_only_what_the_votes_might_carry(self):
+        for name in ("te_io_ai_motion", "te_io_ai_rule_move"):
+            body = block(EFFECTS, name)
+            self.assertLess(body.index("te_io_forecast = yes"), body.index("te_io_margin_best >= 0"), name)
+            self.assertLess(body.index("te_io_motion_kind = { M ="), body.index("te_io_forecast = yes"), name)
+            self.assertIn("te_io_motion_kind = { M = 0 }", body[body.index("else = {"):], name)
+        dropped = block(EFFECTS, "te_io_ai_rule_move")
+        for var in ("te_io_mr", "te_io_mv", "te_io_mg", "te_io_wx"):
+            self.assertIn(f"te_io_var_forget = {{ N = {var} }}", dropped[dropped.index("else = {"):])
+        # its motions against a country, and embargoes, go through it
+        move = block(EFFECTS, "te_io_ai_move")
+        self.assertNotIn("te_io_motion = { M", move)
+        self.assertEqual(move.count("te_io_ai_motion = { M = 7 }"), 3)
+
     def test_the_rule_an_ai_moves_outlasts_the_draw(self):
         """Its number was saved as a scope in the random_list, so each AI motion on a rule had none (2026 test game, 2026-12-28)."""
         body = block(EFFECTS, "te_io_ai_rule")
         draw, rest = body.split("save_scope_value_as = { name = te_io_rn value = scope:te_io_o.var:te_io_mr }")
         self.assertEqual(re.findall(r"name = te_io_mr value = (\d+)", draw), ["11", "12", "13"])
-        self.assertIn("te_io_rule_move = yes", rest)
+        self.assertIn("te_io_ai_rule_move = yes", rest)
 
     def test_a_motion_that_lost_its_rule_is_dropped(self):
         self.assertRegex(block(EFFECTS, "te_io_rules_fill"),
@@ -826,6 +841,19 @@ class LoyaltyTest(unittest.TestCase):
         self.assertEqual(EFFECTS.count("te_io_danger_measure = "), 1)
         self.assertIn("trigger_event = { id = te_io_events.13 }", block(EFFECTS, "te_io_org_month"))
 
+    def test_a_suspended_duty_is_asked_and_told(self):
+        """Whoever suspended its duty is called like the rest, no rule moves it, and staying out is free."""
+        self.assertNotIn("te_io_unsworn", block(TRIGGERS, "te_io_callable"))
+        self.assertRegex(block(EFFECTS, "te_io_refuse"), r"scope:te_io_c = {\s+if = {\s+limit = { te_io_unsworn = no }")
+        self.assertRegex(block(VALUES, "te_io_duty_chance"), r"limit = { te_io_unsworn = yes }\s+value = 0")
+        self.assertRegex(EVENTS, r"limit = { te_io_unsworn = yes }\s+custom_tooltip = te_io_refuse_unsworn_tt")
+        self.assertIn("costs nothing", LOC["te_io_refuse_unsworn_tt"])
+        self.assertIn("te_io_seat_suspended = yes", block(EFFECTS, "te_io_row"))
+        self.assertIn("GetCustom('te_io_unsworn_t')", LOC["te_io_row_member_tt"])
+        back = re.search(r"(?m)^te_io_duty_back = (\d+)", read("common/script_values/te_io_loyalty_values.txt"))[1]
+        self.assertIn(f"#v {back}#!", LOC["te_io_unsworn_line"])
+        self.assertFalse("te_io_duty_suspend = { BY" in EFFECTS + EVENTS + SGUIS + ON_ACTIONS)  # a start's alone
+
     def test_a_player_is_told_what_staying_out_takes(self):
         for name in ("much", "bound", "vote"):
             self.assertIn("Five of our years", LOC[f"te_io_refuse_{name}_tt"])
@@ -881,7 +909,7 @@ class SubjectsTest(unittest.TestCase):
             self.assertNotIn("te_io_can_act", block(EFFECTS, name), name)
 
     def test_one_that_came_with_its_overlord_has_no_say_and_no_price(self):
-        for name in ("te_io_ballot", "te_io_forecast", "te_io_weigh", "te_io_rule_move", "te_io_org_month"):
+        for name in ("te_io_ballot", "te_io_forecast", "te_io_weigh", "te_io_rule_set", "te_io_org_month"):
             self.assertIn("te_io_brought = no", block(EFFECTS, name), name)
         self.assertIn("te_io_brought = no", block(TRIGGERS, "te_io_may_move"))
         self.assertIn("NOT = { te_io_sits_under = { C = $C$ } }", block(TRIGGERS, "te_io_waits"))

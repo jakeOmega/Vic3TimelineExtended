@@ -375,6 +375,20 @@ te_io_dues_good_2 = {
 		limit = { country_rank < rank_value:major_power }
 		add = 5
 	}
+	# A country it and another member both stand against: without an attack in progress nothing else
+	# brought the fund near what an AI asks before it moves one (te_io_order_at).
+	if = {
+		limit = {
+			any_rival_country = {
+				te_io_outsider = yes
+				any_rivaling_country = {
+					te_io_outsider = no
+					NOT = { this = scope:te_io_c }
+				}
+			}
+		}
+		add = 20
+	}
 	if = {
 		limit = { has_variable = te_io_pa }
 		add = 40
