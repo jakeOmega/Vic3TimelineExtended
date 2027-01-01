@@ -40,8 +40,8 @@ and `te_coup.1` stands for the base game's opening event: it names the reason an
 is the base game's.
 
 - **A government isn't blamed for what it inherits.** `te_rec_open` marks the last lost war as an earlier government's until the next
-  one (`te_coup_lost_war`, on `on_lost_war`), and rests the campaign for two years. A Regime Change does the same for the government it
-  brings in (`te_occ_note_regime_change`): the war that installed it isn't its own. That government still can't be refused abroad.
+  one (`te_coup_lost_war`, on `on_lost_war`), and rests the campaign for two years. A Regime Change calls it for the government it
+  brings in (`te_occ_note_regime_change`): the war that installed it isn't its own.
 - **A revolution's winner starts afresh** (`te_civil_war_on_won`): the old government's coup variables go, the base game's five-year
   wait included, since nothing shows that an inherited timed variable runs out. `recently_lost_war` stays, because the base game's
   journal entries read it.
@@ -61,7 +61,8 @@ is the base game's.
   either comes about. Nor can a country that the target already owes an obligation. Refusing wears relations down to -19 and no further:
   poor relations (-20) are a cause of their own, for the AI's refusal and for its answer.
 - **What makes a government new** (`te_rec_open`): the base game's coup (known by its modifier, so events that stage one count), a
-  won revolution, a won secession. A coup that leaves the same ruler in office counts only if it ended the vote, whatever
+  won revolution, a won secession, a Regime Change won in war (owner, 2027-01-01; whoever installed it can't refuse it, nobody else is
+  bound). A coup that leaves the same ruler in office counts only if it ended the vote, whatever
   the laws: the base game seats a new one only in some republics, a corporate state, a colonial administration or a regency. The ruler
   before and after tells (`te_rec_ruler_before`); for a coup over within a month, those laws do. A second coup while the first one's
   modifier still runs counts too, except within a year of the first.

@@ -129,6 +129,13 @@ te_spr_occupied = {
 	var:te_occ_power ?= { has_variable = te_spr_is }
 }
 
+# Scope: a non-aligned country. It is in the bloc of a country that has just enforced a
+# war goal against it, so it didn't choose to join (te_spr_wargoal_on_action).
+te_spr_forced_in = {
+	has_variable = te_spr_enforcer
+	is_in_same_power_bloc = var:te_spr_enforcer
+}
+
 # An organization for defense binds as a defensive pact does (organizations.md).
 te_spr_no_pact = {
 	NOR = {

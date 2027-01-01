@@ -178,7 +178,32 @@ class TestFigures(unittest.TestCase):
     def test_a_war_between_them_is_no_calm(self):
         rise = re.search(r"else = \{\s*te_spr_add_strain = \{ N = (\d+)", EFFECTS["te_spr_drift"]).group(1)
         self.assertIn(f"raises it by {rise} a month", LOC["concept_te_spr_strain_desc"])
-        self.assertRegex(EFFECTS["te_spr_drift"], r"te_spr_calm_line\s*te_spr_at_peace = yes")
+        self.assertRegex(EFFECTS["te_spr_drift"], r"te_spr_at_peace = yes\s*OR = \{\s*global_var:te_spr_strain <= te_spr_calm_line")
+
+    def test_a_pair_no_longer_hostile_settles_in_detente(self):
+        self.assertRegex(EFFECTS["te_spr_drift"],
+                         r"te_spr_detente_line\s*scope:te_spr_a = \{\s*NOT = \{ te_spr_facing = \{ TARGET = scope:te_spr_b")
+
+    def test_a_summit_holds(self):
+        self.assertIn("name = te_spr_thaw days = 730", EFFECTS["te_spr_summit_held"])
+        upward = EFFECTS["te_spr_drift"].split("te_spr_add_strain = { N = 1 }")[0]
+        self.assertIn("NOT = { has_global_variable = te_spr_thaw }", upward)
+        self.assertNotIn("te_spr_thaw", EFFECTS["te_spr_drift"].split("te_spr_add_strain = { N = 1 }")[1])
+
+    def test_courting_goes_round(self):
+        court = EFFECTS["te_spr_court"]
+        self.assertIn("NOT = { global_var:te_spr_courted ?= this }", court)
+        wait, rest = (int(re.search(rf"name = {n}\b.* days = (\d+)", court).group(1)) for n in ("te_spr_courting", "te_spr_courted"))
+        # Longer than one turn, so that it covers the next pick, and shorter than two.
+        self.assertTrue(wait + 31 < rest < 2 * wait)
+        for name in ("te_spr_courted", "te_spr_thaw"):
+            self.assertRegex(EFFECTS["te_spr_clear"], rf"remove_global_variable = {name}\b")
+
+    def test_forced_into_a_bloc_is_free(self):
+        self.assertIn("te_spr_runs = yes", ON_ACTIONS["te_spr_wargoal_on_action"])
+        self.assertIn("name = te_spr_enforcer value = scope:te_spr_winner days = 62", ON_ACTIONS["te_spr_wargoal_on_action"])
+        free = EFFECTS["te_spr_neutrals"].split("te_spr_go_over")[0]
+        self.assertIn("te_spr_forced_in = yes", free)
         self.assertIn("te_spr_at_peace = yes", VALUES["te_spr_dividend_now"])
 
     def test_leaning_on_a_neutral(self):
